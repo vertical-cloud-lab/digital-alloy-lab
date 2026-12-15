@@ -136,7 +136,7 @@ Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, ot
 | Hopper and blade clamp, made | 1 | $80-200 | $80-200 | parts.csv M3 | H2 |
 | Sieve screen | 1 | $50-150 | $50-150 | estimate | H1 |
 | Raspberry Pi 5 with SD card | 1 | $100-140 | $100-140 | parts.csv C2 | S1 |
-| MCC 134 or MCC 128 HAT for the Pi | 1 | $102-199 | $102-199 | parts.csv C3 (note) | S1 |
+| MCC 134 or MCC 128 HAT for the Pi | 1 | $153-199 | $153-199 | parts.csv C3 (note) | S1 |
 | SSD for the PC's disk image | 1 | $50-100 | $50-100 | estimate | S2 |
 | **Total** | | | **$6,000-12,000** | | |
 
@@ -151,11 +151,11 @@ filter waste.
 ## One-time changes that are not spares
 
 These are in `causes.csv` with the spares, at the same prices. With them, all the changes come to $9,000-24,000
-($8,891-23,757 before rounding).
+($8,942-23,757 before rounding).
 
 | Change | Cost | Causes |
 |---|---:|---|
-| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and hold-and-resume in ftctl for interlock, cooling, argon, power and software stops | $1,000-2,500 | F1, L3, C1, G5, S1 |
+| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and hold-and-resume in ftctl for interlock, cooling, argon, power and software stops | $1,138-2,707 | F1, L3, C1, G5, S1 |
 | Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $300-2,500 | G5 |
 | Pressure-drop gauge across the HEPA and a settling trap ahead of it | $175-400 | G1 |
 | Box-pressure transmitter for the pressure-decay check | $100-250 | G4 |

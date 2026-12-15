@@ -19,11 +19,11 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | five Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | six Edison literature tasks: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
-1. **Nobody publishes how often LPBF machines are down.** Five Edison literature reviews and our own
+1. **Nobody publishes how often LPBF machines are down.** Edison's literature reviews (§6) and our own
    searches found no fleet MTBF, MTTR or measured uptime from any maker, survey, insurer or fleet operator.
    What exists: makers' commitments under premium service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one
    single-site figure (98.6 % technical availability on one EOS M 290), and cost-model assumptions (57-95 %
@@ -126,7 +126,7 @@ parts within two days and trained staff. They don't tell you what a shared unive
 Cost models need an uptime, so they assume one. Hopkinson & Dickens (2003) assumed 90 %, which later reviews
 call too high ([Zinzombe et al. 2025](https://doi.org/10.7166/36-3-3320)). Ruffo et al. (2006) used 57 %
 utilization, and a metal LPBF model by [Parenti et al. (2023)](https://doi.org/10.1007/s40964-023-00442-7)
-used 5,400 hours a year, 62 % of calendar hours. [Calcedo et al. (2025)](https://doi.org/10.3390/ma18225242)
+used 5,400 hours a year, 62 % of calendar hours. [A CNR cost model (2025)](https://doi.org/10.3390/ma18225242)
 assumed 95 % uptime ([Edison](edison/service-terms/answer.md)). Per build, Crean (2017) allowed 8 hours
 without printing on an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of
 preparation and 7 after a build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only published OEE we
@@ -137,8 +137,10 @@ measured downtime ([`edison/availability-numbers/`](edison/availability-numbers/
 The one shop-floor measurement we found is of throughput, not downtime. By its own logs, an EOS M 290 at GKN
 Additive built for 0.667 of every working hour over 330 days and 186 builds, and the authors place it in the
 "underload area", where output is lost for want of queued work. A simulation of four EOS machines there,
-validated against the logs with machine failures left out, lost 15 % of its output when one shift was staffed
-instead of three ([Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006),
+validated against the logs with machine failures left out, found that staffing matters only near full load.
+With one shift staffed, the most the machines could reach was 0.82 productive hours per working hour, against
+0.97 with three shifts. Below about 0.5 production orders released a day, which covers GKN's 0.27-0.40,
+staffing made no difference ([Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006),
 [2021](https://doi.org/10.1007/s11740-020-00998-1), via [Edison](edison/service-terms/answer.md)).
 
 ### 1.3 Failed builds, kept apart
@@ -458,7 +460,7 @@ text, with file references, is in [`causes.csv`](causes.csv).
 | X1 No trained operator | Yes | - | Three trained operators; checklists in `ftctl` | 20-40 person-hours | 7.3 → 2.9 | +1.3 |
 | G3 O₂ sensing | Yes: a used trace analyzer, cell age unknown | Purge ends only when the trace cell sees the box; O2_HIGH at 1500 ppm | A spare cell, a span check, and `ftctl` comparing the two sensors at every purge | $450-900 | 5.7 → 0.8 | +1.3 |
 | G4 Leaks and purges | Yes: the door lifts above +22 mbar; gaskets permeate; a rod gland | +5-10 mbar box, check valve, toggle clamps | A pressure-decay check at every purge; a spare gasket and O-rings; a box-pressure transmitter | $150-400 | 5.7 → 1.1 | +1.2 |
-| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog; hold and resume | $202-339 | 5.2 → 2.0 | +0.9 |
+| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog; hold and resume | $253-339 | 5.2 → 2.0 | +0.9 |
 | G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover, hold and resume; later the recirculating loop (issue 426) | $300-2,500 | 3.9 → 0.3 | +0.9 |
 | G1 Filter | Yes, every build | HEPA then a check valve; "treat as a fire hazard"; procedure not written | A pressure-drop gauge, a settling trap, two spare elements, a written bag-out procedure | $275-700 | 4.0 → 0.8 | +0.9 |
 | O2 Window or lens damage | Yes: no spare window or lens | Cover slide | A spare window ($905) and lens; no emission with the scanner parked | $905-1,500 | 3.7 → 0.6 | +0.8 |
@@ -625,7 +627,7 @@ The spares come to $6,000-12,000, or $3,000-5,500 without the second laser, scan
 - an interlock switch and a safety relay;
 - two HEPA elements, a box fan, an O₂ cell, gaskets and O-rings;
 - blade cord, a made plate and well block, and a made hopper;
-- heaters and thermocouples, a sieve screen, a Pi and an SSD.
+- heaters and thermocouples, a sieve screen, a Pi with a spare I/O HAT, and an SSD.
 
 ## 5. The model
 
@@ -665,10 +667,11 @@ The change ranking swaps one cause's inputs at a time, with common random number
   days a year, up to 2 points of availability. FT-1's monthly checks are counted in X3.
 
 **Checks against component data.** A fourth Edison task looked for published reliability figures for FT-1's
-parts ([`edison/component-reliability/`](edison/component-reliability/answer.md)). Most of what exists is
-vendor claims and standards' default values. There are no field data for fiber lasers of this class, galvo
-heads, used lasers, stages in metal powder, small laser chillers, or HEPA loading by aluminum condensate. What
-there is fits the estimates:
+parts ([`edison/component-reliability/`](edison/component-reliability/answer.md)), and a sixth for first-year
+faults in new and custom-built equipment ([`edison/first-year-faults/`](edison/first-year-faults/answer.md)).
+Most of what exists is vendor claims and standards' default values. There are no field data for fiber lasers
+of this class, galvo heads, used lasers, stages in metal powder, small laser chillers, or HEPA loading by
+aluminum condensate. What there is fits the estimates:
 
 - **Interlock switches don't wear out at FT-1's use.** ISO 13849-1's default B10d for a switch with a separate
   actuator is 2,000,000 cycles, which is centuries even at thousands of openings a year. L3's trips are
@@ -682,6 +685,18 @@ there is fits the estimates:
   times of 1-4 h.
 - **Computers fail mostly in software.** SSDs fail at about 1 % a year in field studies, and a NASA JPL guideline
   singles out the Pi's SD card. The cheap fixes are a read-only root file system on the Pi and spare images (S1).
+  In a field deployment of 100 networked soda dispensers that took 133 updates in 250 days, about a quarter
+  had a failed update, all recovered by rolling back ([Radovici et al. 2020](https://doi.org/10.3390/s20164393)),
+  which is the case for keeping the last working image.
+- **FT-1's first-year rates are within what new designs show.** In development programs compiled in
+  MIL-HDBK-189C, a new design's initial MTBF was 0.15-0.47 of its mature MTBF (median 0.27), so it failed
+  about 2-7 times as often at first (Owens & de Weck 2016, via [Edison](edison/first-year-faults/answer.md)).
+  In the model, FT-1 as designed has about 2.8 times a commercial machine's unplanned events per year of
+  running (mean rates 148 against 52). The comparison is loose, since FT-1's mature rate needn't equal a
+  commercial machine's. Commissioning reports from custom-built facilities name design flaws but don't count a
+  year's worth. PSI's SwissFEL injector test facility had at least two: a chicane mover that had to come out
+  and be redesigned, and a cathode load-lock that made cathode exchange hard (via Edison). So X4 stays an
+  estimate.
 
 **How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
 (`out/summary.md`):
@@ -712,6 +727,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | DSS23 | [Dust Safety Science](https://dustsafetyscience.com/?p=16940): the 2023 deflagrations at a Shanghai LPBF machine maker during a dust-collector filter swap |
 | ED-CR | Edison's component-reliability review, [`edison/component-reliability/answer.md`](edison/component-reliability/answer.md): ISO 13849-1 default values, an INL review of repair times ([doi:10.2172/1057703](https://doi.org/10.2172/1057703)), an oxygen-analyzer maker's cell-life figures (vendor claims), SSD field studies ([Schroeder et al. 2017](https://doi.org/10.1109/jproc.2017.2735969)) and a NASA JPL guideline on Raspberry Pi SD cards |
 | ED-FM | Edison's failure-mechanisms review, [`edison/failure-mechanisms/answer.md`](edison/failure-mechanisms/answer.md); its repair times are planning allowances, i.e. estimates |
+| ED-FY | Edison's review of first-year faults in new and custom-built equipment, [`edison/first-year-faults/answer.md`](edison/first-year-faults/answer.md): reliability growth in MIL-HDBK-189C's historical programs, via Owens & de Weck 2016 ([doi:10.2514/6.2016-5308](https://doi.org/10.2514/6.2016-5308)) |
 | ED-ST | Edison's review of service terms, small machines, insurers and fleets, [`edison/service-terms/answer.md`](edison/service-terms/answer.md): Martinez-Marquez et al. 2020 ([doi:10.1002/eng2.12113](https://doi.org/10.1002/eng2.12113)), a survey; Stittgen & Schleifenbaum 2021 ([doi:10.1007/s11740-020-00998-1](https://doi.org/10.1007/s11740-020-00998-1)), a simulation validated on GKN Additive's logs |
 | EOS-REMOTE | [EOS, The power of remote support in AM (2026)](https://www.eos.info/content/blog/2026/the-power-of-remote-support-in-am) |
 | EOS-WP | [EOS white paper, Operational availability (status 09/2021)](https://www.eos.info/04_consulting_service_software/service/_pdf-service/eos_service_whitepaper_operational-availability_en.pdf) |
@@ -737,7 +753,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
 | PAUZON21 | [Pauzon et al. 2021, Control of residual oxygen during LPBF of Ti-6Al-4V](https://doi.org/10.1016/j.addma.2020.101765) |
 
-The other sources are linked where they are used, and in `causes.csv`. The five Edison tasks, each with its
+The other sources are linked where they are used, and in `causes.csv`. The six Edison tasks, each with its
 answer, reference list and full trajectory:
 
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
@@ -748,7 +764,9 @@ answer, reference list and full trajectory:
 - [`component-reliability/`](edison/component-reliability/answer.md): published reliability figures for FT-1's
   components (§5);
 - [`service-terms/`](edison/service-terms/answer.md): other makers' service terms, small machines' downtime,
-  insurer and fleet data (§1.1, §1.2, §2.2).
+  insurer and fleet data (§1.1, §1.2, §2.2);
+- [`first-year-faults/`](edison/first-year-faults/answer.md): reliability growth and first-year faults of new
+  and custom-built equipment (§5).
 
 ## 7. Done and not done
 
@@ -766,16 +784,17 @@ answer, reference list and full trajectory:
 - 38 first-hand reports of outages, failed builds, fires, lab-built machines' design faults and makers that
   failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page; 13 were
   re-read in the main session (`checked_by_hand`).
-- Five Edison literature tasks, fetched and committed with their trajectories.
-- An independent review of this folder (no errors in the model code; 16 overstated or inconsistent statements,
-  all corrected) and a check of all 150 links on 2026-12-15: 135 open, and the rest are publisher bot checks
-  or pages already marked blocked in `facilities.csv`.
+- Six Edison literature tasks, fetched and committed with their trajectories.
+- Two independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
+  inconsistent statements in the first and 8 in the second, all corrected. All 157 links were checked on
+  2026-12-15: 138 open, and the rest are publisher bot checks or pages already marked blocked in
+  `facilities.csv`.
 
 **Not done**
 
 - **No measured downtime for any machine.** Every rate in the model is an estimate or a vendor figure. No
-  fleet, survey or insurer data were found, and a fifth Edison review found no published service terms from 16
-  other makers; the one insurer claim (HSB Canada) is for a printer with a print
+  fleet, survey or insurer data were found, and a fifth Edison review found no published uptime, response-time or
+  parts commitments from 16 other makers; the one insurer claim (HSB Canada) is for a printer with a print
   head. Edison's review notes that the America Makes standardization
   roadmap calls for reliability and prognosis standards for AM equipment but gives no data. The Wohlers
   Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
