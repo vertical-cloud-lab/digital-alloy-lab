@@ -657,6 +657,7 @@ come from the scripts named, from a linked source, or are labeled *estimate*.
   - [`sim/run_cladding.py`](sim/run_cladding.py): cladding, collimator housing and head interior for the
     mechanisms left;
   - [`sim/run_thermal.py`](sim/run_thermal.py): what the absorbed light does to the parts, as *estimates*;
+  - [`sim/run_ring.py`](sim/run_ring.py): what a return ring under the collimator would take (rank 17);
   - [`sim/figures.py`](sim/figures.py): the figures.
 - **Literature:** three new Edison runs ([`edison/sim-brdf/`](edison/sim-brdf/answer.md),
   [`edison/sim-damage/`](edison/sim-damage/answer.md), [`edison/sim-stray/`](edison/sim-stray/answer.md)), each with
@@ -949,7 +950,7 @@ upper bound):
 | Single-mode fiber, fiber fuse | as above | Propagates from about 1 W at 1.064 µm (1.63 MW/cm²). The delivery fiber already carries 400 W, so a fuse needs a hot spot to start it, not more power. | Measured and modeled | [Shuto 2015](https://doi.org/10.5772/58959) |
 | Cladding and its light stripper | 18 W worst (smooth pool), up to 23 W if it ripples; 9.2 W with the head tilted 1°, up to 13 W rippled; 6.7 W with 3°, up to 15 W rippled; 0.8 W from a blasted plate | Strippers demonstrated from 100 W to 2.16 kW; the YLR's own rating isn't published | Measured demos; **data gap** for the YLR | [Bansal 2015](https://doi.org/10.1117/12.2079181) |
 | Fiber coating | heat from stripped light | Acrylate pyrolysis 77–177 °C; high-temperature acrylate about 150 °C (unverified) | Modeled range; *estimate* | [Shuto 2016](https://doi.org/10.1155/2016/2781392); Yu 2022 via Edison sim-damage §2.2 |
-| Collimator housing and connector | 65 W worst at one point (smooth pool, 31 W averaged), up to 72 W rippled; 38 W with the head tilted 1°, up to 43 W rippled; 23 W with 3°, up to 35 W rippled; 1.9 W from a blasted plate. A ring under the collimator would take most of it (rank 17, proposed) | None published | **Data gap** | Edison sim-damage §1.4 |
+| Collimator housing and connector | 65 W worst at one point (smooth pool, 31 W averaged), up to 72 W rippled; 38 W with the head tilted 1°, up to 43 W rippled; 23 W with 3°, up to 35 W rippled; 1.9 W from a blasted plate. A Ø12 ring under the collimator would leave 9.6 W at the worst point, 6.4 W at 1° (rank 17, proposed) | None published | **Data gap** | Edison sim-damage §1.4 |
 | Scan mirrors | 3.5 kW/cm² at most (a polished plate on the axis, first study C) | ≥ 10 MW/cm² CW for 60 s at 1,077 nm (good coatings) | Measured lower bound | [Negres 2022](https://doi.org/10.1117/12.2641371) |
 | Inside the scan head, beside the mirrors | 293 W at one point (smooth pool), 87 W averaged; 98 W with the head tilted 1°, up to 107 W rippled; 36 W with 3°, up to 64 W rippled | None published (SCANLAB) | **Data gap** | |
 | Window, cover slide, f-theta lens | ghosts and scatter, as §10.6 | No CW LIDT published for these parts, clean or sooted. For the lens LINOS lists only a pulsed coating threshold (up to 40 J/cm² at 1,064 nm, 12 ns, 100 Hz) and absorption ≤ 20 ppm at 1,064 nm | **Data gap** for CW | Edison sim-damage §1.2–1.3; [Excelitas, F-Theta-Ronar](https://www.excelitas.com/product/f-theta-ronar-lenses-1030-1080-and-1064-nm) (read 2026-12-15) |
@@ -1013,7 +1014,7 @@ noise and 1°'s rises from 1.1 to at most 2.1 W; the cladding rises to 13 W at 3
 | 14 | **A dump or baffle beside the Y mirror** | the pool's 258 W at one point inside the head | unknown (the head's interior isn't drawn) | Needs SCANLAB's interior; the head tilt is cheaper | **Proposed**, after 9 |
 | 15 | **More offset** (lens axis further from the plate) | beyond 30 mm the pool gives under 1 W with rule 2 | a new window stack and tube | Larger scan angles; redesign | **Proposed** only if 9 is ruled out |
 | 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +54–95 W averaged, most on the door; box air up to 44 °C with the fan, 1 K under `ftctl`'s hold (upper bound) | analysis only | None | **Made** (`fast_track.py` `heat()`; the FEA, CFD and doser line not re-run) |
-| 17 | **A return ring under the collimator:** an annular plate on the port face, bore Ø12 (or the collimator's real clear aperture plus 2 mm), bare or blasted aluminum or copper, carrying rank 10's collimator thermocouple | takes the "port and collimator housing" light off IPG's collimator face, onto a lab part we can size, cool and watch: the pool's 58 W at one point (28 W averaged over the plate's front) with the head level, 34 W with it tilted 1°, 20 W at 3° (uncoated; [`out/cladding.json`](out/cladding.json), `wedge.json` `design_basis`). No change to the core or cladding, which pass through the bore | about $50 for a turned ring (*estimate*) | One more part in the input path, to center on the forward beam: a Ø12 bore clips 0.004 W of a centered 5 mm (1/e²) beam at 400 W and 0.03 W at 1 mm off center; a Ø10 bore 0.13 W and 0.66 W (Gaussian *estimate*). Light landing between the collimator's aperture and the bore still reaches the housing | **Proposed**, with rank 10 |
+| 17 | **A return ring under the collimator:** an annular plate on the port face, bore Ø12, bare or blasted aluminum or copper, carrying rank 10's collimator thermocouple | takes most of the "port and collimator housing" light off IPG's collimator face, onto a lab part we can size, cool and watch ([`sim/run_ring.py`](sim/run_ring.py), [`out/ring.json`](out/ring.json); uncoated, hatch rule). The worst point on the collimator's face falls from 58 to 8.5 W with the head level (28 → 3.7 W averaged over the plate's front), from 34 to 5.7 W at 1° and from 20 to 3.8 W at 3°. A Ø10 bore takes all of it; Ø15 leaves 18 W (level). The core and cladding don't change: no light bound for the fiber end crosses the port face outside Ø10 | about $50 for a turned ring (*estimate*) | One more part in the input path, to center on the forward beam: a Ø12 bore clips 0.004 W of a centered 5 mm (1/e²) beam at 400 W and 0.03 W at 1 mm off center; a Ø10 bore 0.13 W and 0.66 W (`ring.json` `forward_clip`). The ring takes up to 56 W at one point while lasing (31 W at 1°), so it must be sunk into the port block | **Proposed**, with rank 10 |
 
 **How to check the head tilt's sign (rank 9), before any power.** "The right way" leans every chief ray further
 outward: toward +y, the plate's side, away from the nozzle (the lens axis sits 30 mm toward −y). This follows from how
@@ -1106,7 +1107,7 @@ Also:
 - [`out/`](out/): their tables:
   - `returns.json`, `powder.json`, `pool.json`, `pool_direction.json`, `pool_ripple.json`,
     `pool_ripple_tilt1.json`, `core_maps.npz`, `cladding.json`;
-  - `stray.json`, `stray_map_*.npz`, `thermal.json`, `wedge.json`;
+  - `stray.json`, `stray_map_*.npz`, `thermal.json`, `wedge.json`, `ring.json`;
   - `sensitivity.json`, `design.json`;
 - [`img/`](img/): `core_map.png`, `pool_direction.png`, `pool_ripple.png`, `tilt_sweep.png`, `stray_parts.png`,
   `stray_map.png`, `design_steps.png`;
@@ -1131,6 +1132,9 @@ Also:
 - A wedged window: its ghosts traced through the glass, and its lean of the beam (§10.6). Head tilts of 0.5°, 1°
   and 3° both ways, against the smooth pool (§10.4).
 - A damage table that separates known limits from data gaps (§10.7).
+- A return ring under the collimator, traced through the same pools: a Ø12 bore cuts the worst light on IPG's
+  collimator face from 58 to 8.5 W and touches neither the core's nor the cladding's share (§10.8, rank 17). And a
+  guide-beam check of the head tilt's sign (§10.8).
 - A search over 200 design combinations, with head tilts of 1° and 3° both ways, ranked as built and by the
   worse of the two tilt signs; a ranked list of 17 changes (§10.8); and the worst cases left (§10.9).
 - **Changes made:**

@@ -457,9 +457,12 @@ def trace_return(cfg: Config, p, d, phi1, phi2):
     d5 = reflect(d4, nF[None, :])                     # going +z to the port and the collimator
     # port bore and the collimator lens's clear aperture
     zc = Z_MIR + PORT_B + COLL_ABOVE_PORT
+    port_h = np.full((len(hf), 2), np.nan)
     for zz, rr in ((Z_MIR + PORT_B, cfg.r_port), (zc, cfg.r_coll)):
         t = (zz - hf[:, 2]) / d5[:, 2]
         q = hf + t[:, None] * d5
+        if zz == Z_MIR + PORT_B:      # where each ray still going crosses the port face (run_ring.py's return ring)
+            port_h[alive] = np.stack([q[:, 0] - xf, q[:, 1] - cX[1]], -1)[alive]
         bad = alive & (np.hypot(q[:, 0] - xf, q[:, 1] - cX[1]) > rr)
         where[bad] = 9
         alive &= ~bad
@@ -471,7 +474,7 @@ def trace_return(cfg: Config, p, d, phi1, phi2):
     ang = np.stack([d5[:, 0], d5[:, 1]], -1) / d5[:, 2:3]
     fib_x = cfg.fc * ang
     fib_th = -h / cfg.fc
-    return dict(bin=where, T=T, on_Y=on_Y, on_X=on_X, fib_x=fib_x, fib_th=fib_th, coll_h=h)
+    return dict(bin=where, T=T, on_Y=on_Y, on_X=on_X, fib_x=fib_x, fib_th=fib_th, coll_h=h, port_h=port_h)
 
 
 def forward_rays(cfg: Config, phi1, phi2, n, rng, m2=M2):
