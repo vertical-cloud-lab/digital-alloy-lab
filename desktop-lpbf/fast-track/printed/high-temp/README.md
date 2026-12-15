@@ -87,7 +87,8 @@ lamp and the oven are estimates.
 
 Bambu PPS-CF and Polymaker PPS-GF20 on the left hotend's 0.4 mm hardened nozzle, dried on the H2D's bed first,
 with PC and PETG from the lab's stock as controls. Sizes and loads are in
-[`details.md`](details.md#coupons-to-print-now).
+[`details.md`](details.md#coupons-to-print-now), and STL files for every coupon, each in its print orientation, are
+in [`coupons/`](coupons/) (from [`coupons.py`](coupons.py)).
 
 | # | Coupon | Decides |
 |---|---|---|
@@ -106,6 +107,7 @@ with PC and PETG from the lab's stock as controls. Sizes and loads are in
 | [`details.md`](details.md) | the long filament table, ways around the old limits, the CalculiX tables, the rescreen, the full coupon table, done and not done |
 | [`fea_coated.py`](fea_coated.py) | the CalculiX reruns with surface variants; writes `out/fea_coated.*` |
 | [`rescreen.py`](rescreen.py) | the rescreen of the 62 pieces and the bill changes; writes `out/rescreen.*` and `out/bill_changes.*` |
+| [`coupons.py`](coupons.py), [`coupons/`](coupons/) | the coupons as STL files, ready to slice |
 | [`sources/filaments-h2d.csv`](sources/filaments-h2d.csv) | 63 filaments with H2D settings, properties, prices and sources |
 | [`edison/`](edison/) | two Edison literature answers with every artifact |
 
