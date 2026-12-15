@@ -866,8 +866,10 @@ answer, reference list and full trajectory:
   university lab from 70 % to 69 % and left FT-1 unchanged. A last check of that update found four smaller
   items (a stale 2.4, two point counts, the review count), all fixed. A field-count check had already found
   two rows of `model-inputs.csv` split by unquoted commas (the numbers were unaffected); the model now refuses
-  rows with too many or too few fields. All 162 links were checked on 2026-12-15: 142 open, and the rest are
-  publisher bot checks or pages already marked blocked in `facilities.csv`.
+  rows with too many or too few fields. All 162 links were checked again at about 08:40 UTC on 2026-12-15: 137
+  open, 22 behind bot checks or blocks on automated access (mostly publishers; also Cloudflare-protected
+  sites, the SEC and the Department of Labor), 2 gone (404, both in `facilities.csv`) and 1 not responding
+  (the NAU report, read earlier).
 
 **Not done**
 
