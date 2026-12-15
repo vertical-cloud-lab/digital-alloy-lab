@@ -99,7 +99,7 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
 
 The live description has slip 4 too ("BYU student and shop time is not counted"). It was made by
 [`describe.py`](describe.py) and is kept as [`description.md`](description.md), and its links point to a commit from
-before these errata. [`description_errata.txt`](description_errata.txt) (about 1,500 characters) is ready to append
+before these errata. [`description_errata.txt`](description_errata.txt) (about 1,700 characters) is ready to append
 to it. A session with the channel's full token can append it with `videos.update` and upload the captions.
 
 ## What is here

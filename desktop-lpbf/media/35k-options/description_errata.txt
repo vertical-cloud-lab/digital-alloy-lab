@@ -1,4 +1,4 @@
-Corrections, found after upload (each with its source: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/cf4767968392/desktop-lpbf/media/35k-options/README.md#errata)
+Corrections, found after upload (each with its source: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/f4bbab6174f5/desktop-lpbf/media/35k-options/README.md#errata)
 0:00 and above: BYU shop time is not counted, except PF Manufacturing Shop's wire EDM for design C ($370-637), which bills by the hour.
 0:36: in K, the laser and its cooling are the fourth-largest block (about $4,500). Safety (about $7,000) is bigger.
 0:36 and 5:41: students and the Prototyping Lab make most of the machined pieces. Counting the flat ones, most made pieces go outside (C: 18 at BYU, 30 outside).
