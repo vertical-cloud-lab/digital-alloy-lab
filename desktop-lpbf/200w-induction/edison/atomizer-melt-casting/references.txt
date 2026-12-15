@@ -1,0 +1,83 @@
+1. (senadheera2005foundationsandpractical pages 77-82): Thushanthi D. A. A. Senadheera. Foundations and practical aspects of synthesis of aluminum alloys emphasis on grain refinement. Other, Jan 2005. URL: https://doi.org/10.11575/prism/626, doi:10.11575/prism/626. This article has 0 citations.
+
+2. (rudolph2013boronnitriderelease pages 1-4): Stephan Rudolph. Boron nitride release coatings. ArXiv, pages 163-170, Sep 2013. URL: https://doi.org/10.1002/9781118806364.ch16, doi:10.1002/9781118806364.ch16. This article has 13 citations.
+
+3. (rudolph2013boronnitriderelease pages 4-7): Stephan Rudolph. Boron nitride release coatings. ArXiv, pages 163-170, Sep 2013. URL: https://doi.org/10.1002/9781118806364.ch16, doi:10.1002/9781118806364.ch16. This article has 13 citations.
+
+4. (dobatkin1995structureofrapidly pages 1-4): V. I. Dobatkin, V. I. Elagin, and V. M. Fedorov. Structure of rapidly solidified aluminum alloys. Advanced Performance Materials, 2:89-98, Mar 1995. URL: https://doi.org/10.1007/bf00711654, doi:10.1007/bf00711654. This article has 11 citations.
+
+5. (vandersluis2021influenceofsolidification pages 28-34): Eli Vandersluis. Influence of solidification parameters on the thermal conductivity of cast a319 aluminum alloy. ArXiv, May 2021. URL: https://doi.org/10.32920/ryerson.14660751, doi:10.32920/ryerson.14660751. This article has 14 citations.
+
+6. (vandersluis2021influenceofsolidification pages 88-94): Eli Vandersluis. Influence of solidification parameters on the thermal conductivity of cast a319 aluminum alloy. ArXiv, May 2021. URL: https://doi.org/10.32920/ryerson.14660751, doi:10.32920/ryerson.14660751. This article has 14 citations.
+
+7. (jedynak2024processabilityofaluminummatrix pages 1-3): A JEDYNAK, S HÄRTEL, and R PIPPIG. Processability of aluminum-matrix composite (amc) by ultrasonic powder atomization. Materials Research Proceedings, 41:156-163, May 2024. URL: https://doi.org/10.21741/9781644903131-17, doi:10.21741/9781644903131-17. This article has 2 citations.
+
+8. (scott1974theeffectof pages 1-2): M. G. Scott. The effect of a glass substrate on cooling rate in splat-quenching. Journal of Materials Science, 9:1372-1374, Aug 1974. URL: https://doi.org/10.1007/bf00551858, doi:10.1007/bf00551858. This article has 16 citations and is from a peer-reviewed journal.
+
+9. (khajeh2011permeabilityofhypoeutectic pages 56-62): Ehsan Khajeh. Permeability of hypoeutectic aluminum alloys. ArXiv, Jan 2011. URL: https://doi.org/10.14288/1.0072022, doi:10.14288/1.0072022. This article has 1 citations.
+
+10. (jacobson1994rapidsolidificationprocessing pages 5-7): Loren A. Jacobson and Joanna McKittrick. Rapid solidification processing. Materials Science & Engineering R-reports, 11:355-408, Mar 1994. URL: https://doi.org/10.1016/0927-796x(94)90022-1, doi:10.1016/0927-796x(94)90022-1. This article has 173 citations.
+
+11. (jacobson1994rapidsolidificationprocessing pages 21-23): Loren A. Jacobson and Joanna McKittrick. Rapid solidification processing. Materials Science & Engineering R-reports, 11:355-408, Mar 1994. URL: https://doi.org/10.1016/0927-796x(94)90022-1, doi:10.1016/0927-796x(94)90022-1. This article has 173 citations.
+
+12. (gitzhofer2021provenantiwettingproperties pages 1-2): François Gitzhofer, James Aluha, Pierre-Olivier Langlois, Faranak Barandehfard, Thabang A. Ntho, and Nicolas Abatzoglou. Proven anti-wetting properties of molybdenum tested for high-temperature corrosion-resistance with potential application in the aluminum industry. Materials, 14:5355, Sep 2021. URL: https://doi.org/10.3390/ma14185355, doi:10.3390/ma14185355. This article has 5 citations.
+
+13. (gitzhofer2021provenantiwettingproperties pages 19-21): François Gitzhofer, James Aluha, Pierre-Olivier Langlois, Faranak Barandehfard, Thabang A. Ntho, and Nicolas Abatzoglou. Proven anti-wetting properties of molybdenum tested for high-temperature corrosion-resistance with potential application in the aluminum industry. Materials, 14:5355, Sep 2021. URL: https://doi.org/10.3390/ma14185355, doi:10.3390/ma14185355. This article has 5 citations.
+
+14. (gitzhofer2021provenantiwettingproperties pages 13-15): François Gitzhofer, James Aluha, Pierre-Olivier Langlois, Faranak Barandehfard, Thabang A. Ntho, and Nicolas Abatzoglou. Proven anti-wetting properties of molybdenum tested for high-temperature corrosion-resistance with potential application in the aluminum industry. Materials, 14:5355, Sep 2021. URL: https://doi.org/10.3390/ma14185355, doi:10.3390/ma14185355. This article has 5 citations.
+
+15. (US11938557B2 pages 16-18): Lukasz ZRODOWSKI. Sonotrode for processing of liquid metals and a method for processing of liquid …. Patent (WO,EP,US,CN,JP,KR,PL), 2024.
+
+16. (US11938557B2 pages 10-12): Lukasz ZRODOWSKI. Sonotrode for processing of liquid metals and a method for processing of liquid …. Patent (WO,EP,US,CN,JP,KR,PL), 2024.
+
+17. (EP3766610A1 pages 1-2): Konrad KACZYNSKI. Sonotrode for ultrasonic atomization of metals and their alloys. Patent (EP,PL), 2021.
+
+18. (EP4678310A1 pages 30-32): Lukasz ZRODOWSKI. Method, device, and computer program product for ultrasonic treatment of …. Patent (WO,EP), 2026.
+
+19. (muller2023usingultrasonicatomization pages 6-8): Vinzenz Müller, Janek Maria Fasselt, Tobias Kruse, Christian Klötzer, Rafael Kleba-Ehrhardt, Tomasz Choma, Max Biegler, and Michael Rethmeier. Using ultrasonic atomization to recycle aluminium bronze chips for additive laser directed energy deposition. IOP Conference Series: Materials Science and Engineering, 1296:012036, Dec 2023. URL: https://doi.org/10.1088/1757-899x/1296/1/012036, doi:10.1088/1757-899x/1296/1/012036. This article has 9 citations.
+
+20. (ekaputra2026coarseningandcreepbehavior pages 4-6): CN Ekaputra, E Senvardarli, and C Leinenbach. Coarsening-and creep behavior of supersaturated al-zr-x (x= mn, cr, v, mo, w) alloys processed by laser powder-bed fusion. Unknown journal, 2026.
+
+21. (smalcerz2021kineticsofzinc pages 4-7): Albert Smalcerz, Bartosz Wecki, Leszek Blacha, Jerzy Labaj, Maciej Jodkowski, and Adrian Smagor. Kinetics of zinc evaporation from aluminium alloys melted using vim and ism technologies. Materials, 14:6641, Nov 2021. URL: https://doi.org/10.3390/ma14216641, doi:10.3390/ma14216641. This article has 10 citations.
+
+22. (smalcerz2022eliminationofzinc pages 1-2): A. Smalcerz, L. Blacha, B. Węcki, D.G. Desisa, J. Łabaj, and M. Jodkowski. Elimination of zinc from aluminum during remelting in an vacuum induction furnace. Archives of Foundry Engineering, pages 11-18, Jan 2022. URL: https://doi.org/10.24425/afe.2022.140231, doi:10.24425/afe.2022.140231. This article has 2 citations.
+
+23. (ciftcli2025alloydevelopmentfrom pages 1-3): Jakub Ciftcli, Tomasz Choma, Bartosz Morończyk, Bartosz Kalicki, Filip Puchalski, and Łukasz Żrodowski. Alloy development from sustainable materials – close-loop of materials using ultrasonic atomization. Journal of the Japan Society of Powder and Powder Metallurgy, 72:S729-S735, Mar 2025. URL: https://doi.org/10.2497/jjspm.15e-sis13-03, doi:10.2497/jjspm.15e-sis13-03. This article has 8 citations.
+
+24. (ciftcli2025alloydevelopmentfrom pages 3-6): Jakub Ciftcli, Tomasz Choma, Bartosz Morończyk, Bartosz Kalicki, Filip Puchalski, and Łukasz Żrodowski. Alloy development from sustainable materials – close-loop of materials using ultrasonic atomization. Journal of the Japan Society of Powder and Powder Metallurgy, 72:S729-S735, Mar 2025. URL: https://doi.org/10.2497/jjspm.15e-sis13-03, doi:10.2497/jjspm.15e-sis13-03. This article has 8 citations.
+
+25. (ukabhai2025investigationofalcu pages 3-7): Kiyaasha Dyal Ukabhai, Donald Mkhonto, and Maje Phasha. Investigation of al-cu using different preparation methods on the amazemet repowder machine. MATEC Web of Conferences, 417:03001, Jan 2025. URL: https://doi.org/10.1051/matecconf/202541703001, doi:10.1051/matecconf/202541703001. This article has 1 citations.
+
+26. (ukabhai2025investigationofalcu pages 1-3): Kiyaasha Dyal Ukabhai, Donald Mkhonto, and Maje Phasha. Investigation of al-cu using different preparation methods on the amazemet repowder machine. MATEC Web of Conferences, 417:03001, Jan 2025. URL: https://doi.org/10.1051/matecconf/202541703001, doi:10.1051/matecconf/202541703001. This article has 1 citations.
+
+27. (ukabhai2025investigationofalcu pages 7-10): Kiyaasha Dyal Ukabhai, Donald Mkhonto, and Maje Phasha. Investigation of al-cu using different preparation methods on the amazemet repowder machine. MATEC Web of Conferences, 417:03001, Jan 2025. URL: https://doi.org/10.1051/matecconf/202541703001, doi:10.1051/matecconf/202541703001. This article has 1 citations.
+
+28. (liu2004thedurabilityof pages 3-4): B. Liu, J.H. Edgar, Z. Gu, D. Zhuang, B. Raghothamachar, M. Dudley, A. Sarua, Martin Kuball, and H. M. Meyer III. The durability of various crucible materials for aluminum nitride crystal growth by sublimation. Mrs Internet Journal of Nitride Semiconductor Research, Jan 2004. URL: https://doi.org/10.1557/s1092578300000417, doi:10.1557/s1092578300000417. This article has 39 citations and is from a peer-reviewed journal.
+
+29. (mikolajczak2025assessmentofthermal pages 9-11): P. Mikolajczak. Assessment of thermal conditions by slow solidification in al alloys and the facility. Archives of Foundry Engineering, Apr 2025. URL: https://doi.org/10.24425/afe.2025.153788, doi:10.24425/afe.2025.153788. This article has 3 citations.
+
+30. (dobatkin1995structureofrapidly pages 4-7): V. I. Dobatkin, V. I. Elagin, and V. M. Fedorov. Structure of rapidly solidified aluminum alloys. Advanced Performance Materials, 2:89-98, Mar 1995. URL: https://doi.org/10.1007/bf00711654, doi:10.1007/bf00711654. This article has 11 citations.
+
+31. (gitzhofer2021provenantiwettingproperties pages 10-13): François Gitzhofer, James Aluha, Pierre-Olivier Langlois, Faranak Barandehfard, Thabang A. Ntho, and Nicolas Abatzoglou. Proven anti-wetting properties of molybdenum tested for high-temperature corrosion-resistance with potential application in the aluminum industry. Materials, 14:5355, Sep 2021. URL: https://doi.org/10.3390/ma14185355, doi:10.3390/ma14185355. This article has 5 citations.
+
+32. (gitzhofer2021provenantiwettingproperties pages 18-19): François Gitzhofer, James Aluha, Pierre-Olivier Langlois, Faranak Barandehfard, Thabang A. Ntho, and Nicolas Abatzoglou. Proven anti-wetting properties of molybdenum tested for high-temperature corrosion-resistance with potential application in the aluminum industry. Materials, 14:5355, Sep 2021. URL: https://doi.org/10.3390/ma14185355, doi:10.3390/ma14185355. This article has 5 citations.
+
+33. (US11938557B2 pages 7-10): Lukasz ZRODOWSKI. Sonotrode for processing of liquid metals and a method for processing of liquid …. Patent (WO,EP,US,CN,JP,KR,PL), 2024.
+
+34. (dodge2026ultrasonicatomizationof pages 2-4): Brendon S. Dodge, Suyash Niraula, Naiyer Shokri, Justin D. Gillham, and Thomas A. Berfield. Ultrasonic atomization of a refractory high-entropy alloy tizrnbhfta for additive manufacturing. Jul 2026. URL: https://doi.org/10.3390/powders5030025, doi:10.3390/powders5030025. This article has 4 citations.
+
+35. (US11938557B2 pages 4-7): Lukasz ZRODOWSKI. Sonotrode for processing of liquid metals and a method for processing of liquid …. Patent (WO,EP,US,CN,JP,KR,PL), 2024.
+
+36. (EP4678310A1 pages 12-14): Lukasz ZRODOWSKI. Method, device, and computer program product for ultrasonic treatment of …. Patent (WO,EP), 2026.
+
+37. (sojoodi2025integrationofcircular pages 18-19): Mahyar Sojoodi, Alireza Behvar, Harsh Bajaj, Shiva Mohajerani, Saeedeh Vanaei, Nasrin Taheri Andani, Anwar Algamal, Fatemeh Ghasemibojd, Mahsa Beyk Khorasani, Ahu Celebi, and Mohammad Elahinia. Integration of circular economy into metal additive manufacturing: a review of ultrasonic plasma atomization for producing virgin and recycled niti powder. Shape Memory and Superelasticity, 12:5-45, Oct 2025. URL: https://doi.org/10.1007/s40830-025-00589-y, doi:10.1007/s40830-025-00589-y. This article has 11 citations.
+
+38. (zach2023sphericalpowderscontrol pages 4-4): Michael Zach, Dane Brashear, Jonah Duran, Łukasz Żrodowski, Bartosz Kalicki, Tomasz Choma, Marcin Sołowiow, and Steven Adler. Spherical powders: control over the size and morphology of powders for additive manufacturing and enriched stable isotope nuclear targets. EPJ Web of Conferences, 285:03002, Jan 2023. URL: https://doi.org/10.1051/epjconf/202328503002, doi:10.1051/epjconf/202328503002. This article has 10 citations and is from a peer-reviewed journal.
+
+39. (rudolph2013boronnitriderelease pages 7-8): Stephan Rudolph. Boron nitride release coatings. ArXiv, pages 163-170, Sep 2013. URL: https://doi.org/10.1002/9781118806364.ch16, doi:10.1002/9781118806364.ch16. This article has 13 citations.
+
+40. (smalcerz2022eliminationofzinc pages 5-7): A. Smalcerz, L. Blacha, B. Węcki, D.G. Desisa, J. Łabaj, and M. Jodkowski. Elimination of zinc from aluminum during remelting in an vacuum induction furnace. Archives of Foundry Engineering, pages 11-18, Jan 2022. URL: https://doi.org/10.24425/afe.2022.140231, doi:10.24425/afe.2022.140231. This article has 2 citations.
+
+41. (ekaputra2026coarseningandcreepbehavior pages 1-4): CN Ekaputra, E Senvardarli, and C Leinenbach. Coarsening-and creep behavior of supersaturated al-zr-x (x= mn, cr, v, mo, w) alloys processed by laser powder-bed fusion. Unknown journal, 2026.
+
+42. (US20250084505A1 pages 46-49): Federico Bosio. High strength aluminium alloys containing silicon and copper for use in …. Patent (WO,EP,US), 2025.

@@ -1,0 +1,161 @@
+"""How much LPBF-size powder one rePOWDER run gives of a new aluminum composition, and how many 200 W tests it feeds
+(issue 450, the rePOWDER redo).
+
+Inputs, each with its basis (also written to the JSON):
+  - Published size distributions of ultrasonically atomized aluminum. Singh et al. 2025 (arXiv 2510.06446, Johns
+    Hopkins) ran pure Al, Al-13Si, Al-33Cu and Al-33Mg on an AMAZEMET induction module with a BN-coated graphite
+    crucible, a stopper ("sealing rod") and an overpressure pour onto a carbon-fiber-composite plate on a 60 kHz
+    sonotrode. They report D10/D50/D90 by laser diffraction after sieving off particles and flakes over 300 um, and
+    "approximately 80-90 % by weight" of the run under 300 um. Yankin et al. 2025 (Sci. Rep.,
+    doi:10.1038/s41598-025-06086-7) atomized AlSi12 wire with an arc on a 35 kHz ATO Lab+ (not a rePOWDER): D10
+    38.7-44.7, D50 52.3-54.7, D90 66.4-72.7 um over seven parameter sets.
+  - AMAZEMET's own d50 by sonotrode frequency (rePOWDER page, read 2026-12-15): 20 kHz 80-100 um, 40 kHz 45-60 um,
+    60 kHz 35-45 um, and "up to 80 %" of the powder usable.
+  - Lang's capillary-wave relation, d50 = 0.34 lambda with lambda = (8 pi sigma / (rho f^2))^(1/3) (Lang 1962,
+    J. Acoust. Soc. Am. 34, 6, doi:10.1121/1.1909020), with liquid Al near its melting point: sigma 0.87 N/m (range
+    0.80-0.91 across Al alloys and oxide states, estimate) and rho 2375 kg/m3 (handbook value for liquid Al at
+    660 C).
+  - Charge masses: see CHARGES below (each with its basis).
+
+Model: each distribution is a split lognormal through its three quantiles (sigma below the median from D10/D50,
+above it from D50/D90), so it passes exactly through the reported D10, D50 and D90; the mass fraction in a size cut is
+then the difference of the two CDF values. This is an interpolation, not a fit to the full curve, and the tails
+(under D10, over D90) are the least certain part.
+
+Run:  python desktop-lpbf/200w-induction/models/atomizer_powder.py
+Writes desktop-lpbf/200w-induction/out/atomizer_powder.json
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE.parent / "out"
+
+Z90 = 1.2815515655446004          # standard normal quantile at 0.90
+
+
+def phi(z):
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+class SplitLogNormal:
+    """A volume (mass) distribution through D10, D50 and D90 exactly."""
+
+    def __init__(self, d10, d50, d90):
+        self.d10, self.d50, self.d90 = d10, d50, d90
+        self.s_lo = math.log(d50 / d10) / Z90
+        self.s_hi = math.log(d90 / d50) / Z90
+
+    def cdf(self, d):
+        if d <= 0:
+            return 0.0
+        z = math.log(d / self.d50)
+        return phi(z / (self.s_lo if z < 0 else self.s_hi))
+
+    def frac(self, lo, hi):
+        return max(0.0, self.cdf(hi) - self.cdf(lo))
+
+
+# Published distributions (um). Singh's are of the under-300 um powder; Yankin's are as reported.
+PSDS = {
+    "pure Al, 60 kHz (Singh 2025)": dict(d=(42.0, 70.0, 159.0), basis="arXiv 2510.06446 Table 1; rePOWDER-type "
+                                         "induction module, BN-coated graphite crucible, CFC plate, 60 kHz"),
+    "Al-13Si, 60 kHz (Singh 2025)": dict(d=(44.0, 80.0, 162.0), basis="arXiv 2510.06446 Table 1"),
+    "Al-33Cu, 60 kHz (Singh 2025)": dict(d=(45.0, 91.0, 194.0), basis="arXiv 2510.06446 Table 1"),
+    "Al-33Mg, 60 kHz (Singh 2025)": dict(d=(66.0, 128.0, 230.0), basis="arXiv 2510.06446 Table 1"),
+    "AlSi12, 35 kHz arc-wire (Yankin 2025), finest set": dict(d=(38.7, 52.3, 66.4), basis="doi:10.1038/s41598-025-"
+                                                              "06086-7, ranges over seven sets; not a rePOWDER"),
+    "AlSi12, 35 kHz arc-wire (Yankin 2025), coarsest set": dict(d=(44.7, 54.7, 72.7), basis="as above"),
+}
+SINGH_YIELD_SUB300 = (0.80, 0.90)    # "approximately 80-90 % by weight" under 300 um (Singh 2025, section 2.1)
+
+CUTS_UM = {"15-63": (15.0, 63.0), "20-63": (20.0, 63.0), "15-45": (15.0, 45.0), "under 45": (0.0, 45.0),
+           "45-106 (DED-type)": (45.0, 106.0)}
+
+# Lang's relation for liquid aluminum
+SIGMA_AL = 0.87       # N/m near the melting point (estimate within 0.80-0.91)
+SIGMA_RANGE = (0.80, 0.91)
+RHO_AL_LIQ = 2375.0   # kg/m3 at 660 C (handbook value)
+FREQS_KHZ = (20.0, 35.0, 40.0, 60.0, 80.0)
+VENDOR_D50 = {20.0: (80.0, 100.0), 40.0: (45.0, 60.0), 60.0: (35.0, 45.0)}   # AMAZEMET rePOWDER page, 2026-12-15
+
+
+def lang_d50_um(f_khz, sigma=SIGMA_AL, rho=RHO_AL_LIQ):
+    f = f_khz * 1e3
+    lam = (8.0 * math.pi * sigma / (rho * f * f)) ** (1.0 / 3.0)
+    return 0.34 * lam * 1e6
+
+
+# Powder a 200 W test uses (estimates from geometry; packing 0.5 of the alloy's 2.7 g/cm3 in a spread layer).
+RHO_SOLID = 2.70      # g/cm3
+PACK = 0.50           # spread-layer packing fraction (estimate; LPBF beds run about 0.4-0.6)
+
+
+def layer_mass_g(area_mm2, spread_um, pack=PACK, rho=RHO_SOLID):
+    return area_mm2 * spread_um * 1e-3 * 1e-3 * pack * rho
+
+
+TESTS = {
+    # name: (mass of powder the test consumes, g; how it was estimated)
+    "one 60 um spread layer on a 20 x 20 mm hot-block face": (layer_mass_g(400.0, 60.0), "400 mm2 x 60 um x 0.5 x 2.7"),
+    "one 60 um spread layer on a 25 mm round face": (layer_mass_g(math.pi / 4 * 25.0 ** 2, 60.0),
+                                                     "491 mm2 x 60 um x 0.5 x 2.7"),
+    "powder pile a hand spreader pushes across a 25 mm face (5-10x the layer, estimate)": (0.5, "estimate"),
+    "a 10 mm calorimetry cup filled 1 mm deep": (math.pi / 4 * 10.0 ** 2 * 1.0e-3 * PACK * RHO_SOLID,
+                                                 "78.5 mm2 x 1 mm x 0.5 x 2.7"),
+    "FT-1's 25 mm sleeve, one load (fast-track README)": (15.0, "desktop-lpbf/fast-track/README.md: a 25 mm sleeve "
+                                                                  "takes 15 g loads"),
+}
+
+
+def per_run(charge_g, psd, yield_sub300):
+    sub300 = charge_g * yield_sub300
+    return {cut: round(sub300 * psd.frac(*rng), 1) for cut, rng in CUTS_UM.items()}
+
+
+def main(charges):
+    out = dict(inputs=dict(psds={k: v for k, v in PSDS.items()}, singh_yield_sub300=SINGH_YIELD_SUB300,
+                           cuts_um=CUTS_UM, sigma_al=SIGMA_AL, sigma_range=SIGMA_RANGE, rho_al_liq=RHO_AL_LIQ,
+                           vendor_d50_um=VENDOR_D50, packing=PACK, rho_solid=RHO_SOLID, charges=charges))
+    fr = {}
+    for name, p in PSDS.items():
+        s = SplitLogNormal(*p["d"])
+        fr[name] = {cut: round(s.frac(*rng), 3) for cut, rng in CUTS_UM.items()}
+        fr[name]["sigma_lo"] = round(s.s_lo, 3)
+        fr[name]["sigma_hi"] = round(s.s_hi, 3)
+    out["fraction_of_powder_in_cut"] = fr
+    out["lang_d50_um"] = {f"{f:.0f} kHz": dict(
+        d50=round(lang_d50_um(f), 1),
+        d50_range=[round(lang_d50_um(f, SIGMA_RANGE[0]), 1), round(lang_d50_um(f, SIGMA_RANGE[1]), 1)],
+        vendor_d50=VENDOR_D50.get(f)) for f in FREQS_KHZ}
+    out["singh_d50_over_lang_60khz"] = {n: round(PSDS[n]["d"][1] / lang_d50_um(60.0), 2)
+                                        for n in PSDS if "Singh" in n}
+    runs = {}
+    for cname, c in charges.items():
+        runs[cname] = {}
+        for name in PSDS:
+            if "Singh" not in name:
+                continue
+            s = SplitLogNormal(*PSDS[name]["d"])
+            lo = per_run(c["g"], s, SINGH_YIELD_SUB300[0])
+            hi = per_run(c["g"], s, SINGH_YIELD_SUB300[1])
+            runs[cname][name] = {cut: [lo[cut], hi[cut]] for cut in CUTS_UM}
+    out["grams_per_run"] = runs
+    out["test_powder_g"] = {k: dict(g=round(v[0], 3), basis=v[1]) for k, v in TESTS.items()}
+    return out
+
+
+# Charge masses for aluminum in the rePOWDER's crucible: filled in from the lab's records (README section 2.1).
+CHARGES = {
+    "placeholder 200 g Al charge": dict(g=200.0, basis="placeholder until the lab's crucible data are read"),
+}
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    res = main(CHARGES)
+    (OUT / "atomizer_powder.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: res[k] for k in ("fraction_of_powder_in_cut", "lang_d50_um", "singh_d50_over_lang_60khz",
+                                          "test_powder_g")}, indent=1))
