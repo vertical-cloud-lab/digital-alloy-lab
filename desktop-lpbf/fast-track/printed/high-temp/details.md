@@ -51,7 +51,8 @@ What this says:
   10^12 Ω. The ESD grades the H2D prints are PC, PETG, ABS and PA612, none of them high-temperature.
 - **1070 nm:** every carbon-filled grade is sold in black only; carbon black absorbs strongly at 1 µm (Dave 2021,
   [doi:10.3390/polym13050675](https://doi.org/10.3390/polym13050675)). No paper gives a 1070 nm absorptance for
-  natural or glass-filled PPS. The CalculiX runs use 0.9 for bare black grades (an estimate).
+  natural or glass-filled PPS; Polymaker sells PPS-GF20 in a neutral gray "for reduced heat absorption", with no
+  number. The CalculiX runs use 0.9 for bare black grades and 0.6 for the gray (both estimates).
 - **Drying and annealing:** Bambu dries PPS-CF and PPA-CF at 100–140 °C for 8–12 h in an oven, or on a 110–120 °C
   heatbed for 10–12 h, and says the AMS HT (85 °C) may not dry them fully
   ([drying guide](https://wiki.bambulab.com/en/filament-acc/filament/dry-filament)). So the H2D's own bed can dry
@@ -68,7 +69,7 @@ No paper or maker gives creep for a printed grade at the 60–150 °C these part
 
 | Grade | What's published | What it means here |
 |---|---|---|
-| PPS-CF | Creep of molded woven CF/PPS laminates at 40–80 °C, below Tg, in short tests ([Dias 2016](https://doi.org/10.1007/s11043-016-9294-z), [Pierik 2019](https://doi.org/10.1007/s11043-019-09416-1)); physical aging slows it. Nothing above Tg (about 90–100 °C), where creep speeds up | below about 85 °C a printed part should hold its shape; above Tg only a test will say. Annealing to over 50 % crystallinity is the documented way to improve it at 80–90 °C (Edison) |
+| PPS-CF | Creep of molded woven CF/PPS laminates at 40–80 °C, below Tg, in short tests ([Dias 2016](https://doi.org/10.1007/s11043-016-9294-z), [Pierik 2019](https://doi.org/10.1007/s11043-019-09416-1)); physical aging slows it. Nothing above Tg (about 90–100 °C), where creep speeds up | the data stop at 80 °C, below Tg, and are for molded laminates; for a printed part above Tg only a test will say. Annealing to over 50 % crystallinity is the documented way to improve it at 80–90 °C (Edison) |
 | PPS-GF20 | Nothing on creep. Its HDT curves, a 2 K/min ramp, start to bend under 1.8 MPa near 90 °C after a 130 °C anneal (Polymaker's TDS) | as PPS-CF, from about half the modulus |
 | PPA-CF | Nothing on creep, printed or molded. A printed PPA-CF15's modulus falls from 2.44 GPa at 20 °C to 0.40 GPa at 180 °C ([Cigane 2026](https://doi.org/10.3390/polym18121422)) | Tg 85 °C: expect creep above it |
 | PC | Nothing for printed PC above 100 °C | Tg 145 °C, so glassy to about 130 °C, but about a quarter of PPS-CF's stiffness in XY |
