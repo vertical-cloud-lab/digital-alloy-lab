@@ -20,7 +20,7 @@
    back up; each ghost focuses at the mirror image of the plate's focus in its face. Where each ghost's chief ray
    lands, its radius there and its W/cm2, for the slide uncoated / V-coated and the window's NIR II coating, level or
    tilted (slide_tilt, win_tilt in beamline.Config).
--> out/stray.json
+-> out/stray.json, out/stray_map_{polished,blasted}.npz
 """
 from __future__ import annotations
 
@@ -291,7 +291,7 @@ def main():
                          door_holder_mean_Wcm2_max=float(H.max()))
             out["surfaces"][f"{name} k {k2}"] = entry
             if name in ("blasted", "polished") and k2 == 0.58:
-                np.savez_compressed(f"/tmp/stray_map_{name}.npz", xe=xe, ye=ye, H=H)
+                np.savez_compressed(HERE.parent / "out" / f"stray_map_{name}.npz", xe=xe, ye=ye, H=H)
             print(f"{name} k {k2}: " + ", ".join(f"{p.split(' (')[0]} {entry['mean_W'][p]:.1f}/{entry['max_W'][p]:.0f}"
                                                   for p in PARTS if entry['max_W'][p] > 0.5)
                   + f"  [{time.time() - t0:.0f} s]", flush=True)

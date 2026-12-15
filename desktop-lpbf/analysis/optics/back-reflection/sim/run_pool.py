@@ -18,7 +18,7 @@ its shape can send light back along the beam at field points where a level plate
    "cat's eye" of edison/sim-brdf); the flat top's return moves off by 2u like a level plate. The Wigner estimate
    gives the share into the fiber's mode for each part. Geometric optics: the hole is 65 wavelengths wide and 30-260
    deep, so rays are a fair model (diffraction at the rim is left out).
--> out/pool.json
+-> out/pool.json; with --direction, the hatch-direction table out/pool_direction.json
 """
 from __future__ import annotations
 
@@ -149,9 +149,61 @@ def keyhole(quick=False):
     return dict(rows=rows, n_rays=n, note="cavity part retro at any field point; flat-top part only on the axis")
 
 
+def direction_rule():
+    """Worst core watts over every pool shape, by the angle between the scan direction and the outward radial
+    direction at the bed point (0 = scanning straight away from the lens axis, 180 = straight toward it), in bands of
+    distance from the axis: over the T3 blanks (2 mm grid) and near the axis (1 mm grid, r <= 22 mm, for the Ø40 and
+    Ø25 beds and the keep-out). Scan directions every 15 deg. -> out/pool_direction.json"""
+    g = S.Grid(1024, 0.5)
+    axis = np.array(B.Config().axis)
+    Ts = RT.stack_T(B.Config())
+    scale = RT.P_LASER * RT.T_LENS * Ts * R_LIQ * Ts * RT.T_LENS
+    _, _, xy_t3 = RT.plate_grid(2.0)
+    xy_t3 = xy_t3[RT.in_blanks(xy_t3)]
+    _, _, xy_ax = RT.plate_grid(1.0, rect=(axis[0] - 22.0, axis[0] + 22.0, axis[1] - 22.0, axis[1] + 22.0))
+    xy_ax = xy_ax[np.hypot(*(xy_ax - axis).T) <= 22.0]
+    regions = {"t3": (xy_t3, ((16, 20), (20, 25), (25, 30), (30, 40), (40, 50), (50, 81))),
+               "near_axis": (xy_ax, ((0, 2), (2, 4), (4, 6), (6, 8), (8, 10), (10, 12), (12, 14), (14, 16), (16, 18),
+                                     (18, 22)))}
+    angs = np.arange(0, 181, 15)
+    pre = {}
+    for name, (xy, bands) in regions.items():
+        rel = xy - axis
+        pre[name] = dict(r=np.hypot(*rel.T), out_dir=np.degrees(np.arctan2(rel[:, 1], rel[:, 0])),
+                         geos={k: RT.geometry(B.Config(k2=k), xy)["alpha"] for k in KS},
+                         worst=np.zeros((len(bands), len(angs))), bands=bands)
+    for d in (1.0, 2.0, 5.0, 10.0, 20.0):
+        for w in (40.0, 60.0):
+            for L in (0.0, 10.0, 20.0, 40.0):
+                for sd in range(0, 360, 15):
+                    a, eta = S.core_map(g, S.pool_surface(g, d, w, L, sd))
+                    for e in pre.values():
+                        rel_ang = np.abs((sd - e["out_dir"] + 180) % 360 - 180)        # 0..180
+                        ia = np.clip(np.round(rel_ang / 15).astype(int), 0, len(angs) - 1)
+                        for k in KS:
+                            W = scale * S.eta_at(a, eta, e["geos"][k][:, 0], e["geos"][k][:, 1])
+                            for ib, (r0, r1) in enumerate(e["bands"]):
+                                m = (e["r"] >= r0) & (e["r"] < r1)
+                                if m.any():
+                                    np.maximum.at(e["worst"][ib], ia[m], W[m])
+    note = "worst over depth 1-20 um, width 40-60 um, lag 0-40 um, k 0.58-0.86; R liquid 0.88"
+    t3, na = pre["t3"], pre["near_axis"]
+    res = dict(bands_mm=t3["bands"], angle_from_outward_deg=angs.tolist(), worst_W=t3["worst"].tolist(), note=note,
+               near_axis=dict(bands_mm=na["bands"], angle_from_outward_deg=angs.tolist(), worst_W=na["worst"].tolist(),
+                              note="near the axis (1 mm grid, r <= 22 mm): " + note))
+    (HERE.parent / "out" / "pool_direction.json").write_text(json.dumps(res, indent=1) + "\n")
+    for e in (t3, na):
+        for ib, b in enumerate(e["bands"]):
+            print(b, " ".join(f"{v:7.3f}" for v in e["worst"][ib]))
+
+
 def main():
     t0 = time.time()
     quick = "--quick" in sys.argv
+    if "--direction" in sys.argv:
+        direction_rule()
+        print(f"direction rule done in {time.time() - t0:.0f} s")
+        return
     res = dict(conduction=conduction(quick))
     print(f"conduction done {time.time() - t0:.0f} s", flush=True)
     res["keyhole"] = keyhole(quick)
@@ -163,40 +215,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-def direction_rule():
-    """Worst core watts over every pool shape, by the angle between the scan direction and the outward radial
-    direction at the bed point (0 = scanning straight away from the lens axis, 180 = straight toward it), in bands of
-    distance from the axis. Scan directions every 15 deg. -> out/pool_direction.json"""
-    g = S.Grid(1024, 0.5)
-    xs, ys, xy = RT.plate_grid(2.0)
-    xy = xy[RT.in_blanks(xy)]
-    axis = np.array(B.Config().axis)
-    rel = xy - axis
-    r = np.hypot(*rel.T)
-    out_dir = np.degrees(np.arctan2(rel[:, 1], rel[:, 0]))
-    Ts = RT.stack_T(B.Config())
-    scale = RT.P_LASER * RT.T_LENS * Ts * R_LIQ * Ts * RT.T_LENS
-    geos = {k: RT.geometry(B.Config(k2=k), xy)["alpha"] for k in KS}
-    bands = ((16, 20), (20, 25), (25, 30), (30, 40), (40, 50), (50, 81))
-    angs = np.arange(0, 181, 15)
-    worst = np.zeros((len(bands), len(angs)))
-    for d in (1.0, 2.0, 5.0, 10.0, 20.0):
-        for w in (40.0, 60.0):
-            for L in (10.0, 20.0, 40.0):
-                for sd in range(0, 360, 15):
-                    a, eta = S.core_map(g, S.pool_surface(g, d, w, L, sd))
-                    rel_ang = np.abs((sd - out_dir + 180) % 360 - 180)        # 0..180
-                    ia = np.clip(np.round(rel_ang / 15).astype(int), 0, len(angs) - 1)
-                    for k in KS:
-                        W = scale * S.eta_at(a, eta, geos[k][:, 0], geos[k][:, 1])
-                        for ib, (r0, r1) in enumerate(bands):
-                            m = (r >= r0) & (r < r1)
-                            if m.any():
-                                np.maximum.at(worst[ib], ia[m], W[m])
-    res = dict(bands_mm=bands, angle_from_outward_deg=angs.tolist(), worst_W=worst.tolist(),
-               note="worst over depth 1-20 um, width 40-60 um, lag 10-40 um, k 0.58-0.86; R liquid 0.88")
-    (HERE.parent / "out" / "pool_direction.json").write_text(json.dumps(res, indent=1) + "\n")
-    for ib, b in enumerate(bands):
-        print(b, " ".join(f"{v:7.3f}" for v in worst[ib]))

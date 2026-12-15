@@ -34,7 +34,7 @@ OUT = HERE.parent / "out"
 def pool_under_tilt(quick=False):
     """Worst core watts from a smooth melt pool over the T3 blanks, when the optics or the plate are tilted."""
     g = S.Grid(1024, 0.5)
-    xs, ys, xy = RT.plate_grid(2.0 if not quick else 4.0)
+    xs, ys, xy = RT.plate_grid(1.0 if not quick else 4.0)            # 1 mm: the blanks' front edge is at r 16.0
     xy = xy[RT.in_blanks(xy)]
     Ts = RT.stack_T(B.Config())
     scale = RT.P_LASER * RT.T_LENS * Ts * RP.R_LIQ * Ts * RT.T_LENS
@@ -53,7 +53,7 @@ def pool_under_tilt(quick=False):
     worst = {c: 0.0 for c in cases}
     worst_rule = {c: 0.0 for c in cases}
     where = {}
-    shapes = [(d, w, L) for d in (1.0, 2.0, 5.0, 10.0) for w in (40.0, 60.0) for L in (0.0, 20.0, 40.0)]
+    shapes = [(d, w, L) for d in (1.0, 2.0, 5.0, 10.0, 20.0) for w in (40.0, 60.0) for L in (0.0, 10.0, 20.0, 40.0)]
     if quick:
         shapes = shapes[::4]
     for d, w, L in shapes:
@@ -102,7 +102,8 @@ def main():
     kh_moving = max(r["core_cavity_W"] for r in kh if r["lean_deg"] >= 5)
     # tilts: the plate (returns.json) and the pool (here)
     tilt_pool = pool_under_tilt(quick)
-    # the level case two ways (T3 bands by angle in run_pool.py, and per point here): keep the larger
+    # the level case two ways (T3 bands by angle on a 2 mm grid in run_pool.py, and per point on 1 mm here): keep the
+    # larger
     pool_any = max(pool_any, tilt_pool["level"]["worst_W"])
     pool_rule = max(pool_rule, tilt_pool["level"]["worst_with_direction_rule_W"])
     head_plate = {}
