@@ -40,8 +40,9 @@ no maker gives E595 numbers for a filament. Prices were read on 2026-12-15; Bamb
 What this says:
 
 - **PPS is the only high-temperature family the H2D prints within its makers' numbers.** No PEI, PPSU or PEKK is sold
-  as printable at 350 °C or below with a chamber at 65 °C or below. Two sit at the H2D's limits with no margin, and
-  we found no first-hand report of anyone printing PEI, PPSU or PEKK on an H2D.
+  as printable with any margin at a 350 °C nozzle and a 65 °C chamber. Two sit at the H2D's limits (3D4Makers PEI
+  9085, whose nozzle and bed floors are the H2D's maxima, and 3DXTech PEKK-A from 345 °C), and we found no
+  first-hand report of anyone printing PEI, PPSU or PEKK on an H2D.
 - **PPS-GF20 is the one H2D grade that holds a load past 200 °C,** after a 230 °C anneal (HDT 219.6 °C at
   1.8 MPa, a short ramp test). It is grey, not black, and Polymaker says it feeds through the AMS. Its modulus is
   about half PPS-CF's (4.55 against 8.23 GPa in XY), so it gains nothing at the recoater (CalculiX, below). It is on
@@ -65,7 +66,7 @@ What this says:
 | Way around | What it fixes | What it doesn't | Source |
 |---|---|---|---|
 | Aluminum foil tape or white high-temperature paint on the face that sees the bed | Scattered-light heating: a parked arm drops from ~100 to ~60 °C mean | Stiffness (13× softer at 60 °C); the skin fouls with condensate (a fouled white skin, α 0.5, runs 78 °C mean, 95 °C max); tape can peel above its adhesive's rating | [`out/fea_coated.md`](out/fea_coated.md); α and ε are estimates |
-| Annealing (PPS-CF 130 °C, 6 h) | Modulus above Tg (+34 % storage modulus), Tg +8 °C | Shrinkage and warp unknown; needs an oven | Lyu 2024 via Edison |
+| Annealing (CF/PPS 130 °C, 6 h, in Lyu 2024; Bambu gives 180–220 °C for PPS-CF) | Modulus above Tg (+34 % storage modulus), Tg +8 °C | Shrinkage and warp, published only for one PPS-GF20 cube (0.1 % in XY, 0.5 % in Z); needs an oven | Lyu 2024 via Edison; Polymaker's TDS |
 | Metal heat-set inserts | Threads that don't strip or creep out at a bolted joint | The polymer around the insert still creeps above Tg; no published pull-out data for inserts in PPS-CF or PPA-CF | [Edison, printing-annealing-creep](edison/printing-annealing-creep/answer.md) |
 | Conductive or ESD grades | A static path for pieces near powder | Must be measured and grounded; chopped CF may not percolate | [Edison, vacuum-optics-esd](edison/vacuum-optics-esd/answer.md) |
 | Printing only where the flux is low (outside the box, under the bed, behind a shield) | Everything above | Those pieces are already PC (MK-17b, MK-18a) or cheap bent sheet | [`out/rescreen.md`](out/rescreen.md) |
@@ -111,17 +112,19 @@ each piece, whether every reason that kept it metal still holds. Full table: [`o
 
 | Reason (issue 260) | Now | Why |
 |---|---|---|
-| 1. Heat at the 200 °C well blocks | stands | no H2D grade holds a clamp at 200 °C; PPS-CF's Tg is 100 °C and printed grades creep above it |
+| 1. Heat at the 200 °C well blocks | stands, except the slot nozzles | no H2D grade holds a clamp at 200 °C: PPS-CF's Tg is 100 °C, printed grades creep above it, and the best, PPS-GF20 annealed at 230 °C, reaches its 1.8 MPa HDT at 219.6 °C in a short ramp test. The nozzle rerun lifts it for the two slot nozzles |
 | 2. Scattered 1070 nm light | weakened | a clean skin keeps a printed arm near 60 °C; fouled, 78 °C mean and 95 °C max |
-| 3. Stiffness at the recoater blade | stands | 13× softer at 60 °C |
+| 3. Stiffness at the recoater blade | stands | 13× softer at 60 °C (PPS-CF, taped); PPS-GF20 17× |
 | 4. The beam enclosure | stands | a printed polymer can't be the guard for a 300–400 W beam (IEC 60825-4 tests guards by burn-through) |
 | 5. Aluminum powder | stands | the pieces in powder are $1–23 of sheet; a printed one must be measured as dissipative and grounded |
 | 6. Seals and the argon | stands for seals | PPS-CF's 0.05 % water helps pieces that don't seal; FDM still leaks at a seal |
 
 Verdicts that change: **0 of 62**. Fourteen pieces have reason 2 weakened, and each still has another reason
 that stands: stiffness for the hopper arms, carriage brackets and the coaxial plate (MK-08d/e, MK-28d/e, MK-22a);
-heat at the 200 °C blocks and the gas sheet for the slot nozzles and collectors (MK-11a/b, MK-27a/c); and
-aluminum powder for the cord clamps, the stage shield and the overflow cups (MK-08c, MK-28c, MK-12, MK-16, MK-30).
+gas-tightness for the slot nozzles (MK-11a, MK-27a), where the nozzle rerun lifts heat too and spatter and the gas
+sheet also count against a print, and gas-tightness and heat for their collectors (MK-11b, MK-27c), which weren't
+rerun; and aluminum powder for the cord clamps, the stage shield and the overflow cups (MK-08c, MK-28c, MK-12,
+MK-16, MK-30).
 
 ## Coupons to print now
 

@@ -11,8 +11,8 @@ counts it; BYU time is not counted. The full tables are in [`details.md`](detail
 
 - **None of the 62 verdicts changes.** No grade the H2D can print takes over a piece in B, K or C.
   - **PPS is the only high-temperature family the H2D prints** within its makers' numbers (350 °C nozzle, 65 °C
-    chamber). No PEI, PPSU or PEKK is sold as printable there, and we found no report of anyone printing one on an
-    H2D. Bambu's PPS-CF has the highest HDT (264 °C at 0.45 MPa) and the lowest water uptake (0.05 %); molded PPS
+    chamber). No PEI, PPSU or PEKK is sold as printable there with any margin (two sit at its limits), and we found
+    no report of anyone printing one on an H2D. Bambu's PPS-CF has the highest HDT (264 °C at 0.45 MPa) and the lowest water uptake (0.05 %); molded PPS
     has the lowest outgassing we found (ASTM E595 TML 0.13 %, CVCM 0.00 %). Polymaker's PPS-GF20, annealed at
     230 °C, is the one H2D grade that holds a load past 200 °C (HDT 219.6 °C at 1.8 MPa).
   - **A clean reflective skin fixes the heat, not the stiffness.** In aluminum tape or white paint, a printed
@@ -42,11 +42,12 @@ counts it; BYU time is not counted. The full tables are in [`details.md`](detail
 5. **"Carbon-filled" taken as conductive.** Polymaker gives PPS-CF10 over 10^12 Ω, and chopped fiber may not
    percolate ([Edison](edison/vacuum-optics-esd/answer.md)). Near powder, a printed part must be measured and grounded.
 6. **No annealing.** Annealed at 130 °C for 6 h, printed CF/PPS gained 34 % in storage modulus and 8 °C in Tg (Lyu
-   2024, [doi:10.7488/era/4659](https://doi.org/10.7488/era/4659)). It needs an oven, and the shrinkage isn't
-   published.
+   2024, [doi:10.7488/era/4659](https://doi.org/10.7488/era/4659)). It needs an oven, and shrinkage is published
+   only for one 40 mm cube (Polymaker's PPS-GF20: 0.1 % in XY and 0.5 % in Z on a 130 °C anneal).
 7. **How the H2D prints these grades.** PPS-CF wants a 60–90 °C chamber and a 0.6 mm nozzle; the H2D reaches 65 °C
    and this repo uses 0.2 or 0.4 mm, so the 0.4 mm hardened nozzle it is. PPS-CF and PPA-CF print only on the left
-   hotend, no AMS feeds them, and 350 °C degrades PPS (310–340 °C is the window).
+   hotend, no AMS feeds them, and a CF/PPS study saw degradation at 350 °C (310–340 °C is the window;
+   [Edison](edison/printing-annealing-creep/answer.md)).
 8. **Shop hours, not purchases.** Its biggest prize was 15.1 shop hours on the T3 nozzle and collector. PR 436
    counts purchases, and B, K and C make those pieces at BYU from stock or have them cut flat for $1–160.
 
@@ -61,7 +62,7 @@ From the makers' data sheets and listings, read 2026-12-15; every source, and 63
 | Bambu PPS-CF | yes: left hotend, no AMS | 310–340 / 60–90 | 264 / 235 | 100 | 0.05 | $78–130 per 0.75 kg |
 | Polymaker PPS-GF20 | yes, through the AMS (Polymaker) | 310–350 / 25–80 | 236 / 126 annealed at 130 °C; 249 / 220 at 230 °C | 95 | 0.11 | $67.50 per 0.5 kg |
 | Bambu PPA-CF | yes: left hotend, no AMS | 280–310 / 50–80 | 227 / 196 | 85 | 1.30 | $90–150 per 0.75 kg |
-| Bambu PC | yes | 260–280 / 45–60 | 112 / 117 | 145 | 0.25 | $24–40 per kg |
+| Bambu PC | yes | 260–280 / 45–60 | 112 / 117 (the TDS's order; probably swapped) | 145 | 0.25 | $24–40 per kg |
 | PEI 9085 (Intamsys) | no: chamber | 330–390 / 80–150 | 158 / – | 186 | – | $196 per 0.5 kg |
 | PEKK-A (Kimya) | no | 380–400 / 150–160 | – | 159 | – | – |
 | PPSU (Kimya PPSU-S) | no | 365–390 / 210–230 | – / 207 | 224 | – | – |
@@ -110,5 +111,5 @@ with PC and PETG from the lab's stock as controls. The full table, with sizes an
 | [`sources/filaments-h2d.csv`](sources/filaments-h2d.csv) | 63 filaments with H2D settings, properties, prices and sources |
 | [`edison/`](edison/) | two Edison literature answers with every artifact |
 
-Run `python fea_coated.py all` (CalculiX 2.21, gmsh, cadquery; about 10 min on two threads), then
-`python rescreen.py`.
+Run `python fea_coated.py all` (CalculiX 2.21, gmsh, cadquery; about 10 min on two threads) and
+`python fea_coated.py gf20` (PPS-GF20 alone, about 2 min), then `python rescreen.py`.

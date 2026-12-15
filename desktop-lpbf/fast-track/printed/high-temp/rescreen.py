@@ -56,6 +56,11 @@ STATUS = {
     "R6": ("stands for seals", "PPS-CF's 0.05 % water uptake helps non-sealing pieces; FDM still leaks at a seal"),
 }
 
+# Reasons the rescreen weakens for one piece only. Heat: the nozzle rerun (fea_coated.py, MK-27a on its PEEK plate)
+# keeps a taped or white body's exit face at 129-150 C and its lowest 2 mm at 74-107 C, so heat no longer rules out a
+# printed slot nozzle. The collectors (MK-11b, MK-27c) weren't rerun, so heat still stands for them.
+WEAKENED_HERE = {"MK-11a": {"R1"}, "MK-27a": {"R1"}}
+
 # Each piece: (reasons from the issue 260 study, other blockers, new verdict, note). Verdict "unchanged" keeps the
 # issue 260 verdict; anything else replaces it.
 P = {
@@ -88,7 +93,8 @@ P = {
     "MK-11a": (["R2", "R6", "R1"], "spatter on the exit face; the 4 mm slot sets the gas sheet", "unchanged",
                "heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in "
                "B, K and C it is a $9.31 laser-cut piece"),
-    "MK-11b": (["R2", "R6", "R1"], "swallows fume and spatter", "unchanged", "as MK-11a ($7.43)"),
+    "MK-11b": (["R2", "R6", "R1"], "swallows fume and spatter", "unchanged",
+               "not in the nozzle rerun, so heat still stands; in B, K and C a $7.43 laser-cut piece"),
     "MK-12": (["R5", "R2"], "powder falls on it; $22.68 bent 304", "unchanged", ""),
     "MK-15a": (["R3"], "", "unchanged", ""),
     "MK-15b": (["R3"], "7.5-40x softer printed under the rod's O-ring friction", "unchanged", ""),
@@ -110,7 +116,8 @@ P = {
     "MK-27a": (["R2", "R6", "R1"], "spatter; 30 Ø1.5 holes; the slot sets the gas sheet", "unchanged",
                "heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy"),
     "MK-27b": (["R1"], "197-199 C under the nozzle", "unchanged", ""),
-    "MK-27c": (["R2", "R6", "R1"], "takes the fume and spatter", "unchanged", "as MK-27a"),
+    "MK-27c": (["R2", "R6", "R1"], "takes the fume and spatter", "unchanged",
+               "not in the nozzle rerun, so heat still stands"),
     "MK-27d": (["R1"], "", "unchanged", ""),
     "MK-27e": ([], "bought", "unchanged", ""),
     "MK-27f": ([], "bought", "unchanged", ""),
@@ -222,8 +229,9 @@ def main():
     rows = []
     for pid, r in sorted(old.items()):
         reasons, other, new, note = P[pid]
-        standing = [k for k in reasons if STATUS[k][0] != "weakened"]
-        lifted = [k for k in reasons if STATUS[k][0] == "weakened"]
+        here = WEAKENED_HERE.get(pid, set())
+        standing = [k for k in reasons if STATUS[k][0] != "weakened" and k not in here]
+        lifted = [k for k in reasons if STATUS[k][0] == "weakened" or k in here]
         verdict = r["verdict"] if new == "unchanged" else new
         rows.append(dict(piece=pid, name=r["name"], state=r["state"], verdict_issue260=r["verdict"],
                          reasons_issue260="; ".join(REASONS[k] for k in reasons) or "-",

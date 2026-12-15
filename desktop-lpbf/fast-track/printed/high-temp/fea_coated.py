@@ -89,7 +89,8 @@ def merge_rows(results, case, sub, mats):
     new = [dict(r, run=made, mesh_nodes=sub.get("nodes")) for r in sub["rows"]]
     old = [r for r in results.get(case, {}).get("rows", []) if r["material"] not in mats]
     top = {k: v for k, v in sub.items() if k != "rows"}
-    results[case] = dict(results.get(case, {}), **top) if not old else dict(results.get(case, {}))
+    # a run with at least as many rows as it leaves untouched sets the case's mesh size; a partial run doesn't
+    results[case] = dict(results.get(case, {}), **top) if len(new) >= len(old) else dict(results.get(case, {}))
     results[case]["rows"] = old + new
 
 

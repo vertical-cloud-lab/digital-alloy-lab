@@ -41,8 +41,8 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 | MK-09f | flat (metal) | stiffness or precision | - |  | **flat (metal)** |  |
 | MK-10a | keep metal | the beam enclosure (laser guard) | - | the slide's ghosts focus on its wall | **keep metal** |  |
 | MK-10c | keep metal | the beam enclosure (laser guard); stiffness or precision | - | clamps the lens | **keep metal** |  |
-| MK-11a | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | spatter on the exit face; the 4 mm slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in B, K and C it is a $9.31 laser-cut piece |
-| MK-11b | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | swallows fume and spatter | **keep metal** | as MK-11a ($7.43) |
+| MK-11a | keep metal | seal or gas-tightness | scattered 1070 nm light; heat at the 200 C blocks | spatter on the exit face; the 4 mm slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in B, K and C it is a $9.31 laser-cut piece |
+| MK-11b | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | swallows fume and spatter | **keep metal** | not in the nozzle rerun, so heat still stands; in B, K and C a $7.43 laser-cut piece |
 | MK-12 | flat (metal) | aluminum powder (conductive, grounded) | scattered 1070 nm light | powder falls on it; $22.68 bent 304 | **flat (metal)** |  |
 | MK-15a | flat (metal) | stiffness or precision | - |  | **flat (metal)** |  |
 | MK-15b | keep metal | stiffness or precision | - | 7.5-40x softer printed under the rod's O-ring friction | **keep metal** |  |
@@ -61,9 +61,9 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 | MK-24s | keep metal | heat at the 200 C blocks; stiffness or precision | - |  | **keep metal** |  |
 | MK-25 | keep metal | heat at the 200 C blocks | - |  | **keep metal** |  |
 | MK-26 | keep metal | heat at the 200 C blocks | - | the alloy is melted onto them | **keep metal** |  |
-| MK-27a | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | spatter; 30 Ø1.5 holes; the slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy |
+| MK-27a | keep metal | seal or gas-tightness | scattered 1070 nm light; heat at the 200 C blocks | spatter; 30 Ø1.5 holes; the slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy |
 | MK-27b | keep metal | heat at the 200 C blocks | - | 197-199 C under the nozzle | **keep metal** |  |
-| MK-27c | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | takes the fume and spatter | **keep metal** | as MK-27a |
+| MK-27c | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | takes the fume and spatter | **keep metal** | not in the nozzle rerun, so heat still stands |
 | MK-27d | keep metal | heat at the 200 C blocks | - |  | **keep metal** |  |
 | MK-27e | buy | none | - | bought | **buy** |  |
 | MK-27f | buy | none | - | bought | **buy** |  |
