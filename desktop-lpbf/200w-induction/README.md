@@ -37,7 +37,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 
 | Rank | Option | What it tells you | How well it predicts LPBF | Hardware beyond what the lab owns | First result |
 |---:|---|---|---|---|---|
-| **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family. Misses multilayer effects, powder oxide, and liquation in reheated layers | Laser station **$10,500–15,500** (parts.csv rows; the laser is $2,450–2,600 of it). Furnace casting kit **$1,000–3,000** (estimate) | Buttons in 1–2 weeks (estimate). First tracks in 2.5–7 weeks, on the same laser, approval and setup path as FT-0 (2.4–6.9 weeks) |
+| **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family. Misses multilayer effects, powder oxide, and liquation in reheated layers | Laser station **$10,500–15,500** (parts.csv rows; the laser is $2,450–2,600 of it). Furnace casting kit **$1,500–3,000** (search-result prices and estimates) | Buttons in 1–2 weeks (estimate). First tracks in 2.5–7 weeks, on the same laser, approval and setup path as FT-0 (2.4–6.9 weeks) |
 | **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size, and for how cracking changes with preheat. At the matching preheat it cools about half as fast as LPBF | **$500–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
 | **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500** powder kit (parts.csv S13–S21), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
 | **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (estimate) | 4–8 weeks after the station (estimate) |
@@ -281,7 +281,7 @@ mold. As it stands it can only heat and anneal aluminum. These additions let it 
 | A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the crucible freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics | lower the crucible onto a copper block | in the kit |
 | Superheat and time for master alloys | Al-Cu, Al-Si and Al-Mg dissolve at 700–750 °C; Al-10Zr, Al-Cr and Al-Fe need about 800–850 °C for 3–5 min (starting windows from Edison's casting review). Keep the liquid hold to 3–5 min and stay under about 800 °C otherwise, to limit carbide on graphite | add slow-dissolving master alloys first and Mg and Zn last; check for undissolved residue in the sections | none |
 
-The kit comes to **$1,000–3,000** (estimate; [`out/costs.json`](out/costs.json)). The order to commission alloys in
+The kit comes to **$1,500–3,000**: alumina crucibles at $10.95 each (MTI), BN aerosol at $49–77 a can, an Omega KMQXL-062U-12 thermocouple at $79–99 and a KF40 thermocouple feedthrough at $377–426 (AccuGlass), from search results on 2026-12-15, plus estimates for the copper chill, master alloys (quoted on request only) and metallography consumables ([`out/costs.json`](out/costs.json)). The order to commission alloys in
 is easiest first (Edison's [casting review](edison/small-melt-casting/answer.md)): Al-Si and hypoeutectic Al-Ce,
 which have no added Mg or Zn, then Al-Cu and Al-Mn-Cr-Zr, then Al-Mg-Sc-Zr, with Al-Zn-Mg-Cu last.
 
@@ -384,7 +384,7 @@ thermocouple.
 | Item | Cost | Basis |
 |---|---|---|
 | 200 W laser station: L1b laser, L3 scan head, L4 lens, L5b RTC4 card, supplies and cables, L8 window, L9 power check, L10 chiller, PC and Pi I/O, E1 box, S1/S5/S6 interlocks, 3 pairs of S2 eyewear, labels, G1–G4 argon and HEPA, a button fixture | **$10,500–15,500** | parts.csv rows; $2,500–5,500 of it is the rows' own estimates (chiller, PC, safety relay, argon, cables) |
-| Furnace casting kit: crucibles, BN, thermocouple and feedthrough, Cu chill, master alloys, metallography consumables | **$1,000–3,000** | estimate |
+| Furnace casting kit: crucibles, BN, thermocouple and feedthrough, Cu chill, master alloys, metallography consumables | **$1,500–3,000** | search-result prices for the crucibles, BN, thermocouple and feedthrough; estimates for the rest (§4) |
 | Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; not priced |
 
 **Safety**
@@ -432,7 +432,8 @@ overages the material: AlSi10Mg is already overaged as built on a 160 °C platfo
 (Buchbinder et al., J. Laser Appl. 2014, [doi:10.2351/1.4828755](https://doi.org/10.2351/1.4828755)).
 
 **Hardware.** **$500–1,500**: the H2 controller (PID, SSR and an independent limit, $420–650), H3 thermocouples,
-H4b ceramic standoffs, high-temperature cartridge heaters and a drilled block (estimates). FT-0's own heated plate is
+H4b ceramic standoffs, four 3/8 in. cartridge heaters ($28–101 each in search results: Tempco at Zoro, Omega's CIR
+line; check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0's own heated plate is
 built for 200 °C and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate
 block. At 450 °C a 60 mm block loses tens of watts (estimate, as in the plate model), well within four cartridges.
 
@@ -505,8 +506,8 @@ the solenoid (10 %), so it would sit on the susceptor.
 2020, [doi:10.1088/2515-7647/ab7080](https://doi.org/10.1088/2515-7647/ab7080)) was built for TiAl, not Al: a
 carbon-steel susceptor heated to 800 °C with a 960 W, roughly 100 kHz driver.
 
-**Hardware:** **$1,500–4,000** (estimate: coil, a pyrometer or gated thermocouple readout, EMI parts, a sleeve and a
-mount). **Safety:** everything in rank 1, plus RF exposure near the coil, stray metal heating near it, and laser light
+**Hardware:** **$1,500–4,000**: a 2.3 µm pyrometer from $1,080 (Optris CTlaser 3M at Instrumart), plus estimates for
+the coil, EMI parts, a sleeve and a mount. **Safety:** everything in rank 1, plus RF exposure near the coil, stray metal heating near it, and laser light
 through quartz. **Time:** 4–8 weeks after the station (estimate).
 
 **Verdict.** Worth it only above 500 °C, which Al doesn't need, or for very fast heating. Otherwise the hot block
@@ -554,7 +555,7 @@ layers (rank 3) before trusting it.
   A = 0.10, one track warms a 0.12 g disc by about 2 K (estimate);
 - then section across the tracks: width, depth, cracks per mm, pores, cell size, and HV0.05 as lased and aged.
 
-**Budget.** About $11,500–18,000 (station plus casting kit; parts.csv rows and estimates). Add the hot block,
+**Budget.** About $12,000–18,500 (station plus casting kit; parts.csv rows, search-result prices and estimates). Add the hot block,
 $500–1,500, from week 2.
 
 **Who.** One student half time, plus BYU shop time (EB 117) for the fixture and the hot block (estimate).

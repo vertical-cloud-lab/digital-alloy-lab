@@ -246,38 +246,38 @@
  },
  "furnace_casting_kit": {
   "title": "Furnace casting kit: what the furnace needs to melt and cast 10-30 g Al buttons",
-  "low": 950.0,
-  "high": 2820.0,
-  "low_rounded": 1000,
+  "low": 1313.07,
+  "high": 2979.05,
+  "low_rounded": 1500,
   "high_rounded": 3000,
-  "estimate_share_low": 950.0,
-  "estimate_share_high": 2820.0,
+  "estimate_share_low": 650.0,
+  "estimate_share_high": 2000.0,
   "lines": [
    {
-    "id": "estimate",
-    "item": "Alumina crucibles, about 25 mm OD, to sit in the graphite susceptor (10)",
+    "id": "search",
+    "item": "Alumina crucibles, 25 mm OD x 25 mm with lid, to sit in a new graphite susceptor cup (10)",
     "qty": 1,
-    "low": 100.0,
+    "low": 109.5,
     "high": 300.0,
-    "basis": "estimate; or cast in-house from the RTC-60 alumina castable the furnace project already bought (its BOM CONS-4)",
+    "basis": "search result 2026-12-15: MTI EQ-CA-D25H25 $10.95 each (https://mtixtl.com/products/alumina-crucible-high-purity-25-dia-x-25h-mm-8-ml-cylindrical-with-lid-eq-ca-d25h25); high end allows another size or vendor (estimate); or cast in-house from the RTC-60 castable (furnace BOM CONS-4)",
     "url": ""
    },
    {
-    "id": "estimate",
-    "item": "Boron nitride coating spray for graphite and tools",
+    "id": "search",
+    "item": "Boron nitride aerosol for graphite and tools (2 cans)",
     "qty": 1,
-    "low": 50.0,
-    "high": 120.0,
-    "basis": "estimate",
+    "low": 97.9,
+    "high": 154.0,
+    "basis": "search results 2026-12-15: ZYP BN Lubricoat $48.95 at Bullseye Glass (can size not shown); 12 oz BN aerosol $77.00 at Romanoff (https://www.romanoff.com/boron-nitrate-aerosol-spray-12oz.html)",
     "url": ""
    },
    {
-    "id": "estimate",
-    "item": "Type K thermocouple, 1/16 in. Inconel sheath, ungrounded, with a KF40 thermocouple feedthrough",
+    "id": "search",
+    "item": "Type K thermocouple, 1/16 in. Super OMEGACLAD XL sheath, ungrounded (Omega KMQXL-062U-12), and a KF40 thermocouple feedthrough",
     "qty": 1,
-    "low": 150.0,
-    "high": 400.0,
-    "basis": "estimate; reads the solidus and liquidus arrests and the 150-450 C aging range below the pyrometer's ~700 C floor",
+    "low": 455.67,
+    "high": 525.05,
+    "basis": "search results 2026-12-15: KMQXL-062U-12 $78.67 (Newark/DigiKey via an aggregator) to $99.05 (Zoro); AccuGlass 4-pair type K feedthrough on KF40 $377-426 (https://accuglassproducts.com/thermocouple/iso-kf-lf-feedthroughs)",
     "url": ""
    },
    {
@@ -295,7 +295,7 @@
     "qty": 1,
     "low": 300.0,
     "high": 1000.0,
-    "basis": "estimate; prices vary with the vendor and the lot size",
+    "basis": "estimate; no published small-lot price found (American Elements and Heeger Materials quote Al-Zr on request, 2026-12-15)",
     "url": ""
    },
    {
@@ -311,20 +311,20 @@
  },
  "hot_block": {
   "title": "Resistive hot block to 300-500 C under the laser, in argon",
-  "low": 748.59,
-  "high": 1348.59,
+  "low": 741.75,
+  "high": 1432.59,
   "low_rounded": 500,
   "high_rounded": 1500,
-  "estimate_share_low": 260.0,
-  "estimate_share_high": 630.0,
+  "estimate_share_low": 140.0,
+  "estimate_share_high": 310.0,
   "lines": [
    {
-    "id": "estimate",
-    "item": "High-temperature cartridge heaters (4; stainless sheath, rated to 650-760 C)",
+    "id": "search",
+    "item": "Cartridge heaters, 3/8 in. x 2 in., 120 V (4)",
     "qty": 1,
-    "low": 120.0,
-    "high": 320.0,
-    "basis": "estimate; H1's 24 V 50 W printer cartridges ($20-30 each) are the repo's low-temperature equivalent",
+    "low": 113.16,
+    "high": 404.0,
+    "basis": "search results 2026-12-15: Tempco LDC01951 (60 W) $28.29 each at Zoro; Omega CIR high-watt-density 3/8 in. from about $101 (https://in.omega.com/pptst/CIR_38.html); confirm the sheath rating for 450-500 C",
     "url": ""
    },
    {
@@ -459,12 +459,12 @@
  },
  "induction_preheat": {
   "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
-  "low": 1300.0,
+  "low": 1380.0,
   "high": 3950.0,
   "low_rounded": 1500,
   "high_rounded": 4000,
-  "estimate_share_low": 1300.0,
-  "estimate_share_high": 3950.0,
+  "estimate_share_low": 300.0,
+  "estimate_share_high": 950.0,
   "lines": [
    {
     "id": "estimate",
@@ -476,12 +476,12 @@
     "url": ""
    },
    {
-    "id": "estimate",
-    "item": "Short-wavelength pyrometer for 150-1000 C (or gated thermocouple readout)",
+    "id": "search",
+    "item": "Short-wavelength pyrometer, 2.3 um (Optris CTlaser 3M class; the 3ML covers 50-800 C)",
     "qty": 1,
-    "low": 1000.0,
+    "low": 1080.0,
     "high": 3000.0,
-    "basis": "estimate; not quoted",
+    "basis": "search result 2026-12-15: Instrumart lists the CTlaser 3M from $1,080.00 (https://www.instrumart.com/products/45103/optris-ctlaser-3m-infrared-temperature-sensor); high end estimate",
     "url": ""
    },
    {
