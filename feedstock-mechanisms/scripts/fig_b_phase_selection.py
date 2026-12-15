@@ -250,6 +250,7 @@ def main():
     fig.text(0.55 / W, 1 - 11.95 / H, textwrap.fill(
         "Simulation: pycalphad 0.12 and scheil 0.3 with MatCalc's open mc_al v2.032 and mc_ni v2.036 (SHA-256 checked against PR 238). "
         "4047 and 6063 use nominal compositions, since no lot chemistry exists; NAB uses the EDS composition (caliber PR 28). "
+        "A solute mass-balance check passes for 4047, 6063 and NAB but fails for AlSi10Mg (17 % of its Si missing), so its curve is a temperature reference only. "
         "Droplet model: a lumped droplet in still argon with Ranz-Marshall convection, radiation and Scheil latent heat; no "
         "nucleation undercooling. Published heat-transfer models of this kind overpredict measured rates by up to 10× "
         "(Gianoglio 2021, doi:10.1016/j.jallcom.2021.161112). Literature: Trivedi 2003, doi:10.1016/S1359-6454(02)00226-4; "

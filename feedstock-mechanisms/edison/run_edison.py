@@ -18,7 +18,8 @@ from pathlib import Path
 from edison_client import EdisonClient, JobNames, TaskRequest
 
 HERE = Path(__file__).resolve().parent
-IDS_FILE = HERE / "_task_ids.json"
+ROUND = os.environ.get("EDISON_ROUND", "1")  # round 2: the satellite precedent check added at 19:25 UTC
+IDS_FILE = HERE / ("_task_ids.json" if ROUND == "1" else f"_task_ids_round{ROUND}.json")
 TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
 REDACTIONS = [
     (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email redacted]"),
@@ -120,6 +121,24 @@ specifications (for example a maximum O for AlSi10Mg or copper alloy AM powder).
 units and DOIs, and separate measured values from estimates.
 """
 
+Q_PRECEDENT_SATELLITES = CONTEXT + """
+Question (precedent check). Has anyone measured how the fraction of particles carrying satellites (or
+other attached or irregular particles) changes with particle size, for example by sieve class or by
+binned image analysis of many particles, in ultrasonically atomized metal powder, and compared that
+size trend between two or more alloys with different freezing ranges (for example a near-eutectic
+Al-12Si alloy against a long-freezing-range 6063 or a copper alloy such as nickel-aluminum bronze)?
+The lab's own data: in one lot of each alloy, the odds that a particle carries satellites rise about
+5-fold per doubling of size in nickel-aluminum bronze, about 2.7-fold in 6063, and not at all in
+4047. Answer yes or no first, with the closest papers. Then list the closest precedents in (a)
+ultrasonic atomization, (b) gas, water, centrifugal or plasma atomization, (c) models of satellite
+formation (collisions of fine and coarse droplets in the spray, recirculating fines, solidification
+time against flight time), and say exactly how each differs (single alloy or several; which size
+measure; satellites counted how; whether a mechanism such as the coarse droplet staying liquid
+longer was tested). Give DOIs.
+"""
+
+TASKS_ROUND2 = {"precedent_satellites_by_size_across_alloys": (JobNames.PRECEDENT, Q_PRECEDENT_SATELLITES)}
+
 TASKS = {
     "precedent_size_resolved_phase_selection": (JobNames.PRECEDENT, Q_PRECEDENT_PHASE),
     "precedent_size_resolved_oxide_skin": (JobNames.PRECEDENT, Q_PRECEDENT_OXIDE),
@@ -127,6 +146,10 @@ TASKS = {
     "literature_high_size_dependent_solidification": (JobNames.LITERATURE_HIGH, Q_SIZE_SOLIDIFICATION),
     "literature_high_oxide_skin_lpbf": (JobNames.LITERATURE_HIGH, Q_OXIDE_LPBF),
 }
+
+
+if ROUND == "2":
+    TASKS = TASKS_ROUND2
 
 
 def client():
