@@ -207,7 +207,51 @@ def fd_sections():
     plt.close(fig)
 
 
+def kou_cutoff():
+    """Kou's index for binary Al-Si against composition, for three cutoffs, with Hyer's Pandat values and LPBF results."""
+    import kou_index as K
+    C = np.logspace(np.log10(0.15), np.log10(12.4), 500)
+    fig, ax = plt.subplots(figsize=(7.8, 4.4), constrained_layout=True)
+    labels = {0.95: (1.0, 0.0), 0.97: (1.0, 0.0), 0.99: (1.0, 0.0)}
+    for i, cut in enumerate((0.95, 0.97, 0.99)):
+        idx = np.array([K.index_exact(c, cutoff=cut, **K.AL_SI) for c in C])
+        ax.plot(C, idx, color=SLOTS[i], lw=2.0, label=f"cutoff $f_S^{{1/2}}$ = {cut}")
+        cp, ip = K.peak_composition(cut, **K.AL_SI)
+        ax.plot(cp, ip, "o", ms=6.5, mfc=SLOTS[i], mec="white", mew=1.6, zorder=5)
+        ax.annotate(f"{cut}: peak at {cp:.2f} % Si", (cp, ip), xytext=(7, 3), textcoords="offset points",
+                    ha="left", va="bottom", fontsize=8, color=INK)
+    hx, hy = np.array(list(K.HYER)), np.array(list(K.HYER.values()))
+    ax.plot(hx, hy, "o", ms=7.5, mfc=INK, mec="white", mew=1.6, zorder=6,
+            label="Hyer et al. 2021, Pandat (cutoff 0.99)")
+    # What Hyer et al. saw in LPBF, along the bottom
+    for x, outcome in K.HYER_LPBF.items():
+        if x > 13:                     # 16 % Si is past the eutectic, off this plot
+            continue
+        ax.axvline(x, color=GRID, lw=0.9, zorder=0)
+        short = {"hairline cracks": "hairline", "cracked": "cracked", "no cracks": "none"}[outcome]
+        ax.text(x, 13, f"{x:g} %: {short}", rotation=90, ha="left" if x > 12 else "right", va="bottom",
+                fontsize=7.6, color=INK2)
+    ax.text(0.16, 13, "LPBF, Hyer 2021:", ha="left", va="bottom", fontsize=7.6, color=INK2)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.15, 15)
+    ax.set_ylim(10, 2.5e4)
+    ax.set_xticks([0.2, 0.5, 1, 2, 4, 10])
+    ax.set_xticklabels(["0.2", "0.5", "1", "2", "4", "10"])
+    ax.set_xlabel("Si in binary Al–Si, wt%")
+    ax.set_ylabel(r"Kou's index, max $|dT/d(f_S^{1/2})|$, K")
+    ax.set_title("Where the index peaks depends on the cutoff: 0.99 puts it at 0.42 % Si, 0.95–0.97 at 1.1–1.7 %",
+                 loc="left", fontsize=9.2)
+    ax.legend(loc="upper right", fontsize=7.8)
+    fig.suptitle("Closed-form Scheil with a straight liquidus (models/kou_index.py); the 0.99 curve runs through\n"
+                 "Hyer's Pandat values, −4 % to +20 %. Right of each peak the three curves coincide.", x=0.01,
+                 ha="left", fontsize=9.2)
+    fig.savefig(IMG / "kou-index-cutoff.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    kou_cutoff()
     fd_sections()
     reach_map()
     depth_vs_preheat()

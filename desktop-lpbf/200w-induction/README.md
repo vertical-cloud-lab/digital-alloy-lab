@@ -422,6 +422,9 @@ thermocouple.
   Si. At 0.97 it moves to 1.1 % and at 0.95 to 1.7 %, between the two alloys that cracked. Rapid solidification also
   traps solute, which this Scheil model leaves out. So compute the index at more than one cutoff, and let the Al–Si
   calibration buttons pick the one that fits pads made at these cooling rates.
+
+![Kou's index for binary Al–Si against composition at three cutoffs, with Hyer's values and LPBF results](img/kou-index-cutoff.png)
+
 - **Single tracks under-call cracking, so rank on pads.** Del Guercio et al. (2024,
   [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm × 0.5 mm
   AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup, though their beam was pulsed point
@@ -690,7 +693,7 @@ Add the hot block, $500–1,500, from week 2.
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai within 0.5 %; 1.5× grid moves the pool by under 1 %; every case converged to 0.05 K |
 | [`models/kou_index.py`](models/kou_index.py) | Kou's crack index from any Scheil curve (a Thermo-Calc or Pandat export); a closed-form check on binary Al–Si, and where the index peaks for each cutoff | `out/kou_index.json` | Within −4 % to +20 % of Hyer's Pandat values at seven Al–Si compositions; 1 K sampling within 1.4 % of the closed form; a 1.56 wt% instead of 1.65 wt% solubility moves the index by up to 2 % |
 | [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
-| [`models/plots.py`](models/plots.py) | The five figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
+| [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
 Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
 `python models/meltpool_200w.py` (about 90 s cold), `python models/induction_em.py` (about 17 s),
@@ -751,7 +754,8 @@ extracted text decided it.
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
 - A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
-  composition with the largest index is set by the cutoff, which explains why Hyer's index peaked at 0.5 % Si (§5.1).
+  composition with the largest index is set by the cutoff, which explains why Hyer's index peaked at 0.5 % Si (§5.1,
+  with a figure).
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
