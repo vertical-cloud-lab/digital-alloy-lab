@@ -10,7 +10,7 @@ tables (`artifact-NN.md`), the reference list (`references.txt`) and the full tr
 |---|---|---|---|
 | [`ua-al-powder-yield`](ua-al-powder-yield/answer.md) | 18:36 | Aluminum powder from ultrasonic atomizers: yields, size distributions, sonotrode and crucible materials, LPBF with that powder | §5, §6.1 |
 | [`atomizer-melt-casting`](atomizer-melt-casting/answer.md) | 18:36 | Casting, pouring or catching unatomized melt with an ultrasonic atomizer's induction module; risks to the machine; contamination between alloys | §4 |
-| [`mini-powder-bed`](mini-powder-bed/NOT_RUN.md) | refused at 18:54 | Screening with grams of powder in small beds (`402 Payment Required` at both tiers, and on a retry at 20:03) | not used |
+| [`mini-powder-bed`](mini-powder-bed/NOT_RUN.md) | refused at 18:54 | Screening with grams of powder in small beds (`402 Payment Required` at both tiers, and on retries at 20:03 and 20:52) | not used |
 | [`lsr-surrogate`](lsr-surrogate/answer.md) | 04:13 | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | §6.2 |
 | [`preheat-induction`](preheat-induction/answer.md) | 04:13 | What preheat does for Al LPBF; induction-heated systems; Al LPBF at 200 W or less | §3.2 |
 | [`preplaced-thin-layers`](preplaced-thin-layers/answer.md) | 04:13 | Pre-placed powder layers; single- and few-layer pads | §3.1, §3.2, §6.5, §11 |
