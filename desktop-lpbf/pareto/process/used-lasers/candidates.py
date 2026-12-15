@@ -38,7 +38,7 @@ FIELDS = ["id", "status", "model", "power_W", "single_mode", "cooling", "label_s
 # shipping: (low, high) in USD; import: (low, high) customs and brokerage for imports (estimate)
 ROWS = [
     dict(id="OCO-M6860", status="candidate", model="IPG YLR-400-SM-EOS (serial 15012220)", power_W=400,
-         single_mode="yes: SM in the model; IPG gives M2 < 1.1 for single-mode YLRs", cooling="water (probably)",
+         single_mode="yes: SM in the model; IPG gives M2 < 1.1 for single-mode YLRs", cooling="water: 'INPUT' and 'OUTPUT' hose barbs on the rear panel (photo 2, read 04:44Z)",
          label_supply="1/N/PE 200-240 VAC, 10 A, 50/60 Hz (label photo)", runs_on_120V="no",
          price=2099.99, ship=(300.0, 600.0), ship_basis="LTL freight by quote; $300-600 is space.py's estimate",
          imp=(0.0, 0.0), location="El Paso, TX",
@@ -50,8 +50,8 @@ ROWS = [
                   "mind\" returns, and the buyer covers return shipping and any loss or damage in transit.'"),
          tested="not stated; 'Unit in mint condition. All warranty seals are in place.' No video, no power reading",
          hours="not stated", label_date="Feb 2015, Made in Germany (label photo)",
-         collimator="yellow fiber coiled on top, ending in a capped cylindrical head (photos); IPG's affixed 5 mm "
-                    "collimator by its data sheet for single-mode units up to 400 W; head not read",
+         collimator="yellow fiber coiled on top, ending in a capped steel cylinder the size of IPG's collimators (photos 1-2); "
+                    "IPG's affixed 5 mm collimator by its data sheet for single-mode units up to 400 W; part number not read",
          days_listed="9 on eBay (relisted; the earlier listing ended Dec 6); OCO's store: '1 in stock'",
          po=("OCO's FAQ: buy 'by contacting our sales team for a direct invoice'; pays by 'Credit and debit cards, "
              "PayPal, ACH bank transfer, company check, or pay over the phone'. A PO isn't mentioned: ask. Under "
@@ -65,7 +65,7 @@ ROWS = [
          source=[EBAY + "366864369774", "https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860",
                  "https://ocoindustrial.com/faq", "https://ocoindustrial.com/policies/returns"],
          read="2026-12-15T04:12Z (eBay via PicClick, photos 04:31Z); store 04:24Z",
-         unverified="cooling; collimator part number; hours; output power; who pays freight back on a defect"),
+         unverified="collimator part number and beam size; hours; output power; who pays freight back on a defect"),
     dict(id="RKL-400WC", status="candidate", model="IPG YLR-400-WC x 3 (serials 19024028 Mar 2019; 17055828 and "
          "17055723 Jul 2017)", power_W=400,
          single_mode="probably: IPG's YLR without -MM; the listing doesn't say. Ask for the test report's M2",
@@ -198,6 +198,28 @@ ROWS = [
          level="", D=5.0, m2=1.1, lam=1070, interface="as L1", interlocks="as L1",
          fit="only with IPG's repair", source=[EBAY + "820445948859"], read="2026-12-15T04:16Z (via PicClick)",
          unverified="IPG's repair price and time"),
+    dict(id="LR-7955", status="120 V (48 V DC module), no warranty", model="Raycus RFL-C330-LM (2021), new old stock, "
+         "15 available", power_W=350,
+         single_mode="not stated; 'Beam delivery cable (yellow): 10 meters of 125um fiber' (a small core, so few-mode "
+         "at most: inference)", cooling="water (listing)", label_supply="'48 volts DC Max 30A' (listing; label photo)",
+         runs_on_120V="yes, through a 48 V 30 A supply (parts.csv L1v10): about 13.7 A at 120 V (2026-12-11 notes)",
+         price=3100.0, ship=(300.0, 600.0), ship_basis="freight; space.py's estimate", imp=(0.0, 0.0),
+         location="Eastern Massachusetts", seller="Laser Resale item 7955 (broker marketplace)",
+         returns="Included extras: 'Manual' and 'Demonstratable' ticked, 'Warranty' unticked (screenshot)",
+         tested=("'All these lasers are 0min run time and still in unopened packaging ... They should all function and "
+                 "still have the \"Inspection Record Sheets\" from the manufacturer' and 'I could likely demonstrate "
+                 "functionality in a few months'"),
+         hours="0 ('0min run time')", label_date="2021, Made in China (label photo)",
+         collimator="bare fiber end: connector and collimator not stated; a collimator to buy and fit",
+         days_listed="listed since at least Dec 11 (parts.csv L1v9, read 2026-12-11T16:40Z)",
+         po="not stated ('Inquire')", risk="as_is", level="L1v9", D=5.0, m2=1.1, lam=1080,
+         interface="not documented: a Raycus module's own control port", interlocks="not documented (LASER_GATE: "
+         "'interlock loop and collimator are ours to add')",
+         fit="the only US-sold unit of 300 W or more that runs from 120 V besides the Seoul one, but no warranty, "
+             "mode not stated, and the interlock and collimator are the lab's to add; the safety gate fails it",
+         source=["https://www.laserresale.com/?fa=app.view&it=7955"], read="2026-12-15T04:47Z (through the tunnel)",
+         unverified="mode and M2; fiber connector; interface; whether it lases; the 76 um spot (assumes a 5 mm "
+                    "collimated beam and M2 1.1)"),
     dict(id="NEW-300AC", status="reference (new)", model="IPG YLR-300-AC, new, by quote", power_W=300,
          single_mode="yes (maker)", cooling="air", label_supply="100-240 V (IPG sheet)", runs_on_120V="yes",
          price=16000.0, ship=(300.0, 800.0), ship_basis="estimate", imp=(0.0, 0.0), location="IPG, Oxford MA",
@@ -245,6 +267,33 @@ OUT = [
      "04:22Z"),
     ("Artisan Technology Group", "no unit of 300 W or more in stock (YLR-200-SM-EOS, out of stock); terms: 1-year "
      "warranty, 30-day returns with up to 25 % restocking", "https://www.artisantg.com/Terms", "04:08Z (sub-agent)"),
+    # second pass, 04:39-04:42Z
+    ("GSI JK200FL-EVA-5FWE, used", "200 W (dropped by the follow-up)", EBAY + "236801444536", "04:39Z (search result)"),
+    ("LaserStar FiberStar 7601 fiber welders x 2 (EquipNet; model code 514-761-150-S-120-32-85-AC1-Q4)",
+     "a welding workstation; its model code suggests 150 W at 120 V: below 300 W",
+     "https://www.equipnet.com/laserstar-fiberstar-7601-514-761-150-s-120-32-listid-1091941/", "04:41Z (search result)"),
+    ("Concept Laser X Line 2000R printers x 2, Hawthorne, CA (GovDeals lots 24854-908 and -909, make offer)",
+     "whole large-format printers; their lasers are kW-class (maker's spec, not re-read here): outside 300-500 W",
+     "https://www.govdeals.com/en/search?kWord=fiber%20laser", "04:41Z (search result)"),
+    ("IPG YLM-900B, YLM-900D and YLM-700-PLD40-PC modules", "modules out of kW-class lasers, not lasers you can run",
+     EBAY + "900031716411", "04:40Z (search result)"),
+    ("IPG YLR-300-AC-ILT boards (a parted-out unit, several listings)", "boards only, no laser", EBAY + "336585028806",
+     "04:40Z (search result)"),
+    ("IPG YLR-150/1500-QCW-MM, 100-120 VAC", "quasi-CW and multimode", EBAY + "227568528565", "04:40Z (search result)"),
+    ("IPG P30-001277 collimator, Minneapolis ($495, free shipping, 30-day returns, 44 days listed)",
+     "an accessory, not a laser: its connector and beam size aren't stated. A possible collimator for an HLC-8 unit "
+     "(SEOUL-500, LR-7622) once those are known", EBAY + "287696901872", "04:42Z"),
+    ("Laser Resale 5974, SPI SP-400C-W-S6-A-A (redPOWER HS 400 W, Oct 2010, refurbished by SPI 2012), Minneapolis "
+     "($19,950)", "costs more than a new YLR-300-AC's estimate; 'Warranty' is ticked, but the text's 'approx 6 month "
+     "warranty left from original purchase' dates from a 2011 purchase; water; supply and mode not stated",
+     "https://www.laserresale.com/?fa=app.view&it=5974", "04:47Z (screenshot)"),
+    ("Laser Resale 6252, 7064 and 7027: SPI redPOWER R4 and SP-500C (Germany, Texas, Czech Republic; "
+     "$17,500-32,725)", "all over $17,000, two outside the US, and the SP-500Cs have QBH ends (multimode by inference)",
+     "https://www.laserresale.com/?fa=app.view&it=6252", "04:07-04:10Z (sub-agent; not re-read)"),
+    ("CAE 9222198, IPG YLR-300-SM (2007)", "'Request Price'; no price, terms, label or photos on the page",
+     "https://caeonline.com/buy/lasers/ipg-photonics-ylr-300-sm/9222198", "04:47Z"),
+    ("CAE 293747895, IPG YLR-500-WC with a 'D25-F50 WC Collimator'", "'Request Price'; no terms; 208/240 V by IPG's "
+     "sheet", "https://caeonline.com/buy/lasers/ipg-photonics-ylr-500-wc/293747895", "04:07-04:10Z (sub-agent)"),
 ]
 
 

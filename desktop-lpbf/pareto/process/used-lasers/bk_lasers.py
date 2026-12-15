@@ -84,6 +84,7 @@ VARIANTS = [
     ("L1v2: Seoul YLR-300-AC, as is", "L1v2", None),
     ("L1s5: Seoul YLR-500-AC, as is", "L1s5", None),
     ("L1c: Laser Resale YLR-500-AC-Y11, video, no warranty", "L1c", None),
+    ("L1v9: Raycus RFL-C330-LM on 48 V (120 V), new old stock, no warranty (chiller)", "L1v9", "chiller"),
     ("L1v1: new YLR-300-AC, by quote (estimate)", "L1v1", None),
     ("L1q: new SPI QUBE AC 300, by quote (estimate)", "L1q", None),
     ("L1b: refurbished YLR-200-SM-EOS, 30-day returns (chiller)", "L1b", "chiller"),
@@ -162,15 +163,19 @@ def write(rows):
         lines.append("")
     lines += ["Safety gate: `../../front/gatelink.py`'s strict check. A fail here is the gate declining to credit the fiber "
               "end as an affixed collimator, from `LASER_GATE[...]['why']`: " +
-              "; ".join(f"{k}, \"{GLK.LASER_GATE[k]['why']}\"" for k in ("L1d", "L1h", "L1hr")) +
-              ". All of them pass once the seller confirms the collimator (the `safety_if_confirmed` column).", ""]
+              "; ".join(f"{k}, \"{GLK.LASER_GATE[k]['why']}\"" for k in ("L1d", "L1h", "L1hr", "L1v9")) +
+              ". All of them pass once the seller confirms the collimator, or (L1v9) once the lab adds and documents "
+              "the interlock loop and collimator (the `safety_if_confirmed` column).", ""]
     (HERE / "bk_lasers.md").write_text("\n".join(lines))
 
 
 def gate_word(r):
     if r["safety"]:
         return "pass"
-    return "fail until the collimator is confirmed" if r["safety_if_confirmed"] else "fail"
+    if not r["safety_if_confirmed"]:
+        return "fail"
+    return "fail until interlock and collimator are documented" if r["laser"] == "L1v9" else \
+        "fail until the collimator is confirmed"
 
 
 
