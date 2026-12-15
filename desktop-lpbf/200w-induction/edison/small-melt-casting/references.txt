@@ -1,0 +1,67 @@
+1. (selvaraj2026alloybotondemandsynthesis pages 13-17): Vignesh Selvaraj, Pakorn Boonpetch, Anagh Dutta, Ming En Pek, and Sebastian Alexander Kube. Alloybot: on-demand synthesis of bulk alloys by automatic arc-melting. Unknown journal, May 2026. URL: https://doi.org/10.21203/rs.3.rs-9761885/v1, doi:10.21203/rs.3.rs-9761885/v1.
+
+2. (selvaraj2026alloybotondemandsynthesis pages 17-21): Vignesh Selvaraj, Pakorn Boonpetch, Anagh Dutta, Ming En Pek, and Sebastian Alexander Kube. Alloybot: on-demand synthesis of bulk alloys by automatic arc-melting. Unknown journal, May 2026. URL: https://doi.org/10.21203/rs.3.rs-9761885/v1, doi:10.21203/rs.3.rs-9761885/v1.
+
+3. (patel2020radiationdamagetolerance pages 1-3): D Patel, MD Richardson, B Jim, and S Akhmadaliev. Radiation damage tolerance of a novel metastable refractory high entropy alloy v2. 5cr1. 2wmoco0. 04. Unknown journal, 2020.
+
+4. (boonpetch2026alloybotsynthesisof pages 26-30): P Boonpetch. Alloybot synthesis of bulk alloys by automatic weighing and arc-melting. Unknown journal, 2026.
+
+5. (selvaraj2026alloybotondemandsynthesis pages 10-13): Vignesh Selvaraj, Pakorn Boonpetch, Anagh Dutta, Ming En Pek, and Sebastian Alexander Kube. Alloybot: on-demand synthesis of bulk alloys by automatic arc-melting. Unknown journal, May 2026. URL: https://doi.org/10.21203/rs.3.rs-9761885/v1, doi:10.21203/rs.3.rs-9761885/v1.
+
+6. (hoseinpur2020mechanismsofgraphite pages 8-11): Arman Hoseinpur and Jafar Safarian. Mechanisms of graphite crucible degradation in contact with si–al melts at high temperatures and vacuum conditions. Vacuum, 171:108993, Jan 2020. URL: https://doi.org/10.1016/j.vacuum.2019.108993, doi:10.1016/j.vacuum.2019.108993. This article has 34 citations and is from a peer-reviewed journal.
+
+7. (hoseinpur2020mechanismsofgraphite pages 23-43): Arman Hoseinpur and Jafar Safarian. Mechanisms of graphite crucible degradation in contact with si–al melts at high temperatures and vacuum conditions. Vacuum, 171:108993, Jan 2020. URL: https://doi.org/10.1016/j.vacuum.2019.108993, doi:10.1016/j.vacuum.2019.108993. This article has 34 citations and is from a peer-reviewed journal.
+
+8. (hoseinpur2020mechanismsofgraphite pages 1-5): Arman Hoseinpur and Jafar Safarian. Mechanisms of graphite crucible degradation in contact with si–al melts at high temperatures and vacuum conditions. Vacuum, 171:108993, Jan 2020. URL: https://doi.org/10.1016/j.vacuum.2019.108993, doi:10.1016/j.vacuum.2019.108993. This article has 34 citations and is from a peer-reviewed journal.
+
+9. (hoseinpur2020mechanismsofgraphite pages 11-15): Arman Hoseinpur and Jafar Safarian. Mechanisms of graphite crucible degradation in contact with si–al melts at high temperatures and vacuum conditions. Vacuum, 171:108993, Jan 2020. URL: https://doi.org/10.1016/j.vacuum.2019.108993, doi:10.1016/j.vacuum.2019.108993. This article has 34 citations and is from a peer-reviewed journal.
+
+10. (marumo1975reactionsandwetting pages 25-33): C. Marumo. Reactions and wetting behavior in the molten aluminum-fused silica system. ArXiv, Aug 1975. URL: https://doi.org/10.2172/5036881, doi:10.2172/5036881. This article has 1 citations.
+
+11. (marumo1975reactionsandwetting pages 33-41): C. Marumo. Reactions and wetting behavior in the molten aluminum-fused silica system. ArXiv, Aug 1975. URL: https://doi.org/10.2172/5036881, doi:10.2172/5036881. This article has 1 citations.
+
+12. (marumo1977reactionsandwetting pages 7-11): Chisato Marumo and Joseph A. Pask. Reactions and wetting behaviour in the aluminium-fused silica system. Journal of Materials Science, 12:223-233, Feb 1977. URL: https://doi.org/10.1007/bf00566262, doi:10.1007/bf00566262. This article has 63 citations and is from a peer-reviewed journal.
+
+13. (marumo1977reactionsandwetting pages 11-15): Chisato Marumo and Joseph A. Pask. Reactions and wetting behaviour in the aluminium-fused silica system. Journal of Materials Science, 12:223-233, Feb 1977. URL: https://doi.org/10.1007/bf00566262, doi:10.1007/bf00566262. This article has 63 citations and is from a peer-reviewed journal.
+
+14. (marumo1977reactionsandwetting pages 1-7): Chisato Marumo and Joseph A. Pask. Reactions and wetting behaviour in the aluminium-fused silica system. Journal of Materials Science, 12:223-233, Feb 1977. URL: https://doi.org/10.1007/bf00566262, doi:10.1007/bf00566262. This article has 63 citations and is from a peer-reviewed journal.
+
+15. (marumo1975reactionsandwetting pages 13-17): C. Marumo. Reactions and wetting behavior in the molten aluminum-fused silica system. ArXiv, Aug 1975. URL: https://doi.org/10.2172/5036881, doi:10.2172/5036881. This article has 1 citations.
+
+16. (smalcerz2021kineticsofzinc pages 7-9): Albert Smalcerz, Bartosz Wecki, Leszek Blacha, Jerzy Labaj, Maciej Jodkowski, and Adrian Smagor. Kinetics of zinc evaporation from aluminium alloys melted using vim and ism technologies. Materials, 14:6641, Nov 2021. URL: https://doi.org/10.3390/ma14216641, doi:10.3390/ma14216641. This article has 10 citations.
+
+17. (smalcerz2021kineticsofzinc pages 4-7): Albert Smalcerz, Bartosz Wecki, Leszek Blacha, Jerzy Labaj, Maciej Jodkowski, and Adrian Smagor. Kinetics of zinc evaporation from aluminium alloys melted using vim and ism technologies. Materials, 14:6641, Nov 2021. URL: https://doi.org/10.3390/ma14216641, doi:10.3390/ma14216641. This article has 10 citations.
+
+18. (bao2026removalofzinc pages 4-6): Sarina Bao, Martin Syvertsen, Kai Tang, Anne Kvithyld, Derya Dispinar, Sondre Aarflot Strandheim, and Arild Håkonsen. Removal of zinc from molten aluminum by vacuum refining. JOM, 78:11252-11266, Oct 2026. URL: https://doi.org/10.1007/s11837-026-08782-9, doi:10.1007/s11837-026-08782-9. This article has 0 citations and is from a peer-reviewed journal.
+
+19. (bao2026removalofzinc pages 2-3): Sarina Bao, Martin Syvertsen, Kai Tang, Anne Kvithyld, Derya Dispinar, Sondre Aarflot Strandheim, and Arild Håkonsen. Removal of zinc from molten aluminum by vacuum refining. JOM, 78:11252-11266, Oct 2026. URL: https://doi.org/10.1007/s11837-026-08782-9, doi:10.1007/s11837-026-08782-9. This article has 0 citations and is from a peer-reviewed journal.
+
+20. (rahman2025acomprehensivestudy pages 18-19): Atiqur Rahman, Sriram Praneeth Isanaka, and Frank Liou. A comprehensive study of cooling rate effects on diffusion, microstructural evolution, and characterization of aluminum alloys. Machines, 13:160, Feb 2025. URL: https://doi.org/10.3390/machines13020160, doi:10.3390/machines13020160. This article has 41 citations.
+
+21. (kozakevich2022developmentandcharacterization pages 91-98): Jordan Roger Kozakevich. Development and characterization of a novel near-eutectic al-ce alloy with additions of ni and mn for elevated temperature applications in the automotive industry. Text, Jan 2022. URL: https://doi.org/10.14288/1.0422682, doi:10.14288/1.0422682. This article has 3 citations and is from a peer-reviewed journal.
+
+22. (chen2020dendritemorphologyevolution pages 3-7): Zhongwei Chen, Yue Hou, Bin Xie, and Qi Zhang. Dendrite morphology evolution of al6mn phase in suction casting al–mn alloys. Materials, 13:2388, May 2020. URL: https://doi.org/10.3390/ma13102388, doi:10.3390/ma13102388. This article has 21 citations.
+
+23. (zhao2024directedenergydeposition pages 35-38): Tong Zhao. Directed energy deposition of almgsczr alloys in conventional and high-speed process regimes. Dissertation, Jan 2024. URL: https://doi.org/10.18154/rwth-2024-08234, doi:10.18154/rwth-2024-08234. This article has 0 citations.
+
+24. (wang2026solidification‐derivedintermetallicarchitectures pages 7-8): Yu Wang, Guo-Dong Niu, and Jian Mao. Solidification‐derived intermetallic architectures in heat‐resistant aluminum alloys: a review. Advanced Engineering Materials, Oct 2026. URL: https://doi.org/10.1002/adem.71330, doi:10.1002/adem.71330. This article has 0 citations and is from a peer-reviewed journal.
+
+25. (aversa2019newaluminumalloys pages 6-8): Alberta Aversa, Giulio Marchese, Abdollah Saboori, Emilio Bassini, Diego Manfredi, Sara Biamino, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. New aluminum alloys specifically designed for laser powder bed fusion: a review. Materials, 12:1007, Mar 2019. URL: https://doi.org/10.3390/ma12071007, doi:10.3390/ma12071007. This article has 336 citations.
+
+26. (michi2022towardshightemperatureapplications pages 24-25): Richard A. Michi, Alex Plotkowski, Amit Shyam, Ryan R. Dehoff, and Sudarsanam Suresh Babu. Towards high-temperature applications of aluminium alloys enabled by additive manufacturing. International Materials Reviews, 67:298-345, Jul 2021. URL: https://doi.org/10.1080/09506608.2021.1951580, doi:10.1080/09506608.2021.1951580. This article has 394 citations and is from a domain leading peer-reviewed journal.
+
+27. (michi2022towardshightemperatureapplications pages 6-7): Richard A. Michi, Alex Plotkowski, Amit Shyam, Ryan R. Dehoff, and Sudarsanam Suresh Babu. Towards high-temperature applications of aluminium alloys enabled by additive manufacturing. International Materials Reviews, 67:298-345, Jul 2021. URL: https://doi.org/10.1080/09506608.2021.1951580, doi:10.1080/09506608.2021.1951580. This article has 394 citations and is from a domain leading peer-reviewed journal.
+
+28. (kurnsteiner2020precipitationreactionsduring pages 86-88): P. Kürnsteiner, D. Raabe, and A. Bührig-Polaczek. Precipitation reactions during the intrinsic heat treatment of laser additive manufacturing. ArXiv, Jan 2020. URL: https://doi.org/10.18154/rwth-2019-11831, doi:10.18154/rwth-2019-11831. This article has 1 citations.
+
+29. (aversa2019newaluminumalloys pages 8-10): Alberta Aversa, Giulio Marchese, Abdollah Saboori, Emilio Bassini, Diego Manfredi, Sara Biamino, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. New aluminum alloys specifically designed for laser powder bed fusion: a review. Materials, 12:1007, Mar 2019. URL: https://doi.org/10.3390/ma12071007, doi:10.3390/ma12071007. This article has 336 citations.
+
+30. (sisco2023alcemnsolidificationphase pages 42-46): KD Sisco. Al-ce-mn solidification phase selection and solid-state phase transformations. Unknown journal, 2023.
+
+31. (giulietti2025spectralemissivitymeasurement pages 11-12): Nicola Giulietti, Gloria Cosoli, Rachele Napolitano, Giuseppe Pandarese, Gian Marco Revel, and Paolo Chiariotti. Spectral emissivity measurement for high-temperature applications: a systematic review. Acta IMEKO, 14:1-17, Mar 2025. URL: https://doi.org/10.21014/actaimeko.v14i1.1846, doi:10.21014/actaimeko.v14i1.1846. This article has 22 citations and is from a peer-reviewed journal.
+
+32. (somveille2018effectofselective pages 27-30): Q Somveille. Effect of selective oxidation on temperature measurements of ahss with pyrometry. Unknown journal, 2018.
+
+33. (cunnington1973developmentoftechniques pages 56-61): GR Cunnington, AI Funaa, and PE Cassady. Development of techniques and associated instrumentation for high temperature emissivity measurements. Unknown journal, 1973.
+
+34. (ma2018microstructuralcharacterizationof pages 5-11): Beihai Ma, Jie Wang, Tae H. Lee, Stephen E. Dorris, Jianguo Wen, and Uthamalingam Balachandran. Microstructural characterization of al4c3 in aluminum–graphite composite prepared by electron-beam melting. Journal of Materials Science, 53:10173-10180, Apr 2018. URL: https://doi.org/10.1007/s10853-018-2336-y, doi:10.1007/s10853-018-2336-y. This article has 32 citations and is from a peer-reviewed journal.

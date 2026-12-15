@@ -1,0 +1,608 @@
+{
+ "laser_station_200w": {
+  "title": "200 W laser station: FT-0's laser chain, box and interlocks, no powder, no stages",
+  "low": 10615.93,
+  "high": 15394.12,
+  "low_rounded": 10500,
+  "high_rounded": 15500,
+  "estimate_share_low": 2420.0,
+  "estimate_share_high": 5530.0,
+  "lines": [
+   {
+    "id": "L1b",
+    "item": "200 W single-mode CW fiber laser (backup to L1)",
+    "qty": 1,
+    "low": 2450.0,
+    "high": 2600.0,
+    "basis": "listing price + shipping (estimate)",
+    "url": "https://www.ebay.com/itm/257041174571"
+   },
+   {
+    "id": "L3",
+    "item": "2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics",
+    "qty": 1,
+    "low": 1286.29,
+    "high": 1360.0,
+    "basis": "listing price + delivery",
+    "url": "https://www.ebay.com/itm/358291508540"
+   },
+   {
+    "id": "L4",
+    "item": "f-theta lens, f = 254 mm, 1064 nm",
+    "qty": 1,
+    "low": 0.0,
+    "high": 539.99,
+    "basis": "listing price",
+    "url": "https://www.ebay.com/itm/298724791756"
+   },
+   {
+    "id": "L5b",
+    "item": "Scan controller card, RTC4 PCIe (drives XY2-100 heads natively)",
+    "qty": 1,
+    "low": 400.0,
+    "high": 400.0,
+    "basis": "listing price",
+    "url": "https://www.ebay.com/itm/366737163447"
+   },
+   {
+    "id": "L6",
+    "item": "+-15 V supply for the scan head",
+    "qty": 1,
+    "low": 60.0,
+    "high": 150.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "L7",
+    "item": "XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "L8",
+    "item": "Chamber window: 50.8 mm fused silica, 1064 nm V-coat, plus two cover slides",
+    "qty": 1,
+    "low": 345.0,
+    "high": 445.0,
+    "basis": "fetched (Edmund 2026-11-22) + cover slides estimate",
+    "url": "https://www.edmundoptics.com/p/508mm-dia-1064nm-10-fused-silica-window/39556/"
+   },
+   {
+    "id": "L9",
+    "item": "Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spacers and M8 x 1.25 x 20 banjo bolts; stand MK-31",
+    "qty": 1,
+    "low": 526.0,
+    "high": 676.0,
+    "basis": "fetched (EKSMA 2026-11-27) + flowmeter and thermocouples estimate ($150-300)",
+    "url": "https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/"
+   },
+   {
+    "id": "L10",
+    "item": "Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's water push-ins",
+    "qty": 1,
+    "low": 1000.0,
+    "high": 2500.0,
+    "basis": "estimate (rounded to $500): a 500 W fiber-laser chiller class unit, not read live",
+    "url": ""
+   },
+   {
+    "id": "L11",
+    "item": "Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input)",
+    "qty": 1,
+    "low": 40.0,
+    "high": 80.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "C1",
+    "item": "PC with a free PCIe slot (Windows) for the RTC4",
+    "qty": 1,
+    "low": 0.0,
+    "high": 1000.0,
+    "basis": "estimate",
+    "url": "https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250"
+   },
+   {
+    "id": "C2",
+    "item": "Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer)",
+    "qty": 1,
+    "low": 100.0,
+    "high": 140.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "C3",
+    "item": "Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidm\u00fcller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16-ch opto input board, USB-RS485",
+    "qty": 1,
+    "low": 815.0,
+    "high": 965.0,
+    "basis": "fetched (MCC 134, MCC 128 range; 8 x Weidm\u00fcller 8937920000 at $26.83, 2026-12-10) + estimate (relay and input boards)",
+    "url": "https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/"
+   },
+   {
+    "id": "C4",
+    "item": "K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor)",
+    "qty": 2,
+    "low": 33.22,
+    "high": 33.22,
+    "basis": "fetched (Digi-Key)",
+    "url": "https://www.digikey.com/en/products/result?keywords=2966171"
+   },
+   {
+    "id": "E1",
+    "item": "304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the door's front corners), concealed hinges, poured-in-place gasket",
+    "qty": 1,
+    "low": 694.24,
+    "high": 1000.0,
+    "basis": "fetched (Solutions Direct) + estimate (freight, the second latch), rounded to $500",
+    "url": "https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp"
+   },
+   {
+    "id": "S1",
+    "item": "Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiring",
+    "qty": 1,
+    "low": 1000.0,
+    "high": 1000.0,
+    "basis": "estimate, rounded to the nearest $500 from $900-1,050: the fetched prices above, plus the FB3W-413Z ($30-60), the 3-tier stack light ($180-250; the 1-tier LR4-102WJNW-R is $99 at Digi-Key) and wiring ($50-100)",
+    "url": ""
+   },
+   {
+    "id": "S2",
+    "item": "Laser safety glasses, Universal frame (fits over prescription glasses): OD 7+ and EN 207 D LB6 at >950-1080 nm, 59 % VLT",
+    "qty": 3,
+    "low": 652.41,
+    "high": 652.41,
+    "basis": "fetched (Thorlabs)",
+    "url": "https://www.thorlabs.com/thorproduct.cfm?partnumber=LG1"
+   },
+   {
+    "id": "S5",
+    "item": "Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube",
+    "qty": 1,
+    "low": 110.84,
+    "high": 110.84,
+    "basis": "fetched (Digi-Key, through the lab Pi)",
+    "url": "https://www.digikey.com/en/products/detail/omron-automation-and-safety/D4DS-K1/2750290"
+   },
+   {
+    "id": "S6",
+    "item": "Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tube and window ring",
+    "qty": 1,
+    "low": 32.44,
+    "high": 32.44,
+    "basis": "fetched (4 x $8.11)",
+    "url": "https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974"
+   },
+   {
+    "id": "S10",
+    "item": "NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system with an embedded Class 4 laser; service by authorized users only",
+    "qty": 1,
+    "low": 29.92,
+    "high": 29.92,
+    "basis": "fetched (Thorlabs)",
+    "url": "https://www.thorlabs.com/illuminated-laser-safety-signs?pn=LSS10"
+   },
+   {
+    "id": "S25",
+    "item": "Laser warning labels for the machine: Class 4 DANGER label and 'when open' labels on the lid and beam tube (ANSI Z535.4)",
+    "qty": 1,
+    "low": 20.0,
+    "high": 60.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "G1",
+    "item": "Argon regulator / flowmeter (0-70 scfh)",
+    "qty": 1,
+    "low": 334.0,
+    "high": 334.0,
+    "basis": "fetched (McMaster)",
+    "url": "https://www.mcmaster.com/78595A5/"
+   },
+   {
+    "id": "G2",
+    "item": "Argon cylinder rental and first fill (UHP, size 300)",
+    "qty": 1,
+    "low": 100.0,
+    "high": 300.0,
+    "basis": "estimate (route-catalogue-chambers.csv)",
+    "url": ""
+   },
+   {
+    "id": "G3",
+    "item": "Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve",
+    "qty": 1,
+    "low": 330.0,
+    "high": 480.0,
+    "basis": "fetched (8077K237 $173.09) + estimate",
+    "url": ""
+   },
+   {
+    "id": "G4",
+    "item": "Exhaust HEPA housing and element",
+    "qty": 1,
+    "low": 156.57,
+    "high": 205.3,
+    "basis": "fetched (McMaster)",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Sample fixture: a ground 6061 base plate with clamps for 20-25 mm buttons, made in the lab's shop",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate: stock and fasteners; shop time not priced",
+    "url": ""
+   }
+  ]
+ },
+ "furnace_casting_kit": {
+  "title": "Furnace casting kit: what the furnace needs to melt and cast 10-20 g Al buttons, with its safety items",
+  "low": 1793.54,
+  "high": 3948.0299999999997,
+  "low_rounded": 2000,
+  "high_rounded": 4000,
+  "estimate_share_low": 680.0,
+  "estimate_share_high": 2140.0,
+  "lines": [
+   {
+    "id": "search",
+    "item": "Graphite rod, fine grain, 1.25-1.5 in. diameter, for new cups (the furnace's own cup holds about 2 g of Al)",
+    "qty": 1,
+    "low": 18.99,
+    "high": 30.0,
+    "basis": "search results 2026-12-15: 1-1/4 x 6 in. fine-grain rod $18.99 (https://www.ebay.com/itm/205222336861); 1.500 x 12 in. fine-grain rod $30.00 (https://www.ebay.de/itm/390050108569); shop time not priced",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Alumina crucibles, 25 mm OD x 25 mm, for slow melts in a new graphite susceptor cup (10)",
+    "qty": 1,
+    "low": 109.5,
+    "high": 300.0,
+    "basis": "search result and MTI listing 2026-12-15: variant CA25D25H (formerly EQ-CA-D25H25) $10.95 each, Al2O3 > 99.5 %, heating and cooling no faster than 5 C/min (https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis); high end allows another size or vendor (estimate); or cast in-house from the RTC-60 castable (furnace BOM CONS-4)",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Boron nitride aerosol for graphite and tools (2 cans)",
+    "qty": 1,
+    "low": 97.9,
+    "high": 154.0,
+    "basis": "search results 2026-12-15: ZYP BN Lubricoat $48.95 at Bullseye Glass (can size not shown); 12 oz BN aerosol $77.00 at Romanoff (https://www.romanoff.com/boron-nitrate-aerosol-spray-12oz.html)",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Type K thermocouple, 1/16 in. Super OMEGACLAD XL sheath, ungrounded (Omega KMQXL-062U-12), and a KF40 thermocouple feedthrough",
+    "qty": 1,
+    "low": 455.67,
+    "high": 525.05,
+    "basis": "search results 2026-12-15: KMQXL-062U-12 $78.67 (Newark/DigiKey via an aggregator) to $99.05 (Zoro); AccuGlass 4-pair type K feedthrough on KF40 $377-426 (https://accuglassproducts.com/thermocouple/iso-kf-lf-feedthroughs)",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Low-pass filter for the thermocouple against 30-60 kHz pickup (RC network or a filtered input module)",
+    "qty": 1,
+    "low": 20.0,
+    "high": 100.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Copper chill block under the crucible (bar stock), and a lowering rod clamp",
+    "qty": 1,
+    "low": 50.0,
+    "high": 200.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Alumina catch dish under the cup, so a failed cup can't put molten Al on the quartz",
+    "qty": 1,
+    "low": 10.0,
+    "high": 40.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Polycarbonate bench shield outside the quartz tube",
+    "qty": 1,
+    "low": 181.5,
+    "high": 549.0,
+    "basis": "search results 2026-12-15: Eisco 3-panel polycarbonate shield $181.50 at Ward's (https://www.wardsci.com/us/en/product/33456170/eisco-safety-shield-3-panel-polycarbonate); Flinn steel-base shields $349-549 (https://www.flinnsci.com/safety-shield-30-x-16/se225)",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Face shield with ratcheting headgear, polycarbonate, ANSI Z87.1+ (Uvex Bionic)",
+    "qty": 1,
+    "low": 64.0,
+    "high": 64.0,
+    "basis": "search result 2026-12-15: Uline S-20755 $64 (https://www.uline.com/Product/Detail/S-20755/Safety-Glasses/Uvex-Bionic-Face-Shield)",
+    "url": ""
+   },
+   {
+    "id": "S15",
+    "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+    "qty": 1,
+    "low": 129.95,
+    "high": 129.95,
+    "basis": "fetched (Global Industrial)",
+    "url": "https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l"
+   },
+   {
+    "id": "S24",
+    "item": "Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SURFACE labels (pack of 5)",
+    "qty": 1,
+    "low": 56.03,
+    "high": 56.03,
+    "basis": "fetched (2 x 18.00 + 20.03)",
+    "url": "https://www.uline.com/Product/Detail/S-13387L/Heat-Resistant-Gloves/Showa-8814-Charguard-Gloves-Large"
+   },
+   {
+    "id": "estimate",
+    "item": "Master alloys and pure metals for the first 10-20 compositions (Al 99.99, Al-Zr, Al-Ce, Al-Mn, Mg, Si)",
+    "qty": 1,
+    "low": 300.0,
+    "high": 1000.0,
+    "basis": "estimate; no published small-lot price found (American Elements and Heeger Materials quote Al-Zr on request, 2026-12-15)",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Metallography consumables: mounts, SiC papers, diamond and oxide polishes",
+    "qty": 1,
+    "low": 300.0,
+    "high": 800.0,
+    "basis": "estimate; the lab owns no microscope, so imaging and hardness go to BYU's shared facilities (fees not priced)",
+    "url": ""
+   }
+  ]
+ },
+ "hot_block": {
+  "title": "Resistive hot block to 300-500 C under the laser, in argon",
+  "low": 741.75,
+  "high": 1432.59,
+  "low_rounded": 740,
+  "high_rounded": 1500,
+  "estimate_share_low": 140.0,
+  "estimate_share_high": 310.0,
+  "lines": [
+   {
+    "id": "search",
+    "item": "Cartridge heaters, 3/8 in. x 2 in., 120 V (4)",
+    "qty": 1,
+    "low": 113.16,
+    "high": 404.0,
+    "basis": "search results 2026-12-15: Tempco LDC01951 (60 W) $28.29 each at Zoro; Omega CIR high-watt-density 3/8 in. from about $101 (https://in.omega.com/pptst/CIR_38.html); confirm the sheath rating for 450-500 C",
+    "url": ""
+   },
+   {
+    "id": "H2",
+    "item": "Heater control: PID with thermocouple input, DC SSR, independent limit controller, 24 V supply, contactor",
+    "qty": 1,
+    "low": 420.0,
+    "high": 650.0,
+    "basis": "fetched 2026-11-22/25 (electrical-bom.csv) + estimate",
+    "url": ""
+   },
+   {
+    "id": "H3",
+    "item": "Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire",
+    "qty": 1,
+    "low": 90.0,
+    "high": 160.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "H4b",
+    "item": "Four more ceramic standoffs under the T3 block: a second 5/16 in. x 6 in. glass-mica ceramic rod",
+    "qty": 1,
+    "low": 68.59,
+    "high": 68.59,
+    "basis": "fetched (McMaster 8489K75 $68.59, cost/cheaper-equivalents.csv)",
+    "url": "https://www.mcmaster.com/8489K75/"
+   },
+   {
+    "id": "estimate",
+    "item": "Block: 60 x 60 x 20 mm 304 stainless or copper, drilled for the heaters, with a radiation shield",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate; shop time not priced",
+    "url": ""
+   }
+  ]
+ },
+ "thin_layers": {
+  "title": "Thin pre-placed powder layers (adds to the station and the hot block)",
+  "low": 2496.33,
+  "high": 5786.110000000001,
+  "low_rounded": 2500,
+  "high_rounded": 6000,
+  "estimate_share_low": 50.0,
+  "estimate_share_high": 150.0,
+  "lines": [
+   {
+    "id": "estimate",
+    "item": "Doctor blade and feeler-gauge shims for 30-100 um layers, and a recessed sample holder",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "S13",
+    "item": "Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)",
+    "qty": 1,
+    "low": 43.0,
+    "high": 43.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium"
+   },
+   {
+    "id": "S14",
+    "item": "P100 particulate filters, 3M 2091, 2 per pack",
+    "qty": 2,
+    "low": 30.0,
+    "high": 30.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100"
+   },
+   {
+    "id": "S15",
+    "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+    "qty": 1,
+    "low": 129.95,
+    "high": 129.95,
+    "basis": "fetched (Global Industrial)",
+    "url": "https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l"
+   },
+   {
+    "id": "S16",
+    "item": "Nitrile gloves, powder-free, 6 mil, blue (carton)",
+    "qty": 1,
+    "low": 17.0,
+    "high": 17.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large"
+   },
+   {
+    "id": "S17",
+    "item": "Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps (powder container to frame) and two 10 ft grounding wires (frame and box to building ground)",
+    "qty": 1,
+    "low": 222.12,
+    "high": 222.12,
+    "basis": "fetched (DENIOS, Global Industrial; 107.00 + 2 x 57.56)",
+    "url": "https://www.denios-us.com/retracting-grounding-bonding-cable-coil-10-foot-length-includes-2-fm-approved-hand-clamps-M320076/M320076"
+   },
+   {
+    "id": "S18",
+    "item": "Non-sparking powder tools: scoop 3 x 8 in. and stiff spatula, aluminum bronze",
+    "qty": 1,
+    "low": 387.35,
+    "high": 387.35,
+    "basis": "fetched (PartsSource; 262.22 + 125.13)",
+    "url": "https://www.partssource.com/parts/ampco-safety-tools/s43"
+   },
+   {
+    "id": "S19",
+    "item": "Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze dustpan, two horsehair brushes, three 5 gal steel pails (dry sand, lidded waste, spare)",
+    "qty": 1,
+    "low": 795.91,
+    "high": 795.91,
+    "basis": "fetched (484.25 + 21.00 + 211.66 + 2 x 17.00 + 3 x 15.00)",
+    "url": "https://safetyemporium.com/09450"
+   },
+   {
+    "id": "S20",
+    "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if its nameplate says so",
+    "qty": 1,
+    "low": 0.0,
+    "high": 3189.78,
+    "basis": "fetched (McMaster catalog table)",
+    "url": "https://www.mcmaster.com/hazardous-location-vacuums"
+   },
+   {
+    "id": "S21",
+    "item": "Sealed powder storage: steel cabinet (double wall, 17 x 17 x 22 in.) and a carton of 34 unlined 1 gal steel cans with lids",
+    "qty": 1,
+    "low": 821.0,
+    "high": 821.0,
+    "basis": "fetched (Uline; 665 + 156)",
+    "url": "https://www.uline.com/BL_3911/Flammable-Storage-Cabinets"
+   }
+  ]
+ },
+ "induction_preheat": {
+  "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
+  "low": 1405.0,
+  "high": 4000.0,
+  "low_rounded": 1500,
+  "high_rounded": 4000,
+  "estimate_share_low": 325.0,
+  "estimate_share_high": 1000.0,
+  "lines": [
+   {
+    "id": "estimate",
+    "item": "Pancake coil, two layers of 4 turns (8 turns, about 1.1 uH, so it tunes in band; README 5.4) of 1/4 in. copper tube, with fittings and a ceramic standoff plate",
+    "qty": 1,
+    "low": 75.0,
+    "high": 200.0,
+    "basis": "estimate; shop time not priced",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Short-wavelength pyrometer, 2.3 um (Optris CTlaser 3M class; the 3ML covers 50-800 C)",
+    "qty": 1,
+    "low": 1080.0,
+    "high": 3000.0,
+    "basis": "search result 2026-12-15: Instrumart lists the CTlaser 3M from $1,080.00 (https://www.instrumart.com/products/45103/optris-ctlaser-3m-infrared-temperature-sensor); high end estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "EMI measures: ferrite chokes, shielded thermocouple and scan-head cables, line filter",
+    "qty": 1,
+    "low": 50.0,
+    "high": 200.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Laser-opaque, non-conducting sleeve around the quartz tube and a scan-head mount over the top window (if the beam goes into the furnace)",
+    "qty": 1,
+    "low": 200.0,
+    "high": 600.0,
+    "basis": "estimate; shop time not priced",
+    "url": ""
+   }
+  ]
+ },
+ "larger_lasers": [
+  {
+   "id": "L1d",
+   "item": "400 W single-mode CW fiber laser, 1070 nm, same model as L1 (rank 3)",
+   "qty": 1,
+   "low": 3995.0,
+   "high": 4495.0,
+   "basis": "listing price + LTL freight $500 (allowance)",
+   "url": "https://www.ebay.com/itm/387576560381"
+  },
+  {
+   "id": "L1e",
+   "item": "500 W single-mode CW fiber laser, 1070 nm, air-cooled (rank 5)",
+   "qty": 1,
+   "low": 6950.0,
+   "high": 7450.0,
+   "basis": "listing price + shipping + duties $500 (allowance)",
+   "url": "https://www.ebay.com/itm/226548728754"
+  },
+  {
+   "id": "L1g",
+   "item": "500 W single-mode CW fiber laser, 1070 nm, water-cooled (rank 6)",
+   "qty": 1,
+   "low": 1300.0,
+   "high": 1800.0,
+   "basis": "listing price + freight $500 (allowance)",
+   "url": "https://www.ebay.com/itm/397901546949"
+  }
+ ]
+}

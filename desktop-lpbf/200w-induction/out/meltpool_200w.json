@@ -1,0 +1,153 @@
+{
+ "P_W": 200.0,
+ "spots_um": {
+  "51 um (7.5 mm beam)": 51.0,
+  "76 um (design, 5 mm beam)": 76.2,
+  "110 um (defocused)": 110.0
+ },
+ "preheats_C": [
+  25.0,
+  200.0,
+  300.0,
+  400.0,
+  500.0
+ ],
+ "speeds_track": [
+  0.1,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "equivalent_power_at_200C_W": {
+  "AlSi10Mg": {
+   "25 C": 136.47913,
+   "200 C": 200.0,
+   "300 C": 272.46377,
+   "400 C": 427.27273,
+   "500 C": 989.47368
+  },
+  "6061": {
+   "25 C": 144.17863,
+   "200 C": 200.0,
+   "300 C": 256.81818,
+   "400 C": 358.73016,
+   "500 C": 594.73684
+  },
+  "7075": {
+   "25 C": 142.62295,
+   "200 C": 200.0,
+   "300 C": 259.70149,
+   "400 C": 370.21277
+  },
+  "2024": {
+   "25 C": 142.90375,
+   "200 C": 200.0,
+   "300 C": 259.1716,
+   "400 C": 368.06723
+  },
+  "Al-Mg (5083, for Al-Mg-Sc-Zr)": {
+   "25 C": 142.90375,
+   "200 C": 200.0,
+   "300 C": 259.1716,
+   "400 C": 368.06723,
+   "500 C": 634.78261
+  },
+  "1100 (pure Al)": {
+   "25 C": 144.62025,
+   "200 C": 200.0,
+   "300 C": 256.02241,
+   "400 C": 355.64202,
+   "500 C": 582.16561
+  },
+  "Al-Ce (Al-10Ce, estimate)": {
+   "25 C": 143.54839,
+   "200 C": 200.0,
+   "300 C": 257.97101,
+   "400 C": 363.26531,
+   "500 C": 613.7931
+  },
+  "Al-Fe (Al-2Fe, estimate)": {
+   "25 C": 144.62025,
+   "200 C": 200.0,
+   "300 C": 256.02241,
+   "400 C": 355.64202,
+   "500 C": 582.16561
+  }
+ },
+ "A_powder": 0.2,
+ "A_bare": 0.1,
+ "A_polished": 0.05,
+ "margin_rule": {
+  "king_max": 22.5,
+  "tang_max": 0.45,
+  "hatch_min_um": 50.0,
+  "v_min": 0.3,
+  "v_max": 1.25
+ },
+ "alloys": {
+  "AlSi10Mg": {
+   "rho": 2670.0,
+   "cp": 915.0,
+   "k": 110.0,
+   "T_sol": 563.0,
+   "T_liq": 576.0,
+   "note": "Tang's AlSi10Mg inputs (thesis Table 12: k 110, c 915, rho 2670, T_m 849 K); DSC solidus 563 C; Al boils at 2467 C (T_v 2740 K)"
+  },
+  "6061": {
+   "rho": 2700.0,
+   "cp": 1000.0,
+   "k": 150.0,
+   "T_sol": 582.0,
+   "T_liq": 652.0,
+   "note": "wrought 6061-T6 k 167 W/mK, lower hot and liquid: 150 effective; hot-crack prone"
+  },
+  "7075": {
+   "rho": 2810.0,
+   "cp": 1000.0,
+   "k": 120.0,
+   "T_sol": 477.0,
+   "T_liq": 635.0,
+   "note": "7075-T6 k 130 W/mK; Zn (5.6 %) boils at 907 C, so vapour and keyhole porosity set in earlier"
+  },
+  "2024": {
+   "rho": 2780.0,
+   "cp": 1000.0,
+   "k": 115.0,
+   "T_sol": 502.0,
+   "T_liq": 638.0,
+   "note": "2024-T3: rho 2780, k 121 W/m K at RT, solidus-liquidus 502-638 C (ASM/MatWeb handbook values); k_eff 115 and cp 1000 follow the module's convention (estimate)"
+  },
+  "Al-Mg (5083, for Al-Mg-Sc-Zr)": {
+   "rho": 2660.0,
+   "cp": 1000.0,
+   "k": 110.0,
+   "T_sol": 574.0,
+   "T_liq": 638.0,
+   "note": "5083-O: rho 2660, k 117 W/m K at RT, 574-638 C (handbook values); a proxy for Scalmalloy-type Al-Mg-Sc-Zr; Mg boils at 1090 C (estimate)"
+  },
+  "1100 (pure Al)": {
+   "rho": 2710.0,
+   "cp": 1050.0,
+   "k": 200.0,
+   "T_sol": 643.0,
+   "T_liq": 657.0,
+   "note": "1100-O: rho 2710, k 222 W/m K at RT, 643-657 C (handbook values); k_eff 200 (estimate)"
+  },
+  "Al-Ce (Al-10Ce, estimate)": {
+   "rho": 2900.0,
+   "cp": 950.0,
+   "k": 160.0,
+   "T_sol": 640.0,
+   "T_liq": 645.0,
+   "note": "near-eutectic Al-Ce (eutectic about 640 C); rho, cp and k are estimates, not read from a data sheet"
+  },
+  "Al-Fe (Al-2Fe, estimate)": {
+   "rho": 2740.0,
+   "cp": 1000.0,
+   "k": 185.0,
+   "T_sol": 652.0,
+   "T_liq": 657.0,
+   "note": "dilute near-eutectic Al-Fe (eutectic about 655 C); k_eff 185 is an estimate"
+  }
+ }
+}

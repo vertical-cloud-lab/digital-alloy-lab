@@ -1,0 +1,63 @@
+1. (trapp2017insituabsorptivity pages 1-2): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+2. (trapp2017insituabsorptivity pages 2-3): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+3. (gargalis2021determiningprocessingbehaviour pages 3-4): Leonidas Gargalis, Jianchao Ye, Maria Strantza, Alexander Rubenchik, James W. Murray, Adam T. Clare, Ian A. Ashcroft, Richard Hague, and Manyalibo J. Matthews. Determining processing behaviour of pure cu in laser powder bed fusion using direct micro-calorimetry. Journal of Materials Processing Technology, 294:117130, Aug 2021. URL: https://doi.org/10.1016/j.jmatprotec.2021.117130, doi:10.1016/j.jmatprotec.2021.117130. This article has 69 citations and is from a domain leading peer-reviewed journal.
+
+4. (trapp2017insituabsorptivity pages 3-4): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+5. (trapp2017insituabsorptivity pages 4-6): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+6. (trapp2017insituabsorptivity pages 6-7): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+7. (boley2016metalpowderabsorptivity pages 2-3): C. D. Boley, S. C. Mitchell, A. M. Rubenchik, and S. S. Q. Wu. Metal powder absorptivity: modeling and experiment. Applied optics, 55 23:6496-500, Aug 2016. URL: https://doi.org/10.1364/ao.55.006496, doi:10.1364/ao.55.006496. This article has 236 citations and is from a peer-reviewed journal.
+
+8. (trapp2017insituabsorptivity pages 7-8): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+9. (simonds2018timeresolvedabsorptanceand pages 5-8): Brian J. Simonds, Jeffrey Sowards, Josh Hadler, Erik Pfeif, Boris Wilthan, Jack Tanner, Chandler Harris, Paul Williams, and John Lehman. Time-resolved absorptance and melt pool dynamics during intense laser irradiation of a metal. Physical Review Applied, Oct 2018. URL: https://doi.org/10.1103/physrevapplied.10.044061, doi:10.1103/physrevapplied.10.044061. This article has 119 citations and is from a domain leading peer-reviewed journal.
+
+10. (simonds2018timeresolvedabsorptanceand pages 18-21): Brian J. Simonds, Jeffrey Sowards, Josh Hadler, Erik Pfeif, Boris Wilthan, Jack Tanner, Chandler Harris, Paul Williams, and John Lehman. Time-resolved absorptance and melt pool dynamics during intense laser irradiation of a metal. Physical Review Applied, Oct 2018. URL: https://doi.org/10.1103/physrevapplied.10.044061, doi:10.1103/physrevapplied.10.044061. This article has 119 citations and is from a domain leading peer-reviewed journal.
+
+11. (simonds2021thecausalrelationship pages 1-2): Brian J. Simonds, Jack Tanner, Alexandra Artusio-Glimpse, Paul A. Williams, Niranjan Parab, Cang Zhao, and Tao Sun. The causal relationship between melt pool geometry and energy absorption measured in real time during laser-based manufacturing. Applied Materials Today, 23:101049, Jun 2021. URL: https://doi.org/10.1016/j.apmt.2021.101049, doi:10.1016/j.apmt.2021.101049. This article has 146 citations and is from a peer-reviewed journal.
+
+12. (simonds2021thecausalrelationship pages 6-7): Brian J. Simonds, Jack Tanner, Alexandra Artusio-Glimpse, Paul A. Williams, Niranjan Parab, Cang Zhao, and Tao Sun. The causal relationship between melt pool geometry and energy absorption measured in real time during laser-based manufacturing. Applied Materials Today, 23:101049, Jun 2021. URL: https://doi.org/10.1016/j.apmt.2021.101049, doi:10.1016/j.apmt.2021.101049. This article has 146 citations and is from a peer-reviewed journal.
+
+13. (boley2016metalpowderabsorptivity pages 5-5): C. D. Boley, S. C. Mitchell, A. M. Rubenchik, and S. S. Q. Wu. Metal powder absorptivity: modeling and experiment. Applied optics, 55 23:6496-500, Aug 2016. URL: https://doi.org/10.1364/ao.55.006496, doi:10.1364/ao.55.006496. This article has 236 citations and is from a peer-reviewed journal.
+
+14. (boley2016metalpowderabsorptivity pages 1-2): C. D. Boley, S. C. Mitchell, A. M. Rubenchik, and S. S. Q. Wu. Metal powder absorptivity: modeling and experiment. Applied optics, 55 23:6496-500, Aug 2016. URL: https://doi.org/10.1364/ao.55.006496, doi:10.1364/ao.55.006496. This article has 236 citations and is from a peer-reviewed journal.
+
+15. (bergstrom2007theabsorptanceofa pages 6-11): D Bergström, J Powell, and AFH Kaplan. The absorptance of steels to nd: ylf and nd: yag laser light at room temperature. Unknown journal, 2007.
+
+16. (bergstrom2007theabsorptanceofa pages 1-2): D Bergström, J Powell, and AFH Kaplan. The absorptance of steels to nd: ylf and nd: yag laser light at room temperature. Unknown journal, 2007.
+
+17. (suebka2019lasercleaningofa pages 47-53): C Suebka. Laser cleaning of aluminium alloys. Unknown journal, 2019.
+
+18. (suebka2019lasercleaningof pages 47-53): C Suebka. Laser cleaning of aluminium alloys. Unknown journal, 2019.
+
+19. (patel2021meltingmodesin pages 243-247): Sagar Patel and Mihaela Vlasea. Melting modes in laser powder bed fusion. SSRN Electronic Journal, Jan 2019. URL: https://doi.org/10.2139/ssrn.3490412, doi:10.2139/ssrn.3490412. This article has 3 citations.
+
+20. (king2014observationofkeyholemode pages 19-28): Wayne E. King, Holly D. Barth, Victor M. Castillo, Gilbert F. Gallegos, John W. Gibbs, Douglas E. Hahn, Chandrika Kamath, and Alexander M. Rubenchik. Observation of keyhole-mode laser melting in laser powder-bed fusion additive manufacturing. Journal of Materials Processing Technology, 214:2915-2925, Dec 2014. URL: https://doi.org/10.1016/j.jmatprotec.2014.06.005, doi:10.1016/j.jmatprotec.2014.06.005. This article has 2268 citations and is from a domain leading peer-reviewed journal.
+
+21. (gan2021universalscalinglaws pages 1-2): Zhengtao Gan, Orion Kafka, Niranjan Parab, Cang Zhao, Lichao Fang, Olle Heinonen, Tao Sun, and Wing Kam Liu. Universal scaling laws of keyhole stability and porosity in 3d printing of metals. Nature Communications, Oct 2020. URL: https://doi.org/10.1038/s41467-021-22704-0, doi:10.1038/s41467-021-22704-0. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+22. (gan2021universalscalinglaws pages 2-3): Zhengtao Gan, Orion Kafka, Niranjan Parab, Cang Zhao, Lichao Fang, Olle Heinonen, Tao Sun, and Wing Kam Liu. Universal scaling laws of keyhole stability and porosity in 3d printing of metals. Nature Communications, Oct 2020. URL: https://doi.org/10.1038/s41467-021-22704-0, doi:10.1038/s41467-021-22704-0. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+23. (gan2021universalscalinglaws pages 3-5): Zhengtao Gan, Orion Kafka, Niranjan Parab, Cang Zhao, Lichao Fang, Olle Heinonen, Tao Sun, and Wing Kam Liu. Universal scaling laws of keyhole stability and porosity in 3d printing of metals. Nature Communications, Oct 2020. URL: https://doi.org/10.1038/s41467-021-22704-0, doi:10.1038/s41467-021-22704-0. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+24. (patel2021meltingmodesin pages 96-100): Sagar Patel and Mihaela Vlasea. Melting modes in laser powder bed fusion. SSRN Electronic Journal, Jan 2019. URL: https://doi.org/10.2139/ssrn.3490412, doi:10.2139/ssrn.3490412. This article has 3 citations.
+
+25. (hyer2020understandingsolidificationbehavior pages 101-108): Holden Hyer. Understanding solidification behavior of selected aluminum and magnesium alloys additively manufactured by laser powder bed fusion. Text, Jan 2020. URL: https://doi.org/10.13140/rg.2.2.31403.77605, doi:10.13140/rg.2.2.31403.77605. This article has 5 citations and is from a peer-reviewed journal.
+
+26. (cauwenbergh2021unravellingthemultiscale pages 7-8): P. Van Cauwenbergh, V. Samaee, L. Thijs, J. Nejezchlebová, P. Sedlák, A. Iveković, D. Schryvers, B. Van Hooreweder, and K. Vanmeensel. Unravelling the multi-scale structure–property relationship of laser powder bed fusion processed and heat-treated alsi10mg. Scientific Reports, Mar 2021. URL: https://doi.org/10.1038/s41598-021-85047-2, doi:10.1038/s41598-021-85047-2. This article has 264 citations and is from a peer-reviewed journal.
+
+27. (hyer2021compositiondependentsolidificationcracking pages 7-9): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+28. (hyer2020understandingsolidificationbehavior pages 93-101): Holden Hyer. Understanding solidification behavior of selected aluminum and magnesium alloys additively manufactured by laser powder bed fusion. Text, Jan 2020. URL: https://doi.org/10.13140/rg.2.2.31403.77605, doi:10.13140/rg.2.2.31403.77605. This article has 5 citations and is from a peer-reviewed journal.
+
+29. (hyer2021compositiondependentsolidificationcracking pages 9-10): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+30. (ghomashchi2023solidificationofal12si pages 6-7): Reza Ghomashchi and Shahrooz Nafisi. Solidification of al12si melt pool in laser powder bed fusion. Journal of Materials Engineering and Performance, 32:10943-10955, Aug 2023. URL: https://doi.org/10.1007/s11665-023-08502-3, doi:10.1007/s11665-023-08502-3. This article has 18 citations and is from a peer-reviewed journal.
+
+31. (zhdanov2026towardindustrialadoption pages 17-17): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+32. (patel2021meltingmodesin pages 63-66): Sagar Patel and Mihaela Vlasea. Melting modes in laser powder bed fusion. SSRN Electronic Journal, Jan 2019. URL: https://doi.org/10.2139/ssrn.3490412, doi:10.2139/ssrn.3490412. This article has 3 citations.

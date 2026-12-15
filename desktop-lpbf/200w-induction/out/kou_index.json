@@ -1,0 +1,123 @@
+{
+ "model": "Scheil with a straight liquidus and constant k (closed form), sampled at 1 K and passed through kou_index(); cutoff fs^1/2 = 0.99 as in Kou 2021",
+ "inputs_Al_Si": {
+  "Tm": 660.45,
+  "Te": 577.0,
+  "Ce": 12.6,
+  "Cs_max": 1.65
+ },
+ "inputs_basis": "textbook values; assessment Murray & McAlister 1984, doi:10.1007/BF02868729 (not re-read)",
+ "check_vs_hyer_2021": [
+  {
+   "wt_pct_Si": 0.5,
+   "exact": 5870.9,
+   "sampled_1K": 5860.4,
+   "sampled_vs_exact": -0.0018,
+   "fs_half_at_max": 0.9877,
+   "hyer_pandat": 5875.0,
+   "ratio_to_hyer": 0.998,
+   "lpbf_hyer_2021": "hairline cracks"
+  },
+  {
+   "wt_pct_Si": 1.0,
+   "exact": 2603.7,
+   "sampled_1K": 2575.5,
+   "sampled_vs_exact": -0.0108,
+   "fs_half_at_max": 0.9724,
+   "hyer_pandat": 2292.17,
+   "ratio_to_hyer": 1.124,
+   "lpbf_hyer_2021": "cracked"
+  },
+  {
+   "wt_pct_Si": 1.5,
+   "exact": 1604.9,
+   "sampled_1K": 1593.9,
+   "sampled_vs_exact": -0.0068,
+   "fs_half_at_max": 0.9557,
+   "hyer_pandat": 1324.0,
+   "ratio_to_hyer": 1.204,
+   "lpbf_hyer_2021": "not printed"
+  },
+  {
+   "wt_pct_Si": 2.0,
+   "exact": 1131.0,
+   "sampled_1K": 1127.9,
+   "sampled_vs_exact": -0.0027,
+   "fs_half_at_max": 0.9378,
+   "hyer_pandat": 945.0,
+   "ratio_to_hyer": 1.194,
+   "lpbf_hyer_2021": "cracked"
+  },
+  {
+   "wt_pct_Si": 2.5,
+   "exact": 857.2,
+   "sampled_1K": 846.8,
+   "sampled_vs_exact": -0.0121,
+   "fs_half_at_max": 0.9184,
+   "hyer_pandat": 734.0,
+   "ratio_to_hyer": 1.154,
+   "lpbf_hyer_2021": "not printed"
+  },
+  {
+   "wt_pct_Si": 4.0,
+   "exact": 465.0,
+   "sampled_1K": 458.7,
+   "sampled_vs_exact": -0.0135,
+   "fs_half_at_max": 0.8551,
+   "hyer_pandat": 449.0,
+   "ratio_to_hyer": 1.022,
+   "lpbf_hyer_2021": "no cracks"
+  },
+  {
+   "wt_pct_Si": 10.0,
+   "exact": 91.4,
+   "sampled_1K": 91.0,
+   "sampled_vs_exact": -0.0053,
+   "fs_half_at_max": 0.482,
+   "hyer_pandat": 94.53,
+   "ratio_to_hyer": 0.962,
+   "lpbf_hyer_2021": "not printed"
+  }
+ ],
+ "peak_vs_cutoff": [
+  {
+   "cutoff_fs_half": 0.95,
+   "wt_pct_Si_at_peak": 1.666,
+   "peak_index": 1413
+  },
+  {
+   "cutoff_fs_half": 0.96,
+   "wt_pct_Si_at_peak": 1.379,
+   "peak_index": 1776
+  },
+  {
+   "cutoff_fs_half": 0.97,
+   "wt_pct_Si_at_peak": 1.079,
+   "peak_index": 2381
+  },
+  {
+   "cutoff_fs_half": 0.98,
+   "wt_pct_Si_at_peak": 0.762,
+   "peak_index": 3589
+  },
+  {
+   "cutoff_fs_half": 0.99,
+   "wt_pct_Si_at_peak": 0.419,
+   "peak_index": 7216
+  },
+  {
+   "cutoff_fs_half": 0.995,
+   "wt_pct_Si_at_peak": 0.23,
+   "peak_index": 14468
+  }
+ ],
+ "ratio_if_Cs_max_1.56wt": {
+  "0.5": 0.978,
+  "1.0": 0.984,
+  "1.5": 0.987,
+  "2.0": 0.99,
+  "2.5": 0.992,
+  "4.0": 0.995,
+  "10.0": 1.002
+ }
+}

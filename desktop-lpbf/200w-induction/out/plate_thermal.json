@@ -1,0 +1,65 @@
+{
+ "source": "desktop-lpbf/200w-induction/models/plate_thermal.py",
+ "inputs": {
+  "plate": "6061 disc 50 mm x 6 mm on three alumina pins, 3 mm over a flat coil, argon",
+  "k": 175.0,
+  "rho": 2700.0,
+  "cp": 1050.0,
+  "eps_top": 0.25,
+  "eps_bottom": 0.1,
+  "h_argon": 8.0,
+  "h_gap": 10.0,
+  "P_plate_max_W": 2400.0,
+  "P_floor_W": 122.99999999999999,
+  "A_laser": 0.4,
+  "P_laser_W": 200.0,
+  "T_set_C": 400.0,
+  "dt_s": 0.05,
+  "grid_mm": [
+   1.0,
+   1.0,
+   0.5
+  ],
+  "tc_position_mm": [
+   0.0,
+   10.0,
+   3.0
+  ],
+  "tc_lag_s": 1.0
+ },
+ "case_A": {
+  "case": "A",
+  "t_reach_395C_s": 22.8,
+  "overshoot_C": 15.209088786407051,
+  "hold_P_ind_W": 33.46083198539483,
+  "hold_top_spread_C": 0.9140063613505403,
+  "hold_top_min_C": 399.8350333283845,
+  "hold_top_max_C": 400.749039689735,
+  "plan_T_tc_min_C": 398.83636994182297,
+  "plan_T_tc_max_C": 405.7418143781338,
+  "plan_center_top_max_C": 446.8374987136128,
+  "plan_center_top_min_C": 397.5989852261993,
+  "plan_top_max_C": 483.8144093570789,
+  "plan_P_ind_mean_W": 23.365783759684682,
+  "plan_duration_s": 199.70000000000022,
+  "laser_energy_J": 2144.0000000004875
+ },
+ "case_B": {
+  "case": "B",
+  "t_reach_395C_s": 22.8,
+  "overshoot_C": 15.403359365445851,
+  "hold_P_ind_W": 34.67114093959731,
+  "hold_top_spread_C": 0.9739576876252605,
+  "hold_top_min_C": 399.79633478170723,
+  "hold_top_max_C": 400.77029246933256,
+  "plan_T_tc_min_C": 398.9435422826752,
+  "plan_T_tc_max_C": 405.82134810218304,
+  "plan_center_top_max_C": 446.8729670051704,
+  "plan_center_top_min_C": 397.7070840322722,
+  "plan_top_max_C": 483.79316761841295,
+  "plan_P_ind_mean_W": 25.11711711711711,
+  "plan_duration_s": 199.70000000000022,
+  "laser_energy_J": 2144.0000000004875
+ },
+ "runtime_s": 224.27240586280823
+}

@@ -1,0 +1,59 @@
+1. (martucci2022lowpowerlaserpowder pages 2-4): Alessandra Martucci, Alberta Aversa, Diego Manfredi, Federica Bondioli, Sara Biamino, Daniele Ugues, Mariangela Lombardi, and Paolo Fino. Low-power laser powder bed fusion processing of scalmalloy®. Materials, 15:3123, Apr 2022. URL: https://doi.org/10.3390/ma15093123, doi:10.3390/ma15093123. This article has 35 citations.
+
+2. (martucci2022lowpowerlaserpowder pages 11-13): Alessandra Martucci, Alberta Aversa, Diego Manfredi, Federica Bondioli, Sara Biamino, Daniele Ugues, Mariangela Lombardi, and Paolo Fino. Low-power laser powder bed fusion processing of scalmalloy®. Materials, 15:3123, Apr 2022. URL: https://doi.org/10.3390/ma15093123, doi:10.3390/ma15093123. This article has 35 citations.
+
+3. (martucci2022lowpowerlaserpowder pages 1-2): Alessandra Martucci, Alberta Aversa, Diego Manfredi, Federica Bondioli, Sara Biamino, Daniele Ugues, Mariangela Lombardi, and Paolo Fino. Low-power laser powder bed fusion processing of scalmalloy®. Materials, 15:3123, Apr 2022. URL: https://doi.org/10.3390/ma15093123, doi:10.3390/ma15093123. This article has 35 citations.
+
+4. (trevisan2018studyandcharacterisation pages 87-92): FRANCESCO TREVISAN. Study and characterisation of different metal alloys processed through laser powder bed fusion. ArXiv, Jun 2018. URL: https://doi.org/10.6092/polito/porto/2709711, doi:10.6092/polito/porto/2709711. This article has 7 citations.
+
+5. (zhdanov2026towardindustrialadoption pages 5-6): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+6. (tang2017inclusionsporosityand pages 143-147): Ming Tang. Inclusions, porosity, and fatigue of alsi10mg parts produced by selective laser melting. ArXiv, Apr 2017. URL: https://doi.org/10.1184/r1/6720185.v1, doi:10.1184/r1/6720185.v1. This article has 113 citations.
+
+7. (trevisan2018studyandcharacterisation pages 66-70): FRANCESCO TREVISAN. Study and characterisation of different metal alloys processed through laser powder bed fusion. ArXiv, Jun 2018. URL: https://doi.org/10.6092/polito/porto/2709711, doi:10.6092/polito/porto/2709711. This article has 7 citations.
+
+8. (ponnusamy2020mechanicalpropertiesof pages 14-15): Panneer Ponnusamy, Rizwan Abdul Rahman Rashid, Syed Hasan Masood, Dong Ruan, and Suresh Palanisamy. Mechanical properties of slm-printed aluminium alloys: a review. Materials, 13:4301, Sep 2020. URL: https://doi.org/10.3390/ma13194301, doi:10.3390/ma13194301. This article has 222 citations.
+
+9. (zhdanov2026towardindustrialadoption pages 12-13): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+10. (pires2021investigationofthe pages 25-29): M Pires. Investigation of the selective laser melting process for alsi10mg and al-mg-si alloys fabricated at high laser power. Unknown journal, 2021.
+
+11. (olakanmi2015areviewon pages 85-90): E.O. Olakanmi, R.F. Cochrane, and K.W. Dalgarno. A review on selective laser sintering/melting (sls/slm) of aluminium alloy powders: processing, microstructure, and properties. Progress in Materials Science, 74:401-477, Oct 2015. URL: https://doi.org/10.1016/j.pmatsci.2015.03.002, doi:10.1016/j.pmatsci.2015.03.002. This article has 1655 citations and is from a domain leading peer-reviewed journal.
+
+12. (sonawane2021structuralaluminumalloy pages 36-41): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+13. (aversa2019newaluminumalloys pages 6-8): Alberta Aversa, Giulio Marchese, Abdollah Saboori, Emilio Bassini, Diego Manfredi, Sara Biamino, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. New aluminum alloys specifically designed for laser powder bed fusion: a review. Materials, 12:1007, Mar 2019. URL: https://doi.org/10.3390/ma12071007, doi:10.3390/ma12071007. This article has 336 citations.
+
+14. (cattano2019feasibilitystudiesona pages 103-106): G Cattano. Feasibility studies on laser powder bed fusion of powders mixtures based on aluminium alloys or high entropy alloys. Unknown journal, 2019.
+
+15. (ellis2019additivepowdermanufacture pages 54-58): CR Ellis. Additive powder manufacture of new aluminium alloys. Unknown journal, 2019.
+
+16. (cattano2019feasibilitystudieson pages 103-106): G Cattano. Feasibility studies on laser powder bed fusion of powders mixtures based on aluminium alloys or high entropy alloys. Unknown journal, 2019.
+
+17. (balbaa2021roleofpowder pages 14-18): M.A. Balbaa, A. Ghasemi, E. Fereiduni, M.A. Elbestawi, S.D. Jadhav, and J.-P. Kruth. Role of powder particle size on laser powder bed fusion processability of alsi10mg alloy. Additive Manufacturing, 37:101630, Jan 2021. URL: https://doi.org/10.1016/j.addma.2020.101630, doi:10.1016/j.addma.2020.101630. This article has 254 citations and is from a highest quality peer-reviewed journal.
+
+18. (balbaa2021roleofpowder pages 11-14): M.A. Balbaa, A. Ghasemi, E. Fereiduni, M.A. Elbestawi, S.D. Jadhav, and J.-P. Kruth. Role of powder particle size on laser powder bed fusion processability of alsi10mg alloy. Additive Manufacturing, 37:101630, Jan 2021. URL: https://doi.org/10.1016/j.addma.2020.101630, doi:10.1016/j.addma.2020.101630. This article has 254 citations and is from a highest quality peer-reviewed journal.
+
+19. (balbaa2021roleofpowder pages 1-4): M.A. Balbaa, A. Ghasemi, E. Fereiduni, M.A. Elbestawi, S.D. Jadhav, and J.-P. Kruth. Role of powder particle size on laser powder bed fusion processability of alsi10mg alloy. Additive Manufacturing, 37:101630, Jan 2021. URL: https://doi.org/10.1016/j.addma.2020.101630, doi:10.1016/j.addma.2020.101630. This article has 254 citations and is from a highest quality peer-reviewed journal.
+
+20. (leis2021processwindowfor pages 10-12): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+21. (leis2021processwindowfor pages 1-2): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+22. (leis2021processwindowfor pages 7-8): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+23. (leis2021processwindowfor pages 8-10): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+24. (choi2017evaluationofpowder pages 1-3): Joon-Phil Choi, Gi-Hun Shin, Hak-Sung Lee, Dong-Yeol Yang, Sangsun Yang, Chang-Woo Lee, Mathieu Brochu, and Ji-Hun Yu. Evaluation of powder layer density for the selective laser melting (slm) process. Materials Transactions, 58:294-297, Feb 2017. URL: https://doi.org/10.2320/matertrans.m2016364, doi:10.2320/matertrans.m2016364. This article has 55 citations and is from a peer-reviewed journal.
+
+25. (choi2017evaluationofpowder pages 3-4): Joon-Phil Choi, Gi-Hun Shin, Hak-Sung Lee, Dong-Yeol Yang, Sangsun Yang, Chang-Woo Lee, Mathieu Brochu, and Ji-Hun Yu. Evaluation of powder layer density for the selective laser melting (slm) process. Materials Transactions, 58:294-297, Feb 2017. URL: https://doi.org/10.2320/matertrans.m2016364, doi:10.2320/matertrans.m2016364. This article has 55 citations and is from a peer-reviewed journal.
+
+26. (salehi2023optimisingspreadlayerquality pages 8-12): Hamid Salehi, John Cummins, Enrico Gallino, Vivek Garg, Tong Deng, Ali Hassanpour, and Mike Bradley. Optimising spread-layer quality in powder additive manufacturing: assessing packing fraction and segregation tendency. Processes, 11:2276, Jul 2023. URL: https://doi.org/10.3390/pr11082276, doi:10.3390/pr11082276. This article has 19 citations.
+
+27. (zhdanov2026towardindustrialadoption pages 3-5): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+28. (cattano2019feasibilitystudiesona pages 67-71): G Cattano. Feasibility studies on laser powder bed fusion of powders mixtures based on aluminium alloys or high entropy alloys. Unknown journal, 2019.
+
+29. (cattano2019feasibilitystudieson pages 67-71): G Cattano. Feasibility studies on laser powder bed fusion of powders mixtures based on aluminium alloys or high entropy alloys. Unknown journal, 2019.
+
+30. (krasniqi2024comprehensivestudyon pages 25-27): Mergim Krasniqi and Frank Löffler. Comprehensive study on statistical methods for optimization of process parameters and material properties of alsi10mg in laser powder bed fusion. Discover Mechanical Engineering, Nov 2024. URL: https://doi.org/10.1007/s44245-024-00073-4, doi:10.1007/s44245-024-00073-4. This article has 19 citations and is from a peer-reviewed journal.

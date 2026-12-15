@@ -1,0 +1,74 @@
+{
+ "source": "https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf",
+ "measured": "99 % dense AlSi10Mg at 200 W, 1.2-1.4 m/s, 105 um hatch, 30 um layers (Archimedes)",
+ "spot_d99_um": 150.0,
+ "spot_1e2_um": 98.9,
+ "A": 0.2,
+ "T0_C": 25.0,
+ "kempen_sets_in_model": {
+  "200 W, 1.2 m/s, 105 um": {
+   "W_um": 129.711,
+   "D_um": 50.213,
+   "tang": 1.012,
+   "king": 12.047,
+   "Ke": 3.703,
+   "area_rate_mm2_s": 126.0
+  },
+  "200 W, 1.4 m/s, 105 um": {
+   "W_um": 124.762,
+   "D_um": 47.209,
+   "tang": 1.112,
+   "king": 11.153,
+   "Ke": 3.428,
+   "area_rate_mm2_s": 147.0
+  }
+ },
+ "model_best_AlSi10Mg_200W_25C": {
+  "Kempen's spot, Tang <= 0.45": {
+   "v_m_s": 1.0,
+   "hatch_um": 50.635,
+   "area_rate_mm2_s": 50.635
+  },
+  "Kempen's spot, Tang <= 1.0": {
+   "v_m_s": 1.25,
+   "hatch_um": 102.011,
+   "area_rate_mm2_s": 127.514
+  },
+  "76 um spot, Tang <= 0.45": {
+   "v_m_s": 1.05,
+   "hatch_um": 51.588,
+   "area_rate_mm2_s": 54.167
+  },
+  "76 um spot, Tang <= 1.0": {
+   "v_m_s": 1.25,
+   "hatch_um": 100.494,
+   "area_rate_mm2_s": 125.618
+  }
+ },
+ "A_at_which_the_200W_25C_best_set_reaches_tang_1": {
+  "AlSi10Mg": {
+   "P_W": 200.0,
+   "v_m_s": 1.05,
+   "hatch_um": 51.6,
+   "A_at_tang_1": 0.1218
+  },
+  "7075": {
+   "P_W": 200.0,
+   "v_m_s": 0.6,
+   "hatch_um": 51.1,
+   "A_at_tang_1": 0.1276
+  },
+  "2024": {
+   "P_W": 200.0,
+   "v_m_s": 0.65,
+   "hatch_um": 51.3,
+   "A_at_tang_1": 0.1264
+  },
+  "Al-Mg (5083, for Al-Mg-Sc-Zr)": {
+   "P_W": 200.0,
+   "v_m_s": 0.75,
+   "hatch_um": 50.8,
+   "A_at_tang_1": 0.1251
+  }
+ }
+}

@@ -1,0 +1,87 @@
+1. (zhang2021predictionofcracking pages 2-3): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 32 citations.
+
+2. (kou2015asimpleindex pages 1-2): S Kou. A simple index for predicting the susceptibility to solidification cracking. Unknown journal, 2015.
+
+3. (kou2021predictingsusceptibilityto pages 5-8): Sindo Kou. Predicting susceptibility to solidification cracking and liquation cracking by calphad. Metals, 11:1442, Sep 2021. URL: https://doi.org/10.3390/met11091442, doi:10.3390/met11091442. This article has 61 citations.
+
+4. (kou2015asimpleindex pages 5-6): S Kou. A simple index for predicting the susceptibility to solidification cracking. Unknown journal, 2015.
+
+5. (kou2021predictingsusceptibilityto pages 8-10): Sindo Kou. Predicting susceptibility to solidification cracking and liquation cracking by calphad. Metals, 11:1442, Sep 2021. URL: https://doi.org/10.3390/met11091442, doi:10.3390/met11091442. This article has 61 citations.
+
+6. (kou2021predictingsusceptibilityto media 8464119f): Sindo Kou. Predicting susceptibility to solidification cracking and liquation cracking by calphad. Metals, 11:1442, Sep 2021. URL: https://doi.org/10.3390/met11091442, doi:10.3390/met11091442. This article has 61 citations.
+
+7. (li2021investigationofsolidification pages 11-12): Guichuan Li, Suraj Dinkar Jadhav, Arturo Martín, Maria L. Montero-Sistiaga, Jeroen Soete, Maria San Sebastian, Carmen M. Cepeda-Jiménez, and Kim Vanmeensel. Investigation of solidification and precipitation behavior of si-modified 7075 aluminum alloy fabricated by laser-based powder bed fusion. Metallurgical and Materials Transactions A, 52:194-210, Nov 2020. URL: https://doi.org/10.1007/s11661-020-06073-9, doi:10.1007/s11661-020-06073-9. This article has 88 citations.
+
+8. (hyer2021compositiondependentsolidificationcracking pages 3-4): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+9. (hyer2021compositiondependentsolidificationcracking pages 3-3): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+10. (wen2024calphadaideddesign pages 3-4): Taotao Wen, Zhicheng Li, Jianying Wang, Feipeng Yang, Mengzhen Zhu, Yimou Luo, Lijun Zhang, Zhilin Liu, Dong Qiu, Hailin Yang, and Shouxun Ji. Calphad aided design of a crack-free al-mg-si-ti alloy with high strength: heterogeneous nucleation and eutectic filling during additive manufacturing. Virtual and Physical Prototyping, Jul 2024. URL: https://doi.org/10.1080/17452759.2024.2378930, doi:10.1080/17452759.2024.2378930. This article has 38 citations and is from a peer-reviewed journal.
+
+11. (jordan2026acomprehensivehot pages 49-54): AM Jordan. A comprehensive hot cracking model development coupling calphad with machine learning. Unknown journal, 2026.
+
+12. (zhang2021predictionofcracking pages 1-2): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 32 citations.
+
+13. (zhang2021predictionofcracking pages 3-5): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 32 citations.
+
+14. (jordan2026acomprehensivehot pages 44-49): AM Jordan. A comprehensive hot cracking model development coupling calphad with machine learning. Unknown journal, 2026.
+
+15. (jordan2026acomprehensivehot pages 54-60): AM Jordan. A comprehensive hot cracking model development coupling calphad with machine learning. Unknown journal, 2026.
+
+16. (dreano2022computationaldesignof pages 4-6): Alixe Dreano, Julien Favre, Christophe Desrayaud, Pauline Chanin-Lambert, Andreas Wimmer, and Michael F. Zaeh. Computational design of a crack-free aluminum alloy for additive manufacturing. Additive Manufacturing, 55:102876, Jul 2022. URL: https://doi.org/10.1016/j.addma.2022.102876, doi:10.1016/j.addma.2022.102876. This article has 51 citations and is from a highest quality peer-reviewed journal.
+
+17. (sonawane2021structuralaluminumalloy pages 56-60): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+18. (sonawane2021structuralaluminumalloy pages 60-63): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+19. (wu2025advancesincrack pages 9-12): Huabo Wu, Jialiao Zhou, Lan Huang, Zi Wang, Liming Tan, Jin Lv, and Feng Liu. Advances in crack formation mechanisms, evaluation models, and compositional strategies for additively manufactured nickel-based superalloys. Computer Modeling in Engineering &amp; Sciences, 143:2675-2709, Jan 2025. URL: https://doi.org/10.32604/cmes.2025.064854, doi:10.32604/cmes.2025.064854. This article has 23 citations.
+
+20. (wimmer2024experimentalandnumerical pages 6-9): Andreas Wimmer, Hannes Panzer, Christopher Zoeller, Stefan Adami, Nikolaus A. Adams, and Michael F. Zaeh. Experimental and numerical investigations of the hot cracking susceptibility during the powder bed fusion of aa 7075 using a laser beam. Progress in Additive Manufacturing, 9:1589-1603, Oct 2023. URL: https://doi.org/10.1007/s40964-023-00523-7, doi:10.1007/s40964-023-00523-7. This article has 25 citations and is from a peer-reviewed journal.
+
+21. (wimmer2024experimentalandnumerical pages 9-11): Andreas Wimmer, Hannes Panzer, Christopher Zoeller, Stefan Adami, Nikolaus A. Adams, and Michael F. Zaeh. Experimental and numerical investigations of the hot cracking susceptibility during the powder bed fusion of aa 7075 using a laser beam. Progress in Additive Manufacturing, 9:1589-1603, Oct 2023. URL: https://doi.org/10.1007/s40964-023-00523-7, doi:10.1007/s40964-023-00523-7. This article has 25 citations and is from a peer-reviewed journal.
+
+22. (guercio2024experimentalandcomputational pages 7-10): G. Del Guercio, S. Faron, D. G. McCartney, S. Robertson, N. T. Aboulkhair, C. Tuck, A. T. Clare, and M. Simonelli. Experimental and computational studies on hot cracking in single laser tracks of aluminium alloy aa2024 and related implications for laser powder bed fusion. Discover Materials, Nov 2024. URL: https://doi.org/10.1007/s43939-024-00154-x, doi:10.1007/s43939-024-00154-x. This article has 6 citations.
+
+23. (guercio2024experimentalandcomputational pages 10-13): G. Del Guercio, S. Faron, D. G. McCartney, S. Robertson, N. T. Aboulkhair, C. Tuck, A. T. Clare, and M. Simonelli. Experimental and computational studies on hot cracking in single laser tracks of aluminium alloy aa2024 and related implications for laser powder bed fusion. Discover Materials, Nov 2024. URL: https://doi.org/10.1007/s43939-024-00154-x, doi:10.1007/s43939-024-00154-x. This article has 6 citations.
+
+24. (hyer2021compositiondependentsolidificationcracking pages 5-7): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+25. (hyer2021compositiondependentsolidificationcracking pages 7-9): Holden Hyer, Le Zhou, Abhishek Mehta, Sharon Park, Thinh Huynh, Shutao Song, Yuanli Bai, Kyu Cho, Brandon McWilliams, and Yongho Sohn. Composition-dependent solidification cracking of aluminum-silicon alloys during laser powder bed fusion. Acta Materialia, 208:116698, Apr 2021. URL: https://doi.org/10.1016/j.actamat.2021.116698, doi:10.1016/j.actamat.2021.116698. This article has 263 citations and is from a highest quality peer-reviewed journal.
+
+26. (hyer2021effectsofalloy pages 4-6): Holden Hyer, Le Zhou, Abhishek Mehta, and Yongho Sohn. Effects of alloy composition and solid-state diffusion kinetics on powder bed fusion cracking susceptibility. Journal of Phase Equilibria and Diffusion, 42:5-13, Nov 2020. URL: https://doi.org/10.1007/s11669-020-00844-y, doi:10.1007/s11669-020-00844-y. This article has 48 citations and is from a peer-reviewed journal.
+
+27. (guercio2022crackingbehaviourof pages 33-39): G. Del Guercio, D.G. McCartney, N.T. Aboulkhair, S. Robertson, R. Maclachlan, C. Tuck, and M. Simonelli. Cracking behaviour of high-strength aa2024 aluminium alloy produced by laser powder bed fusion. Additive Manufacturing, 54:102776, Jun 2022. URL: https://doi.org/10.1016/j.addma.2022.102776, doi:10.1016/j.addma.2022.102776. This article has 115 citations and is from a highest quality peer-reviewed journal.
+
+28. (oyedeji2026processingtheunprocessable pages 6-7): Ayodeji Nathaniel Oyedeji. Processing the unprocessable: strategies for mitigating hot cracking in lpbf of high-performance nickel-based superalloys. Canadian Metallurgical Quarterly, pages 1-20, Mar 2026. URL: https://doi.org/10.1080/00084433.2026.2646371, doi:10.1080/00084433.2026.2646371. This article has 3 citations and is from a peer-reviewed journal.
+
+29. (yu2022processingandcharacterization pages 1-2): Wenhui Yu, Zhen Xiao, Xuhui Zhang, Yetao Sun, Peng Xue, Shuai Tan, Yongling Wu, and Hongyu Zheng. Processing and characterization of crack-free 7075 aluminum alloys with elemental zr modification by laser powder bed fusion. Materials Science in Additive Manufacturing, 1:4, Mar 2022. URL: https://doi.org/10.18063/msam.v1i1.4, doi:10.18063/msam.v1i1.4. This article has 85 citations and is from a peer-reviewed journal.
+
+30. (guercio2024experimentalandcomputational pages 5-7): G. Del Guercio, S. Faron, D. G. McCartney, S. Robertson, N. T. Aboulkhair, C. Tuck, A. T. Clare, and M. Simonelli. Experimental and computational studies on hot cracking in single laser tracks of aluminium alloy aa2024 and related implications for laser powder bed fusion. Discover Materials, Nov 2024. URL: https://doi.org/10.1007/s43939-024-00154-x, doi:10.1007/s43939-024-00154-x. This article has 6 citations.
+
+31. (guercio2022crackingbehaviourof pages 1-7): G. Del Guercio, D.G. McCartney, N.T. Aboulkhair, S. Robertson, R. Maclachlan, C. Tuck, and M. Simonelli. Cracking behaviour of high-strength aa2024 aluminium alloy produced by laser powder bed fusion. Additive Manufacturing, 54:102776, Jun 2022. URL: https://doi.org/10.1016/j.addma.2022.102776, doi:10.1016/j.addma.2022.102776. This article has 115 citations and is from a highest quality peer-reviewed journal.
+
+32. (sonawane2021structuralaluminumalloy pages 227-231): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+33. (yu2022processingandcharacterization pages 3-6): Wenhui Yu, Zhen Xiao, Xuhui Zhang, Yetao Sun, Peng Xue, Shuai Tan, Yongling Wu, and Hongyu Zheng. Processing and characterization of crack-free 7075 aluminum alloys with elemental zr modification by laser powder bed fusion. Materials Science in Additive Manufacturing, 1:4, Mar 2022. URL: https://doi.org/10.18063/msam.v1i1.4, doi:10.18063/msam.v1i1.4. This article has 85 citations and is from a peer-reviewed journal.
+
+34. (li2021investigationofsolidification pages 7-9): Guichuan Li, Suraj Dinkar Jadhav, Arturo Martín, Maria L. Montero-Sistiaga, Jeroen Soete, Maria San Sebastian, Carmen M. Cepeda-Jiménez, and Kim Vanmeensel. Investigation of solidification and precipitation behavior of si-modified 7075 aluminum alloy fabricated by laser-based powder bed fusion. Metallurgical and Materials Transactions A, 52:194-210, Nov 2020. URL: https://doi.org/10.1007/s11661-020-06073-9, doi:10.1007/s11661-020-06073-9. This article has 88 citations.
+
+35. (hyer2021effectsofalloy pages 6-7): Holden Hyer, Le Zhou, Abhishek Mehta, and Yongho Sohn. Effects of alloy composition and solid-state diffusion kinetics on powder bed fusion cracking susceptibility. Journal of Phase Equilibria and Diffusion, 42:5-13, Nov 2020. URL: https://doi.org/10.1007/s11669-020-00844-y, doi:10.1007/s11669-020-00844-y. This article has 48 citations and is from a peer-reviewed journal.
+
+36. (dixit2022laseradditivemanufacturing pages 16-18): Som Dixit and Shunyu Liu. Laser additive manufacturing of high-strength aluminum alloys: challenges and strategies. Journal of Manufacturing and Materials Processing, 6:156, Dec 2022. URL: https://doi.org/10.3390/jmmp6060156, doi:10.3390/jmmp6060156. This article has 100 citations.
+
+37. (wen2024calphadaideddesign pages 4-6): Taotao Wen, Zhicheng Li, Jianying Wang, Feipeng Yang, Mengzhen Zhu, Yimou Luo, Lijun Zhang, Zhilin Liu, Dong Qiu, Hailin Yang, and Shouxun Ji. Calphad aided design of a crack-free al-mg-si-ti alloy with high strength: heterogeneous nucleation and eutectic filling during additive manufacturing. Virtual and Physical Prototyping, Jul 2024. URL: https://doi.org/10.1080/17452759.2024.2378930, doi:10.1080/17452759.2024.2378930. This article has 38 citations and is from a peer-reviewed journal.
+
+38. (zhdanov2026towardindustrialadoption pages 13-13): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+39. (dixit2022laseradditivemanufacturing pages 15-16): Som Dixit and Shunyu Liu. Laser additive manufacturing of high-strength aluminum alloys: challenges and strategies. Journal of Manufacturing and Materials Processing, 6:156, Dec 2022. URL: https://doi.org/10.3390/jmmp6060156, doi:10.3390/jmmp6060156. This article has 100 citations.
+
+40. (li2024additivemanufacturingof pages 38-42): Ying-Jie Li. Additive manufacturing of 6061 and 7075 aluminium alloy with selective laser melting. Unknown journal, 2024. URL: https://doi.org/10.70675/5f083431z1407z40f1z83bfz19a675dc42f6, doi:10.70675/5f083431z1407z40f1z83bfz19a675dc42f6.
+
+41. (kou2015asimpleindex pages 7-8): S Kou. A simple index for predicting the susceptibility to solidification cracking. Unknown journal, 2015.
+
+42. (li2021investigationofsolidification pages 3-4): Guichuan Li, Suraj Dinkar Jadhav, Arturo Martín, Maria L. Montero-Sistiaga, Jeroen Soete, Maria San Sebastian, Carmen M. Cepeda-Jiménez, and Kim Vanmeensel. Investigation of solidification and precipitation behavior of si-modified 7075 aluminum alloy fabricated by laser-based powder bed fusion. Metallurgical and Materials Transactions A, 52:194-210, Nov 2020. URL: https://doi.org/10.1007/s11661-020-06073-9, doi:10.1007/s11661-020-06073-9. This article has 88 citations.
+
+43. (li2021investigationofsolidification pages 14-15): Guichuan Li, Suraj Dinkar Jadhav, Arturo Martín, Maria L. Montero-Sistiaga, Jeroen Soete, Maria San Sebastian, Carmen M. Cepeda-Jiménez, and Kim Vanmeensel. Investigation of solidification and precipitation behavior of si-modified 7075 aluminum alloy fabricated by laser-based powder bed fusion. Metallurgical and Materials Transactions A, 52:194-210, Nov 2020. URL: https://doi.org/10.1007/s11661-020-06073-9, doi:10.1007/s11661-020-06073-9. This article has 88 citations.
+
+44. (wimmer2024experimentalandnumerical pages 5-6): Andreas Wimmer, Hannes Panzer, Christopher Zoeller, Stefan Adami, Nikolaus A. Adams, and Michael F. Zaeh. Experimental and numerical investigations of the hot cracking susceptibility during the powder bed fusion of aa 7075 using a laser beam. Progress in Additive Manufacturing, 9:1589-1603, Oct 2023. URL: https://doi.org/10.1007/s40964-023-00523-7, doi:10.1007/s40964-023-00523-7. This article has 25 citations and is from a peer-reviewed journal.

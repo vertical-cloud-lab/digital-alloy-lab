@@ -1,0 +1,77 @@
+1. (buchbinder2011highpowerselective pages 1-3): D. Buchbinder, H. Schleifenbaum, S. Heidrich, W. Meiners, and Jan Bültmann. High power selective laser melting (hp slm) of aluminum parts. Physics Procedia, 12:271-278, Jan 2011. URL: https://doi.org/10.1016/j.phpro.2011.03.035, doi:10.1016/j.phpro.2011.03.035. This article has 986 citations and is from a peer-reviewed journal.
+
+2. (buchbinder2015selectivelasermelting pages 2-4): D. Buchbinder, W. Meiners, K. Wissenbach, and R. Poprawe. Selective laser melting of aluminum die-cast alloy—correlations between process parameters, solidification conditions, and resulting mechanical properties. Journal of Laser Applications, Feb 2015. URL: https://doi.org/10.2351/1.4906389, doi:10.2351/1.4906389. This article has 238 citations and is from a peer-reviewed journal.
+
+3. (zhdanov2026towardindustrialadoption pages 12-13): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+4. (rosito2023processabilityofa6061 pages 2-3): Michele Rosito, Matteo Vanzetti, Elisa Padovano, Flavia Gili, Roberta Sampieri, Federica Bondioli, and Claudio Francesco Badini. Processability of a6061 aluminum alloy using laser powder bed fusion by in situ synthesis of grain refiners. Metals, 13:1128, Jun 2023. URL: https://doi.org/10.3390/met13061128, doi:10.3390/met13061128. This article has 25 citations.
+
+5. (rosito2023processabilityofa6061 pages 1-2): Michele Rosito, Matteo Vanzetti, Elisa Padovano, Flavia Gili, Roberta Sampieri, Federica Bondioli, and Claudio Francesco Badini. Processability of a6061 aluminum alloy using laser powder bed fusion by in situ synthesis of grain refiners. Metals, 13:1128, Jun 2023. URL: https://doi.org/10.3390/met13061128, doi:10.3390/met13061128. This article has 25 citations.
+
+6. (riener2022processabilityofhighstrength pages 1-2): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+7. (riener2022processabilityofhighstrength pages 12-14): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+8. (velikajne2026influenceofbase pages 6-8): Nejc Velikajne, Jožef Medved, Črtomir Donik, and Irena Paulin. Influence of base plate preheating on laser powder bed fusion–processed en aw-7075 aluminium alloy. Materials, 19:970, Mar 2026. URL: https://doi.org/10.3390/ma19050970, doi:10.3390/ma19050970. This article has 3 citations.
+
+9. (velikajne2026influenceofbase pages 8-11): Nejc Velikajne, Jožef Medved, Črtomir Donik, and Irena Paulin. Influence of base plate preheating on laser powder bed fusion–processed en aw-7075 aluminium alloy. Materials, 19:970, Mar 2026. URL: https://doi.org/10.3390/ma19050970, doi:10.3390/ma19050970. This article has 3 citations.
+
+10. (velikajne2026influenceofbase pages 1-2): Nejc Velikajne, Jožef Medved, Črtomir Donik, and Irena Paulin. Influence of base plate preheating on laser powder bed fusion–processed en aw-7075 aluminium alloy. Materials, 19:970, Mar 2026. URL: https://doi.org/10.3390/ma19050970, doi:10.3390/ma19050970. This article has 3 citations.
+
+11. (casati2018effectsofplatform pages 1-3): Riccardo Casati, Milad Hamidi Nasab, Mauro Coduri, Valeria Tirelli, and Maurizio Vedani. Effects of platform pre-heating and thermal-treatment strategies on properties of alsi10mg alloy processed by selective laser melting. Metals, 8:954, Nov 2018. URL: https://doi.org/10.3390/met8110954, doi:10.3390/met8110954. This article has 213 citations.
+
+12. (aydin2025insitudynamiclaser pages 3-3): Alkim Aydin, Erhan Cetin, and Kamran Mumtaz. In-situ dynamic laser area heating during diode point melting for thermal gradient reduction in laser powder bed fusion. Materials &amp; Design, 260:114985, Dec 2025. URL: https://doi.org/10.1016/j.matdes.2025.114985, doi:10.1016/j.matdes.2025.114985. This article has 12 citations and is from a highest quality peer-reviewed journal.
+
+13. (wang2018investigationofperformance pages 1-2): Lianfeng Wang, Xiaohui Jiang, Yihong Zhu, Zishan Ding, Xiaogang Zhu, Jing Sun, and Biao Yan. Investigation of performance and residual stress generation of alsi10mg processed by selective laser melting. Advances in Materials Science and Engineering, 2018:1-12, Apr 2018. URL: https://doi.org/10.1155/2018/7814039, doi:10.1155/2018/7814039. This article has 74 citations.
+
+14. (bosio2021laserpowderbed pages 43-47): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.
+
+15. (brandl2012additivemanufacturedalsi10mg pages 2-4): Erhard Brandl, Ulrike Heckenberger, Vitus Holzinger, and Damien Buchbinder. Additive manufactured alsi10mg samples using selective laser melting (slm): microstructure, high cycle fatigue, and fracture behavior. Materials & Design, 34:159-169, Feb 2012. URL: https://doi.org/10.1016/j.matdes.2011.07.067, doi:10.1016/j.matdes.2011.07.067. This article has 1568 citations and is from a highest quality peer-reviewed journal.
+
+16. (caprio2020defectfreelaserpowder pages 7-11): Leonardo Caprio, Ali Gökhan Demir, Gianmarco Chiari, and Barbara Previtali. Defect-free laser powder bed fusion of ti–48al–2cr–2nb with a high temperature inductive preheating system. Journal of Physics: Photonics, 2:024001, Feb 2020. URL: https://doi.org/10.1088/2515-7647/ab7080, doi:10.1088/2515-7647/ab7080. This article has 84 citations.
+
+17. (caprio2018developmentofnovel pages 3-5): L. Caprio, G. Chiari, A.G. Demir, and B. Previtali. Development of novel high temperature laser powder bed fusion system for the processing of crack-susceptible alloys. Jan 2018. URL: https://doi.org/10.26153/tsw/17221, doi:10.26153/tsw/17221. This article has 14 citations.
+
+18. (caprio2020defectfreelaserpowder pages 11-14): Leonardo Caprio, Ali Gökhan Demir, Gianmarco Chiari, and Barbara Previtali. Defect-free laser powder bed fusion of ti–48al–2cr–2nb with a high temperature inductive preheating system. Journal of Physics: Photonics, 2:024001, Feb 2020. URL: https://doi.org/10.1088/2515-7647/ab7080, doi:10.1088/2515-7647/ab7080. This article has 84 citations.
+
+19. (caprio2020defectfreelaserpowder pages 1-5): Leonardo Caprio, Ali Gökhan Demir, Gianmarco Chiari, and Barbara Previtali. Defect-free laser powder bed fusion of ti–48al–2cr–2nb with a high temperature inductive preheating system. Journal of Physics: Photonics, 2:024001, Feb 2020. URL: https://doi.org/10.1088/2515-7647/ab7080, doi:10.1088/2515-7647/ab7080. This article has 84 citations.
+
+20. (caprio2018developmentofnovel pages 8-10): L. Caprio, G. Chiari, A.G. Demir, and B. Previtali. Development of novel high temperature laser powder bed fusion system for the processing of crack-susceptible alloys. Jan 2018. URL: https://doi.org/10.26153/tsw/17221, doi:10.26153/tsw/17221. This article has 14 citations.
+
+21. (caprio2020defectfreelaserpowder pages 22-25): Leonardo Caprio, Ali Gökhan Demir, Gianmarco Chiari, and Barbara Previtali. Defect-free laser powder bed fusion of ti–48al–2cr–2nb with a high temperature inductive preheating system. Journal of Physics: Photonics, 2:024001, Feb 2020. URL: https://doi.org/10.1088/2515-7647/ab7080, doi:10.1088/2515-7647/ab7080. This article has 84 citations.
+
+22. (zhang2026finiteelementsimulation pages 6-8): Yunchuan Zhang, Puwei Dang, and Huiyu Xu. Finite element simulation and experimental validation of induction heating coil design for tial blade. Metals, 16(6):585, May 2026. URL: https://doi.org/10.3390/met16060585, doi:10.3390/met16060585. This article has 1 citations.
+
+23. (dutra2026investigationofthe pages 33-37): MK Dutra. Investigation of the effect of hot-wire, electromagnetic field (emf), and dynamic wire feeding techniques on wire-feed laser directed energy deposition (l-ded). Unknown journal, 2026.
+
+24. (dutra2026investigationofthe pages 29-33): MK Dutra. Investigation of the effect of hot-wire, electromagnetic field (emf), and dynamic wire feeding techniques on wire-feed laser directed energy deposition (l-ded). Unknown journal, 2026.
+
+25. (carrillo2011configurationproposalsfor pages 17-19): Elias Carrillo. Configuration proposals for an optimal electromagnetic coupling in induction heating systems. ArXiv, Feb 2011. URL: https://doi.org/10.5772/14138, doi:10.5772/14138. This article has 0 citations.
+
+26. (carrillo2011configurationproposalsfor pages 19-21): Elias Carrillo. Configuration proposals for an optimal electromagnetic coupling in induction heating systems. ArXiv, Feb 2011. URL: https://doi.org/10.5772/14138, doi:10.5772/14138. This article has 0 citations.
+
+27. (issam2023designandimplementation pages 29-36): CI HAMADOUCHE Issam. Design and implementation of an induction heater. Unknown journal, 2023.
+
+28. (carrillo2011configurationproposalsfor pages 1-3): Elias Carrillo. Configuration proposals for an optimal electromagnetic coupling in induction heating systems. ArXiv, Feb 2011. URL: https://doi.org/10.5772/14138, doi:10.5772/14138. This article has 0 citations.
+
+29. (caprio2018developmentofnovel pages 1-3): L. Caprio, G. Chiari, A.G. Demir, and B. Previtali. Development of novel high temperature laser powder bed fusion system for the processing of crack-susceptible alloys. Jan 2018. URL: https://doi.org/10.26153/tsw/17221, doi:10.26153/tsw/17221. This article has 14 citations.
+
+30. (caprio2020defectfreelaserpowder pages 5-7): Leonardo Caprio, Ali Gökhan Demir, Gianmarco Chiari, and Barbara Previtali. Defect-free laser powder bed fusion of ti–48al–2cr–2nb with a high temperature inductive preheating system. Journal of Physics: Photonics, 2:024001, Feb 2020. URL: https://doi.org/10.1088/2515-7647/ab7080, doi:10.1088/2515-7647/ab7080. This article has 84 citations.
+
+31. (trevisan2018studyandcharacterisation pages 87-92): FRANCESCO TREVISAN. Study and characterisation of different metal alloys processed through laser powder bed fusion. ArXiv, Jun 2018. URL: https://doi.org/10.6092/polito/porto/2709711, doi:10.6092/polito/porto/2709711. This article has 7 citations.
+
+32. (zhdanov2026towardindustrialadoption pages 5-6): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+33. (zhdanov2026towardindustrialadoption pages 11-12): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+34. (rosito2023processabilityofa6061 pages 3-5): Michele Rosito, Matteo Vanzetti, Elisa Padovano, Flavia Gili, Roberta Sampieri, Federica Bondioli, and Claudio Francesco Badini. Processability of a6061 aluminum alloy using laser powder bed fusion by in situ synthesis of grain refiners. Metals, 13:1128, Jun 2023. URL: https://doi.org/10.3390/met13061128, doi:10.3390/met13061128. This article has 25 citations.
+
+35. (trapp2017insituabsorptivity pages 4-6): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+36. (trapp2017insituabsorptivity pages 6-7): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+37. (trapp2017insituabsorptivity pages 1-2): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
+
+38. (patel2021meltingmodesin pages 63-66): Sagar Patel and Mihaela Vlasea. Melting modes in laser powder bed fusion. SSRN Electronic Journal, Jan 2019. URL: https://doi.org/10.2139/ssrn.3490412, doi:10.2139/ssrn.3490412. This article has 3 citations.
+
+39. (trapp2017insituabsorptivity pages 8-9): Johannes Trapp, Alexander M. Rubenchik, Gabe Guss, and Manyalibo J. Matthews. In situ absorptivity measurements of metallic powders during laser powder-bed fusion additive manufacturing. Applied Materials Today, 9:341-349, Dec 2017. URL: https://doi.org/10.1016/j.apmt.2017.08.006, doi:10.1016/j.apmt.2017.08.006. This article has 672 citations and is from a peer-reviewed journal.
