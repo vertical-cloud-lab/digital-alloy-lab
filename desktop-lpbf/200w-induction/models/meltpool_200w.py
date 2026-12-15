@@ -20,6 +20,10 @@ Writes desktop-lpbf/200w-induction/out/{tracks_200w.csv, windows_200w.csv, reach
 With the argument compare400, writes out/windows_200_vs_400.csv instead (the same window search at 200 and 400 W).
 With the argument trapp, writes out/trapp_onset.json instead (the model's melting onset for Trapp et al. 2017's
 ground 1100, the check in README section 3.1).
+With the argument delivered, writes out/windows_delivered.csv instead: the compare400 search at the power that
+reaches the powder through the fast-track optics (0.870 as drawn, 0.927 with a V-coated slide; the T_STACK
+products in desktop-lpbf/pareto/process/process_pareto.py). Everything else here takes the laser's power at
+the surface, as the fast-track configuration runs do.
 """
 from __future__ import annotations
 
@@ -242,6 +246,34 @@ def trapp_onset():
                                             P_onset_solidus_W=(mat.T_sol - T0) / (A * Fp))
     return dict(case="Trapp et al. 2017: ground 1100, A 0.08, 1.5 m/s, 60 +/- 5 um spot, 25 C plate",
                 source="https://doi.org/10.1016/j.apmt.2017.08.006", measured_onset_W="100 +/- 15", model=model)
+
+
+# One-way transmission from the collimator to the powder, as in desktop-lpbf/pareto/process/process_pareto.py T_STACK:
+# scan mirrors 0.99, LINOS f-theta 0.96, window 0.98, and the cover slide uncoated (3.37 % a face) or V-coated (0.25 %).
+T_AS_DRAWN = 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2
+T_V_SLIDE = 0.99 * 0.96 * 0.98 * (1 - 0.0025) ** 2
+
+
+def delivered_windows():
+    """compare_power at the power that reaches the powder from a 200 W and a 400 W laser. Run: ... delivered"""
+    rows = []
+    for T_name, T in (("as drawn", T_AS_DRAWN), ("V-coated slide", T_V_SLIDE)):
+        P_list = [round(200.0 * T, 1), round(400.0 * T, 1)]
+        for r in compare_power(powers=tuple(P_list)):
+            r = dict(r)
+            r["optics"] = T_name
+            r["optics_T"] = round(T, 4)
+            r["laser_W"] = 200.0 if r["P_cap_W"] == P_list[0] else 400.0
+            rows.append(r)
+    return rows
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["delivered"]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    dw = delivered_windows()
+    write_csv(OUT / "windows_delivered.csv", dw)
+    print(f"{len(dw)} rows")
+    sys.exit()
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["trapp"]:
