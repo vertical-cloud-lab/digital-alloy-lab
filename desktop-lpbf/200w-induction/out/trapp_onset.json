@@ -1,0 +1,19 @@
+{
+ "case": "Trapp et al. 2017: ground 1100, A 0.08, 1.5 m/s, 60 +/- 5 um spot, 25 C plate",
+ "source": "https://doi.org/10.1016/j.apmt.2017.08.006",
+ "measured_onset_W": "100 +/- 15",
+ "model": {
+  "55 um spot": {
+   "P_onset_liquidus_W": 120.91512,
+   "P_onset_solidus_W": 118.23662
+  },
+  "60 um spot": {
+   "P_onset_liquidus_W": 133.02765,
+   "P_onset_solidus_W": 130.08083
+  },
+  "65 um spot": {
+   "P_onset_liquidus_W": 145.31584,
+   "P_onset_solidus_W": 142.09682
+  }
+ }
+}

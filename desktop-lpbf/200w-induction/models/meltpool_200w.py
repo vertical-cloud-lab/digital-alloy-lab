@@ -18,6 +18,8 @@ once the pool is several spot radii long.
 Run:  OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/200w-induction/models/meltpool_200w.py
 Writes desktop-lpbf/200w-induction/out/{tracks_200w.csv, windows_200w.csv, reach_map_200w.json, meltpool_200w.json}
 With the argument compare400, writes out/windows_200_vs_400.csv instead (the same window search at 200 and 400 W).
+With the argument trapp, writes out/trapp_onset.json instead (the model's melting onset for Trapp et al. 2017's
+ground 1100, the check in README section 3.1).
 """
 from __future__ import annotations
 
@@ -224,6 +226,30 @@ def compare_power(powers=(200.0, 400.0)):
                     rows.append(r)
         M.flush()
     return rows
+
+
+def trapp_onset():
+    """Trapp et al. 2017 (doi:10.1016/j.apmt.2017.08.006) measured A ~ 0.08 on ground 1100 at 1.5 m/s with a
+    60 +/- 5 um spot (taken as the 1/e2 diameter) and saw melting begin at 100 +/- 15 W. The model's onset is the power
+    at which the Eagar-Tsai peak surface temperature reaches the liquidus (and the solidus) on a 25 C plate.
+    Run: python models/meltpool_200w.py trapp"""
+    mat = AL.ALLOYS["1100 (pure Al)"]
+    A, v, T0 = 0.08, 1.5, 25.0
+    model = {}
+    for d_um in (55.0, 60.0, 65.0):
+        Fp = M.pool(mat, d_um / 2 * 1e-6, v).tables()["Fpeak"]
+        model[f"{d_um:.0f} um spot"] = dict(P_onset_liquidus_W=(mat.T_liq - T0) / (A * Fp),
+                                            P_onset_solidus_W=(mat.T_sol - T0) / (A * Fp))
+    return dict(case="Trapp et al. 2017: ground 1100, A 0.08, 1.5 m/s, 60 +/- 5 um spot, 25 C plate",
+                source="https://doi.org/10.1016/j.apmt.2017.08.006", measured_onset_W="100 +/- 15", model=model)
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["trapp"]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    tro = trapp_onset()
+    (OUT / "trapp_onset.json").write_text(json.dumps(clean(tro), indent=1))
+    print(json.dumps(clean(tro), indent=1))
+    sys.exit()
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["compare400"]:
