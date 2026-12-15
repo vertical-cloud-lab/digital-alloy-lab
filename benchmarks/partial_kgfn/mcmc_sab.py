@@ -1,0 +1,222 @@
+"""BoTorch's ``sample_around_best`` in place of the local starts: the hosted check (issue 343).
+
+The EIFN MC-pending arm with BoTorch's own option (``orc/step3.py run --sample-around-best``):
+BoTorch's sequential greedy, whose raw samples at every step, the first included, add
+``raw_samples`` (128) truncated-normal perturbations of the best observed point (the best 5%
+by the network's posterior mean, at least one) with standard deviation ``--sab-sigma`` in
+units of the box width. ``NetworkQLogEI``'s ``X_baseline`` lets BoTorch find the observed
+points (``mcmc_network.py``). Two settings ran on a GitHub runner (``mcmc_sab_hosted.sh``):
+sigma = 1e-3, BoTorch's default, and sigma = 0.025, the width of the local starts.
+
+Every run starts from the same design and initial NUTS fit as the first ORC session's runs of
+its seed, so it pairs with ORC's MC-pending runs with local starts
+(``orc/results/step3/eifn/q*/pending_local_*``, ``greedy_batch_local_starts``) and with
+BoTorch's default starts (``pending_logmax_*``, the corrected qLogEI). The machines differ,
+and two runs of one method on the two machines drift apart within the first batches (as for
+the exact fantasy runs), so the pairing is by seed and initial fit, as between any two methods.
+
+Statistics follow ``orc/analyze.py``: log10 regret of the best observed point, averaged over
+seeds (a geometric mean), 95% percentile bootstrap intervals that resample the same seeds for
+every method, paired differences per seed, and two-sided sign-flip permutation p-values
+(``mcmc_holm.py``) with Holm's adjustment within each family of comparisons. Run from the repo
+root::
+
+    python -m benchmarks.partial_kgfn.mcmc_sab
+
+Writes ``results/sab_tables.md``, ``results/sab.json`` and ``figures/mcmc_sample_around_best.png``.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from benchmarks.partial_kgfn import mcmc_fixed_fantasy as FF  # noqa: E402
+from benchmarks.partial_kgfn.mcmc_holm import holm, sign_flip_p  # noqa: E402
+from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+SAB = HERE / "results" / "mcmc_batch" / "sample_around_best"
+ORC = HERE / "orc" / "results" / "step3"
+FIG = HERE / "figures"
+OUT_MD = HERE / "results" / "sab_tables.md"
+OUT_JSON = HERE / "results" / "sab.json"
+QS = (2, 4, 8)
+BUDGET = 2240.0
+MID = (1260.0, 1750.0)
+N_FLIPS = 200_000
+SAB_ARMS = {"saas_sab_s001": "sample_around_best, σ = 1e-3", "saas_sab_s025": "sample_around_best, σ = 0.025"}
+# validated with the dataviz validator (light surface): lightness, chroma, CVD and normal-vision
+# separation pass; contrast is below 3:1 for orange and aqua, so every curve is named in the
+# legend and its numbers are in the tables
+COL = {"saas_local": A.BLUE, "saas_logmax": A.GRAY, "saas_sab_s001": A.ORANGE, "saas_sab_s025": A.AQUA}
+MACHINE = {"saas_local": "ORC, 1 core", "saas_logmax": "ORC, 1 core", "saas_local_hosted": "GitHub runner, 2 threads",
+           "saas_sab_s001": "GitHub runner, 2 threads", "saas_sab_s025": "GitHub runner, 2 threads"}
+
+
+def K(q: int, variant: str) -> tuple:
+    return ("eifn", q, "pending", variant)
+
+
+def label(variant: str) -> str:
+    return {"saas_local": "local starts (ORC)", "saas_logmax": "default starts (ORC)",
+            "saas_local_hosted": "local starts (GitHub runner)"}.get(variant, SAB_ARMS.get(variant, variant))
+
+
+def load() -> dict:
+    runs = A.load_step3(ORC)
+    for p in sorted((SAB / "eifn").glob("q*/*_seed*.json")):
+        r = json.loads(p.read_text())
+        tag = r.get("settings", {}).get("tag", "")
+        variant = r.get("nodes", "saas") + tag
+        assert variant not in ("saas_local", "saas_logmax", "saas"), p  # never shadow ORC's runs
+        runs[(r["family"], r["q"], r["method"], variant)][r["seed"]] = r
+    return runs
+
+
+def diff(runs, a, b, seeds, cost=BUDGET) -> np.ndarray:
+    return np.array([FF.regret_at(runs[a][s], cost) - FF.regret_at(runs[b][s], cost) for s in seeds])
+
+
+def method_table(runs, q, variants, seeds, lines) -> dict:
+    idx = A.boot_idx(len(seeds))
+    lines.append("| method | final regret, geometric mean [95% CI] | median | batches with two points within 0.05 | "
+                 "acquisition s per batch | NUTS s per batch | machine |")
+    lines.append("|---|---|---|---|---|---|---|")
+    out = {}
+    for v in variants:
+        rs = [runs[K(q, v)][s] for s in seeds]
+        fin = np.array([FF.regret_at(r, BUDGET) for r in rs])
+        m, lo, hi = A.boot_ci(fin, idx)
+        cp = [FF.close_pairs(r) for r in rs]
+        nc, nb = sum(c[0] for c in cp), sum(c[1] for c in cp)
+        acq = np.mean([np.mean([e["acq_seconds"] for e in A.hist(r)[1:]]) for r in rs])
+        fit = np.mean([np.mean([e["fit_seconds"] for e in A.hist(r)[1:]]) for r in rs])
+        out[v] = {"gm": 10 ** m, "ci": [10 ** lo, 10 ** hi], "median": float(np.median(10 ** fin)),
+                  "close": [nc, nb], "acq_s": float(acq), "fit_s": float(fit)}
+        lines.append(f"| {label(v)} | {10 ** m:.2e} [{10 ** lo:.2e}, {10 ** hi:.2e}] | {np.median(10 ** fin):.2e} | "
+                     f"{nc} of {nb} | {acq:.1f} | {fit:.1f} | {MACHINE.get(v, '?')} |")
+    lines.append("")
+    return out
+
+
+def pair_rows(runs, q, pairs, seeds, lines) -> list[dict]:
+    idx = A.boot_idx(len(seeds))
+    lines.append(f"Paired log10 regret, first minus second (negative: the first is better), {len(seeds)} seeds:\n")
+    lines.append("| comparison | cost 1260 | cost 1750 | cost 2240 (budget) | p at the budget | "
+                 "seeds where the first is better (ties) |")
+    lines.append("|---|---|---|---|---|---|")
+    rows = []
+    for a, b in pairs:
+        cells = []
+        for c in (*MID, BUDGET):
+            m, lo, hi = A.boot_ci(diff(runs, K(q, a), K(q, b), seeds, c), idx)
+            cells.append((m, lo, hi))
+        d = diff(runs, K(q, a), K(q, b), seeds)
+        row = {"q": q, "first": a, "second": b, "n": len(seeds), "mid": [list(c) for c in cells[:2]],
+               "mean": cells[2][0], "ci95": [cells[2][1], cells[2][2]], "p": sign_flip_p(d, N_FLIPS),
+               "first_better": int((d < -1e-12).sum()), "ties": int((np.abs(d) <= 1e-12).sum())}
+        rows.append(row)
+        lines.append(f"| {label(a)} minus {label(b)} | "
+                     + " | ".join(f"{m:+.2f} [{lo:+.2f}, {hi:+.2f}]" for m, lo, hi in cells)
+                     + f" | {row['p']:.3f} | {row['first_better']} of {len(seeds)} ({row['ties']}) |")
+    lines.append("")
+    return rows
+
+
+def figure(runs, res) -> None:
+    import matplotlib.pyplot as plt
+
+    qs = [q for q in QS if q in res]
+    if not qs:
+        return
+    grid = np.arange(A.INIT_COST, BUDGET + 81, 10.0)  # final values held past the budget
+    fig, axes = plt.subplots(1, len(qs), figsize=(4.4 * len(qs), 3.8), sharey=True, squeeze=False)
+    for ax, q in zip(axes[0], qs):
+        A.style(ax)
+        seeds = res[q]["seeds"]
+        variants = res[q]["variants"]
+        styles = {K(q, v): (COL.get(v, A.MAGENTA), "--" if v == "saas_logmax" else "-",
+                            1.4 if v == "saas_logmax" else 2.0, v != "saas_logmax") for v in variants}
+        A.draw_curves(ax, runs, "eifn", [K(q, v) for v in variants], styles, seeds, "cost", grid,
+                      labels={K(q, v): label(v) for v in variants})
+        ax.axvline(BUDGET, color=A.TEXT2, lw=0.8, ls=":")
+        ax.text(BUDGET - 8, ax.get_ylim()[1], "budget", color=A.TEXT2, fontsize=7, ha="right", va="top")
+        txt = ["minus local starts at the budget (log10):"]
+        for r in res[q]["pairs"]:
+            if r["second"] == "saas_local" and r["first"] in SAB_ARMS:
+                sig = r["first"].split("_s")[-1]
+                txt.append(f"σ = {'1e-3' if sig == '001' else '0.025'}: {r['mean']:+.2f} "
+                           f"[{r['ci95'][0]:+.2f}, {r['ci95'][1]:+.2f}]")
+        ax.text(0.03, 0.04, "\n".join(txt), transform=ax.transAxes, color=A.TEXT, fontsize=7.2, ha="left",
+                va="bottom")
+        ax.set_title(f"EIFN, q = {q}, MC pending points ({len(seeds)} seeds)", fontsize=9, color=A.TEXT, loc="left")
+        ax.set_xlabel("cumulative cost", fontsize=8)
+    axes[0, 0].set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, fontsize=8, frameon=False, loc="lower center", ncol=len(lab))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(FIG / "mcmc_sample_around_best.png", dpi=150)
+    plt.close(fig)
+
+
+def main() -> None:
+    runs = load()
+    lines = ["# BoTorch's sample_around_best in place of the local starts (hosted check)\n",
+             "Written by `mcmc_sab.py`. EIFN with MC pending points on Manu, q = 2, 4 and 8, the budget of 24 "
+             "evaluations after 8 initial ones (cost 2240). `sample_around_best` arms: BoTorch's sequential greedy "
+             "with the option at every step, on a GitHub runner; the other arms are the first ORC session's runs "
+             "of the same seeds, from the same initial fits. Compute times are not comparable across machines.\n"]
+    res, all_rows = {}, []
+    for q in QS:
+        present = [v for v in SAB_ARMS if runs.get(K(q, v))]
+        if not present:
+            continue
+        variants = ["saas_logmax", "saas_local"] + present
+        if runs.get(K(q, "saas_local_hosted")):
+            variants.append("saas_local_hosted")
+        seeds = A.seeds_common(runs, [K(q, v) for v in variants])
+        if not seeds:
+            continue
+        lines.append(f"## q = {q}, seeds {seeds[0]}-{seeds[-1]} ({len(seeds)})\n")
+        tab = method_table(runs, q, variants, seeds, lines)
+        pairs = [(v, "saas_local") for v in present] + [(v, "saas_logmax") for v in present]
+        if len(present) == 2:
+            pairs.append(("saas_sab_s025", "saas_sab_s001"))
+        pairs.append(("saas_local", "saas_logmax"))
+        if "saas_local_hosted" in variants:
+            pairs.append(("saas_local_hosted", "saas_local"))
+        rows = pair_rows(runs, q, pairs, seeds, lines)
+        res[q] = {"seeds": seeds, "variants": variants, "methods": tab, "pairs": rows}
+        all_rows += rows
+    # Holm within each family: sample_around_best against local starts, and against default starts
+    for second in ("saas_local", "saas_logmax"):
+        fam = [r for r in all_rows if r["first"] in SAB_ARMS and r["second"] == second]
+        for r, a in zip(fam, holm([r["p"] for r in fam])):
+            r["p_holm"] = a
+    lines.append("## Summary at the budget\n")
+    lines.append("| q | seeds | " + " | ".join(f"{SAB_ARMS[v]} minus local starts" for v in SAB_ARMS) + " | "
+                 + " | ".join(f"{SAB_ARMS[v]} minus default starts" for v in SAB_ARMS) + " | local minus default starts |")
+    lines.append("|---|---|" + "---|" * (2 * len(SAB_ARMS) + 1))
+    for q, r in res.items():
+        cell = {}
+        for row in r["pairs"]:
+            ph = f", Holm {row['p_holm']:.2f}" if "p_holm" in row else ""
+            cell[(row["first"], row["second"])] = (f"{row['mean']:+.2f} [{row['ci95'][0]:+.2f}, {row['ci95'][1]:+.2f}]; "
+                                                   f"p {row['p']:.2f}{ph}")
+        cs = [cell.get((v, "saas_local"), "") for v in SAB_ARMS] + [cell.get((v, "saas_logmax"), "") for v in SAB_ARMS]
+        lines.append(f"| {q} | {len(r['seeds'])} | " + " | ".join(cs) + f" | {cell[('saas_local', 'saas_logmax')]} |")
+    lines.append("")
+    OUT_MD.write_text("\n".join(lines))
+    OUT_JSON.write_text(json.dumps({str(q): r for q, r in res.items()}, indent=1, default=float))
+    figure(runs, res)
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
