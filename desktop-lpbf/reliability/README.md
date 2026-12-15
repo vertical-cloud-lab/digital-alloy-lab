@@ -830,9 +830,10 @@ answer, reference list and full trajectory:
   no quote.
 - Seven Edison literature tasks, fetched and committed with their trajectories.
 - Three independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
-  inconsistent statements in the first, 8 in the second and 8 in the third, all corrected. All 160 links were
-  checked on 2026-12-15: 140 open, and the rest are publisher bot checks or pages already marked blocked in
-  `facilities.csv`.
+  inconsistent statements in the first, 8 in the second and 8 in the third, all corrected. A later check found
+  two rows of `model-inputs.csv` split by unquoted commas in their text (the numbers were unaffected); the
+  model now refuses such rows. All 160 links were checked on 2026-12-15: 140 open, and the rest are publisher
+  bot checks or pages already marked blocked in `facilities.csv`.
 
 **Not done**
 
