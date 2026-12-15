@@ -8,7 +8,7 @@ and the questions BYU has to answer. It asks viewers seven numbered questions to
 **Counted:** parts, materials, outside work, tax and shipping. **Not counted:** student and shop time at BYU, which
 the video never shows as a cost. Prices over $1,000 are rounded to the nearest $500 on screen and in the narration.
 
-**On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist placement is left to a session with the channel's full token.
+**On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist placement, and uploading [`captions.en.srt`](captions.en.srt) in place of YouTube's automatic captions, are left to a session with the channel's full token: a plain run's token is upload-only.
 
 ## What is here
 
@@ -21,8 +21,10 @@ the video never shows as a cost. Prices over $1,000 are rounded to the nearest $
 | [`narrate.py`](narrate.py) | Kokoro-82M narration (voice `af_heart`), cached by text; `check` transcribes it back with whisper |
 | [`compose.py`](compose.py) | cuts the video with ffmpeg and normalizes the sound to −16 LUFS; writes `chapters.txt` and `out/timeline.json` |
 | [`describe.py`](describe.py) | writes `description.md` (questions with timestamps, chapters, sources pinned to a commit) |
+| [`captions.py`](captions.py) | writes `captions.en.srt`: the script as captions, timed by whisper's word times and the narration's pauses |
 | [`chapters.txt`](chapters.txt) | the chapter list |
-| [`description.md`](description.md) | the YouTube description as uploaded |
+| [`description.md`](description.md) | the YouTube description as uploaded; the upload helper added one last line linking the request in issue 445 |
+| [`captions.en.srt`](captions.en.srt) | 167 caption cues, two lines of at most 42 characters, acronyms written as on screen |
 | `out/` | `facts.json`, `narration.json` (each passage's length), `narration_check.json` (the whisper check), `timeline.json` |
 
 The video and its pictures stay out of git: they are written to `/tmp/35k/`.
@@ -39,6 +41,7 @@ cd desktop-lpbf/media/35k-options
 /tmp/venv312/bin/python slides.py          # pictures
 /tmp/venv312/bin/python compose.py         # /tmp/35k/35k-options.mp4
 /tmp/venv312/bin/python narrate.py check   # optional: transcribe it back
+/tmp/venv312/bin/python captions.py        # captions.en.srt (about 1 min)
 python3 describe.py                        # description.md, after pushing (its links are pinned to HEAD)
 ```
 
