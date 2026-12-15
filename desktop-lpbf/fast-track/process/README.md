@@ -732,7 +732,7 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
 5. **Cube slide height (recommended):** hang the FT-1V cover slide ~130 mm above the bed on a drop tube from the top
    plate, as in the box, instead of under the top plate at 221 mm. A 2 % sooted slide then defocuses by ≤ 0.6 z_R
    instead of 2.4 z_R.
-6. **Optional:** a 1° head tilt about X (3° at most), only if the back-reflection alarm trips (issue 451,
+6. **Optional:** a 1° head tilt about X, turned about the bed (3° at most), only if the back-reflection alarm trips (issue 451,
    [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole)).
 
 ## 6. Checks this work adds
