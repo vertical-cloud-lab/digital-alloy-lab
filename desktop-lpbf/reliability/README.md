@@ -41,12 +41,12 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    model the largest causes on a commercial machine are filter loading and changes (9 working days a year),
    the maker's planned maintenance (6.5), no trained operator free (6), O₂ sensing (5) and interlock trips
    (5), then powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas
-   28 %, people 17 %, laser 12 %, optics 10 %. **Of the 77 days, only 14 are hands-on work; 28 are spent
-   waiting for a service visit and 35 waiting for parts.** That is why a university machine seems always to be
-   down: in the model, a repair of a few hours typically turns into three to six weeks out of service when it
-   needs both the maker's engineer and a part that isn't in the building. Field records of CNC machine tools
-   (1982) point the same way: 63 % of their downtime per failure was non-active time, which the paper
-   associates with waiting for staff and parts (§2.2).
+   28 %, people 17 % (half of it the maker's scheduled visits), laser 12 %, optics 10 %. **Of the 77 days,
+   only 14 are hands-on work; 28 are spent waiting for a service visit and 35 waiting for parts.** That is why
+   a university machine seems always to be down: in the model, a repair of a few hours typically turns into
+   three to six weeks out of service when it needs both the maker's engineer and a part that isn't in the
+   building. Field records of CNC machine tools (1982) point the same way: 63 % of their downtime per failure
+   was non-active time, which the paper associates with waiting for staff and parts (§2.2).
 4. **Failed builds are a separate number.** 10-20 % of builds fail in early production or R&D (an estimate,
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
@@ -373,7 +373,7 @@ its diodes where the predicted MTBF exceeds 100,000 h
 ([IPG](https://lasersystems.ipgphotonics.com/technology/Diodes-and-Side-pumping), vendor claim). nLIGHT
 reports chip MTTF over 1,000,000 h from about a million chip-hours, and lasers tested with 1 kW reflected back
 ([nLIGHT, SPIE 2018](https://doi.org/10.1117/12.2292271)). Lasers rarely fail, then, but when one does the
-replacement takes weeks: the model's 2.9 days a year for L1 is 2.4 days of waiting for parts.
+replacement takes weeks: the model's 2.9 days a year for L1 is 2.3 days of waiting for parts.
 
 **Gas.** The filter catches the condensate. Its pressure drop rises until the flow can no longer clear the
 plume, and then the machine stops on low flow ([Santecchia et al. 2020](https://doi.org/10.3390/met10030341);
@@ -470,8 +470,8 @@ lab's downtime (a seventh Edison task, [`service-waits/`](edison/service-waits/a
 The model's waits stay estimates. On a standard contract, its visit waits (2-10 working days) sit toward the
 slow end of these contract terms. Its parts waits (5-60 working days) run from about a week to past the
 two-month repair loop, which Edison judged broadly consistent with parts sourced from abroad. Ordering the
-part before the visit would gain a commercial machine only about a point (§5): what shortens the wait is
-having the part on hand.
+part before the visit would gain a commercial machine only about 1.3 points, about 3 working days a year (§5):
+what shortens the wait is having the part on hand.
 
 ## 3. What it means for FT-1
 
@@ -725,8 +725,8 @@ The change ranking swaps one cause's inputs at a time, with common random number
 - First-year design faults (X4) are a pure estimate, and they dominate FT-1 with the changes.
 - The commercial scenarios count the maker's visits (X3, by the calendar) but not the user's own routine
   maintenance. NIST did its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add
-  1.5-4.5 working days a year, up to 2 points of availability. FT-1's monthly checks are counted in X3, by the
-  calendar.
+  1.5-4.5 working days a year, about 0.5-1.5 points of availability. FT-1's monthly checks are counted in X3,
+  by the calendar.
 
 **Checks against component data.** A fourth Edison task looked for published reliability figures for FT-1's
 parts ([`edison/component-reliability/`](edison/component-reliability/answer.md)), and a sixth for first-year
@@ -855,15 +855,18 @@ answer, reference list and full trajectory:
   for word on their live pages; the other three are in PDFs read by hand. The two reports through Edison carry
   no quote.
 - Eight Edison literature tasks, fetched and committed with their trajectories.
-- Four independent reviews of this folder and a whole-document read, all findings corrected. The first three
+- Five independent reviews of this folder and a whole-document read, all findings corrected. The first three
   found no errors in the model code or its numbers, and 16, 8 and 8 overstated or inconsistent statements. The
   whole-document read found 15 more, among them FT-1's monthly checks missing from the model at the plan's
   rate. The fourth found 13, among them a ranking artifact for those checks (they are now counted by the
   calendar), a cost range that left out part of its own basis (C1), and rows with too few fields getting past
-  the CSV check. A field-count check had already found two rows of `model-inputs.csv` split by unquoted commas
-  (the numbers were unaffected); the model now refuses rows with too many or too few fields. All 162 links
-  were checked on 2026-12-15: 142 open, and the rest are publisher bot checks or pages already marked blocked
-  in `facilities.csv`.
+  the CSV check. A narrow fifth review of those fixes found 5, among them the commercial machines' scheduled
+  visits still on the running clock; they now follow the calendar too, which moved the commercial machine in a
+  university lab from 70 % to 69 % and left FT-1 unchanged. A last check of that update found four smaller
+  items (a stale 2.4, two point counts, the review count), all fixed. A field-count check had already found
+  two rows of `model-inputs.csv` split by unquoted commas (the numbers were unaffected); the model now refuses
+  rows with too many or too few fields. All 162 links were checked on 2026-12-15: 142 open, and the rest are
+  publisher bot checks or pages already marked blocked in `facilities.csv`.
 
 **Not done**
 
