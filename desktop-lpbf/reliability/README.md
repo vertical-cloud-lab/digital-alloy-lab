@@ -41,16 +41,16 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28 %,
    people 15 %, laser 12 %, optics 11 %. **Of the 75 days, only 13 are hands-on work; 27 are spent waiting
    for a service visit and 35 waiting for parts.** That is why a university machine seems always to be
-   down: a two-hour repair becomes a two-to-six-week outage once it needs the maker's engineer and a part
-   that isn't in the building.
+   down: in the model, a repair of a few hours typically turns into three to six weeks out of service when
+   it needs both the maker's engineer and a part that isn't in the building.
 4. **Failed builds are a separate number.** 10-20 % of builds fail in early production or R&D (an estimate,
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
    often by curling into the recoater. On top of those, in the model, machine faults alone scrap about 18
    builds per 250 days of running.
 5. **University web pages can't measure this.** Of 73 equipment pages at 53 institutions, 62 show no status,
-   and the one live status page (Michigan Tech) says the machine is up. What downtime is visible comes from
-   news items and student reports:
+   and the one live status page (Michigan Tech) says the machine is up. What is visible comes from news
+   items, student reports and a rate sheet:
    - Northern Arizona: a donated Concept Laser Mlab whose plate alignment and condensate leak "were never
      resolved";
    - Florida: a "long-awaited" Renishaw AM-400 back after "required maintenance";
@@ -125,11 +125,12 @@ The figures:
   ([Baumers & Holweg 2019](https://doi.org/10.1002/joom.1053)), which compounds to about 15 % over 1,000
   layers.
 
-The two problems meet in three places, and the model counts these as machine downtime:
+The two meet in three places, all in the model:
 
-- a part that curls up can wreck the recoater (R2, R3);
-- a machine fault scraps the build that was running (`kills_build` in the model);
-- a pause of more than about 5 minutes often spoils the part (Metal AM 2019).
+- a part that curls up can wreck the recoater, which counts as downtime (R2, R3);
+- a machine fault scraps the build that was running;
+- a pause of more than about 5 minutes often spoils the part (Metal AM 2019), so a fault during a build
+  counts as a lost build as well as downtime (`kills_build` in `model-inputs.csv`).
 
 In the model, machine faults scrap 18 builds per 250 days of running on a commercial machine, 61 on FT-1 as
 designed and 28 with the changes. FT-1's builds are short, so each one lost costs hours, not days.
@@ -238,9 +239,10 @@ focus up to 8.3 mm within 1 s ([ILT](https://publica.fraunhofer.de/entities/publ
 ASTM even has a standard practice for imaging the window's condition
 ([F3615-23](https://store.astm.org/f3615-23.html)). Cleaning restores a window; burned-in deposits stay
 ([DMG MORI Additive, 2025](https://www.th-owl.de/files/subwebs/rapidprototyping/2025/Vortraege/Steigerung_der_Maschinenverfuegbarkeit_von_SLM-Maschinen_durch_Konstruktionsprinzipien_des_Werkzeugmaschinenbaus_Adam.pdf)).
-Galvo scanners drift as they warm: 53 µm on average by the end of a build as the scan box passed 36 °C, and
-68 µm on a 40 mm print ([Searle et al. 2024](https://doi.org/10.1016/j.procir.2024.08.076)). Drift is fixed by
-recalibration, usually the maker's.
+Galvo scanners drift as they warm. In a dual-laser machine the two scan fields moved apart by 53 µm on average
+by the end of a build as the scan box passed 36 °C, and by 68 µm on a 40 mm print
+([Searle et al. 2024](https://doi.org/10.1016/j.procir.2024.08.076); Searle et al. 2023, via Edison). Drift is
+fixed by recalibration, usually the maker's.
 
 **Lasers.** Pump diodes fail early from built-in defects (mostly in the first ~100 h), degrade slowly, or die
 suddenly when the facet melts ([Song et al. 2022](https://doi.org/10.3390/cryst12060765)). IPG says it runs its
@@ -370,8 +372,9 @@ software, and the box is small enough to purge in minutes.
 | *For comparison: a commercial machine in a university lab* | *70 % (58-81 %)* | *75* | *13 / 27 / 35* |
 | *A commercial machine on a premium contract* | *82 % (74-89 %)* | *45* | *15 / 11 / 18* |
 
-With the changes, the largest cause left is the first year itself: design faults (14 days), people (3) and
-planned checks (3). Those fall in the second year, which this model doesn't cover.
+With the changes, the largest cause left is first-year design faults (14 days), then waiting for a trained
+operator (3) and the planned checks (3). Design faults should fall off in the second year, which this model
+doesn't cover.
 
 ### 3.3 The changes that raise it most
 
@@ -403,17 +406,18 @@ the first set has proven itself, inside their own return windows.
   network.
 - **Generic, cheap parts.** A complete spare optical chain (laser, head, card, lens, window) costs about
   $4,000-8,000, used. Zaber stages ship in 1-5 days.
-- **A small box.** A 23 L box purges in 3-5 minutes, so opening it to change a cover slide costs minutes and
-  a few hundred liters of argon. A big machine loses an hour or more to the same thing.
+- **A small box.** A 23 L box purges in 3-5 minutes (round 3's CFD), so opening it to change a cover slide
+  costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes
+  to hours, depending on the machine.
 - **Short builds.** A fault scraps hours of work, not days.
 - **We can see inside.** Every signal is logged, so the failure log that no maker publishes can be kept for
   FT-1 and put back into this model after a year.
 
 **Disadvantages**
 
-- **First-year design faults.** About 15 working days in the model, the largest single cause; Northern
-  Arizona's unresolved Mlab and York College's four-month start show the same pattern on commercial machines
-  new to their sites.
+- **First-year design faults.** About 15 working days in the model, the largest single cause. Even a
+  commercial machine takes months to bring up at a new site (York College's four months), and Northern
+  Arizona's donated Mlab shows what happens to a fault that nobody owns.
 - **Used parts of unknown history.** The laser, scan head, card and lens may fail early, and once their return
   windows close, there is no warranty.
 - **No one to call.** The people who built it are its only service engineers. If they leave, the machine
