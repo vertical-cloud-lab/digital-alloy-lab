@@ -1,0 +1,1793 @@
+{
+ "sheet": "Lab Inventory Spreadsheet, Atomizer Inventory tab",
+ "counted_on": "2026-12-04",
+ "asked_in": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/309#issuecomment-7424032921",
+ "items": [
+  {
+   "_id": "nozzle-holder",
+   "item": "Graphite Nozzle Holder",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 10,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "nozzle holder"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "nozzle-holder-washer",
+   "item": "Graphite Washers for Graphite Nozzle Holder",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 10,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "nozzle-holder-nut",
+   "item": "Graphite Large Nut for Graphite Nozzle Holder",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 5,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "graphite nut"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "nozzle-graphite",
+   "item": "Unused Graphite Nozzles",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 59,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "graphite nozzle"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "nozzle-hbn",
+   "item": "Unused Boron Nitride (to confirm) Nozzles (White)",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 32,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Unused Boron Nitride(?) Nozzles (White)",
+    "hBN nozzle",
+    "BN nozzle",
+    "white nozzle",
+    "hBN 0.5 mm"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "nozzle-graphite-used",
+   "item": "Used Graphite Nozzles",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 7,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Could be potentially reused if drilled"
+   ]
+  },
+  {
+   "_id": "nozzle-hbn-used",
+   "item": "Used Boron Nitride (to confirm) Nozzles (White)",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Used Boron Nitride(?) Nozzles (White)",
+    "used hBN nozzle"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Could be potentially reused if drilled and coated"
+   ]
+  },
+  {
+   "_id": "rod-graphite",
+   "item": "Graphite Sealing Rod",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 36,
+   "unit": "each",
+   "in_use": 2,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "sealing rod"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 2 used"
+   ]
+  },
+  {
+   "_id": "rod-graphite-hole",
+   "item": "Graphite Sealing Rod w/ Hole in top",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 5,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "sealing rod with a hole"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "rod-ceramic",
+   "item": "Ceramic Sealing Rod (White)",
+   "category": "Nozzles & Sealing Rods",
+   "qty": 4,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "ceramic sealing rod"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use irregularly"
+   ]
+  },
+  {
+   "_id": "tc-short",
+   "item": "Melt Chamber Short Thermometers",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "short thermocouple"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "tc-standard",
+   "item": "Melt Chamber Thermometers",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "thermocouple"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "window-melt-chamber",
+   "item": "Melt Chamber replacement windows + seals",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 4,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "viewport glass"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "insul-top-white",
+   "item": "Melt Chamber Top Insulation Plate White 1500 C",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 6,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "top insulation"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "insul-top-blue",
+   "item": "Melt Chamber Top Insulation Plate Blue 1700 C",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "insul-top-white-2pc",
+   "item": "Melt Chamber 2 Piece Top Insulation Plate White 1500 C",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "insul-top-white-small",
+   "item": "Small Melt Chamber Top Insulation Crucible Plate White",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 5,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-bn-spray",
+   "item": "Boron Nitride Spray II",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 1,
+   "unit": "can",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "BN spray",
+    "boron nitride spray"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Half used"
+   ]
+  },
+  {
+   "_id": "tc-cover",
+   "item": "Ceramic Melting Chamber Thermometer Cover",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 11,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "thermocouple cover"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "tc-cover-wide",
+   "item": "Wide and Short Melting Chamber Thermometer Cover",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 4,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "wide thermocouple cover"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "crucible-graphite",
+   "item": "Graphite Crucibles",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 21,
+   "unit": "each",
+   "in_use": 2,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "crucible"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 2 in use since Sept 29, 2026. 1 is sprayed with Boron Nitride for 630 Bronze. 1 used for aluminum"
+   ]
+  },
+  {
+   "_id": "insul-wall-white",
+   "item": "Melt Chamber Crucible Wall Insulation Cylinder White",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 6,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "side insulation"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "insul-wall-blue",
+   "item": "Melt Chamber Crucible Wall Insulation Cylinder Blue",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "blue side insulation"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "seal-melt-chamber",
+   "item": "Several Feet of Replacement Seal for Melt Chamber",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 1,
+   "unit": "length",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-catch-cup",
+   "item": "White Ceramic Melt Catch Cup",
+   "category": "Melt Chamber & Crucibles",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): In use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "sono-rod-lower",
+   "item": "Lower Sonotrode Tungsten Rod",
+   "category": "Ultrasonic System",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "lower sonotrode"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use, 1 lightly used"
+   ]
+  },
+  {
+   "_id": "sono-rod-upper",
+   "item": "Upper Sonotrode Tungsten Rod",
+   "category": "Ultrasonic System",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Upper Sonotrode Tungston Rod",
+    "upper sonotrode"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "sono-connector-large",
+   "item": "Sonotrode Double Threaded Connectors Large",
+   "category": "Ultrasonic System",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "sono-connector-small",
+   "item": "Sonotrode Double Threaded Connectors Small",
+   "category": "Ultrasonic System",
+   "qty": 6,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "sono-booster-1-1",
+   "item": "1:1 Booster",
+   "category": "Ultrasonic System",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in light use"
+   ]
+  },
+  {
+   "_id": "sono-booster-1-1-5",
+   "item": "1:1.5 Booster",
+   "category": "Ultrasonic System",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "amplifying booster"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "sono-wire-orange",
+   "item": "Orange Wire w/ Ultrasonic System Like Connector On End",
+   "category": "Ultrasonic System",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sono-mount-cap",
+   "item": "Cap for Ultrasonic System Mounting Hole",
+   "category": "Ultrasonic System",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "filter-back",
+   "item": "White back of atomizer filter",
+   "category": "Filters",
+   "qty": 16,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "back filter"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "filter-melt-chamber",
+   "item": "Bronze colored melt chamber filter",
+   "category": "Filters",
+   "qty": 15,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "filter-vacuum-pump",
+   "item": "Atomizer Vacuum Pump Filters",
+   "category": "Filters",
+   "qty": 9,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "vacuum pump filter"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "filter-rust-grit-10in",
+   "item": "10\" Rust and Grit Filter",
+   "category": "Filters",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): I don't know what this goes to"
+   ]
+  },
+  {
+   "_id": "clamp-collection-cup",
+   "item": "Atomizer Collection Cup Clamps",
+   "category": "Clamps, Seals & Collection",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "seal-ring-large",
+   "item": "Large Seal Rings for Collection Cup Clamps",
+   "category": "Clamps, Seals & Collection",
+   "qty": 3,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 in use since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "clamp-end-plate-large",
+   "item": "Large End Stop Plates for Collection Cup Clamp",
+   "category": "Clamps, Seals & Collection",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "clamp-airway-medium",
+   "item": "Atomizer Internal Air Way Clamps Medium",
+   "category": "Clamps, Seals & Collection",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "seal-ring-medium",
+   "item": "Medium Seal Rings for Internal Air Way Clamps",
+   "category": "Clamps, Seals & Collection",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "clamp-end-plate-medium",
+   "item": "Medium End Stop Plate for Internal Air Way Clamps",
+   "category": "Clamps, Seals & Collection",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "clamp-airway-small",
+   "item": "Atomizer Internal Air Way Clamp Small",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "seal-ring-small",
+   "item": "Small Seal Ring for Internal Air Way Clamp",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "clamp-end-plate-small",
+   "item": "Small End Stop Plate for Internal Air Way Clamp",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-elbow-large",
+   "item": "Large Elbow (Same Size As Large Clamps)",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Large Elbo (Same Size As Large Clamps)"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "seal-assorted-black",
+   "item": "Bag of Assorted Thin Black Seals",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "bag",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-splash-plate-small",
+   "item": "Small Splash Catching Plate",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-splash-plate-large",
+   "item": "Large Splash Catching Plate",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-collection-cup-broken",
+   "item": "Abused Collection Cup",
+   "category": "Clamps, Seals & Collection",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Not in working order"
+   ]
+  },
+  {
+   "_id": "gas-air-tee",
+   "item": "T's for Atomizer Compressed Air",
+   "category": "Gas & Air Lines",
+   "qty": 11,
+   "unit": "each",
+   "in_use": 2,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "T's for Atomzier Compressed Air"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): 2 on atomizer system"
+   ]
+  },
+  {
+   "_id": "gas-air-fittings",
+   "item": "Bag of Assorted Compressed Air T's And Ends",
+   "category": "Gas & Air Lines",
+   "qty": 1,
+   "unit": "bag",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "gas-argon-regulator",
+   "item": "Very Nice Argon Tank Regulator",
+   "category": "Gas & Air Lines",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "argon regulator"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "gas-tubing",
+   "item": "Assorted Extra Tubing",
+   "category": "Gas & Air Lines",
+   "qty": 1,
+   "unit": "lot",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "ppe-heat-gloves",
+   "item": "Leather Heat Gloves",
+   "category": "Safety & PPE",
+   "qty": 2,
+   "unit": "pair",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "leather gloves"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): 2 pairs"
+   ]
+  },
+  {
+   "_id": "ppe-gloves-orange",
+   "item": "Box of Orange Textured Gloves",
+   "category": "Safety & PPE",
+   "qty": 24,
+   "unit": "glove",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Box of Orange Texured Gloves"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): ~24 left"
+   ]
+  },
+  {
+   "_id": "ppe-gloves-black",
+   "item": "Box of Large Black Shadow Gloves",
+   "category": "Safety & PPE",
+   "qty": 90,
+   "unit": "glove",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): ~90 left"
+   ]
+  },
+  {
+   "_id": "ppe-earmuffs",
+   "item": "Ear Protection Head Sets",
+   "category": "Safety & PPE",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "earmuffs"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "ppe-mask",
+   "item": "Full Face Protection Masks",
+   "category": "Safety & PPE",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 2,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "full-face mask"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Both in use since Sept 29, 2026 including filters"
+   ]
+  },
+  {
+   "_id": "ppe-mask-filters",
+   "item": "Face Mask Filters",
+   "category": "Safety & PPE",
+   "qty": 1,
+   "unit": "set",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "P3 filters"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): 1 set (for one mask)"
+   ]
+  },
+  {
+   "_id": "ppe-fire-powder",
+   "item": "Bottle of Type D Fire Extinguisher Powder",
+   "category": "Safety & PPE",
+   "qty": 1,
+   "unit": "bottle (1.5 kg)",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 1 bottle of 1.5 kg"
+   ]
+  },
+  {
+   "_id": "ppe-visor-stickers",
+   "item": "Face Mask \"Screen Protectors\"",
+   "category": "Safety & PPE",
+   "qty": 10,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "visor stickers"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "ppe-wrist-strap",
+   "item": "Anti Static Wrist Strap",
+   "category": "Safety & PPE",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "anti-static wrist band"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "misc-light-bulb",
+   "item": "Fancy Light Bulb",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-hardware",
+   "item": "Bag of Assorted Nuts, Bolts, And Fuse Boxes",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "bag",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-nozzle-nut",
+   "item": "Tool for Removing Large Nut That Holds the Graphite Nozzle Holder",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-brushes",
+   "item": "5 Pack of Small Brushes for Cleaning Atomizer",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "pack",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Used since Sept 29, 2026"
+   ]
+  },
+  {
+   "_id": "tool-torque-wrench",
+   "item": "Torque Wrench + 17 And 18 Wrench Heads",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "set",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "torque wrench"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "tool-wrench-17-18",
+   "item": "17 And 18 Wrenches",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "set",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-wrench-half-10mm",
+   "item": "1/2\" And 10mm Wrenches",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "set",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-adjustable-wrench",
+   "item": "Craftsman Big Adjustable Wrench",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-scraper",
+   "item": "Stainless Scraper",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-hex-5mm",
+   "item": "5mm Orange Hex Wrench",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-zip-ties",
+   "item": "Pack of Tiny Zip Ties",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "pack",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "misc-bags-clear",
+   "item": "Medium Sized Clear Bags",
+   "category": "Tools & Supplies",
+   "qty": 24,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-broom",
+   "item": "Hand Broom And Dust Pan",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "set",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "tool-box-cutter",
+   "item": "Box Cutter",
+   "category": "Tools & Supplies",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-8in-250um",
+   "item": "8\" Sieve 250 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Used w/ 630 Bronze"
+   ]
+  },
+  {
+   "_id": "sieve-8in-63um",
+   "item": "8\" Sieve 63 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Used w/ 630 Bronze"
+   ]
+  },
+  {
+   "_id": "sieve-8in-150um",
+   "item": "8\" Sieve 150 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-8in-106um",
+   "item": "8\" Sieve 106 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-8in-45um",
+   "item": "8\" Sieve 45 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-8in-cover",
+   "item": "8\" Sieve Cover",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Used w/ 630 Bronze"
+   ]
+  },
+  {
+   "_id": "sieve-8in-pan",
+   "item": "8\" Sieve Pan",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): Used w/ 630 Bronze"
+   ]
+  },
+  {
+   "_id": "sieve-3in-cover",
+   "item": "3\" Sieve Cover",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-3in-pan",
+   "item": "3\" Sieve Pan",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-3in-250um",
+   "item": "3\" Sieve 250 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-3in-63um",
+   "item": "3\" Sieve 63 um",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sieve-funnel",
+   "item": "Large Plastic Funnel for Powder Sieving",
+   "category": "Sieving",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": []
+  },
+  {
+   "_id": "sem-stub",
+   "item": "Unused SEM Stubs",
+   "category": "Powder Storage & SEM",
+   "qty": 8,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "SEM stub"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "sem-carbon-tape",
+   "item": "SEM Stub Carbon Tape",
+   "category": "Powder Storage & SEM",
+   "qty": 70,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): ~70"
+   ]
+  },
+  {
+   "_id": "jar-large",
+   "item": "Large Glass Powder Jars",
+   "category": "Powder Storage & SEM",
+   "qty": 7,
+   "unit": "each",
+   "in_use": 5,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 3 hold 630 Bronze, 2 hold Aluminium, and 2 are unused"
+   ]
+  },
+  {
+   "_id": "jar-medium",
+   "item": "Medium Glass Powder Jars",
+   "category": "Powder Storage & SEM",
+   "qty": 6,
+   "unit": "each",
+   "in_use": 6,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 2 hold 630 Bronze, 4 hold Aluminium"
+   ]
+  },
+  {
+   "_id": "jar-small",
+   "item": "Small Glass Powder Jars",
+   "category": "Powder Storage & SEM",
+   "qty": 8,
+   "unit": "each",
+   "in_use": 4,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 3 hold Aluminium, 4 are unused, 1 holds AlSi10Mg"
+   ]
+  },
+  {
+   "_id": "jar-mini",
+   "item": "Mini Jar",
+   "category": "Powder Storage & SEM",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 1,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 holds Aluminium"
+   ]
+  },
+  {
+   "_id": "jar-giant",
+   "item": "Giant Jar",
+   "category": "Powder Storage & SEM",
+   "qty": 1,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet note (2026-12-04): 1 Unused"
+   ]
+  },
+  {
+   "_id": "stock-al4047",
+   "item": "Al 4047",
+   "category": "Stock",
+   "qty": 4,
+   "unit": "8 in rod",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "AL4047",
+    "4047"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): 4 8\" rods"
+   ]
+  },
+  {
+   "_id": "stock-630-bronze",
+   "item": "630 Bronze",
+   "category": "Stock",
+   "qty": 1156,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "NAB",
+    "C63000",
+    "nickel-aluminum bronze"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): 1156 grams"
+   ]
+  },
+  {
+   "_id": "stock-cu101",
+   "item": "101 Copper",
+   "category": "Stock",
+   "qty": 72,
+   "unit": "in of 3/4 in rod",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "C10100"
+   ],
+   "notes": [
+    "Sheet quantity (2026-12-04): 6ft rod w/ 3/4\" Diameter"
+   ]
+  },
+  {
+   "_id": "stock-alsi10mg",
+   "item": "AlSi10Mg Powder",
+   "category": "Stock",
+   "qty": 250,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 250 grams or so"
+   ]
+  },
+  {
+   "_id": "stock-si-101",
+   "item": "Si-101 Powder",
+   "category": "Stock",
+   "qty": 250,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 250 grams or so"
+   ]
+  },
+  {
+   "_id": "stock-mn",
+   "item": "Knc8086 Manganese Powder -100 Mesh 3N",
+   "category": "Stock",
+   "qty": 100,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 100 grams"
+   ]
+  },
+  {
+   "_id": "stock-cr",
+   "item": "K1364e Chromium Powder -325 Mesh 3N+",
+   "category": "Stock",
+   "qty": 100,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 100 grams"
+   ]
+  },
+  {
+   "_id": "stock-zn",
+   "item": "Knd2248 Zinc Powder -100 Mesh 4N",
+   "category": "Stock",
+   "qty": 100,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 100 grams"
+   ]
+  },
+  {
+   "_id": "stock-sn",
+   "item": "K5184 Tin Powder -325 Mesh 3N",
+   "category": "Stock",
+   "qty": 100,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 100 grams"
+   ]
+  },
+  {
+   "_id": "stock-mg",
+   "item": "K3143x Magnesium Pieces 3N, 1/2\" and down",
+   "category": "Stock",
+   "qty": 100,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 100 grams"
+   ]
+  },
+  {
+   "_id": "stock-sc",
+   "item": "Knd1178 Scandium Powder -40 Mesh 3N Can",
+   "category": "Stock",
+   "qty": 4,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 4 grams"
+   ]
+  },
+  {
+   "_id": "stock-er",
+   "item": "Knd1558 Erbium Powder -40 Mesh 3N Can",
+   "category": "Stock",
+   "qty": 25,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 25 grams"
+   ]
+  },
+  {
+   "_id": "stock-ti",
+   "item": "Knd2768 Titanium Powder -325 Mesh 2N7",
+   "category": "Stock",
+   "qty": 200,
+   "unit": "g",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [],
+   "notes": [
+    "Sheet quantity (2026-12-04): 200 grams"
+   ]
+  },
+  {
+   "_id": "plate-cf-mo",
+   "item": "Carbon Fiber dipped in Mo",
+   "category": "Plates",
+   "qty": 8,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Mo-dipped CF",
+    "CFC Si:Mo"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "plate-cf-w",
+   "item": "Carbon Fiber dipped in Tungsten (W)",
+   "category": "Plates",
+   "qty": 4,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "W plate",
+    "W-coated carbon fibre",
+    "W-dipped carbon fibre",
+    "CFC W"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Need to confirm type"
+   ]
+  },
+  {
+   "_id": "plate-ss-large",
+   "item": "Large Stainless Steel",
+   "category": "Plates",
+   "qty": 13,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "AlSi316 (quote)",
+    "AISI 316",
+    "large stainless"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "plate-cf-small",
+   "item": "Carbon Fiber Small",
+   "category": "Plates",
+   "qty": 6,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "small CF",
+    "small carbon fibre"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "plate-cf-large",
+   "item": "Carbon Fiber Large",
+   "category": "Plates",
+   "qty": 2,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "large CF"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "plate-mo-small",
+   "item": "Mo Solid Small",
+   "category": "Plates",
+   "qty": 24,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "small Mo",
+    "pure Mo"
+   ],
+   "notes": []
+  },
+  {
+   "_id": "plate-mo-large",
+   "item": "Mo Solid Large",
+   "category": "Plates",
+   "qty": 14,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "large Mo"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Need to confirm type"
+   ]
+  },
+  {
+   "_id": "plate-nb",
+   "item": "Niobium",
+   "category": "Plates",
+   "qty": 10,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "NbZr"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Need to confirm type"
+   ]
+  },
+  {
+   "_id": "plate-ti",
+   "item": "Titanium",
+   "category": "Plates",
+   "qty": 23,
+   "unit": "each",
+   "in_use": 0,
+   "location": null,
+   "reorder_at": null,
+   "counted_on": "2026-12-04",
+   "aliases": [
+    "Ti",
+    "Ti-6Al-4V"
+   ],
+   "notes": [
+    "Sheet note (2026-12-04): Need to confirm type"
+   ]
+  }
+ ]
+}
