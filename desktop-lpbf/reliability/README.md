@@ -14,7 +14,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | `README.md` | this answer |
 | [`causes.csv`](causes.csv) | 27 causes, one per row: what fails and why, how often, the time to fix it, who fixes it, sources, FT-1's exposure, what FT-1 does now, the change and its cost |
 | [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, read 2026-12-15 |
-| [`anecdotes.csv`](anecdotes.csv) | 34 first-hand reports: outages, failed builds, fires and makers that failed or ended support |
+| [`anecdotes.csv`](anecdotes.csv) | 38 first-hand reports: outages, failed builds, fires, lab-built machines' design faults, and makers that failed or ended support |
 | [`availability_model.py`](availability_model.py), [`model-inputs.csv`](model-inputs.csv) | the availability model and its inputs |
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
@@ -212,8 +212,9 @@ repair itself.
 
 ### 1.5 First-hand reports
 
-[`anecdotes.csv`](anecdotes.csv) holds 34 reports from news, blogs, the trade press, accident databases and
-theses. Sixteen are about machines; 18 are about makers that failed, were sold or ended support. Only a few
+[`anecdotes.csv`](anecdotes.csv) holds 38 reports from news, blogs, the trade press, accident databases,
+theses and papers. Twenty are about machines, three of them built by research groups; 18 are about makers that
+failed, were sold or ended support. Only a few
 state a duration, and none gives a repair time with its waits. What they show:
 
 - **Stops are routine.** The head of a Japanese contract shop says the machines "stop frequently", for example
@@ -229,6 +230,19 @@ state a duration, and none gives a repair time with its waits. What they show:
   M290s bought by the city's schools sat idle after the superintendent who started the program left, until
   Auburn placed a graduate student with each
   ([The Plainsman, 2018](https://www.theplainsman.com/article/2018/11/auburn-university-partnerships-expand-additive-manufacturing-education-in-alabama)).
+- **A closed control system can end a machine.** At the Danish Technological Institute, a Realizer 250's
+  controller, "a DOS workstation PC, had crashed, rendering the system inoperable". There was no service
+  agreement and the maker offered no repair program, so the machine was to be decommissioned, though its laser,
+  scanner and motors still worked. DTU proposed fitting its open-source controller instead
+  ([euspen, 2023](https://www.euspen.eu/knowledge-base/AM23138.pdf)).
+- **Lab-built machines get redesigned after commissioning.** NIST's folding mirror lost its coating at about
+  275 °C after seven minutes at 60 % power ([NIST, 2016](https://doi.org/10.1117/12.2214246)). Heriot-Watt's
+  rigid spreaders jammed and were replaced by a silicone cord
+  ([Bidare et al. 2017](https://doi.org/10.1016/j.addma.2017.06.007)). TU Berlin fitted small vibration motors to
+  its powder funnel so that powders that had clogged it could be used
+  ([Uhlmann et al. 2020](https://doi.org/10.1063/1.5143766)). The first two come through Edison's review of
+  lab-built machines for PR 294 ([`followup-lab-built-lessons`](../edison/followup-lab-built-lessons/answer.md)).
+  None says how long the machine was down, so FT-1's first-year design faults (X4) stay an estimate.
 - **Cleaning and filter changes are when the fires happen:** France in 2017 (the machine was left "damaged and
   unusable"), Shanghai in 2023 and Woburn in 2013 (§2.1). In July 2026 a titanium explosion in a 3D printing
   machine in New Hampshire set fires in the hoppers of two printers
@@ -496,7 +510,9 @@ the first set has proven itself, inside their own return windows.
 - **No maker to lose.** Owners of Desktop Metal and ExOne machines went without parts or service while those
   makers changed hands, and Velo3D's service fell behind its customers (§1.5). FT-1 is built from parts that
   other makers and a used market can replace (a single-mode fiber laser, a galvo head on the common XY2-100
-  interface, Zaber stages), and its design files are in this repo.
+  interface, Zaber stages), and its design files are in this repo. Its control code is its own: a Realizer 250
+  in Denmark was written off when its DOS control PC crashed, with the laser, scanner and motors still working
+  (§1.5).
 - **No licenses, no lockouts.** The scanner DLL is free, slicing is open source, and the PC can stay off the
   network.
 - **Generic, cheap parts.** A complete spare optical chain (laser, head, card, cable and supply, lens, window) costs
@@ -504,7 +520,9 @@ the first set has proven itself, inside their own return windows.
   holidays ([`parts.csv`](../fast-track/parts.csv) M1d).
 - **A small box.** A 23 L box purges in 3-5 minutes (round 3's CFD), so opening it to change a cover slide
   costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes
-  to hours, depending on the machine.
+  to hours, depending on the machine. Small machines clean faster too: a thesis puts an alloy change on an
+  Aconity Mini at about an hour, against five or more on a larger Renishaw machine (Maddison 2022, via
+  [Edison](../edison/followup-lab-built-lessons/answer.md)).
 - **Short builds.** A fault scraps hours of work, not days.
 - **We can see inside.** Every signal is logged, so the failure log that no maker publishes can be kept for
   FT-1 and put back into this model after a year.
@@ -675,6 +693,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | ILT-SPW | Fraunhofer ILT, scanner protective windows in PBF-LB/M: [publica](https://publica.fraunhofer.de/entities/publication/e2534c2c-c723-4686-aef5-33c40d5b30f3) |
 | IPG | [IPG, Highly reliable diodes](https://lasersystems.ipgphotonics.com/technology/Diodes-and-Side-pumping) (vendor claim) |
 | KCNSC22 | Honeywell FM&T (Kansas City National Security Campus), [Machine health verification process for LPBF, SFF 2022](https://utw10945.utweb.utexas.edu/sites/default/files/2022/Machine%20Health%20Verification%20Process%20for%20Laser%20Powd.pdf) |
+| LAB-BUILT | Lab-built LPBF machines redesigned after commissioning: [NIST, 2016](https://doi.org/10.1117/12.2214246) (folding mirror), [Bidare et al. 2017](https://doi.org/10.1016/j.addma.2017.06.007) (spreaders), both through [Edison's review for PR 294](../edison/followup-lab-built-lessons/answer.md), and [Uhlmann et al. 2020](https://doi.org/10.1063/1.5143766) (powder funnel), read directly; see `anecdotes.csv` |
 | LU23 | [Lu et al. 2023, Recoater-induced distortions and build failures](https://doi.org/10.3390/jmmp7020064) |
 | MAM-CAL | [Metal AM, The role of laser calibration](https://www.metal-am.com/articles/enhancing-quality-and-reliability-in-metal-additive-manufacturing-the-role-of-laser-calibration/) |
 | MAM19 | [Metal AM, Understanding build failures in laser powder bed fusion (2019)](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/) |
@@ -710,9 +729,9 @@ answer, reference list and full trajectory:
 - Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
 - A Monte Carlo availability model with four scenarios, its outputs and two plots (§3.2, §5).
 - A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)).
-- 34 first-hand reports of outages, failed builds, fires and makers that failed ([`anecdotes.csv`](anecdotes.csv),
-  §1.5). A sub-agent checked each quote against its page; 11 were re-read in the main session
-  (`checked_by_hand`).
+- 38 first-hand reports of outages, failed builds, fires, lab-built machines' design faults and makers that
+  failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page; 13 were
+  re-read in the main session (`checked_by_hand`).
 - Four Edison literature tasks, fetched and committed with their trajectories.
 
 **Not done**

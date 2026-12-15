@@ -78,7 +78,7 @@ X3,commercial,1,3,0,8,24,1.0,0,3,0,1,5,0,1,3D Systems suggests its laser-calibra
 X3,ours,6,12,0,2,6,0,2,10,0,1,5,0,1,"estimate; monthly power check into the dump, focus ladder, scanner grid and leak test [FT-3.11]"
 X3,ours_changed,6,12,0,2,4,0,2,10,0,1,5,0,1,estimate; the same checks scripted in ftctl's commissioning module
 X4,commercial,0,0,0,0,0,0,2,10,0,1,5,0,0,not applicable
-X4,ours,3,10,0.3,4,16,0,2,10,0.6,2,10,0,0,"estimate; parts redrawn, remade or re-ordered after commissioning; the fast-track design is unbuilt"
+X4,ours,3,10,0.3,4,16,0,2,10,0.6,2,10,0,0,"estimate; parts redrawn, remade or re-ordered after commissioning; the fast-track design is unbuilt; lab-built machines needed redesigns after commissioning, with no times stated [LAB-BUILT]"
 X4,ours_changed,3,10,0.3,4,16,0,2,10,0.4,2,7,0,0,"estimate; spare made parts and stock on hand, shop time booked ahead"
 O1,commercial_premium,2,10,0.2,0.5,2,0.02,0.5,2,0.05,2,10,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; makers ask for a window wipe every build [MAM19]; condensate shifts focus by up to 8.3 mm within 1 s [ILT-SPW]; cleaning 15-60 min [ED-FM]"
 O2,commercial_premium,0.1,0.5,0.5,2,6,0.6,0.5,2,0.6,1,3,1,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; burn-in on protective glass is irreversible [DMG25]; worn windows lose up to 5.66 % transmissivity and 56.4 % peak intensity [ILT-SPW]"
