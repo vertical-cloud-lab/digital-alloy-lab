@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""A wedged window (issue 451, §10.6): its ghosts, and what its turn of the beam does to the melt pool's return.
+
+1. Ghosts. run_stray.ghosts() mirrors each glass face's ghost off the forward chief ray below the stack and leaves
+   out the glass's refraction. For parallel faces that is exact in direction (the refractions in and out cancel) and
+   moves where the ray crosses by a fraction of a millimeter. In a wedge it isn't: the lower face's ghost leaves
+   through a face at another angle. Here each ghost's chief ray is traced through the glass: down from above the
+   stack through the faces above it (refracting), reflected at the face, back up through them (refracting) and out.
+   Its focus is put on that ray at the distance from the face to the bed's focus, as run_stray.ghosts() has it (the
+   glass's focal shift, about 1-2 mm, is left out). The worst W/cm2 is where it lands, over the same bed points as
+   run_stray.py (a 4 mm grid on the T3 blanks), not counting ghosts that go back into the lens. The level and 2 deg
+   tilt rows repeat run_stray.py's, to check this against out/stray.json.
+
+2. The melt pool. A wedge turns the beam by about (n - 1) x its angle. The galvos make up the position, so every
+   chief ray reaches the bed leaning a little more one way, and a uniform lean acts on the returns like a head tilt
+   (run_design.py, §10.3). The smooth pool's worst case (run_pool_ripple.py's Rq 0 row: 170 dimples, the T3 blanks
+   on a 2 mm grid, k 0.58-0.86, the cladding, housing and head at run_cladding.py's points) is re-run with the
+   window wedged both ways, and with the head tilted 0.5, 1 and 3 deg, to compare. The wedge is in
+   returns.geometry's forward trace and in the return's trace back up.
+
+The slide isn't wedged here: it is 1.0 mm thick and Ø101.6, and a 1-2 deg wedge changes the thickness by 1.8-3.5 mm
+across it, so a wedged slide would be a thick custom part, not a cheap cover slide.
+
+-> out/wedge.json.  Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_wedge.py
+(numpy; about 5 min on two processes, < 4 GB; --ghosts-only for part 1, a few seconds)
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+import sys
+import time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import beamline as B  # noqa: E402
+import returns as RT  # noqa: E402
+import run_pool_ripple as RPR  # noqa: E402
+import run_stray as ST  # noqa: E402
+
+V_R = 0.0025          # the V-coated slide, a face (ft1t3-optics.md §4.4)
+GHOST_CASES = {
+    "uncoated slide, level": B.Config(),
+    "uncoated slide, normal tilted 2 deg toward -y (the axis)": B.Config(slide_tilt=math.radians(2)),
+    "V-coated slide, level": B.Config(slide_R=V_R),
+    "V-coated slide, window wedged 1 deg (thick edge +y)": B.Config(slide_R=V_R, win_wedge=math.radians(1)),
+    "V-coated slide, window wedged 2 deg (thick edge +y)": B.Config(slide_R=V_R, win_wedge=math.radians(2)),
+    "V-coated slide, window wedged 1 deg (thick edge -y)": B.Config(slide_R=V_R, win_wedge=math.radians(-1)),
+    "V-coated slide, window wedged 2 deg (thick edge -y)": B.Config(slide_R=V_R, win_wedge=math.radians(-2)),
+}
+POOL_CASES = {
+    "level": {},
+    "window wedged 2 deg (thick edge +y)": dict(win_wedge=math.radians(2)),
+    "window wedged 2 deg (thick edge -y)": dict(win_wedge=math.radians(-2)),
+    # for comparison, small head tilts (run_design.py has only 3 deg): +ty leans the chief ray further outward
+    "head tilted 0.5 deg the right way": dict(head_tilt=(0.0, math.radians(0.5))),
+    "head tilted 1 deg the right way": dict(head_tilt=(0.0, math.radians(1.0))),
+    "head tilted 3 deg the right way": dict(head_tilt=(0.0, math.radians(3.0))),
+    "head tilted 0.5 deg the wrong way": dict(head_tilt=(0.0, -math.radians(0.5))),
+    "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
+}
+INTO_LENS = "into the lens (returns.py)"
+
+
+def chief_above(cfg, xy):
+    """The chief ray just below the lens (image space, in air, going down) for bed points xy, and returns.geometry."""
+    geo = RT.geometry(cfg, xy)
+    p, d = B.input_ray(cfg)
+    n = len(xy)
+    p = np.repeat(p, n, 0)
+    d = np.repeat(d, n, 0)
+    p, d = B.to_lens(cfg, p, d, geo["phi1"], geo["phi2"])
+    q, e = B.lens_in(cfg, p, d)
+    return q, e, geo
+
+
+def ghosts_refracted(cfg, xy):
+    """Each glass face's ghost of the forward beam, its chief ray traced through the glass (see the docstring)."""
+    q, e, geo = chief_above(cfg, xy)
+    faces = B.plates(cfg)[::-1]                               # top down: (name, z, center, normal, n_below, n_above, R)
+    acc = RT.P_LASER * RT.T_LENS
+    F = np.c_[xy, np.zeros(len(xy))]
+    p, d = q.copy(), e.copy()
+    above = []                                                # faces crossed so far: (z, center, normal, n_below, n_above)
+    rows = []
+    for nm, z, c, nrm, nb, na, R in faces:
+        nrm = np.asarray(nrm, float)
+        t = B.hit_plane(p, d, np.array([c[0], c[1], z]), nrm)
+        pf = p + t[:, None] * d
+        P = acc * R
+        dg = B.reflect(d, nrm)
+        pg = pf.copy()
+        for zz, cc, nn, nbb, naa in reversed(above):         # back up through the faces above, refracting
+            tt = B.hit_plane(pg, dg, np.array([cc[0], cc[1], zz]), nn)
+            pg = pg + tt[:, None] * dg
+            dg, _ = B.refract(dg, np.broadcast_to(nn, dg.shape), nbb, naa)
+        s = np.linalg.norm(F - pf, axis=1)                    # the face to the bed's focus
+        Fg = pg + (s - np.linalg.norm(pg - pf, axis=1))[:, None] * dg
+        k, qh = ST.first_hit(pg + 1e-3 * dg, dg)
+        L = np.linalg.norm(Fg - qh, axis=1)
+        w = B.W0 * np.sqrt(1 + (L / B.ZR) ** 2)
+        Ipk = 2 * P / (math.pi * (w / 10) ** 2)
+        al = (dg + e)[:, :2]                                  # the ghost's angle from the way back to the fiber
+        eta = 1 / (1 + (z / B.ZR) ** 2) * np.exp(-np.sum(al ** 2, 1) / B.TH0 ** 2)
+        parts = [ST.PARTS[i] for i in k]
+        out_lens = np.array([x != INTO_LENS for x in parts])
+        Iw = np.where(out_lens, Ipk, 0.0)
+        i = int(np.argmax(Iw))
+        rows.append(dict(face=nm, P_W=float(P), worst_Wcm2=float(Iw[i]), worst_at=xy[i].tolist(),
+                         worst_on=parts[i], worst_L_mm=float(L[i]),
+                         into_lens_share=float(1 - out_lens.mean()),
+                         parts={x: int(sum(1 for y in parts if y == x)) for x in sorted(set(parts))},
+                         core_W_max=float((P * RT.T_LENS * eta).max())))
+        # the forward beam goes on through this face
+        d, _ = B.refract(d, np.broadcast_to(nrm, d.shape), na, nb)
+        p = pf
+        acc *= 1 - R
+        above.append((z, c, nrm, nb, na))
+    return rows, geo
+
+
+def ghosts():
+    _, _, xy = RT.plate_grid(4.0)
+    xy = xy[RT.in_blanks(xy)]
+    out = {}
+    u0 = None
+    for label, cfg in GHOST_CASES.items():
+        rows, geo = ghosts_refracted(cfg, xy)
+        u = geo["u"]
+        if u0 is None:
+            u0 = u
+        du = (u - u0) * 1e3                                   # mrad, the chief ray's extra lean on the bed
+        out[label] = dict(faces=rows, lean_change_mrad_mean=du.mean(0).tolist(),
+                          lean_change_mrad_range_y=[float(du[:, 1].min()), float(du[:, 1].max())])
+        for r in rows:
+            print(f"{label}: {r['face']}: {r['P_W']:.2f} W, worst {r['worst_Wcm2'] / 1e3:.1f} kW/cm2 on "
+                  f"{r['worst_on'].split(' (')[0]} at {r['worst_at']} (L {r['worst_L_mm']:.1f} mm), into the lens "
+                  f"{r['into_lens_share']:.2f}, core {r['core_W_max']:.2e} W", flush=True)
+        print(f"  lean change on the bed: mean {du.mean(0).round(2).tolist()} mrad, y {du[:, 1].min():.2f} to "
+              f"{du[:, 1].max():.2f} mrad", flush=True)
+    return dict(n_points=int(len(xy)), cases=out)
+
+
+def pool(jobs):
+    RPR.CONFIGS = POOL_CASES                                  # run_pool_ripple's smooth row, with these configurations
+    job = (0, 0.0, 15.0, False)
+    if jobs > 1:
+        # split the configurations over processes: each runs the whole row for its own subset
+        import multiprocessing as mp
+        keys = list(POOL_CASES)
+        with mp.get_context("fork").Pool(jobs) as pl:
+            parts = pl.map(_pool_subset, [keys[i::jobs] for i in range(jobs)], chunksize=1)
+        row = {}
+        for r in parts:
+            row.update(r)
+        return row
+    _, row = RPR.run_row(job)
+    return row
+
+
+def _pool_subset(keys):
+    RPR.CONFIGS = {k: POOL_CASES[k] for k in keys}
+    RPR._SETUP.clear()
+    _, row = RPR.run_row((0, 0.0, 15.0, False))
+    return row
+
+
+def main():
+    t0 = time.time()
+    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
+    res = dict(note="400 W, k 0.72 for the ghosts (as run_stray.py); the pool rows are uncoated-slide watts like "
+                    "out/pool_ripple.json (a V-coated slide adds 13.5 %), smooth pool, worst over the T3 blanks with "
+                    "and without ftctl's hatch rule; lean_change: the chief ray's extra lean on the bed against the "
+                    "first case, mrad (+y: away from the lens axis over the blanks)",
+               ghosts=ghosts())
+    print(f"ghosts done [{time.time() - t0:.0f} s]", flush=True)
+    if "--ghosts-only" not in sys.argv:
+        res["pool"] = pool(jobs)
+    (HERE.parent / "out" / "wedge.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(f"done in {time.time() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

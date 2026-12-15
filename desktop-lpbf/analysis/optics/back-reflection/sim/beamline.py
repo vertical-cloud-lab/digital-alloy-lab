@@ -93,6 +93,7 @@ class Config:
     slide_tilt: float = 0.0                # rad, about x
     win_tilt: float = 0.0                  # rad, about x
     win_wedge: float = 0.0                 # rad, upper face turned about x by this
+    slide_wedge: float = 0.0               # rad, the slide's upper face turned about x by this
     r_mirror_x: float = 13.0               # X mirror: half-size across the beam (estimate; 25 mm aperture + margin)
     r_mirror_y: tuple = (13.0, 21.0)       # Y mirror: half-size across its axis, along its axis (estimate)
     r_lens_in: float = 25.0                # LINOS entrance clear radius (estimate)
@@ -269,7 +270,7 @@ def plates(cfg: Config):
     def nrm(tilt):
         return unit([0.0, -math.sin(tilt), math.cos(tilt)])
     out = []
-    for nm, (z0, z1), c, tilt, wedge, R in (("slide", SLIDE_Z, SLIDE_C, cfg.slide_tilt, 0.0, cfg.slide_R),
+    for nm, (z0, z1), c, tilt, wedge, R in (("slide", SLIDE_Z, SLIDE_C, cfg.slide_tilt, cfg.slide_wedge, cfg.slide_R),
                                           ("window", WIN_Z, WIN_C, cfg.win_tilt, cfg.win_wedge, cfg.win_R)):
         out.append((f"{nm}, lower face", z0, c, nrm(tilt), 1.0, N_FS, R))
         out.append((f"{nm}, upper face", z1, c, nrm(tilt + wedge), N_FS, 1.0, R))
