@@ -19,7 +19,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | six Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | seven Edison literature tasks: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
@@ -37,13 +37,14 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    machine scores 85 % on the maker's measure. With a premium contract it reaches 82 % on the user's clock
    and 95 % on the maker's, which matches EOS's commitment.
 3. **The cause is many small faults, and the waiting that follows each.** No single failure dominates. In the
-   model the largest causes on a commercial machine are filter loading and changes (9 working days a year),
-   no trained operator free (6), O₂ sensing (5), interlock trips (5) and planned maintenance (4), then
-   powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28 %,
-   people 15 %, laser 12 %, optics 11 %. **Of the 75 days, only 13 are hands-on work; 27 are spent waiting
-   for a service visit and 35 waiting for parts.** That is why a university machine seems always to be
-   down: in the model, a repair of a few hours typically turns into three to six weeks out of service when
-   it needs both the maker's engineer and a part that isn't in the building.
+   model the largest causes on a commercial machine are filter loading and changes (9 working days a year), no
+   trained operator free (6), O₂ sensing (5), interlock trips (5) and planned maintenance (4), then powder
+   handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28 %, people 15 %,
+   laser 12 %, optics 11 %. **Of the 75 days, only 13 are hands-on work; 27 are spent waiting for a service
+   visit and 35 waiting for parts.** That is why a university machine seems always to be down: in the model, a
+   repair of a few hours typically turns into three to six weeks out of service when it needs both the maker's
+   engineer and a part that isn't in the building. Field records of CNC machine tools (1982) point the same
+   way: 63 % of their downtime per failure was waiting (§2.2).
 4. **Failed builds are a separate number.** 10-20 % of builds fail in early production or R&D (an estimate,
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
@@ -435,6 +436,30 @@ waits for parts and technicians as causes of downtime alongside failed component
 found the parts needed at periodic-maintenance visits out of stock in half of the cases
 ([`service-terms/`](edison/service-terms/answer.md)).
 
+Other equipment shows the same pattern, though none of these data are for LPBF or for a university lab (a
+seventh Edison task, [`service-waits/`](edison/service-waits/answer.md)):
+
+- **Waiting is most of the downtime.** In field records of CNC machine tools, about 14 of the 23 hours of mean
+  downtime per failure (63 %) went to waiting for service staff and parts, and about 9 to the repair
+  ([Keller et al. 1982](https://doi.org/10.1016/0143-8174(82)90036-1), Edison's reading of a table).
+- **Response times are contract terms.** In a cross-industry survey of service contracts, 30 % required a
+  response within 24 h, 25 % within two days and 22 % within a week or longer (Vigoroso 2003, via a 2011
+  thesis). Philips' imaging contracts guarantee 96-99 % uptime over 12 months, and a Philips thesis assumed
+  that customers without a contract see about 90 %.
+- **Parts come fast when the contract pays for it.** A Siemens imaging contract delivers system-down parts the
+  next day if they are ordered by 18:00 (a vendor commitment). In a service-logistics model typical of
+  high-tech equipment, a repaired part comes back through the normal loop in about two months, and in three
+  days as an emergency ([Arts et al. 2018](https://doi.org/10.1007/978-3-319-92447-2_22), an illustrative
+  model).
+- **Without a contract, a university instrument waits its turn.** Two university electron-microscopy core
+  facilities warn that dropping a service contract may get an instrument lower priority with the vendor, and
+  longer downtime. Staff who diagnose a fault first let the engineer arrive with the right part
+  ([Miinalainen & Jokitalo 2026](https://doi.org/10.1111/jmi.70088), via Edison). No one has published the
+  downtime or the waits of an instrument at a university core facility.
+
+The model's waits on a standard contract (2-10 working days for a visit, 5-60 for a part) fall within these
+ranges, toward the slow end, and stay estimates.
+
 ## 3. What it means for FT-1
 
 FT-1 is the machine drawn on PR 294's branch ([`../fast-track/`](../fast-track/README.md)): a 304 stainless
@@ -650,8 +675,9 @@ The change ranking swaps one cause's inputs at a time, with common random number
 
 **Scenarios:**
 
-- **Commercial, university lab:** an EOS M 290-class machine, one shift, a standard contract, about 100
-  builds a year, service visits in 2-10 working days, parts from the maker in 5-60.
+- **Commercial, university lab:** an EOS M 290-class machine, one shift, a standard contract, about 100 builds
+  a year, service visits in 2-10 working days, parts from the maker in 5-60 (estimates, toward the slow end of
+  other equipment's contract terms, §2.2).
 - **Commercial, premium contract:** the same failure rates with a technician on site the same or the next
   day, the maker's parts within 48 h, and more trained staff.
 - **FT-1 as designed** and **FT-1 with the changes:** their first year after commissioning, 100-150 short
@@ -759,7 +785,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
 | PAUZON21 | [Pauzon et al. 2021, Control of residual oxygen during LPBF of Ti-6Al-4V](https://doi.org/10.1016/j.addma.2020.101765) |
 
-The other sources are linked where they are used, and in `causes.csv`. The six Edison tasks, each with its
+The other sources are linked where they are used, and in `causes.csv`. The seven Edison tasks, each with its
 answer, reference list and full trajectory:
 
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
@@ -773,6 +799,8 @@ answer, reference list and full trajectory:
   insurer and fleet data (§1.1, §1.2, §2.2);
 - [`first-year-faults/`](edison/first-year-faults/answer.md): reliability growth and first-year faults of new
   and custom-built equipment (§5).
+- [`service-waits/`](edison/service-waits/answer.md): service response times, parts lead times and stock-outs
+  for comparable equipment (§2.2).
 
 ## 7. Done and not done
 
@@ -792,7 +820,7 @@ answer, reference list and full trajectory:
   were re-read in the main session (`checked_by_hand`). On 2026-12-15 a script found 33 of the 36 quotes word
   for word on their live pages; the other three are in PDFs read by hand. The two reports through Edison carry
   no quote.
-- Six Edison literature tasks, fetched and committed with their trajectories.
+- Seven Edison literature tasks, fetched and committed with their trajectories.
 - Two independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
   inconsistent statements in the first and 8 in the second, all corrected. All 157 links were checked on
   2026-12-15: 138 open, and the rest are publisher bot checks or pages already marked blocked in
@@ -806,7 +834,9 @@ answer, reference list and full trajectory:
   makers; the one insurer claim (HSB Canada) is for a printer with a print head. Edison's review notes that
   the America Makes standardization roadmap calls for reliability and prognosis standards for AM equipment but
   gives no data. The Wohlers Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up.
-  A LEGO Group talk benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
+  A LEGO Group talk benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404. A seventh
+  review found no published service-response, parts lead-time or stock-out figures for LPBF, and no measured
+  downtime for any university instrument.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
 - **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
   the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
