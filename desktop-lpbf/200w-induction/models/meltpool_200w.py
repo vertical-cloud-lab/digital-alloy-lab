@@ -20,7 +20,7 @@ Writes desktop-lpbf/200w-induction/out/{tracks_200w.csv, windows_200w.csv, reach
 With the argument compare400, writes out/windows_200_vs_400.csv instead (the same window search at 200 and 400 W).
 With the argument trapp, writes out/trapp_onset.json instead (the model's melting onset for Trapp et al. 2017's
 ground 1100, the check in README section 3.1).
-With the argument delivered, writes out/windows_delivered.csv instead: the compare400 search, with 30 um and 20 um
+With the argument delivered, writes out/windows_delivered.csv instead: the compare400 search, with 30, 20 and 15 um
 layers, at the power that reaches the powder through the fast-track optics (0.870 as drawn, 0.927 with a V-coated
 slide; the T_STACK products in desktop-lpbf/pareto/process/process_pareto.py). Everything else here takes the
 laser's power at the surface, as the fast-track configuration runs do.
@@ -261,10 +261,10 @@ T_V_SLIDE = 0.99 * 0.96 * 0.98 * (1 - 0.0025) ** 2
 
 
 def delivered_windows():
-    """compare_power at the power that reaches the powder from a 200 W and a 400 W laser, with 30 um layers and with
-    20 um ones (layer_um). Run: ... delivered"""
+    """compare_power at the power that reaches the powder from a 200 W and a 400 W laser, with 30, 20 and 15 um layers
+    (layer_um). Run: ... delivered"""
     rows = []
-    for t_um in (30.0, 20.0):
+    for t_um in (30.0, 20.0, 15.0):
         for T_name, T in (("as drawn", T_AS_DRAWN), ("V-coated slide", T_V_SLIDE)):
             P_list = [round(200.0 * T, 1), round(400.0 * T, 1)]
             for r in compare_power(powers=tuple(P_list), t_um=t_um):

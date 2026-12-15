@@ -15,17 +15,18 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 - **Sterling is right that 200 W leaves too little margin for LPBF.** The model keeps a margin against lack of fusion
   that covers an absorptivity as low as 0.12–0.13 where 0.20 is assumed. With it, 200 W with the 76 µm spot and 30 µm
   layers on a 25 °C plate opens a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
-  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but 6061, pure Al, Al-Fe and Al-Ce
-  stay thin (18–50 mm²/s), and all but 6061 close if the powder absorbs 15 % instead of 20 %. Through the fast-track
-  optics as drawn only about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without the margin,
-  200 W opens all eight on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99
-  % dense AlSi10Mg (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a new
-  composition's unknown absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C
-  plate and all eight on a 200 °C plate), but a hand-spread layer can vary by ±10–20 µm or more (an uncited estimate
-  in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need
-  FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)). A 95 W machine made
-  Scalmalloy over 99 % dense with 15 µm layers and slow scans, at about 2 cm³/h, in sets this model calls lack of
-  fusion, so for slow scans with thin layers the model may be pessimistic (Martucci 2022, §3.2).
+  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay thin
+  (18–46 mm²/s) and close if the powder absorbs 15 % instead of 20 %, and 6061's 50 mm²/s falls to 15. Through the
+  fast-track optics as drawn only about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without
+  the margin, 200 W opens all eight on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser
+  M1 made 99 % dense AlSi10Mg (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a
+  new composition's unknown absorptivity needs. Thinner layers win much of it back (at 174 W, 20 µm layers open six
+  alloys on a 25 °C plate and 15 µm ones seven, and both open all eight on a 200 °C plate), but a hand-spread layer
+  can vary by ±10–20 µm or more (an uncited estimate in Edison's
+  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need FT-1's
+  recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)). A 100 W lab machine run at
+  95 W made Scalmalloy over 99 % dense with 15 µm layers and slow scans, at 1.1–2.0 cm³/h, in sets this model calls
+  lack of fusion, so for slow scans the model may be pessimistic, at least for this Al-Mg alloy (Martucci 2022, §3.2).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
@@ -244,27 +245,32 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
   (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
   absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more low-power builds:
-  AlSi10Mg also on a Renishaw AM250, whose laser exposes point by point rather than scanning continuously (Edison's
-  [low-power review](edison/low-power-thin-layers/answer.md)); early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and
-  AlSi10Mg reached about 100 % density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as
-  Buchbinder et al. 2011 summarize it, in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free
-  at 80–95 W with 15 µm layers. In the builds these sources describe, unmodified 6061 and 7075 cracked (Rosito 2023 in
-  the preheat review; Velikajne 2026 for 7075 on plates up to 400 °C, §5.2), and 2024 cracked at all but the closest
-  point spacing (Del Guercio 2024, §5.1). For 6061 on a 200 °C plate, changing the parameters shrank the cracks
-  without removing them, and a 500 °C plate stopped them (Uddin 2018, §5.2).
-- **A 95 W build suggests the model is pessimistic for slow scans with thin layers.** Edison's
+  AlSi10Mg also on a Renishaw AM250 (Edison's [low-power review](edison/low-power-thin-layers/answer.md) says
+  Renishaw's lasers expose point by point rather than scanning continuously, from an AM400 study); early SLM work in
+  which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached about 100 % density, and which needed at least 150 W at a slow
+  50 mm/s for 50 µm layers (as Buchbinder et al. 2011 summarize it, in the text Edison extracted); and a 6061 refined
+  with Ti and B₄C, crack-free at 80–95 W with 15 µm layers. In the builds these sources describe, unmodified 6061 and
+  7075 cracked (Rosito 2023 in the preheat review; Velikajne 2026 for 7075 on plates up to 400 °C, §5.2), and 2024
+  cracked at all but the closest point spacing (Del Guercio 2024, §5.1). Changing the parameters reduced 6061's cracks
+  without removing them (as Rosito 2023 summarizes earlier work), and a 500 °C plate stopped them (Uddin 2018, §5.2).
+- **A 95 W Scalmalloy build suggests the model's pools are too narrow at slow scans.** Edison's
   [low-power review](edison/low-power-thin-layers/answer.md) found one complete dense recipe well below 200 W.
   Martucci et al. built Scalmalloy (Al-Mg-Sc-Zr) over 99 % dense, by polished sections, at 95 W on a Concept Laser
-  Mlab cusing R with a 50 µm spot, 15 µm layers, a 105 µm hatch and 0.2–0.345 m/s, on an Al substrate with no preheat
-  stated (2022, [doi:10.3390/ma15093123](https://doi.org/10.3390/ma15093123); checked against the paper). That is
-  21–36 mm²/s, or 1.1–2.0 cm³/h. This model, with its Al-Mg proxy and A = 0.20, calls those sets lack of fusion, at
-  Tang sums of 1.6–1.8 (1.5–1.6 if the 50 µm is a full width at half maximum, 85 µm at 1/e²). It fuses them only if
-  the powder absorbs 0.25–0.29, though it ranks them the right way: its sum rises to 2.1–2.3 at 0.8 m/s, where the
-  parts were 95.6 % dense ([`out/martucci_check.json`](out/martucci_check.json); `python models/meltpool_200w.py
-  margins`). Kempen's sets sat at the model's edge; these sit well past it. At the 1/e² reading they run at King's
-  numbers of 26–35, past the windows' 22.5 and near a keyhole, where absorptivity rises (§3.2a), so the model may
-  undercount what 200 W can fuse at slow speeds. That regime builds slowly, and how much a new composition absorbs in
-  it is no better known (estimate).
+  Mlab cusing R (a 100 W lab machine) with a 50 µm spot, 15 µm layers, a 105 µm hatch and 0.2–0.345 m/s, on an Al
+  substrate with no preheat stated (2022, [doi:10.3390/ma15093123](https://doi.org/10.3390/ma15093123); checked
+  against the paper). That is 21–36 mm²/s, or 1.1–2.0 cm³/h. This model, with its Al-Mg proxy and A = 0.20, calls
+  those sets lack of fusion, at Tang sums of 1.6–1.8 (1.5–1.6 if the 50 µm is a full width at half maximum, 85 µm at
+  1/e²). It fuses them only if the powder absorbs 0.27–0.29 (0.25–0.27 at the FWHM reading), though it ranks them the
+  right way: its sum rises to 2.1–2.3 at 0.8 m/s, where the parts were 95.6 % dense
+  ([`out/martucci_check.json`](out/martucci_check.json); `python models/meltpool_200w.py margins`). Its pools come out
+  82–94 µm wide, narrower than the 105 µm hatch, so the sets fail on width whatever the layer. Kempen's sets sat at
+  the model's edge; these sit well past it. At the 1/e² reading they run at King's numbers of 26–35, past the windows'
+  22.5 and around King's keyhole threshold of 30 (Gan's number stays under 12), and absorptivity rises sharply once a
+  keyhole forms (§3.2a), which this conduction model leaves out (§3.5). At the FWHM reading (King's numbers of 12–16)
+  that doesn't explain the gap. It also runs against §3.4a, where temperature-dependent properties shrink the pools by
+  5–25 %, so the gap more likely lies in absorptivity than in conduction (estimate). So at slow scans the model may
+  undercount how wide pools get, at least for this Al-Mg alloy, and 200 W may fuse more there than the windows show.
+  That regime builds slowly, and how much a new composition absorbs in it is no better known (estimate).
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
@@ -275,13 +281,17 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   plate (35–104 mm²/s; six at 0.15, all but 1100 and Al-Fe) ([`out/windows_delivered.csv`](out/windows_delivered.csv);
   `python models/meltpool_200w.py delivered`). A 20 µm pass builds two-thirds the height of a 30 µm one, so the volume
   rate gains less, and for alloys already open at 30 µm it can fall: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20
-  µm against 9.1 at 30 µm (model). A hand-spread layer can vary by ±10–20 µm or more (an uncited estimate in Edison's
-  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer itself, so those need FT-1's
-  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate).
-  Martucci's 15 µm layers (above) were spread from powder sieved to 20–50 µm and dried at 90 °C for 2 h, and Edison's
-  [low-power review](edison/low-power-thin-layers/answer.md) found no measurement of how evenly any recoater lays
-  15–25 µm Al layers. The remelting screen cares less: its calorimetry measures absorbed energy against the power
-  taken as incident, so the loss folds into the measured absorptivity (estimate).
+  µm against 9.1 at 30 µm (model). Layers of 15 µm, as in Martucci's 95 W build (above), go one step further: seven
+  alloys on a 25 °C plate (15–83 mm²/s, all but 1100; four at 0.15) and all eight on a 200 °C plate (65–111 mm²/s;
+  seven at 0.15), with AlSi10Mg down to 6.0 cm³/h (same file). A hand-spread layer can vary by ±10–20 µm or more (an
+  uncited estimate in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer
+  itself, so those need FT-1's recoater rather than FT-0's 48 mm spreader bar
+  ([`fast-track/README.md`](../fast-track/README.md); estimate). Martucci's 15 µm layers (above) were spread from
+  powder sieved to 20–50 µm and dried at 90 °C for 2 h, and Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md) found almost no measurements of how evenly a recoater
+  lays 15–25 µm Al layers (its one thin-layer packing study is on 316L). The remelting screen cares less: its
+  calorimetry measures absorbed energy against the power taken as incident, so the loss folds into the measured
+  absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
 ([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
@@ -292,6 +302,7 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
 | 200 W (all of it at the surface) | 30 µm | Tang ≤ 0.45 | 4 (1) | 8 (5) |
 | 174 W (200 W through the optics as drawn) | 30 µm | Tang ≤ 0.45 | 2 (0) | 6 (4) |
 | 174 W | 20 µm | Tang ≤ 0.45 | 6 (3) | 8 (6) |
+| 174 W | 15 µm | Tang ≤ 0.45 | 7 (4) | 8 (7) |
 | 200 W | 30 µm | none (Tang ≤ 1) | 8 (6) | 8 (8) |
 | 174 W | 30 µm | none (Tang ≤ 1) | 7 (4) | 8 (7) |
 | 400 W (all of it at the surface) | 30 µm | Tang ≤ 0.45 | 8 (7) | 8 (8) |
@@ -392,8 +403,9 @@ liquidus):
   slower with constant properties. By λ ∝ Ṫ^(−0.324), cells come out 43–49 % coarser (21 % at 1.8×). A preheated
   remelt screens pool size and cracking trends at LPBF scale, but its cells are coarser than LPBF's.
 - **Absolute pools are 5–25 % smaller** than the constant-property model's, because solid 6061 conducts better than
-  the model's effective 150 W/m·K and melting absorbs latent heat. So the windows in §3.2 lean optimistic, which is
-  one more reason to calibrate absorptivity on the lab's own tracks.
+  the model's effective 150 W/m·K and melting absorbs latent heat. So on conduction alone the windows in §3.2 lean
+  optimistic, though a 95 W build suggests the opposite at slow scans (§3.2); both are reasons to calibrate
+  absorptivity on the lab's own tracks.
 
 ### 3.5 What the models leave out
 
@@ -929,7 +941,7 @@ graphite cups (estimate).
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver); `windows_margins.csv`, `kempen_check.json` and `martucci_check.json` (`margins` mode: the windows with and without the margin, Kempen 2011's 200 W sets and Martucci 2022's 95 W ones) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver, with 30, 20 and 15 µm layers); `windows_margins.csv`, `kempen_check.json` and `martucci_check.json` (`margins` mode: the windows with and without the margin, Kempen 2011's 200 W sets and Martucci 2022's 95 W ones) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a BN-washed graphite cup or an alumina crucible in a graphite cup, at 30, 45 and 60 kHz; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze, cool-down and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
@@ -991,7 +1003,7 @@ Edison's extracted text decided it.
 - Read the furnace repo and preprint, and the laser, optics, process and parts files in this repo (§2).
 - Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and up to five plate
   temperatures (§3), and the window search repeated at the power the fast-track optics deliver, 0.87–0.93 of the
-  laser's, with 30 µm and 20 µm layers (§3.2).
+  laser's, with 30, 20 and 15 µm layers (§3.2).
 - Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
   rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
 - Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan; lumped
@@ -1022,16 +1034,16 @@ Edison's extracted text decided it.
   of Utah, as a way to lase buttons before the station exists (§5.6).
 - A margin check: the 200 W windows are thin because the model keeps a margin against lack of fusion. Without it, 200
   W opens all eight alloys on a 25 °C plate, at the edge where Kempen 2011 made 99 % dense AlSi10Mg on a 200 W
-  machine. Martucci 2022's dense 95 W Scalmalloy, with 15 µm layers and slow scans, sits well past that edge, so the
-  model may be pessimistic there (§3.2).
+  machine. Martucci 2022's dense 95 W Scalmalloy, with 15 µm layers and slow scans, sits well past that edge: the
+  model's pools come out narrower than its hatch, so at slow scans the model may be pessimistic (§3.2).
 - A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
   anneal logs (pump-downs of 7 min to 2.7 h before a backfill) and the casting model (§6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
-- No measurement was found of how evenly a recoater lays 15–25 µm Al layers (Edison's
-  [low-power review](edison/low-power-thin-layers/answer.md)), and the 20 µm windows weren't extended to 15 µm layers
-  or to the slow, near-keyhole scans Martucci 2022 used (§3.2).
+- Almost no measurements were found of how evenly a recoater lays 15–25 µm Al layers (Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md)), and the window search wasn't extended to scans slower
+  than 0.30 m/s, as in Martucci 2022 (§3.2).
 - OCO wasn't phoned, so L1's availability rests on its eBay relisting (04:12 UTC, #449) and its store page (06:11
   UTC), both on 2026-12-15. The store page now shows the runner a bot check, so it wasn't read again (§5.5).
 - No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it tested
