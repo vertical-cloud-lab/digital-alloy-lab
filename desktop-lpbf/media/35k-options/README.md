@@ -8,13 +8,13 @@ and the questions BYU has to answer. It asks viewers seven numbered questions to
 **Counted:** parts, materials, outside work, tax and shipping. **Not counted:** student and shop time at BYU, which
 the video never shows as a cost. Prices over $1,000 are rounded to the nearest $500 on screen and in the narration.
 
-UPLOAD_LINE
+**On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist placement is left to a session with the channel's full token.
 
 ## What is here
 
 | File | What it is |
 |---|---|
-| [`scenes.py`](scenes.py) | the scene list: chapter, on-screen title, visual, narration, question and sources for each of the 25 scenes |
+| [`scenes.py`](scenes.py) | the scene list: chapter, on-screen title, visual, narration, question and sources for each of the 26 scenes |
 | [`script.md`](script.md) | the script, one paragraph a scene with what is on screen (written by `scenes.py`) |
 | [`facts.py`](facts.py) | every number the slides draw, read from the bills, PR 436's README and the CalculiX results; writes `out/facts.json` |
 | [`slides.py`](slides.py) | one 1920 × 1080 picture a scene: charts drawn from `facts.json`, the repo's CAD renders (labeled "Render"), question cards |
@@ -48,7 +48,7 @@ python3 describe.py                        # description.md, after pushing (its 
 - Colors: the dataviz skill's reference palette on white, checked with its `validate_palette.js` (blue #257de0,
   orange #f47230, aqua #00b894; worst color-vision-deficiency ΔE 12.6). Orange and aqua are under 3:1 on white, so
   every mark in them carries a text label in ink.
-- One axis a chart, no dual axes; the $35,000 line is drawn on every money chart.
+- One axis a chart, no dual axes; the $35,000 line is drawn on every chart of totals.
 - Narration: Kokoro `af_heart` at speed 1.0, about 170 words a minute. Acronyms are spelled out for the voice
   (`narrate.SAY`), and nothing on screen is read aloud word for word.
 - Question cards hold 2 s longer than the narration so a viewer can pause.
