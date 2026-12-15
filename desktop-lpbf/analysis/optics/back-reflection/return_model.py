@@ -175,6 +175,12 @@ for P in P_LASERS:
     lo, hi = P * R_AL[0] * T_ROUND[0], P * R_AL[2] * T_ROUND[1]
     bound.append(dict(P_W=P, back_to_lens_W=[lo, hi], fast_track_form_W=P * 0.90 * 0.95, share_of_P=[lo / P, hi / P]))
 R["on_axis_bound"] = bound
+# irradiance of a full return: on the scan mirrors (collimated, w = WC) and where a polished plate's return lands
+# 130 mm above the focus (the cover-slide holder; fast-track R3.1 ray cast), peak 2P / (pi w^2)
+P_full = P_REF * 0.90 * 0.95
+w130 = W0 * math.sqrt(1 + (130.0 / ZR) ** 2)
+R["return_irradiance"] = dict(P_W=P_full, on_mirrors_peak_W_cm2=2 * P_full / (math.pi * (WC / 10) ** 2),
+                              radius_at_130mm_mm=w130, at_130mm_peak_W_cm2=2 * P_full / (math.pi * (w130 / 10) ** 2))
 
 # ---------------------------------------------------------------------------------------------------------------
 # D. Plate tilt on the lens axis (flat polished plate at focus, R 0.90, T 0.95, 400 W)
@@ -381,6 +387,10 @@ L = ["# Back reflection into the laser: model results (`return_model.py`)", "",
      "## C. On-axis bound: flat polished plate on the lens axis, square to it, at focus", "",
      "| Laser (W) | Back at the lens, R 0.85–0.94 × T 0.91–0.95 (W) | Fast-track form, 0.90 × 0.95 (W) |", "|---|---|---|"]
 L += [f"| {b['P_W']:.0f} | {b['back_to_lens_W'][0]:.0f}–{b['back_to_lens_W'][1]:.0f} | {b['fast_track_form_W']:.0f} |" for b in bound]
+ri = R["return_irradiance"]
+L += ["", f"Peak irradiance of the full {ri['P_W']:.0f} W return: {ri['on_mirrors_peak_W_cm2'] / 1e3:.1f} kW/cm² on the scan mirrors "
+      f"(collimated, w {WC} mm); radius {ri['radius_at_130mm_mm']:.2f} mm and {ri['at_130mm_peak_W_cm2'] / 1e3:.1f} kW/cm² "
+      f"130 mm above the focus, where a polished plate's return meets the cover-slide holder."]
 L += ["", "## D. Plate tilt on the lens axis (400 W, 342 W back)", "",
       "| Tilt (°) | Δ at the mirrors (mm) | Core (W) | Cladding (W) | Collimator housing (W) | Head walls (W) | On the mirrors (W) |",
       "|---|---|---|---|---|---|---|"]

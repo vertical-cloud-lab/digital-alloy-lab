@@ -22,8 +22,9 @@ results in [`out/return_model.md`](out/return_model.md)), or is labeled *estimat
 
   This is how unprotected fiber lasers fail. Returned light burns polymer parts inside the laser
   ([Rivera 2018](https://doi.org/10.1117/12.2292271)), and "even a few watts sustained for seconds" can melt glass and
-  plastic fiber parts (Stellwag 2012). Printing on powder or on a bead-blasted plate returns about 0.02–0.04 W to the
-  core (G, estimate). That is three to four orders of magnitude less.
+  plastic fiber parts (Stellwag 2012, via [this repo's Edison review](../../../edison/ft-round2-review/answer.md)).
+  Printing on powder or on a bead-blasted plate returns about 0.02–0.04 W to the core (G, *estimate*). That is about
+  four orders of magnitude less.
 - **The fast-track layout already removes the main case.** The 30 mm offset makes the chief ray hit the plate at an
   angle. The return from a level polished plate then comes back 18.6 mm off the input beam at the scan mirrors, and
   under 0.001 W lands on them, at the nearest scanned point (16 mm, k 0.58; E). This confirms the fast-track analysis
@@ -46,6 +47,12 @@ results in [`out/return_model.md`](out/return_model.md)), or is labeled *estimat
   Even on a blasted plate, the smooth, curved melt pool returns up to about 0.2–2 W into the core in conduction mode
   (H, an upper-bound *estimate*). Once a keyhole forms, the return scatters widely
   ([Simonds 2024](https://doi.org/10.1007/s40192-023-00336-0), [Zhao 2022](https://doi.org/10.1103/revmodphys.94.045002)).
+- **What is at risk is the laser and its fiber end, not the scan mirrors.** A full return is 3.5 kW/cm² on the
+  mirrors (C), and good dielectric coatings survive 10 MW/cm² CW ([Negres 2022](https://doi.org/10.1117/12.2641371)).
+  The delivery fiber, by contrast, already runs far above the ~1 W fiber-fuse threshold of single-mode fiber
+  ([Shuto 2015](https://doi.org/10.5772/58959)), so a hot spot made by returned light can start a fuse. The closest
+  published analog, aluminum welding with a 300 W single-mode fiber laser, fitted an optical isolator
+  ([Tu 2010](https://doi.org/10.5772/9857)).
 - **No maker publishes a returned-power limit** for any of the five lasers asked about. IPG's YLR guides document a
   "High Back Reflection" status bit that switches emission off. SPI's QUBE sheets say "Patented back reflection
   protection". TRUMPF says "a patented technology diverts back-reflections". No used-laser listing states protection;
@@ -85,12 +92,19 @@ results in [`out/return_model.md`](out/return_model.md)), or is labeled *estimat
 | Ideal polished pure Al, room temperature | 4.5–4.7 % (calculated) | 95.3–95.5 % | yes | [Boley 2015](https://doi.org/10.1364/ao.54.002477), [Brandau 2022](https://doi.org/10.1016/j.matdes.2022.110591) |
 | Real bulk Al (oxide, alloying) | ≈20 % | ≈80 % | partly | [King 2017](https://doi.org/10.1201/9781315119106-26) |
 | As-machined 6061, Ra 1.2 µm, at 1,064 nm | ≈20 % | ≈80 % total | scattered into a lobe (§1.4) | [Sonawane 2021](https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd) |
-| Liquid Al just above melting | not found in the reviewed LPBF literature | — | yes (smooth, curved) | [physics answer](edison/physics-failures/answer.md) §1b |
+| Engineering-grade Al at 780 nm, 20–450 °C | ≈35 %, nearly constant with temperature | ≈65 % | — | [Rubenchik 2014](https://doi.org/10.1117/1.oe.53.12.122506) (780 nm, for the temperature trend) |
+| Liquid Al just above melting | no measurement at 1.07 µm found in three Edison runs; a Drude estimate from its resistivity gives 10–15 % | 85–90 % (*estimate*) | yes (smooth, curved) | [gaps answer](edison/gaps/answer.md) §1.3 |
 | Al alloy powder bed (AlSi10Mg, 10 mm deep) | 61.2 % | 38.8 % | no: diffuse | [Brandau 2022](https://doi.org/10.1016/j.matdes.2022.110591) |
 | Ideal close-packed Al powder (ray trace) | 22 % | 78 % | no | [Boley 2015](https://doi.org/10.1364/ao.54.002477) |
 | AlSi10Mg powder layer, conduction regime | 41–49 % | 51–59 % | no | [Leis 2020](https://doi.org/10.1016/j.procir.2020.09.033) |
 | AlSi10Mg as-built, melted smooth | 28–31 % (minimum) | 69–72 % | partly | [Leis 2020](https://doi.org/10.1016/j.procir.2020.09.033) |
-| Keyhole on bare Al 5182 | absorption about triples at onset | falls | no: trapped and scattered | [Simonds 2024](https://doi.org/10.1007/s40192-023-00336-0) |
+| Polished Al 5182, 501 W stationary spot, before the keyhole | ≈5–15 % (Edison's reading of the paper's Fig. 2) | ≈85–95 % | yes | [Simonds 2024](https://doi.org/10.1007/s40192-023-00336-0), [gaps answer](edison/gaps/answer.md) §1.4 |
+| Same, after keyhole onset (about 0.19 ms in) | ≈50–80 %: about three times higher | falls | no: trapped and scattered | [Simonds 2024](https://doi.org/10.1007/s40192-023-00336-0) |
+| 6061 spot weld at 974 W, keyhole regime | 72 % (mean) | 28 % | no | [Allen 2022](https://doi.org/10.1016/j.procir.2022.08.041) |
+
+Two measurements show how strong and tightly directed the return from flat aluminum is before a keyhole forms. Allen
+2022 had to drop the pre-keyhole part of their 6061 data because the specular return escaped their integrating sphere.
+NIST tilted its plates 7° so the sphere would catch it ([Simonds 2024](https://doi.org/10.1007/s40192-023-00336-0)).
 
 The model takes 0.85–0.94 for a polished alloy plate and 0.90 as the central value, as the fast track does. It takes
 0.80 for an as-machined plate. On Al 1100 at 1.5 m/s, melting starts at about 100 W and the keyhole at about 265 W
@@ -101,12 +115,9 @@ on speed. The conduction regime is the one that keeps a smooth, reflecting pool.
 
 A lens with a flat mirror at its focus is a cat's-eye retroreflector. The reflected cone is re-collimated by the same
 lens, antiparallel to the incoming beam, and focused back onto the fiber end however far it is displaced. At the scan
-mirrors, the return is displaced Δ = 2F(u + τ). Here:
-
-- F = 254.4 mm;
-- u = k·r/F is the chief ray's angle on the plate at a distance r from the lens axis;
-- k is the ratio of chief-ray angle to scan angle;
-- τ is the plate's tilt.
+mirrors, the return is displaced Δ = 2F(u + τ), where F = 254.4 mm, u = k·r/F is the chief ray's angle on the plate at
+a distance r from the lens axis (k is the ratio of chief-ray angle to scan angle), and τ is the tilt of the plate's
+normal. As vectors, τ⃗ points the way the normal leans, and retroreflection happens where u⃗ = −τ⃗.
 
 - **Telecentric lens (k ≈ 0):** chief rays are normal everywhere, so a level plate is a cat's eye over the whole field.
   That is the worst case.
@@ -154,9 +165,8 @@ front wall, or a keyhole, sends the light elsewhere ([Zhao 2022](https://doi.org
 [Lane 2020](https://doi.org/10.1016/j.addma.2020.101504)).
 
 **Correction to fast-track §1.5.** Its melt-pool row multiplies the flat-plate result by the curvature factor ("multiplies
-the above"). That
-understates the off-axis case by many orders of magnitude, because curvature also widens the angular tolerance.
-Off axis, the corrected numbers above are the ones to use. A 2D numerical overlap integral in `return_model.py` checks
+the above"). That understates the off-axis case by many orders of magnitude, because curvature also widens the angular
+tolerance. Off axis, the corrected numbers above are the ones to use. A 2D numerical overlap integral in `return_model.py` checks
 the corrected form.
 
 ### 1.3 How much couples back into the fiber
@@ -166,6 +176,8 @@ The model follows the return through each opening in turn. It takes them as coax
 - the scan mirrors: 25 mm aperture;
 - the head entrance: Ø35 as drawn, or Ø18 in the T3 CAD estimate;
 - the collimator: Ø10 clear aperture at f_c ≈ 35.7 mm, both *estimates* from IPG's 130–150 mrad fiber divergence.
+
+What gets through each opening goes to one of four places:
 
 - **Core:** Gaussian mode overlap, as above.
 - **Cladding:** anything that passes the collimator focuses on the fiber end, tilted by Δ/f_c. Through a Ø10
@@ -212,7 +224,6 @@ Each flat face reflects part of the outgoing beam back toward the head.
   exit, at 12–39 kW/cm² on the lens nose ([ft1t3-optics.md](../../../fast-track/process/out/ft1t3-optics.md)).
 - **Into the core:** a ghost is far out of focus at the fiber, so core coupling is about 10⁻⁴: milliwatts
   ([`beam_path.py`](../beam_path.py) section G, [output](../../out/optics/beam_path.md)).
-
 - **Inside the lens:** fast-track §1.5 lists a LINOS back-reflex ghost focused 52.6 mm from the first surface, which
   could sit 0.3 mm from mirror 1 with a spot of tens of µm and about 1 W. It says to measure that and, if so, space
   the head 3–5 mm up.
@@ -224,21 +235,35 @@ be V-coated, tilted or wedged 1–2°, and why the lens-ghost check stays on the
 
 | Part | How returned light damages it | Evidence | Here |
 |---|---|---|---|
-| Fiber laser: pump diodes, gratings, gain fiber, cladding strippers, polymer coatings | Returned 1 µm light reaches the diodes, destabilizes the cavity, or is absorbed in polymers. Damage depends on power and duration. | Legacy lasers burn polymers ([Rivera 2018](https://doi.org/10.1117/12.2292271)). "A few watts sustained for seconds" melts glass and plastic fiber parts; other mechanisms are cladding damage, bubbles traveling toward the source, and dead pump diodes (Stellwag 2012, via [this repo's Edison review](../../../edison/ft-round2-review/answer.md)). Patents: pump-diode damage, fiber fuse, and up to ~90 % reflected from copper ([US 7,839,902](https://patents.google.com/patent/US7839902B2/en)); pump modules that keep returned light off the diodes ([IPG US 7,764,723](https://patents.google.com/patent/US7764723B2/en)). | Only a near-normal smooth surface reaches the core or cladding with watts (§1). |
+| Fiber laser: pump diodes, gratings, gain fiber, cladding strippers, polymer coatings | Returned 1 µm light reaches the diodes, destabilizes the cavity, or is absorbed in polymers. Damage depends on power and duration. | Legacy lasers burn polymers ([Rivera 2018](https://doi.org/10.1117/12.2292271)). "A few watts sustained for seconds" melts glass and plastic fiber parts; other mechanisms are cladding damage, bubbles traveling toward the source, and dead pump diodes (Stellwag 2012, via [this repo's Edison review](../../../edison/ft-round2-review/answer.md)). Patents: pump-diode damage, fiber fuse, and up to ~90 % reflected from copper ([US 7,839,902](https://patents.google.com/patent/US7839902B2/en)); pump modules that keep returned light off the diodes ([IPG US 7,764,723](https://patents.google.com/patent/US7764723B2/en)). Returned light at the laser's wavelength is amplified on its way back through the gain fiber: in a modeled 30 W amplifier, 10 mW of feedback cut the output to 28 W and 500 mW raised the hot spot to 141 °C ([Bai 2023](https://doi.org/10.3390/photonics10040437)). | Only a near-normal smooth surface reaches the core or cladding with watts (§1). |
 | Isolator | These lasers' output is unpolarized, so a Faraday isolator needs two rotators and two polarizers ([Naeem 2013](https://doi.org/10.1002/latj.201390001)). None of the five makers' sheets mentions one. The protection they document is mode stripping, diversion and monitoring. | [US 8,213,753](https://patents.google.com/patent/US8213753B2/en): cladding-mode stripper >99 %, angled capillary. | Don't count on an isolator unless the maker says there is one. |
 | Fiber connector or collimator | Returned light lands on the housing or the end cap. | IPG: "If the back reflection is expected, please, provide optical output termination (collimator or fiber connector) with sufficient cooling" ([YLR-200-AC guide](https://manualshive.com/en/manual/ipg/ylr-200-ac/2088956), read through search excerpts). | Up to 341 W on the housing for Δ 5–13 mm (§1.3). Excluded at r ≥ 16 mm. |
-| Galvo mirrors | Absorbed power heats the coating and substrate. The return passes them a second time. | NIST AMMT: SiC scan mirrors stayed at 59–83 °C. A protected-silver fold mirror on fused silica failed at about 275 °C, and scatter and back reflection heated its anodized mount ([Grantham 2016](https://doi.org/10.1117/12.2214246)). Copper LPBF at 600–800 W damaged a machine's mirror ([Jadhav 2020](https://doi.org/10.1002/mdp2.94), [Jadhav 2019](https://doi.org/10.13140/rg.2.2.23795.55848)). Back reflections "can create new focal points" in the optics ([Sinico 2019](https://doi.org/10.26153/tsw/17303)). | The hurrySCAN 25 is listed "for 1064nm up to 1500W" ([fast-track README](../../../fast-track/README.md)), so a full return (742 W total) is within its rating, and it is water-cooled. |
-| f-theta lens, window, slide | A second pass through the glass. Ghosts focus near the lens nose (§1.5). Soot or spatter absorbs. | No aluminum LPBF failure found ([physics answer](edison/physics-failures/answer.md)). | V-coated slide, 1–2° tilt or wedge. |
+| Galvo mirrors | Absorbed power heats the coating and substrate. The return passes them a second time. | NIST AMMT: SiC scan mirrors stayed at 59–83 °C. A protected-silver fold mirror on fused silica failed at about 275 °C, and scatter and back reflection heated its anodized mount ([Grantham 2016](https://doi.org/10.1117/12.2214246)). Copper LPBF at 600–800 W damaged a machine's mirror ([Jadhav 2020](https://doi.org/10.1002/mdp2.94), [Jadhav 2019](https://doi.org/10.13140/rg.2.2.23795.55848)). Back reflections "can create new focal points" in the optics ([Sinico 2019](https://doi.org/10.26153/tsw/17303)). | Not the weak point. A full return is 3.5 kW/cm² peak on the mirrors (C), while dense dielectric high reflectors survived 10 MW/cm² CW at 1,077 nm for 60 s and weaker ones failed at 4 MW/cm² or less ([Negres 2022](https://doi.org/10.1117/12.2641371)). The hurrySCAN 25 is listed "for 1064nm up to 1500W" ([fast-track README](../../../fast-track/README.md)), so a full return (742 W total) is within its rating, and it is water-cooled. |
+| f-theta lens, window, slide | A second pass through the glass. Ghosts focus near the lens nose (§1.5). Soot or spatter absorbs. | No aluminum LPBF failure found ([physics answer](edison/physics-failures/answer.md)). No CW damage data found for f-theta lenses, AR-coated windows or collimators ([gaps answer](edison/gaps/answer.md) §3.4). | V-coated slide, 1–2° tilt or wedge. |
 | Chamber parts in the return's path | A polished plate's return is a beam. It lands on the cover-slide holder (36–39 % of the plate area) and on the clamp ring or top plate (22–42 %) ([fast-track §1.5](../../../fast-track/process/README.md)). | At 130 mm the return has a radius of about 1.3 mm: about 13 kW/cm² peak from 342 W (*estimate*, from the model's 9.8 mrad cone). | Bare or blasted metal there, no polymers. Black anodize chars at that level when the beam is parked (*estimate*). |
 
-**How often.** Two Edison literature runs and the manual searches found **no documented back-reflection failure in
-aluminum LPBF**. Edison calls LPBF damage reports "remarkably scarce"
+**Why a few watts can matter.** The delivery fiber already carries hundreds of watts forward, far above the fiber-fuse
+threshold: about 1 W, or 1.6 MW/cm², in standard single-mode fiber at 1,064 nm
+([Shuto 2015](https://doi.org/10.5772/58959), [Todoroki 2012](https://doi.org/10.5772/26390)). A fuse then needs only
+a hot spot to start, and it travels back toward the laser (about 0.4 m/s in Shuto's 4–11 W simulations). Returned light absorbed at a splice, an end cap or a polymer coating can make that hot
+spot. Coating ignition is one modeled route ([Tian 2022](https://doi.org/10.1364/prj.465896)). No maker or paper
+gives a returned-power limit for CW ytterbium fiber lasers ([gaps answer](edison/gaps/answer.md) §2.5).
+
+**How often.** Three Edison literature runs and the manual searches found **no documented back-reflection failure in
+aluminum LPBF**, and no published measurement of the power returned into the fiber or onto the mirrors during it
+([gaps answer](edison/gaps/answer.md) §4.3). Edison calls LPBF damage reports "remarkably scarce"
 ([physics answer](edison/physics-failures/answer.md) §3). The documented cases are elsewhere:
 
 - copper LPBF ([Jadhav 2020](https://doi.org/10.1002/mdp2.94), [Colopi 2019](https://doi.org/10.1007/s00170-019-04015-3));
 - copper and brass welding and cutting, where nLIGHT says copper welding "has caused significant damage to other fiber
   lasers" ([Laser Focus World](https://www.laserfocusworld.com/industrial-laser-solutions/article/14216489/fiber-laser-allows-processing-of-highly-reflective-materials),
   read through search excerpts).
+
+The closest documented analog to this machine is aluminum welding with a 300 W single-mode fiber laser. There, Tu and
+Paleocrassas fitted an optical isolator to keep the reflected light off the collimator. It widened the beam from 5 to
+7 mm and raised M² from 1.08 to 1.15 ([Tu 2010](https://doi.org/10.5772/9857)). In laser metal deposition of AlSi10Mg,
+the reflected-laser photodiode needed a hundredth of the gain of the other channels
+([Li 2021](https://doi.org/10.3390/cryst11060589)).
 
 Welding and cutting use multi-kW on solid, smooth metal. LPBF of aluminum runs at hundreds of watts on powder, which
 returns little (§1.4). Commercial machines print AlSi10Mg routinely
@@ -262,9 +287,9 @@ Other approaches: nLIGHT's "hardware isolation converts the back-reflected power
 returned, and made 4,900 copper pierces ([Rivera 2018](https://doi.org/10.1117/12.2292271)). JK Lasers diverts the
 return to a dump and shuts down above a limit ([Naeem 2013](https://doi.org/10.1002/latj.201390001)). The Colopi group
 picked a 1 kW nLIGHT single-mode laser for copper LPBF because it is "robust against back-reflections"
-([Colopi 2019](https://doi.org/10.1007/s00170-019-04015-3)). The two Edison answers
-([physics](edison/physics-failures/answer.md), [protection](edison/protection-mitigations/answer.md)) found no numeric
-limit for any named model either.
+([Colopi 2019](https://doi.org/10.1007/s00170-019-04015-3)). The Edison answers
+([physics](edison/physics-failures/answer.md), [protection](edison/protection-mitigations/answer.md),
+[gaps](edison/gaps/answer.md) §2.5) found no numeric limit for any named model either.
 
 ## 4. Mitigations
 
@@ -276,7 +301,7 @@ limit for any named model either.
 | **First layers on powder** (standard LPBF practice) | Powder returns 0.018 W to the core (G) | none | The first-layer parameters still need a single-track study. |
 | **Low power on bare plates (50 W first)** | Scales every return: 50 W returns about 43 W, against 342 W (fast-track form, C) | none | The study needs full power in the end, so only blasted plates. |
 | **Back-reflection sensor and trip** (IPG STA bit 3; SPI photodiodes) | Stops emission in milliseconds once the internal sensor sees it | in the laser; ftctl polls at 5 Hz | Its threshold isn't published, and it may not see light that lands on the collimator housing. |
-| **Free-space Faraday isolator** | Blocks the core return | $5,000–15,000 (*estimate*) | Unpolarized output needs two rotators and two polarizers ([Naeem 2013](https://doi.org/10.1002/latj.201390001)). Loss: a fiber-integrated one at 336 W had under 1.5 dB ([Hochheim 2022](https://doi.org/10.1109/jlt.2021.3133814)). Bulky and heats up. Not worth it here. |
+| **Free-space Faraday isolator** | Blocks the core return | $5,000–15,000 (*estimate*) | Unpolarized output needs two rotators and two polarizers ([Naeem 2013](https://doi.org/10.1002/latj.201390001)). Loss: a fiber-integrated one at 336 W had under 1.5 dB ([Hochheim 2022](https://doi.org/10.1109/jlt.2021.3133814)). Tu and Paleocrassas fitted one for aluminum with a 300 W single-mode laser; the beam went from 5 to 7 mm and M² from 1.08 to 1.15 ([Tu 2010](https://doi.org/10.5772/9857)). Bulky and heats up. Not needed here if the rest of this table is in place. |
 | **Thermocouples on the collimator and head entrance** | Catches the cladding and housing paths that the internal sensor may miss | ~$50 for two type-K and a converter board | Slow (seconds), so it backs up the other measures rather than replacing them. |
 | **Beam dump or bare metal where the return lands** | Absorbs a polished plate's return without charring | ~$0: leave the holder and clamp ring bare or blasted | Only matters if a polished plate is ever scanned. |
 | **V-coated slide, window tilted or wedged 1–2°** | Ghosts miss the lens nose (§1.5) | $50–300 (*estimate*) | A tilted window shifts the beam slightly (fixed, calibrated out). |
@@ -334,7 +359,7 @@ allows up to ~2 W.
 
    General rule, for every scanned point and every k in 0.48–0.86:
    |k·r⃗/F + τ⃗| ≥ 0.035 rad (Δ ≥ 17.5 mm). Here r⃗ is the point's position from the lens axis and τ⃗ the plate
-   normal's tilt.
+   normal's tilt, pointing the way it leans (§1.2).
 3. **3° head tilt** (fast track, fallback): only in the direction that makes the minimum chief ray 4.4–4.9°, as the
    fast-track text implies. Write the direction into the procedure and check it with the guide beam. The other sign
    puts 302 W into the core at k 0.86 (F1).
@@ -356,7 +381,9 @@ allows up to ~2 W.
 
    Keep the answer with the laser's records.
 2. **At every power-up,** read STA and log it. Don't arm with bit 3 set.
-3. **Measure k** at S2 with 50 W marks on a blasted or anodized plate, then set the geofence radius from §5.4 (1).
+3. **Measure k** at S2 with 50 W marks on a blasted or anodized plate. Mark the same points with the plate at two
+   heights a few mm apart: the shift divided by the height change is the chief ray's angle u, and k = u·F/r. Then set
+   the geofence radius from §5.4 (1).
 4. **Rung 1:**
    - 50 W lines on a blasted plate, as planned;
    - watch STA bit 3 and the collimator thermocouple;
@@ -420,7 +447,7 @@ Limits:
 
 ## 8. Sources
 
-Literature (most found through Edison; each was checked against its answer text):
+Literature (most found through the three Edison runs; each claim was checked against the answer text that cites it):
 
 1. Boley, Khairallah, Rubenchik, Calculation of laser absorption by metal powders in AM, Appl. Opt. 54:2477 (2015). [doi:10.1364/ao.54.002477](https://doi.org/10.1364/ao.54.002477)
 2. Brandau et al., Absorbance study of powder conditions for laser AM, Mater. Des. 216:110591 (2022). [doi:10.1016/j.matdes.2022.110591](https://doi.org/10.1016/j.matdes.2022.110591)
@@ -445,23 +472,32 @@ Literature (most found through Edison; each was checked against its answer text)
 21. Grantham et al., Optical design and initial results from NIST's AMMT/TEMPS facility, Proc. SPIE 9738:97380S (2016). [doi:10.1117/12.2214246](https://doi.org/10.1117/12.2214246)
 22. Baroutaji et al., AlSi10Mg on an EOS M 290 at 100 and 1,000 ppm O₂, Materials 16:430 (2023). [doi:10.3390/ma16010430](https://doi.org/10.3390/ma16010430)
 23. Bennett, Porteus, Relation between surface roughness and specular reflectance at normal incidence, JOSA 51:123 (1961). [doi:10.1364/JOSA.51.000123](https://doi.org/10.1364/JOSA.51.000123)
-24. Stellwag, Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection (thesis, 2012). No link found. Cited through [this repo's Edison review](../../../edison/ft-round2-review/answer.md) §1.
+24. Rubenchik et al., Temperature-dependent 780-nm laser absorption by engineering grade aluminum, titanium and steel alloy surfaces, Opt. Eng. 53:122506 (2014). [doi:10.1117/1.oe.53.12.122506](https://doi.org/10.1117/1.oe.53.12.122506)
+25. Allen, Fleming, Krause, Fraser, Simultaneous high-speed keyhole depth and absorptance measurements in laser spot welding of dissimilar metals, Procedia CIRP 111:5 (2022). [doi:10.1016/j.procir.2022.08.041](https://doi.org/10.1016/j.procir.2022.08.041)
+26. Tu, Paleocrassas, Low speed laser welding of aluminium alloys using single-mode fiber lasers (2010). [doi:10.5772/9857](https://doi.org/10.5772/9857)
+27. Li, Wang, Huang, Analysis of in situ optical signals during laser metal deposition of aluminum alloys, Crystals 11:589 (2021). [doi:10.3390/cryst11060589](https://doi.org/10.3390/cryst11060589)
+28. Shuto et al., Simulation of fiber fuse phenomenon in single-mode optical fibers (2015). [doi:10.5772/58959](https://doi.org/10.5772/58959)
+29. Todoroki, Fiber fuse propagation behavior (2012). [doi:10.5772/26390](https://doi.org/10.5772/26390)
+30. Tian et al., On the initiation of fiber fuse damage in high-power ytterbium-doped fiber lasers, Photonics Res. (2022). [doi:10.1364/prj.465896](https://doi.org/10.1364/prj.465896)
+31. Bai et al., Thermal distribution and waveform evolution in a pulsed ytterbium-doped fiber amplifier with external feedback, Photonics 10:437 (2023). [doi:10.3390/photonics10040437](https://doi.org/10.3390/photonics10040437)
+32. Negres et al., 1077-nm, CW mirror thin film damage competition, Proc. SPIE (2022). [doi:10.1117/12.2641371](https://doi.org/10.1117/12.2641371)
+33. Stellwag, Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection (thesis, 2012). No link found. Cited through [this repo's Edison review](../../../edison/ft-round2-review/answer.md) §1.
 
 Makers and patents:
 
-25. IPG YLR series data sheet. [cdn.ipgphotonics.com](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf)
-26. IPG YLR user guide P21-010078 rev. A (mirror). [manualedistruzioni.it](https://manualedistruzioni.it/ipg/measuring-instrument/ylr-series/user-manual/20cai)
-27. IPG YLR-200-AC user guide (mirror; behind a bot check, so read through search excerpts). [manualshive.com](https://manualshive.com/en/manual/ipg/ylr-200-ac/2088956)
-28. IPG YLR-200-SM-EOS data sheet. [artisantg.com](https://www.artisantg.com/info/IPG_Photonics_YLR_200_SM_EOS_Datasheet_2026310131237.pdf)
-29. SPI redPOWER QUBE AC data sheet. [lasphotonics.com](https://lasphotonics.com/wp-content/uploads/2019/06/redPOWER_QUBE-AC-Datasheet.pdf)
-30. SPI redPOWER QUBE 300 W–2 kW data sheet. [laserlabsource.com](https://www.laserlabsource.com/files/pdfs/solidstatelasersource_com/1450/SM_S00472_8_redPOWER_QUBE_300W_2kW-1573124261.pdf)
-31. TRUMPF TruFiber P compact. [trumpf.com](https://www.trumpf.com/en_US/products/lasers/fiber-laser/trufiber-p-compact/); [technical data sheet](https://www.lasphotonics.com/wp-content/uploads/2022/09/TRUMPF-technical-data-sheet-TruFiber-P-compact.pdf)
-32. nLIGHT, Back-reflection protection. [nlight.net](https://www.nlight.net/back-reflection-protection)
-33. Laser Focus World, Fiber laser allows processing of highly reflective materials (read through search excerpts). [laserfocusworld.com](https://www.laserfocusworld.com/industrial-laser-solutions/article/14216489/fiber-laser-allows-processing-of-highly-reflective-materials)
-34. US 7,839,902, Fibre laser system (SPI, now TRUMPF Laser UK). [Google Patents](https://patents.google.com/patent/US7839902B2/en)
-35. US 8,213,753, cladding-mode stripper and angled capillary (SPI). [Google Patents](https://patents.google.com/patent/US8213753B2/en)
-36. US 7,764,723, High brightness laser module (IPG). [Google Patents](https://patents.google.com/patent/US7764723B2/en)
-37. US 10,310,201, Back-reflection protection and monitoring in fiber and fiber-delivered lasers (nLIGHT). [Google Patents](https://patents.google.com/patent/US10310201)
+34. IPG YLR series data sheet. [cdn.ipgphotonics.com](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf)
+35. IPG YLR user guide P21-010078 rev. A (mirror). [manualedistruzioni.it](https://manualedistruzioni.it/ipg/measuring-instrument/ylr-series/user-manual/20cai)
+36. IPG YLR-200-AC user guide (mirror; behind a bot check, so read through search excerpts). [manualshive.com](https://manualshive.com/en/manual/ipg/ylr-200-ac/2088956)
+37. IPG YLR-200-SM-EOS data sheet. [artisantg.com](https://www.artisantg.com/info/IPG_Photonics_YLR_200_SM_EOS_Datasheet_2026310131237.pdf)
+38. SPI redPOWER QUBE AC data sheet. [lasphotonics.com](https://lasphotonics.com/wp-content/uploads/2019/06/redPOWER_QUBE-AC-Datasheet.pdf)
+39. SPI redPOWER QUBE 300 W–2 kW data sheet. [laserlabsource.com](https://www.laserlabsource.com/files/pdfs/solidstatelasersource_com/1450/SM_S00472_8_redPOWER_QUBE_300W_2kW-1573124261.pdf)
+40. TRUMPF TruFiber P compact. [trumpf.com](https://www.trumpf.com/en_US/products/lasers/fiber-laser/trufiber-p-compact/); [technical data sheet](https://www.lasphotonics.com/wp-content/uploads/2022/09/TRUMPF-technical-data-sheet-TruFiber-P-compact.pdf)
+41. nLIGHT, Back-reflection protection. [nlight.net](https://www.nlight.net/back-reflection-protection)
+42. Laser Focus World, Fiber laser allows processing of highly reflective materials (read through search excerpts). [laserfocusworld.com](https://www.laserfocusworld.com/industrial-laser-solutions/article/14216489/fiber-laser-allows-processing-of-highly-reflective-materials)
+43. US 7,839,902, Fibre laser system (SPI, now TRUMPF Laser UK). [Google Patents](https://patents.google.com/patent/US7839902B2/en)
+44. US 8,213,753, cladding-mode stripper and angled capillary (SPI). [Google Patents](https://patents.google.com/patent/US8213753B2/en)
+45. US 7,764,723, High brightness laser module (IPG). [Google Patents](https://patents.google.com/patent/US7764723B2/en)
+46. US 10,310,201, Back-reflection protection and monitoring in fiber and fiber-delivered lasers (nLIGHT). [Google Patents](https://patents.google.com/patent/US10310201)
 
 This repo: fast-track [process README §1.5](../../../fast-track/process/README.md) and
 [ft1t3-optics.md](../../../fast-track/process/out/ft1t3-optics.md);
@@ -491,7 +527,9 @@ This repo: fast-track [process README §1.5](../../../fast-track/process/README.
 - A correction to the fast-track's melt-pool row.
 - A maker table for IPG, SPI/TRUMPF, Raycus and the other PRC units, and a laser ranking over the lasers.py rows.
 - Design, startup-procedure and interlock changes, including how to run single tracks and first layers.
-- Two Edison literature runs (fetched and committed), plus manual searches of maker sheets, manuals and patents.
+- Three Edison literature runs (fetched and committed): physics and failures, protection and mitigations, and the
+  gaps (temperature and liquid reflectance, damage thresholds, Al-specific accounts). Plus manual searches of maker
+  sheets, manuals and patents.
 
 **Not done**
 
@@ -501,8 +539,9 @@ This repo: fast-track [process README §1.5](../../../fast-track/process/README.
   check on DirectIndustry), where the instructions say to stop, or no longer exist (the manuals.online SPI manual). So
   the IPG YLR-200-AC guide was read only through search excerpts, and the SPI PIPA-Q manual section was not read.
 - **Not read:** the SPI redPOWER R4/HS data sheet (the link returns a web page), and the Stellwag thesis itself.
-- **Edison's third run** (`edison/gaps`: liquid-Al reflectance, CW damage thresholds, Al-specific accounts) was
-  submitted. Whether it was folded in is noted below.
+- **Liquid-aluminum reflectance at 1.07 µm was not found as a measurement.** The README uses a Drude estimate. No CW
+  damage data were found for f-theta lenses, windows or collimators, and no measurement of the power returned in
+  aluminum LPBF.
 - **No measurements.** k, the slope of our plates, the collimator's real aperture, and the laser's response are all
   for S2 to measure. Nothing in `ftctl` or the CAD was changed here; the changes above are recommendations for those
   owners.

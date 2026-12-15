@@ -11,6 +11,8 @@
 | 400 | 309–357 | 342 |
 | 500 | 387–446 | 428 |
 
+Peak irradiance of the full 342 W return: 3.5 kW/cm² on the scan mirrors (collimated, w 2.5 mm); radius 1.28 mm and 13.3 kW/cm² 130 mm above the focus, where a polished plate's return meets the cover-slide holder.
+
 ## D. Plate tilt on the lens axis (400 W, 342 W back)
 
 | Tilt (°) | Δ at the mirrors (mm) | Core (W) | Cladding (W) | Collimator housing (W) | Head walls (W) | On the mirrors (W) |

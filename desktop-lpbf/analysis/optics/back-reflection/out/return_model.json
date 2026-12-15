@@ -94,6 +94,12 @@
    ]
   }
  ],
+ "return_irradiance": {
+  "P_W": 342.0,
+  "on_mirrors_peak_W_cm2": 3483.5833943954053,
+  "radius_at_130mm_mm": 1.2780844641765883,
+  "at_130mm_peak_W_cm2": 13328.679265524219
+ },
  "tilt_on_axis": [
   {
    "tilt_deg": 0.0,
