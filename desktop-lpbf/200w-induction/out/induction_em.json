@@ -1,0 +1,395 @@
+{
+ "source": "desktop-lpbf/200w-induction/models/induction_em.py",
+ "generator": {
+  "model": "CEIA Power Cube 90/50 (PW3-90/50) with HH13 heating head",
+  "f_range_kHz": [
+   30,
+   60
+  ],
+  "P_max_W": 6000.0,
+  "Q_max_var": 90000.0,
+  "source": "https://induction.ceia.net/en/product/power-cube-series-50-generators"
+ },
+ "skin_depth_mm": {
+  "Cu (coil, 30 C)": {
+   "30 kHz": 0.389848,
+   "45 kHz": 0.31831,
+   "60 kHz": 0.275664
+  },
+  "6061 at 25 C": {
+   "30 kHz": 0.581152,
+   "45 kHz": 0.474508,
+   "60 kHz": 0.410936
+  },
+  "6061 at 200 C": {
+   "30 kHz": 0.735105,
+   "45 kHz": 0.600211,
+   "60 kHz": 0.519798
+  },
+  "6061 at 400 C": {
+   "30 kHz": 0.861987,
+   "45 kHz": 0.70381,
+   "60 kHz": 0.609517
+  },
+  "6061 at 500 C": {
+   "30 kHz": 0.918881,
+   "45 kHz": 0.750264,
+   "60 kHz": 0.649747
+  },
+  "Al solid near 640 C": {
+   "30 kHz": 0.963731,
+   "45 kHz": 0.786883,
+   "60 kHz": 0.681461
+  },
+  "Al liquid 700 C": {
+   "30 kHz": 1.452879,
+   "45 kHz": 1.186271,
+   "60 kHz": 1.027341
+  },
+  "graphite (isostatic)": {
+   "30 kHz": 9.188815,
+   "45 kHz": 7.502636,
+   "60 kHz": 6.497473
+  }
+ },
+ "pancake_50mm_plate": {
+  "6061 at 25 C, 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "plate": 0.000839
+   },
+   "P_load_per_A2": 0.000839,
+   "R_reflected_ohm": 0.001677,
+   "R_load_from_volume_ohm": 0.001677,
+   "R_coil_est_ohm": 0.003564,
+   "L_uH": 0.298175,
+   "efficiency": 0.320019,
+   "I_peak_limit_A": 1513.214136,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 1920.111658,
+   "P_coil_at_max_W": 4079.888342,
+   "V_coil_peak_at_max": 85.049764
+  },
+  "6061 at 25 C, 45 kHz": {
+   "f_kHz": 45.0,
+   "P_per_A2": {
+    "plate": 0.001043
+   },
+   "P_load_per_A2": 0.001043,
+   "R_reflected_ohm": 0.002085,
+   "R_load_from_volume_ohm": 0.002086,
+   "R_coil_est_ohm": 0.004364,
+   "L_uH": 0.295411,
+   "efficiency": 0.32337,
+   "I_peak_limit_A": 1363.969218,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 1940.222181,
+   "P_coil_at_max_W": 4059.777819,
+   "V_coil_peak_at_max": 113.926039
+  },
+  "6061 at 25 C, 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "plate": 0.001215
+   },
+   "P_load_per_A2": 0.001215,
+   "R_reflected_ohm": 0.002429,
+   "R_load_from_volume_ohm": 0.002429,
+   "R_coil_est_ohm": 0.00504,
+   "L_uH": 0.293619,
+   "efficiency": 0.325231,
+   "I_peak_limit_A": 1267.570099,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 1951.385111,
+   "P_coil_at_max_W": 4048.614889,
+   "V_coil_peak_at_max": 140.309656
+  },
+  "6061 at 400 C, 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "plate": 0.001206
+   },
+   "P_load_per_A2": 0.001206,
+   "R_reflected_ohm": 0.002412,
+   "R_load_from_volume_ohm": 0.002412,
+   "R_coil_est_ohm": 0.003564,
+   "L_uH": 0.302631,
+   "efficiency": 0.403606,
+   "I_peak_limit_A": 1417.15897,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2421.634991,
+   "P_coil_at_max_W": 3578.365009,
+   "V_coil_peak_at_max": 80.841278
+  },
+  "6061 at 400 C, 45 kHz": {
+   "f_kHz": 45.0,
+   "P_per_A2": {
+    "plate": 0.001502
+   },
+   "P_load_per_A2": 0.001502,
+   "R_reflected_ohm": 0.003005,
+   "R_load_from_volume_ohm": 0.003004,
+   "R_coil_est_ohm": 0.004364,
+   "L_uH": 0.300532,
+   "efficiency": 0.407694,
+   "I_peak_limit_A": 1276.151378,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2446.162911,
+   "P_coil_at_max_W": 3553.837089,
+   "V_coil_peak_at_max": 108.439117
+  },
+  "6061 at 400 C, 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "plate": 0.001756
+   },
+   "P_load_per_A2": 0.001756,
+   "R_reflected_ohm": 0.003511,
+   "R_load_from_volume_ohm": 0.003511,
+   "R_coil_est_ohm": 0.00504,
+   "L_uH": 0.297956,
+   "efficiency": 0.410632,
+   "I_peak_limit_A": 1184.643253,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2463.793106,
+   "P_coil_at_max_W": 3536.206894,
+   "V_coil_peak_at_max": 133.067301
+  },
+  "6061 at 500 C, 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "plate": 0.001275
+   },
+   "P_load_per_A2": 0.001275,
+   "R_reflected_ohm": 0.00255,
+   "R_load_from_volume_ohm": 0.00255,
+   "R_coil_est_ohm": 0.003564,
+   "L_uH": 0.304153,
+   "efficiency": 0.417116,
+   "I_peak_limit_A": 1401.015778,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2502.694662,
+   "P_coil_at_max_W": 3497.305338,
+   "V_coil_peak_at_max": 80.322234
+  },
+  "6061 at 500 C, 45 kHz": {
+   "f_kHz": 45.0,
+   "P_per_A2": {
+    "plate": 0.001594
+   },
+   "P_load_per_A2": 0.001594,
+   "R_reflected_ohm": 0.003188,
+   "R_load_from_volume_ohm": 0.003187,
+   "R_coil_est_ohm": 0.004364,
+   "L_uH": 0.301845,
+   "efficiency": 0.422055,
+   "I_peak_limit_A": 1260.585816,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2532.328412,
+   "P_coil_at_max_W": 3467.671588,
+   "V_coil_peak_at_max": 107.584382
+  },
+  "6061 at 500 C, 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "plate": 0.00186
+   },
+   "P_load_per_A2": 0.00186,
+   "R_reflected_ohm": 0.003721,
+   "R_load_from_volume_ohm": 0.003721,
+   "R_coil_est_ohm": 0.00504,
+   "L_uH": 0.299386,
+   "efficiency": 0.424729,
+   "I_peak_limit_A": 1170.389901,
+   "I_limit_by": "6 kW",
+   "P_load_max_W": 2548.374826,
+   "P_coil_at_max_W": 3451.625174,
+   "V_coil_peak_at_max": 132.097025
+  }
+ },
+ "pancake_25mm_button_400C_45kHz": {
+  "f_kHz": 45.0,
+  "P_per_A2": {
+   "plate": 0.000757
+  },
+  "P_load_per_A2": 0.000757,
+  "R_reflected_ohm": 0.001515,
+  "R_load_from_volume_ohm": 0.001515,
+  "R_coil_est_ohm": 0.004364,
+  "L_uH": 0.412125,
+  "efficiency": 0.257672,
+  "I_peak_limit_A": 1242.869739,
+  "I_limit_by": "90 kvar",
+  "P_load_max_W": 1170.080103,
+  "P_coil_at_max_W": 3370.888255,
+  "V_coil_peak_at_max": 144.826118
+ },
+ "solenoid_existing_coil": {
+  "graphite crucible + solid Al charge (25 C), 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "graphite": 0.00215,
+    "aluminum": 0.000365
+   },
+   "P_load_per_A2": 0.002515,
+   "R_reflected_ohm": 0.005032,
+   "R_load_from_volume_ohm": 0.00503,
+   "R_coil_est_ohm": 0.011169,
+   "L_uH": 2.01853,
+   "efficiency": 0.310526,
+   "I_peak_limit_A": 687.809444,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 1189.882547,
+   "P_coil_at_max_W": 2641.94407,
+   "V_coil_peak_at_max": 261.70039,
+   "share_graphite": 0.854907,
+   "share_aluminum": 0.145093
+  },
+  "graphite crucible + solid Al charge (25 C), 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "graphite": 0.00733,
+    "aluminum": 0.000434
+   },
+   "P_load_per_A2": 0.007764,
+   "R_reflected_ohm": 0.015533,
+   "R_load_from_volume_ohm": 0.015528,
+   "R_coil_est_ohm": 0.015795,
+   "L_uH": 2.005269,
+   "efficiency": 0.495732,
+   "I_peak_limit_A": 487.960116,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 1848.655392,
+   "P_coil_at_max_W": 1880.489881,
+   "V_coil_peak_at_max": 368.882607,
+   "share_graphite": 0.944088,
+   "share_aluminum": 0.055912
+  },
+  "graphite crucible + solid Al charge near 640 C, 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "graphite": 0.002265,
+    "aluminum": 0.000583
+   },
+   "P_load_per_A2": 0.002847,
+   "R_reflected_ohm": 0.005697,
+   "R_load_from_volume_ohm": 0.005695,
+   "R_coil_est_ohm": 0.011169,
+   "L_uH": 2.019566,
+   "efficiency": 0.337697,
+   "I_peak_limit_A": 687.632984,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 1346.388442,
+   "P_coil_at_max_W": 2640.588643,
+   "V_coil_peak_at_max": 261.767548,
+   "share_graphite": 0.795322,
+   "share_aluminum": 0.204678
+  },
+  "graphite crucible + solid Al charge near 640 C, 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "graphite": 0.007465,
+    "aluminum": 0.000717
+   },
+   "P_load_per_A2": 0.008182,
+   "R_reflected_ohm": 0.016369,
+   "R_load_from_volume_ohm": 0.016364,
+   "R_coil_est_ohm": 0.015795,
+   "L_uH": 2.004686,
+   "efficiency": 0.508837,
+   "I_peak_limit_A": 488.031105,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 1948.724281,
+   "P_coil_at_max_W": 1881.037067,
+   "V_coil_peak_at_max": 368.82895,
+   "share_graphite": 0.912398,
+   "share_aluminum": 0.087602
+  },
+  "graphite crucible + molten Al (700 C), 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "graphite": 0.002424,
+    "aluminum": 0.000811
+   },
+   "P_load_per_A2": 0.003235,
+   "R_reflected_ohm": 0.006472,
+   "R_load_from_volume_ohm": 0.00647,
+   "R_coil_est_ohm": 0.011169,
+   "L_uH": 2.021001,
+   "efficiency": 0.366788,
+   "I_peak_limit_A": 687.388841,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 1528.477551,
+   "P_coil_at_max_W": 2638.713903,
+   "V_coil_peak_at_max": 261.860521,
+   "share_graphite": 0.749283,
+   "share_aluminum": 0.250717
+  },
+  "graphite crucible + molten Al (700 C), 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "graphite": 0.007675,
+    "aluminum": 0.001009
+   },
+   "P_load_per_A2": 0.008684,
+   "R_reflected_ohm": 0.017373,
+   "R_load_from_volume_ohm": 0.017368,
+   "R_coil_est_ohm": 0.015795,
+   "L_uH": 2.004139,
+   "efficiency": 0.523712,
+   "I_peak_limit_A": 488.097765,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 2068.897363,
+   "P_coil_at_max_W": 1881.550961,
+   "V_coil_peak_at_max": 368.778579,
+   "share_graphite": 0.883823,
+   "share_aluminum": 0.116177
+  },
+  "bare Al disc 25 x 6 mm at 400 C, 30 kHz": {
+   "f_kHz": 30.0,
+   "P_per_A2": {
+    "aluminum": 0.000611
+   },
+   "P_load_per_A2": 0.000611,
+   "R_reflected_ohm": 0.001222,
+   "R_load_from_volume_ohm": 0.001222,
+   "R_coil_est_ohm": 0.011169,
+   "L_uH": 2.031201,
+   "efficiency": 0.098614,
+   "I_peak_limit_A": 685.660606,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 287.232573,
+   "P_coil_at_max_W": 2625.462062,
+   "V_coil_peak_at_max": 262.520551
+  },
+  "bare Al disc 25 x 6 mm at 400 C, 60 kHz": {
+   "f_kHz": 60.0,
+   "P_per_A2": {
+    "aluminum": 0.000868
+   },
+   "P_load_per_A2": 0.000868,
+   "R_reflected_ohm": 0.001737,
+   "R_load_from_volume_ohm": 0.001737,
+   "R_coil_est_ohm": 0.015795,
+   "L_uH": 2.029112,
+   "efficiency": 0.099057,
+   "I_peak_limit_A": 485.084813,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 204.327719,
+   "P_coil_at_max_W": 1858.393611,
+   "V_coil_peak_at_max": 371.069131
+  }
+ },
+ "checks": {
+  "decay_6061_25C_45kHz": {
+   "delta_formula_mm": 0.474508,
+   "delta_fitted_mm": 0.471698
+  },
+  "mesh_halving_plate_power_change": 0.009127,
+  "impedance_vs_volume_R": {
+   "R_reflected": 0.003005,
+   "R_volume": 0.003004
+  }
+ },
+ "runtime_s": 16.334612
+}

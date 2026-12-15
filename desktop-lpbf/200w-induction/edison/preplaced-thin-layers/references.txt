@@ -1,0 +1,125 @@
+1. (aboulkhair2016ontheformation pages 11-11): Nesma T. Aboulkhair, Ian Maskery, Chris Tuck, Ian Ashcroft, and Nicola M. Everitt. On the formation of alsi10mg single tracks and layers in selective laser melting: microstructure and nano-mechanical properties. Journal of Materials Processing Technology, 230:88-98, Apr 2016. URL: https://doi.org/10.1016/j.jmatprotec.2015.11.016, doi:10.1016/j.jmatprotec.2015.11.016. This article has 475 citations and is from a domain leading peer-reviewed journal.
+
+2. (aboulkhair2016ontheformation pages 3-4): Nesma T. Aboulkhair, Ian Maskery, Chris Tuck, Ian Ashcroft, and Nicola M. Everitt. On the formation of alsi10mg single tracks and layers in selective laser melting: microstructure and nano-mechanical properties. Journal of Materials Processing Technology, 230:88-98, Apr 2016. URL: https://doi.org/10.1016/j.jmatprotec.2015.11.016, doi:10.1016/j.jmatprotec.2015.11.016. This article has 475 citations and is from a domain leading peer-reviewed journal.
+
+3. (mauduit2017studyofthe pages 1-4): A Mauduit, S Pillot, and H Gransac. Study of the suitability of aluminum alloys for additive manufacturing by laser powder bed fusion. Unknown journal, 2017.
+
+4. (hadi2018optimizationofadditive pages 41-43): M Hadi. Optimization of additive manufacturing parameters using single scan track analysis; case of laser powder bed fusion (lpbf). Unknown journal, 2018.
+
+5. (sonawane2021structuralaluminumalloy pages 223-227): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+6. (sonawane2021structuralaluminumalloy pages 93-97): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+7. (zhao2023areviewof pages 3-6): Pengfei Zhao, Zimu Shi, Xingfu Wang, Yanzhou Li, Zhanyi Cao, Modi Zhao, and Juhua Liang. A review of the laser cladding of metal-based alloys, ceramic-reinforced composites, amorphous alloys, and high-entropy alloys on aluminum alloys. Lubricants, 11:482, Nov 2023. URL: https://doi.org/10.3390/lubricants11110482, doi:10.3390/lubricants11110482. This article has 81 citations.
+
+8. (gargalis2025additivemanufacturingof pages 20-22): Leonidas Gargalis, Leonidas Karavias, Aikaterini Argyrou, Evangelia K. Karaxi, and Elias P. Koumoulos. Additive manufacturing of alnico5 hard magnetic alloy through laser powder bed fusion: a single scan track study of microstructure and nanomechanical integrity. Applied Sciences, 15(23):12522, Nov 2025. URL: https://doi.org/10.3390/app152312522, doi:10.3390/app152312522. This article has 4 citations.
+
+9. (gargalis2025additivemanufacturingof pages 22-23): Leonidas Gargalis, Leonidas Karavias, Aikaterini Argyrou, Evangelia K. Karaxi, and Elias P. Koumoulos. Additive manufacturing of alnico5 hard magnetic alloy through laser powder bed fusion: a single scan track study of microstructure and nanomechanical integrity. Applied Sciences, 15(23):12522, Nov 2025. URL: https://doi.org/10.3390/app152312522, doi:10.3390/app152312522. This article has 4 citations.
+
+10. (gargalis2025additivemanufacturingof pages 17-20): Leonidas Gargalis, Leonidas Karavias, Aikaterini Argyrou, Evangelia K. Karaxi, and Elias P. Koumoulos. Additive manufacturing of alnico5 hard magnetic alloy through laser powder bed fusion: a single scan track study of microstructure and nanomechanical integrity. Applied Sciences, 15(23):12522, Nov 2025. URL: https://doi.org/10.3390/app152312522, doi:10.3390/app152312522. This article has 4 citations.
+
+11. (martin20173dprintingof pages 2-3): John H. Martin, Brennan D. Yahata, Jacob M. Hundley, Justin A. Mayer, Tobias A. Schaedler, and Tresa M. Pollock. 3d printing of high-strength aluminium alloys. Nature, 549:365-369, Sep 2017. URL: https://doi.org/10.1038/nature23894, doi:10.1038/nature23894. This article has 3601 citations and is from a highest quality peer-reviewed journal.
+
+12. (martin20173dprintingof pages 4-5): John H. Martin, Brennan D. Yahata, Jacob M. Hundley, Justin A. Mayer, Tobias A. Schaedler, and Tresa M. Pollock. 3d printing of high-strength aluminium alloys. Nature, 549:365-369, Sep 2017. URL: https://doi.org/10.1038/nature23894, doi:10.1038/nature23894. This article has 3601 citations and is from a highest quality peer-reviewed journal.
+
+13. (martin20173dprintingof pages 3-4): John H. Martin, Brennan D. Yahata, Jacob M. Hundley, Justin A. Mayer, Tobias A. Schaedler, and Tresa M. Pollock. 3d printing of high-strength aluminium alloys. Nature, 549:365-369, Sep 2017. URL: https://doi.org/10.1038/nature23894, doi:10.1038/nature23894. This article has 3601 citations and is from a highest quality peer-reviewed journal.
+
+14. (zhdanov2026towardindustrialadoption pages 15-16): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+15. (aota2020laserpowderbedfusion pages 1-3): Leonardo Shoji Aota, Priyanshu Bajaj, Hugo Ricardo Zschommler Sandim, and Eric Aimé Jägle. Laser powder-bed fusion as an alloy development tool: parameter selection for in-situ alloying using elemental powders. Materials, 13:3922, Sep 2020. URL: https://doi.org/10.3390/ma13183922, doi:10.3390/ma13183922. This article has 91 citations.
+
+16. (zhou2023theprocessingmap pages 1-2): Yang Zhou, Xiaohan Chen, Fan Zhou, Xinggang Li, Yuhe Huang, and Qiang Zhu. The processing map of laser powder bed fusion in-situ alloying for controlling the composition inhomogeneity of alcu alloy. Metals, 13:97, Jan 2023. URL: https://doi.org/10.3390/met13010097, doi:10.3390/met13010097. This article has 5 citations.
+
+17. (zhou2023theprocessingmap pages 4-6): Yang Zhou, Xiaohan Chen, Fan Zhou, Xinggang Li, Yuhe Huang, and Qiang Zhu. The processing map of laser powder bed fusion in-situ alloying for controlling the composition inhomogeneity of alcu alloy. Metals, 13:97, Jan 2023. URL: https://doi.org/10.3390/met13010097, doi:10.3390/met13010097. This article has 5 citations.
+
+18. (riener2022processingofaluminum pages 1-2): Kirstin Riener, Alexander Nagler, Ilse Letofsky-Papst, and Gerhard Leichtfried. Processing of aluminum alloy 6182 with high scanning speed in lpbf by in-situ alloying with zr and ti powder. Alloys, 1:277-287, Dec 2022. URL: https://doi.org/10.3390/alloys1030018, doi:10.3390/alloys1030018. This article has 9 citations.
+
+19. (riener2022processingofaluminum pages 4-7): Kirstin Riener, Alexander Nagler, Ilse Letofsky-Papst, and Gerhard Leichtfried. Processing of aluminum alloy 6182 with high scanning speed in lpbf by in-situ alloying with zr and ti powder. Alloys, 1:277-287, Dec 2022. URL: https://doi.org/10.3390/alloys1030018, doi:10.3390/alloys1030018. This article has 9 citations.
+
+20. (jandaghi2022insitualloying pages 1-4): Mohammad Reza Jandaghi, Alberta Aversa, Diego Manfredi, Flaviana Calignano, Luca Lavagna, and Matteo Pavese. In situ alloying of alsi10mg-5 wt% ni through laser powder bed fusion and subsequent heat treatment. Journal of Alloys and Compounds, 904:164081, May 2022. URL: https://doi.org/10.1016/j.jallcom.2022.164081, doi:10.1016/j.jallcom.2022.164081. This article has 60 citations and is from a peer-reviewed journal.
+
+21. (bosio2021strengtheningstrategiesfor pages 1-2): Federico Bosio, Paolo Fino, Diego Manfredi, and Mariangela Lombardi. Strengthening strategies for an al alloy processed by in-situ alloying during laser powder bed fusion. Materials & Design, 212:110247, Dec 2021. URL: https://doi.org/10.1016/j.matdes.2021.110247, doi:10.1016/j.matdes.2021.110247. This article has 54 citations and is from a highest quality peer-reviewed journal.
+
+22. (garrard2022comparisonoflpbf pages 8-8): Rebecca Garrard, Donal Lynch, Luke N. Carter, Nick Adkins, Rodolfe Gie, Estelle Chouteau, Laurent Pambaguian, and Moataz Attallah. Comparison of lpbf processing of alsi40 alloy using blended and pre-alloyed powder. SSRN Electronic Journal, Feb 2022. URL: https://doi.org/10.2139/ssrn.4003088, doi:10.2139/ssrn.4003088. This article has 24 citations.
+
+23. (garrard2022comparisonoflpbf pages 1-2): Rebecca Garrard, Donal Lynch, Luke N. Carter, Nick Adkins, Rodolfe Gie, Estelle Chouteau, Laurent Pambaguian, and Moataz Attallah. Comparison of lpbf processing of alsi40 alloy using blended and pre-alloyed powder. SSRN Electronic Journal, Feb 2022. URL: https://doi.org/10.2139/ssrn.4003088, doi:10.2139/ssrn.4003088. This article has 24 citations.
+
+24. (garrard2022comparisonoflpbf pages 3-4): Rebecca Garrard, Donal Lynch, Luke N. Carter, Nick Adkins, Rodolfe Gie, Estelle Chouteau, Laurent Pambaguian, and Moataz Attallah. Comparison of lpbf processing of alsi40 alloy using blended and pre-alloyed powder. SSRN Electronic Journal, Feb 2022. URL: https://doi.org/10.2139/ssrn.4003088, doi:10.2139/ssrn.4003088. This article has 24 citations.
+
+25. (garrard2022comparisonoflpbf pages 4-6): Rebecca Garrard, Donal Lynch, Luke N. Carter, Nick Adkins, Rodolfe Gie, Estelle Chouteau, Laurent Pambaguian, and Moataz Attallah. Comparison of lpbf processing of alsi40 alloy using blended and pre-alloyed powder. SSRN Electronic Journal, Feb 2022. URL: https://doi.org/10.2139/ssrn.4003088, doi:10.2139/ssrn.4003088. This article has 24 citations.
+
+26. (risse2023microstructureandmechanical pages 2-4): Jan Henning Risse, Matthias Trempa, Florian Huber, Heinz Werner Höppel, Dominic Bartels, Michael Schmidt, Christian Reimann, and Jochen Friedrich. Microstructure and mechanical properties of hypereutectic al-high si alloys up to 70 wt.% si-content produced from pre-alloyed and blended powder via laser powder bed fusion. Materials, 16:657, Jan 2023. URL: https://doi.org/10.3390/ma16020657, doi:10.3390/ma16020657. This article has 24 citations.
+
+27. (risse2023microstructureandmechanical pages 1-2): Jan Henning Risse, Matthias Trempa, Florian Huber, Heinz Werner Höppel, Dominic Bartels, Michael Schmidt, Christian Reimann, and Jochen Friedrich. Microstructure and mechanical properties of hypereutectic al-high si alloys up to 70 wt.% si-content produced from pre-alloyed and blended powder via laser powder bed fusion. Materials, 16:657, Jan 2023. URL: https://doi.org/10.3390/ma16020657, doi:10.3390/ma16020657. This article has 24 citations.
+
+28. (tsai2025additivelymanufacturedsustainable pages 2-4): Shao-Pu Tsai, Ji-Yun Wang, Tzu-Ching Tsao, Ming-Hao Lee, Ming-Wen Chu, and Zhongji Sun. Additively manufactured sustainable 8xxx-series aluminum and an in-situ tem observation. Journal of the Japan Society of Powder and Powder Metallurgy, 72:S171-S178, Mar 2025. URL: https://doi.org/10.2497/jjspm.14d-t20-01, doi:10.2497/jjspm.14d-t20-01. This article has 1 citations.
+
+29. (moorehead2020highthroughputsynthesisof pages 5-9): Michael Moorehead, Kaila Bertsch, Michael Niezgoda, Calvin Parkin, Mohamed Elbakhshwan, Kumar Sridharan, Chuan Zhang, Dan Thoma, and Adrien Couet. High-throughput synthesis of mo-nb-ta-w high-entropy alloys via additive manufacturing. Materials & Design, 187:108358, Feb 2020. URL: https://doi.org/10.1016/j.matdes.2019.108358, doi:10.1016/j.matdes.2019.108358. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+30. (moorehead2020highthroughputsynthesisof pages 19-22): Michael Moorehead, Kaila Bertsch, Michael Niezgoda, Calvin Parkin, Mohamed Elbakhshwan, Kumar Sridharan, Chuan Zhang, Dan Thoma, and Adrien Couet. High-throughput synthesis of mo-nb-ta-w high-entropy alloys via additive manufacturing. Materials & Design, 187:108358, Feb 2020. URL: https://doi.org/10.1016/j.matdes.2019.108358, doi:10.1016/j.matdes.2019.108358. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+31. (moorehead2020highthroughputsynthesisof pages 1-5): Michael Moorehead, Kaila Bertsch, Michael Niezgoda, Calvin Parkin, Mohamed Elbakhshwan, Kumar Sridharan, Chuan Zhang, Dan Thoma, and Adrien Couet. High-throughput synthesis of mo-nb-ta-w high-entropy alloys via additive manufacturing. Materials & Design, 187:108358, Feb 2020. URL: https://doi.org/10.1016/j.matdes.2019.108358, doi:10.1016/j.matdes.2019.108358. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+32. (moorehead2020highthroughputsynthesisof pages 9-13): Michael Moorehead, Kaila Bertsch, Michael Niezgoda, Calvin Parkin, Mohamed Elbakhshwan, Kumar Sridharan, Chuan Zhang, Dan Thoma, and Adrien Couet. High-throughput synthesis of mo-nb-ta-w high-entropy alloys via additive manufacturing. Materials & Design, 187:108358, Feb 2020. URL: https://doi.org/10.1016/j.matdes.2019.108358, doi:10.1016/j.matdes.2019.108358. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+33. (moorehead2020highthroughputsynthesisof pages 13-19): Michael Moorehead, Kaila Bertsch, Michael Niezgoda, Calvin Parkin, Mohamed Elbakhshwan, Kumar Sridharan, Chuan Zhang, Dan Thoma, and Adrien Couet. High-throughput synthesis of mo-nb-ta-w high-entropy alloys via additive manufacturing. Materials & Design, 187:108358, Feb 2020. URL: https://doi.org/10.1016/j.matdes.2019.108358, doi:10.1016/j.matdes.2019.108358. This article has 342 citations and is from a highest quality peer-reviewed journal.
+
+34. (bohm2020dilutionratioand pages 5-9): Constantin Böhm, Martin Werz, and Stefan Weihe. Dilution ratio and the resulting composition profile in dissimilar laser powder bed fusion of alsi10mg and al99.8. Metals, 10:1222, Sep 2020. URL: https://doi.org/10.3390/met10091222, doi:10.3390/met10091222. This article has 14 citations.
+
+35. (bohm2020dilutionratioand pages 9-11): Constantin Böhm, Martin Werz, and Stefan Weihe. Dilution ratio and the resulting composition profile in dissimilar laser powder bed fusion of alsi10mg and al99.8. Metals, 10:1222, Sep 2020. URL: https://doi.org/10.3390/met10091222, doi:10.3390/met10091222. This article has 14 citations.
+
+36. (bohm2020dilutionratioand pages 1-3): Constantin Böhm, Martin Werz, and Stefan Weihe. Dilution ratio and the resulting composition profile in dissimilar laser powder bed fusion of alsi10mg and al99.8. Metals, 10:1222, Sep 2020. URL: https://doi.org/10.3390/met10091222, doi:10.3390/met10091222. This article has 14 citations.
+
+37. (bohm2020dilutionratioand pages 3-5): Constantin Böhm, Martin Werz, and Stefan Weihe. Dilution ratio and the resulting composition profile in dissimilar laser powder bed fusion of alsi10mg and al99.8. Metals, 10:1222, Sep 2020. URL: https://doi.org/10.3390/met10091222, doi:10.3390/met10091222. This article has 14 citations.
+
+38. (riener2022processabilityofhighstrength pages 10-12): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+39. (riener2022processabilityofhighstrength pages 1-2): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+40. (sonawane2021structuralaluminumalloy pages 63-67): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+41. (sun2019computationalfluiddynamics pages 41-44): Z Sun. Computational fluid dynamics modelling of powder-based laser additive manufacturing processes. Unknown journal, 2019.
+
+42. (volpp2021fluctuationsoftracks pages 1-2): Joerg Volpp, Filippo Belelli, and Riccardo Casati. Fluctuations of tracks and layers during aluminium laser powder-bed fusion. Applied Sciences, 11:3132, Apr 2021. URL: https://doi.org/10.3390/app11073132, doi:10.3390/app11073132. This article has 4 citations.
+
+43. (zhdanov2026towardindustrialadoption pages 5-6): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+44. (volpp2021fluctuationsoftracks pages 8-11): Joerg Volpp, Filippo Belelli, and Riccardo Casati. Fluctuations of tracks and layers during aluminium laser powder-bed fusion. Applied Sciences, 11:3132, Apr 2021. URL: https://doi.org/10.3390/app11073132, doi:10.3390/app11073132. This article has 4 citations.
+
+45. (volpp2021fluctuationsoftracks pages 11-13): Joerg Volpp, Filippo Belelli, and Riccardo Casati. Fluctuations of tracks and layers during aluminium laser powder-bed fusion. Applied Sciences, 11:3132, Apr 2021. URL: https://doi.org/10.3390/app11073132, doi:10.3390/app11073132. This article has 4 citations.
+
+46. (muller2021feasibilityofa pages 2-3): Sven Müller and Peer Woizeschke. Feasibility of a laser powder bed fusion process for additive manufacturing of hybrid structures using aluminum-titanium powder-substrate pairings. Dec 2021. URL: https://doi.org/10.1016/j.addma.2021.102377, doi:10.1016/j.addma.2021.102377. This article has 15 citations and is from a highest quality peer-reviewed journal.
+
+47. (zhdanov2026towardindustrialadoption pages 3-5): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+48. (solyaev2026ontheinfluence pages 1-3): Y. Solyaev, V. Dobryanskiy, Nguyen Long, and Stanislav Chernyshikhin. On the influence of powder particle size on single-track formation in laser powder bed fusion of alsi10mg alloy. Continuum Mechanics and Thermodynamics, Jul 2026. URL: https://doi.org/10.1007/s00161-026-01516-x, doi:10.1007/s00161-026-01516-x. This article has 1 citations and is from a peer-reviewed journal.
+
+49. (benson2012safetyconsiderationswhen pages 3-5): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+50. (benson2012safetyconsiderationswhen pages 5-6): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+51. (reding2018metaldustexplosion pages 3-4): Nicholas S. Reding and Mark B. Shiflett. Metal dust explosion hazards: a technical review. Industrial & Engineering Chemistry Research, 57:11473-11482, Aug 2018. URL: https://doi.org/10.1021/acs.iecr.8b02465, doi:10.1021/acs.iecr.8b02465. This article has 57 citations and is from a peer-reviewed journal.
+
+52. (reding2018metaldustexplosion pages 4-5): Nicholas S. Reding and Mark B. Shiflett. Metal dust explosion hazards: a technical review. Industrial & Engineering Chemistry Research, 57:11473-11482, Aug 2018. URL: https://doi.org/10.1021/acs.iecr.8b02465, doi:10.1021/acs.iecr.8b02465. This article has 57 citations and is from a peer-reviewed journal.
+
+53. (benson2012safetyconsiderationswhen pages 2-3): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+54. (benson2012safetyconsiderationswhen pages 1-2): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+55. (cheremisinoff2014dustexplosionand pages 82-85): Nicholas P. Cheremisinoff. Dust explosion and fire prevention handbook: a guide to good industry practices. ArXiv, Jul 2014. URL: https://doi.org/10.1002/9781118773567, doi:10.1002/9781118773567. This article has 37 citations.
+
+56. (leis2021processwindowfor pages 2-3): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+57. (leis2021processwindowfor pages 1-2): Artur Leis, Rudolf Weber, and Thomas Graf. Process window for highly efficient laser-based powder bed fusion of alsi10mg with reduced pore formation. Oct 2021. URL: https://doi.org/10.18419/opus-11716, doi:10.18419/opus-11716. This article has 30 citations.
+
+58. (solyaev2026ontheinfluence pages 14-15): Y. Solyaev, V. Dobryanskiy, Nguyen Long, and Stanislav Chernyshikhin. On the influence of powder particle size on single-track formation in laser powder bed fusion of alsi10mg alloy. Continuum Mechanics and Thermodynamics, Jul 2026. URL: https://doi.org/10.1007/s00161-026-01516-x, doi:10.1007/s00161-026-01516-x. This article has 1 citations and is from a peer-reviewed journal.
+
+59. (riener2022processabilityofhighstrength pages 7-10): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+60. (sonawane2021structuralaluminumalloy pages 174-178): Akash Arun Sonawane. Structural aluminum alloy processed by laser powder bed fusion (l-pbf) : a fundamental understanding of cracking. Unknown journal, 2021. URL: https://doi.org/10.70675/b76c3001z60daz4747zb50bzf30f70232dcd, doi:10.70675/b76c3001z60daz4747zb50bzf30f70232dcd.
+
+61. (riener2022processabilityofhighstrength pages 5-7): Kirstin Riener, Tino Pfalz, Florian Funcke, and Gerhard Leichtfried. Processability of high-strength aluminum 6182 series alloy via laser powder bed fusion (lpbf). The International Journal of Advanced Manufacturing Technology, 119:4963-4977, Jan 2022. URL: https://doi.org/10.1007/s00170-022-08673-8, doi:10.1007/s00170-022-08673-8. This article has 59 citations.
+
+62. (zhdanov2026towardindustrialadoption pages 16-17): Vladislav Zhdanov, Julia Bondareva, Ksenia Antrushina, Dmitry Bondarenko, and Stanislav Evlashin. Toward industrial adoption of additively manufactured aluminum alloys: processing, microstructure, properties, and remaining challenges. Journal of Materials Science: Metallurgy, Dec 2026. URL: https://doi.org/10.1007/s44492-026-00031-z, doi:10.1007/s44492-026-00031-z. This article has 0 citations.
+
+63. (piedra2026experimentalandnumerical pages 1-2): Saúl Piedra, Arturo Gómez-Ortega, Christian Félix-Martínez, and James Pérez-Barrera. Experimental and numerical study of single track formation in the laser powder bed fusion process of alsi10mg. The International Journal of Advanced Manufacturing Technology, 142:3659-3673, Jan 2026. URL: https://doi.org/10.1007/s00170-025-17344-3, doi:10.1007/s00170-025-17344-3. This article has 3 citations.
