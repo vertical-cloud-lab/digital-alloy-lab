@@ -1,0 +1,11 @@
+We are studying why metal laser powder bed fusion (LPBF) machines are so often down for repair or maintenance. Makers send service bulletins and field notices to their customers, and we have not found any in public. Find, with citations and links, any that are public:
+
+1. Service bulletins, field notices, technical information letters, retrofit campaigns, firmware or software advisories, product safety notices and recalls issued by LPBF machine makers: EOS, Nikon SLM Solutions, Renishaw, Trumpf (now Atlix), Colibrium Additive / GE Additive (Concept Laser), 3D Systems, Velo3D, Farsoon, BLT, Eplus3D, AddUp, Xact Metal, Aconity3D, One Click Metal, Sisma, DMG MORI and others.
+
+2. The same for the components these machines use: fiber lasers (for example IPG, nLIGHT, Coherent), galvo scanners and scan cards (for example SCANLAB, Raylase), filter systems, chillers, oxygen sensors and safety interlocks, where the notice concerns use in LPBF or similar laser machines.
+
+3. Notices from regulators or safety bodies about these machines: for example OSHA, the US CPSC, the EU Safety Gate (RAPEX), Germany's BAuA or DGUV, the UK HSE or OPSS, and Japan's or China's equivalents.
+
+4. User-group, conference or trade-press reports that summarize such notices or describe a fleet-wide fix (for example a part replaced on every machine of a model).
+
+For each notice give the date, the maker and model, what failed or what risk was found, the fix (a part, a retrofit, a software update, a procedure), whether machines had to stop until it was fixed, how long the fix took if stated, and the link. Say plainly where nothing was found, and do not count generic safety guidance that is not tied to a fault found in the field.
