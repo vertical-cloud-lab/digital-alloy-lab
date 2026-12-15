@@ -187,6 +187,45 @@ CHARGES = {
 YIELDS = (0.5, 0.8, 0.9)
 
 
+# The lab's one measured distribution, from its own machine at 40 kHz: the Oct 27 C63000 bronze, D10/D50/D90 =
+# 45.8/103.7/208.5 um by volume from SEM image analysis (atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md,
+# commit 80f3fa5d), and the pooled Oct 27 + Oct 28 sieving, 187.973 g under 63 um of 1,938.3 g charged
+# (atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md L27, commit 8320f136). Liquid bronze: surface tension about
+# 1.2 N/m (estimate, 1.1-1.3) and 7500 kg/m3 (the casting model's value, an estimate).
+BRONZE_OCT27_D = (45.8, 103.7, 208.5)
+BRONZE_SIEVE_G = dict(under_63=187.973, charged=1938.3)
+SIGMA_BRONZE = 1.2
+SIGMA_BRONZE_RANGE = (1.1, 1.3)
+RHO_BRONZE_LIQ = 7500.0
+
+
+def lab_bronze_check():
+    """How the lab's bronze compares with Lang, and what the same ratio would mean for aluminum at 40 kHz."""
+    lang = lang_d50_um(F_LAB_KHZ, SIGMA_BRONZE, RHO_BRONZE_LIQ)
+    lang_rng = [lang_d50_um(F_LAB_KHZ, s, RHO_BRONZE_LIQ) for s in SIGMA_BRONZE_RANGE]
+    ratio = BRONZE_OCT27_D[1] / lang
+    lang_al = lang_d50_um(F_LAB_KHZ)
+    s = SplitLogNormal(*BRONZE_OCT27_D)
+    # Aluminum at the same ratio to Lang, with the bronze's spread: every quantile scaled by lang_al / lang.
+    k = lang_al / lang
+    al = SplitLogNormal(*(d * k for d in BRONZE_OCT27_D))
+    return dict(
+        lang_bronze_d50_um_40khz=round(lang, 1),
+        lang_bronze_d50_range_um=[round(x, 1) for x in lang_rng],
+        measured_d50_over_lang=round(ratio, 2),
+        measured_d50_over_lang_range=[round(BRONZE_OCT27_D[1] / x, 2) for x in sorted(lang_rng, reverse=True)],
+        lang_al_over_bronze=round(k, 2),
+        bronze_psd_fraction_under_63=round(s.frac(0.0, 63.0), 3),
+        bronze_sieved_under_63_fraction_of_charge=round(BRONZE_SIEVE_G["under_63"] / BRONZE_SIEVE_G["charged"], 3),
+        al_like_the_bronze=dict(d10_d50_d90_um=[round(d * k, 1) for d in BRONZE_OCT27_D],
+                                fraction_15_63=round(al.frac(15.0, 63.0), 3),
+                                fraction_20_63=round(al.frac(20.0, 63.0), 3),
+                                grams_15_63_per_300g_by_yield=[round(300.0 * y * al.frac(15.0, 63.0), 0)
+                                                               for y in YIELDS]),
+        note="Aluminum scaled from the lab's bronze by Lang's (sigma/rho)^(1/3), keeping the bronze's spread "
+             "(model; same flow and amplitude assumed)")
+
+
 def table_per_run(charges=None, cut="15-63"):
     """Grams in a size cut per charge, for each published distribution as published (60 kHz) and moved to 40 kHz."""
     charges = charges or CHARGES
@@ -211,6 +250,7 @@ if __name__ == "__main__":
     res["inputs"]["scale_60_to_40_khz"] = round(SCALE_TO_LAB, 3)
     res["grams_15_63_per_run_by_yield"] = table_per_run()
     res["grams_20_63_per_run_by_yield"] = table_per_run(cut="20-63")
+    res["lab_bronze_check"] = lab_bronze_check()
     (OUT / "atomizer_powder.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("fraction_of_powder_in_cut", "lang_d50_um", "singh_d50_over_lang_60khz",
-                                          "test_powder_g")}, indent=1))
+                                          "test_powder_g", "lab_bronze_check")}, indent=1))

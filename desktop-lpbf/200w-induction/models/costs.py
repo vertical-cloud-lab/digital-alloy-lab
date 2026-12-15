@@ -87,10 +87,11 @@ BUNDLES = {
         "lines": [
             ("est", "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 0.5-1 mm deep, for same-melt "
              "substrate slices), made in the lab's shop", 50, 150, "estimate; stock only, shop time not priced"),
-            ("est", "Stainless shim frames, 50 and 63 um (0.002 and 0.0025 in.), with 20 x 20 mm windows cut out, "
-             "10 of each, and a straight-edge blade", 50, 150, "estimate"),
-            ("est", "3 in all-stainless sieve, No. 325 (45 um), for a 20-45 um cut alongside the lab's 63 and 250 um "
-             "sieves", 74.50, 74.50,
+            ("est", "Stainless shim frames with 20 x 20 mm windows cut out: 50 and 63 um (0.002 and 0.0025 in.) for "
+             "single layers, and 25 um (0.001 in.) to add one a layer in pads; 10 of each, and a straight-edge blade", 50, 150,
+             "estimate"),
+            ("est", "3 in all-stainless sieve, No. 325 (45 um), for an under-45 um cut alongside the 63 and 250 um cuts "
+             "the lab already makes", 74.50, 74.50,
              "search result 2026-10-07 in byu-vcl docs/sieve-order.md: Gilson V3SF #325 $74.50 "
              "(https://www.globalgilson.com/3-inch-sieve-all-stainless-full-height-number-325)"),
             ("est", "Powder calorimetry cup: a 10 mm alumina or 6061 cup on fine thermocouples, after Boley et al. 2016",

@@ -1370,5 +1370,35 @@
     259.0
    ]
   }
- ]
+ ],
+ "lab_bronze_check": {
+  "lang_bronze_d50_um_40khz": 46.2,
+  "lang_bronze_d50_range_um": [
+   44.9,
+   47.5
+  ],
+  "measured_d50_over_lang": 2.24,
+  "measured_d50_over_lang_range": [
+   2.18,
+   2.31
+  ],
+  "lang_al_over_bronze": 1.32,
+  "bronze_psd_fraction_under_63": 0.217,
+  "bronze_sieved_under_63_fraction_of_charge": 0.097,
+  "al_like_the_bronze": {
+   "d10_d50_d90_um": [
+    60.4,
+    136.7,
+    274.8
+   ],
+   "fraction_15_63": 0.112,
+   "fraction_20_63": 0.111,
+   "grams_15_63_per_300g_by_yield": [
+    17.0,
+    27.0,
+    30.0
+   ]
+  },
+  "note": "Aluminum scaled from the lab's bronze by Lang's (sigma/rho)^(1/3), keeping the bronze's spread (model; same flow and amplitude assumed)"
+ }
 }

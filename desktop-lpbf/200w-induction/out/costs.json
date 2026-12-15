@@ -549,7 +549,7 @@
    },
    {
     "id": "estimate",
-    "item": "Stainless shim frames, 50 and 63 um (0.002 and 0.0025 in.), with 20 x 20 mm windows cut out, 10 of each, and a straight-edge blade",
+    "item": "Stainless shim frames with 20 x 20 mm windows cut out: 50 and 63 um (0.002 and 0.0025 in.) for single layers, and 25 um (0.001 in.) to add one a layer in pads; 10 of each, and a straight-edge blade",
     "qty": 1,
     "low": 50.0,
     "high": 150.0,
@@ -558,7 +558,7 @@
    },
    {
     "id": "search",
-    "item": "3 in all-stainless sieve, No. 325 (45 um), for a 20-45 um cut alongside the lab's 63 and 250 um sieves",
+    "item": "3 in all-stainless sieve, No. 325 (45 um), for an under-45 um cut alongside the 63 and 250 um cuts the lab already makes",
     "qty": 1,
     "low": 74.5,
     "high": 74.5,
