@@ -299,7 +299,7 @@ mold. As it stands it can only heat and anneal aluminum. These additions let it 
 |---|---|---|---|
 | A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | alumina crucible inside the graphite susceptor (cast from the RTC-60 castable the furnace project already has, BOM CONS-4), or graphite with a dried BN wash that is recoated between melts; a non-silica catch cup under the crucible; a blast shield outside the tube | in the casting kit |
 | A thermocouple | The pyrometer starts reading near 700 °C, so it can't see Al's 477–657 °C freezing range or aging at 150–450 °C. A thermocouple's cooling curve also gives each new composition's liquidus and solidus for free. Aim the pyrometer at graphite (ε ≈ 0.8–0.9), not at the Al meniscus (ε ≈ 0.05–0.15) | mineral-insulated, sheathed type K or N against the crucible wall below the coil, through a KF40 feedthrough; shielded twisted-pair lead; a low-pass filter against 30–60 kHz | in the kit ($79–99 probe, $377–426 feedthrough) |
-| Melt under argon only | Model at 750 °C: in vacuum, 10 % of the Zn leaves in under 1 s and 10 % of the Mg in about 10 s (Hertz–Knudsen upper bounds). Measured: a vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 50 % at 10 Pa at 953 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). Under 1 atm argon the model's evaporation is small (about 1.3 % of the Zn and 0.05 % of the Mg per 10 min). Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It extrapolates under 1 % for Zn and 1–5 % for Mg, mostly as oxide dross, so the first casting review's 5–20 % Mg and 10–50 % Zn (unsourced) looks too high. Li does lose 15–18 % under argon at kilogram scale (Gupta et al. 2006, [doi:10.1016/j.msea.2006.01.045](https://doi.org/10.1016/j.msea.2006.01.045); Hu et al. 2022, [doi:10.3390/ma15031081](https://doi.org/10.3390/ma15031081)) | pump and backfill while the charge is solid, then melt under gently flowing argon; never pump on a melt; add Mg and Zn last, as master alloys or wrapped in Al foil; start by overcharging Mg 3–5 %, Zn 1–2 % and Li 15–20 % of the target (that review's starting values); section buttons vertically and run ICP on the top and bottom halves, then adjust the next charge | none |
+| Melt under argon only | Model at 750 °C: in vacuum, 10 % of the Zn leaves in under 1 s and 10 % of the Mg in about 10 s (Hertz–Knudsen upper bounds). Measured: a vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 50 % at 10 Pa at 953 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). Under 1 atm argon the model's evaporation is small (about 1.3 % of the Zn and 0.05 % of the Mg per 10 min). Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It extrapolates under 1 % for Zn and 1–5 % for Mg, mostly as oxide dross, so the first casting review's 5–20 % Mg and 10–50 % Zn (unsourced) looks too high. Li does lose 15–18 % under argon at kilogram scale (Gupta et al. 2006, [doi:10.1016/j.msea.2006.01.045](https://doi.org/10.1016/j.msea.2006.01.045); Hu et al. 2022, [doi:10.3390/ma15031081](https://doi.org/10.3390/ma15031081)). Hu's 7 kg melts lost 18 % of their Li under 1 atm of argon and 56 % at 10 Pa, which is why the melt stays at 1 atm (checked against the paper) | pump and backfill while the charge is solid, then melt under gently flowing argon; never pump on a melt; add Mg and Zn last, as master alloys or wrapped in Al foil; start by overcharging Mg 3–5 %, Zn 1–2 % and Li 15–20 % of the target (that review's starting values); section buttons vertically and run ICP on the top and bottom halves, then adjust the next charge | none |
 | A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the crucible freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics | lower the crucible onto a copper block | in the kit |
 | Superheat and time for master alloys | Al-Cu, Al-Si and Al-Mg dissolve at 700–750 °C; Al-10Zr, Al-Cr and Al-Fe need about 800–850 °C for 3–5 min (starting windows from Edison's casting review). Keep the liquid hold to 3–5 min and stay under about 800 °C otherwise, to limit carbide on graphite | add slow-dissolving master alloys first and Mg and Zn last; check for undissolved residue in the sections | none |
 
@@ -382,17 +382,25 @@ thermocouple.
 
 **How well it predicts LPBF**
 - **Crack ranking: good for solidification cracking within an alloy family.** Hyer et al. (2021,
-  [doi:10.1016/j.actamat.2021.116698](https://doi.org/10.1016/j.actamat.2021.116698)) printed six Al–Si binaries
-  (0.5, 1, 2, 4, 12.6 and 16 % Si). Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline cracks, and 4 % Si and up
-  didn't. The computed Kou index was large for the first three and small for the rest, though it peaked at 0.5 %
-  rather than at 1–2 %. Wimmer et al. (2023,
-  [doi:10.1007/s40964-023-00523-7](https://doi.org/10.1007/s40964-023-00523-7)) found that the Kou ranking held for
-  7075 with added Si, and that 4 wt% Si or more printed crack-free. Both were full LPBF builds. Laser remelting
-  itself has been used to screen Al-Cu 224 with TiB (Pourkhorshid et al. 2025,
-  [doi:10.3390/ma18030516](https://doi.org/10.3390/ma18030516)), Al-Ce (Roseiro et al. 2026,
-  [doi:10.1007/s13632-026-01350-2](https://doi.org/10.1007/s13632-026-01350-2)), Al-1.5Fe (Bertelli et al. 2011,
-  [doi:10.1016/j.optlaseng.2011.01.007](https://doi.org/10.1016/j.optlaseng.2011.01.007)) and AlSi10Mg with and
-  without Ni (de Moura et al. 2022, [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
+  [doi:10.1016/j.actamat.2021.116698](https://doi.org/10.1016/j.actamat.2021.116698)) printed six Al–Si binaries (0.5,
+  1, 2, 4, 12.6 and 16 % Si). Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline cracks, and 4 % Si and up didn't.
+  The computed Kou index was large for the first three and small for the rest, though it peaked at 0.5 % rather than
+  at 1–2 %. Wimmer et al. (2023, [doi:10.1007/s40964-023-00523-7](https://doi.org/10.1007/s40964-023-00523-7)) found
+  that the Kou ranking held for 7075 with added Si, and that 4 wt% Si or more printed crack-free. Both were full LPBF
+  builds. Laser remelting itself has been used to screen Al-Cu 224 with TiB (Pourkhorshid et al. 2025, next bullet),
+  Al-Ce (Roseiro et al. 2026, [doi:10.1007/s13632-026-01350-2](https://doi.org/10.1007/s13632-026-01350-2)), Al-1.5Fe
+  (Bertelli et al. 2011, [doi:10.1016/j.optlaseng.2011.01.007](https://doi.org/10.1016/j.optlaseng.2011.01.007)) and
+  AlSi10Mg with and without Ni (de Moura et al. 2022,
+  [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
+- **The closest published precedent is this screen.** Pourkhorshid et al. (2025,
+  [doi:10.3390/ma18030516](https://doi.org/10.3390/ma18030516)) cast five Al-4.5Cu (224) alloys, with and without TiB
+  added as Al-5Ti-1B, into 4 mm copper-mold plates. They sand-blasted and ground coupons, set them on the build plate
+  of an SLM 125, and lased single tracks (370 W, 100 µm spot, 0.3–0.7 m/s) and 20-track pads (130 µm hatch). The two
+  alloys without TiB cracked in every pool. In the base alloy, 0.34 % Ti stopped it. The other variant needed 0.65 %
+  Ti: at about 0.3 % its single tracks showed light cracks while its pad cracked badly. Grains fell from 13–15 µm to
+  5.5 and 3.2 µm (checked against the paper). They didn't print the alloys, and they name the missing powder, thermal
+  cycling and layer overlap as the study's limits. It also shows that an LPBF machine will lase cast coupons set on
+  its build plate.
 - **Published index values for the reference alloys.** Kou (2021,
   [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
   Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
@@ -424,10 +432,12 @@ thermocouple.
   at 15–37 cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank
   alloys on pads, read a crack-free single track as weak evidence, and expect builds to crack more than pads.
 - **Melt-pool size: within about 10 %.** Bogdanova et al. (2024,
-  [doi:10.3390/jmmp8010007](https://doi.org/10.3390/jmmp8010007)) found AlSi10Mg powder-layer tracks about 10 %
-  wider and deeper on LPBF-built substrates than on cast ones. NIST's AM Bench used bare plates (IN625, not Al)
-  because their tracks match single-powder-layer tracks in length and cooling rate without the powder variables
-  (Lane et al. 2020, [doi:10.1007/s40192-020-00169-1](https://doi.org/10.1007/s40192-020-00169-1)).
+  [doi:10.3390/jmmp8010007](https://doi.org/10.3390/jmmp8010007)) lased bare, ground AlSi10Mg plates at 325–375 W and
+  0.3–1.2 m/s with an 80 µm spot. Pools on an LPBF-built plate came out wider and deeper than on a gravity-cast one
+  every time, by 10 % on average, and the authors concluded that cast plates will do for pool size and model checks
+  (checked against the paper). NIST's AM Bench used bare plates (IN625, not Al) because their tracks match
+  single-powder-layer tracks in length and cooling rate without the powder variables (Lane et al. 2020,
+  [doi:10.1007/s40192-020-00169-1](https://doi.org/10.1007/s40192-020-00169-1)).
 - **The lab's version would sit closer to LPBF than most published remelting.** Published laser remelting of Al
   cools at 10⁴–10⁵ K/s (de Moura 2022: 1.3–5.0 × 10⁴ K/s), mostly with larger spots and slower scans. The single-mode
   76 µm spot at 0.3–1.0 m/s gives 10⁶–10⁷ K/s (model).
@@ -709,13 +719,14 @@ the answers found in the literature.
 
 **Checks:** all 27 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. Most of the papers' own numbers are as Edison extracted them. Two were checked against the
-open-access papers: Kou 2021's index values (his Figure 7) and Del Guercio 2024's setup and crack results (its text
-and Table 1), and both held. The check added that Del Guercio's beam was pulsed. Hyer 2021 was checked against its
-abstract. The first casting review's range for Mg and Zn losses under argon had no source. The third round looked for
-measurements at this scale, found none, and extrapolated much smaller losses, which §4 now uses. Where two runs
-disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and Edison's extracted text decided
-it.
+and this README says so. Most of the papers' own numbers are as Edison extracted them. Four were checked against the
+open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
+Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, and Pourkhorshid 2025's remelting screen. They
+held, with two corrections: Del Guercio's beam was pulsed, and Bogdanova's tracks were on bare plates, not under
+powder. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn losses under argon
+had no source. The third round looked for measurements at this scale, found none, and extrapolated much smaller
+losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's
+abstract and Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -754,7 +765,7 @@ it.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
-- Most papers behind the Edison numbers weren't re-read. Kou 2021 and Del Guercio 2024 were checked against the
-  papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy
-  on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and Kou's 2016 paper on binary alloys
-  gave a captcha, even through a lab Pi.
+- Most papers behind the Edison numbers weren't re-read. Kou 2021, Del Guercio 2024, Bogdanova 2024 and Pourkhorshid
+  2025 were checked against the papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts
+  weren't checked: its open copy on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and Kou's
+  2016 paper on binary alloys gave a captcha, even through a lab Pi.
