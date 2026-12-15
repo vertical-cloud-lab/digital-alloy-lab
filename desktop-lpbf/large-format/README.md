@@ -308,7 +308,6 @@ can use up the 10 µm tolerance.
 | IN718 walls on a two-laser Concept Laser M2 with designed misalignments | a 150 µm gap raised the porosity of angled walls from 0.023 % (one laser) to 0.236 %; 150-200 µm of shear or overlap gave 0.07-0.10 % in angled walls and 0.01-0.06 % in vertical ones (0.049 % with one laser) | [Marquez et al. 2024, SFF](https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf) |
 | IN718, a 0.12 mm overlap exposed twice | porosity up 80 %, the largest pore 90 % larger, tensile strength down 16 MPa: more overlap is not a cure | Pfalz et al. 2023, via Edison ([`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) section 5) |
 | in-situ multi-laser calibration on a commercial machine | "errors less than 20 micrometers" | [NIST](https://www.nist.gov/publications/development-situ-laser-calibration-method-multi-laser-powder-bed-fusion-additive) |
-
 | this lab's FT-1 process, AlSi10Mg | a 76 µm spot and a 0.10 mm hatch; the melt pool is about 176 µm wide at 255 W (model there) | [`../fast-track/process/README.md`](../fast-track/process/README.md) |
 
 The budget below is judged against 10 µm (no flaws) and 60 µm (flaws start), as the 95 % (2σ) mismatch between two
