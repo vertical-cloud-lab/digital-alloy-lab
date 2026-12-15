@@ -1572,8 +1572,8 @@ for.
   - the Nov 13 analysis, the requirements, the collection-cup design, and CB 154's facility notes.
 
   Also AMAZEMET's public pages and the papers that used a rePOWDER. Together these give the induction module's
-  crucible, charge, power and frequency, temperature limit, atmosphere, melt path and controls, and where the
-  machine stands: commissioned on 2026-09-28, with no run recorded since the Nov 13 cup failure (§2).
+  crucible and its options, charge, power and frequency, temperature limit, atmosphere, melt path and controls, and
+  where the machine stands: commissioned on 2026-09-28, with no run recorded since the Nov 13 cup failure (§2).
 - **Answered the casting question.** Two routes would work with AMAZEMET's agreement:
   - freezing the charge in the crucible, which isn't for Si alloys;
   - pouring into a chill mold with the stack out.
