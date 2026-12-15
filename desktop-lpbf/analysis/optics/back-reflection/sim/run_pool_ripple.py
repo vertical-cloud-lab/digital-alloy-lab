@@ -2,8 +2,8 @@
 """How much the worst case left depends on the melt pool being mirror-smooth (issue 451, second pass).
 
 run_pool.py's melt pool is a smooth Gaussian dimple: a perfect liquid mirror at the scale of the 76 um beam. A real
-pool's surface moves (recoil pressure, Marangoni flow, spatter impacts), and nobody has measured its roughness at
-the 10-50 um scale that matters here (edison/sim-brdf §3). This adds a Gaussian random ripple of RMS height Rq and
+pool's surface moves (recoil pressure, Marangoni flow, spatter impacts), and Edison found no measurement of its
+roughness at the 10-60 um scale that matters here (edison/sim-brdf §3). This adds a Gaussian random ripple of RMS height Rq and
 correlation length lc to every dimple and recomputes the worst power into the fiber core over the T3 blanks, with
 the hatch run toward the lens axis (ftctl's default) and in any direction.
 
@@ -15,7 +15,7 @@ the hatch run toward the lens axis (ftctl's default) and in any direction.
   coupling: the mean over ripple realizations at each bed point (the expected return; the pool moves): 6 for the
             short waves, whose cells the beam averages over, and 48 for the long waves, where each realization is
             about one random tilt at the beam and a single one can put several watts into the core at the bed
-            point it happens to match. The worst point's standard error is recorded: the worst over ~1,500
+            point it happens to match. The worst point's standard error is recorded: the worst over ~1,100
             points of a noisy mean sits a few standard errors high;
             k 0.58-0.86, R liquid 0.88;
   cladding: the same pools' far fields (mean over the first 12 realizations) traced through the beam path by returns.bins_watts at
@@ -24,7 +24,8 @@ the hatch run toward the lens axis (ftctl's default) and in any direction.
   head:     level, and tilted 3 deg the right way (the chief ray leaning further outward: run_design.py's proposed
             fallback), which puts the retro direction further from any facet a ripple can tilt.
 
-A smooth reflector's coherent share falls as exp(-(4 pi Rq / lambda)^2): 0.25 at Rq 0.1 um, 0.004 at 0.2 um.
+A smooth reflector's coherent share falls as exp(-(4 pi Rq / lambda)^2), with surfaces.LAM_EFF_UM's 1.177 um: 0.32
+at Rq 0.1 um, 0.01 at 0.2 um.
 -> out/pool_ripple.json.  Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_pool_ripple.py
 (numpy; about 25 min on two processes (--jobs 2, the default), < 4 GB; --quick for a coarse check)
 """

@@ -5,6 +5,7 @@ out/stray_map_*.npz) and, for the maps, the same surface models (returns.py, sur
   img/core_map.png       watts into the fiber core over the T3 plate and the lens axis: polished, as-machined,
                          glass-bead blasted, powder, and a melt pool scanned outward or toward the axis
   img/pool_direction.png a melt pool's return against the angle between the hatch and "outward", by radius
+  img/pool_ripple.png    the worst core return with the hatch rule for each ripple, head level and tilted 3 deg
   img/stray_parts.png    where the light a plate scatters lands (mean watts on each part over the T3 blanks)
   img/stray_map.png      mean W/cm2 on the slide holder's and door's undersides, seen from below
   img/design_steps.png   the worst power into the core as the changes are added one at a time
@@ -343,7 +344,7 @@ def fig_pool_ripple():
         else:
             wave = "short waves" if r["lc_um"] < 30 else "long waves"
             labels.append(f"{wave}: {r['Rq_um']:g} µm over {r['lc_um']:g} µm "
-                          f"(RMS tilt {math.degrees(r['rms_slope_per_axis_rad']):.1f}° an axis)")
+                          f"(RMS slope {math.degrees(r['rms_slope_per_axis_rad']):.1f}° an axis)")
     fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=150)
     fig.patch.set_facecolor(SURF)
     style(ax)
@@ -372,9 +373,11 @@ def fig_pool_ripple():
     ax.set_xlabel("worst W into the core at 400 W over the T3 blanks, hatch toward the axis\n(uncoated slide; "
                   "bars: ±1 standard error over the ripple's realizations)", fontsize=7.5, color=INK2)
     ax.legend(loc="upper left", fontsize=7, frameon=False)
+    tw = [r[tilt]["worst_core_W_direction_rule"] for r in rows]
     ax.set_title("With the hatch rule a rippled melt pool returns no more than a smooth one, within the noise,\n"
-                 "and with the head tilted 3° every case stays near 1 W.\nThe ripples are estimates: nobody has "
-                 "measured a pool's surface at this scale", fontsize=8.2, color=INK, loc="left")
+                 f"and with the head tilted 3° every case stays at {min(tw):.1f}–{max(tw):.1f} W.\nThe ripples are "
+                 "estimates: Edison found no measurement of a pool's surface at this scale", fontsize=8.2, color=INK,
+                 loc="left")
     fig.tight_layout()
     fig.savefig(IMG / "pool_ripple.png", facecolor=SURF)
     plt.close(fig)
