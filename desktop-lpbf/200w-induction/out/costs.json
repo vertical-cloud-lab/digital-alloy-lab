@@ -431,9 +431,9 @@
  "thin_layers": {
   "title": "Thin pre-placed powder layers (adds to the station and the hot block)",
   "low": 2496.33,
-  "high": 2596.33,
+  "high": 5786.110000000001,
   "low_rounded": 2500,
-  "high_rounded": 2500,
+  "high_rounded": 6000,
   "estimate_share_low": 50.0,
   "estimate_share_high": 150.0,
   "lines": [
@@ -508,6 +508,15 @@
     "high": 795.91,
     "basis": "fetched (484.25 + 21.00 + 211.66 + 2 x 17.00 + 3 x 15.00)",
     "url": "https://safetyemporium.com/09450"
+   },
+   {
+    "id": "S20",
+    "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if its nameplate says so",
+    "qty": 1,
+    "low": 0.0,
+    "high": 3189.78,
+    "basis": "fetched (McMaster catalog table)",
+    "url": "https://www.mcmaster.com/hazardous-location-vacuums"
    },
    {
     "id": "S21",

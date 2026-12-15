@@ -585,7 +585,7 @@
    "share_graphite": 0.896568,
    "share_aluminum": 0.103432
   },
-  "bare Al disc 25 x 6 mm at 400 C, 30 kHz": {
+  "bare Al disk 25 x 6 mm at 400 C, 30 kHz": {
    "f_kHz": 30.0,
    "P_per_A2": {
     "aluminum": 0.000611
@@ -602,7 +602,7 @@
    "P_coil_at_max_W": 2625.462062,
    "V_coil_peak_at_max": 262.520551
   },
-  "bare Al disc 25 x 6 mm at 400 C, 45 kHz": {
+  "bare Al disk 25 x 6 mm at 400 C, 45 kHz": {
    "f_kHz": 45.0,
    "P_per_A2": {
     "aluminum": 0.000753
@@ -619,7 +619,7 @@
    "P_coil_at_max_W": 2145.070976,
    "V_coil_peak_at_max": 321.416496
   },
-  "bare Al disc 25 x 6 mm at 400 C, 60 kHz": {
+  "bare Al disk 25 x 6 mm at 400 C, 60 kHz": {
    "f_kHz": 60.0,
    "P_per_A2": {
     "aluminum": 0.000868
@@ -691,5 +691,5 @@
    "R_volume": 0.003004
   }
  },
- "runtime_s": 27.107549
+ "runtime_s": 27.166626
 }

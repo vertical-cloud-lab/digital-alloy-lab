@@ -5,7 +5,7 @@ Questions it settles (issue 450)
   2. A flat (pancake) coil under a small aluminum plate: how much of the generator's power reaches the plate, how
      evenly it is spread across the plate, and what coil current, inductance and reactive power that takes.
   3. The furnace's existing solenoid (about 6.5 turns, 2.5 in ID, 3 in tall) around (a) a graphite crucible holding
-     an aluminum charge, solid and molten, and (b) a bare aluminum disc: where the power goes and how efficient it is.
+     an aluminum charge, solid and molten, and (b) a bare aluminum disk: where the power goes and how efficient it is.
 
 Model
   Time-harmonic eddy currents, axisymmetric, mu = mu0 everywhere (no steel). Unknown psi = r A_phi on a
@@ -213,7 +213,7 @@ def solenoid_case(f, load, rho_al, rho_gr=RHO["graphite (isostatic)"], fine=None
       'crucible_alumina'  graphite cup OD 31, ID 26, height 32 mm (4 mm base) holding an alumina crucible (MTI
                       EQ-CA-D25H25: OD 25, ID 20, 25 mm tall; 2 mm base taken), with a 20 mm x 18 mm charge (15 g)
                       in it. Alumina doesn't conduct, so it is left out of the field solution
-      'disc'          a bare aluminum disc 25 mm diameter x 6 mm (the laser-through-the-window case)"""
+      'disk'          a bare aluminum disk 25 mm diameter x 6 mm (the laser-through-the-window case)"""
     a = 3.175e-3
     R_coil = 63.5e-3 / 2 + a
     pitch = 11e-3
@@ -230,7 +230,7 @@ def solenoid_case(f, load, rho_al, rho_gr=RHO["graphite (isostatic)"], fine=None
         m.add_conductor("graphite", 13e-3, 15.5e-3, -16e-3, 16e-3, rho_gr)
         m.add_conductor("graphite", 0.0, 15.5e-3, -16e-3, -12e-3, rho_gr)
         m.add_conductor("aluminum", 0.0, 10e-3, -10e-3, 8e-3, rho_al)
-    elif load == "disc":
+    elif load == "disk":
         m.add_conductor("aluminum", 0.0, 12.5e-3, -3e-3, 3e-3, rho_al)
     for zc in zs:
         m.add_turn(R_coil, zc, a)
@@ -312,7 +312,7 @@ if __name__ == "__main__":
     rr, q = radial_profile(m)
     profiles["pancake button r"], profiles["pancake button q"] = rr, q
 
-    # 2. solenoid with crucible and charge, and with a bare disc
+    # 2. solenoid with crucible and charge, and with a bare disk
     sol = {}
     for label, load, rho in (("graphite crucible + solid Al charge (25 C)", "crucible", RHO["6061 at 25 C"]),
                              ("graphite crucible + solid Al charge near 640 C", "crucible", RHO["Al solid near 640 C"]),
@@ -323,7 +323,7 @@ if __name__ == "__main__":
                               RHO["Al solid near 640 C"]),
                              ("alumina crucible in graphite + molten Al (700 C)", "crucible_alumina",
                               RHO["Al liquid 700 C"]),
-                             ("bare Al disc 25 x 6 mm at 400 C", "disc", RHO["6061 at 400 C"])):
+                             ("bare Al disk 25 x 6 mm at 400 C", "disk", RHO["6061 at 400 C"])):
         for f in FREQS:
             m = solenoid_case(f, load, rho)
             names = ["graphite", "aluminum"] if load.startswith("crucible") else ["aluminum"]

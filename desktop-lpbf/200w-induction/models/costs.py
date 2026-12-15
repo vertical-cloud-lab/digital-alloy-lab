@@ -77,7 +77,7 @@ BUNDLES = {
         "title": "Thin pre-placed powder layers (adds to the station and the hot block)",
         "lines": [
             ("est", "Doctor blade and feeler-gauge shims for 30-100 um layers, and a recessed sample holder", 50, 150, "estimate"),
-            ("S13", 1), ("S14", 2), ("S15", 1), ("S16", 1), ("S17", 1), ("S18", 1), ("S19", 1), ("S21", 1),
+            ("S13", 1), ("S14", 2), ("S15", 1), ("S16", 1), ("S17", 1), ("S18", 1), ("S19", 1), ("S20", 1), ("S21", 1),
         ],
     },
     "induction_preheat": {
