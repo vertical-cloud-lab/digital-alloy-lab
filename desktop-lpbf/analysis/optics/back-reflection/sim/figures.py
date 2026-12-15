@@ -452,7 +452,7 @@ def fig_tilt_sweep():
                  "window (diamonds,\nat the lean it gives the beam) acts like a 0.5° tilt. Smooth melt pool (dots; "
                  "green bars: rippled), hatch toward the axis,\n400 W, uncoated slide; the core worst over the T3 blanks, "
                  "the cladding over the plate's front (the ripple study's\nbasis; out/wedge.json, "
-                 "out/pool_ripple*.json)", fontsize=8.2, color=INK, x=0.01,
+                 "out/pool_ripple*.json). Head tilts turn about the bed, not the head's seat (§10.4)", fontsize=8.2, color=INK, x=0.01,
                  ha="left")
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.13, top=0.76, wspace=0.25)
     fig.savefig(IMG / "tilt_sweep.png", facecolor=SURF)
