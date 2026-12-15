@@ -1,25 +1,25 @@
-alloy,spot,spot_um,defocus_mm,laser_W,at_powder_W,status,set_W,v_m_s,hatch_um,king,rate_A020,limited_by,in_hand,A_min_same_set,rate_A016,rate_A012,rate_A010,A_min_any_set
-AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,200.0,173.9,simulation,173.9,1.25,67,15.2,9.05,laser power and scan-head speed,1.0,0.2,6.12,2.55,0.0,0.109
-AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,300.0,260.9,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.01,0.198,11.19,7.74,5.25,0.072
-AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,400.0,347.9,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.35,0.148,13.66,11.19,9.05,0.054
-AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,500.0,434.8,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.68,0.119,13.66,13.66,11.66,0.043
-AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,200.0,173.9,simulation,173.9,1.25,66,8.7,8.88,laser power and scan-head speed,1.0,0.2,5.5,2.04,0.0,0.114
-AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,300.0,260.9,simulation,260.9,1.25,104,13.1,13.99,laser power and scan-head speed,1.0,0.2,11.3,7.23,4.64,0.076
-AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,400.0,347.9,simulation,347.9,1.25,130,17.5,17.52,laser power and scan-head speed,1.0,0.2,14.77,11.3,8.88,0.057
-AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,500.0,434.8,simulation,434.8,1.25,152,21.9,20.45,laser power and scan-head speed,1.0,0.2,17.52,13.99,11.8,0.046
-AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,200.0,173.9,simulation,173.9,1.05,70,5.8,7.9,laser power,1.0,0.2,4.43,0.0,0.0,0.125
-AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,300.0,260.9,simulation,260.9,1.25,107,8.0,14.4,laser power and scan-head speed,1.0,0.2,11.19,6.15,3.6,0.083
-AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,400.0,347.9,simulation,347.9,1.25,134,10.7,18.05,laser power and scan-head speed,1.0,0.2,15.24,11.19,7.9,0.063
-AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,500.0,434.8,simulation,434.8,1.25,155,13.4,20.93,laser power and scan-head speed,1.0,0.2,18.05,14.4,11.83,0.05
-6061,"76 um (5 mm collimator, in focus)",76.2,0.0,200.0,173.9,estimate,173.9,0.6,52,16.4,3.38,laser power,1.0,0.2,0.0,0.0,0.0,0.172
-6061,"76 um (5 mm collimator, in focus)",76.2,0.0,300.0,260.9,estimate,260.9,1.25,68,17.0,9.21,laser power and scan-head speed,1.0,0.2,6.09,1.99,0.0,0.115
-6061,"76 um (5 mm collimator, in focus)",76.2,0.0,400.0,347.9,estimate,345.4,1.25,94,22.5,12.63,keyhole margin and scan-head speed,1.01,0.199,10.01,6.09,3.38,0.086
-6061,"76 um (5 mm collimator, in focus)",76.2,0.0,500.0,434.8,estimate,345.4,1.25,94,22.5,12.63,keyhole margin and scan-head speed,1.26,0.159,12.63,9.21,6.77,0.069
-6061,110 um (defocused about 4 mm),110.0,4.03,200.0,173.9,estimate,173.9,0.5,52,10.3,2.79,laser power,1.0,0.2,0.0,0.0,0.0,0.181
-6061,110 um (defocused about 4 mm),110.0,4.03,300.0,260.9,estimate,260.9,1.25,67,9.8,9.03,laser power and scan-head speed,1.0,0.2,5.35,0.0,0.0,0.121
-6061,110 um (defocused about 4 mm),110.0,4.03,400.0,347.9,estimate,347.9,1.25,95,13.1,12.89,laser power and scan-head speed,1.0,0.2,9.96,5.35,2.79,0.091
-6061,110 um (defocused about 4 mm),110.0,4.03,500.0,434.8,estimate,434.8,1.25,116,16.3,15.7,laser power and scan-head speed,1.0,0.2,12.89,9.03,5.99,0.072
-6061,152 um (2.5 mm collimator),152.5,0.0,200.0,173.9,estimate,173.9,0.3,53,8.2,1.72,laser power,1.0,0.2,0.0,0.0,0.0,0.198
-6061,152 um (2.5 mm collimator),152.5,0.0,300.0,260.9,estimate,260.9,1.1,67,6.4,7.91,laser power,1.0,0.2,4.08,0.0,0.0,0.132
-6061,152 um (2.5 mm collimator),152.5,0.0,400.0,347.9,estimate,347.9,1.25,97,8.0,13.1,laser power and scan-head speed,1.0,0.2,9.23,4.08,1.72,0.099
-6061,152 um (2.5 mm collimator),152.5,0.0,500.0,434.8,estimate,434.8,1.25,120,10.0,16.18,laser power and scan-head speed,1.0,0.2,13.1,7.91,4.7,0.079
+alloy,spot,spot_um,defocus_mm,laser_W,at_powder_W,status,set_W,v_m_s,hatch_um,king,rate_A020,limited_by,in_hand,A_min_same_set,rate_A016,rate_A012,rate_A010,A_min_any_set,A_min_13p7
+AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,200.0,173.9,simulation,173.9,1.25,67,15.2,9.05,laser power and scan-head speed,1.0,0.2,6.12,2.55,0.0,0.109,
+AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,300.0,260.9,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.01,0.198,11.19,7.74,5.25,0.072,0.198
+AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,400.0,347.9,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.35,0.148,13.66,11.19,9.05,0.054,0.149
+AlSi10Mg,"76 um (5 mm collimator, in focus)",76.2,0.0,500.0,434.8,simulation,258.3,1.25,101,22.5,13.66,keyhole margin and scan-head speed,1.68,0.119,13.66,13.66,11.66,0.043,0.119
+AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,200.0,173.9,simulation,173.9,1.25,66,8.7,8.88,laser power and scan-head speed,1.0,0.2,5.5,2.04,0.0,0.114,
+AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,300.0,260.9,simulation,260.9,1.25,104,13.1,13.99,laser power and scan-head speed,1.0,0.2,11.3,7.23,4.64,0.076,0.195
+AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,400.0,347.9,simulation,347.9,1.25,130,17.5,17.52,laser power and scan-head speed,1.0,0.2,14.77,11.3,8.88,0.057,0.146
+AlSi10Mg,110 um (defocused about 4 mm),110.0,4.03,500.0,434.8,simulation,434.8,1.25,152,21.9,20.45,laser power and scan-head speed,1.0,0.2,17.52,13.99,11.8,0.046,0.117
+AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,200.0,173.9,simulation,173.9,1.05,70,5.8,7.9,laser power,1.0,0.2,4.43,0.0,0.0,0.125,
+AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,300.0,260.9,simulation,260.9,1.25,107,8.0,14.4,laser power and scan-head speed,1.0,0.2,11.19,6.15,3.6,0.083,0.189
+AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,400.0,347.9,simulation,347.9,1.25,134,10.7,18.05,laser power and scan-head speed,1.0,0.2,15.24,11.19,7.9,0.063,0.142
+AlSi10Mg,152 um (2.5 mm collimator),152.5,0.0,500.0,434.8,simulation,434.8,1.25,155,13.4,20.93,laser power and scan-head speed,1.0,0.2,18.05,14.4,11.83,0.05,0.114
+6061,"76 um (5 mm collimator, in focus)",76.2,0.0,200.0,173.9,estimate,173.9,0.6,52,16.4,3.38,laser power,1.0,0.2,0.0,0.0,0.0,0.172,
+6061,"76 um (5 mm collimator, in focus)",76.2,0.0,300.0,260.9,estimate,260.9,1.25,68,17.0,9.21,laser power and scan-head speed,1.0,0.2,6.09,1.99,0.0,0.115,
+6061,"76 um (5 mm collimator, in focus)",76.2,0.0,400.0,347.9,estimate,345.4,1.25,94,22.5,12.63,keyhole margin and scan-head speed,1.01,0.199,10.01,6.09,3.38,0.086,
+6061,"76 um (5 mm collimator, in focus)",76.2,0.0,500.0,434.8,estimate,345.4,1.25,94,22.5,12.63,keyhole margin and scan-head speed,1.26,0.159,12.63,9.21,6.77,0.069,
+6061,110 um (defocused about 4 mm),110.0,4.03,200.0,173.9,estimate,173.9,0.5,52,10.3,2.79,laser power,1.0,0.2,0.0,0.0,0.0,0.181,
+6061,110 um (defocused about 4 mm),110.0,4.03,300.0,260.9,estimate,260.9,1.25,67,9.8,9.03,laser power and scan-head speed,1.0,0.2,5.35,0.0,0.0,0.121,
+6061,110 um (defocused about 4 mm),110.0,4.03,400.0,347.9,estimate,347.9,1.25,95,13.1,12.89,laser power and scan-head speed,1.0,0.2,9.96,5.35,2.79,0.091,
+6061,110 um (defocused about 4 mm),110.0,4.03,500.0,434.8,estimate,434.8,1.25,116,16.3,15.7,laser power and scan-head speed,1.0,0.2,12.89,9.03,5.99,0.072,0.17
+6061,152 um (2.5 mm collimator),152.5,0.0,200.0,173.9,estimate,173.9,0.3,53,8.2,1.72,laser power,1.0,0.2,0.0,0.0,0.0,0.198,
+6061,152 um (2.5 mm collimator),152.5,0.0,300.0,260.9,estimate,260.9,1.1,67,6.4,7.91,laser power,1.0,0.2,4.08,0.0,0.0,0.132,
+6061,152 um (2.5 mm collimator),152.5,0.0,400.0,347.9,estimate,347.9,1.25,97,8.0,13.1,laser power and scan-head speed,1.0,0.2,9.23,4.08,1.72,0.099,
+6061,152 um (2.5 mm collimator),152.5,0.0,500.0,434.8,estimate,434.8,1.25,120,10.0,16.18,laser power and scan-head speed,1.0,0.2,13.1,7.91,4.7,0.079,0.167

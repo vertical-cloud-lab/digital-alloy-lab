@@ -67,11 +67,30 @@ def p_open_min(alloy, optic, spot, A=A_FIT, lo=5.0, hi=600.0):
     return hi
 
 
+RATE_TARGET = 13.66     # cm3/h: the design's AlSi10Mg rate (300 W, 76 um, optics as drawn; ../README.md)
+
+
+def p_for_rate(alloy, optic, spot, target=RATE_TARGET, A=A_FIT, lo=5.0, hi=900.0):
+    """The least power at the powder whose fastest set reaches the target rate (bisection, 0.5 W); nan if none."""
+    b = best(alloy, optic, spot, hi, A)[0]
+    if b is None or b["build_rate_cm3_h"] < target - 1e-6:
+        return math.nan
+    while hi - lo > 0.5:
+        mid = 0.5 * (lo + hi)
+        b = best(alloy, optic, spot, mid, A)[0]
+        if b is None or b["build_rate_cm3_h"] < target - 1e-6:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
 def run():
     rows = []
     for alloy in ("AlSi10Mg", "6061"):
         for spot_label, optic, spot in SPOTS:
             P_open = p_open_min(alloy, optic, spot)
+            P_tgt = p_for_rate(alloy, optic, spot)
             for rating in RATINGS:
                 P_cap = rating * T
                 b0, c0 = best(alloy, optic, spot, P_cap, A_FIT)
@@ -91,11 +110,14 @@ def run():
                     r[f"rate_A{int(round(A * 100)):03d}"] = round(b["build_rate_cm3_h"], 2) if b else 0.0
                 # the least absorptivity with any set inside the margins: A x P is what counts
                 r["A_min_any_set"] = round(A_FIT * P_open / P_cap, 3) if math.isfinite(P_open) else None
+                # the least absorptivity at which this laser still makes the design's 13.66 cm3/h
+                r["A_min_13p7"] = (round(A_FIT * P_tgt / P_cap, 3) if math.isfinite(P_tgt) and P_tgt <= P_cap + 1e-9
+                                   else None)
                 rows.append(r)
                 print(f"{alloy:8s} {spot_label:36s} {rating:5.0f} W  set {r['set_W']} W  "
                       f"{r['rate_A020']:5.2f} / {r['rate_A016']:5.2f} / {r['rate_A012']:5.2f} / {r['rate_A010']:5.2f} "
                       f"cm3/h  in hand {r['in_hand']}  A_min(set) {r['A_min_same_set']}  A_min(any) {r['A_min_any_set']}"
-                      f"  [{r['limited_by']}]", flush=True)
+                      f"  A_min(13.7) {r['A_min_13p7']}  [{r['limited_by']}]", flush=True)
     return rows
 
 
@@ -116,13 +138,15 @@ def write(rows):
          "- **In hand:** the power at the powder over the power the fastest A = 0.20 set uses.",
          "- **A_min (same set):** the least absorptivity at which the laser still runs that set (0.20 × set power / "
          "power at the powder).",
+         "- **A_min (13.7):** the least absorptivity at which the laser still makes 13.7 cm³/h, the design's AlSi10Mg "
+         "rate (300 W, 76 µm); blank where it never does.",
          "- **A_min (any set):** the least absorptivity with any set inside the margins at all.", ""]
     for alloy in ("AlSi10Mg", "6061"):
         L += [f"## {alloy}" + (" (meltpool.py's record, k 150 W/m K; AlSi10Mg's absorptivity: estimate)"
                                 if alloy == "6061" else ""), "",
               "| Spot | Laser | At the powder | Fastest set at A = 0.20 | cm³/h at A = 0.20 / 0.16 / 0.12 / 0.10 "
-              "| In hand | A_min (same set) | A_min (any set) |",
-              "|---|---:|---:|---|---|---:|---:|---:|"]
+              "| In hand | A_min (same set) | A_min (13.7) | A_min (any set) |",
+              "|---|---:|---:|---|---|---:|---:|---:|---:|"]
         for r in rows:
             if r["alloy"] != alloy:
                 continue
@@ -131,7 +155,7 @@ def write(rows):
             L.append(f"| {r['spot']} | {r['laser_W']:.0f} W | {r['at_powder_W']:.0f} W | {s} | "
                      f"{r['rate_A020']:.1f} / {r['rate_A016']:.1f} / {r['rate_A012']:.1f} / {r['rate_A010']:.1f} | "
                      f"{fmt(r['in_hand'], '.2f')} | {fmt(r['A_min_same_set'], '.3f')} | "
-                     f"{fmt(r['A_min_any_set'], '.3f')} |")
+                     f"{fmt(r['A_min_13p7'], '.3f')} | {fmt(r['A_min_any_set'], '.3f')} |")
         L.append("")
     (HERE / "margin.md").write_text("\n".join(L))
 
