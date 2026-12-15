@@ -1444,8 +1444,8 @@ calibration castings.
 - **ICP samples** of the powder and of the substrate slice, 0.1–1 g each (Edison's
   [Mg and Zn review](edison/mg-zn-recovery/answer.md)).
 - **Calorimetry** on 0.1 g of powder (§6.3).
-- **Single layers** at 300 and 400 °C, each block temperature on its own slice, since heating a slice ages the tracks
-  already on it.
+- **Single layers** at 400 °C, and at 300 °C too if calorimetry shows the cut absorbs about 0.20 (§3.6). Each block
+  temperature gets its own slice, since heating a slice ages the tracks already on it.
 - **Pads** of 3–10 layers at the best single-layer settings.
 - **Sections:** layer thickness, density, cracks per mm of line (five micrographs with five 1 mm lines each, as Hyer
   counted; Edison's [crack-index review](edison/crack-indices/answer.md)), pores by type, cell size, and HV0.05 as
