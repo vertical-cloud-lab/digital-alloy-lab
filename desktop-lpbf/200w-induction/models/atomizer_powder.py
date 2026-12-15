@@ -226,6 +226,81 @@ def lab_bronze_check():
              "(model; same flow and amplitude assumed)")
 
 
+# Absorptivity of sieved AlSi10Mg powder fractions (Solyaev et al. 2025, arXiv:2507.23422v1, Table 3; a preprint).
+# Single tracks on 60 um powder layers (30 um nominal at about 0.5 packing) on an aluminum substrate under argon, with
+# an 80 um spot from a 400 W fiber laser; A fitted to where each fraction stops fusing. Each row: the fraction's d50 in
+# the layer (um), then A from the scaling law at Pe < 2, from the scaling law at Pe > 2, and from finite elements.
+SOLYAEV_A = (
+    (28.1, 0.38, 0.35, 0.37),   # P1, under 20 um mesh
+    (32.8, 0.31, 0.28, 0.33),   # P2, 20-32 um
+    (41.4, 0.22, 0.22, 0.27),   # P3, 32-40 um
+    (44.2, 0.22, 0.20, 0.26),   # P0, the unsieved commercial powder
+    (51.5, 0.17, 0.15, 0.22),   # P4, 40-50 um
+    (63.4, 0.11, 0.12, 0.16),   # P5, over 50 um
+)
+SIEVE_CUTS_FOR_A = {"15-63": (15.0, 63.0), "15-45": (15.0, 45.0)}
+
+
+def solyaev_band(d50):
+    """Lowest and highest of Solyaev's three fitted A at a powder d50, linear in d50, held flat past the ends."""
+    xs = [r[0] for r in SOLYAEV_A]
+    lo = [min(r[1:]) for r in SOLYAEV_A]
+    hi = [max(r[1:]) for r in SOLYAEV_A]
+
+    def interp(ys):
+        if d50 <= xs[0]:
+            return ys[0]
+        if d50 >= xs[-1]:
+            return ys[-1]
+        for i in range(len(xs) - 1):
+            if xs[i] <= d50 <= xs[i + 1]:
+                t = (d50 - xs[i]) / (xs[i + 1] - xs[i])
+                return ys[i] + t * (ys[i + 1] - ys[i])
+        return ys[-1]
+
+    return interp(lo), interp(hi)
+
+
+def cut_median_um(s, lo, hi):
+    """Mass median of the powder inside a sieve cut [lo, hi] (bisection on the split-lognormal CDF)."""
+    target = 0.5 * (s.cdf(lo) + s.cdf(hi))
+    a, b = max(lo, 1e-6), hi
+    for _ in range(100):
+        m = 0.5 * (a + b)
+        if s.cdf(m) < target:
+            a = m
+        else:
+            b = m
+    return 0.5 * (a + b)
+
+
+def sieved_cut_absorptivity():
+    """d50 of each sieve cut of each 40 kHz aluminum distribution, and the absorptivity Solyaev measured at that d50.
+
+    Estimate: it treats a cut of a coarse ultrasonic powder like a sieved fraction of gas-atomized AlSi10Mg of the
+    same d50, and ignores the cut's spread and the powder's oxide and shape."""
+    dists = {name + ", moved to 40 kHz": [x * SCALE_TO_LAB for x in p["d"]]
+             for name, p in PSDS.items() if "Yankin" not in name}
+    dists["aluminum like the lab's bronze (lab_bronze_check)"] = lab_bronze_check()["al_like_the_bronze"][
+        "d10_d50_d90_um"]
+    rows = []
+    for name, d in dists.items():
+        s = SplitLogNormal(*d)
+        row = dict(psd=name, d10_d50_d90_um=[round(x, 1) for x in d])
+        for cut, (lo, hi) in SIEVE_CUTS_FOR_A.items():
+            m = cut_median_um(s, lo, hi)
+            a_lo, a_hi = solyaev_band(m)
+            row[cut] = dict(cut_d50_um=round(m, 1), A_band=[round(a_lo, 2), round(a_hi, 2)],
+                            fraction_of_powder=round(s.frac(lo, hi), 3))
+        rows.append(row)
+    return dict(source="Solyaev et al. 2025, arXiv:2507.23422v1, Table 3 (preprint): sieved AlSi10Mg, 60 um layers, "
+                       "80 um spot",
+                solyaev_table3=[dict(d50_um=r[0], A_scaling_pe_lt_2=r[1], A_scaling_pe_gt_2=r[2], A_fem=r[3])
+                                for r in SOLYAEV_A],
+                rows=rows,
+                note="estimate: a sieve cut is treated like a sieved gas-atomized fraction of the same d50")
+
+
 def table_per_run(charges=None, cut="15-63"):
     """Grams in a size cut per charge, for each published distribution as published (60 kHz) and moved to 40 kHz."""
     charges = charges or CHARGES
@@ -251,6 +326,7 @@ if __name__ == "__main__":
     res["grams_15_63_per_run_by_yield"] = table_per_run()
     res["grams_20_63_per_run_by_yield"] = table_per_run(cut="20-63")
     res["lab_bronze_check"] = lab_bronze_check()
+    res["sieved_cut_absorptivity"] = sieved_cut_absorptivity()
     (OUT / "atomizer_powder.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("fraction_of_powder_in_cut", "lang_d50_um", "singh_d50_over_lang_60khz",
                                           "test_powder_g", "lab_bronze_check")}, indent=1))

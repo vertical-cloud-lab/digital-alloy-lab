@@ -1400,5 +1400,241 @@
    ]
   },
   "note": "Aluminum scaled from the lab's bronze by Lang's (sigma/rho)^(1/3), keeping the bronze's spread (model; same flow and amplitude assumed)"
+ },
+ "sieved_cut_absorptivity": {
+  "source": "Solyaev et al. 2025, arXiv:2507.23422v1, Table 3 (preprint): sieved AlSi10Mg, 60 um layers, 80 um spot",
+  "solyaev_table3": [
+   {
+    "d50_um": 28.1,
+    "A_scaling_pe_lt_2": 0.38,
+    "A_scaling_pe_gt_2": 0.35,
+    "A_fem": 0.37
+   },
+   {
+    "d50_um": 32.8,
+    "A_scaling_pe_lt_2": 0.31,
+    "A_scaling_pe_gt_2": 0.28,
+    "A_fem": 0.33
+   },
+   {
+    "d50_um": 41.4,
+    "A_scaling_pe_lt_2": 0.22,
+    "A_scaling_pe_gt_2": 0.22,
+    "A_fem": 0.27
+   },
+   {
+    "d50_um": 44.2,
+    "A_scaling_pe_lt_2": 0.22,
+    "A_scaling_pe_gt_2": 0.2,
+    "A_fem": 0.26
+   },
+   {
+    "d50_um": 51.5,
+    "A_scaling_pe_lt_2": 0.17,
+    "A_scaling_pe_gt_2": 0.15,
+    "A_fem": 0.22
+   },
+   {
+    "d50_um": 63.4,
+    "A_scaling_pe_lt_2": 0.11,
+    "A_scaling_pe_gt_2": 0.12,
+    "A_fem": 0.16
+   }
+  ],
+  "rows": [
+   {
+    "psd": "pure Al, 60 kHz (Singh 2025), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     55.0,
+     91.7,
+     208.3
+    ],
+    "15-63": {
+     "cut_d50_um": 53.3,
+     "A_band": [
+      0.14,
+      0.21
+     ],
+     "fraction_of_powder": 0.173
+    },
+    "15-45": {
+     "cut_d50_um": 39.9,
+     "A_band": [
+      0.23,
+      0.28
+     ],
+     "fraction_of_powder": 0.037
+    }
+   },
+   {
+    "psd": "Al-13Si, 60 kHz (Singh 2025), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     57.7,
+     104.8,
+     212.3
+    ],
+    "15-63": {
+     "cut_d50_um": 52.4,
+     "A_band": [
+      0.15,
+      0.22
+     ],
+     "fraction_of_powder": 0.138
+    },
+    "15-45": {
+     "cut_d50_um": 39.2,
+     "A_band": [
+      0.24,
+      0.29
+     ],
+     "fraction_of_powder": 0.035
+    }
+   },
+   {
+    "psd": "Al-33Cu, 60 kHz (Singh 2025), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     59.0,
+     119.2,
+     254.2
+    ],
+    "15-63": {
+     "cut_d50_um": 51.1,
+     "A_band": [
+      0.15,
+      0.22
+     ],
+     "fraction_of_powder": 0.123
+    },
+    "15-45": {
+     "cut_d50_um": 38.2,
+     "A_band": [
+      0.24,
+      0.29
+     ],
+     "fraction_of_powder": 0.038
+    }
+   },
+   {
+    "psd": "Al-33Mg, 60 kHz (Singh 2025), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     86.5,
+     167.7,
+     301.4
+    ],
+    "15-63": {
+     "cut_d50_um": 54.3,
+     "A_band": [
+      0.14,
+      0.21
+     ],
+     "fraction_of_powder": 0.029
+    },
+    "15-45": {
+     "cut_d50_um": 39.9,
+     "A_band": [
+      0.23,
+      0.28
+     ],
+     "fraction_of_powder": 0.005
+    }
+   },
+   {
+    "psd": "pure Al, 60 kHz, 60 % power (Priyadarshi 2024), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     23.8,
+     41.7,
+     77.4
+    ],
+    "15-63": {
+     "cut_d50_um": 37.6,
+     "A_band": [
+      0.25,
+      0.3
+     ],
+     "fraction_of_powder": 0.794
+    },
+    "15-45": {
+     "cut_d50_um": 32.6,
+     "A_band": [
+      0.28,
+      0.33
+     ],
+     "fraction_of_powder": 0.554
+    }
+   },
+   {
+    "psd": "pure Al, 60 kHz, 75 % power (Priyadarshi 2024), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     23.6,
+     42.5,
+     84.4
+    ],
+    "15-63": {
+     "cut_d50_um": 37.4,
+     "A_band": [
+      0.25,
+      0.3
+     ],
+     "fraction_of_powder": 0.758
+    },
+    "15-45": {
+     "cut_d50_um": 32.4,
+     "A_band": [
+      0.29,
+      0.33
+     ],
+     "fraction_of_powder": 0.532
+    }
+   },
+   {
+    "psd": "pure Al, 60 kHz, 100 % power (Priyadarshi 2024), moved to 40 kHz",
+    "d10_d50_d90_um": [
+     27.9,
+     54.6,
+     108.5
+    ],
+    "15-63": {
+     "cut_d50_um": 41.9,
+     "A_band": [
+      0.22,
+      0.27
+     ],
+     "fraction_of_powder": 0.598
+    },
+    "15-45": {
+     "cut_d50_um": 33.9,
+     "A_band": [
+      0.27,
+      0.32
+     ],
+     "fraction_of_powder": 0.349
+    }
+   },
+   {
+    "psd": "aluminum like the lab's bronze (lab_bronze_check)",
+    "d10_d50_d90_um": [
+     60.4,
+     136.7,
+     274.8
+    ],
+    "15-63": {
+     "cut_d50_um": 49.7,
+     "A_band": [
+      0.16,
+      0.23
+     ],
+     "fraction_of_powder": 0.112
+    },
+    "15-45": {
+     "cut_d50_um": 37.1,
+     "A_band": [
+      0.25,
+      0.3
+     ],
+     "fraction_of_powder": 0.04
+    }
+   }
+  ],
+  "note": "estimate: a sieve cut is treated like a sieved gas-atomized fraction of the same d50"
  }
 }
