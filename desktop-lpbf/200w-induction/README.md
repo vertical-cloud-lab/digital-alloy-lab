@@ -240,7 +240,11 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   ([`out/kempen_check.json`](out/kempen_check.json)). Kempen's track width is one of the 15 the model's absorptivity
   was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
   (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
-  absorptivity needs.
+  absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more published builds at 200
+  W or less: AlSi10Mg also on a Renishaw AM250; early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached
+  about 100 % density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as Buchbinder et al. 2011
+  summarize it, in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free at 80–95 W with 15 µm
+  layers. Unmodified 6061, 7075 and 2024 crack whatever the power; for 6061 a 500 °C plate stopped it (§5.2).
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
