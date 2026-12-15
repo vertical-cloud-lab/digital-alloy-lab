@@ -780,7 +780,7 @@ the bins over the plate's front, where returns are largest):
   | Window wedged 2°, thick edge away from the axis | 9.0 | 1.4 | 26 | 10.4 | 45 | 141 |
   | Window wedged 2°, thick edge toward the axis | −9.1 | 4.3 | 80 | 20 | 114 | 278 |
 
-  ![The smooth pool's worst core and cladding watts against the head tilt, with the wedged window](img/tilt_sweep.png)
+  ![The smooth pool's worst core and cladding watts against the head tilt, with the wedged window and the rippled pools' range](img/tilt_sweep.png)
 
   - **1° gets the core where 3° does.** On the basis of the numbers elsewhere in §10 (`design_basis`: the core on
     `run_design.py`'s 1 mm grid with 40 shapes, whose level and 3° rows repeat `design.json`; the rest at

@@ -6,7 +6,8 @@ out/stray_map_*.npz) and, for the maps, the same surface models (returns.py, sur
                          glass-bead blasted, powder, and a melt pool scanned outward or toward the axis
   img/pool_direction.png a melt pool's return against the angle between the hatch and "outward", by radius
   img/pool_ripple.png    the worst core return with the hatch rule for each ripple, head level and tilted 1 and 3 deg
-  img/tilt_sweep.png     the smooth pool's worst core and cladding watts against the head tilt, and a wedged window
+  img/tilt_sweep.png     the smooth pool's worst core and cladding watts against the head tilt, a wedged window, and
+                         the rippled pools' range at 0, 1 and 3 deg
   img/stray_parts.png    where the light a plate scatters lands (mean watts on each part over the T3 blanks)
   img/stray_map.png      mean W/cm2 on the slide holder's and door's undersides, seen from below
   img/design_steps.png   the worst power into the core as the changes are added one at a time
@@ -401,6 +402,12 @@ def fig_tilt_sweep():
                "window wedged 2 deg (thick edge -y)", "wedged 2°,\nthick edge in")]
     panels = (("into the fiber's core", lambda r: r["worst_core_W_direction_rule"]),
               ("into the cladding", lambda r: r["worst_front_W_direction_rule"]["cladding"]))
+    # the rippled pools' range at 0, 1 and 3 deg (pool_ripple.json, pool_ripple_tilt1.json; the seven ripples)
+    rip = json.loads((OUT / "pool_ripple.json").read_text())["rows"]
+    rip1 = json.loads((OUT / "pool_ripple_tilt1.json").read_text())["rows"]
+    ripple = [(0.0, [r["level"] for r in rip if r["Rq_um"] > 0]),
+              (1.0, [r["head tilted 1 deg the right way"] for r in rip1 if r["Rq_um"] > 0]),
+              (3.0, [r["head tilted 3 deg the right way"] for r in rip if r["Rq_um"] > 0])]
     fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.7), dpi=150)
     fig.patch.set_facecolor(SURF)
     for ax, (name, get) in zip(axs, panels):
@@ -413,6 +420,10 @@ def fig_tilt_sweep():
             ax.annotate(f"{yi:.2g}", (xi, yi), xytext=(-9 if abs(xi) == 0.5 else 0, 8), textcoords="offset points",
                         fontsize=7, color=INK2, ha="center", va="bottom", zorder=5,
                         bbox=dict(boxstyle="square,pad=0.1", fc=SURF, ec="none"))
+        for j, (xr, rows) in enumerate(ripple):
+            vals = [get(r) for r in rows]
+            ax.plot([xr + 0.17] * 2, [min(vals), max(vals)], color=C3, lw=4.5, alpha=0.5, solid_capstyle="butt",
+                    zorder=1.5, label="rippled pools: range over 7 ripples" if j == 0 else None)
         for xw, k, lab in wedges:
             yw = get(d[k])
             ax.plot([xw], [yw], "D", ms=10, mfc="none", mec=C2, mew=1.8, zorder=4)
@@ -436,10 +447,12 @@ def fig_tilt_sweep():
         ax.set_axisbelow(True)
         lo, hi = ax.get_ylim()
         ax.set_ylim(lo / 1.3, hi * 1.6)
+    axs[1].legend(loc="upper right", fontsize=6.8, frameon=False, handlelength=1.2)
     fig.suptitle("Most of a head tilt's gain comes in its first degree, and a small tilt fails gently. A wedged "
-                 "window (diamonds,\nat the lean it gives the beam) acts like a 0.5° tilt. Smooth melt pool, hatch "
-                 "toward the axis, worst over the T3 blanks,\n400 W, uncoated slide (the ripple study's grid; "
-                 "out/wedge.json)", fontsize=8.2, color=INK, x=0.01, ha="left")
+                 "window (diamonds,\nat the lean it gives the beam) acts like a 0.5° tilt. Smooth melt pool (dots; "
+                 "green bars: rippled), hatch toward the axis,\nworst over the T3 blanks, 400 W, uncoated slide (the "
+                 "ripple study's grid; out/wedge.json, out/pool_ripple*.json)", fontsize=8.2, color=INK, x=0.01,
+                 ha="left")
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.13, top=0.80, wspace=0.25)
     fig.savefig(IMG / "tilt_sweep.png", facecolor=SURF)
     plt.close(fig)
