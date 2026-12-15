@@ -165,6 +165,59 @@ def figure(runs, res) -> None:
     plt.close(fig)
 
 
+STATE_METHODS = {"default": "default starts", "local": "local starts", "sab_s001": SAB_ARMS["saas_sab_s001"],
+                 "sab_s025": SAB_ARMS["saas_sab_s025"]}
+
+
+def state_check(lines) -> dict:
+    """``mcmc_sab_state.py``: the four ways of starting the search at one late state per seed
+    (after 16 evaluations of the seed's first MC-pending run), all on the GitHub runner, every
+    batch scored by its qEI with the same 4096 QMC samples. Ratios are to the local starts'."""
+    out = {}
+    for q in QS:
+        recs = [json.loads(p.read_text()) for p in sorted((SAB / "state").glob(f"q{q}_seed*.json"),
+                                                          key=lambda p: int(p.stem.split("seed")[1]))]
+        recs = [r for r in recs if all(m in r for m in STATE_METHODS)]
+        if not recs:
+            continue
+        n = len(recs)
+        idx = A.boot_idx(n)
+        if not out:
+            lines.append("## Same state, four batches (GitHub runner)\n")
+            lines.append("At one late state per seed (after 16 evaluations of the seed's first MC-pending run, the "
+                         "state of `orc/batch_check.py`), the next batch built four ways with the run's settings and "
+                         "seed, all scored by their qEI on the SAAS network with the same 4096 QMC samples. Ratios are "
+                         "to the local starts' batch: geometric means over seeds with 95% bootstrap intervals.\n")
+            lines.append("| q | seeds | method | qEI / local starts' | at least as good as local starts | "
+                         "best point's regret, geometric mean | closest pair in the batch, median | s per batch |")
+            lines.append("|---|---|---|---|---|---|---|---|")
+        row = {"seeds": [r["seed"] for r in recs], "methods": {}}
+        loc = np.array([r["local"]["qei"] for r in recs])
+        for m, name in STATE_METHODS.items():
+            v = np.array([r[m]["qei"] for r in recs])
+            lr = np.log10(np.maximum(v, 1e-300) / np.maximum(loc, 1e-300))
+            mm, lo, hi = A.boot_ci(lr, idx)
+            ge = int((v >= loc * (1 - 1e-9)).sum())
+            reg = 10 ** np.mean(np.log10(np.maximum([r[m]["regret_best_in_batch"] for r in recs], A.FLOOR)))
+            dmin = float(np.median([r[m]["min_distance"] for r in recs]))
+            sec = float(np.mean([r[m]["seconds"] for r in recs]))
+            row["methods"][m] = {"ratio": 10 ** mm, "ci": [10 ** lo, 10 ** hi], "at_least_local": ge,
+                                 "regret_best_in_batch": float(reg), "min_distance": dmin, "seconds": sec}
+            ratio = "1" if m == "local" else f"{10 ** mm:.2f} [{10 ** lo:.2f}, {10 ** hi:.2f}]"
+            lines.append(f"| {q} | {n} | {name} | {ratio} | {'' if m == 'local' else f'{ge} of {n}'} | "
+                         f"{reg:.2e} | {dmin:.2f} | {sec:.1f} |")
+        match = [abs(r["old_pending"]["qei"] / r["orc_old_pending_qei"] - 1) for r in recs if r.get("orc_old_pending_qei")]
+        row["state_match_max_rel"] = float(max(match)) if match else None
+        out[q] = row
+    if out:
+        lines.append("")
+        m = [r["state_match_max_rel"] for r in out.values() if r["state_match_max_rel"] is not None]
+        if m:
+            lines.append(f"The rebuilt states match ORC's: the first run's own batch at each state has the qEI that "
+                         f"`orc/batch_check.py` recorded on ORC to within a relative {max(m):.1e}.\n")
+    return out
+
+
 def main() -> None:
     runs = load()
     lines = ["# BoTorch's sample_around_best in place of the local starts (hosted check)\n",
@@ -212,8 +265,10 @@ def main() -> None:
         cs = [cell.get((v, "saas_local"), "") for v in SAB_ARMS] + [cell.get((v, "saas_logmax"), "") for v in SAB_ARMS]
         lines.append(f"| {q} | {len(r['seeds'])} | " + " | ".join(cs) + f" | {cell[('saas_local', 'saas_logmax')]} |")
     lines.append("")
+    state = state_check(lines)
     OUT_MD.write_text("\n".join(lines))
-    OUT_JSON.write_text(json.dumps({str(q): r for q, r in res.items()}, indent=1, default=float))
+    OUT_JSON.write_text(json.dumps({"runs": {str(q): r for q, r in res.items()},
+                                    "state": {str(q): r for q, r in state.items()}}, indent=1, default=float))
     figure(runs, res)
     print("\n".join(lines))
 
