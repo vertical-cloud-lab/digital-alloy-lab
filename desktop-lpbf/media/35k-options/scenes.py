@@ -40,6 +40,15 @@ SCENES = [
              "the stock and the outside work count. Facility work, like circuits, the exhaust run and the field "
              "evaluation, is kept out of these totals."),
          sources=["desktop-lpbf/pareto/byu-built/bom/"]),
+    dict(id="bill", chapter="What the $35,000 counts", title="K's bill, line by line",
+         visual="bill_lines",
+         narration=(
+             "And here is K's bill, line by line: seventy-seven things to buy, plus the five the lab already owns. "
+             "The refurbished laser is the largest line, at about twenty-five hundred dollars, then the chiller, "
+             "the scan head, the control cabinet and the frame that holds the scan head. No single line decides "
+             "the budget. The ten largest add up to just over a third of it, and fifty-five lines cost under five "
+             "hundred dollars each."),
+         sources=["desktop-lpbf/pareto/byu-built/bom/"]),
     dict(id="front", chapter="Three designs: B, K and C", title="Function against purchases",
          visual="front",
          narration=(
@@ -165,8 +174,9 @@ SCENES = [
          narration=(
              "But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, "
              "so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin "
-             "helps are laser-cut or bent sheet that costs one to twenty-three dollars, and drying and annealing "
-             "the filament needs an oven the lab doesn't list. So we'd rather print a few cheap test coupons first."),
+             "helps are laser-cut or bent sheet that costs one to twenty-three dollars each, so printing them saves "
+             "nothing. We'd rather spend a few hundred dollars on test coupons first, for creep, shrinkage when "
+             "annealed, mass loss, and whether the carbon fiber carries static away."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md",
                   "desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md"]),
     dict(id="q6", chapter="Printed high-temperature parts", title="Q6", visual="qcard",
@@ -240,6 +250,7 @@ def write_script():
 VISUAL_NOTES = {
     "render_ft1": "the FT-1 CAD render (labeled as a render) under the title.",
     "bars_purchases": "design K's expected purchases by block, as sorted bars; the total beside them.",
+    "bill_lines": "design K's 77 bought lines as sorted bars, the five largest named.",
     "front": "PR 436's front: function against expected purchases, B, K and C ringed, the $35,000 line.",
     "range_B": "low, expected and high purchases for B, K and C on one axis with the $35,000 line; B highlighted, "
                "its chance of fitting beside it.",

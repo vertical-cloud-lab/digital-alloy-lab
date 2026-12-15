@@ -1,0 +1,98 @@
+{
+ "intro": {
+  "ratio": 0.948,
+  "heard": "Our lab is building a small laser powder bed fusion machine  at BYU to print test pieces in an aluminum alloy.  The budget is $35,000, and here we count only what we buy,  parts, materials, outside work, tax, and shipping.  Student time and shop time aren't counted.  We'll go through three designs, the laser choices,  and the calls that are still open.  Along the way, we'll ask seven numbered questions.  If you know lasers, powder bed fusion,  machining, or high-temperature plastics,  please answer in a comment that starts  with the question's number."
+ },
+ "money": {
+  "ratio": 1.0,
+  "heard": "Here is where the money goes in design K.  B and C split it much the same way.  The chamber, gas and bed, the scan head and controls,  and the laser and its cooling are the big blocks.  Safety equipment is a fixed block that we never trade away.  Made parts are a thin slice because students  and the prototyping lab make most of them,  so only the stock and the outside work count.  Facility work, like circuits, the exhaust run  and the field evaluation is kept out of these totals."
+ },
+ "front": {
+  "ratio": 0.865,
+  "heard": "Each dot is a design that passes our safety gate.  Higher means more function,  and further right means more money.  Under $35,000, nothing prints the standard E8 tensile bars.  The best design under the line,  B prints 40 millimeter coupons.  K is the knee, the best balance under the line.  C is the cheapest design that also prints E8 bars,  and it sits about $2,000 over."
+ },
+ "designB": {
+  "ratio": 0.803,
+  "heard": "Design B expects about $35,000, $150 under the line,  so its odds of staying under are about even.  Its big saving is a used 300 watt IPG laser,  imported as is for about $4,500.  If the import fees pass about $400, B is over.  And we estimate a one in four chance  that the laser arrives dead, which would lose its whole price."
+ },
+ "designK": {
+  "ratio": 0.745,
+  "heard": "Design-K expects about $34,000,  with a 65 to 88% chance of fitting.  It uses a refurbished 200-watt IPG laser  that needs a water chiller, and its cellar takes returns.  200 watts builds more slowly than 300,  but if this laser arrives dead, we lose time, not money."
+ },
+ "designC": {
+  "ratio": 0.797,
+  "heard": "Design C builds both beds, 40 millimeter coupons first,  then the T3 bed with three E8 bars.  It expects about $37,000,  and its chance of fitting is under one in four.  With no sales tax at all, it's still about $36,000.  It gets to about 34,500,  only if the lab also frees up a workbench and a computer.  It's chiller, it's larger window,  and its second bed can't go."
+ },
+ "lasers": {
+  "ratio": 0.724,
+  "heard": "These are the laser options, as the cheapest whole design with each one.  The used 300-watt unit is the cheapest way to full power, but it's sold as is.  The refurbished 200-watt unit comes with returns and needs a chiller of about $2,000.  A new IPGYL-R300 is about $16,000 by our estimate, and 11 to 15 weeks away.  With it, the cheapest design is about $46,500.  A new SPI-300-watt laser, at about 19,000 by our estimate, puts it near 50,500.  Trump's equivalent lists no price."
+ },
+ "q1": {
+  "ratio": 0.944,
+  "heard": "Question 1. Which of these lasers would you pick for a first machine on this budget and why?"
+ },
+ "asis": {
+  "ratio": 0.868,
+  "heard": "The Aziz unit was made in 2020  and is listed as power-on tested but not functionally tested.  Its photos show a fiber interlock error on the display  and a mains cord with bare wires and no plug.  Those may be harmless or the interlock  may mean a damaged delivery fiber.  If it fails, bees' purchases rise to about $39,500."
+ },
+ "q2": {
+  "ratio": 0.936,
+  "heard": "Question two, would you risk the Aziz import?  What would you ask the seller or test when it arrives  before you trusted it?"
+ },
+ "beds": {
+  "ratio": 0.839,
+  "heard": "The 40 millimeter bed prints small coupons  for density and microstructure.  The T3 bed prints three sub-size E8 tensile bars at once,  which is what tensile data needs.  Design C, which adds it,  expects about $3,000 more than K.  The T3 bed needs a bore cut by wire EDM,  a hundred millimeter window and its own hopper."
+ },
+ "q3": {
+  "ratio": 0.756,
+  "heard": "Question 3. Would you print 40mm coupons first and add E8 bars later or build for E8 bars from the start?"
+ },
+ "owned": {
+  "ratio": 0.868,
+  "heard": "Five things the lab already owns count at $0,  and three of them need a check first.  The explosion proof vacuum saves about $3,000,  but only if its nameplate shows Class 2, Division 1,  Group E, and the maker approves aluminum alloy powder  in writing.  Each operator needs a fit test on the respirators,  and the spare argon regulator needs the right fitting  and range.  If one check fails, B rises to about $38,500."
+ },
+ "makebuy": {
+  "ratio": 0.8,
+  "heard": "Most made pieces are cut at BYU, so only their stock counts.  For design C, students make nine on the prototyping labs manual  mill and lathe, and the lab's assistants cut nine on its CNC.  Three go outside because no BYU shop hones or laps,  the window seat, the 40 millimeter well block,  and the rod seal gland.  27 flat pieces go to laser cutters for about $1,000,  and building the recoder and piston stages  at BYU, instead of buying them, saves about 4,500."
+ },
+ "q4": {
+  "ratio": 0.96,
+  "heard": "Question 4.  Which of these would you make, buy or send out differently?  Is there a cheaper way to get the honed and lapped parts?"
+ },
+ "kpicture": {
+  "ratio": 0.947,
+  "heard": "Here is a section through the fast track design  that all three build on,  drawn with the T3 bed and with bought stages.  The beam comes down through the window,  the blade spreads powder from the hopper,  and the piston stage sits under the box.  K keeps the box and the hopper,  takes the 40 millimeter bed,  and swaps both bought stages for ones built at BYU.  A belt-driven recoder on a small linear rail  and a ball screw piston stage.  They were checked against the loads  from our earlier simulations,  but neither has been drawn in CAD or built yet."
+ },
+ "q5": {
+  "ratio": 0.923,
+  "heard": "Question 5. What do you think would go wrong first in design K?"
+ },
+ "printed": {
+  "ratio": 0.769,
+  "heard": "We looked again at printing parts for inside the box  on the lab's Bamboo H2D,  which reaches 350 degrees at the nozzle  and 65 in its chamber.  It can print PPS and PP a carbon fiber and polycarbonate,  but not PEI, PPSU or PEKK,  which need hotter nozzles and chambers.  In our simulation, a black PPS carbon fiber recoder arm  parked beside the bed averages about 100 degrees,  right at its glass transition.  Wrapped in aluminum tape or painted white,  it stays near 60 until soot darkens it."
+ },
+ "printed2": {
+  "ratio": 0.897,
+  "heard": "But even when it's cool, the printed arm  lets the blade move 13 times as far as aluminum does,  so the recorder stays metal.  None of the 62 made pieces changes.  The ones a reflective skin helps our laser cut or bent sheet  that costs $1 to $23, and drying and annealing the filament  needs an oven the lab doesn't list.  So we'd rather print a few cheap test coupons first."
+ },
+ "q6": {
+  "ratio": 0.771,
+  "heard": "Question 6. Have you seen a PPS carbon fiber? PP a carbon fiber or PEI part hold up near  a 1070 nanometer powder bed or inside any laser machine? What failed first?"
+ },
+ "pushover": {
+  "ratio": 0.826,
+  "heard": "any one of these pushes be over.  Sales tax on everything,  the prototyping lab declining the CNC batch,  a 10% contingency held inside the budget,  or an owned item failing its check.  The biggest unknown is the field evaluation  by an approved agency,  which we estimate at $2,500 to $20,000."
+ },
+ "byu": {
+  "ratio": 0.886,
+  "heard": "So before ordering, we need three answers from BYU.  Will the prototyping lab cut a research batch with no fee?  Can small card orders go tax-free?  And does the field evaluation come out of the 35,000?"
+ },
+ "q7": {
+  "ratio": 0.963,
+  "heard": "Question 7. If you've been through a field evaluation of a lab-built laser or powder machine,  what did it cost, and how long did it take?"
+ },
+ "close": {
+  "ratio": 1.0,
+  "heard": "That's the plan as it stands.  The designs, the bills, and the simulations  are in our public repository, linked in the description.  Please answer any of the seven questions  in a comment that starts with its number.  Thank you."
+ }
+}

@@ -129,26 +129,27 @@ P = {
 # --------------------------------------------------------------------------------------------------------------------
 SCENARIOS = {
     "high-temp inside the box": {
-        "what": "print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason",
+        "what": "print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason; the "
+                "filament dried on the H2D's own bed (Bambu's drying guide), not annealed",
         "lines": [
             # (bill line, description, low, high, source)
             ("RC-B", "part of the BYU-built recoater stage's $40 of bracket stock (motor plate, idler block) "
                      "printed instead (the carriage adapter stays metal: it sets the blade)", -25.0, -10.0,
              "estimate; ../../../pareto/byu-built/research/stage_parts.csv group A1 prices the brackets at $40"),
-            ("new", "PPS-CF filament, one spool (Bambu Lab)", 0.0, 0.0, "PRICE_PPSCF"),
+            ("new", "PPS-CF filament, one 0.75 kg spool (Bambu Lab)", 0.0, 0.0, "PRICE:Bambu PPS-CF"),
             ("new", "aluminum foil tape and a can of high-temperature white paint", 20.0, 45.0, "estimate"),
             ("new", "M3 heat-set inserts (100)", 8.0, 15.0, "estimate"),
-            ("new", "a small lab oven for drying PPS-CF (100-140 C) and annealing it (130 C, 6 h): none in the "
-                    "inventory", 300.0, 700.0, "estimate; ../../../pareto/byu-built/inventory.csv lists no oven"),
         ],
     },
-    "high-temp, oven borrowed": {
-        "what": "as above, with an oven borrowed from another BYU lab",
+    "high-temp, annealed in a bought oven": {
+        "what": "as above, and annealed (Bambu's TDS: PPS-CF 180-220 C for 6-12 h), in an oven bought for it",
         "lines": [
             ("RC-B", "bracket stock printed instead (as above)", -25.0, -10.0, "estimate"),
-            ("new", "PPS-CF filament, one spool (Bambu Lab)", 0.0, 0.0, "PRICE_PPSCF"),
+            ("new", "PPS-CF filament, one 0.75 kg spool (Bambu Lab)", 0.0, 0.0, "PRICE:Bambu PPS-CF"),
             ("new", "aluminum foil tape and a can of high-temperature white paint", 20.0, 45.0, "estimate"),
             ("new", "M3 heat-set inserts (100)", 8.0, 15.0, "estimate"),
+            ("new", "a small forced-air lab oven to 250 C for annealing: none in the inventory", 300.0, 700.0,
+             "estimate; ../../../pareto/byu-built/inventory.csv lists no oven"),
         ],
     },
     "ordinary prints outside the box": {
@@ -156,13 +157,15 @@ SCENARIOS = {
         "lines": [
             ("B4", "laser chocks printed in PC instead of cut 6061 angle (they only stop the chassis sliding)",
              -80.0, -40.0, "the bill's B4 line"),
-            ("new", "PC filament for them (~150 g)", 4.0, 8.0, "estimate, at ~$30-50 a kg"),
+            ("new", "PC filament for them (~150 g of a 1 kg spool)", 0.0, 0.0, "PRICE:Bambu PC:0.15"),
         ],
     },
     "coupon test now": {
         "what": "the coupons in the README, so a test decides the close calls before anything is committed",
         "lines": [
-            ("new", "PPS-CF and PPA-CF, one spool each (PC and PETG are in the lab)", 0.0, 0.0, "PRICE_PPSCF+PPACF"),
+            ("new", "PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab)", 0.0, 0.0,
+             "PRICE:Bambu PPS-CF"),
+            ("new", "PPA-CF filament, one 0.75 kg spool", 0.0, 0.0, "PRICE:Bambu PPA-CF"),
             ("new", "aluminum foil tape, high-temperature white paint, M3 heat-set inserts", 30.0, 60.0, "estimate"),
             ("new", "a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K "
                     "thermocouples", 40.0, 80.0, "estimate"),
@@ -173,35 +176,32 @@ SCENARIOS = {
 
 
 def load_prices():
+    """sources/filaments-h2d.csv: each product's sale price (low) and typical price (high), with its store and date"""
     path = HERE / "sources" / "filaments-h2d.csv"
     prices = {}
-    if path.exists():
-        for r in csv.DictReader(open(path)):
-            try:
-                prices[r["product"]] = (float(r["price_usd"]), float(r["spool_kg"]), r.get("store", ""),
-                                        r.get("price_date", ""), r.get("product_url", ""))
-            except (KeyError, ValueError):
-                pass
+    for r in csv.DictReader(open(path)):
+        if r.get("price_usd"):
+            hi = float(r["price_typical_usd"] or r["price_usd"])
+            prices[r["product"]] = (float(r["price_usd"]), hi, float(r["spool_kg"] or 1), r["store"],
+                                    r["price_date"], r["product_url"])
     return prices
 
 
 def price_line(src, prices):
-    """the filament lines' low / high from the price table"""
-    def one(name):
-        for k, v in prices.items():
-            if k.lower().startswith(name.lower()):
-                return v
+    """a filament line's low / high: "PRICE:<product>[:<fraction of the spool>]" """
+    if not src.startswith("PRICE:"):
         return None
-    if src == "PRICE_PPSCF":
-        v = one("Bambu PPS-CF")
-        return (v[0], v[0], f"{v[2]} {v[3]}: ${v[0]:.2f} for {v[1]:g} kg ({v[4]})") if v else (60.0, 120.0, "estimate")
-    if src == "PRICE_PPSCF+PPACF":
-        a, b = one("Bambu PPS-CF"), one("Bambu PPA-CF")
-        if a and b:
-            return (a[0] + b[0], a[0] + b[0], f"{a[2]} {a[3]}: PPS-CF ${a[0]:.2f}, PPA-CF ${b[0]:.2f} "
-                                               f"({a[4]}; {b[4]})")
-        return (110.0, 220.0, "estimate")
-    return None
+    parts = src.split(":")
+    name, frac = parts[1], float(parts[2]) if len(parts) > 2 else 1.0
+    lo, hi, kg, store, date, url = prices[name]
+    return (round(lo * frac, 2), round(hi * frac, 2),
+            f"{store}, {date}: ${lo:.2f} on sale, ${hi:.2f} typical, for {kg:g} kg ({url})"
+            + (f"; {frac:g} of a spool" if frac != 1 else ""))
+
+
+def sd(v, nd=0):
+    """signed dollars: +$363, −$54"""
+    return f"{'+' if v >= 0 else '−'}${abs(v):,.{nd}f}"
 
 
 def main():
@@ -253,7 +253,7 @@ def main():
     for scen, d in SCENARIOS.items():
         lo_t = hi_t = 0.0
         for (line, desc, lo, hi, src) in d["lines"]:
-            if src.startswith("PRICE_"):
+            if src.startswith("PRICE:"):
                 lo, hi, src = price_line(src, prices)
             for design, bill in bills.items():
                 assert line == "new" or line in bill, (line, design)
@@ -273,11 +273,11 @@ def main():
           "| Scenario | Change, low / expected / high | B after (from $34,847) | K after ($34,034) | C after ($36,947) |",
           "|---|---|---:|---:|---:|"]
     for scen, s in summary.items():
-        md.append(f"| {scen}: {s['what']} | ${s['low']:+,.0f} / ${s['exp']:+,.0f} / ${s['high']:+,.0f} | "
+        md.append(f"| {scen}: {s['what']} | {sd(s['low'])} / {sd(s['exp'])} / {sd(s['high'])} | "
                   f"${s['B_after']:,.0f} | ${s['K_after']:,.0f} | ${s['C_after']:,.0f} |")
     md += ["", "| Scenario | Line | What | Low | High | Source |", "|---|---|---|---:|---:|---|"]
     for x in out_rows:
-        md.append(f"| {x['scenario']} | {x['line']} | {x['what']} | {x['low_usd']:+,.2f} | {x['high_usd']:+,.2f} | "
+        md.append(f"| {x['scenario']} | {x['line']} | {x['what']} | {sd(x['low_usd'], 2)} | {sd(x['high_usd'], 2)} | "
                   f"{x['source']} |")
     (OUT / "bill_changes.md").write_text("\n".join(md) + "\n")
     (OUT / "rescreen.json").write_text(json.dumps(dict(flips=len(flips), pieces=len(rows), summary=summary),

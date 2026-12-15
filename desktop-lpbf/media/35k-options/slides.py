@@ -161,6 +161,32 @@ def v_bars_purchases(s):
     return im
 
 
+def v_bill_lines(s):
+    im, d = canvas(s["title"])
+    lines = [x for x in F["K_lines"] if x["mid"] > 0]
+    names = ["Laser, refurbished 200 W", "Chiller", "Scan head", "Control cabinet", "Scan-head frame"]
+    fig = fig_area()
+    ax = fig.add_axes([0.11, 0.10, 0.85, 0.80])
+    ax.bar(range(len(lines)), [x["mid"] for x in lines], width=0.72, color=BLUE, zorder=2)
+    ax.set_xlim(-1, len(lines))
+    ax.set_xticks([])
+    ax.set_ylim(0, 2900)
+    ax.set_yticks([0, 1000, 2000])
+    ax.set_yticklabels(["$0", "$1,000", "$2,000"])
+    ax.grid(True, axis="y")
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    for i, n in enumerate(names):
+        ty = 2650 - i * 330
+        ax.annotate(n, (i, lines[i]["mid"]), (9 + i * 2.2, ty), va="center", ha="left", color=INK,
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=1.6, shrinkA=4, shrinkB=4,
+                                    connectionstyle="angle,angleA=180,angleB=90,rad=0"))
+    paste_fig(im, fig)
+    st = F["K_lines_stats"]
+    text(d, (W - MARGIN, TOP + 10), f"{st['bought']} bought lines, largest first", anchor="ra", fill=INK2)
+    return im
+
+
 def v_front(s):
     im, d = canvas(s["title"])
     p2 = json.load(open(ROOT / "desktop-lpbf/pareto/byu-built/out/phase2_safe.json"))

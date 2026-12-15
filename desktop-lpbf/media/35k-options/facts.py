@@ -96,6 +96,15 @@ def main():
         dict(name="New YLR-300-AC (estimate)", power="300 W", design=46500, note="11-15 weeks"),
         dict(name="New SPI QUBE AC 300 (estimate)", power="300 W", design=50500, note="TRUMPF: no price"),
     ]
+    # design K's bought lines, largest first (owned lines are $0 and listed apart)
+    lines = [r for r in csv.DictReader(open(BYU / "bom" / f"{BILLS['K']}.csv")) if not r["id"].startswith("MK-")]
+    kl = sorted(((r["id"], r["item"], (float(r["low_usd"] or 0) + float(r["high_usd"] or 0)) / 2) for r in lines),
+                key=lambda t: -t[2])
+    f["K_lines"] = [dict(id=i, item=n, mid=round(m, 2)) for i, n, m in kl]
+    paid = [m for _, _, m in kl if m > 0]
+    f["K_lines_stats"] = dict(bought=len(paid), owned=sum(m == 0 for _, _, m in kl),
+                              top10=round(sum(paid[:10])), top10_share=round(sum(paid[:10]) / f["K"]["total"], 3),
+                              under500=sum(0 < m < 500 for m in paid))
     fea = json.loads((HT / "out" / "fea_coated.json").read_text())
     f["fea_scatter"] = [r for r in fea["scatter"]["rows"] if r["A"] == 0.3]
     f["fea_recoater"] = fea["recoater"]["rows"]

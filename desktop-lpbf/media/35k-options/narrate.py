@@ -31,7 +31,7 @@ PEAK, RMS_TARGET = 0.89, 0.075
 # How names are said: whole tokens only, longest first
 SAY = {
     "BYU": "B Y U", "IPG": "I P G", "LPBF": "L P B F", "E8": "E eight", "T3": "T three", "H2D": "H two D",
-    "C N C": "C N C", "2020": "twenty twenty",
+    "C N C": "C N C", "2020": "twenty twenty", "recoater": "ree-coater",
 }
 
 
@@ -78,7 +78,12 @@ def tts():
 def check():
     """Transcribe each passage back with faster-whisper (base.en, int8) and score the word match."""
     import difflib
+    from math import gcd
+
+    import soundfile as sf
+
     from faster_whisper import WhisperModel
+    from scipy.signal import resample_poly
     meta = json.loads((OUT / "narration.json").read_text())["passages"]
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
     rows = {}
@@ -86,7 +91,9 @@ def check():
     def words(t):
         return re.findall(r"[a-z0-9']+", t.lower())
     for s in S.SCENES:
-        segs, _ = model.transcribe(meta[s["id"]]["wav"], language="en")
+        x, sr = sf.read(meta[s["id"]]["wav"], dtype="float32")
+        x = resample_poly(x, 16000 // gcd(16000, sr), sr // gcd(16000, sr)).astype("float32")  # PyAV-free
+        segs, _ = model.transcribe(x, language="en")
         heard = " ".join(x.text for x in segs)
         r = difflib.SequenceMatcher(None, words(spoken(s["narration"])), words(heard)).ratio()
         rows[s["id"]] = dict(ratio=round(r, 3), heard=heard.strip())

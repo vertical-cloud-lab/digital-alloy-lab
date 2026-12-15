@@ -12,6 +12,11 @@
    "seconds": 30.159,
    "words": 91
   },
+  "bill": {
+   "wav": "/tmp/35k/narr/bill_e52e04aa47e4.wav",
+   "seconds": 24.811,
+   "words": 75
+  },
   "front": {
    "wav": "/tmp/35k/narr/front_bb97e4801b2f.wav",
    "seconds": 24.661,
@@ -68,8 +73,8 @@
    "words": 81
   },
   "makebuy": {
-   "wav": "/tmp/35k/narr/makebuy_65312d6902d9.wav",
-   "seconds": 33.146,
+   "wav": "/tmp/35k/narr/makebuy_ebb01fbbb775.wav",
+   "seconds": 33.167,
    "words": 90
   },
   "q4": {
@@ -78,7 +83,7 @@
    "words": 25
   },
   "kpicture": {
-   "wav": "/tmp/35k/narr/kpicture_00f42afaa914.wav",
+   "wav": "/tmp/35k/narr/kpicture_f5929cdb8772.wav",
    "seconds": 34.063,
    "words": 98
   },
@@ -88,13 +93,13 @@
    "words": 13
   },
   "printed": {
-   "wav": "/tmp/35k/narr/printed_b3b8d188f3ee.wav",
-   "seconds": 36.431,
+   "wav": "/tmp/35k/narr/printed_191ccef51842.wav",
+   "seconds": 36.623,
    "words": 104
   },
   "printed2": {
-   "wav": "/tmp/35k/narr/printed2_875f7066d798.wav",
-   "seconds": 23.531,
+   "wav": "/tmp/35k/narr/printed2_b5c2a6927ff6.wav",
+   "seconds": 23.595,
    "words": 71
   },
   "q6": {
