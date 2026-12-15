@@ -253,6 +253,20 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   calorimetry measures absorbed energy against the power taken as incident, so the loss folds into the measured
   absorptivity (estimate).
 
+**Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
+([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
+[`windows_delivered.csv`](out/windows_delivered.csv), [`windows_margins.csv`](out/windows_margins.csv)):
+
+| Power at the powder | Layer | Margin | 25 °C plate | 200 °C plate |
+|---|---:|---|---:|---:|
+| 200 W (all of it at the surface) | 30 µm | Tang ≤ 0.45 | 4 (1) | 8 (5) |
+| 174 W (200 W through the optics as drawn) | 30 µm | Tang ≤ 0.45 | 2 (0) | 6 (4) |
+| 174 W | 20 µm | Tang ≤ 0.45 | 6 (3) | 8 (6) |
+| 200 W | 30 µm | none (Tang ≤ 1) | 8 (6) | 8 (8) |
+| 174 W | 30 µm | none (Tang ≤ 1) | 7 (4) | 8 (7) |
+| 400 W (all of it at the surface) | 30 µm | Tang ≤ 0.45 | 8 (7) | 8 (8) |
+| 348 W (400 W through the optics as drawn) | 30 µm | Tang ≤ 0.45 | 8 (6) | 8 (8) |
+
 ### 3.2a What absorptivity has been measured near the laser's wavelength
 
 | Surface | A | Source |
