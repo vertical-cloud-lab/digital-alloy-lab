@@ -1,26 +1,62 @@
 {
  "source": "desktop-lpbf/200w-induction/models/furnace_casting.py",
+ "existing_cup": {
+  "cavity_id_mm": 14.55,
+  "cavity_depth_mm": 4.5,
+  "al_capacity_g": 2.0,
+  "basis": "furnace SI, Fig. S-crucible-dims"
+ },
  "crucible": {
-  "od": 0.03,
-  "id": 0.022,
-  "h": 0.032,
-  "base": 0.004,
-  "rho_g": 1.8,
-  "mass_g": 21.556352151871728,
-  "outer_area_cm2": 44.29645641561608,
-  "eps": 0.85
+  "bn": {
+   "od": 0.03,
+   "id": 0.022,
+   "h": 0.032,
+   "base": 0.004,
+   "rho_g": 1.8,
+   "alumina_g": 0.0,
+   "mass_g": 21.556352151871728,
+   "outer_area_cm2": 44.29645641561608,
+   "eps": 0.85
+  },
+  "alumina": {
+   "od": 0.031,
+   "id": 0.026,
+   "h": 0.032,
+   "base": 0.004,
+   "rho_g": 1.8,
+   "alumina_g": 19.680114479331568,
+   "mass_g": 16.71578619122057,
+   "outer_area_cm2": 46.2599518241097,
+   "eps": 0.85
+  }
+ },
+ "charge_capacity_g": {
+  "bn": 19.8,
+  "alumina": 14.9,
+  "note": "melt at 2.37 g/cm3: 22 mm deep in the 22 mm bore, 20 mm deep in the crucible (3 mm free)"
  },
  "losses_W": {
-  "400 C": 62.783131662880166,
-  "600 C": 154.25621130685883,
-  "660 C": 195.41020871896202,
-  "750 C": 272.54081552878364,
-  "850 C": 383.9234624206194
+  "bn": {
+   "400 C": 62.783131662880166,
+   "600 C": 154.25621130685883,
+   "660 C": 195.41020871896202,
+   "750 C": 272.54081552878364,
+   "850 C": 383.9234624206194
+  },
+  "alumina": {
+   "400 C": 65.37285559266847,
+   "600 C": 160.79615177715186,
+   "660 C": 203.7430188286631,
+   "750 C": 284.2455369544969,
+   "850 C": 400.5131372881207
+  }
  },
  "heat_up": [
   {
+   "setup": "bn",
    "m_al_g": 10.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 300.0,
    "t_melt_start_s": 104.6499999999962,
    "t_melt_end_s": 142.59999999999818,
@@ -30,8 +66,10 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
+   "setup": "bn",
    "m_al_g": 10.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 600.0,
    "t_melt_start_s": 42.24999999999974,
    "t_melt_end_s": 52.04999999999918,
@@ -41,8 +79,10 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
+   "setup": "bn",
    "m_al_g": 10.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 1200.0,
    "t_melt_start_s": 19.600000000000144,
    "t_melt_end_s": 23.5500000000002,
@@ -52,8 +92,10 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
+   "setup": "bn",
    "m_al_g": 17.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 300.0,
    "t_melt_start_s": 125.94999999999499,
    "t_melt_end_s": 190.45000000000906,
@@ -63,8 +105,10 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
+   "setup": "bn",
    "m_al_g": 17.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 600.0,
    "t_melt_start_s": 50.99999999999924,
    "t_melt_end_s": 67.6999999999983,
@@ -74,8 +118,10 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
+   "setup": "bn",
    "m_al_g": 17.0,
    "m_crucible_g": 21.556352151871728,
+   "m_alumina_g": 0.0,
    "P_abs_W": 1200.0,
    "t_melt_start_s": 23.6500000000002,
    "t_melt_end_s": 30.400000000000297,
@@ -85,60 +131,129 @@
    "hold_power_750C_W": 272.54081552878364
   },
   {
-   "m_al_g": 30.0,
-   "m_crucible_g": 21.556352151871728,
+   "setup": "alumina",
+   "m_al_g": 10.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
    "P_abs_W": 300.0,
-   "t_melt_start_s": 165.50000000000338,
-   "t_melt_end_s": 279.40000000002925,
-   "t_to_750C_s": 388.45000000005405,
-   "E_charge_kJ": 34.81275,
-   "E_crucible_kJ": 18.565907280432672,
-   "hold_power_750C_W": 272.54081552878364
+   "t_melt_start_s": 148.09999999999943,
+   "t_melt_end_s": 189.3500000000088,
+   "t_to_750C_s": 314.8000000000373,
+   "E_charge_kJ": 11.60425,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
   },
   {
-   "m_al_g": 30.0,
-   "m_crucible_g": 21.556352151871728,
+   "setup": "alumina",
+   "m_al_g": 10.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
    "P_abs_W": 600.0,
-   "t_melt_start_s": 67.19999999999833,
-   "t_melt_end_s": 96.64999999999665,
-   "t_to_750C_s": 114.19999999999565,
-   "E_charge_kJ": 34.81275,
-   "E_crucible_kJ": 18.565907280432672,
-   "hold_power_750C_W": 272.54081552878364
+   "t_melt_start_s": 59.04999999999878,
+   "t_melt_end_s": 69.04999999999822,
+   "t_to_750C_s": 85.09999999999731,
+   "E_charge_kJ": 11.60425,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
   },
   {
-   "m_al_g": 30.0,
-   "m_crucible_g": 21.556352151871728,
+   "setup": "alumina",
+   "m_al_g": 10.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
    "P_abs_W": 1200.0,
-   "t_melt_start_s": 31.25000000000031,
-   "t_melt_end_s": 43.09999999999969,
-   "t_to_750C_s": 49.699999999999314,
-   "E_charge_kJ": 34.81275,
-   "E_crucible_kJ": 18.565907280432672,
-   "hold_power_750C_W": 272.54081552878364
+   "t_melt_start_s": 27.300000000000253,
+   "t_melt_end_s": 31.30000000000031,
+   "t_to_750C_s": 37.25000000000002,
+   "E_charge_kJ": 11.60425,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
+  },
+  {
+   "setup": "alumina",
+   "m_al_g": 15.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
+   "P_abs_W": 300.0,
+   "t_melt_start_s": 163.70000000000297,
+   "t_melt_end_s": 225.55000000001704,
+   "t_to_750C_s": 362.50000000004815,
+   "E_charge_kJ": 17.406375,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
+  },
+  {
+   "setup": "alumina",
+   "m_al_g": 15.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
+   "P_abs_W": 600.0,
+   "t_melt_start_s": 65.34999999999843,
+   "t_melt_end_s": 80.34999999999758,
+   "t_to_750C_s": 97.89999999999658,
+   "E_charge_kJ": 17.406375,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
+  },
+  {
+   "setup": "alumina",
+   "m_al_g": 15.0,
+   "m_crucible_g": 16.71578619122057,
+   "m_alumina_g": 19.680114479331568,
+   "P_abs_W": 1200.0,
+   "t_melt_start_s": 30.250000000000295,
+   "t_melt_end_s": 36.20000000000008,
+   "t_to_750C_s": 42.74999999999971,
+   "E_charge_kJ": 17.406375,
+   "E_crucible_kJ": 28.59095814161956,
+   "hold_power_750C_W": 284.2455369544969
   }
  ],
  "freeze": {
-  "in crucible": {
+  "bn, in crucible": {
+   "setup": "bn",
    "mode": "in crucible",
+   "chill_W_per_K": 0.0,
    "t_superheat_s": 21.36000000000054,
    "t_freeze_s": 52.920000000000556,
    "mushy_cooling_K_s": 0.944822373393792,
    "sdas_um_estimate": 37.543948474055966
   },
-  "Cu chill": {
+  "bn, Cu chill": {
+   "setup": "bn",
    "mode": "Cu chill",
+   "chill_W_per_K": 1.413716694115407,
    "t_superheat_s": 4.159999999999956,
    "t_freeze_s": 9.079999999999806,
    "mushy_cooling_K_s": 5.5066079295155355,
    "sdas_um_estimate": 20.862288626612052
   },
-  "water drop": {
+  "bn, water drop": {
+   "setup": "bn",
    "mode": "water drop",
+   "chill_W_per_K": 0.0,
    "t_superheat_s": 0.8000000000000005,
    "t_freeze_s": 1.6999999999999902,
    "mushy_cooling_K_s": 29.411764705882522,
    "sdas_um_estimate": 11.934831919273346
+  },
+  "alumina, in crucible": {
+   "setup": "alumina",
+   "mode": "in crucible",
+   "chill_W_per_K": 0.0,
+   "t_superheat_s": 25.410000000001173,
+   "t_freeze_s": 49.93000000000046,
+   "mushy_cooling_K_s": 1.0014019627478377,
+   "sdas_um_estimate": 36.82311481016245
+  },
+  "alumina, Cu chill": {
+   "setup": "alumina",
+   "mode": "Cu chill",
+   "chill_W_per_K": 0.2509457151625301,
+   "t_superheat_s": 14.899999999999727,
+   "t_freeze_s": 27.390000000000427,
+   "mushy_cooling_K_s": 1.825483753194568,
+   "sdas_um_estimate": 30.14375449897215
   }
  },
  "evaporation_750C": {

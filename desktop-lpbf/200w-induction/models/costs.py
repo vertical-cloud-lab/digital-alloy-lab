@@ -30,8 +30,12 @@ BUNDLES = {
         ],
     },
     "furnace_casting_kit": {
-        "title": "Furnace casting kit: what the furnace needs to melt and cast 10-30 g Al buttons",
+        "title": "Furnace casting kit: what the furnace needs to melt and cast 10-20 g Al buttons, with its safety items",
         "lines": [
+            ("est", "Graphite rod, fine grain, 1.25-1.5 in. diameter, for new cups (the furnace's own cup holds about 2 g of Al)",
+             18.99, 30.00,
+             "search results 2026-12-15: 1-1/4 x 6 in. fine-grain rod $18.99 (https://www.ebay.com/itm/205222336861); "
+             "1.500 x 12 in. fine-grain rod $30.00 (https://www.ebay.de/itm/390050108569); shop time not priced"),
             ("est", "Alumina crucibles, 25 mm OD x 25 mm with lid, to sit in a new graphite susceptor cup (10)", 109.50, 300,
              "search result 2026-12-15: MTI EQ-CA-D25H25 $10.95 each (https://mtixtl.com/products/alumina-crucible-high-purity-25-dia-x-25h-mm-8-ml-cylindrical-with-lid-eq-ca-d25h25); "
              "high end allows another size or vendor (estimate); or cast in-house from the RTC-60 castable (furnace BOM CONS-4)"),
@@ -41,7 +45,17 @@ BUNDLES = {
             ("est", "Type K thermocouple, 1/16 in. Super OMEGACLAD XL sheath, ungrounded (Omega KMQXL-062U-12), and a KF40 thermocouple feedthrough", 455.67, 525.05,
              "search results 2026-12-15: KMQXL-062U-12 $78.67 (Newark/DigiKey via an aggregator) to $99.05 (Zoro); "
              "AccuGlass 4-pair type K feedthrough on KF40 $377-426 (https://accuglassproducts.com/thermocouple/iso-kf-lf-feedthroughs)"),
+            ("est", "Low-pass filter for the thermocouple against 30-60 kHz pickup (RC network or a filtered input module)",
+             20, 100, "estimate"),
             ("est", "Copper chill block under the crucible (bar stock), and a lowering rod clamp", 50, 200, "estimate"),
+            ("est", "Alumina catch dish under the cup, so a failed cup can't put molten Al on the quartz", 10, 40, "estimate"),
+            ("est", "Polycarbonate bench shield outside the quartz tube", 181.50, 549.00,
+             "search results 2026-12-15: Eisco 3-panel polycarbonate shield $181.50 at Ward's "
+             "(https://www.wardsci.com/us/en/product/33456170/eisco-safety-shield-3-panel-polycarbonate); "
+             "Flinn steel-base shields $349-549 (https://www.flinnsci.com/safety-shield-30-x-16/se225)"),
+            ("est", "Face shield with ratcheting headgear, polycarbonate, ANSI Z87.1+ (Uvex Bionic)", 64.00, 64.00,
+             "search result 2026-12-15: Uline S-20755 $64 (https://www.uline.com/Product/Detail/S-20755/Safety-Glasses/Uvex-Bionic-Face-Shield)"),
+            ("S15", 1), ("S24", 1),
             ("est", "Master alloys and pure metals for the first 10-20 compositions (Al 99.99, Al-Zr, Al-Ce, Al-Mn, Mg, Si)", 300, 1000,
              "estimate; no published small-lot price found (American Elements and Heeger Materials quote Al-Zr on request, 2026-12-15)"),
             ("est", "Metallography consumables: mounts, SiC papers, diamond and oxide polishes", 300, 800,
@@ -69,8 +83,8 @@ BUNDLES = {
     "induction_preheat": {
         "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
         "lines": [
-            ("est", "Pancake coil, 4 turns of 1/4 in. copper tube, with fittings and a ceramic standoff plate", 50, 150,
-             "estimate; shop time not priced"),
+            ("est", "Pancake coil, two layers of 4 turns (8 turns, about 1.1 uH, so it tunes in band; README 5.4) of 1/4 in. "
+             "copper tube, with fittings and a ceramic standoff plate", 75, 200, "estimate; shop time not priced"),
             ("est", "Short-wavelength pyrometer, 2.3 um (Optris CTlaser 3M class; the 3ML covers 50-800 C)", 1080, 3000,
              "search result 2026-12-15: Instrumart lists the CTlaser 3M from $1,080.00 "
              "(https://www.instrumart.com/products/45103/optris-ctlaser-3m-infrared-temperature-sensor); high end estimate"),
@@ -98,7 +112,8 @@ def line_cost(line):
 
 
 def round500(x):
-    return int(500 * round(x / 500.0))
+    """Prose rounding: to the nearest $500 at $1,000 and over, to the nearest $10 under it."""
+    return int(500 * round(x / 500.0)) if x >= 1000 else int(10 * round(x / 10.0))
 
 
 def main():

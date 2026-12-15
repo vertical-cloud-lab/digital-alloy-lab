@@ -33,13 +33,17 @@ re-read, so their numbers are as Edison extracted them.
 - `lsr-surrogate` called Bogdanova et al. 2024's substrate comparison powder-layer tracks and said the spot wasn't
   reported. In the paper the tracks were on bare, ground plates, with an 80 µm spot. The main README had repeated
   "powder-layer" and now follows the paper.
+- `absorptivity-calorimetry` put Boley et al. 2016's powder values (0.53 for Al, 0.58 for 6061) at 1070 nm and
+  called them integrating-sphere reflectometry. The paper measured them by calorimetry, heating a 1 cm cup of powder
+  slowly with 970 nm diode lasers ([OSTI 1342030](https://www.osti.gov/biblio/1342030), the accepted manuscript). The
+  main README now says so.
 
-**Checked against the papers.** Seven sources behind numbers the main README uses were read in their open-access
+**Checked against the papers.** Nine sources behind numbers the main README uses were read in their open-access
 versions: Kou 2021 (Figure 7), Del Guercio et al. 2024 (text and Table 1), Bogdanova et al. 2024, Pourkhorshid et al.
-2025, Hu et al. 2022, Velikajne et al. 2026 and Casati et al. 2018. Apart from the Bogdanova entry above, what
-Edison extracted from them held. Open copies of some other sources (the Sonawane thesis on HAL, Riener et al. 2022
-on mediaTUM) sit behind Anubis, a bot wall those sites set up against AI crawlers, and others behind Cloudflare
-checks. They weren't read.
+2025, Hu et al. 2022, Velikajne et al. 2026, Casati et al. 2018, Wimmer et al. 2023 and Boley et al. 2016. Apart from
+the Bogdanova and Boley entries above, what Edison extracted from them held. Open copies of some other sources (the
+Sonawane thesis on HAL, Riener et al. 2022 on mediaTUM) sit behind Anubis, a bot wall those sites set up against AI
+crawlers, and others behind Cloudflare checks. They weren't read.
 
 **Redaction.** The trajectories quote paper text, including corresponding authors' e-mail addresses. Those were
 replaced with `[email removed]` before commit (inside JSON strings, so the files still parse).

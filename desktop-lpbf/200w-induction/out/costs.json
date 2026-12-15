@@ -245,14 +245,23 @@
   ]
  },
  "furnace_casting_kit": {
-  "title": "Furnace casting kit: what the furnace needs to melt and cast 10-30 g Al buttons",
-  "low": 1313.07,
-  "high": 2979.05,
-  "low_rounded": 1500,
-  "high_rounded": 3000,
-  "estimate_share_low": 650.0,
-  "estimate_share_high": 2000.0,
+  "title": "Furnace casting kit: what the furnace needs to melt and cast 10-20 g Al buttons, with its safety items",
+  "low": 1793.54,
+  "high": 3948.0299999999997,
+  "low_rounded": 2000,
+  "high_rounded": 4000,
+  "estimate_share_low": 680.0,
+  "estimate_share_high": 2140.0,
   "lines": [
+   {
+    "id": "search",
+    "item": "Graphite rod, fine grain, 1.25-1.5 in. diameter, for new cups (the furnace's own cup holds about 2 g of Al)",
+    "qty": 1,
+    "low": 18.99,
+    "high": 30.0,
+    "basis": "search results 2026-12-15: 1-1/4 x 6 in. fine-grain rod $18.99 (https://www.ebay.com/itm/205222336861); 1.500 x 12 in. fine-grain rod $30.00 (https://www.ebay.de/itm/390050108569); shop time not priced",
+    "url": ""
+   },
    {
     "id": "search",
     "item": "Alumina crucibles, 25 mm OD x 25 mm with lid, to sit in a new graphite susceptor cup (10)",
@@ -282,12 +291,66 @@
    },
    {
     "id": "estimate",
+    "item": "Low-pass filter for the thermocouple against 30-60 kHz pickup (RC network or a filtered input module)",
+    "qty": 1,
+    "low": 20.0,
+    "high": 100.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
     "item": "Copper chill block under the crucible (bar stock), and a lowering rod clamp",
     "qty": 1,
     "low": 50.0,
     "high": 200.0,
     "basis": "estimate",
     "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Alumina catch dish under the cup, so a failed cup can't put molten Al on the quartz",
+    "qty": 1,
+    "low": 10.0,
+    "high": 40.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Polycarbonate bench shield outside the quartz tube",
+    "qty": 1,
+    "low": 181.5,
+    "high": 549.0,
+    "basis": "search results 2026-12-15: Eisco 3-panel polycarbonate shield $181.50 at Ward's (https://www.wardsci.com/us/en/product/33456170/eisco-safety-shield-3-panel-polycarbonate); Flinn steel-base shields $349-549 (https://www.flinnsci.com/safety-shield-30-x-16/se225)",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Face shield with ratcheting headgear, polycarbonate, ANSI Z87.1+ (Uvex Bionic)",
+    "qty": 1,
+    "low": 64.0,
+    "high": 64.0,
+    "basis": "search result 2026-12-15: Uline S-20755 $64 (https://www.uline.com/Product/Detail/S-20755/Safety-Glasses/Uvex-Bionic-Face-Shield)",
+    "url": ""
+   },
+   {
+    "id": "S15",
+    "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+    "qty": 1,
+    "low": 129.95,
+    "high": 129.95,
+    "basis": "fetched (Global Industrial)",
+    "url": "https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l"
+   },
+   {
+    "id": "S24",
+    "item": "Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SURFACE labels (pack of 5)",
+    "qty": 1,
+    "low": 56.03,
+    "high": 56.03,
+    "basis": "fetched (2 x 18.00 + 20.03)",
+    "url": "https://www.uline.com/Product/Detail/S-13387L/Heat-Resistant-Gloves/Showa-8814-Charguard-Gloves-Large"
    },
    {
     "id": "estimate",
@@ -313,7 +376,7 @@
   "title": "Resistive hot block to 300-500 C under the laser, in argon",
   "low": 741.75,
   "high": 1432.59,
-  "low_rounded": 500,
+  "low_rounded": 740,
   "high_rounded": 1500,
   "estimate_share_low": 140.0,
   "estimate_share_high": 310.0,
@@ -459,19 +522,19 @@
  },
  "induction_preheat": {
   "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
-  "low": 1380.0,
-  "high": 3950.0,
+  "low": 1405.0,
+  "high": 4000.0,
   "low_rounded": 1500,
   "high_rounded": 4000,
-  "estimate_share_low": 300.0,
-  "estimate_share_high": 950.0,
+  "estimate_share_low": 325.0,
+  "estimate_share_high": 1000.0,
   "lines": [
    {
     "id": "estimate",
-    "item": "Pancake coil, 4 turns of 1/4 in. copper tube, with fittings and a ceramic standoff plate",
+    "item": "Pancake coil, two layers of 4 turns (8 turns, about 1.1 uH, so it tunes in band; README 5.4) of 1/4 in. copper tube, with fittings and a ceramic standoff plate",
     "qty": 1,
-    "low": 50.0,
-    "high": 150.0,
+    "low": 75.0,
+    "high": 200.0,
     "basis": "estimate; shop time not priced",
     "url": ""
    },

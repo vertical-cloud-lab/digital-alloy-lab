@@ -206,8 +206,13 @@ def pancake_case(f, rho_plate, plate_R=25e-3, plate_t=6e-3, gap=3e-3, tube_d=6.3
 
 def solenoid_case(f, load, rho_al, rho_gr=RHO["graphite (isostatic)"], fine=None):
     """The furnace's coil: 6.5 turns over 76 mm, 63.5 mm ID (we use 7 turns of 6.35 mm tube on a 11 mm pitch; the
-    real head's tube size is not recorded). Loads, centered in the coil:
-      'crucible'      graphite cup OD 30, ID 22, height 32 mm (4 mm base) with an Al charge of 20 mm diameter x 20 mm
+    real head's tube size is not recorded). Loads, centered in the coil. Both cups are new: the furnace's own graphite
+    cup has a 14.55 mm x 4.5 mm cavity (its SI), which holds about 2 g of Al.
+      'crucible'      BN-washed graphite cup OD 30, ID 22, height 32 mm (4 mm base) with an Al charge of 20 mm
+                      diameter x 20 mm (17 g) in the bore
+      'crucible_alumina'  graphite cup OD 31, ID 26, height 32 mm (4 mm base) holding an alumina crucible (MTI
+                      EQ-CA-D25H25: OD 25, ID 20, 25 mm tall; 2 mm base taken), with a 20 mm x 18 mm charge (15 g)
+                      in it. Alumina doesn't conduct, so it is left out of the field solution
       'disc'          a bare aluminum disc 25 mm diameter x 6 mm (the laser-through-the-window case)"""
     a = 3.175e-3
     R_coil = 63.5e-3 / 2 + a
@@ -221,6 +226,10 @@ def solenoid_case(f, load, rho_al, rho_gr=RHO["graphite (isostatic)"], fine=None
         m.add_conductor("graphite", 11e-3, 15e-3, -16e-3, 16e-3, rho_gr)
         m.add_conductor("graphite", 0.0, 15e-3, -16e-3, -12e-3, rho_gr)
         m.add_conductor("aluminum", 0.0, 10e-3, -12e-3, 8e-3, rho_al)
+    elif load == "crucible_alumina":
+        m.add_conductor("graphite", 13e-3, 15.5e-3, -16e-3, 16e-3, rho_gr)
+        m.add_conductor("graphite", 0.0, 15.5e-3, -16e-3, -12e-3, rho_gr)
+        m.add_conductor("aluminum", 0.0, 10e-3, -10e-3, 8e-3, rho_al)
     elif load == "disc":
         m.add_conductor("aluminum", 0.0, 12.5e-3, -3e-3, 3e-3, rho_al)
     for zc in zs:
@@ -308,12 +317,18 @@ if __name__ == "__main__":
     for label, load, rho in (("graphite crucible + solid Al charge (25 C)", "crucible", RHO["6061 at 25 C"]),
                              ("graphite crucible + solid Al charge near 640 C", "crucible", RHO["Al solid near 640 C"]),
                              ("graphite crucible + molten Al (700 C)", "crucible", RHO["Al liquid 700 C"]),
+                             ("alumina crucible in graphite + solid Al charge (25 C)", "crucible_alumina",
+                              RHO["6061 at 25 C"]),
+                             ("alumina crucible in graphite + solid Al charge near 640 C", "crucible_alumina",
+                              RHO["Al solid near 640 C"]),
+                             ("alumina crucible in graphite + molten Al (700 C)", "crucible_alumina",
+                              RHO["Al liquid 700 C"]),
                              ("bare Al disc 25 x 6 mm at 400 C", "disc", RHO["6061 at 400 C"])):
-        for f in (30e3, 60e3):
+        for f in FREQS:
             m = solenoid_case(f, load, rho)
-            names = ["graphite", "aluminum"] if load == "crucible" else ["aluminum"]
+            names = ["graphite", "aluminum"] if load.startswith("crucible") else ["aluminum"]
             s = summarize(m, f, names)
-            if load == "crucible":
+            if load.startswith("crucible"):
                 tot = s["P_load_per_A2"]
                 s["share_graphite"] = s["P_per_A2"]["graphite"] / tot
                 s["share_aluminum"] = s["P_per_A2"]["aluminum"] / tot

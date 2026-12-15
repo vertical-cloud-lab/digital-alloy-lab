@@ -6,7 +6,8 @@ a water-cooled coil of about 6.5 turns, 2.5 in ID and 3 in tall, around a 35 mm-
 crucible on an alumina rod; a dual-wavelength pyrometer that reads only above about 700 C.
 
 What this script settles (lumped models; every input is listed in the JSON with its basis)
-  1. Energy and time to melt 10-30 g of aluminum in a graphite crucible, and the steady power to hold it at 750 C.
+  1. Energy and time to melt 10-20 g of aluminum in a new graphite cup (the furnace's own cup has a 14.55 x 4.5 mm
+     cavity, about 2 g of Al), bare with a BN wash or holding an alumina crucible, and the power to hold it at 750 C.
   2. Solidification time and cooling rate of the charge left to freeze in the crucible (power off), on a water-cooled
      copper chill under the crucible, and dropped into water, with the secondary dendrite arm spacing each gives.
   3. How fast Zn and Mg leave the melt under vacuum and under argon at 1 atm.
@@ -58,49 +59,74 @@ def h_gr(T):
     return sum(cp_graphite(25.0 + (T - 25.0) * (i + 0.5) / n) for i in range(n)) * (T - 25.0) / n
 
 
-# Crucible: graphite cup OD 30, ID 22, height 32 with a 4 mm base (fits the 35 mm tube); charge 20 mm x 20 mm
-CRU = dict(od=30e-3, id=22e-3, h=32e-3, base=4e-3, rho_g=1.80)
+def cp_alumina(T):
+    """Alumina: about 0.78 J/g K at 25 C, 1.18 at 700 C (handbook trend; linear fit)."""
+    return 0.78 + 0.40 * (T - 25.0) / 675.0
+
+
+def h_alumina(T):
+    n = 50
+    return sum(cp_alumina(25.0 + (T - 25.0) * (i + 0.5) / n) for i in range(n)) * (T - 25.0) / n
+
+
+# Two new cups, both 32 mm tall with a 4 mm base, for the 35 mm tube.
+#   'bn'      : graphite cup OD 30, ID 22 with a dried BN wash, a 17 g charge in the bore (up to about 20 g of melt)
+#   'alumina' : graphite cup OD 31, ID 26 holding an MTI EQ-CA-D25H25 alumina crucible (OD 25, ID 20, 25 mm tall,
+#               8 ml; a 2 mm base and 3.9 g/cm3 taken), a 15 g charge in the crucible (its limit with 3 mm free)
+CRU = dict(od=30e-3, id=22e-3, h=32e-3, base=4e-3, rho_g=1.80, alumina_g=0.0)
+ALU = dict(od=25e-3, id=20e-3, h=25e-3, base=2e-3, rho=3.9)
+ALU_G = (math.pi / 4 * (ALU["od"] ** 2 - ALU["id"] ** 2) * (ALU["h"] - ALU["base"])
+         + math.pi / 4 * ALU["od"] ** 2 * ALU["base"]) * 1e6 * ALU["rho"]
+CRU_AL = dict(od=31e-3, id=26e-3, h=32e-3, base=4e-3, rho_g=1.80, alumina_g=ALU_G)
+SETUPS = {"bn": CRU, "alumina": CRU_AL}
+CHARGE_G = {"bn": 17.0, "alumina": 15.0}
 EPS_GR = 0.85                      # graphite (estimate; 0.8-0.9 typical)
 H_AR = 10.0                        # W/m2 K, argon natural convection in the tube (estimate)
 G_ROD = 15.0 * math.pi * 0.005 ** 2 / 0.10    # W/K: alumina rod 10 mm x 100 mm, k ~ 15 W/m K (estimate)
 T_SINK = 30.0
 
 
-def crucible_mass_g():
-    c = CRU
+def crucible_mass_g(c=CRU):
     v = math.pi / 4 * (c["od"] ** 2 - c["id"] ** 2) * (c["h"] - c["base"]) + math.pi / 4 * c["od"] ** 2 * c["base"]
     return v * 1e6 * c["rho_g"]
 
 
-def crucible_area():
-    c = CRU
+def crucible_area(c=CRU):
     return math.pi * c["od"] * c["h"] + 2 * math.pi / 4 * c["od"] ** 2
 
 
-def losses(T, extra_G=0.0, T_extra=T_SINK):
-    A = crucible_area()
+def losses(T, extra_G=0.0, T_extra=T_SINK, c=CRU):
+    A = crucible_area(c)
     q_rad = EPS_GR * SIG * A * ((T + 273.15) ** 4 - (T_SINK + 273.15) ** 4)
     q_conv = H_AR * A * (T - T_SINK)
     q_rod = G_ROD * (T - T_SINK)
     return q_rad + q_conv + q_rod + extra_G * (T - T_extra)
 
 
-def heat_up(m_al, P_abs, T_target=750.0, T_m=660.0, dt=0.05):
-    """Integrate enthalpy H(t) of charge + crucible with absorbed power P_abs; returns times to melt and to T_target."""
-    m_gr = crucible_mass_g()
+def heat_up(m_al, P_abs, T_target=750.0, T_m=660.0, dt=0.05, setup="bn"):
+    """Integrate enthalpy H(t) of charge + crucible with absorbed power P_abs; returns times to melt and to T_target.
+    The graphite takes most of the power (75-95 %, induction_em.py) and heats the charge, and the alumina crucible if
+    there is one, by contact and radiation; all of them are lumped at one temperature."""
+    c = SETUPS[setup]
+    m_gr = crucible_mass_g(c)
+    m_ox = c["alumina_g"]
+
+    def h_cup(T):
+        return m_gr * h_gr(T) + m_ox * h_alumina(T)
+
     H, t, T = 0.0, 0.0, 25.0
     t_melt_start = t_melt_end = t_target = None
-    H_m0 = m_al * h_al(T_m) + m_gr * h_gr(T_m)
+    H_m0 = m_al * h_al(T_m) + h_cup(T_m)
     H_m1 = H_m0 + m_al * L_AL
     while t < 3600:
-        H += (P_abs - losses(T)) * dt
+        H += (P_abs - losses(T, c=c)) * dt
         t += dt
         if H < H_m0:
             # invert sensible enthalpy by bisection
             lo, hi = 25.0, T_m
             for _ in range(40):
                 mid = 0.5 * (lo + hi)
-                if m_al * h_al(mid) + m_gr * h_gr(mid) < H:
+                if m_al * h_al(mid) + h_cup(mid) < H:
                     lo = mid
                 else:
                     hi = mid
@@ -113,7 +139,7 @@ def heat_up(m_al, P_abs, T_target=750.0, T_m=660.0, dt=0.05):
             lo, hi = T_m, 1500.0
             for _ in range(40):
                 mid = 0.5 * (lo + hi)
-                if H_m1 + (m_al * CP_LIQ + m_gr * cp_graphite(mid)) * (mid - T_m) < H:
+                if H_m1 + (m_al * CP_LIQ + m_gr * cp_graphite(mid) + m_ox * cp_alumina(mid)) * (mid - T_m) < H:
                     lo = mid
                 else:
                     hi = mid
@@ -121,45 +147,65 @@ def heat_up(m_al, P_abs, T_target=750.0, T_m=660.0, dt=0.05):
             if T >= T_target:
                 t_target = t
                 break
-    return dict(m_al_g=m_al, m_crucible_g=m_gr, P_abs_W=P_abs, t_melt_start_s=t_melt_start, t_melt_end_s=t_melt_end,
-                t_to_750C_s=t_target, E_charge_kJ=m_al * h_al(T_target) / 1e3, E_crucible_kJ=m_gr * h_gr(T_target) / 1e3,
-                hold_power_750C_W=losses(T_target))
+    return dict(setup=setup, m_al_g=m_al, m_crucible_g=m_gr, m_alumina_g=m_ox, P_abs_W=P_abs,
+                t_melt_start_s=t_melt_start, t_melt_end_s=t_melt_end, t_to_750C_s=t_target,
+                E_charge_kJ=m_al * h_al(T_target) / 1e3, E_crucible_kJ=h_cup(T_target) / 1e3,
+                hold_power_750C_W=losses(T_target, c=c))
 
 
-def freeze(m_al, mode, T0=750.0, T_m=660.0, freeze_range=50.0):
+def chill_conductance(setup):
+    """W/K from the charge to a water-cooled copper block under the cup. Every contact is taken at 2000 W/m2 K
+    (estimate). 'bn': the graphite base on the copper, over the cup's base. 'alumina': in series, the charge on the
+    crucible (over the 20 mm charge), 2 mm of alumina at k = 10 W/m K (about its value at 600-700 C; handbook
+    trend), the crucible on the graphite (over its 25 mm base), 4 mm of graphite at k = 70 W/m K (estimate) and the
+    graphite on the copper."""
+    c = SETUPS[setup]
+    A_cup = math.pi / 4 * c["od"] ** 2
+    if setup == "bn":
+        return 2000.0 * A_cup
+    A_ch = math.pi / 4 * 0.020 ** 2
+    A_cr = math.pi / 4 * ALU["od"] ** 2
+    R = (1 / (2000.0 * A_ch) + ALU["base"] / (10.0 * A_ch) + 1 / (2000.0 * A_cr) + c["base"] / (70.0 * A_cup)
+         + 1 / (2000.0 * A_cup))
+    return 1 / R
+
+
+def freeze(m_al, mode, T0=750.0, T_m=660.0, freeze_range=50.0, setup="bn"):
     """Power off; time for the charge to give up its superheat and latent heat. The latent heat is released over a
     freezing range taken as 50 C below T_m (a typical alloy's), so the average cooling rate in the mushy zone is
-    freeze_range / t_f. Modes: 'in crucible' (radiation, argon, rod), 'Cu chill' (crucible base on a water-cooled
-    copper block, contact conductance 2000 W/m2 K: estimate), 'water drop' (crucible dropped into water, effective
-    2000 W/m2 K over the whole crucible: estimate)."""
-    m_gr = crucible_mass_g()
-    A_base = math.pi / 4 * CRU["od"] ** 2
+    freeze_range / t_f. Modes: 'in crucible' (radiation, argon, rod), 'Cu chill' (cup base on a water-cooled
+    copper block, through chill_conductance()), 'water drop' (bare BN-washed cup dropped into water, effective
+    2000 W/m2 K over the whole cup: estimate). The cup, crucible and charge are lumped at one temperature, so the
+    alumina case is optimistic: its charge sits behind the crucible wall."""
+    c = SETUPS[setup]
+    m_gr = crucible_mass_g(c)
+    m_ox = c["alumina_g"]
     extra = 0.0
     if mode == "Cu chill":
-        extra = 2000.0 * A_base
+        extra = chill_conductance(setup)
     elif mode == "water drop":
-        extra = 2000.0 * crucible_area()
+        extra = 2000.0 * crucible_area(c)
     dt = 0.01
     t, T = 0.0, T0
     # superheat
     while T > T_m:
-        C = m_al * CP_LIQ + m_gr * cp_graphite(T)
-        T -= losses(T, extra) / C * dt
+        C = m_al * CP_LIQ + m_gr * cp_graphite(T) + m_ox * cp_alumina(T)
+        T -= losses(T, extra, c=c) / C * dt
         t += dt
     t_start = t
     Lrem = m_al * L_AL
     while Lrem > 0:
         Tm = T_m - freeze_range * (1 - Lrem / (m_al * L_AL))
-        q = losses(Tm, extra)
-        C = m_gr * cp_graphite(Tm) + m_al * cp_al(Tm)
+        q = losses(Tm, extra, c=c)
+        C = m_gr * cp_graphite(Tm) + m_ox * cp_alumina(Tm) + m_al * cp_al(Tm)
         # latent release plus the sensible drop through the range, shared in proportion
         dE = q * dt
         Lrem -= dE * (m_al * L_AL) / (m_al * L_AL + C * freeze_range)
         t += dt
     t_f = t - t_start
     lam2 = 10.0 * t_f ** (1.0 / 3.0)    # um: lambda2 ~ 10 t_f^(1/3) for Al alloys (order of magnitude, estimate)
-    return dict(mode=mode, t_superheat_s=t_start, t_freeze_s=t_f, mushy_cooling_K_s=freeze_range / t_f,
-                sdas_um_estimate=lam2)
+    return dict(setup=setup, mode=mode, chill_W_per_K=extra if mode == "Cu chill" else 0.0, t_superheat_s=t_start,
+                t_freeze_s=t_f, mushy_cooling_K_s=freeze_range / t_f, sdas_um_estimate=lam2)
 
 
 def evaporation(T_c=750.0, area=math.pi * 0.010 ** 2):
@@ -204,10 +250,20 @@ def window_geometry(tube_id=35e-3, f=254.4e-3, pivot_above_focus=0.30, beam_d=5e
 
 if __name__ == "__main__":
     res = dict(source="desktop-lpbf/200w-induction/models/furnace_casting.py",
-               crucible=dict(CRU, mass_g=crucible_mass_g(), outer_area_cm2=crucible_area() * 1e4, eps=EPS_GR),
-               losses_W={f"{T:.0f} C": losses(T) for T in (400.0, 600.0, 660.0, 750.0, 850.0)})
-    res["heat_up"] = [heat_up(m, P) for m in (10.0, 17.0, 30.0) for P in (300.0, 600.0, 1200.0)]
-    res["freeze"] = {m: freeze(17.0, m) for m in ("in crucible", "Cu chill", "water drop")}
+               existing_cup=dict(cavity_id_mm=14.55, cavity_depth_mm=4.5, al_capacity_g=round(
+                   math.pi / 4 * 1.455 ** 2 * 0.45 * 2.70, 1), basis="furnace SI, Fig. S-crucible-dims"),
+               crucible={k: dict(c, mass_g=crucible_mass_g(c), outer_area_cm2=crucible_area(c) * 1e4, eps=EPS_GR)
+                         for k, c in SETUPS.items()},
+               charge_capacity_g=dict(
+                   bn=round(math.pi / 4 * 2.2 ** 2 * 2.2 * 2.37, 1),
+                   alumina=round(math.pi / 4 * 2.0 ** 2 * 2.0 * 2.37, 1),
+                   note="melt at 2.37 g/cm3: 22 mm deep in the 22 mm bore, 20 mm deep in the crucible (3 mm free)"),
+               losses_W={k: {f"{T:.0f} C": losses(T, c=c) for T in (400.0, 600.0, 660.0, 750.0, 850.0)}
+                         for k, c in SETUPS.items()})
+    res["heat_up"] = [heat_up(m, P, setup=su) for su in SETUPS for m in (10.0, CHARGE_G[su])
+                      for P in (300.0, 600.0, 1200.0)]
+    res["freeze"] = {f"{su}, {m}": freeze(CHARGE_G[su], m, setup=su) for su in SETUPS
+                     for m in ("in crucible", "Cu chill", "water drop") if not (su == "alumina" and m == "water drop")}
     res["evaporation_750C"] = evaporation()
     res["laser_down_the_tube"] = window_geometry()
     (OUT / "furnace_casting.json").write_text(json.dumps(res, indent=1))
