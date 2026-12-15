@@ -73,15 +73,15 @@ commit and a line. In the text they are called the lab's records, with the file 
 
   Single layers on a cold plate or a foreign substrate, induction preheat, and LPBF of new compositions at 200 W on a
   25 °C plate are set aside (§6.5).
-- **200 W against 400 W.** The 400 W IPG laser the fast-track plan was drawn around (`parts.csv` L1, OCO
-  Industrial) was still listed at about the 200 W unit's price on 2026-12-15, about $2,500 with freight (§6.6). Its
-  label reads 200–240 V, so it needs a two-pole 208/240 V circuit. CB 154's one two-pole receptacle is planned for
-  the atomizer's heat exchanger, though the heat exchanger may plug into the induction module instead, and Facilities
-  is being asked whether the room has a free one ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md),
-  [used-laser search](../pareto/process/used-lasers/README.md)). In the window model, 400 W opens all eight alloys on
-  a 25 °C plate even through the optics, and 200 W needs a hotter block or thinner layers for the same reach (§3.2,
-  §3.6). For this screen 200 W is enough with a 400 °C block (300 °C if the powder absorbs about 0.20). For LPBF
-  builds 400 W has the margin.
+- **200 W against 400 W.** The 400 W IPG laser the fast-track plan was drawn around (`parts.csv` L1, OCO Industrial)
+  was still listed at about the 200 W unit's price on 2026-12-15, about $2,500 with freight (§6.6). Its label reads
+  200–240 V, so it needs a two-pole 208/240 V circuit. CB 154's one two-pole receptacle is planned for the atomizer's
+  heat exchanger, though the heat exchanger may plug into the induction module instead, and Facilities is being asked
+  whether the room has a free one ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md), [used-laser
+  search](../pareto/process/used-lasers/README.md)). In the window model, 400 W opens all eight alloys on a 25 °C
+  plate at A = 0.20 even through the optics, and 200 W needs a hotter block or thinner layers for the same reach
+  (§3.2, §3.6). For this screen 200 W is enough with a 400 °C block (300 °C if the powder absorbs about 0.20). For
+  LPBF builds 400 W has the margin.
 - **What has to happen first:** a working collection cup (the stock cup repaired, a stopgap, or the lab's B′ steel
   cup, which is designed but not ordered; §2.2), an O₂ leak-or-sensor check, and an aluminum recipe whose powder is
   weighed (§2.2, §8). Absorptivity mapping and the method itself can start on the lab's 250 g of commercial AlSi10Mg
