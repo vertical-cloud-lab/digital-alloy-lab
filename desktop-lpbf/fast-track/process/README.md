@@ -540,7 +540,8 @@ The scanning columns use a 2D thin-plate solve of the element with the first bui
      logged. Then ramp. A 3° head tilt about X (minimum chief ray 4.4–4.9°) is the fallback if the alarm trips; it
      costs ±1.05 mm of focus at the edges of the Ø40 bed (±1.3 mm at the T3 plate's front and back edges). (Issue
      451's second study: 1° gets the melt pool's core return where 3° does, costs ±0.35 mm (±0.45 mm on the T3 plate), and returns 10 W rather than 166–276 W (uncoated slide) if its sign is wrong, so tilt 1° first,
-     and check its sign with the guide beam before any power:
+     turned about the bed (a shim alone, about the head's seat, keeps little of the gain), and check its sign and
+     pivot with the guide beam before any power:
      [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole) and
      [§10.8](../../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes).) Edison suggests asking IPG, with the serial number, whether the
      unit has back-reflection protection.

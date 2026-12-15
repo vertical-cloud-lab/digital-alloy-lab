@@ -1,0 +1,97 @@
+{
+ "note": "core W at 400 W, uncoated slide, smooth pool, worst over the T3 blanks (1 mm grid, 40 shapes, 8 directions, k 0.58/0.86), with and without ftctl's hatch rule; 'about the seat': the head turned about the lens flange (beamline.FLANGE_A above the bed), so its axis meets the bed FLANGE_A x tan(tilt) further toward +y; min_lean_on_blanks_mrad: the least lean of a chief ray against the plate's normal over the blanks, toward +y",
+ "flange_mm": 346.66092715231787,
+ "rows": {
+  "level": {
+   "worst_W": 28.801139944726767,
+   "worst_with_direction_rule_W": 4.09769807396408,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 35.89858818648493,
+    "k 0.72": 44.65108382579614,
+    "k 0.86": 53.30079633156409
+   },
+   "axis_on_bed": [
+    0.0,
+    -30.0
+   ]
+  },
+  "1 deg the right way, about the bed": {
+   "worst_W": 25.85355153571495,
+   "worst_with_direction_rule_W": 1.1080772172381759,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 53.351880706428226,
+    "k 0.72": 62.10437634573944,
+    "k 0.86": 70.75408885150739
+   },
+   "axis_on_bed": [
+    0.0,
+    -30.0
+   ]
+  },
+  "1 deg the right way, about the seat": {
+   "worst_W": 25.79798340910247,
+   "worst_with_direction_rule_W": 2.9788145659007426,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 39.79492715478557,
+    "k 0.72": 45.23812660605255,
+    "k 0.86": 50.61995163447987
+   },
+   "axis_on_bed": [
+    0.0,
+    -23.949011008480184
+   ]
+  },
+  "3 deg the right way, about the bed": {
+   "worst_W": 9.337326360218642,
+   "worst_with_direction_rule_W": 1.2304991716738582,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 88.25846574631483,
+    "k 0.72": 97.01096138562603,
+    "k 0.86": 105.66067389139397
+   },
+   "axis_on_bed": [
+    0.0,
+    -30.0
+   ]
+  },
+  "3 deg the right way, about the seat": {
+   "worst_W": 26.004741807067788,
+   "worst_with_direction_rule_W": 1.4864011067301464,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 47.41785385112408,
+    "k 0.72": 46.22492848152215,
+    "k 0.86": 45.03202024917588
+   },
+   "axis_on_bed": [
+    0.0,
+    -11.832270643746899
+   ]
+  },
+  "1 deg the wrong way, about the bed": {
+   "worst_W": 83.00180896397102,
+   "worst_with_direction_rule_W": 10.277199052509463,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 18.445295666541632,
+    "k 0.72": 27.197791305852846,
+    "k 0.86": 35.84750381162079
+   },
+   "axis_on_bed": [
+    0.0,
+    -30.0
+   ]
+  },
+  "1 deg the wrong way, about the seat": {
+   "worst_W": 31.16261573586569,
+   "worst_with_direction_rule_W": 4.334849587763958,
+   "min_lean_on_blanks_mrad": {
+    "k 0.58": 31.95855300567724,
+    "k 0.72": 44.018666590139965,
+    "k 0.86": 55.92889983802116
+   },
+   "axis_on_bed": [
+    0.0,
+    -36.050988991519816
+   ]
+  }
+ }
+}

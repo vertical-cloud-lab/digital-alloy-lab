@@ -32,6 +32,7 @@ Each script's docstring gives its inputs, its sources and which values are estim
 | [`run_sensitivity.py`](run_sensitivity.py) | How matte a blasted plate must be (RMS slope 0.025–1.2 rad), and how the estimates scale the answer | `out/sensitivity.json` | a few min |
 | [`run_design.py`](run_design.py) | Ranks 200 design combinations (head tilts of 1° and 3° both ways; the 1° pools from `out/wedge.json`'s `design_basis`) by core, cladding, stray light, ghost and cost, as built and by the worse of the two tilt signs (`top_with_sign_error`). Records the changes added one at a time, the ladder-plate and head-tilt cases, each head option for the best design (`head_options`), and the pool under each tilt. | `out/design.json` | about 40 s |
 | [`run_ring.py`](run_ring.py) | A return ring on the port face under the collimator: for bores of Ø10–20, how much of the melt pool's "port and collimator housing" light it takes off the collimator's face and how much still reaches it, whether it stops any light bound for the fiber end, and how much of the forward beam it clips. Its housing totals repeat `cladding.json` and `wedge.json` as a check. Needs `beamline.trace_return`'s `port_h`. | `out/ring.json` | about 5 min |
+| [`run_pivot.py`](run_pivot.py) | Where a head tilt turns: about the bed, as the tracer models it, or about the head's seat (the lens flange, 347 mm up), as a shim alone does. The smooth pool's core return on `run_design.py`'s basis at 1° and 3° the right way and 1° the wrong way, both ways, and the least lean over the blanks. Its bed-pivot rows repeat `design.json` and `wedge.json` as a check | `out/pivot.json` | about 30 s |
 | [`run_thermal.py`](run_thermal.py) | Part temperatures from the stray table as labeled estimates: absorbed watts, heating rates, parked steady-state upper bounds, the ghosts' focus on bare or anodized aluminum, and the box's extra heat. Uses only the standard library. | `out/thermal.json` | < 1 s |
 | [`figures.py`](figures.py) | The seven figures in `../img/`. Pass names to draw only some: `core_map`, `pool_direction`, `pool_ripple`, `stray` (`stray_parts` and `stray_map`), `design` (`design_steps`) or `tilt_sweep`; add `--recompute` with `core_map` to rebuild `out/core_maps.npz`. | `img/*.png` | about 2 min |
 
@@ -42,7 +43,7 @@ P=desktop-lpbf/analysis/optics/back-reflection/sim
 python $P/run_returns.py && python $P/powder.py && python $P/run_pool.py && python $P/run_pool.py --direction
 python $P/run_stray.py && python $P/run_cladding.py && python $P/run_sensitivity.py && python $P/run_pool_ripple.py
 python $P/run_pool_ripple.py --tilt1 && python $P/run_wedge.py
-python $P/run_design.py && python $P/run_ring.py && python $P/run_thermal.py && python $P/figures.py
+python $P/run_design.py && python $P/run_ring.py && python $P/run_pivot.py && python $P/run_thermal.py && python $P/figures.py
 ```
 
 `run_design.py` reads every other table; `figures.py` reads all of them. Most scripts take `--quick` for a coarse

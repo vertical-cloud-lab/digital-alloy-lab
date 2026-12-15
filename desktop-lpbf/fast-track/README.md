@@ -211,7 +211,7 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     returns up to 150 W, and a melt pool scanned outward returns up to 29 W into the core and 32 W into the
     cladding;
   - the beam tube (MK-10) stays bare inside, because the cover slide's ghost focuses on it;
-  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, about half of it on the door.
+  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, nearly half of it on the door.
     If all of it heated the box air, the air would reach 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold
     (`fast_track.py` `heat()`, an upper bound; [§3.5](#35-heat));
   - **worst left** (with the V-coated slide): the melt pool, at 4.65 W into the core and 18 W into the cladding. If
@@ -713,12 +713,14 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      than 100 mm/s, and turns every hatch toward the lens axis
      ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign first:
      the lens exit must swing toward the plate (+y). Then hold one galvo command, with the guide beam over the plate
-     (don't re-aim it after tilting), and mark the spot on a card on the plate and 50 mm higher, head level and then
-     tilted: the tilted head's shift between the two heights, minus the level head's, must be 0.87 mm toward +y at 1°
-     (2.6 mm at 3°)
-     ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
-     Galvo zero lands over the nozzle, not the plate. The wrong sign returns 12 W into the core at 1° and 188–313 W at
-     3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has back-reflection protection,
+     (don't re-aim it after tilting), and mark the spot on a card on the plate and on the card 50 mm higher, head level
+     and then tilted. The spot on the plate sits further toward +y than the one on the raised card; tilted the right
+     way, that offset must grow by 0.87 mm at 1° (2.6 mm at 3°). If it shrinks, the sign is wrong. The head must also
+     turn about the bed, not about its seat: a shim alone moves the axis 6 mm toward the plate at 1° and returns 3.0 W
+     into the core rather than 1.1 W (4.1 W level; uncoated slide). At galvo zero, which lands over the nozzle, the spot on a card on the nozzle's top
+     must land within 0.3 mm of where it did with the head level; if not, move the head back toward −y
+     ([back reflection §10.4 and §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
+     The wrong sign returns 12 W into the core at 1° and 188–313 W at 3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has back-reflection protection,
      and its core and cladding return limits;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
