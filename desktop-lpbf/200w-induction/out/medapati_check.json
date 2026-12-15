@@ -1,0 +1,87 @@
+{
+ "alloy": "AlSi10Mg",
+ "spot_um": 76.1,
+ "medapati_set": {
+  "P_W": 180.0,
+  "v_m_s": 1.2,
+  "layer_um": 20.0,
+  "hatch_um": 110.0
+ },
+ "tang_margin": 0.45,
+ "king_margin": 22.5,
+ "rows": [
+  {
+   "T0_C": 25.0,
+   "A": 0.2,
+   "W_um": 116.5,
+   "D_um": 48.8,
+   "tang_sum": 1.06,
+   "king": 16.04,
+   "Ke": 4.93,
+   "within_tang_limit_1": false,
+   "within_margin": false,
+   "within_king_margin": true
+  },
+  {
+   "T0_C": 25.0,
+   "A": 0.26,
+   "W_um": 135.8,
+   "D_um": 60.4,
+   "tang_sum": 0.766,
+   "king": 20.85,
+   "Ke": 6.41,
+   "within_tang_limit_1": true,
+   "within_margin": false,
+   "within_king_margin": true
+  },
+  {
+   "T0_C": 25.0,
+   "A": 0.3,
+   "W_um": 147.8,
+   "D_um": 67.2,
+   "tang_sum": 0.642,
+   "king": 24.06,
+   "Ke": 7.4,
+   "within_tang_limit_1": true,
+   "within_margin": false,
+   "within_king_margin": false
+  },
+  {
+   "T0_C": 200.0,
+   "A": 0.2,
+   "W_um": 145.8,
+   "D_um": 66.0,
+   "tang_sum": 0.661,
+   "king": 16.04,
+   "Ke": 7.23,
+   "within_tang_limit_1": true,
+   "within_margin": false,
+   "within_king_margin": true
+  },
+  {
+   "T0_C": 200.0,
+   "A": 0.26,
+   "W_um": 170.6,
+   "D_um": 79.7,
+   "tang_sum": 0.479,
+   "king": 20.85,
+   "Ke": 9.39,
+   "within_tang_limit_1": true,
+   "within_margin": false,
+   "within_king_margin": true
+  },
+  {
+   "T0_C": 200.0,
+   "A": 0.3,
+   "W_um": 185.8,
+   "D_um": 87.8,
+   "tang_sum": 0.403,
+   "king": 24.06,
+   "Ke": 10.84,
+   "within_tang_limit_1": true,
+   "within_margin": true,
+   "within_king_margin": false
+  }
+ ],
+ "source": "Medapati et al. 2026, doi:10.2351/7.0001913 (settings as Edison extracted them); absorptivities 0.20 (model), 0.26 and 0.30 (Solyaev et al. 2025, arXiv:2507.23422, Table 3)"
+}

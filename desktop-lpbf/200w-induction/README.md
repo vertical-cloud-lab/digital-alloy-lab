@@ -836,11 +836,13 @@ powder only tells you absorptivity (§6.5).
   and built 10 × 10 × 4 mm cubes on a 200 W One Click Metal machine. The run used 180 W, 1.2 m/s, 20 µm layers and
   0.11 mm hatch. All the cubes were more than 99.3 % dense (the density is from the abstract; the settings are as
   Edison extracted them, [powder review](edison/ua-al-powder-yield/answer.md)). That is a build, not a screen, but
-  it shows the powder route and the power class work together for the reference alloy. Their settings come to about
-  132 mm²/s (1.2 m/s × 0.11 mm), more than the window model allows AlSi10Mg at 20 µm and 200 W on a 25 °C plate
-  (85 mm²/s, with the hatch held to 68 µm) or a 200 °C one (116); it reaches that only at 300 °C
-  ([`out/windows_200w.csv`](out/windows_200w.csv), A = 0.20). So either the model is conservative for AlSi10Mg, the
-  plate was heated, or the settings as Edison extracted them are off. Rank 3's calibration tells which.
+  it shows the powder route and the power class work together for the reference alloy. Their set comes to about
+  132 mm²/s (1.2 m/s × 0.11 mm), past the windows' margin: at 20 µm and 200 W they allow AlSi10Mg 85 mm²/s on a
+  25 °C plate, with the hatch held to 68 µm ([`out/windows_200w.csv`](out/windows_200w.csv)). With the lab's 76 µm
+  spot (Edison's extract gives none for theirs), the model gives the set a Tang sum of 1.06 at A = 0.20 on a 25 °C
+  plate and 0.77 at 0.26, the top of Solyaev's range for ordinary powder (§3.6;
+  [`out/medapati_check.json`](out/medapati_check.json)). So, like Kempen's dense sets (1.01 and 1.11, §3.2), it sits
+  at about Tang's own limit of 1, well past the 0.45 margin the windows keep for an unknown absorptivity.
 - **One layer misses what stacking does:** lack of fusion between layers, heat build-up, in-situ aging, residual
   stress and liquation in reheated layers. Pads of 3–10 layers catch part of it. Rank crack resistance on pads, not
   on single tracks: Del Guercio et al. (2024, §6.2) saw single tracks stay crack-free at settings where LPBF cubes
@@ -1451,6 +1453,7 @@ time (EB 117) for the top plate, the frames and the hot block.
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
 | [`models/atomizer_powder.py`](models/atomizer_powder.py) | Grams of powder per rePOWDER run in LPBF and other size cuts, from published aluminum distributions moved to the lab's 40 kHz; Lang's droplet size; how much powder each test needs | `out/atomizer_powder.json` | The split lognormal passes through each source's D10, D50 and D90 exactly. Lang's 60 to 40 kHz factor of 1.31 against AMAZEMET's own d50 ranges, 1.29–1.33. The lab's own bronze D50 is 2.2× Lang's, inside Singh's 1.5–2.8× (`lab_bronze_check`). Each sieve cut's d50 is mapped onto Solyaev 2025's absorptivity by d50 (`sieved_cut_absorptivity`, an estimate) |
+| [`models/medapati_check.py`](models/medapati_check.py) | Medapati 2026's dense AlSi10Mg set (180 W, 1.2 m/s, 20 µm, 0.11 mm hatch) run through the window model at A = 0.20–0.30 on 25 and 200 °C plates | `out/medapati_check.json` | Tang sum 1.06 at A = 0.20 and 0.77 at 0.26 (25 °C), alongside Kempen's 1.01–1.11 (§3.2, §6.1) |
 | [`models/repowder_casting.py`](models/repowder_casting.py) | Freezing a charge in the rePOWDER's crucible (route A), pouring into a chill mold (route B), pour rates through each nozzle, and the heat a run puts into the chamber | `out/repowder_casting.json` | Heat loss bracketed against the 3.9 kW the generator held at 1300 °C; a 19 mm chill rod against Khajeh 2011's castings; the orifice against the measured pours of Al (0.8 g/s or more) and bronze (5.1 g/s) (§4) |
 | [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`. By mode: `compare400` gives `windows_200_vs_400.csv`; `trapp` gives `trapp_onset.json`; `delivered` gives `windows_delivered.csv`; `margins` gives `windows_margins.csv`, `kempen_check.json` and `martucci_check.json`; `hotlayer` gives `windows_hot_layers.csv` (single powder layers on a 25–400 °C block, §3.6) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai's depth and width within 0.5 % (length 1.2 %); a 1.5× grid moves depth and width by under 1 % (length 1.1 %); every case converged to 0.05 K |
@@ -1460,7 +1463,8 @@ time (EB 117) for the top plate, the frames and the hot block.
 | [`models/plots.py`](models/plots.py) | The eight figures; this round added the single-layer windows (§3.6) and the powder per run (§5) | `img/*.png` | Viewed; palette from the dataviz rules, the three categorical colors checked with its validator |
 
 **How to run them.** Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib.
-- `python models/atomizer_powder.py` and `python models/repowder_casting.py` take a few seconds each.
+- `python models/atomizer_powder.py`, `python models/repowder_casting.py` and `python models/medapati_check.py` take
+  a few seconds each.
 - `python models/meltpool_200w.py` takes about 100 s from an empty cache. Its modes then reuse that cache:
   `hotlayer` takes about 12 s, and `compare400`, `delivered`, `margins` and `trapp` 1–3 s each.
 - `python models/fd_check.py` takes about 4 min, and `python models/fd_check.py sections` about 30 s.
