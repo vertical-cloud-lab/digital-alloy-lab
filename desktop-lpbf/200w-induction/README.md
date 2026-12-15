@@ -673,9 +673,9 @@ safety kit's powder items, and the A = 0.20 powder fit.
   45 kHz, with L ≈ 0.30 µH. It could put 1.9–2.5 kW into the plate before the generator hits its 6 kW limit, if it
   could be tuned (problem 2 below).
 - Holding 400 °C takes 33–35 W into the plate. Under a laser plan of 80 W absorbed (25 tracks, 9 pads, then 10 passes
-  over one pad; 80 W is 0.4 of 200 W, an upper bound, since bare Al absorbs 0.05–0.20), the thermocouple stays within
-  398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top surface peaks at 447 °C
-  during the repeated passes.
+  over one pad; 80 W is 0.4 of 200 W, an upper bound, since the models take bare Al at 0.05–0.20, §3.1), the
+  thermocouple stays within 398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top
+  surface peaks at 447 °C during the repeated passes.
 - Heat concentrates at the plate's rim (the edge effect), as the profile shows.
 
 ![Induction-held plate temperature and power under the laser plan](img/induction-plate-hold.png)
