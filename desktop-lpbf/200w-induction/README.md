@@ -20,11 +20,12 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
   ([sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md)) and at 06:11 UTC on 2026-12-15
-  ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md)). With freight it comes to about $2,500, the same as
-  L1b ([`parts.csv`](../fast-track/parts.csv)). In the same window model, 400 W opens all eight alloys on a 25 °C
-  plate at powder absorptivity 0.20, at 73–85 mm²/s, and seven at 0.15; 200 W opens four and one
-  ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO before buying L1b.** Everything below also
-  runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
+  ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md)). OCO had also relisted it on eBay with 30-day
+  returns, which the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at 04:12 UTC the same
+  day. With freight it comes to about $2,500, the same as L1b ([`parts.csv`](../fast-track/parts.csv)). In the same
+  window model, 400 W opens all eight alloys on a 25 °C plate at powder absorptivity 0.20, at 73–85 mm²/s, and seven
+  at 0.15; 200 W opens four and one ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO before
+  buying L1b.** Everything below also runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
 - **Absorptivity decides it, and nobody has measured it on the lab's alloys.** Measured values for Al surfaces near 1
   µm run from 0.08 to about 0.20 ([§3.2a](#32a-what-absorptivity-has-been-measured-near-the-lasers-wavelength)). That
   spread alone opens or closes the thin windows, so any 200 W plan starts by measuring it.
@@ -549,9 +550,14 @@ thermocouple.
 **Safety**
 - **Laser:** the Class 4 beam stays inside a Class 1 box with an interlocked lid (E1, S1, S5), as in the fast-track
   [safety kit](../fast-track/day0/safety-equipment.md), with LG1 eyewear for alignment and the LSO's approval first.
-  Aluminum absorbs only 5–20 % of the beam (§3) and reflects the rest. Tilt or bead-blast buttons so the mirror
-  reflection misses the head. The fast-track work found that at 400 W a polished plate could send up to about 256 W
-  of its 342 W reflection back onto the scan mirrors ([`fast-track/README.md`](../fast-track/README.md)).
+  Aluminum absorbs only 5–20 % of the beam (§3) and reflects the rest, and light that comes back up the beam path can
+  damage the fiber laser itself. The lab's [back-reflection study](../analysis/optics/back-reflection/README.md)
+  (#454) found that at 400 W a polished plate square to the beam sends 309–357 W back into the lens. At the nearest
+  scanned point, a ground or as-machined face puts about 0.2–2 W into the fiber's core and a bead-blasted one about
+  0.04 W, and even a smooth conduction-mode pool may return up to 0.2–2 W (its upper-bound estimate). So bead-blast
+  every button face and calorimetry disk, never lase a ground or polished face, tilt only in the directions that study
+  gives, check the laser's back-reflection status bit before arming, and start each test with 50 W lines, never
+  parking the beam.
 - **Fume:** remelting Al, Mg and Zn makes a fine condensate. Run argon cover (G1–G3) and exhaust through the HEPA
   (G4).
 - **Molten aluminum (furnace):** molten Al that meets water can explode as steam. Dry and preheat charges, tools and
@@ -708,8 +714,9 @@ wins.
   at about $2,000, "1 in stock · ready to ship", with a 30-day guarantee, at 06:11 UTC on 2026-12-15
   ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md), as the 2026-12-11
   [sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md) was). With freight that's about $2,500
-  (parts.csv L1), the price of L1b. Its eBay listing ended "because the item is no longer available", so the store
-  page may lag; confirm by phone, and buy L1b only if L1 is gone.
+  (parts.csv L1), the price of L1b. Its first eBay listing ended on 2026-12-06, but OCO relisted the same unit (serial
+  15012220) with "30-Day Returns", as the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at
+  04:12 UTC on 2026-12-15. Confirm by phone, and buy L1b only if L1 is gone.
 - **What 400 W opens.** The same window search (76 µm spot, 30 µm layers) opens all eight alloys on a 25 °C plate at
   powder absorptivity 0.20, at 73–85 mm²/s, where 200 W opens four (AlSi10Mg, 7075, 2024 and Al-Mg) at 31–54 mm²/s. At
   0.15 it opens seven of eight, all but pure Al, where 200 W opens only AlSi10Mg. On a 200 °C plate it opens all eight
@@ -718,9 +725,9 @@ wins.
   ([`out/windows_200_vs_400.csv`](out/windows_200_vs_400.csv); `python models/meltpool_200w.py compare400`). Turned
   down, it runs every test in this README.
 - **Safety and time.** The same Class 4 controls as at 200 W: the enclosure, window and interlocks in
-  [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W. A polished plate at 400 W could send up to
-  about 256 W back onto the scan mirrors (§5.1), so tilt or bead-blast every target. First results come as fast as
-  rank 1's, since only the laser changes.
+  [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W. A polished plate square to the beam at 400 W
+  sends 309–357 W back into the lens, and the fiber laser is what's at risk, so bead-blast every target and follow the
+  back-reflection study's tilt rules (§5.1). First results come as fast as rank 1's, since only the laser changes.
 - In the model, a 400 W laser on a 200 °C plate makes the same pool as 200 W on a plate at (T_liq + 200 °C)/2, about
   390–430 °C, and §3.4a confirms it within 5 % with temperature-dependent properties. So what the screen learns
   about pool size on the hot block carries over to a 400 W machine. Cooling rates don't carry over: the 400 W pool
@@ -770,7 +777,7 @@ trusting the screen.
 | Weeks (estimate) | Furnace | Laser station | Decision |
 |---|---|---|---|
 | 0–2 | Buy the casting kit and machine the new graphite cups, as the furnace's own cup was machined in-house. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot: AlSi10Mg, 6061, 7075, 1100; and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si from an Al-20Si master alloy and 1100. Section them; ICP-MS and porosity | Phone OCO; order L1 (400 W) or, if it's gone, L1b, and the rest of the station; start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
-| 2–6 | Cast the first new compositions (Al-Zr, Al-Mn-Cr-Zr, Al-Ce, lean Al-Mg-Si), two buttons each. Record a thermocouple cooling curve for each | Laser checks (power with L9, focus ladder on bare 6061, rung 1); build the hot block | Laser passes its checks inside the return window? |
+| 2–6 | Cast the first new compositions (Al-Zr, Al-Mn-Cr-Zr, Al-Ce, lean Al-Mg-Si), two buttons each. Record a thermocouple cooling curve for each | Laser checks (power with L9, focus ladder on bead-blasted 6061 tilted as the back-reflection study says, rung 1); build the hot block | Laser passes its checks inside the return window? |
 | 4–8 | Age the reference tracks in the furnace: 150–400 °C, thermocouple control | Reference matrix: tracks at 0.1–1.0 m/s and 5 × 5 mm pads at 25 °C, 200 °C and T0*. Calorimetric absorptivity on each button | Does the screen reproduce the known LPBF ranking? Measured A against the model? |
 | 8–12 | Cast the next round from what the first one ranks | Matrix on 6–10 new compositions; SEM/EBSD and microhardness at BYU | Pick 2–3 compositions for atomizing and LPBF at 400–500 W |
 
@@ -781,12 +788,12 @@ trusting the screen.
   m/s ones pass the keyhole margin in most alloys and are read for keyhole pores, not cracks) and 3 pads. Give each
   plate temperature its own slice of the button, or its own button: heating a face to 200 °C or T0* would age the
   tracks already made on it at 25 °C;
-- a 10 mm disk 0.5–0.6 mm thick for calorimetry, sliced from the button. Use Trapp's method as Edison's
-  [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina holder, two 76 µm
-  type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a back-extrapolated temperature. It
-  had about 8 % uncertainty, measured on pure copper rather than aluminum (Gargalis et al. 2021,
-  [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and A =
-  0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disk by about 2 K (calculation);
+- a 10 mm disk 0.5–0.6 mm thick for calorimetry, sliced from the button and bead-blasted like its face. Use Trapp's
+  method as Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina
+  holder, two 76 µm type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a
+  back-extrapolated temperature. It had about 8 % uncertainty, measured on pure copper rather than aluminum (Gargalis
+  et al. 2021, [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W,
+  0.5 m/s and A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disk by about 2 K (calculation);
 - then section across the tracks and pads: width, depth, cracks per mm of track and per mm² of pad (five sections with
   five 1 mm lines each, as Hyer et al. 2021 counted), pores (keyhole, at intermetallics, and gas, counted apart), cell
   size, and HV0.05 as lased and aged;
@@ -901,8 +908,8 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
-- OCO wasn't phoned. L1's eBay listing ended "because the item is no longer available", so its store page may lag
-  (§5.5).
+- OCO wasn't phoned, so L1's availability rests on its eBay relisting (04:12 UTC, #449) and its store page (06:11
+  UTC), both on 2026-12-15. The store page now shows the runner a bot check, so it wasn't read again (§5.5).
 - No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it tested
   whether a thin alumina crucible survives heating and cooling far faster than its rated 5 °C/min.
 - No vendor quotes. Casting-kit, heater and pyrometer prices are list prices from search results or estimates, and
