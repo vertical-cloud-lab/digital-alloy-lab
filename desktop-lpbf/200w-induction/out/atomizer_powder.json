@@ -1,0 +1,456 @@
+{
+ "inputs": {
+  "psds": {
+   "pure Al, 60 kHz (Singh 2025)": {
+    "d": [
+     42.0,
+     70.0,
+     159.0
+    ],
+    "basis": "arXiv 2510.06446 Table 1; rePOWDER-type induction module, BN-coated graphite crucible, CFC plate, 60 kHz"
+   },
+   "Al-13Si, 60 kHz (Singh 2025)": {
+    "d": [
+     44.0,
+     80.0,
+     162.0
+    ],
+    "basis": "arXiv 2510.06446 Table 1"
+   },
+   "Al-33Cu, 60 kHz (Singh 2025)": {
+    "d": [
+     45.0,
+     91.0,
+     194.0
+    ],
+    "basis": "arXiv 2510.06446 Table 1"
+   },
+   "Al-33Mg, 60 kHz (Singh 2025)": {
+    "d": [
+     66.0,
+     128.0,
+     230.0
+    ],
+    "basis": "arXiv 2510.06446 Table 1"
+   },
+   "pure Al, 60 kHz, 60 % power (Priyadarshi 2024)": {
+    "d": [
+     18.2,
+     31.8,
+     59.1
+    ],
+    "basis": "doi:10.1016/j.addma.2024.104033 Table A3 (volume); 250 g granules, graphite crucible, induction, 800 C, 0.5 mm nozzle, 200 mbar pour, CF plate"
+   },
+   "pure Al, 60 kHz, 75 % power (Priyadarshi 2024)": {
+    "d": [
+     18.0,
+     32.4,
+     64.4
+    ],
+    "basis": "as above, Table A3"
+   },
+   "pure Al, 60 kHz, 100 % power (Priyadarshi 2024)": {
+    "d": [
+     21.3,
+     41.7,
+     82.8
+    ],
+    "basis": "as above, Table A3"
+   },
+   "AlSi12, 35 kHz arc-wire (Yankin 2025), finest set": {
+    "d": [
+     38.7,
+     52.3,
+     66.4
+    ],
+    "basis": "doi:10.1038/s41598-025-06086-7, ranges over seven sets; not a rePOWDER"
+   },
+   "AlSi12, 35 kHz arc-wire (Yankin 2025), coarsest set": {
+    "d": [
+     44.7,
+     54.7,
+     72.7
+    ],
+    "basis": "as above"
+   }
+  },
+  "singh_yield_sub300": [
+   0.8,
+   0.9
+  ],
+  "priyadarshi_yield": [
+   0.8,
+   0.8
+  ],
+  "cuts_um": {
+   "15-63": [
+    15.0,
+    63.0
+   ],
+   "20-63": [
+    20.0,
+    63.0
+   ],
+   "15-45": [
+    15.0,
+    45.0
+   ],
+   "under 45": [
+    0.0,
+    45.0
+   ],
+   "45-106 (DED-type)": [
+    45.0,
+    106.0
+   ]
+  },
+  "sigma_al": 0.87,
+  "sigma_range": [
+   0.8,
+   0.91
+  ],
+  "rho_al_liq": 2375.0,
+  "vendor_d50_um": {
+   "20.0": [
+    80.0,
+    100.0
+   ],
+   "40.0": [
+    45.0,
+    60.0
+   ],
+   "60.0": [
+    35.0,
+    45.0
+   ]
+  },
+  "packing": 0.5,
+  "rho_solid": 2.7,
+  "charges": {
+   "placeholder 200 g Al charge": {
+    "g": 200.0,
+    "basis": "placeholder until the lab's crucible data are read"
+   }
+  }
+ },
+ "fraction_of_powder_in_cut": {
+  "pure Al, 60 kHz (Singh 2025)": {
+   "15-63": 0.396,
+   "20-63": 0.395,
+   "15-45": 0.134,
+   "under 45": 0.134,
+   "45-106 (DED-type)": 0.608,
+   "sigma_lo": 0.399,
+   "sigma_hi": 0.64
+  },
+  "Al-13Si, 60 kHz (Singh 2025)": {
+   "15-63": 0.304,
+   "20-63": 0.303,
+   "15-45": 0.109,
+   "under 45": 0.109,
+   "45-106 (DED-type)": 0.587,
+   "sigma_lo": 0.466,
+   "sigma_hi": 0.551
+  },
+  "Al-33Cu, 60 kHz (Singh 2025)": {
+   "15-63": 0.251,
+   "20-63": 0.249,
+   "15-45": 0.099,
+   "under 45": 0.1,
+   "45-106 (DED-type)": 0.502,
+   "sigma_lo": 0.549,
+   "sigma_hi": 0.591
+  },
+  "Al-33Mg, 60 kHz (Singh 2025)": {
+   "15-63": 0.085,
+   "20-63": 0.085,
+   "15-45": 0.022,
+   "under 45": 0.022,
+   "45-106 (DED-type)": 0.336,
+   "sigma_lo": 0.517,
+   "sigma_hi": 0.457
+  },
+  "pure Al, 60 kHz, 60 % power (Priyadarshi 2024)": {
+   "15-63": 0.879,
+   "20-63": 0.778,
+   "15-45": 0.721,
+   "under 45": 0.764,
+   "45-106 (DED-type)": 0.23,
+   "sigma_lo": 0.435,
+   "sigma_hi": 0.484
+  },
+  "pure Al, 60 kHz, 75 % power (Priyadarshi 2024)": {
+   "15-63": 0.846,
+   "20-63": 0.746,
+   "15-45": 0.683,
+   "under 45": 0.73,
+   "45-106 (DED-type)": 0.256,
+   "sigma_lo": 0.459,
+   "sigma_hi": 0.536
+  },
+  "pure Al, 60 kHz, 100 % power (Priyadarshi 2024)": {
+   "15-63": 0.754,
+   "20-63": 0.699,
+   "15-45": 0.531,
+   "under 45": 0.557,
+   "45-106 (DED-type)": 0.403,
+   "sigma_lo": 0.524,
+   "sigma_hi": 0.535
+  },
+  "AlSi12, 35 kHz arc-wire (Yankin 2025), finest set": {
+   "15-63": 0.841,
+   "20-63": 0.841,
+   "15-45": 0.261,
+   "under 45": 0.261,
+   "45-106 (DED-type)": 0.739,
+   "sigma_lo": 0.235,
+   "sigma_hi": 0.186
+  },
+  "AlSi12, 35 kHz arc-wire (Yankin 2025), coarsest set": {
+   "15-63": 0.738,
+   "20-63": 0.738,
+   "15-45": 0.108,
+   "under 45": 0.108,
+   "45-106 (DED-type)": 0.891,
+   "sigma_lo": 0.158,
+   "sigma_hi": 0.222
+  }
+ },
+ "lang_d50_um": {
+  "20 kHz": {
+   "d50": 96.7,
+   "d50_range": [
+    94.0,
+    98.2
+   ],
+   "vendor_d50": [
+    80.0,
+    100.0
+   ]
+  },
+  "35 kHz": {
+   "d50": 66.6,
+   "d50_range": [
+    64.8,
+    67.6
+   ],
+   "vendor_d50": null
+  },
+  "40 kHz": {
+   "d50": 60.9,
+   "d50_range": [
+    59.2,
+    61.8
+   ],
+   "vendor_d50": [
+    45.0,
+    60.0
+   ]
+  },
+  "60 kHz": {
+   "d50": 46.5,
+   "d50_range": [
+    45.2,
+    47.2
+   ],
+   "vendor_d50": [
+    35.0,
+    45.0
+   ]
+  },
+  "80 kHz": {
+   "d50": 38.4,
+   "d50_range": [
+    37.3,
+    39.0
+   ],
+   "vendor_d50": null
+  }
+ },
+ "singh_d50_over_lang_60khz": {
+  "pure Al, 60 kHz (Singh 2025)": 1.51,
+  "Al-13Si, 60 kHz (Singh 2025)": 1.72,
+  "Al-33Cu, 60 kHz (Singh 2025)": 1.96,
+  "Al-33Mg, 60 kHz (Singh 2025)": 2.75
+ },
+ "grams_per_run": {
+  "placeholder 200 g Al charge": {
+   "pure Al, 60 kHz (Singh 2025)": {
+    "15-63": [
+     63.3,
+     71.2
+    ],
+    "20-63": [
+     63.2,
+     71.1
+    ],
+    "15-45": [
+     21.4,
+     24.1
+    ],
+    "under 45": [
+     21.4,
+     24.1
+    ],
+    "45-106 (DED-type)": [
+     97.2,
+     109.4
+    ]
+   },
+   "Al-13Si, 60 kHz (Singh 2025)": {
+    "15-63": [
+     48.7,
+     54.7
+    ],
+    "20-63": [
+     48.4,
+     54.5
+    ],
+    "15-45": [
+     17.4,
+     19.5
+    ],
+    "under 45": [
+     17.4,
+     19.6
+    ],
+    "45-106 (DED-type)": [
+     93.9,
+     105.6
+    ]
+   },
+   "Al-33Cu, 60 kHz (Singh 2025)": {
+    "15-63": [
+     40.2,
+     45.2
+    ],
+    "20-63": [
+     39.8,
+     44.8
+    ],
+    "15-45": [
+     15.9,
+     17.9
+    ],
+    "under 45": [
+     16.0,
+     18.0
+    ],
+    "45-106 (DED-type)": [
+     80.3,
+     90.3
+    ]
+   },
+   "Al-33Mg, 60 kHz (Singh 2025)": {
+    "15-63": [
+     13.6,
+     15.3
+    ],
+    "20-63": [
+     13.6,
+     15.3
+    ],
+    "15-45": [
+     3.4,
+     3.9
+    ],
+    "under 45": [
+     3.4,
+     3.9
+    ],
+    "45-106 (DED-type)": [
+     53.8,
+     60.5
+    ]
+   },
+   "pure Al, 60 kHz, 60 % power (Priyadarshi 2024)": {
+    "15-63": [
+     140.7,
+     140.7
+    ],
+    "20-63": [
+     124.5,
+     124.5
+    ],
+    "15-45": [
+     115.4,
+     115.4
+    ],
+    "under 45": [
+     122.2,
+     122.2
+    ],
+    "45-106 (DED-type)": [
+     36.8,
+     36.8
+    ]
+   },
+   "pure Al, 60 kHz, 75 % power (Priyadarshi 2024)": {
+    "15-63": [
+     135.4,
+     135.4
+    ],
+    "20-63": [
+     119.4,
+     119.4
+    ],
+    "15-45": [
+     109.4,
+     109.4
+    ],
+    "under 45": [
+     116.8,
+     116.8
+    ],
+    "45-106 (DED-type)": [
+     41.0,
+     41.0
+    ]
+   },
+   "pure Al, 60 kHz, 100 % power (Priyadarshi 2024)": {
+    "15-63": [
+     120.7,
+     120.7
+    ],
+    "20-63": [
+     111.9,
+     111.9
+    ],
+    "15-45": [
+     85.0,
+     85.0
+    ],
+    "under 45": [
+     89.1,
+     89.1
+    ],
+    "45-106 (DED-type)": [
+     64.4,
+     64.4
+    ]
+   }
+  }
+ },
+ "test_powder_g": {
+  "one 60 um spread layer on a 20 x 20 mm hot-block face": {
+   "g": 0.032,
+   "basis": "400 mm2 x 60 um x 0.5 x 2.7"
+  },
+  "one 60 um spread layer on a 25 mm round face": {
+   "g": 0.04,
+   "basis": "491 mm2 x 60 um x 0.5 x 2.7"
+  },
+  "powder pile a hand spreader pushes across a 25 mm face (5-10x the layer, estimate)": {
+   "g": 0.5,
+   "basis": "estimate"
+  },
+  "a 10 mm calorimetry cup filled 1 mm deep": {
+   "g": 0.106,
+   "basis": "78.5 mm2 x 1 mm x 0.5 x 2.7"
+  },
+  "FT-1's 25 mm sleeve, one load (fast-track README)": {
+   "g": 15.0,
+   "basis": "desktop-lpbf/fast-track/README.md: a 25 mm sleeve takes 15 g loads"
+  }
+ }
+}

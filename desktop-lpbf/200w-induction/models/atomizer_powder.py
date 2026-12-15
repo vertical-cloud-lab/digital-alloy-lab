@@ -6,7 +6,11 @@ Inputs, each with its basis (also written to the JSON):
     Hopkins) ran pure Al, Al-13Si, Al-33Cu and Al-33Mg on an AMAZEMET induction module with a BN-coated graphite
     crucible, a stopper ("sealing rod") and an overpressure pour onto a carbon-fiber-composite plate on a 60 kHz
     sonotrode. They report D10/D50/D90 by laser diffraction after sieving off particles and flakes over 300 um, and
-    "approximately 80-90 % by weight" of the run under 300 um. Yankin et al. 2025 (Sci. Rep.,
+    "approximately 80-90 % by weight" of the run under 300 um. Priyadarshi et al. 2024 (Addit. Manuf. 83, 104033,
+    doi:10.1016/j.addma.2024.104033; AMAZEMET co-authors; the paper doesn't name the machine model) melted 250 g of
+    99.9 % Al granules by induction in a graphite crucible at 800 C under argon, poured through a 0.5 mm nozzle at a
+    200 mbar differential (about 50 cm3/min) onto a carbon-fiber plate at 60 kHz, and report Dv10/Dv50/Dv90 at 60, 75
+    and 100 % input power and a yield that "consistently exceeded 80%". Yankin et al. 2025 (Sci. Rep.,
     doi:10.1038/s41598-025-06086-7) atomized AlSi12 wire with an arc on a 35 kHz ATO Lab+ (not a rePOWDER): D10
     38.7-44.7, D50 52.3-54.7, D90 66.4-72.7 um over seven parameter sets.
   - AMAZEMET's own d50 by sonotrode frequency (rePOWDER page, read 2026-12-15): 20 kHz 80-100 um, 40 kHz 45-60 um,
@@ -66,11 +70,21 @@ PSDS = {
     "Al-13Si, 60 kHz (Singh 2025)": dict(d=(44.0, 80.0, 162.0), basis="arXiv 2510.06446 Table 1"),
     "Al-33Cu, 60 kHz (Singh 2025)": dict(d=(45.0, 91.0, 194.0), basis="arXiv 2510.06446 Table 1"),
     "Al-33Mg, 60 kHz (Singh 2025)": dict(d=(66.0, 128.0, 230.0), basis="arXiv 2510.06446 Table 1"),
+    "pure Al, 60 kHz, 60 % power (Priyadarshi 2024)": dict(d=(18.2, 31.8, 59.1), basis="doi:10.1016/j.addma.2024."
+                                                           "104033 Table A3 (volume); 250 g granules, graphite crucible, "
+                                                           "induction, 800 C, 0.5 mm nozzle, 200 mbar pour, CF plate"),
+    "pure Al, 60 kHz, 75 % power (Priyadarshi 2024)": dict(d=(18.0, 32.4, 64.4), basis="as above, Table A3"),
+    "pure Al, 60 kHz, 100 % power (Priyadarshi 2024)": dict(d=(21.3, 41.7, 82.8), basis="as above, Table A3"),
     "AlSi12, 35 kHz arc-wire (Yankin 2025), finest set": dict(d=(38.7, 52.3, 66.4), basis="doi:10.1038/s41598-025-"
                                                               "06086-7, ranges over seven sets; not a rePOWDER"),
     "AlSi12, 35 kHz arc-wire (Yankin 2025), coarsest set": dict(d=(44.7, 54.7, 72.7), basis="as above"),
 }
 SINGH_YIELD_SUB300 = (0.80, 0.90)    # "approximately 80-90 % by weight" under 300 um (Singh 2025, section 2.1)
+# Priyadarshi 2024, section 2.3: "The yield from each process consistently exceeded 80%" (250 g charges, pure Al).
+# Their PSD (Fig. 15) ends near 140 um, so the whole yield is treated as the powder the distribution describes.
+PRIYADARSHI_YIELD = (0.80, 0.80)
+# Which yield goes with which distribution when grams per run are computed.
+YIELD_FOR = {"Singh": SINGH_YIELD_SUB300, "Priyadarshi": PRIYADARSHI_YIELD}
 
 CUTS_UM = {"15-63": (15.0, 63.0), "20-63": (20.0, 63.0), "15-45": (15.0, 45.0), "under 45": (0.0, 45.0),
            "45-106 (DED-type)": (45.0, 106.0)}
@@ -118,6 +132,7 @@ def per_run(charge_g, psd, yield_sub300):
 
 def main(charges):
     out = dict(inputs=dict(psds={k: v for k, v in PSDS.items()}, singh_yield_sub300=SINGH_YIELD_SUB300,
+                           priyadarshi_yield=PRIYADARSHI_YIELD,
                            cuts_um=CUTS_UM, sigma_al=SIGMA_AL, sigma_range=SIGMA_RANGE, rho_al_liq=RHO_AL_LIQ,
                            vendor_d50_um=VENDOR_D50, packing=PACK, rho_solid=RHO_SOLID, charges=charges))
     fr = {}
@@ -137,11 +152,12 @@ def main(charges):
     for cname, c in charges.items():
         runs[cname] = {}
         for name in PSDS:
-            if "Singh" not in name:
+            src = next((k for k in YIELD_FOR if k in name), None)
+            if src is None:          # Yankin's arc-wire runs give no yield per charge
                 continue
             s = SplitLogNormal(*PSDS[name]["d"])
-            lo = per_run(c["g"], s, SINGH_YIELD_SUB300[0])
-            hi = per_run(c["g"], s, SINGH_YIELD_SUB300[1])
+            lo = per_run(c["g"], s, YIELD_FOR[src][0])
+            hi = per_run(c["g"], s, YIELD_FOR[src][1])
             runs[cname][name] = {cut: [lo[cut], hi[cut]] for cut in CUTS_UM}
     out["grams_per_run"] = runs
     out["test_powder_g"] = {k: dict(g=round(v[0], 3), basis=v[1]) for k, v in TESTS.items()}

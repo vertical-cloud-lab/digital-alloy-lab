@@ -1,0 +1,333 @@
+{
+ "inputs": {
+  "L_al": 397.0,
+  "cp_liq": 1.18,
+  "T_liq": 640.0,
+  "T_sol": 600.0,
+  "rho_graphite": 1.8,
+  "lab_crucible": {
+   "cc": 225.0,
+   "id_mm": 57.0,
+   "inner_height_mm": 95.0,
+   "rod_od_mm": 12.6,
+   "max_al_g": 499.0,
+   "basis": "atomizer-charge/README.md (claude/issue-222-20260925-0343): bore 57 mm, 81 mm straight bore and 102 mm rim to apex (95 mm used as the mean depth), rod 12.6 mm, 499 g of Al to the rim; scaled from GU500 Fig. 61"
+  },
+  "wall_mm": 8.0,
+  "base_mm": 15.0,
+  "eps_graphite": 0.8,
+  "k_sleeve": 0.15,
+  "sleeve_mm": 10.0,
+  "T_open": 400.0,
+  "T_handle": 100.0,
+  "h_chill": [
+   300.0,
+   1000.0,
+   3000.0
+  ],
+  "nov13": {
+   "charge_g": 815.989,
+   "T_pour_C": 1300.0,
+   "basis": "atomizer-runs/runs.csv (claude/issue-219-20261125-2156), 2026-11-13: C63000, 815.989 g, melt 1300 C, 5 min hold"
+  }
+ },
+ "A_freeze_in_crucible": {
+  "225 cm3 (the lab's)": {
+   "geometry": {
+    "id_mm": 57.0,
+    "inner_height_mm": 95.0,
+    "od_mm": 73.0,
+    "graphite_g": 392.0,
+    "outer_area_m2": 0.02941
+   },
+   "100 g, bare": {
+    "t_freeze_start_min": 1.5,
+    "t_freeze_end_min": 2.9,
+    "local_freezing_time_s": 78.0,
+    "sdas_um": 43.0,
+    "t_to_400C_min": 7.0,
+    "t_to_100C_min": 46.0,
+    "q_loss_at_700C_W": 1224.0,
+    "slug_height_mm": 15.0
+   },
+   "100 g, insulated": {
+    "t_freeze_start_min": 5.8,
+    "t_freeze_end_min": 9.8,
+    "local_freezing_time_s": 236.0,
+    "sdas_um": 62.0,
+    "t_to_400C_min": 19.0,
+    "t_to_100C_min": 48.0,
+    "q_loss_at_700C_W": 334.0,
+    "slug_height_mm": 15.0
+   },
+   "169 g, bare": {
+    "t_freeze_start_min": 1.7,
+    "t_freeze_end_min": 3.6,
+    "local_freezing_time_s": 114.0,
+    "sdas_um": 48.0,
+    "t_to_400C_min": 9.0,
+    "t_to_100C_min": 53.0,
+    "q_loss_at_700C_W": 1224.0,
+    "slug_height_mm": 26.0
+   },
+   "169 g, insulated": {
+    "t_freeze_start_min": 6.5,
+    "t_freeze_end_min": 12.2,
+    "local_freezing_time_s": 342.0,
+    "sdas_um": 70.0,
+    "t_to_400C_min": 23.0,
+    "t_to_100C_min": 56.0,
+    "q_loss_at_700C_W": 334.0,
+    "slug_height_mm": 26.0
+   },
+   "300 g, bare": {
+    "t_freeze_start_min": 2.0,
+    "t_freeze_end_min": 5.0,
+    "local_freezing_time_s": 181.0,
+    "sdas_um": 57.0,
+    "t_to_400C_min": 11.0,
+    "t_to_100C_min": 66.0,
+    "q_loss_at_700C_W": 1224.0,
+    "slug_height_mm": 46.0
+   },
+   "300 g, insulated": {
+    "t_freeze_start_min": 7.7,
+    "t_freeze_end_min": 16.7,
+    "local_freezing_time_s": 544.0,
+    "sdas_um": 82.0,
+    "t_to_400C_min": 30.0,
+    "t_to_100C_min": 71.0,
+    "q_loss_at_700C_W": 334.0,
+    "slug_height_mm": 46.0
+   },
+   "499 g, bare": {
+    "t_freeze_start_min": 2.5,
+    "t_freeze_end_min": 7.2,
+    "local_freezing_time_s": 283.0,
+    "sdas_um": 66.0,
+    "t_to_400C_min": 15.0,
+    "t_to_100C_min": 86.0,
+    "q_loss_at_700C_W": 1224.0,
+    "slug_height_mm": 76.0
+   },
+   "499 g, insulated": {
+    "t_freeze_start_min": 9.5,
+    "t_freeze_end_min": 23.7,
+    "local_freezing_time_s": 850.0,
+    "sdas_um": 95.0,
+    "t_to_400C_min": 40.0,
+    "t_to_100C_min": 93.0,
+    "q_loss_at_700C_W": 334.0,
+    "slug_height_mm": 76.0
+   }
+  },
+  "400 cm3 (upgrade, same proportions)": {
+   "geometry": {
+    "id_mm": 69.1,
+    "inner_height_mm": 115.1,
+    "od_mm": 85.1,
+    "graphite_g": 555.0,
+    "outer_area_m2": 0.04044
+   },
+   "300 g, bare": {
+    "t_freeze_start_min": 1.9,
+    "t_freeze_end_min": 4.2,
+    "local_freezing_time_s": 140.0,
+    "sdas_um": 52.0,
+    "t_to_400C_min": 10.0,
+    "t_to_100C_min": 59.0,
+    "q_loss_at_700C_W": 1686.0,
+    "slug_height_mm": 31.0
+   },
+   "300 g, insulated": {
+    "t_freeze_start_min": 7.0,
+    "t_freeze_end_min": 14.0,
+    "local_freezing_time_s": 418.0,
+    "sdas_um": 75.0,
+    "t_to_400C_min": 26.0,
+    "t_to_100C_min": 62.0,
+    "q_loss_at_700C_W": 463.0,
+    "slug_height_mm": 31.0
+   },
+   "499 g, bare": {
+    "t_freeze_start_min": 2.2,
+    "t_freeze_end_min": 5.8,
+    "local_freezing_time_s": 214.0,
+    "sdas_um": 60.0,
+    "t_to_400C_min": 13.0,
+    "t_to_100C_min": 74.0,
+    "q_loss_at_700C_W": 1686.0,
+    "slug_height_mm": 51.0
+   },
+   "499 g, insulated": {
+    "t_freeze_start_min": 8.3,
+    "t_freeze_end_min": 19.0,
+    "local_freezing_time_s": 639.0,
+    "sdas_um": 86.0,
+    "t_to_400C_min": 33.0,
+    "t_to_100C_min": 78.0,
+    "q_loss_at_700C_W": 463.0,
+    "slug_height_mm": 51.0
+   }
+  }
+ },
+ "A_loss_check_from_oct28_holding_power": {
+  "loss_at_1300C_W": [
+   1950,
+   3120
+  ],
+  "implied_loss_at_700C_W": [
+   283,
+   1646
+  ],
+  "model_bounds_at_700C_W": {
+   "insulated": 334,
+   "bare": 1224
+  }
+ },
+ "B_chill_mold": [
+  {
+   "mass_g": 5.0,
+   "d_mm": 12.0,
+   "height_mm": 16.4,
+   "h_W_m2K": 300.0,
+   "local_freezing_time_s": 17.49,
+   "sdas_um": 26.0,
+   "mold_temp_at_solidus_C": 49.0
+  },
+  {
+   "mass_g": 5.0,
+   "d_mm": 12.0,
+   "height_mm": 16.4,
+   "h_W_m2K": 1000.0,
+   "local_freezing_time_s": 5.24,
+   "sdas_um": 17.4,
+   "mold_temp_at_solidus_C": 49.0
+  },
+  {
+   "mass_g": 5.0,
+   "d_mm": 12.0,
+   "height_mm": 16.4,
+   "h_W_m2K": 3000.0,
+   "local_freezing_time_s": 1.75,
+   "sdas_um": 12.1,
+   "mold_temp_at_solidus_C": 49.0
+  },
+  {
+   "mass_g": 10.0,
+   "d_mm": 15.0,
+   "height_mm": 21.0,
+   "h_W_m2K": 300.0,
+   "local_freezing_time_s": 22.4,
+   "sdas_um": 28.2,
+   "mold_temp_at_solidus_C": 67.0
+  },
+  {
+   "mass_g": 10.0,
+   "d_mm": 15.0,
+   "height_mm": 21.0,
+   "h_W_m2K": 1000.0,
+   "local_freezing_time_s": 6.71,
+   "sdas_um": 18.9,
+   "mold_temp_at_solidus_C": 67.0
+  },
+  {
+   "mass_g": 10.0,
+   "d_mm": 15.0,
+   "height_mm": 21.0,
+   "h_W_m2K": 3000.0,
+   "local_freezing_time_s": 2.24,
+   "sdas_um": 13.1,
+   "mold_temp_at_solidus_C": 67.0
+  },
+  {
+   "mass_g": 25.0,
+   "d_mm": 20.0,
+   "height_mm": 29.5,
+   "h_W_m2K": 300.0,
+   "local_freezing_time_s": 32.1,
+   "sdas_um": 31.8,
+   "mold_temp_at_solidus_C": 123.0
+  },
+  {
+   "mass_g": 25.0,
+   "d_mm": 20.0,
+   "height_mm": 29.5,
+   "h_W_m2K": 1000.0,
+   "local_freezing_time_s": 9.63,
+   "sdas_um": 21.3,
+   "mold_temp_at_solidus_C": 123.0
+  },
+  {
+   "mass_g": 25.0,
+   "d_mm": 20.0,
+   "height_mm": 29.5,
+   "h_W_m2K": 3000.0,
+   "local_freezing_time_s": 3.21,
+   "sdas_um": 14.8,
+   "mold_temp_at_solidus_C": 123.0
+  }
+ ],
+ "B_khajeh_check_19mm": {
+  "h=50": {
+   "sdas_um": 57.0,
+   "t_f_s": 185.3
+  },
+  "h=100": {
+   "sdas_um": 45.2,
+   "t_f_s": 92.65
+  },
+  "h=300": {
+   "sdas_um": 31.4,
+   "t_f_s": 30.88
+  },
+  "h=1000": {
+   "sdas_um": 21.0,
+   "t_f_s": 9.27
+  },
+  "h=3000": {
+   "sdas_um": 14.6,
+   "t_f_s": 3.09
+  }
+ },
+ "C_pour_on_plate": {
+  "nov13_bronze_kJ": 641.0,
+  "100 g Al at 750 C": {
+   "kJ": 116.0,
+   "fraction_of_nov13": 0.18
+  },
+  "100 g Al at 800 C": {
+   "kJ": 122.0,
+   "fraction_of_nov13": 0.19
+  },
+  "100 g Al at 900 C": {
+   "kJ": 134.0,
+   "fraction_of_nov13": 0.21
+  },
+  "250 g Al at 750 C": {
+   "kJ": 290.0,
+   "fraction_of_nov13": 0.45
+  },
+  "250 g Al at 800 C": {
+   "kJ": 305.0,
+   "fraction_of_nov13": 0.48
+  },
+  "250 g Al at 900 C": {
+   "kJ": 334.0,
+   "fraction_of_nov13": 0.52
+  },
+  "500 g Al at 750 C": {
+   "kJ": 580.0,
+   "fraction_of_nov13": 0.91
+  },
+  "500 g Al at 800 C": {
+   "kJ": 610.0,
+   "fraction_of_nov13": 0.95
+  },
+  "500 g Al at 900 C": {
+   "kJ": 669.0,
+   "fraction_of_nov13": 1.04
+  },
+  "radiant_flux_ratio_800C_vs_1200C": 0.28
+ }
+}
