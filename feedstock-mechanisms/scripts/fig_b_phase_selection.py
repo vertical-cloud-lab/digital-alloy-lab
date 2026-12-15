@@ -97,7 +97,7 @@ def panel_scheil(ax, summ):
     ax.set_title("B1. How each alloy freezes (Scheil, SIMULATION):\n4047 in 3.5 K, AlSi10Mg in 36 K, 6063 in 95 K", loc="left")
     nab_hi = summ.loc["nab_k7m2q9", "eq_liquidus_C"] - 1054.0
     txt = (f"* NAB: the open mc_ni database puts the liquidus {nab_hi:.0f} K above the handbook value (1,054 °C) and has "
-           "κ(NiAl) forming first; the handbook freezing range is about 17 K. Read this curve as a phase sequence, "
+           "κ(NiAl) forming first; the handbook freezing range is about 19 K (1,054 to 1,035 °C). Read this curve as a phase sequence, "
            "not as temperatures. Phase amounts: table B3.")
     ax.text(0.30, 0.47, textwrap.fill(txt, 34), transform=ax.transAxes, fontsize=6.6, color=INK2, va="top", ha="left")
 
@@ -177,8 +177,8 @@ def panel_table(ax, summ, dm, h_in):
          "α 0.86, κ(NiAl) 0.10, Fe-rich bcc 0.05 at 550 °C; no Cu-rich β at any temperature*. The real alloy freezes "
          "as β, then forms α below ~1,010 °C (Kuprienko 2025).",
          rates["nab_k7m2q9"] + ": 40–100× above the β′ threshold.",
-         "β′ martensite plus α and κ, as in N2-atomized NAB (Guerra 2023). If the model is 10× high, particles above "
-         "~140 µm cool below 10³ K/s, so α + κ could appear at the coarse end of the 64–250 µm cut and above it.",
+         "β′ martensite plus α and κ, as in N2-atomized NAB (Guerra 2023). If the model is 12× high, particles above "
+         "~130 µm cool below 10³ K/s, so α + κ could appear at the coarse end of the 64–250 µm cut and above it.",
          "A bright, patchy surface layer on a faceted surface (2,548×). Bulk EDS within spec (caliber PR 28). "
          "No XRD, so β′ against α + κ is open."],
     ]
@@ -250,10 +250,10 @@ def main():
     fig.text(0.55 / W, 1 - 11.95 / H, textwrap.fill(
         "Simulation: pycalphad 0.12 and scheil 0.3 with MatCalc's open mc_al v2.032 and mc_ni v2.036 (SHA-256 checked against PR 238). "
         "4047 and 6063 use nominal compositions, since no lot chemistry exists; NAB uses the EDS composition (caliber PR 28). "
-        "A solute mass-balance check passes for 4047, 6063 and NAB but fails for AlSi10Mg (17 % of its Si missing), so its curve is a temperature reference only. "
+        "A solute mass-balance check passes for binary 4047, 6063 and NAB (main solutes within 3 %) but fails for AlSi10Mg (17 % of its Si missing), so its curve is a temperature reference only. "
         "Droplet model: a lumped droplet in still argon with Ranz-Marshall convection, radiation and Scheil latent heat; no "
-        "nucleation undercooling. Published heat-transfer models of this kind overpredict measured rates by up to 10× "
-        "(Gianoglio 2021, doi:10.1016/j.jallcom.2021.161112). Literature: Trivedi 2003, doi:10.1016/S1359-6454(02)00226-4; "
+        "nucleation undercooling. A heat-transfer model of this kind overpredicted measured rates by 10–12× over 20–200 µm "
+        "(Gianoglio 2021, doi:10.1007/s11661-021-06325-2). Literature: Trivedi 2003, doi:10.1016/S1359-6454(02)00226-4; "
         "Guerra 2023, doi:10.3390/met13030459; Kuprienko 2025 is a review found by Edison (no DOI reported). "
         "SEM: issue 157 and PR 218 images, copied on PR 288's branch.", 235),
              fontsize=6.3, color=INK2, ha="left", va="top")

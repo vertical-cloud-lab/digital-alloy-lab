@@ -55,7 +55,7 @@ ROWS = [
     ("Flow and packing (Hall, tap density)",
      [("G", ""), ("G", ""), ("G", ""), ("G", ""), ("M", "26 tilt-flow trials (powder-doser repo)")]),
     ("LPBF parts from the powder",
-     [("G", ""), ("G", ""), ("G", ""), ("G", ""), ("M", "tensile n = 5: UTS 376 ± 10 MPa (PR 288); no high-T")]),
+     [("G", ""), ("G", ""), ("G", ""), ("G", ""), ("M", "tensile n = 4 valid of 5: UTS 376 ± 10 MPa (PR 288); no high-T")]),
 ]
 STYLE = {"M": ("#3d3d3d", "white", "● measured"), "S": ("#9a9a9a", INK, "◐ simulation"), "L": ("#dedede", INK, "○ literature only"),
          "G": ("white", INK2, "× gap"), "N": ("white", "#b0b0b0", "n/a")}

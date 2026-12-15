@@ -9,11 +9,12 @@ Wherever the data are thin, the figures show the gap.
 
 **In one paragraph.** On the lab's first powder lots, made without a parameter study, satellite capture rises
 steeply with particle size in the nickel-aluminum bronze (NAB) and in 6063, but not in near-eutectic 4047
-(figure A). The droplet model puts every NAB size the lab makes at 4×10⁴–1×10⁵ K/s, far above the rate at which
-NAB keeps β′ martensite instead of forming the α + κ that equilibrium CALPHAD predicts (figure B). So the powder
+(figure A). The droplet model puts NAB's particles at 4×10⁴–1×10⁵ K/s by number (D10–D90, 35–72 µm), and even the
+coarse end by mass (volume D90, 208 µm) at about 5×10³ K/s. All of that is above the ~10³ K/s at which NAB keeps β′
+martensite instead of forming the α + κ that equilibrium CALPHAD predicts (figure B). So the powder
 should not be the alloy that equilibrium predicts, and the 4047 sizes sit in a published transition from cellular to
 eutectic solidification. The two oxygen sources, a native film and in-flight pickup, scale differently with size,
-and in two of the three runs where chamber O₂ was also read during the pour, it rose 7–10× (figure C). The first NAB run put 91 % of its
+and in two of the four runs where chamber O₂ was also read during the pour, it rose 7–10× (figure C). The first NAB run put 91 % of its
 charge below 250 µm, and 89 % of its particles have b/l ≥ 0.9, against 82 % for published ultrasonic and 43 % for
 gas-atomized CuAl9.5Fe (figure D). What is missing is just as clear (figure E). No lot has a measured phase, oxygen
 content or composition by size class, and no part has been printed from the lab's own powder. Composition matters
@@ -36,20 +37,23 @@ particles). In 6063 (4yghtr) they rise **2.7×** (1.8–4.9, 927 particles), fro
 **Data.** SEM fields of 8 lots, segmented with PR 226's pipeline (ISO 9276-6 descriptors, Miles-Lantuejoul edge
 weights, bootstrap CIs): NAB from PR 226, and the seven Al lots segmented here from PR 288's images
 (`scripts/al_lots_psd.py`, `data/al-lots-psd/`). The odds ratios come from a logistic fit over 32–250 µm
-(`data/fig_a_odds_ratios.csv`).
+(`data/fig_a_odds_ratios.csv`). The counts differ by step. Of the particles segmented (NAB 5,937, 6063 1,101,
+4047 725), A1 shows those that are whole, in their own patch and above the size cut (5,858, 1,055 and 716), and the
+odds fits use those of 32–250 µm (5,574, 927 and 703).
 
 **Caveats.** There is one lot per alloy, and the runs also differ in plate, booster, melt temperature and chamber
 O₂, so alloy and run settings are confounded. A satellite is a shape flag (normalized solidity < 0.96), not a
-counted attachment. Three Oct 28 lots have burned-in labels that the segmentation keeps, so their small size bins
-are left out. Panel A4 shows the gaps: composition by size class has not been measured in any lot (EDS exists only
+counted attachment. Three Oct 28 lots (09pol5, by02uy, lo7ty1) have burned-in labels that the segmentation keeps, so
+they are left out of A2–A3 entirely (figure D uses them from 45 µm up). Panel A4 shows the gaps: composition by size class has not been measured in any lot (EDS exists only
 for bulk NAB and as screenshots for some Al lots), and porosity by size has not been measured at all. An early idea
-that a wide freezing range explains capture does not fit. NAB's handbook freezing range is narrow (about 17 K), yet
+that a wide freezing range explains capture does not fit. NAB's handbook freezing range is narrow (about 19 K, 1,054 to 1,035 °C), yet
 it has the steepest trend, so flight time and spray collisions are the likelier drivers. That needs testing.
 
 **Next experiment.** Sieve the existing NAB cuts into six classes (20–45, 45–63, 63–90, 90–125, 125–180,
 180–250 µm). Image at least 1,000 particles per class and take EDS area scans (5 fields per class, 20 kV) on the
-lab's SEM. Repeat for the next 4047 and 6063 lots after the Al restart. That is about one day of sieving and
-three of SEM.
+lab's SEM. Then mount and polish each class for BSE, standards-based EDS (DTSA-II, as in PR 288) and porosity on at
+least 300 sectioned particles. Repeat for the next 4047 and 6063 lots after the Al restart. That is about one day of
+sieving and three of SEM.
 
 ### B. Phase selection: predicted for each powder, observed only at the surface so far
 
@@ -76,11 +80,12 @@ three of SEM.
   first, and the database misses the high-temperature β field that the real alloy freezes through (PR 238).
 - **The 4047 and 6063 compositions are nominal**, because no lot chemistry exists.
 - **The droplet model leaves out nucleation undercooling.** Published Al-12.6Si droplets undercool by 80–150 K.
-  Models of this kind can overpredict measured cooling rates by up to 10× (Gianoglio 2021). Even at a tenth of the
-  model's rate, NAB below ~140 µm stays above 10³ K/s.
-- **A Scheil mass-balance check** (added at 19:30 UTC) passes for 4047 (binary), 6063 and NAB, with every main
-  solute within 1 %. It fails for near-eutectic Al-Si with Fe and Mg: AlSi10Mg loses 17 % of its Si, and 4047 with
-  Fe and Mg loses 53 %. So the AlSi10Mg curve in B1 is a reference for temperatures only, and its phase amounts are
+  In Gianoglio 2021 (doi:10.1007/s11661-021-06325-2), a model of this kind overpredicted measured cooling rates by
+  10–12× over 20–200 µm. Even at a twelfth of the model's rate, NAB below ~130 µm stays above 10³ K/s.
+- **A Scheil mass-balance check** passes for binary 4047 (exact), 6063 (every solute within 1 %) and NAB (Ni −3 %,
+  Al, Cu and Fe within 0.5 %; Mn, at 0.14 wt %, is off by 8 %). It fails for near-eutectic Al-Si with Fe and Mg:
+  AlSi10Mg loses 17 % of its Si, and 4047 with Fe and Mg loses 36–70 % across the spec-window sweep (4047 with
+  0.4 Fe alone loses 5 %). So the AlSi10Mg curve in B1 is a reference for temperatures only, and its phase amounts are
   not quoted.
 - **No phase has been observed.** There is no XRD, EBSD or cross-section. The close-ups show surfaces only: a patchy
   layer on NAB, radial growth from one surface site on a 4047 particle, and needles on a 6063 particle. None of
@@ -101,15 +106,16 @@ already planned), which shows the β′ decomposition and checks the liquidus.
   oxygen in proportion to 1/d. Pickup in flight, bounded by gas-phase mass transfer until the droplet is solid, is
   flat in d and proportional to chamber O₂. So oxygen measured by sieve class can tell them apart.
 - **The chamber log under-records the pour (measured).** It holds one reading per run, mostly before the pour. Of
-  the three runs also read during the pour, two rose 7–10×: 6063 went from 19 to 140 ppm, and NAB from 24 to
-  240 ppm (from the run video). The third (4047, Oct 21) rose 15 %.
+  the four runs also read during the pour, two rose 7–10×: 6063 went from 19 to 140 ppm, and NAB from 24 to
+  240 ppm (from the run video). The third (4047, Oct 21) rose 15 %. The fourth (NAB, Nov 13, no powder) fell from
+  1,000 ppm, read about 15 minutes before the pour, to 352 ppm during it.
 - **Predicted oxygen (simulation, against literature).**
 
   | Lot | Native film, 2–4 nm (ppm) | In-flight bound at the pour reading (ppm) |
   |---|---|---|
   | NAB | 45–186 | up to about 125 |
-  | 4047 | 78–327 | — |
-  | 6063 | 92–688 | — |
+  | 4047 | 78–327 | about 34 (no pour reading; at the logged 18 ppm) |
+  | 6063 | 92–688 | up to about 235 |
 
   The literature levels these sit against: ultrasonic CuAl9.5Fe at 125 ppm (Müller 2023); pure-Cu EB-PBF parts
   cracked from Cu₂O at 235 ppm (Sharabian 2022); virgin gas-atomized AlSi10Mg at ~500 ppm, and 1,250 ppm after 30
@@ -127,13 +133,14 @@ PR 28, as copied onto PR 288's branch. Literature values are from Edison's oxide
 - **The film is assumed uniform, but NAB's skin is visibly patchy (figure B4).** In gas-atomized Fe-Cr-Al powder
   the oxide thickened from 9 to 32 nm between 13 and 68 µm (Spicher 2014), which would flatten the 1/d slope.
 - **The Cu₂O cracking level is for pure Cu.** In NAB, the aluminum should tie oxygen up as Al₂O₃.
-- **EDS at 20 kV samples about 1 µm.** So it cannot separate a film from bulk oxide.
+- **EDS at 20 kV samples about 1.7 µm deep in NAB and about 4 µm in Al** (Kanaya-Okayama electron range,
+  computed). So it cannot separate a film of a few nm from bulk oxide.
 
-**Next experiment.** O, N and H by inert gas fusion (an outside lab, first batch planned for January 2027) on the
+**Next experiment.** O, N and H by inert gas fusion (an outside lab) on the
 three NAB sieve fractions and on the next 4047 and 6063 lots, in duplicate: 10–12 samples, results in 2–3 weeks. A
 slope near −1 against size class means a film; a flat profile means in-flight pickup. Log chamber O₂ at 1 Hz
 through every pour from the next run on; that costs nothing. XPS depth profiles of two size classes per alloy
-(BYU, or a user facility) would give the film thickness directly in about one day.
+(BYU, or a user facility) would give the film thickness directly in 1–2 days.
 
 ### D. Yield and shape without a parameter study, against published powder
 
@@ -151,7 +158,7 @@ through every pour from the next run on; that costs nothing. XPS depth profiles 
   published rePOWDER CuAl9.5Fe (96 µm).
 
 **Data.** Yields are from PR 286's run table, with the Oct 29 sieve weights. Shapes are from this folder's
-segmentation, particles 32–250 µm (`data/fig_d_shape_by_lot.csv`). Literature values are from Edison's review
+segmentation, particles 32–250 µm, or 45–250 µm for the three Oct 28 lots marked † (`data/fig_d_shape_by_lot.csv`). Literature values are from Edison's review
 (`edison/literature_high_yield_sphericity.md`), grouped by how each source defines yield.
 
 **Caveats.**
@@ -213,7 +220,7 @@ one-at-a-time scan of NAB around lot k7m2q9 (`oat` mode, 5 points per element). 
 - **Minor elements are left out:** Si, Zn, Sn and Pb in NAB, and Cu, Mn, Cr, Zn and Ti in the Al alloys.
 
 **Next experiment.** Bulk chemistry of every lot by ICP-OES after acid digestion: Al, Ni, Fe and Mn in NAB, and
-Si, Fe and Mg in the Al alloys, to about ±0.1 wt %. EDS's ±2.4 wt % on Al cannot place the NAB lot within its own
+Si, Fe and Mg in the Al alloys, to a few tenths of a wt % or better (estimate). EDS's ±2.4 wt % on Al cannot place the NAB lot within its own
 specification, and figure B's NAB prediction depends on where it sits. That is one sample per lot, at BYU or an
 outside lab, in about a week. Then rerun figure B's NAB column at the measured composition, and run the same job at
 500 compositions per alloy on ORC (`orc/`, about 1 hour of wall clock).
@@ -225,14 +232,14 @@ Every item is on an unmerged branch; none of it is on `main`. *n* counts the sam
 | Item | What it shows | *n* | Provenance | State |
 |---|---|---|---|---|
 | Run table | Settings, chamber O₂, outcome and result basis for every atomizer run, Oct 2 to Nov 13 | 10 runs (5 Al, 5 NAB) | [PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286), `atomizer-runs/runs.csv` at 8320f13 | branch |
-| Al atomizer runs | Run logs and outcomes of the Al runs; 4047 lot c3k0n5 (Oct 22) made the most powder, still below target | 5 runs | [issue 159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159) | issue |
-| NAB runs | Oct 27 (lot k7m2q9, 1,079.9 g charge), Oct 28 failure diagnosis, Nov 5 and Nov 10 runs | 5 runs | [issue 219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219), [PR 230](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/230) (Oct 28), [PR 252](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/252) (Nov 5, Nov 10), [PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286) (provenance of k7m2q9) | branches |
+| Al atomizer runs | Run logs and outcomes of the Al runs; 4047 lot c3k0n5 (Oct 22) made more powder than the Oct 21 run, still below target (no Al run was weighed) | 5 runs | [issue 159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159) | issue |
+| NAB runs | Oct 27 (lot k7m2q9, 1,079.9 g charge), Oct 28 failure diagnosis, Nov 5 and Nov 10 runs, Nov 13 (no powder) | 5 runs | [issue 219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219), [PR 230](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/230) (Oct 28), [PR 252](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/252) (Nov 5, Nov 10), [PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286) (provenance of k7m2q9) | branches |
 | NAB sieve weights | Pooled Oct 27 + 28 charge (1,938.3 g) cut at 63 and 250 µm: 188.0 / 827.1 / 181.9 g, skull 732.0 g | 1 sieving | PR 286 provenance, [issue 219 comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104) | branch |
 | NAB size and shape | Number D10/50/90 34.8/46.9/71.5 µm, volume 45.8/103.7/208.5 µm, median form factor 0.987 | 5,937 particles, 9 fields | [PR 226](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/226) (issue 225), `atomizer-runs/2026-10-27-nab-k7m2q9/psd/` at 80f3fa5 | branch |
 | NAB EDS | Al 9.2 ± 2.4, Ni 5.33, Fe 3.42, Mn 0.14 wt % at 20 kV, inside C63000; O peak present, not quantified | 3 voltages | caliber PR 28; spectrum copied in PR 288's `sem-eds-atomized-powders/nab-c63000-k7m2q9/` | branch |
 | Al lot SEM | 22 SEM images of 8 Al lots (2–4 per lot, close-ups included); EDS spectrum screenshots for 6 lots | 8 lots | [PR 288](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288), `preliminary-data/sem-eds-atomized-powders/al-lots-issue-157/` at 9ae2c34 | branch |
 | Al lot size and shape | Number and volume PSDs, shape descriptors, satellites by size (this folder) | 5,252 particles, 7 lots | `data/al-lots-psd/`, `data/al_sem_fields.csv` (calibration read from the data bars) | this PR |
-| AlSi10Mg tensile (Utah coupons, commercial powder) | Rp0.2 228 ± 13 MPa, UTS 376 ± 10 MPa, elongation 4.5 ± 0.5 % | 5 tests | PR 288, `preliminary-data/tensile-alsi10mg-utah/` | branch |
+| AlSi10Mg tensile (Utah coupons, commercial powder) | Rp0.2 228 ± 13 MPa, UTS 376 ± 10 MPa, elongation 4.5 ± 0.5 % | 4 valid tests of 5 (test 4 broke in the grip) | PR 288, `preliminary-data/tensile-alsi10mg-utah/` | branch |
 | AlSi10Mg high-temperature data | None exists | 0 | PR 288 | branch |
 | Utah coupon EDS | Mg 0.35, Si 11.1 wt % | 1 valid run of 17 | PR 288, `preliminary-data/eds-standards-alsi10mg-utah/` | branch |
 | Thermo-Calc measurement plan | Which measurement checks each Thermo-Calc quantity: SOPs, analysis code, no results | plan only | [issue 262](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/262), [PR 263](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/263) | branch |
@@ -258,13 +265,13 @@ All of these are open source, run on the runner, and are labeled SIMULATION in t
    | 4047 | 3.5 K | |
    | 6063 | 95 K | |
    | AlSi10Mg | 36 K | temperatures only, see the mass-balance note |
-   | NAB | 83 K | qualitative; handbook ~17 K |
+   | NAB | 83 K | qualitative; handbook ~19 K |
 
 2. **Droplet flight, solidification and oxygen** (`scripts/droplet_model.py`, seconds). It uses a lumped droplet in
    still argon, Ranz-Marshall heat and mass transfer, radiation, and Scheil latent heat. The grid is three alloys,
    ten sizes from 10 to 250 µm, three ejection speeds and two O₂ levels.
 3. **Spec-window sweep** (`scripts/spec_window_scheil.py`, 24 Latin-hypercube compositions per alloy on the runner,
-   about 25–45 s each, with a solute mass-balance check on every Scheil run). It also runs a one-at-a-time scan of
+   12–54 s each, with a solute mass-balance check on every Scheil run). It also runs a one-at-a-time scan of
    NAB around lot k7m2q9. The results are in `data/spec_window/` and figure S1:
 
    | Alloy | Equilibrium liquidus | Scheil freezing range | What moves within the specification |
@@ -273,7 +280,7 @@ All of these are open source, run on the runner, and are labeled SIMULATION in t
    | 6063 | 652–658 °C | 92–97 K | second phases 0.4–1.4 mol %; little else |
    | 4047 | 578–590 °C | not used (Si mass balance off by 36–70 %) | first solid (Al), Si or β-AlFeSi, by Si and Fe |
 
-   The same job at 500 per alloy is ready for ORC in [`orc/`](orc/) (about 20 CPU-hours).
+   The same job at 500 per alloy is ready for ORC in [`orc/`](orc/) (12–20 CPU-hours).
 
 ## Novelty claims and what Edison found
 
@@ -282,9 +289,9 @@ in `edison/`. Edison found **no precedent for either full combination**. That is
 
 | Claim | Edison verdict | Closest work it found | How ours differs |
 |---|---|---|---|
-| Phase selection mapped against particle size across two or more alloy families in ultrasonically atomized powder, against CALPHAD | **No precedent** for the full combination | Singh 2026, doi:10.1007/978-3-032-13832-3_51 (AMAZEMET, four Al chemistries, one 32–53 µm class, no CALPHAD); Atabay 2026, doi:10.1016/j.matdes.2026.116623 (ultrasonic Ni-W, size-correlated EDS, one alloy); Müller 2023, doi:10.1088/1757-899X/1296/1/012036 (rePOWDER NAB into DED, no size-resolved phases); Cegarra 2025, doi:10.3390/ma18030510 (centrifugal Fe-Si-B, five size classes) | Several alloy families from one machine, sieve classes, CALPHAD and droplet-model predictions side by side |
+| Phase selection mapped against particle size across two or more alloy families in ultrasonically atomized powder, against CALPHAD | **No precedent** for the full combination | Singh 2026, doi:10.1007/978-3-032-13832-3_51 (AMAZEMET, four Al chemistries, one 32–53 µm class, no CALPHAD); Atabay 2026, doi:10.1016/j.matdes.2026.116623 (ultrasonic Ni-W, four compositions of one alloy system, size-correlated EDS); Müller 2023, doi:10.1088/1757-899X/1296/1/012036 (rePOWDER NAB into DED, no size-resolved phases); Cegarra 2025, doi:10.3390/ma18030510 (centrifugal Fe-Si-B, five size classes) | Several alloy families from one machine, sieve classes, CALPHAD and droplet-model predictions side by side |
 | The oxide skin measured by size class in ultrasonic Al-Si-Mg or NAB powder and followed into an LPBF or DED part | **No precedent** for the full combination | Anokhin 2026, doi:10.3390/ma19235212 (ultrasonic Ti: 0.685 against 0.735 wt % O in two size bins, not printed); Medapati 2026 and Bashmakova 2026 (ultrasonic powders printed, no size-class oxygen); Spicher 2014, doi:10.31274/etd-180810-649 (gas-atomized Fe-Cr-Al, oxide 9–32 nm by size) | Al and Cu alloys, oxygen by sieve class, the film-against-pickup slope test, and the carry-over into a part |
-| Satellite capture rises with size, and differently by alloy (figure A) | **Not checked.** The extra precedent task was refused by Edison with HTTP 402 (payment required) at 19:23 UTC. The query is ready in `edison/run_edison.py` (`EDISON_ROUND=2`) | — | Do not claim this as new until it is checked |
+| Satellite capture rises with size, and differently by alloy (figure A) | **Not checked.** Edison refused the extra precedent task with HTTP 402 (payment required) at 19:23 UTC and again at 19:53 UTC. The query is ready in `edison/run_edison.py` (`EDISON_ROUND=2`) | — | Do not claim this as new until it is checked |
 
 What is *not* new, and should be cited rather than claimed:
 - the cooling-rate scaling with droplet size (Gianoglio 2021; Trivedi 2003);
@@ -298,9 +305,9 @@ What is *not* new, and should be cited rather than claimed:
 |---|---|---|---|---|---|
 | 1 | C, D | Log chamber O₂ at 1 Hz through every pour, and weigh charge, skull and every sieve cut | every run from the Al restart on | the atomizer's O₂ sensor, a balance, ASTM B214 sieves | no added time |
 | 2 | B | XRD of the three existing NAB sieve fractions (<63, 64–250, >250 µm): β′ against α + κ | 3 | BYU Chemistry XRD | 2 days with Rietveld fits |
-| 2b | B, S1 | Bulk chemistry of each lot by ICP-OES after acid digestion (NAB: Al, Ni, Fe, Mn; Al alloys: Si, Fe, Mg), to about ±0.1 wt % | 1 per lot (4–8) | BYU or an outside lab | about 1 week |
+| 2b | B, S1 | Bulk chemistry of each lot by ICP-OES after acid digestion (NAB: Al, Ni, Fe, Mn; Al alloys: Si, Fe, Mg), to a few tenths of a wt % or better (estimate) | 1 per lot (up to 8) | BYU or an outside lab | about 1 week |
 | 3 | A | Sub-sieve NAB into six classes; ≥1,000 particles imaged and EDS area scans per class | 6 classes, then 4047 and 6063 after the restart | sieve shaker, the lab's SEM (Apreo) | 1 day sieving, 3 days SEM |
-| 4 | C | O, N, H by inert gas fusion on sieve classes, in duplicate | 10–12 | outside lab, first batch planned for January 2027 | 2–3 weeks turnaround |
+| 4 | C | O, N, H by inert gas fusion on sieve classes, in duplicate | 10–12 | outside lab | 2–3 weeks turnaround (estimate) |
 | 5 | B | Cross-sections of each sieve class: BSE, then EBSD of β′, α and κ | 3–6 mounts | BYU metallography and SEM; EBSD at BYU or a user facility | 3–5 days |
 | 6 | B | DSC of the NAB fractions: β′ decomposition on heating, and the real liquidus against mc_ni's | 3 | the planned DSC at Utah | 1–2 days |
 | 7 | C | XPS depth profiles of the surface oxide, two size classes per alloy | 4–6 | BYU or a user facility | 1–2 days |

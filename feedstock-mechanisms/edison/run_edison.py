@@ -18,7 +18,7 @@ from pathlib import Path
 from edison_client import EdisonClient, JobNames, TaskRequest
 
 HERE = Path(__file__).resolve().parent
-ROUND = os.environ.get("EDISON_ROUND", "1")  # round 2: the satellite precedent check added at 19:25 UTC
+ROUND = os.environ.get("EDISON_ROUND", "1")  # round 2: the satellite precedent check, added 2026-12-15; refused with HTTP 402 twice
 IDS_FILE = HERE / ("_task_ids.json" if ROUND == "1" else f"_task_ids_round{ROUND}.json")
 TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
 REDACTIONS = [

@@ -125,11 +125,11 @@ def main():
         "  • Al lots: EDS screenshots only (C, O, Mg, Al, Si peaks), no numbers.\n\n"
         "Internal porosity or hollow particles: no data.\n"
         "  • No powder cross-section, CT or pycnometry of any lot.\n\n"
-        "Next (about 3 days of SEM time at BYU):\n"
-        "  • sieve each lot into 20–45 / 45–63 / 63–106 / 106–250 µm;\n"
-        "  • mount and polish each class; BSE + EDS on 30 particles per\n"
-        "    class, standards-based (DTSA-II, as in PR 288);\n"
-        "  • porosity from the same sections (≥ 300 particles per class).")
+        "Next (1 day of sieving, about 3 days of SEM at BYU):\n"
+        "  • sieve NAB into 20–45 / 45–63 / 63–90 / 90–125 / 125–180 / 180–250 µm;\n"
+        "  • per class: image ≥ 1,000 particles and take 5 EDS area scans (20 kV);\n"
+        "  • then mount and polish each class: BSE + standards-based EDS\n"
+        "    (DTSA-II, as in PR 288), and porosity on ≥ 300 sectioned particles.")
     ax.text(0.0, 0.98, gap, transform=ax.transAxes, va="top", ha="left", fontsize=7.6, color="#191919",
             family="DejaVu Sans", bbox=dict(boxstyle="round,pad=0.6", fc="#f6f6f6", ec="#cccccc"))
 

@@ -7,7 +7,7 @@ next to the size effect in figure B. Every Scheil sample also gets a solute mass
 where every solute above 0.5 at. % balances within 5 %. Near-eutectic Al-Si with Fe and Mg fails that check, so for
 4047 only its temperatures and equilibrium fractions should be used.
 
-**Cost:** 30 array tasks of 50 samples, 25–50 s each, so about 40 min per task and about 20 CPU-hours in all, on one
+**Cost:** 30 array tasks of 50 samples. On the runner a sample took 12–54 s (mean about 30 s; 6063 is the slowest at about 42 s), so a task takes about 20–35 min there and perhaps up to an hour on older nodes, inside the 1:15 limit: 12–20 CPU-hours in all, on one
 core and 4 GB each. CPU only; any partition.
 
 **Setup, once, on the login node** (the folder layout follows the repo's ORC rules):
