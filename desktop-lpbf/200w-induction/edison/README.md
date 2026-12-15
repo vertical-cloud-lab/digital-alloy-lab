@@ -12,11 +12,11 @@ tables (`artifact-NN.md`), the reference list (`references.txt`) and the full tr
 | [`atomizer-melt-casting`](atomizer-melt-casting/answer.md) | 18:36 | Casting, pouring or catching unatomized melt with an ultrasonic atomizer's induction module; risks to the machine; contamination between alloys | §4 |
 | [`mini-powder-bed`](mini-powder-bed/NOT_RUN.md) | refused at 18:54 | Screening with grams of powder in small beds (`402 Payment Required` at both tiers) | not used |
 | [`lsr-surrogate`](lsr-surrogate/answer.md) | 04:13 | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | §6.2 |
-| [`preheat-induction`](preheat-induction/answer.md) | 04:13 | What preheat does for Al LPBF; induction-heated systems; Al LPBF at 200 W or less | §6.4, §7 |
-| [`preplaced-thin-layers`](preplaced-thin-layers/answer.md) | 04:13 | Pre-placed powder layers; single- and few-layer pads | §3.1, §6.5, §11 |
-| [`small-melt-casting`](small-melt-casting/answer.md) | 04:40 | Melting and casting 10–30 g Al buttons in the custom furnace | §4, §6.2, §7 |
-| [`absorptivity-calorimetry`](absorptivity-calorimetry/answer.md) | 04:40 | Al absorptivity at 1070 nm by calorimetry; cooling rates and cell spacing; a calorimetry protocol | §3, §6.3 |
-| [`crack-indices`](crack-indices/answer.md) | 05:17 | Published Kou-index values for reference Al alloys; how they ranked LPBF cracking; single-track and pad crack metrics | §6.2 |
+| [`preheat-induction`](preheat-induction/answer.md) | 04:13 | What preheat does for Al LPBF; induction-heated systems; Al LPBF at 200 W or less | §3.2 |
+| [`preplaced-thin-layers`](preplaced-thin-layers/answer.md) | 04:13 | Pre-placed powder layers; single- and few-layer pads | §3.1, §3.2, §6.5, §11 |
+| [`small-melt-casting`](small-melt-casting/answer.md) | 04:40 | Melting and casting 10–30 g Al buttons in the custom furnace | §4, §6.2 |
+| [`absorptivity-calorimetry`](absorptivity-calorimetry/answer.md) | 04:40 | Al absorptivity at 1070 nm by calorimetry; cooling rates and cell spacing; a calorimetry protocol | §3, §4, §6.3 |
+| [`crack-indices`](crack-indices/answer.md) | 05:17 | Published Kou-index values for reference Al alloys; how they ranked LPBF cracking; single-track and pad crack metrics | §6.2, §8 |
 | [`mg-zn-recovery`](mg-zn-recovery/answer.md) | 05:18 | Mg, Zn and Li losses in small melts under argon and vacuum; overcharges; composition checks | §4, §8 |
 | [`low-power-thin-layers`](low-power-thin-layers/answer.md) | 08:02 | Al LPBF at 200 W or less with 15–25 µm layers; minimum power against layer thickness; how evenly recoaters lay thin Al layers; the same alloy at 200 W and 400 W | §3.2 |
 
