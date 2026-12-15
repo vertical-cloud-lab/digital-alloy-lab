@@ -1163,7 +1163,7 @@ Also:
   galvo carries it, and the head tilt (§10.3, §10.4).
 - The melt pool with its surface rippled, 7 ripples and the smooth pool, from short capillary waves to random tilts
   of the whole pool, with the head level and tilted 1° and 3° (§10.4).
-- Independent checks of §10's numbers against the output tables and the code, three in all, and the fixes they
+- Independent checks of §10's numbers against the output tables and the code, four in all, and the fixes they
   called for.
 - Stray light on every part in the box, the ghosts of all four glass faces with their coatings, and part
   temperatures as estimates (§10.5, §10.6).
