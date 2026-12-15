@@ -1638,5 +1638,5 @@ for.
   pinned commits name AMAZEMET's trainer, and the reference notes also name its service contact. The manual notes link
   a private Slack thread. They sit on older analysis branches, for example
   `atomizer-charge/repowder-reference/README.md` on `claude/issue-222-20260925-0343` and `atomizer-training/manual.md`
-  on `claude/issue-126-20261013-2022`. This README repeats none of it. Removing it is the lab's call: editing those branches wouldn't change the pinned commits
-  unless their history is rewritten.
+  on `claude/issue-126-20261013-2022`. This README repeats none of it. Removing it is the lab's call: editing those
+  branches wouldn't change the pinned commits unless their history is rewritten.
