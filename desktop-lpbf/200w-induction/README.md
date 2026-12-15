@@ -1416,87 +1416,60 @@ and in [`furnace_casting.py`](models/furnace_casting.py), [`induction_em.py`](mo
 
 ## 8. One-page plan for the best option: atomizer powder on the hot block
 
-**Goal.** Rank new aluminum compositions for LPBF before the lab has an LPBF machine. Make each composition's own
-powder in the rePOWDER and lase it at 174 W (200 W through the optics) on a 400 °C hot block, or 300 °C once
-calorimetry shows the powder absorbs about 0.20 (§3.6), in single layers and 3–10-layer pads on a slice of the same
-melt. Rank by consolidation, cracking, pores, cells and hardness. Lase castings
-from the same melt (rank 2) as the fallback, and measure absorptivity first (rank 3).
+**Goal.** Rank new aluminum compositions for LPBF before the lab has an LPBF machine. Atomize each composition in
+the rePOWDER and lase its powder at 174 W (200 W through the optics) on a 400 °C hot block, as single layers and
+3–10-layer pads on a slice of the same melt. Drop to 300 °C once calorimetry shows the powder absorbs about 0.20
+(§3.6). Rank by consolidation, cracking, pores, cells and hardness. Absorptivity (rank 3) comes first, and castings
+(rank 2) are the fallback.
 
 **Gates before the first new composition**
-1. **The laser station** is built, the LSO has approved it, and the laser has passed its checks.
-2. **The atomizer runs again:**
-   - a collection cup that works (the lab's B′ or AMAZEMET's);
-   - the O₂ rate-of-rise and sensor check passed;
-   - AMAZEMET's written answer on non-atomizing runs and on its ingot-casting option (§4).
-3. **An aluminum recipe whose powder is weighed:** at least about 20 g under 63 µm from a 300 g charge. That covers
-   one composition's calorimetry cup, six single-layer slices and three 10-layer pads, at about 0.5 g a spreader
-   pass (estimate).
+1. The laser station is built, approved by the LSO, and checked.
+2. The atomizer runs again: a working collection cup, a passed O₂ rate-of-rise and sensor check, and AMAZEMET's
+   written answer on non-atomizing runs and on its ingot-casting option (§4).
+3. An aluminum recipe gives a weighed 20 g or more under 63 µm from a 300 g charge. That covers one composition's
+   calorimetry, six single-layer slices and three 10-layer pads, at about 0.5 g a spreader pass (estimate).
 
-**Prove it first.** The screen has to reproduce what LPBF is known to do, on three alloys whose LPBF behavior is
-published:
-- **AlSi10Mg.** The lab's shelf powder, bought rather than atomized, as pads on bead-blasted 6061. Expect it dense and
-  crack-free (Medapati 2026, §6.1).
-- **4047 (Al-12Si).** The lab atomized it on Oct 21 and 22 (§2.3); run it again and weigh the yield. Like Hyer's
-  Al-12.6Si, it should not crack.
-- **6061.** Not yet atomized, and whether the lab holds 6061 bar wasn't checked. It cracks in LPBF on a cold plate,
-  and less with preheat (Uddin 2018). The 6063 the lab atomized on Oct 6 is a leaner Al-Mg-Si alloy whose LPBF
-  cracking wasn't checked here.
-
-If the 6061 pads come out as crack-free as the 4047 pads, the screen can't rank, and the next step is rank 2's Al–Si
-calibration castings.
+**Prove it first** on alloys whose LPBF behavior is published. AlSi10Mg shelf powder should come out dense and
+crack-free (Medapati 2026, §6.1). 4047 (Al-12Si, atomized on Oct 21 and 22, §2.3) shouldn't crack, like Hyer's
+Al-12.6Si. 6061 should crack on a cold plate and less with preheat (Uddin 2018); it hasn't been atomized, and
+whether the lab holds 6061 bar wasn't checked. If 6061 comes out as crack-free as 4047, the screen can't rank: go
+to rank 2's Al–Si calibration castings.
 
 | Weeks (estimate) | Atomizer | Laser station | Decision |
 |---|---|---|---|
-| 0–3 | Order or build the cup. Run the O₂ check. Ask AMAZEMET about its ingot-casting option, routes A and B, and stopping a pour. Make a plate-height gauge | Phone OCO. Order L1 (with a two-pole 208/240 V circuit) or L1b, the rest of the station, the hot block and the powder-layer kit. Ask IPG to confirm back-reflection protection by serial number (#454). Start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Cup in, O₂ check passed? |
-| 3–10 | 4047 and 6061 runs: weigh the yield, sieve at 250, 63 and 45 µm, keep the bowl's puck; a route B ingot of each if AMAZEMET agrees | First light, 2.4–6.9 weeks after the order (FT-0, §6.1). Power check (L9) and a focus ladder on bead-blasted 6061, tilted as #454 says. Calorimetry on the shelf AlSi10Mg and on 6061 (rank 3). AlSi10Mg single layers on a 25 °C plate. The hot block in, 1–2 weeks after first light, then AlSi10Mg single layers at 200–400 °C | 20 g or more under 63 µm a run? Measured A against the model's 0.20? |
-| 8–12 | The first new compositions, two runs each | Calibration: single layers and pads of 4047 and 6061 on same-melt slices at 300 and 400 °C; AlSi10Mg pads for density | Does the screen reproduce the known ranking? |
-| 12–18 | The next round, from what the first one ranks | The matrix on 6–10 new compositions. SEM/EBSD and microhardness at BYU. Rank 2 for any composition that won't atomize | Pick 2–3 compositions for kilogram lots and LPBF at 400 W |
+| 0–3 | Order or build the cup. Run the O₂ check. Ask AMAZEMET about its ingot-casting option, routes A and B, and stopping a pour | Phone OCO. Order L1 (with a two-pole 208/240 V circuit) or L1b, the rest of the station, the hot block and the powder-layer kit. Ask IPG to confirm back-reflection protection by serial number (#454). Start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Cup in, O₂ check passed? |
+| 3–10 | 4047 and 6061 runs: weigh the yield, sieve at 250, 63 and 45 µm, keep the bowl's puck; a route B ingot of each if AMAZEMET agrees | First light 2.4–6.9 weeks after the order (FT-0, §6.1). Power check (L9) and a focus ladder on bead-blasted 6061, tilted as #454 says. Calorimetry on AlSi10Mg and 6061 (rank 3). AlSi10Mg single layers at 25 °C, then at 200–400 °C once the hot block is in, 1–2 weeks after first light | 20 g or more under 63 µm a run? Measured A against the model's 0.20? |
+| 8–12 | The first new compositions, two runs each | Calibration: 4047 and 6061 single layers and pads on same-melt slices at 300 and 400 °C; AlSi10Mg pads for density | Does the screen reproduce the known ranking? |
+| 12–18 | The next round, from what the first one ranks | 6–10 new compositions. SEM/EBSD and microhardness at BYU. Rank 2 for any composition that won't atomize | Pick 2–3 compositions for kilogram lots and LPBF at 400 W |
 
 **Per composition**
-- **The atomizer run:** the charge, the weighed yield, sieve weights at 250, 63 and 45 µm, a size distribution by SEM
-  image analysis (as on Oct 27), the O₂ log, and the puck.
-- **ICP samples** of the powder and of the substrate slice, 0.1–1 g each (Edison's
-  [Mg and Zn review](edison/mg-zn-recovery/answer.md)).
-- **Calorimetry** on 0.1 g of powder (§6.3).
-- **Single layers** at 400 °C, and at 300 °C too if calorimetry shows the cut absorbs about 0.20 (§3.6). Each block
-  temperature gets its own slice, since heating a slice ages the tracks already on it.
-- **Pads** of 3–10 layers at the best single-layer settings.
-- **Sections:** layer thickness, density, cracks per mm of line (five micrographs with five 1 mm lines each, as Hyer
-  counted; Edison's [crack-index review](edison/crack-indices/answer.md)), pores by type, cell size, and HV0.05 as
-  lased and after aging on the block.
-- **Its Kou index,** from a Thermo-Calc Scheil curve run through [`kou_index.py`](models/kou_index.py) at cutoffs of
-  0.95, 0.97 and 0.99.
+- The charge, weighed yield, sieve weights, an SEM size distribution, the O₂ log and the puck.
+- ICP on 0.1–1 g of the powder and of the slice (Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md)).
+- Calorimetry on 0.1 g of powder (§6.3).
+- Single layers at 400 °C, and at 300 °C too if the cut absorbs about 0.20, each on its own slice, since heating a
+  slice ages the tracks already on it. Then 3–10-layer pads at the best settings.
+- Sections: density, cracks per mm of line as Hyer counted (Edison's
+  [crack-index review](edison/crack-indices/answer.md)), pores, cells, and HV0.05 as lased and aged.
+- A Kou index from a Thermo-Calc Scheil curve ([`kou_index.py`](models/kou_index.py)).
 
-**Budget.**
-- **About $14,000–23,000** for the station, the hot block and the powder-layer kit. Add the rePOWDER casting kit
-  ($640–1,500) for routes A and B, and the total is about $14,500–24,500. All of it is parts.csv rows, search-result
-  prices and estimates ([`out/costs.json`](out/costs.json)).
-- **Not in these totals:** the atomizer's B′ cup, about $1,000 for every line of its BOM
-  ([cup README L24](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb6ebcaca82ba92e0f82489074e45fd3322b2da8/atomizer-collection-cup/README.md#L24)), which any powder run needs first, and AMAZEMET's consumables, which aren't
-  priced here. Argon runs at about a cylinder per 10–18 runs (§5).
+**Budget.** About $14,000–23,000 for the station, the hot block and the powder-layer kit, or about $14,500–24,500
+with the rePOWDER casting kit ([`out/costs.json`](out/costs.json)). The B′ cup, about $1,000
+([its README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb6ebcaca82ba92e0f82489074e45fd3322b2da8/atomizer-collection-cup/README.md#L24)),
+and AMAZEMET's consumables are outside these totals. Argon runs about a cylinder per 10–18 runs (§5).
 
-**Throughput (estimate).** Each composition takes:
-- an atomizer run, about 1 h, plus 1–4 h to change alloy (§5);
-- half a day to sieve and take samples;
-- a day of lasing at two block temperatures, mostly soak time;
-- about a day of sectioning and microscopy, if batched.
-
-That makes about two compositions a week for one half-time student once it's routine, using one 300 g charge each.
-
-**Who.** One student half time on the laser station, the lab's trained atomizer operator for the runs, and BYU shop
-time (EB 117) for the top plate, the frames and the hot block.
+**Throughput and people (estimate).** About two compositions a week once routine, one 300 g charge each: a 1 h run
+plus 1–4 h to change alloy (§5), half a day to sieve, a day of lasing and a day of sections. One student half time on
+the station, the lab's trained atomizer operator for the runs, and BYU shop time (EB 117) for the plate, frames and
+block.
 
 **What could go wrong**
-- **The atomizer stays down.** Run rank 2 on route A slugs, which need no cup, or on the custom furnace's buttons
-  (§7), and work out the method on the shelf AlSi10Mg meanwhile.
-- **The aluminum powder stays coarse.** Even the worst published case in §5 leaves 4–8 g under 63 µm a run, enough
-  for single layers. Fix the plate placement and vibration timing first, as the lab's notes ask (§5), and spread
-  45 µm powder if 63 µm layers are too thick.
-- **The same-melt slice brings pores or coarse intermetallics into the first layer.** Read the upper layers of the
-  pads, and use route B ingots, which freeze faster than slugs.
-- **Back-reflection damages the laser.** Bead-blast every slice, follow #454's tilt rules, and check the status bit.
-- **The powder ignites.** Follow the NFPA 484 and 660 items in §6.1, spread only under argon, and keep loose powder
-  off the hot block.
+- **The atomizer stays down.** Run rank 2 on route A slugs, which need no cup, or on the custom furnace's buttons (§7).
+- **The powder stays coarse.** Even §5's worst published case leaves 4–8 g under 63 µm a run, enough for single
+  layers. Fix the plate placement and vibration timing first (§5).
+- **The slice spoils the first layer** with pores or coarse intermetallics. Read the pads' upper layers, and use
+  route B ingots, which freeze faster than slugs.
+- **Back-reflection or a powder fire.** Bead-blast every slice, follow #454's tilt rules and the NFPA 484 and 660
+  items in §6.1.
 - **The patent.** US 12,422,424 B1 claims a coupon screen followed by making powder (§6.2). Ask BYU's technology
   transfer office before atomizing a composition that a coupon screen picked.
 
