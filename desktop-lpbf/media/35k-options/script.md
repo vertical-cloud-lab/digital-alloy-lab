@@ -1,6 +1,6 @@
 # Script: Desktop LPBF on a $35,000 equipment budget: designs, options and open questions
 
-Issue 445. 26 scenes, 7 questions, 1547 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
+Issue 445. 26 scenes, 7 questions, 1548 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
 
 ## What the $35,000 counts
 
@@ -111,7 +111,7 @@ Five things the lab already owns count at zero dollars, and three of them need a
 
 **Who makes the made parts**
 
-Most made pieces are cut at BYU, so only their stock counts. For design C, students make nine on the prototyping lab's manual mill and lathe, and the lab's assistants cut nine on its C N C. Three go outside, because no BYU shop hones or laps: the window seat, the forty-millimeter well block and the rod-seal gland. Twenty-seven flat pieces go to laser cutters, for about a thousand dollars. And building the recoater and piston stages at BYU, instead of buying them, saves about four and a half thousand.
+Most made pieces are cut at BYU, so only their stock counts. For design C, students make nine on the prototyping lab's manual mill and lathe, and the lab's assistants cut nine on its C N C. Three go outside, because no BYU shop does honing or lapping: the window seat, the forty-millimeter well block and the rod-seal gland. Twenty-seven flat pieces go to laser cutters, for about a thousand dollars. And building the recoater and piston stages at BYU, instead of buying them, saves about four and a half thousand.
 
 *On screen:* the made pieces by route (students, the Prototyping Lab's CNC, outside, laser cutters) as bars.
 *Sources:* `desktop-lpbf/pareto/byu-built/README.md`, `desktop-lpbf/pareto/byu-built/make_buy.csv`

@@ -7,6 +7,10 @@
   "ratio": 1.0,
   "heard": "Here is where the money goes in design K.  B and C split it much the same way.  The chamber, gas and bed, the scan head and controls,  and the laser and its cooling are the big blocks.  Safety equipment is a fixed block that we never trade away.  Made parts are a thin slice because students  and the prototyping lab make most of them,  so only the stock and the outside work count.  Facility work, like circuits, the exhaust run  and the field evaluation is kept out of these totals."
  },
+ "bill": {
+  "ratio": 0.867,
+  "heard": "And here is Kay's bill, line by line,  77 things to buy plus the five the lab already owns.  The refurbished laser is the largest line  at about $2,500, then the chiller, the scan head,  the control cabinet, and the frame that holds the scan head.  No single line decides the budget.  The 10 largest add up to just over a third of it,  and 55 lines cost under $500 each."
+ },
  "front": {
   "ratio": 0.865,
   "heard": "Each dot is a design that passes our safety gate.  Higher means more function,  and further right means more money.  Under $35,000, nothing prints the standard E8 tensile bars.  The best design under the line,  B prints 40 millimeter coupons.  K is the knee, the best balance under the line.  C is the cheapest design that also prints E8 bars,  and it sits about $2,000 over."
@@ -52,32 +56,36 @@
   "heard": "Five things the lab already owns count at $0,  and three of them need a check first.  The explosion proof vacuum saves about $3,000,  but only if its nameplate shows Class 2, Division 1,  Group E, and the maker approves aluminum alloy powder  in writing.  Each operator needs a fit test on the respirators,  and the spare argon regulator needs the right fitting  and range.  If one check fails, B rises to about $38,500."
  },
  "makebuy": {
-  "ratio": 0.8,
-  "heard": "Most made pieces are cut at BYU, so only their stock counts.  For design C, students make nine on the prototyping labs manual  mill and lathe, and the lab's assistants cut nine on its CNC.  Three go outside because no BYU shop hones or laps,  the window seat, the 40 millimeter well block,  and the rod seal gland.  27 flat pieces go to laser cutters for about $1,000,  and building the recoder and piston stages  at BYU, instead of buying them, saves about 4,500."
+  "ratio": 0.774,
+  "heard": "Most made pieces are cut at BYU, so only their stock counts.  For design C, students make nine on the prototyping labs manual  mill and lathe, and the lab's assistants cut nine on its CNC.  Three go outside because no BYU shop homes or labs.  The window seat, the 40 millimeter well block,  and the rod seal gland.  27 flat pieces go to laser cutters for about $1,000,  and building the recoder and piston stages  at BYU instead of buying them saves about $4,500."
  },
  "q4": {
   "ratio": 0.96,
   "heard": "Question 4.  Which of these would you make, buy or send out differently?  Is there a cheaper way to get the honed and lapped parts?"
  },
  "kpicture": {
-  "ratio": 0.947,
-  "heard": "Here is a section through the fast track design  that all three build on,  drawn with the T3 bed and with bought stages.  The beam comes down through the window,  the blade spreads powder from the hopper,  and the piston stage sits under the box.  K keeps the box and the hopper,  takes the 40 millimeter bed,  and swaps both bought stages for ones built at BYU.  A belt-driven recoder on a small linear rail  and a ball screw piston stage.  They were checked against the loads  from our earlier simulations,  but neither has been drawn in CAD or built yet."
+  "ratio": 0.942,
+  "heard": "Here is a section through the fast track design  that all three build on,  drawn with the T3 bed and with bought stages.  The beam comes down through the window,  the blade spreads powder from the hopper,  and the piston stage sits under the box.  K keeps the box and the hopper,  takes the 40 millimeter bed,  and swaps both bought stages for ones built at BYU,  a belt-driven recoder on a small linear rail,  and a ball screw piston stage.  They were checked against the loads  from our earlier simulations,  but neither has been drawn in CAD or built yet."
  },
  "q5": {
   "ratio": 0.923,
   "heard": "Question 5. What do you think would go wrong first in design K?"
  },
+ "printable": {
+  "ratio": 0.793,
+  "heard": "We looked again at printing parts for inside the box  on the lab's bamboo H2D.  It reaches 350 degrees at the nozzle and 65 in its chamber.  That covers polycarbonate and the PP and PPS grades,  though bamboo's PP-S carbon fiber  would like a warmer chamber.  The PEI, P-E-K-K and PPSU grades,  we found each want a hotter nozzle or a much hotter chamber,  and we found no report of anyone printing them  on an H2D.  One glass-filled PPS, once annealed,  holds a light load past 200 degrees,  so it's on our list of test coupons."
+ },
  "printed": {
-  "ratio": 0.769,
-  "heard": "We looked again at printing parts for inside the box  on the lab's Bamboo H2D,  which reaches 350 degrees at the nozzle  and 65 in its chamber.  It can print PPS and PP a carbon fiber and polycarbonate,  but not PEI, PPSU or PEKK,  which need hotter nozzles and chambers.  In our simulation, a black PPS carbon fiber recoder arm  parked beside the bed averages about 100 degrees,  right at its glass transition.  Wrapped in aluminum tape or painted white,  it stays near 60 until soot darkens it."
+  "ratio": 0.85,
+  "heard": "In our simulation, a black PPS carbon fiber recoder arm  parked beside the bed averages about 100 degrees,  right at its glass transition.  Wrapped in aluminum tape or painted white,  it stays near 60 until soot darkens it."
  },
  "printed2": {
-  "ratio": 0.897,
-  "heard": "But even when it's cool, the printed arm  lets the blade move 13 times as far as aluminum does,  so the recorder stays metal.  None of the 62 made pieces changes.  The ones a reflective skin helps our laser cut or bent sheet  that costs $1 to $23, and drying and annealing the filament  needs an oven the lab doesn't list.  So we'd rather print a few cheap test coupons first."
+  "ratio": 0.885,
+  "heard": "But even when it's cool, the printed arm  lets the blade move 13 times as far as aluminum does,  so the recoder stays metal.  None of the 62 made pieces changes.  The ones a reflective skin helps our laser cut  or bent sheet that costs $1 to $23 each,  so printing them saves nothing.  We'd rather spend a few hundred dollars  on test coupons first, for creep, shrinkage,  when a kneeled, mass loss, and whether the carbon fiber  carries static away."
  },
  "q6": {
-  "ratio": 0.771,
-  "heard": "Question 6. Have you seen a PPS carbon fiber? PP a carbon fiber or PEI part hold up near  a 1070 nanometer powder bed or inside any laser machine? What failed first?"
+  "ratio": 0.721,
+  "heard": "Question 6. Have you seen a PPS, PPO or PEI part hold up near a 1070 nanometer powder bed  or inside any laser machine? What failed first?"
  },
  "pushover": {
   "ratio": 0.826,

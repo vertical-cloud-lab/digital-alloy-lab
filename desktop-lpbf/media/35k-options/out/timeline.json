@@ -1,5 +1,5 @@
 {
- "seconds": 586.62,
+ "seconds": 587.24,
  "scenes": [
   {
    "id": "intro",
@@ -133,7 +133,7 @@
    "title": "Who makes the made parts",
    "q": null,
    "start": 340.139,
-   "seconds": 34.267,
+   "seconds": 34.886,
    "slide": "/tmp/35k/slides/makebuy.png"
   },
   {
@@ -141,7 +141,7 @@
    "chapter": "Make, buy or send out",
    "title": "Q4",
    "q": "What would you make, buy or send out differently?",
-   "start": 374.406,
+   "start": 375.025,
    "seconds": 10.439,
    "slide": "/tmp/35k/slides/q4.png"
   },
@@ -150,7 +150,7 @@
    "chapter": "Make, buy or send out",
    "title": "Design K, inside the box",
    "q": null,
-   "start": 384.845,
+   "start": 385.463,
    "seconds": 35.163,
    "slide": "/tmp/35k/slides/kpicture.png"
   },
@@ -159,7 +159,7 @@
    "chapter": "Make, buy or send out",
    "title": "Q5",
    "q": "What would go wrong first in design K?",
-   "start": 420.008,
+   "start": 420.627,
    "seconds": 6.62,
    "slide": "/tmp/35k/slides/q5.png"
   },
@@ -168,7 +168,7 @@
    "chapter": "Printed high-temperature parts",
    "title": "What the H2D can print",
    "q": null,
-   "start": 426.628,
+   "start": 427.247,
    "seconds": 38.79,
    "slide": "/tmp/35k/slides/printable.png"
   },
@@ -177,7 +177,7 @@
    "chapter": "Printed high-temperature parts",
    "title": "Printed parts near the bed",
    "q": null,
-   "start": 465.418,
+   "start": 466.037,
    "seconds": 16.609,
    "slide": "/tmp/35k/slides/printed.png"
   },
@@ -186,7 +186,7 @@
    "chapter": "Printed high-temperature parts",
    "title": "Cool is not stiff",
    "q": null,
-   "start": 482.027,
+   "start": 482.646,
    "seconds": 26.956,
    "slide": "/tmp/35k/slides/printed2.png"
   },
@@ -195,7 +195,7 @@
    "chapter": "Printed high-temperature parts",
    "title": "Q6",
    "q": "Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?",
-   "start": 508.983,
+   "start": 509.602,
    "seconds": 14.065,
    "slide": "/tmp/35k/slides/q6.png"
   },
@@ -204,7 +204,7 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "What pushes B over",
    "q": null,
-   "start": 523.049,
+   "start": 523.667,
    "seconds": 22.327,
    "slide": "/tmp/35k/slides/pushover.png"
   },
@@ -213,7 +213,7 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "Before ordering, we need from BYU",
    "q": null,
-   "start": 545.375,
+   "start": 545.994,
    "seconds": 14.796,
    "slide": "/tmp/35k/slides/byu.png"
   },
@@ -222,7 +222,7 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "Q7",
    "q": "Had a field evaluation of a lab-built machine? Cost and time?",
-   "start": 560.171,
+   "start": 560.79,
    "seconds": 11.399,
    "slide": "/tmp/35k/slides/q7.png"
   },
@@ -231,7 +231,7 @@
    "chapter": "Your answers",
    "title": "Seven questions",
    "q": null,
-   "start": 571.57,
+   "start": 572.189,
    "seconds": 15.052,
    "slide": "/tmp/35k/slides/close.png"
   }
@@ -262,15 +262,15 @@
    "Make, buy or send out"
   ],
   [
-   426.628,
+   427.247,
    "Printed high-temperature parts"
   ],
   [
-   523.049,
+   523.667,
    "What pushes it over, and what we need from BYU"
   ],
   [
-   571.57,
+   572.189,
    "Your answers"
   ]
  ],
@@ -291,22 +291,22 @@
    "Coupons first, or build for E8 bars from the start?"
   ],
   [
-   374.406,
+   375.025,
    "Q4",
    "What would you make, buy or send out differently?"
   ],
   [
-   420.008,
+   420.627,
    "Q5",
    "What would go wrong first in design K?"
   ],
   [
-   508.983,
+   509.602,
    "Q6",
    "Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?"
   ],
   [
-   560.171,
+   560.79,
    "Q7",
    "Had a field evaluation of a lab-built machine? Cost and time?"
   ]

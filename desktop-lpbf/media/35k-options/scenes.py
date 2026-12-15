@@ -136,7 +136,7 @@ SCENES = [
          narration=(
              "Most made pieces are cut at BYU, so only their stock counts. For design C, students make nine on the prototyping "
              "lab's manual mill and lathe, and the lab's assistants cut nine on its C N C. Three go outside, because "
-             "no BYU shop hones or laps: the window seat, the forty-millimeter well block and the rod-seal gland. "
+             "no BYU shop does honing or lapping: the window seat, the forty-millimeter well block and the rod-seal gland. "
              "Twenty-seven flat pieces go to laser cutters, for about a thousand dollars. And building the recoater "
              "and piston stages at BYU, instead of buying them, saves about four and a half thousand."),
          sources=[BYU, "desktop-lpbf/pareto/byu-built/make_buy.csv"]),
