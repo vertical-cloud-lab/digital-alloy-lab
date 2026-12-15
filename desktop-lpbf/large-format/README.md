@@ -719,7 +719,7 @@ fixed array and the rotary bed (section 4). Sizes, costs and maturity levels are
 | **stitch at 95 %, quiet / office floor** (section 4; 3 µm fiducial fix) | 11 / 15 µm (18-29 / 21-31 µm with a 6-10 µm fix) | 12 / 30 µm with fiducials (19-30 / 34-41 µm with a 6-10 µm fix); 34 / 44 µm without | 13 / 26 µm with a fix every revolution and cantilevered arms (20-30 / 30-38 µm with a 6-10 µm fix); 12 / 12 µm with the arms on outer columns (19-29 / 19-30 µm) | tiles in X and Y; no stitch accuracy published | as A in the seed; the seed-to-DED interface to be qualified | no seams |
 | **finest walls** | LPBF: under 0.25 mm ([Gradl](https://doi.org/10.13140/rg.2.2.10504.75527), via Edison) | LPBF | LPBF | LPBF | LPBF in the seed; over 1 mm in the DED | LP-DED: over 1 mm (same source); wire arc: several mm, then machining (estimate) |
 | **powder in the machine, 2 m nozzle** (section 5) | about 1,200 kg, dosed inside printed walls | about 39,700 kg, full bed | the annulus only (between the two) | local | as A for the seed | powder or wire as deposited |
-| **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
+| **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure, and a purifier for the shrouds' clean gas | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
 | **main risks** | a 3 µm fiducial fix is unproven; a quiet floor and a low bridge are required; local dosing walls (16-64 % more time); the moving shroud, which needs a clean purge and a faster jet (section 7.1) | idle lasers; recoating share; gas flow across 2 m; 10-40 t of powder | annular parts only; synchronization in polar coordinates; a sealed rotating powder annulus | seams in both directions; four moving chambers to keep inert; checks add 15-30 % if each head waits | two processes to qualify, and their interface; distortion of a large seed | resolution and surface; machining; channels need LPBF |
 | **maturity** (estimate) | parts at TRL 9 elsewhere (on-the-fly galvos in marking); moving-optics LPBF prototypes at 1 m (GE, ILT); the whole bay TRL 3 | products to about 2 m (TRL 9), a 3 m machine shown in 2026 | research (TRL 3-4) | prototype, bought by Nikon SLM in 2023 (TRL 5-6) | NASA clad LPBF liners with LP-DED jackets in a separate machine, and printed LP-DED nozzles up to 2.41 m across and 2.82 m tall (via Edison); one cell for both: TRL 3-4 | LP-DED nozzles over 2 m at NASA; wire arc in production |
 
@@ -775,7 +775,8 @@ head instead.
 4. **Local powder:** the lab's line-tube doser ahead of the field, a small leveling roller, and printed containment
    walls; weigh each dose.
 5. **A line profilometer** (or the camera with raking light) between the leveler and the field.
-6. **A small recirculating shroud** over the field, with an O₂ sensor at the plate.
+6. **A small recirculating shroud** over the field, with an O₂ sensor at the plate, built like section 7.1's
+   recommended one: a 3 mm skirt gap, a strong jet, and a clean purge out of the leading skirt's underside.
 
 **What to measure, in order:**
 
@@ -823,7 +824,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   step when lowered together is in the stitch budget.
 - **The rotary bed's turntable is not modeled.** Its arms have an FEA, but the table's bearing, drive and runout are
   estimates, and the posts' bases are taken as rigid.
-- **The shroud's CFD is 2D and isothermal.** It leaves out the shroud's ends along the bridge, the plume's heat, and
+- **The shroud's CFD is 2D, isothermal and steady, on two mesh levels.** It leaves out the shroud's ends along the bridge, the plume's heat, and
   spatter and fume, and its scalar stands in for oxygen without modeling the purifier that would clean the
   make-up gas.
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed

@@ -62,6 +62,7 @@ CASES = [  # id, gap (mm), beta (outlet over supply, minus 1), gantry speed (m/s
     ("g3_jet15", 3.0, 0.0, 0.01, 1.0, 0.0, 1.5),
     ("g5_spill20_fine", 5.0, -0.2, 0.01, 1.5, 0.0, 1.0),
     ("g3_jet15_purge10", 3.0, 0.0, 0.01, 1.0, 0.1, 1.5),
+    ("g3_jet15_purge10_fine", 3.0, 0.0, 0.01, 1.5, 0.1, 1.5),
 ]
 
 
