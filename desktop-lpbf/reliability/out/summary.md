@@ -147,6 +147,17 @@ Mean 38 working days a year: hands-on 17, waiting for a service visit 5, waiting
 | 25 | F1 Power interruptions | 1.3 | 0.1 | 0.0 | 0.0 | 0.1 | 0 % |
 | 26 | S2 Licenses, IT and network | 0.2 | 0.0 | 0.1 | 0.0 | 0.1 | 0 % |
 
+## Sensitivity: every rate, wait or hands-on time off by a factor of two
+
+Mean availability with one kind of input multiplied for every cause at once.
+
+| Scenario | As estimated | rates × 0.5 | rates × 2 | waits × 0.5 | waits × 2 | hands-on × 0.5 | hands-on × 2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Commercial, university lab | 70 % | 82 % | 54 % | 80 % | 57 % | 72 % | 66 % |
+| Commercial, premium contract | 82 % | 90 % | 70 % | 87 % | 74 % | 85 % | 77 % |
+| FT-1 as designed | 59 % | 75 % | 42 % | 70 % | 46 % | 62 % | 54 % |
+| FT-1 with the changes | 85 % | 92 % | 74 % | 88 % | 78 % | 88 % | 79 % |
+
 ## The changes, split two ways
 
 | FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |

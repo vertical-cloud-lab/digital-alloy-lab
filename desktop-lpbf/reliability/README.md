@@ -487,6 +487,20 @@ The change ranking swaps one cause's inputs at a time, with common random number
   structure: for example, causes that cluster in time, or waits that overlap rather than add.
 - First-year design faults (X4) are a pure estimate, and they dominate FT-1 with the changes.
 
+**How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
+(`out/summary.md`):
+
+| Mean availability | As estimated | Rates × 0.5 | Rates × 2 | Waits × 0.5 | Waits × 2 | Hands-on × 0.5 | Hands-on × 2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Commercial, university lab | 70 % | 82 % | 54 % | 80 % | 57 % | 72 % | 66 % |
+| Commercial, premium contract | 82 % | 90 % | 70 % | 87 % | 74 % | 85 % | 77 % |
+| FT-1 as designed | 59 % | 75 % | 42 % | 70 % | 46 % | 62 % | 54 % |
+| FT-1 with the changes | 85 % | 92 % | 74 % | 88 % | 78 % | 88 % | 79 % |
+
+The absolute numbers move a lot with the rates and the waits, and little with the hands-on times, which is
+the point of §2.2. The comparisons hold in every column. FT-1 as designed stays below the commercial machine in
+a university lab, and FT-1 with the changes stays above it.
+
 To make the model better, log every stop on FT-1 (cause, hands-on time, waits) and replace the estimates
 after a year.
 

@@ -134,6 +134,19 @@ def run(rows, n_years, seed, cause_order):
     return res
 
 
+def scaled(rows, rate=1.0, wait=1.0, fix=1.0):
+    """The same inputs with every event rate, every wait, or every hands-on time multiplied."""
+    out = []
+    for r in rows:
+        n = dict(r)
+        n["rate_lo"], n["rate_hi"] = r["rate_lo"] * rate, r["rate_hi"] * rate
+        for k in ("service_d_lo", "service_d_hi", "parts_d_lo", "parts_d_hi"):
+            n[k] = r[k] * wait
+        n["fix_h_lo"], n["fix_h_hi"] = r["fix_h_lo"] * fix, r["fix_h_hi"] * fix
+        out.append(n)
+    return out
+
+
 def q(a, p):
     return float(np.percentile(a, p))
 
@@ -200,6 +213,12 @@ def main():
     }
     split_res = {k: run(v, args.years, args.seed, order) for k, v in split.items()}
 
+    # how far the answer moves if the estimates are off by a factor of two in one direction
+    sens_cols = [("rates × 0.5", dict(rate=0.5)), ("rates × 2", dict(rate=2.0)), ("waits × 0.5", dict(wait=0.5)),
+                 ("waits × 2", dict(wait=2.0)), ("hands-on × 0.5", dict(fix=0.5)), ("hands-on × 2", dict(fix=2.0))]
+    sens = {s: [float(np.mean(run(scaled(by[s], **kw), args.years, args.seed, order)["avail"])) for _, kw in sens_cols]
+            for s in SCENARIOS}
+
     out = HERE / "out"
     out.mkdir(exist_ok=True)
     with open(out / "downtime_by_cause.csv", "w", newline="") as f:
@@ -252,6 +271,14 @@ def main():
             lines.append(f"| {i} | {c} {causes.get(c, {}).get('cause', '')} | {m['events']:.1f} | {m['hands_on']:.1f} | "
                          f"{m['service']:.1f} | {m['parts']:.1f} | {m['total']:.1f} | {100*m['total']/tot:.0f} % |")
         lines.append("")
+    lines += ["## Sensitivity: every rate, wait or hands-on time off by a factor of two", "",
+              "Mean availability with one kind of input multiplied for every cause at once.", "",
+              "| Scenario | As estimated | " + " | ".join(c for c, _ in sens_cols) + " |",
+              "|---|---:|" + "---:|" * len(sens_cols)]
+    for s in SCENARIOS:
+        lines.append(f"| {LABELS[s]} | {100*np.mean(res[s]['avail']):.0f} % | "
+                     + " | ".join(f"{100*v:.0f} %" for v in sens[s]) + " |")
+    lines.append("")
     lines += ["## The changes, split two ways", "",
               "| FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |",
               "|---|---:|---:|---:|---:|---:|"]
