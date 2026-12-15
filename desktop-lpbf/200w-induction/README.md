@@ -403,6 +403,16 @@ thermocouple.
   Al-Ce, Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right 70–80 %
   of the time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's [crack-index
   review](edison/crack-indices/answer.md).
+- **A free check on the index, and why Hyer's peaked at 0.5 % Si.** [`models/kou_index.py`](models/kou_index.py)
+  computes Kou's index from any tabulated Scheil curve, such as a Thermo-Calc export (the lab already runs Thermo-Calc
+  on BYU's HPC, [`alloy-databases.md`](../../alloy-databases.md)). For binary Al–Si, a closed-form Scheil with a
+  straight liquidus, sampled at 1 K, comes within −4 % to +20 % of Hyer's Pandat values: 5,860 against 5,875 at 0.5 %
+  Si, 2,576 against 2,292 at 1 %, 1,128 against 945 at 2 %, 459 against 449 at 4 % and 91 against 95 at 10 % (model;
+  `out/kou_index.json`). It also shows why Hyer's index peaked at 0.5 % while 1 % and 2 % cracked: the index is
+  largest for the composition whose eutectic starts right at the cutoff. At Kou's cutoff, f_S^½ = 0.99, that is 0.42 %
+  Si. At 0.97 it moves to 1.1 % and at 0.95 to 1.7 %, between the two alloys that cracked. Rapid solidification also
+  traps solute, which this Scheil model leaves out. So compute the index at more than one cutoff, and let the Al–Si
+  calibration buttons pick the one that fits pads made at these cooling rates.
 - **Single tracks under-call cracking, so rank on pads.** Del Guercio et al. (2024,
   [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm × 0.5 mm
   AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup. Tracks at the two closest point
@@ -638,7 +648,9 @@ trusting the screen.
   [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and
   A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disc by about 2 K (calculation);
 - then section across the tracks and pads: width, depth, cracks per mm of track and per mm² of pad (five sections
-  with five 1 mm lines each, as Hyer et al. 2021 counted), pores, cell size, and HV0.05 as lased and aged.
+  with five 1 mm lines each, as Hyer et al. 2021 counted), pores, cell size, and HV0.05 as lased and aged;
+- its Kou index, from a Thermo-Calc Scheil curve run through [`models/kou_index.py`](models/kou_index.py) at cutoffs
+  of 0.95, 0.97 and 0.99. The Al–Si calibration buttons decide which cutoff to rank by.
 
 **Budget.** About $12,000–18,500 (station plus casting kit; parts.csv rows, search-result prices and estimates).
 Add the hot block, $500–1,500, from week 2.
@@ -662,6 +674,7 @@ Add the hot block, $500–1,500, from week 2.
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation; whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai within 0.5 %; 1.5× grid moves the pool by under 1 %; every case converged to 0.05 K |
+| [`models/kou_index.py`](models/kou_index.py) | Kou's crack index from any Scheil curve (a Thermo-Calc or Pandat export); a closed-form check on binary Al–Si, and where the index peaks for each cutoff | `out/kou_index.json` | Within −4 % to +20 % of Hyer's Pandat values at seven Al–Si compositions; 1 K sampling within 1.4 % of the closed form; a 1.56 wt% instead of 1.65 wt% solubility moves the index by up to 2 % |
 | [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
 | [`models/plots.py`](models/plots.py) | The five figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
@@ -669,7 +682,7 @@ Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
 `python models/meltpool_200w.py` (about 90 s cold), `python models/induction_em.py` (about 17 s),
 `python models/plate_thermal.py` (about 4 min), `python models/fd_check.py` (about 7 min) and
 `python models/fd_check.py sections` (40 s),
-`python models/furnace_casting.py`, `python models/costs.py`, then
+`python models/furnace_casting.py`, `python models/costs.py`, `python models/kou_index.py`, then
 `python models/plots.py`.
 
 ## 8. Literature
@@ -717,6 +730,8 @@ it.
   cited DOI resolved and its title checked (§8).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
+- A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
+  composition with the largest index is set by the cutoff, which explains why Hyer's index peaked at 0.5 % Si (§5.1).
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
@@ -728,8 +743,9 @@ it.
 - Not checked with CEIA or its US distributor: the Power Cube's lowest stable output, and what the HH13 head's
   option 12 sets. The model says a 1.1 µH two-layer pancake tunes in band if the furnace coil runs at 30–45 kHz,
   and nobody has read that frequency off the generator yet.
-- No Scheil calculation or Kou index for the lab's candidate compositions. §5.1 uses published values for the
-  reference alloys.
+- No Scheil calculation for the lab's candidate compositions, which are multicomponent and need Thermo-Calc (TCAL) or
+  Pandat. [`models/kou_index.py`](models/kou_index.py) turns such a curve into the index; it was checked only on
+  binary Al–Si.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
