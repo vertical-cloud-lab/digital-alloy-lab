@@ -735,6 +735,9 @@ answer, reference list and full trajectory:
   failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page; 13 were
   re-read in the main session (`checked_by_hand`).
 - Four Edison literature tasks, fetched and committed with their trajectories.
+- An independent review of this folder (no errors in the model code; 16 overstated or inconsistent statements,
+  all corrected) and a check of all 150 links on 2026-12-15: 135 open, and the rest are publisher bot checks
+  or pages already marked blocked in `facilities.csv`.
 
 **Not done**
 
