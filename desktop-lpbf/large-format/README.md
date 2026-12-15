@@ -37,9 +37,9 @@ real builds only for scale.
     profilometer runs ahead of the heads. A light enclosure with recirculating shrouds holds the argon at about $8,000
     per 100 h of build (estimate). The enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws
     enclosure gas in under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure. A 3 mm
-    skirt gap, a 1.5 times faster jet and a clean purge of a tenth of its flow cut that to 0.3 % and hold PR 397's
-    2.5 m/s cross-flow over 88 % of the strip. That purge needs 40 m³/h of clean gas for 8 heads, from a purifier on the
-    enclosure (not sized) or about $63,500 per 100 h as fresh argon (section 7.1).
+    skirt gap, a 1.5 times faster jet and a clean purge of a tenth of its flow cut that to 0.3-0.6 % and hold PR 397's
+    2.5 m/s cross-flow over 87-88 % of the strip (two mesh levels). That purge needs 40 m³/h of clean gas for 8 heads,
+    from a purifier on the enclosure (not sized) or about $63,500 per 100 h as fresh argon (section 7.1).
   - **Against a fixed array:** with a full bed and 8 heads, the gantry builds 1-2 m nozzles in about the time a 16-36
     laser array takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers, and it is 1.5-1.6 times
     slower on rings. Dosing inside printed walls cuts the powder in the machine 13-34 times, but the walls are lased
@@ -619,6 +619,7 @@ powder is 5 ppm plus that share of the enclosure's excess ([`out/gas/shroud_cfd.
 | g5_v100 (gantry at 100 mm/s) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 33 % (99 %) | 37 / 338 ppm | 19 % of the supply | 1.2 m/s; 0 % | none |
 | g5_fine (1.5 times finer mesh) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 23 % (98 %) | 27 / 238 ppm | 14 % of the supply | 0.8 m/s; 10 % | none |
 | g5_spill20_fine (1.5 times finer mesh) | 5 mm | 0.8 | 0.0 | 2.9 m/s | 0.5 % (1.0 %) | 6 / 10 ppm | none (1 % flows out) | 0.8 m/s; 23 % | 53 m³/h |
+| g3_jet15_purge10_fine (1.5 times finer mesh) | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.6 % (1.4 %) | 6 / 11 ppm | 3 % of the supply, 0 % of it enclosure gas | 3.1 m/s; 87 % | 40 m³/h |
 
 ![Enclosure gas over the shroud's section](out/gas/fig_shroud_cfd_field.png)
 
@@ -654,15 +655,17 @@ along the powder across the strip. Profiles along the strip, for more cases, are
   those with a 10 % spill 65-177 ppm, and the rest 153-373 ppm. Keeping the enclosure low in oxygen costs about $8,000 per 100 h (section 7, estimate); a
   narrow gap, a small purge and a purified supply then add margin.
 - **PR 397's 2.5 m/s cross-flow, for fume and spatter, needs a stronger jet.** At 552 L/min a head, the cross-flow
-  3 mm above the powder averages 0.8-2.0 m/s and reaches PR 397's 2.5 m/s over at most 14 % of the strip (23 % on the finer mesh). A 1.5 times
-  faster jet (4.3 m/s, about 830 L/min a head) at a 3 mm gap averages 3.1 m/s, with 88 % of the strip at 2.5 m/s or
-  more, and leaves the enclosure gas at 16 %. Run together at a 3 mm gap, the faster jet and a purge of 10 % of its
-  flow give both: 0.3 % enclosure gas (5 / 8 ppm) and 88 % of the strip at 2.5 m/s, for 40 m³/h of clean make-up for 8
-  heads (about $63,500 per 100 h as fresh argon, estimate). That is the shroud this study would build first.
+  3 mm above the powder averages 0.8-2.0 m/s and reaches PR 397's 2.5 m/s over at most 14 % of the strip (23 % on the
+  finer mesh). A 1.5 times faster jet (4.3 m/s, about 830 L/min a head) at a 3 mm gap averages 3.1 m/s, with 88 % of
+  the strip at 2.5 m/s or more, and leaves the enclosure gas at 16 %. Run together at a 3 mm gap, the faster jet and a
+  purge of 10 % of its flow give both: 0.3 % enclosure gas (5 / 8 ppm) and 88 % of the strip at 2.5 m/s, for 40 m³/h
+  of clean make-up for 8 heads (about $63,500 per 100 h as fresh argon, estimate). That is the shroud this study would
+  build first. On the 1.5 times finer mesh it gives 0.6 % and 87 %.
 - **How far to trust it.** The model is 2D, isothermal and steady. A 1.5 times finer mesh moved the 5 mm balanced case
-  from 34 % to 23 % and the 20 % spill from 2.2 % to 0.5 %: read the large shares as good to about a third, and the
-  small ones only as small. The two refined designs kept their order on every measure, but their share of the strip at
-  2.5 m/s rose on the finer mesh (0 to 10 %, 8 to 23 %), so the faster jet's 88 % was not checked there.
+  from 34 % to 23 %, the 20 % spill from 2.2 % to 0.5 % and the recommended shroud from 0.3 % to 0.6 %: read the large
+  shares as good to about a third, and the small ones only as small (both sealed designs stay under 1 % on the finer
+  mesh, but swap places). The share of the strip at 2.5 m/s rose on the finer mesh for the slower jets (0 to 10 %, 8
+  to 23 %) and held for the recommended shroud (88 to 87 %).
 
 ## 8. Prior art: what others built, and why
 
@@ -814,7 +817,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5), and
   the time per layer for each set-up (`per_layer.py`, section 3.4).
 - Three independent reviews of this README against its sources and script outputs, with their corrections applied.
-- A 2D CFD of the traveling shroud (13 cases: skirt gap, suction against supply, a purge, jet speed and the two
+- A 2D CFD of the traveling shroud (14 cases: skirt gap, suction against supply, a purge, jet speed and the two
   together, gantry speed, and a finer mesh), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
