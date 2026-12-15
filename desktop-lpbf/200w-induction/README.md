@@ -496,7 +496,8 @@ a powder layer on a 200 °C plate. Preheat itself is also a crack remedy worth s
 - Riener et al. (2022, [doi:10.1007/s00170-022-08673-8](https://doi.org/10.1007/s00170-022-08673-8)) saw 6182's
   cracks fall at 400 °C, and the parts were crack-free at 500 °C.
 - Velikajne et al. (2026, [doi:10.3390/ma19050970](https://doi.org/10.3390/ma19050970)) still saw 7075 crack at
-  100–400 °C, and it lost about 1 wt% Zn and 0.3 wt% Mg at every preheat.
+  100–400 °C. 100 and 200 °C didn't lower the crack density, and at 400 °C the cracks turned into columnar networks.
+  It lost about 1 wt% Zn and 0.3 wt% Mg at every preheat (checked against the paper).
 
 **How well it predicts LPBF.** Good for pool size (within 5 % in §3.4a), and for how cracking changes with
 preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells come out 20–50 % coarser (§3.4a).
@@ -719,14 +720,15 @@ the answers found in the literature.
 
 **Checks:** all 27 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. Most of the papers' own numbers are as Edison extracted them. Five were checked against the
+and this README says so. Most of the papers' own numbers are as Edison extracted them. Seven were checked against the
 open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
-Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, and Hu
-2022's Li losses. They held, with two corrections: Del Guercio's beam was pulsed, and Bogdanova's tracks were on bare
-plates, not under powder. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn
-losses under argon had no source. The third round looked for measurements at this scale, found none, and extrapolated
-much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the
-paper's abstract and Edison's extracted text decided it.
+Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, Hu 2022's
+Li losses, Velikajne 2026's 7075 preheat results and Casati 2018's overaging on a hot platform. They held, with two
+corrections: Del Guercio's beam was pulsed, and Bogdanova's tracks were on bare plates, not under powder. Hyer 2021
+was checked against its abstract. The first casting review's range for Mg and Zn losses under argon had no source. The
+third round looked for measurements at this scale, found none, and extrapolated much smaller losses, which §4 now
+uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and Edison's
+extracted text decided it.
 
 ## 9. Done and not done
 
@@ -744,7 +746,7 @@ paper's abstract and Edison's extracted text decided it.
 - Seven Edison literature runs fetched and committed, with an index and corrections in
   [`edison/README.md`](edison/README.md); e-mail addresses quoted from papers removed from the trajectories. Every
   cited DOI resolved and its title checked (§8).
-- Five of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
+- Seven of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
   close published precedent for the screen; two descriptions were corrected (§5.1, §8).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
@@ -767,7 +769,7 @@ paper's abstract and Edison's extracted text decided it.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
-- Most papers behind the Edison numbers weren't re-read. Kou 2021, Del Guercio 2024, Bogdanova 2024, Pourkhorshid 2025
-  and Hu 2022 were checked against the papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack
-  counts weren't checked: its open copy on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and
-  Kou's 2016 paper on binary alloys gave a captcha, even through a lab Pi.
+- Most papers behind the Edison numbers weren't re-read. Seven were checked against the papers (Kou 2021, Del Guercio
+  2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026 and Casati 2018), and Hyer 2021 against its
+  abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy on HAL sits behind a bot wall that
+  HAL put up against AI crawlers, and Liu and Kou's 2016 paper on binary alloys gave a captcha, even through a lab Pi.
