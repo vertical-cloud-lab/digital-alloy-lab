@@ -30,8 +30,9 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 - **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
   them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
   about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. A first
-  round could run on the University of Utah's 400 W Aconity MIDI before the station exists, if it takes outside
-  buttons ([§5.6](#56-options-set-aside-and-an-outside-machine)).
+  round could run before the station exists on the University of Utah's 400 W Aconity MIDI, where the lab already
+  plans LPBF work with Utah collaborators. Buttons skip its 1 kg powder fill, if the group will lase them
+  ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $500–1,500 resistive
   hot block does the same job below 500 °C, with no coil to design (a simple 4-turn coil would resonate above the
@@ -211,7 +212,8 @@ cast-and-lase screen is calorimetry on the lab's own surfaces.
 
 The smallest absorptivity that still opens a window at 200 W with the 76 µm spot
 ([`out/reach_map_200w.json`](out/reach_map_200w.json); 0.08 is the bottom of the grid). AlSi10Mg and the Al-Mg proxy
-sit at k ≈ 110 W/m·K, 6061 at 150, Al-Fe at 185 and pure Al at 200 (effective values, [`alloys.py`](models/alloys.py)):
+sit at k ≈ 110 W/m·K, 6061 at 150, Al-Fe at 185 and pure Al at 200 (effective values,
+[`alloys.py`](models/alloys.py)):
 
 | k (W/m·K) | 25 °C, 30 µm | 25 °C, 20 µm | 200 °C, 30 µm | 200 °C, 20 µm | 400 °C, 30 µm | 400 °C, 20 µm |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -590,14 +592,19 @@ wins.
 - **Blends of elemental powders meant to alloy in the pool:** they don't mix in one pass (§5.3).
 - **Lasing buttons on someone else's LPBF machine.** The nearest open-architecture machine found is the University of
   Utah's Aconity MIDI in the Merrill Engineering Building: 400 W, a Ø170 × 200 mm build space, 10 µm minimum layers,
-  an induction heater that preheats the platform to 1200 °C, and aluminum allowed ([Utah Aerospace
-  Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on material, and puts
-  university students, staff and faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). A day of lasing would
-  be about $1,000 (estimate), against $10,500–15,500 for the station. It would give 400 W tracks on preheated buttons,
-  which is what the screen tries to imitate at 200 W, and it could also print the passing compositions once there is
-  powder. Whether it takes BYU users and lases loose cast buttons, and how much hands-on time comes with the rate,
-  wasn't asked. So it is a possible first round or a check on the 200 W results, not a replacement for a station the
-  lab controls.
+  an induction heater that preheats the platform to 1200 °C, and aluminum allowed
+  ([Utah Aerospace Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on
+  material, and puts university students, staff and faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). The
+  lab already has a way in: its TMS 2027 abstract plans a single-track-to-tensile-bar campaign on this machine with
+  University of Utah Mechanical Engineering collaborators
+  ([abstract](../../tms-2027-lpbf-process-parameter-optimization-abstract.md)). A powder build there needs about a 1
+  kg hopper fill ([desktop-lpbf §2.2](../README.md#22-commercial-desktop-and-research-grade-machines), from byu-vcl
+  issue 77), so each new composition would need a kilogram of atomized powder, while a cast button needs 10–30 g. A
+  day of lasing would be about $1,000 at the posted rate (estimate), against $10,500–15,500 for the station. It would
+  give 400 W tracks on preheated buttons, which is what the screen tries to imitate at 200 W, and it could print the
+  passing compositions once there is a kilogram of powder. Whether the collaborators would lase loose cast buttons,
+  and at what rate, wasn't asked. So it is a first round or a check on the 200 W results, not a replacement for a
+  station the lab controls.
 
 ## 6. One-page plan for the best option: the cast-and-lase screen
 
@@ -710,7 +717,8 @@ it.
   cited DOI resolved and its title checked (§8).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
-- A nearby 400 W open-architecture LPBF machine with induction preheat, at the University of Utah (§5.6).
+- A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
+  of Utah, as a way to lase buttons before the station exists (§5.6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
@@ -722,7 +730,8 @@ it.
   and nobody has read that frequency off the generator yet.
 - No Scheil calculation or Kou index for the lab's candidate compositions. §5.1 uses published values for the
   reference alloys.
-- Not asked: whether the University of Utah's Aconity MIDI (§5.6) takes BYU users and lases cast buttons.
+- Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
+  what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
 - The papers behind the Edison numbers weren't re-read in full; only their DOIs, titles and, for Hyer 2021, the
   abstract were checked.
