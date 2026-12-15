@@ -26,8 +26,8 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 1. **Nobody publishes how often LPBF machines are down.** Edison's literature reviews (§6) and our own
    searches found no fleet MTBF, MTTR or measured uptime from any maker, survey, insurer or fleet operator.
    What exists: makers' commitments under premium service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one
-   single-site figure (98.6 % technical availability on one EOS M 290), and cost-model assumptions (57-95 %
-   utilization).
+   single-site figure (98.6 % technical availability on one EOS M 290, which by its own logs built for
+   two-thirds of its working hours), and cost-model assumptions (57-95 % utilization).
 2. **The makers' figures use the maker's clock.** EOS's 95 % counts only the core machine. The clock starts
    when EOS receives the fault report. Planned maintenance comes out of the base, and peripherals,
    cleaning, operator errors, the customer's own repairs, late reporting and failed builds are all left
@@ -800,6 +800,8 @@ answer, reference list and full trajectory:
   Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
   benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
+- **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
+  the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
 - **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We read 11 pages that had
   blocked the runner through an SSH tunnel to a lab Pi. Six of them could be read: two Practical Machinist
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
