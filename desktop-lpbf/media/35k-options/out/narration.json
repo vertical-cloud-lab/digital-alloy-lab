@@ -33,8 +33,8 @@
    "words": 53
   },
   "designC": {
-   "wav": "/tmp/35k/narr/designC_e2b2b5035b0e.wav",
-   "seconds": 25.152,
+   "wav": "/tmp/35k/narr/designC_e048dd30724a.wav",
+   "seconds": 25.664,
    "words": 75
   },
   "lasers": {
@@ -93,19 +93,19 @@
    "words": 13
   },
   "printable": {
-   "wav": "/tmp/35k/narr/printable_bfd6074b76cd.wav",
-   "seconds": 37.69,
-   "words": 115
+   "wav": "/tmp/35k/narr/printable_8eb733f2c1de.wav",
+   "seconds": 39.802,
+   "words": 123
   },
   "printed": {
-   "wav": "/tmp/35k/narr/printed_16c8ea36540a.wav",
-   "seconds": 15.509,
-   "words": 41
+   "wav": "/tmp/35k/narr/printed_e54b2bf554de.wav",
+   "seconds": 16.192,
+   "words": 44
   },
   "printed2": {
-   "wav": "/tmp/35k/narr/printed2_c4e721983e12.wav",
-   "seconds": 25.856,
-   "words": 80
+   "wav": "/tmp/35k/narr/printed2_8f3cd2daeaef.wav",
+   "seconds": 29.263,
+   "words": 85
   },
   "q6": {
    "wav": "/tmp/35k/narr/q6_7486276694b6.wav",

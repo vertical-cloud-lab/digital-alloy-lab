@@ -35,7 +35,7 @@ def main():
         "Our lab at BYU is designing a small laser powder-bed fusion (LPBF) machine to print aluminum alloy test "
         "pieces. This video goes through three designs that fit, or nearly fit, a $35,000 equipment budget, the "
         "laser options, and the calls that are still open. The $35,000 counts purchases only: parts, materials, "
-        "outside work, tax and shipping. BYU student and shop time is not counted. Prices are rounded to the "
+        "outside work, tax and shipping. BYU student and shop time is not counted. Prices over $1,000 are rounded to the "
         "nearest $500, and the ones marked as estimates are ours. The renders are of CAD models; none of this has "
         "been built yet.",
         "",

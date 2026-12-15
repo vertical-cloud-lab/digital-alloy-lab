@@ -80,7 +80,7 @@ SCENES = [
              "expects about thirty-seven thousand dollars, and its chance of fitting is under one in four. With no "
              "sales tax at all, it's still about thirty-six thousand. It gets to about thirty-four and a half "
              "thousand only if the lab also frees up a workbench and a computer. Its chiller, its larger window and "
-             "its second bed can't go."),
+             "its forty-millimeter stage can't go."),
          sources=[BYU, DETAILS]),
     dict(id="lasers", chapter="The laser", title="The laser sets the price",
          visual="lasers",
@@ -165,8 +165,8 @@ SCENES = [
              "We looked again at printing parts for inside the box on the lab's Bambu H2D. It reaches three "
              "hundred fifty degrees at the nozzle and sixty-five in its chamber. That covers polycarbonate and the "
              "P P A and P P S grades, though Bambu's P P S carbon fiber would like a warmer chamber. The P E I, "
-             "P E K K and P P S U grades we found each want a hotter nozzle or a much hotter chamber, and we found "
-             "no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light "
+             "P E K K and P P S U grades we found want a hotter nozzle or a much hotter chamber. At best a couple "
+             "sit right at its limits, and we found no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light "
              "load past two hundred degrees, so it's on our list of test coupons."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/sources/filaments-h2d.csv"]),
     dict(id="printed", chapter="Printed high-temperature parts", title="Printed parts near the bed",
@@ -174,15 +174,15 @@ SCENES = [
          narration=(
              "In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a "
              "hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays "
-             "near sixty, until soot darkens it."),
+             "near sixty, until fumes from the melt darken it."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/fea_coated.md"]),
     dict(id="printed2", chapter="Printed high-temperature parts", title="Cool is not stiff",
          visual="printed_stiff",
          narration=(
              "But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, "
-             "so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin "
-             "helps are laser-cut or bent sheet that costs one to twenty-three dollars each, so printing them saves "
-             "nothing. We'd rather spend a few hundred dollars on test coupons first, for creep, shrinkage when "
+             "so the recoater stays metal. None of the sixty-two made pieces changes. The pieces where scattered "
+             "light was the main worry are mostly laser-cut or bent sheet at one to twenty-three dollars each, so "
+             "printing them would save almost nothing. We'd rather spend a few hundred dollars on test coupons first, for creep, shrinkage when "
              "annealed, mass loss, and whether the carbon fiber carries static away."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md",
                   "desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md"]),

@@ -1,6 +1,6 @@
 # Script: Desktop LPBF on a $35,000 equipment budget: designs, options and open questions
 
-Issue 445. 26 scenes, 7 questions, 1548 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
+Issue 445. 26 scenes, 7 questions, 1564 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
 
 ## What the $35,000 counts
 
@@ -50,7 +50,7 @@ Design K expects about thirty-four thousand dollars, with a sixty-five to eighty
 
 **C: the cheapest that prints E8 bars**
 
-Design C builds both beds: forty-millimeter coupons first, then the T3 bed with three E8 bars. It expects about thirty-seven thousand dollars, and its chance of fitting is under one in four. With no sales tax at all, it's still about thirty-six thousand. It gets to about thirty-four and a half thousand only if the lab also frees up a workbench and a computer. Its chiller, its larger window and its second bed can't go.
+Design C builds both beds: forty-millimeter coupons first, then the T3 bed with three E8 bars. It expects about thirty-seven thousand dollars, and its chance of fitting is under one in four. With no sales tax at all, it's still about thirty-six thousand. It gets to about thirty-four and a half thousand only if the lab also frees up a workbench and a computer. Its chiller, its larger window and its forty-millimeter stage can't go.
 
 *On screen:* the same chart with C highlighted.
 *Sources:* `desktop-lpbf/pareto/byu-built/README.md`, `desktop-lpbf/pareto/byu-built/details.md`
@@ -139,21 +139,21 @@ Question five. What do you think would go wrong first in design K?
 
 **What the H2D can print**
 
-We looked again at printing parts for inside the box on the lab's Bambu H2D. It reaches three hundred fifty degrees at the nozzle and sixty-five in its chamber. That covers polycarbonate and the P P A and P P S grades, though Bambu's P P S carbon fiber would like a warmer chamber. The P E I, P E K K and P P S U grades we found each want a hotter nozzle or a much hotter chamber, and we found no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light load past two hundred degrees, so it's on our list of test coupons.
+We looked again at printing parts for inside the box on the lab's Bambu H2D. It reaches three hundred fifty degrees at the nozzle and sixty-five in its chamber. That covers polycarbonate and the P P A and P P S grades, though Bambu's P P S carbon fiber would like a warmer chamber. The P E I, P E K K and P P S U grades we found want a hotter nozzle or a much hotter chamber. At best a couple sit right at its limits, and we found no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light load past two hundred degrees, so it's on our list of test coupons.
 
 *On screen:* each grade's nozzle and chamber temperature ranges (makers' data sheets) against the H2D's 350 and 65 C.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/sources/filaments-h2d.csv`
 
 **Printed parts near the bed**
 
-In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays near sixty, until soot darkens it.
+In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays near sixty, until fumes from the melt darken it.
 
 *On screen:* CalculiX: the parked arm's mean and peak temperature for each surface, with each grade's Tg.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/out/fea_coated.md`
 
 **Cool is not stiff**
 
-But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin helps are laser-cut or bent sheet that costs one to twenty-three dollars each, so printing them saves nothing. We'd rather spend a few hundred dollars on test coupons first, for creep, shrinkage when annealed, mass loss, and whether the carbon fiber carries static away.
+But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, so the recoater stays metal. None of the sixty-two made pieces changes. The pieces where scattered light was the main worry are mostly laser-cut or bent sheet at one to twenty-three dollars each, so printing them would save almost nothing. We'd rather spend a few hundred dollars on test coupons first, for creep, shrinkage when annealed, mass loss, and whether the carbon fiber carries static away.
 
 *On screen:* CalculiX: blade movement per newton of drag, 6061 against printed grades at their temperature.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md`, `desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md`
