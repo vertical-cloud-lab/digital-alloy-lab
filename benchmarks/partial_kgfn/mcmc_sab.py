@@ -18,8 +18,9 @@ the exact fantasy runs), so the pairing is by seed and initial fit, as between a
 Statistics follow ``orc/analyze.py``: log10 regret of the best observed point, averaged over
 seeds (a geometric mean), 95% percentile bootstrap intervals that resample the same seeds for
 every method, paired differences per seed, and two-sided sign-flip permutation p-values
-(``mcmc_holm.py``) with Holm's adjustment within each family of comparisons. Run from the repo
-root::
+(``mcmc_holm.py``) with Holm's adjustment within each family of comparisons at q = 2, 4 and 8.
+q = 1, run later with sigma = 0.025 only, pairs with ORC's q = 1 runs (default starts, and local
+starts for every point) and keeps raw p-values. Run from the repo root::
 
     python -m benchmarks.partial_kgfn.mcmc_sab
 
@@ -280,9 +281,11 @@ def main() -> None:
         rows = pair_rows(runs, q, pairs, seeds, lines)
         res[q] = {"seeds": seeds, "variants": variants, "methods": tab, "pairs": rows}
         all_rows += rows
-    # Holm within each family: sample_around_best against local starts, and against default starts
+    # Holm within each family: sample_around_best against local starts, and against default starts,
+    # at q = 2, 4 and 8 (the planned check). q = 1, added later against a different local-start
+    # method (every point local), keeps raw p-values.
     for second in ("local", "default"):
-        fam = [r for r in all_rows if r["first"] in SAB_ARMS
+        fam = [r for r in all_rows if r["first"] in SAB_ARMS and r["q"] > 1
                and r["second"] == ("saas_local" if second == "local" else default_v(r["q"]))]
         for r, a in zip(fam, holm([r["p"] for r in fam])):
             r["p_holm"] = a

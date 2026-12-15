@@ -1,0 +1,25 @@
+  eifn/pending seed 1 batch 1: regret 0.2976 (rec 0.1144), acq 0.6 s, fit 26.1 s
+  eifn/pending seed 1 batch 2: regret 0.2976 (rec 0.1144), acq 0.5 s, fit 30.2 s
+  eifn/pending seed 1 batch 3: regret 0.1841 (rec 0.1841), acq 0.6 s, fit 22.3 s
+  eifn/pending seed 1 batch 4: regret 0.1841 (rec 0.1841), acq 0.3 s, fit 23.0 s
+  eifn/pending seed 1 batch 5: regret 0.0278 (rec 0.1841), acq 0.4 s, fit 24.8 s
+  eifn/pending seed 1 batch 6: regret 0.0278 (rec 0.0278), acq 0.4 s, fit 25.2 s
+  eifn/pending seed 1 batch 7: regret 0.0065 (rec 0.0065), acq 1.1 s, fit 30.6 s
+  eifn/pending seed 1 batch 8: regret 0.0047 (rec 0.0047), acq 0.9 s, fit 30.0 s
+  eifn/pending seed 1 batch 9: regret 0.0044 (rec 0.0047), acq 0.8 s, fit 30.4 s
+  eifn/pending seed 1 batch 10: regret 0.0012 (rec 0.0012), acq 0.9 s, fit 30.1 s
+  eifn/pending seed 1 batch 11: regret 0.0012 (rec 0.0012), acq 1.4 s, fit 31.3 s
+  eifn/pending seed 1 batch 12: regret 0.0002 (rec 0.0002), acq 0.9 s, fit 27.5 s
+  eifn/pending seed 1 batch 13: regret 0.0000 (rec 0.0000), acq 0.8 s, fit 26.5 s
+  eifn/pending seed 1 batch 14: regret 0.0000 (rec 0.0000), acq 0.9 s, fit 26.3 s
+  eifn/pending seed 1 batch 15: regret 0.0000 (rec 0.0000), acq 1.1 s, fit 30.6 s
+  eifn/pending seed 1 batch 16: regret 0.0000 (rec 0.0000), acq 1.2 s, fit 29.9 s
+  eifn/pending seed 1 batch 17: regret 0.0000 (rec 0.0000), acq 1.1 s, fit 28.7 s
+  eifn/pending seed 1 batch 18: regret 0.0000 (rec 0.0000), acq 2.1 s, fit 31.4 s
+  eifn/pending seed 1 batch 19: regret 0.0000 (rec 0.0000), acq 2.0 s, fit 30.5 s
+  eifn/pending seed 1 batch 20: regret 0.0000 (rec 0.0000), acq 2.1 s, fit 27.7 s
+  eifn/pending seed 1 batch 21: regret 0.0000 (rec 0.0000), acq 1.6 s, fit 31.2 s
+  eifn/pending seed 1 batch 22: regret 0.0000 (rec 0.0000), acq 1.7 s, fit 32.8 s
+  eifn/pending seed 1 batch 23: regret 0.0000 (rec 0.0000), acq 1.8 s, fit 31.6 s
+  eifn/pending seed 1 batch 24: regret 0.0000 (rec 0.0000), acq 2.0 s, fit 33.0 s
+wrote eifn/q1/pending_sab_s025_seed1.json in 744 s (peak RSS 1570 MB)
