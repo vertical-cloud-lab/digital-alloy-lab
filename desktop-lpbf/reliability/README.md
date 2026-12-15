@@ -25,10 +25,10 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 
 1. **Nobody publishes how often LPBF machines are down.** Edison's literature reviews (§6) and our own
    searches found no fleet MTBF or MTTR (mean time between failures, mean time to repair) and no measured
-   uptime from any maker, survey, insurer or fleet operator. What exists: makers' commitments under premium
-   service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one single-site figure (98.6 % technical availability on
-   one EOS M 290, which by its own logs built for two-thirds of its working hours), and cost-model assumptions
-   (57-95 % utilization).
+   uptime from any maker, survey, insurer or fleet operator. What exists: makers' commitments under premium or
+   five-year service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one single-site figure (98.6 % technical
+   availability on one EOS M 290, which by its own logs built for two-thirds of its working hours), and
+   cost-model assumptions (57-95 % utilization).
 2. **The makers' figures use the maker's clock.** EOS's 95 % counts only the core machine. The clock starts
    when EOS receives the fault report. Planned maintenance comes out of the base, and peripherals,
    cleaning, operator errors, the customer's own repairs, late reporting and failed builds are all left
@@ -76,12 +76,12 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    (+1.3), three trained operators (+1.3), a spare O₂ cell with a sensor cross-check (+1.3), and a
    pressure-decay check at every purge (+1.2). No one change does much on its own; together they add about 25
    points.
-9. **A home-built machine's advantage is that no maker is in the loop:** no wait for the maker's engineer, no
-   license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes, so the window's
-   cover slide can be swapped every build. Owners of Desktop Metal and ExOne machines went without parts while
-   those makers changed hands in 2025-26, and a Realizer 250 was written off when its DOS control PC crashed
-   (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no one to call, and
-   the lab carries the whole safety case for the filter, the laser and the dust.
+9. **A home-built machine's advantage is that no machine maker is in the loop:** no wait for the maker's
+   engineer, no license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes, so
+   the window's cover slide can be swapped every build. Owners of Desktop Metal and ExOne machines went
+   without parts while those makers changed hands in 2025-26, and a Realizer 250 was written off when its DOS
+   control PC crashed (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history,
+   no one to call, and the lab carries the whole safety case for the filter, the laser and the dust.
 10. **What the makers changed to cut downtime is mostly in patents and service contracts, and no one has
     published its effect on availability.** It includes:
     - filters that can be changed during a build (EOS) and a cyclone ahead of the filter (Renishaw);
@@ -605,9 +605,9 @@ proven itself, inside their own return windows.
   costs about $4,000-8,500, used. Zaber lists a lead time of 1-5 days for the recoater stage, longer over the
   holidays ([`parts.csv`](../fast-track/parts.csv) M1d).
 - **A small box.** A 23 L box purges in 3-5 minutes (the CFD in the fast-track design's third round,
-[`../fast-track/README.md`](../fast-track/README.md) §0 and §3.4), so opening it to change a cover slide
-  costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes
-  to hours, depending on the machine. Small machines clean faster too: a thesis puts an alloy change on an
+  [`../fast-track/README.md`](../fast-track/README.md) §0 and §3.4), so opening it to change a cover slide
+  costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes to
+  hours, depending on the machine. Small machines clean faster too: a thesis puts an alloy change on an
   Aconity Mini at about an hour, against five or more on a larger Renishaw machine (Maddison 2022, via
   [Edison](../edison/followup-lab-built-lessons/answer.md)).
 - **Short builds.** A fault scraps hours of work, not days.
