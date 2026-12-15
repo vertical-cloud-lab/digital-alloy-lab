@@ -996,6 +996,17 @@ def mk04():
     return pc
 
 
+# issue 451 (analysis/optics/back-reflection, second study): a glass-bead-blasted powder face returns 0.05 W into the
+# fiber core (0.4 W in 1 % of spots) over the T3 plate at 400 W; an as-faced one with its marks along x returns 4 W, and
+# 22 W in 1 % of spots, and a polished one up to 276 W near the lens axis
+SUB_BLAST_TOL = ("top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly "
+                 "matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting")
+SUB_BLAST_FINISH = ("6061: deburr, break edges 0.2-0.5 x 45 deg; top face glass-bead blasted after its final facing "
+                    "(issue 451), the rest as machined, Ra 3.2 um")
+SUB_BLAST_CHANGE = ("issue 451: top face glass-bead blasted after facing (was as faced Ra 1.6), so it scatters the "
+                    "beam instead of returning it to the fiber; blast again after each skim")
+
+
 def mk05():
     D, H = P["plate_d"], P["sub_t"]
     pc = Piece("MK-05", "MK-05", "Substrate discs (10)", material="6061-T6511", qty=10, route="lathe + CNC mill",
@@ -1012,8 +1023,9 @@ def mk05():
     pc.lathe_op("second op: face to 6.00 in soft jaws, each", face_min(D) + 1.5)
     pc.setup("+Z", label="top up, ten at a time in a fixture plate with ten 39.85 pockets", hold="fixture plate (FX-1)")
     pc.tol += ["OD 39.80 0/-0.025; thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)",
-               "top face: as faced Ra 1.6, or bead-blasted if the process wants it"]
-    pc.changes += ["none: the 3 x M2 countersinks at r 17.1 are the model's"]
+               SUB_BLAST_TOL]
+    pc.changes += ["none: the 3 x M2 countersinks at r 17.1 are the model's", SUB_BLAST_CHANGE]
+    pc.finish = SUB_BLAST_FINISH
     return pc
 
 
@@ -2775,13 +2787,14 @@ def mk26():
     pc.setup("+Z", face=(2, H), outline=(2, -0.3), label="top up: face to 6.00 (the powder face), outline through",
              hold="screwed from below through a fixture plate into holes A")
     pc.tol += ["outline 112.00 x 51.00 0/-0.03, R4.9 (it runs in the bore with the heater plate)",
-               "thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference), Ra 1.6"]
+               "thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)", SUB_BLAST_TOL]
+    pc.finish = SUB_BLAST_FINISH
     pc.changes += ["new (FT-1T3, ft_model MK-26): 112 x 51 R4.9 x 6 from 2-1/4 in. bar; 4 x M3 x 5 taps and 2 x Ø4 "
                    "dowel holes from below (4.2: a slip fit)",
                    "four a batch: each build's three bars stay on their substrate until they are cut off in their 3 mm "
                    "base (band saw here, or wire EDM outside: PR 339 §1.3), so the next builds need spares; the "
                    "substrate is skimmed and used again. Four cover about a week of builds at one a day while a set is "
-                   "at the saw or the EDM (an estimate)"]
+                   "at the saw or the EDM (an estimate)", SUB_BLAST_CHANGE]
     return pc
 
 
@@ -3239,8 +3252,9 @@ def mk29():
     pc.lathe_op("face + chamfer + part off at 6.4, each", face_min(D) + part_min(D))
     pc.lathe_op("second op: face to 6.00 in soft jaws, each", face_min(D) + 1.5)
     pc.setup("+Z", label="top up, ten at a time in a fixture plate with ten 24.85 pockets", hold="fixture plate (as FX-1)")
-    pc.tol += ["OD 24.80 0/-0.021; thickness 6.00 +-0.03; top face flatness 0.02"]
-    pc.changes += ["new (FT-1T3, ft_model MK-29): as MK-05 at Ø24.8; ten, as MK-05",
+    pc.tol += ["OD 24.80 0/-0.021; thickness 6.00 +-0.03; top face flatness 0.02", SUB_BLAST_TOL]
+    pc.finish = SUB_BLAST_FINISH
+    pc.changes += ["new (FT-1T3, ft_model MK-29): as MK-05 at Ø24.8; ten, as MK-05", SUB_BLAST_CHANGE,
                    "two M2 c'sunk at r %.1f, not ft_model's first r 10.4: there the Ø4.4 c'sink breaks out of the "
                    "Ø24.8 edge by 0.2 mm (ft_model has r %.1f since 262e1da)" % (D25_DISC_R, D25["screws_r"])]
     out.append(pc)

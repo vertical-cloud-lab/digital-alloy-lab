@@ -1,5 +1,5 @@
 {
- "made": "2026-12-11 20:21 UTC",
+ "made": "2026-12-15 19:48 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -15405,13 +15405,14 @@
    "manual": [],
    "tol": [
     "OD 39.80 0/-0.025; thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)",
-    "top face: as faced Ra 1.6, or bead-blasted if the process wants it"
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [
-    "none: the 3 x M2 countersinks at r 17.1 are the model's"
+    "none: the 3 x M2 countersinks at r 17.1 are the model's",
+    "issue 451: top face glass-bead blasted after facing (was as faced Ra 1.6), so it scatters the beam instead of returning it to the fiber; blast again after each skim"
    ],
-   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; top face glass-bead blasted after its final facing (issue 451), the rest as machined, Ra 3.2 um",
    "sheet": null,
    "buy": null,
    "outside": null,
@@ -24460,14 +24461,16 @@
    "manual": [],
    "tol": [
     "outline 112.00 x 51.00 0/-0.03, R4.9 (it runs in the bore with the heater plate)",
-    "thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference), Ra 1.6"
+    "thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)",
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [
     "new (FT-1T3, ft_model MK-26): 112 x 51 R4.9 x 6 from 2-1/4 in. bar; 4 x M3 x 5 taps and 2 x \u00d84 dowel holes from below (4.2: a slip fit)",
-    "four a batch: each build's three bars stay on their substrate until they are cut off in their 3 mm base (band saw here, or wire EDM outside: PR 339 \u00a71.3), so the next builds need spares; the substrate is skimmed and used again. Four cover about a week of builds at one a day while a set is at the saw or the EDM (an estimate)"
+    "four a batch: each build's three bars stay on their substrate until they are cut off in their 3 mm base (band saw here, or wire EDM outside: PR 339 \u00a71.3), so the next builds need spares; the substrate is skimmed and used again. Four cover about a week of builds at one a day while a set is at the saw or the EDM (an estimate)",
+    "issue 451: top face glass-bead blasted after facing (was as faced Ra 1.6), so it scatters the beam instead of returning it to the fiber; blast again after each skim"
    ],
-   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; top face glass-bead blasted after its final facing (issue 451), the rest as machined, Ra 3.2 um",
    "sheet": null,
    "buy": null,
    "outside": null,
@@ -27393,14 +27396,16 @@
    ],
    "manual": [],
    "tol": [
-    "OD 24.80 0/-0.021; thickness 6.00 +-0.03; top face flatness 0.02"
+    "OD 24.80 0/-0.021; thickness 6.00 +-0.03; top face flatness 0.02",
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [
     "new (FT-1T3, ft_model MK-29): as MK-05 at \u00d824.8; ten, as MK-05",
+    "issue 451: top face glass-bead blasted after facing (was as faced Ra 1.6), so it scatters the beam instead of returning it to the fiber; blast again after each skim",
     "two M2 c'sunk at r 9.6, not ft_model's first r 10.4: there the \u00d84.4 c'sink breaks out of the \u00d824.8 edge by 0.2 mm (ft_model has r 9.6 since 262e1da)"
    ],
-   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; top face glass-bead blasted after its final facing (issue 451), the rest as machined, Ra 3.2 um",
    "sheet": null,
    "buy": null,
    "outside": null,
