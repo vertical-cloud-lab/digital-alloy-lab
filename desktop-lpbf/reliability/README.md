@@ -19,7 +19,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | three Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | four Edison literature tasks: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
@@ -117,7 +117,7 @@ call too high ([Zinzombe et al. 2025](https://doi.org/10.7166/36-3-3320)). Ruffo
 utilization, and a metal LPBF model by [Parenti et al. (2023)](https://doi.org/10.1007/s40964-023-00442-7)
 used 5,400 hours a year, 62 % of calendar hours. Per build, Crean (2017) allowed 8 hours without printing on
 an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of preparation and 7 after
-a build ([Polsky et al. 2021](https://doi.org/10.2172/1778076)). The only measured OEE we found is for polymer
+a build ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only measured OEE we found is for polymer
 laser sintering, 16-35 % ([Basak et al. 2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are
 assumptions about utilization, not measured downtime
 ([`edison/availability-numbers/`](edison/availability-numbers/answer.md)).
@@ -361,7 +361,7 @@ cell on a TruPrint 1000 ([Pauzon et al. 2021](https://doi.org/10.1016/j.addma.20
 its zirconia transmitter for up to 5 years ([SST](https://sstsensing.com/?p=4051), vendor claim).
 
 **Recoaters and platforms.** Residual stress curls edges and supports above the next layer, and the blade hits
-them. A swelling test artifact went past ±400 µm by layer 80 ([Hyer et al. 2025](https://doi.org/10.2172/3002257)).
+them. A swelling test artifact went past ±400 µm by layer 80 ([ORNL, 2025](https://doi.org/10.2172/3002257)).
 A nicked silicone lip leaves stripes and lack-of-fusion porosity
 ([Brenner et al. 2023](https://doi.org/10.1007/s40964-023-00471-2)). Fines get past piston wipers into seals,
 bearings and screws until the axis jams. No source gives a rate for either.
@@ -535,7 +535,7 @@ and NASA's slides ourselves; the papers marked "via Edison" sit behind bot check
 | Filters changed during a build: at least three filter chambers in parallel, some cut off from the gas loop for cleaning or a new element while the rest stay in | EOS, [US20260158555A1](https://patents.google.com/patent/US20260158555A1/en) (priority 2022, pending). A patent with no measured gain. It notes that a filter chamber "usually has to be opened" to the air to change the element | Not needed: FT-1's builds are short, and its filter is changed between builds |
 | A cyclone ahead of the filter takes out most particles over about 10 µm, so the filter sees mostly fine condensate | Renishaw, [EP3473360B1](https://patents.google.com/patent/EP3473360B1/en) (granted 2022). No filter-life figure | The settling trap ahead of the HEPA (G1) is the same idea |
 | Each filter sealed in a canister, closed off from the outside air | Velo3D, [US20230150204A1](https://patents.google.com/patent/US20230150204A1/en) (2023, now abandoned) | Bag-out under argon, in the filter procedure |
-| A gas purge across the window | The same Velo3D patent. In its own test (Inconel 718, 500 W), peak intensity at the bed fell without a purge to 82 % of its start after 500 layers, 54 % after 1,000 and about 11 % after 10,000. With the purge it held steady (its Table 1). The patent's text says "about 1%" after 1,000 layers, a slip that Edison repeated | FT-1's slot nozzle sweeps the bed, not the window; it swaps the cover slide every build instead. A small argon sweep across the slide, from the window holder, would cut fouling within a build ($50-200, an estimate). Test it in round 3's CFD first: it uses more argon and could disturb the flow over the bed |
+| A gas purge across the window | The same Velo3D patent. In its own test (Inconel 718, 500 W), peak intensity at the bed fell without a purge to 82 % of its start after 500 layers, 54 % after 1,000 and about 11 % after 10,000. With the purge it held steady (its Table 1). The patent's text says "about 1%" after 1,000 layers, a slip that Edison repeated. Independently, in vacuum laser welding, 2 L/min of shielding gas kept the window's contamination under 5.2 %, against 13-43 % without ([Lee et al. 2019](https://doi.org/10.3390/app9235082)) | FT-1's slot nozzle sweeps the bed, not the window; it swaps the cover slide every build instead. A small argon sweep across the slide, from the window holder, would cut fouling within a build ($50-200, an estimate). At 2 L/min it adds about 2 % to the 86 L/min over the bed. Test it in round 3's CFD first, since it could disturb the flow over the bed |
 | Window monitoring: a sensor reads a change in the beam as a dirtier window and starts a cleaning or adjusts the beam; ASTM has a practice for imaging the window | Velo3D, [US20240051231A1](https://patents.google.com/patent/US20240051231A1/en); [ASTM F3615-23](https://store.astm.org/f3615-23.html) | The O1 change trends the window-ring temperature per layer, at no cost |
 | A soft recoater lip that takes a crash instead of the mechanism | [Brenner et al. 2023](https://doi.org/10.1007/s40964-023-00471-2), AlSi10Mg: a deliberately damaged silicone lip let the build go on. The parts kept their strength and hardness and lost elongation | FT-1's blade is already a silicone cord; R3 adds a breakaway mount |
 | Two kinds of O₂ sensor, one checking the other | [Pauzon et al. 2021](https://doi.org/10.1016/j.addma.2020.101765): an electrochemical sensor added to a TruPrint 1000 | The G3 change |
@@ -614,6 +614,24 @@ The change ranking swaps one cause's inputs at a time, with common random number
   did its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add 1.5-4.5 working
   days a year, up to 2 points of availability. FT-1's monthly checks are counted in X3.
 
+**Checks against component data.** A fourth Edison task looked for published reliability figures for FT-1's
+parts ([`edison/component-reliability/`](edison/component-reliability/answer.md)). Most of what exists is
+vendor claims and standards' default values. There are no field data for fiber lasers of this class, galvo
+heads, used lasers, stages in metal powder, small laser chillers, or HEPA loading by aluminum condensate. What
+there is fits the estimates:
+
+- **Interlock switches don't wear out at FT-1's use.** ISO 13849-1's default B10d for a switch with a separate
+  actuator is 2,000,000 cycles, which is centuries even at thousands of openings a year. L3's trips are
+  alignment, wiring and procedure, which the self-test at arming targets.
+- **O₂ cells last about two years.** An oxygen-analyzer maker rates its galvanic cells at 24 months and held
+  them within 1 % of full scale over 14 months (vendor claim). A used analyzer's cell may be near its end,
+  hence the spare cell in G3.
+- **Cooling repairs take hours.** Accelerator facilities report an MTBF of 3,000 h and an MTTR of 2 h for a
+  cooling system, and 120,000 h and 4 h for cooling-water pumps (an INL review, 2012). That fits C1's hands-on
+  times of 1-4 h.
+- **Computers fail mostly in software.** SSDs fail at about 1 % a year in field studies, and a NASA JPL guideline
+  singles out the Pi's SD card. The cheap fixes are a read-only root file system on the Pi and spare images (S1).
+
 **How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
 (`out/summary.md`):
 
@@ -641,6 +659,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | ARIA | [ARIA 50745](https://www.aria.developpement-durable.gouv.fr/accident/50745_en/?lang=en): titanium soot ignited while a machine was cleaned during servicing at a metal 3D printing plant, 2017; 54 evacuated |
 | DMG25 | DMG MORI Additive, TH-OWL rapid-prototyping symposium, 7 November 2025: [slides](https://www.th-owl.de/files/subwebs/rapidprototyping/2025/Vortraege/Steigerung_der_Maschinenverfuegbarkeit_von_SLM-Maschinen_durch_Konstruktionsprinzipien_des_Werkzeugmaschinenbaus_Adam.pdf) |
 | DSS23 | [Dust Safety Science](https://dustsafetyscience.com/?p=16940): the 2023 deflagrations at a Shanghai LPBF machine maker during a dust-collector filter swap |
+| ED-CR | Edison's component-reliability review, [`edison/component-reliability/answer.md`](edison/component-reliability/answer.md): ISO 13849-1 default values, an INL review of repair times ([doi:10.2172/1057703](https://doi.org/10.2172/1057703)), an oxygen-analyzer maker's cell-life figures (vendor claims), SSD field studies ([Schroeder et al. 2017](https://doi.org/10.1109/jproc.2017.2735969)) and a NASA JPL guideline on Raspberry Pi SD cards |
 | ED-FM | Edison's failure-mechanisms review, [`edison/failure-mechanisms/answer.md`](edison/failure-mechanisms/answer.md); its repair times are planning allowances, i.e. estimates |
 | EOS-REMOTE | [EOS, The power of remote support in AM (2026)](https://www.eos.info/content/blog/2026/the-power-of-remote-support-in-am) |
 | EOS-WP | [EOS white paper, Operational availability (status 09/2021)](https://www.eos.info/04_consulting_service_software/service/_pdf-service/eos_service_whitepaper_operational-availability_en.pdf) |
@@ -665,14 +684,16 @@ The keys in `model-inputs.csv`'s `basis` column:
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
 | PAUZON21 | [Pauzon et al. 2021, Control of residual oxygen during LPBF of Ti-6Al-4V](https://doi.org/10.1016/j.addma.2020.101765) |
 
-The other sources are linked where they are used, and in `causes.csv`. The three Edison tasks, each with its
+The other sources are linked where they are used, and in `causes.csv`. The four Edison tasks, each with its
 answer, reference list and full trajectory:
 
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
   failures;
 - [`failure-mechanisms/`](edison/failure-mechanisms/answer.md): what fails, why, how often and for how long;
 - [`design-for-uptime/`](edison/design-for-uptime/answer.md): what makers changed to cut downtime, small
-  machines, and pausing and resuming a build (§3.5).
+  machines, and pausing and resuming a build (§3.5);
+- [`component-reliability/`](edison/component-reliability/answer.md): published reliability figures for FT-1's
+  components (§5).
 
 ## 7. Done and not done
 
@@ -690,7 +711,7 @@ answer, reference list and full trajectory:
 - 34 first-hand reports of outages, failed builds, fires and makers that failed ([`anecdotes.csv`](anecdotes.csv),
   §1.5). A sub-agent checked each quote against its page; 11 were re-read in the main session
   (`checked_by_hand`).
-- Three Edison literature tasks, fetched and committed with their trajectories.
+- Four Edison literature tasks, fetched and committed with their trajectories.
 
 **Not done**
 

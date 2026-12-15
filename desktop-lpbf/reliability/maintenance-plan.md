@@ -64,7 +64,7 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 | Inspect the window's top face, the door gasket and the rod's O-ring gland; clean | O2, G4 | 15 min |
 | Check the fiber's route (no bend tighter than 200 mm), its connector cap, and the coolant level and strainer | L2, C1 | 10 min |
 | Trace analyzer: zero check on dry argon; the room O₂ monitor's self-test | G3 | 10 min |
-| Plot the HEPA's pressure drop against builds; plan the change before it reaches the limit | G1 | 5 min |
+| Plot the HEPA's pressure drop against builds; plan the change before it reaches the limit. A clean HEPA reads about 0.25 kPa (1 in. of water); take the limit from the element's rated final pressure drop ([ED-CR](edison/component-reliability/answer.md)) | G1 | 5 min |
 | Count the spares against the list below; reorder anything used | all | 5 min |
 | If software changed: a fresh disk image of the PC and the Pi's SD card | S1, S2 | 15 min |
 
@@ -153,7 +153,7 @@ These are in `causes.csv` with the spares. With them, all the changes come to $9
 
 | Change | Cost | Causes |
 |---|---:|---|
-| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and pause-and-resume in ftctl | $1,000-2,500 | F1 |
+| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and hold-and-resume in ftctl for interlock, cooling, argon, power and software stops | $1,000-2,500 | F1, L3, C1, G5, S1 |
 | Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $300-2,500 | G5 |
 | Pressure-drop gauge across the HEPA and a settling trap ahead of it | $175-400 | G1 |
 | Box-pressure transmitter for the pressure-decay check | $100-250 | G4 |
@@ -165,3 +165,4 @@ These are in `causes.csv` with the spares. With them, all the changes come to $9
 | Dust hazard analysis, procedures and an incident plan, agreed with EHS and the laser safety officer | staff time | X2 |
 | Three trained operators and checklists in ftctl's arming sequence | 20-40 person-hours | X1 |
 | The checks above scripted in ftctl | software | X3, S1 |
+| The Pi's root file system read-only (an overlay), with logs written to the PC, so the SD card doesn't wear out; a cloned spare card | software, and a spare card in the spares | S1 |
