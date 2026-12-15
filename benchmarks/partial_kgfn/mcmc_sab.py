@@ -49,7 +49,7 @@ ORC = HERE / "orc" / "results" / "step3"
 FIG = HERE / "figures"
 OUT_MD = HERE / "results" / "sab_tables.md"
 OUT_JSON = HERE / "results" / "sab.json"
-QS = (2, 4, 8)
+QS = (1, 2, 4, 8)
 BUDGET = 2240.0
 MID = (1260.0, 1750.0)
 N_FLIPS = 200_000
@@ -57,8 +57,9 @@ SAB_ARMS = {"saas_sab_s001": "sample_around_best, σ = 1e-3", "saas_sab_s025": "
 # validated with the dataviz validator (light surface): lightness, chroma, CVD and normal-vision
 # separation pass; contrast is below 3:1 for orange and aqua, so every curve is named in the
 # legend and its numbers are in the tables
-COL = {"saas_local": A.BLUE, "saas_logmax": A.GRAY, "saas_sab_s001": A.ORANGE, "saas_sab_s025": A.AQUA}
-MACHINE = {"saas_local": "ORC, 1 core", "saas_logmax": "ORC, 1 core", "saas_local_hosted": "GitHub runner, 2 threads",
+COL = {"saas_local": A.BLUE, "saas_logmax": A.GRAY, "saas": A.GRAY, "saas_sab_s001": A.ORANGE, "saas_sab_s025": A.AQUA}
+MACHINE = {"saas_local": "ORC, 1 core", "saas_logmax": "ORC, 1 core", "saas": "ORC, 1 core",
+           "saas_local_hosted": "GitHub runner, 2 threads",
            "saas_sab_s001": "GitHub runner, 2 threads", "saas_sab_s025": "GitHub runner, 2 threads"}
 
 
@@ -66,8 +67,13 @@ def K(q: int, variant: str) -> tuple:
     return ("eifn", q, "pending", variant)
 
 
+def default_v(q: int) -> str:
+    """ORC's default-start MC-pending runs: the corrected qLogEI for q > 1; at q = 1 the two agree."""
+    return "saas" if q == 1 else "saas_logmax"
+
+
 def label(variant: str) -> str:
-    return {"saas_local": "local starts (ORC)", "saas_logmax": "default starts (ORC)",
+    return {"saas_local": "local starts (ORC)", "saas_logmax": "default starts (ORC)", "saas": "default starts (ORC)",
             "saas_local_hosted": "local starts (GitHub runner)"}.get(variant, SAB_ARMS.get(variant, variant))
 
 
@@ -96,14 +102,14 @@ def method_table(runs, q, variants, seeds, lines) -> dict:
         rs = [runs[K(q, v)][s] for s in seeds]
         fin = np.array([FF.regret_at(r, BUDGET) for r in rs])
         m, lo, hi = A.boot_ci(fin, idx)
-        cp = [FF.close_pairs(r) for r in rs]
+        cp = [FF.close_pairs(r) for r in rs] if q > 1 else []  # a one-point batch has no pairs
         nc, nb = sum(c[0] for c in cp), sum(c[1] for c in cp)
         acq = np.mean([np.mean([e["acq_seconds"] for e in A.hist(r)[1:]]) for r in rs])
         fit = np.mean([np.mean([e["fit_seconds"] for e in A.hist(r)[1:]]) for r in rs])
         out[v] = {"gm": 10 ** m, "ci": [10 ** lo, 10 ** hi], "median": float(np.median(10 ** fin)),
                   "close": [nc, nb], "acq_s": float(acq), "fit_s": float(fit)}
         lines.append(f"| {label(v)} | {10 ** m:.2e} [{10 ** lo:.2e}, {10 ** hi:.2e}] | {np.median(10 ** fin):.2e} | "
-                     f"{nc} of {nb} | {acq:.1f} | {fit:.1f} | {MACHINE.get(v, '?')} |")
+                     f"{f'{nc} of {nb}' if q > 1 else 'n/a'} | {acq:.1f} | {fit:.1f} | {MACHINE.get(v, '?')} |")
     lines.append("")
     return out
 
@@ -139,13 +145,16 @@ def figure(runs, res) -> None:
     if not qs:
         return
     grid = np.arange(A.INIT_COST, BUDGET + 81, 10.0)  # final values held past the budget
-    fig, axes = plt.subplots(1, len(qs), figsize=(4.4 * len(qs), 3.8), sharey=True, squeeze=False)
-    for ax, q in zip(axes[0], qs):
+    ncol = 2 if len(qs) == 4 else len(qs)
+    nrow = -(-len(qs) // ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(4.6 * ncol, 3.5 * nrow + 0.5), sharey=True, squeeze=False)
+    for ax, q in zip(axes.flat, qs):
         A.style(ax)
         seeds = res[q]["seeds"]
         variants = res[q]["variants"]
-        styles = {K(q, v): (COL.get(v, A.MAGENTA), "--" if v == "saas_logmax" else "-",
-                            1.4 if v == "saas_logmax" else 2.0, v != "saas_logmax") for v in variants}
+        dflt = default_v(q)
+        styles = {K(q, v): (COL.get(v, A.MAGENTA), "--" if v == dflt else "-",
+                            1.4 if v == dflt else 2.0, v != dflt) for v in variants}
         A.draw_curves(ax, runs, "eifn", [K(q, v) for v in variants], styles, seeds, "cost", grid,
                       labels={K(q, v): label(v) for v in variants})
         ax.axvline(BUDGET, color=A.TEXT2, lw=0.8, ls=":")
@@ -160,10 +169,16 @@ def figure(runs, res) -> None:
                 va="bottom")
         ax.set_title(f"EIFN, q = {q}, MC pending points ({len(seeds)} seeds)", fontsize=9, color=A.TEXT, loc="left")
         ax.set_xlabel("cumulative cost", fontsize=8)
-    axes[0, 0].set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
-    h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, fontsize=8, frameon=False, loc="lower center", ncol=len(lab))
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    for ax in axes[:, 0]:
+        ax.set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
+    seen = {}  # every panel's curves once (q = 1 has one sample_around_best arm)
+    for ax in axes.flat:
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            seen.setdefault(ll, hh)
+    order = [label(v) for v in ("saas_logmax", "saas_local", *SAB_ARMS, "saas_local_hosted")]
+    lab = sorted(seen, key=lambda x: order.index(x) if x in order else len(order))
+    fig.legend([seen[x] for x in lab], lab, fontsize=8, frameon=False, loc="lower center", ncol=len(lab))
+    fig.tight_layout(rect=(0, 0.5 / (3.5 * nrow + 0.5), 1, 1))
     fig.savefig(FIG / "mcmc_sample_around_best.png", dpi=150)
     plt.close(fig)
 
@@ -236,7 +251,7 @@ def main() -> None:
     runs = load()
     lines = ["# BoTorch's sample_around_best in place of the local starts (hosted check)\n",
              "Written by `mcmc_sab.py`. EIFN with MC pending points on Manu, q = 2, 4 and 8, the budget of 24 "
-             "evaluations after 8 initial ones (cost 2240). `sample_around_best` arms: BoTorch's sequential greedy "
+             "evaluations after 8 initial ones (cost 2240), and q = 1 where it ran. `sample_around_best` arms: BoTorch's sequential greedy "
              "with the option at every step, on a GitHub runner; the other arms are the first ORC session's runs "
              "of the same seeds, from the same initial fits. Compute times are not comparable across machines.\n"]
     res, all_rows = {}, []
@@ -244,26 +259,31 @@ def main() -> None:
         present = [v for v in SAB_ARMS if runs.get(K(q, v))]
         if not present:
             continue
-        variants = ["saas_logmax", "saas_local"] + present
+        variants = [default_v(q), "saas_local"] + present
         if runs.get(K(q, "saas_local_hosted")):
             variants.append("saas_local_hosted")
         seeds = A.seeds_common(runs, [K(q, v) for v in variants])
         if not seeds:
             continue
         lines.append(f"## q = {q}, seeds {seeds[0]}-{seeds[-1]} ({len(seeds)})\n")
+        if q == 1:
+            lines.append("At q = 1 every point is a batch's first, so ORC's local starts start every point locally "
+                         "(`--local-first`), while `sample_around_best` keeps its 128 Sobol points beside the "
+                         "perturbations.\n")
         tab = method_table(runs, q, variants, seeds, lines)
-        pairs = [(v, "saas_local") for v in present] + [(v, "saas_logmax") for v in present]
+        pairs = [(v, "saas_local") for v in present] + [(v, default_v(q)) for v in present]
         if len(present) == 2:
             pairs.append(("saas_sab_s025", "saas_sab_s001"))
-        pairs.append(("saas_local", "saas_logmax"))
+        pairs.append(("saas_local", default_v(q)))
         if "saas_local_hosted" in variants:
             pairs.append(("saas_local_hosted", "saas_local"))
         rows = pair_rows(runs, q, pairs, seeds, lines)
         res[q] = {"seeds": seeds, "variants": variants, "methods": tab, "pairs": rows}
         all_rows += rows
     # Holm within each family: sample_around_best against local starts, and against default starts
-    for second in ("saas_local", "saas_logmax"):
-        fam = [r for r in all_rows if r["first"] in SAB_ARMS and r["second"] == second]
+    for second in ("local", "default"):
+        fam = [r for r in all_rows if r["first"] in SAB_ARMS
+               and r["second"] == ("saas_local" if second == "local" else default_v(r["q"]))]
         for r, a in zip(fam, holm([r["p"] for r in fam])):
             r["p_holm"] = a
     lines.append("## Summary at the budget\n")
@@ -276,8 +296,9 @@ def main() -> None:
             ph = f", Holm {row['p_holm']:.2f}" if "p_holm" in row else ""
             cell[(row["first"], row["second"])] = (f"{row['mean']:+.2f} [{row['ci95'][0]:+.2f}, {row['ci95'][1]:+.2f}]; "
                                                    f"p {row['p']:.2f}{ph}")
-        cs = [cell.get((v, "saas_local"), "") for v in SAB_ARMS] + [cell.get((v, "saas_logmax"), "") for v in SAB_ARMS]
-        lines.append(f"| {q} | {len(r['seeds'])} | " + " | ".join(cs) + f" | {cell[('saas_local', 'saas_logmax')]} |")
+        d = default_v(q)
+        cs = [cell.get((v, "saas_local"), "") for v in SAB_ARMS] + [cell.get((v, d), "") for v in SAB_ARMS]
+        lines.append(f"| {q} | {len(r['seeds'])} | " + " | ".join(cs) + f" | {cell[('saas_local', d)]} |")
     lines.append("")
     state = state_check(lines)
     OUT_MD.write_text("\n".join(lines))
