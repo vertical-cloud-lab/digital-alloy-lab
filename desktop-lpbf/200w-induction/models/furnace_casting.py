@@ -9,7 +9,9 @@ What this script settles (lumped models; every input is listed in the JSON with 
   1. Energy and time to melt 10-20 g of aluminum in a new graphite cup (the furnace's own cup has a 14.55 x 4.5 mm
      cavity, about 2 g of Al), bare with a BN wash or holding an alumina crucible, and the power to hold it at 750 C.
   2. Solidification time and cooling rate of the charge left to freeze in the crucible (power off), on a water-cooled
-     copper chill under the crucible, and dropped into water, with the secondary dendrite arm spacing each gives.
+     copper chill under the crucible, and dropped into water, with the secondary dendrite arm spacing each gives;
+     then the cool-down to handling temperature with no chill (cool_down()), for a cast's cycle time and for the
+     alumina crucible's 5 C/min rating.
   3. How fast Zn and Mg leave the melt under vacuum and under argon at 1 atm.
   4. Whether the 200 W laser's beam fits down the tube to a sample at coil height (the laser-through-the-window option).
 

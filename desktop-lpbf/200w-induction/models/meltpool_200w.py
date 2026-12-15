@@ -20,10 +20,10 @@ Writes desktop-lpbf/200w-induction/out/{tracks_200w.csv, windows_200w.csv, reach
 With the argument compare400, writes out/windows_200_vs_400.csv instead (the same window search at 200 and 400 W).
 With the argument trapp, writes out/trapp_onset.json instead (the model's melting onset for Trapp et al. 2017's
 ground 1100, the check in README section 3.1).
-With the argument delivered, writes out/windows_delivered.csv instead: the compare400 search at the power that
-reaches the powder through the fast-track optics (0.870 as drawn, 0.927 with a V-coated slide; the T_STACK
-products in desktop-lpbf/pareto/process/process_pareto.py). Everything else here takes the laser's power at
-the surface, as the fast-track configuration runs do.
+With the argument delivered, writes out/windows_delivered.csv instead: the compare400 search, with 30 um and 20 um
+layers, at the power that reaches the powder through the fast-track optics (0.870 as drawn, 0.927 with a V-coated
+slide; the T_STACK products in desktop-lpbf/pareto/process/process_pareto.py). Everything else here takes the
+laser's power at the surface, as the fast-track configuration runs do.
 With the argument margins, writes out/windows_margins.csv and out/kempen_check.json instead: the 30 um window
 search with Tang's sum capped at 0.45 (the repo's margin), 0.7 and 1.0 (Tang's own limit); the absorptivity at
 which a set chosen at A = 0.20 reaches Tang's limit; and Kempen et al. 2011's 99 % dense AlSi10Mg sets on a
@@ -217,8 +217,9 @@ def clean(o):
 
 
 def compare_power(powers=(200.0, 400.0), t_um=30.0):
-    """The same LPBF window search at 200 W and at 400 W (L1, the fast-track plan's laser): 76 um spot, 30 um layers,
-    powder absorptivity 0.20 and 0.15, plates at 25 and 200 C. Run: python models/meltpool_200w.py compare400"""
+    """The same LPBF window search at 200 W and at 400 W (L1, the fast-track plan's laser): 76 um spot, t_um layers
+    (30 by default), powder absorptivity 0.20 and 0.15, plates at 25 and 200 C.
+    Run: python models/meltpool_200w.py compare400"""
     rows = []
     for name, mat in AL.ALLOYS.items():
         for T0 in (25.0, 200.0):

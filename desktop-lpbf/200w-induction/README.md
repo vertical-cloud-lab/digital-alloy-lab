@@ -21,7 +21,8 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99 % dense AlSi10Mg
   (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a new composition's unknown
   absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C plate and all eight
-  on a 200 °C plate), but a hand-spread layer varies by ±10–20 µm, as much as the layer itself, so they need FT-1's
+  on a 200 °C plate), but a hand-spread layer varies by ±10–20 µm (Edison's
+  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need FT-1's
   recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
@@ -30,10 +31,11 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md)). OCO had also relisted it on eBay with 30-day
   returns, which the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at 04:12 UTC the same
   day. With freight it comes to about $2,500, the same as L1b ([`parts.csv`](../fast-track/parts.csv)). In the same
-  window model, 400 W opens all eight alloys on a 25 °C plate at powder absorptivity 0.20, at 73–85 mm²/s, and seven
-  at 0.15; 200 W opens four and one. After the optics' losses, 400 W still opens all eight at 0.20 (52–85 mm²/s) and
-  six at 0.15, and 200 W opens two and none ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO
-  before buying L1b.** Everything below also runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
+  window model (30 µm layers, with its margin), 400 W opens all eight alloys on a 25 °C plate at powder absorptivity
+  0.20, at 73–85 mm²/s, and seven at 0.15; 200 W opens four and one. After the optics' losses, 400 W still opens all
+  eight at 0.20 (52–85 mm²/s) and six at 0.15, and 200 W opens two and none
+  ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO before buying L1b.** Everything below also
+  runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
 - **Absorptivity decides it, and nobody has measured it on the lab's alloys.** Measured values for Al surfaces near 1
   µm run from 0.08 to about 0.20 ([§3.2a](#32a-what-absorptivity-has-been-measured-near-the-lasers-wavelength)). That
   spread alone opens or closes the thin windows, so any 200 W plan starts by measuring it.
@@ -85,7 +87,7 @@ The retrofitted RF induction system in
 | Item | Value | Source |
 |---|---|---|
 | Generator | CEIA Power Cube 90/50 (PW3-90/50), solid state, with its power controller and an HH13 heating head that drives the work coil. The head's order code, PWH-13-12-30/50, reads as head HH13, option 12, a 3.0 m cable, series 50; CEIA's [Power Cube System brochure](https://res.cloudinary.com/expometals/raw/upload/v1670643599/companies/ceia-spa/docs/ceia_powercubesystemeng.pdf) gives the code format but not what the option field sets | [BOM GEN-1, GEN-2, GEN-4](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [CEIA series 50](https://induction.ceia.net/en/product/power-cube-series-50-generators) lists the HH13 head |
-| Power and frequency | 6.0 kW maximum absorbed power, 90 kvar at the inductor, 30–60 kHz. The 200–450 kHz in the furnace repo's older notes belongs to the first prototype's LEPEL tube generator | [CEIA Power Cube 50 series](https://induction.ceia.net/en/product/power-cube-series-50-generators); [PLAN.md L123](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md#L123) |
+| Power and frequency | 6.0 kW maximum absorbed power, 90 kvar at the inductor, 30–60 kHz. The 200–450 kHz in the furnace repo's older notes belongs to the first prototype's LEPEL tube generator | [CEIA Power Cube 50 series](https://induction.ceia.net/en/product/power-cube-series-50-generators); [PLAN.md L123](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md?plain=1#L123) |
 | Coil | about 6.5 turns, 2.5 in ID, about 3 in tall | [paper.tex L191](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L191) |
 | Chamber | fused quartz tube, 35 mm ID, KF40 flanges, pyrometer housing above | [BOM CONS-1](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [paper.tex L172](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L172) |
 | Top window | quartz disk, 55 mm × 1.5 mm | [BOM RETRO-10](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md) |
@@ -224,8 +226,8 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   plates (6061 at 200 °C: 44 instead of 50 mm²/s) and better only at 400 °C, for AlSi10Mg (187 against 145 mm²/s). All
   from the model, [`out/windows_200w.csv`](out/windows_200w.csv).
 - **So at 30 µm layers, 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known
-  absorptivity.** For new compositions, absorptivity is the unknown, and at 30 µm 200 W leaves no margin for it.
-  Layers of 20 µm leave some, if a recoater lays them evenly (next bullet).
+  absorptivity.** For new compositions, absorptivity is the unknown, and at 30 µm 200 W leaves too little margin for
+  it. Layers of 20 µm leave some, if a recoater lays them evenly (the optics-losses bullet below).
 - **The margin is what 200 W lacks.** The windows keep Tang's lack-of-fusion sum at 0.45 rather than 1, so a set
   chosen at A = 0.20 still fuses if the powder absorbs as little as 0.12–0.13 (the four alloys open at 200 W on a 25
   °C plate). Spend that margin and 200 W at 30 µm opens all eight alloys on a 25 °C plate at A = 0.20 (30–126 mm²/s;
@@ -248,11 +250,12 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   layers, the same 174 W opens six on a 25 °C plate at A = 0.20 (18–73 mm²/s; three at 0.15) and all eight on a 200 °C
   plate (35–104 mm²/s; six at 0.15, all but 1100 and Al-Fe) ([`out/windows_delivered.csv`](out/windows_delivered.csv);
   `python models/meltpool_200w.py delivered`). A 20 µm pass builds two-thirds the height of a 30 µm one, so the volume
-  rate gains less: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20 µm against 9.1 at 30 µm (model). A hand-spread
-  layer varies by ±10–20 µm, as much as a 20 µm layer itself, so those need FT-1's recoater rather than FT-0's 48 mm
-  spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The remelting screen cares less: its
-  calorimetry measures absorbed energy against the power taken as incident, so the loss folds into the measured
-  absorptivity (estimate).
+  rate gains less, and for alloys already open at 30 µm it can fall: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20
+  µm against 9.1 at 30 µm (model). A hand-spread layer varies by ±10–20 µm (Edison's
+  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer itself, so those need FT-1's
+  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The
+  remelting screen cares less: its calorimetry measures absorbed energy against the power taken as incident, so the
+  loss folds into the measured absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
 ([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
@@ -711,9 +714,9 @@ safety kit's powder items, and the A = 0.20 powder fit.
   45 kHz, with L ≈ 0.30 µH. It could put 1.9–2.5 kW into the plate before the generator hits its 6 kW limit, if it
   could be tuned (problem 2 below).
 - Holding 400 °C takes 33–35 W into the plate. Under a laser plan of 80 W absorbed (25 tracks, 9 pads, then 10 passes
-  over one pad; 80 W is 0.4 of 200 W, an upper bound, since the models take bare Al at 0.05–0.20, §3.1), the
-  thermocouple stays within 398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top
-  surface peaks at 447 °C during the repeated passes.
+  over one pad; 80 W is 0.4 of 200 W, an upper bound, since bare Al absorbs about 0.05–0.20, §3.2a), the thermocouple
+  stays within 398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top surface peaks
+  at 447 °C during the repeated passes.
 - Heat concentrates at the plate's rim (the edge effect), as the profile shows.
 
 ![Induction-held plate temperature and power under the laser plan](img/induction-plate-hold.png)
@@ -732,8 +735,8 @@ safety kit's powder items, and the A = 0.20 powder fit.
    band's top, if it runs at 45 kHz (staying in band would take 1.14 µH). It couples better too, 46 % at 400 °C, and
    the 90 kvar limit still allows 2.1 kW into the plate (model, [`out/induction_em.json`](out/induction_em.json)
    `tuning`). The furnace coil's frequency isn't recorded (the furnace paper's
-   [plan](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md#L274) still lists
-   measuring it as a to-do), so read it off the generator with the crucible in before winding a coil.
+   [plan](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md?plain=1#L274)
+   still lists measuring it as a to-do), so read it off the generator with the crucible in before winding a coil.
 3. **EMI** at 30–60 kHz on the galvo drive, the thermocouples and the Pi I/O.
 4. **Laser safety.** The coil and its leads have to sit inside the Class 1 box.
 
@@ -872,15 +875,16 @@ trusting the screen.
 Add the hot block, $740–1,500, from week 2.
 
 **Throughput (estimate).** About two compositions a week for one half-time student once the steps are routine, at
-20–40 g of metal each (two buttons). A cast takes about 45 min to 3 h, mostly pumping, which can run while the student
-polishes: the furnace's anneal logs record pump-downs of 7–20 min before an argon backfill in three runs and 55 min to
-2.7 h in three others (IFrun055–IFrun060;
+20–40 g of metal each (two buttons). A cast takes about 45 min to 3.5 h, mostly pumping, which can run while the
+student polishes: the furnace's anneal logs record pump-downs of 20 min or less before an argon backfill in three runs
+and 55 min to 2.7 h in three others (IFrun055–IFrun060;
 [IFrun060](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun060_Ni4N5_056,057_1200C_12h.txt),
 [IFrun059](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun059_Ni4N5_053,054_1200C_12h.txt)).
 The rest is short in the model: 1.4–4.6 min to reach 750 °C at 600–300 W absorbed, the 3–5 min hold, 9 s to freeze on
-the chill, and at most 11 min to cool to 100 °C ([`out/furnace_casting.json`](out/furnace_casting.json)). Sectioning,
-blasting, lasing at three plate temperatures, calorimetry and metallography add about a day per composition when
-samples are batched. A build on Utah's machine would need about 1 kg of powder per composition instead (§5.6).
+the chill, and about 11 min for the model's 17 g charge to cool to 100 °C without the chill
+([`out/furnace_casting.json`](out/furnace_casting.json)). Sectioning, blasting, lasing at three plate temperatures,
+calorimetry and metallography add about a day per composition when samples are batched. A build on Utah's machine
+would need about 1 kg of powder per composition instead (§5.6).
 
 **Who.** One student half time, plus BYU shop time (EB 117) for the fixture and the hot block, and time to machine the
 graphite cups (estimate).
