@@ -1,0 +1,77 @@
+{
+ "scene": "sop05_c5",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "op/glove*",
+   "tongs/*"
+  ],
+  [
+   "op/glove*",
+   "capsule/*"
+  ],
+  [
+   "tongs/*",
+   "newcru/*"
+  ],
+  [
+   "op/glove*",
+   "tweezers/*"
+  ],
+  [
+   "tweezers/*",
+   "capsule/*"
+  ],
+  [
+   "tweezers/*",
+   "balance/*"
+  ],
+  [
+   "capsule/*",
+   "balance/*"
+  ],
+  [
+   "tongs/*",
+   "onh_analyzer:*"
+  ],
+  [
+   "newcru/*",
+   "onh_analyzer:*"
+  ],
+  [
+   "capsule/*",
+   "onh_analyzer:*"
+  ],
+  [
+   "onh_analyzer:crucible*",
+   "onh_analyzer:body*"
+  ],
+  [
+   "onh_analyzer:glow*",
+   "onh_analyzer:*"
+  ],
+  [
+   "onh_analyzer:sample*",
+   "onh_analyzer:*"
+  ],
+  [
+   "onh_analyzer:gas*",
+   "*"
+  ],
+  [
+   "op/glove*",
+   "onh_analyzer:*"
+  ],
+  [
+   "onh_analyzer:shell*",
+   "onh_analyzer:body*"
+  ],
+  [
+   "onh_analyzer:shell*",
+   "onh_analyzer:housing*"
+  ]
+ ],
+ "pairs": {}
+}

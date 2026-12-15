@@ -1,0 +1,25 @@
+{
+ "scene": "sop02_c2",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "plate/*",
+   "vhx:turntable*"
+  ],
+  [
+   "plate/*",
+   "vhx:table*"
+  ],
+  [
+   "vhx:table*",
+   "vhx:turntable*"
+  ],
+  [
+   "vhx:body*",
+   "vhx:table*"
+  ]
+ ],
+ "pairs": {}
+}

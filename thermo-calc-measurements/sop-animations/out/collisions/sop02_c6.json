@@ -1,0 +1,33 @@
+{
+ "scene": "sop02_c6",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "mount/*",
+   "vhx:turntable*"
+  ],
+  [
+   "mount/*",
+   "vhx:table*"
+  ],
+  [
+   "sem:stub*",
+   "sem:drawer*"
+  ],
+  [
+   "sem:drawer*",
+   "sem:body*"
+  ],
+  [
+   "vhx:table*",
+   "vhx:turntable*"
+  ],
+  [
+   "vhx:body*",
+   "vhx:table*"
+  ]
+ ],
+ "pairs": {}
+}

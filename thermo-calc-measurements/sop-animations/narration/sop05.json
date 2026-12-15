@@ -1,0 +1,266 @@
+[
+ {
+  "sop": "sop05",
+  "at": "Why it comes first",
+  "dt": 0.4,
+  "text": "Thermo-Calc and pycalphad results are only as good as the composition they are given, so the chemistry is measured first."
+ },
+ {
+  "sop": "sop05",
+  "at": "EDS isn't accurate enough",
+  "dt": 0.4,
+  "text": "A few tenths of a percent is below what EDS can resolve."
+ },
+ {
+  "sop": "sop05",
+  "at": "It also checks the AM Module's",
+  "dt": 0.4,
+  "text": "Powder against print shows how much magnesium the laser boils off, and oxygen shows how much oxide the powder carries."
+ },
+ {
+  "sop": "sop05",
+  "at": "So the chemistry goes out",
+  "dt": 0.4,
+  "text": "The samples go out early, before the other measurements."
+ },
+ {
+  "sop": "sop05",
+  "at": "What to send: five kinds",
+  "dt": 0.4,
+  "text": "Five kinds of sample go to the lab, each with its own mass and measurement."
+ },
+ {
+  "sop": "sop05",
+  "at": "Open the jar and pour",
+  "dt": 0.4,
+  "text": "A riffle splitter divides the powder without bias, so the small portion sent out stands for the whole sieve cut."
+ },
+ {
+  "sop": "sop05",
+  "at": "Weigh 2-5 g on the balance",
+  "dt": 0.4,
+  "text": "Two to five grams is enough for the lab to digest the powder and repeat the analysis."
+ },
+ {
+  "sop": "sop05",
+  "at": "2-5 g into a new screw-cap vial",
+  "dt": 0.4,
+  "text": "A new vial and a clean spatula keep iron and silicon from other samples out of the result."
+ },
+ {
+  "sop": "sop05",
+  "at": "Powder for O/N/H",
+  "dt": 0.4,
+  "text": "Oxygen and hydrogen keep rising in air, so this portion is sealed under argon within two days of atomizing."
+ },
+ {
+  "sop": "sop05",
+  "at": "Heat-seal it at once",
+  "dt": 0.4,
+  "text": "The impulse sealer closes the bag before air can reach the powder again."
+ },
+ {
+  "sop": "sop05",
+  "at": "Sealed: O, N and H",
+  "dt": 0.4,
+  "text": "The label records when it was sealed, so the lab's result can be tied to the powder's age."
+ },
+ {
+  "sop": "sop05",
+  "at": "One printed cube per alloy",
+  "dt": 0.4,
+  "text": "Chips from a printed cube show how much of each volatile element the laser removed; dry cutting keeps oil out."
+ },
+ {
+  "sop": "sop05",
+  "at": "Feedstock: the bar",
+  "dt": 0.4,
+  "text": "The feedstock closes the mass balance from the bar, through the atomizer, to the powder."
+ },
+ {
+  "sop": "sop05",
+  "at": "A certified reference material",
+  "dt": 0.4,
+  "text": "A reference material of known composition, under its own sample ID, checks the lab's accuracy."
+ },
+ {
+  "sop": "sop05",
+  "at": "Five kinds of sample, each",
+  "dt": 0.4,
+  "text": "Each sample travels in a new container."
+ },
+ {
+  "sop": "sop05",
+  "at": "Clean, dry plastic or stainless",
+  "dt": 0.4,
+  "text": "Paper sheds fibres and lets air in, so only plastic or stainless tools and sealed containers touch the samples."
+ },
+ {
+  "sop": "sop05",
+  "at": "Label every container",
+  "dt": 0.4,
+  "text": "The label carries everything needed to match a result to its run."
+ },
+ {
+  "sop": "sop05",
+  "at": "Log each sample",
+  "dt": 0.4,
+  "text": "Each hand-over is signed and timed in the run record."
+ },
+ {
+  "sop": "sop05",
+  "at": "A blind duplicate",
+  "dt": 0.4,
+  "text": "The lab cannot tell the duplicate apart, so the pair shows its real repeatability."
+ },
+ {
+  "sop": "sop05",
+  "at": "Ask the lab for its method",
+  "dt": 0.4,
+  "text": "Without hydrofluoric acid or a fusion, silicon can be lost, so ask how the lab digests."
+ },
+ {
+  "sop": "sop05",
+  "at": "Pack each container",
+  "dt": 0.4,
+  "text": "Foam keeps the vials upright and apart on the way to the lab."
+ },
+ {
+  "sop": "sop05",
+  "at": "At the contract lab: digest",
+  "dt": 0.4,
+  "text": "The lab follows its own validated method; the steps shown are typical for aluminium alloys."
+ },
+ {
+  "sop": "sop05",
+  "at": "Acids, in the hood",
+  "dt": 0.4,
+  "text": "Hydrofluoric acid, or a fusion, keeps silicon in solution, where it can be measured."
+ },
+ {
+  "sop": "sop05",
+  "at": "Capped, the vessels",
+  "dt": 0.4,
+  "text": "Sealed vessels reach a higher temperature than open beakers, and lose nothing."
+ },
+ {
+  "sop": "sop05",
+  "at": "Vent in the hood",
+  "dt": 0.4,
+  "text": "A known final volume converts the reading to weight percent."
+ },
+ {
+  "sop": "sop05",
+  "at": "The tubes go in",
+  "dt": 0.4,
+  "text": "Blanks, standards and the reference material run in the same sequence as the samples."
+ },
+ {
+  "sop": "sop05",
+  "at": "The probe takes up",
+  "dt": 0.4,
+  "text": "Only the finest droplets reach the plasma, which keeps the signal steady."
+ },
+ {
+  "sop": "sop05",
+  "at": "The argon plasma",
+  "dt": 0.4,
+  "text": "In the plasma each element emits light at its own wavelengths; the axial view sees more of it, for trace levels."
+ },
+ {
+  "sop": "sop05",
+  "at": "Line intensities",
+  "dt": 0.4,
+  "text": "Each line's intensity is compared with standards of known concentration."
+ },
+ {
+  "sop": "sop05",
+  "at": "The report: wt%",
+  "dt": 0.4,
+  "text": "The reference material's recovery tells how far to trust the numbers."
+ },
+ {
+  "sop": "sop05",
+  "at": "O, N and H by inert gas fusion",
+  "dt": 0.4,
+  "text": "Oxygen, nitrogen and hydrogen are measured by melting the sample and analysing the gas it releases."
+ },
+ {
+  "sop": "sop05",
+  "at": "Open the furnace",
+  "dt": 0.4,
+  "text": "A new graphite crucible is used for every run; its carbon turns the sample's oxygen into carbon monoxide."
+ },
+ {
+  "sop": "sop05",
+  "at": "Outgas the empty crucible",
+  "dt": 0.4,
+  "text": "Heating it empty first drives off the crucible's own gases."
+ },
+ {
+  "sop": "sop05",
+  "at": "The capsule goes in the loading head",
+  "dt": 0.4,
+  "text": "The capsule waits in the loading head, purged of air, until the crucible is ready."
+ },
+ {
+  "sop": "sop05",
+  "at": "Fusion at about 5 kW",
+  "dt": 0.4,
+  "text": "The oxide reacts with the crucible's carbon, and the gases leave the melt."
+ },
+ {
+  "sop": "sop05",
+  "at": "The carrier gas sweeps",
+  "dt": 0.4,
+  "text": "Infrared cells measure the carbon oxides and water; a thermal conductivity cell measures nitrogen."
+ },
+ {
+  "sop": "sop05",
+  "at": "O, N and H in wt%",
+  "dt": 0.4,
+  "text": "Each result is blank-corrected, and checked against a reference of known oxygen."
+ },
+ {
+  "sop": "sop05",
+  "at": "Store both the nominal",
+  "dt": 0.4,
+  "text": "Both compositions are kept, so every calculation can be traced to the numbers it used."
+ },
+ {
+  "sop": "sop05",
+  "at": "Recalculate equilibrium",
+  "dt": 0.4,
+  "text": "A few tenths of a percent of magnesium moves the liquidus and the Scheil path."
+ },
+ {
+  "sop": "sop05",
+  "at": "Evaporation loss",
+  "dt": 0.4,
+  "text": "The measured loss of each volatile element tests the AM Module's evaporation prediction directly."
+ },
+ {
+  "sop": "sop05",
+  "at": "Oxygen against a surface-area",
+  "dt": 0.4,
+  "text": "Finer powder has more surface, so it carries more oxide skin for the same thickness."
+ },
+ {
+  "sop": "sop05",
+  "at": "A large excess",
+  "dt": 0.4,
+  "text": "Oxygen well above that estimate points to oxide from the melt."
+ },
+ {
+  "sop": "sop05",
+  "at": "Open: an on-campus",
+  "dt": 0.4,
+  "text": "Whether a campus lab can digest silicon-bearing aluminium decides where the samples go."
+ },
+ {
+  "sop": "sop05",
+  "at": "Faster routine checks",
+  "dt": 0.4,
+  "text": "Faster methods must first match ICP-OES on several alloys."
+ }
+]

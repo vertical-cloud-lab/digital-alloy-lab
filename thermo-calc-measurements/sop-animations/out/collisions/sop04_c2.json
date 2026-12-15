@@ -1,0 +1,110 @@
+{
+ "scene": "sop04_c2",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 3,
+ "allow": [
+  [
+   "op/glove",
+   "furnace:door/chrome*"
+  ],
+  [
+   "op/glove",
+   "tongs:*"
+  ],
+  [
+   "op/glove",
+   "timer*"
+  ],
+  [
+   "op/glove",
+   "furnace:body/nat_screen*"
+  ],
+  [
+   "tongs:*",
+   "rack:*"
+  ],
+  [
+   "rack:boat*",
+   "bath:body/p4_water*"
+  ],
+  [
+   "rack:boat*",
+   "bath:basket*"
+  ],
+  [
+   "rack:boat*",
+   "rack:boat*"
+  ],
+  [
+   "bath:basket*",
+   "bath:body/p4_water*"
+  ],
+  [
+   "op/glove",
+   "bath:basket*"
+  ],
+  [
+   "tongs:body/p4_steel_dk*",
+   "tongs:arm_a*"
+  ],
+  [
+   "tongs:*",
+   "bath:body/p4_water*"
+  ],
+  [
+   "tc/*",
+   "furnace:*"
+  ],
+  [
+   "furnace:fan*",
+   "furnace:body*"
+  ],
+  [
+   "tc/*",
+   "tcr*"
+  ],
+  [
+   "tc/wire*",
+   "bench/top*"
+  ]
+ ],
+ "pairs": {
+  "rack:body/p4_steel0 | furnace:body/stainless1": {
+   "frames": 1,
+   "first": 1349,
+   "last": 1349,
+   "max_depth_mm": 1.58,
+   "steps": [
+    "Batch 1"
+   ]
+  },
+  "tongs:body/p4_tongs0 | furnace:door/refractory1": {
+   "frames": 1,
+   "first": 1562,
+   "last": 1562,
+   "max_depth_mm": 14.32,
+   "steps": [
+    "Batch 1"
+   ]
+  },
+  "tongs:arm_a/p4_tongs0 | furnace:door/refractory1": {
+   "frames": 1,
+   "first": 1562,
+   "last": 1562,
+   "max_depth_mm": 2.69,
+   "steps": [
+    "Batch 1"
+   ]
+  },
+  "furnace:door/refractory1 | furnace:body/stainless1": {
+   "frames": 1,
+   "first": 2816,
+   "last": 2816,
+   "max_depth_mm": 26.53,
+   "steps": [
+    "300 \u00b0C"
+   ]
+  }
+ }
+}

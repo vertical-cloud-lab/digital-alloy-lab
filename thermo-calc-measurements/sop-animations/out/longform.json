@@ -1,0 +1,1610 @@
+{
+ "parts": [
+  "lf_intro",
+  "sop01",
+  "sop02",
+  "sop03",
+  "sop04",
+  "sop05",
+  "lf_outro"
+ ],
+ "offsets_s": {
+  "lf_intro": 0.0,
+  "sop01": 14.166666666666666,
+  "sop02": 383.40000000000003,
+  "sop03": 802.5,
+  "sop04": 1221.1,
+  "sop05": 1723.8,
+  "lf_outro": 2186.366666666667
+ },
+ "total_s": 2200.8,
+ "held_for_narration_s": {
+  "lf_intro": 5.2,
+  "sop01": 0.0,
+  "sop02": 0.0,
+  "sop03": 0.0,
+  "sop04": 3.4,
+  "sop05": 0.5,
+  "lf_outro": 4.4
+ },
+ "narration": [
+  {
+   "sop": "lf_intro",
+   "at": "intro",
+   "text": "Five draft procedures for measuring what Thermo-Calc calculates on our aluminium and copper alloys, step by step, on models of the real instruments. Every number on screen is a synthetic example.",
+   "start_s": 0.8,
+   "end_s": 13.75,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "The DSC bench, left to right",
+   "text": "Every step for one sample happens on this bench, from the powder jar to the analyser.",
+   "start_s": 18.57,
+   "end_s": 23.75,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Half runs to each pan through alternate chutes",
+   "text": "Splitting gives a sub-sample that stands for the whole sieve cut, not only its top.",
+   "start_s": 36.1,
+   "end_s": 40.73,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Close the shield and read: 15.200 mg",
+   "text": "The mass scales every heat-flow signal, so it is read to the microgram.",
+   "start_s": 73.7,
+   "end_s": 77.88,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Record run ID, sieve cut, humidity",
+   "text": "The record ties each result to its atomizer run and its storage.",
+   "start_s": 90.17,
+   "end_s": 94.28,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Printed or cast: a chip of similar mass",
+   "text": "A solid chip of the same alloy shows whether the powder's oxide shell changes the result.",
+   "start_s": 97.37,
+   "end_s": 103.02,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "A heat-flux DSC/STA to 750 C",
+   "text": "The STA records heat flow and mass at once, under flowing argon.",
+   "start_s": 119.17,
+   "end_s": 123.41,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Never platinum with aluminium",
+   "text": "Alumina is used for every alloy, because molten aluminium attacks platinum.",
+   "start_s": 131.23,
+   "end_s": 136.01,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Empty reference crucible, with lid",
+   "text": "The reference is an empty crucible with its lid.",
+   "start_s": 151.7,
+   "end_s": 154.52,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Pump down to 1e-2 mbar",
+   "text": "Three pump and fill cycles clear the air, so the melt does not oxidise.",
+   "start_s": 174.9,
+   "end_s": 179.21,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "In, Zn, Al for the Al alloys",
+   "text": "Standards on both sides of the melting range keep the alloy inside the calibration.",
+   "start_s": 194.17,
+   "end_s": 199.27,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Fit the time constant tau",
+   "text": "Tau describes the sensor's lag, which smears the end of every melting peak.",
+   "start_s": 201.37,
+   "end_s": 205.74,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Al standard: onset 660.3",
+   "text": "A check on aluminium before each series shows the calibration still holds.",
+   "start_s": 212.57,
+   "end_s": 216.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "The program for Al alloys",
+   "text": "The program heats, holds, cools and heats again, so one run gives two melting curves.",
+   "start_s": 219.83,
+   "end_s": 225.4,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Heat 1 at 10 K/min to 720 C",
+   "text": "In the first heat the powder sinters, then melts into a single bead.",
+   "start_s": 232.63,
+   "end_s": 236.54,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Cool at 10 K/min to 450 C",
+   "text": "Cooling shows undercooling before the melt freezes, so it is not used for the liquidus.",
+   "start_s": 247.23,
+   "end_s": 252.2,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Heat 2 at 10 K/min to 720 C",
+   "text": "The second heat melts the solidified bead, which is closer to a Scheil path.",
+   "start_s": 254.83,
+   "end_s": 259.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Repeat on fresh powder at 5 and 20 K/min",
+   "text": "Onsets shift with heating rate, so they are extrapolated to zero rate.",
+   "start_s": 266.23,
+   "end_s": 270.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "An empty-crucible baseline each day",
+   "text": "The daily baseline removes the instrument's own curvature from each signal.",
+   "start_s": 272.63,
+   "end_s": 276.86,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "About 2-2.5 h a run",
+   "text": "With an autosampler, three heating rates run unattended overnight.",
+   "start_s": 278.63,
+   "end_s": 282.54,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Weigh it again: mass loss under 0.5 %",
+   "text": "Losing mass in the run would mean oxidation, or magnesium or zinc boiling off.",
+   "start_s": 306.93,
+   "end_s": 312.14,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "The solidified bead: keep it",
+   "text": "The bead is kept, because its phases show which solid formed first.",
+   "start_s": 314.13,
+   "end_s": 317.87,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Solidus: the extrapolated onset",
+   "text": "The analysis corrects the sensor lag, then reads the solidus and liquidus off the peak.",
+   "start_s": 321.93,
+   "end_s": 327.03,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Also 1 %/99 % T",
+   "text": "Fraction solid is compared, point by point, with the Scheil model.",
+   "start_s": 329.93,
+   "end_s": 333.86,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Model: Scheil for the MEASURED composition",
+   "text": "The model uses the measured composition, since small shifts move the liquidus.",
+   "start_s": 336.4,
+   "end_s": 340.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Heat 1 vs Heat 2",
+   "text": "An earlier onset on the first heat means segregated powder melting early.",
+   "start_s": 342.73,
+   "end_s": 347.23,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Al standard within +-0.5 K",
+   "text": "A run counts only when the standard, the replicates and the mass check all pass.",
+   "start_s": 350.13,
+   "end_s": 354.87,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Liquidus and solidus become ESPEI ZPF entries",
+   "text": "Each accepted liquidus and solidus becomes a phase-boundary point for fitting CALPHAD models.",
+   "start_s": 358.13,
+   "end_s": 363.96,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop01",
+   "at": "Which BYU DSC reaches 750 C",
+   "text": "These questions stay open until the procedure is tried on a real instrument.",
+   "start_s": 365.13,
+   "end_s": 369.7,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "First Al tracks: Utah's Aconity MIDI",
+   "text": "Single tracks calibrate the heat source in Thermo-Calc's additive manufacturing module.",
+   "start_s": 387.8,
+   "end_s": 393.41,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "18 tracks, 12 mm long at 2 mm pitch",
+   "text": "Each track is a single pass of the laser; its cross-section later gives the melt-pool width and depth.",
+   "start_s": 407.6,
+   "end_s": 413.83,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Then one powder layer, 30-50 um",
+   "text": "With powder on the plate, the laser couples in more energy, as in printing.",
+   "start_s": 426.5,
+   "end_s": 431.02,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Block A: random positions",
+   "text": "Two control settings repeat in every row, so any drift across the plate shows up.",
+   "start_s": 443.7,
+   "end_s": 448.52,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Per alloy: bare-plate tracks",
+   "text": "Both kinds are made for every alloy and every substrate.",
+   "start_s": 459.0,
+   "end_s": 462.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Image first: top views of every track",
+   "text": "Top views come first, because cutting destroys the track's surface.",
+   "start_s": 467.5,
+   "end_s": 471.19,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Each track at 50-100x",
+   "text": "Balling or a broken bead marks a track that the steady-state model cannot fit.",
+   "start_s": 477.2,
+   "end_s": 482.0,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Bare-plate tracks: continuity and width",
+   "text": "Top-view widths are a check on the sections later.",
+   "start_s": 494.2,
+   "end_s": 496.89,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Section every track at mid-length",
+   "text": "Mid-length is where each track has reached a steady state.",
+   "start_s": 505.7,
+   "end_s": 508.64,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "The fine cut: a low-speed diamond saw",
+   "text": "A slow diamond blade leaves little damage.",
+   "start_s": 524.6,
+   "end_s": 527.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "~300 rpm, blade dipping in cutting oil",
+   "text": "The cut stops just short of the plane; grinding takes off the sawn surface.",
+   "start_s": 555.7,
+   "end_s": 560.07,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Ram down; conductive (carbon-filled) phenolic in",
+   "text": "Conductive compound suits the SEM as well.",
+   "start_s": 580.8,
+   "end_s": 583.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Stopper, closure; heat under pressure",
+   "text": "Heat and pressure cure the compound around the pieces without gaps at their edges.",
+   "start_s": 585.4,
+   "end_s": 590.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Grind and polish on the LECO PX500",
+   "text": "Six mounts are ground and polished together.",
+   "start_s": 601.2,
+   "end_s": 603.65,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "SiC 320, water",
+   "text": "Coarse paper reaches the plane.",
+   "start_s": 608.2,
+   "end_s": 609.97,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Head up; rinse the mounts and holder",
+   "text": "Rinsing stops grit carry-over.",
+   "start_s": 611.5,
+   "end_s": 613.36,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Al: 0.05 um colloidal silica",
+   "text": "Silica gives aluminium its final polish.",
+   "start_s": 654.4,
+   "end_s": 656.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Mirror finish; etch straight away",
+   "text": "Scratches left now would show after etching.",
+   "start_s": 661.3,
+   "end_s": 663.67,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Etch right after polishing, in the fume hood",
+   "text": "The etch shows each melt pool's boundary.",
+   "start_s": 668.0,
+   "end_s": 670.2,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Keller's reagent contains HF",
+   "text": "Hydrofluoric acid burns can be deep and delayed.",
+   "start_s": 673.0,
+   "end_s": 676.18,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Calcium gluconate gel at hand",
+   "text": "The gel binds fluoride that reaches skin.",
+   "start_s": 682.4,
+   "end_s": 684.64,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "10-20 s, then straight out",
+   "text": "Over-etching blurs the pool boundaries.",
+   "start_s": 689.8,
+   "end_s": 691.98,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Cu alloys: ammonium persulfate or ferric chloride",
+   "text": "Copper alloys need a different etchant, without HF.",
+   "start_s": 702.4,
+   "end_s": 705.51,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Image each track at one fixed magnification",
+   "text": "One magnification gives every image the same scale.",
+   "start_s": 709.9,
+   "end_s": 713.23,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Fiji: W at the original surface",
+   "text": "Width and depth are measured from the original surface, where the laser struck.",
+   "start_s": 714.9,
+   "end_s": 719.19,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Or SEM-BSE at a fixed magnification",
+   "text": "The SEM resolves the smallest pools better.",
+   "start_s": 726.9,
+   "end_s": 729.97,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "On one plate: grind 1.5 mm further",
+   "text": "A second plane shows how much a track varies along its length.",
+   "start_s": 736.4,
+   "end_s": 739.66,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "About 18 tracks per mount",
+   "text": "These are the M2 plan's estimates; our own times will replace them.",
+   "start_s": 742.9,
+   "end_s": 747.02,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Inputs: T_liquidus, k, rho, cp and the beam radius",
+   "text": "The fit uses properties measured in our other procedures.",
+   "start_s": 751.4,
+   "end_s": 754.75,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Fit on conduction tracks only",
+   "text": "Keyhole tracks would bias the fitted absorptivity upward, so they are left out.",
+   "start_s": 757.4,
+   "end_s": 761.82,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Width-only absorptivity for each track",
+   "text": "Absorptivity rising with energy input is the sign of a deepening vapour depression.",
+   "start_s": 764.4,
+   "end_s": 769.69,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Ke for each track; one threshold",
+   "text": "The keyhole number combines power, speed, beam size and material into one scale.",
+   "start_s": 771.4,
+   "end_s": 776.65,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "The AM Module's bias and RMSE",
+   "text": "The bias shows how far the module's default heat source is off.",
+   "start_s": 778.4,
+   "end_s": 781.81,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Acceptance: 3+ conduction and 3+ keyhole tracks",
+   "text": "Dropping one track at a time shows whether any one track drives the fit.",
+   "start_s": 785.4,
+   "end_s": 789.56,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop02",
+   "at": "Open questions",
+   "text": "Still open: which machine prints first, and the module's grid export.",
+   "start_s": 796.9,
+   "end_s": 801.0,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Cubes printed on the P1 plate",
+   "text": "These cubes test two Thermo-Calc predictions: the alloy's density and the printability map. Each keeps its plate position.",
+   "start_s": 805.9,
+   "end_s": 813.26,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Cut each cube off at its supports",
+   "text": "The cubes come off the plate on the low-speed saw from SOP 02, cut just above the supports, and go into a tray in plate order.",
+   "start_s": 815.9,
+   "end_s": 824.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Then clean them",
+   "text": "Support stubs add mass that is not part of the printed cube, so they are ground off on silicon carbide paper first.",
+   "start_s": 832.6,
+   "end_s": 839.64,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "All cubes into a 50 mL beaker of ethanol",
+   "text": "Five minutes in ethanol in the ultrasonic bath clears loose powder and oil, which would hold air bubbles under water and lower the measured density.",
+   "start_s": 845.7,
+   "end_s": 854.64,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "The beaker into the basket",
+   "text": "The tank water comes up to the level of the ethanol in the beaker, so the ultrasound reaches the cubes.",
+   "start_s": 859.3,
+   "end_s": 865.0,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Lid off, the beaker out",
+   "text": "Then the cubes are tipped into an aluminium dish and the ethanol is poured off.",
+   "start_s": 874.3,
+   "end_s": 878.63,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Memmert UN30 drying oven",
+   "text": "Thirty minutes at 60 degrees C drives off the last of the ethanol, so only the metal is weighed.",
+   "start_s": 889.9,
+   "end_s": 896.15,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "A wrought 6063 cube, same size",
+   "text": "A wrought 6063 cube of the same size is measured with every batch, as a check on the method.",
+   "start_s": 914.7,
+   "end_s": 921.21,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "An analytical balance with a density kit",
+   "text": "A five millimetre cube weighs about a third of a gram, so the balance reads to a hundredth of a milligram.",
+   "start_s": 925.2,
+   "end_s": 931.26,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "The beaker stands on a plate off the pan",
+   "text": "The beaker of water stands on its own support, so only the bracket, the holder and the cube hang on the weighing cell.",
+   "start_s": 934.9,
+   "end_s": 941.53,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Distilled water",
+   "text": "A drop of wetting agent lowers the surface tension, so the water wets the cube and the wires instead of clinging to them.",
+   "start_s": 945.6,
+   "end_s": 952.66,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Its temperature, to 0.1 C",
+   "text": "The water's density follows from its temperature, so a tenth of a degree matters at this precision.",
+   "start_s": 958.5,
+   "end_s": 963.98,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Fill the beaker through the top door",
+   "text": "The beaker is filled through the top door until at least a centimetre of water will cover the sample.",
+   "start_s": 968.4,
+   "end_s": 973.8,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Air bubbles on the basket",
+   "text": "Bubbles on the basket or the cube add buoyancy and make the part look less dense, so they are brushed off before every reading.",
+   "start_s": 992.1,
+   "end_s": 999.59,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Door shut; tare with the basket in the water",
+   "text": "With the basket immersed, the balance is tared to zero.",
+   "start_s": 1007.0,
+   "end_s": 1010.07,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Tweezers: cube A1 from the dish",
+   "text": "The cube is weighed in air on the bracket's small pan, three times, lifted off between readings.",
+   "start_s": 1023.3,
+   "end_s": 1029.0,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Then into the basket, under the water",
+   "text": "Then it goes into the immersed basket, under at least a centimetre of water, without touching the beaker.",
+   "start_s": 1039.8,
+   "end_s": 1045.65,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Bubbles on the cube: brush them off",
+   "text": "Any bubble on the cube is brushed away before the reading.",
+   "start_s": 1052.0,
+   "end_s": 1054.84,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Door shut, read: 0.20915 g",
+   "text": "Three readings in water, as in air.",
+   "start_s": 1060.3,
+   "end_s": 1062.45,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "density_porosity.py archimedes",
+   "text": "The script turns the two masses and the water temperature into a relative density.",
+   "start_s": 1068.0,
+   "end_s": 1072.74,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "+-0.1 % for a 5 mm cube at 0.1 mg",
+   "text": "Readings to a tenth of a milligram leave a five millimetre cube about a tenth of a percent uncertain, as much as a good part's porosity.",
+   "start_s": 1075.0,
+   "end_s": 1083.66,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Best: He pycnometer, same powder",
+   "text": "The reference density is best measured on the same powder in a helium pycnometer; otherwise Thermo-Calc's density for the measured composition stands in.",
+   "start_s": 1086.5,
+   "end_s": 1096.1,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "The 6063 reference reads >= 99.9 %",
+   "text": "It passes when the reference reads at least 99.9 percent and repeats agree.",
+   "start_s": 1104.9,
+   "end_s": 1110.06,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "One cube per condition",
+   "text": "One cube per condition is cut along the build direction, so the section shows the melt tracks and any cracks that follow them.",
+   "start_s": 1114.9,
+   "end_s": 1122.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Hot-mounted, then polished as in SOP 02",
+   "text": "It is mounted and polished as in SOP 02 but left unetched, so the pores stay dark against bright metal.",
+   "start_s": 1128.1,
+   "end_s": 1135.52,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Stitch images at 50-100x | over the whole face",
+   "text": "Overlapping images at fifty to one hundred times are stitched to cover the whole face, not just a chosen field.",
+   "start_s": 1143.5,
+   "end_s": 1150.31,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Porosity: Otsu threshold",
+   "text": "Otsu's threshold separates pores from metal, and their area fraction estimates the volume fraction.",
+   "start_s": 1155.0,
+   "end_s": 1160.91,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Pore type",
+   "text": "Round pores point to gas or keyholing; irregular ones along track boundaries point to lack of fusion.",
+   "start_s": 1163.0,
+   "end_s": 1169.51,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Cracks: traced length per area",
+   "text": "Crack density counts only cracks along grain boundaries in the build direction, the hot-cracking signature.",
+   "start_s": 1171.0,
+   "end_s": 1177.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Archimedes and image porosity agree",
+   "text": "The two porosities should agree within their uncertainties; if not, look for open pores or trapped bubbles.",
+   "start_s": 1183.5,
+   "end_s": 1189.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Open surface pores fill with water",
+   "text": "Pores open to the surface fill with water and count as metal, so Archimedes reads high. If sections show them, coat the cube or impregnate it with oil.",
+   "start_s": 1194.5,
+   "end_s": 1204.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop03",
+   "at": "Combine with SOP 02's tracks",
+   "text": "With the single tracks, the cubes give a measured printability map to check against Thermo-Calc's: tracks set the keyhole and balling limits, cubes lack of fusion, and crack density hot cracking.",
+   "start_s": 1207.5,
+   "end_s": 1219.08,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "SOP 04 · Hardness and eddy-current conductivity",
+   "text": "Two fast screens test Thermo-Calc's strength, resistivity and precipitation predictions on every candidate.",
+   "start_s": 1221.4,
+   "end_s": 1228.23,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Hardness: the polished XZ sections from SOP 03",
+   "text": "Hardness uses the polished sections from SOP 03.",
+   "start_s": 1231.1,
+   "end_s": 1234.96,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Cut from one cube row",
+   "text": "Coupons from a single row share one build history.",
+   "start_s": 1239.5,
+   "end_s": 1242.49,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Aging matrix: as-built, 300, 350 and 400 °C",
+   "text": "Each condition is one point on the precipitation curve that TC-PRISMA predicts.",
+   "start_s": 1249.1,
+   "end_s": 1254.48,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "References through the same matrix",
+   "text": "Reference alloys with known tempers check the whole procedure.",
+   "start_s": 1259.5,
+   "end_s": 1263.0,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "16 conditions per alloy: as-built, then 3 temperatures",
+   "text": "One furnace runs the whole series, one temperature at a time.",
+   "start_s": 1269.9,
+   "end_s": 1273.42,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "The rack: five boats, one per time",
+   "text": "Each boat carries every alloy, so one pick ends a time point.",
+   "start_s": 1275.3,
+   "end_s": 1279.03,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Batch 1: set the furnace to 300 °C | wait until it holds",
+   "text": "The furnace is preheated empty, so every batch starts at a stable temperature.",
+   "start_s": 1285.2,
+   "end_s": 1289.79,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Start the clock when the check thermocouple is back at 300 °C",
+   "text": "The clock starts once the check thermocouple recovers.",
+   "start_s": 1325.0,
+   "end_s": 1327.82,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "0.25 h: quenched",
+   "text": "The quench freezes each time point.",
+   "start_s": 1345.8,
+   "end_s": 1347.76,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "4, 16 and 64 h: the same",
+   "text": "The later boats come out the same way, at 4, 16 and 64 hours.",
+   "start_s": 1373.3,
+   "end_s": 1377.99,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Then hardness (c3) and conductivity (c4)",
+   "text": "Every coupon then goes to hardness and conductivity, labelled by its condition.",
+   "start_s": 1387.5,
+   "end_s": 1392.34,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Batch 2: 350 °C, the same way",
+   "text": "The 350 and 400 °C batches repeat the same steps with fresh boats.",
+   "start_s": 1393.17,
+   "end_s": 1399.1,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Furnace capacity: one temperature per batch",
+   "text": "At 64 hours a batch, each temperature ties up the furnace for about three days.",
+   "start_s": 1407.17,
+   "end_s": 1412.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Micro-Vickers: Mitutoyo HM-220",
+   "text": "Hardness is the quickest proxy for the strength Thermo-Calc predicts.",
+   "start_s": 1417.27,
+   "end_s": 1421.21,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Test force HV0.5 (4.903 N)",
+   "text": "A fixed force and dwell keep every sample comparable.",
+   "start_s": 1436.97,
+   "end_s": 1440.17,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Measure both diagonals",
+   "text": "The two diagonals of the square indent give the hardness number.",
+   "start_s": 1451.97,
+   "end_s": 1455.59,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "10 indents, each 2.5 diagonals clear",
+   "text": "Ten indents, kept clear of each other and of the edges, give a mean and a spread.",
+   "start_s": 1457.97,
+   "end_s": 1462.43,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Single tracks (SOP 02)",
+   "text": "On single tracks the lighter load keeps each indent inside the melt pool.",
+   "start_s": 1470.77,
+   "end_s": 1475.23,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Tabor σy ≈ H/3 is only a screen",
+   "text": "Tabor's rule gives only a rough yield strength until our tensile bars calibrate it.",
+   "start_s": 1483.77,
+   "end_s": 1488.67,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Eddy-current meter, probe, standards, coupons",
+   "text": "Conductivity tracks the solute left in the matrix.",
+   "start_s": 1503.67,
+   "end_s": 1506.82,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Measure at 20 ± 1 °C",
+   "text": "Conductivity drifts with temperature, so samples rest at room temperature first.",
+   "start_s": 1518.47,
+   "end_s": 1523.22,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Standards at the start of each session | low",
+   "text": "Two standards bracket the expected range.",
+   "start_s": 1533.37,
+   "end_s": 1535.91,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Pick 60 kHz",
+   "text": "At sixty kilohertz the eddy currents stay well inside a three millimetre coupon.",
+   "start_s": 1541.47,
+   "end_s": 1546.16,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Repeats within 0.3 %IACS: accept",
+   "text": "Three readings a face show the repeatability the SOP asks for.",
+   "start_s": 1564.77,
+   "end_s": 1569.03,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Off 20 ± 1 °C? Record T and correct",
+   "text": "Off temperature, the reading is corrected with the repository's own conductivity script.",
+   "start_s": 1570.17,
+   "end_s": 1575.2,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "An eddy-current meter on campus",
+   "text": "Finding or buying a meter is the main open item for this measurement.",
+   "start_s": 1581.57,
+   "end_s": 1585.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Discs: 12.7 mm across",
+   "text": "A few alloys calibrate the link between conductivity and thermal conductivity.",
+   "start_s": 1591.07,
+   "end_s": 1595.78,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Graphite on both faces",
+   "text": "Graphite makes both faces absorb and emit alike.",
+   "start_s": 1596.6,
+   "end_s": 1599.59,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "NETZSCH LFA 717 HyperFlash",
+   "text": "The measurement itself is done by an accredited contract lab.",
+   "start_s": 1604.2,
+   "end_s": 1607.66,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "The detector follows the rear face",
+   "text": "The time for the heat to cross the disc gives its thermal diffusivity.",
+   "start_s": 1643.8,
+   "end_s": 1647.9,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "k = α · ρ · cp for each alloy",
+   "text": "Density from SOP 03 and heat capacity from SOP 01 turn diffusivity into conductivity.",
+   "start_s": 1649.8,
+   "end_s": 1657.59,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Fit Smith-Palmer A and B",
+   "text": "A Smith-Palmer fit then links thermal conductivity to the eddy-current readings.",
+   "start_s": 1658.4,
+   "end_s": 1663.01,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Then k from %IACS for everything else",
+   "text": "Every other coupon gets a thermal conductivity, an input to Thermo-Calc's additive manufacturing module.",
+   "start_s": 1664.8,
+   "end_s": 1671.8,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "16 conditions per alloy, each with HV",
+   "text": "Every condition now has a hardness and a conductivity.",
+   "start_s": 1679.3,
+   "end_s": 1682.63,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "HV(t) and ρ(t) at each temperature",
+   "text": "The hardness peak arrives earlier as the temperature rises.",
+   "start_s": 1683.7,
+   "end_s": 1687.24,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Time to peak gives an Arrhenius Q",
+   "text": "Peak times at three temperatures give the activation energy for precipitation.",
+   "start_s": 1689.9,
+   "end_s": 1694.83,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "f from ρ, fitted with JMAK",
+   "text": "Resistivity gives the fraction transformed, fitted with JMAK.",
+   "start_s": 1696.1,
+   "end_s": 1699.94,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "Compare with TC-PRISMA, measured composition",
+   "text": "These are compared directly with TC-PRISMA for the measured composition.",
+   "start_s": 1702.3,
+   "end_s": 1706.57,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop04",
+   "at": "As-built and aged ρ vs Thermo-Calc",
+   "text": "Resistivity also tests Thermo-Calc's property model on the predicted phases.",
+   "start_s": 1708.5,
+   "end_s": 1713.39,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Why it comes first",
+   "text": "Thermo-Calc and pycalphad results are only as good as the composition they are given, so the chemistry is measured first.",
+   "start_s": 1728.2,
+   "end_s": 1735.73,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "EDS isn't accurate enough",
+   "text": "A few tenths of a percent is below what EDS can resolve.",
+   "start_s": 1739.7,
+   "end_s": 1743.45,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "It also checks the AM Module's",
+   "text": "Powder against print shows how much magnesium the laser boils off, and oxygen shows how much oxide the powder carries.",
+   "start_s": 1746.2,
+   "end_s": 1753.79,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "So the chemistry goes out",
+   "text": "The samples go out early, before the other measurements.",
+   "start_s": 1758.2,
+   "end_s": 1761.02,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "What to send: five kinds",
+   "text": "Five kinds of sample go to the lab, each with its own mass and measurement.",
+   "start_s": 1763.7,
+   "end_s": 1767.99,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Open the jar and pour",
+   "text": "A riffle splitter divides the powder without bias, so the small portion sent out stands for the whole sieve cut.",
+   "start_s": 1775.5,
+   "end_s": 1781.99,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Weigh 2-5 g on the balance",
+   "text": "Two to five grams is enough for the lab to digest the powder and repeat the analysis.",
+   "start_s": 1791.9,
+   "end_s": 1797.15,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "2-5 g into a new screw-cap vial",
+   "text": "A new vial and a clean spatula keep iron and silicon from other samples out of the result.",
+   "start_s": 1804.3,
+   "end_s": 1809.89,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Powder for O/N/H",
+   "text": "Oxygen and hydrogen keep rising in air, so this portion is sealed under argon within two days of atomizing.",
+   "start_s": 1822.7,
+   "end_s": 1829.76,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Heat-seal it at once",
+   "text": "The impulse sealer closes the bag before air can reach the powder again.",
+   "start_s": 1835.8,
+   "end_s": 1839.87,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Sealed: O, N and H",
+   "text": "The label records when it was sealed, so the lab's result can be tied to the powder's age.",
+   "start_s": 1848.1,
+   "end_s": 1853.11,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "One printed cube per alloy",
+   "text": "Chips from a printed cube show how much of each volatile element the laser removed; dry cutting keeps oil out.",
+   "start_s": 1856.9,
+   "end_s": 1863.85,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Feedstock: the bar",
+   "text": "The feedstock closes the mass balance from the bar, through the atomizer, to the powder.",
+   "start_s": 1872.4,
+   "end_s": 1877.41,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "A certified reference material",
+   "text": "A reference material of known composition, under its own sample ID, checks the lab's accuracy.",
+   "start_s": 1884.4,
+   "end_s": 1890.54,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Five kinds of sample, each",
+   "text": "Each sample travels in a new container.",
+   "start_s": 1894.7,
+   "end_s": 1896.92,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Clean, dry plastic or stainless",
+   "text": "Paper sheds fibres and lets air in, so only plastic or stainless tools and sealed containers touch the samples.",
+   "start_s": 1900.2,
+   "end_s": 1907.18,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Label every container",
+   "text": "The label carries everything needed to match a result to its run.",
+   "start_s": 1912.5,
+   "end_s": 1916.11,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Log each sample",
+   "text": "Each hand-over is signed and timed in the run record.",
+   "start_s": 1919.5,
+   "end_s": 1922.76,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "A blind duplicate",
+   "text": "The lab cannot tell the duplicate apart, so the pair shows its real repeatability.",
+   "start_s": 1929.5,
+   "end_s": 1934.28,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Ask the lab for its method",
+   "text": "Without hydrofluoric acid or a fusion, silicon can be lost, so ask how the lab digests.",
+   "start_s": 1936.5,
+   "end_s": 1942.28,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Pack each container",
+   "text": "Foam keeps the vials upright and apart on the way to the lab.",
+   "start_s": 1944.5,
+   "end_s": 1948.17,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "At the contract lab: digest",
+   "text": "The lab follows its own validated method; the steps shown are typical for aluminium alloys.",
+   "start_s": 1959.7,
+   "end_s": 1965.55,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Acids, in the hood",
+   "text": "Hydrofluoric acid, or a fusion, keeps silicon in solution, where it can be measured.",
+   "start_s": 1974.17,
+   "end_s": 1979.09,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Capped, the vessels",
+   "text": "Sealed vessels reach a higher temperature than open beakers, and lose nothing.",
+   "start_s": 1985.1,
+   "end_s": 1989.47,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Vent in the hood",
+   "text": "A known final volume converts the reading to weight percent.",
+   "start_s": 1997.77,
+   "end_s": 2001.37,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The tubes go in",
+   "text": "Blanks, standards and the reference material run in the same sequence as the samples.",
+   "start_s": 2003.23,
+   "end_s": 2008.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The probe takes up",
+   "text": "Only the finest droplets reach the plasma, which keeps the signal steady.",
+   "start_s": 2013.3,
+   "end_s": 2017.65,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The argon plasma",
+   "text": "In the plasma each element emits light at its own wavelengths; the axial view sees more of it, for trace levels.",
+   "start_s": 2023.9,
+   "end_s": 2030.81,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Line intensities",
+   "text": "Each line's intensity is compared with standards of known concentration.",
+   "start_s": 2035.9,
+   "end_s": 2040.29,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The report: wt%",
+   "text": "The reference material's recovery tells how far to trust the numbers.",
+   "start_s": 2043.43,
+   "end_s": 2047.27,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "O, N and H by inert gas fusion",
+   "text": "Oxygen, nitrogen and hydrogen are measured by melting the sample and analysing the gas it releases.",
+   "start_s": 2054.0,
+   "end_s": 2060.61,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Open the furnace",
+   "text": "A new graphite crucible is used for every run; its carbon turns the sample's oxygen into carbon monoxide.",
+   "start_s": 2065.0,
+   "end_s": 2072.21,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Outgas the empty crucible",
+   "text": "Heating it empty first drives off the crucible's own gases.",
+   "start_s": 2083.0,
+   "end_s": 2086.67,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The capsule goes in the loading head",
+   "text": "The capsule waits in the loading head, purged of air, until the crucible is ready.",
+   "start_s": 2088.0,
+   "end_s": 2092.71,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Fusion at about 5 kW",
+   "text": "The oxide reacts with the crucible's carbon, and the gases leave the melt.",
+   "start_s": 2110.3,
+   "end_s": 2114.46,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "The carrier gas sweeps",
+   "text": "Infrared cells measure the carbon oxides and water; a thermal conductivity cell measures nitrogen.",
+   "start_s": 2116.3,
+   "end_s": 2122.93,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "O, N and H in wt%",
+   "text": "Each result is blank-corrected, and checked against a reference of known oxygen.",
+   "start_s": 2123.77,
+   "end_s": 2128.5,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Store both the nominal",
+   "text": "Both compositions are kept, so every calculation can be traced to the numbers it used.",
+   "start_s": 2134.27,
+   "end_s": 2139.24,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Recalculate equilibrium",
+   "text": "A few tenths of a percent of magnesium moves the liquidus and the Scheil path.",
+   "start_s": 2141.77,
+   "end_s": 2146.27,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Evaporation loss",
+   "text": "The measured loss of each volatile element tests the AM Module's evaporation prediction directly.",
+   "start_s": 2149.27,
+   "end_s": 2155.33,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Oxygen against a surface-area",
+   "text": "Finer powder has more surface, so it carries more oxide skin for the same thickness.",
+   "start_s": 2157.77,
+   "end_s": 2163.01,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "A large excess",
+   "text": "Oxygen well above that estimate points to oxide from the melt.",
+   "start_s": 2166.27,
+   "end_s": 2170.3,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Open: an on-campus",
+   "text": "Whether a campus lab can digest silicon-bearing aluminium decides where the samples go.",
+   "start_s": 2172.27,
+   "end_s": 2177.81,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "sop05",
+   "at": "Faster routine checks",
+   "text": "Faster methods must first match ICP-OES on several alloys.",
+   "start_s": 2179.77,
+   "end_s": 2184.27,
+   "pushed_s": 0.0
+  },
+  {
+   "sop": "lf_outro",
+   "at": "outro",
+   "text": "Each new instrument model was sized from its maker's published dimensions and fitted to frames of the real machine, and every frame was checked for collisions. None of these procedures has been run on our instruments yet.",
+   "start_s": 2186.97,
+   "end_s": 2200.39,
+   "pushed_s": 0.0
+  }
+ ],
+ "chapters": [
+  [
+   0.0,
+   "Intro"
+  ],
+  [
+   14.17,
+   "SOP 01 · DSC"
+  ],
+  [
+   118.77,
+   "SOP 01 · Equipment and set-up"
+  ],
+  [
+   187.1,
+   "SOP 01 · Calibration"
+  ],
+  [
+   219.43,
+   "SOP 01 · The program"
+  ],
+  [
+   287.73,
+   "SOP 01 · After the run and the analysis"
+  ],
+  [
+   349.73,
+   "SOP 01 · Acceptance, export, open questions"
+  ],
+  [
+   383.4,
+   "SOP 02 · Single tracks"
+  ],
+  [
+   464.6,
+   "SOP 02 · Preparation 1 · Image first"
+  ],
+  [
+   502.8,
+   "SOP 02 · Preparation 2 · Section and hot-mount"
+  ],
+  [
+   598.3,
+   "SOP 02 · Preparation 3 · Grind and polish"
+  ],
+  [
+   665.1,
+   "SOP 02 · Preparation 4 · Etch"
+  ],
+  [
+   707.0,
+   "SOP 02 · Preparation 5 · Image and measure"
+  ],
+  [
+   748.5,
+   "SOP 02 · Analysis and acceptance"
+  ],
+  [
+   802.5,
+   "SOP 03 · Density"
+  ],
+  [
+   921.8,
+   "SOP 03 · Archimedes (ASTM B962-type)"
+  ],
+  [
+   1014.1,
+   "SOP 03 · Weighing: three times in air, three in water"
+  ],
+  [
+   1111.5,
+   "SOP 03 · Sections: porosity, pore type and cracks"
+  ],
+  [
+   1191.1,
+   "SOP 03 · Notes"
+  ],
+  [
+   1221.1,
+   "SOP 04 · Hardness, conductivity, aging"
+  ],
+  [
+   1264.5,
+   "SOP 04 · Aging"
+  ],
+  [
+   1413.37,
+   "SOP 04 · Vickers hardness (ASTM E384)"
+  ],
+  [
+   1499.77,
+   "SOP 04 · Eddy-current conductivity (%IACS)"
+  ],
+  [
+   1587.17,
+   "SOP 04 · Thermal conductivity by laser flash (ASTM E1461)"
+  ],
+  [
+   1675.4,
+   "SOP 04 · Analysis"
+  ],
+  [
+   1723.8,
+   "SOP 05 · Composition, O/N/H"
+  ],
+  [
+   1763.3,
+   "SOP 05 · Send"
+  ],
+  [
+   1899.8,
+   "SOP 05 · Handling"
+  ],
+  [
+   1959.3,
+   "SOP 05 · At the contract lab: digestion and ICP-OES"
+  ],
+  [
+   2050.1,
+   "SOP 05 · At the contract lab: O, N and H"
+  ],
+  [
+   2130.37,
+   "SOP 05 · Analysis"
+  ],
+  [
+   2186.37,
+   "What is checked, and what is not"
+  ]
+ ]
+}

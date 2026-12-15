@@ -1,0 +1,754 @@
+{
+ "name": "sop03",
+ "fps": 30,
+ "n_frames": 12558,
+ "chapters": [
+  "sop03_c1",
+  "sop03_c2",
+  "sop03_c3",
+  "sop03_c4",
+  "sop03_c5"
+ ],
+ "substeps": [
+  {
+   "label": "Samples",
+   "caption": "SOP 03 · Archimedes density, porosity and cracks",
+   "start_frame": 0,
+   "end_frame": 89,
+   "card": true,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Cubes printed on the P1 plate | 5 x 5 x 5 mm (#144), or 10 mm",
+   "start_frame": 90,
+   "end_frame": 224,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Each cube keeps its plate position | A1 to D5",
+   "start_frame": 225,
+   "end_frame": 389,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples · cut",
+   "caption": "Cut each cube off at its supports | SOP 02's low-speed saw",
+   "start_frame": 390,
+   "end_frame": 509,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples · cut",
+   "caption": "Cover down; the arm lowers the strip | through the blade at its supports",
+   "start_frame": 510,
+   "end_frame": 575,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples · cut",
+   "caption": "Diamond blade, oil-cooled | the cube drops into the tray below",
+   "start_frame": 576,
+   "end_frame": 749,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples · label",
+   "caption": "Into a tray, one well per plate position | labelled A1 to D5",
+   "start_frame": 750,
+   "end_frame": 890,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning",
+   "caption": "Then clean them | supports off, ethanol, dry",
+   "start_frame": 891,
+   "end_frame": 974,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning",
+   "caption": "Tweezers take cube A1",
+   "start_frame": 975,
+   "end_frame": 1019,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning",
+   "caption": "Tweezers take cube A1",
+   "start_frame": 1020,
+   "end_frame": 1115,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · supports",
+   "caption": "Grind off the support remnants | on 320-grit SiC paper",
+   "start_frame": 1116,
+   "end_frame": 1283,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "All cubes into a 50 mL beaker of ethanol",
+   "start_frame": 1284,
+   "end_frame": 1406,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "Lid off the Branson CPX2800H | 2.8 L, 40 kHz",
+   "start_frame": 1407,
+   "end_frame": 1520,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "Lid off the Branson CPX2800H | 2.8 L, 40 kHz",
+   "start_frame": 1521,
+   "end_frame": 1595,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "Lid off the Branson CPX2800H | 2.8 L, 40 kHz",
+   "start_frame": 1596,
+   "end_frame": 1691,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "The beaker into the basket | water outside to the ethanol's level",
+   "start_frame": 1692,
+   "end_frame": 1766,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "The beaker into the basket | water outside to the ethanol's level",
+   "start_frame": 1767,
+   "end_frame": 1895,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "Lid on, start: 5 min | the tank water cavitates at 40 kHz",
+   "start_frame": 1896,
+   "end_frame": 1991,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · ultrasonic",
+   "caption": "Lid on, start: 5 min | the tank water cavitates at 40 kHz",
+   "start_frame": 1992,
+   "end_frame": 2141,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Lid off, the beaker out",
+   "start_frame": 2142,
+   "end_frame": 2231,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Lid off, the beaker out",
+   "start_frame": 2232,
+   "end_frame": 2321,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Cubes tipped into a 57 mm dish | the ethanol poured off",
+   "start_frame": 2322,
+   "end_frame": 2441,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Cubes tipped into a 57 mm dish | the ethanol poured off",
+   "start_frame": 2442,
+   "end_frame": 2522,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Cubes tipped into a 57 mm dish | the ethanol poured off",
+   "start_frame": 2523,
+   "end_frame": 2609,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Memmert UN30 drying oven | 32 L, door hinged on the right",
+   "start_frame": 2610,
+   "end_frame": 2705,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Memmert UN30 drying oven | 32 L, door hinged on the right",
+   "start_frame": 2706,
+   "end_frame": 2816,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "The dish onto the grid",
+   "start_frame": 2817,
+   "end_frame": 2891,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "The dish onto the grid",
+   "start_frame": 2892,
+   "end_frame": 3017,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Door shut; 60 C for 30 min",
+   "start_frame": 3018,
+   "end_frame": 3113,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Door shut; 60 C for 30 min",
+   "start_frame": 3114,
+   "end_frame": 3209,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Cleaning · dry",
+   "caption": "Door shut; 60 C for 30 min | set on the turn-push knob",
+   "start_frame": 3210,
+   "end_frame": 3353,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Samples · reference",
+   "caption": "A wrought 6063 cube, same size | measured with every batch",
+   "start_frame": 3354,
+   "end_frame": 3578,
+   "chapter": "sop03_c1"
+  },
+  {
+   "label": "Archimedes",
+   "caption": "Archimedes (ASTM B962-type)",
+   "start_frame": 3579,
+   "end_frame": 3668,
+   "card": true,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · balance",
+   "caption": "An analytical balance with a density kit | 0.1 mg or better",
+   "start_frame": 3669,
+   "end_frame": 3803,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · balance",
+   "caption": "Use 0.01 mg for 5 mm cubes | each weighs only ~0.33 g",
+   "start_frame": 3804,
+   "end_frame": 3959,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · kit",
+   "caption": "The beaker stands on a plate off the pan | not weighed",
+   "start_frame": 3960,
+   "end_frame": 4109,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · kit",
+   "caption": "The bracket hangs on the pan suspension | weighed: holder, basket, small pans",
+   "start_frame": 4110,
+   "end_frame": 4280,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Distilled water | one drop of wetting agent per 250 mL",
+   "start_frame": 4281,
+   "end_frame": 4376,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Distilled water | one drop of wetting agent per 250 mL",
+   "start_frame": 4377,
+   "end_frame": 4421,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Distilled water | one drop of wetting agent per 250 mL",
+   "start_frame": 4422,
+   "end_frame": 4526,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Distilled water | one drop of wetting agent per 250 mL",
+   "start_frame": 4527,
+   "end_frame": 4592,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Distilled water | one drop of wetting agent per 250 mL",
+   "start_frame": 4593,
+   "end_frame": 4667,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · temperature",
+   "caption": "Its temperature, to 0.1 C | a digital probe in the water",
+   "start_frame": 4668,
+   "end_frame": 4712,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · temperature",
+   "caption": "Its temperature, to 0.1 C | a digital probe in the water",
+   "start_frame": 4713,
+   "end_frame": 4844,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · temperature",
+   "caption": "21.4 C -> water 0.99791 g/cm3 | the script's Tanaka (2001) formula",
+   "start_frame": 4845,
+   "end_frame": 4964,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 4965,
+   "end_frame": 5054,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5055,
+   "end_frame": 5114,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5115,
+   "end_frame": 5174,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5175,
+   "end_frame": 5279,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5280,
+   "end_frame": 5438,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5439,
+   "end_frame": 5528,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5529,
+   "end_frame": 5609,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · water",
+   "caption": "Fill the beaker through the top door | >= 1 cm of water over the sample",
+   "start_frame": 5610,
+   "end_frame": 5675,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Air bubbles on the basket | the left door open",
+   "start_frame": 5676,
+   "end_frame": 5771,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Air bubbles on the basket | the left door open",
+   "start_frame": 5772,
+   "end_frame": 5855,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Brush them off with a fine brush",
+   "start_frame": 5856,
+   "end_frame": 5930,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Brush them off with a fine brush",
+   "start_frame": 5931,
+   "end_frame": 6062,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Brush them off with a fine brush",
+   "start_frame": 6063,
+   "end_frame": 6122,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · tare",
+   "caption": "Door shut; tare with the basket in the water",
+   "start_frame": 6123,
+   "end_frame": 6197,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes · tare",
+   "caption": "Door shut; tare with the basket in the water | reads 0.00000 g",
+   "start_frame": 6198,
+   "end_frame": 6347,
+   "chapter": "sop03_c2"
+  },
+  {
+   "label": "Archimedes",
+   "caption": "Weighing: three times in air, three in water",
+   "start_frame": 6348,
+   "end_frame": 6437,
+   "card": true,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · weighing",
+   "caption": "Open the left door | cube A1 from the dish",
+   "start_frame": 6438,
+   "end_frame": 6527,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · weighing",
+   "caption": "Open the left door | cube A1 from the dish",
+   "start_frame": 6528,
+   "end_frame": 6611,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in air",
+   "caption": "Tweezers: cube A1 from the dish",
+   "start_frame": 6612,
+   "end_frame": 6686,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in air",
+   "caption": "Onto the bracket's small pan | through the left door",
+   "start_frame": 6687,
+   "end_frame": 6815,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in air",
+   "caption": "Onto the bracket's small pan | through the left door",
+   "start_frame": 6816,
+   "end_frame": 6875,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in air",
+   "caption": "Door shut, read: 0.33412 g | three times, lifting it off between",
+   "start_frame": 6876,
+   "end_frame": 6950,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in air",
+   "caption": "Door shut, read: 0.33412 g | three times, lifting it off between",
+   "start_frame": 6951,
+   "end_frame": 7106,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Then into the basket, under the water",
+   "start_frame": 7107,
+   "end_frame": 7190,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Then into the basket, under the water",
+   "start_frame": 7191,
+   "end_frame": 7265,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Into the basket | at least 1 cm of water over it",
+   "start_frame": 7266,
+   "end_frame": 7412,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Into the basket | at least 1 cm of water over it",
+   "start_frame": 7413,
+   "end_frame": 7472,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Bubbles on the cube: brush them off",
+   "start_frame": 7473,
+   "end_frame": 7547,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Bubbles on the cube: brush them off",
+   "start_frame": 7548,
+   "end_frame": 7661,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · bubbles",
+   "caption": "Bubbles on the cube: brush them off",
+   "start_frame": 7662,
+   "end_frame": 7721,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Door shut, read: 0.20915 g | three times",
+   "start_frame": 7722,
+   "end_frame": 7796,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · in water",
+   "caption": "Door shut, read: 0.20915 g | three times",
+   "start_frame": 7797,
+   "end_frame": 7952,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · result",
+   "caption": "density_porosity.py archimedes | 2.6660 g/cm3: 99.92 % of 2.668",
+   "start_frame": 7953,
+   "end_frame": 8162,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · uncertainty",
+   "caption": "+-0.1 % for a 5 mm cube at 0.1 mg | that is a good part's porosity",
+   "start_frame": 8163,
+   "end_frame": 8342,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · uncertainty",
+   "caption": "Below 0.5 % porosity: 10 mm cubes | or a 0.01 mg balance",
+   "start_frame": 8343,
+   "end_frame": 8507,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · reference density",
+   "caption": "Best: He pycnometer, same powder | AccuPyc II 1345",
+   "start_frame": 8508,
+   "end_frame": 8678,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · reference density",
+   "caption": "Otherwise: Thermo-Calc's 20 C density | measured composition (SOP 05)",
+   "start_frame": 8679,
+   "end_frame": 8834,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · reference density",
+   "caption": "Report which one you used",
+   "start_frame": 8835,
+   "end_frame": 8939,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Archimedes · time",
+   "caption": "About 10 min per cube",
+   "start_frame": 8940,
+   "end_frame": 9059,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "The 6063 reference reads >= 99.9 % | repeat weighings within 0.05 %",
+   "start_frame": 9060,
+   "end_frame": 9269,
+   "chapter": "sop03_c3"
+  },
+  {
+   "label": "Sections",
+   "caption": "Sections: porosity, pore type and cracks",
+   "start_frame": 9270,
+   "end_frame": 9359,
+   "card": true,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "One cube per condition | sectioned parallel to the build direction (XZ)",
+   "start_frame": 9360,
+   "end_frame": 9494,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "One cube per condition | sectioned parallel to the build direction (XZ)",
+   "start_frame": 9495,
+   "end_frame": 9614,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "Cut on that plane | its face is mounted, polished, imaged",
+   "start_frame": 9615,
+   "end_frame": 9755,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "Hot-mounted, then polished as in SOP 02 | left unetched",
+   "start_frame": 9756,
+   "end_frame": 9890,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "Hot-mounted, then polished as in SOP 02 | left unetched",
+   "start_frame": 9891,
+   "end_frame": 9986,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "Polish to 1 um on the PX500 | no Keller's etch",
+   "start_frame": 9987,
+   "end_frame": 10151,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 1",
+   "caption": "Polish to 1 um on the PX500 | no Keller's etch",
+   "start_frame": 10152,
+   "end_frame": 10217,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 2",
+   "caption": "Stitch images at 50-100x | over the whole face",
+   "start_frame": 10218,
+   "end_frame": 10352,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 2",
+   "caption": "Stitch images at 50-100x | 3 x 3 tiles in a serpentine",
+   "start_frame": 10353,
+   "end_frame": 10562,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 3",
+   "caption": "Porosity: Otsu threshold, pore area | Delesse: area fraction = volume fraction",
+   "start_frame": 10563,
+   "end_frame": 10802,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 4",
+   "caption": "Pore type: round (> ~0.8) = gas or keyhole | irregular, at tracks = lack of fusion",
+   "start_frame": 10803,
+   "end_frame": 11042,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 5",
+   "caption": "Cracks: traced length per area, mm/mm2 | only along build-direction grain boundaries",
+   "start_frame": 11043,
+   "end_frame": 11282,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Sections 6",
+   "caption": "About 1 h per batch of 8 sections | after polishing",
+   "start_frame": 11283,
+   "end_frame": 11417,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Archimedes and image porosity agree | if not, look for open pores or bubbles",
+   "start_frame": 11418,
+   "end_frame": 11657,
+   "chapter": "sop03_c4"
+  },
+  {
+   "label": "Notes",
+   "caption": "Notes",
+   "start_frame": 11658,
+   "end_frame": 11747,
+   "card": true,
+   "chapter": "sop03_c5"
+  },
+  {
+   "label": "Notes",
+   "caption": "Open surface pores fill with water | Archimedes then reads high",
+   "start_frame": 11748,
+   "end_frame": 11972,
+   "chapter": "sop03_c5"
+  },
+  {
+   "label": "Notes",
+   "caption": "If sections show them | coat the cube, or oil-impregnate it",
+   "start_frame": 11973,
+   "end_frame": 12137,
+   "chapter": "sop03_c5"
+  },
+  {
+   "label": "Notes",
+   "caption": "Combine with SOP 02's tracks | tracks: keyhole and balling; cubes: lack of fusion",
+   "start_frame": 12138,
+   "end_frame": 12362,
+   "chapter": "sop03_c5"
+  },
+  {
+   "label": "Notes",
+   "caption": "Crack density gives the hot-cracking axis",
+   "start_frame": 12363,
+   "end_frame": 12557,
+   "chapter": "sop03_c5"
+  }
+ ]
+}

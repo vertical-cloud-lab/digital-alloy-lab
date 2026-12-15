@@ -1,0 +1,6 @@
+0:00 SOP 01 · DSC
+1:44 SOP 01 · Equipment and set-up
+2:52 SOP 01 · Calibration
+3:25 SOP 01 · The program
+4:33 SOP 01 · After the run and the analysis
+5:35 SOP 01 · Acceptance, export, open questions

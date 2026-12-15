@@ -1,0 +1,53 @@
+{
+ "scene": "sop02_c1",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "track/*",
+   "lpbf_chamber:plate*"
+  ],
+  [
+   "powder/*",
+   "lpbf_chamber:*"
+  ],
+  [
+   "denuded/*",
+   "*"
+  ],
+  [
+   "mark/*",
+   "*"
+  ],
+  [
+   "beam/*",
+   "*"
+  ],
+  [
+   "lpbf_chamber:beam*",
+   "*"
+  ],
+  [
+   "track/*",
+   "powder/*"
+  ],
+  [
+   "lpbf_chamber:recoater*",
+   "powder/*"
+  ],
+  [
+   "bolt/*",
+   "*"
+  ],
+  [
+   "flow/*",
+   "*"
+  ],
+  [
+   "lpbf_chamber:gas*",
+   "*"
+  ]
+ ],
+ "pairs": {}
+}
