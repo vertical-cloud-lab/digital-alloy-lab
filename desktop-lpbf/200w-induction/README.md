@@ -94,10 +94,13 @@ rank 3 (thin layers) and for LPBF once a composition passes the screen.
 - **No laser chain.** The fast-track plan prices one but hasn't bought it ([`parts.csv`](../fast-track/parts.csv)).
   The laser enclosure, the interlocks, the eyewear and the LSO's approval are all still to come
   ([`../fast-track/day0/`](../fast-track/day0/README.md)).
-- **No microscope and no machine tools.** Powder imaging already goes to BYU's electron microscopy facility
-  (SEM/EDS), and made parts to BYU's shops (EB 117 and the CTB shop)
-  ([`inventory.csv`](../pareto/byu-built/inventory.csv)). Sectioned tracks would go the same way. Hardness and
-  ICP-MS at BYU weren't checked.
+- **No microscope and no machine tools.** Powder imaging already goes to BYU's electron microscopy facility (SEM/EDS),
+  and made parts to BYU's shops (EB 117 and the CTB shop) ([`inventory.csv`](../pareto/byu-built/inventory.csv)).
+  Sectioned tracks would go the same way. For composition, BYU's Spectroscopic Facility runs an Agilent 8900
+  triple-quadrupole ICP-MS at $35/h for BYU users
+  ([atomic analysis](https://labs.chem.byu.edu/byu-spectroscopic-facility/atomic-analysis)). At the wt% levels of Mg,
+  Si, Cu and Zn it needs large dilutions, so ICP-OES may suit the major elements better (estimate). No microhardness
+  tester at BYU turned up in a search.
 - **Powder safety and powder:** CB 154 has a Class D extinguisher and an explosion-proof vacuum (its nameplate still
   needs checking for Class II, Division 1, Group E). The 2026-12-04 count found about 250 g of AlSi10Mg powder
   ([`inventory.csv`](../pareto/byu-built/inventory.csv), [`details.md`](../pareto/byu-built/details.md)). That is
@@ -430,7 +433,7 @@ thermocouple.
 |---|---|---|
 | 200 W laser station: L1b laser, L3 scan head, L4 lens, L5b RTC4 card, supplies and cables, L8 window, L9 power check, L10 chiller, PC and Pi I/O, E1 box, S1/S5/S6 interlocks, 3 pairs of S2 eyewear, labels, G1–G4 argon and HEPA, a button fixture | **$10,500–15,500** | parts.csv rows; $2,500–5,500 of it is the rows' own estimates (chiller, PC, safety relay, argon, cables) |
 | Furnace casting kit: crucibles, BN, thermocouple and feedthrough, Cu chill, master alloys, metallography consumables | **$1,500–3,000** | search-result prices for the crucibles, BN, thermocouple and feedthrough; estimates for the rest (§4) |
-| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; not priced |
+| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; ICP-MS $35/h for BYU users (§2.4); the rest not priced |
 
 **Safety**
 - **Laser:** the Class 4 beam stays inside a Class 1 box with an interlocked lid (E1, S1, S5), as in the fast-track
@@ -720,6 +723,6 @@ it.
 - No Scheil calculation or Kou index for the lab's candidate compositions. §5.1 uses published values for the
   reference alloys.
 - Not asked: whether the University of Utah's Aconity MIDI (§5.6) takes BYU users and lases cast buttons.
-- BYU's microhardness and ICP access and fees weren't checked (§2.4).
+- No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
 - The papers behind the Edison numbers weren't re-read in full; only their DOIs, titles and, for Hyer 2021, the
   abstract were checked.
