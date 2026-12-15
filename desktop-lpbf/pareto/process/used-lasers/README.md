@@ -37,7 +37,8 @@ This was research only: no seller was contacted, no offer was made and nothing w
    - **Label:** "1/N/PE 200-240 VAC, 10A", February 2015.
    - **Photos:** INTERLOCK, MODULATION INPUT, RS-232 and ANALOG CONTROL connectors, and water "INPUT" and "OUTPUT"
      hose barbs. The fiber ends in a capped steel head.
-   - **Card limit:** with freight it comes to about $2,500, under BYU's card limit, so it needs no PO.
+   - **Card limit:** about $2,500 with freight (estimate), under BYU's card limit of about $3,500, so it shouldn't
+     need a PO.
    - **Risk class:** `guarantee`.
 3. **In design B it replaces the Seoul YLR-300-AC; in design K it replaces the 200 W YLR-200-SM-EOS.**
    - **B:** expected purchases fall by about $500, and P(≤ $35,000) rises from 57 % to 78 %. If the laser is dead on
@@ -86,8 +87,8 @@ collimator really gives 5 mm, which no listing states. OCO's and Houston's EOS u
 - Maverick's new, open-box YLR-400-WC-Y14 with a collimator ($20,899.99, a 30-day warranty) costs more than a new
   YLR-300-AC.
 - YLR-500-WCs from Shenzhen and Hong Kong sellers with 30-day returns ($5,999–7,370) are outside the US-seller scope.
-- 23 listings or groups of listings are ruled out, each with its reason. One example: the "450W" YLM-100-AC in Nevada is a 100 W module,
-  and the 450 W on its label is the electrical input.
+- 23 listings or groups of listings are ruled out, each with its reason. One example: the "450W" YLM-100-AC in
+  Nevada is a 100 W module, and the 450 W on its label is the electrical input.
 
 ## Designs B and K with a laser of 300 W or more
 
@@ -172,8 +173,8 @@ smaller laser. Full table: [`margin.md`](margin.md).
 
 So for new compositions, 400 W is the smallest laser that keeps AlSi10Mg's rate through a 25 % drop in
 absorptivity. Only 500 W, with a 110–152 µm spot, reaches that rate for the more conductive stand-in. These are
-estimates from one model, not measurements. The 400 W unit
-recommended above covers the first case; neither 300 W nor 200 W covers either.
+estimates from one model, not measurements. The 400 W unit recommended above covers the first case; neither 300 W
+nor 200 W covers either.
 
 ## Questions for the top three sellers
 
@@ -227,9 +228,11 @@ None of these was sent (research only). Each seller's unit is in the ranking abo
 - **Parts-outs.** Searches for EOS M270, M280 and M290, Concept Laser and Renishaw lasers. They found whole printers
   only (an EOS M280 in Singapore, two Concept Laser X Line 2000Rs on GovDeals) and boards from a parted-out
   YLR-300-AC.
-- **IPG's refurbished program.** None is published. IPG offers retrofit and trade-in services, and its support page
-  gives a typical 3-year warranty on new standard lasers (a sub-agent's reading of IPG's support pages, not re-read:
-  unverified). IPG was not asked.
+- **IPG's refurbished program.** None is published, and IPG was not asked. IPG offers retrofit and trade-in services
+  (a sub-agent's reading; not re-read). IPG's [support page](https://ipgphotonics.com/support/contact-support) (read
+  04:53 UTC) says "the typical warranty for standard fiber lasers is for a full 3 years after shipment". Every IPG
+  unit here was built in 2021 or earlier, so that warranty has run out on all of them. The page doesn't say whether
+  it passes to a second owner.
 - **The analysis.** `candidates.csv` (13 candidates, 23 ruled out), designs B and K with each laser, and the margin
   model.
 
