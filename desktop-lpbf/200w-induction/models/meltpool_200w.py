@@ -212,7 +212,7 @@ def clean(o):
     return o
 
 
-def compare_power(powers=(200.0, 400.0)):
+def compare_power(powers=(200.0, 400.0), t_um=30.0):
     """The same LPBF window search at 200 W and at 400 W (L1, the fast-track plan's laser): 76 um spot, 30 um layers,
     powder absorptivity 0.20 and 0.15, plates at 25 and 200 C. Run: python models/meltpool_200w.py compare400"""
     rows = []
@@ -222,7 +222,7 @@ def compare_power(powers=(200.0, 400.0)):
                 continue
             for A in (AL.A_POWDER, 0.15):
                 for P in powers:
-                    bp = M.best_point(mat, W0_76, A, T0, P, t_um=30.0)
+                    bp = M.best_point(mat, W0_76, A, T0, P, t_um=t_um)
                     r = dict(alloy=name, T0_C=T0, A=A, P_cap_W=P, open=bp is not None)
                     if bp is not None:
                         r.update(P_W=round(bp["P_W"], 1), v_m_s=round(bp["v_m_s"], 3), hatch_um=round(bp["hatch_um"], 1),
@@ -255,16 +255,19 @@ T_V_SLIDE = 0.99 * 0.96 * 0.98 * (1 - 0.0025) ** 2
 
 
 def delivered_windows():
-    """compare_power at the power that reaches the powder from a 200 W and a 400 W laser. Run: ... delivered"""
+    """compare_power at the power that reaches the powder from a 200 W and a 400 W laser, with 30 um layers and with
+    20 um ones (layer_um). Run: ... delivered"""
     rows = []
-    for T_name, T in (("as drawn", T_AS_DRAWN), ("V-coated slide", T_V_SLIDE)):
-        P_list = [round(200.0 * T, 1), round(400.0 * T, 1)]
-        for r in compare_power(powers=tuple(P_list)):
-            r = dict(r)
-            r["optics"] = T_name
-            r["optics_T"] = round(T, 4)
-            r["laser_W"] = 200.0 if r["P_cap_W"] == P_list[0] else 400.0
-            rows.append(r)
+    for t_um in (30.0, 20.0):
+        for T_name, T in (("as drawn", T_AS_DRAWN), ("V-coated slide", T_V_SLIDE)):
+            P_list = [round(200.0 * T, 1), round(400.0 * T, 1)]
+            for r in compare_power(powers=tuple(P_list), t_um=t_um):
+                r = dict(r)
+                r["optics"] = T_name
+                r["optics_T"] = round(T, 4)
+                r["laser_W"] = 200.0 if r["P_cap_W"] == P_list[0] else 400.0
+                r["layer_um"] = t_um
+                rows.append(r)
     return rows
 
 

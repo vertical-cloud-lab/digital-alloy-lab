@@ -12,12 +12,14 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 
 ## 1. The short answer
 
-- **Sterling is right about LPBF.** At 200 W with the 76 µm spot and 30 µm layers on a 25 °C plate, the model finds a
-  process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and Al-Mg), and only AlSi10Mg's
-  reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay thin, and they close again if
-  the powder absorbs 15 % instead of 20 %. That is with all 200 W at the surface: through the fast-track optics as
-  drawn, about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg
-  ([§3.2](#32-lpbf-windows-at-200-w)).
+- **Sterling is right about LPBF at the plan's 30 µm layers.** At 200 W with the 76 µm spot and 30 µm layers on a 25
+  °C plate, the model finds a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
+  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay
+  thin, and they close again if the powder absorbs 15 % instead of 20 %. That is with all 200 W at the surface:
+  through the fast-track optics as drawn, about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg.
+  Thinner, 20 µm layers win much of it back in the model: at 174 W they open six alloys on a 25 °C plate and all eight
+  on a 200 °C plate at A = 0.20 (six at 0.15). But a hand-spread layer varies by ±10–20 µm, as much as the layer
+  itself, so they need FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
@@ -220,15 +222,20 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   from the model, [`out/windows_200w.csv`](out/windows_200w.csv).
 - **So 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known absorptivity.** For new
   compositions, absorptivity is the unknown, and 200 W leaves no margin for it.
-- **Optics losses make it thinner still.** The windows above take all 200 W to the surface, as the fast-track
-  configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's power reaches the powder
-  (mirrors, f-theta lens, window and an uncoated cover slide;
+- **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
+  the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
+  power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
   [`process_pareto.py`](../pareto/process/process_pareto.py), which the used-laser search's margin table uses), or
   0.927 with a V-coated slide. At the 174 W that leaves, a 25 °C plate opens only AlSi10Mg and Al-Mg at A = 0.20
-  (23–38 mm²/s) and nothing at 0.15, and a 200 °C plate opens six of eight at 0.20, all but 1100 and Al-Fe
-  ([`out/windows_delivered.csv`](out/windows_delivered.csv); `python models/meltpool_200w.py delivered`). The
-  remelting screen cares less: its calorimetry measures absorbed energy against the power taken as incident, so the
-  loss folds into the measured absorptivity (estimate).
+  (23–38 mm²/s) and nothing at 0.15, and a 200 °C plate opens six of eight at 0.20, all but 1100 and Al-Fe. With 20 µm
+  layers, the same 174 W opens six on a 25 °C plate at A = 0.20 (18–73 mm²/s; three at 0.15) and all eight on a 200 °C
+  plate (35–104 mm²/s; six at 0.15, all but 1100 and Al-Fe) ([`out/windows_delivered.csv`](out/windows_delivered.csv);
+  `python models/meltpool_200w.py delivered`). A 20 µm pass builds two-thirds the height of a 30 µm one, so the volume
+  rate gains less: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20 µm against 9.1 at 30 µm (model). A hand-spread
+  layer varies by ±10–20 µm, as much as a 20 µm layer itself, so those need FT-1's recoater rather than FT-0's 48 mm
+  spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The remelting screen cares less: its
+  calorimetry measures absorbed energy against the power taken as incident, so the loss folds into the measured
+  absorptivity (estimate).
 
 ### 3.2a What absorptivity has been measured near the laser's wavelength
 
@@ -744,8 +751,9 @@ wins.
   1.25 m/s, at 260–390 W, so the head, not the laser, sets the rate
   ([`out/windows_200_vs_400.csv`](out/windows_200_vs_400.csv); `python models/meltpool_200w.py compare400`). After the
   optics' losses (0.870 as drawn, §3.2), 400 W still opens all eight on a 25 °C plate at 0.20, at 52–85 mm²/s, and six
-  at 0.15, where 200 W opens two (AlSi10Mg and Al-Mg) and none
-  ([`out/windows_delivered.csv`](out/windows_delivered.csv)). Turned down, it runs every test in this README.
+  at 0.15, where 200 W opens two (AlSi10Mg and Al-Mg) and none. With 20 µm layers 400 W opens all eight in every case
+  (51–140 mm²/s), and 200 W six and three ([`out/windows_delivered.csv`](out/windows_delivered.csv)). Turned down, it
+  runs every test in this README.
 - **Safety and time.** The same Class 4 controls as at 200 W: the enclosure, window and interlocks in
   [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W. A polished plate square to the beam at 400 W
   sends 309–357 W back into the lens, and the fiber laser is what's at risk, so bead-blast every target and follow the
@@ -912,7 +920,7 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
 - Read the furnace repo and preprint, and the laser, optics, process and parts files in this repo (§2).
 - Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and up to five plate
   temperatures (§3), and the window search repeated at the power the fast-track optics deliver, 0.87–0.93 of the
-  laser's (§3.2).
+  laser's, with 30 µm and 20 µm layers (§3.2).
 - Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
   rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
 - Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan; lumped
