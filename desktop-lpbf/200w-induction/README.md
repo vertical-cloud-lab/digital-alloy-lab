@@ -846,11 +846,11 @@ graphite cups (estimate).
 | [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
 | [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
-Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
-`python models/meltpool_200w.py` (about 90 s cold) and `python models/meltpool_200w.py compare400` (about 15 s),
-`python models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python
-models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
-`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
+Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib: `python models/meltpool_200w.py` (about 90
+s cold), and its `compare400` (about 15 s), `delivered` (about 15 s) and `trapp` (1 s) modes, `python
+models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python models/fd_check.py`
+(about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`, `python
+models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
 
 ## 8. Literature
 
