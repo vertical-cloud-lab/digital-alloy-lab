@@ -158,7 +158,7 @@ def direction_rule():
     axis = np.array(B.Config().axis)
     Ts = RT.stack_T(B.Config())
     scale = RT.P_LASER * RT.T_LENS * Ts * R_LIQ * Ts * RT.T_LENS
-    _, _, xy_t3 = RT.plate_grid(2.0)
+    _, _, xy_t3 = RT.plate_grid(2.0, rect=(-52.0, 52.0, -14.0, 31.0))   # from the blanks' front edge, r 16 mm
     xy_t3 = xy_t3[RT.in_blanks(xy_t3)]
     _, _, xy_ax = RT.plate_grid(1.0, rect=(axis[0] - 22.0, axis[0] + 22.0, axis[1] - 22.0, axis[1] + 22.0))
     xy_ax = xy_ax[np.hypot(*(xy_ax - axis).T) <= 22.0]

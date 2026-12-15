@@ -15,7 +15,7 @@ hw/rtc5.py's field = machine - offset puts it ((0, -30) in CAD v2).
   estimate: the keyhole leans by atan(v_scan / v_drill), and v_drill isn't measured for this laser.
 - Scan direction (direction, min_angle_deg): a melt pool's front wall leans its normal back against the scan. Scanning
   away from the lens axis turns that normal toward the lens, and at some radius it points straight back up the beam:
-  over the T3 blanks up to 29 W into the core, 28 W into the cladding and 141 W onto the collimator's housing;
+  over the T3 blanks up to 29 W into the core, 32 W into the cladding and 212 W onto the collimator's housing;
   scanning at 90 deg or more from outward keeps the core to 4.1 W, and the rest drops with it (sim/run_pool.py,
   sim/run_cladding.py). 'inward' (the default) turns the recipe's hatch toward the axis with make_inward() before any
   check (inward_program: the melted area is the same, the jumps change) and then refuses anything that still breaks

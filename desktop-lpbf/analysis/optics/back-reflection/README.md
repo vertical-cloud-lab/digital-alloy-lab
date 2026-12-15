@@ -59,9 +59,10 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
   1. **A focus-ladder plate tilted 10° with its normal leaning toward the lens axis puts the retroreflection point back
      on the plate.** That gives 320–330 W into the core at k 0.72–0.86 (F2,
      [figure](img/tilted_ladder_plate.png)). The plan says "a plate tilted 10–15°" without a direction. Tilting about
-     the other axis, leaning away from the lens axis, or tilting 15° all avoid it.
+     the other axis, leaning away from the lens axis, or tilting 15° all avoid it. (§10.3: for the melt pool only
+     leaning away works; tilted sideways, the pool still returns 23 W.)
   2. **The fallback 3° head tilt must lean the chief ray further outward.** Tilted the other way, it puts 302 W into
-     the core at the nearest point (k 0.86; F1).
+     the core at the nearest point (k 0.86; F1; §10.3: 236–276 W in the full trace).
   3. **The offset must lie along galvo 2.** Along galvo 1, k may be as low as 0.48. The nearest scanned point would
      then have to be 18 mm from the lens axis, not 16 (E2).
   4. **An as-machined or ground plate is worse here than a polished one.** Its gentle slopes scatter the return into a
@@ -383,9 +384,11 @@ allows up to ~2 W. (§10.4: 4.1 W with the hatch run toward the lens axis, 29 W 
 
 1. **Keep the 30 mm offset along galvo 2 and the r ≥ 16 mm rule.** Re-check it once k is measured at S2:
    r_min = 17.5 mm / (2k) for under 0.01 W on the mirrors, so 15.1 mm at k 0.58 (E). If the head is ever turned so
-   the offset lies along galvo 1 (k ~0.48), r_min becomes 18.1 mm (E2).
+   the offset lies along galvo 1 (k ~0.48), r_min becomes 18.1 mm (E2). (§10.3: the full trace gives galvo 1 a
+   larger penalty, about 5–10 mm more gap for the same return.)
 2. **Tilted focus-ladder plate:** tilt it about the Y axis (normal leaning along ±x), or with its normal leaning
-   *away from* the lens axis (+y), or by ≥ 15°. Never tilt it 10° toward the axis (F2).
+   *away from* the lens axis (+y), or by ≥ 15°. Never tilt it 10° toward the axis (F2). (§10.3: for the melt pool
+   only leaning away works; tilted 10° sideways, the pool returns 23 W into the core.)
 
    General rule, for every scanned point and every k in 0.48–0.86:
    |k·r⃗/F + τ⃗| ≥ 0.035 rad (Δ ≥ 17.5 mm). Here r⃗ is the point's position from the lens axis and τ⃗ the plate
@@ -394,7 +397,7 @@ allows up to ~2 W. (§10.4: 4.1 W with the hatch run toward the lens axis, 29 W 
    ![A 10° tilted plate over the T3 field: toward the lens axis it brings the retroreflection onto the plate](img/tilted_ladder_plate.png)
 3. **3° head tilt** (fast track, fallback): only in the direction that makes the minimum chief ray 4.4–4.9°, as the
    fast-track text implies. Write the direction into the procedure and check it with the guide beam. The other sign
-   puts 302 W into the core at k 0.86 (F1).
+   puts 302 W into the core at k 0.86 (F1). (§10.3: the full trace gives 236–276 W at k 0.58–0.86.)
 4. **Plates and blanks are bead-blasted** (matte, with no mirror image of a lamp). Polished and as-machined or ground
    faces are both out (G2).
 5. **Collimator:** affixed IPG collimator, or for QBH/HLC-8 units one rated and cooled for returned power, as IPG's
@@ -701,15 +704,20 @@ the bins over the plate's front, where returns are largest):
     (offset along galvo 2, k 0.58) or 71 W (along galvo 1). At the drawn 13 mm gap it returns 0.24 W, and at
     30 mm 0.006 W. Marks along x keep about 4 W until the gap reaches 30–40 mm, so the offset doesn't protect a
     machined plate. A blasted plate gives 0.05 W at every gap.
-  - **Which galvo carries the offset.** Along galvo 1, a polished plate needs a gap about 5 mm larger for the same
-    return: 0.20 W against 0.046 W at a 20 mm gap, k 0.58. This confirms the first study's E2.
+  - **Which galvo carries the offset.** Along galvo 1, a polished plate needs a gap about 5–10 mm larger for the
+    same return: at k 0.58 it falls to 0.05 W at a 20 mm gap along galvo 2, but only at 25–30 mm along galvo 1
+    (0.20 W at 20 mm). This agrees with the first study's E2 that galvo 2 should carry the offset, but the penalty is
+    larger than E2's 2 mm (18 mm against 16 mm from the axis).
   - **Plate height ±2 mm:** 218–260 W on the axis, against 276 W at focus. Over the blanks it stays at or below the
-    level plate's value: 0.04–0.24 W polished, 2.8–3.4 W machined.
+    level plate's worst case (0.24 W): 0.04–0.24 W polished, 2.8–3.4 W machined. At one k it can rise a little
+    (0.047 → 0.054 W at k 0.86, 2 mm low).
   - **Plate tilt.** Leaning its normal toward the lens axis by 3–5°, a polished plate returns 207–276 W; at 10°,
-    0.3 W at k 0.58 and 217–225 W at k 0.72–0.86. Leaning away from the axis, it returns 0.24 W or less (no more than
-    level) at every angle. About the y axis (leaning along ±x) it returns 0.24 W or less, and 0.15 W or less at
-    10°. A blasted plate
-    stays at 0.06 W or less at every tilt.
+    0.3 W at k 0.58 and 217–225 W at k 0.72–0.86. Leaning away from the axis, it returns 0.24 W or less at every
+    angle, no more than the level plate's worst case. About the y axis (leaning along ±x) it returns 0.24 W or less,
+    and 0.15 W or less at 10°. A blasted plate stays at 0.06 W or less at every tilt. **The melt pool doesn't follow
+    the polished plate:** on a ladder plate tilted 10° sideways (normal along +x) it returns 23 W into the core even
+    with the hatch rule, against 3.2 W (0.46 W with the rule) leaning away ([`out/design.json`](out/design.json)
+    `ladder`). So a tilted ladder plate must lean away from the axis, not sideways.
   - **Head tilt of 3°.** The wrong sign gives 236–276 W; the right sign 0.002 W or less (polished) and 1.8 W
     (marks along x).
 
@@ -723,15 +731,16 @@ the bins over the plate's front, where returns are largest):
   lens. Over the T3 blanks a pool scanned outward returns up to **29 W into the core, 32 W into the cladding and 212 W
   onto the collimator's housing** ([`out/pool_direction.json`](out/pool_direction.json),
   [`out/cladding.json`](out/cladding.json); worst over 40 pool shapes). Within 2–6 mm of the axis it returns up to
-  166 W.
+  167 W.
 - **Hatching toward the axis** (at least 90° from straight outward) brings this to 4.1 W into the core, 16 W into
-  the cladding and 58 W onto the housing over the blanks. By radius, in the direction table's coarser grid: 3.5 W at
-  16–20 mm, 1.5 W at 20–25 mm, 1.1 W at 25–30 mm, and 0.9 W beyond. Near the axis the rule isn't enough: 57 W at 0–2 mm, 23 W at 6–8 mm, 11.5 W at
-  10–12 mm and 6.7 W at 12–14 mm. Hence the 15 mm keep-out.
-- **A parked beam digs a symmetric keyhole, an ideal cat's eye:** 150 W into the core with smooth walls, 1.5 W
-  with rippled ones (0.03 rad). Once the beam moves and the front wall leans 5° or more, it returns 0.19–0.55 W into
-  the core and 1.4–3.4 W into the cladding ([`out/pool.json`](out/pool.json), [`out/cladding.json`](out/cladding.json)).
-  Hence the speed floor.
+  the cladding and 58 W onto the housing over the blanks. By radius: 4.1 W at 16–20 mm, 2.2 W at 20–25 mm, 1.2 W at
+  25–30 mm, and 0.9 W beyond. What is left comes from a pool centered under the beam (no lag), which is round, so
+  the hatch's direction can't move it. Near the axis the rule isn't enough: 57 W at 0–2 mm, 23 W at 6–8 mm, 11.5 W
+  at 10–12 mm and 6.7 W at 12–14 mm. Hence the 15 mm keep-out.
+- **A parked beam digs a symmetric keyhole, an ideal cat's eye:** 150 W into the core with smooth walls, 1.6–2.4 W
+  with rippled ones (0.03 rad, 35–140 µm deep). Once the beam moves and the front wall leans 5° or more, it returns
+  0.02–0.55 W into the core and 1.4–3.4 W into the cladding ([`out/pool.json`](out/pool.json),
+  [`out/cladding.json`](out/cladding.json)). Hence the speed floor.
 - **Much of the pool's light lands inside the scan head.** With the hatch rule, a pool puts up to 258 W beside the
   Y mirror at one point (77 W averaged over the plate's front).
 - **With the head tilted 3° the right way**, the same pools return 1.1–1.2 W into the core and 5.9 W into the
@@ -783,7 +792,9 @@ Mean watts on each part over the T3 blanks, k 0.58 ([`out/stray.json`](out/stray
 - **No 3D-printed part sits inside the box** in the current CAD. The camera and light ports are black-anodized 6061
   (MK-19b, MK-21a). The planned doser line's printed flights run inside a stainless sleeve.
 - **The camera's Ø23 port** gets 0.6 W from a blasted plate (3 W/cm² at most), and its FESH1000 short-pass filter
-  blocks 1,070 nm. Keep the filter in. The only damage figure found for a silicon camera at 1,070 nm is 0.4 W/cm² for
+  blocks 1,070 nm (OD > 4 from 1,013 to 1,500 nm,
+  [Thorlabs](https://www.thorlabs.com/hard-coated-edgepass-filters?pn=FESH1000), as read for
+  [`optics_bom.py`](../optics_bom.py)). Keep the filter in. The only damage figure found for a silicon camera at 1,070 nm is 0.4 W/cm² for
   0.5 ms ([Westgate 2022](https://doi.org/10.3390/s22072526), a secondary report). No CW figure exists for the
   IMX477.
 - **The box's heat budget leaves out the reflected light.** The fast-track README counts the laser heat the plate
@@ -801,16 +812,18 @@ upper bound):
 | Face | Ghost power | Worst irradiance where it lands | Lands on | Parked rise, bare 6061 / black anodize |
 |---|---|---|---|---|
 | Uncoated slide (3.37 % a face), upper face | 12.9 W | 567 kW/cm² | beam tube (42 % of field points), lens nose (35 %), into the lens (13 %), collar (11 %) | +120 K / +690 K |
-| V-coated slide (0.25 % a face) | 0.96 W | 42 kW/cm² | same | +9 K / +51 K |
-| Window, NIR II (≤ 1 % a face), lower face | 3.9 W | 50 kW/cm² | same | +20 K / +110 K |
-| Window, upper face | 3.9 W | 9.5 kW/cm² | same | |
+| V-coated slide (0.25 % a face) | 0.96 W | 42 kW/cm² | same as the uncoated slide | +9 K / +51 K |
+| Window, NIR II (≤ 1 % a face), lower face | 3.9 W | 50 kW/cm² | lens nose (42 %), tube (27 %), into the lens (19 %), collar (13 %) | +20 K / +110 K |
+| Window, upper face | 3.9 W | 9.5 kW/cm² | lens nose (44 %), tube (25 %), into the lens (19 %), collar (12 %) | |
 
 - **An uncoated slide's ghost is a 13 W beam focused to a spot about 76 µm across,** the power of a small marking
   laser. It
   would mark an anodized lens nose or tube. Hence the bare tube (MK-10a/b, changed here) and the V-coated slide.
 - **Tilting the slide 2° either way, or the slide 2° and the window 1°, moves the ghost without lowering it:**
-  562–567 kW/cm² uncoated, 42 kW/cm² V-coated, 50–65 kW/cm² from the window. This corrects §4 and §5.4 (6).
-- No ghost reaches the core: under 10⁻⁴⁰ W.
+  562–567 kW/cm² uncoated, 42 kW/cm² V-coated, 50–65 kW/cm² from the window. This corrects §4 and §5.4 (6). A wedge
+  wasn't simulated; a 1–2° wedge tilts one face as these tilts do, so it should behave the same (*estimate*).
+- **No ghost reaches the core in any useful amount:** under 10⁻⁴⁰ W with the stack level, and 9.4 × 10⁻⁶ W with the
+  uncoated slide tilted 2° toward the axis (6.5 × 10⁻⁷ W V-coated).
 - **The V-coat costs 13.5 % on every return,** because the slide then passes more light both ways: the pool's
   4.1 W becomes 4.65 W.
 
@@ -825,7 +838,7 @@ upper bound):
 | Collimator housing and connector | 58 W worst at one point (pool, 28 W averaged); 20 W with the head tilt; 1.7 W from a blasted plate | None published | **Data gap** | Edison sim-damage §1.4 |
 | Scan mirrors | 3.5 kW/cm² at most (a polished plate on the axis, first study C) | ≥ 10 MW/cm² CW for 60 s at 1,077 nm (good coatings) | Measured lower bound | [Negres 2022](https://doi.org/10.1117/12.2641371) |
 | Inside the scan head, beside the mirrors | 258 W at one point (pool), 77 W averaged; 32 W with the head tilt | None published (SCANLAB) | **Data gap** | |
-| Window, cover slide, f-theta lens | ghosts and scatter, as §10.6 | No CW LIDT published for these parts, clean or sooted | **Data gap** | Edison sim-damage §1.2–1.3 |
+| Window, cover slide, f-theta lens | ghosts and scatter, as §10.6 | No CW LIDT published for these parts, clean or sooted. For the lens LINOS lists only a pulsed coating threshold (up to 40 J/cm² at 1,064 nm, 12 ns, 100 Hz) and absorption ≤ 20 ppm at 1,064 nm | **Data gap** for CW | Edison sim-damage §1.2–1.3; [Excelitas, F-Theta-Ronar](https://www.excelitas.com/product/f-theta-ronar-lenses-1030-1080-and-1064-nm) (read 2026-12-15) |
 | Lens nose, tube, holder, clamp ring (6061) | §10.5–10.6 | Bare 6061: fine at these fluxes. Black anodize: no 1.07 µm data. | *Estimate*; **data gap** | Edison sim-damage §1.5 |
 | FKM O-rings (window) | 1.3–3.8 W into their ring (pool) | 204 °C service; EPDM 149 °C | Published service limits | Grethlein 2004, via Edison sim-damage §3.1 |
 | 3D-printed parts (none in the box now) | up to 6 W/cm² on the door or holder (blasted), 280 W/cm² for moments (pool) | Tg: PLA 69 °C, PETG 73 °C (measured); ABS about 105 °C; PEEK HDT 150–160 °C | Measured; maker values | [Martins 2024](https://doi.org/10.3390/polym16131868); Edison sim-damage §3.2 |
@@ -860,7 +873,7 @@ The best combination is blasted plates, both rules and the head tilted the right
 | 2 | **Hatch toward the lens axis:** `ftctl`'s `direction` defaults to "inward" and turns the recipe's hatch as it loads | pool: core 29 → 4.1 W, cladding 32 → 16 W, housing 212 → 58 W | none (code) | Some vectors reversed or split, so more jumps; less freedom in the hatch's direction (texture and stress effects not studied) | **Made** (ec06d522, d5959d7e) |
 | 3 | **15 mm keep-out about the lens axis** in `ftctl` | removes the near-axis pool (57 W at 0–2 mm, 6.7 W at 12–14 mm) and a polished plate's 276 W | none | None for the T3 or Ø40 beds; it sets the field for others | **Made** (ec06d522) |
 | 4 | **Glass-bead-blasted substrates** (MK-05, MK-26, MK-29b; [`fab/parts.py`](../../../fast-track/fab/parts.py)) | plate: core 4.1 → 0.054 W (22 → 0.36 W in 1 % of spots), cladding 6.2 → 0.7 W; most on one part near the optics 170 → 32 W | about $50 (media and cabinet time) | Blast again after each skim; clean the media off before powder; first-layer wetting changes a little | **Made** (1757b28f) |
-| 5 | **Focus-ladder plate leans its normal away from the lens axis** (or about the y axis), never toward it | polished plate 225 W → 10⁻⁸ W; pool 165 → 3.2 W (0.46 W with rule 2) | none | None | **Made**: `ftctl` marks ladders toward the axis (ec06d522); the rule is in the fast-track README |
+| 5 | **Focus-ladder plate leans its normal away from the lens axis,** never toward it or sideways | polished plate 225 W → 10⁻⁸ W; pool 165 → 3.2 W (0.46 W with rule 2). Sideways (normal along x) the pool still returns 23 W | none | None | **Made**: `ftctl` marks ladders toward the axis (ec06d522); the rule is in the fast-track README. `ftctl` can't see a plate's tilt, so the rule is procedural |
 | 6 | **STA bit 3 read before arming** | refuses to start a laser that has already seen a return | none | None | **Made** (ec06d522) |
 | 7 | **Beam tube bare inside, not black-anodized** (MK-10a/b), baffle strip bare aluminum | a slide ghost's focus, parked: +120 K on bare 6061 against +690 K on anodize | saves the anodize | Bright bore (no stray-light suppression for the camera, which looks through its own port) | **Made** (this PR) |
 | 8 | **V-coated cover slide** (the fast track already calls for one) | ghost 567 → 42 kW/cm² | about $300 | +13.5 % on every return (pool 4.1 → 4.65 W); tilting it doesn't help (§10.6) | Already in the plan; confirmed |
@@ -879,7 +892,7 @@ The best combination is blasted plates, both rules and the head tilted the right
 |---|---|---|---|---|
 | **Melt pool, hatch toward the axis, r ≥ 15 mm** (with every change made) | **4.1** (1.2 averaged over the front) | **16** (6.8 averaged) | 58 | 258 |
 | The same, with the head tilted 3° the right way (proposed) | 1.1–1.2 | 5.9 | 20 | 32 |
-| Moving keyhole | 0.55 | 3.4 | 15 | 88 |
+| Moving keyhole | 0.55 | 3.4 | 15 | 85 |
 | Blasted plate | 0.054 (0.36 in 1 % of spots) | 0.72 | 1.7 | 4.5 |
 | Powder | 0.016 | 0.31 | 0.97 | 1.9 |
 | V-coated slide's ghost | none | none | none | 42 kW/cm² on the tube or nose |
@@ -908,8 +921,9 @@ The best combination is blasted plates, both rules and the head tilted the right
 1. **The melt pool returns more than §1.4 and §5.3 said.** The first study put the beam on the pool's apex and
    found 0.2–2 W. With the beam on the front wall, a pool scanned outward returns up to 29 W into the core and
    32 W into the cladding over the blanks. The hatch rule brings it to 4.1 W and 16 W.
-2. **Tilting or wedging the slide or window 1–2° doesn't keep the ghosts off the lens nose** (§4, §5.4 (6)). The
-   ghost lands elsewhere at the same irradiance. The V-coat is what lowers it.
+2. **Tilting the slide or window 1–2° doesn't keep the ghosts off the lens nose** (§4, §5.4 (6)). The ghost
+   lands elsewhere at the same irradiance. A wedge wasn't simulated but should act the same way (*estimate*). The
+   V-coat is what lowers it.
 3. **A parked beam is worse than §5.5 (8) said.** Its keyhole is a cat's eye, so `ftctl` now refuses slow marks at
    every power, not only on bare plates above 50 W.
 4. **The pool's cladding share, not the core, is now the largest return.** Ask IPG about it.

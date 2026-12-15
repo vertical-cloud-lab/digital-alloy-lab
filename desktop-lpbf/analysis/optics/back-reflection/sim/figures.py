@@ -189,7 +189,7 @@ def fig_pool_direction():
                   color=INK2)
     ax.set_ylabel("W into the fiber core at 400 W (worst pool)", fontsize=7.5, color=INK2)
     ax.grid(axis="y", color=GRID, lw=0.6)
-    ax.set_title("A smooth melt pool is a mirror: its trailing slope faces the axis when the hatch runs outward.\n"
+    ax.set_title("A smooth melt pool is a mirror: when the hatch runs outward, the wall the beam rides faces the lens.\n"
                  "Worst over depth 1–20 µm, width 40–60 µm, lag 0–40 µm and k 0.58–0.86, by distance from the lens "
                  "axis",
                  fontsize=8.5, color=INK, loc="left")
