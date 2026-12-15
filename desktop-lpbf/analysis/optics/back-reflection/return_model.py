@@ -86,18 +86,20 @@ SRC = {
 # ---------------------------------------------------------------------------------------------------------------
 # B. Helpers
 # ---------------------------------------------------------------------------------------------------------------
-def overlap(alpha, z=0.0, m2=M2, lam=LAM, w0=W0):
+def overlap(alpha, z=0.0, rc=math.inf, m2=M2, lam=LAM, w0=W0):
     """Power overlap of the specular return with the reversed incident mode, evaluated at the plate.
 
-    The plate surface sits z above the focus; the incident beam there has q = -z + i zR (still converging), its
-    reflection keeps q and runs back up, and the reversed incident mode has q = z + i zR. alpha is the angle between
-    their axes (2 (u + tau)). Two circular Gaussians, the tilt along one transverse axis:
+    The plate surface sits z above the focus; the incident beam there has q = -z + i zR (still converging). A flat
+    surface keeps q; a curved one (radius rc, a melt pool) adds 2 / rc to 1/q. The reversed incident mode has
+    q = z + i zR. alpha is the angle between their axes (2 (u + tau)). Two circular Gaussians, tilt along one axis:
       eta_1D = 2 sqrt(Re a1 Re a2) / |A| exp(-B^2 Re(1/A) / 2), A = a1 + conj(a2), a = i k' / (2 q), B = k' alpha.
-    Reduces to exp(-(alpha / theta0)^2) at z = 0 and to 1 / (1 + (z / zR)^2) at alpha = 0."""
+    Limits: exp(-(alpha / theta0)^2) for a flat surface at focus; 1 / (1 + (z / zR)^2) square to the beam;
+    1 / (1 + (zR / rc)^2) for a curved surface at focus, whose tilt tolerance also widens by sqrt(1 + (zR / rc)^2)."""
     kp = 2 * math.pi / (m2 * lam)
     zr = math.pi * w0 ** 2 / (m2 * lam)
-    q1, q2 = complex(z, zr), complex(-z, zr)
-    a1, a2 = 1j * kp / (2 * q1), 1j * kp / (2 * q2)
+    q1 = complex(z, zr)
+    inv_q2 = 1 / complex(-z, zr) - (0.0 if math.isinf(rc) else 2.0 / rc)
+    a1, a2 = 1j * kp / (2 * q1), 1j * kp / 2 * inv_q2
     A = a1 + a2.conjugate()
     pref = 2 * math.sqrt(a1.real * a2.real) / abs(A)
     B = kp * alpha
@@ -110,7 +112,7 @@ def frac_in_disc(delta, a, w):
     return float(ncx2.cdf((a / sig) ** 2, 2, (delta / sig) ** 2))
 
 
-def chain(alpha, z=0.0, P_in=1.0, w_ret=WC, r_entr=R_ENTR_HI, eta_scale=1.0):
+def chain(alpha, z=0.0, P_in=1.0, w_ret=WC, r_entr=R_ENTR_HI, rc=math.inf):
     """Where a specular return goes, per watt arriving back at the lens (P_in = P R T_round).
 
     In collimated space the return is antiparallel to the outgoing beam and displaced delta = F alpha (cat's eye), so
@@ -121,7 +123,7 @@ def chain(alpha, z=0.0, P_in=1.0, w_ret=WC, r_entr=R_ENTR_HI, eta_scale=1.0):
     f_m = frac_in_disc(delta, R_MIRROR, w_ret)
     f_e = min(f_m, frac_in_disc(delta, r_entr, w_ret))
     f_c = min(f_e, frac_in_disc(delta, R_COLL, w_ret))
-    core = min(f_c, overlap(alpha, z) * eta_scale)
+    core = min(f_c, overlap(alpha, z, rc))
     return dict(delta_mm=delta, on_mirrors=P_in * f_m, past_entrance=P_in * f_e, into_collimator=P_in * f_c,
                 collimator_housing=P_in * (f_e - f_c), core=P_in * core, cladding=P_in * max(f_c - core, 0.0),
                 head_walls=P_in * (f_m - f_e), misses_mirrors=P_in * (1 - f_m), angle_at_fiber=delta / FC)
@@ -147,6 +149,21 @@ assert abs(overlap(0.0, 0.0) - 1.0) < 1e-12
 assert abs(overlap(0.004, 0.0) - math.exp(-(0.004 / TH0) ** 2)) < 1e-9
 assert abs(overlap(0.0, 2.0) - 1 / (1 + (2.0 / ZR) ** 2)) < 1e-9
 assert abs(P_REF * 0.90 * 0.95 - 342.0) < 0.01
+
+
+def _overlap_numeric(alpha, rc, n=801):
+    """Direct 2D overlap integral at the focus (flat-phase mode against a curved, tilted return): checks overlap()."""
+    kp = 2 * math.pi / (M2 * LAM)
+    x = np.linspace(-6 * W0, 6 * W0, n)
+    X, Y = np.meshgrid(x, x)
+    e1 = np.exp(-(X ** 2 + Y ** 2) / W0 ** 2)
+    e2 = np.exp(-(X ** 2 + Y ** 2) / W0 ** 2 + 1j * kp * (X ** 2 + Y ** 2) / rc - 1j * kp * alpha * X)
+    num = abs((e1 * e2.conj()).sum()) ** 2
+    return float(num / ((abs(e1) ** 2).sum() * (abs(e2) ** 2).sum()))
+
+
+for _rc, _a in ((0.3, 0.0), (0.3, 2 * K_LO * 16.0 / F), (1.0, 0.01)):
+    assert abs(overlap(_a, 0.0, _rc) - _overlap_numeric(_a, _rc)) < 1e-3 * max(overlap(_a, 0.0, _rc), 1e-6), (_rc, _a)
 
 # ---------------------------------------------------------------------------------------------------------------
 # C. The on-axis bound: a flat polished plate on the lens axis, square to it, at focus
@@ -277,9 +294,11 @@ pool = []
 for rc in (0.1, 0.3, 1.0, 3.0, 10.0):
     eta_c = 1 / (1 + (ZR / rc) ** 2)                     # overlap with the mode (fast-track optics.py)
     w_ret = WC * math.sqrt(1 + (2 * ZR / rc) ** 2)      # the return's radius in collimated space
-    on_axis = chain(0.0, 0.0, P_back, w_ret=w_ret, eta_scale=eta_c)
-    near16 = chain(2 * K_LO * 16.0 / F, 0.0, P_back, w_ret=w_ret, eta_scale=eta_c)
-    pool.append(dict(Rc_mm=rc, core_factor=eta_c, w_ret_mm=w_ret, on_axis=on_axis, at_16mm_k058=near16))
+    on_axis = chain(0.0, 0.0, P_back, w_ret=w_ret, rc=rc)
+    near16 = chain(2 * K_LO * 16.0 / F, 0.0, P_back, w_ret=w_ret, rc=rc)
+    far80 = chain(2 * K_HI * 80.2 / F, 0.0, P_back, w_ret=w_ret, rc=rc)
+    pool.append(dict(Rc_mm=rc, core_factor=eta_c, w_ret_mm=w_ret, on_axis=on_axis, at_16mm_k058=near16, at_80mm_k086=far80,
+                     tilt_tolerance_x=math.sqrt(1 + (ZR / rc) ** 2)))
 R["melt_pool"] = pool
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -343,11 +362,12 @@ L += ["", "## G. Surface finish", "", "Specular share of a randomly rough surfac
       "| Surface | Laser (W) | Into the core (W) | Into the collimator (W) | On the mirrors (W) |", "|---|---|---|---|---|"]
 L += [f"| {d['surface']} | {d['P_W']:.0f} | {w(d['core_W'])} | {w(d['into_collimator_W'])} | {w(d['on_mirrors_W'])} |" for d in diff]
 L += ["", "## H. Curved melt pool at focus (specular, 342 W back)", "",
-      "| Curvature radius (mm) | Core factor | Return radius at the mirrors (mm) | On axis: core / cladding / on the mirrors (W) | 16 mm off axis, k 0.58: core / into the collimator / on the mirrors (W) |",
-      "|---|---|---|---|---|"]
-L += [f"| {p['Rc_mm']:g} | {p['core_factor']:.1e} | {p['w_ret_mm']:.0f} | {w(p['on_axis']['core'])} / {w(p['on_axis']['cladding'])} / "
-      f"{w(p['on_axis']['on_mirrors'])} | {w(p['at_16mm_k058']['core'])} / {w(p['at_16mm_k058']['into_collimator'])} / "
-      f"{w(p['at_16mm_k058']['on_mirrors'])} |" for p in pool]
+      "| Curvature radius (mm) | Core factor on axis | Tilt tolerance × flat | Return radius at the mirrors (mm) | On axis: core / cladding / on the mirrors (W) | 16 mm off axis, k 0.58: core / cladding / on the mirrors (W) | 80 mm off axis, k 0.86: core / cladding / on the mirrors (W) |",
+      "|---|---|---|---|---|---|---|"]
+L += [f"| {p['Rc_mm']:g} | {p['core_factor']:.1e} | {p['tilt_tolerance_x']:.1f} | {p['w_ret_mm']:.0f} | {w(p['on_axis']['core'])} / "
+      f"{w(p['on_axis']['cladding'])} / {w(p['on_axis']['on_mirrors'])} | {w(p['at_16mm_k058']['core'])} / {w(p['at_16mm_k058']['cladding'])} / "
+      f"{w(p['at_16mm_k058']['on_mirrors'])} | {w(p['at_80mm_k086']['core'])} / {w(p['at_80mm_k086']['cladding'])} / "
+      f"{w(p['at_80mm_k086']['on_mirrors'])} |" for p in pool]
 L += ["", f"## I. Fiber end", "", R["fiber_end"]["note"] + "."]
 (OUT / "return_model.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))

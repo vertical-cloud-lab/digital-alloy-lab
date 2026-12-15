@@ -1549,12 +1549,25 @@
     "past_entrance": 2.77704515818108,
     "into_collimator": 0.44584989347917386,
     "collimator_housing": 2.331195264701906,
-    "core": 2.628443794191792e-25,
-    "cladding": 0.44584989347917386,
+    "core": 0.21891872946020072,
+    "cladding": 0.22693116401897315,
     "head_walls": 0.0,
     "misses_mirrors": 339.22295484181893,
     "angle_at_fiber": 0.51968
-   }
+   },
+   "at_80mm_k086": {
+    "delta_mm": 137.94400000000002,
+    "on_mirrors": 1.0330859573703075,
+    "past_entrance": 1.0330859573703075,
+    "into_collimator": 0.16528820706587127,
+    "collimator_housing": 0.8677977503044364,
+    "core": 0.03007779987642237,
+    "cladding": 0.1352104071894489,
+    "head_walls": 0.0,
+    "misses_mirrors": 340.9669140426297,
+    "angle_at_fiber": 3.862432000000001
+   },
+   "tilt_tolerance_x": 38.808335345347906
   },
   {
    "Rc_mm": 0.3,
@@ -1578,12 +1591,25 @@
     "past_entrance": 20.991009790808526,
     "into_collimator": 3.4471773716484115,
     "collimator_housing": 17.543832419160115,
-    "core": 2.353100267322943e-24,
-    "cladding": 3.4471773716484115,
+    "core": 1.4649917030456212,
+    "cladding": 1.9821856686027903,
     "head_walls": 0.0,
     "misses_mirrors": 321.0089902091915,
     "angle_at_fiber": 0.51968
-   }
+   },
+   "at_80mm_k086": {
+    "delta_mm": 137.94400000000002,
+    "on_mirrors": 0.003816736779828531,
+    "past_entrance": 0.003816736779828531,
+    "into_collimator": 0.0004835072904287708,
+    "collimator_housing": 0.00333322948939976,
+    "core": 2.8086413024762704e-08,
+    "cladding": 0.000483479204015746,
+    "head_walls": 0.0,
+    "misses_mirrors": 341.99618326322013,
+    "angle_at_fiber": 3.862432000000001
+   },
+   "tilt_tolerance_x": 12.970423158851233
   },
   {
    "Rc_mm": 1.0,
@@ -1595,8 +1621,8 @@
     "past_entrance": 190.91181554810402,
     "into_collimator": 41.9049654791387,
     "collimator_housing": 149.00685006896532,
-    "core": 21.307257672189827,
-    "cladding": 20.597707806948875,
+    "core": 21.30725767218983,
+    "cladding": 20.597707806948872,
     "head_walls": 0.0,
     "misses_mirrors": 151.08818445189598,
     "angle_at_fiber": 0.0
@@ -1607,12 +1633,25 @@
     "past_entrance": 56.73805634512521,
     "into_collimator": 7.747737570527505,
     "collimator_housing": 48.9903187745977,
-    "core": 2.466324262297886e-23,
-    "cladding": 7.747737570527505,
+    "core": 0.6874466290186798,
+    "cladding": 7.060290941508825,
     "head_walls": 0.0,
     "misses_mirrors": 285.2619436548748,
     "angle_at_fiber": 0.51968
-   }
+   },
+   "at_80mm_k086": {
+    "delta_mm": 137.94400000000002,
+    "on_mirrors": 5.758515917341232e-36,
+    "past_entrance": 5.758515917341232e-36,
+    "into_collimator": 1.3215008325498664e-40,
+    "collimator_housing": 5.758383767257977e-36,
+    "core": 8.922826475402728e-82,
+    "cladding": 1.3215008325498664e-40,
+    "head_walls": 0.0,
+    "misses_mirrors": 342.0,
+    "angle_at_fiber": 3.862432000000001
+   },
+   "tilt_tolerance_x": 4.006353569365763
   },
   {
    "Rc_mm": 3.0,
@@ -1624,8 +1663,8 @@
     "past_entrance": 341.48714023497956,
     "into_collimator": 221.1680707283598,
     "collimator_housing": 120.31906950661975,
-    "core": 127.97874413119229,
-    "cladding": 93.18932659716751,
+    "core": 127.97874413119231,
+    "cladding": 93.1893265971675,
     "head_walls": 0.0,
     "misses_mirrors": 0.5128597650204487,
     "angle_at_fiber": 0.0
@@ -1636,12 +1675,25 @@
     "past_entrance": 10.695232161426063,
     "into_collimator": 0.007569606997045963,
     "collimator_housing": 10.687662554429018,
-    "core": 1.4813594811928396e-22,
-    "cladding": 0.007569606997045963,
+    "core": 1.4123552299295848e-07,
+    "cladding": 0.007569465761522969,
     "head_walls": 0.0,
     "misses_mirrors": 331.3047678385739,
     "angle_at_fiber": 0.51968
-   }
+   },
+   "at_80mm_k086": {
+    "delta_mm": 137.94400000000002,
+    "on_mirrors": 0.0,
+    "past_entrance": 0.0,
+    "into_collimator": 0.0,
+    "collimator_housing": 0.0,
+    "core": 0.0,
+    "cladding": 0.0,
+    "head_walls": 0.0,
+    "misses_mirrors": 342.0,
+    "angle_at_fiber": 3.862432000000001
+   },
+   "tilt_tolerance_x": 1.6347228417063988
   },
   {
    "Rc_mm": 10.0,
@@ -1665,12 +1717,25 @@
     "past_entrance": 0.01771989967108763,
     "into_collimator": 8.997690672649145e-16,
     "collimator_housing": 0.017719899671086732,
-    "core": 3.4407951739820077e-22,
-    "cladding": 8.99768723185397e-16,
+    "core": 4.655978339975827e-19,
+    "cladding": 8.993034694309167e-16,
     "head_walls": 0.0,
     "misses_mirrors": 341.9822801003289,
     "angle_at_fiber": 0.51968
-   }
+   },
+   "at_80mm_k086": {
+    "delta_mm": 137.94400000000002,
+    "on_mirrors": 0.0,
+    "past_entrance": 0.0,
+    "into_collimator": 0.0,
+    "collimator_housing": 0.0,
+    "core": 0.0,
+    "cladding": 0.0,
+    "head_walls": 0.0,
+    "misses_mirrors": 342.0,
+    "angle_at_fiber": 3.862432000000001
+   },
+   "tilt_tolerance_x": 1.0726176808293335
   }
  ],
  "fiber_end": {

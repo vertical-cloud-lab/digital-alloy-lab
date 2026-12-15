@@ -149,13 +149,13 @@ Diffuse (Lambertian) reflection from the spot, on the lens axis (the worst place
 
 ## H. Curved melt pool at focus (specular, 342 W back)
 
-| Curvature radius (mm) | Core factor | Return radius at the mirrors (mm) | On axis: core / cladding / on the mirrors (W) | 16 mm off axis, k 0.58: core / into the collimator / on the mirrors (W) |
-|---|---|---|---|---|
-| 0.1 | 6.6e-04 | 194 | 0.227 / 0.227 / 2.8 | 3e-25 / 0.446 / 2.8 |
-| 0.3 | 5.9e-03 | 65 | 2.0 / 2.0 / 24.6 | 2e-24 / 3.4 / 21.0 |
-| 1 | 6.2e-02 | 20 | 21.3 / 20.6 / 191 | 2e-23 / 7.7 / 56.7 |
-| 3 | 3.7e-01 | 7 | 128 / 93.2 / 341 | 1e-22 / 0.008 / 10.7 |
-| 10 | 8.7e-01 | 3 | 297 / 42.4 / 342 | 3e-22 / 9e-16 / 0.018 |
+| Curvature radius (mm) | Core factor on axis | Tilt tolerance × flat | Return radius at the mirrors (mm) | On axis: core / cladding / on the mirrors (W) | 16 mm off axis, k 0.58: core / cladding / on the mirrors (W) | 80 mm off axis, k 0.86: core / cladding / on the mirrors (W) |
+|---|---|---|---|---|---|---|
+| 0.1 | 6.6e-04 | 38.8 | 194 | 0.227 / 0.227 / 2.8 | 0.219 / 0.227 / 2.8 | 0.030 / 0.135 / 1.0 |
+| 0.3 | 5.9e-03 | 13.0 | 65 | 2.0 / 2.0 / 24.6 | 1.5 / 2.0 / 21.0 | 3e-08 / 5e-04 / 0.004 |
+| 1 | 6.2e-02 | 4.0 | 20 | 21.3 / 20.6 / 191 | 0.687 / 7.1 / 56.7 | 9e-82 / 1e-40 / 6e-36 |
+| 3 | 3.7e-01 | 1.6 | 7 | 128 / 93.2 / 341 | 1e-07 / 0.008 / 10.7 | 0 / 0 / 0 |
+| 10 | 8.7e-01 | 1.1 | 3 | 297 / 42.4 / 342 | 5e-19 / 9e-16 / 0.018 | 0 / 0 / 0 |
 
 ## I. Fiber end
 
