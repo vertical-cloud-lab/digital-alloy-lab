@@ -165,7 +165,8 @@ SCENARIOS = {
         "lines": [
             ("new", "PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab)", 0.0, 0.0,
              "PRICE:Bambu PPS-CF"),
-            ("new", "PPA-CF filament, one 0.75 kg spool", 0.0, 0.0, "PRICE:Bambu PPA-CF"),
+            ("new", "PPS-GF20 filament (grey; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg "
+                    "spool", 0.0, 0.0, "PRICE:Polymaker Fiberon PPS-GF20"),
             ("new", "aluminum foil tape, high-temperature white paint, M3 heat-set inserts", 30.0, 60.0, "estimate"),
             ("new", "a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K "
                     "thermocouples", 40.0, 80.0, "estimate"),
@@ -179,11 +180,17 @@ def load_prices():
     """sources/filaments-h2d.csv: each product's sale price (low) and typical price (high), with its store and date"""
     path = HERE / "sources" / "filaments-h2d.csv"
     prices = {}
+    def f(x):
+        try:
+            return float(x)
+        except (TypeError, ValueError):
+            return None
     for r in csv.DictReader(open(path)):
-        if r.get("price_usd"):
-            hi = float(r["price_typical_usd"] or r["price_usd"])
-            prices[r["product"]] = (float(r["price_usd"]), hi, float(r["spool_kg"] or 1), r["store"],
-                                    r["price_date"], r["product_url"])
+        lo = f(r.get("price_usd"))
+        if lo is not None:
+            hi = f(r.get("price_typical_usd")) or lo
+            prices[r["product"]] = (lo, hi, f(r.get("spool_kg")) or 1.0, r["store"], r["price_date"],
+                                    r["product_url"])
     return prices
 
 
@@ -195,7 +202,8 @@ def price_line(src, prices):
     name, frac = parts[1], float(parts[2]) if len(parts) > 2 else 1.0
     lo, hi, kg, store, date, url = prices[name]
     return (round(lo * frac, 2), round(hi * frac, 2),
-            f"{store}, {date}: ${lo:.2f} on sale, ${hi:.2f} typical, for {kg:g} kg ({url})"
+            (f"{store}, {date}: ${lo:.2f} on sale, ${hi:.2f} typical, for {kg:g} kg ({url})" if hi != lo else
+             f"{store}, {date}: ${lo:.2f} for {kg:g} kg ({url})")
             + (f"; {frac:g} of a spool" if frac != 1 else ""))
 
 

@@ -1,6 +1,6 @@
 # Script: Desktop LPBF on a $35,000 equipment budget: designs, options and open questions
 
-Issue 445. 25 scenes, 7 questions, 1499 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
+Issue 445. 26 scenes, 7 questions, 1547 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
 
 ## What the $35,000 counts
 
@@ -137,9 +137,16 @@ Question five. What do you think would go wrong first in design K?
 
 ## Printed high-temperature parts
 
+**What the H2D can print**
+
+We looked again at printing parts for inside the box on the lab's Bambu H2D. It reaches three hundred fifty degrees at the nozzle and sixty-five in its chamber. That covers polycarbonate and the P P A and P P S grades, though Bambu's P P S carbon fiber would like a warmer chamber. The P E I, P E K K and P P S U grades we found each want a hotter nozzle or a much hotter chamber, and we found no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light load past two hundred degrees, so it's on our list of test coupons.
+
+*On screen:* each grade's nozzle and chamber temperature ranges (makers' data sheets) against the H2D's 350 and 65 C.
+*Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/sources/filaments-h2d.csv`
+
 **Printed parts near the bed**
 
-We looked again at printing parts for inside the box on the lab's Bambu H2D, which reaches three hundred fifty degrees at the nozzle and sixty-five in its chamber. It can print P P S and P P A carbon fiber, and polycarbonate, but not P E I, P P S U or P E K K, which need hotter nozzles and chambers. In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays near sixty, until soot darkens it.
+In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays near sixty, until soot darkens it.
 
 *On screen:* CalculiX: the parked arm's mean and peak temperature for each surface, with each grade's Tg.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/out/fea_coated.md`
@@ -151,9 +158,9 @@ But even when it's cool, the printed arm lets the blade move thirteen times as f
 *On screen:* CalculiX: blade movement per newton of drag, 6061 against printed grades at their temperature.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md`, `desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md`
 
-**Q6** — card: “Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?”
+**Q6** — card: “Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?”
 
-Question six. Have you seen a P P S carbon fiber, P P A carbon fiber or P E I part hold up near a ten-seventy nanometer powder bed, or inside any laser machine? What failed first?
+Question six. Have you seen a P P S, P P A or P E I part hold up near a ten-seventy nanometer powder bed, or inside any laser machine? What failed first?
 
 *On screen:* a numbered question card.
 

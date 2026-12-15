@@ -92,20 +92,25 @@
    "seconds": 3.52,
    "words": 13
   },
+  "printable": {
+   "wav": "/tmp/35k/narr/printable_bfd6074b76cd.wav",
+   "seconds": 37.69,
+   "words": 115
+  },
   "printed": {
-   "wav": "/tmp/35k/narr/printed_191ccef51842.wav",
-   "seconds": 36.623,
-   "words": 104
+   "wav": "/tmp/35k/narr/printed_16c8ea36540a.wav",
+   "seconds": 15.509,
+   "words": 41
   },
   "printed2": {
-   "wav": "/tmp/35k/narr/printed2_b5c2a6927ff6.wav",
-   "seconds": 23.595,
-   "words": 71
+   "wav": "/tmp/35k/narr/printed2_c4e721983e12.wav",
+   "seconds": 25.856,
+   "words": 80
   },
   "q6": {
-   "wav": "/tmp/35k/narr/q6_ee37249c5fd0.wav",
-   "seconds": 12.864,
-   "words": 37
+   "wav": "/tmp/35k/narr/q6_7486276694b6.wav",
+   "seconds": 10.965,
+   "words": 33
   },
   "pushover": {
    "wav": "/tmp/35k/narr/pushover_cba3bb1dfce1.wav",

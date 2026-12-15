@@ -159,15 +159,22 @@ SCENES = [
          q="What would go wrong first in design K?",
          narration="Question five. What do you think would go wrong first in design K?",
          sources=[]),
+    dict(id="printable", chapter="Printed high-temperature parts", title="What the H2D can print",
+         visual="printable",
+         narration=(
+             "We looked again at printing parts for inside the box on the lab's Bambu H2D. It reaches three "
+             "hundred fifty degrees at the nozzle and sixty-five in its chamber. That covers polycarbonate and the "
+             "P P A and P P S grades, though Bambu's P P S carbon fiber would like a warmer chamber. The P E I, "
+             "P E K K and P P S U grades we found each want a hotter nozzle or a much hotter chamber, and we found "
+             "no report of anyone printing them on an H2D. One glass-filled P P S, once annealed, holds a light "
+             "load past two hundred degrees, so it's on our list of test coupons."),
+         sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/sources/filaments-h2d.csv"]),
     dict(id="printed", chapter="Printed high-temperature parts", title="Printed parts near the bed",
          visual="printed_fea",
          narration=(
-             "We looked again at printing parts for inside the box on the lab's Bambu H2D, which reaches three "
-             "hundred fifty degrees at the nozzle and sixty-five in its chamber. It can print P P S and P P A carbon "
-             "fiber, and polycarbonate, but not P E I, P P S U or P E K K, which need hotter nozzles and chambers. In "
-             "our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a hundred "
-             "degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays near "
-             "sixty, until soot darkens it."),
+             "In our simulation, a black P P S carbon fiber recoater arm parked beside the bed averages about a "
+             "hundred degrees, right at its glass transition. Wrapped in aluminum tape or painted white, it stays "
+             "near sixty, until soot darkens it."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/fea_coated.md"]),
     dict(id="printed2", chapter="Printed high-temperature parts", title="Cool is not stiff",
          visual="printed_stiff",
@@ -180,9 +187,9 @@ SCENES = [
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md",
                   "desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md"]),
     dict(id="q6", chapter="Printed high-temperature parts", title="Q6", visual="qcard",
-         q="Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?",
-         narration=("Question six. Have you seen a P P S carbon fiber, P P A carbon fiber or P E I part hold up near "
-                    "a ten-seventy nanometer powder bed, or inside any laser machine? What failed first?"),
+         q="Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?",
+         narration=("Question six. Have you seen a P P S, P P A or P E I part hold up near a ten-seventy "
+                    "nanometer powder bed, or inside any laser machine? What failed first?"),
          sources=[]),
     dict(id="pushover", chapter="What pushes it over, and what we need from BYU", title="What pushes B over",
          visual="pushover",
@@ -262,6 +269,7 @@ VISUAL_NOTES = {
     "owned": "the five owned items as a short table: item, what it saves, the check it needs.",
     "makebuy": "the made pieces by route (students, the Prototyping Lab's CNC, outside, laser cutters) as bars.",
     "k_picture": "the FT-1 section render (T3 bed, bought stages), labeled as a render, with what K changes.",
+    "printable": "each grade's nozzle and chamber temperature ranges (makers' data sheets) against the H2D's 350 and 65 C.",
     "printed_fea": "CalculiX: the parked arm's mean and peak temperature for each surface, with each grade's Tg.",
     "printed_stiff": "CalculiX: blade movement per newton of drag, 6061 against printed grades at their temperature.",
     "pushover": "B's expected purchases under each single change, against the $35,000 line.",

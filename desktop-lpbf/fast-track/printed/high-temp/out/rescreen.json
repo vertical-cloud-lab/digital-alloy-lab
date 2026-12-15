@@ -31,12 +31,12 @@
   },
   "coupon test now": {
    "what": "the coupons in the README, so a test decides the close calls before anything is committed",
-   "low": 257.98,
-   "high": 459.98,
-   "exp": 358.98,
-   "B_after": 35206.0,
-   "K_after": 34393.0,
-   "C_after": 37306.0
+   "low": 235.49,
+   "high": 377.49,
+   "exp": 306.49,
+   "B_after": 35153.0,
+   "K_after": 34340.0,
+   "C_after": 37253.0
   }
  }
 }

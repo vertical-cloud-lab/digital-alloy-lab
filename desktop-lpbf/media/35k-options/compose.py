@@ -26,7 +26,7 @@ SCR = pathlib.Path("/tmp/35k")
 SLIDES = SCR / "slides"
 MP4 = SCR / "35k-options.mp4"
 SR = 24000
-LEAD, TAIL, QHOLD = 0.6, 0.8, 2.5
+LEAD, TAIL, QHOLD = 0.5, 0.6, 2.0
 FADE = 0.25                                  # a short dip to white between scenes
 
 

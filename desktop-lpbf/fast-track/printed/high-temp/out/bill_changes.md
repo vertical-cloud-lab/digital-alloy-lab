@@ -7,7 +7,7 @@ Purchases only, as PR 436 counts them (BYU time is not counted). Each scenario i
 | high-temp inside the box: print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason; the filament dried on the H2D's own bed (Bambu's drying guide), not annealed | +$81 / +$130 / +$180 | $34,977 | $34,164 | $37,077 |
 | high-temp, annealed in a bought oven: as above, and annealed (Bambu's TDS: PPS-CF 180-220 C for 6-12 h), in an oven bought for it | +$381 / +$630 / +$880 | $35,477 | $34,664 | $37,577 |
 | ordinary prints outside the box: not high-temperature: PC or PETG on the H2D where nothing is hot, lit or in powder | −$76 / −$55 / −$34 | $34,792 | $33,979 | $36,892 |
-| coupon test now: the coupons in the README, so a test decides the close calls before anything is committed | +$258 / +$359 / +$460 | $35,206 | $34,393 | $37,306 |
+| coupon test now: the coupons in the README, so a test decides the close calls before anything is committed | +$235 / +$306 / +$377 | $35,153 | $34,340 | $37,253 |
 
 | Scenario | Line | What | Low | High | Source |
 |---|---|---|---:|---:|---|
@@ -23,7 +23,7 @@ Purchases only, as PR 436 counts them (BYU time is not counted). Each scenario i
 | ordinary prints outside the box | B4 | laser chocks printed in PC instead of cut 6061 angle (they only stop the chassis sliding) | −$80.00 | −$40.00 | the bill's B4 line |
 | ordinary prints outside the box | new | PC filament for them (~150 g of a 1 kg spool) | +$3.60 | +$6.00 | Bambu Lab US store, 2026-12-15: $23.99 on sale, $39.99 typical, for 1 kg (https://us.store.bambulab.com/products/pc-filament); 0.15 of a spool |
 | coupon test now | new | PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab) | +$77.99 | +$129.99 | Bambu Lab US store, 2026-12-15: $77.99 on sale, $129.99 typical, for 0.75 kg (https://us.store.bambulab.com/products/pps-cf) |
-| coupon test now | new | PPA-CF filament, one 0.75 kg spool | +$89.99 | +$149.99 | Bambu Lab US store, 2026-12-15: $89.99 on sale, $149.99 typical, for 0.75 kg (https://us.store.bambulab.com/products/ppa-cf) |
+| coupon test now | new | PPS-GF20 filament (grey; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg spool | +$67.50 | +$67.50 | Prusa, 2026-12-15: $67.50 for 0.5 kg (https://www.prusa3d.com/product/polymaker-fiberon-pps-gf20-grey-500g/) |
 | coupon test now | new | aluminum foil tape, high-temperature white paint, M3 heat-set inserts | +$30.00 | +$60.00 | estimate |
 | coupon test now | new | a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K thermocouples | +$40.00 | +$80.00 | estimate |
 | coupon test now | new | a 500 W halogen work light | +$20.00 | +$40.00 | estimate |

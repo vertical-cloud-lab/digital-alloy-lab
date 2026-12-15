@@ -1,5 +1,5 @@
 {
- "seconds": 553.1,
+ "seconds": 586.62,
  "scenes": [
   {
    "id": "intro",
@@ -7,7 +7,7 @@
    "title": "Desktop LPBF on $35,000 of purchases",
    "q": null,
    "start": 0.0,
-   "seconds": 36.594,
+   "seconds": 36.294,
    "slide": "/tmp/35k/slides/intro.png"
   },
   {
@@ -15,17 +15,26 @@
    "chapter": "What the $35,000 counts",
    "title": "Where the money goes",
    "q": null,
-   "start": 36.594,
-   "seconds": 31.559,
+   "start": 36.294,
+   "seconds": 31.259,
    "slide": "/tmp/35k/slides/money.png"
+  },
+  {
+   "id": "bill",
+   "chapter": "What the $35,000 counts",
+   "title": "K's bill, line by line",
+   "q": null,
+   "start": 67.553,
+   "seconds": 25.911,
+   "slide": "/tmp/35k/slides/bill.png"
   },
   {
    "id": "front",
    "chapter": "Three designs: B, K and C",
    "title": "Function against purchases",
    "q": null,
-   "start": 68.153,
-   "seconds": 26.061,
+   "start": 93.464,
+   "seconds": 25.761,
    "slide": "/tmp/35k/slides/front.png"
   },
   {
@@ -33,8 +42,8 @@
    "chapter": "Three designs: B, K and C",
    "title": "B: the most machine under the line",
    "q": null,
-   "start": 94.215,
-   "seconds": 25.827,
+   "start": 119.225,
+   "seconds": 25.527,
    "slide": "/tmp/35k/slides/designB.png"
   },
   {
@@ -42,8 +51,8 @@
    "chapter": "Three designs: B, K and C",
    "title": "K: the balance, with returns",
    "q": null,
-   "start": 120.041,
-   "seconds": 22.349,
+   "start": 144.752,
+   "seconds": 22.049,
    "slide": "/tmp/35k/slides/designK.png"
   },
   {
@@ -51,8 +60,8 @@
    "chapter": "Three designs: B, K and C",
    "title": "C: the cheapest that prints E8 bars",
    "q": null,
-   "start": 142.391,
-   "seconds": 26.552,
+   "start": 166.801,
+   "seconds": 26.252,
    "slide": "/tmp/35k/slides/designC.png"
   },
   {
@@ -60,8 +69,8 @@
    "chapter": "The laser",
    "title": "The laser sets the price",
    "q": null,
-   "start": 168.943,
-   "seconds": 40.199,
+   "start": 193.053,
+   "seconds": 39.899,
    "slide": "/tmp/35k/slides/lasers.png"
   },
   {
@@ -69,8 +78,8 @@
    "chapter": "The laser",
    "title": "Q1",
    "q": "Which laser would you pick, and why?",
-   "start": 209.142,
-   "seconds": 9.148,
+   "start": 232.953,
+   "seconds": 8.348,
    "slide": "/tmp/35k/slides/q1.png"
   },
   {
@@ -78,8 +87,8 @@
    "chapter": "The laser",
    "title": "The as-is import",
    "q": null,
-   "start": 218.29,
-   "seconds": 23.757,
+   "start": 241.301,
+   "seconds": 23.457,
    "slide": "/tmp/35k/slides/asis.png"
   },
   {
@@ -87,8 +96,8 @@
    "chapter": "The laser",
    "title": "Q2",
    "q": "Would you risk the as-is import? What would you check first?",
-   "start": 242.047,
-   "seconds": 10.897,
+   "start": 264.758,
+   "seconds": 10.097,
    "slide": "/tmp/35k/slides/q2.png"
   },
   {
@@ -96,8 +105,8 @@
    "chapter": "Coupons first, or E8 bars",
    "title": "\u00d840 coupons, or E8 bars on the T3 bed",
    "q": null,
-   "start": 252.945,
-   "seconds": 23.864,
+   "start": 274.855,
+   "seconds": 23.564,
    "slide": "/tmp/35k/slides/beds.png"
   },
   {
@@ -105,8 +114,8 @@
    "chapter": "Coupons first, or E8 bars",
    "title": "Q3",
    "q": "Coupons first, or build for E8 bars from the start?",
-   "start": 276.809,
-   "seconds": 11.879,
+   "start": 298.419,
+   "seconds": 11.079,
    "slide": "/tmp/35k/slides/q3.png"
   },
   {
@@ -114,8 +123,8 @@
    "chapter": "What the lab already owns",
    "title": "Owned, counted at $0",
    "q": null,
-   "start": 288.687,
-   "seconds": 30.941,
+   "start": 309.498,
+   "seconds": 30.641,
    "slide": "/tmp/35k/slides/owned.png"
   },
   {
@@ -123,8 +132,8 @@
    "chapter": "Make, buy or send out",
    "title": "Who makes the made parts",
    "q": null,
-   "start": 319.628,
-   "seconds": 34.546,
+   "start": 340.139,
+   "seconds": 34.267,
    "slide": "/tmp/35k/slides/makebuy.png"
   },
   {
@@ -132,8 +141,8 @@
    "chapter": "Make, buy or send out",
    "title": "Q4",
    "q": "What would you make, buy or send out differently?",
-   "start": 354.174,
-   "seconds": 11.239,
+   "start": 374.406,
+   "seconds": 10.439,
    "slide": "/tmp/35k/slides/q4.png"
   },
   {
@@ -141,8 +150,8 @@
    "chapter": "Make, buy or send out",
    "title": "Design K, inside the box",
    "q": null,
-   "start": 365.413,
-   "seconds": 35.463,
+   "start": 384.845,
+   "seconds": 35.163,
    "slide": "/tmp/35k/slides/kpicture.png"
   },
   {
@@ -150,17 +159,26 @@
    "chapter": "Make, buy or send out",
    "title": "Q5",
    "q": "What would go wrong first in design K?",
-   "start": 400.876,
-   "seconds": 7.42,
+   "start": 420.008,
+   "seconds": 6.62,
    "slide": "/tmp/35k/slides/q5.png"
+  },
+  {
+   "id": "printable",
+   "chapter": "Printed high-temperature parts",
+   "title": "What the H2D can print",
+   "q": null,
+   "start": 426.628,
+   "seconds": 38.79,
+   "slide": "/tmp/35k/slides/printable.png"
   },
   {
    "id": "printed",
    "chapter": "Printed high-temperature parts",
    "title": "Printed parts near the bed",
    "q": null,
-   "start": 408.296,
-   "seconds": 37.831,
+   "start": 465.418,
+   "seconds": 16.609,
    "slide": "/tmp/35k/slides/printed.png"
   },
   {
@@ -168,17 +186,17 @@
    "chapter": "Printed high-temperature parts",
    "title": "Cool is not stiff",
    "q": null,
-   "start": 446.127,
-   "seconds": 24.931,
+   "start": 482.027,
+   "seconds": 26.956,
    "slide": "/tmp/35k/slides/printed2.png"
   },
   {
    "id": "q6",
    "chapter": "Printed high-temperature parts",
    "title": "Q6",
-   "q": "Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?",
-   "start": 471.058,
-   "seconds": 16.764,
+   "q": "Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?",
+   "start": 508.983,
+   "seconds": 14.065,
    "slide": "/tmp/35k/slides/q6.png"
   },
   {
@@ -186,8 +204,8 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "What pushes B over",
    "q": null,
-   "start": 487.822,
-   "seconds": 22.627,
+   "start": 523.049,
+   "seconds": 22.327,
    "slide": "/tmp/35k/slides/pushover.png"
   },
   {
@@ -195,8 +213,8 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "Before ordering, we need from BYU",
    "q": null,
-   "start": 510.449,
-   "seconds": 15.096,
+   "start": 545.375,
+   "seconds": 14.796,
    "slide": "/tmp/35k/slides/byu.png"
   },
   {
@@ -204,8 +222,8 @@
    "chapter": "What pushes it over, and what we need from BYU",
    "title": "Q7",
    "q": "Had a field evaluation of a lab-built machine? Cost and time?",
-   "start": 525.545,
-   "seconds": 12.199,
+   "start": 560.171,
+   "seconds": 11.399,
    "slide": "/tmp/35k/slides/q7.png"
   },
   {
@@ -213,8 +231,8 @@
    "chapter": "Your answers",
    "title": "Seven questions",
    "q": null,
-   "start": 537.743,
-   "seconds": 15.352,
+   "start": 571.57,
+   "seconds": 15.052,
    "slide": "/tmp/35k/slides/close.png"
   }
  ],
@@ -224,71 +242,71 @@
    "What the $35,000 counts"
   ],
   [
-   68.153,
+   93.464,
    "Three designs: B, K and C"
   ],
   [
-   168.943,
+   193.053,
    "The laser"
   ],
   [
-   252.945,
+   274.855,
    "Coupons first, or E8 bars"
   ],
   [
-   288.687,
+   309.498,
    "What the lab already owns"
   ],
   [
-   319.628,
+   340.139,
    "Make, buy or send out"
   ],
   [
-   408.296,
+   426.628,
    "Printed high-temperature parts"
   ],
   [
-   487.822,
+   523.049,
    "What pushes it over, and what we need from BYU"
   ],
   [
-   537.743,
+   571.57,
    "Your answers"
   ]
  ],
  "questions": [
   [
-   209.142,
+   232.953,
    "Q1",
    "Which laser would you pick, and why?"
   ],
   [
-   242.047,
+   264.758,
    "Q2",
    "Would you risk the as-is import? What would you check first?"
   ],
   [
-   276.809,
+   298.419,
    "Q3",
    "Coupons first, or build for E8 bars from the start?"
   ],
   [
-   354.174,
+   374.406,
    "Q4",
    "What would you make, buy or send out differently?"
   ],
   [
-   400.876,
+   420.008,
    "Q5",
    "What would go wrong first in design K?"
   ],
   [
-   471.058,
+   508.983,
    "Q6",
-   "Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?"
+   "Seen a PPS, PPA or PEI part hold up near a 1070 nm bed?"
   ],
   [
-   525.545,
+   560.171,
    "Q7",
    "Had a field evaluation of a lab-built machine? Cost and time?"
   ]

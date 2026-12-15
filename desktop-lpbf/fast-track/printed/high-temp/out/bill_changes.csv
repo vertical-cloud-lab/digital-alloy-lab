@@ -11,7 +11,7 @@ high-temp inside the box,new,M3 heat-set inserts (100),8.0,15.0,11.5,estimate
 ordinary prints outside the box,B4,laser chocks printed in PC instead of cut 6061 angle (they only stop the chassis sliding),-80.0,-40.0,-60.0,the bill's B4 line
 ordinary prints outside the box,new,PC filament for them (~150 g of a 1 kg spool),3.6,6.0,4.8,"Bambu Lab US store, 2026-12-15: $23.99 on sale, $39.99 typical, for 1 kg (https://us.store.bambulab.com/products/pc-filament); 0.15 of a spool"
 coupon test now,new,"PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab)",77.99,129.99,103.99,"Bambu Lab US store, 2026-12-15: $77.99 on sale, $129.99 typical, for 0.75 kg (https://us.store.bambulab.com/products/pps-cf)"
-coupon test now,new,"PPA-CF filament, one 0.75 kg spool",89.99,149.99,119.99,"Bambu Lab US store, 2026-12-15: $89.99 on sale, $149.99 typical, for 0.75 kg (https://us.store.bambulab.com/products/ppa-cf)"
+coupon test now,new,"PPS-GF20 filament (grey; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg spool",67.5,67.5,67.5,"Prusa, 2026-12-15: $67.50 for 0.5 kg (https://www.prusa3d.com/product/polymaker-fiberon-pps-gf20-grey-500g/)"
 coupon test now,new,"aluminum foil tape, high-temperature white paint, M3 heat-set inserts",30.0,60.0,45.0,estimate
 coupon test now,new,"a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K thermocouples",40.0,80.0,60.0,estimate
 coupon test now,new,a 500 W halogen work light,20.0,40.0,30.0,estimate

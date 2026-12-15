@@ -39,6 +39,7 @@ FONT_DIR = pathlib.Path("/usr/share/fonts/opentype/inter")
 FONTS = {"regular": "Inter-Regular.otf", "medium": "Inter-Medium.otf", "semibold": "Inter-SemiBold.otf",
          "bold": "Inter-Bold.otf"}
 PX_PER_PT = 100 / 72
+WHITE = dict(fc="white", ec="none", pad=2)       # a text box that hides the grid and the $35,000 line behind it
 TEXT_LOG = []                   # every text size drawn, checked at the end
 
 
@@ -246,10 +247,10 @@ def v_range(s, hi):
         if n == hi:
             ax.text(b["low"] / 1000, i + 0.30, money(b["low"]), ha="center", va="bottom", color=INK)
             ax.text(b["high"] / 1000, i + 0.30, money(b["high"]), ha="center", va="bottom", color=INK)
-            ax.text(b["total"] / 1000, i - 0.32, money(b["total"]), ha="center", va="top", color=INK,
-                    fontweight="semibold")
+            ax.text(b["total"] / 1000, i - 0.32, "expected " + money(b["total"]), ha="center", va="top",
+                    color=INK, fontweight="semibold", bbox=WHITE, zorder=5)
     ax.axvline(35, color=INK, lw=2.2, ls=(0, (5, 4)), zorder=1)
-    ax.text(35, 2.95, "$35,000", ha="center", va="bottom", color=INK)
+    ax.text(35, 2.95, "$35,000", ha="center", va="bottom", color=INK, bbox=WHITE, zorder=5)
     ax.set_yticks(range(3))
     ax.set_yticklabels(names, fontsize=pt(60), fontweight="bold", color=INK)
     ax.set_ylim(-0.7, 3.2)
@@ -291,9 +292,9 @@ def dotplot(s, rows, xlim, xticks, note=None, label_w=0.36):
         yy = n - 1 - i
         ax.plot([xlim[0], v / 1000], [yy, yy], color=GRID, lw=2, zorder=1)
         ax.scatter([v / 1000], [yy], s=520, c=BLUE, edgecolors="white", lw=2.5, zorder=3)
-        ax.text(v / 1000 + (xlim[1] - xlim[0]) * 0.025, yy, vl, va="center", color=INK)
+        ax.text(v / 1000 + (xlim[1] - xlim[0]) * 0.025, yy, vl, va="center", color=INK, bbox=WHITE, zorder=5)
     ax.axvline(35, color=INK, lw=2.2, ls=(0, (5, 4)), zorder=2)
-    ax.text(35, n - 0.35, "$35,000", ha="center", va="bottom", color=INK)
+    ax.text(35, n - 0.35, "$35,000", ha="center", va="bottom", color=INK, bbox=WHITE, zorder=5)
     ax.set_yticks(range(n))
     ax.set_yticklabels([r[0] for r in rows][::-1], color=INK)
     ax.set_ylim(-0.6, n + 0.1)
@@ -398,6 +399,56 @@ def v_k_picture(s):
         text(d, (x, TOP + 140 + i * 66), line, fill=INK2)
     for i, line in enumerate(["K: Ø40 bed,", "stages built", "at BYU, not", "drawn yet"]):
         text(d, (x, TOP + 420 + i * 66), line)
+    return im
+
+
+PRINTABLE = [          # (label on screen, product in ../../fast-track/printed/high-temp/sources/filaments-h2d.csv)
+    ("PC", "Bambu PC"), ("PPA-CF", "Bambu PPA-CF"), ("PPS-CF", "Bambu PPS-CF"),
+    ("PPS-GF20", "Polymaker Fiberon PPS-GF20"), ("PEI 9085", "Intamsys PEI 9085"),
+    ("LMPAEK", "VICTREX AM 200 FIL"), ("PEKK-A", "Kimya PEKK-A"), ("PPSU", "Kimya PPSU-S"),
+]
+
+
+def ranges(txt):
+    import re
+    m = re.match(r"\s*(\d+)\s*[-–]\s*(\d+)", txt or "")
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    m = re.match(r"\s*(\d+)", txt or "")
+    return (float(m.group(1)),) * 2 if m else None
+
+
+def v_printable(s):
+    import csv as _csv
+    im, d = canvas(s["title"])
+    rows = {r["product"]: r for r in _csv.DictReader(open(ROOT / "desktop-lpbf/fast-track/printed/high-temp/sources/"
+                                                          "filaments-h2d.csv"))}
+    show = [(lab, rows[p]) for lab, p in PRINTABLE if p in rows]
+    fig = fig_area()
+    n = len(show)
+    for k, (col, lim, xl, ticks, unit) in enumerate((("nozzle_C", 350, (250, 440), [300, 400], "Nozzle"),
+                                                    ("chamber_C", 65, (0, 240), [0, 100, 200], "Chamber"))):
+        ax = fig.add_axes([0.17 + k * 0.45, 0.22, 0.32, 0.66])
+        for i, (lab, r) in enumerate(show):
+            yy = n - 1 - i
+            rg = ranges(r[col])
+            if not rg:
+                continue
+            ok = rg[0] <= lim
+            ax.plot([rg[0], rg[1]], [yy, yy], color=BLUE if ok else ORANGE, lw=16, solid_capstyle="butt", zorder=2)
+        ax.axvline(lim, color=INK, lw=2.2, ls=(0, (5, 4)), zorder=3)
+        ax.text(lim, n - 0.45, f"H2D {lim} °C", ha="center", va="bottom", color=INK, bbox=WHITE, zorder=5)
+        ax.set_xlim(*xl)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([f"{t} °C" for t in ticks])
+        ax.set_ylim(-0.6, n + 0.15)
+        ax.set_yticks(range(n))
+        ax.set_yticklabels([lab for lab, _ in show][::-1] if k == 0 else [], color=INK)
+        ax.spines["left"].set_visible(False)
+        ax.set_xlabel(unit + ", the maker's range")
+    paste_fig(im, fig)
+    text(d, (W - MARGIN, TOP - 62), "Blue: the H2D reaches it", anchor="ra", fill=INK2)
+    text(d, (W - MARGIN, TOP + 0), "Orange: it doesn't", anchor="ra", fill=INK2)
     return im
 
 
