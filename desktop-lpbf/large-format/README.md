@@ -32,13 +32,14 @@ real builds only for scale.
     tolerance.
   - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
     the bridge: the lab's doser tubes would need one every 5 mm (section 5).
-  - **What already works:** steering the galvos from the gantry's encoder is sold today, and its timing error is under
-    1 µm even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the profilometer runs
-    ahead of the heads. A light enclosure with recirculating shrouds holds the argon at about $8,000 per 100 h of
-    build (estimate). The enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws enclosure gas in
-    under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure. A 3 mm skirt gap, a 1.5
-    times faster jet and a clean purge of a tenth of its flow cut that to 0.3 % and hold PR 397's 2.5 m/s cross-flow
-    over 88 % of the strip (section 7.1).
+  - **What already works:** steering the galvos from the gantry's encoder is sold today, and its timing error is at
+    most 1 µm (0.6 µm, 1σ) even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the
+    profilometer runs ahead of the heads. A light enclosure with recirculating shrouds holds the argon at about $8,000
+    per 100 h of build (estimate). The enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws
+    enclosure gas in under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure. A 3 mm
+    skirt gap, a 1.5 times faster jet and a clean purge of a tenth of its flow cut that to 0.3 % and hold PR 397's
+    2.5 m/s cross-flow over 88 % of the strip. That purge needs 40 m³/h of clean gas for 8 heads, from a purifier on the
+    enclosure (not sized) or about $63,500 per 100 h as fresh argon (section 7.1).
   - **Against a fixed array:** with a full bed and 8 heads, the gantry builds 1-2 m nozzles in about the time a 16-36
     laser array takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers, and it is 1.5-1.6 times
     slower on rings. Dosing inside printed walls cuts the powder in the machine 13-34 times, but the walls are lased
@@ -59,9 +60,9 @@ real builds only for scale.
     when it doses inside lased walls (model, section 5).
   - A 2 m IN718 block takes 840 h on a 24-laser array and 2,400 h on the gantry (model). Solid parts that size are
     DED's job.
-  - **Time per layer:** 22-98 s for 1-2 m shells on the gantry, the rotary bed or a fixed array (model, averaged over
-    the build). Of that, a fixed array's recoat is 15-25 s, against 3-11 s of exposed powder time on the gantry and
-    the rotary bed, which lay powder ahead of the lasers (section 3.4).
+  - **Time per layer:** 22-98 s for 1-2 m shells on the gantry with a full bed, the rotary bed or a fixed array
+    (model, averaged over the build). Of that, a fixed array's recoat is 15-25 s, against 3-11 s of exposed powder
+    time on the gantry and the rotary bed, which lay powder ahead of the lasers (section 3.4).
   - **Spreading:** Sterling's guess holds for one laser and fails for many. Recoating is 4-10 % of the time with one
     laser, but 32-62 % on fixed arrays that cover 1-2 m beds for rings and nozzles. Doubling the spreading speed
     shortens those builds by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on
@@ -362,8 +363,8 @@ three materials). [`ccx_bridge_check.py`](ccx_bridge_check.py) checks the box br
   the columns and the drive set the stiffness.
 - **Sag is static and repeatable,** so it is mapped once. Moving heads along the bridge changes it by about 2 µm.
 - **Heat matters more than vibration on a steel bridge.** A 2 m steel bridge grows 23 µm per kelvin, and a 1 K
-  top-to-bottom gradient bows it enough to move the spot about 17 µm (at f = 0.5 m). CFRP cuts both by more than 20
-  times (0.7 µm/K of bow). Either the enclosure holds temperature or the fiducials remove the drift, and in practice
+  top-to-bottom gradient bows it enough to move the spot about 17 µm (at f = 0.5 m). CFRP cuts both by more than
+  20 times (0.7 µm/K of bow). Either the enclosure holds temperature or the fiducials remove the drift, and in practice
   both.
 - **The box bridge needs internal diaphragms.** Without them, the walls of a 250 x 350 mm box with 10 mm walls ring at
   270-364 Hz over a 2 m span in CalculiX's shell model, close to the bending modes. With a diaphragm every 250 mm, the
@@ -510,8 +511,8 @@ geometry is estimate, packing 0.55 (estimate, near the 0.52 apparent and 0.56 ta
 AlSi10Mg; the repo's DEM gives 0.10-0.24 for one thin pass and reads low; both in `../powder-spreading.md`).
 
 - **Dosing inside printed walls pays off when the part is a thin shell in a big box.** A full bed for a 2 m IN718 ring
-  holds about 11,900 kg of powder; dosing only inside 1.5 mm printed walls 15 mm off the part needs about 500 kg, 24
-  times less, plus 92 kg of walls. A 2 m nozzle drops from about 39,700 kg to 1,200 kg (34x); at 1 m the ring and
+  holds about 11,900 kg of powder; dosing only inside 1.5 mm printed walls 15 mm off the part needs about 500 kg,
+  24 times less, plus 92 kg of walls. A 2 m nozzle drops from about 39,700 kg to 1,200 kg (34x); at 1 m the ring and
   nozzle save 13x and 18x. For trusses and blocks the saving is small (1.1-1.5x), because their bounding box is mostly
   part or lattice.
 - **Less powder in the machine matters beyond cost:** a 12 t bed is a structural load on the Z axis, a long sieve and
@@ -580,8 +581,8 @@ grade, $24 UHP).
 | option | argon use | cost for a 100 h build | O₂ at the melt | notes |
 |---|---|---|---|---|
 | Sealed chamber over the whole bay | 43 m³ purge, then leaks of about 4.5 m³/h (14 m³ enclosure) | about $8,000 with recirculating shrouds (estimate) | set by the enclosure's purge and leaks (estimate) | the simplest route; the enclosure need not hold vacuum |
-| Traveling shroud, once-through | 43 m³/h a head (scaled from PR 397, estimate) | about $5,500 an hour for 8 heads, or about $548,500 a build | as section 7.1's CFD, which assumes a fresh supply | not affordable |
-| Light enclosure plus recirculating shrouds (the bay's choice) | purge plus leaks, as the sealed chamber | about $8,000 (estimate) | the enclosure's, unless the shroud's loop has a purifier; with a 5 ppm supply, 5-40 ppm at the powder if the enclosure holds 100 ppm; at 1,000 ppm, 8-73 ppm with the skirt sealed and 153-373 ppm without (CFD, section 7.1) | the shroud controls flow; the enclosure controls oxygen |
+| Traveling shroud, once-through | 43 m³/h a head (552 L/min of cross-flow plus skirt leakage, scaled from PR 397, estimate) | about $5,500 an hour for 8 heads, or about $548,500 a build | as section 7.1's CFD, which assumes a fresh supply | not affordable |
+| Light enclosure plus recirculating shrouds (the bay's choice) | purge plus leaks, as the sealed chamber, plus the shroud's clean make-up (40 m³/h for 8 heads with the recommended purge, section 7.1) through a purifier | about $8,000 (estimate), plus the purifier; about $71,500 if the make-up is fresh argon | the enclosure's, unless the shroud's loop has a purifier; with a 5 ppm supply, 5-40 ppm at the powder if the enclosure holds 100 ppm; at 1,000 ppm, 8-73 ppm with a 10 % purge or a 20 % spill, 65-177 ppm with a 10 % spill, and 153-373 ppm with neither (CFD, section 7.1) | the shroud controls flow; the enclosure controls oxygen |
 | Modular chambers, one per bed module | as the sealed chamber, per module | similar | as sealed | seals between modules and a moving gantry are hard |
 
 - No peer-reviewed study of a traveling inert-gas shroud for LPBF was found (Edison,
@@ -611,32 +612,36 @@ powder is 5 ppm plus that share of the enclosure's excess ([`out/gas/shroud_cfd.
 | g5_draw20 | 5 mm | 1.2 | 0.0 | 2.9 m/s | 27 % (99 %) | 31 / 277 ppm | 15 % of the supply | 1.8 m/s; 0 % | none |
 | g5_spill10 | 5 mm | 0.9 | 0.0 | 2.9 m/s | 17 % (62 %) | 21 / 177 ppm | 10 % of the supply | 0.9 m/s; 0 % | 27 m³/h |
 | g5_spill20 | 5 mm | 0.8 | 0.0 | 2.9 m/s | 2.2 % (6.5 %) | 7 / 27 ppm | 1 % of the supply | 1.0 m/s; 8 % | 53 m³/h |
-| g5_purge10 | 5 mm | 1.0 | 0.1 | 2.9 m/s | 6.9 % (31 %) | 12 / 73 ppm | 9 % of the supply | 1.8 m/s; 0 % | 27 m³/h |
+| g5_purge10 | 5 mm | 1.0 | 0.1 | 2.9 m/s | 6.9 % (31 %) | 12 / 73 ppm | 9 % of the supply, 39 % of it enclosure gas | 1.8 m/s; 0 % | 27 m³/h |
 | g3_spill10 | 3 mm | 0.9 | 0.0 | 2.9 m/s | 6.0 % (21 %) | 11 / 65 ppm | 3 % of the supply | 2.0 m/s; 14 % | 27 m³/h |
 | g3_jet15 | 3 mm | 1.0 | 0.0 | 4.3 m/s | 16 % (63 %) | 20 / 160 ppm | 8 % of the supply | 3.1 m/s; 88 % | none |
-| g3_jet15_purge10 | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.3 % (0.9 %) | 5 / 8 ppm | 3 % of the supply | 3.1 m/s; 88 % | 40 m³/h |
+| g3_jet15_purge10 | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.3 % (0.9 %) | 5 / 8 ppm | 3 % of the supply, 0 % of it enclosure gas | 3.1 m/s; 88 % | 40 m³/h |
 | g5_v100 (gantry at 100 mm/s) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 33 % (99 %) | 37 / 338 ppm | 19 % of the supply | 1.2 m/s; 0 % | none |
 | g5_fine (1.5 times finer mesh) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 23 % (98 %) | 27 / 238 ppm | 14 % of the supply | 0.8 m/s; 10 % | none |
-| g5_spill20_fine (1.5 times finer mesh) | 5 mm | 0.8 | 0.0 | 2.9 m/s | 0.5 % (1.0 %) | 6 / 10 ppm | 0 % of the supply | 0.8 m/s; 23 % | 53 m³/h |
+| g5_spill20_fine (1.5 times finer mesh) | 5 mm | 0.8 | 0.0 | 2.9 m/s | 0.5 % (1.0 %) | 6 / 10 ppm | none (1 % flows out) | 0.8 m/s; 23 % | 53 m³/h |
 
 ![Enclosure gas over the shroud's section](out/gas/fig_shroud_cfd_field.png)
 
 *Enclosure gas (dark) across the shroud's section, from `shroud_cfd.py` (log scale). Top: suction equal to the supply;
 the jet (white) mixes fast, and enclosure gas slides in under the supply skirt along the powder. Middle: suction at
-0.8 times the supply, so the excess spills out under both skirts and the powder sees almost only supply gas. Bottom:
-the shroud to build first, with a 3 mm gap, a 1.5 times faster jet and a purge of a tenth of its flow out of the
-supply skirt's underside; a layer of clean gas lies along the powder across the strip. Profiles along the strip, for
-more cases, are in [`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
+0.8 times the supply, so the excess leaves under the trailing skirt, only 1 % of the supply still comes in under the
+supply skirt, and the powder sees almost only supply gas. Bottom: the shroud to build first, with a 3 mm gap, a
+1.5 times faster jet and a purge of a tenth of its flow out of the supply skirt's underside; a layer of clean gas lies
+along the powder across the strip. Profiles along the strip, for more cases, are in
+[`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
 
 - **The supply jet pulls enclosure gas in under its own skirt.** A jet entrains the gas around it, and the nearest is
   the enclosure's, through the gap under the supply skirt. With the suction equal to the supply, 8-23 % of the
   supply's flow comes in there and runs along the powder beneath the jet. Next to that skirt the gas within 3 mm of
-  the powder is 95 % enclosure gas at a 5 mm gap (38 % at 3 mm), and over the strip 15-37 % for 3-10 mm gaps. The
+  the powder is 95 % enclosure gas at a 5 mm gap (38 % at 3 mm; the first bin of `profile_s_0_3mm` in
+  [`out/gas/shroud_cfd.json`](out/gas/shroud_cfd.json)), and over the strip 15-37 % for 3-10 mm gaps. The
   gantry's speed does not change it (34 % at 10 mm/s, 33 % at 100 mm/s).
-- **A little clean gas seals the gap.** Running the suction below the supply pushes the excess out under the skirts:
-  at 0.9 times the supply, 17 % at a 5 mm gap and 6.0 % at 3 mm; at 0.8 times, 2.2 %. The same 10 % fed as a purge out
-  of the supply skirt's underside does better than spilling it: 6.9 %. Drawing 1.2 times the supply helps a little
-  (27 %), since the flow along the powder speeds up.
+- **A little clean gas seals the gap.** Running the suction below the supply sends the excess out under the skirts,
+  which cuts what comes in under the supply skirt (at a 5 mm gap, from 19 % of the supply to 10 % at 0.9 times and 1 %
+  at 0.8 times). The enclosure gas within 3 mm of the powder falls with it: at 0.9 times the supply, 17 % at a 5 mm
+  gap and 6.0 % at 3 mm; at 0.8 times, 2.2 %. The same 10 % fed as a purge out of the supply skirt's underside does
+  better than spilling it: 6.9 %. Drawing 1.2 times the supply helps a little (27 %), since the flow along the powder
+  speeds up.
 - **That gas has to be clean, and so does the supply.** What spills or purges leaves the loop and must be replaced:
   27 m³/h at 10 % and 53 m³/h at 20 % for 8 heads. As fresh argon at issue 426's $16 per m³ that is about $42,500 or
   $85,000 per 100 h of build (estimate), five to ten times the enclosure's argon, so it would be drawn from the
@@ -645,18 +650,19 @@ more cases, are in [`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
   enclosure's oxygen, and so does the powder's.
 - **So the enclosure holds the oxygen.** With the enclosure at 100 ppm, the powder sees 100 ppm or less in every case
   (5-40 ppm with a clean supply), inside the lab's target of operating below 100-200 ppm, with an interlock at
-  1,000 ppm ([`../vacuum-and-purge.md`](../vacuum-and-purge.md)). At 1,000 ppm the sealed shrouds give 8-73 ppm and the
-  unsealed ones 153-373 ppm. Keeping the enclosure low in oxygen costs about $8,000 per 100 h (section 7, estimate); a
+  1,000 ppm ([`../vacuum-and-purge.md`](../vacuum-and-purge.md)). At 1,000 ppm the shrouds with a 10 % purge or a 20 % spill give 8-73 ppm,
+  those with a 10 % spill 65-177 ppm, and the rest 153-373 ppm. Keeping the enclosure low in oxygen costs about $8,000 per 100 h (section 7, estimate); a
   narrow gap, a small purge and a purified supply then add margin.
 - **PR 397's 2.5 m/s cross-flow, for fume and spatter, needs a stronger jet.** At 552 L/min a head, the cross-flow
-  3 mm above the powder averages 0.8-2.0 m/s and reaches PR 397's 2.5 m/s over at most 23 % of the strip. A 1.5 times
+  3 mm above the powder averages 0.8-2.0 m/s and reaches PR 397's 2.5 m/s over at most 14 % of the strip (23 % on the finer mesh). A 1.5 times
   faster jet (4.3 m/s, about 830 L/min a head) at a 3 mm gap averages 3.1 m/s, with 88 % of the strip at 2.5 m/s or
   more, and leaves the enclosure gas at 16 %. Run together at a 3 mm gap, the faster jet and a purge of 10 % of its
   flow give both: 0.3 % enclosure gas (5 / 8 ppm) and 88 % of the strip at 2.5 m/s, for 40 m³/h of clean make-up for 8
   heads (about $63,500 per 100 h as fresh argon, estimate). That is the shroud this study would build first.
 - **How far to trust it.** The model is 2D, isothermal and steady. A 1.5 times finer mesh moved the 5 mm balanced case
   from 34 % to 23 % and the 20 % spill from 2.2 % to 0.5 %: read the large shares as good to about a third, and the
-  small ones only as small. The designs kept their order.
+  small ones only as small. The two refined designs kept their order on every measure, but their share of the strip at
+  2.5 m/s rose on the finer mesh (0 to 10 %, 8 to 23 %), so the faster jet's 88 % was not checked there.
 
 ## 8. Prior art: what others built, and why
 
@@ -775,18 +781,17 @@ head instead.
 
 | test | what it answers | pass mark (from this study) |
 |---|---|---|
-| Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (budget: timing error 0.1 µm at 10 mm/s, 1 µm at 100 mm/s) |
+| Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (estimate; the budget's timing error is 0.1 µm at 10 mm/s and at most 1 µm at 100 mm/s) |
 | Build AlSi10Mg (FT-1's alloy) coupons across a seam lased from two plate positions, with designed offsets of 0, ±10, ±30, ±60 and ±150 µm; section them, or CT them | the stitch tolerance on our own process, to replace Rindler's and Marquez's numbers | no flaws at the offsets the budget predicts: 11-15 µm at 95 % with a 3 µm fix, 18-31 µm with today's 6-10 µm |
 | Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix near the 3 µm target (estimate; published scan-field calibrations reach about 6-10 µm, 1σ) |
 | Dose and level strips inside printed walls, weighing every dose and mapping every layer | packing and layer height from the dose and the height map, against the doser-line DEM | packing to ±0.02, height to ±5 µm (estimates) |
 | Seed defects (a short feed, a streak, a raised particle) and run the check-before-lase step | whether the check catches what matters before the laser does | all seeded defects found, under 2 % false alarms (estimate) |
-| Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading; with the box at 1,000 ppm and the hood fed clean argon, about 8-73 ppm at the plate with a 10-20 % purge or spill, 153-373 ppm without (section 7.1) |
+| Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading; with the box at 1,000 ppm and the hood fed clean argon, about 8-73 ppm at the plate with a 10 % purge or a 20 % spill, 153-373 ppm with neither (section 7.1) |
 
 **What it costs and how long:** one precision axis, one line profilometer and a scan-controller upgrade are the main
 purchases. The rest is FT-1's. That is a small fraction of FT-1's own budget (estimate), and the six tests above are
 a few weeks of machine time once FT-1 prints (estimate). The results are also ENABLE.01.27A's Phase I item 5
 (metrology, microstructure and properties on an exemplar section) at coupon scale.
-
 
 ## 11. Done and not done
 
@@ -808,7 +813,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5).
 - Two independent reviews of this README against its sources and script outputs, with their corrections applied.
 - A 2D CFD of the traveling shroud (13 cases: skirt gap, suction against supply, a purge, jet speed, gantry speed
-  and a finer mesh), in place of the assumed entrainment (section 7.1).
+  and a finer mesh), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
 **Not done**

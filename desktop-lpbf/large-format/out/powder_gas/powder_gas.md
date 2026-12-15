@@ -59,7 +59,7 @@ Full bed = part box + 50 mm margin, packed at 0.55. Local = the part grown by 15
 - cross-flow per 400 mm head, scaled from PR 397: about 552 L/min (estimate)
 - open traveling shroud, once-through: 43 m^3/h a head; 8 heads cost about $5,487 an hour at $16/m^3
 - enclosure 14 m^3 with recirculating shrouds: purge 43 m^3, leak 4.5 m^3/h; a 100 h build about 494 m^3 ($7,910)
-- O2 under a recirculating shroud fed with clean argon, by enclosure O2 and entrainment:
+- O2 under a recirculating shroud fed with clean argon, by enclosure O2 and an assumed entrainment (superseded by shroud_cfd.py's CFD, README section 7.1):
 
 | enclosure O2 (ppm) | 10 % entrained | 30 % entrained |
 |---|---|---|

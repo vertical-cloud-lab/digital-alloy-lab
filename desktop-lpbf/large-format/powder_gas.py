@@ -171,7 +171,8 @@ def main():
           f"${g['open_shroud_8_heads_usd_h']:,.0f} an hour at $16/m^3",
           f"- enclosure {g['enclosure_volume_m3']:.0f} m^3 with recirculating shrouds: purge {g['enclosure_purge_m3']:.0f} m^3, leak "
           f"{g['enclosure_leak_m3_h']:.1f} m^3/h; a 100 h build about {g['enclosure_100h_build_m3']:.0f} m^3 (${g['enclosure_100h_build_usd']:,.0f})",
-          "- O2 under a recirculating shroud fed with clean argon, by enclosure O2 and entrainment:", ""]
+          "- O2 under a recirculating shroud fed with clean argon, by enclosure O2 and an assumed entrainment "
+          "(superseded by shroud_cfd.py's CFD, README section 7.1):", ""]
     L += ["| enclosure O2 (ppm) | 10 % entrained | 30 % entrained |", "|---|---|---|"]
     for c in (100, 1000, 5000):
         L.append(f"| {c} | {g[f'local_o2_ppm_enc{c}_entrain10']:.0f} | {g[f'local_o2_ppm_enc{c}_entrain30']:.0f} |")
