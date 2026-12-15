@@ -6,7 +6,7 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 
 | Reason (issue 260) | Now | Why |
 |---|---|---|
-| R1 heat at the 200 C blocks | stands | no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C, printed grades creep above it, and the best, PPS-GF20 annealed at 230 C, reaches its 1.8 MPa HDT at 219.6 C in a 2 K/min test |
+| R1 heat at the 200 C blocks | stands | no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C and printed grades creep above it; its HDT, 235 C at 1.8 MPa without annealing, comes from a 2 K/min ramp test |
 | R2 scattered 1070 nm light | weakened | a clean aluminum-tape or white skin keeps a printed arm at about 60 C mean, 70 C max (fea_coated.py); fouled by process condensate, 78 / 95 C |
 | R3 stiffness or precision | stands | at 60 C a PPS-CF arm still lets the blade move 13x as far as 6061 (19 against 1.5 um/N), and f1 falls from 78 to 23 Hz; PPS-GF20 is 17x, taped or bare (fea_coated.py) |
 | R4 the beam enclosure (laser guard) | stands | a printed polymer can't be a guard for a 400 W beam (IEC 60825-4) |
@@ -41,7 +41,7 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 | MK-09f | flat (metal) | stiffness or precision | - |  | **flat (metal)** |  |
 | MK-10a | keep metal | the beam enclosure (laser guard) | - | the slide's ghosts focus on its wall | **keep metal** |  |
 | MK-10c | keep metal | the beam enclosure (laser guard); stiffness or precision | - | clamps the lens | **keep metal** |  |
-| MK-11a | keep metal | seal or gas-tightness | scattered 1070 nm light; heat at the 200 C blocks | spatter on the exit face; the 4 mm slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in B, K and C it is a $9.31 laser-cut piece |
+| MK-11a | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | spatter on the exit face; the 4 mm slot sets the gas sheet | **keep metal** | sits on the 200 C well block, which the nozzle rerun didn't cover, so heat still stands; in B, K and C it is a $9.31 laser-cut piece, and B and K also buy the redrawn Ø40 nozzle as line GZD40, a $131.50-248.95 laser-cut stack that isn't among the 62 |
 | MK-11b | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | swallows fume and spatter | **keep metal** | not in the nozzle rerun, so heat still stands; in B, K and C a $7.43 laser-cut piece |
 | MK-12 | flat (metal) | aluminum powder (conductive, grounded) | scattered 1070 nm light | powder falls on it; $22.68 bent 304 | **flat (metal)** |  |
 | MK-15a | flat (metal) | stiffness or precision | - |  | **flat (metal)** |  |
@@ -61,7 +61,7 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 | MK-24s | keep metal | heat at the 200 C blocks; stiffness or precision | - |  | **keep metal** |  |
 | MK-25 | keep metal | heat at the 200 C blocks | - |  | **keep metal** |  |
 | MK-26 | keep metal | heat at the 200 C blocks | - | the alloy is melted onto them | **keep metal** |  |
-| MK-27a | keep metal | seal or gas-tightness | scattered 1070 nm light; heat at the 200 C blocks | spatter; 30 Ø1.5 holes; the slot sets the gas sheet | **keep metal** | heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy |
+| MK-27a | keep metal | seal or gas-tightness | scattered 1070 nm light; heat at the 200 C blocks | spatter; 30 Ø1.5 holes; the slot sets the gas sheet | **keep metal** | the nozzle rerun keeps a taped PPS-CF body under its HDT but above its Tg, so heat is weakened, not lifted; spatter and the gas sheet still rule it out. A printed copy could still serve cold-flow tests |
 | MK-27b | keep metal | heat at the 200 C blocks | - | 197-199 C under the nozzle | **keep metal** |  |
 | MK-27c | keep metal | seal or gas-tightness; heat at the 200 C blocks | scattered 1070 nm light | takes the fume and spatter | **keep metal** | not in the nozzle rerun, so heat still stands |
 | MK-27d | keep metal | heat at the 200 C blocks | - |  | **keep metal** |  |

@@ -40,22 +40,33 @@ Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../f
 
 ## T3 slot nozzle body on the block (MK-27a on MK-27b), A 0.3
 
-| Body and surface | Condition | α 1070 | ε | Mean (°C) | Lowest 2 mm (°C) | Exit face max (°C) | HDT 0.45 MPa (°C) | Tg (°C) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 6061-T6, eps 0.1 | bounding | 0.15 | 0.10 | 82.0 | 82.3 | 83.4 | – | – |
-| PPS-CF (FDM) | bounding | 0.90 | 0.90 | 88.7 | 107.1 | 222.1 | 264 | 100 |
-| PPS-CF, Al tape (FDM) | bounding | 0.12 | 0.05 | 68.7 | 103.4 | 140.3 | 264 | 100 |
-| PPS-CF, white coat (FDM) | bounding | 0.20 | 0.90 | 72.8 | 103.3 | 150.1 | 264 | 100 |
-| PPS-CF, fouled coat (FDM) | bounding | 0.50 | 0.90 | 79.9 | 105.0 | 158.3 | 264 | 100 |
-| 6061-T6, eps 0.1 | calibrated | 0.15 | 0.10 | 52.0 | 52.4 | 53.8 | – | – |
-| PPS-CF (FDM) | calibrated | 0.90 | 0.90 | 61.0 | 75.3 | 186.7 | 264 | 100 |
-| PPS-CF, Al tape (FDM) | calibrated | 0.12 | 0.05 | 49.2 | 74.0 | 129.2 | 264 | 100 |
-| PPS-CF, white coat (FDM) | calibrated | 0.20 | 0.90 | 50.8 | 73.6 | 129.6 | 264 | 100 |
-| PPS-CF, fouled coat (FDM) | calibrated | 0.50 | 0.90 | 55.3 | 74.4 | 134.8 | 264 | 100 |
-| PPS-GF20 (FDM) † | bounding | 0.60 | 0.90 | 80.1 | 105.0 | 191.1 | 236.3 | 95.0 |
-| PPS-GF20, Al tape (FDM) † | bounding | 0.12 | 0.05 | 66.8 | 103.5 | 145.3 | 236.3 | 95.0 |
-| PPS-GF20 (FDM) † | calibrated | 0.60 | 0.90 | 56.4 | 74.5 | 159.3 | 236.3 | 95.0 |
-| PPS-GF20, Al tape (FDM) † | calibrated | 0.12 | 0.05 | 48.6 | 74.2 | 135.8 | 236.3 | 95.0 |
+| Body and surface | Condition | α 1070 | ε | Mean (°C) | Lowest 2 mm (°C) | Exit face max (°C) | Body max (°C) | HDT 0.45 MPa (°C) | Tg (°C) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6061-T6, eps 0.1 | bounding | 0.15 | 0.10 | 82.0 | 82.3 | 83.4 | 83.5 | – | – |
+| PPS-CF (FDM) | bounding | 0.90 | 0.90 | 88.7 | 107.1 | 222.1 | 222.1 | 264 | 100 |
+| PPS-CF, Al tape (FDM) | bounding | 0.12 | 0.05 | 68.7 | 103.4 | 140.3 | 146.5 | 264 | 100 |
+| PPS-CF, white coat (FDM) | bounding | 0.20 | 0.90 | 72.8 | 103.3 | 150.1 | 150.1 | 264 | 100 |
+| PPS-CF, fouled coat (FDM) | bounding | 0.50 | 0.90 | 79.9 | 105.0 | 158.3 | 158.3 | 264 | 100 |
+| 6061-T6, eps 0.1 | calibrated | 0.15 | 0.10 | 52.0 | 52.4 | 53.8 | 54.0 | – | – |
+| PPS-CF (FDM) | calibrated | 0.90 | 0.90 | 61.0 | 75.3 | 186.7 | 186.7 | 264 | 100 |
+| PPS-CF, Al tape (FDM) | calibrated | 0.12 | 0.05 | 49.2 | 74.0 | 129.2 | 134.8 | 264 | 100 |
+| PPS-CF, white coat (FDM) | calibrated | 0.20 | 0.90 | 50.8 | 73.6 | 129.6 | 132.7 | 264 | 100 |
+| PPS-CF, fouled coat (FDM) | calibrated | 0.50 | 0.90 | 55.3 | 74.4 | 134.8 | 135.6 | 264 | 100 |
+| PPS-GF20 (FDM) † | bounding | 0.60 | 0.90 | 80.1 | 105.0 | 191.1 | 191.1 | 236.3 | 95.0 |
+| PPS-GF20, Al tape (FDM) † | bounding | 0.12 | 0.05 | 66.8 | 103.5 | 145.3 | 152.5 | 236.3 | 95.0 |
+| PPS-GF20 (FDM) † | calibrated | 0.60 | 0.90 | 56.4 | 74.5 | 159.3 | 159.3 | 236.3 | 95.0 |
+| PPS-GF20, Al tape (FDM) † | calibrated | 0.12 | 0.05 | 48.6 | 74.2 | 135.8 | 142.7 | 236.3 | 95.0 |
 
 † From a separate run (2026-12-15 05:03 UTC, 87,198 nodes); the other rows used 87,155 nodes. Gmsh meshes the same geometry slightly differently from run to run.
+
+## Issue 260's scatter case as it runs on the current CAD
+
+[`../../fea_printed.py`](../../fea_printed.py) unchanged: since PR 418 the arm's end face sits 0.79 mm from the hopper face, so the 70 °C joint is empty. Run 2026-12-15 06:20 UTC (`fea_coated.py asis`).
+
+| Material | A | Arm mean / max (°C) | Bracket max (°C) |
+|---|---:|---|---:|
+| 6061-T6 | 0.3 | 40.9 / 41.2 | 40.5 |
+| 6061-T6 | 0.6 | 39.4 / 39.5 | 39.2 |
+| PPS-CF (FDM) | 0.3 | 110.8 / 140.6 | 121.1 |
+| PPS-CF (FDM) | 0.6 | 79.4 / 93.0 | 83.7 |
 

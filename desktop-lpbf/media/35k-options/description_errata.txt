@@ -6,5 +6,6 @@ Corrections, found after upload (each with its source: https://github.com/vertic
 3:14: the two used-laser bars are designs B and K. The cheapest safe designs with those lasers are about $33,500 and $33,000.
 5:10 and 8:50: about $38,500 is if all four owned-item checks fail. The vacuum alone gives about $38,000, the regulator alone puts B $180 over, and the respirators alone leave it $20 under.
 5:10: the bill's five owned items are the regulator, extinguisher, respirators, filters and vacuum. The slide joins two and adds the H2D.
+7:08: Bambu's PPS-CF, named first, holds a load past 200 °C in the HDT test without annealing (235 °C at 1.8 MPa). The glass-filled PPS is on the coupon list for its gray color.
 8:06: three of the 62 pieces are bought. Printing the pieces where scattered light was the worry would add $81-180, and the coupons ($235-377) would put B about $150 over if paid from its bill.
 9:13: there are five things to settle with BYU, not three. The other two are PF's rate and queue for C's T3 bore, and the owned items' checks. The field evaluation question also covers Facilities' work.

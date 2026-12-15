@@ -15,8 +15,9 @@ nozzles (CLAUDE.md), so every filled grade here means the 0.4 mm hardened nozzle
 
 Every row's source, with more columns (modulus, drying, annealing, nozzle rules, resistivity, prices and store
 dates), is in [`sources/filaments-h2d.csv`](sources/filaments-h2d.csv). Temperatures are the maker's.
-"Outgassing" is ASTM E595 total mass loss / collected volatiles for the base resin, molded unless it says printed;
-no maker gives E595 numbers for a filament. Prices were read on 2026-12-15; Bambu's are holiday-sale and typical.
+"Outgassing" is ASTM E595 total mass loss / collected volatiles for the base resin, in whatever form the source
+tested (most don't say), unless it says printed. Of the makers, only Stratasys gives E595 numbers for printed
+parts, for Antero PEKK and ULTEM 1010 printed on its own machines ([issue 260's notes](../sources/notes.md)). Prices were read on 2026-12-15; Bambu's are holiday-sale and typical.
 
 | Grade | On the H2D? | Nozzle / bed / chamber (°C) | HDT 0.45 / 1.8 MPa (°C) | Tg (°C) | Water (%) | Outgassing, % (resin) | 1070 nm | Price | Source |
 |---|---|---|---|---:|---:|---|---|---|---|
@@ -39,19 +40,23 @@ no maker gives E595 numbers for a filament. Prices were read on 2026-12-15; Bamb
 
 What this says:
 
-- **PPS is the only high-temperature family the H2D prints within its makers' numbers.** No PEI, PPSU or PEKK is sold
-  as printable with any margin at a 350 °C nozzle and a 65 °C chamber. Two sit at the H2D's limits (3D4Makers PEI
-  9085, whose nozzle and bed floors are the H2D's maxima, and 3DXTech PEKK-A from 345 °C), and we found no
-  first-hand report of anyone printing PEI, PPSU or PEKK on an H2D.
-- **PPS-GF20 is the one H2D grade that holds a load past 200 °C,** after a 230 °C anneal (HDT 219.6 °C at
-  1.8 MPa, a short ramp test). It is gray, not black, and Polymaker says it feeds through the AMS. Its modulus is
-  about half PPS-CF's (4.55 against 8.23 GPa in XY), so it gains nothing at the recoater (CalculiX, below). It is on
-  the coupon list.
+- **PPS and PPA are the highest-temperature grades the H2D prints within their makers' numbers.** No PEI, PPSU or
+  PEKK is sold as printable with any margin at a 350 °C nozzle and a 65 °C chamber. Two sit at the H2D's limits
+  (3D4Makers PEI 9085, whose nozzle and bed floors are the H2D's maxima, and 3DXTech PEKK-A from 345 °C), and we
+  found no first-hand report of anyone printing PEI, PPSU or PEKK on an H2D. Two PAEK-family leads are weaker: a
+  reseller printed small parts in Victrex AM 200 on a stock H2D, outside Victrex's window (the table above), and a
+  reseller lists Kexcelled's K11 PEEK at a 340–380 °C nozzle and a 50–65 °C chamber, which would fit, but we found
+  no maker's data sheet for it (the CSV).
+- **Two PPS grades hold a load past 200 °C in the HDT test:** Bambu's PPS-CF without annealing (235 °C at 1.8 MPa)
+  and Polymaker's PPS-GF20 after a 230 °C anneal (219.6 °C). HDT is a short ramp test, not a long hold. PPS-GF20 is
+  sold gray, not black (the 230 °C anneal darkens it, per the TDS), and Polymaker says it feeds through the AMS. Its
+  modulus is about half PPS-CF's (4.55 against 8.23 GPa in XY), so it gains nothing at the recoater (CalculiX,
+  below). It is on the coupon list for its color: a bare gray tile shows how much less a lighter PPS absorbs.
 - **Carbon-filled PPS isn't static-dissipative by default:** Polymaker gives PPS-CF10 a surface resistance over
-  10^12 Ω. The ESD grades the H2D prints are PC, PETG, ABS and PA612, none of them high-temperature.
-- **1070 nm:** every carbon-filled grade is sold in black only; carbon black absorbs strongly at 1 µm (Dave 2021,
-  [doi:10.3390/polym13050675](https://doi.org/10.3390/polym13050675)). No paper gives a 1070 nm absorptance for
-  natural or glass-filled PPS; Polymaker sells PPS-GF20 in a neutral gray "for reduced heat absorption", with no
+  10^12 Ω. The ESD and conductive grades the H2D prints are PC, PETG, ABS, PA612 and PLA, none of them high-temperature.
+- **1070 nm:** the carbon-filled grades are black (Bambu lists no other color for them); carbon black absorbs
+  strongly at 1 µm (Dave 2021, [doi:10.3390/polym13050675](https://doi.org/10.3390/polym13050675)). We found no
+  1070 nm absorptance for natural or glass-filled PPS; Polymaker sells PPS-GF20 in a neutral gray "for reduced heat absorption", with no
   number. The CalculiX runs use 0.9 for bare black grades and 0.6 for the gray (both estimates).
 - **Drying and annealing:** Bambu dries PPS-CF and PPA-CF at 100–140 °C for 8–12 h in an oven, or on a 110–120 °C
   heatbed for 10–12 h, and says the AMS HT (85 °C) may not dry them fully
@@ -64,8 +69,8 @@ What this says:
 
 ### Creep, grade by grade
 
-No paper or maker gives creep for a printed grade at the 60–150 °C these parts would see
-([Edison](edison/printing-annealing-creep/answer.md), question 3). What there is:
+We found no creep data for any printed grade at 80–150 °C, where these parts can run, and neither did
+[Edison](edison/printing-annealing-creep/answer.md) (question 3). What there is:
 
 | Grade | What's published | What it means here |
 |---|---|---|
@@ -118,10 +123,14 @@ Below its Tg, PPS-GF20 is held back by its modulus, not by heat, so tape doesn't
 
 **T3 slot nozzle body (MK-27a), exit face maximum, calibrated / bounding:** 6061 54 / 83 °C; PPS-CF bare 187 /
 222 °C, taped 129 / 140 °C, white 130 / 150 °C, fouled 135 / 158 °C; PPS-GF20 gray 159 / 191 °C, taped 136 /
-145 °C. The exit face is the hottest point: it sees the 200 °C bed and the scattered light, and a skin cools it.
-The body's lowest 2 mm, on the PEEK plate over the 197 °C block, average 74–75 °C calibrated and 103–107 °C
-bounding whatever the skin. So heat no longer rules out a taped body, or a PPS-GF20 body annealed at 230 °C (HDT
-219.6 °C at 1.8 MPa), but spatter on the exit face and the slot that sets the gas sheet still do.
+145 °C. The exit face sees the 200 °C bed and the scattered light, and it is the hottest point of a bare body; with
+a skin, the hottest point can sit elsewhere on the body, up to 7 °C hotter (body maximum: taped PPS-CF 135 / 147 °C,
+PPS-GF20 143 / 153 °C). The body's lowest 2 mm, on the PEEK plate over the 197 °C block, average 74–75 °C
+calibrated and 103–107 °C bounding whatever the skin. So a skinned body stays under PPS-CF's HDT, but its hottest
+parts run about 30–60 °C above PPS-CF's 100 °C Tg, and in the bounding case so does its base: heat is weakened for
+this nozzle, not lifted, and spatter on the exit face and the slot that sets the gas sheet still rule it out. The
+PPS-GF20 runs use the gray α 0.6 and the stiffness after a 130 °C anneal; a 230 °C anneal darkens it. The Ø40
+nozzle (MK-11a) wasn't rerun: it bolts straight onto the 200 °C well block.
 
 ## Rescreen of the 62 pieces
 
@@ -130,7 +139,7 @@ each piece, whether every reason that kept it metal still holds. Full table: [`o
 
 | Reason (issue 260) | Now | Why |
 |---|---|---|
-| 1. Heat at the 200 °C well blocks | stands, except the slot nozzles | no H2D grade holds a clamp at 200 °C: PPS-CF's Tg is 100 °C, printed grades creep above it, and the best, PPS-GF20 annealed at 230 °C, reaches its 1.8 MPa HDT at 219.6 °C in a short ramp test. The nozzle rerun lifts it for the two slot nozzles |
+| 1. Heat at the 200 °C well blocks | stands, weakened for the T3 slot nozzle | no H2D grade holds a clamp at 200 °C: PPS-CF's Tg is 100 °C and printed grades creep above it; its HDT, 235 °C at 1.8 MPa, comes from a short ramp test. The nozzle rerun weakens it for MK-27a on its PEEK plate, not for MK-11a, which sits on the 200 °C block |
 | 2. Scattered 1070 nm light | weakened | a clean skin keeps a printed arm near 60 °C; fouled, 78 °C mean and 95 °C max |
 | 3. Stiffness at the recoater blade | stands | 13× softer at 60 °C (PPS-CF, taped); PPS-GF20 17× |
 | 4. The beam enclosure | stands | a printed polymer can't be the guard for a 300–400 W beam (IEC 60825-4 tests guards by burn-through) |
@@ -139,16 +148,17 @@ each piece, whether every reason that kept it metal still holds. Full table: [`o
 
 Verdicts that change: **0 of 62**. Fourteen pieces have reason 2 weakened, and each still has another reason
 that stands: stiffness for the hopper arms, carriage brackets and the coaxial plate (MK-08d/e, MK-28d/e, MK-22a);
-gas-tightness for the slot nozzles (MK-11a, MK-27a), where the nozzle rerun lifts heat too and spatter and the gas
-sheet also count against a print, and gas-tightness and heat for their collectors (MK-11b, MK-27c), which weren't
-rerun; and aluminum powder for the cord clamps, the stage shield and the overflow cups (MK-08c, MK-28c, MK-12,
+gas-tightness for the T3 slot nozzle (MK-27a), where the nozzle rerun weakens heat too and spatter and the gas
+sheet also count against a print; gas-tightness and heat for the Ø40 slot nozzle (MK-11a), which sits on the
+200 °C block, and for the collectors (MK-11b, MK-27c), none of them rerun; and aluminum powder for the cord clamps, the stage shield and the overflow cups (MK-08c, MK-28c, MK-12,
 MK-16, MK-30).
 
 ## Coupons to print now
 
 Print these on the H2D now, before anything goes into a bill. Bambu PPS-CF and Polymaker PPS-GF20 go on the left
 hotend with a 0.4 mm hardened nozzle (Bambu allows PPS-CF only on the left; CLAUDE.md allows only 0.2 or 0.4 mm), dried
-on the H2D's bed at 110–120 °C for 10–12 h first; PC and PETG from the lab's stock are the controls. Purchases
+on the H2D's bed at 110–120 °C for 10–12 h first; PC and PETG are the controls, assumed on hand (inventory.csv lists
+no filament; a PC spool is $24–40). Purchases
 $235–377 (the "coupon test now" lines in [`out/bill_changes.md`](out/bill_changes.md)): a spool each of Bambu PPS-CF
 ($78–130) and PPS-GF20 ($67.50), foil tape, high-temperature white paint, M3 heat-set inserts, a solar power meter,
 four type K thermocouples and a 500 W halogen work light (estimates). Tests 3 and 5 need an oven, borrowed from
@@ -157,7 +167,7 @@ another BYU lab, since the inventory lists none. [`coupons.py`](coupons.py) writ
 
 | # | Coupon | Grades | Test | What it decides |
 |---|---|---|---|---|
-| 1 | Cantilever strip, 100 × 10 × 3 mm, printed flat | PPS-CF as printed and annealed, PPS-GF20 annealed, PC | Clamp 20 mm of it on the H2D's bed at 60, 80 and 100 °C under a cardboard hood (the bed reaches 120 °C), hang 50 g on the tip, and read the tip's drop at 10 min, 1 h and 10 h against a steel rule in a fixed phone photo | creep of printed grades above 60 °C, which no paper gives above 100 °C; `fea_coated.py`'s 10 h creep factor is an estimate |
+| 1 | Cantilever strip, 100 × 10 × 3 mm, printed flat | PPS-CF as printed and annealed, PPS-GF20 annealed, PC | Clamp 20 mm of it on the H2D's bed at 60, 80 and 100 °C under a cardboard hood (the bed reaches 120 °C), hang 50 g on the tip, and read the tip's drop at 10 min, 1 h and 10 h against a steel rule in a fixed phone photo | creep of printed grades at 60–100 °C, with no data found at 80 °C and up; `fea_coated.py`'s 10 h creep factor is an estimate |
 | 2 | Tile, 40 × 40 × 3 mm, thermocouple in a blind hole | PPS-CF bare, taped and painted white; PPS-GF20 bare (gray) | Set the halogen light to 0.1–0.4 W/cm² (1–4 suns, the scatter beside the bed) with the solar meter and log each tile's steady temperature | whether the skins absorb as little as the α 0.12 and 0.20 assumed here, and how much less gray PPS-GF20 absorbs than black; a halogen lamp at about 3000 K peaks near 1 µm |
 | 3 | Bar, 100 × 20 × 5 mm, with two V-grooves 80 mm apart, and a 40 mm cube at 30 % infill for z (as in Polymaker's TDS) | PPS-CF, PPS-GF20 | Anneal in an oven at 130 °C (PPS-CF 6 h, as in Lyu 2024; PPS-GF20 10 h, Polymaker's setting) and at the makers' higher settings (PPS-CF 200 °C for 8 h, inside Bambu's 180–220 °C for 6–12 h; PPS-GF20 230 °C, for which Polymaker gives no time); measure length in x, y and z, and flatness | annealing shrinkage and warp of a bar: Polymaker gives it only for a 40 mm cube (PPS-GF20 39.86 → 39.81 mm in XY and 39.76 → 39.56 mm in Z at 130 °C), Bambu not at all |
 | 4 | Boss with an M3 heat-set insert | PPS-CF, PPS-GF20 | Torque a screw to 0.5 N·m, hold 24 h at 100 °C on the bed, then measure the torque to loosen it | whether an insert holds in a hot printed part |
@@ -175,12 +185,13 @@ Done:
 
 - CalculiX reruns of the parked recoater arm, its stiffness and the T3 nozzle body, bare and with aluminum tape,
   white paint and fouled paint, and for Polymaker's PPS-GF20 bare and taped, from its TDS
-  ([`out/fea_coated.md`](out/fea_coated.md)); the baseline matches issue 260 once the PR 418 gap is closed.
+  ([`out/fea_coated.md`](out/fea_coated.md)); the baseline matches issue 260 once the PR 418 gap is closed, and
+  issue 260's own case on the current CAD, with the gap, is saved too (`fea_coated.py asis`).
 - The rescreen of all 62 pieces ([`out/rescreen.md`](out/rescreen.md)): no verdict changes.
 - The bill changes for B, K and C with store prices ([`out/bill_changes.md`](out/bill_changes.md)).
 - Two Edison literature answers, with every artifact ([`edison/`](edison/)).
-- The filament table: ten Bambu grades from Bambu's store, wiki and data sheets, and 53 other products from their
-  makers' data sheets and listings ([`sources/filaments-h2d.csv`](sources/filaments-h2d.csv)).
+- The filament table: ten Bambu grades from Bambu's store, wiki and data sheets, and 53 other rows from makers'
+  data sheets and listings, one of them Bambu PPS-CF again at another store ([`sources/filaments-h2d.csv`](sources/filaments-h2d.csv)).
 - The coupon plan.
 
 Not done:
@@ -191,7 +202,8 @@ Not done:
   fouled paint are estimates, and so is the 10 h creep factor for printed grades (from issue 260).
 - No E595 data exists for printed PPS, PPA or carbon-filled grades, and none was measured.
 - PPS-GF20's stiffness against temperature and its gray's α are estimates (read by eye off its TDS's HDT curves,
-  and between white and black). The arm runs below its Tg, where its stiffness hardly changes.
+  and between white and black). The bare arm's mean (84 °C) is below its 95 °C Tg, where its stiffness hardly
+  changes, but its hottest point (109 °C) is above it; the stiffness run uses the arm's mean temperature.
 - Some pages weren't reachable from the runner: 3dxtech.com, shop.polymaker.com, us.elegoo.com and siraya.tech
   (HTTP 429), bambulab.com, fiberlogy.com, esun3d.com and filament2print.com (HTTP 403). Values from those makers
   come from resellers' pages or search snippets, and the CSV marks snippets. They weren't fetched through the lab's
@@ -200,5 +212,8 @@ Not done:
   no browser imitation), so the Bambu rows were read that way. If the lab counts that 402 as a block, a person should
   re-read those pages.
 - There is no oven quote; the $300–700 is an estimate.
+- The Ø40 slot nozzle (MK-11a) and the collectors (MK-11b, MK-27c) weren't in the nozzle rerun. B and K also buy a
+  redrawn Ø40 nozzle as line GZD40 (a $131.50–248.95 laser-cut stack from the gas run), which isn't among the 62
+  pieces and wasn't rescreened.
 - [`../fea_printed.py`](../fea_printed.py) itself still has the PR 418 gap; the fix is in
   [`fea_coated.py`](fea_coated.py) (`recoater_geometry_in_contact`), so issue 260's own outputs are unchanged.

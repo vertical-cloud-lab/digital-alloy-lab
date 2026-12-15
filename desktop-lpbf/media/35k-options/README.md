@@ -71,6 +71,16 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
       - the owned items' checks;
       - whether the field evaluation and Facilities' work come out of the $35,000.
     - The video asks the first, third and fifth, and leaves out Facilities' work.
+11. **7:08, printable grades.** Said: "One glass-filled P P S, once annealed, holds a light load past two hundred
+    degrees, so it's on our list of test coupons".
+    - True of PPS-GF20 after a 230 °C anneal: HDT 249 °C at 0.45 MPa and 220 °C at 1.8 MPa (Polymaker's data
+      sheet).
+    - But Bambu's PPS-CF, named just before, does better without annealing: 264 / 235 °C. PPS-GF20 is on the
+      coupon list for its gray color, to see how much less a lighter PPS absorbs.
+    - HDT is a short test, a loaded bar heated steadily until it bends a set amount. It isn't a long hold, and the
+      creep data stop at 80 °C ([details](../../fast-track/printed/high-temp/details.md#creep-grade-by-grade)).
+    - Source: [`filaments-h2d.csv`](../../fast-track/printed/high-temp/sources/filaments-h2d.csv), the Bambu PPS-CF
+      and PPS-GF20 rows. Found by a second read-only check, of the Part 1 files.
 
 **Checked and kept:**
 
@@ -80,11 +90,9 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
   $39,363. It adds the laser's full price to B's expected purchases, which already hold a quarter of that price as an
   allowance. So it counts a replacement at the same price that carries the same allowance. With a replacement that
   works, B comes to about $38,000.
-- **7:08, "holds a light load past two hundred degrees".** After a 230 °C anneal, PPS-GF20's HDT is 249 °C at 0.45
-  MPa and 220 °C at 1.8 MPa (Polymaker's data sheet).
-  - HDT is a short test, a loaded bar heated steadily until it bends a set amount. It isn't a long hold.
-  - The creep data stop at 80 °C
-    ([details](../../fast-track/printed/high-temp/details.md#creep-grade-by-grade)).
+- **7:08, "we found no report of anyone printing them on an H2D"** (the PEI, PEKK and PPSU grades). True of those.
+  A reseller did print small parts in Victrex AM 200, a low-melt PAEK, on a stock H2D, outside Victrex's numbers
+  ([details](../../fast-track/printed/high-temp/details.md#what-the-h2d-can-print)).
 
 **Sound:** the whisper check heard "as-is" as "Aziz" (4:02, 4:25), "PPA" as "PPO" (8:36), and "Trumpf's" as "Trump's"
 (3:14). [`captions.en.srt`](captions.en.srt) spells each one correctly.

@@ -119,6 +119,23 @@ def recoater_geometry_in_contact():
 FP.recoater_geometry = recoater_geometry_in_contact
 
 
+def case_scatter_as_is(results, mats=("6061-T6", "PPS-CF (FDM)")):
+    """Issue 260's own case_scatter (../fea_printed.py) on the current CAD, without the contact fix above: the arm's
+    end face misses the 70 C hopper joint, so the arm loses that heat path. Kept to show what the gap does."""
+    FP.recoater_geometry = _recoater_geometry
+    try:
+        g = FP.recoater_geometry()
+        sub = {}
+        FP.case_scatter(sub, mats=mats)
+    finally:
+        FP.recoater_geometry = recoater_geometry_in_contact
+    made = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+    sc = sub["scatter"]
+    results["scatter_as_is"] = dict({k: v for k, v in sc.items() if k != "rows"},
+                                    rows=[dict(r, run=made) for r in sc["rows"]],
+                                    gap_mm=round(g["arm"].BoundingBox().ymin - g["y_end"], 3))
+
+
 # --------------------------------------------------------------------------------------------------------------------
 def case_scatter(results, mats=SCATTER_MATS):
     """../fea_printed.py's case_scatter with a per-material emissivity."""
@@ -332,13 +349,24 @@ def report(results):
     if nzr:
         md += ["## T3 slot nozzle body on the block (MK-27a on MK-27b), A 0.3", "",
                "| Body and surface | Condition | α 1070 | ε | Mean (°C) | Lowest 2 mm (°C) | Exit face max (°C) | "
-               "HDT 0.45 MPa (°C) | Tg (°C) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+               "Body max (°C) | HDT 0.45 MPa (°C) | Tg (°C) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for r in nzr["rows"]:
             md.append(f"| {r['material']}{dagger(nzr, r)} | {r['condition']} | {r['alpha']:.2f} | {r['eps']:.2f} | "
                       f"{r['body_mean_C']:.1f} | {r['body_lowest_2mm_mean_C']:.1f} | {r['exit_face_max_C']:.1f} | "
-                      f"{r['HDT045'] or '–'} | {r['Tg'] or '–'} |")
+                      f"{r['body_max_C']:.1f} | {r['HDT045'] or '–'} | {r['Tg'] or '–'} |")
         md.append("")
         md += footnote(nzr)
+    asis = results.get("scatter_as_is")
+    if asis:
+        md += ["## Issue 260's scatter case as it runs on the current CAD", "",
+               f"[`../../fea_printed.py`](../../fea_printed.py) unchanged: since PR 418 the arm's end face sits "
+               f"{asis['gap_mm']:.2f} mm from the hopper face, so the 70 °C joint is empty. Run "
+               f"{asis['rows'][0]['run']} (`fea_coated.py asis`).", "",
+               "| Material | A | Arm mean / max (°C) | Bracket max (°C) |", "|---|---:|---|---:|"]
+        for r in asis["rows"]:
+            md.append(f"| {r['material']} | {r['A']:.1f} | {r['arm_mean_C']:.1f} / {r['arm_max_C']:.1f} | "
+                      f"{r['bracket_max_C']:.1f} |")
+        md.append("")
     (OUT / "fea_coated.md").write_text("\n".join(md) + "\n")
 
 
@@ -358,7 +386,10 @@ def main():
         case_scatter(results, GF20)
         case_recoater(results, GF20)
         case_nozzle(results, GF20)
-    results["made"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+    if which == "asis":                         # issue 260's scatter case as it runs on the current CAD
+        case_scatter_as_is(results)
+    if which in ("all", "scatter", "recoater", "nozzle"):   # partial runs tag their own rows and keep this
+        results["made"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     path.write_text(json.dumps(results, indent=1, default=float))
     report(results)
     print(f"done in {time.time() - t0:.0f} s")

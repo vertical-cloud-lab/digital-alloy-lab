@@ -3,8 +3,9 @@
 Starts from the issue 260 study's verdicts (../out/screen.csv, written by ../screen.py) and asks, piece by piece,
 whether any of the ways around its six reasons changes the answer:
 
-  R1 heat at the 200 C blocks       nothing printable on the H2D survives 200 C under a clamp; the best, PPS-GF20
-                                    annealed at 230 C, reaches its 1.8 MPa HDT at 219.6 C: unchanged
+  R1 heat at the 200 C blocks       nothing printable on the H2D holds a clamp at 200 C: PPS-CF's Tg is 100 C, and
+                                    its 235 C HDT at 1.8 MPa is a short ramp test: unchanged, except weakened for
+                                    the T3 slot nozzle on its PEEK plate (MK-27a, nozzle rerun)
   R2 scattered 1070 nm light        a clean aluminum-tape or white skin keeps a printed arm at ~60 C mean, 70 C max
                                     (fea_coated.py), under PPS-CF's and PPA-CF's Tg; fouled, 78 / 95 C: weakened
   R3 stiffness at the blade         at 60 C a PPS-CF arm and bracket still let the blade move 13x as far as 6061 and
@@ -45,8 +46,8 @@ REASONS = {
 }
 # what the rescreen found for each reason: "stands" or "weakened" (with the condition)
 STATUS = {
-    "R1": ("stands", "no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C, printed grades creep above it, and "
-                     "the best, PPS-GF20 annealed at 230 C, reaches its 1.8 MPa HDT at 219.6 C in a 2 K/min test"),
+    "R1": ("stands", "no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C and printed grades creep above it; "
+                     "its HDT, 235 C at 1.8 MPa without annealing, comes from a 2 K/min ramp test"),
     "R2": ("weakened", "a clean aluminum-tape or white skin keeps a printed arm at about 60 C mean, 70 C max "
                        "(fea_coated.py); fouled by process condensate, 78 / 95 C"),
     "R3": ("stands", "at 60 C a PPS-CF arm still lets the blade move 13x as far as 6061 (19 against 1.5 um/N), "
@@ -57,9 +58,10 @@ STATUS = {
 }
 
 # Reasons the rescreen weakens for one piece only. Heat: the nozzle rerun (fea_coated.py, MK-27a on its PEEK plate)
-# keeps a taped or white body's exit face at 129-150 C and its lowest 2 mm at 74-107 C, so heat no longer rules out a
-# printed slot nozzle. The collectors (MK-11b, MK-27c) weren't rerun, so heat still stands for them.
-WEAKENED_HERE = {"MK-11a": {"R1"}, "MK-27a": {"R1"}}
+# keeps a taped or white body under PPS-CF's HDT (exit face 129-150 C, body up to 158 C, lowest 2 mm 74-107 C), but
+# above its 100 C Tg, so heat is weakened for MK-27a, not lifted. MK-11a bolts straight onto the 200 C well block and
+# wasn't rerun, nor were the collectors (MK-11b, MK-27c), so heat still stands for them.
+WEAKENED_HERE = {"MK-27a": {"R1"}}
 
 # Each piece: (reasons from the issue 260 study, other blockers, new verdict, note). Verdict "unchanged" keeps the
 # issue 260 verdict; anything else replaces it.
@@ -91,8 +93,9 @@ P = {
     "MK-10a": (["R4"], "the slide's ghosts focus on its wall", "unchanged", ""),
     "MK-10c": (["R4", "R3"], "clamps the lens", "unchanged", ""),
     "MK-11a": (["R2", "R6", "R1"], "spatter on the exit face; the 4 mm slot sets the gas sheet", "unchanged",
-               "heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in "
-               "B, K and C it is a $9.31 laser-cut piece"),
+               "sits on the 200 C well block, which the nozzle rerun didn't cover, so heat still stands; in B, K "
+               "and C it is a $9.31 laser-cut piece, and B and K also buy the redrawn Ø40 nozzle as line GZD40, a "
+               "$131.50-248.95 laser-cut stack that isn't among the 62"),
     "MK-11b": (["R2", "R6", "R1"], "swallows fume and spatter", "unchanged",
                "not in the nozzle rerun, so heat still stands; in B, K and C a $7.43 laser-cut piece"),
     "MK-12": (["R5", "R2"], "powder falls on it; $22.68 bent 304", "unchanged", ""),
@@ -114,7 +117,8 @@ P = {
     "MK-25": (["R1"], "", "unchanged", ""),
     "MK-26": (["R1"], "the alloy is melted onto them", "unchanged", ""),
     "MK-27a": (["R2", "R6", "R1"], "spatter; 30 Ø1.5 holes; the slot sets the gas sheet", "unchanged",
-               "heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy"),
+               "the nozzle rerun keeps a taped PPS-CF body under its HDT but above its Tg, so heat is weakened, not "
+               "lifted; spatter and the gas sheet still rule it out. A printed copy could still serve cold-flow tests"),
     "MK-27b": (["R1"], "197-199 C under the nozzle", "unchanged", ""),
     "MK-27c": (["R2", "R6", "R1"], "takes the fume and spatter", "unchanged",
                "not in the nozzle rerun, so heat still stands"),
@@ -173,10 +177,10 @@ SCENARIOS = {
     "coupon test now": {
         "what": "the coupons in the README, so a test decides the close calls before anything is committed",
         "lines": [
-            ("new", "PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab)", 0.0, 0.0,
-             "PRICE:Bambu PPS-CF"),
-            ("new", "PPS-GF20 filament (gray; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg "
-                    "spool", 0.0, 0.0, "PRICE:Polymaker Fiberon PPS-GF20"),
+            ("new", "PPS-CF filament, one 0.75 kg spool (PC and PETG assumed on hand; inventory.csv lists no "
+                    "filament)", 0.0, 0.0, "PRICE:Bambu PPS-CF"),
+            ("new", "PPS-GF20 filament (gray and glass-filled, to test whether a lighter PPS absorbs less), one "
+                    "0.5 kg spool", 0.0, 0.0, "PRICE:Polymaker Fiberon PPS-GF20"),
             ("new", "aluminum foil tape, high-temperature white paint, M3 heat-set inserts", 30.0, 60.0, "estimate"),
             ("new", "a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K "
                     "thermocouples", 40.0, 80.0, "estimate"),
