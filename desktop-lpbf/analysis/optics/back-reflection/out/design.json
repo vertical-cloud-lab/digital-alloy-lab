@@ -202,29 +202,33 @@
   "head tilted 1 deg the right way": {
    "worst_W": 25.85355153571495,
    "worst_with_direction_rule_W": 1.1080772172381759,
-   "at": [
-    0.0,
-    -14.0
-   ],
-   "k": 0.58,
-   "depth_um": 5.0,
-   "width_um": 60.0,
-   "lag_um": 0.0,
-   "scan_deg": 0,
+   "worst_with_rule_at": {
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 60.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
    "source": "out/wedge.json design_basis"
   },
   "head tilted 1 deg the wrong way": {
    "worst_W": 83.00180896397102,
    "worst_with_direction_rule_W": 10.277199052509463,
-   "at": [
-    0.0,
-    -14.0
-   ],
-   "k": 0.58,
-   "depth_um": 1.0,
-   "width_um": 40.0,
-   "lag_um": 0.0,
-   "scan_deg": 0,
+   "worst_with_rule_at": {
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 1.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
    "source": "out/wedge.json design_basis"
   }
  },
@@ -933,5 +937,5 @@
    "cost_usd": 300
   }
  ],
- "note_sign_error": "top_with_sign_error ranks the designs (no wrong-way rows) by the worse of the two signs of their head tilt: the core, then the cladding (the pool's under the wrong sign where traced; unknown at 3 deg, ranked last)"
+ "note_sign_error": "top_with_sign_error ranks the designs (no wrong-way rows) by the worse of the two signs of their head tilt: the core, then the cladding (the pool's under the wrong sign where traced; unknown at 3 deg, ranked last). Under a wrong sign the plate's own core return is traced for a polished plate only (returns.json head_tilt); the other finishes keep their level plate's core return, and every finish its level plate's cladding, which wasn't traced under any tilt"
 }

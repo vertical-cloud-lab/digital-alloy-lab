@@ -24,11 +24,16 @@
    for the cladding, housing and head (its 60 points, 600 rays, k 0.58 and 0.86). Its level and 3 deg rows repeat
    out/design.json's tilt_pool and out/cladding.json.
 
+4. The field (wedge_field(), --field-only to add it to an existing out/wedge.json in a few seconds). For each wedge
+   and k 0.58, 0.72 and 0.86, over the T3 blanks on a 2 mm grid: the chief ray's extra lean on the bed against the
+   level window at the same k, and the window's thickness where the chief ray crosses each face, against its 5 mm
+   at the center (0, -6.5). The focus moves by about (1 - 1/n) x that change (a plate's focal shift; estimate).
+
 The slide isn't wedged here: it is 1.0 mm thick and Ø101.6, and a 1-2 deg wedge changes the thickness by 1.8-3.5 mm
 across it, so a wedged slide would be a thick custom part, not a cheap cover slide.
 
 -> out/wedge.json.  Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_wedge.py
-(numpy; about 5 min on two processes, < 4 GB; --ghosts-only for part 1, a few seconds)
+(numpy; about 5 min on two processes, < 4 GB; --ghosts-only for parts 1 and 4, a few seconds)
 """
 from __future__ import annotations
 
@@ -237,8 +242,56 @@ def pool(jobs):
     return ripple, dict(core=core, front=front)
 
 
+def wedge_field():
+    """Part 4: the lean, thickness and focus change over the blanks, by wedge and k (see the docstring)."""
+    _, _, xy = RT.plate_grid(2.0)
+    xy = xy[RT.in_blanks(xy)]
+    out = dict(n_points=int(len(xy)), cases={})
+    for wdeg in (1.0, 2.0, -1.0, -2.0):
+        label = f"window wedged {abs(wdeg):g} deg (thick edge {'+y' if wdeg > 0 else '-y'})"
+        rows = {}
+        for k in (0.58, 0.72, 0.86):
+            u0 = RT.geometry(B.Config(k2=k), xy)["u"]
+            cfg = B.Config(k2=k, win_wedge=math.radians(wdeg))
+            q, e, geo = chief_above(cfg, xy)
+            du = (geo["u"][:, 1] - u0[:, 1]) * 1e3
+            dts = []
+            p, d = q.copy(), e.copy()
+            for nm, z, c, nrm, nb, na, R in B.plates(cfg)[::-1]:
+                if not nm.startswith("window"):
+                    continue
+                nrm = np.asarray(nrm, float)
+                t = B.hit_plane(p, d, np.array([c[0], c[1], z]), nrm)
+                p = p + t[:, None] * d
+                y = p[:, 1] - c[1]
+                dts.append(math.tan(cfg.win_wedge) * y)        # upper face z = z1 + tan(w) (y - yc); lower face flat
+                d, _ = B.refract(d, np.broadcast_to(nrm, d.shape), na, nb)
+            dt = np.stack(dts)
+            rows[f"k {k:.2f}"] = dict(
+                lean_change_mrad_y=[float(du.min()), float(du.mean()), float(du.max())],
+                thickness_change_mm=[float(dt.min()), float(dt.max())],
+                thickness_change_mm_by_face=dict(upper=[float(dt[0].min()), float(dt[0].max())],
+                                                 lower=[float(dt[1].min()), float(dt[1].max())]),
+                focus_shift_mm=[float(dt.min() * (1 - 1 / B.N_FS)), float(dt.max() * (1 - 1 / B.N_FS))])
+            print(f"{label}, k {k:.2f}: lean {du.min():.2f}/{du.mean():.2f}/{du.max():.2f} mrad, thickness "
+                  f"{dt.min():+.2f} to {dt.max():+.2f} mm", flush=True)
+        out["cases"][label] = rows
+    out["note"] = ("T3 blanks, 2 mm grid; lean change: min/mean/max of the chief ray's extra lean on the bed in y "
+                   "(+y away from the lens axis) against the level window at the same k, mrad; thickness change: "
+                   "the window's thickness at the chief ray's crossings of its upper and lower faces against its "
+                   "5 mm at the center (0, -6.5); focus shift: (1 - 1/n) x that, an estimate")
+    return out
+
+
 def main():
     t0 = time.time()
+    path = HERE.parent / "out" / "wedge.json"
+    if "--field-only" in sys.argv:
+        res = json.loads(path.read_text())
+        res["field"] = wedge_field()
+        path.write_text(json.dumps(res, indent=1) + "\n")
+        print(f"field added to {path.name} [{time.time() - t0:.0f} s]")
+        return
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
     res = dict(note="400 W, k 0.72 for the ghosts (as run_stray.py); the pool rows are uncoated-slide watts like "
                     "out/pool_ripple.json (a V-coated slide adds 13.5 %), smooth pool, worst over the T3 blanks with "
@@ -251,7 +304,8 @@ def main():
         res["design_basis"]["note"] = ("core: run_design.py's basis (1 mm grid over the blanks, 40 shapes, 8 "
                                        "directions, k 0.58/0.86); front: run_cladding.py's (its points, 600 rays, "
                                        "k 0.58/0.86), as its pool(); uncoated slide")
-    (HERE.parent / "out" / "wedge.json").write_text(json.dumps(res, indent=1) + "\n")
+    res["field"] = wedge_field()
+    path.write_text(json.dumps(res, indent=1) + "\n")
     print(f"done in {time.time() - t0:.0f} s")
 
 

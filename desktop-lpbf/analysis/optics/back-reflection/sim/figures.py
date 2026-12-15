@@ -450,10 +450,11 @@ def fig_tilt_sweep():
     axs[1].legend(loc="upper right", fontsize=6.8, frameon=False, handlelength=1.2)
     fig.suptitle("Most of a head tilt's gain comes in its first degree, and a small tilt fails gently. A wedged "
                  "window (diamonds,\nat the lean it gives the beam) acts like a 0.5° tilt. Smooth melt pool (dots; "
-                 "green bars: rippled), hatch toward the axis,\nworst over the T3 blanks, 400 W, uncoated slide (the "
-                 "ripple study's grid; out/wedge.json, out/pool_ripple*.json)", fontsize=8.2, color=INK, x=0.01,
+                 "green bars: rippled), hatch toward the axis,\n400 W, uncoated slide; the core worst over the T3 blanks, "
+                 "the cladding over the plate's front (the ripple study's\nbasis; out/wedge.json, "
+                 "out/pool_ripple*.json)", fontsize=8.2, color=INK, x=0.01,
                  ha="left")
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.13, top=0.80, wspace=0.25)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.13, top=0.76, wspace=0.25)
     fig.savefig(IMG / "tilt_sweep.png", facecolor=SURF)
     plt.close(fig)
 

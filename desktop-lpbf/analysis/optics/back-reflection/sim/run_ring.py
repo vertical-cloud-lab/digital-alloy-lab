@@ -21,7 +21,7 @@ out/wedge.json's design_basis (1 deg) "coll_housing", which checks the accountin
 Gaussian of 1/e2 radius 2.5 mm (beamline.D_BEAM) through the bore, centered and 0.5-1.5 mm off center.
 
 -> out/ring.json.  Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_ring.py [--quick]
-(numpy; about 6 min on one process)
+(numpy; about 5 min on one process)
 """
 from __future__ import annotations
 

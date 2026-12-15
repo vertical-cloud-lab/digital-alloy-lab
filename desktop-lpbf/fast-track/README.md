@@ -712,11 +712,13 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      box), then ramp. `ftctl` refuses to arm with the bit set, refuses marks within 15 mm of the lens axis or slower
      than 100 mm/s, and turns every hatch toward the lens axis
      ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign first:
-     the lens exit must swing toward the plate (+y), and with the guide beam at galvo zero the spot on the plate must
-     sit 0.87 mm further toward +y than on a card 50 mm higher
+     the lens exit must swing toward the plate (+y). Then hold one guide-beam spot over the plate and mark it on a card
+     on the plate and on the card 50 mm higher, with the head level and then tilted: the tilted head's shift between
+     the two heights, minus the level head's, must be 0.87 mm toward +y at 1° (2.6 mm at 3°)
      ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
-     The wrong sign returns 12 W into the core at 1° and 188–313 W at 3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has
-     back-reflection protection, and its core and cladding return limits;
+     Galvo zero lands over the nozzle, not the plate. The wrong sign returns 12 W into the core at 1° and 188–313 W at
+     3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has back-reflection protection,
+     and its core and cladding return limits;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
      plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;

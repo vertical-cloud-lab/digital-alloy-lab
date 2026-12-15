@@ -14,7 +14,8 @@ tilt, the keyhole parked or moving.
 Stray: the slide's ghost on the beam tube and lens nose (stray.json ghosts), the specular beam on the stack.
 Head tilts: none, 1 or 3 deg the right way, 1 or 3 deg the wrong way. The 3 deg pools are computed here; the 1 deg
 ones come from run_wedge.py's design basis (out/wedge.json design_basis: this script's grid and shapes for the core,
-run_cladding.py's points for the cladding), whose level and 3 deg rows repeat this script's (checked when it runs).
+run_cladding.py's points for the cladding), whose level and 3 deg core rows repeat this script's (checked when it
+runs; it has no level or 3 deg cladding rows to check, as those come from out/cladding.json).
 A wrong-way tilt is a setup error, not a design, so each right-way row also records the same design with the sign
 wrong, and a second ranking (top_with_sign_error) orders the designs by the worse of the two signs.
 Costs are estimates unless the repo has a price (parts.csv). -> out/design.json
@@ -137,9 +138,10 @@ def main():
                 assert abs(a - b) <= 1e-6 * max(1.0, abs(a)), (c, key, a, b)
     for h in ("1 deg the right way", "1 deg the wrong way"):
         e = wedge["core"][f"head tilted {h}"]
-        tilt_pool[f"head tilted {h}"] = dict(worst_W=e["worst_W"],
-                                             worst_with_direction_rule_W=e["worst_with_direction_rule_W"],
-                                             **e["worst_with_rule_at"], source="out/wedge.json design_basis")
+        tilt_pool[f"head tilted {h}"] = dict(worst_W=e["worst_W"],          # where the rule's worst sits; the
+                                             worst_with_direction_rule_W=e["worst_with_direction_rule_W"],  # other
+                                             worst_with_rule_at=e["worst_with_rule_at"],     # rows' at: any direction
+                                             source="out/wedge.json design_basis")
     # the level case two ways (T3 bands by angle on a 2 mm grid in run_pool.py, and per point on 1 mm here): keep the
     # larger
     pool_any = max(pool_any, tilt_pool["level"]["worst_W"])
@@ -291,7 +293,10 @@ def main():
                head_options=head_options, top_with_sign_error=top_robust,
                note_sign_error="top_with_sign_error ranks the designs (no wrong-way rows) by the worse of the two "
                                "signs of their head tilt: the core, then the cladding (the pool's under the wrong "
-                               "sign where traced; unknown at 3 deg, ranked last)")
+                               "sign where traced; unknown at 3 deg, ranked last). Under a wrong sign the plate's "
+                               "own core return is traced for a polished plate only (returns.json head_tilt); the "
+                               "other finishes keep their level plate's core return, and every finish its level "
+                               "plate's cladding, which wasn't traced under any tilt")
     (OUT / "design.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("tilt_pool", "pool_any_direction_W", "pool_direction_rule_W",
                                           "keyhole_parked_W", "keyhole_parked_rippled_W", "keyhole_moving_W",

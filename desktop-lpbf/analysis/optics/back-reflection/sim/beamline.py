@@ -374,7 +374,9 @@ def _cyl_block(p, d, z0, z1, c, r):
 def trace_return(cfg: Config, p, d, phi1, phi2):
     """Rays leaving the plate going up (p, d: (n, 3)) at galvo angles phi1, phi2 (scalars, or one per ray). Returns a
     dict: the bin (index into BINS) where each ray ends, the transmission of the glass faces, flags for the rays that
-    land on each mirror, and the fiber-end position (mm) and angle (rad, 2-vector) of the rays that reach it."""
+    land on each mirror, the fiber-end position (mm) and angle (rad, 2-vector) of the rays that reach it, and each
+    ray's offset from the axis (mm, 2-vector) in the collimator's plane (coll_h: every ray, as if nothing stopped it)
+    and on the port face (port_h: NaN for the rays stopped before it)."""
     n = p.shape[0]
     alive = np.ones(n, bool)
     where = np.full(n, -1, int)

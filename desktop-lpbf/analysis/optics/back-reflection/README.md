@@ -33,6 +33,7 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
 - **Proposed:**
   - a 1° head tilt, once its sign is checked;
   - thermocouples and a return photodiode;
+  - a return ring under the collimator, to take the light that now lands on its housing;
   - asking IPG for its core and cladding return limits.
 - **It corrects §1–§9 in seven places:**
   - the melt pool returns up to 29 W into the core when scanned outward, not 0.2–2 W;
@@ -793,15 +794,15 @@ the bins over the plate's front, where returns are largest):
     cladding (`design_basis`), and a polished plate 0.4 W ([`out/returns.json`](out/returns.json) `head_tilt`),
     against 166 W from the pool (`design.json` `head`) and 236–276 W from a polished plate (§10.3) into the core at
     3°. At 0.5° the wrong way the core is about the level head's.
-  - **A wedged window acts like a small head tilt.** Wedged 2° with its thick edge away from the lens axis, the
-    glass turns the beam by (n − 1) × 2° = 0.9°. The galvos make up the position, so what is left is a lean: every
-    chief ray reaches the bed leaning 7.6–10.3 mrad further outward (0.44–0.59°, at k 0.86–0.58; the table's 9.0 is
-    at k 0.72), about what a 0.5° tilt gives. The pool returns 1.4 W, against 1.5 W for a 0.5° tilt. Its ghosts
-    don't change (§10.6). Wedged the other way round, it acts as a 0.5° tilt the wrong way. Its thickness changes
-    by −0.65 to +0.58 mm where the chief rays cross it (k 0.58–0.86, either way round; −0.5 to +0.4 mm at k 0.72),
-    which moves the focus by −0.20 to +0.18 mm (*estimate*: the plate's focal shift, against a 3.9 mm Rayleigh
-    range), and the field calibration takes out the beam's shift. A Ø100 wedged window would be a custom part; a 1°
-    shim under the head is cheaper.
+  - **A wedged window acts like a small head tilt.** Wedged 2° with its thick edge away from the lens axis, the glass
+    turns the beam by (n − 1) × 2° = 0.9°. The galvos make up the position, so what is left is a lean: every chief ray
+    reaches the bed leaning 7.6–10.3 mrad further outward (0.44–0.59°: the means over the blanks at k 0.86–0.58, 9.0
+    at k 0.72; [`out/wedge.json`](out/wedge.json) `field`), about what a 0.5° tilt gives. The pool returns 1.4 W,
+    against 1.5 W for a 0.5° tilt. Its ghosts don't change (§10.6). Wedged the other way round, it acts as a 0.5° tilt
+    the wrong way. Where the chief rays cross it, its thickness differs from the center's by −0.65 to +0.53 mm (k
+    0.58–0.86, either way round; −0.5 to +0.4 mm at k 0.72; `field`), which moves the focus by −0.20 to +0.16 mm
+    (*estimate*: (1 − 1/n) × that, a plate's focal shift, against a 3.9 mm Rayleigh range), and the field calibration
+    takes out the beam's shift. A Ø100 wedged window would be a custom part; a 1° shim under the head is cheaper.
   - **A rippled pool at 1° holds up** ([`out/pool_ripple_tilt1.json`](out/pool_ripple_tilt1.json); the ripple
     table below): 1.1–2.1 W into the core and 7.0–11 W into the cladding over the seven ripples, against 1.1 W and
     9.9 W for the smooth pool on the same basis. The design search now includes 1° (§10.8).
@@ -837,12 +838,14 @@ the bins over the plate's front, where returns are largest):
   - **The cladding may be less forgiving:** up to 20 W with the rule (17 W smooth), a rise not shown to be beyond
     the noise. With the head tilted 3°, the core stays at 0.4–1.4 W in every case, but a very rough pool (2 µm over
     60 µm) puts 13 W into the cladding (7 W smooth), a doubling that is probably real.
-  - **At 1° the ripple moves the core a little and the cladding not beyond the noise.** The core stays at
-    1.1–2.1 W; the 2.1 W, at 0.2 µm over 15 µm, has a standard error of 0.8 W. The cladding stays at 7.0–11 W against
-    9.9 W smooth, and the roughest pool, which doubles the cladding at 3°, gives 11 W at 1°. So with a rippled pool
-    the two tilts end up about level: 3° keeps the core lower (up to 1.4 W against 2.1 W), 1° the cladding (up to
-    11 W against 13 W). The smooth row's 9.9 W against `design_basis`'s 8.1 W is the same 60 points at 400 rays a
-    point against 600, so the cladding columns carry ray-sampling noise of about that size (20 %).
+  - **At 1° the ripple moves neither the core nor the cladding beyond the noise.** The core stays at 1.1–2.1 W; the
+    2.1 W, at 0.2 µm over 15 µm, has a standard error of 0.8 W, so it sits 1.4 standard errors above the smooth pool's
+    1.1 W. The cladding stays at 7.0–11 W against 9.9 W smooth, and the roughest pool, which doubles the cladding at
+    3°, gives 11 W at 1°. So with a rippled pool the two tilts end up about level: their worst cores (1.4 W at 3°, 2.1
+    W at 1°) lie within the noise of each other, and the roughest pool takes 3°'s cladding to 13 W against 11 W at 1°.
+    The smooth row's 9.9 W against `design_basis`'s 8.1 W is the same 60 points, with 30 pool shapes at 400 rays a
+    point against 40 shapes at 600, so the cladding columns carry ray-sampling and shape-set differences of about that
+    size (the smooth rows' cladding, housing and head differ from `run_cladding.py`'s basis by −11 to +23 %).
   - **A first pass with 6 samples of the long waves gave about 9 W with the rule. That was sampling noise.** With
     long waves each sample is one random tilt of the whole pool, and one sample in six can put several watts into
     the core at whichever bed point it happens to match. With 48 samples the noise shrinks, though the worst points'
@@ -850,8 +853,8 @@ the bins over the plate's front, where returns are largest):
     a few standard errors, so the rippled rows lean high.
   - This run's smooth row differs a little from the numbers above. Its head-tilted core (0.97 W against 1.1–1.2 W)
     uses a 2 mm grid and 30 shapes, against `run_design.py`'s 1 mm grid and 40. Its cladding (16.6 W against 16 W)
-    is at the same 60 points as `run_cladding.py`'s with 400 rays a point against 600, so that gap is ray
-    sampling.
+    is at the same 60 points as `run_cladding.py`'s, with 30 shapes at 400 rays a point against 40 at 600, so that
+    gap is ray sampling and the shape set.
 
 ### 10.5 Where the rest of the light lands
 
@@ -941,7 +944,7 @@ upper bound):
   1–2° wedge would change its thickness by 1.8–3.5 mm across it.
 - **No ghost reaches the core in any useful amount:** under 10⁻⁴⁰ W with the stack level, 9.4 × 10⁻⁶ W with the
   uncoated slide tilted 2° toward the axis (6.5 × 10⁻⁷ W V-coated), and 4.7 × 10⁻⁴ W with the window wedged 2°
-  (`wedge.json` `ghosts`).
+  with its thick edge away from the axis (V-coated slide; 5 × 10⁻³¹ W the other way round; `wedge.json` `ghosts`).
 - **The V-coat costs 13.5 % on every return,** because the slide then passes more light both ways: the pool's
   4.1 W becomes 4.65 W.
 
@@ -953,7 +956,7 @@ upper bound):
 | Single-mode fiber, fiber fuse | as above | Propagates from about 1 W at 1.064 µm (1.63 MW/cm²). The delivery fiber already carries 400 W, so a fuse needs a hot spot to start it, not more power. | Measured and modeled | [Shuto 2015](https://doi.org/10.5772/58959) |
 | Cladding and its light stripper | 18 W worst (smooth pool), up to 23 W if it ripples; 9.2 W with the head tilted 1°, up to 13 W rippled; 6.7 W with 3°, up to 15 W rippled; 0.8 W from a blasted plate | Strippers demonstrated from 100 W to 2.16 kW; the YLR's own rating isn't published | Measured demos; **data gap** for the YLR | [Bansal 2015](https://doi.org/10.1117/12.2079181) |
 | Fiber coating | heat from stripped light | Acrylate pyrolysis 77–177 °C; high-temperature acrylate about 150 °C (unverified) | Modeled range; *estimate* | [Shuto 2016](https://doi.org/10.1155/2016/2781392); Yu 2022 via Edison sim-damage §2.2 |
-| Collimator housing and connector | 65 W worst at one point (smooth pool, 31 W averaged), up to 72 W rippled; 38 W with the head tilted 1°, up to 43 W rippled; 23 W with 3°, up to 35 W rippled; 1.9 W from a blasted plate. A Ø12 ring under the collimator would leave 9.6 W at the worst point, 6.4 W at 1° (rank 17, proposed) | None published | **Data gap** | Edison sim-damage §1.4 |
+| Collimator housing and connector | 65 W worst at one point (smooth pool, 31 W averaged), up to 72 W rippled; 38 W with the head tilted 1°, up to 43 W rippled; 23 W with 3°, up to 35 W rippled; 1.9 W from a blasted plate. A Ø12 ring under the collimator would leave 9.6 W at the worst point, 6.4 W at 1°, if the collimator's clear aperture is the Ø10 assumed (rank 17, proposed) | None published | **Data gap** | Edison sim-damage §1.4 |
 | Scan mirrors | 3.5 kW/cm² at most (a polished plate on the axis, first study C) | ≥ 10 MW/cm² CW for 60 s at 1,077 nm (good coatings) | Measured lower bound | [Negres 2022](https://doi.org/10.1117/12.2641371) |
 | Inside the scan head, beside the mirrors | 293 W at one point (smooth pool), 87 W averaged; 98 W with the head tilted 1°, up to 107 W rippled; 36 W with 3°, up to 64 W rippled | None published (SCANLAB) | **Data gap** | |
 | Window, cover slide, f-theta lens | ghosts and scatter, as §10.6 | No CW LIDT published for these parts, clean or sooted. For the lens LINOS lists only a pulsed coating threshold (up to 40 J/cm² at 1,064 nm, 12 ns, 100 Hz) and absorption ≤ 20 ppm at 1,064 nm | **Data gap** for CW | Edison sim-damage §1.2–1.3; [Excelitas, F-Theta-Ronar](https://www.excelitas.com/product/f-theta-ronar-lenses-1030-1080-and-1064-nm) (read 2026-12-15) |
@@ -995,9 +998,9 @@ it, 1.4 / 6.7 W at 3°, 1.26 / 9.2 W at 1°, and 4.65 / 18 W level.
 blasted plates, both rules, uncoated slide, from `head_options`), the level head comes first at 4.1 / 16 W, 1°
 next at 10 / 34 W, and 3° last at 166 W into the core. A sign error at 1° returns 2.5 times the level head's
 core return; at 3°, 40 times. So 1° matches 3° in the core, gives up part of its cladding gain (8.1 W against
-5.9 W), and has far less to lose. The search uses the smooth pool. With a rippled one, the level head's and 3°'s core returns stay where they are within the
-noise and 1°'s rises from 1.1 to at most 2.1 W; the cladding rises to 13 W at 3°, but not beyond the noise at 1°
-(§10.4).
+5.9 W), and has far less to lose. The search uses the smooth pool. With a rippled one, the core returns stay where they are within the noise at every tilt
+(1°'s worst, 2.1 W against 1.1 W, is 1.4 standard errors up); the cladding rises to 13 W at 3°, but not beyond the
+noise at 1° (§10.4).
 
 | Rank | Change | Effect (400 W, worst over the blanks) | Cost (*estimates*) | Drawbacks | Status |
 |---:|---|---|---|---|---|
@@ -1009,15 +1012,15 @@ noise and 1°'s rises from 1.1 to at most 2.1 W; the cladding rises to 13 W at 3
 | 6 | **STA bit 3 read before arming** | refuses to start a laser that has already seen a return | none | None | **Made** (ec06d522) |
 | 7 | **Beam tube bare inside, not black-anodized** (MK-10a/b), baffle strip bare aluminum | a slide ghost's focus, parked: +120 K on bare 6061 against +690 K on anodize | saves the anodize | Bright bore (no stray-light suppression for the camera, which looks through its own port) | **Made** (this PR) |
 | 8 | **V-coated cover slide** (the fast track already calls for one) | ghost 567 → 42 kW/cm² | about $300 | +13.5 % on every return (pool 4.1 → 4.65 W); tilting it doesn't help (§10.6) | Already in the plan; confirmed |
-| 9 | **Head tilted 1° the right way** (or 3°) | pool: core 4.1 → 1.1 W, cladding 16 → 8.1 W, housing 58 → 34 W, inside the head 258 → 86 W; with a rippled pool 1.1–2.1 W into the core and up to 11 W into the cladding. 3° gives 1.2, 5.9, 20 and 32 W, and with a rippled pool 0.4–1.4 W into the core and up to 13 W into the cladding (§10.4) | a shim or wedge and an alignment, $0–50 | ±0.4–0.45 mm defocus at the T3 plate's front and back edges at 1° (±1.2–1.3 mm at 3°; half the plate's depth × tan(tilt), geometry). **The wrong sign returns 10 W into the core at 1°, 166–276 W at 3°**: check it with the guide beam before any power. A window wedged 2° does what a 0.5° tilt does but is a custom part | **Proposed**: 1°. In the 200-design search it ranks just behind 3° as built, and is the best tilt once a sign error is counted (10 W against 166 W) |
+| 9 | **Head tilted 1° the right way** (or 3°) | pool: core 4.1 → 1.1 W, cladding 16 → 8.1 W, housing 58 → 34 W, inside the head 258 → 86 W; with a rippled pool 1.1–2.1 W into the core and up to 11 W into the cladding. 3° gives 1.2, 5.9, 20 and 32 W, and with a rippled pool 0.4–1.4 W into the core and up to 13 W into the cladding (§10.4) | a shim or wedge and an alignment, $0–50 | ±0.4–0.45 mm defocus at the T3 plate's front and back edges at 1° (±1.2–1.3 mm at 3°; half the blanks' 45 mm or the plate's 51 mm depth × tan(tilt), geometry). **The wrong sign returns 10 W into the core at 1°, 166–276 W at 3°**: check it with the guide beam before any power. A window wedged 2° does what a 0.5° tilt does but is a custom part | **Proposed**: 1°. In the 200-design search it ranks just behind 3° as built, and is the best tilt once a sign error is counted (10 W against 166 W) |
 | 10 | **Thermocouples on the collimator and head entrance,** tripping at +10 K (a set point to fix at commissioning) | catches the cladding and housing paths in seconds | about $200: the Pi's MCC 134 has its four channels taken (window ring, beam tube, box air, stage body), so a second one ($149, [`reads.csv`](../../../pareto/controls/reads.csv)) and two type K thermocouples | Slow; a backup, not a guard | **Proposed** |
 | 11 | **Return photodiode** (a pick-off on the MON4 branch) | sees the return directly, in microseconds | about $1,000 | Alignment; needs a threshold from tests | **Proposed** |
 | 12 | **Bare-plate power cap** (`ftctl` `bare_max_W`, off by default) | every return scales with power: 50 W returns an eighth | none | Slows commissioning; set it to 50 W for first light | **Option made, proposed for commissioning** |
 | 13 | **Ask IPG for the core and cladding return limits,** with the serial number | turns the 1–5 W into the core and 7–23 W into the cladding into a known margin | a message | None | **Proposed** (not sent) |
 | 14 | **A dump or baffle beside the Y mirror** | the pool's 258 W at one point inside the head | unknown (the head's interior isn't drawn) | Needs SCANLAB's interior; the head tilt is cheaper | **Proposed**, after 9 |
 | 15 | **More offset** (lens axis further from the plate) | beyond 30 mm the pool gives under 1 W with rule 2 | a new window stack and tube | Larger scan angles; redesign | **Proposed** only if 9 is ruled out |
-| 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +54–95 W averaged, most on the door; box air up to 44 °C with the fan, 1 K under `ftctl`'s hold (upper bound) | analysis only | None | **Made** (`fast_track.py` `heat()`; the FEA, CFD and doser line not re-run) |
-| 17 | **A return ring under the collimator:** an annular plate on the port face, bore Ø12, bare or blasted aluminum or copper, carrying rank 10's collimator thermocouple | takes most of the "port and collimator housing" light off IPG's collimator face, onto a lab part we can size, cool and watch ([`sim/run_ring.py`](sim/run_ring.py), [`out/ring.json`](out/ring.json); uncoated, hatch rule). The worst point on the collimator's face falls from 58 to 8.5 W with the head level (28 → 3.7 W averaged over the plate's front), from 34 to 5.7 W at 1° and from 20 to 3.8 W at 3°. A Ø10 bore takes all of it; Ø15 leaves 18 W (level). The core and cladding don't change: no light bound for the fiber end crosses the port face outside Ø10 | about $50 for a turned ring (*estimate*) | One more part in the input path, to center on the forward beam: a Ø12 bore clips 0.004 W of a centered 5 mm (1/e²) beam at 400 W and 0.03 W at 1 mm off center; a Ø10 bore 0.13 W and 0.66 W (`ring.json` `forward_clip`). The ring takes up to 56 W at one point while lasing (31 W at 1°), so it must be sunk into the port block | **Proposed**, with rank 10 |
+| 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +54–95 W averaged, about half of it on the door; box air up to 44 °C with the fan, 1 K under `ftctl`'s hold (upper bound) | analysis only | None | **Made** (`fast_track.py` `heat()`; the FEA, CFD and doser line not re-run) |
+| 17 | **A return ring under the collimator:** an annular aluminum or copper plate on the port face, bore Ø12, its underside coned or tilted, carrying rank 10's collimator thermocouple | takes most of the "port and collimator housing" light off IPG's collimator face, onto a lab part we can size, cool and watch ([`sim/run_ring.py`](sim/run_ring.py), [`out/ring.json`](out/ring.json); uncoated, hatch rule). The worst point on the collimator's face falls from 58 to 8.5 W with the head level (28 → 3.7 W averaged over the plate's front), from 34 to 5.7 W at 1° and from 20 to 3.8 W at 3°. A Ø10 bore takes all of it; Ø15 leaves 18 W (level). The core and cladding don't change: no light bound for the fiber end crosses the port face outside Ø10. The ring acts as an aperture at the collimator (the returning light runs parallel to the axis above the port, so its radius on the port face is its radius at the collimator), and these numbers rest on the Ø10 clear aperture the model assumes (an *estimate*): size the bore to the real one, from IPG's drawing, plus about 1 mm | about $50 for a turned ring (*estimate*) | One more part in the input path, to center on the forward beam: a Ø12 bore clips 0.004 W of a centered 5 mm (1/e²) beam at 400 W and 0.03 W at 1 mm off center; a Ø10 bore 0.13 W and 0.66 W (`ring.json` `forward_clip`). The ring takes up to 56 W at one point while lasing (31 W at 1°), so it must be sunk into the port block. The trace counts what the ring intercepts, not where its own reflection goes: a flat, bare face would send much of it back down to the mirrors, the head's inside and the plate, so the underside is coned or tilted to throw it into the port's wall (not modeled) | **Proposed**, with rank 10 |
 
 **How to check the head tilt's sign (rank 9), before any power.** "The right way" leans every chief ray further
 outward: toward +y, the plate's side, away from the nozzle (the lens axis sits 30 mm toward −y). This follows from how
@@ -1026,11 +1029,16 @@ rather than a new run:
 
 - **The head:** its lens exit swings toward the plate (+y) and its top toward the nozzle (−y). A digital angle gauge
   on a face square to the lens axis (the head's mounting face) reads the tilt, falling toward the nozzle.
-- **The guide beam:** at galvo zero (the lens's own axis, where a chief ray's lean is the head's tilt alone), mark
-  the red spot on a card with a fine scale lying on the plate. Raise the card 50 mm on a block, against a fence so
-  it can't shift sideways, and mark the spot again. The spot on the plate must sit further toward +y than the one
-  on the raised card, by 50 mm × tan(tilt): 0.87 mm at 1°, 2.6 mm at 3°. If it sits toward the nozzle, the sign is
-  wrong. Do the same with the head level first and compare, which takes out any tilt the head already has.
+- **The guide beam:** hold one galvo command over the plate (its center, say) for the whole check. Mark the red spot
+  on a card with a fine scale lying on the plate, raise the card 50 mm on a block against a fence so it can't shift
+  sideways, and mark the spot again. Do this with the head level, then tilted. The pass test is the difference: the
+  tilted head's shift between the two heights, minus the level head's, must be 50 mm × tan(tilt) toward +y (0.87 mm at
+  1°, 2.6 mm at 3°; up to 4 % more where the field's own lean is large). Toward the nozzle means the sign is wrong.
+  Each shift on its own also holds the field's lean, 36–203 mrad toward +y over the blanks (k 0.58–0.86,
+  `returns.geometry`), or 1.8–10 mm per 50 mm, so neither one alone can tell the sign. Galvo zero, where the lean is
+  the head's tilt alone, lands on the lens axis at (0, −30), over the slot nozzle rather than the plate; a card on the
+  nozzle's top works there, and the level head's shift should then be about zero. The slide is 130 mm up, so a 100 mm
+  block fits and doubles the shift.
 
 ### 10.9 Worst cases left (400 W, watts)
 
@@ -1069,8 +1077,8 @@ With an uncoated slide, divide by 1.135: the smooth pool's 4.1 W and 16 W, 1.1 W
   - liquid aluminum's reflectance at 0.96 instead of 0.88 raises every pool number by 9 %;
   - a blasted plate's total reflectance at 0.9 instead of 0.7 raises its numbers by 29 %;
   - a rippled pool leaves the core where it is, within the noise, but can raise the cladding from 17 to 20 W with
-    the head level and from 7 to 13 W with it tilted 3° (uncoated; §10.4). At 1° the core rises from 1.1 to at most
-    2.1 W and the cladding stays within the noise (11 W against 9.9 W);
+    the head level and from 7 to 13 W with it tilted 3° (uncoated; §10.4). At 1° the worst core (2.1 W against 1.1 W)
+    and cladding (11 W against 9.9 W) both stay within the noise;
   - the V-coated slide's 13.5 % is already in the table.
 
 ### 10.10 What the second study corrects in §1–§9
@@ -1136,8 +1144,9 @@ Also:
   and 3° both ways, against the smooth pool (§10.4).
 - A damage table that separates known limits from data gaps (§10.7).
 - A return ring under the collimator, traced through the same pools: a Ø12 bore cuts the worst light on IPG's
-  collimator face from 58 to 8.5 W and touches neither the core's nor the cladding's share (§10.8, rank 17). And a
-  guide-beam check of the head tilt's sign (§10.8).
+  collimator face from 58 to 8.5 W and touches neither the core's nor the cladding's share (§10.8, rank 17), with
+  the Ø10 clear aperture assumed and counting interception only. And a guide-beam check of the head tilt's sign,
+  tilted against level (§10.8).
 - A search over 200 design combinations, with head tilts of 1° and 3° both ways, ranked as built and by the
   worse of the two tilt signs; a ranked list of 17 changes (§10.8); and the worst cases left (§10.9).
 - **Changes made:**
