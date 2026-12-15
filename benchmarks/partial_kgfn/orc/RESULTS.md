@@ -6,7 +6,9 @@
 > fixed (`mcmc_network.condition_noiseless`, which works around a GPyTorch cache bug), and a second
 > ORC session reran the fixed method for all 48 seeds at q = 2, 4 and 8, paired with the runs here:
 > see [EIFN fantasy models conditioned exactly](#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds).
-> They end level with MC pending points at q = 2 and 4 and 2.1x lower at q = 8. The same session
+> They end level with MC pending points at q = 2 and 4 and 2.1x lower at q = 8, a lead that does not
+> survive Holm's correction for the session's nine comparisons (adjusted p = 0.13; added on
+> 2026-12-15 by the hosted run on PR 381). The same session
 > committed this run's logs and Slurm output, which `.gitignore` had kept off the branch, and
 > prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)), now published as
 > [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
@@ -48,7 +50,8 @@ carrying SAASBO's MCMC dimension down a BOFN network and recommends (a), aligned
   0.6-0.8x the compute.
 - **Fantasy models conditioned exactly (the second session, 2026-12-13)** end level with MC pending
   points at q = 2 and 4 and 2.1x lower at q = 8 (paired log10 +0.33 [+0.08, +0.59], 48 seeds), at
-  1.3-1.9x their compute.
+  1.3-1.9x their compute. Corrected for the session's nine comparisons (Holm), the q = 8 lead is not
+  significant (p = 0.13).
 - **pKGFN batches: MC pending points are as good as or better than fantasy models** (1.3x lower
   final regret at q = 4) at 0.5-0.8x the compute, and get within 1e-3 of the optimum in half the
   compute at q = 4 and 8.
@@ -80,7 +83,7 @@ global search for the first point. With these starts, batches of 2 and 4 cost EI
 sequential evaluation at the same number of evaluations; q = 8, which is 3 batches in this budget,
 costs 1.2 decades.
 
-**Fantasy models, conditioned exactly, pay off for larger EIFN batches.** The fantasy method in
+**Fantasy models, conditioned exactly, may pay off for larger EIFN batches.** The fantasy method in
 the first run's tables conditions noise-free fantasies with each node's fitted noise (PR 381,
 7f28d956). Conditioned exactly (the second session, below), it ends level with MC pending points
 at q = 2 and 4 and 2.1x lower at q = 8, at 1.3-1.9x their compute. The q = 8 lead does not

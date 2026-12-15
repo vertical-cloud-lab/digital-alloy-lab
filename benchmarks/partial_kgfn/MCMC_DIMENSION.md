@@ -96,8 +96,8 @@ X_best = X[Y[:, -1].topk(4).indices]       # later steps also start near these a
 X_next = greedy_batch_local_starts(acq_for, bounds, q=4, X_best=X_best, seed=0)
 ```
 
-For fantasy models instead (worth their extra compute for EIFN batches of about 8; see step 3),
-only `acq_for` changes:
+For fantasy models instead (possibly worth their extra compute for EIFN batches of about 8, a lead
+still to confirm; see step 3), only `acq_for` changes:
 
 ```python
 import torch
