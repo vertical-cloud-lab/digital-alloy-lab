@@ -1,0 +1,59 @@
+1. (negres20221077nmcwmirror pages 1-3): Raluca A. Negres, Christopher J. Stolz, Sage B. DeFrances, David M. Bernot, Joseph A. Randi, and Jeffrey G. Thomas. 1077-nm, cw mirror thin film damage competition. Laser-Induced Damage in Optical Materials 2022, 12300:1230002-1230002-11, Dec 2022. URL: https://doi.org/10.1117/12.2641371, doi:10.1117/12.2641371. This article has 15 citations.
+
+2. (negres20221077nmcwmirror pages 3-6): Raluca A. Negres, Christopher J. Stolz, Sage B. DeFrances, David M. Bernot, Joseph A. Randi, and Jeffrey G. Thomas. 1077-nm, cw mirror thin film damage competition. Laser-Induced Damage in Optical Materials 2022, 12300:1230002-1230002-11, Dec 2022. URL: https://doi.org/10.1117/12.2641371, doi:10.1117/12.2641371. This article has 15 citations.
+
+3. (negres20221077nmcwmirror pages 8-11): Raluca A. Negres, Christopher J. Stolz, Sage B. DeFrances, David M. Bernot, Joseph A. Randi, and Jeffrey G. Thomas. 1077-nm, cw mirror thin film damage competition. Laser-Induced Damage in Optical Materials 2022, 12300:1230002-1230002-11, Dec 2022. URL: https://doi.org/10.1117/12.2641371, doi:10.1117/12.2641371. This article has 15 citations.
+
+4. (negres20221077nmcwmirror pages 11-12): Raluca A. Negres, Christopher J. Stolz, Sage B. DeFrances, David M. Bernot, Joseph A. Randi, and Jeffrey G. Thomas. 1077-nm, cw mirror thin film damage competition. Laser-Induced Damage in Optical Materials 2022, 12300:1230002-1230002-11, Dec 2022. URL: https://doi.org/10.1117/12.2641371, doi:10.1117/12.2641371. This article has 15 citations.
+
+5. (negres20221077nmcwmirror pages 6-8): Raluca A. Negres, Christopher J. Stolz, Sage B. DeFrances, David M. Bernot, Joseph A. Randi, and Jeffrey G. Thomas. 1077-nm, cw mirror thin film damage competition. Laser-Induced Damage in Optical Materials 2022, 12300:1230002-1230002-11, Dec 2022. URL: https://doi.org/10.1117/12.2641371, doi:10.1117/12.2641371. This article has 15 citations.
+
+6. (atikian2022diamondmirrorsfor pages 5-6): Haig A. Atikian, Neil Sinclair, Pawel Latawiec, Xiao Xiong, Srujan Meesala, Scarlett Gauthier, Daniel Wintz, Joseph Randi, David Bernot, Sage DeFrances, Jeffrey Thomas, Michael Roman, Sean Durrant, Federico Capasso, and Marko Lončar. Diamond mirrors for high-power continuous-wave lasers. Nature Communications, May 2022. URL: https://doi.org/10.1038/s41467-022-30335-2, doi:10.1038/s41467-022-30335-2. This article has 77 citations and is from a highest quality peer-reviewed journal.
+
+7. (jr2012fiberlaserwelding pages 19-32): WL Stellwag Jr. Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection. Unknown journal, 2012.
+
+8. (hoult1999anexperimentalanalysis pages 66-69): AP Hoult. An experimental analysis of solid state pulsed laser melting of aluminium. Unknown journal, 1999.
+
+9. (hoult1999anexperimentalanalysis pages 69-73): AP Hoult. An experimental analysis of solid state pulsed laser melting of aluminium. Unknown journal, 1999.
+
+10. (hoult1999anexperimentalanalysis pages 54-58): AP Hoult. An experimental analysis of solid state pulsed laser melting of aluminium. Unknown journal, 1999.
+
+11. (shuto2015simulationoffiber pages 23-26): Y. Shuto, S. Yanagi, S. Asakawa, Kobayashi Masaru, and R. Nagase. Simulation of fiber fuse phenomenon in single-mode optical fibers. Advances in Optical Fiber Technology: Fundamental Optical Phenomena and Applications, Feb 2015. URL: https://doi.org/10.5772/58959, doi:10.5772/58959. This article has 35 citations.
+
+12. (shuto2015simulationoffiber pages 1-4): Y. Shuto, S. Yanagi, S. Asakawa, Kobayashi Masaru, and R. Nagase. Simulation of fiber fuse phenomenon in single-mode optical fibers. Advances in Optical Fiber Technology: Fundamental Optical Phenomena and Applications, Feb 2015. URL: https://doi.org/10.5772/58959, doi:10.5772/58959. This article has 35 citations.
+
+13. (shuto2016endfacedamage pages 2-4): Yoshito Shuto. End face damage and fiber fuse phenomena in single-mode fiber-optic connectors. ArXiv, 2016:1-11, Jun 2016. URL: https://doi.org/10.1155/2016/2781392, doi:10.1155/2016/2781392. This article has 17 citations.
+
+14. (xiao2019exploringtheinitiation pages 2-3): Qirong Xiao, Jiading Tian, Ping Yan, Dan Li, and Mali Gong. Exploring the initiation of fiber fuse. Scientific Reports, Aug 2019. URL: https://doi.org/10.1038/s41598-019-47911-0, doi:10.1038/s41598-019-47911-0. This article has 22 citations and is from a peer-reviewed journal.
+
+15. (todoroki2012fiberfusepropagation pages 1-4): Shin-ichi Todoroki. Fiber fuse propagation behavior. ArXiv, pages 551-570, Feb 2012. URL: https://doi.org/10.5772/26390, doi:10.5772/26390. This article has 41 citations.
+
+16. (yu2022passivethermalmanagement pages 11-14): N Yu. Passive thermal management in high-power fiber laser systems. Unknown journal, 2022.
+
+17. (tian2022ontheinitiation pages 12-14): Jiading Tian, Zehui Wang, Qirong Xiao, Dan Li, Ping Yan, and Mali Gong. On the initiation of fiber fuse damage in high-power ytterbium-doped fiber lasers. Photonics Research, 10:2513, Oct 2022. URL: https://doi.org/10.1364/prj.465896, doi:10.1364/prj.465896. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+18. (tian2022ontheinitiation pages 14-16): Jiading Tian, Zehui Wang, Qirong Xiao, Dan Li, Ping Yan, and Mali Gong. On the initiation of fiber fuse damage in high-power ytterbium-doped fiber lasers. Photonics Research, 10:2513, Oct 2022. URL: https://doi.org/10.1364/prj.465896, doi:10.1364/prj.465896. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+19. (chen2023functionalfibersand pages 9-10): Xiao Chen, T. Yao, Liangjin Huang, Yi An, Hanshuo Wu, Z. Pan, and P. Zhou. Functional fibers and functional fiber-based components for high-power lasers. Advanced Fiber Materials, 5:59-106, Nov 2022. URL: https://doi.org/10.1007/s42765-022-00219-7, doi:10.1007/s42765-022-00219-7. This article has 100 citations.
+
+20. (bansal2015highpowercladding pages 1-2): L. Bansal, V. R. Supradeepa, T. Kremp, S. Sullivan, and C. Headley. High power cladding mode stripper. SPIE Proceedings, 9344:93440F, Mar 2015. URL: https://doi.org/10.1117/12.2079181, doi:10.1117/12.2079181. This article has 21 citations.
+
+21. (liu2022highlyintegratedcladding pages 7-7): Yu Liu, Wenjie Wu, Pengfei Zhao, Shan Huang, Yuwei Li, Yue Li, Min Li, Rumao Tao, Honghuan Lin, and Jianjun Wang. Highly integrated cladding mode stripper array for compact high-power industrial fiber laser. Micromachines, 13:2226, Dec 2022. URL: https://doi.org/10.3390/mi13122226, doi:10.3390/mi13122226. This article has 2 citations.
+
+22. (gonthier2004highpowerallfibercomponents pages 1-2): Francois Gonthier, Lilian Martineau, Nawfel Azami, Mathieu Faucher, Francois Seguin, Damien Stryckman, and Alain Villeneuve. High-power all-fiber components: the missing link for high-power fiber lasers. SPIE Proceedings, 5335:266, Jun 2004. URL: https://doi.org/10.1117/12.548946, doi:10.1117/12.548946. This article has 136 citations.
+
+23. (tian2022ontheinitiation pages 1-3): Jiading Tian, Zehui Wang, Qirong Xiao, Dan Li, Ping Yan, and Mali Gong. On the initiation of fiber fuse damage in high-power ytterbium-doped fiber lasers. Photonics Research, 10:2513, Oct 2022. URL: https://doi.org/10.1364/prj.465896, doi:10.1364/prj.465896. This article has 6 citations and is from a domain leading peer-reviewed journal.
+
+24. (grethlein2004itsnoteasy pages 12-14): CE Grethlein. It's not easy being a “materials guy”. Unknown journal, 2004.
+
+25. (brown1990basisforsnubber pages 59-67): D. P. Brown, G. R. Palmer, E. V. Werry, and D. E. Blahnik. Basis for snubber aging research: nuclear plant aging research program. ArXiv, Jan 1990. URL: https://doi.org/10.2172/5065261, doi:10.2172/5065261. This article has 2 citations.
+
+26. (martins2024mechanicalpropertiesof pages 8-9): Rui F. Martins, Ricardo Branco, Miguel Martins, Wojciech Macek, Zbigniew Marciniak, Rui Silva, Daniela Trindade, Carla Moura, Margarida Franco, and Cândida Malça. Mechanical properties of additively manufactured polymeric materials—pla and petg—for biomechanical applications. Polymers, 16:1868, Jun 2024. URL: https://doi.org/10.3390/polym16131868, doi:10.3390/polym16131868. This article has 80 citations.
+
+27. (jiaqi2023激光干扰和损伤cmos图像传感器研究进展（特邀） pages 9-11): 温佳起 Wen Jiaqi, 卞进田 Bian Jintian, 李欣 Li Xin, 孔辉 Kong Hui, 郭磊 Guo Lei, and 吕国瑞 Lv Guorui. 激光干扰和损伤cmos图像传感器研究进展（特邀）. Infrared and Laser Engineering, 52:20230269, Jan 2023. URL: https://doi.org/10.3788/irla20230269, doi:10.3788/irla20230269. This article has 11 citations.
+
+28. (westgate2022visiblebandnanosecondpulsed pages 1-2): Christopher L. Westgate and David B James. Visible-band nanosecond pulsed laser damage thresholds of silicon 2d imaging arrays. Sensors (Basel, Switzerland), 22:2526, Mar 2022. URL: https://doi.org/10.3390/s22072526, doi:10.3390/s22072526. This article has 33 citations.
+
+29. (westgate2022visiblebandnanosecondpulsed pages 11-14): Christopher L. Westgate and David B James. Visible-band nanosecond pulsed laser damage thresholds of silicon 2d imaging arrays. Sensors (Basel, Switzerland), 22:2526, Mar 2022. URL: https://doi.org/10.3390/s22072526, doi:10.3390/s22072526. This article has 33 citations.
+
+30. (barat2008lasersafety pages 24-26): K. Barat. Laser safety : tools and training. ArXiv, Dec 2008. URL: https://doi.org/10.1201/9781420068559, doi:10.1201/9781420068559. This article has 41 citations.
