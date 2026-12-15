@@ -1,6 +1,6 @@
 # CalculiX reruns, issue 445: taped and painted printed parts
 
-Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../fea_printed.py`](../../fea_printed.py)'s geometry, mesh, light model and boundary conditions. Surface values are estimates (the README gives them).
+Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../fea_printed.py`](../../fea_printed.py)'s geometry, mesh, light model and boundary conditions. Surface values are estimates ([`../details.md`](../details.md#calculix-reruns) gives them).
 
 ## Recoater arm and bracket parked beside the bed (MK-28d/e)
 

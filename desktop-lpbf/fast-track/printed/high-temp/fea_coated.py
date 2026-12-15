@@ -11,7 +11,7 @@ Cases (each as in ../fea_printed.py):
             `scatter` (A 0.3, no dwell, the hotter case)
   nozzle    T3 slot nozzle body (MK-27a) on its PEEK plate (MK-27b), bounding case and calibrated case
 
-Surface values (all estimates; the README gives the reasoning and the ranges):
+Surface values (all estimates; details.md gives the reasoning):
   aluminum foil tape  alpha1070 0.12 (polished aluminum reflects ~94 % at 1 um, rolled foil less), eps 0.05
   white paint/coat    alpha1070 0.20 (TiO2 or boron nitride white reflects ~80 % at 1 um), eps 0.90
   fouled coat         alpha1070 0.50 (after process condensate darkens it; between white and black), eps 0.90
@@ -298,7 +298,7 @@ def report(results):
     md = ["# CalculiX reruns, issue 445: taped and painted printed parts", "",
           f"Made {results.get('made', '')} by [`fea_coated.py`](../fea_coated.py), with "
           "[`../../fea_printed.py`](../../fea_printed.py)'s geometry, mesh, light model and boundary conditions. "
-          "Surface values are estimates (the README gives them).", ""]
+          "Surface values are estimates ([`../details.md`](../details.md#calculix-reruns) gives them).", ""]
     sc = results.get("scatter")
     if sc:
         md += ["## Recoater arm and bracket parked beside the bed (MK-28d/e)", "",
