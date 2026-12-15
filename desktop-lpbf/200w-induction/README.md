@@ -395,14 +395,15 @@ thermocouple.
   without Ni (de Moura et al. 2022, [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
 - **Published index values for the reference alloys.** Kou (2021,
   [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
-  Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2219 1,649 °C. That matches the order in
-  which they crack in welds, and the first three all crack in LPBF. Thermo-Calc's TCAL6 gives 6,504 °C for 7075 (Li et
-  al. 2020, [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from different
-  databases can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at
-  2 % and 449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr,
-  Al-Ce, Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right 70–80 %
-  of the time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's [crack-index
-  review](edison/crack-indices/answer.md).
+  Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
+  checked against the paper). That matches the order in which they crack in welds, and the first three all crack in
+  LPBF. Thermo-Calc's TCAL6 gives 6,504 °C for 7075 (Li et al. 2020,
+  [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from different databases
+  can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at 2 % and
+  449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr, Al-Ce,
+  Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right 70–80 % of the
+  time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's
+  [crack-index review](edison/crack-indices/answer.md).
 - **A free check on the index, and why Hyer's peaked at 0.5 % Si.** [`models/kou_index.py`](models/kou_index.py)
   computes Kou's index from any tabulated Scheil curve, such as a Thermo-Calc export (the lab already runs Thermo-Calc
   on BYU's HPC, [`alloy-databases.md`](../../alloy-databases.md)). For binary Al–Si, a closed-form Scheil with a
@@ -415,11 +416,13 @@ thermocouple.
   calibration buttons pick the one that fits pads made at these cooling rates.
 - **Single tracks under-call cracking, so rank on pads.** Del Guercio et al. (2024,
   [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm × 0.5 mm
-  AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup. Tracks at the two closest point
-  spacings didn't crack, yet LPBF cubes built at one of those spacings did. They put it down to the many more
-  overlapping tracks and high-angle grain boundaries in a build. Multi-track pads on bulk 6061 did crack, at 15–37
-  cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank alloys on
-  pads, read a crack-free single track as no evidence either way, and expect builds to crack more than pads.
+  AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup, though their beam was pulsed point
+  by point (120 µs per point, 0.1–0.4 m/s equivalent) rather than continuous. Tracks at the two closest point spacings
+  (15 and 30 µm) didn't crack, yet LPBF cubes built at 30 µm did. The trend carried over (15 µm was crack-free in
+  both), but builds cracked more easily. They put it down to the far larger number of last-to-freeze regions in a
+  build, any of which can crack where it meets a high-angle grain boundary. Multi-track pads on bulk 6061 did crack,
+  at 15–37 cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank
+  alloys on pads, read a crack-free single track as weak evidence, and expect builds to crack more than pads.
 - **Melt-pool size: within about 10 %.** Bogdanova et al. (2024,
   [doi:10.3390/jmmp8010007](https://doi.org/10.3390/jmmp8010007)) found AlSi10Mg powder-layer tracks about 10 %
   wider and deeper on LPBF-built substrates than on cast ones. NIST's AM Bench used bare plates (IN625, not Al)
@@ -706,8 +709,10 @@ the answers found in the literature.
 
 **Checks:** all 27 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. The papers' own numbers are as Edison extracted them; the PDFs weren't re-read. The
-first casting review's range for Mg and Zn losses under argon had no source. The third round looked for
+and this README says so. Most of the papers' own numbers are as Edison extracted them. Two were checked against the
+open-access papers: Kou 2021's index values (his Figure 7) and Del Guercio 2024's setup and crack results (its text
+and Table 1), and both held. The check added that Del Guercio's beam was pulsed. Hyer 2021 was checked against its
+abstract. The first casting review's range for Mg and Zn losses under argon had no source. The third round looked for
 measurements at this scale, found none, and extrapolated much smaller losses, which §4 now uses. Where two runs
 disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and Edison's extracted text decided
 it.
@@ -749,5 +754,7 @@ it.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
-- The papers behind the Edison numbers weren't re-read in full; only their DOIs, titles and, for Hyer 2021, the
-  abstract were checked.
+- Most papers behind the Edison numbers weren't re-read. Kou 2021 and Del Guercio 2024 were checked against the
+  papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy
+  on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and Kou's 2016 paper on binary alloys
+  gave a captcha, even through a lab Pi.
