@@ -786,14 +786,16 @@ the bins over the plate's front, where returns are largest):
 
   - **The tilt must turn about the bed, not about the head's seat.** The tracer turns the optics about the point where
     the lens axis meets the bed, so each bed point keeps its place in the field and its lean grows by the whole tilt.
-    A shim alone turns the head about its seat on datum A, about 347 mm above the bed (`beamline.FLANGE_A`; the
-    process README's §5), so the axis lands 6.05 mm nearer the plate at 1° (18.2 mm at 3°). The chief rays fan out
-    from F/k = 296–439 mm above the bed, close to the seat, so each bed point's lean changes by only the tilt × (1 −
-    347 k/F): +0.21 of it at k 0.58, +0.02 at 0.72, −0.17 at 0.86 (geometry). Traced that way (the core basis below,
-    with the axis moved), the pool returns 3.0 W into the core at 1° and 1.5 W at 3°, against 1.11 and 1.23 W turned
-    about the bed, and 4.3 W at 1° the wrong way, against 10.3 W ([`sim/run_pivot.py`](sim/run_pivot.py),
-    [`out/pivot.json`](out/pivot.json)). So the head must also move back toward −y by 6.05 mm at 1° (18.2 mm at 3°),
-    until its axis meets the bed at (0, −30) again. The guide beam checks that (§10.8).
+    A shim alone turns the head about its seat on datum A, about 347 mm above the bed (`beamline.FLANGE_A`, 346.66 mm;
+    348.1 in the process README's §5, which also allows a 3–5 mm spacer under the head), so the axis lands 6.05 mm
+    nearer the plate at 1° (18.2 mm at 3°). The chief rays fan out from F/k = 296–439 mm above the bed, close to the
+    seat, so each bed point's lean changes by only the tilt × (1 − 347 k/F): +0.21 of it at k 0.58, +0.02 at 0.72,
+    −0.17 at 0.86 (geometry, to first order; `pivot.json`'s least leans give +0.22, +0.03 and −0.15). Traced that way
+    (the core basis below, with the axis moved), the pool returns 3.0 W into the core at 1° and 1.5 W at 3°, against
+    1.11 and 1.23 W turned about the bed, and 4.3 W at 1° the wrong way, against 10.3 W
+    ([`sim/run_pivot.py`](sim/run_pivot.py), [`out/pivot.json`](out/pivot.json)). So the head must also move back
+    toward −y by 6.05 mm at 1° (18.2 mm at 3°), until its axis meets the bed at (0, −30) again. The guide beam checks
+    that (§10.8, "The pivot").
   - **1° gets the core where 3° does.** On the basis of the numbers elsewhere in §10 (`design_basis`: the core on
     `run_design.py`'s 1 mm grid with 40 shapes, whose level and 3° rows repeat `design.json`; the rest at
     `run_cladding.py`'s points with 600 rays), 1° gives 1.11 W into the core, 8.1 W into the cladding, 34 W on the
@@ -1037,13 +1039,17 @@ cladding rises to 13 W at 3°, but not beyond the noise at 1° (§10.4).
 | 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +54–95 W averaged, nearly half of it on the door; box air up to 44 °C with the fan, 1 K under `ftctl`'s hold (upper bound) | analysis only | None | **Made** (`fast_track.py` `heat()`; the FEA, CFD and doser line not re-run) |
 | 17 | **A return ring under the collimator:** an annular aluminum plate on the port face, bore Ø12, sunk into the port block, with an absorbing (black-anodized) or coned underside, carrying rank 10's collimator thermocouple | takes most of the "port and collimator housing" light off IPG's collimator face, onto a lab part we can size, cool and watch ([`sim/run_ring.py`](sim/run_ring.py), [`out/ring.json`](out/ring.json); uncoated, hatch rule). The worst point on the collimator's face falls from 58 to 8.5 W with the head level (28 → 3.7 W averaged over the plate's front), from 34 to 5.7 W at 1° and from 20 to 3.8 W at 3°. A Ø10 bore takes all of it; Ø15 leaves 18 W (level). The core and cladding don't change: no light bound for the fiber end crosses the port face outside Ø10. The ring acts as an aperture at the collimator (the returning light runs parallel to the axis above the port, so its radius on the port face is its radius at the collimator), and these numbers rest on the Ø10 clear aperture the model assumes (an *estimate*): size the bore to the real one, from IPG's drawing, plus about 1 mm on the radius (2 mm on the diameter) | about $50 for a turned ring (*estimate*) | One more part in the input path, to center on the forward beam: a Ø12 bore clips 0.004 W of a centered 5 mm (1/e²) beam at 400 W and 0.03 W at 1 mm off center; a Ø10 bore 0.13 W and 0.66 W (`ring.json` `forward_clip`). The ring takes up to 56 W at one point while lasing (31 W at 1°; 26 W averaged over the plate's front, level). The trace counts what the ring intercepts, not where its own reflection goes. Black-anodized (absorptance about 0.85, §10.5's *estimate*) it would absorb up to 47 W at one point, so it must be sunk into the port block. Bare 6061 (0.05–0.15) absorbs 3–8 W and sends the rest on: a flat, polished face straight back down the path to the plate, a coned or tilted one into the port's wall, where it bounces on (neither modeled) | **Proposed**, with rank 10 |
 
-**How to check the head tilt's sign (rank 9), before any power.** "The right way" leans every chief ray further
-outward: toward +y, the plate's side, away from the nozzle (the lens axis sits 30 mm toward −y). This follows from how
-the tracer applies a head tilt (`beamline.Config.head_tilt`: the optics turned against the plate), by geometry
-rather than a new run:
+**How to check the head tilt's sign (rank 9), before any power.** "The right way" leans every chief ray further toward
++y (outward over the whole plate), the plate's side, away from the nozzle (the lens axis sits 30 mm toward −y). This
+follows from how the tracer applies a head tilt (`beamline.Config.head_tilt`: the optics turned against the plate), by
+geometry rather than a new run:
 
-- **The head:** its lens exit swings toward the plate (+y) and its top toward the nozzle (−y). A digital angle gauge
-  on a face square to the lens axis (the head's mounting face) reads the tilt, falling toward the nozzle.
+- **The head:** traced downward, its lens axis leans toward the plate (+y), so its top leans toward the nozzle (−y)
+  over its lens exit. A digital angle gauge on a face square to the lens axis (the head's mounting face) reads the
+  tilt, falling toward the nozzle. Judge it by that lean, not by where the head ends up: turned about the bed, the
+  whole head moves toward the nozzle, its lens exit by 298 mm × tan(tilt), 5.2 mm at 1° (15.6 mm at 3°), and its top
+  by about 9 mm (28 mm), and the beam's footprint on the window by about 2.7 mm (8 mm), which the CAD hasn't checked
+  against the tube.
 - **The guide beam:** hold one galvo command over the plate (its center, say) for the whole check, and don't re-aim it
   after tilting the head: the lean belongs to the command, and changes by k/F, 2.3–3.4 mrad per mm along y. Mark the
   red spot on a card with a fine scale lying on the plate, raise the card 50 mm on a block against a fence so it can't
@@ -1055,9 +1061,10 @@ rather than a new run:
   axis at (0, −30), over the slot nozzle rather than the plate. The slide is 130 mm up, so a 100 mm block fits and
   doubles the offset's change.
 - **The pivot:** at galvo zero, mark the spot on a card on the nozzle's top with the head level, then tilted. Turned
-  about the bed, the tilted head's spot lands within 0.3 mm of the level one (0.8 mm at 3°). About 6 mm nearer the
-  plate (17 mm at 3°; 332.7 mm × tan(tilt)) means the head turned about its seat: move it back toward −y until the
-  spot returns (§10.4). The sign check above can't see this, since it measures only the turn.
+  about the bed, the tilted head's spot lands 14 mm × tan(tilt) toward −y of the level one: 0.24 mm at 1°, 0.73 mm at
+  3°. About 6 mm nearer the plate (17 mm at 3°; 332.7 mm × tan(tilt)) means the head turned about its seat (§10.4). If
+  the spot sits further toward +y than it should, move the head toward −y; if further toward −y, toward +y. The sign
+  check above can't see this, since it measures only the turn.
 
 ### 10.9 Worst cases left (400 W, watts)
 

@@ -712,13 +712,17 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      box), then ramp. `ftctl` refuses to arm with the bit set, refuses marks within 15 mm of the lens axis or slower
      than 100 mm/s, and turns every hatch toward the lens axis
      ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign first:
-     the lens exit must swing toward the plate (+y). Then hold one galvo command, with the guide beam over the plate
-     (don't re-aim it after tilting), and mark the spot on a card on the plate and on the card 50 mm higher, head level
-     and then tilted. The spot on the plate sits further toward +y than the one on the raised card; tilted the right
-     way, that offset must grow by 0.87 mm at 1° (2.6 mm at 3°). If it shrinks, the sign is wrong. The head must also
-     turn about the bed, not about its seat: a shim alone moves the axis 6 mm toward the plate at 1° and returns 3.0 W
-     into the core rather than 1.1 W (4.1 W level; uncoated slide). At galvo zero, which lands over the nozzle, the spot on a card on the nozzle's top
-     must land within 0.3 mm of where it did with the head level; if not, move the head back toward −y
+     traced downward, the lens axis must lean toward the plate (+y), so that a digital angle gauge on the head's
+     mounting face reads it falling toward the nozzle. Judge the lean, not where the head ends up: turned about the
+     bed, the whole head moves toward the nozzle, its lens exit by 5.2 mm at 1°. Then hold one galvo command, with the
+     guide beam over the plate (don't re-aim it after tilting), and mark the spot on a card on the plate and on the
+     card 50 mm higher, head level and then tilted. The spot on the plate sits further toward +y than the one on the
+     raised card; tilted the right way, that offset must grow by 0.87 mm at 1° (2.6 mm at 3°). If it shrinks, the sign
+     is wrong. The head must also turn about the bed, not about its seat: a shim alone moves the axis 6 mm toward the
+     plate at 1° and returns 3.0 W into the core rather than 1.1 W (4.1 W level; uncoated slide). At galvo zero, which
+     lands over the nozzle, the spot on a card on the nozzle's top must land 0.24 mm toward −y of where it did with
+     the head level (0.73 mm at 3°): about 6 mm toward +y means the head turned about its seat, so move it toward −y
+     until it does
      ([back reflection §10.4 and §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
      The wrong sign returns 12 W into the core at 1° and 188–313 W at 3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has back-reflection protection,
      and its core and cladding return limits;
