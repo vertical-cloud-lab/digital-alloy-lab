@@ -1,17 +1,17 @@
 {
  "bom": "/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/bom.csv",
- "parts": 324,
+ "parts": 325,
  "by_status": {
   "real part priced": 128,
   "real part unpriced": 4,
   "generic": 76,
-  "custom": 105,
+  "custom": 106,
   "missing from BOM": 2,
   "inconsistent": 8,
   "excluded": 1
  },
  "by_kind": {
-  "custom (machined)": 99,
+  "custom (machined)": 100,
   "bought": 158,
   "custom (sheet)": 13,
   "excluded": 1,
@@ -56,8 +56,8 @@
   "RA7"
  ],
  "bom_total_usd": [
-  123538,
-  196260
+  123548,
+  196280
  ],
  "extra": [
   "electrical-bom.csv",

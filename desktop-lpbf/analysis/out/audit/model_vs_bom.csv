@@ -204,6 +204,7 @@ Sliding guard door (aluminium),process,6061-T6 aluminium,0.717,custom (sheet),S9
 "OD 7+ viewing window (1070 nm, polycarbonate)",process,laser-safety polycarbonate,0.647,bought,S5,,LW1P1/M,S5,optics-bom.csv:O29 safety-parts.csv:SP18 vendor-lookups.csv:row9,411.95,real part priced,
 Guard door rail (top + bottom),process,bearing / alloy steel,0.458,bought,S9,,5537T353,S9,audit-prices.csv:S9,9.66,real part priced,"rails are the frame's own 20 mm T-slot, no longer than the guard (2026-12-16); McMaster 5537T353 rollers"
 "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",process,6061-T6 aluminium,0.245,custom (machined),S9,,,S9,,,custom,two 6061 plates at the door's left end carry its 8 roller wheels (guard-door/README.md); not in machining/hours.csv
+"Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",process,al6061,,custom (machined),S9,,,S9,,,custom,"cut from 5/8 in. square aluminum tube; open, the door hangs from one end (guard-door/README.md); not in machining/hours.csv"
 Guard-locking door switch (Omron D4JL),process,mixed (vendor unit; mass from datasheet or estimate),0.4,bought,S2,,D4JL-4NFA-C5-NPT,S2,safety-parts.csv:SP14 vendor-lookups.csv:row31,803.42,real part priced,
 Operator panel box (on the rack's front post),rack,6061-T6 aluminium,1.285,custom (sheet),S4,,,S4,,,custom,
 E-stop,rack,mixed (vendor unit; mass from datasheet or estimate),0.1,bought,S3,,XA1E-BV3U02-R,S3,safety-parts.csv:SP30 vendor-lookups.csv:row32,76.67,real part priced,

@@ -1807,6 +1807,18 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
                          box(-325.0, cx1, yc1, gy0 - pt - 6, zs0, zs0 + 15.0)]))       # spacer onto the door's face (door z -290..356.1)
     add("Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)", comp(car), C["anod"], 12,
         (0, -260, 0), group="gdoor", mat="al6061", bom="S9", section=True)
+    # the door's stiffeners (2026-12-16): open, the door hangs 395 mm past its carriages, and its 30 mm sheet border and the
+    # polycarbonate window alone would bend ~440 mm under a 50 N push on the free end. A 5/8 in. square aluminum tube (1/16 in. wall)
+    # along each long edge, on the door's face from the carriage's end to the door's free edge, brings that to ~2.4 mm
+    # (guard-door/README.md). The top tube stays 4.1 mm above the guard lock (z <= 336.1), as the carriage does, and 2 mm under the
+    # top rail; the bottom one 2 mm above the bottom rail. Each is screwed to the door through its back wall and to its carriage's end
+    ts_, tw_ = 15.875, 1.5875
+    yt0, yt1 = gy0 - pt - 6 - ts_, gy0 - pt - 6            # y -288.4..-272.5: on the door's face
+    stf = []
+    for zt0 in (gz1 - 10.0 - ts_, gz0 + 10.0):             # top z 340.2..356.1, bottom z -290..-274.1, flush with the door's edges
+        stf.append(box(cx1, 190.0, yt0, yt1, zt0, zt0 + ts_).cut(box(cx1 - 1.0, 191.0, yt0 + tw_, yt1 - tw_, zt0 + tw_, zt0 + ts_ - tw_)))
+    add("Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)", comp(stf), C["anod"], 12,
+        (0, -260, 0), group="gdoor", mat="al6061", bom="S9", section=True)
     add("Guard-locking door switch (Omron D4JL)", box(181.0, 200.0, gy0 - pt - 30, gy0 - pt - 13, gz1 - 120, gz1 - 30), C["yellow"], 12, (0, -280, 0), mat="misc", mass_kg=0.4, bom="S2", section=True)
     oy = bases["rack"][2]                                  # rack front plane; the panel hangs on the right-hand post
     pnl = rbox(-470.0, -420.0, oy - 32, oy, Z_TRAY + 140, Z_TRAY + 440, 4)

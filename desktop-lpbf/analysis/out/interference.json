@@ -2,12 +2,12 @@
  "variant": "M50 module, M reservoir",
  "vol_tol_mm3": 0.5,
  "chord_mm": 0.05,
- "n_parts": 328,
+ "n_parts": 329,
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2307,
+   "pairs_checked": 2312,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 2240,
+   "pairs_checked": 2245,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2320,
+   "pairs_checked": 2323,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2281,
+   "pairs_checked": 2284,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2205,
+   "pairs_checked": 2208,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2324,
+   "pairs_checked": 2329,
    "interferences": []
   }
  ],
@@ -5570,6 +5570,13 @@
    "group": "door",
    "at": 75.21,
    "moving": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
+   "other": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "gap_mm": 213.309
+  },
+  {
+   "group": "door",
+   "at": 75.21,
+   "moving": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 230.847
   },
@@ -5579,6 +5586,13 @@
    "moving": "Door handle",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 232.896
+  },
+  {
+   "group": "door",
+   "at": 95.0,
+   "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
+   "other": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "gap_mm": 257.527
   },
   {
    "group": "door",
@@ -5610,6 +5624,13 @@
   },
   {
    "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "other": "Guard door rail (top + bottom)",
+   "gap_mm": 2.0
+  },
+  {
+   "group": "gdoor",
    "at": 21.46,
    "moving": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "other": "Laser guard panels (1.5 mm aluminium)",
@@ -5631,6 +5652,13 @@
   },
   {
    "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "other": "Guard-locking door switch (Omron D4JL)",
+   "gap_mm": 4.125
+  },
+  {
+   "group": "gdoor",
    "at": 150.21,
    "moving": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "other": "Guard frame (20 mm T-slot)",
@@ -5640,6 +5668,13 @@
    "group": "gdoor",
    "at": 0.0,
    "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 6.0
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 6.0
   },
@@ -5668,6 +5703,13 @@
    "group": "gdoor",
    "at": 0.0,
    "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 7.5
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 7.5
   },
@@ -5703,6 +5745,13 @@
    "group": "gdoor",
    "at": 0.0,
    "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Base plate, process module (MIC-6, 15 mm)",
+   "gap_mm": 12.5
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
    "other": "Base plate, process module (MIC-6, 15 mm)",
    "gap_mm": 12.5
   },
@@ -5754,6 +5803,13 @@
    "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
    "other": "Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)",
    "gap_mm": 100.11
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "other": "Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)",
+   "gap_mm": 100.235
   },
   {
    "group": "gdoor",
@@ -12043,5 +12099,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 418.0
+ "runtime_s": 495.5
 }

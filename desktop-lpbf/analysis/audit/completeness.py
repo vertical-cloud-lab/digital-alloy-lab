@@ -159,6 +159,7 @@ MAP = [
     (r"^Sliding guard door", "S9", r"sliding", "custom", [], ""),
     (r"^Guard door rail", "S9", r"sliding|roller", "bought", ["5537T353"], "rails are the frame's own 20 mm T-slot, no longer than the guard (2026-12-16); McMaster 5537T353 rollers"),
     (r"^Guard door carriages", "S9", r"carriage|roller", "custom", [], "two 6061 plates at the door's left end carry its 8 roller wheels (guard-door/README.md)"),
+    (r"^Guard door stiffeners", "S9", r"stiffener|square tube", "custom", [], "cut from 5/8 in. square aluminum tube; open, the door hangs from one end (guard-door/README.md)"),
     (r"^OD 7\+ viewing window", "S5", r"LW1P1|OD", "bought", ["LW1P1/M"], ""),
     (r"^Guard-locking door switch", "S2", r"D4JL", "bought", ["D4JL-4NFA-C5-NPT"], ""),
     (r"^Operator panel box", "S4", r"operator (box|panel)|panel box|enclosure|box", "custom", [], ""),

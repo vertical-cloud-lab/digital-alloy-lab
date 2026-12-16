@@ -1716,6 +1716,14 @@
   "tags": []
  },
  {
+  "part": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+  "bom": "S9",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": []
+ },
+ {
   "part": "Guard-locking door switch (Omron D4JL)",
   "bom": "S2",
   "mcm": "",

@@ -2732,7 +2732,7 @@
     {
      "id": "A2.74",
      "op": "A2",
-     "step": "Laser guard: frame, panels, door rail, sliding door on its carriages, lock",
+     "step": "Laser guard: frame, panels, door rail, sliding door on its carriages and stiffeners, lock",
      "do": "place",
      "minutes": 60,
      "note": "",

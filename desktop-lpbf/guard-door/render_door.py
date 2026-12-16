@@ -1,6 +1,6 @@
 """Render the laser guard's sliding door opening, seen from the CB 154 installation animation's camera at 1:00.
 
-The camera, bench and walls are byu-vcl's (lpbf-videos/video2_install.py, beat 7, camera CAM_GUARD; lpbfvid/stage.py, layout
+The camera, bench and walls are byu-vcl's (lpbf-videos/video2_install.py, beat 7, camera CAM_GUARD; lpbf-videos/lpbfvid/stage.py, layout
 "enclosure"). They are given below in the room's frame (mm, z up) and moved into the model's frame, where the scene is built.
 The machine stands on the bench as world = T(1600, -2709.44, 857 - Z_TRAY) @ Rz(180 deg) @ model: its feet (model z = Z_TRAY,
 -352) stand on the bench top (z 857), its front faces the aisle. The animation's machine was 140 mm lower (its base 212 mm under

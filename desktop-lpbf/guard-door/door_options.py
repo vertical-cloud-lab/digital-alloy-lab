@@ -8,7 +8,7 @@ Everything is in the machine frame of cad/lpbf_low.py (mm; x toward the gas modu
 floor's top at z = 0). The guard, door, rail, lock, E-stops, rack and gas module are read off the built model; the two
 places the machine stands are:
 
-  * CB 154 (byu-vcl lpbf-videos/lpbfvid_stage.py): the modules stand on a 2700 x 940 mm bench, front edge 275 mm in front
+  * CB 154 (byu-vcl lpbf-videos/lpbfvid/stage.py): the modules stand on a 2700 x 940 mm bench, front edge 275 mm in front
     of the guard (y = -540), the printer turned so its gas module is toward the west wall (x = +1600); the MiR docks in
     front of the rack with its back edge 180 mm off the bench (PRINTER_DOCK), so its arm base is at about (-800, -880).
   * the robot cell (analysis/robot/cell.py): the tray presented in the Kardex opening, the VLM's front skin at y = -532,
@@ -118,6 +118,9 @@ BIFOLD_LEAF = DOOR_W / 2                               # 260 mm leaves
 TELE_LEAF = 270.0                                      # two leaves, 20 mm overlap
 CAR_Z_TOP = (338.0, DOOR[5] + 10.0)                    # option I's carriages: above the lock (z <= 336) and in the frame's top band
 CAR_Z_BOT = (DOOR[4] - 10.0, -275.0)                   # and in the bottom band, below anything that comes out of the opening
+STF, STF_WALL = 0.625 * 25.4, 0.0625 * 25.4            # option I's stiffeners: 5/8 in. square aluminum tube, 1/16 in. wall
+STF_Z_TOP = (DOOR[5] - STF, DOOR[5])                   # flush with the door's top edge (4.1 mm over the lock)
+STF_Z_BOT = (DOOR[4], DOOR[4] + STF)                   # and with its bottom edge
 
 
 def polys(items):
@@ -230,19 +233,22 @@ def opts():
                   parts="door plane, handle, lock and switch brackets, rail removed", lift=None))
     # I: the same slider, its 4 wheels moved to a carriage at the door's left end; rails no longer than the guard
     car = M.GUARD_DOOR_CAR                               # the model's carriage plates, shut: x -415..-205
-    O.append(dict(key="I", note="4 more wheels on 2 carriage plates; robot jobs and lock as they are", name="Slider on rails no longer than the guard (chosen)",
+    O.append(dict(key="I", note="4 more wheels on 2 carriage plates, 2 stiffener tubes; robot jobs and lock as they are",
+                  name="Slider on rails no longer than the guard (chosen)",
                   sweep=rect(car[0], x1 + GT, HANDLE[2], DOOR[3]),
-                  closed=[rect(x0, x1, DOOR[2], DOOR[3]), rect(*car, DOOR[2] - 18, DOOR[2] - 6)],
+                  closed=[rect(x0, x1, DOOR[2], DOOR[3]), rect(*car, DOOR[2] - 18, DOOR[2] - 6), rect(car[1], x1, DOOR[2] - STF, DOOR[2])],
                   opened=[rect(x0 + GT, x1 + GT, DOOR[2], DOOR[3]),
                           (rect(car[0] + GT, car[1] + GT, DOOR[2] - 18, DOOR[2] - 6), CAR_Z_TOP),
-                          (rect(car[0] + GT, car[1] + GT, DOOR[2] - 18, DOOR[2] - 6), CAR_Z_BOT)],
+                          (rect(car[0] + GT, car[1] + GT, DOOR[2] - 18, DOOR[2] - 6), CAR_Z_BOT),
+                          (rect(car[1] + GT, x1 + GT, DOOR[2] - STF, DOOR[2]), STF_Z_TOP),
+                          (rect(car[1] + GT, x1 + GT, DOOR[2] - STF, DOOR[2]), STF_Z_BOT)],
                   fixed=[rect(RAIL[0], RAIL[1], RAIL[2], RAIL[3])],
                   closed_x=(min(car[0], GUARD[0]), max(x1, GUARD[1])), open_x=(min(car[0] + GT, GUARD[0]), x1 + GT),
                   motion="straight 515 mm pull (the jobs as they are)",
                   interlock="as now: lock and position switch at the right jamb",
                   light="as now (same door plane and overlaps)",
-                  cost="8 wheels (4 more, +$38.64) on 2 small carriage plates; 0.66 m less T-slot",
-                  parts="rails cut to the guard's width, 2 carriage plates, 4 more wheels; door, handle, lock unchanged", lift=None))
+                  cost="8 wheels (4 more, +$38.64) on 2 small carriage plates, 2 stiffener tubes on the door ($10-20, estimate); 0.66 m less T-slot",
+                  parts="rails cut to the guard's width, 2 carriage plates, 4 more wheels, 2 stiffener tubes; door, handle, lock unchanged", lift=None))
     return O
 
 
@@ -306,7 +312,7 @@ PUSH_N = 50.0                                          # a hand resting on the o
 
 def door_loads():
     """Wheel loads of option I with the door open (515 mm): the door, window, robot handle and carriages hang from two wheel
-    positions per rail at the carriages' ends. Masses from the model (volume x density), the door at the BOM's 0.063 in. sheet
+    positions per rail at the carriages' ends (with the stiffeners). Masses from the model (volume x density), the door at the BOM's 0.063 in. sheet
     with a 2 kg floor for the whole moving set, since the model's door is a 4 mm envelope and the window's thickness is open."""
     rho = dict(al6061=2.70, pc=1.20, steel=7.85)
     mov = [p for p in PARTS if M.moves_with(p, "gdoor")]
@@ -342,7 +348,31 @@ def door_loads():
     Tz = PUSH_N * (tip - xc) / 1000.0
     out["cases"].append(dict(case=f"{PUSH_N:.0f} N out of plane at the free end", wheels="8 wheels (2 per position per rail)", moment_nm=round(Tz, 2),
                              worst_wheel_n=round(Tz / (s_ / 1000.0) / 4, 1), of_rating=round(Tz / (s_ / 1000.0) / 4 / WHEEL_RATING_N, 2)))
+    out["bending"] = door_bending()
     return out
+
+
+E_AL, E_PC = 69000.0, 2400.0                           # MPa: 5052/6061/6063, polycarbonate
+
+
+def door_bending():
+    """Out of plane, open: the door hangs from its carriages, a cantilever from the carriages' right end to its free edge
+    (395 mm). EI of a vertical section through the window: the sheet's top and bottom borders (0.063 in., 30 mm each, as
+    drawn), the window (2 mm polycarbonate, as drawn) and the two stiffener tubes. The wheels' play in the slot comes on top."""
+    L = DOOR[1] - M.GUARD_DOOR_CAR[1]
+    t = 0.063 * 25.4
+    i_sheet = 2 * 30.0 * t ** 3 / 12
+    i_win = ((DOOR[5] - 30.0) - (DOOR[4] + 30.0)) * 2.0 ** 3 / 12
+    b = STF - 2 * STF_WALL
+    i_tube = (STF ** 4 - b ** 4) / 12
+    ei_bare = E_AL * i_sheet + E_PC * i_win
+    ei_stf = ei_bare + 2 * E_AL * i_tube
+    tip_bare = PUSH_N * L ** 3 / (3 * ei_bare)
+    tip_stf = PUSH_N * L ** 3 / (3 * ei_stf)
+    sigma = PUSH_N * L * (STF / 2) / (2 * i_tube)      # MPa in the tubes at the carriage, the moment shared by the two
+    return dict(cantilever_mm=round(L, 1), push_n=PUSH_N, ei_door_alone_nmm2=round(ei_bare), ei_with_stiffeners_nmm2=round(ei_stf),
+                tip_door_alone_mm=round(tip_bare), tip_with_stiffeners_mm=round(tip_stf, 1), tube_stress_mpa=round(sigma, 1),
+                tube="5/8 in. square aluminum tube, 1/16 in. wall, x 2 (top and bottom edges)")
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure

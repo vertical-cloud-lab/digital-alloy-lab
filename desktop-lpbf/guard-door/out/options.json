@@ -369,9 +369,9 @@
    "motion": "straight 515 mm pull (the jobs as they are)",
    "interlock": "as now: lock and position switch at the right jamb",
    "light": "as now (same door plane and overlaps)",
-   "cost": "8 wheels (4 more, +$38.64) on 2 small carriage plates; 0.66 m less T-slot",
-   "parts": "rails cut to the guard's width, 2 carriage plates, 4 more wheels; door, handle, lock unchanged",
-   "note": "4 more wheels on 2 carriage plates; robot jobs and lock as they are"
+   "cost": "8 wheels (4 more, +$38.64) on 2 small carriage plates, 2 stiffener tubes on the door ($10-20, estimate); 0.66 m less T-slot",
+   "parts": "rails cut to the guard's width, 2 carriage plates, 4 more wheels, 2 stiffener tubes; door, handle, lock unchanged",
+   "note": "4 more wheels on 2 carriage plates, 2 stiffener tubes; robot jobs and lock as they are"
   }
  ],
  "wheel_loads": {
@@ -379,11 +379,12 @@
    "Sliding guard door (aluminium)",
    "OD 7+ viewing window (1070 nm, polycarbonate)",
    "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
    "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)"
   ],
-  "mass_model_kg": 1.665,
+  "mass_model_kg": 1.859,
   "mass_used_kg": 2.0,
-  "com_x_open": 403.3,
+  "com_x_open": 414.2,
   "wheel_x_open": [
    110.0,
    300.0
@@ -394,29 +395,29 @@
    {
     "case": "door's own weight",
     "wheels": "4 wheels (1 per position per rail)",
-    "moment_nm": 3.89,
-    "worst_wheel_n": 15.1,
+    "moment_nm": 4.1,
+    "worst_wheel_n": 15.7,
     "of_rating": 0.15
    },
    {
     "case": "door's own weight",
     "wheels": "8 wheels (2 per position per rail)",
-    "moment_nm": 3.89,
-    "worst_wheel_n": 7.6,
-    "of_rating": 0.07
+    "moment_nm": 4.1,
+    "worst_wheel_n": 7.9,
+    "of_rating": 0.08
    },
    {
     "case": "plus 50 N down on the free end",
     "wheels": "4 wheels (1 per position per rail)",
-    "moment_nm": 28.89,
-    "worst_wheel_n": 93.4,
-    "of_rating": 0.91
+    "moment_nm": 29.1,
+    "worst_wheel_n": 94.0,
+    "of_rating": 0.92
    },
    {
     "case": "plus 50 N down on the free end",
     "wheels": "8 wheels (2 per position per rail)",
-    "moment_nm": 28.89,
-    "worst_wheel_n": 46.7,
+    "moment_nm": 29.1,
+    "worst_wheel_n": 47.0,
     "of_rating": 0.46
    },
    {
@@ -426,6 +427,16 @@
     "worst_wheel_n": 32.9,
     "of_rating": 0.32
    }
-  ]
+  ],
+  "bending": {
+   "cantilever_mm": 395.0,
+   "push_n": 50.0,
+   "ei_door_alone_nmm2": 2351426,
+   "ei_with_stiffeners_nmm2": 433571654,
+   "tip_door_alone_mm": 437,
+   "tip_with_stiffeners_mm": 2.4,
+   "tube_stress_mpa": 25.1,
+   "tube": "5/8 in. square aluminum tube, 1/16 in. wall, x 2 (top and bottom edges)"
+  }
  }
 }

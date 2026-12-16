@@ -10,7 +10,7 @@ to [`decisions.md`](decisions.md) left, again later that day after Sterling rule
 left (decision 4), and last after D8 (no PRC-made optics or control electronics; the Ø100 x 8 mm window); no listing was read again on any of those days. Nothing was bought
 and no seller was contacted.
 
-**BOM total today (2026-12-16): $123,538 – $196,260** (after D8, and +$39 on 2026-12-16 for the guard door's eight carriage wheels, [`guard-door/README.md`](guard-door/README.md)). D8 ruled out PRC-made optics and control electronics ([`decisions.md`](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3), thickened the chamber window and gave B3 robot handling: +$5,871 at the low end and −$792 at the high end, almost all of it L5's low end, which is now the Thorlabs QS20XY-Y1 with its supply ($6,494) in place of a Sino-Galvo marking head ($419); the window (−$270), the dropped trial protective windows and the B3 slides' US price (A2, −$90 / −$1,030), the US-made stepper drive (C3, +$18), the SOLO relay in place of the Omron K8DT (H2, −$112) and B3's zero-point pins and longer posts (B3, +$250 / +$620) are the rest. Before D8 it was **$117,629 – $197,013** (after decision 4, the tensile-bar modules B3 and the M50C, built into the model and checked on 2026-12-09: +$9,490 at the low end and +$17,813 at the high end, on lines with no used or cheaper option listed here; [`README.md`](README.md) §6 lists each change. [`bom.csv`](bom.csv), 71 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end, for $108,138 – $179,200 in 70 lines. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
+**BOM total today (2026-12-16): $123,548 – $196,280** (after D8, and +$49–59 on 2026-12-16 for the guard door's eight carriage wheels and two stiffener tubes, [`guard-door/README.md`](guard-door/README.md)). D8 ruled out PRC-made optics and control electronics ([`decisions.md`](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3), thickened the chamber window and gave B3 robot handling: +$5,871 at the low end and −$792 at the high end, almost all of it L5's low end, which is now the Thorlabs QS20XY-Y1 with its supply ($6,494) in place of a Sino-Galvo marking head ($419); the window (−$270), the dropped trial protective windows and the B3 slides' US price (A2, −$90 / −$1,030), the US-made stepper drive (C3, +$18), the SOLO relay in place of the Omron K8DT (H2, −$112) and B3's zero-point pins and longer posts (B3, +$250 / +$620) are the rest. Before D8 it was **$117,629 – $197,013** (after decision 4, the tensile-bar modules B3 and the M50C, built into the model and checked on 2026-12-09: +$9,490 at the low end and +$17,813 at the high end, on lines with no used or cheaper option listed here; [`README.md`](README.md) §6 lists each change. [`bom.csv`](bom.csv), 71 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end, for $108,138 – $179,200 in 70 lines. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
@@ -24,11 +24,11 @@ decision 22. Every part's country of manufacture is still recorded.
 
 ## Short answer
 
-- **At the design's spec, the machine is $135.0k all new and $91.5k–97.1k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $135.0k all new and $91.5k–97.2k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalog parts as well it is $88.2k–93.8k.
-- **Across the BOM's whole range, used parts take $123,538–196,260 to $90,018–152,115.** Cheaper same-spec catalog
-  parts take it to $120,039–190,705. Both together: **$86,720–146,761**. Only the all-new and cheaper-parts low ends
+  With cheaper catalog parts as well it is $88.2k–93.9k.
+- **Across the BOM's whole range, used parts take $123,548–196,280 to $90,028–152,135.** Cheaper same-spec catalog
+  parts take it to $120,049–190,725. Both together: **$86,730–146,781**. Only the all-new and cheaper-parts low ends
   moved when the PRC laser left L1 (decision 3): the used scenarios already took the used IPG there. The same holds for
   L5 in D8: the used hurrySCAN 25 ($1,400) was already the used scenarios' head, so they rose only by its $981 over the
   Sino-Galvo head.
@@ -52,10 +52,10 @@ decision 22. Every part's country of manufacture is still recorded.
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 123,538 | 196,260 | +0 | +0 |
-| Used majors | 90,018 | 152,115 | -33,520 | -44,145 |
-| Cheaper same-spec equivalents | 120,039 | 190,705 | -3,499 | -5,555 |
-| Both (used majors + cheaper equivalents) | 86,720 | 146,761 | -36,818 | -49,499 |
+| Baseline, all new (bom.csv) | 123,548 | 196,280 | +0 | +0 |
+| Used majors | 90,028 | 152,135 | -33,520 | -44,145 |
+| Cheaper same-spec equivalents | 120,049 | 190,725 | -3,499 | -5,555 |
+| Both (used majors + cheaper equivalents) | 86,730 | 146,781 | -36,818 | -49,499 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
@@ -64,10 +64,10 @@ with no CW rating since D8, where a $419 marking head was; the $60 open-source s
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 134,984 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 131,485 |
-| Used CW chain + other used majors | 5,830–11,495 | 91,478–97,144 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 88,180–93,846 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 134,994 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 131,495 |
+| Used CW chain + other used majors | 5,830–11,495 | 91,488–97,154 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 88,190–93,856 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|

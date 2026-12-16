@@ -22,9 +22,9 @@ Sterling: "PRC parts can be considered"): PRC-made lasers, optics, control elect
 or used, on the funds, for FT-1 and for this machine. No number changed, and every part's country of manufacture is still
 recorded.
 
-**BOM total: $123,538 – $196,260** (71 lines, [`bom.csv`](bom.csv); +$39 on 2026-12-16 for the guard door's eight carriage wheels, [`guard-door/README.md`](guard-door/README.md); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $135.0k all new, $91.5k–97.1k with the
-laser chain and the other large items bought used, and $88.2k–93.8k with cheaper same-spec catalog parts as well
+**BOM total: $123,548 – $196,280** (71 lines, [`bom.csv`](bom.csv); +$49–59 on 2026-12-16 for the guard door's eight carriage wheels and two stiffener tubes, [`guard-door/README.md`](guard-door/README.md); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $135.0k all new, $91.5k–97.2k with the
+laser chain and the other large items bought used, and $88.2k–93.9k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
