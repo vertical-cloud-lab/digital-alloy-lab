@@ -204,11 +204,15 @@ median total.
   on the atomizer's existing transformer, interlocked so the two never run together, also carries a 2.5 kW laser
   ([power budget](../design/out/power-budget.md)), and the twin finds the interlock costs nothing (C against C2).
   If only 1PA-3,5 is ever available, it can carry one laser: the LPBF's.
-- **A pure-copper requirement.** Neither machine as designed does it. The melt-pool study puts the minimum delivered
-  IR power for a pure-copper wall at about 1.7 kW ([melt pool](../sim/meltpool/summary_tables.md)); the fast track's
-  cheapest dense pure-copper route is a CMT arc in a box, about $44,000 and 15.8 weeks
-  ([fast track](../fast-track/README.md)), and cold-wire GTAW in an argon tent is another
-  ([routes](../routes/README.md)). Pure copper would move the copper machine to an arc or a 2 kW laser on new power.
+- **A pure-copper requirement.** FT-1 can't, and CuDED-1 only barely: at 1 kW its beam makes a thin pure-copper wall
+  only on a 400 °C plate, a wall at room temperature needs about 1.7 kW delivered
+  ([melt pool](../sim/meltpool/summary_tables.md)), and the published walls reach 99.5 % density from powder only at
+  1.9 kW or more ([fast track](../fast-track/README.md)). A 2 kW laser fits CB 154 only on a panel on the atomizer's
+  transformer or on the 45 kVA one ([power budget](../design/out/power-budget.md)). The fast track's cheapest dense
+  pure-copper route is a CMT arc in a box, about $44,000 and 15.8 weeks, and cold-wire GTAW in an argon tent is
+  another ([routes](../routes/README.md)). Pure copper would move the copper machine to an arc or a 2 kW laser on new
+  power; that makes it later and dearer, which strengthens the LPBF-first order unless the requirement comes with
+  funding.
 - **Aluminum powder from the atomizer stays out of reach.** Then the LPBF has no discovery role beyond bought alloys
   until a blended feed works (twin Bb: 158 a year); if that also fails, build the DED first.
 - **Year-one throughput is the only goal.** Then DED first (twin: 179 against 116 compositions in the first year from
