@@ -1,6 +1,6 @@
 """Laser hazard screening for the custom copper DED study (issue 469): MPE, NHZ, eyewear and window OD, back reflection.
 
-    /tmp/venv312/bin/python custom-ded/safety/laser_hazard.py      # writes out/laser_hazard.csv, out/laser_hazard.md
+    python custom-ded/safety/laser_hazard.py      # writes out/laser_hazard.csv, out/laser_hazard.md
 
 What it does, for each candidate source (1070 nm fiber 0.5/1/2 kW, 450 nm blue diode 0.2/0.5/1 kW, 515 nm green 1 kW):
 

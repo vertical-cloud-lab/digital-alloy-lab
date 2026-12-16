@@ -1,6 +1,6 @@
 """Sum controls-cost.csv into the cost of safety controls per DED route (issue 469).
 
-    /tmp/venv312/bin/python custom-ded/safety/cost_rollup.py     # writes out/cost_rollup.md
+    python custom-ded/safety/cost_rollup.py     # writes out/cost_rollup.md
 
 Each line of controls-cost.csv lists the routes it applies to ("all" = every route). Low and high totals are summed
 as given; the low end assumes CB 154's glovebox, vacuum and extinguisher can be shared.

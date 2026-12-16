@@ -1,6 +1,6 @@
 """Argon (O2 depletion) and fume/exhaust screening for the custom copper DED study (issue 469).
 
-    /tmp/venv312/bin/python custom-ded/safety/gas_fume.py      # writes out/gas_fume.md and out/gas_fume.csv
+    python custom-ded/safety/gas_fume.py      # writes out/gas_fume.md and out/gas_fume.csv
 
 Part A: oxygen in CB 154 when argon goes into the room (well-mixed room model, plus the purge gas a chamber needs).
 Part B: fume from laser powder DED and from arc DED, what share of it must be captured so the room stays under the
