@@ -144,6 +144,10 @@ jobs:
       # or edit). Same token as byu-vcl's. Full control is in the youtube-admin
       # environment, reachable only through @claude-youtube (claude-youtube.yml).
       YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
+      # The lab's LPBF bot in the Vertical Cloud Lab Slack (chat:write + channels:history),
+      # a member of #lpbf-build only. Runs post build updates there through
+      # scripts/lpbf_slack.py; see the lpbf-slack skill and CLAUDE.md.
+      SLACK_LPBF_BOT_TOKEN: ${{ secrets.SLACK_LPBF_BOT_TOKEN }}
       # MongoDB Atlas (org "Vertical Cloud Lab @ BYU", project byu-vcl, cluster
       # alloy), for the atomizer inventory (atomizer-inventory/README.md, #309).
       # Its own database user, with readWrite on the digital-alloy-lab database
