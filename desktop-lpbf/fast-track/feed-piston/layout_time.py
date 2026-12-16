@@ -133,7 +133,7 @@ def main():
         delta = chamber(bed, L_c, "t3" if bed == "t3" else "d40_10", 2.0)["delta_mm"]
         pis = recoat_piston(bed, L_c, delta)
         one_today = today["ret"] + today["step"] + today["dose"] + today["spread"] + today["host"]
-        one_pis = pis["ret"] + pis["step"] + pis["dose"] + pis["spread"] + pis["host"]
+        one_pis = pis["ret"] + max(pis["step"], pis["dose"]) + pis["spread"] + pis["host"]   # two axes: overlapped
         res["recoat"].append(dict(bed=bed, L_c=L_c, delta_mm=delta, today=today, piston=pis, recoat_today_s=one_today,
                                   recoat_piston_s=one_pis))
     # per build, with PR 425's scan list, laser set and heat limits
@@ -200,8 +200,9 @@ def write_md(res):
         L.append(f"| {r['bed']} | {r['L_c']:g} | {t['stroke_mm']:.1f} / {p['stroke_mm']:.1f} | {t['ret']:.2f} / {p['ret']:.2f} | "
                  f"{t['step']:.2f} | {t['dose']:.2f} / {p['dose']:.2f} | {t['spread']:.2f} / {p['spread']:.2f} | "
                  f"{t['host']:.2f} | **{r['recoat_today_s']:.2f}** | **{r['recoat_piston_s']:.2f}** |")
-    L += ["", "The piston's step counts in full after the return (the cord has to be back behind the chamber first); "
-          "the plate step runs before the return, as today.", "",
+    L += ["", "The plate step and the piston's step run together after the return (two axes; the piston may rise only "
+          "once the cord is back behind the chamber), as ftctl steps the plate today and as mujoco/sequence.py plays "
+          "it; each includes the 0.10 s settle.", "",
           "## Per build (h), PR 425's scan list, 300 W laser's set and heat limits", "",
           "| Build | Alloy | Plate heat | A | Layer today / piston (s) | Build today / piston (h) | Piston minus today (min) |",
           "|---|---|---|---:|---|---|---:|"]

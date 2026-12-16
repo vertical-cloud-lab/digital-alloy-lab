@@ -45,11 +45,11 @@ Depth = the build's dose volume over the chamber's area, plus 5 mm for the first
 
 | Bed | Chamber (mm) | Stroke today / piston (mm) | Return | Plate step | Dose: hopper / piston step | Spread | Host | Recoat today | Recoat piston |
 |---|---:|---|---:|---:|---|---:|---:|---:|---:|
-| t3 | 30 | 140.5 / 151.0 | 1.45 / 1.56 | 0.12 | 0.05 / 0.17 | 3.55 / 3.81 | 0.50 | **5.68** | **6.16** |
-| t3 | 50 | 140.5 / 171.0 | 1.45 / 1.75 | 0.12 | 0.05 / 0.15 | 3.55 / 4.32 | 0.50 | **5.68** | **6.84** |
-| d40 | 30 | 66.6 / 79.0 | 0.74 / 0.86 | 0.12 | 0.35 / 0.13 | 1.70 / 2.02 | 0.50 | **3.42** | **3.64** |
+| t3 | 30 | 140.5 / 151.0 | 1.45 / 1.56 | 0.12 | 0.05 / 0.17 | 3.55 / 3.81 | 0.50 | **5.68** | **6.04** |
+| t3 | 50 | 140.5 / 171.0 | 1.45 / 1.75 | 0.12 | 0.05 / 0.15 | 3.55 / 4.32 | 0.50 | **5.68** | **6.71** |
+| d40 | 30 | 66.6 / 79.0 | 0.74 / 0.86 | 0.12 | 0.35 / 0.13 | 1.70 / 2.02 | 0.50 | **3.42** | **3.51** |
 
-The piston's step counts in full after the return (the cord has to be back behind the chamber first); the plate step runs before the return, as today.
+The plate step and the piston's step run together after the return (two axes; the piston may rise only once the cord is back behind the chamber), as ftctl steps the plate today and as mujoco/sequence.py plays it; each includes the 0.10 s settle.
 
 ## Per build (h), PR 425's scan list, 300 W laser's set and heat limits
 
@@ -58,20 +58,20 @@ The piston's step counts in full after the return (the cord has to be back behin
 | t3 | AlSi10Mg | block at set point | 0.30 | 54.9 / 54.9 | 5.58 / 5.58 | +0.0 |
 | t3 | AlSi10Mg | block at set point | 0.45 | 82.3 / 82.3 | 8.37 / 8.37 | +0.0 |
 | t3 | AlSi10Mg | block at set point | 0.60 | 109.8 / 109.8 | 11.16 / 11.16 | +0.0 |
-| t3 | AlSi10Mg | block 20 K low | 0.30 | 39.6 / 40.1 | 4.03 / 4.08 | +2.9 |
+| t3 | AlSi10Mg | block 20 K low | 0.30 | 39.6 / 40.0 | 4.03 / 4.06 | +2.2 |
 | t3 | AlSi10Mg | block 20 K low | 0.45 | 45.9 / 45.9 | 4.66 / 4.66 | +0.0 |
 | t3 | AlSi10Mg | block 20 K low | 0.60 | 61.1 / 61.1 | 6.22 / 6.22 | +0.0 |
-| t3 | AlSi10Mg | block unheated | 0.30 | 39.6 / 40.1 | 4.03 / 4.08 | +2.9 |
-| t3 | AlSi10Mg | block unheated | 0.45 | 39.6 / 40.1 | 4.03 / 4.08 | +2.9 |
+| t3 | AlSi10Mg | block unheated | 0.30 | 39.6 / 40.0 | 4.03 / 4.06 | +2.2 |
+| t3 | AlSi10Mg | block unheated | 0.45 | 39.6 / 40.0 | 4.03 / 4.06 | +2.2 |
 | t3 | AlSi10Mg | block unheated | 0.60 | 41.1 / 41.1 | 4.18 / 4.18 | +0.0 |
 | t3 | 316L | block at set point | 0.30 | 87.4 / 87.4 | 8.89 / 8.89 | +0.0 |
 | t3 | 316L | block at set point | 0.45 | 131.1 / 131.1 | 13.33 / 13.33 | +0.0 |
 | t3 | 316L | block at set point | 0.60 | 174.8 / 174.8 | 17.77 / 17.77 | +0.0 |
-| t3 | 316L | block 20 K low | 0.30 | 52.9 / 53.4 | 5.38 / 5.42 | +2.9 |
+| t3 | 316L | block 20 K low | 0.30 | 52.9 / 53.2 | 5.38 / 5.41 | +2.2 |
 | t3 | 316L | block 20 K low | 0.45 | 73.0 / 73.0 | 7.42 / 7.42 | +0.0 |
 | t3 | 316L | block 20 K low | 0.60 | 97.4 / 97.4 | 9.90 / 9.90 | +0.0 |
-| t3 | 316L | block unheated | 0.30 | 52.9 / 53.4 | 5.38 / 5.42 | +2.9 |
-| t3 | 316L | block unheated | 0.45 | 52.9 / 53.4 | 5.38 / 5.42 | +2.9 |
+| t3 | 316L | block unheated | 0.30 | 52.9 / 53.2 | 5.38 / 5.41 | +2.2 |
+| t3 | 316L | block unheated | 0.45 | 52.9 / 53.2 | 5.38 / 5.41 | +2.2 |
 | t3 | 316L | block unheated | 0.60 | 65.4 / 65.4 | 6.65 / 6.65 | +0.0 |
 | d40 | AlSi10Mg | block at set point | 0.30 | 15.4 / 15.4 | 1.43 / 1.43 | +0.0 |
 | d40 | AlSi10Mg | block at set point | 0.45 | 23.2 / 23.2 | 2.14 / 2.14 | +0.0 |
@@ -79,7 +79,7 @@ The piston's step counts in full after the return (the cord has to be back behin
 | d40 | AlSi10Mg | block 20 K low | 0.30 | 8.4 / 8.4 | 0.78 / 0.78 | +0.0 |
 | d40 | AlSi10Mg | block 20 K low | 0.45 | 12.6 / 12.6 | 1.17 / 1.17 | +0.0 |
 | d40 | AlSi10Mg | block 20 K low | 0.60 | 16.8 / 16.8 | 1.56 / 1.56 | +0.0 |
-| d40 | AlSi10Mg | block unheated | 0.30 | 6.8 / 7.0 | 0.63 / 0.65 | +1.2 |
+| d40 | AlSi10Mg | block unheated | 0.30 | 6.8 / 6.9 | 0.63 / 0.64 | +0.5 |
 | d40 | AlSi10Mg | block unheated | 0.45 | 8.1 / 8.1 | 0.75 / 0.75 | +0.0 |
 | d40 | AlSi10Mg | block unheated | 0.60 | 10.8 / 10.8 | 1.00 / 1.00 | +0.0 |
 | d40 | 316L | block at set point | 0.30 | 24.6 / 24.6 | 2.27 / 2.27 | +0.0 |
