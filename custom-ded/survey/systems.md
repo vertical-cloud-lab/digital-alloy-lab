@@ -59,11 +59,11 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
    [D/V → I].
 3. **Arc wire is still the cheapest proven route for the naval alloys, and twin-wire feeding can vary composition.**
    CMT and pulsed GMAW have made near-dense CuNi 70/30 and 90/10 and dense NAB at an estimated 2.9-4.8 kg/h, and up to
-   5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental about $1,500/month), refurbished CMT sources
-   sell for $5,000-6,000, and cold-wire feeders cost $200-6,000. Twin-wire Cu + Al, CuSi3 + AlSi5 and Cu + Ni builds made
-   alloys in situ, but chemistry drifted between builds and spatter troubled Cu-Al. Wire still cannot use the
-   atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue, local shielding)
-   [P/V].
+   5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental about $1,500/month), refurbished
+   CMT sources sell for $5,000-6,000, and cold-wire feeders cost about $200-6,000. Twin-wire Cu + Al, CuSi3 + AlSi5
+   and Cu + Ni builds made alloys in situ, but chemistry drifted between builds and spatter troubled Cu-Al. Wire still
+   cannot use the atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue, local
+   shielding) [P/V].
 4. **The failures that sink copper builds are known and cheap to design out.** Back reflection and hot nozzle tips
    (tilt the head 10-15° and water-cool the tip with a thermocouple alarm); a powder stream wider than the spot (36%
    capture at best with small blue spots, doubled by a top-hat beam); heat accumulation (99.6% at 1,000 mm³ fell to
@@ -214,7 +214,7 @@ Prices are rounded to the nearest $500 in this table; the CSV has the exact list
 
 | Component | Cheapest credible public price | Typical or Western price | Notes |
 |---|---|---|---|
-| **IR fiber source, 1-2 kW** (about 1070-1080 nm, multimode) | MAX MFSC-1500X, about $1,500 for 1-2 units [D] (may be a teaser price); Raycus RFL-C1000, $3,500-4,500 [D] | Raycus, MAX or Reci at 2 kW: $4,500-9,000 [D]; IPG YLR-1000 from a reseller, about $11,000 [D] | IPG lists no prices. A used 2020 IPG YLR-1000-K was offered at about $10,000 (Section 4) |
+| **IR fiber source, 1-2 kW** (about 1070-1080 nm, multimode) | MAX MFSC-1500X, about $1,500 for 1-2 units [D] (may be a teaser price); Raycus RFL-C1000, $3,500-4,500 [D] | Raycus, MAX or Reci at 2 kW: $4,500-9,000 [D]; IPG YLR-1000 from a reseller, about $11,000 (search snippet, variant unclear) [D] | IPG lists no prices. A used 2020 IPG YLR-1000-K was offered at about $10,000 (Section 4) |
 | **Complete 1.5-2 kW handheld laser welder** (source, chiller, controls) | $3,500-4,500 (STYLECNC, Raycus or MAX source) [V] | IPG LightWELD 1500 XC, $27,000-28,000 new [V]; $21,000-24,500 used [D] | A cheap donor for a source and its chiller, though the handheld gun is not a DED head [I] |
 | **Chiller for 1-2 kW** | Hanli HL-1500, about $1,000 FOB China [D] | S&A CWFL-1500, about $2,000; CWFL-2000BN, $3,000-3,500 [D] | The study assumes building chilled water, which would replace this [I] |
 | **Blue diode, 450 nm** | 100 W, 100 µm fiber, $6,000 (about $60/W) [D] | RPMC RPK445 (BWT-built), 100-200 W, $15,500-20,500 (about $100-160/W) [D] | **Nothing at 250 W or more has a public price** (BWT, Laserline LDMblue, HanWei, Sintec, RPMC, Agiltron). Nuburu has restarted its laser business through its Lyocon purchase [N] |
@@ -225,7 +225,7 @@ Prices are rounded to the nearest $500 in this table; the CSV has the exact list
 | **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, GTV, Medicoat: quote only [V]; Oerlikon Metco's Twin feeders were not checked (Section 6) | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
 | **Pulse MIG / CMT source** | Used CMT sources, $5,000-6,000 (Section 4); new Fronius TransSteel 4000 Pulse package, about $11,000 (UK, ex VAT) [D] | **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D]. A bare TPS 400i is about $5,500 and its Standard package about $9,500, but neither includes the Pulse or CMT software [D] | Fronius rents a TPS 400i for about $1,500/month, plus $26/day for CMT [V] |
 | **AC/DC TIG source** | JASIC TIG 300P, about $500 (India) [D]; Fronius iWave 190i, $4,500 [D] | Miller Dynasty 300, $8,000; Dynasty 400, $12,500-22,000 [D] | |
-| **Cold-wire feeder** (TIG or laser wire) | $200-600 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
+| **Cold-wire feeder** (TIG or laser wire) | $176-618 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
 | **Plasma** | Indian plasma welding sources, $500-9,500 (scope unverified) [D] | OTC Daihen WB-F300P, about $27,000 [D]; Commersald and WAAM3D: quote only [V] | Used plasma sources $2,500-8,500 (Section 4) |
 | **Cobot welding cell** | Vectis "Super DIY", $75,000 [V] | Vectis standard, $95,000-140,000 [V]; Hirebotics UR8 Long cobot welder, $105,000 [V]; Meltio robot cell "below 300,000 dollars" (2023) [N] | The lab already owns UR12e arms |
 | **Inert glovebox or enclosure** | Acrylic purge box (India), about $1,000 [D]; glove bag, about $500 [D] | Cleatech acrylic $5,500 or stainless $7,500, both without a purifier [V]; with a purifier to 10 ppm (India) about $23,500 [D]; Inert PureLab: quote only [V] | A used 2023 purified 4-port box works out at about $14,000 (a pair listed at $28,000); other used research boxes $2,000-40,000 (Section 4) |
@@ -250,8 +250,8 @@ extraction, integration labor and argon are not included. All figures are [I], s
 
 For comparison: a Chinese laser-head-feeder kit is $44,000-70,000, complete Chinese robotic cladding cells are
 $85,000-190,000, and PR 245 estimated $300,000-1,200,000 all-in for the turnkey systems it ranked. A wire-arc cell on the
-lab's own robot would need a pulse or CMT source ($5,000-6,000 used, $11,000-25,000 new), one or two cold-wire feeders ($200-6,000 each),
-fume extraction and weld curtains, so roughly $10,000-35,000 before integration [I].
+lab's own robot would need a pulse or CMT source ($5,000-6,000 used, $11,000-25,000 new), one or two cold-wire feeders
+(about $200-6,000 each), fume extraction and weld curtains, so roughly $10,000-35,000 before integration [I].
 
 **Electrical load is a constraint in CB 154, not a cost.** The S&A CWFL-2000BN listing gives 4.07 kW consumption for the
 chiller alone [D]. None of the laser listings gives the source's own draw; fiber lasers of this class are commonly
@@ -376,11 +376,11 @@ oerlikon.com, osti.gov, reach.dog, shop.ipgphotonics.com, tolertek.en.made-in-ch
 
 - **Who did what.** One coordinating session and four parallel helpers (research builds; wire, arc and plasma
   literature; laser prices; head, feeder, arc and glovebox prices) worked from WebSearch and WebFetch on public pages
-  between 21:08 and 22:50 UTC on 2026-12-16. Bibliographic details were checked against OpenAlex and Semantic Scholar
-  records by DOI.
-- **The search budget ran out early.** The session's shared web-search budget (200 searches across all helpers) was
-  used up at about 21:14 UTC. After that, only pages already found, DOI lookups and the reference lists of fetched papers
-  were used. Every "none found" in this file means "none found before the budget ran out", not "none exists". A
+  between 21:08 and about 21:50 UTC on 2026-12-16. Bibliographic details were checked against OpenAlex and Semantic
+  Scholar records by DOI.
+- **The search budget ran out early.** The web-search budget, 200 searches shared by every agent in the session (these
+  helpers and the other workers on issue 469), was used up at about 21:14 UTC. After that, only pages already found,
+  DOI lookups and the reference lists of fetched papers were used. Every "none found" in this file means "none found before the budget ran out", not "none exists". A
   follow-up session with a fresh budget should search: plasma/PTA copper builds; UR or CRX cobot + CMT on Cu alloys;
   open-source powder feeders run on Cu; IR laser DED of CuNi 90/10; Chinese powder-feeder and nozzle prices on pages
   that need a browser.
