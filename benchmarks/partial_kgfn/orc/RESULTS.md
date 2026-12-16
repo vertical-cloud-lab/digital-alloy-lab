@@ -1007,8 +1007,10 @@ steps are slower), and from 07:55 UTC 16443546 runs the 48 (d) seeds with 16 GB 
 The first long try of (a) (16440246, 10 GB, cancelled at 07:12) repeated the 3 h 10 min runs
 step for step (48 of 48 seeds identical over the 2474 steps both had made); the second
 (16442796, 16 GB) was cancelled at 07:55 near step 40, when its peaks were on course for 16 GB
-near step 160, and the third (16443545, 64 GB) at 08:16 for the chunk-2 run. Fetch and analyze
-them with
+near step 160, and the third (16443545, 64 GB) at 08:16 for the chunk-2 run. At 08:49 UTC both
+running arrays still repeated the 3 h 10 min runs: the chunk-2 (a) array on 48 of 48 seeds over
+the 1381 steps both had made, and (d) on 48 of 48 over 4990 (group, cost and both regrets, as
+logged). Fetch and analyze them with
 
 ```bash
 RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
