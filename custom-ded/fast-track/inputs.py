@@ -34,6 +34,7 @@ LABFIT = "custom-ded/lab-fit/robots.md"
 MELT = "custom-ded/sim/meltpool/process_windows.csv"
 PR294 = "PR 294 (branch claude/desktop-lpbf-fast-track)"
 PR245 = "PR 245 survey (equipment/printer-survey/ded-options.md)"
+WS = "https://www.weldersupply.com"
 
 COLS = ["option_id", "area", "label", "cost_low", "cost_expected", "cost_high", "lead_weeks_low",
         "lead_weeks_expected", "lead_weeks_high", "build_hours", "wall_kw", "compat", "function_metrics",
@@ -56,23 +57,27 @@ O = []
 LAS = "family=laser;feed=powder|wire"
 O += [
     opt("H-TIG200", "heat_source", "AC/DC pulse TIG, 200 A class, single-phase 208/240 V",
-        (1000, 2000, 4515), (0.5, 1, 2), 8, "",
+        (1369, 3999, 7144), (0.5, 1, 2), 8, "",
         "family=arc;route=tig;feed=wire_cold;phases=1;cool=torch",
         dict(kind="arc", route_key="tig_wire", melt_source="GTAW", eff_factor=1.0, p_min_w=600, p_max_w=3200,
-             commission_weeks=[1, 2, 4], used=False),
-        "conditional (arc kit, UV shield, fume capture)", "listing (high); estimate (low, expected)",
-        f"https://www.rapidwelding.com/dynamic/DisplayItem.aspx?c=4%2c075%2c218%2c008PKGA (Fronius iWave 190i AC/DC "
-        f"package $4,515, via {SURVEY}); low and expected: estimate for an import or prosumer 200 A AC/DC unit",
+             i1eff_208_a=21.9, commission_weeks=[1, 2, 4], used=False),
+        "conditional (arc kit, UV shield, fume capture)", "listing",
+        "https://www.everlastgenerators.com/products/powertig-210ext (Everlast PowerTIG 210EXT $1,369; 240 V: I1max "
+        f"23.5 A, I1eff 19 A); {WS}/C/159/ESAB?pageNumber=2&pageSize=24&sort=0 (ESAB Rebel EMP 205ic AC/DC $3,999); "
+        f"{WS}/C/854/ACDCTIGWelders?pageNumber=2&pageSize=24&sort=0 (Miller Dynasty 210 $7,144; Miller recommends a "
+        "40 A breaker); read 2026-12-16",
         "200 A x 16 V = 3.2 kW arc at most (estimate). Lift-arc start preferred: HF start upset steppers in the "
         "Cal State LA gantry (survey systems.md, doi 10.3390/jmmp6010003)."),
     opt("H-MIGP", "heat_source", "Pulsed MIG, 200-250 A class, single-phase 208/240 V",
-        (2500, 4000, 6000), (0.5, 1, 2), 8, "",
+        (1649, 4391, 5134), (0.5, 1, 2), 8, "",
         "family=arc;route=mig;feed=wire_mig;phases=1;cool=any",
         dict(kind="arc", route_key="mig_pulsed", melt_source="GTAW", eff_factor=0.875, p_min_w=2000,
-             p_max_w=5000, commission_weeks=[1, 2, 4], used=False),
-        "conditional (arc kit, UV shield, fume capture)", "estimate",
-        f"estimate (no single-phase pulsed MIG price read yet); arc power: {RECORD} W08 (NAB by pulsed GMAW at "
-        "about 1 kW, doi 10.3390/met10020215) and W17 (4.4-7.4 kW, doi 10.3390/ma9080652)",
+             p_max_w=5000, i1eff_208_a=25.0, commission_weeks=[1, 2, 4], used=False),
+        "conditional (arc kit, UV shield, fume capture)", "listing",
+        f"{WS}/C/36/MigWelding (Millermatic 255, 208/240 V 1-phase, 230 A at 60 %, pulsed: $4,391; with running gear "
+        "$5,134); https://everlastgenerators.com/cyclone-263pi (Everlast Cyclone 263Pi $1,649, 240 V 1-phase, I1eff "
+        f"38 A); arc power: {RECORD} W08 (NAB by pulsed GMAW at about 1 kW, doi 10.3390/met10020215) and W17 "
+        "(4.4-7.4 kW, doi 10.3390/ma9080652); i1eff_208_a 25 A for the Millermatic 255 is an estimate",
         "eff_factor 0.875 = GMAW arc efficiency about 0.8 over GTAW about 0.7 (estimate); p_min 2 kW for a stable "
         "pulsed transfer on 0.9-1.2 mm Cu-alloy wire (estimate)."),
     opt("H-CMT-NEW", "heat_source", "Fronius TPS 320i with CMT package, new (3-phase)",
@@ -86,13 +91,15 @@ O += [
         "3-phase only, so it always needs a new circuit in CB 154. Rental $1,440/month (Fronius rental catalog, "
         "via the survey)."),
     opt("H-CMT-USED", "heat_source", "Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive "
-        "and torch (3-phase)", (5100, 9000, 15000), (1, 3, 6), 16, "",
+        "and torch (3-phase)", (5662, 9000, 15000), (1, 3, 6), 16, "",
         "family=arc;route=cmt;feed=wire_mig;phases=3;cool=torch",
         dict(kind="arc", route_key="cmt", melt_source="GTAW", eff_factor=0.875, p_min_w=1000, p_max_w=9600,
              commission_weeks=[1, 2, 4], used=True),
         "conditional (arc kit, UV shield, fume capture)", "used listing (low); estimate (expected, high)",
-        f"https://www.machineseeker.ie/fronius-tps+4000+cmt+transpulssynergic/i-16532901 (EUR 4,700 + VAT, "
-        f"source only, via {USED}); CMT drive, buffer and torch: estimate",
+        "https://www.machineseeker.com/fronius+tps+4000+cmt+%2A+austria+%2A-fronius+welding+machine+400+a/i-6706738 "
+        "(TPS 4000 CMT robot set with VR 1550 or VR 7000 CMT feeder, EUR 5,290 + VAT = $5,662 at 1.0704); "
+        f"https://www.machineseeker.ie/fronius-tps+4000+cmt+transpulssynergic/i-16532901 (EUR 4,700 + VAT, via {USED}); "
+        "CMT torch, freight and import: estimate",
         "Accessories not specified in the listing; the CMT wire drive and torch are what make it CMT."),
     opt("H-PTA", "heat_source", "Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + "
         "torch, 200-300 A (3-phase)", (9412, 15000, 35000), (2, 4, 8), 24, "",
@@ -109,18 +116,21 @@ IR_NOTE = ("wall_kw: nameplate input at about 31-33 % wall-plug efficiency (esti
            "custom-ded/routes/wall_power.py). Check the label: on 1PA-3,5 it must read <= 16 A at 208 V.")
 O += [
     opt("H-IR500", "heat_source", "IR fiber laser 500 W CW, new Chinese (Raycus/MAX class), water-cooled",
-        (1800, 2500, 3500), (2, 3, 5), 6, 1.6, LAS + ";route=ir;phases=1;cool=water",
+        (1800, 2500, 3500), (2, 3, 5), 6, 1.8, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=500, anti_hr=False,
              commission_weeks=[2, 4, 8], used=False),
-        "conditional (Class 1 enclosure, laser kit)", "estimate", "estimate (no 500 W listing read yet)",
-        IR_NOTE),
+        "conditional (Class 1 enclosure, laser kit)", "estimate",
+        "price: estimate (no 500 W listing read); input: JPT YDFLC-500-L2-W max 1.8 kW at 220 V "
+        "(https://www.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-rack-500-6000w)", IR_NOTE),
     opt("H-IR1000", "heat_source", "IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled",
-        (3277, 3900, 4500), (2, 3, 5), 6, 3.2, LAS + ";route=ir;phases=1;cool=water",
+        (3277, 3900, 4500), (2, 3, 5), 6, 3.0, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=1000, anti_hr=False,
              commission_weeks=[2, 4, 8], used=False),
         "conditional (Class 1 enclosure, laser kit)", "listing",
         "https://reach.dog/shop/wavetopsign/products/wavetopsign-raycus-original-fiber-laser-source-1000w-single-"
-        f"module ($3,277); https://china.org.ru/product/1601230058084 ($3,900-4,500); via {SURVEY}",
+        f"module ($3,277); https://china.org.ru/product/1601230058084 ($3,900-4,500); via {SURVEY}; input: JPT "
+        "YDFLC-1000-L2-W max 3 kW at 220 V (https://www.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-rack-500-"
+        "6000w); Raycus 1.2 kW < 3.5 kW (https://en.raycuslaser.com/products/1200w-single-module-cw-fiber-laser.html)",
         IR_NOTE),
     opt("H-IR1000AHR", "heat_source", "IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese",
         (3900, 5000, 7000), (2, 4, 6), 6, 3.2, LAS + ";route=ir;phases=1;cool=water",
@@ -130,14 +140,25 @@ O += [
         "estimate: standard 1 kW price (above) + 20-55 % for the anti-high-reflection option",
         "Back reflection off polished Cu: about 810 W onto the fiber core at 1 kW square to the beam "
         "(custom-ded/safety/README.md); anti-HR sources tolerate more return."),
+    opt("H-IR800AC", "heat_source", "IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), "
+        "no chiller", (2500, 3300, 4000), (2, 3, 5), 6, 2.7, LAS + ";route=ir;phases=1;cool=air",
+        dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=800, anti_hr=False,
+             commission_weeks=[2, 4, 8], used=False),
+        "conditional (Class 1 enclosure, laser kit)", "estimate (price); data sheet (input)",
+        "input 2.7 kW at 220 V, air-cooled, -10 to 40 C, < 15 kg "
+        "(https://www.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w); price: estimate below "
+        f"the STYLECNC LW1200A air-cooled handheld welder with a JPT 800-1500 W source, $3,300-4,000 complete "
+        f"(https://www.stylecnc.com/laser-welding-machine/price.html, via {SURVEY})",
+        "Air-cooled source: the head still needs a small water loop (C-RAD)."),
     opt("H-IR1500", "heat_source", "IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled",
-        (1680, 3900, 5600), (2, 3, 5), 6, 4.7, LAS + ";route=ir;phases=1;cool=water",
+        (1680, 3900, 5600), (2, 3, 5), 6, 5.0, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=1500, anti_hr=False,
              commission_weeks=[2, 4, 8], used=False),
         "conditional (Class 1 enclosure, laser kit)", "listing",
         "https://tangchengwuxi.en.made-in-china.com/product/mQxRKGyTsVhO/China-Max-Fiber-Laser-Source-Mfsc-1500X-"
         "Single ($1,590-1,680, probably a teaser price); https://m.indiamart.com/axionray/fiber-laser-source.html "
-        f"(Raycus RFL-C1500S $3,900; MAX 1-1.5 kW $5,600); via {SURVEY}", IR_NOTE),
+        f"(Raycus RFL-C1500S $3,900; MAX 1-1.5 kW $5,600); via {SURVEY}; input: JPT 1.5 kW max 4.5 kW, Raycus "
+        "RFL-C020H < 5.4 kW (https://en.raycuslaser.com/view/2057.html)", IR_NOTE),
     opt("H-IR2000", "heat_source", "IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled",
         (5300, 7600, 8800), (2, 3, 5), 6, 6.3, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=2000, anti_hr=False,
@@ -145,8 +166,9 @@ O += [
         "conditional (Class 1 enclosure, laser kit)", "listing",
         f"alibaba.com/product-introduction/Manufacturer-Max-Laser-Source-2000w-Fiber_1600566247346.html (MAX 2 kW "
         f"$5,300, via {ROUTES}); https://china.org.ru/product/1600454448849 (Raycus RFL-C2000 $7,963-8,800); "
-        f"https://fortunelaser.en.made-in-china.com/product/POjfTSGAYHkr (Reci FSC2000 $7,600-8,350); via {SURVEY}",
-        IR_NOTE),
+        f"https://fortunelaser.en.made-in-china.com/product/POjfTSGAYHkr (Reci FSC2000 $7,600-8,350); via {SURVEY}; "
+        "input: JPT 2 kW max 6 kW, Raycus RFL-C025H < 6.5 kW "
+        "(https://en.raycuslaser.com/products/2000w-single-module-cw-fiber-laser.html)", IR_NOTE),
     opt("H-IPG500AC", "heat_source", "IPG YLR-500-AC, used, air-cooled (500 W single-mode)",
         (7000, 10500, 14000), (1, 2, 4), 6, 1.6, LAS + ";route=ir;phases=1;cool=air",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=500, anti_hr=False,
@@ -176,12 +198,13 @@ O += [
         "conditional (Class 1 enclosure, laser kit with 450 nm eyewear)", "listing (low, expected); estimate (high)",
         f"https://rpmclasers.com/?p=25425 (RPK445 R6 100-200 W, $15,625-20,312.50, via {SURVEY})",
         "wall_kw at 20 % wall-plug (BWT 1 kW blue draws < 5 kW: RPMC R1Z0 data sheet, via routes.csv)."),
-    opt("H-BLUE500", "heat_source", "Blue 445-450 nm fiber-coupled diode laser, 500 W",
-        (35000, 50000, 80000), (8, 12, 20), 6, 2.5, LAS + ";route=blue;phases=1;cool=water",
+    opt("H-BLUE500", "heat_source", "Blue 430-470 nm fiber-coupled diode laser, 500 W (Raycus RFL-B500D, air-cooled)",
+        (35000, 50000, 80000), (8, 12, 20), 6, 2.5, LAS + ";route=blue;phases=1;cool=air",
         dict(kind="laser", route_key="laser_blue", melt_source="B450", p_max_w=500, anti_hr=True,
              commission_weeks=[2, 4, 8], used=False),
         "conditional (Class 1 enclosure, laser kit with 450 nm eyewear)", "estimate (quote only)",
-        f"quote only (RPMC, Laserline LDMblue, Sintec STK-450-500; via {SURVEY}); estimate at the 200 W unit's "
+        f"quote only (RPMC, Laserline LDMblue, Sintec STK-450-500; via {SURVEY}; Raycus RFL-B500D: 220 V single "
+        "phase, air-cooled, no price, https://en.raycuslaser.com/products/RFL-B500D.html); estimate at the 200 W unit's "
         "$100/W; blue costs 'several hundred per cent' more than IR (https://meltio3d.com/blue-lasers-for-laser-"
         "wire-deposition/)", "Single-source and long-quote risk (Nuburu distress, PR 245 survey)."),
     opt("H-BLUE1000", "heat_source", "Blue 445-450 nm fiber-coupled diode laser, 1 kW",
@@ -240,8 +263,10 @@ O += [
 # Head
 # ---------------------------------------------------------------------------------------------------------------
 O += [
-    opt("D-TIG", "head", "Machine TIG torch (water-cooled) + wire guide and mount", (400, 800, 1500), (1, 1, 2), 12,
-        0.0, "head=tig", dict(mass_kg=1.5, diy=False, needs_water=True), "yes", "estimate", "estimate", ""),
+    opt("D-TIG", "head", "Machine TIG torch (water-cooled) + wire guide and mount", (250, 600, 1500), (1, 1, 2), 12,
+        0.0, "head=tig", dict(mass_kg=1.5, diy=False, needs_water=True), "yes", "listing + estimate",
+        "https://everlastgenerators.com/catalog/tig/tig-torches-1 (NOVA 20 water-cooled torch $149); wire guide, "
+        "machine-torch body and mount: estimate", ""),
     opt("D-MIG", "head", "Machine MIG torch, straight neck (pulsed MIG; the CMT torch comes with CMT)",
         (300, 700, 1500), (1, 1, 2), 8, 0.0, "head=mig|cmt", dict(mass_kg=1.5, diy=False, needs_water=False),
         "yes", "estimate", "estimate", ""),
@@ -277,18 +302,25 @@ O += [
         "estimate",
         f"{LABFIT} (do not deposit with the arm on its MiR250: 4-26 mm docking error; head + hoses 52-64 % of "
         "payload)", "Sharing penalty: the arm serves other projects (schedule +1-4 weeks, risk x0.9, estimate)."),
-    opt("M-CNCCONV", "motion", "Used benchtop CNC mill converted (head on the spindle mount)", (4000, 7000, 12000),
+    opt("M-CNCCONV", "motion", "Used benchtop CNC mill converted (head on the spindle mount)", (4000, 7000, 11000),
         (1, 3, 6), 100, 0.4, "motion=cartesian",
-        dict(kind="cartesian", shared=False, payload_kg=20, fits=["booth", "box", "chamber"]), "yes", "estimate",
-        f"estimate; {LABFIT} (leaky enclosure, powder in the ways)", ""),
+        dict(kind="cartesian", shared=False, payload_kg=20, fits=["booth", "box", "chamber"]), "yes",
+        "estimate; listing (high)",
+        f"used price: estimate (no used unit found); high: https://tormach.com/440m (Tormach 440M from $8,963, the "
+        f"PCNC 440 is retired) + conversion parts; {LABFIT} (leaky enclosure, powder in the ways)", ""),
     opt("M-LINKIT", "motion", "Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",
         (1500, 2500, 5000), (2, 3, 5), 60, 0.3, "motion=cartesian",
-        dict(kind="cartesian", shared=False, payload_kg=10, fits=["booth", "box", "chamber", "glovebox"]), "yes",
+        dict(kind="cartesian", shared=False, payload_kg=10, fits=["booth", "box", "chamber", "glovebox", "ssglovebox"]),
+        "yes",
         "estimate", f"estimate; layout as custom-ded/design/parts-for-cad.md P4-P5 (XY table, Z head)", ""),
-    opt("M-PRECSTAGE", "motion", "Precision motorized stages, XYZ (Zaber/Newport class)", (9000, 13000, 25000),
+    opt("M-PRECSTAGE", "motion", "Precision motorized stages, XYZ (Zaber/Newport class)", (9408, 11819, 26500),
         (2, 4, 8), 30, 0.3, "motion=cartesian",
-        dict(kind="cartesian", shared=False, payload_kg=5, fits=["booth", "box", "chamber", "glovebox"]), "yes",
-        "estimate", "estimate", "Low payload on Z for a 3-6 kg head (estimate)."),
+        dict(kind="cartesian", shared=False, payload_kg=25, fits=["booth", "box", "chamber", "glovebox", "ssglovebox"]),
+        "yes",
+        "listing",
+        "https://www.zaber.com/products/linear-stages/X-LSM-E (3 x X-LSM200 $3,136); https://www.zaber.com/products/"
+        "linear-stages/X-LRQ-E (2 x X-LRQ300 $4,077 + X-LRQ150 $3,515 + supplies); https://www.newport.com/p/ILS250CC "
+        "(3 x ILS250CC $7,215 + controller, estimate)", "X-LSM carries 25 kg, X-LRQ 100 kg (Zaber pages)."),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -296,10 +328,12 @@ O += [
 # ---------------------------------------------------------------------------------------------------------------
 O += [
     opt("E-BOOTH", "enclosure", "Welding-curtain booth + fume arm with HEPA + local shielding (arc only)",
-        (3200, 6000, 12600), (1, 2, 3), 16, 1.1, "enclosure=booth",
+        (3220, 5700, 12600), (1, 2, 3), 16, 1.1, "enclosure=booth",
         dict(class1=False, uv=True, fume=True, atmosphere="local", fits_motion=["robot", "cartesian"]),
         "arc only", "estimate",
-        f"{SAFETY} AR-02 screens $500-4,000 and AR-04 fume capture $2,500-8,000 (estimates); trailing shield "
+        "https://www.vevor.com/welding-screens-c_10055/vevor-welding-screen-with-frame-3-panel-6-x-6-welding-curtain-"
+        f"screen-12-wheels-p_010468304860 (3-panel screens $146-186); {WS}/C/79/FumeExtraction (Lincoln Prism Mobile "
+        f"10 ft arm $4,904; Miller Filtair 130 $2,648); high: {SAFETY} AR-02 + AR-04 (estimates); trailing shield "
         "$200-600 (estimate)", "Laser in a booth fails the gate (CB 154 cannot become a laser-controlled area)."),
     opt("E-DIYBOX", "enclosure", "DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",
         (3750, 6500, 11000), (2, 3, 5), 70, 0.3, "enclosure=box",
@@ -307,11 +341,25 @@ O += [
         f"{SAFETY} LZ-01 steel panels $3,000-8,000 and LZ-03 window $250-1,500; gas panel and HEPA $500-1,500 "
         "(estimate)", "PR 294's purge box reached 100-1000 ppm O2 by flow (CFD)."),
     opt("E-DIYCHAMBER", "enclosure", "DIY sealed chamber with glove ports and a ppm O2 analyzer",
-        (7000, 11000, 18000), (3, 4, 6), 120, 0.3, "enclosure=chamber",
+        (8000, 11500, 16000), (3, 4, 6), 120, 0.3, "enclosure=chamber",
         dict(class1=True, uv=True, fume=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
         "estimate + listing",
-        "https://www.cleatech.com/product/trace-oxygen-monitor-0-1000ppm/ ($5,080, via "
-        f"{SURVEY}); steel chamber as custom-ded/design/parts-for-cad.md (0.38 m3), estimate", ""),
+        "https://www.instrumart.com/categories/6204 (trace O2 analyzers from $3,600, AII GPR-1100); "
+        f"https://www.cleatech.com/product/trace-oxygen-monitor-0-1000ppm/ ($5,080, via {SURVEY}); "
+        "https://plas-labs.com/store/gloves/one-piece-gloves (butyl gloves $553-712); steel chamber as "
+        "custom-ded/design/parts-for-cad.md (0.38 m3), estimate", ""),
+    opt("E-SSGLOVEBOX", "enclosure", "Stainless purge glovebox, no purifier (Cleatech 2800-2-B class, 30 x 24 x 26 in) "
+        "+ purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps", (7630, 10000, 13800),
+        (2, 4, 6), 50, 0.3,
+        "enclosure=ssglovebox",
+        dict(class1=True, uv=True, fume=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
+        "listing + estimate",
+        "https://www.cleatech.com/product/stainless-steel-glovebox-two-port-30inch/ ($4,930; O2/RH purge controller "
+        "$1,750; O2 monitor $650); laser window (https://lasersafety.com/product/p5p21-window/, $109-2,499), "
+        "feedthroughs, an exhaust port and interlocked steel glove-port caps ($300-800): estimate",
+        "Same inside size as the design worker's 0.38 m3 chamber (30 x 24 x 26 in = 0.31 m3); purge only, so "
+        "100-1000 ppm O2 (estimate). Gloves are not laser barriers: the ports are capped and interlocked while "
+        "the laser can fire."),
     opt("E-GLOVEBOX", "enclosure", "Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",
         (23529, 35000, 60000), (4, 8, 14), 40, 0.5, "enclosure=glovebox",
         dict(class1=True, uv=True, fume=True, atmosphere="glovebox", fits_motion=["cartesian"]), "yes",
@@ -323,7 +371,8 @@ O += [
         (11499, 20000, 40000), (2, 4, 8), 50, 0.3, "enclosure=robotcell",
         dict(class1=True, uv=True, fume=False, atmosphere="local", fits_motion=["robot", "cartesian"]), "yes",
         "listing (low); estimate",
-        f"https://lasersafety.com/product-category/barriers/welding-booths/ ($11,499-14,999, via {SURVEY}); "
+        f"https://lasersafety.com/product-category/barriers/welding-booths/ (Laservision USA, $11,499-14,999, via "
+        f"{SURVEY}; open roof, roof kit extra: https://lasersafety.com/product/large-enclosures/); "
         f"{SAFETY} LZ-02 $20,000-40,000 (estimate)", "Cannot be inerted (lab-fit: 104-167 std m3 of argon)."),
 ]
 
@@ -339,9 +388,11 @@ O += [
         f"{PR294} desktop-lpbf/fast-track/cooling/README.md (#411): building loop $4,000-5,500 incl. Facilities; "
         "draw capped at 8 L/min", "Facilities tie-in was a hold in PR 294; capacity 8 L/min x 10 K = 5.6 kW "
         "(estimate)."),
-    opt("C-RAD", "cooling", "Closed-loop torch cooler with air radiator (no compressor)", (350, 800, 1500),
-        (0.5, 1, 2), 4, 0.3, "cooling=torch_loop", dict(provides="torch_loop", capacity_kw=1.5), "yes", "estimate",
-        "estimate", "Cools a torch or a laser head's nozzle and optics, not a laser source."),
+    opt("C-RAD", "cooling", "Closed-loop torch cooler with air radiator (no compressor)", (449, 600, 1130),
+        (0.5, 1, 2), 4, 0.3, "cooling=torch_loop", dict(provides="torch_loop", capacity_kw=1.5), "yes", "listing",
+        "https://everlastgenerators.com/catalog/accessories-and-equipment/water-coolers (PowerCool W350 $449, 120 V "
+        f"2.3 A; W400 $549); {WS}/C/73/WeldingMachineAccessories (Miller Coolmate 1S $1,130)",
+        "Cools a torch or a laser head's nozzle and optics, not a laser source."),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -376,7 +427,9 @@ O += [
     opt("P-NONE", "preheat", "No substrate preheat", (0, 0, 0), (0, 0, 0), 0, 0.0, "preheat=25",
         dict(t0_c=25), "yes", "n/a", "", ""),
     opt("P-HEAT400", "preheat", "400 C heater plate (cartridge heaters, steel plate, PID, insulation)",
-        (400, 900, 2000), (1, 2, 3), 12, 1.2, "preheat=400", dict(t0_c=400), "yes", "estimate", "estimate",
+        (400, 1320, 2060), (1, 2, 3), 12, 1.2, "preheat=400", dict(t0_c=400), "yes", "listing + estimate",
+        "https://torreypinesscientific.com/product/digital-programmable-hot-plate/ (EchoTherm programmable hot plates "
+        "$1,320-2,060, 450 C, 115 V, 400-1,400 W); low: DIY cartridge-heater plate, estimate",
         "Same idea as PR 294's 400 C hot block for low-power Al (desktop-lpbf/200w-induction/README.md)."),
 ]
 
@@ -404,7 +457,9 @@ O += [
         f"{PR294} desktop-lpbf/pareto/controls/options.csv EL-CIRC-C", "Needs 1PA-3,5 confirmed unused."),
     opt("FW-NEW120", "facility", "New 120 V 20 A circuit for the auxiliaries (over 1.92 kW on 120 V)",
         (800, 2000, 4000), (2, 4, 8), 0, 0.0, "when=p120>1.92kW", {}, "yes", "estimate (PR 294)",
-        f"{PR294} desktop-lpbf/pareto/controls/options.csv EL-CIRC-A ($800-4,000, 2-8 weeks)", ""),
+        f"{PR294} desktop-lpbf/pareto/controls/options.csv EL-CIRC-A ($800-4,000, 2-8 weeks)",
+        "Residential floor: wiring run $302-365 + outlet $297-360 "
+        "(https://www.homewyse.com/services/cost_to_install_electrical_wiring.html)."),
     opt("FW-NEW208", "facility", "New 208 V single-phase circuit, 30-50 A, with lockable disconnect",
         (2000, 4000, 8000), (4, 8, 12), 0, 0.0, "when=3.33<p208<=8.3kW", {}, "yes", "estimate", "estimate",
         "4-12 weeks per the issue 469 brief (estimate)."),

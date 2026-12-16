@@ -39,6 +39,9 @@ NEW208_MAX_KW = 208 * 40 / 1000   # a 50 A two-pole circuit at 80 % (estimate of
 ARC_WALL = 0.85 * 0.95            # inverter efficiency x power factor: arc kW per input kVA (estimate, routes worker)
 PROCESS_MARGIN = 1.3              # set the arc 30 % above the melt-pool model's fusion power (estimate)
 CONTINGENCY = 0.10                # on the machine's expected and high cost (PR 294 practice)
+ARC_RULE = "nameplate"            # welders: circuit sized by the nameplate I1eff (NEC 630.11), fail closed;
+                                  # "process": by the draw at the arc setting the alloy needs (sensitivity)
+M_ARC_PROCESS_RULE = 0.95         # under the "process" rule: Facilities may still size by the nameplate
 DENSE = 99.0                      # "dense" threshold, % relative density (issue 469 brief)
 GOAL_ALLOY = {"cu_alloy": "NAB", "pure_cu": "Cu"}  # NAB: best laser and arc evidence; atomizer has run bronze
 BUILD_SPREAD = (0.75, 1.0, 1.5)   # build hours low/expected/high multipliers (estimate)
@@ -128,7 +131,7 @@ def tri_cdf(x, a, c, b):
 POWDER_FEEDS = {"F-POW1", "F-POW2", "F-POW4", "F-POW2LAB"}
 LASER_POWDER_HEADS = {"D-CNCOAX", "D-WCOAX", "D-LABNOZ"}
 ENC_KIND = {"E-BOOTH": "booth", "E-DIYBOX": "box", "E-DIYCHAMBER": "chamber", "E-GLOVEBOX": "glovebox",
-            "E-ROBOTCELL": "robotcell"}
+            "E-SSGLOVEBOX": "ssglovebox", "E-ROBOTCELL": "robotcell"}
 
 
 def compatible(h, f, d, m, e, c):
@@ -250,6 +253,7 @@ def evaluate(cfg, opts, ev, mp):
     if f.fm.get("n_feeders", 0) >= 4:
         comm = comm + np.array([0.25, 0.5, 1])
     share_wk = np.array([1, 2, 4], float) if m.fm.get("shared") else np.zeros(3)
+    sched = np.array([schedule_end(mach_rows, i) for i in range(3)])
 
     for ac, alloy in GOAL_ALLOY.items():
         r = {}
@@ -267,6 +271,8 @@ def evaluate(cfg, opts, ev, mp):
             need = p_wall * PROCESS_MARGIN * ef
             p_set = min(max(need, h.fm["p_min_w"]), h.fm["p_max_w"])
             p208 = p_set / 1000 / ARC_WALL
+            if ARC_RULE == "nameplate" and "i1eff_208_a" in h.fm:
+                p208 = max(p208, float(h.fm["i1eff_208_a"]) * 208 / 1000)
             m_w, m_s = p_set / (p_wall * ef), p_set / (p_thick * ef)
             route_key = h.fm["route_key"]
             p_ev = p_set
@@ -286,8 +292,13 @@ def evaluate(cfg, opts, ev, mp):
         total = mach + fac
         lead = np.max([[float(x.lead_weeks_low), float(x.lead_weeks_expected), float(x.lead_weeks_high)]
                        for x in lead_rows + fac_rows], axis=0)
+        fac_lead = np.max([[float(x.lead_weeks_low), float(x.lead_weeks_expected), float(x.lead_weeks_high)]
+                           for x in fac_rows], axis=0)
         build_wk = build_h / HOURS_PER_WEEK * np.array(BUILD_SPREAD)
-        weeks = lead + build_wk + comm + appr_wk + share_wk
+        # parts are built as they arrive (list schedule at HOURS_PER_WEEK); the machine can't run before the
+        # facility work is done; then commissioning and approvals
+        weeks = np.maximum(sched, fac_lead) + comm + appr_wk + share_wk
+        weeks_sum = lead + build_wk + comm + appr_wk + share_wk   # the plain sum, for comparison
         # density
         look = evidence_lookup(ev, route_key, ac, p_ev)
         if look is None:
@@ -330,6 +341,9 @@ def evaluate(cfg, opts, ev, mp):
             mul(M_ROBOT_SHARED, "shared robot")
             if powder:
                 mul(M_ROBOT_POWDER, "powder on the arm")
+        if not laser and ARC_RULE == "process" and circ.option_id == "FW-1PA35" and \
+                float(h.fm.get("i1eff_208_a", 0)) > 20:
+            mul(M_ARC_PROCESS_RULE, "welder nameplate above 20 A")
         if circ.option_id != "FW-1PA35":
             mul(M_FACILITY, "new circuit")
         elif p208 > 0.9 * CIRCUIT_208_KW:
@@ -354,7 +368,8 @@ def evaluate(cfg, opts, ev, mp):
         r.update(dict(cost_machine_low=mach[0], cost_machine_exp=mach[1], cost_machine_high=mach[2],
                       cost_facility_low=fac[0], cost_facility_exp=fac[1], cost_facility_high=fac[2],
                       cost_low=total[0], cost_exp=total[1], cost_high=total[2],
-                      weeks_low=weeks[0], weeks_exp=weeks[1], weeks_high=weeks[2],
+                      weeks_low=weeks[0], weeks_exp=weeks[1], weeks_high=weeks[2], weeks_sum_exp=weeks_sum[1],
+                      build_end_weeks=sched[1],
                       density=dens, density_sd=sd, evidence=lvl, p_dense=p_dense, p_sched=p_sched,
                       risk=risk, risk_factors="; ".join(why), circuit=circ.option_id, p208_kw=p208,
                       p120_kw=p120, process_power_w=p_avail, margin_wall=m_w, margin_thick=m_s,
@@ -363,6 +378,20 @@ def evaluate(cfg, opts, ev, mp):
                       approval_weeks=appr_wk[1]))
         res[ac] = r
     return res
+
+
+def schedule_end(rows, i, hours_per_week=None):
+    """Week the build ends: tasks start when their part arrives (lead low/expected/high = i) and use
+    hours_per_week of student time one after another, earliest arrival first. Parts with no build hours still
+    have to arrive before the machine is finished."""
+    hpw = hours_per_week or HOURS_PER_WEEK
+    keys = ("lead_weeks_low", "lead_weeks_expected", "lead_weeks_high")
+    tasks = sorted((float(getattr(r, keys[i])), float(r.build_hours) * BUILD_SPREAD[i]) for r in rows)
+    t = 0.0
+    for lead, hrs in tasks:
+        if hrs > 0:
+            t = max(t, lead) + hrs / hpw
+    return max(t, max(l for l, _ in tasks))
 
 
 def pareto_mask(obj):
@@ -427,7 +456,7 @@ def run(args):
     df = pd.DataFrame(rows)
     df["gradient_capable"] = df.powder_fed & (df.n_feeders >= 2)
     df["pure_cu_capable"] = (df.density_pure_cu >= DENSE) & (df.p_dense_pure_cu >= 0.5)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     IMG.mkdir(exist_ok=True)
     stats = dict(enumerated=int(n_total + n_incompat), incompatible=int(n_incompat), checked=int(n_total),
                  safety_pass=int(len(df)), safety_fail=int(n_total - len(df)), gate_fail_counts=gate_fail)
@@ -451,8 +480,9 @@ def run(args):
         cols = front_columns(ac)
         fr[cols].to_csv(OUT / f"front_{g}.csv", index=False, float_format="%.4g")
         picks[g] = choose(df[elig], ac, args.max_risk)
-    df.to_csv(OUT / "all_configs.csv.gz", index=False, float_format="%.4g", compression="gzip")
-    summary = dict(stats=stats, max_risk_for_pick=args.max_risk,
+    if not args.out:
+        df.to_csv(OUT / "all_configs.csv.gz", index=False, float_format="%.4g", compression="gzip")
+    summary = dict(stats=stats, max_risk_for_pick=args.max_risk, arc_rule=ARC_RULE, hours_per_week=HOURS_PER_WEEK,
                    front_sizes={g: int(len(fr)) for g, (ac, fr) in fronts.items()},
                    picks={g: pick_dict(p, goals[g][0]) for g, p in picks.items()})
     # extra reference points
@@ -465,12 +495,34 @@ def run(args):
             ref[f"{g}_lowest_risk"] = pick_dict(sub.sort_values([f"risk_{ac}", f"cost_exp_{ac}"]).iloc[0], ac)
             ref[f"{g}_fastest_dense"] = pick_dict(dense.sort_values([f"weeks_exp_{ac}", f"cost_exp_{ac}"]).iloc[0],
                                                   ac)
+    # pure Cu from 99.9 % powder (arc walls use Cu1897/CuAg1-type wire)
+    sub = df[df.powder_fed & (df.density_pure_cu >= DENSE)]
+    if len(sub):
+        ref["goal2_pure_cu_cheapest_powder_fed"] = pick_dict(sub.sort_values("cost_exp_pure_cu").iloc[0], "pure_cu")
+    sub = df[df.powder_fed & (df.density_cu_alloy >= DENSE)]
+    if len(sub):
+        ref["goal3_cheapest_powder_fed_any_feeders"] = pick_dict(sub.sort_values("cost_exp_cu_alloy").iloc[0],
+                                                                 "cu_alloy")
     summary["reference_points"] = ref
+    # two students: build hours at 40 h/week instead of 20 (expected weeks only)
+    for g, p in summary["picks"].items():
+        if p:
+            ac = goals[g][0]
+            rows_ = machine_rows(picks[g], opts)
+            fac = [opts[p["circuit"]], opts["FW-EXHAUST"]] + ([opts["FW-NEW120"]] if p["p120_kw"] > CIRCUIT_120_KW
+                                                             else [])
+            fac_lead = max(float(x.lead_weeks_expected) for x in fac)
+            s1, s2 = schedule_end(rows_, 1), schedule_end(rows_, 1, 2 * HOURS_PER_WEEK)
+            p["weeks_exp_two_students"] = p["weeks_exp"] - (max(s1, fac_lead) - max(s2, fac_lead))
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
     option_frequency(df, fronts, opts)
     gate_table(stats)
+    if args.out:
+        return
     figures(df, fronts, picks, args)
-    readme_blocks(fronts, picks, summary, opts)
+    plans = {g: plan_for(p, goals[g][0], opts, g) for g, p in picks.items() if p is not None}
+    readme_blocks(fronts, picks, summary, opts, plans)
+    pareto_readme(opts)
     print(json.dumps(dict(stats=stats, front_sizes=summary["front_sizes"],
                           picks={g: (p["config"] if p else None) for g, p in summary["picks"].items()}), indent=1))
 
@@ -479,7 +531,7 @@ def front_columns(ac):
     keep = ["config", "heat_source", "feed", "head", "motion", "enclosure", "cooling", "safety", "preheat",
             "powder_fed", "n_feeders", "gradient_capable", "pure_cu_capable", "small_lot", "atmosphere"]
     per = ["cost_low", "cost_exp", "cost_high", "cost_machine_exp", "cost_facility_exp", "weeks_low", "weeks_exp",
-           "weeks_high", "density", "density_sd", "evidence", "p_dense", "p_sched", "risk", "risk_factors",
+           "weeks_high", "weeks_sum_exp", "build_end_weeks", "density", "density_sd", "evidence", "p_dense", "p_sched", "risk", "risk_factors",
            "circuit", "p208_kw", "p120_kw", "process_power_w", "margin_wall", "margin_thick", "route_key",
            "evidence_refs", "lead_weeks", "build_hours", "commission_weeks", "approval_weeks"]
     other = "pure_cu" if ac == "cu_alloy" else "cu_alloy"
@@ -503,7 +555,7 @@ def pick_dict(p, ac):
               "cost_facility_low", "cost_facility_exp", "cost_facility_high", "weeks_low", "weeks_exp",
               "weeks_high", "density", "risk", "p_dense", "p_sched", "circuit", "p208_kw", "p120_kw",
               "process_power_w", "margin_wall", "margin_thick", "risk_factors", "evidence", "build_hours",
-              "lead_weeks", "commission_weeks", "approval_weeks"]:
+              "lead_weeks", "commission_weeks", "approval_weeks", "weeks_sum_exp", "build_end_weeks"]:
         v = p[f"{k}_{ac}"]
         d[k] = v.item() if hasattr(v, "item") else v
     other = "pure_cu" if ac == "cu_alloy" else "cu_alloy"
@@ -560,7 +612,7 @@ def figures(df, fronts, picks, args):
     from matplotlib.colors import LinearSegmentedColormap
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     # sequential palette for density, light (low) to dark (high); gray cloud for all safe configurations
-    cmap = LinearSegmentedColormap.from_list("dens", ["#fde0c5", "#f59e5b", "#d4572a", "#8c2d04"])
+    cmap = LinearSegmentedColormap.from_list("dens", ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"])
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=False)
     for ax, (g, (ac, fr)) in zip(axes, fronts.items()):
         sub = df if g != "goal3_powder_gradient" else df[df.gradient_capable]
@@ -568,13 +620,13 @@ def figures(df, fronts, picks, args):
                    linewidths=0, rasterized=True, label="all safe configurations")
         sc = ax.scatter(fr[f"weeks_exp_{ac}"], fr[f"cost_exp_{ac}"] / 1000, s=20 + 160 * (1 - fr[f"risk_{ac}"]),
                         c=fr[f"density_{ac}"].clip(95, 99.9), cmap=cmap, vmin=95, vmax=99.9,
-                        edgecolors="#333333", linewidths=0.5, label="Pareto front (size = 1 - risk)")
+                        edgecolors="#ffffff", linewidths=0.8, label="Pareto front (bigger = lower risk)")
         pk = picks[g]
         if pk is not None:
-            ax.scatter([pk[f"weeks_exp_{ac}"]], [pk[f"cost_exp_{ac}"] / 1000], marker="*", s=380, c="#1f4e9c",
+            ax.scatter([pk[f"weeks_exp_{ac}"]], [pk[f"cost_exp_{ac}"] / 1000], marker="*", s=380, c="#f47230",
                        edgecolors="white", linewidths=1.0, zorder=5, label="pick")
-            ax.annotate(label_of(pk), (pk[f"weeks_exp_{ac}"], pk[f"cost_exp_{ac}"] / 1000),
-                        xytext=(8, -16), textcoords="offset points", fontsize=9, color="#1f4e9c")
+            ax.annotate("pick: " + label_of(pk), (pk[f"weeks_exp_{ac}"], pk[f"cost_exp_{ac}"] / 1000),
+                        xytext=(8, -16), textcoords="offset points", fontsize=9, color="#191919")
         ax.set_title(GOAL_TITLE[g], fontsize=11, loc="left")
         ax.set_xlabel("Weeks to first wall (expected)")
         ax.set_ylabel("Cost with facility work, expected ($k)")
@@ -590,13 +642,13 @@ def figures(df, fronts, picks, args):
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.2))
     for ax, (g, (ac, fr)) in zip(axes, fronts.items()):
         sc = ax.scatter(fr[f"cost_exp_{ac}"] / 1000, fr[f"risk_{ac}"], c=fr[f"density_{ac}"].clip(95, 99.9),
-                        cmap=cmap, vmin=95, vmax=99.9, s=30, edgecolors="#333333", linewidths=0.4)
+                        cmap=cmap, vmin=95, vmax=99.9, s=40, edgecolors="#ffffff", linewidths=0.8)
         # label the lowest-risk point in each cost decade band
         lab = fr.sort_values(f"risk_{ac}").groupby(pd.cut(np.log10(fr[f"cost_exp_{ac}"]), 6),
                                                    observed=True).head(1)
         for _, r in lab.iterrows():
             ax.annotate(label_of(r), (r[f"cost_exp_{ac}"] / 1000, r[f"risk_{ac}"]), xytext=(4, 4),
-                        textcoords="offset points", fontsize=8, color="#333333")
+                        textcoords="offset points", fontsize=8, color="#191919")
         ax.set_xscale("log")
         ax.set_xlabel("Cost with facility work, expected ($k)")
         ax.set_ylabel("Risk: P(not >= 99 % dense within 2x expected weeks)")
@@ -651,8 +703,131 @@ def replace_block(text, name, body):
     return pat.sub(lambda m: f"{m.group(1)}\n{body}\n{m.group(3)}", text)
 
 
-def readme_blocks(fronts, picks, summary, opts):
+def machine_rows(p, opts):
+    ids = [p[k] for k in ["heat_source", "feed", "head", "motion", "enclosure", "cooling", "safety", "preheat"]]
+    powder = bool(p["powder_fed"])
+    der = ["X-CONTROLS", "X-GAS", "X-CONS-POWDER" if powder else "X-CONS-WIRE"]
+    if powder:
+        der.append("X-POWDER")
+    if opts[p["heat_source"]].tags.get("route") in ("blue", "green"):
+        der.append("X-EYEWEAR-VIS")
+    return [opts[o] for o in ids + der]
+
+
+def plan_for(p, ac, opts, g):
+    """Order list and a week-by-week plan for a pick. Build hours are scheduled at HOURS_PER_WEEK on the parts
+    that have arrived (expected lead), longest-lead parts first; then commissioning and approvals."""
+    ids = [p[k] for k in ["heat_source", "feed", "head", "motion", "enclosure", "cooling", "safety", "preheat"]]
+    powder = bool(p["powder_fed"])
+    laser = opts[p["heat_source"]].tags["family"] == "laser"
+    der = ["X-CONTROLS", "X-GAS", "X-CONS-POWDER" if powder else "X-CONS-WIRE"]
+    if powder:
+        der.append("X-POWDER")
+    if opts[p["heat_source"]].tags.get("route") in ("blue", "green"):
+        der.append("X-EYEWEAR-VIS")
+    fac = [p[f"circuit_{ac}"], "FW-EXHAUST"]
+    if p[f"p120_kw_{ac}"] > CIRCUIT_120_KW:
+        fac.append("FW-NEW120")
+    order = []
+    for oid in ids + der + fac + ["AP-FIELDEVAL"]:
+        o = opts[oid]
+        if o.cost_high == 0 and o.build_hours == 0:
+            continue
+        order.append(dict(line=oid, item=o.label, cost_low=o.cost_low, cost_expected=o.cost_expected,
+                          cost_high=o.cost_high, lead_weeks_expected=o.lead_weeks_expected,
+                          build_hours=o.build_hours, status=o.status, source=o.source_url))
+    pd.DataFrame(order).to_csv(OUT / f"order_list_{g}.csv", index=False)
+    # schedule
+    tasks = sorted([(float(opts[oid].lead_weeks_expected), float(opts[oid].build_hours), opts[oid].label, oid)
+                    for oid in ids + der if opts[oid].build_hours > 0])
+    week, plan, left = 0, [], [[lw, bh, lab, oid] for lw, bh, lab, oid in tasks]
+    lead_all = max(float(opts[oid].lead_weeks_expected) for oid in ids + der + fac)
+    plan.append((0, "Order everything in the order list; Facilities requests for "
+                    f"{', '.join(fac)}; first contacts with the LSO (if laser), EHS and the Fire Marshal."))
+    while any(t[1] > 1e-9 for t in left) and week < 200:
+        week += 1
+        hours, done = HOURS_PER_WEEK, []
+        for t in left:
+            if t[1] <= 1e-9 or t[0] > week:
+                continue
+            use = min(hours, t[1])
+            t[1] -= use
+            hours -= use
+            done.append(f"{t[2]} ({use:.0f} h{', done' if t[1] <= 1e-9 else ''})")
+            if hours <= 1e-9:
+                break
+        if not done:
+            done = ["waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan"]
+        plan.append((week, "; ".join(done)))
+    build_end = max(week, math.ceil(lead_all))
+    comm = p[f"commission_weeks_{ac}"]
+    plan.append((f"{build_end + 1}-{build_end + math.ceil(comm)}",
+                 "Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a "
+                 "power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section"))
+    ap = p[f"approval_weeks_{ac}"]
+    plan.append((f"{build_end + math.ceil(comm) + 1}-{build_end + math.ceil(comm) + math.ceil(ap)}",
+                 "Approvals after the build (" + ("LSO review, field evaluation" if laser or powder
+                                                  else "EHS review; field evaluation if the Fire Marshal asks")
+                 + "); first test wall for the record"))
+    return dict(order=order, plan=plan)
+
+
+def plan_md(pl):
+    lines = ["| Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |", "|---|---|---|---|---|---|"]
+    for o in pl["order"]:
+        lines.append(f"| {o['line']} | {o['item']} | {money(o['cost_expected'])} ({money(o['cost_low'])}-"
+                     f"{money(o['cost_high'])}) | {o['lead_weeks_expected']:g} | {o['build_hours']:g} | {o['status']} |")
+    lines += ["", "| Week | What happens |", "|---|---|"]
+    for w, txt in pl["plan"]:
+        lines.append(f"| {w} | {txt} |")
+    return "\n".join(lines)
+
+
+AREA_TITLE = {"heat_source": "Heat source", "feed": "Feed", "head": "Head", "motion": "Motion",
+              "enclosure": "Enclosure and atmosphere", "cooling": "Cooling", "safety": "Safety and controls",
+              "preheat": "Preheat"}
+
+
+def pareto_readme(opts):
+    """Per-area option tables for custom-ded/pareto/README.md (between markers)."""
+    fq = pd.read_csv(OUT / "option_frequency.csv")
+    path = HERE.parent / "pareto" / "README.md"
+    if not path.exists():
+        return
+    t = path.read_text()
+    for area, title in AREA_TITLE.items():
+        sub = fq[fq.area == area]
+        lines = ["| Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Safe configs | On fronts "
+                 "(goal 1 / 2 / 3) | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense, goal 1 / 3 |",
+                 "|---|---|---|---|---|---|---|---|---|---|"]
+        for _, r in sub.iterrows():
+            o = opts[r.option_id]
+
+            def f1(x):
+                return "-" if pd.isna(x) else f"{x:.1f}"
+
+            def f2(x):
+                return "-" if pd.isna(x) else f"{x:.2f}"
+
+            def fm(x):
+                return "-" if pd.isna(x) else money(x)
+            wk = "" if pd.isna(o.wall_kw) else f"{o.wall_kw:g}"
+            lines.append(
+                f"| **{r.option_id}** {o.label} | {money(o.cost_expected)} ({money(o.cost_low)}-{money(o.cost_high)}) "
+                f"| {o.lead_weeks_expected:g} | {o.build_hours:g} | {wk} | {r.in_safe_configs} | "
+                f"{r.on_goal1_cu_alloy} / {r.on_goal2_pure_cu} / {r.on_goal3_powder_gradient} | "
+                f"{f1(r.best_density_goal1_cu_alloy)} / {f1(r.best_density_goal2_pure_cu)} | "
+                f"{f2(r.best_risk_goal1_cu_alloy)} / {f2(r.best_risk_goal2_pure_cu)} / "
+                f"{f2(r.best_risk_goal3_powder_gradient)} | {fm(r.cheapest_dense_goal1_cu_alloy)} / "
+                f"{fm(r.cheapest_dense_goal3_powder_gradient)} |")
+        t = replace_block(t, f"area-{area}", "\n".join(lines))
+    path.write_text(t)
+
+
+def readme_blocks(fronts, picks, summary, opts, plans=None):
     blocks = {}
+    for g, pl in (plans or {}).items():
+        blocks[f"plan-{g}"] = plan_md(pl)
     for g, (ac, fr) in fronts.items():
         blocks[f"front-{g}"] = (f"{len(fr)} configurations on the front; the 25 cheapest are shown (all of them are in "
                                 f"[`out/front_{g}.csv`](out/front_{g}.csv)).\n\n" + front_table(fr, ac, opts))
@@ -683,5 +858,14 @@ def readme_blocks(fronts, picks, summary, opts):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max-risk", type=float, default=0.5, help="risk ceiling for the picks")
-    run(ap.parse_args())
+    ap.add_argument("--max-risk", type=float, default=0.4, help="risk ceiling for the picks")
+    ap.add_argument("--arc-rule", choices=["nameplate", "process"], default="nameplate",
+                    help="how a welder's circuit is sized (default: nameplate I1eff, NEC 630.11)")
+    ap.add_argument("--hours-per-week", type=float, default=20.0, help="student build hours per week")
+    ap.add_argument("--out", default="", help="write to out/<name>/ only (sensitivity run: no figures or README)")
+    a = ap.parse_args()
+    ARC_RULE = a.arc_rule
+    HOURS_PER_WEEK = a.hours_per_week
+    if a.out:
+        OUT = HERE / "out" / a.out
+    run(a)
