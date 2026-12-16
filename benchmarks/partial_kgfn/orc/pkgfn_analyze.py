@@ -146,7 +146,7 @@ def arms() -> dict[str, dict[int, dict]]:
 
 
 LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20",
-          "pkgfn_long": "pKGFN (a), 24 h cap", "pkgfn_d_long": "pKGFN (d), 9 h cap",
+          "pkgfn_long": "pKGFN (a), 48 h cap", "pkgfn_d_long": "pKGFN (d), 9 h cap",
           "eifn_sab": "EIFN, sample_around_best", "eifn_c": "EIFN, C's runs (default starts)"}
 
 

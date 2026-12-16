@@ -895,14 +895,14 @@ Answered (in part) by issue 464's ORC session (2026-12-16;
   budget-aware rule). A 10 times cheaper atomization
   ($20) gave more powders (26 instead of 1) and the same regret, so the shared cost does not
   drive it. The 3 h 10 min arrays reached about 7 of the 24 full evaluations for (a) and 20 for
-  (d); arrays 16443986 and 16443546 carry them to the full budget.
+  (d); arrays 16444610 and 16443546 carry them to the full budget.
 
 Still open:
 
 - **pKGFN on the lab's network over the full budget.** Whether pKGFN (a) keeps its early lead,
   or (d)'s lead at 16 holds at 24, and whether it ever atomizes a screened composition once single
-  tracks stop paying. Settled by arrays 16443986 ((a), 24 h cap) and 16443546 ((d), 9 h cap),
-  running since 2026-12-16 08:16 and 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
+  tracks stop paying. Settled by arrays 16444610 ((a), 48 h cap) and 16443546 ((d), 9 h cap),
+  running since 2026-12-16 08:55 and 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
   in. Also open there: how far each step's peak memory grows (about 100 MB a step on ORC, in the
   knowledge-gradient step, whose batched working set likely grows with the training sets;
   `--chunk 2` cut it 3.5 times on a runner and 2.3 times on ORC, where all 48 seeds repeat the
