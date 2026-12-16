@@ -186,9 +186,9 @@ ROUTES.append(dict(
     route="Laser powder DED, IR fiber (1070 nm), coaxial nozzle",
     heat_source="Yb fiber laser; 1-2 kW for CuNi/NAB, >= 2 kW for pure Cu",
     feedstock="powder about 45-150 um (InssTek Al-bronze 48-115 um, mean 84 um)",
-    uses_atomizer_powder="yes - proven: Fraunhofer IPK NAB from rePOWDER powder",
+    uses_atomizer_powder="yes - Fraunhofer IPK made NAB by laser powder DED from rePOWDER powder (laser type not retrieved)",
     rel_density_pure_Cu="about 99.9% at 2 kW (RRCAT) [P]; no dense IR DED <= 500 W found",
-    rel_density_CuNi_NAB=("NAB > 99.8% from ultrasonic-atomized powder [PP]; Al-bronze 98.9% [V]; "
+    rel_density_CuNi_NAB=("NAB > 99.8% from ultrasonic-atomized powder (IPK, laser type not retrieved) [PP]; Al-bronze 98.9% (InssTek IR) [V]; "
                           "CuNi 70/30 blends porous with elemental Ni [P]; CuNi 90/10 none found"),
     conductivity_pure_Cu_IACS="not found; 90-98% if > 99.9% dense with O controlled (estimate)",
     bead_width_mm="2.0 (CuNi 70/30 blend, 1 kW pulsed) [P]",

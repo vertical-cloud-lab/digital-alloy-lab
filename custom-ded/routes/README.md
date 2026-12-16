@@ -51,7 +51,7 @@ These alloys conduct heat 8-14 times worse than Cu (PR 245 survey), so every mel
    - It needs 3.0-5.0 kVA [M], three-phase (Fronius TPS/i machines are three-phase only). **Mines already has a CMT cobot** (PR 245 survey).
    - Commercial wire chemistries only.
 2. **IR laser powder DED at about 1 kW.**
-   - NAB over 99.8% dense from ultrasonic-atomized (rePOWDER) powder (Fraunhofer IPK) [PP].
+   - NAB over 99.8% dense by laser powder DED from ultrasonic-atomized (rePOWDER) powder (Fraunhofer IPK; its laser type and power were not retrieved, IR is likely, estimate) [PP]. Al-bronze reached 98.9% on InssTek IR machines [V].
    - About 2.9 kVA. It can make **non-commercial compositions** from the lab's own powder.
 3. **GTAW cold or hot wire.**
    - CuNi welds "like low-carbon steel", with no preheat; NAB needs preheat only for thick sections (TWI) [guide].
@@ -163,7 +163,7 @@ Short form; the full values and sources are in `routes.csv`. "Powder?" means it 
 
 | Route | Rel. density, pure Cu | Rel. density, CuNi / NAB | Pure Cu %IACS | Bead width (mm) | Rate (kg/h) | Atmosphere | Powder? | Source + feed + head (USD) | kVA Cu / CuNi |
 |---|---|---|---|---|---|---|---|---|---|
-| Laser powder, IR fiber | ~99.9% at 2 kW [P] | NAB >99.8% [PP]; CuNi only blends [P] | not found | 2.0 [P] | 0.01-0.9 fed | local Ar OK for alloys; chamber for Cu (est.) | **yes** (proven, rePOWDER) | $15k-35k (est.; 2 kW source $5.3k [D]) | 5.7 / 2.9 |
+| Laser powder, IR fiber | ~99.9% at 2 kW [P] | NAB >99.8% (laser type not retrieved) [PP]; Al-bronze 98.9% [V]; CuNi only blends [P] | not found | 2.0 [P] | 0.01-0.9 fed | local Ar OK for alloys; chamber for Cu (est.) | **yes** (proven, rePOWDER) | $15k-35k (est.; 2 kW source $5.3k [D]) | 5.7 / 2.9 |
 | Laser powder, blue | 99.6% small, 94.1% large [P] | none (blue wire CuNi 70/30 weak fusion [PP]) | unconfirmed (88% unverified) | 0.5-1.3 [P] | ~0.013 at 180 W [P] | coaxial Ar; oxidation hurts IACS [P] | yes (fine cut, est.) | $60k-150k (est.) | 3.2 / 2.5 |
 | Laser powder, green | porous, no density [P] | none | 100% only in LPBF [P] | ~1.7 [P] | 0.04-0.23 fed [P] | coaxial Ar [P] | yes (est.) | >$200k (est.) | 6.7 / 3.3 |
 | Laser wire, IR multi-beam | Cu in development [D] | NAB parameterized [V] | none | 2-3 [V] | 0.20 (NAB) [V] | local ~15 L/min [V] | no | Engine from EUR 90k [N]; M450 $203,210 [D] | 3.0 / 3.0 |
@@ -213,11 +213,12 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
 
 - **Pure Cu.** About 99.9% dense at 2 kW (RRCAT, https://doi.org/10.1016/j.jmapro.2020.09.008) [P]. The PR 245 survey found no dense IR DED of Cu at 500 W or less.
 - **CuNi and NAB.**
-  - NAB over 99.8% dense from rePOWDER ultrasonic-atomized powder (Fraunhofer IPK: [euspen 2025](https://www.euspen.eu/knowledge-base/AM2525108.pdf), https://doi.org/10.1088/1757-899X/1296/1/012036) [PP].
+  - NAB over 99.8% dense from rePOWDER ultrasonic-atomized powder (Fraunhofer IPK: [euspen 2025](https://www.euspen.eu/knowledge-base/AM2525108.pdf), https://doi.org/10.1088/1757-899X/1296/1/012036) [PP]. The laser type and power were not retrieved (PR 245 survey).
+  - Al-bronze C95300 reached 98.9% from 48-115 µm powder on InssTek IR machines ([database](https://www.phillipscorp.com/wp-content/uploads/2026/04/InssTek-Materials-Database.pdf)) [V].
   - CuNi 70/30 has been made only from blends, where elemental Ni caused porosity (https://doi.org/10.1007/s00170-019-03553-0) [P]. One CuNi blend run used 1 kW pulsed at 43% duty, 15 g/min and local Ar, giving 2.0 mm beads and 0.15 mm layers (https://doi.org/10.3390/met9030287) [P].
 - **Conductivity.** No as-deposited %IACS was found.
 - **Source.** Cheap:
-  - 1.5 kW Raycus at about $3,500 and 2 kW Max at about $5,500 on Alibaba listings; a used IPG YLR-1000 at EUR 8,500 [D].
+  - 1.5 kW Raycus at about $3,500 and 2 kW Max at about $5,500 on Alibaba listings; a used IPG YLR-1000 at EUR 8,500 [D] (listing URLs in `routes.csv`).
   - A Chinese coaxial cladding head at about $4,000 [D, search snippet].
   - IPG quotes over 40% wall-plug efficiency ([datasheet](https://www.ipgphotonics.com/de/161/FileAttachment/YLR-1030+Series+Datasheet.pdf)) [V].
 - **Hazards.** Cu back-reflection can damage the source. Cu powder absorbs 27% at 1064 nm against 72% at 515 nm ([TUHH](https://tore.tuhh.de/bitstreams/67e20aaf-0387-42f1-a589-f0504c556c5a/download)) [P, search snippet].
@@ -225,12 +226,12 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
 **Blue diode (445-450 nm).**
 
 - **Pure Cu.** Dense at the lowest power, but it did not scale cleanly:
-  - Liu et al. reached 99.6% at 650 W on 1,000 mm³ parts, and 94.1% at 8,000 mm³ [P].
-  - Yamaguchi 2024 reached 0.1% porosity at 180 W with 3 x 100 W beams. Tracks were 0.50, 0.86 and 1.32 mm wide at 90, 180 and 270 W, 0.11-0.12 mm high, under coaxial Ar only. That is about 13 g/h [P].
+  - Liu et al. reached 99.6% at 650 W on 1,000 mm³ parts, and 94.1% at 8,000 mm³ (https://doi.org/10.1016/j.jmapro.2022.11.064) [P].
+  - Yamaguchi 2024 reached 0.1% porosity at 180 W with 3 x 100 W beams. Tracks were 0.50, 0.86 and 1.32 mm wide at 90, 180 and 270 W, 0.11-0.12 mm high, under coaxial Ar only. That is about 13 g/h (https://doi.org/10.1007/s00170-024-14789-w) [P].
 - **Conductivity.**
   - Ono 2021: a 30 W rod had resistivity close to commercial Cu; the 60 W rod was worse, put down to oxidation (https://doi.org/10.2351/7.0000322) [P, qualitative].
   - A "max 88% IACS as built" figure for Osaka multi-beam Cu could not be verified.
-- **Catchment.** As low as 9.65% on a multi-beam head [P].
+- **Catchment.** As low as 9.65% on a multi-beam head (https://doi.org/10.1007/s00339-020-03559-6) [P].
 - **Source.**
   - 1 kW sources (BWT, Laserline) are sold by quote only. BWT's draws under 5 kW and needs at least 4 kW of cooling at 30 L/min or more ([datasheet](https://www.rpmclasers.com/wp-content/uploads/2025/05/R1Z0-Datasheet-RPKBDL-CW1000-E200.pdf)) [V].
   - Meltio says blue costs "several hundred per cent" more than IR ([blog](https://meltio3d.com/blue-lasers-for-laser-wire-deposition/)) [V].
@@ -271,7 +272,7 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
   - Fe from the steel plate lowered conductivity near the base, so build on a Cu plate or treat the first few cm as sacrificial.
   - Layers were 1.92 mm with the electrical wire and 1.37 mm with the welding wire.
   - Rate: about 0.4-0.6 kg/h (my calculation).
-- **Thicker work.** TWI's guide for Cu sheet: 2-5 mm needs 120-300 A with 50 °C preheat and Ar/75He; 6-10 mm needs 250-375 A and 100-200 °C ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111)). Thick or wide Cu walls need more current or preheat than the 150 A thin wall did.
+- **Thicker work.** TWI's guide for Cu sheet: 2-5 mm needs 120-300 A with 50 °C preheat and Ar with 75% He; 6-10 mm needs 250-375 A and 100-200 °C ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111)). Thick or wide Cu walls need more current or preheat than the 150 A thin wall did.
 - **Supplies that fit one 231 V phase.**
   - Fronius TransTig 170: 1 x 230 V on a 16 A fuse, 2.7 kVA max, 140 A at 100% duty, and 100 A on 120 V in the MV version ([brochure](https://cdn.shopify.com/s/files/1/2778/4524/files/PW_BRO_TransTig_170_210_EN.pdf)) [V].
   - Miller Dynasty 210: 175 A at 100% duty draws 19 A at 240 V or 12 A at 400 V single-phase ([manual](https://hawthornecat.com/wp-content/uploads/2022/12/Miller-Dynasty-210-Maxstar-210-Welder.pdf)) [V].
