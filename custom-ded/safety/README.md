@@ -192,6 +192,14 @@ distance it sits from the pool. Values for a window 0.3 m away:
   plastic window holds hundreds of W/cm² for long.
 - **Use a camera instead.** A melt-pool camera behind a small rated window (OD 6+ at the process wavelength) is
   cheaper than a large window and lets nobody look in during the process (LZ-03).
+- **Window materials.** Each kind has a different job:
+  - absorbing polycarbonate or acrylic: cheap, but with a low damage threshold, so only for glints and diffuse
+    light. Phillips Safety's HT-YAG acrylic is OD 6+ at 1064 nm for $1.58-3.15 per square inch
+    ([Phillips](https://phillips-safety.com/shop/laser/laser-safety-windows/acrylic-laser-window/ht-yag-laser-protective-acrylic-sheet-pale-green/));
+  - absorbing or coated glass filters: they take more heat (estimate);
+  - a clear sacrificial cover on the process side, which keeps spatter and condensate off the filter and is
+    swapped when it fogs (estimate);
+  - a steel shutter for anything the robot could aim at.
 - **One window for both IR and blue.** Laservision's gold polycarbonate window LV-LSW-P5P21 (12 x 12 in, $246)
   is rated OD 10+ at 180-460 nm, OD 9+ at 1055-1065 nm and OD 8+ at 1065-1075 nm
   ([Newport](https://www.newport.com/p/LV-LSW-P5P21-12X12)). That covers both the blue and the IR route for
@@ -271,6 +279,14 @@ and how much is imaged back onto the fiber core.
      ([IPG](https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers)) but
      publishes no limit. The LPBF fast track also proposed asking IPG for these limits (`desktop-lpbf` notes).
   6. **Cooling.** Water-cool the fiber connector and the nozzle; they take the cladding and stray return.
+- **What fiber lasers usually offer (general vendor practice, estimate; confirm per model):**
+  - an internal return-power monitor that shuts the laser down above a threshold;
+  - cladding-light strippers that dump returned cladding light as heat;
+  - for single-mode or high-brightness lasers, a free-space isolator at the collimator or a fiber-to-fiber
+    coupler, which keeps the return out of the gain fiber.
+
+  None of these makes a mirror-like copper return harmless. They trip the laser or survive it, so the head-side
+  measures above are still needed.
 - **Process, not only safety.** The same physics is why IR at ≤ 1 kW struggles with pure Cu, and why blue is
   preferred for it (PR 245 survey section 2).
 
@@ -371,6 +387,11 @@ The current TLV booklet is paywalled, so EHS should confirm the values before de
 | GTAW (TIG) wire | 0.005-0.05 g/min | estimate (no metal crosses the arc) |
 | PTA | 0.01-0.10 g/min | estimate |
 
+- **Per kilogram.** CMT makes 0.92 g of fume per kg of steel wire and pulsed spray 1.5 g/kg (Keane et al. 2014).
+  The laser DED estimate is 5-20 g per kg of powder fed, and is probably conservative.
+- **Overspray.** The bigger loose mass in laser DED isn't fume. It is the powder that misses the pool, perhaps
+  20-50 % of the feed on small parts (estimate). That is 1-7 g/min of coarse, combustible, nickel-bearing powder
+  settling in the chamber. It sets the cleaning procedure (listed vacuum, PAPR) more than the exhaust does.
 - **The model.** The fume is assumed to have the alloy's composition, with Mn enriched three times (estimate). The
   room is 206 m³ at 6 air changes an hour, with a mixing factor of 5 (estimate).
 - **What it gives.** The share that must be captured at the source, at the high fume rate:
@@ -445,6 +466,12 @@ gets no dilution credit.
 - **Purge gas per chamber.** A 1 m³ glovebox takes about 11.5 m³ of argon to reach 100 ppm O₂ (1.5 x ln(C0/C)
   volumes), which is more than one size-300 cylinder. A powder-DED chamber should therefore be as small as the
   part allows (0.25 m³ takes 2.9 m³ of argon).
+  - **Daily use** (6 h of deposition plus one purge, estimate):
+    - laser DED in a 0.25 m³ chamber: 10.1 m³ of argon, about 1.1 size-300 cylinders a day;
+    - in a 1 m³ glovebox: 18.7 m³, about 2.0 cylinders a day;
+    - arc DED with local shielding: 10.8 m³, about 1.1 cylinders a day.
+
+    A 180 L liquid cylinder lasts 8-14 such days (`gas_fume.py` A4).
   - **Cylinders vs a liquid cylinder.** Cylinders are the safer inventory in the room. One can't take the room
     below 19.5 %, and two take it to 19.1 %, not below 18 %. A liquid cylinder is cheaper per m³ and lasts about 15 times longer, but one
     failure could bring the room to 12 % O₂. If the lab wants liquid supply, put the liquid cylinder in a

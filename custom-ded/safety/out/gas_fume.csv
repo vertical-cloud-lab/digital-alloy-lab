@@ -48,6 +48,9 @@ A3,argon to purge 1 m³ glovebox to 10 ppm,14.92,m3,1.5 ln(C0/C) volumes; estima
 A3,argon to purge 8 m³ walk-in cobot cell (2x2x2 m) to 1000 ppm,64.11,m3,1.5 ln(C0/C) volumes; estimate factor
 A3,argon to purge 8 m³ walk-in cobot cell (2x2x2 m) to 100 ppm,91.74,m3,1.5 ln(C0/C) volumes; estimate factor
 A3,argon to purge 8 m³ walk-in cobot cell (2x2x2 m) to 10 ppm,119.4,m3,1.5 ln(C0/C) volumes; estimate factor
+A4,"argon a day: laser powder DED, 0.25 m³ chamber",10.07,m3,6 h x flow + one purge to 100 ppm (x1.5); estimate
+A4,"argon a day: laser powder DED, 1 m³ glovebox",18.67,m3,6 h x flow + one purge to 100 ppm (x1.5); estimate
+A4,"argon a day: arc wire DED, local shielding only",10.8,m3,6 h x flow + one purge to 100 ppm (x1.5); estimate
 B1,"capture needed: laser powder DED, 1-2 kW (estimate: 0.5-2 % of a 5-15 g/min powder feed ends as fume) | CuNi 70/30 (C71500) | Cu fume | OSHA PEL",99.8,%,"FFR 0.3 g/min; Cu fume 207 mg/min; allowed escape 0.413 mg/min at 6 ACH, K 5; after HEPA 0.0621 mg/min; limit 0.1 mg/m3; https://www.cdc.gov/niosh/npg/npgd0151.html; TLV https://www.osha.gov/chemicaldata/1031"
 B1,"capture needed: laser powder DED, 1-2 kW (estimate: 0.5-2 % of a 5-15 g/min powder feed ends as fume) | CuNi 70/30 (C71500) | Cu fume | NIOSH REL",99.8,%,"FFR 0.3 g/min; Cu fume 207 mg/min; allowed escape 0.413 mg/min at 6 ACH, K 5; after HEPA 0.0621 mg/min; limit 0.1 mg/m3; https://www.cdc.gov/niosh/npg/npgd0151.html; TLV https://www.osha.gov/chemicaldata/1031"
 B1,"capture needed: laser powder DED, 1-2 kW (estimate: 0.5-2 % of a 5-15 g/min powder feed ends as fume) | CuNi 70/30 (C71500) | Cu fume | ACGIH TLV",99.6,%,"FFR 0.3 g/min; Cu fume 207 mg/min; allowed escape 0.826 mg/min at 6 ACH, K 5; after HEPA 0.0621 mg/min; limit 0.2 mg/m3; https://www.cdc.gov/niosh/npg/npgd0151.html; TLV https://www.osha.gov/chemicaldata/1031"

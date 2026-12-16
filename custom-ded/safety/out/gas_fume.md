@@ -46,6 +46,16 @@ With the room ventilated (2-6 ACH) no process flow takes the room average below 
 
 A size-300 cylinder holds 9.5 m³, so one cylinder purges a 1 m³ glovebox about once (to 100 ppm). Purging a walk-in cell is neither practical nor safe: a person must never enter an argon-filled enclosure, so a cobot cell uses local shielding (nozzle, trailing shield, a small tent) and not a purged room.
 
+## A4. Argon per working day (6 h of deposition and one purge, estimate)
+
+| Route | Process flow | Purge | Argon a day | Size-300 cylinders a day |
+|---|---|---|---|---|
+| laser powder DED, 0.25 m³ chamber | 20 L/min | 2.9 m³ to 100 ppm | 10.1 m³ | 1.1 |
+| laser powder DED, 1 m³ glovebox | 20 L/min | 11.5 m³ to 100 ppm | 18.7 m³ | 2.0 |
+| arc wire DED, local shielding only | 30 L/min | 0.0 m³ to 100 ppm | 10.8 m³ | 1.1 |
+
+A liquid cylinder (143 m³) would last 8-14 such days, which is why labs choose it, and why its place (outside the room, or on the O2 monitor's shutoff) matters.
+
 ## B1. Fume: how much must be captured
 
 Allowed escape into the room = limit x fresh air / K, with K = 5 (estimate) for imperfect mixing. Fume composition = alloy composition, with Mn enriched x3 (estimate).
