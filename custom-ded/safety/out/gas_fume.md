@@ -1,39 +1,40 @@
 # Argon and fume screening for the copper DED routes
 
-Written by `custom-ded/safety/gas_fume.py`. Room: CB 154 taken as 7 x 9 x 3.5 m = 220 m³ (estimate). Inputs and sources are in the script's header.
+Written by `custom-ded/safety/gas_fume.py`. Room: CB 154 taken as 7 x 9 x 3.5 m = 206 m³ (estimate). Inputs and sources are in the script's header.
 
 ## A1. Instant release into the room (no ventilation)
 
-| Release | Gas | O2 mixed | O2 if unmixed air is pushed out |
-|---|---|---|---|
-| size-300 argon cylinder (~336 ft3) | 9.5 m³ | 20.0 % | 20.0 % |
-| two size-300 cylinders on a manifold | 19.0 m³ | 19.2 % | 19.1 % |
-| 180 L liquid argon cylinder (~5,048 ft3 gas) | 142.9 m³ | 12.7 % | 7.4 % |
-| 1 m3 argon-filled chamber opened | 1.0 m³ | 20.8 % | 20.8 % |
+| Release | Gas | Space | O2 mixed | O2 if unmixed air is pushed out |
+|---|---|---|---|---|
+| size-300 argon cylinder (~336 ft3) | 9.5 m³ | CB 154 (206 m3) | 20.0 % | 19.9 % |
+| size-300 argon cylinder (~336 ft3) | 9.5 m³ | containment enclosure (37 m3) | 16.6 % | 15.5 % |
+| two size-300 cylinders on a manifold | 19.0 m³ | CB 154 (206 m3) | 19.1 % | 19.0 % |
+| two size-300 cylinders on a manifold | 19.0 m³ | containment enclosure (37 m3) | 13.8 % | 10.1 % |
+| 180 L liquid argon cylinder (~5,048 ft3 gas) | 142.9 m³ | CB 154 (206 m3) | 12.3 % | 6.4 % |
+| 180 L liquid argon cylinder (~5,048 ft3 gas) | 142.9 m³ | containment enclosure (37 m3) | 4.3 % | 0.0 % |
+| 1 m3 argon-filled chamber opened | 1.0 m³ | CB 154 (206 m3) | 20.8 % | 20.8 % |
+| 1 m3 argon-filled chamber opened | 1.0 m³ | containment enclosure (37 m3) | 20.3 % | 20.3 % |
 
-A cylinder can't make the whole room deficient, but a liquid cylinder can (below 19.5 % if more than 15 m³ escapes). Argon is 1.38 times as dense as air, so it pools low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside of a chamber can be far lower.
+A failed regulator lets a size-300 cylinder out at ~3,600 L/min, so it empties in 2.6 min and counts as an instant release. In the room one cylinder can't make the air deficient, but a liquid cylinder can; in the containment enclosure one cylinder can. The room falls (below 19.5 % if more than 14 m³ escapes. Argon is 1.38 times as dense as air, so it pools low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside of a chamber can be far lower.
 
 ## A2. Continuous argon into the room
 
 | Flow | ACH | O2 steady state | Time to 19.5 % | Time to 18 % | O2 after 8 h |
 |---|---|---|---|---|---|
-| laser DED nozzle (carrier + shield), estimate: 20 L/min | 0 | falls toward 0 (no fresh air) | 12.7 h | 27.4 h | 20.0 % |
+| laser DED nozzle (carrier + shield), estimate: 20 L/min | 0 | falls toward 0 (no fresh air) | 11.9 h | 25.7 h | 20.0 % |
 | laser DED nozzle (carrier + shield), estimate: 20 L/min | 2 | 20.84 % | never | never | 20.8 % |
 | laser DED nozzle (carrier + shield), estimate: 20 L/min | 6 | 20.88 % | never | never | 20.9 % |
-| arc DED shielding + trailing shield, estimate: 30 L/min | 0 | falls toward 0 (no fresh air) | 8.5 h | 18.3 h | 19.6 % |
-| arc DED shielding + trailing shield, estimate: 30 L/min | 2 | 20.82 % | never | never | 20.8 % |
+| arc DED shielding + trailing shield, estimate: 30 L/min | 0 | falls toward 0 (no fresh air) | 8.0 h | 17.1 h | 19.5 % |
+| arc DED shielding + trailing shield, estimate: 30 L/min | 2 | 20.81 % | never | never | 20.8 % |
 | arc DED shielding + trailing shield, estimate: 30 L/min | 6 | 20.87 % | never | never | 20.9 % |
-| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 0 | falls toward 0 (no fresh air) | 2.5 h | 5.5 h | 16.8 % |
-| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 2 | 20.62 % | never | never | 20.6 % |
-| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 6 | 20.81 % | never | never | 20.8 % |
-| DED glovebox flow purge, estimate: 200 L/min | 0 | falls toward 0 (no fresh air) | 76 min | 2.7 h | 13.5 % |
-| DED glovebox flow purge, estimate: 200 L/min | 2 | 20.35 % | never | never | 20.3 % |
-| DED glovebox flow purge, estimate: 200 L/min | 6 | 20.71 % | never | never | 20.7 % |
-| free-flowing cylinder through a failed regulator, estimate: 1000 L/min | 0 | falls toward 0 (no fresh air) | 15 min | 33 min | 2.4 % |
-| free-flowing cylinder through a failed regulator, estimate: 1000 L/min | 2 | 18.40 % | 22 min | never | 18.4 % |
-| free-flowing cylinder through a failed regulator, estimate: 1000 L/min | 6 | 19.99 % | never | never | 20.0 % |
+| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 0 | falls toward 0 (no fresh air) | 2.4 h | 5.1 h | 16.6 % |
+| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 2 | 20.60 % | never | never | 20.6 % |
+| atomizer purge (up to 100 L/min per the LPBF safety kit notes): 100 L/min | 6 | 20.80 % | never | never | 20.8 % |
+| DED glovebox flow purge, estimate: 200 L/min | 0 | falls toward 0 (no fresh air) | 72 min | 2.6 h | 13.1 % |
+| DED glovebox flow purge, estimate: 200 L/min | 2 | 20.31 % | never | never | 20.3 % |
+| DED glovebox flow purge, estimate: 200 L/min | 6 | 20.70 % | never | never | 20.7 % |
 
-With the room ventilated (2-6 ACH) no process flow takes the room average below 19.5 %. With the HVAC off (nights, setbacks, a fan failure), a 200 L/min chamber purge vented into the room gets there in about an hour and a free-flowing cylinder in minutes, so the purge and exhaust go to the building exhaust, not the room, and an O2 monitor closes the argon supply.
+With the room ventilated (2-6 ACH) no process flow takes the room average below 19.5 %. With the HVAC off (nights, setbacks, a fan failure), a 200 L/min chamber purge vented into the room gets there in about an hour and the atomizer's 100 L/min purge in about 2.5 h, so the purge and exhaust go to the building exhaust, not the room, and an O2 monitor closes the argon supply.
 
 ## A3. Argon to purge a chamber (flow purge, perfect mixing x 1.5)
 
@@ -51,10 +52,10 @@ Allowed escape into the room = limit x fresh air / K, with K = 5 (estimate) for 
 
 | Route (fume rate, high) | CuNi 70/30: Cu vs OSHA PEL | CuNi 70/30: Ni vs NIOSH REL | CuNi 70/30: Mn vs ACGIH TLV | NAB: Cu vs OSHA PEL | NAB: Ni vs NIOSH REL | NAB: Mn vs ACGIH TLV |
 |---|---|---|---|---|---|---|
-| laser powder DED, 1-2 kW (0.3 g/min) | 99.8 % (207.0 mg/min in, 0.44 allowed) | 99.9 % (90.0 mg/min in, 0.07 allowed) | 98.6 % (6.3 mg/min in, 0.09 allowed) | 99.8 % (243.0 mg/min in, 0.44 allowed) | 99.5 % (13.5 mg/min in, 0.07 allowed) | 99.2 % (11.7 mg/min in, 0.09 allowed) |
-| GTAW (0.05 g/min) | 98.7 % (34.5 mg/min in, 0.44 allowed) | 99.6 % (15.0 mg/min in, 0.07 allowed) | 91.6 % (1.1 mg/min in, 0.09 allowed) | 98.9 % (40.5 mg/min in, 0.44 allowed) | 97.1 % (2.2 mg/min in, 0.07 allowed) | 95.5 % (1.9 mg/min in, 0.09 allowed) |
-| PTA powder/wire DED, 100-200 A (0.1 g/min) | 99.4 % (69.0 mg/min in, 0.44 allowed) | 99.8 % (30.0 mg/min in, 0.07 allowed) | 95.8 % (2.1 mg/min in, 0.09 allowed) | 99.5 % (81.0 mg/min in, 0.44 allowed) | 98.5 % (4.5 mg/min in, 0.07 allowed) | 97.7 % (3.9 mg/min in, 0.09 allowed) |
-| pulsed GMAW / CMT wire DED, 120-200 A (0.4 g/min) | 99.8 % (276.0 mg/min in, 0.44 allowed) | 99.9 % (120.0 mg/min in, 0.07 allowed) | 99.0 % (8.4 mg/min in, 0.09 allowed) | 99.9 % (324.0 mg/min in, 0.44 allowed) | 99.6 % (18.0 mg/min in, 0.07 allowed) | 99.4 % (15.6 mg/min in, 0.09 allowed) |
+| laser powder DED, 1-2 kW (0.3 g/min) | 99.8 % (207.0 mg/min in, 0.41 allowed) | 99.9 % (90.0 mg/min in, 0.06 allowed) | 98.7 % (6.3 mg/min in, 0.08 allowed) | 99.8 % (243.0 mg/min in, 0.41 allowed) | 99.5 % (13.5 mg/min in, 0.06 allowed) | 99.3 % (11.7 mg/min in, 0.08 allowed) |
+| GTAW (0.05 g/min) | 98.8 % (34.5 mg/min in, 0.41 allowed) | 99.6 % (15.0 mg/min in, 0.06 allowed) | 92.1 % (1.1 mg/min in, 0.08 allowed) | 99.0 % (40.5 mg/min in, 0.41 allowed) | 97.2 % (2.2 mg/min in, 0.06 allowed) | 95.8 % (1.9 mg/min in, 0.08 allowed) |
+| PTA powder/wire DED, 100-200 A (0.1 g/min) | 99.4 % (69.0 mg/min in, 0.41 allowed) | 99.8 % (30.0 mg/min in, 0.06 allowed) | 96.1 % (2.1 mg/min in, 0.08 allowed) | 99.5 % (81.0 mg/min in, 0.41 allowed) | 98.6 % (4.5 mg/min in, 0.06 allowed) | 97.9 % (3.9 mg/min in, 0.08 allowed) |
+| pulsed GMAW / CMT wire DED, 120-200 A (0.4 g/min) | 99.9 % (276.0 mg/min in, 0.41 allowed) | 99.9 % (120.0 mg/min in, 0.06 allowed) | 99.0 % (8.4 mg/min in, 0.08 allowed) | 99.9 % (324.0 mg/min in, 0.41 allowed) | 99.7 % (18.0 mg/min in, 0.06 allowed) | 99.5 % (15.6 mg/min in, 0.08 allowed) |
 
 Every route needs the fume captured at the source (or the process sealed in a chamber) with well over 99 % efficiency for Ni-bearing alloys against the NIOSH REL; general room ventilation alone can't do it. A sealed laser-DED chamber exhausted through a HEPA filter to the building exhaust meets it; an open arc on a cobot needs an extracting torch plus a hood or a ventilated enclosure.
 

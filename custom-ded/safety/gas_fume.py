@@ -7,8 +7,13 @@ Part B: fume from laser powder DED and from arc DED, what share of it must be ca
 exposure limits, and the airflow a capture hood or an enclosed cell needs.
 
 Sources (every input is one of these or labeled "estimate"):
-- Room: CB 154 assumed 7 x 9 x 3.5 m = 220.5 m3 (estimate; /tmp/notes/context.md for issue 469; no measured size
-  was found in the desktop-LPBF notes).
+- Room: CB 154 floor 25.8 x 31.4 ft from the public plan with an assumed 9 ft ceiling = 206 m3, and the ~1,300 ft3
+  (37 m3) containment enclosure inside it, as used in desktop-lpbf/pareto/safety/README.md (branch
+  claude/desktop-lpbf-fast-track). The ceiling height is an estimate; the brief's 7 x 9 x 3.5 m (220 m3) gives
+  numbers within a few percent. The enclosure's dehumidifier recirculates its air through MERV 13, so it gives no
+  argon dilution (same README).
+- Free flow through a failed regulator: ~3,600 L/min through a flow orifice at cylinder pressure (the LPBF safety
+  gate's figure, same README).
 - O2-deficient atmosphere < 19.5 % by volume: OSHA 29 CFR 1910.134(b),
   https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134.
 - Argon contents: Airgas size 300 cylinder ~336 ft3 (9.5 m3), 180 L liquid cylinder ~5,048 ft3 (143 m3) of gas
@@ -35,9 +40,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 
-ROOM_M3 = 7.0 * 9.0 * 3.5          # estimate (see header)
 O2_AIR = 0.209
 FT3 = 0.0283168
+ROOM_M3 = 25.8 * 31.4 * 9.0 * FT3   # 206 m3: public-plan floor, assumed 9 ft ceiling (see header)
+SPACES_M3 = {"CB 154 (206 m3)": ROOM_M3, "containment enclosure (37 m3)": 1300 * FT3}
 
 RELEASES_M3 = {                     # instant releases (gas at ~1 atm)
     "size-300 argon cylinder (~336 ft3)": 336 * FT3,
@@ -50,7 +56,6 @@ FLOWS_LPM = {                       # continuous argon into the room, L/min
     "arc DED shielding + trailing shield, estimate": 30.0,
     "atomizer purge (up to 100 L/min per the LPBF safety kit notes)": 100.0,
     "DED glovebox flow purge, estimate": 200.0,
-    "free-flowing cylinder through a failed regulator, estimate": 1000.0,
 }
 ACH = (0.0, 2.0, 6.0)               # room air changes per hour of fresh air (0 = HVAC off at night; 6 typical lab)
 
@@ -130,16 +135,20 @@ def main() -> None:
 
     # A1 instant releases
     md.append("## A1. Instant release into the room (no ventilation)\n")
-    md.append("| Release | Gas | O2 mixed | O2 if unmixed air is pushed out |")
-    md.append("|---|---|---|---|")
+    md.append("| Release | Gas | Space | O2 mixed | O2 if unmixed air is pushed out |")
+    md.append("|---|---|---|---|---|")
     for name, vg in RELEASES_M3.items():
-        mixed, worst = o2_instant(vg)
-        md.append(f"| {name} | {vg:.1f} m³ | {mixed * 100:.1f} % | {worst * 100:.1f} % |")
-        add("A1", f"O2 after instant release: {name}", mixed * 100, "% (mixed)", "0.209 V/(V+Vg)")
-        add("A1", f"O2 after instant release, conservative: {name}", worst * 100, "%", "0.209 (1 - Vg/V)")
+        for sp, v in SPACES_M3.items():
+            mixed, worst = o2_instant(vg, v)
+            md.append(f"| {name} | {vg:.1f} m³ | {sp} | {mixed * 100:.1f} % | {worst * 100:.1f} % |")
+            add("A1", f"O2 after instant release: {name}, {sp}", mixed * 100, "% (mixed)", "0.209 V/(V+Vg)")
+            add("A1", f"O2 after instant release, conservative: {name}, {sp}", worst * 100, "%", "0.209 (1 - Vg/V)")
     md.append("")
-    md.append("A cylinder can't make the whole room deficient, but a liquid cylinder can (below 19.5 % if more than "
-              f"{ROOM_M3 * (1 - 0.195 / O2_AIR):.0f} m³ escapes). Argon is 1.38 times as dense as air, so it pools "
+    md.append("A failed regulator lets a size-300 cylinder out at ~3,600 L/min, so it empties in "
+              f"{336 * FT3 / 3.6:.1f} min and counts as an instant release. In the room one cylinder can't make the "
+              "air deficient, but a liquid cylinder can; in the containment enclosure one cylinder can. The room "
+              "falls (below 19.5 % if more than "
+              f"{ROOM_M3 * (1 - 0.195 / O2_AIR):.0f} m³ escapes. Argon is 1.38 times as dense as air, so it pools "
               "low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside "
               "of a chamber can be far lower.\n")
 
@@ -162,7 +171,7 @@ def main() -> None:
     md.append("")
     md.append("With the room ventilated (2-6 ACH) no process flow takes the room average below 19.5 %. With the "
               "HVAC off (nights, setbacks, a fan failure), a 200 L/min chamber purge vented into the room gets there "
-              "in about an hour and a free-flowing cylinder in minutes, so the purge and exhaust go to the building "
+              "in about an hour and the atomizer's 100 L/min purge in about 2.5 h, so the purge and exhaust go to the building "
               "exhaust, not the room, and an O2 monitor closes the argon supply.\n")
 
     # A3 purge gas
