@@ -1,0 +1,31 @@
+route_key,alloy_class,p_lo_w,p_hi_w,density_pct,sd_pct,evidence_level,refs,basis
+tig_wire,cu_alloy,0,inf,99.0,0.8,P/I,https://doi.org/10.1007/s11663-017-1071-0; https://doi.org/10.3390/coatings13071228,"custom-ded/survey/cu-ded-record.csv W27 (GTAW twin-wire Cu-Al), W07 (TIG + laser CuCrZr, no pores); GTAW is the standard weld process for ERCuNi and ERCuNiAl (inference); no GTAW-WAAM density number for NAB or CuNi found"
+mig_pulsed,cu_alloy,0,inf,99.5,0.4,P,https://doi.org/10.3390/met10020215; https://doi.org/10.3390/ma9080652,"custom-ded/survey/cu-ded-record.csv W08 (NAB by pulsed GMAW at about 1 kW, full density) and W17 (NAB, pulsed spray, 'fully dense')"
+cmt,cu_alloy,0,inf,99.4,0.4,P,https://doi.org/10.3390/ma17040876; https://doi.org/10.3390/ma17010050; https://doi.org/10.3390/met10091164,"custom-ded/survey/cu-ded-record.csv W09 (CuNi 70/30, no pores by OM), W10 (CuNi 90/10, small edge microporosity), W21 (NAB)"
+pta_powder,cu_alloy,0,inf,98.8,1.0,P/I,https://doi.org/10.1016/j.wear.2019.203102; https://doi.org/10.3390/ma14040789,"custom-ded/routes/routes.csv PTA-powder: Al-bronze overlays made, density not reported; W-Cu 'only a few isolated pores'"
+laser_ir_powder,cu_alloy,0,700,98.7,0.8,V/PP,https://www.phillipscorp.com/wp-content/uploads/2026/04/InssTek-Materials-Database.pdf; https://arxiv.org/abs/2110.00103; https://doi.org/10.3390/ma18184301,"custom-ded/survey/cu-ded-record.csv L36 (InssTek Al-bronze 98.9 %), L37 (Al-bronze blends at 308-500 W average), L23 (Cu-38Ni pulsed 0.4-0.47 kW, dense with preheat); PR 245: dense bulk CuNi/NAB at <= 500 W plausible, not published"
+laser_ir_powder,cu_alloy,700,1300,99.5,0.5,PP/P,https://doi.org/10.1088/1757-899X/1296/1/012036; https://doi.org/10.1016/j.addlet.2023.100136; https://doi.org/10.1007/s00170-019-03553-0,"custom-ded/survey/cu-ded-record.csv L29 (NAB > 99.8 % from rePOWDER powder), L38 (CuSn10 at 600-1100 W), L22 (CuNi 70/30 pre-alloyed nearly dense at 1 kW peak)"
+laser_ir_powder,cu_alloy,1300,inf,99.6,0.4,P,https://doi.org/10.1186/s10033-022-00807-z; https://doi.org/10.3390/jmmp7040151,"custom-ded/survey/cu-ded-record.csv L27 (NAB, 3 kW class, defect-free) and L14 (CuCrZr 99.99 % at 1.1-2 kW, a harder alloy)"
+laser_ir_wire,cu_alloy,0,900,98.0,1.5,I,,inference: below the published laser-wire NAB powers
+laser_ir_wire,cu_alloy,900,inf,99.3,0.6,V/PP/P,https://meltio3d.com/wp-content/uploads/2026/09/Meltio_Marine_Bronze_ErCuNiAl_datasheet_v9_25-09-2026.pdf; https://programmaster.org/PM/PM.nsf/ApprovedAbstracts/753C5FF848FE53C885258B5B001B4244; https://doi.org/10.3390/met11071023,"custom-ded/survey/cu-ded-record.csv W19 (Meltio IR 1.1 kW NAB, no CT voids), Oregon State 600-1200 W NAB (PR 245 survey (equipment/printer-survey/ded-options.md)), W12 (9 kW NAB 98.8 %)"
+laser_blue_powder,cu_alloy,0,400,98.5,1.2,I,,inference; no blue powder NAB/CuNi record
+laser_blue_powder,cu_alloy,400,inf,99.3,0.8,I,https://www.programmaster.org/PM/PM.nsf/ApprovedAbstracts/A484837CF70F5FAC85258CB4007428A7,inference: higher absorptivity than IR; blue wire CuNi 70/30 at 0.7-1 kW had weak interlayer fusion (PR 245 survey (equipment/printer-survey/ded-options.md))
+laser_blue_wire,cu_alloy,800,inf,99.6,0.5,V,https://meltio3d.com/wp-content/uploads/2026/09/Meltio_Marine_Bronze_ErCuNiAl_datasheet_v9_25-09-2026.pdf,custom-ded/survey/cu-ded-record.csv W18 (Meltio blue 1 kW NAB 99.98 %)
+laser_blue_wire,cu_alloy,0,800,98.5,1.2,I,,inference
+laser_green_powder,cu_alloy,0,inf,99.0,1.2,I,,inference; no green Cu-alloy DED record
+laser_green_wire,cu_alloy,0,inf,99.0,1.2,I,,inference
+tig_wire,pure_cu,0,inf,98.5,1.2,T/I,https://run.unl.pt/bitstreams/5a814136-0d18-4048-975d-bd1d4f4e7c06/download,"custom-ded/survey/cu-ded-record.csv W29 (GTAW pure Cu, pores; fewer with hot forging; thesis)"
+mig_pulsed,pure_cu,0,inf,99.0,0.8,P/I,https://doi.org/10.3390/app14209188,"custom-ded/survey/cu-ded-record.csv W01 (CMT+Pulse on ERCu-type wire: 0.28 % pore area with a short arc, 3.98 % with a long one); pulsed MIG without CMT inferred"
+cmt,pure_cu,0,inf,99.5,0.5,P,https://doi.org/10.3390/app14209188; https://doi.org/10.1177/09544089241245116,"custom-ded/survey/cu-ded-record.csv W01 (0.28 % pores), W05 (straight pure-Cu CMT wall); wire is ERCu-type (about 98 % Cu)"
+pta_powder,pure_cu,0,inf,97.0,2.0,I,,custom-ded/routes/routes.csv PTA-powder: no pure-Cu data; Cu partly boiled off in W-Cu PTA claddings
+laser_ir_powder,pure_cu,0,1400,95.0,2.5,I,https://doi.org/10.1016/j.jmapro.2020.09.008,PR 245 survey (equipment/printer-survey/ded-options.md): no dense IR DED of pure Cu at <= 500 W found; RRCAT needed 22.5 kJ/g at 2 kW (custom-ded/survey/cu-ded-record.csv L01)
+laser_ir_powder,pure_cu,1400,1900,97.5,1.5,I,,inference between the 1 kW and 2 kW records
+laser_ir_powder,pure_cu,1900,inf,99.5,0.6,P,https://doi.org/10.1016/j.jmapro.2020.09.008,"custom-ded/survey/cu-ded-record.csv L01 (about 99.9 % at 2 kW fiber, RRCAT)"
+laser_ir_wire,pure_cu,0,1900,95.0,2.5,I,,inference
+laser_ir_wire,pure_cu,1900,inf,98.0,1.5,I,,inference
+laser_blue_powder,pure_cu,0,300,97.5,1.5,P,https://doi.org/10.1007/s00170-024-14789-w,"custom-ded/survey/cu-ded-record.csv L03 (0.1 % porosity at 180 W, multi-beam, single layers on steel, 36 % capture)"
+laser_blue_powder,pure_cu,300,800,98.5,1.5,P,https://doi.org/10.1016/j.jmapro.2022.11.064,"custom-ded/survey/cu-ded-record.csv L02 (650 W: 99.6 % on a 1,000 mm3 part, 94.1 % on 8,000 mm3)"
+laser_blue_powder,pure_cu,800,inf,99.3,0.8,PP/P,https://doi.org/10.1117/12.2506007; https://doi.org/10.1016/j.matlet.2024.137082,"custom-ded/survey/cu-ded-record.csv L11 (1 kW blue cladding of pure Cu), L09 (3.5 kW blue, no significant pores)"
+laser_blue_wire,pure_cu,0,inf,98.0,1.5,PP/V,https://doi.org/10.1117/12.3001994,"custom-ded/survey/cu-ded-record.csv W04 (blue 500 W wire, single layer); Meltio pure Cu in development"
+laser_green_powder,pure_cu,0,inf,97.5,2.0,P,https://doi.org/10.1007/s00170-020-05117-z,"custom-ded/survey/cu-ded-record.csv L10 (green 515 nm: physics only, 0.73 % of power into melting on a Cu substrate)"
+laser_green_wire,pure_cu,0,inf,97.0,2.0,I,,inference

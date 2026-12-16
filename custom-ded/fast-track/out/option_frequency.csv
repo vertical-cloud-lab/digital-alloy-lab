@@ -1,0 +1,50 @@
+option_id,area,label,cost_expected,in_safe_configs,on_goal1_cu_alloy,best_risk_goal1_cu_alloy,best_density_goal1_cu_alloy,cheapest_dense_goal1_cu_alloy,on_goal2_pure_cu,best_risk_goal2_pure_cu,best_density_goal2_pure_cu,cheapest_dense_goal2_pure_cu,on_goal3_powder_gradient,best_risk_goal3_powder_gradient,best_density_goal3_powder_gradient,cheapest_dense_goal3_powder_gradient
+H-TIG200,heat_source,"AC/DC pulse TIG, 200 A class, single-phase 208/240 V",2000,92,0,0.3861,99.3,3.367e+04,0,0.5488,99,6.801e+04,0,0.3861,99.3,3.367e+04
+H-MIGP,heat_source,"Pulsed MIG, 200-250 A class, single-phase 208/240 V",4000,138,18,0.02275,99.8,3.246e+04,6,0.3027,99.5,3.545e+04,0,0.02275,99.8,3.246e+04
+H-CMT-NEW,heat_source,"Fronius TPS 320i with CMT package, new (3-phase)",24942,92,1,0.161,99.7,6.233e+04,8,0.1574,99.9,6.233e+04,0,0.161,99.7,6.233e+04
+H-CMT-USED,heat_source,"Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase)",9000,92,0,0.2281,99.7,4.479e+04,8,0.2248,99.9,4.479e+04,0,0.2281,99.7,4.479e+04
+H-PTA,heat_source,"Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + torch, 200-300 A (3-phase)",15000,368,0,0.5518,99.1,7.623e+04,0,0.8118,97.5,,4,0.5518,99.1,7.623e+04
+H-IR500,heat_source,"IR fiber laser 500 W CW, new Chinese (Raycus/MAX class), water-cooled",2500,442,0,0.7907,98.5,,0,0.9778,94.37,,3,0.7907,98.5,
+H-IR1000,heat_source,"IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled",3900,442,0,0.3008,99.7,5.22e+04,0,0.9507,95.4,,10,0.3008,99.7,5.22e+04
+H-IR1000AHR,heat_source,"IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese",5000,442,0,0.2864,99.7,5.341e+04,0,0.9449,95.4,,9,0.2864,99.7,5.341e+04
+H-IR1500,heat_source,"IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled",3900,442,0,0.2269,99.8,5.56e+04,0,0.8858,97.62,,16,0.2269,99.8,5.56e+04
+H-IR2000,heat_source,"IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled",7600,442,0,0.2269,99.8,5.967e+04,0,0.4056,99.9,7.097e+04,8,0.2269,99.8,5.967e+04
+H-IPG500AC,heat_source,"IPG YLR-500-AC, used, air-cooled (500 W single-mode)",10500,884,0,0.8075,98.5,,0,0.9795,94.37,,0,0.8075,98.5,
+H-IPG1000,heat_source,"IPG YLR-1000, used, water-cooled",9900,442,0,0.3771,99.7,6.22e+04,0,0.9561,95.4,,0,0.3771,99.7,6.22e+04
+H-IPG2000,heat_source,"IPG YLR-2000, used, water-cooled",12000,442,0,0.2887,99.8,6.451e+04,0,0.4532,99.9,7.581e+04,0,0.2887,99.8,6.451e+04
+H-BLUE200,heat_source,"Blue 445 nm fiber-coupled diode laser, 200 W (RPMC RPK445 R6 class)",20313,442,0,0.7995,98.3,,0,0.9622,95.76,,0,0.7995,98.3,
+H-BLUE500,heat_source,"Blue 445-450 nm fiber-coupled diode laser, 500 W",50000,442,0,0.4449,99.5,1.119e+05,0,0.6599,98.9,,0,0.4449,99.5,1.119e+05
+H-BLUE1000,heat_source,"Blue 445-450 nm fiber-coupled diode laser, 1 kW",100000,442,0,0.3268,99.8,1.619e+05,0,0.4652,99.7,1.703e+05,0,0.3268,99.8,1.619e+05
+H-GREEN1000,heat_source,"Green 515 nm laser, 1 kW (TRUMPF TruDisk 1020 class)",250000,442,0,0.6455,99.2,3.289e+05,0,0.8268,97.9,,0,0.6455,99.2,3.289e+05
+F-COLDWIRE,feed,Cold-wire feeder (TIG wire or off-axis laser wire),1700,534,0,0.3268,99.8,3.367e+04,0,0.5488,99,6.801e+04,0,0.3268,99.8,3.367e+04
+F-MIGWIRE,feed,"MIG/CMT wire feeder, part of the welding package",0,322,19,0.02275,99.8,3.246e+04,22,0.1574,99.9,3.545e+04,0,0.02275,99.8,3.246e+04
+F-POW1,feed,1 commercial powder feeder (Chinese disc or scraper type),8000,1418,0,0.2269,99.8,6.601e+04,0,0.4056,99.9,7.647e+04,0,0.2269,99.8,6.601e+04
+F-POW2,feed,"2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class)",12000,1418,0,0.2269,99.8,7.041e+04,0,0.4056,99.9,8.087e+04,36,0.2269,99.8,7.041e+04
+F-POW4,feed,4 commercial powder feeders (two dual-hopper units),24000,1418,0,0.2269,99.8,8.361e+04,0,0.4056,99.9,9.407e+04,0,0.2269,99.8,8.361e+04
+F-POW2LAB,feed,"Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots)",3000,1418,0,0.3236,99.7,6.051e+04,0,0.479,99.8,7.097e+04,14,0.3236,99.7,6.051e+04
+D-TIG,head,Machine TIG torch (water-cooled) + wire guide and mount,800,92,0,0.3861,99.3,3.367e+04,0,0.5488,99,6.801e+04,0,0.3861,99.3,3.367e+04
+D-MIG,head,"Machine MIG torch, straight neck (pulsed MIG; the CMT torch comes with CMT)",700,322,19,0.02275,99.8,3.246e+04,22,0.1574,99.9,3.545e+04,0,0.02275,99.8,3.246e+04
+D-PTA,head,"PTA powder torch mount, powder hoses and splitter (torch priced with the console)",800,368,0,0.5518,99.1,7.623e+04,0,0.8118,97.5,,4,0.5518,99.1,7.623e+04
+D-CNCOAX,head,"Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle)",5000,1768,0,0.2269,99.8,6.381e+04,0,0.4056,99.9,7.427e+04,42,0.2269,99.8,6.381e+04
+D-WCOAX,head,Western coaxial powder head (Fraunhofer ILT COAX / Precitec YC52 class),35000,1768,0,0.2269,99.8,9.681e+04,0,0.4056,99.9,1.073e+05,0,0.2269,99.8,9.681e+04
+D-LABNOZ,head,Lab-made coaxial nozzle + bought optics (QBH collimator and focus module),2000,1768,0,0.3877,99.6,6.051e+04,0,0.5245,99.7,7.097e+04,4,0.3877,99.6,6.051e+04
+D-OFFAXWIRE,head,Off-axis wire nozzle + laser optics (QBH welding head),3000,442,0,0.3268,99.8,5.22e+04,0,0.7255,98.4,,0,0.3268,99.8,5.22e+04
+M-UR12E,motion,The lab's UR12e (from a MiR250) on a fixed pedestal: fixturing and cable management only,2500,372,0,0.1952,99.5,3.741e+04,0,0.3382,99.5,4.04e+04,0,0.1952,99.5,3.741e+04
+M-CNCCONV,motion,Used benchtop CNC mill converted (head on the spindle mount),7000,1556,0,0.08806,99.7,3.741e+04,0,0.1995,99.9,4.04e+04,0,0.08806,99.7,3.741e+04
+M-LINKIT,motion,"Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",2500,2300,8,0.02275,99.8,3.246e+04,11,0.1574,99.9,3.545e+04,33,0.02275,99.8,3.246e+04
+M-PRECSTAGE,motion,"Precision motorized stages, XYZ (Zaber/Newport class)",13000,2300,11,0.02275,99.8,4.401e+04,11,0.1574,99.9,4.7e+04,17,0.02275,99.8,4.401e+04
+E-BOOTH,enclosure,Welding-curtain booth + fume arm with HEPA + local shielding (arc only),6000,238,5,0.1058,99.5,3.246e+04,6,0.2647,99.5,3.545e+04,3,0.1058,99.5,3.246e+04
+E-DIYBOX,enclosure,"DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",6500,2232,5,0.06681,99.6,3.301e+04,6,0.1739,99.8,3.6e+04,21,0.06681,99.6,3.301e+04
+E-DIYCHAMBER,enclosure,DIY sealed chamber with glove ports and a ppm O2 analyzer,11000,2232,4,0.04006,99.7,3.796e+04,6,0.1574,99.9,4.095e+04,15,0.04006,99.7,3.796e+04
+E-GLOVEBOX,enclosure,"Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",35000,1488,5,0.02275,99.8,6.436e+04,4,0.1574,99.9,6.735e+04,11,0.02275,99.8,6.436e+04
+E-ROBOTCELL,enclosure,"Class 1 walk-in robot cell (laser-rated walls, roof, interlocked door)",20000,338,0,0.4674,99.3,7.2e+04,0,0.8231,98.7,,0,0.4674,99.3,7.2e+04
+C-NONE,cooling,None / air,0,46,16,0.02275,99.8,3.246e+04,6,0.3027,99.5,3.545e+04,0,0.02275,99.8,3.246e+04
+C-PHX,cooling,Brazed-plate heat-exchanger loop on building chilled water (no chiller),4750,5672,0,0.02275,99.8,3.769e+04,0,0.1574,99.9,4.068e+04,46,0.02275,99.8,3.769e+04
+C-RAD,cooling,Closed-loop torch cooler with air radiator (no compressor),800,810,3,0.02275,99.8,3.367e+04,16,0.1574,99.9,3.633e+04,4,0.02275,99.8,3.367e+04
+S-NONE,safety,No safety package (shown so the gate's failure is on record),0,0,0,,,,0,,,,0,,,
+S-ARC,safety,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",4884,374,19,0.02275,99.8,3.246e+04,22,0.1574,99.9,3.545e+04,4,0.02275,99.8,3.246e+04
+S-LASER,safety,"Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP",10946,2704,0,0.2269,99.8,5.22e+04,0,0.4056,99.9,7.097e+04,46,0.2269,99.8,5.22e+04
+S-ARC-ROBOT,safety,Arc basics + robot guarding (safety scanner tied to the UR12e and the arc stop),9384,408,0,0.02275,99.8,3.741e+04,0,0.1574,99.9,4.04e+04,0,0.02275,99.8,3.741e+04
+S-LASER-ROBOT,safety,Laser Class 1 kit + robot guarding,15446,3042,0,0.2269,99.8,5.715e+04,0,0.4056,99.9,7.592e+04,0,0.2269,99.8,5.715e+04
+P-NONE,preheat,No substrate preheat,0,3264,10,0.07161,99.8,3.246e+04,16,0.1574,99.9,3.586e+04,42,0.07161,99.8,3.246e+04
+P-HEAT400,preheat,"400 C heater plate (cartridge heaters, steel plate, PID, insulation)",900,3264,9,0.02275,99.8,3.545e+04,6,0.1574,99.9,3.545e+04,8,0.02275,99.8,3.545e+04
