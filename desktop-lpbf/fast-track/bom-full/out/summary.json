@@ -1,22 +1,22 @@
 {
- "rows": 545,
- "lines": 708,
+ "rows": 544,
+ "lines": 707,
  "totals": {
   "FT-0": {
-   "shop": 53504.44,
-   "outside": 49841.64,
+   "shop": 53450.02,
+   "outside": 49787.22,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 68371.28,
-   "outside": 61677.5,
+   "shop": 68316.76,
+   "outside": 61622.98,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 75078.35,
-   "outside": 69503.56,
+   "shop": 75021.07,
+   "outside": 69446.28,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
@@ -38,44 +38,44 @@
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
   "unique_parts": 359,
-  "pieces": 1800,
-  "pieces_with_spares": 2057,
+  "pieces": 1804,
+  "pieces_with_spares": 2061,
   "length_rows": 51,
-  "services": 2,
+  "services": 1,
   "outside": {
    "unique_parts": 360,
-   "pieces": 1819,
-   "pieces_with_spares": 2076,
+   "pieces": 1823,
+   "pieces_with_spares": 2080,
    "length_rows": 37,
-   "services": 1
+   "services": 0
   }
  },
  "FT-1": {
   "unique_parts": 421,
-  "pieces": 1956,
-  "pieces_with_spares": 2255,
+  "pieces": 1959,
+  "pieces_with_spares": 2258,
   "length_rows": 59,
-  "services": 4,
+  "services": 3,
   "outside": {
    "unique_parts": 440,
-   "pieces": 1997,
-   "pieces_with_spares": 2296,
+   "pieces": 2000,
+   "pieces_with_spares": 2299,
    "length_rows": 41,
-   "services": 1
+   "services": 0
   }
  },
  "FT-1V": {
   "unique_parts": 411,
-  "pieces": 1939,
-  "pieces_with_spares": 2234,
+  "pieces": 1942,
+  "pieces_with_spares": 2237,
   "length_rows": 58,
-  "services": 2,
+  "services": 1,
   "outside": {
    "unique_parts": 421,
-   "pieces": 1968,
-   "pieces_with_spares": 2263,
+   "pieces": 1971,
+   "pieces_with_spares": 2266,
    "length_rows": 41,
-   "services": 1
+   "services": 0
   }
  },
  "top10_FT-1": [
@@ -101,7 +101,7 @@
    "qty": 125
   },
   {
-   "bom_id": "B0378",
+   "bom_id": "B0377",
    "description": "Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",
    "vendor": "",
    "part_number": "",
@@ -115,7 +115,7 @@
    "qty": 80
   },
   {
-   "bom_id": "B0376",
+   "bom_id": "B0375",
    "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
    "vendor": "AutomationDirect",
    "part_number": "DN-T12-A",
@@ -136,11 +136,11 @@
    "qty": 40
   },
   {
-   "bom_id": "B0053",
-   "description": "80/20 cut charge, 30-3030 cut to length (one cut a piece)",
+   "bom_id": "B0340",
+   "description": "80/20 cut charge, 30-3030 cut to length (one cut a piece: stand uprights and tie bars)",
    "vendor": "80/20 Inc.",
    "part_number": "30-3030 cut charge",
-   "qty": 26
+   "qty": 30
   },
   {
    "bom_id": "B0008",

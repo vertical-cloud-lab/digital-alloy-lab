@@ -4,8 +4,9 @@
 
 Every parts.csv row with a quantity in FT-0, FT-1 or FT-1V is matched to the BOM lines whose
 parts_csv_id names it (a line naming several rows splits its value evenly between them). Made parts
-(MK-nn) have no parts.csv rows: parts.csv prices them through F1 and F1t (stock) and F2b and F2d
-(shop time), so their lines are reported against a "made parts" row.
+(MK-nn) have no parts.csv rows: parts.csv prices them through F1 and F1t (stock, and F1's "seals,
+fasteners") and F2b and F2d (shop time). So a made part's hardware is reconciled against F1, and the
+made parts ordered finished (the outside route) against a "made parts, ordered finished" row.
 
 status:
   mapped           the row has BOM lines, at least one counted from the model
@@ -32,12 +33,23 @@ def fnum(v, d=0.0):
         return d
 
 
+def kit_of(pid: str, category: str) -> str:
+    """The parts.csv row a BOM line is reconciled against. A made part's own hardware (its screws, seals,
+    pins) belongs to F1, the kit row whose item reads "... plates, rod tube, seals, fasteners"; the made
+    parts ordered finished are the outside route, which parts.csv does not price."""
+    if pid.startswith("MK-"):
+        return "made parts, ordered finished" if category == "made part (outside)" else "F1"
+    if pid.lower() in ("none", "(none)", "-"):
+        return "build consumables"
+    return pid
+
+
 def main() -> None:
     pc = model.parts_csv()
     lv = list(csv.DictReader(open(model.OUT / "line-values.csv")))
     by = defaultdict(list)
     for r in lv:
-        ids = [i for i in re.split(r"[\s,;/+]+", r["parts_csv_id"]) if i] or ["(none)"]
+        ids = [kit_of(i, r["category"]) for i in re.split(r"[\s,;/+]+", r["parts_csv_id"]) if i] or ["build consumables"]
         for i in ids:
             by[i].append((r, 1.0 / len(ids)))
     out = []
@@ -55,8 +67,8 @@ def main() -> None:
             d[f"pcsv_low_{c}"] = round(q * fnum(p["unit_low"]), 2)
             d[f"pcsv_high_{c}"] = round(q * fnum(p["unit_high"]), 2)
             for route in ("shop", "outside"):
-                d[f"bom_{route}_{c}"] = round(sum(fnum(r[f"value_{c}"]) * w for r, w in ls
-                                                  if r["route"] in ("", route)), 2)
+                col = f"value_{c}" if route == "shop" else f"value_{c}_outside"
+                d[f"bom_{route}_{c}"] = round(sum(fnum(r[col]) * w for r, w in ls), 2)
         d["bom_lines"] = len(ls)
         d["bom_ids"] = " ".join(sorted({r["bom_id"] for r, _ in ls}))[:400]
         d["model_lines"] = sum(1 for r, _ in ls if r["count_from"] in ("model", "fab", "cable"))
@@ -74,15 +86,15 @@ def main() -> None:
     for i, ls in by.items():
         if i in seen:
             continue
-        key = "made parts (MK)" if i.startswith("MK-") else i
-        other[key].extend(ls)
+        other[i].extend(ls)
     for key, ls in sorted(other.items()):
         d = {"parts_csv_id": key, "group": "", "item": "BOM lines with no parts.csv row of that id", "vendor": "", "part_number": ""}
         for c in CFGS:
             d[f"pcsv_qty_{c}"] = 0
             d[f"pcsv_low_{c}"] = d[f"pcsv_high_{c}"] = 0
             for route in ("shop", "outside"):
-                d[f"bom_{route}_{c}"] = round(sum(fnum(r[f"value_{c}"]) * w for r, w in ls if r["route"] in ("", route)), 2)
+                col = f"value_{c}" if route == "shop" else f"value_{c}_outside"
+                d[f"bom_{route}_{c}"] = round(sum(fnum(r[col]) * w for r, w in ls), 2)
         d["bom_lines"] = len(ls)
         d["bom_ids"] = " ".join(sorted({r["bom_id"] for r, _ in ls}))[:400]
         d["model_lines"] = sum(1 for r, _ in ls if r["count_from"] in ("model", "fab", "cable"))
