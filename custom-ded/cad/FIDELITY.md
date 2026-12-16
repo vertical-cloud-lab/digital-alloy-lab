@@ -23,17 +23,23 @@ By the subsystems the brief names (goal: no D on the head, laser, stages, feeder
 
 **The goal is not met.** Only the laser is B. The head, the three ballscrew modules and the feeders are D because no part has been picked yet: the design notes give envelopes for them, and this run could not search for data sheets (the session's web-search budget was used up by the other workers; known URLs were fetched directly). The upgrade path is in the last column below.
 
+### Ballscrew modules against a maker's drawing
+
+The design names the FUYU FSL120 class for the X and Y modules. FUYU's drawing for the inline-motor FSL120 (B, [product page](https://www.fuyumotion.com/heavy-duty-compact-ball-screw-linear-axis-robot-arm-product/), drawing image listed under the vendor files below) gives a 120 mm wide body (136.5 mm with the limit sensors), 76 mm to the top of a 150 x 110 mm carriage, a body S + 225 mm long and S + 435 mm with the 86 mm stepper (128 mm long) and its 82 mm coupling housing, 1610 screw, 100 kg load, 200 mm/s, +-0.01 mm. For S = 300 mm the body is 525 mm and the whole module 735 mm. The model's envelope (710 x 120 x 80 mm, motors folded) matches the width and is 4 mm taller (an adapter plate, estimate).
+
+The length is the catch. The carriage sits 102 mm from the body's motor end at the start of its stroke, so at mid-stroke its center is 252 mm from the body's motor end, 462 mm from the back of the motor and 273 mm from the far end. Centered under the head, an inline-motor Y module would push its motor 87 mm through the front or back wall (the chamber gives 375 mm each side of Y 425), and the X module's motor 37 mm through a side wall (425 mm each side of X 500). So the design needs the folded-motor version (FUYU's side-mounted FSL80/120-X; its drawing was not read), which the model already assumes: with a fold housing of about 50 mm (estimate) the module reaches about 302 mm toward the motor end and 273 mm toward the other, inside the modeled 355 mm. The modules stay D until that drawing is read.
+
 ## Bought parts
 
 | Part | Subsystem | State | Grade | Source | To upgrade |
 |---|---|---|---|---|---|
 | Leveling feet (4) | frame | 1 | D | estimate | - |
-| Y ballscrew module (300 mm stroke) | motion | 2 | D | design P5 (710 x 120 x 80, estimate) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| Y carriage plate | motion | 2 | D | estimate | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| X ballscrew module (300 mm stroke) | motion | 2 | D | design P5 (710 x 120 x 80, estimate) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| X carriage / table top 250 x 250 | motion | 2 | D | design P5 (corner notched for P18) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| Y bellows covers | motion | 2 | D | design P5 (bellows covers) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| X bellows covers | motion | 2 | D | design P5 (bellows covers) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
+| Y ballscrew module (300 mm stroke) | motion | 2 | D | design P5 (710 x 120 x 80, estimate) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| Y carriage plate | motion | 2 | D | estimate | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| X ballscrew module (300 mm stroke) | motion | 2 | D | design P5 (710 x 120 x 80, estimate) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| X carriage / table top 250 x 250 | motion | 2 | D | design P5 (corner notched for P18) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| Y bellows covers | motion | 2 | D | design P5 (bellows covers) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| X bellows covers | motion | 2 | D | design P5 (bellows covers) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
 | Calcium-silicate insulation board | bed | 3 | D | design P6 | outline from the chosen part's data sheet |
 | Ceramic standoffs (4) | bed | 3 | D | design P6 | outline from the chosen part's data sheet |
 | Cartridge heaters 6 x 250 W (12.7 x 150) | bed | 3 | D | design P6 | outline from the chosen part's data sheet |
@@ -52,8 +58,8 @@ By the subsystems the brief names (goal: no D on the head, laser, stages, feeder
 | Powder hose, plate gland to ring | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
 | Plate gland (powder) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
 | Plate gland elbow (powder) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Z carriage plate | motion | 4 | D | estimate | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
-| Z ballscrew module (200 mm stroke) | motion | 4 | D | design P4 (120 x 90 x 480, estimate) | pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; then A |
+| Z carriage plate | motion | 4 | D | estimate | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
+| Z ballscrew module (200 mm stroke) | motion | 4 | D | design P4 (120 x 90 x 480, estimate) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
 | Bellows lower flange | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Fabric bellows (ID 220 / OD 300) | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Powder feeder 1 (disc, Ar carrier) | feed | 5 | D | design P7 (300 x 400 x 550, estimate) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
@@ -106,6 +112,14 @@ Frame posts (4), Frame rails, Chamber floor plate (10 mm steel), Chamber roof pl
 
 No login was used. Files are kept in `/tmp/vendor-cad/` on the runner only; re-fetch and check the sha256 to reproduce.
 
+- **FUYU FSL120 ball-screw module, parameter drawing (image linked from the product page).** https://cdnus.globalso.com/fuyumotion/%E5%8F%82%E6%95%B0%E5%9B%BE%E7%BA%B87.jpg
+
+  | File | sha256 |
+  |---|---|
+  | fsl120-drawing.jpg | `d84878c5dbf3ba3efb2ff92e8161612f946e302ae5e4f665e93ae3855b773735` |
+
+  Read 2026-12-16 from https://www.fuyumotion.com/heavy-duty-compact-ball-screw-linear-axis-robot-arm-product/ (no login). Dimensions used: see the module check above.
+
 - **UR10e/UR12e collision meshes (UR12e uses the UR10e meshes per config/ur12e/visual_parameters.yaml).** https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling/meshes/ur10e/collision
 
   | File | sha256 |
@@ -120,4 +134,4 @@ No login was used. Files are kept in `/tmp/vendor-cad/` on the runner only; re-f
 
   Measured extents (mm): base 190 x 190 x 99; shoulder 153 x 171 x 176; upper arm 153 x 175 x 749; forearm 116 x 125 x 676; wrist 1 94 x 115 x 124; wrist 2 94 x 125 x 100; wrist 3 89 x 49 x 97. The model's capsule radii (base 95, shoulder 75, elbow 60, upper arm 55, forearm and wrists 45) are within 2-3 mm of the housings; the upper-arm and forearm tubes are thinner than the end housings, which the shoulder and elbow capsules cover.
 
-Universal Robots' meshes carry UR's own terms for graphical documentation, so they stay out of the repo; the model's robot is built from the DH table and these radii.
+Universal Robots' meshes carry UR's own terms for graphical documentation, so they stay out of the repo; the model's robot is built from the DH table and these radii. FUYU's drawing is the maker's copyright and stays out too; the numbers above are read from it.

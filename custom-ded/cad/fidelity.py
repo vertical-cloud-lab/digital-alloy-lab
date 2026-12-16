@@ -17,8 +17,8 @@ META = json.loads((HERE / "out" / "parts.json").read_text())
 UPGRADE = {
     "head": "pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish "
             "drawings to buyers); then B or A",
-    "motion": "pick the module series (HIWIN KK, THK KR or a Chinese ballscrew module) and download its STEP; "
-              "then A",
+    "motion": "get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, "
+              "see the module check above), or pick another series with a STEP; then B or A",
     "feed": "PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one",
     "laser": "Raycus gives outline drawings in its user guide; a STEP would make it A",
     "lower": "outline from the chosen part's data sheet",
@@ -31,6 +31,11 @@ UPGRADE = {
 
 # Vendor files fetched for checks (never committed; kept in /tmp/vendor-cad)
 VENDOR = [
+    ("FUYU FSL120 ball-screw module, parameter drawing (image linked from the product page)",
+     "https://cdnus.globalso.com/fuyumotion/%E5%8F%82%E6%95%B0%E5%9B%BE%E7%BA%B87.jpg",
+     {"fsl120-drawing.jpg": "d84878c5dbf3ba3efb2ff92e8161612f946e302ae5e4f665e93ae3855b773735"},
+     "Read 2026-12-16 from https://www.fuyumotion.com/heavy-duty-compact-ball-screw-linear-axis-robot-arm-product/ "
+     "(no login). Dimensions used: see the module check above."),
     ("UR10e/UR12e collision meshes (UR12e uses the UR10e meshes per config/ur12e/visual_parameters.yaml)",
      "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling/meshes/ur10e/collision",
      {"base.stl": "8a214f3f650e703fa081bd4bd8b1caeb0667598bec22d8b0e572efb97d06e957",
@@ -70,6 +75,22 @@ def main():
           "are D because no part has been picked yet: the design notes give envelopes for them, and this run "
           "could not search for data sheets (the session's web-search budget was used up by the other workers; "
           "known URLs were fetched directly). The upgrade path is in the last column below.", "",
+          "### Ballscrew modules against a maker's drawing", "",
+          "The design names the FUYU FSL120 class for the X and Y modules. FUYU's drawing for the inline-motor "
+          "FSL120 (B, [product page](https://www.fuyumotion.com/heavy-duty-compact-ball-screw-linear-axis-robot-arm-product/), "
+          "drawing image listed under the vendor files below) gives a 120 mm wide body (136.5 mm with the limit "
+          "sensors), 76 mm to the top of a 150 x 110 mm carriage, a body S + 225 mm long and S + 435 mm with the "
+          "86 mm stepper (128 mm long) and its 82 mm coupling housing, 1610 screw, 100 kg load, 200 mm/s, +-0.01 mm. "
+          "For S = 300 mm the body is 525 mm and the whole module 735 mm. The model's envelope (710 x 120 x 80 mm, "
+          "motors folded) matches the width and is 4 mm taller (an adapter plate, estimate).", "",
+          "The length is the catch. The carriage sits 102 mm from the body's motor end at the start of its stroke, "
+          "so at mid-stroke its center is 252 mm from the body's motor end, 462 mm from the back of the motor and "
+          "273 mm from the far end. Centered under the head, an inline-motor Y module would push its motor 87 mm "
+          "through the front or back wall (the chamber gives 375 mm each side of Y 425), and the X module's motor "
+          "37 mm through a side wall (425 mm each side of X 500). So the design needs the folded-motor version "
+          "(FUYU's side-mounted FSL80/120-X; its drawing was not read), which the model already assumes: with a "
+          "fold housing of about 50 mm (estimate) the module reaches about 302 mm toward the motor end and 273 mm "
+          "toward the other, inside the modeled 355 mm. The modules stay D until that drawing is read.", "",
           "## Bought parts", "",
           "| Part | Subsystem | State | Grade | Source | To upgrade |", "|---|---|---|---|---|---|"]
     for p in parts:
@@ -87,7 +108,8 @@ def main():
         L += ["  | File | sha256 |", "  |---|---|"] + [f"  | {k} | `{v}` |" for k, v in files.items()]
         L += ["", f"  {note}", ""]
     L += ["Universal Robots' meshes carry UR's own terms for graphical documentation, so they stay out of the "
-          "repo; the model's robot is built from the DH table and these radii.", ""]
+          "repo; the model's robot is built from the DH table and these radii. FUYU's drawing is the maker's "
+          "copyright and stays out too; the numbers above are read from it.", ""]
     (HERE / "FIDELITY.md").write_text("\n".join(L))
     print(dict(cnt))
 

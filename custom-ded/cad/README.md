@@ -73,7 +73,10 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
   laser 57, motion 45, head 29, bed 13. Bought parts use the design notes' masses; made parts are volume x
   density.
 - **Fidelity: B 12, D 58, M 31, A 0, C 0** ([FIDELITY.md](FIDELITY.md)). Only the laser is B among the head,
-  laser, stages and feeders; the goal of no D there is not met until those parts are picked.
+  laser, stages and feeders; the goal of no D there is not met until those parts are picked. FUYU's drawing of
+  the FSL120 module the design names shows that the inline-motor version (735 mm long for a 300 mm stroke, its
+  stroke off-center) would push its motor 87 mm through the chamber's front or back wall; the folded-motor
+  version is needed, as modeled.
 
 ## 1. The model
 
@@ -194,7 +197,8 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
 ## 6. Not done, or uncertain
 
 - **The head, stages and feeders are envelopes (grade D)**, as in the design notes: no part has been picked, and
-  this run's web-search budget was used up, so no new data sheets were found. The laser box is B (Raycus single-
+  this run's web-search budget was used up, so no new data sheets were found. The one maker drawing read, FUYU's
+  inline FSL120, rules out inline motors (see `FIDELITY.md`); the folded FSL120-X drawing was not read. The laser box is B (Raycus single-
   module family, via the notes); the 1 kW box itself may differ.
 - **Height 2,142 mm:** a straight head with the QBH on top needs the fiber to rise above the connector before it
   bends. At the top of the stroke the connector is at Z 1834, so even a 200 mm loop with a 50 mm strain relief
