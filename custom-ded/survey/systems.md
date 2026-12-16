@@ -25,7 +25,53 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
 
 ## Answer first
 
-PLACEHOLDER-ANSWER
+### What this adds to the PR 245 survey
+
+- **Research and lab-built systems** that deposited copper, with their components, stated costs and the failures they
+  reported (Section 1, 13 systems plus 11 cross-cutting lessons).
+- **A literature table of 67 copper DED results** across laser powder, laser wire, arc wire and plasma, 46 of them new
+  (Section 2 and `cu-ded-record.csv`). New since PR 245: IR laser DED of CuCrZr and GRCop-42 with power and density,
+  blue DED of pure Cu from 100 W to 3.5 kW, in-situ Cu-Al from two powders, and arc and laser-wire rows for pure Cu,
+  CuCrZr, NAB, Al-bronze and Si-bronze.
+- **Component prices for a lab build** (Section 3 and `component-prices.csv`): fiber, blue and green lasers, chillers,
+  coaxial nozzles and heads, powder feeders, arc and plasma sources, cold-wire feeders, cobot cells, gloveboxes, O2
+  monitors and laser safety, with an estimated bill of materials.
+- **A used-market snapshot** (Section 4 and `used-market.csv`) and the pages that blocked automated fetching
+  (Section 5), for a retry through the lab's tunnel.
+
+### The five most important findings
+
+1. **About 2 kW of IR covers every target alloy; the process window, not the power rating, is the constraint.**
+   CuCrZr reached 99.99% relative density by IR laser DED at 1.1-2 kW in open air with only coaxial shielding (Univ. of
+   Waterloo, a TruDisk 2000 on an ABB robot), which PR 245 listed as unproven. GRCop-42 reached 99.71% at 2.0 kW on a
+   self-built rig, and pure Cu about 99.9% at 2 kW (RRCAT). Both new studies found an upper edge: balling below 1.1 kW
+   and vaporization near 2 kW with little powder (CuCrZr); 98.5% at 1.5 kW and 96.2% at 2.5 kW (GRCop-42). Cu-rich
+   Cu-Ni needed a 250 °C substrate preheat even at 1.2-1.8 kW. So a build should aim for about 2 kW with fine power
+   control, bed preheat and a tilted head, not for more power or for blue [P → I].
+2. **The laser is now the cheap part; heads, feeders, atmosphere and safety set the cost.** 1-2 kW Chinese fiber
+   sources list at about $1,500-9,000 (MAX, Raycus, Reci) and complete 1.5 kW handheld welders, source and chiller
+   included, at $3,500-4,500, against $27,000-28,000 for an IPG LightWELD 1500 XC. Blue costs about $60-160 per watt at
+   100-200 W, nothing at 250 W or more has a public price, and green is quote-only. Western DED heads and feeders publish
+   no prices; Chinese ones run about $3,000-20,000 each. A purified glovebox is $23,500 or more against $5,500-7,500
+   unpurified, and a ppm O2 monitor about $5,000. **Estimated core cost of a 2 kW IR powder machine on the lab's own
+   robot: about $35,000-115,500 before motion and integration**, against $44,000-70,000 for a Chinese laser-head-feeder
+   kit and $300,000-1,200,000 all-in for the turnkey systems in PR 245 [D/V → I].
+3. **Arc wire is still the cheapest proven route for the naval alloys, and twin-wire feeding can vary composition.**
+   CMT and pulsed GMAW have made near-dense CuNi 70/30 and 90/10 and dense NAB at an estimated 2.9-4.8 kg/h, and up to
+   5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental $1,440/month), refurbished CMT sources
+   sell for $5,000-6,000, and cold-wire feeders cost $200-6,000. Twin-wire Cu + Al, CuSi3 + AlSi5 and Cu + Ni builds made
+   alloys in situ, but chemistry drifted between builds and spatter troubled Cu-Al. Wire still cannot use the
+   atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue) [P/V].
+4. **The failures that sink copper builds are known and cheap to design out.** Back reflection and hot nozzle tips
+   (tilt the head 10-15° and water-cool the tip with a thermocouple alarm); a powder stream wider than the spot (36%
+   capture at best with small blue spots, doubled by a top-hat beam); heat accumulation (99.6% at 1,000 mm³ fell to
+   94.1% at 8,000 mm³ at fixed parameters); oxidation (resistivity rose with power in open-air blue DED, and NiO on
+   elemental Ni powder caused porosity); liquid copper cracking steel substrates; and, in low-cost rigs, z-height drift
+   and HF arc-start interference [P].
+5. **Conductivity and build atmosphere are the record's blind spots, which a lab machine could fill.** Only 2 of the
+   67 rows report %IACS (CuCrZr WAAM, 79.0% after aging; CuCr30 laser DED, 43.9% as built), only one reports an O2 level
+   (a vendor chamber at 50 ppm), and no laser DED of CuNi 90/10 was found. A machine that logs O2 in ppm and measures
+   eddy-current %IACS on every coupon would make even routine builds publishable [P → I].
 
 ---
 
@@ -151,7 +197,55 @@ absence)
 
 ## 3. Component prices for a lab build
 
-PLACEHOLDER-S3
+`component-prices.csv` holds every price point with its vendor, model, specification, listed price, date seen (all
+2026-12-16), URL and evidence label. Western makers of DED heads and feeders (Precitec, FormAlloy, Powder Motion Labs,
+Oerlikon Metco, Medicoat, Commersald, WAAM3D) publish no prices, so for those components the cheapest public numbers come
+from Chinese and Indian marketplaces, which often show a teaser price for the smallest configuration.
+
+### 3.1 What each component costs
+
+Prices are rounded to the nearest $500 in this table; the CSV has the exact listings.
+
+| Component | Cheapest credible public price | Typical or Western price | Notes |
+|---|---|---|---|
+| **IR fiber source, 1-2 kW** (about 1070-1080 nm, multimode) | MAX MFSC-1500X, about $1,500 for 1-2 units [D] (may be a teaser price); Raycus RFL-C1000, $3,500-4,500 [D] | Raycus, MAX or Reci at 2 kW: $4,500-9,000 [D]; IPG YLR-1000 from a reseller, about $11,000 [D] | IPG lists no prices. A used 2020 IPG YLR-1000-K was offered at about $10,000 (Section 4) |
+| **Complete 1.5-2 kW handheld laser welder** (source, chiller, controls) | $3,500-4,500 (STYLECNC, Raycus or MAX source) [V] | IPG LightWELD 1500 XC, $27,000-28,000 new [V]; $21,000-24,500 used [D] | A cheap donor for a source and its chiller, though the handheld gun is not a DED head [I] |
+| **Chiller for 1-2 kW** | Hanli HL-1500, about $1,000 FOB China [D] | S&A CWFL-1500, about $2,000; CWFL-2000BN, $3,000-3,500 [D] | The study assumes building chilled water, which would replace this [I] |
+| **Blue diode, 450 nm** | 100 W, 100 µm fiber, $6,000 (about $60/W) [D] | RPMC RPK445 (BWT-built), 100-200 W, $15,500-20,500 (about $100-160/W) [D] | **Nothing at 250 W or more has a public price** (BWT, Laserline LDMblue, HanWei, Sintec, RPMC, Agiltron). Nuburu has restarted its laser business through its Lyocon purchase [N] |
+| **Green, 515-532 nm** | none | TRUMPF TruDisk 1020/2021/3022, quote only [V] | IPG's catalog green CW lasers are 200 W or less; no Chinese CW green price found |
+| **Coaxial nozzle or cladding head** | Unnamed Chinese 8 kW head, about $4,000 (search snippet) [D]; generic Chinese heads $3,000-15,000 (marketplace reference range) [D] | Creed Engineering (India), about $14,500 [D]; Precitec YC52, FormAlloy, Greenstone, Huirui: quote only | The Chinese heads with published specs are water cooled with a QBH fiber input [D] |
+| **Laser + head + feeder kit, no motion** | Suzhou Saijia (3 kW Raycus), $44,000-70,000 FOB China [D] | n/a | A turnkey-ish benchmark for the laser chain |
+| **Complete Chinese robotic cladding cell** | 3 kW system, $85,000 [D] | Whirling Machine LC-A016, $145,000-190,000 [D] | A 6 kW cell listed at $12,000-17,500 is implausible (a bait price) |
+| **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, Medicoat, Oerlikon: quote only [V] | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
+| **Pulse MIG / CMT source** | Fronius TPS 400i bare source, about $5,500 (UK, ex VAT) [D] | TPS 400i Standard package, about $9,500 [D]; **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D] | Fronius rents a TPS 400i for $1,440/month, plus $26/day for CMT [V]; used CMT sources $5,000-6,000 (Section 4) |
+| **AC/DC TIG source** | JASIC TIG 300P, about $500 (India) [D]; Fronius iWave 190i, $4,500 [D] | Miller Dynasty 300, $8,000; Dynasty 400, $12,500-22,000 [D] | |
+| **Cold-wire feeder** (TIG or laser wire) | $200-600 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
+| **Plasma** | Indian plasma welding sources, $500-9,500 (scope unverified) [D] | OTC Daihen WB-F300P, about $27,000 [D]; Commersald and WAAM3D: quote only [V] | Used plasma sources $2,500-8,500 (Section 4) |
+| **Cobot welding cell** | Vectis "Super DIY", $75,000 [V] | Vectis standard, $95,000-140,000 [V]; Hirebotics UR8 Long cobot welder, $105,000 [V]; Meltio robot cell "below 300,000 dollars" (2023) [N] | The lab already owns UR12e arms |
+| **Inert glovebox or enclosure** | Acrylic purge box (India), about $1,000 [D]; glove bag, about $500 [D] | Cleatech acrylic $5,500 or stainless $7,500, both without a purifier [V]; with a purifier to 10 ppm (India) about $23,500 [D]; Inert PureLab: quote only [V] | Used purified boxes $10,000-40,000 (Section 4) |
+| **O2 monitor** | Percent-level monitors, $500-3,000 [V] | ppm monitor (0-1000 ppm, ±50 ppm), about $5,000 [V] | ±50 ppm is marginal for a target under 100 ppm |
+| **Laser safety** | Eyewear $26-200; interlock switch $199 [V] | Polycarbonate or glass windows up to about $2,500; portable curtain enclosure $6,500; laser welding booth $11,500-15,000 [V] | |
+
+### 3.2 What the core of a lab-built machine would cost (estimate)
+
+A 2 kW IR blown-powder machine on one of the lab's UR12e arms, priced from the rows above. Motion, controls, CAM, fume
+extraction, integration labor and argon are not included. All figures are [I], summed from the listed prices.
+
+| Item | Low | High | Basis |
+|---|---|---|---|
+| 2 kW fiber source | $4,500 | $9,000 | Raycus, MAX or Reci listings |
+| Chiller | $0 (building chilled water) | $3,500 | S&A CWFL-2000BN |
+| Coaxial head with collimating and focusing optics | $3,000 | $15,000 | Chinese cladding heads |
+| Two powder feeders (for two-powder in-situ alloying) | $10,000 | $40,000 | 2 × the Chinese reference range |
+| Inert enclosure | $5,500 | $28,000 | Unpurified Cleatech box up to a used purified box |
+| ppm O2 monitor | $5,000 | $5,000 | Cleatech 0-1000 ppm |
+| Laser safety: curtain enclosure, windows, interlocks, eyewear | $7,000 | $15,000 | Rockwell Laser Industries and IPG listings |
+| **Total, before motion and integration** | **about $35,000** | **about $115,500** | |
+
+For comparison: a Chinese laser-head-feeder kit is $44,000-70,000, complete Chinese robotic cladding cells are
+$85,000-190,000, and PR 245 estimated $300,000-1,200,000 all-in for the turnkey systems it ranked. A wire-arc cell on the
+lab's own robot would need a pulse or CMT source ($5,500-25,000), one or two cold-wire feeders ($200-6,000 each),
+fume extraction and weld curtains, so roughly $10,000-35,000 before integration [I].
 
 ## 4. Used-market snapshot
 
@@ -163,4 +257,24 @@ PLACEHOLDER-S5
 
 ## 6. Method and limits
 
-PLACEHOLDER-S6
+- **Who did what.** One coordinating session and four parallel helpers (research builds; wire, arc and plasma
+  literature; laser prices; head, feeder, arc and glovebox prices) worked from WebSearch and WebFetch on public pages
+  between 21:08 and 22:50 UTC on 2026-12-16. Bibliographic details were checked against OpenAlex and Semantic Scholar
+  records by DOI.
+- **The search budget ran out early.** The session's shared web-search budget (200 searches across all helpers) was
+  used up at about 21:14 UTC. After that, only pages already found, DOI lookups and the reference lists of fetched papers
+  were used. Every "none found" in this file means "none found before the budget ran out", not "none exists". A
+  follow-up session with a fresh budget should search: plasma/PTA copper builds; UR or CRX cobot + CMT on Cu alloys;
+  open-source powder feeders run on Cu; IR laser DED of CuNi 90/10; Chinese powder-feeder and nozzle prices on pages
+  that need a browser.
+- **Prices.** About 15 price rows rest on a search-engine snippet because the page itself was blocked or has been
+  removed; each says so in its `notes`. Marketplace prices (Made-in-China, Alibaba, IndiaMART) are often teaser prices
+  for the lowest configuration; one complete 6 kW cladding cell at $12,000-17,500 is flagged as implausible. Prices in
+  other currencies were converted at the rate stated in the row (1 EUR ≈ 1.08-1.17 USD, 1 GBP ≈ 1.27 USD, 1 USD ≈
+  85 INR). Prices over $1,000 are rounded to the nearest $500 in prose; the CSVs keep the listed figures.
+- **Not done.** No vendor was contacted, no quote requested, no account created, and no login, proxy or tunnel was
+  used. No captcha or bot check was attempted; pages behind one are listed in Section 5.
+- **Literature caveats.** Several rows rest on abstracts only, because the publisher pages blocked fetching; four rows
+  (L22 parameters, L27, L28 and the review entries in Section 1) rest on the summaries in the review by Vahedi Nemani
+  et al. (https://doi.org/10.3390/jmmp8020054). The NAB density in W12 and the pure Cu density in W01 are estimates
+  derived in the row, not reported values.
