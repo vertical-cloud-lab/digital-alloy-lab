@@ -249,6 +249,13 @@ O += [
         "yes (with powder handling)", "estimate (quote only)",
         f"https://www.greenstone-tech.com/machinery-equipment/greenstone-gst-sf-series-high-precision-laser-powder-"
         f"feede (GST-SF2, quote only, via {SURVEY}); estimate from the single-feeder range", ""),
+    opt("F-POW2CN", "feed", "2 Chinese single-hopper disc feeders (0.5-1 L hoppers, Ar carrier, 0-10 V speed input)",
+        (6500, 6500, 12000), (2, 4, 8), 16, 0.2, "feed=powder",
+        dict(n_feeders=2, powder=True, diy=False, small_lot="fair: 2 x 0.5-1 L hoppers"),
+        "yes (with powder handling)", "listing (expected); high estimate",
+        "custom-ded/design/audit/bom_audited.csv line H03 (Shenzhen YC-Mech NTO disc feeder, $3,250 each, Alibaba "
+        "listing, read 2026-12-16; the design worker's audit); high: the F-POW2 range (estimate)",
+        "The design worker's CuDED-1 feeders. Lead from China (estimate)."),
     opt("F-POW4", "feed", "4 commercial powder feeders (two dual-hopper units)", (14000, 24000, 40000), (3, 6, 10),
         24, 0.4, "feed=powder", dict(n_feeders=4, powder=True, diy=False, small_lot="poor: 4 x 1.5-3 L hoppers"),
         "yes (with powder handling)", "estimate", "estimate: two F-POW2 units", ""),

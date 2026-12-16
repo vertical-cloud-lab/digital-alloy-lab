@@ -75,9 +75,9 @@ M_CNC = 0.95
 M_STAGE_HEAVY = 0.95
 M_COOL_CAP = 0.90                # heat load above the building loop's 5.6 kW cap
 ALT_BUDGET = 10000.0             # README: the lowest-risk dense option within this much of each pick
-CUDED1 = {"CuDED-1, commercial feeders": "IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400",
+CUDED1 = {"CuDED-1, commercial feeders": "IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400",
           "CuDED-1, lab-built feeder": "IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400",
-          "CuDED-1 on the atomizer panel": "IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM"}
+          "CuDED-1 on the atomizer panel": "IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM"}
 
 SHORT = {"H-": "", "F-": "", "D-": "", "M-": "", "E-": "", "C-": "", "S-": "", "P-": ""}
 
@@ -151,7 +151,7 @@ def tri_cdf(x, a, c, b):
 # ---------------------------------------------------------------------------------------------------------------
 # Compatibility
 # ---------------------------------------------------------------------------------------------------------------
-POWDER_FEEDS = {"F-POW1", "F-POW2", "F-POW4", "F-POW2LAB"}
+POWDER_FEEDS = {"F-POW1", "F-POW2", "F-POW2CN", "F-POW4", "F-POW2LAB"}
 LASER_POWDER_HEADS = {"D-CNCOAX", "D-WCOAX", "D-LABNOZ"}
 ENC_KIND = {"E-BOOTH": "booth", "E-TENT": "booth", "E-DIYBOX": "box", "E-DIYCHAMBER": "chamber", "E-GLOVEBOX": "glovebox",
             "E-SSGLOVEBOX": "ssglovebox", "E-ROBOTCELL": "robotcell"}
