@@ -71,8 +71,7 @@ PRs are cited by number.
 ## 2. Precedents
 
 Manual searches by three research passes (Edison was out of credit, 402), on 2026-12-16. "Search summary" marks a
-fact seen only in a search engine's summary because the page blocked the runner; treat those as unconfirmed. Full
-notes: [`precedents.md`](precedents.md).
+fact seen only in a search engine's summary because the page blocked the runner; treat those as unconfirmed. Full notes: [`precedents/machines.md`](precedents/machines.md) and [`precedents/literature.md`](precedents/literature.md).
 
 ### 2.1 Which machines feed from a rising dose chamber
 
