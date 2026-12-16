@@ -384,7 +384,8 @@ ROUTES.append(dict(
     src_resolution_rate=WILLIAMS,
     src_cost_power=(f"Fronius TransTig 170: 1 x 230 V, 16 A fuse, 2.7 kVA, 140 A at 100% ({TRANSTIG}); Miller Dynasty 210 "
                     f"175 A at 100% draws 12 A on 400 V single phase ({DYNASTY}); ESAB Rebel ({REBEL}) [V]; wall_power.py"),
-    notes=("TWI: Cu sheet 2-5 mm needs 120-300 A with 50 C preheat and Ar/75He; 6-10 mm 250-375 A, 100-200 C "
+    notes=("Fits one 231 V phase at 125-140 A, marginal at 150 A (TransTig 170: 2.7 kVA = 11.7 A at 140 A, 100% duty); "
+           "TWI: Cu sheet 2-5 mm needs 120-300 A with 50 C preheat and Ar + 75% He; 6-10 mm 250-375 A, 100-200 C "
            f"({TWI_CU}); keep the first ~45 mm as a sacrificial base or build on Cu, since Fe dilution lowers IACS near a steel plate"),
 ))
 

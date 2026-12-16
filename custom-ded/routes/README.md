@@ -270,7 +270,7 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
   - The 99.99% electrical wire in the enclosure gave a shiny, pore-free wall and **102% IACS** at 45 mm above the substrate.
   - The same wire under local shielding was porous and oxidized.
   - CW1860 welding wire (Sn 0.91, Si 0.41, Mn 0.38 wt%) was pore-free either way, but only **about 20% IACS**.
-  - Fe from the steel plate lowered conductivity near the base, so build on a Cu plate or treat the first few cm as sacrificial.
+  - Fe from the steel plate lowered conductivity near the base; the 102% was measured 45 mm up. Either plan about 45 mm of sacrificial height, or build on a Cu plate, which sinks more heat and needs more current or preheat for the first layers (estimate).
   - Layers were 1.92 mm with the electrical wire and 1.37 mm with the welding wire.
   - Rate: about 0.4-0.6 kg/h (my calculation).
 - **Thicker work.** TWI's guide for Cu sheet: 2-5 mm needs 120-300 A with 50 °C preheat and Ar with 75% He; 6-10 mm needs 250-375 A and 100-200 °C ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111)). Thick or wide Cu walls need more current or preheat than the 150 A thin wall did.
