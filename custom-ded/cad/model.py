@@ -903,6 +903,11 @@ def tcp_target(p_world, yaw):
 
 
 ROBOT_LINK_R = [95.0, 75.0, 55.0, 45.0, 45.0, 45.0]   # mm, link radii (estimate; footprint Ø190 from ur12e)
+# DH frame each link mesh is rigid with (standard DH: link i, ending at frame i's origin, moves with frame i)
+LINK_FRAME = {"base": 1, "shoulder": 1, "upper arm": 2, "elbow": 2, "forearm": 3, "wrist 1": 4, "wrist 2": 5,
+              "wrist 3": 6}
+ROBOT_YAW_REL = math.radians(270.0)   # tool yaw relative to the radial direction, chosen by checks.robot_reach
+ROBOT_BRANCH = (1, 1, 1)              # IK branch chosen by checks.robot_reach
 
 
 def robot_link_segments(q, Twb):
@@ -969,12 +974,14 @@ def robot_parts(q=None, dock=(0.0, 0.0, 0.0)):
         cylm.apply_transform(R)
         cylm.apply_translation((a + b) / 2)
         parts.append(Part(f"UR12e {nm}", "robot", COL["robot"], 8, None, mesh=cylm, mass=masses.get(nm, 0.0),
-                          grade="B", src="ur_dh (kinematics, link masses); link radii estimate"))
+                          grade="B", src="ur_dh (kinematics, link masses); link radii estimate",
+                          group=f"robot_frame_{LINK_FRAME[nm]}"))
     # head on the flange
     Tf = Twb @ ur_fk(q)
     hd = robot_head_mesh(Tf)
     for nm, mesh, col in hd:
-        parts.append(Part(nm, "robot", col, 8, None, mesh=mesh, mass=0.0, grade="D", src="design P3"))
+        parts.append(Part(nm, "robot", col, 8, None, mesh=mesh, mass=0.0, grade="D", src="design P3",
+                          group="robot_frame_6"))
     return parts
 
 
@@ -1009,22 +1016,55 @@ def robot_head_mesh(Tf):
     return out
 
 
+def robot_poses():
+    """A raster over the plate and ten layers of the 60 mm test wall, solved with the branch and tool yaw that
+    checks.robot_reach picked. For each pose: joint angles (deg) and the world 4x4 of DH frames 1-6. A link mesh
+    exported at the export pose moves to pose k by T_i(k) @ inv(T_i(export))."""
+    sys.path.insert(0, str(HERE))
+    import checks as C
+    Twb = T_world_base()
+    Tbw = np.linalg.inv(Twb)
+    pc = RV["plate_c"]
+    radial = math.atan2(pc[1] - RV["base"][1], pc[0] - RV["base"][0])
+    yaw = radial + ROBOT_YAW_REL
+    path = []
+    for i, v in enumerate(np.linspace(-60, 60, 7)):                   # serpentine over the plate (5 mm above it)
+        us = np.linspace(-60, 60, 9) if i % 2 == 0 else np.linspace(60, -60, 9)
+        path += [(pc[0] + u, pc[1] + v, RV["sub_top"] + 5, "plate raster") for u in us]
+    for layer in range(10):                                           # wall layers, 4 mm each
+        us = np.linspace(-30, 30, 7) if layer % 2 == 0 else np.linspace(30, -30, 7)
+        path += [(pc[0] + u, pc[1], RV["sub_top"] + 4 * (layer + 1), f"wall layer {layer + 1}") for u in us]
+    poses = []
+    for x, y, z, tag in path:
+        sols = C.ur_ik_branches(Tbw @ tcp_target(np.array([x, y, z]), yaw) @ np.linalg.inv(T_FT))
+        q = sols.get(ROBOT_BRANCH)
+        if q is None:
+            continue
+        Ts = [Twb @ T for T in ur_fk_all(q)]
+        poses.append({"tag": tag, "tcp_mm": [round(x, 1), round(y, 1), round(z, 1)],
+                      "q_deg": [round(math.degrees(v), 3) for v in q],
+                      "T_world_frames_1_6": [np.round(T, 4).tolist() for T in Ts[1:]]})
+    q0 = robot_home_working_pose(ROBOT_YAW_REL)
+    T0 = [np.round(Twb @ T, 4).tolist() for T in ur_fk_all(q0)[1:]]
+    return {"note": "UR12e on the MiR250; meshes in parts/ are at the export pose; frame i meshes move by "
+                    "T_i(pose) @ inv(T_i(export))", "export_pose_q_deg": [round(math.degrees(v), 3) for v in q0],
+            "export_pose_T_world_frames_1_6": T0, "branch": list(ROBOT_BRANCH),
+            "tool_yaw_deg_rel_radial": round(math.degrees(ROBOT_YAW_REL), 1), "poses": poses}
+
+
 def robot_home_working_pose(yaw=None):
     """IK at the plate center at standoff, choosing the elbow-up, wrist-out branch (see checks.robot)."""
     Twb = T_world_base()
     pc = RV["plate_c"]
     p = np.array([pc[0], pc[1], RV["sub_top"] + V("wall_h")])
-    yaw = 0.0 if yaw is None else yaw
+    radial = math.atan2(pc[1] - RV["base"][1], pc[0] - RV["base"][0])
+    yaw = radial + (ROBOT_YAW_REL if yaw is None else yaw)
     Tt = tcp_target(p, yaw)
     Tf = np.linalg.inv(Twb) @ Tt @ np.linalg.inv(T_FT)
-    sols = ur_ik(Tf)
-    best = None
-    for q in sols:
-        w = abs(np.linalg.det(ur_jacobian(q)))
-        if all(lo <= qq <= hi for qq, (lo, hi) in zip(q, UR_LIM)) and (best is None or w > best[0]):
-            if q[1] < 0:   # shoulder lifted (elbow up)
-                best = (w, q)
-    return best[1] if best else (sols[0] if sols else np.zeros(6))
+    sys.path.insert(0, str(HERE))
+    import checks as C
+    sols = C.ur_ik_branches(Tf)
+    return sols.get(ROBOT_BRANCH, next(iter(sols.values())) if sols else np.zeros(6))
 
 
 # ------------------------------------------------------------------------------------------------ meshing / export
@@ -1101,8 +1141,10 @@ def export(outdir=OUT):
         "transform_note": "every STL is in world mm at the home pose; transform is identity (row-major 4x4)",
         "parts": recs, "flex": flex,
         "robot_poses": "robot_poses.json (UR12e joint angles and per-link 4x4 transforms along a raster path)",
+        "robot_frames": "parts with motion_group robot_frame_i ride on DH frame i (see robot_poses.json)",
     }
     (outdir / "parts.json").write_text(json.dumps(meta, indent=1))
+    (outdir / "robot_poses.json").write_text(json.dumps(robot_poses(), indent=0))
     step_ok = None
     try:
         asm.save(str(outdir / "cuded1.step"))

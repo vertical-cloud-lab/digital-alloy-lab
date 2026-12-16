@@ -4487,7 +4487,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_1",
    "transform": [
     [
      1.0,
@@ -4537,7 +4537,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_1",
    "transform": [
     [
      1.0,
@@ -4570,13 +4570,13 @@
    "note": "",
    "bbox_mm": [
     [
-     2230.3,
-     79.6,
+     2224.6,
+     78.7,
      655.7
     ],
     [
-     2466.3,
-     336.7,
+     2415.2,
+     315.5,
      805.7
     ]
    ]
@@ -4587,7 +4587,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_2",
    "transform": [
     [
      1.0,
@@ -4620,14 +4620,14 @@
    "note": "",
    "bbox_mm": [
     [
-     2335.1,
-     83.7,
-     722.7
+     2289.2,
+     63.3,
+     703.3
     ],
     [
-     2520.9,
-     238.7,
-     1344.9
+     2684.5,
+     236.7,
+     1288.5
     ]
    ]
   },
@@ -4637,7 +4637,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_2",
    "transform": [
     [
      1.0,
@@ -4670,14 +4670,14 @@
    "note": "",
    "bbox_mm": [
     [
-     2340.6,
-     141.4,
-     1276.8
+     2547.5,
+     155.9,
+     1201.1
     ],
     [
-     2525.3,
-     340.2,
-     1396.8
+     2698.3,
+     337.5,
+     1321.1
     ]
    ]
   },
@@ -4687,7 +4687,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_3",
    "transform": [
     [
      1.0,
@@ -4720,14 +4720,14 @@
    "note": "",
    "bbox_mm": [
     [
-     2373.1,
-     263.0,
-     1191.6
+     2585.6,
+     271.9,
+     956.3
     ],
     [
-     2905.0,
-     626.8,
-     1381.1
+     3125.7,
+     466.3,
+     1300.9
     ]
    ]
   },
@@ -4737,7 +4737,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_4",
    "transform": [
     [
      1.0,
@@ -4770,14 +4770,14 @@
    "note": "",
    "bbox_mm": [
     [
-     2822.7,
-     448.7,
-     1190.8
+     3051.1,
+     280.6,
+     951.1
     ],
     [
-     2988.7,
-     644.4,
-     1280.8
+     3175.6,
+     469.7,
+     1041.1
     ]
    ]
   },
@@ -4787,7 +4787,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_5",
    "transform": [
     [
      1.0,
@@ -4820,14 +4820,14 @@
    "note": "",
    "bbox_mm": [
     [
-     2905.0,
-     426.5,
-     1116.0
+     3086.6,
+     245.0,
+     996.1
     ],
     [
-     2995.0,
-     516.6,
-     1235.8
+     3176.6,
+     335.0,
+     1116.0
     ]
    ]
   },
@@ -4837,7 +4837,7 @@
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_6",
    "transform": [
     [
      1.0,
@@ -4870,13 +4870,13 @@
    "note": "",
    "bbox_mm": [
     [
-     2905.0,
-     355.0,
+     3015.0,
+     245.0,
      1071.0
     ],
     [
-     2995.0,
-     471.6,
+     3131.6,
+     335.0,
      1161.0
     ]
    ]
@@ -4887,7 +4887,7 @@
    "subsystem": "robot",
    "color": "#c8a04a",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_6",
    "transform": [
     [
      1.0,
@@ -4937,7 +4937,7 @@
    "subsystem": "robot",
    "color": "#b87333",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_6",
    "transform": [
     [
      1.0,
@@ -4987,7 +4987,7 @@
    "subsystem": "robot",
    "color": "#9aa3ab",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_6",
    "transform": [
     [
      1.0,
@@ -5037,7 +5037,7 @@
    "subsystem": "robot",
    "color": "#5a6570",
    "state": 8,
-   "motion_group": "static",
+   "motion_group": "robot_frame_6",
    "transform": [
     [
      1.0,
@@ -5070,13 +5070,13 @@
    "note": "",
    "bbox_mm": [
     [
-     2890.0,
-     335.0,
+     2995.0,
+     230.0,
      1056.0
     ],
     [
-     3010.0,
-     355.0,
+     3015.0,
+     350.0,
      1176.0
     ]
    ]
@@ -5114,5 +5114,6 @@
    "file": "parts/flex-main-powder-hose-z200.stl"
   }
  ],
- "robot_poses": "robot_poses.json (UR12e joint angles and per-link 4x4 transforms along a raster path)"
+ "robot_poses": "robot_poses.json (UR12e joint angles and per-link 4x4 transforms along a raster path)",
+ "robot_frames": "parts with motion_group robot_frame_i ride on DH frame i (see robot_poses.json)"
 }

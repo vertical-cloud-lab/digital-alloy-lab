@@ -669,7 +669,7 @@ def robot_reach(n=7):
             "nominal": nominal, "docks": results, "docks_good": n_good, "docks_total": len(results),
             "max_plate_shift_mm": round(max(shifts), 1), "docking_margin_same_program": margin,
             "ik_fk_roundtrip_bad_of_500": bad, "seconds": round(time.time() - t0, 1),
-            "q_nominal_center_deg": [round(math.degrees(v), 1) for v in M.robot_home_working_pose(yaw0)]}
+            "q_nominal_center_deg": [round(math.degrees(v), 1) for v in M.robot_home_working_pose(yaw0 - radial)]}
 
 
 def robot_raster_poses():
