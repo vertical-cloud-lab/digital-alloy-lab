@@ -23,7 +23,7 @@ applies the audit (see "How to apply").
   and the head, power meter, MFCs, window and steppers cost less.
 - **Biggest surprises:**
   1. **The ppm O2 analyzer is the big miss.** A trace analyzer with a listed price costs about $3,500 (JK-210T,
-     Alibaba, add-to-cart) to $5,500 (PureAire 0-1000 ppm, maker's store), not the estimated $1,200. Meters at
+     Alibaba, add-to-cart) to $5,500 (PureAire 0-1000 ppm, maker's store), not the BOM estimate of about $1,000. Meters at
      $200-350 exist on Alibaba, but their listings don't state outputs or relays.
   2. **The laser-safety window is not OD 8+ at the laser's wavelength.** The P5P21's page gives OD 8+ at
      1,065-1,075 nm but OD 7+ at 1,075-1,081 nm and OD 6+ at 1,081-1,090 nm; the Raycus laser is 1,080 nm. The
@@ -35,12 +35,12 @@ applies the audit (see "How to apply").
      analyzer) total about $16,500 as listed (FOB). At the BOM's own 25 % duty assumption (line L02, which covers
      only the laser) that is about $4,000 more (estimate), plus freight.
   5. **Real MFCs cost less than the "Chinese MFC" estimate.** Alicat's BASIS controllers are $405 (10 SLPM) and
-     $461 (50 SLPM) on Alicat's store, $1,271 for the three, with argon calibrations; the MC series is $1,705-2,201
+     $461 (50 SLPM) on Alicat's store, about $1,500 for the three, with argon calibrations; the MC series is about $1,500-2,000
      each.
   6. Smaller ones: McMaster has no 250 W cartridge heater 6 in. long at 240 V (3-1/2 in. at $56.60 each, about
      four times the generic estimate); Duda sells the B3-12A only up to 40 plates ($108.96), so a 60-plate unit has
      to come from elsewhere; the Victor two-stage CGA 580 regulator is $474.10; Thorlabs' thermal sensors stop at
-     200 W, while Edmund Optics lists Coherent's water-cooled PM3K+ (3 kW) at $3,655 before a meter, which supports
+     200 W, while Edmund Optics lists Coherent's water-cooled PM3K+ (3 kW) at about $3,500 before a meter, which supports
      the power meter's $5,000 high case.
 - **What stayed blocked:** Made-in-China and Kele showed Cloudflare checks through the lab Pi; Amazon showed a notice
   that access by an unauthorized AI agent violates its Conditions of Use, so no Amazon result is used and Amazon was
