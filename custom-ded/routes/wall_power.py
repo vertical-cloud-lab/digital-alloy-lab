@@ -57,16 +57,17 @@ ROUTES = {
     "LP-DED-green":    ("laser", "green", 1.0, 0.5, "Cu 1 kW estimate; CuNi/NAB 0.5 kW estimate"),
     "LW-DED-IR-multi": ("laser", "ir_diode", 1.2, 1.2, "Meltio M450 1.2 kW; Cu not validated"),
     "LW-DED-blue":     ("laser", "blue_diode", 1.0, 1.0, "Meltio M600 1.0 kW blue"),
-    "LHW-IR":          ("laser", "ir_fiber", 9.0, 9.0, "Penn State 9 kW hot-wire NAB; +1.5 kW hot-wire supply estimate"),
+    "LHW-IR":          ("laser", "ir_fiber", 9.0, 9.0, "Penn State 9 kW hot-wire NAB (Hatala 2024); +0.5 kW hot-wire supply estimate"),
     "GTAW-cold":       ("arc", None, (250, 15), (150, 13), "Cu 250 A x 15 V estimate; CuNi/NAB 150 A x 13 V estimate"),
-    "GTAW-hot":        ("arc", None, (250, 15), (150, 13), "as GTAW-cold + 1.5 kW hot-wire supply estimate"),
+    "GTAW-hot":        ("arc", None, (250, 15), (150, 13), "as GTAW-cold + 0.5 kW hot-wire supply estimate"),
     "GMAW-pulsed":     ("arc", None, (220, 24), (160, 22), "estimate"),
     "CMT":             ("arc", None, (180, 17), (130, 14), "estimate"),
     "PTA-powder":      ("arc", None, (250, 28), (120, 26), "Cu 250 A estimate; CuNi/NAB small bead 120 A estimate (Kucita used 165-220 A)"),
     "uPTA-powder":     ("arc", None, (50, 22), (40, 22), "Micro GAP 50 DC range 0.5-50 A; voltage estimate"),
     "PTA-wire":        ("arc", None, (250, 28), (150, 26), "estimate"),
 }
-EXTRA_KW = {"LHW-IR": 1.5, "GTAW-hot": 1.5}
+# hot-wire supply: Hatala et al. 2024 ran 100 A x 2.26 V (0.23 kW) on the NAB wire; 0.5 kW with losses, estimate
+EXTRA_KW = {"LHW-IR": 0.5, "GTAW-hot": 0.5}
 
 
 def main():
