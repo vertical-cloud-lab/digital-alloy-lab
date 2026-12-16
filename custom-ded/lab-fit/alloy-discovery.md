@@ -41,8 +41,8 @@ says so. Section 9 lists the lookups still to do.
    - The best 4-feeder set is Cu, Monel 400, Al-50Cu and an Fe-Mn premix. It reaches **40 %** of the box, with Fe and
      Mn locked together.
    - Five feeders (Cu, Monel 400, Al-50Cu, Fe and Cu-30Mn) reach **100 %** (model, Section 4).
-   - The Utah MX-Lab's six hoppers and FormAlloy's 16-hopper Alloy Development Feeder are enough. The four feeders
-     on Mines' X2 are not (PR 245 survey).
+   - An MX-Lab fitted with its maximum of six hoppers, or FormAlloy's 16-hopper Alloy Development Feeder, has
+     enough. A 4-feeder machine such as Mines' X2 does not (hopper counts from the PR 245 survey).
 3. **Don't feed elemental Ni.** Blended elemental Cu and Ni gave porosity (Karnati et al. 2019) and about 50 µm
    unmelted Ni particles at 800 W (Williams et al. 2025) [P]. Feed Ni as a Cu-Ni master such as Monel 400 or C71500.
    The rePOWDER cannot melt either one with margin (`feedstock.md`), so **the Ni carrier is bought.** The atomizer
@@ -94,7 +94,7 @@ says so. Section 9 lists the lookups still to do.
 
 | System | What was made | Feedstock and process | Composition check | Lesson for this lab | Source |
 |---|---|---|---|---|---|
-| Cu-Ni | 2 mm thin walls, 40 layers of one blend and then 40 of the other, with ramped duty cycle at the interface | Gas-atomized Cu blended with Delero-22 (Ni-2.5Si-1.4B); 100/0 and 30/70 blends; 1 kW fiber, 2 mm spot, 500 mm/min, about 15 g/min | Standardless EDS line scans: deposits "within 4 wt.% … from as-blended compositions" | The Ni-Si-B carrier deoxidizes but leaves silica inclusions. Capture efficiency was lower for the Cu-rich blend. | Karnati et al., *Metals* 9 (2019) 287, [10.3390/met9030287](https://doi.org/10.3390/met9030287) [P] |
+| Cu-Ni | 2 mm thin walls, 40 layers of one blend and then the other, with the duty cycle ramped over the first four layers at the interface | Gas-atomized Cu blended with Delero-22 (Ni-2.5Si-1.4B); 100/0 and 30/70 blends; 1 kW fiber, 2 mm spot, 500 mm/min, about 15 g/min | Standardless EDS line scans: deposits "within 4 wt.% … from as-blended compositions" | The Ni-Si-B carrier deoxidizes but leaves silica inclusions. Capture efficiency was lower for the Cu-rich blend. | Karnati et al., *Metals* 9 (2019) 287, [10.3390/met9030287](https://doi.org/10.3390/met9030287) [P] |
 | Cu-Ni | Cu-Ni alloys from blended powders | Elemental Cu with elemental Ni, or with Ni-Si-B | n/a | Elemental Ni gave gas and shrinkage porosity (as summarized by the PR 245 survey; abstract not retrievable today) | Karnati, Liou, Newkirk, *Int. J. Adv. Manuf. Technol.* 103 (2019) 239, [10.1007/s00170-019-03553-0](https://doi.org/10.1007/s00170-019-03553-0) [P] |
 | Cu-Ni | Cu65Ni35 single tracks on 316L | Elemental Cu (Metco 55) and Ni (Metco 56C-NS), tumbled 8 h; 800 W, Precitec YC50 head on a Comau robot | EDS, EBSD | About 50 µm unmelted Ni particles at under 100 J/mm, large pores, Fe pickup from the substrate; window near 4,000 ± 500 kJ/g energy-to-mass | Williams et al., *J. Manuf. Mater. Process.* 9 (2025) 170, [10.3390/jmmp9060170](https://doi.org/10.3390/jmmp9060170) [P] |
 | Cu-Al, Cu-Sn, Cu-Cr bronzes with steel | Graded and alternating-layer Cu-Fe structures | Tin, aluminum and chromium bronzes (89-99 wt% Cu) blended 1:1 and 3:1 with 316L. The survey gives 308-500 W average on an InssTek MX-1000. | n/a | Al-bronze:316L 1:1 reached about 876 MPa UTS, and Cr-bronze:steel 294-463 MPa. Pure Sn-bronze layers printed poorly (survey). | Makarenko et al., [arXiv 2110.00103](https://arxiv.org/abs/2110.00103) (2021) [PP] |
@@ -296,7 +296,8 @@ The master compositions are mid-spec values, listed in the script. The C70600 mi
   15 g/min at 1 kW [P].
 - The beam is on 60 % of the time on pads and 70 % on walls.
 - A 60 s purge per composition change on pads, and a 30 g heel per hopper per campaign of 40 compositions on
-  4 feeders.
+  4 feeders. `feedstock.md` uses a 2 min purge at 2 g/min (4 g) for its single builds, against 6 g here at the
+  higher total feed. Both are estimates, and both give about 41-42 g of powder per pad at 50 % CE.
 - 6.5 productive hours in an 8 h day, and 0.75 h to change a plate.
 - 20 pads of 15 × 15 × 8 mm per plate; the graded wall is 60 × 10 × 40 mm with 10 steps.
 - CuNi density 8.94 g/cm³. NAB-rich compositions need 0.86 times the powder.
@@ -343,7 +344,8 @@ The master compositions are mid-spec values, listed in the script. The C70600 mi
    the in-situ pads to check the mixing route.
 6. **Before the custom machine exists:**
    - Mines' 4-feeder FormAlloy X2 can run the 2-, 3- or 4-feeder sets.
-   - Utah's 6-hopper MX-Lab could run the 5-feeder set, within its power limit (PR 245 survey).
+   - Utah's MX-Lab could run the 5-feeder set if it has five or more of its up-to-six hoppers fitted, within its
+     power limit (PR 245 survey).
 
 ## 9. Gaps and lookups still to do
 
