@@ -564,13 +564,35 @@ def _metrics(q):
             abs(a2 * math.cos(q[1]) + a3 * math.cos(q[1] + q[2]) + d5 * math.sin(q[1] + q[2] + q[3])))
 
 
+def seg_seg_clear(a, b, ra, c, d, rc, n=15):
+    s = np.linspace(0, 1, n)[:, None]
+    p = a + (b - a) * s
+    q = c + (d - c) * s
+    return float(np.min(np.linalg.norm(p[:, None, :] - q[None, :, :], axis=2))) - ra - rc
+
+
+def head_segments(q, Twb):
+    """The head on the flange as capsules: body (90 x 90 square -> radius 64 mm) from 60 to 420 mm above the tip,
+    then the QBH connector and the fiber's strain relief (radius 20 mm) to 580 mm above the tip."""
+    Tt = Twb @ M.ur_fk(q) @ M.T_FT
+    ax = Tt[:3, 2]
+    tip = Tt[:3, 3] - ax * 14.0
+    return [(tip - ax * 60, tip - ax * 420, 64.0), (tip - ax * 420, tip - ax * 580, 20.0)]
+
+
 def _clearance(q, Twb, obstacles):
     clear = math.inf
-    for a, b, r, nm in M.robot_link_segments(q, Twb):
+    segs = M.robot_link_segments(q, Twb)
+    for a, b, r, nm in segs:
         for on, bx in obstacles.items():
             if nm in ("base", "shoulder") and on in ("top module", "MiR250"):
                 continue
             clear = min(clear, seg_box_clear(a, b, r, bx))
+    for a, b, r, nm in segs:                      # the head and its fiber against the arm (self-collision)
+        if nm in ("wrist 2", "wrist 3"):
+            continue
+        for c0, c1, rc in head_segments(q, Twb):
+            clear = min(clear, seg_seg_clear(a, b, r, c0, c1, rc))
     return clear
 
 
@@ -622,7 +644,7 @@ def robot_reach(n=7):
     n_full = sum(1 for c in cands if c[0][0])
     # stage 2: clearance for the best kinematic candidates
     best = None
-    for sc, yaw, bid in cands[:6]:
+    for sc, yaw, bid in cands[:24]:
         rec = _eval(targets, Twb0, yaw, bid, obstacles, clear=True)
         key = (rec["good"], rec["min_clear"], rec["min_s5"])
         if best is None or key > best[0]:
@@ -639,6 +661,8 @@ def robot_reach(n=7):
 
     _, yaw0, bid0, rec0 = best
     nominal = summarize(rec0, yaw0, bid0)
+    nominal["matches_model_export"] = (abs(((yaw0 - radial) - M.ROBOT_YAW_REL + math.pi) % (2 * math.pi) - math.pi)
+                                       < 1e-6 and tuple(bid0) == tuple(M.ROBOT_BRANCH))
     # stage 3: each docking error with the nominal yaw and branch (the robot program does not change)
     docks = [(dx, dy, dyaw) for dx in (-10, 0, 10) for dy in (-10, 0, 10) for dyaw in (-1, 0, 1)]
     results = []
@@ -685,7 +709,8 @@ def robot_reach(n=7):
             "plate_center_from_base_mm": round(reach_r, 0), "base_Z": M.RV["base"][2],
             "substrate_top_Z": M.RV["sub_top"],
             "criteria": "all targets on one IK branch within joint limits (elbow +-180 deg), |sin q5| >= 0.1, "
-                        "|sin q3| >= 0.1, shoulder term >= 50 mm, link capsules >= 10 mm from table, heater, MiR",
+                        "|sin q3| >= 0.1, shoulder term >= 50 mm, link capsules >= 10 mm from table, heater, MiR and "
+                        "from the head and its fiber exit",
             "yaw_branch_candidates_meeting_kinematic_criteria": n_full,
             "nominal": nominal, "docks": results, "docks_good": n_good, "docks_total": len(results),
             "max_plate_shift_mm": round(max(shifts), 1), "docking_margin_same_program": margin,

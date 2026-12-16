@@ -914,7 +914,7 @@ ROBOT_LINK_R = [95.0, 75.0, 55.0, 45.0, 45.0, 45.0]   # mm, link radii (estimate
 # DH frame each link mesh is rigid with (standard DH: link i, ending at frame i's origin, moves with frame i)
 LINK_FRAME = {"base": 1, "shoulder": 1, "upper arm": 2, "elbow": 2, "forearm": 3, "wrist 1": 4, "wrist 2": 5,
               "wrist 3": 6}
-ROBOT_YAW_REL = math.radians(270.0)   # tool yaw relative to the radial direction, chosen by checks.robot_reach
+ROBOT_YAW_REL = math.radians(315.0)   # tool yaw relative to the radial direction, chosen by checks.robot_reach
 ROBOT_BRANCH = (1, 1, 1)              # IK branch chosen by checks.robot_reach
 
 
