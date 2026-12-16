@@ -232,7 +232,7 @@ def stage_run(args: argparse.Namespace) -> None:
     run = mb.run_eifn if args.family == "eifn" else mb.run_pkgfn
     res = run(args.seed, args.method, args, opt)
     res.update({"family": args.family, "method": args.method, "q": args.q, "nodes": args.nodes,
-                "truncated": cap["truncated"],
+                "truncated": cap["truncated"] or bool(res.get("truncated", False)),
                 "seed": args.seed, "f_star": opt["f"],
                 "settings": {k: v for k, v in vars(args).items() if k != "out"},
                 "total_seconds": time.perf_counter() - t0,
@@ -311,6 +311,17 @@ def main() -> None:
     r.add_argument("--fantasy-noise", default=str(mb.FANTASY_NOISE),
                    help="EIFN fantasy models: noise of the fantasies (standardized units), or 'fitted' "
                         "for the fitted noise (every fantasy run recorded before the fix)")
+    r.add_argument("--atomization-cost", type=float, default=200.0,
+                   help="lpbf: the cost of atomizing one powder (the file's 200; 20 for the one-tenth variant). "
+                        "pKGFN charges it in the powder group; a full evaluation's cost follows")
+    r.add_argument("--inner-local", type=int, default=128,
+                   help="lpbf pKGFN: sample_around_best points (sd --sab-sigma) in the inner maximum's set, "
+                        "besides --grid Sobol points and the recommendation")
+    r.add_argument("--rec-starts", type=int, default=3,
+                   help="lpbf: L-BFGS-B starts for the refined recommendation")
+    r.add_argument("--refine-rec", action="store_true",
+                   help="lpbf EIFN: also record the regret of the recommendation refined with L-BFGS-B "
+                        "(pKGFN always does)")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])

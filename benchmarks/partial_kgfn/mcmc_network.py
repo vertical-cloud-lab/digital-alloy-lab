@@ -860,14 +860,19 @@ def grid_value(
     active_input_indices: Sequence[Sequence[int]],
     X_grid: Tensor,
     batch_ndim: int,
+    objective=None,
 ) -> Tensor:
     """``max`` over ``X_grid`` of the mixture posterior mean of the final node.
 
     The mixture mean is the average over the configuration dimension (the last batch
     dimension) of the plug-in network means. Returns the leading batch shape (without
-    ``C``).
+    ``C``). ``objective(m, X_grid)``, if given, maps the plug-in node means ``m``
+    (``batch x G x K``) to the value maximized (``batch x G``), per configuration, before
+    the average over configurations: the LPBF network's process window, for example
+    (``pkgfn_lpbf.py``). ``None`` is the final node, as before.
     """
-    m = propagate_mean(node_models, dag, active_input_indices, X_grid, batch_ndim)[..., -1]
+    m = propagate_mean(node_models, dag, active_input_indices, X_grid, batch_ndim)
+    m = m[..., -1] if objective is None else objective(m, X_grid)
     return m.mean(dim=-2).max(dim=-1).values
 
 
