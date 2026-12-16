@@ -589,7 +589,26 @@ def write_meltpool(src):
     return len(keep)
 
 
+# Import duty and brokerage on lasers made in China: +25 % on the expected and high price; the low end assumes the
+# seller ships duty paid. Estimate, the same allowance as the design worker's custom-ded/design/bom.csv line L02
+# (the tariff on HTS 9013.20 was not checked).
+DUTY = 0.25
+DUTY_IDS = ["H-IR500", "H-IR1000", "H-IR1000AHR", "H-IR800AC", "H-IR1500", "H-IR2000"]
+
+
+def add_duty(rows):
+    for o in rows:
+        if o["option_id"] in DUTY_IDS:
+            o["cost_expected"] = int(round(o["cost_expected"] * (1 + DUTY), -1))
+            o["cost_high"] = int(round(o["cost_high"] * (1 + DUTY), -1))
+            o["status"] += "; + import duty (estimate)"
+            o["source_url"] += ("; expected and high include +25 % import duty and brokerage (estimate, as "
+                                "custom-ded/design/bom.csv L02)")
+    return rows
+
+
 def main():
+    add_duty(O)
     ap = argparse.ArgumentParser()
     ap.add_argument("--meltpool", default=str(DED / "sim" / "meltpool" / "process_windows.csv"))
     a = ap.parse_args()
