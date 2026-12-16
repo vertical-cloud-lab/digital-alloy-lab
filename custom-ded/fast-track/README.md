@@ -109,9 +109,9 @@ What the numbers say:
   machine with contingency, $58,500 expected with Facilities). The same machine in this model is the last lines of
   the answer above, at about $79,500 expected with commercial feeders. The difference is mostly three lines: this
   model's commercial two-hopper feeder is $12,000 expected (estimate) against two Chinese single-hopper disc feeders at
-  $5,000 there; its Class 1 laser kit is $11,000 expected (the safety worker's `controls-cost.csv`) against $4,644
+  $5,000 there; its Class 1 laser kit is $11,000 expected (the safety worker's `controls-cost.csv`) against about $4,500
   there; and facility work and approvals are $16,000 here (the field evaluation, and the safety worker's exhaust line
-  with a HEPA stage and spark arrestor) against $5,250 there. Both sets are estimates. With the lab-built feeder,
+  with a HEPA stage and spark arrestor) against about $5,500 there. Both sets are estimates. With the lab-built feeder,
   CuDED-1 comes to about $69,500 at risk 0.46, over the 0.4 ceiling, because a 1 kW source has a thinner melt-pool
   margin on NAB than 1.5 kW; the goal 3 pick takes the 1.5 kW source (the Chinese prices overlap). The Raycus
   source's 5.4 kW maximum input plus 1.6 kW for the rest of the machine (with the pump and the motion at the design
