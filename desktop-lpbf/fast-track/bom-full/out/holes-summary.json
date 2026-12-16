@@ -1,18 +1,14 @@
 {
- "holes": 1165,
- "holes_fastened": 277,
+ "holes": 1090,
+ "holes_fastened": 275,
  "holes_filled_by_other_parts": 215,
- "holes_empty": 673,
+ "holes_empty": 600,
  "holes_empty_in_made_parts": 183,
  "fasteners": 343,
  "fasteners_in_a_hole": 218,
  "fasteners_tslot": 55,
  "fasteners_no_hole": 70,
  "holes_by_pid": {
-  "B10": {
-   "holes": 24,
-   "empty": 24
-  },
   "B2": {
    "holes": 22,
    "empty": 0
@@ -62,16 +58,16 @@
    "empty": 0
   },
   "E4": {
-   "holes": 110,
-   "empty": 40
+   "holes": 68,
+   "empty": 0
   },
   "E7": {
    "holes": 12,
    "empty": 12
   },
   "G1b": {
-   "holes": 13,
-   "empty": 12
+   "holes": 7,
+   "empty": 6
   },
   "G2": {
    "holes": 6,
@@ -82,16 +78,16 @@
    "empty": 14
   },
   "G3b": {
-   "holes": 41,
-   "empty": 30
+   "holes": 39,
+   "empty": 28
   },
   "G5": {
    "holes": 2,
    "empty": 1
   },
   "G7": {
-   "holes": 57,
-   "empty": 43
+   "holes": 56,
+   "empty": 42
   },
   "H2b": {
    "holes": 8,

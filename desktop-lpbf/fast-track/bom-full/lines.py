@@ -135,16 +135,19 @@ def evaluate(line: dict, ctx: Context) -> tuple[dict, list[str], dict]:
             hit[cfg] = names
             tot = 0.0
             for n in names:
-                builds = ctx.cp[cfg][n]
-                b = max(builds, key=lambda k: int(builds[k]["n_solids"] or 0))
-                s = int(builds[b]["n_solids"] or 0)
-                ls = ctx.lsum.get((b, n)) or ctx.lsum.get(("*", n)) or [0.0]
-                env = {"s": s, "L": sum(ls), "Lmax": max(ls), "Lmin": min(ls)}
-                try:
-                    tot += float(eval(per, SAFE, env))
-                except Exception as e:  # noqa: BLE001
-                    errs.append(f"per {per!r}: {e}")
-                    break
+                # the part's largest count over the configuration's builds
+                best = None
+                for b, row in ctx.cp[cfg][n].items():
+                    s = int(row["n_solids"] or 0)
+                    ls = ctx.lsum.get((b, n)) or ctx.lsum.get(("*", n)) or [0.0]
+                    env = {"s": s, "L": sum(ls), "Lmax": max(ls), "Lmin": min(ls)}
+                    try:
+                        v = float(eval(per, SAFE, env))
+                    except Exception as e:  # noqa: BLE001
+                        errs.append(f"per {per!r} ({b}): {e}")
+                        continue
+                    best = v if best is None else max(best, v)
+                tot += best or 0.0
             q[cfg] = 0.0 if cf == "part-of" else tot
     elif cf == "fab":
         miss = _missing(line.get("match", ""), ctx.fab_ids)

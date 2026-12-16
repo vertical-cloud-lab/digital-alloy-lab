@@ -9,9 +9,9 @@ builds counts once, at its largest count. This follows parts.csv's FT0 / FT1 / F
 - FT-1V is S1 + FT-1V, plus S2's beam dump and its stand (L9, MK-31), which parts.csv counts for
   FT-1V too. The rest of S2 is the box, which FT-1V does not have.
 
-A part whose parts.csv row has a quantity of 0 for a configuration is dropped from it (L9b, the
-step-response fixture, is an option everywhere), and so is a made part named for the other
-enclosure (a "box" piece in FT-1V, a "cube" piece in FT-0 or FT-1).
+A part whose parts.csv row has a quantity of 0 in every configuration is an option and is dropped (L9b,
+the step-response fixture), and so is a made part named for the other enclosure (a "box" piece in
+FT-1V, a "cube" piece in FT-0 or FT-1).
 """
 from __future__ import annotations
 
@@ -43,11 +43,14 @@ def model_rows() -> list[dict]:
 
 
 def _qty0(pc: dict, pid: str, cfg: str) -> bool:
+    """An option parts.csv buys in no configuration (L9b). A row with a quantity in some configuration is
+    not dropped from the others: their builds draw what they need, under that id or not (FT-1's builds
+    draw G3 fittings although parts.csv prices FT-1's gas plumbing as G3b)."""
     r = pc.get(pid)
     if not r:
         return False
     try:
-        return float(r[PCOL[cfg]] or 0) == 0
+        return all(float(r[c] or 0) == 0 for c in PCOL.values())
     except ValueError:
         return False
 

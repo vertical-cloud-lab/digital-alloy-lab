@@ -1,28 +1,4 @@
 part,pid,hole,solid,dia,depth,axis,at,matched_by,filled_by,status
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,0,0,6.65,136.74,"[0.707, 0.0, -0.707]","[np.float64(-242.0), np.float64(-88.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,1,0,2.9,138.18,"[0.707, 0.0, -0.707]","[np.float64(-240.2), np.float64(-90.9), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,2,0,2.9,138.18,"[0.707, 0.0, -0.707]","[np.float64(-240.2), np.float64(-85.8), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,3,1,6.65,136.65,"[0.0, -0.707, 0.707]","[np.float64(-303.0), np.float64(-27.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,4,1,2.9,137.99,"[0.0, -0.707, 0.707]","[np.float64(-305.5), np.float64(-25.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,5,1,2.9,137.99,"[0.0, -0.707, 0.707]","[np.float64(-300.5), np.float64(-25.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,6,2,6.65,136.74,"[0.707, 0.0, -0.707]","[np.float64(-242.0), np.float64(178.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,7,2,2.9,138.18,"[0.707, 0.0, -0.707]","[np.float64(-240.2), np.float64(175.8), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,8,2,2.9,138.18,"[0.707, 0.0, -0.707]","[np.float64(-240.2), np.float64(180.9), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,9,3,6.65,136.74,"[-0.0, 0.707, 0.707]","[np.float64(-303.0), np.float64(117.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,10,3,2.9,138.18,"[-0.0, 0.707, 0.707]","[np.float64(-305.5), np.float64(115.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,11,3,2.9,138.18,"[-0.0, 0.707, 0.707]","[np.float64(-300.5), np.float64(115.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,12,4,6.65,136.65,"[0.707, -0.0, 0.707]","[np.float64(186.0), np.float64(-88.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,13,4,2.9,137.99,"[0.707, -0.0, 0.707]","[np.float64(184.2), np.float64(-90.9), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,14,4,2.9,137.99,"[0.707, -0.0, 0.707]","[np.float64(184.2), np.float64(-85.8), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,15,5,6.65,136.65,"[0.0, -0.707, 0.707]","[np.float64(247.0), np.float64(-27.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,16,5,2.9,137.99,"[0.0, -0.707, 0.707]","[np.float64(244.5), np.float64(-25.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,17,5,2.9,137.99,"[0.0, -0.707, 0.707]","[np.float64(249.5), np.float64(-25.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,18,6,6.65,136.65,"[0.707, -0.0, 0.707]","[np.float64(186.0), np.float64(178.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,19,6,2.9,137.99,"[0.707, -0.0, 0.707]","[np.float64(184.2), np.float64(175.8), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,20,6,2.9,137.99,"[0.707, -0.0, 0.707]","[np.float64(184.2), np.float64(180.9), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,21,7,6.65,136.74,"[-0.0, 0.707, 0.707]","[np.float64(247.0), np.float64(117.4), np.float64(-196.6)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,22,7,2.9,138.18,"[-0.0, 0.707, 0.707]","[np.float64(244.5), np.float64(115.6), np.float64(-194.8)]",,,empty
-"Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",B10,23,7,2.9,138.18,"[-0.0, 0.707, 0.707]","[np.float64(249.5), np.float64(115.6), np.float64(-194.8)]",,,empty
 "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",B5,0,0,6.81,4.0,"[0.0, 0.0, 1.0]","[np.float64(-354.2), np.float64(422.0), np.float64(-257.9)]",,,empty
 "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",B5,1,0,6.81,4.0,"[-0.377, 0.926, 0.0]","[np.float64(-349.3), np.float64(409.9), np.float64(-244.9)]",,,empty
 "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",B5,2,1,6.81,4.0,"[0.0, 0.0, 1.0]","[np.float64(-370.7), np.float64(382.9), np.float64(-257.9)]",,,empty
@@ -64,46 +40,6 @@ part,pid,hole,solid,dia,depth,axis,at,matched_by,filled_by,status
 "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",C6,3,0,7.14,3.18,"[1.0, 0.0, 0.0]","[np.float64(465.9), np.float64(354.5), np.float64(217.0)]",,,empty
 "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",C6,4,0,7.14,3.18,"[1.0, 0.0, 0.0]","[np.float64(465.9), np.float64(-104.0), np.float64(673.6)]",,,empty
 "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",C6,6,0,7.14,3.18,"[1.0, 0.0, 0.0]","[np.float64(465.9), np.float64(353.6), np.float64(673.6)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,0,0,6.65,136.65,"[0.707, 0.0, 0.707]","[np.float64(-219.5), np.float64(-150.8), np.float64(380.3)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,1,0,2.9,137.99,"[0.707, 0.0, 0.707]","[np.float64(-217.7), np.float64(-153.4), np.float64(378.5)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,2,0,2.9,137.99,"[0.707, 0.0, 0.707]","[np.float64(-217.7), np.float64(-148.3), np.float64(378.5)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,3,1,6.65,136.74,"[-0.707, -0.0, 0.707]","[np.float64(163.5), np.float64(-150.8), np.float64(380.3)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,4,1,2.9,138.18,"[-0.707, -0.0, 0.707]","[np.float64(161.7), np.float64(-153.4), np.float64(378.5)]",,,empty
-"Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",E4,5,1,2.9,138.18,"[-0.707, -0.0, 0.707]","[np.float64(161.7), np.float64(-148.3), np.float64(378.5)]",,,empty
-Gantry uprights,E4,0,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-292.5), np.float64(173.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,1,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(172.0), np.float64(215.9)]",,,empty
-Gantry uprights,E4,2,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-283.5), np.float64(173.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,3,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-294.4), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,4,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-292.5), np.float64(182.9), np.float64(215.9)]",,,empty
-Gantry uprights,E4,5,0,10.0,561.04,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,6,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-283.5), np.float64(182.9), np.float64(215.9)]",,,empty
-Gantry uprights,E4,7,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-281.6), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,8,0,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(184.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,9,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(227.5), np.float64(173.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,10,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(172.0), np.float64(215.9)]",,,empty
-Gantry uprights,E4,11,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(236.5), np.float64(173.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,12,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(225.6), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,13,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(227.5), np.float64(182.9), np.float64(215.9)]",,,empty
-Gantry uprights,E4,14,1,10.0,561.04,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,15,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(236.5), np.float64(182.9), np.float64(215.9)]",,,empty
-Gantry uprights,E4,16,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(238.4), np.float64(178.4), np.float64(215.9)]",,,empty
-Gantry uprights,E4,17,1,2.2,561.04,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(184.8), np.float64(215.9)]",,,empty
-Gantry uprights,E4,18,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-292.5), np.float64(-155.4), np.float64(119.9)]",,,empty
-Gantry uprights,E4,19,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(-157.2), np.float64(119.9)]",,,empty
-Gantry uprights,E4,20,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-283.5), np.float64(-155.4), np.float64(119.9)]",,,empty
-Gantry uprights,E4,21,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-294.4), np.float64(-150.8), np.float64(119.9)]",,,empty
-Gantry uprights,E4,22,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-292.5), np.float64(-146.3), np.float64(119.9)]",,,empty
-Gantry uprights,E4,24,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-283.5), np.float64(-146.3), np.float64(119.9)]",,,empty
-Gantry uprights,E4,25,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-281.6), np.float64(-150.8), np.float64(119.9)]",,,empty
-Gantry uprights,E4,26,2,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(-144.4), np.float64(119.9)]",,,empty
-Gantry uprights,E4,27,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(227.5), np.float64(-155.4), np.float64(119.9)]",,,empty
-Gantry uprights,E4,28,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(-157.2), np.float64(119.9)]",,,empty
-Gantry uprights,E4,29,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(236.5), np.float64(-155.4), np.float64(119.9)]",,,empty
-Gantry uprights,E4,30,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(225.6), np.float64(-150.8), np.float64(119.9)]",,,empty
-Gantry uprights,E4,31,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(227.5), np.float64(-146.3), np.float64(119.9)]",,,empty
-Gantry uprights,E4,33,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(236.5), np.float64(-146.3), np.float64(119.9)]",,,empty
-Gantry uprights,E4,34,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(238.4), np.float64(-150.8), np.float64(119.9)]",,,empty
-Gantry uprights,E4,35,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(-144.4), np.float64(119.9)]",,,empty
 120 mm fan blowing on the enclosure (E7) [frame],E7,0,0,4.3,25.55,"[-0.0, 1.0, -0.0]","[np.float64(-42.4), np.float64(237.2), np.float64(-32.4)]",,,empty
 120 mm fan blowing on the enclosure (E7) [frame],E7,1,0,4.3,25.55,"[-0.0, 1.0, -0.0]","[np.float64(62.4), np.float64(237.2), np.float64(-32.4)]",,,empty
 120 mm fan blowing on the enclosure (E7) [frame],E7,2,0,4.3,25.55,"[-0.0, 1.0, -0.0]","[np.float64(-42.4), np.float64(237.2), np.float64(72.4)]",,,empty
@@ -117,14 +53,8 @@ Gantry uprights,E4,35,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.flo
 120 mm fan blowing on the enclosure: finger guard,E7,2,14,4.3,1.6,"[-0.0, 1.0, -0.0]","[np.float64(62.4), np.float64(250.8), np.float64(-32.4)]",,,empty
 120 mm fan blowing on the enclosure: finger guard,E7,3,15,4.3,1.6,"[-0.0, 1.0, -0.0]","[np.float64(62.4), np.float64(250.8), np.float64(72.4)]",,,empty
 "Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,0,0,6.35,18.19,"[-0.0, 0.94, 0.342]","[np.float64(-1112.4), np.float64(-564.9), np.float64(575.7)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,1,0,6.35,1645.74,"[-0.0, -0.0, 1.0]","[np.float64(-1112.4), np.float64(-609.7), np.float64(-302.0)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,2,0,6.35,122.43,"[1.0, 0.0, 0.0]","[np.float64(-996.2), np.float64(-609.7), np.float64(-1179.9)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,3,0,6.35,317.62,"[0.0, 1.0, 0.0]","[np.float64(-880.0), np.float64(-395.8), np.float64(-1179.9)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,4,0,6.35,982.66,"[0.0, 0.0, 1.0]","[np.float64(-880.0), np.float64(-182.0), np.float64(-633.5)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,5,0,6.35,50.0,"[1.0, 0.0, 0.0]","[np.float64(-800.0), np.float64(-182.0), np.float64(-87.2)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,6,0,6.35,10.0,"[-0.0, -0.0, 1.0]","[np.float64(-720.0), np.float64(-182.0), np.float64(-147.2)]",,,empty
-"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,7,0,6.35,0.6,"[-0.0, 1.0, -0.0]","[np.float64(-720.0), np.float64(-237.3), np.float64(-207.2)]",,,empty
-"Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-size male, CGA 022 (McMaster 79215A713)",G1b,0,0,6.98,33.34,"[0.0, 1.0, 0.0]","[np.float64(-720.0), np.float64(-287.1), np.float64(-207.2)]",,,empty
+"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,1,0,6.35,10.0,"[-0.0, -0.0, 1.0]","[np.float64(-720.0), np.float64(-182.0), np.float64(-147.2)]",,,empty
+"Argon supply: hose to the gas panel, 1/4 in. ID, 9/16-18 female ends, 12-1/2 ft (McMaster 7915A3)",G1b,2,0,6.35,0.6,"[-0.0, 1.0, -0.0]","[np.float64(-720.0), np.float64(-237.3), np.float64(-207.2)]",,,empty
 "Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)",G1b,0,0,7.1,28.4,"[-0.0, 1.0, -0.0]","[np.float64(-720.0), np.float64(-299.4), np.float64(104.0)]",,,empty
 "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",G1b,0,0,9.52,11.9,"[-0.0, 1.0, -0.0]","[np.float64(-720.0), np.float64(-306.0), np.float64(-137.4)]",,,empty
 "Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): back",G1b,1,0,9.52,11.9,"[-0.0, 1.0, -0.0]","[np.float64(-720.0), np.float64(-306.0), np.float64(85.0)]",,,empty
@@ -172,8 +102,6 @@ Gantry uprights,E4,35,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.flo
 "Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",G3b,0,0,7.1,23.0,"[1.0, -0.0, -0.0]","[np.float64(-538.8), np.float64(-219.7), np.float64(104.0)]",,,empty
 "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",G3b,0,0,3.3,7.99,"[0.0, 0.0, 1.0]","[np.float64(-548.1), np.float64(-231.6), np.float64(95.5)]",,,empty
 "Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",G3b,1,0,3.3,7.99,"[0.0, 0.0, 1.0]","[np.float64(-571.9), np.float64(-207.8), np.float64(95.5)]",,,empty
-"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",G3b,2,0,14.0,39.88,"[1.0, -0.0, -0.0]","[np.float64(-560.0), np.float64(-219.7), np.float64(104.0)]",,,empty
-"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",G3b,3,0,11.1,37.9,"[1.0, -0.0, -0.0]","[np.float64(-560.0), np.float64(-219.7), np.float64(104.0)]",,,empty
 "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",G5,1,2,6.46,15.4,"[1.0, -0.0, -0.0]","[np.float64(21.3), np.float64(386.4), np.float64(-220.6)]",,,empty
 "Gas panel: 3/8 in. 304 tube, G-01 to tee 2",G7,0,0,7.75,44.56,"[1.0, 0.0, 0.0]","[np.float64(-505.0), np.float64(-219.7), np.float64(104.0)]",,,empty
 "Gas panel: 3/8 in. 304 tube, G-02 to tee 2",G7,0,0,7.75,37.3,"[1.0, 0.0, 0.0]","[np.float64(-512.6), np.float64(-219.7), np.float64(-80.0)]",,,empty
@@ -193,7 +121,6 @@ Gantry uprights,E4,35,3,2.2,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.flo
 "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): body",G7,0,0,13.82,32.0,"[1.0, 0.0, 0.0]","[np.float64(-560.0), np.float64(-219.7), np.float64(-80.0)]",,,empty
 "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): body",G7,1,0,3.5,4.02,"[0.0, 0.0, 1.0]","[np.float64(-568.4), np.float64(-219.7), np.float64(-88.7)]",,,empty
 "Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022): body",G7,2,0,3.5,4.02,"[0.0, 0.0, 1.0]","[np.float64(-551.6), np.float64(-219.7), np.float64(-88.7)]",,,empty
-"Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body",G7,0,0,11.1,46.04,"[0.0, 0.0, 1.0]","[np.float64(-650.0), np.float64(-219.7), np.float64(6.0)]",,,empty
 "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",G7,0,0,7.1,23.0,"[-0.0, -0.0, 1.0]","[np.float64(-650.0), np.float64(-219.7), np.float64(30.3)]",,,empty
 "Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",G7,0,0,7.1,23.0,"[0.0, 0.0, 1.0]","[np.float64(-650.0), np.float64(-219.7), np.float64(-18.3)]",,,empty
 "Gas panel: union tee 1, 3/8 in. (Swagelok SS-600-3)",G7,0,0,7.1,20.65,"[-0.0, 0.0, 1.0]","[np.float64(-650.0), np.float64(-219.7), np.float64(101.6)]",,,empty
@@ -852,8 +779,6 @@ Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at
 Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends),E4,49,24,6.81,4.0,"[0.0, 0.0, 1.0]","[np.float64(194.5), np.float64(-150.8), np.float64(458.3)]","Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",,fastened
 Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends),E4,50,25,6.81,4.0,"[1.0, -0.0, -0.0]","[np.float64(207.5), np.float64(-150.8), np.float64(411.3)]","Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",,fastened
 Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends),E4,51,25,6.81,4.0,"[-0.0, -0.0, 1.0]","[np.float64(194.5), np.float64(-150.8), np.float64(424.3)]","Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",,fastened
-Gantry uprights,E4,23,2,10.0,753.16,"[0.0, 0.0, 1.0]","[np.float64(-288.0), np.float64(-150.8), np.float64(119.9)]","Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",,fastened
-Gantry uprights,E4,32,3,10.0,753.16,"[0.0, 0.0, 1.0]","[np.float64(232.0), np.float64(-150.8), np.float64(119.9)]","Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",,fastened
 "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",G2,0,0,10.31,3.04,"[0.0, 0.0, 1.0]","[np.float64(-961.5), np.float64(-96.5), np.float64(-1185.5)]","Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",,fastened
 "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",G2,1,0,10.31,3.04,"[0.0, 0.0, 1.0]","[np.float64(-1184.5), np.float64(-131.5), np.float64(-1185.5)]","Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",,fastened
 "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base",G2,2,0,10.31,3.04,"[0.0, 0.0, 1.0]","[np.float64(-961.5), np.float64(-751.5), np.float64(-1185.5)]","Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",,fastened

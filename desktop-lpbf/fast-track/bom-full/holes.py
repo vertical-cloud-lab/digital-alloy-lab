@@ -4,7 +4,8 @@
 
 Holes: in every part that is not a fastener, the concave cylindrical faces of radius 0.75-7 mm,
 grouped by axis into holes, keeping those that go at least 3/4 of the way round (which drops fillets
-and the half-round ends of slots).
+and the half-round ends of slots). An extrusion's own profile bores (deeper than 25 mm, along it) are
+not holes for this check.
 
 Fasteners: every elongated solid of a part named as a screw, bolt, pin, dowel, rivet, stud or
 anchor; its axis is that of its longest convex cylindrical face (the shank).
@@ -137,7 +138,10 @@ def analyse(args):
                     break
             else:
                 groups.append(dict(c))
+        tslot_part = bool(TSLOT.search(name)) and not is_fast_part
         for g in groups:
+            if tslot_part and g["t1"] - g["t0"] > 25.0:
+                continue  # an extrusion profile's own bores, running along it
             if g["span"] >= 1.5 * math.pi * 0.999:
                 holes.append(dict(j=j, r=g["r"], d=g["d"].tolist(), foot=g["foot"].tolist(), t0=g["t0"], t1=g["t1"]))
     return name, dict(pid=pid, fast_part=is_fast_part, holes=holes, fasts=fasts, boxes=boxes, pegs=pegs[:2000])

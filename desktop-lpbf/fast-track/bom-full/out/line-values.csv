@@ -1,0 +1,312 @@
+file,row,bom_id,parts_csv_id,count_from,route,category,description,subassembly,qty_FT-0,value_FT-0,qty_FT-1,value_FT-1,qty_FT-1V,value_FT-1V
+enclosure-optics.csv,2,B0047,L1,model,,major,"400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator",Laser and beam path,1.0,2399.99,1.0,2399.99,1.0,2399.99
+enclosure-optics.csv,4,B0046,L3,model,,major,"2-axis scan head SCANLAB hurrySCAN 25, 25 mm aperture, 1064 nm, used, with its input stack (focusing turret, 45 deg mirror block)",Laser and beam path,1.0,1286.29,1.0,1286.29,1.0,1286.29
+enclosure-optics.csv,6,B0045,L4,model,,major,"f-theta lens LINOS F-Theta-Ronar f = 254 mm, 1064 nm, M85 x 1, used (30-day warranty)",Laser and beam path,1.0,539.99,1.0,539.99,1.0,539.99
+enclosure-optics.csv,8,B0070,L8b,model,,optic,"Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10, Edmund #29-606",Box enclosure,1.0,905.0,1.0,905.0,0.0,0.0
+enclosure-optics.csv,9,B0071,L8b,model,,optic,"Cover slide, Ø101.6 x 1.0 mm fused silica, uncoated (Esco P140040)",Box enclosure,2.0,244.98,2.0,244.98,0.0,0.0
+enclosure-optics.csv,10,B0099,L8,model,,optic,"Chamber window, Ø50.8 x 9.53 mm fused silica, 1064 nm V-coat, lambda/10, Edmund #38-990",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,295.0
+enclosure-optics.csv,11,B0098,L8,model,,optic,"Cover slide, Ø50 x 1 mm fused silica, uncoated",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,2.0,100.0
+enclosure-optics.csv,12,B0068,E1,model,,major,"304 stainless NEMA 4X wall-mount box, 16 x 12 x 8 in., 0.075 in., concealed hinges, quarter-turn latch, poured-in-place gasket (Saginaw)",Box enclosure,1.0,694.24,1.0,694.24,0.0,0.0
+enclosure-optics.csv,13,B0062,E1,model,,enclosure,"Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB",Box enclosure,1.0,40.0,1.0,40.0,0.0,0.0
+enclosure-optics.csv,15,B0061,E6,fixed,,clamp,"Toggle clamp, hold-down, on the box's front wall near each of the door's front corners (about 140 N each at +50 mbar)",Box enclosure,2.0,60.0,2.0,60.0,0.0,0.0
+enclosure-optics.csv,16,B0076,E6,fixed,,valve,"Passive pressure relief for the box (relief valve or oil bubbler): opens below +20 mbar, passes 119 L/min, shut below the lasing pressure",Box enclosure,1.0,100.0,1.0,100.0,0.0,0.0
+enclosure-optics.csv,17,B0064,E7,model,,fan,"Fan, 120 x 120 x 25 mm, 24 VDC, 7.4 W, 170 m3/h, ebm-papst 4414 F",Box enclosure,0.0,0.0,1.0,42.12,1.0,42.12
+enclosure-optics.csv,19,B0063,E7,model,,fan,"Finger guard for 120 mm fans, ebm-papst LZ30-4",Box enclosure,0.0,0.0,1.0,11.58,1.0,11.58
+enclosure-optics.csv,20,B0067,E7,model,,made part (outside),"Fan bracket, 2 mm 5052 sheet bent: 130 x 130 plate with a Ø112 hole and 4 x Ø4.4 at 105, two 25 mm legs with 18 mm feet",Box enclosure,0.0,0.0,1.0,25.0,1.0,25.0
+enclosure-optics.csv,22,B0066,E8,model,,gland,"Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall)",Box enclosure,2.0,12.0,2.0,12.0,0.0,0.0
+enclosure-optics.csv,23,B0065,E8,model,,gland,"Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on",Box enclosure,2.0,4.0,2.0,4.0,0.0,0.0
+enclosure-optics.csv,25,B0200,S5,model,,safety,"Safety door switch, direct opening, 2NC/1NO, G1/2 conduit, Omron D4NS-2CF",Safety chain,2.0,193.82,2.0,193.82,2.0,193.82
+enclosure-optics.csv,26,B0199,S5,model,,safety,"Operation key for the D4NS, straight, Omron D4DS-K1",Safety chain,2.0,27.86,2.0,27.86,2.0,27.86
+enclosure-optics.csv,27,B0196,S5,model,,made part (outside),"Key L-bracket, 3 mm aluminum, 30 wide (ef_safety.key_bracket), for the lid or door key",Safety chain,1.0,15.0,1.0,15.0,1.0,15.0
+enclosure-optics.csv,28,B0206,S6,fixed,,sensor,"Bimetal thermostat, 75 C, normally closed, TO-220, Sensata-Airpax 67L075",Safety chain,4.0,32.44,4.0,32.44,4.0,32.44
+enclosure-optics.csv,29,B0096,E2,model,,major,"Vacuum chamber frame, Ideal Vacuum Cube 12 x 12 x 12 in., 6061-T6",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,6030.99
+enclosure-optics.csv,30,B0085,E2,model,,enclosure,"Cube blank plate 12 x 12 in., Ideal Vacuum P108171 (back, door, left, right; the bottom one is bored as MK-14)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,5.0,2461.2
+enclosure-optics.csv,31,B0083,E2,model,,enclosure,"Cube door hinge kit, Ideal Vacuum P106868 (leaves, pin, screws)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,2.0,252.14
+enclosure-optics.csv,32,B0084,E2,model,,enclosure,"Cube door quick knob, Ideal Vacuum P107936 (star knob, link, stud)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,4.0,128.04
+enclosure-optics.csv,33,B0108,E2,model,,seal,"Cube hardware kit, Ideal Vacuum P108176: Viton plate O-rings P108428 and 1/4-20 x 5/16 in. SHCS",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,632.52
+enclosure-optics.csv,35,B0097,E3,model,,major,"Rotary-vane vacuum pump, 1/2 hp, 115 VAC, 3 cfm, 3/8 in. flare intake, McMaster 4396K21",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,587.53
+enclosure-optics.csv,37,B0110,E3,model,,valve,"On/off valve, KF-25 x KF-25, 316 SS full-port ball, lever, McMaster 4123K45",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,300.8
+enclosure-optics.csv,38,B0094,E3,model,,hose,"Bellows hose, KF25 both ends, 80 in. face to face, 1 in. ID, 0.008 in. wall, Kurt J. Lesker MH-QF-B80",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,335.0
+enclosure-optics.csv,40,B0095,E3,model,,instrument,"Pirani gauge, KF16, RJ45, 14-30 VDC, Agilent (Varian) PVG-500 (PVG500KF16), new open box",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,289.0
+enclosure-optics.csv,42,B0088,E3,model,,fitting,"Reducer KF25 to KF16, 304, Ideal Vacuum P101227",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,54.0
+enclosure-optics.csv,43,B0077,E3,model,,clamp,"KF16 clamp (wing nut), aluminum",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,12.0
+enclosure-optics.csv,44,B0104,E3,model,,seal,"KF16 centering ring with Viton O-ring, 304",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,30.0
+enclosure-optics.csv,46,B0079,E3,model,,clamp,"KF25 clamp, wing nut, aluminum, McMaster 4518K72",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,4.0,54.68
+enclosure-optics.csv,47,B0109,E3,model,,seal,"KF25 centering ring, 304, Viton O-ring, McMaster 4518K63",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,4.0,69.18
+enclosure-optics.csv,50,B0107,E5,model,,seal,"KF25 centering ring for the bulkhead ports, Ideal Vacuum P101243",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,6.0,84.24
+enclosure-optics.csv,51,B0078,E5,model,,clamp,"KF25 bulkhead U-clamp for a bored plate port (5 x #10-32 on a 48 mm circle), Ideal Vacuum P108102",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,6.0,247.32
+enclosure-optics.csv,52,B0101,E5,model,,screw,"Socket cap screw #10-32 x 3/4 in., 18-8 stainless (the U-clamps into the plates' #10-32 taps)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,30.0,9.9
+enclosure-optics.csv,53,B0111,E5,model,,washer,"Flat washer #10, 18-8 stainless (under the U-clamps' screws)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,30.0,9.9
+enclosure-optics.csv,54,B0087,E3,model,,fitting,"KF25 90 deg elbow, 304, Ideal Vacuum P101225",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,45.0
+enclosure-optics.csv,55,B0086,E3,model,,fitting,"KF25 full nipple, 3 in. (76.2 mm) face to face, 304",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,40.0
+enclosure-optics.csv,56,B0093,E3,model,,fitting,"Flare adapter 3/8 SAE 45 deg female flare x 1/4 MNPT, brass, Parker 664FHD-6-4 (on the pump's intake)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,15.0
+enclosure-optics.csv,57,B0092,E3,model,,fitting,"Reducer coupling 1/2 x 1/4 FNPT, brass, Parker 208P-8-4",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,12.0
+enclosure-optics.csv,58,B0089,E3,model,,fitting,"Adapter KF25 x 1/2 in. NPT male, 304, Ideal Vacuum P101972",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,35.0
+enclosure-optics.csv,59,B0082,E5,model,,connector,"Electrical feedthrough, 9-pin Subminiature-C on KF25 (ISO NW25), Accu-Glass 9C-K25 (100016)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,2.0,400.0
+enclosure-optics.csv,60,B0080,E5,model,,connector,Mating air-side plug for the 9C-K25 (9-pin Sub-C),Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,2.0,80.0
+enclosure-optics.csv,61,B0081,E5,model,,connector,"Mating vacuum-side plug for the 9C-K25 (9-pin Sub-C, Kapton-insulated leads)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,2.0,120.0
+enclosure-optics.csv,62,B0091,E5,model,,fitting,"Tube feedthrough on KF25, 1/4 in. 304 tube welded through (argon in), Ideal Vacuum P104210",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,80.0
+enclosure-optics.csv,63,B0090,E5,model,,fitting,"KF25 blank bored for a 3/8 in. tube, Ideal Vacuum P103462, with a 3/8 x 0.035 in. 304 tube welded through (exhaust)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,40.0
+enclosure-optics.csv,72,B0072,MK-02,model,,screw,"Flat head socket cap screw M3 x 0.5 x 20 mm, 18-8 stainless (box window stack)",Box enclosure,8.0,3.0,8.0,3.0,0.0,0.0
+enclosure-optics.csv,73,B0100,MK-02,fab,,screw,"Flat head socket cap screw M5 x 0.8 x 25 mm, 18-8 stainless (cube window stack)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,8.0,3.0
+enclosure-optics.csv,74,B0073,MK-02,fab,,screw,"Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless (box cover-slide holder)",Box enclosure,4.0,1.8,4.0,1.8,0.0,0.0
+enclosure-optics.csv,75,B0204,S5,fab,,screw,"Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless (the D4NS on the lens collar)",Safety chain,2.0,1.2,2.0,1.2,2.0,1.2
+enclosure-optics.csv,76,B0102,MK-02,fab,,screw,"Socket cap screw M4 x 0.7 x 20 mm, 18-8 stainless (cube cover-slide holder)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,3.0,1.5
+enclosure-optics.csv,77,B0054,MK-22b,fab,,screw,"Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless",Laser and beam path,4.0,1.8,4.0,1.8,8.0,3.0
+enclosure-optics.csv,78,B0055,MK-22b,fab,,screw,"Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless (MK-22b's clamp screw)",Laser and beam path,1.0,0.9,1.0,0.9,1.0,0.9
+enclosure-optics.csv,79,B0033,MK-09,fab,,screw,"Socket cap screw M6 x 1.0 x 12 mm, 18-8 stainless",Scan-head frame,8.0,3.0,8.0,3.0,8.0,3.0
+enclosure-optics.csv,80,B0034,MK-09,fab,,screw,"Socket cap screw M6 x 1.0 x 20 mm, 18-8 stainless (top flange into T-nuts)",Scan-head frame,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,81,B0017,MK-09,fab,,t-nut,"Drop-in T-nut M6, 30 series, 80/20 13117",Scan-head frame,8.0,11.5,8.0,11.5,8.0,11.45
+enclosure-optics.csv,82,B0031,MK-09,fab,,screw,"Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless (angle brackets to the plates)",Scan-head frame,8.0,3.0,8.0,3.0,8.0,3.0
+enclosure-optics.csv,83,B0032,MK-09,fab,,screw,"Socket cap screw M5 x 0.8 x 16 mm, 18-8 stainless (top flange down into the plate and gussets)",Scan-head frame,10.0,3.6,10.0,3.6,10.0,3.6
+enclosure-optics.csv,84,B0030,MK-09,fab,,screw,"Flat head socket cap screw M5 x 0.8 x 20 mm, 18-8 stainless (flange plate into the gussets)",Scan-head frame,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,85,B0139,MK-09,fab,,screw,"Socket cap screw M5 x 0.8 x 12 mm, 18-8 stainless (far-side plate into the head)",Scan-head frame,4.0,0.58,4.0,0.58,4.0,0.58
+enclosure-optics.csv,86,B0039,MK-10,fab,,clamp,"Draw latch (toggle clamp), small, stainless, latch body and catch each on 2 x M3 at 16 mm pitch, 40 mm apart across the seam",Laser and beam path,2.0,16.0,2.0,16.0,2.0,16.0
+enclosure-optics.csv,87,B0052,MK-10,fab,,screw,"Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless (beam-tube latches)",Laser and beam path,8.0,3.0,8.0,3.0,8.0,3.0
+enclosure-optics.csv,88,B0050,MK-10,fab,,screw,"Set screw M4 x 0.7 x 10 mm, nylon tip, stainless (lens collar onto the lens body)",Laser and beam path,2.0,4.0,2.0,4.0,2.0,4.0
+enclosure-optics.csv,89,B0103,MK-14,model,,screw,"Socket cap screw M6 x 1.0 x 16 mm, 18-8 stainless (deck into the cube's bottom plate)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,4.0,1.8
+enclosure-optics.csv,90,B0056,MK-18,fab,,screw,"Socket cap screw M5 x 0.8 x 20 mm, 18-8 stainless (target stand into the deck's gland taps)",Laser and beam path,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,91,B0060,MK-18,fab,,washer,"Flat washer M5, 18-8 stainless (target stand)",Laser and beam path,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,92,B0053,MK-18,fab,,screw,"Button head socket cap screw M3 x 0.5 x 8 mm, 18-8 stainless (target plate onto the stand)",Laser and beam path,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,93,B0187,MK-31,fixed,,screw,"Flat head socket cap screw M6 x 1.0 x 30 mm, 18-8 stainless (the dump's M6 through MK-31)",Beam dump and cooling water,1.0,0.9,1.0,0.9,1.0,0.9
+enclosure-optics.csv,94,B0205,S5,model,,screw,"Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless (lid switch through the box wall)",Safety chain,2.0,1.2,2.0,1.2,0.0,0.0
+enclosure-optics.csv,95,B0203,S5,model,,screw,"Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless (door switch into the cube's right plate)",Safety chain,0.0,0.0,0.0,0.0,2.0,1.2
+enclosure-optics.csv,96,B0202,S5,model,,screw,"Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless (keys to their brackets, brackets to the doors)",Safety chain,6.0,2.4,6.0,2.4,6.0,2.4
+enclosure-optics.csv,97,B0197,S5,model,,nut,"Nylon-insert lock nut M4 x 0.7, 18-8 stainless",Safety chain,4.0,1.8,4.0,1.8,2.0,1.2
+enclosure-optics.csv,98,B0198,S5,model,,nut,"Nylon-insert lock nut M4 x 0.7, 18-8 stainless (more)",Safety chain,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,99,B0207,S5,model,,washer,"Flat washer M4, 18-8 stainless (lid switch inside the box wall)",Safety chain,2.0,1.2,2.0,1.2,0.0,0.0
+enclosure-optics.csv,100,B0074,E7,model,,screw,"Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless (fan, guard and bracket)",Box enclosure,0.0,0.0,4.0,1.8,4.0,1.8
+enclosure-optics.csv,101,B0069,E7,model,,nut,"Nylon-insert lock nut M4 x 0.7, 18-8 stainless (fan)",Box enclosure,0.0,0.0,4.0,1.8,4.0,1.8
+enclosure-optics.csv,102,B0201,S6,fixed,,screw,"Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless (bimetal switches' tabs)",Safety chain,4.0,1.8,4.0,1.8,4.0,1.8
+enclosure-optics.csv,103,B0075,MK-02,fixed,,seal,"FKM (Viton) sheet, 1/32 in. (0.8 mm), 12 x 12 in., 75A: the window stack's knife-cut gaskets",Box enclosure,1.0,120.0,1.0,120.0,1.0,120.0
+enclosure-optics.csv,104,B0105,MK-02,fab,,seal,"O-ring AS568-030, FKM (Viton) 75A, 1.614 ID x 0.070 in. (cube window face seal)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,6.0
+enclosure-optics.csv,105,B0106,MK-02,fab,,seal,"O-ring AS568-140, FKM (Viton) 75A, 2.237 ID x 0.103 in. (cube window ring base seal)",Cube enclosure (FT-1V),0.0,0.0,0.0,0.0,1.0,9.0
+frame.csv,2,B0004,B1,model,,furniture,"Workbench 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted steel legs (adjustable 30-42 in., set at 36 in.), top and lower rails, foot plates with anchor holes, leveling glides",Bench and base frame,1.0,769.0,1.0,769.0,1.0,769.0
+frame.csv,4,B0041,E4 C6b,model,,extrusion,"80/20 30-3030 T-slot profile, 30 x 30 mm, 6105-T5 clear anodized, cut to length by 80/20",Scan-head frame,7141.88,129.27,7141.88,129.27,7141.88,129.27
+frame.csv,5,B0043,E4 C6b,model,,extrusion cut,"80/20 cut charge, 30-3030 cut to length (one cut a piece)",Scan-head frame,22.0,66.0,22.0,66.0,22.0,66.0
+frame.csv,6,B0041,L12,model,,extrusion,"80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: fiber mast 1124.0, boom 443.0, drop 694.1, drop-to-mast tie 183.0 mm",Laser and beam path,2444.1,44.24,2444.1,44.24,2444.1,44.24
+frame.csv,7,B0043,L12,model,,extrusion cut,"80/20 cut charge, 30-3030 cut to length (L12's four pieces)",Laser and beam path,4.0,12.0,4.0,12.0,4.0,12.0
+frame.csv,8,B0023,E4,model,,extrusion,"80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20 (gantry posts)",Scan-head frame,2628.4,105.69,2628.4,105.69,2628.4,105.69
+frame.csv,9,B0026,E4,model,,extrusion cut,"80/20 cut charge, 45-4545 cut to length (one cut a post)",Scan-head frame,4.0,12.0,4.0,12.0,4.0,12.0
+frame.csv,10,B0025,E4 B5 B9,model,,extrusion cut,"80/20 end tap, 30 series, M8 x 1.25 in the profile's center bore (fabrication option on the 30-3030 order)",Scan-head frame,13.0,39.0,13.0,39.0,13.0,39.0
+frame.csv,11,B0024,E4 B2,model,,extrusion cut,"80/20 end tap, 45 series, M12 x 1.75 in the front posts' center bore (fabrication option on the 45-4545 order)",Scan-head frame,2.0,7.42,2.0,7.42,2.0,7.42
+frame.csv,12,B0003,E4 B2 L12,model,,bracket,"80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners)",Scan-head frame,37.0,194.25,37.0,194.25,37.0,194.25
+frame.csv,13,B0003,B5 B9,model,,bracket,"80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners)",Bench and base frame,9.0,47.25,9.0,47.25,9.0,47.25
+frame.csv,14,B0003,C6b,fixed,,bracket,"80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners): the cabinet table's joints",Control cabinet and wiring,8.0,42.0,8.0,42.0,8.0,42.0
+frame.csv,15,B0193,B9,model,,bracket,"80/20 30-4336 tall gusseted inside corner bracket, 30 series, 4 hole (no fasteners)",Control cabinet and wiring,4.0,44.64,4.0,44.64,4.0,44.64
+frame.csv,16,B0022,E4,model,,bracket,"80/20 14014 pivot joint, 30 series, 2 hole (die-cast zinc), no fasteners",Scan-head frame,8.0,249.92,8.0,249.92,8.0,249.92
+frame.csv,17,B0002,B10 E4,model,,bracket,"80/20 30-2565 45 degree support, 30-3030, 160 mm long, with 2 x M8 x 16 SHCS, 2 x 8.51 mm washers and 2 x 13025 slide-in T-nuts",Bench and base frame,10.0,272.3,10.0,272.3,10.0,272.3
+frame.csv,19,B0017,B3 B5 B9 L12,model,,t-nut,"80/20 13117 M6 standard drop-in T-nut, 30 series",Bench and base frame,35.0,50.33,35.0,50.33,35.0,50.09
+frame.csv,20,B0017,E4,model,,t-nut,"80/20 13117 M6 standard drop-in T-nut, 30 series",Scan-head frame,46.0,66.15,46.0,66.15,42.0,60.11
+frame.csv,21,B0017,B5 L12 C6b,model,,t-nut,"80/20 13117 M6 standard drop-in T-nut, 30 series (for drawn screws whose T-nuts are not drawn)",Bench and base frame,8.0,11.5,8.0,11.5,8.0,11.45
+frame.csv,22,B0017,C6b,fixed,,t-nut,"80/20 13117 M6 standard drop-in T-nut, 30 series (the cabinet table's brackets)",Control cabinet and wiring,16.0,23.01,16.0,23.01,16.0,22.9
+frame.csv,23,B0037,E4 B2,model,,t-nut,"80/20 13129 M6 standard drop-in T-nut, 45 series",Scan-head frame,20.0,26.18,20.0,26.18,20.0,26.18
+frame.csv,24,B0036,E4,model,,t-nut,"80/20 13049 M8 self-aligning slide-in T-nut, 45 series",Scan-head frame,2.0,10.92,2.0,10.92,2.0,10.92
+frame.csv,25,B0029,E4,model,,screw,"80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 class), bright zinc",Scan-head frame,2.0,7.56,2.0,7.56,2.0,7.56
+frame.csv,26,B0028,E4,model,,screw,"M8 x 25 socket head cap screw (80/20 11-8525), the pivots into the braces' end taps",Scan-head frame,8.0,6.1,8.0,6.1,8.0,6.1
+frame.csv,27,B0058,L12,model,,t-nut,"80/20 13115 M5 standard drop-in T-nut, 30 series (the loop clamps)",Laser and beam path,5.0,9.1,5.0,9.1,5.0,9.1
+frame.csv,28,B0015,E4 B2 B5 B9 L12,model,,screw,"M6 x 1.0 x 12 mm socket button head cap screw, 18-8 stainless (ISO 7380)",Bench and base frame,96.0,20.16,96.0,20.16,92.0,19.23
+frame.csv,29,B0015,B5 C6b,fixed,,screw,"M6 x 1.0 x 12 mm socket button head cap screw, 18-8 stainless (ISO 7380): screws not drawn",Bench and base frame,18.0,3.78,18.0,3.78,18.0,3.76
+frame.csv,30,B0035,E4 B2 B5 L12,model,,screw,"M6 x 1.0 x 16 mm socket button head cap screw, 18-8 stainless (ISO 7380)",Scan-head frame,20.0,4.4,20.0,4.4,20.0,4.4
+frame.csv,31,B0014,B3,model,,screw,"M6 x 1.0 x 55 mm socket head cap screw, 18-8 stainless (ISO 4762)",Bench and base frame,6.0,4.56,6.0,4.56,6.0,4.56
+frame.csv,32,B0016,B5 B9,model,,screw,"M8 x 1.25 x 25 mm socket flat head cap screw, 18-8 stainless (ISO 10642)",Bench and base frame,5.0,4.9,5.0,4.9,5.0,4.9
+frame.csv,33,B0013,B2,model,,screw,"M12 x 1.75 x 35 mm socket flat head cap screw, 18-8 stainless (ISO 10642)",Bench and base frame,2.0,5.28,2.0,5.28,2.0,5.28
+frame.csv,34,B0057,L12,model,,screw,"M5 x 0.8 x 10 mm socket button head cap screw, 18-8 stainless (ISO 7380): the loop clamps",Laser and beam path,5.0,0.84,5.0,0.84,5.0,0.84
+frame.csv,40,B0295,B4 C6b,fixed,shop,raw stock,"6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer)",Raw stock for made parts,1.0,30.0,1.0,30.0,1.0,30.0
+frame.csv,41,B0294,B4,fixed,shop,raw stock,"6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm)",Raw stock for made parts,1.0,8.0,1.0,8.0,1.0,8.0
+frame.csv,42,B0297,B7,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide)",Raw stock for made parts,1.0,15.0,1.0,15.0,1.0,15.0
+frame.csv,43,B0296,B5,fixed,shop,raw stock,"A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide)",Raw stock for made parts,1.0,8.0,1.0,8.0,1.0,8.0
+frame.csv,44,B0042,B5,model,,extrusion,"Unistrut P1000 strut channel, 1-5/8 x 1-5/8 in., 12 ga, pre-galvanized, 10 ft (a 300 mm piece used)",Laser and beam path,1.0,82.0,1.0,82.0,1.0,82.0
+frame.csv,45,B0048,B5,model,,nut,"Unistrut P1010 channel nut with spring, 1/2-13, electro-galvanized",Laser and beam path,2.0,12.0,2.0,12.0,2.0,12.0
+frame.csv,46,B0001,B7 B5,model,,anchor,"Simpson Strong-Tie Titen HD THD37300H screw anchor, 3/8 x 3 in., hex washer head, zinc plated, box of 50",Bench and base frame,6.0,65.0,6.0,65.0,6.0,65.0
+frame.csv,47,B0114,B6,model,,anchor,"Simpson Strong-Tie Titen HD THD37400H screw anchor, 3/8 x 4 in., hex washer head, zinc plated, box of 50",Gas panel and argon supply,4.0,68.92,4.0,68.92,4.0,68.92
+frame.csv,48,B0040,L12,model,,clamp,"Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, chloroprene cushion), M5 mounting hole",Laser and beam path,5.0,7.5,5.0,7.5,5.0,7.5
+frame.csv,49,B0044,L12,model,,made part (outside),"Reel disc, 5052-H32 aluminum 1/4 in., Ø380 with 4 x M6 clearance holes, laser cut (SendCutSend class)",Laser and beam path,1.0,60.0,1.0,60.0,1.0,60.0
+frame.csv,50,B0049,L12,fixed,,raw stock,"PVC pipe, 12 in. Schedule 40 (OD 12.75 in.), short length to cut the reel's 50 mm ring from",Laser and beam path,1.0,60.0,1.0,60.0,1.0,60.0
+frame.csv,51,B0012,B2 B5 B9,model,,screw,"M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded)",Bench and base frame,24.0,12.15,24.0,12.15,24.0,12.15
+frame.csv,52,B0008,B2 B5 B9,model,,nut,"M8 x 1.25 hex nylon-insert lock nut, class 8 steel, zinc plated (DIN 985)",Bench and base frame,24.0,3.24,24.0,3.24,24.0,3.24
+frame.csv,53,B0021,B2 B5 B9,model,,washer,"M8 fender washer, 8.4 x 32 x 2 mm (8.4 x 30-32 OD), zinc plated steel",Bench and base frame,24.0,5.4,24.0,5.4,24.0,5.4
+frame.csv,54,B0020,B3 B5 L12,model,,washer,"M6 fender washer, 6.4 x 18 x 1.6 mm (DIN 9021), 18-8 stainless",Bench and base frame,12.0,1.4,12.0,1.4,12.0,1.4
+frame.csv,55,B0027,E4,model,,screw,"M6 x 18 mm socket head cap screw (80/20), the pivots on the 45 posts",Scan-head frame,6.0,4.0,6.0,4.0,6.0,4.0
+frame.csv,56,B0038,E4,model,,washer,"M6 bonded sealing washer, Ø18 x 1.5 mm, stainless with EPDM (under the box's mounting screws)",Scan-head frame,4.0,3.6,4.0,3.6,0.0,0.0
+frame.csv,57,B0194,C6b,model,,screw,"M6 x 1.0 x 12 mm socket head cap screw, 18-8 stainless (ISO 4762): the cabinet's bottom into the cross-bar",Control cabinet and wiring,2.0,0.48,2.0,0.48,2.0,0.48
+frame.csv,58,B0195,C6b,model,,washer,"M6 fender washer, 6.4 x 30 x 1.5 mm, zinc plated steel",Control cabinet and wiring,2.0,0.8,2.0,0.8,2.0,0.8
+frame.csv,59,B0010,B4,model,,screw,"1/4-20 x 3/4 in. socket button head cap screw, 18-8 stainless",Bench and base frame,8.0,2.0,8.0,2.0,8.0,2.0
+frame.csv,60,B0009,B4,model,,screw,"#10-24 x 5/8 in. socket button head cap screw, 18-8 stainless",Bench and base frame,4.0,0.9,4.0,0.9,4.0,0.9
+frame.csv,61,B0006,B8,model,,insert,"E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4)",Bench and base frame,8.0,14.99,8.0,14.99,8.0,14.99
+frame.csv,62,B0005,B8,model,,insert,"E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3)",Bench and base frame,4.0,14.99,4.0,14.99,4.0,14.99
+frame.csv,63,B0011,B7,model,,screw,"3/8-16 x 4 in. hex head cap screw, grade 5 steel, zinc plated",Bench and base frame,4.0,3.6,4.0,3.6,4.0,3.6
+frame.csv,64,B0007,B7,model,,nut,"3/8-16 hex nylon-insert lock nut, grade 5 (or 2) steel, zinc plated",Bench and base frame,4.0,0.72,4.0,0.72,4.0,0.72
+frame.csv,65,B0019,B7,model,,washer,"3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.063 in.)",Bench and base frame,20.0,1.32,20.0,1.32,20.0,1.32
+frame.csv,66,B0051,B5,model,,screw,"1/2-13 x 1-1/4 in. hex head cap screw, grade 5 steel, zinc plated",Laser and beam path,2.0,2.8,2.0,2.8,2.0,2.8
+frame.csv,67,B0059,B5,model,,washer,"1/2 in. USS flat washer, zinc plated steel",Laser and beam path,2.0,0.4,2.0,0.4,2.0,0.4
+frame.csv,68,B0134,B6,model,,safety,"3/16 in. proof coil chain, grade 30, zinc plated steel, cut to length",Gas panel and argon supply,3.0,7.5,6.0,15.0,3.0,7.5
+frame.csv,69,B0135,B6,model,,safety,"Snap hook for 3/16 in. chain, zinc plated steel, about 2-1/2 in.",Gas panel and argon supply,2.0,6.0,4.0,12.0,2.0,6.0
+frame.csv,70,B0018,B6 B7 B5,fixed,,tool,"3/8 in. carbide-tipped masonry drill bit, SDS-plus, 6 in. usable (ANSI B212.15) for the Titen HD anchors",Bench and base frame,1.0,12.0,1.0,12.0,1.0,12.0
+gas-water.csv,2,B0133,G1,model,,regulator,"Argon flowmeter-regulator, 0-70 SCFH, CGA 580 inlet, 5/8-18 female outlet (CGA 032); ships with a 10 ft 3/16 in. ID hose with 5/8-18 male nuts (FT-0 and FT-1V)",Gas panel and argon supply,1.0,334.1,0.0,0.0,1.0,334.1
+gas-water.csv,4,B0131,G1b,model,,regulator,"Inert-gas cylinder regulator, 0-145 psig delivery, CGA 580 inlet, 3000 psig max inlet, brass (Harris 25GX-145-580)",Gas panel and argon supply,0.0,0.0,1.0,149.31,0.0,0.0
+gas-water.csv,6,B0130,G1b,model,,instrument,"Rotameter, 40-400 SCFH air, 10 in. scale, 1/2 NPT back connections, 100 psi (Dwyer RMC-104)",Gas panel and argon supply,0.0,0.0,1.0,180.54,0.0,0.0
+gas-water.csv,8,B0129,G10c,model,,hose,"Welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female brass nuts both ends, 12-1/2 ft (25GX to the RMC-104)",Gas panel and argon supply,0.0,0.0,1.0,24.58,0.0,0.0
+gas-water.csv,10,B0118,G10c,model,,fitting,"Brass hex bushing, 1/2 NPT male x 3/8 NPT female (in the RMC-104's inlet)",Gas panel and argon supply,0.0,0.0,1.0,9.0,0.0,0.0
+gas-water.csv,11,B0120,G10c,model,,fitting,"Brass gas adapter, CGA 022 (B-size 9/16-18 male) x 3/8 NPT male (in the RMC-104's inlet)",Gas panel and argon supply,0.0,0.0,1.0,9.0,0.0,0.0
+gas-water.csv,12,B0119,G10d,model,,fitting,"Brass gas adapter, CGA 032 (5/8-18 female) x 1/4 NPT female, on the panel's valve bracket (FT-0, FT-1V)",Gas panel and argon supply,1.0,9.0,0.0,0.0,1.0,9.0
+gas-water.csv,13,B0127,G2,model,,gas,"Argon cylinder, size 300 (about 336 cu ft), UHP, CGA 580 valve: rental and first fill",Gas panel and argon supply,1.0,200.0,2.0,400.0,1.0,200.0
+gas-water.csv,15,B0132,G2b,model,,regulator,"Two-cylinder header, left-hand (outlet at the left end), 1/2 in. brass, with its two cylinder valves (Harris 9103310)",Gas panel and argon supply,0.0,0.0,1.0,200.0,0.0,0.0
+gas-water.csv,17,B0115,G2b,model,,bracket,"Header wall bracket for the 9103310, with its U-bolt (Harris 9103308), bolted to the stand's panel",Gas panel and argon supply,0.0,0.0,1.0,40.0,0.0,0.0
+gas-water.csv,19,B0128,G2b,model,,hose,"Pigtail, 24 in., stainless-braided PTFE, CGA 580 nut with check valve at the cylinder (Harris 9103361)",Gas panel and argon supply,0.0,0.0,2.0,140.0,0.0,0.0
+gas-water.csv,21,B0117,G2b,model,,fitting,"Union bushing, 1.00-11.5 NPS RH x 1/2 NPT male, brass, 3000 psig (Harris 9005708), in the header's outlet",Gas panel and argon supply,0.0,0.0,1.0,25.0,0.0,0.0
+gas-water.csv,22,B0116,G2b,model,,fitting,"Pipe coupling, 1/2 NPT female both ends, brass, rated for cylinder pressure (3000 psig), between the 9005708 and the 9005700",Gas panel and argon supply,0.0,0.0,1.0,15.0,0.0,0.0
+gas-water.csv,23,B0143,G2b,model,,valve,"Station valve, 1/2 NPT male x CGA 580, the 25GX's nut on its outlet (Harris 9005700)",Gas panel and argon supply,0.0,0.0,1.0,60.0,0.0,0.0
+gas-water.csv,24,B0126,G10b,model,,furniture,"Gas-cylinder process stand, 2 cylinders, welded 11-gauge steel, control panel on top, 1.5 in. straps (Justrite 35306)",Gas panel and argon supply,1.0,522.0,1.0,522.0,1.0,522.0
+gas-water.csv,26,B0145,G3b,fixed,,valve,"Solenoid valve, brass, normally closed, 24 VDC, DIN connector, 1/4 NPT female, Cv 0.58 (argon main valve G-01)",Gas panel and argon supply,1.0,173.09,1.0,173.09,1.0,173.09
+gas-water.csv,28,B0142,G7,model,,valve,"Solenoid valve, 2-way normally closed, brass, 1/4 NPT, 24 VDC general-purpose coil (ASCO 8262G022): G-02 low flow, G-03 vent, G-04 trace-cell isolation",Gas panel and argon supply,3.0,477.0,3.0,477.0,3.0,477.0
+gas-water.csv,30,B0144,G7,model,,valve,"Precision flow-adjustment (needle) valve, metal-to-metal seat, brass, 1/4 NPT female x female, Cv 0.42",Gas panel and argon supply,1.0,41.68,1.0,41.68,1.0,41.68
+gas-water.csv,32,B0121,G7,model,,fitting,"Muffler/breather, sintered bronze, 1/4 NPT male (Parker EM25), on G-03's inlet",Gas panel and argon supply,1.0,10.0,1.0,10.0,1.0,10.0
+gas-water.csv,33,B0123,G7,fixed,,fitting,"Male connector, 3/8 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Brennan N2404-06-04-SS)",Gas panel and argon supply,8.0,298.72,7.0,261.38,8.0,298.72
+gas-water.csv,34,B0122,G7,model,,fitting,"Male connector, 1/4 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Brennan N2404-04-04-SS), on G-04",Gas panel and argon supply,2.0,56.0,2.0,56.0,2.0,56.0
+gas-water.csv,35,B0125,G10,model,,fitting,"Union tee, 3/8 in. tube OD, 316 stainless (Swagelok SS-600-3)",Gas panel and argon supply,3.0,225.0,3.0,225.0,3.0,225.0
+gas-water.csv,36,B0124,G1b,model,,fitting,"Male connector, 3/8 in. tube x 1/2 NPT male, 316 stainless (Swagelok SS-600-1-8), the RMC-104's outlet",Gas panel and argon supply,0.0,0.0,1.0,30.0,0.0,0.0
+gas-water.csv,37,B0158,G7,model,,fitting,"Male connector, 1/4 in. tube x 1/8 NPT male, 316 stainless (Swagelok SS-400-1-2), in the CB75's tap",Gas nozzle and exhaust,1.0,18.0,1.0,18.0,1.0,18.0
+gas-water.csv,38,B0160,G3,fixed,,fitting,"Reducer, 1/4 in. tube x 3/8 in. tube stub, 316 stainless (Swagelok SS-400-R-6), in the feed bulkhead for MK-11's 1/4 in. feed",Gas nozzle and exhaust,1.0,30.0,1.0,30.0,0.0,0.0
+gas-water.csv,39,B0163,G3b,fixed,,fitting,"Reducing union, 1/2 in. x 3/8 in. tube OD, 316 stainless (Swagelok SS-810-6-6)",Gas nozzle and exhaust,1.0,55.0,3.0,165.0,1.0,55.0
+gas-water.csv,40,B0164,G3,fixed,,fitting,"Cap, 1/2 in. tube OD, 316 stainless (Swagelok SS-810-C), on bulkhead 2's inner end with the Ø40 and Ø25 beds",Gas nozzle and exhaust,1.0,25.0,1.0,25.0,0.0,0.0
+gas-water.csv,41,B0159,G3,model,,fitting,"Union, 1/4 in. tube OD, 316 stainless (Swagelok SS-400-6), FT-1V's argon feed inside the cube",Gas nozzle and exhaust,0.0,0.0,0.0,0.0,1.0,25.0
+gas-water.csv,42,B0161,G3,model,,fitting,"Union, 3/8 in. tube OD, 316 stainless (Swagelok SS-600-6), FT-1V's exhaust inside the cube",Gas nozzle and exhaust,0.0,0.0,0.0,0.0,1.0,32.0
+gas-water.csv,43,B0162,G3,fixed,,fitting,"Reducing union, 3/8 in. x 1/4 in. tube OD, 316 stainless (Swagelok SS-600-6-4), on FT-1V's argon feedthrough",Gas nozzle and exhaust,0.0,0.0,0.0,0.0,1.0,40.0
+gas-water.csv,44,B0157,G3,fixed,,fitting,"Plug, 3/4 in. tube fitting, 316 stainless (Swagelok SS-1210-P), in the exhaust tee's unused port (FT-1V)",Gas nozzle and exhaust,0.0,0.0,0.0,0.0,1.0,45.0
+gas-water.csv,45,B0155,G3b,fixed,,fitting,"Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS), box left wall",Gas nozzle and exhaust,1.0,77.66,1.0,77.66,0.0,0.0
+gas-water.csv,46,B0156,G3b,fixed,,fitting,"Bulkhead union, 1/2 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-08-08-SS), box right and back walls",Gas nozzle and exhaust,2.0,220.0,2.0,220.0,0.0,0.0
+gas-water.csv,47,B0154,G3b,fixed,,fitting,"Union tee, 3/4 in. tube OD, 316 stainless (Brennan N2603-12-12-12-SS)",Gas nozzle and exhaust,1.0,293.78,1.0,293.78,1.0,293.78
+gas-water.csv,48,B0153,G3b,fixed,,fitting,"Tube-end reducer, 1/2 in. compression x 3/4 in. tube stub, 316 stainless (Brennan N2406-08-12-SS)",Gas nozzle and exhaust,2.0,163.82,2.0,163.82,1.0,81.91
+gas-water.csv,49,B0152,G3b,fixed,,fitting,"Male connector, 3/4 in. tube x 3/4 NPT male, 316 stainless (Brennan N2404-12-12-SS), into the CB75",Gas nozzle and exhaust,1.0,100.53,1.0,100.53,1.0,100.53
+gas-water.csv,50,B0176,G3b,fixed,,valve,"Check valve, cast brass, 3/4 NPT female, 0.1 psi cracking, 1/8 NPT tap (Control Devices CB75)",Gas nozzle and exhaust,1.0,81.61,1.0,81.61,1.0,81.61
+gas-water.csv,51,B0151,G4,model,,fitting,"Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HEPA housing",Gas nozzle and exhaust,1.0,12.0,1.0,12.0,1.0,12.0
+gas-water.csv,52,B0165,G4,model,,other,"Vacuum-rated intake filter housing, 1/2 NPSC female, 18 scfm, steel (McMaster 5169K72; its 5 um element is replaced by the HEPA)",Gas nozzle and exhaust,1.0,107.84,1.0,107.84,1.0,107.84
+gas-water.csv,53,B0148,G4,model,,consumable,"HEPA element, 0.3 um 99.97 %, 2-11/16 in. high, for the 5169K72 (McMaster 9179K14)",Gas nozzle and exhaust,1.0,48.73,1.0,48.73,1.0,48.73
+gas-water.csv,55,B0170,G3,fixed,,tube,"Tube, 316 stainless, seamless, 1/4 in. OD x 0.035 in. wall, soft (ASTM A269), 6 ft lengths: MK-11a's feed and the trace sample's last run",Gas nozzle and exhaust,13.4,27.6,13.4,27.6,7.6,27.6
+gas-water.csv,56,B0172,G3b,fixed,,tube,"Tube, 304 stainless, annealed, 3/8 in. OD x 0.035 in. wall, cut to 60 in.: feed lines, panel runs, MK-27's feed and port stubs, MK-11b's exhaust",Gas nozzle and exhaust,53.8,23.1,70.7,46.2,79.6,46.2
+gas-water.csv,57,B0173,G3b,fixed,,tube,"Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lines",Gas nozzle and exhaust,39.9,26.4,51.9,52.8,10.5,26.4
+gas-water.csv,58,B0174,G3b,fixed,,tube,"Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee's stub",Gas nozzle and exhaust,3.2,30.0,3.2,30.0,3.2,30.0
+gas-water.csv,59,B0171,G7,fixed,,tube,"Tube, PTFE, 1/4 in. OD x 0.047 in. wall (Pexco Altaflo 100-0250-047), 25 ft: trace sample, CB75 tap to G-04",Gas nozzle and exhaust,37.8,40.0,37.8,40.0,37.8,40.0
+gas-water.csv,63,B0166,MK-11,fab,,screw,"Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well block",Gas nozzle and exhaust,2.0,0.48,2.0,0.48,2.0,0.48
+gas-water.csv,64,B0169,MK-11,fab,,screw,"Socket head cap screw, M3 x 0.5 x 16 mm, 18-8 stainless: MK-11b (exhaust collector) to the well block",Gas nozzle and exhaust,2.0,0.24,2.0,0.24,2.0,0.24
+gas-water.csv,65,B0168,MK-27,fab,,screw,"Socket head cap screw, M2 x 0.4 x 16 mm, 18-8 stainless: MK-27a and MK-27c through their PEEK base plates into the T3 block",Gas nozzle and exhaust,0.0,0.0,4.0,1.14,0.0,0.0
+gas-water.csv,66,B0167,MK-27,fab,,screw,"Socket head cap screw, M2 x 0.4 x 6 mm, 18-8 stainless: MK-27b (PEEK plate) from below into MK-27a's taps",Gas nozzle and exhaust,0.0,0.0,2.0,0.4,0.0,0.0
+gas-water.csv,67,B0146,MK-27,fixed,,consumable,"High-temperature RTV silicone, 3 oz tube: MK-27b and MK-27d bonded to their bodies (fab/parts.py: 'RTV on the joint')",Gas nozzle and exhaust,0.0,0.0,1.0,10.0,0.0,0.0
+gas-water.csv,68,B0147,MK-27,fixed,,consumable,"High-temperature two-part epoxy (to about 260 C), small pack: feed tubes and port stubs bonded into MK-11a, MK-11b, MK-27a and MK-27c",Gas nozzle and exhaust,1.0,12.0,1.0,12.0,1.0,12.0
+gas-water.csv,69,B0222,G5,model,,instrument,"Trace O2 analyzer, Alpha Omega Instruments Series 3000, bench-top, used",Monitoring,1.0,650.0,1.0,650.0,1.0,650.0
+gas-water.csv,71,B0257,G6,model,,sensor,"Percent O2 monitor/transmitter, 4-20 mA and relays (Macurco OX-6): G-06 on the exhaust",Monitoring,1.0,553.5,1.0,553.5,1.0,553.5
+gas-water.csv,74,B0217,G6,model,,enclosure,"Electrical box, 4 in. square, steel, 2-1/8 in. deep, for an OX-6 (G-06 on its stand, G-07 on the panel)",Monitoring,2.0,12.0,2.0,12.0,2.0,12.0
+gas-water.csv,75,B0220,G8,fixed,,instrument,"Sample pump for the trace analyzer, 24 VDC (Alpha Omega PMP-24): only if the box can't push the sample",Monitoring,1.0,791.0,1.0,791.0,1.0,791.0
+gas-water.csv,76,B0150,G9,fixed,,fitting,"Purge diffuser, sintered 316 stainless, 1/4 NPT male, low on one box wall",Gas nozzle and exhaust,1.0,35.0,1.0,35.0,0.0,0.0
+gas-water.csv,77,B0175,G9,fixed,,valve,"Vent ball valve, 3/8 in., 316 stainless, through the top of the door",Gas nozzle and exhaust,1.0,45.0,1.0,45.0,0.0,0.0
+gas-water.csv,78,B0149,G9,fixed,,fitting,"Bulkhead union, 3/8 in. tube, 316 stainless, for the diffuser's wall and the door vent",Gas nozzle and exhaust,2.0,120.0,2.0,120.0,0.0,0.0
+gas-water.csv,79,B0186,L9,model,,optic,"Water-cooled beam dump, up to 1 kW, 66 mm aperture, M8 x 1.25 water ports (EKSMA 990-0820 = Standa 10BDWC01-2)",Beam dump and cooling water,1.0,376.0,1.0,376.0,1.0,376.0
+gas-water.csv,80,B0181,L9,model,,fitting,"Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4)",Beam dump and cooling water,2.0,57.68,2.0,57.68,2.0,57.68
+gas-water.csv,81,B0182,L9,model,,fitting,"Banjo bolt, M8 x 1.25, 20 mm under the hex, steel (Stafford Vehicle Components M8x1.25-SBBP)",Beam dump and cooling water,2.0,16.0,2.0,16.0,2.0,16.0
+gas-water.csv,82,B0188,L9,model,,seal,"Copper sealing washer for an 8 mm banjo bolt, about 8 x 14 x 1 mm (Parker 853009-8)",Beam dump and cooling water,6.0,8.0,6.0,8.0,6.0,8.0
+gas-water.csv,83,B0192,L9,model,,washer,"Spacer ring, 14 mm OD x 8.2 mm ID x 3 mm, steel or aluminum, under each banjo",Beam dump and cooling water,2.0,4.0,2.0,4.0,2.0,4.0
+gas-water.csv,84,B0190,L9,model,,sensor,"Turbine flowmeter, 0.5-5 L/min, 3/8 NPT male ends, NPN pulse output (Gems Sensors FT-110 TurboFlow 173931)",Beam dump and cooling water,1.0,120.0,1.0,120.0,1.0,120.0
+gas-water.csv,85,B0179,L9,model,,fitting,"Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends",Beam dump and cooling water,2.0,14.0,2.0,14.0,2.0,14.0
+gas-water.csv,86,B0180,L9,model,,fitting,"Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple",Beam dump and cooling water,2.0,18.0,2.0,18.0,2.0,18.0
+gas-water.csv,87,B0178,L9,model,,fitting,"Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run",Beam dump and cooling water,4.0,24.0,4.0,24.0,4.0,24.0
+gas-water.csv,88,B0191,L9,model,,sensor,"Thermocouple probe, type T, ungrounded, 1/4 NPT pipe plug, Ø6.4 mm tip (Omega TC-T-NPT-U-72)",Beam dump and cooling water,2.0,100.0,2.0,100.0,2.0,100.0
+gas-water.csv,89,B0183,L9,fixed,,hose,"Push-on hose, 1/4 in. ID x 1/2 in. OD, 300 psi, by the foot (Parker Push-Lok 801-4): banjos to the reducers",Beam dump and cooling water,1.0,3.0,1.0,3.0,1.0,3.0
+gas-water.csv,90,B0184,L9,fixed,,hose,"Push-on hose, 3/8 in. ID x 5/8 in. OD, 300 psi, by the foot (Parker Push-Lok 801-6): the reducers to the tees, the flowmeter and the chiller",Beam dump and cooling water,19.0,76.0,19.0,76.0,19.0,76.0
+gas-water.csv,92,B0177,L9,fixed,,fitting,"Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in.",Beam dump and cooling water,2.0,10.0,2.0,10.0,2.0,10.0
+gas-water.csv,93,B0185,L10,fixed,,major,"Recirculating chiller for the water-cooled laser (L1), the scan head's water and the beam dump",Beam dump and cooling water,1.0,1750.0,1.0,1750.0,1.0,1750.0
+gas-water.csv,94,B0189,L11,fixed,,sensor,Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input),Beam dump and cooling water,1.0,60.0,1.0,60.0,1.0,60.0
+gas-water.csv,96,B0298,G10,fixed,shop,raw stock,"6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base",Raw stock for made parts,1.0,75.0,1.0,75.0,1.0,75.0
+gas-water.csv,97,B0299,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet",Raw stock for made parts,1.0,15.0,1.0,15.0,1.0,15.0
+gas-water.csv,98,B0300,G10,fixed,shop,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand",Raw stock for made parts,1.0,15.0,1.0,15.0,1.0,15.0
+gas-water.csv,99,B0301,G10,fixed,shop,raw stock,"6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks",Raw stock for made parts,1.0,10.0,1.0,10.0,1.0,10.0
+gas-water.csv,100,B0139,G10,fixed,,screw,"Socket head cap screw, M5 x 0.8 x 12 mm, 18-8 stainless: the panel's feet into the plate's taps, and the OX-6 stand's two pieces",Gas panel and argon supply,6.0,0.86,6.0,0.86,6.0,0.86
+gas-water.csv,101,B0138,G10,fixed,,screw,"Socket head cap screw, M4 x 0.7 x 8 mm, 18-8 stainless: the valve brackets into M4 taps in the panel plate",Gas panel and argon supply,10.0,0.96,8.0,0.8,10.0,0.96
+gas-water.csv,102,B0140,G6,fixed,,screw,"Button head socket screw, M4 x 0.7 x 10 mm, 18-8 stainless: the OX-6s' 4 x 4 boxes to the panel plate (G-07) and to their stand (G-06)",Gas panel and argon supply,4.0,0.48,4.0,0.48,4.0,0.48
+gas-water.csv,103,B0137,G10,fixed,,screw,"Wood screw, #10 x 3/4 in., pan head, 18-8 stainless: the panel's two feet into the maple bench top (B1)",Gas panel and argon supply,4.0,0.9,4.0,0.9,4.0,0.9
+gas-water.csv,104,B0136,G1b,fixed,,screw,"Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS)",Gas panel and argon supply,0.0,0.0,4.0,1.8,0.0,0.0
+gas-water.csv,105,B0141,G3b,fixed,,seal,"SWAK anaerobic pipe-thread sealant with PTFE, 6 cm3 tube (Swagelok MS-PTS-6), for the NPT joints",Gas panel and argon supply,1.0,75.0,1.0,75.0,1.0,75.0
+monitoring-safety.csv,2,B0211,MON1,model,,camera,"Raspberry Pi High Quality Camera, IMX477, C/CS mount (SC1220; was SC0261)",Monitoring,1.0,50.0,1.0,50.0,1.0,50.0
+monitoring-safety.csv,3,B0225,MON1,model,,optic,Raspberry Pi 16 mm telephoto C-mount lens for the HQ camera (SC0123),Monitoring,1.0,50.0,1.0,50.0,0.0,0.0
+monitoring-safety.csv,4,B0226,MON1b,model,,optic,"Computar M0814-MP2 lens, 8 mm f/1.4, 2/3 in., C-mount (FT-1's T3 plate)",Monitoring,0.0,0.0,1.0,164.0,0.0,0.0
+monitoring-safety.csv,5,B0227,MON1,model,,optic,"Computar M2514-MP2 lens, 25 mm f/1.4, 2/3 in., C-mount (FT-1V's cube)",Monitoring,0.0,0.0,0.0,0.0,1.0,250.0
+monitoring-safety.csv,6,B0208,MON1,fixed,,cable,"Raspberry Pi 5 camera cable, standard (15-pin) to mini (22-pin), 500 mm",Monitoring,1.0,3.0,1.0,3.0,1.0,3.0
+monitoring-safety.csv,7,B0232,MON1,model,,optic,"Thorlabs FESH1000 Ø25.0 mm premium short-pass filter, 1000 nm cut-off, in its mounting ring",Monitoring,4.0,677.04,4.0,677.04,4.0,677.04
+monitoring-safety.csv,8,B0240,MON4,model,,optic mount,Thorlabs SM1RR SM1 retaining ring for Ø1 in. lens tubes and mounts,Monitoring,7.0,36.47,7.0,36.47,7.0,36.47
+monitoring-safety.csv,9,B0245,MON1,model,,optic mount,"Thorlabs TR50/M Ø12.7 mm optical post, 50 mm, M4 setscrew, M6 tap (camera post)",Monitoring,1.0,6.31,1.0,6.31,1.0,6.31
+monitoring-safety.csv,10,B0244,MON1b,model,,optic mount,"Thorlabs TR30/M Ø12.7 mm optical post, 30 mm, M4 setscrew, M6 tap (camera arm; FT-1T3's post)",Monitoring,1.0,5.76,2.0,11.52,1.0,5.76
+monitoring-safety.csv,11,B0243,MON1,model,,optic mount,"Thorlabs SWC/M swivel post clamp, 360 deg, metric",Monitoring,1.0,29.37,1.0,29.37,1.0,29.37
+monitoring-safety.csv,12,B0236,MON1,model,,optic mount,"Thorlabs AP25E6M adapter, 1/4-20 external to M6 external (arm into the camera's tripod mount)",Monitoring,1.0,2.47,1.0,2.47,1.0,2.47
+monitoring-safety.csv,13,B0247,MK-20,fixed,,screw,"Set screw, M6 x 1.0 x 10, 18-8 stainless, cup point: joins the post's M6 tap to MK-20a's M6 tap",Monitoring,1.0,1.2,1.0,1.2,1.0,1.2
+monitoring-safety.csv,14,B0215,MK-20,fixed,,consumable,"Structural epoxy, two-part, small twin tube: bonds MK-20a to the box door or the cube's top plate",Monitoring,1.0,10.0,1.0,10.0,1.0,10.0
+monitoring-safety.csv,16,B0228,MK-19,model,,optic,"Window, Ø25.4 x 3.0 mm UV fused silica, uncoated (port blocks MK-19b and MK-21a)",Monitoring,3.0,180.0,3.0,180.0,3.0,180.0
+monitoring-safety.csv,17,B0235,MK-19,model,,optic,"Cover slide, Ø25.4 x 1.0 mm UV fused silica, uncoated (under each port window)",Monitoring,3.0,330.78,3.0,330.78,3.0,330.78
+monitoring-safety.csv,18,B0254,MK-19,model,,seal,"O-ring AS568-028, FKM (Viton) 75A: MK-19b's face groove",Monitoring,1.0,3.0,1.0,3.0,1.0,3.0
+monitoring-safety.csv,19,B0253,MK-21,model,,seal,"O-ring AS568-026, FKM (Viton) 75A: MK-21a's face groove",Monitoring,2.0,4.0,2.0,4.0,2.0,4.0
+monitoring-safety.csv,20,B0251,MK-21,model,,screw,"Socket head screw, M3 x 0.5 x 10, 316 stainless, fully threaded: port blocks on the box's walls and door, and the light blocks into the cube plates' M3 x 8 taps",Monitoring,12.0,14.84,12.0,14.84,8.0,14.84
+monitoring-safety.csv,21,B0250,MK-19,model,,screw,"Socket head screw, M3 x 0.5 x 8, 316 stainless, fully threaded: the cube's camera block into MK-13's M3 x 6 taps",Monitoring,0.0,0.0,0.0,0.0,4.0,14.3
+monitoring-safety.csv,22,B0224,MK-21,fixed,,nut,"Nylon-insert lock nut, M3 x 0.5, 18-8 stainless: port-block screws inside the box's 1.9 mm walls",Monitoring,12.0,2.1,12.0,2.1,0.0,0.0
+monitoring-safety.csv,23,B0261,MK-21,fixed,,washer,"Flat washer, M3, 18-8 stainless: under the box-side lock nuts",Monitoring,12.0,0.84,12.0,0.84,0.0,0.0
+monitoring-safety.csv,24,B0214,MK-19,fixed,,consumable,"RTV silicone, clear, small tube: seals each port window's top edge in its seat",Monitoring,1.0,10.0,1.0,10.0,1.0,10.0
+monitoring-safety.csv,27,B0233,MON2,model,,optic,"Thorlabs MCWHL7 cold white (6500 K) mounted LED, SM1-threaded heat sink, cable to the LEDD1B",Monitoring,2.0,505.26,2.0,505.26,2.0,505.26
+monitoring-safety.csv,28,B0241,MON2,model,,optic mount,"Thorlabs SM1T2 SM1 coupler, external threads, 0.5 in. long, two lock rings",Monitoring,3.0,75.87,3.0,75.87,3.0,75.87
+monitoring-safety.csv,29,B0216,MON2,model,,controller,"Thorlabs LEDD1B T-Cube LED driver, 1200 mA (power supply not included)",Monitoring,2.0,760.08,2.0,760.08,2.0,760.08
+monitoring-safety.csv,30,B0246,MON2,fixed,,power supply,"Thorlabs KPS201 15 V 2.66 A power supply, 3.5 mm jack, for one K- or T-Cube (one per LEDD1B)",Monitoring,2.0,86.3,2.0,86.3,2.0,86.3
+monitoring-safety.csv,31,B0230,MON4,fixed,,optic,"Thorlabs DMSP1000 Ø1 in. short-pass dichroic mirror, 1000 nm cut-off: replaces the head's 45 deg input mirror",Monitoring,1.0,331.76,1.0,331.76,1.0,331.76
+monitoring-safety.csv,32,B0229,MON4,model,,optic,"Thorlabs AC254-050-B achromatic doublet, f = 50 mm, Ø1 in., ARC 650-1050 nm",Monitoring,1.0,110.91,1.0,110.91,1.0,110.91
+monitoring-safety.csv,33,B0231,MON4,model,,optic,"Thorlabs FBH700-40 bandpass filter, Ø25 mm, CWL 700 nm, FWHM 40 nm",Monitoring,1.0,193.82,1.0,193.82,1.0,193.82
+monitoring-safety.csv,34,B0239,MON4,model,,optic mount,"Thorlabs SM1L15 SM1 lens tube, 1.5 in. thread depth, one retaining ring",Monitoring,1.0,18.17,1.0,18.17,1.0,18.17
+monitoring-safety.csv,35,B0258,MON4,model,,sensor,"Thorlabs PDA36A2 Si switchable-gain amplified detector, 350-1100 nm (SM1 adapter included)",Monitoring,1.0,400.01,1.0,400.01,1.0,400.01
+monitoring-safety.csv,36,B0234,MON4,model,,optic,"Thorlabs P500K mounted precision pinhole, Ø500 um, Ø1 in. mount",Monitoring,1.0,84.12,1.0,84.12,1.0,84.12
+monitoring-safety.csv,37,B0242,MON4,model,,optic mount,"Thorlabs ST1XY-S 30 mm cage XY translator, micrometer drives",Monitoring,1.0,470.3,1.0,470.3,1.0,470.3
+monitoring-safety.csv,38,B0238,MON4,model,,optic mount,"Thorlabs ER2 cage assembly rod, Ø6 mm, 2 in. long (cut to 41 mm)",Monitoring,4.0,28.2,4.0,28.2,4.0,28.2
+monitoring-safety.csv,39,B0237,MON4,model,,optic mount,"Thorlabs CCM1-P01 30 mm cage cube-mounted turning mirror, protected silver, 8-32 tap",Monitoring,1.0,198.66,1.0,198.66,1.0,198.66
+monitoring-safety.csv,41,B0260,MK-22,model,,standoff,"Round standoff, M4 x 0.7 male-female, 18-8 stainless, 17 mm body, about Ø6: MK-22a off the mirror block",Monitoring,2.0,10.0,2.0,10.0,2.0,10.0
+monitoring-safety.csv,42,B0252,MK-22,model,,screw,"Socket head screw, M4 x 0.7 x 10, 316 stainless, fully threaded: MK-22a into the standoffs",Monitoring,2.0,17.81,2.0,17.81,2.0,17.81
+monitoring-safety.csv,44,B0259,MON5,model,,sensor,"Acoustic-emission sensor, 150 kHz resonant, integrated 40 dB preamp, BNC (PXR15I; drawn as a MISTRAS R15I-AST)",Monitoring,0.0,0.0,1.0,809.1,1.0,809.1
+monitoring-safety.csv,45,B0213,MON5,fixed,,consumable,"AE couplant, small tube (ultrasonic couplant or high-vacuum grease)",Monitoring,0.0,0.0,1.0,15.0,1.0,15.0
+monitoring-safety.csv,46,B0219,MON5,fixed,,instrument,AE 28 V decoupler (phantom power for the sensor's preamp) with its 28 V supply,Monitoring,0.0,0.0,1.0,75.0,1.0,75.0
+monitoring-safety.csv,47,B0209,MON5,model,,cable,"BNC male to BNC male cable, RG58C/U, 72 in. (Pomona): AE sensor to decoupler, decoupler to PicoScope, PDA36A2 to PicoScope",Monitoring,1.0,25.0,3.0,75.0,3.0,75.0
+monitoring-safety.csv,49,B0249,MON5,model,,screw,"Socket head cap screw, M3 x 0.5 x 6, 316 stainless: the AE hold-down's tab into MK-15c's tap C",Monitoring,0.0,0.0,1.0,0.3,1.0,0.3
+monitoring-safety.csv,50,B0248,MON5,model,,screw,"Thumb screw, nylon, M4 x 0.7, about 12 mm: presses the AE sensor",Monitoring,0.0,0.0,1.0,3.0,1.0,3.0
+monitoring-safety.csv,51,B0223,MON5,model,,nut,"Hex nut, nylon, M4 x 0.7: holds the AE thumb screw in MK-15d's 4.5 hole",Monitoring,0.0,0.0,1.0,0.6,1.0,0.6
+monitoring-safety.csv,52,B0256,MON6,model,,sensor,"Labfacility XE-3450-001 self-adhesive silicone patch thermocouple, type K, IEC, 1 m PFA lead",Monitoring,2.0,105.58,2.0,105.58,2.0,105.58
+monitoring-safety.csv,54,B0212,MON6,model,,connector,"Labfacility IM-K-M miniature flat-pin plug, type K, IEC (XE-1100-001)",Monitoring,2.0,10.02,2.0,10.02,2.0,10.02
+monitoring-safety.csv,55,B0218,MON6,model,,fitting,"Swagelok SS-100-61BT bulkhead union, 316 SS, 1/16 in. tube, bored through (box-air probe)",Monitoring,1.0,75.0,1.0,75.0,0.0,0.0
+monitoring-safety.csv,56,B0255,MON6,model,,sensor,"Thermocouple probe, type K, 1/16 in. 316 SS sheath, ungrounded, about 6 in., with lead (box air)",Monitoring,1.0,45.0,1.0,45.0,0.0,0.0
+monitoring-safety.csv,57,B0112,H3,model,,sensor,"Thermocouple probe, type K, 1/16 in. sheath, with TT-K-24 lead: the heater plate's (not chosen, H3)",Bed and piston drive,1.0,45.0,1.0,45.0,1.0,45.0
+monitoring-safety.csv,59,B0113,H3,model,,sensor,"Omega KMTXL-062U-6 type K probe, 1/16 in. sheath, 6 in., ungrounded, molded transition, TT-K-24 lead (well block)",Bed and piston drive,1.0,45.0,1.0,45.0,1.0,45.0
+monitoring-safety.csv,61,B0221,MON8,model,,instrument,"Pico Technology PicoScope 4824A, 8 channels, 20 MHz, 12-bit, USB 3.0 (without probes)",Monitoring,1.0,2999.0,1.0,2999.0,1.0,2999.0
+monitoring-safety.csv,62,B0210,MON8b,model,,cable,"L-com CA3A-90UB-1M USB 3.0 cable, straight A to up-angle B, 1 m",Monitoring,1.0,57.79,1.0,57.79,1.0,57.79
+monitoring-safety.csv,64,B0274,S2,fixed,,ppe,"Laser safety glasses, Universal frame, OD 7+ and EN 207 D LB6 at >950-1080 nm, 59 % VLT",Lab safety equipment,3.0,652.41,3.0,652.41,3.0,652.41
+monitoring-safety.csv,65,B0281,S3,fixed,,safety,"Class D fire extinguisher, 30 lb sodium chloride",Lab safety equipment,1.0,920.22,1.0,920.22,1.0,920.22
+monitoring-safety.csv,66,B0265,S4,fixed,,instrument,"Room O2-deficiency monitor, Macurco OX-6, 0-25 % O2, two relays, 4-20 mA",Lab safety equipment,1.0,553.5,1.0,553.5,1.0,553.5
+monitoring-safety.csv,67,B0270,S10,fixed,,label,"NOTICE sign, ANSI Z535, 10 x 14 in.: Class 1 laser system with an embedded Class 4 laser",Lab safety equipment,1.0,29.92,1.0,29.92,1.0,29.92
+monitoring-safety.csv,68,B0272,S11,fixed,,other,"Two-pocket acrylic wall holder for letter sheets (SOP, service procedure, authorized users)",Lab safety equipment,1.0,40.0,1.0,40.0,1.0,40.0
+monitoring-safety.csv,69,B0275,S13,fixed,,ppe,"Half-facepiece respirator, 3M 6502QL, medium (size at the fit test)",Lab safety equipment,2.0,86.0,2.0,86.0,2.0,86.0
+monitoring-safety.csv,70,B0277,S14,fixed,,ppe,"P100 particulate filters, 3M 2091, pack of 2",Lab safety equipment,3.0,45.0,3.0,45.0,3.0,45.0
+monitoring-safety.csv,71,B0273,S15,fixed,,ppe,"Flame-resistant lab coat, Bulwark KNL2, Nomex IIIA, royal blue (size per person)",Lab safety equipment,2.0,259.9,2.0,259.9,2.0,259.9
+monitoring-safety.csv,72,B0278,S16,fixed,,ppe,"Nitrile gloves, powder-free, 6 mil, blue, large (carton)",Lab safety equipment,2.0,34.0,2.0,34.0,2.0,34.0
+monitoring-safety.csv,73,B0279,S17,fixed,,safety,"Retracting grounding and bonding cable coil, 10 ft, two FM-approved hand clamps",Lab safety equipment,1.0,107.0,1.0,107.0,1.0,107.0
+monitoring-safety.csv,74,B0280,S17,fixed,,safety,"Justrite 08496 coiled antistatic grounding wire, 10 ft, hand clamp and 1/4 in. terminal",Lab safety equipment,2.0,115.12,2.0,115.12,2.0,115.12
+monitoring-safety.csv,75,B0290,S18,fixed,,tool,"Non-sparking scoop, 3 x 8 in., aluminum bronze, Ampco S-43",Lab safety equipment,1.0,262.22,1.0,262.22,1.0,262.22
+monitoring-safety.csv,76,B0291,S18,fixed,,tool,"Non-sparking stiff spatula, aluminum bronze, Ampco S-91",Lab safety equipment,1.0,125.13,1.0,125.13,1.0,125.13
+monitoring-safety.csv,77,B0282,S19,fixed,,safety,"Class D extinguishing agent, Ansul Met-L-X, 50 lb pail",Lab safety equipment,1.0,484.25,1.0,484.25,1.0,484.25
+monitoring-safety.csv,78,B0268,S19,fixed,,label,Met-L-X pail sign (Ansul),Lab safety equipment,1.0,21.0,1.0,21.0,1.0,21.0
+monitoring-safety.csv,79,B0292,S19,fixed,,tool,"Non-sparking dustpan, aluminum bronze, Ampco D-50",Lab safety equipment,1.0,211.66,1.0,211.66,1.0,211.66
+monitoring-safety.csv,80,B0293,S19,fixed,,tool,Horsehair counter brush (Uline H-2509),Lab safety equipment,2.0,34.0,2.0,34.0,2.0,34.0
+monitoring-safety.csv,81,B0262,S19,fixed,,consumable,"Steel pail, 5 gal, open top, unlined, gray (dry sand, lidded waste, spare)",Lab safety equipment,3.0,45.0,3.0,45.0,3.0,45.0
+monitoring-safety.csv,82,B0289,S20,fixed,,tool,"Air-powered vacuum listed Class II Div 1 Group E (NFPA 484), Dynabrade Division 1 class",Lab safety equipment,1.0,3189.78,1.0,3189.78,1.0,3189.78
+monitoring-safety.csv,83,B0264,S21,fixed,,furniture,"Double-wall steel safety cabinet, 17 x 17 x 22 in. (Uline H-2569M): sealed powder storage",Lab safety equipment,1.0,665.0,1.0,665.0,1.0,665.0
+monitoring-safety.csv,84,B0263,S21,fixed,,consumable,"Unlined steel paint cans, 1 gal, with lids, carton of 34 (Uline S-7342)",Lab safety equipment,1.0,156.0,1.0,156.0,1.0,156.0
+monitoring-safety.csv,85,B0283,S22,fixed,,safety,"Gas cylinder wall bracket, 2-cylinder capacity, with straps",Lab safety equipment,2.0,134.0,2.0,134.0,2.0,134.0
+monitoring-safety.csv,86,B0266,S23,fixed,,instrument,"O2 monitor bump-test kit, Macurco OX-FTK: 17.0 % O2 cylinder, regulator and test hood",Lab safety equipment,1.0,670.0,1.0,670.0,1.0,670.0
+monitoring-safety.csv,87,B0276,S24,fixed,,ppe,"Heat-resistant gloves, Showa 8814 Charguard, to 500 F, large (pair)",Lab safety equipment,2.0,36.0,2.0,36.0,2.0,36.0
+monitoring-safety.csv,88,B0269,S24,fixed,,label,"WARNING HOT SURFACE labels, pack of 5 (SafetySign.com J6100-DF)",Lab safety equipment,1.0,20.03,1.0,20.03,1.0,20.03
+monitoring-safety.csv,89,B0267,S25,fixed,,label,Laser warning labels for the machine: Class 4 DANGER and 'when open' labels (ANSI Z535.4),Lab safety equipment,1.0,40.0,1.0,40.0,1.0,40.0
+monitoring-safety.csv,90,B0284,S26,fixed,,safety,"Lockout/tagout kit, electrical: 3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts",Lab safety equipment,1.0,215.0,1.0,215.0,1.0,215.0
+monitoring-safety.csv,91,B0285,S26,fixed,,safety,Plug lockout (Uline H-3435): the laser's and the machine's 120 V plugs,Lab safety equipment,2.0,40.0,2.0,40.0,2.0,40.0
+monitoring-safety.csv,92,B0287,S27,fixed,,safety,"First aid kit, ANSI Z308.1 Class B, metal case (50 person)",Lab safety equipment,1.0,155.0,1.0,155.0,1.0,155.0
+monitoring-safety.csv,93,B0286,S27,fixed,,safety,Burn kit (Uline H-4172),Lab safety equipment,1.0,56.0,1.0,56.0,1.0,56.0
+monitoring-safety.csv,94,B0288,S28,fixed,,safety,"Self-contained gravity eyewash station, 15 min, ANSI Z358.1 (Uline Slim Flow)",Lab safety equipment,1.0,250.0,1.0,250.0,1.0,250.0
+monitoring-safety.csv,95,B0271,P1,fixed,,major,"Inert glovebox for powder loading, Cleatech 2100-2-E",Lab safety equipment,1.0,2730.0,1.0,2730.0,1.0,2730.0

@@ -127,11 +127,11 @@ electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [terminal screws]",electrical,,FT-
 electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 11x6x5; 1 x 90x54.5x35
 electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 3x3x1
 electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,4 x 5x5x2
-electrical,C5,"SDR-240-24, 24 V control supply [bracket]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 84.5x54x10
-electrical,C5,"SDR-240-24, 24 V control supply [case]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 127.5x115.5x63.5
-electrical,C5,"SDR-240-24, 24 V control supply [label]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 60x41x0.5
-electrical,C5,"SDR-240-24, 24 V control supply [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 7.5x5x1
-electrical,C5,"SDR-240-24, 24 V control supply [screws]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,9,1,9,9 x 4x4x2
+electrical,C5,"SDR-240-24, 24 V control supply [bracket]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,1,1 x 84.5x54x10
+electrical,C5,"SDR-240-24, 24 V control supply [case]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,1,1 x 127.5x115.5x63.5
+electrical,C5,"SDR-240-24, 24 V control supply [label]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,1,1 x 60x41x0.5
+electrical,C5,"SDR-240-24, 24 V control supply [led]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,1,1 x 7.5x5x1
+electrical,C5,"SDR-240-24, 24 V control supply [screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,9,1,9,1,9,9 x 4x4x2
 electrical,C5,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,9,1,9,4 x 39x11.5x5; 1 x 24x5x5; 1 x 55.5x5x5; 1 x 256x5x5; 1 x 281.5x5x5; 1 x 417x5x5
 electrical,C5,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,5,1,5,2 x 59x17.5x7.5; 1 x 7.5x7.5x3; 1 x 7.5x7.5x4.5; 1 x 83.5x7.5x7.5
 electrical,C5,Zaber PS14S-48V37 supply (C5) [C14 inlet pins],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,3,1,3,3 x 8x4x2
@@ -198,36 +198,39 @@ electrical,C7,"Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's
 electrical,C7,"Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,1 x 4.5x3x3; 1 x 26.5x16.5x8
 electrical,C7,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,7,1,7,1,7,3 x 31x9.5x4; 1 x 6.5x4x4; 1 x 40x4x4; 1 x 52.5x4x4; 1 x 245x4x4
 electrical,C7,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,7,1,7,1,7,3 x 31x9.5x4; 1 x 6.5x4x4; 1 x 40x4x4; 1 x 52.5x4x4; 1 x 245x4x4
-electrical,H2,"CN708 limit controller (K2, latching) (door) [bezel]",electrical,,FT-0,1,5,0,0,0,0,4 x 7x5x1; 1 x 75x34x8
-electrical,H2,"CN708 limit controller (K2, latching) (door) [case]",electrical,,FT-0,1,3,0,0,0,0,2 x 36x8x2; 1 x 70x69x28
-electrical,H2,"CN708 limit controller (K2, latching) (door) [display]",electrical,,FT-0,1,1,0,0,0,0,1 x 67x16x0.5
-electrical,H2,"CN708 limit controller (K2, latching) (door) [terminals]",electrical,,FT-0,1,6,0,0,0,0,6 x 6.5x6.5x1
-electrical,H2,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,electrical,,FT-0,1,13,0,0,0,0,4 x 101x28.5x11; 1 x 11x11x1; 1 x 28x11x11; 1 x 37.5x11x11; 1 x 45.5x11x11; 1 x 65.5x17.5x11; 1 x 100x28x11; 1 x 120x11x11; 1 x 171.5x11x11; 1 x 212.5x11x11
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [aux block]",electrical,,FT-0,1,1,0,0,0,0,1 x 48.5x44x42
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [body]",electrical,,FT-0,1,1,0,0,0,0,1 x 100.5x80.5x45
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [marker tag]",electrical,,FT-0,1,1,0,0,0,0,1 x 20x7x0
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",electrical,,FT-0,1,20,0,0,0,0,20 x 6x6x1
-electrical,H2,K2 heater contactor (CN708 limit) [aux block],electrical,,FT-0,1,1,0,0,0,0,1 x 48.5x44x42
-electrical,H2,K2 heater contactor (CN708 limit) [body],electrical,,FT-0,1,1,0,0,0,0,1 x 100.5x80.5x45
-electrical,H2,K2 heater contactor (CN708 limit) [marker tag],electrical,,FT-0,1,1,0,0,0,0,1 x 20x7x0
-electrical,H2,"K2 heater contactor (CN708 limit) [screws, aux block screws]",electrical,,FT-0,1,20,0,0,0,0,20 x 6x6x1
+electrical,H2,"CN708 limit controller (K2, latching) (door) [bezel]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,5,1,5,1,5,4 x 7x5x1; 1 x 75x34x8
+electrical,H2,"CN708 limit controller (K2, latching) (door) [case]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,2 x 36x8x2; 1 x 70x69x28
+electrical,H2,"CN708 limit controller (K2, latching) (door) [display]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 67x16x0.5
+electrical,H2,"CN708 limit controller (K2, latching) (door) [terminals]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,6,1,6,1,6,6 x 6.5x6.5x1
+electrical,H2,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,13,1,13,1,13,4 x 101x28.5x11; 1 x 11x11x1; 1 x 28x11x11; 1 x 37.5x11x11; 1 x 45.5x11x11; 1 x 65.5x17.5x11; 1 x 100x28x11; 1 x 120x11x11; 1 x 171.5x11x11; 1 x 212.5x11x11
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [aux block]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 48.5x44x42
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 100.5x80.5x45
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [marker tag]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 20x7x0
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,20,1,20,1,20,20 x 6x6x1
+electrical,H2,K2 heater contactor (CN708 limit) [aux block],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 48.5x44x42
+electrical,H2,K2 heater contactor (CN708 limit) [body],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 100.5x80.5x45
+electrical,H2,K2 heater contactor (CN708 limit) [marker tag],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 20x7x0
+electrical,H2,"K2 heater contactor (CN708 limit) [screws, aux block screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,20,1,20,1,20,20 x 6x6x1
 electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [case],electrical,,FT-0,1,1,0,0,0,0,1 x 217x118.5x31
 electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [label],electrical,,FT-0,1,1,0,0,0,0,1 x 90x85x0
 electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [screws],electrical,,FT-0,1,9,0,0,0,0,9 x 6x6x1.5
 electrical,H2,"LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",electrical,,FT-0,1,2,0,0,0,0,1 x 56x56x1; 1 x 85x15x14.5
+electrical,H2,"Lead terminal block, 10-way pluggable, on the rod-end block",drive,piston,FT-1/t3,0,0,1,1,0,0,1 x 24x20x16
+electrical,H2,"Lead terminal block, 4-way pluggable, on the rod-end block",drive,piston,FT-1/d25,0,0,1,1,0,0,1 x 24x20x16
 electrical,H2,"Lead terminal block, 6-way pluggable",drive,,FT-0,1,1,0,0,0,0,1 x 30x18x16
-electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",electrical,,FT-0,1,1,0,0,0,0,1 x 105x65.5x17.5
-electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [screws]",electrical,,FT-0,1,2,0,0,0,0,2 x 7x7x2
-electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",electrical,,FT-0,1,1,0,0,0,0,1 x 14.5x8x7.5
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",electrical,,FT-0,1,6,0,0,0,0,4 x 7x5x1; 1 x 48x48x9.5; 1 x 49x49x2.5
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",electrical,,FT-0,1,3,0,0,0,0,2 x 41x8x2; 1 x 77.5x44.5x44.5
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",electrical,,FT-0,1,1,0,0,0,0,1 x 40x20x0.5
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",electrical,,FT-0,1,15,0,0,0,0,15 x 6.5x6.5x1
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [cover],electrical,,FT-0,1,1,0,0,0,0,1 x 41.5x40.5x4.5
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [screws],electrical,,FT-0,1,4,0,0,0,0,4 x 6x6x2
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [sink],electrical,,FT-0,1,2,0,0,0,0,1 x 81x80x45; 1 x 88x37x6.5
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [ssr],electrical,,FT-0,1,1,0,0,0,0,1 x 57.5x44.5x18
-electrical,H2,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",electrical,,FT-0,1,9,0,0,0,0,2 x 101x28.5x11; 1 x 11x11x0.5; 1 x 12.5x11x11; 1 x 27.5x12x11; 1 x 28x12x11; 1 x 92.5x11x11; 1 x 146x11x11; 1 x 166.5x11x11
+electrical,H2,"Lead terminal block, 6-way pluggable, on the rod-end block",drive,piston,FT-1/d40 FT-1V,0,0,1,1,1,1,1 x 24x20x16
+electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 105x65.5x17.5
+electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,2 x 7x7x2
+electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 14.5x8x7.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,6,1,6,1,6,4 x 7x5x1; 1 x 48x48x9.5; 1 x 49x49x2.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,2 x 41x8x2; 1 x 77.5x44.5x44.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 40x20x0.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,15,1,15,1,15,15 x 6.5x6.5x1
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [cover],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 41.5x40.5x4.5
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [screws],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,4,1,4,1,4,4 x 6x6x2
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [sink],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 81x80x45; 1 x 88x37x6.5
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [ssr],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 57.5x44.5x18
+electrical,H2,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,9,1,9,0,0,2 x 101x28.5x11; 1 x 11x11x0.5; 1 x 12.5x11x11; 1 x 27.5x12x11; 1 x 28x12x11; 1 x 92.5x11x11; 1 x 146x11x11; 1 x 166.5x11x11
 electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [case],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 219x107.5x64.5
 electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [label],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 110x75x0
 electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [screws],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,9,1,9,6 x 6x6x2; 3 x 7x7x2
@@ -586,45 +589,50 @@ gas-water,G2b,"Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sher
 gas-water,G2b,"Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): handwheel",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 57x51.5x12.5
 gas-water,G2b,"Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): label band",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 236x236x200
 gas-water,G2b,"Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve (Sherwood GSV58061 class): valve",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 92.5x68.5x30.5
-gas-water,G3,"Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",gas,,FT-0,1,1,0,0,0,0,1 x 40.5x15.5x14.5
-gas-water,G3,"Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",gas,,FT-0,1,1,0,0,0,0,1 x 202x44x8
+gas-water,G3,"Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 40.5x15.5x14.5
+gas-water,G3,"Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 202x44x8
 gas-water,G3,"Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V",gas,,FT-1V,0,0,0,0,1,1,1 x 73.5x26.5x6.5
-gas-water,G3,Exhaust bulkhead 2 capped inside (Swagelok SS-810-C),gas,,FT-0,1,1,0,0,0,0,1 x 30.5x24.5x22
+gas-water,G3,Exhaust bulkhead 2 capped inside (Swagelok SS-810-C),gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 30.5x24.5x22
 gas-water,G3,"Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V",gas,,FT-1V,0,0,0,0,1,1,1 x 42x9.5x9.5
-gas-water,G3,Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union,gas,,FT-0,1,1,0,0,0,0,1 x 114.5x37x11
-gas-water,G3,Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1,gas,,FT-0,1,1,0,0,0,0,1 x 49.5x12.5x12.5
-gas-water,G3,"Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",gas,,FT-0,1,1,0,0,0,0,1 x 48.5x24.5x22
+gas-water,G3,Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union,gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 114.5x37x11
+gas-water,G3,Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1,gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 49.5x12.5x12.5
+gas-water,G3,"Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",gas,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 48.5x24.5x22
 gas-water,G3,"FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)",gas,,FT-1V,0,0,0,0,1,1,1 x 41x15.5x14.5
 gas-water,G3,"FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)",gas,,FT-1V,0,0,0,0,1,1,1 x 45x19x17.5
 gas-water,G3,"Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",gas,,FT-0 FT-1V,1,1,0,0,1,1,1 x 35x21x21
 gas-water,G3,"Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)",gas,,FT-0 FT-1V,1,1,0,0,1,1,1 x 41x19x17.5
-gas-water,G3b,"Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 64x21x19
-gas-water,G3b,"Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 204x84x81
+gas-water,G3b,"Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 64x21x19
+gas-water,G3b,"Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 204x84x81
+gas-water,G3b,"Argon feed line, 3/8 in. x 0.035 304, gas panel to the cube, under the door's swing (FT-1V)",gas,,FT-1V,0,0,0,0,1,1,1 x 700.5x168x122
 gas-water,G3b,"Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket",gas,,FT-1/t3,0,0,1,1,0,0,1 x 227.5x37.5x9.5
-gas-water,G3b,"Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 71x26x26
-gas-water,G3b,"Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 71x26.5x24
-gas-water,G3b,"Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 73x64.5x64
+gas-water,G3b,"Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 71x26x26
+gas-water,G3b,"Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 71x26.5x24
+gas-water,G3b,"Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 73x64.5x64
 gas-water,G3b,"Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c",gas,,FT-1/t3,0,0,1,1,0,0,1 x 25x9.5x9.5
 gas-water,G3b,"Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c",gas,,FT-1/t3,0,0,1,1,0,0,1 x 25x9.5x9.5
-gas-water,G3b,"Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 196x77.5x12.5
-gas-water,G3b,"Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 472x171x12.5
+gas-water,G3b,"Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 196x77.5x12.5
+gas-water,G3b,"Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 472x171x12.5
+gas-water,G3b,"Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)",gas,,FT-1V,0,0,0,0,1,1,1 x 203.5x71.5x12.5
 gas-water,G3b,"Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",gas,,FT-1/t3,0,0,1,1,0,0,1 x 159x63.5x12.5
 gas-water,G3b,"Exhaust line, left: SS-810-6-6 reducing union, 3/8 x 1/2 in.",gas,,FT-1/t3,0,0,1,1,0,0,1 x 48.5x24.5x22
 gas-water,G3b,"Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1",gas,,FT-1/t3,0,0,1,1,0,0,1 x 67x12.5x12.5
 gas-water,G3b,"Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.",gas,,FT-1/t3,0,0,1,1,0,0,1 x 48.5x24.5x22
-gas-water,G3b,"Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 51.5x31.5x28.5
-gas-water,G3b,"Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 54x24.5x22
-gas-water,G3b,"Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 54x24.5x22
-gas-water,G3b,Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector,gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 57x19x19
-gas-water,G3b,"Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 82x55.5x31.5
-gas-water,G3b,"Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 41x19x17.5
-gas-water,G3b,"Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 41x19x17.5
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): bonnet",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 32x32x4
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 50.5x46x42
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil nut",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 15.5x15.5x6
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din gasket",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 27.5x27.5x1.5
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din plug",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 56x34.5x27.5
-gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",gas,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,1,0,0,1 x 40.5x33.5x26.5
+gas-water,G3b,"Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 51.5x31.5x28.5
+gas-water,G3b,"Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 54x24.5x22
+gas-water,G3b,"Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 54x24.5x22
+gas-water,G3b,Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector,gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 57x19x19
+gas-water,G3b,"Exhaust tee's line 2 port plugged (Swagelok SS-1210-P), FT-1V",gas,,FT-1V,0,0,0,0,1,1,1 x 35.5x31.5x28.5
+gas-water,G3b,"Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 82x55.5x31.5
+gas-water,G3b,"FT-1V argon feed: reducing union on the feedthrough, 3/8 x 1/4 in. (Swagelok SS-600-6-4)",gas,,FT-1V,0,0,0,0,1,1,1 x 43x19x17.5
+gas-water,G3b,"FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6)",gas,,FT-1V,0,0,0,0,1,1,1 x 48.5x24.5x22
+gas-water,G3b,"Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 41x19x17.5
+gas-water,G3b,"Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 41x19x17.5
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): bonnet",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 32x32x4
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 50.5x46x42
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): coil nut",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 15.5x15.5x6
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din gasket",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 27.5x27.5x1.5
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din plug",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 56x34.5x27.5
+gas-water,G3b,"Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 40.5x33.5x26.5
 gas-water,G4,"Exhaust HEPA cradle (made: 6061, a V on the bench)",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 108x50x29.5
 gas-water,G4,"Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,6,1,6,1,6,4 x 19x14.5x1.5; 2 x 85x27.5x24.5
 gas-water,G4,"Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element",gas,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 68.5x63.5x63.5
