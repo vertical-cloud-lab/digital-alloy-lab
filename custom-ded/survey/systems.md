@@ -52,9 +52,9 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
    sources list at about $1,500-9,000 (MAX, Raycus, Reci) and complete 1.5 kW handheld welders, source and chiller
    included, at $3,500-4,500, against $27,000-28,000 for an IPG LightWELD 1500 XC. Blue costs about $60-160 per watt at
    100-200 W, nothing at 250 W or more has a public price, and green is quote-only. Western DED heads and feeders publish
-   no prices; Chinese ones run about $3,000-20,000 each. A purified glovebox is $23,500 or more against $5,500-7,500
-   unpurified, and a ppm O2 monitor about $5,000. **Estimated core cost of a 2 kW IR powder machine on the lab's own
-   robot: about $35,000-115,500 before motion and integration**, against $44,000-70,000 for a Chinese laser-head-feeder
+   no prices; Chinese ones run about $3,000-20,000 each. A new purified glovebox is about $23,500 (a used 2023 one about
+   $14,000) against $5,500-7,500 unpurified, and a ppm O2 monitor about $5,000. **Estimated core cost of a 2 kW IR powder machine on the lab's own
+   robot: about $35,000-111,000 before motion and integration**, against $44,000-70,000 for a Chinese laser-head-feeder
    kit and $300,000-1,200,000 all-in for the turnkey systems in PR 245 [D/V → I].
 3. **Arc wire is still the cheapest proven route for the naval alloys, and twin-wire feeding can vary composition.**
    CMT and pulsed GMAW have made near-dense CuNi 70/30 and 90/10 and dense NAB at an estimated 2.9-4.8 kg/h, and up to
@@ -198,8 +198,8 @@ absence)
 ## 3. Component prices for a lab build
 
 `component-prices.csv` holds every price point with its vendor, model, specification, listed price, date seen (all
-2026-12-16), URL and evidence label. Western makers of DED heads and feeders (Precitec, FormAlloy, Powder Motion Labs,
-Oerlikon Metco, Medicoat, Commersald, WAAM3D) publish no prices, so for those components the cheapest public numbers come
+2026-12-16), URL and evidence label. Western makers of DED heads and feeders (Precitec, Fraunhofer CMW's COAX nozzles, FormAlloy, Powder Motion
+Labs, GTV, Medicoat, Commersald, WAAM3D, Meltio) publish no prices, so for those components the cheapest public numbers come
 from Chinese and Indian marketplaces, which often show a teaser price for the smallest configuration.
 
 ### 3.1 What each component costs
@@ -213,16 +213,16 @@ Prices are rounded to the nearest $500 in this table; the CSV has the exact list
 | **Chiller for 1-2 kW** | Hanli HL-1500, about $1,000 FOB China [D] | S&A CWFL-1500, about $2,000; CWFL-2000BN, $3,000-3,500 [D] | The study assumes building chilled water, which would replace this [I] |
 | **Blue diode, 450 nm** | 100 W, 100 µm fiber, $6,000 (about $60/W) [D] | RPMC RPK445 (BWT-built), 100-200 W, $15,500-20,500 (about $100-160/W) [D] | **Nothing at 250 W or more has a public price** (BWT, Laserline LDMblue, HanWei, Sintec, RPMC, Agiltron). Nuburu has restarted its laser business through its Lyocon purchase [N] |
 | **Green, 515-532 nm** | none | TRUMPF TruDisk 1020/2021/3022, quote only [V] | IPG's catalog green CW lasers are 200 W or less; no Chinese CW green price found |
-| **Coaxial nozzle or cladding head** | Unnamed Chinese 8 kW head, about $4,000 (search snippet) [D]; generic Chinese heads $3,000-15,000 (marketplace reference range) [D] | Creed Engineering (India), about $14,500 [D]; Precitec YC52, FormAlloy, Greenstone, Huirui: quote only | The Chinese heads with published specs are water cooled with a QBH fiber input [D] |
+| **Coaxial nozzle or cladding head** | Unnamed Chinese 8 kW head, about $4,000 (search snippet) [D]; generic Chinese heads $3,000-15,000 (marketplace reference range) [D] | Creed Engineering (India), about $14,500 [D]; Fraunhofer CMW COAX 8 (to 8 kW), Precitec YC52, FormAlloy, Greenstone, Huirui: quote only [V/U] | The Chinese heads with published specs are water cooled with a QBH fiber input [D] |
 | **Laser + head + feeder kit, no motion** | Suzhou Saijia (3 kW Raycus), $44,000-70,000 FOB China [D] | n/a | A turnkey-ish benchmark for the laser chain |
 | **Complete Chinese robotic cladding cell** | 3 kW system, $85,000 [D] | Whirling Machine LC-A016, $145,000-190,000 [D] | A 6 kW cell listed at $12,000-17,500 is implausible (a bait price) |
-| **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, Medicoat, Oerlikon: quote only [V] | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
+| **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, GTV, Medicoat: quote only [V]; Oerlikon Metco's Twin feeders were not checked (Section 6) | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
 | **Pulse MIG / CMT source** | Fronius TPS 400i bare source, about $5,500 (UK, ex VAT) [D] | TPS 400i Standard package, about $9,500 [D]; **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D] | Fronius rents a TPS 400i for $1,440/month, plus $26/day for CMT [V]; used CMT sources $5,000-6,000 (Section 4) |
 | **AC/DC TIG source** | JASIC TIG 300P, about $500 (India) [D]; Fronius iWave 190i, $4,500 [D] | Miller Dynasty 300, $8,000; Dynasty 400, $12,500-22,000 [D] | |
 | **Cold-wire feeder** (TIG or laser wire) | $200-600 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
 | **Plasma** | Indian plasma welding sources, $500-9,500 (scope unverified) [D] | OTC Daihen WB-F300P, about $27,000 [D]; Commersald and WAAM3D: quote only [V] | Used plasma sources $2,500-8,500 (Section 4) |
 | **Cobot welding cell** | Vectis "Super DIY", $75,000 [V] | Vectis standard, $95,000-140,000 [V]; Hirebotics UR8 Long cobot welder, $105,000 [V]; Meltio robot cell "below 300,000 dollars" (2023) [N] | The lab already owns UR12e arms |
-| **Inert glovebox or enclosure** | Acrylic purge box (India), about $1,000 [D]; glove bag, about $500 [D] | Cleatech acrylic $5,500 or stainless $7,500, both without a purifier [V]; with a purifier to 10 ppm (India) about $23,500 [D]; Inert PureLab: quote only [V] | Used purified boxes $10,000-40,000 (Section 4) |
+| **Inert glovebox or enclosure** | Acrylic purge box (India), about $1,000 [D]; glove bag, about $500 [D] | Cleatech acrylic $5,500 or stainless $7,500, both without a purifier [V]; with a purifier to 10 ppm (India) about $23,500 [D]; Inert PureLab: quote only [V] | A used 2023 purified 4-port box works out at about $14,000 (a pair listed at $28,000); other used research boxes $2,000-40,000 (Section 4) |
 | **O2 monitor** | Percent-level monitors, $500-3,000 [V] | ppm monitor (0-1000 ppm, ±50 ppm), about $5,000 [V] | ±50 ppm is marginal for a target under 100 ppm |
 | **Laser safety** | Eyewear $26-200; interlock switch $199 [V] | Polycarbonate or glass windows up to about $2,500; portable curtain enclosure $6,500; laser welding booth $11,500-15,000 [V] | |
 
@@ -237,10 +237,10 @@ extraction, integration labor and argon are not included. All figures are [I], s
 | Chiller | $0 (building chilled water) | $3,500 | S&A CWFL-2000BN |
 | Coaxial head with collimating and focusing optics | $3,000 | $15,000 | Chinese cladding heads |
 | Two powder feeders (for two-powder in-situ alloying) | $10,000 | $40,000 | 2 × the Chinese reference range |
-| Inert enclosure | $5,500 | $28,000 | Unpurified Cleatech box up to a used purified box |
+| Inert enclosure | $5,500 | $23,500 | Unpurified Cleatech box up to a new purified box (India, 10 ppm); a used purified box was about $14,000 |
 | ppm O2 monitor | $5,000 | $5,000 | Cleatech 0-1000 ppm |
 | Laser safety: curtain enclosure, windows, interlocks, eyewear | $7,000 | $15,000 | Rockwell Laser Industries and IPG listings |
-| **Total, before motion and integration** | **about $35,000** | **about $115,500** | |
+| **Total, before motion and integration** | **about $35,000** | **about $111,000** | |
 
 For comparison: a Chinese laser-head-feeder kit is $44,000-70,000, complete Chinese robotic cladding cells are
 $85,000-190,000, and PR 245 estimated $300,000-1,200,000 all-in for the turnkey systems it ranked. A wire-arc cell on the
@@ -249,11 +249,109 @@ fume extraction and weld curtains, so roughly $10,000-35,000 before integration 
 
 ## 4. Used-market snapshot
 
-PLACEHOLDER-S4
+`used-market.csv` lists used and surplus offers seen on 2026-12-16 on Surplus Record, LabX, Machineseeker, dealer sites
+and eBay. eBay item pages and Machinio returned 403 to automated fetching, and many Machineseeker listings had already
+been removed, so this is a thin, dated snapshot, not a market survey. Prices in euros and pounds were converted at the
+rates in each row.
+
+| What | Used price seen | Notes |
+|---|---|---|
+| IR fiber sources | IPG YLR-1000-K (2020), about $10,000 (Austria, listing since removed) [D]; a 2018 Gweike 5 × 10 ft fiber cutter with a 1 kW IPG source, $20,000 (US) [D] | A new-in-box Raycus RFL-C1000 on eBay Germany at about $14,000 is several times the new marketplace price |
+| Handheld laser welders | IPG LightWELD 1500 XC, $21,000-24,500 (US dealers; most marked sold or archived) [D] | About $2,500-7,000 below new |
+| Chillers | Lauda WKL 1000, $1,000; Haskris R550X, $5,500 (LabX) [D] | |
+| Pulse MIG and CMT sources | Fronius TPS 4000 CMT (refurbished) and TPS CMT 2700/4000/5000 (ex-display), $5,000-6,000; older TransPuls Synergic units $2,000-4,500 (Germany and Austria) [D] | A used CMT source costs about a quarter of the new TPS 320i CMT package |
+| Plasma sources | Fronius DPS 500, about $2,500; EWM Tetrix 400 Plasma (2003), about $3,000; a 2018 Fronius robotic plasma set, about $8,500 [D] | |
+| Gloveboxes | A pair of 2023 VTI 4-port inert boxes with purifiers, $28,000 (about $14,000 each); GS Glovebox Mega 2 and MEGA3, $10,000-12,000; a 2016 "GB 1500", about $16,000; Coy dry box, $2,000; Terra Universal, about $2,000 [D] | Purifier status is unstated for most listings; check before counting on ppm-level O2 |
+| DED heads, nozzles and powder feeders | **No used listing found** | Searches ended when the budget ran out; a retry should include used thermal-spray powder feeders (for example Sulzer Metco 9MP or Praxair 1264) [I] |
 
 ## 5. Pages that blocked automated fetching
 
-PLACEHOLDER-S5
+These pages refused or defeated automated fetching on 2026-12-16 (HTTP 403, rate limiting, bot checks, JavaScript-only pages, or redirects to a login or identity provider). None was retried through a proxy, tunnel or login, and no captcha was attempted. A worker with the lab's tunnel may retry the first two groups; pages that redirect to a login (Springer's identity provider, AliExpress, Weldstar) need an account and should be left alone. Where a price was taken from a search snippet instead, the CSV row says so.
+
+**Price, vendor and marketplace pages (49)**
+
+- https://acceptance.reach.dog/shop/chinacnczone/products/bwt-1500w-cw15-fiber-laser-source-for-laser-welding-cleaning-cutting-machine-%E5%A4%8D%E5%88%B6 (TLS certificate mismatch)
+- https://alleriastore.com/products/ipg-fiber-laser-source (429 rate limited)
+- https://alleriastore.com/products/raycus-fiber-laser (429 rate limited)
+- https://alleriastore.com/products/s-a-fiber-laser-water-chiller-cwfl-1500w (429 rate limited (snippet price USD 521 not recorded: single US-only unit, unverifiable))
+- https://china.org.ru/product/1601230058084 (403)
+- https://china.org.ru/product/1601243056909 (403 (search snippet showed $4,000 cladding head))
+- https://dglanji.en.alibaba.com/product/62357203781-221844669/High_Power_Blue_Fiber_Coupled_450nm_45W_Fiber_Laser_for_CNC_Laser_Soldering_Machine.html (empty body (JS-only))
+- https://langer-engineering.odoo.com/shop/ipg-laser-65 (500 Internal Server Error)
+- https://m.indiamart.com/beamaticlaser/fiber-laser-source.html (429 rate limited)
+- https://m.made-in-china.com/hot-china-products/Laser_Cladding_Powder_Feeder.html (redirects to www.made-in-china.com search (403), not followed)
+- https://madeinchina.com/mall/show-1032675.html (403)
+- https://madeinchina.com/mall/show-372126.html (403)
+- https://mtixtl.com/collections/glovebox (429 rate limited)
+- https://mtixtl.com/collections/glovebox/products.json (429 rate limited)
+- https://mtixtl.com/collections/gloveboxes (429 rate limited (second attempt on MTI))
+- https://rpmclasers.com/?p=25425 (403)
+- https://store.cyberweld.com/products/miller-dynasty-400-tigrunner-907858001 (429 rate limited)
+- https://www.alibaba.com/product-detail/3KW-Fiber-laser-cladding-machine-system_60123406458.html (empty page (JS-only); search snippet showed $85,000/set for a complete 3 kW machine)
+- https://www.alibaba.com/product-detail/Raycus-1500W-Portable-Fiber-Laser-Equipment_1601043112137.html (empty body (JS-only))
+- https://www.alibaba.com/showroom/laser-cladding-powder-feeder.html (empty page (JS-only))
+- https://www.aliexpress.us/w/wholesale-laser-cladding-nozzle.html (redirects to login.aliexpress.com cookie sync (login flow, not followed))
+- https://www.all-smt.com/smt-parts/moer-smt-parts/1119.html (403)
+- https://www.arc-zone.com/profax-cold-wire?sort=1a (403)
+- https://www.businesswire.com/news/home/20260120738380/en/NUBURU-Completes-Lyocon-Acquisition-Re-Establishing-a-Revenue-Generating-Blue-Laser-Platform-Addressing-a-%2420-Billion-Global-Industrial-Market (403)
+- https://www.cloudraylaser.com/collections/fiber-cutting (429 rate limited (3 tries over ~10 min; stopped))
+- https://www.cormak.pl/gb/product/1059-fibre-laser-source-raycus-1000w.html (403)
+- https://www.dhgate.com/wholesale/laser+cladding+nozzle.html (fetch tool refused domain (blocked))
+- https://www.directindustry.com/prod/bescutter-llc/product-4602225-2709275.html (403)
+- https://www.directindustry.com/prod/jinan-lingxiu-laser-equipment-co-ltd/product-244016-2533339.html (403)
+- https://www.ebay.com/itm/135129014715 (403)
+- https://www.ebay.com/itm/336288111325 (403 (eBay item pages block fetch))
+- https://www.ebay.com/itm/365231415252 (403)
+- https://www.ebay.de/itm/127187791599 (403)
+- https://www.edmundoptics.com/p/445nm-2w-fiber-coupled-laser/54186/ (403)
+- https://www.equipt.com/listings/946342-new-ipg-lightweld-1500-xc-laser-welders-in-south-carolina (403)
+- https://www.exapro.com/ (403)
+- https://www.globalindustrial.com/p/s500-power-wave-advanced-process-welder-power-feed-84-ready-pak-550a-red (403)
+- https://www.hybridmanutech.com/ (SSL handshake failure)
+- https://www.kentek.com/ (403)
+- https://www.machinetools.com/en/for-sale/582550-ipg-lightweld-1500-xc-10-meter-welding-machinery-other/spec_sheet (403)
+- https://www.machinio.com/cat/glove-boxes (403)
+- https://www.machinio.com/manufacturer/ipg-photonics (403)
+- https://www.made-in-china.com/products-search/hot-china-products/Laser_Cladding_Nozzle.html (403)
+- https://www.made-in-china.com/products-search/hot-china-products/Laser_Cladding_Powder_Feeder.html (403)
+- https://www.msesupplies.com/products/teyu-fiber-laser-chiller (429 rate limited)
+- https://www.newegg.com/p/2Z3-00M0-00024 (403)
+- https://www.optoskand.com/ (redirects to coherent.com (Optoskand now part of Coherent))
+- https://www.weldstar.com/power-wave-s500-advanced-process-welder--11 (price requires login)
+- https://www.xtool.com/products/xtool-metalfab-laser-welder (429 rate limited)
+
+**Literature pages (28)**
+
+- https://aaltodoc.aalto.fi/items/7e381711-2949-49fe-9c3c-ade751a7d533 (Anubis bot-protection page (access denied))
+- https://aminer.cn//pub/665fedc101d2a3fbfc05fb02/achieving-ultra-high-efficiency-in-directed-energy-deposition-of-pure-copper-on (empty page (JavaScript app))
+- https://bib-pubdb1.desy.de/record/473030/files/Rodrigues_MatDes_2022.pdf (fetch returned empty content (no text))
+- https://cjme.springeropen.com/articles/10.1186/s10033-022-00807-z (redirects to link.springer.com (IdP flow))
+- https://doaj.org/article/1957c11835c64c6bbf8b72afce8bf06e (403)
+- https://doaj.org/article/4fdd66bf9e964ee891131d1126ce414c (403 (details used only from the search-engine index snippet))
+- https://doaj.org/article/535e4423f27f4daa9badf6bef7e535a2 (403)
+- https://fis.tu-dresden.de/portal/en/publications/integration-of-pure-copper-to-optimize-heat-dissipation-in-injection-mould-inserts-using-laser-metal-deposition(cb60e90e-e14f-44a0-af7f-89d3a680f9e8).html (Anubis bot-protection page (access denied))
+- https://link.springer.com/article/10.1007/s00170-020-05117-z (redirects to Springer IdP authorization (cookie/login flow))
+- https://link.springer.com/article/10.1007/s00170-024-14789-w (redirects to Springer IdP authorization (cookie/login flow))
+- https://link.springer.com/article/10.1007/s40964-025-01344-6 (Springer redirects to idp.springer.com authorization/cookie page (metadata read via Crossref instead; paper turned out to be EB-PBF, out of scope))
+- https://link.springer.com/content/pdf/10.1007/s00170-020-05117-z.pdf (redirects to Springer IdP authorization (cookie/login flow))
+- https://ouci.dntb.gov.ua/works/4L8YVKv4 (403)
+- https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4123947 (403 (SSRN preprint of Miao et al. 2022 bypass-current PAW CuNi))
+- https://par.nsf.gov/servlets/purl/10536579 (connection refused (ECONNREFUSED) on fetch)
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC6480198 (browser verification (bot check) page instead of article)
+- https://pub.confit.atlas.jp/en/event/lamp2025/presentation/4-02 (page renders empty to the fetch tool (JavaScript app); details used only from the search-engine index snippet)
+- https://pub.confit.atlas.jp/en/event/lamp2025/presentation/8-01 (page renders empty to the fetch tool (JavaScript app))
+- https://research.tees.ac.uk/en/publications/laser-directed-energy-deposition-based-additive-manufacturing-of--2/ (403)
+- https://run.unl.pt/bitstreams/5a814136-0d18-4048-975d-bd1d4f4e7c06/download (Anubis proof-of-work bot check (RCAAP); not attempted further. NOVA Lisbon thesis on TIG-WAAM and hot-forging WAAM of pure Cu)
+- https://run.unl.pt/entities/publication/aeac7dde-a63b-46fd-873f-dbcc8531b73e/full (Anubis bot-verification page (RCAAP))
+- https://sam.ensam.eu/bitstream/10985/25641/3/PIMM_PAM_2024_NORDET.pdf (403)
+- https://searchworks.jioinstitute.edu.in/articles/edo__ejs65947933 (timed out (no data for 30 s))
+- https://www.ebi.ac.uk/europepmc/webservices/rest/PMC/PMC10890330/citations (500 server error)
+- https://www.sciencedirect.com/science/article/pii/S2452321621004728 (403 (ScienceDirect; Govindaraj et al. 2021 NAB propeller, Procedia Struct. Integr. 34))
+- https://www.sciencedirect.com/science/article/pii/S2772369023000038 (403)
+- https://www.scientific.net/AST.148.47 (403 (Shah et al. 2024, CuAl8 WAAM, Adv. Sci. Technol. 148))
+- https://www.theseus.fi/handle/10024/907781 (403)
+
+**Not worth retrying:** 55 URLs returned 404 or 410 (removed listings or guessed category pages: alibaba.com, boulder.craigslist.org, cmw.fraunhofer.org, dir.indiamart.com, greenstone-tech.com, handles.figshare.com, labx.com, m.indiamart.com, m.made-in-china.com, machines4u.com.au, machineseeker.com, machineseeker.ie, machineseeker.nz, oerlikon.com, osti.gov, reach.dog, shop.ipgphotonics.com, tolertek.en.made-in-china.com, virmer.com, werktuigen.com); 6 were PDFs too large or not text-readable for the fetch tool; 3 loaded but showed no price.
 
 ## 6. Method and limits
 
