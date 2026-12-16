@@ -8,7 +8,8 @@
   updated enthalpy (so a cell that jumps across the mushy range still absorbs L).
 * Absorptance switches with the surface cell's liquid fraction: A = A_s + (A_l - A_s) f_l,
   which reproduces the jump in coupling when copper melts under an IR beam.
-* Top surface: linearized radiation (emissivity 0.3, estimate); other faces adiabatic.
+* Top surface: linearized radiation (emissivity 0.3, estimate); other faces adiabatic, except that
+  in the thin-wall runs the bottom face is held at T0 (the wall stands on a large substrate).
 * "wall" mode: one cell across a half-thickness t/2 (2D heat flow in the wall plane).
 No fluid flow (Marangoni), no evaporation, no powder: see README.md for the limits.
 """
@@ -66,7 +67,7 @@ class EnthalpyTable:
 
 def run(alloy, P, v, sigma, A_s, A_l, T0=298.0, mode="thick", t_wall=1.0e-3,
         dx=0.1e-3, d0=0.05e-3, growth=1.15, Ly=8e-3, Lz=8e-3, travel=10e-3, margin=3e-3,
-        eps=0.3, rtol=1e-5, verbose=False, snapshot=False, amg_every=20):
+        eps=0.3, rtol=1e-5, verbose=False, snapshot=False, amg_every=20, bottom="adiabatic"):
     t_start = time.time()
     Lx = travel + 2 * margin
     nx = int(round(Lx / dx))
@@ -128,6 +129,10 @@ def run(alloy, P, v, sigma, A_s, A_l, T0=298.0, mode="thick", t_wall=1.0e-3,
         diag[:, :, 0] += hr * Arad
         rhs = Cdt * T
         rhs[:, :, 0] += Q + hr * Arad * T0
+        if bottom == "T0":  # bottom face held at T0 (wall standing on a large heat sink)
+            Kb = k[:, :, -1] * DX[:, :, -1] * DY[:, :, -1] / (0.5 * DZ[:, :, -1])
+            diag[:, :, -1] += Kb
+            rhs[:, :, -1] += Kb * T0
         # assemble: index = (i*ny + j)*nz + kz
         offz = np.zeros((nx, ny, nz))
         offz[:, :, :-1] = -Kz

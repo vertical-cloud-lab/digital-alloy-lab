@@ -59,7 +59,7 @@ def one(case):
     label, alloy, P, v, As, Al, mode, T0 = case
     kw = dict(mode=mode, T0=T0)
     if mode == "wall":
-        kw.update(Lz=12e-3, growth=1.12, travel=14e-3)
+        kw.update(Lz=12e-3, growth=1.12, travel=14e-3, bottom="T0")
     r = fd3d.run(ALLOYS[alloy], P, v, SIG, As, Al, **kw)
     out = dict(label=label, alloy=alloy, P=P, v=v, A_s=As, A_l=Al, mode=mode, T0=T0,
                fd_depth=r["depth"], fd_width=r["width"], fd_length=r["length"], fd_Tpeak=r["Tpeak"],
