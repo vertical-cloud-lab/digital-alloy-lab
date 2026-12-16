@@ -23,6 +23,8 @@ from pathlib import Path
 from edison_client import EdisonClient, JobNames
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
+from edison_redact import scrub  # noqa: E402  (e-mails and phone numbers, issue 458)
 DONE = {"success", "fail", "failed", "cancelled", "error"}
 
 
@@ -55,7 +57,7 @@ def fetch(name, c=None):
     path = folder(name)
     task_id = json.loads((path / "_task_id.json").read_text())["task_id"]
     task = c.get_task(task_id=task_id, verbose=True)
-    data = task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task)
+    data = scrub(task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task))
     (path / "task_verbose.json").write_text(json.dumps(data, indent=1) + "\n")
     answer = (((data.get("environment_frame") or {}).get("state") or {}).get("state") or {})
     answer = ((answer.get("response") or {}).get("answer")) or {}
