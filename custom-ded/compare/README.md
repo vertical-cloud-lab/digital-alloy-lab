@@ -92,8 +92,10 @@ restock), then printing, then characterization, first in, first out, until the d
 for one machine, 60 for both: estimates). A composition counts as screened once it is characterized.
 
 - **LPBF:** one atomizer lot per composition; a lot must reach 15 g of 15-63 µm powder within 3 runs, or the
-  composition is dropped; then one Ø40 or Ø25 build, 2 builds a day at most. Build argon and purge from PR 294's
-  model; 10-20 % of builds fail in R&D (Caroli 2025, via [reliability][p294rel]).
+  composition is dropped; then one Ø40 or Ø25 screening build, 2 builds a day at most. Build argon and purge from
+  PR 294's model; 10-20 % of builds fail in R&D (Caroli 2025, via [reliability][p294rel]). FT-1T3's tensile bars
+  need a 164 g load ([fast track][p294ft]): 1-2 successful aluminum runs in the slow-pour case, 4 or more in the
+  JHU-like case, so they are left to the few alloys that pass the screen.
 - **DED:** in-situ mixed 15 x 15 x 8 mm pads from masters, 15-50 % of the feed made on the atomizer (a Cu run is
   made when that stock falls below 1 kg), the rest bought at $45-150/kg; pad time and powder from the
   [lab-fit model](../lab-fit/library_throughput_out.md), 32 pads a full machine-day (24-39), printed as whole 20-pad
