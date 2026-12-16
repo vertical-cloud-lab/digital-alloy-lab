@@ -16,9 +16,10 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
 1. **Every laser route has to be a Class 1 machine in CB 154.** At 1 kW IR the direct beam past the focus stays
    above the eye MPE for 71-118 m, and so does its mirror image off polished copper (70-117 m). At 500 W blue the
    figures are 47-88 m (75-141 m on the 10 s basis) and 35-65 m. The convex melt pool and the powder still
-   reach 0.7-5.6 m and 1.6-2.1 m. All of these are larger than the room (about 8 x 10 m). So either the beam is fully
-   enclosed with interlocks (Class 1), or the whole room becomes a laser-controlled area that the atomizer and LPBF
-   users can't enter without eyewear. A gantry inside a sealed steel argon box is Class 1 almost by construction.
+   reach 0.7-5.6 m and 1.6-2.1 m. The beam and mirror zones are about ten times the size of the room (about
+   8 x 10 m), and the pool's glints cross much of it. So either the beam is fully enclosed with interlocks
+   (Class 1), or the whole room becomes a laser-controlled area that the atomizer and LPBF users can't enter
+   without eyewear. A gantry inside a sealed steel argon box is Class 1 almost by construction.
    A laser head on the UR12e can point anywhere, so it needs a walk-in cell with a roof, which costs about twice as
    much ([`laser_hazard.py`](laser_hazard.py), [`out/laser_hazard.md`](out/laser_hazard.md)).
 2. **Eyewear and windows are wavelength-specific.** For eyewear, the full beam in the pupil needs OD 5.7 at 1 kW
@@ -36,8 +37,8 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
    watts (about 4 W at 1 kW).
 4. **Nickel-bearing fume decides the exhaust.** CuNi and NAB fume carries nickel, which NIOSH treats as a
    carcinogen with a REL of 0.015 mg/m³. Against the REL, every route needs about 97-99.9 % of its fume caught at
-   the source: 99.6-99.9 % for CuNi 70/30. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)). Laser DED: a sealed chamber
-   exhausted through a spark arrestor and HEPA to the building exhaust. Arc: a ventilated enclosure or a hood of
+   the source: 99.6-99.9 % for CuNi 70/30. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)).
+   Laser DED: a sealed chamber exhausted through a spark arrestor and HEPA to the building exhaust. Arc: a ventilated enclosure or a hood of
    150-800 CFM plus torch extraction. CB 154 (about 7,300 ft³, 9 ft ceiling) is below OSHA's 10,000 ft³ and 16 ft
    thresholds, so welding there needs local exhaust per 1910.252(c)(3), or 2,000 CFM of general ventilation per
    welder. Powder goes through the room's glovebox, with a combustible-dust vacuum, P100 or PAPR, and a Class D
@@ -216,8 +217,8 @@ distance it sits from the pool. Values for a window 0.3 m away:
 - **Laser-controlled area (only for service and alignment).** It needs a DANGER sign and a lit "laser in use" sign
   at every door, entry controls, eyewear for everyone inside, a rated curtain (LZ-10), and a written alignment
   procedure.
-  - An open laser cell would need the whole of CB 154 to be the controlled area: the pool's glints alone reach 6-9 m
-    at 1-2 kW.
+  - An open laser cell would need the whole of CB 154 to be the controlled area. The pool's glints alone reach
+    5.6-7.9 m at 1-2 kW IR, and 12.5 m at 1 kW blue on the 10 s basis.
   - Z136.1 calls for an LSO and registration of every Class 3B and 4 laser (university manuals above). A home-built
     machine "must be classified per the requirements of the ANSI Z136.1 standard" (Northwestern, via the LPBF
     source log).
@@ -305,8 +306,8 @@ and how much is imaged back onto the fiber core.
 | Plasma arc welding (PTA) | 400-800 A | 11 |
 
 OSHA adds: "start with a shade that is too dark to see the weld zone", then go lighter but never below the minimum
-(https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.133). Copper DED runs at roughly 120-250 A,
-so plan on shade 10-12 for windows and helmets.
+(https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.133). Copper DED runs at roughly 120-250 A
+(estimate), so plan on shade 10-12 for windows and helmets.
 
 **Curtains and windows.**
 - **Screens are required.** OSHA 1910.252(b)(2)(iii) requires noncombustible or flameproof screens or shields to
@@ -329,9 +330,9 @@ so plan on shade 10-12 for windows and helmets.
   Keep its covers on. Bond the gantry and the build plate to the work return, not to the building's conduits:
   1910.254(c)(2)(ii) forbids conduits as a return path. OSHA 1910.254(c)(3)(i) requires a disconnecting switch at
   or near each machine; lock it out before touching the torch or the wire feeder.
-- **Power supply.** CB 154 has ~11 A per phase left on its transformer after the atomizer (/tmp/notes/context.md,
-  sheet E1.0). A 300 A TIG source such as the Miller Dynasty 400 draws 36 A per phase at 208 V three-phase
-  (300 A at 60 % duty, 13.1 kVA,
+- **Power supply.** CB 154's 30 kVA transformer has about 8 kVA (~11 A per phase at 400Y/231 V) left after the
+  atomizer (`desktop-lpbf/fast-track/day0/cb154-facility.md`, from sheet E1.0). A 300 A TIG source such as the
+  Miller Dynasty 400 draws 36 A per phase at 208 V three-phase (300 A at 60 % duty, 13.1 kVA,
   [spec sheet](https://www.weldersupply.com/Content/files/ProductPDFs/Dynasty400SpecSheet.pdf)). An arc route
   therefore needs a new circuit (AR-06), and must not run from an extension cord or a shared receptacle.
 - **High-frequency arc starting (TIG, PTA).** It can upset nearby electronics: the laser controllers, the
@@ -443,8 +444,8 @@ gets no dilution credit.
 - **Purge gas per chamber.** A 1 m³ glovebox takes about 11.5 m³ of argon to reach 100 ppm O₂ (1.5 x ln(C0/C)
   volumes), which is more than one size-300 cylinder. A powder-DED chamber should therefore be as small as the
   part allows (0.25 m³ takes 2.9 m³ of argon).
-  - **Cylinders vs a liquid cylinder.** Cylinders are the safer inventory in the room: neither one nor two can
-    take the whole room below 18 %. A liquid cylinder is cheaper per m³ and lasts about 15 times longer, but one
+  - **Cylinders vs a liquid cylinder.** Cylinders are the safer inventory in the room. One can't take the room
+    below 19.5 %, and two take it to 19.1 %, not below 18 %. A liquid cylinder is cheaper per m³ and lasts about 15 times longer, but one
     failure could bring the room to 12 % O₂. If the lab wants liquid supply, put the liquid cylinder in a
     ventilated gas room or outside, and pipe it in. If it must be in the room, put it on the O₂ monitor's shutoff
     and keep it out of the containment enclosure.
@@ -487,10 +488,11 @@ gets no dilution credit.
   - the program limits, through the robot's safety configuration, that keep the head pointing down and inside
     the guarded volume.
 - **The UR12e** carries 12.5 kg at 1300 mm reach and up to 4 m/s at the tool
-  (https://www.universal-robots.com/products/ur12e/). A powder head with its hoses is within payload. The
-  4 m/s and the reach set the cell size.
+  (https://www.universal-robots.com/products/ur12e/). A powder head with its hoses (about 3-10 kg, estimate)
+  is within payload. The 4 m/s and the reach set the cell size.
   - UR certifies its safety functions (TÜV Rheinland) to PL d, Category 3, with 16 dual-channel safety-rated I/O
-    (UR safety FAQ above). The current UR12e-1300 datasheet lists 23 configurable safety functions
+    (UR safety FAQ above, whose table lists 17 functions). The current UR12e-1300 datasheet lists 23 configurable
+    safety functions
     ([datasheet](https://www.universal-robots.com/manuals/EN/DataSheets/UR12e-1300_techsheet_pdf_online/UR12e-1300_techsheet_en.pdf)).
   - Wire the door switch, scanner and laser shutter or arc stop into that I/O, and keep the laser's interlock
     chain at PL d or better as well.
@@ -556,7 +558,7 @@ gets no dilution credit.
 | [`controls-cost.csv`](controls-cost.csv) | every safety control with quantity, low and high cost, source or "estimate" |
 | [`cost_rollup.py`](cost_rollup.py) → [`out/cost_rollup.md`](out/cost_rollup.md) | the cost per route |
 
-Run them with `/tmp/venv312/bin/python custom-ded/safety/<script>.py`. They use only the standard library.
+Run them with `python custom-ded/safety/<script>.py` (Python 3.10+). They use only the standard library.
 
 ## Caveats
 
@@ -567,7 +569,9 @@ Run them with `/tmp/venv312/bin/python custom-ded/safety/<script>.py`. They use 
   chosen head's numbers.
 - **Melt pool.** The 5-15 % specular share and its cone are estimates. No measurement for CuNi or NAB pools was
   found. A photodiode ring or a goniometric measurement on the first coupons would replace them.
-- **Fume rates.** The fume formation rates are estimates pending literature values. The capture conclusion holds
-  across a factor of 10 either way.
+- **Fume rates.** The GMAW and CMT rates are steel-wire measurements (Keane et al. 2014), scaled up three times
+  for copper alloys (estimate). The laser DED, TIG and PTA rates are estimates, because no mass emission rate was
+  found. The capture conclusion holds across a factor of 10 either way: at a tenth of the TIG rate, CuNi 70/30
+  still needs about 96 % of its nickel caught.
 - **Costs.** Costs reuse public list prices read for the desktop LPBF (2026-12-12/13), and estimates elsewhere.
   Facility work and the field evaluation are the largest unknowns.
