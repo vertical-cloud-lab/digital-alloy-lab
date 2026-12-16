@@ -32,9 +32,9 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
 3. **Back reflection from copper is a machine-design problem, not only a safety one.** Polished copper reflects
    0.973 of 1070 nm light (0.54 at 450 nm). Square to the beam, the return goes straight back up the head: about
    810 W onto the fiber core at 1 kW with 3 mm defocus. A 1° tilt still leaves about 225 W. The design needs a
-   head tilt of 3-5°, a rough or oxidized start surface, a power ramp at start, a return photodiode that trips the
-   laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's few
-   watts (about 4 W at 1 kW).
+   head tilt of 3-6°, a rough or oxidized start surface, a power ramp at start, a return photodiode that trips the
+   laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's
+   return: about 4-12 W into the head at 1 kW IR, and 4-14 W at 500 W blue.
 4. **Nickel-bearing fume decides the exhaust.** CuNi and NAB fume carries nickel, which NIOSH treats as a
    carcinogen with a REL of 0.015 mg/m³. Against the REL, every route needs about 97-99.9 % of its fume caught at
    the source: 99.6-99.9 % for CuNi 70/30. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)).
@@ -95,7 +95,7 @@ Severity: **H** = can kill, blind or burn down the room; **M** = serious injury 
 | 1 | Direct beam and mirror return off copper (NHZ 22-264 m) | laser | H | Class 1 enclosure, interlocks, no line of sight; camera viewing | $3,000-8,000 box (LZ-01) or $20,000-40,000 cell (LZ-02); $1,500-3,500 interlocks (LZ-04) |
 | 2 | Glints off the convex pool and powder (NHZ 0.5-12.5 m) | laser | H | Rated windows or camera; eyewear for service | $250-1,500 (LZ-03); $360-870 eyewear (LZ-06/07) |
 | 3 | Wrong-wavelength eyewear (IR glasses at 450 nm) | blue, green | H | Eyewear labeled for each wavelength; no IR glasses where blue runs | in LZ-07 |
-| 4 | Back reflection into the fiber and head (up to ~0.97 P on flat Cu) | laser (IR worst) | M (machine), H if the fiber burns open | 3-5° tilt, rough start surface, power ramp, return photodiode trip, laser's back-reflection option | $500-1,500 (LZ-08) + vendor option |
+| 4 | Back reflection into the fiber and head (up to ~0.97 P on flat Cu) | laser (IR worst) | M (machine), H if the fiber burns open | 3-6° tilt, rough start surface, power ramp, return photodiode trip, laser's back-reflection option | $500-1,500 (LZ-08) + vendor option |
 | 5 | Fire from the beam (≥10 W/cm² out to 2.7 m at 1 kW) and hot spatter | laser, arc | H | All-metal enclosure, nothing combustible inside, thermal switches, Class D and ABC extinguishers, hot-work rules | $200-500 (LZ-11), $0-920 (PW-03) |
 | 6 | Skin burns from the direct beam (skin NHZ 5-10 m at 1 kW IR / 500 W blue) | laser | M | Enclosure; no hands in the cell with the beam armed | in LZ-01/04 |
 | 7 | Arc UV, blue light and IR (eyes, skin) | arc, PTA | M | Enclosure windows shade 10-12, screens, helmets | $3,000-11,000 (AR-01/02/03) |
@@ -257,7 +257,7 @@ and how much is imaged back onto the fiber core.
 | same, 3 mm defocus | 973 W | 809 W |
 | tilted 1°, 3 mm defocus | 295 W | 225 W |
 | tilted 3° or more | 0 W (it misses the cone) | 0 W |
-| convex pool, 15 % into 10°, square | 4 W | 3-4 W |
+| convex pool, 15 % into 10°, square (narrow / wide head) | 4 / 12 W | 4 / 9 W |
 | diffuse | about 1 W | small |
 
 - **The worst case is a flat surface square to the beam.** A cold, polished copper substrate at first light, or a
@@ -265,8 +265,9 @@ and how much is imaged back onto the fiber core.
 - **Blue and green.** At 500 W blue the flat case returns 269 W, because copper reflects less at 450 nm. Diode
   lasers have no gain fiber to amplify the return, but the connector and fiber end still absorb it (estimate).
 - **What the design must add:**
-  1. **Tilt.** Tilt the head (or the part) 3-5° from normal to the surface. The script's minimum is 1.7-2.3° for
-     the beam cone alone; real heads have larger clear apertures and a nozzle that re-reflects light.
+  1. **Tilt.** Tilt the head (or the part) 3-6° from normal to the surface. The tilt must at least equal the
+     head's focusing half-angle: 1.7-2.9° for the IR heads modeled, and 2.3-4.3° for the blue ones. Real heads
+     have larger clear apertures and a nozzle that re-reflects light, so add margin.
   2. **Start surface.** Start on a grit-blasted, oxidized or steel start tab, never on polished copper.
   3. **Power ramp.** Ramp power over the first 50-200 ms while the pool forms (estimate), and skip full-power
      dwells on smooth tracks.
@@ -549,7 +550,7 @@ gets no dilution credit.
      user.
    - Check the eyewear for the wavelength in use is at the door.
    - Clear combustibles out of the enclosure.
-   - Fit the start tab: rough, not polished copper. Check the head tilt.
+   - Fit the start tab: rough, not polished copper. Check the head tilt (3-6°).
 3. **Loading powder.**
    - Load in the glovebox only, using bonded containers and non-sparking tools.
    - Wear nitrile gloves and a lab coat; wear a P100 if the glovebox must be opened.

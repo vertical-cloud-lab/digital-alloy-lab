@@ -227,6 +227,8 @@ IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 3 deg,
 IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",2.135,W,screening geometry
 IR fiber laser 1070 nm,1070,1000.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0,W,screening geometry
 IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.6298,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, pool, wide head, tilt 0",12.31,W,screening geometry
+IR fiber laser 1070 nm,1070,1000.0,"Tilt that clears the head, flat mirror (narrow - wide head)",1.7-2.9,deg,2 tilt >= cone
 Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",269.2,W,screening geometry
 Blue diode laser 450 nm,450,500.0,"Back reflection onto core, flat, tilt 0 deg, defocus 0 mm",269.2,W,screening geometry
 Blue diode laser 450 nm,450,500.0,"Back reflection into head, flat, tilt 0 deg, defocus 3 mm",269.2,W,screening geometry
@@ -248,6 +250,8 @@ Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 3 deg, 
 Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",1.874,W,screening geometry
 Blue diode laser 450 nm,450,500.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0.4699,W,screening geometry
 Blue diode laser 450 nm,450,500.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.3198,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Back reflection into head, pool, wide head, tilt 0",13.85,W,screening geometry
+Blue diode laser 450 nm,450,500.0,"Tilt that clears the head, flat mirror (narrow - wide head)",2.3-4.3,deg,2 tilt >= cone
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",587.9,W,screening geometry
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, flat, tilt 0 deg, defocus 0 mm",587.9,W,screening geometry
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 3 mm",587.9,W,screening geometry
@@ -269,3 +273,5 @@ Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, tilt 5 deg, defocus 3 mm",2.135,W,screening geometry
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection onto core, pool, tilt 5 deg, defocus 3 mm",0,W,screening geometry
 Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, diffuse, tilt 0 deg, defocus 0 mm",0.4499,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Back reflection into head, pool, wide head, tilt 0",12.31,W,screening geometry
+Green disk/fiber laser 515 nm,515,1000.0,"Tilt that clears the head, flat mirror (narrow - wide head)",1.7-2.9,deg,2 tilt >= cone

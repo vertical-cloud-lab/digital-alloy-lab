@@ -200,18 +200,19 @@ def circle_overlap(r1: float, r2: float, d: float) -> float:
     return a + b - c
 
 
-def back_reflection(src: dict, p_w: float, tilt_deg: float, defocus_mm: float, surface: str) -> dict:
+def back_reflection(src: dict, p_w: float, tilt_deg: float, defocus_mm: float, surface: str, head: int = 0) -> dict:
     """Power returned into the head's clear aperture and onto the fiber core.
 
     surface = "flat": polished copper at the wavelength's reflectance (first light on a bare substrate, or a lap
     over a smooth solidified track). The mirror image of the focused cone comes back tilted by 2 x tilt.
     surface = "pool": the "high" convex melt-pool case (15 % into a 10 deg cone), centered on the axis when untilted.
     surface = "diffuse": Lambertian at RHO_DIFFUSE; the head collects sin^2(theta_h) of it.
-    Head acceptance half-angle theta_h = the focused cone's half-angle (phi_low / 2): the narrower, worse head.
+    Head acceptance half-angle theta_h = the focused cone's half-angle, phi[head] / 2 (head 0 = narrow cone, 1 = wide;
+    a wide head collects more of the pool's and the diffuse return, and needs more tilt to clear the mirror return).
     At the fiber: the spot images back onto the core (radius rc), blurred by the defocus, 2 dz theta_h (f_col/f_foc),
     and displaced laterally by 2 dz tilt (f_col/f_foc).
     """
-    th = src["phi"][0] / 2                      # rad, head acceptance half-angle
+    th = src["phi"][head] / 2                   # rad, head acceptance half-angle
     tilt = math.radians(tilt_deg)
     m = src["f_col"] / src["f_foc"]
     rc = src["core_um"] / 2000.0                # mm
@@ -235,9 +236,9 @@ def back_reflection(src: dict, p_w: float, tilt_deg: float, defocus_mm: float, s
     return {"into_head_W": p_w * into_head, "onto_core_W": p_w * into_head * core_frac}
 
 
-def min_tilt_to_clear_head_deg(src: dict) -> float:
+def min_tilt_to_clear_head_deg(src: dict, head: int = 0) -> float:
     """Tilt at which the flat-mirror return misses the acceptance cone entirely: 2 tilt >= 2 theta_h."""
-    return math.degrees(src["phi"][0] / 2)
+    return math.degrees(src["phi"][head] / 2)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -382,7 +383,15 @@ def main() -> None:
                 if br["onto_core_W"] is not None:
                     add(f"{s['name']} {s['lam']} nm", s["lam"], p, f"Back reflection onto core, {surface}, tilt {tilt:g} "
                         f"deg, defocus {dz:g} mm", br["onto_core_W"], "W", "screening geometry")
-        md.append(f"| | | | tilt that clears the head for a flat mirror: {min_tilt_to_clear_head_deg(s):.1f}° | | | |")
+        brw = back_reflection(s, p, 0.0, 0.0, "pool", head=1)
+        md.append(f"| {s['name']} {s['lam']} nm | {p / 1e3:g} kW | pool, wide head | 0° | 0 mm | "
+                  f"{brw['into_head_W']:.0f} W | {brw['onto_core_W']:.0f} W |")
+        add(f"{s['name']} {s['lam']} nm", s["lam"], p, "Back reflection into head, pool, wide head, tilt 0", brw["into_head_W"],
+            "W", "screening geometry")
+        md.append(f"| | | | tilt that clears the head for a flat mirror: {min_tilt_to_clear_head_deg(s, 0):.1f}° (narrow) - "
+                  f"{min_tilt_to_clear_head_deg(s, 1):.1f}° (wide) | | | |")
+        add(f"{s['name']} {s['lam']} nm", s["lam"], p, "Tilt that clears the head, flat mirror (narrow - wide head)",
+            f"{min_tilt_to_clear_head_deg(s, 0):.1f}-{min_tilt_to_clear_head_deg(s, 1):.1f}", "deg", "2 tilt >= cone")
     md.append("")
     md.append("Reading: a bare polished Cu substrate square to an IR beam can send nearly all of the power back to "
               "the fiber; a 3-5° tilt (or a rough, oxidized or grit-blasted start surface) removes the mirror "
