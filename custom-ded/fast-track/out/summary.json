@@ -1,17 +1,17 @@
 {
  "stats": {
   "enumerated": 622080,
-  "incompatible": 588330,
-  "checked": 33750,
-  "safety_pass": 9654,
-  "safety_fail": 24096,
+  "incompatible": 600030,
+  "checked": 22050,
+  "safety_pass": 5052,
+  "safety_fail": 16998,
   "gate_fail_counts": {
-   "ARC-1": 1530,
+   "ARC-1": 1088,
    "ROB-1": 2700,
    "GAS-1": 6750,
    "ARC-2": 170,
-   "LAS-1": 8320,
-   "LAS-2": 18720,
+   "LAS-1": 5824,
+   "LAS-2": 13312,
    "ROB-2": 2080
   }
  },
@@ -19,7 +19,7 @@
  "arc_rule": "nameplate",
  "hours_per_week": 20.0,
  "front_sizes": {
-  "goal1_cu_alloy": 20,
+  "goal1_cu_alloy": 19,
   "goal2_pure_cu": 23,
   "goal3_powder_gradient": 53
  },

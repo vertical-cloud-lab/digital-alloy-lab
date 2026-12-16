@@ -114,7 +114,7 @@
 | 25-27 | Approvals after the build (LSO review, field evaluation); first test wall for the record |
 
 <!-- front-goal1_cu_alloy -->
-20 configurations on the front, all shown, cheapest first (also in [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv)).
+19 configurations on the front, all shown, cheapest first (also in [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv)).
 
 | # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
 |---|---|---|---|---|---|---|---|---|
@@ -136,8 +136,7 @@
 | 16 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/NONE/ARC/HEAT400` | $71,500 ($37,000-$138,500) | $56,500 / $15,000 | 13.5 (8.8-29.0) | 99.8 | 0.16 | NEW208 | no (wire) |
 | 17 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/BOOTH/RAD/ARC/NONE` | $73,000 ($47,500-$137,000) | $56,000 / $17,000 | 11.0 (6.7-23.0) | 99.4 | 0.27 | NEW3PH | no (wire) |
 | 18 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/RAD/ARC/NONE` | $76,000 ($51,500-$134,500) | $61,000 / $15,000 | 11.5 (8.0-24.2) | 99.6 | 0.23 | NEW3PH | no (wire) |
-| 19 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/NONE/ARC-ROBOT/HEAT400` | $76,500 ($40,000-$145,500) | $61,500 / $15,000 | 13.9 (9.2-29.0) | 99.8 | 0.15 | NEW208 | no (wire) |
-| 20 | `MIGP/MIGWIRE/MIG/PRECSTAGE/GLOVEBOX/PHX/ARC-ROBOT/HEAT400` | $92,000 ($52,000-$175,000) | $77,000 / $15,000 | 13.6 (9.0-29.0) | 99.8 | 0.15 | NEW208 | no (wire) |
+| 19 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/PHX/ARC/HEAT400` | $77,000 ($41,000-$145,000) | $62,000 / $15,000 | 14.5 (9.7-29.0) | 99.8 | 0.15 | NEW208 | no (wire) |
 
 <!-- front-goal2_pure_cu -->
 23 configurations on the front, all shown, cheapest first (also in [`out/front_goal2_pure_cu.csv`](out/front_goal2_pure_cu.csv)).
@@ -207,4 +206,4 @@
 | Goal 3: powder-fed, 2+ feeders (gradients) | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $67,000 ($34,500-$144,500) | 27.9 (18.7-48.4) | 99.5 | 0.38 |
 
 <!-- stats -->
-622,080 combinations enumerated; 588,330 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 33,750 checked by the safety gate, 24,096 fail it and 9,654 pass. Front sizes: goal 1, 20; goal 2, 23; goal 3, 53.
+622,080 combinations enumerated; 600,030 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 22,050 checked by the safety gate, 16,998 fail it and 5,052 pass. Front sizes: goal 1, 19; goal 2, 23; goal 3, 53.

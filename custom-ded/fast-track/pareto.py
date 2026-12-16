@@ -438,6 +438,9 @@ def run(args):
                                 n_incompat += len(A["safety"]) * len(A["preheat"])
                                 continue
                             for s in A["safety"]:
+                                if "robot" in s.fm.get("covers", []) and m.fm["kind"] != "robot":
+                                    n_incompat += len(A["preheat"])   # a robot kit with no robot
+                                    continue
                                 passed, fails = safety_gate(h, m, e, s)
                                 for p in A["preheat"]:
                                     n_total += 1
@@ -595,7 +598,7 @@ def option_frequency(df, fronts, opts):
                  in_safe_configs=int((df[col] == oid).sum()))
         for g, (ac, fr) in fronts.items():
             r[f"on_{g}"] = int((fr[col] == oid).sum())
-            sub = df[df[col] == oid]
+            sub = df[(df[col] == oid) & (df.gradient_capable if g == "goal3_powder_gradient" else True)]
             r[f"best_risk_{g}"] = float(sub[f"risk_{ac}"].min()) if len(sub) else np.nan
             r[f"best_density_{g}"] = float(sub[f"density_{ac}"].max()) if len(sub) else np.nan
             r[f"cheapest_dense_{g}"] = float(sub[sub[f"density_{ac}"] >= DENSE][f"cost_exp_{ac}"].min()) \
@@ -817,9 +820,10 @@ def pareto_readme(opts):
     t = path.read_text()
     for area, title in AREA_TITLE.items():
         sub = fq[fq.area == area]
-        lines = ["| Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Safe configs | On fronts "
-                 "(goal 1 / 2 / 3) | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense, goal 1 / 3 |",
-                 "|---|---|---|---|---|---|---|---|---|---|"]
+        lines = ["| Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | "
+                 "On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | "
+                 "Cheapest dense config, goal 1 / 2 / 3 |",
+                 "|---|---|---|---|---|---|---|---|---|---|---|"]
         for _, r in sub.iterrows():
             o = opts[r.option_id]
 
@@ -831,15 +835,22 @@ def pareto_readme(opts):
 
             def fm(x):
                 return "-" if pd.isna(x) else money(x)
-            wk = "" if pd.isna(o.wall_kw) else f"{o.wall_kw:g}"
+            if not pd.isna(o.wall_kw):
+                wk = f"{o.wall_kw:g}"
+            elif "i1eff_208_a" in o.fm:
+                wk = f"{float(o.fm['i1eff_208_a']) * 0.208:.1f} (nameplate)"
+            elif o.tags.get("phases") == "3":
+                wk = "3-phase"
+            else:
+                wk = ""
             lines.append(
                 f"| **{r.option_id}** {o.label} | {money(o.cost_expected)} ({money(o.cost_low)}-{money(o.cost_high)}) "
-                f"| {o.lead_weeks_expected:g} | {o.build_hours:g} | {wk} | {r.in_safe_configs} | "
+                f"| {o.lead_weeks_expected:g} | {o.build_hours:g} | {wk} | {o.status} | {r.in_safe_configs} | "
                 f"{r.on_goal1_cu_alloy} / {r.on_goal2_pure_cu} / {r.on_goal3_powder_gradient} | "
                 f"{f1(r.best_density_goal1_cu_alloy)} / {f1(r.best_density_goal2_pure_cu)} | "
                 f"{f2(r.best_risk_goal1_cu_alloy)} / {f2(r.best_risk_goal2_pure_cu)} / "
                 f"{f2(r.best_risk_goal3_powder_gradient)} | {fm(r.cheapest_dense_goal1_cu_alloy)} / "
-                f"{fm(r.cheapest_dense_goal3_powder_gradient)} |")
+                f"{fm(r.cheapest_dense_goal2_pure_cu)} / {fm(r.cheapest_dense_goal3_powder_gradient)} |")
         t = replace_block(t, f"area-{area}", "\n".join(lines))
     path.write_text(t)
 
