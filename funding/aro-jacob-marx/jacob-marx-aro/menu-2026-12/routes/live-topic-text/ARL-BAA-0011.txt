@@ -1,0 +1,17 @@
+title: Solid Mechanics
+
+office: Army Research Office (ARO)
+
+pocs: ['Denise C Ford, PhD']
+
+text: The Solid Mechanics Program supports investigations of the behavior of material systems under extreme high loading and loading rate events, such as impact and blast, repetitive loading, and temperature and pressure extremes. Development of new computational techniques and enhanced understanding of the physical processes taking place during deformation, damage initiation and propagation, and failure are sought. 
+Advances in computational techniques should aim to connect phenomena occurring at different spatial and/or temporal scales, substantially improve efficiency and/or accuracy of predictions, integrate new physical relationships, apply a novel approach to studying a physical process, or expand the range of conditions at which processes can be studied. 
+Studies of physical processes should seek to uncover relationships or mechanisms rather than design or optimize a material system for a specific purpose. Studies of all material types, including brittle, ductile, soft, and composite will be considered. Novel or nature-inspired compositions, geometries, and structures are particularly encouraged. Studies of biological tissues or tissue surrogates will also be considered, and studies of interfaces between tissues are particularly encouraged.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Biological Sciences;Computer Science;Data Sciences and Informatics;Earth and Environmental Sciences;Materials Science;Mathematics and Statistics;Mechanics;Physics
+
+id: a3Ft0000002Y38xEAC

@@ -1,0 +1,132 @@
+{
+ "job_id": "local",
+ "array_task": null,
+ "node_type": "x86_64",
+ "utc_start": "2026-12-15T19:44:53Z",
+ "utc_end": "2026-12-15T19:47:08Z",
+ "commit": "f47c1036e68aa321933959c4d6c81fba6c10fd4d",
+ "worktree_dirty": true,
+ "note": "run from uncommitted edits on top of this commit (added after the run, by hand); the code that ran is spec_window_scheil.py as committed next on this branch",
+ "command": "spec_window_scheil.py oat --alloy nab --steps 5 --workers 4",
+ "alloy": "nab",
+ "n": 20,
+ "start": 0,
+ "stop": 20,
+ "seed": 456,
+ "python": "3.14.4",
+ "packages": {
+  "pycalphad": "0.12.0",
+  "scheil": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "inputs": [
+  {
+   "file": "mc_ni_v2036.tdb",
+   "sha256": "84ba813156e1f7d8bde495d74420319afec03572b981f6b56103807f305313ab"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "nab_0000.json",
+   "bytes": 843,
+   "sha256": "921e511037fc956282ee6a1b4a859b0bef98528bfa76228ae5bdf2dbc38918ed"
+  },
+  {
+   "file": "nab_0001.json",
+   "bytes": 857,
+   "sha256": "452573fae2765d5e36e41ffc4a716ce777ba16334f66049eb2c0f8223fa8d2df"
+  },
+  {
+   "file": "nab_0002.json",
+   "bytes": 843,
+   "sha256": "59821db2c8482be1cd515a9a680ea438923cfb4b1c4af06d884820c8d75bba60"
+  },
+  {
+   "file": "nab_0003.json",
+   "bytes": 876,
+   "sha256": "dbdf096094510da36b058a34908bf461829040b5c1bca8ed465437ac5aeb9d43"
+  },
+  {
+   "file": "nab_0004.json",
+   "bytes": 875,
+   "sha256": "acaa5bbfc5b12c8452fe76c01922945e156a31b9176ddcb6d4d40f258b919820"
+  },
+  {
+   "file": "nab_0005.json",
+   "bytes": 821,
+   "sha256": "de2f11dca1e928e67fd91d4c709506ad21d90984b5424448b2c890a752554429"
+  },
+  {
+   "file": "nab_0006.json",
+   "bytes": 858,
+   "sha256": "f9c71d1b196a3fd8c6824f3e6559bea0c906fdfcf984d5e184dab05ca2553fec"
+  },
+  {
+   "file": "nab_0007.json",
+   "bytes": 854,
+   "sha256": "a98dde4a7b079d9b2323ab5f08804ff8671977b879340871b1a0303e3f6d5350"
+  },
+  {
+   "file": "nab_0008.json",
+   "bytes": 854,
+   "sha256": "a51b3e68969ae2ab76b2dbaa0512289590616de71b09920a6d380b8100aba895"
+  },
+  {
+   "file": "nab_0009.json",
+   "bytes": 857,
+   "sha256": "0a9806d4d0ec3d97a30f426ac6d0e7cd1242d4ef442a81609f57873555c64510"
+  },
+  {
+   "file": "nab_0010.json",
+   "bytes": 874,
+   "sha256": "d7e6f76f12dbe6e492b86905890e7084b415966ca691b3214aa357069b6f12e1"
+  },
+  {
+   "file": "nab_0011.json",
+   "bytes": 907,
+   "sha256": "38b9b8f0c1165af4f8ba64871043c2b95275e15b48842107dbeebaa190715854"
+  },
+  {
+   "file": "nab_0012.json",
+   "bytes": 906,
+   "sha256": "0767663ef3bb1259a3a82438bd8935db319510e0b6f8b3931a357363def79c18"
+  },
+  {
+   "file": "nab_0013.json",
+   "bytes": 908,
+   "sha256": "0c7c99376f0e0a7f5400c80c2adcc5f9ee2cd703c9db4e135880a42139da98fb"
+  },
+  {
+   "file": "nab_0014.json",
+   "bytes": 904,
+   "sha256": "ad58151c75286822c8ec781b3bf7b3b4e729c55a013a582db2b36ea53df296de"
+  },
+  {
+   "file": "nab_0015.json",
+   "bytes": 824,
+   "sha256": "6bc3152e2f9635582aac62de55c6367baa42b2d1ccd4e48ea8af5c5615a64e4f"
+  },
+  {
+   "file": "nab_0016.json",
+   "bytes": 857,
+   "sha256": "529e122f1586cf7328584aa79103b818a65254d6fa12205bf1c23b5a47d2a25a"
+  },
+  {
+   "file": "nab_0017.json",
+   "bytes": 857,
+   "sha256": "3a8b81abb991f3c5b0da2ba0712c2b1eb98496ff143b0ba8ef1db4b905828e65"
+  },
+  {
+   "file": "nab_0018.json",
+   "bytes": 860,
+   "sha256": "27c5f1f519a2e6cb28e2187de44c5a384bea8a894953358fed80c8562adfd6bb"
+  },
+  {
+   "file": "nab_0019.json",
+   "bytes": 856,
+   "sha256": "c1a6f279a6a3400c9cbe9b9bac8cee669f11ab7bc7b80544278a06994ab21075"
+  }
+ ]
+}

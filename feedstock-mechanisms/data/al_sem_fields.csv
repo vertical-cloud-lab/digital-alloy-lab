@@ -1,0 +1,20 @@
+lot,file,date,time,mag_x,hfw_um,beam_current_nA,kV,detector,use_for_psd,crop,note
+09pol5,sem-1.png,2026-10-28,10:50:30 AM,150,2760,3.2,5,ETD SE,yes,full,burned-in size labels inpainted
+09pol5,sem-2.png,2026-10-28,10:54:36 AM,150,2760,3.2,5,ETD SE,yes,full,burned-in size labels inpainted
+4yghtr,sem-1.png,2026-10-26,2:48:17 PM,137,3020,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+4yghtr,sem-2.png,2026-10-26,2:46:42 PM,137,3020,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+4yghtr,sem-3.png,2026-10-26,2:45:47 PM,137,3020,0.10,5,ETD SE,no,,same field as sem-2 (pixel-identical: NCC 1.00 at zero shift)
+4yghtr,sem-4.png,2026-10-26,2:52:07 PM,731,567,0.10,5,ETD SE,no,,close-up
+9fxeqt,sem-1.png,2026-10-26,2:57:34 PM,137,3020,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+9fxeqt,sem-2.png,2026-10-26,2:55:13 PM,137,3020,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+abc57t,sem-1.png,2026-10-26,2:30:40 PM,3500,118,0.10,5,ETD SE,no,,close-up
+abc57t,sem-2.png,2026-10-26,2:29:16 PM,2500,166,0.10,5,ETD SE,no,,close-up
+abc57t,sem-3.png,2026-10-26,2:26:58 PM,137,3030,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+abc57t,sem-4.png,2026-10-26,2:23:23 PM,137,3030,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+by02uy,sem-1.png,2026-10-28,11:03:51 AM,200,2070,3.2,5,ETD SE,yes,full,burned-in size labels inpainted
+by02uy,sem-2.png,2026-10-28,11:01:06 AM,200,2070,3.2,5,ETD SE,yes,full,burned-in size labels inpainted
+c3k0n5,sem-1.png,2026-10-26,2:37:09 PM,137,3030,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+c3k0n5,sem-2.png,2026-10-26,2:40:56 PM,137,3030,0.10,5,ETD SE,yes,center2048,vignetted corners cropped
+c3k0n5,sem-3.png,2026-10-26,2:43:30 PM,1000,414,0.10,5,ETD SE,no,,close-up
+lo7ty1,sem-1.png,2026-10-28,10:27:03 AM,150,2760,3.2,5,ETD SE,yes,full,burned-in size labels inpainted
+lo7ty1,sem-2.png,2026-10-28,10:20:33 AM,150,2760,3.2,5,ETD SE,no,,overlaps sem-1 by about 91 % (shifted 268 px; NCC 0.84)

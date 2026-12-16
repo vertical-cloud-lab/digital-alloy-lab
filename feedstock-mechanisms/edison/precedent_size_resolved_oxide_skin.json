@@ -1,0 +1,10 @@
+{
+  "task_id": "ac890fd2-b338-4269-8759-24bc600657e4",
+  "status": "success",
+  "job_name": "job-futurehouse-paperqa3-precedent",
+  "created_at": "2026-12-15T18:25:25.635413Z",
+  "query": "Context. A university lab runs a small ultrasonic atomizer (an AMAZEMET rePOWDER: a melt stream poured\nonto a vibrating plate on a sonotrode, under argon, 0.2-1.1 kg charges). With the same machine and no\nper-alloy parameter search beyond the plate and booster, it has made powder of aluminum alloys (4047,\nabout Al-12Si; 6063) and of a nickel-aluminum bronze (UNS C63000, Cu-10Al-5Ni-4Fe). The lab wants to\nuse the atomizer as an instrument for a materials-science question rather than as a powder supply:\nwhat a freezing droplet captures (solute, second phases, oxide skin) and which phase it selects, as a\nfunction of droplet size and composition, and how that state carries into a laser powder bed fusion\n(LPBF) or directed energy deposition (DED) part.\n\nQuestion (precedent check). Has anyone measured the surface oxide (thickness, composition, coverage;\nfor example Al2O3, MgO or MgAl2O4 on Al-Si-Mg alloys, Al2O3 or Cu2O on aluminum bronzes) or the bulk\noxygen content as a function of particle size in ultrasonically atomized metal powder, and traced it\ninto the oxygen content, oxide films or porosity of printed parts (LPBF or DED)? Answer yes or no\nfirst. Then give the closest precedents in gas-atomized powder: size-resolved oxygen by inert gas\nfusion across sieve classes, XPS or Auger depth profiles of oxide thickness, and any study that\ncompared two or more alloy families in the same way. Give the measured values with units, the\nparticle sizes, the method, and DOIs. Mark clearly which values are measured and which are estimated\nfrom a specific-surface-area model (oxygen proportional to 6 t rho_oxide / (d rho_metal)).\n",
+  "has_successful_answer": true,
+  "total_cost": null,
+  "total_queries": null
+}

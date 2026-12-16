@@ -1,0 +1,113 @@
+lot,label,size_class_um,d_mid_um,metric,n,k,share,ci_lo,ci_hi,used_in_figure
+k7m2q9,"NAB C63000, lot k7m2q9",20-32,25.3,satellite,252,34,0.1349,0.09818,0.1826,True
+k7m2q9,"NAB C63000, lot k7m2q9",20-32,25.3,elongated,252,20,0.07937,0.05196,0.1194,True
+k7m2q9,"NAB C63000, lot k7m2q9",32-45,37.95,satellite,2154,44,0.02043,0.01525,0.02731,True
+k7m2q9,"NAB C63000, lot k7m2q9",32-45,37.95,elongated,2154,81,0.0376,0.03036,0.0465,True
+k7m2q9,"NAB C63000, lot k7m2q9",45-63,53.24,satellite,2553,56,0.02193,0.01693,0.02838,True
+k7m2q9,"NAB C63000, lot k7m2q9",45-63,53.24,elongated,2553,79,0.03094,0.0249,0.0384,True
+k7m2q9,"NAB C63000, lot k7m2q9",63-90,75.3,satellite,578,44,0.07612,0.05719,0.1007,True
+k7m2q9,"NAB C63000, lot k7m2q9",63-90,75.3,elongated,578,30,0.0519,0.0366,0.07313,True
+k7m2q9,"NAB C63000, lot k7m2q9",90-125,106.1,satellite,188,32,0.1702,0.1232,0.2304,True
+k7m2q9,"NAB C63000, lot k7m2q9",90-125,106.1,elongated,188,16,0.08511,0.05306,0.1338,True
+k7m2q9,"NAB C63000, lot k7m2q9",125-180,150,satellite,77,22,0.2857,0.1969,0.3949,True
+k7m2q9,"NAB C63000, lot k7m2q9",125-180,150,elongated,77,6,0.07792,0.0362,0.1598,True
+k7m2q9,"NAB C63000, lot k7m2q9",180-250,212.1,satellite,24,6,0.25,0.12,0.449,True
+k7m2q9,"NAB C63000, lot k7m2q9",180-250,212.1,elongated,24,1,0.04167,0.007393,0.2024,True
+4yghtr,"Al 6063, lot 4yghtr",20-32,25.3,satellite,123,10,0.0813,0.04476,0.1432,True
+4yghtr,"Al 6063, lot 4yghtr",20-32,25.3,elongated,123,12,0.09756,0.05669,0.1628,True
+4yghtr,"Al 6063, lot 4yghtr",32-45,37.95,satellite,167,16,0.09581,0.05984,0.15,True
+4yghtr,"Al 6063, lot 4yghtr",32-45,37.95,elongated,167,11,0.06587,0.03717,0.1141,True
+4yghtr,"Al 6063, lot 4yghtr",45-63,53.24,satellite,267,15,0.05618,0.03434,0.09061,True
+4yghtr,"Al 6063, lot 4yghtr",45-63,53.24,elongated,267,23,0.08614,0.05809,0.1259,True
+4yghtr,"Al 6063, lot 4yghtr",63-90,75.3,satellite,310,28,0.09032,0.06323,0.1274,True
+4yghtr,"Al 6063, lot 4yghtr",63-90,75.3,elongated,310,37,0.1194,0.08784,0.1602,True
+4yghtr,"Al 6063, lot 4yghtr",90-125,106.1,satellite,151,31,0.2053,0.1486,0.2767,True
+4yghtr,"Al 6063, lot 4yghtr",90-125,106.1,elongated,151,21,0.1391,0.09279,0.2033,True
+4yghtr,"Al 6063, lot 4yghtr",125-180,150,satellite,31,12,0.3871,0.2373,0.5618,True
+4yghtr,"Al 6063, lot 4yghtr",125-180,150,elongated,31,3,0.09677,0.03346,0.249,True
+4yghtr,"Al 6063, lot 4yghtr",180-250,212.1,satellite,1,0,0,0,0.7935,True
+4yghtr,"Al 6063, lot 4yghtr",180-250,212.1,elongated,1,0,0,0,0.7935,True
+c3k0n5,"Al 4047, lot c3k0n5",20-32,25.3,satellite,12,6,0.5,0.2538,0.7462,True
+c3k0n5,"Al 4047, lot c3k0n5",20-32,25.3,elongated,12,4,0.3333,0.1381,0.6094,True
+c3k0n5,"Al 4047, lot c3k0n5",32-45,37.95,satellite,21,3,0.1429,0.04981,0.3464,True
+c3k0n5,"Al 4047, lot c3k0n5",32-45,37.95,elongated,21,6,0.2857,0.1381,0.4996,True
+c3k0n5,"Al 4047, lot c3k0n5",45-63,53.24,satellite,114,12,0.1053,0.06125,0.175,True
+c3k0n5,"Al 4047, lot c3k0n5",45-63,53.24,elongated,114,8,0.07018,0.03598,0.1324,True
+c3k0n5,"Al 4047, lot c3k0n5",63-90,75.3,satellite,366,16,0.04372,0.02708,0.06983,True
+c3k0n5,"Al 4047, lot c3k0n5",63-90,75.3,elongated,366,39,0.1066,0.07893,0.1424,True
+c3k0n5,"Al 4047, lot c3k0n5",90-125,106.1,satellite,163,16,0.09816,0.06133,0.1535,True
+c3k0n5,"Al 4047, lot c3k0n5",90-125,106.1,elongated,163,17,0.1043,0.06614,0.1607,True
+c3k0n5,"Al 4047, lot c3k0n5",125-180,150,satellite,32,3,0.09375,0.0324,0.2422,True
+c3k0n5,"Al 4047, lot c3k0n5",125-180,150,elongated,32,4,0.125,0.0497,0.2807,True
+c3k0n5,"Al 4047, lot c3k0n5",180-250,212.1,satellite,7,0,0,0,0.3543,True
+c3k0n5,"Al 4047, lot c3k0n5",180-250,212.1,elongated,7,2,0.2857,0.08222,0.6411,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),20-32,25.3,satellite,35,3,0.08571,0.02958,0.2238,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),20-32,25.3,elongated,35,3,0.08571,0.02958,0.2238,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),32-45,37.95,satellite,50,8,0.16,0.08337,0.2851,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),32-45,37.95,elongated,50,4,0.08,0.03155,0.1884,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),45-63,53.24,satellite,70,7,0.1,0.04929,0.1923,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),45-63,53.24,elongated,70,15,0.2143,0.1344,0.3239,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),63-90,75.3,satellite,85,17,0.2,0.1288,0.2972,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),63-90,75.3,elongated,85,16,0.1882,0.1193,0.2841,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),90-125,106.1,satellite,54,20,0.3704,0.2542,0.5037,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),90-125,106.1,elongated,54,5,0.09259,0.0402,0.1991,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),125-180,150,satellite,83,14,0.1687,0.1032,0.2634,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),125-180,150,elongated,83,16,0.1928,0.1223,0.2904,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),180-250,212.1,satellite,15,8,0.5333,0.3012,0.7519,True
+9fxeqt,Al lot 9fxeqt (alloy not recorded),180-250,212.1,elongated,15,0,0,-1.388e-17,0.2039,True
+abc57t,Al lot abc57t (alloy not recorded),20-32,25.3,satellite,18,6,0.3333,0.1628,0.5625,True
+abc57t,Al lot abc57t (alloy not recorded),20-32,25.3,elongated,18,3,0.1667,0.05836,0.3922,True
+abc57t,Al lot abc57t (alloy not recorded),32-45,37.95,satellite,42,3,0.07143,0.02459,0.1901,True
+abc57t,Al lot abc57t (alloy not recorded),32-45,37.95,elongated,42,10,0.2381,0.1348,0.3853,True
+abc57t,Al lot abc57t (alloy not recorded),45-63,53.24,satellite,268,17,0.06343,0.03998,0.09923,True
+abc57t,Al lot abc57t (alloy not recorded),45-63,53.24,elongated,268,17,0.06343,0.03998,0.09923,True
+abc57t,Al lot abc57t (alloy not recorded),63-90,75.3,satellite,515,32,0.06214,0.04435,0.0864,True
+abc57t,Al lot abc57t (alloy not recorded),63-90,75.3,elongated,515,57,0.1107,0.08641,0.1407,True
+abc57t,Al lot abc57t (alloy not recorded),90-125,106.1,satellite,106,12,0.1132,0.06596,0.1875,True
+abc57t,Al lot abc57t (alloy not recorded),90-125,106.1,elongated,106,25,0.2358,0.1652,0.325,True
+abc57t,Al lot abc57t (alloy not recorded),125-180,150,satellite,19,7,0.3684,0.1915,0.5896,True
+abc57t,Al lot abc57t (alloy not recorded),125-180,150,elongated,19,6,0.3158,0.1536,0.5399,True
+abc57t,Al lot abc57t (alloy not recorded),180-250,212.1,satellite,0,0,,,,True
+abc57t,Al lot abc57t (alloy not recorded),180-250,212.1,elongated,0,0,,,,True
+09pol5,Al lot 09pol5 (alloy not recorded),20-32,25.3,satellite,123,123,1,0.9697,1,False
+09pol5,Al lot 09pol5 (alloy not recorded),20-32,25.3,elongated,123,0,0,0,0.03029,False
+09pol5,Al lot 09pol5 (alloy not recorded),32-45,37.95,satellite,41,32,0.7805,0.6329,0.88,False
+09pol5,Al lot 09pol5 (alloy not recorded),32-45,37.95,elongated,41,3,0.07317,0.0252,0.1943,False
+09pol5,Al lot 09pol5 (alloy not recorded),45-63,53.24,satellite,93,34,0.3656,0.2749,0.467,False
+09pol5,Al lot 09pol5 (alloy not recorded),45-63,53.24,elongated,93,4,0.04301,0.01685,0.1054,False
+09pol5,Al lot 09pol5 (alloy not recorded),63-90,75.3,satellite,205,39,0.1902,0.1424,0.2495,False
+09pol5,Al lot 09pol5 (alloy not recorded),63-90,75.3,elongated,205,15,0.07317,0.04484,0.1172,False
+09pol5,Al lot 09pol5 (alloy not recorded),90-125,106.1,satellite,142,36,0.2535,0.1891,0.3309,False
+09pol5,Al lot 09pol5 (alloy not recorded),90-125,106.1,elongated,142,20,0.1408,0.09306,0.2076,False
+09pol5,Al lot 09pol5 (alloy not recorded),125-180,150,satellite,56,29,0.5179,0.3901,0.6433,False
+09pol5,Al lot 09pol5 (alloy not recorded),125-180,150,elongated,56,8,0.1429,0.07421,0.2574,False
+09pol5,Al lot 09pol5 (alloy not recorded),180-250,212.1,satellite,10,5,0.5,0.2366,0.7634,False
+09pol5,Al lot 09pol5 (alloy not recorded),180-250,212.1,elongated,10,0,0,-2.776e-17,0.2775,False
+by02uy,Al lot by02uy (alloy not recorded),20-32,25.3,satellite,26,21,0.8077,0.6212,0.9149,False
+by02uy,Al lot by02uy (alloy not recorded),20-32,25.3,elongated,26,1,0.03846,0.006822,0.1889,False
+by02uy,Al lot by02uy (alloy not recorded),32-45,37.95,satellite,14,7,0.5,0.268,0.732,False
+by02uy,Al lot by02uy (alloy not recorded),32-45,37.95,elongated,14,2,0.1429,0.04009,0.3994,False
+by02uy,Al lot by02uy (alloy not recorded),45-63,53.24,satellite,50,14,0.28,0.1747,0.4167,False
+by02uy,Al lot by02uy (alloy not recorded),45-63,53.24,elongated,50,5,0.1,0.04348,0.2136,False
+by02uy,Al lot by02uy (alloy not recorded),63-90,75.3,satellite,132,29,0.2197,0.1575,0.2977,False
+by02uy,Al lot by02uy (alloy not recorded),63-90,75.3,elongated,132,17,0.1288,0.08199,0.1966,False
+by02uy,Al lot by02uy (alloy not recorded),90-125,106.1,satellite,138,31,0.2246,0.163,0.3012,False
+by02uy,Al lot by02uy (alloy not recorded),90-125,106.1,elongated,138,22,0.1594,0.1077,0.2296,False
+by02uy,Al lot by02uy (alloy not recorded),125-180,150,satellite,56,22,0.3929,0.2758,0.5237,False
+by02uy,Al lot by02uy (alloy not recorded),125-180,150,elongated,56,8,0.1429,0.07421,0.2574,False
+by02uy,Al lot by02uy (alloy not recorded),180-250,212.1,satellite,5,4,0.8,0.3755,0.9638,False
+by02uy,Al lot by02uy (alloy not recorded),180-250,212.1,elongated,5,0,0,-2.776e-17,0.4345,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),20-32,25.3,satellite,65,63,0.9692,0.8946,0.9915,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),20-32,25.3,elongated,65,0,0,0,0.0558,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),32-45,37.95,satellite,34,27,0.7941,0.632,0.8965,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),32-45,37.95,elongated,34,2,0.05882,0.01628,0.1909,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),45-63,53.24,satellite,22,12,0.5455,0.3466,0.7308,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),45-63,53.24,elongated,22,3,0.1364,0.04749,0.3334,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),63-90,75.3,satellite,45,15,0.3333,0.2136,0.4793,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),63-90,75.3,elongated,45,3,0.06667,0.02293,0.1786,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),90-125,106.1,satellite,52,13,0.25,0.1523,0.3821,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),90-125,106.1,elongated,52,5,0.09615,0.04177,0.2061,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),125-180,150,satellite,51,18,0.3529,0.2363,0.4901,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),125-180,150,elongated,51,7,0.1373,0.06811,0.2572,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),180-250,212.1,satellite,14,6,0.4286,0.2138,0.6741,False
+lo7ty1,Al lot lo7ty1 (alloy not recorded),180-250,212.1,elongated,14,4,0.2857,0.1172,0.5465,False

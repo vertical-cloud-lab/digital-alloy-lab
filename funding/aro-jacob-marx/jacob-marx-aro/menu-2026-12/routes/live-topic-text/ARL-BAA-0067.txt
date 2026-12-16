@@ -1,0 +1,22 @@
+title: Reactive Chemical Systems
+
+office: Army Research Office (ARO)
+
+pocs: ['James F Berry, PhD']
+
+text: The goal of the Reactive Chemical Systems Program is to achieve a molecular level understanding of surface/interfacial activity and dynamic nanostructured chemical systems to provide leap-ahead advancements in Army relevant materials for the benefit of the Soldier. This program supports basic research in the areas of surfaces, catalysis, interfaces, coatings, and novel and stimuli-responsive chemical systems. 
+This program is divided into three areas: (i) Nanostructure Surface Interactions and Reactivity, (ii) Development of Per- and Polyfluoroalkyl Substances (PFAS) Alternatives, and (iii) Synthetic Molecular Systems.
+Nanostructure Surface Interactions and Reactivity
+This thrust seeks to understand the kinetics and mechanisms of reactions occurring at surfaces and interfaces, as well as the development of new methods to achieve precise control over the structure and function of chemical and biological molecules on surfaces. Areas of interest include adsorption, desorption, the catalytic and reactive processes occurring on surfaces and at interfaces, and the interfacial activity/reactivity between dissimilar materials to enhance systemic response to external stimuli. A topic of particular interest is the use of confinement of chemical species within a system to influence parameters of reactivity. Breakdown of both reactive (hazardous) and long-lived (stable) chemical species is relevant to this area. Also, characterization and novel methods to control how surfaces and interfaces of disparate materials respond to and/or degrade under extreme conditions are of interest. To achieve greater understanding of the phenomena that govern these interactions, rapid, in-situ characterization of material changes in extreme conditions is also covered. 
+Development of Per- and Polyfluoroalkyl Substances (PFAS) Alternatives
+Development of robust alternatives to per- and polyfluoroalkyl substances (PFAS), including coatings/materials that provide performance equal or greater than these fluorine-containing systems, without the associated hazards, are covered in this area.  Investigation of chemical surfaces and novel materials that enable superior thermal stability, hydrophobicity, oleophobicity, low surface tension, and low coefficients of friction are of interest. Basic research efforts for the development of the chemistry that enables these coatings to adhere to various form factors are of interest, in particular for their use in environmental extremes. Another area of interest is the exploration of the chemical space that imparts flammability mitigation, especially for high temperature applications.
+Synthetic Molecular Systems
+This topic supports research that imparts multifunctionality, stimuli-responsive and dynamic behavior to synthetic molecular and chemical systems. Research of interest includes design and development of nanostructured scaffolds and sequential catalytic systems. Research aimed at exploring the properties and capabilities of porous supramolecular structures, including their functionality, and the downstream capabilities that can be integrated into the system, is also a priority. A specific technical area of interest is "targeting and triggering" in which a specific chemical (or event) is targeted (recognized) and that recognition triggers a response. Important technical challenges include selective and reversible recognition, amplification, and multi-responsive systems in which specific stimuli trigger distinct responses including shape and/or color change, subsequent generation of chemical species, and unmasking of catalytic functionalities are also relevant.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Materials Science
+
+id: a3Ft0000002YFyQEAW
