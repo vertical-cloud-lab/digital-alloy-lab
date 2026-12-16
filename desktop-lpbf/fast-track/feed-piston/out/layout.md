@@ -16,7 +16,7 @@ Stroke = cord end (1.5 mm into the overflow slot) to 1.5 mm behind the chamber's
 
 ## Chamber depth and dose for each build
 
-Depth = the build's dose volume over the chamber's area, plus 5 mm for the first fill's levelling. Solid ratio = what a dose supplies over what a steady-state layer takes (parts at full density, loose powder at 0.5). Chamber packing: loose 0.52, tapped 0.56 (Kraner 2020's apparent and tapped densities).
+Depth = the build's dose volume over the chamber's area, plus 5 mm for the first fill's leveling. Solid ratio = what a dose supplies over what a steady-state layer takes (parts at full density, loose powder at 0.5). Chamber packing: loose 0.52, tapped 0.56 (Kraner 2020's apparent and tapped densities).
 
 | Bed | Chamber (x by y) | Build | DF | Fill | Step a layer (mm) | Depth (mm) | Powder (g) | g a layer, dosed / needed | Solid ratio | DF for ratio 1 |
 |---|---|---|---:|---|---:|---:|---:|---|---:|---:|

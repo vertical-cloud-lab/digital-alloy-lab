@@ -14,7 +14,7 @@ silicone cord (rigid, silicone's 3 MPa, friction 0.6) with its clamp, 40 mm/s, t
     above the deck (the silicone's give: PR 355 held it 0.3 D50 off the floor), so the gap over the plate is 40 um,
     PR 355's cord_g40 and PR 425's layer 1.
 
-  piston  The chamber holds the powder dem/chamber_fill.py left (loose, tapped or vibrated), its top levelled at the
+  piston  The chamber holds the powder dem/chamber_fill.py left (loose, tapped or vibrated), its top leveled at the
           lips. The piston raises it by `delta`; the cord, parked 0.75 mm behind the chamber, sweeps the raised powder
           off the chamber, over the land and across the plate, and pushes what is left into the overflow.
   hopper  The same strip with solid deck where the chamber is: a loose pile of the same solid (the piston's nominal
@@ -106,7 +106,7 @@ def delta_for(df):
 # ------------------------------------------------------------------------------------------------------- set-up
 def chamber_grains(fill, x0, x1, depth, seed_shift=0):
     """The chamber's powder from dem/chamber_fill.py's settled column (0.4 x 0.4 mm, periodic in x and y), tiled
-    along x to fill [x0, x1] and cut `depth` deep from 3 D50 under its surface, top levelled at z = 0. Grains that
+    along x to fill [x0, x1] and cut `depth` deep from 3 D50 under its surface, top leveled at z = 0. Grains that
     would overlap the chamber's walls or the piston are dropped."""
     d = dem.read_dump(str(cf.WORK / fill / "settled.txt"))
     top = cf.surface_height(d)

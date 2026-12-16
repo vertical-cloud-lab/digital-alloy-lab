@@ -180,7 +180,7 @@ def write_md(res):
     for r in res["layout"]:
         L.append(f"| {r['bed']} | {r['stage']} | {r['travel']:g} | {r['L_max']:.1f} |")
     L += ["", "## Chamber depth and dose for each build", "",
-          "Depth = the build's dose volume over the chamber's area, plus 5 mm for the first fill's levelling. "
+          "Depth = the build's dose volume over the chamber's area, plus 5 mm for the first fill's leveling. "
           "Solid ratio = what a dose supplies over what a steady-state layer takes (parts at full density, loose "
           f"powder at {PHI_L}). Chamber packing: loose {PHI_CH['loose']}, tapped {PHI_CH['tapped']} (Kraner 2020's "
           "apparent and tapped densities).", "",

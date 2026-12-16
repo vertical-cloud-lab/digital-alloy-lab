@@ -235,7 +235,7 @@ def core(d, lid_bottom=None):
 
 
 def coordination(d, tol=1.0e-3):
-    """Mean contacts per grain (centre distance < sum of radii x (1 + tol)), periodic in x and y."""
+    """Mean contacts per grain (center distance < sum of radii x (1 + tol)), periodic in x and y."""
     from scipy.spatial import cKDTree
     p = np.c_[d["x"] % L, d["y"] % L, d["z"]]
     tree = cKDTree(p, boxsize=[L, L, 1.0])
@@ -315,7 +315,7 @@ def post():
                 if not fu.exists():
                     continue
                 dl, du = dem.read_dump(str(fl)), dem.read_dump(str(fu))
-                # the loaded layer moves down with the column: measure below its lowest grain's centre less a radius
+                # the loaded layer moves down with the column: measure below its lowest grain's center less a radius
                 lb_l = float(np.min(dl["z"][dl["type"] == T_LID])) - dem.D50_V / 2
                 lb_u = float(np.min(du["z"][du["type"] == T_LID])) - dem.D50_V / 2
                 # rebound: after unloading, the loaded layer sits higher than it did before any load. Stiff metal
