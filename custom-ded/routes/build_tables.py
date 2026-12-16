@@ -1,8 +1,8 @@
-"""Build routes.csv and the compact README table from one list of route records (issue 469).
+"""Build routes.csv from the route records in routes_data.py (issue 469).
 
 Run:  /tmp/venv312/bin/python custom-ded/routes/build_tables.py
-Wall-power figures come from wall_power.py (run it first); everything else is typed in
-ROUTES below with its source. "estimate" marks my inference.
+Wall-power figures marked "model" come from wall_power.csv (run wall_power.py first);
+everything else is typed in routes_data.py with its source. "estimate" marks my inference.
 """
 import csv
 from pathlib import Path
@@ -57,18 +57,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(ROUTES)
-    # compact markdown table for README
-    cols = [("route", "Route"), ("rel_density_pure_Cu", "Density, pure Cu"),
-            ("rel_density_CuNi_NAB", "Density, CuNi/NAB"), ("conductivity_pure_Cu_IACS", "Pure Cu %IACS"),
-            ("bead_width_mm", "Bead width (mm)"), ("deposition_rate_kg_h", "Rate (kg/h)"),
-            ("atmosphere", "Atmosphere"), ("uses_atomizer_powder", "Atomizer powder?"),
-            ("cost_heat_source_feed_head_usd", "Source+feed+head (USD)"),
-            ("wall_kVA_pure_Cu", "Wall kVA, Cu"), ("wall_kVA_CuNi_NAB", "Wall kVA, CuNi/NAB")]
-    lines = ["| " + " | ".join(h for _, h in cols) + " |", "|" + "---|" * len(cols)]
-    for r in ROUTES:
-        lines.append("| " + " | ".join(str(r[c]).replace("|", "/") for c, _ in cols) + " |")
-    (HERE / "_table.md").write_text("\n".join(lines) + "\n")
-    print(f"wrote routes.csv ({len(ROUTES)} rows) and _table.md")
+    print(f"wrote routes.csv ({len(ROUTES)} rows)")
 
 
 if __name__ == "__main__":
