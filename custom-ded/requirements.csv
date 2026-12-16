@@ -1,0 +1,44 @@
+id,requirement,source,where_addressed,status
+R01,"Explore a custom copper DED machine in depth as the alternative to the custom aluminum LPBF, developed the way the LPBF and CNT instruments were",https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/469#issuecomment-7785616579,custom-ded/README.md,open
+R02,"End with a design you could start building",same,custom-ded/design/architecture.md,open
+R03,"End with a head-to-head comparison that says which machine the lab should build first",same,custom-ded/compare/README.md,open
+R04,"Read the LPBF (260, 266, 294 and children) and CNT (issue 9 -> 17-26 -> 27-36 -> 38) histories before planning",same,custom-ded/process/README.md,done
+R05,"Write a one-page summary of the process in the folder",same,custom-ded/process/README.md,done
+R06,"Edison and manual searches as CLAUDE.md says",same,custom-ded/edison/README.md; custom-ded/survey/,open
+R07,"Use the Pi tunnel for pages that block the runner; stop at any captcha or login",same,custom-ded/design/bom.csv,open
+R08,"Commercial, research and open-source DED for copper, with prices and what failed",same,custom-ded/survey/systems.md,open
+R09,"Physics of copper: ~5% absorptivity at 1 um vs blue 450 nm and green 515-532 nm; conductivity; oxidation; back reflection worse than for aluminum",same,custom-ded/survey/physics.md,open
+R10,"Compare process routes: laser-powder DED, laser-wire DED, arc wire DED (TIG or CMT/MIG), any other route; density and conductivity, resolution, deposition rate, shielding vs sealed chamber, cost and safety",same,custom-ded/routes/README.md,open
+R11,"Alloy discovery: multi-feeder gradients and libraries from blended powders vs LPBF pre-alloyed powder",same,custom-ded/lab-fit/alloy-discovery.md,open
+R12,"Feedstock: can the AMAZEMET rePOWDER (to 1300 C) make copper-alloy powder; powder or wire used and wasted per build",same,custom-ded/lab-fit/feedstock.md,open
+R13,"Robot arms: UR12e on MiR250 carrying a DED head vs a gantry or a CNC conversion",same,custom-ded/lab-fit/robots.md; custom-ded/cad/checks.md,open
+R14,"Architecture and BOM: head, source, feeders, motion, enclosure or local shielding, gas, cooling, controls and interlocks",same,custom-ded/design/,open
+R15,"Cooling: CB 154 building chilled water, no chiller",same,custom-ded/design/cooling.md,open
+R16,"Power: 30 kVA transformer, ~11 A per phase at 231 V after the atomizer; maybe no free 208/240 V circuit",same,custom-ded/design/power_budget.py,open
+R17,"Live prices and part numbers through the Pi (McMaster, Digikey, Thorlabs, laser and welding vendors) and the used market (eBay, LabX)",same,custom-ded/design/bom.csv; custom-ded/design/used-market.csv,open
+R18,"Round prices over $1,000 to the nearest $500 in prose",same,all prose,open
+R19,"CadQuery CAD with vendor CAD where it exists",same,custom-ded/cad/,open
+R20,"Interference and reach checks",same,custom-ded/cad/checks.md,open
+R21,"Simulations sized to the runner: melt pool and process window by source and wavelength",same,custom-ded/sim/meltpool/,open
+R22,"Simulations: powder-stream or wire-feed models",same,custom-ded/sim/stream-gas/,open
+R23,"Simulations: shielding-gas flow",same,custom-ded/sim/stream-gas/,open
+R24,"Simulations: thermal distortion of a small wall",same,custom-ded/sim/wall/,open
+R25,"Back reflection and laser or arc safety (ANSI Z136, welding fume and UV)",same,custom-ded/safety/,open
+R26,"Anything too big for the runner goes in a ready-to-run cluster job spec; don't start one",same,custom-ded/sim/cluster/,open
+R27,"Fast track: cheapest DED setup that makes a dense copper test wall, like PR 294",same,custom-ded/fast-track/README.md,open
+R28,"Pareto table over cost, weeks to first part, density and risk",same,custom-ded/fast-track/,open
+R29,"Head to head vs aluminum LPBF using PR 294's numbers: cost, time to first part, part quality, alloy discovery, funding; safety, room fit, shared parts",same,custom-ded/compare/README.md,open
+R30,"Say which to build first, or both, and why",same,custom-ded/README.md,open
+R31,"Render a short, text-free animation of the leading design being assembled and running, in the style of the LPBF animations",same,custom-ded/media/,open
+R32,"Draft the next child pings (like 348-353), ready to post but not posted",same,custom-ded/pings/,open
+R33,"Results in custom-ded/ with a README that starts with the answer",same,custom-ded/README.md,open
+R34,"Branch claude/custom-ded-cu-20261216 from main; open a PR into main early",same,PR 471,done
+R35,"Push only with git push origin HEAD:claude/custom-ded-cu-20261216; never the action's helper; never to main",same,git history,done
+R36,"Rebase before each push; push at least every 30 minutes",same,git history,open
+R37,"Plan for the full 6 hours with a timed plan in the tracking comment",same,tracking comment,done
+R38,"Sub-agents in parallel with worktrees and sub-branches merged in; at most 2 heavy jobs at once; don't stop before ~5.5 hours",same,git history,open
+R39,"Re-mint the token before minute 55 of every hour",same,session,open
+R40,"Every number needs a source link, a model, or the label estimate",same,all files,open
+R41,"US spelling",same,all files,open
+R42,"Background sub-agent polling the issue every 2 minutes for sgbaird comments starting 'Follow-up for the running job'; fold each in; check once more before the final push",same,session,open
+R43,"End with the recommendation, the leading DED design and its cost, the comparison table, the drafted next pings, and done / not done lists",same,tracking comment; custom-ded/README.md,open
