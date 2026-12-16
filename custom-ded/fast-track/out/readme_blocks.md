@@ -10,14 +10,15 @@
   - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400@ATOM`. About $41,500 expected ($18,500-$88,500), of which $27,500 is the machine with 10 % contingency and $14,000 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.32. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.1 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
   - Lowest-risk dense option within $10,000 of it: `CMT-USED/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE`. About $44,000 expected ($21,500-$94,000), of which $29,000 is the machine with 10 % contingency and $15,000 facility work and approvals; first wall in 15.8 weeks (10.6-31.4); expected density 99.8 %; risk 0.24.
   - With two students (40 h/week): first wall in 11.5 weeks (6.4-24.0).
-- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`). About $69,500 expected ($35,500-$146,000), of which $52,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.40. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.9 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
-  - What sets the weeks: 378 build hours at 20 h/week, done by week 19.9 as parts arrive; the facility work takes 6 weeks (expected) alongside, so the build sets the start of commissioning; then 5 weeks of commissioning and 3 of approvals after the build.
-  - Lowest-risk dense option within $10,000 of it: `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`. About $79,000 expected ($41,000-$161,500), of which $62,000 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 21.7 weeks (14.3-38.5); expected density 99.6 %; risk 0.30.
-  - If the auxiliaries can go on an existing 120 V receptacle: `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`. About $68,500 expected ($34,500-$146,000), of which $52,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: the laser's nameplate input, 5.4 kW, is over 1PA-3,5's 3.3 kW (16 A continuous).
-  - With two students (40 h/week): first wall in 18.6 weeks (11.6-34.8).
-- **The design worker's CuDED-1, commercial feeders** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $79,500 expected ($42,000-$162,000), of which $63,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 800 W CW, 2 Chinese single-hopper disc feeders, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, closed-loop torch cooler with air radiator, Class 1 laser kit, 400 C heater plate (`IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400`). About $68,000 expected ($37,500-$148,000), of which $52,000 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 21.3 weeks (13.8-38.0); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 2.7 kW, plus 2.7 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+  - What sets the weeks: 266 build hours at 20 h/week, done by week 14.3 as parts arrive; the facility work takes 8 weeks (expected) alongside, so the build sets the start of commissioning; then 4 weeks of commissioning and 3 of approvals after the build.
+  - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400@ATOM`. About $69,000 expected ($38,500-$148,000), of which $52,000 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 21.3 weeks (13.8-38.0); expected density 99.5 %; risk 0.37. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (2.4 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
+  - Lowest-risk dense option within $10,000 of it: `IR1500/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $75,500 expected ($41,000-$159,000), of which $57,500 is the machine with 10 % contingency and $18,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.6 %; risk 0.25.
+  - If the auxiliaries can go on an existing 120 V receptacle: `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE`. About $63,500 expected ($35,500-$138,500), of which $50,500 is the machine with 10 % contingency and $12,500 facility work and approvals; first wall in 20.7 weeks (13.4-37.0); expected density 99.3 %; risk 0.38. Runs on circuit 1PA-3,5 (2.7 kW of its 3.3 kW), with a receptacle change.
+  - With two students (40 h/week): first wall in 15.0 weeks (8.9-28.0).
+- **The design worker's CuDED-1, commercial feeders** (for comparison, goal 3): `IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $73,500 expected ($41,500-$153,500), of which $57,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
 - **The design worker's CuDED-1, lab-built feeder** (for comparison, goal 3): `IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $69,500 expected ($36,500-$146,500), of which $53,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 28.5 weeks (19.1-49.2); expected density 99.4 %; risk 0.46. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
-- **The design worker's CuDED-1 on the atomizer panel** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM`. About $80,500 expected ($43,000-$162,000), of which $63,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.37. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (2.7 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
+- **The design worker's CuDED-1 on the atomizer panel** (for comparison, goal 3): `IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM`. About $74,500 expected ($42,500-$153,500), of which $57,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.37. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (2.7 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
 
 <!-- plan-goal1_cu_alloy -->
 | Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
@@ -88,46 +89,42 @@
 <!-- plan-goal3_powder_gradient -->
 | Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
 |---|---|---|---|---|---|
-| H-IR1500 | IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled | $5,000 ($1,500-$7,000) | 3 | 6 | listing; + import duty (estimate) |
-| F-POW2LAB | Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots) | $3,000 ($1,500-$6,000) | 3 | 120 | estimate |
+| H-IR800AC | IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller | $4,000 ($2,500-$5,000) | 3 | 6 | estimate (price); data sheet (input); + import duty (estimate) |
+| F-POW2CN | 2 Chinese single-hopper disc feeders (0.5-1 L hoppers, Ar carrier, 0-10 V speed input) | $6,500 ($6,500-$12,000) | 4 | 16 | listing (expected); high estimate |
 | D-CNCOAX | Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle) | $5,000 ($3,000-$15,000) | 5 | 24 | listing (expected); range |
 | M-LINKIT | Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | estimate |
 | E-DIYBOX | DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent) | $6,500 ($4,000-$11,000) | 3 | 70 | estimate |
-| C-PHX | Brazed-plate heat-exchanger loop on building chilled water (no chiller) | $5,000 ($4,000-$5,500) | 4 | 24 | estimate (PR 294) |
+| C-RAD | Closed-loop torch cooler with air radiator (no compressor) | $600 ($449-$1,000) | 1 | 4 | listing |
 | S-LASER | Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP | $11,000 ($6,500-$15,000) | 2 | 30 | estimate + listing |
+| P-HEAT400 | 400 C heater plate (cartridge heaters, steel plate, PID, insulation) | $1,500 ($400-$2,000) | 2 | 12 | listing + estimate |
 | X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | 1 | 30 | estimate |
 | X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | 1 | 6 | estimate |
 | X-CONS-POWDER | Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates) | $1,500 ($800-$3,000) | 2 | 0 | estimate |
 | X-POWDER | Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared | $6,500 ($3,500-$24,500) | 2 | 8 | estimate + listing |
-| FW-ATOMPANEL | Panel on the atomizer's 30 kVA 400Y/231 V transformer, interlocked so the DED and the atomizer never run together (34.6 A per phase) | $5,000 ($3,000-$8,000) | 6 | 0 | estimate |
+| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect | $4,000 ($2,000-$8,000) | 8 | 0 | estimate |
 | FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust | $6,000 ($3,000-$12,000) | 4 | 0 | estimate |
 | AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011) | $6,000 ($2,500-$20,000) | 3 | 0 | estimate |
 
 | Week | What happens |
 |---|---|
-| Day 0 | Order everything in the order list; Facilities requests for FW-ATOMPANEL, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
 | 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
-| 2 | X-GAS (6 h, done); X-CONTROLS (14 h) |
-| 3 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
-| 4 | X-POWDER (4 h, done); S-LASER (16 h) |
-| 5 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
-| 6 | M-LINKIT (20 h) |
+| 2 | C-RAD (4 h, done); X-GAS (6 h, done); X-CONTROLS (10 h) |
+| 3 | X-CONTROLS (20 h, done) |
+| 4 | X-POWDER (8 h, done); P-HEAT400 (12 h, done) |
+| 5 | S-LASER (20 h) |
+| 6 | S-LASER (10 h, done); H-IR800AC (6 h, done); M-LINKIT (4 h) |
 | 7 | M-LINKIT (20 h) |
-| 8 | M-LINKIT (20 h, done) |
-| 9 | E-DIYBOX (20 h) |
+| 8 | M-LINKIT (20 h) |
+| 9 | M-LINKIT (16 h, done); E-DIYBOX (4 h) |
 | 10 | E-DIYBOX (20 h) |
 | 11 | E-DIYBOX (20 h) |
-| 12 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
-| 13 | F-POW2LAB (20 h) |
-| 14 | F-POW2LAB (20 h) |
-| 15 | F-POW2LAB (20 h) |
-| 16 | F-POW2LAB (20 h) |
-| 17 | F-POW2LAB (20 h) |
-| 18 | F-POW2LAB (10 h, done); C-PHX (10 h) |
-| 19 | C-PHX (14 h, done); D-CNCOAX (6 h) |
-| 20 | D-CNCOAX (18 h, done) |
-| 20-25 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 25-28 | Approvals after the build (LSO review, field evaluation); first test wall for the record at week 27.9 |
+| 12 | E-DIYBOX (20 h) |
+| 13 | E-DIYBOX (6 h, done); F-POW2CN (14 h) |
+| 14 | F-POW2CN (2 h, done); D-CNCOAX (18 h) |
+| 15 | D-CNCOAX (6 h, done) |
+| 15-19 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 19-22 | Approvals after the build (LSO review, field evaluation); first test wall for the record at week 21.3 |
 
 <!-- front-goal1_cu_alloy -->
 28 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv).
@@ -192,50 +189,50 @@
 | 25 | `TIG200/COLDWIRE/TIG/PRECSTAGE/TENT/RAD/ARC/HEAT400@ATOM` | $53,000 ($26,500-$117,500) | $39,000 / $14,000 | 11.8 (7.5-25.0) | 99.5 | 0.32 | ATOMPANEL | no (wire) |
 
 <!-- front-goal3_powder_gradient -->
-79 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
+69 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
 
 | # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `IR800AC/POW2LAB/LABNOZ/LINKIT/DIYBOX/RAD/LASER/NONE` | $59,500 ($30,000-$127,000) | $43,500 / $16,000 | 32.7 (21.6-56.5) | 99.0 | 0.70 | NEW208 | yes, 2 |
 | 2 | `IR800AC/POW2LAB/LABNOZ/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $61,000 ($30,500-$129,000) | $45,000 / $16,000 | 33.3 (22.1-57.5) | 99.2 | 0.62 | NEW208 | yes, 2 |
 | 3 | `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $63,000 ($32,000-$139,000) | $47,000 / $16,000 | 26.9 (17.8-46.8) | 99.2 | 0.54 | NEW208 | yes, 2 |
-| 4 | `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $64,500 ($32,500-$141,000) | $48,500 / $16,000 | 27.5 (18.2-47.8) | 99.4 | 0.46 | NEW208 | yes, 2 |
-| 5 | `PTA/POW2LAB/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $64,500 ($33,000-$154,500) | $46,500 / $18,000 | 22.6 (15.3-39.9) | 98.7 | 0.71 | NEW3PH | yes, 2 |
-| 6 | `PTA/POW2LAB/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $65,500 ($33,500-$152,500) | $47,500 / $18,000 | 25.3 (17.3-44.0) | 98.8 | 0.69 | NEW3PH | yes, 2 |
-| 7 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $66,500 ($36,000-$142,000) | $50,500 / $16,000 | 25.9 (17.0-45.3) | 99.3 | 0.52 | NEW208 | yes, 2 |
-| 8 | `PTA/POW2LAB/PTA/LINKIT/TENT/RAD/ARC/NONE` | $67,000 ($34,000-$157,500) | $49,000 / $18,000 | 23.0 (15.6-40.5) | 98.8 | 0.69 | NEW3PH | yes, 2 |
-| 9 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $68,000 ($36,500-$144,500) | $52,000 / $16,000 | 26.5 (17.5-46.2) | 99.5 | 0.45 | NEW208 | yes, 2 |
-| 10 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $69,500 ($35,500-$146,000) | $52,500 / $17,000 | 27.9 (18.7-48.4) | 99.5 | 0.40 | ATOMPANEL | yes, 2 |
-| 11 | `PTA/POW2LAB/PTA/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $69,500 ($37,000-$155,500) | $51,500 / $18,000 | 24.3 (16.6-42.5) | 98.9 | 0.67 | NEW3PH | yes, 2 |
-| 12 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $70,500 ($35,500-$150,000) | $52,500 / $18,000 | 27.9 (18.7-48.4) | 99.5 | 0.38 | NEW3PH | yes, 2 |
-| 13 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $70,500 ($36,000-$148,000) | $53,500 / $17,000 | 28.5 (19.1-49.2) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
-| 14 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $71,500 ($36,000-$152,000) | $53,500 / $18,000 | 28.5 (19.1-49.2) | 99.5 | 0.35 | NEW3PH | yes, 2 |
-| 15 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $73,000 ($37,500-$154,500) | $57,000 / $16,000 | 20.7 (13.4-37.0) | 99.3 | 0.43 | NEW208 | yes, 2 |
-| 16 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE@ATOM` | $73,000 ($39,500-$149,000) | $56,000 / $17,000 | 26.9 (17.9-46.9) | 99.6 | 0.40 | ATOMPANEL | yes, 2 |
-| 17 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $74,000 ($39,500-$153,000) | $56,000 / $18,000 | 26.9 (17.9-46.9) | 99.6 | 0.39 | NEW3PH | yes, 2 |
-| 18 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $74,000 ($38,000-$156,500) | $58,000 / $16,000 | 21.3 (13.8-38.0) | 99.5 | 0.36 | NEW208 | yes, 2 |
-| 19 | `PTA/POW2/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $74,500 ($38,500-$169,500) | $56,500 / $18,000 | 16.4 (10.9-30.1) | 98.8 | 0.65 | NEW3PH | yes, 2 |
-| 20 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400@ATOM` | $74,500 ($40,000-$151,500) | $57,500 / $17,000 | 27.5 (18.4-47.8) | 99.6 | 0.37 | ATOMPANEL | yes, 2 |
-| 21 | `IR2000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $75,500 ($39,500-$154,500) | $57,500 / $18,000 | 27.9 (18.7-48.4) | 99.5 | 0.35 | NEW3PH | yes, 2 |
-| 22 | `PTA/POW2/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $75,500 ($39,000-$168,000) | $57,500 / $18,000 | 19.1 (12.9-34.1) | 98.9 | 0.62 | NEW3PH | yes, 2 |
-| 23 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400` | $75,500 ($40,000-$155,500) | $57,500 / $18,000 | 27.5 (18.4-47.8) | 99.6 | 0.36 | NEW3PH | yes, 2 |
-| 24 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $76,500 ($41,500-$157,500) | $60,500 / $16,000 | 19.7 (12.6-35.5) | 99.4 | 0.42 | NEW208 | yes, 2 |
-| 25 | `PTA/POW2/PTA/LINKIT/TENT/RAD/ARC/NONE` | $77,000 ($39,500-$173,000) | $59,000 / $18,000 | 16.8 (11.2-30.7) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+| 4 | `IR800AC/POW2CN/LABNOZ/LINKIT/DIYBOX/RAD/LASER/NONE` | $63,500 ($35,000-$133,500) | $47,500 / $16,000 | 26.5 (17.2-46.8) | 99.1 | 0.61 | NEW208 | yes, 2 |
+| 5 | `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $64,500 ($32,500-$141,000) | $48,500 / $16,000 | 27.5 (18.2-47.8) | 99.4 | 0.46 | NEW208 | yes, 2 |
+| 6 | `PTA/POW2LAB/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $64,500 ($33,000-$154,500) | $46,500 / $18,000 | 22.6 (15.3-39.9) | 98.7 | 0.71 | NEW3PH | yes, 2 |
+| 7 | `IR800AC/POW2CN/LABNOZ/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $65,000 ($35,500-$135,500) | $49,000 / $16,000 | 27.1 (17.7-47.6) | 99.3 | 0.53 | NEW208 | yes, 2 |
+| 8 | `PTA/POW2LAB/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $65,500 ($33,500-$152,500) | $47,500 / $18,000 | 25.3 (17.3-44.0) | 98.8 | 0.69 | NEW3PH | yes, 2 |
+| 9 | `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $66,500 ($37,000-$145,500) | $50,500 / $16,000 | 20.7 (13.4-37.0) | 99.3 | 0.43 | NEW208 | yes, 2 |
+| 10 | `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $68,000 ($37,500-$148,000) | $52,000 / $16,000 | 21.3 (13.8-38.0) | 99.5 | 0.36 | NEW208 | yes, 2 |
+| 11 | `PTA/POW2CN/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $68,500 ($38,000-$161,000) | $50,500 / $18,000 | 16.4 (10.9-30.1) | 98.8 | 0.65 | NEW3PH | yes, 2 |
+| 12 | `PTA/POW2CN/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $69,500 ($38,500-$159,000) | $51,500 / $18,000 | 19.1 (12.9-34.1) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+| 13 | `IR800AC/POW2CN/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $70,500 ($41,000-$148,500) | $54,500 / $16,000 | 19.7 (12.6-35.5) | 99.4 | 0.42 | NEW208 | yes, 2 |
+| 14 | `PTA/POW2CN/PTA/LINKIT/TENT/RAD/ARC/NONE` | $70,500 ($39,000-$164,000) | $52,500 / $18,000 | 16.8 (11.2-30.7) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+| 15 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $71,500 ($36,000-$152,000) | $53,500 / $18,000 | 28.5 (19.1-49.2) | 99.5 | 0.35 | NEW3PH | yes, 2 |
+| 16 | `IR800AC/POW2CN/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $72,000 ($41,500-$151,000) | $56,000 / $16,000 | 20.3 (13.1-36.5) | 99.6 | 0.36 | NEW208 | yes, 2 |
+| 17 | `IR1500/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $73,000 ($40,500-$152,500) | $56,000 / $17,000 | 21.7 (14.3-38.5) | 99.6 | 0.30 | ATOMPANEL | yes, 2 |
+| 18 | `PTA/POW2CN/PTA/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $73,500 ($42,000-$162,000) | $55,500 / $18,000 | 18.1 (12.2-32.7) | 99.0 | 0.61 | NEW3PH | yes, 2 |
+| 19 | `IR1500/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $74,000 ($40,500-$156,500) | $56,000 / $18,000 | 21.7 (14.3-38.5) | 99.6 | 0.29 | NEW3PH | yes, 2 |
+| 20 | `IR1500/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $74,500 ($41,000-$155,000) | $57,500 / $17,000 | 22.3 (14.7-39.5) | 99.6 | 0.26 | ATOMPANEL | yes, 2 |
+| 21 | `IR1500/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $75,500 ($41,000-$159,000) | $57,500 / $18,000 | 22.3 (14.7-39.5) | 99.6 | 0.25 | NEW3PH | yes, 2 |
+| 22 | `IR800AC/POW2CN/CNCOAX/PRECSTAGE/DIYBOX/RAD/LASER/NONE` | $77,000 ($45,000-$169,000) | $61,000 / $16,000 | 19.2 (12.2-34.8) | 99.3 | 0.46 | NEW208 | yes, 2 |
+| 23 | `IR1500/POW2CN/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE@ATOM` | $77,000 ($44,500-$155,500) | $60,000 / $17,000 | 20.7 (13.5-37.0) | 99.7 | 0.32 | ATOMPANEL | yes, 2 |
+| 24 | `IR1500/POW2CN/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $78,000 ($44,500-$159,500) | $60,000 / $18,000 | 20.7 (13.5-37.0) | 99.7 | 0.30 | NEW3PH | yes, 2 |
+| 25 | `IR2000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $78,000 ($44,500-$157,000) | $61,000 / $17,000 | 21.7 (14.3-38.5) | 99.6 | 0.26 | ATOMPANEL | yes, 2 |
 
 The design worker's CuDED-1 ([`custom-ded/design/architecture.md`](../design/architecture.md)), scored by the same model for comparison (section 1):
 
 | Reference | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
 |---|---|---|---|---|---|---|---|---|
-| CuDED-1, commercial feeders; beaten on all four by `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $79,500 ($42,000-$162,000) | $63,500 / $16,000 | 22.3 (14.7-39.5) | 99.5 | 0.36 | NEW208 | yes, 2 |
+| CuDED-1, commercial feeders; beaten on all four by `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $73,500 ($41,500-$153,500) | $57,500 / $16,000 | 22.3 (14.7-39.5) | 99.5 | 0.36 | NEW208 | yes, 2 |
 | CuDED-1, lab-built feeder; beaten on all four by `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $69,500 ($36,500-$146,500) | $53,500 / $16,000 | 28.5 (19.1-49.2) | 99.4 | 0.46 | NEW208 | yes, 2 |
-| CuDED-1 on the atomizer panel; beaten on all four by `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $80,500 ($43,000-$162,000) | $63,500 / $17,000 | 22.3 (14.7-39.5) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
+| CuDED-1 on the atomizer panel; beaten on all four by `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2CN/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $74,500 ($42,500-$153,500) | $57,500 / $17,000 | 22.3 (14.7-39.5) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
 
 <!-- picks -->
 | Goal | Pick (cheapest with expected density >= 99 % and risk <= 0.40) | Cost, expected (low-high) | Weeks, expected (low-high) | Density, % | Risk |
 |---|---|---|---|---|---|
 | Goal 1: dense Cu-alloy (NAB) wall | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE` | $36,000 ($15,500-$80,500) | 11.5 (7.5-24.5) | 99.5 | 0.23 |
 | Goal 2: dense pure-Cu wall | `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400` | $40,500 ($17,500-$88,500) | 15.6 (10.4-30.6) | 99.5 | 0.30 |
-| Goal 3: powder-fed, 2+ feeders (gradients) | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $69,500 ($35,500-$146,000) | 27.9 (18.7-48.4) | 99.5 | 0.40 |
+| Goal 3: powder-fed, 2+ feeders (gradients) | `IR800AC/POW2CN/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $68,000 ($37,500-$148,000) | 21.3 (13.8-38.0) | 99.5 | 0.36 |
 
 <!-- stats -->
-725,760 combinations enumerated; 697,410 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 28,350 checked by the safety gate, 23,162 fail it and 5,188 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 79.
+846,720 combinations enumerated; 812,070 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 34,650 checked by the safety gate, 28,334 fail it and 6,316 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 69.
