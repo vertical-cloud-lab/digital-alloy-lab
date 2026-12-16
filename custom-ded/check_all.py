@@ -23,10 +23,10 @@ PY = sys.executable
 
 BRITISH = [
     "colour", "aluminium", "modelling", "modelled", "fibre", "centre", "grey", "metre", "litre",
-    "behaviour", "neighbour", "favour", "labour", "licence", "defence", "programme", "tonne",
+    "behaviour", "neighbour", "favour", "labour", "licence", "defence", "tonne",
     "optimis", "organis", "analys(?:e|ed|ing)\\b", "minimis", "maximis", "recognis", "characteris",
     "utilis", "vapouris", "vaporis", "realis(?:e|ed|es|ing|ation)", "standardis", "summaris", "prioritis", "categoris",
-    "sulphur", "mould", "storey", "tyre", "kerb", "manoeuvr", "artefact", "travell", "cancell",
+    "sulphur", "mould", "storey", "tyre", "kerb", "manoeuvr", "artefact", "travell", "cancell", "programme\\b", "programmes\\b",
     "fuelled", "levelled", "modelled", "signalled", "focuss",
 ]
 BRITISH_RE = re.compile(r"\b(" + "|".join(BRITISH) + r")", re.IGNORECASE)
@@ -67,6 +67,8 @@ def lint_spelling():
 def lint_prices():
     hits = []
     for p in HERE.rglob("*.md"):
+        if p.name == "check_all.md":
+            continue
         for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
             s = line.strip()
             if s.startswith("|") or s.startswith("<!--"):

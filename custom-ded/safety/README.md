@@ -483,7 +483,7 @@ gets no dilution credit.
   university ODH programs). OSHA defines less than 19.5 % O₂ as deficient (1910.134 and 1910.146). Add a horn and
   strobe at the door, and a relay that closes a normally-closed argon solenoid at the source (GS-01).
   - Price: a Macurco OX-6 class wall monitor is $663-1,275 (LPBF kit). A PureAire O₂ deficiency monitor for argon
-    is $2,255 ([PureAire](https://www.pureairemonitoring.com/product-category/oxygen-monitors-o2/)).
+    is about $2,500 ([PureAire](https://www.pureairemonitoring.com/product-category/oxygen-monitors-o2/)).
   - The LPBF safety requests already ask EHS whether CB 154 has a monitor, since the atomizer purges argon.
 - **Venting.** Duct the chamber vent and purge exhaust to the building exhaust, never into the room.
 - **People and purged spaces.** Never put your head into an argon-filled chamber. A walk-in cell is never purged
