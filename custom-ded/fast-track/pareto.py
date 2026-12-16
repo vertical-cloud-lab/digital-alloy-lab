@@ -82,9 +82,15 @@ CUDED1 = {"CuDED-1, commercial feeders": "IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/L
 SHORT = {"H-": "", "F-": "", "D-": "", "M-": "", "E-": "", "C-": "", "S-": "", "P-": ""}
 
 
+def aux_on_120(p120):
+    """Under --aux-circuit 120v the auxiliaries use an existing 120 V receptacle if they fit it (1.92 kW);
+    otherwise they go on the machine's circuit, as by default."""
+    return AUX_RULE == "120v" and p120 <= CIRCUIT_120_KW
+
+
 def need_new120(p120):
-    """A new 120 V circuit only when the auxiliaries have their own receptacle and overload it."""
-    return AUX_RULE == "120v" and p120 > CIRCUIT_120_KW
+    """No configuration buys a new 120 V circuit: auxiliaries that overload the receptacle share the machine's."""
+    return False
 
 
 def short(oid):
@@ -301,7 +307,7 @@ def evaluate(cfg, opts, ev, mp, mode="building"):
         # what the machine's circuit must carry, as a continuous load (NEC 210.19/210.20: 125 %). A welder sized by
         # its nameplate I1eff counts at 100 % (NEC 630.11 compares I1eff with the conductor ampacity directly).
         welder_nameplate = (not laser) and ARC_RULE == "nameplate" and "i1eff_208_a" in h.fm
-        p_wall = (p208 / 1.25 if welder_nameplate else p208) + (p120 if AUX_RULE == "shared" else 0.0)
+        p_wall = (p208 / 1.25 if welder_nameplate else p208) + (0.0 if aux_on_120(p120) else p120)
         if phases == 3 or p_wall > NEW208_MAX_KW:
             circ = opts["FW-NEW3PH"]
         elif p_wall > CIRCUIT_208_KW:
@@ -989,7 +995,8 @@ def circuit_words(p, opts, arc_rule="nameplate", aux_rule="shared"):
                if arc_rule == "nameplate" else f"the welder's draw at the arc setting, {p['p208_kw']:.1f} kW")
     else:
         src = f"the laser's nameplate input, {p['p208_kw']:.1f} kW"
-    aux = f", plus {p['p120_kw']:.1f} kW for the rest of the machine," if aux_rule == "shared" else ""
+    aux = ("" if aux_rule == "120v" and p["p120_kw"] <= CIRCUIT_120_KW else
+           f", plus {p['p120_kw']:.1f} kW for the rest of the machine,")
     return f"Needs a new 208 V circuit: {src}{aux} is over 1PA-3,5's {CIRCUIT_208_KW:.1f} kW (16 A continuous)."
 
 
