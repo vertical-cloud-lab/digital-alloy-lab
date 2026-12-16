@@ -23,11 +23,14 @@ ROUTES = {
 }
 
 
-def rollup() -> list[tuple[str, float, float, list[str]]]:
+FACILITY = {"AP-01", "GS-03", "AR-06"}      # approval, exhaust duct, welding circuit: Facilities and Fire Marshal work
+
+
+def rollup() -> list[tuple[str, float, float, float, float, list[str]]]:
     rows = list(csv.DictReader(open(HERE / "controls-cost.csv", newline="")))
     out = []
     for name, (codes, skip) in ROUTES.items():
-        lo = hi = 0.0
+        lo = hi = flo = fhi = 0.0
         ids = []
         for r in rows:
             rc = {c.strip() for c in r["routes"].split(",")}
@@ -35,8 +38,11 @@ def rollup() -> list[tuple[str, float, float, list[str]]]:
                 continue
             lo += float(r["total_low_usd"])
             hi += float(r["total_high_usd"])
+            if r["id"] in FACILITY:
+                flo += float(r["total_low_usd"])
+                fhi += float(r["total_high_usd"])
             ids.append(r["id"])
-        out.append((name, lo, hi, ids))
+        out.append((name, lo, hi, flo, fhi, ids))
     return out
 
 
@@ -46,9 +52,11 @@ def r500(x: float) -> str:
 
 def main() -> None:
     lines = ["# Cost of safety controls per route (from controls-cost.csv)\n",
-             "| Route | Low | High | Lines |", "|---|---|---|---|"]
-    for name, lo, hi, ids in rollup():
-        lines.append(f"| {name} | {r500(lo)} | {r500(hi)} | {', '.join(ids)} |")
+             "| Route | Equipment, low-high | Facility and approval (AP-01, GS-03, AR-06), low-high | Total, low-high "
+             "| Lines |", "|---|---|---|---|---|"]
+    for name, lo, hi, flo, fhi, ids in rollup():
+        lines.append(f"| {name} | {r500(lo - flo)}-{r500(hi - fhi)} | {r500(flo)}-{r500(fhi)} | "
+                     f"{r500(lo)}-{r500(hi)} | {', '.join(ids)} |")
     lines.append("")
     lines.append("Rounded to the nearest $500. Low assumes the room's glovebox, vacuum and Class D extinguisher are "
                  "shared; high buys them. Approval (field evaluation) is included as AP-01.")

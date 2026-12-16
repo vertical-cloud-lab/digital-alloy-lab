@@ -280,8 +280,8 @@ def main() -> None:
               "(5 % in 45°, 10 % in 20°, 15 % in 10°).\n")
     md.append("| Source | P | NHZ direct beam past focus | NHZ flat Cu mirror | NHZ convex pool | NHZ diffuse | "
               "Eyewear OD, beam in pupil | OD, stray at 1 m | Window OD (Class 1), pool at 0.3 m: diffuse / convex / "
-              "flat mirror | Fire reach of beam (10 / 2 W/cm²) |")
-    md.append("|---|---|---|---|---|---|---|---|---|---|")
+              "flat mirror | Fire reach of beam (10 / 2 W/cm²) | Skin NHZ, direct beam (10 s) |")
+    md.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for s in SOURCES:
         lam = s["lam"]
         r_cu = cu_reflectance(lam)
@@ -310,6 +310,7 @@ def main() -> None:
                   "flat": e_direct(p, 0.3, s["phi"][0], r_cu), "direct": e_direct(p, 0.3, s["phi"][0])}
             odw = {k: od(v, m_long) for k, v in ew.items()}
             fire = [fire_distance_m(p, s["phi"][0], e) for e in FIRE_W_CM2]
+            skin = [nhz_direct_m(p, mpe_skin(lam, 10.0), phi) for phi in s["phi"]]
             vis = lam < 700
             md.append(
                 f"| {s['name']} {lam} nm | {p / 1e3:g} kW | {nd[1]:.0f}-{nd[0]:.0f} m"
@@ -320,7 +321,7 @@ def main() -> None:
                 + f" | {od_beam:.1f}" + (f" [{od_beam10:.1f}]" if vis else "")
                 + f" | {od_stray:.1f}" + (f" [{od_stray10:.1f}]" if vis else "")
                 + f" | {odw['diffuse']:.1f} / {odw['convex']:.1f} / {odw['flat']:.1f}"
-                + f" | {fire[0]:.1f} / {fire[1]:.1f} m |")
+                + f" | {fire[0]:.1f} / {fire[1]:.1f} m | {skin[1]:.1f}-{skin[0]:.1f} m |")
             src = f"{s['name']} {lam} nm"
             for t_lab, mm, ndd, ncc, ndff, odb, ods in (
                     (f"{s['basis_t']:g} s", m_b, nd, nc, ndf, od_beam, od_stray),
@@ -347,6 +348,8 @@ def main() -> None:
                 add(src, lam, p, f"Window OD for Class 1, {k} at 0.3 m", odw[k], "OD",
                     f"E {v:.3g} W/cm2 vs MPE(30 000 s)")
                 add(src, lam, p, f"Irradiance on a window at 0.3 m, {k}", v, "W/cm2", "for window damage ratings")
+            add(src, lam, p, "Skin NHZ, direct beam, 10 s (narrow head)", skin[0], "m", "Z136.1 Table 7 MPE")
+            add(src, lam, p, "Skin NHZ, direct beam, 10 s (wide head)", skin[1], "m", "Z136.1 Table 7 MPE")
             for e, d in zip(FIRE_W_CM2, fire):
                 add(src, lam, p, f"Fire reach of the direct beam (>= {e:g} W/cm2)", d, "m", "narrow head; estimate")
     md.append("")

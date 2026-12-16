@@ -16,15 +16,15 @@ Z136.1 uses 0.25 s for unintended viewing of visible beams (the aversion respons
 
 NHZ headline basis: 10 s for 1070 nm, 0.25 s for 450/515 nm (10 s in brackets). Ranges are over the head's beam cone (narrow-wide) for the direct and flat-specular cases, and over the convex-pool cases (5 % in 45°, 10 % in 20°, 15 % in 10°).
 
-| Source | P | NHZ direct beam past focus | NHZ flat Cu mirror | NHZ convex pool | NHZ diffuse | Eyewear OD, beam in pupil | OD, stray at 1 m | Window OD (Class 1), pool at 0.3 m: diffuse / convex / flat mirror | Fire reach of beam (10 / 2 W/cm²) |
-|---|---|---|---|---|---|---|---|---|---|
-| IR fiber laser 1070 nm | 0.5 kW | 50-84 m | 49-82 m | 0.5-3.9 m | 1.5 m | 5.4 | 1.2 | 1.4 / 2.2 / 4.9 | 1.9 / 4.2 m |
-| IR fiber laser 1070 nm | 1 kW | 71-118 m | 70-117 m | 0.7-5.6 m | 2.1 m | 5.7 | 1.5 | 1.7 / 2.5 / 5.2 | 2.7 / 5.9 m |
-| IR fiber laser 1070 nm | 2 kW | 100-167 m | 99-165 m | 1.0-7.9 m | 3.0 m | 6.0 | 1.8 | 2.0 / 2.8 / 5.5 | 3.8 / 8.4 m |
-| Blue diode laser 450 nm | 0.2 kW | 30-56 m [48-89] | 22-41 m | 0.5-3.5 m [0.7-5.6] | 1.0 m [1.6] | 5.3 [5.7] | 1.1 [1.5] | 2.5 / 3.5 / 5.7 | 0.9 / 2.0 m |
-| Blue diode laser 450 nm | 0.5 kW | 47-88 m [75-141] | 35-65 m | 0.7-5.6 m [1.2-8.9] | 1.6 m [2.5] | 5.7 [6.1] | 1.5 [1.9] | 2.8 / 3.9 / 6.1 | 1.4 / 3.2 m |
-| Blue diode laser 450 nm | 1 kW | 67-125 m [106-199] | 49-92 m | 1.0-7.9 m [1.6-12.5] | 2.2 m [3.6] | 6.0 [6.4] | 1.8 [2.2] | 3.2 / 4.2 / 6.4 | 2.0 / 4.5 m |
-| Green disk/fiber laser 515 nm | 1 kW | 100-167 m [159-264] | 77-128 m | 1.0-7.9 m [1.6-12.5] | 2.5 m [4.0] | 6.0 [6.4] | 1.8 [2.2] | 2.2 / 3.2 / 5.7 | 2.7 / 5.9 m |
+| Source | P | NHZ direct beam past focus | NHZ flat Cu mirror | NHZ convex pool | NHZ diffuse | Eyewear OD, beam in pupil | OD, stray at 1 m | Window OD (Class 1), pool at 0.3 m: diffuse / convex / flat mirror | Fire reach of beam (10 / 2 W/cm²) | Skin NHZ, direct beam (10 s) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| IR fiber laser 1070 nm | 0.5 kW | 50-84 m | 49-82 m | 0.5-3.9 m | 1.5 m | 5.4 | 1.2 | 1.4 / 2.2 / 4.9 | 1.9 / 4.2 m | 3.6-6.0 m |
+| IR fiber laser 1070 nm | 1 kW | 71-118 m | 70-117 m | 0.7-5.6 m | 2.1 m | 5.7 | 1.5 | 1.7 / 2.5 / 5.2 | 2.7 / 5.9 m | 5.1-8.5 m |
+| IR fiber laser 1070 nm | 2 kW | 100-167 m | 99-165 m | 1.0-7.9 m | 3.0 m | 6.0 | 1.8 | 2.0 / 2.8 / 5.5 | 3.8 / 8.4 m | 7.2-12.0 m |
+| Blue diode laser 450 nm | 0.2 kW | 30-56 m [48-89] | 22-41 m | 0.5-3.5 m [0.7-5.6] | 1.0 m [1.6] | 5.3 [5.7] | 1.1 [1.5] | 2.5 / 3.5 / 5.7 | 0.9 / 2.0 m | 3.4-6.4 m |
+| Blue diode laser 450 nm | 0.5 kW | 47-88 m [75-141] | 35-65 m | 0.7-5.6 m [1.2-8.9] | 1.6 m [2.5] | 5.7 [6.1] | 1.5 [1.9] | 2.8 / 3.9 / 6.1 | 1.4 / 3.2 m | 5.4-10.1 m |
+| Blue diode laser 450 nm | 1 kW | 67-125 m [106-199] | 49-92 m | 1.0-7.9 m [1.6-12.5] | 2.2 m [3.6] | 6.0 [6.4] | 1.8 [2.2] | 3.2 / 4.2 / 6.4 | 2.0 / 4.5 m | 7.6-14.3 m |
+| Green disk/fiber laser 515 nm | 1 kW | 100-167 m [159-264] | 77-128 m | 1.0-7.9 m [1.6-12.5] | 2.5 m [4.0] | 6.0 [6.4] | 1.8 [2.2] | 2.2 / 3.2 / 5.7 | 2.7 / 5.9 m | 11.4-19.0 m |
 
 ## 3. Back reflection into the head and fiber (screening)
 
