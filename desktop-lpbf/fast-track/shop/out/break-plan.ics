@@ -1,0 +1,823 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//vertical-cloud-lab//digital-alloy-lab break plan//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Desktop LPBF winter-break build
+X-WR-TIMEZONE:America/Denver
+BEGIN:VTIMEZONE
+TZID:America/Denver
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0700
+TZNAME:MST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0600
+TZNAME:MDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dal-455-break-1@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261217T081500
+DTEND;TZID=America/Denver:20261217T083000
+SUMMARY:print on the H2D: MK-18a (Chris)
+LOCATION:lab printer
+DESCRIPTION:S1 pieces MK-18a. Hours (low / expected / high): 2.3 / 5.2 / 7.
+ 3. Supervision: none: the lab's printer\, unattended\; read its nozzle dia
+ meters first. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-2@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261217T083000
+DTEND;TZID=America/Denver:20261217T141500
+SUMMARY:CAM: MK-09c\, MK-09g\, MK-22b (Chris)
+LOCATION:desk
+DESCRIPTION:S1 pieces MK-09c\, MK-09g\, MK-22b. Hours (low / expected / hig
+ h): 2.5 / 5.8 / 8.3. Supervision: none (desk\; anywhere). Plan: desktop-lp
+ bf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-3@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261218T081500
+DTEND;TZID=America/Denver:20261218T084500
+SUMMARY:bench: MK-18a (Chris)
+LOCATION:lab bench
+DESCRIPTION:S1 pieces MK-18a. Hours (low / expected / high): 0.2 / 0.4 / 0.
+ 5. Supervision: none beyond the lab's rules (no laser\, no powder). Plan: 
+ desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-4@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261218T084500
+DTEND;TZID=America/Denver:20261218T111500
+SUMMARY:CAM: MK-22b\, MK-02a\, MK-02b (Chris)
+LOCATION:desk
+DESCRIPTION:S1\, S2 pieces MK-22b\, MK-02a\, MK-02b. Hours (low / expected 
+ / high): 1.4 / 2.6 / 5.2. Supervision: none (desk\; anywhere). Plan: deskt
+ op-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-5@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261221T081500
+DTEND;TZID=America/Denver:20261221T114500
+SUMMARY:ST-25Y: MK-02a\, MK-02b (Audrey)
+LOCATION:117 EB
+DESCRIPTION:S2 pieces MK-02a\, MK-02b. Hours (low / expected / high): 1.9 /
+  3.6 / 6.6. Supervision: 117 EB open\; a 117 EB lab assistant runs or sign
+ s off the Haas (Michael Keyes\, to confirm). Outside posted hours: permiss
+ ion from the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/
+ shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-6@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261221T114500
+DTEND;TZID=America/Denver:20261221T121500
+SUMMARY:bench: MK-09g\, MK-22b (Audrey)
+LOCATION:lab bench
+DESCRIPTION:S1 pieces MK-09g\, MK-22b. Hours (low / expected / high): 0.2 /
+  0.3 / 0.5. Supervision: none beyond the lab's rules (no laser\, no powder
+ ). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-7@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261221T121500
+DTEND;TZID=America/Denver:20261221T151500
+SUMMARY:CAM: MK-02b\, MK-10a (Audrey)
+LOCATION:desk
+DESCRIPTION:S2 pieces MK-02b\, MK-10a. Hours (low / expected / high): 1.5 /
+  3.0 / 4.4. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-t
+ rack/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-8@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261221T081500
+DTEND;TZID=America/Denver:20261221T144500
+SUMMARY:DM-1: MK-09c\, MK-09g\, MK-22b (Josh)
+LOCATION:117 EB
+DESCRIPTION:S1 pieces MK-09c\, MK-09g\, MK-22b. Hours (low / expected / hig
+ h): 2.8 / 6.4 / 9.2. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track
+ /shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-9@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261221T144500
+DTEND;TZID=America/Denver:20261221T151500
+SUMMARY:bench: MK-09c\, MK-09g (Josh)
+LOCATION:lab bench
+DESCRIPTION:S1 pieces MK-09c\, MK-09g. Hours (low / expected / high): 0.3 /
+  0.6 / 0.9. Supervision: none beyond the lab's rules (no laser\, no powder
+ ). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-10@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T081500
+DTEND;TZID=America/Denver:20261222T123000
+SUMMARY:VF-4: MK-10a\, MK-10c (Audrey)
+LOCATION:117 EB
+DESCRIPTION:S2 pieces MK-10a\, MK-10c. Hours (low / expected / high): 2.0 /
+  4.2 / 6.2. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/bre
+ ak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-11@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T123000
+DTEND;TZID=America/Denver:20261222T130000
+SUMMARY:bench: MK-02a (Audrey)
+LOCATION:lab bench
+DESCRIPTION:S2 pieces MK-02a. Hours (low / expected / high): 0.2 / 0.4 / 0.
+ 9. Supervision: none beyond the lab's rules (no laser\, no powder). Plan: 
+ desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-12@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T130000
+DTEND;TZID=America/Denver:20261222T151500
+SUMMARY:CAM: MK-10c (Audrey)
+LOCATION:desk
+DESCRIPTION:S2 pieces MK-10c. Hours (low / expected / high): 1.1 / 2.4 / 3.
+ 4. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/shop
+ /break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-13@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T081500
+DTEND;TZID=America/Denver:20261222T093000
+SUMMARY:ST-25Y: MK-10a (Josh)
+LOCATION:117 EB
+DESCRIPTION:S2 pieces MK-10a. Hours (low / expected / high): 0.6 / 1.2 / 1.
+ 8. Supervision: 117 EB open\; a 117 EB lab assistant runs or signs off the
+  Haas (Michael Keyes\, to confirm). Outside posted hours: permission from 
+ the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/shop/brea
+ k-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-14@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T093000
+DTEND;TZID=America/Denver:20261222T101500
+SUMMARY:VF-4: MK-10a (Josh)
+LOCATION:117 EB
+DESCRIPTION:S2 pieces MK-10a. Hours (low / expected / high): 0.3 / 0.6 / 0.
+ 9. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan.m
+ d
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-15@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T101500
+DTEND;TZID=America/Denver:20261222T134500
+SUMMARY:bench: MK-01\, MK-09a\, MK-09d\, MK-09f (Josh)
+LOCATION:lab bench
+DESCRIPTION:S1 pieces MK-01\, MK-09a\, MK-09d\, MK-09f. Hours (low / expect
+ ed / high): 3.6 / 3.6 / 3.9. Supervision: none beyond the lab's rules (no 
+ laser\, no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-16@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261222T134500
+DTEND;TZID=America/Denver:20261222T151500
+SUMMARY:CAM: MK-10a (Josh)
+LOCATION:desk
+DESCRIPTION:S2 pieces MK-10a. Hours (low / expected / high): 0.8 / 1.5 / 2.
+ 2. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/shop
+ /break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-17@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T081500
+DTEND;TZID=America/Denver:20261223T110000
+SUMMARY:ST-25Y: MK-06a (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-06a. Hours (low / expected / high): 1.4 / 2.8 / 
+ 4.0. Supervision: 117 EB open\; a 117 EB lab assistant runs or signs off t
+ he Haas (Michael Keyes\, to confirm). Outside posted hours: permission fro
+ m the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/shop/br
+ eak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-18@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T110000
+DTEND;TZID=America/Denver:20261223T114500
+SUMMARY:VF-4: MK-21a (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-21a. Hours (low / expected / high): 0.8 / 0.8 / 
+ 1.1. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
+ .md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-19@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T114500
+DTEND;TZID=America/Denver:20261223T120000
+SUMMARY:print on the H2D: MK-17b\, MK-20a\, MK-20c (Audrey)
+LOCATION:lab printer
+DESCRIPTION:FT-0 pieces MK-17b\, MK-20a\, MK-20c. Hours (low / expected / h
+ igh): 2.6 / 2.5 / 3.4. Supervision: none: the lab's printer\, unattended\;
+  read its nozzle diameters first. Plan: desktop-lpbf/fast-track/shop/break
+ -plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-20@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T120000
+DTEND;TZID=America/Denver:20261223T144500
+SUMMARY:CAM: MK-06a (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-0 pieces MK-06a. Hours (low / expected / high): 1.4 / 2.7 / 
+ 3.9. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sh
+ op/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-21@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T081500
+DTEND;TZID=America/Denver:20261223T101500
+SUMMARY:ST-25Y: MK-19b\, MK-21a (Josh)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-19b\, MK-21a. Hours (low / expected / high): 2.1
+  / 2.1 / 2.8. Supervision: 117 EB open\; a 117 EB lab assistant runs or si
+ gns off the Haas (Michael Keyes\, to confirm). Outside posted hours: permi
+ ssion from the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-trac
+ k/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-22@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T101500
+DTEND;TZID=America/Denver:20261223T121500
+SUMMARY:VF-4: MK-19b\, MK-21a (Josh)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-19b\, MK-21a. Hours (low / expected / high): 1.9
+  / 1.9 / 2.5. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/b
+ reak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-23@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261223T121500
+DTEND;TZID=America/Denver:20261223T151500
+SUMMARY:bench: MK-02a\, MK-02b\, MK-10a\, MK-10c\, MK-02c\, MK-02e (Josh)
+LOCATION:lab bench
+DESCRIPTION:S2 pieces MK-02a\, MK-02b\, MK-10a\, MK-10c\, MK-02c\, MK-02e. 
+ Hours (low / expected / high): 2.3 / 3.0 / 4.2. Supervision: none beyond t
+ he lab's rules (no laser\, no powder). Plan: desktop-lpbf/fast-track/shop/
+ break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-24@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261228T081500
+DTEND;TZID=America/Denver:20261228T131500
+SUMMARY:ST-25Y: MK-04\, MK-03s (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-04\, MK-03s. Hours (low / expected / high): 2.9 
+ / 4.9 / 7.4. Supervision: 117 EB open\; a 117 EB lab assistant runs or sig
+ ns off the Haas (Michael Keyes\, to confirm). Outside posted hours: permis
+ sion from the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track
+ /shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-25@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261228T131500
+DTEND;TZID=America/Denver:20261228T151500
+SUMMARY:CAM: MK-03s\, MK-05 (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-0 pieces MK-03s\, MK-05. Hours (low / expected / high): 1.3 
+ / 2.1 / 3.0. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-
+ track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-26@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261228T081500
+DTEND;TZID=America/Denver:20261228T084500
+SUMMARY:ST-25Y: MK-06a (Josh)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-06a. Hours (low / expected / high): 0.1 / 0.2 / 
+ 0.3. Supervision: 117 EB open\; a 117 EB lab assistant runs or signs off t
+ he Haas (Michael Keyes\, to confirm). Outside posted hours: permission fro
+ m the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/shop/br
+ eak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-27@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261228T084500
+DTEND;TZID=America/Denver:20261228T121500
+SUMMARY:bench: MK-09e\, MK-18b\, MK-22a\, MK-02d (Josh)
+LOCATION:lab bench
+DESCRIPTION:S1\, S2 pieces MK-09e\, MK-18b\, MK-22a\, MK-02d. Hours (low / 
+ expected / high): 3.4 / 3.4 / 3.5. Supervision: none beyond the lab's rule
+ s (no laser\, no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-28@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261228T121500
+DTEND;TZID=America/Denver:20261228T154500
+SUMMARY:CAM: MK-04 (Josh)
+LOCATION:desk
+DESCRIPTION:FT-0 pieces MK-04. Hours (low / expected / high): 1.3 / 3.4 / 5
+ .0. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sho
+ p/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-29@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T081500
+DTEND;TZID=America/Denver:20261229T084500
+SUMMARY:ST-25Y: MK-07 (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-07. Hours (low / expected / high): 0.3 / 0.6 / 1
+ .4. Supervision: 117 EB open\; a 117 EB lab assistant runs or signs off th
+ e Haas (Michael Keyes\, to confirm). Outside posted hours: permission from
+  the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/shop/bre
+ ak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-30@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T084500
+DTEND;TZID=America/Denver:20261229T113000
+SUMMARY:DM-1: MK-03 (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-03. Hours (low / expected / high): 1.1 / 2.6 / 6
+ .3. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan.
+ md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-31@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T113000
+DTEND;TZID=America/Denver:20261229T124500
+SUMMARY:bench: MK-06a\, MK-04\, MK-03s (Audrey)
+LOCATION:lab bench
+DESCRIPTION:FT-0 pieces MK-06a\, MK-04\, MK-03s. Hours (low / expected / hi
+ gh): 0.7 / 1.2 / 1.8. Supervision: none beyond the lab's rules (no laser\,
+  no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-32@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T124500
+DTEND;TZID=America/Denver:20261229T151500
+SUMMARY:CAM: MK-03 (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-0 pieces MK-03. Hours (low / expected / high): 1.1 / 2.5 / 6
+ .1. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sho
+ p/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-33@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T081500
+DTEND;TZID=America/Denver:20261229T121500
+SUMMARY:ST-25Y: MK-05\, MK-07 (Josh)
+LOCATION:117 EB
+DESCRIPTION:FT-0 pieces MK-05\, MK-07. Hours (low / expected / high): 2.1 /
+  3.9 / 6.8. Supervision: 117 EB open\; a 117 EB lab assistant runs or sign
+ s off the Haas (Michael Keyes\, to confirm). Outside posted hours: permiss
+ ion from the lab's supervisor or Dave Laws. Plan: desktop-lpbf/fast-track/
+ shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-34@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261229T121500
+DTEND;TZID=America/Denver:20261229T151500
+SUMMARY:CAM: MK-05\, MK-07 (Josh)
+LOCATION:desk
+DESCRIPTION:FT-0 pieces MK-05\, MK-07. Hours (low / expected / high): 1.5 /
+  3.1 / 6.6. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-t
+ rack/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-35@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261230T081500
+DTEND;TZID=America/Denver:20261230T084500
+SUMMARY:DM-1: MK-15c (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.2 / 0.6 / 
+ 0.9. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
+ .md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-36@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261230T084500
+DTEND;TZID=America/Denver:20261230T121500
+SUMMARY:bench: MK-11a\, MK-11b\, MK-16 (Audrey)
+LOCATION:lab bench
+DESCRIPTION:FT-0 pieces MK-11a\, MK-11b\, MK-16. Hours (low / expected / hi
+ gh): 3.4 / 3.4 / 3.9. Supervision: none beyond the lab's rules (no laser\,
+  no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-37@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261230T121500
+DTEND;TZID=America/Denver:20261230T151500
+SUMMARY:CAM: MK-15c (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 1.2 / 3.0 / 
+ 4.4. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sh
+ op/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-38@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20261230T081500
+DTEND;TZID=America/Denver:20261230T151500
+SUMMARY:bench: MK-03s\, MK-05\, MK-07\, MK-19b\, MK-21a\, MK-03\, MK-17b\, 
+ MK-20a\, MK-20c\, MK-11a (Josh)
+LOCATION:lab bench
+DESCRIPTION:FT-0 pieces MK-03s\, MK-05\, MK-07\, MK-19b\, MK-21a\, MK-03\, 
+ MK-17b\, MK-20a\, MK-20c\, MK-11a. Hours (low / expected / high): 6.1 / 7.
+ 0 / 10.4. Supervision: none beyond the lab's rules (no laser\, no powder).
+  Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-39@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T081500
+DTEND;TZID=America/Denver:20270104T111500
+SUMMARY:DM-1: MK-15c (Audrey)
+LOCATION:117 EB
+DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 1.2 / 2.9 / 
+ 4.3. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
+ .md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-40@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T111500
+DTEND;TZID=America/Denver:20270104T114500
+SUMMARY:CAM: MK-12 (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-1 pieces MK-12. Hours (low / expected / high): 0.1 / 0.1 / 0
+ .1. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sho
+ p/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-41@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T114500
+DTEND;TZID=America/Denver:20270104T154500
+SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Audrey)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
+  / expected / high): 4.0 / 4.0 / 4.0. Supervision: none until the laser or
+  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-42@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T081500
+DTEND;TZID=America/Denver:20270104T121500
+SUMMARY:VF-4: E1 box (Chris)
+LOCATION:117 EB
+DESCRIPTION:S2 pieces E1 box. Hours (low / expected / high): 3.0 / 4.0 / 6.
+ 0. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan.m
+ d
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-43@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T121500
+DTEND;TZID=America/Denver:20270104T141500
+SUMMARY:bench: E1 box (Chris)
+LOCATION:lab bench
+DESCRIPTION:S2 pieces E1 box. Hours (low / expected / high): 1.5 / 2.0 / 3.
+ 0. Supervision: none beyond the lab's rules (no laser\, no powder). Plan: 
+ desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-44@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T141500
+DTEND;TZID=America/Denver:20270104T151500
+SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Chris)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
+  / expected / high): 1.0 / 1.0 / 1.0. Supervision: none until the laser or
+  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-45@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270104T081500
+DTEND;TZID=America/Denver:20270104T151500
+SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Josh)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
+  / expected / high): 7.0 / 7.0 / 7.0. Supervision: none until the laser or
+  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-46@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270105T081500
+DTEND;TZID=America/Denver:20270105T103000
+SUMMARY:bench: MK-15c\, MK-12\, MK-15a\, MK-15b (Audrey)
+LOCATION:lab bench
+DESCRIPTION:FT-1 pieces MK-15c\, MK-12\, MK-15a\, MK-15b. Hours (low / expe
+ cted / high): 2.2 / 2.3 / 2.4. Supervision: none beyond the lab's rules (n
+ o laser\, no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-47@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270105T103000
+DTEND;TZID=America/Denver:20270105T110000
+SUMMARY:CAM: MK-12 (Audrey)
+LOCATION:desk
+DESCRIPTION:FT-1 pieces MK-12. Hours (low / expected / high): 0.4 / 0.4 / 0
+ .4. Supervision: none (desk\; anywhere). Plan: desktop-lpbf/fast-track/sho
+ p/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-48@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270105T081500
+DTEND;TZID=America/Denver:20270105T151500
+SUMMARY:bench: S1: laser\, cabinet and optics on the bench (Chris)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: laser\, cabinet and optics on the bench. Hours (l
+ ow / expected / high): 7.0 / 7.0 / 7.0. Supervision: none until the laser 
+ or powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-49@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270105T081500
+DTEND;TZID=America/Denver:20270105T151500
+SUMMARY:bench: S1: laser\, cabinet and optics on the bench (Josh)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: laser\, cabinet and optics on the bench. Hours (l
+ ow / expected / high): 7.0 / 7.0 / 7.0. Supervision: none until the laser 
+ or powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-50@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270106T081500
+DTEND;TZID=America/Denver:20270106T121500
+SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Audrey)
+LOCATION:CB 154
+DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
+ low / expected / high): 4.0 / 4.0 / 4.0. Supervision: none until the laser
+  or powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-51@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270106T081500
+DTEND;TZID=America/Denver:20270106T121500
+SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Chris)
+LOCATION:CB 154
+DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
+ low / expected / high): 4.0 / 4.0 / 4.0. Supervision: none until the laser
+  or powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-52@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;TZID=America/Denver:20270106T081500
+DTEND;TZID=America/Denver:20270106T121500
+SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Josh)
+LOCATION:CB 154
+DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
+ low / expected / high): 4.0 / 4.0 / 4.0. Supervision: none until the laser
+  or powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-53@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:orders (Sterling)
+DESCRIPTION:Order the 'order now' group and the rows due Dec 17 in order-no
+ w.md through ME Orders\, and the shop stock (order-now.md section 6) from 
+ McMaster. Supervision: none
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-54@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:bookings (Chris)
+DESCRIPTION:Book the ST-25Y\, DM-1 and VF-4 with 117 EB for Dec 21-23\, Dec
+  28-30 and Jan 4-6\, and ask for its break hours and who can sign people o
+ ff over the break. Supervision: none
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-55@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:fit-check prints (Chris)
+DESCRIPTION:Start the fit-check copies: window stack MK-02a/d/e (A1 or MK4S
+ \, PLA)\, beam-tube half-shells MK-10a (XL)\, T3 block and heater plate MK
+ -24/25 (MK4S or A1)\, T3 nozzle and collector MK-27a/c (Form 4\, Clear V5)
+ . Supervision: 117 EB open for its printers\; read the nozzle diameters fi
+ rst
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-56@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:hand-off (Chris)
+DESCRIPTION:Record a short POV video of the DM-1 set-up and of the posted p
+ rograms proved out on the control's graphics\, and write the hand-off note
+ s for Josh and Audrey. Supervision: 117 EB open
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-57@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:review (remote) (Brandon)
+DESCRIPTION:Check order-now.md against parts.csv and the vendor pages: part
+  numbers\, quantities\, lead times and order-by dates\; comments on issue 
+ 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-58@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:prep (remote) (Audrey)
+DESCRIPTION:Read the S1 and S2 drawings and set-up sheets (../fab/out/setup
+ -sheets.md)\, simulate the S1 programs in ../fab/gcode/ (CAMotics or NC Vi
+ ewer)\, and read 117 EB's rules. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-59@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:CAM review (remote) (Brandon)
+DESCRIPTION:Review the CAM and programs for Monday's pieces (S1 and S2 in o
+ ut/queue.md) and the hand-off notes. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-60@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:prep (remote) (Audrey)
+DESCRIPTION:Finish Saturday's reading\; list what to ask at 117 EB on Monda
+ y (sign-off\, tooling\, stock storage). Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-61@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:video review (remote) (Ronnie\, Chris)
+DESCRIPTION:Review Chris's DM-1 hand-off video and the fit-check photos\; c
+ omments on issue 455 within a day. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-62@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:video review (remote) (Ronnie\, Chris)
+DESCRIPTION:Review the S1 and S2 first-article videos: the window-ring seat
+  and the beam-tube slitting. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-63@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:video review (remote) (Ronnie\, Chris)
+DESCRIPTION:Review the FT-0 videos: the plate-and-rod potting\, the MK-03 b
+ ore gate and the rod gland. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-64@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-65@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-66@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-67@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-68@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-69@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-70@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-71@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:video and CAM review (remote) (Brandon)
+DESCRIPTION:Review the previous shop day's POV videos and the next day's pr
+ ograms\; comments on issue 455. Supervision: none (remote)
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-72@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:BYU holiday (Christmas): no work
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-73@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:BYU holiday (Christmas): no work
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-74@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:BYU holiday (New Year): no work
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-75@vertical-cloud-lab
+DTSTAMP:20261216T225752Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:BYU holiday (New Year): no work
+END:VEVENT
+END:VCALENDAR

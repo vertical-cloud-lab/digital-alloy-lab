@@ -25,8 +25,9 @@ person on every working day.
 
     python3 desktop-lpbf/fast-track/shop/break_plan.py
 
-Writes out/break-plan.csv, out/break-plan.ics, out/break-plan.json and out/break-scenarios.md; break-plan.md is the
-narrative that cites them. Standard library only.
+Writes out/break-plan.csv, out/break-plan.ics, out/break-plan.json, out/break-days.md, out/break-summary.md and
+out/break-scenarios.md, and refreshes the two tables in break-plan.md (the narrative that cites them). Reads
+out/order-now.csv (order_list.py) for when the parts come. Standard library only.
 """
 from __future__ import annotations
 
@@ -77,15 +78,19 @@ def workday(d):
     return d.weekday() < 5 and d not in HOLIDAYS
 
 
+BREAK_DAYS = [D(2026, 12, 21), D(2026, 12, 22), D(2026, 12, 23), D(2026, 12, 28), D(2026, 12, 29), D(2026, 12, 30),
+              D(2027, 1, 4), D(2027, 1, 5)]
 PEOPLE = {
-    # Dec 17-18 less the hour the orders, the print set-up and the hand-off video take (FIXED below)
+    # Dec 17-18 less the hour the bookings, the print set-up and the hand-off video take (FIXED below)
     "Chris": {D(2026, 12, 17): FULL - 1.0, D(2026, 12, 18): HALF - 0.5, D(2027, 1, 4): FULL, D(2027, 1, 5): FULL,
               D(2027, 1, 6): CLASS_DAY},
-    "Josh": {D(2026, 12, 21): FULL, D(2026, 12, 22): FULL, D(2026, 12, 23): FULL, D(2026, 12, 28): FULL,
-             D(2026, 12, 29): FULL, D(2026, 12, 30): FULL, D(2027, 1, 4): FULL, D(2027, 1, 5): FULL,
-             D(2027, 1, 6): CLASS_DAY},
+    "Josh": {**{d: FULL for d in BREAK_DAYS}, D(2027, 1, 6): CLASS_DAY},
+    # follow-up of 2026-12-16 22:35 UTC: "in person a lot from Saturday, Dec 19", and remote too. Weekends are remote
+    # work (FIXED below); her days and hours are this plan's assumption until she confirms them.
+    "Audrey": {**{d: FULL for d in BREAK_DAYS}, D(2027, 1, 6): CLASS_DAY},
 }
-EXTRA = "open slot (Jacob, Carl, Gage or Michael)"
+CONFIRMED = ("Chris", "Josh")          # the windows given on issue 455 itself
+EXTRA = "open slot (Jacob, Carl or Gage)"
 
 
 def lab_open(d, scenario):
@@ -145,6 +150,10 @@ def pieces_and_hours():
     return out
 
 
+# pieces that wait on a decision, as in order_list.py (OUTSIDE_WAIT): not ordered, so not scheduled
+WAIT_PIECES = {**{f"MK-08{x}": "the feed piston (issue 422)" for x in "abcde"}, "MK-15d": "MON5 (acoustic emission)"}
+
+
 def queue_order(P):
     """Pieces in build order: state, then queue.md's machine order, with FT-0's MK-06a and MK-04 first."""
     first = {"MK-06a": 0, "MK-04": 1}
@@ -155,11 +164,13 @@ def queue_order(P):
         m = next((s[0] for s in p["steps"] if s[0] in mach_rank), "zz")
         return (STATES.index(p["state"]), first.get(pid, 9), 0 if p["kind"] == "here" else 1,
                 mach_rank.get(m, 9), pid)
-    return sorted((pid for pid in P if P[pid]["kind"] != "buy"), key=key)
+    return sorted((pid for pid in P if P[pid]["kind"] != "buy" and pid not in WAIT_PIECES), key=key)
 
 
-def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1):
-    """Greedy fill. case: 0 low, 1 expected, 2 high. Returns (sessions, finish date per state, leftover hours)."""
+def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1, who=None, pre=None):
+    """Greedy fill. case: 0 low, 1 expected, 2 high; who: the people to use (default all of PEOPLE); pre: hours
+    already taken, by (date, person) and (date, machine). Returns (sessions, finish date per state, leftover hours)."""
+    pre = pre or {}
     order = [pid for pid in queue_order(P) if P[pid]["state"] in states]
     left = {}
     for pid in order:
@@ -172,11 +183,13 @@ def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1):
     for d in days():
         if not workday(d):
             continue
-        people = [(n, a[d]) for n, a in PEOPLE.items() if d in a]
+        people = [(n, a[d] - pre.get((d, n), 0.0)) for n, a in PEOPLE.items() if d in a and (who is None or n in who)]
         if extra:
-            people.append((EXTRA, FULL if d != END else CLASS_DAY))
+            people.append((EXTRA, (FULL if d != END else CLASS_DAY) - pre.get((d, EXTRA), 0.0)))
         mcap = defaultdict(lambda: MACH_CAP_TUE if d.weekday() == 1 else MACH_CAP)
         mcap[PRINTER] = PRINTER_CAP
+        for m in CNC + (PRINTER,):
+            mcap[m] -= pre.get((d, m), 0.0)
         for name, avail in people:
             t = avail
             while t > 0.01:
@@ -243,26 +256,133 @@ def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1):
     return sessions, finish, dict(rem)
 
 
-COMMISSION_DAYS = 7      # S1 checks 2, S2 interlocks 1, S2 full power 1, FT-0 assembled 1, purge and heat 1, tracks 1
-OVERLAP_WITH_EXTRA = 4   # with a third person, S1's checks and S2 (4 days) run while the shop finishes
+# Assembly and checks after the shop pieces: the steps of flat/out/schedule_flat.md's progression network, in person-
+# hours (low, expected, high; this plan's estimates, about one working day of two people each). Each goes into the
+# plan's free person-hours on lab days, once the steps before it are done, its state's shop pieces are done (when
+# `shop` is set), and its parts are in: the middle of today's lead time for an order placed Dec 17 (order_list.py's
+# out/order-now.csv). A row whose lead no page showed is assumed in by PARTS_UNKNOWN_IN. A step behind a gate isn't
+# placed: the gate is listed, and the steps after it wait.
+PARTS_UNKNOWN_IN = D(2027, 1, 4)
+ASSEMBLY = [
+    dict(key="S1a", short="S1 frame", state="S1", name="S1: unpack; bench, frame and fiber mast",
+         hours=(8, 12, 18), after=[], shop=False,
+         parts=["B1", "B2", "B5", "B7", "B8", "B9", "B10", "E4", "L12"], gate=""),
+    dict(key="S1b", short="S1 optics", state="S1", name="S1: laser, cabinet and optics on the bench",
+         hours=(8, 14, 20), after=["S1a"], shop=True,
+         parts=["L1", "L3", "L4", "L5b", "L6", "L7", "C6", "MON4"], gate=""),
+    dict(key="S1c", short="S1 checks", state="S1", name="S1: guide-laser and scanner checks", hours=(10, 14, 21), after=["S1b"],
+         shop=True, parts=["L5b"],
+         gate="a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one about Jan 8), and the LSO's "
+              "word on guide-laser work in CB 154"),
+    dict(key="S2a", short="S2 box and interlocks", state="S2", name="S2: box fitted, interlocks wired and proven", hours=(10, 14, 20),
+         after=["S1b"], shop=True, parts=["E1", "S1", "S5", "S6", "C2", "C3", "C4", "C6b"], gate=""),
+    dict(key="S2b", short="S2 full power", state="S2", name="S2: full power into the dump", hours=(7, 7, 14), after=["S1c", "S2a"],
+         shop=True, parts=["L8b", "L9"],
+         gate="the LSO's registration and SOP; the 208/240 V circuit; Facilities' chilled-water tie-in (L10w)"),
+    dict(key="F0a", short="FT-0 in the box", state="FT-0", name="FT-0: assembled in the box", hours=(7, 10, 14), after=["S2a"], shop=True,
+         parts=["H1", "H3", "G3", "G4", "F1", "M4", "E6"], gate=""),
+    dict(key="F0b", short="FT-0 purge and heat", state="FT-0", name="FT-0: purge and heat, with the O2 log", hours=(5, 7, 10), after=["F0a"],
+         shop=True, parts=["G1", "G2", "G5", "H2", "G7", "G9", "G10", "S22"], gate=""),
+    dict(key="F0c", short="FT-0 first tracks", state="FT-0", name="FT-0: first tracks", hours=(7, 7, 14), after=["S2b", "F0b"], shop=True,
+         parts=[], gate="EHS's review of the aluminum powder work, and S2 at full power"),
+]
 
 
-def wd_after(d, n):
-    """The nth BYU working day after d."""
+def plan(P, scenario="A", case=1, extra=False, who=None):
+    """The whole break: S1-FT-0's shop pieces first, then the assembly and checks in the time left, then FT-1's
+    pieces in what is left after that (FT-1 isn't on the path to first tracks; S1-S2's assembly is).
+    Returns (shop sessions, finish per state, hours left per state, assembly rows, assembly done, assembly waits)."""
+    s1, f1, r1 = schedule(P, scenario, case, extra, states=TO_FT1[:3], who=who)
+    rows, done, waits = assemble(s1, f1, who, extra, case, scenario)
+    pre = defaultdict(float)
+    for x in s1:
+        if x["bucket"] != PRINTER:
+            pre[(x["date"], x["person"])] += x["hours"]
+        else:
+            pre[(x["date"], x["person"])] += 0.25
+        if x["bucket"] in CNC or x["bucket"] == PRINTER:
+            pre[(x["date"], x["bucket"])] += x["hours"]
+    for x in rows:
+        pre[(x["date"], x["person"])] += x["h"]
+    s2, f2, r2 = schedule(P, scenario, case, extra, states=["FT-1"], who=who, pre=pre)
+    fin = {**f1, "FT-1": f2.get("FT-1")}
+    rem = {**r1, **r2}
+    return s1 + s2, fin, rem, rows, done, waits
+
+
+def bd_fwd(d, n):
+    """n BYU working days after d."""
     while n > 0:
         d += dt.timedelta(days=1)
-        if workday(d) or (d > END and d.weekday() < 5):
+        if d.weekday() < 5 and d not in HOLIDAYS:
             n -= 1
     return d
 
 
-def first_tracks(shop_done, ready, extra):
-    """First tracks: the commissioning chain after the later of FT-0's pieces and the approvals/Facilities."""
-    if extra:
-        start = max(wd_after(shop_done, 0), ready)
-        n = COMMISSION_DAYS - OVERLAP_WITH_EXTRA if ready <= shop_done else COMMISSION_DAYS
-        return wd_after(max(shop_done, ready), n) if ready <= shop_done else wd_after(ready, COMMISSION_DAYS - 1)
-    return wd_after(max(shop_done, ready), COMMISSION_DAYS)
+def arrivals():
+    """parts.csv id -> (expected, latest) date in hand, for orders placed Dec 17 (out/order-now.csv)."""
+    out = {}
+    path = OUT / "order-now.csv"
+    if not path.exists():
+        return out
+    for r in csv.DictReader(open(path, newline="")):
+        lo = R.fnum(r["lead_bd_low"]) if r["lead_bd_low"].strip() else None
+        hi = R.fnum(r["lead_bd_high"]) if r["lead_bd_high"].strip() else None
+        if hi is None:
+            out[r["id"]] = (PARTS_UNKNOWN_IN, None)
+        else:
+            mid = bd_fwd(START, int(-(-((lo if lo is not None else hi) + hi) // 2)))
+            if "not read" in r["stock_and_lead_today"]:    # a line with no lead time: assume PARTS_UNKNOWN_IN
+                out[r["id"]] = (max(mid, PARTS_UNKNOWN_IN), None)
+            else:
+                out[r["id"]] = (mid, bd_fwd(START, int(hi)))
+    return out
+
+
+def assemble(sessions, finish, who=None, extra=False, case=1, scenario="A"):
+    """Place ASSEMBLY into the free person-hours the shop plan leaves. Returns (rows, done dates, waits)."""
+    used = defaultdict(float)
+    for s_ in sessions:
+        if s_["bucket"] != PRINTER:
+            used[(s_["date"], s_["person"])] += s_["hours"]
+    arr = arrivals()
+    done, rows, waits = {}, [], {}
+    for a in ASSEMBLY:
+        prev = [done.get(k) for k in a["after"]]
+        if any(k in waits for k in a["after"]) or any(p is None for p in prev):
+            waits[a["key"]] = "after " + ", ".join(k for k in a["after"] if k in waits or done.get(k) is None)
+            continue
+        if a["gate"]:
+            waits[a["key"]] = a["gate"]
+            continue
+        start = max([START] + [bd_fwd(p, 1) for p in prev] + [arr.get(x, (START, None))[0] for x in a["parts"]])
+        if a["shop"]:
+            if finish.get(a["state"]) is None:
+                waits[a["key"]] = f"{a['state']}'s shop pieces (not done by Jan 6)"
+                continue
+            start = max(start, bd_fwd(finish[a["state"]], 0))
+        left = a["hours"][case]
+        d = start
+        while left > 0.01 and d <= END:
+            if workday(d):
+                people = [(n, av[d]) for n, av in PEOPLE.items() if d in av and (who is None or n in who)]
+                if extra:
+                    people.append((EXTRA, FULL if d != END else CLASS_DAY))
+                for n, av in people:
+                    free = av - used[(d, n)]
+                    if free > 0.25 and left > 0.01:
+                        h = min(free, left)
+                        used[(d, n)] += h
+                        left -= h
+                        rows.append(dict(date=d, person=n, key=a["key"], name=a["name"], short=a["short"],
+                                         state=a["state"], h=h))
+            if left > 0.01:
+                d += dt.timedelta(days=1)
+        if left > 0.01:
+            waits[a["key"]] = f"not finished by Jan 6 ({left:.0f} person-hours left)"
+        else:
+            done[a["key"]] = d
+    return rows, done, waits
 
 
 def fmt_d(d):
@@ -291,22 +411,38 @@ def group_sessions(P, sessions):
     return out
 
 
-# fixed sessions that the greedy fill doesn't make: no-shop work for people who are away, prints, videos, assembly
+# fixed sessions that the greedy fill doesn't make: orders, bookings, prints, remote reviews and prep. Every shop,
+# bench and assembly session is filmed on the neck-mounted first-person (POV) camera, conversations with lab TAs
+# included (Slack #lpbf-build, Dec 16), and the remote reviewers work from those videos.
+REVIEW_DAYS = [D(2026, 12, 22), D(2026, 12, 23), D(2026, 12, 28), D(2026, 12, 29), D(2026, 12, 30), D(2027, 1, 4),
+               D(2027, 1, 5), D(2027, 1, 6)]
 FIXED = [
-    (D(2026, 12, 17), "Chris", "orders", "Send Sterling the order list (order-now.md) and the stock list for ME "
-     "Orders; book the ST-25Y, DM-1 and VF-4 for Dec 21-23 and Dec 28-30 with 117 EB", "none"),
-    (D(2026, 12, 17), "Chris", "fit-check prints", "start the fit-check copies: window stack MK-02a/d/e (A1 or MK4S, "
+    (D(2026, 12, 17), "Sterling", "orders", "Order the 'order now' group and the rows due Dec 17 in order-now.md "
+     "through ME Orders, and the shop stock (order-now.md section 6) from McMaster", "none"),
+    (D(2026, 12, 17), "Chris", "bookings", "Book the ST-25Y, DM-1 and VF-4 with 117 EB for Dec 21-23, Dec 28-30 and "
+     "Jan 4-6, and ask for its break hours and who can sign people off over the break", "none"),
+    (D(2026, 12, 17), "Chris", "fit-check prints", "Start the fit-check copies: window stack MK-02a/d/e (A1 or MK4S, "
      "PLA), beam-tube half-shells MK-10a (XL), T3 block and heater plate MK-24/25 (MK4S or A1), T3 nozzle and "
-     "collector MK-27a/c (Form 4, Clear V5)", "117 EB open for its printers; the H2D and A1 minis are the lab's"),
-    (D(2026, 12, 18), "Chris", "hand-off", "record a short video of the DM-1 set-up and the posted programs' prove-out "
-     "on the control's graphics, and write the hand-off notes for Josh", "117 EB open"),
-    (D(2026, 12, 21), "Ronnie, Chris", "video review", "review the S1 first-article video (DM-1) and the fit-check "
-     "photos; comments in the issue thread within a day", "none (remote)"),
-    (D(2026, 12, 23), "Ronnie, Chris", "video review", "review the S2 videos: window-ring seat and beam-tube slitting",
-     "none (remote)"),
-    (D(2026, 12, 30), "Ronnie, Chris", "video review", "review the FT-0 videos: the plate-and-rod potting, the MK-03 "
-     "bore gate, the rod gland", "none (remote)"),
-]
+     "collector MK-27a/c (Form 4, Clear V5)", "117 EB open for its printers; read the nozzle diameters first"),
+    (D(2026, 12, 18), "Chris", "hand-off", "Record a short POV video of the DM-1 set-up and of the posted programs "
+     "proved out on the control's graphics, and write the hand-off notes for Josh and Audrey", "117 EB open"),
+    (D(2026, 12, 19), "Brandon", "review (remote)", "Check order-now.md against parts.csv and the vendor pages: part "
+     "numbers, quantities, lead times and order-by dates; comments on issue 455", "none (remote)"),
+    (D(2026, 12, 19), "Audrey", "prep (remote)", "Read the S1 and S2 drawings and set-up sheets "
+     "(../fab/out/setup-sheets.md), simulate the S1 programs in ../fab/gcode/ (CAMotics or NC Viewer), and read "
+     "117 EB's rules", "none (remote)"),
+    (D(2026, 12, 20), "Brandon", "CAM review (remote)", "Review the CAM and programs for Monday's pieces (S1 and S2 in "
+     "out/queue.md) and the hand-off notes", "none (remote)"),
+    (D(2026, 12, 20), "Audrey", "prep (remote)", "Finish Saturday's reading; list what to ask at 117 EB on Monday "
+     "(sign-off, tooling, stock storage)", "none (remote)"),
+    (D(2026, 12, 21), "Ronnie, Chris", "video review (remote)", "Review Chris's DM-1 hand-off video and the fit-check "
+     "photos; comments on issue 455 within a day", "none (remote)"),
+    (D(2026, 12, 23), "Ronnie, Chris", "video review (remote)", "Review the S1 and S2 first-article videos: the "
+     "window-ring seat and the beam-tube slitting", "none (remote)"),
+    (D(2026, 12, 30), "Ronnie, Chris", "video review (remote)", "Review the FT-0 videos: the plate-and-rod potting, "
+     "the MK-03 bore gate and the rod gland", "none (remote)"),
+] + [(d, "Brandon", "video and CAM review (remote)", "Review the previous shop day's POV videos and the next day's "
+      "programs; comments on issue 455", "none (remote)") for d in REVIEW_DAYS]
 
 
 def ics(rows, fixed, path):
@@ -352,28 +488,40 @@ def ics(rows, fixed, path):
               f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + dt.timedelta(days=1):%Y%m%d}",
               f"SUMMARY:{esc(why + ': no work')}", "END:VEVENT"]
     L.append("END:VCALENDAR")
-    path.write_text("\r\n".join(L) + "\r\n")
+
+    def fold(line):   # RFC 5545: lines of at most 75 octets, continued with a leading space
+        out, cur = [], ""
+        for ch in line:
+            if len((cur + ch).encode()) > (75 if not out else 74):
+                out.append(cur)
+                cur = ""
+            cur += ch
+        return "\r\n ".join(out + [cur])
+    path.write_text("\r\n".join(fold(x) for x in L) + "\r\n", newline="")
     return n
 
 
-def write_days(rows, path):
+def write_days(rows, asm, path):
     """The day-by-day table: every date, its sessions (machine, pieces, hours low / expected / high, who, supervision)."""
     by_day = defaultdict(list)
     for r in rows:
         by_day[r["date"]].append(r)
+    asm_day = defaultdict(lambda: defaultdict(float))
+    for a in asm:
+        asm_day[a["date"]][(a["name"], a["person"])] += a["h"]
     fixed = defaultdict(list)
     for d, who, what, text, sup in FIXED:
         fixed[d].append((who, what, text, sup))
-    L = ["| Date | Where and machine | Pieces (state) | Hours, low / exp. / high | Who | Supervision |",
+    L = ["| Date | Where and machine | Pieces (state) or task | Hours, low / exp. / high | Who | Supervision |",
          "|---|---|---|---|---|---|"]
     for d in days():
         ds = d.strftime("%a %b %-d")
         if d in HOLIDAYS:
             L.append(f"| {ds} | {HOLIDAYS[d]}: no work | | | | |")
             continue
-        if d.weekday() >= 5:
+        if d.weekday() >= 5 and not fixed[d]:
             continue
-        if not by_day[d] and not fixed[d]:
+        if workday(d) and not by_day[d] and not fixed[d] and not asm_day[d]:
             L.append(f"| {ds} | nobody confirmed | | | open slot | |")
         for r in by_day[d]:
             what = {"CAM": "desk: CAM", "hand": "lab bench", PRINTER: "lab printer: H2D"}.get(
@@ -384,73 +532,163 @@ def write_days(rows, path):
             pcs = ", ".join(r["pieces"])
             L.append(f"| {ds} | {what} | {pcs} ({', '.join(r['states'])}) | {r['lo']:.1f} / {r['h']:.1f} / "
                      f"{r['hi']:.1f} | {r['person']} | {sup} |")
+        for (name, person), h in asm_day[d].items():
+            L.append(f"| {ds} | CB 154: assembly | {name} | {h:.1f} (expected) | {person} | none until the laser "
+                     f"or powder is involved |")
         for who, what, text, sup in fixed[d]:
             L.append(f"| {ds} | {what} | {text} | | {who} | {sup} |")
     path.write_text("\n".join(L) + "\n")
 
 
+def write_summary(rows, asm, path):
+    """One line per day: who is in, the 117 EB machines and their pieces, the bench and assembly, the remote work."""
+    by_day = defaultdict(list)
+    for r in rows:
+        by_day[r["date"]].append(r)
+    asm_day = defaultdict(lambda: defaultdict(set))
+    for a in asm:
+        asm_day[a["date"]][a["short"]].add(a["person"])
+    fixed = defaultdict(list)
+    for d, who, what, text, sup in FIXED:
+        fixed[d].append((who, what))
+    L = ["| Date | In person | 117 EB machines (pieces, expected h) | Bench, prints and assembly | Remote and desk |",
+         "|---|---|---|---|---|"]
+    for d in days():
+        ds = d.strftime("%a %b %-d")
+        if d in HOLIDAYS:
+            L.append(f"| {ds} | BYU holiday | | | |")
+            continue
+        if d.weekday() >= 5 and not fixed[d]:
+            continue
+        inp = sorted({r["person"] for r in by_day[d] if r["bucket"] != "CAM"} |
+                     {p for v in asm_day[d].values() for p in v}, key=lambda n: list(PEOPLE).index(n)
+                     if n in PEOPLE else 9)
+        mach = defaultdict(lambda: [set(), 0.0, set()])
+        bench = []
+        desk = []
+        for r in by_day[d]:
+            if r["bucket"] in CNC:
+                m = mach[r["bucket"]]
+                m[0].update(r["pieces"])
+                m[1] += r["h"]
+                m[2].add(r["person"])
+            elif r["bucket"] == PRINTER:
+                bench.append(f"H2D prints {', '.join(r['pieces'])}")
+            elif r["bucket"] == "hand":
+                bench.append(f"bench: {', '.join(r['pieces'])} ({r['person']})")
+            else:
+                desk.append(f"CAM {', '.join(r['pieces'])} ({r['person']})")
+        for name, ppl in asm_day[d].items():
+            bench.append(f"**assembly: {name}** ({', '.join(sorted(ppl, key=lambda n: list(PEOPLE).index(n)))})")
+        for who, what in fixed[d]:
+            (desk if ("remote" in what or what in ("orders", "bookings")) else bench).append(f"{what} ({who})")
+        mtxt = "; ".join(f"{m} {', '.join(sorted(v[0]))} ({v[1]:.1f} h, {', '.join(sorted(v[2]))})"
+                         for m, v in mach.items())
+        L.append(f"| {ds} | {', '.join(inp) or '-'} | {mtxt or '-'} | {'; '.join(bench) or '-'} | "
+                 f"{'; '.join(desk) or '-'} |")
+    path.write_text("\n".join(L) + "\n")
+
+
+def fill_doc(path, parts):
+    """Replace the text between <!-- name:start ... --> and <!-- name:end --> in break-plan.md with fresh tables."""
+    if not path.exists():
+        return
+    doc = path.read_text()
+    for name, text in parts.items():
+        a = doc.find(f"<!-- {name}:start")
+        b = doc.find(f"<!-- {name}:end -->")
+        if a < 0 or b < 0:
+            continue
+        a = doc.index("-->", a) + 3
+        doc = doc[:a] + "\n" + text + doc[b:]
+    path.write_text(doc)
+
+
+PEOPLE_SETS = [("Chris + Josh", ("Chris", "Josh"), False), ("+ Audrey (the plan)", None, False),
+               ("+ Audrey + one more", None, True)]
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     P = pieces_and_hours()
-    # the day-by-day plan: scenario A, expected hours, confirmed people only
-    sessions, finish, rem = schedule(P, "A", 1, False)
+    # the day-by-day plan: scenario A, expected hours, Chris, Josh and Audrey
+    sessions, finish, rem, asm, done, waits = plan(P, "A", 1, False)
     rows = group_sessions(P, sessions)
     with open(OUT / "break-plan.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["date", "weekday", "person", "where", "machine_or_work", "states", "pieces", "hours_low",
+        w.writerow(["date", "weekday", "person", "where", "machine_or_work", "states", "pieces_or_task", "hours_low",
                     "hours_expected", "hours_high", "supervision"])
         for r in rows:
             w.writerow([r["date"].isoformat(), r["date"].strftime("%a"), r["person"], r["where"], r["bucket"],
                         " ".join(r["states"]), " ".join(r["pieces"]), f"{r['lo']:.1f}", f"{r['h']:.1f}",
                         f"{r['hi']:.1f}", r["supervision"]])
+        for a in asm:
+            w.writerow([a["date"].isoformat(), a["date"].strftime("%a"), a["person"], "CB 154", "assembly", a["state"],
+                        a["name"], "", f"{a['h']:.1f}", "", "none until the laser or powder is involved"])
         for d, who, what, text, sup in FIXED:
-            w.writerow([d.isoformat(), d.strftime("%a"), who, "", what, "", "", "", "", "", sup + "; " + text])
-    n_ev = ics(rows, FIXED, OUT / "break-plan.ics")
-    write_days(rows, OUT / "break-days.md")
+            w.writerow([d.isoformat(), d.strftime("%a"), who, "", what, "", text, "", "", "", sup])
+    asm_rows = [dict(date=a["date"], person=a["person"], bucket="hand", where="CB 154", pieces=[a["name"]],
+                     states=[a["state"]], h=a["h"], lo=a["h"], hi=a["h"], supervision="none until the laser or powder "
+                     "is involved") for a in asm]
+    n_ev = ics(sorted(rows + asm_rows, key=lambda r: (r["date"], r["person"])), FIXED, OUT / "break-plan.ics")
+    write_days(rows, asm, OUT / "break-days.md")
+    write_summary(rows, asm, OUT / "break-summary.md")
     # scenarios
     scen = {}
     for sc in ("A", "B"):
-        for extra in (False, True):
+        for label, who, extra in PEOPLE_SETS:
             for case, cname in ((0, "low"), (1, "expected"), (2, "high")):
-                _, fin, rm = schedule(P, sc, case, extra)
-                scen[f"{sc}|{'+1' if extra else 'confirmed'}|{cname}"] = dict(
-                    finish={s: (fin[s].isoformat() if fin[s] else None) for s in TO_FT1},
-                    left_h={s: round(v, 1) for s, v in rm.items()})
-    # totals for the break by person and bucket (scenario A, expected)
+                _, fin, rm, _, dn, wt = plan(P, sc, case, extra, who)
+                scen[f"{sc}|{label}|{cname}"] = dict(
+                    finish={s_: (fin[s_].isoformat() if fin.get(s_) else None) for s_ in TO_FT1},
+                    left_h={s_: round(v, 1) for s_, v in rm.items()},
+                    assembly_done={k: v.isoformat() for k, v in dn.items()}, assembly_waits=wt)
     by_person = defaultdict(float)
     by_bucket = defaultdict(float)
-    for s in sessions:
-        by_person[s["person"]] += s["hours"] if s["bucket"] != PRINTER else 0.0
-        by_bucket[s["bucket"]] += s["hours"]
+    for s_ in sessions:
+        by_person[s_["person"]] += s_["hours"] if s_["bucket"] != PRINTER else 0.0
+        by_bucket[s_["bucket"]] += s_["hours"]
+    for a in asm:
+        by_person[a["person"]] += a["h"]
+        by_bucket["assembly"] += a["h"]
     need = defaultdict(lambda: [0.0, 0.0, 0.0])
     for pid, p in P.items():
         for b, h in p["steps"]:
             for i, f in enumerate((p["ratios"][0], 1.0, p["ratios"][1])):
                 need[(p["state"], b)][i] += h * f
-    json.dump(dict(finish_A_expected={s: (finish[s].isoformat() if finish[s] else None) for s in TO_FT1},
-                   left_A_expected={s: round(v, 1) for s, v in rem.items()}, scenarios=scen,
-                   hours_by_person={k: round(v, 1) for k, v in by_person.items()},
+    json.dump(dict(finish_plan={s_: (finish[s_].isoformat() if finish.get(s_) else None) for s_ in TO_FT1},
+                   left_plan={s_: round(v, 1) for s_, v in rem.items()},
+                   assembly_done={k: v.isoformat() for k, v in done.items()}, assembly_waits=waits,
+                   arrivals={k: [v[0].isoformat(), v[1].isoformat() if v[1] else None] for k, v in arrivals().items()},
+                   scenarios=scen, hours_by_person={k: round(v, 1) for k, v in by_person.items()},
                    hours_by_bucket={k: round(v, 1) for k, v in by_bucket.items()},
-                   need={f"{s}|{b}": [round(x, 1) for x in v] for (s, b), v in sorted(need.items())},
+                   need={f"{s_}|{b}": [round(x, 1) for x in v] for (s_, b), v in sorted(need.items())},
                    events=n_ev), open(OUT / "break-plan.json", "w"), indent=1)
-    # scenario table
     L = ["# Winter-break scenarios (`break_plan.py`)", "",
-         "When each state's shop pieces are done (made here, printed, and the bench work on the vendor pieces), by "
-         "scenario. A: 117 EB keeps its semester hours on BYU working days. B: 117 EB is closed from Dec 19 until "
-         "Mon Jan 4. 'Confirmed' uses only Chris's and Josh's windows on issue 455; '+1' adds one more person on "
-         "every working day (Jacob, Carl, Gage or Michael). 'after Jan 6' means the state's pieces aren't all done by "
-         "Jan 6; the hours left are in brackets.", "",
-         "| Scenario | People | Hours | " + " | ".join(TO_FT1) + " |", "|---|---|---|" + "---|" * len(TO_FT1)]
+         "When each state's shop pieces are done (made here, printed, and the bench work on the vendor pieces), and "
+         "how far the assembly gets, by scenario. A: 117 EB keeps its semester hours on BYU working days. B: 117 EB "
+         "is closed from Dec 19 until Mon Jan 4. People: Chris and Josh (the windows on issue 455), plus Audrey (the "
+         "plan), plus one more person on every working day (Jacob, Carl or Gage). 'after Jan 6' means the state's "
+         "pieces aren't all done by Jan 6; the hours left are in brackets. Assembly steps behind a gate (the PC, "
+         "the LSO, Facilities, EHS) aren't placed.", "",
+         "| Lab | People | Hours | " + " | ".join(TO_FT1) + " | Assembly done by Jan 6 |",
+         "|---|---|---|" + "---|" * len(TO_FT1) + "---|"]
+    names = {a["key"]: a["short"] for a in ASSEMBLY}
     for k, v in scen.items():
         sc, ppl, cname = k.split("|")
         cells = []
-        for s in TO_FT1:
-            f = v["finish"][s]
-            cells.append(fmt_d(D.fromisoformat(f)) if f else f"after Jan 6 ({v['left_h'].get(s, 0):.0f} h left)")
-        L.append(f"| {sc} | {ppl} | {cname} | " + " | ".join(cells) + " |")
+        for s_ in TO_FT1:
+            f = v["finish"][s_]
+            lh = v["left_h"].get(s_, 0)
+            cells.append(fmt_d(D.fromisoformat(f)) if f else f"after Jan 6 ({'<1' if lh < 1 else f'{lh:.0f}'} h left)")
+        asm_txt = "; ".join(f"{names[a]} {fmt_d(D.fromisoformat(d))}" for a, d in v["assembly_done"].items()) or "none"
+        L.append(f"| {sc} | {ppl} | {cname} | " + " | ".join(cells) + f" | {asm_txt} |")
     (OUT / "break-scenarios.md").write_text("\n".join(L) + "\n")
+    fill_doc(HERE / "break-plan.md", {"summary": (OUT / "break-summary.md").read_text(),
+                                      "scenarios": "\n".join(x for x in L if x.startswith("|")) + "\n"})
     print("\n".join(L))
-    print("A expected, confirmed: finish", {s: fmt_d(finish[s]) for s in TO_FT1})
+    print("plan: finish", {s_: fmt_d(finish.get(s_)) for s_ in TO_FT1}, "assembly", {k: fmt_d(v) for k, v in done.items()})
+    print("waits", waits)
     print("hours by person", {k: round(v, 1) for k, v in by_person.items()}, "events", n_ev)
 
 

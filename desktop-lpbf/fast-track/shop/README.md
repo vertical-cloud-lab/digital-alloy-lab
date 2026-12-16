@@ -27,6 +27,11 @@ resin. The issue adds the makes and the FDM printers. The lab owns the H2D and t
 assistants write the CAM and run the Haas machines, and the laser and routers take "no assistance needed" bookings.
 The issue doesn't name the shop. If it is another one, the routes stand and only who runs the machines changes.
 
+**Winter break (Dec 17, 2026 to Jan 6, 2027):** [`order-now.md`](order-now.md) is the order list (order now, order
+soon, wait, with today's stock, lead times and order-by dates), and [`break-plan.md`](break-plan.md) is the day-by-day
+schedule built from this plan: who makes which piece on which machine, with what supervision, and the critical path
+to first tracks.
+
 ## Short answer
 
 - **Every made piece has a route on the listed machines**: 79 pieces, 195 steps. Every step fits its machine's
@@ -284,9 +289,16 @@ isn't on the list.
 | [`out/load.csv`](out/load.csv), [`out/load.md`](out/load.md) | hours per machine and state, both mixes |
 | [`out/checks.md`](out/checks.md) | each step's envelope and material check |
 | [`out/summary.json`](out/summary.json) | the counts and totals quoted here |
+| [`order-now.md`](order-now.md), [`order_list.py`](order_list.py) | the break's order list and the script that writes it, with [`out/order-now.csv`](out/order-now.csv) |
+| [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) | every vendor page read live on Dec 16: quote, price, lead time, read time |
+| [`break-plan.md`](break-plan.md), [`break_plan.py`](break_plan.py) | the break's day-by-day schedule and the script that writes its tables |
+| [`out/break-days.md`](out/break-days.md), [`out/break-summary.md`](out/break-summary.md), [`out/break-plan.csv`](out/break-plan.csv), [`out/break-plan.ics`](out/break-plan.ics) | the schedule by session, by day, as a CSV and as a calendar |
+| [`out/break-scenarios.md`](out/break-scenarios.md), [`out/break-plan.json`](out/break-plan.json) | finish dates by scenario (117 EB open or closed; two, three or four people; low, expected and high hours) |
 
 ```bash
 python3 desktop-lpbf/fast-track/shop/route.py
+python3 desktop-lpbf/fast-track/shop/order_list.py    # then break_plan.py, which reads out/order-now.csv
+python3 desktop-lpbf/fast-track/shop/break_plan.py
 ```
 
 It reads `../fab/out/pieces.json` and `hours.csv`, `../flat/out/hours_flat.csv`, `../printed/out/slice.csv` and
