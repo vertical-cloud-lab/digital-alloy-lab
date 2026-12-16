@@ -1,0 +1,8 @@
+Context: a small laser powder bed fusion machine (Ø40 mm or 112 x 51 mm bed, 20-30 um layers, AlSi10Mg or 316L powders of 15-63 um, argon at +5-10 mbar, bed heated to as much as 200 C) may add a rising powder-feed (dose) piston beside the bed. The build piston already uses a fiberglass rope in a groove around a heated plate in a bored 6061 block, and an O-ring gland on its rod.
+
+Question: How are build and powder-supply pistons sealed in LPBF and binder-jet machines and in research rigs, and how are supply chambers filled and refilled? Please give DOIs, patents, manuals or vendor pages, and numbers as reported for:
+1. Piston seal types used against fine metal powder: felt rings or strips, PTFE or filled-PTFE scrapers, silicone or Viton lips, brushes, labyrinths, fiberglass or ceramic rope, graphite packing; the radial clearance; the temperature limit; how much powder leaks past them, and what jams or wears them.
+2. Problems reported with dose or build pistons: powder leaking below the piston, piston binding or tilting, rotation of round pistons, galling, the drive's lead screw fouled by powder, and how makers avoid them (bellows, skirts, gaiters, purged volumes below the piston).
+3. Filling and refilling the dose chamber: by hand, from a hopper or silo, through an inert transfer, or by swapping a removable cylinder or cartridge (e.g. EOS's or TRUMPF's exchangeable cylinders, Concept Laser's modules); whether refilling during a build is possible; and how robots or automated systems handle powder modules.
+4. Purging the space under a supply piston with inert gas, and oxygen pickup from powder in a supply chamber.
+Say when no data exist.
