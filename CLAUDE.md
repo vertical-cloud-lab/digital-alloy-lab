@@ -348,6 +348,16 @@ account and pick **BYU Vertical Cloud Lab**:
 python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
 ```
 
+## Slack #lpbf-build (`SLACK_LPBF_BOT_TOKEN`)
+
+The people who will build the desktop LPBF printer follow Slack #lpbf-build. They don't follow GitHub.
+`SLACK_LPBF_BOT_TOKEN` (job env) is the lab's LPBF bot: it can post to and read that channel, and
+nothing else. When a run uploads an LPBF video, or settles a build or assembly question (PR 294,
+PR 266, issue 260 and the threads stacked on them), post it there before the run ends. Post sparingly:
+at most one top-level message per run, and none for progress notes or research-only threads. Post
+only through `scripts/lpbf_slack.py`, and follow the `lpbf-slack` skill (`.claude/skills/lpbf-slack/`).
+Never print the token.
+
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
 
 Three Raspberry Pis are on the lab tailnet, and their variables are named for what each one
