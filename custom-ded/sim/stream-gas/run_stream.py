@@ -214,7 +214,7 @@ def figures(main, val, heat):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     os.makedirs(FIG, exist_ok=True)
-    cols = {3.0: "#4C78A8", 4.5: "#F58518", 6.0: "#54A24B"}
+    cols = {3.0: "#257de0", 4.5: "#f47230", 6.0: "#00b894"}
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110, sharey=True)
     for ax, kind in zip(axs, ("4jet", "annular")):
         for qc in (3.0, 4.5, 6.0):
@@ -235,7 +235,7 @@ def figures(main, val, heat):
     es = [-2, -1, 0, 1, 2]
     for ax, kind in zip(axs, ("4jet", "annular")):
         r = main[f"{kind}_4.5"]
-        for Dp, c in zip((1, 2, 3), ("#4C78A8", "#F58518", "#54A24B")):
+        for Dp, c in zip((1, 2, 3), ("#257de0", "#f47230", "#00b894")):
             ax.plot(es, [100 * r["catch"][f"e{e:+d}_D{Dp}"] for e in es], "o-", color=c, label=f"pool {Dp} mm")
         ax.set_xlabel("stand-off error (mm, + = nozzle too high)")
         ax.set_title(f"{'4-jet' if kind == '4jet' else 'annular'}, carrier 4.5 L/min", fontsize=10)
@@ -254,10 +254,10 @@ def figures(main, val, heat):
             lo.append(heat[f"{mat}_{src}_polished"]["T_mean_C"])
             hi.append(heat[f"{mat}_{src}_oxidized"]["T_mean_C"])
     x = np.arange(len(labels))
-    ax.bar(x, np.array(hi) - 25, bottom=25, color="#F58518", alpha=0.45, label="oxidized-surface absorptance")
-    ax.bar(x, np.array(lo) - 25, bottom=25, color="#4C78A8", label="polished absorptance")
+    ax.bar(x, np.array(hi) - 25, bottom=25, color="#f47230", alpha=0.45, label="oxidized-surface absorptance")
+    ax.bar(x, np.array(lo) - 25, bottom=25, color="#257de0", label="polished absorptance")
     ax.set_xticks(x, labels, fontsize=8)
-    ax.set_ylabel("mean particle temperature on arrival (C)")
+    ax.set_ylabel("mean particle temperature on arrival (°C)")
     ax.set_title("In-flight heating, 1 kW, 4-jet nozzle, 4.5 L/min", fontsize=10)
     ax.grid(alpha=0.3, axis="y")
     ax.legend(fontsize=8)

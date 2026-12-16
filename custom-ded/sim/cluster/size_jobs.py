@@ -1,11 +1,14 @@
 """Core-hour estimate for every row of cases.csv (issue 469). Writes sizing.md and updates core_h/wall_h.
 
-core-seconds = cells x (sim_time / dt) x cost per cell-step. The cost per cell-step is an estimate scaled from the
-desktop LPBF's measured OpenFOAM runner cost, 3.6e-6 to 8e-6 core-s per cell-iteration for steady RANS
-(desktop-lpbf/fast-track/analysis/coupled/orc/sizing.md, via the LPBF process notes): x2 for a transient PIMPLE
-step with particles (DPMFoam), x2.5 for multi-species compressible (buoyantReactingFoam), and 5e-6 for
-laserbeamFoam's VOF + ray tracing step at under 1M cells (estimate). CalculiX rows carry a direct estimate
-(8 cores x 15 h). Wall time assumes 75 % parallel efficiency, plus 20 % for meshing and output.
+core-seconds = cells x (sim_time / dt) x cost per cell-step, x 1.2 for meshing, decomposition and output.
+Cells come from the case generators (stream_dpm/make_case.py, o2_species/make_case.py, meltpool_lbf/make_case.py).
+The cost per cell-step is an estimate scaled from the desktop LPBF's measured OpenFOAM cost, 3.6e-6 to 8e-6
+core-s per cell-iteration for steady RANS (desktop-lpbf/fast-track/analysis/coupled/orc/sizing.md, via the LPBF
+process notes): 1.5e-5 for a transient PIMPLE step with particles (DPMFoam), 2e-5 for the compressible
+multi-species step (rhoReactingBuoyantFoam), 2e-5 for laserbeamFoam's VOF + ray-tracing step (all estimates).
+The time steps are the Courant-limited values the generators' settings give (maxCo 0.5; laserbeamFoam capped
+at 5e-6 s). CalculiX rows carry a direct estimate (161 heat steps and 162 static steps on 21k or 53k C3D8
+elements, 8 threads; estimate). Wall time assumes 75 % parallel efficiency.
 """
 import csv
 import os
