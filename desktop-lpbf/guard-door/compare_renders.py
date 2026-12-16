@@ -84,7 +84,7 @@ def main():
     on("before_closed", lambda dd: callout(dd, (1138, 57), "The rails run on 410 mm\npast the guard, shut or open,\nacross the gas module", (300, 120), f_c))
     on("before_open", lambda dd: callout(dd, (1138, 57), "The door rides the long rails", (330, 150), f_c))
     on("after_closed", lambda dd: callout(dd, (918, 60), "The rails end at the guard:\nnothing sticks out when shut", (300, 120), f_c))
-    on("after_open", lambda dd: callout(dd, (850, 70), "Two carriages at the door's\nleft end carry it; it hangs\nout only while open", (300, 140), f_c))
+    on("after_open", lambda dd: callout(dd, (850, 70), "Two carriages at the door's\nleft end carry it, tubes\nalong its edges stiffen it;\nit hangs out only while open", (300, 140), f_c))
     d.text((20, H - 46), "Renders: guard-door/render_door.py on cad/lpbf_low.py before and after 2026-12-16; the camera is byu-vcl's CAM_GUARD "
            "(lpbf-videos/video2_install.py, beat 7).", fill=INK2, font=f_n)
     out.save(R / "compare.png", optimize=True)

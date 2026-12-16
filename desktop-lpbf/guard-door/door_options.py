@@ -78,14 +78,14 @@ HANDLE_PROUD = DOOR[2] - HANDLE[2]                     # 52 mm in front of the d
 import cell as CELL  # noqa: E402  (constants only)
 
 BENCH_EDGE_Y = -540.0                                  # CB 154 bench front edge (guard face 275 mm behind it)
-CB154_ARM = (-800.0, -1010.0 + 130.0)                  # arm base on the MiR at PRINTER_DOCK (arm 130 mm ahead of the MiR's centre)
+CB154_ARM = (-800.0, -1010.0 + 130.0)                  # arm base on the MiR at PRINTER_DOCK (arm 130 mm ahead of the MiR's center)
 CB154_MIR = (-1200.0, -400.0, -1300.0, -720.0)
 VLM_SKIN_Y = CELL.VLM["front_y"]                      # -532
 ARM_Y = CELL.ARM_Y                                     # -772
 MIR_Y = CELL.MIR_Y                                     # -902
 MIR_L, MIR_W = CELL.MIR["L"], CELL.MIR["W"]
 JOB_ARM_X = (450.0, 300.0, 150.0, -450.0)              # ops.py VARIANTS for guard_door / guard_door_close
-WORK = ((OPEN_X[0] + OPEN_X[1]) / 2, BENCH_EDGE_Y - 100.0)  # a person's shoulder, centred on the opening, 100 mm off the bench
+WORK = ((OPEN_X[0] + OPEN_X[1]) / 2, BENCH_EDGE_Y - 100.0)  # a person's shoulder, centered on the opening, 100 mm off the bench
 BASE_R = 100.0                                         # UR12e base Ø190 mm, plus 5 mm
 WORLD_Z = 1209.0                                       # machine z + 1209 = height above the CB 154 floor (bench top 857 + 352)
 UR_REACH = 1300.0
