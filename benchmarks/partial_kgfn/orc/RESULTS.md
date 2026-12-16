@@ -1056,7 +1056,11 @@ transfer of the first run's 3242 logs and Slurm output files).
 Every file the third session wrote under `out/` and `env/` in its ORC folder has a copy with a
 matching sha256 on this branch: under [`results_followup/`](results_followup/), or, for the
 initial fits that B and E read from the earlier sessions and the `optimum.json` files the jobs
-read, the committed files they were copied from (`MANIFEST.csv` checks them against those). [`fetch_followup.sh`](fetch_followup.sh)
+read, the committed files they were copied from (`MANIFEST.csv` checks them against those). Of
+the 4998 files, 4895 are under `results_followup/`, which adds `MANIFEST.csv`, `summary.json`
+and `tables.md` (4898 files in all). The other 103 are copies of 49 files committed earlier:
+B and E each read the initial fits of seeds 0-11 (`../results/mcmc_batch/init/`) and 12-47
+(`results/step3/init/`), and seven jobs read `../results/mcmc_batch/optimum.json`. [`fetch_followup.sh`](fetch_followup.sh)
 checked every sum after the transfer, scrubbed the logs of tasks still running when it ran (each
 job scrubs its own at the end), and checked that no file names the ORC user or is dropped by
 `.gitignore`. Per folder ([`data_table.py`](data_table.py) `results_followup`):
