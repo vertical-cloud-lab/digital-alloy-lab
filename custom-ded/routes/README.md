@@ -22,7 +22,8 @@ The shared web-search budget ran out partway through. Gaps that a fresh search c
 1. **GTAW (TIG) with cold wire, using 99.99% electrical Cu wire inside an argon tent.**
    - Cranfield built Cu walls at 125-150 A that reached **102% IACS** with no visible pores. Two conditions mattered: the O₂ level was below 800 ppm, and the measurement was 45 mm above the steel base (Williams et al., RAPDASA 2019, https://site.rapdasa.org/wp-content/uploads/2020/04/237-Williams.pdf) [P].
    - The same wire under a local torch shield was porous, and ERCu-type welding wire gave only about 20% IACS.
-   - It needs about 2.4 kVA [M], so it fits **one 231 V phase**, with the cooler and feeder on a 120 V outlet. The kit costs about $6,000-15,000 (estimate).
+   - At 150 A it needs about 2.4 kVA with a 13 V arc [M], or 2.9 kVA at the standard 15.6 V load line (Fronius rates the TransTig 170 at 2.7 kVA for 140 A at 100% duty [V]). So it fits **one 231 V phase** at 125-140 A and is marginal at 150 A, with the cooler and feeder on a 120 V outlet.
+   - The kit costs about $6,000-15,000 (estimate).
    - Weak points: it is wire-fed, and the evidence is one conference paper.
 2. **Blue laser powder DED (0.2-1 kW).**
    - 99.6% dense at 650 W on 1,000 mm³ parts, but only 94.1% at 8,000 mm³ (https://doi.org/10.1016/j.jmapro.2022.11.064) [P]. 0.1% porosity at 180 W with a multi-beam head (https://doi.org/10.1007/s00170-024-14789-w) [P].
@@ -91,7 +92,7 @@ Only powder-fed melt routes qualify. Wire fixes the chemistry. Cold spray does n
 ### The three numbers that most change the choice
 
 1. **Free power, and which phases it is on.**
-   - One phase at 231 V x 11 A is **2.5 kVA**, which allows only TIG at 150 A or less, micro-plasma or a 500 W laser.
+   - One phase at 231 V x 11 A is **2.5 kVA**, which allows only TIG at about 130-150 A, micro-plasma or a 500 W laser.
    - Three phases at 400 V x 11 A is **7.6 kVA**, which adds the 2 kW IR laser (5.7 kVA), CMT on NAB (5.0 kVA) and PTA at 120 A (3.9 kVA).
 2. **The conductivity required, and the wire and atmosphere it implies.**
    - 99.99% wire in under 800 ppm O₂ gave 102% IACS; ERCu welding wire gave about 20%.
@@ -120,7 +121,7 @@ The study context gives about **11 A per phase at 231 V** free after the atomize
 
 | Connection | Free capacity | What runs on it |
 |---|---|---|
-| One phase, line to neutral, 231 V x 11 A | **2.5 kVA** | TIG at 150 A or less (pure Cu per (a)1, CuNi/NAB), micro-plasma, a laser of 500 W or less, blue at 500 W |
+| One phase, line to neutral, 231 V x 11 A | **2.5 kVA** | TIG at about 130-150 A (pure Cu per (a)1, CuNi/NAB), micro-plasma, a laser of 500 W or less, blue at 500 W |
 | One phase, line to line, 400 V x 11 A | 4.4 kVA | a TIG at about 160-170 A (estimate; the Miller Dynasty 210 draws 12 A at 400 V single-phase for 175 A at 100% duty [V]), 1 kW IR or 0.65 kW blue lasers |
 | Three phases, 3 x 400 V x 11 A | **7.6 kVA** | the 2 kW IR laser for pure Cu, CMT up to NAB, PTA at about 120-150 A |
 | A US 120 V / 20 A outlet at 80% continuous | 1.9 kVA | feeders, coolers, controls, the UR12e, fume extraction. The Fronius TransTig MV gives 100 A of TIG on 120 V [V]. |
@@ -274,7 +275,8 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
   - Rate: about 0.4-0.6 kg/h (my calculation).
 - **Thicker work.** TWI's guide for Cu sheet: 2-5 mm needs 120-300 A with 50 °C preheat and Ar with 75% He; 6-10 mm needs 250-375 A and 100-200 °C ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111)). Thick or wide Cu walls need more current or preheat than the 150 A thin wall did.
 - **Supplies that fit one 231 V phase.**
-  - Fronius TransTig 170: 1 x 230 V on a 16 A fuse, 2.7 kVA max, 140 A at 100% duty, and 100 A on 120 V in the MV version ([brochure](https://cdn.shopify.com/s/files/1/2778/4524/files/PW_BRO_TransTig_170_210_EN.pdf)) [V].
+  - Fronius TransTig 170: 1 x 230 V on a 16 A fuse, with 2.7 kVA maximum primary power for 140 A at 100% duty and 170 A at 40%. The MV version gives 100 A on 120 V at 1.75 kVA ([brochure](https://cdn.shopify.com/s/files/1/2778/4524/files/PW_BRO_TransTig_170_210_EN.pdf)) [V].
+    - 2.7 kVA is 11.7 A at 231 V. Within 11 A it gives about 130 A at the standard load line (estimate), the low end of the Cranfield window; a shorter real arc gives more.
   - Miller Dynasty 210: 175 A at 100% duty draws 19 A at 240 V or 12 A at 400 V single-phase ([manual](https://hawthornecat.com/wp-content/uploads/2022/12/Miller-Dynasty-210-Maxstar-210-Welder.pdf)) [V].
   - ESAB Rebel EMP 215ic at about $2,500-3,000, and Lincoln Aspect 230 at about $5,500-6,000 [D].
 - **CuNi and NAB.** CuNi needs no preheat, and NAB needs preheat only for thick sections ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/weldability-of-materials-copper-and-copper-alloys-023)).
