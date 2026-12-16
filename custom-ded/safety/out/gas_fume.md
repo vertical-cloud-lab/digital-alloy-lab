@@ -55,9 +55,11 @@ Allowed escape into the room = limit x fresh air / K, with K = 5 (estimate) for 
 | laser powder DED, 1-2 kW (0.3 g/min) | 99.8 % (207.0 mg/min in, 0.41 allowed) | 99.9 % (90.0 mg/min in, 0.06 allowed) | 98.7 % (6.3 mg/min in, 0.08 allowed) | 99.8 % (243.0 mg/min in, 0.41 allowed) | 99.5 % (13.5 mg/min in, 0.06 allowed) | 99.3 % (11.7 mg/min in, 0.08 allowed) |
 | GTAW (0.05 g/min) | 98.8 % (34.5 mg/min in, 0.41 allowed) | 99.6 % (15.0 mg/min in, 0.06 allowed) | 92.1 % (1.1 mg/min in, 0.08 allowed) | 99.0 % (40.5 mg/min in, 0.41 allowed) | 97.2 % (2.2 mg/min in, 0.06 allowed) | 95.8 % (1.9 mg/min in, 0.08 allowed) |
 | PTA powder/wire DED, 100-200 A (0.1 g/min) | 99.4 % (69.0 mg/min in, 0.41 allowed) | 99.8 % (30.0 mg/min in, 0.06 allowed) | 96.1 % (2.1 mg/min in, 0.08 allowed) | 99.5 % (81.0 mg/min in, 0.41 allowed) | 98.6 % (4.5 mg/min in, 0.06 allowed) | 97.9 % (3.9 mg/min in, 0.08 allowed) |
-| pulsed GMAW / CMT wire DED, 120-200 A (0.4 g/min) | 99.9 % (276.0 mg/min in, 0.41 allowed) | 99.9 % (120.0 mg/min in, 0.06 allowed) | 99.0 % (8.4 mg/min in, 0.08 allowed) | 99.9 % (324.0 mg/min in, 0.41 allowed) | 99.7 % (18.0 mg/min in, 0.06 allowed) | 99.5 % (15.6 mg/min in, 0.08 allowed) |
+| pulsed GMAW / CMT wire DED, 120-200 A (0.27 g/min) | 99.8 % (186.3 mg/min in, 0.41 allowed) | 99.9 % (81.0 mg/min in, 0.06 allowed) | 98.5 % (5.7 mg/min in, 0.08 allowed) | 99.8 % (218.7 mg/min in, 0.41 allowed) | 99.5 % (12.2 mg/min in, 0.06 allowed) | 99.2 % (10.5 mg/min in, 0.08 allowed) |
 
 Every route needs the fume captured at the source (or the process sealed in a chamber) with well over 99 % efficiency for Ni-bearing alloys against the NIOSH REL; general room ventilation alone can't do it. A sealed laser-DED chamber exhausted through a HEPA filter to the building exhaust meets it; an open arc on a cobot needs an extracting torch plus a hood or a ventilated enclosure.
+
+**OSHA 1910.252(c)(2) for the arc routes.** Mechanical ventilation is required when welding in a space of less than 10,000 ft³ per welder or under a ceiling lower than 16 ft. CB 154 is about 7,291 ft³ with a ~9 ft ceiling, so both triggers apply: 2,000 CFM of general ventilation per welder, unless local exhaust hoods or booths per (c)(3) (100 fpm toward the hood at the arc) or airline respirators are used. The local-exhaust route is the practical one.
 
 ## B2. Capture hood and enclosure airflow
 
@@ -67,6 +69,10 @@ Every route needs the fume captured at the source (or the process sealed in a ch
 | flanged hood, 600 cm² face, arc at 15 cm, 100 fpm | 231 CFM (392 m³/h) |
 | flanged hood, 300 cm² face, arc at 30 cm, 100 fpm | 754 CFM (1281 m³/h) |
 | flanged hood, 600 cm² face, arc at 30 cm, 100 fpm | 778 CFM (1322 m³/h) |
+| OSHA 1910.252(c)(3)(i) table: hood 4-6 in from the arc, 3 in duct | 150 CFM |
+| OSHA 1910.252(c)(3)(i) table: hood 6-8 in from the arc, 3.5 in duct | 275 CFM |
+| OSHA 1910.252(c)(3)(i) table: hood 8-10 in from the arc, 4.5 in duct | 425 CFM |
+| OSHA 1910.252(c)(3)(i) table: hood 10-12 in from the arc, 5.5 in duct | 600 CFM |
 | ventilated arc enclosure, 0.05 m² of openings at 100 fpm inflow | 54 CFM |
 | ventilated arc enclosure, 0.2 m² of openings at 100 fpm inflow | 216 CFM |
 | sealed argon chamber exhaust = purge flow 20 L/min | 0.7 CFM |

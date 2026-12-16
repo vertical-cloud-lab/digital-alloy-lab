@@ -35,11 +35,13 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
    laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's few
    watts (about 4 W at 1 kW).
 4. **Nickel-bearing fume decides the exhaust.** CuNi and NAB fume carries nickel, which NIOSH treats as a
-   carcinogen with a REL of 0.015 mg/m³. Against the REL, every route needs 99.5-99.9 % of its fume caught at the
-   source. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)). Laser DED: a sealed chamber
+   carcinogen with a REL of 0.015 mg/m³. Against the REL, every route needs about 97-99.9 % of its fume caught at
+   the source: 99.6-99.9 % for CuNi 70/30. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)). Laser DED: a sealed chamber
    exhausted through a spark arrestor and HEPA to the building exhaust. Arc: a ventilated enclosure or a hood of
-   200-800 CFM plus torch extraction. Powder goes through the room's glovebox, with a combustible-dust vacuum,
-   P100 or PAPR, and a Class D extinguisher. The no-beryllium rule stands.
+   150-800 CFM plus torch extraction. CB 154 (about 7,300 ft³, 9 ft ceiling) is below OSHA's 10,000 ft³ and 16 ft
+   thresholds, so welding there needs local exhaust per 1910.252(c)(3), or 2,000 CFM of general ventilation per
+   welder. Powder goes through the room's glovebox, with a combustible-dust vacuum, P100 or PAPR, and a Class D
+   extinguisher. The no-beryllium rule stands.
 5. **Argon: keep the big inventory out of the room and the people out of the argon.** In CB 154 (206 m³), one
    size-300 cylinder released leaves 20.0 % O₂ and two leave 19.1 %. A 180 L liquid cylinder leaves 12.3 %
    (6.4 % if it pushes out unmixed air). In the 37 m³ containment enclosure, one cylinder gives 16.6 %. Install a
@@ -63,12 +65,22 @@ room's glovebox, vacuum and Class D extinguisher can be shared.
 
 | Route | What it needs to be safe in CB 154 | Equipment | Facility and approval | Total |
 |---|---|---|---|---|
-| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,000-50,000 | $5,500-32,000 | $20,500-82,000 |
-| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $15,000-50,500 | $5,500-32,000 | $20,500-82,500 |
-| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $32,500-80,000 | $5,500-32,000 | $38,000-112,000 |
-| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-25,000 | $7,500-42,000 | $15,500-67,000 |
-| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $8,500-25,000 | $7,500-42,000 | $16,000-67,000 |
-| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-48,500 | $7,500-42,000 | $19,000-90,500 |
+| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,000-51,000 | $5,500-32,000 | $20,500-83,000 |
+| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $14,500-51,000 | $5,500-32,000 | $20,000-83,000 |
+| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $33,000-86,000 | $5,500-32,000 | $38,500-118,000 |
+| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-26,000 | $7,500-42,000 | $15,500-68,000 |
+| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $9,000-26,000 | $7,500-42,000 | $16,500-68,000 |
+| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-49,500 | $7,500-42,000 | $19,000-91,500 |
+
+**What drives the ranges:**
+- **The approval and the duct.** The field evaluation ($2,500-20,000) and the exhaust duct ($3,000-12,000) are
+  estimates until the Fire Marshal and Facilities answer.
+- **Shared kit.** The low end assumes the room's glovebox, vacuum and Class D extinguisher can be shared.
+- **For the laser routes:** whether the enclosure walls are bought or built.
+- **For the arc routes:** whether CB 154 gets a new circuit.
+
+**Comparison.** A laser on the cobot costs about $18,000-35,000 more in controls than the same laser on a gantry
+in a box, because of the walk-in cell and the scanner.
 
 The laser source and the arc power source come with their own built-in protections (a laser's key, shutter and
 remote interlock connector; a welding source's voltage limits). They are not counted here.
@@ -79,19 +91,19 @@ Severity: **H** = can kill, blind or burn down the room; **M** = serious injury 
 
 | # | Hazard | Routes | Severity | Main control | Cost (lines in `controls-cost.csv`) |
 |---|---|---|---|---|---|
-| 1 | Direct beam and mirror return off copper (NHZ 35-167 m) | laser | H | Class 1 enclosure, interlocks, no line of sight; camera viewing | $3,000-8,000 box (LZ-01) or $20,000-35,000 cell (LZ-02); $1,500-3,500 interlocks (LZ-04) |
-| 2 | Glints off the convex pool and powder (NHZ 0.5-8 m) | laser | H | Rated windows or camera; eyewear for service | $300-1,500 (LZ-03); $900-1,600 eyewear (LZ-06/07) |
+| 1 | Direct beam and mirror return off copper (NHZ 22-264 m) | laser | H | Class 1 enclosure, interlocks, no line of sight; camera viewing | $3,000-8,000 box (LZ-01) or $20,000-40,000 cell (LZ-02); $1,500-3,500 interlocks (LZ-04) |
+| 2 | Glints off the convex pool and powder (NHZ 0.5-12.5 m) | laser | H | Rated windows or camera; eyewear for service | $250-1,500 (LZ-03); $360-870 eyewear (LZ-06/07) |
 | 3 | Wrong-wavelength eyewear (IR glasses at 450 nm) | blue, green | H | Eyewear labeled for each wavelength; no IR glasses where blue runs | in LZ-07 |
 | 4 | Back reflection into the fiber and head (up to ~0.97 P on flat Cu) | laser (IR worst) | M (machine), H if the fiber burns open | 3-5° tilt, rough start surface, power ramp, return photodiode trip, laser's back-reflection option | $500-1,500 (LZ-08) + vendor option |
 | 5 | Fire from the beam (≥10 W/cm² out to 2.7 m at 1 kW) and hot spatter | laser, arc | H | All-metal enclosure, nothing combustible inside, thermal switches, Class D and ABC extinguishers, hot-work rules | $200-500 (LZ-11), $0-920 (PW-03) |
 | 6 | Skin burns from the direct beam (skin NHZ 5-10 m at 1 kW IR / 500 W blue) | laser | M | Enclosure; no hands in the cell with the beam armed | in LZ-01/04 |
 | 7 | Arc UV, blue light and IR (eyes, skin) | arc, PTA | M | Enclosure windows shade 10-12, screens, helmets | $3,000-11,000 (AR-01/02/03) |
 | 8 | Electric shock from the welding circuit; overloaded room supply | arc, PTA | H | Source to IEC 60974-1, frame grounded (OSHA 1910.254), dedicated circuit, lockout | $2,000-10,000 (AR-06) |
-| 9 | Ni, Cu, Mn fume (Ni carcinogen, REL 0.015 mg/m³) | all | M (chronic) | Sealed chamber or ventilated enclosure, 99.5-99.9 % capture, HEPA, duct out | $3,000-12,000 (GS-03) + $2,500-8,000 arc extraction (AR-04) |
+| 9 | Ni, Cu, Mn fume (Ni carcinogen, REL 0.015 mg/m³) | all | M (chronic) | Sealed chamber or ventilated enclosure, 97-99.9 % capture, HEPA, duct out; for arcs, local exhaust per OSHA 1910.252(c)(3) | $3,000-12,000 (GS-03) + $2,500-8,000 arc extraction (AR-04) |
 | 10 | Combustible metal fines and filter condensate (Al-bearing NAB, fine Cu and Ni) | powder routes | H | Glovebox transfer, bonding, listed vacuum, wet-out or passivate fines, Class D | $2,000-21,000 (PW-01/02/06) |
 | 11 | Inhaled powder during loading, cleaning and filter changes | powder routes | M | Glovebox; P100 or PAPR; respirator program with BYU RMS | $1,700-3,000 (PW-04/05) |
-| 12 | O₂ depletion from argon (liquid cylinder in the room: 12.3 % O₂) | all | H | Liquid supply outside the room or monitored; O₂ monitor with supply shutoff; duct purge gas out; never enter purged enclosures | $1,600-2,600 (GS-01/02) |
-| 13 | Robot strikes; robot carrying a beam or arc toward a person | cobot | H | Not collaborative: walls, interlocked door, scanner tied to robot stop and laser shutter or arc stop | $2,500-6,000 (RB-01) + cell |
+| 12 | O₂ depletion from argon (liquid cylinder in the room: 12.3 % O₂) | all | H | Liquid supply outside the room or monitored; O₂ monitor with supply shutoff; duct purge gas out; never enter purged enclosures | $1,600-3,600 (GS-01/02) |
+| 13 | Robot strikes; robot carrying a beam or arc toward a person | cobot | H | Not collaborative: walls, interlocked door, scanner tied to robot stop and laser shutter or arc stop | $3,000-6,000 (RB-01) + cell |
 | 14 | Beryllium (BeCu feedstock) | all | H | Prohibited in CB 154 (PR 245 survey section 8) | $0 |
 | 15 | Hot parts and build plates | all | L | Gloves, hot-surface labels, cool-down before opening | in AR-07 |
 | 16 | Code status of a lab-built machine (IFC 2024 section 319) | all | (admin) | Field evaluation, operational permit | $2,500-20,000 (AP-01) |
@@ -150,7 +162,7 @@ brackets. Ranges run from a wide head (cone 0.10-0.15 rad) to a narrow one (0.06
 |---|---|---|---|
 | OD for the full beam in the pupil | 5.4 / 5.7 / 6.0 | 5.3 / 5.7 / 6.0 (10 s: 5.7 / 6.1 / 6.4) | 6.0 (6.4) |
 | OD for stray light at 1 m (worst of pool and diffuse) | 1.2 / 1.5 / 1.8 | 1.1 / 1.5 / 1.8 | 1.8 |
-| Buy | OD 7+ at 1070 nm (Thorlabs LG1: OD 7+, EN 207 D LB6 + IRM LB7 at 950-1080 nm, $217.47) | OD 6+ (7 if available) at 445-455 nm | OD 7 at 515 nm |
+| Buy | OD 7+ at 1070 nm: Thorlabs LG1 (OD 7+, EN 207 D LB6 + IRM LB7 at 950-1080 nm, $217.47) or Phillips Safety NDY (OD 10+ at 990-1100 nm, $145-160, [Phillips](https://www.phillips-safety.com/prescription-laser-glasses)) | OD 6+ at 445-455 nm: Phillips Safety AKP (OD 6+ at 190-532 nm, $90-135, same page) | OD 6-7 at 515 nm (AKP covers 515 nm at OD 6+) |
 
 - **Damage resistance matters as well as OD.** At 1 m, the mirror return of a 1 kW IR beam off flat copper is
   still about 69 W/cm². That needs at least EN 207 D LB5. Eyewear is for stray light during service; it doesn't
@@ -178,6 +190,11 @@ distance it sits from the pool. Values for a window 0.3 m away:
   plastic window holds hundreds of W/cm² for long.
 - **Use a camera instead.** A melt-pool camera behind a small rated window (OD 6+ at the process wavelength) is
   cheaper than a large window and lets nobody look in during the process (LZ-03).
+- **One window for both IR and blue.** Laservision's gold polycarbonate window LV-LSW-P5P21 (12 x 12 in, $246)
+  is rated OD 10+ at 180-460 nm, OD 9+ at 1055-1065 nm and OD 8+ at 1065-1075 nm
+  ([Newport](https://www.newport.com/p/LV-LSW-P5P21-12X12)). That covers both the blue and the IR route for
+  glints and diffuse light. It is a polycarbonate filter, not a guard: keep the beam and its mirror return from
+  reaching it.
 
 ### 1.4 Class 1 enclosure or laser-controlled area; interlocks
 
@@ -247,8 +264,10 @@ and how much is imaged back onto the fiber core.
      viewing the collimator). It trips the laser through the interlock when the return exceeds a set level, for
      example twice the steady pool value for more than 1 ms (estimate).
   5. **The laser's own protection.** Buy the laser with its back-reflection protection: a return sensor or
-     isolator, and core and cladding return limits in writing. The LPBF fast track already asked IPG for these
-     limits (`desktop-lpbf` notes).
+     isolator, and core and cladding return limits in writing. IPG lists "back reflection protection" for its
+     high-power fiber lasers
+     ([IPG](https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers)) but
+     publishes no limit. The LPBF fast track already asked IPG for these limits (`desktop-lpbf` notes).
   6. **Cooling.** Water-cool the fiber connector and the nozzle; they take the cladding and stray return.
 - **Process, not only safety.** The same physics is why IR at ≤ 1 kW struggles with pure Cu, and why blue is
   preferred for it (PR 245 survey section 2).
@@ -256,9 +275,18 @@ and how much is imaged back onto the fiber core.
 ## 2. Arc DED (TIG, pulsed MIG/CMT, PTA)
 
 **Radiation.** An open arc emits UV (UV-C to UV-A), intense blue light and IR. The UV causes photokeratitis
-("arc eye") and skin erythema within seconds to minutes at 1 m. The ACGIH TLV and ICNIRP limit for actinic UV
-(180-400 nm) is 3 mJ/cm² effective in a day (ICNIRP 2004 UV guidelines, https://doi.org/10.1097/00004032-200408000-00006).
-Blue-light retinal hazard rises with current.
+("arc eye") and skin erythema.
+- **The limit.** The ACGIH TLV and the ICNIRP limit for actinic UV (180-400 nm) are both 3 mJ/cm² effective in a
+  day. The allowed time is 0.003 J/cm² divided by the effective irradiance (Alaska Department of Labor UV data
+  sheet, https://labor.alaska.gov/lss/pads/uv.htm; ICNIRP 2004, https://doi.org/10.1097/00004032-200408000-00006).
+- **Measured arcs.** At 500 mm, the measured effective irradiance allows:
+  - 3.3-33 s a day for GTAW of aluminum, at 0.10-0.91 mW/cm² (Nakashima et al. 2016,
+    https://doi.org/10.2486/indhealth.2015-0141);
+  - 0.23-5.9 s a day for GMAW of mild steel at 100-350 A (Nakashima et al. 2016,
+    https://doi.org/10.1539/joh.16-0065-OA).
+- **At 1 m** (inverse square, estimate), that is roughly 13-130 s for TIG and 1-24 s for MIG. Anyone in the room
+  without a screen gets a day's dose within a minute.
+- **Blue light.** The retinal (blue-light) hazard rises with current.
 
 **Shade numbers by current (OSHA 29 CFR 1910.133(a)(5), minimum shade):**
 
@@ -284,8 +312,10 @@ so plan on shade 10-12 for windows and helmets.
 - **Screens are required.** OSHA 1910.252(b)(2)(iii) requires noncombustible or flameproof screens or shields to
   protect people near the arc, with air circulation at floor level
   (https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.252).
-- **What a curtain does and doesn't do.** Transparent welding curtains (ISO 25980 type) cut UV and blue light for
-  passers-by. They are not a viewing filter and give no protection against a laser.
+- **What a curtain does and doesn't do.** Transparent welding curtains to ISO 25980:2023 protect passers-by from
+  "harmful levels of optical radiation and spatter". They are "designed to be used at a distance from the arc of
+  at least 1 m" and are "not intended to replace welding filters". They are also "not applicable to protection
+  against laser radiation, for which ISO 19818-1 applies" (https://committee.iso.org/standard/80881.html?browse=ics).
 - **On a gantry.** Use a sheet-metal enclosure with a shade 10-12 filter window or a camera.
 - **On the cobot.** Screen the cell on all sides people can reach.
 
@@ -293,13 +323,17 @@ so plan on shade 10-12 for windows and helmets.
 - **Voltage and grounding.** OSHA 1910.254(b)(3) caps no-load voltage: 80 V AC for manual and 100 V AC for
   automatic welding, and 100 V DC for both. The frame must be grounded (1910.254(c)(2)), and the work lead firmly
   attached to the work (1910.254(d)(2)) (https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.254).
-- **The source.** Buy one built to IEC 60974-1 with the "S" mark (for use where the shock risk is higher), and
-  keep its covers on. Bond the gantry and the build plate to the work return, not to the building's conduits:
-  1910.254(c)(2)(ii) forbids conduits as a return path. Lock out at a dedicated disconnect before touching the
-  torch or the wire feeder.
-- **Power supply.** A 300-400 A inverter source draws far more than the ~11 A per phase left on CB 154's
-  transformer after the atomizer (/tmp/notes/context.md, sheet E1.0). An arc route therefore needs a new circuit
-  (AR-06), and must not run from an extension cord or a shared receptacle.
+- **The source.** Buy one built to IEC 60974-1 with the "S" mark: no-load voltage below 48 V rms AC or 113 V peak
+  DC, for use where the shock risk is higher (TWI,
+  https://www.twi-global.com/technical-knowledge/faqs/faq-how-do-i-know-that-an-arc-welding-power-source-is-safe-for-welding-in-damp-conditions).
+  Keep its covers on. Bond the gantry and the build plate to the work return, not to the building's conduits:
+  1910.254(c)(2)(ii) forbids conduits as a return path. OSHA 1910.254(c)(3)(i) requires a disconnecting switch at
+  or near each machine; lock it out before touching the torch or the wire feeder.
+- **Power supply.** CB 154 has ~11 A per phase left on its transformer after the atomizer (/tmp/notes/context.md,
+  sheet E1.0). A 300 A TIG source such as the Miller Dynasty 400 draws 36 A per phase at 208 V three-phase
+  (300 A at 60 % duty, 13.1 kVA,
+  [spec sheet](https://www.weldersupply.com/Content/files/ProductPDFs/Dynasty400SpecSheet.pdf)). An arc route
+  therefore needs a new circuit (AR-06), and must not run from an extension cord or a shared receptacle.
 - **High-frequency arc starting (TIG, PTA).** It can upset nearby electronics: the laser controllers, the
   atomizer's PLC and the Pis. Use lift-arc or shielded HF starting, and keep the cables short (estimate).
 
@@ -313,50 +347,63 @@ extraction that catches the fume handles them.
 
 | Agent | OSHA PEL | NIOSH REL | ACGIH TLV | Source |
 |---|---|---|---|---|
-| Copper fume | 0.1 mg/m³ | 0.1 mg/m³ | 0.2 mg/m³ | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0151.html) |
-| Copper dusts and mists | 1 mg/m³ | 1 mg/m³ | 1 mg/m³ | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0150.html) |
-| Nickel metal and insoluble compounds | 1 mg/m³ | 0.015 mg/m³ (carcinogen) | 1.5 mg/m³ (inhalable, elemental) | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0445.html) |
-| Manganese fume and compounds | 5 mg/m³ ceiling | 1 mg/m³ TWA, 3 mg/m³ STEL | 0.02 mg/m³ respirable, 0.1 inhalable | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0379.html) |
-| Aluminum (respirable) | 5 mg/m³ | 5 mg/m³ | 1 mg/m³ | [OSHA Z-1](https://www.osha.gov/annotated-pels/table-z-1) |
-| Iron oxide fume | 10 mg/m³ | 5 mg/m³ | 5 mg/m³ | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0344.html) |
-| Chromium (VI), for CuCrZr | 5 µg/m³ (action level 2.5) | | | [OSHA 1910.1026](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) |
-| Beryllium | 0.2 µg/m³ | | | PR 245 survey section 8; prohibited here |
+| Copper fume | 0.1 mg/m³ | 0.1 mg/m³ | 0.2 mg/m³ | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0151.html), [TLV](https://www.osha.gov/chemicaldata/1031) |
+| Copper dusts and mists | 1 mg/m³ | 1 mg/m³ | 1 mg/m³ | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0150.html), [TLV](https://www.osha.gov/chemicaldata/1030) |
+| Nickel metal and insoluble compounds | 1 mg/m³ | 0.015 mg/m³ (potential carcinogen) | 1.5 mg/m³ elemental, 0.2 mg/m³ insoluble compounds (inhalable) | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0445.html), [TLV](https://www.osha.gov/chemicaldata/509) |
+| Manganese fume and compounds | 5 mg/m³ ceiling | 1 mg/m³ TWA, 3 mg/m³ STEL | 0.02 mg/m³ respirable, 0.1 inhalable | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0379.html), [TLV](https://www.osha.gov/chemicaldata/501) |
+| Aluminum welding fume / respirable dust | none for fume; 5 mg/m³ respirable dust | 5 mg/m³ | 1 mg/m³ respirable (not confirmed) | [NIOSH fume](https://www.cdc.gov/niosh/npg/npgd0023.html), [NIOSH dust](https://www.cdc.gov/niosh/npg/npgd0022.html) |
+| Iron oxide fume | 10 mg/m³ | 5 mg/m³ | 5 mg/m³ respirable | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0344.html), [TLV](https://www.osha.gov/chemicaldata/206) |
+| Chromium (VI), for CuCrZr | 5 µg/m³ (action level 2.5) | 0.2 µg/m³ | 0.2 µg/m³ | [OSHA 1910.1026](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026), [TLV](https://www.osha.gov/chemicaldata/537) |
+| Ozone (arcs) | 0.1 ppm | 0.1 ppm ceiling | 0.05-0.10 ppm by workload | [NIOSH](https://www.cdc.gov/niosh/npg/npgd0476.html), [TLV](https://www.osha.gov/chemicaldata/9) |
+| Beryllium | 0.2 µg/m³ | | | [OSHA 1910.1024](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1024); prohibited here |
 
-The ACGIH column is from the brief and the TLV booklet, which is paywalled. Check the current values with EHS
-before using them for design.
+ACGIH values are as OSHA's Occupational Chemical Database quotes them, with their adoption years on those pages.
+The current TLV booklet is paywalled, so EHS should confirm the values before design.
 
 **How much fume, and how much must be caught.** [`gas_fume.py`](gas_fume.py) part B uses these fume formation rates:
 
-| Route | Fume formation rate used (high end) | Basis |
+| Route | Fume formation rate used (low-high) | Basis |
 |---|---|---|
-| laser powder DED, 1-2 kW | 0.025-0.30 g/min (0.5-2 % of a 5-15 g/min feed) | estimate |
-| GTAW (TIG) wire | 0.005-0.05 g/min | estimate |
+| pulsed GMAW / CMT | 0.035-0.27 g/min | Keane et al. 2014 (mild steel), https://doi.org/10.1093/annhyg/meu007: CMT 34.8 mg/min (0.92 mg per g of wire), pulsed spray 89 mg/min, axial spray 212 mg/min, spray up to ~390 mg/min. Steady-current GMAW 0.2-0.8 g/min (Castner 1994, https://www.osti.gov/biblio/115455). High end = pulsed spray x3 for Cu alloys (estimate; no Cu or CuNi wire rate found) |
+| laser powder DED, 1-2 kW | 0.025-0.30 g/min (0.5-2 % of a 5-15 g/min feed) | estimate. No mass rate found. Measured: 10⁶-10⁹ submicron particles/min from IN718 DED (van Ree et al. 2023, https://doi.org/10.3390/ijerph20136206); 71.7 µg/m³ at the sampling point for 361 W cladding at 5.3 g/min (Kugler et al. 2021, https://doi.org/10.1016/j.sab.2021.106110); 0.60 mg/m³ Fe inside a DED cabinet (Noskov et al. 2020, https://doi.org/10.1038/s41598-020-78073-z) |
+| GTAW (TIG) wire | 0.005-0.05 g/min | estimate (no metal crosses the arc) |
 | PTA | 0.01-0.10 g/min | estimate |
-| pulsed GMAW / CMT | 0.05-0.40 g/min | estimate |
 
 - **The model.** The fume is assumed to have the alloy's composition, with Mn enriched three times (estimate). The
   room is 206 m³ at 6 air changes an hour, with a mixing factor of 5 (estimate).
-- **What it gives.** The share that must be captured at the source is 99.5-99.9 % for nickel against the NIOSH
-  REL (CuNi 70/30 and NAB), and 98.7-99.9 % for copper against the OSHA PEL. Manganese against the ACGIH TLV needs
-  92-99 %.
+- **What it gives.** The share that must be captured at the source, at the high fume rate:
+  - nickel against the NIOSH REL: 99.6-99.9 % for CuNi 70/30 on every route, and 97-99.5 % for NAB (4.5 % Ni);
+  - copper against the OSHA PEL: 98.8-99.8 %;
+  - manganese against the ACGIH TLV: 92-99 %.
 - **What that rules out.** Even TIG, the cleanest arc, needs better than 99 % capture for CuNi 70/30. A loose hood
   next to an open arc will not reach that.
 - **Laser DED.** Run in a sealed argon chamber exhausted at its purge flow (20-200 L/min, 1-7 CFM), through a
   spark arrestor and pre-filter, then HEPA, then the building exhaust.
+- **OSHA's ventilation rule for arcs in CB 154.** OSHA 1910.252(c)(2) requires mechanical ventilation when welding
+  in less than 10,000 ft³ per welder, or under a ceiling lower than 16 ft. CB 154 is about 7,300 ft³ under a
+  ~9 ft ceiling, so it applies. The rule asks for 2,000 CFM per welder unless local exhaust hoods or booths per
+  (c)(3) are used, so local exhaust it is.
 - **Arc DED on the gantry.** Use a ventilated enclosure with at least 100 fpm inflow through its openings
   (54-216 CFM for 0.05-0.2 m² of openings, OSHA 1910.252(c)(3)(ii)). Add torch-mounted extraction.
-- **Arc DED on the cobot.** Use torch extraction plus a flanged hood. Following the Dalla Valle equation at
-  100 fpm, the hood needs 200-230 CFM at 15 cm and 750-780 CFM at 30 cm, and its HEPA extractor should vent
-  outside.
+- **Arc DED on the cobot.** Use torch extraction plus a hood whose HEPA extractor vents outside. The hood needs:
+  - about 200-230 CFM at 15 cm and 750-780 CFM at 30 cm (Dalla Valle, flanged, 100 fpm);
+  - by OSHA's own table, 150 CFM at 4-6 in and 600 CFM at 10-12 in (1910.252(c)(3)(i)).
+
+  Sentry Air's HEPA extractors run up to 350 and 869 CFM ([Sentry Air](https://www.sentryair.com/welding-fume-extractor.htm)).
 - **HEPA after capture.** It cuts what escapes about 3,000-fold (99.97 % at 0.3 µm), which puts every case under
   its limit, once the fume has been caught.
 
 **Combustible dust and powder handling.**
-- **Which powders burn.** Copper powder is far less reactive than aluminum or titanium. Aluminum powder is
-  strongly explosible: atomized Al has Kst 64-274 bar·m/s (AMG Alpoco, IChemE Hazards 30 paper 47, as logged in
-  the LPBF source notes). NAB carries 9-10 % Al, and fine Ni and Cu condensate on filters can smolder: EOS reports
-  that condensate formed in inert gas has a "very low minimum ignition energy (< 1 mJ)" (Fabbaloo report of EOS's
-  technical notice, in the same notes).
+- **Which powders burn.** Copper powder is far less reactive than aluminum or titanium.
+  - OSHA's list of combustible metal dusts names "Aluminum, iron, magnesium, nickel, niobium, tantalum, titanium,
+    zinc, and zirconium" but not copper. OSHA treats a Kst of 1.5 bar·m/s as the threshold for an explosion
+    (OSHA Technical Manual section IV chapter 6, https://www.osha.gov/sites/default/files/otm_secIV_chap6.pdf).
+  - Aluminum powder is strongly explosible: atomized Al has Kst 64-274 bar·m/s (AMG Alpoco, IChemE Hazards 30
+    paper 47, as logged in the LPBF source notes). NAB carries 9-10 % Al.
+  - Fine Ni and Cu condensate on filters can smolder. EOS reports that condensate formed in inert gas has a "very
+    low minimum ignition energy (< 1 mJ)" (Fabbaloo report of EOS's technical notice, in the same notes).
+  - No Kst or minimum explosible concentration was found for copper or CuNi powders. Test the actual powder
+    (20 L sphere) or treat it as combustible.
 - **Which rules apply.** NFPA 484 (now chapter 22 of NFPA 660, 2025) covers combustible metals and metal AM, and
   the LPBF work found that NFPA 660's dust hazard analysis applies (`desktop-lpbf` notes).
 - **Plan for:**
@@ -390,6 +437,9 @@ gets no dilution credit.
   room reaches 19.5 % in 72 min, and the atomizer's purge in 2.4 h.
 - **Argon pools.** It is 1.38 times as dense as air, so it collects low before it mixes. Floor-level and
   in-chamber concentrations can be far worse than the room average.
+- **Effects of low O₂.** The CGA table in the CSB bulletin on inert-gas asphyxiation reads: at 16 % O₂, "impaired
+  thinking and attention, reduced coordination"; below 10 %, "inability to move, loss of consciousness,
+  convulsions, death" (https://www.csb.gov/hazards-of-nitrogen-asphyxiation/). Argon gives no warning by smell.
 - **Purge gas per chamber.** A 1 m³ glovebox takes about 11.5 m³ of argon to reach 100 ppm O₂ (1.5 x ln(C0/C)
   volumes), which is more than one size-300 cylinder. A powder-DED chamber should therefore be as small as the
   part allows (0.25 m³ takes 2.9 m³ of argon).
@@ -399,9 +449,12 @@ gets no dilution credit.
     ventilated gas room or outside, and pipe it in. If it must be in the room, put it on the O₂ monitor's shutoff
     and keep it out of the containment enclosure.
 - **The monitor.** Install a fixed O₂ monitor near the machine at about 0.3-1.5 m height (heavier-than-air gas;
-  estimate, follow the maker's guidance). Set alarms at 19.5 % (warning; OSHA defines < 19.5 % as O₂-deficient,
-  1910.134) and 18 % (evacuate; estimate, as in most university ODH programs). Add a horn and strobe at the door,
-  and a relay that closes a normally-closed argon solenoid at the source (GS-01).
+  estimate, follow the maker's guidance). Set alarms at 19.5 % (warning) and 18 % (evacuate; estimate, as in many
+  university ODH programs). OSHA defines less than 19.5 % O₂ as deficient (1910.134 and 1910.146). Add a horn and
+  strobe at the door, and a relay that closes a normally-closed argon solenoid at the source (GS-01).
+  - Price: a Macurco OX-6 class wall monitor is $663-1,275 (LPBF kit). A PureAire O₂ deficiency monitor for argon
+    is $2,255 ([PureAire](https://www.pureairemonitoring.com/product-category/oxygen-monitors-o2/)).
+  - The LPBF safety requests already ask EHS whether CB 154 has a monitor, since the atomizer purges argon.
 - **Venting.** Duct the chamber vent and purge exhaust to the building exhaust, never into the room.
 - **People and purged spaces.** Never put your head into an argon-filled chamber. A walk-in cell is never purged
   with argon. The UR12e routes use local shielding: the nozzle gas, a trailing shield, or a small purged tent
@@ -411,10 +464,20 @@ gets no dilution credit.
 
 - **Collaboration belongs to the application, not the robot.** ISO 10218-2 and ISO/TS 15066 say an application is
   collaborative only if the risk assessment of the whole application allows people to share the space while it
-  runs. That assessment covers the robot, the end effector and the process. Power and force limiting (the UR12e's
-  mode) caps contact forces against the body-region limits of ISO/TS 15066 (29 body regions, via the LPBF source
-  log). It does nothing against a Class 4 beam whose NHZ is tens of meters, or against an arc that burns eyes and
-  skin at a distance. The same goes for hot metal, spatter, and the head's own heat.
+  runs. That assessment covers the robot, the end effector and the process.
+  - ISO 10218-2:2025 "specifies requirements for the integration of industrial robot applications and industrial
+    robot cells" (https://www.iso.org/standard/73934.html). EU-OSHA notes that the 2025 revision took in the
+    ISO/TS 15066 requirements, and that "cobots do not operate in isolation, but as part of a broader
+    collaborative application" (https://oshwiki.osha.europa.eu/en/themes/collaborating-robots).
+  - Universal Robots says the same: "Once an end-effector or tooling is added, the robot becomes a complete
+    machine", and "the application risk assessment determines which mode(s) are appropriate"
+    (https://www.universal-robots.com/articles/ur/safety/safety-faq). Its manual adds: "The end effector is not
+    protected by the UR safety system"
+    ([UR manual](https://www.universal-robots.com/manuals/EN/HTML/SW10_15/Content/prod-usr-man/complianceG5/PolyX_SW/psx_safety_func.htm)).
+- **What power and force limiting can't cover.** It is the UR12e's mode, and it caps contact forces against the
+  body-region limits of ISO/TS 15066 (29 body regions, via the LPBF source log). It does nothing against a Class 4
+  beam whose NHZ is tens of meters, or against an arc that burns eyes and skin at a distance. The same goes for
+  hot metal, spatter, and the head's own heat.
 - **So a UR12e carrying a laser head or a torch is a robot cell, not a cobot application.** It needs:
   - walls: laser-rated with a roof for a laser, welding screens for an arc;
   - an interlocked door whose switch stops the robot through its safety I/O, closes the laser shutter or stops
@@ -426,6 +489,11 @@ gets no dilution credit.
 - **The UR12e** carries 12.5 kg at 1300 mm reach and up to 4 m/s at the tool
   (https://www.universal-robots.com/products/ur12e/). A powder head with its hoses is within payload. The
   4 m/s and the reach set the cell size.
+  - UR certifies its safety functions (TÜV Rheinland) to PL d, Category 3, with 16 dual-channel safety-rated I/O
+    (UR safety FAQ above). The current UR12e-1300 datasheet lists 23 configurable safety functions
+    ([datasheet](https://www.universal-robots.com/manuals/EN/DataSheets/UR12e-1300_techsheet_pdf_online/UR12e-1300_techsheet_en.pdf)).
+  - Wire the door switch, scanner and laser shutter or arc stop into that I/O, and keep the laser's interlock
+    chain at PL d or better as well.
 - **Never run the process on the MiR250 base.** Fix the arm to a bench inside the cell.
 - **Teaching and service.** Teach with the beam off, using a pilot laser, and the arc off. Any teach mode with the
   process live needs the LSO's and EHS's written procedure.
