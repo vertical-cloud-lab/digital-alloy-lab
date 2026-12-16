@@ -112,8 +112,14 @@ What the numbers say:
   $5,000 there; its Class 1 laser kit is $11,000 expected (the safety worker's `controls-cost.csv`) against about $4,500
   there; and facility work and approvals are $16,000 here (the field evaluation, and the safety worker's exhaust line
   with a HEPA stage and spark arrestor) against about $5,500 there. Both sets are estimates. With the lab-built feeder,
-  CuDED-1 comes to about $69,500 at risk 0.46, over the 0.4 ceiling, because a 1 kW source has a thinner melt-pool
-  margin on NAB than 1.5 kW; the goal 3 pick takes the 1.5 kW source (the Chinese prices overlap). The Raycus
+  CuDED-1 comes to about $69,500 at risk 0.46, over the 0.4 ceiling. The melt-pool margin is not the reason (2.1 times
+  the fusion power on an NAB wall at 1 kW, 2.2 at 1.5 kW); the published record is: laser-powder Cu-alloy walls at
+  700-1,300 W come out 99.5 +/- 0.5 %, and above 1.3 kW 99.6 +/- 0.4 % ([`evidence.csv`](evidence.csv)), so with the
+  lab-built feeder's 0.1-point penalty the chance of 99 % is 0.79 at 1 kW against 0.89 at 1.5 kW. The goal 3 pick
+  takes the 1.5 kW source (the Chinese prices overlap). In the model CuDED-1 with commercial feeders is also beaten
+  on all four objectives by the same machine with the 800 W air-cooled source and a torch radiator (about $74,000,
+  21.3 weeks): on the 400 C plate both sources clear the 1.3 process margin on an NAB wall, and the air-cooled one
+  needs no chilled-water loop (section 2, under the goal 3 front). The Raycus
   source's 5.4 kW maximum input plus 1.6 kW for the rest of the machine (with the pump and the motion at the design
   worker's 400 W each) is 7.0 kW, over a new 40 A circuit's 6.66 kW, so the pick runs on the interlocked atomizer
   panel, as in the design worker's budget for 1.5 kW. A new three-phase circuit instead costs about $1,000 more
