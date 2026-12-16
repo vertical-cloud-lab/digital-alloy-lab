@@ -21,7 +21,7 @@ them needs a person; an agent can't do it.
 sign-in). RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists a
 program manager for laser safety, with laboratory, radiation and reproductive-health safety, in RMS's Academic and
 Laboratory Safety office. RMS's public route: its [contact page](https://risk.byu.edu/about/contact-us), the main line
-[phone redacted] and [email redacted]; after hours, campus dispatch relays questions to RMS. Read on 2026-12-09 from BYU's
+801-422-4468 and risk_mgmt@byu.edu; after hours, campus dispatch relays questions to RMS. Read on 2026-12-09 from BYU's
 network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
 
 **Send:**
