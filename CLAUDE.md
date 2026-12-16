@@ -14,6 +14,8 @@ comment, is public, and comment edit histories are public too. Never commit or p
 - partner business specifics: quotes and rates, license prices, IP or license terms, subaward and
   cost-share amounts for a named partner;
 - credentials, tokens, TOTP codes, or private share links (Box, Tactiq, ChatGPT, Slack);
+- e-mail addresses and phone numbers quoted in Edison artifacts (answers, references, trajectories): they are
+  redacted with `scripts/edison_redact.py`, which the fetch scripts call before writing; author lists stay;
 - third-party publisher PDFs (link the DOI instead).
 
 A proposal that needs private files (the real budget, letters, disclosures) keeps them in its own
