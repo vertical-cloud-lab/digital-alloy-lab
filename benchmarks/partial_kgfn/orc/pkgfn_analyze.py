@@ -24,6 +24,7 @@ Run from the repo root::
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -48,9 +49,11 @@ GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
 
 
 def load(folder: Path, name: str) -> dict[int, dict]:
+    """``{name}_seed{S}.json`` or, as fetch_pkgfn.sh keeps pKGFN's results, ``.json.gz``."""
     out = {}
-    for f in sorted(folder.glob(f"{name}_seed*.json")):
-        out[int(f.stem.rsplit("_seed", 1)[1])] = json.loads(f.read_text())
+    for f in sorted(folder.glob(f"{name}_seed*.json*")):
+        seed = int(f.name.split(".json")[0].rsplit("_seed", 1)[1])
+        out[seed] = json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_text())
     return out
 
 
@@ -275,19 +278,29 @@ def tables(A_: dict, summary: dict) -> list[str]:
     return L
 
 
+# the dataviz reference palette's categorical slots, in fixed order (validated: lightness band,
+# chroma floor, adjacent CVD and normal-vision separation, all passing on white); each arm keeps
+# its color in every panel, and tables.md is the table view the contrast warning asks for
+COLORS = {"pkgfn": "#257de0", "eifn_sab": "#f47230", "pkgfn_d": "#00b894", "eifn_c": "#f2a600",
+          "pkgfn_atom20": "#ee7fac", "pkgfn_long": "#257de0"}
+
+
 def figures(A_: dict) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    # the 13 h runs repeat the 3 h 10 min runs step for step, so when they are back they
+    # replace them in the figures
+    a_arm = "pkgfn_long" if A_.get("pkgfn_long") else "pkgfn"
+    order = [a_arm, "eifn_sab", "pkgfn_d", "eifn_c", "pkgfn_atom20"]
     grid = np.linspace(0, EVALS, 97)
-    colors = {"pkgfn": "#1b64be", "pkgfn_d": "#84b9f3", "pkgfn_atom20": "#7a4fb5", "pkgfn_long": "#0e3d7e",
-              "eifn_sab": "#d9480f", "eifn_c": "#8c8c8c"}
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, key, title in ((axes[0], "regret_refined", "Refined recommendation"),
-                           (axes[1], "regret_recommended", "Recommendation, C's rule")):
-        for arm, runs in A_.items():
+                           (axes[1], "regret_recommended", "Recommendation by C's rule")):
+        for arm in order:
+            runs = A_.get(arm)
             if not runs or key not in next(iter(runs.values()))["history"][0]:
                 continue
             M = np.array([[value_at(r, n, key) for n in grid] for r in runs.values()])
@@ -295,12 +308,13 @@ def figures(A_: dict) -> None:
             # past the cost that 90% of the runs reached, the mean would be over a selected subset
             few = (~np.isnan(M)).sum(axis=0) < 0.9 * M.shape[0]
             m, lo, hi = (np.where(few, np.nan, v) for v in (m, lo, hi))
-            ax.plot(grid, m, color=colors[arm], lw=1.8, label=f"{LABELS[arm]} ({len(runs)})")
-            ax.fill_between(grid, lo, hi, color=colors[arm], alpha=0.15, lw=0)
+            ax.plot(grid, m, color=COLORS[arm], lw=2, label=f"{LABELS[arm]} ({len(runs)})")
+            ax.fill_between(grid, lo, hi, color=COLORS[arm], alpha=0.15, lw=0)
         A.style(ax)
         ax.set_title(title, fontsize=10, color="#333333")
-        ax.set_xlabel("cost after the initial design (full evaluations)")
-    axes[0].set_ylabel("log10 regret (mean over seeds)")
+        ax.set_xlabel("cost after the initial design (full evaluations of 1051, or 871 at atomization 20)",
+                      fontsize=8)
+    axes[0].set_ylabel("log10 regret (mean over seeds, 95% interval)")
     axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("LPBF network: pKGFN against EIFN at equal cost (issue 464)", fontsize=11, color="#333333")
     fig.tight_layout()
@@ -308,22 +322,28 @@ def figures(A_: dict) -> None:
     fig.savefig(FIG / "pkgfn_lpbf_regret.png", dpi=150)
     plt.close(fig)
 
-    arms_ = [a for a in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long") if A_[a]]
+    arms_ = [a for a in (a_arm, "pkgfn_d", "pkgfn_atom20") if A_.get(a)]
     if arms_:
-        fig, ax = plt.subplots(figsize=(7.5, 3.2))
-        palette = ["#0e3d7e", "#1b64be", "#338ced", "#84b9f3", "#c9a227", "#d9480f", "#8c8c8c"]
+        fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+        y = np.arange(len(GROUPS))
+        h = 0.8 / len(arms_)
         for i, arm in enumerate(arms_):
             sp = spend(A_[arm])
-            left = 0.0
-            for gi, g in enumerate(GROUPS):
-                w = sp[g]["share"]
-                ax.barh(i, w, left=left, color=palette[gi], label=g if i == 0 else None, height=0.6)
-                left += w
-        ax.set_yticks(range(len(arms_)), [LABELS[a] for a in arms_], fontsize=8)
-        ax.set_xlabel("share of the budget spent (mean over runs)")
-        ax.set_xlim(0, 1)
-        A.style(ax)
-        ax.legend(fontsize=7, frameon=False, ncol=7, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+            off = (i - (len(arms_) - 1) / 2) * h
+            for ax, vals in ((axes[0], [100 * sp[g]["share"] for g in GROUPS]),
+                             (axes[1], [sp[g]["evals_mean"] for g in GROUPS])):
+                ax.barh(y + off, vals, height=h, color=COLORS[arm], edgecolor="white", lw=1,
+                        label=f"{LABELS[arm]} ({sp['n_runs']})")
+        axes[0].set_yticks(y, GROUPS, fontsize=8)
+        axes[0].invert_yaxis()  # the groups in the order a sample goes through them
+        axes[0].set_xlabel("share of the run's spend (%, mean over runs)", fontsize=8)
+        axes[1].set_xlabel("evaluations per run (mean)", fontsize=8)
+        for ax in axes:
+            A.style(ax)
+            ax.grid(True, axis="x")
+            ax.grid(False, axis="y")
+        axes[1].legend(fontsize=7.5, frameon=False, loc="lower right")
+        fig.suptitle("Where pKGFN spends its budget (issue 464)", fontsize=11, color="#333333")
         fig.tight_layout()
         fig.savefig(FIG / "pkgfn_lpbf_spend.png", dpi=150)
         plt.close(fig)

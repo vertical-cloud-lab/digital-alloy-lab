@@ -68,12 +68,17 @@ echo "scrub gate: $hits files name the ORC user, home or user id"
 marks=$(grep -rlE ", cost <uid>,| in <uid> s " "$DEST" 2>/dev/null | wc -l || true)
 [ "$marks" -eq 0 ] || { echo "$marks logs still have a scrubbed number: run this again" >&2; exit 1; }
 
+# pKGFN's results hold every record and step, 0.3-1.5 MB of JSON a run; the repo keeps them
+# gzipped (-n: no name or time stamp, so every fetch makes the same bytes), about 5 times
+# smaller, and MANIFEST.csv gives the decompressed file's sha256, which is ORC's
+[ -d "$DEST/pk_lpbf/pkgfn" ] && find "$DEST/pk_lpbf/pkgfn" -name '*.json' -type f -exec gzip -n -9 -f {} +
+
 ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
 echo "ignore check: $ign files under $DEST are ignored by .gitignore"
 [ "$ign" -eq 0 ] || { git ls-files --others --ignored --exclude-standard -- "$DEST" | head; exit 1; }
 
 python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" <<'PY'
-import csv, hashlib, re, sys
+import csv, gzip, hashlib, re, sys
 from pathlib import Path
 sums = {}
 for ln in Path(sys.argv[1]).read_text().splitlines():
@@ -95,6 +100,8 @@ def repo_path(p: str) -> Path:
         return hosted / "init" / m.group(1)
     if p == "out/manu_repro/optimum.json":
         return hosted / "optimum.json"
+    if re.fullmatch(r"out/pk_lpbf/pkgfn/q\d+/[^/]+\.json", p):
+        return dest / (p[len("out/"):] + ".gz")
     if p == "out/jobs.txt":
         return dest / "slurm" / "jobs.txt"
     if p.startswith("out/"):
@@ -110,7 +117,9 @@ for p, h in sorted(sums.items()):
     rp = repo_path(p)
     data = rp.read_bytes() if rp.exists() else b""
     h_repo = hashlib.sha256(data).hexdigest() if rp.exists() else ""
-    if h_repo == h:
+    if rp.suffix == ".gz" and rp.exists() and hashlib.sha256(gzip.decompress(data)).hexdigest() == h:
+        copies, h_row = "ORC; repo (this branch; gzip -n, the sha256 is the decompressed file's)", h
+    elif h_repo == h:
         copies, h_row = "ORC; repo (this branch)", h
     elif b" ON (node) CANCELLED" in data:
         # the Slurm message of a cancelled task, with its compute-node name scrubbed: the repo
