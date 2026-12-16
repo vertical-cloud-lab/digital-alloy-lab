@@ -25,9 +25,9 @@ BUDGETS_KVA = {
 
 # ---- Conversion assumptions (all "estimate" unless a source is given in README.md)
 EFF = {
-    "ir_fiber": 0.35,     # Yb fiber laser wall-plug efficiency, estimate (vendors quote 30-45 %)
+    "ir_fiber": 0.35,     # Yb fiber: IPG YLR > 40 %, Raycus 1 kW draws <= 4 kW (>= 25 %); 35 % estimate
     "ir_diode": 0.40,     # 9xx nm direct diode, estimate
-    "blue_diode": 0.20,   # 445-450 nm diode, estimate
+    "blue_diode": 0.20,   # BWT 1 kW 445 nm: < 5 kW input (>= 20 %), rpmclasers.com datasheet R1Z0
     "green": 0.15,        # 515 nm disk/fiber with frequency doubling, estimate
     "arc": 0.85 * 0.95,   # inverter efficiency x power factor -> kW_arc / kVA_in, estimate
     "eb": 0.80,           # EB gun HV supply, estimate
@@ -66,6 +66,15 @@ ROUTES = {
     "uPTA-powder":     ("arc", None, (50, 22), (40, 22), "Micro GAP 50 DC range 0.5-50 A; voltage estimate"),
     "PTA-wire":        ("arc", None, (250, 28), (150, 26), "estimate"),
 }
+# Fraction of the source output that ends up in a Cu pool (absorptivity for lasers, arc thermal
+# efficiency for arcs). Pure Cu at 1070 nm: ~15 % molten (PR 245 survey, section 2); green/blue on Cu
+# ~60 % (survey); CuNi/NAB at 1070 nm 0.3; arc efficiencies GTAW 0.7, PTA 0.6, GMAW/CMT 0.8. All estimate.
+COUPLING = {
+    "ir_fiber": (0.15, 0.30), "ir_diode": (0.15, 0.30), "blue_diode": (0.60, 0.60), "green": (0.60, 0.60),
+    "GTAW-cold": (0.7, 0.7), "GTAW-hot": (0.7, 0.7), "GMAW-pulsed": (0.8, 0.8), "CMT": (0.8, 0.8),
+    "PTA-powder": (0.6, 0.6), "uPTA-powder": (0.6, 0.6), "PTA-wire": (0.6, 0.6),
+}
+
 # hot-wire supply: Hatala et al. 2024 ran 100 A x 2.26 V (0.23 kW) on the NAB wire; 0.5 kW with losses, estimate
 EXTRA_KW = {"LHW-IR": 0.5, "GTAW-hot": 0.5}
 
@@ -74,10 +83,14 @@ def main():
     rows = []
     for rid, (kind, src, cu, cuni, note) in ROUTES.items():
         if kind == "laser":
+            c_cu, c_ni = COUPLING[src]
+            q_cu, q_ni = cu * c_cu, cuni * c_ni
             k_cu = laser_kva(cu, EFF[src]) + EXTRA_KW.get(rid, 0)
             k_ni = laser_kva(cuni, EFF[src]) + EXTRA_KW.get(rid, 0)
             k_cu_chiller = laser_kva(cu, EFF[src], chilled_water=False) + EXTRA_KW.get(rid, 0)
         else:
+            c_cu, c_ni = COUPLING[rid]
+            q_cu, q_ni = cu[0] * cu[1] / 1000 * c_cu, cuni[0] * cuni[1] / 1000 * c_ni
             k_cu = arc_kva(*cu, EXTRA_KW.get(rid, 0))
             k_ni = arc_kva(*cuni, EXTRA_KW.get(rid, 0))
             k_cu_chiller = k_cu
@@ -86,6 +99,9 @@ def main():
             "wall_kVA_pure_Cu": round(k_cu, 1),
             "wall_kVA_CuNi_NAB": round(k_ni, 1),
             "wall_kVA_pure_Cu_with_own_chiller": round(k_cu_chiller, 1),
+            "kW_into_pool_pure_Cu": round(q_cu, 2),
+            "kW_into_pool_CuNi_NAB": round(q_ni, 2),
+            "wall_to_pool_pct_pure_Cu": round(100 * q_cu / k_cu, 1),
         }
         for b, cap in BUDGETS_KVA.items():
             row[f"CuNi_NAB_fits_{b}"] = "yes" if k_ni <= cap else "no"
@@ -99,7 +115,8 @@ def main():
         w.writerows(rows)
     print("budgets (kVA):", {k: round(v, 2) for k, v in BUDGETS_KVA.items()})
     for r in rows:
-        print(r["route_id"], r["wall_kVA_pure_Cu"], r["wall_kVA_CuNi_NAB"],
+        print(r["route_id"], r["wall_kVA_pure_Cu"], r["wall_kVA_CuNi_NAB"], r["kW_into_pool_pure_Cu"],
+              r["wall_to_pool_pct_pure_Cu"],
               r["Cu_fits_3ph_400V_11A"], r["CuNi_NAB_fits_1ph_231V_11A"], r["CuNi_NAB_fits_3ph_400V_11A"])
 
 
