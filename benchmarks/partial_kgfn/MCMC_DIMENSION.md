@@ -883,6 +883,7 @@ Still open:
   against EIFN at equal cost on the LPBF network (48 seeds, the file's costs): whether partial
   evaluations pay off when the cheapest node ($1 CALPHAD) is upstream of everything, as the demo
   file's staged screening assumes. Cost: a new implementation, then an ORC array like C's.
+  Started in [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464).
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at

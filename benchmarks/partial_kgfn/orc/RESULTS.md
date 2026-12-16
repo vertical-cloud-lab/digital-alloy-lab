@@ -862,7 +862,8 @@ large q the gap is not about where the optimizer starts.
   experiment (CALPHAD; single tracks give width and depth), candidates for seven downstream nodes
   built only from parent outputs actually observed together (one powder, one build), the
   atomization cost shared by the three powder measurements, and the window inside the knowledge
-  gradient's inner maximum. That is a new implementation, not a setting (see the open questions).
+  gradient's inner maximum. That is a new implementation, not a setting (see the open questions;
+  started in [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464)).
 
 ## Files and reproduction
 
