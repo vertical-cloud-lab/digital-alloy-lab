@@ -14,7 +14,7 @@ the usual feed on commercial machines (section 2), but on FT-1:
    | Hopper | 0.157 | 32 % | 26 % | 18.9 µm |
 
    The cord shears either dose into a heap that loosens to the same packing, about 0.42. The chamber's slab starts
-   at 0.53 and the hopper's pile at 0.44, and the chamber's slab gets there within about 1.6 mm of travel.
+   at 0.53 and the hopper's pile at 0.44; the slab is down to 0.43–0.45 within about 2 mm of travel, before the cord reaches the plate.
    One result needs a second look: in its one run, a tapped chamber laid a denser layer, packing 0.188 ± 0.016 against 0.159 ± 0.006 for the loose one (± one standard error over six pieces of the plate; under 2 standard errors apart), though its heap also ended at 0.42. Second runs of both are under way (section 3.3). Every study in section 2.3 also finds the layer looser than its supply. What the chamber does
    differently is start thin: its layer's first mm gets 0.45 of the mean, against the hopper's 0.96.
 2. **It doesn't fit the T3 bed.** FT-1's recoater stage travels 152 mm, so a chamber can be at most 31 mm long along
@@ -256,9 +256,10 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
   0.403 mg per mm of width. Even so, the packing, coverage, holes and roughness come out within a few percent, and the
   surplus goes to the overflow. The heap in front of the cord ends at the same packing, 0.42, whether it started from
   the chamber's 0.53 slab or the hopper's 0.44 pile. The cord sets the layer, not the supply.
-- **The chamber's layer starts thin.** Its first mm on the plate gets 0.45 of the measured zone's mean, against 0.96
-  from the hopper. Over the chamber and the 0.5 mm land, the slab is still loosening as the cord reaches the plate.
-  FT-1's concept has a 4 mm land, which gives the heap more room to loosen first (untested).
+- **The chamber's layer starts thin.** Its first mm on the plate gets 0.45 of the measured zone's mean in both chamber
+  runs (loose and tapped), against 0.96 from the hopper. It isn't the heap: at the plate's edge the chamber's heap is
+  already as loose as the hopper's (0.43–0.45) and larger (0.16 against 0.13 mm² a mm). The strip has a 0.5 mm land
+  after the chamber, where the hopper's pile travels 3.7 mm of deck before the plate. A run with FT-1's 4 mm land (pl_df2_l4) tests whether that is the cause; it is still running.
 - **The tapped chamber, one run: a denser layer, not yet beyond noise.** Packing 0.188 ± 0.016 against 0.159 ± 0.006 for the loose chamber, coverage 37 % against 33 %, holes 20 % against 25 %, with 3 % more solid delivered and the same heap packing (0.42). The difference is under two standard errors, and the pieces of one plate are neighbors, so the real run-to-run spread is larger. A second run of each, with another slice of the fill and another rough floor, is under way (cases pl_df2_r2 and pt_df2_r2).
 - **These are single first layers** over a rough floor, so they are thin (9 µm of solid in a 40 µm gap). PR 425's
   hopper layer 1, with a larger 1 mm² pile, laid 10.9 µm at 0.202 packing, 41 % coverage and 15.8 % holes. The
@@ -323,7 +324,7 @@ lead (T3) and the Ø40's parked pulse.
 |---|---|---:|---:|---|
 | T3, 30 mm chamber | 140.5 / 151.0 | 5.68 | 6.04 | at most +2.2 min (`out/layout.md`, PR 425's scan list) |
 | T3, 50 mm chamber | 140.5 / 171.0 | 5.68 | 6.71 | |
-| Ø40, 30 mm chamber | 66.6 / 79.0 | 3.42 | 3.51 | +0.0 min |
+| Ø40, 30 mm chamber | 66.6 / 79.0 | 3.42 | 3.51 | at most +0.5 min |
 
 The layer time doesn't separate the two feeds. On most builds the laser's scan and the plate's heat limits set the
 layer time, not the recoat.
@@ -448,7 +449,7 @@ same stage and protocol ftctl already drives (M2), stands 45 mm out to −x and 
 | | Vibrated hopper (FT-1 today) | Dose chamber | Which is better |
 |---|---|---|---|
 | **Layer packing and evenness** (DEM, DF 2, same strip; section 3.3) | packing 0.157, coverage 32 %, holes 26 %, Sa 18.9 µm, CV along x 0.42 | 0.159, 33 %, 25 %, 19.8 µm, CV 0.37; the plate's first mm gets 0.45 of the mean | Neither: the same layer. The chamber starts thin |
-| **Does the supply's packing reach the plate?** | the pile, 0.44, loosens to 0.42 | the slab, 0.53, loosens to 0.42 within ~1.6 mm. Tapped (one run): the heap also ends at 0.42, but the layer came out denser, 0.188; second runs under way | No, for either. Tapping doesn't help |
+| **Does the supply's packing reach the plate?** | the pile, 0.44, loosens to 0.42 | the slab, 0.53, is down to 0.43–0.45 within ~2 mm, before the plate, and ends at 0.42. Tapped (one run): the heap also ends at 0.42, but the layer came out denser, 0.188; second runs under way | No, for either |
 | **Dose** | set by the pulse, calibrated on the bench for each lot; 316L runs free and needs the shutter (#413) | set by the step plus how deep the cord digs (1.2× the raised volume). Three doses in a row (loose): 1.11, 1.00 and 0.95 times the step's volume | Chamber: by volume, whatever the lot |
 | **Dose drift through a build** | none expected (fed from above) | deep powder packs under its own weight: up to +16 % mass a step by the end of a T3 build, +5 % on the Ø40 (section 3.1) | Hopper, though DF 2 covers it |
 | **Powder needed** | T3: 164 g load (~125 cm³); Ø40: ~30 cm³ (~42 g) | T3: 174 g at DF 2, 85 mm deep; Ø40: 35 g at DF 2, 25 mm deep | Neither: about what the hoppers hold |
