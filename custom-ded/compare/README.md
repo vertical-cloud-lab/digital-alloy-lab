@@ -27,21 +27,21 @@ and 23:45 UTC on 2026-12-16 (section 8).
 
 **Build the aluminum LPBF first and the copper DED second, and start the DED's slow, shared steps now rather than
 after the LPBF is running.** The LPBF is ready to order and fits the room as it is: PR 294's pick makes its first
-tensile bars about 7 working weeks after the order (4.7-15.1) for about $75,500 all-in ($60,500-92,000), runs on the
-existing circuit 1PA-3,5, has EHS approval for the aluminum work, and is what the PI chose to build first
-([decisions][dec], items 1 and 5). The DED is a one-day design: its first dense wall is about 28 weeks out
-(18.7-48.4), at about $58,500 expected but anywhere from $28,000 to $184,500, and its 1 kW laser needs a new 208 V
-40 A circuit or a bigger transformer. The LPBF also fills the bigger gap: the lab has no working LPBF today (Utah's
-Aconity is down and BYU's M2 is broken, [200 W study][p200w]), while it already uses copper DED time at Utah and Mines,
-which is how the submitted ONR YIP plans its DED work. The twin, though, says the DED is by far the better discovery
-machine: with the same 40 hours a week of people it screens about 540 compositions a year to the LPBF's 33, at about
-$50 against $770 of consumables and 3.5 against 28 people-hours a composition, because every LPBF composition needs
-its own successful aluminum atomizer run while one copper run feeds about 20 DED pads. So ask Facilities now for one
-new 208 V 40 A two-pole circuit (or the 45 kVA transformer), keep proving copper lots on the atomizer, and start
+tensile bars about 7 working weeks after the order (4.7-15.1) for about $75,500 all-in ($60,500-92,000), runs on an
+existing circuit (1PA-3,5, if Facilities confirms it is free), has EHS approval for the aluminum work, and is what the
+PI chose to build first ([decisions][dec], items 1 and 5). The DED is a one-day design: its first dense wall is about
+28 weeks out (18.7-48.4), at about $58,500 expected but anywhere from $28,000 to $184,500, and its 1 kW laser needs a
+new 208 V 40 A circuit or a bigger transformer. The LPBF also fills the bigger gap: the lab has no working LPBF today
+(Utah's Aconity is down and BYU's M2 is broken, [200 W study][p200w]), while it already uses copper DED time at Utah
+and Mines, which is how the submitted ONR YIP plans its DED work. The twin, though, says the DED is by far the better
+discovery machine: with the same 40 hours a week of people it screens about 540 compositions a year to the LPBF's 33,
+at about $50 against $770 of consumables and 3.5 against 28 people-hours a composition, because every LPBF composition
+needs its own successful aluminum atomizer run while one copper run feeds about 20 DED pads. So ask Facilities now for
+one new 208 V 40 A two-pole circuit (or the 45 kVA transformer), keep proving copper lots on the atomizer, and start
 building the DED when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first. Built in that
 order the two share the atomizer, argon and O₂ monitoring, eyewear, glovebox, robots, controls patterns, the LSO
-program and the people; the atomizer becomes their common bottleneck, so the LPBF needs a second powder route
-(blended feed lifts it to about 160 compositions a year in the twin) before the DED arrives.
+program and the people; the atomizer becomes their common bottleneck, so the LPBF needs a second powder route (blended
+feed lifts it to about 160 compositions a year in the twin) before the DED arrives.
 
 ## 2. The comparison
 
