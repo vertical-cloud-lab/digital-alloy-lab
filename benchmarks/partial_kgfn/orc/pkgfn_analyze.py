@@ -17,6 +17,14 @@ differences, 95% percentile bootstrap intervals over seeds (2,000 resamples), tw
 sign-flip p-values (``mcmc_holm.sign_flip_p``). A run that the time cap stopped before the
 budget has no value past its last cost (NaN, left out of the means at that budget).
 
+A pKGFN run killed before it wrote its JSON (out of memory: the 3 h 10 min (a) arrays ran with
+glibc's default allocator, whose fragmentation grew them past their 10 GB) is read from its log,
+which has a line per step with the group, cost and both regrets (to four decimals; a regret
+logged as 0.0000 is taken as 5e-5, the rounding bound). Such a run has no step-0 entry, so it
+has no value below its first step's cost, and no records or knowledge gradients by group: the
+spend table's "not continued" counts it only where it is exact (no later step in the next
+group), and the knowledge-gradient table leaves it out.
+
 Run from the repo root::
 
     python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
@@ -26,6 +34,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -57,12 +66,50 @@ def load(folder: Path, name: str) -> dict[int, dict]:
     return out
 
 
+STEP = re.compile(r"lpbf pkgfn seed (\d+) step (\d+): (\w+) \(kg/cost ([^)]*)\), cost (\d+), "
+                  r"regret rec ([0-9.]+) refined ([0-9.]+), acq ([0-9.]+) s, fit ([0-9.]+) s")
+LOG_ZERO = 5e-5  # a regret logged as 0.0000 is below this
+
+
+def from_log(path: Path, atomization: float) -> dict | None:
+    """A run killed before its JSON, rebuilt from its log's step lines (None if the task has not
+    ended: /usr/bin/time's report closes the log of every task that ended)."""
+    text = path.read_text()
+    if "Maximum resident set size" not in text:
+        return None
+    costs = dict(zip(GROUPS, [1.0, atomization + 100, 100.0, 100.0, 50.0, 200.0, 300.0]))
+    hist = []
+    for m in STEP.finditer(text):
+        _, b, g, kpc, cost, rec, ref, acq, fit = m.groups()
+        hist.append({"batch": int(b), "group": g, "kg_per_cost": float(kpc), "cost": float(cost),
+                     "regret_recommended": float(rec) or LOG_ZERO, "regret_refined": float(ref) or LOG_ZERO,
+                     "acq_seconds": float(acq), "fit_seconds": float(fit)})
+    if not hist:
+        return None
+    n_eval = [sum(e["group"] == g for e in hist) for g in GROUPS]
+    rss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", text)
+    return {"history": hist, "from_log": True, "truncated": True, "records": None,
+            "full_cost": sum(costs.values()), "n_eval": n_eval,
+            "spend": [n * costs[g] for n, g in zip(n_eval, GROUPS)],
+            "killed": "terminated by signal 9" in text, "max_rss_kb": int(rss.group(1)) if rss else None}
+
+
+def load_pkgfn(name: str, tag: str, atomization: float = 200.0) -> dict[int, dict]:
+    """pKGFN's JSONs, plus, for seeds with none, the runs rebuilt from their ended logs."""
+    out = load(PK / "pkgfn" / "q1", name)
+    for f in sorted((PK / "logs" / "pkgfn").glob(f"pending_q1_{tag}_seed*.log")):
+        seed = int(f.stem.rsplit("_seed", 1)[1])
+        if seed not in out and (r := from_log(f, atomization)) is not None:
+            out[seed] = r
+    return out
+
+
 def arms() -> dict[str, dict[int, dict]]:
     return {
-        "pkgfn": load(PK / "pkgfn" / "q1", "pending"),
-        "pkgfn_d": load(PK / "pkgfn" / "q1", "pending_point"),
-        "pkgfn_atom20": load(PK / "pkgfn" / "q1", "pending_atom20"),
-        "pkgfn_long": load(PK / "pkgfn" / "q1", "pending_long"),
+        "pkgfn": load_pkgfn("pending", "saas"),
+        "pkgfn_d": load_pkgfn("pending_point", "point"),
+        "pkgfn_atom20": load_pkgfn("pending_atom20", "saas_atom20", 20.0),
+        "pkgfn_long": load_pkgfn("pending_long", "saas_long"),
         "eifn_sab": load(PK / "eifn" / "q1", "pending_sab_s025"),
         "eifn_c": load(C_EIFN, "pending"),
     }
@@ -130,6 +177,14 @@ def spend(runs: dict) -> dict:
         share.append(sp / max(sp.sum(), 1e-9))
         n_eval.append(np.array(r["n_eval"], dtype=float))
         recs = r["records"]
+        if recs is None:
+            # rebuilt from a log: a group's new records are all not continued when the run made
+            # nothing in the next group; otherwise which ones were is unknown (NaN, left out)
+            ne = r["n_eval"]
+            made.append([float(n) for n in ne])
+            stop.append([float(ne[i]) if i + 1 == len(GROUPS) or ne[i + 1] == 0 else np.nan
+                         for i in range(len(GROUPS))])
+            continue
         kids = [0] * len(recs)
         for rec in recs:
             if rec["parent"] >= 0:
@@ -141,31 +196,40 @@ def spend(runs: dict) -> dict:
             st.append(sum(kids[i] == 0 for i in new))
         stop.append(st)
         made.append(md)
-    share, n_eval, stop, made = map(np.array, (share, n_eval, stop, made))
+    share, n_eval, stop, made = map(lambda a: np.array(a, dtype=float), (share, n_eval, stop, made))
     out = {}
     for gi, g in enumerate(GROUPS):
-        tot = made[:, gi].sum()
+        known = ~np.isnan(stop[:, gi])
+        tot = made[known, gi].sum()
         out[g] = {"share": float(share[:, gi].mean()), "evals_mean": float(n_eval[:, gi].mean()),
                   "evals_median": float(np.median(n_eval[:, gi])),
                   "runs_using": int((n_eval[:, gi] > 0).sum()),
-                  "made": int(tot), "not_continued": int(stop[:, gi].sum()),
-                  "not_continued_share": float(stop[:, gi].sum() / tot) if tot else None}
+                  "made": int(made[:, gi].sum()), "not_continued": int(stop[known, gi].sum()),
+                  "not_continued_of": int(tot), "not_continued_runs": int(known.sum()),
+                  "not_continued_share": float(stop[known, gi].sum() / tot) if tot else None}
     out["n_runs"] = len(runs)
-    out["steps_median"] = float(np.median([len(r["history"]) - 1 for r in runs.values()]))
-    out["new_complete_median"] = float(np.median([r["history"][-1]["n_complete"] - N_INIT for r in runs.values()]))
+    out["from_log"] = int(sum(bool(r.get("from_log")) for r in runs.values()))
+    out["steps_median"] = float(np.median([len(r["history"]) - (0 if r.get("from_log") else 1)
+                                           for r in runs.values()]))
+    # a complete lineage ends in a tensile test, so the new complete ones are the tensile steps
+    out["new_complete_median"] = float(np.median([r["n_eval"][-1] for r in runs.values()]))
     out["truncated"] = int(sum(bool(r.get("truncated")) for r in runs.values()))
     return out
 
 
 def overlap(a: dict, b: dict) -> dict:
     """Whether the runs in ``b`` repeat those in ``a`` step for step where both have steps."""
-    keys = ("group", "parent", "own", "cost", "regret_refined", "regret_recommended")
+    def steps(r):  # every step as its log line records it (a log-rebuilt run has nothing more)
+        h = r["history"] if r.get("from_log") else r["history"][1:]
+        return [(e["group"], f"{e['cost']:.0f}", f"{e['regret_recommended']:.4f}",
+                 f"{e['regret_refined']:.4f}") for e in h]
+
     seeds = sorted(set(a) & set(b))
     ident, first = 0, []
     for s in seeds:
-        ha, hb = a[s]["history"], b[s]["history"]
+        ha, hb = steps(a[s]), steps(b[s])
         n = min(len(ha), len(hb))
-        diff = next((i for i in range(n) if any(ha[i].get(k) != hb[i].get(k) for k in keys)), None)
+        diff = next((i + 1 for i in range(n) if ha[i] != hb[i]), None)
         ident += diff is None
         if diff is not None:
             first.append(diff)
@@ -176,18 +240,20 @@ def kg_table(runs: dict) -> dict:
     """Per group, over every step of every run: how often it had candidates, how often its best
     knowledge gradient was positive, the medians of that knowledge gradient and of it per unit
     cost, and how often the group was chosen; and the share of chosen candidates that were local."""
-    steps = [e for r in runs.values() for e in r["history"][1:]]
-    out = {"steps": len(steps),
-           "local_share": float(np.mean([e.get("kind") == "local" for e in steps])) if steps else None}
-    for g in GROUPS:
-        bg = [e.get("by_group", {}).get(g, {}) for e in steps]
-        kg = np.array([b["kg"] for b in bg if b.get("n")])
-        kpc = np.array([b["kg_per_cost"] for b in bg if b.get("n")])
+    runs = {k: r for k, r in runs.items() if not r.get("from_log")}
+    # each step with its run's group costs (the runs record the knowledge gradient per unit cost)
+    steps = [(e, r["group_costs"]) for r in runs.values() for e in r["history"][1:]]
+    out = {"steps": len(steps), "runs": len(runs),
+           "local_share": float(np.mean([e.get("kind") == "local" for e, _ in steps])) if steps else None}
+    for gi, g in enumerate(GROUPS):
+        bg = [(e.get("by_group", {}).get(g, {}), c[gi]) for e, c in steps]
+        kg = np.array([b["kg_per_cost"] * c for b, c in bg if b.get("n")])
+        kpc = np.array([b["kg_per_cost"] for b, _ in bg if b.get("n")])
         out[g] = {"with_candidates": float(len(kg) / len(steps)) if steps else None,
                   "positive": float((kg > 0).mean()) if len(kg) else None,
                   "kg_median": float(np.median(kg)) if len(kg) else None,
                   "kg_per_cost_median": float(np.median(kpc)) if len(kpc) else None,
-                  "chosen": float(np.mean([e.get("group") == g for e in steps])) if steps else None}
+                  "chosen": float(np.mean([e.get("group") == g for e, _ in steps])) if steps else None}
     return out
 
 
@@ -208,14 +274,22 @@ def tables(A_: dict, summary: dict) -> list[str]:
          "(1051 each; 871 for the atomization-20 arm). Regret is the geometric mean over seeds; d is "
          "the mean paired log10 regret difference [95% interval], negative favoring the first arm. A number in "
          "parentheses is how many runs reached that budget before the time cap, when not all did.", ""]
+    logs = {arm: sum(bool(r.get("from_log")) for r in runs.values()) for arm, runs in A_.items()}
+    if any(logs.values()):
+        killed = {arm: sum(bool(r.get("killed")) for r in runs.values()) for arm, runs in A_.items()}
+        summary["from_log"], summary["killed"] = logs, killed
+        L += ["Runs killed for memory before writing their results are read from their logs (regrets to four "
+              "decimals, no step-0 entry, so no value at budget 0): "
+              + "; ".join(f"{LABELS[a]} {n} of {len(A_[a])} ({killed[a]} killed)" for a, n in logs.items() if n)
+              + ". Each such run stops at its last logged step, like a run the time cap stopped.", ""]
     for key, title in (("regret_refined", "refined recommendation (L-BFGS-B), recorded by this session's runs"),
                        ("regret_recommended", "recommendation by C's rule (1024 Sobol points and the completely evaluated points)")):
         L += [f"## Regret of the {title}", "",
               "| arm | " + " | ".join(f"{n}" for n in BUDGETS) + " | seeds |",
               "|---|" + "---|" * len(BUDGETS) + "---|"]
         for arm, runs in A_.items():
-            if not runs:
-                continue
+            if not runs or key not in next(iter(runs.values()))["history"][-1]:
+                continue  # C's runs did not record a refined recommendation
             cells = []
             for n in BUDGETS:
                 g, lo, hi, k = geo(runs, n, key)
@@ -244,6 +318,8 @@ def tables(A_: dict, summary: dict) -> list[str]:
             continue
         cs = {n: paired(A_[a], A_[b], n, ka, kb) for n in PAIRED}
         n_all = len(set(A_[a]) & set(A_[b]))
+        if not n_all:
+            continue
         full_n = [n for n in PAIRED if cs[n].get("n") == n_all]
         name = f"{a} - {b} ({ka})"
         summary["paired"][name] = {str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")} for n, c in cs.items()}
@@ -267,13 +343,17 @@ def tables(A_: dict, summary: dict) -> list[str]:
             continue
         sp = spend(A_[arm])
         summary["spend"][arm] = sp
+        from_logs = f", {sp['from_log']} read from logs" if sp["from_log"] else ""
         L += [f"### {LABELS[arm]} ({sp['n_runs']} runs; median {sp['steps_median']:.0f} steps, "
-              f"{sp['new_complete_median']:.0f} new complete lineages; {sp['truncated']} stopped by the time cap)", "",
+              f"{sp['new_complete_median']:.0f} new complete lineages; {sp['truncated']} stopped by the time cap "
+              f"or killed{from_logs})", "",
               "| group | share of spend | evaluations, mean (median) | runs using it | records made | not continued |",
               "|---|---|---|---|---|---|"]
         for g in GROUPS:
             s = sp[g]
             nc = "n/a" if s["not_continued_share"] is None else f"{s['not_continued']} ({100 * s['not_continued_share']:.0f}%)"
+            if s["not_continued_share"] is not None and s["not_continued_runs"] < sp["n_runs"]:
+                nc += f" of {s['not_continued_of']} in the {s['not_continued_runs']} runs where it is known"
             L.append(f"| {g} | {100 * s['share']:.1f}% | {s['evals_mean']:.1f} ({s['evals_median']:.0f}) | "
                      f"{s['runs_using']} | {s['made']} | {nc} |")
         L.append("")
@@ -286,8 +366,11 @@ def tables(A_: dict, summary: dict) -> list[str]:
         if not A_[arm]:
             continue
         kt = kg_table(A_[arm])
+        if not kt["steps"]:
+            continue
         summary["kg"][arm] = kt
-        L += [f"### {LABELS[arm]} ({kt['steps']} steps; {100 * kt['local_share']:.0f}% of the chosen candidates local)", "",
+        L += [f"### {LABELS[arm]} ({kt['runs']} runs with results files, {kt['steps']} steps; "
+              f"{100 * kt['local_share']:.0f}% of the chosen candidates local)", "",
               "| group | with candidates | KG > 0 | median KG | median KG per unit cost | chosen |",
               "|---|---|---|---|---|---|"]
         for g in GROUPS:
@@ -301,18 +384,24 @@ def tables(A_: dict, summary: dict) -> list[str]:
         same = overlap(A_["pkgfn"], A_["pkgfn_long"])
         summary["long_matches_short"] = same
         L += ["## The 13 h runs against the 3 h 10 min runs", "",
-              f"Over the steps both made, {same['identical']} of {same['n']} seeds chose the same group, parent and "
-              f"inputs and recorded the same regret at every step (the first difference, if any, at step "
-              f"{same['first_diff_min']}).", ""]
-    L += ["## Compute", "", "| arm | runs | median s after the initial fit | median acquisition s | median NUTS s |",
-          "|---|---|---|---|---|"]
+              f"Over the steps both made, {same['identical']} of {same['n']} seeds chose the same group and recorded "
+              f"the same cost and regrets (as the logs give them, to four decimals) at every step"
+              + (f"; the earliest difference is at step {same['first_diff_min']}." if same["first_diff_min"] else "."),
+              ""]
+    L += ["## Compute", "", "| arm | runs | median steps | median s per step (acquisition + NUTS) | median acquisition s "
+          "| median NUTS s | peak memory of the killed runs, GiB |",
+          "|---|---|---|---|---|---|---|"]
     for arm, runs in A_.items():
         if not runs:
             continue
-        w = [r["history"][-1]["wall"] - r["history"][0]["wall"] for r in runs.values()]
-        acq = [sum(e["acq_seconds"] for e in r["history"][1:]) for r in runs.values()]
-        fit = [sum(e["fit_seconds"] for e in r["history"][1:]) for r in runs.values()]
-        L.append(f"| {LABELS[arm]} | {len(runs)} | {np.median(w):.0f} | {np.median(acq):.0f} | {np.median(fit):.0f} |")
+        hs = [r["history"] if r.get("from_log") else r["history"][1:] for r in runs.values()]
+        acq = [sum(e["acq_seconds"] for e in h) for h in hs]
+        fit = [sum(e["fit_seconds"] for e in h) for h in hs]
+        per = [(a + f) / max(len(h), 1) for a, f, h in zip(acq, fit, hs)]
+        rss = [r["max_rss_kb"] / 1024 ** 2 for r in runs.values() if r.get("killed") and r.get("max_rss_kb")]
+        L.append(f"| {LABELS[arm]} | {len(runs)} | {np.median([len(h) for h in hs]):.0f} | {np.median(per):.1f} | "
+                 f"{np.median(acq):.0f} | {np.median(fit):.0f} | "
+                 + (f"{min(rss):.1f}–{max(rss):.1f} ({len(rss)} runs)" if rss else "") + " |")
     L.append("")
     return L
 
