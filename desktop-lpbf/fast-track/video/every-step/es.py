@@ -32,7 +32,7 @@ SCR = Path(os.environ.get("ES_SCRATCH", "/tmp/es"))
 W, H, FPS = 1920, 1080, 30
 SR = 24000                                  # Kokoro's rate; 800 samples a frame
 SPF = SR // FPS
-VOICE, SPEED = "af_heart", 1.0
+VOICE, SPEED = "af_heart", 1.04
 KOKORO = ("/tmp/kokoro/kokoro-v1.0.onnx", "/tmp/kokoro/voices-v1.0.bin")
 LEAD, TAIL, GAP_S = 0.35, 0.5, 0.22          # silence before, after, and between sentences (s)
 MIN_BEAT = 3.0
@@ -120,7 +120,7 @@ SAY = {
     "PR": "P R", "CNC": "C N C", "CAM": "cam", "CAD": "cad", "G-code": "G code", "PCard": "P card",
     "PO": "purchase order", "POs": "purchase orders", "RTC4": "R T C four", "RTC5": "R T C five", "RTC": "R T C",
     "ftctl": "F T control", "STA": "S T A", "AlSi10Mg": "A L S I ten M G", "316L": "three sixteen L",
-    "6061": "sixty sixty-one", "304": "three oh four", "O2": "oxygen", "O₂": "oxygen", "ppm": "parts per million",
+    "6061": "sixty sixty-one", "O2": "oxygen", "O₂": "oxygen", "ppm": "parts per million",
     "CFD": "C F D", "DEM": "D E M", "FEA": "F E A", "HEPA": "hepa", "PPE": "P P E", "SOP": "S O P",
     "SOPs": "S O Ps", "PLA": "P L A", "PETG": "P E T G", "ABS": "A B S", "ASA": "A S A", "PTFE": "P T F E",
     "NPT": "N P T", "KF": "K F", "KF-25": "K F twenty-five", "KF-16": "K F sixteen", "CGA": "C G A",
@@ -149,6 +149,27 @@ UNITS = {  # spoken only right after a number
 }
 
 
+FRAC = {"1/2": "half", "1/4": "quarter", "3/4": "three-quarter", "1/8": "eighth", "3/8": "three-eighths",
+        "5/8": "five-eighths", "7/8": "seven-eighths", "1/16": "sixteenth", "3/16": "three-sixteenths",
+        "5/16": "five-sixteenths", "7/16": "seven-sixteenths", "9/16": "nine-sixteenths", "1/3": "one third",
+        "2/3": "two thirds", "1/10": "one tenth"}
+ALLOYS = {"316L": "three sixteen L", "304L": "three oh four L", "6061-T651": "sixty sixty-one T six fifty-one", "6061-T6": "sixty sixty-one T six", "7075-T6": "seventy "
+          "seventy-five T six", "7075": "seventy seventy-five", "5052-H32": "fifty fifty-two H thirty-two",
+          "5052": "fifty fifty-two", "6061": "sixty sixty-one", "17-4 PH": "seventeen four P H", "YLR-400-SM-EOS": "Y L R four hundred",
+          "YLR-400": "Y L R four hundred", "YLR-300": "Y L R three hundred", "YLR-500": "Y L R five hundred",
+          "YLR-200": "Y L R two hundred", "YLR": "Y L R"}
+# words after a quantity that keep the unit plural ("10 mm thick", "20 mm apart", "5 mm of travel")
+AFTER_QTY = {"thick", "long", "wide", "tall", "deep", "high", "apart", "of", "in", "at", "to", "for", "and", "or",
+             "per", "each", "a", "an", "the", "from", "over", "under", "on", "with", "by", "before", "after", "away",
+             "into", "below", "above", "later", "total", "max", "maximum", "minimum", "off", "out", "up", "down",
+             "less", "more", "behind", "ahead", "around", "across", "past", "is", "are", "was", "were", "it", "then",
+             "than", "that", "which", "but", "so", "as", "if", "when", "while", "until", "inside", "outside",
+             "between", "through", "beyond", "back", "forward", "left", "right", "clear", "short", "low", "lower",
+             "higher", "longer", "shorter", "deeper", "wider", "thicker", "old", "ago", "earlier", "sooner", "faster",
+             "slower", "or", "nor", "every", "this", "these", "those", "its", "their", "plus", "minus", "times",
+             "x", "end", "per"}
+
+
 def spoken(t: str) -> str:
     """The text as Kokoro should say it."""
     t = t.replace("–", " to ").replace("—", ", ").replace("≥", "at least ").replace("≤", "at most ")
@@ -162,8 +183,23 @@ def spoken(t: str) -> str:
     NUM = r"(\d{1,3}(?:,\d{3})+|\d+)((?:\.\d+)?)"
     t = re.sub(r"\$" + NUM + r"\s*k\b", lambda m: f"{m.group(1)}{m.group(2)} thousand dollars", t)
     t = re.sub(r"\$" + NUM, lambda m: f"{m.group(1)}{m.group(2)} dollars", t)
+    # inch thread sizes and fractions: 1/4-20 -> quarter twenty; 3/8 in. -> three-eighths inch
+    t = re.sub(r"\b(\d+/\d+)-(\d+)\b", lambda m: f"{FRAC.get(m.group(1), m.group(1))} {m.group(2)}", t)
+    t = re.sub(r"\b(\d+/\d+)(?=\s?(?:in\.|in\b|inch|\"))", lambda m: FRAC.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\b(\d+/\d+)\b", lambda m: FRAC.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"\b(" + "|".join(sorted(FRAC.values(), key=len, reverse=True)) + r")\s?(?:in\.|in\b|inch(?:es)?)",
+               r"\1 inch", t)
+    for k, v in ALLOYS.items():
+        t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w])", v, t)
     for k in sorted(UNITS, key=len, reverse=True):
-        t = re.sub(r"(?<=\d)\s?" + re.escape(k) + r"(?![\w/·-])", " " + UNITS[k], t)
+        # a unit before a noun is singular ("a 4 mm hex key" -> "4 millimeter hex key")
+        def _u(m, k=k):
+            nxt = m.group(1) or ""
+            word = UNITS[k]
+            if nxt and nxt.lower() not in AFTER_QTY and word.endswith("s") and " " not in word.strip():
+                word = word[:-1]
+            return " " + word + (" " + nxt if nxt else "")
+        t = re.sub(r"(?<=\d)\s?" + re.escape(k) + r"(?![\w/·-])(?:\s([A-Za-z]+))?", _u, t)
     for k in sorted(SAY, key=len, reverse=True):
         t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", SAY[k], t)
     t = re.sub(r"\bM(\d+)\b", r"M \1", t)                       # M5 -> M 5
@@ -898,6 +934,7 @@ def stitch(root: Path, chs: list[int], name="every-step"):
         stamp = f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if t >= 3600 else f"{s // 60}:{s % 60:02d}"
         lines.append(f"{stamp} {title}")
     (outd / f"{name}-chapters.txt").write_text("\n".join(lines) + "\n")
+    (outd / f"{name}-offsets.json").write_text(json.dumps({str(n): tt for (tt, _, n) in chapters}))
     print(f"{mp4}: {t / 60:.1f} min; chapters:\n" + "\n".join(lines))
 
 
@@ -907,10 +944,85 @@ def parse_ts(s: str) -> float:
     return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
 
 
+# ----------------------------------------------------------------------------------------------- md, gaps, contact
+def md(root: Path, n: int, offset: float | None = None):
+    """chN/STORYBOARD.md: every beat as a reviewer reads it on GitHub, with its time in the video once rendered."""
+    story = load_story(root, n)
+    meta_p = SCR / "out" / f"ch{n}.json"
+    starts = {}
+    if meta_p.exists():
+        m = json.loads(meta_p.read_text())
+        starts = {b["id"]: b["start"] for b in m["beats"]}
+    offs_p = SCR / "out" / "every-step-offsets.json"
+    off = offset if offset is not None else (json.loads(offs_p.read_text()).get(str(n), 0.0) if offs_p.exists() else 0.0)
+    out = [f"# Chapter {n}: {story.get('title', '')}", "",
+           "Generated by `es.py md` from `storyboard.json`. Each row is one beat: what is on screen, what is said, and "
+           "the panel. Labels: source, model, estimate, gap. Times are in the full video once it is rendered.", "",
+           "| Time | Beat | On screen | Narration | Panel |", "|---|---|---|---|---|"]
+    for b in story["beats"]:
+        v = b.get("visual") or {}
+        t = v.get("type", "")
+        what = {"title": f"title: {v.get('text', '')}", "image": f"image `{Path(v.get('path', '')).name}`",
+                "list": f"list: {v.get('title', '')} ({len(v.get('rows', []))} rows)",
+                "table": f"table: {v.get('title', '')} ({len(v.get('rows', []))} rows)",
+                "clip": f"clip `{Path(v.get('path', '')).name}` {v.get('t0', 0)}-{v.get('t1', 0)} s"}.get(t, t)
+        if b.get("gap"):
+            what += f"<br>**GAP:** {b['gap']}"
+        facts = "<br>".join(f"{f.get('k', '')}: {f.get('v', '')}" + (f" *({f['tag']})*" if f.get("tag") else "")
+                            for f in b.get("facts", []) or [])
+        ts = ""
+        if b["id"] in starts:
+            ss = int(starts[b["id"]] + off)
+            ts = f"{ss // 3600}:{ss % 3600 // 60:02d}:{ss % 60:02d}"
+        head = f"**{b.get('heading', '')}**" + (f"<br>{b['section']}" if b.get("section") else "")
+        cell = lambda x: str(x).replace("|", "\\|").replace("\n", " ")
+        out.append(f"| {ts} | {b['id']} {cell(head)} | {cell(what)} | {cell(b.get('say', ''))} | {cell(facts)} |")
+    p = chapter_dir(root, n) / "STORYBOARD.md"
+    p.write_text("\n".join(out) + "\n")
+    print(p)
+
+
+def gaps(root: Path, chs: list[int]):
+    for n in chs:
+        try:
+            story = load_story(root, n)
+        except FileNotFoundError:
+            continue
+        for b in story["beats"]:
+            if b.get("gap"):
+                print(f"ch{n} {b['id']}  {b['gap']}")
+
+
+def contact(root: Path, n: int, per=16):
+    """chN/contact-K.jpg: 4 x 4 beats a sheet, every beat in order (for the storyboard-only case)."""
+    from PIL import Image
+    story = load_story(root, n)
+    bs = story["beats"]
+    tmpd = SCR / "tmp"
+    tmpd.mkdir(parents=True, exist_ok=True)
+    sheets = []
+    for k in range(0, len(bs), per):
+        sheet = Image.new("RGB", (1920, 1080), BG)
+        for i, b in enumerate(bs[k:k + per]):
+            cf = None
+            v = b.get("visual") or {}
+            if v.get("type") == "clip":
+                cf = tmpd / f"cs-{n}-{b['id']}.png"
+                t = float(v.get("t0", 0)) + min(1.0, (float(v.get("t1", 1)) - float(v.get("t0", 0))) / 2)
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i",
+                                str(resolve(root, v["path"])), "-frames:v", "1", str(cf)], check=False)
+            img, _ = compose(root, story, b, cf)
+            sheet.paste(img.resize((480, 270), Image.LANCZOS), ((i % 4) * 480, (i // 4) * 270))
+        p = chapter_dir(root, n) / f"contact-{k // per + 1:02d}.jpg"
+        sheet.save(p, quality=80)
+        sheets.append(p)
+    print(f"ch{n}: {len(sheets)} contact sheets")
+
+
 # ----------------------------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["check", "preview", "tts", "render", "stitch"])
+    ap.add_argument("cmd", choices=["check", "preview", "tts", "render", "stitch", "md", "gaps", "contact"])
     ap.add_argument("chapters", nargs="*", type=int)
     ap.add_argument("--root")
     ap.add_argument("--n", type=int, default=8)
@@ -920,6 +1032,9 @@ def main():
     root = root_of(a)
     if a.cmd == "stitch":
         stitch(root, a.chapters or list(range(0, 10)), a.name)
+        return
+    if a.cmd == "gaps":
+        gaps(root, a.chapters or list(range(0, 10)))
         return
     bad = 0
     for n in a.chapters:
@@ -931,6 +1046,10 @@ def main():
             tts(root, n)
         elif a.cmd == "render":
             render(root, n)
+        elif a.cmd == "md":
+            md(root, n)
+        elif a.cmd == "contact":
+            contact(root, n)
     sys.exit(1 if bad else 0)
 
 
