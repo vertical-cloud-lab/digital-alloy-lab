@@ -633,7 +633,18 @@ def figures(df, fronts, picks, args):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
-    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter, NullLocator
+    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "text.color": "#191919", "axes.labelcolor": "#191919", "xtick.color": "#191919",
+                         "ytick.color": "#191919"})
+    ticks = [20, 30, 40, 60, 100, 150, 200, 300, 400, 600]
+
+    def kfmt(ax, axis):
+        a = ax.yaxis if axis == "y" else ax.xaxis
+        a.set_major_locator(FixedLocator(ticks))
+        a.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}k"))
+        a.set_minor_locator(NullLocator())
+        a.set_minor_formatter(NullFormatter())
     # sequential palette for density, light (low) to dark (high); gray cloud for all safe configurations
     cmap = LinearSegmentedColormap.from_list("dens", ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"])
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=False)
@@ -649,11 +660,16 @@ def figures(df, fronts, picks, args):
             ax.scatter([pk[f"weeks_exp_{ac}"]], [pk[f"cost_exp_{ac}"] / 1000], marker="*", s=380, c="#f47230",
                        edgecolors="white", linewidths=1.0, zorder=5, label="pick")
             ax.annotate("pick: " + label_of(pk), (pk[f"weeks_exp_{ac}"], pk[f"cost_exp_{ac}"] / 1000),
-                        xytext=(8, -16), textcoords="offset points", fontsize=9, color="#191919")
+                        xytext=(14, -4), textcoords="offset points", fontsize=9, color="#191919",
+                        va="center")
         ax.set_title(GOAL_TITLE[g], fontsize=11, loc="left")
         ax.set_xlabel("Weeks to first wall (expected)")
-        ax.set_ylabel("Cost with facility work, expected ($k)")
+        ax.set_ylabel("Cost with facility work, expected")
         ax.set_yscale("log")
+        lo = 0.85 * sub[f"cost_exp_{ac}"].min() / 1000
+        hi = 1.15 * sub[f"cost_exp_{ac}"].max() / 1000
+        ax.set_ylim(lo, hi)
+        kfmt(ax, "y")
         ax.grid(True, which="major", color="#eeeeee", linewidth=0.8)
         ax.set_axisbelow(True)
     cb = fig.colorbar(sc, ax=axes, shrink=0.85, pad=0.01)
@@ -666,15 +682,32 @@ def figures(df, fronts, picks, args):
     for ax, (g, (ac, fr)) in zip(axes, fronts.items()):
         sc = ax.scatter(fr[f"cost_exp_{ac}"] / 1000, fr[f"risk_{ac}"], c=fr[f"density_{ac}"].clip(95, 99.9),
                         cmap=cmap, vmin=95, vmax=99.9, s=40, edgecolors="#ffffff", linewidths=0.8)
-        # label the lowest-risk point in each cost decade band
-        lab = fr.sort_values(f"risk_{ac}").groupby(pd.cut(np.log10(fr[f"cost_exp_{ac}"]), 6),
-                                                   observed=True).head(1)
-        for _, r in lab.iterrows():
-            ax.annotate(label_of(r), (r[f"cost_exp_{ac}"] / 1000, r[f"risk_{ac}"]), xytext=(4, 4),
-                        textcoords="offset points", fontsize=8, color="#191919")
+        ax.axhline(args.max_risk, color="#8a8a8a", linewidth=1.0, linestyle="--", zorder=0)
+        ax.text(0.99, args.max_risk + 0.015, f"risk ceiling for the pick ({args.max_risk:g})", ha="right",
+                va="bottom", fontsize=8, color="#5a5a5a", transform=ax.get_yaxis_transform())
+        # label three points only: the cheapest, the pick and the lowest risk
+        pk = picks[g]
+        marks = [("cheapest", fr.sort_values(f"cost_exp_{ac}").iloc[0], 10),
+                 ("lowest risk", fr.sort_values([f"risk_{ac}", f"cost_exp_{ac}"]).iloc[0], -16)]
+        if pk is not None:
+            ax.scatter([pk[f"cost_exp_{ac}"] / 1000], [pk[f"risk_{ac}"]], marker="*", s=300, c="#f47230",
+                       edgecolors="white", linewidths=1.0, zorder=5)
+            marks.insert(0, ("pick", pk, -18))
+        x0, x1 = np.log10(0.85 * fr[f"cost_exp_{ac}"].min()), np.log10(1.3 * fr[f"cost_exp_{ac}"].max())
+        seen = set()
+        for name, r, dy in marks:
+            if r.config in seen:
+                continue
+            seen.add(r.config)
+            right = (np.log10(r[f"cost_exp_{ac}"]) - x0) / (x1 - x0) > 0.6
+            ax.annotate(f"{name}: {label_of(r)}", (r[f"cost_exp_{ac}"] / 1000, r[f"risk_{ac}"]),
+                        xytext=(-6 if right else 6, dy), textcoords="offset points", fontsize=8,
+                        color="#191919", ha="right" if right else "left")
         ax.set_xscale("log")
-        ax.set_xlabel("Cost with facility work, expected ($k)")
-        ax.set_ylabel("Risk: P(not >= 99 % dense within 2x expected weeks)")
+        ax.set_xlim(0.85 * fr[f"cost_exp_{ac}"].min() / 1000, 1.3 * fr[f"cost_exp_{ac}"].max() / 1000)
+        kfmt(ax, "x")
+        ax.set_xlabel("Cost with facility work, expected")
+        ax.set_ylabel("Risk: not 99 % dense within 2x the weeks")
         ax.set_ylim(0, 1)
         ax.set_title(GOAL_TITLE[g], fontsize=11, loc="left")
         ax.grid(True, color="#eeeeee", linewidth=0.8)

@@ -320,7 +320,8 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 | **Small powder lots.** The atomizer makes about 0.5 kg lots (lab-fit worker); commercial feeders have hoppers of liters and a heel that can swallow a lot. | Ask the feeder makers for the smallest workable fill and heel. | The lab-built 2-hopper feeder (F-POW2LAB, 50-200 mL hoppers, estimate) is in the goal 3 picks for this reason. |
 | **Powder size for PTA.** PTA wants coarser powder (about 50-150 µm, routes worker) than the laser routes. | Sieve a test lot from the atomizer. | Laser powder routes. |
 | **Used sources.** A used CMT or IPG source can arrive with faults. | Ask for a power-on video and a return window. | The risk model takes 8 % off the chance of success for a used source (estimate). |
-| **Arc or laser inside a glovebox.** Gloves are not laser barriers, and an arc next to them meets spatter, UV and 3-5 kW of heat in a 0.3 m3 box. | Ask the LSO whether a capped, interlocked glove port is acceptable; ask EHS about an arc in a purge glovebox. | A lab-built sealed chamber (E-DIYCHAMBER) or purge box (E-DIYBOX) with no glove ports. |
+| **Arc or laser inside a glove-port enclosure.** Gloves are not laser barriers, and an arc next to them meets spatter, UV and 3-5 kW of heat in a 0.3-0.4 m3 box. | Ask the LSO whether capped, interlocked glove ports are acceptable; ask EHS about an arc in a purge glovebox. | The lab-built purge box (E-DIYBOX), which has no glove ports; the model already charges glove-port enclosures x0.95. |
+| **A used European CMT source on CB 154's supply.** Many European Fronius TPS units are three-phase 400 V only; a US building supply is 208 V or 480 V three-phase (estimate). | Read the nameplate (or ask for a multivoltage unit) before buying, and ask Facilities which three-phase voltage CB 154 can get. | A transformer (not costed), a US multivoltage unit, or the new CMT source (H-CMT-NEW). |
 
 ## 5. How the model works
 
