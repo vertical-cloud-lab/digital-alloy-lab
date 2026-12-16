@@ -24,16 +24,16 @@ Heater model (this file, inputs are estimates): hold at 400 C takes **485 W** (r
 
 ## 2. Which laser fits which scenario
 
-| Scenario | Limit | Largest laser that fits, strict | Largest, managed | Largest, managed, IPG-class efficiency | Note |
-|---|---|---|---|---|---|
-| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | none | 300 W | 400 W | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V |
-| (a') the same circuit if it were 230-240 V | 16 A at 230 V | 150 W | 450 W | 500 W | only if the panel is 240 V; checks the voltage sensitivity |
-| (b) new 208 V 30 A two-pole circuit | 24 A at 208 V | 550 W | 850 W | 1,000 W | needs breaker space and capacity in panel 1PA (Facilities question) |
-| (b') new 208 V 40 A two-pole circuit | 32 A at 208 V | 1,050 W | 1,350 W | 1,650 W |  |
-| (b'') new 208Y/120 V three-phase 30 A circuit | 24 A per line, 208 V 3-phase | 1,200 W | 1,200 W | 1,450 W | laser on L1-L2, heater on L2-L3, the rest on L3-L1 |
-| (c) panel on the atomizer's 30 kVA transformer, atomizer at full power | 11.0 A per phase at 231 V | 800 W | 800 W | 950 W | 400Y/231 V; atomizer ~22 kVA leaves ~8 kVA, ~11 A per phase; laser on phase A, heater on B, rest on C |
-| (c') same panel, DED and atomizer interlocked never to run together | 34.6 A per phase at 231 V | 2,500 W | 2,500 W | 3,000 W | 30 kVA / (3 x 231 V) = 43.3 A per phase; 80 % for a continuous load on the new panel's feeder (estimate) |
-| (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation) | 33.2 A per phase at 231 V | 2,400 W | 2,400 W | 2,900 W | 45 kVA - 22 kVA = 23 kVA spare |
+| Scenario | Limit | Laser wall draw that fits, strict / managed | Largest laser that fits, strict | Largest, managed | Largest, managed, IPG-class efficiency | Note |
+|---|---|---|---|---|---|---|
+| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | 0.10 / 1.00 kW | none | 300 W | 400 W | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V |
+| (a') the same circuit if it were 230-240 V | 16 A at 230 V | 0.45 / 1.35 kW | 150 W | 450 W | 500 W | only if the panel is 240 V; checks the voltage sensitivity |
+| (b) new 208 V 30 A two-pole circuit | 24 A at 208 V | 1.70 / 2.60 kW | 550 W | 850 W | 1,000 W | needs breaker space and capacity in panel 1PA (Facilities question) |
+| (b') new 208 V 40 A two-pole circuit | 32 A at 208 V | 3.25 / 4.15 kW | 1,050 W | 1,350 W | 1,650 W |  |
+| (b'') new 208Y/120 V three-phase 30 A circuit | 24 A per line, 208 V 3-phase | 3.70 / 3.70 kW | 1,200 W | 1,200 W | 1,450 W | laser on L1-L2, heater on L2-L3, the rest on L3-L1 |
+| (c) panel on the atomizer's 30 kVA transformer, atomizer at full power | 11.0 A per phase at 231 V | 2.40 / 2.40 kW | 800 W | 800 W | 950 W | 400Y/231 V; atomizer ~22 kVA leaves ~8 kVA, ~11 A per phase; laser on phase A, heater on B, rest on C |
+| (c') same panel, DED and atomizer interlocked never to run together | 34.6 A per phase at 231 V | 7.60 / 7.60 kW | 2,500 W | 2,500 W | 3,000 W | 30 kVA / (3 x 231 V) = 43.3 A per phase; 80 % for a continuous load on the new panel's feeder (estimate) |
+| (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation) | 33.2 A per phase at 231 V | 7.25 / 7.25 kW | 2,400 W | 2,400 W | 2,900 W | 45 kVA - 22 kVA = 23 kVA spare |
 
 Largest laser = rated power P whose wall draw 3.0 x P (JPT's water-cooled rack family: 1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses 2.5 x P (estimate from IPG's '>40 %').
 

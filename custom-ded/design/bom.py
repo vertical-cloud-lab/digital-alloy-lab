@@ -328,6 +328,31 @@ def run():
                  f"{r['url'] or '-'} |")
     OUT.mkdir(exist_ok=True)
     (OUT / "bom-totals.md").write_text("\n".join(L) + "\n")
+    # the cost table in architecture.md (between the markers)
+    names = {"Laser": "Laser (source, duty allowance, power meter, windows)",
+             "Enclosure (made)": "Enclosure (made: material and outside work)",
+             "First month": "First month (argon, powders, substrates)"}
+    def usd(x):  # prose rule: amounts over $1,000 to the nearest $500 (exact sums stay in out/bom-totals.md)
+        return f"${x:,.0f}" if x < 1000 else f"${r500(x):,}"
+
+    A = ["| Subsystem | Low | Expected | High |", "|---|---|---|---|"]
+    for k, v in tot.items():
+        if k == "Facility (apart)":
+            continue
+        A.append(f"| {names.get(k, k)} | {usd(v[0])} | {usd(v[1])} | {usd(v[2])} |")
+    A.append(f"| **Machine, first month included** | **{usd(mach[0])}** | **{usd(mach[1])}** | **{usd(mach[2])}** |")
+    A.append(f"| **With 10 % contingency** | **{usd(mach[0] + cont[0])}** | **{usd(mach[1] + cont[1])}** | "
+             f"**{usd(mach[2] + cont[2])}** |")
+    A.append(f"| Facility work (apart) | {usd(fac[0])} | {usd(fac[1])} | {usd(fac[2])} |")
+    A.append(f"| **With contingency and facility work** | **{usd(mach[0] + cont[0] + fac[0])}** | "
+             f"**{usd(mach[1] + cont[1] + fac[1])}** | **{usd(mach[2] + cont[2] + fac[2])}** |")
+    arch = HERE / "architecture.md"
+    if arch.exists():
+        t = arch.read_text()
+        b, e = "<!-- BEGIN bom-totals -->", "<!-- END bom-totals -->"
+        if b in t and e in t:
+            t = t[:t.index(b) + len(b)] + "\n" + "\n".join(A) + "\n" + t[t.index(e):]
+            arch.write_text(t)
     print("\n".join(L))
 
 

@@ -12,42 +12,58 @@
   "a208": {
    "strict": 0,
    "managed": 300,
-   "managed_ipg": 400
+   "managed_ipg": 400,
+   "draw_strict": 100,
+   "draw_managed": 1000
   },
   "a230": {
    "strict": 150,
    "managed": 450,
-   "managed_ipg": 500
+   "managed_ipg": 500,
+   "draw_strict": 450,
+   "draw_managed": 1350
   },
   "b30": {
    "strict": 550,
    "managed": 850,
-   "managed_ipg": 1000
+   "managed_ipg": 1000,
+   "draw_strict": 1700,
+   "draw_managed": 2600
   },
   "b40": {
    "strict": 1050,
    "managed": 1350,
-   "managed_ipg": 1650
+   "managed_ipg": 1650,
+   "draw_strict": 3250,
+   "draw_managed": 4150
   },
   "b3ph": {
    "strict": 1200,
    "managed": 1200,
-   "managed_ipg": 1450
+   "managed_ipg": 1450,
+   "draw_strict": 3700,
+   "draw_managed": 3700
   },
   "c30": {
    "strict": 800,
    "managed": 800,
-   "managed_ipg": 950
+   "managed_ipg": 950,
+   "draw_strict": 2400,
+   "draw_managed": 2400
   },
   "c30i": {
    "strict": 2500,
    "managed": 2500,
-   "managed_ipg": 3000
+   "managed_ipg": 3000,
+   "draw_strict": 7600,
+   "draw_managed": 7600
   },
   "c45": {
    "strict": 2400,
    "managed": 2400,
-   "managed_ipg": 2900
+   "managed_ipg": 2900,
+   "draw_strict": 7250,
+   "draw_managed": 7250
   }
  },
  "rows": [

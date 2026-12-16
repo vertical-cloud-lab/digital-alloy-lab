@@ -182,6 +182,15 @@ def largest_laser(scen, mode, wall_per_w=WALL_PER_W):
     return best
 
 
+def largest_draw(scen, mode):
+    """Largest laser wall draw (W, to 50 W) that still fits the scenario with the rest of the machine."""
+    best = 0
+    for w in range(100, 12001, 50):
+        if check(scen, dict(wall=w), mode)["fits"]:
+            best = w
+    return best
+
+
 def run():
     OUT.mkdir(exist_ok=True)
     rows = []
@@ -194,7 +203,9 @@ def run():
                                  worst_amps=round(r["worst_a"], 1), limit_amps=round(r["limit_a"], 1),
                                  fits="yes" if r["fits"] else "no"))
     big = {s["key"]: dict(strict=largest_laser(s, "strict"), managed=largest_laser(s, "managed"),
-                          managed_ipg=largest_laser(s, "managed", WALL_PER_W_IPG)) for s in SCEN}
+                          managed_ipg=largest_laser(s, "managed", WALL_PER_W_IPG),
+                          draw_strict=largest_draw(s, "strict"), draw_managed=largest_draw(s, "managed"))
+           for s in SCEN}
 
     with (OUT / "power-budget.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -226,9 +237,9 @@ def run():
              f"{HOLD_PARTS['conduction']:.0f} W) for a 200 x 200 x 25 mm steel plate and a 150 x 150 x 12 mm CuNi "
              f"substrate; warm-up from 25 C on {HEATER['installed_w']} W takes **{WARMUP_MIN:.0f} min**.\n")
     L.append("## 2. Which laser fits which scenario\n")
-    L.append("| Scenario | Limit | Largest laser that fits, strict | Largest, managed | Largest, managed, IPG-class "
-             "efficiency | Note |")
-    L.append("|---|---|---|---|---|---|")
+    L.append("| Scenario | Limit | Laser wall draw that fits, strict / managed | Largest laser that fits, strict | "
+             "Largest, managed | Largest, managed, IPG-class efficiency | Note |")
+    L.append("|---|---|---|---|---|---|---|")
     for s in SCEN:
         lim = (f"{s['breaker'] * 0.8:.0f} A at {s['v']} V" if s["kind"] != "3ph_ln" else
                f"{s['per_phase_a']:.1f} A per phase at {s['v']} V")
@@ -236,8 +247,8 @@ def run():
             lim = f"{s['breaker'] * 0.8:.0f} A per line, 208 V 3-phase"
         b = big[s["key"]]
         f = lambda w: f"{w:,} W" if w else "none"
-        L.append(f"| {s['label']} | {lim} | {f(b['strict'])} | {f(b['managed'])} | {f(b['managed_ipg'])} | "
-                 f"{s['note']} |")
+        L.append(f"| {s['label']} | {lim} | {b['draw_strict'] / 1000:.2f} / {b['draw_managed'] / 1000:.2f} kW | "
+                 f"{f(b['strict'])} | {f(b['managed'])} | {f(b['managed_ipg'])} | {s['note']} |")
     L.append("")
     L.append(f"Largest laser = rated power P whose wall draw {WALL_PER_W:.1f} x P (JPT's water-cooled rack family: "
              f"1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses "

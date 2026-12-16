@@ -27,8 +27,8 @@ read times.
   chilled water through a 60-plate brazed-plate exchanger into a closed loop at 25 °C: no chiller.
 - **Cost (BOM, first month of gas, powder and substrates included, 10 % contingency): about $26,000 low, $53,000
   expected, $171,500 high**, or $28,000 / $58,500 / $184,500 with Facilities' work (chilled-water tie-in, a circuit,
-  the exhaust duct). The expected machine is close to the desktop LPBF's Pareto pick ($75,500 all-in) and its FT-1
-  ($48,500-78,000), and a quarter or less of a commercial compact DED ($200-400k, PR 245 survey,
+  the exhaust duct). The expected machine costs less than the desktop LPBF's Pareto pick ($75,500 all-in) and falls inside its FT-1
+  range ($48,500-78,000), and a quarter or less of a commercial compact DED ($200-400k, PR 245 survey,
   `equipment/printer-survey/ded-options.md`). Low and high bound each line independently: high is a Western head, a
   new protected laser, Powder Motion Labs feeders and Zaber stages together. **54 of 75 lines are estimates**: the
   shared web-search budget was spent before this run started, Made-in-China, Alibaba and most shop sites blocked the
@@ -38,15 +38,20 @@ read times.
   - (a) the existing two-pole 20 A outlet 1PA-3,5 at 208 V carries **no** 1 kW, 750 W or even 500 W laser with the
     rest of the machine (16 A continuous = 3.3 kVA; the machine without its laser is 3.0 kW at most). With the heater
     held at its 485 W hold power while lasing, it carries a **300-400 W** laser: too little for these alloys.
-  - (b) a **new 208 V 40 A two-pole circuit** carries a **1 kW** laser with everything at full power (1.05 kW strict,
-    1.35 kW with heater management); a new 208 V 30 A circuit only 850 W-1 kW managed; a new 208Y/120 V
-    three-phase 30 A circuit 1.2 kW.
+  - (b) a new circuit: a **208 V 40 A two-pole circuit (b')** carries a **1 kW** laser with everything at full
+    power (1.05 kW strict, 1.35 kW with heater management); a 208 V 30 A two-pole circuit (b) only 850 W-1 kW
+    managed; a 208Y/120 V three-phase 30 A circuit (b'') 1.2 kW.
   - (c) a panel on the atomizer's 30 kVA transformer (400Y/231 V) with the atomizer at full power leaves ~11 A per
     phase: an **800 W** laser at most (950 W at IPG-class efficiency). Interlocked so the DED and the atomizer never
     run together, the same panel carries **2.5 kW**; a 45 kVA transformer, 2.4 kW with both running.
-  - So: **750 W fits (b'), (b''), (c) and (c'); 1 kW fits (b'), (b''), (c') and the 45 kVA case; 1.5 kW fits only (c')
-    and the 45 kVA case.** The 1.5 kW lasers cost no more than the 1 kW ones (a new Raycus 1.5 kW module is $3,099 on
-    eBay against $4,050 for the 1 kW), so the choice is set by the circuit, not the price.
+  - **The laser's wall draw, not its rating, is what has to fit**: about 1.0 kW of laser draw on (a), 2.4 kW on (c),
+    2.6 kW on (b), 3.7 kW on (b''), 4.15 kW on (b') and 7.3-7.6 kW on (c') and (c''), with the heater managed. So
+    **a 1 kW laser (3.0 kW at most for JPT's; about 2.5 kW for IPG's, estimate) fits (b'), (b''), (c') and the 45 kVA
+    case, and (b) only at IPG-class efficiency. None of the 750-800 W data sheets read today fits (b) or (c)**: they
+    draw 2.8 kW (JPT, air-cooled) and 3.75 kW (Raycus's older single-mode series); an efficient 750-800 W laser
+    drawing under 2.4 kW would fit (c). **1.5 kW fits (c') and the 45 kVA case, and (b') only as JPT's 4.0 kW
+    air-cooled model with the heater managed.** The 1.5 kW lasers cost no more than the 1 kW ones (a new Raycus 1.5 kW
+    module is about $3,000 on eBay against about $4,000 for the 1 kW), so the circuit sets the choice, not the price.
 - **Cooling** ([`cooling.md`](cooling.md)): 2.5 kW to water while depositing, 4.25 kW design, 4.75 kW during a
   power check. A 60-plate exchanger holds 25 °C on **3.8 L/min of 7 °C building water** at the design duty (9.3 L/min
   if the exchanger does half as well), 2.0 L/min typical, **18 K approach**; the building return is about 23 °C. A
@@ -89,7 +94,7 @@ worker as `/tmp/notes/parts-for-cad.md`).
 ## 2. Laser source
 
 **Pick: a 1 kW multimode CW fiber laser, 1,080 nm, QBH, 50 µm core, water-cooled, single phase 200-240 V.**
-Expected: Raycus RFL-C1000, new, $4,050 + $400 delivery from China (eBay, read 2026-12-16 21:24 UTC), plus an
+Expected: Raycus RFL-C1000, new, about $4,000 + $400 delivery from China (eBay, read 2026-12-16 21:24 UTC), plus an
 estimated 25 % duty allowance and a 208 → 230 V buck-boost transformer.
 
 | Class | Model (source) | Max wall draw | Cooling | Price seen today |
@@ -97,12 +102,12 @@ estimated 25 % duty allowance and a 208 → 230 V buck-boost transformer.
 | 750-800 W | JPT YDFLC-800-L-A ([JPT](https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w)) | 2.8 kW | air | no listing read |
 | 750 W | Raycus RFL-C750, older single-mode series ([guide](https://lenlasers.ru/upload/iblock/044/100W_750W-CW-fiber-laser-User-Guide.pdf)) | 3.75 kW | water, >3.0 kW, 8 L/min | no listing read |
 | 1 kW | JPT YDFLC-1000-L2-W ([JPT](https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-rack-500-6000w)) | 3.0 kW | water | no listing read |
-| 1 kW | MAX MFSC-1000, new | not read (MAX's site refused the runner) | water | $2,900 + $200 ([eBay](https://www.ebay.com/itm/365806241736)) |
-| 1 kW | Raycus RFL-C1000, new | not read; family sheet 230 V ±10 % | water | $4,050 + $400 ([eBay](https://www.ebay.com/itm/365783905821)) |
-| 1 kW | IPG YLR-1000-MM-WC, used ([IPG sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf): 200-240 V, under 50 kg) | about 2.5 kW (estimate from IPG's ">40 %") | water | $5,600 + $500 to $9,490 ([`used-market.csv`](used-market.csv)) |
+| 1 kW | MAX MFSC-1000, new | not read (MAX's site refused the runner) | water | about $3,000 + $200 ([eBay](https://www.ebay.com/itm/365806241736)) |
+| 1 kW | Raycus RFL-C1000, new | not read; family sheet 230 V ±10 % | water | about $4,000 + $400 ([eBay](https://www.ebay.com/itm/365783905821)) |
+| 1 kW | IPG YLR-1000-MM-WC, used ([IPG sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf): 200-240 V, under 50 kg) | about 2.5 kW (estimate from IPG's ">40 %") | water | about $5,500 + $500 to $9,500 ([`used-market.csv`](used-market.csv)) |
 | 1-1.5 kW | nLIGHT AFX-1000/1500, new ([sheet](https://www.nlight.net/s/nLIGHT_AFX_Series_Product_Sheet.pdf)) | not stated | water | quote only |
 | 1.5 kW | JPT YDFLC-1500-L-A (JPT, air) | 4.0 kW | air | no listing read |
-| 1.5 kW | Raycus 1.5 kW single module, new | Raycus RFL-C020H: "<5,400 W" ([Raycus](https://en.raycuslaser.com/view/2057.html)) | water | $3,099 ([eBay](https://www.ebay.com/itm/205870524010)); Cloudray (US) $4,499 |
+| 1.5 kW | Raycus 1.5 kW single module, new | Raycus RFL-C020H: "<5,400 W" ([Raycus](https://en.raycuslaser.com/view/2057.html)) | water | about $3,000 ([eBay](https://www.ebay.com/itm/205870524010)); Cloudray (US) about $4,500 |
 
 - **Why 1 kW.** PR 245's survey puts sound NAB at 0.6-1.2 kW (wire) and calls dense CuNi/NAB at 500 W or less
   plausible but unpublished; the lab's outside machines are a 500 W MX-Lab (treated as power-capped) and a 1 kW
@@ -120,7 +125,7 @@ estimated 25 % duty allowance and a 208 → 230 V buck-boost transformer.
 - **Voltage.** Raycus's guide asks for 230 VAC ±10 % (207-253 V). CB 154's panel 1PA is most likely 208Y/120 V, so a
   Raycus on a 208 V circuit sits 0.5 % above its floor: add a 1.5 kVA buck-boost (BOM C09) or put it on the atomizer
   transformer's 231 V. IPG and nLIGHT take 200-240 V.
-- **Rejected:** a handheld 1.5 kW laser welder as a cheap laser-plus-chiller ($2,899-3,600 new in the US): Raycus
+- **Rejected:** a handheld 1.5 kW laser welder as a cheap laser-plus-chiller (about $3,000-3,500 new in the US): Raycus
   welder modules use an IQB connector and a 25 µm core, not QBH (research helper, Raycus pages), its chiller is the
   chiller CB 154 doesn't want, and its nameplate needs a bigger circuit. Air-cooled lasers: no water for the laser,
   but 1.6-2.0 kW into the containment enclosure (`out/power-budget.md` §4); kept as the fallback if Facilities refuses
@@ -156,7 +161,7 @@ about $450 of parts) for the atomizer's lots.**
   list keeps two spare feeder channels.
 - **Rejected or deferred:** Powder Motion Labs X3E (200/500 mL hopper, 0.01-15 g/min, 24 VDC) is the best bought
   match for small lots but quote only (BOM high case, estimate $12,000 each); the X3W (0.5-30 g/min) likewise. A used
-  Sulzer Metco 9MP ($8,499, eBay) is a thermal-spray feeder with a large hopper.
+  Sulzer Metco 9MP (about $8,500, eBay) is a thermal-spray feeder with a large hopper.
 
 ## 5. Motion
 
@@ -171,7 +176,7 @@ roof that moves the head, all on NEMA 23 closed-loop steppers (Z with a 24 V bra
   would make it about 1 m tall (0.6 m3). On the roof, the screw also stays out of the powder.
 - **Rejected:** the lab's UR12e arms on MiR250 bases (12 kg payload, 1300 mm reach): a robot cell needs a much larger
   Class 1 enclosure and inert volume; a later option for large parts with local shielding, not for alloy screening.
-  Zaber LRQ XY stages (from $6,713 list at short travel) are the high case.
+  Zaber LRQ XY stages (from about $6,500 list at short travel) are the high case.
 
 ## 6. Chamber, enclosure and gas
 
@@ -225,16 +230,16 @@ which is what lets a 1 kW laser fit a 40 A circuit with margin.
 
 ## 9. Power: what to ask the PI and Facilities
 
-| Scenario | Limit | Largest laser that fits (heater managed) | CuDED-1 at 1 kW? |
-|---|---|---|---|
-| (a) existing two-pole 20 A at 208 V (1PA-3,5, if free) | 16 A | 300 W (400 W at IPG efficiency) | no |
-| (a') the same at 230-240 V | 16 A | 450 W | no |
-| (b) new 208 V 30 A two-pole | 24 A | 850 W (1 kW IPG-class) | only an IPG-class laser |
-| (b') new 208 V 40 A two-pole | 32 A | 1,350 W | **yes**, with margin |
-| (b'') new 208Y/120 V three-phase 30 A | 24 A per line | 1,200 W | yes |
-| (c) panel on the atomizer's 30 kVA transformer, atomizer running | 11 A per phase at 231 V | 800 W | no |
-| (c') same, DED and atomizer interlocked never to run together | 34.6 A per phase | 2,500 W | yes; 1.5 kW too |
-| (c'') 45 kVA transformer (the maker's recommendation), both running | 33 A per phase | 2,400 W | yes |
+| Scenario | Limit | Laser wall draw that fits (strict / heater managed) | Largest laser, managed (JPT-class 3.0 W per W; IPG-class 2.5) | CuDED-1 at 1 kW? |
+|---|---|---|---|---|
+| (a) existing two-pole 20 A at 208 V (1PA-3,5, if free) | 16 A | 0.1 / 1.0 kW | 300 W (400 W) | no |
+| (a') the same at 230-240 V | 16 A | 0.45 / 1.35 kW | 450 W (500 W) | no |
+| (b) new 208 V 30 A two-pole | 24 A | 1.7 / 2.6 kW | 850 W (1,000 W) | only an IPG-class laser, heater managed |
+| (b') new 208 V 40 A two-pole | 32 A | 3.25 / 4.15 kW | 1,350 W (1,650 W) | **yes**, even with every load at full power |
+| (b'') new 208Y/120 V three-phase 30 A | 24 A per line | 3.7 / 3.7 kW | 1,200 W (1,450 W) | yes |
+| (c) panel on the atomizer's 30 kVA transformer, atomizer running | 11 A per phase at 231 V | 2.4 / 2.4 kW | 800 W (950 W) | no |
+| (c') same, DED and atomizer interlocked never to run together | 34.6 A per phase | 7.6 / 7.6 kW | 2,500 W (3,000 W) | yes; 1.5 kW too |
+| (c'') 45 kVA transformer (the maker's recommendation), both running | 33 A per phase | 7.25 / 7.25 kW | 2,400 W (2,900 W) | yes |
 
 Loads (max / typical): laser 2.5-5.4 kW by model; heater 1.5 kW / 485 W; motion 400 / 120 W; two feeders 240 / 60 W;
 controls 200 / 120 W; cooling pump 400 / 300 W; HEPA extractor 250 W. Everything but the laser: 3.0 kW max, 1.3 kW
@@ -297,25 +302,29 @@ the cooling PID runs the building valve on its own; both report alarms by contac
 
 ## 11. Cost
 
-From [`out/bom-totals.md`](out/bom-totals.md) (generated by `bom.py`):
+Generated by `bom.py`; amounts over $1,000 are rounded to the nearest $500 here, and the exact sums are in
+[`out/bom-totals.md`](out/bom-totals.md).
 
+<!-- BEGIN bom-totals -->
 | Subsystem | Low | Expected | High |
 |---|---|---|---|
-| Laser (source, duty allowance, power meter, windows) | $3,600 | $9,350 | $27,800 |
-| Head and powder | $4,280 | $10,720 | $56,950 |
-| Motion | $1,225 | $1,780 | $13,090 |
-| Controls | $1,329 | $2,289 | $5,029 |
-| Safety | $2,156 | $4,644 | $8,759 |
-| Enclosure (made: material and outside work) | $2,600 | $5,700 | $13,650 |
-| Heater | $362 | $480 | $1,280 |
-| Gas | $2,050 | $4,891 | $15,875 |
-| Cooling | $3,210 | $3,917 | $5,250 |
-| First month (argon, powders, substrates) | $2,860 | $4,280 | $8,230 |
-| **Machine, first month included** | **$23,812** | **$48,372** | **$155,913** |
-| **With 10 % contingency** | **about $26,000** | **about $53,000** | **about $171,500** |
-| Facility work (apart) | $2,000 | $5,250 | $13,000 |
+| Laser (source, duty allowance, power meter, windows) | $3,500 | $9,500 | $28,000 |
+| Head and powder | $4,500 | $10,500 | $57,000 |
+| Motion | $1,000 | $2,000 | $13,000 |
+| Controls | $1,500 | $2,500 | $5,000 |
+| Safety | $2,000 | $4,500 | $9,000 |
+| Enclosure (made: material and outside work) | $2,500 | $5,500 | $13,500 |
+| Heater | $362 | $480 | $1,500 |
+| Gas | $2,000 | $5,000 | $16,000 |
+| Cooling | $3,000 | $4,000 | $5,000 |
+| First month (argon, powders, substrates) | $3,000 | $4,500 | $8,000 |
+| **Machine, first month included** | **$24,000** | **$48,500** | **$156,000** |
+| **With 10 % contingency** | **$26,000** | **$53,000** | **$171,500** |
+| Facility work (apart) | $2,000 | $5,000 | $13,000 |
+| **With contingency and facility work** | **$28,000** | **$58,500** | **$184,500** |
+<!-- END bom-totals -->
 
-Largest expected lines: two disc feeders ($5,000, estimate), the head ($4,500, estimate), the laser ($4,450 delivered,
+Largest expected lines: two disc feeders ($5,000, estimate), the head ($4,500, estimate), the laser (about $4,500 delivered,
 eBay listing read 21:24 UTC), the power meter ($3,500, estimate), the new circuit ($2,500, estimate, facility). Labor
 (the BYU shop and students) is not costed; the frame, chamber, Z tower and heater plate are made at BYU from the
 material lines.
