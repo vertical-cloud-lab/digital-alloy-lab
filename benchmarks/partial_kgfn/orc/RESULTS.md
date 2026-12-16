@@ -9,7 +9,8 @@
 > cap, leads both EIFN arms at 16 (1.6 to 1.9 times). But not through staged screening: pKGFN (a)
 > screened 2385 compositions at $1 and atomized none of them, spending three quarters of its
 > budget on single tracks of the design powders, and a 10 times cheaper atomization changed
-> neither that nor the regret. A 13 h array (16442796) is carrying the (a) runs to the full budget.
+> neither that nor the regret. Two arrays started at 07:55 UTC carry (a) and (d) to the full budget
+> (16443545 and 16443546).
 
 > **Update (2026-12-15, the third ORC session).** A third session took the open questions of
 > [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md), each against the criterion its question stated
@@ -862,12 +863,13 @@ input, knowledge gradient, cost and regret at every step, at `ea77685` (job 1643
 | pKGFN (a), atomization 20 instead of 200 | 16439779 | 871 | 3 h 10 min |
 | EIFN, `sample_around_best` (σ = 0.025), refined recommendation recorded | 16439780 | 1051 | none (24 evaluations) |
 | EIFN, C's runs (default local starts) | the third session's C ([`results_followup/c_lpbf/`](results_followup/c_lpbf/)) | 1051 | none |
-| pKGFN (a), the file's costs, continued | 16442796 | 1051 | 13 h (running) |
+| pKGFN (a), the file's costs, continued | 16443545 | 1051 | 22 h (running) |
+| pKGFN (d), continued | 16443546 | 1051 | 9 h (running) |
 
 A pKGFN step costs one group (1 for CALPHAD, 100 for single tracks); EIFN spends one full pass
 per evaluation, so the budget, 24 full passes after the design, is 25,224 for pKGFN. That is
 hundreds of steps, each a NUTS refit of the group's nodes and a knowledge gradient over seven
-groups, so the 3 h 10 min arrays measure the first part of the budget and the 13 h array carries
+groups, so the 3 h 10 min arrays measure the first part of the budget and two long arrays carry
 the same runs on (they repeat step for step: 48 of 48 seeds identical over 2474 common steps).
 
 **Regret against cost.** Geometric-mean regret (×10⁻³) over the 48 seeds after the 16-point design,
@@ -920,8 +922,8 @@ seeds each arm did better on:
    `sample_around_best` on both scores (1.7 and 1.9 times lower regret) and of C's EIFN runs by C's
    rule (1.6 times), on the 45 seeds that got there. It starts behind (a): its median draw makes a
    worse initial recommendation (32 against 24 ×10⁻³) and it trails (a) at 2 (-0.26), as (d) trailed
-   (a) for EIFN in C. Whether (a) does better still over the full budget is what the 13 h array
-   is for.
+   (a) for EIFN in C. Whether (a) does better still over the full budget is what the long arrays
+   are for.
 3. **The shared atomization cost does not drive it.** At $20 instead of $200 a composition, pKGFN
    (a) atomizes more (26 powders over the 48 runs instead of 1) and ends level with the file's
    costs (+0.02 [-0.09, +0.12] at 2; -0.03 at 4).
@@ -975,25 +977,30 @@ fantasies and a discrete inner set the estimate is noisy around 0 for a group th
 **Compute and memory.** A pKGFN step is a group refit (NUTS) plus the knowledge gradient over
 seven groups: a median of 69 s for (a) and 39 s for (d) (whose acquisition is 4 times cheaper),
 against 128 s per EIFN evaluation. Per full evaluation's worth of budget, pKGFN (a) used about 10
-times EIFN's compute (1246 s against 128 s) and (d) about 4 times (492 s). The (a) processes grew by about 70 MB a step until the 10 GB
-Slurm limit killed them: 32 of 48 (a) runs and 25 of 48 at atomization 20, at 10.0-10.1 GiB, and
-7 of 48 (d) runs at their 6 GB. The live tensors stay at about 34 MB; the growth is glibc's allocator
-fragmenting, and `MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` keeps a run flat at
-about 0.5 GB without changing its numbers (checked locally over six steps). The killed runs'
-logs carry every step's group, cost and both regrets, so the analysis reads them from there;
-option (a)'s step 0 is EIFN's, identical on all 39 runs with a results file.
+times EIFN's compute (1246 s against 128 s) and (d) about 4 times (492 s). The (a) processes grew
+by about 80 MB a step until the 10 GB Slurm limit killed them: 32 of 48 (a) runs and 25 of 48 at
+atomization 20, at 10.0-10.1 GiB, and 7 of 48 (d) runs at their 6 GB. The live tensors stay at
+about 34 MB. Part of the growth is glibc's allocator fragmenting: with
+`MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` a run stayed flat at about 0.5 GB on a
+runner without changing its numbers (six steps), and on ORC its resident memory between steps
+stays at 1.5-2.2 GB. But each step's peak still grows by about 100 MB on ORC (steps 27-35 of the
+second long try), which is not found yet; the long arrays get 64 GB and 16 GB for it. The killed
+runs' logs carry every step's group, cost and both regrets, so the analysis reads them from
+there; option (a)'s step 0 is EIFN's, identical on all 39 runs with a results file.
 
-**Still running: the full budget.** Array 16442796 runs the same 48 (a) seeds with those
-allocator settings, 16 GB and a 13 h cap, from 07:12 UTC. Its first try (16440246) repeated the
-3 h 10 min runs step for step (48 of 48 seeds identical over the 2474 steps both had made). Fetch
-and analyze it with
+**Still running: the full budget.** From 07:55 UTC, array 16443545 runs the same 48 (a) seeds
+with those allocator settings, 64 GB and a 22 h cap (about 425 steps; the later steps are
+slower), and 16443546 the 48 (d) seeds with 16 GB and a 9 h cap. The first long try (16440246, 10
+GB, cancelled at 07:12) repeated the 3 h 10 min runs step for step (48 of 48 seeds identical over
+the 2474 steps both had made); the second (16442796, 16 GB) was cancelled at 07:55 near step 40,
+when its peaks were on course for 16 GB near step 160. Fetch and analyze them with
 
 ```bash
 RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
-python -m benchmarks.partial_kgfn.orc.pkgfn_analyze   # pKGFN (a), 13 h cap, replaces (a) in the figures
+python -m benchmarks.partial_kgfn.orc.pkgfn_analyze   # the long arms replace (a) and (d) in the figures
 ```
 
-**Caveats.** (1) The budgets past 4 full evaluations are (d)'s alone until the 13 h array is
+**Caveats.** (1) The budgets past 4 full evaluations are (d)'s alone until the long arrays are
 back, and a comparison at 16 covers the 45 seeds that got there. (2) (d) against EIFN with (a)
 changes two things at once; in C, EIFN with (d) ended 1.6 times behind EIFN with (a), so the
 method's own effect is if anything larger. (3) The network's node functions are the demo file's
@@ -1196,7 +1203,7 @@ Issue 464 (2026-12-16):
 | file | what it does |
 |---|---|
 | [`../pkgfn_lpbf.py`](../pkgfn_lpbf.py), [`../test_pkgfn_lpbf.py`](../test_pkgfn_lpbf.py) | pKGFN for the LPBF network (evaluation groups, lineages, the shared atomization cost, the window inside the inner maximum) and its 18 tests |
-| [`pkgfn_lpbf.sh`](pkgfn_lpbf.sh) | the session's driver on the login node: stages C's initial fits, submits the Manu reproduction, the arrays, the resubmitted tasks and the 13 h array |
+| [`pkgfn_lpbf.sh`](pkgfn_lpbf.sh) | the session's driver on the login node: stages C's initial fits, submits the Manu reproduction, the arrays, the resubmitted tasks and the long arrays |
 | [`unscrub_logs.py`](unscrub_logs.py) | run on ORC by the fetch: puts back numbers that a job's log scrub took for the user id, from the run's JSON (or, for a run killed before its JSON, from the log's own sequence of costs), and updates the provenance records |
 | [`fetch_pkgfn.sh`](fetch_pkgfn.sh) | brings `out/` and `env/` back into [`results_pkgfn/`](results_pkgfn/), checks every sha256, scrubs and gates, gzips pKGFN's results, writes `MANIFEST.csv` |
 | [`pkgfn_analyze.py`](pkgfn_analyze.py) | the tables ([`results_pkgfn/tables.md`](results_pkgfn/tables.md), `summary.json`) and the two figures |
@@ -1214,7 +1221,8 @@ RUN=$PWD bash pkgfn_lpbf.sh stage $SHA
 RUN=$PWD bash pkgfn_lpbf.sh submit-manu $SHA                  # and at ea77685
 RUN=$PWD bash pkgfn_lpbf.sh submit-main $SHA
 RUN=$PWD SEEDS=20,42 bash pkgfn_lpbf.sh resubmit-a $SHA       # after scancel of the two slow tasks
-RUN=$PWD bash pkgfn_lpbf.sh submit-long $SHA                  # 16442796, with the allocator settings
+RUN=$PWD bash pkgfn_lpbf.sh submit-long $SHA                  # 16443545, the third try
+RUN=$PWD bash pkgfn_lpbf.sh submit-d-long $SHA                # 16443546
 # on a machine with `ssh orc`, from the repo root
 RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
 python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
@@ -1233,8 +1241,10 @@ Slurm jobs of issue 464's session (2026-12-16), all on `m12` (`zen3`), no QOS, f
 | 16439778 | pKGFN (d), seeds 0-47, 3 h 10 min cap |
 | 16439779 | pKGFN (a), atomization 20, seeds 0-47, 3 h 10 min cap |
 | 16439780 | EIFN, `sample_around_best` (σ = 0.025), refined recommendation recorded, seeds 0-47 |
-| 16440246 | pKGFN (a), the file's costs, seeds 0-47, 13 h cap: cancelled at 07:12 UTC (about 2 h 50 min in), before the allocator's fragmentation took the runs past their 10 GB |
-| 16442796 | the same, resubmitted with `MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` and 16 GB: the runs continued toward the full budget; running when the session ended (fetch: see the section above) |
+| 16440246 | pKGFN (a), the file's costs, seeds 0-47, 13 h cap, 10 GB: 16 runs killed for memory, the rest cancelled at 07:12 UTC (about 2 h 40 min in) |
+| 16442796 | the same, with `MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` and 16 GB: cancelled at 07:55 UTC near step 40, its peaks on course for 16 GB near step 160 |
+| 16443545 | the same, with 64 GB and a 22 h cap (`submit-long`): running when the session ended (fetch: see the section above) |
+| 16443546 | pKGFN (d), the file's costs, seeds 0-47, with the allocator settings, 16 GB and a 9 h cap (`submit-d-long`): running when the session ended |
 
 The environment lock is in [`results_pkgfn/env/`](results_pkgfn/env/): the first run's pins and
 modules, except `tqdm` 4.70.2 instead of 4.70.1.
@@ -1371,7 +1381,8 @@ no file names the ORC user, home or user ID or is dropped by `.gitignore`. Two k
 differ in form, not content: the 80 pKGFN results are gzipped (`gzip -n`, about 5 times smaller;
 `MANIFEST.csv` gives the decompressed file's sha256), and 34 Slurm output files of cancelled tasks
 say `(node)` where Slurm named a compute node (`MANIFEST.csv` gives both sums). The 48 logs of the
-13 h array (`pending_q1_saas_long_seed*.log`) are copies of running logs; its follow-up fetch
+second long try (`pending_q1_saas_long_seed*.log`, 16442796) are copies of running logs, which
+the third try (16443545) overwrites; its follow-up fetch
 replaces them. Per folder ([`data_table.py`](data_table.py) `results_pkgfn`):
 
 | folder on ORC (`~/dal_hpc/runs/464-49681651292/`) | files | size | sha256 digest (first 16 hex) | copies |
@@ -1387,8 +1398,9 @@ replaces them. Per folder ([`data_table.py`](data_table.py) `results_pkgfn`):
 Only on ORC, and not needed to reuse the results: `venv/` (1.2 GB, built from the first run's
 lock), the code snapshots `code/7c842812330e/`, `code/ea77685eeb37/` and `code/dca04b537bda/`
 (242 MB; `git archive` of this branch's base and of the two commits the jobs ran), `spy20.txt` (a
-`py-spy` dump of one slow task), `pack.tgz` and `sums.txt` (the last transfer), and what the 13 h
-array (16442796) writes after 07:31 UTC.
+`py-spy` dump of one slow task), `pkgfn_lpbf.sh` (a copy of the committed driver, which submitted
+the long arrays), `pack.tgz` and `sums.txt` (the last transfer), and what the long arrays
+(16442796 until 07:55 UTC, then 16443545 and 16443546) write after 07:31 UTC.
 
 ### Zenodo
 
