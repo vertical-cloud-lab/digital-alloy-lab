@@ -2,14 +2,20 @@
 
 One sheet per made part of the low-profile desktop LPBF, generated from the CadQuery model by
 [`cad/drawings.py`](../cad/drawings.py), plus assembly sheets with balloons from
-[`cad/drawings_assembly.py`](../cad/drawings_assembly.py) (issue #260, PR #266). There are 182 part sheets (2026-12-09 after
-D8, which added B3's two zero-point arms; 180 with the tensile-bar modules, 165 that morning): the M50 machine with the
-monitoring hardware and the brush cartridge has 134 (the port insert and the zero-point valve's bracket are new), the S25,
+[`cad/drawings_assembly.py`](../cad/drawings_assembly.py) (issue #260, PR #266). There are 184 part sheets (2026-12-16: the sliding guard door's carriages and stiffeners,
+DLP-176 and DLP-177, since its rails end at the guard's sides, [`guard-door/README.md`](../guard-door/README.md); the six
+guard panels and the door moved up two numbers, to DLP-178–184. 182 on 2026-12-09 after D8, which added B3's two
+zero-point arms; 180 with the tensile-bar modules, 165 that morning): the M50 machine with the monitoring hardware and the
+brush cartridge has 136 (the port insert and the zero-point valve's bracket were new on 2026-12-09), the S25,
 L75, B3 and M50C modules' and reservoirs' own parts add 13, 14, 15 and 4, and the default M50 adds the 2 made parts only it has: the blade holder (the brush cartridge takes its place in the
 first build) and the LP blanking cap (the LP adapter boss takes its place). Until 2026-12-09 those two had no sheet. L75 has
 four sheets fewer than before because every module now has the same 161 mm rod, and L75's striker disc and Macor rings are
 drawn on the M50's sheets. **No machinist or engineer has checked them.** Every sheet
 says so in red in its title block. Check each dimension against the model before you cut anything.
+
+On 2026-12-16 only the sheets that changed were committed: DLP-176 to DLP-184, the index and the drawing set. The other
+175 part sheets and the assembly sheets still carry 73732230's stamp. Regenerated that day, they differed only in that
+stamp, the DXF writer's timestamps and GUIDs, and float noise below 10⁻¹² mm, so they were left as they were.
 
 | File | What it is |
 |---|---|

@@ -40,7 +40,7 @@ The renders use the camera of the animation's guard-door shot (byu-vcl `lpbf-vid
 
 Full-size frames are in [`renders/`](renders/). The animation itself is in byu-vcl and still shows the long rail.
 Re-rendering it is byu-vcl's job. Its `video2_install.py` puts the rail and door on "after both modules stand" because
-the rail reached across the gas module, and that step can go.
+the rail reached across the gas module. With the shorter rails, the door can arrive already on the process module.
 
 ## Where the door is, and why it slides
 
@@ -118,6 +118,10 @@ and the numbers are in [`out/options.json`](out/options.json).
 - **E-stops when the door is open:** in A and E–I, the open door covers the guard's right-side E-stop, as it does
   today, and the rack's and the gas module's E-stops stay in reach. Option I leaves that as it was.
 - **The reservoir and plate paths** (x -109 to -71 and x ±150 through the opening) are clear in every option.
+- **The pump and the wall.** The pump stands at the back of the gas module (y 1 to 280), well behind the door's plane
+  (y -272.5). The west wall is at x 1,600 in the machine frame, 610 mm past the gas module's far end. No option comes
+  near either. What does sit in the door's way is the gas module's E-stop box, out in front at x 870–940: the old rail
+  ended 150 mm short of it, and the open door now ends 165 mm short of it.
 
 ## The change (option I)
 
@@ -156,7 +160,8 @@ free end 2.4 mm, and the tubes see 25 MPa. Any play of the wheels in the slot co
   them in the same plane as before. The model's lock part still carries the Omron D4JL name it had before BOM S2
   replaced it with IDEC's HS5L.
 - **Light-tightness.** The door plane (2 mm off the panels) and its 10 mm overlaps don't change.
-- **Robot.** The handle, its position and the straight 515 mm pull don't change.
+- **Robot.** The handle, its position and the straight 515 mm pull don't change. The handle is at the door's left end,
+  over the carriages, so the robot's pull goes straight into them.
 - **Moving the machine.** With the door shut, nothing is past the guard. The rails are on the guard's frame, so the
   process module moves with its door. Before, the rails crossed the gas module's front.
 
@@ -188,6 +193,9 @@ $135.0k all new.
   rails' right ends (x 310), so a stop (a T-slot end cap or a bumper in the slot) has to hold the door at 515 mm.
 - **The carriages are drawn as envelopes** (plate and wheels together). The wheels' fit in the slot, the plate's hole
   pattern and the tube-to-carriage joint are for the first build.
+- **Wheel play now shows at the lock.** The lock's actuator, on the door's free edge, is about 400 mm from the
+  nearest wheel, so the free edge moves 2–3 times the wheels' play in their slot (before, wheels at that end set it).
+  Check the HS9Z-A51's alignment tolerance against that on the first build.
 - **Machining hours** for the carriages and tubes aren't in `machining/hours.csv` (line X1).
 - **The tube price is an estimate,** not fetched.
 - **The animation still shows the long rail,** and re-rendering it is for byu-vcl.
