@@ -1,0 +1,666 @@
+"""The order list for the winter break (issue 455, Sterling's follow-ups of 2026-12-16): order now, order soon, wait.
+
+Every FT-0 and FT-1 line of ../parts.csv (L10's chiller dropped for building chilled water, the shop-labor lines left
+out), the outside-cut pieces and the stock for the pieces made in the shop (route.py's recommended mix, as
+break_plan.py lays it out), and the gauges for the shop's measurement gates. Each row gets its group, the build state
+that first needs it and the date the break plan needs it by, the stock, price and lead time read live on 2026-12-16
+(out/live-reads-2026-12-16.csv: headed Chrome on the runner, its traffic through a lab Pi on BYU's network, every
+entry checked by hand against the page text), and the date the order has to reach the vendor.
+
+Order-by dates count back over BYU receiving days (Mon-Fri; BYU's HR holiday schedule closes Dec 24-25 and Dec 31 -
+Jan 1) from the need-by date, by the high end of the row's lead time in business days (order to delivered at BYU).
+A row with any line whose lead time no page showed is due on the first order day, Dec 17, and says so. ME Orders' own
+turnaround isn't published: allow a working day for it before each date. Nothing is ordered by this script or by the
+run that wrote it; ME Orders and approvals are Sterling's.
+
+    python3 desktop-lpbf/fast-track/shop/order_list.py
+
+Writes order-now.md (next to this script) and out/order-now.csv; with --json, also /tmp/order-rows.json for checking.
+out/live-reads-2026-12-16.csv is the input: the reads, curated by hand.
+Standard library only.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import json
+import pathlib
+import sys
+from collections import defaultdict
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import break_plan as B  # noqa: E402
+import route as R  # noqa: E402
+
+FT = HERE.parent
+OUT = HERE / "out"
+D = dt.date
+FIRST_ORDER_DAY = D(2026, 12, 17)
+BREAK_END = D(2027, 1, 6)
+HOLIDAYS = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1)}
+STATES = ["S1", "S2", "FT-0", "FT-1"]
+
+# The state that first needs each parts.csv line: cad/out/progression.md ("Spend by the state that first needs each
+# parts.csv line"); lines added after it (the safety kit #412, the bench #409, #408's cabinet fixes, the cooling loop)
+# are placed here.
+STATE_OF = {}
+for _st, _ids in {
+    "S1": "L1 L2 L3 L4 L5 L5b L6 L7 L10 L11 C1 C6 E4 S2 MON4 L12 B1 B2 B3 B4 B5 B7 B8 B9 B10 S27",
+    "S2": "L8b L9 E1 S1 S5 S6 C2 C3 C4 MON6 C6b S10 S11 S25 S26 E8 L10w",
+    "FT-0": "H1 H2 H3 H4 G1 G2 G3 G4 G5 G6 G7 G8 G9 E6 M4 S3 S4 F1 P1 MON1 MON2 MON8 G10 G10b G10d MON8b C7 H2c "
+            "S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S28 B6",
+    "FT-1": "M1d M2 M3 H5 C5 E7 MON5 M1e G10c H2b H4b G1b G2b G3b F1t F1e MON1b",
+}.items():
+    for _i in _ids.split():
+        STATE_OF[_i] = _st
+# Need-by: the earliest date the break plan (break-plan.md, scenario A, expected hours) could use each state's parts:
+# S1's frame and bench go up when its pieces are done (Mon Dec 28); S2's box is cut on Jan 4; FT-0's pieces are done
+# about Jan 7 with two people; FT-1's a working week later. The approvals will likely set later dates.
+NEED_BY = {"S1": D(2026, 12, 28), "S2": D(2027, 1, 4), "FT-0": D(2027, 1, 7), "FT-1": D(2027, 1, 11)}
+
+ONE_OFFS = ["L1", "L3", "L4", "L5b", "G5"]
+FLAGGED_BY_STERLING = ["MON1", "L9", "S19", "G1b", "L8b", "M1d", "M2", "S17"]
+# Order now: Sterling's list (follow-up, 2026-12-16 21:53 UTC), then what today's reads added
+NOW = {
+    "L1": "used one-off (OCO has 1)", "L3": "used one-off ('LAST ONE')", "L4": "used one-off",
+    "L5b": "used one-off", "G5": "used one-off ('LAST ITEM AVAILABLE')",
+    "MON1": "out of stock: Digi-Key 0 (90 due Dec 28), Adafruit out", "L9": "out of stock at EKSMA",
+    "S19": "flagged on Dec 12; the agent is in stock today (the sold-out item was the dustpan)",
+    "G1b": "1-2 weeks", "L8b": "Edmund: 'CONTACT US' (not stocked)", "M1d": "Zaber's holiday closures",
+    "M2": "Zaber's holiday closures", "S17": "DENIOS: 'Ships In: On request'",
+    "C5": "Zaber's supply: order with M1d and M2", "E1": "no stock or ship date shown; the box is cut on Jan 4",
+    "H2": "AutomationDirect has 4 SL4848-VR-D; H2, H2b and H5 need 3", "H2b": "as H2", "H5": "as H2",
+    "M1e": "one cordset: 0 at Digi-Key until Jan 18", "MON2": "MCWHL7 on lead time; SM1T2 3-4 weeks",
+    "G10b": "60 business days: order now or use a stand-in",
+}
+WAIT = {
+    "M3": "the feed piston (issue 422): a rising piston may replace the hopper",
+    "H4b": "the T3 bed", "G2b": "the T3 bed", "G3b": "the T3 bed", "F1t": "the T3 bed", "F1e": "the T3 bed",
+    "MON1b": "the T3 bed",
+    "L10w": "Facilities' answers on the chilled-water tie-in (spare flow, tap point, PEX or copper, backflow)",
+    "S3": "what CB 154 already has (EHS)", "S4": "what CB 154 already has (EHS)",
+    "S20": "what CB 154 already has (EHS)", "S27": "what CB 154 already has (EHS)",
+    "S28": "what CB 154 already has (EHS)", "P1": "a glovebox free in the lab",
+    "G8": "the sample-flow test on G5 (box pressure alone may be enough)",
+    "MON5": "acoustic emission: not needed for first coupons", "C1": "a spare PC with a free PCIe slot in the lab",
+}
+DROPPED = {"L10": "dropped: the laser is cooled from the building's chilled water (Sterling, 2026-12-16), so the "
+                  "L10w loop replaces it"}
+SKIP = {"F2a", "F2b", "F2c", "F2d"}     # shop labor, not orders
+# the made pieces' outside cuts (route.py's recommended mix): what waits, and on what
+OUTSIDE_WAIT = {"MK-08a": "the feed piston (issue 422)", "MK-08b": "the feed piston (issue 422)",
+                "MK-08c": "the feed piston (issue 422)", "MK-08d": "the feed piston (issue 422)",
+                "MK-08e": "the feed piston (issue 422)", "MK-15d": "MON5 (acoustic emission)"}
+VENDOR_LEAD = {"OSH Cut": (2, 4, "standard: 'about 3 business days'; will-call pickup in Spanish Fork"),
+               "SendCutSend": (4, 7, "standard: 'ships in 2-4 business days', then free 2-3 day shipping"),
+               "Ruland": (2, 4, "stock part")}
+GAUGES = [  # tooling-bom.csv's K section: bought for this job, or on hand in most prototyping shops
+    ("K1", "Dial bore gauge 35-60 mm (Mitutoyo 511-722)", "20685A14", "buy", "MK-03's Ø40 H7 bore", "FT-0"),
+    ("K5", "Thread plug gauge M3x0.5 6H", "23585A111", "buy", "M3 tapped holes", "S1"),
+    ("K6", "Thread plug gauge M4x0.7 6H", "23585A115", "buy", "M4 tapped holes", "S1"),
+    ("K8", "Thread plug gauge M6x1 6H", "23585A121", "buy", "M6 tapped holes", "S1"),
+    ("K11", "Surface roughness comparator plate", "8555T12", "buy", "seal faces' Ra (MK-02a)", "S2"),
+    ("K2", "Outside micrometer set 0-4 in.", "5698N12", "only if 117 EB has none", "general", "S1"),
+    ("K3", "Telescoping gauge set 5/16-6 in.", "6743A38", "only if 117 EB has none", "bores", "S2"),
+    ("K12", "Test indicator 0.0001 in. (Interapid 313B-3)", "19515A53", "only if 117 EB has none", "setups", "S1"),
+]
+
+
+LATE_NAME = {"G10b": "the gas-cylinder process stand", "MON1": "the layer camera", "MON2": "the raking lights",
+             "G1b": "FT-1's argon regulator and flowmeter", "M1e": "the recoater chain's cordsets"}
+LATE_NOTE = {
+    "G10b": "Justrite says 'Usually ships in 60 business days'. Until it comes, S22's wall brackets (or a plain McMaster "
+            "stand) hold the cylinders and the gas panel goes on the wall.",
+    "MON1": "Digi-Key has 0 and expects 90 on Dec 28. If it hasn't come by FT-0, photograph the tracks off the machine.",
+    "MON2": "The LED (MCWHL7) is on lead time and SM1T2 ships from overseas. If they haven't come by FT-0, a bench lamp "
+            "can stand in for the raking light.",
+    "G1b": "Not late for FT-1 (Jan 11), but it lands after the break.",
+    "M1e": "One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.",
+}
+
+
+def bdays_back(d, n):
+    """The date n BYU receiving days before d."""
+    while n > 0:
+        d -= dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in HOLIDAYS:
+            n -= 1
+    return d
+
+
+def bdays_fwd(d, n):
+    while n > 0:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in HOLIDAYS:
+            n -= 1
+    return d
+
+
+def fmt(d):
+    return d.strftime("%a %b %-d") if d else ""
+
+
+def money(x, est=False):
+    if x is None:
+        return ""
+    s = f"${x:,.0f}" if x >= 1000 else f"${x:,.2f}"
+    return s + (" (est.)" if est else "")
+
+
+def round500(x):
+    return f"${int(round(x / 500.0)) * 500:,}"
+
+
+def fnum(x, d=None):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return d
+
+
+def load_live():
+    live = defaultdict(list)
+    for r in csv.DictReader(open(OUT / "live-reads-2026-12-16.csv", newline="")):
+        live[r["id"]].append(r)
+    return live
+
+
+def lead_of(lines):
+    """(lo, hi, unknown) over the lines that make up a row: the slowest line sets the row's lead."""
+    los, his, unknown = [], [], False
+    for x in lines:
+        lo, hi = fnum(x["lead_bd_lo"]), fnum(x["lead_bd_hi"])
+        if hi is None:
+            unknown = True
+        else:
+            los.append(lo if lo is not None else hi)
+            his.append(hi)
+    return (max(los) if los else None), (max(his) if his else None), unknown
+
+
+def build_rows(parts, live):
+    rows = []
+    for pid, r in parts.items():
+        if pid in SKIP:
+            continue
+        ft0 = r["FT0"].strip() not in ("", "0")
+        ft1 = r["FT1"].strip() not in ("", "0")
+        if not (ft0 or ft1) and pid != "L10w":
+            continue
+        if pid in DROPPED:
+            rows.append(dict(id=pid, group="dropped", item=r["item"], why=DROPPED[pid], state=STATE_OF.get(pid, "S1")))
+            continue
+        group = "now" if pid in NOW else ("wait" if pid in WAIT else "soon")
+        state = STATE_OF.get(pid, "FT-0" if ft0 else "FT-1")
+        qty = r["FT1"] if ft1 else (r["FT0"] if ft0 else "1")
+        lines = [x for x in live.get(pid, []) if x["counts"] == "1"]
+        alts = [x for x in live.get(pid, []) if x["counts"] != "1"]
+        # A row read only in part: the rest is parts.csv's estimate, with no lead time (so it is due Dec 17).
+        low = (fnum(r["unit_low"], 0) or 0) * (fnum(qty, 1) or 1)
+        read = sum(fnum(x["line_usd"], 0) for x in lines)
+        if lines and low - read > 15 and read < 0.75 * low:
+            lines = lines + [dict(id=pid, role="rest", vendor="parts.csv", part_number="the rest of the row (not read today)",
+                                  url="", qty="1", unit_usd="", line_usd=f"{low - read:.2f}", lead_bd_lo="", lead_bd_hi="",
+                                  status=f"not read today: parts.csv's estimate for the rest, {money(low - read)}",
+                                  read_utc="", counts="1", note="(est.)")]
+        lo, hi, unknown = lead_of(lines)
+        priced = [fnum(x["line_usd"]) for x in lines if fnum(x["line_usd"]) is not None]
+        est = not priced or any(fnum(x["line_usd"]) is None for x in lines) or any(
+            "(est.)" in x["note"] or "parts.csv" in x["status"] for x in lines)
+        price = sum(priced) if priced else (fnum(r["unit_low"], 0) or 0) * (fnum(qty, 1) or 1)
+        need = NEED_BY[state]
+        if group == "now" or unknown or hi is None:
+            order_by = FIRST_ORDER_DAY
+        else:
+            order_by = max(bdays_back(need, int(round(hi))), FIRST_ORDER_DAY)
+        arrive = bdays_fwd(FIRST_ORDER_DAY, int(round(hi))) if hi is not None else None
+        rows.append(dict(id=pid, group=group, why=NOW.get(pid, ""), wait_on=WAIT.get(pid, ""), item=r["item"],
+                         vendor=r["vendor"], pn=r["part_number"], url=r["url"], qty=qty, state=state, need_by=need,
+                         lead_lo=lo, lead_hi=hi, lead_unknown=unknown, order_by=order_by, arrive_if_dec17=arrive,
+                         late=bool(arrive and arrive > need), after_break=bool(arrive and arrive > BREAK_END),
+                         price=price, price_est=est, lines=lines, alts=alts))
+    order = {s: i for i, s in enumerate(STATES)}
+    rows.sort(key=lambda x: (order.get(x["state"], 9), x["id"]))
+    return rows
+
+
+def outside_rows():
+    P = B.pieces_and_hours()
+    byu = {r["id"]: r for r in R.load_csv(FT.parent / "pareto/byu-built/make_buy.csv") if r["id"].startswith("MK-")}
+    out = []
+    for pid, p in P.items():
+        if p["kind"] == "here" or pid not in byu:
+            continue
+        b = byu[pid]
+        vend = p.get("vendor") or b.get("outside_best", "").split(",")[0]
+        lo, hi, basis = VENDOR_LEAD.get(vend, (3, 7, ""))
+        st = p["state"]
+        wait = OUTSIDE_WAIT.get(pid, "the T3 bed" if st == "FT-1T3" else ("after the break (FT-1V)" if st == "FT-1V"
+                                                                           else ""))
+        out.append(dict(pid=pid, name=p["name"], state=st, vendor=vend or "?", usd=fnum(b.get("outside_usd"), 0),
+                        lo=lo, hi=hi, basis=basis, wait=wait, order_by=None if wait else FIRST_ORDER_DAY,
+                        arrive=None if wait else bdays_fwd(FIRST_ORDER_DAY, hi)))
+    order = {s: i for i, s in enumerate(B.STATES)}
+    out.sort(key=lambda x: (order.get(x["state"], 9), x["vendor"], x["pid"]))
+    return out
+
+
+def stock_rows():
+    P = B.pieces_and_hours()
+    hours = {r["pid"]: r for r in R.load_csv(FT / "fab/out/hours.csv")}
+    groups = defaultdict(list)
+    for pid, p in P.items():
+        if p["kind"] != "here" or p["state"] not in STATES or pid not in hours:
+            continue
+        h = hours[pid]
+        groups[h["stock_pn"] or h["stock"]].append((pid, p["state"], h["stock"]))
+    order = {s: i for i, s in enumerate(STATES)}
+    out = []
+    for k, v in groups.items():
+        first = min(v, key=lambda x: order[x[1]])
+        out.append(dict(stock=v[0][2], pn=k, pieces=[x[0] for x in v], state=first[1]))
+    out.sort(key=lambda x: (order[x["state"]], x["pieces"][0]))
+    return out
+
+
+def us(s):
+    """US spelling for parts.csv's own text (vendors' quotes stay as written)."""
+    for a, b in (("fibreglass", "fiberglass"), ("Fibreglass", "Fiberglass"), ("anodised", "anodized"),
+                 ("Anodised", "Anodized")):
+        s = s.replace(a, b)
+    return s
+
+
+def esc(s):
+    return str(s).replace("|", "/").replace("\n", " ")
+
+
+def lead_cell(r):
+    if r["lead_hi"] is None:
+        return "not shown"
+    lo, hi = int(r["lead_lo"]), int(r["lead_hi"])
+    s = f"{lo}-{hi}" if lo != hi else f"{hi}"
+    return s + (" (+ a line not shown)" if r["lead_unknown"] else "")
+
+
+def what_cell(r, n=2):
+    """vendor, part number and link for each line read (first n), else parts.csv's."""
+    if not r["lines"]:
+        return esc(f"{r['vendor']}: {r['pn']}")
+    out = []
+    for x in r["lines"][:n]:
+        t = esc(f"{x['vendor']}: {x['part_number']}")
+        out.append(f"[{t}]({x['url']})" if x["url"] else t)
+    if len(r["lines"]) > n:
+        out.append(f"+{len(r['lines']) - n} more")
+    return "<br>".join(out)
+
+
+def clip(s, n=150):
+    s = esc(s)
+    return s if len(s) <= n else s[:n - 1].rstrip() + "…"
+
+
+def status_cell(r, n=2):
+    if not r["lines"]:
+        return "not read"
+    out = [clip(x["status"]) for x in r["lines"][:n]]
+    rest = [x for x in r["lines"][n:] if x["role"] == "rest"]
+    if len(r["lines"]) - len(rest) > n:
+        out.append("(more lines in the CSV)")
+    out += [clip(x["status"]) for x in rest]
+    return "<br>".join(out)
+
+
+def tables(rows, outside, stock, live):
+    """The document's tables, by section."""
+    T = {}
+    by = defaultdict(list)
+    for r in rows:
+        by[r["group"]].append(r)
+    hdr = ("| id | item | vendor: part number (link) | qty | price today | stock and lead today (quoted) | lead, bd "
+           "| order by | first needed | why now |\n|---|---|---|---|---|---|---|---|---|---|")
+    md = [hdr]
+    for r in sorted(by["now"], key=lambda x: (STATES.index(x["state"]), x["id"])):
+        late = " **late**" if r["late"] else ""
+        md.append(f"| {r['id']} | {esc(us(r['item'])[:70])} | {what_cell(r)} | {r['qty']} | "
+                  f"{money(r['price'], r['price_est'])} | {status_cell(r)} | {lead_cell(r)} | {fmt(r['order_by'])} | "
+                  f"{r['state']}, {fmt(r['need_by'])}{late} | {esc(r['why'])} |")
+    T["now"] = "\n".join(md)
+    hdr2 = ("| id | item | vendor: part number (link) | qty | price today | stock and lead today (quoted) | lead, bd "
+            "| order by | first needed |\n|---|---|---|---|---|---|---|---|---|")
+    md = [hdr2]
+    for r in sorted(by["soon"], key=lambda x: (x["order_by"], STATES.index(x["state"]), x["id"])):
+        late = " **late**" if r["late"] else ""
+        md.append(f"| {r['id']} | {esc(us(r['item'])[:70])} | {what_cell(r)} | {r['qty']} | "
+                  f"{money(r['price'], r['price_est'])} | {status_cell(r)} | {lead_cell(r)} | {fmt(r['order_by'])} | "
+                  f"{r['state']}, {fmt(r['need_by'])}{late} |")
+    T["soon"] = "\n".join(md)
+    md = ["| decision | id | item | vendor: part number (link) | price today | stock and lead today | lead, bd | "
+          "first needed | decide by |\n|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(by["wait"], key=lambda x: (x["order_by"], x["wait_on"], x["id"])):
+        late = " (too late for the break if bought)" if r["after_break"] else ""
+        md.append(f"| {esc(r['wait_on'])} | {r['id']} | {esc(us(r['item'])[:60])} | {what_cell(r)} | "
+                  f"{money(r['price'], r['price_est'])} | {status_cell(r)} | {lead_cell(r)} | "
+                  f"{r['state']}, {fmt(r['need_by'])} | {fmt(r['order_by'])}{late} |")
+    T["wait"] = "\n".join(md)
+    md = ["| for | role | vendor: part number (link) | price | stock and lead today (quoted) | lead, bd | note |"
+          "\n|---|---|---|---|---|---|---|"]
+    for r in rows:
+        for x in r.get("alts", []):
+            t = esc(f"{x['vendor']}: {x['part_number']}")
+            lead = (f"{x['lead_bd_lo']}-{x['lead_bd_hi']}" if x["lead_bd_hi"] else "not shown")
+            md.append(f"| {r['id']} | {x['role']} | [{t}]({x['url']}) | {money(fnum(x['line_usd']))} | "
+                      f"{clip(x['status'], 200)} | {lead} | {esc(x['note'])} |")
+    T["alts"] = "\n".join(md)
+    md = ["| piece | state | vendor | price | lead, bd | order by | in hand by | waits on |\n|---|---|---|---|---|---|---|---|"]
+    for o in outside:
+        md.append(f"| {o['pid']} {esc(us(o['name'])[:55])} | {o['state']} | {o['vendor']} | {money(o['usd'])} | "
+                  f"{o['lo']}-{o['hi']} | {fmt(o['order_by']) or '-'} | {fmt(o['arrive']) or '-'} | {o['wait'] or ''} |")
+    T["outside"] = "\n".join(md)
+    md = ["| stock | part number | pieces | first needed | read today |\n|---|---|---|---|---|"]
+    for s_ in stock:
+        lv = [x for x in live.get("STOCK", []) if x["part_number"] and x["part_number"] in s_["pn"]]
+        if not lv:   # the same McMaster number read for a parts.csv row (e.g. 8489K75 for H4)
+            lv = [x for v in live.values() for x in v if x["vendor"] == "McMaster" and x["unit_usd"]
+                  and x["part_number"].split(" ")[0] in s_["pn"]][:1]
+        rd = "; ".join(f"{x['part_number']}: {x['status']}" for x in lv) or "not read (no part number chosen)"
+        md.append(f"| {esc(s_['stock'][:80])} | {esc(s_['pn'][:70])} | {', '.join(s_['pieces'])} | {s_['state']} | "
+                  f"{esc(rd)} |")
+    T["stock"] = "\n".join(md)
+    md = ["| id | gauge | McMaster | buy | for | first needed | price, stock and lead today |\n|---|---|---|---|---|---|---|"]
+    for g in GAUGES:
+        lv = live.get(g[0], [])
+        st = "; ".join(x["status"] for x in lv) or "not read"
+        md.append(f"| {g[0]} | {g[1]} | [{g[2]}](https://www.mcmaster.com/{g[2]}/) | {g[3]} | {g[4]} | {g[5]} | "
+                  f"{esc(st)} |")
+    T["gauges"] = "\n".join(md)
+    return T
+
+
+HOLIDAY_TABLE = """| who | closed | cut-offs and lead times (as the page says) | source (read UTC, Dec 16) |
+|---|---|---|---|
+| BYU | Dec 24-25 and Dec 31 - Jan 1 (HR holiday schedule); Mail Services closed the same days | Purchasing: Workday requisitions "approximately 10 days"; P-card "Per-transaction limit: Up to $3,500" | [HR](https://hrs.byu.edu/holiday-schedule), [Purchasing](https://purchasing.byu.edu/encumbrances), [P-cards](https://purchasing.byu.edu/purchasing-cards), [Mail](https://print-mail.byu.edu/mail) (21:53-22:02) |
+| OSH Cut (Spanish Fork) | not stated; shop 8 AM-4 PM MT, Mon-Fri | standard "about 3 business days", "as quick as 1 business day"; Priority Rush next day; will-call pickup | [oshcut.com](https://www.oshcut.com/), [FAQ](https://www.oshcut.com/faq) (21:54-22:01) |
+| SendCutSend | not stated | "Cutoff time: 12:00 PM PT, Monday-Friday"; Standard ships in 2-4 business days, Fast 1-3, Faster 1-2 + overnight, Fastest within 24 h; free 2-3 day shipping up to 19 lb | [processing](https://sendcutsend.com/sendcutsend-processing-times/), [shipping](https://sendcutsend.com/shipping/) (21:54-22:02) |
+| Xometry | not stated | to receive by 12/31: CNC and sheet metal order by 12/9 (passed), metal 3D printing 12/10, sheet cutting 12/16, plastic 3D printing 12/18 | [holiday page](https://www.xometry.com/holiday-promotion/) (21:53) |
+| Zaber | Dec 25, Dec 28, Jan 1; "limited service from Dec 24 - Jan 1" | "lead times may be longer than advertised until Jan 4, 2027"; product pages "Lead Time: 1-5 Days" | [zaber.com/products](https://www.zaber.com/products) (21:56; on every Zaber page read at 22:05) |
+| Uline | Dec 24 and Dec 25 (the 2026 list) | ships the same day if ordered by 6 PM local branch time, Mon-Fri; "No orders will be shipped or delivered on closed days" | [FAQ 91](https://www.uline.com/CustomerService/ULINE_FAQ_Ans?FAQ_ID=91), [FAQ 18](https://www.uline.com/CustomerService/ULINE_FAQ_Ans?FAQ_ID=18) (21:55-22:01) |
+| 80/20 | not stated | cut-to-length 2-5 processing days; 7-10 with end taps, counterbores or other machining; black anodize adds 6-8 | [shipping information](https://8020.net/shipping-information) (third pass, 22:40) |
+| UPS | no pickup or delivery Dec 25 and Jan 1; Dec 31 Air delivery only | for delivery by Dec 24: 3 Day Select ship by Dec 21, 2nd Day Air Dec 22, Next Day Air Dec 23; Ground: "check ups.com/ctc" | [year-end schedule (PDF)](https://assets.ups.com/adobe/assets/urn:aaid:aem:e8548535-8096-4fa9-9cef-2b81aef7c26c/original/as/year-end-holiday-schedule-us-en.pdf) (21:56) |
+| USPS | Dec 25 and Jan 1 | for delivery before Dec 25: Ground Advantage send by Dec 17, Priority Mail Dec 18, Priority Mail Express Dec 19 | [holiday shipping dates](https://www.usps.com/holiday/holiday-shipping-dates.htm) (21:56) |
+| not readable today | FedEx (access denied), Thorlabs, Digi-Key and McMaster (no holiday page found), Global Industrial (403) | | |"""
+
+
+def write_doc(rows, outside, live, T):
+    by = defaultdict(list)
+    for r in rows:
+        by[r["group"]].append(r)
+    tot = {g: sum(r.get("price") or 0 for r in v) for g, v in by.items()}
+    oneoff = sum(r["price"] for r in by["now"] if r["id"] in ONE_OFFS)
+    late = [r for r in rows if r["group"] in ("now", "soon") and r["after_break"]]
+    out_break = sum(o["usd"] for o in outside if not o["wait"])
+    out_wait = sum(o["usd"] for o in outside if o["wait"])
+    tight = defaultdict(list)
+    for r in rows:
+        if r["group"] in ("now", "soon") and r["late"] and not r["after_break"]:
+            tight[r["state"]].append(r)
+    tight_lines = "\n".join(
+        f"  - {st} ({fmt(NEED_BY[st])}): " + ", ".join(f"{r['id']} ({fmt(r['arrive_if_dec17'])})"
+                                                    for r in sorted(v, key=lambda x: (x["arrive_if_dec17"], x["id"])))
+        for st, v in sorted(tight.items(), key=lambda kv: STATES.index(kv[0])))
+    soon_dates = defaultdict(list)
+    for r in by["soon"]:
+        soon_dates[r["order_by"]].append(r["id"])
+    soon_lines = "\n".join(f"  - **{fmt(d)}:** {', '.join(v)}" for d, v in sorted(soon_dates.items()))
+    late_lines = "\n".join(f"  - **{r['id']}** ({LATE_NAME.get(r['id'], esc(r['item'][:50]))}): in hand about "
+                           f"{fmt(r['arrive_if_dec17'])} at the high end of today's lead, against {r['state']}'s "
+                           f"{fmt(r['need_by'])}. {LATE_NOTE.get(r['id'], '')}".rstrip() for r in late)
+    utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"])
+    t0, t1 = utc[0], utc[-1]
+    mt = lambda t: f"{int(t[:2]) - 7 - 12}:{t[3:]}"   # UTC to Mountain (pm), for 19:00-23:59 UTC
+    partial = [r["id"] for r in rows if any(x["role"] == "rest" for x in r.get("lines", []))]
+    unread = [r["id"] for r in rows if r["group"] != "dropped" and (
+        not r["lines"] or all(x["status"].lower().startswith("not read") for x in r["lines"]))]
+    md = f"""# Order list for the winter break: order now, order soon, wait
+
+Issue 455, from Sterling's follow-ups of 2026-12-16. The rows were read live on Wed Dec 16, 2026, between {t0} and
+{t1} UTC ({mt(t0)}-{mt(t1)} pm Mountain), through a lab Pi on BYU's network, and each read was checked by hand
+against the page. Some rows were read only in part; section 9 lists them.
+**Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
+rounds anything over $1,000 to the nearest $500.
+
+- Files: [`out/order-now.csv`](out/order-now.csv) has one line per `parts.csv` row, with its order-by date.
+  [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) has every page read, with the quote, price, lead
+  time and read time. [`order_list.py`](order_list.py) writes both, and this file.
+- The dates come from the break schedule, [`break-plan.md`](break-plan.md).
+- "bd" means business days, from an order placed on Dec 17 to delivery at BYU.
+
+## Short answer
+
+- **Order now, on Thu Dec 17: {len(by['now'])} rows, about {round500(tot['now'])}.**
+  - The five used one-offs (L1, L3, L4, L5b, G5), about {round500(oneoff)} in all. All five are still listed today.
+    The execution plan (section 1.4) also buys a backup of each on day 0, which costs about $5,500 more (section 1a).
+  - The eight rows flagged on Dec 11-13 (MON1, L9, S19, G1b, L8b, M1d, M2, S17).
+  - Eight rows today's reads added: C5 (ships with the Zaber stages), E1 (the box; no ship date shown), H2, H2b and H5
+    (AutomationDirect has only 4 SOLO controllers for the 3 needed), M1e (one cordset is out at Digi-Key until
+    Jan 18), MON2 (the LED is on lead time) and G10b (60 business days).
+- **Order soon: {len(by['soon'])} rows, about {round500(tot['soon'])},** each by the date in section 2. Rows whose page
+  shows no lead time are due Dec 17 too.
+{soon_lines}
+- **Wait: {len(by['wait'])} rows, about {round500(tot['wait'])},** each on one decision (section 3). The biggest
+  decisions are Facilities' answers on the chilled-water tie-in (L10w, about $3,500 of parts) and the T3 bed.
+- **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
+- **Outside-cut pieces:** {money(out_break)} at OSH Cut and SendCutSend for the S1-to-FT-1 pieces, ordered Dec 17
+  (section 5). Another {money(out_wait)} waits on the feed-piston study (issue 422), MON5 and the T3 bed.
+- **Can't be in hand by Wed Jan 6, even if ordered on Dec 17:**
+{late_lines}
+  - L8b's window (#29-606) and L9's dump (EKSMA): neither page gives a date. Ask both, or buy the in-stock
+    alternatives in section 1a.
+- **In hand by Jan 6, but after the date the schedule first wants them** (marked late in sections 1 and 2; dates are
+  the high end of today's lead):
+{tight_lines}
+  - The 80/20 cut lengths are the slowest of these (5-10 bd). Order them cut only on Dec 17, and tap the ends in the
+    shop. The schedule assembles the bench and frame as the parts land.
+- **Paying:**
+  - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at $2,100, plus $300-600 of freight.
+  - The Zaber order is about $6,000, over that limit. It needs a Workday requisition ("approximately 10 days",
+    BYU Purchasing), or whatever ME Orders allows. Over the break that can make the stages the slowest part of
+    FT-1, so start it on Dec 17.
+  - Don't split one purchase to fit under the limit; card rules generally forbid it. Ask ME Orders instead.
+
+## 1. Order now (Thu Dec 17)
+
+"Late" means the high end of today's lead time lands after the date the schedule first needs the part.
+
+{T['now']}
+
+### 1a. The used one-offs: fallbacks, and what must match
+
+| one-off | first choice (today) | next-best fallback (today) | after that |
+|---|---|---|---|
+| L1 laser | OCO M6860, $2,099.99, 1 in stock, LTL from El Paso | Houston YLR-200-SM-EOS (eBay 257041174571), $2,450, "LAST ONE", manufacturer-refurbished, 200 W | Laser Resale YLR-500-AC-Y11, $14,000 (air-cooled); a new IPG is 10-12 weeks. OCO's M6861 ($1,299.99) has a cut fiber |
+| L3 scan head | eBay 358291508540, $1,286.29 + $53.73, "LAST ONE", Dec 18-22 | eBay 403846449609, $1,200, free delivery "before Christmas" | eBay 178238338055, $1,571.87 + $71.49, "4 available" |
+| L4 f-theta lens | eBay 298724791756, $539.99, Dec 19-23, 30-day warranty | eBay 267580930595 (the same LINOS lens), $299.99, "LAST ONE" | Edmund #15-182 (new, M85 x 1, f = 254 mm), $856.95, "CLEARANCE 2 In Stock"; Digi-Key's new LINOS, $1,821.92, last-time buy Dec 23, due Jan 13 |
+| L5b RTC4 card | eBay 366737163447, now $340, Dec 21-29 | eBay 157071393653, RTC4 V1.1, $605.50, "More than 10 available"; check PCIe before buying | eBay 358030746607, RTC5 PCIe, $1,499.99 + $20.56, "Last one"; needs SCANLAB's XY2-100 converter (quote) |
+| G5 trace O2 analyzer | eBay 327057111430, $650 + $27.65, "LAST ITEM AVAILABLE", by Dec 26 | eBay 267812014705, Teledyne 3190, $779, "Last one", Dec 21-29 | OCO's Teledyne 316RAI20-2, $2,637.45 (execution plan, Dec 12; not re-read); a new Series 3000, $5,620 |
+
+**What must match:**
+
+- **The scan chain: L3, L5b, L7, L6 and C1.**
+  - The hurrySCAN 25 (L3) takes XY2-100 commands. The RTC4 PCIe (L5b) drives XY2-100 natively, over L7's DB-25 cable.
+  - The head runs on L6's ±15 V.
+  - The card needs a Windows PC with a free PCIe slot (C1).
+  - The RTC5 fallback has an SL2-100 head port, so it needs SCANLAB's XY2-100 converter. The RTC4 V1.1 fallback may be a
+    PCI card, which needs a PCI slot.
+  - Buy the head and the card together, and test them as a pair inside both return windows.
+- **The lens and the head: L4 and L3.**
+  - L4 screws onto the head's M85 x 1 thread, and its f = 254 mm sets the field and the spot.
+  - Every fallback listed (the second LINOS, Edmund #15-182 and Thorlabs FTH254-1064) is M85 x 1, f = 254 mm, 1064 nm.
+  - Measure the head's own objective with the guide laser first: if it is near 254 mm, the lens is the spare.
+- **The laser and its services: L1, L10w and the circuit.**
+  - M6860's photos show a collimator on the fiber, and IPG ships its single-mode lasers up to 400 W with a 5 mm one
+    fixed to the fiber. The 25 mm head takes that beam. Read the label on arrival.
+  - The 200 W backup must come with its own collimator; otherwise IPG's D25 is quote-only, 2-6 weeks.
+  - L1 is water-cooled, so it needs the L10w loop, and it needs a 200-240 V circuit. Both are Facilities' work.
+  - OCO's 30-day guarantee runs from delivery. If the laser arrives about Dec 22-30, it has to be fired by about Jan 21-29.
+- **The O2 analyzer and its pump: G5 and G8.** The PMP-24 (G8) is an Alpha Omega accessory for the Series 3000 (G5).
+  With the Teledyne fallback, G8 doesn't apply.
+
+The execution plan (section 1.4) buys the backup of each single point of failure on day 0, since calendar time is the
+constraint:
+
+| one-off | backup | price |
+|---|---|---|
+| L1 | YLR-200-SM-EOS | $2,450 |
+| L3 | second head | $1,200 |
+| L4 | second lens | $299.99 |
+| L5b | second card, once confirmed PCIe | $605.50 |
+| G5 | Teledyne 3190 | $779 |
+
+At today's prices that adds about $5,500.
+
+The other rows' fallbacks and alternatives read today:
+
+{T['alts']}
+
+## 2. Order soon
+
+Sorted by order-by date. "Late" means the high end of today's lead time lands after the schedule first needs the part.
+The S1 rows due Dec 28 are the tightest, so order them first.
+
+{T['soon']}
+
+## 3. Wait: each row hangs on one decision
+
+{T['wait']}
+
+The 208/240 V circuit for the laser is still open with Facilities. It isn't an order, but it gates L1's first emission
+inside its 30-day guarantee.
+
+## 4. Dropped
+
+- **L10, the recirculating chiller.** The laser is cooled from the building's chilled water (Sterling, 2026-12-16).
+  The L10w loop (`cooling/parts-loop.csv`) replaces it and waits on Facilities (section 3).
+
+## 5. Outside-cut pieces
+
+These are the pieces the shop plan (PR 466's recommended mix) sends out. Prices are the standard-lead quotes in
+`../../pareto/byu-built/make_buy.csv`. Order them with the S1 parts on Dec 17. OSH Cut is in Spanish Fork, and its
+will-call pickup saves the shipping days. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed,
+so it is no fallback for these.
+
+{T['outside']}
+
+## 6. Stock for the pieces made in the shop
+
+Order this from McMaster on Dec 17, so it is in hand by Mon Dec 21, as the schedule assumes. Every McMaster page read
+today said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
+them on McMaster's 6061 bar and plate pages, which list cut lengths.
+
+{T['stock']}
+
+## 7. Gauges for the shop's checks
+
+From `../../tooling-bom.csv`. The thread gauges are needed from the first tapped holes (S1, Dec 22), and the bore gauge
+for MK-03 (FT-0).
+
+{T['gauges']}
+
+## 8. Holiday closures and shipping cut-offs
+
+The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec 21-23, Dec 28-30 and Jan 4-6.
+
+{HOLIDAY_TABLE}
+
+## 9. Method and caveats
+
+- **How the pages were read.**
+  - Through a lab Pi on BYU's network: headed Chrome on the runner, its traffic sent through the Pi, and the page text
+    read over DevTools. No account was signed in anywhere, and nothing was bought.
+  - The passes until 22:37 UTC typed each URL into the address bar. On McMaster pages that were still loading, the
+    address bar sometimes didn't take the keystrokes, and the typed URL went into the page's quantity box instead.
+    That put items on McMaster's anonymous order pad 11 times (G1, G4, G10c twice, S1, S5, K2, K5, K8, K12 and a
+    stock tube). No account was signed in and checkout was never opened, so nothing was ordered. The reader was
+    stopped, McMaster's site data was cleared, and the last pass (22:38-22:41 UTC) loaded pages over DevTools only,
+    with no typing and no clicks.
+  - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
+    moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
+- **Every read was checked by hand against the page text.** That check caught four false readings:
+  - Thorlabs pages carry a hidden "3-4 weeks" transfer note on every item. LG1 and LSS10N say "Available Today".
+  - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
+  - Edmund's window page lists an in-stock clamp. The window itself says "CONTACT US".
+  - S19's "Sold out" on Dec 12 was the kit's dustpan, not the Class D agent, which is "1-3 business days" today.
+- **How lead times are counted** (business days from an order on Dec 17 to delivery at BYU; BYU receiving days skip
+  weekends and Dec 24-25 and Dec 31 - Jan 1):
+  - McMaster "Delivers tomorrow" and AutomationDirect's "FREE Delivery Fri, Dec 18": 1-2 bd.
+  - In stock at Digi-Key, Thorlabs ("Available Today"), Uline ("SHIPS TODAY"), TRC, L-com or Kele: 2-4 bd.
+  - eBay: the page's own delivery window.
+  - Zaber: 1-5 days plus customs from Canada and the holiday closures, so 3-10 bd.
+  - 80/20: 2-5 processing days for cut-to-length, plus ground shipping, so 5-10 bd. Order the lengths cut only and tap
+    the ends in the shop: end taps put an order on the 7-10 day machining schedule.
+  - Thorlabs "In Stock Overseas": 17-25 bd.
+  - Pages with no stock or lead text: "not shown", and the row is due Dec 17.
+- **Need-by dates are the shop's, not the approvals'.**
+  - They are when the break plan could first use each state's parts: S1 on Mon Dec 28, S2 on Mon Jan 4, FT-0 on Thu
+    Jan 7 and FT-1 on Mon Jan 11.
+  - The approvals (the LSO, EHS, and Facilities' circuit and tie-in) will likely set later dates for the laser work.
+  - Ordering to the shop's dates keeps parts from being what holds the build up.
+- **Rows read only in part ({len(partial)}):** {", ".join(partial)}. The part not read is priced at `parts.csv`'s
+  estimate, marked "(est.)", and has no lead time, so these rows are due Dec 17.
+- **Rows not read at all ({len(unread)}):** {", ".join(unread) or "none"}. Most have no part chosen yet (B3, B4 and
+  M4 are McMaster hardware or stock, which delivers in a day or two). G2 and G2b are calls to the gas supplier, F1e
+  is a wire-EDM quote, and M3 waits on the feed-piston decision. Their prices are `parts.csv`'s estimates.
+"""
+    (HERE / "order-now.md").write_text(md)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    parts = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv"))}
+    live = load_live()
+    rows = build_rows(parts, live)
+    outside, stock = outside_rows(), stock_rows()
+    if "--json" in sys.argv:   # every row with its lines, for checking (not committed)
+        json.dump([{k: (v.isoformat() if isinstance(v, D) else v) for k, v in r.items()} for r in rows],
+                  open("/tmp/order-rows.json", "w"), indent=1, default=str)
+    with open(OUT / "order-now.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["group", "id", "item", "vendor", "part_number", "url", "qty", "price_today_usd", "price_is_estimate",
+                    "stock_and_lead_today", "lead_bd_low", "lead_bd_high", "read_utc", "first_needed_state", "need_by",
+                    "order_by", "arrives_by_if_ordered_dec17", "late_for_need_by", "after_jan6", "why_now", "wait_on"])
+        for r in rows:
+            if r["group"] == "dropped":
+                w.writerow(["dropped", r["id"], r["item"]] + [""] * 6 + [r["why"]] + [""] * 11)
+                continue
+            ln = r["lines"]
+            w.writerow([r["group"], r["id"], r["item"],
+                        "; ".join(dict.fromkeys(x["vendor"] for x in ln)) or r["vendor"],
+                        "; ".join(x["part_number"] for x in ln) or r["pn"],
+                        "; ".join(x["url"] for x in ln if x["url"]) or r["url"], r["qty"], f"{r['price']:.2f}",
+                        "yes" if r["price_est"] else "", " / ".join(x["status"] for x in ln),
+                        "" if r["lead_lo"] is None else int(r["lead_lo"]),
+                        "" if r["lead_hi"] is None else int(r["lead_hi"]),
+                        "; ".join(dict.fromkeys(x["read_utc"] for x in ln)), r["state"], r["need_by"].isoformat(),
+                        r["order_by"].isoformat(), r["arrive_if_dec17"].isoformat() if r["arrive_if_dec17"] else "",
+                        "yes" if r["late"] else "", "yes" if r["after_break"] else "", r["why"], r["wait_on"]])
+    T = tables(rows, outside, stock, live)
+    write_doc(rows, outside, live, T)
+    n, tot = defaultdict(int), defaultdict(float)
+    for r in rows:
+        n[r["group"]] += 1
+        tot[r["group"]] += r.get("price") or 0
+    print("rows:", dict(n), "totals:", {k: round(v) for k, v in tot.items()})
+    print("outside (break):", round(sum(o["usd"] for o in outside if not o["wait"]), 2),
+          "waiting:", round(sum(o["usd"] for o in outside if o["wait"]), 2))
+    for r in rows:
+        if r["group"] != "dropped" and (r["late"] or r["after_break"]):
+            print(f"late: {r['id']:5} {r['group']:4} arrives {r['arrive_if_dec17']} need {r['need_by']} "
+                  f"after-break={r['after_break']}")
+        if r["group"] != "dropped" and not r["lines"]:
+            print("no live line:", r["id"])
+
+
+if __name__ == "__main__":
+    main()
