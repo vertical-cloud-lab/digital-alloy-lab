@@ -905,8 +905,9 @@ Still open:
   running since 2026-12-16 08:16 and 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
   in. Also open there: how far each step's peak memory grows (about 100 MB a step on ORC, in the
   knowledge-gradient step, whose batched working set likely grows with the training sets;
-  `--chunk 2` cut it 3.5 times on a runner with the same results), and whether real CALPHAD results are as little worth per dollar as the demo file's
-  synthetic ones.
+  `--chunk 2` cut it 3.5 times on a runner and 2.3 times on ORC, where all 48 seeds repeat the
+  earlier runs step for step), and whether real CALPHAD results are as little worth per dollar
+  as the demo file's synthetic ones.
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at
