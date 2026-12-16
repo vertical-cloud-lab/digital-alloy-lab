@@ -43,7 +43,8 @@ Polished copper returns most of an IR beam: with the surface square to the beam,
 | IR fiber laser 1070 nm | 1 kW | pool | 3° | 3 mm | 4 W | 1 W |
 | IR fiber laser 1070 nm | 1 kW | pool | 5° | 3 mm | 2 W | 0 W |
 | IR fiber laser 1070 nm | 1 kW | diffuse | 0° | 0 mm | 1 W | n/a |
-| | | | tilt that clears the head for a flat mirror: 1.7° | | | |
+| IR fiber laser 1070 nm | 1 kW | pool, wide head | 0° | 0 mm | 12 W | 9 W |
+| | | | tilt that clears the head for a flat mirror: 1.7° (narrow) - 2.9° (wide) | | | |
 | Blue diode laser 450 nm | 0.5 kW | flat | 0° | 0 mm | 269 W | 269 W |
 | Blue diode laser 450 nm | 0.5 kW | flat | 0° | 3 mm | 269 W | 244 W |
 | Blue diode laser 450 nm | 0.5 kW | flat | 1° | 3 mm | 125 W | 108 W |
@@ -55,7 +56,8 @@ Polished copper returns most of an IR beam: with the surface square to the beam,
 | Blue diode laser 450 nm | 0.5 kW | pool | 3° | 3 mm | 4 W | 2 W |
 | Blue diode laser 450 nm | 0.5 kW | pool | 5° | 3 mm | 2 W | 0 W |
 | Blue diode laser 450 nm | 0.5 kW | diffuse | 0° | 0 mm | 0 W | n/a |
-| | | | tilt that clears the head for a flat mirror: 2.3° | | | |
+| Blue diode laser 450 nm | 0.5 kW | pool, wide head | 0° | 0 mm | 14 W | 11 W |
+| | | | tilt that clears the head for a flat mirror: 2.3° (narrow) - 4.3° (wide) | | | |
 | Green disk/fiber laser 515 nm | 1 kW | flat | 0° | 0 mm | 588 W | 588 W |
 | Green disk/fiber laser 515 nm | 1 kW | flat | 0° | 3 mm | 588 W | 325 W |
 | Green disk/fiber laser 515 nm | 1 kW | flat | 1° | 3 mm | 178 W | 91 W |
@@ -67,7 +69,8 @@ Polished copper returns most of an IR beam: with the surface square to the beam,
 | Green disk/fiber laser 515 nm | 1 kW | pool | 3° | 3 mm | 4 W | 0 W |
 | Green disk/fiber laser 515 nm | 1 kW | pool | 5° | 3 mm | 2 W | 0 W |
 | Green disk/fiber laser 515 nm | 1 kW | diffuse | 0° | 0 mm | 0 W | n/a |
-| | | | tilt that clears the head for a flat mirror: 1.7° | | | |
+| Green disk/fiber laser 515 nm | 1 kW | pool, wide head | 0° | 0 mm | 12 W | 5 W |
+| | | | tilt that clears the head for a flat mirror: 1.7° (narrow) - 2.9° (wide) | | | |
 
 Reading: a bare polished Cu substrate square to an IR beam can send nearly all of the power back to the fiber; a 3-5° tilt (or a rough, oxidized or grit-blasted start surface) removes the mirror return, and what is left is the convex pool's few percent. Fiber lasers need that kept below their rated back-reflection level; ask the vendor for core and cladding limits.
 

@@ -202,6 +202,21 @@ def main() -> None:
               "argon-filled enclosure, so a cobot cell uses local shielding (nozzle, trailing shield, a small "
               "tent) and not a purged room.\n")
 
+    # A4 argon per working day (estimate: 6 h of deposition, one purge a day)
+    md.append("## A4. Argon per working day (6 h of deposition and one purge, estimate)\n")
+    md.append("| Route | Process flow | Purge | Argon a day | Size-300 cylinders a day |")
+    md.append("|---|---|---|---|---|")
+    cyl = 336 * FT3
+    for name, lpm, vol in (("laser powder DED, 0.25 m³ chamber", 20.0, 0.25), ("laser powder DED, 1 m³ glovebox", 20.0, 1.0),
+                           ("arc wire DED, local shielding only", 30.0, 0.0)):
+        purge = 1.5 * vol * purge_volumes(100) if vol else 0.0
+        day = lpm / 1000 * 360 + purge
+        md.append(f"| {name} | {lpm:g} L/min | {purge:.1f} m³ to 100 ppm | {day:.1f} m³ | {day / cyl:.1f} |")
+        add("A4", f"argon a day: {name}", day, "m3", "6 h x flow + one purge to 100 ppm (x1.5); estimate")
+    md.append("")
+    md.append("A liquid cylinder (143 m³) would last 8-14 such days, which is why labs choose it, and why its place "
+              "(outside the room, or on the O2 monitor's shutoff) matters.\n")
+
     # B fume
     md.append("## B1. Fume: how much must be captured\n")
     md.append(f"Allowed escape into the room = limit x fresh air / K, with K = {MIXING_K:g} (estimate) for imperfect "

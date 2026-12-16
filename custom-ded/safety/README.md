@@ -32,9 +32,9 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
 3. **Back reflection from copper is a machine-design problem, not only a safety one.** Polished copper reflects
    0.973 of 1070 nm light (0.54 at 450 nm). Square to the beam, the return goes straight back up the head: about
    810 W onto the fiber core at 1 kW with 3 mm defocus. A 1° tilt still leaves about 225 W. The design needs a
-   head tilt of 3-5°, a rough or oxidized start surface, a power ramp at start, a return photodiode that trips the
-   laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's few
-   watts (about 4 W at 1 kW).
+   head tilt of 3-6°, a rough or oxidized start surface, a power ramp at start, a return photodiode that trips the
+   laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's
+   return: about 4-12 W into the head at 1 kW IR, and 4-14 W at 500 W blue.
 4. **Nickel-bearing fume decides the exhaust.** CuNi and NAB fume carries nickel, which NIOSH treats as a
    carcinogen with a REL of 0.015 mg/m³. Against the REL, every route needs about 97-99.9 % of its fume caught at
    the source: 99.6-99.9 % for CuNi 70/30. Room ventilation alone can't do it ([`gas_fume.py`](gas_fume.py)).
@@ -66,12 +66,12 @@ room's glovebox, vacuum and Class D extinguisher can be shared.
 
 | Route | What it needs to be safe in CB 154 | Equipment | Facility and approval | Total |
 |---|---|---|---|---|
-| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,000-51,000 | $5,500-32,000 | $20,500-83,000 |
-| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $14,500-51,000 | $5,500-32,000 | $20,000-83,000 |
-| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $33,000-86,000 | $5,500-32,000 | $38,500-118,000 |
-| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-26,000 | $7,500-42,000 | $15,500-68,000 |
-| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $9,000-26,000 | $7,500-42,000 | $16,500-68,000 |
-| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-49,500 | $7,500-42,000 | $19,000-91,500 |
+| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,500-51,500 | $5,500-32,000 | $21,000-83,500 |
+| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $15,000-51,500 | $5,500-32,000 | $20,500-83,500 |
+| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $33,500-86,500 | $5,500-32,000 | $39,000-118,500 |
+| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-26,500 | $7,500-42,000 | $15,500-68,500 |
+| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $9,000-26,500 | $7,500-42,000 | $16,500-68,500 |
+| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-50,000 | $7,500-42,000 | $19,000-92,000 |
 
 **What drives the ranges:**
 - **The approval and the duct.** The field evaluation ($2,500-20,000) and the exhaust duct ($3,000-12,000) are
@@ -95,7 +95,7 @@ Severity: **H** = can kill, blind or burn down the room; **M** = serious injury 
 | 1 | Direct beam and mirror return off copper (NHZ 22-264 m) | laser | H | Class 1 enclosure, interlocks, no line of sight; camera viewing | $3,000-8,000 box (LZ-01) or $20,000-40,000 cell (LZ-02); $1,500-3,500 interlocks (LZ-04) |
 | 2 | Glints off the convex pool and powder (NHZ 0.5-12.5 m) | laser | H | Rated windows or camera; eyewear for service | $250-1,500 (LZ-03); $360-870 eyewear (LZ-06/07) |
 | 3 | Wrong-wavelength eyewear (IR glasses at 450 nm) | blue, green | H | Eyewear labeled for each wavelength; no IR glasses where blue runs | in LZ-07 |
-| 4 | Back reflection into the fiber and head (up to ~0.97 P on flat Cu) | laser (IR worst) | M (machine), H if the fiber burns open | 3-5° tilt, rough start surface, power ramp, return photodiode trip, laser's back-reflection option | $500-1,500 (LZ-08) + vendor option |
+| 4 | Back reflection into the fiber and head (up to ~0.97 P on flat Cu) | laser (IR worst) | M (machine), H if the fiber burns open | 3-6° tilt, rough start surface, power ramp, return photodiode trip, laser's back-reflection option | $500-1,500 (LZ-08) + vendor option |
 | 5 | Fire from the beam (≥10 W/cm² out to 2.7 m at 1 kW) and hot spatter | laser, arc | H | All-metal enclosure, nothing combustible inside, thermal switches, Class D and ABC extinguishers, hot-work rules | $200-500 (LZ-11), $0-920 (PW-03) |
 | 6 | Skin burns from the direct beam (skin NHZ 5-10 m at 1 kW IR / 500 W blue) | laser | M | Enclosure; no hands in the cell with the beam armed | in LZ-01/04 |
 | 7 | Arc UV, blue light and IR (eyes, skin) | arc, PTA | M | Enclosure windows shade 10-12, screens, helmets | $3,000-11,000 (AR-01/02/03) |
@@ -108,6 +108,7 @@ Severity: **H** = can kill, blind or burn down the room; **M** = serious injury 
 | 14 | Beryllium (BeCu feedstock) | all | H | Prohibited in CB 154 (PR 245 survey section 8) | $0 |
 | 15 | Hot parts and build plates | all | L | Gloves, hot-surface labels, cool-down before opening | in AR-07 |
 | 16 | Code status of a lab-built machine (IFC 2024 section 319) | all | (admin) | Field evaluation, operational permit | $2,500-20,000 (AP-01) |
+| 17 | Chilled-water leak onto the laser, welding source or wiring | all | M | Drip trays, a leak sensor wired into the interlock, hoses routed below electrical parts | $200-500 (EL-01) |
 
 ## 1. Laser (ANSI Z136.1-2022, Z136.9)
 
@@ -170,8 +171,8 @@ brackets. Ranges run from a wide head (cone 0.10-0.15 rad) to a narrow one (0.06
   replace the enclosure.
 - **Why IR eyewear does not protect at 450 nm.** Eyewear for 1070 nm uses an absorber whose band sits in the near
   IR, and it is made to pass visible light so the wearer can see. LG1, for example, transmits 59 % of visible
-  light (desktop-lpbf safety kit). At 450 nm its OD is close to zero, so a blue beam passes through as if no
-  glasses were worn. Blue eyewear is an orange filter rated at 445-455 nm, and green eyewear is a red or magenta
+  light (desktop-lpbf safety kit). It has no rated OD at 450 nm or 515 nm, and a lens that passes most visible
+  light can't hold back a beam that needs OD 6. A blue beam goes through it nearly as if no glasses were worn. Blue eyewear is an orange filter rated at 445-455 nm, and green eyewear is a red or magenta
   filter rated at 515-532 nm. If both sources share the room, use dual-rated filters, which pass less light. In
   any case the label must name every wavelength in use.
 
@@ -191,6 +192,14 @@ distance it sits from the pool. Values for a window 0.3 m away:
   plastic window holds hundreds of W/cm² for long.
 - **Use a camera instead.** A melt-pool camera behind a small rated window (OD 6+ at the process wavelength) is
   cheaper than a large window and lets nobody look in during the process (LZ-03).
+- **Window materials.** Each kind has a different job:
+  - absorbing polycarbonate or acrylic: cheap, but with a low damage threshold, so only for glints and diffuse
+    light. Phillips Safety's HT-YAG acrylic is OD 6+ at 1064 nm for $1.58-3.15 per square inch
+    ([Phillips](https://phillips-safety.com/shop/laser/laser-safety-windows/acrylic-laser-window/ht-yag-laser-protective-acrylic-sheet-pale-green/));
+  - absorbing or coated glass filters: they take more heat (estimate);
+  - a clear sacrificial cover on the process side, which keeps spatter and condensate off the filter and is
+    swapped when it fogs (estimate);
+  - a steel shutter for anything the robot could aim at.
 - **One window for both IR and blue.** Laservision's gold polycarbonate window LV-LSW-P5P21 (12 x 12 in, $246)
   is rated OD 10+ at 180-460 nm, OD 9+ at 1055-1065 nm and OD 8+ at 1065-1075 nm
   ([Newport](https://www.newport.com/p/LV-LSW-P5P21-12X12)). That covers both the blue and the IR route for
@@ -202,7 +211,7 @@ distance it sits from the pool. Values for a window 0.3 m away:
 - **Class 1 enclosure (recommended for every laser route).** The beam stays inside an interlocked housing, and
   nothing above the Class 1 limit can get out. In normal operation the room is not a laser-controlled area, and
   the atomizer and LPBF work can go on beside it. 21 CFR 1040.10(f) lists the engineering features for a Class 4
-  product:
+  product. It binds manufacturers, and a lab-built machine should copy it anyway:
   - an interlock on each removable part of the housing;
   - a remote interlock connector;
   - key control;
@@ -248,7 +257,7 @@ and how much is imaged back onto the fiber core.
 | same, 3 mm defocus | 973 W | 809 W |
 | tilted 1°, 3 mm defocus | 295 W | 225 W |
 | tilted 3° or more | 0 W (it misses the cone) | 0 W |
-| convex pool, 15 % into 10°, square | 4 W | 3-4 W |
+| convex pool, 15 % into 10°, square (narrow / wide head) | 4 / 12 W | 4 / 9 W |
 | diffuse | about 1 W | small |
 
 - **The worst case is a flat surface square to the beam.** A cold, polished copper substrate at first light, or a
@@ -256,8 +265,9 @@ and how much is imaged back onto the fiber core.
 - **Blue and green.** At 500 W blue the flat case returns 269 W, because copper reflects less at 450 nm. Diode
   lasers have no gain fiber to amplify the return, but the connector and fiber end still absorb it (estimate).
 - **What the design must add:**
-  1. **Tilt.** Tilt the head (or the part) 3-5° from normal to the surface. The script's minimum is 1.7-2.3° for
-     the beam cone alone; real heads have larger clear apertures and a nozzle that re-reflects light.
+  1. **Tilt.** Tilt the head (or the part) 3-6° from normal to the surface. The tilt must at least equal the
+     head's focusing half-angle: 1.7-2.9° for the IR heads modeled, and 2.3-4.3° for the blue ones. Real heads
+     have larger clear apertures and a nozzle that re-reflects light, so add margin.
   2. **Start surface.** Start on a grit-blasted, oxidized or steel start tab, never on polished copper.
   3. **Power ramp.** Ramp power over the first 50-200 ms while the pool forms (estimate), and skip full-power
      dwells on smooth tracks.
@@ -270,6 +280,14 @@ and how much is imaged back onto the fiber core.
      ([IPG](https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers)) but
      publishes no limit. The LPBF fast track also proposed asking IPG for these limits (`desktop-lpbf` notes).
   6. **Cooling.** Water-cool the fiber connector and the nozzle; they take the cladding and stray return.
+- **What fiber lasers usually offer (general vendor practice, estimate; confirm per model):**
+  - an internal return-power monitor that shuts the laser down above a threshold;
+  - cladding-light strippers that dump returned cladding light as heat;
+  - for single-mode or high-brightness lasers, a free-space isolator at the collimator or a fiber-to-fiber
+    coupler, which keeps the return out of the gain fiber.
+
+  None of these makes a mirror-like copper return harmless. They trip the laser or survive it, so the head-side
+  measures above are still needed.
 - **Process, not only safety.** The same physics is why IR at ≤ 1 kW struggles with pure Cu, and why blue is
   preferred for it (PR 245 survey section 2).
 
@@ -370,6 +388,11 @@ The current TLV booklet is paywalled, so EHS should confirm the values before de
 | GTAW (TIG) wire | 0.005-0.05 g/min | estimate (no metal crosses the arc) |
 | PTA | 0.01-0.10 g/min | estimate |
 
+- **Per kilogram.** CMT makes 0.92 g of fume per kg of steel wire and pulsed spray 1.5 g/kg (Keane et al. 2014).
+  The laser DED estimate is 5-20 g per kg of powder fed, and is probably conservative.
+- **Overspray.** The bigger loose mass in laser DED isn't fume. It is the powder that misses the pool, perhaps
+  20-50 % of the feed on small parts (estimate). That is 1-7 g/min of coarse, combustible, nickel-bearing powder
+  settling in the chamber. It sets the cleaning procedure (listed vacuum, PAPR) more than the exhaust does.
 - **The model.** The fume is assumed to have the alloy's composition, with Mn enriched three times (estimate). The
   room is 206 m³ at 6 air changes an hour, with a mixing factor of 5 (estimate).
 - **What it gives.** The share that must be captured at the source, at the high fume rate:
@@ -381,8 +404,8 @@ The current TLV booklet is paywalled, so EHS should confirm the values before de
 - **Laser DED.** Run in a sealed argon chamber exhausted at its purge flow (20-200 L/min, 1-7 CFM), through a
   spark arrestor and pre-filter, then HEPA, then the building exhaust.
 - **OSHA's ventilation rule for arcs in CB 154.** OSHA 1910.252(c)(2) requires mechanical ventilation when welding
-  in less than 10,000 ft³ per welder, or under a ceiling lower than 16 ft. CB 154 is about 7,300 ft³ under a
-  ~9 ft ceiling, so it applies. The rule asks for 2,000 CFM per welder unless local exhaust hoods or booths per
+  in less than 10,000 ft³ per welder, or under a ceiling lower than 16 ft. CB 154 is about 7,300 ft³ under an
+  assumed 9 ft ceiling, so it applies; any ceiling under 16 ft would trigger it anyway. The rule asks for 2,000 CFM per welder unless local exhaust hoods or booths per
   (c)(3) are used, so local exhaust it is.
 - **Arc DED on the gantry.** Use a ventilated enclosure with at least 100 fpm inflow through its openings
   (54-216 CFM for 0.05-0.2 m² of openings, OSHA 1910.252(c)(3)(ii)). Add torch-mounted extraction.
@@ -444,6 +467,12 @@ gets no dilution credit.
 - **Purge gas per chamber.** A 1 m³ glovebox takes about 11.5 m³ of argon to reach 100 ppm O₂ (1.5 x ln(C0/C)
   volumes), which is more than one size-300 cylinder. A powder-DED chamber should therefore be as small as the
   part allows (0.25 m³ takes 2.9 m³ of argon).
+  - **Daily use** (6 h of deposition plus one purge, estimate):
+    - laser DED in a 0.25 m³ chamber: 10.1 m³ of argon, about 1.1 size-300 cylinders a day;
+    - in a 1 m³ glovebox: 18.7 m³, about 2.0 cylinders a day;
+    - arc DED with local shielding: 10.8 m³, about 1.1 cylinders a day.
+
+    A 180 L liquid cylinder lasts 8-14 such days (`gas_fume.py` A4).
   - **Cylinders vs a liquid cylinder.** Cylinders are the safer inventory in the room. One can't take the room
     below 19.5 %, and two take it to 19.1 %, not below 18 %. A liquid cylinder is cheaper per m³ and lasts about 15 times longer, but one
     failure could bring the room to 12 % O₂. If the lab wants liquid supply, put the liquid cylinder in a
@@ -521,7 +550,7 @@ gets no dilution credit.
      user.
    - Check the eyewear for the wavelength in use is at the door.
    - Clear combustibles out of the enclosure.
-   - Fit the start tab: rough, not polished copper. Check the head tilt.
+   - Fit the start tab: rough, not polished copper. Check the head tilt (3-6°).
 3. **Loading powder.**
    - Load in the glovebox only, using bonded containers and non-sparking tools.
    - Wear nitrile gloves and a lab coat; wear a P100 if the glovebox must be opened.
