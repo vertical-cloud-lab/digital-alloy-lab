@@ -223,10 +223,10 @@ from section 3.1's columns.
 | pl_df2 | 1 | 120 | 0.1528 | 0.1832 | 0.491 | 1.20 | 0.0510 | 0.0145 | -29.2, 38.6 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 
-- **The cord takes 1.2 times what the step raised.** It digs into the chamber's top and leaves it 29 µm below the lip
+- **On a fresh chamber the cord takes 1.2 times what the step raised.** It digs into the chamber's top and leaves it 29 µm below the lip
   on average, with Sa 39 µm. Over a quarter of what it delivers (0.051 of 0.183 mm² a mm) comes from below the lip, so the
   next step starts from a dug surface. The dose per step is set by the step plus how deep the cord digs, not by the step alone.
-- Three doses in a row on the same chamber (cases d_loose and d_tapped) are still running.
+- **Layer to layer, the dose settles to the step's volume.** Three doses in a row on one chamber (1.6 mm long, no plate; case d_loose) delivered 1.11, 1.00 and 0.95 times the nominal dose, the step's volume at the fill's 0.522 packing (0.100 mm² a mm). The first sweep digs into a flat top. Later sweeps start from the dug surface, so less of each step sticks up above the lip. The first dose's extra 10–20 % doesn't persist, so the dose factor is about what the step sets. The tapped chamber's three doses (d_tapped) are still running.
 - The DF 1 cases (pl_df1 and h_df1) are still running.
 
 ### 3.3 The spread layer on the plate: chamber against hopper
@@ -450,7 +450,7 @@ same stage and protocol ftctl already drives (M2), stands 45 mm out to −x and 
 |---|---|---|---|
 | **Layer packing and evenness** (DEM, DF 2, same strip; section 3.3) | packing 0.157, coverage 32 %, holes 26 %, Sa 18.9 µm, CV along x 0.42 | 0.159, 33 %, 25 %, 19.8 µm, CV 0.37; the plate's first mm gets 0.45 of the mean | Neither: the same layer. The chamber starts thin |
 | **Does the supply's packing reach the plate?** | the pile, 0.44, loosens to 0.42 | the slab, 0.53, loosens to 0.42 within ~1.6 mm. Tapped (one run): the heap also ends at 0.42, but the layer came out denser, 0.188; second runs under way | No, for either. Tapping doesn't help |
-| **Dose** | set by the pulse, calibrated on the bench for each lot; 316L runs free and needs the shutter (#413) | set by the step plus how deep the cord digs (1.2× the raised volume). Three doses in a row: still running | Chamber: by volume, whatever the lot |
+| **Dose** | set by the pulse, calibrated on the bench for each lot; 316L runs free and needs the shutter (#413) | set by the step plus how deep the cord digs (1.2× the raised volume). Three doses in a row (loose): 1.11, 1.00 and 0.95 times the step's volume | Chamber: by volume, whatever the lot |
 | **Dose drift through a build** | none expected (fed from above) | deep powder packs under its own weight: up to +16 % mass a step by the end of a T3 build, +5 % on the Ø40 (section 3.1) | Hopper, though DF 2 covers it |
 | **Powder needed** | T3: 164 g load (~125 cm³); Ø40: ~30 cm³ (~42 g) | T3: 174 g at DF 2, 85 mm deep; Ø40: 35 g at DF 2, 25 mm deep | Neither: about what the hoppers hold |
 | **Powder wasted** | the dose's surplus over the layer goes to the overflow, to be sieved | the same at the same DF, plus what stays in the chamber and what leaks past the seal | Hopper, slightly |
