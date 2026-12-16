@@ -111,7 +111,7 @@ def s_hero(path):
     fig = L.new(None)
     img = still("hero.png")
     if img is not None:
-        bg_image(fig, img)
+        bg_image(fig, img, rect=(0.18, 0, 1, 1))           # the render's subject moved clear of the title
     fig.text(0.042, 0.88, "Back reflection on FT-1", fontsize=56, weight="semibold", color=INK, va="center")
     fig.text(0.042, 0.80, "Where the light comes back,\nand how we keep it out of the laser", fontsize=L.BODY,
              color=INK, va="top", linespacing=1.3)
@@ -386,7 +386,7 @@ def s_skim(path):
     s = J("sensitivity.json")["blasted"]
     d = J("design.json")
     fig = L.new("Trap 4: a plate with a sheen", "Simulated · surfaces are estimates · README §10.3")
-    ax = L.plain(fig.add_axes([0.30, 0.22, 0.30, 0.58]))
+    ax = L.plain(fig.add_axes([0.27, 0.22, 0.30, 0.58]))
 
     def rng(slope):
         ws = [r["worst_W"] for r in s if abs(r["rms_slope_rad"] - slope) / slope < 0.12]
@@ -413,8 +413,8 @@ def s_skim(path):
     ax.set_xticklabels(["0", "10", "20 W"])
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("watts into the core: worst · in 1 % of spots", fontsize=L.SMALL, labelpad=8)
-    fig.text(0.82, 0.70, "As drawn:", fontsize=L.SMALL, weight="semibold", color=INK, va="top")
-    fig.text(0.82, 0.64, "even matte\nRa 1.5–3 µm\nno facing marks\nno lamp\nreflection", fontsize=L.SMALL,
+    fig.text(0.79, 0.70, "As drawn:", fontsize=L.SMALL, weight="semibold", color=INK, va="top")
+    fig.text(0.79, 0.64, "even matte\nRa 1.5–3 µm\nno facing marks\nno lamp\nreflection", fontsize=L.SMALL,
              color=INK, va="top", linespacing=1.25)
     return L.save(fig, path)
 
@@ -560,8 +560,8 @@ def s_tilt1(path):
     ax.set_ylim(-12, 95)
     ax.set_aspect("equal")
     ax.add_patch(Rectangle((-55, -6), 110, 6, fc=L.METAL, ec=L.DARK, lw=1.5))
-    ax.text(0, -9, "plate", ha="center", va="top", fontsize=L.SMALL, color=INK)
-    ax.add_patch(Rectangle((-48, 0), 26, 50, fc="#f1f2f4", ec=L.DARK, lw=1.5))
+    ax.text(-57, -3, "plate", ha="right", va="center", fontsize=L.SMALL, color=INK)
+    ax.add_patch(Rectangle((-51, 0), 32, 50, fc="#f1f2f4", ec=L.DARK, lw=1.5))
     ax.text(-35, 25, "50 mm\nblock", ha="center", va="center", fontsize=L.SMALL, color=INK, linespacing=1.1)
     ax.plot([-50, 40], [50.5, 50.5], color=INK, lw=3)
     ax.text(42, 50.5, "card", va="center", fontsize=L.SMALL, color=INK)
@@ -574,7 +574,7 @@ def s_tilt1(path):
         ax.plot([xc], [50.5], "o", ms=11, color=c, mec="white", mew=1.5, zorder=5)
     ax.plot([22], [0], "o", ms=11, color=INK, mec="white", mew=1.5, zorder=5)
     ax.text(30, 4, "mark on the plate", fontsize=L.SMALL, color=INK, va="bottom")
-    ax.text(-58, 70, "angles\nexaggerated", fontsize=L.SMALL, color=INK2, va="top", linespacing=1.1)
+    ax.text(-58, 92, "angles\nexaggerated", fontsize=L.SMALL, color=INK2, va="top", linespacing=1.1)
     fig.text(0.44, 0.80, "Right way: the offset between the two\nmarks grows by 0.87 mm. Shrinks: wrong sign.",
              fontsize=L.SMALL, color=INK, va="top", linespacing=1.25)
     return L.save(fig, path)

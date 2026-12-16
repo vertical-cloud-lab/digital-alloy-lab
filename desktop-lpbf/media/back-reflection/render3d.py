@@ -122,7 +122,7 @@ def offsets(n_outer=12, n_inner=4):
     """Ray offsets (y, z) in the collimated beam at the entrance: the chief ray, a ring at the 1/e2 radius, an inner
     ring at half of it."""
     a = np.linspace(0, 2 * np.pi, n_outer, endpoint=False)
-    b = np.linspace(0, 2 * np.pi, n_inner, endpoint=False) + np.pi / n_inner
+    b = np.linspace(0, 2 * np.pi, n_inner, endpoint=False) + np.pi / max(n_inner, 1)
     return np.vstack([[0.0, 0.0], B.WC * np.c_[np.cos(a), np.sin(a)], 0.5 * B.WC * np.c_[np.cos(b), np.sin(b)]])
 
 
@@ -357,12 +357,22 @@ def collimator(cfg):
 # --------------------------------------------------------------------------------------------------------------
 # Plotting helpers
 # --------------------------------------------------------------------------------------------------------------
-def plotter():
+def plotter(box=False):
+    """White background, soft key and fill lights and a weak headlight. box: lights from the open (+x) side, one
+    above and one below the door, for looking into the build box, whose ceiling and far walls face away from the
+    usual key light."""
     p = pv.Plotter(off_screen=True, window_size=(W, H))
     p.set_background("white")
     p.enable_anti_aliasing("ssaa")
     p.enable_depth_peeling(number_of_peels=6, occlusion_ratio=0.0)
     p.remove_all_lights()
+    if box:
+        p.add_light(pv.Light(position=(900, -250, -350), focal_point=(-80, 40, 120), intensity=0.55,
+                             light_type="scene light"))
+        p.add_light(pv.Light(position=(700, 350, 900), focal_point=(-80, 40, 60), intensity=0.45,
+                             light_type="scene light"))
+        p.add_light(pv.Light(light_type="headlight", intensity=0.4))
+        return p
     p.add_light(pv.Light(position=(600, -900, 1400), focal_point=(0, 0, 150), intensity=0.75, light_type="scene light"))
     p.add_light(pv.Light(position=(-900, 300, 700), focal_point=(0, 0, 150), intensity=0.35, light_type="scene light"))
     p.add_light(pv.Light(light_type="headlight", intensity=0.35))
@@ -372,25 +382,27 @@ def plotter():
 def add(p, m, color=ALU, opacity=1.0, **kw):
     if m is None or m.n_points == 0:
         return None
+    # always smooth: the normals are split at 35 deg, so flat faces stay flat. (Flat shading renders near-black
+    # here: VTK's derivative normals under Mesa on Xvfb.)
     kw.setdefault("smooth_shading", True)
     return p.add_mesh(m, color=color, opacity=opacity, specular=kw.pop("specular", 0.25), specular_power=18,
                       ambient=kw.pop("ambient", 0.22), diffuse=kw.pop("diffuse", 0.8), **kw)
 
 
-def add_optics(p, cfg, phi, cut=None, head_op=0.08, lens_op=0.32, stack_op=1.0, tube_op=1.0, with_bed=True,
+def add_optics(p, cfg, phi, cut=None, head_op=0.14, lens_op=0.32, stack_op=1.0, tube_op=1.0, with_bed=True,
                with_input=True):
     """The optical train and the bed. cut: (normal, origin) for a cutaway of the tube and the stack."""
-    add(p, part(HEAD), HOUSING, head_op, smooth_shading=False)
+    add(p, part(HEAD), HOUSING, head_op)
     if with_input:
         add(p, part(TURRET), ALU2, 0.38)
-        add(p, part(BLOCK), ALU2, 0.22, smooth_shading=False)
+        add(p, part(BLOCK), ALU2, 0.25)
         body, lens, fiber = collimator(cfg)
         add(p, body, "#9fb3c8", 0.28)
         add(p, lens, GLASS, 0.6, specular=0.6)
         add(p, fiber, "#4d5560", 1.0)
     xm, ym, fold = mirrors(cfg, phi)
     for m in (xm, ym, fold):
-        add(p, m, "#e8ebef", 1.0, specular=0.9, diffuse=0.6)
+        add(p, m, "#e8ebef", 1.0, specular=0.9, diffuse=0.55, ambient=0.5)
     lensm = part(LENS)
     add(p, clipped(lensm, *cut) if cut else lensm, "#6f7782", lens_op)
     for k in TUBE + STACK:
@@ -567,7 +579,7 @@ def flythrough(seconds=None):
     distk = keyed(tk, [math.log(k[3]) for k in K])
     angk = keyed(tk, [k[4] for k in K])
     p = plotter()
-    add_optics(p, cfg, phi, cut=((0.0, -1.0, 0.0), (0.0, -30.0, 0.0)), head_op=0.07)
+    add_optics(p, cfg, phi, cut=((0.0, -1.0, 0.0), (0.0, -30.0, 0.0)), head_op=0.12)
     disk = ellipse_plate(F[0, -1] + nrm * 0.25, nrm, [1.0, 0.0, 0.0], 7.0, 7.0, thick=0.5)
     add(p, disk, "#eef1f5", 1.0, specular=1.0, diffuse=0.5)
     times, preview = frame_times(T)
@@ -617,7 +629,7 @@ def offset():
     d0 = B.reflect(dd, np.broadcast_to([0.0, 0.0, 1.0], dd.shape))
     R, bins = returns(cfg, F[:, -1], d0, phi)
     p = plotter()
-    add_optics(p, cfg, phi, cut=((0.0, -1.0, 0.0), (0.0, -30.0, 0.0)), head_op=0.07)
+    add_optics(p, cfg, phi, cut=((0.0, -1.0, 0.0), (0.0, -30.0, 0.0)), head_op=0.12)
     add(p, tubes(list(F), 1.0), ORANGE, 1.0, ambient=0.45)
     add(p, tubes(R, 1.4), BLUE, 1.0, ambient=0.45)
     aim_cam(p, (-60, -40, 272), (-0.55, -0.78, 0.30), 1250, angle=32)
@@ -653,6 +665,7 @@ STRAY_MAP = {
     "camera window (MK-19, FESH1000 behind it)": ["Camera_port_window"],
 }
 VMIN, VMAX = 0.5, 150.0
+BOXY = ("Box_door", "Saginaw_SCE_16EL1208SSLP", "Deck_plate")
 
 
 def seq_color(w):
@@ -676,12 +689,24 @@ def part_watts(mean_w):
     return out
 
 
+# When each part takes its color (clip seconds), timed to the stray narration's word times: "A polished plate's
+# mirror beam walks over the slide holder (7.1 s), the window's clamp ring (8.1), the beam tube (9.4) and the lens
+# nose (10.2), up to 320 watts on one part (11.2). A blasted plate (14.0) spreads about 250 watts, nearly half of it
+# onto the door (17.1) ..."
+POLISHED_AT = {"Cover_slide_holder": 7.0, "Inner_clamp_ring": 8.05, "Window_ring": 8.05,
+               "Window_retaining_flange": 8.05, "Beam_tube_centre_section": 9.3, "Beam_tube_lens_collar": 9.3,
+               "LINOS_F_Theta": 10.1}
+POLISHED_REST, BLASTED_AT, DOOR_AT = 11.2, 13.9, 17.0
+RAYS_AT = (5.0, 6.6)                        # the polished plate's reflected rays grow on "mirror beam walks over"
+
+
 def stray(seconds=None):
     cfg = B.Config(k2=0.58)
     T = seconds or scene_seconds("stray", 22.0)
     st = json.loads((BR / "out" / "stray.json").read_text())
     cases = [("polished plate", st["surfaces"]["polished k 0.58"]["mean_W"]),
              ("glass-bead-blasted plate", st["surfaces"]["blasted k 0.58"]["mean_W"])]
+    watts = [part_watts(w) for _, w in cases]
     cut = ((1.0, 0.0, 0.0), (0.0, 0.0, 0.0))          # keep x < 0: the camera looks in from +x
     names = ["Box_door", "Saginaw_SCE_16EL1208SSLP", "Cover_slide_holder", "Inner_clamp_ring", "Window_ring",
              "Window_retaining_flange", "Window_stack_screws", "Beam_tube_centre_section", "Beam_tube_lens_collar",
@@ -705,118 +730,137 @@ def stray(seconds=None):
             hit, _ = targets.ray_trace(a + d0[j] * 0.5, a + d0[j] * 600.0, first_point=True)
             b = hit if len(hit) else a + d0[j] * 320.0
             refl.append(np.vstack([a, b]))
-            inc.append(F[j, -3:])
-    p = plotter()
+            inc.append(F[j, 7:])                       # from the lens exit down to the plate
+    L_refl = max(length(P) for P in refl)
+    gray = {k: (np.array([0xd5, 0xd9, 0xde]) if k in ("Substrate_112", "Well_block_136", "Deck_plate")
+                else np.array([0xe9, 0xeb, 0xee])) / 255.0 for k in names}
+    p = plotter(box=True)
     base = {}
     for k, m in meshes.items():
-        col = "#e9ebee" if k not in ("Substrate_112", "Well_block_136", "Deck_plate") else "#d5d9de"
-        if k == "LINOS_F_Theta":
-            base[k] = add(p, m, "#e9ebee", 1.0)
+        if k in BOXY:       # big sheet parts whose tessellated walls aren't quite flat: mostly ambient, no gloss
+            base[k] = add(p, m, tuple(gray[k]), 1.0, specular=0.0, ambient=0.62, diffuse=0.42)
+        elif k in BED:      # the bed's open cut faces look into its insides: lift them
+            base[k] = add(p, m, tuple(gray[k]), 1.0, ambient=0.45, diffuse=0.6)
         else:
-            base[k] = add(p, m, col, 1.0, smooth_shading=k not in ("Box_door", "Saginaw_SCE_16EL1208SSLP"))
+            base[k] = add(p, m, tuple(gray[k]), 1.0)
     for k, m in glass.items():
         add(p, m, GLASS, 0.25, specular=0.7)
-    a_inc = add(p, tubes(inc, 0.45), ORANGE, 1.0, ambient=0.45)
-    a_ref = add(p, tubes(refl, 0.55), AQUA, 1.0, ambient=0.45)
-    set_cam(p, (300, -330, 20), (-30, -5, 150), angle=40)
-    nose_mask = np.array(meshes["LINOS_F_Theta"].points)[:, 2] < 303.0
+    add(p, tubes(inc, 0.45), ORANGE, 1.0, ambient=0.45)
+    nose = meshes["LINOS_F_Theta"]
+    nose_mask = np.array(nose.points)[:, 2] < 303.0
 
-    def paint(mean_w, mix=1.0, prev=None):
-        pw = part_watts(mean_w)
-        for k, act in base.items():
-            w = pw.get(k, 0.0)
-            if k == "LINOS_F_Theta":
-                m = meshes[k]
-                c = np.tile(np.array([0xe9, 0xeb, 0xee]) / 255.0, (m.n_points, 1))
-                cc = seq_color(w)
-                if cc is not None:
-                    c[nose_mask] = cc
-                m.point_data["rgb"] = (c * 255).astype(np.uint8)
-                p.remove_actor(act)
-                base[k] = p.add_mesh(m, scalars="rgb", rgb=True, smooth_shading=True, ambient=0.22, diffuse=0.8,
-                                     specular=0.25)
-                continue
-            cc = seq_color(w)
-            if cc is None:
-                continue
-            act.prop.color = cc
+    def target(k, case):
+        c = seq_color(watts[case].get(k, 0.0))
+        return gray[k] if c is None else np.array(c)
+
+    def color_at(k, t):
+        """Each part's color at clip time t: gray, blending into its polished color when named, then into its
+        blasted color at the switch; the door goes back to gray at the switch and takes its blasted color when the
+        narration gets to it."""
+        if t < BLASTED_AT:
+            t0 = POLISHED_AT.get(k, POLISHED_REST)
+            return gray[k] + ease((t - t0) / 0.45) * (target(k, 0) - gray[k])
+        if k == "Box_door":
+            g0 = target(k, 0) + ease((t - BLASTED_AT) / 0.4) * (gray[k] - target(k, 0))
+            return g0 + ease((t - DOOR_AT) / 0.45) * (target(k, 1) - g0)
+        return target(k, 0) + ease((t - BLASTED_AT) / 0.5) * (target(k, 1) - target(k, 0))
 
     font_l = ImageFont.truetype(str(FONT_SB), 52)
-    font_s = ImageFont.truetype(str(FONT), 48)
     legend = legend_image()
 
-    def caption(img, text, alpha=1.0):
+    def overlay(img, t):
         im = Image.fromarray(img).convert("RGBA")
         ov = Image.new("RGBA", im.size, (255, 255, 255, 0))
         d = ImageDraw.Draw(ov)
-        a = int(255 * alpha)
-        d.text((W - 96, H - 330), text, font=font_l, fill=(25, 25, 25, a), anchor="rs")
-        ov.alpha_composite(legend, (W - legend.width - 96, H - legend.height - 60))
+        if t >= RAYS_AT[0]:
+            which = 0 if t < BLASTED_AT else 1
+            t0 = RAYS_AT[0] if which == 0 else BLASTED_AT
+            a = int(255 * ease((t - t0) / 0.5))
+            d.text((96, 86), cases[which][0], font=font_l, fill=(25, 25, 25, a), anchor="lt")
+        la = ease((t - POLISHED_AT["Cover_slide_holder"]) / 0.5)
+        if la > 0:
+            lg = legend.copy()
+            lg.putalpha(lg.getchannel("A").point(lambda v: int(v * la)))
+            ov.alpha_composite(lg, (96, 180))
         return np.asarray(Image.alpha_composite(im, ov).convert("RGB"))
 
-    enc = encoder(CLIPS / "stray.mp4")
-    n = int(round(T * FPS))
-    half = T * 0.5
-    painted = None
-    K = [(0.0, (300, -330, 20), (-30, -5, 150)), (T * 0.5, (330, -250, 10), (-30, 0, 150)),
-         (T, (360, -170, 0), (-30, 5, 150))]
-    pos = keyed([k[0] for k in K], [k[1] for k in K])
-    foc = keyed([k[0] for k in K], [k[2] for k in K])
-    for i in range(n):
-        t = i / FPS
-        which = 0 if t < half else 1
-        if painted != which:
-            for k, act in base.items():                  # reset to gray, then paint this case
-                if k != "LINOS_F_Theta":
-                    act.prop.color = "#e9ebee" if k not in ("Substrate_112", "Well_block_136", "Deck_plate") \
-                        else "#d5d9de"
-            paint(cases[which][1])
-            a_ref.SetVisibility(which == 0)
-            a_inc.SetVisibility(True)
-            painted = which
-        set_cam(p, pos(t), foc(t), angle=40)
-        img = shot(p)
-        fade = min(1.0, (t - (half if which else 0.0)) / 0.6)
-        enc.stdin.write(caption(img, cases[which][0], alpha=ease(fade)).tobytes())
-    enc.stdin.close()
-    enc.wait()
+    times, preview = frame_times(T)
+    sink = Sink("stray", preview)
+    # a cutaway "dollhouse" view into the box from the open +x side, a little below the door, drifting slowly
+    K = [(0.0, (-40, 40, 150), (1.0, -0.28, -0.30), 960), (T, (-40, 40, 150), (1.0, 0.0, -0.33), 920)]
+    tk = [k[0] for k in K]
+    foc = keyed(tk, [k[1] for k in K])
+    dirk = keyed(tk, [B.unit(k[2]) for k in K])
+    distk = keyed(tk, [k[3] for k in K])
+
+    def cam(t):
+        """Camera position and focal point at t, the subject shifted 230 px right of center (the key sits left)."""
+        d, dist = B.unit(dirk(t)), float(distk(t))
+        right = B.unit(np.cross(-d, [0.0, 0.0, 1.0]))
+        f2 = foc(t) - right * 230 * 2 * dist * math.tan(math.radians(15.0)) / H
+        return f2 + dist * d, f2
+    a_ref = None
+    base = {k: act for k, act in base.items() if act is not None}   # parts wholly on the cut side (the hopper)
+    nose_act = base.pop("LINOS_F_Theta")
+    nose_rgb = None
+    for t in times:
+        for k, act in base.items():
+            act.prop.color = tuple(np.clip(color_at(k, t), 0, 1))
+        # the lens nose: only the exit face and its rim take the color
+        c = color_at("LINOS_F_Theta", t)
+        key = tuple(np.round(c, 3))
+        if key != nose_rgb:
+            rgb = np.tile(gray["LINOS_F_Theta"], (nose.n_points, 1))
+            rgb[nose_mask] = c
+            nose.point_data["rgb"] = (np.clip(rgb, 0, 1) * 255).astype(np.uint8)
+            p.remove_actor(nose_act)
+            nose_act = p.add_mesh(nose, scalars="rgb", rgb=True, smooth_shading=True, ambient=0.22, diffuse=0.8,
+                                  specular=0.25)
+            nose_rgb = key
+        if a_ref is not None:
+            p.remove_actor(a_ref)
+            a_ref = None
+        if RAYS_AT[0] <= t < BLASTED_AT:
+            L = L_refl * ease((t - RAYS_AT[0]) / (RAYS_AT[1] - RAYS_AT[0]))
+            if L > 0:
+                a_ref = add(p, tubes(cut_polys(refl, L), 0.55), AQUA, 1.0, ambient=0.45)
+        set_cam(p, *cam(t), angle=30)
+        sink.write(overlay(shot(p), t), t)
+    sink.close()
     p.close()
+    if preview:
+        return
     meta = dict(seconds=round(T, 3), k2=0.58, vmin_W=VMIN, vmax_W=VMAX, scale="log10, palette sequential blue",
-                cases={c: {k: round(v, 2) for k, v in part_watts(w).items()} for c, w in cases},
-                switch_at_s=round(half, 2), stray_map=STRAY_MAP,
+                cases={c: {k: round(v, 2) for k, v in pw.items()} for (c, _), pw in zip(cases, watts)},
+                polished_at_s=POLISHED_AT, polished_rest_at_s=POLISHED_REST, blasted_at_s=BLASTED_AT,
+                door_at_s=DOOR_AT, rays_at_s=RAYS_AT, stray_map=STRAY_MAP,
                 note="reflected rays (aqua) from a level polished plate at six blank points, traced to the first part "
                      "they hit (glass treated as thin, as run_stray.py does); shown for the polished case only")
     (CLIPS / "stray.json").write_text(json.dumps(meta, indent=1))
     print("stray.mp4", round(T, 2), "s")
 
 
-def legend_image():
-    """The color scale (mean W on each part, log) as an RGBA image, type >= 48 px."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.colors as mcolors
-    import matplotlib.pyplot as plt
-    from matplotlib import font_manager as fm
-    fm.fontManager.addfont(str(FONT))
-    fp = fm.FontProperties(fname=str(FONT))
-    cmap = mcolors.LinearSegmentedColormap.from_list("seq", SEQ)
-    fig = plt.figure(figsize=(7.2, 2.3), dpi=100)
-    fig.patch.set_alpha(0.0)
-    ax = fig.add_axes([0.04, 0.55, 0.92, 0.2])
-    norm = mcolors.LogNorm(VMIN, VMAX)
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=ax, orientation="horizontal")
-    cb.set_ticks([1, 10, 100])
-    cb.set_ticklabels(["1 W", "10 W", "100 W"])
-    cb.ax.tick_params(labelsize=34, length=0, pad=8)
-    for t in cb.ax.get_xticklabels():
-        t.set_fontproperties(fp)
-        t.set_fontsize(36)
-        t.set_color(INK)
-    cb.outline.set_visible(False)
-    ax.set_title("mean watts on each part (simulated)", fontproperties=fp, fontsize=36, color=INK, pad=12)
-    fig.canvas.draw()
-    im = Image.frombuffer("RGBA", fig.canvas.get_width_height(), fig.canvas.buffer_rgba()).copy()
-    plt.close(fig)
+def legend_image(width=480, bar_h=30):
+    """The color scale (mean W on each part, log scale) as an RGBA image: a two-line title, the ramp, and
+    1/10/100 W ticks."""
+    f_t = ImageFont.truetype(str(FONT_SB), 44)
+    f_s = ImageFont.truetype(str(FONT), 40)
+    lines = [("mean watts on each part", f_t), ("simulated, log scale", f_s)]
+    Wl = max([width + 40] + [int(f.getlength(t)) + 8 for t, f in lines])
+    im = Image.new("RGBA", (Wl, 250), (255, 255, 255, 0))
+    d = ImageDraw.Draw(im)
+    d.text((0, 0), lines[0][0], font=f_t, fill=INK, anchor="lt")
+    d.text((0, 56), lines[1][0], font=f_s, fill=INK2, anchor="lt")
+    y0 = 128
+    lo, hi = math.log10(VMIN), math.log10(VMAX)
+    for x in range(width):
+        w = 10 ** (lo + (hi - lo) * x / (width - 1))
+        c = tuple(int(255 * v) for v in seq_color(w))
+        d.line([(x, y0), (x, y0 + bar_h)], fill=c + (255,))
+    for w, lab in [(1, "1 W"), (10, "10 W"), (100, "100 W")]:
+        x = (math.log10(w) - lo) / (hi - lo) * (width - 1)
+        d.line([(x, y0 + bar_h), (x, y0 + bar_h + 10)], fill=INK, width=3)
+        d.text((x, y0 + bar_h + 16), lab, font=f_s, fill=INK, anchor="mt")
     return im
 
 
@@ -834,10 +878,13 @@ def parts_still():
                    ("Substrate_112", "#c7ccd3"), ("Well_block_136", ALU3), ("Slot_nozzle", ALU2),
                    ("PEEK_base_plate_under_the_slot", PEEK), ("Porous_strip", "#9aa1aa"),
                    ("Exhaust_collector", ALU2), ("PEEK_base_plate_under_the_exhaust", PEEK), ("Deck_plate", "#d5d9de")]:
-        add(p, clipped(part(k), *cut), col, 1.0, smooth_shading=k not in ("Box_door", "Saginaw_SCE_16EL1208SSLP"))
+        if k in BOXY:
+            add(p, clipped(part(k), *cut), col, 1.0, specular=0.0, ambient=0.62, diffuse=0.42)
+        else:
+            add(p, clipped(part(k), *cut), col, 1.0)
     for k in GLASSES + ["Camera_port_window"]:
         add(p, clipped(part(k), *cut), GLASS, 0.35, specular=0.7)
-    set_cam(p, (330, -360, 70), (-35, -10, 115), angle=40)
+    aim_cam(p, (-40, -35, 140), (0.86, -0.30, 0.42), 720, angle=30, shift_px=(160, 0))
     img = shot(p)
     Image.fromarray(img).save(STILLS / "parts.png")
 
@@ -845,15 +892,21 @@ def parts_still():
         b = part(k).bounds
         return [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2]
     ring = part("Window_ring").bounds
+    tube = part("Beam_tube_centre_section").bounds
+    hold = part("Cover_slide_holder").bounds
+    noz = part("Slot_nozzle").bounds
+    win = part("Window__").bounds
     anchors = dict(
-        o_rings=project(p, [[-49.0, -6.5, 151.0]])[0],                 # the window's seat in the ring, cut face side
-        camera_port=project(p, [center("Camera_port_window")])[0],
-        slide_holder=project(p, [[-50.0, -3.0, 128.0]])[0],
-        beam_tube=project(p, [[-46.0, -10.0, 230.0]])[0],
-        nozzle=project(p, [[-40.0, -42.0, 14.0]])[0],
+        o_rings=project(p, [[0.0, win[2] - 1.0, 0.5 * (win[4] + win[5])]])[0],   # the window's seat, cut face
+        camera_port=project(p, [[*center("Camera_port_window")[:2], part("Camera_port_ring").bounds[5]]])[0],
+        slide_holder=project(p, [[0.0, hold[2] + 4.0, 0.5 * (hold[4] + hold[5])]])[0],
+        beam_tube=project(p, [[0.0, tube[2] + 2.0, 230.0]])[0],
+        nozzle=project(p, [[0.0, 0.5 * (noz[2] + noz[3]), noz[5]]])[0],
     )
-    anchors["note"] = ("pixel (x, y) from the top left; window ring bounds z %.1f-%.1f; the stack is cut at x = 0, "
-                       "the camera looks in from +x" % (ring[4], ring[5]))
+    anchors["note"] = ("pixel (x, y) from the top left. Points on the cut face (x = 0) of the window seat (window "
+                       "ring z %.1f-%.1f; the FKM O-rings sit in this seat, not modeled), the slide holder, the beam "
+                       "tube and the slot nozzle, and the top of the camera port on the door; the camera looks in "
+                       "from +x, above the door" % (ring[4], ring[5]))
     (STILLS / "parts_anchors.json").write_text(json.dumps(anchors, indent=1))
     p.close()
     print("parts.png", anchors)
@@ -865,18 +918,18 @@ def inputblock():
     F, _, phi = forward(cfg, (12.0, 6.0), offs)
     g = geom(cfg)
     p = plotter()
-    add(p, part(HEAD), HOUSING, 0.08, smooth_shading=False)
+    add(p, part(HEAD), HOUSING, 0.14)
     add(p, part(TURRET), ALU2, 0.38)
-    add(p, part(BLOCK), ALU2, 0.22, smooth_shading=False)
+    add(p, part(BLOCK), ALU2, 0.25)
     body, lens, fiber = collimator(cfg)
     add(p, body, "#9fb3c8", 0.3)
     add(p, lens, GLASS, 0.6, specular=0.6)
     add(p, fiber, "#4d5560", 1.0)
     xm, ym, fold = mirrors(cfg, phi)
     for m in (xm, ym, fold):
-        add(p, m, "#e8ebef", 1.0, specular=0.9, diffuse=0.6)
+        add(p, m, "#e8ebef", 1.0, specular=0.9, diffuse=0.55, ambient=0.5)
     add(p, tubes([P[:7] for P in F], 0.45), ORANGE, 1.0, ambient=0.45)
-    set_cam(p, (-330, -330, 560), (-110, -60, 410), angle=34)
+    aim_cam(p, (-112, -60, 425), (-0.62, -0.62, 0.48), 560, angle=32, shift_px=(260, 0))
     Image.fromarray(shot(p)).save(STILLS / "inputblock.png")
     anchors = dict(collimator=project(p, [[g["xf"], g["cX"][1], g["zc"]]])[0],
                    port_face=project(p, [[g["xf"], g["cX"][1], g["zp"]]])[0],
@@ -892,7 +945,7 @@ def head_tilt():
     cfg = CFG
     cut = ((-1.0, 0.0, 0.0), (0.0, 0.0, 0.0))          # remove the near half (x < 0); the camera is at -x
     p = plotter()
-    add(p, clipped(part(HEAD), *cut), "#c8cdd4", 0.35, smooth_shading=False)
+    add(p, clipped(part(HEAD), *cut), HOUSING, 0.3)
     for k, col, op in [(LENS, "#6f7782", 0.55), ("Beam_tube_lens_collar", ALU2, 1.0),
                        ("Beam_tube_centre_section", ALU, 1.0), ("Window_retaining_flange", ALU2, 1.0),
                        ("Window_ring", ALU, 1.0), ("Inner_clamp_ring", ALU2, 1.0), ("Cover_slide_holder", ALU, 1.0),
@@ -905,13 +958,13 @@ def head_tilt():
     axis = pv.Line((0.0, -30.0, 0.0), (0.0, -30.0, 520.0)).tube(radius=0.9, n_sides=12)
     add(p, axis, INK, 1.0, ambient=0.6)
     p.enable_parallel_projection()
-    set_cam(p, (-1500.0, -30.0, 255.0), (0.0, -30.0, 255.0))
-    p.camera.parallel_scale = 290.0
+    set_cam(p, (-1500.0, -30.0, 240.0), (0.0, -30.0, 240.0))
+    p.camera.parallel_scale = 305.0
     Image.fromarray(shot(p)).save(STILLS / "head_tilt.png")
     anchors = dict(bed_point=project(p, [[0.0, -30.0, 0.0]])[0], seat=project(p, [[0.0, -30.0, B.FLANGE_A]])[0],
                    lens_exit=project(p, [[0.0, -30.0, B.LENS_BOT]])[0],
                    plate_center=project(p, [[0.0, 8.5, 0.0]])[0],
-                   mm_per_px=round(2 * 290.0 / H, 4),
+                   mm_per_px=round(2 * 305.0 / H, 4),
                    note="orthographic, looking along +x: screen right is -y (toward the nozzle); datum A z = %.2f"
                         % B.FLANGE_A)
     (STILLS / "head_tilt_anchors.json").write_text(json.dumps(anchors, indent=1))
