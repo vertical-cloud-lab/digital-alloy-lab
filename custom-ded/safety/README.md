@@ -211,7 +211,7 @@ distance it sits from the pool. Values for a window 0.3 m away:
 - **Class 1 enclosure (recommended for every laser route).** The beam stays inside an interlocked housing, and
   nothing above the Class 1 limit can get out. In normal operation the room is not a laser-controlled area, and
   the atomizer and LPBF work can go on beside it. 21 CFR 1040.10(f) lists the engineering features for a Class 4
-  product:
+  product. It binds manufacturers, and a lab-built machine should copy it anyway:
   - an interlock on each removable part of the housing;
   - a remote interlock connector;
   - key control;
@@ -404,8 +404,8 @@ The current TLV booklet is paywalled, so EHS should confirm the values before de
 - **Laser DED.** Run in a sealed argon chamber exhausted at its purge flow (20-200 L/min, 1-7 CFM), through a
   spark arrestor and pre-filter, then HEPA, then the building exhaust.
 - **OSHA's ventilation rule for arcs in CB 154.** OSHA 1910.252(c)(2) requires mechanical ventilation when welding
-  in less than 10,000 ft³ per welder, or under a ceiling lower than 16 ft. CB 154 is about 7,300 ft³ under a
-  ~9 ft ceiling, so it applies. The rule asks for 2,000 CFM per welder unless local exhaust hoods or booths per
+  in less than 10,000 ft³ per welder, or under a ceiling lower than 16 ft. CB 154 is about 7,300 ft³ under an
+  assumed 9 ft ceiling, so it applies; any ceiling under 16 ft would trigger it anyway. The rule asks for 2,000 CFM per welder unless local exhaust hoods or booths per
   (c)(3) are used, so local exhaust it is.
 - **Arc DED on the gantry.** Use a ventilated enclosure with at least 100 fpm inflow through its openings
   (54-216 CFM for 0.05-0.2 m² of openings, OSHA 1910.252(c)(3)(ii)). Add torch-mounted extraction.
