@@ -366,7 +366,7 @@ def simulate(run: int, scen: dict):
             second = max(start["ded"], start["lpbf"])
             staff_week = v("staff_h_week_both") if day >= second else v("staff_h_week_one")
         else:
-            staff_week = v("staff_h_week_both") if both else v("staff_h_week_one")
+            staff_week = scen.get("staff_both", v("staff_h_week_both")) if both else v("staff_h_week_one")
         staff = staff_week / 5.0
         used = 0.0
         # repairs: hands-on share of the day each machine is down
@@ -462,7 +462,7 @@ def simulate(run: int, scen: dict):
                         t["lpbf_abandoned"] += 1
                     continue
                 t["lpbf_g_used"] += comp[1]
-                char_q.append(["lpbf", tri(rch, v("char_h")), 0])
+                char_q.append(["lpbf", tri(rch, v("char_h")) * scen.get("char_scale", 1.0), 0])
                 backlog += 1
 
         # ---- DED -----------------------------------------------------------------------------------------------
@@ -518,7 +518,8 @@ def simulate(run: int, scen: dict):
                     t["usd_cons"] += v("ded_slide_usd_day") + plates * v("ded_substrate_usd_plate")
                     p_bad = par["p_fail_ded"] + v("p_machine_loss_ded")
                     for _ in range(n):
-                        char_q.append(["ded", tri(rch, v("char_h")), 1 if rd.random() < p_bad else 0])
+                        char_q.append(["ded", tri(rch, v("char_h")) * scen.get("char_scale", 1.0),
+                                       1 if rd.random() < p_bad else 0])
                     ded_since_calib += n
 
         # ---- characterization -----------------------------------------------------------------------------------
@@ -586,6 +587,10 @@ SCENARIOS = [
          lpbf=True, level="designed", interlock=False, lpbf_blend=True),
     dict(key="Bh", name="Bh. Al LPBF alone, Al runs at the high-yield case (sensitivity)", ded=False, lpbf=True,
          level="designed", interlock=False, al_regime="high"),
+    dict(key="Af", name="Af. Cu DED alone, half the characterization hours (sensitivity)", ded=True, lpbf=False,
+         level="designed", interlock=False, char_scale=0.5),
+    dict(key="C40", name="C40. Both, with 40 h a week of people (no third person; sensitivity)", ded=True, lpbf=True,
+         level="designed", interlock=True, staff_both=40.0),
     dict(key="C5", name="C5. Both, atomizer at up to 5 runs a week (sensitivity)", ded=True, lpbf=True,
          level="designed", interlock=True, atom_cap=5),
     dict(key="Acal", name="Calendar: Cu DED alone, from the order", ded=True, lpbf=False, level="designed",
@@ -730,6 +735,8 @@ def main():
              "A+": "A+. Cu DED with PR 294's reliability changes", "B+": "B+. Al LPBF with the reliability changes",
              "Bb": "Bb. LPBF on blended bought powder (sensitivity)",
              "Bh": "Bh. LPBF, every Al run at the high-yield case (sensitivity)",
+             "Af": "Af. Cu DED alone, half the characterization hours (sensitivity)",
+             "C40": "C40. Both, 40 h a week of people (sensitivity)",
              "C5": "C5. Both, atomizer up to 5 runs a week (sensitivity)",
              "Acal": "First year from the order: DED alone", "Bcal": "First year from the order: LPBF alone",
              "Ccal_L": "First year from the order: LPBF, then DED",

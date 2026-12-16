@@ -18,7 +18,7 @@ and 23:45 UTC on 2026-12-16 (section 8).
 | [`README.md`](README.md) | this note |
 | [`compare.csv`](compare.csv) | the comparison table, one row per criterion, with the basis of every cell |
 | [`twin.py`](twin.py) | the campaign twin (Monte Carlo, fixed seeds); every input sits next to its source or the label estimate |
-| [`out/twin_summary.md`](out/twin_summary.md), [`out/twin_summary.csv`](out/twin_summary.csv) | the twin's table, 14 scenarios |
+| [`out/twin_summary.md`](out/twin_summary.md), [`out/twin_summary.csv`](out/twin_summary.csv) | the twin's table, 16 scenarios |
 | [`out/reliability_check.md`](out/reliability_check.md) | PR 294's downtime model re-sampled, and the DED's version of it |
 | [`out/twin_daily_median.csv`](out/twin_daily_median.csv) | the cumulative curves behind the figure |
 | [`img/twin.png`](img/twin.png) | the figure |
@@ -117,6 +117,8 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 | B+. Al LPBF with the reliability changes | 38 (19-58) |  | 38 (19-58) | 0.89 | 3.2 | 752 (506-1,298) | 360 | 26.6 (18.9-45.3) |
 | Bb. LPBF on blended bought powder (sensitivity) | 158 (120-194) |  | 158 (120-194) | 0.00 | 4.5 | 154 (124-195) | 105 | 6.8 (6.4-7.3) |
 | Bh. LPBF, every Al run at the high-yield case (sensitivity) | 38 (21-53) |  | 38 (21-53) | 0.77 | 5.5 | 676 (478-1,106) | 338 | 24.8 (18.5-39.9) |
+| Af. Cu DED alone, half the characterization hours (sensitivity) | 788 (605-915) | 788 |  | 0.56 | 47.2 | 57 (48-71) | 23 | 2.3 (2.1-2.6) |
+| C40. Both, 40 h a week of people (sensitivity) | 293 (253-343) | 267 | 25 (11-38) | 0.90 | 20.3 | 151 (119-188) | 66 | 6.6 (5.7-7.5) |
 | C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (370-534) | 402 | 42 (22-62) | 1.40 | 29.8 | 148 (115-189) | 66 | 6.4 (5.4-7.4) |
 | First year from the order: DED alone | 170 (79-255) | 170 |  | 0.17 | 11.6 | 91 (71-125) | 33 | 4.0 (3.7-4.6) |
 | First year from the order: LPBF alone | 27 (14-40) |  | 27 (14-40) | 0.65 | 2.2 | 781 (530-1,389) | 382 | 28.4 (20.9-48.7) |
@@ -142,14 +144,17 @@ What the twin says:
    atomizer does (Bb: 158). FLAIME's 100-200 compositions in nine months
    ([project page](../../docs/index.html)) are out of reach with one atomizer lot per composition.
 2. **People, not the machine, set the DED's pace.** The DED could print about 32 pads a running day; the crew
-   characterizes about 2 a day, and 70 % of its hours go there (2.25 hours a composition, estimate). Faster
-   plate-level characterization raises the DED's count almost one for one and does nothing for the LPBF.
+   characterizes about 2 a day, and 70 % of its hours go there (1.5-3.5 hours a composition, estimate). Halving
+   those hours, say by measuring whole plates at once, lifts the DED from 506 to 788 compositions a year (Af); it
+   would do nothing for the LPBF.
 3. **Sharing costs the LPBF about a quarter of its output and the DED almost nothing** (C: 24 against 33 on the LPBF),
    because the DED's restock runs take atomizer days. Interlocking the DED with the atomizer costs nothing measurable
    (C against C2): the atomizer is hot about 2.5 hours on 2.4 days a week, and the DED is held up by people, not
    by power.
-4. **More atomizer runs move people from DED pads to aluminum lots** (C5: LPBF 42, DED 402). With a fixed crew the
-   two machines trade compositions; the third student in "both" is what adds the second machine's output.
+4. **With a fixed crew the two machines trade compositions.** Without a third person (C40, 40 hours a week for
+   both), adding the LPBF costs the DED about half its output (267 against 506) for 25 aluminum compositions; more
+   atomizer runs move people from DED pads to aluminum lots (C5: LPBF 42, DED 402). The third person is what adds
+   the second machine's output.
 5. **In the first year from the order, DED first screens the most** (179 against 116 for LPBF first), because the
    DED's compositions are cheap once it runs, even though it starts about five months later. That is the throughput
    case for the DED; section 4 weighs it against everything else.
@@ -261,7 +266,7 @@ From [`funding/leads/leads.csv`](../../funding/leads/leads.csv) (checked 2026-12
 ## 8. How to re-run
 
 ```bash
-/tmp/venv312/bin/python custom-ded/compare/twin.py            # 400 years x 14 scenarios: about 25 s, 150 MB
+/tmp/venv312/bin/python custom-ded/compare/twin.py            # 400 years x 16 scenarios: 30-50 s, 160 MB
 TWIN_RUNS=20 /tmp/venv312/bin/python custom-ded/compare/twin.py   # quick check, about 2 s
 ```
 
