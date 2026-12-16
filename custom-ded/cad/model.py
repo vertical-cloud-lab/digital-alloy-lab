@@ -119,7 +119,11 @@ CHANGES = [
      "enters the argon: the bellows is the only gas seal around the head."),
     ("HEPA housing", "In the lower bay, front right (not on the back of the frame) so the footprint stays inside "
      "the frame. The exhaust hose runs down the 32 mm gap beside the right wall, which takes a 3/4 in. hose "
-     "(OD 27), not the 1 in. the notes give."),
+     "(OD 27), not the 1 in. the notes give, then forward to Y 230 above the floor plate (the laser, its shelf "
+     "and the cooling skid fill the lower bay's right side behind Y 300) and down into the housing's top."),
+    ("Powder inlets and window", "The four powder inlets (design: tip + 120) and the window cartridge would share "
+     "the same 30 mm of head; the inlets go on a 90 x 90 x 30 block on top of the nozzle (tip + 110-140) and the "
+     "window cartridge sits above it (tip + 140-170), so the focusing module is 30 mm shorter (estimate)."),
     ("Power meter", "The table top's and insulation board's front-left corners are notched (R 56) so the Ø100 "
      "power-meter head at the table offset (-150, -150) clears them; at x = y = +150 it sits under the nozzle."),
     ("Buck-boost transformer", "On a shelf over the HEPA housing (design: beside the electrical cabinet)."),
@@ -285,12 +289,13 @@ def tube_mesh(pts, radius, nseg=14):
             faces += [[a, c, b], [b, c, d]]
     c0, c1 = len(verts), len(verts) + 1
     verts = np.vstack([verts, pts[0], pts[-1]])
-    for j in range(nseg):
-        faces.append([c0, (j + 1) % nseg, j])
-        faces.append([c1, (m - 1) * nseg + j, (m - 1) * nseg + (j + 1) % nseg])
+    for j in range(nseg):     # caps wound against the side faces' boundary edges (consistent winding)
+        faces.append([c0, j, (j + 1) % nseg])
+        faces.append([c1, (m - 1) * nseg + (j + 1) % nseg, (m - 1) * nseg + j])
     mesh = trimesh.Trimesh(verts, np.array(faces), process=True)
     if mesh.volume < 0:
         mesh.invert()
+    assert mesh.is_watertight and mesh.is_winding_consistent
     return mesh
 
 
@@ -339,7 +344,7 @@ def frame_parts():
     z0 = V("ch_z1") - t
     rails += [box(0, t, t, Dp - t, z0, z0 + t), box(W - t, W, t, Dp - t, z0, z0 + t),
               box(t, W - t, Dp - t, Dp, z0, z0 + t)]
-    # floor-plate cross members at Z 800-840, clear of the fiber (Y 562) and exhaust hose (Y 600)
+    # floor-plate cross members at Z 800-840, clear of the fiber (Y 562) and exhaust hose (Y 230)
     rails += [box(t, W - t, y, y + t, V("lb_top"), V("lb_top") + t) for y in (260, 460)]
     rails = fuse(*rails)
     parts.append(Part("Frame rails", "frame", COL["frame"], 1, rails, mass=rails.Volume() * 7.85e-6 * TUBE_FILL,
@@ -349,7 +354,7 @@ def frame_parts():
     for c in corners:
         fl = fl.cut(c)
     fl = fl.cut(cylz(56, 562, 700, 900, 12))                       # fiber grommet hole (outside the chamber)
-    fl = fl.cut(cylz(944, 600, 700, 900, 18))                      # exhaust hose hole (outside the chamber)
+    fl = fl.cut(cylz(944, 230, 700, 900, 18))                      # exhaust hose hole (outside the chamber)
     fl = fl.cut(cylz(V("head_x"), 120, 700, 900, 20))              # stage cable gland
     parts.append(Part("Chamber floor plate (10 mm steel)", "frame", COL["frame"], 1, fl, material="steel",
                       src="design M2"))
@@ -419,6 +424,7 @@ def bed_parts(x=0.0, y=0.0, with_wall=True):
     holes = [cyl((hx - 75, hy + yy, zh + 12.5), (1, 0, 0), 6.6, 150) for yy in (-75, -45, -15, 15, 45, 75)]
     for h in holes:
         hp = hp.cut(h)
+    hp = hp.cut(cyl((hx + 101, hy + 60, zh + 6), (-1, 0, 0), 1.6, 61))        # thermocouple hole
     parts.append(Part("Heater plate 200 x 200 x 25 (steel)", "bed", COL["heat"], 3, hp, group="xy",
                       material="steel", grade="M", src="design P6"))
     ch = [cyl((hx - 75, hy + yy, zh + 12.5), (1, 0, 0), 6.35, 150) for yy in (-75, -45, -15, 15, 45, 75)]
@@ -454,8 +460,8 @@ def bed_parts(x=0.0, y=0.0, with_wall=True):
                       cylz(hx - 150, hy - 150, pmz1 - 70, pmz1, 50), group="xy", mass=2.0, grade="D",
                       src="design P18 (Ø100 x 70, estimate)"))
     parts.append(Part("Power-meter bracket", "bed", "#5a6570", 3,
-                      box(hx - 150 - 30, hx - 125, hy - 150 - 30, hy - 125, pmz1 - 76, pmz1 - 70).fuse(
-                          box(hx - 127, hx - 115, hy - 150 - 30, hy - 100, pmz1 - 76, zt - 0)),
+                      box(hx - 200, hx - 60, hy - 200, hy - 137, pmz1 - 76, pmz1 - 70).fuse(
+                          box(hx - 100, hx - 60, hy - 137, hy - 125, pmz1 - 76, zt)),
                       group="xy", material="al", grade="M", src="estimate"))
     if with_wall:
         zw = zs + V("sub_t")
@@ -472,15 +478,17 @@ def head_parts(z=0.0, state=4):
     tip, w = h["tip"], V("head_w") / 2
     parts = []
     # head body (design P3: 90 x 90 square, 420 long, nozzle Ø40 -> Ø16 over the last 60 mm)
-    noz = cone((hx, hy, tip), (0, 0, 1), 8, 20, 60).fuse(cylz(hx, hy, tip + 60, tip + 110, 30))
+    # the nozzle's top block (tip + 110-140) carries the four powder inlets, so the window cartridge sits above it
+    noz = cone((hx, hy, tip), (0, 0, 1), 8, 20, 60).fuse(cylz(hx, hy, tip + 60, tip + 110, 30)).fuse(
+        box(hx - w, hx + w, hy - w, hy + w, tip + 110, tip + 140))
     parts.append(Part("Water-cooled 4-jet nozzle", "head", "#b87333", state, noz, group="z", material="cu",
-                      grade="D", src="design P3 (tip Ø40 -> Ø16 over 60 mm)"))
+                      grade="D", src="design P3 (tip Ø40 -> Ø16 over 60 mm); inlet block 90 x 90 x 30 (estimate)"))
     parts.append(Part("Protective window cartridge", "head", "#d4b25c", state,
-                      box(hx - w, hx + w, hy - w, hy + w, tip + 110, tip + 140).fuse(
-                          box(hx - 20, hx + 20, hy - w - 18, hy - w, tip + 115, tip + 135)), group="z",
-                      mass=0.4, grade="D", src="design P3"))
+                      box(hx - w, hx + w, hy - w, hy + w, tip + 140, tip + 170).fuse(
+                          box(hx - 20, hx + 20, hy - w - 18, hy - w, tip + 145, tip + 165)), group="z",
+                      mass=0.4, grade="D", src="design P3 (above the inlet block, estimate)"))
     parts.append(Part("Focusing module (f 200-300)", "head", COL["head"], state,
-                      box(hx - w, hx + w, hy - w, hy + w, tip + 140, tip + 300), group="z", mass=1.6,
+                      box(hx - w, hx + w, hy - w, hy + w, tip + 170, tip + 300), group="z", mass=1.6,
                       grade="D", src="design P3"))
     parts.append(Part("Collimator (f 100)", "head", "#b8923c", state,
                       box(hx - w, hx + w, hy - w, hy + w, tip + 300, tip + 380), group="z", mass=1.0,
@@ -494,7 +502,7 @@ def head_parts(z=0.0, state=4):
     barbs = []
     for ang in (0, 90, 180, 270):
         dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        barbs.append(cyl((hx + dx * (w - 2), hy + dy * (w - 2), tip + 125), (dx, dy, 0), 4, 22))
+        barbs.append(cyl((hx + dx * w, hy + dy * w, tip + 125), (dx, dy, 0), 4, 22))
     parts.append(Part("Powder inlet barbs (4)", "head", "#9a9a9a", state, fuse(*barbs), group="z", mass=0.05,
                       grade="D", src="design P3"))
     # powder distributor ring around the head and four short hoses to the jets (rigid with the head)
@@ -507,9 +515,10 @@ def head_parts(z=0.0, state=4):
     hs = []
     for ang in (0, 90, 180, 270):
         dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        start = np.array([hx + dx * 80, hy + dy * 80, rz_ring - 7])
-        end = np.array([hx + dx * (w + 20), hy + dy * (w + 20), tip + 125])
-        hs.append(tube_mesh(hermite(start, (0, 0, -30), end, (dx * 15, dy * 15, -30), 30), 3.0))
+        # straight down from the ring, a 20 mm bend (estimate), then onto the barb from outside (9 mm on it)
+        pts = [[hx + dx * 80, hy + dy * 80, rz_ring - 7], [hx + dx * 80, hy + dy * 80, tip + 125],
+               [hx + dx * (w + 13), hy + dy * (w + 13), tip + 125]]
+        hs.append(tube_mesh(fillet_path(pts, 20.0)[0], 3.0))
     parts.append(Part("Powder hoses, ring to jets (4)", "feed", COL["hose"], 5, None, group="z",
                       mesh=trimesh.util.concatenate(hs), mass=0.05, grade="D", src="estimate"))
     pz = h["plate0"]
@@ -525,7 +534,7 @@ def head_parts(z=0.0, state=4):
     parts.append(Part("Plate gland (powder)", "feed", "#777777", 5, cylz(sx, sy, pz + D["plate_t"], pz + 30, 9),
                       group="z", mass=0.05, grade="D", src="estimate"))
     parts.append(Part("Plate gland elbow (powder)", "feed", "#777777", 5,
-                      cylz(sx, sy, pz + 22, pz + 38, 7).fuse(cyl((sx, sy, pz + 30), (1, 0, 0), 5, 30)),
+                      cylz(sx, sy, pz + 30, pz + 46, 7).fuse(cyl((sx, sy, pz + 38), (1, 0, 0), 5, 30)),
                       group="z", mass=0.05, grade="D", src="estimate"))
     blk = box(hx - w - 20, hx + w + 20, hy - w - 20, hy + w + 20, pz + D["plate_t"], pz + D["plate_t"] + 60)
     blk = blk.cut(box(hx - w, hx + w, hy - w, hy + w, pz, pz + 100))
@@ -598,7 +607,7 @@ def hose_route(z=0.0):
     """Main powder hose from the Y mixer (fixed, beside the feeders) to the plate gland (moves with Z)."""
     h = head_z(z)
     p0 = np.array([925.0, 425.0, MIX_Z])
-    p1 = np.array([V("head_x") + 115, V("head_y"), h["plate0"] + 30])   # end of the gland's elbow
+    p1 = np.array([V("head_x") + 115, V("head_y"), h["plate0"] + 38])   # end of the gland's elbow
     return hermite(p0, (-HOSE_K, 0, 0), p1, (-HOSE_K, 0, 0), 160)
 
 
@@ -649,16 +658,17 @@ def lower_parts():
                       mass=55.0, grade="B", src="raycus1k"))
     parts.append(Part("Electrical cabinet", "lower", "#c4c9ce", 6, box(45, 645, 45, 245, 100, 700), mass=25.0,
                       grade="D", src="design P12 (600 x 200 x 600)"))
-    parts.append(Part("HEPA exhaust housing", "lower", "#e0e0e0", 6, box(680, 930, 60, 310, 100, 450), mass=6.0,
+    parts.append(Part("HEPA exhaust housing", "lower", "#e0e0e0", 6, box(705, 955, 60, 310, 100, 450), mass=6.0,
                       grade="D", src="design P15 (250 x 250 x 350)"))
     parts.append(Part("Buck-boost transformer 208 -> 230 V, 1.5 kVA", "lower", "#4d4d4d", 6,
-                      box(700, 900, 70, 220, 455, 705), mass=15.0, grade="D", src="design P19 (200 x 150 x 250)"))
+                      box(715, 915, 70, 220, 455, 705), mass=15.0, grade="D", src="design P19 (200 x 150 x 250)"))
     parts.append(Part("Gas panel (outside right side)", "lower", "#3d7ea6", 6, box(1000, 1120, 300, 700, 300, 700),
                       mass=5.0, grade="D", src="design P13 (400 x 120 x 400)"))
     parts.append(Part("O2 analyzer (outside right side)", "lower", "#2b5f75", 6,
                       box(1000, 1100, 60, 260, 1250, 1400), mass=2.0, grade="D", src="design P16"))
-    # exhaust hose: chamber outlet (right wall, high) -> down the right gap -> HEPA
-    ex, _ = fillet_path([[944, 600, 1385], [944, 600, 380], [944, 185, 380]], 60)
+    # exhaust hose: chamber outlet (right wall, high) -> down the right gap -> forward above the floor plate (the
+    # laser, its shelf and the cooling skid fill the lower bay's right side behind Y 300) -> into the HEPA's top
+    ex, _ = fillet_path([[944, 600, 1385], [944, 600, 1000], [944, 230, 1000], [944, 230, 440]], 60)
     parts.append(Part("Exhaust hose 3/4 in. to HEPA", "lower", "#8f8f8f", 6, None, mesh=tube_mesh(ex, 13.5),
                       mass=0.5, grade="D", src="design P15 says 1 in.; OD 27 is the most the 32 mm gap takes"))
     parts.append(Part("Exhaust elbow at the port", "lower", "#777777", 6,
@@ -1006,8 +1016,7 @@ def robot_head_mesh(Tf):
     body.apply_transform(Rb)
     body.apply_translation(tip - ax * (60 + 180))
     out.append(("Cladding head body (robot)", body, COL["head"]))
-    noz = trimesh.creation.cone(radius=20, height=60, sections=24)
-    noz.apply_transform(trimesh.transformations.rotation_matrix(math.pi, [1, 0, 0]))
+    noz = trimesh.creation.cone(radius=20, height=60, sections=24)   # apex on +z, which Rb turns down
     noz.apply_transform(Rb)
     noz.apply_translation(tip - ax * 60)
     out.append(("Nozzle (robot)", noz, "#b87333"))

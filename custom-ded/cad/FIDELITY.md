@@ -40,8 +40,8 @@ By the subsystems the brief names (goal: no D on the head, laser, stages, feeder
 | Low toe clamps (4) | bed | 3 | D | estimate (6 mm tall over the substrate) | outline from the chosen part's data sheet |
 | Type-K thermocouple | bed | 3 | D | design P6 | outline from the chosen part's data sheet |
 | Power-meter head (water-cooled, 1-1.5 kW) | bed | 3 | D | design P18 (Ø100 x 70, estimate) | outline from the chosen part's data sheet |
-| Water-cooled 4-jet nozzle | head | 4 | D | design P3 (tip Ø40 -> Ø16 over 60 mm) | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
-| Protective window cartridge | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
+| Water-cooled 4-jet nozzle | head | 4 | D | design P3 (tip Ø40 -> Ø16 over 60 mm); inlet block 90 x 90 x 30 (estimate) | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
+| Protective window cartridge | head | 4 | D | design P3 (above the inlet block, estimate) | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Focusing module (f 200-300) | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Collimator (f 100) | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | QBH receiver | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |

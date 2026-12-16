@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-16 22:16",
+ "utc": "2026-12-16 22:33",
  "standoff": {
   "rows": [
    {
@@ -178,9 +178,9 @@
   "hose": [
    {
     "z": 0,
-    "min_radius_mm": 409.3,
+    "min_radius_mm": 476.6,
     "at": [
-     866.0,
+     864.0,
      425.0,
      1526.0
     ]
@@ -196,27 +196,27 @@
    },
    {
     "z": 100,
-    "min_radius_mm": 476.6,
+    "min_radius_mm": 409.3,
     "at": [
-     864.0,
+     866.0,
      425.0,
      1534.0
     ]
    },
    {
     "z": 150,
-    "min_radius_mm": 241.4,
+    "min_radius_mm": 224.8,
     "at": [
-     664.0,
+     661.0,
      425.0,
-     1621.0
+     1629.0
     ]
    },
    {
     "z": 200,
-    "min_radius_mm": 166.7,
+    "min_radius_mm": 159.0,
     "at": [
-     892.0,
+     894.0,
      425.0,
      1533.0
     ]
@@ -228,7 +228,7 @@
   "fiber_route_length_mm": 2133.0,
   "fiber_spare_mm": 7867.0,
   "fiber_spare_turns_on_400mm_coil": 6.3,
-  "hose_min_radius_mm": 166.7,
+  "hose_min_radius_mm": 159.0,
   "hose_note": "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)",
   "hose_ok_100": true,
   "height_from_fiber_loop_mm": 2142.0,
@@ -461,15 +461,15 @@
    "encl": 127.3,
    "feed": 71.8,
    "frame": 176.9,
-   "head": 26.5,
+   "head": 28.7,
    "laser": 56.8,
    "lower": 105.6,
    "motion": 44.6
   },
-  "mass_total_kg": 622.5
+  "mass_total_kg": 624.8
  },
  "clash": {
-  "pairs_intersected": 365,
+  "pairs_intersected": 367,
   "summary": [
    {
     "state": 1,
@@ -505,13 +505,13 @@
     "state": 6,
     "parts": 65,
     "clashes": 0,
-    "contacts": 85
+    "contacts": 86
    },
    {
     "state": 7,
     "parts": 82,
     "clashes": 0,
-    "contacts": 119
+    "contacts": 120
    },
    {
     "state": 8,
@@ -661,9 +661,9 @@
      {
       "a": "X carriage / table top 250 x 250",
       "b": "Power-meter bracket",
-      "volume_mm3": 425.86,
+      "volume_mm3": 0.0,
       "state": 3,
-      "why": "bracket bolted to the table's side"
+      "why": "bracket bolted to the table's front face"
      },
      {
       "a": "Calcium-silicate insulation board",
@@ -710,7 +710,7 @@
      {
       "a": "Heater plate 200 x 200 x 25 (steel)",
       "b": "Type-K thermocouple",
-      "volume_mm3": 482.55,
+      "volume_mm3": 0.0,
       "state": 3,
       "why": "probe in its hole"
      },
@@ -731,7 +731,7 @@
      {
       "a": "Power-meter head (water-cooled, 1-1.5 kW)",
       "b": "Power-meter bracket",
-      "volume_mm3": 15229.34,
+      "volume_mm3": 0.0,
       "state": 3,
       "why": "head on its bracket"
      }
@@ -778,18 +778,18 @@
       "why": "stacked head modules"
      },
      {
+      "a": "Water-cooled 4-jet nozzle",
+      "b": "Powder inlet barbs (4)",
+      "volume_mm3": 0.0,
+      "state": 4,
+      "why": "barbs screwed into the head"
+     },
+     {
       "a": "Protective window cartridge",
       "b": "Focusing module (f 200-300)",
       "volume_mm3": 0.0,
       "state": 4,
       "why": "stacked head modules"
-     },
-     {
-      "a": "Protective window cartridge",
-      "b": "Powder inlet barbs (4)",
-      "volume_mm3": 1306.9,
-      "state": 4,
-      "why": "barbs screwed into the head"
      },
      {
       "a": "Focusing module (f 200-300)",
@@ -927,28 +927,28 @@
      {
       "a": "Powder inlet barbs (4)",
       "b": "Powder hoses, ring to jets (4)",
-      "volume_mm3": NaN,
+      "volume_mm3": 995.35,
       "state": 5,
       "why": "hose on its barb"
      },
      {
       "a": "Powder hose, plate gland to ring",
       "b": "Bellows top flange / head clamp plate",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose through the plate's gland hole"
      },
      {
       "a": "Powder hose, plate gland to ring",
       "b": "Plate gland (powder)",
-      "volume_mm3": NaN,
+      "volume_mm3": 1518.6,
       "state": 5,
       "why": "hose through its gland"
      },
      {
       "a": "Powder hose, plate gland to ring",
       "b": "Plate gland elbow (powder)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose through its gland"
      },
@@ -962,14 +962,14 @@
      {
       "a": "Plate gland (powder)",
       "b": "Plate gland elbow (powder)",
-      "volume_mm3": 1314.71,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "elbow on the gland"
      },
      {
       "a": "Plate gland elbow (powder)",
       "b": "Main powder hose (mixer to head)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.02,
       "state": 5,
       "why": "hose on the gland's elbow"
      },
@@ -990,40 +990,40 @@
      {
       "a": "Powder feeder 1 (disc, Ar carrier)",
       "b": "Feeder 1 outlet hose",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose on the feeder outlet"
      },
      {
       "a": "Feeder 1 outlet hose",
       "b": "Y mixer",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose on the mixer inlet"
      },
      {
       "a": "Powder feeder 2 (disc, Ar carrier)",
       "b": "Feeder 2 outlet hose",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose on the feeder outlet"
      },
      {
       "a": "Feeder 2 outlet hose",
       "b": "Y mixer",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose on the mixer inlet"
      },
      {
       "a": "Y mixer",
       "b": "Main powder hose (mixer to head)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.02,
       "state": 5,
       "why": "hose on the mixer outlet"
      }
     ],
-    "touching": 25
+    "touching": 26
    },
    "6": {
     "parts": 65,
@@ -1088,28 +1088,28 @@
      {
       "a": "Chamber floor plate (10 mm steel)",
       "b": "Exhaust hose 3/4 in. to HEPA",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 6,
       "why": "hose through its grommet"
      },
      {
       "a": "Chamber floor plate (10 mm steel)",
       "b": "Process fiber (armored, laser to QBH)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 6,
       "why": "fiber through its grommet"
      },
      {
       "a": "Chamber roof plate (6 mm steel)",
       "b": "Process fiber (armored, laser to QBH)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 6,
       "why": "fiber through its grommet"
      },
      {
       "a": "QBH connector on the fiber",
       "b": "Process fiber (armored, laser to QBH)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 6,
       "why": "fiber in its connector"
      },
@@ -1144,14 +1144,21 @@
      {
       "a": "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
       "b": "Process fiber (armored, laser to QBH)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 6,
       "why": "fiber leaves the laser's front panel"
      },
      {
+      "a": "HEPA exhaust housing",
+      "b": "Exhaust hose 3/4 in. to HEPA",
+      "volume_mm3": 5308.39,
+      "state": 6,
+      "why": "hose into the housing's inlet"
+     },
+     {
       "a": "Exhaust hose 3/4 in. to HEPA",
       "b": "Exhaust elbow at the port",
-      "volume_mm3": NaN,
+      "volume_mm3": 1106.9,
       "state": 6,
       "why": "hose on the elbow"
      }
@@ -1277,7 +1284,7 @@
      {
       "a": "Main powder hose (mixer to head)",
       "b": "Hood over Z tower and fiber loop (1.5 mm)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 7,
       "why": "hose passes the hood's brush slot"
      },
@@ -1305,7 +1312,7 @@
      {
       "a": "Process fiber (armored, laser to QBH)",
       "b": "Hood over Z tower and fiber loop (1.5 mm)",
-      "volume_mm3": NaN,
+      "volume_mm3": 0.0,
       "state": 7,
       "why": "fiber enters the hood through its notch"
      },
@@ -1515,7 +1522,7 @@
      {
       "a": "Cladding head body (robot)",
       "b": "Nozzle (robot)",
-      "volume_mm3": 24846.65,
+      "volume_mm3": 0.0,
       "state": 8,
       "why": "nozzle on the head"
      },
@@ -1544,7 +1551,7 @@
     "touching": 7
    }
   },
-  "seconds": 4.4
+  "seconds": 6.1
  },
  "robot": {
   "targets": 98,
@@ -2187,7 +2194,7 @@
    }
   },
   "ik_fk_roundtrip_bad_of_500": 0,
-  "seconds": 65.3,
+  "seconds": 68.7,
   "q_nominal_center_deg": [
    -157.9,
    -116.5,
@@ -2242,18 +2249,6 @@
     "at_z": 0
    },
    {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Bellows seat collar (sunk 80 mm)",
-    "min_mm": 17.2,
-    "at_z": 0
-   },
-   {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Chamber roof plate (6 mm steel)",
-    "min_mm": 17.5,
-    "at_z": 0
-   },
-   {
     "moving": "Powder hose, plate gland to ring",
     "static": "Bellows lower flange",
     "min_mm": 20.0,
@@ -2270,6 +2265,18 @@
     "static": "Bellows lower flange",
     "min_mm": 22.6,
     "at_z": 110
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 24.9,
+    "at_z": 0
+   },
+   {
+    "moving": "Main powder hose (mixer to head)",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 25.1,
+    "at_z": 0
    },
    {
     "moving": "Powder hoses, ring to jets (4)",
@@ -2314,6 +2321,12 @@
     "at_z": 100
    },
    {
+    "moving": "Powder inlet barbs (4)",
+    "static": "Bellows lower flange",
+    "min_mm": 42.5,
+    "at_z": 150
+   },
+   {
     "moving": "Z arm (25 mm aluminum)",
     "static": "Z column gussets (2)",
     "min_mm": 42.7,
@@ -2342,12 +2355,6 @@
     "static": "Hood over Z tower and fiber loop (1.5 mm)",
     "min_mm": 43.5,
     "at_z": 0
-   },
-   {
-    "moving": "Protective window cartridge",
-    "static": "Bellows lower flange",
-    "min_mm": 43.6,
-    "at_z": 140
    }
   ],
   "head_vs_static_contacts": [],
@@ -2373,7 +2380,25 @@
    {
     "moving": "Power-meter bracket",
     "static": "Glove ports 8 in. (2)",
-    "min_mm": 48.0,
+    "min_mm": 28.0,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Chamber front plate with door opening",
+    "min_mm": 35.4,
+    "at_xy": [
+     -150,
+     -150
+    ]
+   },
+   {
+    "moving": "Power-meter bracket",
+    "static": "Front door (3 mm skin, 25 x 25 frame)",
+    "min_mm": 37.9,
     "at_xy": [
      -150,
      -150
@@ -2399,17 +2424,8 @@
    },
    {
     "moving": "Power-meter bracket",
-    "static": "Chamber front plate with door opening",
-    "min_mm": 63.6,
-    "at_xy": [
-     -150,
-     -150
-    ]
-   },
-   {
-    "moving": "Power-meter bracket",
-    "static": "Front door (3 mm skin, 25 x 25 frame)",
-    "min_mm": 66.2,
+    "static": "Door hinges (2)",
+    "min_mm": 57.3,
     "at_xy": [
      -150,
      -150
@@ -2452,18 +2468,18 @@
     ]
    },
    {
-    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
+    "moving": "Power-meter bracket",
     "static": "Frame posts (4)",
-    "min_mm": 131.2,
+    "min_mm": 115.4,
     "at_xy": [
      -150,
      -150
     ]
    },
    {
-    "moving": "Power-meter bracket",
+    "moving": "Power-meter head (water-cooled, 1-1.5 kW)",
     "static": "Frame posts (4)",
-    "min_mm": 141.2,
+    "min_mm": 131.2,
     "at_xy": [
      -150,
      -150
@@ -2481,7 +2497,7 @@
    {
     "moving": "Power-meter bracket",
     "static": "Process fiber (armored, laser to QBH)",
-    "min_mm": 153.8,
+    "min_mm": 149.7,
     "at_xy": [
      -150,
      150
@@ -2511,7 +2527,7 @@
     "min_mm": 166.0,
     "at_xy": [
      -150,
-     -50
+     -25
     ]
    },
    {
@@ -2566,15 +2582,6 @@
     "at_xy": [
      -150,
      -75
-    ]
-   },
-   {
-    "moving": "Ceramic standoffs (4)",
-    "static": "Process fiber (armored, laser to QBH)",
-    "min_mm": 190.2,
-    "at_xy": [
-     -150,
-     50
     ]
    }
   ],
@@ -2717,7 +2724,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 32.2
+  "seconds": 47.3
  },
- "seconds": 103.9
+ "seconds": 124.2
 }

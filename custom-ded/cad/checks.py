@@ -59,7 +59,7 @@ JOINTS = [
     ("Substrate 150", "Heater plate", "substrate on the heater"),
     ("Low toe clamps", "Heater plate", "clamp heel on the heater plate"),
     ("Power-meter bracket", "Power-meter head", "head on its bracket"),
-    ("Power-meter bracket", "X carriage / table top", "bracket bolted to the table's side"),
+    ("Power-meter bracket", "X carriage / table top", "bracket bolted to the table's front face"),
     ("Buck-boost transformer", "HEPA exhaust housing", "transformer on the housing's lid shelf"),
     ("Low toe clamps", "Substrate 150", "clamp toe on the substrate edge"),
     ("Type-K thermocouple", "Heater plate", "probe in its hole"),
@@ -69,7 +69,6 @@ JOINTS = [
     ("Focusing module", "Collimator", "stacked head modules"),
     ("Collimator", "QBH receiver", "stacked head modules"),
     ("QBH receiver", "QBH connector", "connector in its receiver"),
-    ("Powder inlet barbs", "Protective window cartridge", "barbs screwed into the head"),
     ("Powder inlet barbs", "Water-cooled 4-jet nozzle", "barbs screwed into the head"),
     ("Powder inlet barbs", "Focusing module", "barbs screwed into the head"),
     ("Powder hoses, ring to jets", "Powder inlet barbs", "hose on its barb"),
@@ -208,7 +207,7 @@ def inter_volume(pa, pb, ma, mb):
     try:
         return float((to_manifold(ma) ^ to_manifold(mb)).volume())
     except Exception:
-        return float("nan")
+        return float("nan")      # counted as a clash below unless the pair is a designed contact
 
 
 def bbox_overlap(b1, b2, pad=0.0):
@@ -237,8 +236,11 @@ def clash_check():
         vol = inter_volume(a, b, meshes[i], meshes[j])
         why = joint_of(a.name, b.name)
         st = max(a.state, b.state)
-        rec = {"a": a.name, "b": b.name, "volume_mm3": round(vol, 2), "state": st}
-        if vol > VOL_TOL and not why:
+        unknown = math.isnan(vol)
+        rec = {"a": a.name, "b": b.name, "volume_mm3": None if unknown else round(vol, 2), "state": st}
+        if unknown:
+            rec["note"] = "intersection volume could not be computed"
+        if (vol > VOL_TOL or unknown) and not why:
             by_state[st]["clashes"].append(rec)
         elif why:
             rec["why"] = why
@@ -781,6 +783,12 @@ def write_report(R):
           md_table(a["summary"], ["state", "parts", "clashes", "contacts"])]
     allc = [c for s in a["by_state"].values() for c in s["clashes"]]
     L += ["Clashes (not designed contacts):", "", md_table(allc, ["state", "a", "b", "volume_mm3"])]
+    cont = [c for s in a["by_state"].values() for c in s["contacts"]]
+    shared = [c for c in cont if c["volume_mm3"] is None or c["volume_mm3"] > VOL_TOL]
+    L += [f"Designed contacts: {len(cont)}, of which {len(cont) - len(shared)} touch with no shared volume. "
+          "These share volume on purpose (fittings screwed into a part, parts drawn inside an assembly's "
+          "envelope, overlapping robot link capsules):", "",
+          md_table(shared, ["state", "a", "b", "volume_mm3", "why"])]
     b = R["motion"]
     L += ["## (b) Motion sweep (python-fcl)", "",
           "Head group (head, clamp, arm, carriage, hoses in the bellows, the re-shaped fiber and main powder hose, "
