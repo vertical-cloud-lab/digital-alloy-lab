@@ -935,10 +935,11 @@ and 8 (with `REPRO_SEEDS=0-7`, also the two controls; its header has the command
 `mcmc_fixed_fantasy.py` then reads both sessions and the hosted rerun. The third session's
 arrays are submitted by [`orc/followup.sh`](orc/followup.sh) (its header has the commands) and
 brought back into [`orc/results_followup/`](orc/results_followup/) by
-[`orc/fetch_followup.sh`](orc/fetch_followup.sh). The data of the first two ORC sessions and the
-hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/) and published as
-[10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879); the third session's bundle is
-added there for a new version.
+[`orc/fetch_followup.sh`](orc/fetch_followup.sh). The data of all three ORC sessions and the
+hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/) and published at
+[10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), the concept DOI, which
+resolves to the latest version. Version 2 (2026-12-16) added the third session's bundle
+([`orc/RESULTS.md`](orc/RESULTS.md#zenodo)).
 
 ## References
 

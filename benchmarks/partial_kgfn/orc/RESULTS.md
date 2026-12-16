@@ -25,8 +25,9 @@
 > survive Holm's correction for the session's nine comparisons (adjusted p = 0.13; added on
 > 2026-12-15 by the hosted run on PR 381). The same session
 > committed this run's logs and Slurm output, which `.gitignore` had kept off the branch, and
-> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)), now published as
-> [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
+> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)), now published at the concept DOI
+> [10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), which resolves to the latest
+> version ([Zenodo](#zenodo)).
 
 This folder holds the compute-heavy part of issue 343's groundwork for PR 381, run on BYU's
 Office of Research Computing (ORC) supercomputer on 2026-12-12. It extends the hosted run's
@@ -1089,7 +1090,7 @@ and `pack.tgz` and `sums.txt` (the last transfer).
 
 ### Zenodo
 
-[`zenodo/`](zenodo/) is ready for `.github/workflows/orc-data.yml` (`path:
+[`zenodo/`](zenodo/) is the input of `.github/workflows/orc-data.yml` (`path:
 benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists four tars, each one
 folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6998 files),
 `results_fixed_fantasy/` (the second session, 518 files), the hosted runs'
@@ -1103,9 +1104,19 @@ patterns and gitleaks 8.30.1) passed on these exact tars in a local run. The tar
 not committed: the workflow rebuilds them at the commit it is given and checks them against
 `MANIFEST.csv`.
 
-Published 2026-12-13 as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879)
-(concept DOI 10.5281/zenodo.25142878), in the lab's Zenodo community, by `orc-data.yml`
-[run 49066786754](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49066786754)
-at `e06ae55`. The redaction gate passed again in that run. The third session's bundle, and the
-hosted bundle with its `sample_around_best` check, are for a new version of that record; the
-first two bundles are unchanged (same sha256).
+Published in the lab's Zenodo community at the concept DOI
+[10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), which resolves to the latest
+version; cite that one. The redaction gate passed in both runs that published it.
+
+- **Version 1**, [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879), published
+  2026-12-13 by `orc-data.yml`
+  [run 49066786754](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49066786754)
+  at `e06ae55`: the first two sessions' bundles and the hosted bundle before its
+  `sample_around_best` check.
+- **Version 2**, [10.5281/zenodo.25260917](https://doi.org/10.5281/zenodo.25260917), published
+  2026-12-16 by `orc-data.yml`
+  [run 49680499225](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49680499225)
+  at `761ff39`: adds the third session's bundle, `issue343-orc-run3-followup.tar`
+  (`results_followup/`), and replaces the hosted bundle with the one that includes the
+  `sample_around_best` check. The first two bundles are unchanged (same bytes), and the record's
+  `MANIFEST.csv` matches [`zenodo/MANIFEST.csv`](zenodo/MANIFEST.csv).
