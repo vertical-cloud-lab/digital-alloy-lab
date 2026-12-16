@@ -70,9 +70,11 @@ def chamber_o2_with_gap(h, dP, Q_proc_std=25.0, cin=5.0, Ls=0.015, Lp=2.5):
     Qp = Q_proc_std / 60e3 * ACT_PER_STD  # actual m3/s
     A = Lp * h
     q = gap_flow(h, abs(dP), Ls, Lp)
-    if dP < 0:  # air flows in
-        return (Qp * cin + q * C0) / (Qp + q)
     u = q / A if A > 0 else 0.0
+    if dP < 0:  # air flows in: advection plus diffusion through the gap, J = u A C0 / (1 - exp(-Pe))
+        Pe = u * Ls / D_O2
+        J = D_O2 * C0 / Ls * A if Pe < 1e-9 else u * C0 * A / -np.expm1(-min(Pe, 700.0))
+        return (Qp * cin + J) / (Qp + q)
     Pe = u * Ls / D_O2
     if Pe < 1e-9:
         J = D_O2 * C0 / Ls * A  # pure diffusion, ppm m3/s

@@ -113,9 +113,18 @@ def jets(noz: Nozzle, fl: Flows):
     return out
 
 
+# How overlapping jets combine. "momentum" (default): the momentum fluxes u^2 add as vectors (Reichardt's
+# superposition for free turbulent jets), |U| = sqrt(|sum e_i u_i^2|). "velocity": velocities add (an upper bound;
+# where the four jets meet it doubles the axial speed). "max": the locally fastest jet only (a lower bound).
+SUPERPOSE = "momentum"
+
+
 def gas_field(p, jl):
     """Mean velocity (n,3), u'_rms (n,) and integral length (n,) at points p (n,3)."""
     U = np.zeros_like(p)
+    M = np.zeros_like(p)
+    umax = np.zeros(len(p))
+    Umax = np.zeros_like(p)
     k2 = np.zeros(len(p))
     lw = np.zeros(len(p))
     for o, e, d, U0 in jl:
@@ -129,12 +138,21 @@ def gas_field(p, jl):
         on = s > 0
         u = np.where(on, Uc * prof, 0.0)
         U += u[:, None] * e
+        M += (u ** 2)[:, None] * e
+        big = u > umax
+        umax = np.where(big, u, umax)
+        Umax[big] = u[big, None] * e
         It = I_JET * np.minimum(1.0, sp_ / (B_JET * d))
         urms = np.where(on, It * Uc * np.exp(-0.5 * (rperp / (1.5 * rh)) ** 2), 0.0)
         k2 += urms ** 2
         lw += urms ** 2 * ELL * rh
     urms = np.sqrt(k2)
     ell = np.where(k2 > 0, lw / np.maximum(k2, 1e-30), 1e-3)
+    if SUPERPOSE == "momentum":
+        Mn = np.linalg.norm(M, axis=1)
+        U = M / np.sqrt(np.maximum(Mn, 1e-30))[:, None]
+    elif SUPERPOSE == "max":
+        U = Umax
     return U, urms, ell
 
 
@@ -225,8 +243,8 @@ def track(noz: Nozzle, fl: Flows, n=20000, seed=1, mat="NAB", zspan=6e-3, dzp=0.
     pos = pos - (pos[:, 2] / e[:, 2])[:, None] * e
     a1 = rng.normal(0, sa, n)
     a2 = rng.normal(0, sa, n)
-    vel = vex[:, None] * (e + np.tan(a1)[:, None] * t1 + np.tan(a2)[:, None] * t2)
-    vel = vel / np.linalg.norm(e + np.tan(a1)[:, None] * t1 + np.tan(a2)[:, None] * t2, axis=1)[:, None] * vex[:, None]
+    dirn = e + np.tan(a1)[:, None] * t1 + np.tan(a2)[:, None] * t2
+    vel = dirn / np.linalg.norm(dirn, axis=1)[:, None] * vex[:, None]
     tau = rho_p * d ** 2 / (18 * MU_G)
     zp = -noz.H + np.arange(zspan, -zspan - 1e-12, -dzp)
     xy = np.full((len(zp), n, 2), np.nan)
@@ -313,6 +331,8 @@ def spread(res: StreamResult, mask=None, frac=0.865):
 
 def waist(res: StreamResult, mask=None, frac=0.865):
     D = spread(res, mask, frac)
+    if not np.isfinite(D).any():
+        return dict(D_waist=float("nan"), z_waist=float("nan"), focus_below_exit=float("nan"), D_profile=D)
     i = int(np.nanargmin(D))
     # parabolic refinement
     if 0 < i < len(D) - 1 and np.isfinite(D[i - 1]) and np.isfinite(D[i + 1]):

@@ -59,13 +59,18 @@ def run_case(spec):
                                  sxx_layer=r["layer"].tolist(), sxx_MPa=(r["sxx"] / 1e6).round(1).tolist(),
                                  sxx_max_MPa=float(r["sxx"].max() / 1e6), runtime_s=r["runtime"],
                                  max_iters=r["max_iters"],
-                                 max_resid=float(max(x["resid"] for x in mm.log)))
+                                 max_resid=float(max(x["resid"] for x in mm.log)),
+                                 n_incr=len(mm.log),
+                                 n_unconv=int(sum(x["resid"] > 1e-3 for x in mm.log)),
+                                 resid_p95=float(np.percentile([x["resid"] for x in mm.log], 95)),
+                                 resid_final=float(mm.log[-1]["resid"]),
+                                 iters_mean=float(np.mean([x["iters"] for x in mm.log])))
     res["total_runtime_s"] = time.time() - t0
     os.makedirs(OUT, exist_ok=True)
     with open(path, "w") as f:
         json.dump(res, f)
     il = th.interlayer
-    print(f"{cid}: interlayer L10 {il[9]['T_mean']:.0f} L40 {il[39]['T_mean']:.0f} L80 {il[-1]['T_mean']:.0f} C; "
+    print(f"{cid}: interlayer L10 {il[min(9, len(il) - 1)]['T_mean']:.0f} L{len(il)} {il[-1]['T_mean']:.0f} C; "
           + ", ".join(f"{k} bow {v['bow_mm']:.3f} mm" for k, v in res["mech"].items())
           + f" ({res['total_runtime_s']:.0f} s)", flush=True)
     return cid
@@ -80,20 +85,24 @@ def main_specs():
 
 
 def extra_specs():
+    """Sensitivities sized to run in about 25 min on 2 cores (the full-height 80-layer wall unless noted)."""
     s = []
     for m in ("NAB", "Cu"):
         for d in (0.0, 20.0):
             s.append((m, 25.0, f"dwell{int(d)}", dict(dwell=d), FREE))
-    s.append(("NAB", 25.0, "hc100", dict(h_contact=100.0), FREE))
-    s.append(("NAB", 25.0, "hc1000", dict(h_contact=1000.0), FREE))
+    # contact conductance to the heater: thermal only (interlayer temperature)
+    s.append(("NAB", 25.0, "hc100", dict(h_contact=100.0), {}))
+    s.append(("NAB", 25.0, "hc1000", dict(h_contact=1000.0), {}))
+    s.append(("Cu", 400.0, "hc100", dict(h_contact=100.0), {}))
     s.append(("NAB", 25.0, "variants", {}, {
         "free_sy450": dict(support="free", sy_scale=450 / 262),
-        "free_remelt": dict(support="free", remelt_below=True),
         "free_born_at_snapshot": dict(support="free", born_at_solidus=False),
+        "free_remelt": dict(support="free", remelt_below=True),
     }))
-    s.append(("NAB", 25.0, "fine_time", dict(seg_len=5e-3, sub_per_seg=4), FREE))
-    s.append(("NAB", 25.0, "fine_mesh", dict(dx_wall=0.5e-3), FREE))
-    s.append(("NAB", 25.0, "mid_incr", dict(snap_mid=True), FREE))
+    # resolution checks on a 20-layer (10 mm) wall: base, half the time step, half the wall cell, twice the increments
+    for tag, kw in (("conv_base", {}), ("conv_fine_time", dict(seg_len=5e-3, sub_per_seg=4)),
+                    ("conv_fine_mesh", dict(dx_wall=0.5e-3)), ("conv_mid_incr", dict(snap_mid=True))):
+        s.append(("NAB", 25.0, tag, dict(n_layers=20, **kw), FREE))
     return s
 
 
@@ -110,7 +119,8 @@ def summary():
     for r in rows:
         il = r["interlayer"]
         g = lambda n: il[min(n, len(il)) - 1]["T_mean"]  # noqa: E731
-        mf = r["mech"].get("free", next(iter(r["mech"].values())))
+        nan = dict(bow_mm=float("nan"), sxx_max_MPa=float("nan"))
+        mf = r["mech"].get("free", next(iter(r["mech"].values()), nan))
         mc = r["mech"].get("clamped")
         lines.append(f"| {r['id']} | {r['mat']} | {r['T_pre_C']:.0f} | {g(1):.0f} / {g(10):.0f} / {g(40):.0f} / "
                      f"{g(80):.0f} | {il[-1]['T_wall_foot']:.0f} | {mf['bow_mm']:.3f} | "
@@ -119,8 +129,8 @@ def summary():
         csv.append(",".join(str(x) for x in [
             r["id"], r["mat"], r["T_pre_C"], r["tag"], r["q_abs"], r["dwell"], round(g(1), 1), round(g(10), 1),
             round(g(40), 1), round(g(80), 1), round(max(x["T_mean"] for x in il), 1), round(il[-1]["T_wall_foot"], 1),
-            round(mf["bow_mm"], 4), round(mc["bow_mm"], 4) if mc else "", round(mc["bow_before_release_mm"], 4) if mc else "",
-            round(mf["sxx_max_MPa"], 1), f"{r['energy']['rel_err']:.2e}", round(r["thermal_runtime_s"], 1),
+            round(mf["bow_mm"], 4) if r["mech"] else "", round(mc["bow_mm"], 4) if mc else "", round(mc["bow_before_release_mm"], 4) if mc else "",
+            round(mf["sxx_max_MPa"], 1) if r["mech"] else "", f"{r['energy']['rel_err']:.2e}", round(r["thermal_runtime_s"], 1),
             round(r["total_runtime_s"], 1)]))
         for k, v in r["mech"].items():
             if k not in ("free", "clamped"):

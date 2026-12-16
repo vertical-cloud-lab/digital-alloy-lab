@@ -21,7 +21,7 @@ from props import MATS  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 FIG = os.path.join(HERE, "figures")
-N = 20000
+N = int(os.environ.get("STREAM_N", "20000"))  # particles per run
 STD_PER_ACT = (101.325 / (S.P_AMB / 1e3)) * (S.T_GAS / 293.15)  # actual per standard litre
 
 
@@ -42,29 +42,37 @@ IN718_PSD = (55e-6, 90e-6, 140e-6)  # estimate: only "50-150 um" is published
 RHO_IN718 = 8190.0  # Special Metals IN718 data sheet, 0.296 lb/in3
 
 
+def _precitec_run(c, sign, sigma_a):
+    th = np.radians(c["theta"])
+    gap = 1.0e-3
+    Re = c["D_in"] / 2 + sign * gap / (2 * np.cos(th))
+    H = Re / np.tan(th)
+    noz = S.Nozzle(kind="annular", H=H, theta_deg=c["theta"], gap=gap, L_ch=20e-3, D_c=4e-3, sigma_a_deg=sigma_a)
+    A = 2 * np.pi * Re * gap
+    fl = S.Flows(carrier_lpm=lpm_for_velocity(c["Uc"], A),
+                 shield_lpm=lpm_for_velocity(c["Us"], np.pi * noz.D_c ** 2 / 4), feed_g_min=18.0)
+    r = S.track(noz, fl, n=N, mat=RHO_IN718, psd=IN718_PSD, size_range=(50e-6, 150e-6), zspan=6e-3)
+    w = S.waist(r)
+    return dict(case=c["name"], sigma_a_deg=sigma_a, ring="bore edge minus half the gap" if sign < 0 else
+                "bore edge plus half the gap", R_ring_mm=Re * 1e3, apex_mm=H * 1e3,
+                model_focus_mm=w["focus_below_exit"] * 1e3, meas_focus_mm=c["focus"] * 1e3,
+                err_focus_mm=(w["focus_below_exit"] - c["focus"]) * 1e3,
+                model_waist_D86_mm=w["D_waist"] * 1e3, meas_waist_mm=c["waist"] * 1e3,
+                err_waist_pct=100 * (w["D_waist"] - c["waist"]) / c["waist"],
+                model_waist_D95_mm=S.waist(r, frac=0.95)["D_waist"] * 1e3, v_exit_mean=float(r.v_exit.mean()))
+
+
 def validate_precitec():
-    rows = []
-    for c in PRECITEC:
-        for interp, sign in (("ring at the bore edge minus half the gap", -1), ("ring at the bore edge plus half the gap", +1)):
-            th = np.radians(c["theta"])
-            gap = 1.0e-3
-            Re = c["D_in"] / 2 + sign * gap / (2 * np.cos(th))
-            H = Re / np.tan(th)
-            noz = S.Nozzle(kind="annular", H=H, theta_deg=c["theta"], gap=gap, L_ch=20e-3, D_c=4e-3,
-                           sigma_a_deg=2.1)
-            A = 2 * np.pi * Re * gap
-            fl = S.Flows(carrier_lpm=lpm_for_velocity(c["Uc"], A),
-                         shield_lpm=lpm_for_velocity(c["Us"], np.pi * noz.D_c ** 2 / 4), feed_g_min=18.0)
-            r = S.track(noz, fl, n=N, mat=RHO_IN718, psd=IN718_PSD, size_range=(50e-6, 150e-6), zspan=6e-3)
-            w = S.waist(r)
-            rows.append(dict(case=c["name"], ring=interp, R_ring_mm=Re * 1e3, apex_mm=H * 1e3,
-                             model_focus_mm=w["focus_below_exit"] * 1e3, meas_focus_mm=c["focus"] * 1e3,
-                             err_focus_mm=(w["focus_below_exit"] - c["focus"]) * 1e3,
-                             model_waist_D86_mm=w["D_waist"] * 1e3, meas_waist_mm=c["waist"] * 1e3,
-                             err_waist_pct=100 * (w["D_waist"] - c["waist"]) / c["waist"],
-                             model_waist_D95_mm=S.waist(r, frac=0.95)["D_waist"] * 1e3,
-                             v_exit_mean=float(r.v_exit.mean())))
-    return rows
+    """Uncalibrated runs (the 3-jet divergence, 2.1 deg) for both ring readings, then the exit divergence of an
+    annular slit calibrated on nozzle No. 1 and tested on nozzle No. 2 (held out)."""
+    rows = [_precitec_run(c, sign, 2.1) for c in PRECITEC for sign in (-1, +1)]
+    sweep = [_precitec_run(PRECITEC[0], -1, sa) for sa in (3.0, 4.0, 5.0, 6.0)]
+    xs = [2.1] + [r["sigma_a_deg"] for r in sweep]
+    ys = [rows[0]["model_waist_D86_mm"]] + [r["model_waist_D86_mm"] for r in sweep]
+    sa_cal = float(np.interp(PRECITEC[0]["waist"] * 1e3, ys, xs))
+    cal = _precitec_run(PRECITEC[0], -1, sa_cal)
+    test = _precitec_run(PRECITEC[1], -1, sa_cal)
+    return dict(uncalibrated=rows, sweep_no1=sweep, sigma_a_annular_deg=sa_cal, calibrated_no1=cal, heldout_no2=test)
 
 
 # Validation 2: Fraunhofer ILT 3-JET-SO16-S as given by Donadello et al. 2022, Opt. Lasers Eng.
@@ -86,8 +94,12 @@ def validate_3jet():
 
 
 # --------------------------------------------------------------------------------------------------
+SIGMA_A_ANNULAR = [2.1]  # replaced by the Precitec calibration at run time
+
+
 def lab_nozzles():
-    return {"4jet": S.Nozzle(kind="4jet", sigma_a_deg=2.1), "annular": S.Nozzle(kind="annular", sigma_a_deg=2.1)}
+    return {"4jet": S.Nozzle(kind="4jet", sigma_a_deg=2.1),
+            "annular": S.Nozzle(kind="annular", sigma_a_deg=SIGMA_A_ANNULAR[0])}
 
 
 BINS = [(45e-6, 63e-6), (63e-6, 90e-6), (90e-6, 125e-6), (125e-6, 150e-6)]
@@ -116,6 +128,7 @@ def run_main():
                                        D95_mm=S.waist(r, frac=0.95)["D_waist"] * 1e3,
                                        v_exit_mean=float(r.v_exit.mean()), v_exit_p10=float(np.quantile(r.v_exit, 0.1)),
                                        v_exit_p90=float(np.quantile(r.v_exit, 0.9)),
+                                       v_arrive_median=float(np.nanmedian(r.v_arrive)),
                                        tau_per_g_s=r.tau_per_g_s, bins=bins, catch=catch,
                                        profile_z_mm=(-r.zplanes * 1e3).round(3).tolist(),
                                        profile_D86_mm=(w["D_profile"] * 1e3).round(4).tolist())
@@ -135,19 +148,24 @@ def run_main():
         ("N 40000 (convergence)", S.Nozzle(kind="4jet", sigma_a_deg=2.1), S.Flows(4.5, 10.0)),
         ("dt 5 us (convergence)", S.Nozzle(kind="4jet", sigma_a_deg=2.1), S.Flows(4.5, 10.0)),
         ("seed 2", S.Nozzle(kind="4jet", sigma_a_deg=2.1), S.Flows(4.5, 10.0)),
+        ("velocity superposition (upper bound)", S.Nozzle(kind="4jet", sigma_a_deg=2.1), S.Flows(4.5, 10.0)),
+        ("fastest jet only (lower bound)", S.Nozzle(kind="4jet", sigma_a_deg=2.1), S.Flows(4.5, 10.0)),
     ]:
         kw = {}
         if name == "no turbulence":
             kw["turb"] = False
         if name.startswith("N 40000"):
-            kw["n"] = 40000
+            kw["n"] = 2 * N
         if name.startswith("dt 5"):
             kw["dt"] = 5e-6
         if name == "seed 2":
             kw["seed"] = 2
+        S.SUPERPOSE = "velocity" if name.startswith("velocity") else "max" if name.startswith("fastest") else "momentum"
         r = S.track(noz, fl, **({"n": N} | kw))
+        S.SUPERPOSE = "momentum"
         w = S.waist(r)
         sens[name] = dict(D86_mm=w["D_waist"] * 1e3, focus_mm=w["focus_below_exit"] * 1e3,
+                          v_arrive_median=float(np.nanmedian(r.v_arrive)),
                           catch_D2=S.catchment(r, -noz.H, 2e-3), catch_D1=S.catchment(r, -noz.H, 1e-3),
                           tau_per_g_s=r.tau_per_g_s)
         print(f"  sens {name}: waist {w['D_waist'] * 1e3:.2f} mm at {w['focus_below_exit'] * 1e3:.2f}, "
@@ -252,6 +270,7 @@ if __name__ == "__main__":
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
     val = dict(precitec=validate_precitec(), ilt_3jet=validate_3jet())
+    SIGMA_A_ANNULAR[0] = val["precitec"]["sigma_a_annular_deg"]
     print(json.dumps(val, indent=1))
     main, sens = run_main()
     heat = run_heating()
