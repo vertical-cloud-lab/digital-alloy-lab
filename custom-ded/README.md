@@ -26,10 +26,12 @@ DED's slow steps now, not after the LPBF runs.**
     (FormAlloy X2, 1 kW, and a CMT cobot), which is where the ONR YIP proposal plans its DED work.
 - **Why the DED is not ready.**
   - **It is a one-day design.** 40 of its 75 BOM lines are still estimates, and 58 of its CAD parts are still envelopes.
-    Its first dense wall is about 22–28 weeks out with one student at 20 hours a week, or about 19 weeks with two
-    ([`fast-track/`](fast-track/README.md)).
+    Its first dense wall is about 21–22 weeks out with one student at 20 hours a week, or about 15 weeks with two
+    ([`fast-track/`](fast-track/README.md)). The LPBF has had a month of design; this has had a day.
   - **It needs a circuit CB 154 doesn't have.** Its 1 kW laser needs a new 208 V 40 A two-pole circuit, or a panel
     on the atomizer's transformer interlocked so the two never run together ([`design/`](design/architecture.md)).
+    PR 294's fast track already claims the one possibly free outlet, 1PA-3,5, for its own laser. So if both machines
+    are built, the DED needs the new circuit in any case.
 - **Why the DED is the better discovery machine, and so comes second rather than never.**
   - **Throughput.** In the campaign twin ([`compare/`](compare/README.md)), with the same 40 hours a week of people,
     it screens about **540 Cu-Ni-Al-Fe-Mn compositions a year against the LPBF's 33**. Each composition costs about
@@ -70,8 +72,9 @@ DED's slow steps now, not after the LPBF runs.**
   audit's totals ([`design/audit/`](design/audit/README.md)): 30 of the 75 lines were read live on 2026-12-16,
   partly through the lab Pi, and 40 are still estimates. The design's first pass gave $26,000 / $53,000 / $171,500
   ([`design/out/bom-totals.md`](design/out/bom-totals.md)). The high end is every line at its top at once (a
-  Western head, Powder Motion Labs feeders, Zaber stages). The fast-track model adds approvals, a field evaluation
-  and safety controls, which brings its version of the same machine to about $79,500 expected.
+  Western head, Powder Motion Labs feeders, Zaber stages). The fast-track model prices a fuller Class 1 laser kit
+  and more facility work and approvals ($16,000 against about $5,500), which brings the same machine to about
+  $73,500 expected.
 - **What it prints, per the melt-pool model** ([`sim/meltpool/`](sim/meltpool/README.md)):
   - CuNi 90/10, CuNi 70/30 and NAB walls need about 0.4–0.7 kW of IR.
   - Pads on a cold plate need 1.1–1.6 kW, and 20–27 % less on a 400 °C plate. So 1 kW covers the naval alloys.
@@ -106,9 +109,9 @@ CB 154's circuits.
 
 | Goal | Pick | Expected cost (range) | First wall | Density | Risk |
 |---|---|---|---|---|---|
-| **Any dense Cu-alloy wall** (NAB or CuNi wire) | Pulsed MIG on a ball-screw XYZ kit, in a welding-curtain booth with a HEPA fume arm | about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks (7.5–24.5) | 99.5 % | 0.23 |
-| **Dense pure-Cu wall** | AC/DC pulse TIG with cold 99.99 % Cu wire in a flow-purged argon box with a 400 °C plate (after Cranfield's TIG walls at 102 % IACS, 125–150 A, under 800 ppm O₂) | about $40,500 ($17,500–88,500) | 15.6 weeks (10.4–30.6) | 99.5 % | 0.30 |
-| **Powder-fed, prints gradients from atomizer powder** | 1.5 kW IR laser, lab-built 2-hopper feeder, Chinese coaxial head, ball-screw kit, Class 1 argon box, heat exchanger loop, on the interlocked atomizer panel | about $69,500 ($35,500–146,000) | 27.9 weeks (18.7–48.4) | 99.5 % | 0.40 |
+| **Any dense Cu-alloy wall** (NAB or CuNi wire) | Pulsed MIG on a ball-screw XYZ kit, in a welding-curtain booth with a HEPA fume arm; needs a new 208 V 40 A circuit, or about $37,000 on the interlocked atomizer panel | about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks (7.5–24.5); 8.0 on PR 294's basis (two students, power settled) | 99.5 % | 0.23 |
+| **Dense pure-Cu wall** | AC/DC pulse TIG with cold 99.99 % Cu wire in a flow-purged argon box with a 400 °C plate (after Cranfield's TIG walls at 102 % IACS, 125–150 A, under 800 ppm O₂; one conference paper, Williams 2019) | about $40,500 ($17,500–88,500) | 15.6 weeks (10.4–30.6) | 99.5 % | 0.30 |
+| **Powder-fed, prints gradients from atomizer powder** | 800 W air-cooled IR laser (price an estimate), two Chinese disc feeders, Chinese coaxial head, ball-screw kit, lab-built Class 1 argon box, 400 °C plate, on a new 208 V 40 A circuit. CuDED-1 at 1 kW is about $73,500 in the same model | about $68,000 ($37,500–148,000) | 21.3 weeks (15.0 with two students) | 99.5 % | 0.36 |
 
 - **Fast track, no capital.** Print the first walls on Mines' CMT cobot and FormAlloy X2, or on Utah's MX-Lab, with
   the lab's atomizer powder or ERCuNiAl wire (ping 2).
@@ -119,8 +122,8 @@ CB 154's circuits.
 
 | | Al LPBF (PR 294's pick) | Cu DED (CuDED-1) | Favors |
 |---|---|---|---|
-| Capital cost, expected | $75,500 all-in; $85,000 with facility work | $60,500 with facility work (audited BOM); about $79,500 with approvals and safety controls (fast-track model) | DED, slightly |
-| Time to first part | sub-size E8 bars at 6.7 weeks (4.7–15.1) | dense wall at 22–28 weeks (one student), about 19 weeks (two) | LPBF, about 4× |
+| Capital cost, expected | $75,500 all-in; $85,000 with facility work | $60,500 with facility work (audited BOM); about $68,000–73,500 with approvals and safety controls (fast-track model) | DED, slightly |
+| Time to first part | sub-size E8 bars at 6.7 weeks (4.7–15.1) | powder-fed dense wall at about 21 weeks (one student), 15 (two); an arc wall at 8–11.5 weeks | LPBF, about 2–3× |
 | Part quality | 30 µm layers; fine features; tensile bars in the process the alloys are meant for | 1–2 mm beads; walls and pads that need machining; 99.5 % expected density | LPBF |
 | Compositions a year (twin) | 33 (17–50) | 539 (428–602) | DED, about 16× |
 | Consumables and people-hours a composition (twin) | $769; 28 h | $53; 3.5 h | DED |
