@@ -136,6 +136,7 @@ def arms() -> dict[str, dict[int, dict]]:
         "pkgfn_d": load_pkgfn("pending_point", "point"),
         "pkgfn_atom20": load_pkgfn("pending_atom20", "saas_atom20", 20.0),
         "pkgfn_long": load_pkgfn("pending_long", "saas_long"),
+        "pkgfn_d_long": load_pkgfn("pending_point_long", "point_long"),
         "eifn_sab": load(PK / "eifn" / "q1", "pending_sab_s025"),
         "eifn_c": load(C_EIFN, "pending"),
     }
@@ -145,7 +146,7 @@ def arms() -> dict[str, dict[int, dict]]:
 
 
 LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20",
-          "pkgfn_long": "pKGFN (a), 13 h cap",
+          "pkgfn_long": "pKGFN (a), 22 h cap", "pkgfn_d_long": "pKGFN (d), 9 h cap",
           "eifn_sab": "EIFN, sample_around_best", "eifn_c": "EIFN, C's runs (default starts)"}
 
 
@@ -340,7 +341,11 @@ def tables(A_: dict, summary: dict) -> list[str]:
              ("pkgfn_atom20", "pkgfn", "regret_refined", "regret_refined"),
              ("pkgfn_long", "eifn_sab", "regret_refined", "regret_refined"),
              ("pkgfn_long", "eifn_sab", "regret_recommended", "regret_recommended"),
-             ("pkgfn_long", "eifn_c", "regret_recommended", "regret_recommended")]
+             ("pkgfn_long", "eifn_c", "regret_recommended", "regret_recommended"),
+             ("pkgfn_d_long", "eifn_sab", "regret_refined", "regret_refined"),
+             ("pkgfn_d_long", "eifn_sab", "regret_recommended", "regret_recommended"),
+             ("pkgfn_d_long", "eifn_c", "regret_recommended", "regret_recommended"),
+             ("pkgfn_long", "pkgfn_d_long", "regret_refined", "regret_refined")]
     L += ["## Paired comparisons", "",
           "p (two-sided sign flip) and the seeds each arm did better on are at the largest budget every seed of "
           "both arms reached (B).", "",
@@ -372,7 +377,7 @@ def tables(A_: dict, summary: dict) -> list[str]:
           "group, and of the records the runs made there, the share that no later step continued (for CALPHAD: "
           "compositions screened and never atomized).", ""]
     summary["spend"] = {}
-    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long"):
+    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long", "pkgfn_d_long"):
         if not A_[arm]:
             continue
         sp = spend(A_[arm])
@@ -396,7 +401,7 @@ def tables(A_: dict, summary: dict) -> list[str]:
           "which its best candidate's knowledge gradient was positive, the medians of that knowledge gradient and of "
           "it per unit cost, and the share of steps that chose the group.", ""]
     summary["kg"] = {}
-    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long"):
+    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long", "pkgfn_d_long"):
         if not A_[arm]:
             continue
         kt = kg_table(A_[arm])
@@ -414,10 +419,12 @@ def tables(A_: dict, summary: dict) -> list[str]:
             L.append(f"| {g} | {pct(k['with_candidates'])} | {pct(k['positive'])} | {num(k['kg_median'])} | "
                      f"{num(k['kg_per_cost_median'])} | {pct(k['chosen'])} |")
         L.append("")
-    if A_["pkgfn"] and A_["pkgfn_long"]:
-        same = overlap(A_["pkgfn"], A_["pkgfn_long"])
-        summary["long_matches_short"] = same
-        L += ["## The 13 h runs against the 3 h 10 min runs", "",
+    for short, long_ in (("pkgfn", "pkgfn_long"), ("pkgfn_d", "pkgfn_d_long")):
+        if not (A_[short] and A_[long_]):
+            continue
+        same = overlap(A_[short], A_[long_])
+        summary.setdefault("long_matches_short", {})[long_] = same
+        L += [f"## {LABELS[long_]} against the 3 h 10 min runs", "",
               f"Over the steps both made, {same['identical']} of {same['n']} seeds chose the same group and recorded "
               f"the same cost and regrets (as the logs give them, to four decimals) at every step"
               + (f"; the earliest difference is at step {same['first_diff_min']}." if same["first_diff_min"] else "."),
@@ -444,7 +451,7 @@ def tables(A_: dict, summary: dict) -> list[str]:
 # chroma floor, adjacent CVD and normal-vision separation, all passing on white); each arm keeps
 # its color in every panel, and tables.md is the table view the contrast warning asks for
 COLORS = {"pkgfn": "#257de0", "eifn_sab": "#f47230", "pkgfn_d": "#00b894", "eifn_c": "#f2a600",
-          "pkgfn_atom20": "#ee7fac", "pkgfn_long": "#257de0"}
+          "pkgfn_atom20": "#ee7fac", "pkgfn_long": "#257de0", "pkgfn_d_long": "#00b894"}
 
 
 def figures(A_: dict) -> None:
@@ -453,10 +460,11 @@ def figures(A_: dict) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    # the 13 h runs repeat the 3 h 10 min runs step for step, so when they are back they
+    # the long runs repeat the 3 h 10 min runs step for step, so when they are back they
     # replace them in the figures
     a_arm = "pkgfn_long" if A_.get("pkgfn_long") else "pkgfn"
-    order = [a_arm, "eifn_sab", "pkgfn_d", "eifn_c", "pkgfn_atom20"]
+    d_arm = "pkgfn_d_long" if A_.get("pkgfn_d_long") else "pkgfn_d"
+    order = [a_arm, "eifn_sab", d_arm, "eifn_c", "pkgfn_atom20"]
     grid = np.linspace(0, EVALS, 97)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
     for ax, key, title in ((axes[0], "regret_refined", "Refined recommendation"),
@@ -486,7 +494,7 @@ def figures(A_: dict) -> None:
     fig.savefig(FIG / "pkgfn_lpbf_regret.png", dpi=150)
     plt.close(fig)
 
-    arms_ = [a for a in (a_arm, "pkgfn_d", "pkgfn_atom20") if A_.get(a)]
+    arms_ = [a for a in (a_arm, d_arm, "pkgfn_atom20") if A_.get(a)]
     if arms_:
         fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
         y = np.arange(len(GROUPS))

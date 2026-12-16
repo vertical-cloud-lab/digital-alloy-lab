@@ -9,7 +9,8 @@
 #   RUN=... bash pkgfn_lpbf.sh submit-smoke SHA                          # a few steps of every arm
 #   RUN=... bash pkgfn_lpbf.sh submit-main SHA                           # the 48-seed arrays
 #   RUN=... SEEDS=20,42 bash pkgfn_lpbf.sh resubmit-a SHA                # (a) tasks slowed by a shared core
-#   RUN=... bash pkgfn_lpbf.sh submit-long SHA                           # (a) to the full budget, 13 h cap
+#   RUN=... bash pkgfn_lpbf.sh submit-long SHA                           # (a) to the full budget, 22 h cap
+#   RUN=... bash pkgfn_lpbf.sh submit-d-long SHA                         # (d) to the full budget, 9 h cap
 #
 # On 2026-12-16 every action ran from the snapshot of dca04b5. submit-main ran at 04:19 UTC.
 # resubmit-a and submit-long were added to this file afterwards, and the same commands were run
@@ -17,7 +18,8 @@
 # others (each process got about one core in total from the two cores Slurm pinned it to, which it
 # shared), so they were cancelled at 04:35 and resubmitted. And pKGFN (a) spends about 0.05 full
 # evaluations a minute (mostly $1 CALPHAD and $100 single-track steps), so the 3 h 10 min cap
-# stops it near half the budget; submit-long reruns the same 48 seeds with a 13 h cap, to finish
+# stops it near a quarter of the budget; submit-long reruns the same 48 seeds with a 22 h cap and
+# 64 GB (the third try), and submit-d-long the (d) seeds with a 9 h cap, to finish
 # after the session (fetch_pkgfn.sh brings them back). OMP_WAIT_POLICY=PASSIVE (in both) only
 # changes how idle threads wait, and the malloc settings of submit-long only where memory is
 # placed, not the numbers. The (a) runs of submit-main have no malloc settings, and 10 GB: those
@@ -29,7 +31,8 @@
 #   pkgfn/q1/pending_seed{S}.json          pKGFN, option (a), the file's costs (atomization 200)
 #   pkgfn/q1/pending_point_seed{S}.json    pKGFN, option (d) (extension)
 #   pkgfn/q1/pending_atom20_seed{S}.json   pKGFN, option (a), atomization 20 (extension)
-#   pkgfn/q1/pending_long_seed{S}.json     pKGFN, option (a), the file's costs, 13 h cap (submit-long)
+#   pkgfn/q1/pending_long_seed{S}.json     pKGFN, option (a), the file's costs, 22 h cap (submit-long)
+#   pkgfn/q1/pending_point_long_seed{S}.json  pKGFN, option (d), 9 h cap (submit-d-long)
 #   eifn/q1/pending_sab_s025_seed{S}.json  EIFN with sample_around_best (sigma 0.025), recording the
 #                                          refined recommendation too
 # C's own EIFN runs at q = 1 (BoTorch's default starts, the same cost per evaluation, 1051) are in
@@ -37,7 +40,7 @@
 set -eo pipefail
 ulimit -c 0
 : "${RUN:?set RUN to the session folder}"
-ACTION="${1:?stage|submit-manu|submit-smoke|submit-main|resubmit-a|submit-long}"
+ACTION="${1:?stage|submit-manu|submit-smoke|submit-main|resubmit-a|submit-long|submit-d-long}"
 SHA="${2:?SHA}"
 d="$RUN/code/${SHA:0:12}"
 P="$d/benchmarks/partial_kgfn"
@@ -105,14 +108,26 @@ resubmit-a)
     log_job "$j" "pKGFN (a), the file's costs, seeds $SEEDS resubmitted"
     ;;
 submit-long)
-    # glibc's malloc fragments over a run's steps: the (a) runs grew by about 70 MB a step and the
-    # 10 GB limit killed them near step 120 (the first try, 16440246, cancelled at 07:12 UTC). A
-    # fixed mmap threshold returns large freed blocks to the system (resident memory stayed flat
-    # at 0.5 GB a step on a runner, against 0.77-0.92 GB and rising), and 16 GB leaves room
+    # The (a) runs grew until the 10 GB limit killed them near step 120. glibc's malloc
+    # fragmentation was part of it: a fixed mmap threshold returns large freed blocks to the system
+    # (resident memory stayed flat at 0.5 GB a step on a runner, against 0.77-0.92 GB and rising).
+    # With it, ORC's resident memory between steps stays at 1.5-2.2 GB, but each step's peak still
+    # grows by about 100 MB (the first two tries: 16440246, 10 GB, cancelled at 07:12 UTC; 16442796,
+    # 16 GB, cancelled at 07:55 UTC near step 40; the third, 16443545). The full budget is about 425 steps of (a), so
+    # 64 GB, and the later steps are slower, so a 22 h cap
     j=$(MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0 OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf \
-        RUNS="pending:1:saas" RUNTAG=_long EXTRA="$PK0 --max-seconds 46800" \
-        TAG=_a_long THREADS=2 TIME=14:00:00 CPUS=2 MEM=16G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
-    log_job "$j" "pKGFN (a), the file's costs, seeds 0-47, 13 h cap"
+        RUNS="pending:1:saas" RUNTAG=_long EXTRA="$PK0 --max-seconds 79200" \
+        TAG=_a_long THREADS=2 TIME=23:00:00 CPUS=2 MEM=64G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (a), the file's costs, seeds 0-47, 22 h cap, 64 GB"
+    ;;
+submit-d-long)
+    # (d) spent a median of 20 of the 24 full evaluations in 3 h 10 min (at least 15), and 7 of its
+    # runs hit their 6 GB; the same runs with the allocator settings, 16 GB and a 9 h cap finish it
+    # (16443546)
+    j=$(MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0 OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf \
+        RUNS="pending:1:point" RUNTAG=_long EXTRA="$PK0 --max-seconds 32400" \
+        TAG=_d_long THREADS=1 TIME=10:00:00 CPUS=1 MEM=16G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (d), the file's costs, seeds 0-47, 9 h cap, 16 GB"
     ;;
 *)
     echo "unknown action $ACTION" >&2; exit 1 ;;
