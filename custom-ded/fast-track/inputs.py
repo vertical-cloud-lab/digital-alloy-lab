@@ -151,16 +151,17 @@ O += [
         f"(https://www.stylecnc.com/laser-welding-machine/price.html, via {SURVEY})",
         "Air-cooled source: the head still needs a small water loop (C-RAD)."),
     opt("H-IR1500", "heat_source", "IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled",
-        (1680, 3900, 5600), (2, 3, 5), 6, 5.0, LAS + ";route=ir;phases=1;cool=water",
+        (1680, 3900, 5600), (2, 3, 5), 6, 5.4, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=1500, anti_hr=False,
              commission_weeks=[2, 4, 8], used=False),
         "conditional (Class 1 enclosure, laser kit)", "listing",
         "https://tangchengwuxi.en.made-in-china.com/product/mQxRKGyTsVhO/China-Max-Fiber-Laser-Source-Mfsc-1500X-"
         "Single ($1,590-1,680, probably a teaser price); https://m.indiamart.com/axionray/fiber-laser-source.html "
         f"(Raycus RFL-C1500S $3,900; MAX 1-1.5 kW $5,600); via {SURVEY}; input: JPT 1.5 kW max 4.5 kW, Raycus "
-        "RFL-C020H < 5.4 kW (https://en.raycuslaser.com/view/2057.html)", IR_NOTE),
+        "RFL-C020H < 5.4 kW (https://en.raycuslaser.com/view/2057.html); the model takes Raycus's 5.4 kW, as the design "
+        "worker's custom-ded/design/out/power-budget.md", IR_NOTE),
     opt("H-IR2000", "heat_source", "IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled",
-        (5300, 7600, 8800), (2, 3, 5), 6, 6.3, LAS + ";route=ir;phases=1;cool=water",
+        (5300, 7600, 8800), (2, 3, 5), 6, 6.5, LAS + ";route=ir;phases=1;cool=water",
         dict(kind="laser", route_key="laser_ir", melt_source="IR1070", p_max_w=2000, anti_hr=False,
              commission_weeks=[2, 4, 8], used=False),
         "conditional (Class 1 enclosure, laser kit)", "listing",

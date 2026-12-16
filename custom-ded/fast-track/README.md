@@ -44,9 +44,9 @@ thin multi-layer wall big enough for an Archimedes density and a polished sectio
   - If the auxiliaries can go on an existing 120 V receptacle: `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400`. About $42,500 expected ($18,000-$92,500), of which $27,500 is the machine with 10 % contingency and $15,000 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.30. Needs a new 208 V circuit: the welder's nameplate input, about 22 A at 208 V (NEC 630.11) is over 1PA-3,5's 3.3 kW (16 A continuous).
   - If both (welder by its draw, auxiliaries on 120 V): `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400`. About $39,000 expected ($16,500-$86,000), of which $27,500 is the machine with 10 % contingency and $11,500 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.32. Runs on circuit 1PA-3,5 (3.1 kW of its 3.3 kW), with a receptacle change.
   - With two students (40 h/week): first wall in 11.5 weeks (6.4-24.0).
-- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`). About $68,500 expected ($34,500-$146,000), of which $52,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: the laser's nameplate input, 5.0 kW, plus 1.2 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`). About $68,500 expected ($34,500-$146,000), of which $52,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: the laser's nameplate input, 5.4 kW, plus 1.2 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
   - What sets the weeks: 378 build hours at 20 h/week, done by week 19.9 as parts arrive; the facility work takes 8 weeks (expected) alongside, so the build sets the start of commissioning; then 5 weeks of commissioning and 3 of approvals after the build.
-  - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`. About $69,500 expected ($35,500-$146,000), of which $52,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.40. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.5 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
+  - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`. About $69,500 expected ($35,500-$146,000), of which $52,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.40. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.9 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
   - Lowest-risk dense option within $10,000 of it: `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`. About $78,000 expected ($40,000-$161,500), of which $62,000 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 21.7 weeks (14.3-38.5); expected density 99.6 %; risk 0.29.
   - With two students (40 h/week): first wall in 18.6 weeks (11.6-34.8).
 - **The design worker's CuDED-1, commercial feeders** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $79,500 expected ($42,000-$162,000), of which $63,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.4 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
@@ -54,35 +54,69 @@ thin multi-layer wall big enough for an Archimedes density and a polished sectio
 - **The design worker's CuDED-1 on the atomizer panel** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM`. About $80,500 expected ($43,000-$162,000), of which $63,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.37. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (2.7 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
 <!-- END answer -->
 
+**Step 0, before any capital:** print first walls on machines that already exist (the Colorado School of Mines'
+Fronius CMT cobot and FormAlloy X2, or the Utah MX-Lab) with the lab's atomizer powder or ERCuNiAl wire, to set the
+process windows before buying anything. Access, cost and lead time have not been asked. The model below does not
+count this step.
+
 What the numbers say:
 
 - **An arc is the cheap way to a dense copper-alloy wall.** Wire-arc walls of nickel-aluminum bronze (NAB) and
   copper-nickel come out fully dense in the published record (pulsed GMAW and CMT; [`evidence.csv`](evidence.csv)),
   and a pulsed-MIG welder costs less than any laser that can fuse copper. The arc needs no Class 1 enclosure, no LSO
-  review and no chiller; it does need UV shielding, fume capture at the arc (nickel) and, under NEC 630.11, a circuit
-  sized for the welder's nameplate.
-- **Pure copper is harder.** Arc walls of pure copper use copper welding wire (Cu1897, the CuAg1 class, about 99 %
-  Cu; survey row W01, whose authors call it ERCu). Pulsed MIG reaches about 99 % with local shielding, so the
-  cheapest pure-Cu configurations put the arc in an inert box, and CMT does better. From 99.9 %
-  powder, an IR laser needs 1.9 kW or more to reach 99.5 % (L-rows of the survey); the cheapest powder-fed pure-Cu
-  machine in the model is in `reference_points` of [`out/summary.json`](out/summary.json) and carries a risk near 0.7.
+  review and no chiller; it does need UV shielding, fume capture at the arc (nickel) and a circuit that carries the
+  welder's nameplate input (NEC 630.11).
+- **For pure copper, TIG with cold 99.99 % Cu wire in an argon box is the pick.** Williams et al. (RAPDASA 2019,
+  found by the routes worker) built pure-Cu walls at 125-150 A in an argon tent below 800 ppm O2 that reached 102 %
+  IACS with no visible pores; the same wire under a local torch shield was porous. The model takes 99.5 % in a tent,
+  box or chamber and 97.5 % (estimate) under a local shield, from one conference paper, so the spread is wide. MIG and
+  CMT walls of "pure" copper in the record use ERCu-type or Cu1897 welding wire (about 98-99 % Cu; ERCu gave about
+  20 % IACS in the same study): dense, but not pure-copper conductors. The used CMT in a purge box is the lowest-risk
+  dense option within $10,000 of the TIG pick. From 99.9 % powder, an IR laser needs 1.9 kW or more to reach 99.5 %
+  (survey L-rows); the cheapest powder-fed pure-Cu machine is in `reference_points` of
+  [`out/summary.json`](out/summary.json), at a risk near 0.7.
+- **TIG is not on the Cu-alloy front** because nobody has published a density for a GTAW wall of NAB or Cu-Ni (the
+  routes worker found only welding practice), so the model gives it 99.0 +/- 0.8 % against pulsed MIG's 99.5 +/-
+  0.4 % (survey rows W08 and W17). At about the same price, pulsed MIG is then both denser and less risky. A GTAW NAB
+  wall in step 0 would settle it.
+- **What sets goal 1's 11.5 weeks.** Two things run side by side: 140 build hours at 20 h/week (done by week 8 as the
+  parts arrive; the linear kit's 60 h is the largest share) and the new circuit (8 weeks expected, estimate). Then
+  come 2 weeks of commissioning and 1.5 weeks of approvals after the build (EHS's review, and a field evaluation
+  counted at 50 %). Shortening the build alone doesn't help while the circuit takes 8 weeks.
+- **No new circuit.** Under the default, fail-closed reading (the welder counted at its nameplate I1eff, and every
+  load on the one circuit, since the brief gives CB 154 "1PA-3,5 ... nothing else"), no dense configuration fits
+  1PA-3,5 alone. Each pick's variant on the atomizer-transformer panel (the design worker's scenario c', interlocked so
+  the DED and the atomizer never run together) costs about $1,000 more for the same weeks, as the answer's bullets
+  show. If Facilities sizes the welder by its draw and the auxiliaries can use an existing 120 V receptacle, the goal 1
+  pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks.
+- **Head to head with PR 294's LPBF.** PR 294's front starts at 4.2 weeks (low end) and its pick reaches first E8 bars
+  at 6.7 weeks expected (4.7-15.1), for $75,500 all-in ($85,000 with CB 154's facility work), with used parts, stock
+  enclosures, and a critical-chain schedule of task durations with the approvals as gates alongside. The basis here
+  is slower by construction: one student at 20 h/week does every build hour, and approvals come after the build. On
+  the closest basis (two students at 40 h/week, and the circuit question settled in 1PA-3,5's favor; run
+  `sensitivity_lpbf_comparable`), the goal 1 pick reaches its first wall in 8.0 weeks (5.0-20.0) for about $32,500.
 - **Powder-fed machines that can grade Cu-Ni-Al-Fe-Mn cost about twice as much and take two to three times as long.**
   The laser, the Class 1 kit, the coaxial head, two feeders, the powder-handling set, the field evaluation and the
   LSO's review all add up, and so do the build hours of a lab-built feeder.
-- **Facility work is a large share of the cheap picks:** the exhaust tie-in and, for a welder or a laser over 3.3 kW
-  at the wall, a new circuit. Section 4 lists the checks that could take them off.
+- **Goal 3 against the design worker's CuDED-1** ([`custom-ded/design/architecture.md`](../design/architecture.md),
+  [`out/bom-totals.md`](../design/out/bom-totals.md): a 1 kW fiber laser, a Chinese coaxial head, two feeders,
+  ballscrew XY + Z, a made chamber, a chilled-water loop and a 400 C heater; $26,000 / $53,000 / $171,500 for the
+  machine with contingency, $58,500 expected with Facilities). The same machine in this model is the last lines of
+  the answer above, at about $79,500 expected with commercial feeders. The difference is mostly three lines: this
+  model's commercial two-hopper feeder is $12,000 expected (estimate) against two Chinese single-hopper disc feeders at
+  $5,000 there; its Class 1 laser kit is $11,000 expected (the safety worker's `controls-cost.csv`) against $4,644
+  there; and facility work and approvals are $16,000 here (the field evaluation, and the safety worker's exhaust line
+  with a HEPA stage and spark arrestor) against $5,250 there. Both sets are estimates. With the lab-built feeder,
+  CuDED-1 comes to about $69,500 at risk 0.46, over the 0.4 ceiling, because a 1 kW source has a thinner melt-pool
+  margin on NAB than 1.5 kW; the goal 3 pick takes the 1.5 kW source (the Chinese prices overlap). That pick fits a
+  new 40 A circuit only without the heater (5.4 kW for the Raycus source, plus 1.25 kW for the rest, against 6.66 kW);
+  the design worker's budget, with its 1.5 kW heater, puts 1.5 kW on the interlocked atomizer panel or a 45 kVA
+  transformer instead.
+- **Facility work is a large share of the cheap picks:** the exhaust tie-in and a new circuit. Section 4 lists the
+  checks that could take them off.
 - **The UR12e is never on a front.** Depositing from its MiR250 is ruled out by the lab-fit worker (docking error
   4-26 mm at the nozzle), so the model moves it onto a pedestal; even then the robot guarding, the sharing with other
   projects and the booth or robot cell it needs cost more than a ballscrew kit.
-- **A check against the design worker's CuDED-1** ([`custom-ded/design/out/bom-totals.md`](../design/out/bom-totals.md),
-  read 22:15 UTC: a 1 kW fiber laser, a coaxial head, two feeders, ballscrew XY + Z and a made chamber, the goal 3
-  kind of machine). Its machine with contingency comes to about $53,000 expected, close to the goal 3 pick's machine
-  here (about $52,500). The facility work and approvals differ more (about $5,500 there, $16,000 here): this model
-  adds the field evaluation and takes the safety worker's exhaust line, with its HEPA stage and spark arrestor
-  ($3,000-12,000), where the design BOM has a duct only ($500-3,000). Both are estimates.
-- **Against PR 294's LPBF pick** ($75,500 all-in, $85,000 with CB 154's facility work, first E8 bars at 6.7 weeks):
-  the arc picks here cost about half. The weeks are not on the same basis: here every build hour falls on one
-  student at 20 h/week, and approvals come after the build.
 
 ## 2. The picks and the Pareto fronts
 
@@ -99,7 +133,7 @@ configuration with expected density of at least 99 % and risk at most 0.4.
 <!-- END picks -->
 
 <!-- BEGIN stats -->
-725,760 combinations enumerated; 697,410 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 28,350 checked by the safety gate, 23,162 fail it and 5,188 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 70.
+725,760 combinations enumerated; 697,410 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 28,350 checked by the safety gate, 23,162 fail it and 5,188 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 73.
 <!-- END stats -->
 
 ![Expected cost against expected weeks for every configuration that passes the safety gate (gray) and the three fronts colored by expected density; the picks are orange stars](img/cost_vs_weeks_fronts.png)
@@ -183,7 +217,7 @@ expected weeks (section 5.5). "Circuit" is the facility work the power gate asks
 ### Goal 3: powder-fed, two or more feeders, for Cu-Ni-Al-Fe-Mn gradients from atomizer powder
 
 <!-- BEGIN front-goal3_powder_gradient -->
-70 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
+73 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
 
 | # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
 |---|---|---|---|---|---|---|---|---|
@@ -340,7 +374,8 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 
 | Risk | Check (day 0 unless noted) | Fallback |
 |---|---|---|
-| **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); the model takes 25 A at 208 V for a 200-250 A pulsed MIG (estimate; the TIG 200 A class is 21.9 A, and Everlast lists 38 A at 240 V for its Cyclone 263Pi), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The `--arc-rule process` run (section 5.6): if Facilities accepts sizing by the draw at the arc setting the alloy needs, the goal 1 pick runs on 1PA-3,5. Otherwise build while the circuit goes in; the 8 expected weeks (estimate) overlap the build. |
+| **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); the model takes 25 A at 208 V for a 200-250 A pulsed MIG (estimate; the TIG 200 A class is 21.9 A, and Everlast lists 38 A at 240 V for its Cyclone 263Pi), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The sensitivity runs (section 5.6): if Facilities sizes the welder by its draw at the arc setting the alloy needs and the auxiliaries can use an existing 120 V receptacle, the goal 1 pick runs on 1PA-3,5 (either change alone is not enough). Otherwise build while the circuit goes in; its 8 expected weeks (estimate) overlap the build. |
+| **The atomizer-transformer panel.** The design worker's scenario c' puts a panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run together. | Ask the PI and Facilities whether a panel may go on the transformer's secondary, and whether the atomizer's schedule allows the interlock. | A new 208 V 40 A circuit, about $1,000 less in the model (estimate) and the same weeks. |
 | **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. | Facilities confirms the panel schedule. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate; the design worker's BOM allows $2,500 for a 40 A circuit, line F02) is already in every configuration the power gate sends there. |
 | **Fume and exhaust.** Arc and laser deposition of Cu-Ni alloys makes nickel fume (NIOSH REL 0.015 mg/m3, safety worker). The model puts an exhaust tie-in (FW-EXHAUST, $3,000-12,000, 2-8 weeks, estimate) in every configuration. | Ask EHS whether a HEPA fume arm may recirculate in CB 154 or must be ducted out. | If recirculation is allowed, FW-EXHAUST drops out of every configuration, about $6,000 off each (estimate). If a duct alone will do, the design worker's BOM allows $500-3,000 for it (line F03). |
 | **Field evaluation and permit.** The safety worker reads the 2024 IFC (enforced in Utah since 2026-07-01), section 319, as putting a lab-built AM machine that uses inert gas or metal powder through a UL 2011 field evaluation and an operational permit ($2,500-20,000, estimate). | Ask the Fire Marshal whether arc wire on argon counts (the model counts it at 50 %). | For lasers and powder it is counted in full, with its weeks after the build. |
@@ -381,13 +416,26 @@ The gate's counts are in [`out/gate_failures.csv`](out/gate_failures.csv).
 
 ### 5.3 The power gate and facility work
 
-CB 154 has one 20 A two-pole circuit at 208 V that may be free (1PA-3,5): 16 A continuous, 3.3 kW. A configuration
-whose heat source draws more needs a new 208 V circuit (up to 40 A continuous, 8.3 kW; estimate); a three-phase source
-always needs a new three-phase circuit. Lasers count their nameplate input. Welders count their nameplate I1eff at
-208 V (NEC 630.11) by default; the `--arc-rule process` run counts instead 1.3 times the melt-pool model's fusion
-power, divided by 0.81 (inverter efficiency times power factor, estimate). Auxiliaries (feeders, motion, enclosure,
-cooling, preheat, controls) go on a 120 V receptacle up to 1.92 kW, or a new 120 V circuit. Every configuration also
-gets the exhaust tie-in and the field evaluation (section 4).
+CB 154 has one 20 A two-pole circuit at 208 V that may be free (1PA-3,5): 16 A continuous, 3.3 kW, and nothing else
+(issue 469 brief). By default every load of the machine goes on its one circuit, as in the design worker's power
+budget: the heat source plus the feeders, motion, enclosure fans, cooling pump, heater and controls. A laser counts
+its nameplate input and every other load counts at 125 % (continuous, NEC 210.19/210.20). A welder counts its
+nameplate I1eff at 100 %, because NEC 630.11 compares I1eff with the conductor ampacity directly. What doesn't fit
+1PA-3,5 needs one of:
+
+- a new 208 V 40 A two-pole circuit (FW-NEW208: up to 6.66 kW continuous, $2,000-8,000, 4-12 weeks, estimate);
+- a new three-phase circuit (FW-NEW3PH), for three-phase sources or anything over 6.66 kW;
+- a panel on the atomizer's 30 kVA 400Y/231 V transformer (FW-ATOMPANEL, the design worker's scenario c'), interlocked
+  so the DED and the atomizer never run together: the source on one 231 V phase up to 7.6 kW, or a 400 V three-phase
+  source (the Fronius CMT sets), the rest on the other phases ($3,000-8,000, 2-12 weeks, estimate; risk x0.90 for
+  Facilities' schedule, the PI's agreement and the shared transformer). The model evaluates this variant beside the
+  building circuit for every configuration that would need a new circuit; such rows carry `@ATOM` in their name.
+
+Sensitivity runs relax the two strict readings: `--arc-rule process` counts a welder at its draw at the arc setting
+the alloy needs (1.3 times the melt-pool model's fusion power, divided by 0.81 for inverter efficiency and power
+factor; estimate), and `--aux-circuit 120v` puts the auxiliaries on an existing 120 V receptacle (up to 1.92 kW,
+otherwise a new 120 V circuit). Every configuration also gets the exhaust tie-in and the field evaluation
+(section 4).
 
 ### 5.4 Cost and weeks
 
@@ -408,7 +456,9 @@ gets the exhaust tie-in and the field evaluation (section 4).
   ([`inputs/meltpool_fusion_power.csv`](inputs/meltpool_fusion_power.csv)). If the source's power is below the wall
   value (margin m < 1), the density is capped at 99 - 8(1 - m) with a spread of at least 2 points; for 1 <= m < 1.3 it
   drops by 1.5(1.3 - m). The atmosphere shifts it (arc evidence is from local shielding, laser evidence from inert
-  cells; shifts in `pareto.py`, estimates), a lab-made head takes 0.2 points and a lab-built feeder 0.1.
+  cells; shifts in `pareto.py`, estimates), a lab-made head takes 0.2 points and a lab-built feeder 0.1. An evidence
+  row can hold for one atmosphere only (TIG pure Cu: a local shield or an inert tent, box or chamber); such a row
+  already includes its atmosphere, so it gets no shift.
 - **Risk** is 1 - P(density >= 99 %) x P(done within twice the expected weeks) x the product of the multipliers
   below. P(density >= 99 %) is from a normal with the evidence spread; the schedule part is a triangular distribution
   over the low / expected / high weeks.
@@ -420,7 +470,7 @@ gets the exhaust tie-in and the field evaluation (section 4).
 | IR back reflection: pure Cu (anti-HR source) / Cu alloy (anti-HR source) | 0.85 (0.95) / 0.97 (0.99) |
 | blue or green back reflection; single-source supply | 0.98; 0.90 |
 | shared robot; powder hoses on the arm | 0.90; 0.95 |
-| new circuit (Facilities' schedule); within 10 % of 1PA-3,5 | 0.92; 0.95 |
+| new circuit (Facilities' schedule); the atomizer-transformer panel; within 10 % of 1PA-3,5 | 0.92; 0.90; 0.95 |
 | source can't fuse a thick same-alloy plate (start on steel or preheat) | 0.95 |
 | LSO review; field evaluation | 0.95; 0.95 |
 | laser in a glovebox; arc in a glovebox | 0.95; 0.95 |
@@ -430,11 +480,16 @@ gets the exhaust tie-in and the field evaluation (section 4).
 
 ### 5.6 Sensitivity runs
 
-- `--arc-rule process`: welders' circuits sized by the draw at the needed arc setting instead of the nameplate.
-- `--hours-per-week 40`: two students, or one full time.
+| Run | What changes |
+|---|---|
+| [`out/sensitivity_arc_process/`](out/sensitivity_arc_process/) | welders' circuits sized by the draw at the needed arc setting, not the nameplate |
+| [`out/sensitivity_aux_120v/`](out/sensitivity_aux_120v/) | auxiliaries on an existing 120 V receptacle |
+| [`out/sensitivity_power_best_case/`](out/sensitivity_power_best_case/) | both of the above |
+| [`out/sensitivity_two_students/`](out/sensitivity_two_students/) | 40 h/week of build time instead of 20 |
+| [`out/sensitivity_lpbf_comparable/`](out/sensitivity_lpbf_comparable/) | both power readings and 40 h/week: the closest basis to PR 294's schedule |
 
-Their fronts and picks are in [`out/sensitivity_arc_process/`](out/sensitivity_arc_process/) and
-[`out/sensitivity_two_students/`](out/sensitivity_two_students/); the answer in section 1 quotes them.
+Each has its own fronts, picks and `summary.json`; the answer in section 1 quotes the first four where they change a
+pick.
 
 ## 6. Inputs from the other workers
 
@@ -444,11 +499,11 @@ refresh). Paths are as they will be in the repo.
 | Worker | Files read | Used for |
 |---|---|---|
 | survey | `custom-ded/survey/cu-ded-record.csv` (67 published Cu DED results), `component-prices.csv`, `used-market.csv`, `systems.md` | density evidence and DOIs; laser, head, feeder, stage and enclosure prices; used CMT and IPG listings |
-| routes | `custom-ded/routes/routes.csv`, `wall_power.csv`, `wall_power.py` | routes, PTA powder size, wall power of the sources |
+| routes | `custom-ded/routes/README.md`, `routes.csv`, `wall_power.csv`, `wall_power.py` | routes, PTA powder size, wall power of the sources; TIG cold wire in an argon tent for pure Cu (Williams et al. 2019) and the tent's cost |
 | safety | `custom-ded/safety/controls-cost.csv`, `custom-ded/safety/README.md` | the arc, laser, robot, powder and gas kits; the code status (IFC 2024 section 319); back reflection; Ni fume; the exhaust line |
 | melt pool | `custom-ded/sim/meltpool/process_windows.csv` | fusion power per alloy, source and preheat |
 | lab fit | `custom-ded/lab-fit/robots.md`, `feedstock_use.csv` | the UR12e/MiR250 limits; atomizer lot size; CB 154's circuits |
-| design | `custom-ded/design/parts-for-cad.md`, `bom.csv`, `out/bom-totals.md` | the design worker's concept (1 kW fiber, coaxial head, two feeders, ballscrew XY + Z, 0.38 m3 chamber) and its bill of materials, to check the goal 3 pick against (section 1); the import-duty allowance on Chinese lasers (line L02) |
+| design | `custom-ded/design/architecture.md`, `parts-for-cad.md`, `bom.csv`, `out/bom-totals.md`, `out/power-budget.md` | CuDED-1 (1 kW fiber, coaxial head, two feeders, ballscrew XY + Z, 0.38 m3 chamber) and its bill of materials, to check the goal 3 pick against (section 1); the import-duty allowance on Chinese lasers (line L02); the circuit scenarios, including the atomizer-transformer panel (c') and the 40 A circuit (b'); the lasers' maximum inputs |
 
 From earlier work: PR 294's facility options and cooling study (branch `claude/desktop-lpbf-fast-track`,
 `desktop-lpbf/pareto/controls/options.csv` and `desktop-lpbf/fast-track/cooling/`) and the DED option survey of
@@ -463,7 +518,11 @@ Labeled "estimate" in [`options.csv`](options.csv) (the `status` column) or in `
   IR sources, the 500 W and 1 kW blue and the 1 kW green sources (quote only), PTA's expected and high, the
   lab-built box and chamber, controls, gas and consumables;
 - the pulsed MIG's nameplate I1eff (25 A at 208 V);
-- all facility work (circuits, exhaust tie-in) and the field evaluation, and every approval's weeks;
+- all facility work (circuits, the atomizer-transformer panel, exhaust tie-in) and the field evaluation, and every
+  approval's weeks;
+- the flexible argon tent ($1,000-3,000, routes worker) and the 25 % import duty on Chinese lasers (as the design
+  worker's BOM);
+- the TIG pure-Cu densities (99.5 % in a tent from 102 % IACS, 97.5 % under a local shield: one conference paper);
 - build hours, commissioning weeks and the 0.75 / 1 / 1.5 build spread;
 - the density shifts for atmosphere and lab-made parts, and every risk multiplier;
 - the 10 % contingency (PR 294's practice) and the 1.3 process margin over the melt-pool fusion power.
@@ -473,8 +532,12 @@ Labeled "estimate" in [`options.csv`](options.csv) (the `status` column) or in `
 ```bash
 cd custom-ded/fast-track
 python inputs.py --meltpool ../sim/meltpool/process_windows.csv   # options.csv, evidence.csv, inputs/
-python pareto.py --arc-rule process --out sensitivity_arc_process  # sensitivity runs first: the README quotes them
+# sensitivity runs first: the README quotes them
+python pareto.py --arc-rule process --out sensitivity_arc_process
+python pareto.py --aux-circuit 120v --out sensitivity_aux_120v
+python pareto.py --arc-rule process --aux-circuit 120v --out sensitivity_power_best_case
 python pareto.py --hours-per-week 40 --out sensitivity_two_students
+python pareto.py --arc-rule process --aux-circuit 120v --hours-per-week 40 --out sensitivity_lpbf_comparable
 python pareto.py                                                   # fronts, figures, order lists, both READMEs
 ```
 
