@@ -74,7 +74,7 @@ NOW = {
     "M1e": "one cordset: 0 at Digi-Key until Jan 18", "MON2": "MCWHL7 on lead time; SM1T2 3-4 weeks",
     "G10b": "60 business days: order now or use a stand-in",
     "S1": "IDEC's FB3W-413Z box: 27-week factory lead at Digi-Key (or an in-stock box); the tower light ~15 days",
-    "MON4": "ST1XY-S and SM1T2: Thorlabs' overseas stock, 3-4 weeks",
+    "MON4": "ST1XY-S and SM1T2: Thorlabs' overseas stock, 3-4 weeks; PDA36A2 on lead time, no date shown",
 }
 WAIT = {
     "M3": "the feed piston (issue 422): a rising piston may replace the hopper",
@@ -121,9 +121,11 @@ LATE_NOTE = {
     "G1b": "Not late for FT-1 (Jan 11), but it lands after the break.",
     "M1e": "One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.",
     "S1": "IDEC's FB3W-413Z box isn't stocked at Digi-Key (27-week factory lead). Any in-stock 4-hole box for 22 mm "
-          "operators takes the same switches. The PATLITE tower light ships in about 15 days.",
-    "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks. The rest is in stock. "
-            "Fit the coaxial branch after S1's checks, or ask Thorlabs for a US date.",
+          "operators takes the same switches. The PATLITE tower light ships in about 15 days. The E-stop, key switch, "
+          "pushbutton and indicator were priced from Digi-Key's results list, which shows no stock.",
+    "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode "
+            "(PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's "
+            "checks, and ask Thorlabs for dates.",
 }
 
 
