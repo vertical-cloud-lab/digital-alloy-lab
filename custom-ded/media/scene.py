@@ -356,7 +356,8 @@ def smoother(s):
 
 
 def cam_lerp(a, b, s):
-    """Eased in-between: the view direction turned on a great circle, distance, focal point and view angle lerped."""
+    """In-between at s: the view direction turned on a great circle, the distance geometric, the focal point lerped
+    (with the distance on a zoom), the view angle lerped."""
     fa, fb = np.asarray(a.focal, float), np.asarray(b.focal, float)
     da, db = np.asarray(a.pos, float) - fa, np.asarray(b.pos, float) - fb
     ra, rb = np.linalg.norm(da), np.linalg.norm(db)
@@ -367,7 +368,10 @@ def cam_lerp(a, b, s):
     else:
         u = (math.sin((1 - s) * om) * ua + math.sin(s * om) * ub) / math.sin(om)
     r = math.exp(math.log(ra) * (1 - s) + math.log(rb) * s)
-    f = fa * (1 - s) + fb * s
+    # on a zoom the focal point moves with the distance, not with s: its shift is then the same share of the
+    # (shrinking or growing) picture every frame, instead of speeding up on screen as the camera closes in
+    w = (ra - r) / (ra - rb) if abs(math.log(rb / ra)) > 0.2 else s
+    f = fa * (1 - w) + fb * w
     return Cam(tuple(f + r * u), tuple(f), (0.0, 0.0, 1.0), a.angle * (1 - s) + b.angle * s)
 
 

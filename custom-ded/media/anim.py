@@ -44,6 +44,12 @@ SUB_TOP = 1092.0                     # substrate top (parts.json: substrate bbox
 HEAD_XY = (500.0, 425.0)
 WALL = dict(u=60.0, v=10.0, h=40.0)  # the test wall: 60 long (X), 10 thick (Y), 40 tall
 HOME_Z = 40.0
+CAM_EDGE = 0.25                     # camera moves: eased over the first and last quarter, constant speed between
+CARRY_S, SEAT_S, HOLD_S = 0.56, 0.28, 0.14  # a step: carried to 25 mm short of its place, seated, held
+MOVE_S = 2.8                        # a move between chapters, and to the circling camera
+CHAPTER_MOVE_S = dict(chamber=3.4, lower=4.8, fiber=4.0, feedhose=4.0, orbit=4.2)   # longer moves, so that at their fastest the picture
+                                    # shifts at most ~1/7 of its width a second (measured on a 320 x 180 render)
+MOVE_SETTLE_S = 1.1                 # after a chapter move, the next step starts this long before the move ends
 TIP0 = SUB_TOP + 12.0                # nozzle tip at Z carriage 0
 
 
@@ -60,7 +66,7 @@ def F(t):
 EXCLUDE = [r"^Test wall"]            # the build: grown during the run, not assembled
 STEPS = [
     ("wide", "frame", [r"^Leveling feet", r"^Frame posts", r"^Frame rails", r"^Chamber floor plate",
-                       r"^Chamber roof plate"], ["down"], dict(D=1700, carry=1.4, seat=0.45, hold=0.3)),
+                       r"^Chamber roof plate"], ["down"], dict(D=800, carry=2.0, seat=0.45, hold=0.3)),
     ("wide", "back wall", [r"^Chamber back wall", r"^Ar diffuser", r"^O2 sample port"], ["front"], dict(D=1300)),
     ("wide", "right wall", [r"^Chamber right wall", r"^Exhaust port"], ["front"], dict(D=1300)),
     ("chamber", "Y stage", [r"^XY base plate", r"^Y ballscrew", r"^Y bellows"], ["front", "front_down"], {}),
@@ -286,24 +292,35 @@ class Timeline:
         self.f = 0
 
     def cam_at_frame(self, f):
-        cam = self.cam0
+        """The camera of the latest move begun by frame f (moves never overlap: see move_cam)."""
+        cur = None
         for s in self.cam_segs:
-            if f < s["f0"]:
-                break
-            if f >= s["f1"]:
-                cam = s["b"]
-            else:
-                u = (f - s["f0"]) / max(1, s["f1"] - s["f0"])
-                if s.get("kind") == "orbit":
-                    cam = orbit_cam(s, u)
-                else:
-                    cam = S.cam_lerp(s["a"], s["b"], (S.smoother if s.get("smooth") else S.ease)(u))
-                break
-        return cam
+            if s["f0"] <= f and (cur is None or s["f0"] >= cur["f0"]):
+                cur = s
+        if cur is None:
+            return self.cam0
+        if f >= cur["f1"]:
+            return cur["b"]
+        u = (f - cur["f0"]) / max(1, cur["f1"] - cur["f0"])
+        if cur.get("kind") == "orbit":
+            return orbit_cam(cur, u)
+        return S.cam_lerp(cur["a"], cur["b"], trapezoid(u, CAM_EDGE))
 
-    def move_cam(self, b, f0, dur, smooth=True):
+    def move_cam(self, b, f0, dur, merge=False):
+        """A move to camera b from frame f0: constant speed between eased ends (trapezoid). Asked for while another
+        move runs: with merge (a step's own camera right after a chapter move) it retargets that move, else it
+        starts when that one ends. Never two moves at once, so no jump when one ends. Returns the start frame."""
+        if self.cam_segs:
+            last = self.cam_segs[-1]
+            if last.get("kind") != "orbit" and last["f0"] <= f0 < last["f1"]:
+                if merge:
+                    last["b"] = b
+                    last["f1"] = max(last["f1"], f0 + max(1, F(dur)))
+                    return last["f0"]
+                f0 = last["f1"]
         a = self.cam_at_frame(f0)
-        self.cam_segs.append(dict(f0=f0, f1=f0 + max(1, F(dur)), a=a, b=b, smooth=smooth))
+        self.cam_segs.append(dict(f0=f0, f1=f0 + max(1, F(dur)), a=a, b=b))
+        return f0
 
 
 def trapezoid(u, edge=0.12):
@@ -382,7 +399,7 @@ def schedule(rec, f):
                   path=rec["path"], cam=rec["cam"])
         st["f_end"] = st["f1"] + F(0.2)
         return st
-    carry, seat, hold = opts.get("carry", 0.62), opts.get("seat", 0.3), opts.get("hold", 0.18)
+    carry, seat, hold = opts.get("carry", CARRY_S), opts.get("seat", SEAT_S), opts.get("hold", HOLD_S)
     st = dict(kind="insert", label=rec["label"], names=names, f0=f, way=rec["way"], path=rec["path"],
               f_carry=f + F(carry), f_seat=f + F(carry + seat), base_deg=rec.get("base_deg"), why=rec.get("why", ""),
               cam=rec["cam"])
@@ -409,6 +426,11 @@ def cam_candidates(base):
     return out
 
 
+def choice_move_s(mv):
+    """Duration of a move to a step's own camera, from its size (cam_move: radians + log distance + focal shift)."""
+    return min(2.8, max(2.0, mv + 1.2))
+
+
 def build_timeline(parts, recs, measure=True):
     """Pass 1: each step's camera (the chapter's, unless a measured candidate sees the part better) and its frames;
     the panels while the camera circles the machine. Pass 2: the measurements over each joint's frames."""
@@ -428,17 +450,17 @@ def build_timeline(parts, recs, measure=True):
             if chapter == "orbit":
                 o = dict(kind="orbit", profile="trapezoid", center=ORBIT["center"], az0=ORBIT["az0"],
                          az1=ORBIT["az1"], el0=ORBIT["el"], el1=ORBIT["el"], d0=ORBIT["d"], d1=ORBIT["d"])
-                f0 = max(0, tl.f - F(0.3))
-                tl.move_cam(orbit_cam(o, 0.0), f0, 1.6)
-                orbit_f0 = f0 + F(1.6)
+                f0 = tl.move_cam(orbit_cam(o, 0.0), max(0, tl.f - F(0.3)), CHAPTER_MOVE_S["orbit"])
+                orbit_f0 = f0 + F(CHAPTER_MOVE_S["orbit"])
                 o["f0"] = orbit_f0
                 o["f1"] = orbit_f0 + F((ORBIT["az1"] - ORBIT["az0"]) / ORBIT["speed"])
                 cur = None
             else:
                 f0 = max(0, tl.f - F(0.35))
-                tl.move_cam(cams[chapter], f0, 1.6)
+                dur = CHAPTER_MOVE_S.get(chapter, MOVE_S)
+                f0 = tl.move_cam(cams[chapter], f0, dur)
                 cur = cams[chapter]
-                tl.f = f0 + F(0.85)
+                tl.f = max(tl.f, f0 + F(dur - MOVE_SETTLE_S))
         forced = rec.get("opts", {}).get("cam") if chapter != "orbit" else None
         if forced is not None:
             # a camera set for this step (az, el, distance about the chapter's focal point), found by a sweep where
@@ -446,9 +468,8 @@ def build_timeline(parts, recs, measure=True):
             best = S.cam_at(cams[chapter].focal, *forced, cams[chapter].angle)
             mv = cam_move(cur, best)
             if mv > 1e-6:
-                f0 = max(0, tl.f - F(0.3))
-                dur = min(2.0, max(1.2, 0.8 * mv + 0.6))
-                tl.move_cam(best, f0, dur)
+                dur = choice_move_s(mv)
+                f0 = tl.move_cam(best, max(0, tl.f - F(0.3)), dur, merge=True)
                 tl.f = max(tl.f, f0 + F(dur) - F(0.5))
                 cur = best
             if measure:
@@ -467,9 +488,8 @@ def build_timeline(parts, recs, measure=True):
                     if qq["score"] > best_q["score"] + 1e-6:
                         best, best_q = c, qq
                 if best is not cur:
-                    f0 = max(0, tl.f - F(0.3))
-                    dur = min(1.8, max(1.0, 0.8 * cam_move(cur, best) + 0.5))
-                    tl.move_cam(best, f0, dur)
+                    dur = choice_move_s(cam_move(cur, best))
+                    f0 = tl.move_cam(best, max(0, tl.f - F(0.3)), dur, merge=True)
                     tl.f = max(tl.f, f0 + F(dur) - F(0.5))
                     cur = best
                 choices.append(dict(step=rec["label"], chapter_cam_ok=False, chose=best.as_dict(),
@@ -480,7 +500,8 @@ def build_timeline(parts, recs, measure=True):
             # seated when the circling camera faces it
             u = invert_trapezoid((rec["opts"]["az"] - ORBIT["az0"]) / (ORBIT["az1"] - ORBIT["az0"]))
             f_seat = o["f0"] + u * (o["f1"] - o["f0"])
-            lead = F(rec["opts"].get("carry", 0.62) + rec["opts"].get("seat", 0.3)) if rec["kind"] != "grow" else F(1.05)
+            lead = F(rec["opts"].get("carry", CARRY_S) + rec["opts"].get("seat", SEAT_S)) if rec["kind"] != "grow" \
+                else F(1.05)
             f_start = max(tl.f, int(round(f_seat)) - lead)
         st = schedule(rec, f_start)
         tl.steps.append(st)
@@ -682,18 +703,18 @@ def audit(parts, tl, P):
 
 # ------------------------------------------------------------------------------------------------ the run
 def deposition_schedule(t0):
-    """Passes of the bed under the head: two slow layers of five 2 mm tracks (1 mm layers), then a time-lapse of
+    """Passes of the bed under the head: two slow layers of four 2.5 mm tracks (1 mm layers), then a time-lapse of
     full-width passes to 40 mm. Each pass: dict(t0, t1, zb, lh, v, w, dir)."""
     passes = []
     t = t0
     lh = 1.0
     for layer in range(2):
-        for k in range(5):
-            v = (-4.0 + 2.0 * k) * (1 if layer % 2 == 0 else -1)
-            d = 1 if (layer * 5 + k) % 2 == 0 else -1
-            passes.append(dict(t0=t, t1=t + 0.62, zb=layer * lh, lh=lh, v=v, w=2.0, dir=d, layer=layer, track=k,
-                               ntrack=5))
-            t += 0.62 + 0.08
+        for k in range(4):
+            v = (-3.75 + 2.5 * k) * (1 if layer % 2 == 0 else -1)
+            d = 1 if (layer * 4 + k) % 2 == 0 else -1
+            passes.append(dict(t0=t, t1=t + 0.75, zb=layer * lh, lh=lh, v=v, w=2.5, dir=d, layer=layer, track=k,
+                               ntrack=4))
+            t += 0.75 + 0.08
     n = 24
     z = 2.0
     lh2 = (WALL["h"] - z) / n
@@ -715,26 +736,27 @@ def build_run(tl, parts, B=None):
     run["unmute"] = (t0 - 0.2, t0 + 0.4)
     run["door"] = (t0 + 0.2, t0 + 2.1)
     run["ghost"] = (t0 + 2.1, t0 + 2.7)
-    run["argon_rise"] = (t0 + 2.4, t0 + 4.8)
-    run["argon_fade"] = (t0 + 4.8, t0 + 6.0)
-    run["head_down"] = (t0 + 4.6, t0 + 6.1)
-    close = S.cam_at((500, 425, 1108), -58, 17, 580, 30)
+    run["argon_rise"] = (t0 + 3.4, t0 + 6.6)
+    run["argon_fade"] = (t0 + 6.6, t0 + 8.4)
+    run["head_down"] = (t0 + 8.6, t0 + 10.6)
+    close = S.cam_at((500, 425, 1108), -58, 17, 720, 30)
     mid = S.cam_at((500, 425, 1118), -58, 19, 930, 30)
-    tl.move_cam(close, F(t0 + 2.8), 3.2, smooth=True)
-    run["laser_on"] = t0 + 6.25
-    passes = deposition_schedule(t0 + 6.6)
+    tl.move_cam(close, F(t0 + 0.3), 11.0)           # mostly a zoom (4800 -> 720 mm): slow, at a constant rate
+    run["laser_on"] = t0 + 11.4
+    passes = deposition_schedule(t0 + 11.75)
     run["passes"] = passes
     t_end = passes[-1]["t1"]
     run["laser_off"] = t_end + 0.05
-    tl.move_cam(mid, F(passes[10]["t0"] + 0.4), 3.6, smooth=True)
+    first_lapse = next(p for p in passes if p["ntrack"] == 1)
+    tl.move_cam(mid, F(first_lapse["t0"] + 0.2), 4.5)
     run["cool"] = (t_end, t_end + 1.8)
     run["head_up"] = (t_end + 0.7, t_end + 2.3)
-    orbit = dict(kind="orbit", f0=F(t_end + 0.9), f1=F(t_end + 8.2), center=(500, 425, 1118), az0=-58, az1=-120,
+    orbit = dict(kind="orbit", f0=F(t_end + 0.9), f1=F(t_end + 7.4), center=(500, 425, 1118), az0=-58, az1=-120,
                  el0=19, el1=22, d0=930, d1=860, angle=30.0)
     orbit["a"] = tl.cam_at_frame(orbit["f0"])
     orbit["b"] = orbit_cam(orbit, 1.0)
     tl.cam_segs.append(orbit)
-    tl.frames = F(t_end + 9.1)
+    tl.frames = F(t_end + 8.3)
     run["t_end"] = tl.frames / FPS
     return run
 
