@@ -13,17 +13,19 @@ Set-ups, all in the one room with the one rePOWDER atomizer and the lab's people
      (custom-ded/design/out/power-budget.md, scenario c'). Variant C2: the DED has its own circuit (a new 208 V
      40 A circuit or the 45 kVA transformer), so no interlock.
 
-Plus sensitivities (both machines with PR 294's reliability changes; the DED interlocked even when alone) and a
-calendar mode that starts each machine on its expected first-part date and counts the first 52 weeks from the
-order (LPBF first or DED first).
+Plus sensitivities (both machines with PR 294's reliability changes; the DED interlocked even when alone; the LPBF
+on a blended bought feed or with every aluminum run at the high-yield case; half the characterization hours; both
+machines on 40 h a week of people; the atomizer at up to 5 runs a week) and a calendar mode that starts each machine
+on its sampled first-part date and counts the first 250 working days (about a year) from the order, alone or one
+machine after the other.
 
 It is a day-step Monte Carlo over 250 working days (the working year of PR 294's availability model). Machine
 downtime is PR 294's FT-1 cause model (desktop-lpbf/reliability/out/summary.md) re-sampled cause by cause; the DED's
 causes are FT-1's with the multipliers in DED_CHANGES, each with its basis (an estimate: nobody has run this
-DED). Every other input is in PARAMETERS with its source path or the word "estimate". Seeds are fixed: run i of
+DED). Every other input is in the dict P with its source path or the word "estimate". Seeds are fixed: run i of
 every scenario uses the same random streams (common random numbers), so differences between scenarios are not noise.
 
-Run:  /tmp/venv312/bin/python custom-ded/compare/twin.py        (about 1 min on one core, under 300 MB)
+Run:  /tmp/venv312/bin/python custom-ded/compare/twin.py        (30-50 s, about 160 MB; TWIN_RUNS=20 for a quick check)
 Writes out/twin_summary.csv, out/twin_summary.md, out/reliability_check.md, out/twin_daily_median.csv and
 img/twin.png.
 """
