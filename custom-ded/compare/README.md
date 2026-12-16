@@ -36,10 +36,10 @@ Aconity is down and BYU's M2 is broken, [200 W study][p200w]), while it already 
 which is how the submitted ONR YIP plans its DED work. The twin, though, says the DED is by far the better discovery
 machine: with the same 40 hours a week of people it screens about 500 compositions a year to the LPBF's 33, at about
 $70 against $770 of consumables and 3.8 against 28 people-hours a composition, because every LPBF composition needs
-its own successful aluminum atomizer run while one copper run feeds a dozen DED pads. So ask Facilities now for one
+its own successful aluminum atomizer run while one copper run feeds about 20 DED pads. So ask Facilities now for one
 new 208 V 40 A two-pole circuit (or the 45 kVA transformer), keep proving copper lots on the atomizer, and start
 building the DED when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first. Built in that
-order the two share the atomizer, argon and O2 monitoring, eyewear, glovebox, robots, controls patterns, the LSO
+order the two share the atomizer, argon and O₂ monitoring, eyewear, glovebox, robots, controls patterns, the LSO
 program and the people; the atomizer becomes their common bottleneck, so the LPBF needs a second powder route
 (blended feed lifts it to about 160 compositions a year in the twin) before the DED arrives.
 
@@ -93,9 +93,9 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 - **LPBF:** one atomizer lot per composition; a lot must reach 15 g of 15-63 µm powder within 3 runs, or the
   composition is dropped; then one Ø40 or Ø25 build, 2 builds a day at most. Build argon and purge from PR 294's
   model; 10-20 % of builds fail in R&D (Caroli 2025, via [reliability][p294rel]).
-- **DED:** in-situ mixed 15 x 15 x 8 mm pads from masters, 15-50 % of the feed made on the atomizer (one Cu run is
-  restocked below 1 kg), the rest bought at $45-150/kg; pad time and powder from the lab-fit model
-  ([`library_throughput.py`](../lab-fit/library_throughput_out.md)), 32 pads a full machine-day (24-39); a calibration day every
+- **DED:** in-situ mixed 15 x 15 x 8 mm pads from masters, 15-50 % of the feed made on the atomizer (a Cu run is
+  made when that stock falls below 1 kg), the rest bought at $45-150/kg; pad time and powder from the
+  [lab-fit model](../lab-fit/library_throughput_out.md), 32 pads a full machine-day (24-39); a calibration day every
   40 compositions; 10-25 % of pads fail (estimate).
 - **Downtime:** FT-1's 27 causes from PR 294's [reliability model][p294rel], re-sampled the same way (events only
   while the machine runs, lognormal spread on rates and durations); this reproduces its 59 % (49-68 %) and 84 %
