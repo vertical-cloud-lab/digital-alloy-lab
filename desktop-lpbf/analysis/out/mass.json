@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 103.4,
+   "mass_kg": 103.6,
    "com_mm": [
-    -28.8,
-    1.6,
-    15.2
+    -30.9,
+    1.0,
+    15.3
    ],
    "foot": [
     -370.0,
@@ -13,8 +13,8 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 367.2,
-   "min_lever_mm": 183.4,
+   "com_height_above_tray_mm": 367.3,
+   "min_lever_mm": 184.0,
    "tip_accel_g": 0.5
   },
   "gas": {
@@ -60,15 +60,15 @@
    ]
   }
  },
- "total_kg": 299.4,
+ "total_kg": 299.6,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.9,
-  "6061-T6 aluminium": 67.2,
-  "bearing / alloy steel": 46.3,
+  "6061-T6 aluminium": 67.7,
+  "bearing / alloy steel": 46.1,
   "MIC-6 cast tooling plate": 24.7,
   "316L stainless": 9.9,
   "304 stainless": 4.3,
@@ -576,18 +576,6 @@
    ]
   },
   {
-   "part": "Guard door rail (top + bottom)",
-   "module": "process",
-   "material": "bearing / alloy steel",
-   "mass_kg": 0.666,
-   "basis": "bearing / alloy steel x volume",
-   "com": [
-    190.00000000000034,
-    -276.0000000000004,
-    33.055000000000966
-   ]
-  },
-  {
    "part": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "module": "process",
    "material": "laser-safety polycarbonate",
@@ -741,6 +729,18 @@
     -89.89872017142703,
     -0.1818805961788616,
     156.22875892897952
+   ]
+  },
+  {
+   "part": "Guard door rail (top + bottom)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.458,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    -55.000000000000064,
+    -276.0000000000005,
+    33.055
    ]
   },
   {
@@ -972,6 +972,18 @@
    ]
   },
   {
+   "part": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.245,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -297.5,
+    -280.69444444444457,
+    33.05499999999989
+   ]
+  },
+  {
    "part": "Leveling mounts, process module (McMaster 5537T983: \u00d825 base, M8 stem threaded up through the plate)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -1125,6 +1137,18 @@
     3.0315757761404303,
     -0.8207079359103959,
     145.00312654725766
+   ]
+  },
+  {
+   "part": "Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's long edges)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.194,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -7.499999999999999,
+    -280.4375000000001,
+    33.05499999999975
    ]
   },
   {

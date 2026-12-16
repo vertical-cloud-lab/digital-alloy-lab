@@ -7,7 +7,7 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $123,499 – $196,221** in 71 lines, after D8 (it was $117,629 – $197,013 before D8's no-PRC swaps, its window and B3's zero-point pins and posts). Four lines are options at qty 0 and outside the total:
+**Today's total (2026-12-16): $123,548 – $196,280** in 71 lines, after D8 and the guard door's eight carriage wheels and two stiffener tubes (+$49–59 on 2026-12-16, [`guard-door/README.md`](guard-door/README.md); it was $123,499 – $196,221 after D8, and it was $117,629 – $197,013 before D8's no-PRC swaps, its window and B3's zero-point pins and posts). Four lines are options at qty 0 and outside the total:
 T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
 (the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
 `monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
@@ -271,13 +271,13 @@ Every item is counted once, in one bom.csv line:
 | real part priced | 87 | 128 | 128 |
 | real part unpriced | 2 | 4 | 4 |
 | generic | 7 | 76 | 76 |
-| custom | 26 | 104 | 104 |
+| custom | 26 | 104 | 106 |
 | missing from BOM | 71 | 2 | 2 |
 | inconsistent | 29 | 8 | 8 |
 | excluded | 1 | 1 | 1 |
-| **total** | 223 | 323 | 323 |
+| **total** | 223 | 325 | 325 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $123,499 - $196,221. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $123,548 - $196,280. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -312,7 +312,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | S3 | E-stops (rack, guard front, gas module, spare) | 153 – 153 | 277 – 277 | IDEC XA1E-BV3U02-R; qty 2 -> 4: two more E-stops IDEC XW1E-BV402M-R with enclosures (guard front, gas module); line total shown |
 | S4 | Key switch + emission indicator + manual reset + HOT lamp | 367 – 467 | 373 – 473 | McMaster 6749K3 key switch, 7545K316 + 7545K7 red emission light, 6749K201 illuminated reset, 1577T43 LED stack light; adds an amber HOT lamp ECX2053-24L |
 | S7 | Room O2-deficiency monitor | 459 – 459 | 663 – 1,275 | Macurco OX-6 fixed O2 monitor (0-25 % O2, 4-20 mA, 2 relays, LED): $663 (Kele, search extract; list $1,275) |
-| S9 | Rack, guard frame, guard panels and sliding guard door | 2,009 – 2,309 | 1,636 – 2,786 | 12U 4-post open-frame rack, ~580 mm tall (StarTech 4POSTRACK12U class: price not shown, not chosen); McMaster 20 mm T-slot 5537T101 x 4 (8 ft), corner bracke... |
+| S9 | Rack, guard frame, guard panels and sliding guard door | 2,009 – 2,309 | 1,685 – 2,845 | 12U 4-post open-frame rack, ~580 mm tall (StarTech 4POSTRACK12U class: price not shown, not chosen); McMaster 20 mm T-slot 5537T101 x 4 (8 ft), corner bracke... |
 | F3 | Levelling mounts (process and gas modules) | new line | 61 – 61 | McMaster 5537T983 |
 | F4 | Module base plates (process and gas) | new line | 1,349 – 1,499 | McMaster 86825K49 5/8 in. MIC-6, 24 x 72 in. (one sheet nests both plates) |
 | F5 | Optics bridge, posts and beam-path mounts | new line | 973 – 1,256 | McMaster 89155K86 (bridge), 6546K31 (posts); 3/8 in. 6061 offcuts for the riser, ring and aperture; McMaster 95055K25 / 95055K19 / 95055K13 shim stock |
@@ -347,7 +347,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card | new line | 0 – 1,463 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 8,080 – 21,700 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $123,499 – $196,221 now.
+BOM total: $39,440 – $112,978 before, $123,548 – $196,280 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -411,7 +411,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | generic | Window clamp ring, upper (FKM 75A sheet, 1.0 mm, squeezed to 0.75) | bought | G8 | – | FKM sheet: part number not confirmed (seal-parts.csv) |
 | generic | Collimator (IPG affixed, 2.5 mm beam: 96 µm at f = 160; housing drawn as the 5 mm unit, 128 ... | bought | L3 | – | custom-diameter IPG collimator: not priced by IPG yet |
 | generic | Safety shutter + beam dump | bought | L4 | – | no shutter chosen (L4: quote) |
-| generic | Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606) | bought | L7 | – |  |
+| generic | Ø100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631) | bought | L7 | – |  |
 | generic | Recoater shaft coupling (clamp type, 6 to 8 mm, in the wall bore) | bought | M1 | – |  |
 | generic | Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside) | bought | M4 | 2-047 | AS568-047 FKM 75A: no part number chosen |
 | generic | Overflow bin shaft retaining rings (2 x E-style, DIN 6799-4, behind the rails' back ends: th... | bought | M4 | – | E-style rings (DIN 6799) for a Ø5 shaft: no part number chosen |
@@ -516,7 +516,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | real part priced | Key switch | bought | S4 | 6749K3 |  |
 | real part priced | Reset button | bought | S4 | 6749K201 |  |
 | real part priced | OD 7+ viewing window (1070 nm, polycarbonate) | bought | S5 | LW1P1/M |  |
-| real part priced | Guard door rail (top + bottom) | bought | S9 | 5537T353 | rails are the frame's own 20 mm T-slot; McMaster 5537T353 rollers |
+| real part priced | Guard door rail (top + bottom) | bought | S9 | 5537T353 | rails are the frame's own 20 mm T-slot, no longer than the guard (2026-12-16); McMaster 5537T353 rollers |
 | real part priced | Guard frame (20 mm T-slot) | bought | S9 | 5537T101 |  |
 | real part priced | LW cover slide (Ø30 x 1.5 mm fused silica, laser-head protective glass; consumable) | bought | T4 | – | monitoring-bom.csv M0-02, step 0 |
 | real part priced | LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides... | bought | T4 | – | monitoring-bom.csv M0-08, step 0 |
@@ -616,6 +616,8 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of th... | custom (machined) | R1 | – | 6061 fin, extends the lid handle (2026-11-23) |
 | custom | Reservoir M shutter (shown open, as docked; in a slot closed at both ends, springs shut when... | custom (sheet) | R1 | – |  |
 | custom | Operator panel box (on the rack's front post) | custom (sheet) | S4 | – |  |
+| custom | Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the ra... | custom (machined) | S9 | – | two 6061 plates at the door's left end carry its 8 roller wheels (guard-door/README.md); not in machining/hours.csv |
+| custom | Guard door stiffeners (2 x 5/8 in. square aluminum tube, 1/16 in. wall, along the door's lon... | custom (machined) | S9 | – | cut from 5/8 in. square aluminum tube; open, the door hangs from one end (guard-door/README.md); not in machining/hours.csv |
 | custom | Laser guard panels (1.5 mm aluminium) | custom (sheet) | S9 | 88895K51 | cut from 5052 sheet |
 | custom | Rack side panels (vented) | custom (sheet) | S9 | – | vented sheet panels |
 | custom | Sliding guard door (aluminium) | custom (sheet) | S9 | – |  |
@@ -667,7 +669,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | S6 | Laser safety eyewear (service/alignment) | **none** | PPE |
 | S7 | Room O2-deficiency monitor | **none** | room safety |
 | S8 | Class D extinguisher | **none** | room safety |
-| S9 | Rack, guard frame, guard panels and sliding guard door | 6 |  |
+| S9 | Rack, guard frame, guard panels and sliding guard door | 8 |  |
 | F3 | Levelling mounts (process and gas modules) | 2 |  |
 | F4 | Module base plates (process and gas) | 2 |  |
 | F5 | Optics bridge, posts and beam-path mounts | 7 |  |

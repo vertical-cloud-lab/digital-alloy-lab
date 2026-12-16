@@ -72,6 +72,7 @@ What made it low:
 
 Robot- and automation-facing features:
 - **The guard door slides sideways.** A UR10e on the aisle side has nothing swinging at it, and the guard-lock switch stays locked while lasing or off atmosphere.
+  Since 2026-12-16 its rails end at the guard's sides, and the door rides on carriages at its left end, so nothing sticks out past the guard while it is shut ([`guard-door/README.md`](guard-door/README.md)).
 - **The chamber door drops down on a bottom hinge.**
   - Open, it is a shelf level with the plate: the sill is 8 mm above the floor, and the cross-flow outlet moved into the floor so the door can go that low.
   - Two draw latches hold it. Under vacuum, the atmosphere holds it shut.

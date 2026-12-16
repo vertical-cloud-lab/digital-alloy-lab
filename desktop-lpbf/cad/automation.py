@@ -42,7 +42,9 @@ def add_features(add, M, module):
 
     # ---------------------------------------------------------------- 1. guard-door handle
     # the door's front face is at y = gy0 - 1.5 - 6 = -272.5; the bar sits 46 mm in front of it at the door's left end, clear of
-    # the door rails (z -160..-152 and 359.7..367.7) and of the guard-lock switch (z >= 247.7) in every position of its 515 mm travel
+    # the door rails (z -300..-292 and 358.1..366.1 since the 140 mm rise), of the door's carriages and stiffeners (z <= -274 and
+    # >= 338; the carriages at the same end of the door since 2026-12-16, the stiffeners from x -205) and of the guard-lock switch
+    # (z >= 246.1) in every position of its 515 mm travel
     gy0 = -265.0
     yf = gy0 - 1.5 - 6.0
     hx, hz0, hz1 = -312.0, 40.0, 170.0

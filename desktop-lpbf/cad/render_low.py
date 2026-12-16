@@ -23,7 +23,7 @@ OUT = pathlib.Path(__file__).resolve().parent / "img" / "low"
 W, H = 1400, 900
 GW, GH = 820, 520
 
-SECTION_HIDE = ("Laser guard", "Sliding guard", "OD 7+", "Guard door rail", "Guard-locking", "Guard frame", "Operator panel",
+SECTION_HIDE = ("Laser guard", "Sliding guard", "OD 7+", "Guard door rail", "Guard door carriages", "Guard door stiffeners", "Guard-locking", "Guard frame", "Operator panel",
                 "E-stop", "Key switch", "Emission indicator", "Reset button")
 
 

@@ -22,9 +22,9 @@ Sterling: "PRC parts can be considered"): PRC-made lasers, optics, control elect
 or used, on the funds, for FT-1 and for this machine. No number changed, and every part's country of manufacture is still
 recorded.
 
-**BOM total: $123,499 – $196,221** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $134.9k all new, $91.4k–97.1k with the
-laser chain and the other large items bought used, and $88.1k–93.8k with cheaper same-spec catalog parts as well
+**BOM total: $123,548 – $196,280** (71 lines, [`bom.csv`](bom.csv); +$49–59 on 2026-12-16 for the guard door's eight carriage wheels and two stiffener tubes, [`guard-door/README.md`](guard-door/README.md); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $135.0k all new, $91.5k–97.2k with the
+laser chain and the other large items bought used, and $88.2k–93.9k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
@@ -487,7 +487,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $123.5k–196.2k all new across the BOM's range (since D8; $117.6k–197.0k after item 4's tensile-bar modules, $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $134.9k all new and $91.4k–97.1k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $123.5k–196.3k all new across the BOM's range (since D8; $117.6k–197.0k after item 4's tensile-bar modules, $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $134.9k all new and $91.4k–97.1k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 370 on the 4th-axis plan since the tensile-bar modules (331 when this was decided) |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
