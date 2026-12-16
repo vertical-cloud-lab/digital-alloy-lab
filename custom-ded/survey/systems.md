@@ -100,7 +100,54 @@ a Meltio robot cell was quoted in trade press at "below 300,000 dollars ex-works
 
 ## 2. The published record, by alloy and route
 
-PLACEHOLDER-S2
+`cu-ded-record.csv` has **67 rows: 46 new and 21 that PR 245 already cited** (several of those now with more numbers).
+By route: 38 laser powder (including one pulsed cladding study), 6 laser wire, 22 arc wire (18 GMAW/CMT, 4 GTAW) and
+1 plasma. By evidence: 55 peer-reviewed [P], 7 proceedings or abstracts [PP], 4 vendor datasheets [V] and 1 thesis [T].
+Rows `L01`-`L38` are laser powder; `W01`-`W29` are wire, arc and plasma. "nr" means not reported (or not readable
+without the paywalled full text).
+
+**Best result by alloy and route** (relative density unless stated; details and links in the CSV)
+
+| Alloy | Laser powder | Laser wire | Arc wire (GMAW/CMT/GTAW) | Plasma |
+|---|---|---|---|---|
+| Pure Cu | IR 2 kW: about 99.9% (L01). Blue 650 W: 99.6% at 1,000 mm³ but 94.1% at 8,000 mm³ (L02). Blue 180 W multi-beam: 0.1% porosity, 36% capture (L03). Blue 3.5 kW: 62.84 mm²/s cladding, no significant pores (L09). Green 515 nm: physics only (L10) | Blue 500 W: a 388 µm layer with 22 µm dilution; no bulk part (W04) | CMT+Pulse: about 99.7% (estimated from 0.28% pore area), about 3.8 kg/h (W01). CMT thin walls, UTS 310 MPa (W05) | None found |
+| CuCrZr | **IR 1.1-2 kW, open air: 99.99% (L14)**; surface-treated powder: "near fully dense" (L15) | Meltio blue 1-1.4 kW: 384-386 g/h at 1 kW, density left blank, readiness "Develop" (W20, [V]) | **79.0% IACS** after solution anneal and aging (W06); laser-assisted TIG: no pores or cracks (W07) | None found |
+| GRCop-42 | **2.0 kW: 99.71%** on a self-built rig (L18); NASA blown powder: under 0.1% porosity (L17); 1 kW fiber: 500-950 W window (L20) | None found | None found | None found |
+| CuNi 70/30 | Elemental blends porous, pre-alloyed powder nearly dense (L22); pulsed Cu-38Ni cladding dense with preheat (L23) | Blue 0.7-1 kW, weak interlayer fusion at low energy (PR 245) | CMT: no pores or cracks by optical microscopy, about 4.8 kg/h (W09) | Graded CuNi by bypass-current PAW, no numbers (W15) |
+| CuNi 90/10 | **None found** | **None found** | CMT: small microporosity at wall edges, about 2.9 kg/h (W10) | None found |
+| NAB | Ultrasonic-atomized powder: over 99.8% (L29); five new 2022-2026 papers, mostly without density numbers in their abstracts (L30-L34) | **Meltio blue 1 kW: 99.98%, 341 g/h, UTS 678-691 MPa as printed (W18, [V])**; 9 kW IR hot wire: about 98.8%, about 1.7 kg/h (W12) | Pulsed GMAW: "fully dense" at up to 5 kg/h (W17); CMT on a robot: about 3.6 kg/h (W21); pulsed GMAW with ultrasonic vibration: no pores (W08) | MiniWAAM demo only (PR 245) |
+| Al-bronze | InssTek DMT C95300: 98.9% (L36, [V]). **Cu-6 to 12 wt% Al made in situ from two powders, 14 wt% cracked (L26)**; Mn-Al bronze (L35) | None found | Twin-wire in situ Cu-Al (W03, W25, W27); CuAl8 (W24) | None found |
+| Si-bronze | None found | None found | WAAM Cu-Si (W16); in situ Cu-6.6Al-3.2Si by twin wire (W28) | None found |
+| Sn-bronze | CuSn10 on steel at 600-1100 W (L38); poor manufacturability at 0.3-0.5 kW average on an InssTek MX-1000 (L37) | None found | None found | None found |
+| Other Be-free | CuNi2SiCr on NAB: micropores cut strength (L25); CuCr30: **43.9% IACS** as built (L28) | | | |
+
+Row IDs refer to `cu-ded-record.csv`.
+
+**What the record says for a lab build**
+
+- **IR power of about 2 kW is the useful target.** The new CuCrZr and GRCop-42 results both sit between 1.1 and
+  2.0 kW, and pure Cu reached 99.9% at 2 kW. Both new studies found an upper edge too (vaporization or pores at 1.8-2.5
+  kW), so power control and preheat matter as much as the rating [P → I].
+- **Blue is not needed for the target alloys.** Its advantages in the record are efficiency (99.6% at 650 W; 0.1%
+  porosity at 180 W) and very low dilution in coatings, not access to alloys IR cannot reach [I].
+- **For NAB, the vendor bar is high.** Meltio's September 2026 datasheet claims 99.98% and UTS 678-691 MPa from wire at
+  1 kW blue [V], up from the 565 MPa PR 245 quoted from the July version. A lab machine's NAB should be measured against
+  that and against Fraunhofer IPK's over 99.8% from ultrasonic-atomized powder.
+- **In-situ alloying from two pre-alloyed powders works over a useful range.** Cu-Al from CuNi2SiCr plus Al-Mg-Si
+  powder was sound from 6 to 12 wt% Al (L26). With elemental Ni the oxide on the powder caused porosity (L22), so blends
+  for the Cu-Ni-Al-Fe-Mn design space should use pre-alloyed or master-alloy powders [P → I].
+- **Arc wire is fast.** Estimated rates of 2.9-4.8 kg/h for CuNi and NAB by CMT, against 0.2-0.9 kg/h for laser wire
+  (Meltio) [P/V]. For 0.5 kg atomizer lots the laser routes' lower rates are not a limitation [I].
+
+**Gaps in the published record** (searched until the shared search budget ran out, so "none found" is not proof of
+absence)
+
+- **Conductivity is almost never reported**: 2 of 67 rows give %IACS (CuCrZr WAAM 79.0% after aging; CuCr30 laser DED
+  43.9% as built). No laser DED paper in the table reports %IACS for pure Cu.
+- **Oxygen in the build atmosphere is almost never reported**: one row (Meltio's chamber, preconditioned to 50 ppm)
+  gives a number. The Waterloo CuCrZr work was done in open air with coaxial shielding only.
+- No laser DED of CuNi 90/10 by any route, no wire or arc GRCop, no arc Sn-bronze, and plasma results only for graded
+  CuNi.
 
 ## 3. Component prices for a lab build
 
