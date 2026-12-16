@@ -391,6 +391,27 @@ def layer_metrics(d, g, types, px=2.5e-6):
     return dict(packing=phi, solid_um=h_solid * 1e6, coverage=float(cov.mean()), holes_D50=holes, Sa_um=sa * 1e6)
 
 
+def subzones(d, g, types, n=6):
+    """Within-run spread: layer_metrics over n equal pieces of the measured zone; mean and standard error (the pieces
+    are neighbors, so this understates the run-to-run spread; the *_r2 cases measure that)."""
+    global zone
+    z0, z1 = zone(g)
+    edges = np.linspace(z0, z1, n + 1)
+    orig, rows = zone, []
+    try:
+        for a, b in zip(edges[:-1], edges[1:]):
+            zone = (lambda g_, a=a, b=b: (a, b))
+            m = layer_metrics(d, g, types)
+            rows.append([m["packing"], m["coverage"], m["holes_D50"], m["solid_um"]])
+    finally:
+        zone = orig
+    r = np.array(rows)
+    se = r.std(0, ddof=1) / np.sqrt(n)
+    keys = ("packing", "coverage", "holes_D50", "solid_um")
+    return {**{f"{k}_mean": float(v) for k, v in zip(keys, r.mean(0))}, **{f"{k}_se": float(v) for k, v in zip(keys, se)},
+            "packing_pieces": r[:, 0].tolist(), "n": n}
+
+
 def profile(d, g, types, dx=0.1e-3):
     typ = d["type"].astype(int)
     sel = np.isin(typ, types) & (d["z"] < C_CORD + 2 * dem.D50_V)
@@ -467,6 +488,7 @@ def post_case(name):
         fin = dem.read_dump(str(s1 / "final.txt"))
         types = (T_PILE,) if c["feed"] == "hopper" else (T_CH,)
         res["layer"] = layer_metrics(fin, g, types)
+        res["layer"]["subzones"] = subzones(fin, g, types)
         xc, pr = profile(fin, g, types)
         z0, z1 = zone(g)
         inz = (xc >= z0) & (xc < z1)
@@ -528,6 +550,14 @@ def post():
                   f"{lay['Sa_um']:.1f} | {lay['cv_zone']:.2f} | {lay['first_mm_ratio']:.2f} | "
                   f"{lay['far_edge_ratio']:.2f} | "
                   f"{(np.mean(hp) if hp else float('nan')):.2f} | {sum(x['wall_min'] for x in r['doses']):.0f} |")
+    L_ += ["", "Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):", "",
+           "| Case | Packing | Coverage | Holes > D50 | Solid laid (um) |", "|---|---:|---:|---:|---:|"]
+    for name, r in rows.items():
+        sz = r.get("layer", {}).get("subzones")
+        if sz:
+            L_.append(f"| {name} | {sz['packing_mean']:.3f} ± {sz['packing_se']:.3f} | "
+                      f"{sz['coverage_mean']:.0%} ± {sz['coverage_se']:.0%} | {sz['holes_D50_mean']:.0%} ± "
+                      f"{sz['holes_D50_se']:.0%} | {sz['solid_um_mean']:.1f} ± {sz['solid_um_se']:.1f} |")
     L_ += ["", "| Case | Dose | delta (um) | Raised solid (mm² a mm) | Delivered (mm² a mm) | mg per mm of width | "
            "Pickup | From below the lip (mm²) | Left above the lip (mm²) | Chamber top after: mean (um), Sa (um) |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|"]

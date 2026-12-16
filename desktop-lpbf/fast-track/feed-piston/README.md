@@ -15,7 +15,7 @@ the usual feed on commercial machines (section 2), but on FT-1:
 
    The cord shears either dose into a heap that loosens to the same packing, about 0.42. The chamber's slab starts
    at 0.53 and the hopper's pile at 0.44, and the chamber's slab gets there within about 1.6 mm of travel.
-   One result needs a second look: in its one run, a tapped chamber laid a denser layer (packing 0.188, coverage 37 %, holes 20 %), though its heap also ended at 0.42. Second runs of the loose and tapped chambers are under way to tell that from run-to-run noise (section 3.3). Every study in section 2.3 also finds the layer looser than its supply. What the chamber does
+   One result needs a second look: in its one run, a tapped chamber laid a denser layer, packing 0.188 ± 0.016 against 0.159 ± 0.006 for the loose one (± one standard error over six pieces of the plate; under 2 standard errors apart), though its heap also ended at 0.42. Second runs of both are under way (section 3.3). Every study in section 2.3 also finds the layer looser than its supply. What the chamber does
    differently is start thin: its layer's first mm gets 0.45 of the mean, against the hopper's 0.96.
 2. **It doesn't fit the T3 bed.** FT-1's recoater stage travels 152 mm, so a chamber can be at most 31 mm long along
    the stroke. The tensile-bar build then needs it 85 mm deep, which takes a sleeve through the box floor and a drive
@@ -217,6 +217,9 @@ from section 3.1's columns.
 
 | Case | Dose | delta (um) | Raised solid (mm² a mm) | Delivered (mm² a mm) | mg per mm of width | Pickup | From below the lip (mm²) | Left above the lip (mm²) | Chamber top after: mean (um), Sa (um) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| d_loose | 1 | 120 | 0.1011 | 0.1112 | 0.298 | 1.10 | 0.0254 | 0.0117 | -18.5, 35.3 |
+| d_loose | 2 | 120 | 0.0943 | 0.0999 | 0.268 | 1.06 | 0.0187 | 0.0131 | -14.6, 35.2 |
+| d_loose | 3 | 120 | 0.0938 | 0.0952 | 0.255 | 1.01 | 0.0187 | 0.0065 | -25.2, 31.9 |
 | pl_df2 | 1 | 120 | 0.1528 | 0.1832 | 0.491 | 1.20 | 0.0510 | 0.0145 | -29.2, 38.6 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 
@@ -240,6 +243,14 @@ is PR 425's `pile_local`, the shape PR 355 gave the hopper's heap.
 
 Dose delivered: solid that left the chamber over its front lip, per mm of the strip's width (the hopper: its whole pile). Pickup: that over the solid the step raised above the lips. Layer metrics in the measured zone (PR 355's offsets from the plate's ends): packing in the 40 µm gap, solid laid as an equivalent thickness, coverage of the plate on a 10 µm grid, holes wider than D50, Sa of the top surface, CV of the solid laid along x. First mm and far edge: the solid laid in the plate's first mm and last 0.6 mm over the zone's mean. Heap packing: solid over the heap's envelope in front of the cord, over the plate.
 
+Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
+
+| Case | Packing | Coverage | Holes > D50 | Solid laid (um) |
+|---|---:|---:|---:|---:|
+| h_df2 | 0.157 ± 0.010 | 32% ± 2% | 26% ± 3% | 8.8 ± 0.7 |
+| pl_df2 | 0.159 ± 0.006 | 33% ± 1% | 25% ± 2% | 9.2 ± 0.4 |
+| pt_df2 | 0.188 ± 0.016 | 37% ± 2% | 20% ± 3% | 10.3 ± 0.7 |
+
 ![The layer along the plate, chamber against hopper](out/dem/dose_spread_profiles.png)
 
 - **The same layer either way.** At DF 2 the chamber delivers 22 % more solid than the hopper's pile, 0.491 against
@@ -249,7 +260,7 @@ Dose delivered: solid that left the chamber over its front lip, per mm of the st
 - **The chamber's layer starts thin.** Its first mm on the plate gets 0.45 of the measured zone's mean, against 0.96
   from the hopper. Over the chamber and the 0.5 mm land, the slab is still loosening as the cord reaches the plate.
   FT-1's concept has a 4 mm land, which gives the heap more room to loosen first (untested).
-- **The tapped chamber, one run: a denser layer.** Packing 0.188 against 0.159 for the loose chamber, coverage 37 % against 33 %, holes 20 % against 25 %, with 3 % more solid delivered and the same heap packing (0.42). One run per case can't separate that from noise, so a second run of each, with another slice of the fill and another rough floor, is under way (cases pl_df2_r2 and pt_df2_r2).
+- **The tapped chamber, one run: a denser layer, not yet beyond noise.** Packing 0.188 ± 0.016 against 0.159 ± 0.006 for the loose chamber, coverage 37 % against 33 %, holes 20 % against 25 %, with 3 % more solid delivered and the same heap packing (0.42). The difference is under two standard errors, and the pieces of one plate are neighbors, so the real run-to-run spread is larger. A second run of each, with another slice of the fill and another rough floor, is under way (cases pl_df2_r2 and pt_df2_r2).
 - **These are single first layers** over a rough floor, so they are thin (9 µm of solid in a 40 µm gap). PR 425's
   hopper layer 1, with a larger 1 mm² pile, laid 10.9 µm at 0.202 packing, 41 % coverage and 15.8 % holes. The
   steady state over a melting part needs about 20 layers: that is the cluster job (section 8).
