@@ -23,7 +23,7 @@ EB = "https://www.ebay.com/itm/"
 R = [
     # ---------------- Laser ----------------
     ("Laser", "CW fiber laser, 1 kW, 1080 nm, QBH, 50 um core, water-cooled, 230 VAC",
-     "Raycus (eBay seller gzhq-07, China)", "RFL-C1000", 1, 4450.00, "listing", EB + "365783905821", T + "21:24Z",
+     "Raycus (eBay listing, ships from China)", "RFL-C1000", 1, 4450.00, "listing", EB + "365783905821", T + "21:24Z",
      "2-4 weeks from China (estimate)",
      "$4,050 or best offer + $400 delivery, new. Low: MAX MFSC-1000 new, $2,900 + $200 (eBay 365806241736, same "
      "read). High: a new Western 1 kW laser with stated back-reflection protection (nLIGHT AFX-1000 or IPG YLR-1000), "
@@ -227,9 +227,9 @@ R = [
      "PR 417's W30-W36 (PEX $150 and fittings $250 are estimates)", 600.00, 1000.00),
     # ---------------- First month: gas, powders, substrates ----------------
     ("First month", "Argon, size-300 cylinder refills (about 9.5 m3 each), welding grade 99.996 %, with rental",
-     "local welding supply", "AR 300", 8, 160.00, "estimate", "https://www.airgas.com/product/Gases/Argon/p/AR%20UHP300",
-     "", "days", "About 8 cylinders a month at 10 build days (architecture.md section 6). Airgas price needs a login; "
-     "estimate $90-160 a fill plus $5-15 rental. High: UHP at $300", 760.00, 3600.00),
+     "local welding supply", "AR 300", 10, 160.00, "estimate", "https://www.airgas.com/product/Gases/Argon/p/AR%20UHP300",
+     "", "days", "About 10 cylinders a month at 10 four-hour build days (gas_budget.py). Airgas price needs a login; "
+     "estimate $90-160 a fill plus $5-15 rental. High: UHP at $300", 900.00, 3600.00),
     ("First month", "Gas-atomized CuNi 90/10, CuNi 70/30 and NAB powders, 45-150 um, 5 kg each", "powder maker", "",
      15, 80.00, "estimate", "https://www.ospreyatomiqs.com/", "", "2-6 weeks",
      "No public price found; estimate $45-120/kg. Atomizer lots cost argon and time, not purchases", 750.00, 1800.00),

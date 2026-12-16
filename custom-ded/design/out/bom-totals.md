@@ -13,14 +13,14 @@
 | Heater | 3 | 362 | 480 | 1,280 |
 | Gas | 9 | 2,050 | 4,891 | 15,875 |
 | Cooling | 7 | 3,210 | 3,917 | 5,250 |
-| First month | 8 | 2,860 | 4,280 | 8,230 |
+| First month | 8 | 3,000 | 4,600 | 8,230 |
 | Facility (apart) | 3 | 2,000 | 5,250 | 13,000 |
-| **Machine, first month included** | | **23,672** | **48,052** | **155,913** |
-| Contingency 10 % of the machine | | 2,367 | 4,805 | 15,591 |
-| **Machine with contingency** | | **26,040** | **52,857** | **171,504** |
-| **With facility work** | | **28,040** | **58,107** | **184,504** |
+| **Machine, first month included** | | **23,812** | **48,372** | **155,913** |
+| Contingency 10 % of the machine | | 2,381 | 4,837 | 15,591 |
+| **Machine with contingency** | | **26,194** | **53,209** | **171,504** |
+| **With facility work** | | **28,194** | **58,459** | **184,504** |
 
-Rounded to the nearest $500: machine with contingency **$26,000 / $53,000 / $171,500** (low / expected / high); with facility work $28,000 / $58,000 / $184,500. Labor (BYU shop and students) is not costed.
+Rounded to the nearest $500: machine with contingency **$26,000 / $53,000 / $171,500** (low / expected / high); with facility work $28,000 / $58,500 / $184,500. Labor (BYU shop and students) is not costed.
 
 Largest expected lines:
 
@@ -31,6 +31,6 @@ Largest expected lines:
 | L01 | CW fiber laser, 1 kW, 1080 nm, QBH, 50 um core, water-cooled, 230 VAC | 4,450 | listing | https://www.ebay.com/itm/365783905821 |
 | L03 | Laser power meter for 1-1.5 kW (water-cooled thermal head + display) | 3,500 | estimate | - |
 | F02 | New 208 V 40 A two-pole circuit with lockable disconnect (scenario b') | 2,500 | estimate | - |
+| P01 | Argon, size-300 cylinder refills (about 9.5 m3 each), welding grade 99 | 1,600 | estimate | https://www.airgas.com/product/Gases/Argon/p/AR%20UHP300 |
 | E04 | Outsourced laser cutting and bending (if the BYU shop can't) | 1,500 | estimate | - |
 | F03 | Duct from the machine's HEPA exhaust to the building exhaust | 1,500 | estimate | - |
-| G03 | Mass flow controllers: 2 x 0-10 L/min (carrier), 1 x 0-30 L/min (shiel | 1,350 | estimate | - |
