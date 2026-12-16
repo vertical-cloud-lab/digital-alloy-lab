@@ -32,6 +32,7 @@ EFF = {
     "arc": 0.85 * 0.95,   # inverter efficiency x power factor -> kW_arc / kVA_in, estimate
     "eb": 0.80,           # EB gun HV supply, estimate
 }
+# Main-supply figures cover the heat source only; these auxiliaries go on a separate 120 V outlet.
 PUMP_KW = 0.15            # building chilled water loop: circulation pump only, estimate
 AIR_COOLER_KW = 0.3       # closed-loop air/water radiator (TIG/PTA cooler), estimate
 CHILLER_COP = 3.0         # compressor chiller if no building water, estimate
@@ -39,14 +40,20 @@ AUX_KW = 0.4              # feeder, controls, gas solenoids, PC; motion and fume
 
 
 def laser_kva(p_beam_kw, eff, chilled_water=True):
+    """kVA on the main (231/400 V) supply; with building water the chiller is only a pump (on 120 V)."""
     p_in = p_beam_kw / eff
     heat = p_in - p_beam_kw
-    cool = PUMP_KW if chilled_water else heat / CHILLER_COP
-    return p_in + cool + AUX_KW
+    return p_in if chilled_water else p_in + heat / CHILLER_COP
 
 
 def arc_kva(amps, volts, extra_kw=0.0):
-    return amps * volts / 1000 / EFF["arc"] + AIR_COOLER_KW + AUX_KW + extra_kw
+    """kVA drawn by the welding/PTA inverter (plus hot-wire supply) on the main supply."""
+    return amps * volts / 1000 / EFF["arc"] + extra_kw
+
+
+def aux_kw(kind):
+    """Auxiliaries that can run from a 120 V outlet: feeder, controls, cooler or water pump."""
+    return AUX_KW + (PUMP_KW if kind == "laser" else AIR_COOLER_KW)
 
 
 # ---- Heat-source settings for a useful deposit (route id -> (Cu setting, CuNi/NAB setting, note))
@@ -58,10 +65,10 @@ ROUTES = {
     "LW-DED-IR-multi": ("laser", "ir_diode", 1.2, 1.2, "Meltio M450 1.2 kW; Cu not validated"),
     "LW-DED-blue":     ("laser", "blue_diode", 1.0, 1.0, "Meltio M600 1.0 kW blue"),
     "LHW-IR":          ("laser", "ir_fiber", 9.0, 9.0, "Penn State 9 kW hot-wire NAB (Hatala 2024); +0.5 kW hot-wire supply estimate"),
-    "GTAW-cold":       ("arc", None, (250, 15), (150, 13), "Cu 250 A x 15 V estimate; CuNi/NAB 150 A x 13 V estimate"),
-    "GTAW-hot":        ("arc", None, (250, 15), (150, 13), "as GTAW-cold + 0.5 kW hot-wire supply estimate"),
-    "GMAW-pulsed":     ("arc", None, (220, 24), (160, 22), "estimate"),
-    "CMT":             ("arc", None, (180, 17), (130, 14), "estimate"),
+    "GTAW-cold":       ("arc", None, (150, 13), (130, 12), "Cu 125-150 A (Williams et al. 2019, 102% IACS), 13 V estimate; CuNi/NAB 130 A x 12 V estimate"),
+    "GTAW-hot":        ("arc", None, (150, 13), (130, 12), "as GTAW-cold + 0.5 kW hot-wire supply estimate"),
+    "GMAW-pulsed":     ("arc", None, (240, 25), (175, 24.8), "Cu 175-240 A (TWI, < 5 mm), 25 V estimate; NAB 175 A x 24.8 V (Ding 2016, low end)"),
+    "CMT":             ("arc", None, (180, 17), (133, 18.4), "Cu 180 A x 17 V estimate; CuNi 90/10 133 A x 18.4 V (Maleta 2024); NAB 210 A x 19.4 V needs 5.0 kVA"),
     "PTA-powder":      ("arc", None, (250, 28), (120, 26), "Cu 250 A estimate; CuNi/NAB small bead 120 A estimate (Kucita used 165-220 A)"),
     "uPTA-powder":     ("arc", None, (50, 22), (40, 22), "Micro GAP 50 DC range 0.5-50 A; voltage estimate"),
     "PTA-wire":        ("arc", None, (250, 28), (150, 26), "estimate"),
@@ -88,20 +95,23 @@ def main():
             k_cu = laser_kva(cu, EFF[src]) + EXTRA_KW.get(rid, 0)
             k_ni = laser_kva(cuni, EFF[src]) + EXTRA_KW.get(rid, 0)
             k_cu_chiller = laser_kva(cu, EFF[src], chilled_water=False) + EXTRA_KW.get(rid, 0)
+            aux = aux_kw("laser")
         else:
             c_cu, c_ni = COUPLING[rid]
             q_cu, q_ni = cu[0] * cu[1] / 1000 * c_cu, cuni[0] * cuni[1] / 1000 * c_ni
             k_cu = arc_kva(*cu, EXTRA_KW.get(rid, 0))
             k_ni = arc_kva(*cuni, EXTRA_KW.get(rid, 0))
             k_cu_chiller = k_cu
+            aux = aux_kw("arc")
         row = {
             "route_id": rid,
             "wall_kVA_pure_Cu": round(k_cu, 1),
             "wall_kVA_CuNi_NAB": round(k_ni, 1),
             "wall_kVA_pure_Cu_with_own_chiller": round(k_cu_chiller, 1),
+            "aux_kW_on_120V": round(aux, 2),
             "kW_into_pool_pure_Cu": round(q_cu, 2),
             "kW_into_pool_CuNi_NAB": round(q_ni, 2),
-            "wall_to_pool_pct_pure_Cu": round(100 * q_cu / k_cu, 1),
+            "wall_to_pool_pct_pure_Cu": round(100 * q_cu / (k_cu + aux), 1),
         }
         for b, cap in BUDGETS_KVA.items():
             row[f"CuNi_NAB_fits_{b}"] = "yes" if k_ni <= cap else "no"

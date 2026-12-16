@@ -332,3 +332,347 @@ ROUTES.append(dict(
     src_cost_power=f"{SURVEY}; wall_power.py",
     notes=f"Oregon State 600-1200 W laser-wire NAB above cast strength ({OREGON}) [PP]",
 ))
+
+# ---------------------------------------------------------------- arc wire routes
+WILLIAMS = "https://site.rapdasa.org/wp-content/uploads/2020/04/237-Williams.pdf"
+TWI_CU = "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111"
+TWI_WELDABILITY = ("https://www.twi-global.com/technical-knowledge/job-knowledge/"
+                   "weldability-of-materials-copper-and-copper-alloys-023")
+HOTWIRE_CU = "https://doi.org/10.1080/10426914.2021.1981931"
+DING = "https://doi.org/10.3390/ma9080652"
+MALETA = "https://doi.org/10.3390/ma17010050"
+SONG = "https://doi.org/10.3390/ma17040876"
+NAB_CMT = "https://doi.org/10.3389/fmats.2021.739542"
+CU1897_CMT = "https://doi.org/10.3390/app14209188"
+TOMAR = "https://doi.org/10.1177/09544089241245116"
+CUCRZR_WAAM = "https://doi.org/10.1016/j.jallcom.2023.171786"
+LASER_TIG = "https://doi.org/10.3390/coatings13071228"
+NSWC = "https://apps.dtic.mil/sti/trecms/pdf/AD1147115.pdf"
+TRANSTIG = "https://cdn.shopify.com/s/files/1/2778/4524/files/PW_BRO_TransTig_170_210_EN.pdf"
+DYNASTY = "https://hawthornecat.com/wp-content/uploads/2022/12/Miller-Dynasty-210-Maxstar-210-Welder.pdf"
+REBEL = ("https://www.1stopweldingshop.com/files//08b5af6c-f5a6-4926-accc-a6200123928e/"
+         "Esab%20Rebel%20Technical%20Data%20Sheet.pdf")
+LINCOLN_CUSN = "https://ch-delivery.lincolnelectric.com/api/public/content/bceb4ce8db314e2d97ac7cbb8177ac15"
+NIOSH_CU = "https://www.cdc.gov/niosh/npg/npgd0151.html"
+
+ROUTES.append(dict(
+    route_id="GTAW-cold",
+    route="GTAW (TIG) with cold wire",
+    heat_source="DCEN TIG arc 125-150 A for pure Cu walls (trials 125-240 A)",
+    feedstock="wire 1.0 mm; 99.99% electrical Cu wire (not ERCu welding wire) for conductivity",
+    uses_atomizer_powder="no",
+    rel_density_pure_Cu=("no pores seen with 99.99% wire inside an Ar flexible enclosure (< 800 ppm O2); "
+                         "porous under local torch shielding [P]"),
+    rel_density_CuNi_NAB="CuNi welds like low-carbon steel, no preheat; NAB preheat only for thick sections (TWI guide); no GTAW-WAAM density found",
+    conductivity_pure_Cu_IACS="102% IACS (99.99% wire, Ar enclosure, 45 mm above the substrate); ERCu-type CW1860 wire about 20% [P]",
+    bead_width_mm="about 5-8 (estimate; electrical wire gave narrower walls than welding wire) [P qualitative]",
+    layer_height_mm="1.92 (99.99% wire), 1.37 (welding wire) [P]",
+    min_wall_mm="about 5 (estimate)",
+    deposition_rate_kg_h="0.4-0.6 (1 mm wire at 15-24 mm/s, my calculation from WFS/TS 10-12 at 2 mm/s) [P, derived]",
+    deposition_rate_cm3_h="40-70",
+    atmosphere="Ar-filled flexible enclosure (< 800 ppm O2) needed for pure Cu; local shielding fine for CuNi/NAB (estimate)",
+    cost_heat_source_feed_head_usd=("ESAB Rebel EMP 215ic $2.4k-2.9k; Lincoln Aspect 230 $5.4k-6.0k [D]; cold-wire feeder "
+                                    "$2k-6k (estimate); flexible Ar tent $1k-3k (estimate); total $6k-15k (estimate)"),
+    motion_enclosure_note="torch on the UR12e or a 3-axis gantry (Cranfield used a 3-axis CNC); curtains + fume arm",
+    wall_kVA_pure_Cu="model", wall_kVA_CuNi_NAB="model", fits_2p5kVA_1ph_231V="model", fits_7p6kVA_3ph_400V="model",
+    cooling="TIG torch water cooler (Cranfield used one) [P]",
+    safety=ARC_SAFETY + "; Cu fume REL/PEL 0.1 mg/m3 (NIOSH NPG 0151)",
+    evidence_Cu="[P] Williams et al. 2019 (one conference paper)",
+    evidence_CuNi_NAB="welding practice (TWI); AM data thin",
+    src_density=WILLIAMS,
+    src_conductivity=WILLIAMS,
+    src_resolution_rate=WILLIAMS,
+    src_cost_power=(f"Fronius TransTig 170: 1 x 230 V, 16 A fuse, 2.7 kVA, 140 A at 100% ({TRANSTIG}); Miller Dynasty 210 "
+                    f"175 A at 100% draws 12 A on 400 V single phase ({DYNASTY}); ESAB Rebel ({REBEL}) [V]; wall_power.py"),
+    notes=("TWI: Cu sheet 2-5 mm needs 120-300 A with 50 C preheat and Ar/75He; 6-10 mm 250-375 A, 100-200 C "
+           f"({TWI_CU}); keep the first ~45 mm as a sacrificial base or build on Cu, since Fe dilution lowers IACS near a steel plate"),
+))
+
+ROUTES.append(dict(
+    route_id="GTAW-hot",
+    route="GTAW (TIG) with resistively preheated (hot) wire",
+    heat_source="TIG arc plus a separate hot-wire supply",
+    feedstock="wire",
+    uses_atomizer_powder="no",
+    rel_density_pure_Cu="no AM data found",
+    rel_density_CuNi_NAB="CuNi hot-wire bead on 12 mm ETP Cu: 5.42 mm wide, 1.2 mm high, 1.8 mm penetration at 90 A hot-wire current (a weld, not AM) [P]",
+    conductivity_pure_Cu_IACS="no data found",
+    bead_width_mm="5.4 [P]",
+    layer_height_mm="1.2 [P]",
+    min_wall_mm="about 6 (estimate)",
+    deposition_rate_kg_h="about 1.5-2x cold wire at the same arc current (estimate)",
+    deposition_rate_cm3_h="60-140 (estimate)",
+    atmosphere="as GTAW-cold",
+    cost_heat_source_feed_head_usd="hot-wire supply + feeder $8k-20k on top of the TIG (estimate)",
+    motion_enclosure_note="as GTAW-cold",
+    wall_kVA_pure_Cu="model", wall_kVA_CuNi_NAB="model", fits_2p5kVA_1ph_231V="model", fits_7p6kVA_3ph_400V="model",
+    cooling="as GTAW-cold",
+    safety=ARC_SAFETY,
+    evidence_Cu="none for AM",
+    evidence_CuNi_NAB="[P] weld bead only",
+    src_density=HOTWIRE_CU,
+    src_conductivity="",
+    src_resolution_rate=HOTWIRE_CU,
+    src_cost_power="wall_power.py (hot wire 0.5 kW, estimate from Hatala 2024's 0.23 kW)",
+    notes="hot wire in pure Cu is hard to resistively heat (low resistivity); better suited to CuNi/NAB (estimate)",
+))
+
+ROUTES.append(dict(
+    route_id="GMAW-pulsed",
+    route="GMAW / pulsed MIG",
+    heat_source="pulsed spray arc 175-256 A (NAB); 175-240 A for thin Cu (TWI)",
+    feedstock="wire 1.2 mm (CuAl8Ni6, ERCuNi, ERCu)",
+    uses_atomizer_powder="no",
+    rel_density_pure_Cu="no AM density found; ERCu-type wires carry Sn 0.8, Si 0.3, Mn 0.2 wt% [V], so conductivity is low",
+    rel_density_CuNi_NAB="NAB 'fully dense' (macrographs), Ar, no preheat [P]; NSWC arc-DED NAB above cast [G]",
+    conductivity_pure_Cu_IACS="no data; about 20% with ERCu-type wire (as in GTAW, Williams 2019) - estimate",
+    bead_width_mm="10-14 wall (NAB) [P]",
+    layer_height_mm="about 2 [P]",
+    min_wall_mm="about 10 [P]",
+    deposition_rate_kg_h="up to 5 (NAB) [P]",
+    deposition_rate_cm3_h="up to about 650",
+    atmosphere="local Ar (or Ar-He) shielding [P]",
+    cost_heat_source_feed_head_usd="pulsed MIG $5k-12k (estimate); ESAB Rebel EMP 215ic (not pulsed) $2.4k-2.9k [D]",
+    motion_enclosure_note="UR12e or gantry; spatter screens, curtains, fume arm",
+    wall_kVA_pure_Cu="model", wall_kVA_CuNi_NAB="model", fits_2p5kVA_1ph_231V="model", fits_7p6kVA_3ph_400V="model",
+    cooling="water-cooled torch above about 250 A (estimate)",
+    safety=ARC_SAFETY + "; spatter",
+    evidence_Cu="none for dense, conductive Cu",
+    evidence_CuNi_NAB="[P] Ding 2016; [G] NSWC",
+    src_density=f"{DING}; {NSWC}",
+    src_conductivity=f"{LINCOLN_CUSN}; {WILLIAMS}",
+    src_resolution_rate=DING,
+    src_cost_power=f"Ding: 4.4-7.4 kW arc ({DING}); {REBEL}; wall_power.py",
+    notes="fastest arc route; walls too thick and heat input too high for small libraries",
+))
+
+ROUTES.append(dict(
+    route_id="CMT",
+    route="CMT (Fronius cold metal transfer) wire arc",
+    heat_source="CMT arc 133 A x 18.4 V (CuNi 90/10) to 210 A x 19.4 V (NAB)",
+    feedstock="wire 1.0-1.2 mm (ERCuNi, CuNi 70/30 Techalloy 413, ERCuNiAl, Cu1897)",
+    uses_atomizer_powder="no",
+    rel_density_pure_Cu="Cu1897 wire: porosity 6.69% cut to 0.28% by arc-length correction [P]; pure Cu walls 'firm and straight', UTS 310 MPa [P]",
+    rel_density_CuNi_NAB="CuNi 90/10 slight microporosity near edges [P]; CuNi 70/30 no pores seen [P]; NAB dense [P]",
+    conductivity_pure_Cu_IACS="'comparable' to other AM Cu, no number [P]",
+    bead_width_mm="7 (CuNi 90/10 wall); 5.5-7.5 (CuNi 70/30 beads) [P]",
+    layer_height_mm="1.2 (CuNi 90/10); 2-3 (CuNi 70/30) [P]",
+    min_wall_mm="about 5.5 [P]",
+    deposition_rate_kg_h="about 2.9 (CuNi 90/10), 4.8 (CuNi 70/30), 4.6 (NAB), from wire feed [P, derived]",
+    deposition_rate_cm3_h="330-610",
+    atmosphere="local shielding: Ar/He 50/50 (CuNi 90/10), 75Ar/25He (70/30), Ar-30He (NAB) [P]",
+    cost_heat_source_feed_head_usd="TPS 400i CMT package: no public price; $25k-45k (estimate). Mines already has one [U]",
+    motion_enclosure_note="Mines: UR10e + TPS 400i CMT (" + SURVEY + "); in-house on the UR12e",
+    wall_kVA_pure_Cu="model", wall_kVA_CuNi_NAB="model", fits_2p5kVA_1ph_231V="model", fits_7p6kVA_3ph_400V="model",
+    cooling="water-cooled torch/cooler (estimate)",
+    safety=ARC_SAFETY,
+    evidence_Cu="[P] limited",
+    evidence_CuNi_NAB="[P] strongest of any route",
+    src_density=f"{MALETA}; {SONG}; {NAB_CMT}; {CU1897_CMT}; {TOMAR}",
+    src_conductivity=TOMAR,
+    src_resolution_rate=f"{MALETA}; {SONG}; {NAB_CMT}",
+    src_cost_power="Fronius TPS/i are 3-phase only; TPS 320i C needs a 35 A fuse; no single-phase CMT found; wall_power.py",
+    notes="NAB at 210 A x 19.4 V needs about 5.0 kVA, so 3-phase only; CuCrZr WAAM aged 45.8 MS/m = 79% IACS (" + CUCRZR_WAAM + ")",
+))
+
+ROUTES.append(dict(
+    route_id="hybrid-laser-arc",
+    route="Hybrid laser-arc (laser + TIG/MIG/PTA in one pool)",
+    heat_source="low-power laser plus arc, e.g., 150 W pulsed laser + 120-140 A TIG",
+    feedstock="wire (or powder with PTA)",
+    uses_atomizer_powder="only in a laser-PTA variant (estimate)",
+    rel_density_pure_Cu="no data found",
+    rel_density_CuNi_NAB="CuCrZr laser-TIG, 200 C preheat, no pores seen [P]",
+    conductivity_pure_Cu_IACS="not measured",
+    bead_width_mm="as the arc (5-8, estimate)",
+    layer_height_mm="as the arc",
+    min_wall_mm="about 5 (estimate)",
+    deposition_rate_kg_h="as the arc",
+    deposition_rate_cm3_h="as the arc",
+    atmosphere="local shielding plus laser enclosure",
+    cost_heat_source_feed_head_usd="arc kit + small laser + Class 1 enclosure $25k-60k (estimate)",
+    motion_enclosure_note="needs both arc and laser safety",
+    wall_kVA_pure_Cu="about the arc's plus 0.5-1 (estimate)", wall_kVA_CuNi_NAB="about the arc's plus 0.5-1 (estimate)",
+    fits_2p5kVA_1ph_231V="no (estimate)", fits_7p6kVA_3ph_400V="yes (estimate)",
+    cooling="arc cooler + laser water",
+    safety="arc + Class 4 laser",
+    evidence_Cu="none",
+    evidence_CuNi_NAB="[P] CuCrZr only",
+    src_density=LASER_TIG,
+    src_conductivity="",
+    src_resolution_rate="",
+    src_cost_power="estimate",
+    notes="adds both hazard classes for a modest stability gain; not worth it here",
+))
+
+# ---------------------------------------------------------------- non-laser, non-arc routes
+EB_CU = "https://doi.org/10.1007/s40964-023-00488-7"
+EB_NAB = "https://doi.org/10.3390/met13081416"
+EB_BEAD = "https://doi.org/10.3390/ma15030814"
+EB_WALL = "https://doi.org/10.3390/ma14226948"
+SCIAKY = "Sciaky EBAM-53 sheet (sciaky.com)"
+IMPACT_CU = "https://impact-innovations.com/werkstoffe/cu"
+KOIVULUOTO = "https://doi.org/10.1007/s11666-007-9060-5"
+MPCS = "https://asm.confex.com/asm/imat2026/webprogram/Paper65800.html"
+HUANG = "https://doi.org/10.1016/j.matdes.2021.109826"
+SPEE3D = "https://spee3d.com/material/cup; https://spee3d.com/product/lightspee3d"
+GRYGIER = "https://doi.org/10.24425/amm.2021.135894"
+DYMET = "https://dymet.ee/?p=19"
+CS_THESIS = "Koivuluoto 2010 thesis, Table 2 (coldsprayclub.minesparis.psl.eu)"
+PRIEDEMAN = "https://doi.org/10.3390/met10111538"
+KHORRAM = "https://doi.org/10.1007/s40964-025-01008-5"
+SLD = "https://doi.org/10.15407/tpwj2016.02.03"
+
+ROUTES.append(dict(
+    route_id="EB-wire",
+    route="Electron-beam wire DED (Sciaky EBAM, lab EB guns)",
+    heat_source="EB gun in vacuum: 30 kV x 60-90 mA (1.8-2.7 kW) lab; 42 kW / 60 kV EBAM-53",
+    feedstock="wire 1.6 mm",
+    uses_atomizer_powder="no",
+    rel_density_pure_Cu="pore-free at about 2 kg/h [P]",
+    rel_density_CuNi_NAB="CuAl8Ni6: no pores, YS 369, UTS 693 MPa, 18% elongation [P]; CuNi 70/30 is a listed EBAM wire, no data [V]",
+    conductivity_pure_Cu_IACS="100% IACS (condition not stated) [P]",
+    bead_width_mm="6 (pool) [P]",
+    layer_height_mm="1 [P]",
+    min_wall_mm="1.5-4.3 (Cu-7.5Al) [P]",
+    deposition_rate_kg_h="pure Cu 1.5-3.3; CuAl8Ni6 0.6-2.5 [P]",
+    deposition_rate_cm3_h="170-370 (Cu)",
+    atmosphere="high vacuum (<= 1e-3 mbar)",
+    cost_heat_source_feed_head_usd="not public; large systems are 'multi-million dollar orders' [N]",
+    motion_enclosure_note="vacuum chamber (EBAM-53: 1.35 x 1.35 x 1.88 m) with X-ray shielding",
+    wall_kVA_pure_Cu="EBAM-53: 480 V 3-ph 250 A (about 208 kVA) + chiller [V]",
+    wall_kVA_CuNi_NAB="same; a lab gun + vacuum pumps 8-15 kVA (estimate)",
+    fits_2p5kVA_1ph_231V="no", fits_7p6kVA_3ph_400V="no",
+    cooling="chiller [V]",
+    safety="X-rays, high voltage, vacuum",
+    evidence_Cu="[P] strong",
+    evidence_CuNi_NAB="[P] Al-bronze/NAB-type",
+    src_density=f"{EB_CU}; {EB_NAB}",
+    src_conductivity=EB_CU,
+    src_resolution_rate=f"{EB_BEAD}; {EB_WALL}; {EB_NAB}",
+    src_cost_power=f"{SCIAKY}; metal-am.com/?p=2876",
+    notes="the best pure-Cu result of any wire route, but price, vacuum and power rule it out for CB 154",
+))
+
+ROUTES.append(dict(
+    route_id="CS-HP",
+    route="High-pressure cold spray (N2 or He)",
+    heat_source="none melts: gas heater 17-47 kW, 20-50 bar",
+    feedstock="powder 5-50 um",
+    uses_atomizer_powder="only a sieved fine cut (20-50 um, estimate); the 50-150 um fraction is too coarse (estimate)",
+    rel_density_pure_Cu="< 0.5% porosity, 99% deposition efficiency (N2) [V]; fully dense at 28 bar N2, 320-420 C [P]",
+    rel_density_CuNi_NAB="Ni-30Cu and Cu-38Ni porous at particle/layer boundaries, anneal reduces it [P]; NAB comparable to cast [report]",
+    conductivity_pure_Cu_IACS="88-98% (N2, condition not separated) [V]; up to 95% [P]; SPEE3D 95% after anneal [V]; medium-pressure N2 60-80% [PP]",
+    bead_width_mm="about 6 (SPEE3D spot) [V]",
+    layer_height_mm="sub-mm per pass (estimate)",
+    min_wall_mm="about 6 (estimate)",
+    deposition_rate_kg_h="4.5-13.5 fed [P]; SPEE3D up to 6 (100 g/min) [V]",
+    deposition_rate_cm3_h="500-1,500",
+    atmosphere="open air with N2/He process gas",
+    cost_heat_source_feed_head_usd="quote only; about $0.3M-1M+ (estimate)",
+    motion_enclosure_note="sound/dust booth; robot",
+    wall_kVA_pure_Cu="heater 17-47 kW [P]; LightSPEE3D 400 V 3-ph 18 kVA + 35 bar air at 1 m3/min [V]",
+    wall_kVA_CuNi_NAB="same",
+    fits_2p5kVA_1ph_231V="no", fits_7p6kVA_3ph_400V="no",
+    cooling="none for the gun (estimate)",
+    safety="20-50 bar gas, asphyxiation (N2/He), noise, Cu/Ni dust",
+    evidence_Cu="[P]/[V] strong",
+    evidence_CuNi_NAB="[P] porous unless annealed",
+    src_density=f"{IMPACT_CU}; {KOIVULUOTO}",
+    src_conductivity=f"{IMPACT_CU}; {HUANG}; {SPEE3D}; {MPCS}",
+    src_resolution_rate=f"{CS_THESIS}; {SPEE3D}",
+    src_cost_power=f"{CS_THESIS}; {SPEE3D}",
+    notes="He costs about 23x N2 per ft3: about $0.8k-8k/h without recovery (estimate from vendor gas prices); as-sprayed Cu is brittle and needs an anneal",
+))
+
+ROUTES.append(dict(
+    route_id="CS-LP",
+    route="Low-pressure portable cold spray (shop air; Dymet, Centerline SST)",
+    heat_source="air heater 200-600 C, 5-8 bar",
+    feedstock="powder 5-30 um (up to 55 um used)",
+    uses_atomizer_powder="only the finest cut (estimate)",
+    rel_density_pure_Cu="1.1-1.7% porosity (spherical), 3.5-4.5% (dendritic powder) [P]",
+    rel_density_CuNi_NAB="none found",
+    conductivity_pure_Cu_IACS="below high-pressure values; heat treatment raises it; numbers not accessible [P]",
+    bead_width_mm="about 5 (nozzle exit) [P]",
+    layer_height_mm="sub-mm per pass (estimate)",
+    min_wall_mm="about 5 (estimate)",
+    deposition_rate_kg_h="0.3-3 [P]; Dymet 423 feeds 6-48 g/min (0.36-2.9 kg/h) [V]",
+    deposition_rate_cm3_h="35-320",
+    atmosphere="open air",
+    cost_heat_source_feed_head_usd="quote only; $20k-60k (estimate)",
+    motion_enclosure_note="dust booth; light gun fits the UR12e",
+    wall_kVA_pure_Cu="Dymet 423 3.3 kW on 1-ph 220 V (about 15 A) + 3-4 kW compressor unless building air (estimate) [V]",
+    wall_kVA_CuNi_NAB="same",
+    fits_2p5kVA_1ph_231V="no (15 A > 11 A)", fits_7p6kVA_3ph_400V="gun only, if wired line-to-line (estimate)",
+    cooling="none",
+    safety="noise (Dymet <= 75 dB), fine Cu/Ni dust, compressed air",
+    evidence_Cu="[P] porous",
+    evidence_CuNi_NAB="none",
+    src_density=GRYGIER,
+    src_conductivity="researchportal.tuni.fi (Tampere)",
+    src_resolution_rate=f"{GRYGIER}; {DYMET}",
+    src_cost_power=DYMET,
+    notes="a coating tool, not a dense-Cu route; no melting, so blended powders stay mechanical mixtures",
+))
+
+ROUTES.append(dict(
+    route_id="AFSD",
+    route="Additive friction stir deposition (MELD)",
+    heat_source="frictional heating, no melting",
+    feedstock="solid bar (estimate for powder)",
+    uses_atomizer_powder="no (bar)",
+    rel_density_pure_Cu="fully dense, fine pores only at the substrate, open air [P]",
+    rel_density_CuNi_NAB="none found; CuCrZr talk without numbers [V]",
+    conductivity_pure_Cu_IACS="not reported for AFSD; friction-stir AM of Cu sheet 104% IACS (proxy) [P]",
+    bead_width_mm="tens of mm (tool width, estimate)",
+    layer_height_mm="about 1 [P]",
+    min_wall_mm="tens of mm (estimate)",
+    deposition_rate_kg_h="up to about 9 (1,000 cm3/h) [P]",
+    deposition_rate_cm3_h="up to 1,000 [P]",
+    atmosphere="open air (1-2 um surface oxide) [P]",
+    cost_heat_source_feed_head_usd="MELD L3 'from $150k' (aggregator, unverified) [D]",
+    motion_enclosure_note="dedicated machine (L3 45 x 23 x 23 in) [N]",
+    wall_kVA_pure_Cu="not found; 480 V 3-ph, tens of kW (estimate)",
+    wall_kVA_CuNi_NAB="same",
+    fits_2p5kVA_1ph_231V="no", fits_7p6kVA_3ph_400V="no (estimate)",
+    cooling="spindle/tool cooling (estimate)",
+    safety="rotating machinery, hot tool; no UV, no laser",
+    evidence_Cu="[P] dense",
+    evidence_CuNi_NAB="none",
+    src_density=PRIEDEMAN,
+    src_conductivity=KHORRAM,
+    src_resolution_rate=PRIEDEMAN,
+    src_cost_power="https://3dprint.com/273493; aniwaa.com; metal-am.com/?p=80071",
+    notes="dense, conductive Cu without melting, but bar feedstock and coarse resolution",
+))
+
+ROUTES.append(dict(
+    route_id="other",
+    route="Others: supersonic laser deposition, ultrasonic AM, electrochemical AM",
+    heat_source="laser-assisted cold spray; ultrasonic welding of foil; electrodeposition",
+    feedstock="powder (SLD); foil (UAM); electrolyte (ECAM)",
+    uses_atomizer_powder="SLD only, fine cut (estimate)",
+    rel_density_pure_Cu="SLD Cu nearly pore-free vs 3.37% cold-sprayed [P]",
+    rel_density_CuNi_NAB="none found",
+    conductivity_pure_Cu_IACS="no numbers found",
+    bead_width_mm="SLD about 5 (estimate); ECAM micron-scale [V]",
+    layer_height_mm="n/a",
+    min_wall_mm="n/a",
+    deposition_rate_kg_h="n/a",
+    deposition_rate_cm3_h="n/a",
+    atmosphere="open air (SLD with N2 or air; UAM; ECAM at room temperature)",
+    cost_heat_source_feed_head_usd="not found",
+    motion_enclosure_note="n/a",
+    wall_kVA_pure_Cu="SLD: cold spray + kW-class laser (estimate)", wall_kVA_CuNi_NAB="n/a",
+    fits_2p5kVA_1ph_231V="no (estimate)", fits_7p6kVA_3ph_400V="unclear",
+    cooling="n/a",
+    safety="SLD: laser + gas; UAM: noise",
+    evidence_Cu="[P] SLD only",
+    evidence_CuNi_NAB="none",
+    src_density=SLD,
+    src_conductivity="",
+    src_resolution_rate="",
+    src_cost_power="",
+    notes="none is a near-term route for Cu-Ni-Al-Fe-Mn alloys from atomizer powder",
+))

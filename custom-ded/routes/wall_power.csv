@@ -1,14 +1,14 @@
-route_id,wall_kVA_pure_Cu,wall_kVA_CuNi_NAB,wall_kVA_pure_Cu_with_own_chiller,kW_into_pool_pure_Cu,kW_into_pool_CuNi_NAB,wall_to_pool_pct_pure_Cu,CuNi_NAB_fits_1ph_231V_11A,Cu_fits_1ph_231V_11A,CuNi_NAB_fits_3ph_400V_11A,Cu_fits_3ph_400V_11A,CuNi_NAB_fits_1ph_400V_LL_11A,Cu_fits_1ph_400V_LL_11A,CuNi_NAB_fits_us_120V_20A_cont,Cu_fits_us_120V_20A_cont,basis
-LP-DED-IR,6.3,3.4,7.4,0.3,0.3,4.8,no,no,yes,yes,yes,no,no,no,Cu 2 kW (RRCAT); CuNi/NAB 1 kW estimate
-LP-DED-blue,3.8,3.0,4.5,0.39,0.3,10.3,no,no,yes,yes,yes,yes,no,no,Cu 650 W (Liu 2023); CuNi/NAB 0.5 kW estimate
-LP-DED-green,7.2,3.9,9.0,0.6,0.3,8.3,no,no,yes,yes,yes,no,no,no,Cu 1 kW estimate; CuNi/NAB 0.5 kW estimate
-LW-DED-IR-multi,3.5,3.5,4.0,0.18,0.36,5.1,no,no,yes,yes,yes,yes,no,no,Meltio M450 1.2 kW; Cu not validated
-LW-DED-blue,5.6,5.6,6.7,0.6,0.6,10.8,no,no,yes,yes,no,no,no,no,Meltio M600 1.0 kW blue
-LHW-IR,26.8,26.8,32.2,1.35,2.7,5.0,no,no,no,no,no,no,no,no,Penn State 9 kW hot-wire NAB (Hatala 2024); +0.5 kW hot-wire supply estimate
-GTAW-cold,5.3,3.1,5.3,2.62,1.36,49.1,no,no,yes,yes,yes,no,no,no,Cu 250 A x 15 V estimate; CuNi/NAB 150 A x 13 V estimate
-GTAW-hot,5.8,3.6,5.8,2.62,1.36,44.9,no,no,yes,yes,yes,no,no,no,as GTAW-cold + 0.5 kW hot-wire supply estimate
-GMAW-pulsed,7.2,5.1,7.2,4.22,2.82,58.4,no,no,yes,yes,no,no,no,no,estimate
-CMT,4.5,3.0,4.5,2.45,1.46,54.5,no,no,yes,yes,yes,no,no,no,estimate
-PTA-powder,9.4,4.6,9.4,4.2,1.87,44.8,no,no,yes,no,no,no,no,no,Cu 250 A estimate; CuNi/NAB small bead 120 A estimate (Kucita used 165-220 A)
-uPTA-powder,2.1,1.8,2.1,0.66,0.53,32.0,yes,yes,yes,yes,yes,yes,yes,no,Micro GAP 50 DC range 0.5-50 A; voltage estimate
-PTA-wire,9.4,5.5,9.4,4.2,2.34,44.8,no,no,yes,no,no,no,no,no,estimate
+route_id,wall_kVA_pure_Cu,wall_kVA_CuNi_NAB,wall_kVA_pure_Cu_with_own_chiller,aux_kW_on_120V,kW_into_pool_pure_Cu,kW_into_pool_CuNi_NAB,wall_to_pool_pct_pure_Cu,CuNi_NAB_fits_1ph_231V_11A,Cu_fits_1ph_231V_11A,CuNi_NAB_fits_3ph_400V_11A,Cu_fits_3ph_400V_11A,CuNi_NAB_fits_1ph_400V_LL_11A,Cu_fits_1ph_400V_LL_11A,CuNi_NAB_fits_us_120V_20A_cont,Cu_fits_us_120V_20A_cont,basis
+LP-DED-IR,5.7,2.9,7.0,0.55,0.3,0.3,4.8,no,no,yes,yes,yes,no,no,no,Cu 2 kW (RRCAT); CuNi/NAB 1 kW estimate
+LP-DED-blue,3.2,2.5,4.1,0.55,0.39,0.3,10.3,yes,no,yes,yes,yes,yes,no,no,Cu 650 W (Liu 2023); CuNi/NAB 0.5 kW estimate
+LP-DED-green,6.7,3.3,8.6,0.55,0.6,0.3,8.3,no,no,yes,yes,yes,no,no,no,Cu 1 kW estimate; CuNi/NAB 0.5 kW estimate
+LW-DED-IR-multi,3.0,3.0,3.6,0.55,0.18,0.36,5.1,no,no,yes,yes,yes,yes,no,no,Meltio M450 1.2 kW; Cu not validated
+LW-DED-blue,5.0,5.0,6.3,0.55,0.6,0.6,10.8,no,no,yes,yes,no,no,no,no,Meltio M600 1.0 kW blue
+LHW-IR,26.2,26.2,31.8,0.55,1.35,2.7,5.0,no,no,no,no,no,no,no,no,Penn State 9 kW hot-wire NAB (Hatala 2024); +0.5 kW hot-wire supply estimate
+GTAW-cold,2.4,1.9,2.4,0.7,1.36,1.09,43.8,yes,yes,yes,yes,yes,yes,no,no,"Cu 125-150 A (Williams et al. 2019, 102% IACS), 13 V estimate; CuNi/NAB 130 A x 12 V estimate"
+GTAW-hot,2.9,2.4,2.9,0.7,1.36,1.09,37.8,yes,no,yes,yes,yes,yes,no,no,as GTAW-cold + 0.5 kW hot-wire supply estimate
+GMAW-pulsed,7.4,5.4,7.4,0.7,4.8,3.47,59.0,no,no,yes,yes,no,no,no,no,"Cu 175-240 A (TWI, < 5 mm), 25 V estimate; NAB 175 A x 24.8 V (Ding 2016, low end)"
+CMT,3.8,3.0,3.8,0.7,2.45,1.96,54.5,no,no,yes,yes,yes,yes,no,no,Cu 180 A x 17 V estimate; CuNi 90/10 133 A x 18.4 V (Maleta 2024); NAB 210 A x 19.4 V needs 5.0 kVA
+PTA-powder,8.7,3.9,8.7,0.7,4.2,1.87,44.8,no,no,yes,no,yes,no,no,no,Cu 250 A estimate; CuNi/NAB small bead 120 A estimate (Kucita used 165-220 A)
+uPTA-powder,1.4,1.1,1.4,0.7,0.66,0.53,32.0,yes,yes,yes,yes,yes,yes,yes,yes,Micro GAP 50 DC range 0.5-50 A; voltage estimate
+PTA-wire,8.7,4.8,8.7,0.7,4.2,2.34,44.8,no,no,yes,no,no,no,no,no,estimate
