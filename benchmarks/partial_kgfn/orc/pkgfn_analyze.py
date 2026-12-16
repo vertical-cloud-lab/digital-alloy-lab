@@ -172,6 +172,25 @@ def overlap(a: dict, b: dict) -> dict:
     return {"n": len(seeds), "identical": ident, "first_diff_min": min(first) if first else None}
 
 
+def kg_table(runs: dict) -> dict:
+    """Per group, over every step of every run: how often it had candidates, how often its best
+    knowledge gradient was positive, the medians of that knowledge gradient and of it per unit
+    cost, and how often the group was chosen; and the share of chosen candidates that were local."""
+    steps = [e for r in runs.values() for e in r["history"][1:]]
+    out = {"steps": len(steps),
+           "local_share": float(np.mean([e.get("kind") == "local" for e in steps])) if steps else None}
+    for g in GROUPS:
+        bg = [e.get("by_group", {}).get(g, {}) for e in steps]
+        kg = np.array([b["kg"] for b in bg if b.get("n")])
+        kpc = np.array([b["kg_per_cost"] for b in bg if b.get("n")])
+        out[g] = {"with_candidates": float(len(kg) / len(steps)) if steps else None,
+                  "positive": float((kg > 0).mean()) if len(kg) else None,
+                  "kg_median": float(np.median(kg)) if len(kg) else None,
+                  "kg_per_cost_median": float(np.median(kpc)) if len(kpc) else None,
+                  "chosen": float(np.mean([e.get("group") == g for e in steps])) if steps else None}
+    return out
+
+
 def fmt_p(p: float) -> str:
     return "< 0.001" if p < 1e-3 else f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
 
@@ -257,6 +276,26 @@ def tables(A_: dict, summary: dict) -> list[str]:
             nc = "n/a" if s["not_continued_share"] is None else f"{s['not_continued']} ({100 * s['not_continued_share']:.0f}%)"
             L.append(f"| {g} | {100 * s['share']:.1f}% | {s['evals_mean']:.1f} ({s['evals_median']:.0f}) | "
                      f"{s['runs_using']} | {s['made']} | {nc} |")
+        L.append("")
+    L += ["## The knowledge gradient by group", "",
+          "Over every step of every run: the share of steps at which the group had candidates, the share of those at "
+          "which its best candidate's knowledge gradient was positive, the medians of that knowledge gradient and of "
+          "it per unit cost, and the share of steps that chose the group.", ""]
+    summary["kg"] = {}
+    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20", "pkgfn_long"):
+        if not A_[arm]:
+            continue
+        kt = kg_table(A_[arm])
+        summary["kg"][arm] = kt
+        L += [f"### {LABELS[arm]} ({kt['steps']} steps; {100 * kt['local_share']:.0f}% of the chosen candidates local)", "",
+              "| group | with candidates | KG > 0 | median KG | median KG per unit cost | chosen |",
+              "|---|---|---|---|---|---|"]
+        for g in GROUPS:
+            k = kt[g]
+            pct = lambda v: "n/a" if v is None else f"{100 * v:.0f}%"
+            num = lambda v: "n/a" if v is None else f"{v:.2e}"
+            L.append(f"| {g} | {pct(k['with_candidates'])} | {pct(k['positive'])} | {num(k['kg_median'])} | "
+                     f"{num(k['kg_per_cost_median'])} | {pct(k['chosen'])} |")
         L.append("")
     if A_["pkgfn"] and A_["pkgfn_long"]:
         same = overlap(A_["pkgfn"], A_["pkgfn_long"])
