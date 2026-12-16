@@ -57,7 +57,8 @@ def analytic_pair(alloy, P_abs, v, mode, T0):
 
 def one(case):
     label, alloy, P, v, As, Al, mode, T0 = case
-    kw = dict(mode=mode, T0=T0)
+    # 4x smaller time step than one cell per step (fd_dt_check.py showed ~10 % error for Cu at dt = dx/v)
+    kw = dict(mode=mode, T0=T0, dt_factor=0.25, travel=7e-3)
     if mode == "wall":
         kw.update(Lz=12e-3, growth=1.12, travel=14e-3, bottom="T0")
     r = fd3d.run(ALLOYS[alloy], P, v, SIG, As, Al, **kw)

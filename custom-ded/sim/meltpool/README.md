@@ -61,10 +61,11 @@ What this says:
   25 C) starts a pool within 1 mm when the coupling is 0.15 from the start; when the cold surface absorbs 0.10 the
   pool appears only after 14 mm of travel, once conduction has heated the wall, and at 0.05 not at all (figure
   `ir_startup_absorptance.png`).
-- **Validation (below):** the transient model agrees with the analytic model within 0-22% on pool size. Against
+- **Validation (below):** the transient model agrees with the analytic model within -3% to +13% on plate pool
+  size and about -20% on walls. Against
   published DED: blue Cu walls within -23% to +6%; the wall vs plate melting-fraction ratio within +23%; IR cases
   conservative by 1.3-2.3x with the liquid-pool absorptance, which is matched by an effective absorptance of
-  0.2-0.4 (the powder-assisted end of the literature band) or by interlayer heating.
+  0.2-0.5 (the powder-assisted end of the literature band and above) or by interlayer heating.
 
 ## Model
 
@@ -102,8 +103,8 @@ of c):
 and graded cells (0.05 mm growing 15% per cell) across and down; backward Euler with algebraic-multigrid-
 preconditioned conjugate gradients (pyamg); k(T) with harmonic face means; latent heat by the enthalpy method
 (linearized apparent heat capacity, then an enthalpy correction); absorptance switching with the surface liquid
-fraction; radiation from the top. 85,000 cells, about 40 s per 10 mm track on one core (2-4 min on the shared
-runner). The thin-wall mode uses one cell across the half-thickness and a 12 mm tall wall whose base is held at T0.
+fraction; radiation from the top. 85,000 cells, 1.5-2 min per 7 mm track at a quarter-cell time step on one core
+(5-8 min on the shared, busy runner). The thin-wall mode uses one cell across the half-thickness and a 12 mm tall wall whose base is held at T0.
 
 **Inputs** ([`materials.py`](materials.py)): solidus, liquidus, density, c(T), latent heat, k(T), liquid k and
 absorptance for each alloy, with the source on each line. k(T) for CuNi and NAB is a Wiedemann-Franz fit to
@@ -130,25 +131,26 @@ results in `out/fd_results.json`):
 
 | Case | Depth: FV / Eagar-Tsai | Width: FV / Eagar-Tsai |
 |---|---|---|
-| Cu plate, 1300 W absorbed, 25 C | 0.50 / 0.42 mm (+21%) | 1.39 / 1.18 mm (+18%) |
-| Cu plate, 1300 W absorbed, 400 C | 0.91 / 0.74 mm (+22%) | 2.03 / 1.72 mm (+18%) |
-| CuNi 70/30 plate, 300 W | 0.44 / 0.43 mm (+2%) | 1.20 / 1.20 mm (0%) |
-| CuNi 90/10 plate, 300 W | 0.38 / 0.36 mm (+5%) | 1.17 / 1.09 mm (+7%) |
-| NAB plate, 300 W | 0.38 / 0.36 mm (+7%) | 1.17 / 1.09 mm (+8%) |
-| AlSi10Mg plate, 400 W | 0.64 / 0.59 mm (+9%) | 1.54 / 1.46 mm (+5%) |
-| Cu wall, 400 W (2D Gaussian wall model) | 0.68 / 0.84 mm (-19%) | wall |
-| NAB wall, 150 W | 0.61 / 0.72 mm (-15%) | wall |
+| Cu plate, 1300 W absorbed, 25 C | 0.47 / 0.42 mm (+13%) | 1.28 / 1.18 mm (+8%) |
+| Cu plate, 1300 W absorbed, 400 C | 0.83 / 0.74 mm (+12%) | 1.87 / 1.72 mm (+8%) |
+| CuNi 70/30 plate, 300 W | 0.42 / 0.43 mm (-2%) | 1.18 / 1.20 mm (-2%) |
+| CuNi 90/10 plate, 300 W | 0.35 / 0.36 mm (-3%) | 1.06 / 1.09 mm (-2%) |
+| NAB plate, 300 W | 0.36 / 0.36 mm (0%) | 1.10 / 1.09 mm (+1%) |
+| AlSi10Mg plate, 400 W | 0.61 / 0.59 mm (+5%) | 1.50 / 1.46 mm (+3%) |
+| Cu wall, 400 W (2D Gaussian wall model) | 0.67 / 0.84 mm (-20%) | wall |
+| NAB wall, 150 W | 0.58 / 0.72 mm (-19%) | wall |
 
 The FV walls were still heating up at the end of the 14 mm track (their depth is the mean of the last 40%), so
 the wall rows carry about +-20% on top of the boundary-condition difference.
 
-- With constant properties the FV model reproduces Eagar-Tsai to -1% (CuNi 70/30) and +4-9% (Cu)
-  (`fd_constprop_check.py`). Cutting the time step 4x shrinks the nonlinear Cu pool to 0.47 / 1.26 mm (+12% / +7%
-  vs Eagar-Tsai; `fd_dt_check.py`), so most of the Cu difference in the table is time-step error of the
-  linearized enthalpy update at 10 ms steps, not physics. Making the domain 2.5x larger changed the Cu pool by
-  under 1% (`fd_domain_check.py`). The FV walls are
-  shallower than the analytic infinite wall because their 12 mm tall wall stands on a heat sink. **The analytic
-  windows are therefore within about 20% of the transient model**, slightly conservative for pure Cu plates.
+- The runs use a time step of a quarter cell of travel (2.5 ms at 10 mm/s). At one cell per step the Cu pool came
+  out about 7-9% larger again (time-step error of the linearized enthalpy update; `fd_dt_check.py`,
+  `out/fd_results_dt1.json`). With constant properties the FV model reproduces Eagar-Tsai to -1% (CuNi 70/30)
+  and +4-9% (Cu) (`fd_constprop_check.py`), so most of the remaining Cu difference is grid resolution of the
+  small, steep Cu pool. Making the domain 2.5x larger changed the Cu pool by under 1% (`fd_domain_check.py`).
+  The FV walls are shallower than the analytic infinite wall because their 12 mm tall wall stands on a heat
+  sink. **The analytic plate windows are within -3% to +13% of the transient model** (so slightly conservative
+  for pure Cu), **and the wall windows about 20% generous** relative to a 12 mm wall on a cold base.
 - The Rosenthal point source overstates depth by 18-19% for CuNi and NAB (its singular source) but is close for
   Cu, where the pool is much larger than the spot.
 
@@ -233,7 +235,7 @@ The next step up resolves the free surface and the flow, which this runner canno
 ```bash
 PY=/tmp/venv312/bin/python          # numpy, scipy, matplotlib, pandas; pyamg for fd3d (pip install pyamg)
 $PY windows.py 3                    # sweep -> process_windows.csv (about 2 min on 3 cores)
-$PY fd_runs.py                      # transient runs -> out/fd_results.json (2-4 min per plate run)
+$PY fd_runs.py                      # transient runs -> out/fd_results.json (1.5-8 min per plate run)
 $PY fd_constprop_check.py; $PY fd_domain_check.py; $PY fd_dt_check.py   # FV checks
 $PY validate.py                     # published points -> validation.csv
 $PY summary.py                      # markdown tables -> summary_tables.md
