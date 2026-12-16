@@ -633,7 +633,7 @@ def compose(root: Path, story: dict, b: dict, clip_frame: Path | None = None):
 
 
 # ----------------------------------------------------------------------------------------------- check
-UK = r"\b(colou?rs?|colour\w*|alumini?um|fibre\w*|centre\w*|grey\w*|modelling|modelled|licence|organis\w+|optimis\w+|" \
+UK = r"\b(colour\w*|aluminium|fibre\w*|centre\w*|grey\w*|modelling|modelled|licence|organis\w+|optimis\w+|" \
      r"analys(e|ed|ing)|behaviour\w*|labelled|labelling|travelled|metre\w*|litre\w*|neighbour\w*|favour\w*)\b"
 
 

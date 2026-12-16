@@ -4,56 +4,115 @@
  "beats": [
   {
    "id": "0.0001",
+   "section": "",
    "heading": "FT-1, every step",
-   "say": "This is F T one, the fast-track desktop laser powder bed fusion machine, shown one step at a time. Every order, every machined part, every screw, cable, check and service task appears in the order a person or the robot does it.",
+   "say": "This is FT-1, the fast track's desktop laser powder bed fusion machine, shown one step at a time. Every order, every made part, every screw, cable, check and service task appears in the order a person or a robot would do it.",
    "visual": {
     "type": "title",
     "text": "FT-1, every step",
-    "sub": "From the first order to routine maintenance · for in-depth review by the build team"
-   }
+    "sub": "From the first order to routine maintenance · a review cut for the build team"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 0
   },
   {
    "id": "0.0002",
+   "section": "What FT-1 is",
+   "heading": "What FT-1 is",
+   "say": "FT-1 melts aluminum alloy powder with a fiber laser, one thin layer at a time, on a 40 millimeter plate in a sealed box filled with argon. It is built from bought parts and parts made at BYU, on an aluminum extrusion frame.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
+    "caption": "FT-1 in the CAD model (cad/ft_model.py)"
+   },
+   "facts": [
+    {
+     "k": "Build plate",
+     "v": "Ø40 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "AlSi10Mg first"
+    },
+    {
+     "k": "Atmosphere",
+     "v": "argon, sealed Class 1 box"
+    },
+    {
+     "k": "Goal",
+     "v": "first multi-layer coupons"
+    }
+   ],
+   "gap": "",
+   "min_s": 0
+  },
+  {
+   "id": "0.0003",
+   "section": "What FT-1 is",
+   "heading": "It is built in four states",
+   "say": "The build passes through four states. S one puts the laser and optics on the frame and checks them with the guide laser. S two closes the box around the beam, so the laser can run at full power into the dump. FT zero lays the first single tracks. FT-1 adds the piston and the recoater, and makes the first coupons.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-progression.png",
+    "full": true,
+    "caption": "S1 → S2 → FT-0 → FT-1, then FT-1V (out of scope here); cad/ft_progression.py"
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "0.0004",
    "section": "How to review",
    "heading": "Leave a comment at the time you mean",
-   "say": "Work through it one chapter at a time. When something is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp. That is the feedback this video is for.",
+   "say": "Work through the video one chapter at a time. When a step is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp. That feedback is what this video is for.",
    "visual": {
     "type": "list",
     "title": "Eight chapters",
     "rows": [
      {
-      "text": "1  Ordering"
+      "text": "1  Ordering",
+      "value": ""
      },
      {
-      "text": "2  Making parts"
+      "text": "2  Making parts",
+      "value": ""
      },
      {
-      "text": "3  Assembly, step by step"
+      "text": "3  Assembly, step by step",
+      "value": ""
      },
      {
-      "text": "4  Wiring and gas"
+      "text": "4  Wiring and gas",
+      "value": ""
      },
      {
-      "text": "5  Installation in CB 154"
+      "text": "5  Installation in CB 154",
+      "value": ""
      },
      {
-      "text": "6  Testing and commissioning"
+      "text": "6  Testing and commissioning",
+      "value": ""
      },
      {
-      "text": "7  Operation"
+      "text": "7  Operation",
+      "value": ""
      },
      {
-      "text": "8  Maintenance and failure recovery"
+      "text": "8  Maintenance and failure recovery",
+      "value": ""
      }
     ]
    },
    "facts": [
     {
-     "k": "Format",
-     "v": "one beat per step"
+     "k": "One beat",
+     "v": "one step"
     },
     {
-     "k": "Panel",
+     "k": "The panel",
      "v": "parts, tools, settings, checks, time"
     },
     {
@@ -61,41 +120,37 @@
      "v": "timestamped YouTube comments"
     }
    ],
-   "min_s": 8
+   "gap": "",
+   "min_s": 10
   },
   {
-   "id": "0.0003",
+   "id": "0.0005",
    "section": "How to review",
    "heading": "Every number says where it comes from",
-   "say": "Every number on screen carries a label. Source means it was read from a file, a datasheet, a quote or a manual. Model means a script or a model in the repository computed it. Estimate means a judgment or an allowance. Gap means nobody knows yet.",
+   "say": "Every number on screen carries a label. Source means it was read from a file, a datasheet, a quote or a manual. Model means a script or model in the repository computed it. Estimate means a judgment, an allowance or a mock value. Gap means nobody knows yet.",
    "visual": {
     "type": "table",
     "title": "The four labels",
     "cols": [
      "Label",
-     "Meaning",
-     "Example"
+     "Meaning"
     ],
     "rows": [
      [
       "source",
-      "read from a file, datasheet, quote or manual",
-      "laser rated 400 W"
+      "read from a file, datasheet, quote or manual"
      ],
      [
       "model",
-      "computed by a script or model in the repo",
-      "purge to 100 ppm O2 in 12 min"
+      "computed by a script or model in the repository"
      ],
      [
       "estimate",
-      "a judgment, an allowance or a mock value",
-      "6 min to fit the rails"
+      "a judgment, an allowance, or a mock value"
      ],
      [
       "gap",
-      "not known or not designed yet",
-      "the 208 V circuit"
+      "not known, or not designed yet"
      ]
     ],
     "tags": [
@@ -103,23 +158,26 @@
      "model",
      "estimate",
      "gap"
-    ]
+    ],
+    "full": true
    },
+   "facts": [],
+   "gap": "",
    "min_s": 9
   },
   {
-   "id": "0.0004",
+   "id": "0.0006",
    "section": "How to review",
    "heading": "Gaps are shown, not skipped",
-   "say": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner. Those are the places your review helps most.",
+   "say": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner. Those are the places a review helps most.",
    "visual": {
     "type": "image",
-    "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
-    "caption": "FT-1 in the CAD model"
+    "path": "desktop-lpbf/fast-track/img/cad-section-ft-1.png",
+    "caption": "FT-1 in section (cad/ft_model.py)"
    },
    "facts": [
     {
-     "k": "Example gap",
+     "k": "Example",
      "v": "the laser's own circuit",
      "tag": "gap"
     },
@@ -128,28 +186,43 @@
      "v": "Physical Facilities"
     }
    ],
-   "gap": "Open with Facilities: the laser's 208/240 V, 15 A two-pole circuit"
+   "gap": "Open with Facilities: the laser's own 208/240 V, 15 A two-pole circuit",
+   "min_s": 0
   },
   {
-   "id": "0.0005",
+   "id": "0.0007",
    "section": "How to review",
-   "heading": "Motion comes from the assembly model",
-   "say": "Where a step moves, the footage comes from the assembly animation of the C A D model, cut to that step.",
+   "heading": "Nothing here has been built yet",
+   "say": "Nothing in this video has been bought or built yet. Arrival dates are mock, made parts are shown from their programs and drawings, and the motion comes from the assembly model. The narration is a synthetic voice.",
    "visual": {
-    "type": "clip",
-    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
-    "t0": 30.0,
-    "t1": 36.0,
-    "caption": "From the v4 assembly animation",
-    "crop": "v4"
+    "type": "list",
+    "title": "Read it as a plan",
+    "rows": [
+     {
+      "text": "Orders and arrivals: mock dates",
+      "tag": "estimate"
+     },
+     {
+      "text": "Machining: the posted G-code, not yet proven on a machine",
+      "tag": "model"
+     },
+     {
+      "text": "Assembly: the CAD model's build order",
+      "tag": "model"
+     },
+     {
+      "text": "Checks and limits: from the design files and manuals",
+      "tag": "source"
+     },
+     {
+      "text": "Narration: Kokoro-82M, voice af_heart"
+     }
+    ],
+    "full": true
    },
-   "facts": [
-    {
-     "k": "Clip",
-     "v": "v4 chapter 2 at 0:30",
-     "tag": "source"
-    }
-   ]
+   "facts": [],
+   "gap": "",
+   "min_s": 8
   }
  ]
 }
