@@ -1,0 +1,5 @@
+# Changes to these files need sgbaird's review. They decide what an approved
+# @claude-super run, which holds the vcl-bot key, actually executes.
+/.github/CODEOWNERS                          @sgbaird
+/.github/workflows/                          @sgbaird
+/.github/scripts/dispatch_claude.py          @sgbaird
