@@ -256,6 +256,12 @@ LinuxCNC on an x86 mini PC with a Mesa 7I96S (5 step/dir channels, 11 isolated i
 0-10 V output for laser power) and a smart-serial I/O card for the rest. The Auber PID runs the heater on its own;
 the cooling PID runs the building valve on its own; both report alarms by contact.
 
+- **Why LinuxCNC over a Duet 3:** the permissives below (O2, flows, feeder weight loss, dew point) are a few lines of
+  HAL logic in LinuxCNC, and the Mesa card's isolated analog output gives the laser its 0-10 V command directly. A
+  Duet 3 (the 6XD board drives external closed-loop drivers; RepRapFirmware has a laser mode) would need the
+  permissives as firmware macros and a PWM-to-0-10 V stage for the laser. It stays the fallback if no one in the lab
+  wants to run LinuxCNC; the hardware interlock chain below is the same either way.
+
 **Outputs**
 
 | Signal | To | Type |
@@ -333,8 +339,9 @@ material lines.
 
 - **54 of 75 BOM lines are estimates**, including the head, the feeders, the power meter, the motion modules and the
   MFCs: the web-search budget was spent before the run, Made-in-China, Alibaba, StepperOnline, Duda Diesel and others
-  refused the runner, eBay began returning error pages after nine searches through the lab Pi, and McMaster-Carr showed
-  a bot check (one screenshot, no retry). Re-read them with `bom.py`'s URLs or new searches.
+  refused the runner, eBay began returning error pages after nine searches through the lab Pi (and a 403 on its
+  home page when retried at 21:55 UTC), and McMaster-Carr showed a bot check (one screenshot each, no retry).
+  Re-read them with `bom.py`'s URLs or new searches.
 - **No maker gave a returned-power limit**; only nLIGHT claims hardware protection. Ask before buying.
 - **The 1 kW Raycus's own data sheet was not read** (its Chinese site timed out); the power budget uses JPT's 1 kW
   draw (3.0 kW) and the Raycus 750 W guide's water rules.

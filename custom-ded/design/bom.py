@@ -34,8 +34,9 @@ R = [
      "seller ships duty paid", 0.00, 2200.00),
     ("Laser", "Laser power meter for 1-1.5 kW (water-cooled thermal head + display)", "Ophir or Thorlabs class", "",
      1, 3500.00, "estimate", "", "", "2-6 weeks (estimate)",
-     "No price read (search budget spent). Low: a handheld calorimetric puck meter rated 2 kW ($300, estimate). Doubles "
-     "as the beam dump for power checks (cooling.md)", 300.00, 5000.00),
+     "No price read: the search budget was spent, eBay's home page returned 403 through the lab Pi at 21:55Z, and "
+     "Cloudray's power-meter search (read 21:56Z) lists only a 0-60 W meter at $1,099. Low: a handheld calorimetric "
+     "puck meter rated 2 kW ($300, estimate). Doubles as the beam dump for power checks (cooling.md)", 300.00, 5000.00),
     ("Laser", "Protective windows (cover slides) for the head, pack of 20", "head maker", "to suit H01", 1, 300.00,
      "estimate", "", "", "with the head", "consumable; spatter from Cu alloys pits them", 200.00, 600.00),
     # ---------------- Head and powder ----------------
