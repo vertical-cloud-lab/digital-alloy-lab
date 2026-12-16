@@ -25,7 +25,7 @@ thin multi-layer wall big enough for an Archimedes density and a polished sectio
 | [`out/all_configs.csv.gz`](out/all_configs.csv.gz) | every configuration that passes the safety gate, with all its scores |
 | [`out/summary.json`](out/summary.json) | counts, picks, alternatives and reference points (lowest risk, fastest, cheapest at any risk) |
 | [`out/gate_failures.csv`](out/gate_failures.csv), [`out/option_frequency.csv`](out/option_frequency.csv) | safety-gate failures by rule; how often each option is on a front |
-| [`out/sensitivity_arc_process/`](out/sensitivity_arc_process/), [`out/sensitivity_two_students/`](out/sensitivity_two_students/) | the two sensitivity runs (section 5.6) |
+| `out/sensitivity_*/` | the five sensitivity runs (section 5.6) |
 | [`img/cost_vs_weeks_fronts.png`](img/cost_vs_weeks_fronts.png), [`img/risk_vs_cost_fronts.png`](img/risk_vs_cost_fronts.png) | the fronts drawn |
 
 ## 1. Answer first
@@ -374,6 +374,7 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 |---|---|---|
 | **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); the model takes 25 A at 208 V for a 200-250 A pulsed MIG (estimate; the TIG 200 A class is 21.9 A, and Everlast lists 38 A at 240 V for its Cyclone 263Pi), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The sensitivity runs (section 5.6): if Facilities sizes the welder by its draw at the arc setting the alloy needs and the auxiliaries can use an existing 120 V receptacle, the goal 1 pick runs on 1PA-3,5 (either change alone is not enough). Otherwise build while the circuit goes in; its 8 expected weeks (estimate) overlap the build. |
 | **The atomizer-transformer panel.** The design worker's scenario c' puts a panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run together. | Ask the PI and Facilities whether a panel may go on the transformer's secondary, and whether the atomizer's schedule allows the interlock. | A new 208 V 40 A circuit, about $1,000 less in the model (estimate) and the same weeks. |
+| **The pure-Cu pick rests on one conference paper.** TIG with cold 99.99 % Cu wire in an argon tent gave 102 % IACS (Williams et al., RAPDASA 2019); no density was measured, and under a local shield the walls were porous. | Step 0: a TIG cold-wire wall in a tent on borrowed equipment, then Archimedes density and a section. Keep the O2 below 800 ppm and log it. | The used CMT in the purge box (the lowest-risk dense pure-Cu option within $10,000; dense, but with ERCu-type wire it is not a pure-Cu conductor). |
 | **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. | Facilities confirms the panel schedule. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate; the design worker's BOM allows $2,500 for a 40 A circuit, line F02) is already in every configuration the power gate sends there. |
 | **Fume and exhaust.** Arc and laser deposition of Cu-Ni alloys makes nickel fume (NIOSH REL 0.015 mg/m3, safety worker). The model puts an exhaust tie-in (FW-EXHAUST, $3,000-12,000, 2-8 weeks, estimate) in every configuration. | Ask EHS whether a HEPA fume arm may recirculate in CB 154 or must be ducted out. | If recirculation is allowed, FW-EXHAUST drops out of every configuration, about $6,000 off each (estimate). If a duct alone will do, the design worker's BOM allows $500-3,000 for it (line F03). |
 | **Field evaluation and permit.** The safety worker reads the 2024 IFC (enforced in Utah since 2026-07-01), section 319, as putting a lab-built AM machine that uses inert gas or metal powder through a UL 2011 field evaluation and an operational permit ($2,500-20,000, estimate). | Ask the Fire Marshal whether arc wire on argon counts (the model counts it at 50 %). | For lasers and powder it is counted in full, with its weeks after the build. |
@@ -431,8 +432,8 @@ nameplate I1eff at 100 %, because NEC 630.11 compares I1eff with the conductor a
 
 Sensitivity runs relax the two strict readings: `--arc-rule process` counts a welder at its draw at the arc setting
 the alloy needs (1.3 times the melt-pool model's fusion power, divided by 0.81 for inverter efficiency and power
-factor; estimate), and `--aux-circuit 120v` puts the auxiliaries on an existing 120 V receptacle (up to 1.92 kW,
-otherwise a new 120 V circuit). Every configuration also gets the exhaust tie-in and the field evaluation
+factor; estimate), and `--aux-circuit 120v` puts the auxiliaries on an existing 120 V receptacle when they fit its
+1.92 kW (otherwise they stay on the machine's circuit). Every configuration also gets the exhaust tie-in and the field evaluation
 (section 4).
 
 ### 5.4 Cost and weeks
