@@ -46,10 +46,10 @@ SCENES = [
     dict(id="fails", chapter="Why aluminum is the problem", title="What breaks is the laser, not the mirrors",
          visual="fiber_end",
          narration=(
-             "That's where the damage happens. Light in the core runs back into the laser. Light in the cladding "
-             "must be stripped off as heat, which is how older lasers burned their polymer parts. Light that "
-             "misses lands on the collimator's housing. No maker publishes a limit. The scan mirrors are fine: a "
-             "full return is under a thousandth of what good coatings survive."),
+             "Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, "
+             "which is how older lasers burned their polymer parts. Light that misses lands on the collimator's "
+             "housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth "
+             "of what good coatings survive."),
          sources=[f"{RM} §1.3, §2, §3, §10.7"]),
     # ---------------------------------------------------------------- 2. Geometry is everything
     dict(id="tilt", chapter="Geometry is everything", title="A fraction of a degree decides it",
@@ -160,10 +160,10 @@ SCENES = [
     dict(id="parts", chapter="Stray light", title="Parts to keep an eye on",
          visual="parts",
          narration=(
-             "A few parts to watch. The window's O-rings sit in a ring that absorbs a few watts at most, far below "
-             "their 204 degree limit. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor "
-             "samples from outside the box. Keep printed parts out of the box. And it all ends up as heat: up to "
-             "95 watts more over a layer, enough to bring the box air near ftctl's 45 degree hold."),
+             "The window's O-rings sit in a ring that absorbs a few watts at most, far below their 204 degree "
+             "limit. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor samples from outside "
+             "the box. Keep printed parts out of the box. And it all ends up as heat: up to 95 watts more over a "
+             "layer, enough to bring the box air near ftctl's 45 degree hold."),
          sources=[f"{RM} §10.5, §10.7", f"{BR}/out/thermal.json"]),
     # ---------------------------------------------------------------- 6. What we do about it
     dict(id="made", chapter="What we do about it", title="Already in ftctl and the design",
@@ -194,10 +194,10 @@ SCENES = [
     dict(id="worst", chapter="What we do about it", title="What's left: a few watts from the melt pool",
          visual="worst",
          narration=(
-             "With everything done, the worst left is the melt pool: 4.65 watts into the core and 18 into the "
-             "cladding, up to 23 if it ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted "
-             "plate and powder each give under a watt. Is 4 watts safe? No maker says. That's the question for "
-             "IPG."),
+             "With everything done, including the V-coated slide, which lets 13.5 percent more light back, the "
+             "worst left is the melt pool: 4.65 watts into the core and 18 into the cladding, up to 23 if it "
+             "ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted plate and powder each give "
+             "under a watt. Are a few watts safe? No maker says. That's the question for IPG."),
          sources=[f"{RM} §10.9"]),
     # ---------------------------------------------------------------- 7. Checklist
     dict(id="checklist", chapter="Checklist", title="Checklist",
@@ -212,8 +212,7 @@ SCENES = [
     dict(id="outro", chapter="Checklist", title="Where it all comes from",
          visual="outro",
          narration=(
-             "Every number in this video, and the scripts behind it, are in issue 451 and in the back-reflection "
-             "folder of our repository. Questions go in the issue."),
+             "Every number here, and the scripts behind it, are in issue 451. Questions go there too."),
          sources=[RM, f"{BR}/sim/README.md"]),
 ]
 

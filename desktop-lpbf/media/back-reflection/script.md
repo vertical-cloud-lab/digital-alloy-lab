@@ -1,6 +1,6 @@
 # Script: back reflection on FT-1 (issue 451)
 
-24 scenes, 1505 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
+24 scenes, 1496 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
 
 ## Why aluminum is the problem
 
@@ -24,7 +24,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, Short an
 
 **4. What breaks is the laser, not the mirrors** (`fails`, visual `fiber_end`)
 
-That's where the damage happens. Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator's housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
+Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator's housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.3, §2, §3, §10.7`
 
@@ -116,7 +116,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.6`; `deskt
 
 **18. Parts to keep an eye on** (`parts`, visual `parts`)
 
-A few parts to watch. The window's O-rings sit in a ring that absorbs a few watts at most, far below their 204 degree limit. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor samples from outside the box. Keep printed parts out of the box. And it all ends up as heat: up to 95 watts more over a layer, enough to bring the box air near ftctl's 45 degree hold.
+The window's O-rings sit in a ring that absorbs a few watts at most, far below their 204 degree limit. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor samples from outside the box. Keep printed parts out of the box. And it all ends up as heat: up to 95 watts more over a layer, enough to bring the box air near ftctl's 45 degree hold.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.5, §10.7`; `desktop-lpbf/analysis/optics/back-reflection/out/thermal.json`
 
@@ -142,7 +142,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.7, §10.8 
 
 **22. What's left: a few watts from the melt pool** (`worst`, visual `worst`)
 
-With everything done, the worst left is the melt pool: 4.65 watts into the core and 18 into the cladding, up to 23 if it ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted plate and powder each give under a watt. Is 4 watts safe? No maker says. That's the question for IPG.
+With everything done, including the V-coated slide, which lets 13.5 percent more light back, the worst left is the melt pool: 4.65 watts into the core and 18 into the cladding, up to 23 if it ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted plate and powder each give under a watt. Are a few watts safe? No maker says. That's the question for IPG.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.9`
 
@@ -156,6 +156,6 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §5.5, §5.6, �
 
 **24. Where it all comes from** (`outro`, visual `outro`)
 
-Every number in this video, and the scripts behind it, are in issue 451 and in the back-reflection folder of our repository. Questions go in the issue.
+Every number here, and the scripts behind it, are in issue 451. Questions go there too.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md`; `desktop-lpbf/analysis/optics/back-reflection/sim/README.md`
