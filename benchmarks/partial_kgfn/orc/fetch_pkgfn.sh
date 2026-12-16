@@ -18,6 +18,9 @@ DEST="$HERE/results_pkgfn"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
+# first put back numbers that a job's log scrub took for the user id (unscrub_logs.py's docstring)
+ssh orc "cd ~/$RUN_REMOTE && venv/bin/python -" < "$HERE/unscrub_logs.py" 2>&1 | grep -E '^unscrub:' || {
+    echo "unscrub_logs.py did not run on ORC" >&2; exit 1; }
 ssh orc "bash -lc 'cd ~/$RUN_REMOTE && rm -rf .packx && tar -czf pack.tgz --exclude=\"*.tmp\" out env && mkdir .packx && tar -xzf pack.tgz -C .packx && (cd .packx && find out env -type f -print0 | sort -z | xargs -0 sha256sum) > sums.txt && rm -rf .packx'" > /dev/null 2>&1
 scp -q "orc:$RUN_REMOTE/pack.tgz" "orc:$RUN_REMOTE/sums.txt" "$TMP/"
 mkdir -p "$TMP/x"
@@ -46,17 +49,24 @@ H_ORC="$(ssh orc 'echo $HOME' 2>/dev/null | tail -1)"
 # an empty pattern would match every line; stop rather than scrub with one
 [ -n "$U" ] && [ -n "$UID_ORC" ] && [ -n "$H_ORC" ] || { echo "could not read the ORC user, id or home" >&2; exit 1; }
 # step3.sbatch scrubs a task's logs when the task ends, so the logs of tasks still running
-# are scrubbed here the same way (their sha256 then differs from ORC's until a later fetch)
-{ grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null || true; } | while read -r f; do
-    sed -i -e "s#$H_ORC#~#g" -e "s#\b$U\b#<user>#g" -e "s#\b$UID_ORC\b#<uid>#g" "$f"
+# are scrubbed here (their sha256 then differs from ORC's until a later fetch). The user id is
+# matched only where it is one (a /run/user/ path, uid=): as a bare number it also matches the
+# runs' costs and times, which must stay as they are (see unscrub_logs.py)
+PAT=(-e "\b$U\b" -e "$H_ORC" -e "/run/user/$UID_ORC\b" -e "\buid=$UID_ORC\b")
+{ grep -rlE "${PAT[@]}" "$DEST" 2>/dev/null || true; } | while read -r f; do
+    sed -i -E -e "s#$H_ORC#~#g" -e "s#\b$U\b#<user>#g" -e "s#/run/user/$UID_ORC\b#/run/user/<uid>#g" \
+        -e "s#\buid=$UID_ORC\b#uid=<uid>#g" "$f"
 done
 # Slurm's own messages (a cancelled or timed-out task) name the compute node
 { grep -rlE ' ON [a-z0-9-]+ CANCELLED' "$DEST/slurm" 2>/dev/null || true; } | while read -r f; do
     sed -i -E 's/ ON [a-z0-9-]+ CANCELLED/ ON (node) CANCELLED/g' "$f"
 done
-hits=$(grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null | wc -l || true)
-echo "scrub gate: $hits files name the ORC user or user id"
+hits=$(grep -rlE "${PAT[@]}" "$DEST" 2>/dev/null | wc -l || true)
+echo "scrub gate: $hits files name the ORC user, home or user id"
 [ "$hits" -eq 0 ] || { echo "scrub gate failed" >&2; exit 1; }
+# a task that ended between unscrub_logs.py and the pack left a scrubbed number: fetch again
+marks=$(grep -rlE ", cost <uid>,| in <uid> s " "$DEST" 2>/dev/null | wc -l || true)
+[ "$marks" -eq 0 ] || { echo "$marks logs still have a scrubbed number: run this again" >&2; exit 1; }
 
 ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
 echo "ignore check: $ign files under $DEST are ignored by .gitignore"
