@@ -5,7 +5,8 @@ second study's own tracer (desktop-lpbf/analysis/optics/back-reflection/sim/beam
         inputblock|head_tilt|offset|all]
 
 Writes 1920 x 1080 stills to $BRV_SCRATCH/stills/ and 30 fps H.264 clips to $BRV_SCRATCH/clips/ (default /tmp/brv).
-Clip lengths follow the scene's narration (out/narration.json: 0.5 s lead + speech + 0.6 s tail, as compose.py cuts).
+Clip lengths follow the scene's narration: LEAD + speech (out/narration.json) + TAIL, with anims.py's LEAD and TAIL
+(what compose.py cuts), and the motion is cued to the narrated words (out/words.json, via timing.t_word).
 
 What is drawn, and from where:
   - CAD: the per-part meshes that cad_meshes.py tessellates from fast-track/cad/out/ft-1.step (machine frame: z up,
@@ -51,7 +52,31 @@ import beamline as B  # noqa: E402
 SCR = Path(os.environ.get("BRV_SCRATCH", "/tmp/brv"))
 CAD, CLIPS, STILLS = SCR / "cad", SCR / "clips", SCR / "stills"
 W, H, FPS = 1920, 1080, 30
-LEAD, TAIL = 0.5, 0.6                      # compose.py's silence around each passage
+sys.path.insert(0, str(HERE))
+try:
+    from anims import LEAD, TAIL           # seconds of picture before and after each passage, as compose.py cuts
+except Exception:                          # noqa: BLE001  (anims.py moved or broke: its values on 2026-12-16)
+    LEAD, TAIL = 0.4, 0.6
+import timing  # noqa: E402
+
+
+def cue(sid, pattern, k=0, default=None):
+    """Clip time of the k-th narrated word matching the regex (timing.t_word + LEAD); default (a clip time) if the
+    word isn't heard in out/words.json."""
+    try:
+        return LEAD + timing.t_word(sid, pattern, k)
+    except (KeyError, OSError, ValueError):
+        if default is None:
+            raise
+        return default
+
+
+def rising(ts, gap=0.02):
+    """The times made strictly increasing (keyframe interpolation needs it if a cue lands out of order)."""
+    out = []
+    for t in ts:
+        out.append(t if not out else max(t, out[-1] + gap))
+    return out
 
 ORANGE, BLUE, AQUA, INK, INK2 = "#f47230", "#257de0", "#00b894", "#191919", "#666666"
 ALU, ALU2, ALU3, STEEL, PEEK, GLASS = "#d9dde2", "#c4c9d0", "#aeb4bc", "#b9bec5", "#c9ad85", "#bfe9f2"
@@ -536,13 +561,12 @@ def hero():
 # 2. Fly-through
 # --------------------------------------------------------------------------------------------------------------
 def flythrough(seconds=None):
-    """Timed to the catseye narration (whisper word times, clip time = speech time + 0.5 s lead): the faint path
-    shows while the narrator says "Here's FT-1's beam path"; the light front reaches each element as it's named
-    (collimator 4.0 s, fold mirror 4.9, galvos 5.7-6.2, f-theta lens 7.0, window 7.9, cover slide 8.6, plate 9.4);
-    the camera pulls back on "a lens with a mirror at its focus" and the return runs back to the fiber end on
-    "comes back square to the beam ... onto the fiber end" (13.5-16.6 s)."""
+    """Cued to the catseye narration's words: the faint path shows on "Here's FT-1's beam path"; the light front
+    reaches each element as it's named (collimator, fold mirror, galvo mirrors, f-theta lens, window, cover slide,
+    plate); the camera pulls back on "a lens with a mirror at its focus is a cat's eye"; the return runs from the plate
+    on "Light that comes back" to the fiber end on "fiber end". Defaults are the 2026-12-16 word times (clip s)."""
     cfg = CFG
-    T = seconds or scene_seconds("catseye", 24.4)
+    T = seconds or scene_seconds("catseye", 25.341)
     offs = offsets()
     nrm = square_normal(cfg, AIM)
     F, dd, phi = forward(cfg, AIM, offs, normal=nrm)
@@ -550,29 +574,40 @@ def flythrough(seconds=None):
     R, bins = returns(cfg, F[:, -1], d0, phi)
     Lr = max(length(P) for P in R)
     cum = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(F[0], axis=0), axis=1))]
-    # landmarks: fiber, collimator, fold, entrance, X, Y, lens top, lens exit, window (2 faces), slide (2), plate
-    tf = [3.0, 4.0, 4.9, 5.45, 5.8, 6.15, 6.5, 7.25, 7.8, 7.85, 8.45, 8.5, 9.4]
+    c = dict(coll=cue("catseye", "collimator", 0, 3.92), fold=cue("catseye", "fold", 0, 4.82),
+             galvo=cue("catseye", "galvo", 0, 5.84), mirrors=cue("catseye", "mirrors", 0, 6.2),
+             lens=cue("catseye", "lens", 0, 7.34), window=cue("catseye", "window", 0, 8.1),
+             cover=cue("catseye", "cover", 0, 8.82), plate=cue("catseye", "plate", 0, 9.78),
+             light=cue("catseye", "light", 0, 13.78), fiber=cue("catseye", "fiber", 0, 16.9))
+    # front arrivals at: fiber end, collimator, fold, entrance, X, Y, lens top, lens exit, window (2 faces),
+    # cover slide (2 faces), plate
+    t_coll, t_fold, t_x, t_y, t_exit = c["coll"] + 0.03, c["fold"] + 0.03, c["galvo"] + 0.01, c["mirrors"], \
+        c["lens"] + 0.01
+    tf = rising([t_coll - 0.95, t_coll, t_fold, t_fold + 0.6 * (t_x - t_fold), t_x, t_y, t_y + 0.35 * (t_exit - t_y),
+                 t_exit, c["window"] - 0.05, c["window"], c["cover"] + 0.03, c["cover"] + 0.08, c["plate"] - 0.03])
     Lof = PchipInterpolator(tf, cum)
-    t_r0, t_r1 = 13.5, 16.6
+    t_r0, t_r1 = c["light"] - 0.08, c["fiber"]
+    t_wide = max(tf[-1] + 2.5, t_r0 - 0.3)
     # camera keyframes: (time, focal point, direction from it to the camera, distance, view angle)
     K = [
         (0.0, (-60, -40, 290), (-0.30, -0.88, 0.36), 1380, 32),
-        (2.2, (-105, -48, 360), (-0.48, -0.74, 0.46), 820, 34),
-        (3.6, (-167, -60, 452), (-0.65, -0.56, 0.52), 300, 38),
-        (4.1, (-167, -60, 445), (-0.66, -0.58, 0.48), 265, 38),
-        (4.9, (-160, -60, 397), (-0.64, -0.63, 0.42), 240, 38),
-        (5.5, (-100, -58, 386), (-0.58, -0.70, 0.40), 230, 38),
-        (6.1, (-25, -50, 382), (-0.48, -0.78, 0.40), 210, 38),
-        (6.6, (0, -36, 365), (-0.36, -0.86, 0.36), 205, 38),
-        (7.25, (0, -30, 318), (-0.26, -0.92, 0.30), 245, 38),
-        (7.9, (0, -27, 160), (-0.28, -0.91, 0.30), 215, 38),
-        (8.5, (0, -23, 128), (-0.34, -0.86, 0.38), 190, 38),
-        (9.4, (0, -15, 6), (-0.50, -0.62, 0.60), 125, 38),
-        (10.3, (0, -16, 14), (-0.52, -0.66, 0.54), 165, 38),
-        (13.2, (-60, -40, 272), (-0.40, -0.87, 0.30), 1250, 32),
-        (17.0, (-60, -40, 272), (-0.50, -0.81, 0.28), 1250, 32),
+        (min(2.2, tf[0] - 0.8), (-105, -48, 360), (-0.48, -0.74, 0.46), 820, 34),
+        (t_coll - 0.4, (-167, -60, 452), (-0.65, -0.56, 0.52), 300, 38),
+        (t_coll + 0.1, (-167, -60, 445), (-0.66, -0.58, 0.48), 265, 38),
+        (t_fold, (-160, -60, 397), (-0.64, -0.63, 0.42), 240, 38),
+        (tf[3] + 0.05, (-100, -58, 386), (-0.58, -0.70, 0.40), 230, 38),
+        (t_x + 0.3, (-25, -50, 382), (-0.48, -0.78, 0.40), 210, 38),
+        (t_y + 0.45, (0, -36, 365), (-0.36, -0.86, 0.36), 205, 38),
+        (t_exit, (0, -30, 318), (-0.26, -0.92, 0.30), 245, 38),
+        (tf[9], (0, -27, 160), (-0.28, -0.91, 0.30), 215, 38),
+        (tf[11], (0, -23, 128), (-0.34, -0.86, 0.38), 190, 38),
+        (tf[12], (0, -15, 6), (-0.50, -0.62, 0.60), 125, 38),
+        (tf[12] + 0.85, (0, -16, 14), (-0.52, -0.66, 0.54), 165, 38),
+        (t_wide, (-60, -40, 272), (-0.40, -0.87, 0.30), 1250, 32),
+        (t_wide + 3.8, (-60, -40, 272), (-0.50, -0.81, 0.28), 1250, 32),
         (T, (-60, -40, 272), (-0.62, -0.74, 0.25), 1250, 32),
     ]
+    K = [(t, *rest) for t, (_, *rest) in zip(rising([k[0] for k in K], 0.1), K)]
     tk = np.array([k[0] for k in K])
     foc = keyed(tk, [k[1] for k in K])
     dirk = keyed(tk, [B.unit(k[2]) for k in K])
@@ -596,7 +631,7 @@ def flythrough(seconds=None):
         P = Fc + dist * B.unit(dirk(t))
         rad = float(np.clip(0.0016 * dist, 0.22, 1.35))
         # the whole path, faint, on "Here's FT-1's beam path"; it fades as the light front sets off
-        g_op = 0.45 * ease((t - 0.6) / 0.8) * (1.0 - ease((t - 2.5) / 0.6))
+        g_op = 0.45 * ease((t - 0.6) / 0.8) * (1.0 - ease((t - (tf[0] - 0.4)) / 0.6))
         put("ghost", tubes(list(F), 0.7 * rad) if g_op > 0.01 else None, ORANGE, g_op)
         Lnow = 0.0 if t < tf[0] else (float(Lof(t)) if t < tf[-1] else 1e9)
         put("fwd", tubes(cut_polys(list(F), Lnow), rad) if Lnow > 0 else None, ORANGE)
@@ -610,10 +645,12 @@ def flythrough(seconds=None):
     if preview:
         return
     meta = dict(seconds=round(T, 3), aim=AIM, k2=cfg.k2, plate="square to the chief ray (cat's eye)",
+                lead_s=LEAD, tail_s=TAIL, word_cues_s={k: round(v, 2) for k, v in c.items()},
                 front_arrivals_s=dict(zip(["fiber end", "collimator", "fold mirror", "head entrance", "galvo X",
                                            "galvo Y", "lens first surface", "lens exit", "window top",
-                                           "window bottom", "cover slide top", "cover slide bottom", "plate"], tf)),
-                return_s=[t_r0, t_r1],
+                                           "window bottom", "cover slide top", "cover slide bottom", "plate"],
+                                          [round(t, 2) for t in tf])),
+                return_s=[round(t_r0, 2), round(t_r1, 2)],
                 return_bins={B.BINS[b]: int((bins == b).sum()) for b in np.unique(bins)})
     (CLIPS / "flythrough.json").write_text(json.dumps(meta, indent=1))
     print("flythrough.mp4", meta)
@@ -689,20 +726,28 @@ def part_watts(mean_w):
     return out
 
 
-# When each part takes its color (clip seconds), timed to the stray narration's word times: "A polished plate's
-# mirror beam walks over the slide holder (7.1 s), the window's clamp ring (8.1), the beam tube (9.4) and the lens
-# nose (10.2), up to 320 watts on one part (11.2). A blasted plate (14.0) spreads about 250 watts, nearly half of it
-# onto the door (17.1) ..."
-POLISHED_AT = {"Cover_slide_holder": 7.0, "Inner_clamp_ring": 8.05, "Window_ring": 8.05,
-               "Window_retaining_flange": 8.05, "Beam_tube_centre_section": 9.3, "Beam_tube_lens_collar": 9.3,
-               "LINOS_F_Theta": 10.1}
-POLISHED_REST, BLASTED_AT, DOOR_AT = 11.2, 13.9, 17.0
-RAYS_AT = (5.0, 6.6)                        # the polished plate's reflected rays grow on "mirror beam walks over"
+def stray_cues():
+    """When each part takes its color (clip s), cued to the stray narration's words: "A polished plate's mirror beam
+    walks over the slide holder, the window's clamp ring, the beam tube and the lens nose, up to 320 watts on one
+    part. A blasted plate spreads about 250 watts, nearly half of it onto the door ..." Defaults are the 2026-12-16
+    word times."""
+    t_rays = cue("stray", "polished", 0, 4.98) - 0.05
+    at = {"Cover_slide_holder": cue("stray", "slide", 0, 7.0) - 0.1}
+    for k in ("Inner_clamp_ring", "Window_ring", "Window_retaining_flange"):
+        at[k] = cue("stray", "window'?s?", 0, 8.12) - 0.1
+    for k in ("Beam_tube_centre_section", "Beam_tube_lens_collar"):
+        at[k] = cue("stray", "beam", 1, 9.4) - 0.1
+    at["LINOS_F_Theta"] = cue("stray", "lens", 0, 10.2) - 0.1
+    return dict(rays=(t_rays, t_rays + 1.6), polished=at, rest=cue("stray", "up", 0, 11.14) - 0.05,
+                blasted=cue("stray", "blasted", 0, 14.0) - 0.15, door=cue("stray", "nearly", 0, 16.98) - 0.05)
 
 
 def stray(seconds=None):
     cfg = B.Config(k2=0.58)
-    T = seconds or scene_seconds("stray", 22.0)
+    T = seconds or scene_seconds("stray", 21.693)
+    q = stray_cues()
+    POLISHED_AT, POLISHED_REST, BLASTED_AT, DOOR_AT, RAYS_AT = (q["polished"], q["rest"], q["blasted"], q["door"],
+                                                                q["rays"])
     st = json.loads((BR / "out" / "stray.json").read_text())
     cases = [("polished plate", st["surfaces"]["polished k 0.58"]["mean_W"]),
              ("glass-bead-blasted plate", st["surfaces"]["blasted k 0.58"]["mean_W"])]
@@ -832,8 +877,9 @@ def stray(seconds=None):
         return
     meta = dict(seconds=round(T, 3), k2=0.58, vmin_W=VMIN, vmax_W=VMAX, scale="log10, palette sequential blue",
                 cases={c: {k: round(v, 2) for k, v in pw.items()} for (c, _), pw in zip(cases, watts)},
-                polished_at_s=POLISHED_AT, polished_rest_at_s=POLISHED_REST, blasted_at_s=BLASTED_AT,
-                door_at_s=DOOR_AT, rays_at_s=RAYS_AT, stray_map=STRAY_MAP,
+                lead_s=LEAD, tail_s=TAIL, polished_at_s={k: round(v, 2) for k, v in POLISHED_AT.items()},
+                polished_rest_at_s=round(POLISHED_REST, 2), blasted_at_s=round(BLASTED_AT, 2),
+                door_at_s=round(DOOR_AT, 2), rays_at_s=[round(t, 2) for t in RAYS_AT], stray_map=STRAY_MAP,
                 note="reflected rays (aqua) from a level polished plate at six blank points, traced to the first part "
                      "they hit (glass treated as thin, as run_stray.py does); shown for the polished case only")
     (CLIPS / "stray.json").write_text(json.dumps(meta, indent=1))

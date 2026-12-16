@@ -37,6 +37,7 @@ SAY = {
     "ftctl's": "F T control's", "ftctl": "F T control", "IPG's": "I P G's", "IPG": "I P G",
     "f-theta": "F theta", "V-coated": "V coated", "V-coat": "V coat", "O-rings": "O rings", "Ra": "R A",
     "LPBF": "L P B F", "3D": "three D", "power-up": "power up", "issue 451": "issue four fifty-one",
+    "collimator": "colli-mator", "Thermocouples": "Thermo-couples", "thermocouples": "thermo-couples",
 }
 ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]

@@ -13,17 +13,17 @@
    "words": 44
   },
   "catseye": {
-   "wav": "/tmp/brv/narr/catseye_779fcf062b1c.wav",
-   "seconds": 24.0,
-   "words": 69
+   "wav": "/tmp/brv/narr/catseye_011b9721f6f4.wav",
+   "seconds": 24.341,
+   "words": 75
   },
   "fails": {
-   "wav": "/tmp/brv/narr/fails_342f0a3faba8.wav",
-   "seconds": 19.179,
+   "wav": "/tmp/brv/narr/fails_bd20ba0a8160.wav",
+   "seconds": 19.2,
    "words": 58
   },
   "tilt": {
-   "wav": "/tmp/brv/narr/tilt_0a3ad2c2aab3.wav",
+   "wav": "/tmp/brv/narr/tilt_86795ffa637d.wav",
    "seconds": 22.763,
    "words": 65
   },
@@ -103,8 +103,8 @@
    "words": 82
   },
   "watch": {
-   "wav": "/tmp/brv/narr/watch_46e5cd5cdab9.wav",
-   "seconds": 21.483,
+   "wav": "/tmp/brv/narr/watch_768827d0cc4c.wav",
+   "seconds": 21.547,
    "words": 64
   },
   "worst": {

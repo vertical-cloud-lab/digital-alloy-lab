@@ -1,6 +1,6 @@
 # Script: back reflection on FT-1 (issue 451)
 
-24 scenes, 1496 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
+24 scenes, 1502 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
 
 ## Why aluminum is the problem
 
@@ -18,13 +18,13 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.1`
 
 **3. The lens sends a mirror's light straight back** (`catseye`, visual `clip:flythrough`)
 
-Here's FT-1's beam path, traced in the study's model: collimator, fold mirror, two galvo mirrors, f-theta lens, window, cover slide and plate. A lens with a mirror at its focus is a cat's eye: light that comes back square to the beam is focused right back onto the fiber end. A polished plate square to the beam sends 309 to 357 of our 400 watts back into the lens.
+Here's FT-1's beam path, traced in the study's model: the collimator, a fold mirror, two galvo mirrors, the f-theta lens, the window, the cover slide and the plate. A lens with a mirror at its focus is a cat's eye: light that comes back square to the beam is focused right back onto the fiber end. A polished plate square to the beam sends 309 to 357 of our 400 watts back into the lens.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, Short answer`; `desktop-lpbf/analysis/optics/back-reflection/sim/beamline.py`; `desktop-lpbf/fast-track/cad/out/ft-1.step`
 
 **4. What breaks is the laser, not the mirrors** (`fails`, visual `fiber_end`)
 
-Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator's housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
+Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, which is how older lasers burned their polymer parts. Light that misses lands on the collimator housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth of what good coatings survive.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.3, §2, §3, §10.7`
 
@@ -32,7 +32,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.3, §2, §3
 
 **5. A fraction of a degree decides it** (`tilt`, visual `anim:tilt`)
 
-Geometry decides how much gets in. On the lens axis, a level polished plate puts 341 watts into the fiber core. Tilt it a quarter of a degree: 156. Half a degree: about 15. One degree: a milliwatt. The light doesn't vanish, though. It moves into the cladding, then onto the collimator's housing, and only past about 2 degrees does it miss the scan mirrors.
+Geometry decides how much gets in. On the lens axis, a level polished plate puts 341 watts into the fiber core. Tilt it a quarter of a degree: 156. Half a degree: about 15. One degree: a milliwatt. The light doesn't vanish, though. It moves into the cladding, then onto the collimator housing, and only past about 2 degrees does it miss the scan mirrors.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, §10.2`; `desktop-lpbf/analysis/optics/back-reflection/out/returns.json (checks)`
 

@@ -38,8 +38,9 @@ SCENES = [
     dict(id="catseye", chapter="Why aluminum is the problem", title="The lens sends a mirror's light straight back",
          visual="clip:flythrough",
          narration=(
-             "Here's FT-1's beam path, traced in the study's model: collimator, fold mirror, two galvo mirrors, "
-             "f-theta lens, window, cover slide and plate. A lens with a mirror at its focus is a cat's eye: light "
+             "Here's FT-1's beam path, traced in the study's model: the collimator, a fold mirror, two galvo "
+             "mirrors, the f-theta lens, the window, the cover slide and the plate. A lens with a mirror at its "
+             "focus is a cat's eye: light "
              "that comes back square to the beam is focused right back onto the fiber end. A polished plate square "
              "to the beam sends 309 to 357 of our 400 watts back into the lens."),
          sources=[f"{RM} §1.2, Short answer", f"{BR}/sim/beamline.py", "desktop-lpbf/fast-track/cad/out/ft-1.step"]),
@@ -47,7 +48,7 @@ SCENES = [
          visual="fiber_end",
          narration=(
              "Light in the core runs back into the laser. Light in the cladding must be stripped off as heat, "
-             "which is how older lasers burned their polymer parts. Light that misses lands on the collimator's "
+             "which is how older lasers burned their polymer parts. Light that misses lands on the collimator "
              "housing. No maker publishes a limit. The scan mirrors are fine: a full return is under a thousandth "
              "of what good coatings survive."),
          sources=[f"{RM} §1.3, §2, §3, §10.7"]),
@@ -57,7 +58,7 @@ SCENES = [
          narration=(
              "Geometry decides how much gets in. On the lens axis, a level polished plate puts 341 watts into the "
              "fiber core. Tilt it a quarter of a degree: 156. Half a degree: about 15. One degree: a milliwatt. "
-             "The light doesn't vanish, though. It moves into the cladding, then onto the collimator's housing, "
+             "The light doesn't vanish, though. It moves into the cladding, then onto the collimator housing, "
              "and only past about 2 degrees does it miss the scan mirrors."),
          sources=[f"{RM} §1.2, §10.2", f"{BR}/out/returns.json (checks)"]),
     dict(id="center", chapter="Geometry is everything", title="The center of the field is the worst place",
