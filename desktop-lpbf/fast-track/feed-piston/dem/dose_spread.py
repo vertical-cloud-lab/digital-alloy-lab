@@ -32,6 +32,8 @@ Two more geometries:
           row on the same chamber, to see how much each step delivers and how that varies layer to layer.
   two     (case pl_df2_two) a second chamber, flush, between the plate's far land and the pit: what the first
           chamber's surplus leaves on the second chamber's top on its way to the overflow (a two-sided layout).
+  replicates (cases *_r2) the same strip with another slice of the fill column (0.2 mm deeper, tiled 0.27 mm over)
+          and another rough floor: run-to-run noise.
   land4   (case pl_df2_l4) the plate strip with FT-1's 4 mm land between the chamber and the plate instead of 0.5 mm:
           does the chamber's thin start on the plate go away when the heap has as far to travel as the hopper's?
 
@@ -100,6 +102,9 @@ CASES = {
     "d_loose": dict(feed="piston", fill="loose", df=2.0, geom="doses", doses=3),
     "d_tapped": dict(feed="piston", fill="tapped", df=2.0, geom="doses", doses=3),
     "pl_df2_l4": dict(feed="piston", fill="loose", df=2.0, geom="land4"),
+    # second runs of the loose and tapped chambers: is the tapped chamber's denser layer more than run-to-run noise?
+    "pl_df2_r2": dict(feed="piston", fill="loose", df=2.0, geom="plate", rep=2),
+    "pt_df2_r2": dict(feed="piston", fill="tapped", df=2.0, geom="plate", rep=2),
 }
 
 
@@ -109,13 +114,13 @@ def delta_for(df):
 
 
 # ------------------------------------------------------------------------------------------------------- set-up
-def chamber_grains(fill, x0, x1, depth, seed_shift=0):
+def chamber_grains(fill, x0, x1, depth, seed_shift=0, cut_extra=0.0):
     """The chamber's powder from dem/chamber_fill.py's settled column (0.4 x 0.4 mm, periodic in x and y), tiled
     along x to fill [x0, x1] and cut `depth` deep from 3 D50 under its surface, top leveled at z = 0. Grains that
     would overlap the chamber's walls or the piston are dropped."""
     d = dem.read_dump(str(cf.WORK / fill / "settled.txt"))
     top = cf.surface_height(d)
-    h_cut = top - 3 * dem.D50_V
+    h_cut = top - 3 * dem.D50_V - cut_extra                     # cut_extra: a replicate takes a deeper slice
     z, r = d["z"], d["radius"]
     keep = (z <= h_cut) & (z - r >= h_cut - depth)
     if h_cut - depth < 3 * dem.D50_V:
@@ -305,7 +310,7 @@ def run_case(name):
     rows = []
     meta = dict(case=name, **{k: v for k, v in c.items()}, delta_um=delta * 1e6, x_start=x_start, x_end=x_end)
     if g["x_p0"]:
-        b = plate_bumps(g["x_p0"], g["x_p1"])
+        b = plate_bumps(g["x_p0"], g["x_p1"], seed=c.get("rep", 1))
         rows += [(0, T_BUMP, sd.D_BUMP, bx, by, -T_L + sd.Z_BUMP) for (bx, by) in b]
         meta["n_bumps"] = len(b)
     if "x_b0" in g:                                            # the second chamber, flush with the deck
@@ -322,7 +327,9 @@ def run_case(name):
         settle = 0.020                                         # the loose pile falls <= 0.9 mm and settles
         z_p = 0.0
     else:
-        pc, rc_, info = chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"])
+        rep = c.get("rep", 1)                                   # a replicate: another slice and tiling, other bumps
+        pc, rc_, info = chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"], seed_shift=2 * (rep - 1),
+                                       cut_extra=0.2e-3 * (rep - 1))
         pc = pc.copy()
         pc[:, 2] += delta                                      # the first step
         rows += [(0, T_CH, 2 * ri, *pi) for pi, ri in zip(pc, rc_)]
@@ -549,13 +556,15 @@ def figures(rows):
     import matplotlib.pyplot as plt
     # the feed's color (chamber blue, hopper orange, as in every figure here); dose factor 1 dashed
     cols = {"pl_df2": "#257de0", "pt_df2": "#00b894", "pv_df2": "#f2a600", "h_df2": "#f47230", "pl_df1": "#257de0",
-            "h_df1": "#f47230", "pl_df2_two": "#ee7fac", "pl_df2_l4": "#257de0"}
+            "h_df1": "#f47230", "pl_df2_two": "#ee7fac", "pl_df2_l4": "#257de0", "pl_df2_r2": "#257de0",
+            "pt_df2_r2": "#00b894"}
     dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2)), "pl_df2_l4": (0, (1, 1.5))}   # land 4 mm dotted
     labels = {"pl_df2": "piston, loose fill, DF 2", "pt_df2": "piston, tapped fill, DF 2",
               "pv_df2": "piston, vibrated fill, DF 2", "h_df2": "hopper pile, same solid as DF 2",
               "pl_df1": "piston, loose fill, DF 1", "h_df1": "hopper pile, same solid as DF 1",
               "pl_df2_two": "piston, loose, DF 2, second chamber downstream",
-              "pl_df2_l4": "piston, loose fill, DF 2, 4 mm land (FT-1's concept)"}
+              "pl_df2_l4": "piston, loose fill, DF 2, 4 mm land (FT-1's concept)",
+              "pl_df2_r2": "piston, loose fill, DF 2, second run", "pt_df2_r2": "piston, tapped fill, DF 2, second run"}
     fig, ax = plt.subplots(figsize=(10, 4.2))
     for name, r in rows.items():
         if "layer" not in r:
