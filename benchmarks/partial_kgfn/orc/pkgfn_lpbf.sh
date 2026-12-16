@@ -8,12 +8,25 @@
 #                                                                        # against the first session's runs
 #   RUN=... bash pkgfn_lpbf.sh submit-smoke SHA                          # a few steps of every arm
 #   RUN=... bash pkgfn_lpbf.sh submit-main SHA                           # the 48-seed arrays
+#   RUN=... SEEDS=20,42 bash pkgfn_lpbf.sh resubmit-a SHA                # (a) tasks slowed by a shared core
+#   RUN=... bash pkgfn_lpbf.sh submit-long SHA                           # (a) to the full budget, 13 h cap
+#
+# On 2026-12-16 every action ran from the snapshot of dca04b5. submit-main ran at 04:19 UTC.
+# resubmit-a and submit-long were added to this file afterwards, and the same commands were run
+# then with orc.sh directly: tasks 20 and 42 of the (a) array ran about 20 times slower than the
+# others (each process got about one core in total from the two cores Slurm pinned it to, which it
+# shared), so they were cancelled at 04:35 and resubmitted. And pKGFN (a) spends about 0.05 full
+# evaluations a minute (mostly $1 CALPHAD and $100 single-track steps), so the 3 h 10 min cap
+# stops it near half the budget; submit-long reruns the same 48 seeds with a 13 h cap, to finish
+# after the session (fetch_pkgfn.sh brings them back). OMP_WAIT_POLICY=PASSIVE (in both) only
+# changes how idle threads wait, not the numbers.
 #
 # Every arm starts from C's 16-point design and initial NUTS fits (orc/results_followup/c_lpbf/init,
 # third session), seeds 0-47, q = 1, and writes to out/pk_lpbf:
 #   pkgfn/q1/pending_seed{S}.json          pKGFN, option (a), the file's costs (atomization 200)
 #   pkgfn/q1/pending_point_seed{S}.json    pKGFN, option (d) (extension)
 #   pkgfn/q1/pending_atom20_seed{S}.json   pKGFN, option (a), atomization 20 (extension)
+#   pkgfn/q1/pending_long_seed{S}.json     pKGFN, option (a), the file's costs, 13 h cap (submit-long)
 #   eifn/q1/pending_sab_s025_seed{S}.json  EIFN with sample_around_best (sigma 0.025), recording the
 #                                          refined recommendation too
 # C's own EIFN runs at q = 1 (BoTorch's default starts, the same cost per evaluation, 1051) are in
@@ -21,7 +34,7 @@
 set -eo pipefail
 ulimit -c 0
 : "${RUN:?set RUN to the session folder}"
-ACTION="${1:?stage|submit-manu|submit-smoke|submit-main}"
+ACTION="${1:?stage|submit-manu|submit-smoke|submit-main|resubmit-a|submit-long}"
 SHA="${2:?SHA}"
 d="$RUN/code/${SHA:0:12}"
 P="$d/benchmarks/partial_kgfn"
@@ -32,7 +45,8 @@ mkdir -p "$RUN/out"
 log_job() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $1 $2" >> "$jobs_txt"; echo "$1 $2"; }
 
 LPBF="--problem lpbf --n-init 16 --no-wilson"
-PK="$LPBF --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds ${MAXSEC:-11400}"
+PK0="$LPBF --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16"
+PK="$PK0 --max-seconds ${MAXSEC:-11400}"
 EI="$LPBF --sample-around-best --sab-sigma 0.025 --refine-rec"
 
 case "$ACTION" in
@@ -80,6 +94,17 @@ submit-main)
     j=$(OUTNAME=pk_lpbf RUNS="pending:1:saas" RUNTAG=_sab_s025 TAG=_sab EXTRA="$EI" THREADS=1 \
         TIME=02:30:00 CPUS=1 MEM=6G bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
     log_job "$j" "EIFN q1, sample_around_best sigma 0.025, refined recommendation, LPBF network, seeds 0-47"
+    ;;
+resubmit-a)
+    # first cancel the slow tasks of the (a) array (scancel <job>_<seed>); same settings
+    j=$(OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf RUNS="pending:1:saas" EXTRA="$PK" TAG=_a THREADS=2 \
+        TIME=${PKTIME:-03:40:00} CPUS=2 MEM=10G bash "$ORC" submit step3 "$SHA" pkgfn "${SEEDS:?SEEDS=20,42}" < /dev/null)
+    log_job "$j" "pKGFN (a), the file's costs, seeds $SEEDS resubmitted"
+    ;;
+submit-long)
+    j=$(OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf RUNS="pending:1:saas" RUNTAG=_long EXTRA="$PK0 --max-seconds 46800" \
+        TAG=_a_long THREADS=2 TIME=14:00:00 CPUS=2 MEM=10G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (a), the file's costs, seeds 0-47, 13 h cap"
     ;;
 *)
     echo "unknown action $ACTION" >&2; exit 1 ;;

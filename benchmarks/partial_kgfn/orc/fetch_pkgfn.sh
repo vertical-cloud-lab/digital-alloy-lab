@@ -1,0 +1,110 @@
+#!/bin/bash
+# ON THE RUNNER, from the repo root: bring issue 464's ORC session (pKGFN on the LPBF network,
+# pkgfn_lpbf.sh, run 2026-12-16) into benchmarks/partial_kgfn/orc/results_pkgfn/ over the open
+# `ssh orc` connection. Same steps as fetch_followup.sh: one tarball of out/ and env/, every
+# file's sha256 checked after the transfer, a scrub gate for the ORC user, user id, home path
+# and compute-node names, a .gitignore check, and MANIFEST.csv with every file and its copies.
+#   RUN_REMOTE=dal_hpc/runs/464-49681651292 bash benchmarks/partial_kgfn/orc/fetch_pkgfn.sh
+# A follow-up session can rerun it at any time: it copies whatever has finished (a run writes its
+# JSON only when it ends; the job ids are in slurm/jobs.txt).
+# The initial fits and optimum.json staged on ORC are copies of committed files (C's
+# orc/results_followup/c_lpbf/ for pk_lpbf and pk_smoke, results/mcmc_batch/ for the Manu
+# reproduction), so they are not copied again; MANIFEST.csv checks their sha256 against the
+# committed files instead.
+set -euo pipefail
+RUN_REMOTE="${RUN_REMOTE:-dal_hpc/runs/464-49681651292}"
+HERE="benchmarks/partial_kgfn/orc"
+DEST="$HERE/results_pkgfn"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+ssh orc "bash -lc 'cd ~/$RUN_REMOTE && rm -rf .packx && tar -czf pack.tgz --exclude=\"*.tmp\" out env && mkdir .packx && tar -xzf pack.tgz -C .packx && (cd .packx && find out env -type f -print0 | sort -z | xargs -0 sha256sum) > sums.txt && rm -rf .packx'" > /dev/null 2>&1
+scp -q "orc:$RUN_REMOTE/pack.tgz" "orc:$RUN_REMOTE/sums.txt" "$TMP/"
+mkdir -p "$TMP/x"
+tar -xzf "$TMP/pack.tgz" -C "$TMP/x"
+cp "$TMP/sums.txt" "$TMP/x/sums.txt"
+(cd "$TMP/x" && sha256sum -c --quiet sums.txt) || { echo "sha256 mismatch after transfer" >&2; exit 1; }
+
+mkdir -p "$DEST"
+for item in "$TMP/x/out/"*/; do
+    name="$(basename "$item")"
+    case "$name" in
+    slurm) rsync -a "$item" "$DEST/slurm/" ;;
+    pk_lpbf|pk_smoke|manu_repro)
+        rsync -a --exclude='init/seed*.json' --exclude='optimum.json' "$item" "$DEST/$name/" ;;
+    *) rsync -a "$item" "$DEST/$name/" ;;
+    esac
+done
+find "$DEST" -type d -empty -delete
+rsync -a "$TMP/x/env/" "$DEST/env/"
+[ -f "$TMP/x/out/jobs.txt" ] && cp "$TMP/x/out/jobs.txt" "$DEST/slurm/jobs.txt"
+
+# scrub gate: no ORC username, user id, home path or compute-node name in what is committed
+U="$(ssh orc 'id -un' 2>/dev/null | tail -1)"
+UID_ORC="$(ssh orc 'id -u' 2>/dev/null | tail -1)"
+H_ORC="$(ssh orc 'echo $HOME' 2>/dev/null | tail -1)"
+# an empty pattern would match every line; stop rather than scrub with one
+[ -n "$U" ] && [ -n "$UID_ORC" ] && [ -n "$H_ORC" ] || { echo "could not read the ORC user, id or home" >&2; exit 1; }
+# step3.sbatch scrubs a task's logs when the task ends, so the logs of tasks still running
+# are scrubbed here the same way (their sha256 then differs from ORC's until a later fetch)
+{ grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null || true; } | while read -r f; do
+    sed -i -e "s#$H_ORC#~#g" -e "s#\b$U\b#<user>#g" -e "s#\b$UID_ORC\b#<uid>#g" "$f"
+done
+# Slurm's own messages (a cancelled or timed-out task) name the compute node
+{ grep -rlE ' ON [a-z0-9-]+ CANCELLED' "$DEST/slurm" 2>/dev/null || true; } | while read -r f; do
+    sed -i -E 's/ ON [a-z0-9-]+ CANCELLED/ ON (node) CANCELLED/g' "$f"
+done
+hits=$(grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null | wc -l || true)
+echo "scrub gate: $hits files name the ORC user or user id"
+[ "$hits" -eq 0 ] || { echo "scrub gate failed" >&2; exit 1; }
+
+ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
+echo "ignore check: $ign files under $DEST are ignored by .gitignore"
+[ "$ign" -eq 0 ] || { git ls-files --others --ignored --exclude-standard -- "$DEST" | head; exit 1; }
+
+python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" <<'PY'
+import csv, hashlib, re, sys
+from pathlib import Path
+sums = {}
+for ln in Path(sys.argv[1]).read_text().splitlines():
+    h, p = ln.split(maxsplit=1)
+    sums[p.strip()] = h
+dest, remote = Path(sys.argv[2]), sys.argv[3]
+c_lpbf = Path("benchmarks/partial_kgfn/orc/results_followup/c_lpbf")
+hosted = Path("benchmarks/partial_kgfn/results/mcmc_batch")
+
+def repo_path(p: str) -> Path:
+    """Where the ORC file ``p`` (relative to the run folder) is in the repo."""
+    m = re.fullmatch(r"out/(pk_lpbf|pk_smoke)/init/(seed\d+\.json)", p)
+    if m:
+        return c_lpbf / "init" / m.group(2)
+    if re.fullmatch(r"out/(pk_lpbf|pk_smoke)/optimum\.json", p):
+        return c_lpbf / "optimum.json"
+    m = re.fullmatch(r"out/manu_repro/init/(seed\d+\.json)", p)
+    if m:
+        return hosted / "init" / m.group(1)
+    if p == "out/manu_repro/optimum.json":
+        return hosted / "optimum.json"
+    if p == "out/jobs.txt":
+        return dest / "slurm" / "jobs.txt"
+    if p.startswith("out/"):
+        return dest / p[len("out/"):]
+    if p.startswith("env/"):
+        return dest / p
+    return dest / "other" / p
+
+rows, bad = [], 0
+for p, h in sorted(sums.items()):
+    rp = repo_path(p)
+    ok = rp.exists() and hashlib.sha256(rp.read_bytes()).hexdigest() == h
+    if not ok:
+        bad += 1
+        print(f"not in the repo with this sha256: {p}", file=sys.stderr)
+    copies = "ORC; repo (this branch)" if ok else "ORC only"
+    rows.append([f"~/{remote}/{p}", len(rp.read_bytes()) if rp.exists() else "", h, str(rp), copies])
+with open(dest / "MANIFEST.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["orc_path", "bytes", "sha256", "repo_path", "copies"])
+    w.writerows(rows)
+print(f"MANIFEST.csv: {len(rows)} files, {bad} not in the repo with a matching sha256")
+PY
