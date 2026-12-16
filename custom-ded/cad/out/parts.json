@@ -70,13 +70,13 @@
    "note": "",
    "bbox_mm": [
     [
-     -10.0,
-     -10.0,
+     0.0,
+     0.0,
      0.0
     ],
     [
-     1010.0,
-     860.0,
+     1000.0,
+     850.0,
      50.0
     ]
    ]
@@ -514,9 +514,9 @@
      1.0
     ]
    ],
-   "mass_kg": 2.531,
+   "mass_kg": 2.516,
    "grade": "D",
-   "source": "design P5",
+   "source": "design P5 (corner notched for P18)",
    "note": "",
    "bbox_mm": [
     [
@@ -664,7 +664,7 @@
      1.0
     ]
    ],
-   "mass_kg": 0.385,
+   "mass_kg": 0.383,
    "grade": "D",
    "source": "design P6",
    "note": "",
@@ -978,6 +978,106 @@
      625.0,
      488.0,
      1064.0
+    ]
+   ]
+  },
+  {
+   "name": "Power-meter head (water-cooled, 1-1.5 kW)",
+   "file": "parts/power-meter-head-water-cooled-1-1-5-kw.stl",
+   "subsystem": "bed",
+   "color": "#1f1f1f",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 2.0,
+   "grade": "D",
+   "source": "design P18 (\u00d8100 x 70, estimate)",
+   "note": "",
+   "bbox_mm": [
+    [
+     300.0,
+     225.0,
+     1012.0
+    ],
+    [
+     400.0,
+     325.0,
+     1082.0
+    ]
+   ]
+  },
+  {
+   "name": "Power-meter bracket",
+   "file": "parts/power-meter-bracket.stl",
+   "subsystem": "bed",
+   "color": "#5a6570",
+   "state": 3,
+   "motion_group": "xy",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.109,
+   "grade": "M",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     320.0,
+     245.0,
+     1006.0
+    ],
+    [
+     385.0,
+     325.0,
+     1030.0
     ]
    ]
   },
@@ -1632,6 +1732,56 @@
    ]
   },
   {
+   "name": "Plate gland elbow (powder)",
+   "file": "parts/plate-gland-elbow-powder.stl",
+   "subsystem": "feed",
+   "color": "#777777",
+   "state": 5,
+   "motion_group": "z",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "estimate",
+   "note": "",
+   "bbox_mm": [
+    [
+     578.0,
+     418.0,
+     1508.0
+    ],
+    [
+     615.0,
+     432.0,
+     1524.0
+    ]
+   ]
+  },
+  {
    "name": "Head clamp block",
    "file": "parts/head-clamp-block.stl",
    "subsystem": "head",
@@ -2222,12 +2372,12 @@
     [
      941.0,
      211.0,
-     1796.1
+     1526.1
     ],
     [
      1010.0,
-     385.0,
-     1803.9
+     380.0,
+     1533.9
     ]
    ]
   },
@@ -2321,13 +2471,13 @@
    "bbox_mm": [
     [
      941.0,
-     465.0,
-     1796.1
+     470.0,
+     1526.1
     ],
     [
      1010.0,
      639.0,
-     1803.9
+     1533.9
     ]
    ]
   },
@@ -2370,14 +2520,14 @@
    "note": "",
    "bbox_mm": [
     [
-     930.0,
+     925.0,
      380.0,
-     1785.0
+     1515.0
     ],
     [
-     960.0,
+     965.0,
      470.0,
-     1815.0
+     1545.0
     ]
    ]
   },
@@ -2420,14 +2570,14 @@
    "note": "",
    "bbox_mm": [
     [
-     580.1,
+     615.0,
      420.0,
-     1515.9
+     1511.1
     ],
     [
      925.0,
      430.0,
-     1804.9
+     1534.9
     ]
    ]
   },
@@ -2464,9 +2614,9 @@
      1.0
     ]
    ],
-   "mass_kg": 20.008,
+   "mass_kg": 4.0,
    "grade": "M",
-   "source": "design P14 (smaller than 24 x 36 in. to fit)",
+   "source": "design P14 (smaller than 24 x 36 in. to fit); 1.2 mm SS, mass estimate",
    "note": "",
    "bbox_mm": [
     [
@@ -2532,8 +2682,8 @@
    ]
   },
   {
-   "name": "Brazed-plate heat exchanger (Duda B3-12A class)",
-   "file": "parts/brazed-plate-heat-exchanger-duda-b3-12a-class.stl",
+   "name": "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)",
+   "file": "parts/brazed-plate-heat-exchanger-duda-b3-12a-60-plates.stl",
    "subsystem": "lower",
    "color": "#b0b7bd",
    "state": 6,
@@ -2564,20 +2714,20 @@
      1.0
     ]
    ],
-   "mass_kg": 1.2,
+   "mass_kg": 4.0,
    "grade": "B",
-   "source": "duda (73 x 192 mm plates)",
+   "source": "design P20: Duda table 199 x 85 (40-plate 107 thick); 60-plate ~150 thick (estimate)",
    "note": "",
    "bbox_mm": [
     [
      370.0,
      420.0,
-     110.0
+     330.0
     ],
     [
-     443.0,
-     490.0,
-     302.0
+     455.0,
+     570.0,
+     529.0
     ]
    ]
   },
@@ -2614,9 +2764,9 @@
      1.0
     ]
    ],
-   "mass_kg": 26.823,
+   "mass_kg": 9.0,
    "grade": "M",
-   "source": "this model",
+   "source": "this model (3 mm steel tray on angles, mass estimate)",
    "note": "",
    "bbox_mm": [
     [
@@ -2632,8 +2782,8 @@
    ]
   },
   {
-   "name": "Fiber laser 1 kW (Raycus RFL-C class box)",
-   "file": "parts/fiber-laser-1-kw-raycus-rfl-c-class-box.stl",
+   "name": "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
+   "file": "parts/fiber-laser-1-kw-raycus-rfl-c1000-single-module-box.stl",
    "subsystem": "laser",
    "color": "#7a4fa3",
    "state": 6,
@@ -2664,20 +2814,20 @@
      1.0
     ]
    ],
-   "mass_kg": 50.0,
+   "mass_kg": 55.0,
    "grade": "B",
-   "source": "raycus (485 x 663 x 237 with handles); 1 kW box may differ (estimate)",
+   "source": "https://en.raycuslaser.com/products/3000w-single-module-cw-fiber-laser.html (single-module family 485 x 727 x 172 with handle, under 55 kg; via design P1 v2)",
    "note": "",
    "bbox_mm": [
     [
-     294.0,
+     230.0,
      315.0,
      560.0
     ],
     [
      957.0,
      800.0,
-     797.0
+     732.0
     ]
    ]
   },
@@ -2778,6 +2928,56 @@
      930.0,
      310.0,
      450.0
+    ]
+   ]
+  },
+  {
+   "name": "Buck-boost transformer 208 -> 230 V, 1.5 kVA",
+   "file": "parts/buck-boost-transformer-208-230-v-1-5-kva.stl",
+   "subsystem": "lower",
+   "color": "#4d4d4d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 15.0,
+   "grade": "D",
+   "source": "design P19 (200 x 150 x 250)",
+   "note": "",
+   "bbox_mm": [
+    [
+     700.0,
+     70.0,
+     455.0
+    ],
+    [
+     900.0,
+     220.0,
+     705.0
     ]
    ]
   },

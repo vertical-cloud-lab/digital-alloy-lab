@@ -36,6 +36,9 @@ OUT = HERE / "out"
 SRC = {
     "design": "custom-ded/design/parts-for-cad.md v1 (design worker, 2026-12-16)",
     "raycus": "https://lenlasers.ru/upload/iblock/044/100W_750W-CW-fiber-laser-User-Guide.pdf",
+    "raycus1k": "https://en.raycuslaser.com/products/3000w-single-module-cw-fiber-laser.html (single-module family "
+                "485 x 727 x 172 with handle, under 55 kg; via design P1 v2)",
+    "nlight": "nLIGHT AFX series sheet (445 x 677 x 177; via design P1 v2)",
     "ipg": "https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf",
     "ur_dh": "https://www.universal-robots.com/articles/ur/application-installation/"
              "dh-parameters-for-calculations-of-kinematics-and-dynamics/",
@@ -84,7 +87,9 @@ P = {
     # test wall (task)
     "wall_l": (60, "task"), "wall_wd": (10, "task"), "wall_h": (40, "task"),
     # laser (design P1, Raycus RFL-C box)
-    "laser_w": (485, "raycus"), "laser_d": (663, "raycus"), "laser_h": (237, "raycus"),
+    "laser_w": (485, "raycus1k"), "laser_d": (727, "raycus1k"), "laser_h": (172, "raycus1k"),
+    "laser_env_d": (760, "design P1 v2 envelope (covers RECI FSC 1000 at 754 deep)"),
+    "fiber_bend_lb": (150, "this model: largest bend the lower bay allows with a 727 mm laser"),
     # feeders (design P7)
     "feeder_w": (300, "design (estimate)"), "feeder_d": (400, "design (estimate)"), "feeder_h": (550, "design (estimate)"),
 }
@@ -312,7 +317,7 @@ TUBE_FILL = (4 * 40 * 3 - 4 * 9) / 1600.0     # 40 x 40 x 3 tube area / solid sq
 def frame_parts():
     W, Dp, H, t = V("frame_w"), V("frame_d"), V("frame_h"), V("tube")
     parts = []
-    feet = [cylz(x, y, 0, 50, 30) for x in (20, W - 20) for y in (20, Dp - 20)]
+    feet = [cylz(x, y, 0, 50, 30) for x in (30, W - 30) for y in (30, Dp - 30)]
     parts.append(Part("Leveling feet (4)", "frame", COL["frame"], 1, fuse(*feet), mass=4 * 0.8,
                       grade="D", src="estimate"))
     posts = fuse(*[box(x, x + t, y, y + t, 50, H) for x in (0, W - t) for y in (0, Dp - t)])
@@ -371,9 +376,10 @@ def motion_parts(x=0.0, y=0.0):
                       box(hx - L / 2, hx + L / 2, hy - Wm / 2 + y, hy + Wm / 2 + y, zx, zx + Hm - 15), group="y",
                       mass=12.0, grade="D", src="design P5 (710 x 120 x 80, estimate)"))
     T = V("table")
-    parts.append(Part("X carriage / table top 250 x 250", "motion", COL["motion"], 2,
-                      box(hx - T / 2 + x, hx + T / 2 + x, hy - T / 2 + y, hy + T / 2 + y, zx + Hm - 15, zx + Hm),
-                      group="xy", material="al", grade="D", src="design P5"))
+    tt = box(hx - T / 2 + x, hx + T / 2 + x, hy - T / 2 + y, hy + T / 2 + y, zx + Hm - 15, zx + Hm)
+    tt = tt.cut(cylz(hx - 150 + x, hy - 150 + y, zx, zx + Hm + 1, 56))     # notch for the power-meter head
+    parts.append(Part("X carriage / table top 250 x 250", "motion", COL["motion"], 2, tt,
+                      group="xy", material="al", grade="D", src="design P5 (corner notched for P18)"))
     # bellows covers on the screws (folded fabric, shown at mid compression)
     parts.append(Part("Y bellows covers", "motion", "#333a40", 2,
                       fuse(box(hx - 50, hx + 50, hy - L / 2 + 40, hy - 80 + y - 2, zb + Hm - 15, zb + Hm - 2),
@@ -391,6 +397,7 @@ def bed_parts(x=0.0, y=0.0, with_wall=True):
     zt = V("ch_z0") + V("xy_base_t") + 2 * V("mod_h")
     parts = []
     ins = box(hx - 125, hx + 125, hy - 125, hy + 125, zt, zt + V("ins_t"))
+    ins = ins.cut(cylz(hx - 150, hy - 150, zt - 1, zt + V("ins_t") + 1, 56))   # notch for the power meter
     for sx in (-1, 1):
         for sy in (-1, 1):
             ins = ins.cut(cylz(hx + sx * 90, hy + sy * 90, zt - 1, zt + V("ins_t") + 1, 8.5))
@@ -432,6 +439,16 @@ def bed_parts(x=0.0, y=0.0, with_wall=True):
                       cyl((hx + 100, hy + 60, zh + 6), (-1, 0, 0), 1.6, 60).fuse(
                           cyl((hx + 100, hy + 60, zh + 6), (1, 0, 0), 3, 25)), group="xy", mass=0.02,
                       grade="D", src="design P6"))
+    # power-meter head (design P18): table offset (-150, -150), top 10 mm under the substrate top, so the bed
+    # can bring it under the nozzle at x = y = +150
+    pmz1 = zs + V("sub_t") - 10
+    parts.append(Part("Power-meter head (water-cooled, 1-1.5 kW)", "bed", "#1f1f1f", 3,
+                      cylz(hx - 150, hy - 150, pmz1 - 70, pmz1, 50), group="xy", mass=2.0, grade="D",
+                      src="design P18 (Ø100 x 70, estimate)"))
+    parts.append(Part("Power-meter bracket", "bed", "#5a6570", 3,
+                      box(hx - 150 - 30, hx - 125, hy - 150 - 30, hy - 125, pmz1 - 76, pmz1 - 70).fuse(
+                          box(hx - 127, hx - 115, hy - 150 - 30, hy - 100, pmz1 - 76, zt - 0)),
+                      group="xy", material="al", grade="M", src="estimate"))
     if with_wall:
         zw = zs + V("sub_t")
         parts.append(Part("Test wall 60 x 10 x 40 (the build)", "build", COL["build"], 3,
@@ -499,6 +516,9 @@ def head_parts(z=0.0, state=4):
                       material="al", grade="M", src="estimate"))
     parts.append(Part("Plate gland (powder)", "feed", "#777777", 5, cylz(sx, sy, pz + D["plate_t"], pz + 30, 9),
                       group="z", mass=0.05, grade="D", src="estimate"))
+    parts.append(Part("Plate gland elbow (powder)", "feed", "#777777", 5,
+                      cylz(sx, sy, pz + 22, pz + 38, 7).fuse(cyl((sx, sy, pz + 30), (1, 0, 0), 5, 30)),
+                      group="z", mass=0.05, grade="D", src="estimate"))
     blk = box(hx - w - 20, hx + w + 20, hy - w - 20, hy + w + 20, pz + D["plate_t"], pz + D["plate_t"] + 60)
     blk = blk.cut(box(hx - w, hx + w, hy - w, hy + w, pz, pz + 100))
     blk = blk.cut(cylz(sx, sy, pz, pz + 100, 11))
@@ -542,7 +562,7 @@ def head_parts(z=0.0, state=4):
     return parts
 
 
-def fiber_route(z=0.0, R_fixed=200.0):
+def fiber_route(z=0.0, R_lb=None):
     """Fiber centerline from the laser's front panel to the QBH connector at Z position z.
     Returns dict(points, fixed_probs, loop) - the loop is a rolling U between the fixed leg (in the frame's
     left gap) and the moving leg above the QBH."""
@@ -554,8 +574,9 @@ def fiber_route(z=0.0, R_fixed=200.0):
     zm = h["qbh_top"] + relief
     zm_hi = head_z(V("z_stroke"))["qbh_top"] + relief
     zc = zm_hi - (zm_hi - zm) / 2                 # rolling loop: the U's center moves at half the speed
-    exit_pt = np.array([294.0, 562.0, 640.0])
-    fixed, probs = fillet_path([exit_pt, [56.0, 562.0, 640.0], [56.0, 562.0, zc]], R_fixed)
+    R_lb = V("fiber_bend_lb") if R_lb is None else R_lb
+    exit_pt = np.array([957.0 - V("laser_d"), 562.0, 640.0])
+    fixed, probs = fillet_path([exit_pt, [56.0, 562.0, 640.0], [56.0, 562.0, zc]], R_lb)
     hdir = np.append((M - F) / np.linalg.norm(M - F), 0.0)
     ctr = np.array([*(F + M) / 2, zc])
     arc = [ctr - hdir * R_u * math.cos(a) + np.array([0, 0, R_u * math.sin(a)])
@@ -568,9 +589,13 @@ def fiber_route(z=0.0, R_fixed=200.0):
 def hose_route(z=0.0):
     """Main powder hose from the Y mixer (fixed, beside the feeders) to the plate gland (moves with Z)."""
     h = head_z(z)
-    p0 = np.array([925.0, 425.0, 1800.0])
-    p1 = np.array([V("head_x") + 85, V("head_y"), h["plate0"] + 30])
-    return hermite(p0, (-420, 0, 0), p1, (0, 0, -420), 120)
+    p0 = np.array([925.0, 425.0, MIX_Z])
+    p1 = np.array([V("head_x") + 115, V("head_y"), h["plate0"] + 30])   # end of the gland's elbow
+    return hermite(p0, (-HOSE_K, 0, 0), p1, (-HOSE_K, 0, 0), 160)
+
+
+MIX_Z = 1530.0    # mixer height: below the frame's top rail (Z 1560-1600), near mid-stroke of the gland (estimate)
+HOSE_K = 400.0    # Hermite tangent length (sets the S-span's shape)
 
 
 def feeder_parts():
@@ -586,9 +611,9 @@ def feeder_parts():
                           src="design P7 (300 x 400 x 550, estimate)"))
         yo = (y0 + y1) / 2
         parts.append(Part(f"Feeder {i + 1} outlet hose", "feed", COL["hose"], 5, None,
-                          mesh=tube_mesh(fillet_path([[1010, yo, 1800], [945, yo, 1800], [945, 425 + (1 if i else -1) * 40, 1800]], 40)[0], 4.0),
+                          mesh=tube_mesh(fillet_path([[1010, yo, MIX_Z], [945, yo, MIX_Z], [945, 425 + (1 if i else -1) * 45, MIX_Z]], 40)[0], 4.0),
                           mass=0.05, grade="D", src="estimate"))
-    parts.append(Part("Y mixer", "feed", "#2e7d4f", 5, box(930, 960, 380, 470, 1785, 1815), mass=0.2,
+    parts.append(Part("Y mixer", "feed", "#2e7d4f", 5, box(925, 965, 380, 470, MIX_Z - 15, MIX_Z + 15), mass=0.2,
                       grade="D", src="design P7 (Y mixer)"))
     parts.append(Part("Main powder hose (mixer to head)", "feed", COL["hose"], 5, None, group="flexz",
                       mesh=tube_mesh(hose_route(0.0), 5.0), mass=0.15, grade="D", src="estimate"))
@@ -598,25 +623,28 @@ def feeder_parts():
 def lower_parts():
     parts = []
     lw, ld, lh = V("laser_w"), V("laser_d"), V("laser_h")
-    parts.append(Part("Drip tray", "lower", "#9aa0a6", 6, box(345, 958, 400, 808, 90, 100), material="ss",
-                      grade="M", src="design P14 (smaller than 24 x 36 in. to fit)"))
+    parts.append(Part("Drip tray", "lower", "#9aa0a6", 6, box(345, 958, 400, 808, 90, 100), mass=4.0,
+                      grade="M", src="design P14 (smaller than 24 x 36 in. to fit); 1.2 mm SS, mass estimate"))
     parts.append(Part("Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)", "lower", "#4f7fa6", 6,
                       box(355, 955, 405, 805, 100, 550), mass=35.0, grade="D",
                       src="design P14 (600 x 400 x 450)"))
-    hx = box(370, 443, 420, 490, 110, 302)
-    parts.append(Part("Brazed-plate heat exchanger (Duda B3-12A class)", "lower", "#b0b7bd", 6, hx, mass=1.2,
-                      grade="B", src="duda (73 x 192 mm plates)"))
-    parts.append(Part("Laser shelf", "lower", COL["frame"], 6, box(290, 960, 300, 810, 550, 560),
-                      material="steel", grade="M", src="this model"))
+    hx = box(370, 455, 420, 570, 330, 529)
+    parts.append(Part("Brazed-plate heat exchanger (Duda B3-12A, 60 plates)", "lower", "#b0b7bd", 6, hx, mass=4.0,
+                      grade="B", src="design P20: Duda table 199 x 85 (40-plate 107 thick); 60-plate ~150 thick "
+                                     "(estimate)"))
+    parts.append(Part("Laser shelf", "lower", COL["frame"], 6, box(290, 960, 300, 810, 550, 560), mass=9.0,
+                      grade="M", src="this model (3 mm steel tray on angles, mass estimate)"))
     lz = 560.0
-    # 663 along X, 485 along Y: front panel at X = 957 - 663 = 294; fiber exits 80 mm above the bottom (estimate)
+    # 727 along X, 485 along Y: front panel at X = 957 - 727 = 230; fiber exits 80 mm above the bottom (estimate)
     laser = box(957 - ld, 957, 315, 315 + lw, lz, lz + lh)
-    parts.append(Part("Fiber laser 1 kW (Raycus RFL-C class box)", "laser", COL["laser"], 6, laser, mass=50.0,
-                      grade="B", src="raycus (485 x 663 x 237 with handles); 1 kW box may differ (estimate)"))
+    parts.append(Part("Fiber laser 1 kW (Raycus RFL-C1000 single-module box)", "laser", COL["laser"], 6, laser,
+                      mass=55.0, grade="B", src="raycus1k"))
     parts.append(Part("Electrical cabinet", "lower", "#c4c9ce", 6, box(45, 645, 45, 245, 100, 700), mass=25.0,
                       grade="D", src="design P12 (600 x 200 x 600)"))
     parts.append(Part("HEPA exhaust housing", "lower", "#e0e0e0", 6, box(680, 930, 60, 310, 100, 450), mass=6.0,
                       grade="D", src="design P15 (250 x 250 x 350)"))
+    parts.append(Part("Buck-boost transformer 208 -> 230 V, 1.5 kVA", "lower", "#4d4d4d", 6,
+                      box(700, 900, 70, 220, 455, 705), mass=15.0, grade="D", src="design P19 (200 x 150 x 250)"))
     parts.append(Part("Gas panel (outside right side)", "lower", "#3d7ea6", 6, box(1000, 1120, 300, 700, 300, 700),
                       mass=5.0, grade="D", src="design P13 (400 x 120 x 400)"))
     parts.append(Part("O2 analyzer (outside right side)", "lower", "#2b5f75", 6,
