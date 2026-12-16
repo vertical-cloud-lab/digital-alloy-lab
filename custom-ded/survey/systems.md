@@ -59,7 +59,7 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
    [D/V → I].
 3. **Arc wire is still the cheapest proven route for the naval alloys, and twin-wire feeding can vary composition.**
    CMT and pulsed GMAW have made near-dense CuNi 70/30 and 90/10 and dense NAB at an estimated 2.9-4.8 kg/h, and up to
-   5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental $1,440/month), refurbished CMT sources
+   5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental about $1,500/month), refurbished CMT sources
    sell for $5,000-6,000, and cold-wire feeders cost $200-6,000. Twin-wire Cu + Al, CuSi3 + AlSi5 and Cu + Ni builds made
    alloys in situ, but chemistry drifted between builds and spatter troubled Cu-Al. Wire still cannot use the
    atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue, local shielding)
@@ -96,7 +96,7 @@ arc printers (about $1,000-1,500) [P].
 | Twin-wire in-situ alloying (Wollongong GTAW, 2017; Wenzhou Univ. CMT, 2021) | Arc wire with a second, separately fed wire into the same pool (pure Cu + pure Al, or CuSi3 + AlSi5) | Not stated | Cu-9 at.% Al on Cu plate; Cu-6.5Al and Cu-6.5Al-1.2Si-0.5Mg walls | Cu-6.5Al: UTS 244 MPa, 33% elongation | Hardest step was opening a pool on a Cu plate; Al near the substrate is set by dilution; Si and Mg drifted between nominally identical builds; spatter is "a serious problem" for Cu-Al, hence CMT | [P] https://ro.uow.edu.au/eispapers1/656 ; [P] https://doi.org/10.1089/3dp.2020.0321 |
 | Dual-wire, dual-arc Cu-Ni (IIT Bhilai, 2025) | Arc wire, separate Cu and Ni wires and arcs | Not stated | Dilute Cu-Ni and graded Cu/Cu-Ni | Best strength-conductivity balance below about 2% Ni | Cracks ran across layers in tension; doubles as an alloy-development tool | [PP] https://asm.confex.com/asm/imat2025/webprogram/Paper63549.html |
 | CMT WAAM of NAB on brass (Shandong Univ. of Technology, 2021) | Arc wire, ArcMan600 system, CMT, 210 A, 19.4 V, Ar-30% He | Not stated | NAB walls | UTS 560-583 MPa, 43-60% elongation | Interlayer zones are the weak link; UTS falls as interlayer temperature rises from 100 to 300 °C | [P] https://doi.org/10.3389/fmats.2021.739542 |
-| Open-source GMAW RepRap printer (Michigan Tech, 2013-2018) | Arc wire: Millermatic 190 MIG on a delta RepRap, later a CNC router kit; open firmware and slicer | **Under $1,200 including the welder** | None (steel; aluminum in related work) | About 1 mm resolution | About 30 min wait per layer on solid parts (heat accumulation); a stock polymer slicer is unsuitable for metal | [P] https://doi.org/10.3390/jmmp2010018 ; [G] https://3d.nih.gov/entries/3DPX-002088/2 |
+| Open-source GMAW RepRap printer (Michigan Tech, 2013-2018) | Arc wire: Millermatic 190 MIG on a delta RepRap, later a CNC router kit; open firmware and slicer | **About $1,000 including the welder** (stated as under $1,200) | None (steel; aluminum in related work) | About 1 mm resolution | About 30 min wait per layer on solid parts (heat accumulation); a stock polymer slicer is unsuitable for metal | [P] https://doi.org/10.3390/jmmp2010018 ; [G] https://3d.nih.gov/entries/3DPX-002088/2 |
 | Low-cost GTAW gantry (Cal State LA, 2021) | Arc wire: Everlast 150 TIG on an open-source Cartesian gantry, Arduino/Marlin, front wire feed | **About $1,000** without computer and gas | None (steel, Inconel 718) | 25-30 layer walls | HF arc start made steppers drop commands and once left the arc on; ABS mounts softened; humping grew with z-height drift, so the authors call for closed-loop height control | [P] https://doi.org/10.3390/jmmp6010003 |
 | Lab-built dual powder feeder (Kahramanmaras Sutcu Imam Univ., 2025) | Feeder for laser powder DED, two channels | Not stated | None (Ti-6Al-4V, Zr, IN625) | n/a | After calibration the delivered rate was still 2.9-28.8% off the set point, worst at low flow | [P] https://doi.org/10.55546/jmm.1675925 |
 
@@ -223,7 +223,7 @@ Prices are rounded to the nearest $500 in this table; the CSV has the exact list
 | **Laser + head + feeder kit, no motion** | Suzhou Saijia (3 kW Raycus), $44,000-70,000 FOB China [D] | n/a | A turnkey-ish benchmark for the laser chain |
 | **Complete Chinese robotic cladding cell** | 3 kW system, $85,000 [D] | Whirling Machine LC-A016, $145,000-190,000 [D] | A 6 kW cell listed at $12,000-17,500 is implausible (a bait price) |
 | **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, GTV, Medicoat: quote only [V]; Oerlikon Metco's Twin feeders were not checked (Section 6) | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
-| **Pulse MIG / CMT source** | Fronius TPS 400i bare source, about $5,500 (UK, ex VAT) [D] | TPS 400i Standard package, about $9,500 [D]; **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D] | Fronius rents a TPS 400i for $1,440/month, plus $26/day for CMT [V]; used CMT sources $5,000-6,000 (Section 4) |
+| **Pulse MIG / CMT source** | Fronius TPS 400i bare source, about $5,500 (UK, ex VAT) [D] | TPS 400i Standard package, about $9,500 [D]; **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D] | Fronius rents a TPS 400i for about $1,500/month, plus $26/day for CMT [V]; used CMT sources $5,000-6,000 (Section 4) |
 | **AC/DC TIG source** | JASIC TIG 300P, about $500 (India) [D]; Fronius iWave 190i, $4,500 [D] | Miller Dynasty 300, $8,000; Dynasty 400, $12,500-22,000 [D] | |
 | **Cold-wire feeder** (TIG or laser wire) | $200-600 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
 | **Plasma** | Indian plasma welding sources, $500-9,500 (scope unverified) [D] | OTC Daihen WB-F300P, about $27,000 [D]; Commersald and WAAM3D: quote only [V] | Used plasma sources $2,500-8,500 (Section 4) |
@@ -252,6 +252,11 @@ For comparison: a Chinese laser-head-feeder kit is $44,000-70,000, complete Chin
 $85,000-190,000, and PR 245 estimated $300,000-1,200,000 all-in for the turnkey systems it ranked. A wire-arc cell on the
 lab's own robot would need a pulse or CMT source ($5,500-25,000), one or two cold-wire feeders ($200-6,000 each),
 fume extraction and weld curtains, so roughly $10,000-35,000 before integration [I].
+
+**Electrical load is a constraint in CB 154, not a cost.** The S&A CWFL-2000BN listing gives 4.07 kW consumption for the
+chiller alone [D]. None of the laser listings gives the source's own draw; fiber lasers of this class are commonly
+30-40% efficient at the wall, so a 2 kW source would draw roughly 5-7 kW at full power [I]. That is the reason to use
+the building's chilled water rather than a chiller, and a number to confirm with the chosen vendor.
 
 ## 4. Used-market snapshot
 
