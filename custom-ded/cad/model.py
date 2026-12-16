@@ -16,7 +16,7 @@ labeled "estimate".
 Build states (order index): 1 frame, 2 motion, 3 bed and heater, 4 head, 5 feeders and hoses, 6 laser and lower
 bay, 7 enclosure panels and door; 8 is the robot variant, a separate scene placed at X >= 1700.
 
-Run:  python custom-ded/cad/model.py            # exports out/parts/*.stl, out/parts.json, out/cuded1.step
+Run:  python custom-ded/cad/model.py            # exports out/stl/*.stl, out/parts.json, out/cuded1.step
 """
 from __future__ import annotations
 
@@ -1063,7 +1063,7 @@ def robot_poses():
                       "T_world_frames_1_6": [np.round(T, 4).tolist() for T in Ts[1:]]})
     q0 = robot_home_working_pose(ROBOT_YAW_REL)
     T0 = [np.round(Twb @ T, 4).tolist() for T in ur_fk_all(q0)[1:]]
-    return {"note": "UR12e on the MiR250; meshes in parts/ are at the export pose; frame i meshes move by "
+    return {"note": "UR12e on the MiR250; meshes in stl/ are at the export pose; frame i meshes move by "
                     "T_i(pose) @ inv(T_i(export))", "export_pose_q_deg": [round(math.degrees(v), 3) for v in q0],
             "export_pose_T_world_frames_1_6": T0, "branch": list(ROBOT_BRANCH),
             "tool_yaw_deg_rel_radial": round(math.degrees(ROBOT_YAW_REL), 1), "poses": poses}
@@ -1102,8 +1102,8 @@ def slug(s):
 def export(outdir=OUT):
     import trimesh
     t0 = time.time()
-    (outdir / "parts").mkdir(parents=True, exist_ok=True)
-    for f in (outdir / "parts").glob("*.stl"):
+    (outdir / "stl").mkdir(parents=True, exist_ok=True)
+    for f in (outdir / "stl").glob("*.stl"):
         f.unlink()
     ps = machine_parts(*HOME, state=7)
     rparts = robot_parts()
@@ -1116,7 +1116,7 @@ def export(outdir=OUT):
             s += "-b"
         seen.add(s)
         m = part_mesh(p)
-        fn = f"parts/{s}.stl"
+        fn = f"stl/{s}.stl"
         m.export(outdir / fn)
         recs.append({"name": p.name, "file": fn, "subsystem": p.sub, "color": p.color, "state": p.state,
                      "motion_group": p.group, "transform": np.eye(4).round(6).tolist(), "mass_kg": round(p.mass, 3),
@@ -1132,7 +1132,7 @@ def export(outdir=OUT):
     for z in (0.0, 100.0, 200.0):
         for nm, mesh in (("fiber", tube_mesh(fiber_route(z)["points"], 6.0)),
                          ("main-powder-hose", tube_mesh(hose_route(z), 5.0))):
-            fn = f"parts/flex-{nm}-z{int(z):03d}.stl"
+            fn = f"stl/flex-{nm}-z{int(z):03d}.stl"
             mesh.export(outdir / fn)
             flex.append({"name": nm, "z_mm": z, "file": fn})
     states = {1: "frame", 2: "motion", 3: "bed and heater", 4: "head (Z stage, bellows)", 5: "feeders and hoses",
@@ -1168,7 +1168,7 @@ def export(outdir=OUT):
         step_ok = (outdir / "cuded1.step").stat().st_size
     except Exception as e:  # pragma: no cover
         step_ok = f"failed: {e}"
-    total = sum(f.stat().st_size for f in (outdir / "parts").glob("*.stl"))
+    total = sum(f.stat().st_size for f in (outdir / "stl").glob("*.stl"))
     return {"n_parts": len(recs), "stl_bytes": total, "step": step_ok, "seconds": round(time.time() - t0, 1),
             "mass_machine_kg": round(sum(p.mass for p in ps), 1),
             "mass_robot_scene_kg": round(sum(p.mass for p in rparts), 1)}

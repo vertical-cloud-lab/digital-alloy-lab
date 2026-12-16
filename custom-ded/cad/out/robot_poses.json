@@ -1,5 +1,5 @@
 {
-"note": "UR12e on the MiR250; meshes in parts/ are at the export pose; frame i meshes move by T_i(pose) @ inv(T_i(export))",
+"note": "UR12e on the MiR250; meshes in stl/ are at the export pose; frame i meshes move by T_i(pose) @ inv(T_i(export))",
 "export_pose_q_deg": [
 -157.881,
 -116.451,

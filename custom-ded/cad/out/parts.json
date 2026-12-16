@@ -33,7 +33,7 @@
  "parts": [
   {
    "name": "Leveling feet (4)",
-   "file": "parts/leveling-feet-4.stl",
+   "file": "stl/leveling-feet-4.stl",
    "subsystem": "frame",
    "color": "#6e7378",
    "state": 1,
@@ -83,7 +83,7 @@
   },
   {
    "name": "Frame posts (4)",
-   "file": "parts/frame-posts-4.stl",
+   "file": "stl/frame-posts-4.stl",
    "subsystem": "frame",
    "color": "#6e7378",
    "state": 1,
@@ -133,7 +133,7 @@
   },
   {
    "name": "Frame rails",
-   "file": "parts/frame-rails.stl",
+   "file": "stl/frame-rails.stl",
    "subsystem": "frame",
    "color": "#6e7378",
    "state": 1,
@@ -183,7 +183,7 @@
   },
   {
    "name": "Chamber floor plate (10 mm steel)",
-   "file": "parts/chamber-floor-plate-10-mm-steel.stl",
+   "file": "stl/chamber-floor-plate-10-mm-steel.stl",
    "subsystem": "frame",
    "color": "#6e7378",
    "state": 1,
@@ -233,7 +233,7 @@
   },
   {
    "name": "Chamber roof plate (6 mm steel)",
-   "file": "parts/chamber-roof-plate-6-mm-steel.stl",
+   "file": "stl/chamber-roof-plate-6-mm-steel.stl",
    "subsystem": "frame",
    "color": "#6e7378",
    "state": 1,
@@ -283,7 +283,7 @@
   },
   {
    "name": "XY base plate",
-   "file": "parts/xy-base-plate.stl",
+   "file": "stl/xy-base-plate.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 2,
@@ -333,7 +333,7 @@
   },
   {
    "name": "Y ballscrew module (300 mm stroke)",
-   "file": "parts/y-ballscrew-module-300-mm-stroke.stl",
+   "file": "stl/y-ballscrew-module-300-mm-stroke.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 2,
@@ -383,7 +383,7 @@
   },
   {
    "name": "Y carriage plate",
-   "file": "parts/y-carriage-plate.stl",
+   "file": "stl/y-carriage-plate.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 2,
@@ -433,7 +433,7 @@
   },
   {
    "name": "X ballscrew module (300 mm stroke)",
-   "file": "parts/x-ballscrew-module-300-mm-stroke.stl",
+   "file": "stl/x-ballscrew-module-300-mm-stroke.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 2,
@@ -483,7 +483,7 @@
   },
   {
    "name": "X carriage / table top 250 x 250",
-   "file": "parts/x-carriage-table-top-250-x-250.stl",
+   "file": "stl/x-carriage-table-top-250-x-250.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 2,
@@ -533,7 +533,7 @@
   },
   {
    "name": "Y bellows covers",
-   "file": "parts/y-bellows-covers.stl",
+   "file": "stl/y-bellows-covers.stl",
    "subsystem": "motion",
    "color": "#333a40",
    "state": 2,
@@ -583,7 +583,7 @@
   },
   {
    "name": "X bellows covers",
-   "file": "parts/x-bellows-covers.stl",
+   "file": "stl/x-bellows-covers.stl",
    "subsystem": "motion",
    "color": "#333a40",
    "state": 2,
@@ -633,7 +633,7 @@
   },
   {
    "name": "Calcium-silicate insulation board",
-   "file": "parts/calcium-silicate-insulation-board.stl",
+   "file": "stl/calcium-silicate-insulation-board.stl",
    "subsystem": "bed",
    "color": "#e8e2cf",
    "state": 3,
@@ -683,7 +683,7 @@
   },
   {
    "name": "Ceramic standoffs (4)",
-   "file": "parts/ceramic-standoffs-4.stl",
+   "file": "stl/ceramic-standoffs-4.stl",
    "subsystem": "bed",
    "color": "#f4f1ea",
    "state": 3,
@@ -733,7 +733,7 @@
   },
   {
    "name": "Heater plate 200 x 200 x 25 (steel)",
-   "file": "parts/heater-plate-200-x-200-x-25-steel.stl",
+   "file": "stl/heater-plate-200-x-200-x-25-steel.stl",
    "subsystem": "bed",
    "color": "#c0392b",
    "state": 3,
@@ -783,7 +783,7 @@
   },
   {
    "name": "Cartridge heaters 6 x 250 W (12.7 x 150)",
-   "file": "parts/cartridge-heaters-6-x-250-w-12-7-x-150.stl",
+   "file": "stl/cartridge-heaters-6-x-250-w-12-7-x-150.stl",
    "subsystem": "bed",
    "color": "#7f8c8d",
    "state": 3,
@@ -833,7 +833,7 @@
   },
   {
    "name": "Substrate 150 x 150 x 12",
-   "file": "parts/substrate-150-x-150-x-12.stl",
+   "file": "stl/substrate-150-x-150-x-12.stl",
    "subsystem": "bed",
    "color": "#b87333",
    "state": 3,
@@ -883,7 +883,7 @@
   },
   {
    "name": "Low toe clamps (4)",
-   "file": "parts/low-toe-clamps-4.stl",
+   "file": "stl/low-toe-clamps-4.stl",
    "subsystem": "bed",
    "color": "#555b60",
    "state": 3,
@@ -933,7 +933,7 @@
   },
   {
    "name": "Type-K thermocouple",
-   "file": "parts/type-k-thermocouple.stl",
+   "file": "stl/type-k-thermocouple.stl",
    "subsystem": "bed",
    "color": "#999999",
    "state": 3,
@@ -983,7 +983,7 @@
   },
   {
    "name": "Power-meter head (water-cooled, 1-1.5 kW)",
-   "file": "parts/power-meter-head-water-cooled-1-1-5-kw.stl",
+   "file": "stl/power-meter-head-water-cooled-1-1-5-kw.stl",
    "subsystem": "bed",
    "color": "#1f1f1f",
    "state": 3,
@@ -1033,7 +1033,7 @@
   },
   {
    "name": "Power-meter bracket",
-   "file": "parts/power-meter-bracket.stl",
+   "file": "stl/power-meter-bracket.stl",
    "subsystem": "bed",
    "color": "#5a6570",
    "state": 3,
@@ -1083,7 +1083,7 @@
   },
   {
    "name": "Test wall 60 x 10 x 40 (the build)",
-   "file": "parts/test-wall-60-x-10-x-40-the-build.stl",
+   "file": "stl/test-wall-60-x-10-x-40-the-build.stl",
    "subsystem": "build",
    "color": "#b5651d",
    "state": 3,
@@ -1133,7 +1133,7 @@
   },
   {
    "name": "Water-cooled 4-jet nozzle",
-   "file": "parts/water-cooled-4-jet-nozzle.stl",
+   "file": "stl/water-cooled-4-jet-nozzle.stl",
    "subsystem": "head",
    "color": "#b87333",
    "state": 4,
@@ -1183,7 +1183,7 @@
   },
   {
    "name": "Protective window cartridge",
-   "file": "parts/protective-window-cartridge.stl",
+   "file": "stl/protective-window-cartridge.stl",
    "subsystem": "head",
    "color": "#d4b25c",
    "state": 4,
@@ -1233,7 +1233,7 @@
   },
   {
    "name": "Focusing module (f 200-300)",
-   "file": "parts/focusing-module-f-200-300.stl",
+   "file": "stl/focusing-module-f-200-300.stl",
    "subsystem": "head",
    "color": "#c8a04a",
    "state": 4,
@@ -1283,7 +1283,7 @@
   },
   {
    "name": "Collimator (f 100)",
-   "file": "parts/collimator-f-100.stl",
+   "file": "stl/collimator-f-100.stl",
    "subsystem": "head",
    "color": "#b8923c",
    "state": 4,
@@ -1333,7 +1333,7 @@
   },
   {
    "name": "QBH receiver",
-   "file": "parts/qbh-receiver.stl",
+   "file": "stl/qbh-receiver.stl",
    "subsystem": "head",
    "color": "#8c6d2c",
    "state": 4,
@@ -1383,7 +1383,7 @@
   },
   {
    "name": "QBH connector on the fiber",
-   "file": "parts/qbh-connector-on-the-fiber.stl",
+   "file": "stl/qbh-connector-on-the-fiber.stl",
    "subsystem": "head",
    "color": "#444444",
    "state": 4,
@@ -1433,7 +1433,7 @@
   },
   {
    "name": "Powder inlet barbs (4)",
-   "file": "parts/powder-inlet-barbs-4.stl",
+   "file": "stl/powder-inlet-barbs-4.stl",
    "subsystem": "head",
    "color": "#9a9a9a",
    "state": 4,
@@ -1483,7 +1483,7 @@
   },
   {
    "name": "Powder distributor ring",
-   "file": "parts/powder-distributor-ring.stl",
+   "file": "stl/powder-distributor-ring.stl",
    "subsystem": "feed",
    "color": "#4aa36a",
    "state": 5,
@@ -1533,7 +1533,7 @@
   },
   {
    "name": "Powder hoses, ring to jets (4)",
-   "file": "parts/powder-hoses-ring-to-jets-4.stl",
+   "file": "stl/powder-hoses-ring-to-jets-4.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -1583,7 +1583,7 @@
   },
   {
    "name": "Powder hose, plate gland to ring",
-   "file": "parts/powder-hose-plate-gland-to-ring.stl",
+   "file": "stl/powder-hose-plate-gland-to-ring.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -1633,7 +1633,7 @@
   },
   {
    "name": "Bellows top flange / head clamp plate",
-   "file": "parts/bellows-top-flange-head-clamp-plate.stl",
+   "file": "stl/bellows-top-flange-head-clamp-plate.stl",
    "subsystem": "head",
    "color": "#9aa3ab",
    "state": 4,
@@ -1683,7 +1683,7 @@
   },
   {
    "name": "Plate gland (powder)",
-   "file": "parts/plate-gland-powder.stl",
+   "file": "stl/plate-gland-powder.stl",
    "subsystem": "feed",
    "color": "#777777",
    "state": 5,
@@ -1733,7 +1733,7 @@
   },
   {
    "name": "Plate gland elbow (powder)",
-   "file": "parts/plate-gland-elbow-powder.stl",
+   "file": "stl/plate-gland-elbow-powder.stl",
    "subsystem": "feed",
    "color": "#777777",
    "state": 5,
@@ -1783,7 +1783,7 @@
   },
   {
    "name": "Head clamp block",
-   "file": "parts/head-clamp-block.stl",
+   "file": "stl/head-clamp-block.stl",
    "subsystem": "head",
    "color": "#5a6570",
    "state": 4,
@@ -1833,7 +1833,7 @@
   },
   {
    "name": "Z arm (25 mm aluminum)",
-   "file": "parts/z-arm-25-mm-aluminum.stl",
+   "file": "stl/z-arm-25-mm-aluminum.stl",
    "subsystem": "head",
    "color": "#5a6570",
    "state": 4,
@@ -1883,7 +1883,7 @@
   },
   {
    "name": "Z carriage plate",
-   "file": "parts/z-carriage-plate.stl",
+   "file": "stl/z-carriage-plate.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 4,
@@ -1933,7 +1933,7 @@
   },
   {
    "name": "Z ballscrew module (200 mm stroke)",
-   "file": "parts/z-ballscrew-module-200-mm-stroke.stl",
+   "file": "stl/z-ballscrew-module-200-mm-stroke.stl",
    "subsystem": "motion",
    "color": "#2f6db5",
    "state": 4,
@@ -1983,7 +1983,7 @@
   },
   {
    "name": "Z column plate (10 mm steel)",
-   "file": "parts/z-column-plate-10-mm-steel.stl",
+   "file": "stl/z-column-plate-10-mm-steel.stl",
    "subsystem": "head",
    "color": "#6e7378",
    "state": 4,
@@ -2033,7 +2033,7 @@
   },
   {
    "name": "Z column gussets (2)",
-   "file": "parts/z-column-gussets-2.stl",
+   "file": "stl/z-column-gussets-2.stl",
    "subsystem": "head",
    "color": "#6e7378",
    "state": 4,
@@ -2083,7 +2083,7 @@
   },
   {
    "name": "Bellows seat collar (sunk 80 mm)",
-   "file": "parts/bellows-seat-collar-sunk-80-mm.stl",
+   "file": "stl/bellows-seat-collar-sunk-80-mm.stl",
    "subsystem": "head",
    "color": "#9aa3ab",
    "state": 4,
@@ -2133,7 +2133,7 @@
   },
   {
    "name": "Bellows lower flange",
-   "file": "parts/bellows-lower-flange.stl",
+   "file": "stl/bellows-lower-flange.stl",
    "subsystem": "head",
    "color": "#9aa3ab",
    "state": 4,
@@ -2183,7 +2183,7 @@
   },
   {
    "name": "Fabric bellows (ID 220 / OD 300)",
-   "file": "parts/fabric-bellows-id-220-od-300.stl",
+   "file": "stl/fabric-bellows-id-220-od-300.stl",
    "subsystem": "head",
    "color": "#3b3b3b",
    "state": 4,
@@ -2233,7 +2233,7 @@
   },
   {
    "name": "Feeder shelf (side bracket)",
-   "file": "parts/feeder-shelf-side-bracket.stl",
+   "file": "stl/feeder-shelf-side-bracket.stl",
    "subsystem": "feed",
    "color": "#6e7378",
    "state": 5,
@@ -2283,7 +2283,7 @@
   },
   {
    "name": "Powder feeder 1 (disc, Ar carrier)",
-   "file": "parts/powder-feeder-1-disc-ar-carrier.stl",
+   "file": "stl/powder-feeder-1-disc-ar-carrier.stl",
    "subsystem": "feed",
    "color": "#3f9e5a",
    "state": 5,
@@ -2333,7 +2333,7 @@
   },
   {
    "name": "Feeder 1 outlet hose",
-   "file": "parts/feeder-1-outlet-hose.stl",
+   "file": "stl/feeder-1-outlet-hose.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2383,7 +2383,7 @@
   },
   {
    "name": "Powder feeder 2 (disc, Ar carrier)",
-   "file": "parts/powder-feeder-2-disc-ar-carrier.stl",
+   "file": "stl/powder-feeder-2-disc-ar-carrier.stl",
    "subsystem": "feed",
    "color": "#3f9e5a",
    "state": 5,
@@ -2433,7 +2433,7 @@
   },
   {
    "name": "Feeder 2 outlet hose",
-   "file": "parts/feeder-2-outlet-hose.stl",
+   "file": "stl/feeder-2-outlet-hose.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2483,7 +2483,7 @@
   },
   {
    "name": "Y mixer",
-   "file": "parts/y-mixer.stl",
+   "file": "stl/y-mixer.stl",
    "subsystem": "feed",
    "color": "#2e7d4f",
    "state": 5,
@@ -2533,7 +2533,7 @@
   },
   {
    "name": "Main powder hose (mixer to head)",
-   "file": "parts/main-powder-hose-mixer-to-head.stl",
+   "file": "stl/main-powder-hose-mixer-to-head.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2583,7 +2583,7 @@
   },
   {
    "name": "Drip tray",
-   "file": "parts/drip-tray.stl",
+   "file": "stl/drip-tray.stl",
    "subsystem": "lower",
    "color": "#9aa0a6",
    "state": 6,
@@ -2633,7 +2633,7 @@
   },
   {
    "name": "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
-   "file": "parts/cooling-skid-hx-pump-5-gal-reservoir-filter-flow-switches.stl",
+   "file": "stl/cooling-skid-hx-pump-5-gal-reservoir-filter-flow-switches.stl",
    "subsystem": "lower",
    "color": "#4f7fa6",
    "state": 6,
@@ -2683,7 +2683,7 @@
   },
   {
    "name": "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)",
-   "file": "parts/brazed-plate-heat-exchanger-duda-b3-12a-60-plates.stl",
+   "file": "stl/brazed-plate-heat-exchanger-duda-b3-12a-60-plates.stl",
    "subsystem": "lower",
    "color": "#b0b7bd",
    "state": 6,
@@ -2733,7 +2733,7 @@
   },
   {
    "name": "Laser shelf",
-   "file": "parts/laser-shelf.stl",
+   "file": "stl/laser-shelf.stl",
    "subsystem": "lower",
    "color": "#6e7378",
    "state": 6,
@@ -2783,7 +2783,7 @@
   },
   {
    "name": "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
-   "file": "parts/fiber-laser-1-kw-raycus-rfl-c1000-single-module-box.stl",
+   "file": "stl/fiber-laser-1-kw-raycus-rfl-c1000-single-module-box.stl",
    "subsystem": "laser",
    "color": "#7a4fa3",
    "state": 6,
@@ -2833,7 +2833,7 @@
   },
   {
    "name": "Electrical cabinet",
-   "file": "parts/electrical-cabinet.stl",
+   "file": "stl/electrical-cabinet.stl",
    "subsystem": "lower",
    "color": "#c4c9ce",
    "state": 6,
@@ -2883,7 +2883,7 @@
   },
   {
    "name": "HEPA exhaust housing",
-   "file": "parts/hepa-exhaust-housing.stl",
+   "file": "stl/hepa-exhaust-housing.stl",
    "subsystem": "lower",
    "color": "#e0e0e0",
    "state": 6,
@@ -2933,7 +2933,7 @@
   },
   {
    "name": "Buck-boost transformer 208 -> 230 V, 1.5 kVA",
-   "file": "parts/buck-boost-transformer-208-230-v-1-5-kva.stl",
+   "file": "stl/buck-boost-transformer-208-230-v-1-5-kva.stl",
    "subsystem": "lower",
    "color": "#4d4d4d",
    "state": 6,
@@ -2983,7 +2983,7 @@
   },
   {
    "name": "Gas panel (outside right side)",
-   "file": "parts/gas-panel-outside-right-side.stl",
+   "file": "stl/gas-panel-outside-right-side.stl",
    "subsystem": "lower",
    "color": "#3d7ea6",
    "state": 6,
@@ -3033,7 +3033,7 @@
   },
   {
    "name": "O2 analyzer (outside right side)",
-   "file": "parts/o2-analyzer-outside-right-side.stl",
+   "file": "stl/o2-analyzer-outside-right-side.stl",
    "subsystem": "lower",
    "color": "#2b5f75",
    "state": 6,
@@ -3083,7 +3083,7 @@
   },
   {
    "name": "Exhaust hose 3/4 in. to HEPA",
-   "file": "parts/exhaust-hose-3-4-in-to-hepa.stl",
+   "file": "stl/exhaust-hose-3-4-in-to-hepa.stl",
    "subsystem": "lower",
    "color": "#8f8f8f",
    "state": 6,
@@ -3133,7 +3133,7 @@
   },
   {
    "name": "Exhaust elbow at the port",
-   "file": "parts/exhaust-elbow-at-the-port.stl",
+   "file": "stl/exhaust-elbow-at-the-port.stl",
    "subsystem": "lower",
    "color": "#777777",
    "state": 6,
@@ -3183,7 +3183,7 @@
   },
   {
    "name": "Spare fiber coil (\u00d8400 storage, R 200)",
-   "file": "parts/spare-fiber-coil-400-storage-r-200.stl",
+   "file": "stl/spare-fiber-coil-400-storage-r-200.stl",
    "subsystem": "laser",
    "color": "#f2c230",
    "state": 6,
@@ -3233,7 +3233,7 @@
   },
   {
    "name": "Process fiber (armored, laser to QBH)",
-   "file": "parts/process-fiber-armored-laser-to-qbh.stl",
+   "file": "stl/process-fiber-armored-laser-to-qbh.stl",
    "subsystem": "laser",
    "color": "#f2c230",
    "state": 6,
@@ -3283,7 +3283,7 @@
   },
   {
    "name": "Chamber left wall (3 mm)",
-   "file": "parts/chamber-left-wall-3-mm.stl",
+   "file": "stl/chamber-left-wall-3-mm.stl",
    "subsystem": "encl",
    "color": "#c9ced3",
    "state": 7,
@@ -3333,7 +3333,7 @@
   },
   {
    "name": "Chamber right wall (3 mm)",
-   "file": "parts/chamber-right-wall-3-mm.stl",
+   "file": "stl/chamber-right-wall-3-mm.stl",
    "subsystem": "encl",
    "color": "#c9ced3",
    "state": 7,
@@ -3383,7 +3383,7 @@
   },
   {
    "name": "Chamber back wall (3 mm)",
-   "file": "parts/chamber-back-wall-3-mm.stl",
+   "file": "stl/chamber-back-wall-3-mm.stl",
    "subsystem": "encl",
    "color": "#c9ced3",
    "state": 7,
@@ -3433,7 +3433,7 @@
   },
   {
    "name": "Chamber front plate with door opening",
-   "file": "parts/chamber-front-plate-with-door-opening.stl",
+   "file": "stl/chamber-front-plate-with-door-opening.stl",
    "subsystem": "encl",
    "color": "#c9ced3",
    "state": 7,
@@ -3483,7 +3483,7 @@
   },
   {
    "name": "Front door (3 mm skin, 25 x 25 frame)",
-   "file": "parts/front-door-3-mm-skin-25-x-25-frame.stl",
+   "file": "stl/front-door-3-mm-skin-25-x-25-frame.stl",
    "subsystem": "encl",
    "color": "#aab3bb",
    "state": 7,
@@ -3533,7 +3533,7 @@
   },
   {
    "name": "Laser-safety window frame",
-   "file": "parts/laser-safety-window-frame.stl",
+   "file": "stl/laser-safety-window-frame.stl",
    "subsystem": "encl",
    "color": "#555555",
    "state": 7,
@@ -3583,7 +3583,7 @@
   },
   {
    "name": "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
-   "file": "parts/laser-safety-window-300-x-200-x-6-1070-nm-od-7.stl",
+   "file": "stl/laser-safety-window-300-x-200-x-6-1070-nm-od-7.stl",
    "subsystem": "encl",
    "color": "#2e8b57",
    "state": 7,
@@ -3633,7 +3633,7 @@
   },
   {
    "name": "Glove ports 8 in. (2)",
-   "file": "parts/glove-ports-8-in-2.stl",
+   "file": "stl/glove-ports-8-in-2.stl",
    "subsystem": "encl",
    "color": "#333333",
    "state": 7,
@@ -3683,7 +3683,7 @@
   },
   {
    "name": "Door hinges (2)",
-   "file": "parts/door-hinges-2.stl",
+   "file": "stl/door-hinges-2.stl",
    "subsystem": "encl",
    "color": "#444444",
    "state": 7,
@@ -3733,7 +3733,7 @@
   },
   {
    "name": "Door interlock switches (2, Omron D4NS class)",
-   "file": "parts/door-interlock-switches-2-omron-d4ns-class.stl",
+   "file": "stl/door-interlock-switches-2-omron-d4ns-class.stl",
    "subsystem": "encl",
    "color": "#f1c40f",
    "state": 7,
@@ -3783,7 +3783,7 @@
   },
   {
    "name": "LED light bar",
-   "file": "parts/led-light-bar.stl",
+   "file": "stl/led-light-bar.stl",
    "subsystem": "encl",
    "color": "#fff6c8",
    "state": 7,
@@ -3833,7 +3833,7 @@
   },
   {
    "name": "Ar diffuser plenums (2)",
-   "file": "parts/ar-diffuser-plenums-2.stl",
+   "file": "stl/ar-diffuser-plenums-2.stl",
    "subsystem": "encl",
    "color": "#8fa3b0",
    "state": 7,
@@ -3883,7 +3883,7 @@
   },
   {
    "name": "Exhaust port 1 in. (right wall, high)",
-   "file": "parts/exhaust-port-1-in-right-wall-high.stl",
+   "file": "stl/exhaust-port-1-in-right-wall-high.stl",
    "subsystem": "encl",
    "color": "#777777",
    "state": 7,
@@ -3933,7 +3933,7 @@
   },
   {
    "name": "O2 sample port",
-   "file": "parts/o2-sample-port.stl",
+   "file": "stl/o2-sample-port.stl",
    "subsystem": "encl",
    "color": "#777777",
    "state": 7,
@@ -3983,7 +3983,7 @@
   },
   {
    "name": "Lower-bay side and back skins",
-   "file": "parts/lower-bay-side-and-back-skins.stl",
+   "file": "stl/lower-bay-side-and-back-skins.stl",
    "subsystem": "encl",
    "color": "#b8bec4",
    "state": 7,
@@ -4033,7 +4033,7 @@
   },
   {
    "name": "Lower-bay front doors (2)",
-   "file": "parts/lower-bay-front-doors-2.stl",
+   "file": "stl/lower-bay-front-doors-2.stl",
    "subsystem": "encl",
    "color": "#a7aeb5",
    "state": 7,
@@ -4083,7 +4083,7 @@
   },
   {
    "name": "Hood over Z tower and fiber loop (1.5 mm)",
-   "file": "parts/hood-over-z-tower-and-fiber-loop-1-5-mm.stl",
+   "file": "stl/hood-over-z-tower-and-fiber-loop-1-5-mm.stl",
    "subsystem": "encl",
    "color": "#c9ced3",
    "state": 7,
@@ -4133,7 +4133,7 @@
   },
   {
    "name": "MiR250 mobile base (800 x 580 x 300)",
-   "file": "parts/mir250-mobile-base-800-x-580-x-300.stl",
+   "file": "stl/mir250-mobile-base-800-x-580-x-300.stl",
    "subsystem": "robot",
    "color": "#3a3f44",
    "state": 8,
@@ -4183,7 +4183,7 @@
   },
   {
    "name": "Top module with UR control box (estimate)",
-   "file": "parts/top-module-with-ur-control-box-estimate.stl",
+   "file": "stl/top-module-with-ur-control-box-estimate.stl",
    "subsystem": "robot",
    "color": "#5d6d7e",
    "state": 8,
@@ -4233,7 +4233,7 @@
   },
   {
    "name": "Fixed table 700 x 700 (steel)",
-   "file": "parts/fixed-table-700-x-700-steel.stl",
+   "file": "stl/fixed-table-700-x-700-steel.stl",
    "subsystem": "robot",
    "color": "#7d6b5d",
    "state": 8,
@@ -4283,7 +4283,7 @@
   },
   {
    "name": "Insulation board (robot table)",
-   "file": "parts/insulation-board-robot-table.stl",
+   "file": "stl/insulation-board-robot-table.stl",
    "subsystem": "robot",
    "color": "#e8e2cf",
    "state": 8,
@@ -4333,7 +4333,7 @@
   },
   {
    "name": "Heater plate (robot table)",
-   "file": "parts/heater-plate-robot-table.stl",
+   "file": "stl/heater-plate-robot-table.stl",
    "subsystem": "robot",
    "color": "#c0392b",
    "state": 8,
@@ -4383,7 +4383,7 @@
   },
   {
    "name": "Substrate (robot table)",
-   "file": "parts/substrate-robot-table.stl",
+   "file": "stl/substrate-robot-table.stl",
    "subsystem": "robot",
    "color": "#b87333",
    "state": 8,
@@ -4433,7 +4433,7 @@
   },
   {
    "name": "Test wall (robot table)",
-   "file": "parts/test-wall-robot-table.stl",
+   "file": "stl/test-wall-robot-table.stl",
    "subsystem": "build",
    "color": "#b5651d",
    "state": 8,
@@ -4483,7 +4483,7 @@
   },
   {
    "name": "UR12e base",
-   "file": "parts/ur12e-base.stl",
+   "file": "stl/ur12e-base.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4533,7 +4533,7 @@
   },
   {
    "name": "UR12e shoulder",
-   "file": "parts/ur12e-shoulder.stl",
+   "file": "stl/ur12e-shoulder.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4583,7 +4583,7 @@
   },
   {
    "name": "UR12e upper arm",
-   "file": "parts/ur12e-upper-arm.stl",
+   "file": "stl/ur12e-upper-arm.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4633,7 +4633,7 @@
   },
   {
    "name": "UR12e elbow",
-   "file": "parts/ur12e-elbow.stl",
+   "file": "stl/ur12e-elbow.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4683,7 +4683,7 @@
   },
   {
    "name": "UR12e forearm",
-   "file": "parts/ur12e-forearm.stl",
+   "file": "stl/ur12e-forearm.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4733,7 +4733,7 @@
   },
   {
    "name": "UR12e wrist 1",
-   "file": "parts/ur12e-wrist-1.stl",
+   "file": "stl/ur12e-wrist-1.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4783,7 +4783,7 @@
   },
   {
    "name": "UR12e wrist 2",
-   "file": "parts/ur12e-wrist-2.stl",
+   "file": "stl/ur12e-wrist-2.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4833,7 +4833,7 @@
   },
   {
    "name": "UR12e wrist 3",
-   "file": "parts/ur12e-wrist-3.stl",
+   "file": "stl/ur12e-wrist-3.stl",
    "subsystem": "robot",
    "color": "#9fb6c8",
    "state": 8,
@@ -4883,7 +4883,7 @@
   },
   {
    "name": "Cladding head body (robot)",
-   "file": "parts/cladding-head-body-robot.stl",
+   "file": "stl/cladding-head-body-robot.stl",
    "subsystem": "robot",
    "color": "#c8a04a",
    "state": 8,
@@ -4933,7 +4933,7 @@
   },
   {
    "name": "Nozzle (robot)",
-   "file": "parts/nozzle-robot.stl",
+   "file": "stl/nozzle-robot.stl",
    "subsystem": "robot",
    "color": "#b87333",
    "state": 8,
@@ -4983,7 +4983,7 @@
   },
   {
    "name": "Local shielding cup \u00d880 (robot)",
-   "file": "parts/local-shielding-cup-80-robot.stl",
+   "file": "stl/local-shielding-cup-80-robot.stl",
    "subsystem": "robot",
    "color": "#9aa3ab",
    "state": 8,
@@ -5033,7 +5033,7 @@
   },
   {
    "name": "Head mounting plate (robot)",
-   "file": "parts/head-mounting-plate-robot.stl",
+   "file": "stl/head-mounting-plate-robot.stl",
    "subsystem": "robot",
    "color": "#5a6570",
    "state": 8,
@@ -5086,32 +5086,32 @@
   {
    "name": "fiber",
    "z_mm": 0.0,
-   "file": "parts/flex-fiber-z000.stl"
+   "file": "stl/flex-fiber-z000.stl"
   },
   {
    "name": "main-powder-hose",
    "z_mm": 0.0,
-   "file": "parts/flex-main-powder-hose-z000.stl"
+   "file": "stl/flex-main-powder-hose-z000.stl"
   },
   {
    "name": "fiber",
    "z_mm": 100.0,
-   "file": "parts/flex-fiber-z100.stl"
+   "file": "stl/flex-fiber-z100.stl"
   },
   {
    "name": "main-powder-hose",
    "z_mm": 100.0,
-   "file": "parts/flex-main-powder-hose-z100.stl"
+   "file": "stl/flex-main-powder-hose-z100.stl"
   },
   {
    "name": "fiber",
    "z_mm": 200.0,
-   "file": "parts/flex-fiber-z200.stl"
+   "file": "stl/flex-fiber-z200.stl"
   },
   {
    "name": "main-powder-hose",
    "z_mm": 200.0,
-   "file": "parts/flex-main-powder-hose-z200.stl"
+   "file": "stl/flex-main-powder-hose-z200.stl"
   }
  ],
  "robot_poses": "robot_poses.json (UR12e joint angles and per-link 4x4 transforms along a raster path)",

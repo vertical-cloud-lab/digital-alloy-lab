@@ -1,4 +1,4 @@
-"""Still renders of CuDED-1 from the exported meshes (out/parts.json + out/parts/*.stl), issue 469.
+"""Still renders of CuDED-1 from the exported meshes (out/parts.json + out/stl/*.stl), issue 469.
 
 Reads only the export, the way a video renderer would, so it also tests the export format.
 

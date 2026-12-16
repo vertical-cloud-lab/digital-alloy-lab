@@ -16,7 +16,7 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
 | [`render.py`](render.py) | PyVista stills from the exported meshes (tests the export format) |
 | [`fidelity.py`](fidelity.py), [`FIDELITY.md`](FIDELITY.md) | A/B/C/D grade and source of every bought part |
 | [`out/checks.md`](out/checks.md) | The full check report (generated) |
-| `out/parts.json`, `out/parts/*.stl` | Per-part meshes and metadata for a renderer (5.1 MB) |
+| `out/parts.json`, `out/stl/*.stl` | Per-part meshes and metadata for a renderer (5.1 MB; the folder is not `out/parts/` because the repo's `.gitignore` ignores every `parts/`) |
 | `out/robot_poses.json` | UR12e joint angles and link transforms along a raster and a 10-layer wall |
 | `out/cuded1.step` | Assembly STEP, solids only (2.4 MB) |
 | `out/render-*.png` | Four stills: machine, head close-up, lower bay and fiber, robot variant |
@@ -166,7 +166,7 @@ finished 40 mm wall). `out/parts.json`:
 { "model", "units": "mm", "frame": "...", "states": {"1": "frame", ..., "8": "robot variant (separate scene)"},
   "motion_groups": {"static", "y", "xy", "z", "bellows", "flexz", "flexy", "flexxy", "door": "<how to move each>"},
   "home_pose": {"x": 0, "y": 0, "z": 40, "note"}, "transform_note",
-  "parts": [ {"name", "file": "parts/<slug>.stl", "subsystem", "color": "#rrggbb", "state": 1-8,
+  "parts": [ {"name", "file": "stl/<slug>.stl", "subsystem", "color": "#rrggbb", "state": 1-8,
               "motion_group", "transform": 4x4 identity (row-major), "mass_kg", "grade", "source", "note",
               "bbox_mm": [[xmin, ymin, zmin], [xmax, ymax, zmax]]}, ... ],
   "flex": [ {"name": "fiber" | "main-powder-hose", "z_mm": 0 | 100 | 200, "file"} ],
@@ -218,7 +218,7 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
 
 ```bash
 PY=/tmp/venv312/bin/python      # cadquery 2.8, trimesh, manifold3d, python-fcl, pyvista
-$PY custom-ded/cad/model.py     # 7 s, 0.75 GB peak: out/parts/*.stl, parts.json, robot_poses.json, cuded1.step
+$PY custom-ded/cad/model.py     # 7 s, 0.75 GB peak: out/stl/*.stl, parts.json, robot_poses.json, cuded1.step
 $PY custom-ded/cad/checks.py    # 2 min 7 s, 0.79 GB peak: out/checks.json, out/checks.md
 $PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
 $PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
