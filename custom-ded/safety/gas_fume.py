@@ -62,7 +62,7 @@ ACH = (0.0, 2.0, 6.0)               # room air changes per hour of fresh air (0 
 # Exposure limits in mg/m3 (8 h TWA unless noted)
 LIMITS = {
     "Cu fume": {"OSHA PEL": 0.1, "NIOSH REL": 0.1, "ACGIH TLV": 0.2,
-                "url": "https://www.osha.gov/chemicaldata/497"},
+                "url": "https://www.cdc.gov/niosh/npg/npgd0151.html"},
     "Ni (metal, insoluble)": {"OSHA PEL": 1.0, "NIOSH REL": 0.015, "ACGIH TLV": 1.5,
                               "url": "https://www.cdc.gov/niosh/npg/npgd0445.html"},
     "Mn fume": {"OSHA PEL": 5.0, "NIOSH REL": 1.0, "ACGIH TLV": 0.02,
@@ -147,7 +147,7 @@ def main() -> None:
     md.append("A failed regulator lets a size-300 cylinder out at ~3,600 L/min, so it empties in "
               f"{336 * FT3 / 3.6:.1f} min and counts as an instant release. In the room one cylinder can't make the "
               "air deficient, but a liquid cylinder can; in the containment enclosure one cylinder can. The room "
-              "falls (below 19.5 % if more than "
+              "falls below 19.5 % once more than "
               f"{ROOM_M3 * (1 - 0.195 / O2_AIR):.0f} m³ escapes. Argon is 1.38 times as dense as air, so it pools "
               "low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside "
               "of a chamber can be far lower.\n")
