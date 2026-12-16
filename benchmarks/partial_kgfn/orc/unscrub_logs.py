@@ -11,8 +11,9 @@ the cumulative cost after each step, and the run's total seconds. Scrubbed, such
 corrupt the log, and next to the run's JSON (which Python wrote unscrubbed) it would mark which
 number the id is. This restores those numbers from the run's JSON result, in the log on ORC,
 and updates the log's size and sha256 in the task's provenance record, so that ORC's copies and
-the repository's stay the same files. Any other match stays scrubbed. It prints counts only,
-never the value.
+the repository's stay the same files. A run killed before writing its JSON (out of memory) has
+its costs rebuilt from the log itself: each step's cost is the previous one plus its group's.
+Any other match stays scrubbed. It prints counts only, never the value.
 """
 
 from __future__ import annotations
@@ -55,6 +56,28 @@ def restore(text: str, res: dict) -> tuple[str, int]:
     return WROTE.sub(wrote, text), n
 
 
+LINE = re.compile(r"lpbf pkgfn seed \d+ step \d+: (\w+) \(kg/cost [^)]*\), cost (\d+|<uid>),")
+GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
+
+
+def restore_from_log(text: str, atomization: float, n_init: int = 16) -> tuple[str, int]:
+    """For a run that ended without its JSON (killed): each step's cost is the previous one plus
+    its group's cost (pkgfn_lpbf.group_costs), from the initial design's ``n_init`` full passes."""
+    costs = dict(zip(GROUPS, [1, atomization + 100, 100, 100, 50, 200, 300]))
+    last, n, out = n_init * sum(costs.values()), 0, []
+    for ln in text.split("\n"):
+        m = LINE.search(ln)
+        if m:
+            if m.group(2) == "<uid>":
+                last += costs[m.group(1)]
+                ln = ln.replace(", cost <uid>,", f", cost {last:.0f},", 1)
+                n += 1
+            else:
+                last = int(m.group(2))
+        out.append(ln)
+    return "\n".join(out), n
+
+
 def main(root: Path = Path(".")) -> None:
     fixed: dict[str, tuple[int, str]] = {}
     numbers = left = waiting = 0
@@ -63,10 +86,13 @@ def main(root: Path = Path(".")) -> None:
         if "<uid>" not in text:
             continue
         res_path = result_for(log)
-        if res_path is None or not res_path.exists():
-            waiting += 1  # no JSON yet: the task is still running, and its log is not scrubbed yet
+        if res_path is not None and res_path.exists():
+            new, n = restore(text, json.loads(res_path.read_text()))
+        elif "Maximum resident set size" in text:  # /usr/bin/time's report: the task ended without a JSON
+            new, n = restore_from_log(text, 20.0 if "_atom20_" in log.name else 200.0)
+        else:
+            waiting += 1  # still running: step3.sbatch scrubs a log when its task ends
             continue
-        new, n = restore(text, json.loads(res_path.read_text()))
         left += new.count("<uid>")
         if n:
             tmp = log.with_suffix(".log.tmp")

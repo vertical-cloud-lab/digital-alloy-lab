@@ -19,7 +19,10 @@
 # evaluations a minute (mostly $1 CALPHAD and $100 single-track steps), so the 3 h 10 min cap
 # stops it near half the budget; submit-long reruns the same 48 seeds with a 13 h cap, to finish
 # after the session (fetch_pkgfn.sh brings them back). OMP_WAIT_POLICY=PASSIVE (in both) only
-# changes how idle threads wait, not the numbers.
+# changes how idle threads wait, and the malloc settings of submit-long only where memory is
+# placed, not the numbers. The (a) runs of submit-main have no malloc settings, and 10 GB: those
+# that reached the 10 GB limit before the cap were killed without a JSON, and the analysis
+# reads their steps from their logs.
 #
 # Every arm starts from C's 16-point design and initial NUTS fits (orc/results_followup/c_lpbf/init,
 # third session), seeds 0-47, q = 1, and writes to out/pk_lpbf:
@@ -102,8 +105,13 @@ resubmit-a)
     log_job "$j" "pKGFN (a), the file's costs, seeds $SEEDS resubmitted"
     ;;
 submit-long)
-    j=$(OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf RUNS="pending:1:saas" RUNTAG=_long EXTRA="$PK0 --max-seconds 46800" \
-        TAG=_a_long THREADS=2 TIME=14:00:00 CPUS=2 MEM=10G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    # glibc's malloc fragments over a run's steps: the (a) runs grew by about 70 MB a step and the
+    # 10 GB limit killed them near step 120 (the first try, 16440246, cancelled at 07:12 UTC). A
+    # fixed mmap threshold returns large freed blocks to the system (resident memory stayed flat
+    # at 0.5 GB a step on a runner, against 0.77-0.92 GB and rising), and 16 GB leaves room
+    j=$(MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0 OMP_WAIT_POLICY=PASSIVE OUTNAME=pk_lpbf \
+        RUNS="pending:1:saas" RUNTAG=_long EXTRA="$PK0 --max-seconds 46800" \
+        TAG=_a_long THREADS=2 TIME=14:00:00 CPUS=2 MEM=16G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
     log_job "$j" "pKGFN (a), the file's costs, seeds 0-47, 13 h cap"
     ;;
 *)
