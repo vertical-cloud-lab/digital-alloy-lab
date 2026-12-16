@@ -1,0 +1,86 @@
+#!/bin/bash
+# Issue 464 (ORC, 2026-12-16): pKGFN on the lab's LPBF network against EIFN at equal cost.
+# Runs on the ORC login node, from this session's folder, with a code snapshot of this branch
+# unpacked by orc.sh (`orc.sh code SHA < code.tar`):
+#
+#   RUN=~/dal_hpc/runs/<thread>-<run id> bash pkgfn_lpbf.sh stage SHA    # C's initial fits and optimum
+#   RUN=... bash pkgfn_lpbf.sh submit-manu SHA                           # Manu: pKGFN seeds 0-2, 10 steps,
+#                                                                        # against the first session's runs
+#   RUN=... bash pkgfn_lpbf.sh submit-smoke SHA                          # a few steps of every arm
+#   RUN=... bash pkgfn_lpbf.sh submit-main SHA                           # the 48-seed arrays
+#
+# Every arm starts from C's 16-point design and initial NUTS fits (orc/results_followup/c_lpbf/init,
+# third session), seeds 0-47, q = 1, and writes to out/pk_lpbf:
+#   pkgfn/q1/pending_seed{S}.json          pKGFN, option (a), the file's costs (atomization 200)
+#   pkgfn/q1/pending_point_seed{S}.json    pKGFN, option (d) (extension)
+#   pkgfn/q1/pending_atom20_seed{S}.json   pKGFN, option (a), atomization 20 (extension)
+#   eifn/q1/pending_sab_s025_seed{S}.json  EIFN with sample_around_best (sigma 0.025), recording the
+#                                          refined recommendation too
+# C's own EIFN runs at q = 1 (BoTorch's default starts, the same cost per evaluation, 1051) are in
+# the repo, orc/results_followup/c_lpbf/eifn/q1/pending_seed{S}.json. Job ids go to out/jobs.txt.
+set -eo pipefail
+ulimit -c 0
+: "${RUN:?set RUN to the session folder}"
+ACTION="${1:?stage|submit-manu|submit-smoke|submit-main}"
+SHA="${2:?SHA}"
+d="$RUN/code/${SHA:0:12}"
+P="$d/benchmarks/partial_kgfn"
+ORC="$P/orc/orc.sh"
+[ -e "$d/COMMIT" ] || { echo "no snapshot $SHA" >&2; exit 1; }
+jobs_txt="$RUN/out/jobs.txt"
+mkdir -p "$RUN/out"
+log_job() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $1 $2" >> "$jobs_txt"; echo "$1 $2"; }
+
+LPBF="--problem lpbf --n-init 16 --no-wilson"
+PK="$LPBF --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --max-seconds ${MAXSEC:-11400}"
+EI="$LPBF --sample-around-best --sab-sigma 0.025 --refine-rec"
+
+case "$ACTION" in
+stage)
+    for o in pk_lpbf pk_smoke; do
+        mkdir -p "$RUN/out/$o/init"
+        cp -n "$P/orc/results_followup/c_lpbf/init/"seed*.json "$RUN/out/$o/init/"
+        cp -n "$P/orc/results_followup/c_lpbf/optimum.json" "$RUN/out/$o/"
+        echo "$o: $(ls "$RUN/out/$o/init/"seed*.json | wc -l) initial fits"
+    done
+    mkdir -p "$RUN/out/manu_repro/init"
+    cp -n "$P/results/mcmc_batch/init/"seed{0,1,2}.json "$RUN/out/manu_repro/init/"
+    cp -n "$P/results/mcmc_batch/optimum.json" "$RUN/out/manu_repro/"
+    ;;
+submit-manu)
+    # the first session's pKGFN at q = 1 (orc/results/step3/pkgfn/q1), 10 steps of seeds 0-2: the
+    # group-aware knowledge gradient must choose the same node, input and value at every step
+    j=$(OUTNAME=manu_repro RUNS="pending:1:saas" RUNTAG="_${SHA:0:7}" TAG="_${SHA:0:7}" EXTRA="--max-batches 10" \
+        TIME=00:40:00 CPUS=1 MEM=8G bash "$ORC" submit step3 "$SHA" pkgfn 0-2 < /dev/null)
+    log_job "$j" "Manu pKGFN q1 seeds 0-2, 10 steps, at ${SHA:0:7} (reproduction of the first session)"
+    ;;
+submit-smoke)
+    j=$(OUTNAME=pk_smoke RUNS="pending:1:saas pending:1:point" EXTRA="$PK --max-batches 5" TAG=_smoke \
+        TIME=01:00:00 CPUS=2 MEM=16G bash "$ORC" submit step3 "$SHA" pkgfn 0-1 < /dev/null)
+    log_job "$j" "smoke: pKGFN (a) and (d), 5 steps, seeds 0-1"
+    j=$(OUTNAME=pk_smoke RUNS="pending:1:saas" RUNTAG=_atom20 TAG=_smoke_atom20 \
+        EXTRA="$PK --max-batches 5 --atomization-cost 20" TIME=01:00:00 CPUS=1 MEM=8G \
+        bash "$ORC" submit step3 "$SHA" pkgfn 0 < /dev/null)
+    log_job "$j" "smoke: pKGFN (a), atomization 20, 5 steps, seed 0"
+    j=$(OUTNAME=pk_smoke RUNS="pending:1:saas" RUNTAG=_sab_s025 TAG=_smoke_sab EXTRA="$EI --evals 2" \
+        TIME=01:00:00 CPUS=1 MEM=8G bash "$ORC" submit step3 "$SHA" eifn 0 < /dev/null)
+    log_job "$j" "smoke: EIFN, sample_around_best, 2 evaluations, seed 0"
+    ;;
+submit-main)
+    # option (a) runs get 2 torch threads (THREADS, step3.sbatch): its acquisition is 1.6 times faster
+    j=$(OUTNAME=pk_lpbf RUNS="pending:1:saas" EXTRA="$PK" TAG=_a THREADS=2 \
+        TIME=${PKTIME:-03:40:00} CPUS=2 MEM=10G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (a), LPBF network, the file's costs, seeds 0-47, 2 threads"
+    j=$(OUTNAME=pk_lpbf RUNS="pending:1:point" EXTRA="$PK" TAG=_d THREADS=1 \
+        TIME=${PKTIME:-03:40:00} CPUS=1 MEM=6G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (d), LPBF network, the file's costs, seeds 0-47"
+    j=$(OUTNAME=pk_lpbf RUNS="pending:1:saas" RUNTAG=_atom20 TAG=_atom20 EXTRA="$PK --atomization-cost 20" THREADS=2 \
+        TIME=${PKTIME:-03:40:00} CPUS=2 MEM=10G bash "$ORC" submit step3 "$SHA" pkgfn 0-47 < /dev/null)
+    log_job "$j" "pKGFN (a), LPBF network, atomization 20, seeds 0-47, 2 threads"
+    j=$(OUTNAME=pk_lpbf RUNS="pending:1:saas" RUNTAG=_sab_s025 TAG=_sab EXTRA="$EI" THREADS=1 \
+        TIME=02:30:00 CPUS=1 MEM=6G bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
+    log_job "$j" "EIFN q1, sample_around_best sigma 0.025, refined recommendation, LPBF network, seeds 0-47"
+    ;;
+*)
+    echo "unknown action $ACTION" >&2; exit 1 ;;
+esac

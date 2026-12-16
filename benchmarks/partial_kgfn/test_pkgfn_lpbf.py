@@ -296,3 +296,92 @@ def test_short_run_charges_group_costs(monkeypatch, tmp_path):
             assert res["records"][rec["parent"]]["group"] == pl.GROUPS[g - 1]
     assert all(0 <= e["regret_refined"] for e in h)
     assert sum(res["spend"]) == h[-1]["cost"] - h[0]["cost"]
+
+
+# ---------------------------------------------------------------------------
+# The LPBF inner value: marginal means, the expected window, the weights
+# ---------------------------------------------------------------------------
+
+
+def _lpbf_setup(n=6, seed=0):
+    prob = LPBFNetwork()
+    X, Y = _design(prob, n=n, seed=seed)
+    return prob, X, Y, _models(prob, X, Y), pl.Lineages.from_design(prob, X, Y)
+
+
+def test_marginal_means_match_the_joint_evaluation():
+    from benchmarks.partial_kgfn.mcmc_network import propagate_mean
+
+    prob, X, Y, models, lin = _lpbf_setup()
+    G = draw_sobol_samples(bounds=prob.bounds, n=24, q=1, seed=3).squeeze(-2)
+    z = mb.fantasy_normals(4, 1, prob.n_nodes, seed=3)
+    mods = list(models)
+    r = lin.records(1)[0]
+    own = torch.rand(3, 3, generator=torch.Generator().manual_seed(0), dtype=torch.double)
+    for k in (4, 5):
+        P = torch.stack([lin.node_input(k, r, u) for u in own]).unsqueeze(-2)
+        mods[k] = mixture_fantasy_condition(models[k], P, z[k][:, :1], torch.arange(4) % 4)
+    for ms, nd in ((models, 1), (mods, 3)):
+        a = propagate_mean(ms, prob.dag, prob.active_input_indices, G, nd)
+        b = propagate_mean(ms, prob.dag, prob.active_input_indices, G, nd, marginal=True)
+        m, v = pl.propagate_mean_var(ms, prob, G, nd)
+        assert a.shape == b.shape == m.shape
+        assert torch.allclose(a, b, atol=1e-10) and torch.allclose(a, m, atol=1e-10)
+        assert set(v) == {4, 5} and all((v[k] >= 0).all() for k in v)
+
+
+def test_fantasy_log_density_is_each_configurations_predictive():
+    prob, X, Y, models, lin = _lpbf_setup()
+    k = 4
+    P = torch.stack([lin.node_input(k, lin.records(1)[0], torch.tensor([0.5, 0.4, 0.3]))]).unsqueeze(-2)
+    z = mb.fantasy_normals(4, 1, prob.n_nodes, seed=1)[k][:, :1]
+    cf = torch.arange(4) % 4
+    fm, ll = mixture_fantasy_condition(models[k], P, z, cf, return_loglik=True)
+    assert ll.shape == (1, 4, 4)
+    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+
+    post = BatchedMultiOutputGPyTorchModel.posterior(models[k], P.reshape(1, 1, 1, -1), observation_noise=True)
+    mean, sd = post.mean[0, :, 0, 0], post.variance[0, :, 0, 0].sqrt()  # C
+    y = mean[cf] + sd[cf] * z[:, 0]  # the fantasies: F
+    ref = torch.distributions.Normal(mean.unsqueeze(0), sd.unsqueeze(0)).log_prob(y.unsqueeze(-1))
+    assert torch.allclose(ll[0], ref, atol=1e-8)
+    # and the conditioned model passes the fantasy to every configuration
+    fm0 = mixture_fantasy_condition(models[k], P, z, cf)
+    assert torch.equal(fm.train_targets, fm0.train_targets)
+
+
+def test_expected_window_reduces_to_the_plug_in_window():
+    prob, X, Y, models, lin = _lpbf_setup()
+    G = draw_sobol_samples(bounds=prob.bounds, n=32, q=1, seed=4).squeeze(-2)
+    m, v = pl.propagate_mean_var(models, prob, G, 1)
+    xi = torch.randn(16, 2, generator=torch.Generator().manual_seed(0), dtype=torch.double)
+    zero = {k: torch.zeros_like(t) for k, t in v.items()}
+    assert torch.allclose(pl.expected_objective(prob, m, zero, G, xi), prob.objective(m, G))
+    assert torch.equal(pl.expected_objective(prob, m, v, G, None), prob.objective(m, G))
+    e = pl.expected_objective(prob, m, v, G, xi)
+    assert (e <= m[..., 9] + 1e-12).all()  # the window only subtracts
+
+
+def test_lpbf_kg_with_the_plug_in_window_is_group_kg():
+    prob, X, Y, models, lin = _lpbf_setup()
+    G = draw_sobol_samples(bounds=prob.bounds, n=32, q=1, seed=2).squeeze(-2)
+    z = mb.fantasy_normals(4, 1, prob.n_nodes, seed=3)
+    cf = torch.arange(4) % 4
+    x_rec = X[0]
+    score = torch.zeros(len(lin))
+    for g in (0, 2, 4):
+        cands = pl.group_candidates(lin, g, x_rec, score, 4, 0.025, torch.Generator().manual_seed(g), g)
+        inputs = {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands]) for k in pl.GROUP_NODES[g]}
+        a = pl.lpbf_group_kg(models, prob, pl.GROUP_NODES[g], inputs, G, z, cf, 2, None)
+        b = mb.group_kg_values(models, prob.dag, prob.active_input_indices, [], pl.GROUP_NODES[g], inputs, G,
+                               z, None, cf, None, "pending", 2, objective=prob.objective)
+        assert torch.allclose(a, b, atol=1e-9)
+        w = pl.lpbf_group_kg(models, prob, pl.GROUP_NODES[g], inputs, G, z, cf, 2, None, reweight=True)
+        assert w.shape == a.shape and torch.isfinite(w).all()
+
+
+def test_descendants():
+    prob = LPBFNetwork()
+    assert pl.descendants(prob.dag, [0, 1]) == set(range(10))
+    assert pl.descendants(prob.dag, [4, 5]) == {4, 5, 6, 7, 8, 9}
+    assert pl.descendants(prob.dag, [9]) == {9}

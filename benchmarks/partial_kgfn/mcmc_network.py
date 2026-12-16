@@ -781,7 +781,8 @@ def mixture_fantasy_condition(
     z: Tensor,
     config_of_fantasy: Tensor,
     extra_dims: int = 0,
-) -> Model:
+    return_loglik: bool = False,
+) -> Model | tuple[Model, Tensor]:
     """Condition every configuration of ``model`` on the same mixture fantasies at ``P``.
 
     Fantasy ``f`` is an observation drawn from configuration ``config_of_fantasy[f]``
@@ -800,9 +801,13 @@ def mixture_fantasy_condition(
         config_of_fantasy: ``F`` configuration indices.
         extra_dims: singleton dims to insert between ``F`` and ``S``, to align the
             result with models that carry more fantasy dimensions.
+        return_loglik: also return the log predictive density of each fantasy under
+            each configuration, ``B x F x S x C`` (with ``extra_dims`` singleton dims after
+            ``F``): the weights that make the mixture posterior mean a martingale under the
+            fantasies (``softmax`` over ``C``; issue 464's pKGFN on the LPBF network).
 
     Returns:
-        A model with batch ``B x F x (1,) * extra_dims x S x C``.
+        A model with batch ``B x F x (1,) * extra_dims x S x C`` (and the log densities).
     """
     batch = config_batch_shape(model)
     S, C = batch[:-1], batch[-1]
@@ -817,12 +822,21 @@ def mixture_fantasy_condition(
     mean_f = mean.index_select(-2, config_of_fantasy)  # B x S x F x n
     L_f = L.index_select(-3, config_of_fantasy)  # B x S x F x n x n
     y = mean_f + (L_f @ z.unsqueeze(-1)).squeeze(-1)  # B x S x F x n
+    if return_loglik:
+        # log N(y_f; mean_c, L_c L_c^T) for every fantasy f and configuration c
+        diff = y.unsqueeze(-2) - mean.unsqueeze(-3)  # B x S x F x C x n
+        sol = torch.linalg.solve_triangular(L.unsqueeze(-4), diff.unsqueeze(-1), upper=False)[..., 0]
+        logdet = L.diagonal(dim1=-2, dim2=-1).log().sum(-1)  # B x S x C
+        ll = -0.5 * sol.pow(2).sum(-1) - logdet.unsqueeze(-2) - 0.5 * n * math.log(2 * math.pi)
+        ll = ll.movedim(-2, len(B))  # B x F x S x C
+        ll = ll.reshape(B + (F,) + (1,) * extra_dims + S + (C,))
     y = y.movedim(-2, len(B))  # B x F x S x n
     y = y.reshape(B + (F,) + (1,) * extra_dims + S + (1, n))
     shape = B + (F,) + (1,) * extra_dims + S + (C, n)
     Y_cond = y.expand(shape).unsqueeze(-1)
     X_cond = P.reshape(B + (1,) * (1 + extra_dims + len(S) + 1) + (n, d)).expand(shape + (d,))
-    return model.condition_on_observations(X=X_cond, Y=Y_cond)
+    fm = model.condition_on_observations(X=X_cond, Y=Y_cond)
+    return (fm, ll) if return_loglik else fm
 
 
 def propagate_mean(
@@ -831,6 +845,7 @@ def propagate_mean(
     active_input_indices: Sequence[Sequence[int]],
     X: Tensor,
     batch_ndim: int,
+    marginal: bool = False,
 ) -> Tensor:
     """Plug-in posterior means through the DAG for models with different batch shapes.
 
@@ -838,6 +853,12 @@ def propagate_mean(
     ``batch_ndim`` leading dimensions, and parents' outputs are broadcast before they
     are stacked, so conditioned and unconditioned nodes mix freely. Returns
     ``batch x G x K`` with the configuration dimension last in ``batch``.
+
+    ``marginal=True`` evaluates the ``G`` points as a leading batch of single points
+    (``G x batch x 1 x d``) instead of one joint set, so GPyTorch never builds their
+    ``G x G`` prior covariance, which it does even for the mean (5 times faster on the LPBF
+    network's inner maximum, issue 464). The means are the same up to rounding; ``False``,
+    the default, keeps the operations every earlier run used.
     """
     K = dag.get_n_nodes()
     outs: list[Tensor | None] = [None] * K
@@ -850,7 +871,12 @@ def propagate_mean(
             x_in = torch.cat([x_act.expand(par.shape[:-1] + (len(aii),)), par], dim=-1)
         else:
             x_in = x_act
-        outs[k] = BatchedMultiOutputGPyTorchModel.posterior(node_models[k], x_in).mean[..., 0]
+        if marginal:
+            x1 = x_in.movedim(-2, 0).unsqueeze(-2)  # G x batch x 1 x d
+            m = BatchedMultiOutputGPyTorchModel.posterior(node_models[k], x1).mean[..., 0, 0]
+            outs[k] = m.movedim(0, -1)
+        else:
+            outs[k] = BatchedMultiOutputGPyTorchModel.posterior(node_models[k], x_in).mean[..., 0]
     return torch.stack(torch.broadcast_tensors(*outs), dim=-1)
 
 
@@ -861,6 +887,8 @@ def grid_value(
     X_grid: Tensor,
     batch_ndim: int,
     objective=None,
+    marginal: bool = False,
+    weights: Tensor | None = None,
 ) -> Tensor:
     """``max`` over ``X_grid`` of the mixture posterior mean of the final node.
 
@@ -869,11 +897,15 @@ def grid_value(
     ``C``). ``objective(m, X_grid)``, if given, maps the plug-in node means ``m``
     (``batch x G x K``) to the value maximized (``batch x G``), per configuration, before
     the average over configurations: the LPBF network's process window, for example
-    (``pkgfn_lpbf.py``). ``None`` is the final node, as before.
+    (``pkgfn_lpbf.py``). ``None`` is the final node, as before. ``weights`` (the batch
+    shape, ``... x C``, summing to one over ``C``) replaces the equal weights of the
+    configurations; ``marginal`` is ``propagate_mean``'s.
     """
-    m = propagate_mean(node_models, dag, active_input_indices, X_grid, batch_ndim)
+    m = propagate_mean(node_models, dag, active_input_indices, X_grid, batch_ndim, marginal=marginal)
     m = m[..., -1] if objective is None else objective(m, X_grid)
-    return m.mean(dim=-2).max(dim=-1).values
+    if weights is None:
+        return m.mean(dim=-2).max(dim=-1).values
+    return (m * weights.unsqueeze(-1)).sum(dim=-2).max(dim=-1).values
 
 
 # ---------------------------------------------------------------------------

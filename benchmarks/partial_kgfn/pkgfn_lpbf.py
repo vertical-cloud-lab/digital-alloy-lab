@@ -51,9 +51,16 @@ module adds the four pieces issue 464 lists, on top of the same knowledge gradie
 
 4. **The process window inside the inner maximum.** The knowledge gradient's inner value is
    the maximum, over a discrete set of full inputs, of the configuration-averaged window
-   objective of the plug-in node means (yield strength minus the window violation,
-   ``LPBFNetwork.objective``): the objective C's EIFN runs maximized and ``orc/lpbf.py``
-   recommends with (``grid_value(..., objective=...)``).
+   objective of the plug-in node means: yield strength minus the window violation, the
+   objective C's EIFN runs maximized and ``orc/lpbf.py`` recommends with. The window enters
+   in expectation over the melt-pool posterior (``expected_objective``: the violation
+   averaged over 16 fixed normal draws of width and depth around their plug-in means, with
+   their latent posterior variance). With the plug-in window alone, every single track's
+   knowledge gradient came out negative on seed 0's initial fit (at most -6e-4): near the
+   window's edge, where the optimum lies, the objective is concave in the width and depth
+   means, so any fantasy that spreads them lowers it. In expectation the tower property
+   holds for the window's own nodes, and the single tracks' knowledge gradient was positive
+   (up to 1.0e-2).
 
 **Starting points.** BoTorch's ``sample_points_around_best`` (its ``sample_around_best``
 option, here with σ = 0.025 and an ``X_baseline``) supplies the local part of the inner
@@ -67,8 +74,15 @@ for CALPHAD; the eligible records themselves, for the density and tensile groups
 inputs).
 
 Everything else is Manu's pKGFN at q = 1: the largest knowledge gradient per unit cost over
-all groups and candidates, the NUTS refit of the evaluated group's nodes, and the regret of
-the recommendation (the maximizer of the plug-in objective; refined with L-BFGS-B).
+all groups and candidates, mixture fantasies with equal configuration weights, the NUTS refit
+of the evaluated group's nodes, and the regret of the recommendation (the maximizer of the
+plug-in objective, as in C's runs, and that recommendation refined with L-BFGS-B).
+``reweight=True`` weights each fantasy's configurations by its likelihood, which makes the
+mixture mean a martingale; with aligned draws, though, a fantasy at one node then reweights
+every node's draws, and on seed 0's initial fit that spread CALPHAD's knowledge gradient over
++-8e-4 against 2e-5 with equal weights, so it is off. The inner set's points are evaluated
+one at a time (no ``G x G`` covariance) and the nodes upstream of the evaluated group are not
+evaluated again; one step's acquisition took 17 s instead of 85 s on a GitHub runner.
 """
 
 from __future__ import annotations
@@ -82,9 +96,12 @@ from botorch.optim.initializers import sample_points_around_best
 from botorch.utils.sampling import draw_sobol_samples
 from torch import Tensor
 
+from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+from botorch.utils.sampling import draw_sobol_normal_samples
+
 from benchmarks.partial_kgfn import mcmc_batch as mb
-from benchmarks.partial_kgfn.lpbf_problem import LPBFNetwork, _noise, demo
-from benchmarks.partial_kgfn.mcmc_network import num_draws
+from benchmarks.partial_kgfn.lpbf_problem import PENALTY, LPBFNetwork, _noise, demo, violation
+from benchmarks.partial_kgfn.mcmc_network import mixture_fantasy_condition, num_draws, topological_order
 from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective, refine_recommendation_obj
 
 GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
@@ -302,6 +319,124 @@ def inner_set(models, prob: LPBFNetwork, X_baseline: Tensor, x_rec: Tensor, n_so
 
 
 # ---------------------------------------------------------------------------
+# The knowledge gradient's inner value
+# ---------------------------------------------------------------------------
+
+WINDOW_NODES = (4, 5)  # melt-pool width and depth: the window's modeled arguments
+
+
+def descendants(dag, nodes) -> set[int]:
+    """``nodes`` and every node downstream of them."""
+    out = set(nodes)
+    for k in topological_order(dag):
+        if any(j in out for j in dag.get_parent_nodes(k)):
+            out.add(k)
+    return out
+
+
+def propagate_mean_var(models, prob: LPBFNetwork, X: Tensor, batch_ndim: int,
+                       known: dict | None = None) -> tuple[Tensor, dict[int, Tensor]]:
+    """Plug-in posterior means through the network at the points ``X`` (``G x d``), each
+    evaluated on its own (``propagate_mean(..., marginal=True)``), and the latent posterior
+    variance of the window nodes (width and depth) given their plug-in inputs.
+
+    ``known`` maps nodes that a fantasy does not change (upstream of the evaluated group) to
+    their unconditioned ``(mean, variance)``, so they are not evaluated again. Returns
+    ``batch x G x K`` means and ``{4: batch x G, 5: batch x G}`` variances.
+    """
+    known = known or {}
+    dag, aii_all = prob.dag, prob.active_input_indices
+    K = prob.n_nodes
+    outs: list[Tensor | None] = [None] * K
+    var: dict[int, Tensor] = {}
+    for k in topological_order(dag):
+        if k in known:
+            mk, v = known[k]  # C x G, right-aligned against batch x G
+            pad = (1,) * (batch_ndim + 1 - mk.dim())
+            outs[k] = mk.reshape(pad + mk.shape)
+            if k in WINDOW_NODES:
+                var[k] = v.reshape(pad + v.shape)
+            continue
+        aii = list(aii_all[k])
+        x_act = X[..., aii].reshape((1,) * batch_ndim + (X.shape[-2], len(aii)))
+        parents = dag.get_parent_nodes(k)
+        if parents:
+            par = torch.stack(torch.broadcast_tensors(*[outs[j] for j in parents]), dim=-1)
+            x_in = torch.cat([x_act.expand(par.shape[:-1] + (len(aii),)), par], dim=-1)
+        else:
+            x_in = x_act
+        x1 = x_in.movedim(-2, 0).unsqueeze(-2)  # G x batch x 1 x d: no G x G covariance
+        post = BatchedMultiOutputGPyTorchModel.posterior(models[k], x1)
+        outs[k] = post.mean[..., 0, 0].movedim(0, -1)
+        if k in WINDOW_NODES:
+            var[k] = post.variance[..., 0, 0].movedim(0, -1)
+    return torch.stack(torch.broadcast_tensors(*outs), dim=-1), var
+
+
+def expected_objective(prob: LPBFNetwork, m: Tensor, var: dict[int, Tensor], X: Tensor,
+                       xi: Tensor | None) -> Tensor:
+    """The window objective with the window in expectation over the melt-pool posterior:
+    yield strength's plug-in mean minus the mean violation over ``S`` fixed normal draws
+    ``xi`` (``S x 2``) of width and depth (independent GPs) around their plug-in means.
+
+    The plug-in objective (``xi=None``) is concave in the width and depth means near the
+    window's edge, where the optimum lies, so a fantasy that spreads them lowers its
+    expectation and the knowledge gradient of a single track came out negative; with the
+    posterior variance in the window, conditioning on the fantasy keeps the expectation (the
+    tower property) for the window's own nodes."""
+    if not prob.window:
+        return m[..., 9]
+    if xi is None:
+        return prob.objective(m, X)
+    sw = var[4].clamp_min(0).sqrt().unsqueeze(-1)
+    sd = var[5].clamp_min(0).sqrt().unsqueeze(-1)
+    w = m[..., 4].unsqueeze(-1) + sw * xi[:, 0]
+    d = m[..., 5].unsqueeze(-1) + sd * xi[:, 1]
+    h = X[..., 8].unsqueeze(-1).expand(w.shape)
+    return m[..., 9] - PENALTY * violation(w, d, h).mean(dim=-1)
+
+
+def lpbf_group_kg(models, prob: LPBFNetwork, nodes: list[int], inputs: dict[int, Tensor],
+                  X_inner: Tensor, z: dict, cf: Tensor, chunk: int, xi: Tensor | None,
+                  reweight: bool = False) -> Tensor:
+    """Knowledge gradient of one evaluation of the group ``nodes`` at each of ``B``
+    candidates (``inputs[k]``: ``B x d_k`` GP inputs of node ``k``), on the LPBF network.
+
+    ``mcmc_batch.group_kg_values`` (Manu's), with three changes for this network: the
+    inner value is ``expected_objective`` (``xi``: the window's normal draws); with
+    ``reweight``, each fantasy reweights the configurations by its likelihood under each
+    (``mixture_fantasy_condition(..., return_loglik=True)``, summed over the group's nodes),
+    which makes the mixture posterior mean a martingale under the fantasies (with equal
+    weights it is not, ``MCMC_DIMENSION.md``'s caveats); and only the nodes downstream of
+    the group are evaluated again.
+    """
+    with torch.no_grad():
+        m0, v0 = propagate_mean_var(models, prob, X_inner, batch_ndim=1)
+        obj0 = expected_objective(prob, m0, v0, X_inner, xi)  # C x G
+        baseline = obj0.mean(dim=-2).max(dim=-1).values
+        changed = descendants(prob.dag, nodes)
+        known = {k: (m0[..., k], v0.get(k)) for k in range(prob.n_nodes) if k not in changed}
+        B = inputs[nodes[0]].shape[0]
+        vals = []
+        for i in range(0, B, chunk):
+            mods = list(models)
+            ll = 0.0
+            for k in nodes:
+                P = inputs[k][i:i + chunk].unsqueeze(-2)
+                mods[k], llk = mixture_fantasy_condition(models[k], P, z[k][:, :1], cf, return_loglik=True)
+                ll = ll + llk  # b x F x C
+            m, v = propagate_mean_var(mods, prob, X_inner, batch_ndim=3, known=known)
+            obj = expected_objective(prob, m, v, X_inner, xi)  # b x F x C x G
+            if reweight:
+                w = torch.softmax(ll, dim=-1)
+                val = (obj * w.unsqueeze(-1)).sum(dim=-2).max(dim=-1).values
+            else:
+                val = obj.mean(dim=-2).max(dim=-1).values
+            vals.append(val.mean(dim=-1))
+        return torch.cat(vals) - baseline
+
+
+# ---------------------------------------------------------------------------
 # One step and the loop
 # ---------------------------------------------------------------------------
 
@@ -315,6 +450,8 @@ def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, s
     C = num_draws(models[0])
     z = mb.fantasy_normals(F, 1, K, seed=seed + 31)
     cf = torch.arange(F) % C
+    S = getattr(args, "window_draws", 16)
+    xi = draw_sobol_normal_samples(d=2, n=S, dtype=torch.double, seed=seed + 41) if S > 0 else None
     X_base = lin.completions(x_rec)
     with torch.no_grad():
         score = _plugin_objective(models, prob, X_base)
@@ -330,12 +467,11 @@ def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, s
             by_group[name] = {"n": 0}
             continue
         inputs = {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands]) for k in GROUP_NODES[g]}
-        kg = mb.group_kg_values(models, prob.dag, prob.active_input_indices, [], GROUP_NODES[g], inputs,
-                                X_inner, z, None, cf, None, "pending", args.chunk, objective=prob.objective)
+        kg = lpbf_group_kg(models, prob, GROUP_NODES[g], inputs, X_inner, z, cf, args.chunk, xi,
+                           reweight=getattr(args, "kg_reweight", False))
         v = kg / costs[g]
         j = int(v.argmax())
-        by_group[name] = {"n": len(cands), "kg_per_cost": float(v[j]), "kg": float(kg[j]),
-                          "kind": cands[j][2]}
+        by_group[name] = {"n": len(cands), "kg_per_cost": float(v[j]), "kind": cands[j][2]}
         if float(v[j]) > best["value"]:
             r, u, kind = cands[j]
             best = {"value": float(v[j]), "group": g, "parent": r, "own": u, "kind": kind,

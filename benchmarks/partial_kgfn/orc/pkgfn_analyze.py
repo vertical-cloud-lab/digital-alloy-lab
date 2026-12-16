@@ -1,0 +1,302 @@
+"""Analysis of issue 464's ORC runs: pKGFN against EIFN on the lab's LPBF network at equal cost.
+
+Reads ``orc/results_pkgfn/pk_lpbf/`` (fetched by ``fetch_pkgfn.sh``) and C's EIFN runs at
+q = 1 from the third session (``orc/results_followup/c_lpbf/eifn/q1/pending_seed*.json``), and
+writes ``orc/results_pkgfn/tables.md``, ``orc/results_pkgfn/summary.json`` and
+``orc/figures/pkgfn_lpbf_*.png``.
+
+Every arm starts from the same 16-point design and initial NUTS fit per seed, so the budget is
+counted after it, in full evaluations: a full pass costs 1051 (871 with atomization at 20),
+and EIFN spends one per evaluation, while pKGFN spends a group's cost per step. Regret is that
+of the recommendation on the noiseless network at the budget (the last step whose cumulative
+cost is within it): ``regret_recommended``, C's rule (the best of a fixed 1024-point Sobol set
+and the completely evaluated points by the plug-in objective), and ``regret_refined``, that
+point refined with L-BFGS-B, which this session's runs record for both methods. Statistics are
+the earlier sessions' (``orc/analyze.py``): log10 regret floored at 1e-6, paired per-seed
+differences, 95% percentile bootstrap intervals over seeds (2,000 resamples), two-sided
+sign-flip p-values (``mcmc_holm.sign_flip_p``). A run that the time cap stopped before the
+budget has no value past its last cost (NaN, left out of the means at that budget).
+
+Run from the repo root::
+
+    python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from benchmarks.partial_kgfn import mcmc_holm as H  # noqa: E402
+from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+RES = HERE / "results_pkgfn"
+PK = RES / "pk_lpbf"
+C_EIFN = HERE / "results_followup" / "c_lpbf" / "eifn" / "q1"
+FIG = HERE / "figures"
+FULL = {"file": 1051.0, "atom20": 871.0}
+N_INIT, EVALS = 16, 24
+BUDGETS = [2, 4, 8, 12, 16, 20, 24]  # full evaluations after the initial design
+GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
+
+
+def load(folder: Path, name: str) -> dict[int, dict]:
+    out = {}
+    for f in sorted(folder.glob(f"{name}_seed*.json")):
+        out[int(f.stem.rsplit("_seed", 1)[1])] = json.loads(f.read_text())
+    return out
+
+
+def arms() -> dict[str, dict[int, dict]]:
+    return {
+        "pkgfn": load(PK / "pkgfn" / "q1", "pending"),
+        "pkgfn_d": load(PK / "pkgfn" / "q1", "pending_point"),
+        "pkgfn_atom20": load(PK / "pkgfn" / "q1", "pending_atom20"),
+        "eifn_sab": load(PK / "eifn" / "q1", "pending_sab_s025"),
+        "eifn_c": load(C_EIFN, "pending"),
+    }
+
+
+LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20",
+          "eifn_sab": "EIFN, sample_around_best", "eifn_c": "EIFN, C's runs (default starts)"}
+
+
+def value_at(r: dict, n_full: float, key: str, full: float) -> float:
+    """log10 regret after ``n_full`` full evaluations' worth of cost past the initial design
+    (NaN if the run stopped before that cost without spending its budget)."""
+    h = r["history"]
+    if key not in h[0]:
+        return np.nan
+    x = np.array([e["cost"] for e in h], dtype=float) - N_INIT * full_cost_of(r, full)
+    y = np.log10(np.maximum([e[key] for e in h], A.FLOOR))
+    spent = x[-1] >= EVALS * full_cost_of(r, full) - 1e-9
+    return float(A.step_at(x, y, np.array([n_full * full_cost_of(r, full)]), hold=spent or not r.get("truncated"))[0])
+
+
+def full_cost_of(r: dict, full: float) -> float:
+    """The cost of a full pass for this run: pKGFN records it; EIFN's is the arm's (EIFN's
+    choices do not depend on cost, so the one-tenth variant only rescales its cost axis)."""
+    return float(r.get("full_cost", full)) if r.get("family") == "pkgfn" else full
+
+
+def matrix(runs: dict, key: str, full: float, grid=BUDGETS) -> tuple[list[int], np.ndarray]:
+    seeds = sorted(runs)
+    return seeds, np.array([[value_at(runs[s], n, key, full) for n in grid] for s in seeds])
+
+
+def paired(a: dict, b: dict, n_full: float, key_a: str, key_b: str, full_a: float, full_b: float) -> dict:
+    seeds = sorted(set(a) & set(b))
+    d = np.array([value_at(a[s], n_full, key_a, full_a) - value_at(b[s], n_full, key_b, full_b) for s in seeds])
+    ok = ~np.isnan(d)
+    d, seeds = d[ok], [s for s, o in zip(seeds, ok) if o]
+    if len(d) == 0:
+        return {"n": 0}
+    m, lo, hi = A.boot_ci(d, A.boot_idx(len(d)))
+    return {"n": len(d), "mean": m, "lo": lo, "hi": hi, "p": H.sign_flip_p(d),
+            "a_better": int((d < 0).sum()), "b_better": int((d > 0).sum()), "ties": int((d == 0).sum()),
+            "d": d.tolist(), "seeds": seeds}
+
+
+def geo(runs: dict, n_full: float, key: str, full: float) -> tuple[float, float, float, int]:
+    v = np.array([value_at(r, n_full, key, full) for r in runs.values()])
+    v = v[~np.isnan(v)]
+    if len(v) == 0:
+        return np.nan, np.nan, np.nan, 0
+    m, lo, hi = A.boot_ci(v, A.boot_idx(len(v)))
+    return 10 ** m, 10 ** lo, 10 ** hi, len(v)
+
+
+def spend(runs: dict) -> dict:
+    """Per group: the mean share of the budget spent, the mean number of evaluations, and, of
+    the records a run made in the group, the share that no later step continued (a CALPHAD
+    record never atomized "stops at CALPHAD")."""
+    share, n_eval, stop, made = [], [], [], []
+    for r in runs.values():
+        sp = np.array(r["spend"], dtype=float)
+        share.append(sp / max(sp.sum(), 1e-9))
+        n_eval.append(np.array(r["n_eval"], dtype=float))
+        recs = r["records"]
+        kids = [0] * len(recs)
+        for rec in recs:
+            if rec["parent"] >= 0:
+                kids[rec["parent"]] += 1
+        st, md = [], []
+        for g in GROUPS:
+            new = [i for i, rec in enumerate(recs) if rec["batch"] > 0 and rec["group"] == g]
+            md.append(len(new))
+            st.append(sum(kids[i] == 0 for i in new))
+        stop.append(st)
+        made.append(md)
+    share, n_eval, stop, made = map(np.array, (share, n_eval, stop, made))
+    out = {}
+    for gi, g in enumerate(GROUPS):
+        tot = made[:, gi].sum()
+        out[g] = {"share": float(share[:, gi].mean()), "evals_mean": float(n_eval[:, gi].mean()),
+                  "evals_median": float(np.median(n_eval[:, gi])),
+                  "runs_using": int((n_eval[:, gi] > 0).sum()),
+                  "made": int(tot), "not_continued": int(stop[:, gi].sum()),
+                  "not_continued_share": float(stop[:, gi].sum() / tot) if tot else None}
+    out["n_runs"] = len(runs)
+    out["steps_median"] = float(np.median([len(r["history"]) - 1 for r in runs.values()]))
+    out["new_complete_median"] = float(np.median([r["history"][-1]["n_complete"] - N_INIT for r in runs.values()]))
+    out["truncated"] = int(sum(bool(r.get("truncated")) for r in runs.values()))
+    return out
+
+
+def fmt_p(p: float) -> str:
+    return "< 0.001" if p < 1e-3 else f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
+
+
+def fmt_d(c: dict) -> str:
+    if not c.get("n"):
+        return "n/a"
+    return f"{c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}]"
+
+
+def tables(A_: dict, summary: dict) -> list[str]:
+    L = ["# Issue 464: pKGFN against EIFN on the LPBF network at equal cost", "",
+         "Written by `orc/pkgfn_analyze.py`. Budgets are in full evaluations after the 16-point initial design "
+         "(1051 each; 871 for the atomization-20 arm). Regret is geometric mean over seeds [95% interval]; d is "
+         "the mean paired log10 regret difference, negative favoring the first arm.", ""]
+    for key, title in (("regret_refined", "refined recommendation (L-BFGS-B), recorded by this session's runs"),
+                       ("regret_recommended", "recommendation by C's rule (1024 Sobol points and the completely evaluated points)")):
+        L += [f"## Regret of the {title}", "",
+              "| arm | " + " | ".join(f"{n}" for n in BUDGETS) + " | seeds |",
+              "|---|" + "---|" * len(BUDGETS) + "---|"]
+        for arm, runs in A_.items():
+            if not runs:
+                continue
+            full = FULL["atom20"] if arm == "pkgfn_atom20" else FULL["file"]
+            cells = []
+            n_seeds = 0
+            for n in BUDGETS:
+                g, lo, hi, k = geo(runs, n, key, full)
+                cells.append("n/a" if np.isnan(g) else f"{g:.2e}")
+                n_seeds = max(n_seeds, k)
+            L.append(f"| {LABELS[arm]} | " + " | ".join(cells) + f" | {n_seeds} |")
+        L.append("")
+    comps = [("pkgfn", "eifn_sab", "regret_refined", "regret_refined", FULL["file"], FULL["file"]),
+             ("pkgfn", "eifn_sab", "regret_recommended", "regret_recommended", FULL["file"], FULL["file"]),
+             ("pkgfn", "eifn_c", "regret_recommended", "regret_recommended", FULL["file"], FULL["file"]),
+             ("eifn_sab", "eifn_c", "regret_recommended", "regret_recommended", FULL["file"], FULL["file"]),
+             ("pkgfn", "pkgfn_d", "regret_refined", "regret_refined", FULL["file"], FULL["file"]),
+             ("pkgfn_atom20", "eifn_sab", "regret_refined", "regret_refined", FULL["atom20"], FULL["atom20"])]
+    L += ["## Paired comparisons", "",
+          "| first - second | metric | " + " | ".join(f"d at {n}" for n in (4, 8, 16, 24)) + " | p at 24 (sign flip) | first better / second better at 24 |",
+          "|---|---|" + "---|" * 4 + "---|---|"]
+    summary["paired"] = {}
+    for a, b, ka, kb, fa, fb in comps:
+        if not A_[a] or not A_[b]:
+            continue
+        cs = {n: paired(A_[a], A_[b], n, ka, kb, fa, fb) for n in (4, 8, 16, 24)}
+        c24 = cs[24]
+        name = f"{a} - {b} ({ka})"
+        summary["paired"][name] = {str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")} for n, c in cs.items()}
+        tail = (f"{fmt_p(c24['p'])} | {c24['a_better']} / {c24['b_better']}" if c24.get("n") else "n/a | n/a")
+        L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | "
+                 + " | ".join(fmt_d(cs[n]) for n in (4, 8, 16, 24)) + f" | {tail} |")
+    L.append("")
+    L += ["## Where pKGFN spends its budget", "",
+          "Share of each run's spend (mean over runs), evaluations per run (mean, median), runs that used the "
+          "group, and of the records the runs made there, the share that no later step continued (for CALPHAD: "
+          "compositions screened and never atomized).", ""]
+    summary["spend"] = {}
+    for arm in ("pkgfn", "pkgfn_d", "pkgfn_atom20"):
+        if not A_[arm]:
+            continue
+        sp = spend(A_[arm])
+        summary["spend"][arm] = sp
+        L += [f"### {LABELS[arm]} ({sp['n_runs']} runs; median {sp['steps_median']:.0f} steps, "
+              f"{sp['new_complete_median']:.0f} new complete lineages; {sp['truncated']} stopped by the time cap)", "",
+              "| group | share of spend | evaluations, mean (median) | runs using it | records made | not continued |",
+              "|---|---|---|---|---|---|"]
+        for g in GROUPS:
+            s = sp[g]
+            nc = "n/a" if s["not_continued_share"] is None else f"{s['not_continued']} ({100 * s['not_continued_share']:.0f}%)"
+            L.append(f"| {g} | {100 * s['share']:.1f}% | {s['evals_mean']:.1f} ({s['evals_median']:.0f}) | "
+                     f"{s['runs_using']} | {s['made']} | {nc} |")
+        L.append("")
+    L += ["## Compute", "", "| arm | runs | median s after the initial fit | median acquisition s | median NUTS s |",
+          "|---|---|---|---|---|"]
+    for arm, runs in A_.items():
+        if not runs:
+            continue
+        w = [r["history"][-1]["wall"] - r["history"][0]["wall"] for r in runs.values()]
+        acq = [sum(e["acq_seconds"] for e in r["history"][1:]) for r in runs.values()]
+        fit = [sum(e["fit_seconds"] for e in r["history"][1:]) for r in runs.values()]
+        L.append(f"| {LABELS[arm]} | {len(runs)} | {np.median(w):.0f} | {np.median(acq):.0f} | {np.median(fit):.0f} |")
+    L.append("")
+    return L
+
+
+def figures(A_: dict) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    grid = np.linspace(0, EVALS, 97)
+    colors = {"pkgfn": "#1b64be", "pkgfn_d": "#84b9f3", "pkgfn_atom20": "#7a4fb5",
+              "eifn_sab": "#d9480f", "eifn_c": "#8c8c8c"}
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+    for ax, key, title in ((axes[0], "regret_refined", "Refined recommendation"),
+                           (axes[1], "regret_recommended", "Recommendation, C's rule")):
+        for arm, runs in A_.items():
+            if not runs or key not in next(iter(runs.values()))["history"][0]:
+                continue
+            full = FULL["atom20"] if arm == "pkgfn_atom20" else FULL["file"]
+            M = np.array([[value_at(r, n, key, full) for n in grid] for r in runs.values()])
+            m, lo, hi = A.boot_mean(M, A.boot_idx(M.shape[0]))
+            ax.plot(grid, m, color=colors[arm], lw=1.8, label=f"{LABELS[arm]} ({len(runs)})")
+            ax.fill_between(grid, lo, hi, color=colors[arm], alpha=0.15, lw=0)
+        A.style(ax)
+        ax.set_title(title, fontsize=10, color="#333333")
+        ax.set_xlabel("cost after the initial design (full evaluations)")
+    axes[0].set_ylabel("log10 regret (mean over seeds)")
+    axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
+    fig.suptitle("LPBF network: pKGFN against EIFN at equal cost (issue 464)", fontsize=11, color="#333333")
+    fig.tight_layout()
+    FIG.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIG / "pkgfn_lpbf_regret.png", dpi=150)
+    plt.close(fig)
+
+    arms_ = [a for a in ("pkgfn", "pkgfn_d", "pkgfn_atom20") if A_[a]]
+    if arms_:
+        fig, ax = plt.subplots(figsize=(7.5, 3.2))
+        palette = ["#0e3d7e", "#1b64be", "#338ced", "#84b9f3", "#c9a227", "#d9480f", "#8c8c8c"]
+        for i, arm in enumerate(arms_):
+            sp = spend(A_[arm])
+            left = 0.0
+            for gi, g in enumerate(GROUPS):
+                w = sp[g]["share"]
+                ax.barh(i, w, left=left, color=palette[gi], label=g if i == 0 else None, height=0.6)
+                left += w
+        ax.set_yticks(range(len(arms_)), [LABELS[a] for a in arms_], fontsize=8)
+        ax.set_xlabel("share of the budget spent (mean over runs)")
+        ax.set_xlim(0, 1)
+        A.style(ax)
+        ax.legend(fontsize=7, frameon=False, ncol=7, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+        fig.tight_layout()
+        fig.savefig(FIG / "pkgfn_lpbf_spend.png", dpi=150)
+        plt.close(fig)
+
+
+def main() -> None:
+    A_ = arms()
+    summary = {"n": {k: len(v) for k, v in A_.items()}}
+    L = tables(A_, summary)
+    RES.mkdir(parents=True, exist_ok=True)
+    (RES / "tables.md").write_text("\n".join(L) + "\n")
+    (RES / "summary.json").write_text(json.dumps(summary, indent=1))
+    figures(A_)
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

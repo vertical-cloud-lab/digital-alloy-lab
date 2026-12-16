@@ -317,6 +317,12 @@ def main() -> None:
     r.add_argument("--inner-local", type=int, default=128,
                    help="lpbf pKGFN: sample_around_best points (sd --sab-sigma) in the inner maximum's set, "
                         "besides --grid Sobol points and the recommendation")
+    r.add_argument("--window-draws", type=int, default=16,
+                   help="lpbf pKGFN: normal draws of the melt-pool width and depth that put the window into the "
+                        "inner value in expectation (0: the plug-in window)")
+    r.add_argument("--kg-reweight", action=argparse.BooleanOptionalAction, default=False,
+                   help="lpbf pKGFN: weight the configurations by each fantasy's likelihood (off: with aligned "
+                        "draws a fantasy at one node reweights every node's draws, which adds spread)")
     r.add_argument("--rec-starts", type=int, default=3,
                    help="lpbf: L-BFGS-B starts for the refined recommendation")
     r.add_argument("--refine-rec", action="store_true",
