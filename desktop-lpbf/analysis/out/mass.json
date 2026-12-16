@@ -3,9 +3,9 @@
   "process": {
    "mass_kg": 103.4,
    "com_mm": [
-    -28.8,
-    1.6,
-    15.2
+    -31.0,
+    1.5,
+    15.3
    ],
    "foot": [
     -370.0,
@@ -13,8 +13,8 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 367.2,
-   "min_lever_mm": 183.4,
+   "com_height_above_tray_mm": 367.3,
+   "min_lever_mm": 183.5,
    "tip_accel_g": 0.5
   },
   "gas": {
@@ -67,8 +67,8 @@
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.9,
-  "6061-T6 aluminium": 67.2,
-  "bearing / alloy steel": 46.3,
+  "6061-T6 aluminium": 67.5,
+  "bearing / alloy steel": 46.1,
   "MIC-6 cast tooling plate": 24.7,
   "316L stainless": 9.9,
   "304 stainless": 4.3,
@@ -576,18 +576,6 @@
    ]
   },
   {
-   "part": "Guard door rail (top + bottom)",
-   "module": "process",
-   "material": "bearing / alloy steel",
-   "mass_kg": 0.666,
-   "basis": "bearing / alloy steel x volume",
-   "com": [
-    190.00000000000034,
-    -276.0000000000004,
-    33.055000000000966
-   ]
-  },
-  {
    "part": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "module": "process",
    "material": "laser-safety polycarbonate",
@@ -741,6 +729,18 @@
     -89.89872017142703,
     -0.1818805961788616,
     156.22875892897952
+   ]
+  },
+  {
+   "part": "Guard door rail (top + bottom)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.458,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    -55.000000000000064,
+    -276.0000000000005,
+    33.055
    ]
   },
   {
@@ -969,6 +969,18 @@
     -105.8452786976823,
     77.45931371567629,
     82.0
+   ]
+  },
+  {
+   "part": "Guard door carriages (2 x 6061 plates at the door's left end, 2 roller wheels each in the rail's slot)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.245,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -297.5,
+    -280.69444444444457,
+    33.05499999999989
    ]
   },
   {

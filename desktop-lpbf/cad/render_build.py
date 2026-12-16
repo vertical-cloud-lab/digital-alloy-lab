@@ -1686,7 +1686,7 @@ def chapter_process(st):
         fly(st, scam, nf(12), ex, lambda t: cam(t, 950, az=-55, el=18, f=(-250, -30, 40)), cap,
             "Monitoring: the side high-speed camera (Chronos 2.1-HD) on a 6061 bracket with a fixed 13° wedge, over a G-10 thermal "
             "break, looking in through the left-wall viewport")
-    guard = F("Guard frame", "Laser guard panels", "Guard door rail", "Sliding guard door", "OD 7+", "Guard-locking", "Operator panel box",
+    guard = F("Guard frame", "Laser guard panels", "Guard door rail", "Guard door carriages", "Sliding guard door", "OD 7+", "Guard-locking", "Operator panel box",
               "E-stop", "Key switch", "Emission indicator", "Reset button", "Guard-door handle", "AprilTag plates", "Guard-position switch")
     fly(st, guard, nf(14), ex, lambda t: cam(t, 2200, az=-26, el=24, f=(0, 0, 80)), cap,
         "Class 1 laser guard: T-slot frame, 1.5 mm aluminum panels, sliding door with an OD 7+ window, guard lock")

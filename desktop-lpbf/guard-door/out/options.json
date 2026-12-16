@@ -17,8 +17,8 @@
    356.11
   ],
   "rail": [
-   -340.0,
-   720.0,
+   -420.0,
+   310.0,
    -278.5,
    -273.5,
    -300.0,
@@ -90,8 +90,9 @@
    "motion": "straight 515 mm pull (the jobs as they are)",
    "interlock": "as drawn: lock and position switch at the right jamb",
    "light": "10 mm overlaps, door 2 mm off the panels (as drawn)",
-   "cost": "baseline: 4 roller wheels 5537T353 ($38.64), 2 x 1,060 mm of 20 mm T-slot",
-   "parts": "none"
+   "cost": "baseline: 4 roller wheels 5537T353 ($38.64), rails 2 x 1,060 mm of 20 mm T-slot",
+   "parts": "none",
+   "note": "rails go on after both modules stand, and come off to move them"
   },
   {
    "key": "B",
@@ -127,7 +128,8 @@
    "interlock": "lock and position switch move to the left jamb (the swinging edge)",
    "light": "new: a hinge-side gap the length of the door needs a lapped seal",
    "cost": "2 hinges + a hold-open stay instead of 4 wheels and the rail (about even)",
-   "parts": "door (hinge holes, the robot bar), lock and switch brackets, right front panel, rail removed"
+   "parts": "door (hinge holes, the robot bar), lock and switch brackets, right front panel, rail removed",
+   "note": "the robot opens it on a 530 mm arc"
   },
   {
    "key": "C",
@@ -162,7 +164,8 @@
    "interlock": "lock and switch stay at the right jamb (the swinging edge)",
    "light": "new: a hinge-side gap the length of the door needs a lapped seal",
    "cost": "2 hinges + a hold-open stay instead of 4 wheels and the rail (about even)",
-   "parts": "door (hinge holes), left front panel and AprilTag post, rail removed"
+   "parts": "door (hinge holes), left front panel and AprilTag post, rail removed",
+   "note": "the robot opens it on a 530 mm arc"
   },
   {
    "key": "D",
@@ -194,6 +197,7 @@
    "light": "new: a hinge gap along the top edge",
    "cost": "2 hinges + 2 gas springs instead of 4 wheels and the rail (a little more)",
    "parts": "door, top frame member (hinge and spring mounts), lock bracket, rail removed",
+   "note": "the robot lifts the handle 523 mm above the opening's top",
    "open_edge_height_cb154_mm": [
     1565,
     1732
@@ -232,7 +236,8 @@
    "interlock": "lock re-engages only if the door is hung back true; switch as now",
    "light": "as now once it is hung",
    "cost": "2 hooks + 2 locating pins instead of 4 wheels and the rail (less)",
-   "parts": "door (hooks, pins), a parking rack on the gas module or the bench, rail removed"
+   "parts": "door (hooks, pins), a parking rack on the gas module or the bench, rail removed",
+   "note": "carried off and hung back every time"
   },
   {
    "key": "F",
@@ -263,7 +268,8 @@
    "interlock": "lock and switch move to the left jamb (the leading edge closes there)",
    "light": "new: a fold hinge the full height of the door",
    "cost": "2 leaves + 2 windows, piano hinges, a top track and pivots (more)",
-   "parts": "door cut in two, second window, top track, lock and switch brackets, rail removed"
+   "parts": "door cut in two, second window, top track, lock and switch brackets, rail removed",
+   "note": "two leaves and windows, a full-height fold seam, lock to the other jamb"
   },
   {
    "key": "G",
@@ -297,7 +303,8 @@
    "interlock": "each leaf needs its own position switch, or a positive link",
    "light": "one more overlap, between the leaves",
    "cost": "a second leaf, window, rail pair and 4 more wheels (more)",
-   "parts": "door in two, second window, second rail pair, leaf link, a second switch"
+   "parts": "door in two, second window, second rail pair, leaf link, a second switch",
+   "note": "twice the leaves, windows and rails, and a second switch"
   },
   {
    "key": "H",
@@ -331,7 +338,8 @@
    "interlock": "lock and switch move 13 mm forward with the door",
    "light": "worse: the door stands 13 mm off the panels, the 10 mm overlaps need a lip",
    "cost": "2 full-extension slides with over-travel instead of 4 wheels (a little more)",
-   "parts": "door plane, handle, lock and switch brackets, rail removed"
+   "parts": "door plane, handle, lock and switch brackets, rail removed",
+   "note": "door 13 mm off the panels: the light seal and the lock move"
   },
   {
    "key": "I",
@@ -361,8 +369,63 @@
    "motion": "straight 515 mm pull (the jobs as they are)",
    "interlock": "as now: lock and position switch at the right jamb",
    "light": "as now (same door plane and overlaps)",
-   "cost": "the same 4 wheels on 2 small carriage plates; 0.66 m less T-slot (about even)",
-   "parts": "rail cut to the guard's width, 2 carriage plates, a closing guide; door, handle, lock unchanged"
+   "cost": "8 wheels (4 more, +$38.64) on 2 small carriage plates; 0.66 m less T-slot",
+   "parts": "rails cut to the guard's width, 2 carriage plates, 4 more wheels; door, handle, lock unchanged",
+   "note": "4 more wheels on 2 carriage plates; robot jobs and lock as they are"
   }
- ]
+ ],
+ "wheel_loads": {
+  "moving_parts": [
+   "Sliding guard door (aluminium)",
+   "OD 7+ viewing window (1070 nm, polycarbonate)",
+   "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)"
+  ],
+  "mass_model_kg": 1.665,
+  "mass_used_kg": 2.0,
+  "com_x_open": 403.3,
+  "wheel_x_open": [
+   110.0,
+   300.0
+  ],
+  "wheel_base_mm": 190.0,
+  "rating_n": 102.3,
+  "cases": [
+   {
+    "case": "door's own weight",
+    "wheels": "4 wheels (1 per position per rail)",
+    "moment_nm": 3.89,
+    "worst_wheel_n": 15.1,
+    "of_rating": 0.15
+   },
+   {
+    "case": "door's own weight",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 3.89,
+    "worst_wheel_n": 7.6,
+    "of_rating": 0.07
+   },
+   {
+    "case": "plus 50 N down on the free end",
+    "wheels": "4 wheels (1 per position per rail)",
+    "moment_nm": 28.89,
+    "worst_wheel_n": 93.4,
+    "of_rating": 0.91
+   },
+   {
+    "case": "plus 50 N down on the free end",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 28.89,
+    "worst_wheel_n": 46.7,
+    "of_rating": 0.46
+   },
+   {
+    "case": "50 N out of plane at the free end",
+    "wheels": "8 wheels (2 per position per rail)",
+    "moment_nm": 25.0,
+    "worst_wheel_n": 32.9,
+    "of_rating": 0.32
+   }
+  ]
+ }
 }

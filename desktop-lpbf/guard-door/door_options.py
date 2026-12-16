@@ -55,7 +55,8 @@ def bb(prefix):
 
 GUARD = bb("Laser guard panels")                       # outer skin of the guard: x -421.5..311.5, y -266.5..216.5
 DOOR = bb("Sliding guard door")                        # x -330..190, y -272.5..-268.5, z -290..356.1
-RAIL = bb("Guard door rail")                           # x -340..720 before this change
+RAIL = bb("Guard door rail")                           # the model's rail: x -420..310 since 2026-12-16 (option I)
+RAIL_BEFORE = (-340.0, 720.0, RAIL[2], RAIL[3], RAIL[4], RAIL[5])   # PR 266's rail until 2026-12-16 (option A), 410 mm past the guard
 HANDLE = bb("Guard-door handle for the robot")         # Ø12 bar on standoffs, 52 mm proud of the door
 LOCK = bb("Guard-locking door switch")
 RACK = bb("19 in. rack frame")
@@ -128,20 +129,20 @@ def opts():
     O = []
     x0, x1 = DOOR[0], DOOR[1]
     # A: as drawn on PR 266's branch
-    O.append(dict(key="A", name="Slider on a 1,060 mm rail (current)",
+    O.append(dict(key="A", note="rails go on after both modules stand, and come off to move them", name="Slider on a 1,060 mm rail (current)",
                   sweep=rect(x0, x1 + GT, HANDLE[2], DOOR[3]),
-                  closed=[rect(x0, x1, DOOR[2], DOOR[3]), rect(RAIL[0], RAIL[1], RAIL[2], RAIL[3])],
+                  closed=[rect(x0, x1, DOOR[2], DOOR[3]), rect(RAIL_BEFORE[0], RAIL_BEFORE[1], RAIL[2], RAIL[3])],
                   opened=[rect(x0 + GT, x1 + GT, DOOR[2], DOOR[3])],
-                  fixed=[rect(RAIL[0], RAIL[1], RAIL[2], RAIL[3])],
-                  closed_x=(min(x0, RAIL[0]), max(x1, RAIL[1])), open_x=(min(x0 + GT, RAIL[0]), max(x1 + GT, RAIL[1])),
+                  fixed=[rect(RAIL_BEFORE[0], RAIL_BEFORE[1], RAIL[2], RAIL[3])],
+                  closed_x=(min(x0, RAIL_BEFORE[0]), max(x1, RAIL_BEFORE[1])), open_x=(min(x0 + GT, RAIL_BEFORE[0]), max(x1 + GT, RAIL_BEFORE[1])),
                   motion="straight 515 mm pull (the jobs as they are)", interlock="as drawn: lock and position switch at the right jamb",
                   light="10 mm overlaps, door 2 mm off the panels (as drawn)",
-                  cost="baseline: 4 roller wheels 5537T353 ($38.64), 2 x 1,060 mm of 20 mm T-slot",
+                  cost="baseline: 4 roller wheels 5537T353 ($38.64), rails 2 x 1,060 mm of 20 mm T-slot",
                   parts="none", lift=None))
     # B: side-hinged, right edge (opens toward the gas module side)
     a0, a1 = 180.0, 180.0 + SWING
     tip = lambda a: (hinge_r[0] + R_SIDE * math.cos(math.radians(a)), hinge_r[1] + R_SIDE * math.sin(math.radians(a)))
-    O.append(dict(key="B", name="Side-hinged, right edge",
+    O.append(dict(key="B", note="the robot opens it on a 530 mm arc", name="Side-hinged, right edge",
                   sweep=sector(hinge_r, R_SIDE + HANDLE_PROUD * 0.2, a0, a1),
                   closed=[seg_poly(hinge_r, tip(a0))], opened=[seg_poly(hinge_r, tip(a1))], fixed=[],
                   closed_x=(x0, hinge_r[0] + 6), open_x=(min(x0, tip(a1)[0]), max(hinge_r[0] + 6, tip(a1)[0])),
@@ -153,7 +154,7 @@ def opts():
     # C: side-hinged, left edge (opens toward the rack)
     a0, a1 = 0.0, -SWING
     tipl = lambda a: (hinge_l[0] + R_SIDE * math.cos(math.radians(a)), hinge_l[1] + R_SIDE * math.sin(math.radians(a)))
-    O.append(dict(key="C", name="Side-hinged, left edge",
+    O.append(dict(key="C", note="the robot opens it on a 530 mm arc", name="Side-hinged, left edge",
                   sweep=sector(hinge_l, R_SIDE + HANDLE_PROUD * 0.2, a1, a0),
                   closed=[seg_poly(hinge_l, tipl(a0))], opened=[seg_poly(hinge_l, tipl(a1))], fixed=[],
                   closed_x=(hinge_l[0] - 6, x1), open_x=(min(hinge_l[0] - 6, tipl(a1)[0]), max(hinge_l[0], tipl(a1)[0])),
@@ -164,7 +165,7 @@ def opts():
                   parts="door (hinge holes), left front panel and AprilTag post, rail removed", lift=None))
     # D: top-hinged (gas springs): plan footprint is the door's horizontal projection at its widest
     reach = DOOR_H * max(math.sin(math.radians(min(TOP_SWING, 90.0))), math.sin(math.radians(TOP_SWING)))
-    O.append(dict(key="D", name="Top-hinged, on gas springs",
+    O.append(dict(key="D", note="the robot lifts the handle 523 mm above the opening's top", name="Top-hinged, on gas springs",
                   sweep=rect(x0, x1, DOOR[2] - 8 - DOOR_H, DOOR[3]),
                   closed=[rect(x0, x1, DOOR[2], DOOR[3])],
                   opened=[rect(x0, x1, DOOR[2] - 8 - reach, DOOR[2] - 8)], fixed=[],
@@ -177,7 +178,7 @@ def opts():
                   lift=(DOOR[5], DOOR[5] + DOOR_H * math.sin(math.radians(TOP_SWING - 90)))))
     # E: lift-off, parked on hooks in front of the gas module (where the slider's open door hangs today)
     park = rect(x0 + GT + 30, x1 + GT + 30, DOOR[2] - 14, DOOR[2] - 10)
-    O.append(dict(key="E", name="Lift-off, hung on hooks",
+    O.append(dict(key="E", note="carried off and hung back every time", name="Lift-off, hung on hooks",
                   sweep=unary_union([rect(x0, x1 + GT + 30, HANDLE[2] - 60, DOOR[3]), park]),
                   closed=[rect(x0, x1, DOOR[2], DOOR[3])], opened=[park], fixed=[],
                   closed_x=(x0, x1), open_x=(x0 + GT + 30, x1 + GT + 30),
@@ -191,7 +192,7 @@ def opts():
     apex = lambda xl: ((xl + xr) / 2, y_door - math.sqrt(max(BIFOLD_LEAF ** 2 - ((xr - xl) / 2) ** 2, 0.0)))
     pts = [(x0, y_door)] + [apex(x0 + (xr - 12 - x0) * k / 40) for k in range(41)] + [(xr, y_door)]
     stack_x = xr - 12
-    O.append(dict(key="F", name="Bi-fold, two 260 mm leaves",
+    O.append(dict(key="F", note="two leaves and windows, a full-height fold seam, lock to the other jamb", name="Bi-fold, two 260 mm leaves",
                   sweep=Polygon(pts).buffer(6.0),
                   closed=[rect(x0, x1, DOOR[2], DOOR[3])],
                   opened=[seg_poly((stack_x, y_door), apex(stack_x), 14.0)], fixed=[rect(x0, xr, DOOR[2] - 10, DOOR[2] - 4)],
@@ -205,7 +206,7 @@ def opts():
     la = (x0, x0 + TELE_LEAF)
     lb = (x1 - TELE_LEAF, x1)
     stack = (OPEN_X[1] + 5, OPEN_X[1] + 5 + TELE_LEAF)
-    O.append(dict(key="G", name="Two telescoping leaves",
+    O.append(dict(key="G", note="twice the leaves, windows and rails, and a second switch", name="Two telescoping leaves",
                   sweep=rect(x0, stack[1], HANDLE[2] - 10, DOOR[3]),
                   closed=[rect(*la, DOOR[2], DOOR[3]), rect(*lb, DOOR[2] - 10, DOOR[3] - 10)],
                   opened=[rect(*stack, DOOR[2], DOOR[3]), rect(*stack, DOOR[2] - 10, DOOR[3] - 10)],
@@ -217,7 +218,7 @@ def opts():
                   cost="a second leaf, window, rail pair and 4 more wheels (more)",
                   parts="door in two, second window, second rail pair, leaf link, a second switch", lift=None))
     # H: one leaf on full-extension ball-bearing slides inside the guard's width
-    O.append(dict(key="H", name="Full-extension slides, one leaf",
+    O.append(dict(key="H", note="door 13 mm off the panels: the light seal and the lock move", name="Full-extension slides, one leaf",
                   sweep=rect(x0, x1 + GT, HANDLE[2] - 13, DOOR[3] - 13),
                   closed=[rect(x0, x1, DOOR[2] - 13, DOOR[3] - 13)], opened=[rect(x0 + GT, x1 + GT, DOOR[2] - 13, DOOR[3] - 13)],
                   fixed=[rect(GUARD[0] + 5, GUARD[0] + 5 + 559, FACE - 13, FACE)],
@@ -228,20 +229,20 @@ def opts():
                   cost="2 full-extension slides with over-travel instead of 4 wheels (a little more)",
                   parts="door plane, handle, lock and switch brackets, rail removed", lift=None))
     # I: the same slider, its 4 wheels moved to a carriage at the door's left end; rails no longer than the guard
-    car = (x0 - 85.0, x0 + 125.0)
-    O.append(dict(key="I", name="Slider on rails no longer than the guard (chosen)",
+    car = M.GUARD_DOOR_CAR                               # the model's carriage plates, shut: x -415..-205
+    O.append(dict(key="I", note="4 more wheels on 2 carriage plates; robot jobs and lock as they are", name="Slider on rails no longer than the guard (chosen)",
                   sweep=rect(car[0], x1 + GT, HANDLE[2], DOOR[3]),
                   closed=[rect(x0, x1, DOOR[2], DOOR[3]), rect(*car, DOOR[2] - 18, DOOR[2] - 6)],
                   opened=[rect(x0 + GT, x1 + GT, DOOR[2], DOOR[3]),
                           (rect(car[0] + GT, car[1] + GT, DOOR[2] - 18, DOOR[2] - 6), CAR_Z_TOP),
                           (rect(car[0] + GT, car[1] + GT, DOOR[2] - 18, DOOR[2] - 6), CAR_Z_BOT)],
-                  fixed=[rect(GUARD[0] + 1.5, GUARD[1] - 1.5, RAIL[2], RAIL[3])],
+                  fixed=[rect(RAIL[0], RAIL[1], RAIL[2], RAIL[3])],
                   closed_x=(min(car[0], GUARD[0]), max(x1, GUARD[1])), open_x=(min(car[0] + GT, GUARD[0]), x1 + GT),
                   motion="straight 515 mm pull (the jobs as they are)",
                   interlock="as now: lock and position switch at the right jamb",
                   light="as now (same door plane and overlaps)",
-                  cost="the same 4 wheels on 2 small carriage plates; 0.66 m less T-slot (about even)",
-                  parts="rail cut to the guard's width, 2 carriage plates, a closing guide; door, handle, lock unchanged", lift=None))
+                  cost="8 wheels (4 more, +$38.64) on 2 small carriage plates; 0.66 m less T-slot",
+                  parts="rails cut to the guard's width, 2 carriage plates, 4 more wheels; door, handle, lock unchanged", lift=None))
     return O
 
 
@@ -290,11 +291,58 @@ def check(o):
     r["estops_blocked_open"] = [n for n, l in lines if opened.intersects(l)] if not o.get("lift") else []
     r["shut_width_mm"] = round(max(o["closed_x"][1], GUARD[1]) - min(o["closed_x"][0], GUARD[0]))
     r["motion"], r["interlock"], r["light"], r["cost"], r["parts"] = o["motion"], o["interlock"], o["light"], o["cost"], o["parts"]
+    r["note"] = o["note"]
     if o.get("lift"):
         z0, z1 = o["lift"]
         r["open_edge_height_cb154_mm"] = [round(z0 + WORLD_Z), round(z1 + WORLD_Z)]
         r["header_clear"] = z1 < CELL.VLM["header_z0"]
     return r
+
+
+# ---------------------------------------------------------------------------------------------------------------- loads
+WHEEL_RATING_N = 23 * 4.448                            # McMaster 5537T353: 23 lb (audit-prices.csv)
+PUSH_N = 50.0                                          # a hand resting on the open door's free end, down or out
+
+
+def door_loads():
+    """Wheel loads of option I with the door open (515 mm): the door, window, robot handle and carriages hang from two wheel
+    positions per rail at the carriages' ends. Masses from the model (volume x density), the door at the BOM's 0.063 in. sheet
+    with a 2 kg floor for the whole moving set, since the model's door is a 4 mm envelope and the window's thickness is open."""
+    rho = dict(al6061=2.70, pc=1.20, steel=7.85)
+    mov = [p for p in PARTS if M.moves_with(p, "gdoor")]
+    tot_m, mx = 0.0, 0.0
+    for p in mov:
+        vol = p.shape.Volume() / 1000.0                # cm3
+        m = (p.mass_kg if getattr(p, "mass_kg", None) else vol * rho.get(p.mat, 2.70) / 1000.0)
+        b = p.shape.BoundingBox()
+        c = p.shape.Center() if hasattr(p.shape, "Center") else None
+        cx = c.x if c is not None else (b.xmin + b.xmax) / 2
+        tot_m += m
+        mx += m * cx
+    m_model = tot_m
+    cm_x = mx / tot_m + GT                             # open
+    m_used = max(2.0, m_model)
+    W = m_used * 9.81
+    car = M.GUARD_DOOR_CAR
+    xl, xr = car[0] + 10.0 + GT, car[1] - 10.0 + GT    # wheel positions, open (x 110 and 300)
+    s_ = xr - xl
+    xc = (xl + xr) / 2
+    tip = DOOR[1] + GT
+    out = dict(moving_parts=[p.name for p in mov], mass_model_kg=round(m_model, 3), mass_used_kg=round(m_used, 3),
+               com_x_open=round(cm_x, 1), wheel_x_open=[xl, xr], wheel_base_mm=s_, rating_n=round(WHEEL_RATING_N, 1), cases=[])
+    for label, P, xp in (("door's own weight", 0.0, tip), (f"plus {PUSH_N:.0f} N down on the free end", PUSH_N, tip)):
+        V = W + P
+        Mz = W * (cm_x - xc) / 1000.0 + P * (xp - xc) / 1000.0          # N m about the wheel centroid, in the door's plane
+        right = V / 2 + Mz / (s_ / 1000.0)
+        left = V / 2 - Mz / (s_ / 1000.0)
+        for n_per_pos, name in ((2, "4 wheels (1 per position per rail)"), (4, "8 wheels (2 per position per rail)")):
+            out["cases"].append(dict(case=label, wheels=name, moment_nm=round(Mz, 2), worst_wheel_n=round(max(abs(right), abs(left)) / n_per_pos, 1),
+                                     of_rating=round(max(abs(right), abs(left)) / n_per_pos / WHEEL_RATING_N, 2)))
+    # out of plane: the same push pulling the free end toward the aisle twists the door about z; the wheels' slot takes it
+    Tz = PUSH_N * (tip - xc) / 1000.0
+    out["cases"].append(dict(case=f"{PUSH_N:.0f} N out of plane at the free end", wheels="8 wheels (2 per position per rail)", moment_nm=round(Tz, 2),
+                             worst_wheel_n=round(Tz / (s_ / 1000.0) / 4, 1), of_rating=round(Tz / (s_ / 1000.0) / 4 / WHEEL_RATING_N, 2)))
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------------- figure
@@ -352,16 +400,19 @@ def draw(ax, o, r):
         notes.append(("swings into the robot's base at arm x " + ", ".join(f"{a:.0f}" for a in r["cell_arm_x_blocked"]), True))
     if r.get("overhangs_arm_x"):
         notes.append(("open, hangs over the robot at head height", True))
-    if r["estops_blocked_open"]:
-        notes.append(("open, covers E-stop: " + ", ".join(r["estops_blocked_open"]), True))
+    if r["estops_blocked_open"] == ["guard right side"]:
+        notes.append(("open, hides the guard's right-side E-stop, as today (2 others in reach)", None))
+    elif r["estops_blocked_open"]:
+        notes.append(("open, cuts a person off from E-stop: " + ", ".join(r["estops_blocked_open"]), True))
     if not r["reservoir_path_clear"] or not r["plate_module_path_clear"]:
         notes.append(("open, blocks the reservoir or plate path", True))
-    if not notes:
-        notes.append(("no conflict found", False))
+    if not any(bad for _, bad in notes):
+        notes.insert(0, ("no layout conflict found", False))
+    notes.append((o["note"], None))
     ax.set_title(f"{o['key']}. {o['name']}", fontsize=8.5, color=INK, loc="left", pad=3)
     for k, (t, bad) in enumerate(notes[:4]):
-        ax.text(0.0, -0.01 - 0.075 * k, ("✖ " if bad else "✔ ") + t, fontsize=7, color=BAD if bad else "#006c10", va="top",
-                transform=ax.transAxes)
+        mark, col = ("✖ ", BAD) if bad else (("✔ ", "#006c10") if bad is False else ("• ", INK2))
+        ax.text(0.0, -0.01 - 0.075 * k, mark + t, fontsize=7, color=col, va="top", transform=ax.transAxes)
 
 
 def main():
@@ -380,7 +431,9 @@ def main():
     meta = dict(guard=GUARD, door=DOOR, rail=RAIL, handle=HANDLE, lock=LOCK, travel=GT, face_y=FACE, bench_edge_y=BENCH_EDGE_Y,
                 vlm_skin_y=VLM_SKIN_Y, arm_y=ARM_Y, job_arm_x=JOB_ARM_X, cb154_arm=CB154_ARM, side_door_radius=round(R_SIDE, 1),
                 gas_module_top_z=GAS_TOP)
-    (OUT / "options.json").write_text(json.dumps(dict(meta=meta, options=R), indent=1))
+    L_ = door_loads()
+    (OUT / "options.json").write_text(json.dumps(dict(meta=meta, options=R, wheel_loads=L_), indent=1))
+    print("wheel loads:", json.dumps(L_, indent=1))
     L = ["| | Option | In front of the guard (mm) | Past the CB 154 bench edge (mm) | Robot cell: arm positions it blocks | "
          "Past the guard's sides, shut / open (mm) | Open, a person in front can't reach | Robot motion | Interlock | Light-tightness | Cost | Parts to change |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]

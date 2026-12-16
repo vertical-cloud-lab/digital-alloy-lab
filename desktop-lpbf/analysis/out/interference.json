@@ -2,12 +2,12 @@
  "variant": "M50 module, M reservoir",
  "vol_tol_mm3": 0.5,
  "chord_mm": 0.05,
- "n_parts": 327,
+ "n_parts": 328,
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2304,
+   "pairs_checked": 2307,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 2237,
+   "pairs_checked": 2240,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2315,
+   "pairs_checked": 2320,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2276,
+   "pairs_checked": 2281,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2200,
+   "pairs_checked": 2205,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2321,
+   "pairs_checked": 2324,
    "interferences": []
   }
  ],
@@ -5597,6 +5597,13 @@
   {
    "group": "gdoor",
    "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Guard door rail (top + bottom)",
+   "gap_mm": 1.0
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
    "moving": "Sliding guard door (aluminium)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 2.0
@@ -5617,10 +5624,24 @@
   },
   {
    "group": "gdoor",
+   "at": 386.25,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Guard-locking door switch (Omron D4JL)",
+   "gap_mm": 4.0
+  },
+  {
+   "group": "gdoor",
    "at": 150.21,
    "moving": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 4.5
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 6.0
   },
   {
    "group": "gdoor",
@@ -5642,6 +5663,13 @@
    "moving": "Sliding guard door (aluminium)",
    "other": "Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)",
    "gap_mm": 7.0
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 7.5
   },
   {
    "group": "gdoor",
@@ -5674,9 +5702,37 @@
   {
    "group": "gdoor",
    "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Base plate, process module (MIC-6, 15 mm)",
+   "gap_mm": 12.5
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Rack side panels (vented)",
+   "gap_mm": 13.0
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "19 in. rack frame (12U, 580 mm tall)",
+   "gap_mm": 15.0
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
    "moving": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 32.062
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Operator panel box (on the rack's front post)",
+   "gap_mm": 64.178
   },
   {
    "group": "gdoor",
@@ -5684,6 +5740,20 @@
    "moving": "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 82.344
+  },
+  {
+   "group": "gdoor",
+   "at": 0.0,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)",
+   "gap_mm": 84.826
+  },
+  {
+   "group": "gdoor",
+   "at": 386.25,
+   "moving": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "other": "Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)",
+   "gap_mm": 100.11
   },
   {
    "group": "gdoor",
@@ -9684,6 +9754,20 @@
   },
   {
    "group": "module",
+   "at": 396.75,
+   "moving": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
+   "other": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "gap_mm": 105.0
+  },
+  {
+   "group": "module",
+   "at": 414.0,
+   "moving": "Zero-point clamping pins M50 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "gap_mm": 105.001
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
    "other": "Overflow-bin present sensor (inductive M12, PNP)",
@@ -11771,8 +11855,22 @@
   {
    "group": "bin",
    "at": 186.29,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "gap_mm": 163.0
+  },
+  {
+   "group": "bin",
+   "at": 186.29,
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 164.5
+  },
+  {
+   "group": "bin",
+   "at": 219.17,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
    "gap_mm": 164.5
   },
   {
@@ -11802,6 +11900,13 @@
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 182.5
+  },
+  {
+   "group": "bin",
+   "at": 219.17,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+   "gap_mm": 249.68
   },
   {
    "group": "bin",
@@ -11938,5 +12043,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 427.1
+ "runtime_s": 418.0
 }

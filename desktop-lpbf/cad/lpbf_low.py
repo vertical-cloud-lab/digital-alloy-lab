@@ -191,7 +191,7 @@ STEPS = {
     9: "Optics bridge, f-theta lens, galvo, beam tube, shutter, collimator, fiber",
     10: "Right module: dry scroll pump, sealed blower, cyclone + HEPA housing, O2/dew point, argon valves",
     11: "Gas loop and vacuum hoses",
-    12: "Class 1 laser guard: frame, panels, sliding door with OD 7+ window, guard lock, operator panel",
+    12: "Class 1 laser guard: frame, panels, sliding door with OD 7+ window on rails no longer than the guard, guard lock, operator panel",
     13: "Tray dock (power, Ethernet, argon, chilled water, exhaust) and umbilicals",
 }
 
@@ -257,6 +257,10 @@ BRUSH = dict(y0=-66.0, y1=78.0, chan_w=5.0, chan_z=(7.0, 11.0), bristle_w=4.0, t
 # handle stays clear of the guard's bottom front rail, and the last rise is to +4 (was -10) so the rod end clears the guard sill)
 MODULE_PATH = [(0.0, 0.0, 0.0), (0.0, 0.0, -MP.MODULE_DROP), (0.0, -158.0, -MP.MODULE_DROP), (0.0, -158.0, -22.0), (0.0, -190.0, -22.0),
                (0.0, -190.0, 4.0), (0.0, -330.0, 4.0)]
+# the guard door's carriage plates, shut (x): an 85 mm tail past the door's left edge (x -330) and 125 mm onto it, so that at 515 mm
+# open they end at x 310 with the rails (2026-12-16, guard-door/README.md)
+GUARD_DOOR_CAR = (-415.0, -205.0)
+
 MOTION = {
     "recoater": dict(kind="tx", lo=0.0, hi=P["x_end"] - P["x_park"], note="blade from park to end of spread"),
     "piston": dict(kind="tz", lo=MP.Z_P_MIN, hi=MP.Z_P_MAX, note="build piston: stroke, bottom stop and +8 mm plate-exchange overtravel"),
@@ -1786,7 +1790,23 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     gd = gd.cut(box(-300.0, 160.0, gy0 - 10, gy0, gz0 + 40, gz1 - 40))
     add("Sliding guard door (aluminium)", gd, C["panel"], 12, (0, -260, 0), group="gdoor", mat="al6061", opacity=0.35, bom="S9", mcm="SHEET", section=True)
     add("OD 7+ viewing window (1070 nm, polycarbonate)", box(-300.0, 160.0, gy0 - pt - 5, gy0 - pt - 3, gz0 + 40, gz1 - 40), C["laser_glass"], 12, (0, -260, 0), group="gdoor", mat="pc", opacity=0.45, bom="S5", section=True)
-    add("Guard door rail (top + bottom)", comp([box(-340.0, 720.0, gy0 - pt - 12, gy0 - pt - 7, gz1 - 8, gz1), box(-340.0, 720.0, gy0 - pt - 12, gy0 - pt - 7, gz0, gz0 + 8)]), C["steel"], 12, (0, -260, 0), mat="steel", bom="S9", section=True)
+    # 2026-12-16 (guard-door/README.md, a student's comment on the CB 154 animation): the rails end at the guard's sides. They
+    # ran x -340..720, 410 mm past the guard and across the gas module's front, so they had to go on after both modules stood
+    # and come off to move the process module. Now the door's roller wheels sit on two carriage plates at its left end (an
+    # 85 mm tail past the door's edge, 190 mm between wheel pairs), and the door hangs out past the guard only while it is open
+    add("Guard door rail (top + bottom)", comp([box(gx0, gx1, gy0 - pt - 12, gy0 - pt - 7, gz1 - 8, gz1), box(gx0, gx1, gy0 - pt - 12, gy0 - pt - 7, gz0, gz0 + 8)]), C["steel"], 12, (0, -260, 0), mat="steel", bom="S9", section=True)
+    # the carriages: a 6 mm 6061 plate, 26 mm tall, in front of each rail with 4 of the 8 wheels in the rail's slot, in pairs 190 mm
+    # apart (the plate drawn as the envelope of plate and wheels), on a 7 mm spacer screwed to the door's face inside its left edge.
+    # Pairs, not single wheels: open, a 50 N push down on the door's free end puts ~94 N on a single wheel against the 5537T353's
+    # 23 lb (102 N) rating, ~47 N on each of a pair (guard-door/README.md). The two carriages are mirror images. The top one stays 4 mm above the guard lock (z <= 336.1) and inside the guard's top; open, both end at x 310 with the rails
+    cx0, cx1 = GUARD_DOOR_CAR
+    yc0, yc1 = gy0 - pt - 19, gy0 - pt - 13              # plate y -285.5..-279.5: 1 mm in front of the rail
+    car = []
+    for zp0, zs0 in ((gz1 - 26.0, gz1 - 25.0), (gz0, gz0 + 10.0)):
+        car.append(fuse([box(cx0, cx1, yc0, yc1, zp0, zp0 + 26.0),                    # plate (and the wheels behind it, in the slot)
+                         box(-325.0, cx1, yc1, gy0 - pt - 6, zs0, zs0 + 15.0)]))       # spacer onto the door's face (door z -290..356.1)
+    add("Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)", comp(car), C["anod"], 12,
+        (0, -260, 0), group="gdoor", mat="al6061", bom="S9", section=True)
     add("Guard-locking door switch (Omron D4JL)", box(181.0, 200.0, gy0 - pt - 30, gy0 - pt - 13, gz1 - 120, gz1 - 30), C["yellow"], 12, (0, -280, 0), mat="misc", mass_kg=0.4, bom="S2", section=True)
     oy = bases["rack"][2]                                  # rack front plane; the panel hangs on the right-hand post
     pnl = rbox(-470.0, -420.0, oy - 32, oy, Z_TRAY + 140, Z_TRAY + 440, 4)

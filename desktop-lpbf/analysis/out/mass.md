@@ -4,7 +4,7 @@ Total on the tray: **299.4 kg**, against tray ratings of 490 kg (Kardex Shuttle 
 
 | Module | Mass (kg) | CoM height above tray (mm) | Shortest lever to a foot line (mm) | Tips at (g) |
 |---|---|---|---|---|
-| process | 103.4 | 367.2 | 183.4 | 0.5 |
+| process | 103.4 | 367.3 | 183.5 | 0.5 |
 | gas | 58.5 | 145.3 | 226.4 | 1.56 |
 | rack | 107.9 | 229.4 | 244.8 | 1.07 |
 | tray | 29.6 |  |  |  |
@@ -12,8 +12,8 @@ Total on the tray: **299.4 kg**, against tray ratings of 490 kg (Kardex Shuttle 
 | Material | Mass (kg) |
 |---|---|
 | mixed (vendor unit; mass from datasheet or estimate) | 141.9 |
-| 6061-T6 aluminium | 67.2 |
-| bearing / alloy steel | 46.3 |
+| 6061-T6 aluminium | 67.5 |
+| bearing / alloy steel | 46.1 |
 | MIC-6 cast tooling plate | 24.7 |
 | 316L stainless | 9.9 |
 | 304 stainless | 4.3 |

@@ -908,7 +908,7 @@
   "tags": []
  },
  {
-  "part": "Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
+  "part": "Ø100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)",
   "bom": "L7",
   "mcm": "",
   "mat": "fused_silica",
@@ -1388,7 +1388,7 @@
   "tags": []
  },
  {
-  "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
+  "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 3.31 mm nominal stack: 0-6 mm: lens 3.31 mm up to 2.69 mm down)",
   "bom": "F5",
   "mcm": "95055K25",
   "mat": "ss304",
@@ -1704,6 +1704,14 @@
   "bom": "S9",
   "mcm": "",
   "mat": "steel",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Guard door carriages (2 x 6061 plates at the door's left end, 4 roller wheels each in the rail's slot)",
+  "bom": "S9",
+  "mcm": "",
+  "mat": "al6061",
   "module": "process",
   "tags": []
  },

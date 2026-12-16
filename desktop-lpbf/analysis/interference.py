@@ -137,6 +137,7 @@ JOINTS = [
     ("Reservoir-docked sensor", "Metering base", "sensor bracket on the dock"),
     ("Recoater carriage", "Recoater guide rail", "carriage runs on its rail"),
     ("Sliding guard door", "Guard door rail", "door runs in its rail"),
+    ("Guard door carriages", "Sliding guard door", "the carriages' spacers are screwed to the door's face at its left end (2026-12-16)"),
     ("HSS recoater blade", "Build plate", "blade passes 0.05 mm above the plate"),
     ("HSS recoater blade", "Process chamber body", "blade passes 0.05 mm above the floor"),
     ("Chamber door", "Process chamber body", "closed door seats on the chamber's front face"),
