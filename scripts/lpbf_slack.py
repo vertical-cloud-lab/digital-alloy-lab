@@ -111,7 +111,9 @@ def cmd_check(_: argparse.Namespace) -> None:
 
 
 def cmd_recent(a: argparse.Namespace) -> None:
-    for m in reversed(history(a.limit, a.thread)):
+    msgs = history(a.limit, a.thread)
+    # conversations.history is newest first; conversations.replies is already oldest first.
+    for m in (msgs if a.thread else reversed(msgs)):
         who = m.get("bot_profile", {}).get("name") or m.get("user_profile", {}).get("real_name") or m.get("user", "?")
         replies = f" [{m['reply_count']} replies]" if m.get("reply_count") else ""
         first = (m.get("text") or "").replace("\n", " ")[: a.width]
@@ -121,8 +123,12 @@ def cmd_recent(a: argparse.Namespace) -> None:
 def cmd_post(a: argparse.Namespace) -> None:
     text = a.text if a.text is not None else open(a.file, encoding="utf-8").read()
     if a.skip_if_posted:
-        for m in history(200):
-            if a.skip_if_posted in (m.get("text") or ""):
+        # The URL must not run on into more of a path (.../pull/46 vs .../pull/467);
+        # a query string (?t=60) or closing > is fine. Thread replies count too.
+        pat = re.compile(re.escape(a.skip_if_posted) + r"(?![\w-])")
+        seen = history(200) + (history(200, a.thread) if a.thread else [])
+        for m in seen:
+            if pat.search(m.get("text") or ""):
                 print(f"skipped: {a.skip_if_posted} was already posted at ts {m['ts']}")
                 return
     body = clean(text)
