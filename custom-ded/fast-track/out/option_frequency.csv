@@ -1,52 +1,53 @@
 option_id,area,label,cost_expected,in_safe_configs,on_goal1_cu_alloy,best_risk_goal1_cu_alloy,best_density_goal1_cu_alloy,cheapest_dense_goal1_cu_alloy,on_goal2_pure_cu,best_risk_goal2_pure_cu,best_density_goal2_pure_cu,cheapest_dense_goal2_pure_cu,on_goal3_powder_gradient,best_risk_goal3_powder_gradient,best_density_goal3_powder_gradient,cheapest_dense_goal3_powder_gradient
-H-TIG200,heat_source,"AC/DC pulse TIG, 200 A class, single-phase 208/240 V",3999,108,0,0.4352,99.3,3.883e+04,0,0.563,99,7.363e+04,0,0.4352,99.3,3.883e+04
-H-MIGP,heat_source,"Pulsed MIG, 200-250 A class, single-phase 208/240 V",4391,162,16,0.1009,99.8,3.596e+04,7,0.3585,99.5,3.596e+04,0,0.1009,99.8,3.596e+04
-H-CMT-NEW,heat_source,"Fronius TPS 320i with CMT package, new (3-phase)",24942,108,3,0.161,99.7,6.211e+04,6,0.1574,99.9,6.211e+04,0,0.161,99.7,6.211e+04
-H-CMT-USED,heat_source,"Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase)",9000,108,0,0.2281,99.7,4.457e+04,9,0.2248,99.9,4.457e+04,0,0.2281,99.7,4.457e+04
-H-PTA,heat_source,"Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + torch, 200-300 A (3-phase)",15000,432,0,0.5518,99.1,7.491e+04,0,0.8118,97.5,,10,0.5518,99.1,7.491e+04
+H-TIG200,heat_source,"AC/DC pulse TIG, 200 A class, single-phase 208/240 V",3999,108,0,0.4635,99.3,3.883e+04,0,0.5849,99,7.363e+04,0,0.4635,99.3,3.883e+04
+H-MIGP,heat_source,"Pulsed MIG, 200-250 A class, single-phase 208/240 V",4391,162,17,0.1415,99.8,3.596e+04,7,0.3905,99.5,3.596e+04,0,0.1415,99.8,3.596e+04
+H-CMT-NEW,heat_source,"Fronius TPS 320i with CMT package, new (3-phase)",24942,108,3,0.203,99.7,6.167e+04,8,0.1739,99.9,6.167e+04,0,0.203,99.7,6.167e+04
+H-CMT-USED,heat_source,"Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase)",9000,108,0,0.2667,99.7,4.413e+04,8,0.24,99.9,4.413e+04,0,0.2667,99.7,4.413e+04
+H-PTA,heat_source,"Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + torch, 200-300 A (3-phase)",15000,432,0,0.5742,99.1,7.491e+04,0,0.8212,97.5,,10,0.5742,99.1,7.491e+04
 H-IR500,heat_source,"IR fiber laser 500 W CW, new Chinese (Raycus/MAX class), water-cooled",2500,546,0,0.7907,98.5,,0,0.9778,94.37,,0,0.7907,98.5,
-H-IR1000,heat_source,"IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled",3900,546,0,0.3008,99.7,5.22e+04,0,0.9507,95.4,,0,0.3008,99.7,5.22e+04
-H-IR1000AHR,heat_source,"IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese",5000,546,0,0.2864,99.7,5.341e+04,0,0.9449,95.4,,0,0.2864,99.7,5.341e+04
-H-IR800AC,heat_source,"IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller",3300,1092,0,0.264,99.7,5.528e+04,0,0.9481,95.4,,18,0.264,99.7,5.528e+04
-H-IR1500,heat_source,"IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled",3900,546,0,0.2269,99.8,5.56e+04,0,0.8858,97.62,,13,0.2269,99.8,5.56e+04
-H-IR2000,heat_source,"IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled",7600,546,0,0.2269,99.8,5.967e+04,0,0.4056,99.9,7.143e+04,11,0.2269,99.8,5.967e+04
+H-IR1000,heat_source,"IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled",3900,546,0,0.31,99.7,5.22e+04,0,0.9507,95.4,,0,0.31,99.7,5.22e+04
+H-IR1000AHR,heat_source,"IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese",5000,546,0,0.2958,99.7,5.341e+04,0,0.9449,95.4,,0,0.2958,99.7,5.341e+04
+H-IR800AC,heat_source,"IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller",3300,1092,0,0.2737,99.7,5.528e+04,0,0.9481,95.4,,18,0.2737,99.7,5.528e+04
+H-IR1500,heat_source,"IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled",3900,546,0,0.2484,99.8,5.56e+04,0,0.8858,97.62,,15,0.2484,99.8,5.56e+04
+H-IR2000,heat_source,"IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled",7600,546,0,0.2484,99.8,5.967e+04,0,0.4056,99.9,7.143e+04,10,0.2484,99.8,5.967e+04
 H-IPG500AC,heat_source,"IPG YLR-500-AC, used, air-cooled (500 W single-mode)",10500,1092,0,0.8075,98.5,,0,0.9795,94.37,,0,0.8075,98.5,
-H-IPG1000,heat_source,"IPG YLR-1000, used, water-cooled",9900,546,0,0.3771,99.7,6.22e+04,0,0.9561,95.4,,0,0.3771,99.7,6.22e+04
-H-IPG2000,heat_source,"IPG YLR-2000, used, water-cooled",12000,546,0,0.2887,99.8,6.451e+04,0,0.4532,99.9,7.627e+04,0,0.2887,99.8,6.451e+04
+H-IPG1000,heat_source,"IPG YLR-1000, used, water-cooled",9900,546,0,0.3853,99.7,6.22e+04,0,0.9561,95.4,,0,0.3853,99.7,6.22e+04
+H-IPG2000,heat_source,"IPG YLR-2000, used, water-cooled",12000,546,0,0.3085,99.8,6.451e+04,0,0.4532,99.9,7.627e+04,0,0.3085,99.8,6.451e+04
 H-BLUE200,heat_source,"Blue 445 nm fiber-coupled diode laser, 200 W (RPMC RPK445 R6 class)",20313,546,0,0.7995,98.3,,0,0.9622,95.76,,0,0.7995,98.3,
 H-BLUE500,heat_source,"Blue 430-470 nm fiber-coupled diode laser, 500 W (Raycus RFL-B500D, air-cooled)",50000,1092,0,0.4449,99.5,1.073e+05,0,0.6599,98.9,,0,0.4449,99.5,1.073e+05
-H-BLUE1000,heat_source,"Blue 445-450 nm fiber-coupled diode laser, 1 kW",100000,546,0,0.3268,99.8,1.619e+05,0,0.4652,99.7,1.703e+05,0,0.3268,99.8,1.619e+05
+H-BLUE1000,heat_source,"Blue 445-450 nm fiber-coupled diode laser, 1 kW",100000,546,0,0.3424,99.8,1.619e+05,0,0.4652,99.7,1.703e+05,0,0.3424,99.8,1.619e+05
 H-GREEN1000,heat_source,"Green 515 nm laser, 1 kW (TRUMPF TruDisk 1020 class)",250000,546,0,0.6455,99.2,3.289e+05,0,0.8268,97.9,,0,0.6455,99.2,3.289e+05
-F-COLDWIRE,feed,Cold-wire feeder (TIG wire or off-axis laser wire),1700,780,0,0.3268,99.8,3.883e+04,0,0.563,99,7.363e+04,0,0.3268,99.8,3.883e+04
-F-MIGWIRE,feed,"MIG/CMT wire feeder, part of the welding package",0,378,19,0.1009,99.8,3.596e+04,22,0.1574,99.9,3.596e+04,0,0.1009,99.8,3.596e+04
-F-POW1,feed,1 commercial powder feeder (Chinese disc or scraper type),8000,2124,0,0.2269,99.8,6.078e+04,0,0.4056,99.9,7.693e+04,0,0.2269,99.8,6.078e+04
-F-POW2,feed,"2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class)",12000,2124,0,0.2269,99.8,6.518e+04,0,0.4056,99.9,8.133e+04,40,0.2269,99.8,6.518e+04
-F-POW4,feed,4 commercial powder feeders (two dual-hopper units),24000,2124,0,0.2269,99.8,7.838e+04,0,0.4056,99.9,9.453e+04,0,0.2269,99.8,7.838e+04
-F-POW2LAB,feed,"Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots)",3000,2124,0,0.3236,99.7,5.528e+04,0,0.479,99.8,7.143e+04,12,0.3236,99.7,5.528e+04
-D-TIG,head,Machine TIG torch (water-cooled) + wire guide and mount,600,108,0,0.4352,99.3,3.883e+04,0,0.563,99,7.363e+04,0,0.4352,99.3,3.883e+04
-D-MIG,head,"Machine MIG torch, straight neck (pulsed MIG; the CMT torch comes with CMT)",700,378,19,0.1009,99.8,3.596e+04,22,0.1574,99.9,3.596e+04,0,0.1009,99.8,3.596e+04
-D-PTA,head,"PTA powder torch mount, powder hoses and splitter (torch priced with the console)",800,432,0,0.5518,99.1,7.491e+04,0,0.8118,97.5,,10,0.5518,99.1,7.491e+04
-D-CNCOAX,head,"Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle)",5000,2688,0,0.2269,99.8,5.858e+04,0,0.4056,99.9,7.473e+04,33,0.2269,99.8,5.858e+04
-D-WCOAX,head,Western coaxial powder head (Fraunhofer ILT COAX / Precitec YC52 class),35000,2688,0,0.2269,99.8,9.158e+04,0,0.4056,99.9,1.077e+05,8,0.2269,99.8,9.158e+04
-D-LABNOZ,head,Lab-made coaxial nozzle + bought optics (QBH collimator and focus module),2000,2688,0,0.3877,99.6,5.528e+04,0,0.5245,99.7,7.143e+04,1,0.3877,99.6,5.528e+04
-D-OFFAXWIRE,head,Off-axis wire nozzle + laser optics (QBH welding head),3000,672,0,0.3268,99.8,5.22e+04,0,0.7255,98.4,,0,0.3268,99.8,5.22e+04
-M-UR12E,motion,The lab's UR12e (from a MiR250) on a fixed pedestal: fixturing and cable management only,2500,450,0,0.2596,99.5,4.091e+04,0,0.3383,99.5,4.091e+04,0,0.2596,99.5,4.091e+04
-M-CNCCONV,motion,Used benchtop CNC mill converted (head on the spindle mount),7000,1868,0,0.161,99.7,4.091e+04,0,0.1995,99.9,4.091e+04,0,0.161,99.7,4.091e+04
-M-LINKIT,motion,"Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",2500,3668,11,0.1009,99.8,3.596e+04,13,0.1574,99.9,3.596e+04,31,0.1009,99.8,3.596e+04
-M-PRECSTAGE,motion,"Precision motorized stages, XYZ (Zaber/Newport class)",11819,3668,8,0.1104,99.8,4.621e+04,9,0.1574,99.9,4.621e+04,21,0.1104,99.8,4.621e+04
+F-COLDWIRE,feed,Cold-wire feeder (TIG wire or off-axis laser wire),1700,780,0,0.3424,99.8,3.883e+04,0,0.5849,99,7.363e+04,0,0.3424,99.8,3.883e+04
+F-MIGWIRE,feed,"MIG/CMT wire feeder, part of the welding package",0,378,20,0.1415,99.8,3.596e+04,23,0.1739,99.9,3.596e+04,0,0.1415,99.8,3.596e+04
+F-POW1,feed,1 commercial powder feeder (Chinese disc or scraper type),8000,2124,0,0.2484,99.8,6.078e+04,0,0.4056,99.9,7.693e+04,0,0.2484,99.8,6.078e+04
+F-POW2,feed,"2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class)",12000,2124,0,0.2484,99.8,6.518e+04,0,0.4056,99.9,8.133e+04,40,0.2484,99.8,6.518e+04
+F-POW4,feed,4 commercial powder feeders (two dual-hopper units),24000,2124,0,0.2484,99.8,7.838e+04,0,0.4056,99.9,9.453e+04,0,0.2484,99.8,7.838e+04
+F-POW2LAB,feed,"Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots)",3000,2124,0,0.339,99.7,5.528e+04,0,0.479,99.8,7.143e+04,13,0.339,99.7,5.528e+04
+D-TIG,head,Machine TIG torch (water-cooled) + wire guide and mount,600,108,0,0.4635,99.3,3.883e+04,0,0.5849,99,7.363e+04,0,0.4635,99.3,3.883e+04
+D-MIG,head,"Machine MIG torch, straight neck, with its mount (pulsed MIG)",700,162,17,0.1415,99.8,3.596e+04,7,0.3905,99.5,3.596e+04,0,0.1415,99.8,3.596e+04
+D-CMT,head,Mount for the CMT torch and drive (the torch comes with the CMT source),300,216,3,0.203,99.7,4.413e+04,16,0.1739,99.9,4.413e+04,0,0.203,99.7,4.413e+04
+D-PTA,head,"PTA powder torch mount, powder hoses and splitter (torch priced with the console)",800,432,0,0.5742,99.1,7.491e+04,0,0.8212,97.5,,10,0.5742,99.1,7.491e+04
+D-CNCOAX,head,"Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle)",5000,2688,0,0.2484,99.8,5.858e+04,0,0.4056,99.9,7.473e+04,37,0.2484,99.8,5.858e+04
+D-WCOAX,head,Western coaxial powder head (Fraunhofer ILT COAX / Precitec YC52 class),35000,2688,0,0.2484,99.8,9.158e+04,0,0.4056,99.9,1.077e+05,5,0.2484,99.8,9.158e+04
+D-LABNOZ,head,Lab-made coaxial nozzle + bought optics (QBH collimator and focus module),2000,2688,0,0.3931,99.6,5.528e+04,0,0.5245,99.7,7.143e+04,1,0.3931,99.6,5.528e+04
+D-OFFAXWIRE,head,Off-axis wire nozzle + laser optics (QBH welding head),3000,672,0,0.3424,99.8,5.22e+04,0,0.7255,98.4,,0,0.3424,99.8,5.22e+04
+M-UR12E,motion,"The lab's UR12e moved off its MiR250 onto a fixed, dowel-pinned pedestal, carrying the head (shared with other projects)",2500,450,0,0.2596,99.5,4.091e+04,0,0.3383,99.5,4.091e+04,0,0.2596,99.5,4.091e+04
+M-CNCCONV,motion,Used benchtop CNC mill converted (head on the spindle mount),7000,1868,0,0.1844,99.7,4.091e+04,0,0.2152,99.9,4.091e+04,0,0.1844,99.7,4.091e+04
+M-LINKIT,motion,"Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",2500,3668,10,0.1415,99.8,3.596e+04,11,0.1739,99.9,3.596e+04,33,0.1415,99.8,3.596e+04
+M-PRECSTAGE,motion,"Precision motorized stages, XYZ (Zaber/Newport class)",11819,3668,10,0.1415,99.8,4.621e+04,12,0.1739,99.9,4.621e+04,20,0.1415,99.8,4.621e+04
 E-BOOTH,enclosure,Welding-curtain booth + fume arm with HEPA + local shielding (arc only),5700,238,6,0.1775,99.5,3.596e+04,8,0.2649,99.5,3.596e+04,3,0.1775,99.5,3.596e+04
-E-DIYBOX,enclosure,"DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",6500,2700,4,0.1415,99.6,3.684e+04,6,0.1739,99.8,3.684e+04,14,0.1415,99.6,3.684e+04
-E-DIYCHAMBER,enclosure,DIY sealed chamber with glove ports and a ppm O2 analyzer,11500,2700,0,0.1169,99.7,4.234e+04,1,0.1574,99.9,4.234e+04,0,0.1169,99.7,4.234e+04
-E-SSGLOVEBOX,enclosure,"Stainless purge glovebox, no purifier (Cleatech 2800-2-B class, 30 x 24 x 26 in) + purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps",10000,1800,5,0.1169,99.7,4.069e+04,7,0.1574,99.9,4.069e+04,21,0.1169,99.7,4.069e+04
-E-GLOVEBOX,enclosure,"Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",35000,1800,4,0.1009,99.8,6.819e+04,0,0.1574,99.9,6.819e+04,14,0.1009,99.8,6.819e+04
+E-DIYBOX,enclosure,"DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",6500,2700,4,0.1415,99.6,3.684e+04,7,0.1739,99.8,3.684e+04,17,0.1415,99.6,3.684e+04
+E-DIYCHAMBER,enclosure,DIY sealed chamber with glove ports and a ppm O2 analyzer,11500,2700,0,0.161,99.7,4.234e+04,0,0.1995,99.9,4.234e+04,0,0.161,99.7,4.234e+04
+E-SSGLOVEBOX,enclosure,"Stainless purge glovebox, no purifier (Cleatech 2800-2-B class, 30 x 24 x 26 in) + purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps",10000,1800,6,0.161,99.7,4.069e+04,8,0.1995,99.9,4.069e+04,17,0.161,99.7,4.069e+04
+E-GLOVEBOX,enclosure,"Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",35000,1800,4,0.1459,99.8,6.819e+04,0,0.1995,99.9,6.819e+04,16,0.1459,99.8,6.819e+04
 E-ROBOTCELL,enclosure,"Class 1 walk-in robot cell (laser-rated walls, roof, interlocked door)",20000,416,0,0.4674,99.3,7.2e+04,0,0.8231,98.7,,0,0.4674,99.3,7.2e+04
-C-NONE,cooling,None / air,0,54,14,0.1053,99.8,3.596e+04,6,0.3616,99.5,3.596e+04,0,0.1053,99.8,3.596e+04
-C-PHX,cooling,Brazed-plate heat-exchanger loop on building chilled water (no chiller),4750,7530,1,0.1009,99.8,4.119e+04,2,0.1574,99.9,4.119e+04,24,0.1009,99.8,4.119e+04
-C-RAD,cooling,Closed-loop torch cooler with air radiator (no compressor),600,2070,4,0.1029,99.8,3.75e+04,14,0.1574,99.9,3.75e+04,28,0.1029,99.8,3.75e+04
+C-NONE,cooling,None / air,0,54,15,0.1415,99.8,3.596e+04,6,0.3935,99.5,3.596e+04,0,0.1415,99.8,3.596e+04
+C-PHX,cooling,Brazed-plate heat-exchanger loop on building chilled water (no chiller),4750,7530,1,0.1415,99.8,4.119e+04,3,0.1739,99.9,4.119e+04,25,0.1415,99.8,4.119e+04
+C-RAD,cooling,Closed-loop torch cooler with air radiator (no compressor),600,2070,4,0.1415,99.8,3.75e+04,14,0.1739,99.9,3.75e+04,28,0.1415,99.8,3.75e+04
 S-NONE,safety,No safety package (shown so the gate's failure is on record),0,0,0,,,,0,,,,0,,,
-S-ARC,safety,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",4884,442,18,0.1009,99.8,3.596e+04,22,0.1574,99.9,3.596e+04,10,0.1009,99.8,3.596e+04
-S-LASER,safety,"Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP",10946,4160,0,0.2269,99.8,5.22e+04,0,0.4056,99.9,7.143e+04,42,0.2269,99.8,5.22e+04
-S-ARC-ROBOT,safety,Arc basics + robot guarding (safety scanner tied to the UR12e and the arc stop),9384,476,1,0.1009,99.8,4.091e+04,0,0.1574,99.9,4.091e+04,0,0.1009,99.8,4.091e+04
-S-LASER-ROBOT,safety,Laser Class 1 kit + robot guarding,15446,4576,0,0.2269,99.8,5.715e+04,0,0.4056,99.9,7.638e+04,0,0.2269,99.8,5.715e+04
-P-NONE,preheat,No substrate preheat,0,4827,10,0.1459,99.8,3.596e+04,21,0.1574,99.9,3.596e+04,35,0.1459,99.8,3.596e+04
-P-HEAT400,preheat,"400 C heater plate (cartridge heaters, steel plate, PID, insulation)",1320,4827,9,0.1009,99.8,3.941e+04,1,0.1574,99.9,3.941e+04,17,0.1009,99.8,3.941e+04
+S-ARC,safety,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",4884,442,18,0.1415,99.8,3.596e+04,23,0.1739,99.9,3.596e+04,10,0.1415,99.8,3.596e+04
+S-LASER,safety,"Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP",10946,4160,0,0.2484,99.8,5.22e+04,0,0.4056,99.9,7.143e+04,43,0.2484,99.8,5.22e+04
+S-ARC-ROBOT,safety,Arc basics + robot guarding (safety scanner tied to the UR12e and the arc stop),9384,476,2,0.1415,99.8,4.091e+04,0,0.1739,99.9,4.091e+04,0,0.1415,99.8,4.091e+04
+S-LASER-ROBOT,safety,Laser Class 1 kit + robot guarding,15446,4576,0,0.2484,99.8,5.715e+04,0,0.4056,99.9,7.638e+04,0,0.2484,99.8,5.715e+04
+P-NONE,preheat,No substrate preheat,0,4827,10,0.1844,99.8,3.596e+04,21,0.1739,99.9,3.596e+04,36,0.1844,99.8,3.596e+04
+P-HEAT400,preheat,"400 C heater plate (cartridge heaters, steel plate, PID, insulation)",1320,4827,10,0.1415,99.8,3.941e+04,2,0.1739,99.9,3.941e+04,17,0.1415,99.8,3.941e+04

@@ -267,9 +267,12 @@ O += [
         0.0, "head=tig", dict(mass_kg=1.5, diy=False, needs_water=True), "yes", "listing + estimate",
         "https://everlastgenerators.com/catalog/tig/tig-torches-1 (NOVA 20 water-cooled torch $149); wire guide, "
         "machine-torch body and mount: estimate", ""),
-    opt("D-MIG", "head", "Machine MIG torch, straight neck (pulsed MIG; the CMT torch comes with CMT)",
-        (300, 700, 1500), (1, 1, 2), 8, 0.0, "head=mig|cmt", dict(mass_kg=1.5, diy=False, needs_water=False),
+    opt("D-MIG", "head", "Machine MIG torch, straight neck, with its mount (pulsed MIG)",
+        (300, 700, 1500), (1, 1, 2), 8, 0.0, "head=mig", dict(mass_kg=1.5, diy=False, needs_water=False),
         "yes", "estimate", "estimate", ""),
+    opt("D-CMT", "head", "Mount for the CMT torch and drive (the torch comes with the CMT source)",
+        (100, 300, 800), (1, 1, 2), 8, 0.0, "head=cmt", dict(mass_kg=3.0, diy=False, needs_water=True),
+        "yes", "estimate", "estimate (bracket and cable support only)", ""),
     opt("D-PTA", "head", "PTA powder torch mount, powder hoses and splitter (torch priced with the console)",
         (300, 800, 2000), (1, 2, 3), 12, 0.0, "head=pta", dict(mass_kg=4.8, diy=False, needs_water=True), "yes",
         "estimate", f"estimate; machine torch 4.8 kg with hose pack (Castolin GAP E 52, via {ROUTES})", ""),
@@ -296,8 +299,8 @@ O += [
 # Motion
 # ---------------------------------------------------------------------------------------------------------------
 O += [
-    opt("M-UR12E", "motion", "The lab's UR12e (from a MiR250) on a fixed pedestal: fixturing and cable management "
-        "only", (1000, 2500, 5000), (1, 2, 4), 60, 0.5, "motion=robot",
+    opt("M-UR12E", "motion", "The lab's UR12e moved off its MiR250 onto a fixed, dowel-pinned pedestal, carrying the "
+        "head (shared with other projects)", (1000, 2500, 5000), (1, 2, 4), 60, 0.5, "motion=robot",
         dict(kind="robot", shared=True, payload_kg=12, fits=["booth", "robotcell"]), "conditional (guarding)",
         "estimate",
         f"{LABFIT} (do not deposit with the arm on its MiR250: 4-26 mm docking error; head + hoses 52-64 % of "
@@ -342,7 +345,7 @@ O += [
         "(estimate)", "PR 294's purge box reached 100-1000 ppm O2 by flow (CFD)."),
     opt("E-DIYCHAMBER", "enclosure", "DIY sealed chamber with glove ports and a ppm O2 analyzer",
         (8000, 11500, 16000), (3, 4, 6), 120, 0.3, "enclosure=chamber",
-        dict(class1=True, uv=True, fume=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
+        dict(class1=True, uv=True, fume=True, gloves=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
         "estimate + listing",
         "https://www.instrumart.com/categories/6204 (trace O2 analyzers from $3,600, AII GPR-1100); "
         f"https://www.cleatech.com/product/trace-oxygen-monitor-0-1000ppm/ ($5,080, via {SURVEY}); "
@@ -352,7 +355,7 @@ O += [
         "+ purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps", (7630, 10000, 13800),
         (2, 4, 6), 50, 0.3,
         "enclosure=ssglovebox",
-        dict(class1=True, uv=True, fume=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
+        dict(class1=True, uv=True, fume=True, gloves=True, atmosphere="sealed", fits_motion=["cartesian"]), "yes",
         "listing + estimate",
         "https://www.cleatech.com/product/stainless-steel-glovebox-two-port-30inch/ ($4,930; O2/RH purge controller "
         "$1,750; O2 monitor $650); laser window (https://lasersafety.com/product/p5p21-window/, $109-2,499), "
@@ -362,7 +365,7 @@ O += [
         "the laser can fire."),
     opt("E-GLOVEBOX", "enclosure", "Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",
         (23529, 35000, 60000), (4, 8, 14), 40, 0.5, "enclosure=glovebox",
-        dict(class1=True, uv=True, fume=True, atmosphere="glovebox", fits_motion=["cartesian"]), "yes",
+        dict(class1=True, uv=True, fume=True, gloves=True, atmosphere="glovebox", fits_motion=["cartesian"]), "yes",
         "listing (low); estimate",
         f"https://m.indiamart.com/proddetail/glove-box-with-ppm-control-2859425415391.html (VBCC, 10 ppm, $23,529, "
         f"via {SURVEY}); used 2023 VTI pair $28,000 and used PurgeLab 1250 $40,000 ({USED})",

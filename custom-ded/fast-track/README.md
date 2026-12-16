@@ -1,0 +1,453 @@
+# Copper DED: the fast track and the Pareto study
+
+For [issue 469](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/469), 2026-12-16. The ask: find the
+cheapest directed-energy-deposition (DED) setup that makes a dense copper test wall in CB 154, and a Pareto table over
+cost, weeks to the first part, density and risk, done the way
+[PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294) did it for the aluminum desktop LPBF, with
+per-subsystem option tables like that study's children (issues 386-394; here in [`../pareto/`](../pareto/README.md)).
+
+**Status: nothing here has been bought, built, quoted by a person, or reviewed by BYU's Laser Safety Officer (LSO),
+EHS or the Fire Marshal.** Prices are list prices read on public pages, or estimates. Every number is sourced in
+[`options.csv`](options.csv) and [`evidence.csv`](evidence.csv) (URL or DOI per row), modeled in
+[`pareto.py`](pareto.py), or labeled "estimate". "Dense" means at least 99 % relative density. The "first wall" is a
+thin multi-layer wall big enough for an Archimedes density and a polished section.
+
+| File | What it is |
+|---|---|
+| [`README.md`](README.md) | this note; the blocks between `BEGIN`/`END` markers are written by `pareto.py` |
+| [`inputs.py`](inputs.py) | writes `options.csv`, `evidence.csv` and `inputs/` from the sources cited inline and the other workers' files; copies `options.csv` to [`../pareto/options.csv`](../pareto/options.csv) |
+| [`options.csv`](options.csv) | the 66 options by subsystem: cost low / expected / high, lead weeks, build hours, wall power, compatibility tags, function metrics (JSON), status, source and read time |
+| [`evidence.csv`](evidence.csv) | published density of Cu-alloy and pure-Cu DED walls by route, alloy class and power band, with DOIs |
+| [`inputs/`](inputs/README.md) | the melt-pool worker's fusion power per alloy, heat source and preheat |
+| [`pareto.py`](pareto.py) | enumeration, compatibility, safety and power gates, scores, fronts, figures, order lists and the generated parts of this README and of [`../pareto/README.md`](../pareto/README.md) |
+| [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv), [`out/front_goal2_pure_cu.csv`](out/front_goal2_pure_cu.csv), [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv) | the three Pareto fronts, every column |
+| [`out/order_list_goal1_cu_alloy.csv`](out/order_list_goal1_cu_alloy.csv) and the two like it | each pick's order list with sources |
+| [`out/all_configs.csv.gz`](out/all_configs.csv.gz) | every configuration that passes the safety gate, with all its scores |
+| [`out/summary.json`](out/summary.json) | counts, picks, alternatives and reference points (lowest risk, fastest, cheapest at any risk) |
+| [`out/gate_failures.csv`](out/gate_failures.csv), [`out/option_frequency.csv`](out/option_frequency.csv) | safety-gate failures by rule; how often each option is on a front |
+| [`out/sensitivity_arc_process/`](out/sensitivity_arc_process/), [`out/sensitivity_two_students/`](out/sensitivity_two_students/) | the two sensitivity runs (section 5.6) |
+| [`img/cost_vs_weeks_fronts.png`](img/cost_vs_weeks_fronts.png), [`img/risk_vs_cost_fronts.png`](img/risk_vs_cost_fronts.png) | the fronts drawn |
+
+## 1. Answer first
+
+<!-- BEGIN answer -->
+- **Cheapest dense Cu-alloy wall (goal 1):** pulsed MIG, machine MIG torch, ballscrew XYZ linear-module kit, welding-curtain booth + fume arm with HEPA + local shielding, arc safety kit (`MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE`). About $36,000 expected ($15,500-$80,500), of which $23,000 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.23. Needs a new 208 V circuit: the welder's nameplate input (about 25 A at 208 V, NEC 630.11) is over 1PA-3,5's 16 A continuous.
+  - Lowest-risk dense option within $10,000 of it: `MIGP/MIGWIRE/MIG/LINKIT/DIYBOX/NONE/ARC/HEAT400`. About $40,500 expected ($17,500-$85,000), of which $25,500 is the machine with 10 % contingency and $15,000 facility work and approvals; first wall in 14.8 weeks (9.9-29.5); expected density 99.6 %; risk 0.14.
+  - If Facilities sizes a welder's circuit by its draw at the arc setting the alloy needs (not its nameplate): `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE`. About $32,500 expected ($14,000-$73,500), of which $23,000 is the machine with 10 % contingency and $9,500 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.20. Runs on circuit 1PA-3,5 (2.5 kW of its 3.3 kW), with a receptacle change.
+  - With two students (40 h/week): first wall in 11.5 weeks (5.5-24.0).
+- **Cheapest dense pure-Cu wall (goal 2):** Fronius TPS 4000 CMT TransPuls Synergic, mount for the CMT torch and drive, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, closed-loop torch cooler with air radiator, arc safety kit (`CMT-USED/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE`). About $44,000 expected ($21,500-$94,000), of which $29,000 is the machine with 10 % contingency and $15,000 facility work and approvals; first wall in 15.8 weeks (10.6-31.4); expected density 99.8 %; risk 0.24. Needs a new three-phase circuit (the source is three-phase).
+  - With two students (40 h/week): first wall in 12.5 weeks (6.8-26.0).
+- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`). About $67,000 expected ($34,500-$144,500), of which $51,000 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: 5.0 kW at the wall is over 1PA-3,5's 3.3 kW.
+  - Lowest-risk dense option within $10,000 of it: `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`. About $77,000 expected ($40,000-$160,000), of which $61,000 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 21.7 weeks (14.3-38.5); expected density 99.6 %; risk 0.29.
+  - With two students (40 h/week): first wall in 18.6 weeks (11.6-34.8).
+<!-- END answer -->
+
+What the numbers say:
+
+- **An arc is the cheap way to a dense copper-alloy wall.** Wire-arc walls of nickel-aluminum bronze (NAB) and
+  copper-nickel come out fully dense in the published record (pulsed GMAW and CMT; [`evidence.csv`](evidence.csv)),
+  and a pulsed-MIG welder costs less than any laser that can fuse copper. The arc needs no Class 1 enclosure, no LSO
+  review and no chiller; it does need UV shielding, fume capture at the arc (nickel) and, under NEC 630.11, a circuit
+  sized for the welder's nameplate.
+- **Pure copper is harder.** Arc walls of pure copper use copper welding wire (Cu1897, the CuAg1 class, about 99 %
+  Cu; survey row W01, whose authors call it ERCu). Pulsed MIG reaches about 99 % with local shielding, so the
+  cheapest pure-Cu configurations put the arc in an inert box, and CMT does better. From 99.9 %
+  powder, an IR laser needs 1.9 kW or more to reach 99.5 % (L-rows of the survey); the cheapest powder-fed pure-Cu
+  machine in the model is in `reference_points` of [`out/summary.json`](out/summary.json) and carries a risk near 0.7.
+- **Powder-fed machines that can grade Cu-Ni-Al-Fe-Mn cost about twice as much and take two to three times as long.**
+  The laser, the Class 1 kit, the coaxial head, two feeders, the powder-handling set, the field evaluation and the
+  LSO's review all add up, and so do the build hours of a lab-built feeder.
+- **Facility work is a large share of the cheap picks:** the exhaust tie-in and, for a welder or a laser over 3.3 kW
+  at the wall, a new circuit. Section 4 lists the checks that could take them off.
+- **The UR12e is never on a front.** Depositing from its MiR250 is ruled out by the lab-fit worker (docking error
+  4-26 mm at the nozzle), so the model moves it onto a pedestal; even then the robot guarding, the sharing with other
+  projects and the booth or robot cell it needs cost more than a ballscrew kit.
+- **Against PR 294's LPBF pick** ($75,500 all-in, $85,000 with CB 154's facility work, first E8 bars at 6.7 weeks):
+  the arc picks here cost about half. The weeks are not on the same basis: here every build hour falls on one
+  student at 20 h/week, and approvals come after the build.
+
+## 2. The picks and the Pareto fronts
+
+Each goal's front holds the configurations that no other beats on all four of expected cost, expected weeks, risk and
+density (rounded to $500, 0.25 week, 0.01 risk and 0.05 % before the comparison). The pick is the cheapest
+configuration with expected density of at least 99 % and risk at most 0.4.
+
+<!-- BEGIN picks -->
+| Goal | Pick (cheapest with expected density >= 99 % and risk <= 0.40) | Cost, expected (low-high) | Weeks, expected (low-high) | Density, % | Risk |
+|---|---|---|---|---|---|
+| Goal 1: dense Cu-alloy (NAB) wall | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE` | $36,000 ($15,500-$80,500) | 11.5 (7.5-24.5) | 99.5 | 0.23 |
+| Goal 2: dense pure-Cu wall | `CMT-USED/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE` | $44,000 ($21,500-$94,000) | 15.8 (10.6-31.4) | 99.8 | 0.24 |
+| Goal 3: powder-fed, 2+ feeders (gradients) | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $67,000 ($34,500-$144,500) | 27.9 (18.7-48.4) | 99.5 | 0.38 |
+<!-- END picks -->
+
+<!-- BEGIN stats -->
+622,080 combinations enumerated; 588,330 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 33,750 checked by the safety gate, 24,096 fail it and 9,654 pass. Front sizes: goal 1, 20; goal 2, 23; goal 3, 53.
+<!-- END stats -->
+
+![Expected cost against expected weeks for every configuration that passes the safety gate (gray) and the three fronts colored by expected density; the picks are orange stars](img/cost_vs_weeks_fronts.png)
+
+![Risk against expected cost for the three fronts, colored by expected density; the picks are orange stars](img/risk_vs_cost_fronts.png)
+
+How to read the tables: the configuration is heat source / feed / head / motion / enclosure / cooling / safety /
+preheat, in the option ids of [`options.csv`](options.csv) without their prefix. Cost is machine (with 10 %
+contingency on expected and high) plus facility work and approvals; the low end has no contingency. Weeks run from
+the day the orders go out to the first wall. Risk is the probability of not reaching 99 % density within twice the
+expected weeks (section 5.5). "Circuit" is the facility work the power gate asks for.
+
+### Goal 1: any dense Cu-alloy wall
+
+<!-- BEGIN front-goal1_cu_alloy -->
+20 configurations on the front, all shown, cheapest first (also in [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv)).
+
+| # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE` | $36,000 ($15,500-$80,500) | $23,000 / $13,000 | 11.5 (7.5-24.5) | 99.5 | 0.23 | NEW208 | no (wire) |
+| 2 | `MIGP/MIGWIRE/MIG/LINKIT/DIYBOX/NONE/ARC/NONE` | $37,000 ($16,000-$78,500) | $24,000 / $13,000 | 14.2 (9.5-28.6) | 99.6 | 0.18 | NEW208 | no (wire) |
+| 3 | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/HEAT400` | $39,500 ($17,000-$86,500) | $24,500 / $15,000 | 12.1 (7.9-25.4) | 99.5 | 0.18 | NEW208 | no (wire) |
+| 4 | `MIGP/MIGWIRE/MIG/LINKIT/DIYBOX/NONE/ARC/HEAT400` | $40,500 ($17,500-$85,000) | $25,500 / $15,000 | 14.8 (9.9-29.5) | 99.6 | 0.14 | NEW208 | no (wire) |
+| 5 | `MIGP/MIGWIRE/MIG/LINKIT/SSGLOVEBOX/NONE/ARC/NONE` | $40,500 ($20,000-$81,500) | $27,500 / $13,000 | 13.2 (8.7-27.1) | 99.7 | 0.20 | NEW208 | no (wire) |
+| 6 | `MIGP/MIGWIRE/MIG/LINKIT/SSGLOVEBOX/NONE/ARC/HEAT400` | $44,000 ($21,000-$88,000) | $29,000 / $15,000 | 13.8 (9.2-28.0) | 99.7 | 0.16 | NEW208 | no (wire) |
+| 7 | `MIGP/MIGWIRE/MIG/PRECSTAGE/BOOTH/NONE/ARC/NONE` | $46,000 ($23,500-$104,000) | $33,000 / $13,000 | 11.5 (6.3-24.0) | 99.5 | 0.22 | NEW208 | no (wire) |
+| 8 | `MIGP/MIGWIRE/MIG/PRECSTAGE/DIYBOX/NONE/ARC/NONE` | $47,000 ($24,000-$102,000) | $34,000 / $13,000 | 12.7 (8.3-26.3) | 99.6 | 0.19 | NEW208 | no (wire) |
+| 9 | `MIGP/MIGWIRE/MIG/PRECSTAGE/BOOTH/NONE/ARC/HEAT400` | $49,500 ($24,500-$110,500) | $34,500 / $15,000 | 11.5 (6.8-24.0) | 99.5 | 0.18 | NEW208 | no (wire) |
+| 10 | `MIGP/MIGWIRE/MIG/PRECSTAGE/DIYBOX/NONE/ARC/HEAT400` | $50,500 ($25,000-$108,500) | $35,500 / $15,000 | 13.3 (8.8-27.2) | 99.6 | 0.14 | NEW208 | no (wire) |
+| 11 | `MIGP/MIGWIRE/MIG/PRECSTAGE/SSGLOVEBOX/NONE/ARC/NONE` | $51,000 ($28,000-$105,500) | $38,000 / $13,000 | 11.7 (7.6-24.8) | 99.7 | 0.21 | NEW208 | no (wire) |
+| 12 | `MIGP/MIGWIRE/MIG/PRECSTAGE/SSGLOVEBOX/NONE/ARC/HEAT400` | $54,500 ($29,000-$111,500) | $39,500 / $15,000 | 12.3 (8.1-25.7) | 99.7 | 0.17 | NEW208 | no (wire) |
+| 13 | `MIGP/MIGWIRE/MIG/PRECSTAGE/SSGLOVEBOX/RAD/ARC/HEAT400` | $55,000 ($29,500-$113,000) | $40,000 / $15,000 | 12.5 (8.1-26.0) | 99.7 | 0.16 | NEW208 | no (wire) |
+| 14 | `CMT-NEW/MIGWIRE/CMT/LINKIT/BOOTH/RAD/ARC/NONE` | $63,000 ($40,000-$113,500) | $46,000 / $17,000 | 11.3 (7.8-23.9) | 99.4 | 0.27 | NEW3PH | no (wire) |
+| 15 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/NONE/ARC/NONE` | $68,000 ($36,000-$132,500) | $55,000 / $13,000 | 13.5 (8.3-29.0) | 99.8 | 0.20 | NEW208 | no (wire) |
+| 16 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/NONE/ARC/HEAT400` | $71,500 ($37,000-$138,500) | $56,500 / $15,000 | 13.5 (8.8-29.0) | 99.8 | 0.16 | NEW208 | no (wire) |
+| 17 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/BOOTH/RAD/ARC/NONE` | $73,000 ($47,500-$137,000) | $56,000 / $17,000 | 11.0 (6.7-23.0) | 99.4 | 0.27 | NEW3PH | no (wire) |
+| 18 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/RAD/ARC/NONE` | $76,000 ($51,500-$134,500) | $61,000 / $15,000 | 11.5 (8.0-24.2) | 99.6 | 0.23 | NEW3PH | no (wire) |
+| 19 | `MIGP/MIGWIRE/MIG/LINKIT/GLOVEBOX/NONE/ARC-ROBOT/HEAT400` | $76,500 ($40,000-$145,500) | $61,500 / $15,000 | 13.9 (9.2-29.0) | 99.8 | 0.15 | NEW208 | no (wire) |
+| 20 | `MIGP/MIGWIRE/MIG/PRECSTAGE/GLOVEBOX/PHX/ARC-ROBOT/HEAT400` | $92,000 ($52,000-$175,000) | $77,000 / $15,000 | 13.6 (9.0-29.0) | 99.8 | 0.15 | NEW208 | no (wire) |
+<!-- END front-goal1_cu_alloy -->
+
+### Goal 2: a dense pure-Cu wall
+
+<!-- BEGIN front-goal2_pure_cu -->
+23 configurations on the front, all shown, cheapest first (also in [`out/front_goal2_pure_cu.csv`](out/front_goal2_pure_cu.csv)).
+
+| # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE` | $36,000 ($15,500-$80,500) | $23,000 / $13,000 | 11.5 (7.5-24.5) | 99.0 | 0.57 | NEW208 | no (wire) |
+| 2 | `MIGP/MIGWIRE/MIG/LINKIT/DIYBOX/NONE/ARC/NONE` | $37,000 ($16,000-$78,500) | $24,000 / $13,000 | 14.2 (9.5-28.6) | 99.3 | 0.44 | NEW208 | no (wire) |
+| 3 | `MIGP/MIGWIRE/MIG/LINKIT/SSGLOVEBOX/NONE/ARC/NONE` | $40,500 ($20,000-$81,500) | $27,500 / $13,000 | 13.2 (8.7-27.1) | 99.4 | 0.43 | NEW208 | no (wire) |
+| 4 | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/PHX/ARC/NONE` | $41,000 ($19,500-$86,500) | $28,000 / $13,000 | 12.7 (8.4-26.3) | 99.0 | 0.56 | NEW208 | no (wire) |
+| 5 | `CMT-USED/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE` | $44,000 ($21,500-$94,000) | $29,000 / $15,000 | 15.8 (10.6-31.4) | 99.8 | 0.24 | NEW3PH | no (wire) |
+| 6 | `CMT-USED/MIGWIRE/CMT/LINKIT/BOOTH/RAD/ARC/NONE` | $45,500 ($21,500-$99,500) | $28,500 / $17,000 | 13.1 (8.6-27.4) | 99.5 | 0.33 | NEW3PH | no (wire) |
+| 7 | `MIGP/MIGWIRE/MIG/PRECSTAGE/BOOTH/NONE/ARC/NONE` | $46,000 ($23,500-$104,000) | $33,000 / $13,000 | 11.5 (6.3-24.0) | 99.0 | 0.56 | NEW208 | no (wire) |
+| 8 | `MIGP/MIGWIRE/MIG/PRECSTAGE/DIYBOX/NONE/ARC/NONE` | $47,000 ($24,000-$102,000) | $34,000 / $13,000 | 12.7 (8.3-26.3) | 99.3 | 0.44 | NEW208 | no (wire) |
+| 9 | `CMT-USED/MIGWIRE/CMT/LINKIT/BOOTH/PHX/ARC/NONE` | $48,000 ($24,500-$100,500) | $33,000 / $15,000 | 14.1 (9.5-28.9) | 99.5 | 0.32 | NEW3PH | no (wire) |
+| 10 | `CMT-USED/MIGWIRE/CMT/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $48,000 ($25,500-$97,000) | $33,000 / $15,000 | 14.8 (9.8-29.9) | 99.9 | 0.26 | NEW3PH | no (wire) |
+| 11 | `MIGP/MIGWIRE/MIG/PRECSTAGE/SSGLOVEBOX/NONE/ARC/NONE` | $51,000 ($28,000-$105,500) | $38,000 / $13,000 | 11.7 (7.6-24.8) | 99.4 | 0.43 | NEW208 | no (wire) |
+| 12 | `CMT-USED/MIGWIRE/CMT/PRECSTAGE/DIYBOX/RAD/ARC/NONE` | $54,500 ($29,500-$117,500) | $39,500 / $15,000 | 14.3 (9.4-29.2) | 99.8 | 0.24 | NEW3PH | no (wire) |
+| 13 | `CMT-USED/MIGWIRE/CMT/PRECSTAGE/BOOTH/RAD/ARC/NONE` | $55,500 ($29,500-$123,500) | $38,500 / $17,000 | 12.5 (7.4-26.0) | 99.5 | 0.33 | NEW3PH | no (wire) |
+| 14 | `CMT-USED/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/RAD/ARC/NONE` | $58,000 ($33,000-$120,500) | $43,000 / $15,000 | 13.3 (8.7-27.7) | 99.9 | 0.27 | NEW3PH | no (wire) |
+| 15 | `CMT-NEW/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE` | $61,500 ($39,500-$107,500) | $46,500 / $15,000 | 14.0 (9.8-28.0) | 99.8 | 0.17 | NEW3PH | no (wire) |
+| 16 | `CMT-NEW/MIGWIRE/CMT/LINKIT/BOOTH/RAD/ARC/NONE` | $63,000 ($40,000-$113,500) | $46,000 / $17,000 | 11.3 (7.8-23.9) | 99.5 | 0.27 | NEW3PH | no (wire) |
+| 17 | `CMT-USED/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/PHX/ARC/NONE` | $63,000 ($36,500-$125,500) | $48,000 / $15,000 | 14.3 (9.6-29.2) | 99.9 | 0.26 | NEW3PH | no (wire) |
+| 18 | `CMT-NEW/MIGWIRE/CMT/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $65,500 ($43,500-$110,500) | $50,500 / $15,000 | 13.0 (9.1-26.5) | 99.9 | 0.20 | NEW3PH | no (wire) |
+| 19 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/DIYBOX/RAD/ARC/NONE` | $72,000 ($47,500-$131,500) | $57,000 / $15,000 | 12.5 (8.7-25.8) | 99.8 | 0.18 | NEW3PH | no (wire) |
+| 20 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/BOOTH/RAD/ARC/NONE` | $73,000 ($47,500-$137,000) | $56,000 / $17,000 | 11.0 (6.7-23.0) | 99.5 | 0.27 | NEW3PH | no (wire) |
+| 21 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/DIYBOX/RAD/ARC/HEAT400` | $75,500 ($48,500-$137,500) | $58,500 / $17,000 | 13.1 (9.2-26.6) | 99.8 | 0.17 | NEW3PH | no (wire) |
+| 22 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/RAD/ARC/NONE` | $76,000 ($51,500-$134,500) | $61,000 / $15,000 | 11.5 (8.0-24.2) | 99.9 | 0.21 | NEW3PH | no (wire) |
+| 23 | `CMT-NEW/MIGWIRE/CMT/PRECSTAGE/SSGLOVEBOX/RAD/ARC/HEAT400` | $79,000 ($52,500-$140,500) | $62,000 / $17,000 | 12.1 (8.4-25.1) | 99.9 | 0.20 | NEW3PH | no (wire) |
+<!-- END front-goal2_pure_cu -->
+
+### Goal 3: powder-fed, two or more feeders, for Cu-Ni-Al-Fe-Mn gradients from atomizer powder
+
+<!-- BEGIN front-goal3_powder_gradient -->
+53 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
+
+| # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `IR800AC/POW2LAB/LABNOZ/LINKIT/DIYBOX/RAD/LASER/NONE` | $55,500 ($28,500-$119,000) | $42,500 / $12,500 | 32.7 (21.6-56.5) | 99.0 | 0.67 | 1PA35 | yes, 2 |
+| 2 | `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $58,500 ($30,500-$131,000) | $46,000 / $12,500 | 26.9 (17.8-46.8) | 99.2 | 0.50 | 1PA35 | yes, 2 |
+| 3 | `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $62,000 ($31,500-$137,500) | $47,500 / $14,500 | 27.5 (18.2-47.8) | 99.4 | 0.41 | 1PA35 | yes, 2 |
+| 4 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $62,500 ($34,000-$134,000) | $50,000 / $12,500 | 25.9 (17.0-45.3) | 99.3 | 0.47 | 1PA35 | yes, 2 |
+| 5 | `PTA/POW2LAB/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $65,500 ($33,500-$152,500) | $47,500 / $18,000 | 25.3 (17.3-44.0) | 98.8 | 0.69 | NEW3PH | yes, 2 |
+| 6 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $66,000 ($35,500-$140,500) | $51,500 / $14,500 | 26.5 (17.5-46.2) | 99.5 | 0.40 | 1PA35 | yes, 2 |
+| 7 | `PTA/POW2LAB/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $66,500 ($33,500-$158,500) | $46,500 / $20,000 | 22.6 (15.3-39.9) | 98.7 | 0.71 | NEW3PH | yes, 2 |
+| 8 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $67,000 ($34,500-$144,500) | $51,000 / $16,000 | 27.9 (18.7-48.4) | 99.5 | 0.38 | NEW208 | yes, 2 |
+| 9 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $68,500 ($36,000-$146,500) | $56,000 / $12,500 | 20.7 (13.4-37.0) | 99.3 | 0.38 | 1PA35 | yes, 2 |
+| 10 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $70,500 ($36,000-$150,500) | $52,500 / $18,000 | 28.5 (19.1-49.2) | 99.5 | 0.35 | NEW208 | yes, 2 |
+| 11 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $71,000 ($38,500-$147,500) | $55,000 / $16,000 | 26.9 (17.9-46.9) | 99.6 | 0.39 | NEW208 | yes, 2 |
+| 12 | `IR2000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $71,500 ($38,500-$148,000) | $55,500 / $16,000 | 27.9 (18.7-48.4) | 99.5 | 0.35 | NEW208 | yes, 2 |
+| 13 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $72,000 ($37,000-$152,500) | $57,500 / $14,500 | 21.3 (13.8-38.0) | 99.5 | 0.30 | 1PA35 | yes, 2 |
+| 14 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $72,500 ($39,500-$149,500) | $59,500 / $12,500 | 19.7 (12.6-35.5) | 99.4 | 0.37 | 1PA35 | yes, 2 |
+| 15 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400` | $74,500 ($40,000-$154,000) | $56,500 / $18,000 | 27.5 (18.4-47.8) | 99.6 | 0.36 | NEW208 | yes, 2 |
+| 16 | `IR2000/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $75,000 ($42,000-$151,000) | $59,000 / $16,000 | 26.9 (17.9-46.9) | 99.6 | 0.36 | NEW208 | yes, 2 |
+| 17 | `PTA/POW2/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $75,500 ($39,000-$168,000) | $57,500 / $18,000 | 19.1 (12.9-34.1) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+| 18 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $76,000 ($41,000-$156,000) | $61,000 / $14,500 | 20.3 (13.1-36.5) | 99.6 | 0.30 | 1PA35 | yes, 2 |
+| 19 | `PTA/POW2/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $76,500 ($39,000-$173,500) | $56,500 / $20,000 | 16.4 (10.9-30.1) | 98.8 | 0.65 | NEW3PH | yes, 2 |
+| 20 | `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $77,000 ($40,000-$160,000) | $61,000 / $16,000 | 21.7 (14.3-38.5) | 99.6 | 0.29 | NEW208 | yes, 2 |
+| 21 | `IR800AC/POW2/CNCOAX/PRECSTAGE/DIYBOX/RAD/LASER/NONE` | $78,500 ($43,500-$170,000) | $66,000 / $12,500 | 19.2 (12.2-34.8) | 99.3 | 0.42 | 1PA35 | yes, 2 |
+| 22 | `PTA/POW2/PTA/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $79,500 ($42,500-$171,000) | $61,500 / $18,000 | 18.1 (12.2-32.7) | 99.0 | 0.61 | NEW3PH | yes, 2 |
+| 23 | `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $80,500 ($41,500-$166,000) | $62,500 / $18,000 | 22.3 (14.7-39.5) | 99.6 | 0.25 | NEW208 | yes, 2 |
+| 24 | `IR1500/POW2/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $81,000 ($44,000-$163,000) | $65,000 / $16,000 | 20.7 (13.5-37.0) | 99.7 | 0.30 | NEW208 | yes, 2 |
+| 25 | `IR2000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $81,000 ($44,000-$163,500) | $65,000 / $16,000 | 21.7 (14.3-38.5) | 99.6 | 0.25 | NEW208 | yes, 2 |
+<!-- END front-goal3_powder_gradient -->
+
+## 3. Build plan and order list for each pick
+
+Each plan orders everything on day 0 and builds each part when it arrives (expected lead), earliest first, at 20
+h/week. Commissioning and the approvals that come after the build follow. The order lists, with sources, are in
+`out/order_list_*.csv`.
+
+### Goal 1 pick (the fast track)
+
+<!-- BEGIN plan-goal1_cu_alloy -->
+| Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
+|---|---|---|---|---|---|
+| H-MIGP | Pulsed MIG, 200-250 A class, single-phase 208/240 V | $4,500 ($1,500-$5,000) | 1 | 8 | listing |
+| D-MIG | Machine MIG torch, straight neck, with its mount (pulsed MIG) | $700 ($300-$1,500) | 1 | 8 | estimate |
+| M-LINKIT | Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | estimate |
+| E-BOOTH | Welding-curtain booth + fume arm with HEPA + local shielding (arc only) | $5,500 ($3,000-$12,500) | 2 | 16 | estimate |
+| S-ARC | Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks | $5,000 ($3,000-$7,000) | 2 | 12 | estimate + listing |
+| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | 1 | 30 | estimate |
+| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | 1 | 6 | estimate |
+| X-CONS-WIRE | Consumables to the first wall, wire routes (Cu-alloy wire spools, argon, substrates) | $800 ($300-$1,500) | 1 | 0 | estimate |
+| FW-NEW208 | New 208 V single-phase circuit, 30-50 A, with lockable disconnect | $4,000 ($2,000-$8,000) | 8 | 0 | estimate |
+| FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust | $6,000 ($3,000-$12,000) | 4 | 0 | estimate |
+| AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011) | $6,000 ($2,500-$20,000) | 3 | 0 | estimate |
+
+| Week | What happens |
+|---|---|
+| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | X-GAS (6 h, done); D-MIG (8 h, done); H-MIGP (6 h) |
+| 2 | H-MIGP (2 h, done); X-CONTROLS (18 h) |
+| 3 | X-CONTROLS (12 h, done); S-ARC (8 h) |
+| 4 | S-ARC (4 h, done); E-BOOTH (16 h, done) |
+| 5 | M-LINKIT (20 h) |
+| 6 | M-LINKIT (20 h) |
+| 7 | M-LINKIT (20 h, done) |
+| 9-10 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 11-12 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+<!-- END plan-goal1_cu_alloy -->
+
+### Goal 2 pick (pure Cu)
+
+<!-- BEGIN plan-goal2_pure_cu -->
+| Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
+|---|---|---|---|---|---|
+| H-CMT-USED | Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase) | $9,000 ($5,500-$15,000) | 3 | 16 | used listing (low); estimate (expected, high) |
+| D-CMT | Mount for the CMT torch and drive (the torch comes with the CMT source) | $300 ($100-$800) | 1 | 8 | estimate |
+| M-LINKIT | Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | estimate |
+| E-DIYBOX | DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent) | $6,500 ($4,000-$11,000) | 3 | 70 | estimate |
+| C-RAD | Closed-loop torch cooler with air radiator (no compressor) | $600 ($449-$1,000) | 1 | 4 | listing |
+| S-ARC | Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks | $5,000 ($3,000-$7,000) | 2 | 12 | estimate + listing |
+| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | 1 | 30 | estimate |
+| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | 1 | 6 | estimate |
+| X-CONS-WIRE | Consumables to the first wall, wire routes (Cu-alloy wire spools, argon, substrates) | $800 ($300-$1,500) | 1 | 0 | estimate |
+| FW-NEW3PH | New 3-phase circuit with disconnect (3-phase sources or over 8.3 kVA) | $6,000 ($3,000-$12,000) | 8 | 0 | estimate |
+| FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust | $6,000 ($3,000-$12,000) | 4 | 0 | estimate |
+| AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011) | $6,000 ($2,500-$20,000) | 3 | 0 | estimate |
+
+| Week | What happens |
+|---|---|
+| 0 | Order everything in the order list; Facilities requests for FW-NEW3PH, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | C-RAD (4 h, done); X-GAS (6 h, done); D-CMT (8 h, done); X-CONTROLS (2 h) |
+| 2 | X-CONTROLS (20 h) |
+| 3 | X-CONTROLS (8 h, done); S-ARC (12 h, done) |
+| 4 | H-CMT-USED (16 h, done); M-LINKIT (4 h) |
+| 5 | M-LINKIT (20 h) |
+| 6 | M-LINKIT (20 h) |
+| 7 | M-LINKIT (16 h, done); E-DIYBOX (4 h) |
+| 8 | E-DIYBOX (20 h) |
+| 9 | E-DIYBOX (20 h) |
+| 10 | E-DIYBOX (20 h) |
+| 11 | E-DIYBOX (6 h, done) |
+| 12-14 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 15-16 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+<!-- END plan-goal2_pure_cu -->
+
+### Goal 3 pick (powder-fed, gradients)
+
+<!-- BEGIN plan-goal3_powder_gradient -->
+| Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
+|---|---|---|---|---|---|
+| H-IR1500 | IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled | $4,000 ($1,500-$5,500) | 3 | 6 | listing |
+| F-POW2LAB | Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots) | $3,000 ($1,500-$6,000) | 3 | 120 | estimate |
+| D-CNCOAX | Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle) | $5,000 ($3,000-$15,000) | 5 | 24 | listing (expected); range |
+| M-LINKIT | Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | estimate |
+| E-DIYBOX | DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent) | $6,500 ($4,000-$11,000) | 3 | 70 | estimate |
+| C-PHX | Brazed-plate heat-exchanger loop on building chilled water (no chiller) | $5,000 ($4,000-$5,500) | 4 | 24 | estimate (PR 294) |
+| S-LASER | Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP | $11,000 ($6,500-$15,000) | 2 | 30 | estimate + listing |
+| X-CONTROLS | PC, I/O and wiring between motion, source, feeder and interlocks | $1,000 ($500-$2,500) | 1 | 30 | estimate |
+| X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | 1 | 6 | estimate |
+| X-CONS-POWDER | Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates) | $1,500 ($800-$3,000) | 2 | 0 | estimate |
+| X-POWDER | Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared | $6,500 ($3,500-$24,500) | 2 | 8 | estimate + listing |
+| FW-NEW208 | New 208 V single-phase circuit, 30-50 A, with lockable disconnect | $4,000 ($2,000-$8,000) | 8 | 0 | estimate |
+| FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust | $6,000 ($3,000-$12,000) | 4 | 0 | estimate |
+| AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011) | $6,000 ($2,500-$20,000) | 3 | 0 | estimate |
+
+| Week | What happens |
+|---|---|
+| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | X-GAS (6 h, done); X-CONTROLS (14 h) |
+| 2 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
+| 3 | X-POWDER (4 h, done); S-LASER (16 h) |
+| 4 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
+| 5 | M-LINKIT (20 h) |
+| 6 | M-LINKIT (20 h) |
+| 7 | M-LINKIT (20 h, done) |
+| 8 | E-DIYBOX (20 h) |
+| 9 | E-DIYBOX (20 h) |
+| 10 | E-DIYBOX (20 h) |
+| 11 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
+| 12 | F-POW2LAB (20 h) |
+| 13 | F-POW2LAB (20 h) |
+| 14 | F-POW2LAB (20 h) |
+| 15 | F-POW2LAB (20 h) |
+| 16 | F-POW2LAB (20 h) |
+| 17 | F-POW2LAB (10 h, done); C-PHX (10 h) |
+| 18 | C-PHX (14 h, done); D-CNCOAX (6 h) |
+| 19 | D-CNCOAX (18 h, done) |
+| 20-24 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 25-27 | Approvals after the build (LSO review, field evaluation); first test wall for the record |
+<!-- END plan-goal3_powder_gradient -->
+
+## 4. Risks and fallbacks
+
+| Risk | Check (day 0 unless noted) | Fallback |
+|---|---|---|
+| **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); a 200-250 A pulsed MIG is about 25 A at 208 V (estimate; the TIG 200 A class is 21.9 A), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The `--arc-rule process` run (section 5.6): if Facilities accepts sizing by the draw at the arc setting the alloy needs, the goal 1 pick runs on 1PA-3,5. Otherwise build while the circuit goes in; the 8 expected weeks (estimate) overlap the build. |
+| **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. | Facilities confirms the panel schedule. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate) is already in every configuration the power gate sends there. |
+| **Fume and exhaust.** Arc and laser deposition of Cu-Ni alloys makes nickel fume (NIOSH REL 0.015 mg/m3, safety worker). The model puts an exhaust tie-in (FW-EXHAUST, $3,000-12,000, 2-8 weeks, estimate) in every configuration. | Ask EHS whether a HEPA fume arm may recirculate in CB 154 or must be ducted out. | If recirculation is allowed, FW-EXHAUST drops out of every configuration, about $6,000 off each (estimate). |
+| **Field evaluation and permit.** The safety worker reads the 2024 IFC (enforced in Utah since 2026-07-01), section 319, as putting a lab-built AM machine that uses inert gas or metal powder through a UL 2011 field evaluation and an operational permit ($2,500-20,000, estimate). | Ask the Fire Marshal whether arc wire on argon counts (the model counts it at 50 %). | For lasers and powder it is counted in full, with its weeks after the build. |
+| **Back reflection (IR lasers on copper).** Copper reflects most of a 1070 nm beam; the safety worker estimates about 810 W back at 1 kW. | Ask the laser seller for the source's back-reflection rating; put the photodiode trip in the interlock chain (S-LASER has it). | An anti-back-reflection source (H-IR1000AHR, estimate) or an isolator; risk multipliers in section 5.5. |
+| **Cooling.** Water-cooled lasers and heads run on the plate-heat-exchanger loop on building chilled water (C-PHX, capped at 5.6 kW, from PR 294's cooling study); there is no chiller in the model. | Facilities confirms the chilled-water tap and its spare capacity (PR 294's `day0/chilled-water-questions.md`). | Air-cooled sources (H-IR800AC, H-IPG500AC) and a torch radiator (C-RAD) for the head. |
+| **Small powder lots.** The atomizer makes about 0.5 kg lots (lab-fit worker); commercial feeders have hoppers of liters and a heel that can swallow a lot. | Ask the feeder makers for the smallest workable fill and heel. | The lab-built 2-hopper feeder (F-POW2LAB, 50-200 mL hoppers, estimate) is in the goal 3 picks for this reason. |
+| **Powder size for PTA.** PTA wants coarser powder (about 50-150 µm, routes worker) than the laser routes. | Sieve a test lot from the atomizer. | Laser powder routes. |
+| **Used sources.** A used CMT or IPG source can arrive with faults. | Ask for a power-on video and a return window. | The risk model takes 8 % off the chance of success for a used source (estimate). |
+| **Arc or laser inside a glovebox.** Gloves are not laser barriers, and an arc next to them meets spatter, UV and 3-5 kW of heat in a 0.3 m3 box. | Ask the LSO whether a capped, interlocked glove port is acceptable; ask EHS about an arc in a purge glovebox. | A lab-built sealed chamber (E-DIYCHAMBER) or purge box (E-DIYBOX) with no glove ports. |
+
+## 5. How the model works
+
+### 5.1 Enumeration and compatibility
+
+`pareto.py` takes one option from each of eight areas (heat source, feed, head, motion, enclosure, cooling, safety,
+preheat) and adds the derived lines every machine needs (controls, gas, consumables, the powder-handling set for powder
+routes, visible-light eyewear for blue and green). A configuration is physically incompatible if the feed and head
+don't match the heat source (TIG takes cold wire and a TIG torch; MIG and CMT take their own wire and torch; PTA takes
+powder; lasers take powder through a laser powder head or cold wire through an off-axis wire head), if the head can't
+take the laser's power, if the motion doesn't fit the enclosure, or if a water-cooled source or head has no water loop.
+
+### 5.2 The safety gate (fails closed)
+
+Any requirement not positively met fails the configuration, with its rule:
+
+| Rule | Requirement |
+|---|---|
+| LAS-1 | a laser runs only inside a Class 1 enclosure (CB 154 cannot become a laser-controlled area; safety worker) |
+| LAS-2 | a laser needs the interlock chain, eyewear, and an LSO SOP (S-LASER or S-LASER-ROBOT) |
+| ARC-1 | an arc needs the arc kit: helmets, FR gear, interlock, O2 monitor with argon cut-off |
+| ARC-2 | an arc needs UV shielding and fume capture at the arc (Ni fume) |
+| ROB-1 | a robot carrying a heat source needs guarding (S-*-ROBOT) |
+| ROB-2 | a robot carrying a laser needs the Class 1 robot cell |
+| GAS-1 | every configuration needs an O2 monitor with argon cut-off |
+
+The gate's counts are in [`out/gate_failures.csv`](out/gate_failures.csv).
+
+### 5.3 The power gate and facility work
+
+CB 154 has one 20 A two-pole circuit at 208 V that may be free (1PA-3,5): 16 A continuous, 3.3 kW. A configuration
+whose heat source draws more needs a new 208 V circuit (up to 40 A continuous, 8.3 kW; estimate); a three-phase source
+always needs a new three-phase circuit. Lasers count their nameplate input. Welders count their nameplate I1eff at
+208 V (NEC 630.11) by default; the `--arc-rule process` run counts instead 1.3 times the melt-pool model's fusion
+power, divided by 0.81 (inverter efficiency times power factor, estimate). Auxiliaries (feeders, motion, enclosure,
+cooling, preheat, controls) go on a 120 V receptacle up to 1.92 kW, or a new 120 V circuit. Every configuration also
+gets the exhaust tie-in and the field evaluation (section 4).
+
+### 5.4 Cost and weeks
+
+- **Cost:** the sum of the option lines' low / expected / high, with 10 % contingency on the machine's expected and
+  high (PR 294's practice), plus facility work and approvals, reported apart and in the total.
+- **Weeks:** a list schedule. Everything is ordered on day 0; each part's build hours start when it arrives, earliest
+  first, at 20 h/week of one student (build hours times 0.75 / 1 / 1.5 for low / expected / high, estimate). The
+  machine can't run before the facility work is done. Then commissioning (per heat source, plus 1-4 weeks for a
+  lab-made head, 0.5-2 for a lab-built feeder, a used source or a robot) and the longest approval that comes after the
+  build (LSO, EHS, robot review, field evaluation). Sharing the UR12e adds 1-4 weeks. The plain sum of longest lead,
+  build, commissioning and approvals is also in the fronts (`weeks_sum_exp`).
+
+### 5.5 Density and risk
+
+- **Density:** [`evidence.csv`](evidence.csv) gives a density and spread for each route, alloy class (Cu alloy or
+  pure Cu) and power band, from the survey worker's record of published walls. The melt-pool worker's model gives the
+  power each source needs to fuse NAB (the Cu-alloy goal) or pure Cu onto a wall and onto a thick plate at 10 mm/s
+  ([`inputs/meltpool_fusion_power.csv`](inputs/meltpool_fusion_power.csv)). If the source's power is below the wall
+  value (margin m < 1), the density is capped at 99 - 8(1 - m) with a spread of at least 2 points; for 1 <= m < 1.3 it
+  drops by 1.5(1.3 - m). The atmosphere shifts it (arc evidence is from local shielding, laser evidence from inert
+  cells; shifts in `pareto.py`, estimates), a lab-made head takes 0.2 points and a lab-built feeder 0.1.
+- **Risk** is 1 - P(density >= 99 %) x P(done within twice the expected weeks) x the product of the multipliers
+  below. P(density >= 99 %) is from a normal with the evidence spread; the schedule part is a triangular distribution
+  over the low / expected / high weeks.
+
+| Multiplier on the chance of success (all estimates) | Value |
+|---|---|
+| used source | 0.92 |
+| lab-made head / lab-built feeder | 0.85 / 0.90 |
+| IR back reflection: pure Cu (anti-HR source) / Cu alloy (anti-HR source) | 0.85 (0.95) / 0.97 (0.99) |
+| blue or green back reflection; single-source supply | 0.98; 0.90 |
+| shared robot; powder hoses on the arm | 0.90; 0.95 |
+| new circuit (Facilities' schedule); within 10 % of 1PA-3,5 | 0.92; 0.95 |
+| source can't fuse a thick same-alloy plate (start on steel or preheat) | 0.95 |
+| LSO review; field evaluation | 0.95; 0.95 |
+| laser in a glovebox; arc in a glovebox | 0.95; 0.95 |
+| CNC conversion; heavy head on precision stages | 0.95; 0.95 |
+| heat load over the chilled-water loop's 5.6 kW | 0.90 |
+| `--arc-rule process`: a welder whose nameplate is over 20 A put on 1PA-3,5 | 0.95 |
+
+### 5.6 Sensitivity runs
+
+- `--arc-rule process`: welders' circuits sized by the draw at the needed arc setting instead of the nameplate.
+- `--hours-per-week 40`: two students, or one full time.
+
+Their fronts and picks are in [`out/sensitivity_arc_process/`](out/sensitivity_arc_process/) and
+[`out/sensitivity_two_students/`](out/sensitivity_two_students/); the answer in section 1 quotes them.
+
+## 6. Inputs from the other workers
+
+Read on 2026-12-16 from the other workers' folders of this study (they were still working; section 8 has the
+refresh). Paths are as they will be in the repo.
+
+| Worker | Files read | Used for |
+|---|---|---|
+| survey | `custom-ded/survey/cu-ded-record.csv` (67 published Cu DED results), `component-prices.csv`, `used-market.csv`, `systems.md` | density evidence and DOIs; laser, head, feeder, stage and enclosure prices; used CMT and IPG listings |
+| routes | `custom-ded/routes/routes.csv`, `wall_power.csv`, `wall_power.py` | routes, PTA powder size, wall power of the sources |
+| safety | `custom-ded/safety/controls-cost.csv`, `custom-ded/safety/README.md` | the arc, laser, robot, powder and gas kits; the code status (IFC 2024 section 319); back reflection; Ni fume; the exhaust line |
+| melt pool | `custom-ded/sim/meltpool/process_windows.csv` | fusion power per alloy, source and preheat |
+| lab fit | `custom-ded/lab-fit/robots.md`, `feedstock_use.csv` | the UR12e/MiR250 limits; atomizer lot size; CB 154's circuits |
+| design | `custom-ded/design/parts-for-cad.md` | the design worker's concept (1 kW fiber, coaxial head, two feeders, ballscrew XY + Z, 0.38 m3 chamber) to check the goal 3 options against |
+
+From earlier work: PR 294's facility options and cooling study (branch `claude/desktop-lpbf-fast-track`,
+`desktop-lpbf/pareto/controls/options.csv` and `desktop-lpbf/fast-track/cooling/`) and the DED option survey of
+[PR 245](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/245).
+
+## 7. What is still an estimate
+
+Labeled "estimate" in [`options.csv`](options.csv) (the `status` column) or in `pareto.py`:
+
+- prices: the linear-module kit, a used benchtop CNC, commercial powder feeders and the lab-built one, the Western
+  coaxial head and the lab-made nozzle, the off-axis wire head, the anti-back-reflection premium, the 500 W and 800 W
+  IR sources, the 500 W and 1 kW blue and the 1 kW green sources (quote only), PTA's expected and high, the
+  lab-built box and chamber, controls, gas and consumables;
+- the pulsed MIG's nameplate I1eff (25 A at 208 V);
+- all facility work (circuits, exhaust tie-in) and the field evaluation, and every approval's weeks;
+- build hours, commissioning weeks and the 0.75 / 1 / 1.5 build spread;
+- the density shifts for atmosphere and lab-made parts, and every risk multiplier;
+- the 10 % contingency (PR 294's practice) and the 1.3 process margin over the melt-pool fusion power.
+
+## 8. How to re-run
+
+```bash
+cd custom-ded/fast-track
+python inputs.py --meltpool ../sim/meltpool/process_windows.csv   # options.csv, evidence.csv, inputs/
+python pareto.py --arc-rule process --out sensitivity_arc_process  # sensitivity runs first: the README quotes them
+python pareto.py --hours-per-week 40 --out sensitivity_two_students
+python pareto.py                                                   # fronts, figures, order lists, both READMEs
+```
+
+Each run takes about 10-20 s (numpy, pandas, matplotlib). `pareto.py --max-risk 0.5` changes the picks' risk ceiling.
+Change an option in `inputs.py` (not in `options.csv`, which it overwrites) and re-run.

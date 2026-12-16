@@ -64,10 +64,12 @@ M_CIRCUIT_TIGHT = 0.95           # within 10 % of 1PA-3,5's 16 A
 M_START = 0.95                   # source can't fuse onto a thick same-alloy plate: start on steel or preheat
 M_LSO = 0.95
 M_FIELD = 0.95
-M_GLOVEBOX_LASER = 0.95
+M_GLOVEBOX_LASER = 0.95         # gloves are not laser barriers: capped, interlocked ports; the LSO may still balk
+M_GLOVEBOX_ARC = 0.95           # arc next to glove ports: spatter, UV and the heat of 3-5 kW in a 0.3-0.4 m3 box
 M_CNC = 0.95
 M_STAGE_HEAVY = 0.95
 M_COOL_CAP = 0.90                # heat load above the building loop's 5.6 kW cap
+ALT_BUDGET = 10000.0             # README: the lowest-risk dense option within this much of each pick
 
 SHORT = {"H-": "", "F-": "", "D-": "", "M-": "", "E-": "", "C-": "", "S-": "", "P-": ""}
 
@@ -141,7 +143,9 @@ def compatible(h, f, d, m, e, c):
     if fam == "arc":
         if route == "tig" and not (f.option_id == "F-COLDWIRE" and d.option_id == "D-TIG"):
             return False, "feed/head"
-        if route in ("mig", "cmt") and not (f.option_id == "F-MIGWIRE" and d.option_id == "D-MIG"):
+        if route == "mig" and not (f.option_id == "F-MIGWIRE" and d.option_id == "D-MIG"):
+            return False, "feed/head"
+        if route == "cmt" and not (f.option_id == "F-MIGWIRE" and d.option_id == "D-CMT"):
             return False, "feed/head"
         if route == "pta" and not (f.option_id in POWDER_FEEDS and d.option_id == "D-PTA"):
             return False, "feed/head"
@@ -354,8 +358,11 @@ def evaluate(cfg, opts, ev, mp):
             mul(M_LSO, "LSO")
         if powder or laser:
             mul(M_FIELD, "field evaluation")
-        if laser and e.option_id == "E-GLOVEBOX":
-            mul(M_GLOVEBOX_LASER, "laser in a glovebox")
+        if e.fm.get("gloves"):
+            if laser:
+                mul(M_GLOVEBOX_LASER, "laser in a glovebox")
+            else:
+                mul(M_GLOVEBOX_ARC, "arc in a glovebox")
         if m.option_id == "M-CNCCONV":
             mul(M_CNC, "CNC conversion")
         if m.option_id == "M-PRECSTAGE" and d.fm.get("mass_kg", 0) > 3:
@@ -504,6 +511,19 @@ def run(args):
         ref["goal3_cheapest_powder_fed_any_feeders"] = pick_dict(sub.sort_values("cost_exp_cu_alloy").iloc[0],
                                                                  "cu_alloy")
     summary["reference_points"] = ref
+    # the lowest-risk dense configuration that costs at most ALT_BUDGET more than each pick
+    alt = {}
+    for g, (ac, elig) in goals.items():
+        p = picks[g]
+        if p is None:
+            continue
+        sub = df[elig]
+        sub = sub[(sub[f"density_{ac}"] >= DENSE) & (sub[f"cost_exp_{ac}"] <= p[f"cost_exp_{ac}"] + ALT_BUDGET)]
+        best = sub.sort_values([f"risk_{ac}", f"cost_exp_{ac}"]).iloc[0]
+        if best.config != p.config:
+            alt[g] = pick_dict(best, ac)
+    summary["alternatives"] = alt
+    summary["alternative_budget"] = ALT_BUDGET
     # two students: build hours at 40 h/week instead of 20 (expected weeks only)
     for g, p in summary["picks"].items():
         if p:
@@ -753,7 +773,7 @@ def plan_for(p, ac, opts, g):
             use = min(hours, t[1])
             t[1] -= use
             hours -= use
-            done.append(f"{t[2]} ({use:.0f} h{', done' if t[1] <= 1e-9 else ''})")
+            done.append(f"{t[3]} ({use:.0f} h{', done' if t[1] <= 1e-9 else ''})")
             if hours <= 1e-9:
                 break
         if not done:
@@ -824,15 +844,88 @@ def pareto_readme(opts):
     path.write_text(t)
 
 
+NICE = {"S-ARC": "arc safety kit", "S-LASER": "Class 1 laser kit", "S-ARC-ROBOT": "arc and robot safety kit",
+        "S-LASER-ROBOT": "Class 1 laser and robot safety kit"}
+KEEP_CAPS = {"Chinese", "Western", "IR", "IPG", "DIY", "JPT", "Fronius", "PTA", "CMT", "TIG", "MIG"}
+
+
+def nice(opts, oid):
+    """Short name of an option: its label up to the first colon, comma or parenthesis, in lower case."""
+    if oid in NICE:
+        return NICE[oid]
+    s = re.split(r":|, | \(", opts[oid].label)[0].strip()
+    first = s.split(" ")[0]
+    return s if first in KEEP_CAPS or first.isupper() else s[0].lower() + s[1:]
+
+
+def circuit_words(p, opts):
+    c = p["circuit"]
+    if c == "FW-1PA35":
+        return (f"Runs on circuit 1PA-3,5 ({p['p208_kw']:.1f} kW of its {CIRCUIT_208_KW:.1f} kW), with a receptacle "
+                "change.")
+    if c == "FW-NEW3PH":
+        return "Needs a new three-phase circuit (the source is three-phase)."
+    if opts[p["heat_source"]].tags.get("family") == "arc":
+        return (f"Needs a new 208 V circuit: the welder's nameplate input (about {p['p208_kw'] / 0.208:.0f} A at "
+                f"208 V, NEC 630.11) is over 1PA-3,5's 16 A continuous.")
+    return f"Needs a new 208 V circuit: {p['p208_kw']:.1f} kW at the wall is over 1PA-3,5's {CIRCUIT_208_KW:.1f} kW."
+
+
+def pick_words(p, opts, words=True):
+    parts = [nice(opts, p[k]) for k in ("heat_source", "feed", "head", "motion", "enclosure", "cooling", "safety",
+                                         "preheat") if not (p[k].endswith("-NONE") or p[k] == "F-MIGWIRE")]
+    head = (", ".join(parts) + f" (`{p['config']}`). ") if words else f"`{p['config']}`. "
+    return (head + f"About {money(p['cost_exp'])} expected ({money(p['cost_low'])}-{money(p['cost_high'])}), of "
+            f"which {money(p['cost_machine_exp'])} is the machine with 10 % contingency and "
+            f"{money(p['cost_facility_exp'])} facility work and approvals; first wall in {p['weeks_exp']:.1f} weeks "
+            f"({p['weeks_low']:.1f}-{p['weeks_high']:.1f}); expected density {p['density']:.1f} %; risk "
+            f"{p['risk']:.2f}.")
+
+
+def answer_block(summary, opts):
+    sens = {}
+    for name in ("sensitivity_arc_process", "sensitivity_two_students"):
+        f = HERE / "out" / name / "summary.json"
+        if f.exists():
+            sens[name] = json.loads(f.read_text())
+    title = {"goal1_cu_alloy": "Cheapest dense Cu-alloy wall (goal 1)",
+             "goal2_pure_cu": "Cheapest dense pure-Cu wall (goal 2)",
+             "goal3_powder_gradient": "Cheapest powder-fed machine that can print gradients (goal 3)"}
+    out = []
+    for g, p in summary["picks"].items():
+        if p is None:
+            out.append(f"- **{title[g]}:** nothing reaches {DENSE:g} % with risk <= {summary['max_risk_for_pick']}.")
+            continue
+        out.append(f"- **{title[g]}:** {pick_words(p, opts)} {circuit_words(p, opts)}")
+        a = summary.get("alternatives", {}).get(g)
+        if a:
+            out.append(f"  - Lowest-risk dense option within {money(summary['alternative_budget'])} of it: "
+                       + pick_words(a, opts, words=False))
+        s = sens.get("sensitivity_arc_process", {}).get("picks", {}).get(g)
+        if s and (s["config"] != p["config"] or abs(s["cost_exp"] - p["cost_exp"]) > 1):
+            out.append("  - If Facilities sizes a welder's circuit by its draw at the arc setting the alloy needs "
+                       "(not its nameplate): " + pick_words(s, opts, words=False) + " " + circuit_words(s, opts))
+        s = sens.get("sensitivity_two_students", {}).get("picks", {}).get(g)
+        if s:
+            same = s["config"] == p["config"]
+            out.append(f"  - With two students (40 h/week): "
+                       + (f"first wall in {s['weeks_exp']:.1f} weeks ({s['weeks_low']:.1f}-{s['weeks_high']:.1f})."
+                          if same else pick_words(s, opts, words=False)))
+    return "\n".join(out)
+
+
 def readme_blocks(fronts, picks, summary, opts, plans=None):
-    blocks = {}
+    blocks = {"answer": answer_block(summary, opts)}
     for g, pl in (plans or {}).items():
         blocks[f"plan-{g}"] = plan_md(pl)
     for g, (ac, fr) in fronts.items():
-        blocks[f"front-{g}"] = (f"{len(fr)} configurations on the front; the 25 cheapest are shown (all of them are in "
-                                f"[`out/front_{g}.csv`](out/front_{g}.csv)).\n\n" + front_table(fr, ac, opts))
+        link = f"[`out/front_{g}.csv`](out/front_{g}.csv)"
+        head = (f"{len(fr)} configurations on the front, all shown, cheapest first (also in {link})."
+                if len(fr) <= 25 else
+                f"{len(fr)} configurations on the front; the 25 cheapest are shown, and all of them are in {link}.")
+        blocks[f"front-{g}"] = head + "\n\n" + front_table(fr, ac, opts)
     lines = ["| Goal | Pick (cheapest with expected density >= 99 % and risk <= "
-             f"{summary['max_risk_for_pick']:.0%}) | Cost, expected (low-high) | Weeks, expected (low-high) | "
+             f"{summary['max_risk_for_pick']:.2f}) | Cost, expected (low-high) | Weeks, expected (low-high) | "
              "Density, % | Risk |", "|---|---|---|---|---|---|"]
     for g, p in summary["picks"].items():
         if p is None:
@@ -846,7 +939,8 @@ def readme_blocks(fronts, picks, summary, opts, plans=None):
     blocks["stats"] = (f"{st['enumerated']:,} combinations enumerated; {st['incompatible']:,} physically incompatible "
                        f"(feed, head, cooling or motion and enclosure don't fit); {st['checked']:,} checked by the "
                        f"safety gate, {st['safety_fail']:,} fail it and {st['safety_pass']:,} pass. Front sizes: "
-                       + ", ".join(f"{GOAL_TITLE[g]} {n}" for g, n in summary["front_sizes"].items()) + ".")
+                       + "; ".join(f"goal {i}, {n}" for i, n in enumerate(summary["front_sizes"].values(), 1))
+                       + ".")
     readme = HERE / "README.md"
     if readme.exists():
         t = readme.read_text()
