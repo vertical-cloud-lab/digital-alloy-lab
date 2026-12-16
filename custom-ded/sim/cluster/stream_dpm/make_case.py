@@ -13,8 +13,8 @@ outside it. Box domain 50 x 50 mm from the substrate (z = 0) to the exit plane, 
 Powder: the lab C63000 atomizer PSD (custom-ded/lab-fit/feedstock.md, D10/D50/D90 = 45.8/103.7/208.5 um by
 mass) as a split lognormal sieved to 45-150 um, given to OpenFOAM as a mass (volume) distribution with
 parcelBasisType mass, so every parcel carries the same mass. Parcels leave the channels at 0.34 x the gas speed
-(the runner model's channel-drag result, estimate) along the jet axis with no extra divergence, so the CFD's
-spread comes from drag and the stochastic RAS dispersion only (a test of the runner's 2.1 deg exit divergence).
+(the fast model's channel-drag result, estimate) along the jet axis with no extra divergence, so the CFD's
+spread comes from drag and the stochastic RAS dispersion only (a test of the fast model's 2.1 deg exit divergence).
 
 Outputs: particleCollector rings at 12 planes (radial mass profile -> D86 waist and focus) and the impacts on
 the substrate (patchPostProcessing -> catchment); post.py turns them into waist, focus and catchment.
@@ -43,8 +43,8 @@ CORE = 9e-3  # half-width of the uniform-cell core
 FEED = 5.0 / 60e3  # powder feed, kg/s (5 g/min, the design point)
 RHO_P = 7580.0  # C63000/NAB density, kg/m3 (Copper Development Association data sheet)
 RHO_G, NU_G = 1.41, 1.58e-5  # argon at 86 kPa, 20 C (ideal gas; mu = 2.23e-5 Pa s)
-ACT_PER_STD = 101.325 / 86.0  # standard (20 C, 101.325 kPa) to actual litres at the lab
-U0_RATIO = 0.34  # particle exit speed / gas speed in the channel (runner model, estimate)
+ACT_PER_STD = 101.325 / 86.0  # standard (20 C, 101.325 kPa) to actual liters at the lab
+U0_RATIO = 0.34  # particle exit speed / gas speed in the channel (fast model ../../stream-gas, estimate)
 PSD = (45.8e-6, 103.7e-6, 208.5e-6)  # D10, D50, D90 by mass (lab C63000 fit)
 SIEVE = (45e-6, 150e-6)
 MESH_H = {"coarse": 0.28e-3, "medium": 0.20e-3, "fine": 0.15e-3, "smoke": 0.6e-3}  # smoke: local test only

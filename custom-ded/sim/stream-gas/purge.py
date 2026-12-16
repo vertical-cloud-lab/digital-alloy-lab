@@ -22,7 +22,7 @@ from scipy.linalg import expm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P_LAB = 86.0e3  # Pa, Provo (estimate, standard atmosphere at about 1,400 m)
-ACT_PER_STD = 101.325e3 / P_LAB  # actual litres at the lab (20 C) per standard litre (20 C, 1 atm)
+ACT_PER_STD = 101.325e3 / P_LAB  # actual liters at the lab (20 C) per standard liter (20 C, 1 atm)
 C0 = 209_460.0  # ppm O2 in air
 SUPPLY = {"welding grade 99.996 % (5 ppm O2, estimate)": 5.0, "UHP 99.999 % (1 ppm O2, estimate)": 1.0}
 V_TASK = 0.40  # m3, the task's chamber

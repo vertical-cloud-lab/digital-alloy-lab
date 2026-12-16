@@ -5,20 +5,21 @@
     python make_deck.py --list
     python make_deck.py --post /path/W01/mech.dat    # plate bow from the bottom center line
 
-Sequential analysis, the same idealization as ../../wall (plane-stress runner):
+Sequential analysis, the same idealization as ../../wall (the 2D fast model):
 1. heat.inp, *HEAT TRANSFER: wall elements removed at the start and added a layer at a time
    (*MODEL CHANGE, TYPE=ELEMENT, ADD) in 10 mm segments, each heated for 1 s by the absorbed power as a
-   uniform body flux (the runner's segmented moving source, alternating direction), then a 5 s dwell;
+   uniform body flux (the fast model's segmented moving source, alternating direction), then a 5 s dwell;
    convection (15 W/m2 K) and radiation on exposed faces, the plate bottom to the heater at the preheat
    through 300 W/m2 K (all three as in ../../wall/thermal.py); latent heat as an apparent heat capacity.
 2. mech.inp, *STATIC with nonlinear geometry off: reads the nodal temperatures at the end of each heat step
    (*TEMPERATURE, FILE=heat.frd, BSTEP); each segment is added strain-free one step after it was heated, at its
-   end-of-heating temperature (the runner's "born at end of pass" choice; ADD=STRAIN FREE needs CalculiX
+   end-of-heating temperature (the fast model's "born at snapshot" variant; ADD=STRAIN FREE needs CalculiX
    2.19 or later); J2 plasticity with linear hardening, all properties from ../../wall/props.py.
-   Supports: free plate (three-point support) or clamped at |x| >= 65 mm then released (the runner's cases).
+   Supports: free plate (three-point support) or clamped at |x| >= 65 mm then released (the fast model's cases).
 
-Untested here: CalculiX is not installed on the runner that wrote this. Check the first two layers with a
-short deck (--layers 2) before a full run (README).
+Tested only on a one-layer deck (CalculiX 2.21, one core): it coupled correctly but was not run to the end, and
+the 80-layer decks were not run. Check the first two layers with a short deck (--layers 2) before a full run
+(README).
 """
 from __future__ import annotations
 
@@ -224,7 +225,7 @@ def make(case_id, out, layers=N_LAYERS, nseg=6):
         film = ["*FILM, OP=NEW"] + [f"{n_}, F{f_}, 20., {H_CONV}" for n_, f_ in free]
         film += [f"PBOT, F1, {T_pre}, {H_CONTACT}"]
         rad = ["*RADIATE, OP=NEW"] + [f"{n_}, R{f_}, 20., {eps}" for n_, f_ in free]
-        order = range(nseg) if L % 2 == 0 else range(nseg - 1, -1, -1)  # bidirectional travel, as the runner
+        order = range(nseg) if L % 2 == 0 else range(nseg - 1, -1, -1)  # bidirectional travel, as the fast model
         parts = [(f"L{L + 1:03d}S{sg + 1:02d}", t_pass / nseg) for sg in order] + [(None, p["dwell"])]
         for seg, dur in parts:
             step += 1
@@ -245,7 +246,7 @@ def make(case_id, out, layers=N_LAYERS, nseg=6):
                 mech += ["*MODEL CHANGE, TYPE=ELEMENT, ADD=STRAIN FREE", pending]
             pending = seg
             mech += [f"*TEMPERATURE, FILE=heat.frd, BSTEP={step}", "*NODE PRINT, NSET=BOTLINE", "U", "*END STEP"]
-    # cool-down to the preheat (600 s, as the runner), then to room temperature and release
+    # cool-down to the preheat (600 s, as the fast model), then to room temperature and release
     step += 1
     heat += ["** cool-down", "*STEP, INC=10000", "*HEAT TRANSFER", "1., 600., 1e-4, 60."] + film + rad + \
         ["*DFLUX, OP=NEW", "*NODE FILE, FREQUENCY=100000", "NT", "*END STEP"]
@@ -290,7 +291,7 @@ if __name__ == "__main__":
     ap.add_argument("case_id", nargs="?")
     ap.add_argument("--out")
     ap.add_argument("--layers", type=int, default=N_LAYERS)
-    ap.add_argument("--segments", type=int, default=6, help="heated segments per layer (6 = 10 mm, as the runner)")
+    ap.add_argument("--segments", type=int, default=6, help="heated segments per layer (6 = 10 mm, as the fast model)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--post")
     ap.add_argument("--mesh-inp", help="mesh.inp next to the .dat, for node x positions (default: same folder)")

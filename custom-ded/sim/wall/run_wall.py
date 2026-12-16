@@ -85,24 +85,23 @@ def main_specs():
 
 
 def extra_specs():
-    """Sensitivities sized to run in about 25 min on 2 cores (the full-height 80-layer wall unless noted)."""
+    """Sensitivities sized to run in about 30 min on 2 cores (the full-height 80-layer wall unless noted)."""
     s = []
-    for m in ("NAB", "Cu"):
-        for d in (0.0, 20.0):
-            s.append((m, 25.0, f"dwell{int(d)}", dict(dwell=d), FREE))
-    # contact conductance to the heater: thermal only (interlayer temperature)
-    s.append(("NAB", 25.0, "hc100", dict(h_contact=100.0), {}))
-    s.append(("NAB", 25.0, "hc1000", dict(h_contact=1000.0), {}))
-    s.append(("Cu", 400.0, "hc100", dict(h_contact=100.0), {}))
-    s.append(("NAB", 25.0, "variants", {}, {
-        "free_sy450": dict(support="free", sy_scale=450 / 262),
-        "free_born_at_snapshot": dict(support="free", born_at_solidus=False),
-        "free_remelt": dict(support="free", remelt_below=True),
-    }))
     # resolution checks on a 20-layer (10 mm) wall: base, half the time step, half the wall cell, twice the increments
     for tag, kw in (("conv_base", {}), ("conv_fine_time", dict(seg_len=5e-3, sub_per_seg=4)),
                     ("conv_fine_mesh", dict(dx_wall=0.5e-3)), ("conv_mid_incr", dict(snap_mid=True))):
         s.append(("NAB", 25.0, tag, dict(n_layers=20, **kw), FREE))
+    for m in ("NAB", "Cu"):
+        for d in (0.0, 20.0):
+            s.append((m, 25.0, f"dwell{int(d)}", dict(dwell=d), FREE))
+    s.append(("NAB", 25.0, "variants", {}, {
+        "free_sy450": dict(support="free", sy_scale=450 / 262),
+        "free_born_at_snapshot": dict(support="free", born_at_solidus=False),
+    }))
+    # contact conductance to the heater: thermal only (interlayer temperature)
+    s.append(("NAB", 25.0, "hc100", dict(h_contact=100.0), {}))
+    s.append(("NAB", 25.0, "hc1000", dict(h_contact=1000.0), {}))
+    s.append(("Cu", 400.0, "hc100", dict(h_contact=100.0), {}))
     return s
 
 

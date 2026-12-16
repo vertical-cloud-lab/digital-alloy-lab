@@ -7,7 +7,45 @@ lab's 86 kPa (Provo, about 1,400 m; estimate) inside the scripts.
 
 ## Answers first
 
-<!--STREAM-ANSWER-->
+**Powder stream** ([`stream.py`](stream.py), [`run_stream.py`](run_stream.py),
+[`figures/stream_waist.png`](figures/stream_waist.png), [`figures/stream_catchment.png`](figures/stream_catchment.png)).
+The lab's C63000 powder is sieved to 45-150 µm. The 4-jet head has an estimated geometry: four 1.2 mm jets at 27.5°,
+meeting 14 mm below the exit.
+
+| Head | Carrier (L/min) | Waist D86 (mm) | Focus below exit (mm) | Caught by a 1 / 2 / 3 mm pool at the focus | at ±1 mm standoff error | at ±2 mm |
+|---|---|---|---|---|---|---|
+| 4-jet | 3 | 2.63 | 14.0 | 26 / 69 / 93% | 20 / 59-60 / 87% | 8-11 / 34-40 / 68-70% |
+| 4-jet | 4.5 | 2.65 | 13.9 | 26 / 68 / 92% | 20 / 58-60 / 85-87% | 9-10 / 35-37 / 67-69% |
+| 4-jet | 6 | 2.66 | 13.9 | 25 / 68 / 92% | 19-20 / 57-60 / 85-87% | 9-10 / 36 / 66-69% |
+| annular (0.6 mm slit) | 3 | 4.64 | 15.0 | 9 / 32 / 57% | 7-10 / 27-34 / 50-59% | 5-10 / 19-33 / 39-58% |
+| annular | 6 | 4.89 | 13.9 | 9 / 30 / 54% | 8 / 28 / 52% | 6-7 / 22-24 / 44-45% |
+
+- **The 4-jet waist is about 2.6 mm wide, and that does not change with carrier flow or particle size**
+  (2.62-2.71 mm from the 45-63 µm to the 125-150 µm cut). The particles are heavy enough to fly almost
+  ballistically from the jet exits: shield flow (5-15 L/min), turbulence and how the jets' gas fields are combined
+  change the waist by under 2%.
+- **What sets the waist is the spread of directions at the jet exits.** It is 2.1° rms for Fraunhofer's precision
+  3-jet nozzle (measured). At 1.5° the waist would be 2.1 mm (84% caught by a 2 mm pool), and at 3.5° it would be
+  4.1 mm (39%). An unbranded head's divergence is unknown. The annular slit, calibrated on two Precitec nozzles,
+  spreads 4.6°, and that is why it catches less than half as much.
+- **Standoff tolerance:** a 2 mm pool catches 68% at the focus, 58-60% at ±1 mm and 35-37% at ±2 mm.
+- **Laser attenuation by the powder** (Beer-Lambert): 1.5-1.7% of the beam at 5 g/min and 3.0-3.4% at 10 g/min
+  (4-jet, 4.5 L/min; 2.3% at 5 g/min with a 3 L/min carrier).
+- **In-flight heating at 1 kW is small in the IR:** particles arrive at a mean of 39-119 °C at 1070 nm (Cu, NAB
+  and CuNi, polished to oxidized). At 450 nm they arrive at 212-314 °C, and 10-27% pass 500 °C. None melt.
+  Blue light therefore preheats the powder by 10-17% of the enthalpy it needs to melt, and IR does essentially
+  nothing.
+- **Decisions this affects:**
+  1. **Powder efficiency and feed rate.** A 2 x 0.5 mm bead at 10 mm/s deposits 4.6 g/min of NAB. At best 68% of
+     the feed lands in a 2 mm pool, and Donadello's measured capture was well below the geometric catchment, so
+     plan on at least 7 g/min of feed and 30-50% overspray to recover.
+  2. **Height control.** Keep the standoff within ±1 mm, either by measuring layer height or with a closed-loop
+     Z: beyond that the catchment falls fast.
+  3. **Nozzle.** Prefer discrete jets over an annular slit for 2 mm beads.
+  4. **Measure before trusting these numbers.** Shoot powder at a slide at a few heights, or film it with a laser
+     sheet, to get the lab head's real divergence. It moves the waist from 2.1 to 4.1 mm.
+
+
 
 **Oxygen at the melt pool** ([`shield.py`](shield.py), [`run_shield.py`](run_shield.py),
 [`figures/shield_o2.png`](figures/shield_o2.png)). With the lab's 4-jet head at 14 mm standoff:
@@ -79,7 +117,72 @@ The well-mixed values match the design's `gas_budget.py` (19 and 24 min, 1.9 and
 
 ## 1. Powder stream
 
-<!--STREAM-BODY-->
+**Method** ([`stream.py`](stream.py)).
+
+- **Gas:** each carrier jet and the central jet is a self-similar round turbulent jet (Pope, *Turbulent Flows*,
+  2000):
+  - centerline speed U_c = U_0 min(1, 5.8 d/s);
+  - half-width 0.094 s, with a Gaussian profile;
+  - turbulence u' = 0.25 U_c and an integral scale of 0.4 half-widths.
+
+  Overlapping jets add by momentum flux (Reichardt's superposition). Adding velocities instead, or keeping only
+  the fastest jet, is run as a bound. The gas is argon at 86 kPa and 20 °C.
+- **Particles:**
+  - drawn by mass from a split lognormal through the lab C63000 lot (D10/D50/D90 = 45.8/103.7/208.5 µm,
+    [`../../lab-fit/feedstock.md`](../../lab-fit/feedstock.md)) and truncated to 45-150 µm;
+  - accelerated along a 40 mm channel by 1D drag from the hose speed;
+  - leaving each jet with a Gaussian spread of direction (2.1° rms per axis for discrete jets, from Donadello's
+    measured 6° half-angle holding 98%; 4.6° for an annular slit, calibrated below);
+  - moved under Schiller-Naumann drag and gravity with an exponential integrator, and dispersed by a discrete
+    random walk in the jet turbulence.
+- **Outputs:**
+  - waist: the D86 diameter (86% of the mass, the 1/e² equivalent) at 0.25 mm planes;
+  - catchment: the mass fraction inside a centered circle on the plane of the work surface;
+  - attenuation: Beer-Lambert with extinction efficiency 1 through a Gaussian beam (1.5 mm at the work plane,
+    converging, estimate), counting only the powder above the work surface;
+  - heating: lumped, through the alloy's enthalpy (from [`../wall/props.py`](../wall/props.py)), with particle
+    absorptances for polished and oxidized surfaces taken from the melt-pool study (estimates for CuNi and NAB).
+
+**Validation.**
+
+| Case | Model | Measured | Error |
+|---|---|---|---|
+| Precitec annular No. 1 (Doubenskaia et al. 2021, doi:10.1016/j.surfcoat.2020.126672, tabulated in Liu et al. 2021, doi:10.3390/cryst11111306), uncalibrated 2.1° | waist 1.74 mm, focus 9.59 mm | waist 3.4 ± 0.3 mm, focus 9.1 ± 0.3 mm | waist -49%, focus +0.5 mm |
+| Precitec No. 2, uncalibrated | waist 1.93 mm, focus 9.54 mm | 3.9 ± 0.3 mm, 9.3 ± 0.3 mm | waist -50%, focus +0.2 mm |
+| No. 1 with the slit divergence calibrated to 4.6° | 3.40 mm, 9.09 mm | 3.4 mm, 9.1 mm | fitted |
+| **No. 2, held out, 4.6°** | **3.79 mm, 9.14 mm** | **3.9 ± 0.3 mm, 9.3 ± 0.3 mm** | **-2.7%, -0.16 mm** |
+| Fraunhofer ILT 3-jet (Donadello et al. 2022, doi:10.1016/j.optlaseng.2021.106817), 2.1°: catchment at 12 mm in a 1.2 / 1.5 / 2.0 mm circle | 34 / 47 / 68% | capture efficiency ≤ 25% in the first layers, then 5-15% | model above measured, as a geometric upper bound must be |
+
+The Precitec ring radius is ambiguous in the source: reading it as the outer edge of the slit puts the focus 2.1 and
+2.8 mm too low, so the inner reading is used. The annular divergence is fitted on one nozzle and passes on the
+other. The discrete-jet divergence is Donadello's own measurement, but the 3-jet comparison only bounds the result,
+because capture efficiency also counts particles that hit the pool and bounce. Ferreira et al. 2020 (Metals 10:667,
+doi:10.3390/met10050667) saw a stronger carrier raise the focus of an annular nozzle by 1.5 mm for +4 L/min. The
+model's annular focus moves the same way: up by 1.1 mm from 3 to 6 L/min.
+
+**Convergence** (4-jet, 4.5 L/min):
+
+| Check | Waist | Catchment |
+|---|---|---|
+| 40,000 particles instead of 20,000 | 2.660 vs 2.650 mm | 0.681 vs 0.680 (2 mm pool) |
+| 5 µs time step instead of 10 µs | 2.654 mm | 0.684 |
+| A second random seed | 2.665 mm | 0.675 |
+
+The statistical noise is about ±0.01 mm on the waist and ±0.01 on the catchment.
+
+**Uncertainty.**
+
+- **Exit divergence:** the largest unknown. It moves the waist 2.1-4.1 mm (1.5-3.5°) and the 2 mm-pool catchment
+  84-39%.
+- **Head geometry:** jet angle, bore and apex height are estimates. A 12 or 16 mm apex gives a 2.37 or 2.95 mm waist.
+- **Particle shape:** the particles are taken as spheres. Satellites and irregular shapes raise the divergence.
+- **Absorptances:** the heating numbers scale linearly with them.
+- **Scope:** wall bounce and powder-gas coupling are not modeled. At 5-10 g/min the powder's mass flow is
+  0.7-1.3x the carrier gas's, so in reality the powder slows the carrier jets. That lowers the particle speeds
+  but changes the nearly ballistic waist little (estimate). The cluster runs in [`../cluster`](../cluster)
+  include the coupling.
+- **Use:** the catchment is a geometric upper bound on powder efficiency.
+
 
 ## 2. Shielding gas: method, validation, uncertainty
 
@@ -148,7 +251,7 @@ thermal plumes and the moving head are not modeled, and each of them makes open-
 ```bash
 python run_shield.py    # < 10 s, writes out/shield.json and figures/shield_o2.png
 python purge.py         # < 5 s, writes out/purge.json
-python run_stream.py    # see section 1 for run time; writes out/stream_results.json and figures/stream_*.png
+python run_stream.py    # 16 min on one core (20,000 particles per run, 32 runs); out/stream_results.json, figures/stream_*.png
 ```
 
 Python 3.12 with numpy, scipy and matplotlib. All runs are single core.

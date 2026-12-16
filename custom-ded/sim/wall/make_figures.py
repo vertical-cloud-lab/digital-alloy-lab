@@ -60,10 +60,15 @@ def fig_interlayer(R):
         ax.set_xlabel("Layer (0.5 mm each)")
         ax.legend(fontsize=7, loc="upper left")
     axs[0].set_ylabel("Interlayer temperature (°C)\n(top layer mean, start of next pass)")
-    fig.suptitle("60 x 2 mm wall, 10 mm/s, 5 s dwell at each end unless noted (model)", fontsize=9, color=TXT2)
+    fig.suptitle("60 x 2 mm wall, 10 mm/s, 5 s dwell after each pass unless noted (model)", fontsize=9, color=TXT2)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "wall_interlayer.png"), dpi=130)
     plt.close(fig)
+
+
+def anomalous(mf):
+    """Free-plate profile with interior points well above the end supports: unconverged plasticity (Cu, 25 C)."""
+    return max(mf["defl_um"]) / 1e3 > 0.2 * mf["bow_mm"]
 
 
 def fig_bow(R):
@@ -73,15 +78,21 @@ def fig_bow(R):
     ax = axs[0]
     w = 0.26
     for j, T in enumerate(PRE):
-        xs, free, clamp = [], [], []
+        xs, free, clamp, bad = [], [], [], []
         for i, (m, _) in enumerate(ALLOYS):
             r = R.get(f"{m}_T{T}")
             if not r:
                 continue
             xs.append(i + (j - 1) * w)
-            free.append(r["mech"]["free"]["bow_mm"])
+            mf = r["mech"]["free"]
+            free.append(mf["bow_mm"])
+            bad.append(anomalous(mf))
             clamp.append(r["mech"].get("clamped", {}).get("bow_mm", np.nan))
-        ax.bar(xs, free, w * 0.92, color=COL[T], label=f"{T} °C, free plate")
+        ok = [not b for b in bad]
+        ax.bar(np.array(xs)[ok], np.array(free)[ok], w * 0.92, color=COL[T], label=f"{T} °C, free plate")
+        if any(bad):
+            ax.bar(np.array(xs)[bad], np.array(free)[bad], w * 0.92, color="white", edgecolor=COL[T], hatch="///",
+                   label="free, not converged (excluded)")
         ax.scatter(xs, clamp, marker="D", s=26, color=TXT, zorder=3, label="clamped, then released" if j == 0 else None)
     yb = {e["mat"]: e["bow_mm"] for e in vm.get("yield_bound", [])}
     for i, (m, _) in enumerate(ALLOYS):
@@ -90,11 +101,11 @@ def fig_bow(R):
                       label="beam estimate, wall at yield" if i == 0 else None)
     ax.set_xticks(range(3), [n for _, n in ALLOYS])
     ax.set_ylabel("Plate bow over 150 mm (mm)")
-    ax.legend(fontsize=7, loc="upper right")
+    ax.legend(fontsize=7, loc="upper left", scatterpoints=1)
     ax.set_title("Bow of the 10 mm plate after cooling to 20 °C", fontsize=9, color=TXT)
     ax = axs[1]
     for i, (m, name) in enumerate(ALLOYS):
-        r = R.get(f"{m}_T25")
+        r = R.get(f"{m}_T200")
         if not r:
             continue
         mf = r["mech"]["free"]
@@ -102,7 +113,7 @@ def fig_bow(R):
                 ls=["-", "--", ":"][i], label=name)
     ax.set_xlabel("Position along plate (mm)")
     ax.set_ylabel("Plate bottom deflection (mm)\n(relative to a line through the ends)")
-    ax.set_title("Bow shape, 25 °C plate, free", fontsize=9, color=TXT)
+    ax.set_title("Bow shape, 200 °C plate, free", fontsize=9, color=TXT)
     ax.legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "wall_bow.png"), dpi=130)
