@@ -1,0 +1,113 @@
+build,key,name,route_mm,need_mm,extra_mm,fixed,stock_mm
+S1,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+S1,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+S1,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+S1,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+S1,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+S1,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+S1,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+S1,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+S2,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+S2,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+S2,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+S2,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+S2,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+S2,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+S2,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+S2,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+S2,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+S2,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+S2,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+S2,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",438,760,0,False,5000
+S2,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",438,760,0,False,5000
+FT-0,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+FT-0,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+FT-0,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+FT-0,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+FT-0,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+FT-0,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+FT-0,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+FT-0,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+FT-0,eth,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",234,545,0,False,2000
+FT-0,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+FT-0,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+FT-0,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+FT-0,heater,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,1195,1555,0,False,3000
+FT-0,heater,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",677,1011,0,False,3000
+FT-0,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",438,1285,499,False,5000
+FT-0,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",438,1258,474,False,5000
+FT-1/t3,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+FT-1/t3,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+FT-1/t3,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+FT-1/t3,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+FT-1/t3,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+FT-1/t3,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+FT-1/t3,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+FT-1/t3,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+FT-1/t3,eth,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",234,545,0,False,2000
+FT-1/t3,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+FT-1/t3,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+FT-1/t3,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+FT-1/t3,heater,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,1194,1553,0,False,3000
+FT-1/t3,heater,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",677,1011,0,False,3000
+FT-1/t3,fan,"Fan cable, 2 x 0.5 mm2",599,928,0,False,2000
+FT-1/t3,zaber48,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",1191,1514,250,True,1800
+FT-1/t3,zaber_ac,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",210,221,0,True,1800
+FT-1/t3,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",438,1285,499,False,5000
+FT-1/t3,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",438,1258,474,False,5000
+FT-1/d40,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+FT-1/d40,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+FT-1/d40,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+FT-1/d40,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+FT-1/d40,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+FT-1/d40,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+FT-1/d40,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+FT-1/d40,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+FT-1/d40,eth,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",234,545,0,False,2000
+FT-1/d40,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+FT-1/d40,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+FT-1/d40,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+FT-1/d40,heater,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,1194,1553,0,False,3000
+FT-1/d40,heater,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",677,1011,0,False,3000
+FT-1/d40,fan,"Fan cable, 2 x 0.5 mm2",599,928,0,False,2000
+FT-1/d40,zaber48,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",1191,1514,250,True,1800
+FT-1/d40,zaber_ac,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",210,221,0,True,1800
+FT-1/d40,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",438,1285,499,False,5000
+FT-1/d40,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",438,1258,474,False,5000
+FT-1/d25,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2048,2450,0,False,3000
+FT-1/d25,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1774,2163,0,False,3000
+FT-1/d25,hose,"Head cooling water in hose, Ø6 PU (L7)",1560,1937,0,False,3000
+FT-1/d25,hose,"Head cooling water out hose, Ø6 PU (L7)",1520,1896,0,False,3000
+FT-1/d25,hose,"Head purge air hose, Ø6 PU (L7)",1564,1942,0,False,3000
+FT-1/d25,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+FT-1/d25,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+FT-1/d25,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+FT-1/d25,eth,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",234,545,0,False,2000
+FT-1/d25,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+FT-1/d25,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+FT-1/d25,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+FT-1/d25,heater,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,1194,1553,0,False,3000
+FT-1/d25,heater,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",677,1011,0,False,3000
+FT-1/d25,fan,"Fan cable, 2 x 0.5 mm2",599,928,0,False,2000
+FT-1/d25,zaber48,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",1191,1514,250,True,1800
+FT-1/d25,zaber_ac,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",210,221,0,True,1800
+FT-1/d25,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",438,1285,499,False,5000
+FT-1/d25,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",438,1258,474,False,5000
+FT-1V,xy2,"XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",2062,2466,0,False,3000
+FT-1V,pm15,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",1789,2179,0,False,3000
+FT-1V,hose,"Head cooling water in hose, Ø6 PU (L7)",1574,1953,0,False,3000
+FT-1V,hose,"Head cooling water out hose, Ø6 PU (L7)",1535,1911,0,False,3000
+FT-1V,hose,"Head purge air hose, Ø6 PU (L7)",1579,1958,0,False,3000
+FT-1V,laser,"Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",1120,1476,0,False,2000
+FT-1V,mains_pc,"Mains cord to the PC (IEC C13, 18 AWG)",387,707,0,False,1800
+FT-1V,mains_cab,"Mains cord into the cabinet (14 AWG SJOOW, 3 conductors)",655,988,0,False,3000
+FT-1V,eth,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",234,545,0,False,2000
+FT-1V,station,"Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",1307,1672,0,False,2000
+FT-1V,stack,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",1047,1399,0,False,2000
+FT-1V,interlock,"Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",1176,1535,0,False,3000
+FT-1V,heater,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,1194,1553,0,False,3000
+FT-1V,fan,"Fan cable, 2 x 0.5 mm2",618,949,0,False,2000
+FT-1V,zaber48,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",1191,1514,250,True,1800
+FT-1V,zaber_ac,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",210,221,0,True,1800
+FT-1V,tc_ext,"Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",539,1390,499,False,5000
+FT-1V,tc_ext,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",539,1364,474,False,5000
