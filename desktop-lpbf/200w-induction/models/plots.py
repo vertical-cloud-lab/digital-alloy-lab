@@ -250,7 +250,106 @@ def kou_cutoff():
     plt.close(fig)
 
 
+ALLOY_ORDER = [("AlSi10Mg", "AlSi10Mg"), ("Al-Mg (5083, for Al-Mg-Sc-Zr)", "Al-Mg (5083)"), ("2024", "2024"),
+               ("7075", "7075"), ("6061", "6061"), ("Al-Ce (Al-10Ce, estimate)", "Al-Ce (est.)"),
+               ("Al-Fe (Al-2Fe, estimate)", "Al-Fe (est.)"), ("1100 (pure Al)", "1100 pure Al")]
+
+
+def single_layer_grid():
+    """Which alloys one 30 um powder layer opens on a hot block at 174 W, and at what scan rate (Ke <= 12)."""
+    w = pd.read_csv(OUT / "windows_hot_layers.csv")
+    w = w[(w.P_W_cap.round(0) == 174) & (w.layer_um == 30)]
+    temps = [25.0, 200.0, 300.0, 400.0]
+    cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP[2:])
+    vmax = 150.0
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.3), constrained_layout=True)
+    for ax, a in zip(axs, (0.20, 0.15)):
+        ax.grid(False)
+        for r, (key, _) in enumerate(ALLOY_ORDER):
+            for c, t0 in enumerate(temps):
+                row = w[(w.alloy == key) & (w.T0_C == t0) & ((w.A - a).abs() < 1e-9)].iloc[0]
+                x, y = c, len(ALLOY_ORDER) - 1 - r
+                if bool(row.open_ke12):
+                    v = float(row.area_rate_ke12_mm2_s)
+                    f = cmap(min(v, vmax) / vmax)
+                    ax.add_patch(plt.Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor=f, edgecolor="white", lw=2))
+                    lum = 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
+                    ax.text(x, y, f"{v:.0f}", ha="center", va="center", fontsize=8.6,
+                            color="white" if lum < 0.5 else INK)
+                else:
+                    ax.add_patch(plt.Rectangle((x - 0.5, y - 0.5), 1, 1, facecolor="#f3f3f3", edgecolor="white", lw=2))
+                    ax.text(x, y, "closed", ha="center", va="center", fontsize=7.6, color=INK2)
+        n_open = [int(w[(w.T0_C == t0) & ((w.A - a).abs() < 1e-9)].open_ke12.sum()) for t0 in temps]
+        ax.set_xlim(-0.5, len(temps) - 0.5)
+        ax.set_ylim(-0.5, len(ALLOY_ORDER) - 0.5)
+        ax.set_xticks(range(len(temps)))
+        ax.set_xticklabels([f"{t:.0f} °C\n{n} of 8 open" for t, n in zip(temps, n_open)])
+        ax.set_yticks(range(len(ALLOY_ORDER)))
+        ax.set_yticklabels([lab for _, lab in ALLOY_ORDER][::-1] if a == 0.20 else [])
+        ax.tick_params(length=0)
+        for s in ("left", "bottom"):
+            ax.spines[s].set_visible(False)
+        ax.set_title(f"powder absorptivity {a:.2f}", loc="left")
+        ax.set_xlabel("hot-block (substrate) temperature")
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, vmax))
+    cb = fig.colorbar(sm, ax=axs, shrink=0.8, pad=0.02)
+    cb.set_label("scan rate inside the window, mm²/s", color=INK2)
+    cb.outline.set_visible(False)
+    fig.suptitle("One 60 µm spread layer (30 µm melted) at 174 W, the 200 W laser through the optics, 76 µm spot: "
+                 "which alloys\nhave a window, and how fast it scans (LPBF rules with Ke ≤ 12; "
+                 "models/meltpool_200w.py hotlayer)", x=0.01, ha="left", fontsize=9.2)
+    fig.savefig(IMG / "single-layer-windows-174w.png")
+    plt.close(fig)
+
+
+def powder_per_run():
+    """Grams of 15-63 um powder from a 300 g aluminum charge at 40 kHz, against what the tests need."""
+    d = json.load(open(OUT / "atomizer_powder.json"))
+    key = next(k for k in d["grams_15_63_per_run_by_yield"][0] if k.startswith("300 g"))
+    rows = []
+    for r in d["grams_15_63_per_run_by_yield"]:
+        if r["frequency"] != "moved to 40 kHz" or "75 % power" in r["psd"]:
+            continue
+        src = 0 if "Singh" in r["psd"] else 1
+        lab = r["psd"].split(" (")[0].replace(", 60 kHz", "")
+        lab = f"{lab} ({'Singh 2025' if src == 0 else 'Priyadarshi 2024'})"
+        rows.append((lab, r[key], src))
+    b = d["lab_bronze_check"]["al_like_the_bronze"]
+    rows.append(("Al run like the lab's Oct 27 bronze", b["grams_15_63_per_300g_by_yield"], 2))
+    rows.sort(key=lambda x: x[1][1])
+    fig, ax = plt.subplots(figsize=(8.4, 3.9), constrained_layout=True)
+    names = ["Singh 2025 (JHU alloys)", "Priyadarshi 2024 (pure Al)", "scaled from the lab's bronze (model)"]
+    seen = set()
+    for i, (lab, g, src) in enumerate(rows):
+        lo, mid, hi = g
+        ax.hlines(i, lo, hi, color=SLOTS[src], lw=6, capstyle="round",
+                  label=None if src in seen else names[src])
+        seen.add(src)
+        ax.plot(mid, i, "o", ms=8.5, mfc=SLOTS[src], mec="white", mew=2, zorder=5)
+        ax.text(hi * 1.12, i, f"{lo:.0f}–{hi:.0f} g", va="center", ha="left", fontsize=8.2, color=INK2)
+    for x, txt in ((5, "one 10-layer pad\n≈ 5 g"), (20, "one composition\nin the plan ≈ 20 g")):
+        ax.axvline(x, color=INK2, lw=0.9, ls=(0, (4, 3)), zorder=1)
+        ax.text(x * 1.05, len(rows) - 0.45, txt, fontsize=7.8, color=INK2, va="top", ha="left")
+    ax.set_xscale("log")
+    ax.set_xlim(2, 600)
+    ax.set_xticks([2, 5, 10, 20, 50, 100, 200, 500])
+    ax.set_xticklabels(["2", "5", "10", "20", "50", "100", "200", "500"])
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[0] for r in rows])
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("grams of 15–63 µm powder from one 300 g charge (log scale)")
+    ax.legend(loc="lower right", fontsize=7.8)
+    fig.suptitle("Powder in the LPBF cut per rePOWDER run, published Al distributions moved to the lab's 40 kHz "
+                 "(models/atomizer_powder.py).\nBar: 50–90 % of the charge made into powder; dot: 80 %. "
+                 "No aluminum run of the lab's has been weighed yet.", x=0.01, ha="left", fontsize=9.0)
+    fig.savefig(IMG / "powder-per-run.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    single_layer_grid()
+    powder_per_run()
     kou_cutoff()
     fd_sections()
     reach_map()

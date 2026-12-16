@@ -529,6 +529,190 @@
    }
   ]
  },
+ "powder_layer_kit": {
+  "title": "Atomizer powder on the hot block: a pocket and shim frames for single layers and few-layer pads, a 45 um sieve, and the powder-safety items (adds to the station and the hot block)",
+  "low": 2670.83,
+  "high": 6160.610000000001,
+  "low_rounded": 2500,
+  "high_rounded": 6000,
+  "estimate_share_low": 150.0,
+  "estimate_share_high": 450.0,
+  "lines": [
+   {
+    "id": "estimate",
+    "item": "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 1-2 mm deep to match the same-melt substrate slices), made in the lab's shop",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate; stock only, shop time not priced",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Stainless shim frames with 20 x 20 mm windows cut out: 50 and 63 um (0.002 and 0.0025 in.) for single layers, and 25 um (0.001 in.) to add one a layer in pads; 10 of each, and a straight-edge blade",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "3 in all-stainless sieve, No. 325 (45 um), for an under-45 um cut alongside the 63 and 250 um cuts the lab already makes",
+    "qty": 1,
+    "low": 74.5,
+    "high": 74.5,
+    "basis": "search result 2026-10-07 in byu-vcl docs/sieve-order.md: Gilson V3SF #325 $74.50 (https://www.globalgilson.com/3-inch-sieve-all-stainless-full-height-number-325)",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Powder calorimetry cup: a 10 mm alumina or 6061 cup on fine thermocouples, after Boley et al. 2016",
+    "qty": 1,
+    "low": 50.0,
+    "high": 150.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "S13",
+    "item": "Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)",
+    "qty": 1,
+    "low": 43.0,
+    "high": 43.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium"
+   },
+   {
+    "id": "S14",
+    "item": "P100 particulate filters, 3M 2091, 2 per pack",
+    "qty": 2,
+    "low": 30.0,
+    "high": 30.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100"
+   },
+   {
+    "id": "S15",
+    "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+    "qty": 1,
+    "low": 129.95,
+    "high": 129.95,
+    "basis": "fetched (Global Industrial)",
+    "url": "https://www.globalindustrial.com/p/lab-coat-royal-blue-nomexaramid-l"
+   },
+   {
+    "id": "S16",
+    "item": "Nitrile gloves, powder-free, 6 mil, blue (carton)",
+    "qty": 1,
+    "low": 17.0,
+    "high": 17.0,
+    "basis": "fetched (Uline)",
+    "url": "https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large"
+   },
+   {
+    "id": "S17",
+    "item": "Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps (powder container to frame) and two 10 ft grounding wires (frame and box to building ground)",
+    "qty": 1,
+    "low": 222.12,
+    "high": 222.12,
+    "basis": "fetched (DENIOS, Global Industrial; 107.00 + 2 x 57.56)",
+    "url": "https://www.denios-us.com/retracting-grounding-bonding-cable-coil-10-foot-length-includes-2-fm-approved-hand-clamps-M320076/M320076"
+   },
+   {
+    "id": "S18",
+    "item": "Non-sparking powder tools: scoop 3 x 8 in. and stiff spatula, aluminum bronze",
+    "qty": 1,
+    "low": 387.35,
+    "high": 387.35,
+    "basis": "fetched (PartsSource; 262.22 + 125.13)",
+    "url": "https://www.partssource.com/parts/ampco-safety-tools/s43"
+   },
+   {
+    "id": "S19",
+    "item": "Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze dustpan, two horsehair brushes, three 5 gal steel pails (dry sand, lidded waste, spare)",
+    "qty": 1,
+    "low": 795.91,
+    "high": 795.91,
+    "basis": "fetched (484.25 + 21.00 + 211.66 + 2 x 17.00 + 3 x 15.00)",
+    "url": "https://safetyemporium.com/09450"
+   },
+   {
+    "id": "S20",
+    "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if its nameplate says so",
+    "qty": 1,
+    "low": 0.0,
+    "high": 3189.78,
+    "basis": "fetched (McMaster catalog table)",
+    "url": "https://www.mcmaster.com/hazardous-location-vacuums"
+   },
+   {
+    "id": "S21",
+    "item": "Sealed powder storage: steel cabinet (double wall, 17 x 17 x 22 in.) and a carton of 34 unlined 1 gal steel cans with lids",
+    "qty": 1,
+    "low": 821.0,
+    "high": 821.0,
+    "basis": "fetched (Uline; 665 + 156)",
+    "url": "https://www.uline.com/BL_3911/Flammable-Storage-Cabinets"
+   }
+  ]
+ },
+ "repowder_casting_kit": {
+  "title": "Casting in the rePOWDER without atomizing: a blank for the cone while the cup is off, a copper chill mold in the catch bowl's place, BN (AMAZEMET consumables not priced here)",
+  "low": 643.9300000000001,
+  "high": 1510.03,
+  "low_rounded": 640,
+  "high_rounded": 1500,
+  "estimate_share_low": 490.0,
+  "estimate_share_high": 1300.0,
+  "lines": [
+   {
+    "id": "estimate",
+    "item": "KF-50 blank flange, centering ring and clamp, to close the cone for a melt that freezes in the crucible while the collection cup is off",
+    "qty": 1,
+    "low": 40.0,
+    "high": 100.0,
+    "basis": "estimate",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Copper chill mold for a whole 100-150 g charge (30-40 mm cavity), BN-coated, on a stand in the catch bowl's place, with a funnel",
+    "qty": 1,
+    "low": 150.0,
+    "high": 400.0,
+    "basis": "estimate; C110 bar stock, shop time not priced",
+    "url": ""
+   },
+   {
+    "id": "search",
+    "item": "Boron nitride aerosol for the mold and tools (2 cans)",
+    "qty": 1,
+    "low": 97.9,
+    "high": 154.0,
+    "basis": "search results 2026-12-15: ZYP BN Lubricoat $48.95 at Bullseye Glass (can size not shown); 12 oz BN aerosol $77.00 at Romanoff (https://www.romanoff.com/boron-nitrate-aerosol-spray-12oz.html)",
+    "url": ""
+   },
+   {
+    "id": "estimate",
+    "item": "Metallography consumables: mounts, SiC papers, diamond and oxide polishes",
+    "qty": 1,
+    "low": 300.0,
+    "high": 800.0,
+    "basis": "estimate; imaging and hardness go to BYU's shared facilities (fees not priced)",
+    "url": ""
+   },
+   {
+    "id": "S24",
+    "item": "Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SURFACE labels (pack of 5)",
+    "qty": 1,
+    "low": 56.03,
+    "high": 56.03,
+    "basis": "fetched (2 x 18.00 + 20.03)",
+    "url": "https://www.uline.com/Product/Detail/S-13387L/Heat-Resistant-Gloves/Showa-8814-Charguard-Gloves-Large"
+   }
+  ]
+ },
  "induction_preheat": {
   "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
   "low": 1405.0,

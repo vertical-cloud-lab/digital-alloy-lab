@@ -358,6 +358,48 @@ def margins():
                alloy_in_model="Al-Mg (5083, for Al-Mg-Sc-Zr)", A=AL.A_POWDER, T0_C=25.0, sets_in_model=msets)
     return rows, kem, mar
 
+def hot_layers():
+    """Single spread layers (or few-layer pads) of atomizer powder on a hot block of the same alloy, for the
+    rePOWDER redo of issue 450. The window search as above, at the laser's power at the surface and through the
+    fast-track optics as drawn, for a 200 W and a 400 W laser, with consolidated layers of 30 and 40 um (spread
+    layers about twice as thick at a packing of about 0.5, so 60-80 um: the coarse end of a 15-63 um cut), on
+    plates at 25, 200, 300 and 400 C. Both the repo's margin rule and the same with Gan's Ke <= 12 are kept, since a
+    hot block reaches the keyhole band at lower power. Run: python models/meltpool_200w.py hotlayer"""
+    rows = []
+    for t_um in (30.0, 40.0):
+        for laser in (200.0, 400.0):
+            for optics, T in (("at the surface", 1.0), ("as drawn", T_AS_DRAWN)):
+                P = round(laser * T, 1)
+                for T0 in (25.0, 200.0, 300.0, 400.0):
+                    for A in (AL.A_POWDER, 0.15):
+                        for name, mat in AL.ALLOYS.items():
+                            if not safe_preheat(mat, T0):
+                                continue
+                            bp = M.best_point(mat, W0_76, A, T0, P, t_um=t_um)
+                            bk = best_point_ke(mat, W0_76, A, T0, P, t_um)
+                            r = dict(alloy=name, laser_W=laser, optics=optics, P_W_cap=P, layer_um=t_um,
+                                     spread_layer_um_at_packing_0p5=2 * t_um, T0_C=T0, A=A, open=bp is not None,
+                                     open_ke12=bk is not None)
+                            if bp is not None:
+                                r.update(P_W=round(bp["P_W"], 1), v_m_s=round(bp["v_m_s"], 3),
+                                         hatch_um=round(bp["hatch_um"], 1),
+                                         area_rate_mm2_s=round(bp["area_rate_mm2_s"], 1), limited_by=bp["limited_by"])
+                            if bk is not None:
+                                r.update(area_rate_ke12_mm2_s=round(bk["area_rate_mm2_s"], 1),
+                                         P_ke12_W=round(bk["P_W"], 1), v_ke12_m_s=round(bk["v_m_s"], 3))
+                            rows.append(r)
+                    M.flush()
+    return rows
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["hotlayer"]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    hl = hot_layers()
+    write_csv(OUT / "windows_hot_layers.csv", hl)
+    print(f"{len(hl)} rows")
+    sys.exit()
+
+
 if __name__ == "__main__" and sys.argv[1:] == ["delivered"]:
     OUT.mkdir(parents=True, exist_ok=True)
     dw = delivered_windows()

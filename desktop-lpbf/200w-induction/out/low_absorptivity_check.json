@@ -1,0 +1,1171 @@
+{
+ "power_at_powder_W": 173.9,
+ "spot_um": 76.1,
+ "layer_um": 30.0,
+ "spread_layer_um_at_packing_0p5": 60.0,
+ "tang_margin": 0.45,
+ "king_margin": 22.5,
+ "summary": {
+  "300 C, open": {
+   "alloys_open_by_A": {
+    "0.20": 8,
+    "0.15": 6,
+    "0.14": 6,
+    "0.13": 4,
+    "0.12": 4,
+    "0.11": 4,
+    "0.10": 2
+   },
+   "of": 8,
+   "lowest_A_on_grid_with_all_open": 0.2,
+   "closed_by_A": {
+    "0.15": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.14": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.13": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.12": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.11": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.10": [
+     "1100 (pure Al)",
+     "2024",
+     "6061",
+     "7075",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ]
+   }
+  },
+  "300 C, open_ke12": {
+   "alloys_open_by_A": {
+    "0.20": 8,
+    "0.15": 6,
+    "0.14": 6,
+    "0.13": 4,
+    "0.12": 4,
+    "0.11": 4,
+    "0.10": 2
+   },
+   "of": 8,
+   "lowest_A_on_grid_with_all_open": 0.2,
+   "closed_by_A": {
+    "0.15": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.14": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.13": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.12": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.11": [
+     "1100 (pure Al)",
+     "6061",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.10": [
+     "1100 (pure Al)",
+     "2024",
+     "6061",
+     "7075",
+     "Al-Ce (Al-10Ce, estimate)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ]
+   }
+  },
+  "400 C, open": {
+   "alloys_open_by_A": {
+    "0.20": 8,
+    "0.15": 8,
+    "0.14": 8,
+    "0.13": 8,
+    "0.12": 7,
+    "0.11": 6,
+    "0.10": 6
+   },
+   "of": 8,
+   "lowest_A_on_grid_with_all_open": 0.13,
+   "closed_by_A": {
+    "0.12": [
+     "1100 (pure Al)"
+    ],
+    "0.11": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.10": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ]
+   }
+  },
+  "400 C, open_ke12": {
+   "alloys_open_by_A": {
+    "0.20": 8,
+    "0.15": 8,
+    "0.14": 8,
+    "0.13": 8,
+    "0.12": 7,
+    "0.11": 6,
+    "0.10": 6
+   },
+   "of": 8,
+   "lowest_A_on_grid_with_all_open": 0.13,
+   "closed_by_A": {
+    "0.12": [
+     "1100 (pure Al)"
+    ],
+    "0.11": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ],
+    "0.10": [
+     "1100 (pure Al)",
+     "Al-Fe (Al-2Fe, estimate)"
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 117.2,
+   "area_rate_ke12_mm2_s": 117.2
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 66.2,
+   "area_rate_ke12_mm2_s": 66.2
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 83.9,
+   "area_rate_ke12_mm2_s": 83.9
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 85.7,
+   "area_rate_ke12_mm2_s": 85.7
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 90.5,
+   "area_rate_ke12_mm2_s": 90.5
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 32.6,
+   "area_rate_ke12_mm2_s": 32.6
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 62.7,
+   "area_rate_ke12_mm2_s": 62.7
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 42.9,
+   "area_rate_ke12_mm2_s": 42.9
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 86.2,
+   "area_rate_ke12_mm2_s": 86.2
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 27.5,
+   "area_rate_ke12_mm2_s": 27.5
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 49.3,
+   "area_rate_ke12_mm2_s": 49.3
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 51.7,
+   "area_rate_ke12_mm2_s": 51.7
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 57.0,
+   "area_rate_ke12_mm2_s": 57.0
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 22.9,
+   "area_rate_ke12_mm2_s": 22.9
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.15,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 78.5,
+   "area_rate_ke12_mm2_s": 78.5
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 18.4,
+   "area_rate_ke12_mm2_s": 18.4
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 41.4,
+   "area_rate_ke12_mm2_s": 41.4
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 43.8,
+   "area_rate_ke12_mm2_s": 43.8
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 48.9,
+   "area_rate_ke12_mm2_s": 48.9
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 15.2,
+   "area_rate_ke12_mm2_s": 15.2
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.14,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 69.7,
+   "area_rate_ke12_mm2_s": 69.7
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 33.5,
+   "area_rate_ke12_mm2_s": 33.5
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 35.9,
+   "area_rate_ke12_mm2_s": 35.9
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 40.7,
+   "area_rate_ke12_mm2_s": 40.7
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.13,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 59.4,
+   "area_rate_ke12_mm2_s": 59.4
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 25.5,
+   "area_rate_ke12_mm2_s": 25.5
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 28.0,
+   "area_rate_ke12_mm2_s": 28.0
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 32.5,
+   "area_rate_ke12_mm2_s": 32.5
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.12,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 48.5,
+   "area_rate_ke12_mm2_s": 48.5
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 17.7,
+   "area_rate_ke12_mm2_s": 17.7
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 20.1,
+   "area_rate_ke12_mm2_s": 20.1
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 23.5,
+   "area_rate_ke12_mm2_s": 23.5
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 37.6,
+   "area_rate_ke12_mm2_s": 37.6
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 15.4,
+   "area_rate_ke12_mm2_s": 15.4
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 300.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 167.8,
+   "area_rate_ke12_mm2_s": 144.9
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 105.5,
+   "area_rate_ke12_mm2_s": 105.5
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 121.7,
+   "area_rate_ke12_mm2_s": 121.7
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 122.8,
+   "area_rate_ke12_mm2_s": 122.8
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 127.5,
+   "area_rate_ke12_mm2_s": 127.5
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 81.7,
+   "area_rate_ke12_mm2_s": 81.7
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 103.9,
+   "area_rate_ke12_mm2_s": 103.9
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.2,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 89.3,
+   "area_rate_ke12_mm2_s": 89.3
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 134.8,
+   "area_rate_ke12_mm2_s": 134.8
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 72.2,
+   "area_rate_ke12_mm2_s": 72.2
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 91.2,
+   "area_rate_ke12_mm2_s": 91.2
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 92.5,
+   "area_rate_ke12_mm2_s": 92.5
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 97.2,
+   "area_rate_ke12_mm2_s": 97.2
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 38.4,
+   "area_rate_ke12_mm2_s": 38.4
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 70.0,
+   "area_rate_ke12_mm2_s": 70.0
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.15,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 48.9,
+   "area_rate_ke12_mm2_s": 48.9
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 127.2,
+   "area_rate_ke12_mm2_s": 127.2
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 63.2,
+   "area_rate_ke12_mm2_s": 63.2
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 83.6,
+   "area_rate_ke12_mm2_s": 83.6
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 85.0,
+   "area_rate_ke12_mm2_s": 85.0
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 89.8,
+   "area_rate_ke12_mm2_s": 89.8
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 28.1,
+   "area_rate_ke12_mm2_s": 28.1
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 60.5,
+   "area_rate_ke12_mm2_s": 60.5
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.14,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 38.3,
+   "area_rate_ke12_mm2_s": 38.3
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 119.2,
+   "area_rate_ke12_mm2_s": 119.2
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 52.0,
+   "area_rate_ke12_mm2_s": 52.0
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 75.4,
+   "area_rate_ke12_mm2_s": 75.4
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 76.9,
+   "area_rate_ke12_mm2_s": 76.9
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 81.8,
+   "area_rate_ke12_mm2_s": 81.8
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 17.8,
+   "area_rate_ke12_mm2_s": 17.8
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 49.1,
+   "area_rate_ke12_mm2_s": 49.1
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.13,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 27.8,
+   "area_rate_ke12_mm2_s": 27.8
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 110.6,
+   "area_rate_ke12_mm2_s": 110.6
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 41.1,
+   "area_rate_ke12_mm2_s": 41.1
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 65.7,
+   "area_rate_ke12_mm2_s": 65.7
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 67.5,
+   "area_rate_ke12_mm2_s": 67.5
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 72.8,
+   "area_rate_ke12_mm2_s": 72.8
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 38.2,
+   "area_rate_ke12_mm2_s": 38.2
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.12,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 15.7,
+   "area_rate_ke12_mm2_s": 15.7
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 101.4,
+   "area_rate_ke12_mm2_s": 101.4
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 30.3,
+   "area_rate_ke12_mm2_s": 30.3
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 54.7,
+   "area_rate_ke12_mm2_s": 54.7
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 56.6,
+   "area_rate_ke12_mm2_s": 56.6
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 62.1,
+   "area_rate_ke12_mm2_s": 62.1
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 26.2,
+   "area_rate_ke12_mm2_s": 26.2
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.11,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "AlSi10Mg",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 91.1,
+   "area_rate_ke12_mm2_s": 91.1
+  },
+  {
+   "alloy": "6061",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 18.3,
+   "area_rate_ke12_mm2_s": 18.3
+  },
+  {
+   "alloy": "7075",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 43.5,
+   "area_rate_ke12_mm2_s": 43.5
+  },
+  {
+   "alloy": "2024",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 45.6,
+   "area_rate_ke12_mm2_s": 45.6
+  },
+  {
+   "alloy": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 50.6,
+   "area_rate_ke12_mm2_s": 50.6
+  },
+  {
+   "alloy": "1100 (pure Al)",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  },
+  {
+   "alloy": "Al-Ce (Al-10Ce, estimate)",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": true,
+   "open_ke12": true,
+   "area_rate_mm2_s": 15.4,
+   "area_rate_ke12_mm2_s": 15.4
+  },
+  {
+   "alloy": "Al-Fe (Al-2Fe, estimate)",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "open": false,
+   "open_ke12": false,
+   "area_rate_mm2_s": null,
+   "area_rate_ke12_mm2_s": null
+  }
+ ],
+ "source": "hot-layer search of meltpool_200w.py at lower A; the low A values are for coarse sieve cuts (Solyaev et al. 2025, arXiv:2507.23422, Table 3, via atomizer_powder.py)"
+}
