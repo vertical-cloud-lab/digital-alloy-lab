@@ -518,21 +518,56 @@ _MATES = {}
 
 
 def measure_at(B, parts, installed, names, poses, cam, mates, ghost=None):
-    """One moment: the group's visible fraction (ghosting what covers more than 2 % of it unless `ghost` is
-    given) and each mate's feature (strict, facing, facing share)."""
+    """One moment: the group's visible fraction and each mate's feature (strict, facing, facing share). With an
+    empty `ghost`, what to ghost is found: every part covering more than 2 % of the group; then, while the group
+    is under 75 % visible, the biggest remaining cover (0.5 % or more), several small ones can add up; then what
+    covers 5 % or more of a mate's feature points on the side facing the camera."""
     lab_of = {n: 2 + i for i, n in enumerate(installed)}
     inv = {l: n for n, l in lab_of.items()}
     mate_names = [m[0] for m in mates]
+    find = not ghost
     ghost = set() if ghost is None else set(ghost)
-    find = ghost is not None and not ghost
-    for _ in range(3):
+
+    def scene():
         items = [(n, parts[n].pd, None, lab_of[n]) for n in installed if n not in ghost]
         items += [(n, parts[n].pd, poses[n], 1) for n in names]
-        v = S.visible_fraction(B, items, 1, cam)
-        new = {inv[l] for l, sh in v["occluders"].items() if sh >= GHOST_SHARE and l in inv} - set(mate_names)
-        if not find or not new:
-            break
-        ghost |= new
+        return items, S.visible_fraction(B, items, 1, cam)
+    items, v = scene()
+    if find:
+        for _ in range(6):
+            new = {inv[l] for l, sh in v["occluders"].items() if sh >= GHOST_SHARE and l in inv} - set(mate_names)
+            if not new:
+                break
+            ghost |= new
+            items, v = scene()
+        for _ in range(6):
+            if v["fraction"] >= NEED_A + 0.05:
+                break
+            occ = sorted(((sh, inv[l]) for l, sh in v["occluders"].items() if l in inv and inv[l] not in mate_names
+                          and inv[l] not in ghost and sh >= 0.005), reverse=True)
+            if not occ:
+                break
+            ghost.add(occ[0][1])
+            items, v = scene()
+        if mates:
+            items_nog = [it for it in items if it[3] != 1]
+            lab = B.render(items_nog, cam)
+            h, w = lab.shape
+            add = set()
+            for mn, pts, nrm in mates:
+                col, row = B.project(pts, cam)
+                to = np.asarray(cam.pos, float) - pts
+                fac = np.einsum("ij,ij->i", nrm, to) >= math.sin(math.radians(10.0)) * np.linalg.norm(to, axis=1)
+                ok = fac & (col >= 0) & (col < w) & (row >= 0) & (row < h)
+                if ok.sum() < 3:
+                    continue
+                ls, cnt = np.unique(lab[row[ok], col[ok]], return_counts=True)
+                for l, c in zip(ls, cnt):
+                    if l in inv and l != lab_of[mn] and inv[l] not in mate_names and c / ok.sum() >= 0.05:
+                        add.add(inv[l])
+            if add:
+                ghost |= add
+                items, v = scene()
     items_nog = [it for it in items if it[3] != 1]
     lab = B.render(items_nog, cam) if mates else None
     feats = {}
@@ -546,8 +581,8 @@ def score_of(v, feats):
     fs = [f[2] for f in feats.values()]
     f_min = min(ff) if ff else (None if not feats else 0.0)
     fs_min = min(fs) if fs else 1.0
-    sc = 0.6 * min(1.0, v["fraction"] / NEED_A) + 0.25 * min(1.0, (1.0 if f_min is None else f_min) / NEED_F) + \
-        0.15 * min(1.0, fs_min / 0.6)
+    sc = 0.6 * min(1.0, v["fraction"] / (NEED_A + 0.05)) + \
+        0.25 * min(1.0, (1.0 if f_min is None else f_min) / (NEED_F + 0.04)) + 0.15 * min(1.0, fs_min / 0.6)
     return sc, f_min
 
 
@@ -561,7 +596,7 @@ def quick_measure(B, parts, installed, rec, cam):
                  and n in door_names(names) else np.eye(4)) for n in names}
     v, feats, ghost = measure_at(B, parts, installed, names, poses, cam, mates, ghost=set())
     sc, f_min = score_of(v, feats)
-    ok = v["fraction"] >= NEED_A and (f_min is None or f_min >= NEED_F)
+    ok = v["fraction"] >= NEED_A + 0.05 and (f_min is None or f_min >= NEED_F + 0.04)   # with a margin
     return dict(ok=ok, score=sc - 0.05 * min(1.0, len(ghost) / 6), frac=v["fraction"], ff=f_min)
 
 
@@ -575,12 +610,13 @@ def measure_step(B, parts, tl, st, installed):
         joint = list(range(st["f_carry"], st["f_end"], 3)) + [st["f_end"] - 1]
     mates = find_mates(parts, installed, names)
     ghost = set()
+    for kf in joint:                          # what the step ghosts: the union over its joint's frames (as drawn)
+        poses = {n: step_pose(st, n, kf) for n in names}
+        ghost |= measure_at(B, parts, installed, names, poses, tl.cam_at_frame(kf), mates, ghost=set())[2]
     fr, feats = [], {m[0]: [] for m in mates}
     for kf in joint:
-        cam = tl.cam_at_frame(kf)
         poses = {n: step_pose(st, n, kf) for n in names}
-        v, fe, g = measure_at(B, parts, installed, names, poses, cam, mates, ghost=set())
-        ghost |= g
+        v, fe, _ = measure_at(B, parts, installed, names, poses, tl.cam_at_frame(kf), mates, ghost=set(ghost) | {"-"})
         fr.append(v["fraction"])
         for mn, f in fe.items():
             feats[mn].append(f)
@@ -666,7 +702,7 @@ def build_run(tl, parts, B=None):
     run["argon_rise"] = (t0 + 2.4, t0 + 4.8)
     run["argon_fade"] = (t0 + 4.8, t0 + 6.0)
     run["head_down"] = (t0 + 4.6, t0 + 6.1)
-    close = S.cam_at((500, 425, 1110), -58, 18, 660, 30)
+    close = S.cam_at((500, 425, 1108), -58, 17, 580, 30)
     mid = S.cam_at((500, 425, 1118), -58, 19, 930, 30)
     tl.move_cam(close, F(t0 + 2.8), 3.2, smooth=True)
     run["laser_on"] = t0 + 6.25

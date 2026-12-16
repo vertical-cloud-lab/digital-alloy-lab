@@ -1,0 +1,1521 @@
+{
+ "need": {
+  "active": 0.7,
+  "feature": 0.9
+ },
+ "id_buffer": [
+  384,
+  216
+ ],
+ "fps": 30,
+ "steps": [
+  {
+   "step": "frame",
+   "kind": "insert",
+   "parts": [
+    "Leveling feet (4)",
+    "Frame posts (4)",
+    "Frame rails",
+    "Chamber floor plate (10 mm steel)",
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "path": "straight down from above",
+   "t": 0.9,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [],
+   "joint_frames": 9,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "back wall",
+   "kind": "insert",
+   "parts": [
+    "Chamber back wall (3 mm)",
+    "Ar diffuser plenums (2)",
+    "O2 sample port"
+   ],
+   "path": "straight in from the front",
+   "t": 3.03,
+   "visible_min": 0.788,
+   "visible_median": 0.788,
+   "mates": [
+    "Chamber roof plate (6 mm steel)",
+    "Chamber floor plate (10 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber roof plate (6 mm steel)": 0.0,
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_facing": {
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber roof plate (6 mm steel)": 0.0,
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "right wall",
+   "kind": "insert",
+   "parts": [
+    "Chamber right wall (3 mm)",
+    "Exhaust port 1 in. (right wall, high)"
+   ],
+   "path": "straight in from the front",
+   "t": 4.13,
+   "visible_min": 0.951,
+   "visible_median": 0.955,
+   "mates": [
+    "Chamber back wall (3 mm)",
+    "Chamber floor plate (10 mm steel)",
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber back wall (3 mm)": 1.0,
+    "Chamber floor plate (10 mm steel)": 1.0,
+    "Chamber roof plate (6 mm steel)": 0.0
+   },
+   "feature_facing": {
+    "Chamber back wall (3 mm)": 1.0,
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber back wall (3 mm)": 1.0,
+    "Chamber floor plate (10 mm steel)": 1.0,
+    "Chamber roof plate (6 mm steel)": 0.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "Y stage",
+   "kind": "insert",
+   "parts": [
+    "XY base plate",
+    "Y ballscrew module (300 mm stroke)",
+    "Y bellows covers"
+   ],
+   "path": "straight in from the front",
+   "t": 5.77,
+   "visible_min": 0.967,
+   "visible_median": 0.967,
+   "mates": [
+    "Chamber floor plate (10 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber floor plate (10 mm steel)": 0.96
+   },
+   "feature_facing": {
+    "Chamber floor plate (10 mm steel)": 0.96
+   },
+   "feature_facing_share": {
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_min_strict": 0.96,
+   "feature_min_facing": 0.96,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "X stage",
+   "kind": "insert",
+   "parts": [
+    "Y carriage plate",
+    "X ballscrew module (300 mm stroke)",
+    "X bellows covers"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 6.87,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Y ballscrew module (300 mm stroke)"
+   ],
+   "feature_strict": {
+    "Y ballscrew module (300 mm stroke)": 1.0
+   },
+   "feature_facing": {
+    "Y ballscrew module (300 mm stroke)": 1.0
+   },
+   "feature_facing_share": {
+    "Y ballscrew module (300 mm stroke)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber right wall (3 mm)",
+    "Frame posts (4)",
+    "Y bellows covers"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "table",
+   "kind": "insert",
+   "parts": [
+    "X carriage / table top 250 x 250"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 7.97,
+   "visible_min": 0.984,
+   "visible_median": 0.987,
+   "mates": [
+    "X ballscrew module (300 mm stroke)"
+   ],
+   "feature_strict": {
+    "X ballscrew module (300 mm stroke)": 0.995
+   },
+   "feature_facing": {
+    "X ballscrew module (300 mm stroke)": 0.995
+   },
+   "feature_facing_share": {
+    "X ballscrew module (300 mm stroke)": 1.0
+   },
+   "feature_min_strict": 0.995,
+   "feature_min_facing": 0.995,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "insulation",
+   "kind": "insert",
+   "parts": [
+    "Calcium-silicate insulation board",
+    "Ceramic standoffs (4)"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 9.07,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "X carriage / table top 250 x 250"
+   ],
+   "feature_strict": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_facing": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_facing_share": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "heater",
+   "kind": "insert",
+   "parts": [
+    "Heater plate 200 x 200 x 25 (steel)",
+    "Cartridge heaters 6 x 250 W (12.7 x 150)",
+    "Type-K thermocouple"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 10.17,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Calcium-silicate insulation board",
+    "Ceramic standoffs (4)"
+   ],
+   "feature_strict": {
+    "Calcium-silicate insulation board": 1.0,
+    "Ceramic standoffs (4)": 1.0
+   },
+   "feature_facing": {
+    "Calcium-silicate insulation board": 1.0,
+    "Ceramic standoffs (4)": 1.0
+   },
+   "feature_facing_share": {
+    "Calcium-silicate insulation board": 1.0,
+    "Ceramic standoffs (4)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "substrate",
+   "kind": "insert",
+   "parts": [
+    "Substrate 150 x 150 x 12",
+    "Low toe clamps (4)"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 11.27,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Heater plate 200 x 200 x 25 (steel)"
+   ],
+   "feature_strict": {
+    "Heater plate 200 x 200 x 25 (steel)": 1.0
+   },
+   "feature_facing": {
+    "Heater plate 200 x 200 x 25 (steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Heater plate 200 x 200 x 25 (steel)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "power meter",
+   "kind": "insert",
+   "parts": [
+    "Power-meter head (water-cooled, 1-1.5 kW)",
+    "Power-meter bracket"
+   ],
+   "path": "in from the front 40 mm above its place, then down",
+   "t": 12.37,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "X carriage / table top 250 x 250"
+   ],
+   "feature_strict": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_facing": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_facing_share": {
+    "X carriage / table top 250 x 250": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Calcium-silicate insulation board",
+    "X ballscrew module (300 mm stroke)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "Z tower",
+   "kind": "insert",
+   "parts": [
+    "Z column plate (10 mm steel)",
+    "Z column gussets (2)",
+    "Z ballscrew module (200 mm stroke)"
+   ],
+   "path": "straight down from above",
+   "t": 14.0,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_facing": {
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "Z carriage",
+   "kind": "insert",
+   "parts": [
+    "Z carriage plate"
+   ],
+   "path": "straight down from above",
+   "t": 15.1,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Z ballscrew module (200 mm stroke)"
+   ],
+   "feature_strict": {
+    "Z ballscrew module (200 mm stroke)": 1.0
+   },
+   "feature_facing": {
+    "Z ballscrew module (200 mm stroke)": 1.0
+   },
+   "feature_facing_share": {
+    "Z ballscrew module (200 mm stroke)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "collar",
+   "kind": "insert",
+   "parts": [
+    "Bellows seat collar (sunk 80 mm)",
+    "Bellows lower flange"
+   ],
+   "path": "straight down from above",
+   "t": 16.4,
+   "visible_min": 0.731,
+   "visible_median": 0.734,
+   "mates": [
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber roof plate (6 mm steel)": 0.556
+   },
+   "feature_facing": {
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber roof plate (6 mm steel)": 0.556
+   },
+   "feature_min_strict": 0.556,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "head",
+   "kind": "insert",
+   "parts": [
+    "Water-cooled 4-jet nozzle",
+    "Protective window cartridge",
+    "Focusing module (f 200-300)",
+    "Collimator (f 100)",
+    "QBH receiver",
+    "Powder inlet barbs (4)",
+    "Powder distributor ring",
+    "Powder hoses, ring to jets (4)"
+   ],
+   "path": "straight down from above",
+   "t": 17.5,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [
+    "Bellows lower flange",
+    "Bellows seat collar (sunk 80 mm)",
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "bellows",
+   "kind": "insert",
+   "parts": [
+    "Fabric bellows (ID 220 / OD 300)",
+    "Bellows top flange / head clamp plate"
+   ],
+   "path": "straight down from above",
+   "t": 18.93,
+   "visible_min": 0.954,
+   "visible_median": 0.955,
+   "mates": [
+    "Bellows lower flange",
+    "Collimator (f 100)"
+   ],
+   "feature_strict": {
+    "Bellows lower flange": 0.96,
+    "Collimator (f 100)": 0.5
+   },
+   "feature_facing": {
+    "Bellows lower flange": 0.965,
+    "Collimator (f 100)": 1.0
+   },
+   "feature_facing_share": {
+    "Bellows lower flange": 0.995,
+    "Collimator (f 100)": 0.5
+   },
+   "feature_min_strict": 0.5,
+   "feature_min_facing": 0.965,
+   "ghosted": [
+    "Bellows seat collar (sunk 80 mm)",
+    "Chamber roof plate (6 mm steel)",
+    "QBH receiver"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "clamp",
+   "kind": "insert",
+   "parts": [
+    "Head clamp block",
+    "Z arm (25 mm aluminum)"
+   ],
+   "path": "straight down from above",
+   "t": 20.03,
+   "visible_min": 0.955,
+   "visible_median": 0.96,
+   "mates": [
+    "Z carriage plate",
+    "Collimator (f 100)",
+    "Bellows top flange / head clamp plate"
+   ],
+   "feature_strict": {
+    "Z carriage plate": 1.0,
+    "Collimator (f 100)": 0.465,
+    "Bellows top flange / head clamp plate": 0.88
+   },
+   "feature_facing": {
+    "Z carriage plate": 1.0,
+    "Collimator (f 100)": 1.0,
+    "Bellows top flange / head clamp plate": 0.88
+   },
+   "feature_facing_share": {
+    "Z carriage plate": 1.0,
+    "Collimator (f 100)": 0.465,
+    "Bellows top flange / head clamp plate": 1.0
+   },
+   "feature_min_strict": 0.465,
+   "feature_min_facing": 0.88,
+   "ghosted": [
+    "QBH receiver"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": false
+  },
+  {
+   "step": "gland",
+   "kind": "insert",
+   "parts": [
+    "Plate gland (powder)",
+    "Plate gland elbow (powder)",
+    "Powder hose, plate gland to ring"
+   ],
+   "path": "straight down from above",
+   "t": 21.33,
+   "visible_min": 0.636,
+   "visible_median": 0.746,
+   "mates": [
+    "Bellows top flange / head clamp plate"
+   ],
+   "feature_strict": {
+    "Bellows top flange / head clamp plate": 0.538
+   },
+   "feature_facing": {
+    "Bellows top flange / head clamp plate": 1.0
+   },
+   "feature_facing_share": {
+    "Bellows top flange / head clamp plate": 0.538
+   },
+   "feature_min_strict": 0.538,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Bellows lower flange",
+    "Bellows seat collar (sunk 80 mm)",
+    "Chamber roof plate (6 mm steel)",
+    "Fabric bellows (ID 220 / OD 300)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": false
+  },
+  {
+   "step": "drip tray",
+   "kind": "insert",
+   "parts": [
+    "Drip tray"
+   ],
+   "path": "straight in from the back",
+   "t": 22.97,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [
+    "Frame posts (4)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "cooling skid",
+   "kind": "insert",
+   "parts": [
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+    "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)"
+   ],
+   "path": "straight in from the back",
+   "t": 24.07,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Drip tray"
+   ],
+   "feature_strict": {
+    "Drip tray": 1.0
+   },
+   "feature_facing": {
+    "Drip tray": 1.0
+   },
+   "feature_facing_share": {
+    "Drip tray": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame posts (4)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "laser shelf",
+   "kind": "insert",
+   "parts": [
+    "Laser shelf"
+   ],
+   "path": "straight in from the back",
+   "t": 25.17,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)"
+   ],
+   "feature_strict": {
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)": 1.0
+   },
+   "feature_facing": {
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)": 1.0
+   },
+   "feature_facing_share": {
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame posts (4)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "laser",
+   "kind": "insert",
+   "parts": [
+    "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)"
+   ],
+   "path": "straight in from the back",
+   "t": 26.27,
+   "visible_min": 0.999,
+   "visible_median": 0.999,
+   "mates": [
+    "Laser shelf"
+   ],
+   "feature_strict": {
+    "Laser shelf": 1.0
+   },
+   "feature_facing": {
+    "Laser shelf": 1.0
+   },
+   "feature_facing_share": {
+    "Laser shelf": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber floor plate (10 mm steel)",
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "cabinet",
+   "kind": "insert",
+   "parts": [
+    "Electrical cabinet",
+    "HEPA exhaust housing",
+    "Buck-boost transformer 208 -> 230 V, 1.5 kVA"
+   ],
+   "path": "straight in from the front",
+   "t": 27.37,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [
+    "Frame posts (4)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "coil",
+   "kind": "insert",
+   "parts": [
+    "Spare fiber coil (\u00d8400 storage, R 200)"
+   ],
+   "path": "straight in from the left",
+   "t": 28.47,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [
+    "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)",
+    "Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches)",
+    "Electrical cabinet",
+    "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)",
+    "Laser shelf"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "exhaust elbow",
+   "kind": "insert",
+   "parts": [
+    "Exhaust elbow at the port"
+   ],
+   "path": "straight in from the front",
+   "t": 30.1,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Exhaust port 1 in. (right wall, high)"
+   ],
+   "feature_strict": {
+    "Exhaust port 1 in. (right wall, high)": 1.0
+   },
+   "feature_facing": {
+    "Exhaust port 1 in. (right wall, high)": 1.0
+   },
+   "feature_facing_share": {
+    "Exhaust port 1 in. (right wall, high)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber right wall (3 mm)",
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "exhaust hose",
+   "kind": "grow",
+   "parts": [
+    "Exhaust hose 3/4 in. to HEPA"
+   ],
+   "path": "laid in place along its spine",
+   "t": 31.2,
+   "visible_min": 0.978,
+   "visible_median": 0.98,
+   "mates": [
+    "Exhaust elbow at the port"
+   ],
+   "feature_strict": {
+    "Exhaust elbow at the port": 0.353
+   },
+   "feature_facing": {
+    "Exhaust elbow at the port": 1.0
+   },
+   "feature_facing_share": {
+    "Exhaust elbow at the port": 0.353
+   },
+   "feature_min_strict": 0.353,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber right wall (3 mm)",
+    "Frame rails"
+   ],
+   "joint_frames": 2,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "shelf",
+   "kind": "insert",
+   "parts": [
+    "Feeder shelf (side bracket)"
+   ],
+   "path": "straight in from the right",
+   "t": 33.2,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "feature_strict": {
+    "Frame posts (4)": 1.0,
+    "Frame rails": 1.0
+   },
+   "feature_facing": {
+    "Frame posts (4)": 1.0,
+    "Frame rails": 1.0
+   },
+   "feature_facing_share": {
+    "Frame posts (4)": 1.0,
+    "Frame rails": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "mixer",
+   "kind": "insert",
+   "parts": [
+    "Y mixer"
+   ],
+   "path": "down 40 mm to the left of its place, then slid in",
+   "t": 34.3,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "feeders",
+   "kind": "insert",
+   "parts": [
+    "Powder feeder 1 (disc, Ar carrier)",
+    "Powder feeder 2 (disc, Ar carrier)"
+   ],
+   "path": "straight down from above",
+   "t": 35.4,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Feeder shelf (side bracket)"
+   ],
+   "feature_strict": {
+    "Feeder shelf (side bracket)": 1.0
+   },
+   "feature_facing": {
+    "Feeder shelf (side bracket)": 1.0
+   },
+   "feature_facing_share": {
+    "Feeder shelf (side bracket)": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "outlet hoses",
+   "kind": "grow",
+   "parts": [
+    "Feeder 1 outlet hose",
+    "Feeder 2 outlet hose"
+   ],
+   "path": "laid in place along its spine",
+   "t": 36.5,
+   "visible_min": 0.957,
+   "visible_median": 0.957,
+   "mates": [
+    "Y mixer"
+   ],
+   "feature_strict": {
+    "Y mixer": 0.448
+   },
+   "feature_facing": {
+    "Y mixer": 1.0
+   },
+   "feature_facing_share": {
+    "Y mixer": 0.448
+   },
+   "feature_min_strict": 0.448,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame rails",
+    "Powder feeder 1 (disc, Ar carrier)",
+    "Powder feeder 2 (disc, Ar carrier)"
+   ],
+   "joint_frames": 2,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "QBH",
+   "kind": "insert",
+   "parts": [
+    "QBH connector on the fiber"
+   ],
+   "path": "straight down from above",
+   "t": 38.3,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "QBH receiver"
+   ],
+   "feature_strict": {
+    "QBH receiver": 1.0
+   },
+   "feature_facing": {
+    "QBH receiver": 1.0
+   },
+   "feature_facing_share": {
+    "QBH receiver": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Head clamp block"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "fiber",
+   "kind": "grow",
+   "parts": [
+    "Process fiber (armored, laser to QBH)"
+   ],
+   "path": "laid in place along its spine",
+   "t": 39.4,
+   "visible_min": 0.987,
+   "visible_median": 0.993,
+   "mates": [
+    "QBH connector on the fiber"
+   ],
+   "feature_strict": {
+    "QBH connector on the fiber": 1.0
+   },
+   "feature_facing": {
+    "QBH connector on the fiber": 1.0
+   },
+   "feature_facing_share": {
+    "QBH connector on the fiber": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber floor plate (10 mm steel)",
+    "Chamber roof plate (6 mm steel)",
+    "Frame rails"
+   ],
+   "joint_frames": 2,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "hood",
+   "kind": "insert",
+   "parts": [
+    "Hood over Z tower and fiber loop (1.5 mm)"
+   ],
+   "path": "straight down from above",
+   "t": 41.47,
+   "visible_min": 0.956,
+   "visible_median": 0.956,
+   "mates": [
+    "Frame rails",
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "feature_strict": {
+    "Frame rails": 0.816,
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_facing": {
+    "Frame rails": 0.816,
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Frame rails": 1.0,
+    "Chamber roof plate (6 mm steel)": 1.0
+   },
+   "feature_min_strict": 0.816,
+   "feature_min_facing": 0.816,
+   "ghosted": [
+    "Frame posts (4)",
+    "Z carriage plate"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": false
+  },
+  {
+   "step": "main hose",
+   "kind": "grow",
+   "parts": [
+    "Main powder hose (mixer to head)"
+   ],
+   "path": "laid in place along its spine",
+   "t": 43.1,
+   "visible_min": 0.951,
+   "visible_median": 0.96,
+   "mates": [
+    "Plate gland elbow (powder)",
+    "Y mixer"
+   ],
+   "feature_strict": {
+    "Plate gland elbow (powder)": 1.0,
+    "Y mixer": 0.0
+   },
+   "feature_facing": {
+    "Plate gland elbow (powder)": 1.0
+   },
+   "feature_facing_share": {
+    "Plate gland elbow (powder)": 1.0,
+    "Y mixer": 0.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Bellows top flange / head clamp plate",
+    "Frame rails",
+    "Hood over Z tower and fiber loop (1.5 mm)",
+    "Powder feeder 1 (disc, Ar carrier)"
+   ],
+   "joint_frames": 2,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "right skin",
+   "kind": "insert",
+   "parts": [
+    "Lower-bay side and back skins [2]"
+   ],
+   "path": "straight in from the right",
+   "t": 46.33,
+   "visible_min": 0.999,
+   "visible_median": 1.0,
+   "mates": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "feature_strict": {
+    "Frame posts (4)": 0.111,
+    "Frame rails": 0.333
+   },
+   "feature_facing": {
+    "Frame rails": 1.0
+   },
+   "feature_facing_share": {
+    "Frame posts (4)": 0.111,
+    "Frame rails": 0.333
+   },
+   "feature_min_strict": 0.111,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "gas",
+   "kind": "insert",
+   "parts": [
+    "Gas panel (outside right side)",
+    "O2 analyzer (outside right side)"
+   ],
+   "path": "straight in from the right",
+   "t": 47.43,
+   "visible_min": 0.958,
+   "visible_median": 0.964,
+   "mates": [
+    "Lower-bay side and back skins [2]"
+   ],
+   "feature_strict": {
+    "Lower-bay side and back skins [2]": 1.0
+   },
+   "feature_facing": {
+    "Lower-bay side and back skins [2]": 1.0
+   },
+   "feature_facing_share": {
+    "Lower-bay side and back skins [2]": 1.0
+   },
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "back skin",
+   "kind": "insert",
+   "parts": [
+    "Lower-bay side and back skins [3]"
+   ],
+   "path": "straight in from the back",
+   "t": 49.77,
+   "visible_min": 0.999,
+   "visible_median": 1.0,
+   "mates": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "feature_strict": {
+    "Frame posts (4)": 0.111,
+    "Frame rails": 0.25
+   },
+   "feature_facing": {
+    "Frame rails": 1.0
+   },
+   "feature_facing_share": {
+    "Frame posts (4)": 0.111,
+    "Frame rails": 0.25
+   },
+   "feature_min_strict": 0.111,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "left skin",
+   "kind": "insert",
+   "parts": [
+    "Lower-bay side and back skins [1]"
+   ],
+   "path": "straight in from the left",
+   "t": 52.6,
+   "visible_min": 0.999,
+   "visible_median": 1.0,
+   "mates": [
+    "Frame rails",
+    "Frame posts (4)"
+   ],
+   "feature_strict": {
+    "Frame rails": 0.6,
+    "Frame posts (4)": 0.0
+   },
+   "feature_facing": {
+    "Frame rails": 1.0
+   },
+   "feature_facing_share": {
+    "Frame rails": 0.6,
+    "Frame posts (4)": 0.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "left wall",
+   "kind": "insert",
+   "parts": [
+    "Chamber left wall (3 mm)"
+   ],
+   "path": "straight in from the front",
+   "t": 53.7,
+   "visible_min": 0.953,
+   "visible_median": 0.956,
+   "mates": [
+    "Chamber back wall (3 mm)",
+    "Chamber roof plate (6 mm steel)"
+   ],
+   "feature_strict": {
+    "Chamber back wall (3 mm)": 1.0,
+    "Chamber roof plate (6 mm steel)": 0.0
+   },
+   "feature_facing": {
+    "Chamber back wall (3 mm)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber back wall (3 mm)": 1.0,
+    "Chamber roof plate (6 mm steel)": 0.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Frame posts (4)",
+    "Frame rails"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "front plate",
+   "kind": "insert",
+   "parts": [
+    "LED light bar",
+    "Chamber front plate with door opening"
+   ],
+   "path": "straight in from the front",
+   "t": 54.8,
+   "visible_min": 0.911,
+   "visible_median": 0.923,
+   "mates": [
+    "Chamber roof plate (6 mm steel)",
+    "Chamber floor plate (10 mm steel)",
+    "Chamber left wall (3 mm)"
+   ],
+   "feature_strict": {
+    "Chamber roof plate (6 mm steel)": 0.0,
+    "Chamber floor plate (10 mm steel)": 1.0,
+    "Chamber left wall (3 mm)": 0.0
+   },
+   "feature_facing": {
+    "Chamber floor plate (10 mm steel)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber roof plate (6 mm steel)": 0.0,
+    "Chamber floor plate (10 mm steel)": 1.0,
+    "Chamber left wall (3 mm)": 0.0
+   },
+   "feature_min_strict": 0.0,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber right wall (3 mm)",
+    "XY base plate"
+   ],
+   "joint_frames": 6,
+   "pass_strict": false,
+   "pass_facing": true
+  },
+  {
+   "step": "door hardware",
+   "kind": "insert",
+   "parts": [
+    "Door hinges (2)",
+    "Door interlock switches (2, Omron D4NS class)"
+   ],
+   "path": "straight in from the front",
+   "t": 55.9,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Chamber front plate with door opening"
+   ],
+   "feature_strict": {
+    "Chamber front plate with door opening": 0.988
+   },
+   "feature_facing": {
+    "Chamber front plate with door opening": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber front plate with door opening": 0.988
+   },
+   "feature_min_strict": 0.988,
+   "feature_min_facing": 1.0,
+   "ghosted": [
+    "Chamber right wall (3 mm)"
+   ],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "door",
+   "kind": "insert",
+   "parts": [
+    "Front door (3 mm skin, 25 x 25 frame)",
+    "Laser-safety window frame",
+    "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
+    "Glove ports 8 in. (2)"
+   ],
+   "path": "straight in from the front",
+   "t": 57.0,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [
+    "Chamber front plate with door opening",
+    "Door hinges (2)"
+   ],
+   "feature_strict": {
+    "Chamber front plate with door opening": 0.995,
+    "Door hinges (2)": 1.0
+   },
+   "feature_facing": {
+    "Chamber front plate with door opening": 0.995,
+    "Door hinges (2)": 1.0
+   },
+   "feature_facing_share": {
+    "Chamber front plate with door opening": 1.0,
+    "Door hinges (2)": 1.0
+   },
+   "feature_min_strict": 0.995,
+   "feature_min_facing": 0.995,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  },
+  {
+   "step": "lower doors",
+   "kind": "insert",
+   "parts": [
+    "Lower-bay front doors (2)"
+   ],
+   "path": "straight in from the front",
+   "t": 58.1,
+   "visible_min": 1.0,
+   "visible_median": 1.0,
+   "mates": [],
+   "feature_strict": {},
+   "feature_facing": {},
+   "feature_facing_share": {},
+   "feature_min_strict": null,
+   "feature_min_facing": null,
+   "ghosted": [],
+   "joint_frames": 6,
+   "pass_strict": true,
+   "pass_facing": true
+  }
+ ],
+ "camera_choices": [
+  {
+   "step": "collar",
+   "chapter_cam_ok": false,
+   "chose": {
+    "pos": [
+     1808.5850380609768,
+     -418.272806510347,
+     3711.710519580278
+    ],
+    "focal": [
+     540.0,
+     470.0,
+     1500.0
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle": 30.0
+   },
+   "score": 0.947,
+   "visible": 0.731,
+   "feature_facing": 1.0
+  },
+  {
+   "step": "clamp",
+   "chapter_cam_ok": false,
+   "chose": {
+    "pos": [
+     1808.5850380609768,
+     -418.272806510347,
+     3711.710519580278
+    ],
+    "focal": [
+     540.0,
+     470.0,
+     1500.0
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle": 30.0
+   },
+   "score": 0.951,
+   "visible": 0.955,
+   "feature_facing": 0.915
+  },
+  {
+   "step": "gland",
+   "chapter_cam_ok": false,
+   "chose": {
+    "pos": [
+     2452.710813544145,
+     132.73747727932943,
+     3375.5776002392927
+    ],
+    "focal": [
+     540.0,
+     470.0,
+     1500.0
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle": 30.0
+   },
+   "score": 0.924,
+   "visible": 0.758,
+   "feature_facing": 1.0
+  },
+  {
+   "step": "shelf",
+   "chapter_cam_ok": false,
+   "chose": {
+    "pos": [
+     1782.287893224156,
+     -1834.217418924281,
+     3181.659420065166
+    ],
+    "focal": [
+     960.0,
+     425.0,
+     1560.0
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle": 30.0
+   },
+   "score": 0.963,
+   "visible": 1.0,
+   "feature_facing": 1.0
+  },
+  {
+   "step": "hood",
+   "chapter_cam_ok": false,
+   "chose": {
+    "pos": [
+     1786.0429559222357,
+     -2901.074961405065,
+     3578.652836202781
+    ],
+    "focal": [
+     420.0,
+     480.0,
+     1300.0
+    ],
+    "up": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "angle": 30.0
+   },
+   "score": 0.896,
+   "visible": 0.955,
+   "feature_facing": 0.826530612244898
+  }
+ ],
+ "frame_audit": {
+  "method": "every carried group re-checked at its drawn pose, every third frame and every frame of its     last 25 mm, against what is installed at that moment (python-fcl, mover shrunk 0.3 mm, 1.5 mm allowed or the     pair's own overlap at rest).",
+  "frames_checked": 661,
+  "pairs_too_deep": 0,
+  "pairs": []
+ },
+ "rest_overlaps": [
+  {
+   "step": "door",
+   "a": "Front door (3 mm skin, 25 x 25 frame)",
+   "b": "Door hinges (2)",
+   "depth": "contained"
+  }
+ ],
+ "door_swing": {
+  "names": [
+   "Front door (3 mm skin, 25 x 25 frame)",
+   "Laser-safety window frame",
+   "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
+   "Glove ports 8 in. (2)"
+  ],
+  "deg0": -100.0,
+  "deg1": 0.0,
+  "check": "clear, every 2 deg (hinges excluded: the pivot)"
+ },
+ "ghosted_for_run": [
+  "Front door (3 mm skin, 25 x 25 frame)",
+  "Laser-safety window frame",
+  "Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)",
+  "Power-meter head (water-cooled, 1-1.5 kW)",
+  "LED light bar",
+  "Chamber front plate with door opening",
+  "Door hinges (2)",
+  "Door interlock switches (2, Omron D4NS class)",
+  "Glove ports 8 in. (2)"
+ ],
+ "method": "ID buffer (each part in its own flat color, 384 x 216, the picture's aspect): the group's visible pixels in the full scene over its pixels drawn alone (the frame's edges count), every third frame of its last 25 mm and the hold (a laid line: when laid, and the hold); parts covering over 2 % of it ghosted (18 % opacity in the picture) and seen through. Features: up to 200 points on each of its (up to 3) mates within 2 mm of it, on faces turned toward it; a point is seen when its face turns 10 deg or more toward the camera and its pixel shows the mate (the group seen through). strict = share of all points; facing = share of the points on faces turned toward the camera, for mates with at least 15 % of points so turned"
+}
