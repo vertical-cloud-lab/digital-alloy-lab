@@ -100,14 +100,14 @@ What the table means:
 
 ## 2. Thermal conductivity, diffusivity and melting range
 
-| Alloy | k at 20 C | k at 400 C | k near solidus | α at 20 C (mm²/s) | Solidus-liquidus (C) | Sources |
+| Alloy | k at 20 C (W/m·K) | k at 400 C | k near solidus | α at 20 C (mm²/s) [M] | Solidus-liquidus (C) | Sources |
 |---|---|---|---|---|---|---|
 | Pure Cu (C10100/C10200) | 401 | 374 | about 330 | 116 | 1084.6 (melting point) | k: Ho, Powell & Liley 1972 recommended values [P], https://doi.org/10.1063/1.3253100, as tabulated by eFunda [S], https://www.efunda.com/materials/elements/TC_Table.cfm?Element_ID=Cu; DKI Cu-OFE [V], https://kupfer.de/wp-content/uploads/2019/11/Cu-OFE.pdf; c: NIST WebBook [P], https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440508&Mask=2 |
 | CuCrZr (C18150, aged) | 310-330 | 336 | about 255 [E] | 94 | 1070-1080 | DKI CuCr1Zr [V], https://kupfer.de/wp-content/uploads/2019/11/CuCr1Zr.pdf (to 400 C; precipitates redissolve above, solution-annealed k is 170) |
-| CuNi 90/10 (C70600) | 40-50 | about 75 | about 100 [E] | 14 | 1100-1145/1150 | CDA [V], https://alloys.copper.org/alloy/C70600; DKI CuNi10Fe1Mn [V] (k 50.2, resistivity 19 to 22 µΩ·cm from 20 to 200 C), https://kupfer.de/wp-content/uploads/2019/11/CuNi10Fe1Mn.pdf |
+| CuNi 90/10 (C70600) | 40-50 | about 75 [E] | about 100 [E] | 14 | 1100-1145/1150 | CDA [V], https://alloys.copper.org/alloy/C70600; DKI CuNi10Fe1Mn [V] (k 50.2, resistivity 19 to 22 µΩ·cm from 20 to 200 C), https://kupfer.de/wp-content/uploads/2019/11/CuNi10Fe1Mn.pdf |
 | CuNi 70/30 (C71500) | 29 | about 51 [E] | about 90 [E] | 8.6 | 1170-1240 | CDA [V], https://alloys.copper.org/alloy/C71500 |
 | NAB (C95800; CuAl10Fe5Ni5-C) | 36 (CDA) / 51 (DKI) | 80 (DKI, measured) | about 118 [E] | 15 | 1043-1060 | Concast (CDA values) [V], https://www.concast.com/c95800.php; DKI [V] (51/59/66/73/80 at 20/100/200/300/400 C), https://kupfer.de/wp-content/uploads/2019/11/CuAl10Fe5Ni5-C.pdf |
-| AlSi10Mg | 100-110 as built, 155-165 heat treated | about 160 | about 157 | 62 | about 557-596 [E] | EOS datasheet [V], https://www.eos.info/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/aluminium/material_datasheet_eos_aluminium-alsi10mg_en_web.pdf |
+| AlSi10Mg | 100-110 as built, 155-165 heat treated | about 160 [E] | about 157 [E] | 62 | about 557-596 [E] | EOS datasheet [V], https://www.eos.info/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/aluminium/material_datasheet_eos_aluminium-alsi10mg_en_web.pdf |
 | Al 6061 | 155-167 | about 190 [E] | about 193 [E] | 69 | about 582-652 [E] | NIST 6061-T6 fit [S], https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm |
 
 Liquid conductivity near melting: Cu about 160-166 W/m·K (Wiedemann-Franz with liquid resistivity about
@@ -260,8 +260,8 @@ How k changes with temperature, and why:
   [M]. Even 500 W IR makes CuNi and NAB walls in the model. Blue or green would cut the power about in half but
   is not needed.
 - **For pure Cu and CuCrZr, with the liquid-pool absorptance, 500 W IR is not enough in any geometry the model
-  covers; 1-1.5 kW IR makes thin walls only with 200-400 C preheat; 2 kW IR is the floor for walls at room
-  temperature; thick plates need 5-7 kW IR** [M]. With powder-assisted coupling (0.30) those numbers halve.
+  covers; 1-1.5 kW IR makes Cu thin walls only with 200-400 C preheat (CuCrZr walls from 1.5 kW without); 2 kW
+  IR is the floor for Cu walls at room temperature; thick plates need 5-7 kW IR** [M]. With powder-assisted coupling (0.30) those numbers halve.
   Blue at 0.5 kW makes Cu walls; blue at 1 kW makes walls with margin, and plates only with 400 C preheat and
   powder-assisted coupling. This matches the published blue result at 650 W (UCSD) and the RRCAT IR walls at
   1.2 kW once their higher effective coupling and heat accumulation are allowed for (validation in

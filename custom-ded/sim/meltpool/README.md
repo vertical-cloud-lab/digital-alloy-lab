@@ -47,8 +47,9 @@ What this says:
 
 - **CuNi 90/10, CuNi 70/30, NAB: IR is enough.** 0.5 kW IR makes thin walls; 1 kW makes walls with margin and
   plates with preheat (CuNi); 1.5-2 kW makes plates at room temperature. Blue roughly halves the power.
-- **Pure Cu and CuCrZr: 500 W IR is not enough; 1-1.5 kW IR makes walls only with preheat; 2 kW IR is the floor
-  for walls; plates need 5-7 kW IR (3-3.5 kW if powder-assisted coupling holds).** Blue at 0.5 kW makes Cu
+- **Pure Cu and CuCrZr: 500 W IR is not enough; 1-1.5 kW IR makes Cu walls only with 200-400 C preheat
+  (CuCrZr walls from 1.5 kW without); 2 kW IR is the floor for Cu walls at room temperature; plates need 5-7 kW
+  IR (3-3.5 kW if powder-assisted coupling holds).** Blue at 0.5 kW makes Cu
   walls, which agrees with the published 650 W blue result; blue plates need about 1.4-1.9 kW, or 1 kW with 400 C
   preheat and powder-assisted coupling.
 - **Thin walls need 2-3.5 times less power than plates** (3.5x for pure Cu). **400 C preheat cuts the plate
