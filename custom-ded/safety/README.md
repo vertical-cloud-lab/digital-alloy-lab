@@ -66,12 +66,12 @@ room's glovebox, vacuum and Class D extinguisher can be shared.
 
 | Route | What it needs to be safe in CB 154 | Equipment | Facility and approval | Total |
 |---|---|---|---|---|
-| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,000-51,000 | $5,500-32,000 | $20,500-83,000 |
-| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $14,500-51,000 | $5,500-32,000 | $20,000-83,000 |
-| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $33,000-86,000 | $5,500-32,000 | $38,500-118,000 |
-| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-26,000 | $7,500-42,000 | $15,500-68,000 |
-| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $9,000-26,000 | $7,500-42,000 | $16,500-68,000 |
-| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-49,500 | $7,500-42,000 | $19,000-91,500 |
+| IR laser powder DED, gantry in a sealed argon box | Class 1 steel enclosure with interlocked doors, key switch, E-stop, emission lamp; camera or OD 6+ window at 1070 nm; OD 7+ eyewear for service; head tilt, return photodiode, power ramp; HEPA exhaust ducted out; glovebox powder handling; O₂ monitor | $15,500-51,500 | $5,500-32,000 | $21,000-83,500 |
+| Blue (or green) laser powder DED, same box | Same, with eyewear and windows rated at 445-455 nm (515 nm); IR-rated items don't count | $15,000-51,500 | $5,500-32,000 | $20,500-83,500 |
+| Laser head on the UR12e | A walk-in Class 1 cell with a roof and an interlocked door, a scanner, robot safety I/O tied to the laser shutter, plus everything above | $33,500-86,500 | $5,500-32,000 | $39,000-118,500 |
+| Arc wire DED (TIG, CMT), gantry | Ventilated enclosure with shade 10-12 filter windows, screens, arc interlock into the source's external stop, hood or torch extraction with HEPA, its own welding circuit, O₂ monitor | $8,000-26,500 | $7,500-42,000 | $15,500-68,500 |
+| Arc wire DED (CMT) on the UR12e | Screened cell (as at Mines), scanner or light curtain, torch extraction, welding circuit, O₂ monitor | $9,000-26,500 | $7,500-42,000 | $16,500-68,500 |
+| PTA powder DED, gantry | Arc controls plus the powder-handling set | $11,500-50,000 | $7,500-42,000 | $19,000-92,000 |
 
 **What drives the ranges:**
 - **The approval and the duct.** The field evaluation ($2,500-20,000) and the exhaust duct ($3,000-12,000) are
@@ -108,6 +108,7 @@ Severity: **H** = can kill, blind or burn down the room; **M** = serious injury 
 | 14 | Beryllium (BeCu feedstock) | all | H | Prohibited in CB 154 (PR 245 survey section 8) | $0 |
 | 15 | Hot parts and build plates | all | L | Gloves, hot-surface labels, cool-down before opening | in AR-07 |
 | 16 | Code status of a lab-built machine (IFC 2024 section 319) | all | (admin) | Field evaluation, operational permit | $2,500-20,000 (AP-01) |
+| 17 | Chilled-water leak onto the laser, welding source or wiring | all | M | Drip trays, a leak sensor wired into the interlock, hoses routed below electrical parts | $200-500 (EL-01) |
 
 ## 1. Laser (ANSI Z136.1-2022, Z136.9)
 
@@ -170,8 +171,8 @@ brackets. Ranges run from a wide head (cone 0.10-0.15 rad) to a narrow one (0.06
   replace the enclosure.
 - **Why IR eyewear does not protect at 450 nm.** Eyewear for 1070 nm uses an absorber whose band sits in the near
   IR, and it is made to pass visible light so the wearer can see. LG1, for example, transmits 59 % of visible
-  light (desktop-lpbf safety kit). At 450 nm its OD is close to zero, so a blue beam passes through as if no
-  glasses were worn. Blue eyewear is an orange filter rated at 445-455 nm, and green eyewear is a red or magenta
+  light (desktop-lpbf safety kit). It has no rated OD at 450 nm or 515 nm, and a lens that passes most visible
+  light can't hold back a beam that needs OD 6. A blue beam goes through it nearly as if no glasses were worn. Blue eyewear is an orange filter rated at 445-455 nm, and green eyewear is a red or magenta
   filter rated at 515-532 nm. If both sources share the room, use dual-rated filters, which pass less light. In
   any case the label must name every wavelength in use.
 
