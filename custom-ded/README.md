@@ -1,23 +1,160 @@
-# Custom copper DED (issue 469)
+# A custom copper DED instead of, or alongside, the custom aluminum LPBF? (issue 469)
 
-**Work in progress (6-hour run started 2026-12-16 21:00 UTC).** This README will start with the
-answer: which machine the lab should build first, custom copper DED or the custom aluminum LPBF
-of PR 294, and the leading DED design and its cost.
+[Issue 469](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/469), 2026-12-16. Sterling asked:
+"what if we were to try to build custom DED (targeting copper) instead of custom LPBF (targeting aluminum)? Explore
+this in depth." The study was to follow the way the desktop LPBF (issue 260, PRs 266 and 294) and the autonomous
+CNT growth instrument were developed ([`process/`](process/README.md)).
 
-Planned layout:
+**Status: a one-day design study.** Nothing here has been bought, built, quoted by a person, or reviewed by BYU's
+Laser Safety Officer, EHS or Facilities. Every number has a source link, comes from a model in this folder, or is
+labeled an estimate. Prices over $1,000 are rounded to the nearest $500 in prose; the CSVs keep exact prices with
+their URLs and read times. Edison was out of credits (HTTP 402) and the shared web-search quota ran out at about
+21:14 UTC, so later sources were read directly.
 
-| Folder | Contents |
+## The answer
+
+**Don't switch. Build both machines: the aluminum LPBF first, as decided, and the copper DED second. Start the
+DED's slow steps now, not after the LPBF runs.**
+
+- **Why the LPBF goes first.**
+  - **It is ready.** PR 294's pick prints its first sub-size tensile bars about 6.7 working weeks after the order
+    (4.7–15.1). It costs about $75,500 all-in ($85,000 with CB 154 facility work).
+  - **It fits the room as it is.** It runs on the existing two-pole outlet 1PA-3,5, and EHS has approved the
+    aluminum work (LPBF decisions 1 and 5, 2026-12-09).
+  - **It fills the gap the lab has.** The lab has no working LPBF today: Utah's Aconity is down and BYU's M2 is
+    broken (PR 294's 200 W study). The lab already uses copper DED at Utah (InssTek MX-Lab, 500 W) and at Mines
+    (FormAlloy X2, 1 kW, and a CMT cobot), which is where the ONR YIP proposal plans its DED work.
+- **Why the DED is not ready.**
+  - **It is a one-day design.** 54 of its 75 BOM lines are estimates, and 58 of its CAD parts are still envelopes.
+    Its first dense wall is about 22–28 weeks out with one student at 20 hours a week, or about 19 weeks with two
+    ([`fast-track/`](fast-track/README.md)).
+  - **It needs a circuit CB 154 doesn't have.** Its 1 kW laser needs a new 208 V 40 A two-pole circuit, or a panel
+    on the atomizer's transformer interlocked so the two never run together ([`design/`](design/architecture.md)).
+- **Why the DED is the better discovery machine, and so comes second rather than never.**
+  - **Throughput.** In the campaign twin ([`compare/`](compare/README.md)), with the same 40 hours a week of people,
+    it screens about **540 Cu-Ni-Al-Fe-Mn compositions a year against the LPBF's 33**. Each composition costs about
+    **$53 against $769** in consumables and **3.5 against 28 people-hours**. The reason: one atomizer run feeds about
+    20 DED pads, while every LPBF composition needs its own successful atomizer lot.
+  - **Powder.** In the lab's own C63000 lot, 69 % of the powder falls in the DED window (45–150 µm), against 23 % in
+    the LPBF window ([`lab-fit/feedstock.md`](lab-fit/feedstock.md)).
+  - **Funding.** The Navy money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA, ONR Global TOEE 27.1
+    (expeditionary repair) and America Makes' DED qualification call (`funding/leads/`).
+- **What to do this month, with no regrets.** Each of these is a drafted ping in [`pings/`](pings/README.md):
+  - ask Facilities for the circuit, or for the 45 kVA transformer the atomizer's maker recommended;
+  - run the Mines and Utah trial with the lab's NAB and CuNi powder, to set the window before buying;
+  - do the back-reflection study and the six CAD reconstruction children.
+- **What would move the DED to first:**
+  - the ONR YIP being funded;
+  - a circuit that comes quickly;
+  - the LPBF's used laser chain slipping;
+  - a requirement for graded Cu-Ni-Al-Fe-Mn libraries before aluminum parts.
+
+### The leading DED design: CuDED-1
+
+**A 1 kW, 1,080 nm fiber laser on a coaxial 4-jet powder head, over a 300 × 300 mm ball-screw table, inside a
+0.38 m³ steel Class 1 enclosure that is also the argon chamber.** Details in
+[`design/architecture.md`](design/architecture.md):
+
+| Part | What CuDED-1 uses |
 |---|---|
-| `process/` | One-page summary of how the desktop LPBF and the CNT growth instrument were developed |
-| `survey/` | Commercial, research and open-source copper DED; the physics of copper |
-| `routes/` | Laser powder, laser wire, arc wire and other routes compared |
-| `lab-fit/` | Alloy discovery, feedstock from the atomizer, the robot arms |
-| `design/` | Architecture, BOM with live prices, power and cooling budgets |
-| `cad/` | CadQuery CAD, interference and reach checks |
-| `sim/` | Melt pool, powder stream, shielding gas and wall distortion models |
-| `safety/` | Laser and arc safety, fume, gas, powder |
-| `fast-track/` | Cheapest setup for a dense copper test wall; Pareto table |
-| `compare/` | Copper DED against PR 294's aluminum LPBF |
-| `media/` | Text-free animation |
-| `pings/` | Drafted child pings, not posted |
-| `edison/` | Edison queries (credits were exhausted; see its README) |
+| Laser | Raycus RFL-C1000 class, about $4,000 on eBay, read through the lab Pi |
+| Head | Chinese coaxial 4-jet head, tilted 3–15° against back reflection |
+| Powder | Two disc feeders plus a lab-built feeder that weighs its hopper, for the atomizer's 0.5 kg lots |
+| Motion | 200 mm Z on the chamber roof (bellows); LinuxCNC on a Mesa 7I96S |
+| Substrate | 400 °C heater |
+| Gas | Flow purge to 500 ppm O₂ in about 19 min; one size-300 argon cylinder per 4-hour day |
+| Cooling | Building chilled water through a 60-plate brazed-plate heat exchanger at 25 °C: no chiller. A typical build takes 2.0 L/min, about 13 % of the atomizer's flow |
+
+- **Cost:** about **$26,000 low / $53,000 expected / $171,500 high** for the machine, with the first month of gas
+  and powder and 10 % contingency. It is $28,000 / $58,500 / $184,500 with Facilities' work
+  ([`design/out/bom-totals.md`](design/out/bom-totals.md)). The fast-track model adds approvals, a field evaluation
+  and safety controls, which brings its version of the same machine to about $79,500 expected.
+- **What it prints, per the melt-pool model** ([`sim/meltpool/`](sim/meltpool/README.md)):
+  - CuNi 90/10, CuNi 70/30 and NAB walls need about 0.4–0.7 kW of IR.
+  - Pads on a cold plate need 1.1–1.6 kW, and 20–27 % less on a 400 °C plate. So 1 kW covers the naval alloys.
+  - Pure Cu needs about 2 kW of IR at room temperature, 1–1.5 kW only with 200–400 °C preheat, or about 0.5 kW of
+    blue.
+- **Power** ([`design/out/power-budget.md`](design/out/power-budget.md)):
+  - 1PA-3,5 carries only a 300–400 W laser with the rest of the machine.
+  - 1 kW needs a new 208 V 40 A two-pole circuit (about $2,500, estimate), the interlocked atomizer-transformer
+    panel (up to 2.5 kW), or the 45 kVA transformer.
+  - The 1.5 kW lasers cost no more than the 1 kW ones, so the circuit sets the laser size, not the price.
+- **CAD** ([`cad/`](cad/README.md)):
+  - 101 parts, with 0 clashes in 7 build states. Motion sweeps clear by at least 5 mm, and the fiber bends at
+    150 mm.
+  - It measures 1,320 × 871 mm, is 2,142 mm tall (over the 2.0 m target) and weighs about 625 kg (estimate).
+  - The laser box needs its own rack.
+- **Safety** ([`safety/`](safety/README.md)):
+  - The direct beam and its mirror off copper stay above the eye limit for 70–118 m, so the enclosure must be
+    Class 1.
+  - Polished copper square to the beam can return 810–970 W toward the fiber, so the head is tilted and a return
+    photodiode trips the laser.
+  - Nickel fume needs 97–99.9 % capture at the source.
+
+![CuDED-1, CadQuery model](cad/out/render-machine.png)
+
+![Minimum delivered power for a fused bead by alloy and heat source](sim/meltpool/figures/min_power_summary.png)
+
+### The fast track: the cheapest setup that makes a dense copper test wall
+
+From the Pareto study over cost, weeks to first wall, density and risk ([`fast-track/`](fast-track/README.md) and
+[`pareto/`](pareto/README.md)). Every configuration passed a safety gate that fails closed, and a power gate against
+CB 154's circuits.
+
+| Goal | Pick | Expected cost (range) | First wall | Density | Risk |
+|---|---|---|---|---|---|
+| **Any dense Cu-alloy wall** (NAB or CuNi wire) | Pulsed MIG on a ball-screw XYZ kit, in a welding-curtain booth with a HEPA fume arm | about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks (7.5–24.5) | 99.5 % | 0.23 |
+| **Dense pure-Cu wall** | AC/DC pulse TIG with cold 99.99 % Cu wire in a flow-purged argon box with a 400 °C plate (after Cranfield's TIG walls at 102 % IACS, 125–150 A, under 800 ppm O₂) | about $40,500 ($17,500–88,500) | 15.6 weeks (10.4–30.6) | 99.5 % | 0.30 |
+| **Powder-fed, prints gradients from atomizer powder** | 1.5 kW IR laser, lab-built 2-hopper feeder, Chinese coaxial head, ball-screw kit, Class 1 argon box, heat exchanger loop, on the interlocked atomizer panel | about $69,500 ($35,500–146,000) | 27.9 weeks (18.7–48.4) | 99.5 % | 0.40 |
+
+- **Fast track, no capital.** Print the first walls on Mines' CMT cobot and FormAlloy X2, or on Utah's MX-Lab, with
+  the lab's atomizer powder or ERCuNiAl wire (ping 2).
+- **Arc wire is the cheapest dense route, but it can't use the atomizer's powder.** That's why the
+  discovery machine is the laser powder design.
+
+### Head to head (from [`compare/README.md`](compare/README.md); every cell sourced in `compare/compare.csv`)
+
+| | Al LPBF (PR 294's pick) | Cu DED (CuDED-1) | Favors |
+|---|---|---|---|
+| Capital cost, expected | $75,500 all-in; $85,000 with facility work | $58,500 with facility work (BOM); about $79,500 with approvals and safety controls (fast-track model) | DED, slightly |
+| Time to first part | sub-size E8 bars at 6.7 weeks (4.7–15.1) | dense wall at 22–28 weeks (one student), about 19 weeks (two) | LPBF, about 4× |
+| Part quality | 30 µm layers; fine features; tensile bars in the process the alloys are meant for | 1–2 mm beads; walls and pads that need machining; 99.5 % expected density | LPBF |
+| Compositions a year (twin) | 33 (17–50) | 539 (428–602) | DED, about 16× |
+| Consumables and people-hours a composition (twin) | $769; 28 h | $53; 3.5 h | DED |
+| Atomizer feedstock | Al melts far below 1,300 °C; 15–63 µm yield is the bottleneck | 69 % of C63000 powder in 45–150 µm; NAB yes, CuNi 90/10 probably, CuNi 70/30 no (60 °C margin) | DED |
+| Funding | DOE Genesis (FLAIME), NRL Al-alloy BAA, NSF MRI | ONR YIP FY27 (pending), Navy ManTech, TOEE 27.1, America Makes DED call | both; more Navy money for DED |
+| Safety | 400 W in a Class 1 box; Al dust; no Ni | 1–1.5 kW in a Class 1 box; copper back reflection; Ni fume | LPBF |
+| Room fit | benchtop; runs on 1PA-3,5 | 1.3 × 0.9 m floor, 2.1 m tall, 625 kg; new circuit; HEPA duct | LPBF |
+| Shared if both | atomizer, argon and O₂ monitor, 1070 nm eyewear, chilled-water tie-in, glovebox, UR12e powder moves, controls and safety patterns, the LSO program, people | | both |
+
+## What each part of the study found
+
+| Folder | Question | Answer in one line |
+|---|---|---|
+| [`process/`](process/README.md) | How were the LPBF and the CNT instrument developed? | ask → full design → cheapest machine that works → parallel children owning one subsystem each → integration that re-runs every check |
+| [`survey/`](survey/systems.md) | What has printed copper by DED, at what price, and what failed? | 67 published records. About 2 kW of IR covers every target alloy. The laser is now the cheap part. Failures (back reflection, hot nozzle tips, 36 % powder capture, heat build-up, z drift) are known and cheap to design out |
+| [`survey/physics.md`](survey/physics.md) | Why is copper hard? | Polished Cu absorbs 2.7 % at IR, 41 % green and 46 % blue. Molten Cu absorbs about 15 % at IR and powder 27–32 %. Aluminum absorbs 5–8 % at all three, so short wavelengths help copper only |
+| [`routes/`](routes/README.md) | Laser powder, laser wire, arc wire or something else? | **Pure Cu:** TIG in an argon tent (102 % IACS), then blue, then 2 kW IR. **Naval alloys:** CMT or MIG, then 1 kW IR powder. **Graded libraries:** IR laser powder with two or more feeders. **Cheapest wall:** Mines' CMT cobot |
+| [`lab-fit/`](lab-fit/) | Alloy discovery, the atomizer, the robots | Discovery: 24 compositions per kg and 32 a day on DED pads, against 2 per kg on LPBF. Five feedstocks span the whole Cu-Ni-Al-Fe-Mn box. Don't feed elemental Ni. **The UR12e on the MiR250 should carry powder, not the head** (4–26 mm docking error at the nozzle) |
+| [`design/`](design/architecture.md) | What would we build, and does CB 154 power and cool it? | CuDED-1 (above). Power is the first decision. Building chilled water through a plate exchanger is enough |
+| [`cad/`](cad/README.md) | Does it fit? | Yes, with 0 clashes and every motion sweep clear. It misses the height target and needs a separate laser rack. Fidelity: 12 B, 58 D |
+| [`sim/meltpool/`](sim/meltpool/README.md) | What power does each alloy need, by wavelength? | See the figure below. The fast analytic model is within −20 % to +13 % of the transient 3D model. The IR validation points needed about half the liquid-pool power |
+| [`sim/stream-gas/`](sim/stream-gas/README.md), [`sim/wall/`](sim/wall/README.md), [`sim/cluster/`](sim/cluster/README.md) | Powder stream, shielding gas, wall distortion; cluster jobs | see each README |
+| [`safety/`](safety/README.md) | What makes each route safe in CB 154? | Class 1 for any laser; back-reflection protection; Ni fume capture; argon O₂ monitor. Controls cost $20,500–83,500 for a laser gantry, including facility work |
+| [`fast-track/`](fast-track/README.md), [`pareto/`](pareto/README.md) | Cheapest dense copper wall; per-subsystem options | the table above |
+| [`compare/`](compare/README.md) | Which first? | the answer above; campaign twin in `compare/twin.py` |
+| [`media/`](media/README.md) | Show it | text-free animation of CuDED-1 being assembled and printing a wall |
+| [`pings/`](pings/README.md) | What next? | 12 drafted children (not posted): facility check, Mines/Utah trial, back reflection, six CAD reconstructions, subsystem Pareto, fast-track build plan, narrated video |
+| [`decisions.md`](decisions.md) | What must Sterling decide? | the open decisions in one list |
+| [`requirements.csv`](requirements.csv) | Was everything asked for done? | 43 requirements from the request, each with where it is answered |
+| [`edison/`](edison/README.md) | Edison | five queries written; all returned 402 (no credits); kept for a later run |
+
+## How to re-run
+
+```bash
+python custom-ded/check_all.py            # lints (US spelling, prose prices, contacts) and the quick model checks
+python custom-ded/check_all.py --heavy    # also the CAD clash, motion and reach sweep (about 10 minutes)
+```
+
+Each folder's README gives its own commands and run times. Python 3.12 with `numpy scipy matplotlib pandas cadquery
+trimesh manifold3d python-fcl pyvista pyamg` was used.
