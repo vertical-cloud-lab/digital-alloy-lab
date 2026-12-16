@@ -1,0 +1,9 @@
+2026-12-16T04:19:23Z 16439777 pKGFN (a), LPBF network, the file's costs, seeds 0-47, 2 threads
+2026-12-16T04:19:23Z 16439778 pKGFN (d), LPBF network, the file's costs, seeds 0-47
+2026-12-16T04:19:23Z 16439779 pKGFN (a), LPBF network, atomization 20, seeds 0-47, 2 threads
+2026-12-16T04:19:24Z 16439780 EIFN q1, sample_around_best sigma 0.025, refined recommendation, LPBF network, seeds 0-47
+2026-12-16T04:19:24Z 16439781 Manu pKGFN q1 seeds 0-2, 10 steps, at dca04b5 (reproduction of the first session)
+2026-12-16T04:00:05Z 16439451 Manu pKGFN q1 seeds 0-2, 10 steps, at ea77685 (reproduction of the first session; submitted with orc.sh directly)
+2026-12-16T04:34:45Z 16440242 pKGFN (a), the file costs, seeds 20 and 42 resubmitted (OMP_WAIT_POLICY=PASSIVE) after their tasks of 16439777 ran at about 1/20 speed: each process was pinned to two cores that it shared, about one core in total; cancelled at 04:35 UTC
+2026-12-16T04:35:39Z 16440246 pKGFN (a), the file costs, seeds 0-47, cap 13 h (max-seconds 46800), 2 threads, OMP_WAIT_POLICY=PASSIVE: the same runs as 16439777 continued to the full budget of 24 full evaluations (pkgfn_lpbf.sh submit-long)
+2026-12-16T07:12:00Z 16442796 pKGFN (a), the file costs, seeds 0-47, cap 13 h, 2 threads, 16 GB, MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0 OMP_WAIT_POLICY=PASSIVE: replaces 16440246 (cancelled at 07:12 UTC near step 110: glibc malloc fragmentation grew the (a) runs by about 70 MB a step, to the 10 GB limit at about step 120; with a fixed mmap threshold the resident memory stays flat)

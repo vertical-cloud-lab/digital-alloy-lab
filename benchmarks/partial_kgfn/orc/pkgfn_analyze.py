@@ -20,8 +20,9 @@ budget has no value past its last cost (NaN, left out of the means at that budge
 A pKGFN run killed before it wrote its JSON (out of memory: the 3 h 10 min (a) arrays ran with
 glibc's default allocator, whose fragmentation grew them past their 10 GB) is read from its log,
 which has a line per step with the group, cost and both regrets (to four decimals; a regret
-logged as 0.0000 is taken as 5e-5, the rounding bound). Such a run has no step-0 entry, so it
-has no value below its first step's cost, and no records or knowledge gradients by group: the
+logged as 0.0000 is taken as 5e-5, the rounding bound). Its step-0 entry is not logged: for
+option (a) it is EIFN's (``add_step0``), and a (d) run has no value below its first step's
+cost. It has no records or knowledge gradients by group either: the
 spend table's "not continued" counts it only where it is exact (no later step in the next
 group), and the knowledge-gradient table leaves it out.
 
@@ -104,8 +105,33 @@ def load_pkgfn(name: str, tag: str, atomization: float = 200.0) -> dict[int, dic
     return out
 
 
+def steps_of(r: dict) -> list[dict]:
+    """A run's steps, without its step-0 entry (batch 0) if it has one."""
+    h = r["history"]
+    return h[1:] if h and h[0]["batch"] == 0 else h
+
+
+STEP0_CHECK: dict[str, list[int]] = {}
+
+
+def add_step0(runs: dict, eifn: dict, arm: str) -> None:
+    """Option (a)'s step 0 is EIFN's: the same initial fit, recommendation rule and refinement
+    (checked on every run that wrote its JSON; ``STEP0_CHECK`` has the counts). A run rebuilt
+    from its log gets the EIFN run's step-0 regrets at its own initial cost."""
+    keys = ("regret_recommended", "regret_refined")
+    same = [all(r["history"][0][k] == eifn[s]["history"][0][k] for k in keys)
+            for s, r in runs.items() if not r.get("from_log") and s in eifn]
+    STEP0_CHECK[arm] = [int(sum(same)), len(same)]
+    if not same or not all(same):
+        return
+    for s, r in runs.items():
+        if r.get("from_log") and s in eifn:
+            e0 = eifn[s]["history"][0]
+            r["history"].insert(0, {"batch": 0, "cost": N_INIT * r["full_cost"], **{k: e0[k] for k in keys}})
+
+
 def arms() -> dict[str, dict[int, dict]]:
-    return {
+    A_ = {
         "pkgfn": load_pkgfn("pending", "saas"),
         "pkgfn_d": load_pkgfn("pending_point", "point"),
         "pkgfn_atom20": load_pkgfn("pending_atom20", "saas_atom20", 20.0),
@@ -113,6 +139,9 @@ def arms() -> dict[str, dict[int, dict]]:
         "eifn_sab": load(PK / "eifn" / "q1", "pending_sab_s025"),
         "eifn_c": load(C_EIFN, "pending"),
     }
+    for arm in ("pkgfn", "pkgfn_atom20", "pkgfn_long"):  # (d) has its own model, so its own step 0
+        add_step0(A_[arm], A_["eifn_sab"], arm)
+    return A_
 
 
 LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20",
@@ -209,8 +238,7 @@ def spend(runs: dict) -> dict:
                   "not_continued_share": float(stop[known, gi].sum() / tot) if tot else None}
     out["n_runs"] = len(runs)
     out["from_log"] = int(sum(bool(r.get("from_log")) for r in runs.values()))
-    out["steps_median"] = float(np.median([len(r["history"]) - (0 if r.get("from_log") else 1)
-                                           for r in runs.values()]))
+    out["steps_median"] = float(np.median([len(steps_of(r)) for r in runs.values()]))
     # a complete lineage ends in a tensile test, so the new complete ones are the tensile steps
     out["new_complete_median"] = float(np.median([r["n_eval"][-1] for r in runs.values()]))
     out["truncated"] = int(sum(bool(r.get("truncated")) for r in runs.values()))
@@ -220,9 +248,8 @@ def spend(runs: dict) -> dict:
 def overlap(a: dict, b: dict) -> dict:
     """Whether the runs in ``b`` repeat those in ``a`` step for step where both have steps."""
     def steps(r):  # every step as its log line records it (a log-rebuilt run has nothing more)
-        h = r["history"] if r.get("from_log") else r["history"][1:]
         return [(e["group"], f"{e['cost']:.0f}", f"{e['regret_recommended']:.4f}",
-                 f"{e['regret_refined']:.4f}") for e in h]
+                 f"{e['regret_refined']:.4f}") for e in steps_of(r)]
 
     seeds = sorted(set(a) & set(b))
     ident, first = 0, []
@@ -278,10 +305,14 @@ def tables(A_: dict, summary: dict) -> list[str]:
     if any(logs.values()):
         killed = {arm: sum(bool(r.get("killed")) for r in runs.values()) for arm, runs in A_.items()}
         summary["from_log"], summary["killed"] = logs, killed
+        chk = "; ".join(f"{LABELS[a]} {c[0]} of {c[1]}" for a, c in STEP0_CHECK.items() if c[1])
+        summary["step0_equals_eifn"] = STEP0_CHECK
         L += ["Runs killed for memory before writing their results are read from their logs (regrets to four "
-              "decimals, no step-0 entry, so no value at budget 0): "
-              + "; ".join(f"{LABELS[a]} {n} of {len(A_[a])} ({killed[a]} killed)" for a, n in logs.items() if n)
-              + ". Each such run stops at its last logged step, like a run the time cap stopped.", ""]
+              "decimals): " + "; ".join(f"{LABELS[a]} {n} of {len(A_[a])} ({killed[a]} killed)" for a, n in logs.items() if n)
+              + ". Each such run stops at its last logged step, like a run the time cap stopped. The logs do not "
+              "give step 0, the recommendation from the initial fit: option (a)'s is EIFN's (the same fit, rule and "
+              f"refinement; identical on every run with a results file: {chk}), so those runs take EIFN's, and the "
+              "(d) runs read from logs have no value at budget 0.", ""]
     for key, title in (("regret_refined", "refined recommendation (L-BFGS-B), recorded by this session's runs"),
                        ("regret_recommended", "recommendation by C's rule (1024 Sobol points and the completely evaluated points)")):
         L += [f"## Regret of the {title}", "",
@@ -302,6 +333,9 @@ def tables(A_: dict, summary: dict) -> list[str]:
              ("pkgfn", "eifn_c", "regret_recommended", "regret_recommended"),
              ("eifn_sab", "eifn_c", "regret_recommended", "regret_recommended"),
              ("pkgfn", "pkgfn_d", "regret_refined", "regret_refined"),
+             ("pkgfn_d", "eifn_sab", "regret_refined", "regret_refined"),
+             ("pkgfn_d", "eifn_sab", "regret_recommended", "regret_recommended"),
+             ("pkgfn_d", "eifn_c", "regret_recommended", "regret_recommended"),
              ("pkgfn_atom20", "eifn_sab", "regret_refined", "regret_refined"),
              ("pkgfn_atom20", "pkgfn", "regret_refined", "regret_refined"),
              ("pkgfn_long", "eifn_sab", "regret_refined", "regret_refined"),
@@ -394,7 +428,7 @@ def tables(A_: dict, summary: dict) -> list[str]:
     for arm, runs in A_.items():
         if not runs:
             continue
-        hs = [r["history"] if r.get("from_log") else r["history"][1:] for r in runs.values()]
+        hs = [steps_of(r) for r in runs.values()]
         acq = [sum(e["acq_seconds"] for e in h) for h in hs]
         fit = [sum(e["fit_seconds"] for e in h) for h in hs]
         per = [(a + f) / max(len(h), 1) for a, f, h in zip(acq, fit, hs)]
@@ -445,7 +479,9 @@ def figures(A_: dict) -> None:
     axes[0].set_ylabel("log10 regret (mean over seeds, 95% interval)")
     axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("LPBF network: pKGFN against EIFN at equal cost (issue 464)", fontsize=11, color="#333333")
-    fig.tight_layout()
+    fig.text(0.5, 0.905, "48 seeds per arm; a curve stops where fewer than 90% of its runs reached that cost "
+             "(the 3 h 10 min cap, or killed for memory)", ha="center", fontsize=8, color="#555555")
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "pkgfn_lpbf_regret.png", dpi=150)
     plt.close(fig)

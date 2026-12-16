@@ -1,0 +1,17 @@
+  lpbf pkgfn seed 2 step 1: calphad (kg/cost 7.51e-06), cost 16817, regret rec 0.0154 refined 0.0185, acq 32.6 s, fit 19.2 s
+  lpbf pkgfn seed 2 step 2: energy (kg/cost 3.62e-05), cost 16917, regret rec 0.0154 refined 0.0158, acq 30.5 s, fit 14.0 s
+  lpbf pkgfn seed 2 step 3: calphad (kg/cost 2.57e-05), cost 16918, regret rec 0.0154 refined 0.0156, acq 30.4 s, fit 17.7 s
+  lpbf pkgfn seed 2 step 4: energy (kg/cost 2.56e-05), cost 17018, regret rec 0.0154 refined 0.0170, acq 30.2 s, fit 15.9 s
+  lpbf pkgfn seed 2 step 5: energy (kg/cost 8.93e-06), cost 17118, regret rec 0.0240 refined 0.0156, acq 31.9 s, fit 15.8 s
+  lpbf pkgfn seed 2 step 6: energy (kg/cost 8.27e-06), cost 17218, regret rec 0.0234 refined 0.0164, acq 32.9 s, fit 15.6 s
+  lpbf pkgfn seed 2 step 7: energy (kg/cost 8.19e-06), cost 17318, regret rec 0.0237 refined 0.0167, acq 33.0 s, fit 14.7 s
+  lpbf pkgfn seed 2 step 8: calphad (kg/cost 2.43e-05), cost 17319, regret rec 0.0202 refined 0.0176, acq 33.1 s, fit 14.2 s
+  lpbf pkgfn seed 2 step 9: energy (kg/cost 2.61e-05), cost 17419, regret rec 0.0156 refined 0.0112, acq 33.1 s, fit 14.3 s
+  lpbf pkgfn seed 2 step 10: energy (kg/cost 4.14e-05), cost 17519, regret rec 0.0154 refined 0.0107, acq 32.7 s, fit 15.1 s
+  lpbf pkgfn seed 2 step 11: calphad (kg/cost 5.45e-06), cost 17520, regret rec 0.0234 refined 0.0094, acq 34.0 s, fit 16.1 s
+  lpbf pkgfn seed 2 step 12: energy (kg/cost 7.46e-06), cost 17620, regret rec 0.0154 refined 0.0100, acq 33.9 s, fit 14.9 s
+  lpbf pkgfn seed 2 step 13: energy (kg/cost 7.85e-06), cost 17720, regret rec 0.0269 refined 0.0174, acq 35.2 s, fit 16.0 s
+  lpbf pkgfn seed 2 step 14: calphad (kg/cost 6.28e-06), cost 17721, regret rec 0.0269 refined 0.0220, acq 37.4 s, fit 15.5 s
+  lpbf pkgfn seed 2 step 15: energy (kg/cost 3.91e-06), cost 17821, regret rec 0.0154 refined 0.0109, acq 38.8 s, fit 15.0 s
+  lpbf pkgfn seed 2 step 16: energy (kg/cost 2.64e-06), cost 17921, regret rec 0.0154 refined 0.0120, acq 41.2 s, fit 16.2 s
+  lpbf pkgfn seed 2 step 17: energy (kg/cost 2.58e-06), cost 18021, regret rec 0.0154 refined 0.0123, acq 40.8 s, fit 16.0 s

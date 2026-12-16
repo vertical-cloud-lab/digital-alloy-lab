@@ -1,0 +1,17 @@
+  lpbf pkgfn seed 10 step 1: energy (kg/cost 5.66e-05), cost 16916, regret rec 0.0241 refined 0.0249, acq 36.7 s, fit 16.3 s
+  lpbf pkgfn seed 10 step 2: energy (kg/cost 1.4e-05), cost 17016, regret rec 0.0241 refined 0.0294, acq 36.7 s, fit 17.7 s
+  lpbf pkgfn seed 10 step 3: calphad (kg/cost 2.52e-05), cost 17017, regret rec 0.0241 refined 0.0293, acq 35.5 s, fit 16.5 s
+  lpbf pkgfn seed 10 step 4: scan (kg/cost 7.78e-06), cost 17117, regret rec 0.0241 refined 0.0305, acq 35.2 s, fit 8.5 s
+  lpbf pkgfn seed 10 step 5: energy (kg/cost 1.15e-05), cost 17217, regret rec 0.0241 refined 0.0329, acq 34.7 s, fit 16.4 s
+  lpbf pkgfn seed 10 step 6: calphad (kg/cost 0.000105), cost 17218, regret rec 0.0241 refined 0.0333, acq 34.5 s, fit 15.6 s
+  lpbf pkgfn seed 10 step 7: calphad (kg/cost 7.86e-05), cost 17219, regret rec 0.0241 refined 0.0308, acq 33.8 s, fit 14.9 s
+  lpbf pkgfn seed 10 step 8: scan (kg/cost 3.46e-06), cost 17319, regret rec 0.0241 refined 0.0310, acq 32.2 s, fit 8.4 s
+  lpbf pkgfn seed 10 step 9: calphad (kg/cost 8.18e-06), cost 17320, regret rec 0.0241 refined 0.0317, acq 30.3 s, fit 15.3 s
+  lpbf pkgfn seed 10 step 10: calphad (kg/cost 2.25e-05), cost 17321, regret rec 0.0241 refined 0.0303, acq 29.4 s, fit 15.0 s
+  lpbf pkgfn seed 10 step 11: energy (kg/cost 7.22e-06), cost 17421, regret rec 0.0241 refined 0.0311, acq 32.0 s, fit 17.5 s
+  lpbf pkgfn seed 10 step 12: calphad (kg/cost 1.69e-05), cost 17422, regret rec 0.0241 refined 0.0309, acq 33.2 s, fit 14.9 s
+  lpbf pkgfn seed 10 step 13: calphad (kg/cost 7.33e-06), cost 17423, regret rec 0.0241 refined 0.0307, acq 34.8 s, fit 15.1 s
+  lpbf pkgfn seed 10 step 14: energy (kg/cost 6.31e-06), cost 17523, regret rec 0.0241 refined 0.0191, acq 35.8 s, fit 15.8 s
+  lpbf pkgfn seed 10 step 15: calphad (kg/cost 3.7e-05), cost 17524, regret rec 0.0241 refined 0.0190, acq 36.6 s, fit 14.6 s
+  lpbf pkgfn seed 10 step 16: calphad (kg/cost 6.58e-06), cost 17525, regret rec 0.0241 refined 0.0189, acq 38.9 s, fit 15.8 s
+  lpbf pkgfn seed 10 step 17: calphad (kg/cost 9.28e-06), cost 17526, regret rec 0.0241 refined 0.0189, acq 37.4 s, fit 14.9 s
