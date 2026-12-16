@@ -269,7 +269,7 @@ ASSEMBLY = [
          parts=["B1", "B2", "B5", "B7", "B8", "B9", "B10", "E4", "L12"], gate=""),
     dict(key="S1b", short="S1 optics", state="S1", name="S1: laser, cabinet and optics on the bench",
          hours=(8, 14, 20), after=["S1a"], shop=True,
-         parts=["L1", "L3", "L4", "L5b", "L6", "L7", "C6", "MON4"], gate=""),
+         parts=["L1", "L3", "L4", "L5b", "L6", "L7", "C6"], gate=""),   # MON4's coaxial branch goes on after S1's checks
     dict(key="S1c", short="S1 checks", state="S1", name="S1: guide-laser and scanner checks", hours=(10, 14, 21), after=["S1b"],
          shop=True, parts=["L5b"],
          gate="a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one about Jan 8), and the LSO's "
@@ -319,13 +319,22 @@ def bd_fwd(d, n):
     return d
 
 
+# rows whose slow line has an in-stock substitute (order-now.md): the date the plan uses instead
+ARRIVAL_OVERRIDE = {
+    "S1": PARTS_UNKNOWN_IN,   # IDEC's FB3W-413Z box is a 27-week factory order: an in-stock 4-hole 22 mm box instead;
+                              # the tower light (about 15 days) is needed for full power, not for proving the interlocks
+}
+
+
 def arrivals():
     """parts.csv id -> (expected, latest) date in hand, for orders placed Dec 17 (out/order-now.csv)."""
-    out = {}
+    out = {k: (v, None) for k, v in ARRIVAL_OVERRIDE.items()}
     path = OUT / "order-now.csv"
     if not path.exists():
         return out
     for r in csv.DictReader(open(path, newline="")):
+        if r["id"] in ARRIVAL_OVERRIDE:
+            continue
         lo = R.fnum(r["lead_bd_low"]) if r["lead_bd_low"].strip() else None
         hi = R.fnum(r["lead_bd_high"]) if r["lead_bd_high"].strip() else None
         if hi is None:

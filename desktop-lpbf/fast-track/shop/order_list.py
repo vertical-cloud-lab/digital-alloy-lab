@@ -73,6 +73,8 @@ NOW = {
     "H2": "AutomationDirect has 4 SL4848-VR-D; H2, H2b and H5 need 3", "H2b": "as H2", "H5": "as H2",
     "M1e": "one cordset: 0 at Digi-Key until Jan 18", "MON2": "MCWHL7 on lead time; SM1T2 3-4 weeks",
     "G10b": "60 business days: order now or use a stand-in",
+    "S1": "IDEC's FB3W-413Z box: 27-week factory lead at Digi-Key (or an in-stock box); the tower light ~15 days",
+    "MON4": "ST1XY-S and SM1T2: Thorlabs' overseas stock, 3-4 weeks",
 }
 WAIT = {
     "M3": "the feed piston (issue 422): a rising piston may replace the hopper",
@@ -108,7 +110,8 @@ GAUGES = [  # tooling-bom.csv's K section: bought for this job, or on hand in mo
 
 
 LATE_NAME = {"G10b": "the gas-cylinder process stand", "MON1": "the layer camera", "MON2": "the raking lights",
-             "G1b": "FT-1's argon regulator and flowmeter", "M1e": "the recoater chain's cordsets"}
+             "G1b": "FT-1's argon regulator and flowmeter", "M1e": "the recoater chain's cordsets",
+             "S1": "the interlock station", "MON4": "the coaxial photodiode"}
 LATE_NOTE = {
     "G10b": "Justrite says 'Usually ships in 60 business days'. Until it comes, S22's wall brackets (or a plain McMaster "
             "stand) hold the cylinders and the gas panel goes on the wall.",
@@ -117,6 +120,10 @@ LATE_NOTE = {
             "can stand in for the raking light.",
     "G1b": "Not late for FT-1 (Jan 11), but it lands after the break.",
     "M1e": "One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.",
+    "S1": "IDEC's FB3W-413Z box isn't stocked at Digi-Key (27-week factory lead). Any in-stock 4-hole box for 22 mm "
+          "operators takes the same switches. The PATLITE tower light ships in about 15 days.",
+    "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks. The rest is in stock. "
+            "Fit the coaxial branch after S1's checks, or ask Thorlabs for a US date.",
 }
 
 
@@ -443,9 +450,16 @@ rounds anything over $1,000 to the nearest $500.
   - The five used one-offs (L1, L3, L4, L5b, G5), about {round500(oneoff)} in all. All five are still listed today.
     The execution plan (section 1.4) also buys a backup of each on day 0, which costs about $5,500 more (section 1a).
   - The eight rows flagged on Dec 11-13 (MON1, L9, S19, G1b, L8b, M1d, M2, S17).
-  - Eight rows today's reads added: C5 (ships with the Zaber stages), E1 (the box; no ship date shown), H2, H2b and H5
-    (AutomationDirect has only 4 SOLO controllers for the 3 needed), M1e (one cordset is out at Digi-Key until
-    Jan 18), MON2 (the LED is on lead time) and G10b (60 business days).
+  - Ten rows today's reads added:
+    - C5, which ships with the Zaber stages;
+    - E1, the box: no ship date shown;
+    - H2, H2b and H5: AutomationDirect has only 4 SOLO controllers for the 3 needed;
+    - M1e: one cordset is out at Digi-Key until Jan 18;
+    - MON2: the LED is on lead time;
+    - G10b: 60 business days;
+    - S1: IDEC's 4-hole box is a 27-week factory order at Digi-Key, so use an in-stock box. The tower light ships in
+      about 15 days;
+    - MON4: two Thorlabs parts ship from overseas, 3-4 weeks.
 - **Order soon: {len(by['soon'])} rows, about {round500(tot['soon'])},** each by the date in section 2. Rows whose page
   shows no lead time are due Dec 17 too.
 {soon_lines}
@@ -583,8 +597,8 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     address bar sometimes didn't take the keystrokes, and the typed URL went into the page's quantity box instead.
     That put items on McMaster's anonymous order pad 11 times (G1, G4, G10c twice, S1, S5, K2, K5, K8, K12 and a
     stock tube). No account was signed in and checkout was never opened, so nothing was ordered. The reader was
-    stopped, McMaster's site data was cleared, and the last pass (22:38-22:41 UTC) loaded pages over DevTools only,
-    with no typing and no clicks.
+    stopped, McMaster's site data was cleared, and the last two passes (22:38-22:41 and 23:00-23:05 UTC) loaded pages
+    over DevTools only, with no typing and no clicks.
   - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
     moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
 - **Every read was checked by hand against the page text.** That check caught four false readings:

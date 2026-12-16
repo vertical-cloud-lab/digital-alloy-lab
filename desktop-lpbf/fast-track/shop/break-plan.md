@@ -150,6 +150,11 @@ The full list is [`order-now.md`](order-now.md). For this schedule:
   - G10b, the cylinder stand. S22's wall brackets stand in until it comes.
   - MON1, the HQ camera, and MON2's LED.
   - M1e's cordset.
+  - S1's IDEC FB3W-413Z box: 27 weeks from the factory. Any in-stock 4-hole box for 22 mm operators takes the same
+    switches, and the plan assumes one by Jan 4. The tower light ships in about 15 days. It is needed for full power,
+    not for proving the interlocks.
+  - MON4's XY mount and SM1T2: 3-4 weeks from Thorlabs' overseas stock. S1's optics go together without the coaxial
+    branch, and MON4 is fitted after S1's checks.
   - G1b, the argon regulator, arrives just after the break, before FT-1 needs it.
 - **No date given:** L8b's window and L9's dump. The in-stock fallbacks are in `order-now.md` section 1a.
 
@@ -176,8 +181,8 @@ with days to spare in scenario A.
 | S1: bench, frame and fiber mast | Mon Jan 4 | the frame lengths and the bench (B1) |
 | S1: laser, cabinet and optics on the bench | Tue Jan 5 | the laser (Dec 28-30), head, lens and card; the cabinet (C6) |
 | S1: guide-laser and scanner checks (2 days) | Jan 7-8 with a spare PC; about Jan 11-12 with a new one | **a PC with a free PCIe slot (C1); the LSO's word on guide-laser work** |
-| S2: box fitted, interlocks wired and proven | Thu Jan 7 (2 person-hours left on Jan 6) | the box (E1: no date shown; assumed Jan 4) |
-| S2: full power into the dump | about Tue Jan 12 | **the LSO's registration and SOP; the 208/240 V circuit; the chilled-water loop (L10w)**. L10w takes 12-13 business days from its order, so about Jan 11 if ordered Dec 17. With the in-stock ASCO 8210G002 in place of the Bürkert valve it takes days, if the tap gives 0.35 bar or more ([`../cooling/README.md`](../cooling/README.md)) |
+| S2: box fitted, interlocks wired and proven | Thu Jan 7 (2 person-hours left on Jan 6) | the box (E1: no date shown; assumed Jan 4); an in-stock 4-hole box in place of IDEC's FB3W-413Z (27 weeks) |
+| S2: full power into the dump | about Tue Jan 12 | **the LSO's registration and SOP; the 208/240 V circuit; the chilled-water loop (L10w)**; the PATLITE tower light (about 15 days). The coaxial photodiode (MON4) can follow.  L10w takes 12-13 business days from its order, so about Jan 11 if ordered Dec 17. With the in-stock ASCO 8210G002 in place of the Bürkert valve it takes days, if the tap gives 0.35 bar or more ([`../cooling/README.md`](../cooling/README.md)) |
 | FT-0: in the box, then purge and heat | Fri Jan 8 and Mon Jan 11 | S2's box; argon (G2, a call); the O2 analyzer (G5) |
 | **FT-0: first tracks** | **about Wed Jan 13** | S2 at full power; **EHS's review of the aluminum powder work** |
 | FT-1: upgrade, re-commission, powder layers (3 days), coupons (2 days) | **about Mon Jan 25** for first coupons | about 7 working days after first tracks; MLK Day (Jan 18) is a BYU holiday |
