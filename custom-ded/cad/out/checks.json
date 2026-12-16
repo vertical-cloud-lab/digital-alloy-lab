@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-16 22:06",
+ "utc": "2026-12-16 22:12",
  "standoff": {
   "rows": [
    {
@@ -231,7 +231,100 @@
   "hose_min_radius_mm": 166.7,
   "hose_note": "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)",
   "hose_ok_100": true,
-  "height_from_fiber_loop_mm": 2142.0
+  "height_from_fiber_loop_mm": 2142.0,
+  "laser_fit": [
+   {
+    "laser": "Raycus RFL-C1000 (expected)",
+    "depth_mm": 727,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 157,
+    "ok_150": true,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1043
+   },
+   {
+    "laser": "Raycus RFL-C1000 (expected)",
+    "depth_mm": 727,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 67,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1133
+   },
+   {
+    "laser": "RECI FSC 1000",
+    "depth_mm": 754,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 130,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1070
+   },
+   {
+    "laser": "RECI FSC 1000",
+    "depth_mm": 754,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 40,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1160
+   },
+   {
+    "laser": "nLIGHT AFX-1000",
+    "depth_mm": 677,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 207,
+    "ok_150": true,
+    "ok_200": true,
+    "frame_width_for_200_mm": 1000
+   },
+   {
+    "laser": "nLIGHT AFX-1000",
+    "depth_mm": 677,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 117,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1083
+   },
+   {
+    "laser": "Raycus RFL-C 750 W",
+    "depth_mm": 663,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 221,
+    "ok_150": true,
+    "ok_200": true,
+    "frame_width_for_200_mm": 1000
+   },
+   {
+    "laser": "Raycus RFL-C 750 W",
+    "depth_mm": 663,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 131,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1069
+   },
+   {
+    "laser": "design v2 envelope",
+    "depth_mm": 760,
+    "rear_connector_room_mm": 0,
+    "largest_bend_mm": 124,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1076
+   },
+   {
+    "laser": "design v2 envelope",
+    "depth_mm": 760,
+    "rear_connector_room_mm": 90,
+    "largest_bend_mm": 34,
+    "ok_150": false,
+    "ok_200": false,
+    "frame_width_for_200_mm": 1166
+   }
+  ],
+  "laser_fit_note": "X width inside the frame 920 mm; 20 mm strain relief; the fiber's vertical leg 16 mm inside the frame; rear connectors (water, AC, DB25) need about 90 mm (estimate)"
  },
  "glove": {
   "reach_mm_estimate": 600.0,
@@ -376,7 +469,7 @@
   "mass_total_kg": 622.5
  },
  "clash": {
-  "pairs_intersected": 360,
+  "pairs_intersected": 364,
   "summary": [
    {
     "state": 1,
@@ -423,7 +516,7 @@
    {
     "state": 8,
     "parts": 19,
-    "clashes": 0,
+    "clashes": 1,
     "contacts": 18
    }
   ],
@@ -1312,7 +1405,14 @@
    },
    "8": {
     "parts": 19,
-    "clashes": [],
+    "clashes": [
+     {
+      "a": "UR12e forearm",
+      "b": "Cladding head body (robot)",
+      "volume_mm3": 36.32,
+      "state": 8
+     }
+    ],
     "contacts": [
      {
       "a": "MiR250 mobile base (800 x 580 x 300)",
@@ -1359,49 +1459,49 @@
      {
       "a": "UR12e base",
       "b": "UR12e shoulder",
-      "volume_mm3": 845501.06,
+      "volume_mm3": 845482.56,
       "state": 8,
       "why": "joint 1"
      },
      {
       "a": "UR12e shoulder",
       "b": "UR12e upper arm",
-      "volume_mm3": 498705.81,
+      "volume_mm3": 498697.27,
       "state": 8,
       "why": "joint 2"
      },
      {
       "a": "UR12e upper arm",
       "b": "UR12e elbow",
-      "volume_mm3": 323301.09,
+      "volume_mm3": 323277.88,
       "state": 8,
       "why": "joint 3"
      },
      {
       "a": "UR12e elbow",
       "b": "UR12e forearm",
-      "volume_mm3": 217018.74,
+      "volume_mm3": 217016.0,
       "state": 8,
       "why": "joint 3"
      },
      {
       "a": "UR12e forearm",
       "b": "UR12e wrist 1",
-      "volume_mm3": 232374.54,
+      "volume_mm3": 232376.15,
       "state": 8,
       "why": "joint 4"
      },
      {
       "a": "UR12e wrist 1",
       "b": "UR12e wrist 2",
-      "volume_mm3": 119973.77,
+      "volume_mm3": 119976.58,
       "state": 8,
       "why": "joint 5"
      },
      {
       "a": "UR12e wrist 2",
       "b": "UR12e wrist 3",
-      "volume_mm3": 119976.79,
+      "volume_mm3": 119976.94,
       "state": 8,
       "why": "joint 6"
      },
@@ -1441,10 +1541,10 @@
       "why": "cup around the nozzle"
      }
     ],
-    "touching": 3
+    "touching": 6
    }
   },
-  "seconds": 2.9
+  "seconds": 3.0
  },
  "robot": {
   "targets": 98,
@@ -2075,14 +2175,24 @@
    "dy": ">400 mm",
    "dyaw": ">40 deg"
   },
+  "mir_spec_corners": {
+   "VL-marker docking (+-3 mm, +-0.5 deg)": {
+    "corners_good": 8,
+    "of": 8
+   },
+   "no marker (+-60 mm X, +-85 mm Y, +-4 deg)": {
+    "corners_good": 8,
+    "of": 8
+   }
+  },
   "ik_fk_roundtrip_bad_of_500": 0,
-  "seconds": 26.3,
+  "seconds": 24.9,
   "q_nominal_center_deg": [
-   -12.1,
-   -60.0,
-   87.6,
-   152.4,
-   102.1,
+   -167.9,
+   -120.0,
+   -87.6,
+   27.6,
+   -102.1,
    -180.0
   ]
  },
@@ -2606,7 +2716,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 25.7
+  "seconds": 27.0
  },
- "seconds": 56.1
+ "seconds": 26.6
 }

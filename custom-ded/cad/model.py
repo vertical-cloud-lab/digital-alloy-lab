@@ -45,7 +45,9 @@ SRC = {
     "ur12e": "https://www.universal-robots.com/products/ur12e/",
     "ur_limits": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/rolling/"
                  "config/ur12e/joint_limits.yaml",
-    "mir250": "https://mobile-industrial-robots.com/products/robots/mir250",
+    "mir250": "https://mobile-industrial-robots.com/products/robots/mir250/specifications (800 x 580 x 300 mm, "
+              "94 kg; docking to a VL-marker +-3 mm X and Y, +-0.5 deg; moving to a position +-60 mm X, "
+              "+-85 mm Y, +-4 deg)",
     "omron": "https://www.ia.omron.com/products/family/1294/",
     "duda": "https://www.dudadiesel.com/choose_item.php?id=B3-12A",
     "cyl300": "size-300 argon cylinder, about 9.25 in. x 55 in. (common US size; estimate)",
@@ -108,13 +110,19 @@ CHANGES = [
      "overlaps the Y module's back end and the XY base plate."),
     ("Feeders", "On a shelf outside the frame's right side (X 1000-1320, Z 1450): two 300 x 400 feeders do not fit "
      "on the roof inside the frame next to the hood."),
-    ("Laser", "Lies flat on a shelf above the cooling skid with its front panel facing -X, so the fiber's 200 mm "
-     "bend fits inside the frame (front-facing, the 663 mm box leaves no room for the bend in an 850 mm frame)."),
+    ("Laser", "The expected Raycus RFL-C1000 box (727 mm deep) lies flat on a shelf above the cooling skid with its "
+     "front panel facing -X. That leaves room for a 150 mm fiber bend inside the frame (the task's minimum), not "
+     "the 200 mm the design notes estimate for the armored fiber, and no room for the rear connectors (see checks, "
+     "laser fit). Front-facing, the box leaves no room for any bend in an 850 mm frame."),
     ("Fiber route", "Up the 32 mm gap between the chamber's left wall and the frame, through grommets in the floor "
      "and roof plates (outside the argon), then a rolling U-loop in the hood down to the QBH. The fiber never "
      "enters the argon: the bellows is the only gas seal around the head."),
     ("HEPA housing", "In the lower bay, front right (not on the back of the frame) so the footprint stays inside "
-     "the frame; the 1 in. exhaust hose runs down the right-hand gap."),
+     "the frame. The exhaust hose runs down the 32 mm gap beside the right wall, which takes a 3/4 in. hose "
+     "(OD 27), not the 1 in. the notes give."),
+    ("Power meter", "The table top's and insulation board's front-left corners are notched (R 56) so the Ø100 "
+     "power-meter head at the table offset (-150, -150) clears them; at x = y = +150 it sits under the nozzle."),
+    ("Buck-boost transformer", "On a shelf over the HEPA housing (design: beside the electrical cabinet)."),
     ("Gas panel, O2 analyzer", "Outside the right side panel (gas panel Z 300-700, analyzer Z 1250-1400) because "
      "the lower bay is full."),
     ("Hood", "Spans X 40-700 to cover the fiber loop; its height comes from the fiber loop (check d)."),
@@ -937,8 +945,8 @@ def robot_parts(q=None, dock=(0.0, 0.0, 0.0)):
         q = robot_home_working_pose()
     parts = []
     m = RV["mir"]
-    parts.append(Part("MiR250 mobile base (800 x 580 x 300)", "robot", COL["mir"], 8, box(*m), mass=83.0,
-                      grade="B", src="mir250 (outline and 83 kg)"))
+    parts.append(Part("MiR250 mobile base (800 x 580 x 300)", "robot", COL["mir"], 8, box(*m), mass=94.0,
+                      grade="B", src="mir250"))
     parts.append(Part("Top module with UR control box (estimate)", "robot", "#5d6d7e", 8, box(*RV["top"]), mass=30.0,
                       grade="D", src="estimate"))
     t = RV["table"]

@@ -4164,9 +4164,9 @@
      1.0
     ]
    ],
-   "mass_kg": 83.0,
+   "mass_kg": 94.0,
    "grade": "B",
-   "source": "mir250 (outline and 83 kg)",
+   "source": "https://mobile-industrial-robots.com/products/robots/mir250/specifications (800 x 580 x 300 mm, 94 kg; docking to a VL-marker +-3 mm X and Y, +-0.5 deg; moving to a position +-60 mm X, +-85 mm Y, +-4 deg)",
    "note": "",
    "bbox_mm": [
     [

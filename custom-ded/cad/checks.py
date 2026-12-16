@@ -471,6 +471,19 @@ def bend_check():
     out["hose_note"] = "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)"
     out["hose_ok_100"] = hmin >= 100
     out["height_from_fiber_loop_mm"] = round(max(f["loop_top_Z"] for f in out["fiber"]) + 6 + 20, 0)
+    # laser fit across the X width of the lower bay: box + rear connectors + strain relief + bend + fiber leg
+    inner = M.V("frame_w") - 2 * M.V("tube")
+    rows = []
+    for nm, depth in (("Raycus RFL-C1000 (expected)", 727), ("RECI FSC 1000", 754), ("nLIGHT AFX-1000", 677),
+                      ("Raycus RFL-C 750 W", 663), ("design v2 envelope", 760)):
+        for rear in (0, 90):
+            room = inner - depth - rear - 20 - (56 - M.V("tube"))
+            rows.append({"laser": nm, "depth_mm": depth, "rear_connector_room_mm": rear,
+                         "largest_bend_mm": room, "ok_150": room >= 150, "ok_200": room >= 200,
+                         "frame_width_for_200_mm": int(M.V("frame_w") + max(0, 200 - room))})
+    out["laser_fit"] = rows
+    out["laser_fit_note"] = ("X width inside the frame %d mm; 20 mm strain relief; the fiber's vertical leg 16 mm "
+                             "inside the frame; rear connectors (water, AC, DB25) need about 90 mm (estimate)" % inner)
     return out
 
 
@@ -634,6 +647,14 @@ def robot_reach(n=7):
         results.append({"dock": {"dx_mm": dock[0], "dy_mm": dock[1], "dyaw_deg": dock[2]},
                         **summarize(rec, yaw0, bid0)})
     n_good = sum(r["good"] for r in results)
+    # MiR250 published accuracies (mir250 specifications page): VL-marker docking +-3 mm, +-0.5 deg; moving to a
+    # position without a marker +-60 mm X, +-85 mm Y, +-4 deg. Corners of each box, same program.
+    spec = {}
+    for tag, (ex, ey, ea) in (("VL-marker docking (+-3 mm, +-0.5 deg)", (3, 3, 0.5)),
+                              ("no marker (+-60 mm X, +-85 mm Y, +-4 deg)", (60, 85, 4))):
+        corners = [(sx * ex, sy * ey, sa * ea) for sx in (-1, 1) for sy in (-1, 1) for sa in (-1, 1)]
+        ok = [_eval(targets, M.T_world_base(*d), yaw0, bid0, obstacles)["good"] for d in corners]
+        spec[tag] = {"corners_good": int(sum(ok)), "of": len(ok)}
     pc3 = np.array([pc[0], pc[1], M.RV["sub_top"]])
     p0 = np.linalg.inv(Twb0) @ np.append(pc3, 1)
     shifts = [float(np.linalg.norm((np.linalg.inv(M.T_world_base(*d)) @ np.append(pc3, 1))[:3] - p0[:3]))
@@ -668,6 +689,7 @@ def robot_reach(n=7):
             "yaw_branch_candidates_meeting_kinematic_criteria": n_full,
             "nominal": nominal, "docks": results, "docks_good": n_good, "docks_total": len(results),
             "max_plate_shift_mm": round(max(shifts), 1), "docking_margin_same_program": margin,
+            "mir_spec_corners": spec,
             "ik_fk_roundtrip_bad_of_500": bad, "seconds": round(time.time() - t0, 1),
             "q_nominal_center_deg": [round(math.degrees(v), 1) for v in M.robot_home_working_pose(yaw0 - radial)]}
 
@@ -770,7 +792,10 @@ def write_report(R):
           f"- Main powder hose S-span: minimum radius {d['hose_min_radius_mm']} mm over the stroke "
           f"({d['hose_note']}; ok = {d['hose_ok_100']}).",
           f"- The fiber loop sets the machine height: hood top Z {d['height_from_fiber_loop_mm']:.0f} mm.", "",
-          md_table(d["hose"], ["z", "min_radius_mm", "at"])]
+          md_table(d["hose"], ["z", "min_radius_mm", "at"]),
+          f"Laser fit across the lower bay ({d['laser_fit_note']}):", "",
+          md_table(d["laser_fit"], ["laser", "depth_mm", "rear_connector_room_mm", "largest_bend_mm", "ok_150",
+                                    "ok_200", "frame_width_for_200_mm"])]
     e = R["glove"]
     L += ["## (e) Glove-port reach (estimate: ~600 mm from the port)", "",
           md_table(e["rows"], ["table_at", "max_corner_distance_mm", "corners_mm", "reachable"]),
@@ -785,6 +810,10 @@ def write_report(R):
           f"(dx, dy in -10/0/+10 mm, yaw -1/0/+1 deg about the MiR center). The plate moves up to "
           f"{f['max_plate_shift_mm']} mm in the robot's frame across these errors, so the path must be "
           "re-registered after each docking (fiducial or touch probe) even where it stays reachable.", "",
+          f"Same program, one axis at a time, the plate stays reachable up to dx +-{f['docking_margin_same_program']['dx']} "
+          f"mm, dy {f['docking_margin_same_program']['dy']}, yaw {f['docking_margin_same_program']['dyaw']}. MiR's "
+          "published accuracies, corners of each box: " + "; ".join(f"{k}: {v['corners_good']} of {v['of']} good"
+                                                                 for k, v in f["mir_spec_corners"].items()) + ".", "",
           md_table([{**r["dock"], **{k: v for k, v in r.items() if k != "dock"}} for r in f["docks"]],
                    ["dx_mm", "dy_mm", "dyaw_deg", "good", "reached", "of", "yaw_deg_rel_radial", "branch",
                     "min_abs_sin_q5", "min_abs_sin_q3", "min_shoulder_term_mm", "min_link_clearance_mm",
