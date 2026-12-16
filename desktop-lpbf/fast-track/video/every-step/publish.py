@@ -3,6 +3,7 @@
 
     python publish.py describe [--max-sections 60]    out/youtube.json from /tmp/es/out/ch*.json
     python publish.py upload /tmp/es/out/every-step.mp4
+    python publish.py collect       out/: the SRT, chapter list, beat timings and every-step-beats.csv (time -> beat)
 
 The chapter list in the description is the chapters plus their sections (each at least 12 s after the one before,
 as YouTube needs at least 10 s per chapter), so the player's chapter bar steps through the sections.
@@ -124,8 +125,79 @@ def upload(path: str, privacy="unlisted", key="full"):
     print(recs[key]["url"])
 
 
+def collect(name="every-step"):
+    """Copy what a reviewer or a later run needs from the scratch folder into out/ (all small text): the SRT, the
+    chapter list, the chapter offsets, each chapter's beat timings (without the scratch segment paths), and
+    out/every-step-beats.csv, which maps a time in the full video to its beat (for turning a timestamped YouTube
+    comment into the storyboard line to fix)."""
+    import csv
+    import shutil
+    OUTD.mkdir(exist_ok=True)
+    for f in (f"{name}.srt", f"{name}-chapters.txt", f"{name}-offsets.json"):
+        if (SCR / f).exists():
+            shutil.copy(SCR / f, OUTD / f)
+    offs = json.loads((SCR / f"{name}-offsets.json").read_text())
+    rows = []
+    for p in sorted(SCR.glob("ch*.json"), key=lambda p: int(p.stem[2:])):
+        m = json.loads(p.read_text())
+        m.pop("segments", None)
+        (OUTD / p.name).write_text(json.dumps(m, indent=1, ensure_ascii=False))
+        off = offs.get(str(m["chapter"]))
+        if off is None:
+            continue
+        for b in m["beats"]:
+            t = off + b["start"]
+            rows.append([stamp(t, True), round(t, 2), round(b["dur"], 2), m["chapter"], b["id"], b.get("section", ""),
+                         b.get("heading", ""), b.get("visual", ""), b.get("gap", "")])
+    with open(OUTD / f"{name}-beats.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["time", "t_s", "dur_s", "chapter", "beat", "section", "heading", "visual", "gap"])
+        w.writerows(rows)
+    print(f"out/: {len(rows)} beats indexed")
+
+
+def readme(name="every-step"):
+    """Fill README.md's results block: the video, and a table of chapters with their start (a link into the video),
+    beats, length and gap banners. Reads out/ (run `collect` first) and out/youtube_upload.json if it exists."""
+    import re as _re
+    offs = json.loads((OUTD / f"{name}-offsets.json").read_text())
+    recs = json.loads((OUTD / "youtube_upload.json").read_text()) if (OUTD / "youtube_upload.json").exists() else {}
+    url = recs.get("full", {}).get("url", "")
+    vid = recs.get("full", {}).get("video_id", "")
+    total, rows = 0.0, []
+    for n in sorted(int(k) for k in offs):
+        m = json.loads((OUTD / f"ch{n}.json").read_text())
+        gaps = sum(1 for b in m["beats"] if b.get("gap"))
+        t = offs[str(n)]
+        when = stamp(t, True)
+        if vid:
+            when = f"[{when}](https://youtu.be/{vid}?t={int(t)})"
+        name_ = m["title"] if n == 0 else f"{n}. {m['title']}"
+        link = f"[{name_}](ch{n}/STORYBOARD.md)"
+        rows.append(f"| {when} | {link} | {len(m['beats'])} | {m['seconds'] / 60:.1f} min | {gaps} |")
+        total += m["seconds"]
+    nb = sum(int(r.split("|")[3]) for r in rows)
+    ng = sum(int(r.split("|")[5]) for r in rows)
+    head = (f"**The video:** {url} (unlisted, {stamp(total, True)})." if url else
+            f"**Rendered, not uploaded yet** ({stamp(total, True)}).")
+    block = [head, "", "| Starts at | Chapter (storyboard) | Beats | Length | Gap banners |", "|---|---|---|---|---|",
+             *rows, f"| | **Total** | **{nb}** | **{total / 3600:.2f} h** | **{ng}** |", "",
+             "Captions: [`out/every-step.srt`](out/every-step.srt) (one caption per sentence, timed from the "
+             "narration). Chapter list: [`out/every-step-chapters.txt`](out/every-step-chapters.txt)."]
+    rp = HERE / "README.md"
+    txt = rp.read_text()
+    txt = _re.sub(r"<!-- results -->.*?<!-- /results -->", "<!-- results -->\n" + "\n".join(block) +
+                  "\n<!-- /results -->", txt, flags=_re.S)
+    rp.write_text(txt)
+    print("\n".join(block))
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "describe":
+    if len(sys.argv) > 1 and sys.argv[1] == "readme":
+        readme()
+    elif sys.argv[1] == "describe":
         describe(int(sys.argv[3]) if len(sys.argv) > 3 else 60)
     elif sys.argv[1] == "upload":
         upload(sys.argv[2])
+    elif sys.argv[1] == "collect":
+        collect()

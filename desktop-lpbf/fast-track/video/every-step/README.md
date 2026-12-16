@@ -1,19 +1,68 @@
 # Every-step video of FT-1 (issue #476)
 
-Work in progress. A multi-hour, narrated video of FT-1 that shows every step, from the first order to routine
-maintenance, for the build team's in-depth feedback reviews. Each reviewer can work through it chapter by chapter
-and leave timestamped YouTube comments.
+A multi-hour, narrated video of FT-1 that shows every step, from the first order to routine maintenance, for the
+build team's in-depth feedback reviews. Each reviewer can work through it chapter by chapter and leave timestamped
+YouTube comments.
 
-Chapters, in order:
+<!-- results -->
+Not rendered yet.
+<!-- /results -->
 
-1. Ordering
-2. Making parts
-3. Assembly, step by step
-4. Wiring and gas
-5. Installation in CB 154
-6. Testing and commissioning
-7. Operation
-8. Maintenance and failure recovery
+## How to review
 
-The render scripts, the storyboards, the narration script, the SRT captions and the chapter list will land here.
-MP4s over 50 MB are not committed.
+- Work through one chapter at a time. When a step is missing, wrong or out of order, pause and leave a YouTube
+  comment with the time stamp.
+- Every number on screen carries a label: **source** (read from a file, a datasheet, a quote or a manual), **model**
+  (computed by a script or model in the repository), **estimate** (a judgment, an allowance or a mock value) or
+  **gap** (not known or not designed yet).
+- A red **GAP** banner marks a step that isn't designed yet, a value nobody has, or a question still open with
+  Facilities, EHS, the laser safety officer or a vendor. The steps still appear; they are where a review helps most.
+  [`GAPS.md`](GAPS.md) lists every banner with its time in the video.
+- Nothing has been bought or built yet. Arrival dates are mock, made parts are shown from their programs and
+  drawings, and the motion comes from the assembly model (video v4). The narration is a synthetic voice
+  (Kokoro-82M, voice af_heart).
+- To read instead of watch: each chapter's `STORYBOARD.md` has every beat (what is on screen, what is said, the
+  panel, and its time in the video), and its `README.md` has the sources, the gaps and every value tagged estimate
+  or gap. [`out/every-step-beats.csv`](out/every-step-beats.csv) maps a time in the video to its beat, so a
+  timestamped comment leads straight to the storyboard line to fix.
+
+## How it is made
+
+Each chapter is a `storyboard.json` of *beats* ([`SPEC.md`](SPEC.md)). A beat is one step: a picture (a CAD still,
+a drawn card, a table, a list, or a clip cut from the v4 assembly animation or from a G-code toolpath animation), a
+short spoken passage, and a panel of parts, tools, settings, checks and time. Each chapter's `build_storyboard.py`
+writes its storyboard from the repository's own files (parts lists, the full BOM of PR 473, the shop plan of PR 466,
+video v4's 1,383-step procedure, `ftctl`'s config, the reliability study), so a number on screen traces to a file.
+The chapters were written by eight agents in parallel, one per chapter, then narrated and rendered centrally.
+
+[`es.py`](es.py) does the rest: `check` (schema, paths, tags, US spelling, length), `preview` (PNG frames),
+`tts` (one WAV per sentence, cached by its spoken text), `render` (1080p30 segments, one per beat, cached by
+content; the chapter's audio at -16 LUFS; one caption per sentence), `stitch` (the chapters joined without
+re-encoding, the SRT and the chapter list), `md` (`STORYBOARD.md`) and `gaps`. Other scripts:
+[`tts_worker.py`](tts_worker.py) narrates storyboards as they are written, [`qa_hear.py`](qa_hear.py) transcribes
+a sample of the narration with Whisper to catch words Kokoro says badly, [`make_readmes.py`](make_readmes.py) writes
+the chapter READMEs and `GAPS.md`, and [`publish.py`](publish.py) writes the YouTube description, uploads, and
+copies the captions and timings into `out/`.
+
+```bash
+V=desktop-lpbf/fast-track/video/every-step
+for n in 1 2 3 4 5 6 7 8; do python $V/ch$n/build_storyboard.py; done   # storyboards (and their stills)
+python $V/es.py check 0 1 2 3 4 5 6 7 8
+python $V/es.py tts 0 1 2 3 4 5 6 7 8         # Kokoro-82M ONNX files in /tmp/kokoro/
+python $V/es.py render 0 1 2 3 4 5 6 7 8
+python $V/es.py stitch 0 1 2 3 4 5 6 7 8      # /tmp/es/out/every-step.mp4, .srt, -chapters.txt
+python $V/publish.py collect && python $V/publish.py describe && python $V/make_readmes.py
+```
+
+Some clips need scratch files that the chapter scripts regenerate (chapter 2's G-code animations:
+`ch2/gcode_anim.py`; chapter 1's PR 473 extract). The MP4s are not committed; the video is on YouTube.
+
+## Folders
+
+| Path | What |
+|---|---|
+| `ch0/` | the opening: how to review |
+| `ch1/` … `ch8/` | one chapter each: `build_storyboard.py`, `storyboard.json`, `assets/`, `README.md`, `STORYBOARD.md` |
+| `out/` | captions (`every-step.srt`), chapter list, beat timings, `every-step-beats.csv`, the YouTube record |
+| `GAPS.md` | every gap banner, in playing order |
+| `FOLLOWUPS.md` | drafted follow-up requests |
