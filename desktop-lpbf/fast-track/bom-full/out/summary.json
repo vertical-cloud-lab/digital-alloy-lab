@@ -1,22 +1,22 @@
 {
- "rows": 544,
+ "rows": 548,
  "lines": 707,
  "totals": {
   "FT-0": {
-   "shop": 53450.02,
-   "outside": 49787.22,
+   "shop": 53467.58,
+   "outside": 49894.19,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 68316.76,
-   "outside": 61622.98,
+   "shop": 68334.32,
+   "outside": 61729.95,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 75021.07,
-   "outside": 69446.28,
+   "shop": 75038.63,
+   "outside": 69416.56,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
@@ -37,50 +37,50 @@
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 359,
-  "pieces": 1804,
-  "pieces_with_spares": 2061,
+  "unique_parts": 355,
+  "pieces": 1755,
+  "pieces_with_spares": 2012,
   "length_rows": 51,
-  "services": 1,
+  "services": 5,
   "outside": {
    "unique_parts": 360,
-   "pieces": 1823,
-   "pieces_with_spares": 2080,
+   "pieces": 1774,
+   "pieces_with_spares": 2031,
    "length_rows": 37,
-   "services": 0
+   "services": 4
   }
  },
  "FT-1": {
-  "unique_parts": 421,
-  "pieces": 1959,
-  "pieces_with_spares": 2258,
+  "unique_parts": 417,
+  "pieces": 1910,
+  "pieces_with_spares": 2209,
   "length_rows": 59,
-  "services": 3,
+  "services": 7,
   "outside": {
    "unique_parts": 440,
-   "pieces": 2000,
-   "pieces_with_spares": 2299,
+   "pieces": 1951,
+   "pieces_with_spares": 2250,
    "length_rows": 41,
-   "services": 0
+   "services": 4
   }
  },
  "FT-1V": {
-  "unique_parts": 411,
-  "pieces": 1942,
-  "pieces_with_spares": 2237,
+  "unique_parts": 407,
+  "pieces": 1893,
+  "pieces_with_spares": 2188,
   "length_rows": 58,
-  "services": 1,
+  "services": 5,
   "outside": {
-   "unique_parts": 421,
-   "pieces": 1971,
-   "pieces_with_spares": 2266,
+   "unique_parts": 418,
+   "pieces": 1922,
+   "pieces_with_spares": 2217,
    "length_rows": 41,
-   "services": 0
+   "services": 4
   }
  },
  "top10_FT-1": [
   {
-   "bom_id": "B0344",
+   "bom_id": "B0348",
    "description": "Insulated wire ferrules, 18 AWG (Z+F), 500/pk",
    "vendor": "AutomationDirect",
    "part_number": "V30AE000009",
@@ -101,21 +101,21 @@
    "qty": 125
   },
   {
-   "bom_id": "B0377",
+   "bom_id": "B0381",
    "description": "Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",
    "vendor": "",
    "part_number": "",
    "qty": 100
   },
   {
-   "bom_id": "B0342",
+   "bom_id": "B0346",
    "description": "Insulated wire ferrules, 14 AWG",
    "vendor": "",
    "part_number": "",
    "qty": 80
   },
   {
-   "bom_id": "B0375",
+   "bom_id": "B0379",
    "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
    "vendor": "AutomationDirect",
    "part_number": "DN-T12-A",
@@ -129,24 +129,24 @@
    "qty": 58
   },
   {
-   "bom_id": "B0343",
+   "bom_id": "B0347",
    "description": "Insulated wire ferrules, 22 AWG",
    "vendor": "",
    "part_number": "",
    "qty": 40
   },
   {
-   "bom_id": "B0340",
-   "description": "80/20 cut charge, 30-3030 cut to length (one cut a piece: stand uprights and tie bars)",
-   "vendor": "80/20 Inc.",
-   "part_number": "30-3030 cut charge",
-   "qty": 30
-  },
-  {
    "bom_id": "B0008",
    "description": "M8 x 1.25 hex nylon-insert lock nut, class 8 steel, zinc plated (DIN 985)",
    "vendor": "Bolt Depot",
    "part_number": "4806",
+   "qty": 24
+  },
+  {
+   "bom_id": "B0011",
+   "description": "M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded)",
+   "vendor": "Bolt Depot",
+   "part_number": "",
    "qty": 24
   }
  ]

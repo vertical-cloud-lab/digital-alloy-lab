@@ -129,6 +129,6 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 
 | id | parts.csv item | qty | parts.csv FT-1 | BOM shop | BOM outside | BOM - midpoint | lines | from model |
 |---|---|---|---|---|---|---|---|---|
-| build consumables | BOM lines with no parts.csv row of that id | 0 | - | $380 | $406 | $380 | 8 | 0 |
-| made parts, ordered finished | BOM lines with no parts.csv row of that id | 0 | - | $129 | $7,756 | $129 | 75 | 75 |
+| build consumables | BOM lines with no parts.csv row of that id | 0 | - | $398 | $423 | $398 | 8 | 0 |
+| made parts, ordered finished | BOM lines with no parts.csv row of that id | 0 | - | $129 | $7,845 | $129 | 75 | 75 |
 

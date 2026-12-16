@@ -48,6 +48,14 @@ ALLOW = {
     "gemssensors.com", "eksmaoptics.com", "standa.lt", "machinevisiondirect.com", "picotech.com",
     "solutionsdirectonline.com", "saginawcontrol.com", "justrite.com", "denios.us", "safetyemporium.com",
     "jmacsupply.com", "pcbpiezotronics.com", "teknic.com", "ebmpapst.us", "sensata.com", "igus.com",
+    # second pass (23:15Z): makers' and distributors' own product pages named in the gap briefs
+    "bambulab.com", "beeplastic.com", "professionalplastics.com", "curbellplastics.com", "idealvac.com",
+    "lesker.com", "escooptics.com", "accuglassproducts.com", "hummel.com", "panduit.com", "murrelektronik.com",
+    "harting.com", "ampcosafetytools.com", "safetysign.com", "cleatech.com", "airgas.com",
+    "harrisproductsgroup.com", "teyuchiller.com", "platt.com", "wireandcableyourway.com", "pexco.com",
+    "crydom.com", "winford.com", "waveshare.com", "partssource.com", "sustainablesupply.com", "instrumart.com",
+    "globaltestsupply.com", "canakit.com", "dwyeromega.com", "raptorsupplies.com", "tcdirect.com",
+    "raspberrypi.com", "esco.com", "nailgundepot.com", "unistrut.us",
 }
 BLOCKED_START = {"mcmaster.com"}
 BLOCK = re.compile(r"just a moment|access (has been |is )?(restricted|denied)|captcha|verify you are (a )?human|"

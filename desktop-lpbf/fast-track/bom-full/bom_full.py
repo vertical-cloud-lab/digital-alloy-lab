@@ -48,6 +48,11 @@ def fnum(v, default=None):
         return default
 
 
+def is_charge(r: dict) -> bool:
+    """Services and fabrication charges (shop time, 80/20's cuts and end taps): ordered and paid for, but not parts."""
+    return r["category"] == "service" or (r["category"] == "extrusion cut" and r["unit"] in COUNTABLE)
+
+
 def buy(need: float, r: dict) -> dict:
     """The cheaper way to buy `need` units: packs of pack_qty at pack_usd, or the alternative."""
     opts = []
@@ -245,17 +250,17 @@ def write(out: list[dict], rows: list[dict], audit: list[dict], ctx: L.Context) 
     for c in CFGS:
         summary[c] = {}
         for sfx, key in (("", "shop"), ("_outside", "outside")):
-            live = [r for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and r["category"] != "service"]
+            live = [r for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and not is_charge(r)]
             each = [r for r in live if r["unit"] in COUNTABLE]
             d = {"unique_parts": len(live), "pieces": int(sum(fnum(r[f"qty_{c}{sfx}"], 0) for r in each)),
                  "pieces_with_spares": int(sum(fnum(r[f"qty_{c}{sfx}"], 0) + fnum(r[f"spares_{c}{sfx}"], 0) for r in each)),
                  "length_rows": len(live) - len(each),
-                 "services": sum(1 for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and r["category"] == "service")}
+                 "services": sum(1 for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and is_charge(r))}
             if key == "shop":
                 summary[c].update(d)
             else:
                 summary[c]["outside"] = d
-    top = sorted((r for r in out if r["unit"] in COUNTABLE), key=lambda r: -fnum(r["qty_FT-1"], 0))[:10]
+    top = sorted((r for r in out if r["unit"] in COUNTABLE and not is_charge(r)), key=lambda r: -fnum(r["qty_FT-1"], 0))[:10]
     summary["top10_FT-1"] = [{"bom_id": r["bom_id"], "description": r["description"], "vendor": r["vendor"],
                               "part_number": r["part_number"], "qty": r["qty_FT-1"]} for r in top]
     (model.OUT / "summary.json").write_text(json.dumps(summary, indent=1))

@@ -11,6 +11,7 @@ from collections import defaultdict
 
 import lines as L
 import model
+from bom_full import is_charge
 
 HERE = model.HERE
 OUT = model.OUT
@@ -69,10 +70,12 @@ def main() -> None:
         parts += [f"## {s}", "", f"{len(rs)} lines, {usd(tot)} in FT-1.", ""]
         for r in rs:
             r["qty"] = f"{fnum(r['qty_FT-1']):g} {r['unit']}"
+            for c in ("FT-0", "FT-1V"):
+                r[f"q_{c}"] = f"{fnum(r[f'qty_{c}']):g}"
             r["v"] = usd(fnum(r["value_FT-1"])) if r["value_FT-1"] != "" else "unpriced"
             r["src"] = r["count_source"]
-        parts.append(md_table(rs, ["parts_csv_id", "category", "description", "vendor", "part_number", "qty", "qty_FT-0",
-                                   "qty_FT-1V", "v", "src", "bom_id"],
+        parts.append(md_table(rs, ["parts_csv_id", "category", "description", "vendor", "part_number", "qty", "q_FT-0",
+                                   "q_FT-1V", "v", "src", "bom_id"],
                               ["parts.csv", "category", "item", "vendor", "part number", "FT-1", "FT-0", "FT-1V",
                                "value FT-1", "count", "BOM row"]))
         parts.append("")
@@ -176,18 +179,24 @@ def main() -> None:
 
 def stats(bom: list[dict]) -> dict:
     """Shares of FT-1's shop-route rows and value by count source and price source."""
-    live = [r for r in bom if fnum(r["qty_FT-1"])]
+    live = [r for r in bom if fnum(r["qty_FT-1"]) and not is_charge(r)]
+    charges = [r for r in bom if fnum(r["qty_FT-1"]) and is_charge(r)]
     val = lambda rs: sum(fnum(r["ext_FT-1"]) for r in rs)  # noqa: E731
     cad = [r for r in live if r["count_source"] == "CAD"]
     mixed = [r for r in live if "CAD" in r["count_source"] and r["count_source"] != "CAD"]
     est_p = [r for r in live if r["price_source"].lower().startswith("estimate")]
     no_pn = [r for r in live if not r["part_number"].strip()]
+    no_url = [r for r in live if not r["url"].strip()]
+    cats = defaultdict(int)
+    for r in no_pn:
+        cats[r["category"]] += 1
     vend = defaultdict(float)
     for r in live:
         vend[r["vendor"] or "(vendor not chosen)"] += fnum(r["ext_FT-1"])
-    return {"rows": len(live), "value": val(live), "cad_rows": len(cad), "cad_value": val(cad), "mixed_rows": len(mixed),
+    return {"rows": len(live), "value": val(live), "charges_value": val(charges), "cad_rows": len(cad), "cad_value": val(cad), "mixed_rows": len(mixed),
             "est_count_rows": len(live) - len(cad) - len(mixed), "est_price_rows": len(est_p), "est_price_value": val(est_p),
-            "no_pn_rows": len(no_pn), "no_pn_value": val(no_pn), "vendors": sorted(vend.items(), key=lambda x: -x[1])}
+            "no_pn_rows": len(no_pn), "no_pn_value": val(no_pn), "no_url_rows": len(no_url),
+            "no_pn_cats": sorted(cats.items(), key=lambda x: -x[1]), "vendors": sorted(vend.items(), key=lambda x: -x[1])}
 
 
 def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
@@ -199,7 +208,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     rstat = defaultdict(lambda: [0, 0])
     for r in reads:
         rstat[r["vendor"]][0] += 1
-        rstat[r["vendor"]][1] += r["status"].startswith("ok") and "no price" not in r["status"]
+        rstat[r["vendor"]][1] += r["status"].startswith("ok") and any(r.get(k) for k in ("each_usd", "pack_usd", "bulk_usd"))
     blocked = sorted({r["vendor"] for r in reads if r["status"].startswith("blocked")})
     o1 = f1["outside"]
     L_ = [
@@ -217,7 +226,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         f"| pieces (parts sold by the piece, pair or set) | {f1['pieces']:,} | {f0['pieces']:,} | {fv['pieces']:,} |",
         f"| pieces with spares | {f1['pieces_with_spares']:,} | {f0['pieces_with_spares']:,} | {fv['pieces_with_spares']:,} |",
         f"| parts bought by length (extrusion, tube, wire, stock) | {f1['length_rows']} | {f0['length_rows']} | {fv['length_rows']} |",
-        f"| shop time and services | {f1['services']} | {f0['services']} | {fv['services']} |",
+        f"| services and charges (shop time, outside EDM, 80/20 cuts and taps) | {f1['services']} | {f0['services']} | {fv['services']} |",
         f"| **cost, shop route** | **{usd(t['FT-1']['shop'])}** | {usd(t['FT-0']['shop'])} | {usd(t['FT-1V']['shop'])} |",
         f"| cost, outside route | {usd(t['FT-1']['outside'])} | {usd(t['FT-0']['outside'])} | {usd(t['FT-1V']['outside'])} |",
         f"| parts.csv, low-high | {usd(pc['FT-1']['low'])}-{usd(pc['FT-1']['high'])} | {usd(pc['FT-0']['low'])}-{usd(pc['FT-0']['high'])} | "
@@ -275,8 +284,8 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "name), from fab/parts.py's piece table, from the cable table, or is a fixed count with its reasoning. "
         "`check.py` checks every line and that **every model part is claimed** by a line: either one that orders it or "
         "one that says what it comes with (a supply's case and screws come with the supply; made parts come from stock).",
-        f"4. **Merge.** `bom_full.py` merges identical parts across areas by vendor and part number. FT-1 has "
-        f"{st['rows']} rows; {st['cad_rows']} are counted from the CAD entirely, {st['mixed_rows']} partly, and "
+        f"4. **Merge.** `bom_full.py` merges identical parts across areas by vendor and part number. Of FT-1's "
+        f"{st['rows']} parts, {st['cad_rows']} are counted from the CAD entirely, {st['mixed_rows']} partly, and "
         f"{st['est_count_rows']} are estimates: safety items, consumables and undrawn hardware, with the reasoning in "
         "`count_basis`.",
         "5. **Spares and packs.** Small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, "
@@ -302,10 +311,12 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "numbers could not be priced; McMaster parts the repo had already read keep those prices and dates. New "
         "screws, nuts and washers come from **Bolt Depot**, whose product pages carry exact product numbers and each, bag "
         "and bulk prices.",
-        f"- **Estimates:** {st['est_price_rows']} FT-1 rows carry an estimated price ({usd(st['est_price_value'], False)} of "
-        f"{usd(st['value'], False)}), and {st['no_pn_rows']} rows have no exact part number yet ({usd(st['no_pn_value'], False)}). "
-        "Each says why in `notes` (\"exact part number needed: ...\"). Most are hardware the vendors' sites didn't list in "
-        "that exact size, items with no item page, and the made parts not yet quoted.",
+        f"- **Gaps:** {st['est_price_rows']} of FT-1's {st['rows']} parts carry an estimated price "
+        f"({usd(st['est_price_value'], False)} of the {usd(st['value'], False)} spent on parts; shop time, services and "
+        f"charges are the other {usd(st['charges_value'], False)}); {st['no_pn_rows']} have no exact part number "
+        f"yet ({usd(st['no_pn_value'], False)}: " + ", ".join(f"{n} {c}" for c, n in st["no_pn_cats"][:6]) + "), and "
+        f"{st['no_url_rows']} have no link. Each says why in `notes`. Made parts carry their piece ID (and Xometry quote "
+        "number, where there is one) as the part number, and link to their drawing in `fab/drawings/`.",
         "",
         "## Reconciliation with parts.csv",
         "",
@@ -316,7 +327,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     L_ += [
         f"Every parts.csv row with a quantity maps to the BOM lines that replace it ([`reconcile.md`](reconcile.md)): "
         f"{len(mapped)} rows map to lines counted from the model; {len(notm)} map only to fixed lines, because the model "
-        f"doesn't draw them (safety items, shop time, the glovebox, the chiller); {len(nob)} map to nothing.",
+        f"doesn't draw them (safety items, shop time, the glovebox, the chiller); {len(nob)} {'maps' if len(nob) == 1 else 'map'} to nothing.",
         "",
         "| | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |",
         "|---|---|---|---|",
@@ -340,7 +351,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         L_ += [
             "## Holes and fasteners",
             "",
-            f"[`holes.md`](holes.md) has both checks. In the assembled FT-1 model (`holes.py`): {hs['holes']} holes, of which "
+            f"[`holes.md`](holes.md) has both checks. In the assembled FT-1 model (`holes.py`): {hs['holes']:,} holes, of which "
             f"{hs['holes_fastened']} hold a fastener, {hs['holes_filled_by_other_parts']} hold another part (a heater, a "
             f"thermocouple, a tube) and {hs['holes_empty']} are empty ({hs['holes_empty_in_made_parts']} of them in our made "
             f"parts); {hs['fasteners']} fasteners, of which {hs['fasteners_in_a_hole']} sit in a hole, {hs['fasteners_tslot']} in "
