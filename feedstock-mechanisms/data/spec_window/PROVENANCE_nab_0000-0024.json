@@ -1,0 +1,152 @@
+{
+ "job_id": "local",
+ "array_task": null,
+ "node_type": "x86_64",
+ "utc_start": "2026-12-15T19:27:36Z",
+ "utc_end": "2026-12-15T19:32:47Z",
+ "commit": "f47c1036e68aa321933959c4d6c81fba6c10fd4d",
+ "worktree_dirty": true,
+ "note": "run from uncommitted edits on top of this commit (added after the run, by hand); the code that ran is spec_window_scheil.py as committed next on this branch",
+ "command": "spec_window_scheil.py run --alloy nab --n 24 --workers 2",
+ "alloy": "nab",
+ "n": 24,
+ "start": 0,
+ "stop": 24,
+ "seed": 456,
+ "python": "3.14.4",
+ "packages": {
+  "pycalphad": "0.12.0",
+  "scheil": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "inputs": [
+  {
+   "file": "mc_ni_v2036.tdb",
+   "sha256": "84ba813156e1f7d8bde495d74420319afec03572b981f6b56103807f305313ab"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "nab_0000.json",
+   "bytes": 883,
+   "sha256": "14fd091f20080db68e5e75e4bd2da0e97d70db4fd4817fad71ed31f21f6a554c"
+  },
+  {
+   "file": "nab_0001.json",
+   "bytes": 878,
+   "sha256": "cc9a8c88db02bb590dca7f95359e942eb27198d297d053ba2b01cc10f1e20cdd"
+  },
+  {
+   "file": "nab_0002.json",
+   "bytes": 880,
+   "sha256": "c6487d648b7505ebbc3d9f5d1bb99dcd479565d4036903cd6a6a4eaf43c61a55"
+  },
+  {
+   "file": "nab_0003.json",
+   "bytes": 881,
+   "sha256": "fccffd5998caaf914c417179a165c81e97568dde48d07e915e7c4b7b5ad2fa65"
+  },
+  {
+   "file": "nab_0004.json",
+   "bytes": 883,
+   "sha256": "fa07797353c8263535fe7b2a60cd0dcc8b605276e2702cddde6ba7a2148e1361"
+  },
+  {
+   "file": "nab_0005.json",
+   "bytes": 884,
+   "sha256": "8f601e0c6a3915755e370855214fa1b0f7a7be6de3d1b109a011a28c3fcb7c78"
+  },
+  {
+   "file": "nab_0006.json",
+   "bytes": 885,
+   "sha256": "b64bc3cf358eaa7b0af9e14a0b1c6f5ef325335b7995efc67f19bfd19be8b651"
+  },
+  {
+   "file": "nab_0007.json",
+   "bytes": 879,
+   "sha256": "7e215302ed4d4c87c6ef67ecb2f501a3376c4fad648c6e16f7a600eeaf25c4f9"
+  },
+  {
+   "file": "nab_0008.json",
+   "bytes": 880,
+   "sha256": "ed9e2df1c9f2207e4eb16cf8cd54c667eed444776716c08d02baf8994e685ca4"
+  },
+  {
+   "file": "nab_0009.json",
+   "bytes": 854,
+   "sha256": "5b9685ad3d515e5df54ffcbaeb3caae541ca578a232858369429d21265f7011e"
+  },
+  {
+   "file": "nab_0010.json",
+   "bytes": 883,
+   "sha256": "633adcde55d2991a3bd187ef35c39409987bd2899b10554e0ed9d8d1fb3ac9df"
+  },
+  {
+   "file": "nab_0011.json",
+   "bytes": 857,
+   "sha256": "b6b9c12f80824dcf1508c1bedddf93d12519dc8dc4128334ab4678d41ed45319"
+  },
+  {
+   "file": "nab_0012.json",
+   "bytes": 878,
+   "sha256": "616a9c5eb4715962849adb48f8af1c1fac3f081e2382120977e0b6e6a8631a4d"
+  },
+  {
+   "file": "nab_0013.json",
+   "bytes": 885,
+   "sha256": "42dc894f2ead17939a8949d06d3dd1e246649c3debe4de4def08c6fc0ef43516"
+  },
+  {
+   "file": "nab_0014.json",
+   "bytes": 913,
+   "sha256": "832a28fb2083da2dc4cc8858a2c4ef81274f0797fe48e3790a97be347f2eaaaa"
+  },
+  {
+   "file": "nab_0015.json",
+   "bytes": 882,
+   "sha256": "6469b775e7c4c7632e6fc285afe9caaa2cb0a1973e6a6f4a6403d752e9004a0b"
+  },
+  {
+   "file": "nab_0016.json",
+   "bytes": 885,
+   "sha256": "cf75062a230a9cfff649645b158946875b77cb30f570a7a2ba31c22bddc741fb"
+  },
+  {
+   "file": "nab_0017.json",
+   "bytes": 883,
+   "sha256": "d239b95cbaca09465875ba1be9ece5ec511776bbbffab9ce1b564c7ac448785f"
+  },
+  {
+   "file": "nab_0018.json",
+   "bytes": 884,
+   "sha256": "48bb68d85c8fd136e176fac41ca41b7c7f4715ba609928e7ef504682b008d6fc"
+  },
+  {
+   "file": "nab_0019.json",
+   "bytes": 883,
+   "sha256": "8eb1256e99dbbf0f46c809bae396f8d8e649576c1a1580966d39f980686262b2"
+  },
+  {
+   "file": "nab_0020.json",
+   "bytes": 883,
+   "sha256": "d50d940bbcbfa7c0d6f766b62e4974c5436811f9f6aebfab8a73454bcaf4c025"
+  },
+  {
+   "file": "nab_0021.json",
+   "bytes": 884,
+   "sha256": "79afb86a7a387f4fbc882eddb0b5c7682990e0247c9676d8e7e6a84b179bdb20"
+  },
+  {
+   "file": "nab_0022.json",
+   "bytes": 879,
+   "sha256": "22d674769181ffd7231f6c9e8eee016f381ffb4f520cfc7409567f460f24ba2c"
+  },
+  {
+   "file": "nab_0023.json",
+   "bytes": 878,
+   "sha256": "ac3750e724c5d2020b45b87e980a6936a5cb45ca32cecc6f38b0edc64cc72ab2"
+  }
+ ]
+}
