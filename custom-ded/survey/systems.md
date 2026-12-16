@@ -223,7 +223,7 @@ Prices are rounded to the nearest $500 in this table; the CSV has the exact list
 | **Laser + head + feeder kit, no motion** | Suzhou Saijia (3 kW Raycus), $44,000-70,000 FOB China [D] | n/a | A turnkey-ish benchmark for the laser chain |
 | **Complete Chinese robotic cladding cell** | 3 kW system, $85,000 [D] | Whirling Machine LC-A016, $145,000-190,000 [D] | A 6 kW cell listed at $12,000-17,500 is implausible (a bait price) |
 | **Powder feeder** | Generic Chinese laser-cladding feeders, $5,000-20,000 (marketplace reference range) [D] | Powder Motion Labs X3E/X3W/X2S, Greenstone GST-SF2, GTV, Medicoat: quote only [V]; Oerlikon Metco's Twin feeders were not checked (Section 6) | A lab-built two-channel feeder missed its set rate by 3-29% (Section 1) |
-| **Pulse MIG / CMT source** | Fronius TPS 400i bare source, about $5,500 (UK, ex VAT) [D] | TPS 400i Standard package, about $9,500 [D]; **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D] | Fronius rents a TPS 400i for about $1,500/month, plus $26/day for CMT [V]; used CMT sources $5,000-6,000 (Section 4) |
+| **Pulse MIG / CMT source** | Used CMT sources, $5,000-6,000 (Section 4); new Fronius TransSteel 4000 Pulse package, about $11,000 (UK, ex VAT) [D] | **TPS 320i CMT package, MSRP $24,000-25,000** [V]; Lincoln Power Wave S500, about $16,500 [D]. A bare TPS 400i is about $5,500 and its Standard package about $9,500, but neither includes the Pulse or CMT software [D] | Fronius rents a TPS 400i for about $1,500/month, plus $26/day for CMT [V] |
 | **AC/DC TIG source** | JASIC TIG 300P, about $500 (India) [D]; Fronius iWave 190i, $4,500 [D] | Miller Dynasty 300, $8,000; Dynasty 400, $12,500-22,000 [D] | |
 | **Cold-wire feeder** (TIG or laser wire) | $200-600 (India and China marketplaces) [D] | Profax PX-20, $1,500-2,000; CK WF-5, $4,000-6,000 [D]; a laser wire feeder (India), $7,000 [D] | Jetline: quote only [V] |
 | **Plasma** | Indian plasma welding sources, $500-9,500 (scope unverified) [D] | OTC Daihen WB-F300P, about $27,000 [D]; Commersald and WAAM3D: quote only [V] | Used plasma sources $2,500-8,500 (Section 4) |
@@ -250,7 +250,7 @@ extraction, integration labor and argon are not included. All figures are [I], s
 
 For comparison: a Chinese laser-head-feeder kit is $44,000-70,000, complete Chinese robotic cladding cells are
 $85,000-190,000, and PR 245 estimated $300,000-1,200,000 all-in for the turnkey systems it ranked. A wire-arc cell on the
-lab's own robot would need a pulse or CMT source ($5,500-25,000), one or two cold-wire feeders ($200-6,000 each),
+lab's own robot would need a pulse or CMT source ($5,000-6,000 used, $11,000-25,000 new), one or two cold-wire feeders ($200-6,000 each),
 fume extraction and weld curtains, so roughly $10,000-35,000 before integration [I].
 
 **Electrical load is a constraint in CB 154, not a cost.** The S&A CWFL-2000BN listing gives 4.07 kW consumption for the
