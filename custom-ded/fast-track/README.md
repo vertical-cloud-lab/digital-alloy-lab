@@ -565,5 +565,5 @@ python pareto.py --arc-rule process --aux-circuit 120v --hours-per-week 40 --out
 python pareto.py                                                   # fronts, figures, order lists, both READMEs
 ```
 
-Each run takes about 10-20 s (numpy, pandas, matplotlib). `pareto.py --max-risk 0.5` changes the picks' risk ceiling.
+Each run takes about 30-60 s (numpy, pandas, matplotlib). `pareto.py --max-risk 0.5` changes the picks' risk ceiling.
 Change an option in `inputs.py` (not in `options.csv`, which it overwrites) and re-run.
