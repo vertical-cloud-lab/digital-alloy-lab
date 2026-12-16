@@ -7,7 +7,75 @@ with element birth. Every number below comes from these scripts, a cited source,
 
 ## Answers first
 
-<!--WALL-ANSWER-->
+**Interlayer temperature** ([`figures/wall_interlayer.png`](figures/wall_interlayer.png)): the mean of the top
+layer when the next pass starts, with a 5 s dwell. NAB and CuNi absorb 300 W and Cu absorbs 700 W.
+
+| Alloy | Plate | Layer 1 | Layer 10 | Layer 40 | Layer 80 | Wall foot, end of build |
+|---|---|---|---|---|---|---|
+| NAB | 25 °C | 43 °C | 84 °C | 308 °C | 480 °C | 97 °C |
+| NAB | 200 °C | 214 °C | 236 °C | 406 °C | 539 °C | 237 °C |
+| NAB | 400 °C | 409 °C | 411 °C | 525 °C | 611 °C | 395 °C |
+| CuNi 70/30 | 25 °C | 51 °C | 130 °C | 444 °C | 620 °C | 111 °C |
+| CuNi 70/30 | 200 °C | 219 °C | 269 °C | 516 °C | 656 °C | 245 °C |
+| CuNi 70/30 | 400 °C | 413 °C | 434 °C | 612 °C | 693 °C | 397 °C |
+| Pure Cu | 25 °C | 35 °C | 64 °C | 116 °C | 261 °C | 100 °C |
+| Pure Cu | 200 °C | 209 °C | 230 °C | 277 °C | 413 °C | 256 °C |
+| Pure Cu | 400 °C | 407 °C | 415 °C | 452 °C | 577 °C | 428 °C |
+
+- **The top of the wall keeps heating for the whole build:** no case reaches a steady state in 80 layers. NAB
+  passes 300 °C at layer 39 and CuNi at layer 24 on a cold plate, and both end at 480-690 °C. Pure Cu stays far
+  cooler (261 °C at layer 80 on a 25 °C plate) despite 2.3x the power, because its conductivity is 10x higher.
+- **In NAB and CuNi, preheat lifts the bottom of the wall much more than the top.** From a 25 °C to a 400 °C
+  plate, layer 10 gains 300-330 °C but layer 80 gains only 70-130 °C. At the top the wall's own conduction and
+  losses set the temperature, not the plate. In Cu the whole wall follows the plate (+350 °C at layer 10,
+  +316 °C at layer 80), because its conductivity ties the top to the plate.
+- **Link to Liu et al. 2023** (doi:10.1016/j.jmapro.2022.11.064: blue DED pure Cu, 99.6% dense at 1,000 mm³ and
+  94.1% at 8,000 mm³ with the same settings; abstract only, mechanism not retrieved). Fixed parameters do not fix
+  the thermal state. On a 25 °C plate the Cu interlayer temperature climbs from 35 °C (layer 1) to 261 °C (layer 80),
+  and on a 200 °C plate from 209 to 413 °C. The melt-pool study (`../meltpool/README.md`) finds that 1 kW IR makes
+  Cu walls only at 400 °C preheat and 1.5 kW only at 200 °C. The interlayer temperature is the preheat the next
+  layer sees, so a Cu wall on a cold plate runs below 200 °C for its first 63 layers and sits outside the
+  1.5 kW IR window for most of its height. A part whose size changes how much heat it sinks or stores moves
+  across that boundary in the same way. Either reading of Liu's result (a bigger part sinking more heat, or
+  storing more) fits a swing of this size.
+
+**Plate bow and residual stress** ([`figures/wall_bow.png`](figures/wall_bow.png),
+[`figures/wall_stress.png`](figures/wall_stress.png)): bow of the 10 mm plate over 150 mm after cooling to 20 °C.
+
+| Alloy | Plate | Bow, free plate (mm) | Bow, clamped then released (mm) | Peak wall stress, free (MPa) |
+|---|---|---|---|---|
+| NAB | 25 °C | 0.107 | 0.099 | 138 |
+| NAB | 200 °C | 0.100 | 0.111 | 130 |
+| NAB | 400 °C | 0.095 | 0.211 | 145 |
+| CuNi 70/30 | 25 °C | 0.063 | 0.058 | 84 |
+| CuNi 70/30 | 200 °C | 0.062 | 0.197 | 73 |
+| CuNi 70/30 | 400 °C | 0.060 | 0.343 | 83 |
+| Pure Cu | 25 °C | 0.069 | 0.019 | 58 |
+| Pure Cu | 200 °C | 0.043 | 0.196 | 51 |
+| Pure Cu | 400 °C | 0.045 | 0.303 | 36 |
+
+- **Free plate: 0.04-0.11 mm**, nearly the same at every preheat. NAB bows most (0.10 mm) because its yield
+  strength lets the wall pull hardest. The Cu free-plate run at 25 °C is excluded: it did not converge, and its
+  profile has spurious kinks (see Convergence). The beam estimate with the whole wall at room-temperature yield gives
+  NAB 0.111 mm, CuNi 0.044 mm and Cu 0.029 mm. The FE bows for Cu and CuNi are above that (0.043-0.063 mm), which
+  points to yielding in the plate under the wall as well.
+- **Rigid clamps on a hot plate make it worse:** 0.11-0.34 mm after release at 200-400 °C preheat (0.20-0.34 mm
+  except NAB at 200 °C), against 0.02-0.10 mm at 25 °C. Clamps that hold the plate to a cold frame stop it contracting as it cools from the
+  preheat, and it stretches plastically.
+- **Residual stress:** the wall is in tension along its length everywhere, highest at the top and near the
+  foot. It peaks at 130-145 MPa in NAB (about half the 262 MPa cast yield), 73-84 MPa in CuNi and
+  36-58 MPa in Cu.
+- **Decisions this affects:**
+  1. **Interlayer temperature control.** A fixed 5 s dwell lets NAB and CuNi climb past 500 °C. Gate each layer
+     on a pyrometer reading of the top layer, or ramp the power down with height, rather than fixing the dwell
+     (the dwell runs below show what dwell buys). For Cu the problem runs the other way: keep the plate at
+     400 °C so that the bottom of the part starts inside the window.
+  2. **Preheat costs no extra bow on a free plate,** so the 400 °C heater stays.
+  3. **Fixturing.** Let the plate float on the heater (pins or slots to locate it, clamps that move with the
+     heater) instead of clamping it to the cold frame.
+  4. **Plate thickness.** 10 mm is enough for walls like this: at most 0.11 mm of bow when free, well inside a
+     0.5 mm machining allowance (estimate).
+
 
 ## Method
 
@@ -44,8 +112,8 @@ with element birth. Every number below comes from these scripts, a cited source,
 - **Properties:** E, CTE and room-temperature yield from CDA and Concast data sheets (in [`props.py`](props.py)).
   E falls to 55% and the yield strength to 2% at the solidus (estimates).
 - **Element birth:** each new layer is born stress-free at the solidus, so it carries its full shrinkage from
-  solidification. Material above the solidus has its stress and plastic strain reset (melting). As sensitivity
-  cases: birth at the thermal snapshot temperature, and remelting of the layer below.
+  solidification. Material above the solidus has its stress and plastic strain reset (melting). As a
+  sensitivity case, layers are born at the thermal snapshot temperature instead.
 - **Supports:** two cases.
   - **Free:** the plate rests on the heater, held only enough to stop rigid-body motion.
   - **Clamped:** the plate's edges beyond ±65 mm are held rigidly, as by clamps to a cold frame, and released

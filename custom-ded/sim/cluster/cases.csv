@@ -10,7 +10,7 @@ S08,stream_dpm,DPMFoam,4jet,carrier=4.5,standoff=12,mesh=medium,1146880,0.05,3.0
 S09,stream_dpm,DPMFoam,4jet,carrier=4.5,standoff=16,mesh=medium,1146880,0.05,3.0e-6,1.5e-5,16,24,8,96,2,standoff error +2 mm at the nominal flows: catchment of a 1-3 mm pool on a substrate off the focus
 O01,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=10,carrier=3,shield=15,538240,0.06,5.0e-6,2.0e-5,16,16,4,43,1,O2 at the pool in open air: is local shielding ever enough (runner model says 1500-40000 ppm)
 O02,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=14,carrier=3,shield=15,753536,0.06,5.0e-6,2.0e-5,16,16,5,60,1,same
-O03,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=14,carrier=6,shield=5,753536,0.06,5.0e-6,2.0e-5,16,16,5,60,1,worst case of the runner model
+O03,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=14,carrier=6,shield=5,753536,0.06,5.0e-6,2.0e-5,16,16,5,60,1,worst case of the fast model
 O04,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=14,carrier=4.5,shield=10,753536,0.06,5.0e-6,2.0e-5,16,16,5,60,1,nominal
 O05,o2_species,rhoReactingBuoyantFoam,4jet open air,standoff=18,carrier=4.5,shield=10,968832,0.06,5.0e-6,2.0e-5,16,16,6,78,2,stand-off sensitivity
 O06,o2_species,rhoReactingBuoyantFoam,4jet chamber 500 ppm,standoff=14,carrier=4.5,shield=10,753536,0.06,5.0e-6,2.0e-5,16,16,5,60,1,does a 500 ppm chamber plus the nozzle's argon hold the pool under 100 ppm (purge 19 instead of 24 min)
@@ -21,7 +21,7 @@ M01,meltpool_lbf,laserbeamFoam,Cu blue 450 nm,P=1000,v=10,spot=1.5,359120,0.3,5.
 M02,meltpool_lbf,laserbeamFoam,Cu IR 1080 nm,P=2000,v=10,spot=1.5,359120,0.3,5.0e-6,2.0e-5,32,32,6,144,2,pure Cu at 2 kW IR (is the 1 kW IR laser enough only with preheat)
 M03,meltpool_lbf,laserbeamFoam,NAB IR 1080 nm,P=1000,v=10,spot=1.5,359120,0.3,5.0e-6,2.0e-5,32,32,6,144,1,NAB at the design's 1 kW IR: Mn/Al loss (vapor) and pool shape
 M04,meltpool_lbf,laserbeamFoam,CuNi70 IR 1080 nm,P=1000,v=10,spot=1.5,359120,0.3,5.0e-6,2.0e-5,32,32,6,144,2,CuNi 70/30 at 1 kW IR
-W01,wall_ccx,CalculiX 2.19+,NAB,preheat=25,clamp=free,mesh=base,20772,1000,,,8,16,5,30,1,3D check of the runner's plane-stress bow and residual stress
+W01,wall_ccx,CalculiX 2.19+,NAB,preheat=25,clamp=free,mesh=base,20772,1000,,,8,16,5,30,1,3D check of the 2D model's plane-stress bow and residual stress
 W02,wall_ccx,CalculiX 2.19+,CuNi70,preheat=25,clamp=free,mesh=base,20772,1000,,,8,16,5,30,2,same
 W03,wall_ccx,CalculiX 2.19+,Cu,preheat=400,clamp=clamped,mesh=base,20772,1000,,,8,16,5,30,2,pure Cu with 400 C preheat (largest plate temperature)
 W04,wall_ccx,CalculiX 2.19+,NAB,preheat=25,clamp=free,mesh=fine,53000,1000,,,8,16,17,100,2,"mesh convergence of W01 (0.5 mm wall cells, 2 elements per layer)"

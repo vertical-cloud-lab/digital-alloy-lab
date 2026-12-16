@@ -4,7 +4,7 @@
 
 Reads the probes (postProcessing/pool/<time>/{O2,N2,Ar}), averages the rows from the second half of the run
 (the same window as the fieldAverage), converts mass to mole fractions and reports O2 in ppm by volume at each
-probe; "pool" is the mean of the substrate probes within r <= 1 mm (z = 0.1 mm). Compare with the runner model
+probe; "pool" is the mean of the substrate probes within r <= 1 mm (z = 0.1 mm). Compare with the fast model
 (../../stream-gas/out/shield.json) and, for O08, with Keller et al. 2023 (6600 ppm).
 """
 import glob

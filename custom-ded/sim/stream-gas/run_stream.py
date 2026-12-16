@@ -22,7 +22,7 @@ from props import MATS  # noqa: E402
 OUT = os.path.join(HERE, "out")
 FIG = os.path.join(HERE, "figures")
 N = int(os.environ.get("STREAM_N", "20000"))  # particles per run
-STD_PER_ACT = (101.325 / (S.P_AMB / 1e3)) * (S.T_GAS / 293.15)  # actual per standard litre
+STD_PER_ACT = (101.325 / (S.P_AMB / 1e3)) * (S.T_GAS / 293.15)  # actual per standard liter
 
 
 def lpm_for_velocity(U, area):
@@ -222,8 +222,8 @@ def figures(main, val, heat):
             ax.plot(r["profile_z_mm"], r["profile_D86_mm"], color=cols[qc], label=f"carrier {qc:g} L/min")
         ax.axvline(14.0, color="0.5", ls=":", lw=1)
         ax.set_xlabel("distance below nozzle exit (mm)")
-        ax.set_title({"4jet": "4-jet nozzle (estimated geometry)", "annular": "annular nozzle (estimated geometry)"},
-                     fontsize=10)
+        ax.set_title({"4jet": "4-jet nozzle, 2.1° exit spread (estimated geometry)",
+                      "annular": "annular slit, 4.6° exit spread (estimated geometry)"}[kind], fontsize=10)
         ax.grid(alpha=0.3)
     axs[0].set_ylabel("stream diameter holding 86 % of mass (mm)")
     axs[0].legend(fontsize=8)
@@ -267,6 +267,10 @@ def figures(main, val, heat):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "figures":  # redraw from out/stream_results.json
+        d = json.load(open(os.path.join(OUT, "stream_results.json")))
+        figures(d["main"], d["validation"], d["heating"])
+        sys.exit(0)
     t0 = time.time()
     os.makedirs(OUT, exist_ok=True)
     val = dict(precitec=validate_precitec(), ilt_3jet=validate_3jet())
