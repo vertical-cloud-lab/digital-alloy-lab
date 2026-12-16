@@ -53,6 +53,10 @@ def main():
                 f"Cu {w['Cu_fits_1ph_231V_11A']}; CuNi/NAB {w['CuNi_NAB_fits_1ph_231V_11A']}")
             r["fits_7p6kVA_3ph_400V"] = (
                 f"Cu {w['Cu_fits_3ph_400V_11A']}; CuNi/NAB {w['CuNi_NAB_fits_3ph_400V_11A']}")
+    for r in ROUTES:
+        for c in COLUMNS:
+            if c.startswith("src_") and not str(r[c]).strip():
+                r[c] = "n/a (no value reported, nothing to source)"
     with (HERE / "routes.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
