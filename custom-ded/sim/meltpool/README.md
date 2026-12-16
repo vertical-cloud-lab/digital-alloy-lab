@@ -151,8 +151,8 @@ the wall rows carry about +-20% on top of the boundary-condition difference.
   The FV walls are shallower than the analytic infinite wall because their 12 mm tall wall stands on a heat
   sink. **The analytic plate windows are within -3% to +13% of the transient model** (so slightly conservative
   for pure Cu), **and the wall windows about 20% generous** relative to a 12 mm wall on a cold base.
-- The Rosenthal point source overstates depth by 18-19% for CuNi and NAB (its singular source) but is close for
-  Cu, where the pool is much larger than the spot.
+- The Rosenthal point source overstates depth by 26-34% for CuNi and NAB (its singular source) and by 10% for
+  Cu, where the pool is much larger than the spot; the distributed (Eagar-Tsai) source is the one to use.
 
 **Against published DED results** ([`validate.py`](validate.py), `validation.csv`):
 
@@ -199,8 +199,7 @@ Notable numbers ([M] = from this model):
 
 - **No fluid flow.** Marangoni convection widens and flattens real pools and lowers peak temperature; the model
   has none, so its peak temperatures (and the vapor-onset column) are too high and its pool shapes are pure
-  conduction shapes. Pool widths in DED are typically within tens of percent of conduction predictions, depths
-  less so.
+  conduction shapes. Expect widths to be closer to conduction predictions than depths (*estimate*).
 - **Absorptance is the largest uncertainty** (a factor of 2 at IR, see validation). No in-flight heating or
   attenuation of the beam by the powder stream, no multiple reflections in the pool, no keyhole absorption.
 - **Flat surface, no bead.** The added layer is represented only by the powder sink and the depth criterion.
