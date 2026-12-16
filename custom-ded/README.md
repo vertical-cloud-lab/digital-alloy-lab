@@ -25,7 +25,7 @@ DED's slow steps now, not after the LPBF runs.**
     broken (PR 294's 200 W study). The lab already uses copper DED at Utah (InssTek MX-Lab, 500 W) and at Mines
     (FormAlloy X2, 1 kW, and a CMT cobot), which is where the ONR YIP proposal plans its DED work.
 - **Why the DED is not ready.**
-  - **It is a one-day design.** 54 of its 75 BOM lines are estimates, and 58 of its CAD parts are still envelopes.
+  - **It is a one-day design.** 40 of its 75 BOM lines are still estimates, and 58 of its CAD parts are still envelopes.
     Its first dense wall is about 22–28 weeks out with one student at 20 hours a week, or about 19 weeks with two
     ([`fast-track/`](fast-track/README.md)).
   - **It needs a circuit CB 154 doesn't have.** Its 1 kW laser needs a new 208 V 40 A two-pole circuit, or a panel
@@ -65,9 +65,12 @@ DED's slow steps now, not after the LPBF runs.**
 | Gas | Flow purge to 500 ppm O₂ in about 19 min; one size-300 argon cylinder per 4-hour day |
 | Cooling | Building chilled water through a 60-plate brazed-plate heat exchanger at 25 °C: no chiller. A typical build takes 2.0 L/min, about 13 % of the atomizer's flow |
 
-- **Cost:** about **$26,000 low / $53,000 expected / $171,500 high** for the machine, with the first month of gas
-  and powder and 10 % contingency. It is $28,000 / $58,500 / $184,500 with Facilities' work
-  ([`design/out/bom-totals.md`](design/out/bom-totals.md)). The fast-track model adds approvals, a field evaluation
+- **Cost:** about **$25,500 low / $55,500 expected / $171,500 high** for the machine, with the first month of gas
+  and powder and 10 % contingency. It is $27,500 / $60,500 / $184,500 with Facilities' work. These are the BOM
+  audit's totals ([`design/audit/`](design/audit/README.md)): 30 of the 75 lines were read live on 2026-12-16,
+  partly through the lab Pi, and 40 are still estimates. The design's first pass gave $26,000 / $53,000 / $171,500
+  ([`design/out/bom-totals.md`](design/out/bom-totals.md)). The high end is every line at its top at once (a
+  Western head, Powder Motion Labs feeders, Zaber stages). The fast-track model adds approvals, a field evaluation
   and safety controls, which brings its version of the same machine to about $79,500 expected.
 - **What it prints, per the melt-pool model** ([`sim/meltpool/`](sim/meltpool/README.md)):
   - CuNi 90/10, CuNi 70/30 and NAB walls need about 0.4–0.7 kW of IR.
@@ -116,7 +119,7 @@ CB 154's circuits.
 
 | | Al LPBF (PR 294's pick) | Cu DED (CuDED-1) | Favors |
 |---|---|---|---|
-| Capital cost, expected | $75,500 all-in; $85,000 with facility work | $58,500 with facility work (BOM); about $79,500 with approvals and safety controls (fast-track model) | DED, slightly |
+| Capital cost, expected | $75,500 all-in; $85,000 with facility work | $60,500 with facility work (audited BOM); about $79,500 with approvals and safety controls (fast-track model) | DED, slightly |
 | Time to first part | sub-size E8 bars at 6.7 weeks (4.7–15.1) | dense wall at 22–28 weeks (one student), about 19 weeks (two) | LPBF, about 4× |
 | Part quality | 30 µm layers; fine features; tensile bars in the process the alloys are meant for | 1–2 mm beads; walls and pads that need machining; 99.5 % expected density | LPBF |
 | Compositions a year (twin) | 33 (17–50) | 539 (428–602) | DED, about 16× |
