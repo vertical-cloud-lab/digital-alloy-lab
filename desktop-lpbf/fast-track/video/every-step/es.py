@@ -793,6 +793,18 @@ def encode_segment(root: Path, story: dict, b: dict, frames: int, out: Path):
     part.replace(out)
 
 
+def limit(y, ceiling=0.93, win_ms=8.0):
+    """A plain peak limiter: gain from the windowed peak, smoothed, never above 1 (no clipping after the loudness
+    step)."""
+    import numpy as np
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    w = max(3, int(SR * win_ms / 1000))
+    env = maximum_filter1d(np.abs(y), size=2 * w + 1)
+    g = np.minimum(1.0, ceiling / np.maximum(env, 1e-9))
+    g = uniform_filter1d(maximum_filter1d(-g, size=w) * -1.0, size=w)      # min over a window, then smoothed
+    return np.clip(y * g, -0.99, 0.99).astype(np.float32)
+
+
 def fmt_ts(t: float, srt=True) -> str:
     ms = int(round(t * 1000))
     h, ms = divmod(ms, 3600000)
@@ -859,7 +871,7 @@ def render(root: Path, n: int, encode_only=False):
             lufs = meter.integrated_loudness(track)
             if np.isfinite(lufs):
                 track = pyln.normalize.loudness(track, lufs, -16.0)
-        track = np.clip(track, -0.98, 0.98)
+        track = limit(track)
     except Exception as e:                       # noqa: BLE001
         print("loudness step skipped:", e)
     wav = outd / f"ch{n}.wav"
