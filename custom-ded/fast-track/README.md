@@ -540,7 +540,8 @@ Labeled "estimate" in [`options.csv`](options.csv) (the `status` column) or in `
   coaxial head and the lab-made nozzle, the off-axis wire head, the anti-back-reflection premium, the 500 W and 800 W
   IR sources, the 500 W and 1 kW blue and the 1 kW green sources (quote only), PTA's expected and high, the
   lab-built box and chamber, controls, gas and consumables;
-- the pulsed MIG's nameplate I1eff (25 A at 208 V);
+- the pulsed MIG's nameplate I1eff (25 A at 208 V), and the auxiliaries' wall power (the motion's 400 W as the
+  design worker's load list; the pump's 400 W is the top of PR 294's 250-400 W);
 - all facility work (circuits, the atomizer-transformer panel, exhaust tie-in) and the field evaluation, and every
   approval's weeks;
 - the flexible argon tent ($1,000-3,000, routes worker) and the 25 % import duty on Chinese lasers (as the design

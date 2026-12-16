@@ -43,8 +43,10 @@ How to read the tables:
 - **PTA (H-PTA)** is the cheapest powder-fed arc, but the record has no density for a PTA copper-alloy wall, it is
   three-phase, and it wants coarse powder (50-150 µm, routes worker). It is on the goal 3 front only at high risk.
 - **IR fiber lasers of 800 W-2 kW are the powder-fed workhorses.** For Cu alloys, 700-1,300 W gives 99.5 % in the
-  record. The air-cooled 800 W source (H-IR800AC) fits 1PA-3,5 with no chiller; the 1.5 kW and 2 kW sources need a
-  new 208 V circuit and the chilled-water loop. Pure copper from powder needs 1.9 kW or more.
+  record. The air-cooled 800 W source (H-IR800AC) needs no chiller, and its 2.8 kW input alone would fit 1PA-3,5, but
+  with the rest of the machine on the same circuit it needs a new 208 V circuit, as the 1 kW sources do. The 1.5 kW
+  and 2 kW sources need the chilled-water loop and, with the rest of the machine, more than a new 40 A circuit gives
+  (6.66 kW): the atomizer-transformer panel or a three-phase circuit. Pure copper from powder needs 1.9 kW or more.
 - **Blue and green sources** couple best into pure copper, but cost $50,000-250,000 or more, are quote-only from one
   or two makers, and are on no front. **Used IPG sources** cost more than new Chinese ones of the same power, and the
   500 W air-cooled YLR is too weak to fuse an NAB wall (melt-pool margin below 1).
@@ -117,8 +119,8 @@ How to read the tables:
 
 ## Motion
 
-- **The ballscrew XYZ kit (M-LINKIT) is the cheapest motion** and holds about half of each front's points,
-  including the cheapest point of each.
+- **The ballscrew XYZ kit (M-LINKIT) is the cheapest motion** and holds half or more of each front's points (13 of
+  28, 24 of 50 and 48 of 79), including the cheapest point of each.
 - **Precision stages (M-PRECSTAGE, Zaber or Newport class)** cost about $9,500 more than the kit but take half its
   build hours (30 against 60), so they hold the fast end of the fronts. A head over 3 kg on them (the coaxial powder
   heads) costs risk (x0.95, estimate).
