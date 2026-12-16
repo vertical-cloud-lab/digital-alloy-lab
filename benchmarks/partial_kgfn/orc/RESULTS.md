@@ -970,7 +970,11 @@ A CALPHAD result is worth little (a median knowledge gradient of 9e-07) but cost
 dollar it ties single tracks and beats atomization about 70 times over (at $20, 24 times). After
 a screening the next CALPHAD step is again worth more per dollar than atomizing what was just
 screened, so the composition side never gets past CALPHAD; the screens cost under 1% of the
-budget. The density and tensile groups have candidates only when an unfinished lineage
+budget. This is the one-step ratio rule's myopia: a screened composition pays off only through
+an atomization ($300) and the downstream steps after it, which the one-step knowledge gradient
+of a CALPHAD result does not see, and atomizing has a larger knowledge gradient (median 4e-06
+against 9e-07) but not per dollar. Staged screening would need a rule that values the chain,
+such as a multi-step or budget-aware lookahead. The density and tensile groups have candidates only when an unfinished lineage
 waits for them (14-41% of steps), and their knowledge gradient is often negative: with mixture
 fantasies and a discrete inner set the estimate is noisy around 0 for a group that adds no inputs.
 
