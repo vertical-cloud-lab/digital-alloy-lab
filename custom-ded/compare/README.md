@@ -139,7 +139,8 @@ What the twin says:
 
 1. **The atomizer, not the printer, sets the LPBF's pace.** Each LPBF composition needs its own successful aluminum
    run; at about 2 runs a week and 10-70 % success (estimate, since none of the lab's post-training Al runs made a
-   weighed amount), that is 33 compositions a year, and 68 % of the LPBF crew's hours go to the atomizer. Better
+   weighed amount), that is 33 compositions a year; the crew is busy for under half of its 40 hours a week, and 68 % of that goes to
+   the atomizer. Better
    yield per run barely helps (Bh: 38), and neither do PR 294's reliability changes (B+: 38); a feed that skips the
    atomizer does (Bb: 158). FLAIME's 100-200 compositions in nine months
    ([project page](../../docs/index.html)) are out of reach with one atomizer lot per composition.
@@ -172,8 +173,8 @@ median total.
 
 - It is the only way the lab can print in the process its aluminum alloys are meant for: there is no working LPBF in
   reach (Utah's Aconity down, BYU's M2 broken, [200 W study][p200w]), while copper DED time exists at Utah and Mines.
-- It is ready: two rounds of design, a Pareto study over 380,211 designs, a reliability model, a day-0 request pack
-  ([pareto][p294pareto], [reliability][p294rel]), EHS approval for aluminum and the PI's decision to build it first
+- It is ready: a full design (PR 266), then a fast track with a Pareto study over 380,211 designs, a reliability
+  model and a day-0 request pack ([pareto][p294pareto], [reliability][p294rel]), EHS approval for aluminum and the PI's decision to build it first
   ([decisions][dec]). First bars in about 7 weeks.
 - It fits CB 154 without a new circuit (plan C) and with a bench-top footprint, and its hazards are smaller (400 W, no
   nickel).
@@ -250,8 +251,9 @@ From [`funding/leads/leads.csv`](../../funding/leads/leads.csv) (checked 2026-12
 
 ## 7. Not done, or uncertain
 
-- **The DED's numbers are a day old.** Its BOM has 54 estimated lines out of 75 and no person's quote; PR 294's lean
-  FT-1 rose from $48,500 to about $58,500 once missing lines were added, and the DED's will likely rise too (estimate).
+- **The DED's numbers are a day old.** Its BOM has 54 estimated lines out of 75 and no person's quote. PR 294's FT-1
+  went from $30,500-50,000 in round 3 (2026-11-28) to $48,500-78,000 two weeks later as lines were added
+  ([fast track][p294ft]); the DED's estimate will likely rise the same way (estimate).
 - **The DED's availability is borrowed.** It is FT-1's cause table with estimated multipliers, not a model of a DED.
 - **Aluminum powder from the atomizer.** The LPBF's twin numbers rest on success rates (10-70 %) and yields that the
   lab hasn't measured on a working run.
