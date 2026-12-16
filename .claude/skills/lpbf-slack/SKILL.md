@@ -21,6 +21,8 @@ python scripts/lpbf_slack.py recent --limit 30           # what's already there 
 python scripts/lpbf_slack.py recent --thread <ts>        # replies to one post
 python scripts/lpbf_slack.py post --file msg.md --skip-if-posted https://youtu.be/<id> --dry-run
 python scripts/lpbf_slack.py post --file msg.md --skip-if-posted https://youtu.be/<id>
+python scripts/lpbf_slack.py post --file msg.md --thread <ts> --broadcast   # reply, also shown in channel
+python scripts/lpbf_slack.py edit --ts <ts> --file msg.md --note "23 to order now (was 21)"
 ```
 
 ## Which threads count
@@ -37,7 +39,9 @@ reliability, back reflection, optimizer work and the aerospace parts catalog.
 
 ## When to post
 
-Post one top-level message in these cases:
+Post **once, near the end of the run**, when the work is pushed and final. Put everything new from
+the run in that one post (the order list and the break schedule together, say), not one post per
+finding as you go. Post one top-level message in these cases:
 
 - **A new LPBF video** is uploaded and belongs in one of these playlists:
   - PLZm3aDUArLXE (design and build animation);
@@ -49,8 +53,17 @@ Post one top-level message in these cases:
 
 Reply in an existing thread instead of starting a new one when:
 
-- the run revises a video or result that was already posted (find it with `recent`);
+- the run revises a video or result that an earlier run posted (find it with `recent`);
 - the run answers a builder's Slack reply or YouTube comment. Say what changed and link the PR.
+
+If the reply changes something people act on (a number, a date, an order, the ask), pass
+`--broadcast` so it also shows in the channel. Thread replies alone reach only people who follow
+the thread.
+
+Edits are silent: Slack notifies nobody and doesn't show what changed. Use `edit` only to fix your
+own run's post (a typo, a link, a wrong number) before anyone has replied or reacted; the script
+refuses after that. Never post a second message "adding to the one above". Edit the first one. When
+an edit changes the meaning, pass `--note` so the post shows "Updated <time>: <what changed>".
 
 Don't post in these cases:
 
