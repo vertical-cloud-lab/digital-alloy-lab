@@ -491,6 +491,12 @@ def simulate(run: int, scen: dict):
                 room = max(0, v("ded_backlog_max") - backlog)
                 by_stock = int(atom_stock_g // max(pad_powder_g * par["f_atom"], 1e-6))
                 n = int(min(pads_day_full * frac, room, by_stock))
+                # print whole plates (one purge each); a part plate only when nothing is waiting
+                plate = v("ded_pads_plate")
+                if n >= plate:
+                    n = (n // plate) * plate
+                elif backlog > 0:
+                    n = 0
                 # people: day overhead, plate changes, attendance
                 while n > 0:
                     plates = math.ceil(n / v("ded_pads_plate"))

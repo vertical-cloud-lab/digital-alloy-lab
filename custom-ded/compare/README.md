@@ -34,8 +34,8 @@ existing circuit 1PA-3,5, has EHS approval for the aluminum work, and is what th
 40 A circuit or a bigger transformer. The LPBF also fills the bigger gap: the lab has no working LPBF today (Utah's
 Aconity is down and BYU's M2 is broken, [200 W study][p200w]), while it already uses copper DED time at Utah and Mines,
 which is how the submitted ONR YIP plans its DED work. The twin, though, says the DED is by far the better discovery
-machine: with the same 40 hours a week of people it screens about 500 compositions a year to the LPBF's 33, at about
-$70 against $770 of consumables and 3.8 against 28 people-hours a composition, because every LPBF composition needs
+machine: with the same 40 hours a week of people it screens about 540 compositions a year to the LPBF's 33, at about
+$50 against $770 of consumables and 3.5 against 28 people-hours a composition, because every LPBF composition needs
 its own successful aluminum atomizer run while one copper run feeds about 20 DED pads. So ask Facilities now for one
 new 208 V 40 A two-pole circuit (or the 45 kVA transformer), keep proving copper lots on the atomizer, and start
 building the DED when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first. Built in that
@@ -58,10 +58,10 @@ with P10-P90.
 | **Resolution, surface** | 30 µm layers (10 mm in 333 layers, [summary][p294ftsum]); LPBF surface, Ra about 5-15 µm (estimate) | bead about 1-2 mm wide; surface needs machining (estimate) | LPBF |
 | **Size** | Ø40 coupons 10 mm tall; T3 plate 112 x 51 mm with three 104 x 13 mm blanks for sub-size E8 bars ([fast track][p294ft]) | 300 x 300 x 200 mm travel; 15 x 15 x 8 mm pads, walls, repair coupons ([architecture](../design/architecture.md), [throughput](../lab-fit/library_throughput_out.md)) | DED |
 | **Discovery throughput** per kg, per day | about 2 compositions per kg of charge, one atomizer lot and one bed each; 1-2 a day ([throughput](../lab-fit/library_throughput_out.md)) | pads: 24 compositions per kg (16-31), 32 a day (21-40) ([throughput](../lab-fit/library_throughput_out.md)) | DED |
-| **40-composition campaign** | 20 kg of charge, 20-40 days of printing ([throughput](../lab-fit/library_throughput_out.md)); twin: done within a year in only 29 % of simulated years | 1.6 kg, 1.3 machine-days ([throughput](../lab-fit/library_throughput_out.md)); twin: 25 working days (21-31) with characterization | DED |
-| **Compositions a year** (twin, 40 h a week of people) | 33 (17-50) | 506 (417-550) | DED, about 15x |
-| **Consumables, argon and powder a composition** (twin) | $769 ($526-1,340), of which argon $372 | $72 ($61-87), of which argon $29 | DED |
-| **People-hours a composition** (twin) | 28.4 (20.7-48.5); 68 % of the hours are atomizer runs | 3.8 (3.6-4.1); 70 % of the hours are characterization | DED |
+| **40-composition campaign** | 20 kg of charge, 20-40 days of printing ([throughput](../lab-fit/library_throughput_out.md)); twin: done within a year in only 29 % of simulated years | 1.6 kg, 1.3 machine-days ([throughput](../lab-fit/library_throughput_out.md)); twin: 23 working days (20-30) with characterization | DED |
+| **Compositions a year** (twin, 40 h a week of people) | 33 (17-50) | 539 (428-602) | DED, about 16x |
+| **Consumables, argon and powder a composition** (twin) | $769 ($526-1,340), of which argon $372 | $51 ($43-64), of which argon $19 | DED |
+| **People-hours a composition** (twin) | 28.4 (20.7-48.5); 68 % of the hours are atomizer runs | 3.5 (3.2-3.8); 77 % of the hours are characterization | DED |
 | **Feedstock: within the atomizer's 1300 °C** | Al alloys melt far below it ([200 W study][p200w]) | 55 % of the Cu-Ni-Al-Fe-Mn box has 150 °C of margin or more; NAB yes (240-246 °C), C70600 probably (150 °C, untested), C71500 no (60 °C), GRCop no ([feedstock](../lab-fit/feedstock.md)) | LPBF |
 | **Feedstock: size-window yield** | 15-63 µm: 4-47 g (if the lab's runs behave like the JHU alloys) or 90-210 g (slow-pour case) from a 300 g charge; none of the lab's five post-training Al runs made a weighed amount ([200 W study][p200w]) | 45-150 µm takes 69 % of the lab's C63000 powder, 3.0x the 23 % in 15-63 µm; 519-632 g per kg charged; 2 of the 5 C63000 runs made powder ([feedstock](../lab-fit/feedstock.md)) | DED |
 | **Funding fit** (section 6) | DOE Genesis (FLAIME, submitted 2026-04-28; FY27 competition forecast); NRL BAA for new Al alloys (white papers by 2026-12-30); NSF MRI (2027-01-29), which the leads file pitched for the instrumented LPBF | ONR YIP FY27 copper/DED (submitted 2026-10-30, decision pending); Navy ManTech special BAA (to 2027-07-16); America Makes DED qualification artifact (forecast March 2027); DLA strategic-materials BAA (Be substitutes, to 2028-05-01) | both; more Navy money in reach of the DED |
@@ -96,8 +96,8 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
   model; 10-20 % of builds fail in R&D (Caroli 2025, via [reliability][p294rel]).
 - **DED:** in-situ mixed 15 x 15 x 8 mm pads from masters, 15-50 % of the feed made on the atomizer (a Cu run is
   made when that stock falls below 1 kg), the rest bought at $45-150/kg; pad time and powder from the
-  [lab-fit model](../lab-fit/library_throughput_out.md), 32 pads a full machine-day (24-39); a calibration day every
-  40 compositions; 10-25 % of pads fail (estimate).
+  [lab-fit model](../lab-fit/library_throughput_out.md), 32 pads a full machine-day (24-39), printed as whole 20-pad
+  plates with one purge each; a calibration day every 40 compositions; 10-25 % of pads fail (estimate).
 - **Downtime:** FT-1's 27 causes from PR 294's [reliability model][p294rel], re-sampled the same way (events only
   while the machine runs, lognormal spread on rates and durations); this reproduces its 59 % (49-68 %) and 84 %
   (77-91 %) as 59 % (47-70 %) and 84 % (78-90 %) ([check](out/reliability_check.md)). The DED's table is FT-1's with
@@ -109,21 +109,21 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 
 | Scenario | Compositions a year | on the DED | on the LPBF | Good atomizer lots a week | Powder used, kg | $ a composition | of which argon | People-hours a composition |
 |---|---|---|---|---|---|---|---|---|
-| A. Cu DED alone | 506 (417-550) | 506 |  | 0.39 | 31.2 | 72 (61-87) | 29 | 3.8 (3.6-4.1) |
+| A. Cu DED alone | 539 (428-602) | 539 |  | 0.40 | 32.6 | 51 (43-64) | 19 | 3.5 (3.2-3.8) |
 | B. Al LPBF alone | 33 (17-50) |  | 33 (17-50) | 0.79 | 2.8 | 769 (526-1,340) | 372 | 28.4 (20.7-48.5) |
-| C. Both, sharing the atomizer, DED interlocked with it | 567 (464-622) | 538 | 24 (12-42) | 1.03 | 35.3 | 102 (85-123) | 44 | 4.9 (4.6-5.4) |
-| C2. Both, DED on its own circuit | 570 (472-620) | 540 | 25 (12-42) | 1.03 | 35.4 | 101 (85-122) | 44 | 4.9 (4.6-5.4) |
-| A+. Cu DED with PR 294's reliability changes | 513 (469-547) | 513 |  | 0.40 | 32.6 | 79 (68-95) | 33 | 3.9 (3.6-4.2) |
+| C. Both, sharing the atomizer, DED interlocked with it | 556 (408-648) | 528 | 26 (13-45) | 1.02 | 33.8 | 87 (71-109) | 37 | 4.7 (4.3-5.3) |
+| C2. Both, DED on its own circuit | 580 (450-659) | 551 | 26 (13-44) | 1.03 | 35.5 | 84 (70-104) | 36 | 4.6 (4.3-5.2) |
+| A+. Cu DED with PR 294's reliability changes | 585 (524-629) | 585 |  | 0.44 | 36.3 | 50 (42-62) | 20 | 3.4 (3.2-3.7) |
 | B+. Al LPBF with the reliability changes | 38 (19-58) |  | 38 (19-58) | 0.89 | 3.2 | 752 (506-1,298) | 360 | 26.6 (18.9-45.3) |
 | Bb. LPBF on blended bought powder (sensitivity) | 158 (120-194) |  | 158 (120-194) | 0.00 | 4.5 | 154 (124-195) | 105 | 6.8 (6.4-7.3) |
 | Bh. LPBF, every Al run at the high-yield case (sensitivity) | 38 (21-53) |  | 38 (21-53) | 0.77 | 5.5 | 676 (478-1,106) | 338 | 24.8 (18.5-39.9) |
-| Af. Cu DED alone, half the characterization hours (sensitivity) | 788 (605-915) | 788 |  | 0.56 | 47.2 | 57 (48-71) | 23 | 2.3 (2.1-2.6) |
-| C40. Both, 40 h a week of people (sensitivity) | 293 (253-343) | 267 | 25 (11-38) | 0.90 | 20.3 | 151 (119-188) | 66 | 6.6 (5.7-7.5) |
-| C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (370-534) | 402 | 42 (22-62) | 1.40 | 29.8 | 148 (115-189) | 66 | 6.4 (5.4-7.4) |
-| First year from the order: DED alone | 170 (79-255) | 170 |  | 0.17 | 11.6 | 91 (71-125) | 33 | 4.0 (3.7-4.6) |
+| Af. Cu DED alone, half the characterization hours (sensitivity) | 790 (588-938) | 790 |  | 0.55 | 47.0 | 48 (41-61) | 19 | 2.2 (1.9-2.5) |
+| C40. Both, 40 h a week of people (sensitivity) | 319 (261-374) | 290 | 26 (12-40) | 0.91 | 21.0 | 122 (95-151) | 51 | 6.0 (5.2-6.8) |
+| C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (338-541) | 399 | 46 (24-68) | 1.41 | 28.4 | 127 (98-172) | 56 | 6.1 (5.2-7.2) |
+| First year from the order: DED alone | 183 (78-275) | 183 |  | 0.17 | 11.8 | 68 (52-93) | 22 | 3.6 (3.3-4.2) |
 | First year from the order: LPBF alone | 27 (14-40) |  | 27 (14-40) | 0.65 | 2.2 | 781 (530-1,389) | 382 | 28.4 (20.9-48.7) |
-| First year from the order: LPBF, then DED | 116 (29-204) | 91 | 25 (12-38) | 0.70 | 8.8 | 255 (161-754) | 115 | 9.5 (6.8-25.4) |
-| First year from the order: DED, then LPBF | 179 (79-281) | 175 | 4 (0-13) | 0.30 | 12.4 | 112 (88-147) | 41 | 4.7 (4.1-5.4) |
+| First year from the order: LPBF, then DED | 114 (29-208) | 87 | 25 (12-38) | 0.70 | 8.2 | 241 (142-755) | 108 | 9.4 (6.4-25.4) |
+| First year from the order: DED, then LPBF | 184 (81-294) | 179 | 5 (0-13) | 0.30 | 12.1 | 89 (70-121) | 31 | 4.3 (3.7-5.1) |
 
 Full table with availability, atomizer runs, charge and days to 40 compositions: [`out/twin_summary.md`](out/twin_summary.md). Powder used is the DED's feed or the LPBF's beds, kg a year (mean).
 Dollars are consumables, argon, bought powder, charge metal and characterization supplies; machines, spares and labor
@@ -144,19 +144,19 @@ What the twin says:
    yield per run barely helps (Bh: 38), and neither do PR 294's reliability changes (B+: 38); a feed that skips the
    atomizer does (Bb: 158). FLAIME's 100-200 compositions in nine months
    ([project page](../../docs/index.html)) are out of reach with one atomizer lot per composition.
-2. **People, not the machine, set the DED's pace.** The DED could print about 32 pads a running day; the crew
-   characterizes about 2 a day, and 70 % of its hours go there (1.5-3.5 hours a composition, estimate). Halving
-   those hours, say by measuring whole plates at once, lifts the DED from 506 to 788 compositions a year (Af); it
-   would do nothing for the LPBF.
-3. **Sharing costs the LPBF about a quarter of its output and the DED almost nothing** (C: 24 against 33 on the LPBF),
-   because the DED's restock runs take atomizer days. Interlocking the DED with the atomizer costs nothing measurable
-   (C against C2): the atomizer is hot about 2.5 hours on 2.4 days a week, and the DED is held up by people, not
-   by power.
+2. **People, not the machine, set the DED's pace.** The DED could print about 32 pads a running day, but it prints a
+   20-pad plate on only about 35 days a year: the crew characterizes about 2 compositions a day, and 77 % of its
+   hours go there (1.5-3.5 hours a composition, estimate). Halving those hours, say by measuring whole plates at
+   once, lifts the DED from 539 to 790 compositions a year (Af); it would do nothing for the LPBF.
+3. **Sharing costs the LPBF about a fifth of its output** (C: 26 against 33 on the LPBF), because the DED's restock
+   runs take atomizer days. Interlocking the DED with the atomizer costs about 4 % of the pair's output (C 556
+   against C2 580): the atomizer is hot about 2.5 hours on 2.4 days a week, and a 20-pad plate doesn't fit in the
+   rest of such a day. The DED is held up by people, not by power.
 4. **With a fixed crew the two machines trade compositions.** Without a third person (C40, 40 hours a week for
-   both), adding the LPBF costs the DED about half its output (267 against 506) for 25 aluminum compositions; more
-   atomizer runs move people from DED pads to aluminum lots (C5: LPBF 42, DED 402). The third person is what adds
+   both), adding the LPBF costs the DED almost half its output (290 against 539) for 26 aluminum compositions; more
+   atomizer runs move people from DED pads to aluminum lots (C5: LPBF 46, DED 399). The third person is what adds
    the second machine's output.
-5. **In the first year from the order, DED first screens the most** (179 against 116 for LPBF first), because the
+5. **In the first year from the order, DED first screens the most** (184 against 114 for LPBF first), because the
    DED's compositions are cheap once it runs, even though it starts about five months later. That is the throughput
    case for the DED; section 4 weighs it against everything else.
 
@@ -186,8 +186,8 @@ median total.
 
 **The case for the Cu DED.**
 
-- It is the better discovery machine by a wide margin: about 15 times the compositions a year at a tenth of the
-  consumables and about a seventh of the people-hours a composition (twin), and a 40-composition screen in about
+- It is the better discovery machine by a wide margin: about 16 times the compositions a year at a fifteenth of the
+  consumables and an eighth of the people-hours a composition (twin), and a 40-composition screen in about
   five working weeks, where the LPBF takes more than a year in seven simulated years out of ten.
 - Copper suits the atomizer better: the DED's 45-150 µm window takes three times the share of the lab's C63000 powder
   that 15-63 µm does, and the lab has made copper-alloy powder, which it hasn't for aluminum LPBF
@@ -198,7 +198,7 @@ median total.
   ([alloy discovery](../lab-fit/alloy-discovery.md)).
 - Its weaknesses are schedule and facility: about 28 weeks to the first wall (18.7-48.4) from a one-day design whose
   cost range runs past $180,000, a new circuit, a Class 1 box for a 1 kW beam that reflects off copper, and nickel
-  fume. The first year from the order still favors it on throughput (twin: 170 alone, against 27 for the LPBF alone).
+  fume. The first year from the order still favors it on throughput (twin: 183 alone, against 27 for the LPBF alone).
 
 ## 5. What would change the answer
 
@@ -208,7 +208,8 @@ median total.
 - **A new 208 V 40 A circuit, a free 208 V circuit, or the 45 kVA transformer.** Any of these removes the DED's largest
   facility blocker and shortens its path by the Facilities lead time; it doesn't change the order by itself. A panel
   on the atomizer's existing transformer, interlocked so the two never run together, also carries a 2.5 kW laser
-  ([power budget](../design/out/power-budget.md)), and the twin finds the interlock costs nothing (C against C2).
+  ([power budget](../design/out/power-budget.md)), and the twin finds the interlock costs about 4 % of the pair's
+  output (C against C2).
   If only 1PA-3,5 is ever available, it can carry one laser: the LPBF's.
 - **A pure-copper requirement.** FT-1 can't, and CuDED-1 only barely: at 1 kW its beam makes a thin pure-copper wall
   only on a 400 °C plate, a wall at room temperature needs about 1.7 kW delivered
@@ -221,7 +222,7 @@ median total.
   funding.
 - **Aluminum powder from the atomizer stays out of reach.** Then the LPBF has no discovery role beyond bought alloys
   until a blended feed works (twin Bb: 158 a year); if that also fails, build the DED first.
-- **Year-one throughput is the only goal.** Then DED first (twin: 179 against 116 compositions in the first year from
+- **Year-one throughput is the only goal.** Then DED first (twin: 184 against 114 compositions in the first year from
   the order), accepting the later first part, the new circuit and a less mature design.
 - **Copper parts or repairs, not composition screening.** Then a wire-arc machine (pulsed MIG, about $36,000 and 11.5
   weeks, the fast track's goal 1) beats both; it can't grade compositions.
