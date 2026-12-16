@@ -61,7 +61,8 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
    5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental $1,440/month), refurbished CMT sources
    sell for $5,000-6,000, and cold-wire feeders cost $200-6,000. Twin-wire Cu + Al, CuSi3 + AlSi5 and Cu + Ni builds made
    alloys in situ, but chemistry drifted between builds and spatter troubled Cu-Al. Wire still cannot use the
-   atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue) [P/V].
+   atomizer's powder, and laser wire NAB now has a 99.98% vendor benchmark (Meltio, 1 kW blue, local shielding)
+   [P/V].
 4. **The failures that sink copper builds are known and cheap to design out.** Back reflection and hot nozzle tips
    (tilt the head 10-15° and water-cool the tip with a thermocouple alarm); a powder stream wider than the spot (36%
    capture at best with small blue spots, doubled by a top-hat beam); heat accumulation (99.6% at 1,000 mm³ fell to
@@ -126,8 +127,8 @@ a Meltio robot cell was quoted in trade press at "below 300,000 dollars ex-works
   https://doi.org/10.1016/j.jmapro.2022.11.064; NAB walls lost strength as interlayer temperature rose [P]
   https://doi.org/10.3389/fmats.2021.739542. Budget for interlayer dwell, temperature logging or closed-loop power [I].
 - **Oxidation costs conductivity, not only density.** Blue-DED Cu rods grew more resistive at higher power because the
-  surface oxidized [P] https://doi.org/10.2351/7.0000322. NiO on elemental Ni powder became trapped porosity that a Cr
-  getter did not cure; pre-alloyed low-oxygen powder did [P] https://doi.org/10.1007/s00170-019-03553-0. CuCr30 by
+  surface oxidized [P] https://doi.org/10.2351/7.0000322. Oxygen from NiO on elemental Ni powder became trapped gas
+  porosity; blends using a Ni-Si-B pre-alloyed powder worked [P] https://doi.org/10.1007/s00170-019-03553-0. CuCr30 by
   laser DED reached only 43.9% IACS as built [P] https://doi.org/10.3390/jmmp8020054.
 - **Shielding geometry matters as much as gas choice.** A shorter arc cut porosity by more than ten times [P]
   https://doi.org/10.3390/app14209188, and the low-cost open-air GTAW build recommends an inert enclosure for sensitive
@@ -159,7 +160,7 @@ without the paywalled full text).
 | Pure Cu | IR 2 kW: about 99.9% (L01). Blue 650 W: 99.6% at 1,000 mm³ but 94.1% at 8,000 mm³ (L02). Blue 180 W multi-beam: 0.1% porosity, 36% capture (L03). Blue 3.5 kW: 62.84 mm²/s cladding, no significant pores (L09). Green 515 nm: physics only (L10) | Blue 500 W: a 388 µm layer with 22 µm dilution; no bulk part (W04) | CMT+Pulse: about 99.7% (estimated from 0.28% pore area), about 3.8 kg/h (W01). CMT thin walls, UTS 310 MPa (W05) | None found |
 | CuCrZr | **IR 1.1-2 kW, open air: 99.99% (L14)**; surface-treated powder: "near fully dense" (L15) | Meltio blue 1-1.4 kW: 384-386 g/h at 1 kW, density left blank, readiness "Develop" (W20, [V]) | **79.0% IACS** after solution anneal and aging (W06); laser-assisted TIG: no pores or cracks (W07) | None found |
 | GRCop-42 | **2.0 kW: 99.71%** on a self-built rig (L18); NASA blown powder: under 0.1% porosity (L17); 1 kW fiber: 500-950 W window (L20) | None found | None found | None found |
-| CuNi 70/30 | Elemental blends porous, pre-alloyed powder nearly dense (L22); pulsed Cu-38Ni cladding dense with preheat (L23) | Blue 0.7-1 kW, weak interlayer fusion at low energy (PR 245) | CMT: no pores or cracks by optical microscopy, about 4.8 kg/h (W09) | Graded CuNi by bypass-current PAW, no numbers (W15) |
+| CuNi 70/30 | Elemental Ni blends porous (NiO), Ni-Si-B pre-alloyed blends worked (L22); pulsed Cu-38Ni cladding dense with preheat (L23) | Blue 0.7-1 kW, weak interlayer fusion at low energy (PR 245) | CMT: no pores or cracks by optical microscopy, about 4.8 kg/h (W09) | Graded CuNi by bypass-current PAW, no numbers (W15) |
 | CuNi 90/10 | **None found** | **None found** | CMT: small microporosity at wall edges, about 2.9 kg/h (W10) | None found |
 | NAB | Ultrasonic-atomized powder: over 99.8% (L29); five new 2022-2026 papers, mostly without density numbers in their abstracts (L30-L34) | **Meltio blue 1 kW: 99.98%, 341 g/h, UTS 678-691 MPa as printed (W18, [V])**; 9 kW IR hot wire: about 98.8%, about 1.7 kg/h (W12) | Pulsed GMAW: "fully dense" at up to 5 kg/h (W17); CMT on a robot: about 3.6 kg/h (W21); pulsed GMAW with ultrasonic vibration: no pores (W08) | MiniWAAM demo only (PR 245) |
 | Al-bronze | InssTek DMT C95300: 98.9% (L36, [V]). **Cu-6 to 12 wt% Al made in situ from two powders, 14 wt% cracked (L26)**; Mn-Al bronze (L35) | None found | Twin-wire in situ Cu-Al (W03, W25, W27); CuAl8 (W24) | None found |
@@ -176,9 +177,12 @@ Row IDs refer to `cu-ded-record.csv`.
   kW), so power control and preheat matter as much as the rating [P → I].
 - **Blue is not needed for the target alloys.** Its advantages in the record are efficiency (99.6% at 650 W; 0.1%
   porosity at 180 W) and very low dilution in coatings, not access to alloys IR cannot reach [I].
-- **For NAB, the vendor bar is high.** Meltio's September 2026 datasheet claims 99.98% and UTS 678-691 MPa from wire at
-  1 kW blue [V], up from the 565 MPa PR 245 quoted from the July version. A lab machine's NAB should be measured against
-  that and against Fraunhofer IPK's over 99.8% from ultrasonic-atomized powder.
+- **For NAB, the vendor bar is high.** Meltio's September 2026 ERCuNiAl datasheet gives 99.98% relative density
+  (largest pore 70 µm) at 341 g/h from 1.0 mm wire at 1 kW blue with local shielding, and as-printed UTS 678-691 MPa,
+  YS 291-331 MPa and 26% elongation [V]. In that datasheet, 565 MPa / 255 MPa / 32% is the wrought ASTM B283 reference
+  column, so the 565 MPa "as-printed" figure in PR 245 probably came from the reference column of the July version
+  [I]. A lab machine's NAB should be measured against these numbers and against Fraunhofer IPK's over 99.8% from
+  ultrasonic-atomized powder.
 - **In-situ alloying from two pre-alloyed powders works over a useful range.** Cu-Al from CuNi2SiCr plus Al-Mg-Si
   powder was sound from 6 to 12 wt% Al (L26). With elemental Ni the oxide on the powder caused porosity (L22), so blends
   for the Cu-Ni-Al-Fe-Mn design space should use pre-alloyed or master-alloy powders [P → I].
