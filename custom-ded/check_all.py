@@ -24,8 +24,7 @@ PY = sys.executable
 BRITISH = [
     "colour", "aluminium", "modelling", "modelled", "fibre", "centre", "grey", "metre", "litre",
     "behaviour", "neighbour", "favour", "labour", "licence", "defence", "tonne",
-    "optimis", "organis", "analys(?:e|ed|ing)\\b", "minimis", "maximis", "recognis", "characteris",
-    "utilis", "vapouris", "vaporis", "realis(?:e|ed|es|ing|ation)", "standardis", "summaris", "prioritis", "categoris",
+    "optimis(?:e|ed|es|ing|ation)", "organis(?:e|ed|es|ing|ation)", "minimis(?:e|ed|es|ing|ation)", "maximis(?:e|ed|es|ing|ation)", "recognis(?:e|ed|es|ing|ation)", "characteris(?:e|ed|es|ing|ation)", "utilis(?:e|ed|es|ing|ation)", "vapouris(?:e|ed|es|ing|ation)", "vaporis(?:e|ed|es|ing|ation)", "realis(?:e|ed|es|ing|ation)", "standardis(?:e|ed|es|ing|ation)", "summaris(?:e|ed|es|ing|ation)", "prioritis(?:e|ed|es|ing|ation)", "categoris(?:e|ed|es|ing|ation)", "analys(?:e|ed|ing)\\b",
     "sulphur", "mould", "storey", "tyre", "kerb", "manoeuvr", "artefact", "travell", "cancell", "programme\\b", "programmes\\b",
     "fuelled", "levelled", "modelled", "signalled", "focuss",
 ]
