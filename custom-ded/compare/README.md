@@ -51,7 +51,7 @@ with P10-P90.
 | | Al LPBF (PR 294's pick, FT-1 class) | Cu DED (CuDED-1, this study) | Favors |
 |---|---|---|---|
 | **Machine** | used IPG 400 W single-mode 1070 nm fiber laser, galvo, argon purge box ([pareto][p294pareto]) | 1 kW 1080 nm fiber laser, coaxial 4-jet head, two disc feeders and a small-lot feeder, 300 x 300 x 200 mm gantry in a 0.38 m³ steel argon chamber, 400 °C plate heater ([architecture](../design/architecture.md)); the fast track's powder pick uses 1.5 kW ([fast track](../fast-track/README.md)) | |
-| **Capital cost**, low / expected / high | $60,500 / $75,500 / $92,000 all-in, $85,000 expected with CB 154 facility work ([pareto][p294pareto]); FT-1 alone $48,500-78,000 ([summary][p294ftsum]) | machine with 10 % contingency $26,000 / $53,000 / $171,500; with facility work $28,000 / $58,500 / $184,500 ([BOM totals](../design/out/bom-totals.md), 54 of 75 lines estimates); fast-track powder pick $34,500 / $67,000 / $144,500 with facility and approvals ([fast track](../fast-track/README.md)) | tie on the expected cost; LPBF on certainty |
+| **Capital cost**, low / expected / high | $60,500 / $75,500 / $92,000 all-in, $85,000 expected with CB 154 facility work ([pareto][p294pareto]); FT-1 alone $48,500-78,000 ([summary][p294ftsum]) | machine with 10 % contingency $26,000 / $53,000 / $171,500; with facility work $28,000 / $58,500 / $184,500 ([BOM totals](../design/out/bom-totals.md), 54 of 75 lines estimates); fast-track powder pick $34,500 / $68,500 / $146,000 with facility and approvals ([fast track](../fast-track/README.md)) | tie on the expected cost; LPBF on certainty |
 | **Time to first part** | first sub-size E8 bars 6.7 working weeks from the order (4.7-15.1) ([pareto][p294pareto]) | first dense wall 27.9 weeks (18.7-48.4) with one student at 20 h a week, 18.6 (11.6-34.8) with two ([fast track](../fast-track/README.md)) | LPBF, about 4x |
 | **Build labor** | FT-1's made pieces take 81-164 shop hours, 44-90 more for FT-1T3; the Pareto pick outsources the machining and assembles with two people ([fast track][p294ft], [pareto][p294pareto]) | 378 build hours for the fast track's powder pick, at 20 h a week of one student ([fast track](../fast-track/README.md)); labor is not costed in CuDED-1's BOM | LPBF |
 | **Density** | FLAIME's density-cube gate is 99.5 % ([project page](../../docs/index.html)); not yet shown on FT-1 | 99.5 % expected for Cu-alloy walls from the published record ([fast track](../fast-track/README.md)) | tie |
@@ -69,7 +69,7 @@ with P10-P90.
 | **Safety: back reflection** | polished Al returns 309-357 W of 400 W square to the beam, removed by a 30 mm offset; the melt pool sends up to 29 W into the core when scanned outward ([back reflection][p294br]) | polished Cu reflects 0.973 at 1070 nm: about 810 W onto the fiber core at 1 kW with 3 mm defocus, 225 W at 1° tilt; needs 3-6° tilt and a return photodiode ([safety](../safety/README.md)) | LPBF |
 | **Safety: fume, powder** | 15-63 µm Al powder is combustible: glovebox, bonded parts, Class D; no nickel; EHS approved the aluminum work ([decisions][dec] item 5) | nickel fume (NIOSH REL 0.015 mg/m³) needs 99.6-99.9 % capture for CuNi 70/30: sealed chamber, HEPA, duct out; coarser powder ([safety](../safety/README.md)) | LPBF |
 | **Safety: argon** | about 3.1-4.5 std m³ per Ø40 build with its purge; about 15 per T3 build ([summary][p294ftsum]) | 25 L/min while depositing, about one size-300 cylinder per 4 h build day, about 10 a month ([gas budget](../design/out/gas-budget.md)); one cylinder released leaves 20.0 % O₂ in CB 154, a 180 L liquid cylinder 12.3 % ([safety](../safety/README.md)) | LPBF |
-| **Room: footprint** | bench-top, on a 72 x 36 in. bench, 614 lb loaded ([fixturing][p294fix]) | 1320 x 871 mm, 2142 mm tall, about 622 kg (estimate); the door swings 800 mm; the welded frame is 850 mm at its narrowest, and CB 154's door widths are not recorded ([CAD checks](../cad/out/checks.md)) | LPBF |
+| **Room: footprint** | bench-top, on a 72 x 36 in. bench, 614 lb loaded ([fixturing][p294fix]) | 1320 x 871 mm, 2142 mm tall, about 625 kg (estimate); the door swings 800 mm; the welded frame is 850 mm at its narrowest, and CB 154's door widths are not recorded ([CAD checks](../cad/out/checks.md)) | LPBF |
 | **Room: power** | laser on a 208/240 V 15 A two-pole circuit: plan C re-uses 1PA-3,5, no new circuit ([CB 154][p294cb154], [pareto][p294pareto]) | 1PA-3,5 carries only a 300-400 W laser; 1 kW needs a new 208 V 40 A two-pole circuit (about $2,500, estimate), a panel on the atomizer's transformer interlocked with the atomizer (up to 2.5 kW), or the 45 kVA transformer (2.4 kW) ([power budget](../design/out/power-budget.md)) | LPBF |
 | **Room: chilled water** | about 3 L/min of 7 °C water at full load, through a closed loop ([cooling][p294cool]) | 3.8 L/min design, 2.0 L/min typical, about 13 % of the atomizer's flow ([architecture](../design/architecture.md)) | tie; the building's spare capacity is unknown for both |
 | **Room: exhaust, gas** | building exhaust close by; cylinders on the existing racks ([CB 154][p294cb154]) | HEPA exhaust ducted to the building exhaust (about $1,500, estimate); a two-cylinder argon manifold ([BOM](../design/bom.csv) F03, G08) | LPBF |
@@ -218,8 +218,9 @@ median total.
   ([melt pool](../sim/meltpool/summary_tables.md)), and the published walls reach 99.5 % density from powder only at
   1.9 kW or more ([fast track](../fast-track/README.md)). A 2 kW laser fits CB 154 only on a panel on the atomizer's
   transformer or on the 45 kVA one ([power budget](../design/out/power-budget.md)). The fast track's cheapest dense
-  pure-copper route is a CMT arc in a box, about $44,000 and 15.8 weeks, and cold-wire GTAW in an argon tent is
-  another ([routes](../routes/README.md)). Pure copper would move the copper machine to an arc or a 2 kW laser on new
+  pure-copper route is cold-wire TIG in an argon-purged box on a 400 °C plate, about $40,500 and 15.6 weeks
+  ([fast track](../fast-track/README.md)), and the routes study cites cold-wire GTAW walls in an argon tent at 102 %
+  IACS ([routes](../routes/README.md)). Pure copper would move the copper machine to an arc or a 2 kW laser on new
   power; that makes it later and dearer, which strengthens the LPBF-first order unless the requirement comes with
   funding.
 - **Aluminum powder from the atomizer stays out of reach.** Then the LPBF has no discovery role beyond bought alloys
@@ -277,7 +278,7 @@ TWIN_RUNS=20 /tmp/venv312/bin/python custom-ded/compare/twin.py   # quick check,
 
 Needs numpy, pandas and matplotlib. It writes `out/` and `img/twin.png`. Numbers read from the other folders of this
 study, and when: the CuDED-1 BOM, power, gas and cooling (design, read 21:58 UTC); the fast track's picks and weeks
-(read 22:10 UTC, `weeks_ded` in `twin.py`); the CAD footprint (22:12 UTC); safety, lab-fit, routes and melt-pool
+(read 22:34 UTC; `weeks_ded` in `twin.py`, unchanged since 22:10); the CAD footprint (22:33 UTC); safety, lab-fit, routes and melt-pool
 files from branch `claude/custom-ded-cu-20261216` (22:15 UTC). The chart colors are the dataviz reference palette's
 first three categorical slots, checked for color-vision deficiency (worst adjacent ΔE 12.6); two of them are below 3:1
 contrast on white, so every series is labeled in text and the table above carries the same numbers.
