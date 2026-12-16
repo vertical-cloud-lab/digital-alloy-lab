@@ -93,18 +93,31 @@ def repo_path(p: str) -> Path:
         return dest / p
     return dest / "other" / p
 
-rows, bad = [], 0
+import datetime
+today = datetime.date.today().isoformat()
+rows, bad, node = [], 0, 0
 for p, h in sorted(sums.items()):
     rp = repo_path(p)
-    ok = rp.exists() and hashlib.sha256(rp.read_bytes()).hexdigest() == h
-    if not ok:
+    data = rp.read_bytes() if rp.exists() else b""
+    h_repo = hashlib.sha256(data).hexdigest() if rp.exists() else ""
+    if h_repo == h:
+        copies, h_row = "ORC; repo (this branch)", h
+    elif b" ON (node) CANCELLED" in data:
+        # the Slurm message of a cancelled task, with its compute-node name scrubbed: the repo
+        # copy is listed with its own sha256, the ORC original's in the note
+        node += 1
+        copies = (f"ORC; repo (this branch; a compute-node name replaced with (node) on {today}; "
+                  f"the ORC original has sha256 {h})")
+        h_row = h_repo
+    else:
         bad += 1
         print(f"not in the repo with this sha256: {p}", file=sys.stderr)
-    copies = "ORC; repo (this branch)" if ok else "ORC only"
-    rows.append([f"~/{remote}/{p}", len(rp.read_bytes()) if rp.exists() else "", h, str(rp), copies])
+        copies, h_row = "ORC only", h
+    rows.append([f"~/{remote}/{p}", len(data) if rp.exists() else "", h_row, str(rp), copies])
 with open(dest / "MANIFEST.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["orc_path", "bytes", "sha256", "repo_path", "copies"])
     w.writerows(rows)
-print(f"MANIFEST.csv: {len(rows)} files, {bad} not in the repo with a matching sha256")
+print(f"MANIFEST.csv: {len(rows)} files, {bad} not in the repo with a matching sha256, "
+      f"{node} with a compute-node name scrubbed")
 PY

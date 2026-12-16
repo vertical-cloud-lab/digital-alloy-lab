@@ -42,7 +42,8 @@ C_EIFN = HERE / "results_followup" / "c_lpbf" / "eifn" / "q1"
 FIG = HERE / "figures"
 FULL = {"file": 1051.0, "atom20": 871.0}
 N_INIT, EVALS = 16, 24
-BUDGETS = [2, 4, 8, 12, 16, 20, 24]  # full evaluations after the initial design
+BUDGETS = [0, 2, 4, 8, 12, 16, 20, 24]  # full evaluations after the initial design (0: the shared start)
+PAIRED = (2, 4, 8, 12, 16, 24)
 GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
 
 
@@ -211,20 +212,28 @@ def tables(A_: dict, summary: dict) -> list[str]:
              ("pkgfn_long", "eifn_sab", "regret_recommended", "regret_recommended"),
              ("pkgfn_long", "eifn_c", "regret_recommended", "regret_recommended")]
     L += ["## Paired comparisons", "",
-          "| first - second | metric | " + " | ".join(f"d at {n}" for n in (4, 8, 16, 24)) + " | p at 24 (sign flip) | first better / second better at 24 |",
-          "|---|---|" + "---|" * 4 + "---|---|"]
+          "p (two-sided sign flip) and the seeds each arm did better on are at the largest budget every seed of "
+          "both arms reached (B).", "",
+          "| first - second | metric | " + " | ".join(f"d at {n}" for n in PAIRED) + " | B | p at B | first better / second better at B |",
+          "|---|---|" + "---|" * len(PAIRED) + "---|---|---|"]
     summary["paired"] = {}
     for a, b, ka, kb in comps:
         if not A_[a] or not A_[b]:
             continue
-        cs = {n: paired(A_[a], A_[b], n, ka, kb) for n in (4, 8, 16, 24)}
-        c24 = cs[24]
+        cs = {n: paired(A_[a], A_[b], n, ka, kb) for n in PAIRED}
+        n_all = len(set(A_[a]) & set(A_[b]))
+        full_n = [n for n in PAIRED if cs[n].get("n") == n_all]
         name = f"{a} - {b} ({ka})"
         summary["paired"][name] = {str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")} for n, c in cs.items()}
-        tail = (f"{fmt_p(c24['p'])} | {c24['a_better']} / {c24['b_better']}" if c24.get("n") else "n/a | n/a")
-        n_all = len(set(A_[a]) & set(A_[b]))
+        if full_n:
+            B = max(full_n)
+            cB = cs[B]
+            summary["paired"][name]["B"] = B
+            tail = f"{B} | {fmt_p(cB['p'])} | {cB['a_better']} / {cB['b_better']}"
+        else:
+            tail = "n/a | n/a | n/a"
         L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | "
-                 + " | ".join(fmt_d(cs[n], n_all) for n in (4, 8, 16, 24)) + f" | {tail} |")
+                 + " | ".join(fmt_d(cs[n], n_all) for n in PAIRED) + f" | {tail} |")
     L.append("")
     L += ["## Where pKGFN spends its budget", "",
           "Share of each run's spend (mean over runs), evaluations per run (mean, median), runs that used the "
