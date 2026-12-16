@@ -1,0 +1,16 @@
+  lpbf pkgfn seed 16 step 1: energy (kg/cost 2.42e-05), cost 16916, regret rec 0.0241 refined 0.0540, acq 36.8 s, fit 16.8 s
+  lpbf pkgfn seed 16 step 2: energy (kg/cost 9.11e-06), cost 17016, regret rec 0.0573 refined 0.0842, acq 35.7 s, fit 16.4 s
+  lpbf pkgfn seed 16 step 3: energy (kg/cost 9.68e-05), cost 17116, regret rec 0.0241 refined 0.0465, acq 35.8 s, fit 16.9 s
+  lpbf pkgfn seed 16 step 4: calphad (kg/cost 1.71e-05), cost 17117, regret rec 0.0241 refined 0.0469, acq 35.5 s, fit 17.9 s
+  lpbf pkgfn seed 16 step 5: energy (kg/cost 1.28e-05), cost 17217, regret rec 0.0106 refined 0.0500, acq 34.6 s, fit 16.3 s
+  lpbf pkgfn seed 16 step 6: calphad (kg/cost 9.08e-06), cost 17218, regret rec 0.0106 refined 0.0497, acq 35.3 s, fit 21.0 s
+  lpbf pkgfn seed 16 step 7: calphad (kg/cost 1.32e-05), cost 17219, regret rec 0.0106 refined 0.0500, acq 35.3 s, fit 16.9 s
+  lpbf pkgfn seed 16 step 8: energy (kg/cost 5.56e-06), cost 17319, regret rec 0.0241 refined 0.0508, acq 35.6 s, fit 18.2 s
+  lpbf pkgfn seed 16 step 9: calphad (kg/cost 1.93e-06), cost 17320, regret rec 0.0241 refined 0.0491, acq 35.7 s, fit 17.5 s
+  lpbf pkgfn seed 16 step 10: calphad (kg/cost 1.65e-05), cost 17321, regret rec 0.0241 refined 0.0500, acq 35.5 s, fit 17.1 s
+  lpbf pkgfn seed 16 step 11: energy (kg/cost 5.01e-06), cost 17421, regret rec 0.0106 refined 0.0455, acq 34.6 s, fit 17.3 s
+  lpbf pkgfn seed 16 step 12: energy (kg/cost 9.96e-06), cost 17521, regret rec 0.0106 refined 0.0435, acq 34.9 s, fit 18.3 s
+  lpbf pkgfn seed 16 step 13: calphad (kg/cost 5.98e-05), cost 17522, regret rec 0.0106 refined 0.0430, acq 35.5 s, fit 17.0 s
+  lpbf pkgfn seed 16 step 14: calphad (kg/cost 3.31e-05), cost 17523, regret rec 0.0106 refined 0.0429, acq 33.4 s, fit 18.4 s
+  lpbf pkgfn seed 16 step 15: calphad (kg/cost 3.11e-06), cost 17524, regret rec 0.0106 refined 0.0432, acq 33.7 s, fit 16.0 s
+  lpbf pkgfn seed 16 step 16: calphad (kg/cost 4.03e-06), cost 17525, regret rec 0.0106 refined 0.0430, acq 33.2 s, fit 17.9 s

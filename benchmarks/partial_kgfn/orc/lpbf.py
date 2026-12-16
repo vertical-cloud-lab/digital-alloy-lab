@@ -101,6 +101,34 @@ def recommend(models, prob, X_rec: torch.Tensor) -> torch.Tensor:
     return X_rec[_plugin_objective(models, prob, X_rec).argmax()]
 
 
+def refine_recommendation_obj(models, prob, X_rec: torch.Tensor, n_starts: int = 3,
+                              maxiter: int = 50) -> torch.Tensor:
+    """Maximize the configuration-averaged plug-in objective with L-BFGS-B from the
+    ``n_starts`` best points of ``X_rec`` (``mcmc_batch.refine_recommendation`` for the
+    objective instead of the last node; issue 464). Returns the best point found, which is
+    never worse under the model than the best point of ``X_rec``."""
+    from scipy.optimize import minimize
+
+    with torch.no_grad():
+        m = _plugin_objective(models, prob, X_rec)
+    best_x, best_v = X_rec[m.argmax()].clone(), float(m.max())
+    lo, hi = prob.bounds[0].tolist(), prob.bounds[1].tolist()
+
+    def f(x):
+        xt = torch.tensor(x, dtype=torch.double).reshape(1, -1).requires_grad_(True)
+        mm = propagate_mean(models, prob.dag, prob.active_input_indices, xt, batch_ndim=1)
+        v = prob.objective(mm, xt.expand(mm.shape[:-1] + xt.shape[-1:])).mean()
+        (g,) = torch.autograd.grad(v, xt)
+        return -float(v), -g[0].numpy()
+
+    for i in m.topk(min(n_starts, m.shape[0])).indices:
+        r = minimize(f, X_rec[i].numpy(), jac=True, bounds=list(zip(lo, hi)), method="L-BFGS-B",
+                     options={"maxiter": maxiter})
+        if -r.fun > best_v:
+            best_x, best_v = torch.tensor(r.x, dtype=torch.double), -float(r.fun)
+    return best_x
+
+
 def incumbent(models, prob, X: torch.Tensor) -> float:
     """Largest plug-in objective at the observed points."""
     return float(_plugin_objective(models, prob, X).max())
@@ -123,6 +151,12 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
              "regret_best_noisy": f_star - float(y_true[prob.objective(Y, X).argmax()]),
              "best_noisy_observation": float(prob.objective(Y, X).max()),
              "feasible_evaluated": int((prob.objective_true(X) == prob.evaluate_true(X)[:, 9]).sum())}
+        if getattr(args, "refine_rec", False):
+            # the recommendation refined with L-BFGS-B, as pKGFN's runs record it (issue 464)
+            x_ref = refine_recommendation_obj(models, prob, torch.cat([X_rec_grid, X]),
+                                              n_starts=getattr(args, "rec_starts", 3))
+            e["regret_refined"] = f_star - float(true_final(prob, x_ref.unsqueeze(0)))
+            e["x_refined"] = x_ref.tolist()
         if Xb is not None:
             e.update({"X": Xb.tolist(), "y_final": Yb[:, -1].tolist(),
                       "y_final_true": true_final(prob, Xb).tolist(), "best_f": best_f})
@@ -151,7 +185,8 @@ def run_eifn_noisy(seed: int, method: str, args, opt: dict) -> dict:
 
 
 def install_lpbf(window: bool = True) -> None:
-    """Point ``mcmc_batch`` at the LPBF network (EIFN only)."""
+    """Point ``mcmc_batch`` at the LPBF network: EIFN, and pKGFN with evaluation groups,
+    lineages and the shared atomization cost (``pkgfn_lpbf.py``, issue 464)."""
     WINDOW["on"] = window
     mb.problem = lambda: LPBFNetwork(window=window)
     mb.true_final = true_final
@@ -171,7 +206,6 @@ def install_lpbf(window: bool = True) -> None:
         mb.FantasyNetworkLogEI = WindowFantasyLogEI
         mb.fantasize_network = fantasize_network
 
-    def no_pkgfn(*a, **k):
-        raise SystemExit("pKGFN is not set up for the LPBF network (node groups and per-group costs)")
+    from benchmarks.partial_kgfn.pkgfn_lpbf import run_pkgfn_lpbf  # issue 464
 
-    mb.run_pkgfn = no_pkgfn
+    mb.run_pkgfn = run_pkgfn_lpbf

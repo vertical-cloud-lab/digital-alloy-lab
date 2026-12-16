@@ -12,7 +12,10 @@ at 48 seeds, the options inside the BO loop, scaling and the greedy bound (2026-
 conditioned fantasy models at 48 seeds (2026-12-13); and the open questions those left
 (2026-12-15): the q = 8 lead on new seeds, larger batches, a network like the lab's with noisy
 nodes, more NUTS draws, and `sample_around_best` at 48 seeds
-([below](#the-open-questions-on-orc-third-session-2026-12-15)). [`orc/RESULTS.md`](orc/RESULTS.md)
+([below](#the-open-questions-on-orc-third-session-2026-12-15)). A fourth session (2026-12-16,
+[issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464)) built pKGFN for
+the lab's LPBF network and ran it against EIFN at equal cost ([open questions](#open-questions)).
+[`orc/RESULTS.md`](orc/RESULTS.md)
 has the ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
 behind this note, with line citations at `v0.17.2`, are in
 [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
@@ -24,8 +27,9 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
 [`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons),
 [`mcmc_sab.py`](mcmc_sab.py) and [`mcmc_sab_state.py`](mcmc_sab_state.py) (BoTorch's
 `sample_around_best` against the local starts), [`lpbf_problem.py`](lpbf_problem.py) (the lab's
-LPBF network as a noisy test problem, from `bofn_expanded_demo.py`), and [`orc/`](orc/) (the ORC
-jobs and their analysis).
+LPBF network as a noisy test problem, from `bofn_expanded_demo.py`),
+[`pkgfn_lpbf.py`](pkgfn_lpbf.py) (pKGFN for that network: evaluation groups, lineages, the shared
+atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysis).
 
 ## Recommendation
 
@@ -785,8 +789,9 @@ cheaper of the two).
   inputs in the SAASBO variant), noiseless node functions, and `M = 8` NUTS draws per node, kept
   small (128 to 256 warmup steps; D adds 32 and 64). The third session added the lab's LPBF
   network (10 noisy nodes, 13 inputs, seven levels deep), where only EIFN ran: (a), (d) and a MAP
-  GP at q = 1, and MC pending points against fantasy models at q = 2, 4 and 8. pKGFN, the scaling
-  cells, the Wilson check and items A, B, D and E are on Manu only. The bias of (c) and (d) on
+  GP at q = 1, and MC pending points against fantasy models at q = 2, 4 and 8; issue 464's session
+  added pKGFN there, (a) and (d) at q = 1 (so far to about 7 and 20 of the 24 full evaluations).
+  The scaling cells, the Wilson check and items A, B, D and E are on Manu only. The bias of (c) and (d) on
   fixed models depends on how non-Gaussian the outputs are and how spread the hyperparameter draws
   are; both grow with fewer data (compare `n_init = 8` and `16` in step 2).
 - **The LPBF network's node functions are synthetic** (the smooth sigmoids of
@@ -829,7 +834,8 @@ cheaper of the two).
   (BoTorch has no reference implementation, because SAAS models cannot fantasize). In its
   fantasy-model method the 4 pending fantasies use configurations 0 to 3 only, and candidate sets
   and fantasy normals repeat across batches; neither changes a result within a batch. It is
-  written for Manu's network, so it did not run on the LPBF network (see the open questions).
+  written for Manu's network; [`pkgfn_lpbf.py`](pkgfn_lpbf.py) (issue 464) reuses its knowledge
+  gradient for the LPBF network, with evaluation groups, lineages and 16 candidates per group.
 - **Compute times** are one core per run on ORC (AMD EPYC 7763) and 2 threads on a GitHub runner
   for the hosted runs; compare them within a machine. In the third session two to six runs shared
   a Slurm task, each on its own core, so its times compare best within a task. Function evaluations cost nothing here, so
@@ -871,19 +877,37 @@ Answered by the third ORC session (2026-12-15; [above](#the-open-questions-on-or
 - **Can `sample_around_best` replace `greedy_batch_local_starts`?** Yes: at 48 seeds it is better
   at q = 1 and 2 and level at q = 4 to 24, at 1.2 to 1.5 times the compute.
 
+Answered (in part) by issue 464's ORC session (2026-12-16;
+[`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)):
+
+- **Do partial evaluations pay off on the lab's network?** Early on, yes. pKGFN for the LPBF
+  network ([`pkgfn_lpbf.py`](pkgfn_lpbf.py): evaluation groups that return several outputs,
+  downstream candidates built only from jointly observed parent outputs, the atomization cost
+  shared by the three powder measurements, the window in expectation inside the inner maximum)
+  ran against EIFN at equal cost from C's design and fits, 48 seeds. After 2 full evaluations'
+  worth of cost its refined recommendation had 1.7 times lower regret than EIFN's (-0.23 [-0.41,
+  -0.08], p = 0.006), and (d), which got further in the time cap, led both EIFN arms at 16 (1.6 to
+  1.9 times). By C's rule, which recommends only from Sobol points and completed points, EIFN led
+  at 2 and 4, since pKGFN completes almost nothing. But the payoff is not the demo file's staged
+  screening: pKGFN (a) screened 2385 compositions at $1 and atomized none of them, spending three
+  quarters of its budget on single tracks of the design powders (the one-step knowledge gradient
+  per dollar never values a screen's follow-up, so staged screening would need a multi-step or
+  budget-aware rule). A 10 times cheaper atomization
+  ($20) gave more powders (26 instead of 1) and the same regret, so the shared cost does not
+  drive it. The 3 h 10 min arrays reached about 7 of the 24 full evaluations for (a) and 20 for
+  (d); arrays 16444610 and 16443546 carry them to the full budget.
+
 Still open:
 
-- **pKGFN on the lab's network.** The third session ran EIFN only there, since the port's pKGFN
-  is written for Manu. A pKGFN for the LPBF network needs evaluation groups that return several
-  outputs from one experiment (CALPHAD gives phase fraction and solidification range; a single
-  track gives melt-pool width and depth), candidate inputs for the downstream nodes built only
-  from parent outputs observed together (one composition's CALPHAD result, one powder, one build),
-  the atomization cost ($200 a composition in the demo file) shared by the three powder
-  measurements, and the window inside the knowledge gradient's inner maximum. Settled by pKGFN
-  against EIFN at equal cost on the LPBF network (48 seeds, the file's costs): whether partial
-  evaluations pay off when the cheapest node ($1 CALPHAD) is upstream of everything, as the demo
-  file's staged screening assumes. Cost: a new implementation, then an ORC array like C's.
-  Started in [issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464).
+- **pKGFN on the lab's network over the full budget.** Whether pKGFN (a) keeps its early lead,
+  or (d)'s lead at 16 holds at 24, and whether it ever atomizes a screened composition once single
+  tracks stop paying. Settled by arrays 16444610 ((a), 48 h cap) and 16443546 ((d), 9 h cap),
+  running since 2026-12-16 08:55 and 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
+  in. Also open there: how far each step's peak memory grows (about 100 MB a step on ORC, in the
+  knowledge-gradient step, whose batched working set likely grows with the training sets;
+  `--chunk 2` cut it 3.5 times on a runner and 2.3 times on ORC, where all 48 seeds repeat the
+  earlier runs step for step), and whether real CALPHAD results are as little worth per dollar
+  as the demo file's synthetic ones.
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at
@@ -926,6 +950,9 @@ python -m pytest benchmarks/partial_kgfn/test_lpbf_problem.py
 python -c "from benchmarks.partial_kgfn.lpbf_problem import lpbf_optimum; print(lpbf_optimum()['f'])"   # 0.7282
 python -m benchmarks.partial_kgfn.orc.followup_analyze
 python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
+# issue 464: pKGFN on the LPBF network, its tests, and the analysis of the fetched runs
+python -m pytest benchmarks/partial_kgfn/test_pkgfn_lpbf.py
+python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
 ```
 
 `--fantasy-noise fitted` reproduces the old conditioning. On ORC,

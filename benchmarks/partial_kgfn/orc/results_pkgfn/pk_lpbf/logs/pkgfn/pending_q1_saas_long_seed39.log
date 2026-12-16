@@ -1,0 +1,17 @@
+  lpbf pkgfn seed 39 step 1: energy (kg/cost 9.04e-05), cost 16916, regret rec 0.0106 refined 0.0292, acq 32.2 s, fit 17.3 s
+  lpbf pkgfn seed 39 step 2: calphad (kg/cost 2.93e-06), cost 16917, regret rec 0.0106 refined 0.0295, acq 31.0 s, fit 16.6 s
+  lpbf pkgfn seed 39 step 3: energy (kg/cost 2.39e-05), cost 17017, regret rec 0.0106 refined 0.0145, acq 32.2 s, fit 17.2 s
+  lpbf pkgfn seed 39 step 4: energy (kg/cost 1.71e-05), cost 17117, regret rec 0.0106 refined 0.0257, acq 33.6 s, fit 19.3 s
+  lpbf pkgfn seed 39 step 5: energy (kg/cost 1.19e-05), cost 17217, regret rec 0.0106 refined 0.0134, acq 32.1 s, fit 16.7 s
+  lpbf pkgfn seed 39 step 6: calphad (kg/cost 1.57e-05), cost 17218, regret rec 0.0106 refined 0.0133, acq 31.6 s, fit 19.3 s
+  lpbf pkgfn seed 39 step 7: energy (kg/cost 1.5e-05), cost 17318, regret rec 0.0106 refined 0.0132, acq 30.4 s, fit 18.5 s
+  lpbf pkgfn seed 39 step 8: energy (kg/cost 5.76e-06), cost 17418, regret rec 0.0106 refined 0.0186, acq 29.5 s, fit 18.3 s
+  lpbf pkgfn seed 39 step 9: calphad (kg/cost 1.31e-05), cost 17419, regret rec 0.0106 refined 0.0185, acq 29.7 s, fit 17.8 s
+  lpbf pkgfn seed 39 step 10: energy (kg/cost 5.43e-06), cost 17519, regret rec 0.0106 refined 0.0261, acq 30.4 s, fit 19.6 s
+  lpbf pkgfn seed 39 step 11: calphad (kg/cost 8.04e-06), cost 17520, regret rec 0.0106 refined 0.0261, acq 29.7 s, fit 19.5 s
+  lpbf pkgfn seed 39 step 12: calphad (kg/cost 4.95e-06), cost 17521, regret rec 0.0106 refined 0.0261, acq 30.8 s, fit 21.3 s
+  lpbf pkgfn seed 39 step 13: energy (kg/cost 7.71e-06), cost 17621, regret rec 0.0106 refined 0.0226, acq 33.2 s, fit 18.3 s
+  lpbf pkgfn seed 39 step 14: energy (kg/cost 2.53e-06), cost 17721, regret rec 0.0106 refined 0.0216, acq 32.9 s, fit 19.5 s
+  lpbf pkgfn seed 39 step 15: calphad (kg/cost 1.57e-06), cost 17722, regret rec 0.0106 refined 0.0200, acq 34.6 s, fit 18.6 s
+  lpbf pkgfn seed 39 step 16: energy (kg/cost 3.62e-06), cost 17822, regret rec 0.0106 refined 0.0132, acq 34.3 s, fit 18.5 s
+  lpbf pkgfn seed 39 step 17: energy (kg/cost 2.28e-06), cost 17922, regret rec 0.0106 refined 0.0194, acq 37.5 s, fit 20.0 s

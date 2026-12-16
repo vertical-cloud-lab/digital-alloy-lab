@@ -22,7 +22,8 @@ ulimit -c 0  # no core dumps
 SEED="${SLURM_ARRAY_TASK_ID:?run as an array task}"
 cd "$RUN"  # paths below are relative to the run folder, so no home path reaches a result
 source "$RUN/venv/bin/activate"
-export PYTHONPATH="$CODE" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0
+# THREADS (default 1): torch threads per run; issue 464's pKGFN runs on the LPBF network use 2
+export PYTHONPATH="$CODE" OMP_NUM_THREADS="${THREADS:-1}" MKL_NUM_THREADS="${THREADS:-1}" OPENBLAS_NUM_THREADS="${THREADS:-1}" PYTHONHASHSEED=0
 OUT_REL="out/${OUTNAME:-step3}"
 OUT="$RUN/$OUT_REL"
 LOGS="$OUT/logs/$FAMILY"
