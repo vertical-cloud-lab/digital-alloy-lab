@@ -890,7 +890,9 @@ Answered (in part) by issue 464's ORC session (2026-12-16;
   1.9 times). By C's rule, which recommends only from Sobol points and completed points, EIFN led
   at 2 and 4, since pKGFN completes almost nothing. But the payoff is not the demo file's staged
   screening: pKGFN (a) screened 2385 compositions at $1 and atomized none of them, spending three
-  quarters of its budget on single tracks of the design powders. A 10 times cheaper atomization
+  quarters of its budget on single tracks of the design powders (the one-step knowledge gradient
+  per dollar never values a screen's follow-up, so staged screening would need a multi-step or
+  budget-aware rule). A 10 times cheaper atomization
   ($20) gave more powders (26 instead of 1) and the same regret, so the shared cost does not
   drive it. The 3 h 10 min arrays reached about 7 of the 24 full evaluations for (a) and 20 for
   (d); arrays 16443986 and 16443546 carry them to the full budget.
