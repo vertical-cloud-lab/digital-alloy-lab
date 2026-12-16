@@ -186,9 +186,9 @@ ROUTES.append(dict(
     route="Laser powder DED, IR fiber (1070 nm), coaxial nozzle",
     heat_source="Yb fiber laser; 1-2 kW for CuNi/NAB, >= 2 kW for pure Cu",
     feedstock="powder about 45-150 um (InssTek Al-bronze 48-115 um, mean 84 um)",
-    uses_atomizer_powder="yes - proven: Fraunhofer IPK NAB from rePOWDER powder",
+    uses_atomizer_powder="yes - Fraunhofer IPK made NAB by laser powder DED from rePOWDER powder (laser type not retrieved)",
     rel_density_pure_Cu="about 99.9% at 2 kW (RRCAT) [P]; no dense IR DED <= 500 W found",
-    rel_density_CuNi_NAB=("NAB > 99.8% from ultrasonic-atomized powder [PP]; Al-bronze 98.9% [V]; "
+    rel_density_CuNi_NAB=("NAB > 99.8% from ultrasonic-atomized powder (IPK, laser type not retrieved) [PP]; Al-bronze 98.9% (InssTek IR) [V]; "
                           "CuNi 70/30 blends porous with elemental Ni [P]; CuNi 90/10 none found"),
     conductivity_pure_Cu_IACS="not found; 90-98% if > 99.9% dense with O controlled (estimate)",
     bead_width_mm="2.0 (CuNi 70/30 blend, 1 kW pulsed) [P]",
@@ -384,7 +384,8 @@ ROUTES.append(dict(
     src_resolution_rate=WILLIAMS,
     src_cost_power=(f"Fronius TransTig 170: 1 x 230 V, 16 A fuse, 2.7 kVA, 140 A at 100% ({TRANSTIG}); Miller Dynasty 210 "
                     f"175 A at 100% draws 12 A on 400 V single phase ({DYNASTY}); ESAB Rebel ({REBEL}) [V]; wall_power.py"),
-    notes=("TWI: Cu sheet 2-5 mm needs 120-300 A with 50 C preheat and Ar/75He; 6-10 mm 250-375 A, 100-200 C "
+    notes=("Fits one 231 V phase at 125-140 A, marginal at 150 A (TransTig 170: 2.7 kVA = 11.7 A at 140 A, 100% duty); "
+           "TWI: Cu sheet 2-5 mm needs 120-300 A with 50 C preheat and Ar + 75% He; 6-10 mm 250-375 A, 100-200 C "
            f"({TWI_CU}); keep the first ~45 mm as a sacrificial base or build on Cu, since Fe dilution lowers IACS near a steel plate"),
 ))
 
@@ -453,10 +454,10 @@ ROUTES.append(dict(
     feedstock="wire 1.0-1.2 mm (ERCuNi, CuNi 70/30 Techalloy 413, ERCuNiAl, Cu1897)",
     uses_atomizer_powder="no",
     rel_density_pure_Cu="Cu1897 wire: porosity 6.69% cut to 0.28% by arc-length correction [P]; pure Cu walls 'firm and straight', UTS 310 MPa [P]",
-    rel_density_CuNi_NAB="CuNi 90/10 slight microporosity near edges [P]; CuNi 70/30 no pores seen [P]; NAB dense [P]",
+    rel_density_CuNi_NAB="CuNi 90/10 slight microporosity near edges [P]; CuNi 70/30 no pores seen [P]; NAB (CMT) density not reported [P]",
     conductivity_pure_Cu_IACS="'comparable' to other AM Cu, no number [P]",
     bead_width_mm="7 (CuNi 90/10 wall); 5.5-7.5 (CuNi 70/30 beads) [P]",
-    layer_height_mm="1.2 (CuNi 90/10); 2-3 (CuNi 70/30) [P]",
+    layer_height_mm="1.2 torch stroke per layer (CuNi 90/10); 2-3 (CuNi 70/30, authors' estimate) [P]",
     min_wall_mm="about 5.5 [P]",
     deposition_rate_kg_h="about 2.9 (CuNi 90/10), 4.8 (CuNi 70/30), 4.6 (NAB), from wire feed [P, derived]",
     deposition_rate_cm3_h="330-610",
@@ -467,7 +468,7 @@ ROUTES.append(dict(
     cooling="water-cooled torch/cooler (estimate)",
     safety=ARC_SAFETY,
     evidence_Cu="[P] limited",
-    evidence_CuNi_NAB="[P] strongest of any route",
+    evidence_CuNi_NAB="[P] strongest for CuNi; NAB density shown by pulsed GMAW, not CMT",
     src_density=f"{MALETA}; {SONG}; {NAB_CMT}; {CU1897_CMT}; {TOMAR}",
     src_conductivity=TOMAR,
     src_resolution_rate=f"{MALETA}; {SONG}; {NAB_CMT}",
