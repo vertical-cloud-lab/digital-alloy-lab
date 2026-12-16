@@ -1,0 +1,245 @@
+{
+ "holes": 1165,
+ "holes_fastened": 277,
+ "holes_filled_by_other_parts": 215,
+ "holes_empty": 673,
+ "holes_empty_in_made_parts": 183,
+ "fasteners": 343,
+ "fasteners_in_a_hole": 218,
+ "fasteners_tslot": 55,
+ "fasteners_no_hole": 70,
+ "holes_by_pid": {
+  "B10": {
+   "holes": 24,
+   "empty": 24
+  },
+  "B2": {
+   "holes": 22,
+   "empty": 0
+  },
+  "B4": {
+   "holes": 12,
+   "empty": 0
+  },
+  "B5": {
+   "holes": 9,
+   "empty": 4
+  },
+  "B7": {
+   "holes": 4,
+   "empty": 0
+  },
+  "B9": {
+   "holes": 62,
+   "empty": 0
+  },
+  "C1": {
+   "holes": 13,
+   "empty": 7
+  },
+  "C2": {
+   "holes": 38,
+   "empty": 4
+  },
+  "C3": {
+   "holes": 70,
+   "empty": 20
+  },
+  "C4": {
+   "holes": 10,
+   "empty": 0
+  },
+  "C5": {
+   "holes": 12,
+   "empty": 0
+  },
+  "C6": {
+   "holes": 22,
+   "empty": 6
+  },
+  "E1": {
+   "holes": 9,
+   "empty": 0
+  },
+  "E4": {
+   "holes": 110,
+   "empty": 40
+  },
+  "E7": {
+   "holes": 12,
+   "empty": 12
+  },
+  "G1b": {
+   "holes": 13,
+   "empty": 12
+  },
+  "G2": {
+   "holes": 6,
+   "empty": 2
+  },
+  "G2b": {
+   "holes": 14,
+   "empty": 14
+  },
+  "G3b": {
+   "holes": 41,
+   "empty": 30
+  },
+  "G5": {
+   "holes": 2,
+   "empty": 1
+  },
+  "G7": {
+   "holes": 57,
+   "empty": 43
+  },
+  "H2b": {
+   "holes": 8,
+   "empty": 8
+  },
+  "H3": {
+   "holes": 3,
+   "empty": 3
+  },
+  "H4": {
+   "holes": 8,
+   "empty": 8
+  },
+  "L12": {
+   "holes": 24,
+   "empty": 7
+  },
+  "L3": {
+   "holes": 91,
+   "empty": 91
+  },
+  "L5b": {
+   "holes": 10,
+   "empty": 10
+  },
+  "L6": {
+   "holes": 12,
+   "empty": 0
+  },
+  "L9": {
+   "holes": 9,
+   "empty": 7
+  },
+  "M1d": {
+   "holes": 64,
+   "empty": 60
+  },
+  "M2": {
+   "holes": 33,
+   "empty": 33
+  },
+  "MK-01": {
+   "holes": 8,
+   "empty": 0
+  },
+  "MK-03": {
+   "holes": 16,
+   "empty": 11
+  },
+  "MK-04": {
+   "holes": 8,
+   "empty": 4
+  },
+  "MK-05": {
+   "holes": 3,
+   "empty": 3
+  },
+  "MK-06": {
+   "holes": 2,
+   "empty": 1
+  },
+  "MK-07": {
+   "holes": 11,
+   "empty": 2
+  },
+  "MK-08": {
+   "holes": 23,
+   "empty": 0
+  },
+  "MK-11": {
+   "holes": 1,
+   "empty": 1
+  },
+  "MK-12": {
+   "holes": 3,
+   "empty": 3
+  },
+  "MK-15": {
+   "holes": 32,
+   "empty": 25
+  },
+  "MK-19": {
+   "holes": 8,
+   "empty": 8
+  },
+  "MK-20": {
+   "holes": 10,
+   "empty": 10
+  },
+  "MK-21": {
+   "holes": 16,
+   "empty": 16
+  },
+  "MK-22": {
+   "holes": 12,
+   "empty": 12
+  },
+  "MK-22b": {
+   "holes": 6,
+   "empty": 6
+  },
+  "MK-24": {
+   "holes": 11,
+   "empty": 9
+  },
+  "MK-25": {
+   "holes": 17,
+   "empty": 2
+  },
+  "MK-26": {
+   "holes": 6,
+   "empty": 0
+  },
+  "MK-27": {
+   "holes": 59,
+   "empty": 56
+  },
+  "MK-28": {
+   "holes": 23,
+   "empty": 0
+  },
+  "MK-29": {
+   "holes": 11,
+   "empty": 9
+  },
+  "MK-31": {
+   "holes": 1,
+   "empty": 1
+  },
+  "MON1": {
+   "holes": 5,
+   "empty": 4
+  },
+  "MON4": {
+   "holes": 20,
+   "empty": 20
+  },
+  "MON6": {
+   "holes": 1,
+   "empty": 0
+  },
+  "MON8": {
+   "holes": 9,
+   "empty": 9
+  },
+  "S1": {
+   "holes": 19,
+   "empty": 15
+  }
+ }
+}
