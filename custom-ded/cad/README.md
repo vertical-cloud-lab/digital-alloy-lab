@@ -114,7 +114,7 @@ the base axis with the substrate top at Z = 812 (estimate: a 750 mm bench).
 
 | Check | Result |
 |---|---|
-| (a) Clashes, states 1-7 and robot scene | 0 in every state; 120 + 19 designed contacts whitelisted, 115 + 12 at zero volume, the rest meant to overlap (hoses on barbs and fittings, HX inside the skid envelope, robot link capsules). A pair whose volume cannot be computed counts as a clash |
+| (a) Clashes, states 1-7 and robot scene | 0 in every state; 120 + 19 designed contacts whitelisted, 115 + 12 at zero volume, the rest meant to overlap (hoses on barbs and fittings, HX inside the skid envelope, robot link capsules). Pairs found apart were re-checked as meshes (0 disagreed); a pair whose volume cannot be computed counts as a clash |
 | (b) Head group over Z 0-200 mm (10 mm steps) | No contact; closest 5 mm (clamp plate in the collar at Z = 0), fiber 10 mm from the left wall and rails |
 | (b) Bed over XY +-150 mm (25 mm steps) | No contact; closest 15 mm (X module over Y module), 28 mm power-meter head to glove port |
 | (b) Head against the 40 mm wall over full XY | Clear from Z = 30 mm (2 mm over the wall) |
@@ -126,7 +126,7 @@ the base axis with the substrate top at Z = 812 (estimate: a 750 mm bench).
 | (e) Glove reach | All plate corners within 490 mm with the table centered or forward; 635 mm at the back of travel |
 | (f) UR12e reach | 98 of 98 targets, 27 of 27 docking errors, MiR's spec corners all reachable; re-register after docking |
 
-Run time 2 min 7 s for all checks, peak 0.79 GB (section 7).
+Run time 2 min 9 s for all checks, peak 0.79 GB (section 7).
 
 ## 3. Changes this model made to the design notes' layout
 
@@ -223,10 +223,10 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
 ```bash
 PY=/tmp/venv312/bin/python      # cadquery 2.8, trimesh, manifold3d, python-fcl, pyvista
 $PY custom-ded/cad/model.py     # 7 s, 0.75 GB peak: out/stl/*.stl, parts.json, robot_poses.json, cuded1.step
-$PY custom-ded/cad/checks.py    # 2 min 7 s, 0.79 GB peak: out/checks.json, out/checks.md
+$PY custom-ded/cad/checks.py    # 2 min 9 s, 0.79 GB peak: out/checks.json, out/checks.md
 $PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
 $PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
-xvfb-run -a $PY custom-ded/cad/render.py   # 7 s: out/render-*.png
+xvfb-run -a $PY custom-ded/cad/render.py   # 6 s: out/render-*.png
 ```
 
 Times are on the shared 4-core GitHub runner, 2026-12-16, with `ulimit -v 3500000`.

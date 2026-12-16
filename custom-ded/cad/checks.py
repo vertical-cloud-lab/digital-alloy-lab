@@ -226,6 +226,7 @@ def clash_check():
             by_state[s]["parts"] += 1
     by_state[8]["parts"] = sum(1 for p in ps if p.state == 8)
     npairs = 0
+    n_second = 0
     for i, j in itertools.combinations(range(len(ps)), 2):
         a, b = ps[i], ps[j]
         if (a.state == 8) != (b.state == 8):
@@ -235,6 +236,15 @@ def clash_check():
         npairs += 1
         vol = inter_volume(a, b, meshes[i], meshes[j])
         why = joint_of(a.name, b.name)
+        if not why and vol <= VOL_TOL and a.shape is not None and b.shape is not None:
+            # second opinion on an exact-boolean "no overlap" from the meshes, so a failed boolean can't hide a clash
+            try:
+                vm = float((to_manifold(meshes[i]) ^ to_manifold(meshes[j])).volume())
+                if vm > 5 * VOL_TOL:
+                    vol = vm
+                    n_second += 1
+            except Exception:
+                pass
         st = max(a.state, b.state)
         unknown = math.isnan(vol)
         rec = {"a": a.name, "b": b.name, "volume_mm3": None if unknown else round(vol, 2), "state": st}
@@ -254,7 +264,7 @@ def clash_check():
         co = [c for t in range(1, s + 1) for c in by_state[t]["contacts"]] if s <= 7 else by_state[8]["contacts"]
         summary.append({"state": s, "parts": by_state[s]["parts"], "clashes": len(cl), "contacts": len(co)})
     return {"pairs_intersected": npairs, "summary": summary, "by_state": by_state,
-            "seconds": round(time.time() - t0, 1)}
+            "mesh_second_opinion_overrides": n_second, "seconds": round(time.time() - t0, 1)}
 
 
 # ------------------------------------------------------------------------------------------------ fcl helpers
@@ -779,7 +789,9 @@ def write_report(R):
     a = R["clash"]
     L += ["## (a) Clashes per build state", "",
           f"{a['pairs_intersected']} part pairs with overlapping bounding boxes were intersected (OpenCascade "
-          f"exact booleans for solids, manifold3d for meshes), {a['seconds']} s.", "",
+          f"exact booleans for solids, manifold3d for meshes), {a['seconds']} s. Every pair the booleans found "
+          f"apart was intersected again as meshes with manifold3d ({a.get('mesh_second_opinion_overrides', 0)} "
+          "disagreed), and a pair whose volume cannot be computed counts as a clash.", "",
           md_table(a["summary"], ["state", "parts", "clashes", "contacts"])]
     allc = [c for s in a["by_state"].values() for c in s["clashes"]]
     L += ["Clashes (not designed contacts):", "", md_table(allc, ["state", "a", "b", "volume_mm3"])]

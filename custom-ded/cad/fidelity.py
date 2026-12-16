@@ -90,7 +90,10 @@ def main():
           "37 mm through a side wall (425 mm each side of X 500). So the design needs the folded-motor version "
           "(FUYU's side-mounted FSL80/120-X; its drawing was not read), which the model already assumes: with a "
           "fold housing of about 50 mm (estimate) the module reaches about 302 mm toward the motor end and 273 mm "
-          "toward the other, inside the modeled 355 mm. The modules stay D until that drawing is read.", "",
+          "toward the other, inside the modeled 355 mm. A folded Y motor lies beside the Y body on the base plate, "
+          "under the X module's sweep, so it must stand less than the 80 mm stack pitch: the design's NEMA 23 "
+          "motors (57 mm square, design BOM line M03) fit, FUYU's default 86 mm stepper does not. The modules stay "
+          "D until the folded module's drawing is read.", "",
           "## Bought parts", "",
           "| Part | Subsystem | State | Grade | Source | To upgrade |", "|---|---|---|---|---|---|"]
     for p in parts:
