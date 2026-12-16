@@ -86,7 +86,10 @@ What the numbers say:
   1PA-3,5 alone. Each pick's variant on the atomizer-transformer panel (the design worker's scenario c', interlocked so
   the DED and the atomizer never run together) costs about $1,000 more for the same weeks, as the answer's bullets
   show. If Facilities sizes the welder by its draw and the auxiliaries can use an existing 120 V receptacle, the goal 1
-  pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks.
+  pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks. The transformer panel with the atomizer running
+  (scenario c, about 11 A per phase at 231 V, so about 2.4 kW for the source) is not modeled: no welder at its
+  nameplate and no laser that makes a dense wall fits it, though a TIG at its draw for Cu-alloy walls (about 1.9 kVA,
+  routes worker) would.
 - **Head to head with PR 294's LPBF.** PR 294's front starts at 4.2 weeks (low end) and its pick reaches first E8 bars
   at 6.7 weeks expected (4.7-15.1), for $75,500 all-in ($85,000 with CB 154's facility work), with used parts, stock
   enclosures, and a critical-chain schedule of task durations with the approvals as gates alongside. The basis here
