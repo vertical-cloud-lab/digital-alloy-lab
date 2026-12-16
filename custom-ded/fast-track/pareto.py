@@ -614,7 +614,8 @@ def finish_run(args, df, opts, n_total, n_incompat, gate_fail):
         return
     figures(df, fronts, picks, args)
     plans = {g: plan_for(p, goals[g][0], opts, g) for g, p in picks.items() if p is not None}
-    readme_blocks(fronts, picks, summary, opts, plans)
+    refs = {name: df[(df.config == cfg) & df.feasible_cu_alloy] for name, cfg in CUDED1.items()}
+    readme_blocks(fronts, picks, summary, opts, plans, refs={k: v.iloc[0] for k, v in refs.items() if len(v)})
     pareto_readme(opts)
     print(json.dumps(dict(stats=stats, front_sizes=summary["front_sizes"],
                           picks={g: (p["config"] if p else None) for g, p in summary["picks"].items()}), indent=1))
@@ -816,13 +817,16 @@ def front_table(fr, ac, opts, n=25):
              "|---|---|---|---|---|---|---|---|---|"]
     fr = fr.sort_values(f"cost_exp_{ac}").head(n)
     for i, (_, r) in enumerate(fr.iterrows(), 1):
-        lines.append(
-            f"| {i} | `{r.config}` | {money(r[f'cost_exp_{ac}'])} ({money(r[f'cost_low_{ac}'])}-"
+        lines.append(front_row(i, r, ac))
+    return "\n".join(lines)
+
+
+def front_row(label, r, ac):
+    return (f"| {label} | `{r.config}` | {money(r[f'cost_exp_{ac}'])} ({money(r[f'cost_low_{ac}'])}-"
             f"{money(r[f'cost_high_{ac}'])}) | {money(r[f'cost_machine_exp_{ac}'])} / "
             f"{money(r[f'cost_facility_exp_{ac}'])} | {r[f'weeks_exp_{ac}']:.1f} ({r[f'weeks_low_{ac}']:.1f}-"
             f"{r[f'weeks_high_{ac}']:.1f}) | {r[f'density_{ac}']:.1f} | {r[f'risk_{ac}']:.2f} | "
             f"{r[f'circuit_{ac}'].replace('FW-', '')} | {'yes, ' + str(r.n_feeders) if r.powder_fed else 'no (wire)'} |")
-    return "\n".join(lines)
 
 
 def replace_block(text, name, body):
@@ -1002,7 +1006,7 @@ def circuit_words(p, opts, arc_rule="nameplate", aux_rule="shared"):
                if arc_rule == "nameplate" else f"the welder's draw at the arc setting, {p['p208_kw']:.1f} kW")
     else:
         src = f"the laser's nameplate input, {p['p208_kw']:.1f} kW"
-    aux = ("" if aux_rule == "120v" and p["p120_kw"] <= CIRCUIT_120_KW else
+    aux = ("," if aux_rule == "120v" and p["p120_kw"] <= CIRCUIT_120_KW else
            f", plus {p['p120_kw']:.1f} kW for the rest of the machine,")
     return f"Needs a new 208 V circuit: {src}{aux} is over 1PA-3,5's {CIRCUIT_208_KW:.1f} kW (16 A continuous)."
 
@@ -1054,10 +1058,12 @@ def answer_block(summary, opts):
         if a:
             out.append(f"  - Lowest-risk dense option within {money(summary['alternative_budget'])} of it: "
                        + pick_words(a, opts, words=False))
+        shown = [(p["config"], round(p["cost_exp"]))]
         for name, what in SENSITIVITY.items():
             ss = sens.get(name, {})
             s = ss.get("picks", {}).get(g)
-            if s and (s["config"] != p["config"] or abs(s["cost_exp"] - p["cost_exp"]) > 1):
+            if s and (s["config"], round(s["cost_exp"])) not in shown:
+                shown.append((s["config"], round(s["cost_exp"])))
                 out.append(f"  - {what}: " + pick_words(s, opts, words=False) + " "
                            + circuit_words(s, opts, ss.get("arc_rule"), ss.get("aux_rule", "shared")))
         s = sens.get("sensitivity_two_students", {}).get("picks", {}).get(g)
@@ -1081,7 +1087,7 @@ def weeks_words(p):
             "the build.")
 
 
-def readme_blocks(fronts, picks, summary, opts, plans=None):
+def readme_blocks(fronts, picks, summary, opts, plans=None, refs=None):
     blocks = {"answer": answer_block(summary, opts)}
     for g, pl in (plans or {}).items():
         blocks[f"plan-{g}"] = plan_md(pl)
@@ -1090,7 +1096,23 @@ def readme_blocks(fronts, picks, summary, opts, plans=None):
         head = (f"{len(fr)} configurations on the front, all shown, cheapest first (also in {link})."
                 if len(fr) <= 25 else
                 f"{len(fr)} configurations on the front; the 25 cheapest are shown, and all of them are in {link}.")
-        blocks[f"front-{g}"] = head + "\n\n" + front_table(fr, ac, opts)
+        body = head + "\n\n" + front_table(fr, ac, opts)
+        if g == "goal3_powder_gradient" and refs:
+            on = set(fr.config)
+            body += ("\n\nThe design worker's CuDED-1 ([`custom-ded/design/architecture.md`](../design/architecture.md)), "
+                     "scored by the same model for comparison (section 1):\n\n"
+                     + front_table(fr.iloc[0:0], ac, opts).replace("| # |", "| Reference |", 1))
+            for name, r in refs.items():
+                if r.config in on:
+                    label = f"{name} (on the front)"
+                else:
+                    k = [f"cost_exp_{ac}", f"weeks_exp_{ac}", f"risk_{ac}"]
+                    beat = fr[(fr[k[0]] <= r[k[0]]) & (fr[k[1]] <= r[k[1]]) & (fr[k[2]] <= r[k[2]])
+                              & (fr[f"density_{ac}"] >= r[f"density_{ac}"])].sort_values(k[0])
+                    label = (f"{name}; beaten on all four by `{beat.iloc[0].config}`" if len(beat)
+                             else f"{name}, not on the front")
+                body += "\n" + front_row(label, r, ac)
+        blocks[f"front-{g}"] = body
     lines = ["| Goal | Pick (cheapest with expected density >= 99 % and risk <= "
              f"{summary['max_risk_for_pick']:.2f}) | Cost, expected (low-high) | Weeks, expected (low-high) | "
              "Density, % | Risk |", "|---|---|---|---|---|---|"]

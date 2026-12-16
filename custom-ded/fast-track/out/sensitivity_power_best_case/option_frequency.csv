@@ -43,7 +43,7 @@ E-SSGLOVEBOX,enclosure,"Stainless purge glovebox, no purifier (Cleatech 2800-2-B
 E-GLOVEBOX,enclosure,"Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit",35000,900,3,0.1459,99.8,6.479e+04,0,0.1995,99.9,6.819e+04,20,0.2523,99.8,8.753e+04
 E-ROBOTCELL,enclosure,"Class 1 walk-in robot cell (laser-rated walls, roof, interlocked door)",20000,416,0,0.4674,99.3,7.307e+04,0,0.8231,98.7,,0,0.4674,99.3,8.414e+04
 C-NONE,cooling,None / air,0,36,14,0.1415,99.8,3.256e+04,11,0.3978,99.5,3.596e+04,0,,,
-C-PHX,cooling,Brazed-plate heat-exchanger loop on building chilled water (no chiller),4750,4006,1,0.1415,99.8,3.779e+04,2,0.1739,99.9,4.119e+04,47,0.2484,99.8,6.075e+04
+C-PHX,cooling,Brazed-plate heat-exchanger loop on building chilled water (no chiller),4750,4006,1,0.1415,99.8,3.867e+04,2,0.1739,99.9,4.119e+04,47,0.2484,99.8,6.075e+04
 C-RAD,cooling,Closed-loop torch cooler with air radiator (no compressor),600,1146,4,0.1415,99.8,3.41e+04,35,0.1739,99.9,3.662e+04,28,0.3271,99.7,5.618e+04
 S-NONE,safety,No safety package (shown so the gate's failure is on record),0,0,0,,,,0,,,,0,,,
 S-ARC,safety,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",4884,544,19,0.1415,99.8,3.256e+04,48,0.1739,99.9,3.596e+04,12,0.5742,99.1,7.931e+04

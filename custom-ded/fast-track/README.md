@@ -31,24 +31,24 @@ thin multi-layer wall big enough for an Archimedes density and a polished sectio
 ## 1. Answer first
 
 <!-- BEGIN answer -->
-- **Cheapest dense Cu-alloy wall (goal 1):** pulsed MIG, machine MIG torch, ballscrew XYZ linear-module kit, welding-curtain booth + fume arm with HEPA + local shielding, arc safety kit (`MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE`). About $36,000 expected ($15,500-$80,500), of which $23,000 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.23. Needs a new 208 V circuit: the welder's nameplate input, about 25 A at 208 V (NEC 630.11), plus 1.7 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **Cheapest dense Cu-alloy wall (goal 1):** pulsed MIG, machine MIG torch, ballscrew XYZ linear-module kit, welding-curtain booth + fume arm with HEPA + local shielding, arc safety kit (`MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE`). About $36,000 expected ($15,500-$80,500), of which $23,000 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.23. Needs a new 208 V circuit: the welder's nameplate input, about 25 A at 208 V (NEC 630.11), plus 1.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
   - What sets the weeks: 140 build hours at 20 h/week, done by week 8.0 as parts arrive; the facility work takes 8 weeks (expected) alongside, so the build sets the start of commissioning; then 2 weeks of commissioning and 1.5 of approvals after the build.
   - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE@ATOM`. About $37,000 expected ($16,500-$80,500), of which $23,000 is the machine with 10 % contingency and $14,000 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.24. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.7 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
   - Lowest-risk dense option within $10,000 of it: `MIGP/MIGWIRE/MIG/LINKIT/DIYBOX/NONE/ARC/HEAT400`. About $38,500 expected ($16,500-$81,000), of which $25,500 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 14.8 weeks (9.9-29.5); expected density 99.6 %; risk 0.14.
   - If both (welder by its draw, auxiliaries on 120 V): `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE`. About $32,500 expected ($14,000-$73,500), of which $23,000 is the machine with 10 % contingency and $9,500 facility work and approvals; first wall in 11.5 weeks (7.5-24.5); expected density 99.5 %; risk 0.20. Runs on circuit 1PA-3,5 (2.5 kW of its 3.3 kW), with a receptacle change.
   - With two students (40 h/week): first wall in 11.5 weeks (5.5-24.0).
-- **Cheapest dense pure-Cu wall (goal 2):** AC/DC pulse TIG, cold-wire feeder, machine TIG torch, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, closed-loop torch cooler with air radiator, arc safety kit, 400 C heater plate (`TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400`). About $40,500 expected ($17,500-$88,500), of which $27,500 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.30. Needs a new 208 V circuit: the welder's nameplate input, about 22 A at 208 V (NEC 630.11), plus 2.5 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **Cheapest dense pure-Cu wall (goal 2):** AC/DC pulse TIG, cold-wire feeder, machine TIG torch, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, closed-loop torch cooler with air radiator, arc safety kit, 400 C heater plate (`TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400`). About $40,500 expected ($17,500-$88,500), of which $27,500 is the machine with 10 % contingency and $13,000 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.30. Needs a new 208 V circuit: the welder's nameplate input, about 22 A at 208 V (NEC 630.11), plus 2.6 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
   - What sets the weeks: 222 build hours at 20 h/week, done by week 12.1 as parts arrive; the facility work takes 8 weeks (expected) alongside, so the build sets the start of commissioning; then 2 weeks of commissioning and 1.5 of approvals after the build.
   - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400@ATOM`. About $41,500 expected ($18,500-$88,500), of which $27,500 is the machine with 10 % contingency and $14,000 facility work and approvals; first wall in 15.6 weeks (10.4-30.6); expected density 99.5 %; risk 0.32. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.1 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
   - Lowest-risk dense option within $10,000 of it: `CMT-USED/MIGWIRE/CMT/LINKIT/DIYBOX/RAD/ARC/NONE`. About $44,000 expected ($21,500-$94,000), of which $29,000 is the machine with 10 % contingency and $15,000 facility work and approvals; first wall in 15.8 weeks (10.6-31.4); expected density 99.8 %; risk 0.24.
   - With two students (40 h/week): first wall in 11.5 weeks (6.4-24.0).
-- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`). About $68,500 expected ($34,500-$146,000), of which $52,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: the laser's nameplate input, 5.4 kW, plus 1.2 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
-  - What sets the weeks: 378 build hours at 20 h/week, done by week 19.9 as parts arrive; the facility work takes 8 weeks (expected) alongside, so the build sets the start of commissioning; then 5 weeks of commissioning and 3 of approvals after the build.
-  - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`. About $69,500 expected ($35,500-$146,000), of which $52,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.40. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.9 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
-  - Lowest-risk dense option within $10,000 of it: `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`. About $78,000 expected ($40,000-$161,500), of which $62,000 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 21.7 weeks (14.3-38.5); expected density 99.6 %; risk 0.29.
+- **Cheapest powder-fed machine that can print gradients (goal 3):** IR fiber laser 1.5 kW CW, lab-built 2-hopper powder feeder, Chinese coaxial powder cladding head with optics, ballscrew XYZ linear-module kit, DIY Class 1 steel box with argon flow purge, brazed-plate heat-exchanger loop on building chilled water, Class 1 laser kit (`IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`). About $69,500 expected ($35,500-$146,000), of which $52,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.40. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (4.9 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
+  - What sets the weeks: 378 build hours at 20 h/week, done by week 19.9 as parts arrive; the facility work takes 6 weeks (expected) alongside, so the build sets the start of commissioning; then 5 weeks of commissioning and 3 of approvals after the build.
+  - Lowest-risk dense option within $10,000 of it: `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM`. About $79,000 expected ($41,000-$161,500), of which $62,000 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 21.7 weeks (14.3-38.5); expected density 99.6 %; risk 0.30.
+  - If the auxiliaries can go on an existing 120 V receptacle: `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE`. About $68,500 expected ($34,500-$146,000), of which $52,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 27.9 weeks (18.7-48.4); expected density 99.5 %; risk 0.38. Needs a new 208 V circuit: the laser's nameplate input, 5.4 kW, is over 1PA-3,5's 3.3 kW (16 A continuous).
   - With two students (40 h/week): first wall in 18.6 weeks (11.6-34.8).
-- **The design worker's CuDED-1, commercial feeders** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $79,500 expected ($42,000-$162,000), of which $63,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.4 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
-- **The design worker's CuDED-1, lab-built feeder** (for comparison, goal 3): `IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $69,500 expected ($36,500-$146,500), of which $53,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 28.5 weeks (19.1-49.2); expected density 99.4 %; risk 0.46. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.4 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **The design worker's CuDED-1, commercial feeders** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $79,500 expected ($42,000-$162,000), of which $63,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.36. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
+- **The design worker's CuDED-1, lab-built feeder** (for comparison, goal 3): `IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400`. About $69,500 expected ($36,500-$146,500), of which $53,500 is the machine with 10 % contingency and $16,000 facility work and approvals; first wall in 28.5 weeks (19.1-49.2); expected density 99.4 %; risk 0.46. Needs a new 208 V circuit: the laser's nameplate input, 3.0 kW, plus 2.8 kW for the rest of the machine, is over 1PA-3,5's 3.3 kW (16 A continuous).
 - **The design worker's CuDED-1 on the atomizer panel** (for comparison, goal 3): `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM`. About $80,500 expected ($43,000-$162,000), of which $63,500 is the machine with 10 % contingency and $17,000 facility work and approvals; first wall in 22.3 weeks (14.7-39.5); expected density 99.5 %; risk 0.37. Runs on a new panel on the atomizer's 30 kVA transformer (the source on one 231 V phase (2.7 kVA of 7.6)), interlocked so the DED and the atomizer never run together.
 <!-- END answer -->
 
@@ -70,7 +70,9 @@ What the numbers say:
   box or chamber and 97.5 % (estimate) under a local shield, from one conference paper, so the spread is wide. MIG and
   CMT walls of "pure" copper in the record use ERCu-type or Cu1897 welding wire (about 98-99 % Cu; ERCu gave about
   20 % IACS in the same study): dense, but not pure-copper conductors. The used CMT in a purge box is the lowest-risk
-  dense option within $10,000 of the TIG pick. From 99.9 % powder, an IR laser needs 1.9 kW or more to reach 99.5 %
+  dense option within $10,000 of the TIG pick. The 400 C plate matters: without it the 200 A TIG runs at its limit
+  (1.08 times the melt-pool worker's fusion power for a pure-Cu wall, against the 1.3 the model asks), and the
+  expected density falls to 99.2 % at risk 0.47. From 99.9 % powder, an IR laser needs 1.9 kW or more to reach 99.5 %
   (survey L-rows); the cheapest powder-fed pure-Cu machine is in `reference_points` of
   [`out/summary.json`](out/summary.json), at a risk near 0.7.
 - **TIG is not on the Cu-alloy front** because nobody has published a density for a GTAW wall of NAB or Cu-Ni (the
@@ -83,9 +85,9 @@ What the numbers say:
   counted at 50 %). Shortening the build alone doesn't help while the circuit takes 8 weeks.
 - **No new circuit.** Under the default, fail-closed reading (the welder counted at its nameplate I1eff, and every
   load on the one circuit, since the brief gives CB 154 "1PA-3,5 ... nothing else"), no dense configuration fits
-  1PA-3,5 alone. Each pick's variant on the atomizer-transformer panel (the design worker's scenario c', interlocked so
-  the DED and the atomizer never run together) costs about $1,000 more for the same weeks, as the answer's bullets
-  show. If Facilities sizes the welder by its draw and the auxiliaries can use an existing 120 V receptacle, the goal 1
+  1PA-3,5 alone. For goals 1 and 2, the pick's variant on the atomizer-transformer panel (the design worker's scenario
+  c', interlocked so the DED and the atomizer never run together) costs about $1,000 more for the same weeks, as the
+  answer's bullets show; the goal 3 pick is on that panel already (see the CuDED-1 bullet below). If Facilities sizes the welder by its draw and the auxiliaries can use an existing 120 V receptacle, the goal 1
   pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks. That receptacle is not a given: [PR 294's CB 154 note](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/day0/cb154-facility.md) lists every
   120 V circuit in the room as assigned to other equipment (its own fast track also put the rest of its machine on
   one 120 V 20 A circuit), and a two-pole outlet has no neutral for 120 V loads (design worker's power budget). The transformer panel with the atomizer running
@@ -111,10 +113,12 @@ What the numbers say:
   there; and facility work and approvals are $16,000 here (the field evaluation, and the safety worker's exhaust line
   with a HEPA stage and spark arrestor) against $5,250 there. Both sets are estimates. With the lab-built feeder,
   CuDED-1 comes to about $69,500 at risk 0.46, over the 0.4 ceiling, because a 1 kW source has a thinner melt-pool
-  margin on NAB than 1.5 kW; the goal 3 pick takes the 1.5 kW source (the Chinese prices overlap). That pick fits a
-  new 40 A circuit only without the heater (5.4 kW for the Raycus source, plus 1.25 kW for the rest, against 6.66 kW);
-  the design worker's budget, with its 1.5 kW heater, puts 1.5 kW on the interlocked atomizer panel or a 45 kVA
-  transformer instead.
+  margin on NAB than 1.5 kW; the goal 3 pick takes the 1.5 kW source (the Chinese prices overlap). The Raycus
+  source's 5.4 kW maximum input plus 1.6 kW for the rest of the machine (with the pump and the motion at the design
+  worker's 400 W each) is 7.0 kW, over a new 40 A circuit's 6.66 kW, so the pick runs on the interlocked atomizer
+  panel, as in the design worker's budget for 1.5 kW. A new three-phase circuit instead costs about $1,000 more
+  ($70,500) at risk 0.38. The pick's risk, 0.398, sits at the 0.4 ceiling; the lowest-risk dense option within
+  $10,000 is the same machine with the commercial two-hopper feeder, about $79,000 at risk 0.30, 6 weeks sooner.
 - **Facility work is a large share of the cheap picks:** the exhaust tie-in and a new circuit. Section 4 lists the
   checks that could take them off.
 - **The UR12e is never on a front.** Depositing from its MiR250 is ruled out by the lab-fit worker (docking error
@@ -132,11 +136,11 @@ configuration with expected density of at least 99 % and risk at most 0.4.
 |---|---|---|---|---|---|
 | Goal 1: dense Cu-alloy (NAB) wall | `MIGP/MIGWIRE/MIG/LINKIT/BOOTH/NONE/ARC/NONE` | $36,000 ($15,500-$80,500) | 11.5 (7.5-24.5) | 99.5 | 0.23 |
 | Goal 2: dense pure-Cu wall | `TIG200/COLDWIRE/TIG/LINKIT/DIYBOX/RAD/ARC/HEAT400` | $40,500 ($17,500-$88,500) | 15.6 (10.4-30.6) | 99.5 | 0.30 |
-| Goal 3: powder-fed, 2+ feeders (gradients) | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $68,500 ($34,500-$146,000) | 27.9 (18.7-48.4) | 99.5 | 0.38 |
+| Goal 3: powder-fed, 2+ feeders (gradients) | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $69,500 ($35,500-$146,000) | 27.9 (18.7-48.4) | 99.5 | 0.40 |
 <!-- END picks -->
 
 <!-- BEGIN stats -->
-725,760 combinations enumerated; 697,410 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 28,350 checked by the safety gate, 23,162 fail it and 5,188 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 73.
+725,760 combinations enumerated; 697,410 physically incompatible (feed, head, cooling or motion and enclosure don't fit); 28,350 checked by the safety gate, 23,162 fail it and 5,188 pass. Front sizes: goal 1, 28; goal 2, 50; goal 3, 79.
 <!-- END stats -->
 
 ![Expected cost against expected weeks for every configuration that passes the safety gate (gray) and the three fronts colored by expected density; the picks are orange stars](img/cost_vs_weeks_fronts.png)
@@ -220,7 +224,7 @@ expected weeks (section 5.5). "Circuit" is the facility work the power gate asks
 ### Goal 3: powder-fed, two or more feeders, for Cu-Ni-Al-Fe-Mn gradients from atomizer powder
 
 <!-- BEGIN front-goal3_powder_gradient -->
-73 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
+79 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal3_powder_gradient.csv`](out/front_goal3_powder_gradient.csv).
 
 | # | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
 |---|---|---|---|---|---|---|---|---|
@@ -233,22 +237,30 @@ expected weeks (section 5.5). "Circuit" is the facility work the power gate asks
 | 7 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $66,500 ($36,000-$142,000) | $50,500 / $16,000 | 25.9 (17.0-45.3) | 99.3 | 0.52 | NEW208 | yes, 2 |
 | 8 | `PTA/POW2LAB/PTA/LINKIT/TENT/RAD/ARC/NONE` | $67,000 ($34,000-$157,500) | $49,000 / $18,000 | 23.0 (15.6-40.5) | 98.8 | 0.69 | NEW3PH | yes, 2 |
 | 9 | `IR800AC/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $68,000 ($36,500-$144,500) | $52,000 / $16,000 | 26.5 (17.5-46.2) | 99.5 | 0.45 | NEW208 | yes, 2 |
-| 10 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $68,500 ($34,500-$146,000) | $52,500 / $16,000 | 27.9 (18.7-48.4) | 99.5 | 0.38 | NEW208 | yes, 2 |
+| 10 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE@ATOM` | $69,500 ($35,500-$146,000) | $52,500 / $17,000 | 27.9 (18.7-48.4) | 99.5 | 0.40 | ATOMPANEL | yes, 2 |
 | 11 | `PTA/POW2LAB/PTA/LINKIT/SSGLOVEBOX/RAD/ARC/NONE` | $69,500 ($37,000-$155,500) | $51,500 / $18,000 | 24.3 (16.6-42.5) | 98.9 | 0.67 | NEW3PH | yes, 2 |
-| 12 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $70,500 ($36,000-$148,000) | $53,500 / $17,000 | 28.5 (19.1-49.2) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
-| 13 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $71,500 ($36,000-$152,000) | $53,500 / $18,000 | 28.5 (19.1-49.2) | 99.5 | 0.35 | NEW3PH | yes, 2 |
-| 14 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $72,000 ($38,500-$149,000) | $56,000 / $16,000 | 26.9 (17.9-46.9) | 99.6 | 0.39 | NEW208 | yes, 2 |
+| 12 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $70,500 ($35,500-$150,000) | $52,500 / $18,000 | 27.9 (18.7-48.4) | 99.5 | 0.38 | NEW3PH | yes, 2 |
+| 13 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $70,500 ($36,000-$148,000) | $53,500 / $17,000 | 28.5 (19.1-49.2) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
+| 14 | `IR1500/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $71,500 ($36,000-$152,000) | $53,500 / $18,000 | 28.5 (19.1-49.2) | 99.5 | 0.35 | NEW3PH | yes, 2 |
 | 15 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/NONE` | $73,000 ($37,500-$154,500) | $57,000 / $16,000 | 20.7 (13.4-37.0) | 99.3 | 0.43 | NEW208 | yes, 2 |
-| 16 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $74,000 ($38,000-$156,500) | $58,000 / $16,000 | 21.3 (13.8-38.0) | 99.5 | 0.36 | NEW208 | yes, 2 |
-| 17 | `PTA/POW2/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $74,500 ($38,500-$169,500) | $56,500 / $18,000 | 16.4 (10.9-30.1) | 98.8 | 0.65 | NEW3PH | yes, 2 |
-| 18 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400@ATOM` | $74,500 ($40,000-$151,500) | $57,500 / $17,000 | 27.5 (18.4-47.8) | 99.6 | 0.37 | ATOMPANEL | yes, 2 |
-| 19 | `IR2000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $75,500 ($39,500-$154,500) | $57,500 / $18,000 | 27.9 (18.7-48.4) | 99.5 | 0.35 | NEW3PH | yes, 2 |
-| 20 | `PTA/POW2/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $75,500 ($39,000-$168,000) | $57,500 / $18,000 | 19.1 (12.9-34.1) | 98.9 | 0.62 | NEW3PH | yes, 2 |
-| 21 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400` | $75,500 ($40,000-$155,500) | $57,500 / $18,000 | 27.5 (18.4-47.8) | 99.6 | 0.36 | NEW3PH | yes, 2 |
-| 22 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $76,500 ($41,500-$157,500) | $60,500 / $16,000 | 19.7 (12.6-35.5) | 99.4 | 0.42 | NEW208 | yes, 2 |
-| 23 | `PTA/POW2/PTA/LINKIT/TENT/RAD/ARC/NONE` | $77,000 ($39,500-$173,000) | $59,000 / $18,000 | 16.8 (11.2-30.7) | 98.9 | 0.62 | NEW3PH | yes, 2 |
-| 24 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/HEAT400` | $78,000 ($42,000-$159,500) | $62,000 / $16,000 | 20.3 (13.1-36.5) | 99.6 | 0.36 | NEW208 | yes, 2 |
-| 25 | `IR1500/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $78,000 ($40,000-$161,500) | $62,000 / $16,000 | 21.7 (14.3-38.5) | 99.6 | 0.29 | NEW208 | yes, 2 |
+| 16 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE@ATOM` | $73,000 ($39,500-$149,000) | $56,000 / $17,000 | 26.9 (17.9-46.9) | 99.6 | 0.40 | ATOMPANEL | yes, 2 |
+| 17 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/NONE` | $74,000 ($39,500-$153,000) | $56,000 / $18,000 | 26.9 (17.9-46.9) | 99.6 | 0.39 | NEW3PH | yes, 2 |
+| 18 | `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | $74,000 ($38,000-$156,500) | $58,000 / $16,000 | 21.3 (13.8-38.0) | 99.5 | 0.36 | NEW208 | yes, 2 |
+| 19 | `PTA/POW2/PTA/LINKIT/BOOTH/RAD/ARC/NONE` | $74,500 ($38,500-$169,500) | $56,500 / $18,000 | 16.4 (10.9-30.1) | 98.8 | 0.65 | NEW3PH | yes, 2 |
+| 20 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400@ATOM` | $74,500 ($40,000-$151,500) | $57,500 / $17,000 | 27.5 (18.4-47.8) | 99.6 | 0.37 | ATOMPANEL | yes, 2 |
+| 21 | `IR2000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/NONE` | $75,500 ($39,500-$154,500) | $57,500 / $18,000 | 27.9 (18.7-48.4) | 99.5 | 0.35 | NEW3PH | yes, 2 |
+| 22 | `PTA/POW2/PTA/LINKIT/DIYBOX/RAD/ARC/NONE` | $75,500 ($39,000-$168,000) | $57,500 / $18,000 | 19.1 (12.9-34.1) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+| 23 | `IR1500/POW2LAB/CNCOAX/LINKIT/SSGLOVEBOX/PHX/LASER/HEAT400` | $75,500 ($40,000-$155,500) | $57,500 / $18,000 | 27.5 (18.4-47.8) | 99.6 | 0.36 | NEW3PH | yes, 2 |
+| 24 | `IR800AC/POW2/CNCOAX/LINKIT/SSGLOVEBOX/RAD/LASER/NONE` | $76,500 ($41,500-$157,500) | $60,500 / $16,000 | 19.7 (12.6-35.5) | 99.4 | 0.42 | NEW208 | yes, 2 |
+| 25 | `PTA/POW2/PTA/LINKIT/TENT/RAD/ARC/NONE` | $77,000 ($39,500-$173,000) | $59,000 / $18,000 | 16.8 (11.2-30.7) | 98.9 | 0.62 | NEW3PH | yes, 2 |
+
+The design worker's CuDED-1 ([`custom-ded/design/architecture.md`](../design/architecture.md)), scored by the same model for comparison (section 1):
+
+| Reference | Configuration (heat source / feed / head / motion / enclosure / cooling / safety / preheat) | Cost, expected (low-high) | Machine / facility + approvals, expected | Weeks, expected (low-high) | Density, % | Risk | Circuit | Powder / feeders |
+|---|---|---|---|---|---|---|---|---|
+| CuDED-1, commercial feeders; beaten on all four by `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $79,500 ($42,000-$162,000) | $63,500 / $16,000 | 22.3 (14.7-39.5) | 99.5 | 0.36 | NEW208 | yes, 2 |
+| CuDED-1, lab-built feeder; beaten on all four by `IR800AC/POW2LAB/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400` | $69,500 ($36,500-$146,500) | $53,500 / $16,000 | 28.5 (19.1-49.2) | 99.4 | 0.46 | NEW208 | yes, 2 |
+| CuDED-1 on the atomizer panel; beaten on all four by `IR800AC/POW2/CNCOAX/LINKIT/DIYBOX/RAD/LASER/HEAT400` | `IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM` | $80,500 ($43,000-$162,000) | $63,500 / $17,000 | 22.3 (14.7-39.5) | 99.5 | 0.37 | ATOMPANEL | yes, 2 |
 <!-- END front-goal3_powder_gradient -->
 
 ## 3. Build plan and order list for each pick
@@ -346,13 +358,13 @@ Commissioning and the approvals that come after the build follow. The order list
 | X-GAS | Argon regulators, flowmeters, manifold and hoses | $700 ($300-$1,500) | 1 | 6 | estimate |
 | X-CONS-POWDER | Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates) | $1,500 ($800-$3,000) | 2 | 0 | estimate |
 | X-POWDER | Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared | $6,500 ($3,500-$24,500) | 2 | 8 | estimate + listing |
-| FW-NEW208 | New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect | $4,000 ($2,000-$8,000) | 8 | 0 | estimate |
+| FW-ATOMPANEL | Panel on the atomizer's 30 kVA 400Y/231 V transformer, interlocked so the DED and the atomizer never run together (34.6 A per phase) | $5,000 ($3,000-$8,000) | 6 | 0 | estimate |
 | FW-EXHAUST | Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust | $6,000 ($3,000-$12,000) | 4 | 0 | estimate |
 | AP-FIELDEVAL | Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011) | $6,000 ($2,500-$20,000) | 3 | 0 | estimate |
 
 | Week | What happens |
 |---|---|
-| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| Day 0 | Order everything in the order list; Facilities requests for FW-ATOMPANEL, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
 | 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
 | 2 | X-GAS (6 h, done); X-CONTROLS (14 h) |
 | 3 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
@@ -382,7 +394,7 @@ Commissioning and the approvals that come after the build follow. The order list
 | Risk | Check (day 0 unless noted) | Fallback |
 |---|---|---|
 | **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); the model takes 25 A at 208 V for a 200-250 A pulsed MIG (estimate; the TIG 200 A class is 21.9 A, and Everlast lists 38 A at 240 V for its Cyclone 263Pi), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The sensitivity runs (section 5.6): if Facilities sizes the welder by its draw at the arc setting the alloy needs and the auxiliaries can use an existing 120 V receptacle, the goal 1 pick runs on 1PA-3,5 (either change alone is not enough). Otherwise build while the circuit goes in; its 8 expected weeks (estimate) overlap the build. |
-| **The atomizer-transformer panel.** The design worker's scenario c' puts a panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run together. | Ask the PI and Facilities whether a panel may go on the transformer's secondary, and whether the atomizer's schedule allows the interlock. | A new 208 V 40 A circuit, about $1,000 less in the model (estimate) and the same weeks. |
+| **The atomizer-transformer panel.** The design worker's scenario c' puts a panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run together. | Ask the PI and Facilities whether a panel may go on the transformer's secondary, and whether the atomizer's schedule allows the interlock. | Goals 1 and 2: a new 208 V 40 A circuit, about $1,000 less in the model (estimate) and the same weeks. Goal 3 (7.0 kW): a new three-phase circuit, about $1,000 more (estimate), or the 1 kW CuDED-1, which fits a 40 A circuit. |
 | **The pure-Cu pick rests on one conference paper.** TIG with cold 99.99 % Cu wire in an argon tent gave 102 % IACS (Williams et al., RAPDASA 2019); no density was measured, and under a local shield the walls were porous. | Step 0: a TIG cold-wire wall in a tent on borrowed equipment, then Archimedes density and a section. Keep the O2 below 800 ppm and log it. | The used CMT in the purge box (the lowest-risk dense pure-Cu option within $10,000; dense, but with ERCu-type wire it is not a pure-Cu conductor). |
 | **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. [PR 294's CB 154 note](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/day0/cb154-facility.md): the sheet gives it a Type F receptacle for the atomizer's heat exchanger, which the atomizer's maker said plugs into the induction module instead, so it may be unused; panel 1PA's voltage (most likely 208Y/120 V) and the breaker on 3,5 are not on the sheet. The same note asks for 1PA-3,5 for the LPBF fast track's laser, so if both machines are built only one gets it. | Facilities confirms the panel schedule, the breaker and whether the receptacle is in use. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate; the design worker's BOM allows $2,500 for a 40 A circuit, line F02) is already in every configuration the power gate sends there. |
 | **Fume and exhaust.** Arc and laser deposition of Cu-Ni alloys makes nickel fume (NIOSH REL 0.015 mg/m3, safety worker). The model puts an exhaust tie-in (FW-EXHAUST, $3,000-12,000, 2-8 weeks, estimate) in every configuration. | Ask EHS whether a HEPA fume arm may recirculate in CB 154 or must be ducted out. | If recirculation is allowed, FW-EXHAUST drops out of every configuration, about $6,000 off each (estimate). If a duct alone will do, the design worker's BOM allows $500-3,000 for it (line F03). |
@@ -426,9 +438,10 @@ The gate's counts are in [`out/gate_failures.csv`](out/gate_failures.csv).
 
 CB 154 has one 20 A two-pole circuit at 208 V that may be free (1PA-3,5): 16 A continuous, 3.3 kW, and nothing else
 (issue 469 brief). By default every load of the machine goes on its one circuit, as in the design worker's power
-budget: the heat source plus the feeders, motion, enclosure fans, cooling pump, heater and controls. A laser counts
-its nameplate input and every other load counts at 125 % (continuous, NEC 210.19/210.20). A welder counts its
-nameplate I1eff at 100 %, because NEC 630.11 compares I1eff with the conductor ampacity directly. What doesn't fit
+budget: the heat source plus the feeders, motion, enclosure fans, cooling pump, heater and controls. Every load counts
+as continuous at its maximum input (a laser at its nameplate maximum), and the sum must fit 80 % of the breaker (NEC
+210.19/210.20), which is the same as counting each load at 125 %. A welder counts its nameplate I1eff against the full
+rating, because NEC 630.11 compares I1eff with the conductor ampacity directly. What doesn't fit
 1PA-3,5 needs one of:
 
 - a new 208 V 40 A two-pole circuit (FW-NEW208: up to 6.66 kW continuous, $2,000-8,000, 4-12 weeks, estimate);

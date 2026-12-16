@@ -313,10 +313,12 @@ O += [
         f"used price: estimate (no used unit found); high: https://tormach.com/440m (Tormach 440M from $8,963, the "
         f"PCNC 440 is retired) + conversion parts; {LABFIT} (leaky enclosure, powder in the ways)", ""),
     opt("M-LINKIT", "motion", "Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",
-        (1500, 2500, 5000), (2, 3, 5), 60, 0.3, "motion=cartesian",
+        (1500, 2500, 5000), (2, 3, 5), 60, 0.4, "motion=cartesian",
         dict(kind="cartesian", shared=False, payload_kg=10, fits=["booth", "box", "chamber", "glovebox", "ssglovebox"]),
         "yes",
-        "estimate", f"estimate; layout as custom-ded/design/parts-for-cad.md P4-P5 (XY table, Z head)", ""),
+        "estimate", f"estimate; layout as custom-ded/design/parts-for-cad.md P4-P5 (XY table, Z head); wall 0.4 kW as "
+        "custom-ded/design/out/power-budget.md (three closed-loop NEMA 23 drives on a 48 V 350 W supply / 0.88, "
+        "estimate)", ""),
     opt("M-PRECSTAGE", "motion", "Precision motorized stages, XYZ (Zaber/Newport class)", (9408, 11819, 26500),
         (2, 4, 8), 30, 0.3, "motion=cartesian",
         dict(kind="cartesian", shared=False, payload_kg=25, fits=["booth", "box", "chamber", "glovebox", "ssglovebox"]),
@@ -394,10 +396,11 @@ O += [
     opt("C-NONE", "cooling", "None / air", (0, 0, 0), (0, 0, 0), 0, 0.0, "cooling=air",
         dict(provides="air", capacity_kw=0), "yes", "n/a", "", ""),
     opt("C-PHX", "cooling", "Brazed-plate heat-exchanger loop on building chilled water (no chiller)",
-        (4000, 4750, 5500), (2, 4, 8), 24, 0.15, "cooling=building_water",
+        (4000, 4750, 5500), (2, 4, 8), 24, 0.4, "cooling=building_water",
         dict(provides="building_water", capacity_kw=5.6), "yes", "estimate (PR 294)",
         f"{PR294} desktop-lpbf/fast-track/cooling/README.md (#411): building loop $4,000-5,500 incl. Facilities; "
-        "draw capped at 8 L/min", "Facilities tie-in was a hold in PR 294; capacity 8 L/min x 10 K = 5.6 kW "
+        "draw capped at 8 L/min; pump motor input 250-400 W (PR 294 cooling.py PUMPS['procon190']), taken at 400 W "
+        "as custom-ded/design/out/power-budget.md", "Facilities tie-in was a hold in PR 294; capacity 8 L/min x 10 K = 5.6 kW "
         "(estimate)."),
     opt("C-RAD", "cooling", "Closed-loop torch cooler with air radiator (no compressor)", (449, 600, 1130),
         (0.5, 1, 2), 4, 0.3, "cooling=torch_loop", dict(provides="torch_loop", capacity_kw=1.5), "yes", "listing",
