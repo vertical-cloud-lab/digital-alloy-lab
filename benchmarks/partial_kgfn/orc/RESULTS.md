@@ -996,7 +996,8 @@ x 8 fantasies x 8 draws at once and propagates them over the 257 inner points, s
 set likely grows with the groups' training sets. With `--chunk 2` (2 candidates at a time) the
 step's peak was 0.65-0.79 GB over the first 8 steps instead of 1.05-1.47 GB, with the same
 choices and regrets at every step and 7% more acquisition time, so the (a) long array runs with
-it. The killed
+it. On ORC its peaks were 0.96-1.26 GB at steps 22-27, against 2.06-2.88 GB at step 27 with
+chunk 8 (16442796). The killed
 runs' logs carry every step's group, cost and both regrets, so the analysis reads them from
 there; option (a)'s step 0 is EIFN's, identical on all 39 runs with a results file.
 
