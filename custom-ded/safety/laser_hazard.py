@@ -130,6 +130,10 @@ WINDOW_M = (0.3, 0.5)               # viewing window distance from the melt pool
 CONVEX = {"low": (0.05, 45.0), "mid": (0.10, 20.0), "high": (0.15, 10.0)}   # (specular fraction, cone half-angle deg)
 RHO_DIFFUSE = {1070: 0.7, 515: 0.5, 450: 0.4}   # estimate: share of power scattered diffusely (1 - A - specular)
 FIRE_W_CM2 = (10.0, 2.0)            # estimate: LSO rules of thumb for igniting paper, cloth and plastics
+# Barrier ratings, W/cm2 for 100 s with a 1 mm beam: Newport PLSP panels 2,500 at 1050-1400 nm and 1,000 at
+# 315-1050 nm (https://www.newport.com/f/laser-safety-barriers). Larger beams fail at lower irradiance (EN 12254
+# beam-size factor), so the standoff below is a floor, not a design value.
+BARRIER_W_CM2 = {1070: 2500.0, 515: 1000.0, 450: 1000.0}
 
 
 def nhz_direct_m(p_w: float, mpe: float, phi_e2: float, r: float = 1.0) -> float:
@@ -311,6 +315,7 @@ def main() -> None:
             odw = {k: od(v, m_long) for k, v in ew.items()}
             fire = [fire_distance_m(p, s["phi"][0], e) for e in FIRE_W_CM2]
             skin = [nhz_direct_m(p, mpe_skin(lam, 10.0), phi) for phi in s["phi"]]
+            standoff = fire_distance_m(p, s["phi"][0], BARRIER_W_CM2[lam])
             vis = lam < 700
             md.append(
                 f"| {s['name']} {lam} nm | {p / 1e3:g} kW | {nd[1]:.0f}-{nd[0]:.0f} m"
@@ -348,6 +353,8 @@ def main() -> None:
                 add(src, lam, p, f"Window OD for Class 1, {k} at 0.3 m", odw[k], "OD",
                     f"E {v:.3g} W/cm2 vs MPE(30 000 s)")
                 add(src, lam, p, f"Irradiance on a window at 0.3 m, {k}", v, "W/cm2", "for window damage ratings")
+            add(src, lam, p, "Minimum focus-to-barrier standoff for a rated panel (1 mm-beam rating)", standoff, "m",
+                f"{BARRIER_W_CM2[lam]:g} W/cm2 for 100 s (Newport PLSP); narrow head; a floor, not a design value")
             add(src, lam, p, "Skin NHZ, direct beam, 10 s (narrow head)", skin[0], "m", "Z136.1 Table 7 MPE")
             add(src, lam, p, "Skin NHZ, direct beam, 10 s (wide head)", skin[1], "m", "Z136.1 Table 7 MPE")
             for e, d in zip(FIRE_W_CM2, fire):

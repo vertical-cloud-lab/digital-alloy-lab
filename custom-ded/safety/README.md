@@ -219,9 +219,9 @@ distance it sits from the pool. Values for a window 0.3 m away:
   procedure.
   - An open laser cell would need the whole of CB 154 to be the controlled area. The pool's glints alone reach
     5.6-7.9 m at 1-2 kW IR, and 12.5 m at 1 kW blue on the 10 s basis.
-  - Z136.1 calls for an LSO and registration of every Class 3B and 4 laser (university manuals above). A home-built
-    machine "must be classified per the requirements of the ANSI Z136.1 standard" (Northwestern, via the LPBF
-    source log).
+  - Z136.1 requires an LSO wherever Class 3B or 4 lasers are used, and university programs register each one
+    (Stanford and Northwestern manuals, via the LPBF source log). A home-built machine "must be classified per the
+    requirements of the ANSI Z136.1 standard" (Northwestern, same log).
 - **Ask the maker of any machine bought for this:** Is it certified Class 1? What windows does it have? Is the
   interlock chain rated, and to what PL? This is question 7 of the PR 245 survey.
 
@@ -268,7 +268,7 @@ and how much is imaged back onto the fiber core.
      isolator, and core and cladding return limits in writing. IPG lists "back reflection protection" for its
      high-power fiber lasers
      ([IPG](https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers)) but
-     publishes no limit. The LPBF fast track already asked IPG for these limits (`desktop-lpbf` notes).
+     publishes no limit. The LPBF fast track also proposed asking IPG for these limits (`desktop-lpbf` notes).
   6. **Cooling.** Water-cool the fiber connector and the nozzle; they take the cladding and stray return.
 - **Process, not only safety.** The same physics is why IR at ≤ 1 kW struggles with pure Cu, and why blue is
   preferred for it (PR 245 survey section 2).
@@ -486,7 +486,13 @@ gets no dilution credit.
   - a safety laser scanner or light curtain at the opening, so the cell can't start with someone inside;
   - an E-stop at the operator position;
   - the program limits, through the robot's safety configuration, that keep the head pointing down and inside
-    the guarded volume.
+    the guarded volume, and keep the focus away from the walls.
+- **How far from the walls.** Rated laser barrier panels hold 2,500 W/cm² at 1050-1400 nm and 1,000 W/cm² at
+  315-1050 nm for 100 s with a 1 mm beam (Newport PLSP, https://www.newport.com/f/laser-safety-barriers). The
+  diverging beam falls below that rating at least 0.17 m past the focus at 1 kW IR, 0.24 m at 2 kW IR, 0.14 m at
+  500 W blue and 0.27 m at 1 kW green (`laser_hazard.py`). A wide beam damages a panel at lower irradiance than a
+  1 mm test beam, so set the robot's safety-rated limits to keep the focus at least 0.5 m from any panel
+  (estimate). Otherwise use steel walls.
 - **The UR12e** carries 12.5 kg at 1300 mm reach and up to 4 m/s at the tool
   (https://www.universal-robots.com/products/ur12e/). A powder head with its hoses (about 3-10 kg, estimate)
   is within payload. The 4 m/s and the reach set the cell size.
