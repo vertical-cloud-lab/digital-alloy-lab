@@ -14,7 +14,9 @@ One CSV per work area, lines/<area>.csv, with these columns (LINE_FIELDS):
     match           model: exact part names joined by " || ", or "re:<regex>" on the name
                     fab:   fab piece ids (fab/parts.py pid) joined by " || ", or "re:<regex>"
                     cable: cable keys (cad/ft_electrical.py) joined by " || ", or "re:<regex>"
-    per             a number or an expression; for model lines in s (the part's solids), for fab lines
+    per             a number or an expression; for model lines in s (the part's solids) and L (the sum of
+                    its solids' longest oriented-box sizes, mm: an extrusion's or tube's total cut length),
+                    Lmax (the longest solid) and Lmin (the shortest); for fab lines
                     in q (the piece quantity), for cable lines in need, route, extra, stock (mm)
     qty_FT-0, qty_FT-1, qty_FT-1V   fixed lines only: the quantity in each configuration
     unit            each, mm, m, ft, in, kg, lb, pair, set, h, job
@@ -26,6 +28,8 @@ One CSV per work area, lines/<area>.csv, with these columns (LINE_FIELDS):
     price_source    where the price came from (a reads.csv read, a repo file and its read date, an estimate)
     price_read_utc  when that price was read
     spares          optional; blank means the category rule in bom_full.py
+    route           blank if bought either way; "shop" if bought only when the lab makes the made parts
+                    (raw stock, shop time); "outside" if bought only when they are ordered finished
     notes
 
 A model line's quantity in a configuration is the sum, over the part names it matches, of `per`
@@ -47,7 +51,7 @@ LINES = model.HERE / "lines"
 LINE_FIELDS = ["area", "subassembly", "parts_csv_id", "category", "description", "vendor", "part_number", "url",
                "count_from", "match", "per", "qty_FT-0", "qty_FT-1", "qty_FT-1V", "unit", "count_source",
                "count_basis", "pack_qty", "pack_usd", "alt_pack_qty", "alt_pack_usd", "price_source",
-               "price_read_utc", "spares", "notes"]
+               "price_read_utc", "spares", "route", "notes"]
 SUBASSEMBLIES = [
     "Bench and base frame", "Scan-head frame", "Laser and beam path", "Box enclosure", "Cube enclosure (FT-1V)",
     "Bed and piston drive", "Recoater", "Gas panel and argon supply", "Gas nozzle and exhaust",
@@ -102,6 +106,9 @@ class Context:
         for cfg in model.CONFIGS:
             pids = {r["pid"] for d in self.cp[cfg].values() for r in d.values()}
             self.fab_in[cfg] = {p["pid"]: p for p in self.fab if model.fab_in_config(p, cfg, pids)}
+        self.lsum = defaultdict(list)  # (build, name) -> longest sizes of its solids
+        for r in csv.DictReader(open(model.OUT / "model-solids.csv")):
+            self.lsum[(r["build"], r["name"])].append(float(r["l0"]))
         self.cables = defaultdict(dict)  # cfg -> key -> row (largest need over the builds)
         crow = list(csv.DictReader(open(model.OUT / "cables.csv")))
         self.cable_keys = {c["key"] for c in crow}
@@ -128,9 +135,13 @@ def evaluate(line: dict, ctx: Context) -> tuple[dict, list[str], dict]:
             hit[cfg] = names
             tot = 0.0
             for n in names:
-                s = max(int(r["n_solids"] or 0) for r in ctx.cp[cfg][n].values())
+                builds = ctx.cp[cfg][n]
+                b = max(builds, key=lambda k: int(builds[k]["n_solids"] or 0))
+                s = int(builds[b]["n_solids"] or 0)
+                ls = ctx.lsum.get((b, n)) or ctx.lsum.get(("*", n)) or [0.0]
+                env = {"s": s, "L": sum(ls), "Lmax": max(ls), "Lmin": min(ls)}
                 try:
-                    tot += float(eval(per, SAFE, {"s": s}))
+                    tot += float(eval(per, SAFE, env))
                 except Exception as e:  # noqa: BLE001
                     errs.append(f"per {per!r}: {e}")
                     break
@@ -192,6 +203,8 @@ def evaluate(line: dict, ctx: Context) -> tuple[dict, list[str], dict]:
                     float(v)
                 except ValueError:
                     errs.append(f"{k} not a number: {v!r}")
+        if line.get("route", "") not in ("", "shop", "outside"):
+            errs.append("route must be blank, shop or outside")
         if line.get("count_source") not in ("CAD", "estimate"):
             errs.append("count_source must be CAD or estimate")
         if cf in ("model", "fab", "cable") and line.get("count_source") != "CAD":

@@ -19805,3 +19805,669 @@ FT-1V,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",C7,3,31.
 FT-1V,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",C7,4,245.45,4.0,4.0,3084.4,342.5,27.0,90.0
 FT-1V,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",C7,5,31.11,9.27,4.0,394.78,477.78,34.59,97.24
 FT-1V,"Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",C7,6,6.5,4.0,4.0,81.68,485.0,35.0,113.25
+*,120 mm fan blowing on the enclosure (E7) [frame],E7,0,119.56,119.56,25.55,58100.76,10.0,237.17,20.0
+*,120 mm fan blowing on the enclosure (E7) [frame],E7,1,61.0,3.2,3.0,585.6,31.57,226.9,41.57
+*,120 mm fan blowing on the enclosure (E7) [frame],E7,2,61.0,3.2,3.0,585.6,-11.57,226.9,41.57
+*,120 mm fan blowing on the enclosure (E7) [frame],E7,3,61.0,3.2,3.0,585.6,-11.57,226.9,-1.57
+*,120 mm fan blowing on the enclosure (E7) [frame],E7,4,61.0,3.2,3.0,585.6,31.57,226.9,-1.57
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,0,47.0,47.0,22.55,39123.0,10.0,237.17,20.0
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,1,35.0,30.0,1.6,1316.0,51.61,237.54,19.32
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,2,35.0,30.0,1.6,1316.0,36.48,237.54,52.11
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,3,35.0,30.0,1.6,1316.0,1.41,237.54,60.72
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,4,35.0,30.0,1.6,1316.0,-27.2,237.54,38.67
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,5,35.0,30.0,1.6,1316.0,-27.79,237.54,2.56
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,6,35.0,30.0,1.6,1316.0,0.07,237.54,-20.42
+*,120 mm fan blowing on the enclosure (E7) [rotor],E7,7,35.0,30.0,1.6,1316.0,35.41,237.54,-12.96
+*,120 mm fan blowing on the enclosure: finger guard,E7,0,53.1,53.1,1.6,414.19,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,1,62.2,62.2,1.6,487.37,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,2,71.3,71.3,1.6,560.56,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,3,80.4,80.4,1.6,633.75,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,4,89.5,89.5,1.6,706.93,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,5,98.6,98.6,1.6,780.12,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,6,107.7,107.7,1.6,853.31,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,7,116.8,116.8,1.6,926.49,10.0,253.85,20.0
+*,120 mm fan blowing on the enclosure: finger guard,E7,8,63.6,1.6,1.6,162.82,32.49,253.85,42.49
+*,120 mm fan blowing on the enclosure: finger guard,E7,9,63.6,1.6,1.6,162.82,-12.49,253.85,42.49
+*,120 mm fan blowing on the enclosure: finger guard,E7,10,63.6,1.6,1.6,162.82,-12.49,253.85,-2.49
+*,120 mm fan blowing on the enclosure: finger guard,E7,11,63.6,1.6,1.6,162.82,32.49,253.85,-2.49
+*,120 mm fan blowing on the enclosure: finger guard,E7,12,8.0,8.0,1.6,57.19,-42.4,250.75,-32.4
+*,120 mm fan blowing on the enclosure: finger guard,E7,13,8.0,8.0,1.6,57.19,-42.4,250.75,72.4
+*,120 mm fan blowing on the enclosure: finger guard,E7,14,8.0,8.0,1.6,57.19,62.4,250.75,-32.4
+*,120 mm fan blowing on the enclosure: finger guard,E7,15,8.0,8.0,1.6,57.19,62.4,250.75,72.4
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [board],C3,0,71.6,68.0,1.6,7790.08,501.28,52.44,445.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier],C3,0,89.93,37.88,5.13,10396.73,488.87,19.48,443.22
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier],C3,1,89.93,37.88,5.13,10394.84,488.86,85.4,443.21
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier],C3,2,86.8,64.5,22.32,43221.78,488.32,52.44,445.04
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,0,8.5,7.6,5.0,323.0,506.33,38.69,469.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,1,11.0,6.3,6.3,342.9,507.58,28.19,439.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,2,11.0,6.3,6.3,342.9,507.58,35.19,431.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,3,7.0,7.0,4.5,220.5,504.33,43.19,445.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,4,26.0,4.5,2.2,257.4,503.18,57.19,466.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,5,38.0,4.5,2.2,376.2,503.18,62.19,424.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,6,10.0,6.0,1.6,96.0,502.88,57.19,451.0
+*,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],C3,7,10.0,6.0,1.6,96.0,502.88,69.19,441.0
+*,"16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [isolation module, DIP switch]",C3,0,16.0,16.0,4.0,1024.0,504.08,30.19,457.0
+*,"16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [isolation module, DIP switch]",C3,1,16.5,9.5,4.8,752.4,504.48,77.19,460.0
+*,"AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",MON5,0,48.36,27.94,10.0,1580.74,53.88,-2.0,-93.94
+*,AE sensor on the rod-end block: MISTRAS R15I-AST (MON5),MON5,0,63.63,35.82,28.7,24893.82,48.69,-7.87,-110.21
+*,"Anodised target, 80 x 80 x 3 mm",MK-18,0,80.0,80.0,3.0,19200.0,0.0,-0.0,-1.5
+*,"Box door (the lid): window bore, camera port",E1,0,396.95,299.63,21.27,253389.87,-29.34,50.81,162.71
+*,"Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",MON6,0,98.39,1.59,1.59,194.75,110.0,184.69,30.0
+*,Camera port ring: MK-19b block bored 24.8 deg off vertical (MK-19),MK-19,0,50.08,50.0,22.31,10367.52,-99.42,-49.7,260.36
+*,Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19),MK-19,0,50.07,50.0,25.55,10788.22,-94.58,-49.72,171.37
+*,Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1),MON1,0,26.09,26.09,5.53,1547.62,-102.9,-54.87,179.51
+*,"Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide",MK-19,0,25.4,25.4,4.0,2026.83,-100.91,-53.64,176.03
+*,Closed-loop box lid (MON10),MON10,0,188.0,120.0,4.0,90226.27,535.0,-125.0,-152.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,0,32.5,18.47,16.27,3432.52,465.0,-180.36,-175.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,1,32.5,18.47,16.27,3432.52,487.0,-180.36,-175.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,2,32.5,18.48,16.0,3432.52,509.0,-180.36,-175.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,3,39.2,14.31,12.52,2060.52,541.0,-183.65,-175.12
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,4,39.2,13.81,12.5,2730.95,587.0,-184.99,-175.13
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,5,92.9,39.5,30.0,37435.73,621.65,-105.0,-181.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,6,19.5,16.0,14.0,4368.0,503.0,-67.55,-175.21
+*,"Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, 24 V jack (MON10)",MON10,7,21.0,11.0,11.0,1995.7,535.0,-66.8,-175.21
+*,"Closed-loop box shelf: 1.6 mm 5052, bent, on the PicoScope's corner pads (MON10)",MON10,0,188.0,151.42,8.89,48924.97,535.08,-125.26,-233.32
+*,Closed-loop box: Hammond 1590E (MON10),MON10,0,188.52,120.82,80.15,319668.54,534.6,-124.34,-204.08
+*,"Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)",L1,0,108.0,27.0,27.0,53167.92,-179.55,-59.88,484.71
+*,Collimator strain relief (fiber boot),L1,0,30.0,12.0,12.0,2387.61,-179.55,-59.88,555.12
+*,"Cover slide, Ø101.6 x 1 mm (Ø4 in.)",L8b,0,101.6,101.6,1.0,8107.32,0.0,-3.0,130.5
+*,"Cover slide, Ø50 x 1 mm",L8,0,50.0,50.0,1.0,1963.5,0.0,-11.0,143.84
+*,Cube back plate P108171 (KF-25 bulkhead ports),E2,0,301.75,301.75,22.88,1139575.26,-28.0,198.19,96.32
+*,"Cube left plate P108171 (pump and gauge ports), light port",E2,0,411.66,411.66,23.07,1127029.22,-181.13,45.74,97.52
+*,"Cube right plate P108171 (argon in, exhaust, vent)",E2,0,425.14,425.14,22.9,1139970.7,125.19,45.91,96.55
+*,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",C5,0,10.8,5.8,5.0,132.1,503.68,333.56,248.8
+*,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",C5,1,90.12,54.63,35.09,142140.97,498.71,323.39,211.93
+*,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",C5,0,3.0,3.0,0.8,5.65,529.28,310.39,230.0
+*,"Deck plate for the cube, 245 x 245 (MK-01)",MK-01,0,340.05,340.05,10.0,573456.59,-30.8,47.0,-44.36
+*,"Deck plate, 306 x 245 (MK-01)",MK-01,0,316.45,258.19,10.0,715760.69,-30.68,47.4,-59.6
+*,Digitizer: PicoScope 4824A (MON8),MON8,0,191.52,170.49,38.92,838453.04,535.11,-125.92,-253.57
+*,"Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",S5,0,105.32,31.16,31.0,89182.2,147.2,-44.36,167.41
+*,Door quick knobs P107936 (4),E2,0,33.04,33.04,17.46,9225.69,111.7,-129.88,235.11
+*,Door quick knobs P107936 (4),E2,1,33.09,32.64,17.46,9225.69,111.7,-129.88,-44.29
+*,Door quick knobs P107936 (4),E2,2,33.05,33.04,17.46,9225.69,-15.3,-129.88,235.12
+*,Door quick knobs P107936 (4),E2,3,33.09,32.95,17.46,9225.69,-40.7,-129.88,-44.28
+*,Door quick knobs P107936 (4),E2,4,36.58,11.18,4.83,1670.33,97.67,-117.44,235.11
+*,Door quick knobs P107936 (4),E2,5,12.88,11.1,11.1,476.91,86.3,-115.33,235.11
+*,Door quick knobs P107936 (4),E2,6,36.58,11.18,4.83,1670.33,97.67,-117.44,-44.29
+*,Door quick knobs P107936 (4),E2,7,12.88,11.1,11.1,476.91,86.3,-115.33,-44.29
+*,Door quick knobs P107936 (4),E2,8,36.58,11.18,4.83,1670.33,-1.27,-117.43,235.11
+*,Door quick knobs P107936 (4),E2,9,12.88,11.1,11.1,476.91,10.1,-115.33,235.11
+*,Door quick knobs P107936 (4),E2,10,36.58,11.18,4.83,1670.33,-54.73,-117.44,-44.29
+*,Door quick knobs P107936 (4),E2,11,12.88,11.1,11.1,476.91,-66.1,-115.33,-44.29
+*,Dump stand (MK-31),MK-31,0,100.07,100.0,29.08,53698.18,-1.38,0.0,-47.3
+*,Exhaust collector (MK-11),MK-11,0,60.0,13.0,10.0,7500.0,0.0,33.74,5.0
+*,"Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",MK-27,0,147.0,21.61,15.66,16440.06,-0.0,50.43,10.33
+*,"Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",MK-11,0,14.0,12.0,6.0,763.71,33.0,41.5,19.34
+*,FT-0 rod collar (MK-17),MK-17,0,30.55,28.58,10.32,5168.11,-0.13,-0.25,-47.54
+*,"FT-0 spreader bar, 48 mm, ground edge, parked (M4)",M4,0,48.0,30.0,12.0,15232.0,32.0,0.0,13.52
+*,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): body",E3,0,70.3,32.8,20.9,41602.12,-317.08,-40.0,-7.59
+*,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): flange",E3,0,30.0,30.0,15.0,2662.05,-271.63,-40.0,-7.59
+*,FT-1V argon feedthrough: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,170.93,-72.0,17.33
+*,FT-1V argon feedthrough: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,170.93,-72.0,17.34
+*,FT-1V bellows on the pump: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,-1098.4,40.0,-958.0
+*,FT-1V bellows on the pump: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,-1098.4,40.0,-958.0
+*,FT-1V electrical feedthrough 1: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,-88.0,243.93,35.41
+*,FT-1V electrical feedthrough 1: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,-88.0,243.93,35.41
+*,FT-1V electrical feedthrough 2: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,32.0,243.93,35.41
+*,FT-1V electrical feedthrough 2: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,32.0,243.93,35.41
+*,FT-1V exhaust feedthrough: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,170.93,41.5,19.33
+*,FT-1V exhaust feedthrough: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,170.93,41.5,19.34
+*,FT-1V gauge reducer on the left plate: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,-226.93,-40.0,-7.59
+*,FT-1V gauge reducer on the left plate: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,-226.93,-40.0,-7.59
+*,"FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)",E3,0,40.0,39.88,39.88,7685.12,-242.98,-40.0,-7.59
+*,"FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",E3,0,223.76,112.49,58.62,201261.76,-357.73,40.0,102.1
+*,FT-1V pump valve to the bellows: KF25 centering ring: o ring,E3,0,39.16,39.16,5.28,2330.51,-345.01,40.0,158.5
+*,FT-1V pump valve to the bellows: KF25 centering ring: ring,E3,0,28.6,28.6,7.98,908.34,-345.01,40.0,158.5
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): base",E3,0,204.81,142.9,39.51,424973.88,-1173.27,15.9,-1171.68
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): block",E3,0,202.34,177.86,123.42,3498057.49,-1253.77,16.13,-1075.16
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",E3,0,130.3,32.0,32.0,102060.29,-1160.64,12.5,-898.2
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): handle",E3,0,106.75,32.09,19.0,30507.31,-1245.85,12.5,-939.02
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): intake",E3,0,71.96,66.6,27.22,40348.35,-1200.72,40.08,-961.5
+*,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor",E3,0,187.2,184.59,118.0,2030102.86,-1072.5,15.9,-1085.17
+*,Guide-laser target stand (MK-18),MK-18,0,60.0,60.0,51.6,185778.0,-0.0,-0.0,-28.8
+*,"HDR-60-5, 5 V for the Pi node [body]",C2,0,90.26,54.53,52.87,212972.6,506.21,271.65,605.85
+*,"HDR-60-5, 5 V for the Pi node [led]",C2,0,3.0,3.0,0.8,5.65,536.78,251.39,632.0
+*,HRP-600-24 heater supply (24 V 27 A) [case],H2b,0,219.12,107.33,64.69,1428900.29,519.84,8.59,216.74
+*,"Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",MK-09,0,55.0,23.2,8.0,9023.87,-93.6,-100.6,445.2
+*,"Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",MK-09,1,55.0,23.2,8.0,9023.87,-93.6,-15.0,445.2
+*,"Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",MK-09,2,100.0,55.0,8.0,22000.0,-87.48,22.0,422.96
+*,Head-plate top flange on both cross-beams (MK-09),MK-09,0,359.2,95.0,12.0,366879.6,-103.16,18.12,462.29
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,0,11.0,11.0,1.0,95.03,0.0,-52.5,-123.61
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,1,101.12,28.72,11.0,9852.33,13.95,-95.09,-143.03
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,2,37.28,11.0,11.0,3542.85,49.37,-119.0,-192.35
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,3,65.28,17.67,11.0,5947.04,84.8,-118.74,-225.65
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,4,171.65,11.0,11.0,16312.62,199.66,-116.34,-235.0
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,5,99.99,28.25,11.0,9712.97,326.68,-90.2,-235.0
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,6,212.45,11.0,11.0,20189.83,350.0,57.77,-235.0
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,7,101.12,28.72,11.0,9852.33,350.0,206.09,-211.09
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,8,28.0,11.0,11.0,2660.93,350.0,230.0,-155.0
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,9,101.12,28.72,11.0,9852.33,368.2,245.5,-98.91
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,10,45.34,11.0,11.0,4308.94,417.5,287.5,-75.0
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,11,101.12,28.72,11.0,9852.33,466.8,329.5,-51.09
+*,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,H2,12,120.0,11.0,11.0,11403.98,485.0,345.0,51.0
+*,Heater plate Ø24.8 x 24 (MK-29),MK-29,0,25.66,24.89,24.8,9444.52,-0.04,-0.0,-17.66
+*,Heater plate Ø39.8 x 24 (MK-04),MK-04,0,39.99,39.8,24.31,25920.65,-0.0,-0.27,-17.74
+*,"Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",MK-08,0,47.9,34.8,21.27,2343.2,32.45,-0.14,17.35
+*,"Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",MK-08,1,46.0,34.76,8.87,1572.35,45.85,0.0,16.92
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,0,607.0,482.6,266.0,69728250.02,-620.46,164.0,-139.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,1,35.0,10.0,10.0,2748.89,-381.05,-147.5,-239.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,2,35.0,10.0,10.0,2748.89,-381.05,-147.5,-39.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,3,200.0,10.0,10.0,15707.96,-381.05,-165.0,-139.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,4,10.0,10.0,10.0,523.6,-381.05,-165.0,-239.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,5,10.0,10.0,10.0,523.6,-381.05,-165.0,-39.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,6,35.0,10.0,10.0,2748.89,-846.35,-147.5,-239.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,7,35.0,10.0,10.0,2748.89,-846.35,-147.5,-39.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,8,200.0,10.0,10.0,15707.96,-846.35,-165.0,-139.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,9,10.0,10.0,10.0,523.6,-846.35,-165.0,-239.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,10,10.0,10.0,10.0,523.6,-846.35,-165.0,-39.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,11,5.0,5.0,4.0,78.54,-648.9,-132.0,-87.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,12,5.0,5.0,4.0,78.54,-648.9,-132.0,-102.7
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,13,5.0,5.0,4.0,78.54,-648.9,-132.0,-117.3
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,14,7.0,7.0,1.5,57.73,-419.8,-130.75,-263.2
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,15,7.0,7.0,1.5,57.73,-419.8,-130.75,-21.1
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,16,7.0,7.0,1.5,57.73,-546.4,-130.75,-263.2
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,17,7.0,7.0,1.5,57.73,-546.4,-130.75,-21.1
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,18,7.0,7.0,1.5,57.73,-681.0,-130.75,-263.2
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,19,7.0,7.0,1.5,57.73,-681.0,-130.75,-21.1
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,20,7.0,7.0,1.5,57.73,-807.6,-130.75,-263.2
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,21,7.0,7.0,1.5,57.73,-807.6,-130.75,-21.1
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,22,20.0,20.0,2.0,800.0,-427.7,368.0,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,23,12.0,12.0,12.0,1357.17,-427.7,375.0,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,24,18.0,18.0,5.0,1272.35,-427.7,371.5,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,25,20.0,20.0,2.0,800.0,-456.8,368.0,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,26,12.0,12.0,12.0,1357.17,-456.8,375.0,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,27,18.0,18.0,5.0,1272.35,-456.8,371.5,-68.4
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,28,16.17,14.0,3.0,509.22,-428.4,368.5,-99.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,29,12.0,9.6,9.6,868.59,-428.4,376.0,-99.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,30,16.92,8.4,6.0,852.77,-443.7,370.0,-124.0
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,31,5.54,5.0,4.8,99.77,-431.21,369.5,-124.0
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,32,5.54,5.0,4.8,99.77,-456.2,369.5,-124.0
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,33,25.25,8.4,6.0,1272.6,-443.7,370.0,-149.3
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,34,5.54,5.0,4.8,99.77,-427.04,369.5,-149.3
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,35,5.54,5.0,4.8,99.77,-460.36,369.5,-149.3
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,36,15.0,13.0,13.0,1990.98,-431.3,374.5,-184.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,37,15.0,13.0,13.0,1990.98,-451.0,374.5,-184.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,38,50.0,22.0,3.0,3300.0,-443.9,368.5,-217.5
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,39,25.4,22.0,8.0,3353.25,-665.7,481.0,-182.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,40,22.0,16.0,16.0,4423.36,-665.7,496.0,-182.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,41,20.0,20.0,14.0,4398.23,-665.7,514.0,-182.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,42,25.4,22.0,8.0,3353.25,-717.7,481.0,-182.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,43,22.0,16.0,16.0,4423.36,-717.7,496.0,-182.6
+*,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",L1,44,20.0,20.0,14.0,4398.23,-717.7,514.0,-182.6
+*,Ideal Vacuum 12 in. Cube frame P107540,E2,0,434.27,423.42,320.81,1311710.98,-28.0,45.0,95.41
+*,"K1 heater contactor (E-stop, HEAT_EN) [aux block]",H2,0,48.36,44.06,41.89,64610.22,587.85,-100.7,299.23
+*,"K1 heater contactor (E-stop, HEAT_EN) [body]",H2,0,100.41,80.69,44.84,285887.74,517.91,-100.71,298.88
+*,"K1 heater contactor (E-stop, HEAT_EN) [marker tag]",H2,0,20.0,7.01,0.2,28.04,607.38,-107.71,299.06
+*,K2 heater contactor (CN708 limit) [aux block],H2,0,48.36,44.06,41.89,64610.22,587.85,-54.9,299.23
+*,K2 heater contactor (CN708 limit) [body],H2,0,100.41,80.69,44.84,285887.74,517.91,-54.91,298.88
+*,K2 heater contactor (CN708 limit) [marker tag],H2,0,20.0,7.01,0.2,28.04,607.38,-61.91,299.06
+*,"K3, K4: PLC-RSC-24DC/21 relays [LEDs]",C4,0,3.06,3.0,1.42,9.57,554.37,-99.53,420.97
+*,"K3, K4: PLC-RSC-24DC/21 relays [LEDs]",C4,1,3.06,3.0,1.42,9.57,554.37,-93.34,420.97
+*,"K3, K4: PLC-RSC-24DC/21 relays [bases]",C4,0,94.91,82.96,6.15,28774.05,506.09,-99.53,441.97
+*,"K3, K4: PLC-RSC-24DC/21 relays [bases]",C4,1,94.91,82.96,6.15,28774.05,506.09,-93.33,441.97
+*,"K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",C4,0,97.4,90.0,2.0,13093.27,512.66,-103.61,441.18
+*,"K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",C4,1,97.4,90.0,2.0,13093.27,512.66,-89.21,441.18
+*,"K3, K4: PLC-RSC-24DC/21 relays [levers]",C4,0,14.12,7.0,5.0,285.12,556.51,-99.53,459.59
+*,"K3, K4: PLC-RSC-24DC/21 relays [levers]",C4,1,14.12,7.0,5.0,285.12,556.51,-93.33,459.59
+*,"K3, K4: PLC-RSC-24DC/21 relays [relays]",C4,0,26.45,15.18,5.0,2007.56,547.47,-99.53,441.93
+*,"K3, K4: PLC-RSC-24DC/21 relays [relays]",C4,1,26.45,15.18,5.0,2007.56,547.47,-93.34,441.93
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,0,30.0,30.0,3.81,762.57,-189.93,40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,1,40.0,40.0,5.1,3824.64,-194.38,40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,2,30.0,27.0,27.0,3604.98,-211.93,40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,3,30.0,30.0,3.81,762.57,-189.93,-40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,4,40.0,40.0,5.1,3824.64,-194.38,-40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,5,30.0,27.0,27.0,3604.98,-211.93,-40.0,-7.59
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,6,30.0,30.0,3.81,762.57,133.92,-72.0,17.34
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,7,40.0,40.0,5.1,3824.64,138.38,-72.0,17.33
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,8,30.0,27.0,27.0,3604.98,155.93,-72.0,17.33
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,9,30.0,30.0,3.81,762.57,133.92,41.5,19.33
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,10,40.0,40.0,5.1,3824.64,138.38,41.5,19.34
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,11,30.0,27.0,27.0,3604.98,155.93,41.5,19.34
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,12,30.0,30.0,3.81,762.57,-88.0,206.93,35.41
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,13,40.0,40.0,5.1,3824.64,-88.0,211.38,35.41
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,14,30.0,27.0,27.0,3604.98,-88.0,228.93,35.41
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,15,30.0,30.0,3.81,762.57,32.0,206.93,35.41
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,16,40.0,40.0,5.1,3824.64,32.0,211.38,35.41
+*,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",E3,17,30.0,27.0,27.0,3604.98,32.0,228.93,35.41
+*,"LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",MON2,0,103.22,74.97,61.61,264276.92,149.24,-319.95,-245.42
+*,"LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",MON2,1,103.22,74.97,61.61,264276.92,289.24,-319.95,-245.42
+*,LINOS F-Theta-Ronar f = 254 mm (datasheet drawing),L4,0,119.79,119.79,69.1,338129.77,-0.0,-30.0,328.78
+*,"LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring",L4,0,103.8,103.8,1.5,12693.34,0.0,-30.0,303.94
+*,"LRS-350 shelf (#408): 2 mm 5052, bent, under the supply and behind it",H2c,0,195.0,97.0,62.0,61230.0,497.83,7.59,195.74
+*,LRS-350-24 heater supply (24 V 14.6 A) [case],H2,0,217.06,118.7,31.22,713238.43,526.57,11.55,199.74
+*,"Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",MON1,0,39.61,33.54,33.5,21144.68,-113.37,-61.1,197.61
+*,"Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",MON1,1,18.0,18.0,0.6,32.04,-120.74,-65.85,210.62
+*,"Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)",MON1,0,40.32,38.69,33.5,28374.99,-114.79,-57.24,291.09
+*,"Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)",MON1,1,18.0,18.0,1.1,58.75,-122.24,-61.12,309.28
+*,Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1),MON1,0,54.11,44.01,39.0,50440.57,-119.22,-62.67,207.93
+*,Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1),MON1,1,21.6,21.6,1.93,319.17,-132.24,-69.6,230.7
+*,"Layer camera wedge, 1.4 deg (MK-20c)",MK-20,0,38.06,38.0,8.89,3606.04,-119.7,-65.21,209.93
+*,"Layer camera wedge, 2.5 deg (MK-20c)",MK-20,0,38.11,38.0,9.17,3606.09,-120.8,-60.4,308.38
+*,"Layer camera wedge, 2.9 deg (MK-20c)",MK-20,0,38.13,38.0,9.28,3606.15,-130.4,-68.63,229.78
+*,"Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",MON1,0,51.75,38.0,18.81,9462.52,-139.08,-73.2,236.66
+*,"Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",MON1,1,8.5,8.5,0.3,21.67,-138.67,-72.98,240.76
+*,"Light port ring and window (MK-21, MON2)",MK-21,0,47.8,46.03,30.79,19518.12,-240.46,-0.0,63.19
+*,"Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR",MON2,0,26.09,26.09,5.53,1547.62,-246.98,-0.0,66.45
+*,"Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused silica",MK-21,0,25.4,25.4,4.0,2026.83,-242.93,-0.0,65.36
+*,"Light port ring and window (MK-21, MON3)",MK-21,0,55.91,46.0,38.68,21372.24,-0.0,-117.92,65.37
+*,"Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",MON3,0,26.09,26.09,5.53,1547.62,0.0,-125.6,73.09
+*,"Light port ring and window (MK-21, MON3): the window, Ø25.4 x 3 fused silica",MK-21,0,25.4,25.4,4.0,2026.83,-0.0,-121.97,70.99
+*,Overflow cup (MK-16),MK-16,0,49.5,21.7,10.5,4234.33,25.5,-0.0,-52.68
+*,"Overflow cup, T3 (MK-30)",MK-30,0,61.0,21.7,10.4,5056.92,60.5,8.5,-52.71
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [board],L5b,0,165.65,113.96,1.57,25531.86,547.11,170.28,-154.71
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,0,17.3,17.2,1.9,565.36,545.4,167.59,-156.44
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,1,22.1,21.6,1.6,763.78,551.6,132.79,-156.29
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,2,22.9,20.9,1.6,765.78,577.55,158.59,-156.29
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,3,12.5,11.8,1.4,206.5,587.25,177.44,-156.19
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,4,13.3,10.6,2.65,373.6,511.7,170.79,-156.82
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,5,12.9,10.6,2.65,362.36,511.7,150.69,-156.82
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,6,13.4,11.2,2.65,397.71,525.4,118.74,-156.82
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,7,8.6,6.9,1.75,103.84,510.45,134.24,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,8,12.3,8.0,1.75,172.2,521.55,213.34,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,9,12.3,8.0,1.75,172.2,521.55,203.74,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,10,11.8,8.6,1.75,177.59,521.5,191.84,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,11,12.6,8.7,1.75,191.83,537.15,225.54,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,12,11.4,8.0,1.75,159.6,551.1,229.14,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,13,12.5,6.8,1.75,148.75,503.9,225.89,-156.37
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],L5b,14,9.0,9.0,8.0,508.94,572.1,113.04,-159.49
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,0,25.4,5.08,2.54,327.74,501.78,105.04,-156.76
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,1,12.7,5.08,2.54,163.87,541.78,187.12,-156.76
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,2,10.16,2.54,2.54,65.55,562.42,211.3,-156.76
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,3,40.04,13.03,11.72,6117.18,538.65,244.25,-161.35
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,4,37.3,6.9,4.0,957.58,538.65,255.58,-161.2
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,5,17.81,13.03,11.72,2720.95,583.1,244.25,-161.35
+*,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",L5b,6,15.3,6.9,4.0,371.67,583.1,255.59,-161.13
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],L5b,0,50.8,5.08,2.54,655.48,501.28,149.48,-156.76
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],L5b,1,20.32,5.08,2.54,262.19,501.53,203.42,-156.76
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],L5b,2,33.02,5.08,2.54,426.06,511.41,196.14,-156.76
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],L5b,3,33.02,5.08,2.54,426.06,510.53,107.96,-156.76
+*,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],L5b,4,17.78,5.08,2.54,229.42,535.03,127.0,-156.76
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,0,324.59,284.39,159.32,216634.36,546.68,127.91,-109.02
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,1,31.2,24.27,13.0,6076.92,576.02,256.59,-216.81
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,2,13.7,6.0,1.0,82.2,605.69,248.7,-77.33
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,3,13.7,6.0,1.0,82.2,597.14,248.7,-77.22
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,4,13.7,6.0,1.0,82.2,605.48,248.7,-97.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,5,13.7,6.0,1.0,82.2,597.03,248.7,-97.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,6,17.7,6.44,1.0,113.99,606.13,253.7,7.16
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,7,14.88,5.56,1.0,82.73,606.13,253.7,-14.83
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,8,16.21,13.83,3.0,672.55,585.34,242.7,-97.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,9,318.8,3.2,0.2,204.03,475.96,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,10,318.8,3.2,0.2,204.03,482.46,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,11,318.8,3.2,0.2,204.03,488.96,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,12,318.8,3.2,0.2,204.03,495.45,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,13,318.8,3.2,0.2,204.03,501.95,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,14,318.8,3.2,0.2,204.03,508.45,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,15,318.8,3.2,0.2,204.03,514.95,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,16,318.8,3.2,0.2,204.03,521.45,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,17,318.8,3.2,0.2,204.03,527.94,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,18,318.8,3.2,0.2,204.03,534.44,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,19,318.8,3.2,0.2,204.03,540.94,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,20,318.8,3.2,0.2,204.03,547.44,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,21,318.8,3.2,0.2,204.03,553.94,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,22,318.8,3.2,0.2,204.03,560.43,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,23,318.8,3.2,0.2,204.03,566.93,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,24,318.8,3.2,0.2,204.03,573.43,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,25,318.8,3.2,0.2,204.03,579.93,-27.1,-110.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,26,182.9,3.2,0.2,117.06,586.43,-27.1,-178.35
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,27,182.9,3.2,0.2,117.06,592.92,-27.1,-178.35
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,28,10.3,3.2,0.2,6.59,599.42,-27.1,-264.65
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,29,152.6,3.2,0.2,97.66,599.42,-27.1,-163.2
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,30,10.3,3.2,0.2,6.59,605.92,-27.1,-264.65
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,31,152.6,3.2,0.2,97.66,605.92,-27.1,-163.2
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,32,10.3,3.2,0.2,6.59,612.42,-27.1,-264.65
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,33,152.6,3.2,0.2,97.66,612.42,-27.1,-163.2
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,34,182.9,3.2,0.2,117.06,618.92,-27.1,-178.35
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",C1,35,131.94,36.05,1.0,4290.44,602.52,-26.0,-19.58
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light],C1,0,6.0,6.0,3.2,90.48,585.23,261.6,-254.07
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel],C1,0,128.14,32.27,2.5,9168.09,602.53,-27.75,-19.69
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",C1,0,11.6,11.6,3.0,317.05,601.8,-27.9,34.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",C1,1,33.78,11.05,0.2,74.65,546.89,-30.1,-152.72
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,0,324.92,177.55,0.8,15559.38,548.52,262.6,-99.41
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,1,72.5,28.1,11.21,3235.39,532.45,254.19,23.15
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,2,19.0,10.46,0.2,35.33,589.19,263.1,-6.66
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,3,35.9,14.73,0.2,100.91,594.07,263.1,-47.06
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,4,104.9,18.2,0.86,1198.21,555.64,251.2,-181.56
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,5,20.0,8.6,0.3,44.22,554.0,251.78,-181.56
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,6,104.9,18.2,0.86,1293.92,556.22,251.2,-140.91
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,7,20.0,8.6,0.3,51.02,554.0,251.78,-140.92
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,8,104.9,18.2,0.86,1198.21,555.64,251.2,-120.6
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,9,20.0,8.6,0.3,44.22,554.0,251.78,-120.6
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,10,82.96,10.57,0.8,701.51,504.0,256.92,-149.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,11,88.3,4.9,2.0,863.62,499.95,264.0,-151.25
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,12,7.5,4.0,2.0,60.0,569.02,257.75,-214.47
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,13,7.5,4.0,2.0,60.0,583.06,257.75,-214.47
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,14,8.0,4.0,2.0,64.0,576.13,258.0,-218.66
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,15,6.5,6.5,2.2,73.0,550.57,264.1,-208.92
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,16,6.5,6.5,2.2,73.0,550.57,264.1,-255.05
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,17,6.5,6.5,2.2,73.0,605.26,264.1,-235.45
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,18,10.1,10.1,7.0,556.03,478.55,266.47,14.7
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,19,10.1,10.1,7.0,556.03,479.1,266.47,-225.2
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,20,4.5,4.5,0.5,5.69,514.1,263.25,45.4
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,21,11.0,11.0,3.6,240.33,585.23,261.8,-254.07
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,22,18.0,6.0,4.0,162.0,475.5,267.25,-90.0
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,23,7.8,7.0,5.2,242.48,500.9,265.47,43.64
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,24,13.7,13.0,6.0,236.6,605.69,255.7,-77.33
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,25,13.7,13.0,6.0,236.6,597.14,255.7,-77.21
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,26,13.7,13.0,6.0,236.6,605.48,255.7,-97.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,27,13.7,13.0,6.0,236.6,597.03,255.7,-97.58
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,28,17.7,8.0,6.44,149.38,606.13,258.2,7.16
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,29,14.88,8.0,5.56,125.7,606.13,258.2,-14.83
+*,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",C1,30,18.0,16.21,13.83,1458.9,585.34,253.19,-97.58
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,0,10.0,2.4,0.4,9.6,589.35,249.2,-102.43
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,1,10.0,2.4,0.4,9.6,589.35,249.2,-101.41
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,2,10.0,2.4,0.4,9.6,589.35,249.2,-100.39
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,3,10.0,2.4,0.4,9.6,589.35,249.2,-99.37
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,4,10.0,2.4,0.4,9.6,589.35,249.2,-98.35
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,5,10.0,2.4,0.4,9.6,589.35,249.2,-97.33
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,6,10.0,2.4,0.4,9.6,589.35,249.2,-96.31
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],C1,7,10.0,2.4,0.4,9.6,589.35,249.2,-95.29
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights],C1,0,3.03,1.94,0.5,2.94,581.76,261.95,-91.84
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights],C1,1,2.81,1.94,0.5,2.73,581.76,261.95,-103.43
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag],C1,0,60.86,12.57,0.15,114.75,528.69,263.07,-95.74
+*,PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face],C1,0,72.46,70.26,0.8,1502.36,581.42,262.6,-237.88
+*,"PEEK base plate under the exhaust collector, 2 mm (MK-27)",MK-27,0,135.0,20.0,2.0,5400.0,-0.0,51.0,1.0
+*,"PEEK base plate under the slot nozzle, 2 mm (MK-27)",MK-27,0,135.0,28.0,2.0,7374.0,0.0,-38.16,0.98
+*,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",MON4,0,41.0,6.0,6.0,1159.25,-249.5,-74.88,420.84
+*,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",MON4,1,41.0,6.0,6.0,1159.25,-279.5,-74.88,420.84
+*,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",MON4,2,41.0,6.0,6.0,1159.25,-249.5,-44.88,420.84
+*,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",MON4,3,41.0,6.0,6.0,1159.25,-279.5,-44.88,420.84
+*,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",MON4,4,99.58,97.62,21.57,81694.15,-265.63,-58.87,451.56
+*,"Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",MON4,0,25.0,25.0,25.0,7812.5,-268.87,-59.9,376.93
+*,"Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",MON4,0,59.64,52.09,50.06,20840.55,-266.2,-61.58,379.59
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,0,38.1,30.48,30.48,7117.83,-264.5,-59.88,419.39
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,1,26.0,26.0,3.81,299.24,-264.5,-59.88,398.44
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,2,26.09,26.09,2.03,249.16,-264.5,-59.88,413.72
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,3,25.4,25.4,9.3,4712.38,-264.5,-59.88,419.38
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,4,26.09,26.09,2.03,249.16,-264.5,-59.88,425.05
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,5,25.0,25.0,3.5,1298.46,-264.5,-59.88,410.95
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,6,26.09,26.09,2.03,249.16,-264.5,-59.88,408.19
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,7,25.0,25.0,3.5,1298.46,-264.5,-59.88,405.42
+*,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",MON4,8,26.09,26.09,2.03,249.16,-264.5,-59.88,402.66
+*,"Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)",MK-22,0,66.19,66.19,8.0,22332.85,-241.4,-59.88,381.29
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",C2,0,65.02,56.53,1.57,5534.3,518.43,125.84,444.96
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",C2,1,65.66,57.28,1.57,5524.1,518.48,138.41,444.92
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,0,50.8,5.08,2.5,645.16,517.71,115.3,420.5
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,1,50.8,5.0,2.5,635.0,517.71,127.88,420.5
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,2,7.62,5.03,2.5,95.82,542.69,127.88,434.12
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,3,5.03,2.54,2.5,31.94,542.69,127.88,439.99
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,4,51.31,8.51,4.95,2161.41,517.71,120.81,420.5
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,5,50.8,5.0,2.5,635.0,517.71,140.44,420.5
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,6,7.62,5.03,2.5,95.82,542.69,140.44,434.12
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,7,6.0,4.83,2.5,72.45,542.69,144.69,436.66
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",C2,8,51.31,8.51,4.95,2161.41,517.71,132.97,420.5
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",C2,0,85.0,56.0,1.3,6188.0,527.71,113.41,445.0
+*,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",C2,0,85.85,69.6,3.23,19299.77,527.71,101.14,445.0
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,0,87.4,85.5,6.05,39487.53,519.15,-29.59,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,1,87.4,85.5,6.05,39487.53,519.15,-23.48,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,2,87.4,85.5,6.05,39487.53,519.15,-17.38,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,3,87.4,85.5,6.05,39487.53,519.15,-11.29,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,4,87.4,85.5,6.05,39487.53,519.15,-5.18,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,5,87.4,85.5,6.05,39487.53,519.15,0.91,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,6,87.4,85.5,6.05,39487.53,519.15,7.01,446.86
+*,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",C3,7,87.4,85.5,6.05,39487.53,519.15,13.12,446.86
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,0,3.06,3.0,1.42,9.57,554.37,-82.13,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,1,3.06,3.0,1.42,9.57,554.37,-75.94,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,2,3.06,3.0,1.42,9.57,554.37,-69.73,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,3,3.06,3.0,1.42,9.57,554.37,-63.53,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,4,3.06,3.0,1.42,9.57,554.37,-57.33,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,5,3.06,3.0,1.42,9.57,554.37,-51.13,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,6,3.06,3.0,1.42,9.57,554.37,-44.93,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],C3,7,3.06,3.0,1.42,9.57,554.37,-38.73,420.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,0,94.91,82.96,6.15,28774.05,506.09,-82.13,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,1,94.91,82.96,6.15,28774.05,506.09,-75.93,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,2,94.91,82.96,6.15,28774.05,506.09,-69.73,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,3,94.91,82.96,6.15,28774.05,506.09,-63.53,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,4,94.91,82.96,6.15,28774.05,506.09,-57.33,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,5,94.91,82.96,6.15,28774.05,506.09,-51.13,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,6,94.91,82.96,6.15,28774.05,506.09,-44.93,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [bases],C3,7,94.91,82.96,6.15,28774.05,506.09,-38.73,441.97
+*,Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)],C3,0,97.4,90.0,2.0,13093.27,512.66,-86.21,441.18
+*,Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)],C3,1,97.4,90.0,2.0,13093.27,512.66,-34.61,441.18
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,0,14.12,7.0,5.0,285.12,556.51,-82.13,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,1,14.12,7.0,5.0,285.12,556.51,-75.94,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,2,14.12,7.0,5.0,285.12,556.51,-69.73,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,3,14.12,7.0,5.0,285.12,556.51,-63.53,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,4,14.12,7.0,5.0,285.12,556.51,-57.33,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,5,14.12,7.0,5.0,285.12,556.51,-51.14,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,6,14.12,7.0,5.0,285.12,556.51,-44.93,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [levers],C3,7,14.12,7.0,5.0,285.12,556.51,-38.74,459.59
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,0,26.45,15.18,5.0,2007.56,547.47,-82.13,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,1,26.45,15.18,5.0,2007.56,547.47,-75.94,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,2,26.45,15.18,5.0,2007.56,547.47,-69.73,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,3,26.45,15.18,5.0,2007.56,547.47,-63.53,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,4,26.45,15.18,5.0,2007.56,547.47,-57.33,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,5,26.45,15.18,5.0,2007.56,547.47,-51.13,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,6,26.45,15.18,5.0,2007.56,547.47,-44.93,441.93
+*,Pi output relays (8 x PLC-RSC-24DC/21) [relays],C3,7,26.45,15.18,5.0,2007.56,547.47,-38.73,441.93
+*,Piston rod (MK-06),MK-06,0,84.61,12.76,12.7,2659.23,-0.0,-0.01,-66.06
+*,"Piston rod, long, for the cube (MK-06)",MK-06,0,97.95,12.75,12.7,3099.57,-0.0,-0.01,-59.43
+*,"Plate heater, 1 x Ø6 x 20, 50 W, on the axis (Ø25)",H1,0,20.0,6.0,6.0,565.49,0.0,-0.0,-18.0
+*,"Plate heaters, 2 x Ø6 x 20, 50 W",H1,0,20.0,6.0,6.0,565.49,9.96,5.75,-19.5
+*,"Plate heaters, 2 x Ø6 x 20, 50 W",H1,1,20.0,6.0,6.0,565.49,-9.96,5.75,-19.5
+*,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",H1,0,20.0,6.0,6.0,565.49,-36.0,-3.5,-19.5
+*,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",H1,1,20.0,6.0,6.0,565.49,36.0,-3.5,-19.5
+*,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",H1,2,20.0,6.0,6.0,565.49,-36.0,21.5,-19.5
+*,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",H1,3,20.0,6.0,6.0,565.49,36.0,21.5,-19.5
+*,"Plate thermocouple, 1/16 in. type K (MON6)",MON6,0,20.0,1.58,1.58,39.21,-0.0,-11.5,-19.5
+*,Process fiber,L1,0,5.7,5.7,5.0,127.59,-446.3,447.5,-36.8
+*,Process fiber,L1,1,18.97,5.7,5.7,483.99,-446.3,459.46,-36.18
+*,Process fiber,L1,2,18.97,5.7,5.7,483.99,-446.3,478.23,-33.71
+*,Process fiber,L1,3,18.97,5.7,5.7,483.99,-446.3,496.51,-28.81
+*,Process fiber,L1,4,18.97,5.7,5.7,483.99,-446.3,513.99,-21.57
+*,Process fiber,L1,5,18.97,5.7,5.7,483.99,-446.3,530.39,-12.1
+*,Process fiber,L1,6,18.97,5.7,5.7,483.99,-446.3,545.4,-0.58
+*,Process fiber,L1,7,18.97,5.7,5.7,483.99,-446.3,558.78,12.8
+*,Process fiber,L1,8,18.97,5.7,5.7,483.99,-446.3,570.3,27.81
+*,Process fiber,L1,9,18.97,5.7,5.7,483.99,-446.3,579.77,44.21
+*,Process fiber,L1,10,18.97,5.7,5.7,483.99,-446.3,587.01,61.69
+*,Process fiber,L1,11,18.97,5.7,5.7,483.99,-446.3,591.91,79.97
+*,Process fiber,L1,12,18.97,5.7,5.7,483.99,-446.3,594.38,98.74
+*,Process fiber,L1,13,613.89,5.7,5.7,15665.04,-446.3,595.0,415.15
+*,Process fiber,L1,14,18.97,5.7,5.7,483.99,-446.07,594.43,731.56
+*,Process fiber,L1,15,18.97,5.7,5.7,483.99,-445.13,592.14,750.32
+*,Process fiber,L1,16,18.97,5.7,5.7,483.99,-443.29,587.6,768.6
+*,Process fiber,L1,17,18.97,5.7,5.7,483.99,-440.55,580.89,786.09
+*,Process fiber,L1,18,18.97,5.7,5.7,483.99,-436.98,572.13,802.48
+*,Process fiber,L1,19,18.97,5.7,5.7,483.99,-432.64,561.46,817.49
+*,Process fiber,L1,20,18.97,5.7,5.7,483.99,-427.59,549.06,830.88
+*,Process fiber,L1,21,18.97,5.7,5.7,483.99,-421.93,535.16,842.4
+*,Process fiber,L1,22,18.97,5.7,5.7,483.99,-415.74,519.98,851.86
+*,Process fiber,L1,23,18.97,5.7,5.7,483.99,-409.15,503.79,859.1
+*,Process fiber,L1,24,18.97,5.7,5.7,483.99,-402.25,486.85,864.0
+*,Process fiber,L1,25,18.97,5.7,5.7,483.99,-395.17,469.48,866.47
+*,Process fiber,L1,26,417.12,5.7,5.7,10643.98,-312.93,267.56,867.09
+*,Process fiber,L1,27,18.97,5.7,5.7,483.99,-230.68,65.64,866.47
+*,Process fiber,L1,28,18.97,5.7,5.7,483.99,-223.6,48.27,864.0
+*,Process fiber,L1,29,18.97,5.7,5.7,483.99,-216.7,31.33,859.1
+*,Process fiber,L1,30,18.97,5.7,5.7,483.99,-210.11,15.14,851.86
+*,Process fiber,L1,31,18.97,5.7,5.7,483.99,-203.92,-0.04,842.4
+*,Process fiber,L1,32,18.97,5.7,5.7,483.99,-198.26,-13.94,830.88
+*,Process fiber,L1,33,18.97,5.7,5.7,483.99,-193.21,-26.34,817.49
+*,Process fiber,L1,34,18.97,5.7,5.7,483.99,-188.87,-37.01,802.48
+*,Process fiber,L1,35,18.97,5.7,5.7,483.99,-185.3,-45.77,786.09
+*,Process fiber,L1,36,18.97,5.7,5.7,483.99,-182.56,-52.48,768.6
+*,Process fiber,L1,37,18.97,5.7,5.7,483.99,-180.72,-57.02,750.32
+*,Process fiber,L1,38,18.97,5.7,5.7,483.99,-179.78,-59.31,731.56
+*,Process fiber,L1,39,150.0,5.7,5.7,3827.64,-179.55,-59.88,647.09
+*,Process fiber,L1,40,5.7,5.7,5.7,96.97,-446.3,450.0,-36.8
+*,Process fiber,L1,41,5.7,5.7,5.7,96.97,-446.3,468.93,-35.56
+*,Process fiber,L1,42,5.7,5.7,5.7,96.97,-446.3,487.53,-31.86
+*,Process fiber,L1,43,5.7,5.7,5.7,96.97,-446.3,505.49,-25.76
+*,Process fiber,L1,44,5.7,5.7,5.7,96.97,-446.3,522.5,-17.37
+*,Process fiber,L1,45,5.7,5.7,5.7,96.97,-446.3,538.27,-6.84
+*,Process fiber,L1,46,5.7,5.7,5.7,96.97,-446.3,552.53,5.67
+*,Process fiber,L1,47,5.7,5.7,5.7,96.97,-446.3,565.04,19.93
+*,Process fiber,L1,48,5.7,5.7,5.7,96.97,-446.3,575.57,35.7
+*,Process fiber,L1,49,5.7,5.7,5.7,96.97,-446.3,583.96,52.71
+*,Process fiber,L1,50,5.7,5.7,5.7,96.97,-446.3,590.06,70.67
+*,Process fiber,L1,51,5.7,5.7,5.7,96.97,-446.3,593.76,89.27
+*,Process fiber,L1,52,5.7,5.7,5.7,96.97,-446.3,595.0,108.2
+*,Process fiber,L1,53,5.7,5.7,5.7,96.97,-446.3,595.0,722.09
+*,Process fiber,L1,54,5.7,5.7,5.7,96.97,-445.83,593.85,741.02
+*,Process fiber,L1,55,5.7,5.7,5.7,96.97,-444.44,590.42,759.62
+*,Process fiber,L1,56,5.7,5.7,5.7,96.97,-442.14,584.78,777.58
+*,Process fiber,L1,57,5.7,5.7,5.7,96.97,-438.97,577.01,794.59
+*,Process fiber,L1,58,5.7,5.7,5.7,96.97,-435.0,567.25,810.36
+*,Process fiber,L1,59,5.7,5.7,5.7,96.97,-430.28,555.67,824.62
+*,Process fiber,L1,60,5.7,5.7,5.7,96.97,-424.9,542.46,837.13
+*,Process fiber,L1,61,5.7,5.7,5.7,96.97,-418.95,527.86,847.67
+*,Process fiber,L1,62,5.7,5.7,5.7,96.97,-412.53,512.1,856.05
+*,Process fiber,L1,63,5.7,5.7,5.7,96.97,-405.76,495.47,862.15
+*,Process fiber,L1,64,5.7,5.7,5.7,96.97,-398.74,478.24,865.85
+*,Process fiber,L1,65,5.7,5.7,5.7,96.97,-391.6,460.71,867.09
+*,Process fiber,L1,66,5.7,5.7,5.7,96.97,-234.25,74.41,867.09
+*,Process fiber,L1,67,5.7,5.7,5.7,96.97,-227.11,56.88,865.85
+*,Process fiber,L1,68,5.7,5.7,5.7,96.97,-220.09,39.65,862.15
+*,Process fiber,L1,69,5.7,5.7,5.7,96.97,-213.32,23.02,856.05
+*,Process fiber,L1,70,5.7,5.7,5.7,96.97,-206.9,7.26,847.67
+*,Process fiber,L1,71,5.7,5.7,5.7,96.97,-200.95,-7.34,837.13
+*,Process fiber,L1,72,5.7,5.7,5.7,96.97,-195.57,-20.55,824.62
+*,Process fiber,L1,73,5.7,5.7,5.7,96.97,-190.85,-32.13,810.36
+*,Process fiber,L1,74,5.7,5.7,5.7,96.97,-186.88,-41.89,794.59
+*,Process fiber,L1,75,5.7,5.7,5.7,96.97,-183.71,-49.66,777.58
+*,Process fiber,L1,76,5.7,5.7,5.7,96.97,-181.41,-55.3,759.62
+*,Process fiber,L1,77,5.7,5.7,5.7,96.97,-180.02,-58.73,741.02
+*,Process fiber,L1,78,5.7,5.7,5.7,96.97,-179.55,-59.88,722.09
+*,"Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",H2,0,105.02,65.53,17.7,100567.07,506.49,-40.46,606.26
+*,"Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",H2,0,14.7,8.0,7.54,886.7,546.25,-40.46,606.0
+*,"Raking light from -x, 15 deg: SM1T2 coupler (MON2)",MON2,0,31.75,31.75,12.7,1725.09,-257.39,-0.0,69.23
+*,"Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",MON2,0,60.88,50.84,30.5,33207.74,-287.95,0.0,76.28
+*,"Raking light from -y, 30 deg: SM1T2 coupler (MON3)",MON3,0,31.75,31.75,12.7,1725.09,0.0,-134.93,78.48
+*,"Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",MON3,0,60.88,50.84,30.5,33207.74,-0.0,-162.63,93.19
+*,Red Pitaya STEMlab 125-14 Gen 2 (MON10),MON10,0,111.08,75.44,16.78,52044.34,502.6,-141.64,-213.89
+*,Red Pitaya STEMlab 125-14 Gen 2 (MON10),MON10,1,16.5,12.1,1.25,249.56,548.31,-129.75,-216.84
+*,SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos),L3,0,246.27,231.24,141.63,906351.61,21.12,-39.71,420.71
+*,SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos),L3,0,211.18,206.14,145.91,4169142.81,53.53,-40.07,448.06
+*,"SDR-240-24, 24 V control supply [case]",C5,0,127.6,115.55,63.37,858581.24,542.54,-17.76,606.44
+*,"SDR-240-24, 24 V control supply [led]",C5,0,7.4,5.0,1.0,37.0,598.77,3.39,632.33
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,0,48.0,48.0,9.4,21639.44,674.31,120.0,544.0
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,1,7.0,5.0,1.0,35.0,679.51,105.0,525.5
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,2,7.0,5.0,1.0,35.0,679.51,115.0,525.5
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,3,7.0,5.0,1.0,35.0,679.51,125.0,525.5
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,4,7.0,5.0,1.0,35.0,679.51,135.0,525.5
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",H2,5,48.77,48.77,2.28,5423.01,668.47,120.0,544.0
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",H2,0,77.73,44.7,44.7,155311.54,628.47,120.0,544.0
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",H2,1,40.75,8.0,2.0,652.02,644.95,120.0,567.35
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",H2,2,40.75,8.0,2.0,652.02,644.95,120.0,520.65
+*,"SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",H2,0,40.0,20.0,0.5,400.0,678.86,120.0,554.0
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,0,48.0,48.0,9.4,21639.44,674.31,185.0,544.0
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,1,7.0,5.0,1.0,35.0,679.51,170.0,525.5
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,2,7.0,5.0,1.0,35.0,679.51,180.0,525.5
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,3,7.0,5.0,1.0,35.0,679.51,190.0,525.5
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,4,7.0,5.0,1.0,35.0,679.51,200.0,525.5
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",H5,5,48.77,48.77,2.28,5423.01,668.47,185.0,544.0
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [case]",H5,0,77.73,44.7,44.7,155311.54,628.47,185.0,544.0
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [case]",H5,1,40.75,8.0,2.0,652.02,644.95,185.0,567.35
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [case]",H5,2,40.75,8.0,2.0,652.02,644.95,185.0,520.65
+*,"SOLO SL4848-VR-D, zone 2 (block) (door) [display]",H5,0,40.0,20.0,0.5,400.0,678.86,185.0,554.0
+*,SSR zone 1: Crydom D1D20 on heat sink [cover],H2,0,41.3,40.5,4.52,7560.38,581.82,-9.01,298.0
+*,SSR zone 1: Crydom D1D20 on heat sink [sink],H2,0,81.0,80.0,45.0,135172.8,521.48,-9.01,298.0
+*,SSR zone 1: Crydom D1D20 on heat sink [sink],H2,1,88.1,37.0,6.5,21122.93,478.24,-9.01,298.0
+*,SSR zone 1: Crydom D1D20 on heat sink [ssr],H2,0,57.3,44.5,18.08,46101.29,570.52,-9.01,298.0
+*,SSR zone 2: Crydom D1D20 on heat sink [cover],H5,0,41.3,40.5,4.52,7560.38,581.82,36.99,298.0
+*,SSR zone 2: Crydom D1D20 on heat sink [sink],H5,0,81.0,80.0,45.0,135172.8,521.48,36.99,298.0
+*,SSR zone 2: Crydom D1D20 on heat sink [sink],H5,1,88.1,37.0,6.5,21122.93,478.24,36.99,298.0
+*,SSR zone 2: Crydom D1D20 on heat sink [ssr],H5,0,57.3,44.5,18.08,46101.29,570.52,36.99,298.0
+*,"Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",E1,0,407.06,305.23,224.51,885049.24,-28.37,44.82,25.2
+*,Scan-head flange plate (MK-09),MK-09,0,301.83,126.72,12.0,388426.11,-63.15,19.14,417.01
+*,"Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",MK-27,0,135.0,36.52,13.65,27332.08,0.0,-37.35,9.39
+*,Slot nozzle 45 x 4 mm (MK-11),MK-11,0,55.0,25.0,10.0,8458.22,-0.0,-37.1,4.0
+*,Stage shield (MK-12),MK-12,0,216.8,31.29,10.92,7848.98,11.27,79.1,-41.34
+*,Stage shield (MK-12),MK-12,1,216.8,50.0,0.91,7362.26,12.95,111.78,-23.25
+*,Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b),L9b,0,71.02,49.85,22.7,62091.02,-99.96,-36.47,47.77
+*,Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b),L9b,1,50.8,30.48,30.48,9490.44,-72.02,-26.21,27.74
+*,Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b),L9b,2,26.0,26.0,3.81,299.24,-48.76,-17.75,16.2
+*,Substrate 112 x 51 x 6 (MK-26),MK-26,0,112.0,51.0,6.0,33944.92,0.0,8.5,-3.0
+*,Substrate disc Ø24.8 x 6 (MK-29),MK-29,0,24.8,24.8,6.0,2834.39,-0.0,-0.0,-3.01
+*,Substrate disc Ø39.8 x 6 (MK-05),MK-05,0,39.8,39.8,6.0,7368.73,-0.0,-0.0,-3.01
+*,"Vibration motor weight, swept disc Ø18 x 7.2 (clearance)",M3,0,18.0,18.0,7.2,1832.18,37.5,28.69,46.7
+*,"Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",M3,0,37.47,20.4,18.0,8023.12,37.5,43.39,46.27
+*,"Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",L9,0,140.01,80.01,80.0,491188.73,-0.0,-0.0,33.04
+*,"Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",MK-24,0,136.0,91.0,40.01,251949.22,-2.73,8.5,-19.99
+*,"Well block, Ø40.00 bore (MK-03)",MK-03,0,80.0,80.0,40.0,190815.61,-1.19,0.0,-19.99
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W",H1,0,20.0,6.0,6.0,565.49,-30.5,-30.0,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W",H1,1,20.0,6.0,6.0,565.49,-30.5,-15.0,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W",H1,2,20.0,6.0,6.0,565.49,-30.5,15.0,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W",H1,3,20.0,6.0,6.0,565.49,-30.5,30.0,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",H1,0,20.0,6.0,6.0,565.49,-58.5,-27.05,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",H1,1,20.0,6.0,6.0,565.49,58.5,-27.05,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",H1,2,20.0,6.0,6.0,565.49,-58.5,44.05,-20.0
+*,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",H1,3,20.0,6.0,6.0,565.49,58.5,44.05,-20.0
+*,"Well-block thermocouple, 1/16 in. type K (MON6)",MON6,0,21.0,1.58,1.58,41.17,-35.5,-0.0,-8.0
+*,"Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)",L8b,0,100.0,100.0,5.0,39269.91,0.0,-6.5,170.23
+*,"Window, Ø50.8 x 9.53 fused silica, 1064 V-coat",L8,0,50.8,50.8,9.53,19315.69,-0.0,-21.0,262.2
+*,X-LSM carriage,M1c,0,7.65,7.63,5.5,251.44,61.55,91.06,-42.63
+*,X-LSM carriage,M1c,1,7.63,7.61,5.5,251.39,61.55,120.95,-42.63
+*,X-LSM carriage,M1c,2,7.64,7.62,5.5,251.45,17.25,120.95,-42.63
+*,X-LSM carriage,M1c,3,19.05,10.16,3.3,578.81,60.45,106.0,-42.03
+*,X-LSM carriage,M1c,4,48.3,44.0,3.71,6821.54,39.3,106.0,-33.58
+*,X-LSM carriage,M1c,5,38.8,35.0,13.5,13106.74,39.49,106.0,-41.55
+*,X-LSM carriage,M1c,6,5.48,5.46,2.0,39.0,27.5,96.0,-32.95
+*,X-LSM carriage,M1c,7,5.48,5.47,2.0,38.95,27.5,116.0,-32.95
+*,X-LSM carriage,M1c,8,5.46,5.46,2.0,38.99,47.5,96.0,-32.95
+*,X-LSM carriage,M1c,9,5.48,5.46,2.0,38.99,47.5,116.0,-32.95
+*,X-LSM carriage,M1c,10,7.65,7.61,5.5,251.5,17.25,91.05,-42.63
+*,X-LSM carriage,M1c,11,4.48,4.47,1.5,21.1,62.78,98.37,-42.03
+*,X-LSM carriage,M1c,12,4.5,4.47,1.5,21.11,62.78,113.63,-42.03
+*,X-VSR20A platform,M2,0,64.0,64.0,46.0,17105.93,0.0,0.0,-154.6
+*,X-VSR20A platform,M2,1,5.48,5.47,3.0,57.16,-24.4,4.8,-126.36
+*,X-VSR20A platform,M2,2,5.48,5.48,3.0,57.09,24.4,4.8,-126.36
+*,X-VSR20A platform,M2,3,5.48,5.46,3.0,57.1,24.4,-4.8,-126.36
+*,X-VSR20A platform,M2,4,5.48,5.47,3.0,57.13,4.8,-24.4,-126.36
+*,X-VSR20A platform,M2,5,5.5,5.46,3.0,57.1,-4.8,-24.4,-126.36
+*,X-VSR20A platform,M2,6,5.46,5.46,3.0,57.1,-24.4,-4.8,-126.36
+*,X-VSR20A platform,M2,7,64.75,64.73,7.08,25661.89,-0.01,0.2,-128.18
+*,X-VSR20A platform,M2,8,4.48,4.48,2.5,34.21,-16.75,28.8,-126.13
+*,X-VSR20A platform,M2,9,4.48,4.48,2.5,34.2,28.8,16.75,-126.13
+*,X-VSR20A platform,M2,10,4.48,4.48,2.5,34.23,16.75,-28.8,-126.13
+*,X-VSR20A platform,M2,11,4.49,4.47,2.5,34.21,-28.8,-16.75,-126.13
+*,Zaber PS14S-48V37 supply (C5) [LED],C5,0,5.8,1.3,0.4,3.02,-158.0,-337.5,-231.5
+*,Zaber PS14S-48V37 supply (C5) [body],C5,0,179.01,65.05,40.07,454491.58,-219.14,-319.51,-251.07
+*,Zaber X-LSM100B-E03 recoater stage,M1c,0,26.59,26.59,17.04,3180.61,-76.5,82.01,-28.69
+*,Zaber X-LSM100B-E03 recoater stage,M1c,1,24.0,20.0,20.0,9523.79,-92.8,82.0,-28.7
+*,Zaber X-LSM100B-E03 recoater stage,M1c,2,20.0,20.0,9.0,3571.08,-109.3,82.0,-28.69
+*,Zaber X-LSM100B-E03 recoater stage,M1c,3,20.0,20.0,13.5,4734.68,-122.92,81.63,-28.69
+*,Zaber X-LSM100B-E03 recoater stage,M1c,4,12.0,7.8,3.0,248.56,-108.7,93.44,-28.7
+*,Zaber X-LSM100B-E03 recoater stage,M1c,5,20.07,20.07,3.0,1193.2,-115.3,82.0,-28.69
+*,Zaber X-LSM100B-E03 recoater stage,M1c,6,65.8,45.37,20.28,52513.74,-103.32,113.72,-28.74
+*,Zaber X-LSM100B-E03 recoater stage,M1c,7,65.07,20.49,4.05,4493.49,-71.79,94.19,-28.78
+*,Zaber X-LSM100B-E03 recoater stage,M1c,8,3.78,3.78,2.0,22.52,-72.3,61.5,-24.87
+*,Zaber X-LSM100B-E03 recoater stage,M1c,9,3.79,3.78,2.0,22.52,-72.3,61.5,-36.56
+*,Zaber X-LSM100B-E03 recoater stage,M1c,10,152.0,45.0,16.81,39763.22,6.25,82.0,-34.01
+*,Zaber X-LSM100B-E03 recoater stage,M1c,11,3.78,3.78,2.0,22.52,87.2,61.5,-24.86
+*,Zaber X-LSM100B-E03 recoater stage,M1c,12,3.79,3.78,2.0,22.52,87.2,61.5,-36.57
+*,Zaber X-LSM100B-E03 recoater stage,M1c,13,44.66,20.3,8.36,6559.52,86.24,81.87,-29.06
+*,Zaber X-LSM100B-E03 recoater stage,M1c,14,3.78,3.78,2.0,22.52,87.2,102.5,-24.86
+*,Zaber X-LSM100B-E03 recoater stage,M1c,15,3.79,3.78,2.0,22.52,87.2,102.5,-36.57
+*,Zaber X-LSM100B-E03 recoater stage,M1c,16,150.62,9.51,9.5,2266.1,-22.88,82.0,-28.69
+*,Zaber X-LSM150B-E03 recoater stage,M1d,0,26.59,26.59,17.04,3180.61,-100.65,106.01,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,1,24.0,20.0,20.0,9523.79,-116.95,106.0,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,2,20.0,20.0,9.0,3571.08,-133.45,106.0,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,3,20.0,20.0,13.5,4734.68,-147.07,105.63,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,4,12.0,7.8,3.0,248.56,-132.85,117.44,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,5,20.07,20.07,3.0,1193.2,-139.45,106.0,-42.03
+*,Zaber X-LSM150B-E03 recoater stage,M1d,6,65.8,45.37,20.28,52513.74,-127.47,137.72,-42.08
+*,Zaber X-LSM150B-E03 recoater stage,M1d,7,65.07,20.49,4.05,4493.49,-95.94,118.19,-42.12
+*,Zaber X-LSM150B-E03 recoater stage,M1d,8,3.78,3.78,2.0,22.52,-96.45,85.5,-38.2
+*,Zaber X-LSM150B-E03 recoater stage,M1d,9,3.79,3.78,2.0,22.52,-96.45,85.5,-49.9
+*,Zaber X-LSM150B-E03 recoater stage,M1d,10,202.8,45.0,16.83,53199.41,7.27,106.0,-47.35
+*,Zaber X-LSM150B-E03 recoater stage,M1d,11,3.78,3.78,2.0,22.52,113.85,85.5,-38.2
+*,Zaber X-LSM150B-E03 recoater stage,M1d,12,3.79,3.78,2.0,22.52,113.85,85.5,-49.9
+*,Zaber X-LSM150B-E03 recoater stage,M1d,13,44.66,20.3,8.36,6559.52,112.89,105.87,-42.39
+*,Zaber X-LSM150B-E03 recoater stage,M1d,14,3.78,3.78,2.0,22.52,113.85,126.5,-38.2
+*,Zaber X-LSM150B-E03 recoater stage,M1d,15,3.79,3.78,2.0,22.52,113.85,126.5,-49.9
+*,Zaber X-LSM150B-E03 recoater stage,M1d,16,201.43,9.51,9.5,2692.34,-26.38,106.0,-42.03
+*,Zaber X-VSR20A-E01 piston stage,M2,0,122.14,94.79,78.67,243571.54,-2.18,6.36,-184.29
+*,hurrySCAN 45 deg input-mirror block (fitted to listing photos),L3,0,121.98,87.53,79.87,364339.62,-169.8,-59.47,388.53
+*,hurrySCAN input mirror (in the block),L3,0,38.0,38.0,6.0,6804.69,-181.67,-59.88,379.17
+*,"hurrySCAN input plate (Ø48.7 port, facing up)",L3,0,153.34,82.98,7.3,74615.99,-139.08,-57.79,427.42
+*,hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos),L3,0,80.0,54.0,6.01,19139.81,-72.13,-59.88,378.58
+*,hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos),L3,1,55.5,55.5,35.4,52268.27,-93.13,-59.88,381.29
+*,"hurrySCAN push-ins: AIR, nickel hex and straight push-in",L3,0,13.86,12.0,7.0,872.95,-48.85,-35.38,534.79
+*,"hurrySCAN push-ins: AIR, nickel hex and straight push-in",L3,1,15.0,12.0,12.0,1696.46,-48.85,-35.38,545.79
+*,"hurrySCAN push-ins: WATER in and out, brass bodies",L3,0,16.0,12.0,12.0,1809.56,-48.85,14.27,539.29
+*,"hurrySCAN push-ins: WATER in and out, brass bodies",L3,1,16.0,12.0,12.0,1809.56,-48.85,-16.38,539.29
+*,"hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",L3,0,53.04,12.54,7.0,2828.24,-60.29,-0.88,499.39
+*,"hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",L3,1,30.81,12.54,7.0,1438.66,-60.14,-0.88,452.19
+*,hurrySCAN turret's lens cell,L3,0,38.1,32.0,32.0,10413.44,-121.6,-59.88,381.29
+*,"Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)",MK-29,0,60.0,58.4,52.29,38082.48,-0.78,0.0,-24.59

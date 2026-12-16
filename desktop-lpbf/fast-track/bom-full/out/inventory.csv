@@ -1,11 +1,11 @@
 area,pid,name,sub,group,builds,in_FT-0,solids_FT-0,in_FT-1,solids_FT-1,in_FT-1V,solids_FT-1V,solids_sizes
-bed-recoater,H1,"Plate heater, 1 x Ø6 x 20, 50 W, on the axis (Ø25)",cassette,piston,FT-1/d25,0,0,1,1,0,0,
+bed-recoater,H1,"Plate heater, 1 x Ø6 x 20, 50 W, on the axis (Ø25)",cassette,piston,FT-1/d25,0,0,1,1,0,0,1 x 20x6x6
 bed-recoater,H1,"Plate heater: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), along the grooves and down the rod to the potted plug",cassette,piston,FT-1/d25,0,0,1,4,0,0,2 x 22.5x2x2; 2 x 41x3x3
-bed-recoater,H1,"Plate heaters, 2 x Ø6 x 20, 50 W",cassette,piston,FT-0 FT-1/d40 FT-1V,1,2,1,2,1,2,
-bed-recoater,H1,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",cassette,piston,FT-1/t3,0,0,1,4,0,0,
+bed-recoater,H1,"Plate heaters, 2 x Ø6 x 20, 50 W",cassette,piston,FT-0 FT-1/d40 FT-1V,1,2,1,2,1,2,2 x 20x6x6
+bed-recoater,H1,"Plate heaters, 4 x Ø6 x 20, 50 W (T3)",cassette,piston,FT-1/t3,0,0,1,4,0,0,4 x 20x6x6
 bed-recoater,H1,"Plate heaters: leads (KT-CP0013: 2 each, Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), along the grooves and down the rod to the potted plug",cassette,piston,FT-0 FT-1/d40 FT-1/t3 FT-1V,1,8,1,56,1,8,22 x 2x2x2; 16 x 2x2x1.5; 4 x 28x4x3; 4 x 34x4x3; 4 x 61.5x6.5x2; 3 x 57.5x2x2; 1 x 2.5x2x2; 1 x 3x2x2; 1 x 58x2x2
-bed-recoater,H1,"Well-block heaters, 4 x Ø6 x 20, 50 W",cassette,,FT-1/d25 FT-1/d40 FT-1V,0,0,1,4,1,4,
-bed-recoater,H1,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",cassette,,FT-1/t3,0,0,1,4,0,0,
+bed-recoater,H1,"Well-block heaters, 4 x Ø6 x 20, 50 W",cassette,,FT-1/d25 FT-1/d40 FT-1V,0,0,1,4,1,4,4 x 20x6x6
+bed-recoater,H1,"Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)",cassette,,FT-1/t3,0,0,1,4,0,0,4 x 20x6x6
 bed-recoater,H1,"Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices",cassette,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,514,1,770,241 x 2x2x2; 54 x 3x3x3; 43 x 3x3x2; 18 x 4x2x2; 13 x 2.5x2x2; 8 x 4x3x3; 4 x 2x2x1.5; 3 x 3x2x2; 3 x 5x2x2; 3 x 14x2x2; 3 x 28x2x2; 2 x 3x3x1.5; 2 x 12x2x2; 1 x 3.5x3x3; 1 x 6x2x2; 1 x 40x9.5x3.5
 bed-recoater,H4,"Fiberglass rope wiper, round the T3 plate",cassette,piston,FT-1/t3,0,0,1,1,0,0,1 x 112x51x3
 bed-recoater,H4,"Fiberglass rope wiper, Ø25",cassette,piston,FT-1/d25,0,0,1,1,0,0,1 x 25x25x3
@@ -13,32 +13,32 @@ bed-recoater,H4,Fibreglass rope wiper,cassette,piston,FT-0 FT-1/d40 FT-1V,1,1,1,
 bed-recoater,H4,Macor standoffs under the T3 well block (4),cassette,,FT-1/t3,0,0,1,4,0,0,4 x 12.5x8x8
 bed-recoater,H4,Macor standoffs under the well block (4),cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,4,1,4,1,4,4 x 12.5x8x8
 bed-recoater,M1c,"Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",recoater,,FT-1V,0,0,0,0,1,6,2 x 3x3x2; 1 x 11x10x9.5; 1 x 12x11x7.5; 1 x 13x12x8.5; 1 x 15x15x15
-bed-recoater,M1c,Zaber X-LSM100B-E03 recoater stage,recoater,,FT-1V,0,0,0,0,1,17,
+bed-recoater,M1c,Zaber X-LSM100B-E03 recoater stage,recoater,,FT-1V,0,0,0,0,1,17,6 x 4x4x2; 1 x 12x8x3; 1 x 20x20x3; 1 x 20x20x9; 1 x 20x20x13.5; 1 x 24x20x20; 1 x 26.5x26.5x17; 1 x 44.5x20.5x8.5; 1 x 65x20.5x4; 1 x 66x45.5x20.5; 1 x 150.5x9.5x9.5; 1 x 152x45x17
 bed-recoater,M1d,"Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101)",recoater,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 78.5x37.5x4.5
-bed-recoater,M1d,X-LSM carriage,recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,13,1,13,
+bed-recoater,M1d,X-LSM carriage,recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,13,1,13,4 x 5.5x5.5x2; 4 x 7.5x7.5x5.5; 2 x 4.5x4.5x1.5; 1 x 19x10x3.5; 1 x 39x35x13.5; 1 x 48.5x44x3.5
 bed-recoater,M1d,"Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",recoater,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,6,0,0,2 x 3x3x2; 1 x 11x10x9.5; 1 x 12x11x7.5; 1 x 13x12x8.5; 1 x 15x15x15
-bed-recoater,M1d,Zaber X-LSM150B-E03 recoater stage,recoater,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,17,0,0,
+bed-recoater,M1d,Zaber X-LSM150B-E03 recoater stage,recoater,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,17,0,0,6 x 4x4x2; 1 x 12x8x3; 1 x 20x20x3; 1 x 20x20x9; 1 x 20x20x13.5; 1 x 24x20x20; 1 x 26.5x26.5x17; 1 x 44.5x20.5x8.5; 1 x 65x20.5x4; 1 x 66x45.5x20.5; 1 x 201.5x9.5x9.5; 1 x 203x45x17
 bed-recoater,M2,X-VSR20A M8 cable: X-USBDC to the PC,drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 36x10.5x10.5; 1 x 151.5x66.5x37
-bed-recoater,M2,X-VSR20A platform,drive,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,12,1,12,
+bed-recoater,M2,X-VSR20A platform,drive,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,12,1,12,6 x 5.5x5.5x3; 4 x 4.5x4.5x2.5; 1 x 64x64x46; 1 x 65x64.5x7
 bed-recoater,M2,X-VSR20A power plug and 48 V cable (PS14S-48V37),drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 18.5x15x10; 1 x 179x72x38
 bed-recoater,M2,"Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,6,1,6,2 x 3x3x2; 1 x 11x10x9.5; 1 x 12x11x6.5; 1 x 13x12x8.5; 1 x 15x15x15
-bed-recoater,M2,Zaber X-VSR20A-E01 piston stage,drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+bed-recoater,M2,Zaber X-VSR20A-E01 piston stage,drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 122x95x78.5
 bed-recoater,M3,"Silicone-cord blade, 3 mm, 46 long",recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,1,1,1,1 x 46x3x3
 bed-recoater,M3,"Silicone-cord blade, 3 mm, 57 long",recoater,recoater,FT-1/t3,0,0,1,1,0,0,1 x 57x3x3
 bed-recoater,M3,"Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 275x130x107
 bed-recoater,M3,"Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,3,1,3,2 x 28x25x4.5; 1 x 25x16x4
-bed-recoater,M3,"Vibration motor weight, swept disc Ø18 x 7.2 (clearance)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
-bed-recoater,M3,"Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
-bed-recoater,M4,"FT-0 spreader bar, 48 mm, ground edge, parked (M4)",cassette,,FT-0,1,1,0,0,0,0,
+bed-recoater,M3,"Vibration motor weight, swept disc Ø18 x 7.2 (clearance)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 18x18x7
+bed-recoater,M3,"Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 37.5x20.5x18
+bed-recoater,M4,"FT-0 spreader bar, 48 mm, ground edge, parked (M4)",cassette,,FT-0,1,1,0,0,0,0,1 x 48x30x12
 bed-recoater,MK-01,"Deck clamp cups on the front panel studs (2, our turned 6061)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,2,1,2,0,0,2 x 30x30x5.5
-bed-recoater,MK-01,"Deck plate for the cube, 245 x 245 (MK-01)",cassette,,FT-1V,0,0,0,0,1,1,
-bed-recoater,MK-01,"Deck plate, 306 x 245 (MK-01)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S1 S2,1,1,1,1,1,1,
+bed-recoater,MK-01,"Deck plate for the cube, 245 x 245 (MK-01)",cassette,,FT-1V,0,0,0,0,1,1,1 x 340x340x10
+bed-recoater,MK-01,"Deck plate, 306 x 245 (MK-01)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S1 S2,1,1,1,1,1,1,1 x 316.5x258x10
 bed-recoater,MK-01,"Stud nuts, 3/8-16 (2)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,2,1,2,0,0,1 x 16x16x8.5; 1 x 16.5x15.5x8.5
-bed-recoater,MK-03,"Well block, Ø40.00 bore (MK-03)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,
-bed-recoater,MK-04,Heater plate Ø39.8 x 24 (MK-04),cassette,piston,FT-0 FT-1/d40 FT-1V,1,1,1,1,1,1,
-bed-recoater,MK-05,Substrate disc Ø39.8 x 6 (MK-05),cassette,piston,FT-0 FT-1/d40 FT-1V,1,1,1,1,1,1,
-bed-recoater,MK-06,Piston rod (MK-06),drive,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,
-bed-recoater,MK-06,"Piston rod, long, for the cube (MK-06)",drive,piston,FT-1V,0,0,0,0,1,1,
+bed-recoater,MK-03,"Well block, Ø40.00 bore (MK-03)",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 80x80x40
+bed-recoater,MK-04,Heater plate Ø39.8 x 24 (MK-04),cassette,piston,FT-0 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 40x40x24.5
+bed-recoater,MK-05,Substrate disc Ø39.8 x 6 (MK-05),cassette,piston,FT-0 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 40x40x6
+bed-recoater,MK-06,Piston rod (MK-06),drive,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 84.5x13x12.5
+bed-recoater,MK-06,"Piston rod, long, for the cube (MK-06)",drive,piston,FT-1V,0,0,0,0,1,1,1 x 98x13x12.5
 bed-recoater,MK-06,"Potted lead plug, vacuum epoxy (MK-06)",drive,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 15x11x11
 bed-recoater,MK-07,"Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",drive,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,2 x 17x17x2; 1 x 48.5x48.5x1.5
 bed-recoater,MK-07,Gland screws M5 x 25 with bonded seals (4),drive,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,4,1,4,1,4,4 x 8.5x8.5x5
@@ -49,20 +49,20 @@ bed-recoater,MK-08,Carriage bracket and arm (MK-08),recoater,recoater,FT-1/d25 F
 bed-recoater,MK-08,Cord clamp (MK-08),recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,1,1,1,1 x 46x11.5x4
 bed-recoater,MK-08,"Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,2,1,2,2 x 4.5x3.5x3.5
 bed-recoater,MK-08,"Hopper rivets, 4 x 3/32 in. blind (MK-08)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,4,1,4,4 x 5x5x4.5
-bed-recoater,MK-08,"Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,2,1,2,
-bed-recoater,MK-12,Stage shield (MK-12),recoater,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,
+bed-recoater,MK-08,"Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",recoater,recoater,FT-1/d25 FT-1/d40 FT-1V,0,0,1,2,1,2,1 x 46x35x9; 1 x 48x35x21.5
+bed-recoater,MK-12,Stage shield (MK-12),recoater,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 217x31.5x11; 1 x 217x50x1
 bed-recoater,MK-15,"Bracket-plate screws to the base rails, M6 (4)",drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,4 x 10x10x6
 bed-recoater,MK-15,Piston-stage bracket plate and riser (MK-15),drive,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 64x64x20; 1 x 296.5x180x10
 bed-recoater,MK-15,Rod clamp screw M4,drive,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 7x7x4
 bed-recoater,MK-15,"Rod-end block: clamp, lead pocket, AE face (MK-15)",drive,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 64x56x55.5
-bed-recoater,MK-16,Overflow cup (MK-16),cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,
+bed-recoater,MK-16,Overflow cup (MK-16),cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 49.5x21.5x10.5
 bed-recoater,MK-17,FT-0 lead terminal bracket (MK-17),drive,,FT-0,1,1,0,0,0,0,1 x 65.5x40x22.5
-bed-recoater,MK-17,FT-0 rod collar (MK-17),cassette,,FT-0,1,1,0,0,0,0,
-bed-recoater,MK-24,"Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",cassette,,FT-1/t3,0,0,1,1,0,0,
+bed-recoater,MK-17,FT-0 rod collar (MK-17),cassette,,FT-0,1,1,0,0,0,0,1 x 30.5x28.5x10.5
+bed-recoater,MK-24,"Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",cassette,,FT-1/t3,0,0,1,1,0,0,1 x 136x91x40
 bed-recoater,MK-25,"Dowel pins Ø4 x 8, heater plate to substrate (2)",cassette,piston,FT-1/t3,0,0,1,2,0,0,2 x 7x4x4
 bed-recoater,MK-25,Heater plate 112 x 51 x 24 (MK-25),cassette,piston,FT-1/t3,0,0,1,1,0,0,1 x 112x51x24.5
 bed-recoater,MK-25,"Substrate screws, M3 x 25 socket head from below (4)",cassette,piston,FT-1/t3,0,0,1,4,0,0,4 x 5.5x5.5x3
-bed-recoater,MK-26,Substrate 112 x 51 x 6 (MK-26),cassette,piston,FT-1/t3,0,0,1,1,0,0,
+bed-recoater,MK-26,Substrate 112 x 51 x 6 (MK-26),cassette,piston,FT-1/t3,0,0,1,1,0,0,1 x 112x51x6
 bed-recoater,MK-28,"Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",recoater,recoater,FT-1/t3,0,0,1,3,0,0,2 x 7.5x5.5x5.5; 1 x 13x5.5x5.5
 bed-recoater,MK-28,"Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",recoater,recoater,FT-1/t3,0,0,1,4,0,0,4 x 9x5.5x5.5
 bed-recoater,MK-28,Carriage bracket and arm (MK-28),recoater,recoater,FT-1/t3,0,0,1,2,0,0,1 x 54x16x8; 1 x 130x40.5x40
@@ -70,74 +70,74 @@ bed-recoater,MK-28,Cord clamp (MK-28),recoater,recoater,FT-1/t3,0,0,1,1,0,0,1 x 
 bed-recoater,MK-28,"Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",recoater,recoater,FT-1/t3,0,0,1,2,0,0,2 x 4.5x3.5x3.5
 bed-recoater,MK-28,"Hopper rivets, 4 x 3/32 in. blind (MK-28)",recoater,recoater,FT-1/t3,0,0,1,4,0,0,4 x 5x5x4.5
 bed-recoater,MK-28,"Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",recoater,recoater,FT-1/t3,0,0,1,2,0,0,1 x 95x57x12; 1 x 95.5x60x32.5
-bed-recoater,MK-29,Heater plate Ø24.8 x 24 (MK-29),cassette,piston,FT-1/d25,0,0,1,1,0,0,
+bed-recoater,MK-29,Heater plate Ø24.8 x 24 (MK-29),cassette,piston,FT-1/d25,0,0,1,1,0,0,1 x 25.5x25x25
 bed-recoater,MK-29,"Hopper outlet insert, 30 mm (MK-29)",recoater,recoater,FT-1/d25,0,0,1,2,0,0,2 x 18x7x7
-bed-recoater,MK-29,Substrate disc Ø24.8 x 6 (MK-29),cassette,piston,FT-1/d25,0,0,1,1,0,0,
-bed-recoater,MK-29,"Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)",cassette,,FT-1/d25,0,0,1,1,0,0,
-bed-recoater,MK-30,"Overflow cup, T3 (MK-30)",cassette,,FT-1/t3,0,0,1,1,0,0,
+bed-recoater,MK-29,Substrate disc Ø24.8 x 6 (MK-29),cassette,piston,FT-1/d25,0,0,1,1,0,0,1 x 25x25x6
+bed-recoater,MK-29,"Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)",cassette,,FT-1/d25,0,0,1,1,0,0,1 x 60x58.5x52.5
+bed-recoater,MK-30,"Overflow cup, T3 (MK-30)",cassette,,FT-1/t3,0,0,1,1,0,0,1 x 61x21.5x10.5
 electrical,C1,"Mains cord to the PC (IEC C13, 18 AWG)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,3,1,3,1,3,1 x 59x17.5x7.5; 1 x 98x7.5x7.5; 1 x 229.5x7.5x7.5
 electrical,C1,PC mains plug (IEC C13),electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,1 x 18x14x14; 1 x 31x30x22
-electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,36,1,36,1,36,
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
-electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,31,1,31,1,31,
+electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,36,1,36,1,36,17 x 319x3x0; 4 x 13.5x6x1; 3 x 10.5x3x0; 3 x 152.5x3x0; 3 x 183x3x0; 1 x 15x5.5x1; 1 x 16x14x3; 1 x 17.5x6.5x1; 1 x 31x24.5x13; 1 x 132x36x1; 1 x 324.5x284.5x159.5
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [diagnostic light],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 6x6x3
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 128x32.5x2.5
+electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [power button, logo]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,1 x 11.5x11.5x3; 1 x 34x11x0
+electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,31,1,31,1,31,4 x 13.5x13x6; 3 x 6.5x6.5x2; 3 x 20x8.5x0.5; 3 x 105x18x1; 2 x 7.5x4x2; 2 x 10x10x7; 1 x 4.5x4.5x0.5; 1 x 8x4x2; 1 x 8x7x5; 1 x 11x11x3.5; 1 x 15x8x5.5; 1 x 17.5x8x6.5; 1 x 18x6x4; 1 x 18x16x14; 1 x 19x10.5x0; 1 x 36x14.5x0; 1 x 72.5x28x11; 1 x 83x10.5x1; 1 x 88.5x5x2; 1 x 325x177.5x1
 electrical,C1,"PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,27,1,27,1,27,7 x 11.5x11x2; 4 x 12x12x2; 3 x 13.5x6x1; 3 x 13.5x13x6; 1 x 6.5x6x0.5; 1 x 9x8x3.5; 1 x 11x7x1; 1 x 11.5x5.5x4; 1 x 12x7x7; 1 x 12x8x6; 1 x 14x7x1; 1 x 130.5x3.5x0.5; 1 x 130.5x4x1; 1 x 330.5x172x14.5
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,8,1,8,1,8,
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 contacts],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,8,1,8,1,8,8 x 10x2.5x0.5
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,2 x 3x2x0.5
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [service tag],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 61x12.5x0
+electrical,C1,PC with the RTC4: tower (Dell Pro Tower QCT1250) [supply face],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 72.5x70.5x1
 electrical,C2,Ethernet plug at the PC,electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 16x13x13; 1 x 22x14x11.5
 electrical,C2,"Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,5,1,5,1,5,1 x 6x6x5; 1 x 7x6x6; 1 x 41.5x13.5x6; 1 x 71x6x6; 1 x 108.5x6x6
-electrical,C2,"HDR-60-5, 5 V for the Pi node [body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-electrical,C2,"HDR-60-5, 5 V for the Pi node [led]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
+electrical,C2,"HDR-60-5, 5 V for the Pi node [body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 90.5x54.5x53
+electrical,C2,"HDR-60-5, 5 V for the Pi node [led]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 3x3x1
 electrical,C2,"HDR-60-5, 5 V for the Pi node [screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,6,1,6,1,6,6 x 5x5x2
-electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,
+electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 65x56.5x1.5; 1 x 65.5x57.5x1.5
 electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,5,1,5,1,5,3 x 15x10x8; 2 x 21.5x10x8
 electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,76,1,76,1,76,24 x 2.5x2.5x0.5; 24 x 3.5x1x1; 8 x 5x2.5x2.5; 8 x 11x6x5; 4 x 4.5x4.5x2; 4 x 10x3x3; 2 x 24x18x14.5; 1 x 24x16x15.5; 1 x 49x25x10
 electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,3 x 9.5x2.5x2.5
-electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,9,1,9,1,9,
+electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,9,1,9,1,9,3 x 51x5x2.5; 2 x 7.5x5x2.5; 2 x 51.5x8.5x5; 1 x 5x2.5x2.5; 1 x 6x5x2.5
 electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,214,1,214,1,214,80 x 5x0.5x0.5; 80 x 10x0.5x0.5; 40 x 8.5x0.5x0.5; 14 x 11x0.5x0.5
-electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [board],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
+electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 85x56x1.5
+electrical,C2,"Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 86x69.5x3
+electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [board],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 71.5x68x1.5
 electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier screws],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,4 x 6x6x1; 4 x 8x2.5x2.5
-electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,
-electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
-electrical,C3,"16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [isolation module, DIP switch]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,
+electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,3,1,3,1,3,2 x 90x38x5; 1 x 87x64.5x22.5
+electrical,C3,16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [components],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,2 x 10x6x1.5; 2 x 11x6.5x6.5; 1 x 7x7x4.5; 1 x 8.5x7.5x5; 1 x 26x4.5x2; 1 x 38x4.5x2
+electrical,C3,"16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [isolation module, DIP switch]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 16x16x4; 1 x 16.5x9.5x5
 electrical,C3,"16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [terminal headers, terminal plugs]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,6,1,6,1,6,2 x 40.5x12x8; 2 x 40.5x15.5x9.5; 1 x 20x15.5x9.5; 1 x 20.5x12x8
 electrical,C3,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [feet]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 67.5x12x5
-electrical,C3,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
+electrical,C3,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 87.5x85.5x6
 electrical,C3,"Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,48,1,48,1,48,48 x 3.5x3.5x2
-electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
-electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [bases],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
-electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,
-electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [levers],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
-electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [relays],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,
+electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [LEDs],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 3x3x1.5
+electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [bases],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 95x83x6
+electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,2 x 97.5x90x2
+electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [levers],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 14x7x5
+electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [relays],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,8,1,8,1,8,8 x 26.5x15x5
 electrical,C3,Pi output relays (8 x PLC-RSC-24DC/21) [terminal screws],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,40,1,40,1,40,40 x 3.5x3.5x1
 electrical,C3,"USB-RS485 adapter [carrier, dongle]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 53x23.5x14.5; 1 x 90x30x3
 electrical,C3,USB-RS485 adapter [terminals],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 12.5x11x9
 electrical,C3,USB-RS485 adapter [usb],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 13x12x4.5
-electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [LEDs]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,
-electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [bases]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,
-electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,
-electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [levers]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,
-electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [relays]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,
+electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [LEDs]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 3x3x1.5
+electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [bases]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 95x83x6
+electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 97.5x90x2
+electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [levers]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 14x7x5
+electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [relays]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 26.5x15x5
 electrical,C4,"K3, K4: PLC-RSC-24DC/21 relays [terminal screws]",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,10,1,10,1,10,10 x 3.5x3.5x1
-electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,
-electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 11x6x5; 1 x 90x54.5x35
+electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 3x3x1
 electrical,C5,"DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,4 x 5x5x2
 electrical,C5,"SDR-240-24, 24 V control supply [bracket]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 84.5x54x10
-electrical,C5,"SDR-240-24, 24 V control supply [case]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,
+electrical,C5,"SDR-240-24, 24 V control supply [case]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 127.5x115.5x63.5
 electrical,C5,"SDR-240-24, 24 V control supply [label]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 60x41x0.5
-electrical,C5,"SDR-240-24, 24 V control supply [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,
+electrical,C5,"SDR-240-24, 24 V control supply [led]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,1,1,1,1 x 7.5x5x1
 electrical,C5,"SDR-240-24, 24 V control supply [screws]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,0,0,1,9,1,9,9 x 4x4x2
 electrical,C5,"Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,9,1,9,4 x 39x11.5x5; 1 x 24x5x5; 1 x 55.5x5x5; 1 x 256x5x5; 1 x 281.5x5x5; 1 x 417x5x5
 electrical,C5,"Zaber AC cord, IEC C13 to NEMA 5-15P (C5)",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,5,1,5,2 x 59x17.5x7.5; 1 x 7.5x7.5x3; 1 x 7.5x7.5x4.5; 1 x 83.5x7.5x7.5
 electrical,C5,Zaber PS14S-48V37 supply (C5) [C14 inlet pins],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,3,1,3,3 x 8x4x2
 electrical,C5,"Zaber PS14S-48V37 supply (C5) [DC boot and cable, AC cord's C13 plug]",bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,13,1,13,1 x 6x6x1.5; 1 x 7x7x1.5; 1 x 8x8x1.5; 1 x 8x8x2; 1 x 9x9x2; 1 x 9.5x9.5x1.5; 1 x 10x10x2; 1 x 10.5x10.5x1.5; 1 x 11.5x11.5x2; 1 x 12.5x12.5x2; 1 x 18x14x14; 1 x 25x5x5; 1 x 31x30x22
-electrical,C5,Zaber PS14S-48V37 supply (C5) [LED],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
-electrical,C5,Zaber PS14S-48V37 supply (C5) [body],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+electrical,C5,Zaber PS14S-48V37 supply (C5) [LED],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 6x1.5x0.5
+electrical,C5,Zaber PS14S-48V37 supply (C5) [body],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 179x65x40
 electrical,C5,Zaber PS14S-48V37 supply (C5) [feet],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,4 x 9x9x1.5
 electrical,C5,Zaber PS14S-48V37 supply (C5) [label],bench,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 72x42x0.5
 electrical,C6,"Cabinet gland M16, fan",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,1 x 16x16x8; 1 x 18.5x18.5x10.5; 1 x 22x19x6; 1 x 22x19x7; 1 x 25.5x22x5
@@ -202,37 +202,37 @@ electrical,H2,"CN708 limit controller (K2, latching) (door) [bezel]",electrical,
 electrical,H2,"CN708 limit controller (K2, latching) (door) [case]",electrical,,FT-0,1,3,0,0,0,0,2 x 36x8x2; 1 x 70x69x28
 electrical,H2,"CN708 limit controller (K2, latching) (door) [display]",electrical,,FT-0,1,1,0,0,0,0,1 x 67x16x0.5
 electrical,H2,"CN708 limit controller (K2, latching) (door) [terminals]",electrical,,FT-0,1,6,0,0,0,0,6 x 6.5x6.5x1
-electrical,H2,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,electrical,,FT-0,1,13,0,0,0,0,
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [aux block]",electrical,,FT-0,1,1,0,0,0,0,
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [body]",electrical,,FT-0,1,1,0,0,0,0,
-electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [marker tag]",electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve,electrical,,FT-0,1,13,0,0,0,0,4 x 101x28.5x11; 1 x 11x11x1; 1 x 28x11x11; 1 x 37.5x11x11; 1 x 45.5x11x11; 1 x 65.5x17.5x11; 1 x 100x28x11; 1 x 120x11x11; 1 x 171.5x11x11; 1 x 212.5x11x11
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [aux block]",electrical,,FT-0,1,1,0,0,0,0,1 x 48.5x44x42
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [body]",electrical,,FT-0,1,1,0,0,0,0,1 x 100.5x80.5x45
+electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [marker tag]",electrical,,FT-0,1,1,0,0,0,0,1 x 20x7x0
 electrical,H2,"K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]",electrical,,FT-0,1,20,0,0,0,0,20 x 6x6x1
-electrical,H2,K2 heater contactor (CN708 limit) [aux block],electrical,,FT-0,1,1,0,0,0,0,
-electrical,H2,K2 heater contactor (CN708 limit) [body],electrical,,FT-0,1,1,0,0,0,0,
-electrical,H2,K2 heater contactor (CN708 limit) [marker tag],electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,K2 heater contactor (CN708 limit) [aux block],electrical,,FT-0,1,1,0,0,0,0,1 x 48.5x44x42
+electrical,H2,K2 heater contactor (CN708 limit) [body],electrical,,FT-0,1,1,0,0,0,0,1 x 100.5x80.5x45
+electrical,H2,K2 heater contactor (CN708 limit) [marker tag],electrical,,FT-0,1,1,0,0,0,0,1 x 20x7x0
 electrical,H2,"K2 heater contactor (CN708 limit) [screws, aux block screws]",electrical,,FT-0,1,20,0,0,0,0,20 x 6x6x1
-electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [case],electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [case],electrical,,FT-0,1,1,0,0,0,0,1 x 217x118.5x31
 electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [label],electrical,,FT-0,1,1,0,0,0,0,1 x 90x85x0
 electrical,H2,LRS-350-24 heater supply (24 V 14.6 A) [screws],electrical,,FT-0,1,9,0,0,0,0,9 x 6x6x1.5
 electrical,H2,"LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",electrical,,FT-0,1,2,0,0,0,0,1 x 56x56x1; 1 x 85x15x14.5
 electrical,H2,"Lead terminal block, 6-way pluggable",drive,,FT-0,1,1,0,0,0,0,1 x 30x18x16
-electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",electrical,,FT-0,1,1,0,0,0,0,1 x 105x65.5x17.5
 electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [screws]",electrical,,FT-0,1,2,0,0,0,0,2 x 7x7x2
-electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",electrical,,FT-0,1,1,0,0,0,0,
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",electrical,,FT-0,1,6,0,0,0,0,
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",electrical,,FT-0,1,3,0,0,0,0,
-electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,"Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",electrical,,FT-0,1,1,0,0,0,0,1 x 14.5x8x7.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",electrical,,FT-0,1,6,0,0,0,0,4 x 7x5x1; 1 x 48x48x9.5; 1 x 49x49x2.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",electrical,,FT-0,1,3,0,0,0,0,2 x 41x8x2; 1 x 77.5x44.5x44.5
+electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",electrical,,FT-0,1,1,0,0,0,0,1 x 40x20x0.5
 electrical,H2,"SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]",electrical,,FT-0,1,15,0,0,0,0,15 x 6.5x6.5x1
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [cover],electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [cover],electrical,,FT-0,1,1,0,0,0,0,1 x 41.5x40.5x4.5
 electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [screws],electrical,,FT-0,1,4,0,0,0,0,4 x 6x6x2
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [sink],electrical,,FT-0,1,2,0,0,0,0,
-electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [ssr],electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [sink],electrical,,FT-0,1,2,0,0,0,0,1 x 81x80x45; 1 x 88x37x6.5
+electrical,H2,SSR zone 1: Crydom D1D20 on heat sink [ssr],electrical,,FT-0,1,1,0,0,0,0,1 x 57.5x44.5x18
 electrical,H2,"Well-block heater and TC cable, back-wall gland to the cabinet (H2)",electrical,,FT-0,1,9,0,0,0,0,2 x 101x28.5x11; 1 x 11x11x0.5; 1 x 12.5x11x11; 1 x 27.5x12x11; 1 x 28x12x11; 1 x 92.5x11x11; 1 x 146x11x11; 1 x 166.5x11x11
-electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [case],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [case],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 219x107.5x64.5
 electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [label],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 110x75x0
 electrical,H2b,HRP-600-24 heater supply (24 V 27 A) [screws],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,9,1,9,6 x 6x6x2; 3 x 7x7x2
 electrical,H2b,"HRP-600-24 heater supply (24 V 27 A) [terminals, fan]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,1 x 34.5x25.5x15.5; 1 x 50x50x0.5; 1 x 60.5x60.5x2; 1 x 68.5x20.5x20.5
-electrical,H2c,"LRS-350 shelf (#408): 2 mm 5052, bent, under the supply and behind it",electrical,,FT-0,1,1,0,0,0,0,
+electrical,H2c,"LRS-350 shelf (#408): 2 mm 5052, bent, under the supply and behind it",electrical,,FT-0,1,1,0,0,0,0,1 x 195x97x62
 electrical,H2c,"LRS-350 shelf's M4 screws (4 up into the supply, 2 into the panel)",electrical,,FT-0,1,6,0,0,0,0,6 x 7x7x2.5
 electrical,H3,"IP68 cable glands M16, back wall (spare)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,5,1,5,0,0,1 x 16x16x8; 1 x 18.5x18.5x10.5; 1 x 22x19x6; 1 x 22x19x7; 1 x 25.5x22x5
 electrical,H3,"IP68 cable glands M20, back wall (well-block leads)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,5,1,5,0,0,1 x 20x20x9; 1 x 24x24x13.5; 1 x 29x25x6; 1 x 29x25x7; 1 x 31x27x6
@@ -242,21 +242,21 @@ electrical,H3,"Lead pigtail, 8 heater + 2 TC wires",drive,piston,FT-1/t3,0,0,1,7
 electrical,H3,"Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",cassette,,FT-1/d25 FT-1/d40 FT-1/t3,0,0,1,351,0,0,279 x 2x2x2; 11 x 4.5x4.5x4.5; 7 x 8x2x2; 5 x 25x4.5x4.5; 4 x 4x2x2; 4 x 4.5x2x2; 4 x 4.5x4.5x2.5; 4 x 10x2x2; 3 x 2.5x2x2; 3 x 6x2x2; 3 x 9x2x2; 3 x 22x2x2; 2 x 2x2x1.5; 2 x 3.5x2x2; 2 x 20x4.5x4.5; 2 x 40x2x2; 2 x 43.5x4x3; 2 x 139.5x2x2; 1 x 3x2x2; 1 x 4.5x4.5x1; 1 x 4.5x4.5x1.5; 1 x 6.5x2x2; 1 x 18x4.5x4.5; 1 x 38x2x2; 1 x 44.5x4.5x2; 1 x 140x2x2; 1 x 272x84x5
 electrical,H3,"Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the cube's feedthrough 2",cassette,,FT-1V,0,0,0,0,1,612,322 x 2x2x2; 38 x 2x2x1.5; 19 x 2.5x2x2; 4 x 6x2x2; 4 x 32x2x2; 3 x 9x2x2; 2 x 3.5x2x2; 2 x 44x2x2; 2 x 46x2x2; 2 x 142x47x4; 1 x 4.5x2x2; 1 x 9.5x2x2
 electrical,H3,Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck,cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,5,1,5,1,5,1 x 7x7x3; 1 x 10x10x9.5; 1 x 11.5x11.5x9.5; 1 x 17x9.5x1.5; 1 x 35x8x7
-electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,6,1,6,
-electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [case]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,3,1,3,
-electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [display]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [bezel]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,6,1,6,4 x 7x5x1; 1 x 48x48x9.5; 1 x 49x49x2.5
+electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [case]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,3,1,3,2 x 41x8x2; 1 x 77.5x44.5x44.5
+electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [display]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 40x20x0.5
 electrical,H5,"SOLO SL4848-VR-D, zone 2 (block) (door) [terminals]",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,15,1,15,15 x 6.5x6.5x1
-electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [cover],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [cover],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 41.5x40.5x4.5
 electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [screws],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,4,1,4,4 x 6x6x2
-electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [sink],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,
-electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [ssr],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
-electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [board],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [sink],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,2,1,2,1 x 81x80x45; 1 x 88x37x6.5
+electrical,H5,SSR zone 2: Crydom D1D20 on heat sink [ssr],electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 57.5x44.5x18
+electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [board],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 165.5x114x1.5
 electrical,L5b,"PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,14,1,14,1,14,4 x 5.5x5x5; 4 x 11.5x7x1; 1 x 16.5x8x6; 1 x 19.5x12x1; 1 x 31x12.5x1; 1 x 38.5x8x6; 1 x 53x12.5x1; 1 x 119x18.5x1
-electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,15,1,15,1,15,
+electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [chips],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,15,1,15,1,15,2 x 12.5x8x2; 1 x 8.5x7x2; 1 x 9x9x8; 1 x 11.5x8x2; 1 x 12x8.5x2; 1 x 12.5x7x2; 1 x 12.5x8.5x2; 1 x 12.5x12x1.5; 1 x 13x10.5x2.5; 1 x 13.5x10.5x2.5; 1 x 13.5x11x2.5; 1 x 17.5x17x2; 1 x 22x21.5x1.5; 1 x 23x21x1.5
 electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [dsub nuts (thread-locked)],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,4,1,4,1,4,4 x 5.5x5x2.5
 electrical,L5b,"PC with the RTC4: SCANLAB RTC4 PCIe board [fingers, header pins]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,192,1,192,1,192,156 x 6x0.5x0.5; 34 x 5.5x0.5x0; 2 x 3x0.5x0
-electrical,L5b,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,7,1,7,1,7,
-electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,
+electrical,L5b,"PC with the RTC4: SCANLAB RTC4 PCIe board [headers, black, dsub insulators]",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,7,1,7,1,7,1 x 10x2.5x2.5; 1 x 12.5x5x2.5; 1 x 15.5x7x4; 1 x 18x13x11.5; 1 x 25.5x5x2.5; 1 x 37.5x7x4; 1 x 40x13x11.5
+electrical,L5b,PC with the RTC4: SCANLAB RTC4 PCIe board [headers],bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,2 x 33x5x2.5; 1 x 18x5x2.5; 1 x 20.5x5x2.5; 1 x 51x5x2.5
 electrical,L6,"+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,13,1,13,1,13,6 x 90.5x24.5x8; 1 x 8x8x3.5; 1 x 55x8x8; 1 x 87x8x8; 1 x 93x8x8; 1 x 113.5x8x8; 1 x 367.5x8x8; 1 x 489.5x8x8
 electrical,L6,+-15 V plug at the head (DB-9) [jackscrews],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,2 x 26x5x5
 electrical,L6,+-15 V plug at the head (DB-9) [plug],electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,4,1,4,1,4,1 x 17x6.5x6; 1 x 31x12.5x1; 1 x 32x18.5x15.5; 1 x 32x23x15.5
@@ -318,7 +318,7 @@ electrical,S1,"Safety relay box: interlock station, IDEC FB3W-413Z [cover]",safe
 electrical,S1,"Safety relay box: interlock station, IDEC FB3W-413Z [screws]",safety,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,4,1,4,1,4,4 x 5x5x0.5
 electrical,S1,"Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",electrical,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,9,1,9,1,9,4 x 46.5x14x6; 1 x 8x6x6; 1 x 80x6x6; 1 x 186.5x6x6; 1 x 194x6x6; 1 x 389.5x6x6
 electrical,S1,Station gland M20 (right end's knockout),safety,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,5,1,5,1,5,1 x 20x20x9; 1 x 24x24x13.5; 1 x 29x25x6; 1 x 29x25x7; 1 x 31x27x6
-enclosure-optics,E1,"Box door (the lid): window bore, camera port",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,
+enclosure-optics,E1,"Box door (the lid): window bore, camera port",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 397x299.5x21.5
 enclosure-optics,E1,"Box door ground stud, 1/4 in.",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 12.5x6.5x6.5
 enclosure-optics,E1,"Box door label, 2 x 3 in. (inside)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 76x51x0.5
 enclosure-optics,E1,Concealed hinges SCE-3918SS (2),enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,6,1,6,0,0,2 x 34.5x22.5x20; 2 x 43x12.5x4; 2 x 65x24x16.5
@@ -328,54 +328,54 @@ enclosure-optics,E1,"Panel studs: 3/8-16 collar studs, the front 2 (the back 2 c
 enclosure-optics,E1,Poured-in-place door gasket,enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 363x260x7
 enclosure-optics,E1,"Quarter-turn latch cams (2, under the flange)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,2,1,2,0,0,2 x 53.5x20.5x16.5
 enclosure-optics,E1,"Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,2,1,2,0,0,2 x 33.5x31x31
-enclosure-optics,E1,"Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,
+enclosure-optics,E1,"Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 407x305x224.5
 enclosure-optics,E1,"Saginaw ground stud on the hinge wall, 1/4 in.",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 12.5x6.5x6.5
 enclosure-optics,E2,"Cube O-rings P108428 (6, Viton)",enclosure,,FT-1V,0,0,0,0,1,6,1 x 273x273x3.5; 1 x 278x278x3.5; 1 x 283x283x3.5; 1 x 285.5x285.5x3.5; 1 x 293x293x3.5; 1 x 329x329x3.5
-enclosure-optics,E2,Cube back plate P108171 (KF-25 bulkhead ports),enclosure,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E2,Cube back plate P108171 (KF-25 bulkhead ports),enclosure,,FT-1V,0,0,0,0,1,1,1 x 302x302x23
 enclosure-optics,E2,"Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",enclosure,,FT-1V,0,0,0,0,1,1,1 x 419.5x419.5x23
-enclosure-optics,E2,"Cube left plate P108171 (pump and gauge ports), light port",enclosure,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E2,"Cube left plate P108171 (pump and gauge ports), light port",enclosure,,FT-1V,0,0,0,0,1,1,1 x 411.5x411.5x23
 enclosure-optics,E2,"Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",enclosure,,FT-1V,0,0,0,0,1,80,80 x 14.5x9.5x9.5
-enclosure-optics,E2,"Cube right plate P108171 (argon in, exhaust, vent)",enclosure,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E2,"Cube right plate P108171 (argon in, exhaust, vent)",enclosure,,FT-1V,0,0,0,0,1,1,1 x 425x425x23
 enclosure-optics,E2,"Door hinge screws, 1/4-20 x 5/16 in. SHCS (8)",enclosure,,FT-1V,0,0,0,0,1,8,8 x 14.5x9.5x9.5
 enclosure-optics,E2,"Door hinges P106868 (2), on the door's left edge",enclosure,,FT-1V,0,0,0,0,1,8,2 x 8x8x2; 2 x 96x34x12; 2 x 96x34.5x12.5; 2 x 98.5x7.5x7.5
-enclosure-optics,E2,Door quick knobs P107936 (4),enclosure,,FT-1V,0,0,0,0,1,12,
+enclosure-optics,E2,Door quick knobs P107936 (4),enclosure,,FT-1V,0,0,0,0,1,12,4 x 13x11x11; 4 x 36.5x11x5; 3 x 33x33x17.5; 1 x 33x32.5x17.5
 enclosure-optics,E2,Door quick-knob studs in the frame's inserts (4),enclosure,,FT-1V,0,0,0,0,1,4,4 x 25x6.5x6.5
-enclosure-optics,E2,Ideal Vacuum 12 in. Cube frame P107540,enclosure,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): body",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): flange",gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E2,Ideal Vacuum 12 in. Cube frame P107540,enclosure,,FT-1V,0,0,0,0,1,1,1 x 434.5x423.5x321
+enclosure-optics,E3,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): body",gas,,FT-1V,0,0,0,0,1,1,1 x 70.5x33x21
+enclosure-optics,E3,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): flange",gas,,FT-1V,0,0,0,0,1,1,1 x 30x30x15
 enclosure-optics,E3,"FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500): rj45 plug",gas,,FT-1V,0,0,0,0,1,1,1 x 22x16x13
-enclosure-optics,E3,FT-1V argon feedthrough: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V argon feedthrough: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V argon feedthrough: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V argon feedthrough: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V argon feedthrough: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
 enclosure-optics,E3,"FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80): a",gas,,FT-1V,0,0,0,0,1,1,1 x 40x40x12.5
 enclosure-optics,E3,"FT-1V bellows hose ends, KF25 (Kurt J. Lesker MH-QF-B80): b",gas,,FT-1V,0,0,0,0,1,1,1 x 40x40x12.5
 enclosure-optics,E3,"FT-1V bellows hose, KF25, 1 in. ID, 0.008 in. wall, 80 in. (Kurt J. Lesker MH-QF-B80)",gas,,FT-1V,0,0,0,0,1,1,1 x 1465x562.5x36.5
-enclosure-optics,E3,FT-1V bellows on the pump: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V bellows on the pump: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V bellows on the pump: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V bellows on the pump: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V bellows on the pump: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,FT-1V electrical feedthrough 1: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V electrical feedthrough 1: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V electrical feedthrough 1: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V electrical feedthrough 1: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V electrical feedthrough 1: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,FT-1V electrical feedthrough 2: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V electrical feedthrough 2: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V electrical feedthrough 2: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V electrical feedthrough 2: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V electrical feedthrough 2: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,FT-1V exhaust feedthrough: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V exhaust feedthrough: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V exhaust feedthrough: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V exhaust feedthrough: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V exhaust feedthrough: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
 enclosure-optics,E3,"FT-1V gauge KF16 joint, ring and clamp: clamp",gas,,FT-1V,0,0,0,0,1,1,1 x 56x44x12
 enclosure-optics,E3,"FT-1V gauge KF16 joint, ring and clamp: o ring",gas,,FT-1V,0,0,0,0,1,1,1 x 25x25x4
 enclosure-optics,E3,"FT-1V gauge KF16 joint, ring and clamp: ring",gas,,FT-1V,0,0,0,0,1,1,1 x 17x17x4
-enclosure-optics,E3,FT-1V gauge reducer on the left plate: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V gauge reducer on the left plate: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V gauge reducer on the left plate: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V gauge reducer on the left plate: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V gauge reducer on the left plate: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,"FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)",gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,"FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)",gas,,FT-1V,0,0,0,0,1,1,1 x 40x40x40
 enclosure-optics,E3,FT-1V pump elbow on the nipple: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
 enclosure-optics,E3,FT-1V pump elbow on the nipple: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V pump elbow on the nipple: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
 enclosure-optics,E3,"FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): coupling",gas,,FT-1V,0,0,0,0,1,1,1 x 32.5x29.5x27
 enclosure-optics,E3,"FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): flare",gas,,FT-1V,0,0,0,0,1,1,1 x 32.5x22.5x21
 enclosure-optics,E3,"FT-1V pump intake adapter, 3/8 in. flare to KF25 (class): kf",gas,,FT-1V,0,0,0,0,1,1,1 x 40.5x40x40
-enclosure-optics,E3,"FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,"FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)",gas,,FT-1V,0,0,0,0,1,1,1 x 224x112.5x58.5
 enclosure-optics,E3,"FT-1V pump line: KF25 90 deg elbow, turning up (class)",gas,,FT-1V,0,0,0,0,1,1,1 x 87.5x40x39.5
 enclosure-optics,E3,"FT-1V pump line: KF25 full nipple, 3 in. (class)",gas,,FT-1V,0,0,0,0,1,1,1 x 76x40x40
 enclosure-optics,E3,FT-1V pump nipple on the left plate: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
@@ -384,16 +384,16 @@ enclosure-optics,E3,FT-1V pump nipple on the left plate: KF25 wing-nut clamp,gas
 enclosure-optics,E3,FT-1V pump valve on the elbow: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
 enclosure-optics,E3,FT-1V pump valve on the elbow: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V pump valve on the elbow: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,FT-1V pump valve to the bellows: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,FT-1V pump valve to the bellows: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,E3,FT-1V pump valve to the bellows: KF25 centering ring: o ring,gas,,FT-1V,0,0,0,0,1,1,1 x 39x39x5.5
+enclosure-optics,E3,FT-1V pump valve to the bellows: KF25 centering ring: ring,gas,,FT-1V,0,0,0,0,1,1,1 x 28.5x28.5x8
 enclosure-optics,E3,FT-1V pump valve to the bellows: KF25 wing-nut clamp,gas,,FT-1V,0,0,0,0,1,1,1 x 86x58x17
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): base",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): block",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): handle",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): intake",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor",gas,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,E3,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",enclosure,,FT-1V,0,0,0,0,1,18,
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): base",gas,,FT-1V,0,0,0,0,1,1,1 x 205x143x39.5
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): block",gas,,FT-1V,0,0,0,0,1,1,1 x 202.5x178x123.5
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): grip",gas,,FT-1V,0,0,0,0,1,1,1 x 130.5x32x32
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): handle",gas,,FT-1V,0,0,0,0,1,1,1 x 107x32x19
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): intake",gas,,FT-1V,0,0,0,0,1,1,1 x 72x66.5x27
+enclosure-optics,E3,"FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21): motor",gas,,FT-1V,0,0,0,0,1,1,1 x 187x184.5x118
+enclosure-optics,E3,"KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",enclosure,,FT-1V,0,0,0,0,1,18,6 x 30x27x27; 6 x 30x30x4; 6 x 40x40x5
 enclosure-optics,E5,"FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)",gas,,FT-1V,0,0,0,0,1,1,1 x 139x40x40
 enclosure-optics,E5,"FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): air plug",gas,,FT-1V,0,0,0,0,1,1,1 x 43x15x15
 enclosure-optics,E5,"FT-1V electrical feedthrough 1, 9-pin on KF25 (Accu-Glass 9C-K25): feedthrough",gas,,FT-1V,0,0,0,0,1,1,1 x 40x40x15
@@ -403,43 +403,43 @@ enclosure-optics,E5,"FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9
 enclosure-optics,E5,"FT-1V electrical feedthrough 2, 9-pin on KF25 (Accu-Glass 9C-K25): vacuum plug",gas,,FT-1V,0,0,0,0,1,1,1 x 18x15x15
 enclosure-optics,E5,"FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)",gas,,FT-1V,0,0,0,0,1,2,1 x 40x40x5; 1 x 121.5x9.5x9.5
 enclosure-optics,E5,KF-25 bulkhead U-clamps P108102 with their #10 screws,enclosure,,FT-1V,0,0,0,0,1,66,30 x 8x8x5; 30 x 11x11x1; 6 x 60.5x47.5x10.5
-enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [frame],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,5,1,5,
+enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [frame],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,5,1,5,4 x 61x3x3; 1 x 119.5x119.5x25.5
 enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [label],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 39x39x0.5
 enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [leads],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 9x3x3
-enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [rotor],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,8,1,8,
+enclosure-optics,E7,120 mm fan blowing on the enclosure (E7) [rotor],enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,8,1,8,7 x 35x30x1.5; 1 x 47x47x22.5
 enclosure-optics,E7,120 mm fan blowing on the enclosure: bracket,enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,5,1,5,2 x 130x20x2; 2 x 130x25x2; 1 x 130x130x2
-enclosure-optics,E7,120 mm fan blowing on the enclosure: finger guard,enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,16,1,16,
+enclosure-optics,E7,120 mm fan blowing on the enclosure: finger guard,enclosure,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,16,1,16,4 x 8x8x1.5; 4 x 63.5x1.5x1.5; 1 x 53x53x1.5; 1 x 62x62x1.5; 1 x 71.5x71.5x1.5; 1 x 80.5x80.5x1.5; 1 x 89.5x89.5x1.5; 1 x 98.5x98.5x1.5; 1 x 107.5x107.5x1.5; 1 x 117x117x1.5
 enclosure-optics,E7,"Fan cable, 2 x 0.5 mm2",electrical,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,9,1,9,3 x 35.5x10.5x4.5; 1 x 14x4.5x4.5; 1 x 20.5x4.5x4.5; 1 x 20.5x6.5x4.5; 1 x 28.5x4.5x4.5; 1 x 48.5x4.5x4.5; 1 x 359.5x4.5x4.5
 enclosure-optics,E8,"Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,6,1,6,0,0,2 x 25x25x10; 2 x 33x33x22; 2 x 36x36x6
 enclosure-optics,E8,"Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: the 3/8 in. lines through them",enclosure,,S2,1,10,1,10,0,0,4 x 25x25x2; 2 x 25x25x6; 2 x 33x33x22; 2 x 36x36x6
-enclosure-optics,L1,"Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L1,Collimator strain relief (fiber boot),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+enclosure-optics,L1,"Collimator (IPG, affixed to the process fiber; Ø27, 27.4 measured from a photo: measure on arrival)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 108x27x27
+enclosure-optics,L1,Collimator strain relief (fiber boot),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 30x12x12
 enclosure-optics,L1,"Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 86x22x20
-enclosure-optics,L1,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,45,1,45,1,45,
+enclosure-optics,L1,"IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,45,1,45,1,45,8 x 7x7x1.5; 4 x 5.5x5x5; 4 x 10x10x10; 4 x 35x10x10; 3 x 5x5x4; 2 x 12x12x12; 2 x 15x13x13; 2 x 18x18x5; 2 x 20x20x2; 2 x 20x20x14; 2 x 22x16x16; 2 x 25.5x22x8; 2 x 200x10x10; 1 x 12x9.5x9.5; 1 x 16x14x3; 1 x 17x8.5x6; 1 x 25x8.5x6; 1 x 50x22x3; 1 x 607x482.5x266
 enclosure-optics,L1,"IPG labels: warnings, model, type plate",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,11,1,11,1,11,3 x 60x24x0.5; 1 x 47x9.5x0.5; 1 x 51.5x45.5x0.5; 1 x 52x28x0.5; 1 x 52.5x26x0.5; 1 x 54x28x0.5; 1 x 59.5x9.5x0.5; 1 x 71x36x0.5; 1 x 75x27x0.5
-enclosure-optics,L1,Process fiber,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,79,1,79,1,79,
-enclosure-optics,L3,SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L3,SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L3,hurrySCAN 45 deg input-mirror block (fitted to listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L3,hurrySCAN input mirror (in the block),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L3,"hurrySCAN input plate (Ø48.7 port, facing up)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+enclosure-optics,L1,Process fiber,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,79,1,79,1,79,39 x 5.5x5.5x5.5; 36 x 19x5.5x5.5; 1 x 5.5x5.5x5; 1 x 150x5.5x5.5; 1 x 417x5.5x5.5; 1 x 614x5.5x5.5
+enclosure-optics,L3,SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 246.5x231x141.5
+enclosure-optics,L3,SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 211x206x146
+enclosure-optics,L3,hurrySCAN 45 deg input-mirror block (fitted to listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 122x87.5x80
+enclosure-optics,L3,hurrySCAN input mirror (in the block),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 38x38x6
+enclosure-optics,L3,"hurrySCAN input plate (Ø48.7 port, facing up)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 153.5x83x7.5
 enclosure-optics,L3,hurrySCAN input plate's rail (on the head's 2 x M6),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 112x30x14
-enclosure-optics,L3,hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
+enclosure-optics,L3,hurrySCAN input turret (focusing lens) and its base plate (fitted to listing photos),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,1 x 55.5x55.5x35.5; 1 x 80x54x6
 enclosure-optics,L3,"hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 4 spring screws",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,14,1,14,1,14,4 x 7x7x4; 4 x 8x8x5; 2 x 9x6x6; 2 x 12x12x8; 1 x 6x6x3; 1 x 82.5x74x6
 enclosure-optics,L3,hurrySCAN labels: SCAN check sticker,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 37.5x37x0.5
 enclosure-optics,L3,"hurrySCAN labels: type plate, socket names (black)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,3,1,3,1,3,1 x 22.5x6x0.5; 1 x 25x6.5x0.5; 1 x 55x49x0.5
-enclosure-optics,L3,"hurrySCAN push-ins: AIR, nickel hex and straight push-in",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
-enclosure-optics,L3,"hurrySCAN push-ins: WATER in and out, brass bodies",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
+enclosure-optics,L3,"hurrySCAN push-ins: AIR, nickel hex and straight push-in",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,1 x 14x12x7; 1 x 15x12x12
+enclosure-optics,L3,"hurrySCAN push-ins: WATER in and out, brass bodies",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,2 x 16x12x12
 enclosure-optics,L3,"hurrySCAN push-ins: WATER in and out, push-in elbows",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,4,1,4,1,4,2 x 13x13x10; 2 x 20x11x11
-enclosure-optics,L3,"hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,
-enclosure-optics,L3,hurrySCAN turret's lens cell,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L4,LINOS F-Theta-Ronar f = 254 mm (datasheet drawing),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,L4,"LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+enclosure-optics,L3,"hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,1 x 31x12.5x7; 1 x 53x12.5x7
+enclosure-optics,L3,hurrySCAN turret's lens cell,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 38x32x32
+enclosure-optics,L4,LINOS F-Theta-Ronar f = 254 mm (datasheet drawing),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 120x120x69
+enclosure-optics,L4,"LINOS F-Theta-Ronar protective glass 4401-288-005-01, in the knurled ring",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 104x104x1.5
 enclosure-optics,L4,LINOS label,optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 40x9x0.5
-enclosure-optics,L8,"Cover slide, Ø50 x 1 mm",enclosure,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,L8,"Window, Ø50.8 x 9.53 fused silica, 1064 V-coat",enclosure,,FT-1V,0,0,0,0,1,1,
-enclosure-optics,L8b,"Cover slide, Ø101.6 x 1 mm (Ø4 in.)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,
-enclosure-optics,L8b,"Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,
+enclosure-optics,L8,"Cover slide, Ø50 x 1 mm",enclosure,,FT-1V,0,0,0,0,1,1,1 x 50x50x1
+enclosure-optics,L8,"Window, Ø50.8 x 9.53 fused silica, 1064 V-coat",enclosure,,FT-1V,0,0,0,0,1,1,1 x 51x51x9.5
+enclosure-optics,L8b,"Cover slide, Ø101.6 x 1 mm (Ø4 in.)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 101.5x101.5x1
+enclosure-optics,L8b,"Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 100x100x5
 enclosure-optics,MK-02,Cover-slide drop tube from the top plate (MK-02),enclosure,,FT-1V,0,0,0,0,1,1,1 x 90x90x87
 enclosure-optics,MK-02,"Cover-slide holder, Ø44 opening (MK-02)",enclosure,,FT-1V,0,0,0,0,1,1,1 x 70x70x14.5
 enclosure-optics,MK-02,"Cover-slide holder, Ø92 opening (MK-02)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 120x120x32.5
@@ -452,22 +452,22 @@ enclosure-optics,MK-02,"Window-stack screws, M4 x 12 flat head, flush (6)",enclo
 enclosure-optics,MK-09,Far-side support angle brackets (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,4,1,4,1,4,2 x 30x30x4; 2 x 40x30x4
 enclosure-optics,MK-09,Flange-to-beam angle brackets (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,6,1,6,1,6,2 x 30x4x4; 2 x 40x30x4; 1 x 30x30x4; 1 x 40x40x4
 enclosure-optics,MK-09,"Head far-side support plate, between both cross-beams (MK-09)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 299x120x10
-enclosure-optics,MK-09,"Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,3,1,3,1,3,
-enclosure-optics,MK-09,Head-plate top flange on both cross-beams (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-enclosure-optics,MK-09,Scan-head flange plate (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+enclosure-optics,MK-09,"Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,3,1,3,1,3,2 x 55x23x8; 1 x 100x55x8
+enclosure-optics,MK-09,Head-plate top flange on both cross-beams (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 359x95x12
+enclosure-optics,MK-09,Scan-head flange plate (MK-09),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 302x126.5x12
 enclosure-optics,MK-10,"Beam tube centre section, split, long (MK-10)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 109x95x95
 enclosure-optics,MK-10,"Beam tube centre section, split, short (MK-10)",enclosure,,FT-1V,0,0,0,0,1,1,1 x 60x60x31.5
 enclosure-optics,MK-10,"Beam-tube lens collar, clamped on the lens (MK-10)",enclosure,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,2,1 x 53x53x3; 1 x 136x136x40.5
 enclosure-optics,MK-13,"Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",enclosure,,FT-1V,0,0,0,0,1,1,1 x 311.5x311.5x15.5
 enclosure-optics,MK-14,"Cube bottom plate P108171, bored for the rod gland (MK-14)",enclosure,,FT-1V,0,0,0,0,1,1,1 x 415x415x23
 enclosure-optics,MK-14,"Deck screws into the bottom plate, M6 (4)",cassette,,FT-1V,0,0,0,0,1,4,4 x 10x10x6
-enclosure-optics,MK-18,"Anodised target, 80 x 80 x 3 mm",cassette,,S1,1,1,1,1,1,1,
-enclosure-optics,MK-18,Guide-laser target stand (MK-18),cassette,,S1,1,1,1,1,1,1,
+enclosure-optics,MK-18,"Anodised target, 80 x 80 x 3 mm",cassette,,S1,1,1,1,1,1,1,1 x 80x80x3
+enclosure-optics,MK-18,Guide-laser target stand (MK-18),cassette,,S1,1,1,1,1,1,1,1 x 60x60x51.5
 enclosure-optics,MK-22b,Collimator adapter on the input plate's port (MK-22b),optics,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 84.5x84x37.5
-enclosure-optics,MK-31,Dump stand (MK-31),cassette,,S2,1,1,1,1,1,1,
+enclosure-optics,MK-31,Dump stand (MK-31),cassette,,S2,1,1,1,1,1,1,1 x 100x100x29
 enclosure-optics,S5,"Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",safety,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,1,1,1,1,1,1 x 24x20x18
 enclosure-optics,S5,Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5),safety,,FT-1V,0,0,0,0,1,1,1 x 67x43x30
-enclosure-optics,S5,"Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",safety,,FT-1V,0,0,0,0,1,1,
+enclosure-optics,S5,"Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",safety,,FT-1V,0,0,0,0,1,1,1 x 105.5x31x31
 enclosure-optics,S5,Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5),safety,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 65.5x39x30
 enclosure-optics,S5,"Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",safety,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 S2,1,1,1,1,0,0,1 x 105.5x31x31
 frame,B1,"Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",bench,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,4,1,4,1,4,4 x 63.5x63.5x6.5
@@ -696,60 +696,60 @@ gas-water,L9,"Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 b
 gas-water,L9,Dump water lines,cassette,,S2,1,142,1,142,1,142,52 x 16x16x16; 48 x 16x16x10; 14 x 12.5x12.5x12.5; 11 x 15x12.5x12.5; 2 x 12.5x12.5x12; 2 x 18x12.5x12.5; 2 x 31.5x16x16; 1 x 12x12x4.5; 1 x 12.5x12.5x8.5; 1 x 16x16x14; 1 x 22x12.5x12.5; 1 x 41.5x12.5x12.5; 1 x 49x16x16; 1 x 66x16x16; 1 x 94x16x16; 1 x 95x16x16; 1 x 116.5x16x16; 1 x 145x16x16
 gas-water,L9,"Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line",cassette,,S2,1,1,1,1,1,1,1 x 121x33.5x20.5
 gas-water,L9,"Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",cassette,,S2,1,2,1,2,1,2,2 x 106x101x17
-gas-water,L9,"Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",cassette,,S2,1,1,1,1,1,1,
-gas-water,MK-11,Exhaust collector (MK-11),gas,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,
-gas-water,MK-11,"Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",gas,,FT-1V,0,0,0,0,1,1,
-gas-water,MK-11,Slot nozzle 45 x 4 mm (MK-11),gas,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,
+gas-water,L9,"Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",cassette,,S2,1,1,1,1,1,1,1 x 140x80x80
+gas-water,MK-11,Exhaust collector (MK-11),gas,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 60x13x10
+gas-water,MK-11,"Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",gas,,FT-1V,0,0,0,0,1,1,1 x 14x12x6
+gas-water,MK-11,Slot nozzle 45 x 4 mm (MK-11),gas,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,1,1,1,1,1,1 x 55x25x10
 gas-water,MK-27,"Deflector pin Ø4 x 12, in the plenum on the feed's axis (MK-27f)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 12x4x4
-gas-water,MK-27,"Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,
-gas-water,MK-27,"PEEK base plate under the exhaust collector, 2 mm (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,
-gas-water,MK-27,"PEEK base plate under the slot nozzle, 2 mm (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,
+gas-water,MK-27,"Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 147x21.5x15.5
+gas-water,MK-27,"PEEK base plate under the exhaust collector, 2 mm (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 135x20x2
+gas-water,MK-27,"PEEK base plate under the slot nozzle, 2 mm (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 135x28x2
 gas-water,MK-27,"Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 120x5x3
-gas-water,MK-27,"Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,
-monitoring-safety,MK-19,Camera port ring: MK-19b block bored 24.8 deg off vertical (MK-19),monitoring,,FT-1V,0,0,0,0,1,1,
-monitoring-safety,MK-19,Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,
-monitoring-safety,MK-19,"Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
+gas-water,MK-27,"Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",gas,,FT-1/t3,0,0,1,1,0,0,1 x 135x36.5x13.5
+monitoring-safety,MK-19,Camera port ring: MK-19b block bored 24.8 deg off vertical (MK-19),monitoring,,FT-1V,0,0,0,0,1,1,1 x 50x50x22.5
+monitoring-safety,MK-19,Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 50x50x25.5
+monitoring-safety,MK-19,"Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 25.5x25.5x4
 monitoring-safety,MK-20,"Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",monitoring,,FT-1/t3,0,0,1,6,0,0,1 x 14.5x6x6; 1 x 30x12.5x12.5; 1 x 30x30x6; 1 x 35x12.5x12.5; 1 x 35x16x16; 1 x 38.5x16x16
 monitoring-safety,MK-20,"Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1V,1,6,1,6,1,6,1 x 14.5x6x6; 1 x 30x12.5x12.5; 1 x 30x30x6; 1 x 35x16x16; 1 x 38.5x16x16; 1 x 55x12.5x12.5
-monitoring-safety,MK-20,"Layer camera wedge, 1.4 deg (MK-20c)",monitoring,,FT-1/t3,0,0,1,1,0,0,
-monitoring-safety,MK-20,"Layer camera wedge, 2.5 deg (MK-20c)",monitoring,,FT-1V,0,0,0,0,1,1,
-monitoring-safety,MK-20,"Layer camera wedge, 2.9 deg (MK-20c)",monitoring,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,
-monitoring-safety,MK-21,"Light port ring and window (MK-21, MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MK-21,"Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused silica",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MK-21,"Light port ring and window (MK-21, MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MK-21,"Light port ring and window (MK-21, MON3): the window, Ø25.4 x 3 fused silica",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MK-22,"Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
+monitoring-safety,MK-20,"Layer camera wedge, 1.4 deg (MK-20c)",monitoring,,FT-1/t3,0,0,1,1,0,0,1 x 38x38x9
+monitoring-safety,MK-20,"Layer camera wedge, 2.5 deg (MK-20c)",monitoring,,FT-1V,0,0,0,0,1,1,1 x 38x38x9
+monitoring-safety,MK-20,"Layer camera wedge, 2.9 deg (MK-20c)",monitoring,,FT-0 FT-1/d25 FT-1/d40,1,1,1,1,0,0,1 x 38x38x9.5
+monitoring-safety,MK-21,"Light port ring and window (MK-21, MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 48x46x31
+monitoring-safety,MK-21,"Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused silica",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 25.5x25.5x4
+monitoring-safety,MK-21,"Light port ring and window (MK-21, MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 56x46x38.5
+monitoring-safety,MK-21,"Light port ring and window (MK-21, MON3): the window, Ø25.4 x 3 fused silica",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 25.5x25.5x4
+monitoring-safety,MK-22,"Photodiode branch plate, 17 mm off the mirror block (MK-22a, MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 66x66x8
 monitoring-safety,MK-22,"Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror block's back face (est.; MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,2,1,2,1,2,2 x 17x6x6
-monitoring-safety,MON1,Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON1,"Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",monitoring,,FT-1/t3,0,0,1,2,0,0,
-monitoring-safety,MON1,"Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)",monitoring,,FT-1V,0,0,0,0,1,2,
-monitoring-safety,MON1,Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1),monitoring,,FT-0 FT-1/d25 FT-1/d40,1,2,1,2,0,0,
-monitoring-safety,MON1,"Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,
-monitoring-safety,MON2,"LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,
-monitoring-safety,MON2,"Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON2,"Raking light from -x, 15 deg: SM1T2 coupler (MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON2,"Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON3,"Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON3,"Raking light from -y, 30 deg: SM1T2 coupler (MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON3,"Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON4,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,
+monitoring-safety,MON1,Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 26x26x5.5
+monitoring-safety,MON1,"Layer camera lens: Computar M0814-MP2, 8 mm f/1.4 (MON1)",monitoring,,FT-1/t3,0,0,1,2,0,0,1 x 18x18x0.5; 1 x 39.5x33.5x33.5
+monitoring-safety,MON1,"Layer camera lens: Computar M2514-MP2, 25 mm f/1.4 (MON1)",monitoring,,FT-1V,0,0,0,0,1,2,1 x 18x18x1; 1 x 40.5x38.5x33.5
+monitoring-safety,MON1,Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1),monitoring,,FT-0 FT-1/d25 FT-1/d40,1,2,1,2,0,0,1 x 21.5x21.5x2; 1 x 54x44x39
+monitoring-safety,MON1,"Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 8.5x8.5x0.5; 1 x 52x38x19
+monitoring-safety,MON2,"LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,2 x 103x75x61.5
+monitoring-safety,MON2,"Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 26x26x5.5
+monitoring-safety,MON2,"Raking light from -x, 15 deg: SM1T2 coupler (MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 32x32x12.5
+monitoring-safety,MON2,"Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 61x51x30.5
+monitoring-safety,MON3,"Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 26x26x5.5
+monitoring-safety,MON3,"Raking light from -y, 30 deg: SM1T2 coupler (MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 32x32x12.5
+monitoring-safety,MON3,"Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 61x51x30.5
+monitoring-safety,MON4,"Photodiode branch cage: ER2 rods cut to 41 (4), on the cube, ST1XY-S (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,4 x 41x6x6; 1 x 99.5x97.5x21.5
 monitoring-safety,MON4,"Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,5,1,5,1,5,1 x 3.5x3.5x0.5; 1 x 25.5x25.5x2.5; 1 x 30.5x30.5x7.5; 1 x 32x32x12.5; 1 x 71.5x52.5x22.5
-monitoring-safety,MON4,"Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-monitoring-safety,MON4,"Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,
-monitoring-safety,MON4,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,9,1,9,1,9,
+monitoring-safety,MON4,"Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 25x25x25
+monitoring-safety,MON4,"Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,1,1,1,1,1,1 x 59.5x52x50
+monitoring-safety,MON4,"Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S1 S2,1,9,1,9,1,9,4 x 26x26x2; 2 x 25x25x3.5; 1 x 25.5x25.5x9.5; 1 x 26x26x4; 1 x 38x30.5x30.5
 monitoring-safety,MON5,"AE cable to the decoupler, RG58C/U (MON5)",monitoring,,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,59,1,59,31 x 5x5x5; 11 x 5x5x3.5; 8 x 5x5x1.5; 4 x 5x5x4.5; 2 x 5x5x2; 2 x 5x5x4; 1 x 5x5x3
-monitoring-safety,MON5,"AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",monitoring,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
-monitoring-safety,MON5,AE sensor on the rod-end block: MISTRAS R15I-AST (MON5),monitoring,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,
+monitoring-safety,MON5,"AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",monitoring,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 48.5x28x10
+monitoring-safety,MON5,AE sensor on the rod-end block: MISTRAS R15I-AST (MON5),monitoring,piston,FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,0,0,1,1,1,1,1 x 63.5x36x28.5
 monitoring-safety,MON6,"Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 31.5x9x8
-monitoring-safety,MON6,"Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,
+monitoring-safety,MON6,"Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,1,1,1,0,0,1 x 98.5x1.5x1.5
 monitoring-safety,MON6,"Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",monitoring,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 62.5x9x2.5
-monitoring-safety,MON6,"Plate thermocouple, 1/16 in. type K (MON6)",monitoring,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
+monitoring-safety,MON6,"Plate thermocouple, 1/16 in. type K (MON6)",monitoring,piston,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 20x1.5x1.5
 monitoring-safety,MON6,"Surface thermocouples' leads, PFA twin-twist Ø1.0 (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,138,1,138,1,138,112 x 1x1x1; 7 x 6.5x1x1; 6 x 1x1x0.5; 3 x 3x1x1; 2 x 1.5x1x1; 2 x 2.5x1x1; 1 x 4x1x1; 1 x 5x1x1; 1 x 7x1x1; 1 x 7.5x1x1; 1 x 18.5x1x1; 1 x 40.5x1x1
 monitoring-safety,MON6,"Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,2 x 34x16.5x8
 monitoring-safety,MON6,"Surface thermocouples: beam tube, window ring (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V S2,1,2,1,2,1,2,1 x 52x13x10.5; 1 x 52x13x12
 monitoring-safety,MON6,"Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",cassette,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3,1,65,1,65,0,0,31 x 1.5x1.5x1.5; 27 x 2x1.5x1.5; 1 x 4x1.5x1.5; 1 x 5.5x1.5x1.5; 1 x 8x1.5x1.5; 1 x 24.5x5x4; 1 x 28.5x9.5x9.5; 1 x 54x4.5x2; 1 x 61x1.5x1.5
 monitoring-safety,MON6,"Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the cube's feedthrough 1",cassette,,FT-1V,0,0,0,0,1,4,1 x 24.5x4x4; 1 x 28.5x9.5x9.5; 1 x 83.5x1.5x1.5; 1 x 101x34.5x15.5
-monitoring-safety,MON6,"Well-block thermocouple, 1/16 in. type K (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
-monitoring-safety,MON8,Digitizer: PicoScope 4824A (MON8),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,
+monitoring-safety,MON6,"Well-block thermocouple, 1/16 in. type K (MON6)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 21x1.5x1.5
+monitoring-safety,MON8,Digitizer: PicoScope 4824A (MON8),monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,1,1,1,1,1,1 x 191.5x170.5x39
 monitoring-safety,MON8b,"PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the tower's front 5 Gbps port (MON8b)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,2,1,2,1,2,1 x 42x16x8.5; 1 x 43.5x30x17
 monitoring-safety,MON8b,"PicoScope USB 3.0 cable, Ø5.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",monitoring,,FT-0 FT-1/d25 FT-1/d40 FT-1/t3 FT-1V,1,61,1,61,1,61,30 x 5.5x5.5x5.5; 27 x 9.5x5.5x5.5; 1 x 5.5x5.5x1.5; 1 x 5.5x5.5x5; 1 x 14.5x5.5x5.5; 1 x 224x5.5x5.5

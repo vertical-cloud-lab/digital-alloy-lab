@@ -65,7 +65,7 @@ def main() -> None:
             d = cp[cfg].get(n)
             row[f"in_{cfg}"] = int(bool(d))
             row[f"solids_{cfg}"] = max((int(r["n_solids"] or 0) for r in d.values()), default=0) if d else 0
-        row["solids_sizes"] = solids_summary(sol.get((bmax, n), []))
+        row["solids_sizes"] = solids_summary(sol.get((bmax, n)) or sol.get(("*", n), []))
         out.append(row)
     out.sort(key=lambda r: (r["area"], r["pid"], r["name"]))
     with open(model.OUT / "inventory.csv", "w", newline="") as f:
