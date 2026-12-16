@@ -444,6 +444,9 @@ def post_case(name):
                        chamber_top_mean_um=float(np.nanmean(topc) * 1e6),
                        chamber_top_sa_um=float(np.nanmean(np.abs(topc - np.nanmean(topc))) * 1e6),
                        slab_packing=above / max(m["delta_um"] * 1e-6 * (g["x_c1"] - g["x_c0"]), 1e-18))
+        elif "solid_mm2" in m:                                  # the hopper: its pile is the dose, all of it moved
+            row.update(pile_solid_mm2=m["solid_mm2"], delivered_solid_mm2=m["solid_mm2"],
+                       delivered_mg_per_mm=m["solid_mm2"] * dem.RHO * 1e-3)
         doses.append(row)
     res["doses"] = doses
     # the layer on the plate and the heap on its way (first stage)
@@ -497,8 +500,9 @@ def post():
         r = json.loads(f.read_text())
         rows[r["case"]] = r
     L_ = ["| Case | Feed | Fill | DF | delta (um) | Dose delivered (mg/mm) | Pickup | Layer packing | Solid laid (um) | "
-          "Coverage | Holes > D50 | Sa (um) | CV in zone | Far edge / zone | Heap packing on the plate | Wall (min) |",
-          "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+          "Coverage | Holes > D50 | Sa (um) | CV in zone | First mm / zone | Far edge / zone | Heap packing on the plate | "
+          "Wall (min) |",
+          "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for name, r in rows.items():
         if "layer" not in r:
             continue
@@ -506,9 +510,11 @@ def post():
         d0 = r["doses"][0] if r["doses"] else {}
         hp = [h["packing"] for h in r.get("heap", []) if h["x_cord_mm"] > GEOM[r["geom"]]["x_p0"] * 1e3 - 0.5]
         L_.append(f"| {name} | {r['feed']} | {r['fill']} | {r['df']:g} | {r['delta_um']:.0f} | "
-                  f"{d0.get('delivered_mg_per_mm', float('nan')):.3f} | {d0.get('pickup', float('nan')):.2f} | "
+                  f"{d0.get('delivered_mg_per_mm', float('nan')):.3f} | "
+                  f"{('%.2f' % d0['pickup']) if 'pickup' in d0 else 'pile'} | "
                   f"{lay['packing']:.3f} | {lay['solid_um']:.1f} | {lay['coverage']:.0%} | {lay['holes_D50']:.0%} | "
-                  f"{lay['Sa_um']:.1f} | {lay['cv_zone']:.2f} | {lay['far_edge_ratio']:.2f} | "
+                  f"{lay['Sa_um']:.1f} | {lay['cv_zone']:.2f} | {lay['first_mm_ratio']:.2f} | "
+                  f"{lay['far_edge_ratio']:.2f} | "
                   f"{(np.mean(hp) if hp else float('nan')):.2f} | {sum(x['wall_min'] for x in r['doses']):.0f} |")
     L_ += ["", "| Case | Dose | delta (um) | Raised solid (mm² a mm) | Delivered (mm² a mm) | mg per mm of width | "
            "Pickup | From below the lip (mm²) | Left above the lip (mm²) | Chamber top after: mean (um), Sa (um) |",
@@ -521,6 +527,12 @@ def post():
                       f"{d['delivered_solid_mm2']:.4f} | {d['delivered_mg_per_mm']:.3f} | {d['pickup']:.2f} | "
                       f"{d['from_below_lip_solid_mm2']:.4f} | {d['left_above_lip_solid_mm2']:.4f} | "
                       f"{d['chamber_top_mean_um']:.1f}, {d['chamber_top_sa_um']:.1f} |")
+    L_ += ["", "Dose delivered: solid that left the chamber over its front lip, per mm of the strip's width (the hopper: its "
+           "whole pile). Pickup: that over the solid the step raised above the lips. Layer metrics in the measured zone "
+           "(PR 355's offsets from the plate's ends): packing in the 40 µm gap, solid laid as an equivalent thickness, "
+           "coverage of the plate on a 10 µm grid, holes wider than D50, Sa of the top surface, CV of the solid laid "
+           "along x. First mm and far edge: the solid laid in the plate's first mm and last 0.6 mm over the zone's mean. "
+           "Heap packing: solid over the heap's envelope in front of the cord, over the plate."]
     (OUT / "dose_spread.md").write_text("\n".join(L_) + "\n")
     print("\n".join(L_))
     figures(rows)
@@ -530,8 +542,10 @@ def figures(rows):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    cols = {"pl_df2": "#2a6fdb", "pt_df2": "#e3743a", "pv_df2": "#2b9e78", "h_df2": "#444444", "pl_df1": "#7aa6f0",
-            "h_df1": "#999999", "pl_df2_two": "#8e44ad"}
+    # the feed's color (chamber blue, hopper orange, as in every figure here); dose factor 1 dashed
+    cols = {"pl_df2": "#257de0", "pt_df2": "#00b894", "pv_df2": "#f2a600", "h_df2": "#f47230", "pl_df1": "#257de0",
+            "h_df1": "#f47230", "pl_df2_two": "#ee7fac"}
+    dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2))}
     labels = {"pl_df2": "piston, loose fill, DF 2", "pt_df2": "piston, tapped fill, DF 2",
               "pv_df2": "piston, vibrated fill, DF 2", "h_df2": "hopper pile, same solid as DF 2",
               "pl_df1": "piston, loose fill, DF 1", "h_df1": "hopper pile, same solid as DF 1",
@@ -541,7 +555,7 @@ def figures(rows):
         if "layer" not in r:
             continue
         ax.step(r["layer"]["profile_x_mm"], r["layer"]["profile_um"], where="mid", color=cols.get(name, "#000"),
-                lw=1.3, label=labels.get(name, name))
+                lw=2, ls=dash.get(name, "-"), label=labels.get(name, name))
     g = GEOM["plate"]
     z0, z1 = zone(g)
     ax.axvspan(z0 * 1e3, z1 * 1e3, color="#f3f3f3", zorder=0)
