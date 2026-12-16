@@ -3,8 +3,9 @@
 
 The bot token (`SLACK_LPBF_BOT_TOKEN`, job env in claude.yml) is a Slack bot
 token with `chat:write` and `channels:history` only. This helper is pinned to
-one channel and cleans every post first. See .claude/skills/lpbf-slack/SKILL.md
-for when to post and what to say.
+one channel and cleans every post first (GitHub-style links, bold, headings
+and bullets become Slack mrkdwn; top-level posts are capped at 700 characters).
+See .claude/skills/lpbf-slack/SKILL.md for when to post and what to say.
 
     python scripts/lpbf_slack.py check
     python scripts/lpbf_slack.py recent [--limit 30] [--thread TS]
@@ -46,6 +47,19 @@ BLOCKED = [
 TRIGGER = re.compile(r"(?<![`\w])@(claude(?:-[a-z]+)?(?:\+[\w.-]+)?)", re.I)
 # No channel-wide pings from the bot.
 BROADCAST = re.compile(r"<!(channel|here|everyone)[^>]*>|(?<!\w)@(channel|here|everyone)\b", re.I)
+
+# A top-level post is a headline, a link, a few bullets and an ask; details go in
+# the linked doc or a thread reply. --long overrides.
+MAX_TOP_LEVEL = 700
+
+
+def to_mrkdwn(text: str) -> str:
+    """Turn the GitHub markdown runs tend to write into Slack mrkdwn."""
+    text = re.sub(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)", r"<\2|\1>", text)  # [label](url)
+    text = re.sub(r"\*\*([^*\n]+)\*\*", r"*\1*", text)  # **bold**
+    text = re.sub(r"(?m)^#{1,6}\s+(.+)$", r"*\1*", text)  # headings
+    text = re.sub(r"(?m)^(\s*)[-*]\s+", r"\1• ", text)  # bullets
+    return text
 
 
 def _token() -> str:
@@ -131,7 +145,13 @@ def cmd_post(a: argparse.Namespace) -> None:
             if pat.search(m.get("text") or ""):
                 print(f"skipped: {a.skip_if_posted} was already posted at ts {m['ts']}")
                 return
-    body = clean(text)
+    body = clean(to_mrkdwn(text))
+    if not a.thread and not a.long and len(body) > MAX_TOP_LEVEL:
+        sys.exit(
+            f"Too long for a top-level post ({len(body)} characters, limit {MAX_TOP_LEVEL}). Keep the "
+            "headline, the link, at most four short bullets and the ask; move the rest to the linked "
+            "doc or a thread reply. Pass --long only if it really can't be shorter."
+        )
     footer = "" if a.no_footer else run_footer()
     if footer:
         body += "\n" + footer
@@ -160,6 +180,7 @@ def main() -> None:
     g.add_argument("--file")
     s.add_argument("--thread", help="reply in this thread (ts) instead of posting top-level")
     s.add_argument("--skip-if-posted", metavar="URL", help="do nothing if a recent message already has this URL")
+    s.add_argument("--long", action="store_true", help=f"allow a top-level post over {MAX_TOP_LEVEL} characters")
     s.add_argument("--no-footer", action="store_true", help="leave off the run/request links")
     s.add_argument("--dry-run", action="store_true", help="print the cleaned message, post nothing")
     s.set_defaults(fn=cmd_post)
