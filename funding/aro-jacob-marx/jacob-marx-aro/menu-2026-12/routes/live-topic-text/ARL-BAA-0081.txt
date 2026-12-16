@@ -1,0 +1,22 @@
+title: Super-Materials Research in support of the Sciences of Extreme Materials Competency
+
+office: Army Research Directorate (ARD)
+
+pocs: ['Victoria L. Blair, PhD']
+
+text: This program focuses on basic and applied research investigations of materials synthesis, processing and characterization of structural materials which perform in high temperature, highly dynamic chemical, mechanical, and thermal environments. An example extreme environment for this topic would be transient thermal loads, high-g loading, oxidizing environments, and corrosive gases. Research efforts that are supported by both experimental and computational efforts are encouraged. Structural materials of interest can include, carbon-fiber reinforced composites, silicon carbide fiber reinforced composites, ultra-high temperature ceramics (with and without fiber reinforcement), refractory metals, metal matrix and ceramic matrix composites. Machine learning-driven materials discovery may be used to accelerate research progress but must be supported with experimental methods. 
+Examples of research topics:
+- Fundamental discovery of crack propagation and failure mechanisms of materials in a computer-simulated use-environment or experimental environment.
+- Processing relationship with materials properties and characteristics of interest including strength, hardness and toughness at temperatures exceeding 1000°C. Thermal properties like thermal expansion, conductivity and emissivity.
+- Development of high temperature material evaluation methods and linkages back to process-property relationships of exemplar materials.
+- Mechanisms and characteristics of dissimilar material joints and interfaces.
+- Examinations of novel processing methods to improve interfacial strength and performance.
+- Examining multi-functionality, whereby an additional attribute beyond structural performance is optimized, such as high strength, thermal shock resistant materials that is also transparent to specific wavelengths of light.
+
+published: 2023-07-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Data Sciences and Informatics;Materials Science;Mechanics;Physics
+
+id: a3F830000000BZdEAM

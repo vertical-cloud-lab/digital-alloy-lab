@@ -1,0 +1,22 @@
+title: Fluid Dynamics
+
+office: Army Research Office (ARO)
+
+pocs: ['Kenneth O Granlund, PhD']
+
+text: Fluid dynamics plays a critical role in many Army operational capabilities. Accurate and efficient prediction of the flow physics required for the design of future advanced capabilities and improvements to the performance of existing systems is challenged by the nonlinear and high-dimensional character of the governing equations. In addition, Army relevant platforms are often dominated by flows with high degrees of unsteadiness, turbulence, and compressibility and are characterized by multiple and widely separated spatio-temporal scales and geometrical complexity of solid or flexible boundaries. The program seeks to support basic research investigations of fundamental and novel flow physics underpinning future concepts and capabilities for Army platforms. 
+The program seeks basic research proposals in the following three thrust areas:
+Dynamics of Unsteady and Separated Flows
+Efforts in this research area require novel and aggressive strategies for examination of the interplay between disparate spatio-temporal scales, the inclusion of physically significant sources of three dimensionality, and the characterization of the role of flow instabilities and nonlinear interactions across a range of Mach and Reynolds numbers appropriate to Army aerial vehicle and weapons systems. In all cases, the flow is characterized by a high degree of unsteadiness. Criteria for identifying the signatures of unsteady separation and/or incipient separation are of particular interest, as are diagnostics capable of real time measurements of such signatures. Historical management of complexity has often resulted in scientific approaches that lead to the elimination of potentially critical flow physics. Research efforts capable of gaining deep understanding of highly complicated flows are likely to allow these critical physics to be exploited.
+Nonlinear Flow Interactions and Turbulence  
+Many Army relevant flows are governed by strong nonlinearities and are fundamentally turbulent in nature. Historically, many analysis tools developed for linear dynamics have been applied to gain understanding of flow behaviors. The practical usefulness of such techniques has saturated; the ability to gain global understanding of the evolution of flows requires the development and use of approaches that can deal directly with inherent nonlinearities. Operator theoretic methods are making great strides in tackling the perennial difficulties associated with the Navier-Stokes equations. Our understanding of turbulent flows is also benefitting from new approaches based in dynamical systems theory to build frameworks beyond the notions based on Reynolds averaging and stochastic dynamics. By leveraging the existence of underlying deterministic structures, significant advances in the ability to design systems capable of not just dealing with turbulence but exploiting its dynamics may become possible. Modeling turbulent flows near walls at high Reynolds is a continuing challenge for practical applications of scale-resolving simulation methods. Creative numerical and theoretical constructs may benefit from novel non-intrusive diagnostics that can accurately measure turbulent flow properties near walls. 
+Dispersed-phase Interactions with Aerodynamic Surfaces
+Understanding the dynamics of the interaction of dispersed phases (sand, dust, rain, frozen precipitation) with aerodynamic surfaces is necessary to mitigate potential performance degradations and to expand the range of applicability of Army aerospace systems. Accurate prediction and description of dispersed-phase interactions within aerodynamic boundary layers, with solid surfaces, and with other dispersed-phase components is needed for a better understanding of the underlying flow physics.  Advances in modeling and simulation strategies capable of predicting near-surface dispersed phase and dense-phase effects are needed, as are quantitative diagnostics capable of interrogating local flow phenomena that impact overall aerodynamic performance.
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Mechanics
+
+id: a3Ft0000002Y39GEAS
