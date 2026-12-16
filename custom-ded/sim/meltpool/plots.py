@@ -122,10 +122,16 @@ def fig_summary(df):
 def fig_preheat(df):
     fig, axs = plt.subplots(1, 4, figsize=(15, 4.0), sharey=True)
     for ax, (s, geo) in zip(axs, [("IR1070", "thick"), ("IR1070", "wall"), ("B450", "thick"), ("B450", "wall")]):
+        ends = []
         for a in ORDER:
             d = df[(df.alloy == a) & (df.source == s) & (df.v_mm_s == 10)].sort_values("T0_C")
             ax.plot(d.T0_C, d[f"P_fusion_{geo}"], color=ALLOY_COLOR[a], marker="o", ms=5)
-            ax.text(410, d[f"P_fusion_{geo}"].values[-1], SHORT[a], fontsize=7, va="center", color=TEXT)
+            ends.append([d[f"P_fusion_{geo}"].values[-1], SHORT[a]])
+        ends.sort()
+        for i in range(1, len(ends)):  # keep labels at least 12 % apart
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] * 1.12)
+        for y, name in ends:
+            ax.text(412, y, name, fontsize=7, va="center", color=TEXT)
         ax.set_yscale("log")
         ax.set_xlim(0, 520)
         ax.set_xlabel("Substrate / interlayer temperature (C)")
@@ -230,23 +236,30 @@ def fig_fd():
     path = os.path.join(OUT, "fd_results.json")
     if not os.path.exists(path):
         return
-    fd = [r for r in json.load(open(path)) if r["A_s"] == r["A_l"] and "et_depth" in r]
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.2))
+    fd = [r for r in json.load(open(path)) if r["A_s"] == r["A_l"] and "et_depth" in r and r["A_s"] == 1.0]
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.6))
+    seen = set()
     for r in fd:
         c = ALLOY_COLOR[r["alloy"]]
-        axs[0].plot(r["et_depth"] * 1e3, r["fd_depth"] * 1e3, "o", color=c, ms=8)
-        axs[0].plot(r["ros_depth"] * 1e3, r["fd_depth"] * 1e3, "s", mfc="none", color=c, ms=8)
-        axs[0].annotate(r["label"], (r["et_depth"] * 1e3, r["fd_depth"] * 1e3), fontsize=6, xytext=(4, -8),
-                        textcoords="offset points", color=TEXT)
+        lab = SHORT[r["alloy"]] if r["alloy"] not in seen else None
+        seen.add(r["alloy"])
+        mk = "o" if r["mode"] == "thick" else "^"
+        axs[0].plot(r["et_depth"] * 1e3, r["fd_depth"] * 1e3, mk, color=c, ms=8, label=lab)
+        axs[0].plot(r["ros_depth"] * 1e3, r["fd_depth"] * 1e3, mk, mfc="none", color=c, ms=8)
         if r["mode"] == "thick":
-            axs[1].plot(r["et_width"] * 1e3, r["fd_width"] * 1e3, "o", color=c, ms=8)
-            axs[1].plot(r["ros_width"] * 1e3, r["fd_width"] * 1e3, "s", mfc="none", color=c, ms=8)
-    for ax, t in zip(axs, ("Pool depth (mm)", "Pool width, thick plate (mm)")):
-        lim = max(ax.get_xlim()[1], ax.get_ylim()[1])
+            axs[1].plot(r["et_width"] * 1e3, r["fd_width"] * 1e3, mk, color=c, ms=8)
+            axs[1].plot(r["ros_width"] * 1e3, r["fd_width"] * 1e3, mk, mfc="none", color=c, ms=8)
+    for ax, t in zip(axs, ("pool depth (mm)", "pool width, thick plate (mm)")):
+        lim = 1.05 * max(ax.get_xlim()[1], ax.get_ylim()[1])
         ax.plot([0, lim], [0, lim], color="#8c8c8c", lw=0.8)
-        ax.set_xlabel(f"Analytic: {t}  (filled = Eagar-Tsai / 2D Gaussian, open = Rosenthal)", fontsize=8)
-        ax.set_ylabel(f"Transient FV model: {t}", fontsize=8)
-    fig.suptitle("Transient model with k(T) and latent heat vs averaged-property analytic models", color=TEXT)
+        ax.set_xlim(0, lim)
+        ax.set_ylim(0, lim)
+        ax.set_xlabel(f"Analytic {t}")
+        ax.set_ylabel(f"Transient FV model {t}")
+    axs[0].legend(fontsize=8, loc="upper left")
+    fig.suptitle("Transient FV model (k(T), latent heat) vs averaged-property analytic models\n"
+                 "filled = Eagar-Tsai or 2D Gaussian wall, open = Rosenthal; circle = plate, triangle = 1 mm wall",
+                 color=TEXT, fontsize=10)
     save(fig, "fd_vs_analytic.png")
 
 

@@ -30,8 +30,9 @@ datasheet, **[G]** government report, **[S]** secondary (aggregator or encyclope
 4. **Absorptance jumps when copper melts, which makes start-up the hard step at IR.** Starting a pool on a cold,
    polished Cu plate with a 1 mm IR spot takes 5-16 kW delivered (solid absorptance 0.10-0.03); keeping one going
    takes about 7 kW on a plate or 2 kW on a wall [M]. In the transient model a 2.5 kW IR beam on a 1 mm Cu wall
-   (standing on a 25 C heat sink) gives a 0.54 mm deep pool if the coupling is 0.15 from the start, but never
-   starts a pool if the cold surface absorbs 0.05 or 0.10 [M]. Blue and green have almost no such gap.
+   (standing on a 25 C heat sink) starts a pool at once if the coupling is 0.15 from the start; if the cold surface
+   absorbs 0.10 the pool appears only after 14 mm of travel, once the wall has warmed, and at 0.05 never [M]. Blue
+   and green have almost no such gap.
 5. **Back reflection is worse for copper than for aluminum** because molten Cu still reflects about 85% at
    1070 nm, because copper needs several times more delivered power (so the reflected watts scale with it), and
    because a DED head looks straight down at a flat pool. A polished, flat target square to the beam can send
@@ -139,8 +140,9 @@ How k changes with temperature, and why:
 - **The consequence for pure Cu on a plate:** the 1.1 kW absorbed needed for a 1 mm fused bead is within 10% of
   the keyhole threshold [M]. A copper plate cannot be given a wide conduction pool from a small spot without its
   surface approaching boiling; the process window is a sliver, and a jump into keyhole mode (absorptance up to
-  0.91, NIST) is what makes IR copper processing unstable. Larger spots, preheat, thin sections or a short
-  wavelength widen it. CuNi and NAB at 1 mm sit comfortably in conduction mode up to 2-3 kW IR [M].
+  0.91, NIST) is what makes IR copper processing unstable. Larger spots, preheat or thin sections widen it; a
+  short wavelength lowers the delivered power at which it sits but not its relative width, since both limits
+  scale with absorbed power [M]. CuNi and NAB at 1 mm sit comfortably in conduction mode up to 2.4-3.3 kW IR [M].
 - Hess et al. 2011 [P] (abstract), https://doi.org/10.1016/j.phpro.2011.03.012: a 515 nm beam preheating copper
   raises absorptance and lowers the deep-penetration threshold of a 1030 nm beam (a hybrid green + IR head).
 - Gruber et al. 2021 [P] (citing others): stable IR LPBF of copper is "not possible" below about 500 W, even with

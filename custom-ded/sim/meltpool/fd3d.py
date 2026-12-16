@@ -67,7 +67,7 @@ class EnthalpyTable:
 
 def run(alloy, P, v, sigma, A_s, A_l, T0=298.0, mode="thick", t_wall=1.0e-3,
         dx=0.1e-3, d0=0.05e-3, growth=1.15, Ly=8e-3, Lz=8e-3, travel=10e-3, margin=3e-3,
-        eps=0.3, rtol=1e-5, verbose=False, snapshot=False, amg_every=20, bottom="adiabatic"):
+        eps=0.3, rtol=1e-5, verbose=False, snapshot=False, amg_every=20, bottom="adiabatic", dt_factor=1.0):
     t_start = time.time()
     Lx = travel + 2 * margin
     nx = int(round(Lx / dx))
@@ -87,7 +87,7 @@ def run(alloy, P, v, sigma, A_s, A_l, T0=298.0, mode="thick", t_wall=1.0e-3,
     tab = EnthalpyTable(alloy)
     T = np.full((nx, ny, nz), float(T0))
     H = tab.H_of(T)
-    dt = dx / v
+    dt = dt_factor * dx / v
     nsteps = int(round(travel / (v * dt)))
     x0 = margin
     # Gaussian flux integrated over each top-cell footprint (y-direction exact via erf)
