@@ -22,7 +22,7 @@ The shared web-search budget ran out partway through. Gaps that a fresh search c
 1. **GTAW (TIG) with cold wire, using 99.99% electrical Cu wire inside an argon tent.**
    - Cranfield built Cu walls at 125-150 A that reached **102% IACS** with no visible pores. Two conditions mattered: the O₂ level was below 800 ppm, and the measurement was 45 mm above the steel base (Williams et al., RAPDASA 2019, https://site.rapdasa.org/wp-content/uploads/2020/04/237-Williams.pdf) [P].
    - The same wire under a local torch shield was porous, and ERCu-type welding wire gave only about 20% IACS.
-   - It needs about 2.4 kVA [M], so it fits **one 231 V phase**. The kit costs about $6,000-15,000 (estimate).
+   - It needs about 2.4 kVA [M], so it fits **one 231 V phase**, with the cooler and feeder on a 120 V outlet. The kit costs about $6,000-15,000 (estimate).
    - Weak points: it is wire-fed, and the evidence is one conference paper.
 2. **Blue laser powder DED (0.2-1 kW).**
    - 99.6% dense at 650 W on 1,000 mm³ parts, but only 94.1% at 8,000 mm³ (https://doi.org/10.1016/j.jmapro.2022.11.064) [P]. 0.1% porosity at 180 W with a multi-beam head (https://doi.org/10.1007/s00170-024-14789-w) [P].
@@ -34,21 +34,21 @@ The shared web-search budget ran out partway through. Gaps that a fresh search c
 
 Out of reach for CB 154:
 
-- **EB wire:** pore-free, 100% IACS, but multi-million-dollar and rated for 208 kVA.
+- **EB wire:** pore-free, 100% IACS, but multi-million-dollar and rated for about 208 kVA [V].
 - **High-pressure cold spray:** 88-98% IACS, but its heaters are 17-47 kW and it needs helium or nitrogen in bulk.
-- **MELD friction deposition:** fully dense, but it needs tens of kW and bar feedstock.
+- **MELD friction deposition:** fully dense [P], but it needs tens of kW (estimate) and bar feedstock.
 
 **PTA powder is unproven for pure Cu.** No paper was found, Cu partly boiled off in W-Cu PTA work, and it needs 250 A or more, which is about 8.7 kVA [M].
 
 ### (b) Cu-Ni-Al-Fe-Mn naval alloys (CuNi 90/10, 70/30, NAB)
 
-These alloys conduct heat 8-14 times worse than Cu, so every melt route works. What separates the routes is evidence and feedstock.
+These alloys conduct heat 8-14 times worse than Cu (PR 245 survey), so every melt route works. What separates the routes is evidence and feedstock.
 
 1. **CMT or pulsed GMAW wire.** This is the strongest evidence of any route:
    - CuNi 90/10 at 133 A x 18.4 V, about 2.9 kg/h (https://doi.org/10.3390/ma17010050) [P].
    - CuNi 70/30 with no pores seen (https://doi.org/10.3390/ma17040876) [P].
    - NAB at 210 A x 19.4 V (https://doi.org/10.3389/fmats.2021.739542) [P], and pulsed GMAW NAB at up to 5 kg/h (https://doi.org/10.3390/ma9080652) [P].
-   - It needs 3.0-5.0 kVA, three-phase (Fronius TPS/i machines are three-phase only). **Mines already has a CMT cobot.**
+   - It needs 3.0-5.0 kVA [M], three-phase (Fronius TPS/i machines are three-phase only). **Mines already has a CMT cobot** (PR 245 survey).
    - Commercial wire chemistries only.
 2. **IR laser powder DED at about 1 kW.**
    - NAB over 99.8% dense from ultrasonic-atomized (rePOWDER) powder (Fraunhofer IPK) [PP].
@@ -82,7 +82,7 @@ Only powder-fed melt routes qualify. Wire fixes the chemistry. Cold spray does n
 
 1. **No capital: print it on Mines' UR10e + Fronius TPS 400i CMT.**
    - Use ERCuNi or ERCuNiAl wire for a dense alloy wall (evidence in (b)).
-   - ERCu wire gives a dense wall but only about 20% IACS.
+   - ERCu-type wire gives a dense wall, but only about 20% IACS (the GTAW result in (a)1).
 2. **In house: TIG cold wire in an argon tent on the UR12e.**
    - Parts: a 230 V TIG inverter (ESAB Rebel EMP 215ic at about $2,500-3,000 or Lincoln Aspect 230 at about $5,500-6,000 [D]), a cold-wire feeder ($2,000-6,000, estimate), a flexible Ar enclosure ($1,000-3,000, estimate) and 99.99% Cu wire.
    - That makes **$6,000-15,000 (estimate)** for the 102% IACS route in (a)1, inside 2.5 kVA.
@@ -110,7 +110,7 @@ Only powder-fed melt routes qualify. Wire fixes the chemistry. Cold spray does n
   - a 1 kW IR laser powder head, the proven option, which needs a Class 1 enclosure;
   - a PTA or micro-plasma powder torch, the cheap and unproven option, which needs only arc safety.
 
-A one-week PTA-powder trial on Al-bronze or CuNi powder would settle the choice between them for a few thousand dollars.
+A one-week PTA-powder trial on Al-bronze or CuNi powder would settle the choice between them for a few thousand dollars (estimate).
 
 ---
 
@@ -121,7 +121,7 @@ The study context gives about **11 A per phase at 231 V** free after the atomize
 | Connection | Free capacity | What runs on it |
 |---|---|---|
 | One phase, line to neutral, 231 V x 11 A | **2.5 kVA** | TIG at 150 A or less (pure Cu per (a)1, CuNi/NAB), micro-plasma, a laser of 500 W or less, blue at 500 W |
-| One phase, line to line, 400 V x 11 A | 4.4 kVA | a TIG at 175 A or more (the Miller Dynasty 210 draws 12 A at 400 V single-phase for 175 A at 100% duty [V]), 1 kW IR or 0.65 kW blue lasers |
+| One phase, line to line, 400 V x 11 A | 4.4 kVA | a TIG at about 160-170 A (estimate; the Miller Dynasty 210 draws 12 A at 400 V single-phase for 175 A at 100% duty [V]), 1 kW IR or 0.65 kW blue lasers |
 | Three phases, 3 x 400 V x 11 A | **7.6 kVA** | the 2 kW IR laser for pure Cu, CMT up to NAB, PTA at about 120-150 A |
 | A US 120 V / 20 A outlet at 80% continuous | 1.9 kVA | feeders, coolers, controls, the UR12e, fume extraction. The Fronius TransTig MV gives 100 A of TIG on 120 V [V]. |
 
@@ -182,6 +182,26 @@ Short form; the full values and sources are in `routes.csv`. "Powder?" means it 
 | Cold spray, low pressure | 1.1-4.5% porosity [P] | none | lower than HP [P] | ~5 [P] | 0.3-3 [P] | open air | finest cut only | $20k-60k (est.) | 3.3 + compressor |
 | Friction stir (MELD) | fully dense [P] | none | 104% for FSAM sheet (proxy) [P] | tens of mm (est.) | up to ~9 [P] | open air [P] | no (bar) | L3 "from $150k" [D] | tens of kW (est.) |
 | Others (SLD, UAM, ECAM) | SLD nearly pore-free [P] | none | none | — | — | air | SLD only | — | — |
+
+Resolution, throughput, cooling and the main hazard (short form; the sources are in `routes.csv`):
+
+| Route | Layer (mm) | Min wall (mm) | Rate (cm³/h) | Sealed chamber needed? | Cooling | Main hazard |
+|---|---|---|---|---|---|---|
+| Laser powder, IR | 0.15 [P] | 1-2 (est.) | 1.5 at 300 W [V]; ~50 at 1 kW (est.) | for conductivity-grade Cu (est.); not for CuNi/NAB [P] | water, about 3.7 kW of heat at 2 kW [M] | Class 4 laser |
+| Laser powder, blue | 0.11-0.12 [P] | 0.5-1 (est.) | ~1.5 at 180 W [P]; 5-10 at 650 W (est.) | advised: oxidation cut IACS [P] | at least 4 kW, 30 L/min or more at 1 kW [V] | Class 4, retinal |
+| Laser powder, green | n/a | ~2 (est.) | up to ~26 fed [P] | not used [P] | water, several kW (est.) | Class 4, retinal |
+| Laser wire, IR / blue multi-beam | ~1 (est.) | 2 [V] | 25 (IR), 42-110 (blue) for NAB [V] | no for NAB, yes for CuCrZr (50 ppm) [V] | chiller included [V] | Class 4 |
+| Laser hot-wire | 1.9 [P] | ~6 (est.) | ~220 (calc.) | not stated | multi-kW water (est.) | Class 4 |
+| GTAW cold wire | 1.37-1.92 [P] | ~5 (est.) | 40-70 (calc.) | **Ar tent for pure Cu** [P]; local for CuNi/NAB | TIG torch cooler [P] | arc |
+| GTAW hot wire | 1.2 [P] | ~6 (est.) | 60-140 (est.) | as cold wire | as cold wire | arc |
+| Pulsed GMAW | ~2 [P] | ~10 [P] | up to ~650 | no [P] | torch cooler above ~250 A (est.) | arc, spatter |
+| CMT | 1.2-3 [P] | ~5.5 [P] | 330-610 (calc.) | no [P] | torch cooler (est.) | arc |
+| PTA powder | 1.5-3 (est.) | ~5 (est.) | ~140 at 120 A (est.) | no: Ar through the torch [P] | air/water cooler, no chiller [V] | arc, powder |
+| Micro-plasma powder | 0.3-0.6 (est.) | ~2 [P] | ~5 [P] | no | small cooler [V] | arc, powder |
+| PTA wire | 1-2 (est.) | ~5 (est.) | up to ~200 | no | cooler (est.) | arc |
+| EB wire | 1 [P] | 1.5-4.3 [P] | 170-370 [P] | vacuum | chiller [V] | X-rays |
+| Cold spray, high / low pressure | sub-mm per pass (est.) | ~5-6 (est.) | 500-1,500 / 35-320 | no | none | gas pressure, dust |
+| Friction stir (MELD) | ~1 [P] | tens of mm (est.) | up to 1,000 [P] | no [P] | tool cooling (est.) | machinery |
 
 ---
 
@@ -268,7 +288,7 @@ Short form; the full values and sources are in `routes.csv`. "Powder?" means it 
 - **NAB.** CuAl8Ni6 at 175-256 A x 24.8-29.0 V (4.4-7.4 kW), 10-14 mm walls and about 2 mm layers, under Ar with no preheat. "Fully dense" by macrograph, at up to 5 kg/h (https://doi.org/10.3390/ma9080652) [P]. NSWC Carderock arc-DED NAB beats cast ([TR](https://apps.dtic.mil/sti/trecms/pdf/AD1147115.pdf)) [G].
 - **Pure Cu.**
   - ERCu-type wire carries Sn 0.8, Si 0.3 and Mn 0.2 wt% ([Lincoln](https://ch-delivery.lincolnelectric.com/api/public/content/bceb4ce8db314e2d97ac7cbb8177ac15)) [V], so expect low conductivity.
-  - TWI gives 175-240 A for Cu under 5 mm and 300-400 A with 200-300 °C preheat at 10-12.5 mm.
+  - TWI gives 175-240 A for Cu under 5 mm and 300-400 A with 200-300 °C preheat at 10-12.5 mm ([TWI](https://www.twi-global.com/technical-knowledge/job-knowledge/welding-of-copper-and-its-alloys-part-1-111)).
 - **Fit.** The fastest arc route, but the beads are too big and too hot for small libraries.
 
 **CMT.**
