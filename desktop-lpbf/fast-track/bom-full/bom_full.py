@@ -61,6 +61,13 @@ def buy(need: float, r: dict) -> dict:
     return min(opts, key=lambda o: (o["ext"], o["packs"]))
 
 
+def route_of(routes: set) -> str:
+    """A merged row's route: blank if any of its lines is bought either way or it has both kinds."""
+    if "" in routes or {"shop", "outside"} <= routes:
+        return ""
+    return routes.pop() if routes else ""
+
+
 def key_of(r: dict) -> tuple:
     pn = re.sub(r"\s+", "", r.get("part_number", "")).upper()
     v = r.get("vendor", "").strip().lower()
@@ -85,10 +92,14 @@ def main() -> None:
         k = key_of(r)
         m = merged.get(k)
         if m is None:
-            m = merged[k] = {"lines": [], "q": defaultdict(float)}
+            m = merged[k] = {"lines": [], "q": defaultdict(float), "qo": defaultdict(float)}
         m["lines"].append((r, q))
+        rt = r.get("route", "")
         for c in CFGS:
-            m["q"][c] += q[c]
+            if rt in ("", "shop"):
+                m["q"][c] += q[c]
+            if rt in ("", "outside"):
+                m["qo"][c] += q[c]
     out = []
     for k, m in merged.items():
         r0 = m["lines"][0][0]
@@ -101,7 +112,7 @@ def main() -> None:
             "subassembly": " | ".join(sorted({lr.get("subassembly", "") for lr, _ in m["lines"]})),
             "parts_csv_id": " ".join(sorted({lr.get("parts_csv_id", "") for lr, _ in m["lines"] if lr.get("parts_csv_id")})),
             "area": " ".join(sorted({lr.get("area", "") for lr, _ in m["lines"]})),
-            "route": r0.get("route", ""),
+            "route": route_of({lr.get("route", "") for lr, _ in m["lines"]}),
             "count_source": "/".join(sorted({lr.get("count_source", "") for lr, _ in m["lines"]})),
             "count_basis": " || ".join(lr.get("count_basis", "") for lr, _ in m["lines"] if lr.get("count_basis"))[:600],
             "url": best.get("url", "") or r0.get("url", ""), "price_source": best.get("price_source", ""),
@@ -111,18 +122,19 @@ def main() -> None:
         }
         ov = max((lr.get("spares", "") for lr, _ in m["lines"]), key=lambda s: fnum(s, -1))
         for c in CFGS:
-            qty = m["q"][c]
-            if row["unit"] in COUNTABLE:
-                qty = math.ceil(round(qty, 6))
-            sp = spares_for(cat, qty, ov) if qty > 0 else 0.0
-            b = buy(qty + sp, best)
-            row[f"qty_{c}"] = round(qty, 3)
-            row[f"spares_{c}"] = sp
-            row[f"packs_{c}"] = b["packs"]
-            row[f"ext_{c}"] = b["ext"]
-            if c == "FT-1":
-                row["pack_qty"], row["pack_usd"] = b["pack_qty"], b["pack_usd"]
-                row["unit_usd"] = round(b["pack_usd"] / b["pack_qty"], 4) if b["pack_qty"] else ""
+            for qk, sfx in (("q", ""), ("qo", "_outside")):
+                qty = m[qk][c]
+                if row["unit"] in COUNTABLE:
+                    qty = math.ceil(round(qty, 6))
+                sp = spares_for(cat, qty, ov) if qty > 0 else 0.0
+                b = buy(qty + sp, best)
+                row[f"qty_{c}{sfx}"] = round(qty, 3)
+                row[f"spares_{c}{sfx}"] = sp
+                row[f"packs_{c}{sfx}"] = b["packs"]
+                row[f"ext_{c}{sfx}"] = b["ext"]
+                if c == "FT-1" and (b["pack_qty"] or not row.get("pack_qty")):
+                    row["pack_qty"], row["pack_usd"] = b["pack_qty"], b["pack_usd"]
+                    row["unit_usd"] = round(b["pack_usd"] / b["pack_qty"], 4) if b["pack_qty"] else ""
         out.append(row)
     SUB = {s: i for i, s in enumerate(L.SUBASSEMBLIES)}
     out.sort(key=lambda r: (SUB.get(r["subassembly"].split(" | ")[0], 99), r["category"], r["vendor"], r["part_number"],
@@ -136,23 +148,23 @@ def main() -> None:
 FIELDS = ["bom_id", "subassembly", "category", "description", "vendor", "part_number", "url",
           "qty_FT-1", "unit", "spares_FT-1", "pack_qty", "packs_FT-1", "pack_usd", "unit_usd", "ext_FT-1",
           "qty_FT-0", "spares_FT-0", "packs_FT-0", "ext_FT-0", "qty_FT-1V", "spares_FT-1V", "packs_FT-1V", "ext_FT-1V",
-          "count_source", "count_basis", "route", "parts_csv_id", "area", "n_lines", "price_source", "price_read_utc",
+          "route", "qty_FT-1_outside", "packs_FT-1_outside", "ext_FT-1_outside", "qty_FT-0_outside", "ext_FT-0_outside",
+          "qty_FT-1V_outside", "ext_FT-1V_outside",
+          "count_source", "count_basis", "parts_csv_id", "area", "n_lines", "price_source", "price_read_utc",
           "notes"]
 
 
 def totals(out: list[dict], cfg: str) -> dict:
-    t = {"shop": 0.0, "outside": 0.0, "unpriced_rows": 0}
+    t = {"shop": 0.0, "outside": 0.0, "unpriced_rows": 0, "unpriced_rows_outside": 0}
     for r in out:
-        if not fnum(r[f"qty_{cfg}"], 0):
-            continue
-        e = r[f"ext_{cfg}"]
-        if e is None:
-            t["unpriced_rows"] += 1
-            continue
-        if r["route"] in ("", "shop"):
-            t["shop"] += e
-        if r["route"] in ("", "outside"):
-            t["outside"] += e
+        for sfx, key in (("", "shop"), ("_outside", "outside")):
+            if not fnum(r[f"qty_{cfg}{sfx}"], 0):
+                continue
+            e = r[f"ext_{cfg}{sfx}"]
+            if e is None:
+                t["unpriced_rows" + sfx] += 1
+                continue
+            t[key] += e
     return {k: (round(v, 2) if isinstance(v, float) else v) for k, v in t.items()}
 
 
@@ -209,30 +221,40 @@ def write(out: list[dict], rows: list[dict], audit: list[dict], ctx: L.Context) 
         d = {"file": r["_file"], "row": r["_row"], "bom_id": m["bom_id"] if m else "", "parts_csv_id": r.get("parts_csv_id", ""),
              "count_from": r.get("count_from"), "route": r.get("route", ""), "category": r.get("category", ""),
              "description": r.get("description", ""), "subassembly": r.get("subassembly", "")}
+        rt = r.get("route", "")
         for c in CFGS:
-            tot = fnum(m.get(f"qty_{c}"), 0) if m else 0
-            ext = m.get(f"ext_{c}") if m else None
             d[f"qty_{c}"] = round(q[c], 3)
-            d[f"value_{c}"] = "" if ext is None else (round(ext * q[c] / tot, 2) if tot else 0.0)
+            for sfx, ok in (("", rt in ("", "shop")), ("_outside", rt in ("", "outside"))):
+                tot = fnum(m.get(f"qty_{c}{sfx}"), 0) if m else 0
+                ext = m.get(f"ext_{c}{sfx}") if m else None
+                d[f"value_{c}{sfx}"] = 0.0 if not ok else ("" if ext is None else (round(ext * q[c] / tot, 2) if tot else 0.0))
         shares.append(d)
     dump(model.OUT / "line-values.csv", list(shares[0]) if shares else ["file"], shares)
 
     # cart by vendor (FT-1)
-    cart = [r for r in out if fnum(r["qty_FT-1"], 0)]
+    cart = [r for r in out if fnum(r["qty_FT-1"], 0) or fnum(r["qty_FT-1_outside"], 0)]
     cart.sort(key=lambda r: (r["vendor"].lower(), r["part_number"], r["description"]))
     cf = ["vendor", "part_number", "description", "url", "packs_FT-1", "pack_qty", "unit", "pack_usd", "ext_FT-1",
-          "qty_FT-1", "spares_FT-1", "route", "bom_id", "price_source", "price_read_utc"]
+          "qty_FT-1", "spares_FT-1", "route", "packs_FT-1_outside", "ext_FT-1_outside", "bom_id", "price_source",
+          "price_read_utc"]
     dump(HERE / "cart-by-vendor.csv", cf, cart)
 
     pc = model.parts_csv()
     summary = {"rows": len(out), "lines": len(rows), "totals": {c: totals(out, c) for c in CFGS},
                "parts_csv": parts_csv_totals(pc), "spare_rule": SPARE_RULE}
     for c in CFGS:
-        live = [r for r in out if fnum(r[f"qty_{c}"], 0) and r["category"] != "service"]
-        each = [r for r in live if r["unit"] in COUNTABLE]
-        summary[c] = {"unique_parts": len(live), "pieces": int(sum(fnum(r[f"qty_{c}"], 0) for r in each)),
-                      "pieces_with_spares": int(sum(fnum(r[f"qty_{c}"], 0) + fnum(r[f"spares_{c}"], 0) for r in each)),
-                      "length_rows": len(live) - len(each)}
+        summary[c] = {}
+        for sfx, key in (("", "shop"), ("_outside", "outside")):
+            live = [r for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and r["category"] != "service"]
+            each = [r for r in live if r["unit"] in COUNTABLE]
+            d = {"unique_parts": len(live), "pieces": int(sum(fnum(r[f"qty_{c}{sfx}"], 0) for r in each)),
+                 "pieces_with_spares": int(sum(fnum(r[f"qty_{c}{sfx}"], 0) + fnum(r[f"spares_{c}{sfx}"], 0) for r in each)),
+                 "length_rows": len(live) - len(each),
+                 "services": sum(1 for r in out if fnum(r[f"qty_{c}{sfx}"], 0) and r["category"] == "service")}
+            if key == "shop":
+                summary[c].update(d)
+            else:
+                summary[c]["outside"] = d
     top = sorted((r for r in out if r["unit"] in COUNTABLE), key=lambda r: -fnum(r["qty_FT-1"], 0))[:10]
     summary["top10_FT-1"] = [{"bom_id": r["bom_id"], "description": r["description"], "vendor": r["vendor"],
                               "part_number": r["part_number"], "qty": r["qty_FT-1"]} for r in top]

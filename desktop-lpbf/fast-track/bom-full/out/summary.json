@@ -1,21 +1,24 @@
 {
- "rows": 301,
- "lines": 372,
+ "rows": 545,
+ "lines": 708,
  "totals": {
   "FT-0": {
-   "shop": 38829.3,
-   "outside": 38653.3,
-   "unpriced_rows": 0
+   "shop": 53504.44,
+   "outside": 49841.64,
+   "unpriced_rows": 0,
+   "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 40922.53,
-   "outside": 40746.53,
-   "unpriced_rows": 0
+   "shop": 68371.28,
+   "outside": 61677.5,
+   "unpriced_rows": 0,
+   "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 50281.56,
-   "outside": 50105.56,
-   "unpriced_rows": 0
+   "shop": 75078.35,
+   "outside": 69503.56,
+   "unpriced_rows": 0,
+   "unpriced_rows_outside": 0
   }
  },
  "parts_csv": {
@@ -34,47 +37,106 @@
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 231,
-  "pieces": 991,
-  "pieces_with_spares": 1158,
-  "length_rows": 10
+  "unique_parts": 359,
+  "pieces": 1800,
+  "pieces_with_spares": 2057,
+  "length_rows": 51,
+  "services": 2,
+  "outside": {
+   "unique_parts": 360,
+   "pieces": 1819,
+   "pieces_with_spares": 2076,
+   "length_rows": 37,
+   "services": 1
+  }
  },
  "FT-1": {
-  "unique_parts": 257,
-  "pieces": 1036,
-  "pieces_with_spares": 1219,
-  "length_rows": 10
+  "unique_parts": 421,
+  "pieces": 1956,
+  "pieces_with_spares": 2255,
+  "length_rows": 59,
+  "services": 4,
+  "outside": {
+   "unique_parts": 440,
+   "pieces": 1997,
+   "pieces_with_spares": 2296,
+   "length_rows": 41,
+   "services": 1
+  }
  },
  "FT-1V": {
-  "unique_parts": 259,
-  "pieces": 1075,
-  "pieces_with_spares": 1264,
-  "length_rows": 10
+  "unique_parts": 411,
+  "pieces": 1939,
+  "pieces_with_spares": 2234,
+  "length_rows": 58,
+  "services": 2,
+  "outside": {
+   "unique_parts": 421,
+   "pieces": 1968,
+   "pieces_with_spares": 2263,
+   "length_rows": 41,
+   "services": 1
+  }
  },
  "top10_FT-1": [
   {
+   "bom_id": "B0344",
+   "description": "Insulated wire ferrules, 18 AWG (Z+F), 500/pk",
+   "vendor": "AutomationDirect",
+   "part_number": "V30AE000009",
+   "qty": 200
+  },
+  {
    "bom_id": "B0015",
-   "description": "M6 x 1.0 x 12 mm socket button head cap screw, 18-8 stainless (ISO 7380)",
+   "description": "M6 x 1.0 x 12 mm button head socket cap screw, 18-8 stainless (stand brackets; cabinet feet to the uprights)",
    "vendor": "Bolt Depot",
    "part_number": "6644",
-   "qty": 114
+   "qty": 127
   },
   {
    "bom_id": "B0017",
-   "description": "Drop-in T-nut M6, 30 series, 80/20 13117",
+   "description": "80/20 13117 30 series M6 standard drop-in T-nut",
    "vendor": "80/20 Inc.",
    "part_number": "13117",
-   "qty": 113
+   "qty": 125
+  },
+  {
+   "bom_id": "B0378",
+   "description": "Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",
+   "vendor": "",
+   "part_number": "",
+   "qty": 100
+  },
+  {
+   "bom_id": "B0342",
+   "description": "Insulated wire ferrules, 14 AWG",
+   "vendor": "",
+   "part_number": "",
+   "qty": 80
+  },
+  {
+   "bom_id": "B0376",
+   "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
+   "vendor": "AutomationDirect",
+   "part_number": "DN-T12-A",
+   "qty": 72
   },
   {
    "bom_id": "B0003",
-   "description": "80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners)",
+   "description": "80/20 30-4302 30 series 2-hole inside corner bracket (tie bars to the uprights)",
    "vendor": "80/20 Inc.",
    "part_number": "30-4302",
-   "qty": 54
+   "qty": 58
   },
   {
-   "bom_id": "B0043",
+   "bom_id": "B0343",
+   "description": "Insulated wire ferrules, 22 AWG",
+   "vendor": "",
+   "part_number": "",
+   "qty": 40
+  },
+  {
+   "bom_id": "B0053",
    "description": "80/20 cut charge, 30-3030 cut to length (one cut a piece)",
    "vendor": "80/20 Inc.",
    "part_number": "30-3030 cut charge",
@@ -84,43 +146,8 @@
    "bom_id": "B0008",
    "description": "M8 x 1.25 hex nylon-insert lock nut, class 8 steel, zinc plated (DIN 985)",
    "vendor": "Bolt Depot",
-   "part_number": "",
+   "part_number": "4806",
    "qty": 24
-  },
-  {
-   "bom_id": "B0012",
-   "description": "M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded)",
-   "vendor": "Bolt Depot",
-   "part_number": "",
-   "qty": 24
-  },
-  {
-   "bom_id": "B0021",
-   "description": "M8 fender washer, 8.4 x 32 x 2 mm (8.4 x 30-32 OD), zinc plated steel",
-   "vendor": "Bolt Depot",
-   "part_number": "",
-   "qty": 24
-  },
-  {
-   "bom_id": "B0019",
-   "description": "3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.063 in.)",
-   "vendor": "Bolt Depot",
-   "part_number": "",
-   "qty": 20
-  },
-  {
-   "bom_id": "B0035",
-   "description": "M6 x 1.0 x 16 mm socket button head cap screw, 18-8 stainless (ISO 7380)",
-   "vendor": "Bolt Depot",
-   "part_number": "6645",
-   "qty": 20
-  },
-  {
-   "bom_id": "B0037",
-   "description": "80/20 13129 M6 standard drop-in T-nut, 45 series",
-   "vendor": "80/20 Inc.",
-   "part_number": "13129",
-   "qty": 20
   }
  ]
 }

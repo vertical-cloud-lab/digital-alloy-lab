@@ -138,7 +138,8 @@ def read(pg, url: str, query: str = "") -> dict:
             break
     rec["final_url"] = pg.url
     rec["title"] = pg.title()[:160]
-    m = BLOCK.search(text[:4000])
+    # a challenge page can say so only in its title (Digi-Key's Cloudflare "Just a moment...", 2026-12-16)
+    m = BLOCK.search(text[:4000]) or BLOCK.search(rec["title"])
     if m:
         rec["status"] = f"blocked: {m.group(0)}"
         shot = STATE / f"blocked-{s}-{int(time.time())}.png"
