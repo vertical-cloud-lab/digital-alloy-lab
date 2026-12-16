@@ -47,7 +47,7 @@ These alloys conduct heat 8-14 times worse than Cu (PR 245 survey), so every mel
 1. **CMT or pulsed GMAW wire.** This is the strongest evidence of any route:
    - CuNi 90/10 at 133 A x 18.4 V, about 2.9 kg/h (https://doi.org/10.3390/ma17010050) [P].
    - CuNi 70/30 with no pores seen (https://doi.org/10.3390/ma17040876) [P].
-   - NAB at 210 A x 19.4 V (https://doi.org/10.3389/fmats.2021.739542) [P], and pulsed GMAW NAB at up to 5 kg/h (https://doi.org/10.3390/ma9080652) [P].
+   - NAB by CMT at 210 A x 19.4 V, density not reported (https://doi.org/10.3389/fmats.2021.739542) [P]. NAB by pulsed GMAW was "fully dense" at up to 5 kg/h (https://doi.org/10.3390/ma9080652) [P], and NSWC arc-DED NAB beats cast [G].
    - It needs 3.0-5.0 kVA [M], three-phase (Fronius TPS/i machines are three-phase only). **Mines already has a CMT cobot** (PR 245 survey).
    - Commercial wire chemistries only.
 2. **IR laser powder DED at about 1 kW.**
@@ -172,7 +172,7 @@ Short form; the full values and sources are in `routes.csv`. "Powder?" means it 
 | **GTAW cold wire** | **no pores in Ar tent; porous with local shield [P]** | CuNi/NAB weld well (TWI) | **102% (99.99% wire, Ar tent); ~20% ERCu [P]** | ~5-8 (est.) | 0.4-0.6 (calc.) | **Ar tent <800 ppm for Cu [P]** | no | $6k-15k (est.) | **2.4 / 1.9** |
 | GTAW hot wire | no AM data | CuNi bead on Cu [P] | none | 5.4 [P] | ~1.5-2x cold (est.) | as cold wire | no | +$8k-20k (est.) | 2.9 / 2.4 |
 | Pulsed GMAW | no data; ERCu wire alloyed [V] | NAB "fully dense" [P]; NSWC [G] | ~20% with ERCu (est.) | 10-14 wall [P] | up to 5 [P] | local Ar [P] | no | $5k-12k (est.) | 7.4 / 5.4 |
-| **CMT** | Cu1897 0.28% porosity [P] | **CuNi 90/10, 70/30, NAB dense [P]** | "comparable", no number [P] | 5.5-7.5 [P] | 2.9-4.8 (calc.) | local Ar-He [P] | no | $25k-45k (est.); **Mines has one** | 3.8 / 3.0-5.0 |
+| **CMT** | Cu1897 0.28% porosity [P] | **CuNi 90/10 slight edge microporosity, 70/30 no pores [P]**; NAB density not reported [P] | "comparable", no number [P] | 5.5-7.5 [P] | 2.9-4.8 (calc.) | local Ar-He [P] | no | $25k-45k (est.); **Mines has one** | 3.8 / 3.0-5.0 |
 | **PTA powder** | **no data (gap)** | Al-bronze overlays [P]; W-Cu few pores [P]; walls: gap | none | 5-12 (est.) | 1.4 fed at 120 A [P] | local Ar via torch [P] | **yes, 50-150 µm** | $15k-35k DIY (est.); $5k-50k CN [D] | 8.7 / 3.9 |
 | Micro-plasma powder | no data | no data | none | 2.1-2.5 wall [P] | 0.04 (wire) [P] | local Ar | yes (est.) | $5k-15k (est.) | 1.4 / 1.1 |
 | PTA wire | no data | 316L/NAB demo [N] | none | 5-10 (est.) | up to 1.8 (Ti) [P] | local | no | $15k-30k (est.) | 8.7 / 4.8 |
@@ -294,9 +294,9 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
 
 **CMT.**
 
-- **CuNi 90/10.** 133 A x 18.4 V, 7 m/min of 1.0 mm wire, 1.2 mm layers, 7 mm wall, Ar/He 50/50, slight edge microporosity (https://doi.org/10.3390/ma17010050) [P].
+- **CuNi 90/10.** 133 A x 18.4 V, 7 m/min of 1.0 mm wire, 800 mm/min, 1.2 mm torch stroke per layer, 7 mm walls, Ar/He 50/50 and 150 °C interpass, on a Gefertec machine with a Fronius CMT source. "A small amount of microporosity" was found, mainly near the edges. UTS was 495-520 MPa (https://doi.org/10.3390/ma17010050) [P].
 - **CuNi 70/30.** 8 m/min of 1.2 mm wire, 5.5-7.5 mm beads, 75Ar/25He, no pores seen (https://doi.org/10.3390/ma17040876) [P].
-- **NAB.** 210 A x 19.4 V, Ar-30He, 100-300 °C interlayer (https://doi.org/10.3389/fmats.2021.739542) [P].
+- **NAB.** 210 A x 19.4 V, 9 m/min of 1.2 mm SG-CuAl8Ni6 wire, 6 mm/s, Ar-30He at 18 L/min and 100-300 °C interlayer. The paper reports **no porosity or density measurement** (https://doi.org/10.3389/fmats.2021.739542) [P]. Dense NAB is shown for pulsed GMAW (Ding 2016) and by NSWC.
 - **Cu1897 wire.** Porosity fell from 6.69% to 0.28% with arc-length correction (https://doi.org/10.3390/app14209188) [P].
 - **Pure Cu walls.** UTS 310 MPa, with conductivity "comparable" to other AM Cu but no number given (https://doi.org/10.1177/09544089241245116) [P].
 - **CuCrZr.** WAAM CuCrZr aged to 45.8 MS/m, which is 79% IACS (https://doi.org/10.1016/j.jallcom.2023.171786) [P].
