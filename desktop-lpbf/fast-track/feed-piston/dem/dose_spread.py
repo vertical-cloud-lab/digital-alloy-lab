@@ -32,6 +32,8 @@ Two more geometries:
           row on the same chamber, to see how much each step delivers and how that varies layer to layer.
   two     (case pl_df2_two) a second chamber, flush, between the plate's far land and the pit: what the first
           chamber's surplus leaves on the second chamber's top on its way to the overflow (a two-sided layout).
+  land4   (case pl_df2_l4) the plate strip with FT-1's 4 mm land between the chamber and the plate instead of 0.5 mm:
+          does the chamber's thin start on the plate go away when the heap has as far to travel as the hopper's?
 
     python dose_spread.py run --case pl_df2        # one case (~0.5-1 h on one core)
     python dose_spread.py queue pl_df2 h_df2 ...   # cases one after another
@@ -84,6 +86,8 @@ GEOM = {
     "doses": dict(x_c0=0.8e-3, x_c1=2.4e-3, x_p0=None, x_p1=None, x_ovf=3.2e-3, lx=4.0e-3, d_ch=0.52e-3),
     "two":   dict(x_c0=0.8e-3, x_c1=3.2e-3, x_p0=3.7e-3, x_p1=8.5e-3, x_ovf=11.8e-3, lx=12.4e-3, d_ch=0.35e-3,
                   x_b0=9.0e-3, x_b1=11.4e-3, d_ch2=0.12e-3),
+    # FT-1's concept: a 4 mm land between the chamber's front lip and the plate (out/layout.md, out/cad/)
+    "land4": dict(x_c0=0.8e-3, x_c1=3.2e-3, x_p0=7.2e-3, x_p1=12.0e-3, x_ovf=12.4e-3, lx=13.1e-3, d_ch=0.35e-3),
 }
 CASES = {
     "pl_df2": dict(feed="piston", fill="loose", df=2.0, geom="plate", frames=90),
@@ -95,6 +99,7 @@ CASES = {
     "pl_df2_two": dict(feed="piston", fill="loose", df=2.0, geom="two"),
     "d_loose": dict(feed="piston", fill="loose", df=2.0, geom="doses", doses=3),
     "d_tapped": dict(feed="piston", fill="tapped", df=2.0, geom="doses", doses=3),
+    "pl_df2_l4": dict(feed="piston", fill="loose", df=2.0, geom="land4"),
 }
 
 
@@ -544,22 +549,25 @@ def figures(rows):
     import matplotlib.pyplot as plt
     # the feed's color (chamber blue, hopper orange, as in every figure here); dose factor 1 dashed
     cols = {"pl_df2": "#257de0", "pt_df2": "#00b894", "pv_df2": "#f2a600", "h_df2": "#f47230", "pl_df1": "#257de0",
-            "h_df1": "#f47230", "pl_df2_two": "#ee7fac"}
-    dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2))}
+            "h_df1": "#f47230", "pl_df2_two": "#ee7fac", "pl_df2_l4": "#257de0"}
+    dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2)), "pl_df2_l4": (0, (1, 1.5))}   # land 4 mm dotted
     labels = {"pl_df2": "piston, loose fill, DF 2", "pt_df2": "piston, tapped fill, DF 2",
               "pv_df2": "piston, vibrated fill, DF 2", "h_df2": "hopper pile, same solid as DF 2",
               "pl_df1": "piston, loose fill, DF 1", "h_df1": "hopper pile, same solid as DF 1",
-              "pl_df2_two": "piston, loose, DF 2, second chamber downstream"}
+              "pl_df2_two": "piston, loose, DF 2, second chamber downstream",
+              "pl_df2_l4": "piston, loose fill, DF 2, 4 mm land (FT-1's concept)"}
     fig, ax = plt.subplots(figsize=(10, 4.2))
     for name, r in rows.items():
         if "layer" not in r:
             continue
-        ax.step(r["layer"]["profile_x_mm"], r["layer"]["profile_um"], where="mid", color=cols.get(name, "#000"),
-                lw=2, ls=dash.get(name, "-"), label=labels.get(name, name))
+        x0 = GEOM[r["geom"]]["x_p0"] * 1e3
+        ax.step(np.array(r["layer"]["profile_x_mm"]) - x0, r["layer"]["profile_um"], where="mid",
+                color=cols.get(name, "#000"), lw=2, ls=dash.get(name, "-"), label=labels.get(name, name))
     g = GEOM["plate"]
     z0, z1 = zone(g)
-    ax.axvspan(z0 * 1e3, z1 * 1e3, color="#f3f3f3", zorder=0)
-    ax.set_xlabel("x along the plate (mm); the cord enters at %.1f and leaves at %.1f" % (g["x_p0"] * 1e3, g["x_p1"] * 1e3))
+    ax.axvspan((z0 - g["x_p0"]) * 1e3, (z1 - g["x_p0"]) * 1e3, color="#f3f3f3", zorder=0)
+    ax.set_xlabel("distance along the plate from where the cord enters (mm); the plate is %.1f mm long"
+                  % ((g["x_p1"] - g["x_p0"]) * 1e3))
     ax.set_ylabel("solid laid (µm)")
     ax.set_title("The layer on the plate, 40 µm gap, 3 mm cord at 40 mm/s (PR 355's DEM). Gray: the measured zone.",
                  fontsize=9, loc="left")
