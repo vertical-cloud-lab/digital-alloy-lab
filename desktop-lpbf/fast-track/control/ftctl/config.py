@@ -265,6 +265,25 @@ class Scan:
         return 2 ** 20 / (2.0 * self.focal_mm * self.field_angle_rad)
 
 
+@dataclass
+class BackReflection:
+    """Recipe rules that keep the plate's and the melt pool's return out of the fiber (issue 451; backref.py has the
+    rules and their numbers; analysis/optics/back-reflection/README.md has the study). Checked with the scan field: on
+    the recipe before the purge and on each layer as released. The lens axis is where Scan's offsets put it."""
+    r_min_mm: float = 15.0              # keep-out about the lens axis: the T3 blanks start at 16 mm, the Ø40's Ø30 build
+                                        # area at 15 mm; inside 14 mm a smooth melt pool can return 7-166 W to the core
+    min_speed_mm_s: float = 100.0       # no parked (crawling) beam: a still beam's symmetric keyhole returns up to
+                                        # 40-150 W (estimate: the keyhole must lean; LPBF marks at 500-2000 mm/s)
+    direction: str = "inward"           # hatch scanned away from the axis: 'inward' (turn the recipe's hatch toward
+                                        # the axis, then refuse what still breaks the rule), 'enforce' (refuse),
+                                        # 'warn' (log), 'off'
+    min_angle_deg: float = 90.0         # hatch at least this far from straight outward: a smooth pool's worst 29 ->
+                                        # 4.1 W into the core, 32 -> 16 W into the cladding (issue 451 §10.4; a
+                                        # rippled pool can return more: sim/run_pool_ripple.py)
+    bare_layers: int = 1                # layers that lie on the bare plate (a sparse first layer shows the plate)
+    bare_max_W: Optional[float] = None  # power cap on those layers; None: no cap (every return scales with the power)
+
+
 @dataclass(frozen=True)
 class ScanField:
     """Where the scan card may mark in one state, with one bed (#357's note for #356; #363).
@@ -349,6 +368,7 @@ class Config:
     # stops a build, while it is dark (DOOR_SIGN_DARK); without it, SIGN_LIT is not read.
     door_sign: bool = False
     scan_field: ScanField = field(default_factory=lambda: scan_field("FT-1", "d40"))   # ScanField; for_bed, for_state
+    backref: BackReflection = field(default_factory=BackReflection)   # issue 451: keep-out, no parked beam, direction
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)

@@ -28,6 +28,7 @@ from .clock import Clock
 from .config import Config, ppm_at_frost_point
 from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
+from . import backref
 from .field import check_layer as field_check_layer, check_program as field_check_program
 from .hw.interfaces import Machine
 from .logger import BuildLog
@@ -75,6 +76,11 @@ class Supervisor:
         self.m = machine
         self.cfg = cfg
         self.prog = program
+        self._br_turned = None
+        if cfg.backref.direction == "inward":
+            # issue 451: every hatch vector runs toward the lens axis (backref.inward_program); logged in check_recipe
+            self.prog, self._br_turned = backref.inward_program(program, backref.axis_xy(cfg.scan),
+                                                                cfg.backref.min_angle_deg)
         self.log = log
         self.clock = clock
         self.sm = StateMachine(clock, on_change=lambda a, b, r: log.event("state", b.value, r))
@@ -122,6 +128,7 @@ class Supervisor:
         self.mode = 0
         self._recipe_checked = None
         self._field_checked = None
+        self._br_checked = None
         self._oneshots = []                                     # [(t, fn)]: after()
         self.log.control_attrs["envelopes"] = "[]"
         self.log.control_attrs["mode"] = "0"
@@ -539,6 +546,11 @@ class Supervisor:
         if not self.snap.get("LASER_PS_ACTIVE"):
             self.ask("laser_start", "Press LASER START", lambda: self.snap["LASER_PS_ACTIVE"], 600.0)
         self.m.laser.configure()
+        sta = self.m.laser.status()
+        if sta & (1 << STA_BACK_REFLECTION):                 # issue 451: never arm on a standing back-reflection alarm
+            raise Fault(Code.BACK_REFLECTION, f"STA bit 3 (high back reflection) already set before arming "
+                        f"(STA {sta:#010x}): inspect the plate and the optics, then reset the laser's errors",
+                        self.clock.now(), dict(sta=sta))
         self.m.laser.emission(True)
         if not self.wait_until(lambda: bool(self.m.laser.status() & (1 << STA_EMISSION)), 5.0, poll=0.2):
             raise Fault(Code.LASER_FAULT, f"EMON not acknowledged (STA {self.m.laser.status():#010x})",
@@ -763,6 +775,12 @@ class Supervisor:
             if bad:
                 self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
                 raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
+            bad, warn = backref.check_layer(self.cfg.backref, backref.axis_xy(self.cfg.scan), layer)
+            for w in warn:
+                self.log.event("warning", "BR_RULE", w)
+            if bad:
+                self.log.control_record(k, "back-reflection rules", text="NOT loaded: " + bad[0])
+                raise Fault(Code.BR_RULE, bad[0], self.clock.now())
             if self._low_between() and not self.outputs.get("ARGON"):   # #426: the sheet back before the scan
                 self.set_out("ARGON", True)
                 self.set_out("ARGON_LOW", False)
@@ -929,6 +947,19 @@ class Supervisor:
                 raise Fault(Code.FIELD_LIMIT, f"{len(bad)} layer(s) of the recipe outside the scan field: "
                             + "; ".join(bad[:4]), self.clock.now())
             self._field_checked = fkey
+        bkey = (repr(self.cfg.backref), backref.axis_xy(self.cfg.scan), tuple(layers))
+        if self._br_checked != bkey and self._br_turned is not None:
+            self.log.event("recipe", "BR_RULE", f"hatch turned toward the lens axis: {self._br_turned} vector(s) "
+                           f"reversed or split (direction 'inward'; the melted area is unchanged)")
+        if self._br_checked != bkey:
+            bad, warn = backref.check_program(self.cfg.backref, bkey[1], self.prog, bkey[2])
+            self.log.event("recipe", "BR_RULE", "; ".join((bad + warn)[:4]) if bad or warn else
+                           f"every vector passes the back-reflection rules ({self.cfg.backref.r_min_mm:g} mm keep-out, "
+                           f"no parked beam, direction {self.cfg.backref.direction})")
+            if bad:
+                raise Fault(Code.BR_RULE, f"{len(bad)} back-reflection rule(s) broken by the recipe: "
+                            + "; ".join(bad[:4]), self.clock.now())
+            self._br_checked = bkey
         if self.envelope is None:
             return
         key = (self.envelope.digest(), tuple(layers))

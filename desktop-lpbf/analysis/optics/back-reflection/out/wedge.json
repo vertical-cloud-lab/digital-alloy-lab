@@ -1,0 +1,1665 @@
+{
+ "note": "400 W, k 0.72 for the ghosts (as run_stray.py); the pool rows are uncoated-slide watts like out/pool_ripple.json (a V-coated slide adds 13.5 %), smooth pool, worst over the T3 blanks with and without ftctl's hatch rule; lean_change: the chief ray's extra lean on the bed against the first case, mrad (+y: away from the lens axis over the blanks)",
+ "ghosts": {
+  "n_points": 324,
+  "cases": {
+   "uncoated slide, level": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 9482.908711535865,
+      "worst_at": [
+       -32.0,
+       -9.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 16.045462139687782,
+      "into_lens_share": 0.19444444444444442,
+      "parts": {
+       "flange and beam tube (6061)": 80,
+       "into the lens (returns.py)": 63,
+       "lens collar (6061)": 38,
+       "lens nose (outside the \u00d870 exit)": 143
+      },
+      "core_W_max": 7.446348717766344e-45
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 49866.698551149195,
+      "worst_at": [
+       -32.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 6.02099587415788,
+      "into_lens_share": 0.18827160493827155,
+      "parts": {
+       "flange and beam tube (6061)": 84,
+       "into the lens (returns.py)": 61,
+       "lens collar (6061)": 42,
+       "lens nose (outside the \u00d870 exit)": 137
+      },
+      "core_W_max": 7.864451379024209e-45
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 12.942516121727278,
+      "worst_Wcm2": 565166.1182310252,
+      "worst_at": [
+       44.0,
+       -13.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.21366678486122884,
+      "into_lens_share": 0.13580246913580252,
+      "parts": {
+       "flange and beam tube (6061)": 133,
+       "into the lens (returns.py)": 44,
+       "lens collar (6061)": 37,
+       "lens nose (outside the \u00d870 exit)": 110
+      },
+      "core_W_max": 3.531468388172848e-44
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 12.506521659580635,
+      "worst_Wcm2": 529720.4189665355,
+      "worst_at": [
+       -44.0,
+       -5.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.7164047990039153,
+      "into_lens_share": 0.12962962962962965,
+      "parts": {
+       "flange and beam tube (6061)": 135,
+       "into the lens (returns.py)": 42,
+       "lens collar (6061)": 35,
+       "lens nose (outside the \u00d870 exit)": 112
+      },
+      "core_W_max": 3.4651589224961616e-44
+     }
+    ],
+    "lean_change_mrad_mean": [
+     0.0,
+     0.0
+    ],
+    "lean_change_mrad_range_y": [
+     0.0,
+     0.0
+    ]
+   },
+   "uncoated slide, normal tilted 2 deg toward -y (the axis)": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 9482.217699339362,
+      "worst_at": [
+       -32.0,
+       -9.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 16.04608095921173,
+      "into_lens_share": 0.19444444444444442,
+      "parts": {
+       "flange and beam tube (6061)": 80,
+       "into the lens (returns.py)": 63,
+       "lens collar (6061)": 38,
+       "lens nose (outside the \u00d870 exit)": 143
+      },
+      "core_W_max": 8.408938218849617e-45
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 49860.705111507494,
+      "worst_at": [
+       32.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 6.021507963681981,
+      "into_lens_share": 0.18827160493827155,
+      "parts": {
+       "flange and beam tube (6061)": 84,
+       "into the lens (returns.py)": 61,
+       "lens collar (6061)": 42,
+       "lens nose (outside the \u00d870 exit)": 137
+      },
+      "core_W_max": 8.881089011259038e-45
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 12.942516121727278,
+      "worst_Wcm2": 561421.4636931433,
+      "worst_at": [
+       44.0,
+       3.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.3825527199471742,
+      "into_lens_share": 0.25617283950617287,
+      "parts": {
+       "flange and beam tube (6061)": 94,
+       "into the lens (returns.py)": 83,
+       "lens collar (6061)": 32,
+       "lens nose (outside the \u00d870 exit)": 115
+      },
+      "core_W_max": 9.065561069040993e-06
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 12.506521659580635,
+      "worst_Wcm2": 547769.7328989541,
+      "worst_at": [
+       44.0,
+       -5.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.019749053416553315,
+      "into_lens_share": 0.25617283950617287,
+      "parts": {
+       "flange and beam tube (6061)": 98,
+       "into the lens (returns.py)": 83,
+       "lens collar (6061)": 28,
+       "lens nose (outside the \u00d870 exit)": 115
+      },
+      "core_W_max": 8.89533938092899e-06
+     }
+    ],
+    "lean_change_mrad_mean": [
+     -8.406046991884218e-16,
+     -0.030477787814188556
+    ],
+    "lean_change_mrad_range_y": [
+     -0.03059938527089079,
+     -0.03025527191141686
+    ]
+   },
+   "V-coated slide, level": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 9482.908711535865,
+      "worst_at": [
+       -32.0,
+       -9.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 16.045462139687782,
+      "into_lens_share": 0.19444444444444442,
+      "parts": {
+       "flange and beam tube (6061)": 80,
+       "into the lens (returns.py)": 63,
+       "lens collar (6061)": 38,
+       "lens nose (outside the \u00d870 exit)": 143
+      },
+      "core_W_max": 7.446348717766344e-45
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 49866.698551149195,
+      "worst_at": [
+       -32.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 6.02099587415788,
+      "into_lens_share": 0.18827160493827155,
+      "parts": {
+       "flange and beam tube (6061)": 84,
+       "into the lens (returns.py)": 61,
+       "lens collar (6061)": 42,
+       "lens nose (outside the \u00d870 exit)": 137
+      },
+      "core_W_max": 7.864451379024209e-45
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 0.960498,
+      "worst_Wcm2": 41942.45702482594,
+      "worst_at": [
+       44.0,
+       -13.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.21366678486122884,
+      "into_lens_share": 0.13580246913580252,
+      "parts": {
+       "flange and beam tube (6061)": 133,
+       "into the lens (returns.py)": 44,
+       "lens collar (6061)": 37,
+       "lens nose (outside the \u00d870 exit)": 110
+      },
+      "core_W_max": 2.620795131333829e-45
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 0.958096755,
+      "worst_Wcm2": 40580.7008761936,
+      "worst_at": [
+       -44.0,
+       -5.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.7164047990039153,
+      "into_lens_share": 0.12962962962962965,
+      "parts": {
+       "flange and beam tube (6061)": 135,
+       "into the lens (returns.py)": 42,
+       "lens collar (6061)": 35,
+       "lens nose (outside the \u00d870 exit)": 112
+      },
+      "core_W_max": 2.6545810334559425e-45
+     }
+    ],
+    "lean_change_mrad_mean": [
+     0.0,
+     0.0
+    ],
+    "lean_change_mrad_range_y": [
+     0.0,
+     0.0
+    ]
+   },
+   "V-coated slide, window wedged 1 deg (thick edge +y)": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 9849.879540075322,
+      "worst_at": [
+       -36.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 15.72590870777489,
+      "into_lens_share": 0.2808641975308642,
+      "parts": {
+       "flange and beam tube (6061)": 66,
+       "into the lens (returns.py)": 91,
+       "lens collar (6061)": 32,
+       "lens nose (outside the \u00d870 exit)": 135
+      },
+      "core_W_max": 1.3294782844299525e-16
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 51272.73330902699,
+      "worst_at": [
+       0.0,
+       23.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 5.9030093536349,
+      "into_lens_share": 0.16975308641975306,
+      "parts": {
+       "flange and beam tube (6061)": 86,
+       "into the lens (returns.py)": 55,
+       "lens collar (6061)": 47,
+       "lens nose (outside the \u00d870 exit)": 136
+      },
+      "core_W_max": 8.507505469524729e-53
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 0.960498,
+      "worst_Wcm2": 40927.09004363868,
+      "worst_at": [
+       44.0,
+       -13.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.6482172702668922,
+      "into_lens_share": 0.11728395061728392,
+      "parts": {
+       "flange and beam tube (6061)": 139,
+       "into the lens (returns.py)": 38,
+       "lens collar (6061)": 37,
+       "lens nose (outside the \u00d870 exit)": 110
+      },
+      "core_W_max": 2.835090184903968e-53
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 0.958096755,
+      "worst_Wcm2": 41835.27363394658,
+      "worst_at": [
+       -36.0,
+       15.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.21562304420024586,
+      "into_lens_share": 0.11728395061728392,
+      "parts": {
+       "flange and beam tube (6061)": 139,
+       "into the lens (returns.py)": 38,
+       "lens collar (6061)": 39,
+       "lens nose (outside the \u00d870 exit)": 108
+      },
+      "core_W_max": 2.8716386653055857e-53
+     }
+    ],
+    "lean_change_mrad_mean": [
+     -1.2230100334385424e-14,
+     4.496307824864107
+    ],
+    "lean_change_mrad_range_y": [
+     4.406013484174208,
+     4.6429157505212535
+    ]
+   },
+   "V-coated slide, window wedged 2 deg (thick edge +y)": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 10564.775058580486,
+      "worst_at": [
+       -36.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 15.15094727361126,
+      "into_lens_share": 0.3672839506172839,
+      "parts": {
+       "flange and beam tube (6061)": 58,
+       "into the lens (returns.py)": 119,
+       "lens collar (6061)": 30,
+       "lens nose (outside the \u00d870 exit)": 117
+      },
+      "core_W_max": 0.0004661773709198091
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 53898.00819756816,
+      "worst_at": [
+       0.0,
+       27.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 5.693430972165049,
+      "into_lens_share": 0.15740740740740744,
+      "parts": {
+       "flange and beam tube (6061)": 92,
+       "into the lens (returns.py)": 51,
+       "lens collar (6061)": 49,
+       "lens nose (outside the \u00d870 exit)": 132
+      },
+      "core_W_max": 1.6783472041125644e-61
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 0.960498,
+      "worst_Wcm2": 42027.653025265514,
+      "worst_at": [
+       40.0,
+       7.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.1226813251923743,
+      "into_lens_share": 0.11111111111111116,
+      "parts": {
+       "flange and beam tube (6061)": 143,
+       "into the lens (returns.py)": 36,
+       "lens collar (6061)": 42,
+       "lens nose (outside the \u00d870 exit)": 103
+      },
+      "core_W_max": 5.593021012193799e-62
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 0.958096755,
+      "worst_Wcm2": 41950.20354985312,
+      "worst_at": [
+       -32.0,
+       19.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.07163402983724129,
+      "into_lens_share": 0.11111111111111116,
+      "parts": {
+       "flange and beam tube (6061)": 145,
+       "into the lens (returns.py)": 36,
+       "lens collar (6061)": 40,
+       "lens nose (outside the \u00d870 exit)": 103
+      },
+      "core_W_max": 5.665123275443997e-62
+     }
+    ],
+    "lean_change_mrad_mean": [
+     -4.355226741662265e-15,
+     8.97623698605442
+    ],
+    "lean_change_mrad_range_y": [
+     8.8157856485305,
+     9.248997356963496
+    ]
+   },
+   "V-coated slide, window wedged 1 deg (thick edge -y)": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 10977.81828568474,
+      "worst_at": [
+       0.0,
+       23.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 14.844122999301332,
+      "into_lens_share": 0.11728395061728392,
+      "parts": {
+       "flange and beam tube (6061)": 102,
+       "into the lens (returns.py)": 38,
+       "lens collar (6061)": 50,
+       "lens nose (outside the \u00d870 exit)": 134
+      },
+      "core_W_max": 9.479056377548356e-89
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 49366.96225312946,
+      "worst_at": [
+       32.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 6.0639697018514,
+      "into_lens_share": 0.19444444444444442,
+      "parts": {
+       "flange and beam tube (6061)": 82,
+       "into the lens (returns.py)": 63,
+       "lens collar (6061)": 38,
+       "lens nose (outside the \u00d870 exit)": 141
+      },
+      "core_W_max": 1.3925918451398408e-37
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 0.960498,
+      "worst_Wcm2": 41665.42975359917,
+      "worst_at": [
+       44.0,
+       -13.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.3821361491829873,
+      "into_lens_share": 0.1450617283950617,
+      "parts": {
+       "flange and beam tube (6061)": 126,
+       "into the lens (returns.py)": 47,
+       "lens collar (6061)": 42,
+       "lens nose (outside the \u00d870 exit)": 109
+      },
+      "core_W_max": 4.64075337462443e-38
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 0.958096755,
+      "worst_Wcm2": 41954.04403330881,
+      "worst_at": [
+       -44.0,
+       -5.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.06126340077316984,
+      "into_lens_share": 0.13580246913580252,
+      "parts": {
+       "flange and beam tube (6061)": 130,
+       "into the lens (returns.py)": 44,
+       "lens collar (6061)": 40,
+       "lens nose (outside the \u00d870 exit)": 110
+      },
+      "core_W_max": 4.700579508080065e-38
+     }
+    ],
+    "lean_change_mrad_mean": [
+     3.315763301785595e-15,
+     -4.5169327597893005
+    ],
+    "lean_change_mrad_range_y": [
+     -4.684272742861068,
+     -4.406313283797016
+    ]
+   },
+   "V-coated slide, window wedged 2 deg (thick edge -y)": {
+    "faces": [
+     {
+      "face": "window, upper face",
+      "P_W": 3.92,
+      "worst_Wcm2": 12965.78191283768,
+      "worst_at": [
+       0.0,
+       19.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 13.574082958917069,
+      "into_lens_share": 0.05555555555555558,
+      "parts": {
+       "flange and beam tube (6061)": 140,
+       "into the lens (returns.py)": 18,
+       "lens collar (6061)": 45,
+       "lens nose (outside the \u00d870 exit)": 121
+      },
+      "core_W_max": 3.836069990424311e-148
+     },
+     {
+      "face": "window, lower face",
+      "P_W": 3.8808,
+      "worst_Wcm2": 49018.22885587684,
+      "worst_at": [
+       -36.0,
+       -13.0
+      ],
+      "worst_on": "lens nose (outside the \u00d870 exit)",
+      "worst_L_mm": 6.09429349753862,
+      "into_lens_share": 0.21604938271604934,
+      "parts": {
+       "flange and beam tube (6061)": 80,
+       "into the lens (returns.py)": 70,
+       "lens collar (6061)": 38,
+       "lens nose (outside the \u00d870 exit)": 136
+      },
+      "core_W_max": 4.905343322091248e-31
+     },
+     {
+      "face": "slide, upper face",
+      "P_W": 0.960498,
+      "worst_Wcm2": 42032.34577422638,
+      "worst_at": [
+       44.0,
+       -5.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.11562290365819818,
+      "into_lens_share": 0.1635802469135802,
+      "parts": {
+       "flange and beam tube (6061)": 120,
+       "into the lens (returns.py)": 53,
+       "lens collar (6061)": 41,
+       "lens nose (outside the \u00d870 exit)": 110
+      },
+      "core_W_max": 1.6346848974546752e-31
+     },
+     {
+      "face": "slide, lower face",
+      "P_W": 0.958096755,
+      "worst_Wcm2": 41318.72097369813,
+      "worst_at": [
+       -44.0,
+       -13.0
+      ],
+      "worst_on": "flange and beam tube (6061)",
+      "worst_L_mm": 0.48501072990089766,
+      "into_lens_share": 0.1635802469135802,
+      "parts": {
+       "flange and beam tube (6061)": 122,
+       "into the lens (returns.py)": 53,
+       "lens collar (6061)": 41,
+       "lens nose (outside the \u00d870 exit)": 108
+      },
+      "core_W_max": 1.6557583889631885e-31
+     }
+    ],
+    "lean_change_mrad_mean": [
+     -1.606739432860296e-15,
+     -9.058799728719707
+    ],
+    "lean_change_mrad_range_y": [
+     -9.414531630302758,
+     -8.817002438327705
+    ]
+   }
+  }
+ },
+ "pool": {
+  "Rq_um": 0.0,
+  "lc_um": 15.0,
+  "rms_slope_per_axis_rad": 0.0,
+  "n_real": 1,
+  "coherent_share": 1.0,
+  "level": {
+   "worst_core_W_any_direction": 28.801139944726767,
+   "worst_core_W_direction_rule": 4.09769807396408,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 4.09769807396408,
+    "20-25 mm": 2.15330130160916,
+    "25-30 mm": 1.2222291218211927,
+    "30-40 mm": 0.9394632729876294,
+    "40-90 mm": 0.8870713857792671
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 2.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 31.366894937254198,
+    "coll_housing": 205.27917783263953,
+    "head": 274.6493827553934
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 16.59612646557599,
+    "coll_housing": 53.79730177683004,
+    "head": 260.49219807728036
+   }
+  },
+  "window wedged 2 deg (thick edge -y)": {
+   "worst_core_W_any_direction": 80.23300060474298,
+   "worst_core_W_direction_rule": 4.345566510689015,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 4.340143087233167,
+    "20-25 mm": 4.345566510689015,
+    "25-30 mm": 1.4946713984643443,
+    "30-40 mm": 1.1399956455662805,
+    "40-90 mm": 0.8882228794466592
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     -12.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 2.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 62.53788163408382,
+    "coll_housing": 258.3686203755634,
+    "head": 278.18867892492165
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 20.42950667600903,
+    "coll_housing": 113.96533665881051,
+    "head": 278.18867892492165
+   }
+  },
+  "head tilted 1 deg the right way": {
+   "worst_core_W_any_direction": 24.337053166122608,
+   "worst_core_W_direction_rule": 1.1080772172381759,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 1.1080772172381759,
+    "20-25 mm": 0.9766056846600359,
+    "25-30 mm": 0.887326054815764,
+    "30-40 mm": 0.8888628955504253,
+    "40-90 mm": 0.8872408969377437
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 60.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 36.45843112424224,
+    "coll_housing": 136.61683214379136,
+    "head": 249.8743095686956
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 9.935728543909647,
+    "coll_housing": 33.977243227471604,
+    "head": 88.48240423820707
+   }
+  },
+  "head tilted 0.5 deg the wrong way": {
+   "worst_core_W_any_direction": 68.54728642416796,
+   "worst_core_W_direction_rule": 4.348810073068816,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 4.348810073068816,
+    "20-25 mm": 4.2957811608125755,
+    "25-30 mm": 1.4653382525766565,
+    "30-40 mm": 1.1039041929130107,
+    "40-90 mm": 0.8881547807068463
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     -6.0,
+     -12.0
+    ],
+    "k": 0.58,
+    "depth_um": 2.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 62.57263157802507,
+    "coll_housing": 262.6157757789973,
+    "head": 276.77296045711034
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 21.187151259792042,
+    "coll_housing": 94.85313734335793,
+    "head": 276.77296045711034
+   }
+  },
+  "window wedged 2 deg (thick edge +y)": {
+   "worst_core_W_any_direction": 25.909419846517665,
+   "worst_core_W_direction_rule": 1.4286313189771955,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 1.4286313189771955,
+    "20-25 mm": 1.2178548076788374,
+    "25-30 mm": 0.9513943540978622,
+    "30-40 mm": 0.8871017169626791,
+    "40-90 mm": 0.8878210997471768
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 60.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 30.05379142226596,
+    "coll_housing": 131.6618175064518,
+    "head": 276.77296045711034
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 10.352385147781229,
+    "coll_housing": 45.30299096996214,
+    "head": 140.86398754722526
+   }
+  },
+  "head tilted 0.5 deg the right way": {
+   "worst_core_W_any_direction": 25.86257764526732,
+   "worst_core_W_direction_rule": 1.4785981585022214,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 1.4785981585022214,
+    "20-25 mm": 1.2804007410113372,
+    "25-30 mm": 0.983368027249875,
+    "30-40 mm": 0.8875871718700393,
+    "40-90 mm": 0.8864773931612929
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 60.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 28.520833492215043,
+    "coll_housing": 147.23472065237613,
+    "head": 277.480819691016
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 10.010475928666985,
+    "coll_housing": 46.718709437773455,
+    "head": 152.18973528971568
+   }
+  },
+  "head tilted 3 deg the right way": {
+   "worst_core_W_any_direction": 9.344280506912924,
+   "worst_core_W_direction_rule": 0.9734153978195059,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 0.8776833631989636,
+    "20-25 mm": 0.9051707298521559,
+    "25-30 mm": 0.9734153978195059,
+    "30-40 mm": 0.7947429231463623,
+    "40-90 mm": 0.2730760695169095
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     18.0,
+     -12.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 40.0,
+    "lag_um": 20.0,
+    "scan_deg": 135
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 13.845087514465083,
+    "coll_housing": 60.875894115886624,
+    "head": 138.74040984550834
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 6.933699381260337,
+    "coll_housing": 17.69648084764146,
+    "head": 33.269383993565945
+   }
+  },
+  "head tilted 1 deg the wrong way": {
+   "worst_core_W_any_direction": 81.8537570289408,
+   "worst_core_W_direction_rule": 10.277199052509463,
+   "worst_core_W_direction_rule_standard_error": 0.0,
+   "worst_core_W_direction_rule_by_radius": {
+    "16-20 mm": 10.277199052509463,
+    "20-25 mm": 4.337623931165434,
+    "25-30 mm": 3.326412840927849,
+    "30-40 mm": 1.31867651911651,
+    "40-90 mm": 0.88822193557227
+   },
+   "worst_direction_rule_at": {
+    "xy": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 1.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "worst_front_W_any_direction": {
+    "cladding": 115.82739538549421,
+    "coll_housing": 261.90791654509167,
+    "head": 274.64938275539345
+   },
+   "worst_front_W_direction_rule": {
+    "cladding": 30.922780014919212,
+    "coll_housing": 196.78486702577172,
+    "head": 274.6493827553934
+   }
+  }
+ },
+ "design_basis": {
+  "core": {
+   "level": {
+    "worst_W": 28.801139944726767,
+    "worst_with_direction_rule_W": 4.09769807396408,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 0.5 deg the right way": {
+    "worst_W": 26.009627659798575,
+    "worst_with_direction_rule_W": 1.4785981585022214,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 1 deg the right way": {
+    "worst_W": 25.85355153571495,
+    "worst_with_direction_rule_W": 1.1080772172381759,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_W": 9.337326360218642,
+    "worst_with_direction_rule_W": 1.2304991716738582,
+    "worst_with_rule_at": {
+     "at": [
+      17.0,
+      -13.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 10.0,
+     "scan_deg": 135
+    }
+   },
+   "head tilted 1 deg the wrong way": {
+    "worst_W": 83.00180896397102,
+    "worst_with_direction_rule_W": 10.277199052509463,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 1.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "window wedged 2 deg (thick edge +y)": {
+    "worst_W": 25.753504232144266,
+    "worst_with_direction_rule_W": 1.4286313189771955,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "window wedged 2 deg (thick edge -y)": {
+    "worst_W": 80.23300060474298,
+    "worst_with_direction_rule_W": 4.345566510689015,
+    "worst_with_rule_at": {
+     "at": [
+      -12.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   }
+  },
+  "front": {
+   "head tilted 1 deg the right way": {
+    "any direction": {
+     "core": {
+      "max_W": 22.749908511371146,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 8.408953123053317
+     },
+     "cladding": {
+      "max_W": 25.645909316408243,
+      "at": [
+       -20.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 13.528793490171122
+     },
+     "coll_housing": {
+      "max_W": 131.6618175064526,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 79.28023419743377
+     },
+     "head": {
+      "max_W": 248.69454417885814,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 127.50117823160758
+     },
+     "on_Y": {
+      "max_W": 219.43636251075688,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 130.60789375819357
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 1.1080772172381759,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 0.6578657743581924
+     },
+     "cladding": {
+      "max_W": 8.088592256810431,
+      "at": [
+       16.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 4.258941811335329
+     },
+     "coll_housing": {
+      "max_W": 33.505337071534505,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 18.89984154528108
+     },
+     "head": {
+      "max_W": 85.88692038055324,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 41.00077984833555
+     },
+     "on_Y": {
+      "max_W": 58.5163633362011,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 31.452545293208097
+     }
+    }
+   },
+   "head tilted 1 deg the wrong way": {
+    "any direction": {
+     "core": {
+      "max_W": 77.59985851780112,
+      "at": [
+       -8.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 17.63788788291323
+     },
+     "cladding": {
+      "max_W": 112.83678583156959,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 27.532957428900723
+     },
+     "coll_housing": {
+      "max_W": 261.90791654509763,
+      "at": [
+       -12.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 151.97737751954608
+     },
+     "head": {
+      "max_W": 277.00891353508547,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 219.26333025357968
+     },
+     "on_Y": {
+      "max_W": 281.72797509445667,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 201.2286499941832
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 10.277199052509463,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 2.458072478721378
+     },
+     "cladding": {
+      "max_W": 33.71469912668047,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 10.931303903648393
+     },
+     "coll_housing": {
+      "max_W": 193.4815239342153,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 53.62426951965321
+     },
+     "head": {
+      "max_W": 277.00891353508547,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 135.27976470197157
+     },
+     "on_Y": {
+      "max_W": 219.908268666694,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 75.78026354090042
+     }
+    }
+   },
+   "window wedged 2 deg (thick edge +y)": {
+    "any direction": {
+     "core": {
+      "max_W": 25.625571688224387,
+      "at": [
+       0.0,
+       -6.0
+      ],
+      "mean_of_worst_W": 10.463725346973108
+     },
+     "cladding": {
+      "max_W": 32.66034778505936,
+      "at": [
+       -20.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 15.785233174594596
+     },
+     "coll_housing": {
+      "max_W": 147.70662680831467,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 88.9228499837486
+     },
+     "head": {
+      "max_W": 275.121288911337,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 148.98077342934542
+     },
+     "on_Y": {
+      "max_W": 215.1892071073228,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 147.28191126797162
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 1.4286313189771955,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 0.7700549143503413
+     },
+     "cladding": {
+      "max_W": 10.74005084271203,
+      "at": [
+       -8.0,
+       -6.0
+      ],
+      "mean_of_worst_W": 5.054527216863049
+     },
+     "coll_housing": {
+      "max_W": 40.112023254653984,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 21.64476235231525
+     },
+     "head": {
+      "max_W": 150.06615758800027,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 52.53102025839884
+     },
+     "on_Y": {
+      "max_W": 65.12304951932059,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 34.8266743081584
+     }
+    }
+   },
+   "window wedged 2 deg (thick edge -y)": {
+    "any direction": {
+     "core": {
+      "max_W": 80.23300060474298,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 14.05030178385488
+     },
+     "cladding": {
+      "max_W": 75.0241246985656,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 22.43434493259492
+     },
+     "coll_housing": {
+      "max_W": 258.6045734535378,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 135.1381928551899
+     },
+     "head": {
+      "max_W": 279.36844431477107,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 197.23317787391534
+     },
+     "on_Y": {
+      "max_W": 278.42463200289683,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 185.23889641051383
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 4.345566510689015,
+      "at": [
+       -12.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 1.7125371992856413
+     },
+     "cladding": {
+      "max_W": 23.741777391267036,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 8.625568373143762
+     },
+     "coll_housing": {
+      "max_W": 121.75178823177326,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 39.57719627792527
+     },
+     "head": {
+      "max_W": 279.36844431477107,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 107.66538947705149
+     },
+     "on_Y": {
+      "max_W": 129.302286726767,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 57.6040114347227
+     }
+    }
+   }
+  },
+  "note": "core: run_design.py's basis (1 mm grid over the blanks, 40 shapes, 8 directions, k 0.58/0.86); front: run_cladding.py's (its points, 600 rays, k 0.58/0.86), as its pool(); uncoated slide"
+ },
+ "field": {
+  "n_points": 1113,
+  "cases": {
+   "window wedged 1 deg (thick edge +y)": {
+    "k 0.58": {
+     "lean_change_mrad_y": [
+      5.080335231943615,
+      5.174976619355219,
+      5.3274145697095046
+     ],
+     "thickness_change_mm": [
+      -0.23197585373171647,
+      0.28101476435633005
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.23197585373171647,
+       0.2721252920138648
+      ],
+      "lower": [
+       -0.22946212377873143,
+       0.28101476435633005
+      ]
+     },
+     "focus_shift_mm": [
+      -0.0719483608152454,
+      0.08715800086548427
+     ]
+    },
+    "k 0.72": {
+     "lean_change_mrad_y": [
+      4.406013484174208,
+      4.495464379813466,
+      4.6429157505212535
+     ],
+     "thickness_change_mm": [
+      -0.2554923439480614,
+      0.19071285491136666
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.2554923439480614,
+       0.17991484774160144
+      ],
+      "lower": [
+       -0.2524950211295756,
+       0.19071285491136666
+      ]
+     },
+     "focus_shift_mm": [
+      -0.07924210667704776,
+      0.0591504550001038
+     ]
+    },
+    "k 0.86": {
+     "lean_change_mrad_y": [
+      3.730171280926231,
+      3.8094395400512235,
+      3.9445498493078937
+     ],
+     "thickness_change_mm": [
+      -0.2789984237850242,
+      0.10044075264438174
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.2789984237850242,
+       0.08783839815181484
+      ],
+      "lower": [
+       -0.27552287727498687,
+       0.10044075264438174
+      ]
+     },
+     "focus_shift_mm": [
+      -0.08653262371257374,
+      0.03115215396586233
+     ]
+    }
+   },
+   "window wedged 2 deg (thick edge +y)": {
+    "k 0.58": {
+     "lean_change_mrad_y": [
+      10.16279643379897,
+      10.334345681583208,
+      10.621590644987828
+     ],
+     "thickness_change_mm": [
+      -0.49135638188619957,
+      0.5334491711834409
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.49135638188619957,
+       0.5141406830383224
+      ],
+      "lower": [
+       -0.48604869276658025,
+       0.5334491711834409
+      ]
+     },
+     "focus_shift_mm": [
+      -0.15239640541945043,
+      0.16545167450612241
+     ]
+    },
+    "k 0.72": {
+     "lean_change_mrad_y": [
+      8.8157856485305,
+      8.974553432805827,
+      9.248997356963496
+     ],
+     "thickness_change_mm": [
+      -0.534694898295324,
+      0.3561811877192332
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.534694898295324,
+       0.3333409960584456
+      ],
+      "lower": [
+       -0.5285766462183272,
+       0.3561811877192332
+      ]
+     },
+     "focus_shift_mm": [
+      -0.16583804240726938,
+      0.1104712072285922
+     ]
+    },
+    "k 0.86": {
+     "lean_change_mrad_y": [
+      7.466561128308381,
+      7.603615768720922,
+      7.85164507236849
+     ],
+     "thickness_change_mm": [
+      -0.5781409831039493,
+      0.17907096865383024
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.5781409831039493,
+       0.15304343352876057
+      ],
+      "lower": [
+       -0.5712671015480817,
+       0.17907096865383024
+      ]
+     },
+     "focus_shift_mm": [
+      -0.1793130422209821,
+      0.055539671293296136
+     ]
+    }
+   },
+   "window wedged 1 deg (thick edge -y)": {
+    "k 0.58": {
+     "lean_change_mrad_y": [
+      -5.364917347669667,
+      -5.194738316059351,
+      -5.082275858380718
+     ],
+     "thickness_change_mm": [
+      -0.309974754099519,
+      0.20461595192460813
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.3026627991537927,
+       0.20461595192460813
+      ],
+      "lower": [
+       -0.309974754099519,
+       0.2025091473305145
+      ]
+     },
+     "focus_shift_mm": [
+      -0.09614007273947556,
+      0.06346256345564558
+     ]
+    },
+    "k 0.72": {
+     "lean_change_mrad_y": [
+      -4.684272742861068,
+      -4.516085019725127,
+      -4.406313283797016
+     ],
+     "thickness_change_mm": [
+      -0.21631991074636941,
+      0.23185413103255176
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.20687166160743792,
+       0.23185413103255176
+      ],
+      "lower": [
+       -0.21631991074636941,
+       0.2291043652782311
+      ]
+     },
+     "focus_shift_mm": [
+      -0.0670925992491499,
+      0.07191060796925723
+     ]
+    },
+    "k 0.86": {
+     "lean_change_mrad_y": [
+      -3.9866674858939355,
+      -3.8289042439923615,
+      -3.7278673786378045
+     ],
+     "thickness_change_mm": [
+      -0.12257866424050184,
+      0.25910656512290553
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.11094211969606357,
+       0.25910656512290553
+      ],
+      "lower": [
+       -0.12257866424050184,
+       0.25570749567442075
+      ]
+     },
+     "focus_shift_mm": [
+      -0.03801832743000113,
+      0.0803630737301727
+     ]
+    }
+   },
+   "window wedged 2 deg (thick edge -y)": {
+    "k 0.58": {
+     "lean_change_mrad_y": [
+      -10.771666145274347,
+      -10.413433732019655,
+      -10.170573126136263
+     ],
+     "thickness_change_mm": [
+      -0.6493726798466967,
+      0.3818565348860383
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.6363549471930859,
+       0.3818565348860383
+      ],
+      "lower": [
+       -0.6493726798466967,
+       0.3781579323103993
+      ]
+     },
+     "focus_shift_mm": [
+      -0.2014058753166907,
+      0.11843453234324147
+     ]
+    },
+    "k 0.72": {
+     "lean_change_mrad_y": [
+      -9.414531630302758,
+      -9.057099010284542,
+      -8.817002438327705
+     ],
+     "thickness_change_mm": [
+      -0.4586910741850025,
+      0.44008240676799926
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.4412372513150508,
+       0.44008240676799926
+      ],
+      "lower": [
+       -0.4586910741850025,
+       0.4349404890302561
+      ]
+     },
+     "focus_shift_mm": [
+      -0.14226511241278778,
+      0.13649355000199537
+     ]
+    },
+    "k 0.86": {
+     "lean_change_mrad_y": [
+      -8.020269330970164,
+      -7.681558879671026,
+      -7.457363151957649
+     ],
+     "thickness_change_mm": [
+      -0.267701703041089,
+      0.4983743632899843
+     ],
+     "thickness_change_mm_by_face": {
+      "upper": [
+       -0.2455306091896688,
+       0.4983743632899843
+      ],
+      "lower": [
+       -0.267701703041089,
+       0.49175904602778386
+      ]
+     },
+     "focus_shift_mm": [
+      -0.08302889465181679,
+      0.15457306411091126
+     ]
+    }
+   }
+  },
+  "note": "T3 blanks, 2 mm grid; lean change: min/mean/max of the chief ray's extra lean on the bed in y (+y away from the lens axis) against the level window at the same k, mrad; thickness change: the window's thickness at the chief ray's crossings of its upper and lower faces against its 5 mm at the center (0, -6.5); focus shift: (1 - 1/n) x that, an estimate"
+ }
+}

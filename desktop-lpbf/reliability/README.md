@@ -507,7 +507,7 @@ meets more of them: that is why the room (F2) rises a little with the changes.
 | G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover, hold and resume; later the recirculating loop (issue 426) | $1,000-2,500 | 3.9 → 0.3 | +0.9 |
 | G1 Filter | Yes, every build | HEPA then a check valve; "treat as a fire hazard"; procedure not written | A pressure-drop gauge, a settling trap, two spare elements, a written bag-out procedure | $275-700 | 4.0 → 0.8 | +0.9 |
 | O2 Window or lens damage | Yes: no spare window or lens | Cover slide | A spare window ($905) and lens; no emission with the scanner parked | $905-1,500 | 3.6 → 0.5 | +0.8 |
-| L2 Back reflection | Yes: up to 342 W could return on axis. With the head off axis, a polished focus-ladder plate tilted 10° toward the lens axis can still return up to 320-330 W ([back-reflection analysis](../analysis/optics/back-reflection/README.md)) | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; that analysis's procedure (bead-blasted plates, safe ladder tilts, no arming with STA bit 3 set); a fiber tray; the spare laser | $50-100 | 3.3 → 0.5 | +0.7 |
+| L2 Back reflection | Yes: up to 342 W could return on axis. With the head off axis, a polished focus-ladder plate tilted 10° toward the lens axis can still return up to 217-225 W ([back-reflection analysis](../analysis/optics/back-reflection/README.md)) | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; that analysis's procedure (bead-blasted plates, safe ladder tilts, no arming with STA bit 3 set); a fiber tray; the spare laser | $50-100 | 3.3 → 0.5 | +0.7 |
 | X2 Safety lockout | Yes: Al condensate, a Class 4 laser in a Class 1 box | Safety kit; room O₂ monitor; HEPA as a fire hazard | Dust hazard analysis (NFPA 660), procedures, an incident plan agreed with EHS and the laser safety officer (LSO) | $0-500 | 3.7 → 1.4 | +0.7 |
 | P1 Piston jam | Yes: 0.1 mm gap in a heated well | Rope wiper, greased O-ring gland | A spare plate and well block; stage current logged; vacuum the gap each turnaround | $250-650 | 3.2 → 0.8 | +0.6 |
 | C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller; hold and resume | $300-3,000 | 2.9 → 0.9 | +0.6 |
@@ -667,9 +667,11 @@ The plan is in [`maintenance-plan.md`](maintenance-plan.md):
   laser's back-reflection bit set; a pressure-decay check and an O₂ cross-check at the purge; the HEPA's
   pressure drop logged after;
 - **weekly:** window, gasket, fiber and coolant; the analyzer's zero; the spares count;
-- **monthly:** laser power into the dump; a focus ladder and scanner grid on a bead-blasted plate, never
-  tilted by less than 15° toward the lens axis (a polished plate tilted 10° that way can return up to 320-330 W
-  into the laser's fiber); the room monitor's bump test; interlock and E-stop tests; a slow leak test;
+- **monthly:** laser power into the dump; a focus ladder and scanner grid on a bead-blasted plate, level or
+  with its normal leaning away from the lens axis, never toward it or sideways (a polished plate tilted 10° toward
+  it can return up to 217-225 W into the laser's fiber, and the melt pool on a plate tilted sideways 23 W: issue
+  451, [back reflection §10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate));
+  the room monitor's bump test; interlock and E-stop tests; a slow leak test;
 - **every six months:** a span check of the trace analyzer;
 - **every stop:** a row in [`downtime-log.csv`](downtime-log.csv): the cause, hands-on hours, days waiting
   and for whom, and whether the build was lost or held;

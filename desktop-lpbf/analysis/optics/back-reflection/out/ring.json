@@ -1,0 +1,491 @@
+{
+ "note": "worst W at one point over shapes and run_cladding.py's 60 points (and the mean over points of each point's worst), melt pool with the hatch rule, 400 W, uncoated slide (a V-coated one adds 13.5 %). housing: beamline's 'port and collimator housing' bin; port_face: the rays that miss the port's \u00d840 bore (a lab part); coll_face: those that reach the collimator's face (IPG's). ring_takes_coll_face r: the collimator-face light that crosses the port face outside a bore of radius r; coll_face_past_ring r: what still reaches the collimator's face through the bore; ring_takes_fiber_end r: light through the collimator's aperture (counted as 'cladding' by the conservative bin) that the ring stops. forward_clip: the forward beam's share outside the bore.",
+ "n_rays": 600,
+ "radii_mm": [
+  5.0,
+  6.0,
+  7.5,
+  10.0
+ ],
+ "configs": {
+  "level": {
+   "housing": {
+    "max_W": 57.57255102432689,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 27.559319506726975
+   },
+   "port_face": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "coll_face": {
+    "max_W": 57.57255102432689,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 27.559319506726975
+   },
+   "fiber": {
+    "max_W": 19.82005854935844,
+    "at": [
+     4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 7.843577054996737
+   },
+   "ring_takes_coll_face 5": {
+    "max_W": 57.57255102432689,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 27.559319506726975
+   },
+   "coll_face_past_ring 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_fiber_end 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 6": {
+    "max_W": 55.68492640057847,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 25.53012303619742
+   },
+   "coll_face_past_ring 6": {
+    "max_W": 8.494310806867903,
+    "at": [
+     4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 3.696598221507328
+   },
+   "ring_takes_fiber_end 6": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 7.5": {
+    "max_W": 52.38158330901873,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 21.56611132632573
+   },
+   "coll_face_past_ring 7.5": {
+    "max_W": 17.932433925610017,
+    "at": [
+     -12.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 8.48644570426895
+   },
+   "ring_takes_fiber_end 7.5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 10": {
+    "max_W": 39.64011709871688,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 14.165049780712122
+   },
+   "coll_face_past_ring 10": {
+    "max_W": 31.61771244778608,
+    "at": [
+     -12.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 16.674017509777734
+   },
+   "ring_takes_fiber_end 10": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   }
+  },
+  "head tilted 1 deg the right way": {
+   "housing": {
+    "max_W": 33.505337071534505,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 18.89984154528108
+   },
+   "port_face": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "coll_face": {
+    "max_W": 33.505337071534505,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 18.89984154528108
+   },
+   "fiber": {
+    "max_W": 8.966216962805008,
+    "at": [
+     16.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 4.7347917645689614
+   },
+   "ring_takes_coll_face 5": {
+    "max_W": 33.505337071534505,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 18.89984154528108
+   },
+   "coll_face_past_ring 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_fiber_end 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 6": {
+    "max_W": 30.673900135911868,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 17.55490900086033
+   },
+   "coll_face_past_ring 6": {
+    "max_W": 5.662873871245268,
+    "at": [
+     4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 2.5640234472582746
+   },
+   "ring_takes_fiber_end 6": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 7.5": {
+    "max_W": 27.842463200289234,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 14.951560040607298
+   },
+   "coll_face_past_ring 7.5": {
+    "max_W": 9.91002927467922,
+    "at": [
+     8.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 5.576357742656799
+   },
+   "ring_takes_fiber_end 7.5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 10": {
+    "max_W": 19.82005854935844,
+    "at": [
+     -4.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 9.571829862924295
+   },
+   "coll_face_past_ring 10": {
+    "max_W": 20.291964705295545,
+    "at": [
+     8.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 11.262826921698924
+   },
+   "ring_takes_fiber_end 10": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   }
+  },
+  "head tilted 3 deg the right way": {
+   "housing": {
+    "max_W": 19.82005854935844,
+    "at": [
+     -16.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 12.875172954484036
+   },
+   "port_face": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "coll_face": {
+    "max_W": 19.82005854935844,
+    "at": [
+     -16.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 12.875172954484036
+   },
+   "fiber": {
+    "max_W": 7.078592339056585,
+    "at": [
+     -20.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 3.70446332410628
+   },
+   "ring_takes_coll_face 5": {
+    "max_W": 19.82005854935844,
+    "at": [
+     -16.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 12.875172954484036
+   },
+   "coll_face_past_ring 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_fiber_end 5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 6": {
+    "max_W": 18.404340081547122,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 11.703272667240222
+   },
+   "coll_face_past_ring 6": {
+    "max_W": 3.7752492474968453,
+    "at": [
+     -24.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 1.9677291793728175
+   },
+   "ring_takes_fiber_end 6": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 7.5": {
+    "max_W": 15.100996989987381,
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 9.807782940892848
+   },
+   "coll_face_past_ring 7.5": {
+    "max_W": 7.550498494993691,
+    "at": [
+     -8.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 4.129178864449675
+   },
+   "ring_takes_fiber_end 7.5": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   },
+   "ring_takes_coll_face 10": {
+    "max_W": 10.381935430616325,
+    "at": [
+     12.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 6.359311172714233
+   },
+   "coll_face_past_ring 10": {
+    "max_W": 12.741466210301853,
+    "at": [
+     -16.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 8.014539548331845
+   },
+   "ring_takes_fiber_end 10": {
+    "max_W": 0.0,
+    "at": [
+     -28.0,
+     -14.0
+    ],
+    "mean_of_worst_W": 0.0
+   }
+  }
+ },
+ "check": {
+  "level": {
+   "this_W": 57.57255102432689,
+   "reference_W": 57.57255102432689
+  },
+  "head tilted 1 deg the right way": {
+   "this_W": 33.505337071534505,
+   "reference_W": 33.505337071534505
+  },
+  "head tilted 3 deg the right way": {
+   "this_W": 19.82005854935844,
+   "reference_W": 19.82005854935844
+  }
+ },
+ "forward_clip": {
+  "bore r 5 mm": {
+   "0 mm off center": {
+    "share": 0.00033590392638809354,
+    "W_at_400": 0.13436157055523743
+   },
+   "0.5 mm off center": {
+    "share": 0.000576605809430451,
+    "W_at_400": 0.2306423237721804
+   },
+   "1 mm off center": {
+    "share": 0.0016600583697438985,
+    "W_at_400": 0.6640233478975595
+   },
+   "1.5 mm off center": {
+    "share": 0.004969745002301423,
+    "W_at_400": 1.9878980009205693
+   }
+  },
+  "bore r 6 mm": {
+   "0 mm off center": {
+    "share": 9.951365119665417e-06,
+    "W_at_400": 0.0039805460478661665
+   },
+   "0.5 mm off center": {
+    "share": 2.0926490750199324e-05,
+    "W_at_400": 0.00837059630007973
+   },
+   "1 mm off center": {
+    "share": 8.229301301320665e-05,
+    "W_at_400": 0.03291720520528266
+   },
+   "1.5 mm off center": {
+    "share": 0.0003337638273466093,
+    "W_at_400": 0.13350553093864373
+   }
+  },
+  "bore r 7.5 mm": {
+   "0 mm off center": {
+    "share": 1.5253215190900673e-08,
+    "W_at_400": 6.101286076360269e-06
+   },
+   "0.5 mm off center": {
+    "share": 4.51055055140819e-08,
+    "W_at_400": 1.8042202205632762e-05
+   },
+   "1 mm off center": {
+    "share": 2.849675401161901e-07,
+    "W_at_400": 0.00011398701604647604
+   },
+   "1.5 mm off center": {
+    "share": 1.8359409717885076e-06,
+    "W_at_400": 0.000734376388715403
+   }
+  },
+  "bore r 10 mm": {
+   "0 mm off center": {
+    "share": 1.0331258984885703e-14,
+    "W_at_400": 4.132503593954281e-12
+   },
+   "0.5 mm off center": {
+    "share": 6.995754170145899e-14,
+    "W_at_400": 2.7983016680583596e-11
+   },
+   "1 mm off center": {
+    "share": 9.815092507280547e-13,
+    "W_at_400": 3.926037002912219e-10
+   },
+   "1.5 mm off center": {
+    "share": 1.3779331113587028e-11,
+    "W_at_400": 5.511732445434811e-09
+   }
+  }
+ },
+ "quick": false
+}

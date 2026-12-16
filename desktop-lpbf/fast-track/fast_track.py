@@ -88,7 +88,11 @@ WINDOW_ABOVE_BED_MM = BOX_IN[2] * IN * 1000 - BED_Z_MM      # window in the lid 
 # The box sheds the heat through its walls; with a fan on the outside the wall coefficient rises (estimates).
 H_BOX_STILL, H_BOX_FAN = 6.0, 20.0        # W/m2K overall, inside-to-outside, per box area
 ABSORPTIVITY = (0.3, 0.6)                 # share of the beam absorbed by Al powder in LPBF, conduction to keyhole (estimate)
+REFL_IN_BOX = 0.894                       # share of the light the plate reflects that is absorbed in the box, not sent back up
+                                          # through the window: blasted plate, ray trace (analysis/optics/back-reflection/
+                                          # out/thermal.json 'box'; 0.62 polished to 0.93 powder; issue 451 §10.5)
 STAGE_MAX_C = 50.0                        # Zaber X-LSM150B/X-LSM100B and X-VSR20A operating range 0-50 C (datasheets, read 2026-11-27)
+FTCTL_BOX_HOLD_C = 45.0                   # ftctl holds between layers above this box air (control/ftctl/config.py box_air_hold_C)
 
 # Optics: used IPG YLR-400-SM (M2 <= 1.1, 1.07 µm) with IPG's standard collimators, through a used
 # hurrySCAN 25 (25 mm aperture) and a LINOS f = 254 mm F-Theta-Ronar.
@@ -147,13 +151,23 @@ def heat():
     laser_w = [P_LASER_W * a * duty for a in ABSORPTIVITY]
     total = [q + w for w in laser_w]
     rise = {name: [t / (hb * BOX_AREA_M2) for t in total] for name, hb in (("still", H_BOX_STILL), ("fan", H_BOX_FAN))}
+    # The light the plate reflects (a plate that absorbs 0.3 reflects 0.7) is absorbed in the box too, most of it on the
+    # door and walls (issue 451 §10.5). Upper bound: all of it heats the box air. The door and walls shed part of what
+    # they absorb straight to the room, so the real rise lies between this and the one above.
+    refl_w = [P_LASER_W * (1 - a) * duty * REFL_IN_BOX for a in ABSORPTIVITY]
+    rise_r = {name: [(t + r) / (hb * BOX_AREA_M2) for t, r in zip(total, refl_w)]
+              for name, hb in (("still", H_BOX_STILL), ("fan", H_BOX_FAN))}
     return dict(surface_W=round(q_surf, 1), standoffs_W=round(q_cond, 1), heater_load_W=round(q, 1), heaters_W=HEATERS_W,
                 margin=round(HEATERS_W / q, 2), laser_avg_W=f"{laser_w[0]:.0f}-{laser_w[1]:.0f}",
                 box_area_m2=round(BOX_AREA_M2, 3),
                 box_rise_still_K=f"{rise['still'][0]:.0f}-{rise['still'][1]:.0f}",
                 box_rise_fan_K=f"{rise['fan'][0]:.0f}-{rise['fan'][1]:.0f}",
                 box_air_C_still_vs_stage_max=f"{T_AMB + rise['still'][1]:.0f} vs {STAGE_MAX_C:.0f}",
-                box_air_C_fan=f"{T_AMB + rise['fan'][1]:.0f}")
+                box_air_C_fan=f"{T_AMB + rise['fan'][1]:.0f}",
+                reflected_in_box_W=f"{min(refl_w):.0f}-{max(refl_w):.0f}",
+                with_reflected_rise_still_K=f"{min(rise_r['still']):.0f}-{max(rise_r['still']):.0f}",
+                with_reflected_rise_fan_K=f"{min(rise_r['fan']):.0f}-{max(rise_r['fan']):.0f}",
+                with_reflected_air_C_fan_vs_ftctl_hold=f"{T_AMB + max(rise_r['fan']):.0f} vs {FTCTL_BOX_HOLD_C:.0f}")
 
 
 def optics():

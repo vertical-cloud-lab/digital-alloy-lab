@@ -1,0 +1,1645 @@
+{
+ "inputs": {
+  "k_6061": 167.0,
+  "cp_al": 896.0,
+  "k_304": 16.2,
+  "absorptance": {
+   "bare 6061": [
+    0.05,
+    0.15
+   ],
+   "black anodize": [
+    0.85,
+    0.85
+   ],
+   "304": [
+    0.3,
+    0.4
+   ],
+   "painted steel (box door, walls)": [
+    0.5,
+    0.9
+   ]
+  },
+  "finish": {
+   "slot nozzle (6061 on PEEK)": "bare 6061",
+   "exhaust collector (6061 on PEEK)": "bare 6061",
+   "hopper, parked (304)": "304",
+   "slide holder underside (6061)": "bare 6061",
+   "slide holder outer wall (6061)": "bare 6061",
+   "slide holder bore (6061)": "bare 6061",
+   "window clamp ring and seat (6061, FKM O-rings)": "bare 6061",
+   "flange and beam tube (6061)": "bare 6061",
+   "lens collar (6061)": "bare 6061",
+   "lens nose (outside the \u00d870 exit)": "black anodize",
+   "door underside (steel)": "painted steel (box door, walls)",
+   "box walls": "painted steel (box door, walls)"
+  },
+  "cell_radius_mm": 1.1283791670955126,
+  "box_budget_W": [
+   46.0,
+   91.0
+  ],
+  "duty": 0.38333333333333336
+ },
+ "parts": {
+  "polished k 0.58": {
+   "slot nozzle (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "exhaust collector (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "hopper, parked (304)": {
+    "finish": "304",
+    "mean_W": 0.032387167422520825,
+    "max_W": 3.067313886969819,
+    "absorbed_mean_W": [
+     0.009716150226756247,
+     0.01295486696900833
+    ],
+    "absorbed_layer_avg_W": [
+     0.003724524253589895,
+     0.004966032338119861
+    ],
+    "K_per_min_per_100g_Al": [
+     0.006506350598274272,
+     0.008675134131032363
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder underside (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 93.59243641759944,
+    "max_W": 320.1307072558456,
+    "absorbed_mean_W": [
+     4.679621820879972,
+     14.038865462639917
+    ],
+    "absorbed_layer_avg_W": [
+     1.7938550313373227,
+     5.381565094011968
+    ],
+    "K_per_min_per_100g_Al": [
+     3.1336753264821238,
+     9.401025979446372
+    ],
+    "peak_Wcm2": 1929.1789973309906,
+    "local_dT_K": [
+     6.517501168223053,
+     19.55250350466915
+    ]
+   },
+   "slide holder outer wall (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder bore (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 8.80333036955527,
+    "max_W": 247.64523697955997,
+    "absorbed_mean_W": [
+     0.44016651847776356,
+     1.3204995554332906
+    ],
+    "absorbed_layer_avg_W": [
+     0.1687304987498094,
+     0.506191496249428
+    ],
+    "K_per_min_per_100g_Al": [
+     0.29475436505207375,
+     0.8842630951562213
+    ],
+    "peak_Wcm2": 401.5759628335459,
+    "local_dT_K": [
+     1.3566764984062727,
+     4.070029495218817
+    ]
+   },
+   "window clamp ring and seat (6061, FKM O-rings)": {
+    "finish": "bare 6061",
+    "mean_W": 26.5604668711519,
+    "max_W": 316.2562055038838,
+    "absorbed_mean_W": [
+     1.328023343557595,
+     3.9840700306727848
+    ],
+    "absorbed_layer_avg_W": [
+     0.5090756150304114,
+     1.5272268450912343
+    ],
+    "K_per_min_per_100g_Al": [
+     0.889301346132318,
+     2.6679040383969537
+    ],
+    "peak_Wcm2": 1872.6758467815475,
+    "local_dT_K": [
+     6.326612012668404,
+     18.979836038005207
+    ]
+   },
+   "flange and beam tube (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 58.381606259949486,
+    "max_W": 319.32351939085356,
+    "absorbed_mean_W": [
+     2.9190803129974743,
+     8.757240938992423
+    ],
+    "absorbed_layer_avg_W": [
+     1.1189807866490318,
+     3.3569423599470958
+    ],
+    "K_per_min_per_100g_Al": [
+     1.9547412810250941,
+     5.864223843075282
+    ],
+    "peak_Wcm2": 1519.531155847528,
+    "local_dT_K": [
+     5.133554790451842,
+     15.400664371355528
+    ]
+   },
+   "lens collar (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 14.445174934558311,
+    "max_W": 283.48437818520677,
+    "absorbed_mean_W": [
+     0.7222587467279156,
+     2.1667762401837467
+    ],
+    "absorbed_layer_avg_W": [
+     0.27686585291236765,
+     0.830597558737103
+    ],
+    "K_per_min_per_100g_Al": [
+     0.48365541075530055,
+     1.4509662322659016
+    ],
+    "peak_Wcm2": 1218.8536761379912,
+    "local_dT_K": [
+     4.1177517841074565,
+     12.353255352322368
+    ]
+   },
+   "lens nose (outside the \u00d870 exit)": {
+    "finish": "black anodize",
+    "mean_W": 43.525861695296456,
+    "max_W": 318.83920667185834,
+    "absorbed_mean_W": [
+     36.99698244100199,
+     36.99698244100199
+    ],
+    "absorbed_layer_avg_W": [
+     14.182176602384096,
+     14.182176602384096
+    ],
+    "K_per_min_per_100g_Al": [
+     24.774765027456688,
+     24.774765027456688
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "door underside (steel)": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 69.744021119998,
+    "max_W": 322.87514599681856,
+    "absorbed_mean_W": [
+     34.872010559999,
+     62.769619007998195
+    ],
+    "absorbed_layer_avg_W": [
+     13.367604047999617,
+     24.06168728639931
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": 1893.8645282375887,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     5.515479964945305,
+     19.855727873803094
+    ]
+   },
+   "box walls": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": null,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "milled_x k 0.58": {
+   "slot nozzle (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.005315038779552866,
+    "max_W": 0.2870001297749537,
+    "absorbed_mean_W": [
+     0.0002657519389776433,
+     0.0007972558169329299
+    ],
+    "absorbed_layer_avg_W": [
+     0.00010187157660809661,
+     0.0003056147298242898
+    ],
+    "K_per_min_per_100g_Al": [
+     0.00017795888770824326,
+     0.0005338766631247298
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "exhaust collector (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.12534177074361783,
+    "max_W": 2.4395011030871063,
+    "absorbed_mean_W": [
+     0.0062670885371808914,
+     0.01880126561154267
+    ],
+    "absorbed_layer_avg_W": [
+     0.0024023839392526753,
+     0.007207151817758025
+    ],
+    "K_per_min_per_100g_Al": [
+     0.00419671107400506,
+     0.01259013322201518
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "hopper, parked (304)": {
+    "finish": "304",
+    "mean_W": 4.084953048804261,
+    "max_W": 139.05156287596563,
+    "absorbed_mean_W": [
+     1.2254859146412782,
+     1.6339812195217043
+    ],
+    "absorbed_layer_avg_W": [
+     0.46976960061249,
+     0.62635946748332
+    ],
+    "K_per_min_per_100g_Al": [
+     0.8206378892687131,
+     1.094183852358284
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder underside (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 67.96182069753753,
+    "max_W": 169.90407682677608,
+    "absorbed_mean_W": [
+     3.398091034876877,
+     10.19427310463063
+    ],
+    "absorbed_layer_avg_W": [
+     1.3026015633694696,
+     3.9078046901084087
+    ],
+    "K_per_min_per_100g_Al": [
+     2.2755073894264797,
+     6.82652216827944
+    ],
+    "peak_Wcm2": 122.87193055990176,
+    "local_dT_K": [
+     0.4151081636664659,
+     1.2453244909993977
+    ]
+   },
+   "slide holder outer wall (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.00044290143483789154,
+    "max_W": 0.14350006488747685,
+    "absorbed_mean_W": [
+     2.214507174189458e-05,
+     6.643521522568373e-05
+    ],
+    "absorbed_layer_avg_W": [
+     8.488944167726255e-06,
+     2.5466832503178766e-05
+    ],
+    "K_per_min_per_100g_Al": [
+     1.4829289112875835e-05,
+     4.44878673386275e-05
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder bore (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 10.434546213549956,
+    "max_W": 39.89301803871844,
+    "absorbed_mean_W": [
+     0.5217273106774978,
+     1.5651819320324933
+    ],
+    "absorbed_layer_avg_W": [
+     0.19999546909304083,
+     0.5999864072791224
+    ],
+    "K_per_min_per_100g_Al": [
+     0.3493709669715387,
+     1.048112900914616
+    ],
+    "peak_Wcm2": 29.596888383042092,
+    "local_dT_K": [
+     0.09998955767148472,
+     0.2999686730144541
+    ]
+   },
+   "window clamp ring and seat (6061, FKM O-rings)": {
+    "finish": "bare 6061",
+    "mean_W": 19.63959051089897,
+    "max_W": 49.507522386179346,
+    "absorbed_mean_W": [
+     0.9819795255449485,
+     2.945938576634845
+    ],
+    "absorbed_layer_avg_W": [
+     0.37642548479223026,
+     1.1292764543766907
+    ],
+    "K_per_min_per_100g_Al": [
+     0.6575755751417065,
+     1.9727267254251193
+    ],
+    "peak_Wcm2": 96.86254379904669,
+    "local_dT_K": [
+     0.32723855237940397,
+     0.9817156571382116
+    ]
+   },
+   "flange and beam tube (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 45.62083519494127,
+    "max_W": 128.8630582689538,
+    "absorbed_mean_W": [
+     2.2810417597470636,
+     6.843125279241191
+    ],
+    "absorbed_layer_avg_W": [
+     0.8743993412363744,
+     2.6231980237091235
+    ],
+    "K_per_min_per_100g_Al": [
+     1.5274833212591943,
+     4.582449963777583
+    ],
+    "peak_Wcm2": 72.64690784928507,
+    "local_dT_K": [
+     0.24542891428455318,
+     0.7362867428536592
+    ]
+   },
+   "lens collar (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 8.66602549649889,
+    "max_W": 28.126012717945382,
+    "absorbed_mean_W": [
+     0.4333012748249445,
+     1.2999038244748333
+    ],
+    "absorbed_layer_avg_W": [
+     0.16609882201622875,
+     0.49829646604868616
+    ],
+    "K_per_min_per_100g_Al": [
+     0.2901571036774182,
+     0.8704713110322544
+    ],
+    "peak_Wcm2": 30.493763788588822,
+    "local_dT_K": [
+     0.10301954426759032,
+     0.30905863280277085
+    ]
+   },
+   "lens nose (outside the \u00d870 exit)": {
+    "finish": "black anodize",
+    "mean_W": 20.056807429061735,
+    "max_W": 60.987527577177445,
+    "absorbed_mean_W": [
+     17.048286314702473,
+     17.048286314702473
+    ],
+    "absorbed_layer_avg_W": [
+     6.535176420635948,
+     6.535176420635948
+    ],
+    "K_per_min_per_100g_Al": [
+     11.416263157166833,
+     11.416263157166833
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "door underside (steel)": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 95.55534093012476,
+    "max_W": 273.6546237404282,
+    "absorbed_mean_W": [
+     47.77767046506238,
+     85.99980683711229
+    ],
+    "absorbed_layer_avg_W": [
+     18.314773678273912,
+     32.966592620893046
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": 98.65629461014014,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     7.556684572815698,
+     27.204064462136518
+    ]
+   },
+   "box walls": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 0.06998019919637222,
+    "max_W": 0.43050019466243056,
+    "absorbed_mean_W": [
+     0.03499009959818611,
+     0.062982179276735
+    ],
+    "absorbed_layer_avg_W": [
+     0.01341287151263801,
+     0.024143168722748416
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": null,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     0.0032175272877708965,
+     0.011583098235975225
+    ]
+   }
+  },
+  "blasted k 0.58": {
+   "slot nozzle (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 7.995554870357247,
+    "max_W": 34.56845698909744,
+    "absorbed_mean_W": [
+     0.3997777435178624,
+     1.199333230553587
+    ],
+    "absorbed_layer_avg_W": [
+     0.1532481350151806,
+     0.45974440504554176
+    ],
+    "K_per_min_per_100g_Al": [
+     0.2677083103914257,
+     0.803124931174277
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "exhaust collector (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 13.626797193726787,
+    "max_W": 55.69948652951786,
+    "absorbed_mean_W": [
+     0.6813398596863394,
+     2.044019579059018
+    ],
+    "absorbed_layer_avg_W": [
+     0.2611802795464301,
+     0.7835408386392904
+    ],
+    "K_per_min_per_100g_Al": [
+     0.4562543703256736,
+     1.3687631109770209
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "hopper, parked (304)": {
+    "finish": "304",
+    "mean_W": 11.710046715478464,
+    "max_W": 31.898831360416818,
+    "absorbed_mean_W": [
+     3.5130140146435394,
+     4.6840186861913855
+    ],
+    "absorbed_layer_avg_W": [
+     1.3466553722800234,
+     1.7955404963733645
+    ],
+    "K_per_min_per_100g_Al": [
+     2.3524647419487983,
+     3.1366196559317308
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder underside (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 22.291319474263545,
+    "max_W": 32.37776621281909,
+    "absorbed_mean_W": [
+     1.1145659737131772,
+     3.343697921139532
+    ],
+    "absorbed_layer_avg_W": [
+     0.42725028992338465,
+     1.281750869770154
+    ],
+    "K_per_min_per_100g_Al": [
+     0.7463611431115026,
+     2.239083429334508
+    ],
+    "peak_Wcm2": 6.017374925393397,
+    "local_dT_K": [
+     0.02032898355214618,
+     0.06098695065643854
+    ]
+   },
+   "slide holder outer wall (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder bore (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 6.436105880286867,
+    "max_W": 12.825431398360568,
+    "absorbed_mean_W": [
+     0.3218052940143434,
+     0.96541588204303
+    ],
+    "absorbed_layer_avg_W": [
+     0.12335869603883164,
+     0.37007608811649484
+    ],
+    "K_per_min_per_100g_Al": [
+     0.21549461652746205,
+     0.6464838495823861
+    ],
+    "peak_Wcm2": 3.981057602300006,
+    "local_dT_K": [
+     0.013449528327672277,
+     0.04034858498301682
+    ]
+   },
+   "window clamp ring and seat (6061, FKM O-rings)": {
+    "finish": "bare 6061",
+    "mean_W": 6.187087255136039,
+    "max_W": 9.917042700822433,
+    "absorbed_mean_W": [
+     0.309354362756802,
+     0.9280630882704058
+    ],
+    "absorbed_layer_avg_W": [
+     0.11858583905677411,
+     0.3557575171703223
+    ],
+    "K_per_min_per_100g_Al": [
+     0.20715693934607277,
+     0.6214708180382181
+    ],
+    "peak_Wcm2": 4.892555984123371,
+    "local_dT_K": [
+     0.016528916905189508,
+     0.04958675071556852
+    ]
+   },
+   "flange and beam tube (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 17.56387514277017,
+    "max_W": 27.556816552322385,
+    "absorbed_mean_W": [
+     0.8781937571385084,
+     2.634581271415525
+    ],
+    "absorbed_layer_avg_W": [
+     0.33664094023642827,
+     1.0099228207092847
+    ],
+    "K_per_min_per_100g_Al": [
+     0.5880761766552511,
+     1.7642285299657532
+    ],
+    "peak_Wcm2": 3.9485080747340313,
+    "local_dT_K": [
+     0.013339563630653571,
+     0.0400186908919607
+    ]
+   },
+   "lens collar (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 1.894349052279713,
+    "max_W": 3.461624372285626,
+    "absorbed_mean_W": [
+     0.09471745261398566,
+     0.28415235784195697
+    ],
+    "absorbed_layer_avg_W": [
+     0.036308356835361176,
+     0.10892507050608351
+    ],
+    "K_per_min_per_100g_Al": [
+     0.06342686558972253,
+     0.1902805967691676
+    ],
+    "peak_Wcm2": 3.9634645447140846,
+    "local_dT_K": [
+     0.013390092280769683,
+     0.04017027684230905
+    ]
+   },
+   "lens nose (outside the \u00d870 exit)": {
+    "finish": "black anodize",
+    "mean_W": 3.0571180457085325,
+    "max_W": 5.410807262867469,
+    "absorbed_mean_W": [
+     2.5985503388522524,
+     2.5985503388522524
+    ],
+    "absorbed_layer_avg_W": [
+     0.9961109632266968,
+     0.9961109632266968
+    ],
+    "K_per_min_per_100g_Al": [
+     1.7401006733385618,
+     1.7401006733385618
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "door underside (steel)": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 115.85759842423514,
+    "max_W": 144.92242235882665,
+    "absorbed_mean_W": [
+     57.92879921211757,
+     104.27183858181162
+    ],
+    "absorbed_layer_avg_W": [
+     22.2060396979784,
+     39.970871456361124
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": 5.964022646130884,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     9.162222834787503,
+     32.984002205235015
+    ]
+   },
+   "box walls": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 39.85535372443034,
+    "max_W": 55.73599777113323,
+    "absorbed_mean_W": [
+     19.92767686221517,
+     35.869818351987306
+    ],
+    "absorbed_layer_avg_W": [
+     7.638942797182482,
+     13.750097034928467
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": null,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     1.8324567469759903,
+     6.596844289113565
+    ]
+   }
+  },
+  "powder k 0.58": {
+   "slot nozzle (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 10.416488120593671,
+    "max_W": 38.11720473573609,
+    "absorbed_mean_W": [
+     0.5208244060296836,
+     1.5624732180890506
+    ],
+    "absorbed_layer_avg_W": [
+     0.19964935564471206,
+     0.598948066934136
+    ],
+    "K_per_min_per_100g_Al": [
+     0.3487663433234488,
+     1.0462990299703463
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "exhaust collector (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 12.256466768948329,
+    "max_W": 43.67783225012568,
+    "absorbed_mean_W": [
+     0.6128233384474164,
+     1.8384700153422493
+    ],
+    "absorbed_layer_avg_W": [
+     0.23491561307150965,
+     0.704746839214529
+    ],
+    "K_per_min_per_100g_Al": [
+     0.41037277128175204,
+     1.2311183138452562
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "hopper, parked (304)": {
+    "finish": "304",
+    "mean_W": 8.344539845742634,
+    "max_W": 17.040632705387843,
+    "absorbed_mean_W": [
+     2.50336195372279,
+     3.337815938297054
+    ],
+    "absorbed_layer_avg_W": [
+     0.9596220822604029,
+     1.2794961096805373
+    ],
+    "K_per_min_per_100g_Al": [
+     1.6763584511536538,
+     2.2351446015382055
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder underside (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 11.29426340176298,
+    "max_W": 14.708756650966334,
+    "absorbed_mean_W": [
+     0.564713170088149,
+     1.6941395102644468
+    ],
+    "absorbed_layer_avg_W": [
+     0.2164733818671238,
+     0.6494201456013713
+    ],
+    "K_per_min_per_100g_Al": [
+     0.37815614068402836,
+     1.1344684220520846
+    ],
+    "peak_Wcm2": 3.3632827708002377,
+    "local_dT_K": [
+     0.011362449735395989,
+     0.034087349206187965
+    ]
+   },
+   "slide holder outer wall (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.00027681339677368215,
+    "max_W": 0.08968754055467303,
+    "absorbed_mean_W": [
+     1.3840669838684109e-05,
+     4.152200951605232e-05
+    ],
+    "absorbed_layer_avg_W": [
+     5.305590104828909e-06,
+     1.5916770314486722e-05
+    ],
+    "K_per_min_per_100g_Al": [
+     9.268305695547392e-06,
+     2.7804917086642175e-05
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder bore (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 3.451863057767817,
+    "max_W": 5.829690136053741,
+    "absorbed_mean_W": [
+     0.17259315288839086,
+     0.5177794586651725
+    ],
+    "absorbed_layer_avg_W": [
+     0.0661607086072165,
+     0.19848212582164948
+    ],
+    "K_per_min_per_100g_Al": [
+     0.115575772023476,
+     0.346727316070428
+    ],
+    "peak_Wcm2": 2.242188513866825,
+    "local_dT_K": [
+     0.007574966490263994,
+     0.022724899470791978
+    ]
+   },
+   "window clamp ring and seat (6061, FKM O-rings)": {
+    "finish": "bare 6061",
+    "mean_W": 2.9688236803977417,
+    "max_W": 4.753439649397669,
+    "absorbed_mean_W": [
+     0.1484411840198871,
+     0.44532355205966123
+    ],
+    "absorbed_layer_avg_W": [
+     0.056902453874290056,
+     0.17070736162287015
+    ],
+    "K_per_min_per_100g_Al": [
+     0.09940257858474581,
+     0.2982077357542374
+    ],
+    "peak_Wcm2": 2.242188513866825,
+    "local_dT_K": [
+     0.007574966490263994,
+     0.022724899470791978
+    ]
+   },
+   "flange and beam tube (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 8.428691118361833,
+    "max_W": 11.390317650443446,
+    "absorbed_mean_W": [
+     0.42143455591809165,
+     1.264303667754275
+    ],
+    "absorbed_layer_avg_W": [
+     0.16154991310193514,
+     0.4846497393058054
+    ],
+    "K_per_min_per_100g_Al": [
+     0.28221064012372205,
+     0.8466319203711661
+    ],
+    "peak_Wcm2": 2.242188513866825,
+    "local_dT_K": [
+     0.007574966490263994,
+     0.022724899470791978
+    ]
+   },
+   "lens collar (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.8149386401017201,
+    "max_W": 1.883438351648134,
+    "absorbed_mean_W": [
+     0.04074693200508601,
+     0.12224079601525802
+    ],
+    "absorbed_layer_avg_W": [
+     0.015619657268616303,
+     0.04685897180584891
+    ],
+    "K_per_min_per_100g_Al": [
+     0.02728589196769152,
+     0.08185767590307455
+    ],
+    "peak_Wcm2": 1.6816413854001189,
+    "local_dT_K": [
+     0.0056812248676979945,
+     0.017043674603093983
+    ]
+   },
+   "lens nose (outside the \u00d870 exit)": {
+    "finish": "black anodize",
+    "mean_W": 1.3270434241330324,
+    "max_W": 2.4215635949761722,
+    "absorbed_mean_W": [
+     1.1279869105130775,
+     1.1279869105130775
+    ],
+    "absorbed_layer_avg_W": [
+     0.4323949823633464,
+     0.4323949823633464
+    ],
+    "K_per_min_per_100g_Al": [
+     0.7553483775757215,
+     0.7553483775757215
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "door underside (steel)": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 74.52813169375911,
+    "max_W": 83.8578504186198,
+    "absorbed_mean_W": [
+     37.264065846879554,
+     67.07531852438319
+    ],
+    "absorbed_layer_avg_W": [
+     14.284558574637163,
+     25.71220543434689
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": 2.8027356423335315,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     5.8938158508883145,
+     21.217737063197927
+    ]
+   },
+   "box walls": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 43.272023810455465,
+    "max_W": 55.87533776556092,
+    "absorbed_mean_W": [
+     21.636011905227733,
+     38.94482142940992
+    ],
+    "absorbed_layer_avg_W": [
+     8.293804563670632,
+     14.928848214607138
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": null,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     1.9895473148986131,
+     7.162370333635008
+    ]
+   }
+  },
+  "melt pool (2 um dimple) k 0.58": {
+   "slot nozzle (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "exhaust collector (6061 on PEEK)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "hopper, parked (304)": {
+    "finish": "304",
+    "mean_W": 1.8259940355496964,
+    "max_W": 185.00028365293986,
+    "absorbed_mean_W": [
+     0.5477982106649089,
+     0.7303976142198786
+    ],
+    "absorbed_layer_avg_W": [
+     0.20998931408821508,
+     0.27998575211762017
+    ],
+    "K_per_min_per_100g_Al": [
+     0.3668291589273943,
+     0.4891055452365258
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder underside (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 89.22036812120808,
+    "max_W": 281.1309771210645,
+    "absorbed_mean_W": [
+     4.461018406060404,
+     13.383055218181212
+    ],
+    "absorbed_layer_avg_W": [
+     1.7100570556564885,
+     5.130171166969465
+    ],
+    "K_per_min_per_100g_Al": [
+     2.987289111201163,
+     8.96186733360349
+    ],
+    "peak_Wcm2": 277.2241878544934,
+    "local_dT_K": [
+     0.936568856856237,
+     2.8097065705687108
+    ]
+   },
+   "slide holder outer wall (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": [
+     0.0,
+     0.0
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "slide holder bore (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 11.415873063233626,
+    "max_W": 110.3371998919826,
+    "absorbed_mean_W": [
+     0.5707936531616813,
+     1.7123809594850439
+    ],
+    "absorbed_layer_avg_W": [
+     0.21880423371197785,
+     0.6564127011359335
+    ],
+    "K_per_min_per_100g_Al": [
+     0.38222789274219726,
+     1.1466836782265917
+    ],
+    "peak_Wcm2": 63.1400285504898,
+    "local_dT_K": [
+     0.21331105636583408,
+     0.6399331690975021
+    ]
+   },
+   "window clamp ring and seat (6061, FKM O-rings)": {
+    "finish": "bare 6061",
+    "mean_W": 25.165393786628286,
+    "max_W": 181.2118819399103,
+    "absorbed_mean_W": [
+     1.2582696893314145,
+     3.7748090679942425
+    ],
+    "absorbed_layer_avg_W": [
+     0.48233671424370894,
+     1.4470101427311264
+    ],
+    "K_per_min_per_100g_Al": [
+     0.8425913098201435,
+     2.52777392946043
+    ],
+    "peak_Wcm2": 213.09759635790243,
+    "local_dT_K": [
+     0.7199248152346877,
+     2.159774445704063
+    ]
+   },
+   "flange and beam tube (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 60.07900386389593,
+    "max_W": 272.13352305261935,
+    "absorbed_mean_W": [
+     3.0039501931947967,
+     9.011850579584388
+    ],
+    "absorbed_layer_avg_W": [
+     1.1515142407246721,
+     3.4545427221740157
+    ],
+    "K_per_min_per_100g_Al": [
+     2.011573790085801,
+     6.034721370257403
+    ],
+    "peak_Wcm2": 148.9710048613115,
+    "local_dT_K": [
+     0.5032807736131385,
+     1.5098423208394154
+    ]
+   },
+   "lens collar (6061)": {
+    "finish": "bare 6061",
+    "mean_W": 11.30333180864131,
+    "max_W": 105.91739789344814,
+    "absorbed_mean_W": [
+     0.5651665904320655,
+     1.6954997712961966
+    ],
+    "absorbed_layer_avg_W": [
+     0.21664719299895846,
+     0.6499415789968754
+    ],
+    "K_per_min_per_100g_Al": [
+     0.3784597703786153,
+     1.135379311135846
+    ],
+    "peak_Wcm2": 70.0459691731996,
+    "local_dT_K": [
+     0.23664195315584707,
+     0.7099258594675412
+    ]
+   },
+   "lens nose (outside the \u00d870 exit)": {
+    "finish": "black anodize",
+    "mean_W": 26.17388035375436,
+    "max_W": 259.34766727114464,
+    "absorbed_mean_W": [
+     22.247798300691205,
+     22.247798300691205
+    ],
+    "absorbed_layer_avg_W": [
+     8.528322681931629,
+     8.528322681931629
+    ],
+    "K_per_min_per_100g_Al": [
+     14.898079219212859,
+     14.898079219212859
+    ],
+    "peak_Wcm2": null,
+    "local_dT_K": null
+   },
+   "door underside (steel)": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 86.94761940833774,
+    "max_W": 315.7001427524591,
+    "absorbed_mean_W": [
+     43.47380970416887,
+     78.25285746750397
+    ],
+    "absorbed_layer_avg_W": [
+     16.664960386598068,
+     29.996928695876523
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": 223.94978876501784,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     6.875970802160569,
+     24.75349488777805
+    ]
+   },
+   "box walls": {
+    "finish": "painted steel (box door, walls)",
+    "mean_W": 0.0,
+    "max_W": 0.0,
+    "absorbed_mean_W": [
+     0.0,
+     0.0
+    ],
+    "absorbed_layer_avg_W": [
+     0.0,
+     0.0
+    ],
+    "K_per_min_per_100g_Al": null,
+    "peak_Wcm2": null,
+    "local_dT_K": null,
+    "sheet_dT_K": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "ghosts": {
+  "uncoated slide, level": [
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 547619.1326219408,
+    "spot_w_um": 38.130194865974104,
+    "on": "bare 6061",
+    "parked_dT_K": 117.53098301408293
+   },
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 547619.1326219408,
+    "spot_w_um": 38.130194865974104,
+    "on": "black anodize",
+    "parked_dT_K": 666.00890374647
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 566709.8850859418,
+    "spot_w_um": 38.13019486597409,
+    "on": "bare 6061",
+    "parked_dT_K": 121.62827394113597
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 566709.8850859418,
+    "spot_w_um": 38.13019486597409,
+    "on": "black anodize",
+    "parked_dT_K": 689.2268856664372
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.37583166377,
+    "spot_w_um": 70.32004683567042,
+    "on": "bare 6061",
+    "parked_dT_K": 19.77547682725535
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.37583166377,
+    "spot_w_um": 70.32004683567042,
+    "on": "black anodize",
+    "parked_dT_K": 112.06103535444697
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.516968223186,
+    "spot_w_um": 162.38049759184295,
+    "on": "bare 6061",
+    "parked_dT_K": 8.650417186752682
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.516968223186,
+    "spot_w_um": 162.38049759184295,
+    "on": "black anodize",
+    "parked_dT_K": 49.019030724931866
+   }
+  ],
+  "V-coated slide, level": [
+   {
+    "face": "slide, lower face",
+    "P_W": 0.958096755,
+    "worst_Wcm2": 41951.881444116036,
+    "spot_w_um": 38.13019486597411,
+    "on": "bare 6061",
+    "parked_dT_K": 9.003786704474381
+   },
+   {
+    "face": "slide, lower face",
+    "P_W": 0.958096755,
+    "worst_Wcm2": 41951.881444116036,
+    "spot_w_um": 38.13019486597411,
+    "on": "black anodize",
+    "parked_dT_K": 51.02145799202149
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 0.960498,
+    "worst_Wcm2": 42057.02400412638,
+    "spot_w_um": 38.13019486597409,
+    "on": "bare 6061",
+    "parked_dT_K": 9.026352585939232
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 0.960498,
+    "worst_Wcm2": 42057.02400412638,
+    "spot_w_um": 38.13019486597409,
+    "on": "black anodize",
+    "parked_dT_K": 51.14933132032232
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.37583166377,
+    "spot_w_um": 70.32004683567042,
+    "on": "bare 6061",
+    "parked_dT_K": 19.77547682725535
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.37583166377,
+    "spot_w_um": 70.32004683567042,
+    "on": "black anodize",
+    "parked_dT_K": 112.06103535444697
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.516968223186,
+    "spot_w_um": 162.38049759184295,
+    "on": "bare 6061",
+    "parked_dT_K": 8.650417186752682
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.516968223186,
+    "spot_w_um": 162.38049759184295,
+    "on": "black anodize",
+    "parked_dT_K": 49.019030724931866
+   }
+  ],
+  "uncoated slide, normal tilted 2 deg toward -y (the axis)": [
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 547783.9146517647,
+    "spot_w_um": 38.124459353001015,
+    "on": "bare 6061",
+    "parked_dT_K": 117.548664588832
+   },
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 547783.9146517647,
+    "spot_w_um": 38.124459353001015,
+    "on": "black anodize",
+    "parked_dT_K": 666.1090993367147
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 566880.228849895,
+    "spot_w_um": 38.124465499698175,
+    "on": "bare 6061",
+    "parked_dT_K": 121.64655230705617
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 566880.228849895,
+    "spot_w_um": 38.124465499698175,
+    "on": "black anodize",
+    "parked_dT_K": 689.3304630733182
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.477891538736,
+    "spot_w_um": 70.31997501318327,
+    "on": "bare 6061",
+    "parked_dT_K": 19.775497025270635
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.477891538736,
+    "spot_w_um": 70.31997501318327,
+    "on": "black anodize",
+    "parked_dT_K": 112.06114980986693
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.548850742527,
+    "spot_w_um": 162.38022409208102,
+    "on": "bare 6061",
+    "parked_dT_K": 8.650431756796875
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.548850742527,
+    "spot_w_um": 162.38022409208102,
+    "on": "black anodize",
+    "parked_dT_K": 49.01911328851562
+   }
+  ],
+  "uncoated slide, normal tilted 2 deg toward +y": [
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 543653.0042246907,
+    "spot_w_um": 38.26902830583348,
+    "on": "bare 6061",
+    "parked_dT_K": 117.10460086161497
+   },
+   {
+    "face": "slide, lower face",
+    "P_W": 12.506521659580635,
+    "worst_Wcm2": 543653.0042246907,
+    "spot_w_um": 38.26902830583348,
+    "on": "black anodize",
+    "parked_dT_K": 663.5927382158183
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 561891.9182216453,
+    "spot_w_um": 38.29332044352774,
+    "on": "bare 6061",
+    "parked_dT_K": 121.11015009594055
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 12.942516121727278,
+    "worst_Wcm2": 561891.9182216453,
+    "spot_w_um": 38.29332044352774,
+    "on": "black anodize",
+    "parked_dT_K": 686.290850543663
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.27374509888,
+    "spot_w_um": 70.32011867716021,
+    "on": "bare 6061",
+    "parked_dT_K": 19.77545662393739
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 49962.27374509888,
+    "spot_w_um": 70.32011867716021,
+    "on": "black anodize",
+    "parked_dT_K": 112.06092086897854
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.485045154159,
+    "spot_w_um": 162.38077144083937,
+    "on": "bare 6061",
+    "parked_dT_K": 8.650402598153033
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 9464.485045154159,
+    "spot_w_um": 162.38077144083937,
+    "on": "black anodize",
+    "parked_dT_K": 49.01894805620052
+   }
+  ],
+  "V-coated slide 2 deg toward -y, window 1 deg toward +y": [
+   {
+    "face": "slide, lower face",
+    "P_W": 0.958096755,
+    "worst_Wcm2": 41964.50502820088,
+    "spot_w_um": 38.12445935301111,
+    "on": "bare 6061",
+    "parked_dT_K": 9.005141250512173
+   },
+   {
+    "face": "slide, lower face",
+    "P_W": 0.958096755,
+    "worst_Wcm2": 41964.50502820088,
+    "spot_w_um": 38.12445935301111,
+    "on": "black anodize",
+    "parked_dT_K": 51.02913375290231
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 0.960498,
+    "worst_Wcm2": 42069.66566038647,
+    "spot_w_um": 38.12446549986055,
+    "on": "bare 6061",
+    "parked_dT_K": 9.027709071281562
+   },
+   {
+    "face": "slide, upper face",
+    "P_W": 0.960498,
+    "worst_Wcm2": 42069.66566038647,
+    "spot_w_um": 38.12446549986055,
+    "on": "black anodize",
+    "parked_dT_K": 51.15701807059552
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 64702.8116251391,
+    "spot_w_um": 61.79297657576682,
+    "on": "bare 6061",
+    "parked_dT_K": 22.50437725693997
+   },
+   {
+    "face": "window, lower face",
+    "P_W": 3.8808,
+    "worst_Wcm2": 64702.8116251391,
+    "spot_w_um": 61.79297657576682,
+    "on": "black anodize",
+    "parked_dT_K": 127.52480445599316
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 10763.053012196877,
+    "spot_w_um": 152.27035327419418,
+    "on": "bare 6061",
+    "parked_dT_K": 9.224770396588967
+   },
+   {
+    "face": "window, upper face",
+    "P_W": 3.92,
+    "worst_Wcm2": 10763.053012196877,
+    "spot_w_um": 152.27035327419418,
+    "on": "black anodize",
+    "parked_dT_K": 52.27369891400415
+   }
+  ]
+ },
+ "box": {
+  "polished k 0.58": {
+   "P_refl_W": 322.8751459968229,
+   "back_up_through_window_W": 124.1425040510917,
+   "stays_in_box_share": 0.615509259259264
+  },
+  "milled_x k 0.58": {
+   "P_refl_W": 287.0001297749537,
+   "back_up_through_window_W": 89.08913751171468,
+   "stays_in_box_share": 0.6895850270814428
+  },
+  "blasted k 0.58": {
+   "P_refl_W": 251.12511355308445,
+   "back_up_through_window_W": 26.55907505993203,
+   "stays_in_box_share": 0.8942396692861313
+  },
+  "powder k 0.58": {
+   "P_refl_W": 179.37508110934604,
+   "back_up_through_window_W": 12.38795313241581,
+   "stays_in_box_share": 0.9309382716049384
+  },
+  "melt pool (2 um dimple) k 0.58": {
+   "P_refl_W": 315.70014275244904,
+   "back_up_through_window_W": 101.1248943374979,
+   "stays_in_box_share": 0.6796805555555504
+  },
+  "reflected_light_in_box_averaged_W": [
+   54.84669971621606,
+   95.9817245033781
+  ]
+ }
+}

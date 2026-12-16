@@ -1,0 +1,941 @@
+{
+ "steps": [
+  {
+   "change": "min_speed -> True",
+   "worst_core_W": 28.801139944726767,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 32.08044519052707,
+   "worst_cladding_mechanism": "pool",
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "stray_on_one_part_W": 169.90407682677608,
+   "mechanisms": {
+    "plate": 4.1356501849087985,
+    "plate (1 % of spots)": 21.886092984470093,
+    "pool": 28.801139944726767,
+    "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 6.224342027055717,
+    "keyhole": 3.415475936447332,
+    "pool": 32.08044519052707
+   }
+  },
+  {
+   "change": "direction_rule -> True",
+   "worst_core_W": 21.886092984470093,
+   "worst_mechanism": "plate (1 % of spots)",
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "stray_on_one_part_W": 169.90407682677608,
+   "mechanisms": {
+    "plate": 4.1356501849087985,
+    "plate (1 % of spots)": 21.886092984470093,
+    "pool": 4.09769807396408,
+    "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 6.224342027055717,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   }
+  },
+  {
+   "change": "finish -> glass-bead blasted",
+   "worst_core_W": 4.09769807396408,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "stray_on_one_part_W": 32.37776621281909,
+   "mechanisms": {
+    "plate": 0.054146779549245766,
+    "plate (1 % of spots)": 0.3629674577582906,
+    "pool": 4.09769807396408,
+    "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   }
+  },
+  {
+   "change": "slide -> V-coated",
+   "worst_core_W": 4.6527208714050605,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 18.225196115430208,
+   "worst_cladding_mechanism": "pool",
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "stray_on_one_part_W": 34.50089842349575,
+   "mechanisms": {
+    "plate": 0.06148082332587027,
+    "plate (1 % of spots)": 0.4121304781050194,
+    "pool": 4.6527208714050605,
+    "keyhole": 0.6273236108606522
+   },
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 18.225196115430208
+   }
+  }
+ ],
+ "ladder": {
+  "toward the axis": {
+   "plate_polished_W": 224.96054410177456,
+   "pool_W": 164.51883789274825,
+   "pool_with_direction_rule_W": 164.51883789274825
+  },
+  "away from the axis": {
+   "plate_polished_W": 1.205271589684688e-08,
+   "pool_W": 3.210762122116923,
+   "pool_with_direction_rule_W": 0.46474437929422824
+  },
+  "along +x": {
+   "plate_polished_W": 0.09871807847897346,
+   "pool_W": 22.98378916395866,
+   "pool_with_direction_rule_W": 22.98378916395866
+  }
+ },
+ "head": {
+  "3 deg the wrong way": {
+   "plate_polished_W": 276.09954032438657,
+   "pool_W": 166.00913321797512,
+   "pool_with_direction_rule_W": 166.00913321797512
+  },
+  "3 deg the right way": {
+   "plate_polished_W": 0.0015195934714713204,
+   "pool_W": 9.337326360218642,
+   "pool_with_direction_rule_W": 1.2304991716738582
+  },
+  "1 deg the wrong way": {
+   "plate_polished_W": 0.40474818854649625,
+   "pool_W": 83.00180896397102,
+   "pool_with_direction_rule_W": 10.277199052509463
+  },
+  "1 deg the right way": {
+   "plate_polished_W": 0.046970712289637125,
+   "pool_W": 25.85355153571495,
+   "pool_with_direction_rule_W": 1.1080772172381759
+  }
+ },
+ "tilt_pool": {
+  "level": {
+   "worst_W": 28.801139944726767,
+   "worst_with_direction_rule_W": 4.09769807396408,
+   "at": [
+    0.0,
+    -14.0
+   ],
+   "k": 0.58,
+   "depth_um": 2.0,
+   "width_um": 40.0,
+   "lag_um": 40.0,
+   "scan_deg": 90
+  },
+  "head tilted 3 deg the wrong way": {
+   "worst_W": 166.00913321797512,
+   "worst_with_direction_rule_W": 166.00913321797512,
+   "at": [
+    0.0,
+    -12.0
+   ],
+   "k": 0.58,
+   "depth_um": 1.0,
+   "width_um": 60.0,
+   "lag_um": 40.0,
+   "scan_deg": 270
+  },
+  "head tilted 3 deg the right way": {
+   "worst_W": 9.337326360218642,
+   "worst_with_direction_rule_W": 1.2304991716738582,
+   "at": [
+    0.0,
+    7.0
+   ],
+   "k": 0.58,
+   "depth_um": 10.0,
+   "width_um": 60.0,
+   "lag_um": 40.0,
+   "scan_deg": 90
+  },
+  "ladder plate 10 deg, normal toward the axis": {
+   "worst_W": 164.51883789274825,
+   "worst_with_direction_rule_W": 164.51883789274825,
+   "at": [
+    0.0,
+    18.0
+   ],
+   "k": 0.86,
+   "depth_um": 1.0,
+   "width_um": 60.0,
+   "lag_um": 40.0,
+   "scan_deg": 270
+  },
+  "ladder plate 10 deg, normal away from the axis": {
+   "worst_W": 3.210762122116923,
+   "worst_with_direction_rule_W": 0.46474437929422824,
+   "at": [
+    0.0,
+    3.0
+   ],
+   "k": 0.86,
+   "depth_um": 20.0,
+   "width_um": 60.0,
+   "lag_um": 40.0,
+   "scan_deg": 90
+  },
+  "ladder plate 10 deg, normal along +x": {
+   "worst_W": 22.98378916395866,
+   "worst_with_direction_rule_W": 22.98378916395866,
+   "at": [
+    -46.0,
+    -14.0
+   ],
+   "k": 0.86,
+   "depth_um": 5.0,
+   "width_um": 60.0,
+   "lag_um": 40.0,
+   "scan_deg": 45
+  },
+  "head tilted 1 deg the right way": {
+   "worst_W": 25.85355153571495,
+   "worst_with_direction_rule_W": 1.1080772172381759,
+   "worst_with_rule_at": {
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 5.0,
+    "width_um": 60.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "source": "out/wedge.json design_basis"
+  },
+  "head tilted 1 deg the wrong way": {
+   "worst_W": 83.00180896397102,
+   "worst_with_direction_rule_W": 10.277199052509463,
+   "worst_with_rule_at": {
+    "at": [
+     0.0,
+     -14.0
+    ],
+    "k": 0.58,
+    "depth_um": 1.0,
+    "width_um": 40.0,
+    "lag_um": 0.0,
+    "scan_deg": 0
+   },
+   "source": "out/wedge.json design_basis"
+  }
+ },
+ "plate_mean": {
+  "polished": 0.2406691010549728,
+  "milled_x": 4.1356501849087985,
+  "milled_y": 0.5849387602983306,
+  "ground_x": 5.998133726102141,
+  "blasted": 0.054146779549245766,
+  "powder": 0.015536029193478806
+ },
+ "plate_burst": {
+  "polished": 0.23786220015883833,
+  "ground_x": 21.731815763366537,
+  "ground_y": 0.006927673587666858,
+  "milled_x": 21.886092984470093,
+  "milled_y": 4.068982207938287,
+  "blasted": 0.3629674577582906,
+  "powder": 0.03107205838695761
+ },
+ "pool_any_direction_W": 28.801139944726767,
+ "pool_direction_rule_W": 4.09769807396408,
+ "keyhole_parked_W": 149.90018970445814,
+ "keyhole_parked_rippled_W": 2.4174164320372182,
+ "keyhole_moving_W": 0.5524902144408255,
+ "slide_ghost_Wcm2": {
+  "uncoated 0 deg": 566709.8850859418,
+  "V-coated 0 deg": 42057.02400412638,
+  "uncoated 2 deg": 566880.228849895,
+  "V-coated 2 deg": 42069.66566038647
+ },
+ "window_ghost_Wcm2": 49962.37583166377,
+ "n_designs": 200,
+ "best": {
+  "finish": "glass-bead blasted",
+  "direction_rule": true,
+  "min_speed": true,
+  "head_tilt": "3 deg the right way",
+  "slide": "uncoated",
+  "worst_core_W": 1.2304991716738582,
+  "worst_mechanism": "pool",
+  "mechanisms": {
+   "plate": 0.054146779549245766,
+   "plate (1 % of spots)": 0.3629674577582906,
+   "pool": 1.2304991716738582,
+   "keyhole": 0.5524902144408255
+  },
+  "worst_cladding_W": 5.943557746805955,
+  "worst_cladding_mechanism": "pool",
+  "cladding_mechanisms": {
+   "plate": 0.7241766502676154,
+   "keyhole": 3.415475936447332,
+   "pool": 5.943557746805955
+  },
+  "slide_ghost_Wcm2": 566709.8850859418,
+  "window_ghost_Wcm2": 49962.37583166377,
+  "stray_on_one_part_W": 32.37776621281909,
+  "cost_usd": 50,
+  "if_sign_wrong": {
+   "worst_core_W": 166.00913321797512,
+   "worst_mechanism": "pool",
+   "pool_cladding_W": null
+  }
+ },
+ "baseline": {
+  "finish": "as-machined, marks along x",
+  "direction_rule": false,
+  "min_speed": false,
+  "head_tilt": "none",
+  "slide": "uncoated",
+  "worst_core_W": 149.90018970445814,
+  "worst_mechanism": "keyhole",
+  "mechanisms": {
+   "plate": 4.1356501849087985,
+   "plate (1 % of spots)": 21.886092984470093,
+   "pool": 28.801139944726767,
+   "keyhole": 149.90018970445814
+  },
+  "worst_cladding_W": 32.08044519052707,
+  "worst_cladding_mechanism": "pool",
+  "cladding_mechanisms": {
+   "plate": 6.224342027055717,
+   "keyhole": 6.579700938083976,
+   "pool": 32.08044519052707
+  },
+  "slide_ghost_Wcm2": 566709.8850859418,
+  "window_ghost_Wcm2": 49962.37583166377,
+  "stray_on_one_part_W": 169.90407682677608,
+  "cost_usd": 0
+ },
+ "top": [
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "3 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.2304991716738582,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.054146779549245766,
+    "plate (1 % of spots)": 0.3629674577582906,
+    "pool": 1.2304991716738582,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 32.37776621281909,
+   "cost_usd": 50,
+   "if_sign_wrong": {
+    "worst_core_W": 166.00913321797512,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "3 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.2304991716738582,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.2406691010549728,
+    "plate (1 % of spots)": 0.23786220015883833,
+    "pool": 1.2304991716738582,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.5609041822815183,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 320.77645754783924,
+   "cost_usd": 0,
+   "if_sign_wrong": {
+    "worst_core_W": 276.09954032438657,
+    "worst_mechanism": "head tilt (plate)",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.1080772172381759,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.054146779549245766,
+    "plate (1 % of spots)": 0.3629674577582906,
+    "pool": 1.1080772172381759,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 8.088592256810431,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 8.088592256810431
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 32.37776621281909,
+   "cost_usd": 50,
+   "if_sign_wrong": {
+    "worst_core_W": 10.277199052509463,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 33.71469912668047
+   }
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.1080772172381759,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.2406691010549728,
+    "plate (1 % of spots)": 0.23786220015883833,
+    "pool": 1.1080772172381759,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 8.088592256810431,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.5609041822815183,
+    "keyhole": 3.415475936447332,
+    "pool": 8.088592256810431
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 320.77645754783924,
+   "cost_usd": 0,
+   "if_sign_wrong": {
+    "worst_core_W": 10.277199052509463,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 33.71469912668047
+   }
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "3 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.3971671594523112,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.06148082332587027,
+    "plate (1 % of spots)": 0.4121304781050194,
+    "pool": 1.3971671594523112,
+    "keyhole": 0.6273236108606522
+   },
+   "worst_cladding_W": 6.7485975491145265,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 6.7485975491145265
+   },
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 34.50089842349575,
+   "cost_usd": 350,
+   "if_sign_wrong": {
+    "worst_core_W": 188.49464870893433,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "3 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.3971671594523112,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.2732671195800214,
+    "plate (1 % of spots)": 0.270080031086023,
+    "pool": 1.3971671594523112,
+    "keyhole": 0.6273236108606522
+   },
+   "worst_cladding_W": 6.7485975491145265,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.6368772292769186,
+    "keyhole": 3.8780934779602183,
+    "pool": 6.7485975491145265
+   },
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 341.81097935425487,
+   "cost_usd": 300,
+   "if_sign_wrong": {
+    "worst_core_W": 313.4965218679207,
+    "worst_mechanism": "head tilt (plate)",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.2581634621959934,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.06148082332587027,
+    "plate (1 % of spots)": 0.4121304781050194,
+    "pool": 1.2581634621959934,
+    "keyhole": 0.6273236108606522
+   },
+   "worst_cladding_W": 9.184171535883918,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 9.184171535883918
+   },
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 34.50089842349575,
+   "cost_usd": 350,
+   "if_sign_wrong": {
+    "worst_core_W": 11.66921956378728,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 38.281269500194824
+   }
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.2581634621959934,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.2732671195800214,
+    "plate (1 % of spots)": 0.270080031086023,
+    "pool": 1.2581634621959934,
+    "keyhole": 0.6273236108606522
+   },
+   "worst_cladding_W": 9.184171535883918,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.6368772292769186,
+    "keyhole": 3.8780934779602183,
+    "pool": 9.184171535883918
+   },
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 341.81097935425487,
+   "cost_usd": 300,
+   "if_sign_wrong": {
+    "worst_core_W": 11.66921956378728,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 38.281269500194824
+   }
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "3 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 4.068982207938287,
+   "worst_mechanism": "plate (1 % of spots)",
+   "mechanisms": {
+    "plate": 0.5849387602983306,
+    "plate (1 % of spots)": 4.068982207938287,
+    "pool": 1.2304991716738582,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 1.9805261738131277,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 169.90407682677608,
+   "cost_usd": 0,
+   "if_sign_wrong": {
+    "worst_core_W": 166.00913321797512,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 4.068982207938287,
+   "worst_mechanism": "plate (1 % of spots)",
+   "mechanisms": {
+    "plate": 0.5849387602983306,
+    "plate (1 % of spots)": 4.068982207938287,
+    "pool": 1.1080772172381759,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 8.088592256810431,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 1.9805261738131277,
+    "keyhole": 3.415475936447332,
+    "pool": 8.088592256810431
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 169.90407682677608,
+   "cost_usd": 0,
+   "if_sign_wrong": {
+    "worst_core_W": 10.277199052509463,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 33.71469912668047
+   }
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.054146779549245766,
+    "plate (1 % of spots)": 0.3629674577582906,
+    "pool": 4.09769807396408,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 32.37776621281909,
+   "cost_usd": 50
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_mechanism": "pool",
+   "mechanisms": {
+    "plate": 0.5849387602983306,
+    "plate (1 % of spots)": 4.068982207938287,
+    "pool": 4.09769807396408,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 1.9805261738131277,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 169.90407682677608,
+   "cost_usd": 0
+  }
+ ],
+ "head_options": [
+  {
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 16.051113549234515,
+   "pool_cladding_W": 16.051113549234515,
+   "if_sign_wrong": null
+  },
+  {
+   "head_tilt": "none",
+   "slide": "V-coated",
+   "worst_core_W": 4.6527208714050605,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 18.225196115430208,
+   "pool_cladding_W": 18.225196115430208,
+   "if_sign_wrong": null
+  },
+  {
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.1080772172381759,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 8.088592256810431,
+   "pool_cladding_W": 8.088592256810431,
+   "if_sign_wrong": {
+    "worst_core_W": 10.277199052509463,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 33.71469912668047
+   }
+  },
+  {
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.2581634621959934,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 9.184171535883918,
+   "pool_cladding_W": 9.184171535883918,
+   "if_sign_wrong": {
+    "worst_core_W": 11.66921956378728,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": 38.281269500194824
+   }
+  },
+  {
+   "head_tilt": "3 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.2304991716738582,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 5.943557746805955,
+   "pool_cladding_W": 5.943557746805955,
+   "if_sign_wrong": {
+    "worst_core_W": 166.00913321797512,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "head_tilt": "3 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.3971671594523112,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": 6.7485975491145265,
+   "pool_cladding_W": 6.7485975491145265,
+   "if_sign_wrong": {
+    "worst_core_W": 188.49464870893433,
+    "worst_mechanism": "pool",
+    "pool_cladding_W": null
+   }
+  },
+  {
+   "head_tilt": "1 deg the wrong way",
+   "slide": "uncoated",
+   "worst_core_W": 10.277199052509463,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": null,
+   "pool_cladding_W": 33.71469912668047,
+   "if_sign_wrong": null
+  },
+  {
+   "head_tilt": "1 deg the wrong way",
+   "slide": "V-coated",
+   "worst_core_W": 11.66921956378728,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": null,
+   "pool_cladding_W": 38.281269500194824,
+   "if_sign_wrong": null
+  },
+  {
+   "head_tilt": "3 deg the wrong way",
+   "slide": "uncoated",
+   "worst_core_W": 166.00913321797512,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": null,
+   "pool_cladding_W": null,
+   "if_sign_wrong": null
+  },
+  {
+   "head_tilt": "3 deg the wrong way",
+   "slide": "V-coated",
+   "worst_core_W": 188.49464870893433,
+   "worst_mechanism": "pool",
+   "worst_cladding_W": null,
+   "pool_cladding_W": null,
+   "if_sign_wrong": null
+  }
+ ],
+ "top_with_sign_error": [
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_cladding_W": 16.051113549234515,
+   "worst_core_either_sign_W": 4.09769807396408,
+   "worst_cladding_either_sign_W": 16.051113549234515,
+   "cost_usd": 50
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_cladding_W": 16.051113549234515,
+   "worst_core_either_sign_W": 4.09769807396408,
+   "worst_cladding_either_sign_W": 16.051113549234515,
+   "cost_usd": 0
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "uncoated",
+   "worst_core_W": 4.09769807396408,
+   "worst_cladding_W": 16.051113549234515,
+   "worst_core_either_sign_W": 4.09769807396408,
+   "worst_cladding_either_sign_W": 16.051113549234515,
+   "cost_usd": 0
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "V-coated",
+   "worst_core_W": 4.6527208714050605,
+   "worst_cladding_W": 18.225196115430208,
+   "worst_core_either_sign_W": 4.6527208714050605,
+   "worst_cladding_either_sign_W": 18.225196115430208,
+   "cost_usd": 350
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "V-coated",
+   "worst_core_W": 4.6527208714050605,
+   "worst_cladding_W": 18.225196115430208,
+   "worst_core_either_sign_W": 4.6527208714050605,
+   "worst_cladding_either_sign_W": 18.225196115430208,
+   "cost_usd": 300
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "none",
+   "slide": "V-coated",
+   "worst_core_W": 4.6527208714050605,
+   "worst_cladding_W": 18.225196115430208,
+   "worst_core_either_sign_W": 4.6527208714050605,
+   "worst_cladding_either_sign_W": 18.225196115430208,
+   "cost_usd": 300
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.1080772172381759,
+   "worst_cladding_W": 8.088592256810431,
+   "worst_core_either_sign_W": 10.277199052509463,
+   "worst_cladding_either_sign_W": 33.71469912668047,
+   "cost_usd": 50
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 4.068982207938287,
+   "worst_cladding_W": 8.088592256810431,
+   "worst_core_either_sign_W": 10.277199052509463,
+   "worst_cladding_either_sign_W": 33.71469912668047,
+   "cost_usd": 0
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "uncoated",
+   "worst_core_W": 1.1080772172381759,
+   "worst_cladding_W": 8.088592256810431,
+   "worst_core_either_sign_W": 10.277199052509463,
+   "worst_cladding_either_sign_W": 33.71469912668047,
+   "cost_usd": 0
+  },
+  {
+   "finish": "glass-bead blasted",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.2581634621959934,
+   "worst_cladding_W": 9.184171535883918,
+   "worst_core_either_sign_W": 11.66921956378728,
+   "worst_cladding_either_sign_W": 38.281269500194824,
+   "cost_usd": 350
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 4.620115514254033,
+   "worst_cladding_W": 9.184171535883918,
+   "worst_core_either_sign_W": 11.66921956378728,
+   "worst_cladding_either_sign_W": 38.281269500194824,
+   "cost_usd": 300
+  },
+  {
+   "finish": "polished",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "1 deg the right way",
+   "slide": "V-coated",
+   "worst_core_W": 1.2581634621959934,
+   "worst_cladding_W": 9.184171535883918,
+   "worst_core_either_sign_W": 11.66921956378728,
+   "worst_cladding_either_sign_W": 38.281269500194824,
+   "cost_usd": 300
+  }
+ ],
+ "note_sign_error": "top_with_sign_error ranks the designs (no wrong-way rows) by the worse of the two signs of their head tilt: the core, then the cladding (the pool's under the wrong sign where traced; unknown at 3 deg, ranked last). Under a wrong sign the plate's own core return is traced for a polished plate only (returns.json head_tilt); the other finishes keep their level plate's core return, and every finish its level plate's cladding, which wasn't traced under any tilt"
+}

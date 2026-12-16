@@ -36,6 +36,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
 | [`day0/safety-equipment.md`](day0/safety-equipment.md), [`cad/ft_safety.py`](cad/ft_safety.py) | 2026-12-12 (#412), trimmed 2026-12-13 for a sealed Class 1 machine: the safety equipment (eyewear, signs, powder, argon, heat, lockout, first aid; no service barrier, with two fallbacks and the lit sign as the LSO's options), the full-power step audit, and the LSO's and EHS's questions, drawn in the CAD and the video's room model |
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
+| [`../analysis/optics/back-reflection/`](../analysis/optics/back-reflection/README.md) | issue 451 (2026-12-15): how much of the beam comes back into the laser and where the rest lands. The first study's return model, then a ray trace of the whole beam path with the melt pool, the keyhole, stray light and ghosts; the ranked changes ([§10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
 | [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
 
 ## The Pareto front (2026-12-12)
@@ -193,9 +194,33 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - round the deck plate's corners to R 30, so the cassette lies flat in the cube at the estimated 250–260 mm face
     opening, and ask Ideal Vacuum for the frame's drawing before ordering the cube;
   - put focus ladders and reference crosses on the back half of the plate: its front 5 mm can return up to ~256 W of
-    a polished plate's 342 W onto the scan mirrors;
+    a polished plate's 342 W onto the scan mirrors. A ladder plate tilted 10° must lean its normal away from the lens
+    axis (+y), never toward it or sideways: toward the axis it returns 225 W into the fiber's core from a polished
+    plate and 165 W from the melt pool on any finish, and sideways (normal along x) the melt pool still returns 23 W
+    (issue 451, [back reflection §10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate) and
+    [§10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes));
   - brace the gantry's portals: with real bolted joints g3's first mode falls from 62 Hz to 44–54 Hz (34 Hz on bolted foot plates). A low diagonal in the front portal, one over the box at the back, a second bracket at each brace end and a thick plate under each foot bring it back to 62 Hz; then tap-test the built frame. Drawn as CAD variant g4b, the braces are clean in the box
     states, but FT-1V's cube needs its own back brace.
+- **What the back-reflection study changed (issue 451, 2026-12-15;
+  [`../analysis/optics/back-reflection/`](../analysis/optics/back-reflection/README.md#10-second-study-december-2026-the-whole-beam-path-the-melt-pool-and-stray-light)):**
+  - the substrates (the Ø40 and Ø25 discs and the T3 plates: MK-05, MK-29b, MK-26) are glass-bead blasted evenly
+    matte after facing. As faced, their tool marks return 4 W into the fiber's core (22 W in 1 % of spots) at
+    400 W; blasted, 0.05 W;
+  - `ftctl` refuses marks within 15 mm of the lens axis or slower than 100 mm/s, turns every hatch toward the lens
+    axis, and won't arm with the laser's back-reflection bit set. A parked beam's keyhole is a cat's eye that
+    returns up to 150 W, and a melt pool scanned outward returns up to 29 W into the core and 32 W into the
+    cladding;
+  - the beam tube (MK-10) stays bare inside, because the cover slide's ghost focuses on it;
+  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, nearly half of it on the door.
+    If all of it heated the box air, the air would reach 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold
+    (`fast_track.py` `heat()`, an upper bound; [§3.5](#35-heat));
+  - **worst left** (with the V-coated slide): the melt pool, at 4.65 W into the core and 18 W into the cladding. If
+    the pool's surface ripples, the core stays the same within the noise and the cladding can reach 23 W (an
+    estimate). Tilting the head 1° the right way about the bed (a shim, and the head moved back 6 mm), a proposal, brings that to 1.3 W and 9.2 W (up to 2.4 W and
+    13 W rippled); 3° brings it to 1.4 W and 6.7 W (up to 1.6 W and 15 W rippled). Tilted the wrong way, 1° returns 12 W into the core and 3° 188–313 W,
+    so tilt it 1°, and check its sign and pivot with the guide beam
+    ([§10.4](../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole),
+    [§10.9](../analysis/optics/back-reflection/README.md#109-worst-cases-left-400-w-watts)).
 - **Two routes need no building and cost a phone call:** BYU's own metal-AM lab runs aluminium on a Concept Laser M2
   ([`safety.md`](../safety.md)); a reduced-build-volume insert there is how many groups screen alloys with little powder.
   And outside builds (a service bureau's reduced-volume machine, or the University of Utah's Aconity MIDI) can cover a
@@ -317,10 +342,16 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 
 - **Optics** ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)):
   - The field fits: 26.5 / 17.5 mm to spare in the lens's flat field, 14 mm of galvo 1's angle.
-  - Nothing from the blanks gets back into the fiber's core.
+  - A level polished plate returns almost nothing from the blanks into the fiber's core (0.24 W at most at 400 W).
+    The melt pool and an as-faced plate return more: see the back-reflection bullet in the summary (issue 451).
   - The window's NIR II coat (≤ 1 % a face) makes a 4 W ghost a face. Over 44–48 % of the blanks it focuses on
-    the lens's nose or collar at 12–39 kW/cm²: **look at the nose after the first full-power build.**
-  - **Use a V-coated cover slide.** An uncoated one costs 6.2 % of the power and makes a 13.5 W ghost a face.
+    the lens's nose or collar at 12–39 kW/cm²: **look at the nose after the first full-power build.** (Issue 451's
+    full trace, [§10.6](../analysis/optics/back-reflection/README.md#106-ghosts-of-the-window-stack): up to 50 kW/cm², on the nose or collar at about
+    55 % of the field points.)
+  - **Use a V-coated cover slide.** An uncoated one costs 6.2 % of the power and makes a 13 W ghost a face. Its
+    focus lands on the beam tube or the lens's nose at up to 567 kW/cm², enough to mark anodized aluminum; V-coated,
+    42 kW/cm². Tilting the slide 2° moves the ghost without lowering it, and so does wedging the window 1–2° (issue 451,
+    [back reflection §10.6](../analysis/optics/back-reflection/README.md#106-ghosts-of-the-window-stack)), and the beam tube (MK-10) is now bare inside.
   - The window's thermal lens while scanning is 0.05–0.25 mm, a few percent of the Rayleigh length. A sooted slide
     (1.0–2.0 mm) is still the larger risk.
   - Two openings were too tight at the far end of the scan pivot's range. **The holder opened to Ø92 and moved 1.5 mm
@@ -395,6 +426,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - **Choose the dwell before the build:** 5.5–11.0 h holding the layers' mean within +10 K with the block at the set
   point, or 4.1–6.2 h with the block 20 K under the plate and the plate's heater off.
 - **Keep the box fan on:** the X-LSM150B runs at 39 °C with it and 71 °C without it, past its 0–50 °C rating.
+  Counting the light the plate reflects (issue 451), the study's lumped box reaches up to 44 °C with the fan (an
+  upper bound, [§3.5](#35-heat)), so log the box thermocouple in the first builds: `ftctl` holds between layers
+  above 45 °C.
 - **Seat the screen pack (MK-27e) fully** when the nozzle is assembled: a 0.2 mm gap over it would pass about a fifth
   of the flow.
 - **Check the gas sheet over the plate at 86 L/min** with an anemometer before the first T3 build. The CFD sets the
@@ -673,9 +707,25 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      inspection and a scanner field calibration before any powder;
   5. the scan head's mirrors and coatings (it is rated to 1500 W at 1064 nm), its ±15 V supply, its XY2-100 link to the
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
-  6. back reflection (round 2): with the head 30 mm in front of the plate's centre, 50 W on a bead-blasted plate while
-     the supervisor watches the laser's back-reflection status bit (at S2, in the closed box); ask IPG, with the serial number, whether this unit
-     has back-reflection protection;
+  6. back reflection (round 2; issue 451): with the head 30 mm in front of the plate's center, 50 W lines on a
+     bead-blasted plate while the supervisor watches the laser's back-reflection status bit (at S2, in the closed
+     box), then ramp. `ftctl` refuses to arm with the bit set, refuses marks within 15 mm of the lens axis or slower
+     than 100 mm/s, and turns every hatch toward the lens axis
+     ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign first:
+     traced downward, the lens axis must lean toward the plate (+y), so that a digital angle gauge on the head's
+     mounting face reads it falling toward the nozzle. Judge the lean, not where the head ends up: turned about the
+     bed, the whole head moves toward the nozzle, its lens exit by 5.2 mm at 1°. Then hold one galvo command, with the
+     guide beam over the plate (don't re-aim it after tilting), and mark the spot on a card on the plate and on the
+     card 50 mm higher, head level and then tilted. The spot on the plate sits further toward +y than the one on the
+     raised card; tilted the right way, that offset must grow by 0.87 mm at 1° (2.6 mm at 3°). If it shrinks, the sign
+     is wrong. The head must also turn about the bed, not about its seat: a shim alone moves the axis 6 mm toward the
+     plate at 1° and returns 3.0 W into the core rather than 1.1 W (4.1 W level; uncoated slide). At galvo zero, which
+     lands over the nozzle, the spot on a card on the nozzle's top must land 0.24 mm toward −y of where it did with
+     the head level (0.73 mm at 3°): about 6 mm toward +y means the head turned about its seat, so move it toward −y
+     until it does
+     ([back reflection §10.4 and §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
+     The wrong sign returns 12 W into the core at 1° and 188–313 W at 3° (with the V-coated slide). Ask IPG, with the serial number, whether this unit has back-reflection protection,
+     and its core and cladding return limits;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
      plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;
@@ -854,6 +904,8 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
 | Laser heat absorbed, averaged over a layer (400 W, 30 % of the plate scanned, absorptivity 0.3–0.6) | 46–91 W |
 | Box air rise, still air | 32–46 K, so ~71 °C: **over the stages' 50 °C rating** |
 | Box air rise with a fan blowing on the box | 9–14 K, ~39 °C |
+| The light the plate reflects and the box absorbs, averaged over a layer (issue 451: 89 % of it from a blasted plate, most on the door) | 54–95 W |
+| Box air rise with the fan, if all of that light heats the box air too (upper bound) | 18–19 K, ~44 °C: 1 K under `ftctl`'s 45 °C hold (61–63 K in still air) |
 
 - **Put a fan on the box.** A 120 mm fan on the outside of the box (or a water-cooled deck) keeps the stages in their
   rating. The thermal FEA ([`analysis/out/fea/thermal.md`](analysis/out/fea/thermal.md), CalculiX-checked FE of the
@@ -1216,7 +1268,7 @@ spot works.
 |---|---|---|
 | The used laser is faulty or EOS-locked | interface and hours on arrival; the power check at S2, in the closed box, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
-| Back reflection damages the used laser | the 30 mm lens offset; 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection | tilt the head 3° (defocuses the edges ±1 mm) |
+| Back reflection damages the used laser | the 30 mm lens offset; bead-blasted plates; `ftctl`'s back-reflection rules (15 mm keep-out, 100 mm/s floor, hatch toward the lens axis, no arming on STA bit 3); 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection and its return limits. Worst left at 400 W, with the V-coated slide: the melt pool, 4.65 W into the core and 18 W into the cladding (up to 23 W if it ripples) ([back reflection §10.9](../analysis/optics/back-reflection/README.md#109-worst-cases-left-400-w-watts)) | tilt the head 1° **the right way** about the bed (a shim, and the head moved back 6 mm; a shim alone gets 3.0 W, not 1.1 W, uncoated), checked with the guide beam (pool 1.3 W / 9.2 W with the V-coated slide, up to 2.4 / 13 W if it ripples; the wrong way returns 12 W, against 188–313 W at 3°; defocuses the T3 plate's edges ±0.4 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |
 | The scan-head frame rings: on the anchored bench, the first mode that moves the spot on the bed by half the motion or more is at 33.7 Hz as drawn, against the 60 Hz minimum, with modes in the fans' and pump's band ([`fixturing.md`](analysis/out/fea/fixturing.md), #409) | tap-test the built frame on the anchored bench with the head on; an accelerometer on the head with the fans and the pump running | set the fans' speed away from the measured modes and keep the pump and chiller off the bench; for 60 Hz, a welded steel frame on a rigid stand (70 Hz in the FE) |
 | LSO or EHS approval takes longer than 3 weeks | ask on day 0 with the Class 1 layout | FT-0's bench work waits; mechanics go on |
@@ -1259,7 +1311,7 @@ weeks, each with a check that fits in the first week. Round 2 acted on each:
 
 | Rank | Risk | Edison's first-week check | What round 2 did |
 |---:|---|---|---|
-| 1 | Back reflection into the used YLR-400-SM (an ex-EOS unit may lack protection) | ask IPG with the serial number; 50 W on a bead-blasted plate off the field centre, watching the back-reflection alarm | the 30 mm lens offset that keeps the specular return out of the core ([`process/`](process/README.md)); the supervisor stops on the laser's back-reflection status bit ([`control/`](control/README.md)) |
+| 1 | Back reflection into the used YLR-400-SM (an ex-EOS unit may lack protection) | ask IPG with the serial number; 50 W on a bead-blasted plate off the field center, watching the back-reflection alarm | the 30 mm lens offset that keeps the specular return out of the core ([`process/`](process/README.md)); the supervisor stops on the laser's back-reflection status bit ([`control/`](control/README.md)). Issue 451 added bead-blasted substrates, `ftctl`'s back-reflection rules and a bare beam tube ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
 | 2 | The heated piston binding or leaking powder | ten strokes at 200 °C with the drive force logged; bore and plate measured hot | the thermal FEA's hot clearance ([`analysis/out/fea/`](analysis/out/fea/)); the hot piston test in `ftctl/commission.py` |
 | 3 | Purge leaks in the NEMA box | 20 L/min, time to < 500 and < 100 ppm; soap-test the seals if > 15 min | the purge CFD (a diffuser and a high vent reach the well-mixed time; [`analysis/out/cfd/`](analysis/out/cfd/)); a sponge gasket (structural FEA) |
 | 4 | The gravity hopper dosing fine AlSi10Mg unevenly | 20 dose-and-spread cycles, each weighed and photographed under raking light; CV < 15 % | the 20-cycle dose test in `ftctl/commission.py`; the raking lights and layer camera (MON1–MON3) |
