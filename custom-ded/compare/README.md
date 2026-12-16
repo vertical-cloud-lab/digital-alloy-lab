@@ -105,9 +105,9 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 - **Downtime:** FT-1's 27 causes from PR 294's [reliability model][p294rel], re-sampled the same way (events only
   while the machine runs, lognormal spread on rates and durations); this reproduces its 59 % (49-68 %) and 84 %
   (77-91 %) as 59 % (47-70 %) and 84 % (78-90 %) ([check](out/reliability_check.md)). The DED's table is FT-1's with
-  multipliers: no galvo, recoater or piston; more filter loading at 50 % catchment, three times FT-1's
-  back-reflection damage on copper, more leaks in a 0.38 m³ chamber, and nozzle-tip clogs (all estimates, listed with
-  their reasons in the check). The atomizer is down about 60 working days a year (6 faults of about 10 days, estimate).
+  multipliers: no galvo, recoater or piston; more filter loading at 50 % catchment, three times FT-1's back-reflection
+  damage on copper, more leaks in a 0.38 m³ chamber, and nozzle-tip clogs (all estimates, listed with their reasons in
+  the check). The atomizer is down about 60 working days a year (6 faults of about 10 days, estimate).
 - **Calendar rows:** each machine starts on its sampled first-part date (LPBF 4.7-6.7-15.1 weeks, DED 18.7-27.9-48.4,
   triangular), and the second machine of a pair starts after the first is done.
 
@@ -129,7 +129,8 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 | First year from the order: LPBF, then DED | 114 (29-208) | 87 | 25 (12-38) | 0.70 | 8.2 | 243 (143-755) | 108 | 9.4 (6.4-25.4) |
 | First year from the order: DED, then LPBF | 184 (81-294) | 179 | 5 (0-13) | 0.30 | 12.1 | 91 (71-124) | 33 | 4.3 (3.7-5.1) |
 
-Full table with availability, atomizer runs, charge and days to 40 compositions: [`out/twin_summary.md`](out/twin_summary.md). Powder used is the DED's feed or the LPBF's beds, kg a year (mean).
+Full table with availability, atomizer runs, charge and days to 40 compositions:
+[`out/twin_summary.md`](out/twin_summary.md). Powder used is the DED's feed or the LPBF's beds, kg a year (mean).
 Dollars are consumables, argon, bought powder, charge metal and characterization supplies; machines, spares and labor
 are not costed.
 
@@ -143,10 +144,9 @@ What the twin says:
 
 1. **The atomizer, not the printer, sets the LPBF's pace.** Each LPBF composition needs its own successful aluminum
    run; at about 2 runs a week and 10-70 % success (estimate, since none of the lab's post-training Al runs made a
-   weighed amount), that is 33 compositions a year; the crew is busy for under half of its 40 hours a week, and 68 % of that goes to
-   the atomizer. Better
-   yield per run barely helps (Bh: 38), and neither do PR 294's reliability changes (B+: 38); a feed that skips the
-   atomizer does (Bb: 158). FLAIME's 100-200 compositions in nine months
+   weighed amount), that is 33 compositions a year; the crew is busy for under half of its 40 hours a week, and 68 %
+   of that goes to the atomizer. Better yield per run barely helps (Bh: 38), and neither do PR 294's reliability
+   changes (B+: 38); a feed that skips the atomizer does (Bb: 158). FLAIME's 100-200 compositions in nine months
    ([project page](../../docs/index.html)) are out of reach with one atomizer lot per composition.
 2. **People, not the machine, set the DED's pace.** The DED could print about 32 pads a running day, but it prints a
    20-pad plate on only about 35 days a year: the crew characterizes about 2 compositions a day, and 77 % of its
@@ -177,22 +177,22 @@ median total.
 
 - It is the only way the lab can print in the process its aluminum alloys are meant for: there is no working LPBF in
   reach (Utah's Aconity down, BYU's M2 broken, [200 W study][p200w]), while copper DED time exists at Utah and Mines.
-- It is ready: a full design (PR 266), then a fast track with a Pareto study over 380,211 designs, a reliability
-  model and a day-0 request pack ([pareto][p294pareto], [reliability][p294rel]), EHS approval for aluminum and the PI's decision to build it first
-  ([decisions][dec]). First bars in about 7 weeks.
+- It is ready: a full design (PR 266), then a fast track with a Pareto study over 380,211 designs, a reliability model
+  and a day-0 request pack ([pareto][p294pareto], [reliability][p294rel]), EHS approval for aluminum and the PI's
+  decision to build it first ([decisions][dec]). First bars in about 7 weeks.
 - It fits CB 154 without a new circuit (plan C) and with a bench-top footprint, and its hazards are smaller (400 W, no
   nickel).
 - It serves the submitted Genesis proposal (FLAIME) and the NRL aluminum topic, and the lab's TMS 2027 LPBF
   process-parameter work.
 - Its weakness is its feedstock: in the twin it screens 33 compositions a year, because aluminum powder from the
-  atomizer is unproven and one lot feeds one composition. It needs a second feed route (blended or bought powder)
-  to be a discovery machine.
+  atomizer is unproven and one lot feeds one composition. It needs a second feed route (blended or bought powder) to
+  be a discovery machine.
 
 **The case for the Cu DED.**
 
-- It is the better discovery machine by a wide margin: about 16 times the compositions a year at about a fourteenth of the
-  consumables and an eighth of the people-hours a composition (twin), and a 40-composition screen in about
-  five working weeks, where the LPBF takes more than a year in seven simulated years out of ten.
+- It is the better discovery machine by a wide margin: about 16 times the compositions a year at about a fourteenth of
+  the consumables and an eighth of the people-hours a composition (twin), and a 40-composition screen in about five
+  working weeks, where the LPBF takes more than a year in seven simulated years out of ten.
 - Copper suits the atomizer better: the DED's 45-150 µm window takes three times the share of the lab's C63000 powder
   that 15-63 µm does, and the lab has made copper-alloy powder, which it hasn't for aluminum LPBF
   ([feedstock](../lab-fit/feedstock.md)).
@@ -201,20 +201,20 @@ median total.
 - With five feeders it reaches the whole Cu-Ni-Al-Fe-Mn box, which the 4-feeder machine at Mines can't
   ([alloy discovery](../lab-fit/alloy-discovery.md)).
 - Its weaknesses are schedule and facility: about 28 weeks to the first wall (18.7-48.4) from a one-day design whose
-  cost range runs past $180,000, new power (a circuit or an interlocked panel), a Class 1 box for a 1 kW beam that reflects off copper, and nickel
-  fume. The first year from the order still favors it on throughput (twin: 183 alone, against 27 for the LPBF alone).
+  cost range runs past $180,000, new power (a circuit or an interlocked panel), a Class 1 box for a 1 kW beam that
+  reflects off copper, and nickel fume. The first year from the order still favors it on throughput (twin: 183 alone,
+  against 27 for the LPBF alone).
 
 ## 5. What would change the answer
 
 - **A funded ONR YIP (or another Navy award with copper deliverables).** Start the DED build on the award, in parallel
   with the LPBF if a third student is funded. The proposal plans its DED work on Mines' and Utah's machines, so an
   award doesn't need CuDED-1, but an in-house machine with five feeders reaches the whole box and removes the travel.
-- **A new 208 V 40 A circuit, a free 208 V circuit, or the 45 kVA transformer.** Any of these removes the DED's largest
-  facility blocker and shortens its path by the Facilities lead time; it doesn't change the order by itself. A panel
-  on the atomizer's existing transformer, interlocked so the two never run together, also carries a 2.5 kW laser
+- **A new 208 V 40 A circuit, a free 208 V circuit, or the 45 kVA transformer.** Any of these removes the DED's
+  largest facility blocker and shortens its path by the Facilities lead time; it doesn't change the order by itself. A
+  panel on the atomizer's existing transformer, interlocked so the two never run together, also carries a 2.5 kW laser
   ([power budget](../design/out/power-budget.md)), and the twin finds the interlock costs about 4 % of the pair's
-  output (C against C2).
-  If only 1PA-3,5 is ever available, it can carry one laser: the LPBF's.
+  output (C against C2). If only 1PA-3,5 is ever available, it can carry one laser: the LPBF's.
 - **A pure-copper requirement.** FT-1 can't, and CuDED-1 only barely: at 1 kW its beam makes a thin pure-copper wall
   only on a 400 °C plate, a wall at room temperature needs about 1.7 kW delivered
   ([melt pool](../sim/meltpool/summary_tables.md)), and the published walls reach 99.5 % density from powder only at
@@ -228,16 +228,17 @@ median total.
 - **Aluminum powder from the atomizer stays out of reach.** Then the LPBF has no discovery role beyond bought alloys
   until a blended feed works (twin Bb: 158 a year); if that also fails, build the DED first.
 - **Year-one throughput is the only goal.** Then DED first (twin: 184 against 114 compositions in the first year from
-  the order), accepting the later first part, the new circuit and a less mature design.
+  the order), accepting the later first part, the new power and a less mature design.
 - **Copper parts or repairs, not composition screening.** Then a wire-arc machine (pulsed MIG, about $36,000 and 11.5
   weeks, the fast track's goal 1) beats both; it can't grade compositions.
-- **The LPBF slips.** If its laser or approvals push the first bars past the top of its range (15 weeks), the
-  calendar gap narrows and the case for starting the DED in parallel grows.
+- **The LPBF slips.** If its laser or approvals push the first bars past the top of its range (15 weeks), the calendar
+  gap narrows and the case for starting the DED in parallel grows.
 
 ## 6. Funding leads, by machine
 
 From [`funding/leads/leads.csv`](../../funding/leads/leads.csv) (checked 2026-12-14) and the proposals log
-(`docs/requirements/proposals.md` on branch `claude/issue-401-20261212-0746`). Amounts are the sponsors' public figures.
+(`docs/requirements/proposals.md` on branch `claude/issue-401-20261212-0746`). Amounts are the sponsors' public
+figures.
 
 | Lead | Favors | Deadline or status | Why |
 |---|---|---|---|
@@ -257,8 +258,9 @@ From [`funding/leads/leads.csv`](../../funding/leads/leads.csv) (checked 2026-12
 
 ## 7. Not done, or uncertain
 
-- **The DED's numbers are a day old.** Its BOM has 54 estimated lines out of 75 and no person's quote. PR 294's FT-1
-  went from $30,500-50,000 in round 3 (2026-11-28) to $48,500-78,000 two weeks later as lines were added
+- **The DED's numbers are a day old.** Its BOM has 54 estimated lines out of 75 (40 after the design's price audit,
+  not yet applied) and no person's quote; freight and duty on the Chinese parts are not carried. PR 294's FT-1 went
+  from $30,500-50,000 in round 3 (2026-11-28) to $48,500-78,000 two weeks later as lines were added
   ([fast track][p294ft]); the DED's estimate will likely rise the same way (estimate).
 - **The DED's availability is borrowed.** It is FT-1's cause table with estimated multipliers, not a model of a DED.
 - **Aluminum powder from the atomizer.** The LPBF's twin numbers rest on success rates (10-70 %) and yields that the
