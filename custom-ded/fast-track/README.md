@@ -109,7 +109,7 @@ What the numbers say:
   feeders, ballscrew XY + Z, a made chamber, a chilled-water loop and a 400 C heater; $26,000 / $53,000 / $171,500
   for the machine with contingency and $58,500 expected with Facilities, or $25,500 / $55,500 / $171,500 and $60,500
   after the design worker's price audit of 2026-12-16, [`audit/totals-audited.md`](../design/audit/totals-audited.md)).
-  The same machine in this model, with the audit's feeder listing ($3,250 each), is in the last lines of the answer
+  The same machine in this model, with the audit's feeder listing (about $3,500 each), is in the last lines of the answer
   above: about $73,500 expected, of which $57,500 is the machine, close to the audited BOM. The rest of the gap is two
   lines: this model's Class 1 laser kit is $11,000 expected (the safety worker's `controls-cost.csv`) against about
   $4,500 there, and facility work and approvals are $16,000 here (the field evaluation, and the safety worker's
