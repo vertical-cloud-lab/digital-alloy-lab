@@ -366,11 +366,11 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
   - **Pure Cu:** pore-free at about 2 kg/h with 100% IACS (https://doi.org/10.1007/s40964-023-00488-7) [P].
   - **CuAl8Ni6:** no pores, UTS 693 MPa, 0.6-2.5 kg/h; pure Cu at 1.5-3.3 kg/h (https://doi.org/10.3390/met13081416) [P].
   - **Resolution:** 1 mm layers from a 6 mm pool at 1.8-2.7 kW (https://doi.org/10.3390/ma15030814) [P], and walls down to 1.5 mm (https://doi.org/10.3390/ma14226948) [P].
-  - **Machine:** the Sciaky EBAM-53 is rated at 480 V, 3-phase, 250 A [V], and large systems are multi-million-dollar orders [N]. Vacuum and X-rays come with it. Out of reach.
+  - **Machine:** the Sciaky EBAM-53 is rated at 480 V, 3-phase, 250 A (EBAM-53 sheet, sciaky.com) [V], and large systems are multi-million-dollar orders [N]. Vacuum and X-rays come with it. Out of reach.
 - **High-pressure cold spray.**
-  - **Pure Cu:** under 0.5% porosity with 99% deposition efficiency on N2, and 88-98% IACS ([Impact Innovations](https://impact-innovations.com/werkstoffe/cu)) [V]. Fully dense at 28 bar N2 (https://doi.org/10.1007/s11666-007-9060-5) [P]. SPEE3D gives 95% IACS after annealing [V]. As-sprayed Cu is brittle and needs an anneal (https://doi.org/10.1016/j.matdes.2021.109826) [P].
-  - **Feed:** 5-50 µm powder, which only a fine sieve cut of atomizer powder can meet.
-  - **Power:** heaters of 17-47 kW.
+  - **Pure Cu:** under 0.5% porosity with 99% deposition efficiency on N2, and 88-98% IACS ([Impact Innovations](https://impact-innovations.com/werkstoffe/cu)) [V]. Fully dense at 28 bar N2 (https://doi.org/10.1007/s11666-007-9060-5) [P]. SPEE3D gives 95% IACS after annealing (https://spee3d.com/material/cup) [V]. As-sprayed Cu is brittle and needs an anneal (https://doi.org/10.1016/j.matdes.2021.109826) [P].
+  - **Feed:** 5-50 µm powder (Koivuluoto 2010 thesis, Table 2, via coldsprayclub.minesparis.psl.eu) [P], which only a fine sieve cut of atomizer powder can meet.
+  - **Power:** heaters of 17-47 kW (same thesis) [P]. LightSPEE3D draws 18 kVA on 400 V three-phase and needs 35 bar air ([SPEE3D](https://spee3d.com/product/lightspee3d)) [V].
   - **Gas:** helium costs about 23 times as much as N2 per ft³, which makes $800-8,000 per hour without recovery (estimate).
 - **Low-pressure cold spray (Dymet 423).**
   - **Power and feed:** 3.3 kW on 1 x 220 V (about 15 A, over the 11 A available), shop air at 5-8 bar, 6-48 g/min ([Dymet](https://dymet.ee/?p=19)) [V].
@@ -405,7 +405,7 @@ Resolution, throughput, cooling and the main hazard (short form; the sources are
   - **Experiment:** CuNi 90/10 and Al-bronze powder at 80-150 A on a Cu-alloy plate. Measure density by sectioning, composition by EDS/XRF, and powder efficiency by weighing.
 - **Pure Cu %IACS for every powder route.** Not found for IR, blue or green powder DED; the 88% blue figure is unverified.
   - **Experiment:** eddy-current conductivity (as Cranfield did, with a Sigmacheck) on every Cu coupon, from both the TIG tent route and any powder route.
-- **The Cranfield result is one conference paper.** Repeat it: a 150 A TIG with 99.99% Cu wire in a flexible Ar tent at under 800 ppm O₂, built on a Cu plate.
+- **The Cranfield result is one conference paper.** Repeat it: TIG at 125-150 A with 99.99% Cu wire in a flexible Ar tent at under 800 ppm O₂. Build first on a steel plate as Cranfield did, then on a Cu plate, and measure %IACS against height.
 - **Single-phase CMT and PTA supplies at 3-5 kVA** were not found. Confirm the CB 154 connection (section 2) before shopping.
 - **Prices not found:** cold-wire feeders, TPS 400i CMT, TransTig and Dynasty 210 street prices, any Western PTA or micro-plasma unit, blue and green sources, and the MELD L3 (the "from $150k" figure is unverified).
 
