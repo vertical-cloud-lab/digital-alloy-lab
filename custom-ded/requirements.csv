@@ -10,7 +10,7 @@ R08,"Commercial, research and open-source DED for copper, with prices and what f
 R09,Physics of copper: ~5% absorptivity at 1 um vs blue 450 nm and green 515-532 nm; conductivity; oxidation; back reflection worse than for aluminum,same,custom-ded/survey/physics.md,done
 R10,"Compare process routes: laser-powder DED, laser-wire DED, arc wire DED (TIG or CMT/MIG), any other route; density and conductivity, resolution, deposition rate, shielding vs sealed chamber, cost and safety",same,custom-ded/routes/README.md; custom-ded/routes/routes.csv,done
 R11,Alloy discovery: multi-feeder gradients and libraries from blended powders vs LPBF pre-alloyed powder,same,custom-ded/lab-fit/alloy-discovery.md,done
-R12,Feedstock: can the AMAZEMET rePOWDER (to 1300 C) make copper-alloy powder; powder or wire used and wasted per build,same,custom-ded/lab-fit/feedstock.md; custom-ded/lab-fit/feedstock_use.md,done
+R12,Feedstock: can the AMAZEMET rePOWDER (to 1300 C) make copper-alloy powder; powder or wire used and wasted per build,same,custom-ded/lab-fit/feedstock.md; custom-ded/lab-fit/feedstock_use.csv,done
 R13,Robot arms: UR12e on MiR250 carrying a DED head vs a gantry or a CNC conversion,same,custom-ded/lab-fit/robots.md; custom-ded/cad/out/checks.md,done
 R14,"Architecture and BOM: head, source, feeders, motion, enclosure or local shielding, gas, cooling, controls and interlocks",same,custom-ded/design/architecture.md; custom-ded/design/bom.csv; custom-ded/design/audit/bom_audited.csv,done
 R15,"Cooling: CB 154 building chilled water, no chiller",same,custom-ded/design/cooling.md; custom-ded/design/out/cooling-sizing.md,done
