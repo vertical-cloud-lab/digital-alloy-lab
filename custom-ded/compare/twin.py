@@ -207,7 +207,9 @@ P = dict(
     p_fail_ded=((0.10, 0.25), "pads that fail (porosity, cracking, composition off target) in the first year: estimate"),
     p_machine_loss_ded=(0.02, "a fault scraps only the pad in progress: ~86 unplanned stops a year "
                               "(reliability/out/summary.md, FT-1 as designed) over several thousand pads: estimate"),
-    ded_purge_m3=(2.4, "purge of the 0.37 m3 chamber to 100 ppm at 100 L/min (custom-ded/design/out/gas-budget.md)"),
+    ded_purge_m3=((2.4, 4.0), "purge of the 0.38 m3 chamber to 100 ppm at 100 L/min: 2.4 std m3 in the design's gas "
+                              "budget (custom-ded/design/out/gas-budget.md) to 3-4 in the purge model "
+                              "(custom-ded/sim/stream-gas/README.md, read 2026-12-16 23:01 UTC)"),
     ded_flow_m3_h=(1.5, "25 std L/min while depositing (same file)"),
     ded_substrate_usd_plate=(135.04 / 4, "316 plate 1/4 x 12 x 12 in. cut in four (custom-ded/design/bom.csv P05, "
                                          "Speedy Metals listing)"),
@@ -312,6 +314,7 @@ def simulate(run: int, scen: dict):
         bought_usd=tri(rp, v("bought_powder_usd_kg")), argon_usd=tri(rp, v("argon_usd_m3")),
         p_fail_ded=unif(rp, v("p_fail_ded")), p_fail_lpbf=unif(rp, v("p_fail_lpbf")),
         blend_usd=tri(rp, v("blend_al_usd_kg")),
+        ded_purge=unif(rp, v("ded_purge_m3")),
     )
     if scen.get("al_regime") == "high":
         par["al_low"] = False  # sensitivity: every Al run behaves like the slow-pour case
@@ -483,7 +486,7 @@ def simulate(run: int, scen: dict):
                     t["ded_kg_fed"] += v("ded_calib_g") / 1000
                     t["ded_kg_bought"] += v("ded_calib_g") * (1 - par["f_atom"]) / 1000
                     t["usd_powder"] += v("ded_calib_g") * (1 - par["f_atom"]) / 1000 * par["bought_usd"]
-                    t["usd_argon"] += (v("ded_purge_m3") + v("ded_flow_m3_h") * 4.0) * par["argon_usd"]
+                    t["usd_argon"] += (par["ded_purge"] + v("ded_flow_m3_h") * 4.0) * par["argon_usd"]
                     t["usd_cons"] += v("ded_slide_usd_day") + v("ded_substrate_usd_plate")
                     used += 2.0
                     t["staff_print"] += 2.0
@@ -522,7 +525,7 @@ def simulate(run: int, scen: dict):
                     t["ded_kg_bought"] += fed * (1 - par["f_atom"]) / 1000
                     t["usd_powder"] += fed * (1 - par["f_atom"]) / 1000 * par["bought_usd"]
                     print_h = n * pad_min / 60
-                    t["usd_argon"] += (plates * v("ded_purge_m3") + v("ded_flow_m3_h") * print_h) * par["argon_usd"]
+                    t["usd_argon"] += (plates * par["ded_purge"] + v("ded_flow_m3_h") * print_h) * par["argon_usd"]
                     t["usd_cons"] += v("ded_slide_usd_day") + plates * v("ded_substrate_usd_plate")
                     p_bad = par["p_fail_ded"] + v("p_machine_loss_ded")
                     for _ in range(n):
