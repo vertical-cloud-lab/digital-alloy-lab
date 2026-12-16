@@ -16,7 +16,6 @@ The API key is read from EDISON_PLATFORM_API_KEY and never printed.
 import datetime as dt
 import json
 import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -25,18 +24,13 @@ from edison_client import EdisonClient, JobNames
 
 HERE = Path(__file__).resolve().parent
 DONE = {"success", "fail", "failed", "cancelled", "error"}
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}")
+sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
+from edison_redact import scrub  # noqa: E402  (e-mails and phone numbers, issue 458)
 
 
 def redact(o):
-    """Replace e-mail addresses (quoted from papers) in every string; this repo is public."""
-    if isinstance(o, dict):
-        return {k: redact(v) for k, v in o.items()}
-    if isinstance(o, list):
-        return [redact(v) for v in o]
-    if isinstance(o, str):
-        return EMAIL.sub("[email removed]", o)
-    return o
+    """Replace e-mail addresses and phone numbers (quoted from papers) in every string; this repo is public."""
+    return scrub(o)
 
 
 def client():
