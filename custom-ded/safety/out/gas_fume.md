@@ -15,7 +15,7 @@ Written by `custom-ded/safety/gas_fume.py`. Room: CB 154 taken as 7 x 9 x 3.5 m 
 | 1 m3 argon-filled chamber opened | 1.0 m³ | CB 154 (206 m3) | 20.8 % | 20.8 % |
 | 1 m3 argon-filled chamber opened | 1.0 m³ | containment enclosure (37 m3) | 20.3 % | 20.3 % |
 
-A failed regulator lets a size-300 cylinder out at ~3,600 L/min, so it empties in 2.6 min and counts as an instant release. In the room one cylinder can't make the air deficient, but a liquid cylinder can; in the containment enclosure one cylinder can. The room falls (below 19.5 % if more than 14 m³ escapes. Argon is 1.38 times as dense as air, so it pools low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside of a chamber can be far lower.
+A failed regulator lets a size-300 cylinder out at ~3,600 L/min, so it empties in 2.6 min and counts as an instant release. In the room one cylinder can't make the air deficient, but a liquid cylinder can; in the containment enclosure one cylinder can. The room falls below 19.5 % once more than 14 m³ escapes. Argon is 1.38 times as dense as air, so it pools low before it mixes; the numbers above are room averages, and a pit, a floor trench or the inside of a chamber can be far lower.
 
 ## A2. Continuous argon into the room
 
