@@ -1,0 +1,44 @@
+line,item,vendor,part_number,qty,unit_usd,ext_usd,stock,url,fetched
+B'1,"4 in 316 round bar, 2-1/2 in (the adapter's blank: 39.7 mm part + chuck + parting)",Speedy Metals,p-2649,1,116.00,116.00,not shown; UPS up to 90 in,https://www.speedymetals.com/p-2649-4-rd-316-stainless-steel-cold-finished-annealed.aspx,2026-12-05T06:23Z
+B3,"3 in OD x 0.065 316 tube, 12 in (the pot's tube, 136.0 mm + facing)",OnlineMetals,4256,1,48.43,48.43,not shown,https://www.onlinemetals.com/en/buy/stainless-steel/3-od-x-0-065-wall-x-2-87-id-stainless-round-tube-316-welded/pid/4256,2026-12-05T06:23Z
+B4,"3-1/4 in 316 round bar, 1.5 in (end cap blank: 20 mm part + chuck + parting)",Speedy Metals,p-2646,1,47.42,47.42,not shown; UPS up to 90 in,https://www.speedymetals.com/p-2646-3-14-rd-316-stainless-steel-cold-finished-annealed.aspx,2026-12-05T06:24Z
+B5,"2-3/4 in OD x 0.065 304 tube, 12 in (liners, 132.5 mm: two from one length)",McMaster-Carr,11116N864,1,52.88,52.88,Delivers Monday (2026-12-07),https://www.mcmaster.com/11116N864/,2026-12-05T06:24Z
+B6,"3 in 304 round bar, 1.5 in (catch puck 70 x 25, in the pot)",Speedy Metals,p-1872,1,28.16,28.16,not shown; UPS up to 90 in,https://www.speedymetals.com/p-1872-3-rd-304-stainless-steel-cold-finished-annealed.aspx,2026-12-05T06:24Z
+B24,"3 in short weld ferrule (14WMP), 316/316L, 1/2 in long, for the pot's tube (W2b)",McMaster-Carr,50485K215,1,17.53,17.53,Delivers Monday (2026-12-07),https://www.mcmaster.com/50485K215/,2026-12-05T06:17Z
+B25,"3 in tri-clamp, 304, single hinge, wing nut, 350 psi @ 72 F (the pot's joint)",McMaster-Carr,4322K155,1,20.03,20.03,Delivers Monday (2026-12-07),https://www.mcmaster.com/4322K155/,2026-12-05T06:17Z
+B26,"3 in tri-clamp gaskets, PTFE, -73 to 260 C (the FEA's peak at the gasket is 129 C with all 816 g arriving as shot)",McMaster-Carr,43315K57,3,4.31,12.93,Delivers Monday (2026-12-07),https://www.mcmaster.com/43315K57/,2026-12-05T06:17Z
+B27,"3 in tri-clamp end cap, 304, plain (carries the pot to the glovebox or bench under argon)",McMaster-Carr,4322K224,1,16.90,16.90,Delivers Monday (2026-12-07),https://www.mcmaster.com/4322K224/,2026-12-05T06:18Z
+B13,**3 in tri-clamp cap with a 1/4 NPT port (the pot's hydro-test closure; it uses the pot's own B25 clamp and a B26 gasket)**,,,,,34.97,,,
+B13.1,"3 in tri-clamp x 1/2 FNPT cap, 304",Brewers Hardware,TC30F12,1,24.00,24.00,not shown,https://www.brewershardware.com/tri-clamp-compatible-fittings/Shop-By-Size/3-tri-clamp-compatible-fittings/3-Tri-Clover-Compatible-X-1-2-FPT-adapter.html,2026-12-05T06:46Z
+B13.2,"Bushing, 1/2 NPT male x 1/4 NPT female, 304",McMaster-Carr,4464K642,1,10.97,10.97,Delivers Monday (2026-12-07),https://www.mcmaster.com/4464K642/,2026-12-05T06:46Z
+B7,"Over-pressure ring for the cone's KF-50 joint, 304L, 50 psig",A&N Corporation,4000076,1,13.25,13.25,94 in stock (can be backordered),https://ancorp.com/product/4000076/,2026-12-05T06:24Z
+B8,"Spare KF-50 centring ring, stainless + FKM",MDC Precision,710003,1,18.48,18.48,"Available, Ships tomorrow",https://www.mdcprecision.com/parts/centering-ring-standard-nw50-dn50kf-fkm-elastomer-stainless-steel-1-per-pack-includes-one-elastomer-gasket-seal,2026-12-05T06:24Z
+B9,KF-50 blank (closes the adapter's top to soap-test the assembled cup),Duniway Stockroom,KF50-FB,1,16.00,16.00,not shown,https://www.duniway.com/part/kf50-fb,2026-12-05T06:25Z
+B10,"KF-50 clamp, Al, wing nut (for B9)",Duniway Stockroom,KF50-CP,1,14.00,14.00,not shown,https://www.duniway.com/part/kf50-cp,2026-12-05T06:25Z
+B11,"Type K washer thermocouple, junction 900 C, 6 ft, mini-connector option",Auber Instruments,TC-K-WS,2,15.85,31.70,not shown,https://www.auberins.com/index.php?main_page=product_info&cPath=20_3&products_id=307,2026-12-05T06:25Z
+B12,"**All-stainless worm clamps, 5/16 in band, that hold the thermocouples: one for the adapter's 58.6 mm neck, one for the end cap's 76.2 mm rim**",,,,,25.16,,,
+B12.1,Worm clamp 47-67 mm (neck),McMaster-Carr,54225K216,1,11.93,11.93,Delivers Monday (2026-12-07),https://www.mcmaster.com/54225K216/,2026-12-05T06:29Z
+B12.2,Worm clamp 62-82 mm (end cap rim),McMaster-Carr,54225K217,1,13.23,13.23,Delivers Monday (2026-12-07),https://www.mcmaster.com/54225K217/,2026-12-05T06:29Z
+B14,"2-channel type K meter with 2 alarm relays, 85-260 VAC",Auber Instruments,SYL-2813AC,1,69.99,69.99,not shown,https://www.auberins.com/index.php?main_page=product_info&cPath=17&products_id=587,2026-12-05T06:25Z
+B15,"Panel buzzer, 30-120 VAC",McMaster-Carr,56965T26,1,11.30,11.30,Delivers Monday (2026-12-07),https://www.mcmaster.com/56965T26/,2026-12-05T06:25Z
+B15b,"**Meter box and wiring (fuse, IEC cord and wire from shop stock)**",,,,,54.18,,,
+B15b.1,"Aluminium box, order 'With 1/16DIN Precut'; earth it through the inlet",Auber Instruments,Mbox16,1,28.15,28.15,not shown,https://www.auberins.com/index.php?main_page=product_info&cPath=34&products_id=262,2026-12-05T06:50Z
+B15b.2,IEC C14 snap-in inlet with fuse holder (2.5 mm panel),McMaster-Carr,1333N73,1,5.05,5.05,Delivers Monday (2026-12-07),https://www.mcmaster.com/1333N73/,2026-12-05T06:51Z
+B15b.3,Type K mini panel jack,Auber Instruments,TCFEMALE,2,10.49,20.98,not shown,https://www.auberins.com/index.php?main_page=advanced_search_result&keyword=mini+connector,2026-12-05T06:48Z
+B16,"ER316L TIG rod 1/16 in, 1 lb",McMaster-Carr,7972A501,1,27.13,27.13,Delivers Monday (2026-12-07),https://www.mcmaster.com/7972A501/,2026-12-05T06:25Z
+B17,"Leak-check fluid, Snoop 8 oz",Keep Supply,MS-SNOOP-8OZ,1,12.84,12.84,"In Stock, Ships Today (if ordered by 4pm CST)",https://www.keepsupply.com/ms-snoop-8oz-swagelok-snoop-liquid-leak-detector-8-oz-236-ml-bottle,2026-12-05T06:25Z
+B18,"6061-T6511 flat bar 3 x 4-1/2 in, 5 in (weld fixture, 120 mm long; nobody stocks 2-1/2 x 4-1/2 in, so face 76.2 down to 60)",Speedy Metals,p-2378,1,76.00,76.00,not shown; UPS up to 90 in,https://speedymetals.com/p-2378-3-x-4-12-6061-t6511-aluminum-extruded.aspx,2026-12-05T06:30Z
+B14b,"**Hydro-test rig, in order from a garden hose: hose adapter, ball valve, nipple, tee + gauge, nipple, tee + relief valve set to ~21 psi (1.45 bar), nipple, B13**",,,,,290.00,,,
+B14b.1,"Test gauge 0-30 psi, 2-1/2 in, 1/4 NPT (Winters)",SupplyHouse (Winters),PFQ802,1,25.42,25.42,In Stock; Total Available: 112,https://www.supplyhouse.com/Winters-Instruments-PFQ802-2-1-2-Stainless-Steel-Liquid-Filled-Gauge-1-4-Bottom-NPT-w-Brass-Internals-0-30-PSI,2026-12-05T06:37Z
+B14b.2,"Adjustable relief valve for water, 0-50 psi, 1/4 NPT",McMaster-Carr,9763K711,1,211.14,211.14,Delivers Monday (2026-12-07),https://www.mcmaster.com/9763K711/,2026-12-05T06:41Z
+B14b.3,"Ball valve, 1/4 NPT",McMaster-Carr,4912K32,1,8.18,8.18,Delivers Monday (2026-12-07),https://www.mcmaster.com/4912K32/,2026-12-05T06:41Z
+B14b.4,"Tee, 1/4 NPT",McMaster-Carr,4429K251,2,10.10,20.20,Delivers Monday (2026-12-07),https://www.mcmaster.com/4429K251/,2026-12-05T06:41Z
+B14b.5,"Close nipple, 1/4 NPT",McMaster-Carr,4568K131,3,2.71,8.13,Delivers Monday (2026-12-07),https://www.mcmaster.com/4568K131/,2026-12-05T07:03Z
+B14b.6,Hose adapter 3/4 GHT x 1/4 NPT (pack of 2),McMaster-Carr,70815T41,1,16.93,16.93,Delivers Monday (2026-12-07),https://www.mcmaster.com/70815T41/,2026-12-05T06:34Z
+B23,**Copper chill ring for the ferrule's flange during W2b (110 OD x 92 ID); bridge straps and M6 screws for the fixture from shop stock**,,,,,135.68,,,
+B23.1,"C110 copper flat 1/2 x 6 in, 4-1/2 in",Speedy Metals,p-2905,1,135.68,135.68,not shown; UPS up to 90 in,https://speedymetals.com/p-2905-12-x-6-ca-110-copper.aspx,2026-12-05T06:55Z
+B23.2,Strap clamps x2: shop stock (not priced: ~6 x 25 x 120 mm bars on four M6 x ~75 screws),,,,,,,,
+B21,AMAZEMET cone shields,in the lab (AMAZEMET: 'you should have the replacements'),,,,,,,
+B22,**Secondary restraint: eye bolt on the frame and a stainless lanyard to the pot**,,,,,37.19,,,
+B22.1,"Eye bolt, 316, 1/4-20, 500 lb",McMaster-Carr,8891T72,1,18.47,18.47,Delivers Monday (2026-12-07),https://www.mcmaster.com/8891T72/,2026-12-05T06:51Z
+B22.2,"Wire-rope lanyard, 18 in, carabiners (20 lb, 'not for lifting': keep the slack short)",McMaster-Carr,30345T259,1,18.72,18.72,Delivers Monday (2026-12-07),https://www.mcmaster.com/30345T259/,2026-12-05T07:07Z
