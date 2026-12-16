@@ -502,9 +502,9 @@
     "Z arm (25 mm aluminum)"
    ],
    "path": "straight down from above",
-   "t": 20.03,
-   "visible_min": 0.955,
-   "visible_median": 0.96,
+   "t": 20.43,
+   "visible_min": 0.959,
+   "visible_median": 0.963,
    "mates": [
     "Z carriage plate",
     "Collimator (f 100)",
@@ -513,12 +513,12 @@
    "feature_strict": {
     "Z carriage plate": 1.0,
     "Collimator (f 100)": 0.465,
-    "Bellows top flange / head clamp plate": 0.88
+    "Bellows top flange / head clamp plate": 0.95
    },
    "feature_facing": {
     "Z carriage plate": 1.0,
     "Collimator (f 100)": 1.0,
-    "Bellows top flange / head clamp plate": 0.88
+    "Bellows top flange / head clamp plate": 0.95
    },
    "feature_facing_share": {
     "Z carriage plate": 1.0,
@@ -526,13 +526,13 @@
     "Bellows top flange / head clamp plate": 1.0
    },
    "feature_min_strict": 0.465,
-   "feature_min_facing": 0.88,
+   "feature_min_facing": 0.95,
    "ghosted": [
     "QBH receiver"
    ],
    "joint_frames": 6,
    "pass_strict": false,
-   "pass_facing": false
+   "pass_facing": true
   },
   {
    "step": "gland",
@@ -543,32 +543,33 @@
     "Powder hose, plate gland to ring"
    ],
    "path": "straight down from above",
-   "t": 21.33,
-   "visible_min": 0.636,
-   "visible_median": 0.746,
+   "t": 22.0,
+   "visible_min": 0.879,
+   "visible_median": 0.905,
    "mates": [
     "Bellows top flange / head clamp plate"
    ],
    "feature_strict": {
-    "Bellows top flange / head clamp plate": 0.538
+    "Bellows top flange / head clamp plate": 0.462
    },
    "feature_facing": {
     "Bellows top flange / head clamp plate": 1.0
    },
    "feature_facing_share": {
-    "Bellows top flange / head clamp plate": 0.538
+    "Bellows top flange / head clamp plate": 0.462
    },
-   "feature_min_strict": 0.538,
+   "feature_min_strict": 0.462,
    "feature_min_facing": 1.0,
    "ghosted": [
     "Bellows lower flange",
     "Bellows seat collar (sunk 80 mm)",
     "Chamber roof plate (6 mm steel)",
-    "Fabric bellows (ID 220 / OD 300)"
+    "Fabric bellows (ID 220 / OD 300)",
+    "Frame rails"
    ],
    "joint_frames": 6,
    "pass_strict": false,
-   "pass_facing": false
+   "pass_facing": true
   },
   {
    "step": "drip tray",
@@ -577,7 +578,7 @@
     "Drip tray"
    ],
    "path": "straight in from the back",
-   "t": 22.97,
+   "t": 23.63,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [],
@@ -601,7 +602,7 @@
     "Brazed-plate heat exchanger (Duda B3-12A, 60 plates)"
    ],
    "path": "straight in from the back",
-   "t": 24.07,
+   "t": 24.73,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -632,7 +633,7 @@
     "Laser shelf"
    ],
    "path": "straight in from the back",
-   "t": 25.17,
+   "t": 25.83,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -663,7 +664,7 @@
     "Fiber laser 1 kW (Raycus RFL-C1000 single-module box)"
    ],
    "path": "straight in from the back",
-   "t": 26.27,
+   "t": 26.93,
    "visible_min": 0.999,
    "visible_median": 0.999,
    "mates": [
@@ -698,7 +699,7 @@
     "Buck-boost transformer 208 -> 230 V, 1.5 kVA"
    ],
    "path": "straight in from the front",
-   "t": 27.37,
+   "t": 28.03,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [],
@@ -721,7 +722,7 @@
     "Spare fiber coil (\u00d8400 storage, R 200)"
    ],
    "path": "straight in from the left",
-   "t": 28.47,
+   "t": 29.13,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [],
@@ -748,7 +749,7 @@
     "Exhaust elbow at the port"
    ],
    "path": "straight in from the front",
-   "t": 30.1,
+   "t": 30.77,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -780,7 +781,7 @@
     "Exhaust hose 3/4 in. to HEPA"
    ],
    "path": "laid in place along its spine",
-   "t": 31.2,
+   "t": 31.87,
    "visible_min": 0.978,
    "visible_median": 0.98,
    "mates": [
@@ -812,7 +813,7 @@
     "Feeder shelf (side bracket)"
    ],
    "path": "straight in from the right",
-   "t": 33.2,
+   "t": 33.87,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -847,7 +848,7 @@
     "Y mixer"
    ],
    "path": "down 40 mm to the left of its place, then slid in",
-   "t": 34.3,
+   "t": 34.97,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [],
@@ -871,7 +872,7 @@
     "Powder feeder 2 (disc, Ar carrier)"
    ],
    "path": "straight down from above",
-   "t": 35.4,
+   "t": 36.07,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -901,7 +902,7 @@
     "Feeder 2 outlet hose"
    ],
    "path": "laid in place along its spine",
-   "t": 36.5,
+   "t": 37.17,
    "visible_min": 0.957,
    "visible_median": 0.957,
    "mates": [
@@ -934,7 +935,7 @@
     "QBH connector on the fiber"
    ],
    "path": "straight down from above",
-   "t": 38.3,
+   "t": 38.97,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -965,9 +966,9 @@
     "Process fiber (armored, laser to QBH)"
    ],
    "path": "laid in place along its spine",
-   "t": 39.4,
-   "visible_min": 0.987,
-   "visible_median": 0.993,
+   "t": 40.07,
+   "visible_min": 0.996,
+   "visible_median": 0.998,
    "mates": [
     "QBH connector on the fiber"
    ],
@@ -998,34 +999,35 @@
     "Hood over Z tower and fiber loop (1.5 mm)"
    ],
    "path": "straight down from above",
-   "t": 41.47,
-   "visible_min": 0.956,
-   "visible_median": 0.956,
+   "t": 42.3,
+   "visible_min": 0.998,
+   "visible_median": 0.998,
    "mates": [
     "Frame rails",
     "Chamber roof plate (6 mm steel)"
    ],
    "feature_strict": {
-    "Frame rails": 0.816,
+    "Frame rails": 1.0,
     "Chamber roof plate (6 mm steel)": 1.0
    },
    "feature_facing": {
-    "Frame rails": 0.816,
+    "Frame rails": 1.0,
     "Chamber roof plate (6 mm steel)": 1.0
    },
    "feature_facing_share": {
     "Frame rails": 1.0,
     "Chamber roof plate (6 mm steel)": 1.0
    },
-   "feature_min_strict": 0.816,
-   "feature_min_facing": 0.816,
+   "feature_min_strict": 1.0,
+   "feature_min_facing": 1.0,
    "ghosted": [
-    "Frame posts (4)",
-    "Z carriage plate"
+    "Process fiber (armored, laser to QBH)",
+    "Z ballscrew module (200 mm stroke)",
+    "Z column plate (10 mm steel)"
    ],
    "joint_frames": 6,
-   "pass_strict": false,
-   "pass_facing": false
+   "pass_strict": true,
+   "pass_facing": true
   },
   {
    "step": "main hose",
@@ -1034,7 +1036,7 @@
     "Main powder hose (mixer to head)"
    ],
    "path": "laid in place along its spine",
-   "t": 43.1,
+   "t": 43.93,
    "visible_min": 0.951,
    "visible_median": 0.96,
    "mates": [
@@ -1071,7 +1073,7 @@
     "Lower-bay side and back skins [2]"
    ],
    "path": "straight in from the right",
-   "t": 46.33,
+   "t": 47.17,
    "visible_min": 0.999,
    "visible_median": 1.0,
    "mates": [
@@ -1104,7 +1106,7 @@
     "O2 analyzer (outside right side)"
    ],
    "path": "straight in from the right",
-   "t": 47.43,
+   "t": 48.27,
    "visible_min": 0.958,
    "visible_median": 0.964,
    "mates": [
@@ -1133,7 +1135,7 @@
     "Lower-bay side and back skins [3]"
    ],
    "path": "straight in from the back",
-   "t": 49.77,
+   "t": 50.6,
    "visible_min": 0.999,
    "visible_median": 1.0,
    "mates": [
@@ -1165,7 +1167,7 @@
     "Lower-bay side and back skins [1]"
    ],
    "path": "straight in from the left",
-   "t": 52.6,
+   "t": 53.43,
    "visible_min": 0.999,
    "visible_median": 1.0,
    "mates": [
@@ -1197,7 +1199,7 @@
     "Chamber left wall (3 mm)"
    ],
    "path": "straight in from the front",
-   "t": 53.7,
+   "t": 54.53,
    "visible_min": 0.953,
    "visible_median": 0.956,
    "mates": [
@@ -1233,7 +1235,7 @@
     "Chamber front plate with door opening"
    ],
    "path": "straight in from the front",
-   "t": 54.8,
+   "t": 55.63,
    "visible_min": 0.911,
    "visible_median": 0.923,
    "mates": [
@@ -1272,7 +1274,7 @@
     "Door interlock switches (2, Omron D4NS class)"
    ],
    "path": "straight in from the front",
-   "t": 55.9,
+   "t": 56.73,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -1306,7 +1308,7 @@
     "Glove ports 8 in. (2)"
    ],
    "path": "straight in from the front",
-   "t": 57.0,
+   "t": 57.83,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [
@@ -1339,7 +1341,7 @@
     "Lower-bay front doors (2)"
    ],
    "path": "straight in from the front",
-   "t": 58.1,
+   "t": 58.93,
    "visible_min": 1.0,
    "visible_median": 1.0,
    "mates": [],
@@ -1383,11 +1385,12 @@
   {
    "step": "clamp",
    "chapter_cam_ok": false,
+   "set_for_step": true,
    "chose": {
     "pos": [
-     1808.5850380609768,
-     -418.272806510347,
-     3711.710519580278
+     1578.3351940573477,
+     -257.0501300673967,
+     3883.9585007191026
     ],
     "focal": [
      540.0,
@@ -1401,18 +1404,19 @@
     ],
     "angle": 30.0
    },
-   "score": 0.951,
-   "visible": 0.955,
-   "feature_facing": 0.915
+   "score": 0.958,
+   "visible": 0.962,
+   "feature_facing": 0.965
   },
   {
    "step": "gland",
    "chapter_cam_ok": false,
+   "set_for_step": true,
    "chose": {
     "pos": [
-     2452.710813544145,
-     132.73747727932943,
-     3375.5776002392927
+     2686.013264908407,
+     -1032.6546651868973,
+     2153.189118119103
     ],
     "focal": [
      540.0,
@@ -1426,8 +1430,8 @@
     ],
     "angle": 30.0
    },
-   "score": 0.924,
-   "visible": 0.758,
+   "score": 0.943,
+   "visible": 0.909,
    "feature_facing": 1.0
   },
   {
@@ -1458,11 +1462,12 @@
   {
    "step": "hood",
    "chapter_cam_ok": false,
+   "set_for_step": true,
    "chose": {
     "pos": [
-     1786.0429559222357,
-     -2901.074961405065,
-     3578.652836202781
+     1343.9217140059475,
+     -1806.7864879219715,
+     4822.353790442665
     ],
     "focal": [
      420.0,
@@ -1476,9 +1481,9 @@
     ],
     "angle": 30.0
    },
-   "score": 0.896,
-   "visible": 0.955,
-   "feature_facing": 0.826530612244898
+   "score": 0.975,
+   "visible": 0.998,
+   "feature_facing": 1.0
   }
  ],
  "frame_audit": {

@@ -377,23 +377,57 @@ def _code(k):
     return (c & 255) / 255.0, ((c >> 8) & 255) / 255.0, ((c >> 16) & 255) / 255.0
 
 
+def make_plotter(size, lighting=None, tries=10):
+    """An offscreen plotter whose GL context works. Under a loaded Xvfb some contexts never become current (black
+    frames, "Render window is not current") while the next one works: probe each with a red sphere, keep the first
+    that reads back red."""
+    import time
+    import pyvista as pv
+    for i in range(tries):
+        pl = pv.Plotter(off_screen=True, window_size=list(size), lighting=lighting)
+        pl.set_background((0.0, 0.0, 0.0))
+        probe = pl.add_mesh(pv.Sphere(radius=0.5), color=(1.0, 0.0, 0.0), lighting=False)
+        try:
+            img = pl.screenshot(return_img=True)
+            h, w = img.shape[:2]
+            good = int(img[h // 2, w // 2, 0]) > 200
+        except Exception:
+            good = False
+        if good:
+            pl.remove_actor(probe)
+            return pl
+        pl.close()
+        time.sleep(0.3)
+    raise RuntimeError(f"no working GL context in {tries} tries")
+
+
 class IDBuffer:
     """One offscreen plotter: labels of what is drawn, -1 = background (flat colors, no lighting or smoothing)."""
 
     def __init__(self, size=(384, 216)):
-        import pyvista as pv
         self.size = size
-        pl = pv.Plotter(off_screen=True, window_size=list(size), lighting=None)
+        pl = make_plotter(size, lighting=None)
         pl.set_background((0.0, 0.0, 0.0))
         pl.disable_anti_aliasing()
         pl.render_window.SetMultiSamples(0)
         pl.render_window.SetLineSmoothing(False)
         pl.render_window.SetPolygonSmoothing(False)
         pl.render_window.SetPointSmoothing(False)
-        pl.screenshot(return_img=True)
         self.pl = pl
         self.act = {}
         self.on = []
+        self._shot()
+
+    def _shot(self):
+        """Render and read the window back; the first read under Xvfb sometimes finds the context not current."""
+        for i in range(4):
+            try:
+                self.pl.render()
+                return self.pl.screenshot(return_img=True)
+            except Exception:
+                if i == 3:
+                    raise
+                self.pl.render_window.MakeCurrent()
 
     def _actor(self, key, pd):
         from vtkmodules.vtkRenderingCore import vtkActor, vtkPolyDataMapper
@@ -445,8 +479,7 @@ class IDBuffer:
             a.SetVisibility(True)
             self.on.append(a)
         self._camera(cam, wide)
-        self.pl.render()
-        img = np.asarray(self.pl.screenshot(return_img=True))[:, :, :3].astype(np.int64)
+        img = np.asarray(self._shot())[:, :, :3].astype(np.int64)
         return (img[:, :, 0] + (img[:, :, 1] << 8) + (img[:, :, 2] << 16) - 1).astype(np.int32)
 
     def project(self, P, cam):

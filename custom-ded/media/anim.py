@@ -77,8 +77,8 @@ STEPS = [
                       r"^QBH receiver", r"^Powder inlet barbs", r"^Powder distributor ring", r"^Powder hoses, ring"],
      ["down"], dict(D=900, carry=0.95)),
     ("roof", "bellows", [r"^Fabric bellows", r"^Bellows top flange"], ["down"], {}),
-    ("roof", "clamp", [r"^Head clamp block", r"^Z arm"], ["down"], {}),
-    ("roof", "gland", [r"^Plate gland", r"^Powder hose, plate gland"], ["down"], {}),
+    ("roof", "clamp", [r"^Head clamp block", r"^Z arm"], ["down"], dict(cam=(-35, 62, 2700))),
+    ("roof", "gland", [r"^Plate gland", r"^Powder hose, plate gland"], ["down"], dict(cam=(-35, 14, 2700))),
     ("lower", "drip tray", [r"^Drip tray"], ["back", "front"], {}),
     ("lower", "cooling skid", [r"^Cooling skid", r"^Brazed-plate"], ["back", "front"], {}),
     ("lower", "laser shelf", [r"^Laser shelf"], ["back", "front"], {}),
@@ -93,7 +93,7 @@ STEPS = [
     ("feed", "outlet hoses", [r"^Feeder \d outlet hose"], "grow", dict(start=(1010.0, 425.0, 1530.0))),
     ("fiber", "QBH", [r"^QBH connector"], ["down"], {}),
     ("fiber", "fiber", [r"^Process fiber"], "grow", dict(start=(230.0, 562.0, 640.0), dur=1.5)),
-    ("fiber", "hood", [r"^Hood over Z tower"], ["down"], dict(D=1000)),
+    ("fiber", "hood", [r"^Hood over Z tower"], ["down"], dict(D=1000, cam=(-68, 55, 4300))),
     ("feedhose", "main hose", [r"^Main powder hose"], "grow", dict(start=(925.0, 425.0, 1530.0))),
     # the panels, while the camera circles the machine once: right side, back, left side, front
     ("orbit", "right skin", [r"^Lower-bay side and back skins"], "split-right", dict(D=1100, az=2)),
@@ -439,7 +439,23 @@ def build_timeline(parts, recs, measure=True):
                 tl.move_cam(cams[chapter], f0, 1.6)
                 cur = cams[chapter]
                 tl.f = f0 + F(0.85)
-        if chapter != "orbit" and measure:
+        forced = rec.get("opts", {}).get("cam") if chapter != "orbit" else None
+        if forced is not None:
+            # a camera set for this step (az, el, distance about the chapter's focal point), found by a sweep where
+            # the candidates below fall short (a mate's seat hidden behind another mate, a hose under a plate)
+            best = S.cam_at(cams[chapter].focal, *forced, cams[chapter].angle)
+            mv = cam_move(cur, best)
+            if mv > 1e-6:
+                f0 = max(0, tl.f - F(0.3))
+                dur = min(2.0, max(1.2, 0.8 * mv + 0.6))
+                tl.move_cam(best, f0, dur)
+                tl.f = max(tl.f, f0 + F(dur) - F(0.5))
+                cur = best
+            if measure:
+                q = quick_measure(B, parts, installed, rec, cur)
+                choices.append(dict(step=rec["label"], chapter_cam_ok=False, set_for_step=True, chose=best.as_dict(),
+                                    score=round(q["score"], 3), visible=round(q["frac"], 3), feature_facing=q["ff"]))
+        elif chapter != "orbit" and measure:
             # the step seen at its place from the current camera; if it is not seen well, the best candidate
             q = quick_measure(B, parts, installed, rec, cur)
             if not q["ok"]:
@@ -831,7 +847,7 @@ class Renderer:
         self.W, self.H = size
         self.ghosts_run = set(ghosts_run)
         pv.OFF_SCREEN = True
-        pl = pv.Plotter(off_screen=True, window_size=[self.W, self.H], lighting="none")
+        pl = S.make_plotter((self.W, self.H), lighting="none")
         pl.set_background(tuple(BG))
         pl.enable_depth_peeling(number_of_peels=6, occlusion_ratio=0.0)
         try:
