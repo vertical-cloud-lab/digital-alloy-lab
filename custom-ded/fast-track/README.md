@@ -86,7 +86,9 @@ What the numbers say:
   1PA-3,5 alone. Each pick's variant on the atomizer-transformer panel (the design worker's scenario c', interlocked so
   the DED and the atomizer never run together) costs about $1,000 more for the same weeks, as the answer's bullets
   show. If Facilities sizes the welder by its draw and the auxiliaries can use an existing 120 V receptacle, the goal 1
-  pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks. The transformer panel with the atomizer running
+  pick runs on 1PA-3,5 for about $32,500 in the same 11.5 weeks. That receptacle is not a given: [PR 294's CB 154 note](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/day0/cb154-facility.md) lists every
+  120 V circuit in the room as assigned to other equipment (its own fast track also put the rest of its machine on
+  one 120 V 20 A circuit), and a two-pole outlet has no neutral for 120 V loads (design worker's power budget). The transformer panel with the atomizer running
   (scenario c, about 11 A per phase at 231 V, so about 2.4 kW for the source) is not modeled: no welder at its
   nameplate and no laser that makes a dense wall fits it, though a TIG at its draw for Cu-alloy walls (about 1.9 kVA,
   routes worker) would.
@@ -252,7 +254,8 @@ expected weeks (section 5.5). "Circuit" is the facility work the power gate asks
 ## 3. Build plan and order list for each pick
 
 Each plan orders everything on day 0 and builds each part when it arrives (expected lead), earliest first, at 20
-h/week. Commissioning and the approvals that come after the build follow. The order lists, with sources, are in
+h/week; week N runs from N-1 to N weeks after the orders go out, so a part with a one-week lead is built in week 2.
+Commissioning and the approvals that come after the build follow. The order lists, with sources, are in
 `out/order_list_*.csv`.
 
 ### Goal 1 pick (the fast track)
@@ -274,16 +277,17 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | X-GAS (6 h, done); D-MIG (8 h, done); H-MIGP (6 h) |
-| 2 | H-MIGP (2 h, done); X-CONTROLS (18 h) |
-| 3 | X-CONTROLS (12 h, done); S-ARC (8 h) |
-| 4 | S-ARC (4 h, done); E-BOOTH (16 h, done) |
-| 5 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | X-GAS (6 h, done); D-MIG (8 h, done); H-MIGP (6 h) |
+| 3 | H-MIGP (2 h, done); X-CONTROLS (18 h) |
+| 4 | X-CONTROLS (12 h, done); S-ARC (8 h) |
+| 5 | S-ARC (4 h, done); E-BOOTH (16 h, done) |
 | 6 | M-LINKIT (20 h) |
-| 7 | M-LINKIT (20 h, done) |
+| 7 | M-LINKIT (20 h) |
+| 8 | M-LINKIT (20 h, done) |
 | 9-10 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 11-12 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+| 11-12 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record at week 11.5 |
 <!-- END plan-goal1_cu_alloy -->
 
 ### Goal 2 pick (pure Cu)
@@ -308,21 +312,22 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | C-RAD (4 h, done); X-GAS (6 h, done); H-TIG200 (8 h, done); D-TIG (2 h) |
-| 2 | D-TIG (10 h, done); X-CONTROLS (10 h) |
-| 3 | X-CONTROLS (20 h, done) |
-| 4 | F-COLDWIRE (8 h, done); P-HEAT400 (12 h, done) |
-| 5 | S-ARC (12 h, done); M-LINKIT (8 h) |
-| 6 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | C-RAD (4 h, done); X-GAS (6 h, done); H-TIG200 (8 h, done); D-TIG (2 h) |
+| 3 | D-TIG (10 h, done); X-CONTROLS (10 h) |
+| 4 | X-CONTROLS (20 h, done) |
+| 5 | F-COLDWIRE (8 h, done); P-HEAT400 (12 h, done) |
+| 6 | S-ARC (12 h, done); M-LINKIT (8 h) |
 | 7 | M-LINKIT (20 h) |
-| 8 | M-LINKIT (12 h, done); E-DIYBOX (8 h) |
-| 9 | E-DIYBOX (20 h) |
+| 8 | M-LINKIT (20 h) |
+| 9 | M-LINKIT (12 h, done); E-DIYBOX (8 h) |
 | 10 | E-DIYBOX (20 h) |
 | 11 | E-DIYBOX (20 h) |
-| 12 | E-DIYBOX (2 h, done) |
-| 13-14 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 15-16 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+| 12 | E-DIYBOX (20 h) |
+| 13 | E-DIYBOX (2 h, done) |
+| 13-15 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 15-16 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record at week 15.6 |
 <!-- END plan-goal2_pure_cu -->
 
 ### Goal 3 pick (powder-fed, gradients)
@@ -347,28 +352,29 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | X-GAS (6 h, done); X-CONTROLS (14 h) |
-| 2 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
-| 3 | X-POWDER (4 h, done); S-LASER (16 h) |
-| 4 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
-| 5 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | X-GAS (6 h, done); X-CONTROLS (14 h) |
+| 3 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
+| 4 | X-POWDER (4 h, done); S-LASER (16 h) |
+| 5 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
 | 6 | M-LINKIT (20 h) |
-| 7 | M-LINKIT (20 h, done) |
-| 8 | E-DIYBOX (20 h) |
+| 7 | M-LINKIT (20 h) |
+| 8 | M-LINKIT (20 h, done) |
 | 9 | E-DIYBOX (20 h) |
 | 10 | E-DIYBOX (20 h) |
-| 11 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
-| 12 | F-POW2LAB (20 h) |
+| 11 | E-DIYBOX (20 h) |
+| 12 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
 | 13 | F-POW2LAB (20 h) |
 | 14 | F-POW2LAB (20 h) |
 | 15 | F-POW2LAB (20 h) |
 | 16 | F-POW2LAB (20 h) |
-| 17 | F-POW2LAB (10 h, done); C-PHX (10 h) |
-| 18 | C-PHX (14 h, done); D-CNCOAX (6 h) |
-| 19 | D-CNCOAX (18 h, done) |
-| 20-24 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 25-27 | Approvals after the build (LSO review, field evaluation); first test wall for the record |
+| 17 | F-POW2LAB (20 h) |
+| 18 | F-POW2LAB (10 h, done); C-PHX (10 h) |
+| 19 | C-PHX (14 h, done); D-CNCOAX (6 h) |
+| 20 | D-CNCOAX (18 h, done) |
+| 20-25 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 25-28 | Approvals after the build (LSO review, field evaluation); first test wall for the record at week 27.9 |
 <!-- END plan-goal3_powder_gradient -->
 
 ## 4. Risks and fallbacks
@@ -378,7 +384,7 @@ h/week. Commissioning and the approvals that come after the build follow. The or
 | **The welder's circuit.** NEC 630.11(A) sizes a welder's supply conductors by the nameplate's effective input current (I1eff); the model takes 25 A at 208 V for a 200-250 A pulsed MIG (estimate; the TIG 200 A class is 21.9 A, and Everlast lists 38 A at 240 V for its Cyclone 263Pi), over 1PA-3,5's 16 A continuous. NEC 630.12 lets the breaker go to 200 % of I1max, so 1PA-3,5 might still serve a welder. | Ask Facilities whether 1PA-3,5 (or its conductors) can feed the chosen welder at its nameplate, and what a 30-50 A 208 V circuit costs and takes. | The sensitivity runs (section 5.6): if Facilities sizes the welder by its draw at the arc setting the alloy needs and the auxiliaries can use an existing 120 V receptacle, the goal 1 pick runs on 1PA-3,5 (either change alone is not enough). Otherwise build while the circuit goes in; its 8 expected weeks (estimate) overlap the build. |
 | **The atomizer-transformer panel.** The design worker's scenario c' puts a panel on the atomizer's 30 kVA transformer, interlocked so the DED and the atomizer never run together. | Ask the PI and Facilities whether a panel may go on the transformer's secondary, and whether the atomizer's schedule allows the interlock. | A new 208 V 40 A circuit, about $1,000 less in the model (estimate) and the same weeks. |
 | **The pure-Cu pick rests on one conference paper.** TIG with cold 99.99 % Cu wire in an argon tent gave 102 % IACS (Williams et al., RAPDASA 2019); no density was measured, and under a local shield the walls were porous. | Step 0: a TIG cold-wire wall in a tent on borrowed equipment, then Archimedes density and a section. Keep the O2 below 800 ppm and log it. | The used CMT in the purge box (the lowest-risk dense pure-Cu option within $10,000; dense, but with ERCu-type wire it is not a pure-Cu conductor). |
-| **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. | Facilities confirms the panel schedule. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate; the design worker's BOM allows $2,500 for a 40 A circuit, line F02) is already in every configuration the power gate sends there. |
+| **1PA-3,5 may not be free.** The lab-fit worker lists it as possibly free and nothing else. [PR 294's CB 154 note](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/day0/cb154-facility.md): the sheet gives it a Type F receptacle for the atomizer's heat exchanger, which the atomizer's maker said plugs into the induction module instead, so it may be unused; panel 1PA's voltage (most likely 208Y/120 V) and the breaker on 3,5 are not on the sheet. The same note asks for 1PA-3,5 for the LPBF fast track's laser, so if both machines are built only one gets it. | Facilities confirms the panel schedule, the breaker and whether the receptacle is in use. | A new 208 V circuit (FW-NEW208, $2,000-8,000 and 4-12 weeks, estimate; the design worker's BOM allows $2,500 for a 40 A circuit, line F02) is already in every configuration the power gate sends there. |
 | **Fume and exhaust.** Arc and laser deposition of Cu-Ni alloys makes nickel fume (NIOSH REL 0.015 mg/m3, safety worker). The model puts an exhaust tie-in (FW-EXHAUST, $3,000-12,000, 2-8 weeks, estimate) in every configuration. | Ask EHS whether a HEPA fume arm may recirculate in CB 154 or must be ducted out. | If recirculation is allowed, FW-EXHAUST drops out of every configuration, about $6,000 off each (estimate). If a duct alone will do, the design worker's BOM allows $500-3,000 for it (line F03). |
 | **Field evaluation and permit.** The safety worker reads the 2024 IFC (enforced in Utah since 2026-07-01), section 319, as putting a lab-built AM machine that uses inert gas or metal powder through a UL 2011 field evaluation and an operational permit ($2,500-20,000, estimate). | Ask the Fire Marshal whether arc wire on argon counts (the model counts it at 50 %). | For lasers and powder it is counted in full, with its weeks after the build. |
 | **Back reflection (IR lasers on copper).** Copper reflects most of a 1070 nm beam; the safety worker estimates about 810 W back at 1 kW. | Ask the laser seller for the source's back-reflection rating; put the photodiode trip in the interlock chain (S-LASER has it). | An anti-back-reflection source (H-IR1000AHR, estimate) or an isolator; risk multipliers in section 5.5. |
@@ -507,8 +513,10 @@ refresh). Paths are as they will be in the repo.
 | lab fit | `custom-ded/lab-fit/robots.md`, `feedstock_use.csv` | the UR12e/MiR250 limits; atomizer lot size; CB 154's circuits |
 | design | `custom-ded/design/architecture.md`, `parts-for-cad.md`, `bom.csv`, `out/bom-totals.md`, `out/power-budget.md` | CuDED-1 (1 kW fiber, coaxial head, two feeders, ballscrew XY + Z, 0.38 m3 chamber) and its bill of materials, to check the goal 3 pick against (section 1); the import-duty allowance on Chinese lasers (line L02); the circuit scenarios, including the atomizer-transformer panel (c') and the 40 A circuit (b'); the lasers' maximum inputs |
 
-From earlier work: PR 294's facility options and cooling study (branch `claude/desktop-lpbf-fast-track`,
-`desktop-lpbf/pareto/controls/options.csv` and `desktop-lpbf/fast-track/cooling/`) and the DED option survey of
+From earlier work: PR 294's facility options, CB 154 note and cooling study (branch `claude/desktop-lpbf-fast-track`,
+`desktop-lpbf/pareto/controls/options.csv`, `desktop-lpbf/fast-track/day0/cb154-facility.md` and
+`desktop-lpbf/fast-track/cooling/`), the lead's summary of how PR 294 was run (`custom-ded/process/README.md`, read
+23:00 UTC), and the DED option survey of
 [PR 245](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/245).
 
 ## 7. What is still an estimate

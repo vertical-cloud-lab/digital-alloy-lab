@@ -36,16 +36,17 @@
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | X-GAS (6 h, done); D-MIG (8 h, done); H-MIGP (6 h) |
-| 2 | H-MIGP (2 h, done); X-CONTROLS (18 h) |
-| 3 | X-CONTROLS (12 h, done); S-ARC (8 h) |
-| 4 | S-ARC (4 h, done); E-BOOTH (16 h, done) |
-| 5 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | X-GAS (6 h, done); D-MIG (8 h, done); H-MIGP (6 h) |
+| 3 | H-MIGP (2 h, done); X-CONTROLS (18 h) |
+| 4 | X-CONTROLS (12 h, done); S-ARC (8 h) |
+| 5 | S-ARC (4 h, done); E-BOOTH (16 h, done) |
 | 6 | M-LINKIT (20 h) |
-| 7 | M-LINKIT (20 h, done) |
+| 7 | M-LINKIT (20 h) |
+| 8 | M-LINKIT (20 h, done) |
 | 9-10 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 11-12 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+| 11-12 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record at week 11.5 |
 
 <!-- plan-goal2_pure_cu -->
 | Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
@@ -67,21 +68,22 @@
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | C-RAD (4 h, done); X-GAS (6 h, done); H-TIG200 (8 h, done); D-TIG (2 h) |
-| 2 | D-TIG (10 h, done); X-CONTROLS (10 h) |
-| 3 | X-CONTROLS (20 h, done) |
-| 4 | F-COLDWIRE (8 h, done); P-HEAT400 (12 h, done) |
-| 5 | S-ARC (12 h, done); M-LINKIT (8 h) |
-| 6 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | C-RAD (4 h, done); X-GAS (6 h, done); H-TIG200 (8 h, done); D-TIG (2 h) |
+| 3 | D-TIG (10 h, done); X-CONTROLS (10 h) |
+| 4 | X-CONTROLS (20 h, done) |
+| 5 | F-COLDWIRE (8 h, done); P-HEAT400 (12 h, done) |
+| 6 | S-ARC (12 h, done); M-LINKIT (8 h) |
 | 7 | M-LINKIT (20 h) |
-| 8 | M-LINKIT (12 h, done); E-DIYBOX (8 h) |
-| 9 | E-DIYBOX (20 h) |
+| 8 | M-LINKIT (20 h) |
+| 9 | M-LINKIT (12 h, done); E-DIYBOX (8 h) |
 | 10 | E-DIYBOX (20 h) |
 | 11 | E-DIYBOX (20 h) |
-| 12 | E-DIYBOX (2 h, done) |
-| 13-14 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 15-16 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record |
+| 12 | E-DIYBOX (20 h) |
+| 13 | E-DIYBOX (2 h, done) |
+| 13-15 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 15-16 | Approvals after the build (EHS review; field evaluation if the Fire Marshal asks); first test wall for the record at week 15.6 |
 
 <!-- plan-goal3_powder_gradient -->
 | Line | Item | Cost, expected (low-high) | Lead, weeks | Build h | Status |
@@ -103,28 +105,29 @@
 
 | Week | What happens |
 |---|---|
-| 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
-| 1 | X-GAS (6 h, done); X-CONTROLS (14 h) |
-| 2 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
-| 3 | X-POWDER (4 h, done); S-LASER (16 h) |
-| 4 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
-| 5 | M-LINKIT (20 h) |
+| Day 0 | Order everything in the order list; Facilities requests for FW-NEW208, FW-EXHAUST; first contacts with the LSO (if laser), EHS and the Fire Marshal. |
+| 1 | waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan |
+| 2 | X-GAS (6 h, done); X-CONTROLS (14 h) |
+| 3 | X-CONTROLS (16 h, done); X-POWDER (4 h) |
+| 4 | X-POWDER (4 h, done); S-LASER (16 h) |
+| 5 | S-LASER (14 h, done); H-IR1500 (6 h, done) |
 | 6 | M-LINKIT (20 h) |
-| 7 | M-LINKIT (20 h, done) |
-| 8 | E-DIYBOX (20 h) |
+| 7 | M-LINKIT (20 h) |
+| 8 | M-LINKIT (20 h, done) |
 | 9 | E-DIYBOX (20 h) |
 | 10 | E-DIYBOX (20 h) |
-| 11 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
-| 12 | F-POW2LAB (20 h) |
+| 11 | E-DIYBOX (20 h) |
+| 12 | E-DIYBOX (10 h, done); F-POW2LAB (10 h) |
 | 13 | F-POW2LAB (20 h) |
 | 14 | F-POW2LAB (20 h) |
 | 15 | F-POW2LAB (20 h) |
 | 16 | F-POW2LAB (20 h) |
-| 17 | F-POW2LAB (10 h, done); C-PHX (10 h) |
-| 18 | C-PHX (14 h, done); D-CNCOAX (6 h) |
-| 19 | D-CNCOAX (18 h, done) |
-| 20-24 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
-| 25-27 | Approvals after the build (LSO review, field evaluation); first test wall for the record |
+| 17 | F-POW2LAB (20 h) |
+| 18 | F-POW2LAB (10 h, done); C-PHX (10 h) |
+| 19 | C-PHX (14 h, done); D-CNCOAX (6 h) |
+| 20 | D-CNCOAX (18 h, done) |
+| 20-25 | Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section |
+| 25-28 | Approvals after the build (LSO review, field evaluation); first test wall for the record at week 27.9 |
 
 <!-- front-goal1_cu_alloy -->
 28 configurations on the front; the 25 cheapest are shown, and all of them are in [`out/front_goal1_cu_alloy.csv`](out/front_goal1_cu_alloy.csv).

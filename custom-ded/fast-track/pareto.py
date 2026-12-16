@@ -543,7 +543,7 @@ def finish_run(args, df, opts, n_total, n_incompat, gate_fail):
         fr[cols].to_csv(OUT / f"front_{g}.csv", index=False, float_format="%.4g")
         picks[g] = choose(df[elig], ac, args.max_risk)
     if not args.out:
-        df.to_csv(OUT / "all_configs.csv.gz", index=False, float_format="%.4g", compression="gzip")
+        df.to_csv(OUT / "all_configs.csv.gz", index=False, float_format="%.4g", compression={"method": "gzip", "mtime": 0})
     summary = dict(stats=stats, max_risk_for_pick=args.max_risk, arc_rule=ARC_RULE, aux_rule=AUX_RULE,
                    hours_per_week=HOURS_PER_WEEK,
                    front_sizes={g: int(len(fr)) for g, (ac, fr) in fronts.items()},
@@ -871,13 +871,14 @@ def plan_for(p, ac, opts, g):
                     for oid in ids + der if opts[oid].build_hours > 0])
     week, plan, left = 0, [], [[lw, bh, lab, oid] for lw, bh, lab, oid in tasks]
     lead_all = max(float(opts[oid].lead_weeks_expected) for oid in ids + der + fac)
-    plan.append((0, "Order everything in the order list; Facilities requests for "
+    plan.append(("Day 0", "Order everything in the order list; Facilities requests for "
                     f"{', '.join(fac)}; first contacts with the LSO (if laser), EHS and the Fire Marshal."))
     while any(t[1] > 1e-9 for t in left) and week < 200:
         week += 1
         hours, done = HOURS_PER_WEEK, []
         for t in left:
-            if t[1] <= 1e-9 or t[0] > week:
+            # week N runs from N-1 to N weeks after the orders; a part with lead L arrives at the end of week L
+            if t[1] <= 1e-9 or t[0] > week - 1:
                 continue
             use = min(hours, t[1])
             t[1] -= use
@@ -888,16 +889,22 @@ def plan_for(p, ac, opts, g):
         if not done:
             done = ["waiting for parts: CAD, wiring diagrams, SOPs, G-code and the parameter plan"]
         plan.append((week, "; ".join(done)))
-    build_end = max(week, math.ceil(lead_all))
-    comm = p[f"commission_weeks_{ac}"]
-    plan.append((f"{build_end + 1}-{build_end + math.ceil(comm)}",
+    # the same times as the weeks score: max(build end, facility lead) + commissioning + approvals (+ sharing)
+    end_t = max(float(p[f"build_end_weeks_{ac}"]), float(p[f"facility_lead_weeks_{ac}"]), lead_all)
+    comm, ap = float(p[f"commission_weeks_{ac}"]), float(p[f"approval_weeks_{ac}"])
+
+    def span(a, b):
+        lo = math.floor(a + 1e-9) + 1
+        hi = max(lo, math.ceil(b - 1e-9))
+        return f"{lo}-{hi}" if hi > lo else f"{lo}"
+
+    plan.append((span(end_t, end_t + comm),
                  "Commissioning: dry runs, gas and interlock checks, bead-on-plate on steel, single tracks over a "
                  "power-speed grid, then 3-5 layer walls; density by Archimedes and a polished section"))
-    ap = p[f"approval_weeks_{ac}"]
-    plan.append((f"{build_end + math.ceil(comm) + 1}-{build_end + math.ceil(comm) + math.ceil(ap)}",
+    plan.append((span(end_t + comm, end_t + comm + ap),
                  "Approvals after the build (" + ("LSO review, field evaluation" if laser or powder
                                                   else "EHS review; field evaluation if the Fire Marshal asks")
-                 + "); first test wall for the record"))
+                 + f"); first test wall for the record at week {float(p[f'weeks_exp_{ac}']):.1f}"))
     return dict(order=order, plan=plan)
 
 
