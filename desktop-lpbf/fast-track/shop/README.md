@@ -27,10 +27,12 @@ resin. The issue adds the makes and the FDM printers. The lab owns the H2D and t
 assistants write the CAM and run the Haas machines, and the laser and routers take "no assistance needed" bookings.
 The issue doesn't name the shop. If it is another one, the routes stand and only who runs the machines changes.
 
-**Winter break (Dec 17, 2026 to Jan 6, 2027):** [`order-now.md`](order-now.md) is the order list (order now, order
+**Winter break (Dec 17, 2026 to Jan 15, 2027):** [`order-now.md`](order-now.md) is the order list (order now, order
 soon, wait, with today's stock, lead times and order-by dates), and [`break-plan.md`](break-plan.md) is the day-by-day
 schedule built from this plan: who makes which piece on which machine, with what supervision, and the critical path
-to first tracks.
+to first tracks. Since Dec 16 the shops are closed over the break (Dec 18 - Jan 5), so
+[`out/cnc-compare.md`](out/cnc-compare.md) decides which CNC pieces to buy now (SendCutSend, Xometry) and which to make
+in 117 EB from Jan 6.
 
 ## Short answer
 
@@ -114,7 +116,7 @@ aluminum. Drilling and short slots are fine, and the MK-10a/b slitting stays on 
 
 | Pieces | How |
 |---|---|
-| MK-06a-d, piston rods | 1/2 in. seamless 304 tube through a collet. Face, chamfer the lead-in, part off. Cut the 7 x 4.5 lead notches and the set-screw dimple with a radial live tool. Polish the gland zone to Ra 0.4 with 320 then 600 grit while it turns. This replaces the cut-off saw and the mill setups. Pot the leads overnight at the bench |
+| MK-06a-d, piston rods | 1/2 in. seamless 304 tube through a collet. Face, chamfer the lead-in, part off. Cut the 7 x 6.5 lead notches and the set-screw dimple with a radial live tool. Polish the gland zone to Ra 0.4 with 320 then 600 grit while it turns. This replaces the cut-off saw and the mill setups. Pot the leads overnight at the bench |
 | MK-04, MK-29c, heater plates | turn the OD, faces, rope groove and rod socket. Drill the heater and thermocouple holes with live tools on the C axis, and cut the lead grooves on the Y axis. Face to length in soft jaws |
 | MK-05, MK-29b, substrate discs (10 each) | turn the bar once, then face, chamfer and part off each disc. Face each to 6.00 in soft jaws. Glass-bead the top faces (a blast cabinet, not on the list) |
 | MK-29a, Ø25 sleeve | Ø39.80 OD and Ø25.00 H7 bore in one chucking: concentric within 0.02 |
@@ -291,14 +293,17 @@ isn't on the list.
 | [`out/summary.json`](out/summary.json) | the counts and totals quoted here |
 | [`order-now.md`](order-now.md), [`order_list.py`](order_list.py) | the break's order list and the script that writes it, with [`out/order-now.csv`](out/order-now.csv) |
 | [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) | every vendor page read live on Dec 16: quote, price, lead time, read time |
+| [`cnc_compare.py`](cnc_compare.py), [`out/cnc-compare.md`](out/cnc-compare.md), [`out/cnc-compare.csv`](out/cnc-compare.csv) | buy or make each CNC piece on the path to FT-1, with no shop until Jan 6: SendCutSend now, Xometry now, or 117 EB from Jan 6 |
+| [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv), [`out/sendcutsend-cnc-2026-12-16/`](out/sendcutsend-cnc-2026-12-16/) | SendCutSend's CNC prices and dates, read live on Dec 16 with no login, and a screenshot of each read |
 | [`break-plan.md`](break-plan.md), [`break_plan.py`](break_plan.py) | the break's day-by-day schedule and the script that writes its tables |
 | [`out/break-days.md`](out/break-days.md), [`out/break-summary.md`](out/break-summary.md), [`out/break-plan.csv`](out/break-plan.csv), [`out/break-plan.ics`](out/break-plan.ics) | the schedule by session, by day, as a CSV and as a calendar |
-| [`out/break-scenarios.md`](out/break-scenarios.md), [`out/break-plan.json`](out/break-plan.json) | finish dates by scenario (117 EB open or closed; two, three or four people; low, expected and high hours) |
+| [`out/break-scenarios.md`](out/break-scenarios.md), [`out/break-plan.json`](out/break-plan.json) | finish dates by scenario (no shop until Jan 6 with the CNC pieces bought or all made here, 101 CTB's Dec 21 session, and the plan before the closure; two, three or four people; low, expected and high hours) |
 
 ```bash
 python3 desktop-lpbf/fast-track/shop/route.py
-python3 desktop-lpbf/fast-track/shop/order_list.py    # then break_plan.py, which reads out/order-now.csv
-python3 desktop-lpbf/fast-track/shop/break_plan.py
+python3 desktop-lpbf/fast-track/shop/cnc_compare.py   # reads out/sendcutsend-cnc-2026-12-16.csv and ../fab/out/xometry-quotes.csv
+python3 desktop-lpbf/fast-track/shop/order_list.py    # reads out/cnc-compare.csv
+python3 desktop-lpbf/fast-track/shop/break_plan.py    # reads out/order-now.csv and out/cnc-compare.csv
 ```
 
 It reads `../fab/out/pieces.json` and `hours.csv`, `../flat/out/hours_flat.csv`, `../printed/out/slice.csv` and

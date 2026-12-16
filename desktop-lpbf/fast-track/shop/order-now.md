@@ -42,6 +42,7 @@ rounds anything over $1,000 to the nearest $500.
 - **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
 - **Outside-cut pieces:** $803.45 at OSH Cut and SendCutSend for the S1-to-FT-1 pieces, ordered Dec 17
   (section 5). Another $150.19 waits on the feed-piston study (issue 422), MON5 and the T3 bed.
+- **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b): MK-09c, MK-09g from SendCutSend ($627.36, before its 12:00 PM PT cut-off on Dec 17; in hand Dec 22), and MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry (about $1,500 at Dec 11 prices, in hand about Jan 4-7; re-quote first, since today's sign-in stopped at a captcha). The shop keeps MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c for January.
 - **Can't be in hand by Wed Jan 6, even if ordered on Dec 17:**
   - **MON4** (the coaxial photodiode): in hand about Wed Jan 27 at the high end of today's lead, against S1's Mon Dec 28. The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode (PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's checks, and ask Thorlabs for dates.
   - **S1** (the interlock station): in hand about Wed Jun 30 at the high end of today's lead, against S2's Mon Jan 4. IDEC's FB3W-413Z box isn't stocked at Digi-Key (27-week factory lead). Any in-stock 4-hole box for 22 mm operators takes the same switches. The PATLITE tower light ships in about 15 days. The E-stop, key switch, pushbutton and indicator were priced from Digi-Key's results list, which shows no stock.
@@ -276,7 +277,7 @@ inside its 30-day guarantee.
 These are the pieces the shop plan (PR 466's recommended mix) sends out. Prices are the standard-lead quotes in
 `../../pareto/byu-built/make_buy.csv`. Order them with the S1 parts on Dec 17. OSH Cut is in Spanish Fork, and its
 will-call pickup saves the shipping days. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed,
-so it is no fallback for these.
+so a Xometry order placed now arrives in January.
 
 | piece | state | vendor | price | lead, bd | order by | in hand by | waits on |
 |---|---|---|---|---|---|---|---|
@@ -313,28 +314,56 @@ so it is no fallback for these.
 | MK-27f Deflector pin, Ø4 x 12 dowel (m6) in the plenum on the  | FT-1T3 | Zoro | $8.99 | 3-7 | - | - | the T3 bed |
 | MK-12b Stage shield, X-LSM100B (cube) (166 long) | FT-1V | SendCutSend | $25.38 | 4-7 | - | - | after the break (FT-1V) |
 
+## 5b. CNC pieces bought outside (follow-up of Dec 16: no shop access Dec 18 - Jan 5)
+
+Josh heard on Dec 16 that neither 101 CTB nor 117 EB will have staff over the break, so the CNC pieces on the path to
+FT-1 can't be made before Wed Jan 6. [`cnc_compare.py`](cnc_compare.py) weighs each one three ways
+([`out/cnc-compare.md`](out/cnc-compare.md)): SendCutSend CNC ordered now (today's price and date, read live with no
+login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now (the Dec 11
+quotes, which carry each drawing's tolerances, since today's sign-in stopped at a captcha); or made in 117 EB from Jan
+6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it suits the
+pieces with no tighter callout. Xometry's prices are five days old and its dates are estimates (production days from
+Dec 17, plus shipping, not before Jan 4): **re-quote before ordering**, from a browser that passes Xometry's check, and
+check each part's own date. Its economy tier is made outside the US, so allow for customs.
+
+| piece | state | buy from | qty | price | order by | arrives | then, at the bench | why |
+|---|---|---|---:|---:|---|---|---|---|
+| MK-09c Angle brackets, plates to the cross-beams… | S1 | SendCutSend | 4 | $531.28 | Thu Dec 17 by 12:00 PM PT | Tue Dec 22 | deburr and check | holds its tolerances and arrives Tue Dec 22, before Jan 4 (Xometry's economy is $183 but arrives about Jan 6) |
+| MK-09g Head-plate gussets over the input stack… | S1 | SendCutSend | 2 | $96.08 | Thu Dec 17 by 12:00 PM PT | Tue Dec 22 | deburr, tap 3 holes by hand, check | holds its tolerances and arrives Tue Dec 22, before Jan 4 |
+| MK-02a Window ring Ø120, Ø100.5 seat (box) | S2 | Xometry, domestic economy | 1 | $241.01 (Dec 11) | Thu Dec 17, after a fresh quote | about Wed Jan 6 | deburr and check | domestic economy arrives about Wed Jan 6 for $241; the shop would finish it Thu Jan 7, after Jan 6, for 4.6 h |
+| MK-02b Window retaining flange Ø120… | S2 | Xometry, standard | 1 | $312.14 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | deburr and check | standard arrives about Mon Jan 4 for $312; the shop would finish it Thu Jan 7, after Jan 6, for 3.9 h |
+| MK-04 Heater plate | FT-0 | Xometry, standard | 1 | $383.20 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | deburr and check | standard arrives about Mon Jan 4 for $383; the shop would finish it Fri Jan 8, after Jan 7, for 7.0 h |
+| MK-05 Substrate discs (10) | FT-0 | Xometry, economy | 10 | $253.72 (Dec 11) | Thu Dec 17, after a fresh quote | about Thu Jan 7 | deburr and check | economy arrives about Thu Jan 7 for $254; the shop would finish it Fri Jan 8, after Jan 7, for 5.1 h |
+| MK-07 Rod gland plate, 2 x AS568-112 rod seals | FT-0 | Xometry, domestic economy | 1 | $251.77 (Dec 11) | Thu Dec 17, after a fresh quote | about Thu Jan 7 | deburr and check | domestic economy arrives about Thu Jan 7 for $252; the shop would finish it Fri Jan 8, after Jan 7, for 6.1 h |
+| MK-03 Well block, 40.00 H7 bore | FT-0 | Xometry, economy | 1 | $237.38 (Dec 11) | Thu Dec 17, after a fresh quote | about Thu Jan 7 | deburr and check | economy arrives about Thu Jan 7 for $237; the shop would finish it Fri Jan 8, after Jan 7, for 5.4 h |
+
+Kept for the shop in January (117 EB from Wed Jan 6):
+
+- **MK-22b** Collimator adapter on the hurrySCAN's input plate: 84 mm… (S1, 5.2 h expected): its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes with the laser (L1, about Dec 30).
+- **MK-10a** Beam tube center section, long (box), Ø95 (108.9 long)… (S2, 6.6 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs $1,018.
+- **MK-10c** Lens collar with the tube's upper spigot Ø87 (box) (S2, 5.4 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs $708.
+- **MK-06a** Piston rod, box (84.6 long) (FT-0, 6.4 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7; the cheapest Xometry tier in time costs $688.
+- **MK-03s** Macor standoffs (4) (FT-0, 2.2 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7.
+- **MK-19b** Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along… (FT-0, 3.4 h expected): the shop finishes it Fri Jan 8 (anodized after first tracks), 1 working day after Jan 7; the cheapest Xometry tier in time costs $2,538.
+- **MK-21a** Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22… (FT-0, 3.5 h expected): the shop finishes it Mon Jan 11 (anodized after first tracks), 2 working days after Jan 7; the cheapest Xometry tier in time costs $804.
+- **MK-15c** Rod-end block: rod clamp, lead pocket, AE face (FT-1, 6.8 h expected): the shop finishes it Mon Jan 11, by Jan 11; Xometry's economy ($244, about Jan 8) is the fallback if January's shop time runs short.
+
 ## 6. Stock for the pieces made in the shop
 
-Order this from McMaster on Dec 17, so it is in hand by Mon Dec 21, as the schedule assumes. Every McMaster page read
+Order this from McMaster on Dec 17. If 101 CTB's Dec 21 session happens, MK-06a's 304 tube and MK-10a's 6061 tube must
+be in hand on Fri Dec 18 (McMaster's "Delivers tomorrow"); the rest is needed by Wed Jan 6, when 117 EB opens. The
+pieces now bought outside (section 5b) need no stock. Every McMaster page read
 today said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
 them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
 | stock | part number | pieces | first needed | read today |
 |---|---|---|---|---|
-| 6061 angle 1-1/2 x 1-1/2 x 3/16 in. sawn 30 long (4 from one 6 in. length) | 6061 equal angle 1-1/2 x 3/16 in. (PN not read) | MK-09c | S1 | not read (no part number chosen) |
-| 5/16 in. 6061 plate (7.94), 63 x 31 each | 5/16 in. 6061-T651 plate (PN not read) | MK-09g | S1 | not read (no part number chosen) |
 | 6061 square bar 2-1/2 in. (63.5) sawn 55 long | 6061 square bar 2-1/2 in. (PN not read) | MK-18a | S1 | not read (no part number chosen) |
 | 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | 6061 bar 3-1/2 x 3-1/2 in. (PN not read) | MK-22b | S1 | not read (no part number chosen) |
-| 3/8 in. 6061-T651 plate (9.53) faced to 7.5, 126 x 126 | 3/8 in. 6061-T651 plate (PN not read) | MK-02a | S2 | not read (no part number chosen) |
-| 1/2 in. 6061-T651 plate (12.7) faced to 9.0, 126 x 126 | McMaster 89155K135 (1/2 x 12 x 24 in.) | MK-02b | S2 | 89155K135: $148.74 each; 'Delivers tomorrow' |
 | 6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9) | 6061 round tube (PN not read) | MK-10a | S2 | not read (no part number chosen) |
 | 1-3/4 in. 6061 plate (44.45), 140 x 140 | 1-3/4 in. 6061-T651 plate (PN not read) | MK-10c | S2 | not read (no part number chosen) |
-| 6061 bar 1-3/4 x 3-1/2 in. (44.45 x 88.9) sawn 84 long | 6061 rectangular bar 1-3/4 x 3-1/2 in. (PN not read) | MK-03 | FT-0 | not read (no part number chosen) |
 | McMaster 8489K75 Macor rod, 5/16 in. x 6 in. (parts.csv H4) | McMaster 8489K75 | MK-03s | FT-0 | 8489K75 (Macor): $68.59 each; 'Delivers tomorrow' |
-| 6061 round bar 1-3/4 in. (44.45) sawn 30 long | McMaster 1610T family (6061 rod, length chosen on the page; 1610T27 is | MK-04 | FT-0 | 1610T27: length choice (1/4 in. to 3 in.) before price and delivery show; not clicked |
-| 6061 round bar 1-3/4 in., one 100 mm length makes ten discs | McMaster 1610T family, 1-3/4 in. (suffix not read) | MK-05 | FT-0 | not read (no part number chosen) |
 | seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubi | MK-06a | FT-0 | 89895K623: length choice (1, 3 or 6 ft) before price and delivery show; not clicked |
-| 1/2 in. 6061 plate, 64 x 64 (faced to 12.0) | McMaster 89155K135 offcut | MK-07 | FT-0 | 89155K135: $148.74 each; 'Delivers tomorrow' |
 | SendCutSend 5052-H32, 0.080 in. | flat pattern out/dxf/MK-17b.dxf | MK-17b | FT-0 | not read (no part number chosen) |
 | 6061 round bar 2 in. (50.8), 50 long each | 6061 round bar 2 in. (PN not read) | MK-19b | FT-0 | not read (no part number chosen) |
 | 6061 round bar 1-1/4 in. (31.75) sawn 12 long | 6061 round bar 1-1/4 in. (PN not read) | MK-20a | FT-0 | not read (no part number chosen) |

@@ -1,4 +1,4 @@
-"""Winter-break build schedule, Dec 17, 2026 to Jan 6, 2027 (issue 455, from PR 466's shop plan).
+"""Winter-break build schedule, Dec 17, 2026 to Jan 15, 2027 (issue 455, from PR 466's shop plan).
 
 Takes route.py's recommended mix (which machine makes each piece, and its hours) and lays the S1 -> FT-1 pieces, then
 FT-1T3's and FT-1V's, onto the break's working days: who is in, which machine, the supervision each session needs, and
@@ -6,28 +6,35 @@ low / expected / high hours. It is a greedy day-by-day fill, not an optimizer:
 
 - days: BYU working days only. BYU's HR holiday schedule closes Dec 24-25 and Dec 31 - Jan 1; Winter classes start
   Jan 6, 2027 (academiccalendar.byu.edu). Nobody works weekends.
-- people: the availability windows on issue 455 (2026-12-16). Only confirmed windows carry work; the unknowns (Jacob,
-  Carl, Gage, Michael Keyes's access, Ronnie between Christmas and Jan 6) are open slots, scheduled in the variant that
-  adds one extra person.
+- people: the availability windows on issue 455 (2026-12-16): Chris, Josh and Audrey on the break's working days (7 h),
+  and everyone at a class day (4 h) from Jan 6, Ronnie included (an assumption). Jacob, Carl and Gage are the open slot,
+  scheduled in the variant that adds one extra person.
 - machines: one person per machine at a time, at most 7.0 h of a machine a day (5.5 h on Tuesdays, when 117 EB closes
-  10:30-noon). The Haas machines and the router run only on days 117 EB is open. The H2D prints unattended.
+  10:30-noon). The Haas machines and the router run only on days 117 EB is open: in scenario C (the plan since the
+  follow-up of 2026-12-16 23:11 UTC), not from Dec 18 to Jan 5. The H2D prints unattended.
 - order: each state's pieces before the next state's (S1, S2, FT-0, FT-1, then FT-1T3 and FT-1V); within a state,
   queue.md's order, with FT-0's MK-06a and MK-04 first (the plate-and-rod's potting cures overnight). A piece's CAM comes
   before its first machine step, and its bench step after its last. In a shop day a person takes machine work first,
   then bench work, then CAM.
 - arrivals: metal stock in hand on Mon Dec 21 (ordered Thu Dec 17, McMaster); the OSH Cut flat pieces on Tue Dec 22
-  (will-call in Spanish Fork, about 3 business days); the SendCutSend pieces on Mon Dec 28 (2-4 business days plus 2-3
-  days in transit). Their bench work can't start before then.
+  (will-call in Spanish Fork, about 3 business days); the SendCutSend sheet pieces on Mon Dec 28 (2-4 business days
+  plus 2-3 days in transit). The CNC pieces cnc_compare.py buys outside (out/cnc-compare.csv) arrive on their own
+  dates and become bench work then. Bench work can't start before a piece is in.
+- assembly: each step once its parts are in (out/order-now.csv's lead times from a Dec 17 order) and its state's
+  pieces are done, in the hours the shop work leaves.
 
-Scenarios: A (117 EB keeps its semester hours on working days), B (117 EB closed from Dec 19 until Mon Jan 4), each at
-the expected hours (the day-by-day plan) and at the low and high ones (finish dates only), with and without one extra
-person on every working day.
+Scenarios: C (no shop Dec 18 - Jan 5; 117 EB at semester hours from Jan 6), with the CNC pieces bought as
+out/cnc-compare.md says (the day-by-day plan), all made here, or with 101 CTB's Dec 21 favor session (Josh there all
+day); and A (117 EB open all break, everything made there: the plan before the follow-up). Each at the expected hours
+and at the low and high ones (finish dates only), with two, three or four people. Scenario B (117 EB closed Dec 19 -
+Jan 3) is kept in lab_open() for reference.
 
     python3 desktop-lpbf/fast-track/shop/break_plan.py
 
 Writes out/break-plan.csv, out/break-plan.ics, out/break-plan.json, out/break-days.md, out/break-summary.md and
 out/break-scenarios.md, and refreshes the two tables in break-plan.md (the narrative that cites them). Reads
-out/order-now.csv (order_list.py) for when the parts come. Standard library only.
+out/order-now.csv (order_list.py) for when the parts come, and out/cnc-compare.csv (cnc_compare.py) for the pieces
+bought outside. Standard library only.
 """
 from __future__ import annotations
 
@@ -45,7 +52,11 @@ import route as R  # noqa: E402
 FT = HERE.parent
 OUT = HERE / "out"
 D = dt.date
-START, END = D(2026, 12, 17), D(2027, 1, 6)
+START, END = D(2026, 12, 17), D(2027, 1, 15)   # through the first week and a half of Winter semester (from Jan 6)
+# Follow-up of 2026-12-16 23:11 UTC: no shop access Dec 18 - Jan 5. 101 CTB has no paid staff over the break (one
+# possible personal-favor session on Mon Dec 21, 7:30 am - 3:30 pm, with our own tooling); nobody will be in 117 EB.
+NO_SHOP = (D(2026, 12, 18), D(2027, 1, 5))
+CLASSES = D(2027, 1, 6)
 HOLIDAYS = {D(2026, 12, 24): "BYU holiday (Christmas)", D(2026, 12, 25): "BYU holiday (Christmas)",
             D(2026, 12, 31): "BYU holiday (New Year)", D(2027, 1, 1): "BYU holiday (New Year)"}
 STATES = ["S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V"]
@@ -80,16 +91,22 @@ def workday(d):
 
 BREAK_DAYS = [D(2026, 12, 21), D(2026, 12, 22), D(2026, 12, 23), D(2026, 12, 28), D(2026, 12, 29), D(2026, 12, 30),
               D(2027, 1, 4), D(2027, 1, 5)]
+# Winter semester from Jan 6: everyone has classes, so the plan assumes a class day (4 h) each, to confirm
+TERM_DAYS = [D(2027, 1, 6), D(2027, 1, 7), D(2027, 1, 8), D(2027, 1, 11), D(2027, 1, 12), D(2027, 1, 13),
+             D(2027, 1, 14), D(2027, 1, 15)]
 PEOPLE = {
     # Dec 17-18 less the hour the bookings, the print set-up and the hand-off video take (FIXED below)
     "Chris": {D(2026, 12, 17): FULL - 1.0, D(2026, 12, 18): HALF - 0.5, D(2027, 1, 4): FULL, D(2027, 1, 5): FULL,
-              D(2027, 1, 6): CLASS_DAY},
-    "Josh": {**{d: FULL for d in BREAK_DAYS}, D(2027, 1, 6): CLASS_DAY},
+              **{d: CLASS_DAY for d in TERM_DAYS}},
+    "Josh": {**{d: FULL for d in BREAK_DAYS}, **{d: CLASS_DAY for d in TERM_DAYS}},
     # follow-up of 2026-12-16 22:35 UTC: "in person a lot from Saturday, Dec 19", and remote too. Weekends are remote
     # work (FIXED below); her days and hours are this plan's assumption until she confirms them.
-    "Audrey": {**{d: FULL for d in BREAK_DAYS}, D(2027, 1, 6): CLASS_DAY},
+    "Audrey": {**{d: FULL for d in BREAK_DAYS}, **{d: CLASS_DAY for d in TERM_DAYS}},
+    # issue 455: away from Dec 17 until Winter classes start, so in from Jan 6 (his hours are an assumption)
+    "Ronnie": {d: CLASS_DAY for d in TERM_DAYS},
 }
 CONFIRMED = ("Chris", "Josh")          # the windows given on issue 455 itself
+AWAY = {}       # (date, person) -> hours taken by something outside the plan (set per scenario in main)
 EXTRA = "open slot (Jacob, Carl or Gage)"
 
 
@@ -98,11 +115,13 @@ def lab_open(d, scenario):
         return False
     if scenario == "B":
         return d < D(2026, 12, 19) or d >= D(2027, 1, 4)
+    if scenario == "C":       # the plan since the follow-up: no shop Dec 18 - Jan 5
+        return not (NO_SHOP[0] <= d <= NO_SHOP[1])
     return True
 
 
 SUPERVISION = {
-    "ST-25Y": "117 EB open; a 117 EB lab assistant runs or signs off the Haas (Michael Keyes, to confirm). Outside "
+    "ST-25Y": "117 EB open (semester hours from Jan 6); a 117 EB lab assistant runs or signs off the Haas. Outside "
               "posted hours: permission from the lab's supervisor or Dave Laws",
     "DM-1": "as ST-25Y", "VF-4": "as ST-25Y",
     "Pro 404": "117 EB open; router training (the booking site's 'no assistance needed')",
@@ -114,8 +133,10 @@ WHERE = {"ST-25Y": "117 EB", "DM-1": "117 EB", "VF-4": "117 EB", "Pro 404": "117
          "hand": "lab bench", "CAM": "desk"}
 
 
-def pieces_and_hours():
-    """Per piece: state, ordered steps [(bucket, expected h)], (low, high) ratios, kind and vendor (route.py's mix)."""
+def pieces_and_hours(outsource=None, skip=()):
+    """Per piece: state, ordered steps [(bucket, expected h)], (low, high) ratios, kind and vendor (route.py's mix).
+    outsource: {pid: dict(vendor, arrive, bench_h)} for the CNC pieces bought outside instead (cnc_compare.py): each
+    becomes a vendor piece with only its bench step (deburr, hand taps, checks), which can't start before it arrives."""
     pieces = {p["pid"]: p for p in json.load(open(FT / "fab/out/pieces.json"))["pieces"]}
     hours = {r["pid"]: r for r in R.load_csv(FT / "fab/out/hours.csv")}
     flat = {r["pid"]: r for r in R.load_csv(FT / "flat/out/hours_flat.csv")}
@@ -146,6 +167,12 @@ def pieces_and_hours():
             steps.append(("hand", split["hand"]))
         out[pid] = dict(state=p["state"], name=p["name"], steps=steps, ratios=ratios, kind=kind, vendor=vendor,
                         ops=ops)
+    for pid, o in (outsource or {}).items():
+        p = out[pid]
+        out[pid] = dict(state=p["state"], name=p["name"], steps=[("hand", o["bench_h"])], ratios=(0.75, 1.5),
+                        kind="vendor", vendor=o["vendor"], ops=["hand"], arrive=o["arrive"])
+    for pid in skip:
+        out.pop(pid, None)
     out["E1 box"] = BOX
     return out
 
@@ -183,9 +210,10 @@ def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1, who=None, pre=
     for d in days():
         if not workday(d):
             continue
-        people = [(n, a[d] - pre.get((d, n), 0.0)) for n, a in PEOPLE.items() if d in a and (who is None or n in who)]
+        people = [(n, a[d] - pre.get((d, n), 0.0) - AWAY.get((d, n), 0.0)) for n, a in PEOPLE.items()
+                  if d in a and (who is None or n in who)]
         if extra:
-            people.append((EXTRA, (FULL if d != END else CLASS_DAY) - pre.get((d, EXTRA), 0.0)))
+            people.append((EXTRA, (FULL if d < CLASSES else CLASS_DAY) - pre.get((d, EXTRA), 0.0)))
         mcap = defaultdict(lambda: MACH_CAP_TUE if d.weekday() == 1 else MACH_CAP)
         mcap[PRINTER] = PRINTER_CAP
         for m in CNC + (PRINTER,):
@@ -215,7 +243,8 @@ def schedule(P, scenario="A", case=1, extra=False, states=TO_FT1, who=None, pre=
                                 break
                             if b == PRINTER and mcap[b] <= 0.01:
                                 break
-                            if b == "hand" and p["kind"] == "vendor" and d < VENDOR_IN.get(p["vendor"], START):
+                            if b == "hand" and p["kind"] == "vendor" and \
+                                    d < (p.get("arrive") or VENDOR_IN.get(p["vendor"], START)):
                                 break
                             if b == "hand" and p["kind"] == "here" and d < STOCK_IN and \
                                     not any(s[0] == PRINTER for s in p["steps"]):
@@ -267,9 +296,19 @@ ASSEMBLY = [
     dict(key="S1a", short="S1 frame", state="S1", name="S1: unpack; bench, frame and fiber mast",
          hours=(8, 12, 18), after=[], shop=False,
          parts=["B1", "B2", "B5", "B7", "B8", "B9", "B10", "E4", "L12"], gate=""),
-    dict(key="S1b", short="S1 optics", state="S1", name="S1: laser, cabinet and optics on the bench",
-         hours=(8, 14, 20), after=["S1a"], shop=True,
-         parts=["L1", "L3", "L4", "L5b", "L6", "L7", "C6"], gate=""),   # MON4's coaxial branch goes on after S1's checks
+    # follow-up of Dec 16 23:11 UTC: the cabinet's wiring and the gas panel need no shop, so they fill the break
+    dict(key="S1r", short="cabinet rails", state="S1", name="Cabinet: DIN rails cut and loaded (breaker, terminals, "
+         "end brackets, ground blocks), labeled and pre-wired on the bench before the enclosure comes",
+         hours=(3, 5, 8), after=[], shop=False, parts=["C6-rails"], gate=""),
+    dict(key="S1w", short="cabinet wiring", state="S1", name="Control cabinet: back panel in the enclosure, supplies, "
+         "relays and the Pi I/O node wired and checked on the bench", hours=(6, 9, 14), after=["S1r"], shop=False,
+         parts=["C6", "C2", "C3", "C4", "C5", "C6b"], gate=""),
+    dict(key="F0g", short="gas panel", state="FT-0", name="Gas panel: regulator, valves, tees and fittings on its "
+         "board, ready to leak-check (no argon until the room's O2 monitor is up)", hours=(4, 6, 10), after=[],
+         shop=False, parts=["G10", "G1", "G3", "G7", "G10d"], gate=""),
+    dict(key="S1b", short="S1 optics", state="S1", name="S1: laser and optics on the bench, the cabinet connected",
+         hours=(6, 10, 15), after=["S1a", "S1w"], shop=True,
+         parts=["L1", "L3", "L4", "L5b", "L6", "L7"], gate=""),   # MON4's coaxial branch goes on after S1's checks
     dict(key="S1c", short="S1 checks", state="S1", name="S1: guide-laser and scanner checks", hours=(10, 14, 21), after=["S1b"],
          shop=True, parts=["L5b"],
          gate="a Windows PC with a free PCIe slot (C1: a spare in the lab, or a new one about Jan 8), and the LSO's "
@@ -281,7 +320,7 @@ ASSEMBLY = [
          gate="the LSO's registration and SOP; the 208/240 V circuit; Facilities' chilled-water tie-in (L10w)"),
     dict(key="F0a", short="FT-0 in the box", state="FT-0", name="FT-0: assembled in the box", hours=(7, 10, 14), after=["S2a"], shop=True,
          parts=["H1", "H3", "G3", "G4", "F1", "M4", "E6"], gate=""),
-    dict(key="F0b", short="FT-0 purge and heat", state="FT-0", name="FT-0: purge and heat, with the O2 log", hours=(5, 7, 10), after=["F0a"],
+    dict(key="F0b", short="FT-0 purge and heat", state="FT-0", name="FT-0: purge and heat, with the O2 log", hours=(5, 7, 10), after=["F0a", "F0g"],
          shop=True, parts=["G1", "G2", "G5", "H2", "G7", "G9", "G10", "S22"], gate=""),
     dict(key="F0c", short="FT-0 first tracks", state="FT-0", name="FT-0: first tracks", hours=(7, 7, 14), after=["S2b", "F0b"], shop=True,
          parts=[], gate="EHS's review of the aluminum powder work, and S2 at full power"),
@@ -321,6 +360,8 @@ def bd_fwd(d, n):
 
 # rows whose slow line has an in-stock substitute (order-now.md): the date the plan uses instead
 ARRIVAL_OVERRIDE = {
+    "C6-rails": D(2026, 12, 21),   # C6's AutomationDirect lines, ordered Thu Dec 17: free delivery in 1-2 business
+                                   # days (read Dec 16: "FREE Delivery Fri, Dec 18" for an order placed that day)
     "S1": PARTS_UNKNOWN_IN,   # IDEC's FB3W-413Z box is a 27-week factory order: an in-stock 4-hole 22 mm box instead;
                               # the tower light (about 15 days) is needed for full power, not for proving the interlocks
 }
@@ -367,16 +408,17 @@ def assemble(sessions, finish, who=None, extra=False, case=1, scenario="A"):
         start = max([START] + [bd_fwd(p, 1) for p in prev] + [arr.get(x, (START, None))[0] for x in a["parts"]])
         if a["shop"]:
             if finish.get(a["state"]) is None:
-                waits[a["key"]] = f"{a['state']}'s shop pieces (not done by Jan 6)"
+                waits[a["key"]] = f"{a['state']}'s shop pieces (not done by {END:%b %-d})"
                 continue
             start = max(start, bd_fwd(finish[a["state"]], 0))
         left = a["hours"][case]
         d = start
         while left > 0.01 and d <= END:
             if workday(d):
-                people = [(n, av[d]) for n, av in PEOPLE.items() if d in av and (who is None or n in who)]
+                people = [(n, av[d] - AWAY.get((d, n), 0.0)) for n, av in PEOPLE.items()
+                          if d in av and (who is None or n in who)]
                 if extra:
-                    people.append((EXTRA, FULL if d != END else CLASS_DAY))
+                    people.append((EXTRA, FULL if d < CLASSES else CLASS_DAY))
                 for n, av in people:
                     free = av - used[(d, n)]
                     if free > 0.25 and left > 0.01:
@@ -388,14 +430,14 @@ def assemble(sessions, finish, who=None, extra=False, case=1, scenario="A"):
             if left > 0.01:
                 d += dt.timedelta(days=1)
         if left > 0.01:
-            waits[a["key"]] = f"not finished by Jan 6 ({left:.0f} person-hours left)"
+            waits[a["key"]] = f"not finished by {END:%b %-d} ({left:.0f} person-hours left)"
         else:
             done[a["key"]] = d
     return rows, done, waits
 
 
 def fmt_d(d):
-    return d.strftime("%a %b %-d") if d else "after Jan 6"
+    return d.strftime("%a %b %-d") if d else f"after {END:%b %-d}"
 
 
 def group_sessions(P, sessions):
@@ -424,34 +466,62 @@ def group_sessions(P, sessions):
 # bench and assembly session is filmed on the neck-mounted first-person (POV) camera, conversations with lab TAs
 # included (Slack #lpbf-build, Dec 16), and the remote reviewers work from those videos.
 REVIEW_DAYS = [D(2026, 12, 22), D(2026, 12, 23), D(2026, 12, 28), D(2026, 12, 29), D(2026, 12, 30), D(2027, 1, 4),
-               D(2027, 1, 5), D(2027, 1, 6)]
+               D(2027, 1, 5)] + TERM_DAYS
+# the one possible shop day of the break: a personal-favor session in 101 CTB on Mon Dec 21, 7:30 am - 3:30 pm, on its
+# manual machines, with our own tooling (break-plan.md lists it). Its pieces come off January's queue if it happens.
+CTB_DAY = D(2026, 12, 21)
+CTB_PIECES = ["MK-06a"]   # then MK-10a's lathe work as far as it gets (its slitting and M3 holes wait for January)
 FIXED = [
-    (D(2026, 12, 17), "Sterling", "orders", "Order the 'order now' group and the rows due Dec 17 in order-now.md "
-     "through ME Orders, and the shop stock (order-now.md section 6) from McMaster", "none"),
-    (D(2026, 12, 17), "Chris", "bookings", "Book the ST-25Y, DM-1 and VF-4 with 117 EB for Dec 21-23, Dec 28-30 and "
-     "Jan 4-6, and ask for its break hours and who can sign people off over the break", "none"),
-    (D(2026, 12, 17), "Chris", "fit-check prints", "Start the fit-check copies: window stack MK-02a/d/e (A1 or MK4S, "
-     "PLA), beam-tube half-shells MK-10a (XL), T3 block and heater plate MK-24/25 (MK4S or A1), T3 nozzle and "
-     "collector MK-27a/c (Form 4, Clear V5)", "117 EB open for its printers; read the nozzle diameters first"),
-    (D(2026, 12, 18), "Chris", "hand-off", "Record a short POV video of the DM-1 set-up and of the posted programs "
-     "proved out on the control's graphics, and write the hand-off notes for Josh and Audrey", "117 EB open"),
-    (D(2026, 12, 19), "Brandon", "review (remote)", "Check order-now.md against parts.csv and the vendor pages: part "
-     "numbers, quantities, lead times and order-by dates; comments on issue 455", "none (remote)"),
-    (D(2026, 12, 19), "Audrey", "prep (remote)", "Read the S1 and S2 drawings and set-up sheets "
-     "(../fab/out/setup-sheets.md), simulate the S1 programs in ../fab/gcode/ (CAMotics or NC Viewer), and read "
-     "117 EB's rules", "none (remote)"),
-    (D(2026, 12, 20), "Brandon", "CAM review (remote)", "Review the CAM and programs for Monday's pieces (S1 and S2 in "
-     "out/queue.md) and the hand-off notes", "none (remote)"),
-    (D(2026, 12, 20), "Audrey", "prep (remote)", "Finish Saturday's reading; list what to ask at 117 EB on Monday "
-     "(sign-off, tooling, stock storage)", "none (remote)"),
-    (D(2026, 12, 21), "Ronnie, Chris", "video review (remote)", "Review Chris's DM-1 hand-off video and the fit-check "
-     "photos; comments on issue 455 within a day", "none (remote)"),
-    (D(2026, 12, 23), "Ronnie, Chris", "video review (remote)", "Review the S1 and S2 first-article videos: the "
-     "window-ring seat and the beam-tube slitting", "none (remote)"),
-    (D(2026, 12, 30), "Ronnie, Chris", "video review (remote)", "Review the FT-0 videos: the plate-and-rod potting, "
-     "the MK-03 bore gate and the rod gland", "none (remote)"),
-] + [(d, "Brandon", "video and CAM review (remote)", "Review the previous shop day's POV videos and the next day's "
-      "programs; comments on issue 455", "none (remote)") for d in REVIEW_DAYS]
+    (D(2026, 12, 17), "Sterling", "orders", "Order through ME Orders: the 'order now' group and the rows due Dec 17 "
+     "(order-now.md); the SendCutSend CNC pieces before its 12:00 PM PT cut-off; the Xometry pieces after a fresh quote "
+     "(out/cnc-compare.md: today's re-quote stopped at a captcha on Xometry's sign-in); the shop stock from McMaster",
+     "none"),
+    (D(2026, 12, 17), "Chris", "bookings", "Book the ST-25Y, DM-1 and VF-4 at 117 EB for Jan 6-15 at semester hours, "
+     "and settle with Josh whether 101 CTB's Dec 21 favor session happens", "none"),
+    (D(2026, 12, 17), "Chris", "fit-check prints", "Start the fit-check copies on 117 EB's last open day: window stack "
+     "MK-02a/d/e (A1 or MK4S, PLA), beam-tube half-shells MK-10a (XL), T3 block and heater plate MK-24/25 (MK4S or "
+     "A1), T3 nozzle and collector MK-27a/c (Form 4, Clear V5). Collect them by 5 pm; anything longer goes on the "
+     "lab's H2D", "117 EB open; read the nozzle diameters first"),
+    (D(2026, 12, 18), "Chris", "hand-off", "Record a short POV video walking through the January programs on the "
+     "simulator and the set-up sheets, and write the hand-off notes for Josh, Audrey and Ronnie", "none (desk)"),
+    (D(2026, 12, 19), "Brandon", "review (remote)", "Check order-now.md and out/cnc-compare.md against parts.csv and "
+     "the vendor pages: part numbers, quantities, lead times and order-by dates; comments on issue 455",
+     "none (remote)"),
+    (D(2026, 12, 19), "Audrey", "prep (remote)", "Read the frame, cabinet and gas-panel lists and drawings "
+     "(break-plan.md, 'Work that needs no shop') and the S1 and S2 set-up sheets (../fab/out/setup-sheets.md); list "
+     "what to receive and check first", "none (remote)"),
+    (D(2026, 12, 20), "Brandon", "CAM review (remote)", "Review the CAM and programs for the pieces the shop keeps for "
+     "January (out/cnc-compare.md) and the hand-off notes", "none (remote)"),
+    (D(2026, 12, 20), "Audrey", "prep (remote)", "Finish Saturday's reading; write the receiving checklist for the "
+     "vendor pieces (what to measure on each, from its drawing)", "none (remote)"),
+    (CTB_DAY, "Josh (if 101 CTB agrees)", "101 CTB favor session", "Only if it happens: 7:30 am - 3:30 pm on the "
+     "manual machines, with our own tooling (break-plan.md's list): " + ", ".join(CTB_PIECES) + ", then MK-10a's lathe "
+     "work as far as the day goes. Josh's bench and cabinet work that day then moves to Audrey and Dec 22-23",
+     "a 101 CTB staff member opens the lab as a "
+     "personal favor (no paid staff over the break); manual machines need MFGEN 220 or ME EN 382; one person per "
+     "project"),
+    (D(2026, 12, 21), "Ronnie, Chris", "video review (remote)", "Review the hand-off video and the fit-check photos; "
+     "comments on issue 455 within a day", "none (remote)"),
+    (D(2026, 12, 23), "Ronnie, Chris", "video review (remote)", "Review the receiving videos: the SendCutSend pieces' "
+     "hand-tapped holes and checks", "none (remote)"),
+    (D(2026, 12, 30), "Ronnie, Chris", "video review (remote)", "Review the frame, cabinet-wiring and gas-panel "
+     "videos", "none (remote)"),
+] + [(d, "Brandon", "video and CAM review (remote)", "Review the previous working day's POV videos (receiving, bench "
+      "and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455", "none (remote)")
+     for d in REVIEW_DAYS]
+
+
+def outsource_from_csv():
+    """cnc_compare.py's calls: {pid: dict(vendor, arrive, bench_h)} for the CNC pieces bought outside."""
+    path = OUT / "cnc-compare.csv"
+    out = {}
+    if not path.exists():
+        return out
+    for r in csv.DictReader(open(path, newline="")):
+        if r["recommendation"] in ("SendCutSend now", "Xometry now") and r["arrives"]:
+            out[r["pid"]] = dict(vendor=r["recommendation"].replace(" now", ""), arrive=D.fromisoformat(r["arrives"]),
+                                 bench_h=float(r["bench_h_after_arrival"] or 0.25))
+    return out
 
 
 def ics(rows, fixed, path):
@@ -619,9 +689,13 @@ PEOPLE_SETS = [("Chris + Josh", ("Chris", "Josh"), False), ("+ Audrey (the plan)
 
 def main():
     OUT.mkdir(exist_ok=True)
-    P = pieces_and_hours()
-    # the day-by-day plan: scenario A, expected hours, Chris, Josh and Audrey
-    sessions, finish, rem, asm, done, waits = plan(P, "A", 1, False)
+    OUTSRC = outsource_from_csv()
+    P = pieces_and_hours(OUTSRC)
+    P_in = pieces_and_hours()
+    P_ctb = pieces_and_hours(OUTSRC, skip=[x for x in CTB_PIECES if x not in OUTSRC])
+    # the day-by-day plan: scenario C (no shop Dec 18 - Jan 5), the CNC pieces bought as cnc_compare.py recommends,
+    # expected hours, Chris, Josh, Audrey and Ronnie
+    sessions, finish, rem, asm, done, waits = plan(P, "C", 1, False)
     rows = group_sessions(P, sessions)
     with open(OUT / "break-plan.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -644,14 +718,22 @@ def main():
     write_summary(rows, asm, OUT / "break-summary.md")
     # scenarios
     scen = {}
-    for sc in ("A", "B"):
-        for label, who, extra in PEOPLE_SETS:
+    runs = [("C: buy as out/cnc-compare.md says (the plan)", P, "C", PEOPLE_SETS, {}),
+            ("C: make every CNC piece from Jan 6", P_in, "C", PEOPLE_SETS[1:2], {}),
+            ("C: buy, plus 101 CTB's Dec 21 session (" + ", ".join(CTB_PIECES) + "; Josh there all day)", P_ctb, "C",
+             PEOPLE_SETS[1:2], {(CTB_DAY, "Josh"): FULL}),
+            ("A: before the follow-up (117 EB open all break, all made here)", P_in, "A", PEOPLE_SETS[1:2], {})]
+    for sc_label, PP, sc, psets, away in runs:
+        AWAY.clear()
+        AWAY.update(away)
+        for label, who, extra in psets:
             for case, cname in ((0, "low"), (1, "expected"), (2, "high")):
-                _, fin, rm, _, dn, wt = plan(P, sc, case, extra, who)
-                scen[f"{sc}|{label}|{cname}"] = dict(
+                _, fin, rm, _, dn, wt = plan(PP, sc, case, extra, who)
+                scen[f"{sc_label}|{label}|{cname}"] = dict(
                     finish={s_: (fin[s_].isoformat() if fin.get(s_) else None) for s_ in TO_FT1},
                     left_h={s_: round(v, 1) for s_, v in rm.items()},
                     assembly_done={k: v.isoformat() for k, v in dn.items()}, assembly_waits=wt)
+    AWAY.clear()
     by_person = defaultdict(float)
     by_bucket = defaultdict(float)
     for s_ in sessions:
@@ -675,12 +757,13 @@ def main():
                    events=n_ev), open(OUT / "break-plan.json", "w"), indent=1)
     L = ["# Winter-break scenarios (`break_plan.py`)", "",
          "When each state's shop pieces are done (made here, printed, and the bench work on the vendor pieces), and "
-         "how far the assembly gets, by scenario. A: 117 EB keeps its semester hours on BYU working days. B: 117 EB "
-         "is closed from Dec 19 until Mon Jan 4. People: Chris and Josh (the windows on issue 455), plus Audrey (the "
-         "plan), plus one more person on every working day (Jacob, Carl or Gage). 'after Jan 6' means the state's "
-         "pieces aren't all done by Jan 6; the hours left are in brackets. Assembly steps behind a gate (the PC, "
-         "the LSO, Facilities, EHS) aren't placed.", "",
-         "| Lab | People | Hours | " + " | ".join(TO_FT1) + " | Assembly done by Jan 6 |",
+         "how far the assembly gets, by scenario, through Fri Jan 15. C: no shop access Dec 18 - Jan 5 (the follow-up "
+         "of Dec 16), 117 EB at semester hours from Jan 6. A: the plan before that follow-up, with 117 EB open on every "
+         "working day. People: Chris and Josh (the windows on issue 455), plus Audrey (the plan), plus one more person "
+         "on every working day (Jacob, Carl or Gage); from Jan 6, each at a class day (4 h), Ronnie included. 'after "
+         "Jan 15' means the state's pieces aren't all done by then; the hours left are in brackets. Assembly steps "
+         "behind a gate (the PC, the LSO, Facilities, EHS) aren't placed.", "",
+         "| Plan | People | Hours | " + " | ".join(TO_FT1) + " | Assembly done by Jan 15 |",
          "|---|---|---|" + "---|" * len(TO_FT1) + "---|"]
     names = {a["key"]: a["short"] for a in ASSEMBLY}
     for k, v in scen.items():
@@ -689,7 +772,7 @@ def main():
         for s_ in TO_FT1:
             f = v["finish"][s_]
             lh = v["left_h"].get(s_, 0)
-            cells.append(fmt_d(D.fromisoformat(f)) if f else f"after Jan 6 ({'<1' if lh < 1 else f'{lh:.0f}'} h left)")
+            cells.append(fmt_d(D.fromisoformat(f)) if f else f"after Jan 15 ({'<1' if lh < 1 else f'{lh:.0f}'} h left)")
         asm_txt = "; ".join(f"{names[a]} {fmt_d(D.fromisoformat(d))}" for a, d in v["assembly_done"].items()) or "none"
         L.append(f"| {sc} | {ppl} | {cname} | " + " | ".join(cells) + f" | {asm_txt} |")
     (OUT / "break-scenarios.md").write_text("\n".join(L) + "\n")

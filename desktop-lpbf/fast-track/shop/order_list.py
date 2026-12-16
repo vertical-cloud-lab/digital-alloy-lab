@@ -32,6 +32,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import break_plan as B  # noqa: E402
 import route as R  # noqa: E402
+import cnc_compare as C  # noqa: E402
 
 FT = HERE.parent
 OUT = HERE / "out"
@@ -255,8 +256,14 @@ def outside_rows():
     return out
 
 
+def cnc_rows():
+    """cnc_compare.py's buy-or-make calls for the CNC pieces on the path to FT-1 (out/cnc-compare.csv)."""
+    path = OUT / "cnc-compare.csv"
+    return list(csv.DictReader(open(path, newline=""))) if path.exists() else []
+
+
 def stock_rows():
-    P = B.pieces_and_hours()
+    P = B.pieces_and_hours(B.outsource_from_csv())   # the CNC pieces bought outside need no stock
     hours = {r["pid"]: r for r in R.load_csv(FT / "fab/out/hours.csv")}
     groups = defaultdict(list)
     for pid, p in P.items():
@@ -402,6 +409,27 @@ HOLIDAY_TABLE = """| who | closed | cut-offs and lead times (as the page says) |
 | not readable today | FedEx (access denied), Thorlabs, Digi-Key and McMaster (no holiday page found), Global Industrial (403) | | |"""
 
 
+def cnc_table(cnc):
+    md = ["| piece | state | buy from | qty | price | order by | arrives | then, at the bench | why |",
+          "|---|---|---|---:|---:|---|---|---|---|"]
+    for c in cnc:
+        if c["recommendation"] == "make in January":
+            continue
+        scs = c["recommendation"].startswith("SendCutSend")
+        price = money(float(c["usd"])) + ("" if scs else " (Dec 11)")
+        tier = "" if scs else f", {c['xom_tier'].replace('_', ' ')}"
+        bench = (f"deburr, tap {c['threads']} holes by hand, check" if scs and int(c["threads"]) else "deburr and check")
+        md.append(f"| {c['pid']} {esc(C.short(c['name'], 44))} | {c['state']} | {c['recommendation'].replace(' now', '')}{tier} | "
+                  f"{c['qty']} | {price} | {fmt(D.fromisoformat(c['order_by']))}"
+                  f"{' by 12:00 PM PT' if scs else ', after a fresh quote'} | "
+                  f"{'' if scs else 'about '}{fmt(D.fromisoformat(c['arrives']))} | {bench} | {esc(c['why'])} |")
+    keep = [c for c in cnc if c["recommendation"] == "make in January"]
+    md += ["", "Kept for the shop in January (117 EB from Wed Jan 6):", ""]
+    md += [f"- **{c['pid']}** {esc(C.short(c['name'], 60))} ({c['state']}, {c['make_hours_expected']} h expected): "
+           f"{esc(c['why'])}." for c in keep]
+    return "\n".join(md)
+
+
 def write_doc(rows, outside, live, T):
     by = defaultdict(list)
     for r in rows:
@@ -430,6 +458,24 @@ def write_doc(rows, outside, live, T):
     t0, t1 = utc[0], utc[-1]
     mt = lambda t: f"{int(t[:2]) - 7 - 12}:{t[3:]}"   # UTC to Mountain (pm), for 19:00-23:59 UTC
     partial = [r["id"] for r in rows if any(x["role"] == "rest" for x in r.get("lines", []))]
+    cnc = cnc_rows()
+    cnc_scs = [c for c in cnc if c["recommendation"] == "SendCutSend now"]
+    cnc_xom = [c for c in cnc if c["recommendation"] == "Xometry now"]
+    cnc_keep = [c for c in cnc if c["recommendation"] == "make in January"]
+    def span(cs):
+        ds = sorted(dt.date.fromisoformat(c["arrives"]) for c in cs if c["arrives"])
+        if not ds:
+            return "-"
+        a, b = ds[0], ds[-1]
+        return (f"{a:%b %-d}" if a == b else f"{a:%b %-d}-{b:%-d}" if a.month == b.month
+                else f"{a:%b %-d} - {b:%b %-d}")
+    cnc_line = (f"- **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b): "
+                f"{', '.join(c['pid'] for c in cnc_scs)} from SendCutSend ({money(sum(float(c['usd']) for c in cnc_scs))}, "
+                f"before its 12:00 PM PT cut-off on Dec 17; in hand {span(cnc_scs)}), and "
+                f"{', '.join(c['pid'] for c in cnc_xom)} from Xometry (about "
+                f"{round500(sum(float(c['usd']) for c in cnc_xom))} at Dec 11 prices, in hand about {span(cnc_xom)}; re-quote "
+                f"first, since today's sign-in stopped at a captcha). The shop keeps "
+                f"{', '.join(c['pid'] for c in cnc_keep)} for January.") if cnc else ""
     unread = [r["id"] for r in rows if r["group"] != "dropped" and (
         not r["lines"] or all(x["status"].lower().startswith("not read") for x in r["lines"]))]
     md = f"""# Order list for the winter break: order now, order soon, wait
@@ -470,6 +516,7 @@ rounds anything over $1,000 to the nearest $500.
 - **Dropped:** L10, the chiller. The laser is cooled from the building's chilled water, so L10w replaces it.
 - **Outside-cut pieces:** {money(out_break)} at OSH Cut and SendCutSend for the S1-to-FT-1 pieces, ordered Dec 17
   (section 5). Another {money(out_wait)} waits on the feed-piston study (issue 422), MON5 and the T3 bed.
+{cnc_line}
 - **Can't be in hand by Wed Jan 6, even if ordered on Dec 17:**
 {late_lines}
   - L8b's window (#29-606) and L9's dump (EKSMA): neither page gives a date. Ask both, or buy the in-stock
@@ -565,13 +612,29 @@ inside its 30-day guarantee.
 These are the pieces the shop plan (PR 466's recommended mix) sends out. Prices are the standard-lead quotes in
 `../../pareto/byu-built/make_buy.csv`. Order them with the S1 parts on Dec 17. OSH Cut is in Spanish Fork, and its
 will-call pickup saves the shipping days. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed,
-so it is no fallback for these.
+so a Xometry order placed now arrives in January.
 
 {T['outside']}
 
+## 5b. CNC pieces bought outside (follow-up of Dec 16: no shop access Dec 18 - Jan 5)
+
+Josh heard on Dec 16 that neither 101 CTB nor 117 EB will have staff over the break, so the CNC pieces on the path to
+FT-1 can't be made before Wed Jan 6. [`cnc_compare.py`](cnc_compare.py) weighs each one three ways
+([`out/cnc-compare.md`](out/cnc-compare.md)): SendCutSend CNC ordered now (today's price and date, read live with no
+login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now (the Dec 11
+quotes, which carry each drawing's tolerances, since today's sign-in stopped at a captcha); or made in 117 EB from Jan
+6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it suits the
+pieces with no tighter callout. Xometry's prices are five days old and its dates are estimates (production days from
+Dec 17, plus shipping, not before Jan 4): **re-quote before ordering**, from a browser that passes Xometry's check, and
+check each part's own date. Its economy tier is made outside the US, so allow for customs.
+
+{cnc_table(cnc)}
+
 ## 6. Stock for the pieces made in the shop
 
-Order this from McMaster on Dec 17, so it is in hand by Mon Dec 21, as the schedule assumes. Every McMaster page read
+Order this from McMaster on Dec 17. If 101 CTB's Dec 21 session happens, MK-06a's 304 tube and MK-10a's 6061 tube must
+be in hand on Fri Dec 18 (McMaster's "Delivers tomorrow"); the rest is needed by Wed Jan 6, when 117 EB opens. The
+pieces now bought outside (section 5b) need no stock. Every McMaster page read
 today said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
 them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
