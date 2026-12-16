@@ -34,8 +34,13 @@ IMG = HERE / "img"
 
 HOURS_PER_WEEK = 20.0            # one student at 20 h/week (issue 469 brief)
 CIRCUIT_208_KW = 208 * 16 / 1000  # 1PA-3,5: 20 A two-pole at 208 V, 80 % continuous (NEC 210.19/210.20)
-CIRCUIT_120_KW = 120 * 16 / 1000  # one existing 120 V 20 A receptacle for the auxiliaries (assumption, see README)
-NEW208_MAX_KW = 208 * 40 / 1000   # a 50 A two-pole circuit at 80 % (estimate of what Facilities would add)
+CIRCUIT_120_KW = 120 * 16 / 1000  # an existing 120 V 20 A receptacle, used only under --aux-circuit 120v
+AUX_RULE = "shared"               # default: every load (source + auxiliaries) on the one circuit, as the issue 469
+                                  # brief ("1PA-3,5 may be free, nothing else") and the design worker's power budget;
+                                  # "120v": auxiliaries on an existing 120 V receptacle (sensitivity)
+NEW208_MAX_KW = 208 * 32 / 1000   # a 40 A two-pole circuit at 80 % (the design worker's scenario b')
+ATOM_PANEL_KW = 7.6               # panel on the atomizer's 30 kVA transformer, interlocked (design worker, c')
+M_ATOM = 0.90                     # the atomizer panel: Facilities' schedule, the PI's agreement, never both at once
 ARC_WALL = 0.85 * 0.95            # inverter efficiency x power factor: arc kW per input kVA (estimate, routes worker)
 PROCESS_MARGIN = 1.3              # set the arc 30 % above the melt-pool model's fusion power (estimate)
 CONTINGENCY = 0.10                # on the machine's expected and high cost (PR 294 practice)
@@ -70,8 +75,16 @@ M_CNC = 0.95
 M_STAGE_HEAVY = 0.95
 M_COOL_CAP = 0.90                # heat load above the building loop's 5.6 kW cap
 ALT_BUDGET = 10000.0             # README: the lowest-risk dense option within this much of each pick
+CUDED1 = {"CuDED-1, commercial feeders": "IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400",
+          "CuDED-1, lab-built feeder": "IR1000/POW2LAB/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400",
+          "CuDED-1 on the atomizer panel": "IR1000/POW2/CNCOAX/LINKIT/DIYBOX/PHX/LASER/HEAT400@ATOM"}
 
 SHORT = {"H-": "", "F-": "", "D-": "", "M-": "", "E-": "", "C-": "", "S-": "", "P-": ""}
+
+
+def need_new120(p120):
+    """A new 120 V circuit only when the auxiliaries have their own receptacle and overload it."""
+    return AUX_RULE == "120v" and p120 > CIRCUIT_120_KW
 
 
 def short(oid):
@@ -93,6 +106,7 @@ def load_options():
 def load_evidence():
     ev = pd.read_csv(HERE / "evidence.csv")
     ev["p_hi_w"] = ev.p_hi_w.replace("inf", np.inf).astype(float)
+    ev["atm"] = ev["atm"].fillna("") if "atm" in ev else ""
     return ev
 
 
@@ -101,13 +115,14 @@ def load_meltpool():
     return {(r.alloy, r.source, int(r.T0_C)): (r.P_fusion_thick, r.P_fusion_wall) for r in mp.itertuples()}
 
 
-def evidence_lookup(ev, route_key, alloy_class, p_w):
+def evidence_lookup(ev, route_key, alloy_class, p_w, atm_kind):
     sub = ev[(ev.route_key == route_key) & (ev.alloy_class == alloy_class) & (ev.p_lo_w <= p_w) &
-             (ev.p_hi_w > p_w)]
+             (ev.p_hi_w > p_w) & ((ev.atm == "") | (ev.atm == atm_kind))]
     if sub.empty:
         return None
+    sub = sub.sort_values("atm", ascending=False)     # a row for this atmosphere wins over a general one
     r = sub.iloc[0]
-    return float(r.density_pct), float(r.sd_pct), r.evidence_level, r.refs, r.basis
+    return float(r.density_pct), float(r.sd_pct), r.evidence_level, r.refs, r.basis, r.atm != ""
 
 
 def norm_cdf(x):
@@ -132,7 +147,7 @@ def tri_cdf(x, a, c, b):
 # ---------------------------------------------------------------------------------------------------------------
 POWDER_FEEDS = {"F-POW1", "F-POW2", "F-POW4", "F-POW2LAB"}
 LASER_POWDER_HEADS = {"D-CNCOAX", "D-WCOAX", "D-LABNOZ"}
-ENC_KIND = {"E-BOOTH": "booth", "E-DIYBOX": "box", "E-DIYCHAMBER": "chamber", "E-GLOVEBOX": "glovebox",
+ENC_KIND = {"E-BOOTH": "booth", "E-TENT": "booth", "E-DIYBOX": "box", "E-DIYCHAMBER": "chamber", "E-GLOVEBOX": "glovebox",
             "E-SSGLOVEBOX": "ssglovebox", "E-ROBOTCELL": "robotcell"}
 
 
@@ -208,7 +223,7 @@ def tri_sum(rows, key_low="cost_low", key_exp="cost_expected", key_high="cost_hi
                      sum(getattr(r, key_high) for r in rows)], dtype=float)
 
 
-def evaluate(cfg, opts, ev, mp):
+def evaluate(cfg, opts, ev, mp, mode="building"):
     h, f, d, m, e, c, s, p = cfg
     laser = h.tags["family"] == "laser"
     powder = f.option_id in POWDER_FEEDS
@@ -283,14 +298,25 @@ def evaluate(cfg, opts, ev, mp):
             underpowered = need > h.fm["p_max_w"]
             p_avail = p_set
         phases = int(h.tags.get("phases", "1"))
-        if phases == 3 or p208 > NEW208_MAX_KW:
+        # what the machine's circuit must carry, as a continuous load (NEC 210.19/210.20: 125 %). A welder sized by
+        # its nameplate I1eff counts at 100 % (NEC 630.11 compares I1eff with the conductor ampacity directly).
+        welder_nameplate = (not laser) and ARC_RULE == "nameplate" and "i1eff_208_a" in h.fm
+        p_wall = (p208 / 1.25 if welder_nameplate else p208) + (p120 if AUX_RULE == "shared" else 0.0)
+        if phases == 3 or p_wall > NEW208_MAX_KW:
             circ = opts["FW-NEW3PH"]
-        elif p208 > CIRCUIT_208_KW:
+        elif p_wall > CIRCUIT_208_KW:
             circ = opts["FW-NEW208"]
         else:
             circ = opts["FW-1PA35"]
+        feasible = True
+        if mode == "atom":
+            # the source on one 231 V phase (or a 400 V three-phase source), the rest on the other phases; only
+            # worth it where the building would need a new circuit
+            fits = (h.tags.get("v400") == "1") if phases == 3 else (p208 * 208 / 231 <= ATOM_PANEL_KW)
+            feasible = fits and circ.option_id != "FW-1PA35"
+            circ = opts["FW-ATOMPANEL"]
         fac_rows = [circ, opts["FW-EXHAUST"]]
-        if p120 > CIRCUIT_120_KW:
+        if need_new120(p120):
             fac_rows.append(opts["FW-NEW120"])
         fac = tri_sum(fac_rows) + fe_cost
         total = mach + fac
@@ -304,19 +330,20 @@ def evaluate(cfg, opts, ev, mp):
         weeks = np.maximum(sched, fac_lead) + comm + appr_wk + share_wk
         weeks_sum = lead + build_wk + comm + appr_wk + share_wk   # the plain sum, for comparison
         # density
-        look = evidence_lookup(ev, route_key, ac, p_ev)
+        atm = e.fm["atmosphere"]
+        look = evidence_lookup(ev, route_key, ac, p_ev, "local" if atm == "local" else "inert")
         if look is None:
-            dens, sd, lvl, refs, basis = 95.0, 3.0, "none", "", "no evidence row (estimate)"
+            dens, sd, lvl, refs, basis, atm_specific = 95.0, 3.0, "none", "", "no evidence row (estimate)", False
         else:
-            dens, sd, lvl, refs, basis = look
+            dens, sd, lvl, refs, basis, atm_specific = look
         if m_w < 1.0:
             dens = min(dens, 99.0 - 8.0 * (1.0 - m_w))
             sd = max(sd, 2.0)
         elif m_w < 1.3:
             dens -= 1.5 * (1.3 - m_w)
-        atm = e.fm["atmosphere"]
         shift = (ATM_LASER if laser else ATM_ARC)[atm][0 if ac == "cu_alloy" else 1]
-        dens += shift
+        if not atm_specific:      # rows for one atmosphere already include it
+            dens += shift
         if d.fm.get("diy"):
             dens -= 0.2
         if f.fm.get("diy"):
@@ -348,9 +375,11 @@ def evaluate(cfg, opts, ev, mp):
         if not laser and ARC_RULE == "process" and circ.option_id == "FW-1PA35" and \
                 float(h.fm.get("i1eff_208_a", 0)) > 20:
             mul(M_ARC_PROCESS_RULE, "welder nameplate above 20 A")
-        if circ.option_id != "FW-1PA35":
+        if circ.option_id == "FW-ATOMPANEL":
+            mul(M_ATOM, "atomizer panel")
+        elif circ.option_id != "FW-1PA35":
             mul(M_FACILITY, "new circuit")
-        elif p208 > 0.9 * CIRCUIT_208_KW:
+        elif p_wall > 0.9 * CIRCUIT_208_KW:
             mul(M_CIRCUIT_TIGHT, "circuit within 10 %")
         if m_s < 1.0:
             mul(M_START, "can't fuse a thick plate")
@@ -376,14 +405,18 @@ def evaluate(cfg, opts, ev, mp):
                       cost_facility_low=fac[0], cost_facility_exp=fac[1], cost_facility_high=fac[2],
                       cost_low=total[0], cost_exp=total[1], cost_high=total[2],
                       weeks_low=weeks[0], weeks_exp=weeks[1], weeks_high=weeks[2], weeks_sum_exp=weeks_sum[1],
-                      build_end_weeks=sched[1],
+                      build_end_weeks=sched[1], facility_lead_weeks=fac_lead[1],
                       density=dens, density_sd=sd, evidence=lvl, p_dense=p_dense, p_sched=p_sched,
                       risk=risk, risk_factors="; ".join(why), circuit=circ.option_id, p208_kw=p208,
+                      p_wall_kw=p_wall,
                       p120_kw=p120, process_power_w=p_avail, margin_wall=m_w, margin_thick=m_s,
                       underpowered=underpowered, route_key=route_key, evidence_refs=refs,
                       lead_weeks=lead[1], build_hours=build_h, commission_weeks=comm[1],
                       approval_weeks=appr_wk[1]))
+        r["feasible"] = feasible
         res[ac] = r
+    if not any(r["feasible"] for r in res.values()):
+        return None
     return res
 
 
@@ -449,31 +482,44 @@ def run(args):
                                             gate_fail[fl.split(" ")[0]] = gate_fail.get(fl.split(" ")[0], 0) + 1
                                         continue
                                     cfg = (h, f, d, m, e, c, s, p)
-                                    res = evaluate(cfg, opts, ev, mp)
-                                    base = dict(
-                                        config="/".join(short(x.option_id) for x in cfg),
-                                        heat_source=h.option_id, feed=f.option_id, head=d.option_id,
-                                        motion=m.option_id, enclosure=e.option_id, cooling=c.option_id,
-                                        safety=s.option_id, preheat=p.option_id,
-                                        family=h.tags["family"], powder_fed=f.option_id in POWDER_FEEDS,
-                                        n_feeders=int(f.fm.get("n_feeders", 0)),
-                                        small_lot=f.fm.get("small_lot", ""),
-                                        atmosphere=e.fm["atmosphere"])
-                                    for ac, r in res.items():
-                                        for k, v in r.items():
-                                            base[f"{k}_{ac}"] = v
-                                    rows.append(base)
+                                    for mode in ("building", "atom"):
+                                        res = evaluate(cfg, opts, ev, mp, mode)
+                                        if res is None:
+                                            continue
+                                        rows.append(row_of(cfg, res, mode))
     df = pd.DataFrame(rows)
     df["gradient_capable"] = df.powder_fed & (df.n_feeders >= 2)
     df["pure_cu_capable"] = (df.density_pure_cu >= DENSE) & (df.p_dense_pure_cu >= 0.5)
+    return finish_run(args, df, opts, n_total, n_incompat, gate_fail)
+
+
+def row_of(cfg, res, mode):
+    h, f, d, m, e, c, s, p = cfg
+    base = dict(config="/".join(short(x.option_id) for x in cfg) + ("@ATOM" if mode == "atom" else ""),
+                circuit_mode=mode, heat_source=h.option_id, feed=f.option_id, head=d.option_id,
+                motion=m.option_id, enclosure=e.option_id, cooling=c.option_id,
+                safety=s.option_id, preheat=p.option_id,
+                family=h.tags["family"], powder_fed=f.option_id in POWDER_FEEDS,
+                n_feeders=int(f.fm.get("n_feeders", 0)),
+                small_lot=f.fm.get("small_lot", ""),
+                atmosphere=e.fm["atmosphere"])
+    for ac, r in res.items():
+        for k, v in r.items():
+            base[f"{k}_{ac}"] = v
+    return base
+
+
+def finish_run(args, df, opts, n_total, n_incompat, gate_fail):
     OUT.mkdir(parents=True, exist_ok=True)
     IMG.mkdir(exist_ok=True)
+    bld = df.circuit_mode == "building"
     stats = dict(enumerated=int(n_total + n_incompat), incompatible=int(n_incompat), checked=int(n_total),
-                 safety_pass=int(len(df)), safety_fail=int(n_total - len(df)), gate_fail_counts=gate_fail)
+                 safety_pass=int(bld.sum()), safety_fail=int(n_total - bld.sum()), gate_fail_counts=gate_fail,
+                 atomizer_panel_variants=int((~bld).sum()))
     goals = {
-        "goal1_cu_alloy": ("cu_alloy", df.index == df.index),
-        "goal2_pure_cu": ("pure_cu", df.index == df.index),
-        "goal3_powder_gradient": ("cu_alloy", df.gradient_capable.values),
+        "goal1_cu_alloy": ("cu_alloy", df.feasible_cu_alloy.values),
+        "goal2_pure_cu": ("pure_cu", df.feasible_pure_cu.values),
+        "goal3_powder_gradient": ("cu_alloy", (df.gradient_capable & df.feasible_cu_alloy).values),
     }
     fronts, picks = {}, {}
     for g, (ac, elig) in goals.items():
@@ -492,7 +538,8 @@ def run(args):
         picks[g] = choose(df[elig], ac, args.max_risk)
     if not args.out:
         df.to_csv(OUT / "all_configs.csv.gz", index=False, float_format="%.4g", compression="gzip")
-    summary = dict(stats=stats, max_risk_for_pick=args.max_risk, arc_rule=ARC_RULE, hours_per_week=HOURS_PER_WEEK,
+    summary = dict(stats=stats, max_risk_for_pick=args.max_risk, arc_rule=ARC_RULE, aux_rule=AUX_RULE,
+                   hours_per_week=HOURS_PER_WEEK,
                    front_sizes={g: int(len(fr)) for g, (ac, fr) in fronts.items()},
                    picks={g: pick_dict(p, goals[g][0]) for g, p in picks.items()})
     # extra reference points
@@ -506,10 +553,10 @@ def run(args):
             ref[f"{g}_fastest_dense"] = pick_dict(dense.sort_values([f"weeks_exp_{ac}", f"cost_exp_{ac}"]).iloc[0],
                                                   ac)
     # pure Cu from 99.9 % powder (arc walls use Cu1897/CuAg1-type wire)
-    sub = df[df.powder_fed & (df.density_pure_cu >= DENSE)]
+    sub = df[df.powder_fed & (df.density_pure_cu >= DENSE) & df.feasible_pure_cu]
     if len(sub):
         ref["goal2_pure_cu_cheapest_powder_fed"] = pick_dict(sub.sort_values("cost_exp_pure_cu").iloc[0], "pure_cu")
-    sub = df[df.powder_fed & (df.density_cu_alloy >= DENSE)]
+    sub = df[df.powder_fed & (df.density_cu_alloy >= DENSE) & df.feasible_cu_alloy]
     if len(sub):
         ref["goal3_cheapest_powder_fed_any_feeders"] = pick_dict(sub.sort_values("cost_exp_cu_alloy").iloc[0],
                                                                  "cu_alloy")
@@ -527,12 +574,29 @@ def run(args):
             alt[g] = pick_dict(best, ac)
     summary["alternatives"] = alt
     summary["alternative_budget"] = ALT_BUDGET
+    # the cheapest dense, low-risk configuration that needs no new building circuit (1PA-3,5 or the atomizer panel)
+    nnc = {}
+    for g, (ac, elig) in goals.items():
+        sub = df[elig]
+        sub = sub[sub[f"circuit_{ac}"].isin(["FW-1PA35", "FW-ATOMPANEL"]) & (sub[f"density_{ac}"] >= DENSE)]
+        ok = sub[sub[f"risk_{ac}"] <= args.max_risk]
+        best = (ok if len(ok) else sub).sort_values(f"cost_exp_{ac}")
+        nnc[g] = pick_dict(best.iloc[0], ac) if len(best) else None
+    summary["no_new_circuit"] = nnc
+    # the design worker's CuDED-1 (custom-ded/design/architecture.md): 1 kW water-cooled fiber laser, Chinese coaxial
+    # head, two feeders, ballscrew XY + Z, made Class 1 box, chilled-water loop, 400 C heater
+    refc = {}
+    for name, cfg in CUDED1.items():
+        sub = df[(df.config == cfg) & df.feasible_cu_alloy]
+        if len(sub):
+            refc[name] = pick_dict(sub.iloc[0], "cu_alloy")
+    summary["reference_configs"] = refc
     # two students: build hours at 40 h/week instead of 20 (expected weeks only)
     for g, p in summary["picks"].items():
         if p:
             ac = goals[g][0]
             rows_ = machine_rows(picks[g], opts)
-            fac = [opts[p["circuit"]], opts["FW-EXHAUST"]] + ([opts["FW-NEW120"]] if p["p120_kw"] > CIRCUIT_120_KW
+            fac = [opts[p["circuit"]], opts["FW-EXHAUST"]] + ([opts["FW-NEW120"]] if need_new120(p["p120_kw"])
                                                              else [])
             fac_lead = max(float(x.lead_weeks_expected) for x in fac)
             s1, s2 = schedule_end(rows_, 1), schedule_end(rows_, 1, 2 * HOURS_PER_WEEK)
@@ -555,7 +619,8 @@ def front_columns(ac):
             "powder_fed", "n_feeders", "gradient_capable", "pure_cu_capable", "small_lot", "atmosphere"]
     per = ["cost_low", "cost_exp", "cost_high", "cost_machine_exp", "cost_facility_exp", "weeks_low", "weeks_exp",
            "weeks_high", "weeks_sum_exp", "build_end_weeks", "density", "density_sd", "evidence", "p_dense", "p_sched", "risk", "risk_factors",
-           "circuit", "p208_kw", "p120_kw", "process_power_w", "margin_wall", "margin_thick", "route_key",
+           "circuit", "p208_kw", "p120_kw", "p_wall_kw", "process_power_w", "margin_wall", "margin_thick",
+           "route_key",
            "evidence_refs", "lead_weeks", "build_hours", "commission_weeks", "approval_weeks"]
     other = "pure_cu" if ac == "cu_alloy" else "cu_alloy"
     return keep + [f"{k}_{ac}" for k in per] + [f"density_{other}", f"risk_{other}"]
@@ -576,9 +641,10 @@ def pick_dict(p, ac):
     d = {k: (p[k].item() if hasattr(p[k], "item") else p[k]) for k in keys}
     for k in ["cost_low", "cost_exp", "cost_high", "cost_machine_low", "cost_machine_exp", "cost_machine_high",
               "cost_facility_low", "cost_facility_exp", "cost_facility_high", "weeks_low", "weeks_exp",
-              "weeks_high", "density", "risk", "p_dense", "p_sched", "circuit", "p208_kw", "p120_kw",
+              "weeks_high", "density", "risk", "p_dense", "p_sched", "circuit", "p208_kw", "p120_kw", "p_wall_kw",
               "process_power_w", "margin_wall", "margin_thick", "risk_factors", "evidence", "build_hours",
-              "lead_weeks", "commission_weeks", "approval_weeks", "weeks_sum_exp", "build_end_weeks"]:
+              "lead_weeks", "commission_weeks", "approval_weeks", "weeks_sum_exp", "build_end_weeks",
+              "facility_lead_weeks"]:
         v = p[f"{k}_{ac}"]
         d[k] = v.item() if hasattr(v, "item") else v
     other = "pure_cu" if ac == "cu_alloy" else "cu_alloy"
@@ -595,10 +661,11 @@ def option_frequency(df, fronts, opts):
         col = {"heat_source": "heat_source", "feed": "feed", "head": "head", "motion": "motion",
                "enclosure": "enclosure", "cooling": "cooling", "safety": "safety", "preheat": "preheat"}[o.area]
         r = dict(option_id=oid, area=o.area, label=o.label, cost_expected=o.cost_expected,
-                 in_safe_configs=int((df[col] == oid).sum()))
+                 in_safe_configs=int(((df[col] == oid) & (df.circuit_mode == "building")).sum()))
         for g, (ac, fr) in fronts.items():
             r[f"on_{g}"] = int((fr[col] == oid).sum())
-            sub = df[(df[col] == oid) & (df.gradient_capable if g == "goal3_powder_gradient" else True)]
+            sub = df[(df[col] == oid) & df[f"feasible_{ac}"] &
+                     (df.gradient_capable if g == "goal3_powder_gradient" else True)]
             r[f"best_risk_{g}"] = float(sub[f"risk_{ac}"].min()) if len(sub) else np.nan
             r[f"best_density_{g}"] = float(sub[f"density_{ac}"].max()) if len(sub) else np.nan
             r[f"cheapest_dense_{g}"] = float(sub[sub[f"density_{ac}"] >= DENSE][f"cost_exp_{ac}"].min()) \
@@ -649,7 +716,7 @@ def figures(df, fronts, picks, args):
     cmap = LinearSegmentedColormap.from_list("dens", ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"])
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=False)
     for ax, (g, (ac, fr)) in zip(axes, fronts.items()):
-        sub = df if g != "goal3_powder_gradient" else df[df.gradient_capable]
+        sub = df[df[f"feasible_{ac}"] & (df.gradient_capable if g == "goal3_powder_gradient" else True)]
         ax.scatter(sub[f"weeks_exp_{ac}"], sub[f"cost_exp_{ac}"] / 1000, s=4, c="#d0d0d0", alpha=0.35,
                    linewidths=0, rasterized=True, label="all safe configurations")
         sc = ax.scatter(fr[f"weeks_exp_{ac}"], fr[f"cost_exp_{ac}"] / 1000, s=20 + 160 * (1 - fr[f"risk_{ac}"]),
@@ -782,7 +849,7 @@ def plan_for(p, ac, opts, g):
     if opts[p["heat_source"]].tags.get("route") in ("blue", "green"):
         der.append("X-EYEWEAR-VIS")
     fac = [p[f"circuit_{ac}"], "FW-EXHAUST"]
-    if p[f"p120_kw_{ac}"] > CIRCUIT_120_KW:
+    if need_new120(p[f"p120_kw_{ac}"]):
         fac.append("FW-NEW120")
     order = []
     for oid in ids + der + fac + ["AP-FIELDEVAL"]:
@@ -902,17 +969,28 @@ def nice(opts, oid):
     return s if first in KEEP_CAPS or first.isupper() else s[0].lower() + s[1:]
 
 
-def circuit_words(p, opts):
+def circuit_words(p, opts, arc_rule="nameplate", aux_rule="shared"):
     c = p["circuit"]
     if c == "FW-1PA35":
-        return (f"Runs on circuit 1PA-3,5 ({p['p208_kw']:.1f} kW of its {CIRCUIT_208_KW:.1f} kW), with a receptacle "
+        return (f"Runs on circuit 1PA-3,5 ({p['p_wall_kw']:.1f} kW of its {CIRCUIT_208_KW:.1f} kW), with a receptacle "
                 "change.")
+    if c == "FW-ATOMPANEL":
+        three = opts[p["heat_source"]].tags.get("phases") == "3"
+        where = "its 400 V three-phase input" if three else \
+            f"the source on one 231 V phase ({p['p208_kw'] * 208 / 231:.1f} kVA of {ATOM_PANEL_KW:g})"
+        return (f"Runs on a new panel on the atomizer's 30 kVA transformer ({where}), interlocked so the DED and the "
+                "atomizer never run together.")
     if c == "FW-NEW3PH":
-        return "Needs a new three-phase circuit (the source is three-phase)."
+        three = opts[p["heat_source"]].tags.get("phases") == "3"
+        return ("Needs a new three-phase circuit " + ("(the source is three-phase)." if three else
+                                                     f"({p['p_wall_kw']:.1f} kW at the wall)."))
     if opts[p["heat_source"]].tags.get("family") == "arc":
-        return (f"Needs a new 208 V circuit: the welder's nameplate input (about {p['p208_kw'] / 0.208:.0f} A at "
-                f"208 V, NEC 630.11) is over 1PA-3,5's 16 A continuous.")
-    return f"Needs a new 208 V circuit: {p['p208_kw']:.1f} kW at the wall is over 1PA-3,5's {CIRCUIT_208_KW:.1f} kW."
+        src = (f"the welder's nameplate input, about {p['p208_kw'] / 0.208:.0f} A at 208 V (NEC 630.11)"
+               if arc_rule == "nameplate" else f"the welder's draw at the arc setting, {p['p208_kw']:.1f} kW")
+    else:
+        src = f"the laser's nameplate input, {p['p208_kw']:.1f} kW"
+    aux = f", plus {p['p120_kw']:.1f} kW for the rest of the machine," if aux_rule == "shared" else ""
+    return f"Needs a new 208 V circuit: {src}{aux} is over 1PA-3,5's {CIRCUIT_208_KW:.1f} kW (16 A continuous)."
 
 
 def pick_words(p, opts, words=True):
@@ -926,9 +1004,17 @@ def pick_words(p, opts, words=True):
             f"{p['risk']:.2f}.")
 
 
+SENSITIVITY = {
+    "sensitivity_arc_process": "If Facilities sizes a welder's circuit by its draw at the arc setting the alloy "
+                               "needs, not its nameplate",
+    "sensitivity_aux_120v": "If the auxiliaries can go on an existing 120 V receptacle",
+    "sensitivity_power_best_case": "If both (welder by its draw, auxiliaries on 120 V)",
+}
+
+
 def answer_block(summary, opts):
     sens = {}
-    for name in ("sensitivity_arc_process", "sensitivity_two_students"):
+    for name in list(SENSITIVITY) + ["sensitivity_two_students"]:
         f = HERE / "out" / name / "summary.json"
         if f.exists():
             sens[name] = json.loads(f.read_text())
@@ -940,22 +1026,45 @@ def answer_block(summary, opts):
         if p is None:
             out.append(f"- **{title[g]}:** nothing reaches {DENSE:g} % with risk <= {summary['max_risk_for_pick']}.")
             continue
-        out.append(f"- **{title[g]}:** {pick_words(p, opts)} {circuit_words(p, opts)}")
+        out.append(f"- **{title[g]}:** {pick_words(p, opts)} "
+                   f"{circuit_words(p, opts, summary.get('arc_rule'), summary.get('aux_rule', 'shared'))}")
+        out.append("  - What sets the weeks: " + weeks_words(p))
+        nn = summary.get("no_new_circuit", {}).get(g)
+        if nn and nn["config"] != p["config"]:
+            out.append("  - Cheapest dense option with no new building circuit (1PA-3,5 or the atomizer panel): "
+                       + pick_words(nn, opts, words=False) + " "
+                       + circuit_words(nn, opts, summary.get('arc_rule'), summary.get('aux_rule', 'shared')))
+        elif nn is None:
+            out.append("  - No dense option runs without a new building circuit (1PA-3,5 or the atomizer panel).")
         a = summary.get("alternatives", {}).get(g)
         if a:
             out.append(f"  - Lowest-risk dense option within {money(summary['alternative_budget'])} of it: "
                        + pick_words(a, opts, words=False))
-        s = sens.get("sensitivity_arc_process", {}).get("picks", {}).get(g)
-        if s and (s["config"] != p["config"] or abs(s["cost_exp"] - p["cost_exp"]) > 1):
-            out.append("  - If Facilities sizes a welder's circuit by its draw at the arc setting the alloy needs "
-                       "(not its nameplate): " + pick_words(s, opts, words=False) + " " + circuit_words(s, opts))
+        for name, what in SENSITIVITY.items():
+            ss = sens.get(name, {})
+            s = ss.get("picks", {}).get(g)
+            if s and (s["config"] != p["config"] or abs(s["cost_exp"] - p["cost_exp"]) > 1):
+                out.append(f"  - {what}: " + pick_words(s, opts, words=False) + " "
+                           + circuit_words(s, opts, ss.get("arc_rule"), ss.get("aux_rule", "shared")))
         s = sens.get("sensitivity_two_students", {}).get("picks", {}).get(g)
         if s:
             same = s["config"] == p["config"]
             out.append(f"  - With two students (40 h/week): "
                        + (f"first wall in {s['weeks_exp']:.1f} weeks ({s['weeks_low']:.1f}-{s['weeks_high']:.1f})."
                           if same else pick_words(s, opts, words=False)))
+    for name, rc in summary.get("reference_configs", {}).items():
+        out.append(f"- **The design worker's {name}** (for comparison, goal 3): " + pick_words(rc, opts, words=False)
+                   + " " + circuit_words(rc, opts, summary.get('arc_rule'), summary.get('aux_rule', 'shared')))
     return "\n".join(out)
+
+
+def weeks_words(p):
+    hrs, end, fl = p["build_hours"], p["build_end_weeks"], p.get("facility_lead_weeks", 0.0)
+    drive = ("the build" if end >= fl else "the facility work")
+    return (f"{hrs:.0f} build hours at {HOURS_PER_WEEK:g} h/week, done by week {end:.1f} as parts arrive; the "
+            f"facility work takes {fl:g} weeks (expected) alongside, so {drive} sets the start of commissioning; "
+            f"then {p['commission_weeks']:g} weeks of commissioning and {p['approval_weeks']:g} of approvals after "
+            "the build.")
 
 
 def readme_blocks(fronts, picks, summary, opts, plans=None):
@@ -1000,9 +1109,12 @@ if __name__ == "__main__":
     ap.add_argument("--arc-rule", choices=["nameplate", "process"], default="nameplate",
                     help="how a welder's circuit is sized (default: nameplate I1eff, NEC 630.11)")
     ap.add_argument("--hours-per-week", type=float, default=20.0, help="student build hours per week")
+    ap.add_argument("--aux-circuit", choices=["shared", "120v"], default="shared",
+                    help="auxiliaries on the machine's circuit (default) or on an existing 120 V receptacle")
     ap.add_argument("--out", default="", help="write to out/<name>/ only (sensitivity run: no figures or README)")
     a = ap.parse_args()
     ARC_RULE = a.arc_rule
+    AUX_RULE = a.aux_circuit
     HOURS_PER_WEEK = a.hours_per_week
     if a.out:
         OUT = HERE / "out" / a.out

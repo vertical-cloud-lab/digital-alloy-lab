@@ -10,6 +10,6 @@ X-CONTROLS,"PC, I/O and wiring between motion, source, feeder and interlocks",50
 X-GAS,"Argon regulators, flowmeters, manifold and hoses",300,700,1500,1,6,estimate,estimate
 X-CONS-POWDER,"Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates)",800,1500,3000,2,0,estimate,estimate
 X-POWDER,"Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared",3500,6555,24610,2,8,estimate + listing,"custom-ded/safety/controls-cost.csv PW-01 (room glovebox shared: $0 low/expected), PW-02, PW-03, PW-05, PW-06"
-FW-NEW208,"New 208 V single-phase circuit, 30-50 A, with lockable disconnect",2000,4000,8000,8,0,estimate,estimate
+FW-NEW208,"New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect",2000,4000,8000,8,0,estimate,"estimate; the design worker's custom-ded/design/bom.csv F02 allows $1,000-8,000 ($2,500 expected) for the same circuit (scenario b')"
 FW-EXHAUST,Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust,3000,6000,12000,4,0,estimate,custom-ded/safety/controls-cost.csv GS-03 (estimate)
 AP-FIELDEVAL,Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011),2500,6000,20000,3,0,estimate,custom-ded/safety/controls-cost.csv AP-01; PR 294 (branch claude/desktop-lpbf-fast-track) desktop-lpbf/pareto/safety/README.md (2-8 weeks after assembly)

@@ -82,7 +82,7 @@ O += [
         "pulsed transfer on 0.9-1.2 mm Cu-alloy wire (estimate)."),
     opt("H-CMT-NEW", "heat_source", "Fronius TPS 320i with CMT package, new (3-phase)",
         (23768, 24942, 27500), (1, 2, 6), 10, "",
-        "family=arc;route=cmt;feed=wire_mig;phases=3;cool=torch",
+        "family=arc;route=cmt;feed=wire_mig;phases=3;cool=torch;v400=1",
         dict(kind="arc", route_key="cmt", melt_source="GTAW", eff_factor=0.875, p_min_w=1000, p_max_w=9600,
              commission_weeks=[1, 1.5, 3], used=False),
         "conditional (arc kit, UV shield, fume capture)", "catalog (low, expected); estimate (high)",
@@ -92,7 +92,7 @@ O += [
         "via the survey)."),
     opt("H-CMT-USED", "heat_source", "Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive "
         "and torch (3-phase)", (5662, 9000, 15000), (1, 3, 6), 16, "",
-        "family=arc;route=cmt;feed=wire_mig;phases=3;cool=torch",
+        "family=arc;route=cmt;feed=wire_mig;phases=3;cool=torch;v400=1",
         dict(kind="arc", route_key="cmt", melt_source="GTAW", eff_factor=0.875, p_min_w=1000, p_max_w=9600,
              commission_weeks=[1, 2, 4], used=True),
         "conditional (arc kit, UV shield, fume capture)", "used listing (low); estimate (expected, high)",
@@ -338,6 +338,13 @@ O += [
         f"screen-12-wheels-p_010468304860 (3-panel screens $146-186); {WS}/C/79/FumeExtraction (Lincoln Prism Mobile "
         f"10 ft arm $4,904; Miller Filtair 130 $2,648); high: {SAFETY} AR-02 + AR-04 (estimates); trailing shield "
         "$200-600 (estimate)", "Laser in a booth fails the gate (CB 154 cannot become a laser-controlled area)."),
+    opt("E-TENT", "enclosure", "Welding-curtain booth + fume arm + flexible argon tent around the work (arc only)",
+        (4220, 7700, 15600), (1, 2, 3), 24, 1.1, "enclosure=booth",
+        dict(class1=False, uv=True, fume=True, atmosphere="purge", fits_motion=["robot", "cartesian"]),
+        "arc only", "estimate",
+        f"E-BOOTH (above) + a flexible argon enclosure, $1,000-3,000 ({ROUTES} README (b)2, estimate); Williams et al. "
+        "(RAPDASA 2019) held under 800 ppm O2 in such a tent (https://site.rapdasa.org/wp-content/uploads/2020/04/"
+        "237-Williams.pdf)", "The tent vents into the booth's fume arm; not Class 1, so no lasers."),
     opt("E-DIYBOX", "enclosure", "DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",
         (3750, 6500, 11000), (2, 3, 5), 70, 0.3, "enclosure=box",
         dict(class1=True, uv=True, fume=True, atmosphere="purge", fits_motion=["cartesian"]), "yes", "estimate",
@@ -463,10 +470,17 @@ O += [
         f"{PR294} desktop-lpbf/pareto/controls/options.csv EL-CIRC-A ($800-4,000, 2-8 weeks)",
         "Residential floor: wiring run $302-365 + outlet $297-360 "
         "(https://www.homewyse.com/services/cost_to_install_electrical_wiring.html)."),
-    opt("FW-NEW208", "facility", "New 208 V single-phase circuit, 30-50 A, with lockable disconnect",
-        (2000, 4000, 8000), (4, 8, 12), 0, 0.0, "when=3.33<p208<=8.3kW", {}, "yes", "estimate", "estimate",
-        "4-12 weeks per the issue 469 brief (estimate)."),
-    opt("FW-NEW3PH", "facility", "New 3-phase circuit with disconnect (3-phase sources or over 8.3 kVA)",
+    opt("FW-NEW208", "facility", "New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect",
+        (2000, 4000, 8000), (4, 8, 12), 0, 0.0, "when=3.33<p_wall<=6.66kW", {}, "yes", "estimate",
+        "estimate; the design worker's custom-ded/design/bom.csv F02 allows $1,000-8,000 ($2,500 expected) for the same "
+        "circuit (scenario b')", "4-12 weeks per the issue 469 brief (estimate)."),
+    opt("FW-ATOMPANEL", "facility", "Panel on the atomizer's 30 kVA 400Y/231 V transformer, interlocked so the DED "
+        "and the atomizer never run together (34.6 A per phase)", (3000, 5000, 8000), (2, 6, 12), 0, 0.0,
+        "when=p_source<=7.6kW on one 231 V phase, or a 400 V three-phase source", {}, "yes", "estimate",
+        "custom-ded/design/architecture.md section 9 and out/power-budget.md (scenario c': 7.6 kW for the source with "
+        "the atomizer off); cost: custom-ded/design/bom.csv F02 high, $8,000 (estimate)",
+        "Needs the PI's agreement: the atomizer can't run while the DED does."),
+    opt("FW-NEW3PH", "facility", "New 3-phase circuit with disconnect (3-phase sources or over 6.7 kW)",
         (3000, 6000, 12000), (4, 8, 12), 0, 0.0, "when=3ph|p208>8.3kW", {}, "yes", "estimate",
         f"estimate; {SAFETY} AR-06 dedicated welding circuit $2,000-10,000 (estimate)", ""),
     opt("FW-EXHAUST", "facility", "Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust",
@@ -534,9 +548,16 @@ EV = [
     ("laser_blue_wire", "cu_alloy", 0, 800, 98.5, 1.2, "I", "", "inference"),
     ("laser_green_powder", "cu_alloy", 0, INF, 99.0, 1.2, "I", "", "inference; no green Cu-alloy DED record"),
     ("laser_green_wire", "cu_alloy", 0, INF, 99.0, 1.2, "I", "", "inference"),
-    ("tig_wire", "pure_cu", 0, INF, 98.5, 1.2, "T/I",
+    ("tig_wire", "pure_cu", 0, INF, 97.5, 1.5, "P/T",
+     "https://site.rapdasa.org/wp-content/uploads/2020/04/237-Williams.pdf; "
      "https://run.unl.pt/bitstreams/5a814136-0d18-4048-975d-bd1d4f4e7c06/download",
-     f"{RECORD} W29 (GTAW pure Cu, pores; fewer with hot forging; thesis)"),
+     f"{ROUTES} README (a)1: 99.99 % Cu wire under a local torch shield was porous (Williams et al., RAPDASA "
+     f"2019); {RECORD} W29 (GTAW pure Cu, pores; thesis). Density not given: 97.5 is an estimate", "local"),
+    ("tig_wire", "pure_cu", 0, INF, 99.5, 0.6, "P",
+     "https://site.rapdasa.org/wp-content/uploads/2020/04/237-Williams.pdf",
+     f"{ROUTES} README (a)1: TIG with cold 99.99 % Cu wire in an argon tent below 800 ppm O2 at 125-150 A: no "
+     "visible pores and 102 % IACS 45 mm above the steel base (Williams et al., RAPDASA 2019, one conference paper); "
+     "102 % IACS implies full density (inference)", "inert"),
     ("mig_pulsed", "pure_cu", 0, INF, 99.0, 0.8, "P/I",
      "https://doi.org/10.3390/app14209188",
      f"{RECORD} W01 (CMT+Pulse on ERCu-type wire: 0.28 % pore area with a short arc, 3.98 % with a long one); "
@@ -567,7 +588,7 @@ EV = [
     ("laser_green_wire", "pure_cu", 0, INF, 97.0, 2.0, "I", "", "inference"),
 ]
 EV_COLS = ["route_key", "alloy_class", "p_lo_w", "p_hi_w", "density_pct", "sd_pct", "evidence_level", "refs",
-           "basis"]
+           "basis", "atm"]   # atm: "" any; "local" torch shield only; "inert" tent, box, chamber or glovebox
 
 
 def write_meltpool(src):
@@ -621,6 +642,7 @@ def main():
         w = csv.writer(f)
         w.writerow(EV_COLS)
         for e in EV:
+            e = tuple(e) + (("",) if len(e) == 9 else ())
             w.writerow(["inf" if x == INF else x for x in e])
     (DED / "pareto").mkdir(exist_ok=True)
     shutil.copy(HERE / "options.csv", DED / "pareto" / "options.csv")

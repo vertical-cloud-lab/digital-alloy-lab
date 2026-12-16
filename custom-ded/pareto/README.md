@@ -48,22 +48,22 @@ How to read the tables:
 <!-- BEGIN area-heat_source -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **H-TIG200** AC/DC pulse TIG, 200 A class, single-phase 208/240 V | $4,000 ($1,500-$7,000) | 1 | 8 | 4.6 (nameplate) | listing | 56 | 0 / 0 / 0 | 99.3 / 99.0 | 0.46 / 0.58 / - | $39,000 / $73,500 / - |
-| **H-MIGP** Pulsed MIG, 200-250 A class, single-phase 208/240 V | $4,500 ($1,500-$5,000) | 1 | 8 | 5.2 (nameplate) | listing | 84 | 16 / 7 / 0 | 99.8 / 99.5 | 0.14 / 0.39 / - | $36,000 / $36,000 / - |
-| **H-CMT-NEW** Fronius TPS 320i with CMT package, new (3-phase) | $25,000 ($24,000-$27,500) | 2 | 10 | 3-phase | catalog (low, expected); estimate (high) | 56 | 3 / 8 / 0 | 99.7 / 99.9 | 0.20 / 0.17 / - | $61,500 / $61,500 / - |
-| **H-CMT-USED** Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase) | $9,000 ($5,500-$15,000) | 3 | 16 | 3-phase | used listing (low); estimate (expected, high) | 56 | 0 / 8 / 0 | 99.7 / 99.9 | 0.27 / 0.24 / - | $44,000 / $44,000 / - |
-| **H-PTA** Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + torch, 200-300 A (3-phase) | $15,000 ($9,500-$35,000) | 4 | 24 | 3-phase | listing (low); estimate | 224 | 0 / 0 / 10 | 99.1 / 97.5 | 0.57 / 0.82 / 0.57 | $75,000 / - / $79,500 |
-| **H-IR500** IR fiber laser 500 W CW, new Chinese (Raycus/MAX class), water-cooled | $3,000 ($2,000-$4,500) | 3 | 6 | 1.8 | estimate; + import duty (estimate) | 286 | 0 / 0 / 0 | 98.5 / 94.4 | 0.79 / 0.98 / 0.79 | - / - / - |
-| **H-IR1000** IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled | $5,000 ($3,500-$5,500) | 3 | 6 | 3 | listing; + import duty (estimate) | 286 | 0 / 0 / 0 | 99.7 / 95.4 | 0.31 / 0.95 / 0.31 | $53,500 / - / $61,500 |
-| **H-IR1000AHR** IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese | $6,000 ($4,000-$9,000) | 4 | 6 | 3.2 | estimate; + import duty (estimate) | 286 | 0 / 0 / 0 | 99.7 / 95.4 | 0.30 / 0.94 / 0.30 | $55,000 / - / $63,000 |
-| **H-IR800AC** IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller | $4,000 ($2,500-$5,000) | 3 | 6 | 2.7 | estimate (price); data sheet (input); + import duty (estimate) | 572 | 0 / 0 / 18 | 99.7 / 95.4 | 0.27 / 0.95 / 0.27 | $56,000 / - / $56,000 |
-| **H-IR1500** IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled | $5,000 ($1,500-$7,000) | 3 | 6 | 5 | listing; + import duty (estimate) | 286 | 0 / 0 / 15 | 99.8 / 97.6 | 0.25 / 0.89 / 0.25 | $56,500 / - / $65,000 |
-| **H-IR2000** IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled | $9,500 ($5,500-$11,000) | 3 | 6 | 6.3 | listing; + import duty (estimate) | 286 | 0 / 0 / 8 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $62,000 / $73,500 / $70,000 |
-| **H-IPG500AC** IPG YLR-500-AC, used, air-cooled (500 W single-mode) | $10,500 ($7,000-$14,000) | 2 | 6 | 1.6 | used listing | 572 | 0 / 0 / 0 | 98.5 / 94.4 | 0.81 / 0.98 / 0.81 | - / - / - |
+| **H-TIG200** AC/DC pulse TIG, 200 A class, single-phase 208/240 V | $4,000 ($1,500-$7,000) | 1 | 8 | 4.6 (nameplate) | listing | 72 | 0 / 5 / 0 | 99.3 / 99.5 | 0.46 / 0.30 / - | $38,000 / $39,000 / - |
+| **H-MIGP** Pulsed MIG, 200-250 A class, single-phase 208/240 V | $4,500 ($1,500-$5,000) | 1 | 8 | 5.2 (nameplate) | listing | 108 | 26 / 12 / 0 | 99.8 / 99.5 | 0.14 / 0.39 / - | $36,000 / $36,000 / - |
+| **H-CMT-NEW** Fronius TPS 320i with CMT package, new (3-phase) | $25,000 ($24,000-$27,500) | 2 | 10 | 3-phase | catalog (low, expected); estimate (high) | 72 | 2 / 19 / 0 | 99.7 / 99.9 | 0.20 / 0.17 / - | $60,000 / $60,000 / - |
+| **H-CMT-USED** Fronius TPS 4000 CMT TransPuls Synergic, refurbished, with a used CMT drive and torch (3-phase) | $9,000 ($5,500-$15,000) | 3 | 16 | 3-phase | used listing (low); estimate (expected, high) | 72 | 0 / 14 / 0 | 99.7 / 99.9 | 0.27 / 0.24 / - | $42,000 / $42,000 / - |
+| **H-PTA** Plasma transferred arc (PTA) for powder: console + plasma and pilot supply + torch, 200-300 A (3-phase) | $15,000 ($9,500-$35,000) | 4 | 24 | 3-phase | listing (low); estimate | 288 | 0 / 0 / 13 | 99.1 / 97.5 | 0.57 / 0.82 / 0.57 | $75,000 / - / $79,500 |
+| **H-IR500** IR fiber laser 500 W CW, new Chinese (Raycus/MAX class), water-cooled | $3,000 ($2,000-$4,500) | 3 | 6 | 1.8 | estimate; + import duty (estimate) | 286 | 0 / 0 / 0 | 98.5 / 94.4 | 0.81 / 0.98 / 0.81 | - / - / - |
+| **H-IR1000** IR fiber laser 1 kW CW, new Chinese (Raycus RFL-C1000 class), water-cooled | $5,000 ($3,500-$5,500) | 3 | 6 | 3 | listing; + import duty (estimate) | 286 | 0 / 0 / 0 | 99.7 / 95.4 | 0.33 / 0.95 / 0.33 | $56,500 / - / $65,000 |
+| **H-IR1000AHR** IR fiber laser 1 kW CW, anti-high-reflection version, new Chinese | $6,000 ($4,000-$9,000) | 4 | 6 | 3.2 | estimate; + import duty (estimate) | 286 | 0 / 0 / 0 | 99.7 / 95.4 | 0.32 / 0.95 / 0.32 | $58,000 / - / $66,500 |
+| **H-IR800AC** IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller | $4,000 ($2,500-$5,000) | 3 | 6 | 2.7 | estimate (price); data sheet (input); + import duty (estimate) | 572 | 0 / 0 / 17 | 99.7 / 95.4 | 0.33 / 0.95 / 0.33 | $59,500 / - / $59,500 |
+| **H-IR1500** IR fiber laser 1.5 kW CW, new Chinese (Raycus/MAX class), water-cooled | $5,000 ($1,500-$7,000) | 3 | 6 | 5 | listing; + import duty (estimate) | 286 | 0 / 0 / 23 | 99.8 / 97.6 | 0.25 / 0.89 / 0.25 | $56,500 / - / $65,000 |
+| **H-IR2000** IR fiber laser 2 kW CW, new Chinese (Raycus/MAX/Reci class), water-cooled | $9,500 ($5,500-$11,000) | 3 | 6 | 6.3 | listing; + import duty (estimate) | 286 | 0 / 0 / 17 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $63,000 / $72,500 / $71,000 |
+| **H-IPG500AC** IPG YLR-500-AC, used, air-cooled (500 W single-mode) | $10,500 ($7,000-$14,000) | 2 | 6 | 1.6 | used listing | 572 | 0 / 0 / 0 | 98.5 / 94.4 | 0.82 / 0.98 / 0.82 | - / - / - |
 | **H-IPG1000** IPG YLR-1000, used, water-cooled | $10,000 ($8,000-$13,000) | 3 | 6 | 3.5 | used listing (expected); estimate (low, high) | 286 | 0 / 0 / 0 | 99.7 / 95.4 | 0.39 / 0.96 / 0.39 | $62,000 / - / $70,500 |
-| **H-IPG2000** IPG YLR-2000, used, water-cooled | $12,000 ($8,000-$18,000) | 4 | 6 | 6.5 | estimate | 286 | 0 / 0 / 0 | 99.8 / 99.9 | 0.31 / 0.45 / 0.31 | $64,500 / $76,500 / $73,000 |
-| **H-BLUE200** Blue 445 nm fiber-coupled diode laser, 200 W (RPMC RPK445 R6 class) | $20,500 ($15,500-$30,000) | 8 | 6 | 1 | listing (low, expected); estimate (high) | 286 | 0 / 0 / 0 | 98.3 / 95.8 | 0.80 / 0.96 / 0.80 | - / - / - |
-| **H-BLUE500** Blue 430-470 nm fiber-coupled diode laser, 500 W (Raycus RFL-B500D, air-cooled) | $50,000 ($35,000-$80,000) | 12 | 6 | 2.5 | estimate (quote only) | 572 | 0 / 0 / 0 | 99.5 / 98.9 | 0.44 / 0.66 / 0.44 | $107,500 / - / $107,500 |
+| **H-IPG2000** IPG YLR-2000, used, water-cooled | $12,000 ($8,000-$18,000) | 4 | 6 | 6.5 | estimate | 286 | 0 / 0 / 0 | 99.8 / 99.9 | 0.31 / 0.45 / 0.31 | $65,500 / $75,500 / $74,000 |
+| **H-BLUE200** Blue 445 nm fiber-coupled diode laser, 200 W (RPMC RPK445 R6 class) | $20,500 ($15,500-$30,000) | 8 | 6 | 1 | listing (low, expected); estimate (high) | 286 | 0 / 0 / 0 | 98.3 / 95.8 | 0.82 / 0.97 / 0.82 | - / - / - |
+| **H-BLUE500** Blue 430-470 nm fiber-coupled diode laser, 500 W (Raycus RFL-B500D, air-cooled) | $50,000 ($35,000-$80,000) | 12 | 6 | 2.5 | estimate (quote only) | 572 | 0 / 0 / 0 | 99.5 / 98.9 | 0.49 / 0.69 / 0.49 | $110,500 / - / $110,500 |
 | **H-BLUE1000** Blue 445-450 nm fiber-coupled diode laser, 1 kW | $100,000 ($60,000-$150,000) | 14 | 6 | 5 | estimate (quote only) | 286 | 0 / 0 / 0 | 99.8 / 99.7 | 0.34 / 0.47 / 0.49 | $162,000 / $170,500 / $170,500 |
 | **H-GREEN1000** Green 515 nm laser, 1 kW (TRUMPF TruDisk 1020 class) | $250,000 ($150,000-$400,000) | 20 | 8 | 8 | estimate (quote only) | 286 | 0 / 0 / 0 | 99.2 / 97.9 | 0.65 / 0.83 / 0.65 | $329,000 / - / $344,500 |
 <!-- END area-heat_source -->
@@ -81,12 +81,12 @@ How to read the tables:
 <!-- BEGIN area-feed -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **F-COLDWIRE** Cold-wire feeder (TIG wire or off-axis laser wire) | $1,500 ($618-$4,000) | 2 | 8 | 0.1 | listing | 408 | 0 / 0 / 0 | 99.8 / 99.0 | 0.34 / 0.58 / - | $39,000 / $73,500 / - |
-| **F-MIGWIRE** MIG/CMT wire feeder, part of the welding package | $0 ($0-$0) | 0 | 0 | 0 | included | 196 | 19 / 23 / 0 | 99.8 / 99.9 | 0.14 / 0.17 / - | $36,000 / $36,000 / - |
-| **F-POW1** 1 commercial powder feeder (Chinese disc or scraper type) | $8,000 ($5,000-$15,000) | 5 | 12 | 0.15 | estimate from a range | 1112 | 0 / 0 / 0 | 99.8 / 99.9 | 0.25 / 0.41 / - | $61,500 / $79,000 / - |
-| **F-POW2** 2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class) | $12,000 ($7,000-$20,000) | 5 | 16 | 0.2 | estimate (quote only) | 1112 | 0 / 0 / 40 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $66,000 / $83,500 / $66,000 |
-| **F-POW4** 4 commercial powder feeders (two dual-hopper units) | $24,000 ($14,000-$40,000) | 6 | 24 | 0.4 | estimate | 1112 | 0 / 0 / 0 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $79,500 / $96,500 / $79,500 |
-| **F-POW2LAB** Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots) | $3,000 ($1,500-$6,000) | 3 | 120 | 0.2 | estimate | 1112 | 0 / 0 / 11 | 99.7 / 99.8 | 0.34 / 0.48 / 0.34 | $56,000 / $73,500 / $56,000 |
+| **F-COLDWIRE** Cold-wire feeder (TIG wire or off-axis laser wire) | $1,500 ($618-$4,000) | 2 | 8 | 0.1 | listing | 424 | 0 / 5 / 0 | 99.8 / 99.5 | 0.34 / 0.30 / - | $38,000 / $39,000 / - |
+| **F-MIGWIRE** MIG/CMT wire feeder, part of the welding package | $0 ($0-$0) | 0 | 0 | 0 | included | 252 | 28 / 45 / 0 | 99.8 / 99.9 | 0.14 / 0.17 / - | $36,000 / $36,000 / - |
+| **F-POW1** 1 commercial powder feeder (Chinese disc or scraper type) | $8,000 ($5,000-$15,000) | 5 | 12 | 0.15 | estimate from a range | 1128 | 0 / 0 / 0 | 99.8 / 99.9 | 0.25 / 0.41 / - | $65,000 / $78,000 / - |
+| **F-POW2** 2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class) | $12,000 ($7,000-$20,000) | 5 | 16 | 0.2 | estimate (quote only) | 1128 | 0 / 0 / 53 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $69,500 / $82,500 / $69,500 |
+| **F-POW4** 4 commercial powder feeders (two dual-hopper units) | $24,000 ($14,000-$40,000) | 6 | 24 | 0.4 | estimate | 1128 | 0 / 0 / 0 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $82,500 / $95,500 / $82,500 |
+| **F-POW2LAB** Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots) | $3,000 ($1,500-$6,000) | 3 | 120 | 0.2 | estimate | 1128 | 0 / 0 / 17 | 99.7 / 99.8 | 0.34 / 0.48 / 0.34 | $59,500 / $72,500 / $59,500 |
 <!-- END area-feed -->
 
 ## Head
@@ -101,14 +101,14 @@ How to read the tables:
 <!-- BEGIN area-head -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **D-TIG** Machine TIG torch (water-cooled) + wire guide and mount | $600 ($250-$1,500) | 1 | 12 | 0 | listing + estimate | 56 | 0 / 0 / 0 | 99.3 / 99.0 | 0.46 / 0.58 / - | $39,000 / $73,500 / - |
-| **D-MIG** Machine MIG torch, straight neck, with its mount (pulsed MIG) | $700 ($300-$1,500) | 1 | 8 | 0 | estimate | 84 | 16 / 7 / 0 | 99.8 / 99.5 | 0.14 / 0.39 / - | $36,000 / $36,000 / - |
-| **D-CMT** Mount for the CMT torch and drive (the torch comes with the CMT source) | $300 ($100-$800) | 1 | 8 | 0 | estimate | 112 | 3 / 16 / 0 | 99.7 / 99.9 | 0.20 / 0.17 / - | $44,000 / $44,000 / - |
-| **D-PTA** PTA powder torch mount, powder hoses and splitter (torch priced with the console) | $800 ($300-$2,000) | 2 | 12 | 0 | estimate | 224 | 0 / 0 / 10 | 99.1 / 97.5 | 0.57 / 0.82 / 0.57 | $75,000 / - / $79,500 |
-| **D-CNCOAX** Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle) | $5,000 ($3,000-$15,000) | 5 | 24 | 0 | listing (expected); range | 1408 | 0 / 0 / 35 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $59,500 / $77,000 / $59,500 |
-| **D-WCOAX** Western coaxial powder head (Fraunhofer ILT COAX / Precitec YC52 class) | $35,000 ($20,000-$60,000) | 10 | 16 | 0 | estimate (quote only) | 1408 | 0 / 0 / 5 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $92,500 / $110,000 / $92,500 |
-| **D-LABNOZ** Lab-made coaxial nozzle + bought optics (QBH collimator and focus module) | $2,000 ($1,000-$4,000) | 3 | 100 | 0 | estimate | 1408 | 0 / 0 / 1 | 99.6 / 99.7 | 0.39 / 0.52 / 0.39 | $56,000 / $73,500 / $56,000 |
-| **D-OFFAXWIRE** Off-axis wire nozzle + laser optics (QBH welding head) | $3,000 ($1,500-$6,000) | 4 | 40 | 0 | estimate | 352 | 0 / 0 / 0 | 99.8 / 98.4 | 0.34 / 0.73 / - | $53,500 / - / - |
+| **D-TIG** Machine TIG torch (water-cooled) + wire guide and mount | $600 ($250-$1,500) | 1 | 12 | 0 | listing + estimate | 72 | 0 / 5 / 0 | 99.3 / 99.5 | 0.46 / 0.30 / - | $38,000 / $39,000 / - |
+| **D-MIG** Machine MIG torch, straight neck, with its mount (pulsed MIG) | $700 ($300-$1,500) | 1 | 8 | 0 | estimate | 108 | 26 / 12 / 0 | 99.8 / 99.5 | 0.14 / 0.39 / - | $36,000 / $36,000 / - |
+| **D-CMT** Mount for the CMT torch and drive (the torch comes with the CMT source) | $300 ($100-$800) | 1 | 8 | 0 | estimate | 144 | 2 / 33 / 0 | 99.7 / 99.9 | 0.20 / 0.17 / - | $42,000 / $42,000 / - |
+| **D-PTA** PTA powder torch mount, powder hoses and splitter (torch priced with the console) | $800 ($300-$2,000) | 2 | 12 | 0 | estimate | 288 | 0 / 0 / 13 | 99.1 / 97.5 | 0.57 / 0.82 / 0.57 | $75,000 / - / $79,500 |
+| **D-CNCOAX** Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle) | $5,000 ($3,000-$15,000) | 5 | 24 | 0 | listing (expected); range | 1408 | 0 / 0 / 49 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $63,000 / $76,000 / $63,000 |
+| **D-WCOAX** Western coaxial powder head (Fraunhofer ILT COAX / Precitec YC52 class) | $35,000 ($20,000-$60,000) | 10 | 16 | 0 | estimate (quote only) | 1408 | 0 / 0 / 6 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $96,000 / $109,000 / $96,000 |
+| **D-LABNOZ** Lab-made coaxial nozzle + bought optics (QBH collimator and focus module) | $2,000 ($1,000-$4,000) | 3 | 100 | 0 | estimate | 1408 | 0 / 0 / 2 | 99.6 / 99.7 | 0.39 / 0.52 / 0.39 | $59,500 / $72,500 / $59,500 |
+| **D-OFFAXWIRE** Off-axis wire nozzle + laser optics (QBH welding head) | $3,000 ($1,500-$6,000) | 4 | 40 | 0 | estimate | 352 | 0 / 0 / 0 | 99.8 / 98.4 | 0.34 / 0.75 / - | $56,500 / - / - |
 <!-- END area-head -->
 
 ## Motion
@@ -127,10 +127,10 @@ How to read the tables:
 <!-- BEGIN area-motion -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **M-UR12E** The lab's UR12e moved off its MiR250 onto a fixed, dowel-pinned pedestal, carrying the head (shared with other projects) | $2,500 ($1,000-$5,000) | 2 | 60 | 0.5 | estimate | 450 | 0 / 0 / 0 | 99.5 / 99.5 | 0.26 / 0.34 / 0.47 | $41,000 / $41,000 / $82,500 |
-| **M-CNCCONV** Used benchtop CNC mill converted (head on the spindle mount) | $7,000 ($4,000-$11,000) | 3 | 100 | 0.4 | estimate; listing (high) | 934 | 0 / 0 / 0 | 99.7 / 99.9 | 0.18 / 0.22 / 0.29 | $41,000 / $41,000 / $61,000 |
-| **M-LINKIT** Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | 0.3 | estimate | 1834 | 10 / 11 / 31 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $36,000 / $36,000 / $56,000 |
-| **M-PRECSTAGE** Precision motorized stages, XYZ (Zaber/Newport class) | $12,000 ($9,500-$26,500) | 4 | 30 | 0.3 | listing | 1834 | 9 / 12 / 20 | 99.8 / 99.9 | 0.14 / 0.17 / 0.29 | $46,000 / $46,000 / $66,500 |
+| **M-UR12E** The lab's UR12e moved off its MiR250 onto a fixed, dowel-pinned pedestal, carrying the head (shared with other projects) | $2,500 ($1,000-$5,000) | 2 | 60 | 0.5 | estimate | 484 | 0 / 0 / 0 | 99.6 / 99.8 | 0.23 / 0.26 / 0.47 | $41,000 / $41,000 / $84,000 |
+| **M-CNCCONV** Used benchtop CNC mill converted (head on the spindle mount) | $7,000 ($4,000-$11,000) | 3 | 100 | 0.4 | estimate; listing (high) | 968 | 0 / 0 / 0 | 99.7 / 99.9 | 0.18 / 0.22 / 0.29 | $41,000 / $41,000 / $64,500 |
+| **M-LINKIT** Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller | $2,500 ($1,500-$5,000) | 3 | 60 | 0.3 | estimate | 1868 | 13 / 24 / 43 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $36,000 / $36,000 / $59,500 |
+| **M-PRECSTAGE** Precision motorized stages, XYZ (Zaber/Newport class) | $12,000 ($9,500-$26,500) | 4 | 30 | 0.3 | listing | 1868 | 15 / 26 / 27 | 99.8 / 99.9 | 0.14 / 0.17 / 0.29 | $46,000 / $46,000 / $70,000 |
 <!-- END area-motion -->
 
 ## Enclosure and atmosphere
@@ -148,12 +148,13 @@ How to read the tables:
 <!-- BEGIN area-enclosure -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **E-BOOTH** Welding-curtain booth + fume arm with HEPA + local shielding (arc only) | $5,500 ($3,000-$12,500) | 2 | 16 | 1.1 | estimate | 136 | 6 / 8 / 3 | 99.5 / 99.5 | 0.18 / 0.27 / 0.65 | $36,000 / $36,000 / - |
-| **E-DIYBOX** DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent) | $6,500 ($4,000-$11,000) | 3 | 70 | 0.3 | estimate | 1350 | 4 / 7 / 16 | 99.6 / 99.8 | 0.14 / 0.17 / 0.25 | $37,000 / $37,000 / $56,000 |
-| **E-DIYCHAMBER** DIY sealed chamber with glove ports and a ppm O2 analyzer | $11,500 ($8,000-$16,000) | 4 | 120 | 0.3 | estimate + listing | 1350 | 0 / 0 / 0 | 99.7 / 99.9 | 0.16 / 0.20 / 0.27 | $42,500 / $42,500 / $61,500 |
-| **E-SSGLOVEBOX** Stainless purge glovebox, no purifier (Cleatech 2800-2-B class, 30 x 24 x 26 in) + purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps | $10,000 ($7,500-$14,000) | 4 | 50 | 0.3 | listing + estimate | 900 | 6 / 8 / 16 | 99.7 / 99.9 | 0.16 / 0.20 / 0.27 | $40,500 / $40,500 / $60,000 |
-| **E-GLOVEBOX** Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit | $35,000 ($23,500-$60,000) | 8 | 40 | 0.5 | listing (low); estimate | 900 | 3 / 0 / 16 | 99.8 / 99.9 | 0.15 / 0.20 / 0.25 | $68,000 / $68,000 / $87,500 |
-| **E-ROBOTCELL** Class 1 walk-in robot cell (laser-rated walls, roof, interlocked door) | $20,000 ($11,500-$40,000) | 4 | 50 | 0.3 | listing (low); estimate | 416 | 0 / 0 / 0 | 99.3 / 98.7 | 0.47 / 0.82 / 0.47 | $73,000 / - / $82,500 |
+| **E-BOOTH** Welding-curtain booth + fume arm with HEPA + local shielding (arc only) | $5,500 ($3,000-$12,500) | 2 | 16 | 1.1 | estimate | 136 | 7 / 12 / 3 | 99.5 / 99.5 | 0.18 / 0.27 / 0.65 | $36,000 / $36,000 / - |
+| **E-TENT** Welding-curtain booth + fume arm + flexible argon tent around the work (arc only) | $7,500 ($4,000-$15,500) | 2 | 24 | 1.1 | estimate | 136 | 11 / 19 / 3 | 99.6 / 99.8 | 0.14 / 0.17 / 0.62 | $38,000 / $38,000 / - |
+| **E-DIYBOX** DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent) | $6,500 ($4,000-$11,000) | 3 | 70 | 0.3 | estimate | 1350 | 2 / 7 / 22 | 99.6 / 99.8 | 0.14 / 0.17 / 0.25 | $37,000 / $37,000 / $59,500 |
+| **E-DIYCHAMBER** DIY sealed chamber with glove ports and a ppm O2 analyzer | $11,500 ($8,000-$16,000) | 4 | 120 | 0.3 | estimate + listing | 1350 | 0 / 0 / 0 | 99.7 / 99.9 | 0.16 / 0.20 / 0.27 | $42,500 / $42,500 / $65,000 |
+| **E-SSGLOVEBOX** Stainless purge glovebox, no purifier (Cleatech 2800-2-B class, 30 x 24 x 26 in) + purge controller + O2 monitor, laser-window retrofit, interlocked glove-port caps | $10,000 ($7,500-$14,000) | 4 | 50 | 0.3 | listing + estimate | 900 | 5 / 12 / 22 | 99.7 / 99.9 | 0.16 / 0.20 / 0.27 | $40,500 / $40,500 / $63,500 |
+| **E-GLOVEBOX** Commercial inert glovebox with purifier (< 10 ppm O2), laser-window retrofit | $35,000 ($23,500-$60,000) | 8 | 40 | 0.5 | listing (low); estimate | 900 | 3 / 0 / 20 | 99.8 / 99.9 | 0.15 / 0.20 / 0.25 | $68,000 / $68,000 / $91,000 |
+| **E-ROBOTCELL** Class 1 walk-in robot cell (laser-rated walls, roof, interlocked door) | $20,000 ($11,500-$40,000) | 4 | 50 | 0.3 | listing (low); estimate | 416 | 0 / 0 / 0 | 99.3 / 98.7 | 0.47 / 0.82 / 0.47 | $76,500 / - / $84,000 |
 <!-- END area-enclosure -->
 
 ## Cooling
@@ -167,9 +168,9 @@ How to read the tables:
 <!-- BEGIN area-cooling -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **C-NONE** None / air | $0 ($0-$0) | 0 | 0 | 0 | nan | 28 | 14 / 6 / 0 | 99.8 / 99.5 | 0.14 / 0.40 / - | $36,000 / $36,000 / - |
-| **C-PHX** Brazed-plate heat-exchanger loop on building chilled water (no chiller) | $5,000 ($4,000-$5,500) | 4 | 24 | 0.15 | estimate (PR 294) | 3942 | 1 / 3 / 23 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $41,000 / $41,000 / $61,000 |
-| **C-RAD** Closed-loop torch cooler with air radiator (no compressor) | $600 ($449-$1,000) | 1 | 4 | 0.3 | listing | 1082 | 4 / 14 / 28 | 99.8 / 99.9 | 0.14 / 0.17 / 0.27 | $37,500 / $37,500 / $56,000 |
+| **C-NONE** None / air | $0 ($0-$0) | 0 | 0 | 0 | nan | 36 | 21 / 11 / 0 | 99.8 / 99.5 | 0.14 / 0.40 / - | $36,000 / $36,000 / - |
+| **C-PHX** Brazed-plate heat-exchanger loop on building chilled water (no chiller) | $5,000 ($4,000-$5,500) | 4 | 24 | 0.15 | estimate (PR 294) | 4006 | 1 / 2 / 40 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $41,000 / $41,000 / $64,000 |
+| **C-RAD** Closed-loop torch cooler with air radiator (no compressor) | $600 ($449-$1,000) | 1 | 4 | 0.3 | listing | 1146 | 6 / 37 / 30 | 99.8 / 99.9 | 0.14 / 0.17 / 0.33 | $36,500 / $36,500 / $59,500 |
 <!-- END area-cooling -->
 
 ## Safety and controls
@@ -183,10 +184,10 @@ interlocked cell) for the UR12e. Costs are from the safety worker's `custom-ded/
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **S-NONE** No safety package (shown so the gate's failure is on record) | $0 ($0-$0) | 0 | 0 | 0 | nan | 0 | 0 / 0 / 0 | - / - | - / - / - | - / - / - |
-| **S-ARC** Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks | $5,000 ($3,000-$7,000) | 2 | 12 | 0 | estimate + listing | 442 | 19 / 23 / 10 | 99.8 / 99.9 | 0.14 / 0.17 / 0.57 | $36,000 / $36,000 / $79,500 |
-| **S-LASER** Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP | $11,000 ($6,500-$15,000) | 2 | 30 | 0 | estimate + listing | 4160 | 0 / 0 / 41 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $53,500 / $73,500 / $56,000 |
-| **S-ARC-ROBOT** Arc basics + robot guarding (safety scanner tied to the UR12e and the arc stop) | $9,500 ($6,000-$13,000) | 2 | 24 | 0 | estimate + listing | 34 | 0 / 0 / 0 | 99.5 / 99.5 | 0.26 / 0.34 / 0.70 | $41,000 / $41,000 / - |
-| **S-LASER-ROBOT** Laser Class 1 kit + robot guarding | $15,500 ($9,500-$21,000) | 2 | 42 | 0 | estimate + listing | 416 | 0 / 0 / 0 | 99.3 / 98.7 | 0.47 / 0.82 / 0.47 | $73,000 / - / $82,500 |
+| **S-ARC** Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks | $5,000 ($3,000-$7,000) | 2 | 12 | 0 | estimate + listing | 544 | 28 / 50 / 13 | 99.8 / 99.9 | 0.14 / 0.17 / 0.57 | $36,000 / $36,000 / $79,500 |
+| **S-LASER** Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP | $11,000 ($6,500-$15,000) | 2 | 30 | 0 | estimate + listing | 4160 | 0 / 0 / 57 | 99.8 / 99.9 | 0.25 / 0.41 / 0.25 | $56,500 / $72,500 / $59,500 |
+| **S-ARC-ROBOT** Arc basics + robot guarding (safety scanner tied to the UR12e and the arc stop) | $9,500 ($6,000-$13,000) | 2 | 24 | 0 | estimate + listing | 68 | 0 / 0 / 0 | 99.6 / 99.8 | 0.23 / 0.26 / 0.67 | $41,000 / $41,000 / - |
+| **S-LASER-ROBOT** Laser Class 1 kit + robot guarding | $15,500 ($9,500-$21,000) | 2 | 42 | 0 | estimate + listing | 416 | 0 / 0 / 0 | 99.3 / 98.7 | 0.47 / 0.82 / 0.47 | $76,500 / - / $84,000 |
 <!-- END area-safety -->
 
 ## Preheat
@@ -197,6 +198,6 @@ interlocked cell) for the UR12e. Costs are from the safety worker's `custom-ded/
 <!-- BEGIN area-preheat -->
 | Option | Cost, expected (low-high) | Lead, weeks | Build h | Wall kW | Status | Safe configs | On fronts, goal 1 / 2 / 3 | Best density, goal 1 / 2 | Least risk, goal 1 / 2 / 3 | Cheapest dense config, goal 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **P-NONE** No substrate preheat | $0 ($0-$0) | 0 | 0 | 0 | nan | 2526 | 10 / 21 / 34 | 99.8 / 99.9 | 0.18 / 0.17 / 0.25 | $36,000 / $36,000 / $56,000 |
-| **P-HEAT400** 400 C heater plate (cartridge heaters, steel plate, PID, insulation) | $1,500 ($400-$2,000) | 2 | 12 | 1.2 | listing + estimate | 2526 | 9 / 2 / 17 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $39,500 / $39,500 / $59,500 |
+| **P-NONE** No substrate preheat | $0 ($0-$0) | 0 | 0 | 0 | nan | 2594 | 13 / 37 / 47 | 99.8 / 99.9 | 0.18 / 0.17 / 0.25 | $36,000 / $36,000 / $59,500 |
+| **P-HEAT400** 400 C heater plate (cartridge heaters, steel plate, PID, insulation) | $1,500 ($400-$2,000) | 2 | 12 | 1.2 | listing + estimate | 2594 | 15 / 13 / 23 | 99.8 / 99.9 | 0.14 / 0.17 / 0.25 | $38,500 / $38,500 / $61,000 |
 <!-- END area-preheat -->
