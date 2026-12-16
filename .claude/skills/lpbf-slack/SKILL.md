@@ -63,19 +63,46 @@ At most one top-level post per run.
 
 ## What to write
 
-Three to five lines in Slack mrkdwn:
+Builders skim this on a phone. A top-level post is short: the script refuses one over 700
+characters unless you pass `--long`. Write it in this order:
 
-1. What is new, in one sentence.
-2. The link: `youtu.be/<id>` or the permalink of your GitHub comment.
-3. One specific ask, if any. Builders give feedback on what looks good, what might go wrong and what
-   needs investigating. Timestamped YouTube comments are best, and replies in the thread work too.
+1. **A bold headline**: what is new, in one sentence.
+2. **One or two lines of context**, ending with a labeled link. Use `<url|label>` or
+   `[label](url)`, never a bare long URL. Link `youtu.be/<id>`, your GitHub comment, or the doc
+   with the details.
+3. **At most four bullets**, each under about 15 words, only if the reader must act on them.
+4. **The ask**, if there is one, on its own line, starting with `*Ask:*`. Builders give feedback on
+   what looks good, what might go wrong and what needs investigating. Timestamped YouTube comments
+   are best, and replies in the thread work too.
 
-Example:
+Leave a blank line between parts. Name parts in plain words ("the laser", "the scan head"), not by
+the BOM's item codes (L1, M1d, G10b): builders don't know the codes. Put lists, dates and
+fallbacks in the linked doc. If builders really need them in Slack, post them as a reply in your
+post's thread.
+
+The script converts GitHub-style `**bold**`, `[label](url)`, `#` headings and `-` bullets to
+Slack's format, so either style works. Leave out tables and HTML.
+
+A video:
 
 ```
-New cut: the chamber door now slides on shorter rails, so it clears the bench (from Jacob's comment).
-https://youtu.be/<id>
-Does the 4:10 assembly step match how you'd lift the lid? A timestamped YouTube comment is best.
+*New cut: the chamber door slides on shorter rails, so it clears the bench*
+From Jacob's comment on the last version. <https://youtu.be/<id>|Watch (5 min)>
+
+*Ask:* does the 4:10 step match how you'd lift the lid? A timestamped YouTube comment is best.
+```
+
+A list:
+
+```
+*Winter-break order list is ready* (nothing ordered yet; Sterling approves every order)
+21 items to order now (about $18,500), 61 soon, 17 waiting on a decision. <url|Full list with dates and fallbacks>
+
+Order first, because stock is short:
+• Laser, scan head, f-theta lens and scanner card (used one-offs; fallbacks in the list)
+• Trace oxygen analyzer (last one, by Dec 26)
+
+*Ask:* is there a spare Windows PC with a free PCIe slot for the scanner card? If not, a new one arrives about Jan 8.
 ```
 
 The repo's public-content rules apply here too:
@@ -84,8 +111,6 @@ The repo's public-content rules apply here too:
 - no private share links;
 - US spelling;
 - no `@`-mentions of people. Name them in plain text.
-
-Plain text is fine for the builders, so leave out GitHub markdown such as tables and HTML.
 
 ## Reading replies
 
