@@ -56,8 +56,8 @@ The issue doesn't name the shop. If it is another one, the routes stand and only
   3. **MK-02b is turned, not cut flat.** Its flat version is a bonded stack of three layers. Its 0.032 in. spacer
      (0.81 ±0.08 mm) stands in for the turned 0.70 +0.05/0 recess, which drops the window gaskets' squeeze from 25 %
      to 18 % ([`../flat/flat_a.py`](../flat/flat_a.py)). Turned, the recess, bore and spigot come from one chucking.
-  4. **The PEEK base plates (MK-27b/d) are cut on the router.** PEEK is a plastic the routers take, and the laser would
-     char it.
+  4. **The PEEK base plates (MK-27b/d) are cut on the router.** PEEK is a plastic, which the routers take, and the
+     vacuum table holds the 2 mm sheet flat: about 0.6 h each, against 2.4 h on the mill.
   5. **MK-20a and MK-20c are printed**, as the printed study has them.
 - **The flat plates stay at the vendors.** Making the 23 here would add about 75 hours, 49 of them on the mills, to
   save about $850.
@@ -304,3 +304,6 @@ It reads `../fab/out/pieces.json` and `hours.csv`, `../flat/out/hours_flat.csv`,
   MK-31 isn't in `fab/parts.py`.
 - **The sheet-metal fallback was checked only on paper,** against the Titan 25T's published capacity and dies. There
   was no test bend, and no check against the plasma table, whose make isn't known yet.
+- **The specs are the makers' published figures, not read off the shop's machines.** Still to read there: the VF-4's
+  table width (Haas's sites differ) and which rotary it has, the routers' spindles, the Epilog's model and power, the
+  Titan's dies, and whether the Tough 2000 is V1 or V2.
