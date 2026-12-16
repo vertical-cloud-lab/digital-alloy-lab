@@ -84,8 +84,10 @@ jobs and their analysis).
    second session's 2.1 times: on 48 new seeds, with the test fixed in advance, it was 1.4 times
    and its interval spanned 0 (p = 0.23; [A](#a-the-q--8-lead-on-new-seeds-not-confirmed)). So use
    exactly conditioned fantasy models for EIFN batches of 12 or more, where they cost 0.9 to 1.4
-   times as much as MC pending points; for 8 and fewer, MC pending points do about as well for
-   less. (A first rerun of 15 seeds had them 3.4 times lower at q = 4; at 48 seeds that shrank to
+   times as much as MC pending points; at q = 2 and 4, MC pending points do about as well for
+   less. At q = 8 either will do: the fantasy models may keep a smaller lead than first seen (1.7
+   times over all 96 seeds, descriptive only), and MC pending points take 0.67 times their
+   compute. (A first rerun of 15 seeds had them 3.4 times lower at q = 4; at 48 seeds that shrank to
    1.6 times, with an interval spanning no difference.)
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
    samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
