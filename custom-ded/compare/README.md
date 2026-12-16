@@ -53,6 +53,7 @@ with P10-P90.
 | **Machine** | used IPG 400 W single-mode 1070 nm fiber laser, galvo, argon purge box ([pareto][p294pareto]) | 1 kW 1080 nm fiber laser, coaxial 4-jet head, two disc feeders and a small-lot feeder, 300 x 300 x 200 mm gantry in a 0.38 m³ steel argon chamber, 400 °C plate heater ([architecture](../design/architecture.md)); the fast track's powder pick uses 1.5 kW ([fast track](../fast-track/README.md)) | |
 | **Capital cost**, low / expected / high | $60,500 / $75,500 / $92,000 all-in, $85,000 expected with CB 154 facility work ([pareto][p294pareto]); FT-1 alone $48,500-78,000 ([summary][p294ftsum]) | machine with 10 % contingency $26,000 / $53,000 / $171,500; with facility work $28,000 / $58,500 / $184,500 ([BOM totals](../design/out/bom-totals.md), 54 of 75 lines estimates); fast-track powder pick $34,500 / $67,000 / $144,500 with facility and approvals ([fast track](../fast-track/README.md)) | tie on the expected cost; LPBF on certainty |
 | **Time to first part** | first sub-size E8 bars 6.7 working weeks from the order (4.7-15.1) ([pareto][p294pareto]) | first dense wall 27.9 weeks (18.7-48.4) with one student at 20 h a week, 18.6 (11.6-34.8) with two ([fast track](../fast-track/README.md)) | LPBF, about 4x |
+| **Build labor** | FT-1's made pieces take 81-164 shop hours, 44-90 more for FT-1T3; the Pareto pick outsources the machining and assembles with two people ([fast track][p294ft], [pareto][p294pareto]) | 378 build hours for the fast track's powder pick, at 20 h a week of one student ([fast track](../fast-track/README.md)); labor is not costed in CuDED-1's BOM | LPBF |
 | **Density** | FLAIME's density-cube gate is 99.5 % ([project page](../../docs/index.html)); not yet shown on FT-1 | 99.5 % expected for Cu-alloy walls from the published record ([fast track](../fast-track/README.md)) | tie |
 | **Resolution, surface** | 30 µm layers (10 mm in 333 layers, [summary][p294ftsum]); LPBF surface, Ra about 5-15 µm (estimate) | bead about 1-2 mm wide; surface needs machining (estimate) | LPBF |
 | **Size** | Ø40 coupons 10 mm tall; T3 plate 112 x 51 mm with three 104 x 13 mm blanks for sub-size E8 bars ([fast track][p294ft]) | 300 x 300 x 200 mm travel; 15 x 15 x 8 mm pads, walls, repair coupons ([architecture](../design/architecture.md), [throughput](../lab-fit/library_throughput_out.md)) | DED |
@@ -106,22 +107,23 @@ for one machine, 60 for both: estimates). A composition counts as screened once 
 - **Calendar rows:** each machine starts on its sampled first-part date (LPBF 4.7-6.7-15.1 weeks, DED 18.7-27.9-48.4,
   triangular), and the second machine of a pair starts after the first is done.
 
-| Scenario | Compositions a year | on the DED | on the LPBF | $ a composition | People-hours a composition | Atomizer runs a week |
-|---|---|---|---|---|---|---|
-| A. Cu DED alone | 506 (417-550) | 506 | | 72 (61-87) | 3.8 (3.6-4.1) | 0.6 |
-| B. Al LPBF alone | 33 (17-50) | | 33 | 769 (526-1,340) | 28.4 (20.7-48.5) | 2.1 |
-| C. Both, sharing the atomizer, DED interlocked with it | 567 (464-622) | 538 | 24 (12-42) | 102 (85-123) | 4.9 (4.6-5.4) | 2.4 |
-| C2. Both, DED on its own circuit | 570 (472-620) | 540 | 25 (12-42) | 101 (85-122) | 4.9 (4.6-5.4) | 2.4 |
-| A+ / B+. With PR 294's reliability changes | 513 / 38 | | | 79 / 752 | 3.9 / 26.6 | |
-| Bb. LPBF on blended bought powder (sensitivity) | 158 (120-194) | | 158 | 154 (124-195) | 6.8 (6.4-7.3) | 0 |
-| Bh. LPBF, every Al run at the high-yield case (sensitivity) | 38 (21-53) | | 38 | 676 (478-1,106) | 24.8 (18.5-39.9) | 2.1 |
-| C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (370-534) | 402 | 42 (22-62) | 148 (115-189) | 6.4 (5.4-7.4) | 3.4 |
-| First year from the order: DED alone | 170 (79-255) | 170 | | 91 (71-125) | 4.0 (3.7-4.6) | 0.3 |
-| First year from the order: LPBF alone | 27 (14-40) | | 27 | 781 (530-1,389) | 28.4 (20.9-48.7) | 1.7 |
-| First year from the order: LPBF, then DED | 116 (29-204) | 91 | 25 | 255 (161-754) | 9.5 (6.8-25.4) | 1.8 |
-| First year from the order: DED, then LPBF | 179 (79-281) | 175 | 4 | 112 (88-147) | 4.7 (4.1-5.4) | 0.6 |
+| Scenario | Compositions a year | on the DED | on the LPBF | Good atomizer lots a week | Powder used, kg | $ a composition | of which argon | People-hours a composition |
+|---|---|---|---|---|---|---|---|---|
+| A. Cu DED alone | 506 (417-550) | 506 |  | 0.39 | 31.2 | 72 (61-87) | 29 | 3.8 (3.6-4.1) |
+| B. Al LPBF alone | 33 (17-50) |  | 33 (17-50) | 0.79 | 2.8 | 769 (526-1,340) | 372 | 28.4 (20.7-48.5) |
+| C. Both, sharing the atomizer, DED interlocked with it | 567 (464-622) | 538 | 24 (12-42) | 1.03 | 35.3 | 102 (85-123) | 44 | 4.9 (4.6-5.4) |
+| C2. Both, DED on its own circuit | 570 (472-620) | 540 | 25 (12-42) | 1.03 | 35.4 | 101 (85-122) | 44 | 4.9 (4.6-5.4) |
+| A+. Cu DED with PR 294's reliability changes | 513 (469-547) | 513 |  | 0.40 | 32.6 | 79 (68-95) | 33 | 3.9 (3.6-4.2) |
+| B+. Al LPBF with the reliability changes | 38 (19-58) |  | 38 (19-58) | 0.89 | 3.2 | 752 (506-1,298) | 360 | 26.6 (18.9-45.3) |
+| Bb. LPBF on blended bought powder (sensitivity) | 158 (120-194) |  | 158 (120-194) | 0.00 | 4.5 | 154 (124-195) | 105 | 6.8 (6.4-7.3) |
+| Bh. LPBF, every Al run at the high-yield case (sensitivity) | 38 (21-53) |  | 38 (21-53) | 0.77 | 5.5 | 676 (478-1,106) | 338 | 24.8 (18.5-39.9) |
+| C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (370-534) | 402 | 42 (22-62) | 1.40 | 29.8 | 148 (115-189) | 66 | 6.4 (5.4-7.4) |
+| First year from the order: DED alone | 170 (79-255) | 170 |  | 0.17 | 11.6 | 91 (71-125) | 33 | 4.0 (3.7-4.6) |
+| First year from the order: LPBF alone | 27 (14-40) |  | 27 (14-40) | 0.65 | 2.2 | 781 (530-1,389) | 382 | 28.4 (20.9-48.7) |
+| First year from the order: LPBF, then DED | 116 (29-204) | 91 | 25 (12-38) | 0.70 | 8.8 | 255 (161-754) | 115 | 9.5 (6.8-25.4) |
+| First year from the order: DED, then LPBF | 179 (79-281) | 175 | 4 (0-13) | 0.30 | 12.4 | 112 (88-147) | 41 | 4.7 (4.1-5.4) |
 
-Full table with availability, lots, kilograms and days to 40 compositions: [`out/twin_summary.md`](out/twin_summary.md).
+Full table with availability, atomizer runs, charge and days to 40 compositions: [`out/twin_summary.md`](out/twin_summary.md). Powder used is the DED's feed or the LPBF's beds, kg a year (mean).
 Dollars are consumables, argon, bought powder, charge metal and characterization supplies; machines, spares and labor
 are not costed.
 

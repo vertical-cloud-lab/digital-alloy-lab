@@ -724,6 +724,33 @@ def main():
         split.append(f"{k}: atomizer {d['staff_atom'].mean() / tot:.0%}, printing {d['staff_print'].mean() / tot:.0%}, "
                      f"characterization {d['staff_char'].mean() / tot:.0%}, repairs {d['staff_repair'].mean() / tot:.0%}")
     md += ["", "Where the people-hours go (mean): " + "; ".join(split) + "."]
+    # compact table, as in the README
+    short = {"A": "A. Cu DED alone", "B": "B. Al LPBF alone",
+             "C": "C. Both, sharing the atomizer, DED interlocked with it", "C2": "C2. Both, DED on its own circuit",
+             "A+": "A+. Cu DED with PR 294's reliability changes", "B+": "B+. Al LPBF with the reliability changes",
+             "Bb": "Bb. LPBF on blended bought powder (sensitivity)",
+             "Bh": "Bh. LPBF, every Al run at the high-yield case (sensitivity)",
+             "C5": "C5. Both, atomizer up to 5 runs a week (sensitivity)",
+             "Acal": "First year from the order: DED alone", "Bcal": "First year from the order: LPBF alone",
+             "Ccal_L": "First year from the order: LPBF, then DED",
+             "Ccal_D": "First year from the order: DED, then LPBF"}
+
+    def bnd(d, col, fmt="{:,.0f}"):
+        return f"{fmt.format(q(d[col], 50))} ({fmt.format(q(d[col], 10))}-{fmt.format(q(d[col], 90))})"
+
+    md += ["", "## Compact table (as in the README)", "",
+           "| Scenario | Compositions a year | on the DED | on the LPBF | Good atomizer lots a week | Powder used, kg | "
+           "$ a composition | of which argon | People-hours a composition |", "|---|---|---|---|---|---|---|---|---|"]
+    for scen in SCENARIOS:
+        k = scen["key"]
+        if k not in short:
+            continue
+        d = results[k]
+        md.append("| " + " | ".join([
+            short[k], bnd(d, "screened"), f"{q(d['screened_ded'], 50):,.0f}" if scen["ded"] else "",
+            bnd(d, "screened_lpbf") if scen["lpbf"] else "", f"{d['lots_week'].mean():.2f}",
+            f"{d['kg_powder'].mean():.1f}", bnd(d, "usd_per_comp"), f"{q(d['argon_usd_per_comp'], 50):,.0f}",
+            bnd(d, "h_per_comp", "{:.1f}")]) + " |")
     (OUT / "twin_summary.md").write_text("\n".join(md) + "\n")
     # daily medians for the figure and for anyone re-plotting
     daily = {"day": np.arange(1, DAYS + 1)}

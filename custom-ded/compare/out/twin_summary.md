@@ -23,3 +23,21 @@ DED pads a full machine-day at the sampled catchment: 32 (24-39); the lab-fit mo
 LPBF compositions dropped after 3 runs short of 15 g (B, mean a year): 16.1.
 
 Where the people-hours go (mean): A: atomizer 10%, printing 13%, characterization 70%, repairs 6%; B: atomizer 68%, printing 12%, characterization 9%, repairs 11%; C: atomizer 26%, printing 12%, characterization 54%, repairs 8%.
+
+## Compact table (as in the README)
+
+| Scenario | Compositions a year | on the DED | on the LPBF | Good atomizer lots a week | Powder used, kg | $ a composition | of which argon | People-hours a composition |
+|---|---|---|---|---|---|---|---|---|
+| A. Cu DED alone | 506 (417-550) | 506 |  | 0.39 | 31.2 | 72 (61-87) | 29 | 3.8 (3.6-4.1) |
+| B. Al LPBF alone | 33 (17-50) |  | 33 (17-50) | 0.79 | 2.8 | 769 (526-1,340) | 372 | 28.4 (20.7-48.5) |
+| C. Both, sharing the atomizer, DED interlocked with it | 567 (464-622) | 538 | 24 (12-42) | 1.03 | 35.3 | 102 (85-123) | 44 | 4.9 (4.6-5.4) |
+| C2. Both, DED on its own circuit | 570 (472-620) | 540 | 25 (12-42) | 1.03 | 35.4 | 101 (85-122) | 44 | 4.9 (4.6-5.4) |
+| A+. Cu DED with PR 294's reliability changes | 513 (469-547) | 513 |  | 0.40 | 32.6 | 79 (68-95) | 33 | 3.9 (3.6-4.2) |
+| B+. Al LPBF with the reliability changes | 38 (19-58) |  | 38 (19-58) | 0.89 | 3.2 | 752 (506-1,298) | 360 | 26.6 (18.9-45.3) |
+| Bb. LPBF on blended bought powder (sensitivity) | 158 (120-194) |  | 158 (120-194) | 0.00 | 4.5 | 154 (124-195) | 105 | 6.8 (6.4-7.3) |
+| Bh. LPBF, every Al run at the high-yield case (sensitivity) | 38 (21-53) |  | 38 (21-53) | 0.77 | 5.5 | 676 (478-1,106) | 338 | 24.8 (18.5-39.9) |
+| C5. Both, atomizer up to 5 runs a week (sensitivity) | 447 (370-534) | 402 | 42 (22-62) | 1.40 | 29.8 | 148 (115-189) | 66 | 6.4 (5.4-7.4) |
+| First year from the order: DED alone | 170 (79-255) | 170 |  | 0.17 | 11.6 | 91 (71-125) | 33 | 4.0 (3.7-4.6) |
+| First year from the order: LPBF alone | 27 (14-40) |  | 27 (14-40) | 0.65 | 2.2 | 781 (530-1,389) | 382 | 28.4 (20.9-48.7) |
+| First year from the order: LPBF, then DED | 116 (29-204) | 91 | 25 (12-38) | 0.70 | 8.8 | 255 (161-754) | 115 | 9.5 (6.8-25.4) |
+| First year from the order: DED, then LPBF | 179 (79-281) | 175 | 4 (0-13) | 0.30 | 12.4 | 112 (88-147) | 41 | 4.7 (4.1-5.4) |
