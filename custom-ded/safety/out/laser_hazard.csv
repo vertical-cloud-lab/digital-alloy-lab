@@ -35,6 +35,8 @@ IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, flat at 0.3 m",4.883,O
 IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, flat",382.3,W/cm2,for window damage ratings
 IR fiber laser 1070 nm,1070,500.0,"Window OD for Class 1, direct at 0.3 m",4.895,OD,E 393 W/cm2 vs MPE(30 000 s)
 IR fiber laser 1070 nm,1070,500.0,"Irradiance on a window at 0.3 m, direct",393,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,500.0,"Skin NHZ, direct beam, 10 s (narrow head)",6.013,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,500.0,"Skin NHZ, direct beam, 10 s (wide head)",3.608,m,Z136.1 Table 7 MPE
 IR fiber laser 1070 nm,1070,500.0,Fire reach of the direct beam (>= 10 W/cm2),1.881,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,500.0,Fire reach of the direct beam (>= 2 W/cm2),4.205,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,1000.0,"NHZ flat polished Cu mirror, narrow head",116.6,m,R 0.973
@@ -49,6 +51,8 @@ IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, flat at 0.3 m",5.184,
 IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, flat",764.6,W/cm2,for window damage ratings
 IR fiber laser 1070 nm,1070,1000.0,"Window OD for Class 1, direct at 0.3 m",5.196,OD,E 786 W/cm2 vs MPE(30 000 s)
 IR fiber laser 1070 nm,1070,1000.0,"Irradiance on a window at 0.3 m, direct",786,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",8.504,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",5.103,m,Z136.1 Table 7 MPE
 IR fiber laser 1070 nm,1070,1000.0,Fire reach of the direct beam (>= 10 W/cm2),2.66,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,1000.0,Fire reach of the direct beam (>= 2 W/cm2),5.947,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,2000.0,"NHZ flat polished Cu mirror, narrow head",164.9,m,R 0.973
@@ -63,6 +67,8 @@ IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, flat at 0.3 m",5.485,
 IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, flat",1529,W/cm2,for window damage ratings
 IR fiber laser 1070 nm,1070,2000.0,"Window OD for Class 1, direct at 0.3 m",5.497,OD,E 1.57e+03 W/cm2 vs MPE(30 000 s)
 IR fiber laser 1070 nm,1070,2000.0,"Irradiance on a window at 0.3 m, direct",1572,W/cm2,for window damage ratings
+IR fiber laser 1070 nm,1070,2000.0,"Skin NHZ, direct beam, 10 s (narrow head)",12.03,m,Z136.1 Table 7 MPE
+IR fiber laser 1070 nm,1070,2000.0,"Skin NHZ, direct beam, 10 s (wide head)",7.216,m,Z136.1 Table 7 MPE
 IR fiber laser 1070 nm,1070,2000.0,Fire reach of the direct beam (>= 10 W/cm2),3.761,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,2000.0,Fire reach of the direct beam (>= 2 W/cm2),8.41,m,narrow head; estimate
 Blue diode laser 450 nm,450,200.0,"NHZ direct beam from focus, narrow head (0.25 s)",55.91,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
@@ -93,6 +99,8 @@ Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, flat at 0.3 m",5.678,O
 Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, flat",47.6,W/cm2,for window damage ratings
 Blue diode laser 450 nm,450,200.0,"Window OD for Class 1, direct at 0.3 m",5.947,OD,E 88.4 W/cm2 vs MPE(30 000 s)
 Blue diode laser 450 nm,450,200.0,"Irradiance on a window at 0.3 m, direct",88.42,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,200.0,"Skin NHZ, direct beam, 10 s (narrow head)",6.378,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,200.0,"Skin NHZ, direct beam, 10 s (wide head)",3.402,m,Z136.1 Table 7 MPE
 Blue diode laser 450 nm,450,200.0,Fire reach of the direct beam (>= 10 W/cm2),0.8921,m,narrow head; estimate
 Blue diode laser 450 nm,450,200.0,Fire reach of the direct beam (>= 2 W/cm2),1.995,m,narrow head; estimate
 Blue diode laser 450 nm,450,500.0,"NHZ direct beam from focus, narrow head (0.25 s)",88.4,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
@@ -123,6 +131,8 @@ Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, flat at 0.3 m",6.076,O
 Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, flat",119,W/cm2,for window damage ratings
 Blue diode laser 450 nm,450,500.0,"Window OD for Class 1, direct at 0.3 m",6.344,OD,E 221 W/cm2 vs MPE(30 000 s)
 Blue diode laser 450 nm,450,500.0,"Irradiance on a window at 0.3 m, direct",221,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,500.0,"Skin NHZ, direct beam, 10 s (narrow head)",10.08,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,500.0,"Skin NHZ, direct beam, 10 s (wide head)",5.379,m,Z136.1 Table 7 MPE
 Blue diode laser 450 nm,450,500.0,Fire reach of the direct beam (>= 10 W/cm2),1.41,m,narrow head; estimate
 Blue diode laser 450 nm,450,500.0,Fire reach of the direct beam (>= 2 W/cm2),3.154,m,narrow head; estimate
 Blue diode laser 450 nm,450,1000.0,"NHZ direct beam from focus, narrow head (0.25 s)",125,m,"phi 1/e2 0.08 rad, lens-on-laser formula"
@@ -153,6 +163,8 @@ Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, flat at 0.3 m",6.377,
 Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, flat",238,W/cm2,for window damage ratings
 Blue diode laser 450 nm,450,1000.0,"Window OD for Class 1, direct at 0.3 m",6.646,OD,E 442 W/cm2 vs MPE(30 000 s)
 Blue diode laser 450 nm,450,1000.0,"Irradiance on a window at 0.3 m, direct",442.1,W/cm2,for window damage ratings
+Blue diode laser 450 nm,450,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",14.26,m,Z136.1 Table 7 MPE
+Blue diode laser 450 nm,450,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",7.606,m,Z136.1 Table 7 MPE
 Blue diode laser 450 nm,450,1000.0,Fire reach of the direct beam (>= 10 W/cm2),1.995,m,narrow head; estimate
 Blue diode laser 450 nm,450,1000.0,Fire reach of the direct beam (>= 2 W/cm2),4.46,m,narrow head; estimate
 Green disk/fiber laser 515 nm,515,1000.0,"NHZ direct beam from focus, narrow head (0.25 s)",166.7,m,"phi 1/e2 0.06 rad, lens-on-laser formula"
@@ -183,6 +195,8 @@ Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, flat at 0.3 m",
 Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, flat",462.1,W/cm2,for window damage ratings
 Green disk/fiber laser 515 nm,515,1000.0,"Window OD for Class 1, direct at 0.3 m",5.895,OD,E 786 W/cm2 vs MPE(30 000 s)
 Green disk/fiber laser 515 nm,515,1000.0,"Irradiance on a window at 0.3 m, direct",786,W/cm2,for window damage ratings
+Green disk/fiber laser 515 nm,515,1000.0,"Skin NHZ, direct beam, 10 s (narrow head)",19.02,m,Z136.1 Table 7 MPE
+Green disk/fiber laser 515 nm,515,1000.0,"Skin NHZ, direct beam, 10 s (wide head)",11.41,m,Z136.1 Table 7 MPE
 Green disk/fiber laser 515 nm,515,1000.0,Fire reach of the direct beam (>= 10 W/cm2),2.66,m,narrow head; estimate
 Green disk/fiber laser 515 nm,515,1000.0,Fire reach of the direct beam (>= 2 W/cm2),5.947,m,narrow head; estimate
 IR fiber laser 1070 nm,1070,1000.0,"Back reflection into head, flat, tilt 0 deg, defocus 0 mm",972.8,W,screening geometry
