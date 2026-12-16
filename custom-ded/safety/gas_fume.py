@@ -59,18 +59,22 @@ FLOWS_LPM = {                       # continuous argon into the room, L/min
 }
 ACH = (0.0, 2.0, 6.0)               # room air changes per hour of fresh air (0 = HVAC off at night; 6 typical lab)
 
-# Exposure limits in mg/m3 (8 h TWA unless noted)
+# Exposure limits in mg/m3 (8 h TWA unless noted). NIOSH Pocket Guide pages give REL and PEL; OSHA's Occupational
+# Chemical Database pages (osha.gov/chemicaldata/<id>) quote the ACGIH TLV with its year.
 LIMITS = {
     "Cu fume": {"OSHA PEL": 0.1, "NIOSH REL": 0.1, "ACGIH TLV": 0.2,
-                "url": "https://www.cdc.gov/niosh/npg/npgd0151.html"},
-    "Ni (metal, insoluble)": {"OSHA PEL": 1.0, "NIOSH REL": 0.015, "ACGIH TLV": 1.5,
-                              "url": "https://www.cdc.gov/niosh/npg/npgd0445.html"},
+                "url": "https://www.cdc.gov/niosh/npg/npgd0151.html; TLV https://www.osha.gov/chemicaldata/1031"},
+    # ACGIH: elemental Ni 1.5 (inhalable); insoluble inorganic compounds (NiO in fume) 0.2 (inhalable)
+    "Ni (metal, insoluble)": {"OSHA PEL": 1.0, "NIOSH REL": 0.015, "ACGIH TLV": 0.2,
+                              "url": "https://www.cdc.gov/niosh/npg/npgd0445.html; TLV https://www.osha.gov/chemicaldata/509"},
     "Mn fume": {"OSHA PEL": 5.0, "NIOSH REL": 1.0, "ACGIH TLV": 0.02,
-                "url": "https://www.cdc.gov/niosh/npg/npgd0379.html"},
+                "url": "https://www.cdc.gov/niosh/npg/npgd0379.html; TLV https://www.osha.gov/chemicaldata/501"},
+    # Al welding fume: NIOSH REL 5 (npgd0023), no OSHA PEL for the fume (respirable Al dust PEL 5, npgd0022);
+    # ACGIH respirable 1 mg/m3 not confirmed (estimate)
     "Al (welding fume/respirable)": {"OSHA PEL": 5.0, "NIOSH REL": 5.0, "ACGIH TLV": 1.0,
-                                     "url": "https://www.cdc.gov/niosh/npg/npgd0022.html"},
+                                     "url": "https://www.cdc.gov/niosh/npg/npgd0023.html; https://www.cdc.gov/niosh/npg/npgd0022.html"},
     "Fe oxide fume": {"OSHA PEL": 10.0, "NIOSH REL": 5.0, "ACGIH TLV": 5.0,
-                      "url": "https://www.cdc.gov/niosh/npg/npgd0344.html"},
+                      "url": "https://www.cdc.gov/niosh/npg/npgd0344.html; TLV https://www.osha.gov/chemicaldata/206"},
 }
 
 # Alloy compositions, wt % (nominal: C71500, C70600, C95800; copper.org / ASTM nominal values as in the PR 245 survey)
@@ -82,12 +86,21 @@ ALLOYS = {
 }
 MN_ENRICH = 3.0                     # estimate: Mn boils far lower than Cu and Ni, so the fume carries more of it
 
-# Fume formation rate (g/min), low / high, by route. Filled from the literature where found, else estimate.
+# Fume formation rate (g/min), low / high, by route.
+# - GMAW/CMT: Keane et al. 2014, https://doi.org/10.1093/annhyg/meu007 (mild steel): CMT 34.8 mg/min (0.92 mg per g of
+#   wire), pulsed spray 89 mg/min (1.5 mg/g), axial spray 212 mg/min, spray mode up to ~390 mg/min; Castner 1994,
+#   https://www.osti.gov/biblio/115455: steady-current GMAW 0.2-0.8 g/min. No Cu or CuNi wire rate was found, so the
+#   high end is the pulsed-spray steel value x3 (estimate: Cu boils lower than Fe, and Mn and Al enrich the fume).
+# - Laser powder DED: no mass emission rate was found. van Ree et al. 2023, https://doi.org/10.3390/ijerph20136206,
+#   report 1e6-1e9 submicron particles/min (IN718, LENS and LMD); Kugler et al. 2021,
+#   https://doi.org/10.1016/j.sab.2021.106110, 71.7 ug/m3 at the sampling point for 361 W cladding at 5.3 g/min powder.
+#   The rate below is an estimate (0.5-2 % of a 5-15 g/min powder feed ends as fume).
+# - GTAW and PTA: no rate found; estimates, below GMAW (no metal transfer through the arc for TIG).
 FFR_G_MIN = {
     "laser powder DED, 1-2 kW (estimate: 0.5-2 % of a 5-15 g/min powder feed ends as fume)": (0.025, 0.30),
     "GTAW (TIG) wire DED, 150-250 A (estimate)": (0.005, 0.05),
     "PTA powder/wire DED, 100-200 A (estimate)": (0.01, 0.10),
-    "pulsed GMAW / CMT wire DED, 120-200 A (estimate)": (0.05, 0.40),
+    "pulsed GMAW / CMT wire DED, 120-200 A (Keane 2014 steel CMT 0.035; pulsed spray 0.089 x3 for Cu alloys)": (0.035, 0.27),
 }
 MIXING_K = 5.0                      # estimate: room mixing safety factor (3-10 is the usual range for dilution design)
 CAPTURE_V = 0.51                    # m/s = 100 fpm (OSHA 1910.252(c)(3))
@@ -225,6 +238,13 @@ def main() -> None:
               "it. A sealed laser-DED chamber exhausted through a HEPA filter to the building exhaust meets it; an "
               "open arc on a cobot needs an extracting torch plus a hood or a ventilated enclosure.\n")
 
+    room_ft3 = ROOM_M3 / FT3
+    md.append("**OSHA 1910.252(c)(2) for the arc routes.** Mechanical ventilation is required when welding in a space "
+              f"of less than 10,000 ft³ per welder or under a ceiling lower than 16 ft. CB 154 is about {room_ft3:,.0f} ft³ "
+              "with a ~9 ft ceiling, so both triggers apply: 2,000 CFM of general ventilation per welder, unless local "
+              "exhaust hoods or booths per (c)(3) (100 fpm toward the hood at the arc) or airline respirators are "
+              "used. The local-exhaust route is the practical one.\n")
+    add("B1", "CB 154 volume", room_ft3, "ft3", "206 m3; OSHA 1910.252(c)(2) trigger is < 10,000 ft3 per welder")
     md.append("## B2. Capture hood and enclosure airflow\n")
     md.append("| Case | Airflow |")
     md.append("|---|---|")
@@ -234,6 +254,10 @@ def main() -> None:
             md.append(f"| flanged hood, {a * 1e4:.0f} cm² face, arc at {x * 100:.0f} cm, 100 fpm | {q * 2118.88:.0f} CFM "
                       f"({q * 3600:.0f} m³/h) |")
             add("B2", f"flanged hood {a} m2 at {x} m", q * 2118.88, "CFM", "Dalla Valle x 0.75, 100 fpm")
+    for dist_in, cfm, duct in ((5, 150, 3.0), (7, 275, 3.5), (9, 425, 4.5), (11, 600, 5.5)):
+        md.append(f"| OSHA 1910.252(c)(3)(i) table: hood {dist_in - 1}-{dist_in + 1} in from the arc, {duct:g} in duct | "
+                  f"{cfm} CFM |")
+        add("B2", f"OSHA 1910.252(c)(3)(i) hood {dist_in - 1}-{dist_in + 1} in from arc", float(cfm), "CFM", "OSHA table")
     for openings in (0.05, 0.2):
         q = openings * CAPTURE_V
         md.append(f"| ventilated arc enclosure, {openings:g} m² of openings at 100 fpm inflow | {q * 2118.88:.0f} CFM |")
