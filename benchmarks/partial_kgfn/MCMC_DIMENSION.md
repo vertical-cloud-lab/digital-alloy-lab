@@ -901,9 +901,10 @@ Still open:
   or (d)'s lead at 16 holds at 24, and whether it ever atomizes a screened composition once single
   tracks stop paying. Settled by arrays 16443545 ((a), 22 h cap) and 16443546 ((d), 9 h cap),
   running since 2026-12-16 07:55 UTC; `orc/fetch_pkgfn.sh` and `orc/pkgfn_analyze.py` bring them
-  in. Also open there: why each pKGFN step's peak memory grows by about 100 MB on ORC (the
-  resident memory between steps does not), and whether real CALPHAD results are as little worth
-  per dollar as the demo file's synthetic ones.
+  in. Also open there: how far each step's peak memory grows (about 100 MB a step on ORC, in the
+  knowledge-gradient step, whose batched working set likely grows with the training sets; a
+  smaller `--chunk` should bound it), and whether real CALPHAD results are as little worth per dollar as the demo file's
+  synthetic ones.
 - **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
   noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
   narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at

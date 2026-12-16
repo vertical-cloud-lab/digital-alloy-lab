@@ -984,7 +984,12 @@ about 34 MB. Part of the growth is glibc's allocator fragmenting: with
 `MALLOC_MMAP_THRESHOLD_=65536 MALLOC_TRIM_THRESHOLD_=0` a run stayed flat at about 0.5 GB on a
 runner without changing its numbers (six steps), and on ORC its resident memory between steps
 stays at 1.5-2.2 GB. But each step's peak still grows by about 100 MB on ORC (steps 27-35 of the
-second long try), which is not found yet; the long arrays get 64 GB and 16 GB for it. The killed
+second long try), so the long arrays get 64 GB and 16 GB. A probe on a runner (seed 1, 11 steps,
+the peak of each phase reset before it) puts the growth in the knowledge-gradient step: its peak
+rose from 1.06 to 1.57 GB (about 600 to 840 MB above the memory it started from), while the NUTS
+refit added nothing and the refinement a steady 0.33 GB. That step conditions 8 candidates x 8
+fantasies x 8 draws at once and propagates them over the 257 inner points, so its working set
+likely grows with the groups' training sets; a smaller `--chunk` (8 candidates now) should bound it. The killed
 runs' logs carry every step's group, cost and both regrets, so the analysis reads them from
 there; option (a)'s step 0 is EIFN's, identical on all 39 runs with a results file.
 
