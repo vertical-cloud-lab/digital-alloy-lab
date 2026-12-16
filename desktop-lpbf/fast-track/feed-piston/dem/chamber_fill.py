@@ -308,7 +308,7 @@ def post():
         lc = WORK / f"{case}_load"
         if (lc / "meta.json").exists():
             m2 = json.loads((lc / "meta.json").read_text())
-            lid_bottom = m2["lid_from_um"] * 1e-6
+            lid_med0 = float(np.median(d["z"][d["z"] > m2["lid_from_um"] * 1e-6]))
             rows = []
             for s in SIGMAS:
                 fl, fu = lc / f"load_{int(s)}.txt", lc / f"unload_{int(s)}.txt"
@@ -318,26 +318,38 @@ def post():
                 # the loaded layer moves down with the column: measure below its lowest grain's centre less a radius
                 lb_l = float(np.min(dl["z"][dl["type"] == T_LID])) - dem.D50_V / 2
                 lb_u = float(np.min(du["z"][du["type"] == T_LID])) - dem.D50_V / 2
+                # rebound: after unloading, the loaded layer sits higher than it did before any load. Stiff metal
+                # grains can't do that (their stored elastic energy is ~580x smaller than at E 5 MPa), so the
+                # unloaded packing is an artifact of the softened contacts there.
+                lid_up = float(np.median(du["z"][du["type"] == T_LID]) - lid_med0)
                 rows.append(dict(sigma_pa=s, loaded=core(dl, lb_l)[0], unloaded=core(du, lb_u)[0],
-                                 coordination_unloaded=coordination(du)))
+                                 coordination_unloaded=coordination(du), lid_rise_um=lid_up * 1e6,
+                                 rebound=bool(lid_up > dem.D50_V / 2)))
             r["compression"] = rows
             r["load_wall_min"] = m2["wall_s"] / 60
         res[case] = r
-    # map onto depth: a chamber 52 x 30 mm (the T3 concept) and the Ø40's 40 x 30 mm; Janssen k 0.4, wall mu 0.3
+    # map onto depth. Each piston step pushes the column up against the walls' friction (Janssen's passive case), so
+    # powder that starts at depth z sees sigma = rho g lambda (exp(z/lambda) - 1) at the build's first steps, its
+    # largest. Packing there: the under-load curve (settled at zero stress; held at the last point past 1.2 kPa).
+    # What it keeps when the piston brings it up to the lip lies between the settled value (all recovered) and that
+    # (all kept: rearrangement is irreversible and stiff grains store little elastic energy); the DEM's own unloaded
+    # values can't settle it above ~100 Pa (rebound, above). Chambers: the T3 concept 52 x 30 x 85 deep and the
+    # Ø40's 42 x 30 x 25 deep (out/layout.md); Janssen k 0.4, wall mu 0.3.
     rho = dem.RHO
-    depth = np.linspace(0, 0.09, 91)
     maps = {}
     for case, r in res.items():
         if "compression" not in r:
             continue
         s = np.array([0.0] + [row["sigma_pa"] for row in r["compression"]])
-        pu = np.array([r["settled"]["packing"]] + [row["unloaded"] for row in r["compression"]])
-        for name, (a, b) in {"t3_52x30": (52e-3, 30e-3), "d40_40x30": (40e-3, 30e-3)}.items():
+        pl = np.array([r["settled"]["packing"]] + [row["loaded"] for row in r["compression"]])
+        for name, (a, b, deep) in {"t3_52x30": (52e-3, 30e-3, 85e-3), "d40_42x30": (42e-3, 30e-3, 25e-3)}.items():
+            depth = np.linspace(0, deep, 86)
             dh = 4 * a * b / (2 * (a + b))
             rho_b = rho * r["settled"]["packing"]
             sig = janssen_sigma(depth, rho_b, dh, pushed=True)
-            ph = np.interp(sig, s, pu)
-            maps[f"{case}:{name}"] = dict(depth_mm=(depth * 1e3).tolist(), sigma_pa=sig.tolist(), packing=ph.tolist())
+            ph = np.interp(sig, s, pl)
+            maps[f"{case}:{name}"] = dict(depth_mm=(depth * 1e3).tolist(), sigma_pa=sig.tolist(), packing=ph.tolist(),
+                                         settled=r["settled"]["packing"], dh_mm=dh * 1e3)
     res["depth_maps"] = maps
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "fill.json").write_text(json.dumps(res, indent=1, default=float))
@@ -354,12 +366,29 @@ def table(res):
         if not r:
             continue
         comp = {row["sigma_pa"]: row for row in r.get("compression", [])}
-        cells = [f"{comp[s]['unloaded']:.3f} ({comp[s]['loaded']:.3f})" if s in comp else "" for s in SIGMAS]
+        cells = [f"{comp[s]['unloaded']:.3f}{'†' if comp[s].get('rebound') else ''} ({comp[s]['loaded']:.3f})"
+                 if s in comp else "" for s in SIGMAS]
         L_.append(f"| {case} | {r['settled']['packing']:.3f} | {r['settled']['coordination']:.2f} | " +
                   " | ".join(cells) + f" | {r['wall_min'] + r.get('load_wall_min', 0):.0f} |")
     L_.append("")
     L_.append("Cells: packing after unloading from that stress (under it, in brackets). Core of the column: 3 D50 "
-              "above the piston to 3 D50 below the surface or the loaded layer.")
+              "above the piston to 3 D50 below the surface or the loaded layer. †: rebound; on unloading the loaded "
+              "layer rose more than D50/2 above where it sat before any load (the softened 5 MPa contacts give back "
+              "~580x the elastic energy of real AlSi10Mg grains), so that unloaded value is an artifact; read the "
+              "loaded one.")
+    maps = res.get("depth_maps", {})
+    if maps:
+        L_.append("")
+        L_.append("Packing in the chamber at the first piston push (Janssen, pushed: k 0.4, wall mu 0.3), from the "
+                  "under-load curve:")
+        L_.append("")
+        L_.append("| Fill | Chamber | at the top | 1/4 down | 1/2 down | at the piston | stress at the piston (Pa) |")
+        L_.append("|---|---|---:|---:|---:|---:|---:|")
+        for key, m in maps.items():
+            case, name = key.split(":")
+            ph, n = m["packing"], len(m["packing"])
+            L_.append(f"| {case} | {name.replace('_', ' ')} ({m['depth_mm'][-1]:.0f} mm deep) | {ph[0]:.3f} | "
+                      f"{ph[n // 4]:.3f} | {ph[n // 2]:.3f} | {ph[-1]:.3f} | {m['sigma_pa'][-1]:.0f} |")
     for case in ("tapped", "vibrated"):
         if res.get(case, {}).get("history"):
             L_.append("")
@@ -373,15 +402,19 @@ def figures(res):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    cols = {"loose": "#2a6fdb", "tapped": "#e3743a", "vibrated": "#2b9e78"}
+    cols = {"loose": "#257de0", "tapped": "#00b894", "vibrated": "#f2a600"}   # slots 1, 3, 4: orange is the hopper
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
     for case, r in res.items():
         if case == "depth_maps" or "compression" not in r:
             continue
         s = [1.0] + [row["sigma_pa"] for row in r["compression"]]
-        ax[0].plot(s, [r["settled"]["packing"]] + [row["unloaded"] for row in r["compression"]], "o-",
-                   color=cols[case], label=f"{case}, unloaded")
-        ax[0].plot(s[1:], [row["loaded"] for row in r["compression"]], "s--", color=cols[case], alpha=0.6,
+        ok = [True] + [not row.get("rebound") for row in r["compression"]]
+        pu = [r["settled"]["packing"]] + [row["unloaded"] for row in r["compression"]]
+        ax[0].plot([x for x, k in zip(s, ok) if k], [y for y, k in zip(pu, ok) if k], "o-", color=cols[case],
+                   lw=2, ms=8, label=f"{case}, unloaded")
+        ax[0].plot([x for x, k in zip(s, ok) if not k], [y for y, k in zip(pu, ok) if not k], "o", mfc="none",
+                   color=cols[case], ms=8, label=f"{case}, unloaded: rebound artifact")
+        ax[0].plot(s[1:], [row["loaded"] for row in r["compression"]], "s--", color=cols[case], lw=2, ms=8,
                    label=f"{case}, under load")
     ax[0].set_xscale("log")
     ax[0].set_xlabel("consolidation stress (Pa); 1 = none")
@@ -391,16 +424,17 @@ def figures(res):
     ax[0].text(1.1, 1.40 / 2.68 + 0.003, "apparent 1.40 g/cm³ (Kraner 2020)", fontsize=7, color="#666")
     ax[0].text(1.1, 1.50 / 2.68 + 0.003, "tapped 1.50 g/cm³ (Kraner 2020)", fontsize=7, color="#666")
     ax[0].legend(frameon=False, fontsize=7)
+    styles = {"t3_52x30": "-", "d40_42x30": ":"}
     for key, m in res.get("depth_maps", {}).items():
         case, name = key.split(":")
-        if name != "t3_52x30":
-            continue
-        ax[1].plot(m["packing"], m["depth_mm"], color=cols[case], label=f"{case}")
+        lab = {"t3_52x30": "T3 52 x 30", "d40_42x30": "Ø40 42 x 30"}[name]
+        ax[1].plot(m["packing"], m["depth_mm"], styles[name], color=cols[case], lw=2, label=f"{case}, {lab}")
     ax[1].invert_yaxis()
-    ax[1].set_xlabel("packing when that powder reaches the lip")
-    ax[1].set_ylabel("depth in the chamber at the start (mm)")
-    ax[1].set_title("52 x 30 mm chamber, pushed up by the piston (Janssen k 0.4, wall mu 0.3)", fontsize=8)
-    ax[1].legend(frameon=False, fontsize=8)
+    ax[1].set_xlabel("packing under the first piston push")
+    ax[1].set_ylabel("depth below the chamber's surface (mm)")
+    ax[1].set_title("in the chamber (Janssen, pushed: k 0.4, wall mu 0.3); the lip sees between\n"
+                    "this and the settled value, depending on how much compaction the powder keeps", fontsize=8)
+    ax[1].legend(frameon=False, fontsize=7)
     for a in ax:
         a.spines[["top", "right"]].set_visible(False)
         a.grid(True, color="#e7e7e7", lw=0.6)
