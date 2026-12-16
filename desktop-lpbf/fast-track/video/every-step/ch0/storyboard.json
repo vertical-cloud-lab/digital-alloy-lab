@@ -1,0 +1,155 @@
+{
+ "chapter": 0,
+ "title": "How to review this video",
+ "beats": [
+  {
+   "id": "0.0001",
+   "heading": "FT-1, every step",
+   "say": "This is F T one, the fast-track desktop laser powder bed fusion machine, shown one step at a time. Every order, every machined part, every screw, cable, check and service task appears in the order a person or the robot does it.",
+   "visual": {
+    "type": "title",
+    "text": "FT-1, every step",
+    "sub": "From the first order to routine maintenance · for in-depth review by the build team"
+   }
+  },
+  {
+   "id": "0.0002",
+   "section": "How to review",
+   "heading": "Leave a comment at the time you mean",
+   "say": "Work through it one chapter at a time. When something is missing, wrong, or out of order, pause and leave a YouTube comment with the time stamp. That is the feedback this video is for.",
+   "visual": {
+    "type": "list",
+    "title": "Eight chapters",
+    "rows": [
+     {
+      "text": "1  Ordering"
+     },
+     {
+      "text": "2  Making parts"
+     },
+     {
+      "text": "3  Assembly, step by step"
+     },
+     {
+      "text": "4  Wiring and gas"
+     },
+     {
+      "text": "5  Installation in CB 154"
+     },
+     {
+      "text": "6  Testing and commissioning"
+     },
+     {
+      "text": "7  Operation"
+     },
+     {
+      "text": "8  Maintenance and failure recovery"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Format",
+     "v": "one beat per step"
+    },
+    {
+     "k": "Panel",
+     "v": "parts, tools, settings, checks, time"
+    },
+    {
+     "k": "Feedback",
+     "v": "timestamped YouTube comments"
+    }
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "0.0003",
+   "section": "How to review",
+   "heading": "Every number says where it comes from",
+   "say": "Every number on screen carries a label. Source means it was read from a file, a datasheet, a quote or a manual. Model means a script or a model in the repository computed it. Estimate means a judgment or an allowance. Gap means nobody knows yet.",
+   "visual": {
+    "type": "table",
+    "title": "The four labels",
+    "cols": [
+     "Label",
+     "Meaning",
+     "Example"
+    ],
+    "rows": [
+     [
+      "source",
+      "read from a file, datasheet, quote or manual",
+      "laser rated 400 W"
+     ],
+     [
+      "model",
+      "computed by a script or model in the repo",
+      "purge to 100 ppm O2 in 12 min"
+     ],
+     [
+      "estimate",
+      "a judgment, an allowance or a mock value",
+      "6 min to fit the rails"
+     ],
+     [
+      "gap",
+      "not known or not designed yet",
+      "the 208 V circuit"
+     ]
+    ],
+    "tags": [
+     "source",
+     "model",
+     "estimate",
+     "gap"
+    ]
+   },
+   "min_s": 9
+  },
+  {
+   "id": "0.0004",
+   "section": "How to review",
+   "heading": "Gaps are shown, not skipped",
+   "say": "Where the design is not finished, or an answer is still open with someone, the step still appears, with a red gap banner. Those are the places your review helps most.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
+    "caption": "FT-1 in the CAD model"
+   },
+   "facts": [
+    {
+     "k": "Example gap",
+     "v": "the laser's own circuit",
+     "tag": "gap"
+    },
+    {
+     "k": "Who answers",
+     "v": "Physical Facilities"
+    }
+   ],
+   "gap": "Open with Facilities: the laser's 208/240 V, 15 A two-pole circuit"
+  },
+  {
+   "id": "0.0005",
+   "section": "How to review",
+   "heading": "Motion comes from the assembly model",
+   "say": "Where a step moves, the footage comes from the assembly animation of the C A D model, cut to that step.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 30.0,
+    "t1": 36.0,
+    "caption": "From the v4 assembly animation",
+    "crop": "v4"
+   },
+   "facts": [
+    {
+     "k": "Clip",
+     "v": "v4 chapter 2 at 0:30",
+     "tag": "source"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,938 @@
+#!/usr/bin/env python3
+"""The every-step video's shared renderer (issue 476). The storyboard format is in SPEC.md.
+
+    python es.py check N            schema, paths, tags, US spelling, estimated length
+    python es.py preview N [--n 8 | --beats 3.0001,3.0002]   PNG frames to /tmp/es/preview/chN/
+    python es.py tts N              narration, one WAV per sentence, cached under /tmp/es/tts/ (heavy)
+    python es.py render N           /tmp/es/out/chN.mp4, chN.srt, chN.json (heavy)
+    python es.py stitch [N ...]     the chapters joined: /tmp/es/out/every-step.mp4, .srt, chapters.txt
+
+Chapter 0 is the opening (every-step/ch0/). N may be several numbers. --root points at another checkout.
+Narration: Kokoro-82M through kokoro-onnx, voice af_heart (the open local voice of the lab's other narrated
+videos), one passage per sentence so the captions carry each sentence's own time; each chapter's track at -16 LUFS.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REL = Path("desktop-lpbf/fast-track/video/every-step")
+SCR = Path(os.environ.get("ES_SCRATCH", "/tmp/es"))
+W, H, FPS = 1920, 1080, 30
+SR = 24000                                  # Kokoro's rate; 800 samples a frame
+SPF = SR // FPS
+VOICE, SPEED = "af_heart", 1.0
+KOKORO = ("/tmp/kokoro/kokoro-v1.0.onnx", "/tmp/kokoro/voices-v1.0.bin")
+LEAD, TAIL, GAP_S = 0.35, 0.5, 0.22          # silence before, after, and between sentences (s)
+MIN_BEAT = 3.0
+WPS = 2.55                                   # words a second, for the length estimate before TTS
+
+# colors (dark theme)
+BG, PANEL, FG, DIM, ACCENT = "#0d1117", "#161b22", "#e6edf3", "#8b949e", "#338ced"
+TAGC = {"source": "#3fb950", "model": "#58a6ff", "estimate": "#d29922", "gap": "#f85149"}
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+# geometry
+AREA = (40, 120, 1340, 1000)                 # picture area with the panel
+AREA_FULL = (40, 120, 1880, 1000)
+PANEL_BOX = (1370, 120, 1880, 1000)
+GAP_H = 70
+
+# x264 settings shared by every segment, so they join with -c copy
+X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-profile:v", "high",
+        "-level", "4.1", "-g", "300", "-keyint_min", "30", "-sc_threshold", "0", "-r", str(FPS),
+        "-video_track_timescale", "15360", "-threads", "3"]
+
+
+# ----------------------------------------------------------------------------------------------- slots
+@contextlib.contextmanager
+def heavy_slot(label: str = "", slots: int = 2):
+    """At most `slots` heavy jobs at once across every agent and worktree on this runner (flock on /tmp)."""
+    d = SCR / "slots"
+    d.mkdir(parents=True, exist_ok=True)
+    t0, said = time.time(), False
+    while True:
+        for i in range(slots):
+            f = open(d / f"slot{i}.lock", "a+")
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                f.close()
+                continue
+            f.seek(0)
+            f.truncate()
+            f.write(f"{os.getpid()} {label} since {time.strftime('%H:%M:%S', time.gmtime())}\n")
+            f.flush()
+            if said:
+                print(f"[slot] got slot {i} for {label} after {time.time() - t0:.0f} s", file=sys.stderr)
+            try:
+                yield i
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
+                f.close()
+            return
+        if not said:
+            busy = [p.read_text().strip() for p in sorted(d.glob("slot*.lock"))]
+            print(f"[slot] waiting for a heavy slot for {label}; busy: {busy}", file=sys.stderr)
+            said = True
+        time.sleep(4)
+
+
+# ----------------------------------------------------------------------------------------------- paths
+def root_of(args) -> Path:
+    if getattr(args, "root", None):
+        return Path(args.root).resolve()
+    return HERE.parents[3]
+
+
+def chapter_dir(root: Path, n: int) -> Path:
+    return root / REL / f"ch{n}"
+
+
+def load_story(root: Path, n: int) -> dict:
+    p = chapter_dir(root, n) / "storyboard.json"
+    return json.loads(p.read_text())
+
+
+def resolve(root: Path, p: str) -> Path:
+    q = Path(p)
+    return q if q.is_absolute() else root / q
+
+
+# ----------------------------------------------------------------------------------------------- speech
+SAY = {
+    "recoater": "re-coater", "recoaters": "re-coaters", "recoat": "re-coat",
+    "FT-1T3": "F T one T three", "FT-1V": "F T one V", "FT-0": "F T zero", "FT-1": "F T one",
+    "S1": "S one", "S2": "S two", "T3": "T three", "LPBF": "L P B F", "DED": "D E D",
+    "CB 154": "C B one fifty-four", "BYU": "B Y U", "IPG": "I P G", "LSO": "L S O", "EHS": "E H S",
+    "PR": "P R", "CNC": "C N C", "CAM": "cam", "CAD": "cad", "G-code": "G code", "PCard": "P card",
+    "PO": "purchase order", "POs": "purchase orders", "RTC4": "R T C four", "RTC5": "R T C five", "RTC": "R T C",
+    "ftctl": "F T control", "STA": "S T A", "AlSi10Mg": "A L S I ten M G", "316L": "three sixteen L",
+    "6061": "sixty sixty-one", "304": "three oh four", "O2": "oxygen", "O₂": "oxygen", "ppm": "parts per million",
+    "CFD": "C F D", "DEM": "D E M", "FEA": "F E A", "HEPA": "hepa", "PPE": "P P E", "SOP": "S O P",
+    "SOPs": "S O Ps", "PLA": "P L A", "PETG": "P E T G", "ABS": "A B S", "ASA": "A S A", "PTFE": "P T F E",
+    "NPT": "N P T", "KF": "K F", "KF-25": "K F twenty-five", "KF-16": "K F sixteen", "CGA": "C G A",
+    "SHCS": "socket head cap screws", "BHCS": "button head cap screws", "FHCS": "flat head cap screws",
+    "OSH Cut": "Osh Cut", "SendCutSend": "Send Cut Send", "eBay": "e-Bay", "Xometry": "Zometry",
+    "McMaster": "McMaster", "McMaster-Carr": "McMaster Carr", "Digi-Key": "Digi Key", "USB": "U S B",
+    "PC": "P C", "PLC": "P L C", "DC": "D C", "AC": "A C", "GFCI": "G F C I", "UPS": "U P S", "LED": "L E D",
+    "ESD": "E S D", "NC": "N C", "NO": "N O", "TC": "T C", "PID": "P I D", "SSR": "S S R", "DIN": "din",
+    "VFD": "V F D", "UV": "U V", "IR": "I R", "QA": "Q A", "DAL": "D A L", "M²": "M squared",
+    "EDM": "E D M", "Haas": "Haas", "DM-1": "D M one", "VF-4": "V F four", "ST-25Y": "S T twenty-five Y",
+    "H2D": "H two D", "MK4S": "M K four S", "MK3S": "M K three S", "XL": "X L", "CO2": "C O two",
+    "vs": "versus", "e.g.": "for example", "i.e.": "that is", "approx.": "about", "etc.": "and so on",
+}
+UNITS = {  # spoken only right after a number
+    "N·m": "newton meters", "N m": "newton meters", "Nm": "newton meters", "in-lb": "inch pounds",
+    "in·lb": "inch pounds", "ft-lb": "foot pounds", "mm/s": "millimeters per second", "m/s": "meters per second",
+    "L/min": "liters per minute", "SLPM": "standard liters per minute", "cm³/h": "cubic centimeters per hour",
+    "kW": "kilowatts", "mW": "milliwatts", "W": "watts", "kV": "kilovolts", "V": "volts", "mA": "milliamps",
+    "A": "amps", "kHz": "kilohertz", "Hz": "hertz", "µm": "microns", "um": "microns", "mm": "millimeters",
+    "cm": "centimeters", "m": "meters", "km": "kilometers", "kg": "kilograms", "g": "grams", "lb": "pounds",
+    "lbs": "pounds", "psi": "P S I", "psig": "P S I gauge", "bar": "bar", "mbar": "millibar", "kPa": "kilopascals",
+    "MPa": "megapascals", "Pa": "pascals", "s": "seconds", "ms": "milliseconds", "µs": "microseconds",
+    "us": "microseconds", "min": "minutes", "h": "hours", "hr": "hours", "wk": "weeks", "d": "days",
+    "in.": "inches", "in": "inches", "ft": "feet", "K": "kelvin", "L": "liters", "mL": "milliliters",
+    "GB": "gigabytes", "TB": "terabytes", "rpm": "R P M", "AWG": "gauge", "Ω": "ohms", "MΩ": "megohms",
+}
+
+
+def spoken(t: str) -> str:
+    """The text as Kokoro should say it."""
+    t = t.replace("–", " to ").replace("—", ", ").replace("≥", "at least ").replace("≤", "at most ")
+    t = t.replace("≈", "about ").replace("~", "about ").replace("±", " plus or minus ")
+    t = t.replace("°C", " degrees Celsius").replace("°F", " degrees Fahrenheit").replace("°", " degrees")
+    t = t.replace("%", " percent").replace("&", " and ").replace("→", " to ").replace("·", " ")
+    t = re.sub(r"Ø\s?(\d)", r"\1 millimeter diameter ", t) if False else t.replace("Ø", "diameter ")
+    t = re.sub(r"(\d)\s*×\s*(\d)", r"\1 by \2", t).replace("×", " times ")
+    t = re.sub(r"(?<=\d)\s*x\s*(?=\d)", " by ", t)
+    t = t.replace("<", " under ").replace(">", " over ").replace("+", " plus ")
+    NUM = r"(\d{1,3}(?:,\d{3})+|\d+)((?:\.\d+)?)"
+    t = re.sub(r"\$" + NUM + r"\s*k\b", lambda m: f"{m.group(1)}{m.group(2)} thousand dollars", t)
+    t = re.sub(r"\$" + NUM, lambda m: f"{m.group(1)}{m.group(2)} dollars", t)
+    for k in sorted(UNITS, key=len, reverse=True):
+        t = re.sub(r"(?<=\d)\s?" + re.escape(k) + r"(?![\w/·-])", " " + UNITS[k], t)
+    for k in sorted(SAY, key=len, reverse=True):
+        t = re.sub(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", SAY[k], t)
+    t = re.sub(r"\bM(\d+)\b", r"M \1", t)                       # M5 -> M 5
+    t = re.sub(r"(?<=\d)-(?=\d)", " to ", t)                      # 100-1000 -> 100 to 1000
+    t = re.sub(r"(?<=\w)/(?=\w)", " slash ", t)
+    t = t.replace("(", ", ").replace(")", ", ").replace("[", "").replace("]", "").replace('"', "")
+    t = re.sub(r"\s+,", ",", t)
+    t = re.sub(r",\s*,", ",", t)
+    return re.sub(r"\s+", " ", t).strip(" ,")
+
+
+def sentences(text: str) -> list[str]:
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    if not text:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text)
+    out = []
+    for p in parts:
+        p = p.strip()
+        if not p:
+            continue
+        if out and len(p) < 12:              # a stray fragment joins the one before
+            out[-1] = out[-1] + " " + p
+        else:
+            out.append(p)
+    return out
+
+
+def tts_key(s: str) -> str:
+    return hashlib.sha1(f"{VOICE}|{SPEED}|{spoken(s)}".encode()).hexdigest()[:16]
+
+
+def tts_path(s: str) -> Path:
+    return SCR / "tts" / f"{tts_key(s)}.wav"
+
+
+_K: list = []
+
+
+def _kokoro():
+    if not _K:
+        import onnxruntime as ort
+        from kokoro_onnx import Kokoro
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = int(os.environ.get("ES_TTS_THREADS", "3"))
+        so.log_severity_level = 3
+        sess = ort.InferenceSession(KOKORO[0], so, providers=["CPUExecutionProvider"])
+        _K.append(Kokoro.from_session(sess, KOKORO[1]))
+    return _K[0]
+
+
+def _level(y):
+    import numpy as np
+    y = y.astype(np.float32)
+    y = y - float(y.mean())
+    rms = float(np.sqrt((y ** 2).mean())) or 1e-9
+    g = min(0.075 / rms, 0.89 / (float(np.abs(y).max()) or 1e-9))
+    return y * g
+
+
+def _trim(y, thr=0.004, pad=0.06):
+    import numpy as np
+    idx = np.flatnonzero(np.abs(y) > thr)
+    if idx.size == 0:
+        return y
+    a = max(0, idx[0] - int(pad * SR))
+    b = min(len(y), idx[-1] + int(pad * SR))
+    return y[a:b]
+
+
+def synth(s: str):
+    import numpy as np
+    import soundfile as sf
+    p = tts_path(s)
+    if p.exists():
+        y, _ = sf.read(p, dtype="float32")
+        return y
+    y, sr = _kokoro().create(spoken(s), voice=VOICE, speed=SPEED, lang="en-us")
+    assert sr == SR, sr
+    y = _level(_trim(np.asarray(y, dtype=np.float32)))
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp.wav")
+    sf.write(tmp, y, SR, subtype="PCM_16")
+    tmp.replace(p)
+    return y
+
+
+def sent_dur(s: str) -> float | None:
+    import soundfile as sf
+    p = tts_path(s)
+    if not p.exists():
+        return None
+    i = sf.info(p)
+    return i.frames / i.samplerate
+
+
+# ----------------------------------------------------------------------------------------------- timing
+def beat_plan(root: Path, b: dict, need_audio: bool) -> dict:
+    """Sentence offsets and the beat's length in frames."""
+    ss = sentences(b.get("say", ""))
+    t, cues = LEAD, []
+    for s in ss:
+        d = sent_dur(s)
+        if d is None:
+            if need_audio:
+                raise SystemExit(f"no narration for beat {b['id']}: run `es.py tts` first")
+            d = len(s.split()) / WPS
+        cues.append((t, d, s))
+        t += d + GAP_S
+    speech_end = (t - GAP_S + TAIL) if ss else 0.0
+    d = max(speech_end, float(b.get("min_s", 0) or 0), MIN_BEAT)
+    v = b.get("visual", {})
+    if v.get("type") == "clip":
+        cl = (float(v.get("t1", 0)) - float(v.get("t0", 0))) / float(v.get("speed", 1.0) or 1.0)
+        d = max(d, cl + 0.3)
+    n = int(math.ceil(d * FPS))
+    return {"cues": cues, "frames": n, "dur": n / FPS}
+
+
+# ----------------------------------------------------------------------------------------------- drawing
+_FC: dict = {}
+
+
+def font(size: int, bold=False):
+    from PIL import ImageFont
+    k = (size, bold)
+    if k not in _FC:
+        _FC[k] = ImageFont.truetype(FONTB if bold else FONT, size)
+    return _FC[k]
+
+
+def text_w(d, s, f):
+    return d.textlength(s, font=f)
+
+
+def wrap(d, s: str, f, max_w: float) -> list[str]:
+    words, lines, cur = str(s).split(), [], ""
+    for w_ in words:
+        trial = (cur + " " + w_).strip()
+        if text_w(d, trial, f) <= max_w or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines or [""]
+
+
+def fit(d, s: str, max_w: float, size: int, min_size: int, max_lines: int, bold=False):
+    """(font, lines) with the largest size at which s wraps into max_lines; ellipsis at the smallest."""
+    for sz in range(size, min_size - 1, -2):
+        f = font(sz, bold)
+        ls = wrap(d, s, f, max_w)
+        if len(ls) <= max_lines:
+            return f, ls
+    f = font(min_size, bold)
+    ls = wrap(d, s, f, max_w)[:max_lines]
+    while ls and text_w(d, ls[-1] + "…", f) > max_w and len(ls[-1]) > 1:
+        ls[-1] = ls[-1][:-1]
+    ls[-1] = ls[-1].rstrip() + "…"
+    return f, ls
+
+
+def tag_word(tag: str) -> str:
+    return {"source": "source", "model": "model", "estimate": "estimate", "gap": "gap"}.get(tag or "", "")
+
+
+def draw_header(d, story: dict, b: dict):
+    ch = story.get("chapter")
+    label = f"{ch}  {story.get('title', '')}" if ch else story.get("title", "")
+    if b.get("section"):
+        label += "   ·   " + b["section"]
+    d.text((40, 16), label, font=font(26), fill=DIM)
+    f, ls = fit(d, b.get("heading", ""), 1840, 46, 30, 1, bold=True)
+    d.text((40, 52), ls[0], font=f, fill=FG)
+    d.line((40, 110, 1880, 110), fill="#30363d", width=2)
+
+
+def draw_panel(d, facts: list[dict]):
+    x0, y0, x1, y1 = PANEL_BOX
+    d.rounded_rectangle(PANEL_BOX, radius=14, fill=PANEL)
+    rows = facts[:6]
+    if not rows:
+        return
+    slot = (y1 - y0 - 20) / max(len(rows), 4)
+    y = y0 + 16
+    for r in rows:
+        k, v, tg = str(r.get("k", "")), str(r.get("v", "")), r.get("tag", "")
+        d.text((x0 + 22, y), k, font=font(24), fill=DIM)
+        if tg:
+            tw = tag_word(tg)
+            ft = font(22, True)
+            d.text((x1 - 22 - text_w(d, tw, ft), y + 1), tw, font=ft, fill=TAGC.get(tg, DIM))
+        nl = 3 if slot >= 140 else 2
+        f, ls = fit(d, v, x1 - x0 - 44, 34, 24, nl)
+        yy = y + 32
+        for ln in ls:
+            d.text((x0 + 22, yy), ln, font=f, fill=FG)
+            yy += f.size + 6
+        y += slot
+
+
+def draw_gap(d, text: str, area):
+    x0, _, x1, y1 = area
+    box = (x0, y1 - GAP_H, x1, y1)
+    d.rectangle(box, fill="#3d1414", outline=TAGC["gap"], width=3)
+    lab = "GAP"
+    fl = font(30, True)
+    d.text((x0 + 18, y1 - GAP_H + 17), lab, font=fl, fill=TAGC["gap"])
+    f, ls = fit(d, text, x1 - x0 - 120, 30, 22, 1)
+    d.text((x0 + 100, y1 - GAP_H + 17 + (30 - f.size) // 2), ls[0], font=f, fill=FG)
+
+
+def draw_title(d, v: dict, story: dict):
+    ch = story.get("chapter")
+    if ch:
+        f = font(54, True)
+        s = f"Chapter {ch}"
+        d.text(((W - text_w(d, s, f)) / 2, 300), s, font=f, fill=ACCENT)
+    f, ls = fit(d, v.get("text", ""), 1700, 84, 48, 2, bold=True)
+    y = 400
+    for ln in ls:
+        d.text(((W - text_w(d, ln, f)) / 2, y), ln, font=f, fill=FG)
+        y += f.size + 16
+    if v.get("sub"):
+        f2, ls2 = fit(d, v["sub"], 1600, 40, 28, 3)
+        y += 30
+        for ln in ls2:
+            d.text(((W - text_w(d, ln, f2)) / 2, y), ln, font=f2, fill=DIM)
+            y += f2.size + 10
+
+
+def draw_list(d, v: dict, area):
+    x0, y0, x1, y1 = area
+    y = y0 + 10
+    if v.get("title"):
+        f, ls = fit(d, v["title"], x1 - x0, 38, 28, 1, bold=True)
+        d.text((x0, y), ls[0], font=f, fill=FG)
+        y += f.size + 24
+    rows = v.get("rows", [])[:9]
+    if not rows:
+        return
+    avail = (y1 - 10) - y
+    slot = min(avail / len(rows), 120)
+    tagw = 150 if any(r.get("tag") for r in rows) else 0
+    valw = 0
+    fv = font(32)
+    for r in rows:
+        if r.get("value"):
+            valw = max(valw, min(text_w(d, str(r["value"]), fv), (x1 - x0) * 0.42))
+    for i, r in enumerate(rows):
+        if i % 2 == 0:
+            d.rectangle((x0 - 10, y - 6, x1 + 10 if x1 < 1800 else x1, y + slot - 10), fill="#11161d")
+        tw = x1 - x0 - valw - tagw - 30
+        f, ls = fit(d, str(r.get("text", "")), tw, 34, 22, 2 if slot >= 84 else 1)
+        yy = y + max(0, (slot - 16 - len(ls) * (f.size + 6)) / 2)
+        for ln in ls:
+            d.text((x0 + 8, yy), ln, font=f, fill=FG)
+            yy += f.size + 6
+        if r.get("value"):
+            fvv, lv = fit(d, str(r["value"]), valw, 32, 22, 1)
+            d.text((x1 - tagw - 10 - text_w(d, lv[0], fvv), y + (slot - 16 - fvv.size) / 2), lv[0], font=fvv,
+                   fill=FG)
+        if r.get("tag"):
+            ft = font(22, True)
+            tw_ = tag_word(r["tag"])
+            d.text((x1 - text_w(d, tw_, ft), y + (slot - 16 - 22) / 2 + 2), tw_, font=ft,
+                   fill=TAGC.get(r["tag"], DIM))
+        y += slot
+
+
+def draw_table(d, v: dict, area):
+    x0, y0, x1, y1 = area
+    y = y0 + 10
+    if v.get("title"):
+        f, ls = fit(d, v["title"], x1 - x0, 38, 28, 1, bold=True)
+        d.text((x0, y), ls[0], font=f, fill=FG)
+        y += f.size + 22
+    cols = [str(c) for c in v.get("cols", [])]
+    rows = [[str(c) for c in r] for r in v.get("rows", [])[:10]]
+    tags = list(v.get("tags") or [])
+    if not cols and rows:
+        cols = [""] * len(rows[0])
+    ncol = len(cols)
+    tagw = 140 if any(tags) else 0
+    tot = x1 - x0 - tagw
+    # column widths from content length (header counts a little)
+    lens = []
+    for j in range(ncol):
+        m = max([len(cols[j]) * 0.7] + [len(r[j]) if j < len(r) else 0 for r in rows] + [4])
+        lens.append(min(m, 60))
+    s = sum(lens)
+    widths = [tot * l_ / s for l_ in lens]
+    fh = font(26, True)
+    xx = x0
+    for j, c in enumerate(cols):
+        _, ls = fit(d, c, widths[j] - 16, 26, 18, 1, bold=True)
+        d.text((xx + 6, y), ls[0], font=fh, fill=DIM)
+        xx += widths[j]
+    y += 44
+    d.line((x0, y - 8, x1, y - 8), fill="#30363d", width=2)
+    if not rows:
+        return
+    slot = min(((y1 - 10) - y) / len(rows), 96)
+    nl = 2 if slot >= 76 else 1
+    for i, r in enumerate(rows):
+        if i % 2 == 0:
+            d.rectangle((x0 - 6, y - 4, x1 + 6, y + slot - 8), fill="#11161d")
+        xx = x0
+        for j in range(ncol):
+            cell = r[j] if j < len(r) else ""
+            f, ls = fit(d, cell, widths[j] - 16, 30, 18, nl)
+            yy = y + max(0, (slot - 12 - len(ls) * (f.size + 4)) / 2)
+            for ln in ls:
+                d.text((xx + 6, yy), ln, font=f, fill=FG)
+                yy += f.size + 4
+            xx += widths[j]
+        if i < len(tags) and tags[i]:
+            ft = font(22, True)
+            tw_ = tag_word(tags[i])
+            d.text((x1 - text_w(d, tw_, ft), y + (slot - 12 - 22) / 2), tw_, font=ft, fill=TAGC.get(tags[i], DIM))
+        y += slot
+
+
+def paste_fit(img, src, area, caption: str = ""):
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = area
+    ch = 44 if caption else 0
+    aw, ah = x1 - x0, y1 - y0 - ch
+    sw, sh = src.size
+    k = min(aw / sw, ah / sh)
+    nw, nh = max(1, int(sw * k)), max(1, int(sh * k))
+    if (nw, nh) != (sw, sh):
+        src = src.resize((nw, nh), Image.LANCZOS)
+    px, py = x0 + (aw - nw) // 2, y0 + (ah - nh) // 2
+    if src.mode == "RGBA":
+        img.paste(src, (px, py), src)
+    else:
+        img.paste(src.convert("RGB"), (px, py))
+    if caption:
+        d = ImageDraw.Draw(img)
+        f, ls = fit(d, caption, aw, 28, 20, 1)
+        d.text((x0 + (aw - text_w(d, ls[0], f)) / 2, y1 - ch + 8), ls[0], font=f, fill=DIM)
+    return (px, py, nw, nh)
+
+
+CROPS = {"v4": (0, 0, 960, 720)}          # v4's 720p chapters: the 3D view, without v4's own side panel
+
+
+def clip_crop(root: Path, v: dict):
+    c = v.get("crop")
+    if not c:
+        return None
+    if isinstance(c, str):
+        c = CROPS[c]
+    return tuple(int(x) for x in c)
+
+
+def clip_geom(root: Path, v: dict, area):
+    """Where a clip goes: (x, y, w, h), even sizes, fitted into the picture area."""
+    x0, y0, x1, y1 = area
+    ch = 44 if v.get("caption") else 0
+    aw, ah = x1 - x0, y1 - y0 - ch
+    c = clip_crop(root, v)
+    sw, sh = (c[2], c[3]) if c else probe_size(resolve(root, v["path"]))
+    k = min(aw / sw, ah / sh)
+    nw, nh = int(sw * k) // 2 * 2, int(sh * k) // 2 * 2
+    return (x0 + (aw - nw) // 2, y0 + (ah - nh) // 2, nw, nh)
+
+
+_PS: dict = {}
+
+
+def probe_size(p: Path):
+    if p not in _PS:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=width,height", "-of", "csv=p=0", str(p)], capture_output=True, text=True)
+        w_, h_ = out.stdout.strip().split("\n")[0].split(",")[:2]
+        _PS[p] = (int(w_), int(h_))
+    return _PS[p]
+
+
+def compose(root: Path, story: dict, b: dict, clip_frame: Path | None = None):
+    """The beat's still (for a clip: its background, and the clip's place)."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    v = b.get("visual") or {}
+    t = v.get("type", "title")
+    if t == "title":
+        draw_title(d, v, story)
+        if b.get("gap"):
+            draw_gap(d, b["gap"], AREA_FULL)
+        return img, None
+    draw_header(d, story, b)
+    full = bool(v.get("full")) or not b.get("facts")
+    area = AREA_FULL if full else AREA
+    if not full:
+        draw_panel(d, b.get("facts", []))
+    gap_area = area
+    if b.get("gap"):
+        area = (area[0], area[1], area[2], area[3] - GAP_H - 12)
+    place = None
+    if t == "image":
+        src = Image.open(resolve(root, v["path"]))
+        src.load()
+        paste_fit(img, src, area, v.get("caption", ""))
+    elif t == "list":
+        draw_list(d, v, area)
+    elif t == "table":
+        draw_table(d, v, area)
+    elif t == "clip":
+        place = clip_geom(root, v, area)
+        x, y, w_, h_ = place
+        d.rectangle((x, y, x + w_ - 1, y + h_ - 1), fill="#000000")
+        if clip_frame is not None and clip_frame.exists():
+            fr = Image.open(clip_frame).convert("RGB")
+            c = clip_crop(root, v)
+            if c:
+                fr = fr.crop((c[0], c[1], c[0] + c[2], c[1] + c[3]))
+            fr = fr.resize((w_, h_), Image.LANCZOS)
+            img.paste(fr, (x, y))
+        if v.get("caption"):
+            f, ls = fit(d, v["caption"], area[2] - area[0], 28, 20, 1)
+            d.text((area[0] + (area[2] - area[0] - text_w(d, ls[0], f)) / 2, area[3] - 36), ls[0], font=f,
+                   fill=DIM)
+    if b.get("gap"):
+        draw_gap(d, b["gap"], gap_area)
+    return img, place
+
+
+# ----------------------------------------------------------------------------------------------- check
+UK = r"\b(colou?rs?|colour\w*|alumini?um|fibre\w*|centre\w*|grey\w*|modelling|modelled|licence|organis\w+|optimis\w+|" \
+     r"analys(e|ed|ing)|behaviour\w*|labelled|labelling|travelled|metre\w*|litre\w*|neighbour\w*|favour\w*)\b"
+
+
+def check(root: Path, n: int, quiet=False) -> dict:
+    story = load_story(root, n)
+    probs, warns = [], []
+    ids = set()
+    tot_est = 0.0
+    words = 0
+    for i, b in enumerate(story.get("beats", [])):
+        bid = b.get("id", f"#{i}")
+        if not re.fullmatch(rf"{n}\.\d{{3,5}}", str(bid)):
+            warns.append(f"{bid}: id is not '{n}.NNNN'")
+        if bid in ids:
+            probs.append(f"{bid}: duplicate id")
+        ids.add(bid)
+        v = b.get("visual") or {}
+        t = v.get("type")
+        if t not in {"title", "image", "list", "table", "clip"}:
+            probs.append(f"{bid}: visual type {t!r}")
+        if t in {"image", "clip"}:
+            p = resolve(root, v.get("path", ""))
+            if not p.exists():
+                probs.append(f"{bid}: missing {v.get('path')}")
+        if t == "clip" and not (float(v.get("t1", 0)) > float(v.get("t0", 0))):
+            probs.append(f"{bid}: clip needs t1 > t0")
+        if t == "list" and len(v.get("rows", [])) > 9:
+            probs.append(f"{bid}: list has {len(v['rows'])} rows (max 9)")
+        if t == "table" and len(v.get("rows", [])) > 10:
+            probs.append(f"{bid}: table has {len(v['rows'])} rows (max 10)")
+        if t != "title" and not b.get("heading"):
+            warns.append(f"{bid}: no heading")
+        if len(b.get("heading", "")) > 60:
+            warns.append(f"{bid}: heading over 60 characters")
+        facts = b.get("facts", []) or []
+        if len(facts) > 6:
+            probs.append(f"{bid}: {len(facts)} facts (max 6)")
+        for f in facts:
+            if f.get("tag") and f["tag"] not in TAGC:
+                probs.append(f"{bid}: tag {f['tag']!r}")
+            if re.search(r"\d", str(f.get("v", ""))) and not f.get("tag"):
+                warns.append(f"{bid}: '{f.get('k')}: {f.get('v')}' has a number but no tag")
+        for r in (v.get("rows") or []) if t == "list" else []:
+            if r.get("tag") and r["tag"] not in TAGC:
+                probs.append(f"{bid}: row tag {r['tag']!r}")
+        say = b.get("say", "") or ""
+        if re.search(r"https?://|www\.", say):
+            probs.append(f"{bid}: URL in narration")
+        alltext = json.dumps(b, ensure_ascii=False)
+        for m in re.finditer(UK, alltext, flags=re.I):
+            w_ = m.group(0)
+            if w_.lower() in {"color", "colors"}:
+                continue
+            warns.append(f"{bid}: UK spelling? '{w_}'")
+        words += len(say.split())
+        tot_est += beat_plan(root, b, need_audio=False)["dur"]
+    res = {"chapter": n, "beats": len(story.get("beats", [])), "words": words,
+           "est_minutes": round(tot_est / 60, 1), "problems": probs, "warnings": warns}
+    if not quiet:
+        print(f"ch{n}: {res['beats']} beats, {words} words of narration, about {res['est_minutes']} min")
+        for p in probs:
+            print("  PROBLEM", p)
+        for w_ in warns[:60]:
+            print("  warn", w_)
+        if len(warns) > 60:
+            print(f"  ... {len(warns) - 60} more warnings")
+    return res
+
+
+# ----------------------------------------------------------------------------------------------- preview
+def preview(root: Path, n: int, k: int, beats: list[str] | None):
+    story = load_story(root, n)
+    bs = story["beats"]
+    if beats:
+        sel = [b for b in bs if b["id"] in set(beats)]
+    else:
+        idx = sorted({round(i * (len(bs) - 1) / max(k - 1, 1)) for i in range(min(k, len(bs)))})
+        sel = [bs[i] for i in idx]
+    out = SCR / "preview" / f"ch{n}"
+    out.mkdir(parents=True, exist_ok=True)
+    for b in sel:
+        cf = None
+        v = b.get("visual") or {}
+        if v.get("type") == "clip":
+            cf = out / f"{b['id']}-clip.png"
+            t = float(v.get("t0", 0)) + min(1.0, (float(v.get("t1", 1)) - float(v.get("t0", 0))) / 2)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", str(resolve(root, v["path"])),
+                            "-frames:v", "1", str(cf)], check=False)
+        img, _ = compose(root, story, b, cf)
+        p = out / f"{b['id']}.png"
+        img.save(p)
+        print(p)
+
+
+# ----------------------------------------------------------------------------------------------- tts
+def tts(root: Path, n: int):
+    story = load_story(root, n)
+    todo = []
+    for b in story["beats"]:
+        for s in sentences(b.get("say", "")):
+            if not tts_path(s).exists() and s not in todo:
+                todo.append(s)
+    print(f"ch{n}: {len(todo)} sentences to synthesize")
+    if not todo:
+        return
+    with heavy_slot(f"ch{n} tts"):
+        t0 = time.time()
+        for i, s in enumerate(todo):
+            synth(s)
+            if i % 25 == 0:
+                print(f"  {i + 1}/{len(todo)}  {time.time() - t0:.0f} s", flush=True)
+    print(f"ch{n}: narration done in {time.time() - t0:.0f} s")
+
+
+# ----------------------------------------------------------------------------------------------- render
+def seg_hash(root: Path, story: dict, b: dict, frames: int) -> str:
+    v = dict(b.get("visual") or {})
+    extra = ""
+    if v.get("type") in {"image", "clip"}:
+        p = resolve(root, v["path"])
+        st = p.stat()
+        extra = f"{st.st_size}-{int(st.st_mtime)}"
+    blob = json.dumps({"v": v, "h": b.get("heading"), "s": b.get("section"), "f": b.get("facts"), "g": b.get("gap"),
+                       "t": story.get("title"), "c": story.get("chapter"), "n": frames, "x": extra, "r": 4},
+                      sort_keys=True, ensure_ascii=False)
+    return hashlib.sha1(blob.encode()).hexdigest()[:12]
+
+
+def encode_segment(root: Path, story: dict, b: dict, frames: int, out: Path):
+    tmpd = SCR / "tmp"
+    tmpd.mkdir(parents=True, exist_ok=True)
+    v = b.get("visual") or {}
+    img, place = compose(root, story, b)
+    bgp = tmpd / f"bg-{os.getpid()}-{b['id']}.png"
+    img.save(bgp)
+    part = out.with_suffix(".part.mp4")
+    if v.get("type") == "clip":
+        x, y, w_, h_ = place
+        t0, t1 = float(v.get("t0", 0)), float(v.get("t1", 0))
+        sp = float(v.get("speed", 1.0) or 1.0)
+        c = clip_crop(root, v)
+        cr = f"crop={c[2]}:{c[3]}:{c[0]}:{c[1]}," if c else ""
+        fc = (f"[0:v]format=yuv420p,loop=loop=-1:size=1:start=0[bg];"
+              f"[1:v]setpts=(PTS-STARTPTS)/{sp},fps={FPS},{cr}scale={w_}:{h_}:flags=bicubic,setsar=1,format=yuv420p,"
+              f"tpad=stop_mode=clone:stop_duration={frames / FPS + 2:.2f}[c];"
+              f"[bg][c]overlay={x}:{y}:eof_action=repeat:format=yuv420[o]")
+        cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(bgp),
+               "-ss", f"{t0:.3f}", "-t", f"{t1 - t0:.3f}", "-i", str(resolve(root, v["path"])),
+               "-filter_complex", fc, "-map", "[o]", "-frames:v", str(frames), "-an", *X264, str(part)]
+    else:
+        cmd = ["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(bgp),
+               "-vf", "format=yuv420p,loop=loop=-1:size=1:start=0", "-frames:v", str(frames), "-an", *X264, str(part)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    bgp.unlink(missing_ok=True)
+    if r.returncode != 0:
+        raise SystemExit(f"segment {b['id']} failed: {r.stderr[-800:]}")
+    part.replace(out)
+
+
+def fmt_ts(t: float, srt=True) -> str:
+    ms = int(round(t * 1000))
+    h, ms = divmod(ms, 3600000)
+    m, ms = divmod(ms, 60000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}" if srt else f"{h}:{m:02d}:{s:02d}"
+
+
+def caption_cues(start: float, dur: float, text: str, maxc=42):
+    """A sentence as one or more cues of at most two lines of maxc characters, timed by length."""
+    words = text.split()
+    lines, cur = [], ""
+    for w_ in words:
+        if len(cur) + 1 + len(w_) <= maxc or not cur:
+            cur = (cur + " " + w_).strip()
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    groups = [lines[i:i + 2] for i in range(0, len(lines), 2)]
+    tot = sum(len(" ".join(g)) for g in groups) or 1
+    t = start
+    out = []
+    for g in groups:
+        d = dur * len(" ".join(g)) / tot
+        out.append((t, t + d, "\n".join(g)))
+        t += d
+    return out
+
+
+def render(root: Path, n: int, encode_only=False):
+    import numpy as np
+    import soundfile as sf
+    story = load_story(root, n)
+    segd = SCR / "seg" / f"ch{n}"
+    segd.mkdir(parents=True, exist_ok=True)
+    outd = SCR / "out"
+    outd.mkdir(parents=True, exist_ok=True)
+    plans = [beat_plan(root, b, need_audio=True) for b in story["beats"]]
+    # audio track
+    total = sum(p["frames"] for p in plans)
+    track = np.zeros(total * SPF, dtype=np.float32)
+    srt, beats_out = [], []
+    f0 = 0
+    for b, p in zip(story["beats"], plans):
+        t_b = f0 / FPS
+        for (off, d, s) in p["cues"]:
+            y = synth(s) if tts_path(s).exists() else None
+            if y is None:
+                raise SystemExit(f"missing narration for {b['id']}")
+            a = int(round((t_b + off) * SR))
+            m = min(len(y), len(track) - a)
+            track[a:a + m] += y[:m]
+            srt.extend(caption_cues(t_b + off, d, s))
+        beats_out.append({"id": b["id"], "heading": b.get("heading", ""), "section": b.get("section", ""),
+                          "start": round(t_b, 3), "dur": round(p["dur"], 3), "frames": p["frames"],
+                          "visual": (b.get("visual") or {}).get("type"), "gap": b.get("gap", "")})
+        f0 += p["frames"]
+    try:
+        import pyloudnorm as pyln
+        meter = pyln.Meter(SR)
+        if np.any(track):
+            lufs = meter.integrated_loudness(track)
+            if np.isfinite(lufs):
+                track = pyln.normalize.loudness(track, lufs, -16.0)
+        track = np.clip(track, -0.98, 0.98)
+    except Exception as e:                       # noqa: BLE001
+        print("loudness step skipped:", e)
+    wav = outd / f"ch{n}.wav"
+    sf.write(wav, track, SR, subtype="PCM_16")
+    # segments
+    lst = []
+    with heavy_slot(f"ch{n} render"):
+        t0 = time.time()
+        for i, (b, p) in enumerate(zip(story["beats"], plans)):
+            h = seg_hash(root, story, b, p["frames"])
+            sp = segd / f"{b['id']}-{h}.mp4"
+            if not sp.exists():
+                encode_segment(root, story, b, p["frames"], sp)
+            lst.append(sp)
+            if i % 20 == 0:
+                print(f"  ch{n} segment {i + 1}/{len(plans)}  {time.time() - t0:.0f} s", flush=True)
+        lp = outd / f"ch{n}.list.txt"
+        lp.write_text("".join(f"file '{s}'\n" for s in lst))
+        mp4 = outd / f"ch{n}.mp4"
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lp), "-i", str(wav),
+               "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+               "-movflags", "+faststart", str(mp4)]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise SystemExit(r.stderr[-1500:])
+    (outd / f"ch{n}.srt").write_text(
+        "".join(f"{i + 1}\n{fmt_ts(a)} --> {fmt_ts(b_)}\n{t}\n\n" for i, (a, b_, t) in enumerate(srt)))
+    meta = {"chapter": n, "title": story.get("title"), "frames": total, "seconds": round(total / FPS, 3),
+            "beats": beats_out, "segments": [str(s) for s in lst]}
+    (outd / f"ch{n}.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+    print(f"ch{n}: {mp4} {total / FPS / 60:.1f} min, {len(srt)} captions, {time.time() - t0:.0f} s to encode")
+
+
+# ----------------------------------------------------------------------------------------------- stitch
+def stitch(root: Path, chs: list[int], name="every-step"):
+    import numpy as np
+    import soundfile as sf
+    outd = SCR / "out"
+    segs, tracks, srt, chapters = [], [], [], []
+    t = 0.0
+    for n in chs:
+        meta = json.loads((outd / f"ch{n}.json").read_text())
+        segs += meta["segments"]
+        y, _ = sf.read(outd / f"ch{n}.wav", dtype="float32")
+        assert len(y) == meta["frames"] * SPF, (n, len(y), meta["frames"])
+        tracks.append(y)
+        title = meta["title"] if n == 0 else f"{n}. {meta['title']}"
+        chapters.append((t, title, n))
+        for blk in (outd / f"ch{n}.srt").read_text().strip().split("\n\n"):
+            ls = blk.split("\n")
+            if len(ls) < 3:
+                continue
+            a, b_ = ls[1].split(" --> ")
+            srt.append((t + parse_ts(a), t + parse_ts(b_), "\n".join(ls[2:])))
+        t += meta["seconds"]
+    wav = outd / f"{name}.wav"
+    sf.write(wav, np.concatenate(tracks), SR, subtype="PCM_16")
+    lp = outd / f"{name}.list.txt"
+    lp.write_text("".join(f"file '{s}'\n" for s in segs))
+    mp4 = outd / f"{name}.mp4"
+    with heavy_slot("stitch"):
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lp), "-i", str(wav),
+                            "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar",
+                            "48000", "-movflags", "+faststart", str(mp4)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(r.stderr[-1500:])
+    (outd / f"{name}.srt").write_text(
+        "".join(f"{i + 1}\n{fmt_ts(a)} --> {fmt_ts(b_)}\n{tx}\n\n" for i, (a, b_, tx) in enumerate(srt)))
+    lines = []
+    for (tt, title, n) in chapters:
+        s = int(tt)
+        stamp = f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if t >= 3600 else f"{s // 60}:{s % 60:02d}"
+        lines.append(f"{stamp} {title}")
+    (outd / f"{name}-chapters.txt").write_text("\n".join(lines) + "\n")
+    print(f"{mp4}: {t / 60:.1f} min; chapters:\n" + "\n".join(lines))
+
+
+def parse_ts(s: str) -> float:
+    h, m, rest = s.strip().split(":")
+    sec, ms = rest.split(",")
+    return int(h) * 3600 + int(m) * 60 + int(sec) + int(ms) / 1000
+
+
+# ----------------------------------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["check", "preview", "tts", "render", "stitch"])
+    ap.add_argument("chapters", nargs="*", type=int)
+    ap.add_argument("--root")
+    ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--beats")
+    ap.add_argument("--name", default="every-step")
+    a = ap.parse_args()
+    root = root_of(a)
+    if a.cmd == "stitch":
+        stitch(root, a.chapters or list(range(0, 10)), a.name)
+        return
+    bad = 0
+    for n in a.chapters:
+        if a.cmd == "check":
+            bad += len(check(root, n)["problems"])
+        elif a.cmd == "preview":
+            preview(root, n, a.n, a.beats.split(",") if a.beats else None)
+        elif a.cmd == "tts":
+            tts(root, n)
+        elif a.cmd == "render":
+            render(root, n)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
