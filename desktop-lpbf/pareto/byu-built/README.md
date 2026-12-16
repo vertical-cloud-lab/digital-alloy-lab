@@ -107,6 +107,10 @@ Each made piece has CAM, setup, machine and deburr hours, a learning penalty, st
 
 ## Before ordering, settle with BYU
 
+The machines listed in issue 455 match the ME Prototyping Lab's list. [`../../fast-track/shop/`](../../fast-track/shop/)
+routes the pieces onto them. It makes 10 of the precision pieces that this study sends outside, and keeps the flat
+plates and sheet parts at the vendors.
+
 1. **ME Prototyping Lab:** will its assistants cut a research batch with no fee? That is 4 pieces and about 24 h of
    CNC time for B or K, 9 pieces and about 56 h for C. If not, the pieces go outside: about $2,000 more and 2-2.5
    weeks sooner.

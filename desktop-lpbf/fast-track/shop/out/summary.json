@@ -1,0 +1,136 @@
+{
+ "pieces": 79,
+ "recommended": {
+  "OSH Cut": 1,
+  "OSH Cut (flat)": 10,
+  "SendCutSend": 6,
+  "SendCutSend (flat)": 13,
+  "buy": 2,
+  "make here": 47
+ },
+ "first_machine_here": {
+  "ST-25Y": 21,
+  "VF-4": 11,
+  "DM-1": 31,
+  "Pro 404": 2,
+  "H2D": 4,
+  "SendCutSend": 7,
+  "hand": 1,
+  "buy": 2
+ },
+ "uses": {
+  "recommended": {
+   "OSH Cut": 11,
+   "hand": 54,
+   "saw": 31,
+   "VF-4": 10,
+   "ST-25Y": 21,
+   "SendCutSend": 19,
+   "DM-1": 13,
+   "buy": 2,
+   "H2D": 4,
+   "anodize": 2,
+   "PF wire EDM": 1,
+   "Pro 404": 2
+  },
+  "all here": {
+   "saw": 54,
+   "VF-4": 15,
+   "hand": 54,
+   "ST-25Y": 21,
+   "DM-1": 31,
+   "SendCutSend": 7,
+   "buy": 2,
+   "H2D": 4,
+   "anodize": 3,
+   "Epilog": 1,
+   "PF wire EDM": 1,
+   "Pro 404": 2
+  }
+ },
+ "change": {
+  "CNC instead of the manual machines": 18,
+  "made here instead of outside": 10,
+  "made here instead of the flat vendor": 2,
+  "printed (the printed study's call) instead of the manual lathe": 1,
+  "same": 36,
+  "same (CNC), machine named": 10,
+  "the router instead of saw and drill": 2
+ },
+ "hours": {
+  "recommended": {
+   "ST-25Y": {
+    "to_ft1": 19.3,
+    "all": "24.6 / 44.0 / 70.3"
+   },
+   "VF-4": {
+    "to_ft1": 7.5,
+    "all": "13.6 / 23.5 / 32.2"
+   },
+   "DM-1": {
+    "to_ft1": 12.6,
+    "all": "13.3 / 31.2 / 50.3"
+   },
+   "Pro 404": {
+    "to_ft1": 0.0,
+    "all": "0.8 / 1.2 / 1.6"
+   },
+   "H2D": {
+    "to_ft1": 7.7,
+    "all": "4.9 / 7.7 / 10.8"
+   },
+   "hand": {
+    "to_ft1": 30.7,
+    "all": "43.2 / 52.3 / 68.3"
+   },
+   "CAM": {
+    "to_ft1": 34.1,
+    "all": "43.4 / 88.4 / 137.6"
+   },
+   "people_and_machines": {
+    "to_ft1": 104.3,
+    "all": "138.8 / 240.6 / 360.4"
+   },
+   "outside_cut_usd_low": 938
+  },
+  "all here": {
+   "ST-25Y": {
+    "to_ft1": 19.3,
+    "all": "24.6 / 44.0 / 70.3"
+   },
+   "VF-4": {
+    "to_ft1": 23.2,
+    "all": "19.6 / 39.2 / 52.8"
+   },
+   "DM-1": {
+    "to_ft1": 36.0,
+    "all": "27.9 / 64.0 / 98.0"
+   },
+   "Pro 404": {
+    "to_ft1": 0.0,
+    "all": "0.8 / 1.2 / 1.6"
+   },
+   "H2D": {
+    "to_ft1": 7.7,
+    "all": "4.9 / 7.7 / 10.8"
+   },
+   "hand": {
+    "to_ft1": 16.4,
+    "all": "21.3 / 33.5 / 49.4"
+   },
+   "CAM": {
+    "to_ft1": 69.0,
+    "all": "63.1 / 133.2 / 200.9"
+   },
+   "people_and_machines": {
+    "to_ft1": 164.0,
+    "all": "157.2 / 315.0 / 473.1"
+   },
+   "outside_cut_usd_low": 86
+  }
+ },
+ "checks": {
+  "steps": 195,
+  "failed": []
+ }
+}
