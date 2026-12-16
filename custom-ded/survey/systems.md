@@ -50,12 +50,13 @@ project; **[I]** inference or estimate. In the CSVs the same letters appear with
    control, bed preheat and a tilted head, not for more power or for blue [P → I].
 2. **The laser is now the cheap part; heads, feeders, atmosphere and safety set the cost.** 1-2 kW Chinese fiber
    sources list at about $1,500-9,000 (MAX, Raycus, Reci) and complete 1.5 kW handheld welders, source and chiller
-   included, at $3,500-4,500, against $27,000-28,000 for an IPG LightWELD 1500 XC. Blue costs about $60-160 per watt at
-   100-200 W, nothing at 250 W or more has a public price, and green is quote-only. Western DED heads and feeders publish
-   no prices; Chinese ones run about $3,000-20,000 each. A new purified glovebox is about $23,500 (a used 2023 one about
-   $14,000) against $5,500-7,500 unpurified, and a ppm O2 monitor about $5,000. **Estimated core cost of a 2 kW IR powder machine on the lab's own
-   robot: about $35,000-111,000 before motion and integration**, against $44,000-70,000 for a Chinese laser-head-feeder
-   kit and $300,000-1,200,000 all-in for the turnkey systems in PR 245 [D/V → I].
+   included, at $3,500-4,500, against $27,000-28,000 for an IPG LightWELD 1500 XC. Blue costs about $60-160 per watt
+   at 100-200 W, nothing at 250 W or more has a public price, and green is quote-only. Western DED heads and feeders
+   publish no prices; Chinese ones run about $3,000-20,000 each. A new purified glovebox is about $23,500 (a used 2023
+   one about $14,000) against $5,500-7,500 unpurified, and a ppm O2 monitor about $5,000. **Estimated core cost of a 2
+   kW IR powder machine on the lab's own robot: about $35,000-111,000 before motion and integration**, against
+   $44,000-70,000 for a Chinese laser-head-feeder kit and $300,000-1,200,000 all-in for the turnkey systems in PR 245
+   [D/V → I].
 3. **Arc wire is still the cheapest proven route for the naval alloys, and twin-wire feeding can vary composition.**
    CMT and pulsed GMAW have made near-dense CuNi 70/30 and 90/10 and dense NAB at an estimated 2.9-4.8 kg/h, and up to
    5 kg/h reported. A Fronius TPS 320i CMT package lists at $24,000-25,000 (rental $1,440/month), refurbished CMT sources
@@ -87,7 +88,7 @@ arc printers (about $1,000-1,500) [P].
 |---|---|---|---|---|---|---|
 | Robot-mounted IR DED cell (Univ. of Waterloo, 2023) | Laser powder: TRUMPF TruDisk 2000 disk laser on an ABB IRB 140 robot, coaxial nozzle, 1.4 mm spot, **open air with local shielding** | Not stated | CuCrZr blocks on a Cu plate | **99.99% relative density** (XCT) at 1.1-2 kW, 4-8 mm/s, 4-8 g/min | Balling below 1.1 kW; vaporization at 1.8-2 kW when powder per length was low; lack of fusion at low power and speed; toolpath (zigzag, 90° rotation, rotating start point, radiused corners) controlled the defects | [P] https://doi.org/10.3390/jmmp7040151 |
 | Self-built laser DED rig (Liu, Han, Sun, Zhao, 2025) | Laser powder, coaxial, 3.2 mm spot, 15 mm/s, 8.4 g/min, Ar 15 L/min | Not stated | GRCop-42 | **99.71%** at 2.0 kW; 98.53% at 1.5 kW; 96.15% at 2.5 kW | The window has two edges: fusion defects and interlayer cracks at 1.5 kW, round pores at 2.5 kW. **The head was tilted 10-15° from vertical to protect the laser from back reflection** | [P] https://doi.org/10.3390/cryst15060547 |
-| Multi-beam blue LMD heads (Osaka Univ. JWRI with Shimadzu, 2018-2026) | Laser powder: powder fed down the center, several fiber-coupled 450 nm diodes converge from the sides. 2018: 3 × 100 W giving 300 W at the spot; 2026: 2 × 200 W BLUE IMPACT modules, 0.26 mm round or 0.56 × 0.26 mm top-hat spot | Not stated | Pure Cu coatings on stainless and aluminum; Cu circuits on AlN ceramic (in production with DOWA POWER DEVICE in 2026) | 0.1% porosity at 180 W (a related 445 nm head, Yamaguchi 2024); the top-hat spot roughly **doubled powder capture** | No layer at 60 W, whole-layer dilution at 180 W; the powder stream is wider than the small blue spots, so capture is low (36% at best in Yamaguchi 2024); single blue diodes lacked brightness, so beams were superposed; resistivity rose with power through surface oxidation (Ono 2021) | [U] https://resou.osaka-u.ac.jp/en/research/2018/20181030_1 ; [P] https://doi.org/10.20965/ijat.2026.p0411 ; [V] https://www.shimadzu.com/news/2026/tkxkjciu7hd9dqr1.html ; [P] https://doi.org/10.2351/7.0000322 |
+| Multi-beam blue LMD heads (Osaka Univ. JWRI with Shimadzu, 2018-2026) | Laser powder: powder fed down the center, several fiber-coupled 450 nm diodes converge from the sides. 2018: 3 × 100 W giving 300 W at the spot; 2026: 2 × 200 W BLUE IMPACT modules, 0.26 mm round or 0.56 × 0.26 mm top-hat spot | Not stated | Pure Cu coatings on stainless and aluminum; Cu circuits on AlN ceramic (put into practical use with DOWA POWER DEVICE in 2026, per Shimadzu) | 0.1% porosity at 180 W (a related multi-beam 445 nm head, Yamaguchi 2024); the top-hat spot roughly **doubled powder capture** | No layer at 60 W, whole-layer dilution at 180 W; the powder stream is wider than the small blue spots, so capture is low (36% at best in Yamaguchi 2024); single blue diodes lacked brightness, so beams were superposed; resistivity rose with power through surface oxidation (Ono 2021) | [U] https://resou.osaka-u.ac.jp/en/research/2018/20181030_1 ; [P] https://doi.org/10.20965/ijat.2026.p0411 ; [V] https://www.shimadzu.com/news/2026/tkxkjciu7hd9dqr1.html ; [P] https://doi.org/10.2351/7.0000322 |
 | Blue wire LMD (Osaka Univ. JWRI, 2020 and 2024) | Laser wire (and earlier powder): 80 W blue through a 400 µm fiber (2020); 500 W blue with off-axis wire (2024) | Not stated | Pure Cu rod (2020); Cu layer on steel (2024) | 388 µm Cu layer with 22 µm dilution at 500 W | Wire sidesteps powder-capture loss; only conference abstracts are public, so the window and its failures are undocumented | [PP] https://doi.org/10.1117/12.3001994 ; [PP] https://doi.org/10.1117/12.2543119 |
 | Blue blown-powder DED (UCSD, 2023) | Laser powder, 450 nm, 650 W (FormAlloy L-series with a Nuburu source, per PR 245) | Not stated | Pure Cu blocks | 99.6% at 1,000 mm³ | **The same parameters gave only 94.1% at 8,000 mm³**: heat builds up as the part grows | [P] https://doi.org/10.1016/j.jmapro.2022.11.064 |
 | CMT+P WAAM of Cu wire (TU Bergakademie Freiberg, 2024) | Arc wire: Fronius TPS 5000 CMT+Pulse, 1.0 mm Cu1897 wire, pure Ar 14 L/min, 9 m/min wire, 5 mm/s travel | Not stated | Pure Cu beads on mild steel | 0.28% pore area | **Shortening the arc cut porosity from 3.98% to 0.28%** and reduced spatter (better gas cover of the pool); Cu's conductivity makes penetration hard and drives distortion and delamination | [P] https://doi.org/10.3390/app14209188 |
@@ -202,9 +203,10 @@ absence)
 ## 3. Component prices for a lab build
 
 `component-prices.csv` holds every price point with its vendor, model, specification, listed price, date seen (all
-2026-12-16), URL and evidence label. Western makers of DED heads and feeders (Precitec, Fraunhofer CMW's COAX nozzles, FormAlloy, Powder Motion
-Labs, GTV, Medicoat, Commersald, WAAM3D, Meltio) publish no prices, so for those components the cheapest public numbers come
-from Chinese and Indian marketplaces, which often show a teaser price for the smallest configuration.
+2026-12-16), URL and evidence label. Western makers of DED heads and feeders (Precitec, Fraunhofer CMW's COAX nozzles,
+FormAlloy, Powder Motion Labs, GTV, Medicoat, Commersald, WAAM3D, Meltio) publish no prices, so for those components
+the cheapest public numbers come from Chinese and Indian marketplaces, which often show a teaser price for the
+smallest configuration.
 
 ### 3.1 What each component costs
 
@@ -270,7 +272,11 @@ rates in each row.
 
 ## 5. Pages that blocked automated fetching
 
-These pages refused or defeated automated fetching on 2026-12-16 (HTTP 403, rate limiting, bot checks, JavaScript-only pages, or redirects to a login or identity provider). None was retried through a proxy, tunnel or login, and no captcha was attempted. A worker with the lab's tunnel may retry the first two groups; pages that redirect to a login (Springer's identity provider, AliExpress, Weldstar) need an account and should be left alone. Where a price was taken from a search snippet instead, the CSV row says so.
+These pages refused or defeated automated fetching on 2026-12-16 (HTTP 403, rate limiting, bot checks, JavaScript-only
+pages, or redirects to a login or identity provider). None was retried through a proxy, tunnel or login, and no
+captcha was attempted. A worker with the lab's tunnel may retry the first two groups; pages that redirect to a login
+(Springer's identity provider, AliExpress, Weldstar) need an account and should be left alone. Where a price was taken
+from a search snippet instead, the CSV row says so.
 
 **Price, vendor and marketplace pages (49)**
 
@@ -355,7 +361,11 @@ These pages refused or defeated automated fetching on 2026-12-16 (HTTP 403, rate
 - https://www.scientific.net/AST.148.47 (403 (Shah et al. 2024, CuAl8 WAAM, Adv. Sci. Technol. 148))
 - https://www.theseus.fi/handle/10024/907781 (403)
 
-**Not worth retrying:** 55 URLs returned 404 or 410 (removed listings or guessed category pages: alibaba.com, boulder.craigslist.org, cmw.fraunhofer.org, dir.indiamart.com, greenstone-tech.com, handles.figshare.com, labx.com, m.indiamart.com, m.made-in-china.com, machines4u.com.au, machineseeker.com, machineseeker.ie, machineseeker.nz, oerlikon.com, osti.gov, reach.dog, shop.ipgphotonics.com, tolertek.en.made-in-china.com, virmer.com, werktuigen.com); 6 were PDFs too large or not text-readable for the fetch tool; 3 loaded but showed no price.
+**Not worth retrying:** 55 URLs returned 404 or 410 (removed listings or guessed category pages: alibaba.com,
+boulder.craigslist.org, cmw.fraunhofer.org, dir.indiamart.com, greenstone-tech.com, handles.figshare.com, labx.com,
+m.indiamart.com, m.made-in-china.com, machines4u.com.au, machineseeker.com, machineseeker.ie, machineseeker.nz,
+oerlikon.com, osti.gov, reach.dog, shop.ipgphotonics.com, tolertek.en.made-in-china.com, virmer.com, werktuigen.com);
+6 were PDFs too large or not text-readable for the fetch tool; 3 loaded but showed no price.
 
 ## 6. Method and limits
 
@@ -374,6 +384,10 @@ These pages refused or defeated automated fetching on 2026-12-16 (HTTP 403, rate
   for the lowest configuration; one complete 6 kW cladding cell at $12,000-17,500 is flagged as implausible. Prices in
   other currencies were converted at the rate stated in the row (1 EUR ≈ 1.08-1.17 USD, 1 GBP ≈ 1.27 USD, 1 USD ≈
   85 INR). Prices over $1,000 are rounded to the nearest $500 in prose; the CSVs keep the listed figures.
+- **Asked for but not priced.** Hybrid Manufacturing Technologies (AMBIT heads): the site failed the TLS handshake.
+  Kennametal heads and Oerlikon Metco Twin feeders: no product page was reached before the search budget ran out.
+  IPG, Laserline, BWT (250 W and up), TRUMPF green, Precitec, Fraunhofer CMW, FormAlloy and Powder Motion Labs: pages
+  reached, no public price. These are the first items for the vendor questions in PR 245, Section 9.
 - **Not done.** No vendor was contacted, no quote requested, no account created, and no login, proxy or tunnel was
   used. No captcha or bot check was attempted; pages behind one are listed in Section 5.
 - **Literature caveats.** Several rows rest on abstracts only, because the publisher pages blocked fetching; four rows
