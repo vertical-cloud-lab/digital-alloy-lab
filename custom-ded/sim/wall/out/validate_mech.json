@@ -1,0 +1,59 @@
+{
+ "bimetal": [
+  {
+   "shear_bbar": true,
+   "wall_height_mm": 20.0,
+   "kappa_fe": 0.025114052442648145,
+   "kappa_beam": 0.025859591993104104,
+   "err_pct": -2.883029054189135,
+   "bow_fe_mm": 0.06539051337582069,
+   "bow_beam_mm": 0.0727301024806053
+  },
+  {
+   "shear_bbar": false,
+   "wall_height_mm": 20.0,
+   "kappa_fe": 0.025058097924350015,
+   "kappa_beam": 0.025859591993104104,
+   "err_pct": -3.0994072488375726,
+   "bow_fe_mm": 0.06524315081652146,
+   "bow_beam_mm": 0.0727301024806053
+  },
+  {
+   "shear_bbar": true,
+   "wall_height_mm": 5.0,
+   "kappa_fe": 0.0056711026720367205,
+   "kappa_beam": 0.005696142445754791,
+   "err_pct": -0.4395917756012623,
+   "bow_fe_mm": 0.01579988482139418,
+   "bow_beam_mm": 0.01602040062868535
+  }
+ ],
+ "constrained_bar": {
+  "T_max_C": 600.0,
+  "sxx_residual_MPa": 262.0000268125212,
+  "sy_20C_MPa": 262.0,
+  "sxx_min_MPa": -248.9679589198357,
+  "sy_Tmax_MPa": 126.46075426504372,
+  "err_pct": 1.0233786702156066e-05
+ },
+ "yield_bound": [
+  {
+   "mat": "NAB",
+   "tendon_force_kN": 20.96,
+   "kappa_per_m": 0.061778950826784695,
+   "bow_mm": 0.11120211148821245
+  },
+  {
+   "mat": "CuNi70",
+   "tendon_force_kN": 11.04,
+   "kappa_per_m": 0.024405043551802348,
+   "bow_mm": 0.043929078393244225
+  },
+  {
+   "mat": "Cu",
+   "tendon_force_kN": 5.52,
+   "kappa_per_m": 0.01585284880288016,
+   "bow_mm": 0.028535127845184288
+  }
+ ]
+}
