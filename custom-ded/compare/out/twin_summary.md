@@ -1,6 +1,6 @@
 # twin.py output
 
-400 simulated years a scenario, seed 469, 250 working days. Medians with P10-P90 in brackets unless a column says mean (runs, lots, kg, people-hours a year are means). Calendar rows count the first 52 weeks from the order, with each machine starting on its sampled first-part date. Dollars exclude the machines, spares and labor. Every input is in `twin.py` with its source or the label estimate.
+400 simulated years a scenario, seed 469, 250 working days. Medians with P10-P90 in brackets unless a column says mean (runs, lots, kg, people-hours a year are means). Calendar rows count the first 250 working days (about a year) from the order, with each machine starting on its sampled first-part date. Dollars exclude the machines, spares and labor. Every input is in `twin.py` with its source or the label estimate.
 
 | Scenario | DED available | LPBF available | Atomizer runs a week | Good lots a week | Runs a year, Cu / Al | Compositions screened a year | of them on the DED | of them on the LPBF | Working days to 40 compositions | Powder fed or used, kg | Atomizer charge, kg | Consumables, argon and powder, $ a composition | of which argon, $ | People-hours a year | People-hours a composition |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -12,11 +12,12 @@
 | B+. Al LPBF alone, with the reliability changes |  | 85% (77%-90%) | 2.4 | 0.89 | 0 / 118 | 38 (19-58) |  | 38 (19-58) | 203; reached in 46% of years | 3.2 | 35.5 | 752 (506-1298) | 360 (234-635) | 994 | 26.6 (18.9-45.3) |
 | Ai. Cu DED alone, interlocked with the atomizer | 54% (43%-65%) |  | 0.6 | 0.39 | 32 / 0 | 506 (417-550) | 506 (417-550) |  | 25 (21-31) | 31.2 | 31.9 | 72 (61-87) | 29 (21-42) | 1880 | 3.8 (3.6-4.1) |
 | Bb. Al LPBF alone, fed blended bought powder (sensitivity, no atomizer) |  | 59% (49%-71%) | 0.0 | 0.00 | 0 / 0 | 158 (120-194) |  | 158 (120-194) | 63 (44-88) | 4.5 | 0.0 | 154 (124-195) | 105 (75-145) | 1062 | 6.8 (6.4-7.3) |
+| Bh. Al LPBF alone, Al runs at the high-yield case (sensitivity) |  | 59% (49%-71%) | 2.1 | 0.77 | 0 / 104 | 38 (21-53) |  | 38 (21-53) | 205; reached in 46% of years | 5.5 | 31.1 | 676 (478-1106) | 338 (216-556) | 945 | 24.8 (18.5-39.9) |
 | C5. Both, atomizer at up to 5 runs a week (sensitivity) | 54% (43%-65%) | 59% (49%-71%) | 3.4 | 1.40 | 26 / 146 | 447 (370-534) | 402 (329-489) | 42 (22-62) | 29 (19-36) | 29.8 | 69.3 | 148 (115-189) | 66 (45-97) | 2832 | 6.4 (5.4-7.4) |
-| Calendar: Cu DED alone, from the order | 56% (38%-68%) |  | 0.3 | 0.18 | 15 / 0 | 186 (98-269) | 186 (98-269) |  | 178 (141-222) | 12.6 | 14.9 | 88 (70-115) | 32 (23-48) | 722 | 4.0 (3.7-4.5) |
+| Calendar: Cu DED alone, from the order | 56% (37%-69%) |  | 0.3 | 0.17 | 14 / 0 | 170 (79-255) | 170 (79-255) |  | 186 (148-230) | 11.6 | 14.0 | 91 (71-125) | 33 (23-49) | 661 | 4.0 (3.7-4.6) |
 | Calendar: Al LPBF alone, from the order |  | 60% (47%-71%) | 1.7 | 0.65 | 0 / 87 | 27 (14-40) |  | 27 (14-40) | 228; reached in 10% of years | 2.2 | 26.0 | 781 (530-1389) | 382 (240-680) | 764 | 28.4 (20.9-48.7) |
-| Calendar: both, LPBF first then DED | 56% (31%-71%) | 60% (47%-71%) | 1.8 | 0.71 | 8 / 81 | 130 (36-220) | 104 (6-195) | 24 (12-38) | 204; reached in 87% of years | 9.8 | 32.7 | 230 (153-629) | 104 (59-270) | 1131 | 8.9 (6.5-22.6) |
-| Calendar: both, DED first then LPBF | 56% (38%-68%) | 61% (40%-76%) | 0.7 | 0.33 | 14 / 22 | 198 (102-295) | 193 (99-289) | 5 (0-13) | 178 (141-221) | 13.5 | 20.0 | 109 (86-138) | 41 (29-63) | 927 | 4.7 (4.1-5.4) |
+| Calendar: both, LPBF first then DED | 56% (31%-73%) | 60% (47%-71%) | 1.8 | 0.70 | 7 / 82 | 116 (29-204) | 91 (0-179) | 25 (12-38) | 211; reached in 82% of years | 8.8 | 31.9 | 255 (161-754) | 115 (64-333) | 1078 | 9.5 (6.8-25.4) |
+| Calendar: both, DED first then LPBF | 56% (37%-69%) | 62% (39%-78%) | 0.6 | 0.30 | 13 / 19 | 179 (79-281) | 175 (79-274) | 4 (0-13) | 186 (148-230) | 12.4 | 18.3 | 112 (88-147) | 41 (29-64) | 840 | 4.7 (4.1-5.4) |
 
 DED pads a full machine-day at the sampled catchment: 32 (24-39); the lab-fit model gives 32 at 50 %.
 LPBF compositions dropped after 3 runs short of 15 g (B, mean a year): 16.1.

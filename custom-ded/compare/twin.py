@@ -220,8 +220,8 @@ P = dict(
     char_consumables_usd=(11.0, "mount and polish $5, plus ICP on one in ten at $60: estimate"),
     # calendar mode: first part, working weeks from the order
     weeks_lpbf=((4.7, 6.7, 15.1), "PR 294's Pareto pick, first E8 bars (desktop-lpbf/pareto/README.md)"),
-    weeks_ded=((17.5, 26.5, 46.3), "the DED fast track's powder-gradient pick, students at 20 h a week "
-                                   "(custom-ded/fast-track/out/summary.json, read 2026-12-16 22:00 UTC)"),
+    weeks_ded=((18.7, 27.9, 48.4), "the DED fast track's powder-gradient pick (goal 3), one student at 20 h a week "
+                                   "(custom-ded/fast-track/out/summary.json, read 2026-12-16 22:10 UTC)"),
 )
 
 
@@ -311,6 +311,8 @@ def simulate(run: int, scen: dict):
         p_fail_ded=unif(rp, v("p_fail_ded")), p_fail_lpbf=unif(rp, v("p_fail_lpbf")),
         blend_usd=tri(rp, v("blend_al_usd_kg")),
     )
+    if scen.get("al_regime") == "high":
+        par["al_low"] = False  # sensitivity: every Al run behaves like the slow-pour case
     level = scen["level"]
     ded_up, ded_counts = downtime(streams["ded_down"], cause_table("ded", level))
     lpbf_up, lpbf_counts = downtime(streams["lpbf_down"], cause_table("lpbf", level))
@@ -582,6 +584,8 @@ SCENARIOS = [
          interlock=True),
     dict(key="Bb", name="Bb. Al LPBF alone, fed blended bought powder (sensitivity, no atomizer)", ded=False,
          lpbf=True, level="designed", interlock=False, lpbf_blend=True),
+    dict(key="Bh", name="Bh. Al LPBF alone, Al runs at the high-yield case (sensitivity)", ded=False, lpbf=True,
+         level="designed", interlock=False, al_regime="high"),
     dict(key="C5", name="C5. Both, atomizer at up to 5 runs a week (sensitivity)", ded=True, lpbf=True,
          level="designed", interlock=True, atom_cap=5),
     dict(key="Acal", name="Calendar: Cu DED alone, from the order", ded=True, lpbf=False, level="designed",
@@ -703,7 +707,7 @@ def main():
     md = ["# twin.py output", "",
           f"{N_RUNS} simulated years a scenario, seed {SEED}, {DAYS} working days. Medians with P10-P90 in brackets "
           "unless a column says mean (runs, lots, kg, people-hours a year are means). Calendar rows count the first "
-          "52 weeks from the order, with each machine starting on its sampled first-part date. Dollars exclude the "
+          "250 working days (about a year) from the order, with each machine starting on its sampled first-part date. Dollars exclude the "
           "machines, spares and labor. Every input is in `twin.py` with its source or the label estimate.", "",
           "| " + " | ".join(c[1] for c in cols) + " |", "|" + "---|" * len(cols)]
     for r in rows:
@@ -740,58 +744,58 @@ def plot(results, curves):
 
     colors = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}  # dataviz reference slots 1-3 (validated)
     labels = {"A": "Cu DED alone", "B": "Al LPBF alone", "C": "Both, sharing the atomizer"}
+    short = {"A": "Cu DED alone", "B": "Al LPBF alone", "C": "Both, sharing\nthe atomizer"}
     plt.rcParams.update({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False})
     fig = plt.figure(figsize=(14, 5.6))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.7, 1, 1], wspace=0.42)
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.55, 1, 1], wspace=0.5)
     ax = fig.add_subplot(gs[0])
     x = np.arange(1, DAYS + 1)
-    ends = []
+    p50s = {}
     for k in ("A", "C", "B"):
         cd, cl = curves[k]
         tot = cd + cl
         p10, p50, p90 = (np.percentile(tot, p, axis=0) for p in (10, 50, 90))
         ax.fill_between(x, p10, p90, color=colors[k], alpha=0.15, linewidth=0)
         ax.plot(x, p50, color=colors[k], linewidth=2)
-        ends.append((p50[-1], k))
-    ends.sort()
-    last_y = -1e9
-    ymax = max(e[0] for e in ends)
-    for y, k in ends:
-        ylab = max(y, last_y + 0.07 * ymax)
-        ax.annotate(f"{labels[k]}: {y:.0f}", xy=(DAYS, y), xytext=(DAYS + 6, ylab), va="center", fontsize=11,
-                    color="#191919", annotation_clip=False,
-                    arrowprops=dict(arrowstyle="-", color=colors[k], lw=1.5))
-        last_y = ylab
+        p50s[k] = p50
+    ymax = max(np.percentile(curves[k][0] + curves[k][1], 90, axis=0)[-1] for k in ("A", "B", "C"))
+    # direct labels inside the plot, right-aligned near the end of each median line
+    for k, dy, va in (("C", 0.05, "bottom"), ("A", -0.07, "top"), ("B", 0.05, "bottom")):
+        y = p50s[k][-1]
+        ax.text(DAYS - 2, y + dy * ymax, f"{labels[k]}: {y:.0f} a year", ha="right", va=va, fontsize=11,
+                color="#191919", bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
     ax.set_xlim(0, DAYS)
-    ax.set_ylim(0, None)
+    ax.set_ylim(0, ymax * 1.12)
     ax.set_xlabel("Working days after commissioning")
     ax.set_ylabel("Compositions screened (cumulative)")
     ax.set_title("A year of alloy screening in CB 154 (simulated)", loc="left", fontsize=13)
     ax.grid(axis="y", color="#e5e5e5", linewidth=0.8)
-    ax.text(0.01, 0.98, f"Line: median of {N_RUNS} simulated years\nBand: 10th-90th percentile", transform=ax.transAxes,
-            va="top", fontsize=10, color="#666666")
-    for i, (col, title, fmt) in enumerate([("usd_per_comp", "Consumables, argon and\npowder per composition ($)",
+    ax.set_axisbelow(True)
+    ax.text(0.02, 0.80, f"Line: median of {N_RUNS} simulated years\nBand: 10th-90th percentile",
+            transform=ax.transAxes, va="top", fontsize=10, color="#666666")
+    for i, (col, title, fmt) in enumerate([("usd_per_comp", "Consumables, argon and\npowder per composition",
                                             "${:,.0f}"),
                                            ("h_per_comp", "People-hours per\ncomposition", "{:.1f} h")]):
         axb = fig.add_subplot(gs[i + 1])
         keys = ["A", "B", "C"]
-        med = [q(results[k][col], 50) for k in keys]
-        lo = [q(results[k][col], 10) for k in keys]
-        hi = [q(results[k][col], 90) for k in keys]
+        med = np.array([q(results[k][col], 50) for k in keys])
+        lo = np.array([q(results[k][col], 10) for k in keys])
+        hi = np.array([q(results[k][col], 90) for k in keys])
         ypos = np.arange(len(keys))[::-1]
-        axb.barh(ypos, med, color=[colors[k] for k in keys], height=0.55)
-        axb.errorbar(med, ypos, xerr=[np.array(med) - np.array(lo), np.array(hi) - np.array(med)], fmt="none",
-                     ecolor="#666666", elinewidth=1.2, capsize=3)
-        for yv, mv, hv in zip(ypos, med, hi):
-            axb.text(hv * 1.04, yv, fmt.format(mv), va="center", fontsize=11, color="#191919")
-        axb.set_yticks(ypos)
-        axb.set_yticklabels([labels[k].replace(", sharing", ",\nsharing") for k in keys])
-        axb.set_xlim(0, max(hi) * 1.45)
-        axb.set_title(title, loc="left", fontsize=12)
+        axb.set_axisbelow(True)
         axb.grid(axis="x", color="#e5e5e5", linewidth=0.8)
+        axb.barh(ypos, med, color=[colors[k] for k in keys], height=0.5)
+        axb.errorbar(med, ypos, xerr=[med - lo, hi - med], fmt="none", ecolor="#666666", elinewidth=1.2, capsize=3)
+        xmax = hi.max() * 1.45
+        for yv, mv, hv in zip(ypos, med, hi):
+            axb.text(hv + 0.03 * xmax, yv, fmt.format(mv), va="center", fontsize=11, color="#191919")
+        axb.set_yticks(ypos)
+        axb.set_yticklabels([short[k] for k in keys])
+        axb.set_xlim(0, xmax)
+        axb.set_title(title, loc="left", fontsize=12)
         axb.tick_params(axis="y", length=0)
     fig.text(0.01, 0.005, "Simulated with custom-ded/compare/twin.py (Monte Carlo; inputs from PR 294 and this study, "
-             "many of them estimates). Bars: median; whiskers: 10th-90th percentile. Excludes machines and labor cost.",
+             "many of them estimates). Bars: median; whiskers: 10th-90th percentile. Machines and labor not costed.",
              fontsize=9, color="#666666")
     fig.savefig(IMG / "twin.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
