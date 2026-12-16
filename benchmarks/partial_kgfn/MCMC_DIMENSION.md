@@ -595,9 +595,10 @@ In batches, MC pending points ended level with fantasy models (conditioned with 
 or ahead of them: +0.05 [-0.07, +0.18], -0.17 [-0.33, -0.03] and -0.00 [-0.13, +0.14] at q = 2, 4
 and 8 (positive favors the fantasy models; q = 4's interval favors MC pending points, though not
 after Holm's adjustment, p = 0.084), at 0.35 to 0.5 times their compute. Manu's q = 8 lead for the
-fantasy models does not appear. The best noisy observation is a poor pick on this network (6
-times the regret of the truly best evaluated point, for (a)): noise in the melt-pool nodes makes
-points just outside the window look inside it, so report the model's recommendation.
+fantasy models does not appear. The best noisy observation is a poor pick on this network (for
+(a), 2.6 times the regret of the model's recommendation and 6 times that of the truly best
+evaluated point): noise in the melt-pool nodes makes points just outside the window look inside
+it, so report the model's recommendation.
 
 ### D. More NUTS draws: (a) and (d) still level on Manu
 
