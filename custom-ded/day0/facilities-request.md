@@ -15,10 +15,11 @@ plan both in one work order and one visit. FT-1's part is Facilities' work, outs
 R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. Its pages refuse the runner
 (HTTP 403), so this route comes from a search engine's copy, read 2026-12-17.
 
-**Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there and what each plan adds; and the chilled-water questions the LPBF drafted (`desktop-lpbf/fast-track/day0/chilled-water-questions.md`
-on PR 294's branch), with the DED's numbers (2.0 L/min typical, 3.8 L/min and 4.25 kW design). FT-1 has since moved to
-a chiller of its own and put its chilled-water loop on the later list, so for now the tie-in is the DED's request
-alone.
+**Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there and
+what each plan adds; and the chilled-water questions the LPBF drafted
+(`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers (2.0 L/min
+typical, 3.8 L/min and 4.25 kW design). FT-1 has since moved to a chiller of its own and put its chilled-water loop
+on the later list, so for now the tie-in is the DED's request alone.
 
 **Before sending:** read FT-1's chiller nameplate (or TEYU's manual) for its minimum circuit ampacity. If it's over
 20 A, the chiller needs a 25 or 30 A circuit, not the 20 A asked for below ([`out/circuits.md`](out/circuits.md)
@@ -31,51 +32,42 @@ twist-lock is free (question 3). The visit may already have answered both (quest
 
 > **Subject:** CB 154 (work order R4939): circuits for two laser machines, following up your visit of December 17
 >
-> Thank you for coming to CB 154 on the morning of December 17. We're planning two laser machines in the room, beside
-> the atomizer, and we'd like to ask for both in one work order:
+> Thank you for visiting CB 154 on December 17. We'd like to ask, in one work order, for circuits for two laser
+> machines beside the atomizer:
 >
-> - **A powder-bed machine (FT-1)** with a 400 W fiber laser. The laser needs a 208/240 V 15 A two-pole circuit (its
->   label reads 200–240 V, 10 A, and its maker wants a breaker of 20 A or less) with a lockable disconnect within
->   reach. Its water chiller (TEYU CW-6000DN, 110 V, up to 17.4 A) needs a dedicated 120 V 20 A circuit, or whatever
->   its nameplate calls for. The rest of the machine draws up to 15.2 A at 120 V and needs a 20 A circuit with nothing
->   else on it. That's about 6 kVA at most.
-> - **A copper directed-energy-deposition cell (CuDED-1)** with a 1 kW fiber laser. It draws up to about 6.5 kVA, or
->   7.5 kVA with the laser in our parts list, continuously for builds of four hours or more. The laser takes 200–240 V
->   single-phase and the powder feeders 120 V. The cell weighs about 625 kg on four feet. It's designed for building
->   chilled water; those questions are attached.
+> - **FT-1, a powder-bed machine with a 400 W fiber laser,** needs three circuits: a 208/240 V 15 A two-pole circuit
+>   for the laser (label 200–240 V, 10 A; its maker wants a breaker of 20 A or less) with a lockable disconnect within
+>   reach; a dedicated 120 V 20 A circuit for its chiller (TEYU CW-6000DN, up to 17.4 A at 110 V), or what the
+>   nameplate calls for; and a 120 V 20 A circuit with nothing else on it for the rest (up to 15.2 A). About 6 kVA.
+> - **CuDED-1, a copper directed-energy-deposition cell with a 1 kW fiber laser,** draws up to about 6.5 kVA (7.5 kVA
+>   with the laser in our parts list) for builds of four hours or more: 200–240 V single-phase for the laser, 120 V
+>   for the powder feeders. It weighs about 625 kg on four feet and is designed for building chilled water
+>   (questions attached).
 >
-> From drawing E1.0 and short videos of the room, we read the following; please correct anything we have wrong:
-> - the atomizer's transformer is 45 kVA (Federal Pacific T48LH40-45, 480 V to 400Y/231 V), fed through disconnect
->   1LH-2,4,6 and fused at 40 A on the secondary;
-> - there's a 30 A twist-lock marked "120/208V 3Ø 5W" in the sink backsplash;
-> - the box beside the heat exchanger, where E1.0 shows 1PA-3,5's Type F receptacle, has a blank cover.
+> The attached one-line diagram shows what we read from drawing E1.0 and short videos of the room, and what we're
+> asking for: the atomizer's 45 kVA transformer (Federal Pacific T48LH40-45, fed from panel 1LH, fused at 40 A), a
+> 30 A twist-lock marked "120/208V 3Ø 5W" at the sink, and a blank cover where E1.0 shows 1PA-3,5's receptacle.
+> Please correct anything we have wrong. Could you tell us:
 >
-> Could you tell us:
->
-> 1. **What you found on the 17th:** panel 1PA's directory, its spare spaces, its rating and present load, and its
->    voltage under load. Also 1PA-3,5's breaker and where that circuit ends, and the twist-lock's panel and breaker.
+> 1. **What you found on the 17th:** panel 1PA's directory, rating, present load, spare spaces and voltage under
+>    load; 1PA-3,5's breaker and where it ends; the twist-lock's panel and breaker.
 > 2. **1PA-3,5 for FT-1's laser:** if it's live on a 15 or 20 A two-pole breaker, could it get the laser's receptacle
 >    and a lockable disconnect at the blank box?
 > 3. **The twist-lock for CuDED-1:** is its circuit free and dedicated, and what was it installed for? Could it be
->    extended into the enclosure (about 9 m) to an L21-30R at our machine, with the sink's receptacle blanked off?
-> 4. **New circuits from 1PA:**
->    - a 120 V 20 A circuit for FT-1's chiller;
->    - for FT-1's other loads, 1PA-12 if the 120 V printer it was drawn for isn't there, otherwise a new circuit;
->    - whatever 1PA-3,5 and the twist-lock can't cover: a 2-pole 20 A circuit for FT-1's laser, or a 2-pole 40 A
->      circuit with a neutral for CuDED-1 (60 A for a 1.5 kW laser). If 1PA can't take these, which panel can?
-> 5. **Or the transformer, for CuDED-1:** could it share the atomizer's supply but never run at the same time? That
->    could be one receptacle that either machine plugs into, a double-throw switch with a second receptacle, or two
->    breakers with a key interlock. Or could the 40 A fuses and the 40 A primary breaker go to 60 A, with a small panel
->    on the secondary, so that both run at once?
-> 6. **For each option you would do:** the cost and lead time, whether it's a revision to R4939 or a new work order,
->    who designs, installs and inspects it, and whether a permit is needed. Please give FT-1's part separately from
->    CuDED-1's, since they're charged to different budgets.
-> 7. **Also:**
->    - the clear width of the room's entrance door and of the enclosure's strip doorway (CuDED-1's frame is 850 mm deep
->      and 1,600 mm tall);
->    - the floor's rated load where CuDED-1 would stand;
->    - whether the room's HVAC can take about 4–4.5 kW more while both machines run, or about 8 kW if CuDED-1 also needs a
->      chiller of its own.
+>    extended about 9 m into the enclosure to an L21-30R at our machine, with the sink's receptacle blanked off?
+> 4. **New circuits from 1PA,** or from whichever panel can take them: 120 V 20 A for FT-1's chiller; 1PA-12 (if the
+>    printer it was drawn for isn't there) or a new 120 V 20 A circuit for the rest of FT-1; and whatever 1PA-3,5 and
+>    the twist-lock can't cover: two-pole 20 A for FT-1's laser, or two-pole 40 A with a neutral for CuDED-1 (60 A
+>    for a 1.5 kW laser).
+> 5. **Or the transformer, for CuDED-1:** could it share the atomizer's supply, interlocked so only one runs (a shared
+>    receptacle, a double-throw switch, or key-interlocked breakers)? Or could the fuses and the primary breaker go
+>    from 40 to 60 A, with a small panel on the secondary, so both run at once?
+> 6. **For each option you'd do:** cost and lead time; a revision to R4939 or a new work order; who designs, installs
+>    and inspects; and whether it needs a permit. Please price FT-1's part separately, since the two machines have
+>    different budgets.
+> 7. **Also:** the clear widths of the room's door and the enclosure's strip doorway (CuDED-1's frame is 850 mm deep
+>    and 1,600 mm tall); the floor's rated load where CuDED-1 would stand; and whether the HVAC can take about
+>    4–4.5 kW more with both machines running (about 8 kW if CuDED-1 needs a chiller of its own).
 >
 > We'd be glad to meet in the room again. Thank you.
 
