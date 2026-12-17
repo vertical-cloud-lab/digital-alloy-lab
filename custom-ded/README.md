@@ -83,8 +83,10 @@ DED's slow steps now, not after the LPBF runs.**
     month of gas and powder and 10 % contingency, or $27,000 / $59,500 / $184,500 with Facilities' work
     ([`design/audit/`](design/audit/README.md)). 34 of the 75 lines were read live on 2026-12-16 and 17, partly
     through the lab Pi; 7 reuse the LPBF's reads, and 34 are still estimates.
-  - The audit is not yet folded into `bom.csv`. Freight and about $4,000 of duty on the Chinese parts are not
-    carried (estimate). The design's first pass gave $26,000 / $53,000 / $171,500
+  - The audit is not yet folded into `bom.csv`. Not carried yet, all estimates: the return photodiode
+    ($500–1,500, in the $73,500), a 3–6° head tilt mount, the rack variant's cabinet and cables, and freight and
+    about $4,000 of duty on the Chinese parts. Together they come to about $6,000–8,000
+    ([`design/architecture.md`](design/architecture.md), section 12). The design's first pass gave $26,000 / $53,000 / $171,500
     ([`design/out/bom-totals.md`](design/out/bom-totals.md)).
   - The high end is every line at its top at once (a Western head, Powder Motion Labs feeders, Zaber stages).
 - **What it prints, per the melt-pool model** ([`sim/meltpool/`](sim/meltpool/README.md)):

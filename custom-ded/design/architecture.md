@@ -342,6 +342,13 @@ material lines.
   refused the runner, eBay began returning error pages after nine searches through the lab Pi (and a 403 on its
   home page when retried at 21:55 UTC), and McMaster-Carr showed a bot check (one screenshot each, no retry).
   Re-read them with `bom.py`'s URLs or new searches.
+- **Not in the BOM yet** (added 2026-12-17 at integration; all estimates). Together these are about $6,000-8,000:
+  - the return-light photodiode with filter, amplifier and interlock wiring that the safety study asks for:
+    $500-1,500 (`../safety/controls-cost.csv`, LZ-08);
+  - a 3-6° tilt mount for the head: about $100-300, made at BYU;
+  - for the rack variant (`../cad/README.md`, section 8), a 24U cabinet with shelves, rack cases for the controls,
+    and 3 m runs of water hose and cable: about $1,500-2,000;
+  - freight, and about $4,000 of duty on the Chinese parts (`audit/README.md`).
 - **No maker gave a returned-power limit**; only nLIGHT claims hardware protection. Ask before buying.
 - **The 1 kW Raycus's own data sheet was not read** (its Chinese site timed out); the power budget uses JPT's 1 kW
   draw (3.0 kW) and the Raycus 750 W guide's water rules.
