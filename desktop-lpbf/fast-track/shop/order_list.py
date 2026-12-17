@@ -18,7 +18,8 @@ ordered by this script or by the run that wrote it; ME Orders and approvals are 
     python3 desktop-lpbf/fast-track/shop/order_list.py
 
 Writes order-now.md (next to this script) and out/order-now.csv; with --json, also /tmp/order-rows.json for checking.
-out/live-reads-2026-12-16.csv is the input: the reads, curated by hand.
+out/live-reads-2026-12-16.csv is the input: the reads, curated by hand. out/live-reads-2026-12-17.csv re-reads the
+critical-path rows that a plain request from the runner could reach (no Pi), and its lines replace the Dec 16 ones.
 Standard library only.
 """
 from __future__ import annotations
@@ -94,8 +95,8 @@ NOW = {
     "S19": "flagged on Dec 12; the agent is in stock today (the sold-out item was the dustpan)",
     "G1b": "1-2 weeks", "L8b": "Edmund: 'CONTACT US' (not stocked)", "M1d": "Zaber's holiday closures",
     "M2": "Zaber's holiday closures", "S17": "DENIOS: 'Ships In: On request'",
-    "C5": "Zaber's supply: order with M1d and M2", "E1": "no stock or ship date shown; the box is cut on Jan 4",
-    "H2": "AutomationDirect has 4 SL4848-VR-D; H2, H2b and H5 need 3", "H2b": "as H2", "H5": "as H2",
+    "C5": "Zaber's supply: order with M1d and M2", "E1": "'In Stock' (Dec 17) but no ship date shown; the box is cut on the VF-4 Jan 6",
+    "H2": "AutomationDirect had 4 SL4848-VR-D on Dec 16 and 3 on Dec 17; H2, H2b and H5 need all 3", "H2b": "as H2", "H5": "as H2",
     "M1e": "one cordset: 0 at Digi-Key until Jan 18", "MON2": "MCWHL7 on lead time; SM1T2 3-4 weeks",
     "G10b": "60 business days: order now or use a stand-in",
     "S1": "IDEC's FB3W-413Z box: 27-week factory lead at Digi-Key (or an in-stock box); the tower light ~15 days",
@@ -133,7 +134,7 @@ VIA_WHY = {
            "1 in stock) or #17-561 (uncoated, 17 in stock); a quote for #29-606 would land about Jan 20-25",
     "L9": "out of stock: email EKSMA and Standa on Thursday, decide by Tue Dec 22; after Fri Dec 18 only the card places "
           "it before Jan 4",
-    "E1": "no stock or lead time shown: ask Solutions Direct for a ship date with the order",
+    "E1": "'In Stock' on Dec 17 but no ship time shown: ask Solutions Direct for a ship date with the order",
     "S17": "DENIOS: 'Ships In: On request' (McMaster's bonding reel, $295, ships in 1-3 days)",
     "G2": "a call to the gas supplier the lab's argon already comes from; a new rental agreement would be a quote, "
           "1-3 weeks", "G2b": "as G2",
@@ -236,10 +237,20 @@ def fnum(x, d=None):
         return d
 
 
+READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv")   # Dec 17: the critical-path rows, read again
+
+
 def load_live():
+    """Every page read, by parts.csv id. A later file's line replaces the earlier one with the same id, role and part
+    number, so each line shows its latest read."""
+    lines = {}
+    for name in READS:
+        if (OUT / name).exists():
+            for r in csv.DictReader(open(OUT / name, newline="")):
+                lines[(r["id"], r["role"], r["part_number"])] = r   # dicts keep the first file's order
     live = defaultdict(list)
-    for r in csv.DictReader(open(OUT / "live-reads-2026-12-16.csv", newline="")):
-        live[r["id"]].append(r)
+    for (pid, _, _), r in lines.items():
+        live[pid].append(r)
     return live
 
 
@@ -724,8 +735,10 @@ def write_doc(rows, outside, live, T):
                        f"({', '.join(r['id'] for r in late_assumed)}), are assumed at 3-10 business days, so in hand "
                        f"{fmt(max(r['in_hi'] for r in late_assumed))} at worst. Choose the parts on Thursday and the "
                        f"dates firm up.")
-    utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"])
+    utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-16"))
     t0, t1 = utc[0], utc[-1]
+    re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17"))
+    re17_ids = {x["id"] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17")}
     mt = lambda t: f"{int(t[:2]) - 7 - 12}:{t[3:]}"   # UTC to Mountain (pm), for 19:00-23:59 UTC
     partial = [r["id"] for r in rows if any(x["role"] == "rest" for x in r.get("lines", []))]
     cnc = cnc_rows()
@@ -763,13 +776,16 @@ def write_doc(rows, outside, live, T):
 Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-17 00:22 UTC, which adds BYU's own
 ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between {t0} and {t1} UTC ({mt(t0)}-{mt(t1)} pm
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
-only in part; section 9 lists them.
+only in part; section 9 lists them. The critical-path pages a plain request could reach were read again on Thu Dec 17,
+{re17[0]}-{re17[-1]} UTC, with no Pi: {len(re17)} lines of {len(re17_ids)} rows, none with a new lead time (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
 - Files: [`out/order-now.csv`](out/order-now.csv) has one line per `parts.csv` row, with its route, approve-by,
   placement and in-hand dates. [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) has every page read,
-  with the quote, price, lead time and read time. [`order_list.py`](order_list.py) writes both, and this file;
+  with the quote, price, lead time and read time, and
+  [`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv) the critical-path lines read again on Dec 17.
+  [`order_list.py`](order_list.py) writes the order CSV and this file;
   [`byu_orders.py`](byu_orders.py) holds the ordering lag.
 - The need dates come from the break schedule, [`break-plan.md`](break-plan.md).
 - **How to read the dates:**
@@ -861,6 +877,11 @@ rounds anything over $1,000 to the nearest $500.
 
 {T['po']}
 
+   For the Zaber stages, request Zaber's quote online first thing (the "Buy / Quote" button on each stage's page).
+   A requisition needs a written quote anyway, and Zaber's holiday banner says it "will continue to provide accurate
+   lead times on RFQs and order confirmations". Zaber is closed Dec 25, Dec 28 and Jan 1, with limited service from
+   Dec 24 to Jan 1.
+
 3. **Use Sterling's card where it changes something** (section 0a). The card is the only route that skips the
    office's queue, and it has the same $3,500 per-transaction limit.
 4. **Everything else goes through ME Orders today: {len(me_rows)} rows, about {round500(sum(r['price'] for r in me_rows))}.**
@@ -876,6 +897,10 @@ office's closure is involved.
 {card_section(rows)}
 
 Each row is one vendor's whole order, so nothing is split to fit the limit.
+
+**Stock that is running out.** AutomationDirect had 4 SOLO SL4848-VR-D temperature controllers on Dec 16 and 3 on
+Dec 17, and H2, H2b and H5 need all 3. On the card on Thursday, AutomationDirect's whole order (about $1,000: C6's and
+C6b's rail parts and the three controllers) is held a day sooner than the office can place it.
 
 ## 1. Order now (Thu Dec 17)
 
@@ -1016,6 +1041,30 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     over DevTools only, with no typing and no clicks.
   - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
     moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
+- **Read again on Thu Dec 17, {re17[0]}-{re17[-1]} UTC**
+  ([`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv)): the critical-path pages that a plain request
+  from the runner could reach, with no Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
+  "through the Pi where blocked" of Dec 16 was for that day's reads. Three Digi-Key pages were read through a page
+  fetcher. Each line replaces its Dec 16 line in the tables.
+  - **No lead time changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
+    same. AutomationDirect still has C6's rail parts and C6b's rail in stock, and Digi-Key still has S1's relay, L6's
+    supply, L7's hood and C5's 24 V supply. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
+    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1).
+  - **What changed:**
+    - E1's box now reads "Availability: In Stock", still with no ship time, so it stays at the assumed 3-10 business
+      days.
+    - B7's anchors read "In Stock" and usually ship within 24 business hours.
+    - G5's new-unit fallback (Process Insights) is sold out, and SOLO's controller (H2) is down to 3 in stock.
+    - The Dec 16 file's links to Edmund's #17-561 and #22-070 were cut short. They are fixed in the Dec 17 file.
+  - **Not read again:**
+    - OCO's laser page (L1; HTTP 429);
+    - the eBay listings (L3, L4, L5b, G5; HTTP 403);
+    - Global Industrial's bench (B1; HTTP 403);
+    - McMaster, whose stock and delivery text needs the page's scripts;
+    - Dell's PC (C1). Its text without scripts gives no delivery date, and shows "Sold Out" and a "technical issue"
+      note by the buy buttons, so check it before ordering.
+
+    Check each used one-off on Thursday before paying: any of them can sell at any time.
 - **Every read was checked by hand against the page text.** That check caught four false readings:
   - Thorlabs pages carry a hidden "3-4 weeks" transfer note on every item. LG1 and LSS10N say "Available Today".
   - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
