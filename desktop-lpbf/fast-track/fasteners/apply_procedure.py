@@ -11,7 +11,8 @@ change; --force writes anyway.
 Why patch rather than regenerate: procedure4.py numbers its steps as it goes, and the assembly model has changed
 since v4 was cut (its signature was 9b14865ba323; #408, #409, #426 and others have changed it since), so a fresh run
 would renumber every step and break the every-step video's timeline and the chapter READMEs that cite steps by ID.
-A full regeneration with procedure4.py would lose these fixes unless its fastener_spec makes them too (see README).
+procedure4.py runs label() below before it writes, so a full regeneration keeps the torques and label fixes; the order
+fixes and new steps are keyed to v4's step ids and would need mapping by hand.
 
 What it does, from schedule.py's JOINTS:
   * sets the torque on every fastener step a joint matches (S1 to FT-1V), with the joint's ID;
@@ -74,28 +75,19 @@ def short(t):
     return re.split(r" \(|, ", t, maxsplit=1)[0]
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if procedure.yaml would change")
-    ap.add_argument("--force", action="store_true", help="write even if procedure.yaml has edits of its own")
-    a = ap.parse_args(argv)
-    root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True,
-                          check=True).stdout.strip()
-    rel = PROC.relative_to(root).as_posix()
-    v4 = subprocess.run(["git", "show", "%s:%s" % (V4_REF, rel)], cwd=root, capture_output=True, text=True,
-                        check=True).stdout
-    text = PROC.read_text()
-    doc = yaml.safe_load(v4)
-    st = doc["steps"]
-    log = []
+def label(st, note=None, leave=LEAVE):
+    """Torque, torque tool, joint id and label fixes on every fastener step a joint in schedule.py matches.
 
-    def note(sid, what, before, after, jid=""):
-        log.append(dict(step=sid, change=what, before=before, after=after, joint=jid))
+    Works on any procedure procedure4.py writes, not only v4's: it matches steps by device, type and support, not
+    by id. procedure4.py calls it with leave=() before it writes procedure.yaml."""
+    if note is None:
+        def note(*a):
+            pass
 
-    # 1. torques and labels on v4's own fastener steps
+    # torques and labels
     for s in st:
         f = s.get("fasteners")
-        if not f or s["id"] in LEAVE:
+        if not f or s["id"] in leave:
             continue
         hits = [j for j in S.JOINTS for p in j["proc"] if S.matches(p, s)]
         if not hits:
@@ -130,7 +122,7 @@ def main(argv=None):
             break
         s["joint"] = j["jid"]
 
-    # 1b. the frame's T-nut steps carry no support, so a T-nut is in a 45 post (13129) when the bracket screw it
+    # the frame's T-nut steps carry no support, so a T-nut is in a 45 post (13129) when the bracket screw it
     # feeds is an M6 x 16 into a post
     feeds = {}
     for s in st:
@@ -143,6 +135,29 @@ def main(argv=None):
             f = s["fasteners"]
             note(s["id"], "type", f["type"], S.T13129[0], "E4-TNUT")
             f["type"], f["source"], s["what"] = S.T13129[0], S.T13129[1], S.T13129[0]
+    return st
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if procedure.yaml would change")
+    ap.add_argument("--force", action="store_true", help="write even if procedure.yaml has edits of its own")
+    a = ap.parse_args(argv)
+    root = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True,
+                          check=True).stdout.strip()
+    rel = PROC.relative_to(root).as_posix()
+    v4 = subprocess.run(["git", "show", "%s:%s" % (V4_REF, rel)], cwd=root, capture_output=True, text=True,
+                        check=True).stdout
+    text = PROC.read_text()
+    doc = yaml.safe_load(v4)
+    st = doc["steps"]
+    log = []
+
+    def note(sid, what, before, after, jid=""):
+        log.append(dict(step=sid, change=what, before=before, after=after, joint=jid))
+
+    # 1. torques and labels on v4's own fastener steps
+    label(st, note)
 
     # 2. order fixes
     def pos(sid):
