@@ -260,3 +260,22 @@ def test_cli_simulates_the_now_set(tmp_path, capsys):
     text = capsys.readouterr().out
     assert "the $35,000 cap's FT-1" in text
     assert rc != 0 or "STROKE_LOAD" in text
+
+
+def test_the_chillers_set_point_against_a_humid_room(rig):
+    cfg = Config().now_set()
+    cfg.cooling.room_sensor = True                    # the SHT45 fitted (a later line)
+    r = rig(cfg)
+    r.w.room_rh_pct = 95.0                            # dew point a little under the room: within 2 K of 22 C
+    r.w.room_C = 22.5
+    s = r.run(3)
+    r.assert_safe()
+    assert s["fault"]["code"] == "DEW_POINT" and "the chiller's set point at 22.0 C" in s["fault"]["message"]
+
+
+def test_no_room_sensor_on_the_now_set_is_a_warning(rig):
+    r = rig(Config().now_set())
+    r.w.room_rh_pct = 99.0
+    s = r.run(2)
+    assert s["result"] == "complete" and "DEW_POINT_UNCHECKED" in s["warnings"]
+

@@ -430,14 +430,24 @@ class Supervisor:
                      dict(open=names))
 
     def _dew(self, t, s, arming: bool) -> None:
-        """The room's dew point against the loop's supply (cooling/README.md §2.4). Arming: refused within
-        dew_margin_K (and with no reading); while armed: DEW_POINT once the dew point reaches the supply, a warning
-        within the margin."""
+        """The room's dew point against the loop's supply (cooling/README.md §2.4), or the chiller's set point (issue
+        544). Arming: refused within dew_margin_K (and with no reading); while armed: DEW_POINT once the dew point
+        reaches the supply, a warning within the margin. With no room sensor, a warning at arming."""
         co = self.cfg.cooling
-        if not (co.water_loop and co.room_sensor):
+        if not (co.water_loop or co.chiller):
             return
-        sup = s.get("loop_supply_C", float("nan"))
-        if not co.supply_from_solo or sup is None or not math.isfinite(sup):
+        if not co.room_sensor:                   # issue 544: the SHT45 is a later line under the $35,000 cap
+            if arming:
+                self._warn("DEW_POINT_UNCHECKED", "no room sensor (the SHT45 is a later line): the room's dew point "
+                                                  "against the cooling water isn't checked. Read the room's "
+                                                  "hygrometer before a build in humid weather")
+            return
+        src = "the loop's supply"
+        if co.chiller and not co.water_loop:     # issue 544: the chiller in constant-temperature mode
+            sup, src = co.chiller_C, "the chiller's set point"
+        else:
+            sup = s.get("loop_supply_C", float("nan"))
+        if co.water_loop and (not co.supply_from_solo or sup is None or not math.isfinite(sup)):
             if co.supply_from_solo:
                 self._warn("LOOP_SUPPLY_SIGNAL", "the loop SOLO's PV isn't answering: the dew-point check takes the "
                                                  f"low trip, {co.low_trip_C:.1f} C")
@@ -453,18 +463,18 @@ class Supervisor:
         margin = sup - td
         if arming and margin < co.dew_margin_K:
             raise Fault(Code.DEW_POINT, f"the room's dew point is {td:.1f} C ({room:.1f} C, {rh:.0f} % RH), within "
-                                        f"{co.dew_margin_K:g} K of the loop's supply at {sup:.1f} C: water would "
+                                        f"{co.dew_margin_K:g} K of {src} at {sup:.1f} C: water would "
                                         "condense on the laser's and the head's cooled parts. Dry the room or raise the "
-                                        "loop's set point", t, dict(dew_point_C=round(td, 2), supply_C=sup))
+                                        "water's set point", t, dict(dew_point_C=round(td, 2), supply_C=sup))
         if arming:
             self.log.event("info", "DEW_POINT", f"dew point {td:.1f} C, supply {sup:.1f} C: {margin:.1f} K margin")
             return
         if self.armed and margin <= co.dew_stop_K:
-            raise Fault(Code.DEW_POINT, f"the room's dew point, {td:.1f} C, reached the loop's supply at {sup:.1f} C",
+            raise Fault(Code.DEW_POINT, f"the room's dew point, {td:.1f} C, reached {src} at {sup:.1f} C",
                         t, dict(dew_point_C=round(td, 2), supply_C=sup))
         if margin < co.dew_margin_K:
             rel = f"within {margin:.1f} K of" if margin >= 0 else f"{-margin:.1f} K above"
-            self._warn("DEW_NEAR", f"the room's dew point, {td:.1f} C, is {rel} the loop's supply ({sup:.1f} C)")
+            self._warn("DEW_NEAR", f"the room's dew point, {td:.1f} C, is {rel} {src} ({sup:.1f} C)")
 
     def _stroke(self, ax, kind: str, err_um: float) -> None:
         """One stroke's largest following error against Config.stroke (stroke.py); into the layer's row."""
