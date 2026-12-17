@@ -61,6 +61,31 @@ EVIDENCE = {   # files in EVD, in panel order (credits in ../evidence_credits.cs
     "p5_kickbracket": ["P5_usaf_190116-F-OD616-0001.jpg", "P5_usaf_f22_cockpit_museum.jpg"],
     "p6_horn": ["P6_nasa_tempestd.jpg", "P6_nasa_gpm_tvac.jpg", "P6_catalog_render.png"],
 }
+FOOTAGE_DIR = os.environ.get("DAL571_FOOTAGE", "/tmp/dal571/footage")
+# Public-domain NASA test footage (NASA Image and Video Library), shown as representative tests, never as the part.
+# file: the "~medium.mp4" rendition of the nasa_id, saved under FOOTAGE_DIR; credits in ../evidence_credits.csv.
+FOOTAGE = {
+    "p1_injector": dict(file="v1.mp4", start=4.5, dur=9.0,
+                        what="NASA's 3D-printed rotating detonation rocket engine firing at Marshall, 2023",
+                        credit="NASA/MSFC, public domain (images.nasa.gov, PN068 HF-12)",
+                        say="Real footage: NASA's printed rotating detonation engine firing at Marshall in 2023. "
+                            "It is a representative hot fire, not this injector."),
+    "p2_tank": dict(file="v2.mp4", start=15.0, dur=8.0,
+                    what="The James Webb Space Telescope on Goddard's shaker, 2019",
+                    credit="NASA/GSFC, public domain (images.nasa.gov)",
+                    say="Real footage: the Webb telescope on Goddard's shaker table in 2019, a representative "
+                        "vibration test, many times larger than this tank's."),
+    "p6_horn": dict(file="v3.mp4", start=44.0, dur=8.0,
+                    what="ICESat-2's ATLAS instrument going into a thermal vacuum chamber at Goddard, 2014",
+                    credit="NASA/GSFC, public domain (images.nasa.gov)",
+                    say="Real footage: ICESat-2's laser instrument going into a thermal vacuum chamber at Goddard, "
+                        "a representative thermal vacuum test."),
+}
+INTRO_FOOTAGE = dict(file="v4.mp4", start=15.0, dur=8.0,
+                     what="NASA Glenn printing its GRX-810 alloy by laser powder bed fusion, 2023",
+                     credit="NASA/GRC, public domain (images.nasa.gov)",
+                     say="All six are made by laser powder bed fusion: a laser melts metal powder one thin layer at "
+                         "a time.")
 CATALOG_RENDER_CREDIT = "Catalog reconstruction (vertical-cloud-lab/aerospace-am-reference-parts, MIT)"
 
 
@@ -472,6 +497,31 @@ def vis_rows(key, shot):
     return {int(r["frame"]): r for r in csv.DictReader(open(p))}
 
 
+def add_footage(cut, ft, tag, label="Real test footage, representative (not this part)"):
+    src = os.path.join(FOOTAGE_DIR, ft["file"])
+    if not os.path.exists(src):
+        return
+    tmp = os.path.join(WORK, "footage_" + tag)
+    os.makedirs(tmp, exist_ok=True)
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ft["start"]), "-t", str(ft["dur"]), "-i", src, "-an",
+                    "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=decrease,"
+                           f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2", os.path.join(tmp, "%04d.png")], check=True)
+    d_nar = cut.say(ft["say"], tag)
+    n = 0
+    last = None
+    for fn in sorted(os.listdir(tmp)):
+        img = Image.open(os.path.join(tmp, fn)).convert("RGB")
+        img = text_block(img, [(label, "title"), (ft["what"], ""), (ft["credit"], "accent")], width=640,
+                         title_size=18, size=14)
+        cut.frame(img)
+        last = img
+        n += 1
+    if last is not None and d_nar > n / FPS:
+        cut.hold(d_nar - n / FPS)
+
+
 def add_part(cut, key):
     m = META[key]
     nar = N.PARTS[key]
@@ -529,7 +579,9 @@ def add_part(cut, key):
         clip = (b - a + 1) / FPS
         if d_nar > clip and last is not None:
             cut.hold(d_nar - clip)
-    # 4 evidence
+    # 4 real test footage (representative), then the evidence panel
+    if key in FOOTAGE:
+        add_footage(cut, FOOTAGE[key], key + "-footage")
     cut.frame(evidence_panel(key))
     d_nar = cut.say(nar["evidence"], key + "-ev")
     cut.hold(max(6.0, d_nar) - 1 / FPS)
@@ -550,12 +602,13 @@ def cmd_full():
                          "DAL issue 568, thread 2 (issue 571). Draft renders: Blender Cycles on a 4-core runner."))
     d_nar = cut.say(N.INTRO, "intro")
     cut.hold(max(4.0, d_nar))
+    add_footage(cut, INTRO_FOOTAGE, "intro-footage", label="How the parts are made (real footage)")
     for key in ORDER:
         if os.path.exists(os.path.join(OUT, key, "tests", "timeline.json")):
             add_part(cut, key)
     cut.frame(title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
-                         "Narration: Piper TTS, LJSpeech voice (public domain). Images: NASA, U.S. Air Force, U.S. Space "
-                         "Force (public domain); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
+                         "Narration: Piper TTS, LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air "
+                         "Force, U.S. Space Force (public domain); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
     d_nar = cut.say(N.OUTRO, "outro")
     cut.hold(max(4.0, d_nar))
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)

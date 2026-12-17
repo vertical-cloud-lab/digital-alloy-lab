@@ -514,8 +514,31 @@ def st_hotsection(s, mode):
                                          (0.40, 1.6), (0.30, 2.2), (0.0, 2.2)], M("paint_white"), seg=64,
                               rot=(0, math.radians(90), 0)))
         ghost([eng])
-        for sx in (-1, 1):
-            s.add(lib.box(f"e_mount{sx}", (0.2, 0.2, 1.2), M("paint_yellow"), loc=(sx * 0.6, 0, -0.65)))
+        # what sits inside the case, so the tip has its neighbors: fan, core shaft, the ring of 19 nozzles and
+        # their manifold, a ghosted combustor liner and the first turbine disc (all grade D)
+        X = (0, math.radians(90), 0)
+        s.add(lib.cyl("e_spinner", 0.25, 0.30, M("ti64"), loc=(-1.45, 0, 0), rot=(0, math.radians(-90), 0), r2=0.02))
+        s.add(lib.cyl("e_hub", 0.26, 0.14, M("ti64"), loc=(-1.52, 0, 0), rot=X))
+        for b in range(18):
+            th = 2 * math.pi * b / 18
+            bl = s.add(lib.box(f"e_blade{b}", (0.16, 0.012, 0.66), M("ti64"),
+                               loc=(-1.45, 0.60 * math.cos(th), 0.60 * math.sin(th))))
+            bl.rotation_mode = "ZYX"
+            bl.rotation_euler = (th - math.pi / 2, 0, math.radians(40))
+        s.add(lib.cyl("e_shaft", 0.06, 3.4, M("steel"), loc=(-1.4, 0, 0), rot=X))
+        s.add(lib.cyl("e_turbine", 0.33, 0.05, M("in625"), loc=(0.32, 0, 0), rot=X))
+        ghost([s.add(lib.tube("e_liner", 0.335, 0.235, 0.24, M("cocr"), loc=(-0.02, 0, 0), rot=X))])
+        for b in range(19):
+            th = math.pi + 2 * math.pi * b / 19      # nozzle 0 at -Y, where the tip is mounted
+            c_, s_ = math.cos(th), math.sin(th)
+            st_ = s.add(lib.cyl(f"e_stem{b}", 0.011, 0.27, M("steel"), loc=(-0.035, 0.31 * c_, 0.31 * s_ - 0.02 * (b == 0))))
+            st_.rotation_euler = (th - math.pi / 2, 0, 0)
+        s.add(lib.torus("e_manifold", 0.585, 0.012, M("steel"), loc=(-0.035, 0, 0), rot=X))
+        # thrust-stand cradle under the fan case and a rear post, both clear of the combustor at x = 0
+        s.add(lib.box("e_cradle", (0.3, 1.3, 0.3), M("paint_yellow"), loc=(-1.25, 0, -1.08)))
+        s.add(lib.box("e_post", (0.18, 0.18, 0.84), M("paint_yellow"), loc=(1.25, 0, -0.81)))
+        s.wide_pts = [Vector((x, y, z)) for x in (-1.7, 2.6) for y in (-1.0, 1.0) for z in (-1.25, 1.0)]
+        s.dwell = 44
         fl = s.add(flame("e_exhaust", 2.4, 0.30, 0.55, (0.9, 0.6, 0.4), 1.2))
         fl.rotation_euler = (0, math.radians(90), 0)
         fl.location = (2.2, 0, 0)
@@ -606,7 +629,7 @@ def main():
     timeline = []
     f = 1
     for i, s in enumerate(stations):
-        f0, f1 = f, f + DWELL
+        f0, f1 = f, f + getattr(s, "dwell", DWELL)
         if (pid, s.kind) in POSE:
             s.pose = POSE[(pid, s.kind)]
         zmin, zmax = extents(s.pose)
@@ -643,8 +666,19 @@ def main():
         if getattr(s, "true_scale", False):
             pts = lib.bbox_points([mesh]) + [loc + Vector((d, 0, 0)) for d in (-0.4, 0.4)]
         d = lib.fit_dist(pts, cen, s.cam["az"], s.cam["el"], 50, fill=s.cam.get("fill", 0.8))
-        lib.cam_key(cam, tgt, f0, lib.orbit_point(cen, d, s.cam["az"], s.cam["el"]), cen, 50)
-        lib.cam_key(cam, tgt, f1, lib.orbit_point(cen, d * 0.93, s.cam["az"] + 10, s.cam["el"] + 2), cen, 50)
+        if getattr(s, "wide_pts", None):
+            # start wide on the whole rig (the part is a few pixels), then push in through the ghosted case
+            wpts = [s.root.matrix_world @ p for p in s.wide_pts]
+            wcen = sum(wpts, Vector()) / len(wpts)
+            dw = lib.fit_dist(wpts, wcen, s.cam["az"] + 15, s.cam["el"] + 6, 50, fill=0.9)
+            lib.cam_key(cam, tgt, f0, lib.orbit_point(wcen, dw, s.cam["az"] + 15, s.cam["el"] + 6), wcen, 50)
+            lib.cam_key(cam, tgt, f0 + 12, lib.orbit_point(wcen, dw * 0.97, s.cam["az"] + 12, s.cam["el"] + 6), wcen,
+                        50)
+            lib.cam_key(cam, tgt, f1 - 6, lib.orbit_point(cen, d, s.cam["az"], s.cam["el"]), cen, 50)
+            lib.cam_key(cam, tgt, f1, lib.orbit_point(cen, d * 0.96, s.cam["az"] + 3, s.cam["el"] + 1), cen, 50)
+        else:
+            lib.cam_key(cam, tgt, f0, lib.orbit_point(cen, d, s.cam["az"], s.cam["el"]), cen, 50)
+            lib.cam_key(cam, tgt, f1, lib.orbit_point(cen, d * 0.93, s.cam["az"] + 10, s.cam["el"] + 2), cen, 50)
         if getattr(s, "section", False):
             cutter = lib.box("section_cutter", (4 * u, 4 * u, 4 * u), None, loc=(0, -2 * u - 10 * u, 0), parent=local)
             cutter.hide_render = True
