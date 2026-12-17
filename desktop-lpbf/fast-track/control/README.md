@@ -48,9 +48,12 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   26 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
   backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build (500 layers)
   in 13 s.
-- **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 14.6 min, ready at 23.4 min (the
-  heaters start once O₂ < 1 %), 67 layers in 32 min, cool to 60 °C in 47 min, vent to 19.5 % O₂ in 19 min:
-  **2.0 h from start to safe-to-open**, 1.2 m³ of argon. The purge time sits inside the study's 13-31 min.
+- **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 3.6 min, ready at 17.2 min (the
+  heaters start once O₂ < 1 %), 67 layers in 34 min, cool to 60 °C in 47 min, vent to 19.5 % O₂ in 19 min:
+  **1.95 h from start to safe-to-open**, 1.0 m³ of argon. The purge goes through the diffuser low on one wall with
+  the nozzle off and the vent at the top open (`parts.csv` G9), as the purge CFD ran it: 3.1 min to 1000 ppm in
+  the box, 3.4 min at the exhaust where the trace cell samples (`Gas.purge_mixing_factor`, fitted to it); the
+  cell's 90 s of sampling sets the rest (issue 493; the study's 13-31 min came before the CFD).
 - **Six findings change parts or numbers elsewhere in the study:**
   1. **The RTC5 cannot drive the 2003 hurrySCAN 25 on its own.** Its head connector speaks SL2-100 only; an XY2-100
      head needs SCANLAB's XY2-100 converter, which isn't in `parts.csv` (RTC5 manual Rev. 1.9 e, pp. 41-43).
@@ -109,7 +112,10 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 
 ### 1.1 The sequence
 
-- **Start-up.** Argon on (~27 L/min). The trace cell's sample valve opens once the percent sensor reads < 1.5 %. The
+- **Start-up.** Argon on: 20 L/min through the purge diffuser low on one wall, with the nozzle off and the vent at the
+  top of the door open (`parts.csv` G9; the fast-track README §3.4), until the box is under 1000 ppm; then the vent is
+  closed and the nozzle's ~27 L/min takes over. How the argon is switched from the diffuser to the nozzle isn't drawn
+  yet (G9 is not designed in detail). The trace cell's sample valve opens once the percent sensor reads < 1.5 %. The
   heaters start below 1 % O₂. The purge ends below 1000 ppm, but only once the cell has sampled for `trace_settle_s`
   (90 s): a cell left sealed in argon since the last vent reads low until the box's gas reaches it. A cell that opens
   on a purge from air must also have risen toward its range by then. One that never rose isn't seeing the box (its
