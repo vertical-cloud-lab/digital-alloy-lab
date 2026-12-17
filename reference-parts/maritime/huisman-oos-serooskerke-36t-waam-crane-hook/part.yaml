@@ -1,0 +1,150 @@
+slug: huisman-oos-serooskerke-36t-waam-crane-hook
+part: Huisman 36 t SWL WAAM crane hook, first class-certified printed crane hook installed on a vessel (OOS Serooskerke)
+catalog_id: huisman-oos-serooskerke-36t-waam-crane-hook
+generated_utc: '2026-12-17T22:16:13Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; the envelope comes from LR's 'almost nine times larger' remark about the 170
+    x 130 cm, 1,700 kg hooks (S3, read as a mass ratio), and the proportions from one photo (S1) without a known
+    scale.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), machined
+material: HSLA steel
+sources:
+  S1:
+    title: Huisman installs first 3D printed crane hook on offshore vessel
+    org: 3D Printing Industry
+    date: '2019-05-09'
+    url: https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/
+    license: copyrighted, cited only
+    used_for: 'featured photo (via Huisman) of the 36 t hook as installed, a sling in its seat: proportions of seat,
+      body and tip'
+  S2:
+    title: 'Video: World''s First Installed 3D-Printed Crane Hook'
+    org: The Maritime Executive
+    date: '2019-05-07'
+    url: https://maritime-executive.com/article/video-world-s-first-installed-3d-printed-crane-hook
+    license: copyrighted, cited only
+    used_for: 36 t SWL, ABS certification, load test at more than double SWL, made in Huisman's Czech facility
+  S3:
+    title: Hooked on additive manufacturing
+    org: Lloyd's Register
+    date: '2021-09-18'
+    url: https://www.lr.org/en/knowledge/press-room/press-listing/press-release/2021/hooked-on-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: 'the 350 t hooks are about 170 x 130 cm and 1,700 kg, ''almost nine times larger than the first Huisman
+      3D printed crane hook'': the envelope here'
+dimensions:
+  swl:
+    value: 36.0
+    unit: t
+    source: 'S2 (stated: 36 tonne SWL)'
+    uncertainty: exact
+  mass_target:
+    value: 189
+    unit: kg
+    source: 'S3: 1,700 kg / 9 (reading ''nine times larger'' as mass)'
+    uncertainty: +-30 %
+  height:
+    value: 817
+    unit: mm
+    source: 'S3: 1,700 mm / 9^(1/3) = 1,700 / 2.08 (same reading)'
+    uncertainty: +-20 %
+    note: hook body plus the shank visible below the block
+  width:
+    value: 625
+    unit: mm
+    source: 'S3: 1,300 mm / 2.08'
+    uncertainty: +-20 %
+  seat_d:
+    value: 270.0
+    unit: mm
+    source: 'S1 photo: seat about 0.40 of the hook width; sets the width with h'
+    uncertainty: +-40 mm
+  h:
+    value: 195.0
+    unit: mm
+    source: 'S1 photo: body section at the bottom of the seat about 0.75 of the seat; fitted to the width and the
+      S3 mass'
+    uncertainty: +-40 mm
+  b:
+    value: 150.0
+    unit: mm
+    source: 'est.: lateral thickness about 0.8 h, usual for forged single hooks (trapezoid-like section drawn as
+      an ellipse)'
+    uncertainty: +-40 mm
+  tip_h:
+    value: 95.0
+    unit: mm
+    source: 'S1 photo: the tip is about half the body section'
+    uncertainty: +-30 mm
+  shank_d:
+    value: 135.0
+    unit: mm
+    source: 'est.: shank about 0.6 of the seat diameter, as on DIN 15401-type single hooks'
+    uncertainty: +-30 mm
+  shank_len:
+    value: 210.0
+    unit: mm
+    source: 'est.: exposed shank to the block, set so the height matches S3''s ratio'
+    uncertainty: +-80 mm
+plausible_features:
+- single (one-prong) hook with an elliptical body section on a smooth centerline
+- plain round shank; the thread, nut and swivel in the block are not drawn
+pins_down:
+- 36 t SWL, single hook, high-strength steel, WAAM in Huisman's Czech facility, ABS certified, 2019 (S1, S2)
+- load tested at more than twice SWL (S2)
+- seat about 0.4 of the hook width, tip about half the body section (S1 photo, proportions only)
+still_guessed:
+- absolute size (scaled from S3's ratio)
+- section shape (trapezoid on a real hook)
+- shank length and thread
+model:
+  bbox_mm:
+  - 628.083
+  - 150.111
+  - 830.446
+  volume_mm3: 27198123.3
+  valid_solid: true
+  mass_g_in_original_material: 213505.3
+  mass_g_in_AlSi10Mg: 72619.0
+  stl_triangles: 7488
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0733
+      up_axis: y
+      turn_deg: 60.0
+      footprint_mm:
+      - 793.09
+      - 637.09
+      height_mm: 150.11
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0428
+      up_axis: y
+      footprint_dia_mm: 835.79
+      height_mm: 150.11
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0249
+      up_axis: y
+      footprint_dia_mm: 835.79
+      height_mm: 150.11
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0733
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: huisman-oos-serooskerke-36t-waam-crane-hook.step
+  stl: huisman-oos-serooskerke-36t-waam-crane-hook.stl
+  render: render.png
+notes: S1 calls it 'the 36,000 kg hook', but its own caption and S2 give 36 t as the safe working load, not the
+  mass. The model's mass (see part.yaml) can be compared with the 190 kg implied by S3.
+section_suggestion: a full-size slice of the tip (about 100 x 90 mm section) exceeds T3's 47 mm depth; print the
+  whole hook at 0.05x (about 41 x 31 mm) on T3 or D40

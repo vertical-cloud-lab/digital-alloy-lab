@@ -1,0 +1,130 @@
+slug: cmg-316l-waterjet-impeller-personal-boat
+part: Three-vane 316L waterjet pump impeller for a 2 m personal jet boat (CMG Technologies, bound-metal filament,
+  sintered)
+catalog_id: cmg-316l-waterjet-impeller-personal-boat
+generated_utc: '2026-12-17T22:20:54Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; the shape (three wrapped vanes, conical hub, front boss) is read from S1's
+    photos, and the 85 mm size is a rough scale from a pen tip, typical of a small boat's jet unit.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal material extrusion (bound 316L filament, 0.5 mm nozzle, 80 % infill), debound and sintered
+material: 316L
+sources:
+  S1:
+    title: Boat impeller (case study)
+    org: CMG Technologies
+    date: '2023'
+    url: https://cmgtechnologies.co.uk/case_study/boat-impeller/
+    license: copyrighted, cited only
+    used_for: CMG Tech-X 316L filament on a 3DGence MP260x (0.5 mm nozzle, 80 % infill), debound and sintered; the
+      owner's own design, replacing a PETG/nylon impeller; product photo of two impellers (three vanes, conical
+      hub, front boss, a pen tip for scale) and the owner's photo of the impeller in the pump seen from the outlet
+      (hub end, shaft, vane roots)
+dimensions:
+  D:
+    value: 85.0
+    unit: mm
+    source: 'est.: S1 product photo, impeller about 280 px across against a pen tip whose cone base (about 32 px)
+      is taken as 8.5 mm; a typical small jet unit for a 2 m boat'
+    uncertainty: +-25 %
+  Z:
+    value: 3
+    unit: vanes
+    source: S1 photos (three vanes)
+    uncertainty: exact
+  hub_out:
+    value: 38.0
+    unit: mm
+    source: 'S1 outlet photo: hub end face about 270 px against a 640 px pump bore, so about 0.45 D'
+    uncertainty: +-15 %
+  hub_in:
+    value: 19.0
+    unit: mm
+    source: 'S1 product photo: front boss about 0.2 D across'
+    uncertainty: +-20 %
+  bore_d:
+    value: 10.0
+    unit: mm
+    source: 'S1 product photo: bore about 0.1 D (the owner''s photo shows a thicker shaft end, about 0.18 D)'
+    uncertainty: +-4 mm
+  hub_len:
+    value: 62.0
+    unit: mm
+    source: 'S1 product photo: hub from boss to outlet face about 0.75 D'
+    uncertainty: +-15 %
+  vane_len:
+    value: 50.0
+    unit: mm
+    source: 'S1 photos: vanes run from the outlet face to just behind the boss (about 0.6 D)'
+    uncertainty: +-15 %
+  wrap:
+    value: 130.0
+    unit: deg
+    source: 'S1 photos: each vane wraps a little over a third of a turn; neighbors overlap in the axial view'
+    uncertainty: +-25
+  t_tip:
+    value: 2.5
+    unit: mm
+    source: 'est.: printed vane tip, about five 0.5 mm extrusion widths'
+    uncertainty: +-1 mm
+plausible_features:
+- diameter 85 mm (scales every length)
+- helicoidal vanes of constant lead and constant circumferential width
+- plain round bore (the real drive, a spline, thread or key, is not visible)
+pins_down:
+- three overlapping helical vanes on a conical hub with a small front boss; vane roots flush with the flat outlet
+  face (S1 photos)
+- 316L bound-metal extrusion at 80 % infill, debound and sintered; replaced a PETG/nylon impeller that lacked strength
+  (S1)
+still_guessed:
+- absolute size
+- vane lead, thickness and leading-edge shape
+- bore and drive
+model:
+  bbox_mm:
+  - 85.168
+  - 85.165
+  - 62.0
+  volume_mm3: 55519.8
+  valid_solid: true
+  mass_g_in_original_material: 441.4
+  mass_g_in_AlSi10Mg: 148.2
+  stl_triangles: 2102
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1774
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 85.17
+      - 85.16
+      height_mm: 62.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2419
+      up_axis: z
+      footprint_dia_mm: 85.17
+      height_mm: 62.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2419
+      up_axis: z
+      footprint_dia_mm: 85.17
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2419
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.242x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: cmg-316l-waterjet-impeller-personal-boat.step
+  stl: cmg-316l-waterjet-impeller-personal-boat.stl
+  render: render.png
+section_suggestion: the whole impeller at 0.24x fits D40 (15 mm tall); a full-size 47 x 47 x 11 mm slice through
+  one vane tip and the hub fits T3

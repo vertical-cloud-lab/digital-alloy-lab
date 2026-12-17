@@ -1,0 +1,217 @@
+slug: hii-nns-dm3d-cvn80-valve-manifold
+part: 'Valve manifold body, aircraft carrier Enterprise (CVN 80): laser-powder DED by DM3D for Newport News Shipbuilding'
+catalog_id: hii-nns-dm3d-cvn80-valve-manifold
+generated_utc: '2026-12-17T22:21:14Z'
+fidelity:
+  grade: C
+  reason: 'length and assembly mass stated (S1, S3, S4); the header, four valve bosses, four outlet nozzles and
+    the inlet flange are scaled from HII''s photo (S1). The alloy is not stated: steel is assumed for the mass check.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser-powder DED (DM3D DMD), machined
+material: HSLA steel
+sources:
+  S1:
+    title: HII Installs First Additively Manufactured Valve Manifold Assembly on Aircraft Carrier at Newport News
+      Shipbuilding
+    org: HII
+    date: '2025-03-04'
+    url: https://hii.com/news/hii-installs-first-additively-manufactured-valve-manifold-assembly-on-aircraft-carrier-at-newport-news-shipbuilding
+    license: copyrighted, cited only
+    used_for: '''approximately five feet long and 1,000 pounds''; single source of fluid to multiple points; pump
+      room of CVN 80; photo DCS_25_18_83 (the installed manifold side-on, 5443 x 3629 px) used for the layout and
+      proportions'
+  S2:
+    title: DM3D powers first 3D printed valve manifold assembly installed on US Navy aircraft carrier
+    org: DM3D Technology (via Aviation Pros)
+    date: '2025-03-18'
+    url: https://www.aviationpros.com/aircraft-maintenance-technology/engines-parts/press-release/55275393/dm3d-powers-first-3d-printed-valve-manifold-assembly-installed-on-us-navy-aircraft-carrier
+    license: copyrighted, cited only
+    used_for: DM3D's DMD (laser-powder DED) process
+  S3:
+    title: HII installs first additively manufactured valve manifold on US Navy aircraft carrier
+    org: Metal AM
+    date: '2025-03-06'
+    url: https://www.metal-am.com/hii-installs-first-additively-manufactured-valve-manifold-on-us-navy-aircraft-carrier/
+    license: copyrighted, cited only
+    used_for: about 1.5 m and 450 kg; DED; the same HII photos
+  S4:
+    title: Navy Expands 3D Printing to Frontline Fleet Operations in 2025
+    org: NSWC Carderock / NAVSEA via DVIDS
+    date: '2026-01-21'
+    url: https://www.dvidshub.net/news/556479/navy-expands-3d-printing-frontline-fleet-operations-2025
+    license: US-gov public domain
+    used_for: 1.5 m, 450 kg (992 lb)
+dimensions:
+  length:
+    value: 1524.0
+    unit: mm
+    source: 'S1 (stated: approximately five feet), S3/S4 (1.5 m); taken as closed end to inlet flange face'
+    uncertainty: +-80 mm
+  mass_assembly:
+    value: 450.0
+    unit: kg
+    source: 'S1 (stated: 1,000 lb), S4 (450 kg); includes the four bonnets, yokes and trim'
+    uncertainty: +-10 %
+  header_od:
+    value: 273.0
+    unit: mm
+    source: 'S1 photo: header about 142 px tall (277 mm); drawn as NPS 10 OD (ASME B36.10, 273 mm)'
+    uncertainty: +-25 mm
+  wall:
+    value: 25.0
+    unit: mm
+    source: 'est.: set so the body is about 70 % of the stated assembly mass in steel (the rest is bonnets and trim)'
+    uncertainty: +-8 mm
+  n_valves:
+    value: 4
+    unit: valves
+    source: 'S1 photo: four globe valves on top, four outlet nozzles below'
+    uncertainty: exact
+  pitch:
+    value: 300.0
+    unit: mm
+    source: 'S1 photo: valve centers 453 px apart over three gaps, perspective-corrected'
+    uncertainty: +-30 mm
+  x_first:
+    value: 330.0
+    unit: mm
+    source: 'S1 photo: 139 px from the closed end to the first valve, on the far (smaller) side of the frame'
+    uncertainty: +-40 mm
+  boss_d:
+    value: 250.0
+    unit: mm
+    source: 'S1 photo: valve bonnet flanges about 135 px across (263 mm); bosses drawn a little smaller'
+    uncertainty: +-25 mm
+  boss_rise:
+    value: 25.0
+    unit: mm
+    source: 'S1 photo: the bonnet flanges sit just above the header''s top line'
+    uncertainty: +-10 mm
+  bonnet_bore:
+    value: 150.0
+    unit: mm
+    source: 'est.: opening for the valve disc and bonnet'
+    uncertainty: +-25 mm
+  stud_bc:
+    value: 215.0
+    unit: mm
+    source: 'est.: bonnet stud circle inside the 250 mm boss'
+    uncertainty: +-15 mm
+  n_studs:
+    value: 8
+    unit: studs
+    source: 'S1 photo: 8-10 bonnet studs per valve'
+    uncertainty: +-2
+  stud_hole:
+    value: 17.5
+    unit: mm
+    source: 'est.: tap drill for 3/4 in studs'
+    uncertainty: +-3 mm
+  nozzle_od:
+    value: 150.0
+    unit: mm
+    source: 'S1 photo: outlet nozzles about 78 px across'
+    uncertainty: +-20 mm
+  seat_d:
+    value: 100.0
+    unit: mm
+    source: 'est.: 4 in outlet port, the valve seat at the bottom of the header'
+    uncertainty: +-15 mm
+  outlet_face_z:
+    value: 240.0
+    unit: mm
+    source: 'S1 photo: outlet flange joints about 110-125 px below the header axis'
+    uncertainty: +-25 mm
+  outlet_nps:
+    value: 4.0
+    unit: in
+    source: 'est.: outlet flanges about 110 px (215 mm) across; drawn as ASME B16.5 Class 150 NPS 4 (229 mm)'
+    uncertainty: ''
+  inlet_fl_od:
+    value: 360.0
+    unit: mm
+    source: 'S1 photo: inlet flange about 180 px across'
+    uncertainty: +-30 mm
+  inlet_fl_t:
+    value: 35.0
+    unit: mm
+    source: est.
+    uncertainty: +-8 mm
+  inlet_bc:
+    value: 318.0
+    unit: mm
+    source: 'est.: 12 bolts (S1 photo shows about 8 on the visible half)'
+    uncertainty: +-15 mm
+  inlet_holes:
+    value: 22.0
+    unit: mm
+    source: 'est.: 7/8 in bolts'
+    uncertainty: +-3 mm
+  end_t:
+    value: 40.0
+    unit: mm
+    source: 'est.: closed left end under a blue protective cap in S1''s photo'
+    uncertainty: +-10 mm
+plausible_features:
+- valve discs seat on the outlet ports at the bottom of the header (stem through the top boss)
+- 25 mm walls
+- ASME B16.5 Class 150 NPS 4 outlet flanges; 12-bolt inlet flange
+- closed left end
+- steel (the alloy is not stated; HSLA steel used for the mass)
+pins_down:
+- about 1.5 m long, about 450 kg as an assembly, DED by DM3D, installed in a pump room of CVN 80 in 2025 (S1-S4)
+- a straight header with four bolted-bonnet globe valves on top, four flanged outlets below, a flanged inlet at
+  one end and a closed other end (S1 photo)
+still_guessed:
+- wall thickness, ports and internal trim
+- the alloy
+- the welded T-bar and lug on the front (not drawn)
+model:
+  bbox_mm:
+  - 1524.0
+  - 359.776
+  - 419.944
+  volume_mm3: 42123108.1
+  valid_solid: true
+  mass_g_in_original_material: 330666.4
+  mass_g_in_AlSi10Mg: 112468.7
+  stl_triangles: 27976
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0306
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1524.0
+      - 419.94
+      height_mm: 359.78
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0231
+      up_axis: z
+      footprint_dia_mm: 1552.73
+      height_mm: 419.94
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0134
+      up_axis: z
+      footprint_dia_mm: 1552.73
+      height_mm: 419.94
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0306
+  fine_features:
+  - 'smallest channel/hole 0.535 mm at 0.0306 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0306x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: hii-nns-dm3d-cvn80-valve-manifold.step
+  stl: hii-nns-dm3d-cvn80-valve-manifold.stl
+  render: render.png
+notes: 'Nothing in the sources ties the pump room to the reactor plant; the fluid is not named. Only the printed
+  body is modeled: bonnets, yokes, stems, the blue end cap and the welded T-bar are not.'
+section_suggestion: an 11 mm slab across one valve station (boss, header wall and seat port), trimmed to 108 x 47
+  mm, fits T3 at full size; the whole body does not fit even at 0.1x

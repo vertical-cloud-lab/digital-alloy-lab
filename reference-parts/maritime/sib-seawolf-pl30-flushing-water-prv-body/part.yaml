@@ -1,0 +1,198 @@
+slug: sib-seawolf-pl30-flushing-water-prv-body
+part: PL-30 flushing-water pressure-reducing valve body (CuNi PBF-LB), Seawolf-class submarine
+catalog_id: sib-seawolf-pl30-flushing-water-prv-body
+generated_utc: '2026-12-17T22:16:36Z'
+fidelity:
+  grade: C
+  reason: the body's outline, the port heights and the gooseneck inlet are scaled from VACCO's photo (S1) with a
+    3/4 in union nut as the scale; the seat stack inside is that of a spring-loaded PRV.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: PBF-LB (Penn United), machined and finished by VACCO
+material: CuNi 70/30 (C71500)
+sources:
+  S1:
+    title: US Navy cuts Seawolf submarine valve replacement lead time with Additive Manufacturing
+    org: Metal AM
+    date: '2026-10-06'
+    url: https://www.metal-am.com/us-navy-cuts-seawolf-submarine-valve-replacement-lead-time-with-additive-manufacturing/
+    license: copyrighted, cited only
+    used_for: PL-30 flushing-water PRV, CuNi body by PBF-LB (Penn United), machined and assembled by VACCO, hydrotested
+      at PSNS; photo sub-valve.jpg (580 x 350 px, courtesy VACCO Industries) used to scale the body
+dimensions:
+  body_d:
+    value: 67.0
+    unit: mm
+    source: 'S1 photo: main body about 220 px wide at 0.31 mm/px'
+    uncertainty: +-17 mm
+  body_h:
+    value: 125.0
+    unit: mm
+    source: 'S1 photo: about 410 px from the bonnet joint to the bottom cover'
+    uncertainty: +-30 mm
+  top_block:
+    value: 72.0
+    unit: mm
+    source: 'S1 photo: the top of the body is square with flat faces, a little wider than the round body'
+    uncertainty: +-18 mm
+  top_block_h:
+    value: 34.0
+    unit: mm
+    source: 'S1 photo: flat-faced upper part about 110 px tall'
+    uncertainty: +-10 mm
+  bottom_flange_d:
+    value: 76.0
+    unit: mm
+    source: 'S1 photo: bottom cover ring with small cap screws, a little wider than the body'
+    uncertainty: +-18 mm
+  bottom_flange_t:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  inlet_z:
+    value: 112.0
+    unit: mm
+    source: 'S1 photo: left union about 40 px below the top of the body'
+    uncertainty: +-12 mm
+  inlet_entry_z:
+    value: 48.0
+    unit: mm
+    source: 'S1 photo: the gooseneck joins the body about 190 px above the bottom'
+    uncertainty: +-12 mm
+  outlet_z:
+    value: 73.0
+    unit: mm
+    source: 'S1 photo: right union about 240 px above the bottom'
+    uncertainty: +-12 mm
+  inlet_end_x:
+    value: 72.0
+    unit: mm
+    source: 'S1 photo: inlet spigot ends about mid-nut, 218 px from the body axis'
+    uncertainty: +-18 mm
+  outlet_end_x:
+    value: 56.0
+    unit: mm
+    source: 'S1 photo: outlet spigot ends about mid-nut, 177 px from the axis'
+    uncertainty: +-14 mm
+  nozzle_od:
+    value: 30.0
+    unit: mm
+    source: 'S1 photo: gooseneck and outlet stub 75-90 px across; 3/4 in CuNi pipe size'
+    uncertainty: +-6 mm
+  spigot_od:
+    value: 34.0
+    unit: mm
+    source: 'est.: union thread on the body ends'
+    uncertainty: +-4 mm
+  spigot_len:
+    value: 16.0
+    unit: mm
+    source: 'est.: thread engagement inside the union nut'
+    uncertainty: +-4 mm
+  port_bore:
+    value: 19.0
+    unit: mm
+    source: 'est.: 3/4 in'
+    uncertainty: +-4 mm
+  bonnet_bore:
+    value: 50.0
+    unit: mm
+    source: 'est.: piston or diaphragm bore under the bonnet'
+    uncertainty: +-8 mm
+  bonnet_depth:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  chamber_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: outlet chamber above the seat and inlet chamber below it'
+    uncertainty: +-8 mm
+  partition_z:
+    value: 58.0
+    unit: mm
+    source: 'est.: seat partition between the inlet entry and the outlet port'
+    uncertainty: +-8 mm
+  partition_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  seat_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: seat orifice of a 3/4 in PRV'
+    uncertainty: +-4 mm
+  bottom_bore:
+    value: 46.0
+    unit: mm
+    source: 'est.: recess for the bottom cover'
+    uncertainty: +-6 mm
+  screw_hole:
+    value: 5.0
+    unit: mm
+    source: 'est.: tap drill for M6 cap screws (bottom cover and bonnet)'
+    uncertainty: +-1 mm
+plausible_features:
+- 3/4 in union spigots and 19 mm port bores
+- inlet chamber, 16 mm seat in an 8 mm partition, outlet chamber, 50 mm bonnet bore
+- six bottom-cover and four bonnet cap-screw holes
+- 70/30 CuNi (S1 says copper-nickel only)
+pins_down:
+- round body with a flat-faced square top, a gooseneck inlet entering low and a straight outlet at mid height, union
+  ends, a bolted bottom cover and a bonnet with a brass spring housing on top (S1 photo)
+- CuNi PBF-LB body, machined, NDT, hydrotested, delivered and installed within nine months (S1)
+still_guessed:
+- 'absolute size (+-25 %): the scale is a union nut of assumed size'
+- every internal passage, the seat and the wall thickness
+model:
+  bbox_mm:
+  - 128.0
+  - 75.976
+  - 128.999
+  volume_mm3: 363479.8
+  valid_solid: true
+  mass_g_in_original_material: 3249.5
+  mass_g_in_AlSi10Mg: 970.5
+  stl_triangles: 7366
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1448
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 128.0
+      - 129.0
+      height_mm: 75.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1974
+      up_axis: y
+      footprint_dia_mm: 169.53
+      height_mm: 75.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1227
+      up_axis: y
+      footprint_dia_mm: 169.53
+      height_mm: 75.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1974
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.197x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sib-seawolf-pl30-flushing-water-prv-body.step
+  stl: sib-seawolf-pl30-flushing-water-prv-body.stl
+  render: render.png
+notes: The hull and system are not named in S1 beyond 'flushing water'; on submarines that is the sanitary system's
+  seawater supply, not a reactor-plant system. Only the CuNi body is modeled; the bonnet, the brass spring housing,
+  the bottom cover and the union nuts are separate parts.
+section_suggestion: an 11 mm slab through the port axes, trimmed to 108 x 47 mm around the seat partition and outlet
+  port, fits T3 at full size

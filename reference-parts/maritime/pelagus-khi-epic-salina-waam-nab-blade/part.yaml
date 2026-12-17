@@ -1,0 +1,174 @@
+slug: pelagus-khi-epic-salina-waam-nab-blade
+part: Replacement bow-thruster propeller blade in NAB, wire-arc printed for the gas carrier Epic Salina (Pelagus
+  3D, Kawasaki Heavy Industries)
+catalog_id: pelagus-khi-epic-salina-waam-nab-blade
+generated_utc: '2026-12-17T22:15:14Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; outline, palm, bolt pockets, hub ratio and blade width are proportioned from
+    the S1 photos, but the absolute size (1.5 m thruster) is an estimate for a small gas carrier's bow thruster.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), machined
+material: NAB (C95800)
+sources:
+  S1:
+    title: Kawasaki Heavy Industries installs 3D printed propeller blade from Pelagus 3D
+    org: TCT Magazine
+    date: '2024-11-06'
+    url: https://www.tctmagazine.com/kawasaki-heavy-industries-installs-3d-printed-propeller-blade-pelagus-3d/
+    license: copyrighted, cited only
+    used_for: 'NAB, WAAM, delivered in six weeks, ''WAAM propeller blade and sleeve of the bow thruster''; photo
+      (Pelagus 3D/KHI): top, the machined blade on its palm with three bolt pockets; bottom, the four-blade thruster
+      propeller in its tunnel with the printed blade fitted (used for every proportion)'
+  S2:
+    title: Additive Manufacturing for the Maritime Industry
+    org: To Vima
+    date: ''
+    url: https://www.tovima.com/finance/additive-manufacturing-for-the-maritime-industry/
+    license: copyrighted, cited only
+    used_for: thruster blade; DNV-ST-B203 AMC 2 with an EN 10204 3.2 certificate witnessed by DNV; in service as
+      of 2025
+  S3:
+    title: The Wageningen Propeller Series (G. Kuiper)
+    org: MARIN
+    date: '1992'
+    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    license: copyrighted, cited only
+    used_for: chord distribution and section conventions used for the blade (shape of its class)
+dimensions:
+  D:
+    value: 1500.0
+    unit: mm
+    source: 'est.: controllable-pitch bow thruster of a small gas carrier (tunnel about 1.5-1.8 m); no size is published'
+    uncertainty: +-30 %
+  Z:
+    value: 4
+    unit: blades
+    source: S1 bottom photo (four blades in the tunnel)
+    uncertainty: exact
+  hub_d:
+    value: 435.0
+    unit: mm
+    source: 'S1 bottom photo: hub about 97 px across a 340 px tip circle, so 0.29 D'
+    uncertainty: +-15 %
+  palm_d:
+    value: 200.0
+    unit: mm
+    source: 'S1 top photo: palm about 117 px against about 300 px of blade from palm to tip (about 0.33 D), so 0.13
+      D'
+    uncertainty: +-25 %
+  palm_t:
+    value: 45.0
+    unit: mm
+    source: 'est.: blade-foot flange of a thruster blade (edge seen in S1 top photo, about 0.2 palm diameters)'
+    uncertainty: +-15 mm
+  n_bolts:
+    value: 6
+    unit: bolts
+    source: S1 top photo shows three bolt pockets on the face side; three more assumed behind the root
+    uncertainty: +-2
+  bolt_d:
+    value: 30.0
+    unit: mm
+    source: 'S1 top photo: center pocket about 20 px across a 117 px palm, so 0.15 palm diameters'
+    uncertainty: +-8 mm
+  bolt_circle:
+    value: 125.0
+    unit: mm
+    source: 'S1 top photo: side pockets about 0.43 palm radii off center horizontally; drawn as an even circle of
+      0.62 palm diameters'
+    uncertainty: +-25 mm
+  c_max:
+    value: 555.0
+    unit: mm
+    source: 'S1 bottom photo: widest blade about 250 px of a 680 px tip circle (2x crop), 0.37 D (blades seen near
+      zero pitch)'
+    uncertainty: +-15 %
+  c_root:
+    value: 235.0
+    unit: mm
+    source: 'S1 top photo: blade root about 140 px wide where it meets the 117 px palm, so 1.2 palm diameters'
+    uncertainty: +-20 %
+  pitch_ratio:
+    value: 0.9
+    unit: ''
+    source: 'est.: full-pitch P/D of a controllable-pitch thruster (the blade turns about its spindle in service)'
+    uncertainty: +-0.2
+  skew:
+    value: 25.0
+    unit: deg
+    source: 'S1 photos: the outline leans well over to one side at mid-span (balanced skew, as on CPP thruster blades)'
+    uncertainty: +-10
+  t_root:
+    value: 60.0
+    unit: mm
+    source: 'est.: 0.04 D at the root, typical of a thruster blade that takes reversing loads'
+    uncertainty: +-15 mm
+  t_tip:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+plausible_features:
+- propeller diameter 1.5 m (scales every length)
+- flat-face, circular-arc-back sections (a reversible thruster blade often has symmetric sections)
+- six palm bolts on an even circle (three pockets are visible)
+- constant pitch P/D 0.9 at full pitch
+pins_down:
+- one bolted blade with a circular palm and counterbored bolt pockets, from a four-blade controllable-pitch bow
+  thruster (S1 photos)
+- NAB, WAAM, six-week delivery, DNV AMC 2 with a 3.2 certificate, in service since 2024 (S1, S2)
+- hub about 0.29 D, widest chord about 0.37 D, strong skew (S1 bottom photo)
+still_guessed:
+- absolute size
+- pitch, section shape and thickness
+- palm thickness and bolt pattern
+model:
+  bbox_mm:
+  - 208.105
+  - 682.806
+  - 505.188
+  volume_mm3: 5931685.7
+  valid_solid: true
+  mass_g_in_original_material: 45318.1
+  mass_g_in_AlSi10Mg: 15837.6
+  stl_triangles: 5608
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0529
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 682.81
+      - 505.19
+      height_mm: 208.11
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0457
+      up_axis: x
+      footprint_dia_mm: 783.37
+      height_mm: 208.11
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0297
+      up_axis: z
+      footprint_dia_mm: 700.51
+      height_mm: 505.19
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0529
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0529x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: pelagus-khi-epic-salina-waam-nab-blade.step
+  stl: pelagus-khi-epic-salina-waam-nab-blade.stl
+  render: render.png
+notes: The vessel manager quoted in S1 mentions a printed 'sleeve of the bow thruster' as well; only the blade is
+  modeled.
+section_suggestion: a 100 x 45 x 11 mm slab across the outer blade (about 0.85 R, 10-20 mm thick) fits T3 at full
+  size
