@@ -70,10 +70,10 @@ def join_order(ids: set, ol: dict, state: dict | None = None) -> dict:
     hits = [ol[i] for i in ids if i in ol]
     if not hits:
         return {"group": "not on the order list", "via": "", "approve_by": "", "need_by": "", "in_hand": "",
-                "order_id": ""}
+                "order_id": "", "all_ids": ""}
     o = min(hits, key=lambda r: (GROUPS.index(r["group"]) if r["group"] in GROUPS else 9, r["approve_by"] or "9"))
     return {"group": o["group"], "via": o["via"], "approve_by": o["approve_by"], "need_by": o["need_by"],
-            "in_hand": o["in_hand_high"], "order_id": o["id"]}
+            "in_hand": o["in_hand_high"], "order_id": o["id"], "all_ids": " ".join(sorted(h["id"] for h in hits))}
 
 
 def merged(items: list) -> list:
@@ -181,6 +181,7 @@ def main() -> None:
         j = join or join_order(set(m.get("parts_csv_id", "").split()), ol, state)
         rows.append({"section": section, "group": j["group"], "via": j["via"], "approve_by": j["approve_by"],
                      "need_by": j["need_by"], "in_hand": j["in_hand"], "order_list_id": j["order_id"],
+                     "order_list_ids": j.get("all_ids", j["order_id"]),
                      "vendor": m.get("vendor", ""), "part_number": m.get("part_number", ""),
                      "description": m.get("description", ""), "url": m.get("url", ""),
                      "qty_FT-1": m.get("qty", ""), "unit": m.get("unit", ""), "spares": m.get("spares", ""),
@@ -206,9 +207,10 @@ def main() -> None:
         if c and c.get("recommendation") in ("SendCutSend now", "Xometry now"):
             vend = c["recommendation"].replace(" now", "")
             usd = BF.fnum(c.get("usd"), 0.0)
-            j = {"group": "now", "via": "ME Orders" if vend == "Xometry" else "Sterling's card", "approve_by": c["order_by"],
+            j = {"group": "now", "via": "ME Orders", "approve_by": c["order_by"],
                  "need_by": c.get("need_by", ""), "in_hand": c.get("arrives", ""), "order_id": "cnc-compare"}
-            note = f"shop plan: {c['recommendation']}" + (f", quote {c['xom_quote']}" if vend == "Xometry" and c.get("xom_quote") else "")
+            note = (f"shop plan: {c['recommendation']}" + (f", quote {c['xom_quote']}" if vend == "Xometry" and c.get("xom_quote") else "")
+                    + (f"; on Sterling's card instead, in hand {c['arrives_on_card']}" if c.get("arrives_on_card") else ""))
         elif o:
             vend, usd = o["vendor"], float(o["usd"] or 0.0)
             j = {"group": "wait" if o["wait"] else "now", "via": "ME Orders",
@@ -296,6 +298,17 @@ def main() -> None:
         "plan_outside_pieces_usd": round(plan_out_usd, 2), "bom_outside_price_same_pieces_usd": round(bom_out_usd, 2),
         "bom_shop_time_usd": round(bom_shop, 2), "notes": notes,
     }
+    per = defaultdict(lambda: [0, 0.0])
+    for r in rows:
+        ids = [i for i in r["order_list_ids"].split() if i in ol]
+        for i in ids:   # a row naming several order-list rows splits its cost evenly, as reconcile.py does
+            per[i][0] += 1
+            per[i][1] += r["ext_usd"] / len(ids)
+    summ["by_order_list_row"] = [
+        {"id": i, "item": OL.us(o["item"])[:110], "group": o["group"], "via": o["via"],
+         "order_list_usd": BF.fnum(o["price_today_usd"], 0.0), "estimate": o.get("price_is_estimate", ""),
+         "bom_rows": per[i][0], "bom_usd": round(per[i][1], 2)}
+        for i, o in sorted(ol.items(), key=lambda kv: (GROUPS.index(kv[1]["group"]) if kv[1]["group"] in GROUPS else 9, kv[0]))]
     json.dump(summ, open(HERE / "out/orders-summary.json", "w"), indent=1)
     write_md(rows, summ, sections)
     print(json.dumps({k: summ[k] for k in ("rows", "total_usd", "made_here", "bought_outside", "hours_here",
@@ -338,6 +351,17 @@ def write_md(rows: list, s: dict, sections: list) -> None:
           ]
     for n in s["notes"]:
         o.append(f"- {n}")
+    o += ["", "## By the order list's rows", "",
+          "Each of the order list's 100 rows, with the BOM rows that now fill it. The order list prices a kit row as one "
+          "line; the BOM's rows give its contents (a BOM row that fills several order-list rows splits its cost evenly "
+          "between them, and is listed above under the most urgent). The order list carries FT-0's own rows too (H2, G1, "
+          "G10d, H2c, M4), which FT-1 doesn't order, and H4b, whose second Macor rod FT-1 doesn't need (one rod makes "
+          "all 8 standoffs).", "",
+          "| id | item | group | via | order list | BOM rows | BOM |", "|---|---|---|---|---:|---:|---:|"]
+    for r in s["by_order_list_row"]:
+        ol_usd = money(r["order_list_usd"]) if r["order_list_usd"] else ""
+        o.append(f"| {r['id']} | {cell(r['item'], 80)} | {r['group']} | {cell(r['via'], 20)} | {ol_usd} | "
+                 f"{r['bom_rows'] or ''} | {money(r['bom_usd']) if r['bom_rows'] else ''} |")
     o.append("")
     for sec in sections:
         o += [f"## {sec}", "", "| group | via | approve by | vendor | part number | what | qty | packs | cost | BOM row |",

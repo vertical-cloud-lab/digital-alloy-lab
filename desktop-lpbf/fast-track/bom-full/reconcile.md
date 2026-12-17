@@ -10,8 +10,8 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics | 1.0 | $1,286-$1,360 | $1,286 | $1,286 | -$36.86 | 1 | 1 |
 | L4 | f-theta lens, f = 254 mm, 1064 nm | 1.0 | $0.00-$540 | $540 | $540 | $270 | 1 | 1 |
 | L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads natively) | 1.0 | $400-$400 | $400 | $400 | $0.00 | 1 | 1 |
-| L6 | +-15 V supply for the scan head | 1.0 | $60.00-$150 | $112 | $112 | $7.36 | 2 | 2 |
-| L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser | 1.0 | $50.00-$150 | $138 | $138 | $37.50 | 7 | 7 |
+| L6 | +-15 V supply for the scan head | 1.0 | $60.00-$150 | $142 | $142 | $37.36 | 2 | 2 |
+| L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser | 1.0 | $50.00-$150 | $151 | $151 | $51.30 | 7 | 7 |
 | L8 | Chamber window: 50.8 mm fused silica, 1064 nm V-coat, plus two cover slides | 0.0 | - | $0.00 | $0.00 | $0.00 | 2 | 2 |
 | L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, λ/10, plus two Ø4 in. x 1 mm fused-sil | 1.0 | $1,041-$1,150 | $1,150 | $1,150 | $54.51 | 2 | 2 |
 | L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spac | 1.0 | $526-$676 | $827 | $827 | $226 | 13 | 10 |
@@ -21,8 +21,8 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16 | 1.0 | $815-$965 | $531 | $531 | -$359 | 6 | 6 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor) | 2.0 | $33.22-$33.22 | $200 | $200 | $167 | 2 | 2 |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 to 12 V DI | 1.0 | $212-$356 | $252 | $252 | -$32.26 | 3 | 3 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $1,868 | $1,868 | $618 | 50 | 24 |
-| C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $185 | $170 | -$65.46 | 9 | 5 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,421 | $2,421 | $1,171 | 47 | 21 |
+| C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $184 | $169 | -$65.58 | 9 | 5 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extension cable  | 1.0 | $45.00-$90.00 | $53.04 | $53.04 | -$14.46 | 2 | 2 |
 | M1c | Recoater stage: 101.6 mm, integrated controller, 104 mm/s, 25 N | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
 | M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | 1.0 | $3,004-$3,004 | $3,018 | $3,018 | $14.30 | 2 | 2 |
@@ -39,10 +39,10 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | E8 | Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm clamping) in the box's right wall, and 2 M25 bla | 1.0 | $15.00-$40.00 | $20.00 | $20.00 | -$7.50 | 2 | 2 |
 | H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 in the well block; FT-1's T3 bed: 4 in the platen | 15.0 | $300-$450 | $300 | $300 | -$75.00 | 1 | 1 |
 | H2 | Heater control: PID with thermocouple input, DC SSR, independent limit controller, 24 V supply, contactor | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
-| H2b | Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well HRP-600-24, 27 A, PFC) for the T3 bed's 8  | 1.0 | $538-$768 | $1,038 | $1,038 | $384 | 15 | 10 |
+| H2b | Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well HRP-600-24, 27 A, PFC) for the T3 bed's 8  | 1.0 | $538-$768 | $1,172 | $1,172 | $519 | 15 | 10 |
 | H2c | LRS-350-24 shelf (#408): 2 mm 5052-H32, one bend, 195 mm long; a 97 mm leg under the supply (4 M4 holes, 150 x 50, up in | 0.0 | - | $0.00 | $0.00 | $0.00 | 2 | 2 |
 | H5 | Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink | 1.0 | $256-$276 | $266 | $266 | $0.00 | 3 | 3 |
-| H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire | 1.0 | $90.00-$160 | $127 | $127 | $2.20 | 10 | 8 |
+| H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire | 1.0 | $90.00-$160 | $138 | $138 | $13.20 | 10 | 8 |
 | H4 | Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope for the plate edge | 1.0 | $60.00-$140 | $86.49 | $86.49 | -$13.51 | 3 | 3 |
 | G1 | Argon regulator / flowmeter (0-70 scfh) | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
 | G1b | Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145 psig, CGA-580) + Dwyer RMC-104 rotameter | 1.0 | $390-$467 | $362 | $362 | -$66.90 | 4 | 3 |
@@ -54,13 +54,13 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | G5 | Trace O2 analyzer | 1.0 | $650-$780 | $650 | $650 | -$65.00 | 1 | 1 |
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm | 1.0 | $554-$663 | $566 | $566 | -$42.27 | 3 | 2 |
 | G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, trace-cell isolation) + a needle valve | 1.0 | $527-$577 | $832 | $832 | $280 | 7 | 7 |
-| G10 | Gas panel hardware: 1/4 in. 6061 plate on two angles and valve brackets (made), three SS-600-3 tees, male connectors and | 1.0 | $350-$850 | $343 | $228 | -$257 | 8 | 1 |
+| G10 | Gas panel hardware: 1/4 in. 6061 plate on two angles and valve brackets (made), three SS-600-3 tees, male connectors and | 1.0 | $350-$850 | $344 | $229 | -$256 | 8 | 1 |
 | G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, control panel on top (the cylinders strapped to its bracket; FT | 1.0 | $522-$522 | $522 | $522 | $0.00 | 1 | 1 |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters: welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female nuts both ends,  | 1.0 | $38.58-$46.58 | $42.58 | $42.58 | $0.00 | 3 | 3 |
 | G10d | FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with the 78595 | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
-| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri | 1.0 | $1,000-$1,000 | $848 | $848 | -$152 | 13 | 12 |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri | 1.0 | $1,000-$1,000 | $948 | $948 | -$51.83 | 13 | 12 |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube | 2.0 | $222-$222 | $239 | $239 | $17.72 | 10 | 10 |
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | 1.0 | $350-$600 | $2,170 | $1,246 | $1,695 | 85 | 63 |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | 1.0 | $350-$600 | $2,168 | $1,245 | $1,693 | 85 | 63 |
 | F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.), ~7 substrates (1/4 x 2-1/2 x 36 in.),  | 1.0 | $421-$600 | $119 | $57.30 | -$391 | 6 | 1 |
 | MON1 | Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Thorlabs FESH1000 short-pass in the camera port (MK-1 | 1.0 | $320-$340 | $819 | $819 | $489 | 8 | 7 |
 | MON1b | 8 mm C-mount lens for the layer camera on FT-1's 112 x 51 plate (MON1's 16 mm stays for the Ø40 bed) and its shorter pos | 1.0 | $170-$256 | $176 | $176 | -$37.24 | 2 | 2 |
@@ -71,14 +71,14 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | MON8 | Digitizer: 8 channels on one clock (photodiode, AE, laser gate, layer marker, power monitor) | 1.0 | $2,999-$3,135 | $2,999 | $2,999 | -$68.00 | 1 | 1 |
 | MON8b | PicoScope USB 3.0 cable: straight A to up-angle B, 1 m (the scope's B port is 22.5 mm from the PC's bezel; a straight B  | 1.0 | $57.79-$57.79 | $57.79 | $57.79 | $0.00 | 1 | 1 |
 | B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted legs adjustable 30 to 42 in. in 2 i | 1.0 | $769-$769 | $769 | $769 | $0.00 | 1 | 1 |
-| B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tapped), 8 x M8 | 1.0 | $110-$180 | $99.73 | $99.73 | -$45.27 | 9 | 9 |
+| B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tapped), 8 x M8 | 1.0 | $110-$180 | $102 | $102 | -$43.02 | 9 | 9 |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washers, into 6 x 80/20 13117 T-nuts in the bas | 1.0 | $15.00-$30.00 | $17.66 | $17.66 | -$4.84 | 3 | 3 |
-| B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x  | 1.0 | $40.00-$80.00 | $25.66 | $2.66 | -$34.34 | 4 | 2 |
-| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $213 | $205 | $22.62 | 19 | 16 |
+| B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x  | 1.0 | $40.00-$80.00 | $25.96 | $2.96 | -$34.04 | 4 | 2 |
+| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $215 | $207 | $25.11 | 19 | 16 |
 | B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base hole | 1.0 | $100-$140 | $99.92 | $99.92 | -$20.08 | 4 | 3 |
-| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $57.32 | $42.32 | -$57.68 | 6 | 4 |
+| B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $59.06 | $44.06 | -$55.94 | 6 | 4 |
 | B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24 | 1.0 | $15.00-$35.00 | $29.98 | $29.98 | $4.98 | 2 | 2 |
-| B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back upright's corne | 1.0 | $200-$340 | $108 | $108 | -$162 | 9 | 9 |
+| B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back upright's corne | 1.0 | $200-$340 | $110 | $110 | -$160 | 9 | 9 |
 | B10 | Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each support post, each with 2 M8 x 16 SHCS, washer | 1.0 | $218-$218 | $136 | $136 | -$81.69 | 1 | 1 |
 
 ## In the BOM but not drawn in the model (33)

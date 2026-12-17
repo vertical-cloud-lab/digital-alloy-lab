@@ -1,9 +1,9 @@
 {
- "rows": 480,
+ "rows": 477,
  "by_section": {
   "A bought parts": {
-   "rows": 407,
-   "usd": 56464.84
+   "rows": 404,
+   "usd": 57315.29
   },
   "B made pieces bought outside": {
    "rows": 41,
@@ -21,15 +21,15 @@
  "by_group": {
   "now": {
    "rows": 116,
-   "usd": 25304.65
+   "usd": 25538.92
   },
   "soon": {
-   "rows": 255,
-   "usd": 18507.82
+   "rows": 252,
+   "usd": 19124.54
   },
   "wait": {
    "rows": 100,
-   "usd": 17326.85
+   "usd": 17326.31
   },
   "dropped": {
    "rows": 0,
@@ -44,14 +44,14 @@
    "usd": 9460.97
   }
  },
- "total_usd": 71038.04,
+ "total_usd": 71888.49,
  "made_pieces_FT-1": 63,
  "made_here": 25,
  "bought_outside": 38,
  "hours_here": 112.4,
  "hours_bench_on_bought": 33.1,
- "bom_shop_route_usd": 71249.35,
- "bom_outside_route_usd": 64651.14,
+ "bom_shop_route_usd": 72099.8,
+ "bom_outside_route_usd": 65501.59,
  "plan_outside_pieces_usd": 2875.18,
  "bom_outside_price_same_pieces_usd": 3419.51,
  "bom_shop_time_usd": 12379.24,
@@ -61,5 +61,1007 @@
   "stock-services.csv:11 p-2299: only for pieces bought outside (MK-11a, MK-11b)",
   "stock-services.csv:13 p-2189: only for pieces bought outside (MK-09c)",
   "MK-27f (Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis): the plan buys it as a catalog part, which is section A's row"
+ ],
+ "by_order_list_row": [
+  {
+   "id": "C5",
+   "item": "Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 ",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 321.0,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 251.74
+  },
+  {
+   "id": "E1",
+   "item": "304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the do",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 694.24,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 734.24
+  },
+  {
+   "id": "G10b",
+   "item": "Gas-cylinder process stand, 2 cylinders, 11-gauge steel, control panel on top (the cylinders strapped to its b",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 522.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 522.0
+  },
+  {
+   "id": "G1b",
+   "item": "Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145 psig, CGA-580) + Dwyer RMC-104",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 329.85,
+   "estimate": "",
+   "bom_rows": 4,
+   "bom_usd": 361.65
+  },
+  {
+   "id": "G5",
+   "item": "Trace O2 analyzer",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 677.65,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 650.0
+  },
+  {
+   "id": "H2",
+   "item": "Heater control: PID with thermocouple input, DC SSR, independent limit controller, 24 V supply, contactor",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 420.0,
+   "estimate": "yes",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "H2b",
+   "item": "Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well HRP-600-24, 27 A, PFC) for the T",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 538.38,
+   "estimate": "yes",
+   "bom_rows": 15,
+   "bom_usd": 1172.19
+  },
+  {
+   "id": "H5",
+   "item": "Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 236.36,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 266.36
+  },
+  {
+   "id": "L1",
+   "item": "400 W single-mode CW fiber laser, 1070 nm",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 2099.99,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 2399.99
+  },
+  {
+   "id": "L3",
+   "item": "2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 1340.02,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 1286.29
+  },
+  {
+   "id": "L4",
+   "item": "f-theta lens, f = 254 mm, 1064 nm",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 539.99,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 539.99
+  },
+  {
+   "id": "L5b",
+   "item": "Scan controller card, RTC4 PCIe (drives XY2-100 heads natively)",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 340.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 400.0
+  },
+  {
+   "id": "L8b",
+   "item": "Chamber window for the box: \u00d8100 x 5 mm fused silica (Corning 7980), NIR II coat, \u03bb/10, plus two \u00d84 in. x 1 mm",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 972.98,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 1149.98
+  },
+  {
+   "id": "L9",
+   "item": "Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on",
+   "group": "now",
+   "via": "Sterling's card",
+   "order_list_usd": 526.0,
+   "estimate": "yes",
+   "bom_rows": 13,
+   "bom_usd": 826.68
+  },
+  {
+   "id": "M1d",
+   "item": "Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N",
+   "group": "now",
+   "via": "quote or PO",
+   "order_list_usd": 3004.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 3018.3
+  },
+  {
+   "id": "M1e",
+   "item": "Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut to about 0.8 m) with a field-wir",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 84.37,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 61.1
+  },
+  {
+   "id": "M2",
+   "item": "Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N",
+   "group": "now",
+   "via": "quote or PO",
+   "order_list_usd": 3025.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 3028.3
+  },
+  {
+   "id": "MON1",
+   "item": "Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Thorlabs FESH1000 short-pass in the camera ",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 318.38,
+   "estimate": "",
+   "bom_rows": 7,
+   "bom_usd": 819.14
+  },
+  {
+   "id": "MON2",
+   "item": "Raking lights (2, from -x at 15 deg and -y at 30 deg): mounted white LED on an SM1T2 in its port block (MK-21a",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 1654.44,
+   "estimate": "",
+   "bom_rows": 4,
+   "bom_usd": 1427.51
+  },
+  {
+   "id": "MON4",
+   "item": "Coaxial photodiode: short-pass dichroic in place of the head's 45 deg input mirror, FESH1000, bandpass, f = 50",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 1852.68,
+   "estimate": "",
+   "bom_rows": 10,
+   "bom_usd": 1872.42
+  },
+  {
+   "id": "S1",
+   "item": "Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack l",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 1000.0,
+   "estimate": "yes",
+   "bom_rows": 13,
+   "bom_usd": 951.18
+  },
+  {
+   "id": "S17",
+   "item": "Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps (powder container to frame) and tw",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 222.12,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 222.12
+  },
+  {
+   "id": "S19",
+   "item": "Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze dustpan, two horsehair brushes, thre",
+   "group": "now",
+   "via": "ME Orders",
+   "order_list_usd": 750.91,
+   "estimate": "",
+   "bom_rows": 5,
+   "bom_usd": 795.91
+  },
+  {
+   "id": "B1",
+   "item": "Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted legs adjustable 30 to 42 ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 769.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 769.0
+  },
+  {
+   "id": "B10",
+   "item": "Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each support post, each with 2 M8 x 16 SH",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 217.84,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 136.15
+  },
+  {
+   "id": "B2",
+   "item": "Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tappe",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 110.0,
+   "estimate": "",
+   "bom_rows": 9,
+   "bom_usd": 80.06
+  },
+  {
+   "id": "B3",
+   "item": "Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washers, into 6 x 80/20 13117 T-nuts ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 15.0,
+   "estimate": "yes",
+   "bom_rows": 3,
+   "bom_usd": 27.52
+  },
+  {
+   "id": "B4",
+   "item": "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 40.0,
+   "estimate": "",
+   "bom_rows": 4,
+   "bom_usd": 25.96
+  },
+  {
+   "id": "B5",
+   "item": "Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 150.0,
+   "estimate": "yes",
+   "bom_rows": 17,
+   "bom_usd": 238.53
+  },
+  {
+   "id": "B6",
+   "item": "Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in.",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 100.0,
+   "estimate": "yes",
+   "bom_rows": 4,
+   "bom_usd": 99.92
+  },
+  {
+   "id": "B7",
+   "item": "Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 90.0,
+   "estimate": "yes",
+   "bom_rows": 6,
+   "bom_usd": 59.06
+  },
+  {
+   "id": "B8",
+   "item": "Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 16.99,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 29.98
+  },
+  {
+   "id": "B9",
+   "item": "Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back uprig",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 200.0,
+   "estimate": "",
+   "bom_rows": 9,
+   "bom_usd": 139.4
+  },
+  {
+   "id": "C2",
+   "item": "Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 110.9,
+   "estimate": "yes",
+   "bom_rows": 5,
+   "bom_usd": 183.78
+  },
+  {
+   "id": "C3",
+   "item": "Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidm\u00fcller MOS 5VTTL/24VDC output modules, 8 DIN ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 802.18,
+   "estimate": "",
+   "bom_rows": 6,
+   "bom_usd": 530.72
+  },
+  {
+   "id": "C4",
+   "item": "K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 33.22,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 199.88
+  },
+  {
+   "id": "C6",
+   "item": "Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end br",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 1000.0,
+   "estimate": "yes",
+   "bom_rows": 46,
+   "bom_usd": 2462.92
+  },
+  {
+   "id": "C6b",
+   "item": "Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 321.0,
+   "estimate": "yes",
+   "bom_rows": 8,
+   "bom_usd": 165.23
+  },
+  {
+   "id": "C7",
+   "item": "Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extens",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 67.5,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 53.04
+  },
+  {
+   "id": "E4",
+   "item": "Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, support posts, cross-beams, diagona",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 1250.0,
+   "estimate": "",
+   "bom_rows": 18,
+   "bom_usd": 716.01
+  },
+  {
+   "id": "E6",
+   "item": "Door hold-down and relief: two toggle clamps on the box's front wall near the door's front corners (if the del",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 130.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 160.0
+  },
+  {
+   "id": "E7",
+   "item": "120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finger guard and a bent 2 mm 5052 br",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 42.12,
+   "estimate": "",
+   "bom_rows": 5,
+   "bom_usd": 79.98
+  },
+  {
+   "id": "E8",
+   "item": "Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm clamping) in the box's right wall, and",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 30.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 20.0
+  },
+  {
+   "id": "F1",
+   "item": "6061 deck plate, well block, plates, rod tube, seals, fasteners",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 475.0,
+   "estimate": "",
+   "bom_rows": 57,
+   "bom_usd": 2043.95
+  },
+  {
+   "id": "G1",
+   "item": "Argon regulator / flowmeter (0-70 scfh)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 334.1,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "G10",
+   "item": "Gas panel hardware: 1/4 in. 6061 plate on two angles and valve brackets (made), three SS-600-3 tees, male conn",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 600.0,
+   "estimate": "",
+   "bom_rows": 8,
+   "bom_usd": 343.14
+  },
+  {
+   "id": "G10c",
+   "item": "FT-1's supply hose and the RMC-104's inlet adapters: welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female nuts b",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 35.49,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 42.58
+  },
+  {
+   "id": "G10d",
+   "item": "FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 10.54,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "G2",
+   "item": "Argon cylinder rental and first fill (UHP, size 300)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 200.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 400.0
+  },
+  {
+   "id": "G3",
+   "item": "Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 330.0,
+   "estimate": "yes",
+   "bom_rows": 3,
+   "bom_usd": 82.6
+  },
+  {
+   "id": "G4",
+   "item": "Exhaust HEPA housing and element",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 156.57,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 168.57
+  },
+  {
+   "id": "G6",
+   "item": "Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 747.45,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 565.98
+  },
+  {
+   "id": "G7",
+   "item": "3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, trace-cell isolation) + a needle valve",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 550.0,
+   "estimate": "",
+   "bom_rows": 7,
+   "bom_usd": 831.99
+  },
+  {
+   "id": "G9",
+   "item": "Purge diffuser low on one wall and a vent with a ball valve through the top of the door (2 bulkheads)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 135.0,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 160.87
+  },
+  {
+   "id": "H1",
+   "item": "Cartridge heaters, 24 V 50 W, \u00d86 x 20 mm (\u00d840 bed: 2 in the plate, 2-4 in the well block; FT-1's T3 bed: 4 in ",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 300.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 300.0
+  },
+  {
+   "id": "H2c",
+   "item": "LRS-350-24 shelf (#408): 2 mm 5052-H32, one bend, 195 mm long; a 97 mm leg under the supply (4 M4 holes, 150 x",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 25.0,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "H3",
+   "item": "Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 125.0,
+   "estimate": "",
+   "bom_rows": 10,
+   "bom_usd": 138.86
+  },
+  {
+   "id": "H4",
+   "item": "Thermal break and wiper: Macor standoffs, radiation shield, fiberglass rope for the plate edge",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 68.59,
+   "estimate": "",
+   "bom_rows": 3,
+   "bom_usd": 86.49
+  },
+  {
+   "id": "L11",
+   "item": "Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 60.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 60.0
+  },
+  {
+   "id": "L12",
+   "item": "Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser, cushioned loop clam",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 200.0,
+   "estimate": "",
+   "bom_rows": 12,
+   "bom_usd": 287.37
+  },
+  {
+   "id": "L6",
+   "item": "+-15 V supply for the scan head",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 75.2,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 142.36
+  },
+  {
+   "id": "L7",
+   "item": "XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 160.92,
+   "estimate": "",
+   "bom_rows": 7,
+   "bom_usd": 151.3
+  },
+  {
+   "id": "M4",
+   "item": "FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4 in. ground flat stock, with shims",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 55.0,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "MON6",
+   "item": "Extra thermocouples: self-adhesive silicone patches, type K (beam tube, window ring) with a miniature plug fit",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 500.0,
+   "estimate": "",
+   "bom_rows": 4,
+   "bom_usd": 235.6
+  },
+  {
+   "id": "MON8",
+   "item": "Digitizer: 8 channels on one clock (photodiode, AE, laser gate, layer marker, power monitor)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 2999.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 2999.0
+  },
+  {
+   "id": "MON8b",
+   "item": "PicoScope USB 3.0 cable: straight A to up-angle B, 1 m (the scope's B port is 22.5 mm from the PC's bezel; a s",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 57.69,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 57.79
+  },
+  {
+   "id": "S10",
+   "item": "NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system with an embedded Class 4 laser",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 29.92,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 29.92
+  },
+  {
+   "id": "S11",
+   "item": "Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, by the NOTICE si",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 40.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 40.0
+  },
+  {
+   "id": "S13",
+   "item": "Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 86.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 86.0
+  },
+  {
+   "id": "S14",
+   "item": "P100 particulate filters, 3M 2091, 2 per pack",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 45.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 45.0
+  },
+  {
+   "id": "S15",
+   "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 259.9,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 259.9
+  },
+  {
+   "id": "S16",
+   "item": "Nitrile gloves, powder-free, 6 mil, blue (carton)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 34.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 34.0
+  },
+  {
+   "id": "S18",
+   "item": "Non-sparking powder tools: scoop 3 x 8 in. and stiff spatula, aluminum bronze",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 387.35,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 387.35
+  },
+  {
+   "id": "S2",
+   "item": "Laser safety glasses, Universal frame (fits over prescription glasses): OD 7+ and EN 207 D LB6 at >950-1080 nm",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 652.41,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 652.41
+  },
+  {
+   "id": "S21",
+   "item": "Sealed powder storage: steel cabinet (double wall, 17 x 17 x 22 in.) and a carton of 34 unlined 1 gal steel ca",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 821.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 821.0
+  },
+  {
+   "id": "S22",
+   "item": "Argon cylinder restraint: two-cylinder wall brackets with a strap per cylinder (two, at 1/3 and 2/3 height)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 134.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 134.0
+  },
+  {
+   "id": "S23",
+   "item": "O2 monitor bump-test kit: 17.0 % O2 cylinder, regulator and test hood (for S4)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 670.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 670.0
+  },
+  {
+   "id": "S24",
+   "item": "Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SURFACE labels (pack of 5)",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 56.03,
+   "estimate": "yes",
+   "bom_rows": 2,
+   "bom_usd": 56.03
+  },
+  {
+   "id": "S25",
+   "item": "Laser warning labels for the machine: Class 4 DANGER label and 'when open' labels on the lid and beam tube (AN",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 40.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 40.0
+  },
+  {
+   "id": "S26",
+   "item": "Lockout/tagout: electrical kit (3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts) and two plug lockout",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 215.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 255.0
+  },
+  {
+   "id": "S5",
+   "item": "Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 221.68,
+   "estimate": "",
+   "bom_rows": 8,
+   "bom_usd": 239.68
+  },
+  {
+   "id": "S6",
+   "item": "Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tube and window ring",
+   "group": "soon",
+   "via": "ME Orders",
+   "order_list_usd": 32.44,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 32.86
+  },
+  {
+   "id": "C1",
+   "item": "PC with a free PCIe slot (Windows) for the RTC4",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 980.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 1010.0
+  },
+  {
+   "id": "F1e",
+   "item": "Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 mm overflow slot through 40 mm (outside service)",
+   "group": "wait",
+   "via": "quote or PO",
+   "order_list_usd": 350.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 800.0
+  },
+  {
+   "id": "F1t",
+   "item": "FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.), ~7 substrates (1/4 x 2-1/2 x",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 420.75,
+   "estimate": "",
+   "bom_rows": 12,
+   "bom_usd": 168.99
+  },
+  {
+   "id": "G2b",
+   "item": "Second size-300 argon cylinder (rental and fill) and a two-cylinder manifold with pigtails: FT-1T3 uses about ",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 260.0,
+   "estimate": "",
+   "bom_rows": 6,
+   "bom_usd": 480.0
+  },
+  {
+   "id": "G3b",
+   "item": "FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 feed tube and bulkhead, 3/8 in. stubs and SS-810-6-6",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 1000.0,
+   "estimate": "",
+   "bom_rows": 12,
+   "bom_usd": 1370.16
+  },
+  {
+   "id": "G8",
+   "item": "Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig through it",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 791.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 791.0
+  },
+  {
+   "id": "H4b",
+   "item": "Four more ceramic standoffs under the T3 block: a second 5/16 in. x 6 in. glass-mica ceramic rod",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 68.59,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  },
+  {
+   "id": "L10w",
+   "item": "Building chilled-water loop in place of L10 for a water-cooled laser: brazed-plate heat exchanger, pump, contr",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 3500.0,
+   "estimate": "",
+   "bom_rows": 33,
+   "bom_usd": 3472.22
+  },
+  {
+   "id": "M3",
+   "item": "Moving hopper and blade: bent 304 sheet hopper (MK-08a/b, MK-28a/b, 4 x 3/32 in. blind rivets), silicone-cord ",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 80.0,
+   "estimate": "",
+   "bom_rows": 9,
+   "bom_usd": 161.29
+  },
+  {
+   "id": "MON1b",
+   "item": "8 mm C-mount lens for the layer camera on FT-1's 112 x 51 plate (MON1's 16 mm stays for the \u00d840 bed) and its s",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 164.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 175.52
+  },
+  {
+   "id": "MON5",
+   "item": "Acoustic emission: resonant 150 kHz sensor with integrated preamp, couplant, 28 V decoupler",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 505.0,
+   "estimate": "yes",
+   "bom_rows": 6,
+   "bom_usd": 1015.09
+  },
+  {
+   "id": "P1",
+   "item": "Inert glovebox for powder loading (if the lab has none free)",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 2730.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 2730.0
+  },
+  {
+   "id": "S20",
+   "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 3189.78,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 3189.78
+  },
+  {
+   "id": "S27",
+   "item": "First aid: ANSI Z308.1 Class B kit (metal case) and a burn kit",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 217.0,
+   "estimate": "",
+   "bom_rows": 2,
+   "bom_usd": 211.0
+  },
+  {
+   "id": "S28",
+   "item": "Eyewash: self-contained gravity station, 15 min flow, ANSI Z358.1, outside the powder enclosure",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 250.0,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 250.0
+  },
+  {
+   "id": "S3",
+   "item": "Class D extinguisher",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 920.22,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 920.22
+  },
+  {
+   "id": "S4",
+   "item": "Room O2-deficiency monitor",
+   "group": "wait",
+   "via": "ME Orders",
+   "order_list_usd": 747.45,
+   "estimate": "",
+   "bom_rows": 1,
+   "bom_usd": 553.5
+  },
+  {
+   "id": "L10",
+   "item": "Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's water push-ins",
+   "group": "dropped",
+   "via": "",
+   "order_list_usd": 0.0,
+   "estimate": "",
+   "bom_rows": 0,
+   "bom_usd": 0.0
+  }
  ]
 }
