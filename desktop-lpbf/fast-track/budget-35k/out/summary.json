@@ -1,18 +1,18 @@
 {
   "cap": 35000.0,
-  "before_hardware_order_rows": 61339.04,
-  "before_hardware_with_dec17_reads": 61497.06,
+  "before_hardware_order_rows": 61381.05,
+  "before_hardware_with_dec17_reads": 61539.07,
   "services_order_rows": 10260.97,
-  "now_hardware": 30849.4,
-  "now_shipping_known": 431.36,
+  "now_hardware": 30891.41,
+  "now_shipping_known": 421.36,
   "now_taxed_purchases": 7186.34,
   "now_sales_tax": 535.38,
-  "now_total": 31816.14,
-  "headroom": 3183.86,
-  "now_total_if_tax_on_everything": 33579.04,
+  "now_total": 31848.15,
+  "headroom": 3151.85,
+  "now_total_if_tax_on_everything": 33614.18,
   "later_hardware": 27698.29,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58547.69,
+  "full_machine_hardware": 58589.7,
   "passes": true,
   "order_list_under_cap_by_group": {
     "soon": 12167.98,
@@ -23,7 +23,7 @@
   "order_soon_total": 12167.98,
   "order_wait_total": 2033.32,
   "order_list_total_now": 27477.45,
-  "not_on_order_list_now": 3371.95,
+  "not_on_order_list_now": 3413.96,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -113,8 +113,8 @@
       "later": 0.0
     },
     "XY2-100 scan controller": {
-      "before": 144.55,
-      "now": 144.55,
+      "before": 186.56,
+      "now": 186.56,
       "later": 0.0
     },
     "Added lines (substitutes)": {
@@ -144,8 +144,8 @@
     },
     {
       "id": "L5p",
-      "what": "XY2-100 controller parts shipping: SparkFun, Adafruit, Bipom and one Digi-Key or Mouser order",
-      "usd": 30.0,
+      "what": "XY2-100 controller parts shipping: one Digi-Key order and SparkFun (the logic analyzer)",
+      "usd": 20.0,
       "source": "estimate (control/xy2-100/bom.csv, issue 549)"
     },
     {

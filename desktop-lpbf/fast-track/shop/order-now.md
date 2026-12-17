@@ -14,7 +14,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $2,000 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b), build consumables, and the XY2-100 controller's parts and bench tools (issue 549).
-- **All of it: $30,849 of hardware, $31,816 with known shipping and the tax on card and
+- **All of it: $30,891 of hardware, $31,848 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $27,698, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199

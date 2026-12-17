@@ -62,6 +62,9 @@ F_HOST_TIMEOUT, F_INTERLOCK, F_UNDERRUN, F_WATCHDOG_RESET, F_HEAD_STATUS, F_LIST
 
 # STATUS flags
 FL_BUSY, FL_ARMED, FL_LIST1, FL_LIST2, FL_FAULT, FL_SAFETY_OK, FL_GATE_EN, FL_CORR, FL_HEAD_OK = (1 << i for i in range(9))
+# A 20-bit STATUS frame of all ones or all zeros is a stuck line, never "head OK": the RS-422 receiver's fail-safe and
+# the board's isolator (default high) both read high with the head unplugged or unpowered (PROTOCOL.md §2.1).
+STUCK = (0x00000, 0xFFFFF)
 
 # list ops
 JUMP_ABS, MARK_ABS, MOVE_ABS, JUMP_SPEED, MARK_SPEED, SCANNER_DELAYS, LASER_DELAYS, POWER, DIGITAL_OUT, WAIT, NOP, END = \
@@ -668,7 +671,8 @@ class Xy2Scan(ScanCard):
 
     def head_status(self) -> Dict[str, bool]:
         raw = self.status()["head_status"]
-        return {k: bool(raw >> b & 1) for k, b in self.status_bits.items()}
+        ok = raw not in STUCK          # a stuck or unpowered STATUS line reads all ones (or zeros): nothing is OK
+        return {k: ok and bool(raw >> b & 1) for k, b in self.status_bits.items()}
 
     def last_error(self) -> int:
         return int(self.st["fault"]) if self.st else 0
@@ -824,7 +828,7 @@ class FakeXy2Device:
         if self.corr_enabled:
             f |= FL_CORR
         m = self.cfg["status_mask"]
-        if m == 0 or (self.head_raw & m) == m:
+        if m == 0 or ((self.head_raw & m) == m and self.head_raw not in STUCK):
             f |= FL_HEAD_OK
         return f
 
@@ -863,7 +867,9 @@ class FakeXy2Device:
             if len(p) not in (11, 12):
                 return self._nak(seq, BAD_ARG)
             v = CONFIG_FMT.unpack(p if len(p) == 12 else p + b"\x00")
-            if not 50 <= v[0] <= 2000:
+            # as the firmware: flags are 0 or 1, the mask fits the 20-bit frame, and the gate is active high (the
+            # polarity belongs on the board after the hardware AND, PROTOCOL.md §2.1)
+            if not 50 <= v[0] <= 2000 or max(v[1], v[2], v[3], v[4], v[7]) > 1 or v[5] >> 20 or v[6] != 1:
                 return self._nak(seq, BAD_ARG)
             self.cfg = dict(zip(("host_timeout_ms", "offset_binary", "swap_xy", "flip_x", "flip_y", "status_mask",
                                  "gate_active_high", "parity_data_only"), v))

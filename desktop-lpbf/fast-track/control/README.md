@@ -58,6 +58,8 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   1. **The RTC5 cannot drive the 2003 hurrySCAN 25 on its own.** Its head connector speaks SL2-100 only; an XY2-100
      head needs SCANLAB's XY2-100 converter, which isn't in `parts.csv` (RTC5 manual Rev. 1.9 e, pp. 41-43).
      **Recommended: the used RTC4 PCIe ($400)**, which drives XY2-100 directly (§6). `ftctl` has backends for both.
+     **Since issue 549 (2026-12-17) the main path is our own XY2-100 controller on a Raspberry Pi Pico 2, driven from
+     the Pi 5, so no Windows PC.** The RTC4 card ($340) stays as returnable insurance ([`xy2-100/`](xy2-100/)).
   2. **The trace O₂ analyzer can't tell when the lid may open.** The Alpha Omega Series 3000's widest range is
      0-10,000 ppm, and its cell should not sit in air. Add a percent-range O₂ transmitter (4-20 mA = 0-25 %) on the
      exhaust and a 24 V valve that isolates the trace cell above 1.5 %. The analyzer has no pump and wants 0.1-1.5 psig;
@@ -106,6 +108,8 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | `hw/sim.py` | the simulated machine: gas, heat, stages, safety chain, laser, scan card |
 | `hw/rtc5.py` | SCANLAB RTC5 through `RTC5DLLx64.dll` with ctypes: 40 functions with argument types and units from the manual |
 | `hw/rtc4.py` | SCANLAB RTC4: the same card interface with the RTC4's differences |
+| `hw/xy2.py` | our Pico 2 XY2-100 controller over USB (issue 549): the same card interface, and a fake controller that runs the list rules of [`xy2-100/PROTOCOL.md`](xy2-100/PROTOCOL.md) |
+| `fieldcal.py` | field correction without correXion: the calibration grid, the fit and the controller's correction table ([`xy2-100/calibration.md`](xy2-100/calibration.md)) |
 | `hw/ipg.py` | IPG YLR over RS-232: EMON/EMOFF, STA decoding, configuration |
 | `hw/zaber.py` | both Zaber stages through `zaber-motion` |
 | `hw/pinode.py` | the Raspberry Pi 5 I/O node: gpiozero relays and inputs, MCC 134/128, SOLO PIDs over Modbus, a JSON-lines link to the PC and a 5 s watchdog |
@@ -181,14 +185,18 @@ bimetal switch, so the hardware tripped first. Now software warns at 55 °C and 
 
 | Device | Simulated | Real backend | Checked against |
 |---|---|---|---|
-| Scan card | list runs for its planned time; layer markers | `Rtc5Scan` / `Rtc4Scan` (ctypes) | a fake DLL that records every call: call order, units (scanner delays in 10 µs, laser delays in 0.5 µs or 1 µs plus the converter's 10 µs, speeds in bits/ms), every coordinate inside ±524,287 (RTC5) or ±32,767 (RTC4), power 250 W → 2559 (12-bit) or 639 (10-bit) |
+| Scan card | list runs for its planned time; layer markers | `Rtc5Scan` / `Rtc4Scan` (ctypes); `Xy2Scan` (pyserial, issue 549) | a fake DLL that records every call: call order, units (scanner delays in 10 µs, laser delays in 0.5 µs or 1 µs plus the converter's 10 µs, speeds in bits/ms), every coordinate inside ±524,287 (RTC5) or ±32,767 (RTC4), power 250 W → 2559 (12-bit) or 639 (10-bit) |
 | Laser | supply, EMON, STA bits, injected faults | `IpgYlr` (pyserial) | a fake port answering as the guide's examples (`STA: 4100` → emission on, modulation enabled) |
 | Stages | trapezoidal moves, stall when thrust × current < load | `ZaberAxis` (zaber-motion 10.3.1) | a fake axis; units and flags checked against zaber-motion's own enums (its mock connection cannot move devices) |
 | PID zones | PI control on lagged thermocouples, sensor-break action | `SoloPid` (minimalmodbus) | a fake instrument: PV 0x1000, SV 0x1001 in 0.1 °C, error codes |
 | Pi I/O node | outputs, inputs, temperatures, analog | `PiIoNode` + `RemoteIoNode` over TCP | gpiozero's `MockFactory` pins, a real TCP link on localhost, the watchdog dropping HEAT_EN |
 
-Not run against real hardware or real DLLs: the RTC DLLs are Windows-only and not on this runner, and nothing has been
-bought.
+`Xy2Scan` is checked against `FakeXy2Device`, which speaks the controller's protocol byte for byte (COBS, CRC-32,
+two lists, the host watchdog) and runs each list frame by frame, with the same coordinates as `Rtc4Scan`
+(`tests/test_xy2.py`).
+
+Not run against real hardware or real DLLs: the RTC DLLs are Windows-only and not on this runner, the XY2-100
+controller's firmware has not run on a Pico, and nothing has been bought.
 
 ### 1.4 One time base
 
@@ -527,15 +535,20 @@ no latency and is too slow for in-layer control. Both step responses are measure
 
 ## 6. Scan card for this head: RTC4 PCIe, RTC5 + converter, or a Teensy
 
-| | RTC4 PCIe (eBay, $400, returns accepted) | RTC5 PCIe ($1,499.99) + SCANLAB XY2-100 converter | Teensy XY2-100 controller (OPAL, DTU) |
+**Update, issue 549 (2026-12-17): the main path is now our own controller, on a Raspberry Pi Pico 2 rather than a
+Teensy, driven from the Pi 5.** The RTC4 card (now $340) is bought as returnable insurance, and a Windows PC only if
+the controller misses its Jan 12 bench gate. The comparison, costs, firmware, driver and calibration are in
+[`xy2-100/README.md`](xy2-100/README.md). The table below is the earlier comparison, with the last column updated.
+
+| | RTC4 PCIe (eBay, $400, returns accepted) | RTC5 PCIe ($1,499.99) + SCANLAB XY2-100 converter | Our XY2-100 controller (Pico 2; was Teensy) |
 |---|---|---|---|
 | Drives the hurrySCAN 25 | directly: 25-pin XY2-100 (RTC4 manual Rev. 1.3 e, p. 54) | only with the converter (RTC5 manual pp. 41-43); none found on eBay; SCANLAB quote | yes |
 | Field resolution | 16-bit (all an XY2-100 head takes) | 20-bit in the card, 16-bit after the converter | 16-bit |
-| Laser power output | 10-bit, OUT1 jumpered to 0-10 V (0.4 W steps at 400 W) | 12-bit | own DAC |
-| List memory | 2 × 4,000 commands; a layer here needs up to ~2,250 (estimate) | 2²⁰ positions | firmware |
-| Head-error laser suppression in hardware | no (the supervisor checks the head at 5 Hz) | yes (`set_laser_control`) | no |
-| Software | `RTC4DLLx64.DLL` for 64-bit Windows: SCANLAB's own loader (`RTC4expl.cpp`, 2013) loads it under `_WIN64`; SCANLAB's download page still carries an RTC4 package (2023.11.02, per SpiralLab's x64 SDK) | 64-bit DLL, current | weeks of firmware; OPAL warns it is pre-alpha |
-| In `ftctl` | `hw/rtc4.py`: tested against a fake DLL; every prototype checked against SCANLAB's `RTC4expl.h` (round 3) | `hw/rtc5.py`: 40 functions from the manual | not written |
+| Laser power output | 10-bit, OUT1 jumpered to 0-10 V (0.4 W steps at 400 W) | 12-bit | 12-bit DAC to 0-10 V (0.1 W steps), changed on a frame |
+| List memory | 2 × 4,000 commands; a layer here needs up to ~2,250 (estimate) | 2²⁰ positions | 2 × 16,384 records in the Pico's RAM |
+| Head-error laser suppression in hardware | no (the supervisor checks the head at 5 Hz) | yes (`set_laser_control`) | in firmware, from the STATUS word every frame; a hardware one-shot drops the gate when the frames or the heartbeat stop |
+| Software | `RTC4DLLx64.DLL` for 64-bit Windows: SCANLAB's own loader (`RTC4expl.cpp`, 2013) loads it under `_WIN64`; SCANLAB's download page still carries an RTC4 package (2023.11.02, per SpiralLab's x64 SDK) | 64-bit DLL, current | C on the Pico SDK ([`xy2-100/firmware/`](xy2-100/firmware/)), driven from Linux; about 40-80 h of bench work to match the RTC4 (estimate) |
+| In `ftctl` | `hw/rtc4.py`: tested against a fake DLL; every prototype checked against SCANLAB's `RTC4expl.h` (round 3) | `hw/rtc5.py`: 40 functions from the manual | `hw/xy2.py`: tested against a fake controller (issue 549) |
 
 **Recommendation: buy the RTC4 PCIe now.** It is cheaper, returnable, and drives the head without a part nobody has
 priced. Before paying, ask the seller whether the card's DLL/driver package comes with it; SCANLAB's current RTC4

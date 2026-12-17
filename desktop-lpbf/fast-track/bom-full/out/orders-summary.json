@@ -1,9 +1,9 @@
 {
- "rows": 493,
+ "rows": 502,
  "by_section": {
   "A bought parts": {
-   "rows": 420,
-   "usd": 57341.42
+   "rows": 429,
+   "usd": 57383.43
   },
   "B made pieces bought outside": {
    "rows": 41,
@@ -36,22 +36,22 @@
    "usd": 0.0
   },
   "not on the order list": {
-   "rows": 24,
-   "usd": 566.3
+   "rows": 33,
+   "usd": 608.31
   },
   "shop time (not an order)": {
    "rows": 1,
    "usd": 9460.97
   }
  },
- "total_usd": 71600.01,
+ "total_usd": 71642.02,
  "made_pieces_FT-1": 63,
  "made_here": 25,
  "bought_outside": 38,
  "hours_here": 112.4,
  "hours_bench_on_bought": 33.1,
- "bom_shop_route_usd": 72124.8,
- "bom_outside_route_usd": 65511.72,
+ "bom_shop_route_usd": 72166.81,
+ "bom_outside_route_usd": 65553.73,
  "plan_outside_pieces_usd": 2875.18,
  "bom_outside_price_same_pieces_usd": 3419.51,
  "bom_shop_time_usd": 12379.24,

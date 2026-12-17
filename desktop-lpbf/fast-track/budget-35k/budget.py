@@ -61,7 +61,7 @@ SHIPPING = [
      "parts.csv L3 unit_high"),
     ("L5b", "RTC4 card shipping: free FedEx Ground since Dec 17 (was $8.80)", 0.00,
      "shop/out/live-reads-2026-12-17-pi.csv L5b: US $340.00, free FedEx Ground (read 03:15 UTC through the lab Pi)"),
-    ("L5p", "XY2-100 controller parts shipping: SparkFun, Adafruit, Bipom and one Digi-Key or Mouser order", 30.00,
+    ("L5p", "XY2-100 controller parts shipping: one Digi-Key order and SparkFun (the logic analyzer)", 20.00,
      "estimate (control/xy2-100/bom.csv, issue 549)"),
     ("G5", "Trace O2 analyzer shipping", 27.65, "parts.csv G5: US $650.00 + US $27.65 shipping"),
 ]

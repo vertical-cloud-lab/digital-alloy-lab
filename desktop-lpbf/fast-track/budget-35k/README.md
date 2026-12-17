@@ -18,13 +18,14 @@ the tables give each sum to the dollar.
   cabinet, a used Zaber recoater and a BYU-built screw piston. The scan path is our own XY2-100 controller, with the
   RTC4 card as its fallback (next bullet).
 - **Scan path without Windows (issue 549, [`../control/xy2-100/`](../control/xy2-100/README.md)):**
-  - **Controller:** a Raspberry Pi Pico 2 driving the scan head over XY2-100 from the Pi 5, $145 with its bench tools.
-    It is on the now list (`parts.csv` L5p, `bom-full` B0579-B0594).
+  - **Controller:** a Raspberry Pi Pico 2 driving the scan head over XY2-100 from the Pi 5, isolated from the head and
+    the laser, $187 with spare chips and its bench tools, as one Digi-Key order plus a logic analyzer. It is on the now
+    list (`parts.csv` L5p, `bom-full` B0579-B0603).
   - **RTC4 card:** stays on the now list as the returnable fallback. Its price is $340 with free shipping since
     Dec 17, down from $400 + $8.80.
   - **Windows PC (C1):** moves to later. The refurbished OptiPlex ($415) or CAEDM's PC ($0) is bought only if the
     controller misses its Jan 12 bench gate.
-  - **Effect:** now falls by about $345, and later rises by $415.
+  - **Effect:** now falls by about $313, and later rises by $415.
 - **Later: about $27,500 more**, for about $58,500 of hardware in the eventual machine. That's the monitoring, the T3
   and Ø25 beds, the chilled-water loop, the two new Zaber stages, a glovebox and the safety items EHS hasn't asked
   for yet. About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
@@ -53,18 +54,18 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,339 | $10,261 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,497 | |
-| **Now:** bought for the first working FT-1 (Ø40 bed) | **$30,849** | |
-| + shipping known but not in the prices | $431 | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,381 | $10,261 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,539 | |
+| **Now:** bought for the first working FT-1 (Ø40 bed) | **$30,891** | |
+| + shipping known but not in the prices | $421 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,186; ME Orders and POs are exempt) | $535 | |
-| **Now, total against the $35,000 cap** | **$31,816** | |
-| Headroom under the cap | $3,184 | |
-| Now, if tax were charged on everything | $33,579 | |
+| **Now, total against the $35,000 cap** | **$31,848** | |
+| Headroom under the cap | $3,152 | |
+| Now, if tax were charged on everything | $33,614 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,698** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $23,607-24,097 | |
-| **Full machine, now + later** | **$58,548** | |
+| **Full machine, now + later** | **$58,590** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -291,9 +292,9 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Safety chain | $1,221 | $1,221 | $0 |
 | Raw stock for made parts | $865 | $745 | $119 |
 | Build consumables | $398 | $398 | $0 |
-| XY2-100 scan controller | $145 | $145 | $0 |
+| XY2-100 scan controller | $187 | $187 | $0 |
 | Added lines (substitutes) | $0 | $3,445 | $0 |
-| **total** | **$61,497** | **$30,849** | **$27,698** |
+| **total** | **$61,539** | **$30,891** | **$27,698** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

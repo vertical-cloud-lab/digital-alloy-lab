@@ -62,8 +62,8 @@ NAK codes: 1 `BAD_ARG`, 2 `LIST_CRC`, 3 `LIST_INVALID`, 4 `NOT_ARMED`, 5 `BUSY`,
 | `host_timeout_ms` | u16 | 250 | host watchdog (§5); 50-2000 |
 | `offset_binary` | u8 | 1 | 1: XY2-100 word = position + 32768 (0x8000 at the field center); 0: two's complement. Confirm on the bench (§6) |
 | `swap_xy`, `flip_x`, `flip_y` | u8 × 3 | 0 | the head's mounting, applied after the correction table |
-| `status_mask` | u32 | 0 | bits of the 20-bit status frame that must be 1 for "head OK"; 0 = not checked (set on the bench) |
-| `gate_active_high` | u8 | 1 | the laser's modulation input polarity |
+| `status_mask` | u32 | 0 | bits of the 20-bit status frame that must be 1 for "head OK"; 0 = not checked (set on the bench). A frame of all ones or all zeros is never "head OK": that is a stuck line, and both the RS-422 receiver's fail-safe and the board's isolator (default high) read high with the head unplugged or unpowered |
+| `gate_active_high` | u8 | 1 | must be 1; anything else gets NAK `BAD_ARG`. The polarity, if it ever needs changing, is a jumper on the board's laser side, after the hardware AND (§5): inverting GATE_REQ before the AND would turn the gate on whenever the firmware means off |
 | `parity_data_only` | u8 | 0 | 0: even parity over bits 0-18 (the `001` header and the data; sigrok, Tuet, Laseroids, Mesa, OISK); 1: over the 16 data bits only (OPAL, klipper-laser, Luos). Set from the RTC4 capture (§6). Added after the first draft: a controller takes an 11-byte CONFIG (this field 0) or a 12-byte one |
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
@@ -122,7 +122,9 @@ host from a marked grid ([`calibration.md`](calibration.md)) and loaded with COR
 
 ## 5. Safe states (what drops the gate, fastest first)
 
-1. **Hardware, no firmware involved:** the gate output is `GATE_REQ AND WD_OK`. `WD_OK` is a retriggerable one-shot
+1. **Hardware, no firmware involved:** the gate output is `GATE_REQ AND WD_OK`. It crosses the isolator inverted
+   (a NAND on the Pico side, an inverter on the laser side), so a Pico side that is unpowered, unplugged or in reset,
+   whose isolator outputs default high, reads as gate off. `WD_OK` is a retriggerable one-shot
    fed by SYNC (it falls if XY2-100 frames stop for 30 µs) and by a heartbeat that core 1 toggles every 1 ms (it falls
    after 5 ms without one). A pull-down holds the gate off through a reset, a brown-out or an unprogrammed board.
 2. **SAFETY_OK input low** (the G9SE's X1, read through an opto-isolator; the controller is never part of the safety

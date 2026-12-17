@@ -89,6 +89,12 @@ def test_open_ping_and_config(program):
     assert hs == dict(pos_x=True, pos_y=True, temp=True, power=True)
     dev.head_raw = 0x58                                      # PowerOK (bit 7) low
     assert not card.head_status()["power"]
+    with pytest.raises(xy2.Nak):                             # the gate's polarity is not the firmware's to flip
+        card._req(xy2.CONFIG, xy2.CONFIG_FMT.pack(250, 1, 0, 0, 0, 0, 0, 0))
+    for stuck in (0xFFFFF, 0):                               # head unplugged or unpowered: a stuck STATUS line
+        dev.head_raw = stuck
+        assert not any(card.head_status().values())
+        assert not card.status()["flags"] & xy2.FL_HEAD_OK
 
 
 def test_layer_list_matches_rtc4_units(program):
