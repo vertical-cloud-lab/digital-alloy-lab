@@ -366,8 +366,8 @@ def chart_layer_time():
     sc, rc, dw = SIM["scan_s"]["mean"], SIM["recoat_s"]["mean"], SIM["dwell_s"]["mean"]
     rows = [("ftctl's simulation\n(block at the set point)", [(sc, C_MACHINE, "scan"), (rc, C_THIRD, "recoat"),
                                                               (dw, C_PERSON, "dwell")]),
-            ("FE dwell, block at\nthe set point (A 0.45)", [(BT_SET_S, DIM, "")]),
-            ("FE dwell, block\n20 K below (A 0.45)", [(BT_20K_S, DIM, "")]),
+            ("FE layer, block at\nthe set point (A 0.45)", [(BT_SET_S, DIM, "")]),
+            ("FE layer, block\n20 K below (A 0.45)", [(BT_20K_S, DIM, "")]),
             ("No dwell: scan\nand recoat only", [(BT_NODWELL_S, DIM, "")])]
     for i, (lab, parts) in enumerate(rows):
         y = len(rows) - 1 - i
@@ -573,7 +573,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          title("7 · Operation", "One full build on FT-1: powder in, five coupons out, powder away"))
     beat("The build: five coupons, 15 mm tall",
          f"The build is the first-coupon program: five cubes on the 40 mm plate. Three 10 mm cubes try the starting "
-         f"set, a wider hatch and a slower speed; two 5 mm cubes use the starting set. {n_layers} layers of 30 µm "
+         f"set, a wider hatch and a slower speed; two 5 mm cubes use the starting set. {n_layers} layers of 30 microns "
          f"make them 15 mm tall, in AlSi10Mg.",
          {"type": "clip", "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
           "t0": round(v6_end + 0.1, 2), "t1": round(cue(6, "The hopper goes back"), 2), "crop": "v4",
@@ -672,7 +672,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
           F("Time", "5 min", "estimate")])
     beat("PPE for powder",
          "Before the powder comes out: a flame-resistant lab coat, nitrile gloves, and a half-face respirator with "
-         "P100 filters, after a fit test. The respirator's line says goggles go with it. Nitrile insulates the hand, "
+         "P100 filters, after a fit test. The parts list says goggles go with the respirator, but has no goggles. Nitrile insulates the hand, "
          "so the can and the scoop are bonded with cables instead.",
          lst("Powder PPE (parts.csv)",
              [("Flame-resistant lab coat, Nomex IIIA", price("S15"), "source"),
@@ -1019,7 +1019,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
           F("List, layer 1", f"{l1['dry_run_s']:.2f} s", "model"), F("Energy", f"{l1['energy_J']:.0f} J", "model")])
     beat("Five coupons, three settings",
          f"Coupon A uses the starting set. B widens the hatch to {WIDE['hatch']} mm; C slows to "
-         f"{SLOW['v_hatch'] / 1000:g} meters a second. The two small ones use the starting set. The hatch turns "
+         f"{SLOW['v_hatch'] / 1000:g} meter{'' if SLOW['v_hatch'] == 1000 else 's'} a second. The two small ones use the starting set. The hatch turns "
          f"{NOM['rot_deg']:.0f} degrees each layer, skipping 30 degrees either side of the gas flow.",
          img("layers.png"),
          [F("A, d, e", f"{NOM['hatch']} mm hatch, {NOM['v_hatch'] / 1000:g} m/s", "model"),
@@ -1046,7 +1046,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
           F("Argon in a dwell", f"{IDLE_LPM:g} L/min", IDLE_LPM_T), F("Plate peak", f"{SIM['sim']['plate_max_C']:.0f} °C", "model")])
     beat("Where one layer's time goes",
          f"So a layer is about {scan_s:.0f} seconds of scanning, {recoat_s:.0f} of recoating and {dwell_s:.0f} of "
-         f"waiting. The thermal FE puts the wait lower, and running the block 20 K cooler cuts a layer to about "
+         f"waiting. The thermal model puts the wait lower, and running the block 20 K cooler cuts a layer to about "
          f"{BT_20K_S:.0f} seconds. With no dwell at all it would be {BT_NODWELL_S:.1f}.",
          img("layer-time.png"),
          [F("Scan", f"{scan_s:.1f} s", "model"), F("Recoat", f"{recoat_s:.1f} s", "model"),
@@ -1057,7 +1057,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
     sec("Five hundred layers")
     beat(f"{n_layers} layers: about {build_h:.1f} hours",
          f"{n_layers} layers take {h_m(t['build_s'])} in the simulation, with the block at the set point. The "
-         f"laser is on for only {laser_min:.0f} minutes of that. The FE's range for the same build is "
+         f"laser is on for only {laser_min:.0f} minutes of that. The thermal model's range for the same build is "
          f"{BT_SET[0]:.1f} to {BT_SET[2]:.1f} hours, depending on how much light the plate absorbs.",
          closeup(6, "Five hundred layers", None, "The coupons growing, layer 41 to 471 (v4's FT-1 close-up)",
                  max_s=7.5, skip=4.5),
@@ -1174,7 +1174,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("Recover the loose powder",
          f"Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush "
          f"the deck with the horsehair brushes, and use only a vacuum listed for aluminum dust, never compressed "
-         f"air. If the room's vacuum isn't listed, the kit's costs about $3,000.",
+         f"air. If the room's vacuum isn't listed, a listed one costs about $3,000.",
          lst("Loose powder out",
              [("Overflow cup into a bonded steel can", "", ""),
               ("Hopper's remainder, with the bronze scoop", "", ""),
@@ -1327,7 +1327,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("Robot in FT-1", "none", "source"), F("Every handling step", "a person")])
     beat("What a robot would do, in PR 266's design",
          "PR 266's low-profile machine does have a robot design: an arm with a two-finger gripper and a camera on a "
-         "mobile base. Its simulated jobs take 20 to 30 seconds each. None of these exist on FT-1.",
+         "mobile base. Its simulated jobs take 8 to 31 seconds each. None of these exist on FT-1.",
          tbl("PR 266's robot jobs, simulated (analysis/out/robot/ops_r6b.md)", ["Job", "Time"],
              [["Plate out, drawbar", "24.7 s"], ["Overflow jar out", "22.7 s"], ["Cover-slide drawer out", "27.5 s"],
               ["Chamber vacuum, 3 lanes", "31.2 s"], ["Reservoir out", "23.6 s"], ["Build module out", "26.0 s"],

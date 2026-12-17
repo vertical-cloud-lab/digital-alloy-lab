@@ -19,7 +19,7 @@
    "id": "7.0002",
    "section": "Chapter 7",
    "heading": "The build: five coupons, 15 mm tall",
-   "say": "The build is the first-coupon program: five cubes on the 40 mm plate. Three 10 mm cubes try the starting set, a wider hatch and a slower speed; two 5 mm cubes use the starting set. 500 layers of 30 µm make them 15 mm tall, in AlSi10Mg.",
+   "say": "The build is the first-coupon program: five cubes on the 40 mm plate. Three 10 mm cubes try the starting set, a wider hatch and a slower speed; two 5 mm cubes use the starting set. 500 layers of 30 microns make them 15 mm tall, in AlSi10Mg.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -439,7 +439,7 @@
    "id": "7.0011",
    "section": "Start of the day",
    "heading": "PPE for powder",
-   "say": "Before the powder comes out: a flame-resistant lab coat, nitrile gloves, and a half-face respirator with P100 filters, after a fit test. The respirator's line says goggles go with it. Nitrile insulates the hand, so the can and the scoop are bonded with cables instead.",
+   "say": "Before the powder comes out: a flame-resistant lab coat, nitrile gloves, and a half-face respirator with P100 filters, after a fit test. The parts list says goggles go with the respirator, but has no goggles. Nitrile insulates the hand, so the can and the scoop are bonded with cables instead.",
    "visual": {
     "type": "list",
     "title": "Powder PPE (parts.csv)",
@@ -1948,7 +1948,7 @@
    "id": "7.0046",
    "section": "One layer",
    "heading": "Five coupons, three settings",
-   "say": "Coupon A uses the starting set. B widens the hatch to 0.12 mm; C slows to 1 meters a second. The two small ones use the starting set. The hatch turns 67 degrees each layer, skipping 30 degrees either side of the gas flow.",
+   "say": "Coupon A uses the starting set. B widens the hatch to 0.12 mm; C slows to 1 meter a second. The two small ones use the starting set. The hatch turns 67 degrees each layer, skipping 30 degrees either side of the gas flow.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/layers.png"
@@ -2077,7 +2077,7 @@
    "id": "7.0049",
    "section": "One layer",
    "heading": "Where one layer's time goes",
-   "say": "So a layer is about 4 seconds of scanning, 3 of recoating and 24 of waiting. The thermal FE puts the wait lower, and running the block 20 K cooler cuts a layer to about 13 seconds. With no dwell at all it would be 6.5.",
+   "say": "So a layer is about 4 seconds of scanning, 3 of recoating and 24 of waiting. The thermal model puts the wait lower, and running the block 20 K cooler cuts a layer to about 13 seconds. With no dwell at all it would be 6.5.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/layer-time.png"
@@ -2115,7 +2115,7 @@
    "id": "7.0050",
    "section": "Five hundred layers",
    "heading": "500 layers: about 4.4 hours",
-   "say": "500 layers take 4 h 21 min in the simulation, with the block at the set point. The laser is on for only 33 minutes of that. The FE's range for the same build is 2.2 to 4.4 hours, depending on how much light the plate absorbs.",
+   "say": "500 layers take 4 h 21 min in the simulation, with the block at the set point. The laser is on for only 33 minutes of that. The thermal model's range for the same build is 2.2 to 4.4 hours, depending on how much light the plate absorbs.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2596,7 +2596,7 @@
    "id": "7.0062",
    "section": "Open and depowder",
    "heading": "Recover the loose powder",
-   "say": "Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush the deck with the horsehair brushes, and use only a vacuum listed for aluminum dust, never compressed air. If the room's vacuum isn't listed, the kit's costs about $3,000.",
+   "say": "Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush the deck with the horsehair brushes, and use only a vacuum listed for aluminum dust, never compressed air. If the room's vacuum isn't listed, a listed one costs about $3,000.",
    "visual": {
     "type": "list",
     "title": "Loose powder out",
@@ -3239,7 +3239,7 @@
    "id": "7.0078",
    "section": "The robot",
    "heading": "What a robot would do, in PR 266's design",
-   "say": "PR 266's low-profile machine does have a robot design: an arm with a two-finger gripper and a camera on a mobile base. Its simulated jobs take 20 to 30 seconds each. None of these exist on FT-1.",
+   "say": "PR 266's low-profile machine does have a robot design: an arm with a two-finger gripper and a camera on a mobile base. Its simulated jobs take 8 to 31 seconds each. None of these exist on FT-1.",
    "visual": {
     "type": "table",
     "title": "PR 266's robot jobs, simulated (analysis/out/robot/ops_r6b.md)",
