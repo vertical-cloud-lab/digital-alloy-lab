@@ -186,7 +186,9 @@ GT350 drawing found. ESAB's US product pages for the GT350 and G350 return 404.
   its own. Made-in-China, AliExpress, Global Sources (403) and eBay (403) have no NTO feeder. The Wayback Machine
   has no copy either (CDX API, 07:51-08:08 UTC, while it answered only intermittently): 41 captures under
   `alibaba.com/product-detail/NTO*`, none of a feeder or cladding product, and none under `2024-`, `2025-` or
-  `2026-New-NTO`. Its crawler gets Alibaba's captcha page too (`_____tmd_____/punish` captures).
+  `2026-New-NTO`. Its crawler gets Alibaba's captcha page too (`_____tmd_____/punish` captures). Through the lab
+  Pi at 08:40-08:45 UTC, Global Sources loads, but its 24 results for "NTO powder feeder" are vibratory feeders,
+  a formula maker and pet bowls; eBay's home page loads, but its search returns eBay's error page.
   - "NTO" is a Chinese cladding-head brand. Its reseller Demark, which the BOM audit also saw on Alibaba, shows the
     family's feeders on its
     [NTO head page](https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html):
