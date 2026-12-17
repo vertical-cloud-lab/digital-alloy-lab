@@ -15,6 +15,7 @@ from .clock import SimClock
 from .config import Config
 from .hw.sim import make_sim_machine
 from .logger import BuildLog
+from .states import S
 from .supervisor import Supervisor
 
 
@@ -34,6 +35,9 @@ def run_case(prog, n_layers: int, band: float, g_pb: float, absorptivity: float,
     with tempfile.TemporaryDirectory() as d:
         log = BuildLog(d, clock)
         sup = Supervisor(m, cfg, prog, log, clock)
+        at_ready = {}                   # #493: the argon used by the start-up (the purge runs at its own flow)
+        clock.on_advance(lambda t0, t1: at_ready.setdefault("L", m.world.argon_used_L)
+                         if sup.sm.state not in (S.IDLE, S.PURGE, S.HEAT, S.HOME) else None)
         s = sup.run(list(range(n_layers)), startup=True, finish=False)
         rows = [r for r in log.layers if r.get("complete")]
     if s["result"] != "complete":
@@ -44,7 +48,7 @@ def run_case(prog, n_layers: int, band: float, g_pb: float, absorptivity: float,
     no_dwell = sum(r["recoat_s"] + r["scan_s"] for r in tail) / len(tail)
     plate = [x["plate_C"] for x in log.samples if x["t"] >= rows[0]["t_start"]]
     lm = prog.layer_mm
-    argon_build_L = s["sim"]["argon_used_L"] - s["times_s"]["startup_s"] / 60.0 * cfg.gas.build_flow_Lpm
+    argon_build_L = s["sim"]["argon_used_L"] - at_ready["L"]
     return dict(band_K=band, plate_block_WK=g_pb, absorptivity=absorptivity, block_offset_K=block_offset,
                 argon_low_in_dwell=argon_save, result="complete",
                 period_s=round(period, 2), period_without_dwell_s=round(no_dwell, 2),
