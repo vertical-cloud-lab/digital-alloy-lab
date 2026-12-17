@@ -64,7 +64,7 @@ X3,34,,+24V,room OX-6 (G-07) +
 X3,35,,+24V,exhaust OX-6 (G-06) +
 X3,36,,+24V,AO3000 (G-05) 29 (+)
 X3,37,,+24V,room OX-6 alarm relay COM
-X3,38,,+24V,spare +24 V
+X3,38,,+24V,water flow switch core 1 (+24 V)
 X3,39,,0V-AI,room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)
 X3,40,,0V-AI,exhaust OX-6 -
 X3,41,,0V-AI,AO3000 30 (-) and 13 (mA -)

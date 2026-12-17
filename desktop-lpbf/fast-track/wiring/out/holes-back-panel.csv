@@ -1,0 +1,44 @@
+id,x_mm,y_mm,feature,what,basis
+R1,18.5,427.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail A screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R2,118.5,427.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail A screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R3,218.5,427.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail A screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R4,318.5,427.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail A screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R5,418.5,427.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail A screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R6,18.5,266.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail B screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R7,118.5,266.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail B screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R8,218.5,266.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail B screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R9,318.5,266.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail B screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R10,418.5,266.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail B screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R11,18.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R12,68.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R13,118.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R14,168.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R15,218.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R16,268.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R17,318.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R18,368.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R19,418.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R20,468.5,119.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail C screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R21,294.5,33.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail D screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+R22,394.5,33.1,"M6 x 1.0 tap, drill 5.0 mm",DIN rail D screw (M6 x 12 pan + DIN 125 washer),model (positions.json)
+D1,72.0,511.8,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'top' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D2,198.6,511.8,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'top' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D3,325.2,511.8,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'top' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D4,451.8,511.8,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'top' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D5,40.0,346.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D6,177.3,346.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D7,314.5,346.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D8,451.8,346.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'ab' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D9,40.0,187.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D10,177.3,187.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D11,314.5,187.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D12,451.8,187.1,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'bc' (M4 x 8 pan + washer through the duct's floor),"estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"
+D13,511.8,72.0,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'vertical' (M4 x 8 pan + washer),"estimate, as above"
+D14,511.8,201.3,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'vertical' (M4 x 8 pan + washer),"estimate, as above"
+D15,511.8,330.5,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'vertical' (M4 x 8 pan + washer),"estimate, as above"
+D16,511.8,459.8,"M4 x 0.7 tap, drill 3.3 mm",wiring duct 'vertical' (M4 x 8 pan + washer),"estimate, as above"
+H1,74.0,18.5,"Ø4.5 through, deburred both sides",HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length),model (Mean Well's side-hole pattern)
+H2,74.0,56.8,"Ø4.5 through, deburred both sides",HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length),model (Mean Well's side-hole pattern)
+H3,226.4,18.5,"Ø4.5 through, deburred both sides",HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length),model (Mean Well's side-hole pattern)
+H4,226.4,56.8,"Ø4.5 through, deburred both sides",HRP-600-24 side mount: M4 x 6 pan from behind the panel into the supply's side (check the side holes' depth on Mean Well's drawing before choosing the length),model (Mean Well's side-hole pattern)
+E1,20.0,20.0,"M5 x 0.8 tap, drill 4.2 mm","PE stud: M5 x 20 stainless screw from behind, locked with a nut, star washers under each ring lug",estimate (position clear of rail D's left end and the duct)

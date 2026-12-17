@@ -1,0 +1,119 @@
+cable,core,cabinet_end,far_end,signal,note
+station,1,X4:1 (A1 T11 -> chain 1 out),E-stop NC1 (1),"safety chain 1, out","inside the station, link E-stop NC1 (2) -> key NO1 (3) with 0.5 mm2 wire"
+station,2,X4:2 (-> lid core 1),key NO1 (4),"safety chain 1, back",
+station,3,X4:5 (A1 T21 -> chain 2 out),E-stop NC2 (1),"safety chain 2, out",link E-stop NC2 (2) -> key NO2 (3)
+station,4,X4:6 (-> lid core 3),key NO2 (4),"safety chain 2, back",
+station,5,X4:9 (+24 V),E-stop NC3 (1),+24 V to the E-stop's third contact,
+station,6,"X4:10 (-> KA6 COM, K1 coil)",E-stop NC3 (2),K1 coil circuit (io-list S-08: NC3 in K1's coil circuit),
+station,7,X4:13 (-> laser status core 5),key NO3 (3),"laser remote key, a",io-list L-08
+station,8,X4:14 (-> laser status core 6),key NO3 (4),"laser remote key, b",
+station,9,X4:11 (A1 T31),RESET NO (3),"G9SE manual reset, out",io-list S-04
+station,10,X4:12 (-> A1 T32),RESET NO (4),"G9SE manual reset, back",
+station,11,X4:15 (-> laser status core 7),START NO (3),"laser remote START, a","io-list L-09, S-14"
+station,12,X4:16 (-> laser status core 8),START NO (4),"laser remote START, b",
+station,13,X4:19 (laser Emission ON),EMISSION lamp +,"red EMISSION lamp, driven by the laser's Emission ON output",io-list S-15
+station,14,X4:20 (laser common),EMISSION lamp -,lamp return to the laser's common,
+station,15,X4:22 (+24 V monitor common),"E-stop NC4 (1) and key NO4 (3), linked",+24 V to the two monitor contacts,"the supervisor run's per-contact inputs (PR 510: S-18, S-21)"
+station,16,X4:25 (reserved -> ESTOP_OK),E-stop NC4 (2),E-stop monitor (reserved),a fourth clip-on NC block on the E-stop (PR 510 S-18)
+station,17,X4:26 (reserved -> KEY_ON),key NO4 (4),key monitor (reserved),a fourth NO block on the key switch (PR 510 S-21)
+station,G/Y,PE (X1:12 group),cut back and insulated,not used: the station is polycarbonate and every circuit is 24 V,G/Y is never used for a signal
+laser_status,1,X4:17 (-> U10.4 LASER_READY),Error/Ready output (24-pin gen.: 19),laser ready (low = error),io-list L-10
+laser_status,2,"X4:18 (-> U10.2, stack amber)",Power supply active (24-pin gen.: 23),LASER ARMED,io-list L-11
+laser_status,3,"X4:19 (-> U10.3, stack red, station lamp)",Emission ON (24-pin gen.: 24),EMISSION,io-list L-12; three loads on one 100 mA output: about 25 mA in all (estimate)
+laser_status,4,X4:20 (-> 0 V),outputs' common (24-pin gen.: 20),the laser's status common,
+laser_status,5,X4:13,remote key (24-pin gen.: 8),"remote key, a",io-list L-08
+laser_status,6,X4:14,remote key (24-pin gen.: 9),"remote key, b",
+laser_status,7,X4:15,remote START (24-pin gen.: 10),"remote START, a",io-list L-09
+laser_status,8,X4:16,remote START (24-pin gen.: 11),"remote START, b",
+laser_status,9,"spare: full length, insulated, coiled in the duct",OPEN,"spare (guide laser, emission enable, error reset or power on, io-list L-15: not wired)",
+laser_status,10,"spare, as core 9",OPEN,spare,
+laser_status,11,"spare, as core 9",OPEN,"spare (the laser's front E-stop out, io-list L-14, if it is wired in series with the machine's)",
+laser_status,12,"spare, as core 9",OPEN,spare,
+laser_status,shield,"shield bar (cabinet), via the gland",not connected (cut back),one end only,desktop-lpbf/electrical.md section 7
+interlock,1,A1:13,"interlock channel 1, a (24-pin gen.: 1)",safety output 1,"io-list L-02, S-05"
+interlock,2,A1:14,"interlock channel 1, b (24-pin gen.: 4)","safety output 1, return",
+interlock,3,A1:23,"interlock channel 2, a (24-pin gen.: 2)",safety output 2,"io-list L-03, S-06"
+interlock,4,A1:24,"interlock channel 2, b (24-pin gen.: 3)","safety output 2, return",
+interlock,shield,shield bar,not connected,one end only,
+lid,1,X4:2 (from station core 2),NC 11,"safety chain 1, in",
+lid,2,X4:3 (-> J1 trunk core 1),NC 12,"safety chain 1, out",
+lid,3,X4:6 (from station core 4),NC 21,"safety chain 2, in",
+lid,4,X4:7 (-> J1 trunk core 3),NC 22,"safety chain 2, out",
+lid,5,X4:22 (+24 V monitor common),NO 33,+24 V to the lid's NO,
+lid,6,X4:23 (-> LID_CLOSED),NO 34,lid closed,io-list S-09: GPIO 3 through U10.8; PR 510 moves it to the input module's in 2
+lid,G/Y,PE (X1:12 group),the switch's housing is resin: cut back,not used,
+j1_trunk,1,X4:3 (from lid core 2),J1:1,"safety chain 1, in",
+j1_trunk,2,X4:4 (-> A1 T12),J1:4,"safety chain 1, back",
+j1_trunk,3,X4:7 (from lid core 4),J1:5,"safety chain 2, in",
+j1_trunk,4,X4:8 (-> A1 T22),J1:8,"safety chain 2, back",
+j1_trunk,5,X4:22 (+24 V monitor common),J1:9,+24 V to the beam-tube switch's NO,
+j1_trunk,6,X4:24 (reserved -> TUBE_CLOSED),J1:10,beam-tube monitor (reserved),PR 510 S-20
+j1_trunk,7,"spare: full length, insulated, coiled",J1:11,spare,
+j1_trunk,8,"spare, as core 7",J1:12,spare,
+j1_trunk,9,-,-,"spare, cut back both ends",
+j1_trunk,10,-,-,spare,
+j1_trunk,11,-,-,spare,
+j1_trunk,G/Y,PE,J1's PE terminal -> the gantry's frame,bond,the gantry is bonded anyway; this is a second path
+J1,J1:1-2,chain 1 in,beam-tube D4NS NC 11 -> 12,,"6-core PTFE lead, 0.25 mm2, through an M16 gland in J1; the switch's G1/2 entry takes an M16 adapter (estimate)"
+J1,J1:2-3,,"TS-T1 (67L075 on the beam tube), its two leads",,"the tube's two switches plug in through a 4-pin M8 connector at J1, so the tube's centre section comes off whole"
+J1,J1:3-4,,TS-W1 (67L075 on the window ring),chain 1 back to the cabinet,
+J1,J1:5-6,chain 2 in,beam-tube D4NS NC 21 -> 22,,
+J1,J1:6-7,,TS-T2 (beam tube),,
+J1,J1:7-8,,TS-W2 (window ring),chain 2 back,
+J1,J1:9-10,+24 V monitor,beam-tube D4NS NO 33 -> 34,TUBE_CLOSED (reserved),
+stack,1,X4:19 (Emission ON),red,EMISSION,io-list S-15
+stack,2,X4:18 (PS active),amber,LASER ARMED,
+stack,3,X4:21 (KA8 BEACON),green,SAFE TO OPEN,
+stack,4,-,buzzer (if fitted),not used,the -RYG model ordered has no buzzer (estimate): cut back
+stack,5,X4:20 (common),common,0 V (the laser's common),"check the tower's common polarity before wiring: the laser's outputs source +24 V, so the tower must take +24 V on each tier and the common at 0 V"
+valve_g01,1,"X3:19 (V1+, from KA1 via K4)",DIN plug 1,coil +,io-list G-01
+valve_g01,2,X3:25 (0 V),DIN plug 2,coil -,a flyback diode or an LED-suppressor plug at the valve (estimate: the DIN plug's type is the order's choice)
+valve_g01,G/Y,X1 PE,DIN plug earth,the valve body,
+valve_g02,1,"X3:20 (V2+, from KA2 via K4)",J2:1 -> ASCO 8262G022 coil lead 1,coil +,io-list G-02
+valve_g02,2,X3:26 (0 V),J2:2 -> coil lead 2,coil -,
+valve_g02,G/Y,X1 PE,J2 PE -> the valve's green lead,the valve body,
+valve_g03,1,"X3:21 (V3+, from KA3)",J2:3 -> coil lead 1,coil +,io-list G-03
+valve_g03,2,X3:27 (0 V),J2:4 -> coil lead 2,coil -,
+valve_g03,G/Y,X1 PE,J2 PE,,
+J2,J2:1-2,"valve_g02 cores 1, 2","G-02's coil leads (18 in., in 1/2 in. liquid-tight conduit from its hub)",,two-level terminals on a 35 mm rail stub (estimate)
+J2,J2:3-4,"valve_g03 cores 1, 2","G-03's coil leads, the same way",,
+J2,J2:PE,both cables' G/Y,both valves' green leads and the gas panel plate (a ring lug),,
+valve_g04,1,"X3:22 (V4+, from KA4)",coil lead 1 (Wago 221 lever splice in J3),coil +,io-list G-04
+valve_g04,2,X3:28 (0 V),coil lead 2,coil -,
+valve_g04,G/Y,X1 PE,the valve's green lead,,
+o2_room,1,X3:34 (+24 V),OX-6 power +,supply,"io-list G-07: 12-32 VDC, 3 W"
+o2_room,2,X3:39 (0V-AI),OX-6 power -,supply return = the analog reference,
+o2_room,3,X3:42 (AI-O2R -> MCC 128 CH2),OX-6 4-20 mA out,"room O2, 4-20 mA = 0-25 %",
+o2_room,4,X3:37 (+24 V),alarm relay 1 COM,+24 V into the alarm contact,
+o2_room,5,X3:45 (-> K4 coil),alarm relay 1 NC (closed = O2 OK),argon permit,"io-list G-07, G-08: set the OX-6's relay fail-safe (energized while OK) so a dead monitor also drops K4 (check the OX-6 manual's relay setting)"
+o2_room,6,-,-,spare,
+o2_room,G/Y,PE,the OX-6 box's ground screw,,
+o2_room,shield,shield bar,not connected,,
+o2_exh,1,X3:35 (+24 V),OX-6 power +,supply,io-list G-06
+o2_exh,2,X3:40 (0V-AI),OX-6 power -,supply return,
+o2_exh,3,X3:43 (AI-O2E -> MCC 128 CH1),OX-6 4-20 mA out,"exhaust O2, 4-20 mA = 0-25 %",
+o2_exh,G/Y,PE,the OX-6 box's ground screw,,
+o2_exh,shield,shield bar,not connected,,
+ao3000,1,X3:36 (+24 V),terminal 29 (+),"supply, 18-32 VDC",io-list G-05
+ao3000,2,X3:41 (0V-AI),terminal 30 (-),supply return,
+ao3000,3,X3:44 (AI-AO -> MCC 128 CH0),terminal 12 (mA +),"box O2, 4-20 mA = 0-10,000 ppm",
+ao3000,4,X3:41 (0V-AI),terminal 13 (mA -),loop return to the shunt's reference,
+ao3000,G/Y,PE,the analyzer's ground terminal,,
+ao3000,shield,shield bar,not connected,,
+water,1,X3:38 (+24 V),switch C,+24 V,io-list H-03
+water,2,X3:17 (-> U10.7 WATER_OK),switch NO (closed at flow),water flow OK,PR 510 puts this switch in K6's coil string instead (cooling)
+water,G/Y,PE,"the switch's body, if metal",,
+led_trig,1,"X3:24 (LED+, +5 V from KA7)",BNC centre,trigger (TTL high = on),io-list P-06
+led_trig,2,"X3:32 (LED-, Pi GND)",BNC shell,trigger return,
+led_trig,shield,shield bar,not connected,,
+k3_stop,pair 1 black,K3:11 (COM),A6 -> RTC4 LASER pin 9 (/STOP),/STOP,"io-list R-04, S-13; hw/rtc4.py"
+k3_stop,pair 1 white,K3:12 (NC),A6 -> RTC4 LASER pin 5 (GND),closed when the chain is open,
+k3_stop,pair 2,-,-,spare,
+k3_stop,drain,shield bar,not connected,,
+door_sign,1,"X3:46 (K5+, from A1 X1)",K5 coil A1,door sign on while the chain is closed,io-list S-16
+door_sign,2,"X3:47 (K5-, 0 V)",K5 coil A2,,
+door_sign,3,X3:18 (+24 V),"the sign's interlock contact, common (tip of its 2.5 mm jack)",+24 V,
+door_sign,4,X3:48 (SIGN -> U10.10),the sign's interlock NO (ring),SIGN_LIT,io-list S-17
+door_sign,G/Y,PE,the door-sign box's PE,,the box also carries the sign's 120 V through K5 and F2
+vibrator,1,"X3:23 (VIB+, KA5 COM)",motor +,12 V on,io-list G-09
+vibrator,2,"X3:31 (VIB-, 12 V return)",motor -,return; KA5's NC shorts the motor when off (brake),

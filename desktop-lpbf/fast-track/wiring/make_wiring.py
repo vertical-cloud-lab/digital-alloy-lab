@@ -199,7 +199,7 @@ X3 = [
     ("32", "LED-", "LED drivers' trigger return -> X2:16 (Pi GND)"),
     ("33", "+24V", "fan +; bridged 33-38; one wire from X2:3"), ("34", "+24V", "room OX-6 (G-07) +"),
     ("35", "+24V", "exhaust OX-6 (G-06) +"), ("36", "+24V", "AO3000 (G-05) 29 (+)"),
-    ("37", "+24V", "room OX-6 alarm relay COM"), ("38", "+24V", "spare +24 V"),
+    ("37", "+24V", "room OX-6 alarm relay COM"), ("38", "+24V", "water flow switch core 1 (+24 V)"),
     ("39", "0V-AI", "room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)"),
     ("40", "0V-AI", "exhaust OX-6 -"), ("41", "0V-AI", "AO3000 30 (-) and 13 (mA -)"),
     ("42", "AI-O2R", "room OX-6 4-20 mA -> MCC 128 CH2 (250 ohm shunt to AGND at the MCC 128)"),
@@ -235,6 +235,7 @@ X4 = [
     ("25", "ESMON", "station core 16 (E-stop NO block): reserved for the supervisor run"),
     ("26", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"),
 ]
+# spare cores are not landed: left full length, insulated and coiled in the duct (cores.py)
 
 # ------------------------------------------------------------------------------------------------------------------
 # 3. The wire list. (node, from, to, size, color, function). Sizes: 14 AWG mains, 12 AWG heater bus, 18 AWG 24 V
@@ -633,7 +634,8 @@ def drawn(key_name, gland, inside_to, notes=""):
 
 def build_field():
     drawn("Interlock-station cable", "station", "X4:1",
-          "now LAPP OELFLEX CLASSIC 110 18G0.5 (1119018, 10.5 mm), not 12 x 0.5: 14 cores used, 3 reserved (README 3.1)")
+          "now 18 x 0.5 mm2 (17 + G/Y), not 12 x 0.5: 14 cores used, 3 for the supervisor run's monitor contacts "
+          "(cores.py; README section 3)")
     drawn("Stack-light cable", "stack", "X4:21")
     drawn("Laser interlock cable", "interlock", "A1:13", "lands on the G9SE's 13-14, 23-24 directly; the laser end is "
           "open until the 2015 laser arrives")
@@ -859,6 +861,126 @@ def write_csv(path, rows, fields=None):
             wr.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in fields})
 
 
+# ------------------------------------------------------------------------------------------------------------------
+# 6. Hole tables: the back panel (from the panel's lower-left corner, as the shop lays it out) and the cabinet body
+# ------------------------------------------------------------------------------------------------------------------
+TAP = {"M6": "M6 x 1.0 tap, drill 5.0 mm", "M4": "M4 x 0.7 tap, drill 3.3 mm", "M5": "M5 x 0.8 tap, drill 4.2 mm"}
+GLAND_HOLE = {"M16": 16.5, "M20": 20.5, "M25": 25.5, "M32": 32.5}   # clearance holes for the glands' metric threads
+                                                                     # (the 4.0007 beat's 16.5/20.5/25.5: source)
+
+
+def back_panel_holes():
+    rows = []
+    n = 0
+    for r, rd in POS["rails"].items():
+        for u in rd["u"]:
+            n += 1
+            rows.append(dict(id=f"R{n}", x_mm=round(u - PX0, 1), y_mm=round(rd["v"] - PY0, 1), feature=TAP["M6"],
+                             what=f"DIN rail {r} screw (M6 x 12 pan + DIN 125 washer)", basis="model (positions.json)"))
+    k = 0
+    for d in ("top", "ab", "bc"):
+        dd = POS["ducts"][d]
+        for i in range(4):
+            k += 1
+            u = dd["u0"] + 40.0 + i * (dd["u1"] - dd["u0"] - 80.0) / 3
+            rows.append(dict(id=f"D{k}", x_mm=round(u - PX0, 1), y_mm=round(dd["v"] - PY0, 1), feature=TAP["M4"],
+                             what=f"wiring duct '{d}' (M4 x 8 pan + washer through the duct's floor)",
+                             basis="estimate: 4 a run, 40 mm in from the ends, on the duct's centre line"))
+    vd = POS["ducts"]["vertical"]
+    for i in range(4):
+        k += 1
+        v = vd["v0"] + 40.0 + i * (vd["v1"] - vd["v0"] - 80.0) / 3
+        rows.append(dict(id=f"D{k}", x_mm=round(vd["u"] - PX0, 1), y_mm=round(v - PY0, 1), feature=TAP["M4"],
+                         what="wiring duct 'vertical' (M4 x 8 pan + washer)", basis="estimate, as above"))
+    h = POS["hrp600"]
+    for i, (hx, hz) in enumerate(h["holes_side"]):
+        rows.append(dict(id=f"H{i + 1}", x_mm=round(h["u0"] + hx - PX0, 1), y_mm=round(h["v0"] + hz - PY0, 1),
+                         feature="Ø4.5 through, deburred both sides", what="HRP-600-24 side mount: M4 x 6 pan from "
+                         "behind the panel into the supply's side (check the side holes' depth on Mean Well's "
+                         "drawing before choosing the length)", basis="model (Mean Well's side-hole pattern)"))
+    rows.append(dict(id="E1", x_mm=20.0, y_mm=20.0, feature=TAP["M5"], what="PE stud: M5 x 20 stainless screw "
+                     "from behind, locked with a nut, star washers under each ring lug", basis="estimate (position "
+                     "clear of rail D's left end and the duct)"))
+    return rows
+
+
+def body_holes():
+    """The cabinet body's gland holes: the bottom (u across from the hinge side, w out from the back) and the new
+    right-side holes (v up from the bottom, w out from the back), all from the outside."""
+    rows = []
+    for g, gd in sorted(GLANDS.items(), key=lambda kv: (kv[1]["face"], kv[1].get("v", 0) or 0, kv[1].get("u", 0) or 0,
+                                                         kv[1]["w"])):
+        th = gd["thread"]
+        if gd["face"] == "bottom":
+            pos = dict(face="bottom", a_mm=round(gd["u"], 1), b_mm=round(gd["w"], 1),
+                       axes="a: from the hinge-side wall's outside; b: from the back's outside")
+        else:
+            pos = dict(face="right side", a_mm=round(gd["v"], 1), b_mm=round(gd["w"], 1),
+                       axes="a: up from the bottom's outside; b: from the back's outside")
+        rows.append(dict(gland=g, thread=th, hole_mm=GLAND_HOLE[th], **pos, status=gd["status"],
+                         basis="model (ft_electrical.GLANDS)" if gd["status"] == "drawn" else "this design "
+                         "(make_wiring.NEW_GLANDS): 40-45 mm pitch, clear of the door's return and the stand"))
+    return rows
+
+
+def write_cores():
+    from cores import CORES, PR510_DELTA
+    rows = []
+    for key, c in CORES.items():
+        for core, cab, far, sig, note in c["rows"]:
+            rows.append(dict(cable=key, core=core, cabinet_end=cab, far_end=far, signal=sig, note=note))
+    write_csv(OUT / "core-maps.csv", rows)
+    return CORES, PR510_DELTA
+
+
+def md_table(rows, cols, heads=None):
+    heads = heads or cols
+    out = ["| " + " | ".join(heads) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    for r in rows:
+        out.append("| " + " | ".join(str("" if r.get(c) is None else r.get(c)).replace("|", "/") for c in cols) + " |")
+    return out
+
+
+def write_tables(rows, terms, fr, bp, bh, cores, delta):
+    L = ["<!-- generated by make_wiring.py: edit the script, not this file -->", "# FT-1 wiring tables (issue 488)",
+         "", "Every table here is generated from `make_wiring.py`, `cores.py` and the FT-1 model's positions "
+         "(`out/positions.json`). Labels: *model* = read from the FT-1 model; *source* = a maker's document; "
+         "*estimate* = a judgment. Lengths in mm.", ""]
+    L += ["## 1. Terminal strips", ""]
+    for st in ("X1", "X2", "X3", "X4"):
+        L += [f"### {st}", ""] + md_table([t for t in terms if t["strip"] == st], ["pos", "level", "label", "use"]
+                                           if st == "X4" else ["pos", "label", "use"]) + [""]
+    L += ["## 2. Core maps", "", "The laser's end of every laser cable is **open until the 2015 laser arrives**: "
+          "the 24-pin generation's pins are shown only to orient the reader.", ""]
+    for key, c in cores.items():
+        L += [f"### {key}: {c['cable']}", "", f"Cabinet end: {c['ends'][0]}. Far end: {c['ends'][1]}.", ""]
+        L += md_table([dict(core=a, cab=b, far=d, sig=e, note=f) for a, b, d, e, f in c["rows"]],
+                      ["core", "cab", "far", "sig", "note"], ["core", "cabinet end", "far end", "signal", "note"])
+        L += [""]
+    L += ["### With PR 510 (the supervisor run's per-contact inputs)", ""]
+    L += md_table([dict(a=a, b=b, c=c_, d=d) for a, b, c_, d in delta], ["a", "b", "c", "d"],
+                  ["what", "as written here", "with PR 510", "why"]) + [""]
+    L += ["## 3. Field cables: route, length, gland", "", "Need = (route + the run inside the cabinet) x 1.05 + 300 "
+          "(two 150 mm ends), ft_electrical's rule; stock = the next cut length up. Routes: model way points; the "
+          "inside run: along the ducts (model).", ""]
+    L += md_table(fr, ["key", "part", "od_mm", "gland", "thread", "gland_status", "route_mm", "inside_mm", "need_mm",
+                       "stock_mm", "change"]) + [""]
+    L += ["Off-cabinet cables (no gland):", ""]
+    L += md_table(OFFCAB, ["key", "cable", "part", "route_mm", "need_mm", "stock_mm", "status", "notes"]) + [""]
+    L += ["## 4. Back panel hole table", "", "From the panel's lower-left corner, seen from the front (the "
+          "component side), x to the right, y up. The panel is the Saginaw SCE-24P24 (1/8 in. steel; its outline "
+          f"{PW:.1f} x {PH:.1f} in this model).", ""]
+    L += md_table(bp, ["id", "x_mm", "y_mm", "feature", "what", "basis"]) + [""]
+    L += ["## 5. Cabinet body: gland holes", "", "Seen from outside. Hole sizes: the metric thread's clearance "
+          "(M16 16.5, M20 20.5, M25 25.5, M32 32.5 mm). Punch, deburr, and fit each gland's locknut inside.", ""]
+    L += md_table(bh, ["gland", "thread", "hole_mm", "face", "a_mm", "b_mm", "status", "basis"]) + [""]
+    L += ["## 6. Wire list", "", f"{len(rows)} wires; the full list with every function and note is "
+          "[`wire-list.csv`](wire-list.csv). Length = along the ducts + 150 mm of ends + 100 mm slack "
+          "(estimate).", ""]
+    L += md_table(rows, ["wire", "from", "to", "size", "color", "ferrule", "length_mm"]) + [""]
+    (OUT / "tables.md").write_text("\n".join(L) + "\n")
+
+
 def main():
     _add_new()
     build_field()
@@ -885,6 +1007,11 @@ def main():
     fr = field_rows()
     write_csv(OUT / "field-cables.csv", fr)
     write_csv(OUT / "off-cabinet-cables.csv", OFFCAB)
+    bp, bh = back_panel_holes(), body_holes()
+    write_csv(OUT / "holes-back-panel.csv", bp)
+    write_csv(OUT / "holes-cabinet-body.csv", bh)
+    cores, delta = write_cores()
+    write_tables(rows, terms, fr, bp, bh, cores, delta)
     return rows, terms, fr
 
 
