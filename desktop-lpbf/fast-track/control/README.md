@@ -1046,16 +1046,16 @@ which is one full step at pull-out, so load = sin(error / full step × 90°) (`s
 
 ### 14.7 The cooling loop's relays: K6 and K7
 
-`io-list.csv` already uses K5 for the door sign's relay (S-16), so the cooling string's relay is **K6** here (W-01).
-It is the force-guided Omron G7SA-3A1B (3 NO + 1 NC) that [`../cooling/README.md`](../cooling/README.md) §2.5 calls K5.
+`io-list.csv` already uses K5 for the door sign's relay (S-16), so the cooling string's relay is **K6** (W-01): the
+force-guided Omron G7SA-3A1B (3 NO + 1 NC) of [`../cooling/README.md`](../cooling/README.md) §2.5 and `parts-loop.csv`
+W28, which called it K5 until issue 490.
 
 - **K6's coil** is held through flow switch 1 (laser branch), flow switch 2 (head), the tank's low-level switch, the
   loop SOLO's two alarms and the leak detector's first contact.
 - **NO1 and NO2** sit in the G9SE's two channels, so a cooling trip opens the laser's loops in hardware.
-- **NO3 is WATER_OK and the NC is K6_RELEASED.** The two disagree only with a welded contact, a broken wire or no relay
-  in the socket, which is COOLING_FAULT and refuses arming.
-  This differs from §2.5's "K5's NC contact goes to the Pi's WATER_OK input", which reads high when the loop has
-  *failed*. Here WATER_OK reads high when the loop is good, as it always has in `ftctl`.
+- **NO3 is WATER_OK and the NC is K6_RELEASED.** The two read the same level only with a welded contact, a broken wire
+  or no relay in the socket, which is COOLING_FAULT and refuses arming. WATER_OK reads high when the loop is good, as
+  it always has in `ftctl` (§2.5 used to put K5's NC on WATER_OK, which read high when the loop had *failed*).
 - **K7**, the pump's contactor (W-02), is sealed in by START and dropped by STOP, by the leak detector's second contact
   or by a power cut. Its aux contact is PUMP_ON. Arming with the pump off asks for START.
 - **COOLING_FAULT names the cause**, checked in this order:
@@ -1072,7 +1072,7 @@ spare contact goes to an 8-input RS-485 module on the SOLOs' bus (Waveshare Modb
 P-10). It reads:
 - the E-stop's fourth block (NC);
 - the lid switch's NO (moved from GPIO 3);
-- the beam-tube switch's NO (it becomes a D4NS-2CF, the lid's part);
+- the beam-tube switch's NO (the third contact of its D4NS-2CF: `parts.csv` S5 buys two, the lid's and the tube's);
 - the key's fourth block;
 - K6 (WATER_OK and K6_RELEASED) and K7 (PUMP_ON);
 - the UPS's relay card, if it is fitted.
@@ -1188,6 +1188,8 @@ The X-LSM150A has no encoder, so a lost step isn't seen when it happens and ther
   blade slipped on something. Over `warn_um` (12.2 µm, four full steps of 3.048 µm) it is a warning. Each reading
   goes in the layer's row (`recoater_drift_um`) and the summary. A resume logs the reading without judging it (the
   hold already has its cause).
+- **So it is homed at every start, every 5 layers and after every fault:** a held fault's resume homes it, and a fault
+  that ends the build leaves it to the next start's home.
 - **Capped:** at connect, `driver.current.run` is set to 60 % of the stage's own (`run_current`, an estimate), and
   `maxspeed` to 26 mm/s. A blade that meets a curled part then slips instead of pushing it over, and the drift check
   finds the slip. Set the cap at commissioning: the lowest current at which 50 spread strokes lose nothing, plus
@@ -1202,14 +1204,16 @@ The X-LSM150A has no encoder, so a lost step isn't seen when it happens and ther
 
 ### 15.3 Issue 549's XY2-100 controller
 
-[Issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) is pricing an XY2-100 controller
-driven from the Pi in place of the RTC4 and its Windows PC. This branch doesn't write that driver; issue 549's run
-does. What this section's features need from it:
+[Issue 549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549) would take out the RTC4 and its
+Windows PC: a Raspberry Pi Pico 2 speaks XY2-100 to the head, driven from Linux. Issue 549's run writes that driver
+([PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556)'s `hw/xy2.py`, `Xy2Scan`, open as of
+2026-12-17). This branch doesn't, and keeps `hw/rtc4.py` working. What this section's features need from it:
 
-- **The interface:** its driver goes beside `hw/rtc4.py` as another `ScanCard` (`hw/interfaces.py`: `open`,
-  `load_layer`, `start`, `busy`, `stop`, `head_status`, `last_error`).
-- **Holds:** a hold, a safe stop and a power cut all stop the list through `ScanCard.stop()`, so the new driver's
-  `stop()` must drop the laser gate at once.
+- **The interface:** `Xy2Scan` is a `ScanCard`, as `hw/rtc4.py` is (`hw/interfaces.py`: `open`, `load_layer`,
+  `start`, `busy`, `stop`, `head_status`, `last_error`), so holds, resumes and the checks need no change for it.
+- **Holds:** a hold, a safe stop and a power cut all stop the list through `ScanCard.stop()`, so its `stop()` must
+  drop the laser gate at once. PR 556's controller also runs a heartbeat watchdog, which covers a supervisor that
+  dies.
 - **The recorder:** the PicoScope (later) records LASERON and the layer marker from the scan card's connector, so the
   controller should bring out both, or channels C and D move.
 - **No overlap:** the piston's Teensy is a board of its own and shares nothing with an XY2-100 controller but the
@@ -1227,5 +1231,15 @@ None added: the drift check and the scale's lag are STROKE_LOAD, the driver's fl
 
 ### 15.6 What the issue 490 features need that the cap doesn't buy now
 
-[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each feature needs, with its phase. All are `later` except
-the screw piston's few small parts, so `bom-full/check.py`'s cap check is unchanged.
+[`bom-rows-490.csv`](bom-rows-490.csv) lists the parts each issue 490 feature needs: 24 rows, each with its phase,
+and with `already_in` naming any row of `bom-full` or `parts.csv` that has it already, so `new_usd` counts nothing
+twice.
+
+- **Now: about $7** (two page prices and an estimate): the screw piston's interface on a perfboard, with a 74AHCT125
+  buffer for STEP, DIR and ENA, and the two switches' 22k / 3.3k dividers (R490-01 to R490-03). They aren't in
+  [`../budget-35k/adds.csv`](../budget-35k/adds.csv) yet. They fit in its $254 of headroom, and belong with A11 (the
+  Teensy) the next time `budget.py` runs. The beam-tube switch's NO needs nothing new: S5 buys two D4NS-2CF.
+- **Later: about $2,000 of new rows ($1,831),** $1,138 of it the UPS. The input module (R490-06, $24) and the two
+  contact blocks are the cheapest to bring forward: with them a trip names the open contact. The layer camera, the
+  PicoScope, the SHT45, K6 and the bump-test kit are already `later` rows in `bom-full` or `parts.csv`.
+- **`bom-full/check.py --cap` still passes:** $34,746 against $35,000, as on the base branch.

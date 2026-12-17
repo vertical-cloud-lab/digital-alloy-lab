@@ -357,8 +357,8 @@ class Cooling:
     first contact) holds K6, a force-guided relay whose two NO contacts sit in both G9SE channels: any break opens the
     laser's loops in hardware. K6's third NO is the Pi's WATER_OK and its NC is K6_RELEASED, so the Pi can tell a
     welded or miswired K6 (the two disagree). K7, the pump's contactor, is sealed in by a START button and dropped by
-    STOP or the leak detector's second contact; its aux contact is PUMP_ON. cooling/README.md calls the string relay
-    K5; K5 is the door sign's relay in io-list.csv (S-16), so it is K6 here."""
+    STOP or the leak detector's second contact; its aux contact is PUMP_ON. K5 is the door sign's relay in io-list.csv
+    (S-16), so the string relay is K6 (cooling/README.md §2.5 called it K5 until issue 490)."""
     water_loop: bool = True             # FT-1's laser (parts.csv L1) is water-cooled, and so is the head's aperture
     supply_C: float = 22.0              # the loop's set point (cooling/README.md §2.4)
     low_trip_C: float = 20.5            # the loop SOLO's alarm 1, fail-safe, in K6's string (cooling/README.md §2.5)
