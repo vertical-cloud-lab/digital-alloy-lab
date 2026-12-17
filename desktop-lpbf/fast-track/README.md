@@ -38,6 +38,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
 | [`../analysis/optics/back-reflection/`](../analysis/optics/back-reflection/README.md) | issue 451 (2026-12-15): how much of the beam comes back into the laser and where the rest lands. The first study's return model, then a ray trace of the whole beam path with the melt pool, the keyhole, stray light and ghosts; the ranked changes ([§10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
 | [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
+| [`fasteners/`](fasteners/README.md) | issue 485 (2026-12-17): FT-1's fastener schedule. Every joint S1 to FT-1 gets a screw, washer, tool and labeled torque (VDI 2230 model, maker's value or estimate; a six-tool Wera kit), all 183 empty holes a screw, the floating parts a joint, and chapter 3's size questions an answer. It is put into video v4's procedure with stable step IDs, and the BOM rows are there for PR 473 |
 
 ## The Pareto front (2026-12-12)
 
