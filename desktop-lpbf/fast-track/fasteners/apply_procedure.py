@@ -50,7 +50,9 @@ spec.loader.exec_module(S)
 V4_REF = "132be95b586d8d776326b5752eda0b5340f0eabb"
 LEAVE = {"S1-031", "S1-181", "S1-182"}
 # joints whose v4 type named the wrong part: their steps' 'what' changes too
-WRONG_PART = {"WINDOW", "LATCH", "RIVET", "HINGE", "E4-PIVOT-M6", "E4-TNUT", "E4-PIVOT-TNUT", "E4-KNEE-TNUT", "V-KF"}
+WRONG_PART = {"WINDOW", "LATCH", "RIVET", "HINGE", "E4-PIVOT-M6", "E4-TNUT", "E4-PIVOT-TNUT", "E4-KNEE-TNUT", "V-KF",
+              "V-WINDOW"}
+ISO = {"button head": "ISO 7380", "socket head": "ISO 4762", "flat head": "ISO 10642"}
 # (steps to move, in order) -> after which step; prereqs to drop (artifacts of v4's support guess) and to add
 MOVES = [
     (["S1-285"], "S1-283", {}, {},
@@ -68,6 +70,18 @@ MOVES = [
     (["FT-1-031"], "FT-1-040", {}, {"FT-1-031": ["FT-1-040"]},
      "the bracket plate's screws go into the base rails' T-nuts: after the module is on the machine"),
 ]
+
+
+def norm_type(t):
+    """Write a metric screw as v4 does, so the counts by type don't split: 'M6 x 12 button head, 18-8' and
+    'M12 x 35 flat head, 18-8 (ISO 10642)' become 'M6 x 12 button head (ISO 7380), 18-8' and
+    'M12 x 35 flat head (ISO 10642), 18-8'. Types naming two screws are left as they are."""
+    m = re.match(r"^(M\d+(?:\.\d)? x \d+(?:\.\d)?) (button head|socket head|flat head)\b(.*)$", t)
+    if not m or " and " in m.group(3):
+        return t
+    iso = "(%s)" % ISO[m.group(2)]
+    rest = m.group(3).replace(" " + iso, "").replace(iso, "")
+    return "%s %s %s%s" % (m.group(1), m.group(2), iso, rest)
 
 
 def short(t):
@@ -105,6 +119,7 @@ def label(st, note=None, leave=LEAVE):
         for sup, fx in j["fix"]:
             if sup and not any(re.search(sup, x) for x in s.get("support", [])):
                 continue
+            fx = {k: (norm_type(v) if k == "type" else v) for k, v in fx.items()}
             for k, v in fx.items():
                 if f.get(k) != v:
                     note(s["id"], k, f.get(k, ""), v, j["jid"])
@@ -192,7 +207,7 @@ def main(argv=None):
             sid = "%s%s" % (n["after"], "abcdefghijklmnopqrstuvwxyz"[used[n["after"]] - 1])
             new = dict(kind="module-fasten" if anc["kind"].startswith("module") else "fasten",
                        section=anc["section"], title=n["title"], units=[], device=j["area"], tool=j["drive"],
-                       fasteners=dict(type=j["screw"] if j["screw"] not in ("", "-") else j["nut"], count=n["n"], tool=j["drive"], torque=S.torque_text(j["cid"]),
+                       fasteners=dict(type=norm_type(j["screw"]) if j["screw"] not in ("", "-") else j["nut"], count=n["n"], tool=j["drive"], torque=S.torque_text(j["cid"]),
                                       source=c.get("url") or "fasteners/torques.csv " + j["cid"]),
                        prereq=[n["after"]], support=[], what=j["joint"],
                        why=n["why"] or "issue 485: the fastener schedule's joint %s" % j["jid"],

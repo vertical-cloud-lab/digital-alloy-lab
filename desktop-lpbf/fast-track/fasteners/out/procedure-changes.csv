@@ -199,9 +199,9 @@ S1-158,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both
 S1-159,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
 S1-159,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
 S1-161,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
-S1-161,type,M8 socket head (ISO 4762),M6 x 16 socket head with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+S1-161,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
 S1-161,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
-S1-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
 S1-162,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),E4-TNUT
 S1-164,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
 S1-164,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",E4-BRK
@@ -229,21 +229,26 @@ S1-176,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both
 S1-177,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
 S1-177,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
 S1-179,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
-S1-179,type,M8 socket head (ISO 4762),M6 x 16 socket head with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+S1-179,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
 S1-179,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
-S1-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+S1-259,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-261,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-261,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 S1-261,title,1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [2],1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [2],L12-BRK
+S1-262,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-264,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-264,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 S1-264,title,1 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [1],1 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [1],L12-BRK
+S1-266,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-268,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-268,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 S1-268,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],L12-BRK
+S1-269,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-271,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-271,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 S1-271,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],L12-BRK
+S1-272,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 S1-274,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 S1-274,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 S1-274,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],L12-BRK
@@ -439,9 +444,9 @@ FT-1V-158,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), b
 FT-1V-159,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
 FT-1V-159,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
 FT-1V-161,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
-FT-1V-161,type,M8 socket head (ISO 4762),M6 x 16 socket head with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+FT-1V-161,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
 FT-1V-161,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
-FT-1V-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-161,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
 FT-1V-162,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13129 (45 series),E4-TNUT
 FT-1V-162,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-TNUT
 FT-1V-164,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),E4-BRK
@@ -471,10 +476,15 @@ FT-1V-176,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), b
 FT-1V-177,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-PIVOT-TNUT
 FT-1V-177,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
 FT-1V-179,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
-FT-1V-179,type,M8 socket head (ISO 4762),M6 x 16 socket head with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
+FT-1V-179,type,M8 socket head (ISO 4762),M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595),E4-PIVOT-M6
 FT-1V-179,tool,6 mm hex key,5 mm hex key,E4-PIVOT-M6
-FT-1V-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
+FT-1V-179,title,"1 x M8 socket head (ISO 4762): Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…","1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…",E4-PIVOT-M6
 FT-1V-188,torque,snug (no torque given: estimate),3 N·m (model: fasteners/torques.csv AL-M5-FH),V-WINDOW
+FT-1V-188,type,M4 flat head (ISO 10642),"M5 x 25 flat head (ISO 10642), 18-8",V-WINDOW
+FT-1V-188,count,6,8,V-WINDOW
+FT-1V-188,tool,2.5 mm hex key,3 mm hex key,V-WINDOW
+FT-1V-188,source,ISO 10642,fab/parts.py MK-02h (holes A),V-WINDOW
+FT-1V-188,title,6 x M4 flat head (ISO 10642): Window retaining flange (MK-02),8 x M5 x 25 flat head: Window retaining flange (MK-02),V-WINDOW
 FT-1V-195,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-195,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-195,title,"6 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","6 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
@@ -503,6 +513,8 @@ FT-1V-212,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torqu
 FT-1V-212,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-212,title,"5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","5 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
 FT-1V-214,torque,snug (no torque given: estimate),5.5 N·m (model: fasteners/torques.csv AL-M6-SH),V-DECK
+FT-1V-214,type,M6 socket head (ISO 4762),"M6 x 16 socket head (ISO 4762), 18-8",V-DECK
+FT-1V-214,title,"4 x M6 socket head (ISO 4762): Deck plate for the cube, 245 x 245 (MK-01)","4 x M6 x 16 socket head: Deck plate for the cube, 245 x 245 (MK-01)",V-DECK
 FT-1V-243,torque,snug (no torque given: estimate),none: set with a hand riveter until the mandrel snaps,RIVET
 FT-1V-243,type,nut,"3/32 in. blind rivet, 304 body and mandrel",RIVET
 FT-1V-243,tool,wrench,hand riveter,RIVET
@@ -550,12 +562,15 @@ FT-1V-346,title,"1 x nut: Exhaust line outside: 1/2 in. x 0.035 304, the cube's 
 FT-1V-405,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv TS-M5-BH),L12-LOOP
 FT-1V-405,type,M5 button head (ISO 7380),"M5 x 10 button head (ISO 7380), 18-8, into a 13115 T-nut",L12-LOOP
 FT-1V-405,title,"2 x M5 button head (ISO 7380): Fiber supports: 80/20 30-3030 mast, boom and drop (L12)","2 x M5 x 10 button head: Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",L12-LOOP
+FT-1V-406,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 FT-1V-408,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 FT-1V-408,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 FT-1V-408,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [3],L12-BRK
+FT-1V-409,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 FT-1V-411,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 FT-1V-411,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 FT-1V-411,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [4],L12-BRK
+FT-1V-412,type,80/20 drop-in T-nut 13117,80/20 drop-in T-nut 13117 (30 series),L12-TNUT
 FT-1V-414,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-BH),L12-BRK
 FT-1V-414,type,M6 button head (ISO 7380),"M6 x 12 button head (ISO 7380), 18-8",L12-BRK
 FT-1V-414,title,2 x M6 button head (ISO 7380): Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],2 x M6 x 12 button head: Fiber supports: 80/20 30-4302 brackets (5) (L12) [5],L12-BRK

@@ -188,12 +188,12 @@ steps:
   device: Base-frame hold-downs (B3)
   tool: hand (drop in, turn 90°)
   fasteners:
-    type: 80/20 13117, dropped in and turned before the rails go on the bench
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 6
     tool: hand (drop in, turn 90°)
     torque: ''
     source: https://8020.net/13117.html
-    into: 80/20 13117, dropped in and turned before the rails go on the bench
+    into: 80/20 drop-in T-nut 13117 (30 series)
   prereq:
   - S1-014
   support: []
@@ -813,7 +813,7 @@ steps:
   device: Front-post foot plates (B2)
   tool: 8 mm hex key
   fasteners:
-    type: M12 x 35 flat head, 18-8 (ISO 10642)
+    type: M12 x 35 flat head (ISO 10642), 18-8
     count: 2
     tool: 8 mm hex key
     torque: '48 N·m (model: fasteners/torques.csv ET-M12-FH)'
@@ -836,7 +836,7 @@ steps:
   device: Front-post foot plates (B2)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 16 button head, 18-8
+    type: M6 x 16 button head (ISO 7380), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -859,7 +859,7 @@ steps:
   device: Front-post foot plates (B2)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv AL-M6-BH)'
@@ -1878,7 +1878,7 @@ steps:
   device: Base-frame knee braces (B10)
   tool: 6 mm hex key
   fasteners:
-    type: M8 x 16 socket head (30-2565 kit)
+    type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 16
     tool: 6 mm hex key
     torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
@@ -3653,13 +3653,13 @@ steps:
   id: S1-160
 - kind: fasten
   section: frame
-  title: '1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
+  title: '1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
   units:
   - 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8) [11/16]'
   device: 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8)'
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+    type: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
     count: 1
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -3672,7 +3672,7 @@ steps:
   support:
   - 'Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces [6/8]'
   - Gantry cross-beam (clamped at the head height)
-  what: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+  what: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
   why: M8 into the brace's end tap through the pivot; M6 through the pivot into a T-nut in the member's face
   stage: S1
   id: S1-161
@@ -4064,13 +4064,13 @@ steps:
   id: S1-178
 - kind: fasten
   section: frame
-  title: '1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
+  title: '1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
   units:
   - 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8) [15/16]'
   device: 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8)'
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+    type: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
     count: 1
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -4083,7 +4083,7 @@ steps:
   support:
   - 'Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces [8/8]'
   - Gantry cross-beam (clamped at the head height)
-  what: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+  what: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
   why: M8 into the brace's end tap through the pivot; M6 through the pivot into a T-nut in the member's face
   stage: S1
   id: S1-179
@@ -4134,7 +4134,7 @@ steps:
   device: Base-frame hold-downs (B3)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 55 socket head, 18-8 (ISO 4762)
+    type: M6 x 55 socket head (ISO 4762), 18-8
     count: 6
     tool: 5 mm hex key
     torque: '4 N·m (model: fasteners/torques.csv MP-M6-SH-TNUT)'
@@ -4622,7 +4622,7 @@ steps:
   device: Cabinet stand base plates (B9)
   tool: 5 mm hex key
   fasteners:
-    type: M8 x 25 flat head, 18-8 (ISO 10642)
+    type: M8 x 25 flat head (ISO 10642), 18-8
     count: 4
     tool: 5 mm hex key
     torque: '14 N·m (model: fasteners/torques.csv ET-M8-FH)'
@@ -4645,7 +4645,7 @@ steps:
   device: Cabinet stand base plates (B9)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 15
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -4668,7 +4668,7 @@ steps:
   device: Cabinet stand base plates (B9)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 15
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv AL-M6-BH)'
@@ -4691,7 +4691,7 @@ steps:
   device: Cabinet stand base plates (B9)
   tool: 13 mm socket and wrench
   fasteners:
-    type: M8 x 80 hex bolt, class 8.8
+    type: M8 x 80 hex bolt, class 8.8, zinc
     count: 12
     tool: 13 mm socket and wrench
     torque: '3.5 N·m above the nut''s running torque (the nylon insert''s drag: read it while the nut turns, before it seats) (model: fasteners/torques.csv
@@ -4716,7 +4716,7 @@ steps:
   device: Cabinet stand (C6)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 8
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -4739,7 +4739,7 @@ steps:
   device: Cabinet table (C6b)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 16
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -5202,7 +5202,7 @@ steps:
   device: Cabinet table (C6b)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 12 socket head, 18-8
+    type: M6 x 12 socket head (ISO 4762), 18-8
     count: 2
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -5226,7 +5226,7 @@ steps:
   device: Cabinet stand (C6)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 12 button head, 18-8
+    type: M6 x 12 button head (ISO 7380), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -6100,7 +6100,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 1
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -6166,7 +6166,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 1
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -6250,7 +6250,7 @@ steps:
   device: Fiber supports (L12)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 16 button head, 18-8
+    type: M6 x 16 button head (ISO 7380), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-BH)'
@@ -6276,7 +6276,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -6343,7 +6343,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -6410,7 +6410,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -6581,7 +6581,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 10 socket head, 18-8
+    type: M5 x 10 socket head (ISO 4762), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-SH)'
@@ -6604,7 +6604,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 12 socket head, 18-8
+    type: M6 x 12 socket head (ISO 4762), 18-8
     count: 2
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -6683,7 +6683,7 @@ steps:
   device: Photodiode branch (MON4, MK-22a)
   tool: 3 mm hex key
   fasteners:
-    type: M4 x 10 socket head, 316 (into the standoffs); the standoffs' M4 male ends into the block
+    type: M4 x 10 socket head (ISO 4762), 316 (into the standoffs); the standoffs' M4 male ends into the block
     count: 4
     tool: 3 mm hex key
     torque: '1.6 N·m (model: fasteners/torques.csv AL-M4-SH)'
@@ -6887,7 +6887,7 @@ steps:
   device: Collimator adapter (MK-22b)
   tool: 3 mm hex key
   fasteners:
-    type: M4 x 12 socket head, 18-8
+    type: M4 x 12 socket head (ISO 4762), 18-8
     count: 4
     tool: 3 mm hex key
     torque: '1.6 N·m (model: fasteners/torques.csv AL-M4-SH)'
@@ -6929,7 +6929,7 @@ steps:
   device: Collimator adapter (MK-22b)
   tool: 3 mm hex key
   fasteners:
-    type: M4 x 12 socket head, 18-8
+    type: M4 x 12 socket head (ISO 4762), 18-8
     count: 1
     tool: 3 mm hex key
     torque: '0.45 N·m (model: fasteners/torques.csv AL-M4-SLIT)'
@@ -6984,7 +6984,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 20 socket head, 18-8
+    type: M6 x 20 socket head (ISO 4762), 18-8
     count: 4
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -7194,7 +7194,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 10 socket head, 18-8
+    type: M5 x 10 socket head (ISO 4762), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-SH)'
@@ -7280,7 +7280,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 3 mm hex key
   fasteners:
-    type: M5 x 20 flat head, 18-8
+    type: M5 x 20 flat head (ISO 10642), 18-8
     count: 4
     tool: 3 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-FH)'
@@ -7357,7 +7357,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 12 socket head, 18-8
+    type: M6 x 12 socket head (ISO 4762), 18-8
     count: 4
     tool: 5 mm hex key
     torque: '3.5 N·m (model: fasteners/torques.csv VN-M6-SH)'
@@ -7595,7 +7595,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 16 socket head, 18-8 (fab's tables say x 25 and x 20)
+    type: M5 x 16 socket head (ISO 4762), 18-8
     count: 10
     tool: 4 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-SH)'
@@ -7618,7 +7618,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 12 socket head, 18-8
+    type: M6 x 12 socket head (ISO 4762), 18-8
     count: 2
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -7641,7 +7641,7 @@ steps:
   device: Scan-head support (MK-09)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 12 socket head, 18-8
+    type: M5 x 12 socket head (ISO 4762), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '2 N·m (model: fasteners/torques.csv VN-M5-SH)'
@@ -7797,7 +7797,7 @@ steps:
   device: Guide-laser target stand (MK-18)
   tool: 2 mm hex key
   fasteners:
-    type: M3 x 8 button head, 18-8
+    type: M3 x 8 button head (ISO 7380), 18-8
     count: 4
     tool: 2 mm hex key
     torque: '0.55 N·m (model: fasteners/torques.csv AL-M3-BH)'
@@ -7837,7 +7837,7 @@ steps:
   device: Guide-laser target stand (MK-18)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 20 socket head, 18-8
+    type: M5 x 20 socket head (ISO 4762), 18-8
     count: 4
     tool: 4 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-SH)'
@@ -8622,7 +8622,7 @@ steps:
   device: Cover-slide holder (MK-02d, MK-02e)
   tool: 3 mm hex key
   fasteners:
-    type: 'M4 x 40 socket head, 18-8, over 3 DIN 125 washers (length open: MK-02e''s height)'
+    type: 'M4 x 40 socket head (ISO 4762), 18-8, over 3 DIN 125 washers (length open: MK-02e''s height)'
     count: 4
     tool: 3 mm hex key
     torque: '1.6 N·m (model: fasteners/torques.csv AL-M4-SH)'
@@ -9047,7 +9047,7 @@ steps:
   device: Beam dump stand (MK-31)
   tool: 4 mm hex key
   fasteners:
-    type: M6 x 30 flat head, 18-8
+    type: M6 x 30 flat head (ISO 10642), 18-8
     count: 1
     tool: 4 mm hex key
     torque: '1.5 N·m (model: fasteners/torques.csv VN-M6-FH-SHORT)'
@@ -10679,7 +10679,7 @@ steps:
   device: Ø40 cassette (MK-03)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 35 socket head, 316
+    type: M3 x 35 socket head (ISO 4762), 316
     count: 4
     tool: 2.5 mm hex key
     torque: '0.35 N·m (model: fasteners/torques.csv CE-M3-SH)'
@@ -10832,7 +10832,7 @@ steps:
   device: Ø40 cassette (MK-05)
   tool: 1.3 mm hex key
   fasteners:
-    type: M2 x 8 flat head, 316 (ISO 10642)
+    type: M2 x 8 flat head (ISO 10642), 316
     count: 3
     tool: 1.3 mm hex key
     torque: '0.15 N·m (model: fasteners/torques.csv AL-M2-FH-HOT)'
@@ -11157,7 +11157,7 @@ steps:
   device: FT-0 lead terminal bracket (MK-17b)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 6 socket head, 316
+    type: M3 x 6 socket head (ISO 4762), 316
     count: 2
     tool: 2.5 mm hex key
     torque: '0.6 N·m (model: fasteners/torques.csv AL-M3-SH-SHORT)'
@@ -11340,7 +11340,7 @@ steps:
   device: Slot nozzle (MK-11a)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 14 socket head, 316
+    type: M3 x 14 socket head (ISO 4762), 316
     count: 2
     tool: 2.5 mm hex key
     torque: '0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT)'
@@ -11423,7 +11423,7 @@ steps:
   device: Exhaust collector (MK-11b)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 16 socket head, 18-8
+    type: M3 x 16 socket head (ISO 4762), 18-8
     count: 2
     tool: 2.5 mm hex key
     torque: '0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT)'
@@ -11584,7 +11584,7 @@ steps:
   device: Light ports (MK-21, MON2 and MON3)
   tool: 2.5 mm hex key and 5.5 mm wrench
   fasteners:
-    type: M3 x 10 socket head, 316
+    type: M3 x 10 socket head (ISO 4762), 316
     count: 4
     tool: 2.5 mm hex key and 5.5 mm wrench
     torque: '0.65 N·m above the lock nut''s running torque (model: fasteners/torques.csv SH-M3-NUT)'
@@ -11627,7 +11627,7 @@ steps:
   device: Light ports (MK-21, MON2 and MON3)
   tool: 2.5 mm hex key and 5.5 mm wrench
   fasteners:
-    type: M3 x 10 socket head, 316
+    type: M3 x 10 socket head (ISO 4762), 316
     count: 4
     tool: 2.5 mm hex key and 5.5 mm wrench
     torque: '0.65 N·m above the lock nut''s running torque (model: fasteners/torques.csv SH-M3-NUT)'
@@ -11889,7 +11889,7 @@ steps:
   device: Camera port (MK-19)
   tool: 2.5 mm hex key and 5.5 mm wrench
   fasteners:
-    type: M3 x 10 socket head, 316
+    type: M3 x 10 socket head (ISO 4762), 316
     count: 4
     tool: 2.5 mm hex key and 5.5 mm wrench
     torque: '0.65 N·m above the lock nut''s running torque (model: fasteners/torques.csv SH-M3-NUT)'
@@ -16816,7 +16816,7 @@ steps:
   device: Piston module (MK-15)
   tool: 4 mm hex key
   fasteners:
-    type: M5 x 12 socket head, 316
+    type: M5 x 12 socket head (ISO 4762), 316
     count: 4
     tool: 4 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-SH)'
@@ -16861,7 +16861,7 @@ steps:
   device: Piston module (MK-15)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 30 socket head, 316
+    type: M6 x 30 socket head (ISO 4762), 316
     count: 4
     tool: 5 mm hex key
     torque: '5.5 N·m (model: fasteners/torques.csv AL-M6-SH)'
@@ -16944,7 +16944,7 @@ steps:
   device: Piston module (MK-15)
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 40 socket head, 316 (MK-15c's table says x 35)
+    type: M6 x 40 socket head (ISO 4762), 316
     count: 4
     tool: 5 mm hex key
     torque: '3.5 N·m (model: fasteners/torques.csv VN-M6-SH)'
@@ -17030,7 +17030,7 @@ steps:
   device: Piston module (MON5)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 6 socket head, 316
+    type: M3 x 6 socket head (ISO 4762), 316
     count: 1
     tool: 2.5 mm hex key
     torque: '0.6 N·m (model: fasteners/torques.csv AL-M3-SH-SHORT)'
@@ -17193,7 +17193,7 @@ steps:
   device: Recoater (M1d)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 8 socket head, 316
+    type: M3 x 8 socket head (ISO 4762), 316
     count: 8
     tool: 2.5 mm hex key
     torque: '0.7 N·m (model: fasteners/torques.csv ZB-M3-SH)'
@@ -17594,7 +17594,7 @@ steps:
   device: Stage shield (MK-12)
   tool: 2.5 mm hex key
   fasteners:
-    type: M3 x 8 socket head, 316
+    type: M3 x 8 socket head (ISO 4762), 316
     count: 3
     tool: 2.5 mm hex key
     torque: '0.7 N·m (model: fasteners/torques.csv AL-M3-SH)'
@@ -17739,7 +17739,7 @@ steps:
   device: Box fan (E7)
   tool: 3 mm hex key and 7 mm wrench
   fasteners:
-    type: M4 x 35 socket head, 18-8
+    type: M4 x 35 socket head (ISO 4762), 18-8
     count: 4
     tool: 3 mm hex key and 7 mm wrench
     torque: '0.5 N·m (estimate: fasteners/torques.csv PL-M4-FAN)'
@@ -17782,7 +17782,7 @@ steps:
   device: Box fan (E7)
   tool: 3 mm hex key; a hand rivet-nut tool
   fasteners:
-    type: M4 x 8 socket head, 18-8
+    type: M4 x 8 socket head (ISO 4762), 18-8
     count: 4
     tool: 3 mm hex key; a hand rivet-nut tool
     torque: '1.2 N·m (estimate: fasteners/torques.csv RN-M4)'
@@ -23597,13 +23597,13 @@ steps:
   id: FT-1V-160
 - kind: fasten
   section: frame
-  title: '1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
+  title: '1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
   units:
   - 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8) [11/16]'
   device: 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8)'
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+    type: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
     count: 1
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -23616,7 +23616,7 @@ steps:
   support:
   - 'Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces [6/8]'
   - Gantry cross-beam (clamped at the head height)
-  what: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+  what: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
   why: M8 into the brace's end tap through the pivot; M6 through the pivot into a T-nut in the member's face
   stage: FT-1V
   id: FT-1V-161
@@ -24005,13 +24005,13 @@ steps:
   id: FT-1V-178
 - kind: fasten
   section: frame
-  title: '1 x M6 x 16 socket head with its 13117 T-nut: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
+  title: '1 x M6 x 16 socket head: Brace pivots: 80/20 14014 (8), both ends of the side diagonals and th…'
   units:
   - 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8) [15/16]'
   device: 'Brace pivot screws: M8 x 25 SHCS into the braces'' end taps (8), M6 SHCS into the faces'' T-nuts (8)'
   tool: 5 mm hex key
   fasteners:
-    type: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+    type: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
     count: 1
     tool: 5 mm hex key
     torque: '4.5 N·m (model: fasteners/torques.csv TS-M6-SH)'
@@ -24024,7 +24024,7 @@ steps:
   support:
   - 'Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces [8/8]'
   - Gantry cross-beam (clamped at the head height)
-  what: M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)
+  what: M6 x 16 socket head (ISO 4762) with its 13117 T-nut (80/20 75-3595)
   why: M8 into the brace's end tap through the pivot; M6 through the pivot into a T-nut in the member's face
   stage: FT-1V
   id: FT-1V-179
@@ -24189,7 +24189,7 @@ steps:
   id: FT-1V-187
 - kind: fasten
   section: box
-  title: '6 x M4 flat head (ISO 10642): Window retaining flange (MK-02)'
+  title: '8 x M5 x 25 flat head: Window retaining flange (MK-02)'
   units:
   - Window-stack screws, M4 x 12 flat head, flush (6) [1/6]
   - Window-stack screws, M4 x 12 flat head, flush (6) [2/6]
@@ -24198,19 +24198,19 @@ steps:
   - Window-stack screws, M4 x 12 flat head, flush (6) [5/6]
   - Window-stack screws, M4 x 12 flat head, flush (6) [6/6]
   device: Window-stack screws, M4 x 12 flat head, flush (6)
-  tool: 2.5 mm hex key
+  tool: 3 mm hex key
   fasteners:
-    type: M4 flat head (ISO 10642)
-    count: 6
-    tool: 2.5 mm hex key
+    type: M5 x 25 flat head (ISO 10642), 18-8
+    count: 8
+    tool: 3 mm hex key
     torque: '3 N·m (model: fasteners/torques.csv AL-M5-FH)'
-    source: ISO 10642
+    source: fab/parts.py MK-02h (holes A)
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
   prereq:
   - FT-1V-187
   support:
   - Window retaining flange (MK-02)
-  what: screw
+  what: M5 x 25 flat head (ISO 10642), 18-8
   why: fastens the parts it passes through
   stage: FT-1V
   id: FT-1V-188
@@ -24959,7 +24959,7 @@ steps:
   id: FT-1V-213
 - kind: fasten
   section: cassette
-  title: '4 x M6 socket head (ISO 4762): Deck plate for the cube, 245 x 245 (MK-01)'
+  title: '4 x M6 x 16 socket head: Deck plate for the cube, 245 x 245 (MK-01)'
   units:
   - Deck screws into the bottom plate, M6 (4) [1/4]
   - Deck screws into the bottom plate, M6 (4) [2/4]
@@ -24968,7 +24968,7 @@ steps:
   device: Deck screws into the bottom plate, M6 (4)
   tool: 5 mm hex key
   fasteners:
-    type: M6 socket head (ISO 4762)
+    type: M6 x 16 socket head (ISO 4762), 18-8
     count: 4
     tool: 5 mm hex key
     torque: '5.5 N·m (model: fasteners/torques.csv AL-M6-SH)'
@@ -28996,7 +28996,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -29063,7 +29063,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
@@ -29130,7 +29130,7 @@ steps:
   device: 'Fiber supports: 13117 T-nuts (8) (L12)'
   tool: hand
   fasteners:
-    type: 80/20 drop-in T-nut 13117
+    type: 80/20 drop-in T-nut 13117 (30 series)
     count: 2
     tool: hand (drop in, turn 90°)
     torque: ''
