@@ -3,38 +3,61 @@
 > **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
 > Closes the every-step video's gap at 2:55:24 (beat 7.0064): "Not written: FT-1's depowdering steps and where they
 > happen". Covers beats 7.0060-7.0066 (opening, loose powder, lifting the disc, depowdering, the wipe-down).
-> Reviewers: EHS (the glovebox or the machine, the vacuum, questions EHS-P1 to EHS-P5).
+> Reviewers: EHS (the glove bag or the machine, the vacuum, questions EHS-P1 to EHS-P5 and EHS-H2).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17.
 
-Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
+*gap* (not settled anywhere yet).
 
 ## 1. Where depowdering happens
 
-**In the glovebox, under argon (the default).** The disc with the coupons on it goes into the glovebox in a closed
-tray, and the coupons are brushed off there over a can. Reasons:
+**In the argon-flushed glove bag (the default).** There is no glovebox in the `now` set: P1 is `later` ("next budget
+(if EHS or the first loads call for a glovebox)", parts.csv), and none was found in the lab (*source*:
+`pareto/byu-built/inventory.csv`). In its place is a two-hand glove bag, Sigma-Aldrich AtmosBag Z530212, zipper-lock,
+39 × 48 × 15 in., 280 L (*source*: `budget-35k/adds.csv` A01). The disc with the coupons on it goes into the bag in a
+closed tray, and the coupons are brushed off there over a can. Reasons:
 
-- the coupons carry powder in every corner (*source*: beat 7.0064), and brushing them raises dust; in the glovebox
-  that dust stays in argon and off the room;
+- the coupons carry powder in every corner (*source*: beat 7.0064), and brushing them raises dust; in the purged bag
+  that dust stays in argon and off the room until the bag is opened (§4 step 6);
 - the brushed powder is recovered for reuse ([P-07f](07f-powder-reuse.md)), and sees less air;
-- PR 266's design and the fast-track README already put open powder in the glovebox ("powder loaded in a glovebox",
-  README §3.7, *source*).
+- PR 266's design and the fast-track README put open powder in a glovebox ("powder loaded in a glovebox", README §3.7,
+  *source*); the $35,000 plan puts the glove bag in its place (`budget-35k/README.md` cut 5).
 
-**At the machine, in FT-1's open box, with the respirator on (the fallback),** only when no glovebox is free (parts.csv
-P1's low end assumes the lab's; *gap* 7.0014). The box catches what falls, and it is bonded to ground.
+What the bag changes (as in [P-07a](07a-hopper-fill.md) §1):
+
+- **No antechamber and no O₂ reading.** Everything goes in and comes out through the zipper. The bag is purged by
+  filling it with argon and flattening it, three times (*estimate*); nothing reads the O₂ inside (*gap*: how low three
+  purges bring it).
+- **Its film isn't static-dissipative.** The Pareto safety screen marks a polyethylene glove bag "insulating film, so
+  not for routine sieving" (*source*: `pareto/safety/options.csv`, SAF-GLOVEBAG), and brushing raises a dust as sieving
+  does. So the tray, the disc and the can are bonded (§4 step 2). Whether EHS accepts the bag is question EHS-H2.
+- **Room for one disc, but the film tears** (*estimate*): the Ø40 disc's tray and a 1 gal can use a small part of a
+  39 × 48 in. bag, and the T3 substrate (112 mm) fits as well. The coupons' edges and the disc's rim can cut the
+  film, so the tray goes in closed and opens only on the bag's floor. The bag's gloves are slower than a glovebox's
+  (`budget-35k/README.md` cut 5).
+- **One bag is bought,** and the plan calls it single use (*gap*: `budget-35k/README.md` cut 5, `adds.csv` A01; see
+  [P-07a](07a-hopper-fill.md) §1). Look it over before each use; a torn bag is handled as in P-07a §7.
+
+**At the machine, in FT-1's open box, with the full-face respirator on (the fallback),** when the bag can't be used (it
+is torn, or EHS doesn't accept it). The box catches what falls, and it is bonded to ground.
 
 **Never** on an open bench, in the shop, or anywhere powder can fall where it can't be recovered.
 
 ## 2. Before the lid opens
 
 1. `ftctl` shows **SAFE TO OPEN**: the plate has cooled under argon to under 60 °C (*estimate*, `ftctl`'s
-   `open_plate_C`) and the box has vented slowly until the percent-range O₂ sensor reads at least 19.5 % (*source*:
-   NIST AMMT's rule, beat 7.0058). Opening the lid opens the interlock chain, so the laser can't emit (*source*: beat
-   7.0059).
-2. **PPE before the lid opens:** FR coat, nitrile gloves, goggles and the respirator (*source*: README §3.7: a
-   respirator whenever the lid opens after a build, beat 7.0060). The heat-resistant gloves (S24) too: the plate may
-   still be warm.
-3. Have ready: the recovered can (1 gal steel, S21) bonded to the frame with S17; the bronze scoop and spatula (S18);
-   the horsehair brushes and the bronze dustpan (S19); a closed steel tray for the disc; the 0.001 g balance; damp
-   lint-free wipes; the labeled waste can ([P-07h](07h-fines-waste.md)); a camera.
+   `open_plate_C`) and the box has vented slowly (*source*: NIST AMMT's rule, beat 7.0058). In the `now` set the vent
+   is a timed air purge: the exhaust's percent-range O₂ reading (G6) that ended it at 19.5 % is `later`
+   (`budget-35k/README.md` cut 20). (*Gap*: `ftctl` still waits for G6's reading before SAFE TO OPEN, and has no timed
+   vent yet, [README](README.md) §4 finding 10.) Opening the lid opens the interlock chain, so the laser can't emit
+   (*source*: beat 7.0059).
+2. **PPE before the lid opens** (*source*: README §3.7: a respirator whenever the lid opens after a build, beat
+   7.0060): FR coat, nitrile gloves and the lab's full-face respirator with P3 filters (S13, S14: "already in the lab",
+   `budget-35k/README.md` cut 22), worn only by those fit-tested on it ([P-07a](07a-hopper-fill.md) §2). No separate
+   goggles under a full facepiece. The heat-resistant gloves (S24) too: the plate may still be warm.
+3. Have ready: the recovered can (1 gal steel, S21's cans) bonded to the frame with S17; the bronze scoop and spatula
+   (S18); the horsehair brushes and the bronze dustpan (S19); a closed steel tray for the disc; the glove bag (§1); the
+   0.001 g balance; damp lint-free wipes; the labeled waste can ([P-07h](07h-fines-waste.md)); a camera.
 
 ## 3. At the machine: open, look, recover the loose powder
 
@@ -45,29 +68,39 @@ P1's low end assumes the lab's; *gap* 7.0014). The box catches what falls, and i
    weighing it first.
 4. **The hopper's remainder:** scoop it out with the bronze spatula into the recovered can. It has been through a hot
    build, so it is recovered powder, not part of the lot ([P-07f](07f-powder-reuse.md)).
-5. **Raise the piston to the top of its travel** with `ftctl`: the 20 mm stroke leaves room to lift the plate
-   (*source*: beat 7.0063). The bed's loose powder rises with it; brush it off the well top into the dustpan and
-   into the recovered can.
+5. **Raise the piston to the top of its travel** with `ftctl`: the Ø40 bed's 20 mm stroke leaves room to lift the
+   plate (*source*: beat 7.0063). The bed's loose powder rises with it; brush it off the well top into the dustpan and
+   into the recovered can. The `now` set's piston is the BYU-built screw piston (issue 435; the Zaber X-VSR20A, M2,
+   is `later`), and `ftctl` has no backend for it yet (*gap*, [P-07d](07d-substrate-disc.md) §3).
 6. **Brush the three M2 screw heads clean,** undo the screws, and lift the disc with the coupons on it into the closed
    steel tray (*source*: beat 7.0063). Close the tray.
 7. **The deck:** brush the rest into the dustpan with the horsehair brushes (*source*: beat 7.0062). Then the piston
-   gap: only the vacuum listed for Class II Group E (S20), if the room's is listed (question EHS-P5); otherwise
-   brushing only. **Never compressed air** (*source*: beat 7.0062).
+   gap: brushing only, until the lab's Nilfisk CFM 118EXP (S20) passes both its checks: a nameplate showing Class II
+   Div 1 Group E, and Nilfisk's acceptance of AlSi10Mg in writing (`budget-35k/README.md` cut 3; question EHS-P5).
+   After that, the Nilfisk may take what the brush leaves. **Never compressed air** (*source*: beat 7.0062).
 8. **Weigh the recovered can** (net) and log it, with the overflow's mass.
 
-## 4. In the glovebox: depowder the coupons
+## 4. In the glove bag: depowder the coupons
 
-1. Pass the closed tray, the recovered can and a brush through the antechamber, by the glovebox's own procedure.
-2. Bond the tray and the can to the glovebox's frame.
-3. Over the can, brush each coupon from the top down, then its sides and the corners between it and the disc, with a
-   soft natural-bristle brush. Turn the disc over the can to let loose powder fall out of gaps.
+1. Put the closed tray, the recovered can, a soft natural-bristle brush, a clean tray with its lid and S17's clamps in
+   the bag. Zip it and purge it ([P-07a](07a-hopper-fill.md) §1: three argon fills, *estimate*).
+2. Bond the tray, the disc and the can to each other and to ground with S17's cables, led out of the bag (*gap*: how a
+   cable leaves the bag without a leak, P-07a §1). The film isn't static-dissipative, so the bonds are the only static
+   control.
+3. Open the tray on the bag's floor. Over the can, brush each coupon from the top down, then its sides and the corners
+   between it and the disc. Turn the disc over the can to let loose powder fall out of gaps. Keep the disc's edges and
+   the coupons off the film.
 4. **No compressed gas, even argon, and no vacuum on fresh surfaces** (*source*: beat 7.0064: "Don't vacuum fresh
    condensate, and don't blow it off").
-5. Close the can; put the disc with its coupons in a clean, closed tray, labeled with the build id and the lot.
-6. Take both out through the antechamber. The recovered can goes to sieving ([P-07f](07f-powder-reuse.md)).
+5. Close the can; put the disc with its coupons in the clean tray, close it, and label it with the build id and the
+   lot.
+6. **Both are closed before the bag is unzipped.** Unzip it with the respirator on: what is left inside the bag meets
+   the room then (*estimate*, as P-07a §2). The recovered can goes to sieving ([P-07f](07f-powder-reuse.md)). The
+   sieve is `later` ([`tools-and-supplies.csv`](tools-and-supplies.csv)): until one is bought or lent, the can waits,
+   closed and labeled as recovered, and the powder isn't reused.
 
-**The fallback, at the machine:** the same steps over the open well, the respirator on, with the recovered can on the
-deck, bonded; the powder that falls into the well comes out when the piston is next raised.
+**The fallback, at the machine:** the same steps over the open well, the full-face respirator on, with the recovered
+can on the deck, bonded; the powder that falls into the well comes out when the piston is next raised.
 
 ## 5. Wipe the box down
 
@@ -82,7 +115,9 @@ deck, bonded; the powder that falls into the well comes out when the piston is n
 
 In the build log and the powder log ([`forms/powder-log.csv`](forms/powder-log.csv)): the overflow's mass, the
 recovered mass, the waste (an estimate is fine), the time from lid open to the recovered can closed (the powder's time
-in air), the photos, and where depowdering happened. The disc and its coupons go to [P-07g](07g-coupon-removal.md).
+in air), the photos, where depowdering happened, and the bag's state after use. The disc and its coupons go to
+[P-07g](07g-coupon-removal.md).
 
 Time: unloading 51-85 min in all (*estimate*, beat 7.0070), of which recovery and sieving 20-40 min (*estimate*, beat
-7.0062) and the wipe-down 15 min (*estimate*, beat 7.0066).
+7.0062) and the wipe-down 15 min (*estimate*, beat 7.0066). Loading and purging the bag adds time nobody has measured
+(*gap*; the plan calls the bag slower than a glovebox, `budget-35k/README.md` cut 5).

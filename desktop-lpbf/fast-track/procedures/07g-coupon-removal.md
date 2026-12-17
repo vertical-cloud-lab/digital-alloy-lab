@@ -5,6 +5,7 @@
 > wire EDM), or who does it". **The coupons' acceptance test is the commissioning run's** (issue 476's follow-up 7;
 > issue 489, PR 508, still open on 2026-12-17); this draft only gets the coupons off in a state that test can use.
 > Reviewers: the lab (who does it); the ME Project Support Center and PF Manufacturing (their machines' rules).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17.
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
 
@@ -13,11 +14,18 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 | Case | How | Where and who | Why |
 |---|---|---|---|
 | **Ø40 cubes, routine (the default)** | Abrasive cut-off saw, the cut parallel to the disc's face about 1 mm above it (*estimate*) | The ME Project Support Center's cut-off saw in CB 104 or CB 121, in the lab's own building; by an FT-1 operator the Center has trained on it (15-120 min of training per machine, *source*: `pareto/byu-built/research/shops_notes.md`) | In the building, no program, no outside order; a metallographic cut-off saw cuts small aluminum pieces cleanly under coolant |
-| **Bases that must be flat and undistorted, and the T3's bars** | Wire EDM | PF Manufacturing (CTB 108) by work order, staff-run, last published at $65/h; or MFGEN 101's TA-run wire EDM, by consultation (*source*: `shops_notes.md`) | Thin bars distort under a saw (*estimate*); wire EDM is the usual way to free tensile bars from a plate (*estimate*) |
+| **Bases that must be flat and undistorted, and the T3's bars** | Wire EDM | PF Manufacturing (CTB 108) by work order, staff-run, last published at $65/h; or MFGEN 101's TA-run wire EDM, by consultation (*source*: `shops_notes.md`). The same two are the $35,000 plan's own wire EDMs (`budget-35k/README.md` cut 18) | Thin bars distort under a saw (*estimate*); wire EDM is the usual way to free tensile bars from a plate (*estimate*) |
 | **Fallback** | Band saw, the disc in a vise by its rim | EB 117's or the CTB shop's band saw (*source*: `pareto/byu-built/research/inventory_notes.md`), under that shop's sign-off | Rougher, a wider kerf, and a small disc is awkward to hold; only if neither of the above is available |
 
 **Who decides:** the lab (Sterling) confirms the default and books the Center's training for the operators
 ([P-06c](06c-training-records.md)). Nothing here has been asked of the Center or PF yet.
+
+**Under the $35,000 hardware cap** (issue 544): BYU's own shop time is labor and sits outside the cap, so the Center's
+saw and BYU's wire EDMs cost nothing against it. An outside shop's wire EDM would be a purchase, which counts
+(*source*: `budget-35k/README.md`, "The answer"); none is in the `now` set, so the coupons stay with BYU's machines.
+The T3 bed is in the `now` set, for three sub-size ASTM E8 tensile bars a build (*source*: the same section, and
+[`t3.md`](../budget-35k/t3.md)), as long as its second cylinder is cleared, so the bars' wire EDM is needed from the
+T3 bed's first build.
 
 **Why 1 mm above the face:** it keeps the saw off the disc, so the disc can be skimmed and reused
 ([P-07d](07d-substrate-disc.md) §4), and the first ~33 layers it takes off the coupons are not representative anyway

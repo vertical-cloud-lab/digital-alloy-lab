@@ -4,8 +4,10 @@
 > Closes the every-step video's gap at 2:57:39 (beat 7.0074): "Open with EHS: how the fines are passivated and who
 > takes them". **The method and the waste contractor are EHS's to choose** (*source*: beat 7.0074 and the maintenance
 > plan); this draft proposes one so EHS has something concrete to accept or change (questions EHS-W1 to EHS-W4).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17.
 
-Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
+*gap* (not settled anywhere yet).
 
 ## 1. What the rules and the repo already say
 
@@ -13,7 +15,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
   or water" unless the dust hazard analysis shows another way works as well (*source*: PR 266's `powder-spec.md` §6,
   read from the committee's second-draft report).
 - **Until passivated,** fines stay under argon in small, labeled, bonded containers (*source*: README §3.7; PR 266's
-  `powder-spec.md` §6 and `safety.md` §7.4).
+  `powder-spec.md` §6 and `safety.md` §7.4). In the `now` set that means steel cans closed inside the purged glove bag,
+  so they hold its argon (*estimate*: nothing reads the bag's O₂, [P-07a](07a-hopper-fill.md) §1).
 - **Water on aluminum gives off hydrogen,** 1.25 L per gram of aluminum (*source*: `safety.md` §7.2). In 2023, at an
   LPBF machine maker in Shanghai, water sprayed on aluminum dust in a filter made hydrogen, and water poured on the hot
   filter set off a second deflagration; two people died (*source*: maintenance plan, citing Dust Safety Science).
@@ -23,17 +26,19 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 - **Practice others report** (`safety.md` §7.2, via Edison): Sintavia transfers dry condensate into an airtight bin with
   sand and silicone oil; EOS: cool the filter first, two people, PPE, a sand tub and an extinguisher at hand.
 - **Never vacuum fresh condensate;** passivate it first, then vacuum only with a combustible-dust vacuum (*source*:
-  `safety.md` §7.2).
+  `safety.md` §7.2). In the `now` set that is the lab's Nilfisk CFM 118EXP (S20), and only once it passes both its
+  checks: a nameplate showing Class II Div 1 Group E, and Nilfisk's acceptance of AlSi10Mg in writing
+  (`budget-35k/README.md` cut 3; question EHS-P5).
 
 ## 2. FT-1's waste streams
 
 | Stream | From | How reactive | Draft route |
 |---|---|---|---|
 | **Condensate and fines** | the HEPA element ([P-08a](08a-hepa-change.md)), the exhaust line, the cover slide's soot, a sieve pan's fines | the most: condensate ignites below 1 mJ, filter dust below 3 mJ (*source*: `safety.md` §7.1, `powder-spec.md` §6) | §3: mineral oil |
-| **Sieve oversize** | [P-07f](07f-powder-reuse.md) §2 step 4 | spatter and agglomerates over 63 µm; still a dust under NFPA 660 (≤ 500 µm, *source* `powder-spec.md` §6) | §3: mineral oil, with the fines |
+| **Sieve oversize** (once a sieve is bought or lent: it is `later`, [`tools-and-supplies.csv`](tools-and-supplies.csv)) | [P-07f](07f-powder-reuse.md) §2 step 4 | spatter and agglomerates over 63 µm; still a dust under NFPA 660 (≤ 500 µm, *source* `powder-spec.md` §6) | §3: mineral oil, with the fines |
 | **Scrapped powder** | spills ([P-07b](07b-spill-response.md)), lots past their limit ([P-07f](07f-powder-reuse.md)) | as the powder: AlSi10Mg MIE 80 mJ, KSt 151 bar·m/s (*source*: `powder-spec.md` §6, Sun et al. 2023) | §4: as EHS says, in its closed can |
 | **Damp wipes and sweepings** | the box's wipe-down ([P-07e](07e-depowder.md) §5), spills | small amounts of fines, damp | §4: the lidded steel waste pail (S19) |
-| **Listed vacuum's contents** | the piston gap, spills | powder; condensate only if someone broke the rule above | §4; empty it by its maker's instructions |
+| **The Nilfisk's contents** (S20, once it passes both its checks, §1) | the piston gap, spills | powder; condensate only if someone broke the rule above | §4; empty it by its maker's instructions |
 | **Cut-off saw swarf** | [P-07g](07g-coupon-removal.md) | solid aluminum chips in coolant, not powder | the Center's own disposal |
 
 ## 3. Passivation (draft): mineral oil, in small cans
@@ -42,14 +47,21 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 (*estimate*: nobody has weighed a build's condensate yet; log it from the first HEPA change). Water stays an option
 only if EHS and the contractor ask for it, with venting (§3.6).
 
-1. **Where:** in the glovebox, so dry fines never meet air. For the HEPA element, see [P-08a](08a-hepa-change.md).
-2. **Container:** a steel can with a lid (S21's 1 gal cans, or smaller), bonded to the frame while it is filled.
-   Never plastic.
-3. **Oil first:** pour mineral oil into the can (*not in parts.csv*: [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)),
-   then add the fines or the oversize slowly, so they wet as they go in. Stir gently with the bronze spatula until
-   everything is wetted, and add oil until it stands at least 2 cm over the solids (*estimate*).
+1. **Where:** in the argon-flushed glove bag (the `now` set has no glovebox: P1 is `later`, `budget-35k/README.md`
+   cut 5), loaded, zipped and purged three times ([P-07a](07a-hopper-fill.md) §1, *estimate*), so dry fines meet as
+   little air as the purge allows (*gap*: nothing reads the bag's O₂). The fines are the most sensitive material here
+   (§2), and the bag's polyethylene film isn't static-dissipative: the Pareto safety screen marks such a bag "insulating
+   film, so not for routine sieving" (*source*: `pareto/safety/options.csv`, SAF-GLOVEBAG). Whether fines may be
+   handled in the bag at all is EHS's to say (question EHS-H2). For the HEPA element, see [P-08a](08a-hepa-change.md).
+2. **Container:** a steel can with a lid (S21's 1 gal cans, or smaller), bonded to ground with S17's cables, led out
+   of the bag, while it is filled (*gap*: how a cable leaves the bag without a leak, P-07a §1). Never plastic.
+3. **Oil first:** pour mineral oil into the can (*not in parts.csv*: [`tools-and-supplies.csv`](tools-and-supplies.csv),
+   `later`: bought only if EHS accepts oil, question EHS-W1), then add the fines or the oversize slowly, so they wet as
+   they go in. Stir gently with the bronze spatula until everything is wetted, and add oil until it stands at least
+   2 cm over the solids (*estimate*). Until there is oil, the fines wait dry in S21 cans that were closed inside the
+   purged bag (§1), labeled and stored by §4 (*estimate*).
 4. **Close and label:** "Aluminum (AlSi10Mg) fines in mineral oil. Combustible. Do not add water. <date>, <stream>,
-   <grams>, <who>". Take it out through the antechamber.
+   <grams>, <who>". Close the can before the bag is unzipped: the bag has no antechamber, and it opens at its zipper.
 5. **Watch it** for an hour (*estimate*): a can that warms up is still reacting; leave it in a safe place, away from
    anything combustible, and tell EHS.
 6. **If EHS chooses water instead:** the can is never sealed (1.25 L of hydrogen per gram of aluminum, *source*), it
@@ -60,8 +72,9 @@ only if EHS and the contractor ask for it, with venting (§3.6).
 
 ## 4. Storage and disposal
 
-1. **Waste cans are stored apart from the powder cabinet,** closed and labeled, away from water, acids and oxidizers
-   (*source*: `safety.md` §7.3), in the place EHS names (question EHS-W2).
+1. **Waste cans are stored apart from the powder storage** (the atomizer's powder storage in CB 154: S21's cabinet
+   isn't bought, `budget-35k/README.md` cut 17), closed and labeled, away from water, acids and oxidizers (*source*:
+   `safety.md` §7.3), in the place EHS names (question EHS-W2).
 2. **Disposal:** through BYU's unwanted-lab-material process (*source*: `safety.md` §12 item 6); EHS arranges the
    contractor (*gap*: who takes it, beat 7.0074). Ask for a pickup when a can is half full or monthly, whichever
    comes first (*estimate*).
