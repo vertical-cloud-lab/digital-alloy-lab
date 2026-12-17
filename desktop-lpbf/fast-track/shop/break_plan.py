@@ -544,7 +544,8 @@ FIXED = [
     (D(2026, 12, 28), "Audrey", "safety paperwork (desk)", "Finish the SOP, user-list and powder-handling drafts; "
      "Brandon reviews them", "none (desk)"),
     (D(2026, 12, 29), "Josh", "Pi I/O node bring-up", "Flash the Pi 5's card and install the control software; test "
-     "the MCC HATs on the bench as C2 and C3 land (about Dec 23-29). No cabinet needed", "none"),
+     "the MCC HATs on the bench as they land (C3's HATs about Dec 23, C2's Pi about Dec 29; C3's opto input board, about "
+     "Jan 5, can wait for the cabinet). No cabinet needed", "none"),
     # on L1's middle in-hand date, Wed Dec 30 (out/order-now.csv)
     (D(2026, 12, 30), "Josh", "laser check-in", "If the laser (L1) has landed (Dec 28 - Jan 5, through the ELLB freight "
      "dock; Dec 30 is its middle date), or the day it lands: unbox it, photograph the label, and measure the collimator "

@@ -191,6 +191,10 @@ LATE_NOTE = {
            "days with customs. FT-1 waits for it.",
     "M2": "As M1d.",
     "E4": "80/20 cuts to length in 2-5 processing days, plus ground shipping. Order it cut only; tap the ends by hand.",
+    "C3": "Its 16-channel opto input board (eletechsup 24DIA16) comes from eletechsup's own store, whose banner says "
+          "'Ready Stock to Worldwide 6-10 days'. The rest of the row is in stock and comes about Dec 23 (Waveshare's "
+          "adapter shows no ship time). The cabinet wiring (Jan 5) can go ahead without the board, and S2's "
+          "interlocks (Jan 11) need it.",
     "MON6": "From the UK (Labfacility), 5-10 business days.", "C7": "From the UK, as MON6.",
     "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode "
             "(PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's "
@@ -817,7 +821,8 @@ ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
 only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
 {re17[0]}-{re17[-1]} UTC on Dec 17 ({mt17(re17[0])}-{mt17(re17[-1])} pm Mountain on Wed Dec 16): {len(re17)} lines of
-{len(re17_ids)} rows, none with a new lead time (section 9).
+{len(re17_ids)} rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
+6-10 days (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -1099,24 +1104,35 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   without the Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
   "through the Pi where blocked" of Dec 16 was for that day's reads. The Digi-Key pages, which refuse a plain request
   from the runner, were read through a page fetcher. Each line replaces its Dec 16 line in the tables.
-  - **No lead time changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
+  - **No lead time read on Dec 16 changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
     same. AutomationDirect still has C6's rail parts and C6b's rail in stock. Digi-Key still has S1's relay, S5's and
     S6's switches, L6's supply, L7's hood, C2's 5 V supply and C5's 24 V supply, and PATLITE's tower light (S1) still
     ships in about 15 days. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
-    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1).
+    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1). Digilent
+    still has C3's MCC 134, Digi-Key C3's Weidmüller modules and the Phoenix relays of C3 and C4 ("In-Stock: 12,183"),
+    LulzBot H1's heater cartridges, and Unistrut Ohio and 80/20 B5's strut and brackets.
   - **What changed:**
     - E1's box now reads "Availability: In Stock", still with no ship time, so it stays at the assumed 3-10 business
       days.
     - B7's anchors read "In Stock" and usually ship within 24 business hours.
     - G5's new-unit fallback (Process Insights) is sold out, and SOLO's controller (H2) is down to 3 in stock.
     - The Dec 16 file's links to Edmund's #17-561 and #22-070 were cut short. They are fixed in the Dec 17 file.
-  - **Not read again:**
-    - OCO's laser page (L1; HTTP 429);
-    - the eBay listings (L3, L4, L5b, G5; HTTP 403);
-    - Global Industrial's bench (B1; HTTP 403);
-    - McMaster, whose stock and delivery text needs the page's scripts;
-    - Dell's PC (C1). Its text without scripts gives no delivery date, and shows "Sold Out" and a "technical issue"
-      note by the buy buttons, so check it before ordering.
+    - The Dec 16 address for C3's MCC 128 was wrong. Digilent sells it as an option on its MCC 118/128 page: $199.00,
+      in stock.
+    - C3's 16-channel opto input board (eletechsup 24DIA16), left to `parts.csv`'s estimate on Dec 16, was read for
+      the first time: $17.99 with its DIN-rail mount, "1000 in stock", and the store's banner says "Ready Stock to
+      Worldwide 6-10 days". Counted as 6-10 working days, C3 is in hand about Dec 30 - Jan 7, not Dec 22-28. No step
+      moves: the cabinet wiring (Jan 5) can go ahead without the board, and S2's interlocks need it on Jan 11. C3 is
+      now read in full.
+  - **Not read again.** Each was tried once from the runner, with a plain request and then a browser, and none was
+    retried:
+    - OCO's laser page (L1): HTTP 429, then a "Vercel Security Checkpoint";
+    - the eBay listings (L3, L4, L5b, G5): HTTP 403, then eBay's error page;
+    - Global Industrial's bench (B1): HTTP 403, then an empty page;
+    - McMaster: its stock and delivery text needs the page's scripts, and the browser got "To continue browsing,
+      please log in";
+    - Dell's PC (C1): its text without scripts gives no delivery date, and shows "Sold Out" and a "technical issue"
+      note by the buy buttons, so check it before ordering. The browser got "Access Denied".
 
     Check each used one-off on Thursday before paying: any of them can sell at any time.
 - **Every read was checked by hand against the page text.** That check caught four false readings:

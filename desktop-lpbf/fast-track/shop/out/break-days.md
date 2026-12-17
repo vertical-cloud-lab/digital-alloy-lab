@@ -33,7 +33,7 @@
 | Mon Dec 28 | safety paperwork (desk) | Finish the SOP, user-list and powder-handling drafts; Brandon reviews them | | Audrey | none (desk) |
 | Mon Dec 28 | receiving | Pick up what landed at 350 EB (freight at the ELLB dock); check each box against out/order-now.csv's in-hand dates; photograph, log and shelve it. Unbox each used one-off the day it lands and check it inside its return window | | Audrey | none |
 | Mon Dec 28 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
-| Tue Dec 29 | Pi I/O node bring-up | Flash the Pi 5's card and install the control software; test the MCC HATs on the bench as C2 and C3 land (about Dec 23-29). No cabinet needed | | Josh | none |
+| Tue Dec 29 | Pi I/O node bring-up | Flash the Pi 5's card and install the control software; test the MCC HATs on the bench as they land (C3's HATs about Dec 23, C2's Pi about Dec 29; C3's opto input board, about Jan 5, can wait for the cabinet). No cabinet needed | | Josh | none |
 | Tue Dec 29 | receiving | Pick up what landed at 350 EB (freight at the ELLB dock); check each box against out/order-now.csv's in-hand dates; photograph, log and shelve it. Unbox each used one-off the day it lands and check it inside its return window | | Audrey | none |
 | Tue Dec 29 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
 | Wed Dec 30 | lab bench | MK-16, MK-15b (FT-0, FT-1) | 2.5 / 2.5 / 2.7 | Audrey | none |

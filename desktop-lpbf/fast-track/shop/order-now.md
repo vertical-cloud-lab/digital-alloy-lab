@@ -4,8 +4,9 @@ Issue 455, from Sterling's follow-ups of 2026-12-16 and his comment of 2026-12-1
 ordering lag to every date. The rows were read live on Wed Dec 16, 2026, between 22:00 and 23:05 UTC (3:00-4:05 pm
 Mountain), through a lab Pi on BYU's network, and each read was checked by hand against the page. Some rows were read
 only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
-00:56-01:06 UTC on Dec 17 (5:56-6:06 pm Mountain on Wed Dec 16): 37 lines of
-26 rows, none with a new lead time (section 9).
+00:56-01:39 UTC on Dec 17 (5:56-6:39 pm Mountain on Wed Dec 16): 47 lines of
+30 rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
+6-10 days (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
@@ -81,6 +82,7 @@ rounds anything over $1,000 to the nearest $500.
   - **E4** (the scan-head frame's 80/20): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28. 80/20 cuts to length in 2-5 processing days, plus ground shipping. Order it cut only; tap the ends by hand.
   - **L12** (the fiber mast's 80/20): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28.
   - **MON4** (the coaxial photodiode): in hand about Fri Jan 29 at the high end of the lead, against S1's Mon Dec 28. The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode (PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's checks, and ask Thorlabs for dates.
+  - **C3** (Pi I/O node: MCC 134 thermocouple HAT, MCC 128 ana): in hand about Thu Jan 7 at the high end of the lead, against S2's Mon Jan 4. Its 16-channel opto input board (eletechsup 24DIA16) comes from eletechsup's own store, whose banner says 'Ready Stock to Worldwide 6-10 days'. The rest of the row is in stock and comes about Dec 23 (Waveshare's adapter shows no ship time). The cabinet wiring (Jan 5) can go ahead without the board, and S2's interlocks (Jan 11) need it.
   - **C6b** (the cabinet table's 80/20): in hand about Thu Jan 7 at the high end of the lead, against S2's Mon Jan 4.
   - **MON6** (extra thermocouples): in hand about Thu Jan 7 at the high end of the lead, against S2's Mon Jan 4. From the UK (Labfacility), 5-10 business days.
   - **C7** (thermocouple extensions): in hand about Thu Jan 7 at the high end of the lead, against FT-0's Thu Jan 7. From the UK, as MON6.
@@ -155,7 +157,6 @@ office's closure is involved.
 | **Xometry CNC** (after the re-quote) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,500-$2,000 | the cheapest tiers still in time: $2,232, in hand Mon Jan 4 - Thu Jan 7 | the cheapest tiers in time: $1,679, in hand Mon Jan 4 - Thu Jan 7 | About $553 less, still in time for S2's Jan 6 and FT-0's Jan 7, but on slower tiers: MK-02a lands about Jan 6 and MK-03 and MK-07 about Jan 7, not Jan 4, and MK-03 and MK-05 come on the economy tier (made outside the US; customs not counted). Placed by the office a day later, those tiers miss the need dates. Sterling re-quotes anyway, so he can pay in the same sitting |
 | **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the earliest, after a 7:30 am start | McMaster's 'Delivers tomorrow': in hand Fri Dec 18 | The session can only happen with the card. Without it, skip the session: it moves no date |
 | AutomationDirect (the whole Thursday order) | C6 | $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
-| 80/20 (the whole Thursday order) | B10, B5, E4, L12, C6b | $2,139 | its slowest row on the path in hand Thu Jan 7 | Wed Jan 6 | 1 day sooner: the cabinet wiring step's parts in Mon Jan 4, not Tue Jan 5 |
 | **The used one-offs and L9** (one seller each) | L1, L3, L4, L5b, L9, G5 | $5,524 in all; each under $3,500 | ME Orders can buy from OCO's own store (L1), a day later; for eBay, 'special purchasing requirements will apply' | on the card Thursday | Holds each one-off a day sooner (each can sell), with no eBay paperwork in the office's queue. L9 is decided by Tue Dec 22, when only the card can place it before Jan 4 |
 | **Anything approved after Fri Dec 18** (a missed part, L9's fallback, a broken tool) | - | under $3,500 each | placed Mon Jan 4 at the earliest | placed the day it is approved | About two weeks sooner: over the break the card is the only way to place a new order |
 
@@ -176,7 +177,7 @@ Each row is one vendor's whole order, so nothing is split to fit the limit.
 | L12 | Process fiber supports: 80/20 30-3030 mast, boom and drop o… | S1 frame | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
 | C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure… | cabinet rails | ME Orders | Tue Dec 22 | Mon Dec 21 | 1 day sooner |
 | C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V su… | cabinet wiring | ME Orders | Wed Dec 30 | Tue Dec 29 | 1 day sooner |
-| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT,… | cabinet wiring | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
+| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT,… | cabinet wiring | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety cha… | cabinet wiring | ME Orders | Mon Dec 28 | Wed Dec 23 | 5 days sooner (across a holiday weekend) |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for bot… | cabinet wiring | ME Orders | Wed Jan 6 | Tue Jan 5 | 1 day sooner |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two… | cabinet wiring | ME Orders | Thu Jan 7 | Wed Jan 6 | 1 day sooner |
@@ -343,7 +344,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, counter | ME Orders | OSH Cut (plates) + 80/20: 2 x 5/8 in. 6061-T651 plates (outside-cut) + 30-4302, 13129 | 1 | $110.00 | plates: see the outside-cut table (OSH Cut, about 3 business days); 80/20 brackets as E4 | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fend | ME Orders | McMaster + 80/20: 13117 | 1 | $15.00 (est.) | not read | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | S1, Mon Dec 28 **late** |
 | B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1 | ME Orders | McMaster: (6061 angle stock) | 1 | $40.00 | not read: no part chosen (McMaster stock delivers in a day or two) | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | S1, Mon Dec 28 |
-| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut | ME Orders | [Unistrut Ohio: P1000 (10 ft) + P1010](https://unistrutohio.com/products/p1000)<br>[80/20: 2 x 30-4302 brackets + 4 x 13117 T-nuts](https://8020.net/30-4302.html)<br>+1 more | 1 | $150.00 (est.) | P1000 sale $82.00; no stock shown<br>30-4302 $5.25, 13117 $1.30 (no stock shown)<br>not read today: parts.csv's estimate for the rest, $49.30 | 5-10 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
+| B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut | ME Orders | [Unistrut Ohio: P1000 (10 ft) + P1010](https://unistrutohio.com/products/p1000)<br>[80/20: 2 x 30-4302 brackets + 4 x 13117 T-nuts](https://8020.net/30-4302.html)<br>+1 more | 1 | $150.00 (est.) | P1000, 10 ft pregalvanized, $82.00, and P1010 $3.00; both available (the store's product data; no stock count shown)<br>30-4302 $5.25 and 13117 $1.30, both 'InStock' in the page's product data<br>not read today: parts.csv's estimate for the rest, $49.30 | 5-10 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
 | B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2  | ME Orders | [Nail Gun Depot: Simpson THD37300H (box of 50)](https://www.nailgundepot.com/simpson-strongtie-thd37300h-titen-hd)<br>parts.csv: the rest of the row (not read today) | 1 | $90.00 (est.) | $65.98; 'In Stock, Subject To Manufacturer Availability'; 'shipped directly from the manufacturer'; 'Orders usually ship within 24 business hours of…<br>not read today: parts.csv's estimate for the rest, $24.02 | 3-7 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Mon Jan 4 | S1, Mon Dec 28 **late** |
 | B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, b | ME Orders | [Woodcraft: E-Z Lok 400-4 (191091)](https://www.woodcraft.com/products/e-z-lok-e-z-knife-1-4-20-brass-threaded-insert-25-piece) | 1 | $16.99 | $16.99; 'In Stock Online' | 3-6 | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 **late** |
 | B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 ( | ME Orders | OSH Cut (plates) + 80/20: 4 x 1/2 in. 6061-T651 plates (outside-cut) + 30-4302, 30-4336, 13117 | 1 | $200.00 | plates: see the outside-cut table; 80/20 brackets as E4 | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S1, Mon Dec 28 **late** |
@@ -355,8 +356,8 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the las | ME Orders | Digi-Key / McMaster: XY2-100 DB-25 cable, RTC4 LASER DE-9 breakout, ±15 V cable; HARTING hoods<br>[Digi-Key: HARTING 09670250344 (DB-25 metal hood)](https://www.digikey.com/en/products/detail/harting/09670250344/3181272)<br>+1 more | 1 | $160.92 | not read: cables not chosen beyond the HARTING hoods (third pass reads the hoods)<br>$16.96; 'In-Stock: 32' (read through a page fetcher)<br>(more lines in the CSV) | 2-4 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 |
 | S2 | Laser safety glasses, Universal frame (fits over prescription glasses) | ME Orders | [Thorlabs: LG1 laser safety glasses](https://www.thorlabs.com/item/LG1) | 3 | $652.41 | $217.47; 'Available / Today' | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 |
 | C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the P | ME Orders | [Digi-Key: Mean Well HDR-60-5](https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-60-5/7703806)<br>[Adafruit: Raspberry Pi 5, 2 GB (product 5813's options)](https://www.adafruit.com/product/5813)<br>+1 more | 1 | $110.90 (est.) | $20.90; 'In-Stock: 535' (read through a page fetcher)<br>options: '1GB RAM Out of stock', '2GB RAM $90.00', '4GB RAM Out of stock', '8GB RAM $200.00', '16GB RAM $385.00'; 8 GB 'In stock', 'Max per customer:…<br>(more lines in the CSV) | 3-6 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | S2, Mon Jan 4 |
-| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmülle | ME Orders | [Digilent: MCC 134](https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/)<br>[Digi-Key: Weidmüller 8937920000 MOS output module](https://www.digikey.com/en/products/detail/weidm%C3%BCller/8937920000/2842928)<br>+4 more | 1 | $815.00 (est.) | $153.00; distributor list: 'DigiKey / Global / 266 in stock'<br>$35.79 each ($31.87 at 10); 'In-Stock: 287'<br>(more lines in the CSV)<br>not read today: parts.csv's estimate for the rest, $229.81 | 2-4 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | S2, Mon Jan 4 |
-| C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon c | ME Orders | [Digi-Key: Phoenix Contact 2966171](https://www.digikey.com/en/products/result?keywords=2966171) | 2 | $33.22 | $16.61; 'In Stock' filter result | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | S2, Mon Jan 4 |
+| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmülle | ME Orders | [Digilent: MCC 134](https://digilent.com/shop/mcc-134-thermocouple-measurement-daq-hat-for-raspberry-pi/)<br>[Digi-Key: Weidmüller 8937920000 MOS output module](https://www.digikey.com/en/products/detail/weidmuller/8937920000/2842928)<br>+4 more | 1 | $802.18 | $153.00; in stock (the page's product data: 'InStock')<br>$35.79 each ($31.87 at 10); 'In-Stock: 287' (281-3082-ND)<br>(more lines in the CSV) | 6-10 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 30 - Thu Jan 7 | S2, Mon Jan 4 **late** |
+| C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon c | ME Orders | [Digi-Key: Phoenix Contact 2966171](https://www.digikey.com/en/products/detail/phoenix-contact/2966171/349700) | 2 | $33.22 | $16.61 each; 'In-Stock: 12,183' (277-2365-ND) | 2-4 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | S2, Mon Jan 4 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-sl | ME Orders | 80/20: 30-3030 cut lengths, corner brackets and T-nuts<br>[AutomationDirect: DN-R35HS1 (DIN rail, slotted, 15 mm)](https://www.automationdirect.com/pn/DN-R35HS1) | 1 | $321.00 (est.) | 80/20 as E4 (cut-only 2-5 processing days); priced from parts.csv's range<br>$71.00; '70 Available' | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S2, Mon Jan 4 **late** |
 | E8 | Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 m | ME Orders | McMaster / Digi-Key: (not chosen) 2 x M25 x 1.5 IP68 glands | 1 | $30.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | S2, Mon Jan 4 |
 | MON6 | Extra thermocouples: self-adhesive silicone patches, type K (beam tube | ME Orders | [Labfacility (UK): XE-3450-001 (x 2) + IM-K-M (x 2)](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) | 1 | $500.00 | 'Lead Time: / In-Stock' | 5-10 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Thu Jan 7 | S2, Mon Jan 4 **late** |
@@ -377,7 +378,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analy | ME Orders | [Kele: Macurco OX-6](https://www.kele.com/product/sku?kid=OX6) | 1 | $747.45 | Today's price $747.45 (list $1,437.41); '3 IN STOCK' | 2-5 | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Tue Dec 29 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, tr | ME Orders | ASCO class + McMaster: (not chosen) 3 x 24 VDC NC solenoid valves | 1 | $550.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Mon Jan 4 **late** |
 | G9 | Purge diffuser low on one wall and a vent with a ball valve through th | ME Orders | McMaster: (not chosen) sintered 316 diffuser, vent ball valve | 1 | $135.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | FT-0, Thu Jan 7 |
-| H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 | ME Orders | [LulzBot: KT-CP0013 (24 V 50 W cartridge)](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) | 15 | $300.00 | 'Sale price $20.00'; 'ADD TO CART'; no stock count shown | 3-6 | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
+| H1 | Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 | ME Orders | [LulzBot: KT-CP0013 (24 V 50 W cartridge)](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) | 15 | $300.00 | $20.00; available (the store's product data; no stock count shown) | 3-6 | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Wed Dec 30 (Jan 4 if 350 EB is closed) | FT-0, Thu Jan 7 |
 | H2c | LRS-350-24 shelf (#408): 2 mm 5052-H32, one bend, 195 mm long; a 97 mm | ME Orders | [SendCutSend: LRS-350-24 shelf (2 mm 5052-H32, one bend)](https://sendcutsend.com/) | 1 | $25.00 | made piece: SendCutSend standard ships in 2-4 business days plus 2-3 days of free shipping (sendcutsend.com, read 21:54-22:02) | 4-7 | Thu Dec 17 | Fri Dec 18 | Mon Dec 28 - Mon Jan 4 | FT-0, Thu Jan 7 |
 | H3 | Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wir | ME Orders | McMaster: (not chosen) type K thermocouples, glands, high-temperature wire | 1 | $125.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | FT-0, Thu Jan 7 |
 | M4 | FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4  | ME Orders | McMaster: (not chosen) ground O1 or 6061 flat stock | 1 | $55.00 | not read: no part chosen | not shown | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Tue Dec 22 (Jan 4 if 350 EB is closed; lead assumed) | FT-0, Thu Jan 7 |
@@ -578,29 +579,40 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     over DevTools only, with no typing and no clicks.
   - Mouser's page showed a bot check ("Access to this page has been denied") and Digi-Key showed one once ("Just a
     moment..."). Neither was retried. MKS Ophir's page failed through the Pi ("Privacy error").
-- **Read again at 00:56-01:06 UTC on Dec 17 (5:56-6:06 pm Mountain on Dec 16)**
+- **Read again at 00:56-01:39 UTC on Dec 17 (5:56-6:39 pm Mountain on Dec 16)**
   ([`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv)): the critical-path pages that could be read
   without the Pi. The repo keeps the Pi's browser for Onshape and Xometry, and the
   "through the Pi where blocked" of Dec 16 was for that day's reads. The Digi-Key pages, which refuse a plain request
   from the runner, were read through a page fetcher. Each line replaces its Dec 16 line in the tables.
-  - **No lead time changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
+  - **No lead time read on Dec 16 changed.** Zaber still says 1-5 days, with its holiday banner, and 80/20's processing times are the
     same. AutomationDirect still has C6's rail parts and C6b's rail in stock. Digi-Key still has S1's relay, S5's and
     S6's switches, L6's supply, L7's hood, C2's 5 V supply and C5's 24 V supply, and PATLITE's tower light (S1) still
     ships in about 15 days. EKSMA's dump (L9) is still out of stock and Edmund's #29-606 (L8b) still
-    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1).
+    says "Contact Us". Edmund's in-stock windows are unchanged: #17-561 (17), #22-070 (5) and #29-605 (1). Digilent
+    still has C3's MCC 134, Digi-Key C3's Weidmüller modules and the Phoenix relays of C3 and C4 ("In-Stock: 12,183"),
+    LulzBot H1's heater cartridges, and Unistrut Ohio and 80/20 B5's strut and brackets.
   - **What changed:**
     - E1's box now reads "Availability: In Stock", still with no ship time, so it stays at the assumed 3-10 business
       days.
     - B7's anchors read "In Stock" and usually ship within 24 business hours.
     - G5's new-unit fallback (Process Insights) is sold out, and SOLO's controller (H2) is down to 3 in stock.
     - The Dec 16 file's links to Edmund's #17-561 and #22-070 were cut short. They are fixed in the Dec 17 file.
-  - **Not read again:**
-    - OCO's laser page (L1; HTTP 429);
-    - the eBay listings (L3, L4, L5b, G5; HTTP 403);
-    - Global Industrial's bench (B1; HTTP 403);
-    - McMaster, whose stock and delivery text needs the page's scripts;
-    - Dell's PC (C1). Its text without scripts gives no delivery date, and shows "Sold Out" and a "technical issue"
-      note by the buy buttons, so check it before ordering.
+    - The Dec 16 address for C3's MCC 128 was wrong. Digilent sells it as an option on its MCC 118/128 page: $199.00,
+      in stock.
+    - C3's 16-channel opto input board (eletechsup 24DIA16), left to `parts.csv`'s estimate on Dec 16, was read for
+      the first time: $17.99 with its DIN-rail mount, "1000 in stock", and the store's banner says "Ready Stock to
+      Worldwide 6-10 days". Counted as 6-10 working days, C3 is in hand about Dec 30 - Jan 7, not Dec 22-28. No step
+      moves: the cabinet wiring (Jan 5) can go ahead without the board, and S2's interlocks need it on Jan 11. C3 is
+      now read in full.
+  - **Not read again.** Each was tried once from the runner, with a plain request and then a browser, and none was
+    retried:
+    - OCO's laser page (L1): HTTP 429, then a "Vercel Security Checkpoint";
+    - the eBay listings (L3, L4, L5b, G5): HTTP 403, then eBay's error page;
+    - Global Industrial's bench (B1): HTTP 403, then an empty page;
+    - McMaster: its stock and delivery text needs the page's scripts, and the browser got "To continue browsing,
+      please log in";
+    - Dell's PC (C1): its text without scripts gives no delivery date, and shows "Sold Out" and a "technical issue"
+      note by the buy buttons, so check it before ordering. The browser got "Access Denied".
 
     Check each used one-off on Thursday before paying: any of them can sell at any time.
 - **Every read was checked by hand against the page text.** That check caught four false readings:
@@ -642,7 +654,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     Jan 7 and FT-1 on Mon Jan 11.
   - The approvals (the LSO, EHS, and Facilities' circuit and tie-in) will likely set later dates for the laser work.
   - Ordering to the shop's dates keeps parts from being what holds the build up.
-- **Rows read only in part (12):** B5, B7, C6, C3, S1, B6, G3, H2, S17, S24, H2b, MON5. The part not read is priced at `parts.csv`'s
+- **Rows read only in part (11):** B5, B7, C6, S1, B6, G3, H2, S17, S24, H2b, MON5. The part not read is priced at `parts.csv`'s
   estimate, marked "(est.)", and has no lead time, so these rows are due Dec 17.
 - **Rows not read at all (16):** B3, B4, L11, E8, S11, S25, E6, G10, G2, G7, G9, H3, M4, F1e, G2b, M3. Most have no part chosen yet (B3, B4 and
   M4 are McMaster hardware or stock, which delivers in a day or two). G2 and G2b are calls to the gas supplier, F1e
