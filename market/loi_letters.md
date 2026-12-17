@@ -126,7 +126,8 @@ expect to need about [N] a year for [program], from about [year].
 
 **Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer
 Approval (14 CFR Part 21 subpart K) for a replacement part]; SAE AMS7003 for the process and ASTM F2924 or SAE AMS7028
-(HIPed L-PBF Ti-6Al-4V) for the material; static and fatigue coupons, CT, and a part-level static test.
+(HIPed L-PBF Ti-6Al-4V) for the material, and EASA CM-S-008 where EASA certifies the aircraft; static and fatigue
+coupons, CT, and a part-level static test.
 
 **What we would provide.** [A bracket drawing and load cases]; [allowables targets]; [static or fatigue test
 support]; [cost share, $ or hours].
@@ -152,7 +153,8 @@ would review the lab's print of that bracket at 0.6 scale, and then [parts we na
 are titanium or aluminum brackets and fittings of this size. This states a need, not an order.
 
 **Acceptance.** [Engineering authority] disposition under MIL-HDBK-516C airworthiness criteria for secondary,
-non-safety-of-flight structure: stress analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), a fit check, then
+non-safety-of-flight structure, with the part category set under the Air Force's AM structures bulletin
+EZ-SB-19-01 and DoDI 5000.93: stress analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), a fit check, then
 installation and inspection at the next depot visit, as was done in 2018.
 
 **What we would provide.** [A list of candidate parts]; [drawings or a reverse-engineering data package];

@@ -1854,7 +1854,9 @@ targets:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
     - https://www.nasa.gov/feature/goddard/2017/cubesat-to-test-miniaturized-weather-satellite
     - https://sfdev.usu.edu/today/story/ground-control-to-utah-state
-    notes: A UARC, not a national lab; role only as a precaution.
+    notes: >-
+      A university-affiliated research center (UARC) at Utah State, not a national lab or an existing partner. No
+      SDL staff were found speaking on horn work, so this row gives a role; the P2 row names the tank paper's author.
   - part_id: P6-horn
     target: L3Harris Technologies
     unit_or_program: >-
