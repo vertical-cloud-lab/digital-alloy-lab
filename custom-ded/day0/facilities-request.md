@@ -16,7 +16,9 @@ R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does th
 (HTTP 403), so this route comes from a search engine's copy, read 2026-12-17.
 
 **Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there and
-what each plan adds; and the chilled-water questions the LPBF drafted
+what each plan adds; byu-vcl PR 441's floor plan
+([`plan.png`](https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/plan.png)), which
+shows where each item is; and the chilled-water questions the LPBF drafted
 (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers (2.0 L/min
 typical, 3.8 L/min and 4.25 kW design). FT-1 has since moved to a chiller of its own and put its chilled-water loop
 on the later list, so for now the tie-in is the DED's request alone.
@@ -66,8 +68,9 @@ twist-lock is free (question 3). The visit may already have answered both (quest
 >    and inspects; and whether it needs a permit. Please price FT-1's part separately, since the two machines have
 >    different budgets.
 > 7. **Also:** the clear widths of the room's door and the enclosure's strip doorway (CuDED-1's frame is 850 mm deep
->    and 1,600 mm tall); the floor's rated load where CuDED-1 would stand; and whether the HVAC can take about
->    4–4.5 kW more with both machines running (about 8 kW if CuDED-1 needs a chiller of its own).
+>    and 1,600 mm tall); the floor's rated load where CuDED-1 would stand; whether the HVAC can take about
+>    4–4.5 kW more with both machines running (about 8 kW if CuDED-1 needs a chiller of its own); and whether
+>    the loose MC cable end with a wire nut on the enclosure's roof is live.
 >
 > We'd be glad to meet in the room again. Thank you.
 

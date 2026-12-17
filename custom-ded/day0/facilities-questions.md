@@ -97,6 +97,7 @@ Each answer has a place in the model: the key in [`../design/power_budget.py`](.
 | # | Question | Why it matters | Model key |
 |---|---|---|---|
 | V1 | What did you find on December 17? Panel 1PA's directory, spare spaces, rating and present load; 1PA-3,5's breaker and where it ends; the twist-lock's panel and breaker; anything about the transformer's feeder | Answers A1–A3, A7 and A9 at once, and picks one of the four plans in [`out/circuits.md`](out/circuits.md) | several |
+| V2 | Is the loose MC cable end on the enclosure roof live? byu-vcl PR 441 found one with an orange wire nut and no box (inventory id `mc-end`, x 4.3 m, y 0.7 m), beside other loose MC cables with unreadable tape labels | A splice belongs in a box (NEC 300.15); while an electrician is in the room it costs minutes, and the DED's or FT-1's runs may cross that roof | none (safety, not a fact in the budget) |
 
 ### A. Panel 1PA, circuit 1PA-3,5 and the twist-lock
 
