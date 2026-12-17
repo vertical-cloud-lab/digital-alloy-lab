@@ -54,11 +54,11 @@ Banana outline, flat 8 mm height (collapsed state), two windows and teeth. Expan
 
 ## Model and FT-1
 
-- Bounding box 34.0 × 15.7 × 8.0 mm, volume 2.7 cm³ (11.9 g in Ti-6Al-4V by handbook density; 7.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 31.9 × 14.2 × 8.0 mm, volume 2.3 cm³ (10.0 g in Ti-6Al-4V by handbook density; 6.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 1.38 (up axis z, height 8.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.02 (up axis z, height 8.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.596 (up axis y, height 15.69 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.12 (up axis z, height 8.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.651 (up axis z, height 8.0 mm)
 - Fine features: smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: Full part fits FT-1; print whole.
 

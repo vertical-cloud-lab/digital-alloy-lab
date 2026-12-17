@@ -147,6 +147,121 @@ SECTIONS = {
     "4web-anterior-spine-truss-system-asts": [
         ("whole-part", "whole", {}, 1.0, "the whole truss cage at full size: open struts between two endplate rims"),
     ],
+    "depuy-synthes-3d-additive-triflange-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-33.5, z1=-18.1), 1.0, POLE),
+    ],
+    "onkos-surgical-my3d-personalized-pelvic-reconstruction": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.5, z1=-12.1), 1.0, POLE),
+    ],
+    "materialise-amace-acetabular-implant": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.5, z1=-11.1), 1.0, POLE),
+    ],
+    "limacorporate-delta-revision-tt-cup-cage": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
+    ],
+    "limacorporate-promade-custom-acetabular-pelvic-implant": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-31.03, z1=-15.63), 1.0, POLE),
+    ],
+    "corin-trinity-plus-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-24.31, z1=-8.91), 1.0, POLE),
+    ],
+    "corin-trinity-evo-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
+    ],
+    "restor3d-velora-acetabular-system": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
+    ],
+    "fan-2015-ebm-titanium-limb-salvage-prostheses": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.5, z1=-11.1), 1.0, POLE),
+    ],
+    "medacta-gmk-3d-metal-tibial-tray": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.6, y1=23.0, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
+    ],
+    "exactech-truliant-porous-tibial-tray": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-36.0, x1=36.0, y0=-23.1, y1=23.5, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
+    ],
+    "microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.6, y1=23.0, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
+    ],
+    "restor3d-itotal-identity-cr-3dp-porous-knee": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-22.7, y1=23.5, z0=-7.9, z1=3.1), 1.0, TRAY.format(7.9)),
+    ],
+    "medacta-3dmetal-tibial-and-femoral-cones": [
+        ("half-ring-11mm", "box", dict(x0=-34.5, x1=34.5, y0=0.0, y1=29.5, z0=-0.1, z1=10.8), 1.0,
+         "half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "limacorporate-amf-revision-tt-cones": [
+        ("half-ring-11mm", "box", dict(x0=-35.5, x1=35.5, y0=0.0, y1=30.5, z0=-0.1, z1=10.8), 1.0,
+         "half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "link-trabeculink-tibial-and-femoral-cones": [
+        ("half-ring-11mm", "box", dict(x0=-36.5, x1=36.5, y0=0.0, y1=31.5, z0=-0.1, z1=10.8), 1.0,
+         "half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "exactech-optetrak-logic-metaphyseal-cones": [
+        ("half-ring-11mm", "box", dict(x0=-35.5, x1=35.5, y0=0.0, y1=30.5, z0=-0.1, z1=10.8), 1.0,
+         "half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "zimmer-biomet-vanguard-360-osseoti-tibial-sleeve-augment": [
+        ("ring-slice-11mm", "box", dict(x0=-19.5, x1=19.5, y0=-16.5, y1=16.5, z0=-0.1, z1=10.8), 1.0,
+         "the sleeve's bottom 10.9 mm ring at full size: the porous outer wall and the stem bore"),
+    ],
+    "k2m-cascadia-lateral-3d-interbody": [
+        ("half-length", "box", dict(x0=-0.1, x1=27.6, y0=-11.5, y1=11.5, z0=-7.5, z1=7.5), 1.0,
+         'half of the lateral cage at full size and full height: both toothed endplates, the graft window and the lattice walls'),
+    ],
+    "depuy-synthes-conduit-interbody-cages": [
+        ("lower-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-7.9, z1=3.0), 1.0,
+         'the lower 10.9 mm of the cage at full size: the porous endplate, teeth and graft window'),
+    ],
+    "globus-hedron-a-ia-alif-spacers": [
+        ("lower-11mm", "box", dict(x0=-18.0, x1=18.0, y0=-12.5, y1=12.5, z0=-6.5, z1=4.4), 1.0,
+         'the lower 10.9 mm of the cage at full size: the porous endplate, teeth and graft window'),
+    ],
+    "nexxt-spine-matrixx": [
+        ("lower-11mm", "box", dict(x0=-30.5, x1=30.5, y0=-11.5, y1=11.5, z0=-6.1, z1=4.8), 1.0,
+         'the lower 10.9 mm of the cage at full size: the lattice endplate and graft window'),
+    ],
+    "si-bone-ifuse-bedrock-granite": [
+        ("end-15mm", "box", dict(x0=-6.0, x1=6.0, y0=-6.0, y1=6.0, z0=-0.1, z1=14.8), 1.0,
+         'the first 14.9 mm of the implant from its z = 0 end at full size, standing on end: the thread or porous sleeve section'),
+    ],
+    "peking-university-third-hospital-3d-printed-c2-vertebral-body": [
+        ("lower-15mm", "box", dict(x0=-11.5, x1=11.5, y0=-9.0, y1=9.0, z0=-0.1, z1=14.8), 1.0,
+         'the lower 14.9 mm of the vertebral body at full size: its endplate and central channel'),
+    ],
+    "choicespine-hawkeye-vbr-titanium": [
+        ("end-slice-15mm", "box", dict(x0=-13.0, x1=13.0, y0=-10.3, y1=10.3, z0=-27.5, z1=-12.6), 1.0,
+         'a 14.9 mm end slice of the vertebral body replacement at full size: the serrated end face and one row of windows'),
+    ],
+    "limacorporate-smr-tt-metal-back-glenoid": [
+        ("plate-and-peg-root-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-20.5, y1=20.5, z0=-6.9, z1=4.1), 1.0,
+         'the whole baseplate at full size with the root 6.9 mm of its central peg'),
+    ],
+    "limacorporate-enovis-promade-custom-glenoid-baseplate": [
+        ("plate-and-augment-14mm", "box", dict(x0=-14.5, x1=14.5, y0=-14.5, y1=14.5, z0=-7.0, z1=7.0), 1.0,
+         'the plate and its patient-specific augment at full size, with the peg and boss cut off'),
+    ],
+    "limacorporate-artt-augments-and-buttresses": [
+        ("mid-slab-11mm", "box", dict(x0=12.0, x1=44.5, y0=-29.5, y1=29.5, z0=-5.45, z1=5.45), 1.0,
+         'an 11 mm slab through the middle of the augment at full size: the crescent and both screw holes'),
+    ],
+    "restor3d-tidal-fusion-cage-ttc": [
+        ("mid-slab-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-20.5, y1=20.5, z0=-5.45, z1=5.45), 1.0,
+         'an 11 mm mid-height slab of the fusion cage at full size: the nail bore, windows and webs'),
+    ],
+    "bioarchitects-patient-specific-cranial-craniofacial-plate": [
+        ("middle-strip-47mm", "box", dict(x0=-23.5, x1=23.5, y0=-30.5, y1=30.5, z0=-12.5, z1=0.5), 1.0,
+         'a 47 mm strip across the middle of the curved cranial plate at full size (9 mm of dome rise)'),
+    ],
+    "chest-wall-dynamic-titanium-copy-prosthesis-aragon": [
+        ("plate-middle-108mm", "box", dict(x0=-0.5, x1=46.5, y0=-54.0, y1=54.0, z0=-5.9, z1=5.05), 1.0,
+         'the middle 108 mm of the sternal hemiplate at full size, with the roots of the rib arms cut flat'),
+    ],
+    "anatomics-csiro-titanium-sternum-and-rib-cage-2015": [
+        ("plate-middle-108mm", "box", dict(x0=-23.5, x1=23.5, y0=-54.0, y1=54.0, z0=-8.95, z1=2.05), 1.0,
+         'the middle 108 mm of the sternal body at full size, with the roots of the rib rods cut flat'),
+    ],
 }
 
 

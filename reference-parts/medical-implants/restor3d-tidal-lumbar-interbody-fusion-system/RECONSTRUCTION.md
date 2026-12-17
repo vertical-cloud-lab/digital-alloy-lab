@@ -25,7 +25,7 @@ Banana outline (medlib.banana_solid) extruded 10 mm, two windows placed on the c
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `chord` | 28 mm | est.: typical TLIF cage length (outer chord); no sizes in S1 or S2 | +-6 |
+| `chord` | 28 mm | est.: typical TLIF cage length (overall, end cap to end cap); no sizes in S1 or S2 | +-6 |
 | `W` | 10 mm | est.: typical TLIF cage width | +-2 |
 | `H` | 10 mm | est.: typical lumbar cage height (heights not in S1 or S2) | +-3 |
 | `lordosis` | 0 deg | est.: drawn without lordosis (TLIF cages are commonly 0-5 deg) | +-5 |
@@ -54,15 +54,14 @@ Banana outline (medlib.banana_solid) extruded 10 mm, two windows placed on the c
 - **Plausible, not from evidence:** two graft windows and a lateral window
 - **Plausible, not from evidence:** transverse teeth
 - **Plausible, not from evidence:** endplate lattices drawn solid
-- **Plausible, not from evidence:** the ends of the curve are trimmed flat by the cage-height slab (a simplification of medlib's banana family)
 
 ## Model and FT-1
 
-- Bounding box 30.0 × 13.3 × 10.0 mm, volume 2.1 cm³ (9.4 g in Ti-6Al-4V by handbook density; 5.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 28.0 × 12.0 × 10.0 mm, volume 1.7 cm³ (7.6 g in Ti-6Al-4V by handbook density; 4.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 1.1 (up axis z, height 10.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.16 (up axis z, height 10.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.677 (up axis z, height 10.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.28 (up axis z, height 10.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.744 (up axis z, height 10.0 mm)
 - Fine features: none flagged
 
 ## Printing it on FT-1

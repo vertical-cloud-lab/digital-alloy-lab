@@ -1,7 +1,7 @@
 slug: fan-2015-ebm-titanium-limb-salvage-prostheses
 part: Fan 2015 EBM titanium pelvic prosthesis (generic cup with iliac, ischial and pubic flanges)
 catalog_id: fan-2015-ebm-titanium-limb-salvage-prostheses
-generated_utc: '2026-12-17T22:34:11Z'
+generated_utc: '2026-12-17T22:51:45Z'
 fidelity:
   grade: D
   reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
@@ -70,49 +70,49 @@ still_guessed:
 - all dimensions and flange layout; the clavicle and scapula cases are not drawn; porous contact areas not modeled
 model:
   bbox_mm:
-  - 74.249
-  - 114.47
-  - 72.201
-  volume_mm3: 25614.2
+  - 75.995
+  - 131.977
+  - 27.879
+  volume_mm3: 25415.8
   valid_solid: true
-  mass_g_in_original_material: 113.5
-  mass_g_in_AlSi10Mg: 68.4
-  stl_triangles: 5578
+  mass_g_in_original_material: 112.6
+  mass_g_in_AlSi10Mg: 67.9
+  stl_triangles: 5612
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1524
+      scale: 0.3946
       up_axis: z
-      turn_deg: 0.0
+      turn_deg: 36.0
       footprint_mm:
-      - 74.25
-      - 114.47
-      height_mm: 72.2
+      - 95.39
+      - 118.52
+      height_mm: 27.88
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2078
+      scale: 0.269
       up_axis: z
-      footprint_dia_mm: 115.87
-      height_mm: 72.2
+      footprint_dia_mm: 133.11
+      height_mm: 27.88
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1795
-      up_axis: z
-      footprint_dia_mm: 115.87
-      height_mm: 72.2
+      scale: 0.1574
+      up_axis: x
+      footprint_dia_mm: 132.17
+      height_mm: 76.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2078
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3946
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.208x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.395x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: fan-2015-ebm-titanium-limb-salvage-prostheses.step
   stl: fan-2015-ebm-titanium-limb-salvage-prostheses.stl
   render: render.png
-section_suggestion: A 10 mm ring slice of the cup rim, flat.
+section_suggestion: the polar cap inside a 35.7 mm circle, 14.9 mm tall, fits D40 at full size
 field:
   field: medical-implants
   regulator: custom, ethics-approved case series

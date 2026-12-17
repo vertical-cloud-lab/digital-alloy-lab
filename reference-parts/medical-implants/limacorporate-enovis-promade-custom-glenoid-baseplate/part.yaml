@@ -1,7 +1,7 @@
 slug: limacorporate-enovis-promade-custom-glenoid-baseplate
 part: LimaCorporate (Enovis) ProMade custom glenoid baseplate, typical 28 mm with a posterior augment (EBM Ti-6Al-4V)
 catalog_id: limacorporate-enovis-promade-custom-glenoid-baseplate
-generated_utc: '2026-12-17T22:42:59Z'
+generated_utc: '2026-12-17T22:46:23Z'
 fidelity:
   grade: D
   reason: the baseplate is patient specific and no dimensions are published (S1); this is a typical part of its
@@ -129,7 +129,7 @@ files:
   step: limacorporate-enovis-promade-custom-glenoid-baseplate.step
   stl: limacorporate-enovis-promade-custom-glenoid-baseplate.stl
   render: render.png
-section_suggestion: the plate and augment with the peg cut off, 14.9 mm tall, fit D40 at full size
+section_suggestion: the plate and augment with the peg and boss cut off, 14 mm tall, fit D40 at full size
 field:
   field: medical-implants
   regulator: custom-made device

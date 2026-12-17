@@ -409,7 +409,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf) Tritan
 
 [<img src="stryker-tritanium-tl-curved-cage/render.png" width="640" alt="render of stryker-tritanium-tl-curved-cage">](stryker-tritanium-tl-curved-cage/RECONSTRUCTION.md)
 
-**Grade B** · Tritanium In-Growth Technology (Stryker's laser additive pro · Ti-6Al-4V · 33 × 14 × 10 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2018-01 [S2] · FDA 510(k) K173476 (2018-01) · [`stryker-tritanium-tl-curved-cage/`](stryker-tritanium-tl-curved-cage/RECONSTRUCTION.md)
+**Grade B** · Tritanium In-Growth Technology (Stryker's laser additive pro · Ti-6Al-4V · 31 × 12 × 10 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2018-01 [S2] · FDA 510(k) K173476 (2018-01) · [`stryker-tritanium-tl-curved-cage/`](stryker-tritanium-tl-curved-cage/RECONSTRUCTION.md)
 
 [<img src="stryker-tritanium-tl-curved-cage/lattice.png" width="480" alt="lattice of stryker-tritanium-tl-curved-cage">](stryker-tritanium-tl-curved-cage/RECONSTRUCTION.md)
 
@@ -419,7 +419,7 @@ Sources: [S1](https://www.stryker.com/content/dam/stryker/spine/products/tritani
 
 [<img src="stryker-tritanium-x-expandable-cage/render.png" width="640" alt="render of stryker-tritanium-x-expandable-cage">](stryker-tritanium-x-expandable-cage/RECONSTRUCTION.md)
 
-**Grade B** · Laser Rapid Manufacturing additive process (Tritanium In-Gro · Ti-6Al-4V · 34 × 16 × 8 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2019-07 [S1] · FDA 510(k) K183249 (2019-07); K200613 (2020-04) · [`stryker-tritanium-x-expandable-cage/`](stryker-tritanium-x-expandable-cage/RECONSTRUCTION.md)
+**Grade B** · Laser Rapid Manufacturing additive process (Tritanium In-Gro · Ti-6Al-4V · 32 × 14 × 8 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2019-07 [S1] · FDA 510(k) K183249 (2019-07); K200613 (2020-04) · [`stryker-tritanium-x-expandable-cage/`](stryker-tritanium-x-expandable-cage/RECONSTRUCTION.md)
 
 [<img src="stryker-tritanium-x-expandable-cage/lattice.png" width="480" alt="lattice of stryker-tritanium-x-expandable-cage">](stryker-tritanium-x-expandable-cage/RECONSTRUCTION.md)
 
@@ -529,7 +529,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171686.pdf) Choice
 
 [<img src="choicespine-tiger-shark/render.png" width="640" alt="render of choicespine-tiger-shark">](choicespine-tiger-shark/RECONSTRUCTION.md)
 
-**Grade D** · Electron Beam Melting (EBM) [S1] · Ti-6Al-4V ELI · 34 × 14 × 11 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2018-01 [S1] · FDA 510(k) K172816 (2018-01) · [`choicespine-tiger-shark/`](choicespine-tiger-shark/RECONSTRUCTION.md)
+**Grade D** · Electron Beam Melting (EBM) [S1] · Ti-6Al-4V ELI · 32 × 13 × 11 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2018-01 [S1] · FDA 510(k) K172816 (2018-01) · [`choicespine-tiger-shark/`](choicespine-tiger-shark/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf17/K172816.pdf) TiGer Shark System 510(k) summary · [S2](https://api.fda.gov/device/510k.json?search=k_number:%22K172816%22) openFDA 510(k) database record for K172816 (decision date, applicant, product code)
 
@@ -569,7 +569,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212075.pdf) ShurFi
 
 [<img src="restor3d-tidal-lumbar-interbody-fusion-system/render.png" width="640" alt="render of restor3d-tidal-lumbar-interbody-fusion-system">](restor3d-tidal-lumbar-interbody-fusion-system/RECONSTRUCTION.md)
 
-**Grade D** · additive manufacturing (process named only as additive in th · Ti-6Al-4V · 30 × 13 × 10 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2022-06 [S1] · FDA 510(k) K220523 (2022-06), K234087 (2024-01) · [`restor3d-tidal-lumbar-interbody-fusion-system/`](restor3d-tidal-lumbar-interbody-fusion-system/RECONSTRUCTION.md)
+**Grade D** · additive manufacturing (process named only as additive in th · Ti-6Al-4V · 28 × 12 × 10 mm · FT-1: full size on T3, D40 · status: production; FDA cleared 2022-06 [S1] · FDA 510(k) K220523 (2022-06), K234087 (2024-01) · [`restor3d-tidal-lumbar-interbody-fusion-system/`](restor3d-tidal-lumbar-interbody-fusion-system/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220523.pdf) restor3d TiDAL Lumbar Interbody Fusion Device 510(k) summary · [S2](https://www.accessdata.fda.gov/cdrh_docs/pdf23/K234087.pdf) restor3d TiDAL Lumbar Interbody Fusion System 510(k) summary
 
@@ -577,7 +577,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf22/K220523.pdf) restor
 
 [<img src="seaspine-waveform-interbody-family/render.png" width="640" alt="render of seaspine-waveform-interbody-family">](seaspine-waveform-interbody-family/RECONSTRUCTION.md)
 
-**Grade D** · additive manufacturing [S1] · Ti-6Al-4V ELI · 38 × 15 × 9 mm · FT-1: full size on T3 · status: production; FDA cleared 2020-09 [S2] · FDA 510(k) K201073 (2020-09); K201755 (2020-12); K210583 (2021-06) · [`seaspine-waveform-interbody-family/`](seaspine-waveform-interbody-family/RECONSTRUCTION.md)
+**Grade D** · additive manufacturing [S1] · Ti-6Al-4V ELI · 36 × 14 × 9 mm · FT-1: full size on T3 · status: production; FDA cleared 2020-09 [S2] · FDA 510(k) K201073 (2020-09); K201755 (2020-12); K210583 (2021-06) · [`seaspine-waveform-interbody-family/`](seaspine-waveform-interbody-family/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210583.pdf) WaveForm A Interbody System 510(k) summary · [S2](https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201073.pdf) WaveForm C Interbody System 510(k) summary · [S3](https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201755.pdf) WaveForm Lumbar Systems 510(k) summary · [S4](https://api.fda.gov/device/udi.json?search=brand_name:%22WaveForm%22&limit=100) GUDID device descriptions, WaveForm (openFDA UDI API) · [S5](https://api.fda.gov/device/510k.json?search=k_number:%22K201073%22) openFDA 510(k) database record for K201073 (decision date, applicant, product code)
 
@@ -855,7 +855,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253515.pdf) 510(k)
 
 [<img src="fan-2015-ebm-titanium-limb-salvage-prostheses/render.png" width="640" alt="render of fan-2015-ebm-titanium-limb-salvage-prostheses">](fan-2015-ebm-titanium-limb-salvage-prostheses/RECONSTRUCTION.md)
 
-**Grade D** · EBM (electron beam melting) [S1] · Ti-6Al-4V · 74 × 114 × 72 mm · FT-1: 0.21x on D40 · status: in service; published 2015-11 [S1] · custom, ethics-approved case series · [`fan-2015-ebm-titanium-limb-salvage-prostheses/`](fan-2015-ebm-titanium-limb-salvage-prostheses/RECONSTRUCTION.md)
+**Grade D** · EBM (electron beam melting) [S1] · Ti-6Al-4V · 76 × 132 × 28 mm · FT-1: 0.39x on T3 · status: in service; published 2015-11 [S1] · custom, ethics-approved case series · [`fan-2015-ebm-titanium-limb-salvage-prostheses/`](fan-2015-ebm-titanium-limb-salvage-prostheses/RECONSTRUCTION.md)
 
 Sources: [S1](https://pmc.ncbi.nlm.nih.gov/articles/PMC4632365/) Implantation of customized 3-D printed titanium prosthesis in limb salvage surgery: a case
 

@@ -29,10 +29,10 @@ Chamfered cylinder with a central nail hole, axial graft channels and radial win
 | `nail_hole` | 12 mm | est.: clearance hole for the TTC nail (S1 states the hole, not its size) | +-2 |
 | `chamfer` | 1.5 mm | est.: edge chamfer | +-1 |
 | `n_channels` | 6 count | est.: axial graft channels around the nail hole | +-3 |
-| `channel_d` | 6 mm | est. | +-2 |
+| `channel_d` | 5 mm | est. | +-2 |
 | `channel_r` | 13.5 mm | est.: radius of the channel circle | +-3 |
 | `n_windows` | 6 count | est.: radial windows for graft packing | +-3 |
-| `window_w` | 6 mm | est. | +-2 |
+| `window_w` | 5 mm | est.: leaves a 1.75 mm web beside the graft channels | +-2 |
 | `window_h` | 12 mm | est. | +-4 |
 
 ## What the evidence pins down
@@ -52,7 +52,7 @@ Chamfered cylinder with a central nail hole, axial graft channels and radial win
 
 ## Model and FT-1
 
-- Bounding box 40.0 × 40.0 × 30.0 mm, volume 23.5 cm³ (103.9 g in Ti-6Al-4V by handbook density; 62.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 40.0 × 40.0 × 30.0 mm, volume 25.9 cm³ (114.5 g in Ti-6Al-4V by handbook density; 69.0 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.5x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.367 (up axis z, height 30.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.5 (up axis z, height 30.0 mm)

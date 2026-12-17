@@ -41,7 +41,9 @@ def flange(R, az, tilt, length, width, t, holes, hole_d, base=3.0):
 shell = medlib.acetabular_shell(D["od"], D["wall"], n_holes=0, apex_hole_d=0)
 R = D["od"] / 2
 shape = shell
-for az, tilt, ln, w, nh in [(90, 55, D["il_len"], D["il_w"], 4), (-90, -25, D["is_len"], 22, 3), (180, 30, D["pu_len"], 18, 2)]:
+# est.: all three flanges slope back from the opening plane (toward the dome) to lie on the remaining bone, as on the
+# custom triflange cups in this catalog; the iliac flange is the longest
+for az, tilt, ln, w, nh in [(90, -25, D["il_len"], D["il_w"], 4), (-90, -25, D["is_len"], 22, 3), (180, -20, D["pu_len"], 18, 2)]:
     shape = shape.union(flange(R, az, tilt, ln, w, D["fl_t"], nh, D["hole_d"]))
 part = Part(
     slug=SLUG, name="Fan 2015 EBM titanium pelvic prosthesis (generic cup with iliac, ischial and pubic flanges)",
@@ -53,8 +55,8 @@ part = Part(
     still_guessed=["all dimensions and flange layout; the clavicle and scapula cases are not drawn; porous contact areas not modeled"],
     min_wall=3.0, min_hole=5.0, section_axis="y",
     method="Hemispherical cup from medlib.acetabular_shell plus three flat screw-hole flanges tilted from the rim.",
-    print_note="About 52 mm cup plus flanges, taller than FT-1: print at 0.2 scale, or a 10 mm slice of the cup ring flat.",
-    section_suggestion="A 10 mm ring slice of the cup rim, flat.",
+    print_note="About 52 mm cup plus flanges, larger than FT-1: print the polar cap at full size (`print/pole-cap-36mm.stl`), or the whole part at about 0.3 scale.",
+    section_suggestion="the polar cap inside a 35.7 mm circle, 14.9 mm tall, fits D40 at full size",
     role="Replaces the resected hemipelvis and hip socket after sarcoma resection; the flanges are screwed to the remaining ilium, ischium, pubis or sacrum and a liner and femoral head sit in the cup.",
     view=(1, -1.3, 0.9),
 )

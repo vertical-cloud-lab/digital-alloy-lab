@@ -1,7 +1,7 @@
 slug: seaspine-waveform-interbody-family
 part: SeaSpine WaveForm TA curved cage, 36 x 11 mm, 9 mm, 8 deg (AM Ti-6Al-4V ELI)
 catalog_id: seaspine-waveform-interbody-family
-generated_utc: '2026-12-17T22:20:56Z'
+generated_utc: '2026-12-17T22:49:40Z'
 fidelity:
   grade: D
   reason: only the GUDID string numbers (order uncertain) and a plausible curved shape; no drawing
@@ -99,36 +99,36 @@ still_guessed:
 - window
 model:
   bbox_mm:
-  - 38.0
-  - 15.0
-  - 9.0
-  volume_mm3: 1951.6
+  - 35.99
+  - 14.063
+  - 8.866
+  volume_mm3: 1669.3
   valid_solid: true
-  mass_g_in_original_material: 8.6
-  mass_g_in_AlSi10Mg: 5.2
-  stl_triangles: 2256
+  mass_g_in_original_material: 7.4
+  mass_g_in_AlSi10Mg: 4.5
+  stl_triangles: 2356
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.2222
+      scale: 1.2407
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 38.0
-      - 15.0
-      height_mm: 9.0
+      - 35.99
+      - 14.06
+      height_mm: 8.87
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.9267
-      up_axis: y
-      footprint_dia_mm: 38.63
-      height_mm: 15.0
+      scale: 0.9947
+      up_axis: z
+      footprint_dia_mm: 35.99
+      height_mm: 8.87
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.5384
-      up_axis: y
-      footprint_dia_mm: 38.63
-      height_mm: 15.0
+      scale: 0.5779
+      up_axis: z
+      footprint_dia_mm: 35.99
+      height_mm: 8.87
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

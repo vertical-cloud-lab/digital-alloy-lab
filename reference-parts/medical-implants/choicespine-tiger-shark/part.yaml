@@ -1,7 +1,7 @@
 slug: choicespine-tiger-shark
 part: ChoiceSpine TiGer Shark cage, typical size (EBM Ti-6Al-4V ELI)
 catalog_id: choicespine-tiger-shark
-generated_utc: '2026-12-17T22:23:50Z'
+generated_utc: '2026-12-17T22:49:32Z'
 fidelity:
   grade: D
   reason: no size stated; typical envelope
@@ -76,36 +76,36 @@ still_guessed:
 - whether it is curved or straight
 model:
   bbox_mm:
-  - 34.0
-  - 13.974
-  - 11.0
-  volume_mm3: 2505.6
+  - 31.989
+  - 12.664
+  - 10.901
+  volume_mm3: 2134.9
   valid_solid: true
-  mass_g_in_original_material: 11.1
-  mass_g_in_AlSi10Mg: 6.7
-  stl_triangles: 2136
+  mass_g_in_original_material: 9.5
+  mass_g_in_AlSi10Mg: 5.7
+  stl_triangles: 2184
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.0
+      scale: 1.0091
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 34.0
-      - 13.97
-      height_mm: 11.0
+      - 31.99
+      - 12.66
+      height_mm: 10.9
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.0341
+      scale: 1.1191
       up_axis: z
-      footprint_dia_mm: 34.62
-      height_mm: 11.0
+      footprint_dia_mm: 31.99
+      height_mm: 10.9
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.6008
+      scale: 0.6502
       up_axis: z
-      footprint_dia_mm: 34.62
-      height_mm: 11.0
+      footprint_dia_mm: 31.99
+      height_mm: 10.9
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

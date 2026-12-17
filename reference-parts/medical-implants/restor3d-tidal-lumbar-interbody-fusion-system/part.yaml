@@ -1,7 +1,7 @@
 slug: restor3d-tidal-lumbar-interbody-fusion-system
 part: restor3d TiDAL lumbar interbody cage, typical curved TLIF size 28 x 10 x 10 mm (AM Ti-6Al-4V, K220523 / K234087)
 catalog_id: restor3d-tidal-lumbar-interbody-fusion-system
-generated_utc: '2026-12-17T22:41:02Z'
+generated_utc: '2026-12-17T22:47:34Z'
 fidelity:
   grade: D
   reason: the summaries give the features (windows, endplate lattices, teeth) but no sizes; the curved TLIF envelope
@@ -31,7 +31,7 @@ dimensions:
   chord:
     value: 28.0
     unit: mm
-    source: 'est.: typical TLIF cage length (outer chord); no sizes in S1 or S2'
+    source: 'est.: typical TLIF cage length (overall, end cap to end cap); no sizes in S1 or S2'
     uncertainty: +-6
   W:
     value: 10.0
@@ -93,7 +93,6 @@ plausible_features:
 - two graft windows and a lateral window
 - transverse teeth
 - endplate lattices drawn solid
-- the ends of the curve are trimmed flat by the cage-height slab (a simplification of medlib's banana family)
 pins_down:
 - lumbar cage with large central graft windows, endplate lattices and teeth (S1)
 - Ti-6Al-4V per ASTM F2924, additive (S1, S2)
@@ -105,14 +104,14 @@ still_guessed:
 - inserter interface
 model:
   bbox_mm:
-  - 30.0
-  - 13.299
+  - 27.967
+  - 12.01
   - 10.0
-  volume_mm3: 2115.1
+  volume_mm3: 1716.5
   valid_solid: true
-  mass_g_in_original_material: 9.4
-  mass_g_in_AlSi10Mg: 5.6
-  stl_triangles: 2520
+  mass_g_in_original_material: 7.6
+  mass_g_in_AlSi10Mg: 4.6
+  stl_triangles: 2536
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -120,20 +119,20 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 30.0
-      - 13.3
+      - 27.97
+      - 12.01
       height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.1648
+      scale: 1.2801
       up_axis: z
-      footprint_dia_mm: 30.74
+      footprint_dia_mm: 27.97
       height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.6767
+      scale: 0.7437
       up_axis: z
-      footprint_dia_mm: 30.74
+      footprint_dia_mm: 27.97
       height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0

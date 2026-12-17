@@ -75,3 +75,20 @@ Hemispherical shell (medlib.acetabular_shell), with the wings and hook made as s
 ## Printing it on FT-1
 
 The cup-cage does not fit FT-1 at full size. Print the polar cap as a full-size section (the dome inside a 35.7 mm circle and 14.9 mm tall, D40), one wing with its screw hole and the adjoining rim as an 11 mm piece on T3, and the lattice coupon (`print/lattice-coupon.stl`).
+
+## Regulatory route
+
+- Regulator: CE (Europe); no US 510(k) found
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **hexagonal** (Lima's Trabecular Titanium is a regular cell structure built from hexagonal cells; a hexagonal cell stands in for it, as for the Delta TT cup in this field)
+- Sourced pore um: 640 (S1 review: mean pore size of the Trabecular Titanium family (about 640 um); not measured on this product)
+- Sourced porosity pct: 65 (S1 review: Trabecular Titanium family porosity (about 65 %); not measured on this product)
+- Modeled: cell 1.04 x 1.79 x 1.04 mm, strut 0.381 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 65.6 %, pore size 640 um (mean local thickness), largest sphere 816 um, mean void intercept 656 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.381 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.64 mm full size: near FT-1's resolution (< 0.8 mm, est.)

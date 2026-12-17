@@ -27,10 +27,10 @@ d = {
     "nail_hole": Dim(12.0, "est.: clearance hole for the TTC nail (S1 states the hole, not its size)", "+-2"),
     "chamfer": Dim(1.5, "est.: edge chamfer", "+-1"),
     "n_channels": Dim(6, "est.: axial graft channels around the nail hole", "+-3", unit="count"),
-    "channel_d": Dim(6.0, "est.", "+-2"),
+    "channel_d": Dim(5.0, "est.", "+-2"),
     "channel_r": Dim(13.5, "est.: radius of the channel circle", "+-3"),
     "n_windows": Dim(6, "est.: radial windows for graft packing", "+-3", unit="count"),
-    "window_w": Dim(6.0, "est.", "+-2"),
+    "window_w": Dim(5.0, "est.: leaves a 1.75 mm web beside the graft channels", "+-2"),
     "window_h": Dim(12.0, "est.", "+-4"),
 }
 D = {k: float(v.value) for k, v in d.items()}
@@ -61,7 +61,7 @@ part = Part(
     pins_down=["porous Ti-6Al-4V cage with a central clearance hole for a TTC nail (S1)"],
     still_guessed=["shape (S1: varying shapes), diameter and height", "nail hole size", "porous structure",
                    "graft openings"],
-    min_wall=2.0, min_hole=6.0, section_axis="y",
+    min_wall=1.75, min_hole=5.0, section_axis="y",
     method="Chamfered cylinder with a central nail hole, axial graft channels and radial windows to the nail hole "
            "(plain CadQuery).",
     print_note="The cage does not fit FT-1 at full size (40 x 30 mm). Print an 11 mm slab through its middle at full "

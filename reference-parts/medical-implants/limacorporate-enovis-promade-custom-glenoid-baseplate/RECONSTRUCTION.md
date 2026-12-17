@@ -60,11 +60,11 @@ Disc with a lateral boss, a tapered central peg and a wedge augment (the disc's 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.682 (up axis z, height 21.99 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.682 (up axis z, height 21.99 mm)
 - Fine features: none flagged
-- Full-size section that fits: the plate and augment with the peg cut off, 14.9 mm tall, fit D40 at full size
+- Full-size section that fits: the plate and augment with the peg and boss cut off, 14 mm tall, fit D40 at full size
 
 ## Printing it on FT-1
 
-The baseplate does not fit FT-1 at full size (the peg makes it 32 mm tall). Print the plate and augment without the peg, 14.9 mm tall, at full size on D40 (28 mm across).
+The baseplate does not fit FT-1 at full size (the peg and boss make it 22 mm tall). Print the plate and augment with the peg and boss cut off, 14 mm tall and 28 mm across, at full size on D40.
 
 ## Regulatory route
 

@@ -24,7 +24,7 @@ S = medlib.sources_from_catalog(SLUG, used_for={
           "sterilization testing",
 })
 d = {
-    "chord": Dim(28.0, "est.: typical TLIF cage length (outer chord); no sizes in S1 or S2", "+-6"),
+    "chord": Dim(28.0, "est.: typical TLIF cage length (overall, end cap to end cap); no sizes in S1 or S2", "+-6"),
     "W": Dim(10.0, "est.: typical TLIF cage width", "+-2"),
     "H": Dim(10.0, "est.: typical lumbar cage height (heights not in S1 or S2)", "+-3"),
     "lordosis": Dim(0.0, "est.: drawn without lordosis (TLIF cages are commonly 0-5 deg)", "+-5", unit="deg"),
@@ -68,8 +68,7 @@ part = Part(
                  "envelope is a typical part of its class",
     sources=S, dims=d,
     plausible=["curved TLIF footprint and all sizes", "two graft windows and a lateral window", "transverse teeth",
-               "endplate lattices drawn solid", "the ends of the curve are trimmed flat by the cage-height slab "
-               "(a simplification of medlib's banana family)"],
+               "endplate lattices drawn solid"],
     pins_down=["lumbar cage with large central graft windows, endplate lattices and teeth (S1)",
                "Ti-6Al-4V per ASTM F2924, additive (S1, S2)"],
     still_guessed=["which footprint and size to show (PLIF, TLIF, ALIF, OLIF and LLIF versions exist)",

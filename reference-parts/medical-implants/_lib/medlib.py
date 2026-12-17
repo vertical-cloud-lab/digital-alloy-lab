@@ -163,10 +163,11 @@ def outline_solid(kind, L, W, H, **kw):
 
 
 def banana_solid(chord, W, H, sweep_deg=None, radius=None):
-    """TLIF 'banana': an arc band of width W whose outer chord is `chord`, with round ends, extruded H."""
+    """TLIF 'banana': an arc band of width W with round ends, extruded H; its overall length (end cap to end cap,
+    along x) is `chord`, which is how makers state a curved cage's length."""
     if radius is None:
         radius = chord * 0.75
-    half = math.asin(min(0.999, chord / 2 / (radius + W / 2)))
+    half = math.asin(max(0.05, min(0.999, (chord / 2 - W / 2) / radius)))
     sweep = math.degrees(2 * half) if sweep_deg is None else sweep_deg
     ro, ri = radius + W / 2, radius - W / 2
     a0, a1 = math.radians(90 - sweep / 2), math.radians(90 + sweep / 2)

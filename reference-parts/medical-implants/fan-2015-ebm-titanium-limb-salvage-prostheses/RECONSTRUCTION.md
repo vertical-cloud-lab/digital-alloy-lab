@@ -46,17 +46,17 @@ Hemispherical cup from medlib.acetabular_shell plus three flat screw-hole flange
 
 ## Model and FT-1
 
-- Bounding box 74.2 × 114.5 × 72.2 mm, volume 25.6 cm³ (113.5 g in Ti-6Al-4V by handbook density; 68.4 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.208x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.152 (up axis z, height 72.2 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.208 (up axis z, height 72.2 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 72.2 mm)
+- Bounding box 76.0 × 132.0 × 27.9 mm, volume 25.4 cm³ (112.6 g in Ti-6Al-4V by handbook density; 67.9 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.395x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.395 (up axis z, height 27.88 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.269 (up axis z, height 27.88 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.157 (up axis x, height 76.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: A 10 mm ring slice of the cup rim, flat.
+- Full-size section that fits: the polar cap inside a 35.7 mm circle, 14.9 mm tall, fits D40 at full size
 
 ## Printing it on FT-1
 
-About 52 mm cup plus flanges, taller than FT-1: print at 0.2 scale, or a 10 mm slice of the cup ring flat.
+About 52 mm cup plus flanges, larger than FT-1: print the polar cap at full size (`print/pole-cap-36mm.stl`), or the whole part at about 0.3 scale.
 
 ## Regulatory route
 

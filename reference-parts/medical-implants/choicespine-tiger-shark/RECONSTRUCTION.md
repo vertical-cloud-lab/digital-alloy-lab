@@ -48,11 +48,11 @@ Banana outline extruded and cut by the lordotic wedge; window and teeth.
 
 ## Model and FT-1
 
-- Bounding box 34.0 × 14.0 × 11.0 mm, volume 2.5 cm³ (11.1 g in Ti-6Al-4V ELI by handbook density; 6.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 32.0 × 12.7 × 10.9 mm, volume 2.1 cm³ (9.5 g in Ti-6Al-4V ELI by handbook density; 5.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 1 (up axis z, height 11.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.03 (up axis z, height 11.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.601 (up axis z, height 11.0 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.01 (up axis z, height 10.9 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.12 (up axis z, height 10.9 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.65 (up axis z, height 10.9 mm)
 - Fine features: none flagged
 
 ## Printing it on FT-1
