@@ -1,7 +1,7 @@
 # Edison runs behind `market/` (issue 570)
 
-Eight literature queries (`LITERATURE_HIGH`, submitted 2026-12-17T21:40:30Z) and one analysis of the market table
-(`ANALYSIS`, submitted 2026-12-17T22:04:35Z). E-mail addresses and phone numbers are removed from everything saved
+Eight literature queries (`LITERATURE_HIGH`, submitted 2026-12-17T21:40:30Z) and two analyses of the market table
+(`ANALYSIS`; the first submitted 2026-12-17T22:04:35Z). E-mail addresses and phone numbers are removed from everything saved
 (`scripts/edison_redact.py`). How the answers were used is in [`../README.md`](../README.md#edison).
 
 | Query | Topic | Task id | Answer | Metadata | Trajectory | Tables Edison wrote |
@@ -20,6 +20,8 @@ Eight literature queries (`LITERATURE_HIGH`, submitted 2026-12-17T21:40:30Z) and
 [`analysis/files/`](analysis/files/): the notebook, the audit tables, its `reproduce.py`, the Monte Carlo figure, and the
 exact CSVs it read (`input_part_volumes.csv`, `input_sources.csv`). The zip it also wrote held the same eight files and
 is not kept twice. `reproduce.py` was not run here; [`../sensitivity.py`](../sensitivity.py) redoes the Monte Carlo.
+
+**Re-audit of the final CSV** (task `5d726f5e-f3fc-491f-9abd-d2b9fe1dcb7c`, input at commit `85100d91`): [answer](analysis_v2/analysis.md), [metadata](analysis_v2/analysis.json), [trajectory](analysis_v2/analysis_trajectory.json), [file index](analysis_v2/files_index.json) and the files it wrote in [`analysis_v2/files/`](analysis_v2/files/) (audit tables, notebook). Run with `EDISON_ANALYSIS_RUN=v2`.
 
 **Not saved:** each literature task also stored a `pqa:docs` pickle of about 60 MB. That is PaperQA's index of the papers
 it read, with their full text. It is listed in [`artifacts/index.json`](artifacts/index.json) but not committed: the text

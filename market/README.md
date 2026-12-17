@@ -27,7 +27,7 @@ animations), [#572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issu
 | [`parts_data.py`](parts_data.py), [`market_data.py`](market_data.py) | The typed-in numbers and their sources (edit these, not the CSVs) |
 | [`plot_summary.py`](plot_summary.py), [`figures/`](figures/) | The two charts below |
 | [`sensitivity.py`](sensitivity.py), [`sensitivity.csv`](sensitivity.csv) | Monte Carlo ranges (P10, P50, P90) of annual spend and of the value of a faster qualification, and which input moves each value most |
-| [`edison/`](edison/) | The eight Edison literature queries and the Edison analysis of the CSV: scripts, task ids, answers, metadata and full trajectories |
+| [`edison/`](edison/) | The eight Edison literature queries and the two Edison audits of the CSV: scripts, task ids, answers, metadata, full trajectories and every file Edison wrote |
 
 Rebuild with `python market/build_part_volumes.py && python market/plot_summary.py && python market/sensitivity.py`.
 
@@ -293,8 +293,9 @@ the per-part values of a faster campaign.
 ## Edison
 
 Eight Edison literature queries (`LITERATURE_HIGH`, submitted 2026-12-17 21:40 UTC) covered each part's market and
-three cross-cutting topics: aircraft sustainment, non-aerospace buyers, and the value of faster qualification. One
-Edison analysis task checked the arithmetic of `part_volumes.csv` and ran a sensitivity analysis. The answers, task
+three cross-cutting topics: aircraft sustainment, non-aerospace buyers, and the value of faster qualification. Two
+Edison analysis tasks checked `part_volumes.csv`. The first checked the arithmetic and ran a sensitivity analysis. The
+second re-checked the final version. The answers, task
 ids, metadata and full trajectories are in [`edison/`](edison/), with e-mail addresses and phone numbers removed.
 Edison figures were checked against primary sources before use, and some were wrong. For example, the P4 answer gave
 A350 deliveries of 68 (2023) and 84 (2024), where Airbus reports 64 and 57.
@@ -384,6 +385,16 @@ Two things follow for thread 5:
   yearly benefit matters most. P5's value also rests on its benefit: conventional stock that printing on demand
   would no longer need, valued at the conventional price.
 <!-- edison:end -->
+
+**The re-audit of the final CSV** is task `5d726f5e`, on commit `85100d91`; see
+[`edison/analysis_v2/`](edison/analysis_v2/). It found:
+
+- no mismatch beyond rounding in any of the 36 derived values on the total rows;
+- all 18 segment sums equal to their totals;
+- all 133 source keys present in `sources.csv`.
+
+It flagged only rounding in the prose: P3's conventional price is rounded to $100, P4's to $10, and some benefits are
+written to two significant figures.
 
 ## Open questions
 

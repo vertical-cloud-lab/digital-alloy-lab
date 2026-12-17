@@ -1,0 +1,9 @@
+{
+  "submitted_utc": "2026-12-17T22:39:49Z",
+  "task_id": "5d726f5e-f3fc-491f-9abd-d2b9fe1dcb7c",
+  "uploaded": [
+    "part_volumes.csv",
+    "sources.csv"
+  ],
+  "input_commit": "85100d91"
+}
