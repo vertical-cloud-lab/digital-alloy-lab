@@ -10,6 +10,11 @@ draw_phb.py, so the drawing and the netlist can't disagree.
 Domains: L is the logic domain (the Pico 2, on the Pi's ground through USB); F24, F12 and F48 are the 24 V, 12 V and
 48 V field domains. A part in one domain has every pin there; a barrier part (the isolated DC-DC, the ISO1212s, the
 ISO7741 and the ACS724s) names the domain of each pin. The check fails if any net touches two domains.
+
+Revised 2026-12-17 after an independent review against the datasheets (README.md, "Review fixes"): a regulated 9-36 V
+isolated supply in place of the unregulated B2405S; a 24 mA single-ended driver for the CL42T's 5 V inputs in place of
+the AM26C31; series resistors and 7 V-tolerant inputs against back-powering from USB; a 1 kOhm pull-down that keeps
+the watchdog armed; the DRV8876's fixed off-time mode; LED4 behind its fuse.
 """
 from __future__ import annotations
 
@@ -50,11 +55,16 @@ two("F1", "0.5 A", "0451.500MRL", S1, F24, "+24V_IN", "+24V_F", kind="f")
 two("D3", "SMBJ33A", "SMBJ33A", S1, F24, "0V_24", "+24V_F", kind="tvs")
 two("D1", "SS34", "SS34", S1, F24, "+24V_F", "+24V", kind="d")
 two("C1", "4.7 µF 50 V", "", S1, F24, "+24V", "0V_24", kind="c")
+# Mornsun's typical application puts 100 uF on the input; an electrolytic's ESR also damps a hot plug's ringing
+two("C27", "100 µF 50 V electrolytic", "", S1, F24, "+24V", "0V_24", kind="c")
 two("R1", "10 kΩ", "", S1, F24, "+24V", "LED24_A")
 two("LED1", "green", "", S1, F24, "LED24_A", "0V_24", kind="led")
-part("U11", "B2405S-2WR3", "B2405S-2WR3", S1, None, [
-    (1, "VIN", "+24V", F24), (2, "GND", "0V_24", F24), (4, "0V", "GND_L", L), (6, "+VO", "+5V_ISO", L)])
-two("C2", "10 µF 10 V", "", S1, L, "+5V_ISO", "GND_L", kind="c")
+# URB2405S-6WR3: regulated, 9-36 V in (40 V max, 50 V for 1 s), 5 V +/-1.5 % at 5-100 % load, 1.6 kV; SIP-8 with
+# pin 4 absent; Ctrl open = on; the NC pins are "to be isolated from circuitry"
+part("U11", "URB2405S-6WR3", "URB2405S-6WR3", S1, None, [
+    (1, "GND", "0V_24", F24), (2, "VIN", "+24V", F24), (3, "CTRL", "NC_U11_CTRL", F24),
+    (5, "NC", "NC_U11_5", L), (6, "+VO", "+5V_ISO", L), (7, "0V", "GND_L", L), (8, "NC", "NC_U11_8", L)])
+two("C2", "22 µF 16 V", "", S1, L, "+5V_ISO", "GND_L", kind="c")
 two("D2", "B5819W", "B5819W", S1, L, "+5V_ISO", "VSYS", kind="d")
 two("R2", "1 kΩ", "", S1, L, "+5V_ISO", "LED5_A")
 two("LED2", "green", "", S1, L, "LED5_A", "GND_L", kind="led")
@@ -76,7 +86,7 @@ two("F2", "3 A", "0451003.MRL", S1, F48, "+48V_IN", "+48V_F2", kind="f")
 two("F5", "3 A", "0451003.MRL", S1, F48, "+48V_IN", "+48V_F5", kind="f")
 two("D5", "SMBJ58A", "SMBJ58A-13-F", S1, F48, "0V_48", "+48V_F2", kind="tvs")
 two("D6", "SMBJ58A", "SMBJ58A-13-F", S1, F48, "0V_48", "+48V_F5", kind="tvs")
-two("R6", "47 kΩ", "", S1, F48, "+48V_IN", "LED48_A")
+two("R6", "47 kΩ", "", S1, F48, "+48V_F2", "LED48_A")   # behind F2 and D5, so a reversed supply can't reach it
 two("LED4", "green", "", S1, F48, "LED48_A", "0V_48", kind="led")
 part("J6", "48 V out to the CL42T", "KF2EDGR-5.08-2P", S1, F48, [(1, "1", "+48V_CL"), (2, "2", "0V_48")], kind="conn")
 part("J7", "48 V out to the recoater", "KF2EDGR-5.08-2P", S1, F48, [(1, "1", "+48V_RC"), (2, "2", "0V_48")],
@@ -108,15 +118,25 @@ part("U10", "TPS3823-33", "TPS3823-33DBVR", S2, L,
      [(1, "~RESET", "RUN_N"), (2, "GND", "GND_L"), (3, "~MR", "+3V3_L"), (4, "WDI", "WDI"), (5, "VDD", "+3V3_L")])
 two("C8", "100 nF", "", S2, L, "+3V3_L", "GND_L", kind="c")
 part("JP1", "watchdog on (shunt)", "2-pin header", S2, L, [(1, "1", "WDI_PICO"), (2, "2", "WDI")], kind="conn")
-part("U2", "AM26C31", "AM26C31IDR", S2, L, [
-    (1, "1A", "STEP"), (2, "1Y", "PUL_P"), (3, "1Z", "PUL_N"), (4, "G", "OUT_EN"), (5, "2Z", "DIR_N"), (6, "2Y", "DIR_P"),
-    (7, "2A", "DIR"), (8, "GND", "GND_L"), (9, "3A", "ENA"), (10, "3Y", "ENA_P"), (11, "3Z", "ENA_N"),
-    (12, "~G", "+5V_ISO"), (13, "4Z", "NC_U2_4Z"), (14, "4Y", "NC_U2_4Y"), (15, "4A", "GND_L"), (16, "VCC", "+5V_ISO")])
+# TI: a floating WDI disables the watchdog, and the RP2350's own pull-down is too weak to count; 1 kOhm to ground keeps
+# it armed while GP22 is an input (reset, boot, BOOTSEL), so only pulling JP1 turns it off
+two("R33", "1 kΩ", "", S2, L, "WDI_PICO", "GND_L")
+# SN74ACT126 (BQA): 24 mA outputs (VOH 3.7 V minimum at 24 mA, 4.5 V supply) into the CL42T's 5 V inputs, which want
+# 3.5-5 V at 7-16 mA; single-ended, with each minus pin on GND_L (the CL42T's optos are the isolation). The outputs are
+# high-Z while OUT_EN is low (active-high OE, R7 pull-down). 1 kOhm in series on each data input limits what a GPIO
+# can feed into the unpowered 5 V rail through the input clamps when only USB is connected.
+part("U2", "SN74ACT126", "SN74ACT126BQAR", S2, L, [
+    (1, "1OE", "OUT_EN"), (2, "1A", "STEP_B"), (3, "1Y", "PUL_P"), (4, "2OE", "OUT_EN"), (5, "2A", "DIR_B"),
+    (6, "2Y", "DIR_P"), (7, "GND", "GND_L"), (8, "3Y", "ENA_P"), (9, "3A", "ENA_B"), (10, "3OE", "OUT_EN"),
+    (11, "4Y", "NC_U2_4Y"), (12, "4A", "GND_L"), (13, "4OE", "GND_L"), (14, "VCC", "+5V_ISO"), ("", "PAD", "GND_L")])
 two("C9", "100 nF", "", S2, L, "+5V_ISO", "GND_L", kind="c")
 two("R7", "4.7 kΩ", "", S2, L, "OUT_EN", "GND_L")
+two("R34", "1 kΩ", "", S2, L, "STEP", "STEP_B")
+two("R35", "1 kΩ", "", S2, L, "DIR", "DIR_B")
+two("R36", "1 kΩ", "", S2, L, "ENA", "ENA_B")
 part("J8", "CL42T: PUL, DIR, ENA", "KF2EDGR-3.81-6P", S2, L, [
-    (1, "PUL+", "PUL_P"), (2, "PUL-", "PUL_N"), (3, "DIR+", "DIR_P"), (4, "DIR-", "DIR_N"), (5, "ENA+", "ENA_P"),
-    (6, "ENA-", "ENA_N")], kind="conn")
+    (1, "PUL+", "PUL_P"), (2, "PUL-", "GND_L"), (3, "DIR+", "DIR_P"), (4, "DIR-", "GND_L"), (5, "ENA+", "ENA_P"),
+    (6, "ENA-", "GND_L")], kind="conn")
 part("J9", "CL42T: ALM, BRK, COM-", "KF2EDGR-3.81-3P", S2, L,
      [(1, "ALM", "ALM_IN"), (2, "BRK", "BRK_IN"), (3, "COM-", "GND_L")], kind="conn")
 two("R8", "4.7 kΩ", "", S2, L, "+3V3_L", "ALM_IN")
@@ -124,11 +144,14 @@ two("R9", "4.7 kΩ", "", S2, L, "+3V3_L", "BRK_IN")
 part("U5", "SN74LVC2G17", "SN74LVC2G17DBVR", S2, L,
      [(1, "1A", "ALM_IN"), (2, "GND", "GND_L"), (3, "2A", "BRK_IN"), (4, "2Y", "BRK"), (5, "VCC", "+3V3_L"), (6, "1Y", "ALM")])
 two("C10", "100 nF", "", S2, L, "+3V3_L", "GND_L", kind="c")
-part("U3", "74HCT125", "74HCT125PW,118", S2, L, [
-    (1, "~1OE", "GND_L"), (2, "1A", "SSI_CSN"), (3, "1Y", "CSN_5V_R"), (4, "~2OE", "GND_L"), (5, "2A", "SSI_CLK"),
-    (6, "2Y", "CLK_5V_R"), (7, "GND", "GND_L"), (8, "3Y", "NC_U3_3Y"), (9, "3A", "GND_L"), (10, "~3OE", "+5V_ISO"),
-    (11, "4Y", "NC_U3_4Y"), (12, "4A", "GND_L"), (13, "~4OE", "+5V_ISO"), (14, "VCC", "+5V_ISO")])
+# SN74AHCT126: TTL inputs rated to 7 V at any supply (no clamp to VCC), so GP2/GP3 can't back-power the 5 V rail
+part("U3", "SN74AHCT126", "SN74AHCT126PWR", S2, L, [
+    (1, "1OE", "+5V_ISO"), (2, "1A", "SSI_CSN"), (3, "1Y", "CSN_5V_R"), (4, "2OE", "+5V_ISO"), (5, "2A", "SSI_CLK"),
+    (6, "2Y", "CLK_5V_R"), (7, "GND", "GND_L"), (8, "3Y", "NC_U3_3Y"), (9, "3A", "GND_L"), (10, "3OE", "GND_L"),
+    (11, "4Y", "NC_U3_4Y"), (12, "4A", "GND_L"), (13, "4OE", "GND_L"), (14, "VCC", "+5V_ISO")])
 two("C11", "100 nF", "", S2, L, "+5V_ISO", "GND_L", kind="c")
+two("R37", "10 kΩ", "", S2, L, "+3V3_L", "SSI_CSN")   # CSn idles high (AS5311 deselected) while the Pico boots
+two("R38", "10 kΩ", "", S2, L, "+3V3_L", "SSI_CLK")   # CLK idles high, as the AS5311 needs when CSn falls
 two("R10", "33 Ω", "", S2, L, "CSN_5V_R", "CSN_5V")
 two("R11", "33 Ω", "", S2, L, "CLK_5V_R", "CLK_5V")
 part("U4", "SN74LVC2G17", "SN74LVC2G17DBVR", S2, L,
@@ -149,7 +172,9 @@ part("J12", "debug (hand-fit, 2.54 mm)", "1x6 pin header", S2, L, [
 
 # ---------------------------------------------------------------- sheet 3: the field I/O across the barrier
 S3 = "3 field"
-part("J11", "prox switches (24 V)", "KF2EDGR-3.81-8P", S3, F24, [
+# HOME is normally open (DW-AS-623-M8-001); OT_LOW and OT_HIGH are normally closed (DW-AS-624-M8-001), so a cut cable
+# or an unplugged J11 reads as tripped, not clear
+part("J11", "prox switches (24 V; over-travel NC)", "KF2EDGR-3.81-8P", S3, F24, [
     (1, "+24V", "+24V_PROX"), (2, "0V", "0V_24"), (3, "HOME", "HOME_24"), (4, "OT_LOW", "OT_LOW_24"),
     (5, "OT_HIGH", "OT_HIGH_24"), (6, "SPARE", "SPARE_24"), (7, "+24V", "+24V_PROX"), (8, "0V", "0V_24")], kind="conn")
 two("F4", "PTC 0.2 A", "mSMD020-60V", S3, F24, "+24V", "+24V_PROX", kind="f")
@@ -183,10 +208,11 @@ two("R27", "10 kΩ", "", S3, L, "+3V3_L", "VIB_NSLEEP_L")
 two("R28", "10 kΩ", "", S3, F12, "+3V3_12", "VIB_NFAULT")
 part("U8", "DRV8876", "DRV8876PWPR", S3, F12, [
     (1, "EN/IN1", "VIB_IN1"), (2, "PH/IN2", "VIB_IN2"), (3, "nSLEEP", "VIB_NSLEEP"), (4, "nFAULT", "VIB_NFAULT"),
-    (5, "VREF", "DRV_VREF"), (6, "IPROPI", "DRV_IPROPI"), (7, "IMODE", "DRV_IMODE"), (8, "OUT1", "VIB_OUT1"),
+    (5, "VREF", "DRV_VREF"), (6, "IPROPI", "DRV_IPROPI"), (7, "IMODE", "0V_12"), (8, "OUT1", "VIB_OUT1"),
     (9, "PGND", "0V_12"), (10, "OUT2", "VIB_M_N"), (11, "VM", "+12V"), (12, "VCP", "DRV_VCP"), (13, "CPH", "DRV_CPH"),
     (14, "CPL", "DRV_CPL"), (15, "GND", "0V_12"), (16, "PMODE", "+3V3_12"), (17, "PAD", "0V_12")])
-two("R32", "20 kΩ", "", S3, F12, "DRV_IMODE", "0V_12")  # IMODE: cycle-by-cycle limit at ITRIP, auto retry
+# IMODE to ground (quad level 1): fixed off-time chopping at ITRIP with auto retry, so a held pulse keeps running at
+# the limit; nFAULT flags overcurrent only, and a stall shows on U12's current instead (TI SLVSDS7B, Table 6)
 part("J13", "vibrator out", "KF2EDGR-5.08-2P", S3, F12, [(1, "M+", "VIB_M_P"), (2, "M-", "VIB_M_N")], kind="conn")
 two("C20", "22 nF 50 V", "", S3, F12, "DRV_CPH", "DRV_CPL", kind="c")
 two("C21", "100 nF 16 V", "", S3, F12, "DRV_VCP", "+12V", kind="c")
@@ -198,7 +224,8 @@ part("U12", "ACS724LLCTR-05AB", "ACS724LLCTR-05AB-T", S3, None, [
     (1, "IP+", "VIB_OUT1", F12), (2, "IP+", "VIB_OUT1", F12), (3, "IP-", "VIB_M_P", F12), (4, "IP-", "VIB_M_P", F12),
     (5, "GND", "GND_L", L), (6, "FILTER", "U12_FILTER", L), (7, "VIOUT", "I_VIB_RAW", L), (8, "VCC", "+5V_ISO", L)])
 two("C23", "100 nF", "", S3, L, "+5V_ISO", "GND_L", kind="c")
-# 4.7 nF: about 18 kHz, fast enough to see the vibrator's 1 ms pulse
+# 4.7 nF: about 18 kHz in the sensor; the ADC's divider and 10 nF (6.67 kOhm) then set about 2.4 kHz, which still
+# shows the 1 ms pulse's rise, plateau and fall
 two("C26", "4.7 nF", "", S3, L, "U12_FILTER", "GND_L", kind="c")
 
 # Modules with their own decoupling on board (the Pico 2 has its own VSYS and 3V3 capacitors).
@@ -207,9 +234,11 @@ MODULES = {"U1"}
 # Where each pin table comes from: the makers' datasheets, read 2026-12-17.
 PIN_SOURCES = {
     "U1": "Raspberry Pi Pico 2 datasheet RP-008299-DS release 5; RP2350 datasheet RP-008373-DS release 9 (erratum E9)",
-    "U2": "TI AM26C31 SLLS103P", "U3": "Nexperia 74HC_HCT125 Rev. 8", "U4,U5": "TI SN74LVC2G17 SCES381O",
+    "U2": "TI SN74ACT126 SLVSKG0 (BQA: pins as PW, thermal pad to GND or open)", "U3": "TI SN74AHCT126 SCLS265S",
+    "U4,U5": "TI SN74LVC2G17 SCES381O",
     "U6,U7": "TI ISO1212 SLLSEY7G", "U8": "TI DRV8876 SLVSDS7B", "U9": "Chipanalog CA-IS3741HW, pin-compatible with TI ISO7741 SLLSEP4K",
-    "U10": "TI TPS3823 SLVS165O", "U11": "Mornsun B_S-2WR3 2026.09.01-A/8", "U12,U13,U15": "Allegro ACS724 datasheet Rev. 25",
+    "U10": "TI TPS3823 SLVS165O (section 7.3.4: WDI)", "U11": "Mornsun URB_S-6WR3 2025.12.05-B/0",
+    "U12,U13,U15": "Allegro ACS724 datasheet Rev. 25",
     "U14": "Holtek HT75xx-1 V2.81", "J8,J9": "StepperOnline CL42T V4.1 manual Rev. 4.1",
     "J10": "ams AS5311 Rev. 1.13; AS5311-TS_EK_AB adapter manual Rev. 1.2 (J1: GND, DO, CLK, CSn, 3V3, 5V, Prg)",
 }
@@ -254,6 +283,11 @@ def erc():
     for net in ("VIB_IN1_L", "VIB_IN2_L", "VIB_NSLEEP_L"):
         pu = [p["ref"] for p in PARTS if p["kind"] == "r" and {x[2] for x in p["pins"]} == {net, "+3V3_L"}]
         (notes if pu else bad).append(f"{net} pull-up: {', '.join(pu) or 'MISSING'}")
+    # the watchdog stays armed while GP22 is an input: 1 kOhm or less from WDI_PICO to GND_L (TI SLVS165O, 7.3.4)
+    wd = [p for p in PARTS if p["kind"] == "r" and {x[2] for x in p["pins"]} == {"WDI_PICO", "GND_L"}
+          and "kΩ" in p["value"] and float(p["value"].split()[0]) <= 1.0]
+    (notes if wd else bad).append(f"WDI pull-down: {', '.join(p['ref'] + ' ' + p['value'] for p in wd) or 'MISSING'}"
+                                  + " (1 kOhm or less, so a floating GP22 doesn't disable the watchdog)")
     # every IC's supply pin has a capacitor to its ground in the same domain
     caps = {frozenset(x[2] for x in p["pins"]) for p in PARTS if p["kind"] == "c"}
     for p in PARTS:
