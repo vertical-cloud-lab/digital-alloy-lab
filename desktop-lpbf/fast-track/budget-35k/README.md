@@ -1,8 +1,9 @@
 # FT-1 on a $35,000 hardware budget (issue 544)
 
 Sterling has **$35,000 for hardware now, labor excluded**. FT-1's full bill of materials (PR 473) comes to about
-$61,500 of hardware as the order rows stand. This is the cut plan that gets the first working FT-1, on the Ø40 bed,
-under $35,000, and the list of everything that waits, with when each item would be bought.
+$62,000 of hardware as the order rows stand. This is the cut plan that gets the first working FT-1 under $35,000,
+with the Ø40 bed and the T3 bed's three sub-size tensile bars ([`t3.md`](t3.md)), and the list of everything that
+waits, with when each item would be bought.
 
 Numbers come from [`budget.py`](budget.py), which reads the order rows for one FT-1
 ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv): every row Sterling would order, with PR 466's mix of
@@ -12,19 +13,42 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $32,000 of hardware, with tax and shipping where known.** That leaves about $3,000 under the cap.
-  It buys a working FT-1 on the Ø40 bed: the used laser, scan head, lens and scan card, the sealed Class 1 box and its
-  interlocks, eyewear, the room O₂ monitor, the beam dump, FT-0's 27 L/min gas line, the heated Ø40 bed, the control
-  cabinet, a used Zaber recoater and a BYU-built screw piston.
-- **Later: about $27,500 more**, for about $58,500 of hardware in the eventual machine. That's the monitoring, the T3
-  and Ø25 beds, the chilled-water loop, the two new Zaber stages, a glovebox and the safety items EHS hasn't asked
-  for yet. About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
-  - **That one can break the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $350
-    over. Two possible offsets, neither checked: a spare lab PC with a full-height PCIe slot in place of the
-    refurbished one ($415), or an existing lab bench in place of the new workbench ($769). If every owned item
-    failed, the total would be about $2,000 over.
-- **Before: about $61,500** of hardware in the order rows, or $59,000 in `bom-full`'s shop route, which the issue
-  quotes. **Shop time and services, about $10,500, are labor and sit outside the cap** in every figure here.
+- **Now: about $34,500 of hardware ($34,746), with tax and shipping where known.** That leaves $254 under the cap.
+  It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
+  sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
+  - the used laser, scan head, lens and scan card;
+  - the sealed Class 1 box and its interlocks, eyewear, the room O₂ monitor and the beam dump;
+  - the 86 L/min gas line;
+  - the control cabinet;
+  - a used Zaber recoater and a BYU-built screw piston.
+- **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
+  - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
+    about $1,000 ($1,130).
+  - An outside shop's wire EDM is a purchase, not shop time ($800). Xometry's T3 block, bore included ($257),
+    replaces it.
+
+  The Ø40-only plan, corrected, is about $33,500 ($33,291).
+- **Later: about $24,500 more**, for about $58,500 of hardware in the eventual machine. That's:
+  - the monitoring and the chilled-water loop;
+  - the two new Zaber stages and a glovebox;
+  - the safety items EHS hasn't asked for yet.
+
+  About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
+  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
+    over ($2,936). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over.
+    [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
+    - an existing bench;
+    - issue 549's controller;
+    - a BYU-built cabinet enclosure;
+    - the tax exemption.
+
+    **So read the Nilfisk's nameplate before ordering.**
+- **Before: about $62,000** of hardware in the order rows ($62,054, now with the outside EDM counted), or about $59,500
+  in `bom-full`'s shop route. **BYU's own shop time, about $9,500, is labor and sits outside the cap** in every figure
+  here.
+- **The second cylinder needs EHS:** the T3 bed's two-cylinder header (G2b) and second cylinder wait in the now
+  budget until the College industrial hygienist clears a second cylinder on a manifold
+  ([below](#kept-what-a-safety-review-requires)). If the answer is no, the T3 bed goes back to `later`.
 - **BYU-built** (Sterling's follow-up of 06:35 UTC, [below](#byu-built-options)): nothing on the now list changes.
   Building the glovebox, the cylinder stand and the lights later takes about $3,500-4,000 off the later list, for
   17-34 hours of BYU labor. The bench, the beam dump and the machine's sealed box stay bought. The control cabinet's
@@ -36,27 +60,27 @@ the tables give each sum to the dollar.
     analyzer's sample pump and the exhaust O₂ transmitter another $1,500;
   - the lab already has the NFPA 484 vacuum, the Class D extinguisher and the respirators: about $4,000;
   - the two Zaber stages become a used Zaber recoater and a BYU-built screw piston: about $4,500;
-  - the T3 and Ø25 beds' parts wait, and the Ø40 bed runs on FT-0's smaller gas line: about $2,500;
   - a glove bag in place of the glovebox: about $2,500;
   - a chiller in place of the chilled-water loop: about $2,500;
+  - Xometry's T3 block with the bore in its price, in place of an outside shop's wire EDM: $595;
   - the rest (PSC's wire, a refurbished PC, the cylinder stand, the bump-test kit, eyewash and first aid, and the
     atomizer's powder storage in place of a new cabinet): about $3,500.
 
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,254 | $10,261 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,413 | |
-| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,180** | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,765** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
-| **Now, total against the $35,000 cap** | **$32,161** | |
-| Headroom under the cap | $2,839 | |
-| Now, if tax were charged on everything | $33,913 | |
-| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,283** | |
+| **Now, total against the $35,000 cap** | **$34,746** | |
+| Headroom under the cap | $254 | |
+| Now, if tax were charged on everything | $36,691 | |
+| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,531** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
-| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $23,192-23,682 | |
-| **Full machine, now + later** | **$58,463** | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,440-20,930 | |
+| **Full machine, now + later** | **$58,297** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -80,54 +104,54 @@ in the BOM, marked with its phase.
 | rank | cut | category | saved now | risk (1-5) | saved per unit of risk | bought later, if at all |
 |---:|---|---|---:|---:|---:|---|
 | 1 | PicoScope 4824A digitizer (MON8, MON8b) | defer | $3,057 | 1 | $3,057 | after first coupons |
-| 2 | T3 and Ø25 beds' parts; the Ø40 bed on FT-0's 27 L/min gas line | defer, substitute | $2,556 | 1 | $2,556 | with the T3 bed; with the T3 bed (its second cylinder); with the T3 and Ø25 beds (7 more); with the Ø25 set |
-| 3 | Coaxial photodiode branch (MON4, MK-22) | defer | $1,916 | 1 | $1,916 | after first coupons |
-| 4 | NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP | already in the lab | $3,190 | 2 | $1,595 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
-| 5 | Raking lights (MON2, MK-21) | defer | $1,440 | 1 | $1,440 | after first coupons |
-| 6 | Glovebox (P1): a glove bag | substitute | $2,600 | 2 | $1,300 | next budget (if EHS or the first loads call for a glovebox) |
-| 7 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $2,273 | 2 | $1,137 | if Facilities approves the tie-in and a later budget pays for it |
-| 8 | Acoustic emission (MON5) | defer | $1,015 | 1 | $1,015 | after first coupons |
-| 9 | Class D extinguisher (S3): the room's Amerex B570 | already in the lab | $920 | 1 | $920 | never (unless EHS wants a second unit at the bench) |
-| 10 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade, and with the T3 bed (100 N for its two O-rings) |
-| 11 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
-| 12 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,395 | 2 | $697 | after first coupons |
-| 13 | New Dell PC (C1): a refurbished OptiPlex 7060 | substitute | $595 | 1 | $595 | never (the refurbished tower stays) |
-| 14 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
-| 15 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
-| 16 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
-| 17 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
-| 18 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
+| 2 | Coaxial photodiode branch (MON4, MK-22) | defer | $1,916 | 1 | $1,916 | after first coupons |
+| 3 | NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP | already in the lab | $3,190 | 2 | $1,595 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
+| 4 | Raking lights (MON2, MK-21) | defer | $1,440 | 1 | $1,440 | after first coupons |
+| 5 | Glovebox (P1): a glove bag | substitute | $2,600 | 2 | $1,300 | next budget (if EHS or the first loads call for a glovebox) |
+| 6 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $2,273 | 2 | $1,137 | if Facilities approves the tie-in and a later budget pays for it |
+| 7 | Acoustic emission (MON5) | defer | $1,015 | 1 | $1,015 | after first coupons |
+| 8 | Class D extinguisher (S3): the room's Amerex B570 | already in the lab | $920 | 1 | $920 | never (unless EHS wants a second unit at the bench) |
+| 9 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
+| 10 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
+| 11 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,570 | 2 | $785 | after first coupons |
+| 12 | New Dell PC (C1): a refurbished OptiPlex 7060 | substitute | $595 | 1 | $595 | never (the refurbished tower stays) |
+| 13 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
+| 14 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
+| 15 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
+| 16 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
+| 17 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
+| 18 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | 19 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
 | 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
-| 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if a second cylinder or the T3 header comes |
+| 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$30,233** | | | |
+| | **all cuts** | | **$28,447** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
 
 <!-- BEGIN gives-up -->
 1. **PicoScope 4824A digitizer (MON8, MON8b)** ($3,057, risk 1): No 8-channel digitizer for the photodiode, AE and thermocouple traces; the interlock drop-timing fallback borrows a department scope. The PicoScope's USB cable.
-2. **T3 and Ø25 beds' parts; the Ø40 bed on FT-0's 27 L/min gas line** ($2,556, risk 1): The T3 bed's 3/8-3/4 in. plumbing: the Ø40 bed uses G3's 1/4 in. line. The second cylinder and the two-cylinder header (which EHS's Oct 8 ruling would also have to clear: no manifold without asking). One size-300 cylinder (rental and first fill) instead of two. The T3 bed's stock and hardware. The T3 plate's 8 mm lens. 8 cartridges (the Ø40 bed's 6 and 2 spares) instead of 15. The T3 hopper and carriage bracket. The 86 L/min regulator and rotameter: the Ø40 bed runs on FT-0's 27 L/min line (G1). The RMC-104's hose and adapters.
-3. **Coaxial photodiode branch (MON4, MK-22)** ($1,916, risk 1): No coaxial melt-pool photodiode; leave room behind the scan head's input mirror. The coaxial branch plate and its standoffs.
-4. **NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP** ($3,190, risk 2): Nothing if the Nilfisk passes: its nameplate must show Class II Div 1 Group E and Nilfisk must accept AlSi10Mg in writing.
-5. **Raking lights (MON2, MK-21)** ($1,440, risk 1): No raking lights for layer images. The light port block's hardware.
-6. **Glovebox (P1): a glove bag** ($2,600, risk 2): Powder is loaded in an argon-flushed two-hand glove bag, not a rigid glovebox; slower, single use.
-7. **Chilled-water loop (L10w): a TEYU CW-6000DN chiller** ($2,273, risk 2): A TEYU CW-6000DN chiller on a dedicated 20 A circuit (Facilities' work, kept apart) puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
-8. **Acoustic emission (MON5)** ($1,015, risk 1): No acoustic emission; MK-15c keeps its AE face.
-9. **Class D extinguisher (S3): the room's Amerex B570** ($920, risk 1): Nothing: the room's Amerex B570 Class D covers the bench if it is wall-mounted within 75 ft of travel (NFPA 10).
-10. **Zaber X-VSR20A piston (M2): the BYU-built screw piston** ($2,681, risk 3): A BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time.
-11. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
-12. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,395, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged.
-13. **New Dell PC (C1): a refurbished OptiPlex 7060** ($595, risk 1): A refurbished tower with a full-height PCIe x16 slot in place of a new Dell Pro Tower.
-14. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
-15. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
-16. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
-17. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
-18. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
+2. **Coaxial photodiode branch (MON4, MK-22)** ($1,916, risk 1): No coaxial melt-pool photodiode; leave room behind the scan head's input mirror. The coaxial branch plate and its standoffs.
+3. **NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP** ($3,190, risk 2): Nothing if the Nilfisk passes: its nameplate must show Class II Div 1 Group E and Nilfisk must accept AlSi10Mg in writing.
+4. **Raking lights (MON2, MK-21)** ($1,440, risk 1): No raking lights for layer images. The light port block's hardware.
+5. **Glovebox (P1): a glove bag** ($2,600, risk 2): Powder is loaded in an argon-flushed two-hand glove bag, not a rigid glovebox; slower, single use.
+6. **Chilled-water loop (L10w): a TEYU CW-6000DN chiller** ($2,273, risk 2): A TEYU CW-6000DN chiller on a dedicated 20 A circuit (Facilities' work, kept apart) puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
+7. **Acoustic emission (MON5)** ($1,015, risk 1): No acoustic emission; MK-15c keeps its AE face.
+8. **Class D extinguisher (S3): the room's Amerex B570** ($920, risk 1): Nothing: the room's Amerex B570 Class D covers the bench if it is wall-mounted within 75 ft of travel (NFPA 10).
+9. **Zaber X-VSR20A piston (M2): the BYU-built screw piston** ($2,681, risk 3): A BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time.
+10. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
+11. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,570, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged. The T3 plate's 8 mm lens and its 30 mm post (MON1's 16 mm lens is the Ø40's).
+12. **New Dell PC (C1): a refurbished OptiPlex 7060** ($595, risk 1): A refurbished tower with a full-height PCIe x16 slot in place of a new Dell Pro Tower.
+13. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
+14. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
+15. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
+16. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
+17. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
+18. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
 19. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
 20. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
-21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The cylinder stands in S22's wall bracket and the gas panel plate goes on two wall rails, not on Justrite's stand.
+21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
 22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
 <!-- END gives-up -->
 
@@ -150,9 +174,10 @@ What each cut gives up:
   the trace O₂ analyzer (G5) that tells the box is inert before the laser fires, and the sealed steel cans for spent
   powder (S21's cans).
 - **The booth's cylinder rule** (the College of Engineering's industrial hygienist, Oct 8, issue 190): at most two argon
-  or nitrogen cylinders in the inert-gas booth, not manifolded, and no dewar, or ask first. The plan rents one
-  cylinder and moves the two-cylinder header (G2b) to the T3 bed's later list. If FT-1's cylinder stands in the booth,
-  it counts toward the atomizer's two.
+  or nitrogen cylinders in the inert-gas booth, not manifolded, and no dewar, or ask first. The Ø40 bed runs on one
+  rented cylinder. The T3 bed needs a second on the two-cylinder header (G2b), a manifold, so both wait in the now
+  budget until the industrial hygienist answers ([`t3.md`](t3.md#ehss-cylinder-rule)). If FT-1's cylinders stand in
+  the booth, they count toward the atomizer's two.
 - **Deferred safety items are ones nobody has required.** The bump-test kit (S23), eyewash (S28), first-aid kits (S27)
   and the powder cabinet (S21's cabinet) were asked about (parts.csv notes, R4939's record) with no requirement on
   record. Each comes back the day EHS asks.
@@ -174,7 +199,7 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
   kit, motor cable, switches, sensor cables and screw kit in stock at the Dec 14 prices (the screw kit arrives about
   Jan 7). Amazon refused the rails' re-read, so their $22.79 is Dec 14's; Sterling can confirm it at checkout.
   - Its closed-loop motor on the 4 mm lead gives about 294 N of usable thrust, 4.8 times the worst T3 load with two
-    O-rings, so it also serves the T3 bed later.
+    O-rings, so it also serves the T3 bed.
   - Its encoder reads 1 µm and alarms on a lost step; C7's lead error is 0.005 µm over a 30 µm layer.
   - The pieces (base plate, nut-to-platen carrier, motor bracket, rail base) are made at BYU in January, and ftctl
     needs a step/direction backend. Both are labor.
@@ -227,34 +252,26 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 | decision | rows | cost later | when |
 |---|---:|---:|---|
 | L10w | 33 | $3,472 | if Facilities approves the tie-in and a later budget pays for it |
-| B0176 | 1 | $3,025 | upgrade, and with the T3 bed (100 N for its two O-rings) |
+| B0176 | 1 | $3,025 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
 | B0227 | 1 | $3,004 | upgrade (encoder, 104 mm/s) |
 | MON8 | 1 | $2,999 | after first coupons |
 | P1 | 1 | $2,730 | next budget (if EHS or the first loads call for a glovebox) |
 | MON4 | 10 | $1,872 | after first coupons |
 | MON2 | 4 | $1,428 | after first coupons |
-| G3b | 11 | $1,289 | with the T3 bed |
 | MON5 | 5 | $1,015 | after first coupons |
 | MON1 | 7 | $819 | after first coupons |
 | G8 | 1 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
 | S23 | 1 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | MK-19 | 3 | $575 | after first coupons |
 | G6 | 3 | $569 | after first coupons |
-| G10b | 1 | $522 | if a second cylinder or the T3 header comes |
-| G2b | 6 | $480 | with the T3 bed |
-| B0247 | 1 | $200 | with the T3 bed (its second cylinder) |
-| G1b | 4 | $362 | with the T3 bed |
-| B0149 | 1 | $140 | with the T3 and Ø25 beds (7 more) |
+| G10b | 1 | $522 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
 | S28 | 1 | $250 | if EHS asks |
 | MON6 | 4 | $236 | after first coupons |
 | S27 | 2 | $211 | if EHS asks |
-| F1t | 12 | $187 | with the T3 bed |
-| MON1b | 2 | $176 | with the T3 bed |
-| MK-28 | 5 | $59 | with the T3 bed |
+| MON1b | 2 | $176 | after first coupons |
 | MON8b | 1 | $58 | after first coupons |
 | C7 | 2 | $53 | after first coupons |
 | MK-22 | 3 | $44 | after first coupons |
-| G10c | 3 | $35 | with the T3 bed |
 | MK-21 | 3 | $13 | after first coupons |
 | MK-20 | 1 | $0 | after first coupons |
 <!-- END later -->
@@ -271,19 +288,20 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Monitoring | $11,312 | $666 | $10,647 |
 | Control cabinet and wiring | $6,076 | $4,315 | $0 |
 | Laser and beam path | $5,715 | $5,715 | $0 |
-| Bed and piston drive | $5,563 | $2,233 | $3,187 |
+| Bed and piston drive | $5,563 | $2,396 | $3,025 |
 | Beam dump and cooling water | $4,355 | $883 | $3,472 |
-| Recoater | $3,343 | $281 | $3,063 |
-| Gas panel and argon supply | $2,971 | $1,123 | $1,848 |
+| Recoater | $3,343 | $339 | $3,004 |
+| Gas panel and argon supply | $2,971 | $2,448 | $522 |
 | Box enclosure | $2,382 | $2,382 | $0 |
 | Bench and base frame | $1,711 | $1,711 | $0 |
-| Gas nozzle and exhaust | $1,661 | $574 | $1,087 |
+| Gas nozzle and exhaust | $1,661 | $1,661 | $0 |
 | Scan-head frame | $1,454 | $1,454 | $0 |
 | Safety chain | $1,221 | $1,221 | $0 |
-| Raw stock for made parts | $865 | $745 | $119 |
+| Raw stock for made parts | $865 | $812 | $0 |
+| Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $3,860 | $0 |
-| **total** | **$61,413** | **$31,180** | **$27,283** |
+| Added lines (substitutes) | $0 | $3,745 | $0 |
+| **total** | **$62,213** | **$33,765** | **$24,531** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -350,8 +368,9 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 | file | what |
 |---|---|
 | [`budget.py`](budget.py) | the plan: reads the order rows, applies the decisions and the added lines, writes `out/`, the tables here and the cap section of [`../shop/order-now.md`](../shop/order-now.md); `--check` exits 1 over $35,000; `--mark` writes the `phase`, `phase_when`, `phase_note` and `price_status` columns into `parts.csv` and `bom-full.csv` (rerun it after `bom_full.py` and `orders.py`) |
-| [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub), category, risk, when it's bought later, what it gives up, evidence |
-| [`adds.csv`](adds.csv) | the 21 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub, trim), category, risk, when it's bought later, what it gives up, evidence |
+| [`adds.csv`](adds.csv) | the 19 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
+| [`t3.md`](t3.md), [`t3.py`](t3.py) | the T3 bed in the now build (Sterling's question of 07:52 UTC): three priced variants, every T3-only cost, the schedule and the order-now changes; `t3.py` computes them from PR 547's decisions and added lines, kept in [`merged/`](merged/), and writes [`out/t3-variants.json`](out/t3-variants.json) |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
 | [`byu-built.csv`](byu-built.csv) | the BYU-built options (Sterling's follow-up of 06:35 UTC): bought price, BYU-built parts and their basis, build hours, risk, whether a safety review needs the bought one, verdict |
 | [`reads-2026-12-17.csv`](reads-2026-12-17.csv) | this run's second pass through the lab Pi rig: in-stock distributors, the chiller, the piston parts, and the pages that refused |
@@ -362,4 +381,5 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 | [`out/summary.json`](out/summary.json) | the totals |
 
 The cap is also checked in [`../bom-full/check.py`](../bom-full/check.py), which fails if the `now` total is over
-$35,000 and reports the `later` total and shop time and services apart.
+$35,000 and reports the `later` total and BYU's own shop time apart (bought services, such as an outside shop's EDM,
+count as hardware).

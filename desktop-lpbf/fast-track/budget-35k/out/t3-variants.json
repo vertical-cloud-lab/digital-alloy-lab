@@ -4,18 +4,18 @@
     "with_options": [
       "xometry_block"
     ],
-    "now_total": 34793.73,
-    "headroom": 206.27
+    "now_total": 34746.27,
+    "headroom": 253.73
   },
   "options": {
     "xometry_block": {
-      "item": "the T3 block from Xometry with its bore in the price (MK-24-S, $256.99 economy, quote Q23-3973-3309 of Dec 12, to be re-quoted) in place of BYU's milling and the outside EDM ($800)",
-      "usd": -543.01,
+      "item": "the T3 block from Xometry with its bore in the price (MK-24-S, $256.99 economy, quote Q23-3973-3309 of Dec 12, to be re-quoted) in place of BYU's milling and the outside EDM ($800), and the 6 in. of 2 x 4 in. bar the block would have been milled from ($52.26)",
+      "usd": -595.27,
       "variants": "ab",
       "risk": 2,
       "totals": {
-        "a": 33838.19,
-        "b": 34793.73
+        "a": 33785.93,
+        "b": 34746.27
       }
     },
     "byu_edm": {
@@ -25,16 +25,16 @@
       "risk": 2,
       "totals": {
         "a": 33581.2,
-        "b": 34536.74
+        "b": 34541.54
       }
     },
     "t3_early": {
       "item": "(a) only, to hold FT-0's first tracks on Jan 14: the T3 heater plate and substrates bought outside too (Xometry MK-25 $235.37, OSH Cut MK-26 $54.02, Dec 12), with the Xometry block",
-      "usd": -253.62,
+      "usd": -305.88,
       "variants": "a",
       "risk": 3,
       "totals": {
-        "a": 34127.58
+        "a": 34075.32
       }
     },
     "bench": {
@@ -44,7 +44,7 @@
       "risk": 3,
       "totals": {
         "a": 33612.2,
-        "b": 34567.74,
+        "b": 34572.54,
         "c": 32521.57
       }
     },
@@ -55,7 +55,7 @@
       "risk": 3,
       "totals": {
         "a": 33731.2,
-        "b": 34686.74,
+        "b": 34691.54,
         "c": 32640.57
       }
     },
@@ -66,7 +66,7 @@
       "risk": 2,
       "totals": {
         "a": 34209.2,
-        "b": 35164.74,
+        "b": 35169.54,
         "c": 33118.57
       }
     },
@@ -77,7 +77,7 @@
       "risk": 2,
       "totals": {
         "a": 33810.43,
-        "b": 34765.97,
+        "b": 34770.77,
         "c": 32719.8
       }
     }
@@ -362,12 +362,12 @@
       ]
     },
     "b": {
-      "now_hardware": 34355.81,
+      "now_hardware": 34360.61,
       "shipping": 410.16,
       "tax": 570.77,
-      "now_total": 35336.74,
-      "headroom": -336.74,
-      "later_hardware": 24536.04,
+      "now_total": 35341.54,
+      "headroom": -341.54,
+      "later_hardware": 24531.24,
       "full_machine": 58891.85,
       "lines": [
         {
@@ -417,6 +417,14 @@
           "now": 58.64,
           "later": -58.64,
           "note": ""
+        },
+        {
+          "variants": "b",
+          "group": "\u00d825 set",
+          "item": "B0553: the \u00d825 set's 1 in. round bar (F1t; the \u00d825 sleeve sits in the \u00d840 well)",
+          "now": 4.8,
+          "later": -4.8,
+          "note": "(a) has no \u00d840 well, so no \u00d825 set"
         },
         {
           "variants": "ab",

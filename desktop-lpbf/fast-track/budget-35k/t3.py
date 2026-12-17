@@ -57,13 +57,13 @@ EDM = OrderedDict(id="F1e", bom_id="B0567", usd=800.00, low=350.00, high=1250.00
 # (key, what, change to the now total, variants it applies to, risk 1-5 as in the cut plan)
 OPTIONS = [
     ("xometry_block", "the T3 block from Xometry with its bore in the price (MK-24-S, $256.99 economy, quote "
-     "Q23-3973-3309 of Dec 12, to be re-quoted) in place of BYU's milling and the outside EDM ($800)",
-     256.99 - 800.00, "ab", 2),
+     "Q23-3973-3309 of Dec 12, to be re-quoted) in place of BYU's milling and the outside EDM ($800), and the 6 in. "
+     "of 2 x 4 in. bar the block would have been milled from ($52.26)", 256.99 - 800.00 - 52.26, "ab", 2),
     ("byu_edm", "the bore on BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab's, CTB 101): BYU "
      "shop time, outside the cap, in place of the outside EDM ($800)", -800.00, "ab", 2),
     ("t3_early", "(a) only, to hold FT-0's first tracks on Jan 14: the T3 heater plate and substrates bought outside "
-     "too (Xometry MK-25 $235.37, OSH Cut MK-26 $54.02, Dec 12), with the Xometry block", 256.99 - 800.00 + 289.39,
-     "a", 3),
+     "too (Xometry MK-25 $235.37, OSH Cut MK-26 $54.02, Dec 12), with the Xometry block",
+     256.99 - 800.00 - 52.26 + 289.39, "a", 3),
     ("bench", "an existing lab bench in place of the new workbench (B0004, $769; byu-built.csv)", -769.00, "abc", 3),
     ("xy2", "issue 549's Pico 2 XY2-100 controller in place of the RTC4 card and the refurbished PC (that thread's "
      "estimate: $650-850 saved; low end used)", -650.00, "abc", 3),
@@ -92,8 +92,22 @@ def g3b_split(bom):
     return shared, t3
 
 
+MERGED = HERE / "merged"   # PR 547's decisions.csv and adds.csv as merged into claude/desktop-lpbf-fast-track
+
+
+def merged_plan():
+    """The merged plan (PR 547) as it stood: its decisions and added lines, with every service outside the cap."""
+    saved = (budget.DECISIONS, budget.ADDS, budget.is_byu_shop)
+    budget.DECISIONS, budget.ADDS = MERGED / "decisions.csv", MERGED / "adds.csv"
+    budget.is_byu_shop = lambda r: r["section"].startswith("D")
+    try:
+        return budget.compute()
+    finally:
+        budget.DECISIONS, budget.ADDS, budget.is_byu_shop = saved
+
+
 def main():
-    prow, t, cs, gc, at, on, adds, decisions = budget.compute()
+    prow, t, cs, gc, at, on, adds, decisions = merged_plan()
     bom = bom_rows()
     by_bom = {r["bom_id"]: r for r in prow}
     shared, g3b_t3 = g3b_split(bom)
@@ -125,6 +139,10 @@ def main():
                  "F1t": "F1t: the T3 bed's stock (PEEK sheet, wire cloth, bar) and its plate and nozzle hardware",
                  "MK-28": "MK-28: the T3 hopper's sheet pieces and carriage bracket (SendCutSend, OSH Cut)"}[key]
         add("ab", "T3 bed", label, amt, -amt)
+    o25 = [r for r in prow if r["bom_id"] in NOT_T3_IN_F1T]
+    amt = sum(r["cost_later"] for r in o25)
+    add("b", "Ø25 set", "B0553: the Ø25 set's 1 in. round bar (F1t; the Ø25 sleeve sits in the Ø40 well)", amt, -amt,
+        "(a) has no Ø40 well, so no Ø25 set")
     t3_g3b = sum(e for _, _, e in g3b_t3)
     add("ab", "T3 bed", "G3b's T3 remainder: two more 1/2 x 3/8 in. reducing unions at the collector's ports and a "
         "second length each of 3/8 and 1/2 in. tube", t3_g3b, -t3_g3b, "in (c) it stays in the later list")
@@ -173,10 +191,16 @@ def main():
         variants=res)
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "t3-variants.json").write_text(json.dumps(out, indent=2) + "\n")
+    cur = budget.compute()[1]   # the plan as re-marked for the recommendation (budget.py, decisions.csv, adds.csv)
+    out["current_plan"] = OrderedDict(now_total=cur["now_total"], headroom=cur["headroom"],
+                                      later_hardware=cur["later_hardware"], matches_recommended=bool(
+                                          abs(cur["now_total"] - rec) < 0.5))
     write_md(out)
     for k, o in opts.items():
         print(f"option {k}: {o['usd']:+.2f} -> " + ", ".join(f"({v}) {budget.usd(x)}" for v, x in o["totals"].items()))
-    print(f"recommended: ({REC[0]}) with {', '.join(REC[1])}: {budget.usd(rec)}, headroom {budget.usd(CAP - rec)}")
+    print(f"recommended: ({REC[0]}) with {', '.join(REC[1])}: {budget.usd(rec)}, headroom {budget.usd(CAP - rec)}; "
+          f"budget.py as re-marked: {budget.usd(cur['now_total'])} "
+          f"({'matches' if out['current_plan']['matches_recommended'] else 'DOES NOT MATCH'})")
     for v, r in res.items():
         print(f"({v}) now {budget.usd(r['now_hardware'])} + ship {budget.usd(r['shipping'])} + tax "
               f"{budget.usd(r['tax'])} = {budget.usd(r['now_total'])}; headroom {budget.usd(r['headroom'])}; "
@@ -201,6 +225,11 @@ def md_variants(out):
         ok = "yes, " + u(r["headroom"]) + " left" if r["headroom"] >= 0 else "**no, " + u(-r["headroom"]) + " over**"
         x = u(xb["totals"][v]) if v in xb["totals"] else "n/a (T3 later)"
         b = u(be["totals"][v]) if v in be["totals"] else "n/a (T3 later)"
+        rec = out["recommended"]
+        if v == rec["variant"] and rec["with_options"] == ["xometry_block"]:
+            x = f"**{x}: recommended, {u(rec['headroom'])} left**"
+        elif v == rec["variant"] and not rec["with_options"]:
+            ok += " (recommended)"
         rows.append(f"| {VNAME[v]} | **{u(r['now_total'])}** | {ok} | {x} | {b} | {u(r['later_hardware'])} | "
                     f"{u(r['full_machine'])} |")
     m = out["merged_plan"]
