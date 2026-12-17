@@ -59,3 +59,11 @@ About 54 x 38 x 29 mm, taller than FT-1's 11 mm build: print a 0.35-scale copy, 
 ## Regulatory route
 
 - Regulator: FDA HDE H200001 (2021-02-17)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-slab-11mm.stl` ([preview](print/lower-slab-11mm.png)) | 54 x 37.5 x 10.8 | T3 | a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus |

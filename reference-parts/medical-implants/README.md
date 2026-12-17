@@ -43,7 +43,8 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 | `_lib/refpart.py`, `_lib/runbuild.py` | copied unchanged from the aerospace repository (`_lib/` at `561a5fa`) |
 | `_lib/medlib.py` | this field's additions: implant envelopes (acetabular shell, interbody cage, tibial baseplate, cone, SI implant, wedge, plates) and the lattice solver |
 | `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | copied from the aerospace repository at `561a5fa`, with the changes listed in each file's docstring |
-| `_research/` | how the rows were checked: `merge_rows.py`, `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources) |
+| `lattice_chart.py`, `note_print_pieces.py` | this field's: the lattice-limits chart, and the list of cut FT-1 pieces at the end of each `RECONSTRUCTION.md` |
+| `_research/` | how the rows were checked: `merge_rows.py`, `merge_part_sources.py` (sources a build adds, copied into its row), `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources) |
 | `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
 
 STEP and STL files are not in git (see `.gitignore`); they are in one zip on the draft release
@@ -113,6 +114,7 @@ python _lib/runbuild.py <slug>        # one part (or several): at most three at 
 python build_catalog.py               # catalog.csv and catalog.md
 python build_gallery.py               # gallery.md
 python make_print_sections.py <slug>  # that part's full-size print/ sections
+python note_print_pieces.py           # list the cut pieces in each RECONSTRUCTION.md (rerun after any rebuild)
 python rank_print_candidates.py       # print-first ranking
 python lattice_chart.py               # lattice-limits.png and .csv
 ```

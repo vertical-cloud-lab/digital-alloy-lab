@@ -61,3 +61,11 @@ Too tall for FT-1 whole (0.896x on D40); print a 11 mm tall section. Dimensions 
 ## Regulatory route
 
 - Regulator: custom device in a study; NMPA status not found
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-15mm.stl` ([preview](print/lower-15mm.png)) | 22 x 16.7 x 14.8 | D40 | the lower 14.9 mm of the vertebral body at full size: its endplate and central channel |

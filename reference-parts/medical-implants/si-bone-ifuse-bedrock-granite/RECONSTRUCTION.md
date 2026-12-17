@@ -71,3 +71,11 @@ About 57 mm overall: too long for FT-1 whole. Print a 30 mm section of sleeve wi
 ## Regulatory route
 
 - Regulator: FDA 510(k) K222774 (2022-12); K220195 (2022-05)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/end-15mm.stl` ([preview](print/end-15mm.png)) | 9.5 x 9.5 x 14.8 | D40 | the first 14.9 mm of the implant from its z = 0 end at full size, standing on end: the thread or porous sleeve section |

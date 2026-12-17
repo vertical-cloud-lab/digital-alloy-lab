@@ -66,3 +66,11 @@ The augment does not fit FT-1 at full size (about 30 x 58 x 30 mm). Print an 11 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K251718 (2025-08-29)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/mid-slab-11mm.stl` ([preview](print/mid-slab-11mm.png)) | 29.8 x 57.9 x 10.9 | T3 | an 11 mm slab through the middle of the augment at full size: the crescent and both screw holes |

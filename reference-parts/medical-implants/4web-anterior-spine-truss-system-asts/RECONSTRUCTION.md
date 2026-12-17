@@ -72,3 +72,11 @@ Fits FT-1 at full size (32 x 21 mm, about 10.5 mm tall). Strut diameter near 1.1
 ## Regulatory route
 
 - Regulator: FDA 510(k) K170851 (2017-08); K200002 (2020-05); K233966 (2024-04)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/whole-part.stl` ([preview](print/whole-part.png)) | 32 x 21 x 10.6 | T3 | the whole truss cage at full size: open struts between two endplate rims |

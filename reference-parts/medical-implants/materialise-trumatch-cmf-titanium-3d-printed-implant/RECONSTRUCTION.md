@@ -63,3 +63,11 @@ Fits FT-1 at full size; 0.8 mm sheet needs supports under the curved edges.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K173039 (2018-07-10); K170272 (2017-08-08)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/whole-part.stl` ([preview](print/whole-part.png)) | 40 x 30 x 5.1 | T3 | the whole plate at full size |

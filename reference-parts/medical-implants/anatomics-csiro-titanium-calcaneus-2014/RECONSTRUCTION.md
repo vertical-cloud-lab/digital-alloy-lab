@@ -57,3 +57,11 @@ About 80 x 40 x 50 mm: too tall for FT-1 at full size; print at 0.2 scale, or th
 ## Regulatory route
 
 - Regulator: custom-made device (Australia)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-slab-11mm.stl` ([preview](print/lower-slab-11mm.png)) | 80 x 36.9 x 10.8 | T3 | the bottom 10.9 mm of the calcaneus at full size, printed flat (heel to front) |

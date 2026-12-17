@@ -59,3 +59,11 @@ The cone (70 x 60 mm) exceeds FT-1; print at 50 %.
 ## Regulatory route
 
 - Regulator: FDA 510(k) K200653 (2020-05-07); K234011 (2024-01-18)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/half-ring-11mm.stl` ([preview](print/half-ring-11mm.png)) | 50.8 x 21.7 x 10.8 | T3 | half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces |

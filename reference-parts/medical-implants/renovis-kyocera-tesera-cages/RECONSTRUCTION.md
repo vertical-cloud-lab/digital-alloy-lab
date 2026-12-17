@@ -67,3 +67,11 @@ Too long for FT-1 whole (50 mm). Print a 25 mm section or the cage on its side a
 ## Regulatory route
 
 - Regulator: FDA 510(k) K153250 (2016-03); K182007 (2018-12); K193320 (2020-02)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-half-11mm.stl` ([preview](print/lower-half-11mm.png)) | 50 x 18 x 10.8 | T3 | the lower half of the cage at full size: the porous endplate, teeth and graft window |

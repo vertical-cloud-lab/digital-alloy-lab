@@ -63,3 +63,11 @@ Fits FT-1 at full size, convex side up; supports under the curved edge help (0.6
 ## Regulatory route
 
 - Regulator: FDA 510(k) K232889 (2024-04-30); K210099; K252958
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/whole-part.stl` ([preview](print/whole-part.png)) | 50 x 40 x 5.4 | T3 | the whole curved mesh at full size: its thin bars and open cells |

@@ -70,3 +70,11 @@ Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footpr
 ## Regulatory route
 
 - Regulator: FDA 510(k) K171351 (2017-09); K172392 (2017-11); K173159 (2018-01)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-11mm.stl` ([preview](print/lower-11mm.png)) | 40 x 18 x 10.8 | T3 | the lower 10.9 mm of the truss cage at full size |

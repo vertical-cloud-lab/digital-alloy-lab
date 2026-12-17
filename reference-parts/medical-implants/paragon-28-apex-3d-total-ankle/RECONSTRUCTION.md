@@ -64,3 +64,11 @@ About 38 x 33 mm in plan and under 40 mm tall with the stem: lay the tray flat (
 ## Regulatory route
 
 - Regulator: FDA 510(k) K192994 (2020-07)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/tray-and-pegs-11mm.stl` ([preview](print/tray-and-pegs-11mm.png)) | 36.9 x 33 x 10.8 | T3 | the tibial tray with the roots of its pegs at full size |

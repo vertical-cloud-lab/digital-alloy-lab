@@ -58,3 +58,11 @@ About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.55 scale or th
 ## Regulatory route
 
 - Regulator: FDA 510(k) K230088 (2024-03-21)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-truss-layer-11mm.stl` ([preview](print/lower-truss-layer-11mm.png)) | 37.8 x 37.8 x 10.8 | T3 | the bottom 10.9 mm of the truss cage at full size: struts and nodes cut open at the top face |

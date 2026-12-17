@@ -84,3 +84,11 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.17 x 1.17 x 1.17 mm, strut 0.178 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 301 um (mean local thickness), largest sphere 530 um, mean void intercept 511 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.178 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.301 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/lower-11mm.stl` ([preview](print/lower-11mm.png)) | 35 x 24 x 10.8 | T3 | the lower 10.9 mm of the cage at full size: the porous endplate, teeth and graft window |

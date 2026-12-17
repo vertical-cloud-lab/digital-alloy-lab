@@ -67,3 +67,11 @@ The cage does not fit FT-1 at full size (40 x 30 mm). Print an 11 mm slab throug
 ## Regulatory route
 
 - Regulator: FDA 510(k) K242356 (2025-03-24)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/mid-slab-11mm.stl` ([preview](print/mid-slab-11mm.png)) | 39.9 x 40 x 10.9 | T3 | an 11 mm mid-height slab of the fusion cage at full size: the nail bore, windows and webs |

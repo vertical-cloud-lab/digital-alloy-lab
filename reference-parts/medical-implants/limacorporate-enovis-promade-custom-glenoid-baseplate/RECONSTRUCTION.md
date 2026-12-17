@@ -69,3 +69,11 @@ The baseplate does not fit FT-1 at full size (the peg and boss make it 22 mm tal
 ## Regulatory route
 
 - Regulator: custom-made device
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/plate-and-augment-14mm.stl` ([preview](print/plate-and-augment-14mm.png)) | 28 x 28 x 14 | D40 | the plate and its patient-specific augment at full size, with the peg and boss cut off |

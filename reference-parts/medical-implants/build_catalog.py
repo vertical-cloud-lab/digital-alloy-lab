@@ -4,7 +4,8 @@ Medical implants and patient-specific devices (issue 579). Copied from vertical-
 @561a5fa build_catalog.py; the CSV keeps that catalog's columns in the same order and appends two: `field` and
 `regulator`. Changes: the system order (anatomical sites), medical words in the material and status classes, and
 medical labels in catalog.md for columns whose aerospace names are kept in the CSV (`flight_history` holds the clinical
-or in-service history, `fluids` the body environment, `certification` the regulatory record).
+or in-service history, `fluids` the body environment, `certification` the regulatory record), and the FT-1 column
+names the full-size pieces actually cut by make_print_sections.py (print/*.json) where there are any.
 
     python build_catalog.py
 
@@ -160,6 +161,19 @@ def load_recons():
     return rec
 
 
+def cut_pieces(folder):
+    """The full-size FT-1 pieces actually cut for a part (print/*.json from make_print_sections.py), as text."""
+    out = []
+    for j in sorted((HERE / folder / "print").glob("*.json")):
+        if j.stem == "lattice-coupon":
+            continue
+        rec = json.loads(j.read_text())
+        ext = " x ".join(f"{v:g}" for v in rec.get("extent_mm", []))
+        bed = (rec.get("ft1_best_bed") or "").split(" (")[0]
+        out.append(f"print/{j.stem}.stl ({ext} mm, {bed})")
+    return "; ".join(out)
+
+
 def size_note(r):
     return (r.get("size") or "").strip()
 
@@ -188,9 +202,11 @@ def main():
             fit = d["ft1"]
             fit_txt = fit["verdict"]
             best = fit["beds"][fit["best_bed"]]
+            pieces = cut_pieces(folder)
             scale_txt = ("full size" if fit["fits_full_size_on"] else
                          f"{fit['best_scale']:.3g}x on {fit['best_bed']} (up axis {best['up_axis']}), "
-                         f"or a full-size section: {d.get('section_suggestion', 'see part.yaml')}")
+                         + (f"or full size as the cut piece {pieces}" if pieces else
+                            f"or a full-size section: {d.get('section_suggestion', 'see part.yaml')}"))
             fine = "; ".join(fit["fine_features"])
             recon = ", ".join(f"{f}/" for f, _ in rc)
             grade = "/".join(dd["fidelity"]["grade"] for _, dd in rc)

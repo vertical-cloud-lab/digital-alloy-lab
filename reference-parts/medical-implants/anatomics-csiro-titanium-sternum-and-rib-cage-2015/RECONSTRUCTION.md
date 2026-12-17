@@ -63,3 +63,11 @@ About 284 x 150 x 92 mm: far too big for FT-1; print at 0.12 scale or the plate 
 ## Regulatory route
 
 - Regulator: custom-made device (Spain)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/plate-middle-108mm.stl` ([preview](print/plate-middle-108mm.png)) | 47 x 108 x 4.1 | T3 | the middle 108 mm of the sternal body at full size, with the roots of the rib rods cut flat |

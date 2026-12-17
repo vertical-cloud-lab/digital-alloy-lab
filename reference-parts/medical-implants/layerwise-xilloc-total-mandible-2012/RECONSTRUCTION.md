@@ -65,3 +65,11 @@ Does not fit FT-1 at full size (about 120 mm across the condyles and 61 mm tall)
 ## Regulatory route
 
 - Regulator: custom-made device (Belgium)
+
+## FT-1 pieces cut from this model
+
+Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
+
+| Piece | Size (mm) | Bed | What it tests |
+|---|---|---|---|
+| `print/chin-slab-11mm.stl` ([preview](print/chin-slab-11mm.png)) | 81.8 x 46 x 10.9 | T3 | the chin and front of the jaw at full size, the lower 10.9 mm of the body, flat on its lower border |
