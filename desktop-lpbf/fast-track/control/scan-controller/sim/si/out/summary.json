@@ -1,0 +1,309 @@
+{
+ "issue": 551,
+ "board": {
+  "file": "scan-controller.kicad_pcb",
+  "tracks": 1117,
+  "vias": 343,
+  "pads": 780,
+  "label": "measured (pcbnew); the extraction matches the final board: 1117 tracks, 343 vias (the '(via' text count of 360 includes 17 '(vias not_allowed)' keep-out rules)"
+ },
+ "solver_validation": {
+  "label": "simulated vs published",
+  "stripline_exact_err_pct": -0.54,
+  "microstrip_hammerstad_jensen_max_err_pct": 0.74,
+  "atlc_Zdiff_err_pct": -0.46
+ },
+ "rs422_pairs": {
+  "label": "simulated cross-sections (fieldsolve2d) on lengths measured on the routed board",
+  "leg_length_mm": [
+   17.7,
+   30.8
+  ],
+  "Z0_single_leg_ohm": [
+   51.3,
+   58.7
+  ],
+  "Z0_single_leg_with_coplanar_pour_ohm": [
+   49.3,
+   56.2
+  ],
+  "Z0_where_adjacent_pour_is_cut_ohm": {
+   "B.Cu": 125.3,
+   "In2.Cu": 107.9
+  },
+  "Zdiff_uncoupled_legs_ohm": [
+   98.6,
+   117.3
+  ],
+  "Zdiff_coupled_sections_ohm": [
+   93.7,
+   113.8
+  ],
+  "Zdiff_net_class_pair_0p25_0p20_on_L1_ohm": 94.1,
+  "one_way_delay_ps": [
+   137.0,
+   212.0
+  ],
+  "worst_skew_ps": 67.0,
+  "critical_length_mm_for_5ns_edges": 118.0,
+  "edge_over_delay_min": 24.0,
+  "verdict": "electrically short: impedance on the board does not matter at 2 MHz with 5-20 ns edges; the cable and the head's termination set the eye (../spice)"
+ },
+ "crosstalk": {
+  "label": "simulated (fieldsolve2d coupling + weakly coupled line formulas + ngspice ladders); drivers, edges and receivers are estimates from data-sheet classes",
+  "cases": 154,
+  "worst": {
+   "aggressor": "ETH_RST",
+   "victim": "IN4",
+   "domain": "LOGIC",
+   "coupled_mm": 43.1,
+   "spacing_mm": 0.174,
+   "peak_mV": 374.0,
+   "limit_mV": 800.0,
+   "share_of_limit_pct": 47.0
+  },
+  "over_limit": [],
+  "by_group": {
+   "clock -> gate/arm": {
+    "worst": "XY_CLK -> GATE_REQ",
+    "domain": "LOGIC",
+    "coupled_mm": 12.2,
+    "peak_mV": 5.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 1.0
+   },
+   "clock -> watchdog/permit": {
+    "worst": "XY_CLK -> PERMIT",
+    "domain": "LOGIC",
+    "coupled_mm": 8.6,
+    "peak_mV": 30.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 4.0
+   },
+   "clock -> other logic": {
+    "worst": "XY_CLK -> XY_X",
+    "domain": "LOGIC",
+    "coupled_mm": 46.2,
+    "peak_mV": 173.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 22.0
+   },
+   "gate/arm -> clock": {
+    "worst": "GATE_REQ -> XY_CLK",
+    "domain": "LOGIC",
+    "coupled_mm": 12.2,
+    "peak_mV": 5.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 1.0
+   },
+   "gate/arm -> gate/arm": {
+    "worst": "ARM -> GATE_REQ",
+    "domain": "LOGIC",
+    "coupled_mm": 15.1,
+    "peak_mV": 6.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 1.0
+   },
+   "gate/arm -> analog": {
+    "worst": "NGATE -> DAC_OUT",
+    "domain": "LASER",
+    "coupled_mm": 6.1,
+    "peak_mV": 2.0,
+    "limit_mV": 25.0,
+    "share_of_limit_pct": 8.0
+   },
+   "gate/arm -> watchdog/permit": {
+    "worst": "ARM -> WD_HB",
+    "domain": "LOGIC",
+    "coupled_mm": 15.3,
+    "peak_mV": 122.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 15.0
+   },
+   "gate/arm -> other logic": {
+    "worst": "ARM -> DAC_CS",
+    "domain": "LOGIC",
+    "coupled_mm": 31.8,
+    "peak_mV": 95.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 12.0
+   },
+   "analog -> gate/arm": {
+    "worst": "DAC_OUT -> NGATE",
+    "domain": "LASER",
+    "coupled_mm": 6.1,
+    "peak_mV": 0.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 0.0
+   },
+   "watchdog/permit -> clock": {
+    "worst": "PERMIT -> XY_CLK",
+    "domain": "LOGIC",
+    "coupled_mm": 8.6,
+    "peak_mV": 30.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 4.0
+   },
+   "watchdog/permit -> gate/arm": {
+    "worst": "WD_HB -> ARM",
+    "domain": "LOGIC",
+    "coupled_mm": 15.3,
+    "peak_mV": 122.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 15.0
+   },
+   "watchdog/permit -> watchdog/permit": {
+    "worst": "P2_OK -> IN1",
+    "domain": "LOGIC",
+    "coupled_mm": 18.9,
+    "peak_mV": 318.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 40.0
+   },
+   "watchdog/permit -> other logic": {
+    "worst": "WD_HB -> XY_STATUS",
+    "domain": "LOGIC",
+    "coupled_mm": 16.8,
+    "peak_mV": 197.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 25.0
+   },
+   "RS-422 leg -> RS-422 leg": {
+    "worst": "Y_N -> Z_N",
+    "domain": "HEAD",
+    "coupled_mm": 2.7,
+    "peak_mV": 7.0,
+    "limit_mV": 1300.0,
+    "share_of_limit_pct": 1.0
+   },
+   "other logic -> clock": {
+    "worst": "XY_X -> XY_CLK",
+    "domain": "LOGIC",
+    "coupled_mm": 46.2,
+    "peak_mV": 173.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 22.0
+   },
+   "other logic -> gate/arm": {
+    "worst": "DAC_CS -> ARM",
+    "domain": "LOGIC",
+    "coupled_mm": 31.8,
+    "peak_mV": 95.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 12.0
+   },
+   "other logic -> watchdog/permit": {
+    "worst": "ETH_RST -> IN4",
+    "domain": "LOGIC",
+    "coupled_mm": 43.1,
+    "peak_mV": 374.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 47.0
+   },
+   "other logic -> other logic": {
+    "worst": "XY_X -> XY_Y",
+    "domain": "LOGIC",
+    "coupled_mm": 119.4,
+    "peak_mV": 341.0,
+    "limit_mV": 800.0,
+    "share_of_limit_pct": 43.0
+   }
+  }
+ },
+ "long_lines": {
+  "label": "simulated (ngspice lossless lines; lengths measured on the routed board, Z0 and delay from fieldsolve2d); pad resistance and edges are estimates",
+  "nets": {
+   "XY_CLK": {
+    "length_mm": 140.6,
+    "one_way_delay_ns": 0.988
+   },
+   "XY_SYNC": {
+    "length_mm": 140.0,
+    "one_way_delay_ns": 0.896
+   },
+   "XY_X": {
+    "length_mm": 141.6,
+    "one_way_delay_ns": 0.994
+   },
+   "XY_Y": {
+    "length_mm": 141.6,
+    "one_way_delay_ns": 0.993
+   },
+   "XY_Z": {
+    "length_mm": 124.3,
+    "one_way_delay_ns": 0.876
+   },
+   "DAC_SCLK": {
+    "length_mm": 64.0,
+    "one_way_delay_ns": 0.451
+   },
+   "GATE_REQ": {
+    "length_mm": 60.2,
+    "one_way_delay_ns": 0.416
+   },
+   "WD_HB": {
+    "length_mm": 84.6,
+    "one_way_delay_ns": 0.517
+   }
+  },
+  "by_pad_setting": {
+   "default: 4 mA, slow slew (est. 50 ohm, 4 ns)": {
+    "worst_overshoot_V": 0.05,
+    "lowest_ringback_V": 3.3,
+    "any_recross_VIH": false
+   },
+   "strongest: 12 mA, fast slew (est. 25 ohm, 1.5 ns)": {
+    "worst_overshoot_V": 1.11,
+    "lowest_ringback_V": 2.89,
+    "any_recross_VIH": false
+   }
+  },
+  "verdict": "clean at the SDK's default pads (4 mA, slow slew); 1.1 V of overshoot and no double edge at 12 mA fast slew, so keep GP2-GP6 at the default or add 33 ohm series resistors"
+ },
+ "barrier": {
+  "label": "C_io and CMTI: data sheet or estimate as marked; plane-edge capacitance simulated (fieldsolve2d); gaps measured on the routed board",
+  "edge_C_fF_per_mm": 29.8,
+  "barriers": {
+   "LOGIC|HEAD": {
+    "length_mm": 71.2,
+    "C_total_pF": 25.1,
+    "I_at_5kV_per_us_mA": 126.0,
+    "lowest_CMTI_kV_per_us": 150.0,
+    "min_copper_gap_mm": 0.948
+   },
+   "LOGIC|LASER": {
+    "length_mm": 38.2,
+    "C_total_pF": 23.8,
+    "I_at_5kV_per_us_mA": 119.0,
+    "lowest_CMTI_kV_per_us": 5.0,
+    "min_copper_gap_mm": 0.948
+   },
+   "LOGIC|FIELD": {
+    "length_mm": 72.2,
+    "C_total_pF": 4.6,
+    "I_at_5kV_per_us_mA": 23.0,
+    "lowest_CMTI_kV_per_us": null,
+    "min_copper_gap_mm": 3.5
+   },
+   "HEAD|LASER": {
+    "length_mm": 48.2,
+    "C_total_pF": 1.4,
+    "I_at_5kV_per_us_mA": 7.0,
+    "lowest_CMTI_kV_per_us": null,
+    "min_copper_gap_mm": 3.5
+   },
+   "LASER|FIELD": {
+    "length_mm": 48.2,
+    "C_total_pF": 1.4,
+    "I_at_5kV_per_us_mA": 7.0,
+    "lowest_CMTI_kV_per_us": null,
+    "min_copper_gap_mm": 3.5
+   }
+  },
+  "nets_in_two_domains": 0,
+  "copper_in_barrier_bands_not_pads": 0,
+  "min_gap_note": "0.95 mm (measured) between pins 2 and 3 of PS1 and PS2 (the SIP-4 modules' 2.54 mm pitch); 3.5 mm everywhere else",
+  "share_of_fast_cm_step_across_LOGIC_LASER_pct": 91.0,
+  "same_with_4n7_GND_L_to_chassis_pct": 0.5
+ }
+}
