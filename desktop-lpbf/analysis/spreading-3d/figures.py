@@ -31,10 +31,13 @@ TOOL_LABEL = {"cord": "silicone cord", "steel": "steel blade", "rubber": "rubber
               "roller": "roller (counter-rotating)"}
 FEED_LABEL = {"sheet": "hopper sheet", "pile": "pile", "doser": "doser line", "chamber": "dose chamber",
               "two-sided": "two-sided"}
-METRICS = [("packing_top", "packing of the new layer", "{:.2f}"),
+METRICS = [("fill", "solid laid ÷ layer step", "{:.2f}"),
            ("coverage", "coverage by fresh powder", "{:.0%}"),
            ("holes_D50", "area in holes wider than D50", "{:.0%}"),
-           ("Sa_um", "surface roughness Sa (µm)", "{:.0f}")]
+           ("Sa_um", "surface roughness Sa (µm)", "{:.0f}"),
+           ("coverage_L1", "layer 1 coverage (bare plate)", "{:.0%}")]
+LOWER_IS_BETTER = ("holes_D50", "Sa_um")
+LATE = 4          # the "late" means: the last 4 layers (7-10 of 10); runs with fewer than 6 layers use layers 3 on
 
 
 def style(ax):
@@ -54,10 +57,24 @@ def load_cases(out):
     return {r["config"]["name"]: r for r in rows}
 
 
+def late_layers(r):
+    L = r.get("layers") or []
+    return L[-LATE:] if len(L) >= 6 else ([d for d in L if d["layer"] >= 2] or L)
+
+
 def steady(r, key):
-    s = r["summary"]
-    v = s.get(f"{key}_steady")
-    return None if v is None or (isinstance(v, float) and math.isnan(v)) else v
+    """The late mean of a per-layer metric (see LATE); "fill" is the solid laid per layer over the layer step (the
+    bed's packing once the surface keeps a steady depth below the land); "coverage_L1" is layer 1's coverage."""
+    if not r or not r.get("layers"):
+        return None
+    L = r["layers"]
+    if key == "coverage_L1":
+        return L[0].get("coverage")
+    dz_um = r["config"].get("dz", 30e-6) * 1e6
+    vals = [(d.get("solid_um") / dz_um if key == "fill" else d.get(key)) for d in late_layers(r)
+            if d.get("solid_um" if key == "fill" else key) is not None]
+    vals = [v for v in vals if not (isinstance(v, float) and math.isnan(v))]
+    return float(np.mean(vals)) if vals else None
 
 
 def nlayers(r):
@@ -65,7 +82,7 @@ def nlayers(r):
 
 
 def tool_feed(cases, out):
-    fig, axes = plt.subplots(1, 4, figsize=(15, 3.6))
+    fig, axes = plt.subplots(1, len(METRICS), figsize=(18.5, 3.6))
     for ax, (key, title, fmt) in zip(axes, METRICS):
         M = np.full((len(TOOLS), len(FEEDS)), np.nan)
         N = np.zeros_like(M)
@@ -78,7 +95,7 @@ def tool_feed(cases, out):
                     N[i, j] = nlayers(r)
         fin = M[np.isfinite(M)]
         lo, hi = (fin.min(), fin.max()) if fin.size else (0, 1)
-        if key in ("holes_D50", "Sa_um"):                 # darker = better everywhere
+        if key in LOWER_IS_BETTER:                        # darker = better everywhere
             im = ax.imshow(hi + lo - M, cmap=CMAP, vmin=lo, vmax=hi, aspect="auto")
         else:
             im = ax.imshow(M, cmap=CMAP, vmin=lo, vmax=hi, aspect="auto")
@@ -86,7 +103,7 @@ def tool_feed(cases, out):
             for j in range(len(FEEDS)):
                 if np.isfinite(M[i, j]):
                     dark = (M[i, j] - lo) / max(hi - lo, 1e-12)
-                    dark = 1 - dark if key in ("holes_D50", "Sa_um") else dark
+                    dark = 1 - dark if key in LOWER_IS_BETTER else dark
                     ax.text(j, i, fmt.format(M[i, j]) + (f"\n{int(N[i, j])} L" if N[i, j] < 10 else ""),
                             ha="center", va="center", fontsize=7.5, color="#ffffff" if dark > 0.55 else INK)
                 else:
@@ -98,9 +115,9 @@ def tool_feed(cases, out):
         ax.tick_params(length=0, colors=INK2)
         for s in ax.spines.values():
             s.set_visible(False)
-    fig.suptitle("Every tool with every feed: the mean over layers 3–10 (simulated, 30 µm layers, 40 mm/s, 12 mm "
-                 "plate section; darker is better; \"n L\": layers run so far)", fontsize=9.5, color=INK2, x=0.01,
-                 ha="left")
+    fig.suptitle("Every tool with every feed: the mean over the last 4 of 10 layers, and layer 1 on the bare plate "
+                 "(simulated, 30 µm layers, 40 mm/s, 12 mm plate section; darker is better; \"n L\": layers run so far)",
+                 fontsize=9.5, color=INK2, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(os.path.join(out, "tool_feed.png"), dpi=140)
     plt.close(fig)
@@ -109,9 +126,9 @@ def tool_feed(cases, out):
 def layers_fig(cases, out):
     names = [f"m1_{t}_sheet" for t in TOOLS]
     fig, axes = plt.subplots(1, 3, figsize=(14, 3.4))
-    for ax, (key, title) in zip(axes, (("packing_top", "packing of the new layer"),
+    for ax, (key, title) in zip(axes, (("solid_um", "solid laid per layer (µm; a 30 µm step at 0.5 is 15)"),
                                        ("coverage", "coverage by fresh powder"),
-                                       ("solid_um", "solid laid per layer (µm)"))):
+                                       ("holes_D50", "area in holes wider than D50"))):
         style(ax)
         for c, (nm, t) in zip(SERIES, zip(names, TOOLS)):
             r = cases.get(nm)
@@ -123,7 +140,9 @@ def layers_fig(cases, out):
             ax.plot(xs, ys, color=c, lw=2, marker="o", ms=4, label=TOOL_LABEL[t])
         ax.set_title(title, fontsize=9.5, color=INK, loc="left")
         ax.set_xlabel("layer", fontsize=8.5, color=INK2)
-    axes[0].legend(fontsize=7.5, frameon=False, loc="lower right")
+    axes[1].legend(fontsize=7.5, frameon=False, loc="lower right")
+    for ax in axes[1:]:
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     fig.suptitle("Layer by layer with the hopper's sheet (simulated, 30 µm, 40 mm/s)", fontsize=9.5, color=INK2,
                  x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.92))
@@ -142,6 +161,8 @@ SWEEPS = [
                        ("m1_cord_sheet_lift20", "cord +20 µm"), ("m1_steel_sheet_v20", "steel 20 mm/s"),
                        ("m1_steel_sheet", "steel 40 mm/s"), ("m1_steel_sheet_v80", "steel 80 mm/s"),
                        ("m1_steel_sheet_lift10", "steel +10 µm"), ("m1_steel_sheet_lift20", "steel +20 µm")]),
+    ("26 mm/s (the 'now' stage)", [(f"m2_{t}_sheet_v26", f"{t} 26 mm/s") for t in TOOLS] +
+     [("m2_cord_chamber_v26", "cord, chamber, 26"), ("m2_steel_chamber_v26", "steel, chamber, 26")]),
     ("dose and return", [("m1_cord_sheet_dose1p5", "dose 1.5×"), ("m1_cord_sheet", "dose 2×"),
                          ("m1_cord_sheet_dose3", "dose 3×"), ("m1_cord_sheet_retsim", "return before step"),
                          ("m1_cord_sheet_dz20_retsim", "20 µm, return before step")]),
@@ -157,9 +178,9 @@ SWEEPS = [
 
 
 def sweeps_fig(cases, out):
-    fig, axes = plt.subplots(2, len(SWEEPS), figsize=(18, 6.6), gridspec_kw=dict(hspace=0.55))
+    fig, axes = plt.subplots(2, len(SWEEPS), figsize=(21, 6.6), gridspec_kw=dict(hspace=0.55))
     for j, (title, items) in enumerate(SWEEPS):
-        for i, (key, lab) in enumerate((("packing_top", "packing"), ("coverage", "coverage"))):
+        for i, (key, lab) in enumerate((("fill", "solid ÷ step"), ("coverage", "coverage"))):
             ax = axes[i, j]
             style(ax)
             xs, ys, labs = [], [], []
@@ -176,8 +197,8 @@ def sweeps_fig(cases, out):
             ax.set_title(f"{title}: {lab}", fontsize=9, color=INK, loc="left")
             if key == "coverage":
                 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    fig.suptitle("Sweeps around the baseline (cord on the hopper's sheet, 30 µm, 40 mm/s; mean over layers 3–10, "
-                 "simulated; \"n L\": layers run so far)", fontsize=9.5, color=INK2, x=0.01, ha="left")
+    fig.suptitle("Sweeps around the baseline (cord on the hopper's sheet, 30 µm, 40 mm/s; mean over the last 4 "
+                 "layers, simulated; \"n L\": layers run so far)", fontsize=9.5, color=INK2, x=0.01, ha="left")
     fig.subplots_adjust(left=0.04, right=0.99, top=0.92, bottom=0.2, wspace=0.3)
     fig.savefig(os.path.join(out, "sweeps.png"), dpi=140)
     plt.close(fig)
@@ -232,23 +253,29 @@ def fmt(v, f="{:.3f}"):
 
 def tables(cases, hop, out):
     L = ["# Tables (simulated: DEM at real particle size, Chrono DEM-Engine 3.2, on BYU's ORC)", "",
-         "Means over layers 3–10 (\"steady\") unless the run has fewer layers so far (the layers column). Layer 1 is the "
-         "first stroke on the bare plate. Packing is the solid fraction of the new layer's nominal slab; coverage and "
-         "holes are seen from above, holes wider than D50; Sa is the bed's arithmetic roughness; D50 is by volume; "
-         "force per meter of tool width.", "",
-         "| Case | layers | packing L1 | packing | coverage L1 | coverage | holes | Sa (µm) | solid/layer (µm) | "
-         "D50 laid/dose (µm) | dose on plate | Fx (N/m) | thrown (max) | GPU wall (h) |",
+         "Late = the mean over the last 4 layers (layers 7–10 of 10; runs with fewer than 6 layers so far: layers 3 on, "
+         "see the layers column). Layer 1 is the first stroke on the bare plate. Solid/step is the solid laid per layer "
+         "over the layer step (the bed's packing once its surface keeps a steady depth below the land; a fully packed "
+         "layer at 0.5 gives 0.50). Coverage and holes are seen from above (holes: wider than D50). Sa is the bed's "
+         "arithmetic roughness. D50 is by volume. Dose on plate is the share of each layer's dose that ended on the "
+         "plate. Fx is the tool's mean drag per meter of tool width. Thrown is the most particles above 3 mm at once. "
+         "dt is the time step as a fraction of the smallest sphere's Rayleigh time.", "",
+         "| Case | layers | solid/step | coverage | holes | Sa (µm) | layer 1 coverage | D50 laid/dose (µm) | "
+         "dose on plate | Fx (N/m) | thrown (max) | overflow (spheres) | dt | GPU wall (h) |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for nm in sorted(cases):
         r = cases[nm]
         s = r["summary"]
-        L.append(f"| {nm} | {s['n_layers']} | {fmt(s.get('packing_top_L0'))} | {fmt(s.get('packing_top_steady'))} | "
-                 f"{fmt(s.get('coverage_L0'), '{:.0%}')} | {fmt(s.get('coverage_steady'), '{:.0%}')} | "
-                 f"{fmt(s.get('holes_D50_steady'), '{:.0%}')} | {fmt(s.get('Sa_um_steady'), '{:.1f}')} | "
-                 f"{fmt(s.get('solid_um_steady'), '{:.1f}')} | {fmt(s.get('D50_laid_steady_um'), '{:.1f}')}/"
-                 f"{fmt(s.get('D50_dose_um'), '{:.1f}')} | {fmt(s.get('dose_on_plate_steady'), '{:.0%}')} | "
-                 f"{fmt(abs(s['Fx_mean_N_per_m_steady']) if s.get('Fx_mean_N_per_m_steady') is not None else None, '{:.2f}')} | "
-                 f"{s.get('thrown_max', '–')} | {fmt((r.get('wall_s') or 0) / 3600, '{:.1f}')} |")
+        lay = late_layers(r)
+        d50 = [d["D_laid_um"][1] for d in lay if d.get("D_laid_um")]
+        fx = steady(r, "Fx_mean_N_per_m")
+        L.append(f"| {nm} | {s['n_layers']} | {fmt(steady(r, 'fill'), '{:.2f}')} | "
+                 f"{fmt(steady(r, 'coverage'), '{:.0%}')} | {fmt(steady(r, 'holes_D50'), '{:.0%}')} | "
+                 f"{fmt(steady(r, 'Sa_um'), '{:.1f}')} | {fmt(steady(r, 'coverage_L1'), '{:.0%}')} | "
+                 f"{fmt(float(np.nanmean(d50)) if d50 else None, '{:.1f}')}/{fmt(s.get('D50_dose_um'), '{:.1f}')} | "
+                 f"{fmt(steady(r, 'dose_on_plate'), '{:.0%}')} | {fmt(abs(fx) if fx is not None else None, '{:.3f}')} | "
+                 f"{s.get('thrown_max', '–')} | {s.get('overflow_total', '–')} | "
+                 f"{fmt(r['config'].get('dt_fac', 0.2), '{:g}')} | {fmt((r.get('wall_s') or 0) / 3600, '{:.1f}')} |")
     if hop:
         L += ["", "## Hopper sweep", "",
               "| Case | discharged (mg/mm) | rate early (mg/mm/s) | rate once flowing (mg/mm/s) | sheet top (mm) | "
