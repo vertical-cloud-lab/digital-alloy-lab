@@ -88,12 +88,13 @@ def ladder():
     y -= dy
     rung(y, [(elm.Switch(action=None), "CN708 relay (opens in alarm, latching)")], "K2 coil (5.8 W)", "K2", BLUE)
     y -= dy
-    rung(y, [(elm.Fuse(), "F1 15 A"), (elm.Switch(action=None), "K1"), (elm.Switch(action=None), "K2"),
-             (elm.Switch(action=None), "SSR1 D1D20 <- SOLO plate")],
-         "plate heaters 2 x 50 W", "24 V HEAT", BLUE)
+    rung(y, [(elm.Fuse(), "F1 25 A"), (elm.Fuse(), "F1a 13 A"), (elm.Switch(action=None), "K1 pole 1"),
+             (elm.Switch(action=None), "K2 pole 1"), (elm.Switch(action=None), "SSR1 D1D20 <- SOLO plate")],
+         "plate heaters (T3: 4 x 50 W)", "24 V HEAT", BLUE)
     y -= dy
-    rung(y, [(elm.Line().length(9.6), "(after K2)"), (elm.Switch(action=None), "SSR2 D1D20 <- SOLO block")],
-         "block heaters 2 x 50 W", "", BLUE)
+    rung(y, [(elm.Line().length(3.0), "(after F1)"), (elm.Fuse(), "F1b 13 A"), (elm.Switch(action=None), "K1 pole 2"),
+             (elm.Switch(action=None), "K2 pole 2"), (elm.Switch(action=None), "SSR2 D1D20 <- SOLO block")],
+         "block heaters (T3: 4 x 50 W)", "", BLUE)
 
     y -= 1.6 * dy
     rail_label(y + 0.6, "GAS: the room-O2 monitor closes the argon in hardware; the Pi only requests", GREEN)
@@ -132,7 +133,8 @@ def ladder():
     d.add(elm.Label().at((W, top + 0.5)).label("0 V", fontsize=10))
     d.add(elm.Label().at((W / 2, bot - 1.0)).label(
         "Rungs 'ch 1' and 'ch 2' run from the G9SE's own T11/T21 test outputs, not from the rail. Laser loops: the laser's "
-        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the LRS-350-24 output, not the control rail. 120 VAC "
+        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the HRP-600-24's output, not the control rail; F1, F1a "
+        "and F1b per install/power.md (FT-0: the LRS-350-24, one 15 A F1). 120 VAC "
         "rung: the receptacle by the strip doors through the door-sign box (F2, K5), not the control rail.\nPin "
         "numbers: io-list.csv (laser pins from IPG's 24-pin YLR guide; map the 2015 EOS unit on arrival).",
         fontsize=8, halign="center", color=GREY))
@@ -168,16 +170,19 @@ def single_line():
     box(ax, 14.5, 14.6, 6.0, 1.8, "interlock loops <- G9SE-201\nmodulation, analog <- RTC5\nRS-232 <- PC", fs=7.5,
         fc="#f7f7f7")
     arrow(ax, (13.0, 15.5), (14.5, 15.5), GREY, "", ls="--")
-    box(ax, 0.3, 6.0, 5.2, 7.2, "Circuit B\n120 V, 20 A\n(16 A continuous)\n\ntypical ~440 W (3.7 A)\nmax ~1.1 kW, 14.4 A\n"
-        "(sum of rated inputs)\n\npower strip with\nper-load fuses", fc="#fde0dd", fs=8)
+    box(ax, 0.3, 6.0, 5.2, 7.2, "Circuit B\n120 V: a 15 A receptacle\n(or a 20 A circuit)\n\ntypical ~560 W\n"
+        "max ~1.3 kW, 15.2 A\n(sum of rated inputs)\nmodel: 14.0 A warm-up,\n10.8 A held\n\npower strip with\n"
+        "per-load fuses", fc="#fde0dd", fs=8)
     loads = [
-        ("PC + monitor (RTC5 or RTC4 in a PCIe slot)", "200 / 400 W"),
+        ("PC + monitor (RTC5 or RTC4 in a PCIe slot) [UPS]", "200 / 400 W"),
         ("2 x 15 V 7 A supplies -> hurrySCAN POWER IN (+/-15 V, DB-9)", "60 / 200 W"),
-        ("Mean Well LRS-350-24 -> F1 -> K1 -> K2 -> SSR1/SSR2 -> 4 x 50 W heaters", "70 / 230 W"),
-        ("24 V 10 A CTRL supply -> G9SE, SOLO x2, CN708, K1-K4, valves, AO3000, OX-6 x2, lamps, fan, LEDs", "70 / 140 W"),
-        ("Zaber PS14S-48V37 48 V -> X-VSR20A -> X-LSM100B (power on the M8 chain)", "20 / 70 W"),
-        ("Pi 5 27 W supply (MCC 134, MCC 128, camera, RS-485)", "10 / 27 W"),
-        ("LDS12B (photodiode), DCPL2 28 V (AE), PicoScope on USB", "10 / 15 W"),
+        ("Mean Well HRP-600-24 -> F1 25 A -> F1a, F1b 13 A -> K1, K2 (a pole a zone) -> SSR1/SSR2 -> 8 x 50 W (T3)",
+         "188 / 455 W"),
+        ("24 V 10 A CTRL supply -> G9SE, SOLO x2, CN708, K1-K4, valves, AO3000, OX-6 x2, lamps, fan, LEDs [UPS]",
+         "70 / 140 W"),
+        ("Zaber PS14S-48V37 48 V -> X-VSR20A -> X-LSM100B (power on the M8 chain) [UPS]", "20 / 70 W"),
+        ("Pi 5 27 W supply (MCC 134, MCC 128, camera, RS-485) [UPS]", "10 / 27 W"),
+        ("LDS12B (photodiode), DCPL2 28 V (AE), PicoScope on USB [UPS, shed at a cut]", "10 / 15 W"),
     ]
     for i, (t, p) in enumerate(loads):
         yy = 12.4 - i * 1.05
@@ -192,10 +197,11 @@ def single_line():
     box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
         "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
         "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
-    ax.text(0.3, 1.2, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
-            "C if water-cooled; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
-            "inrush coordination (LRS-350-24 cold start 60 A; the laser's inrush is not published), earth leakage, "
-            "available fault current.", fontsize=7.5, color=GREY, va="bottom")
+    ax.text(0.3, 1.2, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V: a 15 A "
+            "receptacle or a 20 A circuit; Q1 15 A), C if water-cooled; PE bonding of the box, stages and laser (powder: "
+            "<= 0.1 ohm, PR 266).\n[UPS]: on the controls' UPS (install/ups.md). Inrush coordination, earth leakage "
+            "(about 2.4 mA on B) and available fault current (2.2 kA at most, estimate): install/power.md; the laser's "
+            "inrush is not published.", fontsize=7.5, color=GREY, va="bottom")
     return fig
 
 
