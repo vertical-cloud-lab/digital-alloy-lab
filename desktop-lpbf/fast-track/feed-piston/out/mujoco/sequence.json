@@ -1,0 +1,96 @@
+{
+ "t3_hopper": {
+  "bed": "t3",
+  "feed": "hopper",
+  "stroke_mm": 140.5,
+  "recoat_s": 5.682,
+  "segments": {
+   "return": 1.455,
+   "plate down": 0.024,
+   "settle": 0.1,
+   "vibrator lead": 0.05,
+   "spread": 3.552,
+   "host": 0.5
+  },
+  "carriage_range": [
+   -64.0,
+   76.5
+  ]
+ },
+ "t3_piston": {
+  "bed": "t3",
+  "feed": "dose chamber",
+  "stroke_mm": 151.0,
+  "recoat_s": 6.04,
+  "segments": {
+   "return": 1.556,
+   "plate down + dose up": 0.069,
+   "settle": 0.1,
+   "spread": 3.815,
+   "host": 0.5
+  },
+  "carriage_range": [
+   -68.5,
+   82.5
+  ],
+  "chamber_mm": [
+   30.0,
+   52.0
+  ],
+  "delta_mm": 0.2189,
+  "depth_mm": 85.1,
+  "cord_vs_raised_dose_mm": {
+   "cord at the start, 1.5 mm behind the back lip": 0.635,
+   "cord over the pocket's middle": -0.209,
+   "cord 1 mm in front of the front lip": 0.263
+  },
+  "recoat_s_minus_hopper": 0.358
+ },
+ "d40_hopper": {
+  "bed": "d40",
+  "feed": "hopper",
+  "stroke_mm": 66.6,
+  "recoat_s": 3.424,
+  "segments": {
+   "return": 0.744,
+   "plate down": 0.024,
+   "settle": 0.1,
+   "vibrator pulse + choke": 0.35,
+   "spread": 1.705,
+   "host": 0.5
+  },
+  "carriage_range": [
+   -31.1,
+   35.5
+  ]
+ },
+ "d40_piston": {
+  "bed": "d40",
+  "feed": "dose chamber",
+  "stroke_mm": 79.0,
+  "recoat_s": 3.513,
+  "segments": {
+   "return": 0.864,
+   "plate down + dose up": 0.034,
+   "settle": 0.1,
+   "spread": 2.015,
+   "host": 0.5
+  },
+  "carriage_range": [
+   -43.5,
+   35.5
+  ],
+  "chamber_mm": [
+   30.0,
+   42.0
+  ],
+  "delta_mm": 0.0592,
+  "depth_mm": 24.7,
+  "cord_vs_raised_dose_mm": {
+   "cord at the start, 1.5 mm behind the back lip": 0.735,
+   "cord over the pocket's middle": -0.049,
+   "cord 1 mm in front of the front lip": 0.383
+  },
+  "recoat_s_minus_hopper": 0.089
+ }
+}

@@ -1,0 +1,218 @@
+[
+ {
+  "new": "Bracket plate extension, 6061 10 mm (FPV-12)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 0.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Bracket plate extension, 6061 10 mm (FPV-12)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 0.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Vertical stage carriage, envelope est. (FPV-02)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 12.56,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Floor flange, 304 3 mm, O-ring face seal, 8 x M5 into deck taps (FPV-15)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 15.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Rod clamp block with the argon port, 6061 (FPV-11)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 15.6,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Arm, stage carriage to the clamp (FPV-11)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 15.6,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon push-in fitting 1/8 in. on the clamp (FPV-20)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 16.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Rod clamp block with the argon port, 6061 (FPV-11)",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 16.78,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes (FPV-08)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 17.6,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Floor flange, 304 3 mm, O-ring face seal, 8 x M5 into deck taps (FPV-15)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 18.06,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Rod clamp block with the argon port, 6061 (FPV-11)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 19.05,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Silicone boot, floor flange to sleeve, band-clamped (FPV-16)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 20.5,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Vertical stage, >= 90 mm travel, envelope est. (FPV-02)",
+  "ft1": "Piston-stage bracket plate and riser (MK-15)",
+  "gap_mm": 22.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Silicone boot, floor flange to sleeve, band-clamped (FPV-16)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 22.5,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Sleeve bottom plate with the rod gland, 2 FKM O-rings (FPV-14)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 26.5,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 28.02,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+  "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+  "gap_mm": 28.15,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Rod clamp block with the argon port, 6061 (FPV-11)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 28.34,
+  "bed_pz": -15.0
+ },
+ {
+  "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes (FPV-08)",
+  "ft1": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+  "gap_mm": 29.32,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Sleeve bottom plate with the rod gland, 2 FKM O-rings (FPV-14)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 29.79,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes (FPV-08)",
+  "ft1": "Zaber X-VSR20A-E01 piston stage",
+  "gap_mm": 31.65,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Silicone boot, floor flange to sleeve, band-clamped (FPV-16)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 34.38,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 36.1,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Sleeve bottom plate with the rod gland, 2 FKM O-rings (FPV-14)",
+  "ft1": "Rod gland plate, 2 O-rings (MK-07)",
+  "gap_mm": 36.87,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+  "ft1": "X-VSR20A platform",
+  "gap_mm": 38.98,
+  "bed_pz": 5.0
+ },
+ {
+  "new": "Floor flange, 304 3 mm, O-ring face seal, 8 x M5 into deck taps (FPV-15)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 41.35,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Silicone boot, floor flange to sleeve, band-clamped (FPV-16)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 48.35,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Sleeve bottom plate with the rod gland, 2 FKM O-rings (FPV-14)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 54.83,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 55.87,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 56.0,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Vertical stage, >= 90 mm travel, envelope est. (FPV-02)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 56.85,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Vertical stage carriage, envelope est. (FPV-02)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 60.03,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Rod clamp block with the argon port, 6061 (FPV-11)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 74.97,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Arm, stage carriage to the clamp (FPV-11)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 74.97,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes (FPV-08)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 77.09,
+  "bed_pz": 0.0
+ },
+ {
+  "new": "Argon push-in fitting 1/8 in. on the clamp (FPV-20)",
+  "ft1": "T-slot base and support rails",
+  "gap_mm": 82.73,
+  "bed_pz": 0.0
+ }
+]
