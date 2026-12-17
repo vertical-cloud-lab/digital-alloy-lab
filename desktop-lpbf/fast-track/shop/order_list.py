@@ -565,15 +565,18 @@ def cnc_table(cnc):
         if c["recommendation"] == "make in January":
             continue
         scs = c["recommendation"].startswith("SendCutSend")
-        price = money(float(c["usd"])) + ("" if scs else " (Dec 11)")
+        rq = c.get("xom_note", "").startswith("Dec 17")   # on the Dec 17 re-quote
+        price = money(float(c["usd"])) + ("" if scs else " (Dec 17)" if rq else " (Dec 11)")
         tier = "" if scs else f", {c['xom_tier'].replace('_', ' ')}"
+        when = (" (the office places it by 12:00 PM PT Friday)" if scs else
+                f", on quote {c['xom_quote']}" if rq else ", after a fresh quote")
         bench = (f"deburr, tap {c['threads']} holes by hand, check" if scs and int(c["threads"]) else "deburr and check")
         card = (f"{'' if scs else 'about '}{fmt(D.fromisoformat(c['arrives_on_card']))}"
                 + ("" if scs or not c.get("card_tier") or c["card_tier"] == c["xom_tier"] else
                    f" ({c['card_tier'].replace('_', ' ')}, {money(float(c['usd_on_card']))})")) if c.get("arrives_on_card") else "-"
         md.append(f"| {c['pid']} {esc(C.short(c['name'], 44))} | {c['state']} | {c['recommendation'].replace(' now', '')}{tier} | "
                   f"{c['qty']} | {price} | {fmt(D.fromisoformat(c['order_by']))}"
-                  f"{' (the office places it by 12:00 PM PT Friday)' if scs else ', after a fresh quote'} | "
+                  f"{when} | "
                   f"{'' if scs else 'about '}{fmt(D.fromisoformat(c['arrives']))} | {card} | {bench} | {esc(c['why'])} |")
     keep = [c for c in cnc if c["recommendation"] == "make in January"]
     md += ["", "Kept for the shop in January (117 EB from Wed Jan 6):", ""]
@@ -705,13 +708,15 @@ def card_section(rows):
         cd_usd = sum(float(c["usd_on_card"] or c["usd"]) for c in xom)
         a = sorted(D.fromisoformat(c["arrives"]) for c in xom)
         b = sorted(D.fromisoformat(c["arrives_on_card"]) for c in xom)
-        md.append(f"| **Xometry CNC** (after the re-quote) | {', '.join(c['pid'] for c in xom)} | "
-                  f"{round500(cd_usd)}-{round500(me_usd)} | the cheapest tiers still in time: {money(me_usd)}, in hand "
-                  f"{O.span(a[0], a[-1])} | the cheapest tiers in time: {money(cd_usd)}, in hand {O.span(b[0], b[-1])} | "
-                  f"About ${me_usd - cd_usd:,.0f} less, still in time for S2's Jan 6 and FT-0's Jan 7, but on slower "
-                  f"tiers: MK-02a lands about Jan 6 and MK-03 and MK-07 about Jan 7, not Jan 4, and MK-03 and MK-05 "
-                  f"come on the economy tier (made outside the US; customs not counted). Placed by the office a day "
-                  f"later, those tiers miss the need dates. Sterling re-quotes anyway, so he can pay in the same sitting |")
+        same = abs(me_usd - cd_usd) < 1
+        md.append(f"| **Xometry CNC** (quote Q45-2968-7519, Dec 17) | {', '.join(c['pid'] for c in xom)} | "
+                  f"{money(me_usd) if same else round500(cd_usd) + '-' + round500(me_usd)} | the cheapest tiers still "
+                  f"in time: {money(me_usd)}, in hand {O.span(a[0], a[-1])} | the cheapest tiers in time: {money(cd_usd)}, "
+                  f"in hand {O.span(b[0], b[-1])} | "
+                  + ("A day sooner, at the same price: each piece's cheapest tier (economy, made outside the US; customs "
+                     "not counted) is in time either way. The quote is in Sterling's Xometry account with every callout "
+                     "set; set MK-05's quantity to 10 before checkout (the quote ended at 1) |" if same else
+                     f"About ${me_usd - cd_usd:,.0f} less, on slower tiers that still make the need dates |"))
     md.append("| **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 "
               "tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) "
               "lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the "
@@ -797,10 +802,10 @@ def write_doc(rows, outside, live, T):
                 f"  - {', '.join(c['pid'] for c in cnc_scs)} from SendCutSend "
                 f"({money(sum(float(c['usd']) for c in cnc_scs))}): in hand {span(cnc_scs)} if the office places it by "
                 f"12:00 PM PT (1 pm Mountain) Friday, or Tue Dec 22 on the card by 1 pm Mountain Thursday.\n"
-                f"  - {', '.join(c['pid'] for c in cnc_xom)} from Xometry, re-quoted first (the run's sign-in stopped at "
-                f"a captcha): about {round500(sum(float(c['usd_on_card'] or c['usd']) for c in cnc_xom))} on the card "
-                f"Thursday, or about {round500(sum(float(c['usd']) for c in cnc_xom))} through the office Friday, at "
-                f"Dec 11 prices; in hand about {span(cnc_xom)}.\n"
+                f"  - {', '.join(c['pid'] for c in cnc_xom)} from Xometry, quote Q45-2968-7519 (Dec 17): "
+                f"{money(sum(float(c['usd']) for c in cnc_xom))} on the cheapest tier, economy (made outside the US), "
+                f"in hand about {span(cnc_xom)} through the office or a day sooner on the card, at the same price. Set "
+                f"MK-05's quantity to 10 on the quote before checkout.\n"
                 f"  - The shop keeps {', '.join(c['pid'] for c in cnc_keep)} for January.") if cnc else ""
     unread = [r["id"] for r in rows if r["group"] != "dropped" and (
         not r["lines"] or all(x["status"].lower().startswith("not read") for x in r["lines"]))]
@@ -857,9 +862,11 @@ rounds anything over $1,000 to the nearest $500.
      are then in hand about {O.span(zab['in_lo'], zab['in_hi'])}, after FT-1's Jan 11, so FT-1 waits for them.
   3. Use the card where it helps (section 0a):
      - SendCutSend's CNC pieces, by 1 pm Mountain;
-     - Xometry's, in the same sitting as the re-quote: about $550 less, still in time for S2 and FT-0, on slower tiers;
      - the used one-offs;
      - 101 CTB's stock, only if that session happens.
+
+     Xometry's six pieces don't need the card any more: the Dec 17 re-quote (Q45-2968-7519) has each one's cheapest
+     tier in time through the office too, at the same price (section 0a).
   4. Approve everything else through ME Orders: {len(me_rows)} rows, about {round500(sum(r['price'] for r in me_rows))}.
 - **What moved since the Dec 16 list,** which counted each lead time from approval:
   - **In-stock US orders:** in hand Mon Dec 21 to Mon Dec 28, where the Dec 16 list had Fri Dec 18 to Wed Dec 23.
@@ -1048,15 +1055,21 @@ so a Xometry order placed now arrives in January.
 Josh heard on Dec 16 that neither 101 CTB nor 117 EB will have staff over the break, so the CNC pieces on the path to
 FT-1 can't be made before Wed Jan 6. [`cnc_compare.py`](cnc_compare.py) weighs each one three ways
 ([`out/cnc-compare.md`](out/cnc-compare.md)): SendCutSend CNC ordered now (today's price and date, read live with no
-login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now (the Dec 11
-quotes, which carry each drawing's tolerances, since today's sign-in stopped at a captcha); or made in 117 EB from Jan
-6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it suits the
-pieces with no tighter callout. Xometry's prices are five days old and its dates are estimates (production days from
-the day the order reaches Xometry, plus shipping, not before Jan 4): **re-quote before ordering**, from a browser that
-passes Xometry's check, and check each part's own date. Its economy tier is made outside the US, so allow for customs.
-Through ME Orders the order reaches Xometry on Fri Dec 18, and a day later the cheaper tiers miss S2's Jan 6 and FT-0's
-Jan 7, so the table picks faster ones. Paid on Sterling's card while he re-quotes, it reaches Xometry on Thursday, and
-the cheaper tiers (in brackets) still make those dates.
+login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now; or made in
+117 EB from Jan 6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it
+suits the pieces with no tighter callout.
+
+The six pieces Xometry makes were quoted again at 01:46-01:54 UTC on Dec 17, through the lab's Pi rig, as one quote
+(Q45-2968-7519) with each piece's drawing and callouts
+([`out/xometry-requote-2026-12-17.csv`](out/xometry-requote-2026-12-17.csv), from
+[`../fab/out/xometry/results/10-dec17-requote.json`](../fab/out/xometry/results/10-dec17-requote.json)). For an order
+placed Dec 17, Xometry's own estimate is Jan 4 for its economy and domestic economy tiers and Dec 28 for standard. The
+table takes those dates, a working day later for the office's Friday order. The cheapest tier, economy, is in time
+either way: $1,334.81 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
+$2,031.44 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
+ordered. Set MK-05's quantity to 10 before checkout: the quote ended at 1, though its prices at 10 were read. Xometry
+showed each price as about 30 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
+check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 {cnc_table(cnc)}
 

@@ -8,9 +8,10 @@ recommended mix, out/queue.md), this compares
   ±.005″ overall ("We do not offer specialized or custom tolerancing for milled parts"; sendcutsend.com, read Dec 16),
   so it is offered only for pieces whose tightest callout is ±.005″ or looser. It doesn't tap unless asked; the
   threads here are tapped by hand at the bench.
-- **Xometry, ordered now:** the Dec 11 quotes (fab/out/xometry-quotes.csv, quoted with each piece's drawing, so to its
-  tolerances). Today's re-quote stopped at a captcha on Xometry's sign-in, so these prices are five days old. Arrival is
-  estimated: the tier's production days from the day the order reaches Xometry (skipping weekends and Dec 24-25, Dec 31
+- **Xometry, ordered now:** for the six pieces it makes, the Dec 17 re-quote (out/xometry-requote-2026-12-17.csv,
+  quote Q45-2968-7519, each piece with its drawing), with Xometry's own arrival date for an order placed Dec 17, a
+  working day later for each day the order is placed after that. For the rest, the Dec 11 quotes
+  (fab/out/xometry-quotes.csv, quoted with each piece's drawing, so to its tolerances), with arrival estimated: the tier's production days from the day the order reaches Xometry (skipping weekends and Dec 24-25, Dec 31
   - Jan 1), plus its shipping days (expedite 1, standard 2, domestic economy 3, economy 4), and never before Mon Jan 4,
   since Xometry's holiday page says CNC orders had to be in by Dec 9 to arrive by Dec 31.
 
@@ -66,6 +67,9 @@ NEED = {"S1": D(2027, 1, 4), "S2": D(2027, 1, 6), "FT-0": D(2027, 1, 7), "FT-1":
 RATE = 65.0
 LOOSE = (None, "±.005″")            # SendCutSend's ±.005″ holds these
 SCS_CSV = OUT / "sendcutsend-cnc-2026-12-16.csv"
+# Xometry's Dec 17 re-quote of the six pieces it makes (one quote, each with its drawing): every tier's price at the
+# FT-1 quantity and Xometry's own arrival date for an order placed Dec 17. It replaces the Dec 11 quotes for them.
+REQUOTE_CSV = OUT / "xometry-requote-2026-12-17.csv"
 CNC = ("ST-25Y", "DM-1", "VF-4")
 ANODIZE_BD = 0      # 0: anodize after first tracks (a decision to confirm; see the docstring)
 KEEP = {"MK-22b": "its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes "
@@ -115,9 +119,23 @@ def nbd(a, b):
     return n
 
 
-def xometry_options(q, qty, placed=PLACED):
-    """[(tier, made, price at the FT-1 quantity, production days, in-hand estimate)] from the Dec 11 quote, for an
-    order that reaches Xometry on `placed`."""
+def requotes():
+    """{pid: [option]} from the Dec 17 re-quote: Xometry's own arrival date for an order placed Dec 17."""
+    out = {}
+    if REQUOTE_CSV.exists():
+        for r in csv.DictReader(open(REQUOTE_CSV)):
+            out.setdefault(r["piece"], []).append(dict(tier=r["tier"], made=r["made"], usd=float(r["usd"]),
+                                                       days=int(r["lead_days"]), xom_arrives=D.fromisoformat(r["arrives"]),
+                                                       quote=r["quote"], read_utc=r["read_utc"]))
+    return out
+
+
+def xometry_options(q, qty, placed=PLACED, rq=None):
+    """[(tier, made, price at the FT-1 quantity, production days, in-hand estimate)] for an order that reaches
+    Xometry on `placed`: from the Dec 17 re-quote where there is one (Xometry's own arrival date, a working day later
+    for each working day the order is placed after Dec 17), else from the Dec 11 quote."""
+    if rq:
+        return [dict(o, arrive=O.in_hand(bd(o["xom_arrives"], nbd(ORDER, placed)), 0)) for o in rq]
     opts = []
     for slot in ("least", "standard", "fastest"):
         tier = q.get(f"xometry_{slot}_tier")
@@ -137,6 +155,7 @@ def main():
     hours = {r["pid"]: r for r in csv.DictReader(open(FT / "fab/out/hours.csv"))}
     scs = {r["pid"]: r for r in csv.DictReader(open(SCS_CSV))} if SCS_CSV.exists() else {}
     made_on, _ = inhouse_dates(P)
+    RQ = requotes()
     rows = []
     for pid in pids:
         p, m, q, h, s = P[pid], man.get(pid, {}), xq.get(pid, {}), hours.get(pid, {}), scs.get(pid, {})
@@ -166,7 +185,7 @@ def main():
             scs_why = ""
         scs_ok = scs_usd is not None and scs_arr is not None and not scs_why
         # Xometry
-        xo = xometry_options(q, qty)
+        xo = xometry_options(q, qty, rq=RQ.get(pid))
         in_time = sorted([o for o in xo if o["arrive"] <= need], key=lambda o: o["usd"])
         fastest = min(xo, key=lambda o: (o["arrive"], o["usd"])) if xo else None
         xpick = in_time[0] if in_time else fastest
@@ -217,7 +236,7 @@ def main():
         bench = round(0.25 + (0.1 * threads if rec == "SendCutSend now" else 0.0), 2)
         arrive = scs_arr if rec == "SendCutSend now" else (xpick["arrive"] if rec == "Xometry now" else None)
         # on Sterling's card the order reaches Xometry Thursday: the cheapest tier in time from then
-        xo_c = xometry_options(q, qty, placed=ORDER)
+        xo_c = xometry_options(q, qty, placed=ORDER, rq=RQ.get(pid))
         in_time_c = sorted([o for o in xo_c if o["arrive"] <= need], key=lambda o: o["usd"])
         xcard = in_time_c[0] if in_time_c else (min(xo_c, key=lambda o: (o["arrive"], o["usd"])) if xo_c else None)
         card = scs_card if rec == "SendCutSend now" else (xcard["arrive"] if rec == "Xometry now" and xcard else None)
@@ -234,7 +253,9 @@ def main():
             xom_usd_ft1_qty=f"{xpick['usd']:.2f}" if xpick else "", xom_production_days=xpick["days"] if xpick else "",
             xom_arrives_est=xpick["arrive"].isoformat() if xpick else "",
             xom_fastest=(f"{fastest['tier']} ${fastest['usd']:.2f} about {fastest['arrive']:%b %-d}" if fastest else ""),
-            xom_quote=q.get("xometry_quote", ""), xom_note=xom_why or "Dec 11 price (today's re-quote stopped at a captcha)",
+            xom_quote=(RQ[pid][0]["quote"] if pid in RQ else q.get("xometry_quote", "")),
+            xom_note=xom_why or ("Dec 17 re-quote; Xometry's own arrival date" if pid in RQ else
+                                 "Dec 11 price (the Dec 16 re-quote stopped at a captcha)"),
             recommendation=rec, why=why, order_by=ORDER.isoformat() if rec != "make in January" else "",
             placed=PLACED.isoformat() if rec != "make in January" else "",
             arrives=arrive.isoformat() if arrive else "", arrives_on_card=card.isoformat() if card else "",
@@ -265,14 +286,15 @@ def usd(x):
 def write_md(rows):
     L = ["# Buy or make: the CNC pieces on the path to FT-1 (`cnc_compare.py`)", "",
          "No shop access Dec 18 - Jan 5 (issue 455, follow-up of Dec 16). Each piece: SendCutSend CNC (the Dec 16 "
-         "live price and date; 6061 only, ±.005″, no drawing), Xometry (Dec 11 price with the drawing's tolerances; "
-         "arrival estimated, Jan 4 at the earliest), or made in 117 EB from Jan 6 (scenario C, everything made here). "
+         "live price and date; 6061 only, ±.005″, no drawing), Xometry (with the drawing's tolerances: the Dec 17 "
+         "re-quote and Xometry's own dates for the six pieces it makes, else the Dec 11 price with arrival estimated, "
+         "Jan 4 at the earliest), or made in 117 EB from Jan 6 (scenario C, everything made here). "
          "Prices are at FT-1's quantity.", "",
          "Dates count BYU's ordering lag (`byu_orders.py`, Sterling's comment of Dec 17): approved Thu Dec 17, the ME "
          "office places the order Fri Dec 18, and the vendor's clock starts then. On Sterling's card it starts "
          "Thursday; the totals give both.", "",
          "| Piece | State | Qty | Tightest callout | Make: hours (low / exp. / high), done | SendCutSend now | "
-         "Xometry now (Dec 11 price) | Recommendation |",
+         "Xometry now (Dec 17 or Dec 11 price) | Recommendation |",
          "|---|---|---:|---|---|---|---|---|"]
     for r in rows:
         mk = (f"{r['make_hours_low']} / {r['make_hours_expected']} / {r['make_hours_high']} h, "
@@ -308,8 +330,9 @@ def write_md(rows):
           "",
           "Need dates: S1 Mon Jan 4, S2 Wed Jan 6, FT-0 Thu Jan 7, FT-1 Mon Jan 11. MK-22b stays in the shop whatever "
           "the price: its bore is cut to the measured collimator. MK-19b and MK-21a count as done at their last shop "
-          "session, with the black anodize after first tracks (a decision to confirm). The Xometry prices are the "
-          "Dec 11 quotes: re-quote before ordering (today's sign-in stopped at a captcha). The SendCutSend reads, "
+          "session, with the black anodize after first tracks (a decision to confirm). The six pieces bought from "
+          "Xometry were quoted again on Dec 17 (Q45-2968-7519; set MK-05 to 10 before checkout); the rest keep their "
+          "Dec 11 quotes. The SendCutSend reads, "
           "with their times, are in [`sendcutsend-cnc-2026-12-16.csv`](sendcutsend-cnc-2026-12-16.csv), with a screenshot of "
           "each in [`sendcutsend-cnc-2026-12-16/`](sendcutsend-cnc-2026-12-16/) (`<piece>_q<quantity>.jpg`). Its prices "
           "include the default media-blast finish; MK-19b and MK-21a were read with black anodize."]

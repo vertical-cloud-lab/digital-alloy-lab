@@ -23,7 +23,7 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:dal-455-break-1@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261217T081500
 DTEND;TZID=America/Denver:20261217T083000
 SUMMARY:print on the H2D: MK-18a (Chris)
@@ -34,7 +34,7 @@ DESCRIPTION:S1 pieces MK-18a. Hours (low / expected / high): 2.3 / 5.2 / 7.
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-2@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261217T083000
 DTEND;TZID=America/Denver:20261217T090000
 SUMMARY:bench: MK-18a (Chris)
@@ -45,7 +45,7 @@ DESCRIPTION:S1 pieces MK-18a. Hours (low / expected / high): 0.2 / 0.4 / 0.
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-3@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261217T090000
 DTEND;TZID=America/Denver:20261217T143000
 SUMMARY:CAM: MK-22b\, MK-10a\, MK-10c (Chris)
@@ -56,7 +56,7 @@ DESCRIPTION:S1\, S2 pieces MK-22b\, MK-10a\, MK-10c. Hours (low / expected
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-4@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261218T081500
 DTEND;TZID=America/Denver:20261218T083000
 SUMMARY:print on the H2D: MK-17b\, MK-20a\, MK-20c (Chris)
@@ -68,7 +68,7 @@ DESCRIPTION:FT-0 pieces MK-17b\, MK-20a\, MK-20c. Hours (low / expected / h
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-5@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261218T083000
 DTEND;TZID=America/Denver:20261218T104500
 SUMMARY:CAM: MK-10c\, MK-06a (Chris)
@@ -79,7 +79,7 @@ DESCRIPTION:S2\, FT-0 pieces MK-10c\, MK-06a. Hours (low / expected / high)
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-6@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261221T081500
 DTEND;TZID=America/Denver:20261221T084500
 SUMMARY:CAM: MK-15c\, MK-12 (Audrey)
@@ -90,7 +90,7 @@ DESCRIPTION:FT-1 pieces MK-15c\, MK-12. Hours (low / expected / high): 0.5
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-7@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261221T081500
 DTEND;TZID=America/Denver:20261221T091500
 SUMMARY:bench: MK-17b\, MK-20a\, MK-20c (Josh)
@@ -101,7 +101,7 @@ DESCRIPTION:FT-0 pieces MK-17b\, MK-20a\, MK-20c. Hours (low / expected / h
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-8@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261221T091500
 DTEND;TZID=America/Denver:20261221T151500
 SUMMARY:CAM: MK-06a\, MK-03s\, MK-15c (Josh)
@@ -112,7 +112,7 @@ DESCRIPTION:FT-0\, FT-1 pieces MK-06a\, MK-03s\, MK-15c. Hours (low / expec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-9@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261222T081500
 DTEND;TZID=America/Denver:20261222T131500
 SUMMARY:bench: Cabinet: DIN rails cut and loaded (breaker\, terminals\, end
@@ -127,7 +127,7 @@ DESCRIPTION:S1 pieces Cabinet: DIN rails cut and loaded (breaker\, terminal
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-10@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261223T081500
 DTEND;TZID=America/Denver:20261223T151500
 SUMMARY:bench: MK-01\, MK-09a\, MK-09c\, MK-09d\, MK-09f\, MK-09g\, MK-02c\
@@ -140,7 +140,7 @@ DESCRIPTION:S1\, S2\, FT-1 pieces MK-01\, MK-09a\, MK-09c\, MK-09d\, MK-09f
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-11@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261230T081500
 DTEND;TZID=America/Denver:20261230T104500
 SUMMARY:bench: MK-16\, MK-15b (Audrey)
@@ -151,7 +151,7 @@ DESCRIPTION:FT-0\, FT-1 pieces MK-16\, MK-15b. Hours (low / expected / high
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-12@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20261230T081500
 DTEND;TZID=America/Denver:20261230T151500
 SUMMARY:bench: MK-09e\, MK-18b\, MK-22a\, MK-02d\, MK-11a\, MK-11b\, MK-16 
@@ -164,49 +164,22 @@ DESCRIPTION:S1\, S2\, FT-0 pieces MK-09e\, MK-18b\, MK-22a\, MK-02d\, MK-11
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-13@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270104T081500
-DTEND;TZID=America/Denver:20270104T093000
-SUMMARY:bench: MK-02a\, MK-02b\, MK-04\, MK-03\, MK-07 (Chris)
-LOCATION:lab bench
-DESCRIPTION:S2\, FT-0 pieces MK-02a\, MK-02b\, MK-04\, MK-03\, MK-07. Hours
-  (low / expected / high): 0.9 / 1.2 / 1.9. Supervision: none beyond the la
- b's rules (no laser\, no powder). Plan: desktop-lpbf/fast-track/shop/break
- -plan.md
-END:VEVENT
-BEGIN:VEVENT
-UID:dal-455-break-14@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270104T093000
-DTEND;TZID=America/Denver:20270104T151500
+DTEND;TZID=America/Denver:20270104T141500
 SUMMARY:bench: Gas panel: regulator\, valves\, tees and fittings on its boa
  rd\, ready to leak-check (no argon until the room's O2 monitor is up) (Chr
  is)
 LOCATION:CB 154
 DESCRIPTION:FT-0 pieces Gas panel: regulator\, valves\, tees and fittings o
  n its board\, ready to leak-check (no argon until the room's O2 monitor is
-  up). Hours (low / expected / high): 5.8 / 5.8 / 5.8. Supervision: none un
+  up). Hours (low / expected / high): 6.0 / 6.0 / 6.0. Supervision: none un
  til the laser or powder is involved. Plan: desktop-lpbf/fast-track/shop/br
  eak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-15@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270104T081500
-DTEND;TZID=America/Denver:20270104T084500
-SUMMARY:bench: Gas panel: regulator\, valves\, tees and fittings on its boa
- rd\, ready to leak-check (no argon until the room's O2 monitor is up) (Jos
- h)
-LOCATION:CB 154
-DESCRIPTION:FT-0 pieces Gas panel: regulator\, valves\, tees and fittings o
- n its board\, ready to leak-check (no argon until the room's O2 monitor is
-  up). Hours (low / expected / high): 0.2 / 0.2 / 0.2. Supervision: none un
- til the laser or powder is involved. Plan: desktop-lpbf/fast-track/shop/br
- eak-plan.md
-END:VEVENT
-BEGIN:VEVENT
-UID:dal-455-break-16@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-14@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270105T081500
 DTEND;TZID=America/Denver:20270105T151500
 SUMMARY:bench: Control cabinet: back panel in the enclosure\, supplies\, re
@@ -218,43 +191,55 @@ DESCRIPTION:S1 pieces Control cabinet: back panel in the enclosure\, suppli
   powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-17@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-15@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270105T081500
+DTEND;TZID=America/Denver:20270105T094500
+SUMMARY:bench: MK-02a\, MK-02b\, MK-04\, MK-03\, MK-05\, MK-07 (Chris)
+LOCATION:lab bench
+DESCRIPTION:S2\, FT-0 pieces MK-02a\, MK-02b\, MK-04\, MK-03\, MK-05\, MK-0
+ 7. Hours (low / expected / high): 1.1 / 1.5 / 2.2. Supervision: none beyon
+ d the lab's rules (no laser\, no powder). Plan: desktop-lpbf/fast-track/sh
+ op/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-16@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270105T094500
 DTEND;TZID=America/Denver:20270105T151500
 SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Chris)
 LOCATION:CB 154
 DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
-  / expected / high): 7.0 / 7.0 / 7.0. Supervision: none until the laser or
+  / expected / high): 5.5 / 5.5 / 5.5. Supervision: none until the laser or
+  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-17@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270105T081500
+DTEND;TZID=America/Denver:20270105T144500
+SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Josh)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
+  / expected / high): 6.5 / 6.5 / 6.5. Supervision: none until the laser or
   powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-18@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270105T081500
-DTEND;TZID=America/Denver:20270105T131500
-SUMMARY:bench: S1: unpack\; bench\, frame and fiber mast (Josh)
-LOCATION:CB 154
-DESCRIPTION:S1 pieces S1: unpack\; bench\, frame and fiber mast. Hours (low
-  / expected / high): 5.0 / 5.0 / 5.0. Supervision: none until the laser or
-  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
-END:VEVENT
-BEGIN:VEVENT
-UID:dal-455-break-19@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270105T131500
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270105T144500
 DTEND;TZID=America/Denver:20270105T151500
 SUMMARY:bench: Control cabinet: back panel in the enclosure\, supplies\, re
  lays and the Pi I/O node wired and checked on the bench (Josh)
 LOCATION:CB 154
 DESCRIPTION:S1 pieces Control cabinet: back panel in the enclosure\, suppli
  es\, relays and the Pi I/O node wired and checked on the bench. Hours (low
-  / expected / high): 2.0 / 2.0 / 2.0. Supervision: none until the laser or
+  / expected / high): 0.5 / 0.5 / 0.5. Supervision: none until the laser or
   powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-20@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-19@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T081500
 DTEND;TZID=America/Denver:20270106T111500
 SUMMARY:VF-4: E1 box\, MK-10c (Audrey)
@@ -264,8 +249,8 @@ DESCRIPTION:S2 pieces E1 box\, MK-10c. Hours (low / expected / high): 2.0 /
  ak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-21@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-20@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T111500
 DTEND;TZID=America/Denver:20270106T121500
 SUMMARY:bench: MK-10a\, E1 box (Audrey)
@@ -275,8 +260,8 @@ DESCRIPTION:S2 pieces MK-10a\, E1 box. Hours (low / expected / high): 0.6 /
  ). Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-22@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-21@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T081500
 DTEND;TZID=America/Denver:20270106T093000
 SUMMARY:ST-25Y: MK-10a (Chris)
@@ -288,8 +273,8 @@ DESCRIPTION:S2 pieces MK-10a. Hours (low / expected / high): 0.6 / 1.2 / 1.
  -plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-23@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-22@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T093000
 DTEND;TZID=America/Denver:20270106T120000
 SUMMARY:DM-1: MK-22b (Chris)
@@ -299,8 +284,8 @@ DESCRIPTION:S1 pieces MK-22b. Hours (low / expected / high): 1.1 / 2.6 / 3.
  d
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-24@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-23@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T120000
 DTEND;TZID=America/Denver:20270106T123000
 SUMMARY:bench: MK-22b (Chris)
@@ -310,8 +295,8 @@ DESCRIPTION:S1 pieces MK-22b. Hours (low / expected / high): 0.1 / 0.2 / 0.
  desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-25@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-24@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T081500
 DTEND;TZID=America/Denver:20270106T084500
 SUMMARY:ST-25Y: MK-10a (Josh)
@@ -323,8 +308,8 @@ DESCRIPTION:S2 pieces MK-10a. Hours (low / expected / high): 0.0 / 0.1 / 0.
  -plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-26@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-25@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T084500
 DTEND;TZID=America/Denver:20270106T124500
 SUMMARY:VF-4: MK-10a\, E1 box (Josh)
@@ -334,8 +319,8 @@ DESCRIPTION:S2 pieces MK-10a\, E1 box. Hours (low / expected / high): 2.4 /
  ak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-27@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-26@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T081500
 DTEND;TZID=America/Denver:20270106T104500
 SUMMARY:ST-25Y: MK-06a (Ronnie)
@@ -347,8 +332,8 @@ DESCRIPTION:FT-0 pieces MK-06a. Hours (low / expected / high): 1.3 / 2.5 /
  ak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-28@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-27@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270106T104500
 DTEND;TZID=America/Denver:20270106T121500
 SUMMARY:bench: E1 box (Ronnie)
@@ -358,8 +343,8 @@ DESCRIPTION:S2 pieces E1 box. Hours (low / expected / high): 1.1 / 1.5 / 2.
  desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-29@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-28@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T081500
 DTEND;TZID=America/Denver:20270107T090000
 SUMMARY:VF-4: MK-21a (Audrey)
@@ -369,8 +354,8 @@ DESCRIPTION:FT-0 pieces MK-21a. Hours (low / expected / high): 0.9 / 0.9 /
  .md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-30@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-29@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T090000
 DTEND;TZID=America/Denver:20270107T121500
 SUMMARY:bench: MK-06a\, MK-03s\, MK-19b\, MK-21a (Audrey)
@@ -380,8 +365,8 @@ DESCRIPTION:FT-0 pieces MK-06a\, MK-03s\, MK-19b\, MK-21a. Hours (low / exp
  no laser\, no powder). Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-31@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-30@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T081500
 DTEND;TZID=America/Denver:20270107T100000
 SUMMARY:ST-25Y: MK-06a\, MK-03s (Chris)
@@ -393,8 +378,8 @@ DESCRIPTION:FT-0 pieces MK-06a\, MK-03s. Hours (low / expected / high): 1.7
  /shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-32@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-31@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T100000
 DTEND;TZID=America/Denver:20270107T120000
 SUMMARY:VF-4: MK-10c (Chris)
@@ -404,8 +389,8 @@ DESCRIPTION:S2 pieces MK-10c. Hours (low / expected / high): 0.9 / 1.9 / 2.
  d
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-33@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-32@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T120000
 DTEND;TZID=America/Denver:20270107T123000
 SUMMARY:bench: MK-10c (Chris)
@@ -415,8 +400,8 @@ DESCRIPTION:S2 pieces MK-10c. Hours (low / expected / high): 0.1 / 0.2 / 0.
  desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-34@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-33@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T081500
 DTEND;TZID=America/Denver:20270107T103000
 SUMMARY:ST-25Y: MK-03s\, MK-19b\, MK-21a (Josh)
@@ -428,8 +413,8 @@ DESCRIPTION:FT-0 pieces MK-03s\, MK-19b\, MK-21a. Hours (low / expected / h
  ast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-35@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-34@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T103000
 DTEND;TZID=America/Denver:20270107T121500
 SUMMARY:VF-4: MK-19b\, MK-21a (Josh)
@@ -439,45 +424,56 @@ DESCRIPTION:FT-0 pieces MK-19b\, MK-21a. Hours (low / expected / high): 1.8
  reak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-36@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+UID:dal-455-break-35@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270107T081500
-DTEND;TZID=America/Denver:20270107T084500
-SUMMARY:bench: MK-21a\, MK-05 (Ronnie)
+DTEND;TZID=America/Denver:20270107T104500
+SUMMARY:DM-1: MK-15c (Ronnie)
+LOCATION:117 EB
+DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 1.0 / 2.4 / 
+ 3.5. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
+ .md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-36@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270107T104500
+DTEND;TZID=America/Denver:20270107T111500
+SUMMARY:bench: MK-21a (Ronnie)
 LOCATION:lab bench
-DESCRIPTION:FT-0 pieces MK-21a\, MK-05. Hours (low / expected / high): 0.3 
- / 0.4 / 0.5. Supervision: none beyond the lab's rules (no laser\, no powde
- r). Plan: desktop-lpbf/fast-track/shop/break-plan.md
+DESCRIPTION:FT-0 pieces MK-21a. Hours (low / expected / high): 0.1 / 0.1 / 
+ 0.2. Supervision: none beyond the lab's rules (no laser\, no powder). Plan
+ : desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-37@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270107T084500
-DTEND;TZID=America/Denver:20270107T123000
-SUMMARY:bench: S1: laser and optics on the bench\, the cabinet connected (R
- onnie)
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270107T111500
+DTEND;TZID=America/Denver:20270107T124500
+SUMMARY:bench: Control cabinet: back panel in the enclosure\, supplies\, re
+ lays and the Pi I/O node wired and checked on the bench (Ronnie)
 LOCATION:CB 154
-DESCRIPTION:S1 pieces S1: laser and optics on the bench\, the cabinet conne
- cted. Hours (low / expected / high): 3.6 / 3.6 / 3.6. Supervision: none un
- til the laser or powder is involved. Plan: desktop-lpbf/fast-track/shop/br
- eak-plan.md
+DESCRIPTION:S1 pieces Control cabinet: back panel in the enclosure\, suppli
+ es\, relays and the Pi I/O node wired and checked on the bench. Hours (low
+  / expected / high): 1.5 / 1.5 / 1.5. Supervision: none until the laser or
+  powder is involved. Plan: desktop-lpbf/fast-track/shop/break-plan.md
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-38@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270108T081500
-DTEND;TZID=America/Denver:20270108T101500
+DTEND;TZID=America/Denver:20270108T093000
 SUMMARY:DM-1: MK-15c (Audrey)
 LOCATION:117 EB
-DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.8 / 1.9 / 
- 2.8. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
+DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.5 / 1.1 / 
+ 1.7. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
  .md
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-39@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270108T101500
-DTEND;TZID=America/Denver:20270108T104500
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270108T093000
+DTEND;TZID=America/Denver:20270108T100000
 SUMMARY:bench: MK-15c (Audrey)
 LOCATION:lab bench
 DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.1 / 0.2 / 
@@ -486,7 +482,20 @@ DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.1 / 0.2 /
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-40@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270108T100000
+DTEND;TZID=America/Denver:20270108T120000
+SUMMARY:bench: S1: laser and optics on the bench\, the cabinet connected (A
+ udrey)
+LOCATION:CB 154
+DESCRIPTION:S1 pieces S1: laser and optics on the bench\, the cabinet conne
+ cted. Hours (low / expected / high): 2.0 / 2.0 / 2.0. Supervision: none un
+ til the laser or powder is involved. Plan: desktop-lpbf/fast-track/shop/br
+ eak-plan.md
+END:VEVENT
+BEGIN:VEVENT
+UID:dal-455-break-41@vertical-cloud-lab
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270108T081500
 DTEND;TZID=America/Denver:20270108T121500
 SUMMARY:bench: S1: laser and optics on the bench\, the cabinet connected (C
@@ -498,32 +507,21 @@ DESCRIPTION:S1 pieces S1: laser and optics on the bench\, the cabinet conne
  eak-plan.md
 END:VEVENT
 BEGIN:VEVENT
-UID:dal-455-break-41@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270108T081500
-DTEND;TZID=America/Denver:20270108T100000
-SUMMARY:DM-1: MK-15c (Josh)
-LOCATION:117 EB
-DESCRIPTION:FT-1 pieces MK-15c. Hours (low / expected / high): 0.7 / 1.6 / 
- 2.4. Supervision: as ST-25Y. Plan: desktop-lpbf/fast-track/shop/break-plan
- .md
-END:VEVENT
-BEGIN:VEVENT
 UID:dal-455-break-42@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
-DTSTART;TZID=America/Denver:20270108T100000
+DTSTAMP:20261217T020457Z
+DTSTART;TZID=America/Denver:20270108T081500
 DTEND;TZID=America/Denver:20270108T121500
 SUMMARY:bench: S1: laser and optics on the bench\, the cabinet connected (J
  osh)
 LOCATION:CB 154
 DESCRIPTION:S1 pieces S1: laser and optics on the bench\, the cabinet conne
- cted. Hours (low / expected / high): 2.4 / 2.4 / 2.4. Supervision: none un
+ cted. Hours (low / expected / high): 4.0 / 4.0 / 4.0. Supervision: none un
  til the laser or powder is involved. Plan: desktop-lpbf/fast-track/shop/br
  eak-plan.md
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-43@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270111T081500
 DTEND;TZID=America/Denver:20270111T121500
 SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Audrey)
@@ -534,7 +532,7 @@ DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-44@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270111T081500
 DTEND;TZID=America/Denver:20270111T121500
 SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Chris)
@@ -545,7 +543,7 @@ DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-45@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270111T081500
 DTEND;TZID=America/Denver:20270111T121500
 SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Josh)
@@ -556,7 +554,7 @@ DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-46@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270111T081500
 DTEND;TZID=America/Denver:20270111T101500
 SUMMARY:bench: S2: box fitted\, interlocks wired and proven (Ronnie)
@@ -567,7 +565,7 @@ DESCRIPTION:S2 pieces S2: box fitted\, interlocks wired and proven. Hours (
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-47@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270112T081500
 DTEND;TZID=America/Denver:20270112T101500
 SUMMARY:bench: FT-0: assembled in the box (Audrey)
@@ -578,7 +576,7 @@ DESCRIPTION:FT-0 pieces FT-0: assembled in the box. Hours (low / expected /
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-48@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270112T081500
 DTEND;TZID=America/Denver:20270112T121500
 SUMMARY:bench: FT-0: assembled in the box (Chris)
@@ -589,7 +587,7 @@ DESCRIPTION:FT-0 pieces FT-0: assembled in the box. Hours (low / expected /
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-49@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270112T081500
 DTEND;TZID=America/Denver:20270112T121500
 SUMMARY:bench: FT-0: assembled in the box (Josh)
@@ -600,7 +598,7 @@ DESCRIPTION:FT-0 pieces FT-0: assembled in the box. Hours (low / expected /
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-50@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270113T081500
 DTEND;TZID=America/Denver:20270113T121500
 SUMMARY:bench: FT-0: purge and heat\, with the O2 log (Chris)
@@ -611,7 +609,7 @@ DESCRIPTION:FT-0 pieces FT-0: purge and heat\, with the O2 log. Hours (low
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-51@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;TZID=America/Denver:20270113T081500
 DTEND;TZID=America/Denver:20270113T111500
 SUMMARY:bench: FT-0: purge and heat\, with the O2 log (Josh)
@@ -622,21 +620,21 @@ DESCRIPTION:FT-0 pieces FT-0: purge and heat\, with the O2 log. Hours (low
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-52@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:orders (Sterling)
 DESCRIPTION:In order-now.md section 0's order: first the line to the ME off
  ice (break staffing\, and the latest time an approved order is placed the 
  same day)\; then the Zaber requisition\; on the card\, SendCutSend's two C
- NC pieces by 1 pm Mountain\, the six Xometry pieces in the same sitting as
-  the re-quote (Xometry's sign-in stopped the run at a captcha)\, the used 
- one-offs\, and 101 CTB's stock if that session happens\; everything else t
- hrough ME Orders\, which places it Friday. Supervision: none
+ NC pieces by 1 pm Mountain\, the used one-offs\, and 101 CTB's stock if th
+ at session happens\; everything else through ME Orders\, which places it F
+ riday. The six Xometry pieces are on quote Q45-2968-7519\, at the same pri
+ ce either way (set MK-05 to 10 before checkout). Supervision: none
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-53@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:bookings (Chris)
@@ -647,7 +645,7 @@ DESCRIPTION:Book the ST-25Y\, DM-1 and VF-4 at 117 EB for Jan 6-15 at semes
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-54@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:fit-check prints (Chris)
@@ -659,7 +657,7 @@ DESCRIPTION:Start the fit-check copies on 117 EB's last open day: window st
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-55@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:hand-off (Chris)
@@ -669,7 +667,7 @@ DESCRIPTION:Record a short POV video walking through the January programs o
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-56@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:review (remote) (Brandon)
@@ -679,7 +677,7 @@ DESCRIPTION:Check order-now.md and out/cnc-compare.md against parts.csv and
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-57@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:prep (remote) (Audrey)
@@ -690,7 +688,7 @@ DESCRIPTION:Read the frame\, cabinet and gas-panel lists and drawings (brea
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-58@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:CAM review (remote) (Brandon)
@@ -700,7 +698,7 @@ DESCRIPTION:Review the CAM and programs for the pieces the shop keeps for J
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-59@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:prep (remote) (Audrey)
@@ -710,7 +708,7 @@ DESCRIPTION:Finish Saturday's reading\; write the receiving checklist for t
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-60@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:101 CTB favor session (Josh (if 101 CTB agrees))
@@ -725,7 +723,7 @@ DESCRIPTION:Only if it happens\, and only if its stock and tooling went on
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-61@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:video review (remote) (Ronnie\, Chris)
@@ -734,7 +732,7 @@ DESCRIPTION:Review the hand-off video and the fit-check photos\; comments o
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-62@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:video review (remote) (Ronnie\, Chris)
@@ -743,7 +741,7 @@ DESCRIPTION:Review the cabinet-rails video (Dec 22) and the first receiving
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-63@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:video review (remote) (Ronnie\, Chris)
@@ -753,7 +751,7 @@ DESCRIPTION:Review the bench videos: the SendCutSend and OSH Cut pieces' ch
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-64@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:video review (remote) (Ronnie)
@@ -761,7 +759,7 @@ DESCRIPTION:Review the gas-panel video (Jan 4). Supervision: none (remote)
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-65@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:CB 154 prep (Audrey)
@@ -772,7 +770,7 @@ DESCRIPTION:Clear and measure the bench area\; mark S1's footprint and the
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-66@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:safety paperwork (desk) (Audrey)
@@ -783,7 +781,7 @@ DESCRIPTION:Start the drafts the approvals need\, from the repo's safety pa
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-67@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:safety paperwork (desk) (Audrey)
@@ -792,7 +790,7 @@ DESCRIPTION:Finish the SOP\, user-list and powder-handling drafts\; Brandon
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-68@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Pi I/O node bring-up (Josh)
@@ -803,7 +801,7 @@ DESCRIPTION:Flash the Pi 5's card and install the control software\; test t
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-69@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:laser check-in (Josh)
@@ -814,7 +812,7 @@ DESCRIPTION:If the laser (L1) has landed (Dec 28 - Jan 5\, through the ELLB
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-70@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:receiving (Audrey)
@@ -825,7 +823,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-71@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:receiving (Audrey)
@@ -836,7 +834,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-72@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:receiving (Audrey)
@@ -847,7 +845,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-73@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:receiving (Audrey)
@@ -858,7 +856,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-74@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:receiving (Audrey)
@@ -869,7 +867,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-75@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:receiving (Audrey)
@@ -880,7 +878,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-76@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:receiving (Audrey)
@@ -891,7 +889,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-77@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:receiving (Josh)
@@ -902,7 +900,7 @@ DESCRIPTION:Pick up what landed at 350 EB (freight at the ELLB dock)\; chec
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-78@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -912,7 +910,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-79@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -922,7 +920,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-80@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -932,7 +930,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-81@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -942,7 +940,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-82@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -952,7 +950,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-83@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -962,7 +960,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-84@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -972,7 +970,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-85@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -982,7 +980,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-86@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -992,7 +990,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-87@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1002,7 +1000,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-88@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1012,7 +1010,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-89@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1022,7 +1020,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-90@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1032,7 +1030,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-91@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1042,7 +1040,7 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-92@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:video and CAM review (remote) (Brandon)
@@ -1052,28 +1050,28 @@ DESCRIPTION:Review the previous working day's POV videos (receiving\, bench
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-93@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:BYU holiday (Christmas): no work
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-94@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:BYU holiday (Christmas): no work
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-95@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:BYU holiday (New Year): no work
 END:VEVENT
 BEGIN:VEVENT
 UID:dal-455-break-96@vertical-cloud-lab
-DTSTAMP:20261217T014123Z
+DTSTAMP:20261217T020457Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:BYU holiday (New Year): no work

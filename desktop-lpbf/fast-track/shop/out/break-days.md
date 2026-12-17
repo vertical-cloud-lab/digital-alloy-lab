@@ -3,7 +3,7 @@
 | Thu Dec 17 | lab printer: H2D | MK-18a (S1) | 2.3 / 5.2 / 7.3 | Chris | none |
 | Thu Dec 17 | lab bench | MK-18a (S1) | 0.2 / 0.4 / 0.5 | Chris | none |
 | Thu Dec 17 | desk: CAM | MK-22b, MK-10a, MK-10c (S1, S2) | 2.5 / 5.4 / 7.8 | Chris | none |
-| Thu Dec 17 | orders | In order-now.md section 0's order: first the line to the ME office (break staffing, and the latest time an approved order is placed the same day); then the Zaber requisition; on the card, SendCutSend's two CNC pieces by 1 pm Mountain, the six Xometry pieces in the same sitting as the re-quote (Xometry's sign-in stopped the run at a captcha), the used one-offs, and 101 CTB's stock if that session happens; everything else through ME Orders, which places it Friday | | Sterling | none |
+| Thu Dec 17 | orders | In order-now.md section 0's order: first the line to the ME office (break staffing, and the latest time an approved order is placed the same day); then the Zaber requisition; on the card, SendCutSend's two CNC pieces by 1 pm Mountain, the used one-offs, and 101 CTB's stock if that session happens; everything else through ME Orders, which places it Friday. The six Xometry pieces are on quote Q45-2968-7519, at the same price either way (set MK-05 to 10 before checkout) | | Sterling | none |
 | Thu Dec 17 | bookings | Book the ST-25Y, DM-1 and VF-4 at 117 EB for Jan 6-15 at semester hours, and settle with Josh by noon whether 101 CTB's Dec 21 favor session happens: its stock has to go on Sterling's card that day | | Chris | none |
 | Thu Dec 17 | fit-check prints | Start the fit-check copies on 117 EB's last open day: window stack MK-02a/d/e (A1 or MK4S, PLA), beam-tube half-shells MK-10a (XL), T3 block and heater plate MK-24/25 (MK4S or A1), T3 nozzle and collector MK-27a/c (Form 4, Clear V5). Collect them by 5 pm; anything longer goes on the lab's H2D | | Chris | 117 EB open; read the nozzle diameters first |
 | Fri Dec 18 | lab printer: H2D | MK-17b, MK-20a, MK-20c (FT-0) | 2.6 / 2.5 / 3.4 | Chris | none |
@@ -44,14 +44,13 @@
 | Wed Dec 30 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
 | Thu Dec 31 | BYU holiday (New Year): no work | | | | |
 | Fri Jan 1 | BYU holiday (New Year): no work | | | | |
-| Mon Jan 4 | lab bench | MK-02a, MK-02b, MK-04, MK-03, MK-07 (S2, FT-0) | 0.9 / 1.2 / 1.9 | Chris | none |
-| Mon Jan 4 | CB 154: assembly | Gas panel: regulator, valves, tees and fittings on its board, ready to leak-check (no argon until the room's O2 monitor is up) | 5.8 (expected) | Chris | none until the laser or powder is involved |
-| Mon Jan 4 | CB 154: assembly | Gas panel: regulator, valves, tees and fittings on its board, ready to leak-check (no argon until the room's O2 monitor is up) | 0.2 (expected) | Josh | none until the laser or powder is involved |
+| Mon Jan 4 | CB 154: assembly | Gas panel: regulator, valves, tees and fittings on its board, ready to leak-check (no argon until the room's O2 monitor is up) | 6.0 (expected) | Chris | none until the laser or powder is involved |
 | Mon Jan 4 | receiving | Pick up what landed at 350 EB (freight at the ELLB dock); check each box against out/order-now.csv's in-hand dates; photograph, log and shelve it. Unbox each used one-off the day it lands and check it inside its return window | | Audrey | none |
 | Mon Jan 4 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
-| Tue Jan 5 | CB 154: assembly | S1: unpack; bench, frame and fiber mast | 7.0 (expected) | Chris | none until the laser or powder is involved |
-| Tue Jan 5 | CB 154: assembly | S1: unpack; bench, frame and fiber mast | 5.0 (expected) | Josh | none until the laser or powder is involved |
-| Tue Jan 5 | CB 154: assembly | Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench | 2.0 (expected) | Josh | none until the laser or powder is involved |
+| Tue Jan 5 | lab bench | MK-02a, MK-02b, MK-04, MK-03, MK-05, MK-07 (S2, FT-0) | 1.1 / 1.5 / 2.2 | Chris | none |
+| Tue Jan 5 | CB 154: assembly | S1: unpack; bench, frame and fiber mast | 5.5 (expected) | Chris | none until the laser or powder is involved |
+| Tue Jan 5 | CB 154: assembly | S1: unpack; bench, frame and fiber mast | 6.5 (expected) | Josh | none until the laser or powder is involved |
+| Tue Jan 5 | CB 154: assembly | Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench | 0.5 (expected) | Josh | none until the laser or powder is involved |
 | Tue Jan 5 | CB 154: assembly | Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench | 7.0 (expected) | Audrey | none until the laser or powder is involved |
 | Tue Jan 5 | video review (remote) | Review the gas-panel video (Jan 4) | | Ronnie | none (remote) |
 | Tue Jan 5 | receiving | Pick up what landed at 350 EB (freight at the ELLB dock); check each box against out/order-now.csv's in-hand dates; photograph, log and shelve it. Unbox each used one-off the day it lands and check it inside its return window | | Josh | none |
@@ -73,14 +72,15 @@
 | Thu Jan 7 | lab bench | MK-06a, MK-03s, MK-19b, MK-21a (FT-0) | 2.8 / 3.1 / 4.4 | Audrey | none |
 | Thu Jan 7 | 117 EB: ST-25Y | MK-03s, MK-19b, MK-21a (FT-0) | 2.2 / 2.2 / 3.0 | Josh | 117 EB staff; a lab assistant runs or signs off the Haas |
 | Thu Jan 7 | 117 EB: VF-4 | MK-19b, MK-21a (FT-0) | 1.8 / 1.8 / 2.4 | Josh | as above |
-| Thu Jan 7 | lab bench | MK-21a, MK-05 (FT-0) | 0.3 / 0.4 / 0.5 | Ronnie | none |
-| Thu Jan 7 | CB 154: assembly | S1: laser and optics on the bench, the cabinet connected | 3.6 (expected) | Ronnie | none until the laser or powder is involved |
+| Thu Jan 7 | 117 EB: DM-1 | MK-15c (FT-1) | 1.0 / 2.4 / 3.5 | Ronnie | as above |
+| Thu Jan 7 | lab bench | MK-21a (FT-0) | 0.1 / 0.1 / 0.2 | Ronnie | none |
+| Thu Jan 7 | CB 154: assembly | Control cabinet: back panel in the enclosure, supplies, relays and the Pi I/O node wired and checked on the bench | 1.5 (expected) | Ronnie | none until the laser or powder is involved |
 | Thu Jan 7 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
-| Fri Jan 8 | 117 EB: DM-1 | MK-15c (FT-1) | 0.8 / 1.9 / 2.8 | Audrey | as above |
+| Fri Jan 8 | 117 EB: DM-1 | MK-15c (FT-1) | 0.5 / 1.1 / 1.7 | Audrey | as above |
 | Fri Jan 8 | lab bench | MK-15c (FT-1) | 0.1 / 0.2 / 0.4 | Audrey | none |
-| Fri Jan 8 | 117 EB: DM-1 | MK-15c (FT-1) | 0.7 / 1.6 / 2.4 | Josh | as above |
 | Fri Jan 8 | CB 154: assembly | S1: laser and optics on the bench, the cabinet connected | 4.0 (expected) | Chris | none until the laser or powder is involved |
-| Fri Jan 8 | CB 154: assembly | S1: laser and optics on the bench, the cabinet connected | 2.4 (expected) | Josh | none until the laser or powder is involved |
+| Fri Jan 8 | CB 154: assembly | S1: laser and optics on the bench, the cabinet connected | 4.0 (expected) | Josh | none until the laser or powder is involved |
+| Fri Jan 8 | CB 154: assembly | S1: laser and optics on the bench, the cabinet connected | 2.0 (expected) | Audrey | none until the laser or powder is involved |
 | Fri Jan 8 | video and CAM review (remote) | Review the previous working day's POV videos (receiving, bench and assembly; machining from Jan 6) and the next shop day's programs; comments on issue 455 | | Brandon | none (remote) |
 | Mon Jan 11 | CB 154: assembly | S2: box fitted, interlocks wired and proven | 4.0 (expected) | Chris | none until the laser or powder is involved |
 | Mon Jan 11 | CB 154: assembly | S2: box fitted, interlocks wired and proven | 4.0 (expected) | Josh | none until the laser or powder is involved |

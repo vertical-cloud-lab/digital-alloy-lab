@@ -497,9 +497,9 @@ CTB_PIECES = ["MK-06a"]   # then MK-10a's lathe work as far as it gets (its slit
 FIXED = [
     (D(2026, 12, 17), "Sterling", "orders", "In order-now.md section 0's order: first the line to the ME office "
      "(break staffing, and the latest time an approved order is placed the same day); then the Zaber requisition; on "
-     "the card, SendCutSend's two CNC pieces by 1 pm Mountain, the six Xometry pieces in the same sitting as the "
-     "re-quote (Xometry's sign-in stopped the run at a captcha), the used one-offs, and 101 CTB's stock if that session "
-     "happens; everything else through ME Orders, which places it Friday", "none"),
+     "the card, SendCutSend's two CNC pieces by 1 pm Mountain, the used one-offs, and 101 CTB's stock if that session "
+     "happens; everything else through ME Orders, which places it Friday. The six Xometry pieces are on quote "
+     "Q45-2968-7519, at the same price either way (set MK-05 to 10 before checkout)", "none"),
     (D(2026, 12, 17), "Chris", "bookings", "Book the ST-25Y, DM-1 and VF-4 at 117 EB for Jan 6-15 at semester hours, "
      "and settle with Josh by noon whether 101 CTB's Dec 21 favor session happens: its stock has to go on Sterling's "
      "card that day", "none"),

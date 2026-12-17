@@ -41,9 +41,11 @@ rounds anything over $1,000 to the nearest $500.
      are then in hand about Wed Jan 20 - Fri Jan 29, after FT-1's Jan 11, so FT-1 waits for them.
   3. Use the card where it helps (section 0a):
      - SendCutSend's CNC pieces, by 1 pm Mountain;
-     - Xometry's, in the same sitting as the re-quote: about $550 less, still in time for S2 and FT-0, on slower tiers;
      - the used one-offs;
      - 101 CTB's stock, only if that session happens.
+
+     Xometry's six pieces don't need the card any more: the Dec 17 re-quote (Q45-2968-7519) has each one's cheapest
+     tier in time through the office too, at the same price (section 0a).
   4. Approve everything else through ME Orders: 74 rows, about $27,500.
 - **What moved since the Dec 16 list,** which counted each lead time from approval:
   - **In-stock US orders:** in hand Mon Dec 21 to Mon Dec 28, where the Dec 16 list had Fri Dec 18 to Wed Dec 23.
@@ -73,7 +75,7 @@ rounds anything over $1,000 to the nearest $500.
   (section 5). Another $150.19 waits on the feed-piston study (issue 422), MON5 and the T3 bed.
 - **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b):
   - MK-09c, MK-09g from SendCutSend ($627.36): in hand Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday, or Tue Dec 22 on the card by 1 pm Mountain Thursday.
-  - MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry, re-quoted first (the run's sign-in stopped at a captcha): about $1,500 on the card Thursday, or about $2,000 through the office Friday, at Dec 11 prices; in hand about Jan 4-7.
+  - MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry, quote Q45-2968-7519 (Dec 17): $1,335 on the cheapest tier, economy (made outside the US), in hand about Jan 5 through the office or a day sooner on the card, at the same price. Set MK-05's quantity to 10 on the quote before checkout.
   - The shop keeps MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c for January.
 - **Can't be in hand by Wed Jan 6, even if approved on Dec 17:**
   - **B10** (80/20 knee braces): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28.
@@ -155,7 +157,7 @@ office's closure is involved.
 | order | rows | price | through ME Orders (placed Fri Dec 18) | on Sterling's card (placed Thu Dec 17) | what the card changes |
 |---|---|---:|---|---|---|
 | **SendCutSend CNC** | MK-09c, MK-09g | $627.36 | in hand Wed Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday; Mon Dec 28 after that | in hand Tue Dec 22, if paid by 1 pm Mountain Thursday | 1 day sooner, or 6 if the office misses Friday's cut-off. The S1 frame's brackets and gussets: bench work over the break |
-| **Xometry CNC** (after the re-quote) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,500-$2,000 | the cheapest tiers still in time: $2,232, in hand Mon Jan 4 - Thu Jan 7 | the cheapest tiers in time: $1,679, in hand Mon Jan 4 - Thu Jan 7 | About $553 less, still in time for S2's Jan 6 and FT-0's Jan 7, but on slower tiers: MK-02a lands about Jan 6 and MK-03 and MK-07 about Jan 7, not Jan 4, and MK-03 and MK-05 come on the economy tier (made outside the US; customs not counted). Placed by the office a day later, those tiers miss the need dates. Sterling re-quotes anyway, so he can pay in the same sitting |
+| **Xometry CNC** (quote Q45-2968-7519, Dec 17) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,335 | the cheapest tiers still in time: $1,335, in hand Tue Jan 5 | the cheapest tiers in time: $1,335, in hand Mon Jan 4 | A day sooner, at the same price: each piece's cheapest tier (economy, made outside the US; customs not counted) is in time either way. The quote is in Sterling's Xometry account with every callout set; set MK-05's quantity to 10 before checkout (the quote ended at 1) |
 | **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the earliest, after a 7:30 am start | in hand Fri Dec 18, if each tube's page says 'Delivers tomorrow' (neither was read) | The session can only happen with the card. Without it, skip the session: it moves no date |
 | AutomationDirect (the whole Thursday order) | C6 | $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
 | **The used one-offs and L9** (one seller each) | L1, L3, L4, L5b, L9, G5 | $5,524 in all; each under $3,500 | ME Orders can buy from OCO's own store (L1), a day later; for eBay, 'special purchasing requirements will apply' | on the card Thursday | Holds each one-off a day sooner (each can sell), with no eBay paperwork in the office's queue. L9 is decided by Tue Dec 22, when only the card can place it before Jan 4 |
@@ -478,26 +480,32 @@ so a Xometry order placed now arrives in January.
 Josh heard on Dec 16 that neither 101 CTB nor 117 EB will have staff over the break, so the CNC pieces on the path to
 FT-1 can't be made before Wed Jan 6. [`cnc_compare.py`](cnc_compare.py) weighs each one three ways
 ([`out/cnc-compare.md`](out/cnc-compare.md)): SendCutSend CNC ordered now (today's price and date, read live with no
-login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now (the Dec 11
-quotes, which carry each drawing's tolerances, since today's sign-in stopped at a captcha); or made in 117 EB from Jan
-6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it suits the
-pieces with no tighter callout. Xometry's prices are five days old and its dates are estimates (production days from
-the day the order reaches Xometry, plus shipping, not before Jan 4): **re-quote before ordering**, from a browser that
-passes Xometry's check, and check each part's own date. Its economy tier is made outside the US, so allow for customs.
-Through ME Orders the order reaches Xometry on Fri Dec 18, and a day later the cheaper tiers miss S2's Jan 6 and FT-0's
-Jan 7, so the table picks faster ones. Paid on Sterling's card while he re-quotes, it reaches Xometry on Thursday, and
-the cheaper tiers (in brackets) still make those dates.
+login: [`out/sendcutsend-cnc-2026-12-16.csv`](out/sendcutsend-cnc-2026-12-16.csv)); Xometry ordered now; or made in
+117 EB from Jan 6. SendCutSend machines 6061-T6 only, from the model, to ±.005″ overall, and doesn't tap unless asked: it
+suits the pieces with no tighter callout.
+
+The six pieces Xometry makes were quoted again at 01:46-01:54 UTC on Dec 17, through the lab's Pi rig, as one quote
+(Q45-2968-7519) with each piece's drawing and callouts
+([`out/xometry-requote-2026-12-17.csv`](out/xometry-requote-2026-12-17.csv), from
+[`../fab/out/xometry/results/10-dec17-requote.json`](../fab/out/xometry/results/10-dec17-requote.json)). For an order
+placed Dec 17, Xometry's own estimate is Jan 4 for its economy and domestic economy tiers and Dec 28 for standard. The
+table takes those dates, a working day later for the office's Friday order. The cheapest tier, economy, is in time
+either way: $1,334.81 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
+$2,031.44 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
+ordered. Set MK-05's quantity to 10 before checkout: the quote ended at 1, though its prices at 10 were read. Xometry
+showed each price as about 30 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
+check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 | piece | state | buy from | qty | price | approve | in hand through ME Orders (placed Fri Dec 18) | on the card (placed Thu Dec 17) | then, at the bench | why |
 |---|---|---|---:|---:|---|---|---|---|---|
 | MK-09c Angle brackets, plates to the cross-beams… | S1 | SendCutSend | 4 | $531.28 | Thu Dec 17 (the office places it by 12:00 PM PT Friday) | Wed Dec 23 | Tue Dec 22 | deburr and check | holds its tolerances and arrives Wed Dec 23, before Jan 4 (Xometry's economy is $183 but arrives about Jan 7) |
 | MK-09g Head-plate gussets over the input stack… | S1 | SendCutSend | 2 | $96.08 | Thu Dec 17 (the office places it by 12:00 PM PT Friday) | Wed Dec 23 | Tue Dec 22 | deburr, tap 3 holes by hand, check | holds its tolerances and arrives Wed Dec 23, before Jan 4 |
-| MK-02a Window ring Ø120, Ø100.5 seat (box) | S2 | Xometry, standard | 1 | $295.98 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | about Wed Jan 6 (domestic economy, $241.01) | deburr and check | standard arrives about Mon Jan 4 for $296; the shop would finish it Thu Jan 7, after Jan 6, for 4.6 h |
-| MK-02b Window retaining flange Ø120… | S2 | Xometry, standard | 1 | $312.14 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | about Mon Jan 4 | deburr and check | standard arrives about Mon Jan 4 for $312; the shop would finish it Thu Jan 7, after Jan 6, for 3.9 h |
-| MK-04 Heater plate | FT-0 | Xometry, standard | 1 | $383.20 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | about Mon Jan 4 | deburr and check | standard arrives about Mon Jan 4 for $383; the shop would finish it Fri Jan 8, after Jan 7, for 7.0 h |
-| MK-05 Substrate discs (10) | FT-0 | Xometry, domestic economy | 10 | $533.97 (Dec 11) | Thu Dec 17, after a fresh quote | about Thu Jan 7 | about Thu Jan 7 (economy, $253.72) | deburr and check | domestic economy arrives about Thu Jan 7 for $534; the shop would finish it Fri Jan 8, after Jan 7, for 5.1 h |
-| MK-07 Rod gland plate, 2 x AS568-112 rod seals | FT-0 | Xometry, standard | 1 | $301.40 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | about Thu Jan 7 (domestic economy, $251.77) | deburr and check | standard arrives about Mon Jan 4 for $301; the shop would finish it Fri Jan 8, after Jan 7, for 6.1 h |
-| MK-03 Well block, 40.00 H7 bore | FT-0 | Xometry, standard | 1 | $405.37 (Dec 11) | Thu Dec 17, after a fresh quote | about Mon Jan 4 | about Thu Jan 7 (economy, $237.38) | deburr and check | standard arrives about Mon Jan 4 for $405; the shop would finish it Fri Jan 8, after Jan 7, for 5.4 h |
+| MK-02a Window ring Ø120, Ø100.5 seat (box) | S2 | Xometry, economy | 1 | $195.81 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $196; the shop would finish it Thu Jan 7, after Jan 6, for 4.6 h |
+| MK-02b Window retaining flange Ø120… | S2 | Xometry, economy | 1 | $194.57 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $195; the shop would finish it Thu Jan 7, after Jan 6, for 3.9 h |
+| MK-04 Heater plate | FT-0 | Xometry, economy | 1 | $222.23 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $222; the shop would finish it Fri Jan 8, after Jan 7, for 7.0 h |
+| MK-05 Substrate discs (10) | FT-0 | Xometry, economy | 10 | $268.17 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $268; the shop would finish it Fri Jan 8, after Jan 7, for 5.1 h |
+| MK-07 Rod gland plate, 2 x AS568-112 rod seals | FT-0 | Xometry, economy | 1 | $203.46 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $203; the shop would finish it Fri Jan 8, after Jan 7, for 6.1 h |
+| MK-03 Well block, 40.00 H7 bore | FT-0 | Xometry, economy | 1 | $250.57 (Dec 17) | Thu Dec 17, on quote Q45-2968-7519 | about Tue Jan 5 | about Mon Jan 4 | deburr and check | economy arrives about Tue Jan 5 for $251; the shop would finish it Fri Jan 8, after Jan 7, for 5.4 h |
 
 Kept for the shop in January (117 EB from Wed Jan 6):
 
