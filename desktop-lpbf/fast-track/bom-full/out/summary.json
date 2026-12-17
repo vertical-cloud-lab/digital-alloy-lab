@@ -1,86 +1,86 @@
 {
- "rows": 578,
- "lines": 743,
+ "rows": 591,
+ "lines": 760,
  "totals": {
   "FT-0": {
-   "shop": 55691.75,
-   "outside": 52109.65,
+   "shop": 56797.21,
+   "outside": 53215.11,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72040.25,
-   "outside": 65427.17,
+   "shop": 73198.96,
+   "outside": 66585.88,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78726.09,
-   "outside": 73095.31,
+   "shop": 79830.82,
+   "outside": 74200.04,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
  },
  "parts_csv": {
   "FT-0": {
-   "low": 34814.4,
-   "high": 57538.31
+   "low": 37314.4,
+   "high": 60538.31
   },
   "FT-1": {
-   "low": 48304.52,
-   "high": 77851.28
+   "low": 50804.52,
+   "high": 80851.28
   },
   "FT-1V": {
-   "low": 54630.15,
-   "high": 82068.52
+   "low": 57130.15,
+   "high": 85068.52
   }
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 384,
-  "pieces": 1788,
-  "pieces_with_spares": 2039,
+  "unique_parts": 395,
+  "pieces": 1817,
+  "pieces_with_spares": 2073,
   "length_rows": 53,
   "services": 5,
   "outside": {
-   "unique_parts": 389,
-   "pieces": 1807,
-   "pieces_with_spares": 2058,
+   "unique_parts": 400,
+   "pieces": 1836,
+   "pieces_with_spares": 2092,
    "length_rows": 39,
    "services": 4
   }
  },
  "FT-1": {
-  "unique_parts": 446,
-  "pieces": 1943,
-  "pieces_with_spares": 2236,
+  "unique_parts": 459,
+  "pieces": 1985,
+  "pieces_with_spares": 2288,
   "length_rows": 61,
   "services": 7,
   "outside": {
-   "unique_parts": 469,
-   "pieces": 1984,
-   "pieces_with_spares": 2277,
+   "unique_parts": 482,
+   "pieces": 2026,
+   "pieces_with_spares": 2329,
    "length_rows": 43,
    "services": 4
   }
  },
  "FT-1V": {
-  "unique_parts": 436,
-  "pieces": 1930,
-  "pieces_with_spares": 2219,
+  "unique_parts": 447,
+  "pieces": 1947,
+  "pieces_with_spares": 2240,
   "length_rows": 60,
   "services": 5,
   "outside": {
-   "unique_parts": 447,
-   "pieces": 1959,
-   "pieces_with_spares": 2248,
+   "unique_parts": 458,
+   "pieces": 1976,
+   "pieces_with_spares": 2269,
    "length_rows": 43,
    "services": 4
   }
  },
  "top10_FT-1": [
   {
-   "bom_id": "B0379",
+   "bom_id": "B0384",
    "description": "Insulated wire ferrules, 18 AWG (Z+F), 500/pk",
    "vendor": "AutomationDirect",
    "part_number": "V30AE000009",
@@ -101,21 +101,21 @@
    "qty": 125
   },
   {
-   "bom_id": "B0411",
+   "bom_id": "B0416",
    "description": "Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",
    "vendor": "AutomationDirect",
    "part_number": "L-8-18-0-C",
    "qty": 100
   },
   {
-   "bom_id": "B0380",
+   "bom_id": "B0385",
    "description": "Insulated wire ferrules, 14 AWG",
    "vendor": "AutomationDirect",
    "part_number": "V30AE000052",
    "qty": 80
   },
   {
-   "bom_id": "B0408",
+   "bom_id": "B0413",
    "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
    "vendor": "AutomationDirect",
    "part_number": "DN-T12-A",
@@ -129,24 +129,24 @@
    "qty": 58
   },
   {
-   "bom_id": "B0378",
+   "bom_id": "B0383",
    "description": "Insulated wire ferrules, 22 AWG [substitute: AutomationDirect V30AE000006 (Z+F), AutomationDirect's smallest ferrule is 20 AWG]",
    "vendor": "AutomationDirect",
    "part_number": "V30AE000006",
    "qty": 40
   },
   {
+   "bom_id": "B0106",
+   "description": "M4 flat washer, DIN 125, 18-8 stainless (under the duct screws)",
+   "vendor": "Bolt Depot",
+   "part_number": "4514",
+   "qty": 34
+  },
+  {
    "bom_id": "B0008",
    "description": "M8 x 1.25 hex nylon-insert lock nut, class 8 steel, zinc plated (DIN 985)",
    "vendor": "Bolt Depot",
    "part_number": "4806",
-   "qty": 24
-  },
-  {
-   "bom_id": "B0013",
-   "description": "M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded)",
-   "vendor": "Bolt Depot",
-   "part_number": "6232",
    "qty": 24
   }
  ]
