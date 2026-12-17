@@ -91,6 +91,7 @@ COLUMNS = [
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b")
+URL_RE = re.compile(r"https?://\S+")
 BANNED_WORDS = re.compile(r"\b(halite|investor|investors|term sheet|valuation)\b", re.IGNORECASE)
 
 VOLUME_PLACEHOLDER = (
@@ -234,8 +235,9 @@ def validate(rows, parts):
             errors.append(f"{tag}: looks like an e-mail address")
         if PHONE_RE.search(text):
             errors.append(f"{tag}: looks like a phone number")
-        if BANNED_WORDS.search(text):
-            errors.append(f"{tag}: mentions {BANNED_WORDS.search(text).group(0)!r}")
+        prose = URL_RE.sub(" ", text)  # URLs can hold words like 'investors' in a path
+        if BANNED_WORDS.search(prose):
+            errors.append(f"{tag}: mentions {BANNED_WORDS.search(prose).group(0)!r}")
     return errors
 
 
