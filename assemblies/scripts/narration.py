@@ -79,8 +79,8 @@ PARTS = {
             "P4-T05": "A part fatigue test to two or three design lives.",
             "P4-T06": "And an installation fit check on the pylon.",
         },
-        evidence=("Airbus's installation photos are copyrighted, so they are linked rather than shown, along with "
-                  "the catalog's reconstruction."),
+        evidence=("Airbus's photos of the bracket are copyrighted, so they are linked, not shown. Shown: an A350's "
+                  "Trent XWB pylon at the Berlin air show, under an open license, and the catalog's reconstruction."),
     ),
     "p5_kickbracket": dict(
         assembly=("Part five is a titanium bracket in the F-22's cockpit kick panel. The aluminum original corroded "

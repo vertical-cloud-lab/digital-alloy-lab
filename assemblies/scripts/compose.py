@@ -57,7 +57,7 @@ EVIDENCE = {   # files in EVD, in panel order (credits in ../evidence_credits.cs
                     "P1_nasa_rdre_hotfire.jpg"],
     "p2_tank": ["P2_nasa_punch_espa.jpg", "P2_nasa_gpm_vibe.jpg", "P2_catalog_render.png"],
     "p3_fuelnozzle": ["P3_us20140367494_fig3.png", "P3_nasa_grc_combustor_rig.jpg", "P3_catalog_render.png"],
-    "p4_pylonbracket": ["P4_catalog_render.png"],
+    "p4_pylonbracket": ["P4_commons_a350_pylon_side.jpg", "P4_commons_a350_pylon_aft.jpg", "P4_catalog_render.png"],
     "p5_kickbracket": ["P5_usaf_190116-F-OD616-0001.jpg", "P5_usaf_f22_cockpit_museum.jpg"],
     "p6_horn": ["P6_nasa_tempestd.jpg", "P6_nasa_gpm_tvac.jpg", "P6_catalog_render.png"],
 }
@@ -428,6 +428,7 @@ class Cut:
         self.audio = []      # (start_s, wav)
         self.caps = []       # (start_s, end_s, text)
         self.last = None
+        self.markers = []    # (start_s, chapter title)
 
     def t(self):
         return self.n / FPS
@@ -545,6 +546,7 @@ def add_footage(cut, ft, tag, label="Real test footage, representative (not this
 def add_part(cut, key):
     m = META[key]
     nar = N.PARTS[key]
+    cut.markers.append((cut.t(), f"{m['id']}: {m['name']}"))
     # 1 title + assembly animation
     tc = title_card([m["id"], m["name"], m["mat"]], f"System: {m['system']} (grade {m['sys_grade']})")
     cut.frame(tc)
@@ -628,11 +630,15 @@ def cmd_full():
             add_part(cut, key)
     cut.frame(title_card(["Sources and credits", "assemblies/README.md and evidence_credits.csv"],
                          "Narration: Piper TTS, LJSpeech voice (public domain). Images and test footage: NASA, U.S. Air "
-                         "Force, U.S. Space Force (public domain); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
+                         "Force, U.S. Space Force (public domain); A350 pylon photos: Julian Herzog (CC BY 4.0); NASA/JPL-Caltech (credited); the catalog's own reconstructions (MIT)."))
     d_nar = cut.say(N.OUTRO, "outro")
     cut.hold(max(4.0, d_nar))
     os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
     out, dur = cut.encode(os.path.join(OUT, "video", "six-parts-full-cut.mp4"))
+    with open(os.path.join(OUT, "video", "six-parts-full-cut.chapters.txt"), "w") as fh:
+        fh.write("0:00 Introduction\n")
+        for s, title in cut.markers:
+            fh.write(f"{int(s) // 60}:{int(s) % 60:02d} {title}\n")
     print("video", out, f"{dur:.1f} s")
 
 
