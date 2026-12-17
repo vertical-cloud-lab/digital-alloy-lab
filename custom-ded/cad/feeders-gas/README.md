@@ -23,7 +23,7 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
   the carrier gas's drag and pressure act inside the weighed body. The module weighs 3.0 kg, so with a 0.5 kg lot
   the cell carries 70% of its rating.
 - **Checks:** `checks.py` finds 0 clashes in all 8 build states of the baseline and all 7 of the rack variant.
-- **Grades** (57 parts in this subsystem): A 2, B 20, C 1, D 6, M 28. The six D parts are the two bought feeders,
+- **Grades** (60 parts in this subsystem): A 2, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO listing
   showed a captcha from the runner and through the lab Pi. If the real unit is bigger, a pair of Guosheng-size
   cabinets (533 x 480 x 1617 mm) would still fit the floor zone. A Greenstone or Metco dual-hopper cabinet would not.
@@ -50,6 +50,7 @@ The animation was not re-rendered, as the task asked.
 | Y mixer, 5 into 1 (BOM H04) | under the right top rail at (1110, 425), Z 1400-1470, on a bracket | short, rising feeder hoses; two spare inlets |
 | Main hose clamp | on the right top rail at (1000, 425, 1620) | the main hose's fixed bend (R 110) ends here, so the S-span to the head starts from a fixed point |
 | Gas panel (BOM G01-G04, G09) | back face, X 380-980, Z 600-1120, on 40 mm standoffs off the lower-bay back skin | near the chamber's back-wall diffusers and the cylinder; the floor feeders take the right side |
+| Carrier lines, panel to feeders | behind the panel (Y 861), down the back-right corner, then along the right side at Z 150 | 1.3, 1.8 and 3.2 m of 6 x 4 PU; no line crosses another |
 
 The footprint with this subsystem is X 0-1560 and Y -340 to 1066. Without it, the footprint is X 0-1100 and Y -21 to
 850. The O2 analyzer (BOM G05, not this subsystem) is 69 mm from the weighing feeder's hose and 140 mm from the
@@ -72,7 +73,7 @@ listed there with their URL and sha256. They are not committed.
 | Pololu Tic T500 stepper controller | A | Pololu's STEP |
 | Pololu 2267 NEMA 17 stepper | B | data sheet and dimension diagram |
 | ISO 4762 M5 x 16 lid screws | B | the standard |
-| Antistatic 6 x 4 PU hoses (SMC TAU0604), gas loop (TU0604) | B | SMC tubing catalogs |
+| Antistatic 6 x 4 PU powder hoses (SMC TAU0604); carrier lines and the gas loop (TU0604) | B | SMC tubing catalogs |
 | Bought disc feeders (2 x cabinet, disc housing and hopper, outlet fitting) | D | class proxy: Raycham RC-PGF-S maker's page and scaled photo |
 | Weighing feeder made parts, stand, mixer and its bracket, clamp, panel plate, shelves, brackets, standoffs | M | designed here (`feeders_gas.py`) |
 
@@ -135,9 +136,16 @@ listed there with their URL and sha256. They are not committed.
 
 A 600 x 520 x 3 mm aluminum plate carries the regulator on a bracket, four valves in a row (flow vertical), the
 rotameter through the plate (Dwyer's surface-mount holes), two MFC shelves and six bulkhead unions along the top
-edge. The outlets are carrier 1-3, shield, chamber purge and a spare. The room over each MFC's connector is 67 mm
-(shelf 1) and 79 mm (shelf 2), against about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free
-for two more MFCs.
+edge. The outlets are carriers 2, 1 and 3, shield, chamber purge and a spare (that order lets the three carrier
+lines leave without crossing). The room over each MFC's connector is 67 mm (shelf 1) and 79 mm (shelf 2), against
+about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs.
+
+**Carrier lines.** Three 6 x 4 mm PU lines (SMC TU0604, R 15 minimum) run from the bulkhead unions' backs through the
+40 mm gap behind the panel, down the machine's back-right corner outside the frame, and along the right side at Z 150.
+They end at a carrier-gas inlet on each cabinet's back face (its position is an estimate: the NTO's is not published)
+and at the weighing feeder's clip post, where the line continues as the feeder's gas loop. Line 3 passes under the
+weighing feeder's powder hose, which arcs over the gas port, with 14 mm (baseline) and 11 mm (rack) to spare. The
+panel's internal tubing (regulator, valves, MFCs, rotameter) is not drawn.
 
 ## Checks
 
@@ -147,7 +155,7 @@ for two more MFCs.
 | Tightest powder-line bend | 110 mm (main hose's fixed bend, weighing hose, weighing loop) | 110 mm |
 | Feeder hoses to the mixer | 141.6 and 136.2 mm | 180.8 and 173.2 mm |
 | Every powder line ≥ R 100 | yes | yes |
-| Model | 150 parts, 688.3 kg | 132 parts, 750.4 kg |
+| Model | 153 parts, 688.5 kg | 135 parts, 750.6 kg |
 
 `python custom-ded/check_all.py` passes (spelling, prices in prose, contact details, quick model checks).
 
@@ -206,5 +214,5 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    `custom-ded/design/audit/` read H03, G01, G02 and G03 too. Its G03 has 3 MFCs, this branch has 4.
 7. **Controls (another child):** the C line for PWM-to-0-10 V converters has 4. Driving every MFC and both bought
    feeders by analog needs 6. The Alicats' RS-232 would need none.
-8. **Not modeled:** the argon cylinder and its two-cylinder manifold (BOM G08), and the gas lines from the panel to
-   the feeders and the head.
+8. **Not modeled:** the argon cylinder and its two-cylinder manifold (BOM G08), the panel's internal tubing, and
+   the shield and purge lines from the panel into the chamber (they end at the head's and the chamber's ports).

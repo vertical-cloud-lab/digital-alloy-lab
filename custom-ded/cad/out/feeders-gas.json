@@ -24,7 +24,7 @@
  "grades": {
   "D": 6,
   "M": 28,
-  "B": 20,
+  "B": 23,
   "A": 2,
   "C": 1
  },
@@ -36,7 +36,7 @@
   "Powder feeder 2: disc housing and 3 L hopper (NTO class proxy)",
   "Powder feeder 2: powder outlet fitting"
  ],
- "mass_kg": 140.0,
+ "mass_kg": 140.2,
  "heel": [
   {
    "feeder": "weighing feeder (designed here)",
@@ -420,7 +420,7 @@
   ],
   "cabinets": [
    [
-    1060.0,
+    1052.0,
     -10.0,
     0.0
    ],
@@ -445,6 +445,30 @@
    "gap_mm": 141.4
   }
  ],
+ "carrier_lines": [
+  {
+   "bulkhead": "carrier 2",
+   "to": "Powder feeder 2",
+   "length_mm": 1289,
+   "min_radius_mm": 15.0
+  },
+  {
+   "bulkhead": "carrier 1",
+   "to": "Powder feeder 1",
+   "length_mm": 1820,
+   "min_radius_mm": 15.0
+  },
+  {
+   "bulkhead": "carrier 3 (weighing feeder)",
+   "to": "Weighing feeder",
+   "length_mm": 3210,
+   "min_radius_mm": 15.0
+  }
+ ],
+ "carrier3_vs_powder_hose_mm": {
+  "baseline": 14.1,
+  "rack": 11.3
+ },
  "lines": [
   {
    "line": "Main powder hose, mixer to gland (z = 0)",
@@ -593,12 +617,12 @@
   "baseline": {
    "clashes": 0,
    "states": 8,
-   "contacts": 424
+   "contacts": 449
   },
   "rack": {
    "clashes": 0,
    "states": 7,
-   "contacts": 397
+   "contacts": 422
   }
  },
  "gas": {

@@ -567,7 +567,8 @@ GP = {"PU": 600.0, "PV": 520.0, "t": 3.0,
       "fitting_l": 20.0,                      # 3/8 NPT x 6 mm push-in adapter past the MFC port face (estimate)
       "outlets_u": (60.0, 140.0, 220.0, 300.0, 380.0, 460.0), "outlet_v": 490.0}
 GP_NAMES = ("main", "purge", "carrier", "shield")
-GP_OUT = ("carrier 1", "carrier 2", "carrier 3", "shield / center gas", "chamber purge", "spare (plugged)")
+GP_OUT = ("carrier 2", "carrier 1", "carrier 3 (weighing feeder)", "shield / center gas", "chamber purge",
+          "spare (plugged)")   # in this order so the three carrier lines leave the panel without crossing
 GP_MFC = ("carrier 1", "carrier 2", "carrier 3", "shield")
 
 
@@ -623,13 +624,43 @@ def gas_panel_ports():
     return {nm: (uu, g["outlet_v"], -g["t"] - (KQ2E06["L"] - g["t"]) / 2) for nm, uu in zip(GP_OUT, g["outlets_u"])}
 
 
+def carrier_lines(M, T=None):
+    """The three carrier lines, panel to feeders, in final world mm (both variants: the panel stays in the rack
+    variant and the floor parts land where they are in the baseline). Returns [(bulkhead, target, points)]."""
+    T = panel_T() if T is None else T
+    g, L = GP, LAY
+    ports = dict(zip(GP_OUT, g["outlets_u"]))
+    yb, zl, R = L["carrier_y"], L["carrier_z"], L["carrier_r"]
+    w_in = -(KQ2E06["L"] - g["t"]) / 2 + 8.0                  # tube end 8 mm inside the union's back end
+    out = []
+    for bulk, target, xl, zk in L["carrier"]:
+        p0 = to_world(T, (ports[bulk], g["outlet_v"], w_in))
+        pts = [p0, (p0[0], yb, p0[2]), (p0[0], yb, zk), (xl, yb, zk), (xl, yb, zl)]
+        if target.startswith("Powder feeder"):
+            cb = [c for c in L["cab"] if c["name"] == target][0]
+            x_face = cb["xy"][0] - CAB["d"] / 2                 # back face (yaw 0)
+            pts += [(xl, cb["xy"][1], zl), (x_face - 2.0, cb["xy"][1], CAB["gas_in_z"])]
+        else:
+            gp = wf_ports((L["wf_origin"][0], L["wf_origin"][1], L["wf_stand"][4]))["gas"]
+            yr, zt = L["carrier_rise_y"], L["carrier_top_z"]
+            pts += [(xl, yr, zl), (xl, yr, zt), (gp[0], gp[1], zt), tuple(gp)]
+        path, probs = M.fillet_path([np.asarray(p, float) for p in pts], R)
+        assert not probs, f"carrier line {bulk}: corners {probs} do not fit R {R}"
+        out.append((bulk, target, path))
+    return out
+
+
 def gas_panel_parts(M, T, state=6, name="Gas panel"):
-    """Gas panel parts placed by the 4x4 matrix T (panel frame -> world)."""
+    """Gas panel parts placed by the 4x4 matrix T (panel frame -> world), and the carrier lines to the feeders."""
     P = []
     for lab, shp, kw in gas_panel_local():
         kw = dict(kw)
         col = COLF.get(kw.pop("color"), "#999999")
         P.append(M.Part(f"{name}: {lab}", "gas", col, state, place(shp, T), **kw))
+    for bulk, target, pts in carrier_lines(M, T):
+        P.append(M.Part(f"{name}: {bulk} line to {target} (6 x 4 PU)", "gas", COLF["gas"], state, None,
+                        mesh=M.tube_mesh(pts, 3.0), mass=round(polyline_length(pts) * 2.6e-5, 3), grade="B",
+                        src="smc_tu"))
     return resolve_src(P)
 
 
@@ -642,7 +673,8 @@ CAB = {"w": 351.0, "d": 450.0, "h": 1000.0, "body_h": 526.0, "caster_h": 75.0, "
        "disc_housing": (93.5, 48.0), "neck": (60.0, 72.0), "cap_lo": (78.5, 40.0), "tube": (64.0, 257.0),
        "cap_hi": (78.5, 32.0), "knob": (15.0, 24.0),
        "outlet_dz": 22.0, "outlet_len": 35.0, "screen": (180.0, 130.0, 8.0), "mass": 45.0,
-       "hopper_l": 3.0, "groove": (10.0, 0.8), "rpm": (0.0, 10.0)}
+       "hopper_l": 3.0, "groove": (10.0, 0.8), "rpm": (0.0, 10.0),
+       "gas_in_z": 150.0, "gas_in_len": 8.0}     # carrier-gas inlet on the back face (estimate)
 
 
 def cabinet_levels():
@@ -686,6 +718,9 @@ def cabinet_local(outlet_side=+1):
     out.append(("disc housing, neck and hopper caps", stack, dict(color="feeder_dark", mass=2.5)))
     out.append((f"hopper tube ({c['hopper_l']:.0f} L, clear)", _cylz(0, 0, z["caplo1"], z["tube1"], c["tube"][0]),
                 dict(color="acrylic", mass=0.9)))
+    gi = _cyl((-d2 - c["gas_in_len"], 0.0, c["gas_in_z"]), (1, 0, 0), 5.5, c["gas_in_len"] + 1.0).cut(
+        _cyl((-d2 - c["gas_in_len"] - 1.0, 0.0, c["gas_in_z"]), (1, 0, 0), 3.0, c["gas_in_len"] + 3.0))
+    out.append(("carrier-gas inlet fitting (6 mm, estimate)", gi, dict(color="brass", mass=0.03)))
     s = outlet_side
     n0 = np.array([0.0, s * c["neck"][0] - s * 2.0, z["outlet"]])
     dn = np.array([0.0, s * math.cos(math.radians(45)), math.sin(math.radians(45))])
@@ -724,6 +759,13 @@ LAY = {
     "panel_T": ((980.0, 893.0, 600.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, 1.0, 0.0)),
     "panel_standoff": 40.0,
     "hose_r": 110.0, "hose_od": 6.0,
+    # carrier lines, 6 x 4 PU (SMC TU0604, 15 mm minimum bend radius): from the panel's bulkhead backs through the
+    # 40 mm gap behind the panel (Y 861), down the back-right corner outside the frame, then along the right side at
+    # Z 150 (clipped to the frame, clips not drawn) to each feeder. (bulkhead, target, lane X, level Z behind the panel)
+    "carrier": [("carrier 2", "Powder feeder 2", 1039.0, 1056.0),
+                ("carrier 1", "Powder feeder 1", 1027.0, 1044.0),
+                ("carrier 3 (weighing feeder)", "Weighing feeder", 1015.0, 1032.0)],
+    "carrier_y": 861.0, "carrier_z": 150.0, "carrier_r": 15.0, "carrier_rise_y": -20.0, "carrier_top_z": 1030.0,
 }
 
 
@@ -881,6 +923,10 @@ JOINTS_FG = [
     ("Weighing feeder: P-clips", "Weighing feeder: carrier-gas loop", "hose in its clip"),
     ("Weighing feeder: stepper", "Weighing feeder: motor leads", "leads leave the motor"),
     ("Gas panel: standoffs", "Lower-bay side and back skins", "panel standoffs on the back skin"),
+    (" line to ", "Gas panel: bulkhead unions", "line in its push-in union"),
+    (" line to Powder feeder", "cabinet on casters", "line in the feeder's carrier-gas inlet"),
+    (" line to Weighing feeder", "Weighing feeder: carrier-gas loop", "line continues as the feeder's gas loop"),
+    (" line to Weighing feeder", "Weighing feeder: P-clips", "line in its clip"),
 ]
 
 

@@ -223,7 +223,8 @@ def main():
     allbb = bbox_of(machine, lambda p: True)
     others = bbox_of(machine, lambda p: not is_mine(p))
     res["footprint"] = {"all": allbb, "without_feeders_gas": others,
-                        "gas_panel": bbox_of(machine, lambda p: p["name"].startswith("Gas panel")),
+                        "gas_panel": bbox_of(machine, lambda p: p["name"].startswith("Gas panel")
+                                             and " line to " not in p["name"]),
                         "weighing": bbox_of(machine, lambda p: p["name"].startswith("Weighing feeder")
                                             and "hose" not in p["name"]),
                         "cabinets": bbox_of(machine, lambda p: p["name"].startswith("Powder feeder")
@@ -231,6 +232,20 @@ def main():
     o2 = [p for p in parts if p["name"].startswith("O2 analyzer")]
     if o2:
         res["o2_gap"] = nearest(o2[0], mine, OUT)
+
+    # ---------------------------------------------------------------- carrier lines, panel to feeders
+    res["carrier_lines"] = []
+    for bulk, target, pts in FG.carrier_lines(M):
+        res["carrier_lines"].append({"bulkhead": bulk, "to": target, "length_mm": round(FG.polyline_length(pts)),
+                                     "min_radius_mm": round(float(np.min(M.radii_along(pts))), 1)})
+    near = {}
+    for var in (None, "rack"):
+        ps = load_parts(var)
+        line = [p for p in ps if p["name"].startswith("Gas panel: carrier 3")]
+        hose = [p for p in ps if p["name"].startswith("Weighing feeder hose to the mixer")]
+        if line and hose:
+            near[var or "baseline"] = nearest(line[0], hose, OUT / ("variant-rack" if var else ""), n=1)[0]["gap_mm"]
+    res["carrier3_vs_powder_hose_mm"] = near
 
     # ---------------------------------------------------------------- powder lines (from checks.py)
     cb, cr = load_checks(), load_checks("rack")
@@ -368,6 +383,21 @@ def render(r):
     for x in r["fit"]:
         L.append(f"| [{x['unit']}]({x['url']}) | {x['cabinets']} | {'yes' if x['fits'] else 'no'} | "
                  + (f"{x['x_used'][0]:.0f}-{x['x_used'][1]:.0f} | {x['y_used']:.0f} |" if x["fits"] else "- | - |"))
+    L.append("")
+
+    # carrier lines
+    L += ["## Carrier lines, panel to feeders", "",
+          "6 x 4 mm polyurethane (SMC TU0604, minimum bend radius 15 mm). From the bulkhead unions' backs they run in "
+          f"the 40 mm gap behind the panel (Y {FG.LAY['carrier_y']:.0f}), down the back-right corner outside the frame "
+          f"and along the right side at Z {FG.LAY['carrier_z']:.0f} (clips to the frame not drawn) to an inlet on each "
+          "cabinet's back face (position an estimate) and up to the weighing feeder's clip post. The shield and purge "
+          "lines go into the chamber and are left to the chamber's and head's reconstructions.", "",
+          "| Line | To | Length (mm) | Min. radius (mm) |", "|---|---|---:|---:|"]
+    for x in r["carrier_lines"]:
+        L.append(f"| {x['bulkhead']} | {x['to']} | {x['length_mm']:,} | {x['min_radius_mm']} |")
+    if r.get("carrier3_vs_powder_hose_mm"):
+        L += ["", "Carrier line 3 passes under the weighing feeder's powder hose, which arcs over the gas port: "
+              + ", ".join(f"{v} mm clear ({k})" for k, v in r["carrier3_vs_powder_hose_mm"].items()) + "."]
     L.append("")
 
     # panel

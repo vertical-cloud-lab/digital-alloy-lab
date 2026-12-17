@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 05:08",
+ "utc": "2026-12-17 05:31",
  "standoff": {
   "rows": [
    {
@@ -542,16 +542,16 @@
    "encl": 127.3,
    "feed": 130.7,
    "frame": 176.9,
-   "gas": 9.6,
+   "gas": 9.8,
    "head": 28.7,
    "laser": 56.8,
    "lower": 100.6,
    "motion": 44.6
   },
-  "mass_total_kg": 688.3
+  "mass_total_kg": 688.5
  },
  "clash": {
-  "pairs_intersected": 437,
+  "pairs_intersected": 503,
   "summary": [
    {
     "state": 1,
@@ -585,15 +585,15 @@
    },
    {
     "state": 6,
-    "parts": 114,
+    "parts": 117,
     "clashes": 0,
-    "contacts": 97
+    "contacts": 108
    },
    {
     "state": 7,
-    "parts": 131,
+    "parts": 134,
     "clashes": 0,
-    "contacts": 131
+    "contacts": 145
    },
    {
     "state": 8,
@@ -1185,7 +1185,7 @@
     "touching": 66
    },
    "6": {
-    "parts": 114,
+    "parts": 117,
     "clashes": [],
     "contacts": [
      {
@@ -1239,6 +1239,27 @@
      },
      {
       "a": "Frame rails",
+      "b": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "panel bolted to the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "panel bolted to the frame"
+     },
+     {
+      "a": "Frame rails",
+      "b": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "panel bolted to the frame"
+     },
+     {
+      "a": "Frame rails",
       "b": "O2 analyzer (outside right side)",
       "volume_mm3": 0.0,
       "state": 6,
@@ -1271,6 +1292,41 @@
       "volume_mm3": 0.0,
       "state": 6,
       "why": "fiber in its connector"
+     },
+     {
+      "a": "Powder feeder 1: cabinet on casters (touch screen, PLC; NTO class proxy)",
+      "b": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+      "volume_mm3": 0.03,
+      "state": 6,
+      "why": "line in the feeder's carrier-gas inlet"
+     },
+     {
+      "a": "Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy)",
+      "b": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
+      "volume_mm3": 1.07,
+      "state": 6,
+      "why": "line in the feeder's carrier-gas inlet"
+     },
+     {
+      "a": "Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy)",
+      "b": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "line in the feeder's carrier-gas inlet"
+     },
+     {
+      "a": "Weighing feeder: carrier-gas loop (6 x 4 PU)",
+      "b": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+      "volume_mm3": 0.71,
+      "state": 6,
+      "why": "line continues as the feeder's gas loop"
+     },
+     {
+      "a": "Weighing feeder: P-clips (2)",
+      "b": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 6,
+      "why": "line in its clip"
      },
      {
       "a": "Drip tray",
@@ -1315,6 +1371,27 @@
       "why": "hose into the housing's inlet"
      },
      {
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "b": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
+      "volume_mm3": 300.82,
+      "state": 6,
+      "why": "line in its push-in union"
+     },
+     {
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "b": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+      "volume_mm3": 300.82,
+      "state": 6,
+      "why": "line in its push-in union"
+     },
+     {
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "b": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+      "volume_mm3": 300.82,
+      "state": 6,
+      "why": "line in its push-in union"
+     },
+     {
       "a": "Exhaust hose 3/4 in. to HEPA",
       "b": "Exhaust elbow at the port",
       "volume_mm3": 1106.9,
@@ -1322,10 +1399,10 @@
       "why": "hose on the elbow"
      }
     ],
-    "touching": 71
+    "touching": 110
    },
    "7": {
-    "parts": 131,
+    "parts": 134,
     "clashes": [],
     "contacts": [
      {
@@ -1455,6 +1532,27 @@
       "why": "panel bolted on the side skin"
      },
      {
+      "a": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "panel bolted on the side skin"
+     },
+     {
+      "a": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "panel bolted on the side skin"
+     },
+     {
+      "a": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+      "b": "Lower-bay side and back skins",
+      "volume_mm3": 0.0,
+      "state": 7,
+      "why": "panel bolted on the side skin"
+     },
+     {
       "a": "Exhaust elbow at the port",
       "b": "Chamber right wall (3 mm)",
       "volume_mm3": 0.0,
@@ -1567,7 +1665,7 @@
       "why": "hinge leaf on the door"
      }
     ],
-    "touching": 58
+    "touching": 71
    },
    "8": {
     "parts": 19,
@@ -1711,7 +1809,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 6.0
+  "seconds": 6.8
  },
  "robot": {
   "targets": 98,
@@ -2354,7 +2452,7 @@
    }
   },
   "ik_fk_roundtrip_bad_of_500": 0,
-  "seconds": 33.1,
+  "seconds": 32.8,
   "q_nominal_center_deg": [
    -157.9,
    -116.5,
@@ -2665,6 +2763,24 @@
    },
    {
     "moving": "X carriage / table top 250 x 250",
+    "static": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+    "min_mm": 158.1,
+    "at_xy": [
+     150,
+     150
+    ]
+   },
+   {
+    "moving": "Calcium-silicate insulation board",
+    "static": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+    "min_mm": 158.1,
+    "at_xy": [
+     150,
+     150
+    ]
+   },
+   {
+    "moving": "X carriage / table top 250 x 250",
     "static": "Process fiber (armored, laser to QBH)",
     "min_mm": 163.2,
     "at_xy": [
@@ -2710,38 +2826,20 @@
    },
    {
     "moving": "Heater plate 200 x 200 x 25 (steel)",
-    "static": "Process fiber (armored, laser to QBH)",
-    "min_mm": 188.2,
+    "static": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+    "min_mm": 183.3,
     "at_xy": [
-     -150,
-     50
-    ]
-   },
-   {
-    "moving": "Low toe clamps (4)",
-    "static": "Process fiber (armored, laser to QBH)",
-    "min_mm": 189.2,
-    "at_xy": [
-     -150,
-     125
-    ]
-   },
-   {
-    "moving": "Calcium-silicate insulation board",
-    "static": "Frame rails",
-    "min_mm": 190.0,
-    "at_xy": [
-     -150,
-     -150
+     150,
+     150
     ]
    },
    {
     "moving": "Ceramic standoffs (4)",
-    "static": "Frame rails",
-    "min_mm": 190.0,
+    "static": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+    "min_mm": 186.1,
     "at_xy": [
-     -150,
-     -75
+     150,
+     150
     ]
    }
   ],
@@ -2884,7 +2982,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 62.4
+  "seconds": 69.2
  },
- "seconds": 104.6
+ "seconds": 112.3
 }

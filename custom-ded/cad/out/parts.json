@@ -2264,13 +2264,13 @@
      1.0
     ]
    ],
-   "mass_kg": 42.0,
+   "mass_kg": 42.03,
    "grade": "D",
    "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
-     1060.0,
+     1052.0,
      -10.0,
      0.0
     ],
@@ -2414,13 +2414,13 @@
      1.0
     ]
    ],
-   "mass_kg": 42.0,
+   "mass_kg": 42.03,
    "grade": "D",
    "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
-     1060.0,
+     1052.0,
      441.0,
      0.0
     ],
@@ -5478,6 +5478,156 @@
      929.8,
      908.8,
      1099.8
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
+   "file": "stl/gas-panel-carrier-2-line-to-powder-feeder-2-6-x-4-pu.stl",
+   "subsystem": "gas",
+   "color": "#3d7ea6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.034,
+   "grade": "B",
+   "source": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17",
+   "note": "",
+   "bbox_mm": [
+    [
+     917.0,
+     638.5,
+     147.1
+    ],
+    [
+     1058.0,
+     885.2,
+     1092.9
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
+   "file": "stl/gas-panel-carrier-1-line-to-powder-feeder-1-6-x-4-pu.stl",
+   "subsystem": "gas",
+   "color": "#3d7ea6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.047,
+   "grade": "B",
+   "source": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17",
+   "note": "",
+   "bbox_mm": [
+    [
+     837.0,
+     187.5,
+     147.1
+    ],
+    [
+     1058.0,
+     885.2,
+     1092.9
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
+   "file": "stl/gas-panel-carrier-3-weighing-feeder-line-to-weighing-feeder-.stl",
+   "subsystem": "gas",
+   "color": "#3d7ea6",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.083,
+   "grade": "B",
+   "source": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17",
+   "note": "",
+   "bbox_mm": [
+    [
+     757.0,
+     -182.9,
+     147.1
+    ],
+    [
+     1177.0,
+     885.2,
+     1092.9
     ]
    ]
   },

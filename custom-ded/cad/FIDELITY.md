@@ -7,7 +7,7 @@ Each bought part in `model.py` is graded like the desktop LPBF's `FIDELITY.md` f
 | Grade | Parts |
 |---|---|
 | A | 2 |
-| B | 32 |
+| B | 35 |
 | C | 1 |
 | D | 57 |
 | M | 58 |
@@ -97,6 +97,9 @@ The length is the catch. The carriage sits 102 mm from the body's motor end at t
 | Gas panel: MFC, carrier 3 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
 | Gas panel: MFC, shield (Alicat BASIS BC-050L-N2V25A-00FV18) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
 | Gas panel: bulkhead unions (6, SMC KQ2E06-00) | gas | 6 | B | SMC KQ2 catalog p. 2.1-27 (KQ2E06-00: M14x1, hex 17, L 34.5 mm), https://content2.smcetech.com/pdf/KQ2.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
+| Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
+| Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
+| Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A) |
 | O2 analyzer (outside right side) | lower | 6 | D | design P16 | outline from the chosen part's data sheet |
 | Exhaust hose 3/4 in. to HEPA | lower | 6 | D | design P15 says 1 in.; OD 27 is the most the 32 mm gap takes | outline from the chosen part's data sheet |
 | Exhaust elbow at the port | lower | 6 | D | estimate | outline from the chosen part's data sheet |
