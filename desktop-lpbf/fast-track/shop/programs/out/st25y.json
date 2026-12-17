@@ -1,0 +1,1077 @@
+{
+ "programs": [
+  {
+   "onum": 20211,
+   "pid": "MK-02a",
+   "op": 1,
+   "nops": 2,
+   "title": "window ring, top",
+   "s": 1,
+   "zf": 7.5,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR25.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 25.0,
+     "pt": 118.0,
+     "name": "25.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "LaxialDR3.40",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 3.4,
+     "pt": 118.0,
+     "name": "3.40 drill, live axial"
+    },
+    "6": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the slug's bottom 5 mm (part z -7 to -2)",
+   "stock": "6061-T6511 round bar 5 in. (127.0), sawn 16 long (part z -7 to 9)",
+   "file": "st25y/O20211_MK-02a_OP1.nc",
+   "run_min": 5.26,
+   "lines": 352
+  },
+  {
+   "onum": 20212,
+   "pid": "MK-02a",
+   "op": 2,
+   "nops": 2,
+   "title": "window ring, base",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "soft jaws bored 120.0 for 4 mm (part z 3.5-7.5), the top on the jaws' step",
+   "stock": "6061-T6511 round bar 5 in. (127.0), sawn 16 long (part z -7 to 9); after op 1",
+   "file": "st25y/O20212_MK-02a_OP2.nc",
+   "run_min": 0.37,
+   "lines": 45
+  },
+  {
+   "onum": 20221,
+   "pid": "MK-02b",
+   "op": 1,
+   "nops": 2,
+   "title": "retaining flange, top",
+   "s": 1,
+   "zf": 9.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR25.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 25.0,
+     "pt": 118.0,
+     "name": "25.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "LaxialEM6.35",
+     "kind": "live_axial",
+     "sub": "em",
+     "d": 6.35,
+     "name": "1/4 in. 3-flute carbide end mill, 19 flute, live axial"
+    },
+    "6": {
+     "key": "LaxialDR3.40",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 3.4,
+     "pt": 118.0,
+     "name": "3.40 drill, live axial"
+    },
+    "7": {
+     "key": "LaxialCSK10.00",
+     "kind": "live_axial",
+     "sub": "csk",
+     "d": 10.0,
+     "name": "90 deg countersink 10 mm, 3-flute, live axial",
+     "ang": 90.0
+    },
+    "8": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the slug's bottom 5 mm (part z -7 to -2)",
+   "stock": "6061-T6511 round bar 5 in. (127.0), sawn 18 long (part z -7 to 11)",
+   "file": "st25y/O20221_MK-02b_OP1.nc",
+   "run_min": 14.14,
+   "lines": 3056
+  },
+  {
+   "onum": 20222,
+   "pid": "MK-02b",
+   "op": 2,
+   "nops": 2,
+   "title": "retaining flange, underside",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    }
+   },
+   "hold": "soft jaws bored 120.0 for 4 mm (part z 2-6), the flange's top on the jaws' step",
+   "stock": "6061-T6511 round bar 5 in. (127.0), sawn 18 long (part z -7 to 11); after op 1",
+   "file": "st25y/O20222_MK-02b_OP2.nc",
+   "run_min": 0.61,
+   "lines": 70
+  },
+  {
+   "onum": 20401,
+   "pid": "MK-04",
+   "op": 1,
+   "nops": 2,
+   "title": "heater plate, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR12.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 12.0,
+     "pt": 118.0,
+     "name": "12.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE8",
+     "kind": "bore",
+     "rn": 0.2,
+     "bar": 8.0,
+     "min_bore": 10.0,
+     "name": "boring bar 8 mm, min bore 10, CCGT 0602 R0.2"
+    },
+    "5": {
+     "key": "LaxialDR6.10",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 6.1,
+     "pt": 118.0,
+     "name": "6.10 drill, live axial"
+    },
+    "6": {
+     "key": "LaxialDR2.00",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 2.0,
+     "pt": 130.0,
+     "name": "2.00 drill, live axial"
+    },
+    "7": {
+     "key": "LaxialEM6.35",
+     "kind": "live_axial",
+     "sub": "em",
+     "d": 6.35,
+     "name": "1/4 in. 3-flute carbide end mill, 19 flute, live axial"
+    },
+    "8": {
+     "key": "LradialDR2.50",
+     "kind": "live_radial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live radial"
+    },
+    "9": {
+     "key": "LradialTAP3.00",
+     "kind": "live_radial",
+     "sub": "tap",
+     "d": 3.0,
+     "name": "M3 x 0.5 spiral-point tap, live radial",
+     "pitch": 0.5,
+     "drill": 2.5
+    }
+   },
+   "hold": "3-jaw hard jaws on the sawn blank's top 8 mm (part z 23-31), 26 mm out",
+   "stock": "6061-T6511 round bar 1-3/4 in. (44.45), sawn 34 long (part z -3 to 31)",
+   "file": "st25y/O20401_MK-04_OP1.nc",
+   "run_min": 1.59,
+   "lines": 303
+  },
+  {
+   "onum": 20402,
+   "pid": "MK-04",
+   "op": 2,
+   "nops": 2,
+   "title": "heater plate, top end",
+   "s": 1,
+   "zf": 24.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    },
+    "3": {
+     "key": "LaxialDR1.60",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 1.6,
+     "pt": 130.0,
+     "name": "1.60 drill, live axial"
+    },
+    "4": {
+     "key": "LaxialTAP2.00",
+     "kind": "live_axial",
+     "sub": "tap",
+     "d": 2.0,
+     "name": "M2 x 0.4 spiral-point tap, live axial",
+     "pitch": 0.4,
+     "drill": 1.6
+    }
+   },
+   "hold": "soft jaws bored 39.80 for 12 mm (part z 1-13), the underside on the jaws' step",
+   "stock": "6061-T6511 round bar 1-3/4 in. (44.45), sawn 34 long (part z -3 to 31); after op 1",
+   "file": "st25y/O20402_MK-04_OP2.nc",
+   "run_min": 0.79,
+   "lines": 170
+  },
+  {
+   "onum": 20611,
+   "pid": "MK-06a",
+   "op": 1,
+   "nops": 2,
+   "title": "piston rod, top end",
+   "s": 1,
+   "zf": 84.61,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    },
+    "2": {
+     "key": "LradialEM3.00",
+     "kind": "live_radial",
+     "sub": "em",
+     "d": 3.0,
+     "name": "3 mm 2-flute carbide end mill (for stainless), 8 flute, live radial"
+    },
+    "3": {
+     "key": "LradialDR2.50",
+     "kind": "live_radial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live radial"
+    }
+   },
+   "hold": "1/2 in. 5C collet (or a 1/2 in. collet chuck), 25 mm out, a plug in the bore under the collet",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6)",
+   "file": "st25y/O20611_MK-06a_OP1.nc",
+   "run_min": 10.56,
+   "lines": 377
+  },
+  {
+   "onum": 20612,
+   "pid": "MK-06a",
+   "op": 2,
+   "nops": 2,
+   "title": "piston rod, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    }
+   },
+   "hold": "1/2 in. 5C collet, 25 mm out, the top end in (a plug in its bore)",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6); after op 1",
+   "file": "st25y/O20612_MK-06a_OP2.nc",
+   "run_min": 0.09,
+   "lines": 68
+  },
+  {
+   "onum": 20621,
+   "pid": "MK-06b",
+   "op": 1,
+   "nops": 2,
+   "title": "piston rod, top end",
+   "s": 1,
+   "zf": 97.94,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    },
+    "2": {
+     "key": "LradialEM3.00",
+     "kind": "live_radial",
+     "sub": "em",
+     "d": 3.0,
+     "name": "3 mm 2-flute carbide end mill (for stainless), 8 flute, live radial"
+    },
+    "3": {
+     "key": "LradialDR2.50",
+     "kind": "live_radial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live radial"
+    }
+   },
+   "hold": "1/2 in. 5C collet (or a 1/2 in. collet chuck), 25 mm out, a plug in the bore under the collet",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 102 long (part z -2 to 99.9)",
+   "file": "st25y/O20621_MK-06b_OP1.nc",
+   "run_min": 10.56,
+   "lines": 377
+  },
+  {
+   "onum": 20622,
+   "pid": "MK-06b",
+   "op": 2,
+   "nops": 2,
+   "title": "piston rod, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    }
+   },
+   "hold": "1/2 in. 5C collet, 25 mm out, the top end in (a plug in its bore)",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 102 long (part z -2 to 99.9); after op 1",
+   "file": "st25y/O20622_MK-06b_OP2.nc",
+   "run_min": 0.09,
+   "lines": 68
+  },
+  {
+   "onum": 20631,
+   "pid": "MK-06c",
+   "op": 1,
+   "nops": 2,
+   "title": "piston rod, top end",
+   "s": 1,
+   "zf": 84.61,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    },
+    "2": {
+     "key": "LradialEM3.00",
+     "kind": "live_radial",
+     "sub": "em",
+     "d": 3.0,
+     "name": "3 mm 2-flute carbide end mill (for stainless), 8 flute, live radial"
+    },
+    "3": {
+     "key": "LradialDR2.50",
+     "kind": "live_radial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live radial"
+    }
+   },
+   "hold": "1/2 in. 5C collet (or a 1/2 in. collet chuck), 25 mm out, a plug in the bore under the collet",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6)",
+   "file": "st25y/O20631_MK-06c_OP1.nc",
+   "run_min": 17.48,
+   "lines": 557
+  },
+  {
+   "onum": 20632,
+   "pid": "MK-06c",
+   "op": 2,
+   "nops": 2,
+   "title": "piston rod, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    }
+   },
+   "hold": "1/2 in. 5C collet, 25 mm out, the top end in (a plug in its bore)",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6); after op 1",
+   "file": "st25y/O20632_MK-06c_OP2.nc",
+   "run_min": 0.09,
+   "lines": 68
+  },
+  {
+   "onum": 20641,
+   "pid": "MK-06d",
+   "op": 1,
+   "nops": 2,
+   "title": "piston rod, top end",
+   "s": 1,
+   "zf": 84.61,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    },
+    "2": {
+     "key": "LradialDR2.50",
+     "kind": "live_radial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live radial"
+    }
+   },
+   "hold": "1/2 in. 5C collet (or a 1/2 in. collet chuck), 25 mm out, a plug in the bore under the collet",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6)",
+   "file": "st25y/O20641_MK-06d_OP1.nc",
+   "run_min": 0.17,
+   "lines": 87
+  },
+  {
+   "onum": 20642,
+   "pid": "MK-06d",
+   "op": 2,
+   "nops": 2,
+   "title": "piston rod, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "ODS",
+     "kind": "od",
+     "rn": 0.2,
+     "name": "OD turn and face, DCMT 070202 (55 deg, R0.2), for 304 stainless tube"
+    }
+   },
+   "hold": "1/2 in. 5C collet, 25 mm out, the top end in (a plug in its bore)",
+   "stock": "seamless 304 tube 1/2 x 0.035 in. (12.70 x 0.89), sawn 89 long (part z -2 to 86.6); after op 1",
+   "file": "st25y/O20642_MK-06d_OP2.nc",
+   "run_min": 0.09,
+   "lines": 68
+  },
+  {
+   "onum": 20701,
+   "pid": "MK-07",
+   "op": 1,
+   "nops": 2,
+   "title": "rod gland, top",
+   "s": 1,
+   "zf": 12.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "FG2",
+     "kind": "face_groove",
+     "w": 2.0,
+     "name": "face grooving holder, 2.0 mm insert, curved for \u00d844-60"
+    },
+    "3": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "4": {
+     "key": "DR12.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 12.0,
+     "pt": 118.0,
+     "name": "12.00 drill, stationary, on the axis"
+    },
+    "5": {
+     "key": "BORE8",
+     "kind": "bore",
+     "rn": 0.2,
+     "bar": 8.0,
+     "min_bore": 10.0,
+     "name": "boring bar 8 mm, min bore 10, CCGT 0602 R0.2"
+    },
+    "6": {
+     "key": "IDG3",
+     "kind": "groove_id",
+     "w": 3.0,
+     "min_bore": 12.0,
+     "name": "internal grooving bar, 3.0 mm insert, min bore 12"
+    },
+    "7": {
+     "key": "LaxialDR5.50",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 5.5,
+     "pt": 118.0,
+     "name": "5.50 drill, live axial"
+    },
+    "8": {
+     "key": "LaxialEM9.53",
+     "kind": "live_axial",
+     "sub": "em",
+     "d": 9.525,
+     "name": "3/8 in. 3-flute carbide end mill, 22 flute, live axial"
+    },
+    "9": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the slug's bottom 10 mm (part z -20 to -10)",
+   "stock": "6061-T6511 round bar 3-1/2 in. (88.9), sawn 34 long (part z -20 to 14)",
+   "file": "st25y/O20701_MK-07_OP1.nc",
+   "run_min": 10.97,
+   "lines": 983
+  },
+  {
+   "onum": 20702,
+   "pid": "MK-07",
+   "op": 2,
+   "nops": 2,
+   "title": "rod gland, bottom",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "BORE8",
+     "kind": "bore",
+     "rn": 0.2,
+     "bar": 8.0,
+     "min_bore": 10.0,
+     "name": "boring bar 8 mm, min bore 10, CCGT 0602 R0.2"
+    },
+    "3": {
+     "key": "LaxialEM9.50",
+     "kind": "live_axial",
+     "sub": "em",
+     "d": 9.5,
+     "name": "9.5 mm (M5 c'bore) 2-flute end mill, flat, live axial"
+    },
+    "4": {
+     "key": "LaxialDR2.50",
+     "kind": "live_axial",
+     "sub": "dr",
+     "d": 2.5,
+     "pt": 118.0,
+     "name": "2.50 drill, live axial"
+    },
+    "5": {
+     "key": "LaxialTAP3.00",
+     "kind": "live_axial",
+     "sub": "tap",
+     "d": 3.0,
+     "name": "M3 x 0.5 spiral-point tap, live axial",
+     "pitch": 0.5,
+     "drill": 2.5
+    }
+   },
+   "hold": "soft jaws with a 60.05 x 60.05 pocket 6 deep milled in them on this machine (Y axis), the top face on the pocket's floor; the pocket's sides clock the part",
+   "stock": "6061-T6511 round bar 3-1/2 in. (88.9), sawn 34 long (part z -20 to 14); after op 1",
+   "file": "st25y/O20702_MK-07_OP2.nc",
+   "run_min": 0.86,
+   "lines": 165
+  },
+  {
+   "onum": 21011,
+   "pid": "MK-10a",
+   "op": 1,
+   "nops": 2,
+   "title": "beam tube, top end",
+   "s": 1,
+   "zf": 108.87,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "full-wrap soft jaws (or a split collar) bored 95.25 for 20 mm, the thin wall: light grip on the lower end",
+   "stock": "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9), sawn 112.9 long (part z -2 to 110.9)",
+   "file": "st25y/O21011_MK-10a_OP1.nc",
+   "run_min": 0.17,
+   "lines": 51
+  },
+  {
+   "onum": 21012,
+   "pid": "MK-10a",
+   "op": 2,
+   "nops": 2,
+   "title": "beam tube, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "BORE25",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 25.0,
+     "min_bore": 32.0,
+     "name": "boring bar 25 mm, min bore 32, CCGT 09T3 R0.4"
+    }
+   },
+   "hold": "full-wrap soft jaws (or a split collar) bored 95.25 for 20 mm, the thin wall: light grip on the top end",
+   "stock": "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9), sawn 112.9 long (part z -2 to 110.9); after op 1",
+   "file": "st25y/O21012_MK-10a_OP2.nc",
+   "run_min": 0.61,
+   "lines": 86
+  },
+  {
+   "onum": 21021,
+   "pid": "MK-10b",
+   "op": 1,
+   "nops": 2,
+   "title": "beam tube, top end",
+   "s": 1,
+   "zf": 29.4,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "full-wrap soft jaws (or a split collar) bored 60.32 for 20 mm, the thin wall: light grip on the lower end",
+   "stock": "6061 round tube 60.3 x 3.18 wall (2-3/8 x 0.125 in.; ID 54), sawn 33.4 long (part z -2 to 31.4)",
+   "file": "st25y/O21021_MK-10b_OP1.nc",
+   "run_min": 0.11,
+   "lines": 51
+  },
+  {
+   "onum": 21022,
+   "pid": "MK-10b",
+   "op": 2,
+   "nops": 2,
+   "title": "beam tube, bottom end",
+   "s": -1,
+   "zf": 0.0,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    }
+   },
+   "hold": "full-wrap soft jaws (or a split collar) bored 60.32 for 20 mm, the thin wall: light grip on the top end",
+   "stock": "6061 round tube 60.3 x 3.18 wall (2-3/8 x 0.125 in.; ID 54), sawn 33.4 long (part z -2 to 31.4); after op 1",
+   "file": "st25y/O21022_MK-10b_OP2.nc",
+   "run_min": 0.11,
+   "lines": 49
+  },
+  {
+   "onum": 21921,
+   "pid": "MK-19b",
+   "op": 1,
+   "nops": 1,
+   "title": "port block 33.9 deg",
+   "s": 1,
+   "zf": 20.125286718960737,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR20.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 20.0,
+     "pt": 118.0,
+     "name": "20.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "THID",
+     "kind": "thread_id",
+     "name": "internal threading bar, 60 deg partial-profile insert (40 TPI and finer), min bore 20"
+    },
+    "6": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar's end, 40 mm out",
+   "stock": "6061-T6511 round bar 2.25 in. (57.15), sawn 49 long",
+   "file": "st25y/O21921_MK-19b_OP1.nc",
+   "run_min": 2.93,
+   "lines": 183,
+   "port": {
+    "tilt": 33.949,
+    "collar": 52.0,
+    "collar_plan": 50.5,
+    "bar_in": 2.25,
+    "s_lo": -14.961,
+    "s_c1": 19.938,
+    "s_w": 10.425,
+    "s_end": 20.125,
+    "boss_d": 30.48,
+    "bore": 23.0,
+    "seat": 25.6,
+    "seat_l": 4.1,
+    "rmax": 25.709,
+    "smin": -13.961,
+    "smax": 18.938,
+    "t": 6.0,
+    "thread": 26.29
+   }
+  },
+  {
+   "onum": 21922,
+   "pid": "MK-19b",
+   "op": 1,
+   "nops": 1,
+   "title": "port block 24.8 deg",
+   "s": 1,
+   "zf": 17.2633505109797,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR20.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 20.0,
+     "pt": 118.0,
+     "name": "20.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "THID",
+     "kind": "thread_id",
+     "name": "internal threading bar, 60 deg partial-profile insert (40 TPI and finer), min bore 20"
+    },
+    "6": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar's end, 34 mm out",
+   "stock": "6061-T6511 round bar 2.25 in. (57.15), sawn 43 long",
+   "file": "st25y/O21922_MK-19b_OP1.nc",
+   "run_min": 2.74,
+   "lines": 183,
+   "port": {
+    "tilt": 24.788,
+    "collar": 52.0,
+    "collar_plan": 50.5,
+    "bar_in": 2.25,
+    "s_lo": -11.481,
+    "s_c1": 16.929,
+    "s_w": 7.563,
+    "s_end": 17.263,
+    "boss_d": 30.48,
+    "bore": 23.0,
+    "seat": 25.6,
+    "seat_l": 4.1,
+    "rmax": 25.71,
+    "smin": -10.481,
+    "smax": 15.929,
+    "t": 6.0,
+    "thread": 26.29
+   }
+  },
+  {
+   "onum": 22111,
+   "pid": "MK-21a",
+   "op": 1,
+   "nops": 1,
+   "title": "port block 15.0 deg",
+   "s": 1,
+   "zf": 25.741406745578868,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR20.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 20.0,
+     "pt": 118.0,
+     "name": "20.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "THID",
+     "kind": "thread_id",
+     "name": "internal threading bar, 60 deg partial-profile insert (40 TPI and finer), min bore 20"
+    },
+    "6": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar's end, 38 mm out",
+   "stock": "6061-T6511 round bar 2.75 in. (69.85), sawn 47 long",
+   "file": "st25y/O22111_MK-21a_OP1.nc",
+   "run_min": 3.86,
+   "lines": 188,
+   "port": {
+    "tilt": 15.0,
+    "collar": 67.0,
+    "collar_plan": 62.0,
+    "bar_in": 2.75,
+    "s_lo": -6.953,
+    "s_c1": 12.748,
+    "s_w": 10.141,
+    "s_end": 25.741,
+    "boss_d": 36.0,
+    "bore": 22.0,
+    "seat": 25.6,
+    "seat_l": 4.1,
+    "rmax": 33.075,
+    "smin": -5.953,
+    "smax": 11.748,
+    "t": 6.0,
+    "thread": 26.29
+   }
+  },
+  {
+   "onum": 22112,
+   "pid": "MK-21a",
+   "op": 1,
+   "nops": 1,
+   "title": "port block 30.0 deg",
+   "s": 1,
+   "zf": 30.418286675902714,
+   "turret": {
+    "1": {
+     "key": "OD",
+     "kind": "od",
+     "rn": 0.4,
+     "name": "OD turn and face, DCGT 11T304 (55 deg, R0.4, polished for aluminum), 93 deg holder"
+    },
+    "2": {
+     "key": "SPOT",
+     "kind": "drill",
+     "d": 10.0,
+     "pt": 90.0,
+     "name": "spot drill 10 mm, 90 deg (stationary, on the axis)"
+    },
+    "3": {
+     "key": "DR20.00",
+     "kind": "drill",
+     "sub": "dr",
+     "d": 20.0,
+     "pt": 118.0,
+     "name": "20.00 drill, stationary, on the axis"
+    },
+    "4": {
+     "key": "BORE16",
+     "kind": "bore",
+     "rn": 0.4,
+     "bar": 16.0,
+     "min_bore": 20.0,
+     "name": "boring bar 16 mm, min bore 20, CCGT 09T3 R0.4"
+    },
+    "5": {
+     "key": "THID",
+     "kind": "thread_id",
+     "name": "internal threading bar, 60 deg partial-profile insert (40 TPI and finer), min bore 20"
+    },
+    "6": {
+     "key": "GR3",
+     "kind": "groove_od",
+     "w": 3.0,
+     "name": "OD groove and part-off blade, 3.0 mm insert"
+    }
+   },
+   "hold": "3-jaw hard jaws on the bar's end, 48 mm out",
+   "stock": "6061-T6511 round bar 2.75 in. (69.85), sawn 57 long",
+   "file": "st25y/O22112_MK-21a_OP1.nc",
+   "run_min": 4.24,
+   "lines": 188,
+   "port": {
+    "tilt": 30.0,
+    "collar": 65.5,
+    "collar_plan": 62.0,
+    "bar_in": 2.75,
+    "s_lo": -12.5,
+    "s_c1": 17.696,
+    "s_w": 14.818,
+    "s_end": 30.418,
+    "boss_d": 36.0,
+    "bore": 22.0,
+    "seat": 25.6,
+    "seat_l": 4.1,
+    "rmax": 32.469,
+    "smin": -11.5,
+    "smax": 16.696,
+    "t": 6.0,
+    "thread": 26.29
+   }
+  }
+ ]
+}
