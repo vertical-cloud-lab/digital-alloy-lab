@@ -270,7 +270,7 @@ def build() -> None:
             P("Each estimate is the share of the <b>bar charged</b> that ends up as 15–63 µm powder."),
             *bullets([
                 f"<b>Low, {sc['low']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> the lab's Al runs as they were. SEM puts "
-                f"{a47['mass_pct_15_63']:.0f}–{a63['mass_pct_15_63']:.0f} % of the Al powder in range. That method may "
+                f"{a47['mass_pct_15_63']:.0f} % (4047) and {a63['mass_pct_15_63']:.0f} % (6063) of the Al powder in range. That method may "
                 f"run high, and the Al runs made little powder (estimate from measurements).",
                 f"<b>Mid, {sc['mid']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> the lab's best weighed run, scaled to Al. Oct "
                 f"27 put {sieve['oct27_lt63_pct_of_charge_est']:.0f} % of its charge below 63 µm. At 40 kHz an Al-Si-Cu "
@@ -308,7 +308,7 @@ def build() -> None:
         P("Estimates, 300 g per run, 2 % of the bar lost to saw cuts. Re-charging puts the oversize, shot, crucible "
           "leftovers and chips back into later runs, with at least as much solid metal (bar or leftovers) as loose revert "
           "in every charge, so the loop stops when the bar runs out (page 5). At the low estimate a third of each charge "
-          "stays in the crucible and counts as solid, so low ends above mid. O: mean, central case (page 6).", "cap"),
+          "stays in the crucible and counts as solid, so with pellets low ends above mid. O: mean, central case (page 6).", "cap"),
         P(f"<b>3 kg of 15–63 µm powder from 5 kg of bar would need 60 % of the bar in range:</b> twice the high estimate "
           f"for one pass. Re-charging the off-size closes part of the gap: from 5 kg, about {lp('mid', 'pellets_kg_from_5kg'):.1f} kg at mid, "
           f"{lp('tuned', 'pellets_kg_from_5kg'):.1f} kg with the tuned setup and {lp('high', 'pellets_kg_from_5kg'):.1f} kg at the high estimate "
@@ -331,7 +331,9 @@ def build() -> None:
             "<b>Where the stream lands:</b> a stream that misses the plate, or lands on a frozen lump, doesn't atomize "
             "(lab runs Oct 6, 8 and 21). A gauge now sets the plate height the same way every run.",
             "Lang's count median is already reached (bronze 48 µm predicted, 47 µm measured; this alloy 59 µm, the "
-            "6063 lot 60 µm). What keeps most of the mass above 63 µm is a coarse tail (volume D50 about 100 µm) from "
+            "6063 lot 60 µm). What keeps most of the mass above 63 µm is a coarse tail (volume D50 "
+            f"{min(r['vol_d50_um'] for r in S['lots'] if r['lot'] != 'k7m2q9'):.0f}–"
+            f"{max(r['vol_d50_um'] for r in S['lots'] if r['lot'] != 'k7m2q9'):.0f} µm in the Al lots) from "
             "flooding, dripping and partial atomization, which the levers above act on.",
         ]),
         PageBreak(),
@@ -404,7 +406,8 @@ def build() -> None:
         *bullets([
             f"<b>Each re-melt carries the oxide film of what is charged:</b> about {ox['oversize_63_250']} ppm O on the "
             f"oversize, {ox['shot_gt250']} ppm on shot, {R['chip_film_ppm']} ppm on chips, and {ox['fines_lt15']:,} ppm on "
-            f"fines below 15 µm (calculation, 4 nm film as measured on virgin AlSi10Mg powder, Raza et al. 2021). How much "
+            f"fines below 15 µm (calculation: a 4 nm film on powder, as measured on virgin AlSi10Mg by Raza et al. 2021, "
+            f"and 5 nm on chips). How much "
             f"of it reaches the new powder is the main unknown; we assume half.",
             f"<b>Pickup in flight follows the chamber's O₂ during the pour:</b> about {fl['50']['inventory']} ppm at 50 ppm "
             f"O₂, and {fl['240']['inventory']}–{fl['240']['bound']} ppm at the 240 ppm we read in one bronze pour.",
@@ -439,8 +442,8 @@ def build() -> None:
             f"whole charge reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first "
             f"re-melt. At 240 ppm O₂ with a leak, fresh bar alone gives about "
             f"{R['o2_240_leak_only_oversize']['share_1.0'][0]:,} ppm, and "
-            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm with a 5 nm film, all oxide carried "
-            f"and undried revert.",
+            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm with a 5 nm film and all its "
+            f"oxide carried.",
         ]),
         P("Test plan on our own 4047, before your bar arrives", "h"),
         table([
@@ -506,8 +509,8 @@ def build() -> None:
             "density, oxygen), and should it be packed under argon?",
         ]),
         P("Timing", "h"),
-        P("The Nov 13 run damaged the collection cup under the chamber. A repair (if the spares kit has the glass and "
-          "seals; not yet checked) or a lab-built cup could be ready in January. AMAZEMET's replacement takes about "
+        P("The Nov 13 run damaged the collection cup under the chamber. A repair (no spare glass for the cup is on "
+          "record, so the glass and seals may have to come from AMAZEMET) or a lab-built cup could be ready in January. AMAZEMET's replacement takes about "
           "four weeks from order plus shipping, so ordered in early January it would arrive about mid-February. Then come a chamber leak check, the clean-out from bronze back to Al, and "
           "a weighed restart run on our own 4047 alloy. With the repair or the lab-built cup, we expect to be running by "
           "mid-February, with little slack; with AMAZEMET's replacement, by late February."),

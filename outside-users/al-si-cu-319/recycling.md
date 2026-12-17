@@ -17,7 +17,7 @@ and what each pass does to the oxygen in the powder.
 
 - **No re-melt of the lab's own metal has had its oxygen measured.** No lab powder has had its oxygen measured either.
   All the lab's O₂ numbers are chamber readings.
-- **May 11, a warning about pressed powder** ([byu-vcl issue 104](https://github.com/vertical-cloud-lab/byu-vcl/issues/104), still open): "if we tried to
+- **May 11, a warning about pressed powder** ([issue 140](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/140), moved from byu-vcl issue 104, still open): "if we tried to
   compress powder inside a aluminum crucible, and then melt it in the atomizer, it could eject molten metal." The
   issue proposes a vacuum hydraulic press. The hazard is gas or water sealed inside a compact (our reading), so every
   packed route below is vented or kept porous.
@@ -25,19 +25,22 @@ and what each pass does to the oxygen in the powder.
   powder under a press-fit plug. The meeting summary records AMAZEMET's engineer as saying it was "fine as long as it
   isn't pure loose powder in the crucible". If the powder didn't fully melt, the fallbacks were to compact it harder
   (a hydraulic or vacuum press, possibly heated) or to arc-melt a master alloy first at the University of Utah.
-- **Sep 30, training (lot `nzyjn0`).** Commercial AlSi10Mg powder was packed in a 6063 cup. An Edison reading in
-  [PR 179](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6590015569) is that the
-  powder core did not melt into the charge.
+- **Sep 30, training (charge `nzyjn0`).** Commercial AlSi10Mg powder was packed in a 6063 cup. The lab recorded that
+  the cup melted but the powder did not consolidate (its query to Edison in
+  [PR 179](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6590015569); one run).
 - **Oct 2 (lot `u23y78`): the one re-melt of the lab's own powder.**
   - The charge was the lab's freshly made 4047 powder in a 6063 cup with a 6063 plug
     ([issue 157](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/157#issuecomment-6353391236)).
   - Settings: 830 °C, 0.17 bar, Mo plate, 1.5:1 booster, 90 % amplitude, O₂ in the low 20s ppm.
   - Most of the charge didn't atomize. The pour pressure was too high and the plate too far away.
-  - The charge mass and the powder were not weighed, so how much of the powder melted in is unknown.
-- **Oct 21–22, 4047.** After two 169 g runs, the operator wrote: "We've got so much Al 4047 waste I wonder if we
-  could reuse the material for another run." Sterling replied: "Definitely an option, just introduces a new variable"
-  ([issue 159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353394637)). It
-  wasn't done, because the next runs were bronze.
+  - PR 179 records the 4047 core as melted, but the charge and the powder were not weighed, so how much of the
+    powder joined the melt is unknown.
+- **Oct 21–22, 4047.** After the Oct 21 run (169 g), the operator wrote: "We've got so much Al 4047 waste I wonder if
+  we could reuse the material for another run"
+  ([issue 159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353394270)). Sterling
+  replied: "Definitely an option, just introduces a new variable"
+  ([comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353394637)). It wasn't
+  done: Oct 22 was another 169 g run of 4047, and the runs after it were bronze.
 - **Oct 27–28, NAB.** 732 g was left in the crucible or ran out unatomized, most of it from the failed Oct 28 run, and
   182 g of shot was above 250 µm
   ([sieve record](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104)). None
@@ -59,14 +62,17 @@ and what each pass does to the oxygen in the powder.
   says: "Weigh the powder, splashes, catch-bowl metal and crucible leftovers separately. Unatomized metal is
   feedstock, not waste." The inventory's run log has a line for leftovers going back to the feedstock jar
   ([PR 327](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/327); its example, not a logged run). The SOP
-  has no re-charge procedure. It does set charge preparation: wipe with IPA, at most 20 mm
-  across, 250–300 g for Al, dry powders at 80 °C for at least 10 h, and machine cups dry with no coolant.
+  has no re-charge procedure. Its charge step says only "clean it with IPA and weigh it. At most 20 mm across;
+  250–300 g for Al." The drying and machining rules used below come from the charge plan in `atomizer-charge/`
+  (branch `claude/issue-222-20260925-0343`): dry powders at 80 °C for at least 10 h, and cut cups dry or with light
+  oil, with no water-soluble coolant.
 - **The plan for the powder cut** ([issue 337](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/337#issuecomment-7539368555))
   reads: "The oversize goes back into the charge." That was a plan from Claude, not a practice anyone settled on.
 - **Advice against re-melting a skull** ([byu-vcl PR 232](https://github.com/vertical-cloud-lab/byu-vcl/pull/232#issuecomment-5826749986)).
   An earlier Edison-based note warned that a re-melted button "grows a fresh oxide skin… remelting folds it in →
   bifilms." Section 3 deals with this: cut the skull below its dross cap.
-- **Pressed compacts** ([PR 179](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6647463028)).
+- **Pressed compacts** ([PR 179](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6590015569),
+  with the Puga figures in a [later comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6647463028)).
   They were ranked third as a charge form, "only after a bench melt test". The literature quoted there:
   - Cold-pressed chip briquettes at 88 % density recovered 94 % of their metal in an induction re-melt.
   - Puga 2009 recovered 81–91 %, and less at higher pressing pressure (§2 gives the paper's own numbers).
@@ -86,8 +92,8 @@ and what each pass does to the oxygen in the powder.
   - When switching alloys, "peel the slag off the crucible bottom".
   - Chamber O₂: don't work above 100 ppm, and 40–50 ppm is best.
 
-**In short:** the lab has decided that unatomized metal is feedstock. It has tried powder-in-a-cup once, without
-weighing anything. It has never measured what a re-melt does to oxygen.
+**In short:** the lab has decided that unatomized metal is feedstock. It has packed powder in a cup twice (commercial
+AlSi10Mg in training, and its own 4047 on Oct 2), without weighing anything. It has never measured what a re-melt does to oxygen.
 
 ## 2. Routes for charging the off-size again
 
@@ -117,8 +123,8 @@ estimates, bracketed by the literature where there is any):
 | Route | How it's done | Equipment and time (times are estimates) | Fraction back | O risk | H risk | Lab can do it now? |
 |---|---|---|---|---|---|---|
 | **Skull and shot above 250 µm** (also a failed run's metal) | Saw the skull below its dross cap into pieces under 20 mm, wipe with IPA, dry; sieve out the >250 µm shot and charge it on the slugs | Band saw, 250 µm sieve, IPA, oven; about 10 min a run | Skull 0.92, shot 0.85 (estimates: solid metal with little surface) | Low. Shot carries about 54 ppm of film O (calculation, d₃₂ 300 µm, 4 nm film); the skull's sawn faces add about 30 ppm (estimate). The dross cap holds most of the melt's oxide and never goes back | Low once dry | **Yes** |
-| **Oversize in cups bored from bar, chips charged again** | As on Oct 2: thin cup (0.060 in wall) with a press-fit plug and a #60 vent, oversize tapped in, cups plug-up on the slugs. The bored-out chips, machined dry, go in loose or pressed | Lathe; about 40 min per cup and plug (issue 250's estimate, never timed). A cup uses 65 g of bar and carries 15.9 g of powder (calculation) | Oversize 0.70, chips 0.75 (estimates) | Oversize film about 147 ppm, chips about 45 ppm (calculations, §3). The air inside the cup leaves through the vent during pump-down | Low if machined dry and the powder is dried (80 °C, at least 10 h, SOP) | **Yes** (done Oct 2). But the cups run out when the bar does, so they carry little of the oversize |
-| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g, kept at about 85–90 % of full density: dense enough to sink into the pool, porous enough that the pores stay open and vent (estimates; a narrow window that needs far less than the 8 t sized below); dried before charging. Unlubricated Al powder tends to stick in a die, so a foil liner may be needed (estimate). CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry. Water or gas sealed in a dense compact can throw melt (byu-vcl issue 104) | **Not yet**: the lab's records show no press or die, and byu-vcl issue 104's vacuum press is still a proposal. BYU Geology's XRF lab presses powder into pucks ([byu-vcl issue 130](https://github.com/vertical-cloud-lab/byu-vcl/issues/130#issuecomment-4985679614)), so a press may be borrowable; the die must be under 20 mm across |
+| **Oversize in cups bored from bar, chips charged again** | As on Oct 2: thin cup (0.060 in wall) with a press-fit plug and a #60 vent, oversize tapped in, cups plug-up on the slugs. The bored-out chips, machined dry, go in loose or pressed | Lathe; about 40 min per cup and plug (issue 250's estimate, never timed). A cup uses 65 g of bar and carries 15.9 g of powder (calculation) | Oversize 0.70, chips 0.75 (estimates) | Oversize film about 147 ppm, chips about 45 ppm (calculations, §3). The air inside the cup leaves through the vent during pump-down | Low if machined dry and the powder is dried (80 °C, at least 10 h, as in `atomizer-charge/`) | **Yes** (done Oct 2). But the cups run out when the bar does, so they carry little of the oversize |
+| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g, kept at about 85–90 % of full density: dense enough to sink into the pool, porous enough that the pores stay open and vent (estimates; a narrow window that needs far less than the 8 t sized below); dried before charging. Unlubricated Al powder tends to stick in a die, so a foil liner may be needed (estimate). CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry. Water or gas sealed in a dense compact can throw melt (issue 140) | **Not yet**: the lab's records show no press or die, and issue 140's vacuum press is still a proposal. BYU Geology's XRF lab presses powder into pucks ([byu-vcl issue 130](https://github.com/vertical-cloud-lab/byu-vcl/issues/130#issuecomment-4985679614)), so a press may be borrowable; the die must be under 20 mm across |
 | **Powder sealed in thin Al foil or a thin can** | 40–50 g of oversize in degreased 1xxx foil, folded and pricked to vent, or in a crimped thin-wall tube of the same alloy's offcut; on top of the slugs | Foil, IPA, oven; about 3 min a packet | 0.60 (estimate; the packet's powder melts in only where the pool wets it) | Film about 147 ppm, plus the foil's own oxide (small: foil is about 1–2 % of a packet's mass, estimate) | Low if dried; a crimped can traps air and any moisture | **Yes** |
 | **Loose powder into a melt that's already liquid** | Not possible here: no feed port, and the bell stays shut under argon from pump-down to pour | – | – | Loose powder floats as dross on Al (below) | – | **No** |
 | **Chips pressed into pucks** | Dry chips from cups or bar ends pressed into 16 mm pucks | Same press; about 1.5 min a puck | 0.85 (estimate; briquettes without flux: 83–94 %, below) | About 45 ppm of film O (calculation, chip 150 µm thick, 5 nm film) | Cutting fluid would add H and C: machine dry | Needs the press; loose dry chips (0.75) can go in now |
@@ -188,11 +194,11 @@ chamber O₂ readings, particle sizes from SEM, and the literature. The test pla
 | Source | How it scales | Value used (central; range) | Label |
 |---|---|---|---|
 | **Native oxide film on what is charged.** O = 6·t·ρ_ox·w_O / (d·ρ_metal) ≈ 4,040·t/d ppm (t in nm, d in µm) for a sphere of Sauter diameter d with an Al₂O₃ film t thick (3.95 g/cm³, 47 % O) | 1/d | At t = 4 nm (3–5): fines <15 µm (d₃₂ 12 µm) **1,347 ppm**; 15–63 µm (50 µm) 323; oversize 63–250 µm (110 µm) 147; shot >250 µm (300 µm) 54; dry chips 45 (a flat chip 150 µm thick with a 5 nm film on both faces, which counts like a 450 µm sphere); fresh bar 20 (estimate) | Calculation; d₃₂ by class from the lab's SEM counts. Film: 4 nm on virgin gas-atomized AlSi10Mg, which carried about 500 ppm O (Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358)); 5 nm on atomized Al5Mn2.5Cr (Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707)), and independent of size from 5 to 50 µm (Nylund 1993, Chalmers thesis) (measured) |
-| **Share of the charged oxide that reaches the powder (φ).** The rest stays in the dross and skull | – | 0.5 (0.25–1.0) | Estimate. Bronze chips went from 727 to 125 ppm O, which reads as φ below 0.17 if the oxide left with the slag (Müller 2023), but Al₂O₃ films don't float out of liquid Al the same way (3.2) |
+| **Share of the charged oxide that reaches the powder (φ).** The rest stays in the dross and skull | – | 0.5 (0.25–1.0) | Estimate. Bronze chips went from 727 to 125 ppm O, which reads as φ of at most about 0.17 if the oxide left with the slag (Müller 2023), but Al₂O₃ films don't float out of liquid Al the same way (3.2) |
 | **Pickup in flight**, until the droplet is solid | Flat in d; ∝ chamber O₂ | At the pour, limited by the O₂ in the chamber (57 L plus about 30 L of argon fed during the pour, over about 270 g atomized): 9 / 21 / 43 / 103 / 151 ppm at 20 / 50 / 100 / 240 / 352 ppm O₂. If a leak keeps refilling the O₂, gas-phase mass transfer bounds it at 1.8 ppm per ppm O₂ (36–634 ppm) | Calculation: the O₂ inventory of the chamber at the lab's readings (measured), as in `recycle.py`'s `inflight_ppm()`. The 1.8 ppm-per-ppm bound is from the `feedstock-mechanisms/` C simulation (1.7–1.9 for the Al lots) |
 | **The melt's own surface** in the crucible | – | At most 0.6–4 ppm per 30 min at 18 ppm O₂, 12–78 ppm at 350 ppm, if gas transport limits it; most stays in the surface skin, which the bottom pour leaves in the skull. Not in the model | Estimate (gas-phase mass transfer, 0.5 kg melt) |
-| **Moisture** on the revert | ∝ surface | Each ppm of water that reacts adds 0.89 ppm O and 0.11 ppm H (2Al + 3H₂O → Al₂O₃ + 3H₂): about 9 ppm O if dried (80 °C, at least 10 h, SOP), about 89 ppm as stored, taking 10 and 100 ppm of water that reacts | Estimate |
-| **Hydrogen** | – | Liquid Al dissolves only 0.8 ppm H at 700 °C, 1.1 at 750 °C and 1.4 at 800 °C (Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1)), so the H from water mostly leaves as gas. Fresh powder still carries 5–130 ppm H from its surface (below) | Literature |
+| **Moisture** on the revert | ∝ surface | Each ppm of water that reacts adds 0.89 ppm O and 0.11 ppm H (2Al + 3H₂O → Al₂O₃ + 3H₂): about 9 ppm O if dried (80 °C, at least 10 h, as in `atomizer-charge/`), about 89 ppm as stored, taking 10 and 100 ppm of water that reacts | Estimate |
+| **Hydrogen** | – | Liquid Al dissolves only 0.8 ppm H at 700 °C, 1.1 at 750 °C and 1.4 at 800 °C (Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1)), so the H from water mostly leaves as gas. Powder still carries H on its surface: about 5 ppm in fresh AlSi9Cu3, 80 ppm in virgin AlSi10Mg and 130 ppm after reuse (below) | Literature |
 
 The lab's chamber log shows why the pour matters most: of four runs read during the pour, two rose 7–10 times from
 the pre-pour reading (6063: 19 → 140 ppm; NAB: 24 → 240 ppm), and Nov 13 read 1,000 ppm 15 min before the pour and
@@ -315,7 +321,7 @@ Re-melts counted are those after the first melt while the in-range powder stays 
   two stay under 500. With 240 ppm O₂ at the pour and a leak holding it there, the first melt makes about 765 ppm
   from that alone; the oversize as the whole charge then passes 1,000 ppm on its first re-melt (1,054 ppm), and at
   half a charge it levels off near 960 ppm (`o2_240_leak_only_oversize` in `data/recycle_summary.json`). In the
-  pessimistic case (5 nm film, all oxide carried, undried revert as well) the first melt makes 856 ppm and no re-melt
+  pessimistic case (5 nm film, all oxide carried, undried revert as well) the first melt, fresh bar alone, makes 856 ppm and no re-melt
   of the oversize stays under 1,000 ppm.
 - **Fines below 15 µm: never.** One re-melt as the whole charge puts the in-range powder at 1,039 ppm in the central
   case, and even at half a charge it is 697 ppm.
@@ -342,7 +348,7 @@ it.
 |---|---|---|
 | **Chamber O₂ under 50 ppm during the pour**, pump-and-backfill purges, O₂ logged at 1 Hz | In-flight pickup goes with O₂: about 21 ppm at 50 ppm, 103–432 ppm at 240 ppm (simulation). The trainer's limit is 100 ppm, with 40–50 best | **Yes, and it matters most**: it separates the central case from the pessimistic one |
 | **Argon over the melt** | Raised chip recovery from 60.8 % to 83.3 % (Puga 2009, measured) | Built in: the furnace melts under argon |
-| **Dry the revert**, under vacuum if possible | Vacuum drying removed adsorbed water; an argon oven at 80–200 °C for 1 h barely did, and grew the oxide (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)). Too hot, and the water turns to oxide first: in vacuum degassing, fresh Al₂O₃ formed from 117 °C (390 K) on a well-hydrated Al alloy powder and above 177 °C (450 K) on a drier one (Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335), measured) | The SOP dries at 80 °C for at least 10 h. The lab's storage note ([issue 155](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/155#issuecomment-6353388944)) gives 80–120 °C for 2–8 h under dynamic vacuum; keep it under about 110 °C (estimate, from Yamasaki). Store revert in single-run portions, sealed under argon in foil bags with desiccant outside the bag (same note) |
+| **Dry the revert**, under vacuum if possible | Vacuum drying removed adsorbed water; an argon oven at 80–200 °C for 1 h barely did, and grew the oxide (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)). Too hot, and the water turns to oxide first: in vacuum degassing, fresh Al₂O₃ formed from 117 °C (390 K) on a well-hydrated Al alloy powder and above 177 °C (450 K) on a drier one (Yamasaki 2004, [doi:10.2320/matertrans.45.1335](https://doi.org/10.2320/matertrans.45.1335), measured) | The `atomizer-charge/` plan dries at 80 °C for at least 10 h. The lab's storage note ([issue 155](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/155#issuecomment-6353388944)) gives 80–120 °C for 2–8 h under dynamic vacuum; keep it under about 110 °C (estimate, from Yamasaki). Store revert in single-run portions, sealed under argon in foil bags with desiccant outside the bag (same note) |
 | **Dilute with fresh bar** | Half chips gave a bifilm index of 95 mm against 221.5 mm for all chips (Yuksel 2016); halves the carried oxide in the model | **Yes**: loose revert at most half of each charge, on bar or skull pieces |
 | **Cut the skull below its dross cap**; never charge dross | The cap holds the melt's surface oxide (estimate) | **Yes** |
 | **Bottom pour** (in place of a skim) | Leaves the floating skin in the crucible, which is what skimming would do; the melt can't be skimmed under the sealed bell | Built in |
@@ -355,8 +361,8 @@ it.
 | **Vacuum over the melt** | Removes Zn: 1.64 → 0.80 wt % in 60 min at 10 mbar (Bao 2026, [doi:10.1007/s11837-026-08782-9](https://doi.org/10.1007/s11837-026-08782-9), measured) | Avoid: 319 can carry up to 1 % Zn. Pump down cold, then melt under argon |
 
 **Hydrogen** follows the same handling. Liquid Al at 700–800 °C dissolves only 0.8–1.4 ppm H (Talbot 1988), so H
-from wet revert mostly bubbles out of the melt, at some cost in oxide. The H that fresh powder carries (about 5 ppm in
-Gobber's AlSi9Cu3; 80–130 ppm in reused AlSi10Mg, Fiegl 2021) sits in its surface hydroxide and adsorbed water, so
+from wet revert mostly bubbles out of the melt, at some cost in oxide. The H that powder carries (about 5 ppm in
+Gobber's fresh AlSi9Cu3; 80 ppm in Fiegl's virgin AlSi10Mg and 130 ppm after reuse, Fiegl 2021) sits in its surface hydroxide and adsorbed water, so
 for the powder it is a drying and storage question more than a pass-count one. Measure it by inert gas fusion (ASTM
 E2792) with the O (§6).
 
@@ -482,7 +488,7 @@ E2792) with the O (§6).
 
 ## 5. Setup audit: which runs show what the machine can do
 
-Sterling expects better yields once the booster setup and plate are right. The stack is the same on every run: from
+Sterling expects better yields once the booster setup and material are right. The stack is the same on every run: from
 the top, an air-cooled piezo transducer, the booster, a titanium connector rod (M10/M8), a tungsten-alloy sonotrode
 and the plate ([training notes, group B](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupB.md), video 5 at 10:28). The generator is fixed at 40 kHz.
 So the booster, the plate and the amplitude are what changed. This is what each run used, from the run log
@@ -496,7 +502,7 @@ to 1:1 at 100 % (calculation; it takes the transducer's motion as proportional t
 
 | Run | Alloy, charge | Plate | Booster | Amplitude (on screen) | At the plate | Outcome | Limited by |
 |---|---|---|---|---|---|---|---|
-| Sep 29–30 (training) | 4047 bar; AlSi10Mg in a cup | CF, then Mo | 1:1.5, 1:1, then 1.5:1 | 80–90 % | 120–135 %, 80–90 %, then 53–60 % | Reduced-booster run "not complete": the stream was too fast and dripped off the plate | Training |
+| Sep 29–30 (training) | 4047 bar; AlSi10Mg in a cup | CF, then Mo | 1:1.5, 1:1, then 1.5:1 | About 90 % on the 1:1 run; not recorded otherwise | About 90 % on the 1:1 run | Reduced-booster run "not complete": the stream was too fast and dripped off the plate | Training |
 | Oct 2 (`u23y78`) | 4047 powder in a 6063 cup, not weighed | Mo | 1.5:1 | 90 % | 60 % | Most not atomized | **Setup**: 0.17 bar "definitely too high", plate too far |
 | Oct 6 (`4yghtr`) | 6063, 180 g | small CF | 1:1 | 50 % (not set on purpose) | 50 % | Little powder | **Setup**: upper sonotrode in the stream's way, ultrasonics started after the sealing rod opened |
 | Oct 8 (`kj0461`) | Al, three rods | CF | 1.5:1 | 92–100 % | 61–67 % | Melt froze on the plate tip | **Setup**: the trainer says CF plates don't work on the 1.5:1 booster |
@@ -523,27 +529,28 @@ to 1:1 at 100 % (calculation; it takes the transducer's motion as proportional t
   titanium connector rod and the tungsten-alloy sonotrode, which never changed. The Dec 4 inventory
   ([PR 327](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/327)) lists one 1:1 and one 1:1.5 booster,
   while the training notes say the 1.5:1 setup is the 1:1.5 booster turned round. If "material" meant the plate,
-  the Al runs used carbon fiber on Oct 6 and 8 and small Mo plates on Oct 2, 21 and 22, and the trainer named Ti-6Al-4V
+  the Al runs used carbon fiber on Oct 6 and 8 and a Mo plate on Oct 2 and small Mo plates on Oct 21 and 22, and the trainer named Ti-6Al-4V
   plates (they break above about 800 °C) and niobium plates (for melts that attack Mo, but they crack more at high
   amplitude) as the other choices ([group C](https://github.com/vertical-cloud-lab/byu-vcl/blob/5212d8eab629a5325d17eaf17d370c70270bd2ce/atomizer-training/notes/groupC.md), video at 39:48). Record the booster's material and
   its gain marking at the restart.
 
 **What AMAZEMET's trainer recommended for aluminum** (training SOP and notes, as transcribed):
-- **Booster.** 1.5:1 (reducing) gives the finest powder and makes plates last longest. It "needs a good slow pour".
+- **Booster.** 1.5:1 (reducing) gives the finest powder and makes plates last longest. It "needs good, slow pouring".
   1:1.5 (amplifying) gives the coarsest powder, works only with CF plates and "immediately destroys" metal plates.
   1:1 is in between.
 - **Plate.** Mo is the "gold standard" for Al. Wider or longer Mo plates suit Al at low amplitude.
 - **Amplitude.** Start near 90 %, keep it at 80–100 %, and lower it once the stream atomizes steadily. Lower gives
-  finer powder. Every Al run since training was set to 90–100 % (Oct 6's 50 % was not set on purpose); only the
-  training runs went down to 80 %.
+  finer powder. Every Al run since training was set to 90–100 % (Oct 6's 50 % was not set on purpose), and no
+  recorded run went down to 80 %.
 - **Nozzle.** 0.5 mm is standard. Al-Si-Mg "works at 0.5 but is more reliable at 0.7".
 - **Temperature.** Drop to 780–800 °C at the first slump, with a metal plate, and hold 2 min. The lab ran at
   810–840 °C.
 - **Where the stream lands.** As high on the plate as it can without passing over the top, in the middle. A thin
   stream or single droplets atomize most steadily.
 - **Charge.** 250–300 g.
-- **Conversion.** The trainer called the best reduced-booster run about 90 % conversion to powder: "still not very
-  fine, but pretty good".
+- **Conversion.** The trainer put the best reduced-booster run at about 90 % conversion to powder (Sep 30). The Sep 29
+  notes describe that booster's powder over several runs as still not very fine, but pretty good (the note-taker's
+  paraphrase).
 
 **The setup to try first in the restart** (estimate, from the above). If the Mo plate on the reducing booster does
 not atomize steadily, the fallback is a carbon-fiber plate, as in the published Al runs on AMAZEMET machines

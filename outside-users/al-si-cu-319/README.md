@@ -126,8 +126,9 @@ Lot u23y78 (Oct 2) was imaged but not counted.
 
 **The only sieved powder** (measurement: sieve weights, [issue 219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509252104)):
 - **Pooled Oct 27 + 28:** the NAB charge was 1,938 g. 9.7 % of it was below 63 µm and 52.4 % below 250 µm.
-  61.8 % came out of the plate as powder or shot. The rest, 732 g, was left in the crucible or ran out unatomized,
-  most of it from Oct 28, which failed ("most of the charge ran into the catch crucible", run log).
+  61.8 % came out of the plate as powder or shot. Of the other 741 g, 732 g was left in the crucible or ran out
+  unatomized, most of it from Oct 28, which failed ("most of the charge ran into the catch crucible", run log), and 9 g
+  is unaccounted for.
 - **Oct 27 alone:** the lab split the pooled sub-250 µm powder between the two runs by estimate (Oct 28 gave about
   3 %, [comment 6509485831](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6509485831)),
   which puts 91.2 % of the Oct 27 charge below 250 µm. If both runs had the same fine share, about **17 % of the
@@ -155,7 +156,7 @@ stops it. All estimates, central oxygen case, 300 g per run:
 The kg columns allow 2 % of the bar for saw cuts. O is the mean oxygen of the 15–63 µm powder, weighted by mass
 (estimate; section 5). In the two loop columns every charge holds at least as much solid metal (bar slugs or sawn
 skull pieces) as loose revert, so the packets or pellets drop into a pool, and the loop stops when the bar runs out.
-At mid that leaves about 2.7 kg of oversize unused. The next column also charges revert on its own once the bar is
+At mid the pellet loop leaves about 2.7 kg of oversize unused (2.0 kg with foil). The next column also charges revert on its own once the bar is
 gone. Nobody has tried such a charge, so it is an upper case until the 4047 test (section 5) runs one.
 *Corrections (Dec 17): an earlier version of this table had two more columns for re-melting the oversize in cups
 (44 / 22 / 7 kg), which left out the metal bored out of each cup. The next version counted that metal as lost. It
@@ -222,7 +223,7 @@ weighing, plus preparing the revert):
 | **Amplitude** | Too little and the melt freezes on the plate (Oct 8). More than enough makes the drops *coarser* and the spread wider: raising SAC305 from 60 to 90 % took the median from 100 to 116 µm (Wisutmethangoon 2011) | Slider 50–100 %, plus a choice of booster (1:1, 1.5:1 reducing, 1:1.5 amplifying). Use the lowest amplitude that keeps the whole stream atomizing: about 90 % on a Mo plate with the reducing booster |
 | **Superheat** | Hotter melt is a little less viscous and less likely to freeze on the plate or in the nozzle. SAC305 270 → 350 °C: median 143 → 130 µm (Wisutmethangoon 2011). More superheat also means more oxide | The setpoint is 800–840 °C on the wall thermocouple, against a liquidus of about 600–607 °C for 319.0 ([MakeItFrom](https://www.makeitfrom.com/material-properties/319.0-F-Cast-Aluminum), [Total Materia](https://www.totalmateria.com/en-us/material/3250896)). A small lever: mainly against clogging, since 319 freezes over 60–100 K |
 | **Where the stream lands** | The plate's amplitude varies along its length, and a stream that misses the plate or lands on a frozen lump doesn't atomize (lab runs Oct 6, 8 and 21) | A gauge now sets the plate height the same way every run ([issue 164](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/164)). Check where the stream lands before heating (SOP) |
-| **Charging the off-size again** | Puts the skull, shot, >63 µm powder and machining chips back into later runs (section 5) | Raises the 15–63 µm output per kg of bar about 1.9× at mid and tuned (mid: 0.49 → 0.91 kg from 5 kg), or about 3× if charges of revert alone work, at the cost of more runs. The fines below 15 µm never go back (oxygen) |
+| **Charging the off-size again** | Puts the skull, shot, >63 µm powder and machining chips back into later runs (section 5) | Raises the 15–63 µm output per kg of bar about 1.9× at mid and tuned (mid: 0.49 → 0.91 kg from 5 kg), or about 3× at mid and 2.5× tuned if charges of revert alone work, at the cost of more runs. The fines below 15 µm never go back (oxygen) |
 | **Sieving** | Sets the cut, not the yield | The lab has 45, 63, 106, 150 and 250 µm sieves, and nothing finer. The lab's powders put under 0.1 % of their counted mass under 15 µm (counted from about 7–11 µm up), so a 63 µm pass is in effect 15–63 µm. A 15 or 20 µm sieve, or air classification, is needed only if the group wants the fines removed and certified. The 63 µm sieve was used for bronze; Al needs its own (SOP) |
 
 **What the lab can actually change** is flow (nozzle and pressure), amplitude, superheat and where the stream lands,
@@ -245,7 +246,8 @@ distribution down by about a quarter (Lang: 45 against 59 µm), but the mid esti
 - **Loading:** cups stand plug-up, so the powder drops into metal that is already liquid.
 
 **What happened.** The run melted and poured, but "most of it did not get atomized": the pour pressure was too high
-and the plate too far away. Whether all the powder melted into the charge was never measured.
+and the plate too far away. PR 179 records the 4047 core as melted, but nothing was weighed, so how much of the powder joined the melt was never
+measured.
 
 **For this alloy, cups neither lose nor add much.** The cups would be turned from the group's own 3/4-inch bar, so
 the composition doesn't change. Boring a thin cup turns 37.3 g of bar into chips for every 15.9 g of oversize it
@@ -284,7 +286,7 @@ replacement, ordered in early January, would arrive about mid-February, which pu
 | Step | Time | Notes |
 |---|---|---|
 | Pick the cup route and get the cup: | | |
-| (a) repair the stock cup | days, once 4 sets of measurements are taken | The trainer said spare glass and seals came in the spares kit (`atomizer-collection-cup/repair.md`); the Dec 4 inventory doesn't list them, so check first. It is the design that failed, so it needs the cone shields, the splash plate the right way round and the stop rule |
+| (a) repair the stock cup | days, once 4 sets of measurements are taken and the glass and seals are in hand | No spare glass for the cup is recorded. The spare glass and seal the trainer showed are for the melt chamber's viewport (training notes, video 9 at 36:58), which the Dec 4 inventory lists as "Melt Chamber replacement windows + seals"; `atomizer-collection-cup/repair.md` reads them as the cup's. AMAZEMET offered replacement seals and a whole glass container (issue 269). It is the design that failed, so it needs the cone shields, the splash plate the right way round and the stop rule |
 | (b) AMAZEMET's replacement container | about 4 weeks from order, plus shipping and customs | Lead time AMAZEMET gave on Dec 3 (issue 269). Ordered in the first week of January, it arrives around early-to-mid February |
 | (c) the lab-built B′ cup | days to weeks | 5 lathe parts (one from 4 in bar) and a milled weld fixture, 2 TIG welds, then hydro and leak tests (`atomizer-collection-cup/procedure.md`) |
 | O₂ leak or sensor check, cone shields fitted | about a day | Rate-of-rise on the machine; check the O₂ sensor's flow |
@@ -346,7 +348,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   the whole charge and more than five at half a charge; **fines never**: one re-melt puts the in-range powder at
   1,039 ppm as the whole charge, and at 697 ppm even as half of it, well over virgin powder's 500 ppm. If the
   chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, fresh bar alone gives about
-  765 ppm, and about 860 ppm if the film is 5 nm, all its oxide is carried and the revert is undried: **the
+  765 ppm, and about 860 ppm if the film is 5 nm and all its oxide is carried: **the
   chamber's O₂ during the pour matters more than the number of passes.**
 - **Countermeasures:** O₂ under 50 ppm during the pour, logged at 1 Hz; revert dried (under vacuum, below about
   110 °C); loose revert at most half of each charge, on bar slugs or skull pieces; the skull's dross cap cut off; no salt flux (it adds Na, which modifies
