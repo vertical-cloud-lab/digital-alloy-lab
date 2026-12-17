@@ -1,0 +1,24 @@
+{
+ "slug": "kls-martin-ips-implants-mandibular-reconstruction",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole plate at full size, flat: 2.5 mm bar, screw holes and the curved outline",
+ "extent_mm": [
+  89.6,
+  29.9,
+  2.5
+ ],
+ "volume_mm3": 1897.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

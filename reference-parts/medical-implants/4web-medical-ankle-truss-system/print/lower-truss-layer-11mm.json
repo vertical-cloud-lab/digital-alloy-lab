@@ -1,0 +1,30 @@
+{
+ "slug": "4web-medical-ankle-truss-system",
+ "piece": "lower-truss-layer-11mm",
+ "scale": 1.0,
+ "tests": "the bottom 10.9 mm of the truss cage at full size: struts and nodes cut open at the top face",
+ "extent_mm": [
+  37.8,
+  37.8,
+  10.8
+ ],
+ "volume_mm3": 1407.7,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -19.5,
+  "x1": 19.5,
+  "y0": -19.5,
+  "y1": 19.5,
+  "z0": -13.0,
+  "z1": -2.1
+ }
+}

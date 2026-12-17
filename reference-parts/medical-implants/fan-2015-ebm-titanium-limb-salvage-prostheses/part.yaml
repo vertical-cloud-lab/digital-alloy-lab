@@ -1,0 +1,120 @@
+slug: fan-2015-ebm-titanium-limb-salvage-prostheses
+part: Fan 2015 EBM titanium pelvic prosthesis (generic cup with iliac, ischial and pubic flanges)
+catalog_id: fan-2015-ebm-titanium-limb-salvage-prostheses
+generated_utc: '2026-12-17T22:34:11Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Arcam EBM S12)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Implantation of customized 3-D printed titanium prosthesis in limb salvage surgery: a case series and
+      review of the literature'
+    org: World J Surg Oncol (Fan et al.)
+    date: '2015-11-04'
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4632365/
+    license: copyrighted, cited only
+    used_for: 'case series: Ti-6Al-4V powder, Arcam EBM S12, custom prostheses screwed to bone'
+dimensions:
+  od:
+    value: 52.0
+    unit: mm
+    source: 'est.: acetabular cup outer diameter for an adult'
+    uncertainty: +-4
+  wall:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  fl_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-1
+  hole_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: screw hole for 4.5-5.0 mm screws'
+    uncertainty: +-1
+  il_len:
+    value: 55.0
+    unit: mm
+    source: 'est.: iliac flange length'
+    uncertainty: +-15
+  il_w:
+    value: 32.0
+    unit: mm
+    source: 'est.: iliac flange width'
+    uncertainty: +-8
+  is_len:
+    value: 38.0
+    unit: mm
+    source: 'est.: ischial flange length'
+    uncertainty: +-10
+  pu_len:
+    value: 28.0
+    unit: mm
+    source: 'est.: pubic flange length'
+    uncertainty: +-8
+plausible_features:
+- cup size
+- three flanges and their directions, sizes and holes
+- the whole pelvic shape (case figures only)
+pins_down:
+- Ti-6Al-4V powder, Arcam EBM S12, custom prostheses fixed with screws (S1)
+still_guessed:
+- all dimensions and flange layout; the clavicle and scapula cases are not drawn; porous contact areas not modeled
+model:
+  bbox_mm:
+  - 74.249
+  - 114.47
+  - 72.201
+  volume_mm3: 25614.2
+  valid_solid: true
+  mass_g_in_original_material: 113.5
+  mass_g_in_AlSi10Mg: 68.4
+  stl_triangles: 5578
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1524
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 74.25
+      - 114.47
+      height_mm: 72.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2078
+      up_axis: z
+      footprint_dia_mm: 115.87
+      height_mm: 72.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1795
+      up_axis: z
+      footprint_dia_mm: 115.87
+      height_mm: 72.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2078
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.208x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: fan-2015-ebm-titanium-limb-salvage-prostheses.step
+  stl: fan-2015-ebm-titanium-limb-salvage-prostheses.stl
+  render: render.png
+section_suggestion: A 10 mm ring slice of the cup rim, flat.
+field:
+  field: medical-implants
+  regulator: custom, ethics-approved case series
+  site: limb-salvage
+  status: in service; published 2015-11 [S1]

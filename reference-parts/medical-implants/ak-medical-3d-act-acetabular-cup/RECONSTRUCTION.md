@@ -58,3 +58,21 @@ Hemispherical cup at the middle of the stated size range; the 1.5 mm porous laye
 ## Printing it on FT-1
 
 The shell does not fit FT-1 at full size. Print the polar cap as a full-size section (`print/pole-cap-36mm.stl`) and the lattice coupon (`print/lattice-coupon.stl`) at full scale.
+
+## Regulatory route
+
+- Regulator: NMPA Class III
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **voronoi** (S1: trabecular (irregular) structure; a periodic Voronoi foam stands in)
+- Sourced pore um: 700 (S1 (600-800 um, midpoint, est.))
+- Sourced porosity pct: 80 (S1 (about 80 %))
+- Sourced porous layer mm: 1.5 (S1)
+- Modeled: cell 2.44 x 2.44 x 2.44 mm, strut 0.291 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 79.9 %, pore size 697 um (mean local thickness), largest sphere 1199 um, mean void intercept 1216 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 5.5] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.291 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.697 mm full size: near FT-1's resolution (< 0.8 mm, est.)

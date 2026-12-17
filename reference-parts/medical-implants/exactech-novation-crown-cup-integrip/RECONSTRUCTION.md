@@ -1,0 +1,65 @@
+# Exactech Novation Crown Cup with InteGrip, 54 mm cluster-hole shell (additive titanium, K102975): reconstruction
+
+The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
+
+Catalog row `exactech-novation-crown-cup-integrip` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; S2 implies EBM), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; typical shell of the class
+
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`exactech-novation-crown-cup-integrip.step`](exactech-novation-crown-cup-integrip.step), [`exactech-novation-crown-cup-integrip.stl`](exactech-novation-crown-cup-integrip.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+
+![render](render.png)
+
+## Sources
+
+| Id | Source | License | Used for |
+|---|---|---|---|
+| S1 | [510(k) summary K102975, Novation Crown Cup with InteGrip Acetabular Shell, Cluster-Hole](https://www.accessdata.fda.gov/cdrh_docs/pdf10/K102975.pdf) (US FDA (510(k) summary), 2010-11-05) | US-gov public record | additive titanium alloy (ISO 5832-3), cluster-hole shell |
+| S2 | [510(k) summary K112898, Delta TT cups (cross-reference to Exactech EBM)](https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf) (US FDA (510(k) summary), 2012-12-21) | US-gov public record | Lima's summary says its EBM technique equals this device's |
+| S3 | [510(k) summary K140669 (cross-reference)](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140669.pdf) (US FDA (510(k) summary), 2014-12-11) | US-gov public record | cross-reference |
+
+No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
+
+## Method
+
+Typical hemispherical shell (estimates); porous exterior drawn solid.
+
+## Dimensions
+
+| Dimension | Value | Source | Uncertainty |
+|---|---|---|---|
+| `od` | 54 mm | est.: typical mid size; no Novation Crown Cup dimensions are in S1-S3 | +-8 |
+| `wall` | 5 mm | est.: comparable additive shells measure 5-6.4 mm overall | +-1 |
+| `n_holes` | 5 count | est.: cluster-hole shell, five holes in one quadrant | +-2 |
+| `hole_d` | 6.9 mm | est.: clearance for 6.5 mm bone screws | +-0.3 |
+| `apex_hole_d` | 6 mm | est.: apical hole for the introducer, typical of the cup family | +-1.5 |
+| `rim_band` | 5 mm | est.: liner taper seat at the rim | +-2 |
+| `rim_taper` | 9 deg | est.: liner taper half-angle | +-3 |
+| `n_scallops` | 12 count | est.: anti-rotation scallops for the liner | +-4 |
+
+## What the evidence pins down
+
+- additive titanium alloy, cluster-hole design (S1)
+
+## Still guessed
+
+- every dimension
+- porous structure
+- **Plausible, not from evidence:** 54 mm OD, 5 mm wall, five cluster holes
+- **Plausible, not from evidence:** liner taper band and scallops
+
+## Model and FT-1
+
+- Bounding box 54.0 × 54.0 × 26.8 mm, volume 17.4 cm³ (77.3 g in Ti-6Al-4V by handbook density; 46.6 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.41 (up axis z, height 26.83 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.559 (up axis z, height 26.83 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.385 (up axis z, height 26.83 mm)
+- Fine features: smallest channel/hole 0.559 mm at 0.559 scale: near FT-1's resolution (< 0.8 mm, est.)
+- Full-size section that fits: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+
+## Printing it on FT-1
+
+The shell does not fit FT-1 at full size. Print the polar cap as a full-size section (`print/pole-cap-36mm.stl`).
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K102975 (2010-11-05)

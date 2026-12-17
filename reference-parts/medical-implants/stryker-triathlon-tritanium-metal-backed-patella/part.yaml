@@ -1,7 +1,7 @@
 slug: stryker-triathlon-tritanium-metal-backed-patella
 part: Stryker Triathlon Tritanium metal-backed patella, asymmetric 35 x 39 x 10 mm
 catalog_id: stryker-triathlon-tritanium-metal-backed-patella
-generated_utc: '2026-12-17T22:22:48Z'
+generated_utc: '2026-12-17T22:35:31Z'
 fidelity:
   grade: C
   reason: the overall size is a published trial size (S2) rather than the implant, the pegs are stated by count
@@ -129,7 +129,7 @@ files:
   step: stryker-triathlon-tritanium-metal-backed-patella.step
   stl: stryker-triathlon-tritanium-metal-backed-patella.stl
   render: render.png
-section_suggestion: the whole patella fits D40 at full size
+section_suggestion: the dome and disc without pegs (39 x 35 x 10 mm) fit D40 at full size
 field:
   field: medical-implants
   regulator: FDA 510(k) K132624 (2013-11-26)

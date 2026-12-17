@@ -1,0 +1,120 @@
+slug: exactech-truliant-porous-tibial-tray
+part: Exactech Truliant porous tibial tray (estimated mid-size envelope)
+catalog_id: exactech-truliant-porous-tibial-tray
+generated_utc: '2026-12-17T22:33:01Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K182346, Truliant Porous Tibial Tray and Alteon Bone Screws
+    org: US FDA (510(k) summary)
+    date: '2018-11-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182346.pdf
+    license: US-gov public record
+    used_for: EBM Ti-6Al-4V tray and porous structure; tests
+dimensions:
+  ML:
+    value: 71.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published'
+    uncertainty: +-5
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray; no size published'
+    uncertainty: +-5
+  t_plate:
+    value: 3.0
+    unit: mm
+    source: 'est.: tray plate thickness; trays are 2-4 mm at the plate'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: insert locking rim height'
+    uncertainty: +-1
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel root diameter; typical for a stemmed tray'
+    uncertainty: +-3
+  keel_len:
+    value: 28.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-5
+  peg_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: peg root diameter'
+    uncertainty: +-1.5
+  peg_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: peg length'
+    uncertainty: +-4
+plausible_features:
+- keel
+- two pegs
+- rim
+pins_down:
+- EBM tray with porous undersurface (S1)
+still_guessed:
+- every dimension
+model:
+  bbox_mm:
+  - 71.0
+  - 45.558
+  - 34.0
+  volume_mm3: 11915.3
+  valid_solid: true
+  mass_g_in_original_material: 52.8
+  mass_g_in_AlSi10Mg: 31.8
+  stl_triangles: 2608
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3235
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 71.0
+      - 45.56
+      height_mm: 34.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4412
+      up_axis: z
+      footprint_dia_mm: 71.0
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.293
+      up_axis: z
+      footprint_dia_mm: 71.0
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4412
+  fine_features:
+  - 'smallest wall 0.221 mm at 0.441 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.221 mm at 0.441 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.441x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: exactech-truliant-porous-tibial-tray.step
+  stl: exactech-truliant-porous-tibial-tray.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window of the plate fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K182346 (2018-11-26)
+  site: knee
+  status: production; FDA cleared 2018-11 [S1]

@@ -52,8 +52,8 @@ part = Part(
     still_guessed=['apex offset of the asymmetric dome', 'peg dimensions', 'back plate thickness'],
     min_wall=0.4, min_hole=0.4, section_axis='y',
     method='Elliptical disc plus a spherical-cap dome (cap height from the stated thickness) and three tapered pegs on the bone side.',
-    print_note='Fits FT-1 at full size, dome up with the pegs hanging below (print on a raft or the pegs up).',
-    section_suggestion='the whole patella fits D40 at full size',
+    print_note='39 x 35 x 17 mm: too tall for D40 (15 mm) at full size; print at 85 % on D40, dome up on a raft with the pegs up, or full size flat-side-down on T3 if the 11 mm height is relaxed.',
+    section_suggestion='the dome and disc without pegs (39 x 35 x 10 mm) fit D40 at full size',
     role='Resurfaces the underside of the kneecap in a total knee: the porous back and pegs grow into the cut patella while the polyethylene dome glides in the femoral trochlear groove.',
     view=(1, -1.3, 0.6),
 )

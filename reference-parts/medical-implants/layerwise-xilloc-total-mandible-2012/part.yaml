@@ -1,0 +1,127 @@
+slug: layerwise-xilloc-total-mandible-2012
+part: LayerWise / Xilloc custom total mandible, adult-size (representative envelope)
+catalog_id: layerwise-xilloc-total-mandible-2012
+generated_utc: '2026-12-17T22:33:17Z'
+fidelity:
+  grade: D
+  reason: only the mass and layer density are published (S1); the shape is a typical adult mandible, not this patient's
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting of titanium powder, 33 layers per mm per press)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Woman, 83, has world's first lower jaw replacement, in 3D
+    org: ABC News
+    date: '2012-02-07'
+    url: https://abcnews.go.com/blogs/health/2012/02/07/woman-83-has-worlds-first-lower-jaw-replacement-in-3d
+    license: copyrighted, cited only
+    used_for: case, mass 107 g, 33 layers per mm
+dimensions:
+  ax:
+    value: 40.0
+    unit: mm
+    source: 'est.: half outer width of the body at the chin curve; adult male mandible about 100-110 mm bigonial'
+    uncertainty: +-8
+  ay:
+    value: 36.0
+    unit: mm
+    source: 'est.: outer semi-axis front to back of the body arc'
+    uncertainty: +-8
+  wall:
+    value: 9.0
+    unit: mm
+    source: 'est.: body thickness (cheek to tongue side)'
+    uncertainty: +-3
+  body_h:
+    value: 24.0
+    unit: mm
+    source: 'est.: body height at the chin (symphysis); adult about 28-32 mm'
+    uncertainty: +-5
+  ramus_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: ramus front to back width'
+    uncertainty: +-6
+  ramus_h:
+    value: 45.0
+    unit: mm
+    source: 'est.: ramus height above the body'
+    uncertainty: +-8
+  ramus_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: ramus thickness'
+    uncertainty: +-2
+  ext:
+    value: 30.0
+    unit: mm
+    source: 'est.: body straight run behind the arc'
+    uncertainty: +-8
+  cond_r:
+    value: 6.0
+    unit: mm
+    source: 'est.: condyle head radius'
+    uncertainty: +-1.5
+plausible_features:
+- elliptical body arc
+- straight rami
+- spherical condyles
+- no teeth sockets or ceramic coating
+- solid; the real part was lighter (107 g) so was partly hollow or lattice
+pins_down:
+- mass 107 g, 33 layers per mm (S1)
+still_guessed:
+- every dimension
+- internal structure
+model:
+  bbox_mm:
+  - 97.979
+  - 67.986
+  - 79.0
+  volume_mm3: 65491.7
+  valid_solid: true
+  mass_g_in_original_material: 290.1
+  mass_g_in_AlSi10Mg: 174.9
+  stl_triangles: 3362
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1618
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 97.98
+      - 79.0
+      height_mm: 67.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2206
+      up_axis: y
+      footprint_dia_mm: 122.79
+      height_mm: 67.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1899
+      up_axis: z
+      footprint_dia_mm: 100.48
+      height_mm: 79.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2206
+  fine_features:
+  - 'smallest wall 0.221 mm at 0.221 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.221 mm at 0.221 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.221x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: layerwise-xilloc-total-mandible-2012.step
+  stl: layerwise-xilloc-total-mandible-2012.stl
+  render: render.png
+section_suggestion: a 36 mm slice through the chin (body only) fits D40 at full size
+field:
+  field: medical-implants
+  regulator: custom-made device (Belgium)
+  site: cmf
+  status: in service; operated 2011-06, publicized 2012-02 [S1]

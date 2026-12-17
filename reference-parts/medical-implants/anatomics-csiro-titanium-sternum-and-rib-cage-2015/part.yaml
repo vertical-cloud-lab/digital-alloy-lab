@@ -1,0 +1,124 @@
+slug: anatomics-csiro-titanium-sternum-and-rib-cage-2015
+part: Anatomics / CSIRO titanium sternum and rib cage, 2015 (perforated sternal core, four rib rods)
+catalog_id: anatomics-csiro-titanium-sternum-and-rib-cage-2015
+generated_utc: '2026-12-17T22:34:51Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting; Arcam reported)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Sternum and ribs (CSIRO Lab 22 project page)
+    org: CSIRO
+    date: '2015'
+    url: https://www.csiro.au/en/research/health-medical/biomedical/sternum-and-ribs
+    license: copyrighted, cited only
+    used_for: 'project page: rigid sternal core with semi-flexible titanium rods as ribs, EBM'
+  S2:
+    title: Engineers create a titanium rib cage worthy of Wolverine
+    org: NPR
+    date: '2015-09-15'
+    url: https://www.npr.org/sections/health-shots/2015/09/15/440361621/engineers-create-a-titanium-rib-cage-worthy-of-wolverine
+    license: copyrighted, cited only
+    used_for: 'press: four ribs (est.), Arcam'
+dimensions:
+  plate_L:
+    value: 150.0
+    unit: mm
+    source: 'est.: sternal core length (adult sternum 150-190 mm)'
+    uncertainty: +-20
+  plate_w:
+    value: 45.0
+    unit: mm
+    source: 'est.: sternal core width'
+    uncertainty: +-8
+  plate_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-1
+  rod_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: semi-flexible rod diameter'
+    uncertainty: +-1
+  reach:
+    value: 120.0
+    unit: mm
+    source: 'est.: rib rod reach to each side'
+    uncertainty: +-20
+  depth:
+    value: 90.0
+    unit: mm
+    source: 'est.: rib rod curve back (depth)'
+    uncertainty: +-20
+  n_ribs:
+    value: 4
+    unit: count
+    source: 'S2 press (est.): four ribs, two per side'
+    uncertainty: +-1
+plausible_features:
+- plate and rod sizes
+- rod curvature and attachment
+- perforations
+- the whole shape
+pins_down:
+- rigid sternal core with semi-flexible rods as ribs, EBM (S1)
+- four ribs (press, est.)
+still_guessed:
+- everything dimensional; material grade not stated (Ti-6Al-4V assumed)
+model:
+  bbox_mm:
+  - 284.258
+  - 150.0
+  - 92.356
+  volume_mm3: 26651.1
+  valid_solid: true
+  mass_g_in_original_material: 118.1
+  mass_g_in_AlSi10Mg: 71.2
+  stl_triangles: 16696
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1191
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 284.26
+      - 150.0
+      height_mm: 92.36
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.124
+      up_axis: z
+      footprint_dia_mm: 288.68
+      height_mm: 92.36
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0732
+      up_axis: y
+      footprint_dia_mm: 284.26
+      height_mm: 150.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.124
+  fine_features:
+  - 'smallest wall 0.372 mm at 0.124 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.372 mm at 0.124 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.124x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: anatomics-csiro-titanium-sternum-and-rib-cage-2015.step
+  stl: anatomics-csiro-titanium-sternum-and-rib-cage-2015.stl
+  render: render.png
+section_suggestion: The lower 60 mm of the plate with the first 40 mm of two rods, flat.
+field:
+  field: medical-implants
+  regulator: custom-made device (Spain)
+  site: thorax
+  status: in service; implanted 2015-09 [S1][S2]

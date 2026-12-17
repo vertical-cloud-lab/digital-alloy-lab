@@ -2073,17 +2073,17 @@
    "product_code": "JWH"
   },
   "K200113": {
-   "k_number": "K200113",
    "applicant": "Waldemar Link GmbH & Co. KG",
-   "device_name": "LINK TrabecuLink Tibial Cones",
    "decision_date": "2020-03-18",
+   "device_name": "LINK TrabecuLink Tibial Cones",
+   "k_number": "K200113",
    "product_code": "MBH"
   },
   "K201364": {
-   "k_number": "K201364",
    "applicant": "Waldemar Link GmbH & Co. KG",
-   "device_name": "LINK TrabecuLink Femoral Cones",
    "decision_date": "2020-07-17",
+   "device_name": "LINK TrabecuLink Femoral Cones",
+   "k_number": "K201364",
    "product_code": "MBH"
   }
  },
@@ -2112,85 +2112,296 @@
  },
  "implantcast-epore-xo-acetabular-cup": {
   "K163577": {
-   "k_number": "K163577",
    "applicant": "Implantcast GmbH",
-   "device_name": "Ecofit\u00ae Hip System",
    "decision_date": "2017-09-25",
+   "device_name": "Ecofit\u00ae Hip System",
+   "k_number": "K163577",
    "product_code": "LZO"
   },
   "K180263": {
-   "k_number": "K180263",
    "applicant": "Implantcast GmbH",
-   "device_name": "EcoFit Vit E Acetabular System",
    "decision_date": "2018-07-20",
+   "device_name": "EcoFit Vit E Acetabular System",
+   "k_number": "K180263",
    "product_code": "LZO"
   },
   "K190660": {
-   "k_number": "K190660",
    "applicant": "Zimmer, Inc.",
-   "device_name": "G7 Acetabular System Longevity Highly Crosslinked Polyethylene, G7 Acetabular System Vivacit-E Vitamin E Highly Crosslinked Polyethylene",
    "decision_date": "2019-12-05",
+   "device_name": "G7 Acetabular System Longevity Highly Crosslinked Polyethylene, G7 Acetabular System Vivacit-E Vitamin E Highly Crosslinked Polyethylene",
+   "k_number": "K190660",
    "product_code": "LPH"
   },
   "K203420": {
-   "k_number": "K203420",
    "applicant": "Implantcast GmbH",
-   "device_name": "EcoFit\u00ae Hip System",
    "decision_date": "2021-02-03",
+   "device_name": "EcoFit\u00ae Hip System",
+   "k_number": "K203420",
    "product_code": "LZO"
   },
   "K252451": {
-   "k_number": "K252451",
    "applicant": "Implantcast GmbH",
-   "device_name": "EPORE\u00ae XO cup system",
    "decision_date": "2026-04-24",
+   "device_name": "EPORE\u00ae XO cup system",
+   "k_number": "K252451",
    "product_code": "OQI"
   }
  },
  "onkos-surgical-my3d-personalized-pelvic-reconstruction": {
   "K212815": {
-   "k_number": "K212815",
    "applicant": "Onkos Surgical",
-   "device_name": "My3D\u00ae Personalized Pelvic Reconstruction",
    "decision_date": "2022-07-06",
+   "device_name": "My3D\u00ae Personalized Pelvic Reconstruction",
+   "k_number": "K212815",
    "product_code": "LPH"
   },
   "K223348": {
-   "k_number": "K223348",
    "applicant": "Onkos Surgical, Inc.",
-   "device_name": "My3D\u00ae Personalized Pelvic Reconstruction",
    "decision_date": "2023-01-30",
+   "device_name": "My3D\u00ae Personalized Pelvic Reconstruction",
+   "k_number": "K223348",
    "product_code": "LPH"
   }
  },
  "microport-biofoam-additive-manufacturing-tibial-base-and-acetabular-shell": {
   "K063128": {
-   "k_number": "K063128",
    "applicant": "Wrightmedicaltechnologyinc",
-   "device_name": "ADVANCE SPIKED POROUS TIBIAL BASE",
    "decision_date": "2007-03-21",
+   "device_name": "ADVANCE SPIKED POROUS TIBIAL BASE",
+   "k_number": "K063128",
    "product_code": "MBH"
   },
   "K122382": {
-   "k_number": "K122382",
    "applicant": "Wrightmedicaltechnologyinc",
-   "device_name": "DYNASTY BIOFOAM SHELL",
    "decision_date": "2012-10-22",
+   "device_name": "DYNASTY BIOFOAM SHELL",
+   "k_number": "K122382",
    "product_code": "MBL"
   },
   "K152298": {
-   "k_number": "K152298",
    "applicant": "Microport Orthopedics, Inc.",
-   "device_name": "EVOLUTION BIOFOAM Tibial Base, EVOLUTION Modular Keels, ADVANCE Modular Keels, ADVANCE Bullet-Tipped Keels, ADVANCE BIOFOAM Tibial Base",
    "decision_date": "2015-11-16",
+   "device_name": "EVOLUTION BIOFOAM Tibial Base, EVOLUTION Modular Keels, ADVANCE Modular Keels, ADVANCE Bullet-Tipped Keels, ADVANCE BIOFOAM Tibial Base",
+   "k_number": "K152298",
    "product_code": "MBH"
   },
   "K170288": {
-   "k_number": "K170288",
    "applicant": "Microport Orthopedics, Inc.",
-   "device_name": "BIOFOAM\u00ae Additive Manufacturing (BIOFOAM\u00ae AM), ADVANCE\u00ae BIOFOAM\u00ae Tibial Base, EVOLUTION\u00ae BIOFOAM\u00ae Tibial Base, DYNASTY\u00ae BIOFOAM\u00ae Acetabular Shell",
    "decision_date": "2017-06-15",
+   "device_name": "BIOFOAM\u00ae Additive Manufacturing (BIOFOAM\u00ae AM), ADVANCE\u00ae BIOFOAM\u00ae Tibial Base, EVOLUTION\u00ae BIOFOAM\u00ae Tibial Base, DYNASTY\u00ae BIOFOAM\u00ae Acetabular Shell",
+   "k_number": "K170288",
    "product_code": "MBH"
+  }
+ },
+ "limacorporate-delta-revision-tt-cup-cage": {
+  "K200653": {
+   "applicant": "Lima Corporate S.P.A.",
+   "decision_date": "2020-05-07",
+   "device_name": "AMF Revision TT Cones",
+   "k_number": "K200653",
+   "product_code": "JWH"
+  }
+ },
+ "limacorporate-artt-augments-and-buttresses": {
+  "K061067": {
+   "k_number": "K061067",
+   "applicant": "Zimmer Trabecular",
+   "device_name": "TRABECULAR METAL ACETABULAR AUGMENTS",
+   "decision_date": "2006-05-25",
+   "product_code": "LPH"
+  },
+  "K123924": {
+   "k_number": "K123924",
+   "applicant": "Depuy Orthopaedics",
+   "device_name": "DEPUY GRIPTION TF 5.5MM STERILE LOCKING SCREWS",
+   "decision_date": "2013-03-01",
+   "product_code": "LZO"
+  },
+  "K251718": {
+   "k_number": "K251718",
+   "applicant": "Lima Corporate S.P.A.",
+   "device_name": "ArTT Augments and Buttresses and Bone Screws",
+   "decision_date": "2025-08-29",
+   "product_code": "LPH"
+  }
+ },
+ "corin-trinity-plus-acetabular-shell": {
+  "K093472": {
+   "k_number": "K093472",
+   "applicant": "Corin USA",
+   "device_name": "TRINITY ACETABULAR SYSTEM",
+   "decision_date": "2010-11-23",
+   "product_code": "MEH"
+  },
+  "K140669": {
+   "applicant": "Biomet, Inc.",
+   "decision_date": "2014-12-11",
+   "device_name": "G7 OSSEOTI ACETUBLAR SHELLS",
+   "k_number": "K140669",
+   "product_code": "LPH"
+  },
+  "K172551": {
+   "k_number": "K172551",
+   "applicant": "Corin U.S.A. Limited",
+   "device_name": "Trinity PLUS Acetabular Shell",
+   "decision_date": "2018-06-15",
+   "product_code": "LPH"
+  }
+ },
+ "corin-trinity-evo-acetabular-shell": {
+  "K172551": {
+   "k_number": "K172551",
+   "applicant": "Corin U.S.A. Limited",
+   "device_name": "Trinity PLUS Acetabular Shell",
+   "decision_date": "2018-06-15",
+   "product_code": "LPH"
+  },
+  "K181366": {
+   "applicant": "Smith & Nephew, Inc.",
+   "decision_date": "2018-09-24",
+   "device_name": "REDAPT Porous Acetabular Shell",
+   "k_number": "K181366",
+   "product_code": "LPH"
+  },
+  "K242744": {
+   "k_number": "K242744",
+   "applicant": "Corin U.S.A. Limited",
+   "device_name": "Trinity EVO Acetabular Shell",
+   "decision_date": "2025-06-05",
+   "product_code": "LPH"
+  }
+ },
+ "spinal-elements-lucent-3d": {
+  "K203254": {
+   "k_number": "K203254",
+   "applicant": "Spinal Elements, Inc.",
+   "device_name": "Lucent 3D Spinal System",
+   "decision_date": "2021-03-26",
+   "product_code": "MAX"
+  }
+ },
+ "restor3d-tidal-lumbar-interbody-fusion-system": {
+  "K220523": {
+   "k_number": "K220523",
+   "applicant": "Restor3D",
+   "device_name": "restor3d TiDAL Lumbar Interbody Fusion Device",
+   "decision_date": "2022-06-17",
+   "product_code": "MAX"
+  },
+  "K234087": {
+   "k_number": "K234087",
+   "applicant": "Restor3D",
+   "device_name": "restor3d TIDAL Lumbar Interbody Fusion System",
+   "decision_date": "2024-01-22",
+   "product_code": "MAX"
+  }
+ },
+ "restor3d-tidal-fusion-cage-ttc": {
+  "K171376": {
+   "k_number": "K171376",
+   "applicant": "MedShape, Inc.",
+   "device_name": "DynaNail TTC Fusion System",
+   "decision_date": "2017-11-02",
+   "product_code": "HSB"
+  },
+  "K230088": {
+   "applicant": "4Web Medical, Inc.",
+   "decision_date": "2024-03-21",
+   "device_name": "Ankle Truss System (ATS)",
+   "k_number": "K230088",
+   "product_code": "SAI"
+  },
+  "K242356": {
+   "k_number": "K242356",
+   "applicant": "Restor3D, Inc.",
+   "device_name": "TIDAL Fusion Cage System",
+   "decision_date": "2025-03-24",
+   "product_code": "SAI"
+  }
+ },
+ "restor3d-mtp-implant": {
+  "K090127": {
+   "k_number": "K090127",
+   "applicant": "Solana Surgical, LLC",
+   "device_name": "METATARSAL DECOMPRESSION IMPLANT, MODEL 100",
+   "decision_date": "2009-05-01",
+   "product_code": "KWD"
+  },
+  "K201393": {
+   "k_number": "K201393",
+   "applicant": "Restor3D, Inc.",
+   "device_name": "restor3d MTP Implant",
+   "decision_date": "2022-05-25",
+   "product_code": "KWD"
+  }
+ },
+ "restor3d-itotal-identity-cr-3dp-porous-knee": {
+  "K223316": {
+   "k_number": "K223316",
+   "applicant": "Conformis, Inc.",
+   "device_name": "Identity Imprint Porous Total Knee Replacement System, Identity Imprint Porous Cruciate Retaining Total Knee Replacement System",
+   "decision_date": "2023-07-21",
+   "product_code": "MBH"
+  },
+  "K230846": {
+   "k_number": "K230846",
+   "applicant": "Conformis, Inc.",
+   "device_name": "iTotal Identity Knee Replacement System; Identity Imprint Knee Replacement System",
+   "decision_date": "2023-07-17",
+   "product_code": "JWH"
+  },
+  "K243768": {
+   "k_number": "K243768",
+   "applicant": "Restor3D, Inc.",
+   "device_name": "iTotal\u00ae Identity\u0099 Cruciate Retaining 3DP Porous Knee Replacement System",
+   "decision_date": "2025-03-27",
+   "product_code": "MBH"
+  }
+ },
+ "restor3d-velora-acetabular-system": {
+  "K190660": {
+   "applicant": "Zimmer, Inc.",
+   "decision_date": "2019-12-05",
+   "device_name": "G7 Acetabular System Longevity Highly Crosslinked Polyethylene, G7 Acetabular System Vivacit-E Vitamin E Highly Crosslinked Polyethylene",
+   "k_number": "K190660",
+   "product_code": "LPH"
+  },
+  "K190904": {
+   "k_number": "K190904",
+   "applicant": "Conformis, Inc.",
+   "device_name": "Conformis BeneFIT Hip System",
+   "decision_date": "2019-08-28",
+   "product_code": "LPH"
+  },
+  "K243977": {
+   "k_number": "K243977",
+   "applicant": "Depuy Ireland UC",
+   "device_name": "EMPHASYS Acetabular System",
+   "decision_date": "2025-01-22",
+   "product_code": "LPH"
+  },
+  "K252067": {
+   "k_number": "K252067",
+   "applicant": "Restor3D, Inc.",
+   "device_name": "Velora Acetabular System",
+   "decision_date": "2025-12-05",
+   "product_code": "LPH"
+  }
+ },
+ "choicespine-hawkeye-vbr-titanium": {
+  "K171686": {
+   "k_number": "K171686",
+   "applicant": "Choicespine",
+   "device_name": "Choice Spine Hawkeye\u0099 Vertebral Body Replacement (VBR) System",
+   "decision_date": "2017-09-15",
+   "product_code": "MQP"
+  },
+  "K183588": {
+   "k_number": "K183588",
+   "applicant": "Choicespine",
+   "device_name": "Choice Spine Hawkeye Vertebral Body Replacement (VBR) System",
+   "decision_date": "2019-02-22",
+   "product_code": "MQP"
   }
  }
 }

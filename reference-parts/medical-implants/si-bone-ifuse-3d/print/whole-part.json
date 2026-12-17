@@ -1,0 +1,25 @@
+{
+ "slug": "si-bone-ifuse-3d",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole implant at full size, lying on a flat face: the triangular rod, its porous skin and cannulation",
+ "extent_mm": [
+  10.7,
+  9.5,
+  45.0
+ ],
+ "volume_mm3": 1805.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.3 mm full size: near FT-1's resolution (< 0.4 mm, est.)",
+  "smallest channel/hole 0.3 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

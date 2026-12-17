@@ -1,5 +1,8 @@
 """Cut the FT-1 print pieces for the parts in PRINT_FIRST.md out of their reconstructions.
 
+Copied from vertical-cloud-lab/aerospace-am-reference-parts at commit 561a5fa56a93718f6a9e7147e54f46e1080f60ee;
+only the SECTIONS table is this field's (medical implants). The code below it is unchanged.
+
     python make_print_sections.py <slug> [<slug> ...]     (CadQuery env; one part per call keeps memory bounded)
 
 For each slug in SECTIONS this imports `<slug>/<slug>.step`, keeps the part inside a box or cylinder given in the
@@ -16,63 +19,127 @@ sys.path.insert(0, str(HERE / "_lib"))
 import cadquery as cq  # noqa: E402
 from refpart import _vtk_render, ft1_fit  # noqa: E402
 
-# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
+# name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests.
+# Medical-implant pieces (issue 579). Coordinates come from each reconstruction's STL bounds: acetabular shells have
+# their opening at z = 0 and the pole at z = -R; tibial trays have their top at z = +3 with the keel below z = 0.
+POLE = ("the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on "
+        "the dense wall, the apical hole and the edges of the nearest screw holes")
+TRAY = ("the whole tray at full size with the root {} mm of its keel and pegs (cut flat there): the plate, its "
+        "porous underside and the junction where the keel meets the plate")
 SECTIONS = {
-    "optisys-ka-band-4x4-monopulse-array": [
-        ("tube-mouths-3x3-11mm", "box", dict(x0=-24.6, x1=12.32, y0=-24.6, y1=12.32, z0=17.4, z1=28.5), 1.0,
-         "nine of the sixteen horn tubes at full size, their top 11 mm: 0.8 mm walls with 0.6 mm slots between "
-         "neighbors (near FT-1's limits; the 11 mm deep slots must be cleared of powder), built mouths-up like the original"),
+    "stryker-trident-ii-tritanium-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
     ],
-    "polarcube-corrugated-feed-horn-118ghz": [
-        ("aperture-end-14mm", "cyl", dict(r=12.0, z0=12.97, z1=27.1), 1.0,
-         "the plain collar and the last 16 corrugations: 0.28 mm teeth, 0.56 mm slots, built aperture-up as the "
-         "real horn was"),
+    "zimmer-biomet-g7-osseoti-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
     ],
-    "trident-ii-d5-connector-backshell": [
-        ("whole-part", "whole", {}, 1.0, "the whole flown backshell at full size: 1 mm hood walls, the cable spout and "
-         "1.7 mm holes in the two mounting ears; built base-down, the hood's 6 mm roof span is the overhang to watch "
-         "(print it as drawn to see how FT-1 bridges it, or add supports inside)"),
+    "exactech-novation-crown-cup-integrip": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-27.33, z1=-11.93), 1.0, POLE),
     ],
-    "frce-ah1z-pylon-fitting": [
-        ("whole-part", "whole", {}, 1.0, "the whole flight-certified fitting at full size"),
+    "limacorporate-delta-tt-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-29.32, z1=-13.92), 1.0, POLE),
     ],
-    "perseverance-moxie-heat-exchanger": [
-        ("channel-field-56x46", "box", dict(x0=34, x1=90, y0=10, y1=56, z0=-1, z1=9), 1.0,
-         "about 46 closed horizontal channels 0.56 mm wide and 1.5 mm tall under a 3.25 mm roof, opened at both cut "
-         "ends so the powder can be cleared"),
+    "medacta-mpact-3d-metal-acetabular-shell": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-29.5, z1=-14.1), 1.0, POLE),
     ],
-    "nasa-1-2k-shear-coax-injector-pc020": [
-        ("face-core-36mm", "cyl", dict(r=17.9, z0=-2.0, z1=13.2), 1.0,
-         "the 12-element inner ring (14.5 mm radius) with its posts, annular gaps and plenum"),
+    "smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-28.34, z1=-12.94), 1.0, POLE),
     ],
-    "sdl-velo3d-half-espa-titanium-propellant-tank": [
-        ("wall-vane-coupon-100x45x11", "box", dict(x0=-50, x1=50, y0=-140, y1=-95, z0=60, z1=71), 1.0,
-         "3.2 mm sidewall with one 2 mm vane root and two exterior ribs, the joint where the burst test yielded"),
+    "implantcast-epore-xo-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-28.34, z1=-12.94), 1.0, POLE),
     ],
-    "f22-cockpit-kick-panel-bracket": [
-        ("whole-part-0.6x", "whole", {}, 0.6, "the whole bracket at 0.6x"),
+    "adler-ortho-fixa-ti-por-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-26.33, z1=-10.93), 1.0, POLE),
     ],
-    "bradford-comet-titanium-brackets": [
-        ("whole-part-0.55x", "whole", {}, 0.55, "the whole flown bracket at 0.55x"),
+    "ak-medical-3d-act-acetabular-cup": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-29.34, z1=-13.94), 1.0, POLE),
     ],
-    "delavan-am-nozzle-tip-us20140367494": [
-        ("exit-end-15mm", "cyl", dict(r=17.9, z0=23.0, z1=38.1), 1.0,
-         "the exit end: air lip, swirl vanes, fuel conic and exit ports (0.6 mm holes)"),
+    "am-tantalum-hip-joint-prosthesis-dalian-2024": [
+        ("pole-cap-36mm", "cyl", dict(r=17.85, z0=-25.32, z1=-9.92), 1.0, POLE),
     ],
-    "siemens-sgt-400-am-turbine-blades": [
-        ("airfoil-slice-11mm", "box", dict(x0=-30, x1=30, y0=-30, y1=30, z0=12.5, z1=23.5), 1.0,
-         "an 11 mm span slice of the cooled airfoil: cavity walls and trailing-edge slots"),
+    "stryker-triathlon-tritanium-tibial-baseplate": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-37.5, x1=37.5, y0=-23.2, y1=23.6, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9) + "; the 48.5 mm depth is trimmed to 46.8 mm"),
     ],
-    "nasa-lox-ch4-gas-generator-injector-pg056": [
-        ("face-core-36mm", "cyl", dict(r=17.9, z0=-0.5, z1=15.0), 1.0,
-         "the triplet elements and igniter recess of the face"),
+    "zimmer-biomet-persona-osseoti-keel-tibia": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-36.5, x1=36.5, y0=-23.2, y1=23.6, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
     ],
-    "nasa-nanolaunch-100lbf-injector": [
-        ("face-core-36mm", "cyl", dict(r=17.9, z0=-0.5, z1=15.0), 1.0,
-         "the elements, igniter port and film-cooling ring of the face"),
+    "smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-36.5, x1=36.5, y0=-23.2, y1=23.6, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
     ],
-    "tf33-anti-ice-gasket": [
-        ("half-ring", "box", dict(x0=-44, x1=44, y0=0, y1=44, z0=-1, z1=9), 1.0, "half of the ring at full size"),
+    "depuy-synthes-attune-cementless-tibial-base-affixium-3dp": [
+        ("tray-and-keel-root-11mm", "box", dict(x0=-35.5, x1=35.5, y0=-23.0, y1=23.5, z0=-7.9, z1=3.1), 1.0,
+         TRAY.format(7.9)),
+    ],
+    "stryker-triathlon-tritanium-cone-augments": [
+        ("half-ring-11mm", "box", dict(x0=-38.5, x1=38.5, y0=0.0, y1=33.5, z0=-0.1, z1=10.8), 1.0,
+         "half of the cone's bottom 10.9 mm at full size: the porous wall on its dense inner skin, cut flat on both faces"),
+    ],
+    "zimmer-biomet-oss-osseoti-sleeves-and-augments": [
+        ("ring-slice-11mm", "box", dict(x0=-19.5, x1=19.5, y0=-16.5, y1=16.5, z0=-0.1, z1=10.8), 1.0,
+         "the sleeve's bottom 10.9 mm ring at full size: the porous outer wall and the stem bore"),
+    ],
+    "stryker-triathlon-tritanium-metal-backed-patella": [
+        ("back-and-pegs", "box", dict(x0=-20.0, x1=20.0, y0=-18.0, y1=18.0, z0=-7.1, z1=3.0), 1.0,
+         "the three pegs and the 3 mm metal back at full size, without the molded polyethylene dome: the part "
+         "that is printed"),
+    ],
+    "additive-orthopaedics-patient-specific-talus-spacer": [
+        ("lower-slab-11mm", "box", dict(x0=-27.5, x1=27.5, y0=-19.5, y1=19.5, z0=-11.5, z1=-0.6), 1.0,
+         'a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus'),
+    ],
+    "restor3d-total-talus-replacement": [
+        ("lower-slab-11mm", "box", dict(x0=-27.5, x1=27.5, y0=-19.5, y1=19.5, z0=-11.5, z1=-0.6), 1.0,
+         'a 10.9 mm slab of the talus body at full size, printed flat: the curved underside that faces the calcaneus'),
+    ],
+    "anatomics-csiro-titanium-calcaneus-2014": [
+        ("lower-slab-11mm", "box", dict(x0=-0.5, x1=80.5, y0=-20.0, y1=20.5, z0=-11.1, z1=-0.2), 1.0,
+         'the bottom 10.9 mm of the calcaneus at full size, printed flat (heel to front)'),
+    ],
+    "4web-medical-ankle-truss-system": [
+        ("lower-truss-layer-11mm", "box", dict(x0=-19.5, x1=19.5, y0=-19.5, y1=19.5, z0=-13.0, z1=-2.1), 1.0,
+         'the bottom 10.9 mm of the truss cage at full size: struts and nodes cut open at the top face'),
+    ],
+    "additive-orthopaedics-patient-specific-3d-printed-bone-segments": [
+        ("ring-slice-11mm", "box", dict(x0=-11.0, x1=11.0, y0=-11.0, y1=11.0, z0=-0.1, z1=10.8), 1.0,
+         'a 10.9 mm long ring of the shaft segment at full size, with its intramedullary bore'),
+    ],
+    "restor3d-kinos-axiom-total-ankle-tibial-implant": [
+        ("tray-and-stem-root-11mm", "box", dict(x0=-19.0, x1=19.0, y0=-17.0, y1=17.0, z0=-0.1, z1=10.8), 1.0,
+         'the tibial tray with the root of its stem at full size'),
+    ],
+    "paragon-28-apex-3d-total-ankle": [
+        ("tray-and-pegs-11mm", "box", dict(x0=-19.0, x1=19.0, y0=-17.0, y1=17.0, z0=-0.1, z1=10.8), 1.0,
+         'the tibial tray with the roots of its pegs at full size'),
+    ],
+    "renovis-kyocera-tesera-cages": [
+        ("lower-half-11mm", "box", dict(x0=-25.5, x1=25.5, y0=-9.5, y1=9.5, z0=-10.0, z1=0.9), 1.0,
+         'the lower half of the cage at full size: the porous endplate, teeth and graft window'),
+    ],
+    "spinal-elements-ventana-a": [
+        ("lower-half-11mm", "box", dict(x0=-17.5, x1=17.5, y0=-13.5, y1=13.5, z0=-7.0, z1=3.9), 1.0,
+         'the lower 10.9 mm of the cage at full size: the endplate, teeth and graft window'),
+    ],
+    "4web-lateral-posterior-cervical-truss-systems": [
+        ("lower-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-9.5, y1=9.5, z0=-6.2, z1=4.7), 1.0,
+         'the lower 10.9 mm of the truss cage at full size'),
+    ],
+    "kls-martin-ips-implants-mandibular-reconstruction": [
+        ("whole-part", "whole", {}, 1.0, 'the whole plate at full size, flat: 2.5 mm bar, screw holes and the curved outline'),
+    ],
+    "materialise-trumatch-cmf-titanium-3d-printed-implant": [
+        ("whole-part", "whole", {}, 1.0, 'the whole plate at full size'),
+    ],
+    "meticuly-patient-specific-titanium-mesh-implants": [
+        ("whole-part", "whole", {}, 1.0, 'the whole curved mesh at full size: its thin bars and open cells'),
+    ],
+    "si-bone-ifuse-3d": [
+        ("whole-part", "whole", {}, 1.0, 'the whole implant at full size, lying on a flat face: the triangular rod, its porous skin and cannulation'),
+    ],
+    "stryker-tritanium-pl-cage": [
+        ("whole-part", "whole", {}, 1.0, 'the whole cage at full size, lying on its side: windows, teeth and the inserter thread boss'),
     ],
 }
 

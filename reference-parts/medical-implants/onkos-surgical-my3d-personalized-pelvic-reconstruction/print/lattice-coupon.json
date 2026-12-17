@@ -1,0 +1,30 @@
+{
+ "slug": "onkos-surgical-my3d-personalized-pelvic-reconstruction",
+ "piece": "lattice-coupon",
+ "scale": 1.0,
+ "tests": "the voronoi lattice at full scale (5.81 mm cell, 1.08 mm struts) on a 4.0 mm solid base",
+ "extent_mm": [
+  10.0,
+  10.0,
+  5.2
+ ],
+ "volume_mm3": 348.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "lattice coupon",
+  "shape": "cylinder",
+  "dia": 10.0,
+  "height": 5.2,
+  "base": 4.0
+ }
+}

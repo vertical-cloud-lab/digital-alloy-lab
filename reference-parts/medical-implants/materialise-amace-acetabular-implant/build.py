@@ -45,12 +45,12 @@ for pol, az in HOLES:
 # three flanges as sectors of a cylindrical sleeve around the cup axis, flared outward, with radial screw holes
 def flange(az_c, span, height, t, flare_deg, holes):
     ro = R + t
-    ring = cq.Workplane("XY").circle(ro).circle(R - 0.5).extrude(height)
+    ring = cq.Workplane("XY").circle(ro).circle(R - 0.5).extrude(height + 6).translate((0, 0, -6))
     a0, a1 = math.radians(az_c - span / 2), math.radians(az_c + span / 2)
     big = 3 * ro
     pts = [(0, 0), (big * math.cos(a0), big * math.sin(a0)), (big * math.cos(az_c * math.pi / 180), big * math.sin(az_c * math.pi / 180)),
            (big * math.cos(a1), big * math.sin(a1))]
-    sector = cq.Workplane("XY").polyline(pts).close().extrude(height)
+    sector = cq.Workplane("XY").polyline(pts).close().extrude(height + 6).translate((0, 0, -6))
     f = ring.intersect(sector)
     # bend: tilt the flange outward about a tangent axis at the rim
     ax = (R * math.cos(math.radians(az_c)), R * math.sin(math.radians(az_c)), 0)
@@ -62,7 +62,7 @@ def flange(az_c, span, height, t, flare_deg, holes):
         c0 = u * (R - 6) + np.array([0, 0, z])
         c1 = u * (R + t + 8) + np.array([0, 0, z])
         f = f.cut(medlib.wp(medlib.cyl_between(c0, c1, D["hole_d"] / 2)))
-    f = f.rotate(ax, (ax[0] + tang[0], ax[1] + tang[1], 0), flare_deg)
+    f = f.rotate(ax, (ax[0] + tang[0], ax[1] + tang[1], 0), -flare_deg)
     return f
 
 for (azc, span, h, t, fl, hs) in FLANGES:

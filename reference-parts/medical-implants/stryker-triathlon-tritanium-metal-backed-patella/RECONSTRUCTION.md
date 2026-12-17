@@ -59,11 +59,11 @@ Elliptical disc plus a spherical-cap dome (cap height from the stated thickness)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.883 (up axis z, height 16.99 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.533 (up axis z, height 16.99 mm)
 - Fine features: smallest wall 0.353 mm at 0.883 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.353 mm at 0.883 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the whole patella fits D40 at full size
+- Full-size section that fits: the dome and disc without pegs (39 x 35 x 10 mm) fit D40 at full size
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size, dome up with the pegs hanging below (print on a raft or the pegs up).
+39 x 35 x 17 mm: too tall for D40 (15 mm) at full size; print at 85 % on D40, dome up on a raft with the pegs up, or full size flat-side-down on T3 if the 11 mm height is relaxed.
 
 ## Regulatory route
 

@@ -1,0 +1,132 @@
+slug: exactech-novation-crown-cup-integrip
+part: Exactech Novation Crown Cup with InteGrip, 54 mm cluster-hole shell (additive titanium, K102975)
+catalog_id: exactech-novation-crown-cup-integrip
+generated_utc: '2026-12-17T22:30:25Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published; typical shell of the class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; S2 implies EBM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K102975, Novation Crown Cup with InteGrip Acetabular Shell, Cluster-Hole
+    org: US FDA (510(k) summary)
+    date: '2010-11-05'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf10/K102975.pdf
+    license: US-gov public record
+    used_for: additive titanium alloy (ISO 5832-3), cluster-hole shell
+  S2:
+    title: 510(k) summary K112898, Delta TT cups (cross-reference to Exactech EBM)
+    org: US FDA (510(k) summary)
+    date: '2012-12-21'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf11/K112898.pdf
+    license: US-gov public record
+    used_for: Lima's summary says its EBM technique equals this device's
+  S3:
+    title: 510(k) summary K140669 (cross-reference)
+    org: US FDA (510(k) summary)
+    date: '2014-12-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf14/K140669.pdf
+    license: US-gov public record
+    used_for: cross-reference
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: 'est.: typical mid size; no Novation Crown Cup dimensions are in S1-S3'
+    uncertainty: +-8
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable additive shells measure 5-6.4 mm overall'
+    uncertainty: +-1
+  n_holes:
+    value: 5
+    unit: count
+    source: 'est.: cluster-hole shell, five holes in one quadrant'
+    uncertainty: +-2
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the liner'
+    uncertainty: +-4
+plausible_features:
+- 54 mm OD, 5 mm wall, five cluster holes
+- liner taper band and scallops
+pins_down:
+- additive titanium alloy, cluster-hole design (S1)
+still_guessed:
+- every dimension
+- porous structure
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17444.4
+  valid_solid: true
+  mass_g_in_original_material: 77.3
+  mass_g_in_AlSi10Mg: 46.6
+  stl_triangles: 4332
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - 'smallest channel/hole 0.559 mm at 0.559 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: exactech-novation-crown-cup-integrip.step
+  stl: exactech-novation-crown-cup-integrip.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K102975 (2010-11-05)
+  site: hip
+  status: production; FDA cleared 2010-11 [S1]

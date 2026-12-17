@@ -1,0 +1,143 @@
+slug: materialise-amace-acetabular-implant
+part: Materialise aMace patient-specific acetabular implant, generic 52 mm flanged cup (3D printed Ti-6Al-4V)
+catalog_id: materialise-amace-acetabular-implant
+generated_utc: '2026-12-17T22:33:26Z'
+fidelity:
+  grade: D
+  reason: patient-specific; no dimensions are published, so the cup and flanges are a generic model
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Materialise aMace
+    org: Materialise
+    date: '2024'
+    url: https://www.materialise.com/en/healthcare/amace-acetabular-hip-implant
+    license: copyrighted, cited only
+    used_for: 3D printed titanium acetabular implant, Ti-6Al-4V
+  S2:
+    title: The first aMace case at the SMK
+    org: Materialise
+    date: '2011'
+    url: https://reseller.materialise.com/es/node/5207
+    license: copyrighted, cited only
+    used_for: first clinical case (qualitative)
+dimensions:
+  od:
+    value: 52.0
+    unit: mm
+    source: 'est.: generic cup size; the implant is patient specific'
+    uncertainty: +-8
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: solid cup wall of a custom flanged cup'
+    uncertainty: +-1
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: flange plate thickness'
+    uncertainty: +-1
+  iliac_h:
+    value: 38.0
+    unit: mm
+    source: 'est.: iliac flange height above the rim, patient specific'
+    uncertainty: +-15
+  ischial_h:
+    value: 26.0
+    unit: mm
+    source: 'est.: ischial flange height, patient specific'
+    uncertainty: +-10
+  pubic_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: pubic flange height, patient specific'
+    uncertainty: +-10
+  hole_d:
+    value: 4.5
+    unit: mm
+    source: 'est.: flange screws, 3.5-4.5 mm class'
+    uncertainty: +-0.5
+  apex_hole_d:
+    value: 0.0
+    unit: mm
+    source: 'est.: no apical hole modeled'
+    uncertainty: n/a
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- flange outlines, heights and angles (patient specific)
+- screw-hole positions
+- rim and cup wall
+pins_down:
+- 3D printed Ti-6Al-4V cup with a flange fitted to the defect (S1)
+still_guessed:
+- flange geometry
+- cup wall
+- hole positions
+model:
+  bbox_mm:
+  - 56.843
+  - 62.126
+  - 61.708
+  volume_mm3: 22990.6
+  valid_solid: true
+  mass_g_in_original_material: 101.8
+  mass_g_in_AlSi10Mg: 61.4
+  stl_triangles: 6558
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1935
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 62.13
+      - 61.71
+      height_mm: 56.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2639
+      up_axis: x
+      footprint_dia_mm: 65.25
+      height_mm: 56.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2639
+      up_axis: x
+      footprint_dia_mm: 65.25
+      height_mm: 56.84
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2639
+  fine_features:
+  - 'smallest wall 0.264 mm at 0.264 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.264 mm at 0.264 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.264x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: materialise-amace-acetabular-implant.step
+  stl: materialise-amace-acetabular-implant.stl
+  render: render.png
+section_suggestion: the cup's polar cap inside a 35.8 mm circle fits D40 at full size
+field:
+  field: medical-implants
+  regulator: CE (custom-made); no FDA record
+  site: pelvis-oncology
+  status: in service; since 2009 per the maker [S2]

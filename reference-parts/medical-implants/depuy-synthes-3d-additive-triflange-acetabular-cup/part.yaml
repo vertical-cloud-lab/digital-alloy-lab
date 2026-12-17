@@ -1,0 +1,136 @@
+slug: depuy-synthes-3d-additive-triflange-acetabular-cup
+part: DePuy Synthes 3D Additive TriFlange acetabular cup, 66 mm (additive Ti-6Al-4V ELI, K201348)
+catalog_id: depuy-synthes-3d-additive-triflange-acetabular-cup
+generated_utc: '2026-12-17T22:32:05Z'
+fidelity:
+  grade: D
+  reason: only the 66 mm cup OD and the three-flange layout are stated (S1); flanges are patient specific
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K201348, DePuy 3D Additive TriFlange Acetabular Cup
+    org: US FDA (510(k) summary)
+    date: '2022-06-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201348.pdf
+    license: US-gov public record
+    used_for: 66 mm OD cup, three flanges (ilium, ischium, pubis), additive Ti6Al4V ELI, Porocoat
+dimensions:
+  od:
+    value: 66.0
+    unit: mm
+    source: S1 (stated 66 mm OD)
+    uncertainty: exact
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: solid cup wall of a custom flanged cup'
+    uncertainty: +-1
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: flange plate thickness'
+    uncertainty: +-1
+  iliac_h:
+    value: 38.0
+    unit: mm
+    source: 'est.: iliac flange height above the rim, patient specific'
+    uncertainty: +-15
+  ischial_h:
+    value: 26.0
+    unit: mm
+    source: 'est.: ischial flange height, patient specific'
+    uncertainty: +-10
+  pubic_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: pubic flange height, patient specific'
+    uncertainty: +-10
+  hole_d:
+    value: 4.5
+    unit: mm
+    source: 'est.: flange screws, 3.5-4.5 mm class'
+    uncertainty: +-0.5
+  apex_hole_d:
+    value: 0.0
+    unit: mm
+    source: 'est.: no apical hole modeled'
+    uncertainty: n/a
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- flange outlines, heights and angles (patient specific)
+- screw-hole positions
+- rim and cup wall
+pins_down:
+- 66 mm OD cup with three flanges (S1)
+still_guessed:
+- flange geometry
+- cup wall
+- hole positions
+model:
+  bbox_mm:
+  - 70.836
+  - 76.126
+  - 68.708
+  volume_mm3: 35025.4
+  valid_solid: true
+  mass_g_in_original_material: 155.2
+  mass_g_in_AlSi10Mg: 93.5
+  stl_triangles: 6498
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1601
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.84
+      - 76.13
+      height_mm: 68.71
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2183
+      up_axis: z
+      footprint_dia_mm: 76.31
+      height_mm: 68.71
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2183
+      up_axis: z
+      footprint_dia_mm: 76.31
+      height_mm: 68.71
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2183
+  fine_features:
+  - 'smallest wall 0.218 mm at 0.218 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.218 mm at 0.218 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.218x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: depuy-synthes-3d-additive-triflange-acetabular-cup.step
+  stl: depuy-synthes-3d-additive-triflange-acetabular-cup.stl
+  render: render.png
+section_suggestion: the cup's polar cap inside a 35.8 mm circle fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K201348 (2022-06-16); K232556 (2023-09-20)
+  site: pelvis-oncology
+  status: in service; FDA cleared 2022-06 [S1]

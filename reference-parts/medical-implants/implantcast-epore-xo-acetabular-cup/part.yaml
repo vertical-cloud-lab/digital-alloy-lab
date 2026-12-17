@@ -1,0 +1,116 @@
+slug: implantcast-epore-xo-acetabular-cup
+part: implantcast EPORE XO acetabular cup, 56 mm three-hole (additive titanium, K252451)
+catalog_id: implantcast-epore-xo-acetabular-cup
+generated_utc: '2026-12-17T22:30:29Z'
+fidelity:
+  grade: D
+  reason: only the size range and hole configurations are stated (S1)
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K252451, EPORE XO cup system
+    org: US FDA (510(k) summary)
+    date: '2026-04-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252451.pdf
+    license: US-gov public record
+    used_for: diameters 42-72 mm, three-hole and multi-hole configurations, additive porous cup
+dimensions:
+  od:
+    value: 56.0
+    unit: mm
+    source: 'est.: middle of S1''s 42-72 mm range'
+    uncertainty: +-14
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: comparable additive shells measure 5-6.4 mm overall'
+    uncertainty: +-1
+  n_holes:
+    value: 3
+    unit: count
+    source: S1 (three-hole configuration; multi-hole also exists)
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm bone screws'
+    uncertainty: +-0.3
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole for the introducer, typical of the cup family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner taper seat at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 0
+    unit: count
+    source: 'est.: none modeled'
+    uncertainty: +-4
+plausible_features:
+- 56 mm OD (mid-range), 5 mm wall
+pins_down:
+- 42-72 mm size range; three-hole and multi-hole variants (S1)
+still_guessed:
+- wall, hole positions, alloy, lattice
+model:
+  bbox_mm:
+  - 55.965
+  - 55.983
+  - 27.839
+  volume_mm3: 19514.2
+  valid_solid: true
+  mass_g_in_original_material: 86.4
+  mass_g_in_AlSi10Mg: 52.1
+  stl_triangles: 3514
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3951
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 55.97
+      - 55.98
+      height_mm: 27.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5388
+      up_axis: z
+      footprint_dia_mm: 56.0
+      height_mm: 27.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3714
+      up_axis: z
+      footprint_dia_mm: 56.0
+      height_mm: 27.84
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5388
+  fine_features:
+  - 'smallest channel/hole 0.539 mm at 0.539 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.539x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: implantcast-epore-xo-acetabular-cup.step
+  stl: implantcast-epore-xo-acetabular-cup.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K252451 (2026-04-24)
+  site: hip
+  status: production; FDA cleared 2026-04 [S1]

@@ -55,6 +55,13 @@
   "k_number": "K053199",
   "product_code": "GXN"
  },
+ "K061067": {
+  "applicant": "Zimmer Trabecular",
+  "decision_date": "2006-05-25",
+  "device_name": "TRABECULAR METAL ACETABULAR AUGMENTS",
+  "k_number": "K061067",
+  "product_code": "LPH"
+ },
  "K061521": {
   "applicant": "Howmedica Osteonics Corp.",
   "decision_date": "2006-08-11",
@@ -97,6 +104,13 @@
   "k_number": "K083894",
   "product_code": "MAX"
  },
+ "K090127": {
+  "applicant": "Solana Surgical, LLC",
+  "decision_date": "2009-05-01",
+  "device_name": "METATARSAL DECOMPRESSION IMPLANT, MODEL 100",
+  "k_number": "K090127",
+  "product_code": "KWD"
+ },
  "K090857": {
   "applicant": "Wrightmedicaltechnologyinc",
   "decision_date": "2009-07-14",
@@ -110,6 +124,13 @@
   "device_name": "VANGUARD 360 REVISION KNEE SYSTEM",
   "k_number": "K093293",
   "product_code": "JWH"
+ },
+ "K093472": {
+  "applicant": "Corin USA",
+  "decision_date": "2010-11-23",
+  "device_name": "TRINITY ACETABULAR SYSTEM",
+  "k_number": "K093472",
+  "product_code": "MEH"
  },
  "K100897": {
   "applicant": "Smith & Nephew, Inc.",
@@ -208,6 +229,13 @@
   "device_name": "TRIATHLON TRITANIUM TIBIAL BASEPLATE",
   "k_number": "K123486",
   "product_code": "MBH"
+ },
+ "K123924": {
+  "applicant": "Depuy Orthopaedics",
+  "decision_date": "2013-03-01",
+  "device_name": "DEPUY GRIPTION TF 5.5MM STERILE LOCKING SCREWS",
+  "k_number": "K123924",
+  "product_code": "LZO"
  },
  "K123954": {
   "applicant": "Wrightmedicaltechnologyinc",
@@ -538,12 +566,26 @@
   "k_number": "K171351",
   "product_code": "MAX"
  },
+ "K171376": {
+  "applicant": "MedShape, Inc.",
+  "decision_date": "2017-11-02",
+  "device_name": "DynaNail TTC Fusion System",
+  "k_number": "K171376",
+  "product_code": "HSB"
+ },
  "K171496": {
   "applicant": "Stryker Spine",
   "decision_date": "2017-09-06",
   "device_name": "Tritanium C Anterior Cervical Cage",
   "k_number": "K171496",
   "product_code": "ODP"
+ },
+ "K171686": {
+  "applicant": "Choicespine",
+  "decision_date": "2017-09-15",
+  "device_name": "Choice Spine Hawkeye\u0099 Vertebral Body Replacement (VBR) System",
+  "k_number": "K171686",
+  "product_code": "MQP"
  },
  "K171689": {
   "applicant": "Medtronic Sofamor Danek USA, Inc.",
@@ -600,6 +642,13 @@
   "device_name": "SPIRA-C Open Matrix Cervical Interbody",
   "k_number": "K172446",
   "product_code": "ODP"
+ },
+ "K172551": {
+  "applicant": "Corin U.S.A. Limited",
+  "decision_date": "2018-06-15",
+  "device_name": "Trinity PLUS Acetabular Shell",
+  "k_number": "K172551",
+  "product_code": "LPH"
  },
  "K172633": {
   "applicant": "Wrightmedicaltechnologyinc",
@@ -783,6 +832,13 @@
   "k_number": "K183249",
   "product_code": "MAX"
  },
+ "K183588": {
+  "applicant": "Choicespine",
+  "decision_date": "2019-02-22",
+  "device_name": "Choice Spine Hawkeye Vertebral Body Replacement (VBR) System",
+  "k_number": "K183588",
+  "product_code": "MQP"
+ },
  "K183705": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2019-03-01",
@@ -816,6 +872,13 @@
   "decision_date": "2019-10-25",
   "device_name": "REDAPT Blade Augments",
   "k_number": "K190847",
+  "product_code": "LPH"
+ },
+ "K190904": {
+  "applicant": "Conformis, Inc.",
+  "decision_date": "2019-08-28",
+  "device_name": "Conformis BeneFIT Hip System",
+  "k_number": "K190904",
   "product_code": "LPH"
  },
  "K190959": {
@@ -1028,6 +1091,13 @@
   "k_number": "K201364",
   "product_code": "MBH"
  },
+ "K201393": {
+  "applicant": "Restor3D, Inc.",
+  "decision_date": "2022-05-25",
+  "device_name": "restor3d MTP Implant",
+  "k_number": "K201393",
+  "product_code": "KWD"
+ },
  "K201692": {
   "applicant": "Nu Vasive, Incorporated",
   "decision_date": "2020-10-29",
@@ -1083,6 +1153,13 @@
   "device_name": "iFuse-TORQ\u0099 Implant System",
   "k_number": "K203247",
   "product_code": "OUR"
+ },
+ "K203254": {
+  "applicant": "Spinal Elements, Inc.",
+  "decision_date": "2021-03-26",
+  "device_name": "Lucent 3D Spinal System",
+  "k_number": "K203254",
+  "product_code": "MAX"
  },
  "K203278": {
   "applicant": "Globus Medical, Inc.",
@@ -1245,6 +1322,13 @@
   "k_number": "K220478",
   "product_code": "MAX"
  },
+ "K220523": {
+  "applicant": "Restor3D",
+  "decision_date": "2022-06-17",
+  "device_name": "restor3d TiDAL Lumbar Interbody Fusion Device",
+  "k_number": "K220523",
+  "product_code": "MAX"
+ },
  "K220782": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2022-06-09",
@@ -1336,6 +1420,13 @@
   "k_number": "K222973",
   "product_code": "ODP"
  },
+ "K223316": {
+  "applicant": "Conformis, Inc.",
+  "decision_date": "2023-07-21",
+  "device_name": "Identity Imprint Porous Total Knee Replacement System, Identity Imprint Porous Cruciate Retaining Total Knee Replacement System",
+  "k_number": "K223316",
+  "product_code": "MBH"
+ },
  "K223348": {
   "applicant": "Onkos Surgical, Inc.",
   "decision_date": "2023-01-30",
@@ -1370,6 +1461,13 @@
   "device_name": "Ankle Truss System (ATS)",
   "k_number": "K230088",
   "product_code": "SAI"
+ },
+ "K230846": {
+  "applicant": "Conformis, Inc.",
+  "decision_date": "2023-07-17",
+  "device_name": "iTotal Identity Knee Replacement System; Identity Imprint Knee Replacement System",
+  "k_number": "K230846",
+  "product_code": "JWH"
  },
  "K230894": {
   "applicant": "Nu Vasive, Incorporated",
@@ -1462,6 +1560,13 @@
   "k_number": "K234077",
   "product_code": "MAX"
  },
+ "K234087": {
+  "applicant": "Restor3D",
+  "decision_date": "2024-01-22",
+  "device_name": "restor3d TIDAL Lumbar Interbody Fusion System",
+  "k_number": "K234087",
+  "product_code": "MAX"
+ },
  "K240299": {
   "applicant": "Zimmer, Inc.",
   "decision_date": "2024-04-26",
@@ -1525,12 +1630,26 @@
   "k_number": "K242232",
   "product_code": "LPH"
  },
+ "K242356": {
+  "applicant": "Restor3D, Inc.",
+  "decision_date": "2025-03-24",
+  "device_name": "TIDAL Fusion Cage System",
+  "k_number": "K242356",
+  "product_code": "SAI"
+ },
  "K242364": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2024-10-04",
   "device_name": "IdentiTi\u0099 II Interbody System",
   "k_number": "K242364",
   "product_code": "MAX"
+ },
+ "K242744": {
+  "applicant": "Corin U.S.A. Limited",
+  "decision_date": "2025-06-05",
+  "device_name": "Trinity EVO Acetabular Shell",
+  "k_number": "K242744",
+  "product_code": "LPH"
  },
  "K242771": {
   "applicant": "Kyocera Medical Technologies, Inc.",
@@ -1546,12 +1665,26 @@
   "k_number": "K242868",
   "product_code": "HSN"
  },
+ "K243768": {
+  "applicant": "Restor3D, Inc.",
+  "decision_date": "2025-03-27",
+  "device_name": "iTotal\u00ae Identity\u0099 Cruciate Retaining 3DP Porous Knee Replacement System",
+  "k_number": "K243768",
+  "product_code": "MBH"
+ },
  "K243838": {
   "applicant": "Nexxt Spine",
   "decision_date": "2025-03-14",
   "device_name": "NEXXT MATRIXX\u00ae SI System",
   "k_number": "K243838",
   "product_code": "OUR"
+ },
+ "K243977": {
+  "applicant": "Depuy Ireland UC",
+  "decision_date": "2025-01-22",
+  "device_name": "EMPHASYS Acetabular System",
+  "k_number": "K243977",
+  "product_code": "LPH"
  },
  "K250641": {
   "applicant": "Paragon 28, Inc.",
@@ -1587,6 +1720,20 @@
   "device_name": "IdentiTi\u0099 II ALIF Standalone Interbody System; Transcend\u0099 ALIF Standalone Interbody System",
   "k_number": "K251575",
   "product_code": "OVD"
+ },
+ "K251718": {
+  "applicant": "Lima Corporate S.P.A.",
+  "decision_date": "2025-08-29",
+  "device_name": "ArTT Augments and Buttresses and Bone Screws",
+  "k_number": "K251718",
+  "product_code": "LPH"
+ },
+ "K252067": {
+  "applicant": "Restor3D, Inc.",
+  "decision_date": "2025-12-05",
+  "device_name": "Velora Acetabular System",
+  "k_number": "K252067",
+  "product_code": "LPH"
  },
  "K252451": {
   "applicant": "Implantcast GmbH",

@@ -33,7 +33,7 @@ cage = medlib.interbody_cage(
     windows=[(0, 1.0, D["win_l"], D["win_w"], 3.0)],
     side_windows=[],
     tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"], inserter_d=5.0, inserter_side="+y")
-lat = medlib.Lattice('diamond', {'pore_um': (300, 'S1 Globus HEDRON page: pores under and over 300 um (design threshold)'), 'porosity_pct': (70, 'S1 Globus HEDRON page: 70 % porosity')}, 'the cell type is not published; a diamond cubic lattice is a plausible regular scaffold (est.)')
+lat = medlib.Lattice('voronoi', {'pore_um': (300, 'S1 Globus HEDRON page: pores under and over 300 um (design threshold)'), 'porosity_pct': (70, 'S1 Globus HEDRON page: 70 % porosity')}, 'the cell type is not published; a periodic Voronoi foam is used as a stand-in (est.; a diamond cell was too heavy to build)')
 part = Part(
     slug=SLUG, name='Globus HEDRON A ALIF spacer, 24 x 35 mm, 13 mm, 8 deg (AM Ti-6Al-4V ELI)',
     catalog_id=SLUG, material='Ti-6Al-4V ELI', process='powder bed fusion (AM; process not named)', grade='B',

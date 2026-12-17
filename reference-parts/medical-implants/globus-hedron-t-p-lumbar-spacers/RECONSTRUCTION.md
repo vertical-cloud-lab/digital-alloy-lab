@@ -68,3 +68,20 @@ Bullet outline extruded, lordotic wedge, central window, side windows and teeth.
 ## Printing it on FT-1
 
 Fits FT-1 at full size; print the whole cage and the lattice coupon.
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K191391 (2019-09); K191243 (2019-09); K222270 (2022-10)
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **voronoi** (the cell type is not published; a periodic Voronoi foam is used as a stand-in (est.; a diamond cell was too heavy to build))
+- Sourced pore um: 300 (S1 Globus HEDRON page: pores under and over 300 um (design threshold))
+- Sourced porosity pct: 70 (S1 Globus HEDRON page: 70 % porosity)
+- Modeled: cell 1.17 x 1.17 x 1.17 mm, strut 0.178 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 70.1 %, pore size 301 um (mean local thickness), largest sphere 530 um, mean void intercept 511 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.178 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.301 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
