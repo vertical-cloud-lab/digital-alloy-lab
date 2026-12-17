@@ -26,7 +26,7 @@ Sources: [S1](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/r
 
 [<img src="westinghouse-am-thimble-plugging-device-byron-1/render.png" width="640" alt="render of westinghouse-am-thimble-plugging-device-byron-1">](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md)
 
-**Grade C** · LPBF (316L rodlets printed directly onto a wrought 304 stain · 316L (LPBF rodlets) on a wrought 304 plate · 179 × 168 × 258 mm · FT-1: 0.089x on D40 · status: in service: March 2020 to fall 2024 at Byron 1 (three cycles · [`westinghouse-am-thimble-plugging-device-byron-1/`](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md)
+**Grade C** · LPBF (316L rodlets printed directly onto a wrought 304 stain · 316L (LPBF rodlets) on a wrought 304 plate · 179 × 168 × 258 mm · FT-1: 0.089x on D40 · status: tested: in service at Byron 1 from March 2020 to fall 2024 ( · [`westinghouse-am-thimble-plugging-device-byron-1/`](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md)
 
 Sources: [S1](https://info.westinghousenuclear.com/news/westinghouse-installs-first-of-a-kind-3d-printed-fuel-component-inside-commercial-nuclear-reactor) Westinghouse Installs First-of-a-Kind 3D-printed Fuel Component Inside Commercial Nuclear  · [S2](https://world-nuclear-news.org/articles/westinghouse-3d-printed-component-installed-in-ind) Westinghouse unveils 'industry first' with 3D-printed component · [S3](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf) PIE of AM 316SS Thimble Plugging Device After Three Cycles of Operation in Byron Unit 1 (2 · [S4](https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20WH1.pdf.coredownload.604566037.pdf) Westinghouse's Additive Manufacturing Innovation Improves Safety and Efficiency in Operati · [S5](https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/643/files/2024/07/BEAVRS_2.0.2_spec.pdf) BEAVRS: Benchmark for Evaluation and Validation of Reactor Simulations, specification rev. · [S6](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf) Westinghouse AM Thimble Plugging Device / Advanced Debris Filtering Bottom Nozzle Implemen · [S7](https://www.nei.org/resources/delivering-the-nuclear-promise/dnp-tip-2021-08-additively-manufactured-thimble-p) DNP-TIP-2021-08, Additively Manufactured Thimble Plugging Device at Byron Unit 1 · [S8](https://www.nrc.gov/docs/ML2332/ML23324A243.pdf) Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications · [S9](https://www.nrc.gov/docs/ML0715/ML071580895.pdf) AP1000 Design Control Document, Tier 2 Chapter 4 Reactor, Rev. 16, Table 4.1-1 (ADAMS ML07
 
@@ -317,14 +317,6 @@ Sources: [S1](https://www.ri.se/en/expanding-nuclear-power-layer-by-layer) Expan
 
 Sources: [S1](https://www.ksb.com/en-global/stream-of-stories/technology/additive-manufacturing) Looking into a 3D printer (Stream of Stories: additive manufacturing) · [S2](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html) KSB (fonmag industry insight) · [S3](https://www.ksb.com/cs-cz/magazine/reverse-engineering-better-than-the-original) Reverse engineering: better than the original
 
-### Shaft-locking collar (lock ring) for a pump motor, machined from an LPBF 316L near-net-shape pre-form (Surry)
-
-[<img src="ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/render.png" width="640" alt="render of ornl-emc-lpbf-316l-pump-motor-lock-ring-surry">](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (laser powder bed fusion) near-net-shape pre-form, then · 316L · 130 × 130 × 36 mm · FT-1: 0.31x on T3 · status: qualified: material accepted to ASTM A276 and one machined r · [`ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/`](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.osti.gov/biblio/3413706) Additively Manufactured Components for Nuclear Power Applications (ORNL/TM-2026/4722) · [S2](https://www.whro.org/environment/2026-03-05/dominion-energy-is-3d-printing-parts-for-virginia-nuclear-plants) Dominion Energy is 3D printing parts for Virginia nuclear plants
-
 ### LPBF 17-4PH pressure-retaining hydraulic manifold (obsolescence replacement demonstrator)
 
 [<img src="burloak-kinectrics-am-hydraulic-manifold-candu/render.png" width="640" alt="render of burloak-kinectrics-am-hydraulic-manifold-candu">](burloak-kinectrics-am-hydraulic-manifold-candu/RECONSTRUCTION.md)
@@ -332,6 +324,14 @@ Sources: [S1](https://www.osti.gov/biblio/3413706) Additively Manufactured Compo
 **Grade D** · LPBF (PBF-LB) [S1][S3] · 17-4PH · 100 × 100 × 240 mm · FT-1: 0.14x on D40 · status: tested: demonstrator printed, HIPed, machined and proof-test · [`burloak-kinectrics-am-hydraulic-manifold-candu/`](burloak-kinectrics-am-hydraulic-manifold-candu/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.kinectrics.com/projects/suitability-for-metal-additive-manufacturing-in-nuclear-applications) Suitability for metal additive manufacturing in nuclear applications (project case study) · [S2](https://www.kinectrics.com/media-center/news-releases/2025-kinectrics-burloak-technologies-demonstrate-suitability-for-metal-additive-manufacturing-in-nuclear-applications) Kinectrics and Burloak Technologies demonstrate suitability for metal additive manufacturi · [S3](https://www.metal-am.com/kinectrics-and-burloak-address-obsolescence-with-nuclear-grade-am-parts/) Kinectrics and Burloak address obsolescence with nuclear-grade AM parts
+
+### Shaft-locking collar (lock ring) for a pump motor, machined from an LPBF 316L near-net-shape pre-form (Surry)
+
+[<img src="ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/render.png" width="640" alt="render of ornl-emc-lpbf-316l-pump-motor-lock-ring-surry">](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)
+
+**Grade D** · LPBF (laser powder bed fusion) near-net-shape pre-form, then · 316L · 130 × 130 × 36 mm · FT-1: 0.31x on T3 · status: tested: the pre-forms' chemistry and tensile properties met  · [`ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/`](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.osti.gov/biblio/3413706) Additively Manufactured Components for Nuclear Power Applications (ORNL/TM-2026/4722) · [S2](https://www.whro.org/environment/2026-03-05/dominion-energy-is-3d-printing-parts-for-virginia-nuclear-plants) Dominion Energy is 3D printing parts for Virginia nuclear plants
 
 ### Nickel-alloy compact heat-exchanger block (one of five prototypes from KAERI's 1 m-class dual-laser PBF printer)
 
@@ -484,11 +484,11 @@ Sources: [S1](https://ornl.gov/organization-news/ornl-3d-prints-key-component-ka
 
 Sources: [S1](https://www.energy.gov/sites/default/files/2020/05/f74/ne-smr-pressure-vessel-manuf-042320.pdf) SMR Pressure Vessel Manufacturing and Fabrication (DOE-NE Advanced Methods for Manufacturi · [S2](https://www.energy.gov/sites/default/files/2023-05/ne-abstract-FKD-22-28731.pdf) Demonstration of Advanced Manufacturing to Enable an Alternative US Supply Chain for SMR C · [S3](https://www.energy.gov/sites/prod/files/2016/10/f34/02%20-%20EPRI%20SMR%20Reactor%20Vessel%20Manufacture-Fabrication-Demonstration%20Project_0.pdf) SMR Reactor Vessel Manufacture/Fabrication Demonstration Project (DOE workshop slides)
 
-### Closed impeller of a molten-salt test pump for NAAREA's SMR, LPBF Alloy 625 (one of four KSB components)
+### Closed impeller, LPBF Alloy 625, of KSB's molten-salt reactor pump parts (taken to be NAAREA's SMR test pump; one of four components)
 
 [<img src="ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/render.png" width="640" alt="render of ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea">](ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (laser powder bed fusion) [S2]; presented as AM work fo · Alloy 625 · 150 × 150 × 34 mm · FT-1: 0.31x on T3 · status: development: four components delivered for a molten-salt tes · [`ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/`](ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/RECONSTRUCTION.md)
+**Grade D** · LPBF (laser powder bed fusion) [S2]; presented as AM work fo · Alloy 625 · 150 × 150 × 34 mm · FT-1: 0.31x on T3 · status: development: four components delivered for a test pump for N · [`ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/`](ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea/RECONSTRUCTION.md)
 
 Sources: [S1](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html) Short lead times and top capacity utilization (KSB additive manufacturing, Pegnitz) · [S2](https://www.ksb.com/en-de/know-how/magazine/innovation-and-progress/parts-on-demand-in-practice) KSB SupremeServ Parts On Demand in practice: components produced with additive manufacturi
 

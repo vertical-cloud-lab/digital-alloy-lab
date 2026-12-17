@@ -11,7 +11,7 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source('S1', 'Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/SPR-2025/3953)', 'Oak Ridge National Laboratory, DOE-NE AMMT program', '2025-07',
+    Source('S1', 'Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/3953)', 'Oak Ridge National Laboratory, DOE-NE AMMT program', '2025-07',
            'https://www.osti.gov/biblio/2588255 (full text https://www.osti.gov/servlets/purl/2588255)',
            'US-gov public domain', 'Fig. 1 schematic of a standard HFIR rabbit; Fig. 2 24 housings and 22 end caps after removal, counterbores; Fig. 3 assembled capsules and weld cross section; Fig. 4 capsule R2-13 after ~1 dpa; Appendix A irradiation fabrication file (bore, holder OD, gas gap, facility, fluence, component masses)'),
     Source('S2', '3D-printed steel capsules endure nuclear reactor testing', 'Oak Ridge National Laboratory (news release)', '2025-07-18',

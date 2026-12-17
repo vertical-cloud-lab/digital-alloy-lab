@@ -25,7 +25,7 @@ the debris filter. Printing lets the filter become a 3D mesh instead of a drille
 Westinghouse's AM bottom nozzle ([AMBN](westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md)) is Alloy 718
 instead of 304 stainless. It raised debris resistance from 65 % to 96 % in Westinghouse's small-debris tests and
 traps particles up to 13 times smaller, with the same pressure drop. Eight lead use assemblies run at two US
-utilities; four were examined in fall 2025 and reinserted, and Westinghouse targets region-quantity reloads by 2028
+utilities; four were examined in fall 2025 and reinserted, and Westinghouse targets region-quantity reload readiness by 2028
 ([AMBN flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf)). The other printed filters
 are the [StrongHold BWR filter](westinghouse-stronghold-am-debris-filter-olkiluoto-2-oskarshamn-3/RECONSTRUCTION.md),
 which stopped all debris down to 5 mm against over 10 mm for the standard filter, and those from Framatome, KEPCO NF,
@@ -68,7 +68,7 @@ because cobalt activates in the core and drives worker dose. NovaTech's DOE proj
 its requirement (see its catalog row).
 
 **What faster qualification would change.** The in-reactor steps are lead use assemblies for several cycles, then
-examination: four years from first LUA (2024) to region reloads (2028) for the AMBN. Those steps stay. What can
+examination: four years from first LUA (2024) to region-reload readiness (2028) for the AMBN. Those steps stay. What can
 shrink is the materials work before them. If the powder, process window and strut properties came with a
 pre-qualified data set, and a model said how strut size and process affect strength, a vendor could put a new
 filter geometry or alloy into LUAs a year or more sooner (est.). For BWRs, where the IAEA says debris failures have
@@ -97,17 +97,17 @@ Also the programs that pay for them: DOE's AMMT ($14.1 million in FY2025) and th
 (NSUF; $34.5 million in FY2025 and $45.5 million enacted for FY2026)
 ([DOE FY2026 budget, vol. 4](https://www.energy.gov/sites/default/files/2025-06/doe-fy-2026-vol-4-ne.pdf);
 [NSUF meeting slides, March 2026](https://nrds.inl.gov/dataset/cdb11988-2916-4452-9e7c-282506626fe5)). NSUF users
-are universities, labs and industry: in FY2025, industry won all three of its standard rapid-turnaround proposals,
-and two advanced-reactor companies won awards
-([NSUF program review](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5);
-[DOE, June 2025](https://www.energy.gov/node/4851606)). Fuel vendors irradiate too: Westinghouse irradiated AM 718
+are universities, labs and industry. Industry PIs won all three of the rapid-turnaround awards they applied for
+([NSUF meeting slides, March 2026](https://nrds.inl.gov/dataset/cdb11988-2916-4452-9e7c-282506626fe5), FY26 program
+overview, slide 38), and two advanced-reactor companies won awards ([DOE, June 2025](https://www.energy.gov/node/4851606)). Fuel vendors irradiate too: Westinghouse irradiated AM 718
 specimens at MITR for the AMBN. Two advanced-reactor developers have documented printed hardware: Kairos Power
 (an ORNL-printed salt pump impeller, [ORNL, 2020](https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor))
-and NAAREA (four KSB-printed parts for a molten-salt test pump,
-[Formnext magazine, June 2026](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html)).
+and NAAREA (four KSB-printed components for a test pump for its SMR, at about 500 °C,
+[Formnext magazine, June 2026](https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html);
+that they are the Alloy 625 molten-salt pump parts in KSB's own case study is our inference).
 
 **Volume.** "Annually as many as approximately 600 rabbits may be used in HFIR", most "fabricated of aluminum by
-conventional machining and welding" ([ORNL/SPR-2025/3953](https://www.osti.gov/biblio/2588255)). The high-temperature
+conventional machining and welding" ([ORNL/TM-2025/3953](https://www.osti.gov/biblio/2588255)). The high-temperature
 steel ones are the printable share. ATR runs about four 60-day cycles a year with 77 test positions
 ([DOE-NE, 2025](https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor)).
 Across US test reactors that is a few hundred steel capsules and liners a year (est.).
@@ -144,18 +144,20 @@ want to test.
 
 **The part.** Pump impellers, valve bodies and trim, fan impellers, brackets and covers whose original maker is
 gone. The [Krško fire-pump impeller](siemens-am-fire-pump-impeller-krsko/RECONSTRUCTION.md) replaced one in service
-since 1981 whose maker was "no longer in business", and it has run since 2017. ČEZ printed 4,159 plastic and metal
-parts for its two nuclear plants in its program's first year
-([ČEZ, Feb. 2023](https://www.cez.cz/en/media/press-releases/cez-uses-modern-3d-technologies-including-metal-3d-printing-in-nuclear-and-hydroelectric-power-plants)).
+since 1981 whose maker was "no longer in business"; it was installed in January 2017 and reported running
+successfully that March (later service is not reported). ČEZ printed 4,159 plastic and metal parts for its two
+nuclear plants and its hydro plants in its program's first year
+([ČEZ, Feb. 2023](https://www.cez.cz/en/media/press-releases/cez-uses-modern-3d-technologies-including-metal-3d-printing-in-nuclear-and-hydroelectric-power-plants.-the-new-idea-saves-time-and-money-176551)).
 KHNP's printed fan impeller ran 18 months at Saeul 1 without defects. In the US, ORNL printed 316L lock-ring
-preforms for a non-safety pump motor at Surry, and the material was accepted to ASTM A276 (2026; see
+preforms for a non-safety pump motor at Surry, and their chemistry and tensile properties met ASTM A276 for
+hot-finished 316 (2026; see
 [its row](ornl-emc-lpbf-316l-pump-motor-lock-ring-surry/RECONSTRUCTION.md)). The rest are in the catalog's
 `plant-spare` and `plant-pump-valve` systems.
 
 **Customers.** Utilities, through their parts suppliers and dedicating entities. There are 417 operating reactors
-worldwide ([IAEA RDS-2, 2025](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf)). The 94 in the US
-average about 44 years old ([EIA](https://www.eia.gov/tools/faqs/faq.php?id=228&t=21)), and 25 of them are licensed
-to 80 years ([DOE-NE, Aug. 2026](https://www.energy.gov/ne/articles/80-club-celebrating-americas-longest-serving-nuclear-reactors)).
+worldwide ([IAEA RDS-2, 2025](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2-45_web.pdf)). The US has 94, and 25 of
+them are licensed to 80 years ([DOE-NE, Aug. 2026](https://www.energy.gov/ne/articles/80-club-celebrating-americas-longest-serving-nuclear-reactors));
+their average age is about 44 years ([EIA](https://www.eia.gov/tools/faqs/faq.php?id=228&t=21)).
 About two-thirds of the world fleet has run 30 years or more (est., from IAEA's table).
 
 **Volume.** EPRI puts obsolete equipment at about 20 % of identifiable plant equipment, nearly 10,000 items at a

@@ -55,7 +55,7 @@ SHAPE = cq.Workplane("XY").add(body.val())
 
 part = Part(
     slug='ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea', sources=S, dims=d,
-    name='Closed impeller of a molten-salt test pump for NAAREA\'s SMR, LPBF Alloy 625 (one of four KSB components)',
+    name='Closed impeller, LPBF Alloy 625, of KSB\'s molten-salt reactor pump parts (taken to be NAAREA\'s SMR test pump; one of four components)',
     catalog_id='ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea',
     material='Alloy 625',
     process='LPBF',
@@ -74,7 +74,7 @@ part = Part(
     section_axis='y',
     section_at=0.0,
     view=(1, -1, 0.8),
-    role='Rotating impeller of a molten-salt test pump (several L/s, about 500 C) for NAAREA\'s small modular reactor (S1); KSB printed it with the pump casing and a flanged cooling insert (S2)',
+    role='Rotating impeller of a test pump (several L/s, about 500 C) for NAAREA\'s small modular reactor (S1); KSB\'s case study shows it printed in Alloy 625 for molten-salt reactors, with the pump casing and a flanged cooling insert (S2); that S1 and S2 describe the same parts is an inference (est.)',
     method='The impeller is built with the field\'s shared radial_impeller() (nf_shapes.py): back shroud and hub, six log-spiral blades, a front shroud coned from 10 mm at the eye to 6 mm at the rim, and a raised eye ring; a bored boss is added inside the eye, as the photo shows. The eye, ring, boss and bore diameters are ratios read from KSB\'s near face-on photo (S2), applied to an assumed 150 mm diameter.',
     section_suggestion='a full-size 36 mm core (boss, eye ring and blade roots) on D40, or the whole impeller at about 0.25x',
     print_note='At about 150 mm the impeller does not fit FT-1 whole; at about 0.25x it fits D40 but the 6 mm outlet passages become 1.5 mm and are hard to clear of powder. A full-size core around the eye (boss, eye ring and blade roots, 36 mm across, cut to 15 mm tall) fits D40. KSB printed the impeller standing on edge with supports inside the passages (S2 photo); an open-impeller coupon (back shroud and blades only) avoids trapped powder.',

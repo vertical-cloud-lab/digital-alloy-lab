@@ -1,6 +1,6 @@
-# Closed impeller of a molten-salt test pump for NAAREA's SMR, LPBF Alloy 625 (one of four KSB components): reconstruction
+# Closed impeller, LPBF Alloy 625, of KSB's molten-salt reactor pump parts (taken to be NAAREA's SMR test pump; one of four components): reconstruction
 
-Rotating impeller of a molten-salt test pump (several L/s, about 500 C) for NAAREA's small modular reactor (S1); KSB printed it with the pump casing and a flanged cooling insert (S2)
+Rotating impeller of a test pump (several L/s, about 500 C) for NAAREA's small modular reactor (S1); KSB's case study shows it printed in Alloy 625 for molten-salt reactors, with the pump casing and a flanged cooling insert (S2); that S1 and S2 describe the same parts is an inference (est.)
 
 Catalog row `ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea` in [`../catalog.md`](../catalog.md). Process LPBF, material Alloy 625. **Fidelity D**: Only the impeller of the four components is reconstructed. KSB publishes three photos and no dimensions; the impeller photo (S2) has no scale object, so the diameter is a guess for a small pump of several L/s (S1). The eye, neck, hub and bore are ratios read from the near face-on photo; blades, widths and the back side are not visible and are drawn as a typical closed impeller with the field's radial_impeller builder.
 

@@ -14,7 +14,7 @@ process: LPBF
 material: 316H
 sources:
   S1:
-    title: Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/SPR-2025/3953)
+    title: Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/3953)
     org: Oak Ridge National Laboratory, DOE-NE AMMT program
     date: 2025-07
     url: https://www.osti.gov/biblio/2588255 (full text https://www.osti.gov/servlets/purl/2588255)

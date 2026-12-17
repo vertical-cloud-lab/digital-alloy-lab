@@ -33,7 +33,8 @@ patterns (each claim is sourced in the linked row):
   The other cases:
   - ČEZ used its printed impeller in the non-nuclear part of Dukovany, after its own laboratory and test-stand checks
     ([row](cez-am-chemical-water-treatment-pump-impeller-dukovany/RECONSTRUCTION.md)).
-  - Ringhals installed printed pipe supports under its own qualification process for PBF-LB 316L
+  - Ringhals, which installed printed pipe supports, has its own quality assurance protocols and a qualification
+    process for PBF-LB and 316L
     ([row](ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4/RECONSTRUCTION.md)).
   - KHNP accepted the Saeul 1 generator-side fan impeller after heat treatment, property and airflow tests
     ([row](khnp-daegun-am-gcb-cooling-fan-impeller-saeul-1/RECONSTRUCTION.md)).

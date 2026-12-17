@@ -1,7 +1,8 @@
 slug: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea
-part: Closed impeller of a molten-salt test pump for NAAREA's SMR, LPBF Alloy 625 (one of four KSB components)
+part: Closed impeller, LPBF Alloy 625, of KSB's molten-salt reactor pump parts (taken to be NAAREA's SMR test pump;
+  one of four components)
 catalog_id: ksb-lpbf-alloy-625-molten-salt-test-pump-components-naarea
-generated_utc: '2026-12-17T23:01:11Z'
+generated_utc: '2026-12-17T23:39:46Z'
 fidelity:
   grade: D
   reason: Only the impeller of the four components is reconstructed. KSB publishes three photos and no dimensions;

@@ -14,7 +14,7 @@ S = [
     Source('S4', 'Additively Manufactured Pressure Limiting Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/4179)', 'Oak Ridge National Laboratory, DOE-NE AMMT program', '2025-09',
            'https://www.osti.gov/biblio/3002136 (full text https://www.osti.gov/servlets/purl/3002136)',
            'US-gov public domain', 'Fig. 3 PLS schematic and wall variants; Table 1 PLS wall dimensions; Fig. 4 dilation of 40 capsules; Fig. 5 48 full-length capsules; Fig. 8 burst pressures; Fig. 9 20 component sets on one plate; Fig. 10 EB-welded caps; Fig. 12 prototypic capsule components'),
-    Source('S1', 'Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/SPR-2025/3953)', 'Oak Ridge National Laboratory, DOE-NE AMMT program', '2025-07',
+    Source('S1', 'Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/3953)', 'Oak Ridge National Laboratory, DOE-NE AMMT program', '2025-07',
            'https://www.osti.gov/biblio/2588255 (full text https://www.osti.gov/servlets/purl/2588255)',
            'US-gov public domain', 'Fig. 1 schematic of a standard HFIR rabbit; Fig. 2 24 housings and 22 end caps after removal, counterbores; Fig. 3 assembled capsules and weld cross section; Fig. 4 capsule R2-13 after ~1 dpa; Appendix A irradiation fabrication file (bore, holder OD, gas gap, facility, fluence, component masses)'),
     Source('S7', 'Design and Demonstration of an Additively Manufactured Integrated Pressure Limiting Structure (Nuclear Technology)', 'Oak Ridge National Laboratory (American Nuclear Society journal)', '2025',
