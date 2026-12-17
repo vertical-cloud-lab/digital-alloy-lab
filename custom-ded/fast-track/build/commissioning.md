@@ -40,9 +40,10 @@ routine use, as the fast-track model counts it.
 | C8 | First single tracks: 316L, then CuNi 90/10 and NAB | on | yes | yes | 3 days |
 | C9 | Hand-over: the record, the window chosen, the SOP updated | | | | 0.5 day |
 
-That is about 11.5 working days, or 2.3 weeks at 5 days a week, against the fast-track model's 4 weeks of
-commissioning for a laser route (estimate there, [`../README.md`](../README.md) section 5.4); the difference is the
-margin for re-work.
+That is about 11.5 working days (about 92 h), or 2.3 weeks full time and 4.6 weeks at one student's 20 h/week,
+against the fast-track model's 4 weeks of commissioning for a laser route (estimate there,
+[`../README.md`](../README.md) section 5.4). Full time over those weeks, with a second person at C4 to C8, leaves the
+model's 4 weeks some margin for re-work; at 20 h/week the plan runs about half a week over it.
 
 ## C1. Electrical safety and supply (laser unpowered)
 
