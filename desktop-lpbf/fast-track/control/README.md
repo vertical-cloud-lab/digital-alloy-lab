@@ -45,9 +45,9 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   the two buttons, EMON and LASERON from every reachable state), never emits with a contact open, and none of 16
   single faults (a stuck contact, a welded output) leaves the beam on.
 - **The supervisor runs the whole build** (purge → heat → home → arm → layer loop → cool → vent → safe to open), with
-  26 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
-  backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build (500 layers)
-  in 13 s.
+  32 fault codes, each tested to end in a safe stop or a hold, and one log on one time base (HDF5). Every device has a
+  simulated backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build
+  (500 layers) in 13 s.
 - **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 3.6 min, ready at 17.2 min (the
   heaters start once O₂ < 1 %), 67 layers in 34 min, cool to 60 °C in 47 min, vent to 19.5 % O₂ in 19 min:
   **1.95 h from start to safe-to-open**, 1.0 m³ of argon. The purge goes through the diffuser low on one wall with
@@ -172,6 +172,12 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, or for 60 s in the purge (the blower feeds the trace O₂ sample, and it can't start until the argon has the box over +2 mbar), from 5 s after the blower starts; a warning otherwise | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
 | FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 | BR_RULE | a vector of the recipe (before the purge), or of a layer as released, breaking a back-reflection rule: within 15 mm of the lens axis, or marked slower than 100 mm/s (a parked beam); outward hatch too, if `BackReflection.direction` is `"enforce"` (with the default `"inward"` the supervisor turns the hatch first) (§1.5; tested in `tests/test_backref.py`) | the laser's back-reflection protection, if it has it |
+| DEW_POINT | at arming and on resume: the room's dew point (SHT45 on the Pi, io-list W-03) within 2 K of the cooling water's supply, or the SHT45 silent; a warning while armed (§14.6) | - (the loop SOLO's low alarm opens K6 if the supply itself falls; the TEYU chiller has its own alarms) |
+| STROKE_LOAD | a stroke's load over its stop limit: the stage's following error (Zaber `encoder.pos.error`), or the screw piston's encoder alarm or scale error; a warning at the lower limit or on a jump over the build's baseline (§14.3) | the stage's own stall detection (STAGE_FAULT), or the closed-loop driver's position-error alarm |
+| SPREAD_CHECK | the layer camera's frame of a fresh spread shows bumps or bare patches over the limits after one re-spread; only with the camera fitted (a `later` item under the $35,000 cap, §14.4) | - |
+| POWER_LOST | the UPS's on-battery signal (NUT's OB flag, or the relay card's contact, io-list U-01): mains is gone (§14.2) | the laser, the pump and the heater supply are off the UPS, so emission and heating stop |
+| HOLD_TIMEOUT | a held build not resumed within 10 h (§14.1) | - |
+| OPERATOR_HOLD | a person asks for a hold between layers, for an argon cylinder change or a look at the bed (§14.1) | - |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at
