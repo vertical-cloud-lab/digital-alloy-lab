@@ -370,6 +370,11 @@ class Cooling:
     room_sensor: bool = True            # the SHT45 on the Pi's I2C (parts-loop.csv W29; io-list W-03)
     supply_from_solo: bool = True       # the loop SOLO's PV over Modbus (io-list W-04); without it the check takes
     #                                     the low trip, the coldest the supply can run without opening K6
+    # issue 544: under the $35,000 cap the laser, the head and the dump are cooled by a TEYU CW-6000DN chiller
+    # (budget-35k adds A06); the loop (L10w) is later. With the chiller the dew-point check uses its set point.
+    chiller: bool = False
+    chiller_C: float = 22.0             # its set point in constant-temperature mode (estimate: IPG wants 21-25 C at
+    #                                     the inlet; TEYU's "intelligent" mode follows the room, so don't use it)
 
 
 @dataclass
@@ -485,6 +490,64 @@ class Recorder:
 
 
 @dataclass
+class Stages:
+    """Which stages FT-1 has. The default is the Zaber pair this package was written for (X-VSR20A-E01 piston,
+    X-LSM150B-E03 recoater), now the later upgrade. Under the $35,000 cap (issue 544, budget-35k/README.md "Motion")
+    FT-1 is built with the BYU-built screw piston ("screw": ScrewPiston, hw/stepdir.py) and a used X-LSM150A recoater
+    (no encoder: Rehome). Config.now_set() picks these."""
+    piston: str = "X-VSR20A"            # or "screw"
+    recoater: str = "X-LSM150B"         # or "X-LSM150A"
+
+
+@dataclass
+class ScrewPiston:
+    """The BYU-built screw piston (issue 435; pareto/byu-built/research/stage_notes.md; budget-35k adds A07-A16): an
+    SFU1204 C7 ball screw (4 mm lead) on BK10/BF10 supports and two MGN12H rails, a closed-loop NEMA 17 (1000-line
+    encoder) on a StepperOnline CL42T V4.1 driver, inductive home (bottom) and over-travel (top) switches, and an AS5311
+    magnetic scale (1 mm poles) on the platen. A Teensy 4.1 (A11) makes the step and direction pulses and reads the
+    switches, the driver's alarm and the scale; ftctl talks to it over USB serial (hw/stepdir.py; its firmware is in
+    control/firmware/steppiston/). The driver's own loop holds the motor on its encoder and raises ALM on a position
+    error it can't correct (a jam or a stall); the scale on the platen is the step-to-step check of the whole drive."""
+    lead_mm: float = 4.0                # SFU1204 (stage_notes.md)
+    pulses_per_rev: int = 4000          # CL42T pulses a turn (its DIP switches): 1 um a pulse on the 4 mm lead, the
+    #                                     encoder's 4000 counts a turn (estimate: set at commissioning)
+    vmax: float = 10.0                  # mm/s: 150 rpm (estimate)
+    amax: float = 100.0                 # mm/s2 (estimate)
+    home_speed: float = 2.0             # mm/s, the first approach to the home switch (estimate)
+    home_slow: float = 0.2              # mm/s, the second approach after backing off (estimate)
+    home_backoff_mm: float = 1.0        # (estimate) the switch repeats to 0.10 mm (AutomationDirect DW spec sheet)
+    travel_mm: float = 20.0             # the Ø40 bed's stroke; T3 needs about 85 mm (budget-35k/README.md)
+    thrust_N: float = 294.0             # usable thrust on the 4 mm lead (budget-35k/README.md, a model)
+    stiffness_N_um: float = 20.0        # the drive from motor to platen, axially (estimate: the jaw coupler's wind-up
+    #                                     dominates); the simulation's scale lag is load / stiffness
+    scale: bool = True                  # the AS5311 fitted (A16)
+    scale_count_um: float = 2000.0 / 4096   # AS5311: a 2 mm pole pair in 4096 counts, 0.488 um (ams data sheet)
+    warn_um: float = 4.0                # the scale behind the pulses by this much in a stroke: a warning (estimate:
+    #                                     about 80 N at stiffness_N_um, 3.5 x the O-rings' hot drag)
+    stop_um: float = 10.0               # STROKE_LOAD: about 200 N, two thirds of the usable thrust, before the driver's
+    #                                     alarm (estimate; set both from the drive's measured stiffness)
+    watchdog_s: float = 2.0             # the controller stops the pulses if the PC is silent this long in a move
+    port: str = "/dev/ttyACM0"          # the Teensy's USB serial on the PC (or on the Pi, through the Pi node)
+
+
+@dataclass
+class Rehome:
+    """The used Zaber X-LSM150A recoater (issue 483's option H; budget-35k/README.md "Motion"): no encoder, so a lost
+    step isn't seen when it happens. Every every_layers layers, and before the re-home of a resume, the supervisor
+    sends the stage to its Hall home sensor without resetting its position (Zaber ASCII `tools gotolimit home neg 1
+    0`: retract to the sensor's edge, no position update). Where the controller thinks the sensor is, against where
+    the last home put it, is what the stage lost since; then it homes. Its run current is capped, so a blade that
+    meets a curled part slips steps instead of pushing it over, and its speed is the stage's 26 mm/s."""
+    every_layers: int = 5               # "every few layers" (budget-35k/README.md; estimate)
+    warn_um: float = 12.2               # four full steps (0.6096 mm a turn / 200) lost: a warning (estimate)
+    stop_um: float = 50.0               # STROKE_LOAD: the stage's unidirectional accuracy, 50 um (zaber.com)
+    run_current: float = 0.6            # the cap, a fraction of the stage's run current (estimate: the lowest at which
+    #                                     commissioning's strokes lose nothing, plus margin; commission.py)
+    vmax: float = 26.0                  # mm/s: the X-LSM150A's top speed (zaber.com, read 2026-12-17)
+    full_step_um: float = 3.048         # 0.6096 mm a turn, 200 steps (zaber.com)
+
+
+@dataclass
 class Config:
     gas: Gas = field(default_factory=Gas)
     thermal: Thermal = field(default_factory=Thermal)
@@ -518,6 +581,22 @@ class Config:
     hold: Hold = field(default_factory=Hold)
     ups: Ups = field(default_factory=Ups)
     recorder: Recorder = field(default_factory=Recorder)
+    # issue 544 (the $35,000 cap): which stages, and the two the cap buys
+    stages: Stages = field(default_factory=Stages)
+    screw: ScrewPiston = field(default_factory=ScrewPiston)
+    rehome: Rehome = field(default_factory=Rehome)
+
+    def now_set(self) -> "Config":
+        """FT-1 as bought under the $35,000 hardware cap (issue 544; budget-35k/README.md): the BYU-built screw
+        piston and the used X-LSM150A recoater (spreading at its 26 mm/s, not the powder studies' 40 mm/s); no layer
+        camera (MON1) and no PicoScope (MON8), so no spread check and no per-layer traces; the TEYU CW-6000DN chiller
+        in place of the chilled-water loop (L10w); no room SHT45 (B0334, bought with the loop), no input module for the
+        contacts' monitor inputs (io-list P-10) and no UPS. Each is a later line; fit one and turn its flag back on."""
+        mo = replace(self.motion, spread_speed=min(self.motion.spread_speed, self.rehome.vmax))
+        return replace(self, stages=Stages(piston="screw", recoater="X-LSM150A"), motion=mo, camera=False,
+                       spread=replace(self.spread, enabled=False), recorder=replace(self.recorder, fitted=False),
+                       cooling=replace(self.cooling, water_loop=False, chiller=True, room_sensor=False),
+                       contacts=replace(self.contacts, monitored=False), ups=replace(self.ups, fitted=False))
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)

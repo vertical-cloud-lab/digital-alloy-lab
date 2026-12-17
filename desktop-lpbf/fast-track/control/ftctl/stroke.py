@@ -73,18 +73,31 @@ class StrokeWatch:
         n = self.cfg.baseline_strokes
         return statistics.median(h[-n:]) if len(h) >= 2 * n else None
 
-    def judge(self, axis: str, kind: str, err_um: float, full_step_um: float) -> Tuple[str, float, str]:
-        """Returns (level, load, text), level 'ok', 'warn', 'rise' or 'stop'."""
+    def judge(self, axis: str, kind: str, err_um: float, full_step_um: float,
+              limits_um: Optional[Tuple[float, float]] = None) -> Tuple[str, float, str]:
+        """Returns (level, load, text), level 'ok', 'warn', 'rise' or 'stop'.
+
+        limits_um (warn, stop): an axis whose error is a scale's lag behind a closed-loop drive, not a stepper's load
+        angle (issue 544: the BYU-built screw piston, hw/stepdir.py). Its load is then the lag as a share of the stop
+        limit, and the limits are in um."""
         c = self.cfg
         key = f"{axis}:{kind}"
-        load = load_fraction(err_um, full_step_um)
+        if limits_um is not None:
+            warn_um, stop_um = limits_um
+            e = abs(err_um) if err_um is not None and math.isfinite(err_um) else float("nan")
+            load = min(e / stop_um, 1.0) if math.isfinite(e) and stop_um > 0 else float("nan")
+            stop_l, warn_l = 1.0, warn_um / stop_um
+        else:
+            load = load_fraction(err_um, full_step_um)
+            stop_l, warn_l = c.stop_load, c.warn_load
         level, why = "ok", ""
-        if math.isfinite(load) and load >= c.stop_load:
+        if math.isfinite(load) and load >= stop_l:
             level = "stop"
-            why = f"over {c.stop_load:.0%}: the stall is near"
-        elif math.isfinite(load) and load >= c.warn_load:
+            why = (f"at or over its {limits_um[1]:g} um stop" if limits_um is not None else
+                   f"over {c.stop_load:.0%}: the stall is near")
+        elif math.isfinite(load) and load >= warn_l:
             level = "stop" if axis in c.stop_on_warn else "warn"
-            why = f"over {c.warn_load:.0%}"
+            why = f"over {limits_um[0]:g} um" if limits_um is not None else f"over {c.warn_load:.0%}"
         if level != "stop" and math.isfinite(load):          # a stroke that stops the build doesn't join the history
             self.hist.setdefault(key, []).append(abs(err_um))
             self.loads.setdefault(key, []).append(load)
@@ -95,8 +108,12 @@ class StrokeWatch:
         if level == "ok":
             return level, load, ""
         self.warned[key] = self.warned.get(key, 0) + (level != "stop")
-        text = (f"{axis} {kind}: following error {err_um:.2f} um = {load:.0%} of the pull-out force at its run current, "
-                f"{why}")
+        if limits_um is not None:
+            text = (f"{axis} {kind}: the scale {abs(err_um):.2f} um behind the pulses ({load:.0%} of the stop limit), "
+                    f"{why}")
+        else:
+            text = (f"{axis} {kind}: following error {err_um:.2f} um = {load:.0%} of the pull-out force at its run "
+                    f"current, {why}")
         if axis == "piston":
             text += ": fines in the 0.1 mm gap or a dry wiper (vacuum the gap, check the rope and the O-rings)"
         else:

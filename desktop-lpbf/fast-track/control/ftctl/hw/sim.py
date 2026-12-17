@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import math
 import random
+from dataclasses import replace
 from typing import Callable, Dict, List, Optional, Set
 
 from ..config import Config, frost_point_C
@@ -519,6 +520,62 @@ class SimAxis(Axis):
         return self._duration(abs(target - self.pos), min(speed or self.vmax, self.vmax), accel or self.amax)
 
 
+class SimNoEncoderAxis(SimAxis):
+    """Issue 544: the used X-LSM150A recoater. No encoder, so no following error and no stall flag: a stroke whose
+    force is over its (capped) thrust slips whole electrical cycles (4 full steps each) without a word, and slip_next_um
+    injects a slip into the next move. Only the drift check on its home sensor (Supervisor._recoater_drift) finds it.
+    pos stays the controller's count; the carriage is lost_um behind it."""
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.count_um = float("nan")
+        self.lost_um = 0.0
+        self.slip_next_um = 0.0
+
+    def following_error_um(self):
+        return None
+
+    def move_abs(self, pos_mm, speed=None, accel=None, wait=False, _homing=False):
+        if not self.homed and not _homing:
+            raise RuntimeError(f"{self.name}: not homed")
+        pull = self.thrust_N * self.run_current
+        f = self.load_N + self.bump_next_N
+        if not _homing and f > pull:            # slips: one electrical cycle, more the harder it is held
+            self.lost_um += 4 * self.full_step_um * max(1, round(3.0 * (f - pull) / pull + 1.0))
+        if not _homing and self.slip_next_um:
+            self.lost_um += self.slip_next_um
+            self.slip_next_um = 0.0
+        stall, self.stall_next = self.stall_next, False     # no stall detection without an encoder
+        pos_mm = min(max(pos_mm, 0.0 if not _homing else -1.0), self.travel)
+        v = min(speed or self.vmax, self.vmax)
+        a = accel or self.amax
+        T = self._duration(abs(pos_mm - self.pos), v, a)
+        self.move = (self.w.clock.now(), self.pos, pos_mm, v, a, T)
+        if stall:
+            self.lost_um += 20 * self.full_step_um
+        if wait:
+            while self.busy():
+                self.w.clock.sleep(0.05)
+
+    def home(self, wait=True):
+        super().home(wait=wait)
+        self.lost_um = 0.0
+
+    def seek_home_sensor(self) -> bool:
+        """The sensor's edge is where the carriage is at 0: the controller counts lost_um more (tools gotolimit home
+        neg 1 0); the stage's repeatability is under 3 um (zaber.com)."""
+        self.move_abs(self.lost_um / 1000.0 + self.w.rng.uniform(-0.0015, 0.0015), self.vmax / 4, self.amax,
+                      _homing=True)
+        return True
+
+    def drift_um(self) -> float:
+        return self.pos * 1000.0
+
+    def cap(self, run_current: float, vmax: float) -> None:
+        self.run_current = run_current
+        self.vmax = min(self.vmax, vmax)
+
+
 class SimHeater(HeaterZone):
     """A stand-alone PID controller (PI with anti-windup) on its own thermocouple, driving an SSR."""
 
@@ -711,17 +768,30 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1, recorder: 
     m = cfg.motion
     th = cfg.thermal
     io = SimIo(w)
-    machine = Machine(
-        scan=SimScan(w, timing),
-        laser=SimLaser(w),
+    if cfg.stages.piston == "screw":            # issue 544: the BYU-built screw piston on its Teensy (hw/stepdir.py)
+        from .stepdir import FakeController, FakeLink, StepDirAxis
+        sc = replace(cfg.screw, travel_mm=m.piston_travel_mm)
+        fc = FakeController(sc, clock.now, rng=w.rng, pos_mm=8.0, load_N=23.0)
+        w.axes["piston"] = fc
+        piston = StepDirAxis(FakeLink(fc), sc, sleep=clock.sleep)
+    else:
         # X-VSR20A: 100 N continuous; load = hot O-ring drag ~20 N (estimate) + plate, disc and rod ~3 N
         # issue 490: X-VSR20A-E01, 1.2192 mm a turn, 200 steps, a 500 CPR encoder (2,000 states); X-LSM150B-E03,
         # 2.4384 mm a turn, 200 steps, 200 CPR (800 states) (zaber.com)
-        piston=SimAxis(w, "piston", m.piston_travel_mm, 48.0, m.piston_accel, pos=8.0, thrust_N=100.0, load_N=23.0,
-                       full_step_um=6.096, count_um=0.6096),
+        piston = SimAxis(w, "piston", m.piston_travel_mm, 48.0, m.piston_accel, pos=8.0, thrust_N=100.0, load_N=23.0,
+                         full_step_um=6.096, count_um=0.6096)
+    if cfg.stages.recoater == "X-LSM150A":      # issue 544: the used X-LSM150A, no encoder, 26 mm/s, 25 N (zaber.com)
+        recoater = SimNoEncoderAxis(w, "recoater", m.recoater_travel_mm, cfg.rehome.vmax, m.recoater_accel, pos=60.0,
+                                    thrust_N=25.0, load_N=5.0, full_step_um=cfg.rehome.full_step_um)
+    else:
         # X-LSM150B-E03 (FT-1V: X-LSM100B-E03): 25 N continuous; load = blade and hopper drag ~5 N (estimate)
-        recoater=SimAxis(w, "recoater", m.recoater_travel_mm, 104.0, m.recoater_accel, pos=60.0, thrust_N=25.0,
-                         load_N=5.0, full_step_um=12.192, count_um=3.048),
+        recoater = SimAxis(w, "recoater", m.recoater_travel_mm, 104.0, m.recoater_accel, pos=60.0, thrust_N=25.0,
+                           load_N=5.0, full_step_um=12.192, count_um=3.048)
+    machine = Machine(
+        scan=SimScan(w, timing),
+        laser=SimLaser(w),
+        piston=piston,
+        recoater=recoater,
         plate=SimHeater(w, "plate", *th.pid_plate),
         block=SimHeater(w, "block", *th.pid_block),
         io=io,

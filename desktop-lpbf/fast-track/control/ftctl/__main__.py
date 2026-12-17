@@ -67,6 +67,11 @@ FAULTS = {
                   lambda w: setattr(w.axes["recoater"], "bump_next_N", 12.0)),
     "spread_bump": ("the next spread's frame shows a bump", lambda w: setattr(w, "spread_defect", ("bump", 1))),
     "spread_bare": ("the next two spreads' frames show a bare patch", lambda w: setattr(w, "spread_defect", ("bare", 2))),
+    # issue 544, with --now (the screw piston and the used X-LSM150A)
+    "piston_bind": ("the screw piston's drag up to 220 N: the scale lags past its stop (--now)",
+                    lambda w: setattr(w.axes["piston"], "load_N", 220.0)),
+    "recoater_slip": ("the X-LSM150A slips 20 full steps on its next stroke: the drift check finds it (--now)",
+                      lambda w: setattr(w.axes["recoater"], "slip_next_um", 61.0)),
 }
 # What the simulated operator undoes before a resume (simulate --hold --resume-after S)
 CLEAR = {
@@ -77,6 +82,7 @@ CLEAR = {
     "humid": lambda w: setattr(w, "room_rh_pct", 45.0), "power_cut": lambda w: setattr(w, "mains", True),
     "piston_jam": lambda w: setattr(w.axes["piston"], "load_N", 23.0),
     "piston_drag": lambda w: setattr(w.axes["piston"], "load_N", 23.0),
+    "piston_bind": lambda w: setattr(w.axes["piston"], "load_N", 23.0),
     "back_reflection": lambda w: setattr(w, "laser_bits", 0),
 }
 
@@ -93,6 +99,10 @@ def load_program(arg):
 
 def cmd_simulate(a):
     cfg = Config().for_state(a.state, a.bed)
+    if getattr(a, "now", False):                   # issue 544: FT-1 as bought under the $35,000 cap
+        cfg = cfg.now_set()
+        print("the $35,000 cap's FT-1: the BYU-built screw piston, the used X-LSM150A (26 mm/s, drift check every "
+              f"{cfg.rehome.every_layers} layers), no layer camera, no PicoScope, the chiller")
     if getattr(a, "loop", False):
         cfg = cfg.with_loop()
         g = cfg.gas
@@ -284,6 +294,8 @@ def _hold_args(s):
                    help="the simulated operator clears the injected faults and resumes this many s into each hold")
     s.add_argument("--ups", action="store_true", help="the controls on a UPS: its on-battery contact is POWER_LOST")
     s.add_argument("--recorder", action="store_true", help="the simulated PicoScope: <name>-scope.h5")
+    s.add_argument("--now", action="store_true", help="FT-1 as bought under the $35,000 cap (issue 544; "
+                                                     "Config.now_set): the screw piston and the used X-LSM150A")
 
 
 def main(argv=None):

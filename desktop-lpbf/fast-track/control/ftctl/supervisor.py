@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import json
 import math
-from typing import Callable, Dict, Iterable, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 
 import datetime
 import os
@@ -136,6 +136,8 @@ class Supervisor:
         self._ready_since = None
         # issue 490
         self.strokes = StrokeWatch(cfg.stroke)
+        self.drift: List[float] = []        # issue 544: the X-LSM150A's drift readings (um)
+        self._recoater_homed = False
         self.hold_request: Optional[str] = None
         self.resume_request = False
         self.held = False
@@ -415,7 +417,8 @@ class Supervisor:
             fl = ax.flags()
             bad = sorted(f for f in fl if f.startswith("F"))
             if bad:
-                raise Fault(Code.STAGE_FAULT, f"{ax.name}: Zaber flags {bad}", t, dict(flags=bad))
+                what = ax.describe_flags(bad) if hasattr(ax, "describe_flags") else f"Zaber flags {bad}"
+                raise Fault(Code.STAGE_FAULT, f"{ax.name}: {what}", t, dict(flags=bad))
 
     # ------------------------------------------------------------------ issue 490: contacts, dew point, strokes
     def _chain_fault(self, t, s) -> Fault:
@@ -465,7 +468,8 @@ class Supervisor:
 
     def _stroke(self, ax, kind: str, err_um: float) -> None:
         """One stroke's largest following error against Config.stroke (stroke.py); into the layer's row."""
-        level, load, text = self.strokes.judge(ax.name, kind, err_um, getattr(ax, "full_step_um", float("nan")))
+        level, load, text = self.strokes.judge(ax.name, kind, err_um, getattr(ax, "full_step_um", float("nan")),
+                                               getattr(ax, "err_limits_um", None))
         col = {"step": "piston", "spread": "spread", "return": "return"}.get(kind)
         if col and self.row is not None:
             self.row[col + "_err_um"] = max(self.row.get(col + "_err_um", 0.0), err_um)
@@ -477,6 +481,54 @@ class Supervisor:
                                                                        load=round(load, 3)))
         if level in ("warn", "rise"):
             self._warn(f"STROKE_{ax.name.upper()}_{kind.upper()}" + ("_RISE" if level == "rise" else ""), text)
+
+    # ------------------------------------------------------------------ issue 544: the used X-LSM150A's drift check
+    def _drift_api(self) -> bool:
+        ax = self.m.recoater
+        return (self.cfg.stages.recoater == "X-LSM150A" and hasattr(ax, "seek_home_sensor")
+                and hasattr(ax, "drift_um"))
+
+    def _recoater_drift(self, why: str, judge: bool = True) -> Optional[float]:
+        """The X-LSM150A has no encoder (Config.rehome): send it to its home sensor's edge without resetting its
+        position, and read where the controller thinks the sensor is against where the last home put it: the steps
+        it lost since. Over Rehome.stop_um that is STROKE_LOAD (the blade slipped on something: a curled edge,
+        spatter), over warn_um a warning. judge=False only logs it (a resume: the hold's cause is already known).
+        The caller homes it next."""
+        ax, rh = self.m.recoater, self.cfg.rehome
+        if not ax.seek_home_sensor():
+            self._warn("REHOME_NO_DRIFT", "the recoater refused `tools gotolimit` (Zaber firmware 7.07 or later "
+                                          "needs it): it is re-homed without a drift reading")
+            return None
+        if not self.wait_until(lambda: not ax.busy(), 60.0):
+            ax.stop()
+            raise Fault(Code.STAGE_FAULT, "the recoater didn't reach its home sensor in 60 s", self.clock.now())
+        self._check_axes(self.clock.now())
+        d = float(ax.drift_um())
+        self.drift.append(d)
+        if self.row is not None:
+            self.row["recoater_drift_um"] = round(d, 2)
+        steps = d / rh.full_step_um
+        text = (f"the recoater lost {d:+.1f} um ({steps:+.1f} full steps) since its last home ({why})")
+        self.log.event("info", "REHOME", text, drift_um=round(d, 2))
+        if judge and abs(d) >= rh.stop_um:
+            raise Fault(Code.STROKE_LOAD, text + f": over {rh.stop_um:g} um. The blade slipped on something (a curled "
+                                                 "edge, spatter, a part standing proud): look at the bed",
+                        self.clock.now(), dict(axis="recoater", stroke="rehome", drift_um=round(d, 2)))
+        if judge and abs(d) >= rh.warn_um:
+            self._warn("RECOATER_DRIFT", text + f": over {rh.warn_um:g} um")
+        return d
+
+    def _rehome_due(self, k: int) -> None:
+        """Every Rehome.every_layers layers: the drift check, a home, and back to the left park."""
+        rh, mo = self.cfg.rehome, self.cfg.motion
+        if not self._drift_api() or rh.every_layers <= 0 or k % rh.every_layers:
+            return
+        self._recoater_drift(f"layer {k}")
+        self.m.recoater.home(wait=False)
+        if not self.wait_until(lambda: not self.m.recoater.busy(), 60.0):
+            self.m.recoater.stop()
+            raise Fault(Code.STAGE_FAULT, "the recoater's re-home overran 60 s", self.clock.now())
+        self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
 
     def after(self, dt: float, fn: Callable[[], None]) -> None:
         """Call fn() once, dt s from now, from inside whichever wait is running then: the wait wakes for it instead of
@@ -510,7 +562,8 @@ class Supervisor:
         is judged by Config.stroke (issue 490)."""
         mo = self.cfg.motion
         t0 = self.clock.now()
-        v = speed or getattr(ax, "vmax", 50.0)
+        vmax = getattr(ax, "vmax", 50.0)
+        v = min(speed or vmax, vmax)          # the stage caps it (issue 544: the X-LSM150A's 26 mm/s)
         a = accel or getattr(ax, "amax", 500.0)
         planned = trapezoid_time(abs(target - ax.position()), v, a)
         ax.move_abs(target, speed, accel, wait=False)
@@ -596,6 +649,11 @@ class Supervisor:
         self.m.laser.open()
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
+        rh = self.cfg.rehome
+        if self.cfg.stages.recoater == "X-LSM150A" and hasattr(self.m.recoater, "cap"):     # issue 544
+            self.m.recoater.cap(rh.run_current, rh.vmax)
+            self.log.event("info", "RECOATER_CAP", f"the X-LSM150A at {rh.run_current:.0%} of its run current and "
+                                                   f"{rh.vmax:g} mm/s; drift check every {rh.every_layers} layers")
         if self.m.recorder is not None:                  # issue 490: the PicoScope, one group a layer
             try:
                 self.m.recorder.open(str(pathlib.Path(self.log.dir) / f"{self.log.name}-scope.h5"))
@@ -676,8 +734,11 @@ class Supervisor:
         z0 = mo.piston_build_start_mm if resume_layer is None else self.layer_z(resume_layer)
         self.sm.go(S.HOME, "home both stages hot, then to the build start" if resume_layer is None else
                    f"home both stages hot, then the piston to layer {resume_layer}'s height, {z0:.3f} mm")
+        if resume_layer is not None and self._drift_api() and self._recoater_homed:
+            self._recoater_drift("before the resume's home", judge=False)
         self.m.piston.home(wait=False)
         self.m.recoater.home(wait=False)
+        self._recoater_homed = True
         if not self.wait_until(lambda: not (self.m.piston.busy() or self.m.recoater.busy()), 60.0):
             raise Fault(Code.STAGE_FAULT, "homing overran 60 s", self.clock.now())
         self.move(self.m.recoater, mo.stage_x(mo.park_left_x))
@@ -695,10 +756,11 @@ class Supervisor:
         following error (issue 490): a stall here is STROKE_LOAD, with the drag over that share of its thrust."""
         st, mo, ax = self.cfg.stroke, self.cfg.motion, self.m.piston
         check = st.enabled and ax.following_error_um() is not None and hasattr(ax, "set_run_current")
+        scale = st.enabled and getattr(ax, "err_limits_um", None) is not None   # issue 544: the screw piston
         if check:
             ax.set_run_current(st.check_current)
         try:
-            self.move(ax, z, mo.piston_step_speed, watch="start" if check else None)
+            self.move(ax, z, mo.piston_step_speed, watch="start" if (check or scale) else None)
         except Fault as f:
             if check and f.code == Code.STAGE_FAULT:
                 raise Fault(Code.STROKE_LOAD, f"the piston's up-stroke at {st.check_current:.0%} of its run current "
@@ -983,6 +1045,7 @@ class Supervisor:
         if not first:
             self.sm.go(S.RECOAT_RETURN)
             self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed, watch="return")
+            self._rehome_due(k)
         self.sm.go(S.PLATE_STEP, f"z = {z:.3f} mm")
         self.move(self.m.piston, z, mo.piston_step_speed, watch="step")
         self.clock.sleep(mo.settle_s)
@@ -1556,6 +1619,8 @@ class Supervisor:
             holds=self.holds,              # issue 490: keep held builds out of fatigue tests unless the mark is
             #                                machined away (reliability/maintenance-plan.md)
             strokes=self.strokes.summary(),
+            recoater_drift_um=dict(n=len(self.drift), max_abs=round(max(abs(d) for d in self.drift), 2),
+                                   readings=[round(d, 2) for d in self.drift]) if self.drift else None,
         )
         if w is not None:
             out["sim"] = dict(argon_used_L=round(w.argon_used_L, 1), laser_on_s=round(w.laser_on_s, 2),

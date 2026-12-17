@@ -36,7 +36,8 @@ LAYER_FIELDS = ["layer", "z_mm", "t_start", "t_recoat_end", "t_scan_start", "t_s
                 # issue 490: each stroke's largest following error (um) and load (share of the pull-out force), the
                 # spread check's areas (mm2) and re-spreads, a held layer (1) and its redo (1), the PicoScope's samples
                 "piston_err_um", "piston_load", "spread_err_um", "spread_load", "return_err_um", "return_load",
-                "spread_bump_mm2", "spread_bare_mm2", "respreads", "held", "redo", "scope_samples"]
+                "spread_bump_mm2", "spread_bare_mm2", "respreads", "held", "redo", "scope_samples",
+                "recoater_drift_um"]   # issue 544: the used X-LSM150A's steps lost since its last home (um)
 TIME_BASE = ("seconds since the supervisor started, from the PC's monotonic clock (RealClock) or the simulation "
              "(SimClock); the RTC5 raises DIGITAL OUT1 (LASER connector pin 12) for each layer's list, recorded "
              "with LASERON (pin 2) by the fast recorder, which ties its own sample clock to this time base")
