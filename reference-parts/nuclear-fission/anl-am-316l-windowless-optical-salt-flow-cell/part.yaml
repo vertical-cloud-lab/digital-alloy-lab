@@ -1,0 +1,241 @@
+slug: anl-am-316l-windowless-optical-salt-flow-cell
+part: 'Windowless (open-aperture) gravity flow cell for molten salt: AM 316L reservoir and 6 in flow-cell tube with
+  opposing open apertures'
+catalog_id: anl-am-316l-windowless-optical-salt-flow-cell
+generated_utc: '2026-12-17T22:19:17Z'
+fidelity:
+  grade: B
+  reason: The report states the reservoir's 4.5 in ID and 600 mL capacity, the flow cell's 6 in length, 0.319 in
+    ID and 0.028 in wall, the 1/16 in and 3/16 in aperture sizes and the 2.5 in head of a 250 mL charge (S1 Sec.
+    2, Fig. 4 caption), which fix the reservoir bore and depth, the whole flow cell and the tube slope. The reservoir's
+    wall, height and drain neck are scaled from the Fig. 4 photo against the 4.5 in ID (C-level), and the floor
+    cone, ribs and aperture position are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated) plus machining; drilled 3/8 in tube
+material: 316L
+sources:
+  S1:
+    title: Windowless Optical Cell Flow System (ANL-21/11, milestone M3FT-21AN040105013)
+    org: Argonne National Laboratory, Chemical and Fuel Cycle Technologies Division, for the DOE-NE MPACT campaign
+    date: 2022-01
+    url: https://doi.org/10.2172/2583371
+    license: US-gov public domain
+    used_for: Sec. 2 text dimensions (reservoir ID, flow-cell length, ID and wall, aperture sizes, head, charge,
+      run count); Fig. 2 tube-with-orifice sketch; Fig. 3 operating schematic; Fig. 4 left photo of the batch-operation
+      cell (600 mL reservoir, 4.8 mm aperture), Fig. 4 right recirculating system; Fig. 5 aperture stills; Sec.
+      3 results
+  S2:
+    title: Flow cell sample generator (US 2021/0172853 A1; granted as US 11,415,502 B2)
+    org: UChicago Argonne, LLC (Argonne National Laboratory)
+    date: '2021-06-10'
+    url: https://patents.google.com/patent/US20210172853A1/en
+    license: US patent (public domain drawings)
+    used_for: gravity flow cell conduit with a sample-ejection orifice and a gas-injection orifice (Fig. 7A-7D);
+      the earlier sample-generator use of the flow cell
+dimensions:
+  reservoir_inner_diameter:
+    value: 114.3
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 4.5 in)
+    uncertainty: +-0.5
+    note: reservoir inner diameter
+  reservoir_capacity:
+    value: 600
+    unit: mL
+    source: S1 Fig. 4 caption (stated)
+    uncertainty: +-50
+    note: reservoir capacity (taken as the volume up to the rim)
+  flow_cell_length:
+    value: 152.4
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 6 in)
+    uncertainty: +-2
+    note: flow cell length (modeled as the tube length outside the drain neck)
+  flow_cell_inner_diameter:
+    value: 8.103
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 0.319 in)
+    uncertainty: +-0.05
+    note: flow cell inner diameter; also used for the drain bore through the floor and neck (est.)
+  flow_cell_wall_thickness:
+    value: 0.711
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 0.028 in)
+    uncertainty: +-0.05
+    note: flow cell wall thickness
+  flow_cell_outer_diameter:
+    value: 9.525
+    unit: mm
+    source: 'est.: stated ID plus two stated walls (0.319 + 2 x 0.028 = 0.375 in, a standard 3/8 in tube)'
+    uncertainty: +-0.05
+    note: flow cell outer diameter
+  small_aperture_diameter:
+    value: 1.587
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 1/16 in, drilled)
+    uncertainty: +-0.05
+    note: small aperture diameter
+  large_aperture_diameter:
+    value: 4.762
+    unit: mm
+    source: S1 Sec. 2 p. 4 (stated 3/16 in, drilled); S1 Fig. 4 caption 4.8 mm
+    uncertainty: +-0.05
+    note: large aperture diameter
+  salt_charge_per_batch_run:
+    value: 250
+    unit: mL
+    source: S1 Sec. 2 p. 5 (stated)
+    uncertainty: ''
+    note: salt charge per batch run
+  fluid_head_salt_surface_to_flow_cell_out:
+    value: 63.5
+    unit: mm
+    source: S1 Sec. 2 p. 5 (stated 2.5 in with the 250 mL charge)
+    uncertainty: +-3
+    note: fluid head, salt surface to flow-cell outlet (outlet taken as the tube end on its axis; the elbow is not
+      modeled)
+  reservoir_wall_thickness:
+    value: 10.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, rim band about 0.075 of the rim''s outer width, scaled from the 4.5 in
+      ID'
+    uncertainty: +-3
+    note: reservoir wall thickness
+  reservoir_outer_height:
+    value: 71.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, side about 0.52 of the outer diameter, scaled from the 4.5 in ID; also
+      holds 600 mL with the coned floor'
+    uncertainty: +-10
+    note: reservoir outer height (sets the floor thickness under the drain)
+  drain_neck_outer_diameter:
+    value: 25.4
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, neck below the reservoir about 0.18 of its outer diameter'
+    uncertainty: +-5
+    note: drain neck outer diameter
+  floor_cone_angle:
+    value: 10.0
+    unit: deg
+    source: 'est.: S1 Fig. 3 schematic shows a coned bottom draining to the center; a shallow cone keeps 600 mL
+      within the photo height'
+    uncertainty: +-10
+    note: floor slope from horizontal
+  neck_length_below_reservoir:
+    value: 12.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, neck seen below the reservoir, partly hidden by the insulation board'
+    uncertainty: +-6
+    note: neck protrusion below the reservoir bottom
+  tube_axis_above_neck_bottom:
+    value: 6.0
+    unit: mm
+    source: 'est.: joint detail that keeps the bored junction inside the neck (the real cell uses a compression
+      fitting)'
+    uncertainty: +-3
+    note: height of the tube axis start above the neck bottom face
+  aperture_position_along_tube:
+    value: 100.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, small hole about two-thirds of the way along the tube'
+    uncertainty: +-25
+    note: aperture axis distance from the neck surface along the tube
+  rib_count:
+    value: 6
+    unit: count
+    source: 'est.: S1 Fig. 4 left photo, three ribs visible across the back half of the reservoir'
+    uncertainty: +-2
+    note: radial ribs on the floor
+  rib_thickness:
+    value: 3.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, thin ribs'
+    uncertainty: +-1.5
+    note: rib thickness
+  rib_height_at_wall:
+    value: 35.0
+    unit: mm
+    source: 'est.: S1 Fig. 4 left photo, rib tops start below the rim'
+    uncertainty: +-15
+    note: rib height above the floor at the wall
+  rib_top_edge_slope:
+    value: 45.0
+    unit: deg
+    source: 'est.: S1 Fig. 4 left photo, rib top edges about 44 deg from horizontal after allowing for the ~12 deg
+      camera elevation'
+    uncertainty: +-10
+    note: rib top edge slope toward the center
+  rib_azimuth_offset:
+    value: 30.0
+    unit: deg
+    source: 'est.: rib orientation relative to the tube is not visible; set so no rib lies over the tube exit'
+    uncertainty: ''
+    note: angle of the first rib from the tube direction
+plausible_features:
+- shallow 10 deg coned floor draining to a central bore (S1 Fig. 3 schematic shows a coned bottom; the angle is
+  assumed)
+- six radial ribs on the floor, 3 mm thick and 35 mm tall at the wall, top edges sloping 45 deg (lines seen inside
+  the reservoir in S1 Fig. 4; count, size and purpose assumed)
+- drain neck 25.4 mm across and 12 mm long, with the tube leaving it through a bored junction (the real cell uses
+  a compression fitting, not modeled)
+- apertures 100 mm along the tube, on a horizontal axis
+pins_down:
+- 4.5 in (114.3 mm) reservoir ID and 600 mL capacity (stated)
+- flow cell 6 in long, 0.319 in ID and 0.028 in wall (stated), i.e. 3/8 in tubing
+- opposing 1/16 in and 3/16 in apertures drilled through the tube wall (stated)
+- outlet 2.5 in below the surface of a 250 mL charge (stated), which sets the gentle tube slope (about 7 deg in
+  the model)
+still_guessed:
+- reservoir wall (10 +-3 mm) and height (71 +-10 mm), scaled from the photo
+- 'which pieces were printed: the report says AM plus traditional machining, not which part; the reservoir is taken
+  to be the printed piece'
+- floor shape, rib count and size, the drain neck, the tube slope and the aperture position along the tube
+- the compression nut and 90 deg elbow at the outlet (commercial fittings, left out)
+model:
+  bbox_mm:
+  - 231.57
+  - 134.258
+  - 102.33
+  volume_mm3: 426957.5
+  valid_solid: true
+  mass_g_in_original_material: 3394.3
+  mass_g_in_AlSi10Mg: 1140.0
+  stl_triangles: 2970
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1075
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 231.57
+      - 134.26
+      height_mm: 102.33
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1466
+      up_axis: z
+      footprint_dia_mm: 231.62
+      height_mm: 102.33
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0898
+      up_axis: z
+      footprint_dia_mm: 231.62
+      height_mm: 102.33
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1466
+  fine_features:
+  - 'smallest wall 0.104 mm at 0.147 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.233 mm at 0.147 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.147x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: anl-am-316l-windowless-optical-salt-flow-cell.step
+  stl: anl-am-316l-windowless-optical-salt-flow-cell.stl
+  render: render.png
+section_suggestion: 'the flow cell at full size: a 100 mm length of 9.53 mm OD x 0.71 mm wall tube with the 1.6
+  mm and 4.8 mm apertures, lying on the T3 plate (9.5 mm tall)'

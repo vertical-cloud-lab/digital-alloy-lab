@@ -28,7 +28,7 @@ S = [
            'copyrighted, cited only', 'Fig. 1 drawing of the WWER-1000 (V-338) baffle central ring section with weld locations; rings welded from forged segments by electroslag welding; metal thickness at the welds 76-79 mm; weld length 814 mm'),
 ]
 d = {
-    'fragment_height': Dim(1000, 'S1 (stated 1-metre-high)', '+-50', unit='mm', note='fragment height'),
+    'fragment_height': Dim(1000, 'S1 (stated as 1 meter high)', '+-50', unit='mm', note='fragment height'),
     'max_fragment_envelope_diameter': Dim(2200, 'S1 (printer limit, stated)', 'upper bound', unit='mm', note='max fragment envelope diameter'),
     'baffle_outer_diameter': Dim(3450, 'est.: fits inside a VVER-1000/1200 core barrel of ~3.5 m inner diameter', '+-150', unit='mm', note='baffle outer diameter (full ring)'),
     'cooling_channel_diameter': Dim(20, 'est.: vertical coolant channels through the baffle wall', '+-10', unit='mm', note='cooling channel diameter'),

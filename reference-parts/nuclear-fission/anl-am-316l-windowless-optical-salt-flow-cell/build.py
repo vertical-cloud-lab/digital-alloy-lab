@@ -68,7 +68,7 @@ body = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 
 tan_f = math.tan(math.radians(v('floor_cone_angle')))
 tan_r = math.tan(math.radians(v('rib_top_edge_slope')))
 h_rib = v('rib_height_at_wall')
-r_end = R - h_rib / (tan_r - tan_f) * 1.0 if tan_r > tan_f else 0.0  # where the top edge meets the floor
+r_end = R - h_rib / (tan_r - tan_f)  # where the top edge meets the floor
 r_end = max(r_end, v('flow_cell_inner_diameter'))
 zf = lambda r: r * tan_f
 z_top = lambda r: zf(R) + h_rib - (R - r) * tan_r
@@ -87,8 +87,10 @@ body = body.fuse(cq.Solid.makeCylinder(Rn, z_bot - z_neck + 1.0, cq.Vector(0, 0,
 
 # flow-cell tube: slope set so the outlet sits the stated head below the surface of a 250 mL charge
 V_charge = v('salt_charge_per_batch_run') * 1000.0
-z_salt = (V_charge * 3.0 / A_res) ** 0 * 0 + (cone_h + (V_charge - V_cone) / A_res if V_charge > V_cone else
-                                              (3.0 * V_charge / (math.pi * (1.0 / tan_f) ** 2)) ** (1.0 / 3.0))
+if V_charge > V_cone:  # surface in the straight bore
+    z_salt = cone_h + (V_charge - V_cone) / A_res
+else:  # surface inside the cone: V = pi z^3 / (3 tan^2)
+    z_salt = (3.0 * V_charge * tan_f ** 2 / math.pi) ** (1.0 / 3.0)
 z_out = z_salt - v('fluid_head_salt_surface_to_flow_cell_out')
 z_p0 = z_neck + v('tube_axis_above_neck_bottom')
 L = v('flow_cell_length')
@@ -167,12 +169,12 @@ part = Part(
             "through one wall. Fittings are left out."),
     section_suggestion=("the flow cell at full size: a 100 mm length of 9.53 mm OD x 0.71 mm wall tube with the 1.6 mm and "
                         "4.8 mm apertures, lying on the T3 plate (9.5 mm tall)"),
-    print_note=("The assembly (about 236 x 134 x 103 mm) does not fit FT-1 whole. The useful test is the flow cell itself at "
+    print_note=("The assembly (about 232 x 134 x 102 mm) does not fit FT-1 whole. The useful test is the flow cell itself at "
                 "full size: a 100 mm length of the 3/8 in tube (0.71 mm wall, 8.1 mm bore) with the 1.6 mm and 4.8 mm "
                 "apertures fits the T3 plate lying down (9.5 mm tall, under the 11 mm limit); the 8.1 mm bore's crown "
                 "is a horizontal overhang that LPBF usually bridges at this size with some droop, so check the bore "
-                "and the aperture edges. The 0.71 mm wall is above the 0.4 mm flag. For the reservoir, print a "
-                "15 mm tall 60 deg sector of the wall with one rib on the D40 plate, or the whole cup at about 0.25x."),
+                "and the aperture edges (est.). The 0.71 mm wall is above the 0.4 mm flag. The reservoir alone fits "
+                "the D40 plate at about 0.18x (its 3 mm ribs become 0.54 mm)."),
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

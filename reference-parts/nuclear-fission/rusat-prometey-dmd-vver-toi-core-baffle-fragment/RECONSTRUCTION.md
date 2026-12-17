@@ -28,7 +28,7 @@ WNN reports a 1 m high baffle fragment printed by RusAT's DMD machine (2.2 m x 1
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `fragment_height` | 1000 mm | S1 (stated 1-metre-high) — fragment height | +-50 |
+| `fragment_height` | 1000 mm | S1 (stated as 1 meter high) — fragment height | +-50 |
 | `max_fragment_envelope_diameter` | 2200 mm | S1 (printer limit, stated) — max fragment envelope diameter | upper bound |
 | `baffle_outer_diameter` | 3450 mm | est.: fits inside a VVER-1000/1200 core barrel of ~3.5 m inner diameter — baffle outer diameter (full ring) | +-150 |
 | `cooling_channel_diameter` | 20 mm | est.: vertical coolant channels through the baffle wall — cooling channel diameter | +-10 |

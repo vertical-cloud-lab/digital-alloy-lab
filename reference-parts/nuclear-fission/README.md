@@ -12,6 +12,12 @@ tools are those of [aerospace-am-reference-parts](https://github.com/vertical-cl
 process, material, status and regulator are at the top of [`catalog.md`](catalog.md).
 <!-- status:end -->
 
+![17x17 fuel assembly with the printed bottom nozzle and thimble-plugging device](context/fuel_assembly_context.png)
+
+*Context view ([`context/`](context/README.md)): a Westinghouse-type 17x17 PWR fuel assembly to scale, with the
+printed debris-filtering bottom nozzle (Farley) and thimble-plugging device (Byron 1) in place. The rods, grids and
+top nozzle are ghosted.*
+
 ## Layout
 
 | Path | What |
@@ -37,9 +43,12 @@ kept unchanged so every field's copy is identical. Field additions live in this 
 ## STEP and STL files
 
 To keep this folder small in git, the full-scale `<slug>.step` and `<slug>.stl` files and the `print/` pieces'
-STEP and STL files are not committed (see `.gitignore`). They are published as one zip on the draft release
-**`reference-parts-nuclear-fission`** of this repository (link added when the release is made). Running a part's
-`build.py` regenerates its STEP and STL exactly.
+STEP and STL files are not committed (see `.gitignore`). They are published as one zip,
+`reference-parts-nuclear-fission.zip` (with its sha256), on the draft release
+[**`reference-parts-nuclear-fission`**](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) of this
+repository. Paths inside the zip match this folder. While the release is a draft, only repository members can see it;
+once it is published, it is at `releases/tag/reference-parts-nuclear-fission`. Running a part's `build.py`
+regenerates its STEP and STL exactly.
 
 ## How sure each reconstruction is
 

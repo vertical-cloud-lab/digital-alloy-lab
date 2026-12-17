@@ -54,7 +54,7 @@ dimensions:
   fragment_height:
     value: 1000
     unit: mm
-    source: S1 (stated 1-metre-high)
+    source: S1 (stated as 1 meter high)
     uncertainty: +-50
     note: fragment height
   max_fragment_envelope_diameter:

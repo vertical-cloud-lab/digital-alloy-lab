@@ -60,8 +60,8 @@ The CAD section in S1 Fig. 3.9 has a 5.5 in scale bar that spans the run cylinde
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0877 (up axis y, height 171.09 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0611 (up axis y, height 171.09 mm)
 - Fine features: smallest wall 0.307 mm at 0.0877 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.71 mm at 0.0877 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: a full-size 20 mm tall ring of the run end (5.5 in OD) does not fit; print the whole tee at about 0.15x on T3 or a quarter-height slice through the branch at 0.25x
+- Full-size section that fits: a full-size 11 mm thick slab of the run wall cut on the XZ plane (bottom lid, end section and 45 deg flange, about 60 x 27 mm, both walls and the cavity) printed flat on T3
 
 ## Printing it on FT-1
 
-The tee is 262 x 171 x 267 mm, so FT-1 takes it only scaled (about 0.15x on T3 lying on its side, wall then about 0.5 mm). The enclosed cavity would trap powder in an LPBF print: either add a 2 mm drain hole in the flange face for a print coupon, or print the half-section (cut on the XZ plane) to show the double wall and the 90 deg lids, which is the feature the report is about.
+The whole tee (262 x 171 x 267 mm) fits FT-1 only at about 0.09x on D40, where the 3.5 mm walls shrink to 0.31 mm and the 8 mm cavity gap to 0.7 mm, both near FT-1's resolution. The better coupon is full size: an 11 mm thick slab of the half-section through the run wall from the bottom lid up past the 45 deg flange (about 60 x 27 mm), printed flat on T3. It shows the double wall, the cavity and the flat 90 deg lid, which are what the report is about. Printed whole, the enclosed cavity would trap powder, so a scaled print needs a drain hole (for example in the flange face).

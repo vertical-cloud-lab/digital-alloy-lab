@@ -1,7 +1,7 @@
 slug: ornl-hybrid-ded-316lsi-t-valve-hip-can
 part: T-valve HIP can (fully enclosed double-walled tee, hybrid laser hot-wire DED)
 catalog_id: ornl-hybrid-ded-316lsi-t-valve-hip-can
-generated_utc: '2026-12-17T22:17:58Z'
+generated_utc: '2026-12-17T22:19:35Z'
 fidelity:
   grade: C
   reason: The report states the overall size (10.5 in tall, 5.5 in OD), the ~7 mm single-bead wall and the 45 deg
@@ -162,5 +162,5 @@ files:
   step: ornl-hybrid-ded-316lsi-t-valve-hip-can.step
   stl: ornl-hybrid-ded-316lsi-t-valve-hip-can.stl
   render: render.png
-section_suggestion: a full-size 20 mm tall ring of the run end (5.5 in OD) does not fit; print the whole tee at
-  about 0.15x on T3 or a quarter-height slice through the branch at 0.25x
+section_suggestion: a full-size 11 mm thick slab of the run wall cut on the XZ plane (bottom lid, end section and
+  45 deg flange, about 60 x 27 mm, both walls and the cavity) printed flat on T3

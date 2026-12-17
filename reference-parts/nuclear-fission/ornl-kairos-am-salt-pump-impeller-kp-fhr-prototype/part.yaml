@@ -1,0 +1,198 @@
+slug: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype
+part: Closed salt pump impeller for Kairos Power's scaled prototype loop (printed at ORNL)
+catalog_id: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype
+generated_utc: '2026-12-17T22:19:26Z'
+fidelity:
+  grade: D
+  reason: No size, alloy or vane count is public; the one photo (S1, credit Kairos Power) has no scale object and
+    could not be retrieved from the runner (the ORNL page returned a bot check). The model is a typical closed single-suction
+    impeller at the research row's estimated 200 mm diameter.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not named; LPBF est.)
+material: stainless steel (alloy not public; 316L density used)
+sources:
+  S1:
+    title: ORNL 3D prints key component for Kairos Power's new molten salt reactor
+    org: Oak Ridge National Laboratory (news); reposted by US DOE Office of Nuclear Energy as 'National Lab 3D Prints
+      Key Component for Kairos Power's New Molten Salt Reactor'
+    date: '2020-08-11'
+    url: https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor (DOE
+      repost https://www.energy.gov/node/4530043)
+    license: US-gov public domain
+    used_for: photo of the printed impeller (credit Kairos Power); first-build success, print in less than a day,
+      testing within days, months and thousands of dollars saved; digital manufacturing data package
+  S2:
+    title: ORNL builds novel reactor, nuclear industry benefits from technology (feature story, EurekAlert release
+      514113)
+    org: US DOE / Oak Ridge National Laboratory
+    date: '2020-05-28'
+    url: https://www.eurekalert.org/news-releases/514113 (also https://www.ornl.gov/news/ornl-builds-novel-reactor-nuclear-industry-benefits-technology)
+    license: US-gov public domain
+    used_for: closed pump impeller in a heat-exchanger loop moving molten salt; must withstand up to 600 C; next-day
+      turnaround vs a month or longer for cast-and-machine; flow paths and materials matched requirements on first
+      build
+  S3:
+    title: A Novel Impeller for the Transformational Challenge Nuclear Reactor Program
+    org: Barber-Nichols Inc. (company web page)
+    date: '2021-07-27'
+    url: https://barber-nichols.com/a-novel-impeller-for-the-transformational-challenge-nuclear-reactor-program/
+    license: copyrighted, cited only
+    used_for: impeller designed by Barber-Nichols, printed in metal by ORNL; primary salt pump developed with Kairos
+      Power since 2019 as a large-scale test demonstrator for the KP-FHR; impeller had to fit a constrained envelope
+dimensions:
+  impeller_outer_diameter:
+    value: 200
+    unit: mm
+    source: 'est.: scaled-down prototype pump; a print done in less than a day points to a small part, roughly 100-250
+      mm'
+    uncertainty: +-100
+    note: impeller outer diameter
+  eye_d:
+    value: 100
+    unit: mm
+    source: 'est.: eye about 0.5x the outlet diameter for a moderate-specific-speed closed impeller'
+    uncertainty: +-25
+    note: front-shroud eye diameter
+  outlet_width:
+    value: 16
+    unit: mm
+    source: 'est.: about 0.08x the outlet diameter'
+    uncertainty: +-6
+    note: blade height at the outlet (b2)
+  inlet_width:
+    value: 24
+    unit: mm
+    source: 'est.: about 0.12x the outlet diameter (front shroud coned toward the rim)'
+    uncertainty: +-8
+    note: blade height at the inlet (b1)
+  blade_count:
+    value: 6
+    unit: count
+    source: 'est.: typical; the count is not public (S1 photo only)'
+    uncertainty: +-2
+    note: blade count
+  blade_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: typical cast/printed blade for a 200 mm impeller'
+    uncertainty: +-1.5
+    note: blade thickness
+  shroud_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5
+    note: shroud thickness
+  hub_od:
+    value: 56
+    unit: mm
+    source: 'est.: hub around a 30 mm bore'
+    uncertainty: +-10
+    note: hub boss diameter
+  hub_len:
+    value: 20
+    unit: mm
+    source: est.
+    uncertainty: +-10
+    note: hub boss length behind the back shroud
+  bore_d:
+    value: 30
+    unit: mm
+    source: 'est.: shaft bore'
+    uncertainty: +-8
+    note: shaft bore
+  neck_h:
+    value: 14
+    unit: mm
+    source: 'est.: wear-ring neck above the eye'
+    uncertainty: +-6
+    note: eye neck height
+  neck_t:
+    value: 6
+    unit: mm
+    source: est.
+    uncertainty: +-2
+    note: eye neck wall
+  beta1:
+    value: 20.0
+    unit: deg
+    source: 'est.: typical inlet blade angle'
+    uncertainty: +-5
+    note: blade inlet angle to the tangent
+  beta2:
+    value: 25.0
+    unit: deg
+    source: 'est.: typical outlet blade angle'
+    uncertainty: +-5
+    note: blade outlet angle to the tangent
+  keyway_w:
+    value: 8
+    unit: mm
+    source: 'est.: DIN 6885 key for a 30 mm shaft'
+    uncertainty: +-2
+    note: keyway width
+  keyway_d:
+    value: 3.3
+    unit: mm
+    source: 'est.: DIN 6885 hub keyway depth for an 8 mm key'
+    uncertainty: +-0.5
+    note: keyway depth
+plausible_features:
+- 'the whole blade and shroud geometry: six backward-curved blades 4 mm thick, 20-25 deg angles'
+- eye 100 mm, outlet width 16 mm coned up to 24 mm at the inlet
+- hub, keyed 30 mm bore and wear-ring neck
+pins_down:
+- closed (shrouded) impeller of a pump that moves molten salt through a heat-exchanger loop (S2)
+- service up to 600 C (S2)
+- designed by Barber-Nichols to fit a constrained envelope, printed at ORNL (S1, S3)
+still_guessed:
+- outer diameter (200 +-100 mm)
+- every other dimension and the blade count
+- the alloy (316-family est.)
+model:
+  bbox_mm:
+  - 199.876
+  - 199.938
+  - 66.0
+  volume_mm3: 309458.1
+  valid_solid: true
+  mass_g_in_original_material: 2460.2
+  mass_g_in_AlSi10Mg: 826.3
+  stl_triangles: 4910
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1667
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.88
+      - 199.94
+      height_mm: 66.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.179
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 66.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 66.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.179
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.step
+  stl: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.stl
+  render: render.png
+section_suggestion: the whole impeller at about 0.18x on D40, or a full-size 36 mm core (hub, keyed bore, eye neck
+  and blade roots) on D40
