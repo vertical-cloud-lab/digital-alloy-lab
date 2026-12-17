@@ -1,0 +1,104 @@
+{
+ "before": {
+  "1": {
+   "title": "S1: the boxes arrive and are unpacked",
+   "length_s": 140.8,
+   "shots": 12,
+   "events": 25
+  },
+  "2": {
+   "title": "S1: the frame, from bare extrusion",
+   "length_s": 439.2,
+   "shots": 50,
+   "events": 169
+  },
+  "3": {
+   "title": "S1: the laser, the cabinet and the optics",
+   "length_s": 466.6,
+   "shots": 43,
+   "events": 154
+  },
+  "4": {
+   "title": "S2: the box closed around the beam",
+   "length_s": 345.5,
+   "shots": 33,
+   "events": 106
+  },
+  "5": {
+   "title": "FT-0: the cassette, the gas and the first tracks",
+   "length_s": 736.8,
+   "shots": 66,
+   "events": 293
+  },
+  "6": {
+   "title": "FT-1: the piston, the recoater and the first coupons",
+   "length_s": 430.6,
+   "shots": 42,
+   "events": 141
+  },
+  "7": {
+   "title": "FT-1T3: the three-bar plate",
+   "length_s": 257.2,
+   "shots": 24,
+   "events": 102
+  },
+  "8": {
+   "title": "FT-1V: the same cassette in a vacuum cube",
+   "length_s": 1158.7,
+   "shots": 94,
+   "events": 430
+  }
+ },
+ "before_min": 66.26,
+ "patched": {
+  "1": {
+   "title": "S1: the boxes arrive and are unpacked",
+   "length_s": 140.8,
+   "shots": 12,
+   "events": 25
+  },
+  "2": {
+   "title": "S1: the frame, from bare extrusion",
+   "length_s": 483.1,
+   "shots": 57,
+   "events": 175
+  },
+  "3": {
+   "title": "S1: the laser, the cabinet and the optics",
+   "length_s": 643.3,
+   "shots": 78,
+   "events": 183
+  },
+  "4": {
+   "title": "S2: the box closed around the beam",
+   "length_s": 352.9,
+   "shots": 34,
+   "events": 108
+  },
+  "5": {
+   "title": "FT-0: the cassette, the gas and the first tracks",
+   "length_s": 811.5,
+   "shots": 83,
+   "events": 304
+  },
+  "6": {
+   "title": "FT-1: the piston, the recoater and the first coupons",
+   "length_s": 506.6,
+   "shots": 59,
+   "events": 149
+  },
+  "7": {
+   "title": "FT-1T3: the three-bar plate",
+   "length_s": 257.7,
+   "shots": 24,
+   "events": 102
+  },
+  "8": {
+   "title": "FT-1V: the same cassette in a vacuum cube",
+   "length_s": 1173.9,
+   "shots": 94,
+   "events": 430
+  }
+ },
+ "patched_min": 72.83
+}

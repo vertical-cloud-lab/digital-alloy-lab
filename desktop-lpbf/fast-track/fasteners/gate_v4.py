@@ -8,6 +8,7 @@ procedures: V4_REF's (before the schedule) and the patched one.
     python gate_v4.py            # writes out/render-gate.json; exit 1 if the patched procedure has a hard failure
     python gate_v4.py --write-v4 # also v4's out/check.json, out/check.md and out/gate.json, as procedure4.py and
                                  # check_procedure.py write them, for the patched procedure (then run procedure_md.py)
+    python gate_v4.py --plan     # also anim4.py's plan of chapters 1-8 for both procedures -> out/video-plan.json
 
 v4's units must be in $FT_VIDEO/cache (default /tmp/ft-video4-v4). They are built from v4's own commit, which needs
 cadquery (about 2 min a stage):
@@ -59,6 +60,19 @@ def write_v4(ok, f):
     G.report(not any(hard.values()), hard)
 
 
+def video_plan(base, patched):
+    """How long the video gets: anim4.py's plan (every chapter, a shot held at least SHOT_MIN) for each procedure."""
+    import anim4
+    res = {}
+    for name, doc in (("before", base), ("patched", patched)):
+        anim4.procedure = lambda doc=doc: doc["steps"]
+        res[name] = {n: dict(title=v["title"], length_s=v["length_s"], shots=v["shots"], events=v["events"])
+                     for n, v in anim4.plan([1, 2, 3, 4, 5, 6, 7, 8]).items()}
+        res[name + "_min"] = round(sum(v["length_s"] for v in res[name].values()) / 60, 2)
+    (HERE / "out" / "video-plan.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print("video: %.2f -> %.2f min" % (res["before_min"], res["patched_min"]))
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     patched = yaml.safe_load(open(V4 / "procedure.yaml"))
@@ -86,6 +100,8 @@ def main(argv=None):
                          hard={k: len(v) for k, v in hard.items()}, soft={k: len(f.get(k, [])) for k in SOFT},
                          hard_items={k: v for k, v in hard.items() if v})
         print(name, out[name]["steps"], "steps:", out[name]["gate"], out[name]["hard"], out[name]["soft"])
+    if "--plan" in argv:
+        video_plan(base, patched)
     out["floats_gone"] = sorted(F["before"].get("floats", set()) - F["patched"].get("floats", set()))
     out["floats_new"] = sorted(F["patched"].get("floats", set()) - F["before"].get("floats", set()))
     out["floats_left"] = sorted(F["patched"].get("floats", set()))
