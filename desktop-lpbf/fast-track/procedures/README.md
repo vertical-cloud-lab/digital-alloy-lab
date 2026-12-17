@@ -60,6 +60,9 @@ The machine's own logs stay where they are: `ftctl`'s build log, and the downtim
 PR 473 (the fastener-level BOM, `bom-full/`) is still open, so its files aren't edited here. The tools and consumables
 the drafts need that neither parts.csv nor PR 473's lines have are rows in PR 473's line format, for it to take in:
 [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv). Each row's `area` column says which `lines/` file it belongs in.
+There are 17 rows. They come to about $1,500 for FT-1, at prices read on the vendors' own pages on 2026-12-17 for 15 of
+them; the feeler gauges and the glove bag are estimates. Two rows are at zero quantity: the glove bag and a vacuum
+oven, in case neither the lab's nor the shop's can be used.
 The remaining-gaps run (issue 495, PR 517, in progress) plans its own picks for the balance, the sieve and the vacuum
 oven: where both exist, its part numbers win, and these rows only say what the procedures need from them.
 
