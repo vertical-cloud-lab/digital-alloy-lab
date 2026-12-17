@@ -9,7 +9,10 @@ move the DED to first. It ends with seven numbered questions for students and PI
 timestamped comments and become the next pings.
 
 **It reflects the study as merged in PR 471** (`main` at `920f77c4`). The CAD and Pareto children started after
-PR 471 are changing the design in parallel; none of their work is in this cut.
+PR 471 are changing the design in parallel; none of their work is in this cut. **[`since-the-video.md`](since-the-video.md)**
+is a checked snapshot of what they had found by 07:10 UTC on 2026-12-17 that bears on the video: the fiber
+bend rule, a taller head, the laser's real power draw, a larger tilt against back reflection, and the trial's
+dates and powder. It ends with the scenes a v3 should redo.
 
 **On YouTube:** https://www.youtube.com/watch?v=R2FNKfitGIg (v2, 7:59; unlisted, a preliminary cut, subscribers
 not notified; uploaded 2026-12-17). The questions start at [6:41](https://www.youtube.com/watch?v=R2FNKfitGIg&t=401s);
@@ -60,6 +63,7 @@ redrawn from the study's numbers (each one a fact in `onscreen.py`), and the CAD
 | [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
 | [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
 | [`transcript.md`](transcript.md) | the narration as the captions show it, one paragraph per scene, each linked to its time in the video (written by `describe.py`) |
+| [`since-the-video.md`](since-the-video.md) | what the 11 child PRs had found by 07:10 UTC on 2026-12-17 that bears on the video, each number checked against the child's file or comment at the commit read, and the scenes a v3 should redo |
 | [`stale.py`](stale.py) | before a v3: re-reads every fact's quote at `origin/main` or at each open custom-ded PR's head (`--prs`) and lists the facts whose quote changed, with their scene's time. Snapshot: [`out/stale.md`](out/stale.md) |
 | [`answers.py`](answers.py) | collects the answers: reads the comments on issue 524 and PR 527 (and on both uploads when `YOUTUBE_API_KEY` is set), sorts each under its question by its number or by the question on screen at its timestamp (rounded down, as viewers see times), lists everything else as unsorted so nothing is dropped, and drafts a comment for each ping issue the question feeds. Quote-replies, bots and the channel's own comments don't count. Writes `/tmp/cuv/answers.md`; posts nothing. `--selftest` checks the sorting offline (39 cases) |
 | [`contact-sheet.jpg`](contact-sheet.jpg), [`sheet.py`](sheet.py) | one frame from the middle of each scene of the uploaded cut, with its time and title, to see the whole video at a glance |
