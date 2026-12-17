@@ -1,5 +1,5 @@
 {
- "made": "2026-12-17 03:58 UTC",
+ "made": "2026-12-17 04:07 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -22721,11 +22721,16 @@
      35.0
     ]
    ],
-   "tol": [],
-   "notes": [],
+   "tol": [
+    "wedge angle +-0.2 deg (1.42, 2.87 and 2.48): 0.2 deg puts the sensor's edge 11 um out of focus, inside the +-12 um depth of focus (estimate)"
+   ],
+   "notes": [
+    "the solid drawn is the box's wedge (2.87 deg); the T3 (1.42) and cube (2.48) wedges differ only in the face's angle: mark each wedge with its angle"
+   ],
    "changes": [
     "new in v2 (ft_model MK-20): the Scheimpflug angles from camera_geometry",
-    "FT-1T3: three wedges: 1.42 deg (8 mm lens on the T3 plate, FT-1), 2.87 deg (16 mm lens in the box: FT-0 and the \u00d840 and \u00d825 swaps) and 2.48 deg (cube, 25 mm). One batch in FT-0: the lathe work is shared, so the T3 wedge is made with the others"
+    "FT-1T3: three wedges: 1.42 deg (8 mm lens on the T3 plate, FT-1), 2.87 deg (16 mm lens in the box: FT-0 and the \u00d840 and \u00d825 swaps) and 2.48 deg (cube, 25 mm). One batch in FT-0: the lathe work is shared, so the T3 wedge is made with the others",
+    "issue 486 (settled): make the three wedges at camera_geometry's 1.42, 2.87 and 2.48 deg, +-0.2; printed/README.md and flat/flat_a.py had kept 1.67, 3.39 and 2.34 from before the 7f43d8c9 merge and now quote these"
    ],
    "finish": "black anodise (outside service), or black-out paint",
    "sheet": null,
