@@ -11,6 +11,10 @@
   python -m ftctl simulate --layers 5 --laser ylr-300-ac   # a simulated build with a laser preset
   python -m ftctl envelope --signer "NAME" --out env.json   # a starting closed-loop envelope: the recipe +- 10 %
   python -m ftctl simulate --layers 20 --envelope env.json  # the recipe checked against it before every layer
+  python -m ftctl simulate --layers 8 --hold --resume-after 300 --fault lid_open@layer3   # held, cleared, resumed
+  python -m ftctl simulate --layers 8 --ups --fault power_cut@layer3     # the UPS's on-battery contact: POWER_LOST
+  python -m ftctl resume --out /tmp/ft-control/sim --name build   # a held build: ask it to resume; an ended one:
+                                                                  # take it up again from its state file (issue 490)
 
 Run from desktop-lpbf/fast-track/control (or put that folder on PYTHONPATH).
 """
@@ -48,6 +52,32 @@ FAULTS = {
               lambda w: setattr(w, "dryer_spent", True)),
     "suction": ("a hose off on the blower's suction side: the blower pumps room air in, O2_HIGH (--loop)",
                 lambda w: setattr(w, "suction_open", True)),
+    # issue 490
+    "tube_off": ("the beam tube taken off (its switch)", lambda w: setattr(w, "tube_closed", False)),
+    "key_off": ("the key turned off", lambda w: setattr(w, "key_on", False)),
+    "water": ("the loop's flow lost (a flow switch opens K6)", lambda w: setattr(w, "water_ok", False)),
+    "leak": ("water in the drip tray: the leak detector opens K6 and drops the pump", lambda w: setattr(w, "leak", True)),
+    "loop_warm": ("the loop's supply at 26 C (the loop SOLO's high alarm)", lambda w: setattr(w, "loop_supply_C", 26.0)),
+    "humid": ("the room at 95 % RH: its dew point over the loop's supply",
+              lambda w: (setattr(w, "room_rh_pct", 95.0), setattr(w, "loop_supply_C", 20.6))),
+    "power_cut": ("the mains off (with --ups: the controls on the UPS)", lambda w: setattr(w, "mains", False)),
+    "piston_drag": ("the piston's drag up to 70 N (fines in the gap)", lambda w: setattr(w.axes["piston"], "load_N", 70.0)),
+    "piston_jam": ("the piston's drag up to 95 N", lambda w: setattr(w.axes["piston"], "load_N", 95.0)),
+    "blade_hit": ("the blade hits a part on its next stroke (+12 N)",
+                  lambda w: setattr(w.axes["recoater"], "bump_next_N", 12.0)),
+    "spread_bump": ("the next spread's frame shows a bump", lambda w: setattr(w, "spread_defect", ("bump", 1))),
+    "spread_bare": ("the next two spreads' frames show a bare patch", lambda w: setattr(w, "spread_defect", ("bare", 2))),
+}
+# What the simulated operator undoes before a resume (simulate --hold --resume-after S)
+CLEAR = {
+    "lid_open": lambda w: setattr(w, "lid_closed", True), "estop": lambda w: setattr(w, "estop_ok", True),
+    "tube_off": lambda w: setattr(w, "tube_closed", True), "key_off": lambda w: setattr(w, "key_on", True),
+    "water": lambda w: setattr(w, "water_ok", True), "leak": lambda w: setattr(w, "leak", False),
+    "loop_warm": lambda w: setattr(w, "loop_supply_C", 22.0), "o2_leak": lambda w: setattr(w, "extra_leak_Lpm", 0.0),
+    "humid": lambda w: setattr(w, "room_rh_pct", 45.0), "power_cut": lambda w: setattr(w, "mains", True),
+    "piston_jam": lambda w: setattr(w.axes["piston"], "load_N", 23.0),
+    "piston_drag": lambda w: setattr(w.axes["piston"], "load_N", 23.0),
+    "back_reflection": lambda w: setattr(w, "laser_bits", 0),
 }
 
 
@@ -77,6 +107,10 @@ def cmd_simulate(a):
     print(f"scan field {cfg.scan_field.describe()}; vibrator pulse {cfg.motion.dose_s} s")
     if a.no_vent:
         cfg.vent_after_build = False
+    if getattr(a, "hold", False):                  # issue 490: hold and resume (off by default)
+        cfg.hold.enabled = True
+    if getattr(a, "ups", False):
+        cfg.ups.fitted = True
     prog = load_program(a.program)
     if getattr(a, "laser", None):
         from .lasers import power_check
@@ -93,8 +127,10 @@ def cmd_simulate(a):
     if a.height:
         a.layers = int(round(a.height / prog.layer_mm))
     layers = list(range(min(a.layers or n, n)))
+    if getattr(a, "first_layer", None) is not None:       # resume: what the state file left
+        layers = [k for k in layers if k >= a.first_layer] if not getattr(a, "layer_list", None) else a.layer_list
     clock = SimClock(speed=a.speed)
-    m = make_sim_machine(cfg, clock, prog.timing(), seed=a.seed)
+    m = make_sim_machine(cfg, clock, prog.timing(), seed=a.seed, recorder=getattr(a, "recorder", False))
     out = pathlib.Path(a.out)
     log = BuildLog(out, clock, a.name)
     env = None
@@ -113,12 +149,61 @@ def cmd_simulate(a):
         else:
             m.world.at(float(when or 0), fn)
         print(f"fault scheduled: {desc} at {when}")
+    if getattr(a, "resume_after", None) is not None:
+        names = [spec.partition("@")[0] for spec in a.fault or []]
+
+        def resume():
+            for n in names:
+                if n in CLEAR:
+                    CLEAR[n](m.world)
+            m.world.press_pump_start()
+            sup.request_resume()
+
+        m.world.resume_hooks.append(resume)
+        m.world.auto_resume_s = a.resume_after
     wall = time.time()
-    summ = sup.run(layers, startup=not a.no_startup, finish=not a.no_finish)
+    summ = sup.run(layers, startup=not a.no_startup, finish=not a.no_finish,
+                   resume_layer=getattr(a, "resume_layer", None))
     wall = time.time() - wall
     summ["wall_clock_s"] = round(wall, 2)
     print(json.dumps(summ, indent=1, default=str))
     return 0 if summ["result"] == "complete" else 2
+
+
+def cmd_resume(a):
+    """Issue 490. A build that is held (its state file says 'held'): write 'resume' (or 'stop') to its request file,
+    which the running supervisor reads in its hold. A build that ended mid-way ('ended'): take it up again from the
+    layer it was on, in a new run named <name>-r<N> (here in the simulation; on the machine the same
+    Supervisor.run(layers, resume_layer=k))."""
+    out = pathlib.Path(a.out)
+    sp = out / f"{a.name}-state.json"
+    if not sp.exists():
+        print(f"no state file {sp}", file=sys.stderr)
+        return 2
+    st = json.loads(sp.read_text())
+    status = st.get("status")
+    if status == "held":
+        (out / f"{a.name}-request").write_text("stop\n" if a.stop else "resume\n")
+        print(f"asked the supervisor holding layer {st['next_layer']} to {'stop' if a.stop else 'resume'}; it "
+              "purges, heats and homes, then asks for SAFETY RESET and LASER START at the machine")
+        return 0
+    if status != "ended" or st.get("next_layer") is None:
+        print(f"the build's state is '{status}': nothing to resume")
+        return 0
+    if a.stop:
+        print("the build has already ended")
+        return 0
+    k = int(st["next_layer"])
+    n = 1
+    while (out / f"{a.name}-r{n}-state.json").exists():
+        n += 1
+    src = pathlib.Path(str(st.get("program", "")))
+    a.program = a.program or (str(src) if src.suffix == ".npz" and src.exists() else "synthetic")
+    a.name, a.layers, a.height = f"{a.name}-r{n}", max(st["layers"]) + 1, 0.0
+    a.first_layer, a.layer_list, a.resume_layer = k, [int(x) for x in st["layers"]], k
+    print(f"taking up {sp.name} at layer {k} ({len(st['layers'])} layers left; fault "
+          f"{(st.get('fault') or {}).get('code')}) as {a.name}")
+    return cmd_simulate(a)
 
 
 def cmd_envelope(a):
@@ -184,6 +269,14 @@ def cmd_lasers(a):
     print(report())
 
 
+def _hold_args(s):
+    s.add_argument("--hold", action="store_true", help="hold and resume on (issue 490; Config.hold, off by default)")
+    s.add_argument("--resume-after", type=float, default=None,
+                   help="the simulated operator clears the injected faults and resumes this many s into each hold")
+    s.add_argument("--ups", action="store_true", help="the controls on a UPS: its on-battery contact is POWER_LOST")
+    s.add_argument("--recorder", action="store_true", help="the simulated PicoScope: <name>-scope.h5")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="ftctl")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -212,7 +305,19 @@ def main(argv=None):
                    help="closed-loop mode 0-2 (needs --envelope; no planner here)")
     s.add_argument("--laser", default=None,
                    help="a laser preset from ftctl.lasers (e.g. ylr-300-ac); default: config.Laser (YLR-400-SM-EOS)")
+    _hold_args(s)
     s.set_defaults(fn=cmd_simulate)
+    rs = sub.add_parser("resume", help="ask a held build to resume (or stop), or take an ended one up again")
+    rs.add_argument("--out", default="/tmp/ft-control/sim")
+    rs.add_argument("--name", default="build")
+    rs.add_argument("--stop", action="store_true", help="end a held build instead")
+    rs.add_argument("--program", default=None, help="the build's NPZ (default: the one in the state file)")
+    for k, v in dict(state="FT-1", bed=None, speed=0.0, seed=1, no_startup=False, no_finish=True, no_vent=False,
+                     loop=False, low_between_scans=False, fault=None, envelope=None, envelope_sha256=None, mode=0,
+                     laser=None).items():
+        rs.set_defaults(**{k: v})
+    _hold_args(rs)
+    rs.set_defaults(fn=cmd_resume)
     e = sub.add_parser("envelope", help="write a starting closed-loop envelope from the recipe")
     e.add_argument("--program", default=None)
     e.add_argument("--signer", required=True, help="the person who sets the envelope")

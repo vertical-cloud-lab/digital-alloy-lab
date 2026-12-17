@@ -220,3 +220,17 @@ def test_state_file_follows_the_build(rig):
     r.run(3, finish=False)
     st = json.loads(r.sup.state_path.read_text())
     assert st["status"] == "done" and st["layers"] == [] and st["layers_done"] == 3
+
+
+def test_command_line_hold_end_and_resume(tmp_path, capsys):
+    from ftctl.__main__ import main
+    out = str(tmp_path)
+    assert main(["simulate", "--layers", "5", "--program", "synthetic", "--hold", "--resume-after", "200",
+                 "--fault", "lid_open@layer2", "--out", out, "--no-finish"]) == 0
+    assert main(["simulate", "--layers", "5", "--program", "synthetic", "--fault", "estop@layer2", "--out", out,
+                 "--name", "b2", "--no-finish"]) == 2
+    assert json.loads((tmp_path / "b2-state.json").read_text())["next_layer"] == 2
+    assert main(["resume", "--out", out, "--name", "b2"]) == 0
+    st = json.loads((tmp_path / "b2-r1-state.json").read_text())
+    assert st["status"] == "done" and st["layers_done"] == 3
+    assert main(["resume", "--out", out, "--name", "b2-r1"]) == 0          # done: nothing to resume
