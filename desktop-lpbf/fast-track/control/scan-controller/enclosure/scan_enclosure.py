@@ -414,7 +414,7 @@ def build_box(p, op, labels=True):
         lid_ = engrave(lid_, "FT-1 SCAN CONTROLLER", 7.0, (0, 20.0, z), (1, 0, 0), (0, 0, 1))
         lid_ = engrave(lid_, "XY2-100   |   LASER GATE + 0-10 V   |   STATUS IN", 4.0, (0, 6.0, z), (1, 0, 0),
                        (0, 0, 1))
-        lid_ = engrave(lid_, "24 V DC, 2.2 W max", 4.0, (0, -6.0, z), (1, 0, 0), (0, 0, 1))
+        lid_ = engrave(lid_, "24 V DC, 4 W max", 4.0, (0, -6.0, z), (1, 0, 0), (0, 0, 1))
         lid_ = engrave(lid_, "BYU Vertical Cloud Lab  -  digital-alloy-lab issue 551", 3.2, (0, -20.0, z), (1, 0, 0),
                        (0, 0, 1))
         lid_ = engrave(lid_, "CONNECTORS THIS SIDE", 3.2, (0, -44.0, z), (1, 0, 0), (0, 0, 1))

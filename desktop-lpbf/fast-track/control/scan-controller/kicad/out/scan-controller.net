@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/control/scan-controller/kicad/scan-controller.kicad_sch")
-    (date "2026-12-17T08:59:17+0000")
+    (date "2026-12-17T10:11:43+0000")
     (tool "Eeschema 9.0.8+dfsg-1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -5116,6 +5116,7 @@
       (node (ref "U31") (pin "1") (pinfunction "VDD1") (pintype "power_in"))
       (node (ref "U32") (pin "1") (pinfunction "VCC1") (pintype "power_in"))
       (node (ref "U50") (pin "5") (pinfunction "VCC") (pintype "power_in"))
+      (node (ref "U51") (pin "2") (pinfunction "B") (pintype "input"))
       (node (ref "U51") (pin "8") (pinfunction "VCC") (pintype "power_in"))
       (node (ref "U52") (pin "8") (pinfunction "VCC") (pintype "power_in"))
       (node (ref "U53") (pin "8") (pinfunction "VCC") (pintype "power_in"))
@@ -5518,7 +5519,6 @@
       (node (ref "U43") (pin "3") (pintype "passive"))
       (node (ref "U44") (pin "3") (pintype "passive"))
       (node (ref "U50") (pin "3") (pinfunction "GND") (pintype "power_in"))
-      (node (ref "U51") (pin "1") (pinfunction "~{A}") (pintype "input"))
       (node (ref "U51") (pin "4") (pinfunction "GND") (pintype "power_in"))
       (node (ref "U52") (pin "1") (pinfunction "~{A}") (pintype "input"))
       (node (ref "U52") (pin "4") (pinfunction "GND") (pintype "power_in"))
@@ -5651,7 +5651,7 @@
       (node (ref "A1") (pin "34") (pinfunction "GPIO28_ADC2") (pintype "bidirectional"))
       (node (ref "R54") (pin "2") (pintype "passive"))
       (node (ref "U44") (pin "4") (pintype "passive"))
-      (node (ref "U51") (pin "2") (pinfunction "B") (pintype "input")))
+      (node (ref "U51") (pin "1") (pinfunction "~{A}") (pintype "input")))
     (net (code "78") (name "LASER_PG") (class "Default")
       (node (ref "A1") (pin "16") (pinfunction "GPIO12") (pintype "bidirectional"))
       (node (ref "U23") (pin "6") (pinfunction "VOD") (pintype "output")))

@@ -377,9 +377,11 @@ add("U50", "74LVC1G02", "74xGxx:74LVC1G02", "Package_TO_SOT_SMD:SOT-23-5",
     note="P1_OK = NOT IN1 AND NOT IN2 (both optos lit: O2 OK and valve open)", pos=(66.0, 31.0, 0))
 C("C65", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")
 add("U51", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-    {"1": "GND", "2": "IN4", "3": "WD_CLR", "4": "GND", "5": "P2_OK", "6": "HBP_C", "7": "HBP_RC", "8": "+3V3"},
+    {"1": "IN4", "2": "+3V3", "3": "WD_CLR", "4": "GND", "5": "P2_OK", "6": "HBP_C", "7": "HBP_RC", "8": "+3V3"},
     "LOGIC", "PERMIT", lcsc="C77273", mpn="74LVC1G123DC,125",
-    note="P2: host heartbeat one-shot, tw ~250 ms; a line stuck high or low drops P2_OK", pos=(74.0, 31.0, 0))
+    note="P2: host heartbeat one-shot on IN4's falling edge (A), B tied high, tw ~250 ms; a line stuck high or low "
+         "drops P2_OK. IN4 idles high with no host, so WD_CLR rising at power-up can't fire it (was A = GND, B = IN4: "
+         "true for 250 ms after power-up, sim/spice/permit.py)", pos=(74.0, 31.0, 0))
 R("R60", "249k 1%", "+3V3", "HBP_RC", "LOGIC", "PERMIT")
 C("C60", "1uF 50V X7R", "HBP_C", "HBP_RC", "LOGIC", "PERMIT", size="1206")
 C("C66", "100nF", "+3V3", "GND", "LOGIC", "PERMIT")

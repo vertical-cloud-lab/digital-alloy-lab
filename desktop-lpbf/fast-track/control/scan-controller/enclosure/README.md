@@ -16,8 +16,10 @@ Why it wins:
   - Plane wave at 2 MHz, the XY2-100 clock: 53 dB with the lid on its six screws, 59 dB with a conductive gasket in
     the lid.
   - Magnetic: 34 dB at 2 MHz and 32 dB at 20 kHz, but only 0.2 dB at 60 Hz, like any thin non-magnetic box.
-  - At P3 the fields model leaves every circuit at least 66 dB below its threshold even with no box (simulated), so
-    the box's main job is a clean ground for the cable shields.
+  - At P3, magnetic pickup leaves every board net at least 88 dB under its threshold even with no box (simulated).
+    What the box is for is the electric field of a fast burst on a nearby mains cord. It lifts the tightest net, the
+    0-10 V stage's input, from 11 dB of margin to 32 dB, and the other critical nets to 55 dB or more (model,
+    [`../sim/fields/`](../sim/fields/)). Its other job is a clean ground for the cable shields.
 - **Cost: $97.93 for all the enclosure's parts** (BOM in section 5): $77.44 of it read live from distributors
   (quoted, 2026-12-17) and $20.49 estimated. The box itself is $27.07 (quoted, Newark). Machining (2-3 h by hand,
   est.) and bending the hood (1.5 h, est.) are shop time and not priced.
@@ -162,7 +164,7 @@ The numbers are in [`out/enclosure.json`](out/enclosure.json) under `fit_checks`
 
 **Labels (model).** All are engraved 0.4 mm deep:
 
-- lid: "FT-1 SCAN CONTROLLER", "XY2-100 | LASER GATE + 0-10 V | STATUS IN", "24 V DC, 2.2 W max", the lab and the
+- lid: "FT-1 SCAN CONTROLLER", "XY2-100 | LASER GATE + 0-10 V | STATUS IN", "24 V DC, 4 W max", the lab and the
   issue, and "CONNECTORS THIS SIDE";
 - front wall: "XY2-100 HEAD" over the DB-25, and "PE" over the stud (plus a protective-earth symbol label, BOM);
 - right end: "USB";

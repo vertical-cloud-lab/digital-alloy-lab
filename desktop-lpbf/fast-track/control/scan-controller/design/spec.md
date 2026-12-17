@@ -101,7 +101,7 @@ chain or the interlocks passes through it, and it doesn't count in PR 500's perf
 | Permit | Input | Logic | True when |
 |---|---|---|---|
 | P1, O₂ | IN1: the Series 3000 trace analyzer's alarm relay, fail-safe (energized below the set point), switching 24 V into the EL357N; IN2: the TRACE_SAMPLE valve's coil (24 V when open) | U50 74LVC1G02: P1_OK = NOT IN1 AND NOT IN2 (the optos pull IN1/IN2 low when lit) | O₂ is under the trip **and** the sample valve is open (a cell sealed in argon reads low, so the valve is ANDed in). A cut wire or a dead analyzer reads "not OK" |
-| P2, host | IN4: a heartbeat from the host's control program (a USB GPIO adapter on the Pi, 3.3-5 V logic, 10 Hz or more), through a 470 Ω input and an EL357N | U51 74LVC1G123 retriggered by IN4's edges: R60 249 kΩ, C60 1 µF → **tw ≈ 250 ms** | the host program is alive; a line stuck high or low drops P2 after ~250 ms |
+| P2, host | IN4: a heartbeat from the host's control program (a USB GPIO adapter on the Pi, 3.3-5 V logic, **20 Hz or more**, so one missed beat can't drop P2), through a 470 Ω input and an EL357N | U51 74LVC1G123 retriggered by IN4's falling edges on A, with B tied to +3V3: R60 249 kΩ, C60 1 µF → **tw ≈ 250 ms**. IN4 idles high with no host, so the CLR edge at power-up can't fire it (with A grounded and IN4 on B, as first drawn, P2 read true for 250 ms after power-up with no host: `../sim/spice/`) | the host program is alive; a line stuck high or low drops P2 after ~250 ms |
 | P3, dwell | the gate itself (GATE_DRV = GATE_REQ AND ARM) | U52 74LVC1G123, B and CLR both on GATE_DRV: a window that opens on each rising edge and closes when the gate falls. R61 100 kΩ, C61 1 µF → **T_max ≈ 100 ms** (Ø40 bed; no good program holds the gate past 50.2 ms); JP2 adds C62 3.3 µF → **≈ 430 ms** (the T3 bars' contours run 293 ms) | the gate has been high for less than T_max without a break |
 
 - **The latch.** U55 (74LVC1G11): PERMITS_OK = P1_OK AND P2_OK AND no dwell fault. PERMITS_OK drives both D and CLR of
@@ -140,6 +140,9 @@ high, so no inversion is needed; a laser with an active-low gate would need a di
   fraction), so a per-vector ramp costs one record instead of one POWER record per segment. Its endpoints are checked
   against the ceiling at LIST_END like any POWER code.
 - **FW-12:** report PERMIT drops (which permit, from GP0, GP20, IN1, IN2) with the list's report.
+- **Pad drive:** leave GP2-GP6 (the XY2-100 lines, about 140 mm each on the board, measured) at the SDK's default
+  4 mA, slow slew. At 12 mA fast slew they overshoot by 1.1 V, past U31's input rating (simulated,
+  `../sim/si/`); at the default they are clean.
 
 ## 4. LASER domain (isolated)
 
@@ -150,7 +153,7 @@ high, so no inversion is needed; a laser with an active-low gate would need a di
 | U23 | CA-IS3742LW (C4944981, pin-compatible with ADuM1401) | 3 forward + 1 reverse, default-low outputs | SCLK, MOSI, /SYNC forward; LASER_PG back |
 | U24 | DAC8551IADGKR (C524800) | 16-bit, power-on reset to zero scale | |
 | U25 | REF3025AIDBZR (C11334) | 2.500 V ±0.2 % | DAC reference |
-| R10 | 1.00 kΩ | DAC out → op-amp + input | the clamp pulls this node |
+| R10, C43 | 1.00 kΩ, 1 nF C0G | DAC out → op-amp + input, a 1 µs filter (R26 and C43 on the board) | the clamp pulls this node |
 | Q1 | 2N7002 (C8545) | analog clamp | gate = /ARM; **on** (input at 0 V) unless armed |
 | U26 | OPA197IDR (C79274) | 36 V RRIO, 10 MHz, 20 V/µs | non-inverting gain 4: Rf 30.1 k, Rg 10.0 k (0.1 %) → 0-10 V |
 | R11, D10 | 49.9 Ω, SMAJ12A (C113957) | | output protection |
@@ -193,7 +196,7 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
 | IN1 | O₂ OK: the trace analyzer's alarm relay contact (energized below the set point) switching 24 V | 4.7 kΩ 1206 + green LED (~4 mA at 24 V) | permit P1 |
 | IN2 | TRACE_SAMPLE valve coil sense (24 V across the coil when open; wire FIN2 to the coil's switched + side) | 4.7 kΩ + LED | permit P1 |
 | IN3 | SAFETY_OK: the G9SE chain's auxiliary output (FW-10: stops the list, refuses ARM) | 4.7 kΩ + LED | firmware only |
-| IN4 | host heartbeat, 3.3-5 V logic, ≥ 10 Hz (from a USB GPIO adapter on the Pi; its ground on 0V_F) | **470 Ω, no series LED** (3.3 V: ~4.5 mA; 5 V: ~8 mA) | permit P2 |
+| IN4 | host heartbeat, 3.3-5 V logic, ≥ 20 Hz (from a USB GPIO adapter on the Pi; its ground on 0V_F) | **470 Ω, no series LED** (3.3 V: ~4.5 mA; 5 V: ~8 mA) | permit P2 |
 
 ## 7. Other
 
@@ -208,6 +211,16 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
   standoffs). GND_H to chassis through 1 MΩ ∥ 4.7 nF (1 kV) next to the DB-25 (bleeds static, gives HF common-mode
   current a short path). GND to chassis through 0 Ω at the 24 V entry (fitted; a 1 MΩ ∥ 10 nF option). GND_L has no
   chassis tie on the board: the laser's cable shield bonds at the gland.
+- **Rev A1 change (from `../sim/si/`): add a GND_L chassis tie.** With none, a fast common-mode step on the laser
+  cable lands 91 % across the LOGIC-LASER barrier, against 0.5 % on the HEAD side, which has C32 (simulated). At
+  5 kV/µs that is 4.5 kV/µs across the 6N137s, whose CMTI is 5 kV/µs minimum (data sheet). Laser emission is not at
+  risk: a glitch lasts tens of ns, and the laser needs 20 µs (data sheet). For this board, solder a 4.7 nF 1 kV
+  capacitor ∥ 1 MΩ from J3's `GND_L` pin to the hood's ground stud. Rev A1 puts the same pair on the board next
+  to J3, like C32 by the DB-25, which cuts the step to 0.5 % (simulated). EL2611 optocouplers (10 kV/µs minimum,
+  data sheet) fit the same footprint and help too.
+- **Rev A1 change: move `WD_HB` off B.Cu.** It runs 66 mm on B.Cu under `XY_STATUS`, `XY_Z` and `ARM` (measured). Its
+  worst pickup is 197 mV against the 2.0 V a false edge into U12 would need (simulated, data sheet), so it can't
+  keep the watchdog alive, but it is the noisiest of the safety nets. Route it on In2.Cu or F.Cu.
 
 ## 8. Board
 
@@ -218,8 +231,12 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
 - **One field connector edge** (the bottom, y = 100 mm in KiCad), left to right: DB-25 (HEAD), the boss notch (the
   HEAD-LASER barrier runs through it), J3 (LASER), J4 (FIELD), J1 (24 V). The field cables all enter on one side, so
   their currents don't cross the board. The Pico 2's USB (to the Pi, LOGIC ground only) leaves by the right-hand edge.
-- **Isolation gaps** ≥ 3.5 mm on every layer between domains (functional isolation, SELV everywhere; the modules
-  and isolators set the rating: 1.5 kVDC modules, 5 kVrms isolators).
+- **Isolation gaps** ≥ 3.5 mm on every layer between domains, except at the two DC-DC modules' own pins
+  (functional isolation, SELV everywhere; the modules and isolators set the rating: 1.5 kVDC modules, 5 kVrms
+  isolators). PS1 and PS2 are SIP-4 parts at 2.54 mm pitch, so pin 2 (`+5V`) and pin 3 (`GND_H` or `GND_L`) sit
+  0.95 mm apart on every layer (measured, `../sim/si/`). That is enough for SELV: IPC-2221B Table 6-1 asks 0.8 mm
+  between uncoated terminations up to 300 V (published). A 1.5 kVDC hipot of the board would test those 0.95 mm of
+  surface rather than the module; a milled slot between pins 2 and 3 would restore the creepage if it ever matters.
 
 ## 9. Power dissipation for the thermal model (estimates)
 
@@ -236,3 +253,13 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
 | Pico 2 (RP2350 at 150 MHz) | 0.15 W | 0.25 W |
 | LEDs, optos, resistors | 0.10 W | 0.15 W |
 | **Total** | **~1.5 W** | **~2.2 W** |
+
+**Superseded by the thermal model's load model** (`../sim/thermal/power_model.py`, estimate): **2.23 W typical,
+3.14 W max without the W5500 and 4.00 W with it**; J1 draws 2.11, 2.92 and 3.76 W from the 24 V supply. This table
+leaves out three things:
+- the three 4.7 kΩ status-input resistors, 0.28 W at 24 V and 0.42 W at 28.8 V;
+- the 78L05's real drop: the unregulated B0512S sits at about 12.4-12.7 V, so it burns 0.31-0.41 W;
+- the W5500 option, 0.86 W with the buck's share.
+
+The thermal results in `../sim/thermal/` use the new numbers. Rev A1 could put a dropping resistor ahead of the
+78L05 to take heat out of the LASER corner.
