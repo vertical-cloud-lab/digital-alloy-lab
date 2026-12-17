@@ -1,25 +1,802 @@
 # FT-1 commissioning pass marks (issue 489)
 
-Work in progress. This folder sets the pass marks that chapter 6 of the every-step video
-([`../video/every-step/GAPS.md`](../video/every-step/GAPS.md), chapter 6) shows as gaps, each with its source or
-reasoning, and the checks that `ftctl` runs for them (`../control/ftctl/commission.py`).
+Chapter 6 of the every-step video ([`../video/every-step/GAPS.md`](../video/every-step/GAPS.md), video
+https://youtu.be/fHOmK-BAYaE) shows the commissioning steps whose pass mark or method was never written down. This
+folder sets them, in ladder order. Each check gives the procedure, the pass mark, what a failure means, and the basis.
+Every number carries a label:
 
-The checks, in the order the ladder meets them:
+- **(source):** read from a datasheet, a standard, a paper or one of this repo's sourced rows;
+- **(model):** computed by [`marks.py`](marks.py) ([`out/marks.md`](out/marks.md)) or by a model elsewhere in the repo;
+- **(estimate):** judgment. Replace it when a measurement comes in.
 
-1. S1: the field's size and distortion under the guide laser
-2. S2: protective-earth bond resistance
-3. S2: opening each 75 °C thermostat for the dead test
-4. S2: the calorimetric power check (power tolerance, probe agreement at a 0.3-2.9 K rise)
-5. S2: the power ladder's setpoint steps and hold times (and the heaters' first staged heat)
-6. S2: the laser's step responses
-7. S2: the burned grid and its acceptance error
-8. S2 and every build: the galvo drift that fails a build
-9. FT-0: the trace O2 cell's response time and sample flow
-10. FT-0: measuring the cross-flow over the Ø40 plate
-11. FT-0: thermocouple calibration and polarity
-12. FT-0: proving the 240 °C cutout without overheating the plate
-13. FT-0: the cover slide's transmission loss that retires it
-14. Rung 1: a numeric acceptance for the bare-plate tracks, and sectioning and measuring them
-15. Between rungs 3 and 4: the single-layer pad program and its pass mark
-16. FT-1: the milligram balance for the dose calibration
-17. Rung 4: the coupons' acceptance test
+Where the pass marks live:
+
+- **Runs and scoring in `ftctl`:** the functions added to [`../control/ftctl/commission.py`](../control/ftctl/commission.py)
+  are named in each check. The existing functions are unchanged. Tests:
+  [`../control/tests/test_commission_marks.py`](../control/tests/test_commission_marks.py).
+- **The fast-track README:** its commissioning list (§3.11) points here.
+- **BOM:** [`bom-rows.csv`](bom-rows.csv) holds the balance and its density kit as rows in PR 473's `bom-full/lines/`
+  format, for PR 473 to take in. It hadn't merged when this was written.
+
+## Summary
+
+| # | Stage | Check (video beat) | Pass mark | Basis | `ftctl` |
+|---|---|---|---|---|---|
+| 1 | S1 | [Guide-laser field](#1-s1-the-guide-laser-field-60018) (6.0018) | axes as configured; ±20 mm square within ±2 % in scale; every point of a 5 × 5 grid within ±0.5 mm of its best fit; lens axis within ±2 mm of (0, −30) | hurrySCAN 25 gain and offset (source) at f = 254.4 (model); reading ±0.25 mm (estimate) | `field_fit`, `grid_points` |
+| 2 | S2 | [Protective-earth bonds](#2-s2-protective-earth-bonds-60021) (6.0021) | ≤ 0.1 Ω from the PE bar to every bonded part, 4-wire at ≥ 0.2 A | IEC 61010-1 via test-equipment vendors (source); the electrician's NFPA 79 review governs | `bond_check` |
+| 3 | S2 | [Opening each 75 °C thermostat](#3-s2-opening-each-75-c-thermostat-60024) (6.0024) | bench: opens at 70–80 °C; in place: SAFETY_OK drops before 80 °C, stays down until reset | 67L075 75 ± 5 °C (source) | `thermostat_bench_check`, `thermostat_proof_test` |
+| 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `calorimetric_power`, `zero_check` |
+| 5 | S2 | [Power ladder's steps and holds](#5-s2-the-power-ladders-steps-and-holds-60033) (6.0033) | 10 → 100 % in 10 % steps, then 75, 50, 25 %; hold ≥ max(120 s, 5τ + 60 s), mean of the last 60 s; table monotone | thermal time constant measured at the first step (model); 2 % repeat band (estimate) | `power_ladder`, `ladder_table` |
+| 6 | S2 | [Laser step responses](#6-s2-the-lasers-step-responses-60034) (6.0034) | gate: 10–90 % ≤ 20 µs and ≥ 90 % modulation at 50 kHz; analog: 10–90 % ≤ 100 µs | IPG's 24-pin guide (source, `control/README.md` §5) | `step_response` |
+| 7 | S2 | [Burned grid](#7-s2-the-burned-grid-and-its-acceptance-60043) (6.0043) | 9 × 9 crosses at 5 mm over ±20 mm (5 inside the keep-out left out); after correction, a half-pitch check grid within ±50 µm, RMS ≤ 25 µm | correXion pro's 20 µm at f = 163 → 31 µm here (source, model); half the 0.10 mm hatch (estimate) | `burned_grid_layer`, `field_fit`, `lens_axis_action` |
+| 8 | S2 on | [Drift that fails a build](#8-the-drift-that-fails-a-build-60044) (6.0044) | ≤ 0.15 mm passes; 0.15–0.5 mm: build stands, head checked; > 0.5 mm: build fails, head out of service | 0.6 mrad in 8 h (source) = 0.15 mm (model); half the 1 mm between the 15 mm keep-out and the 14 mm large-return radius (source, model) | `drift_check` |
+| 9 | FT-0 | [Trace O₂ response and sample flow](#9-ft-0-the-trace-o-cells-response-and-sample-flow-60051) (6.0051) | system t90 ≤ 30 s both ways; sample flow 0.5–1.0 L/min at the box's +5 mbar | Series 3000: < 10 s cell, 1–2 SCFH (source); ftctl's 90 s settle is 3 × t90 (source, estimate) | `o2_step_response` |
+| 10 | FT-0 | [Cross-flow over the Ø40](#10-ft-0-the-cross-flow-over-the-ø40-60057) (6.0057) | mean at 3 mm within 1.75–3.25 m/s (±30 % of the CFD's 2.50); no point under 60 % of the mean; 10 min blow test moves no powder | CFD (model); ±30 % (estimate); the coupled model's open cohesion question (model) | `crossflow_check` |
+| 11 | FT-0 | [Thermocouple calibration and polarity](#11-ft-0-thermocouple-calibration-and-polarity-60058) (6.0058) | each probe within its ASTM E230 class at 0 °C and at the local boiling point (95.3 °C at 85.6 kPa); warm-tip test moves only its own channel the right way; open lead → TC_OPEN; at 200 °C plate, block and limit within ±5 K | ASTM E230, E563 (source); Antoine (source, model) | `thermocouple_check`, `boiling_point_C` |
+| 12 | FT-0 | [Proving the 240 °C cutout](#12-ft-0-proving-the-240-c-cutout-60059) (6.0059) | CN708 set to 100 °C trips K2 at 100 ± 5 °C on its own probe, latches, needs a manual reset; ftctl's soft limit trips when lowered; 240 °C restored and read back by a second person | the CN708's own setpoint (source); never above 120 °C on the plate (estimate) | `heater_cutout_test` |
+| 13 | FT-0 | [Cover slide's loss that retires it](#13-ft-0-the-cover-slides-loss-that-retires-it-60062) (6.0062) | keep < 1 %; clean and re-measure 1–2 %; retire ≥ 2 %; the 5 min full-power test must show < 1 % | thermal lens: 2 % → 0.61 z_R, −28 % peak irradiance (model); calorimeter resolution (model) | `slide_loss` |
+| 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit` |
+| 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict` |
+| 16 | FT-1 | [A balance for the dose calibration](#16-ft-1-the-balance-for-the-dose-calibration-60074) (6.0074) | needed: 1 mg would do for the dose; 0.1 mg for the coupons' density, so buy or borrow one 0.1 mg balance with a density kit | dose 0.1 g; coupon uncertainty table (model) | — |
+| 17 | Rung 4 | [Coupons' acceptance](#17-rung-4-the-coupons-acceptance-60082) (6.0082) | Archimedes (ASTM B311) ≥ 98.5 % of 2.67 g/cm³ on each cube; then a polished section of the nominal cube ≤ 1.5 % area porosity above the first 0.3 mm, no cracks | Bosio 2019's < 1.5 % (source); B311 (source) | `coupon_density`, `coupon_verdict` |
+
+The checks that are not this folder's are listed [at the end](#not-settled-here).
+
+---
+
+## 1. S1: the guide-laser field (6.0018)
+
+**When and on what.** S1, guide laser only: the laser's interlock loops are open, so the main laser can't emit. The
+target is an MK-18b plate (80 × 80 × 3.2 mm, black anodized) on the MK-18a stand, whose height puts the plate's top at
+the powder plane to ±0.05 mm (source: `fab/parts.py` `mk18()`). On a black plate the red guide spot is dim, so lay a
+paper grid on it:
+
+- Print a 1 mm grid with 10 mm major lines, about 70 × 70 mm. Check the print with a steel rule first: office printers
+  scale by up to about 1 % (estimate), which would be 0.4 mm over 40 mm.
+- Paper adds about 0.1 mm of height. That's negligible against the 3.88 mm Rayleigh range (source: process README §1.2).
+
+**Procedure.**
+
+1. Load the scan card with SCANLAB's correction file for this head and lens, or the 1:1 file with K set for
+   f = 254.4 mm (ftctl's default K = 2²⁰ / (2 f θ)).
+2. Jog the guide spot to +x, then +y. It must move toward the machine's +X (recoat direction) and +Y (back). If it
+   doesn't, set `Scan.swap_xy`, `flip_x` and `flip_y` now. The burned grid (check 7) confirms them.
+3. Park the spot at the card's field origin, which is the lens axis. Read where it lands.
+4. Park the spot in turn on a 5 × 5 grid, 10 mm pitch, centered on the bed (machine (0, 0)). Read each center
+   against the paper grid with a loupe, or photograph each from a fixed tripod.
+5. Drive the spot to 8 points on the Ø62.1 circle (S2's scan field, `config.FIELDS`) and 8 on the Ø39.8 bed edge.
+   The spot must stay round and as bright as at the center. A clipped or dimmer spot means an aperture, the lens mount
+   or the window holder cuts the beam.
+
+**Pass.**
+
+| Quantity | Pass | Basis |
+|---|---|---|
+| Axis directions | as configured (pass or fail) | — |
+| Scale: the ±20 mm square's sides | 40.0 ± 0.8 mm (±2 %) on both axes | hurrySCAN 25 gain error < 5 mrad (source) is 1.9 % of galvo 1's ±0.26 rad and 1.2 % of galvo 2's ±0.40 rad (model) |
+| Distortion: each 5 × 5 point from its best-fit position (offset, rotation, one scale per axis) | ≤ 0.5 mm | expected under 0.1 mm: the head's nonlinearity scaled to ±20 mm is 0.04 mm (model, quadratic scaling an estimate); reading ±0.25 mm (estimate) |
+| Lens axis (card origin) | within ±2 mm of machine (0, −30) | zero offset < 5 mrad = 1.27 mm (source, model) plus the mount (estimate) |
+| Reach | round, unclipped spot at all 16 edge points | — |
+
+**If it fails.**
+
+- A scale error of several percent: a wrong correction file or K. A 163 mm file on this 254.4 mm lens is 56 % off.
+- One point off its fit: a mirror loose on its shaft, or a lens tilted in its mount.
+- Lens axis 2–5 mm off: carry on. Check 7 measures it.
+- Lens axis more than 5 mm off: the head or its bracket is mounted wrong. Fix it before S2: the 15 mm keep-out and the
+  field limits assume (0, −30).
+
+**ftctl.** `grid_points(n, pitch)` gives the grid. `field_fit(commanded, measured)` returns the offset, rotation,
+scales and residuals, and the verdict against these marks.
+
+## 2. S2: protective-earth bonds (6.0021)
+
+**Procedure.** Before any mains is landed, with the supply locked out, measure from the cabinet's protective-earth
+bar to each part that must be bonded:
+
+- the frame (each section that carries a bonded part);
+- the box shell, and its door and lid through their jumpers, not through hinges;
+- the laser chassis, the chiller, and the scan head;
+- the cabinet and its door;
+- every metal assembly that carries or sits near mains wiring.
+
+A ground stud is not a bond until it measures as one. Anodize is an insulator, so hinges and anodized joints never
+count: each needs a jumper with star washers on a bare land.
+
+**Instrument.** A low-resistance (4-wire) ohmmeter, or the continuity function of an installation tester (IEC 61557-4
+class: at least 0.2 A, 4–24 V open circuit). Electricians carry one. A multimeter's 2-wire ohms won't do: its leads
+add 0.1–0.3 Ω and it resolves 0.1 Ω, as much as the limit (estimate).
+
+**Pass.** Every bond ≤ **0.1 Ω**.
+
+- Source: IEC 61010-1's protective-bonding limit is 0.1 Ω, or 0.2 Ω for equipment with a non-detachable cord. It is
+  tested at 25 A, or 1.5 times the rated current, for 1 min. Read as summarized by test-equipment vendors (Hioki, In
+  Compliance Magazine); the standard itself was not read.
+- Sense check (model): 1 m of 14 AWG copper is 8.3 mΩ. A reading over 0.1 Ω is a bad joint (paint, anodize, a loose
+  lug), not long wire.
+- The qualified electrician's review governs: NFPA 79 in the US, whose continuity test asks for readings "within the
+  expected range" (source, not read in full). If they run the 25 A test, record it too.
+
+**If it fails.** Fix the joint and measure again. Never land mains on an assembly that fails.
+
+**ftctl.** `bond_check(readings_ohm, limit_ohm=0.1)` scores a dict of readings and lists the failures.
+
+## 3. S2: opening each 75 °C thermostat (6.0024)
+
+The chain proof operates each device alone (`commission.chain_proof_test`). The E-stop, key, lid and beam-tube
+switches are operated by hand. The four thermostats must be heated to open:
+
+- **What they are:** Sensata-Airpax 67L075, normally closed, TO-220 (parts.csv S6). One per channel at each of the
+  beam tube and the window ring, so each G9SE channel carries two (`control/README.md` §2.1).
+- **Rating:** open at 75 ± 5 °C, re-close near 50 °C, 130 °C maximum (source: distributor listings and RS's sheet,
+  read through search on 2026-12-17).
+
+**Procedure.**
+
+1. **Bench first, all four, before mounting.** Put a thin type K probe against the tab, under Kapton tape. Set the
+   switch on a 6061 block on a hot plate, and put a multimeter on continuity across its leads. Near 60–85 °C, heat at
+   no more than 2 K/min so the tab and the probe agree. Record where it opens and where it re-closes.
+2. **In place, one at a time** (S2's dead state: loops closed through the G9SE, laser key off, so it can't emit):
+   - Heat the one thermostat with a hot-air rework station at about 120 °C, nozzle 1–2 cm away, through a foil
+     shield so its neighbors and the window don't heat. Tape a thin type K probe beside it.
+   - Watch SAFETY_OK on the Pi.
+   - Let it cool below 45 °C. A single thermostat opens only one channel, and the G9SE latches a channel mismatch
+     until both channels open (source: Omron's sheet, `control/README.md` §2.1). So press and release the E-stop,
+     then SAFETY RESET.
+   - Heating the ring's pair will raise ftctl's WINDOW_HOT. That is expected with the laser off; clear it after.
+
+**Pass.**
+
+- Bench: each opens between **70 and 80 °C** and re-closes on cooling. Basis: 75 ± 5 °C (source).
+- In place: SAFETY_OK drops before the probe reads **80 °C**, for each of the four alone. After cooling, nothing
+  re-arms until the E-stop cycle and the reset.
+
+**If it fails.**
+
+- A switch that hasn't opened by 90 °C: stop heating and replace it. Never heat past 100 °C (estimate: margin to the
+  130 °C rating, and to the window gasket and the adhesive patch probes).
+- SAFETY_OK doesn't drop: that channel's wiring bypasses the switch, or a jumper is still in. Fix it before any
+  emission.
+
+**ftctl.** `thermostat_bench_check(open_C, close_C)` scores the bench readings.
+`thermostat_proof_test(sup, operate, read_probe_C)` runs the in-place test: it prompts each heating, records the probe
+temperature when the chain opens, and prompts the E-stop cycle and the reset.
+
+## 4. S2: the calorimetric power check (6.0032)
+
+Power is P = ṁ c_p ΔT across the water-cooled dump (parts.csv L9: EKSMA 990-0820, a Gems FT-110 flowmeter, a type T
+probe in a tee on each line). At 2 L/min, ṁ c_p = 139.2 W/K, so 400 W raises the water 2.88 K and 40 W only 0.29 K
+(model, `out/marks.md`).
+
+**The probes' agreement.** The question is what the two probes read with the laser off, and how steady that is. The
+two probes' raw difference doesn't matter: it is zeroed. Its drift over the measurement does.
+
+1. **Raw offset.** With water flowing and the laser off, the two probes read within **1.0 K** of each other. Two
+   standard-class type T probes may each be ±1.0 °C (source: ASTM E230), but probes from one reel agree far better.
+   Past 1.0 K, one probe or its connection is suspect: swap them and see whether the offset follows.
+2. **Zero drift.** Take 10 s means of (outlet − inlet) for 5 min with the laser off. Every mean stays within
+   **±0.03 K** of their average. Repeat after the measurement, and again mid-ladder: the before and after zeros agree
+   within **±0.03 K**. Basis (model): 0.03 K is 10 % of the 0.29 K rise at 40 W and 1 % of the 2.88 K at 400 W.
+   - If two MCC 134 channels can't hold that, wire the two probes in series opposition into one channel and read its
+     voltage: the copper legs joined, no cold-junction term.
+   - A type T pair gives 40.3 µV/K near 20 °C (model, NIST ITS-90 polynomial): 11.6 µV at 40 W and 116 µV at 400 W.
+   - The chiller cycling shows up as a slow ripple in the zero. If it does, average over whole chiller cycles.
+3. **Flow.** Measure the flow by a timed catch at the outlet: about 2 L into a tared bucket, timed over about 60 s,
+   weighed on any 1 g scale. That gives ±0.5 % (estimate). The FT-110's ±3 % of reading (source) is too coarse to
+   carry the power. Repeat the catch at the end.
+
+**Uncertainty** (model, `out/marks.md`), with a ±0.03 K rise and a ±0.5 % catch: ±10 % at 40 W, ±4 % at 100 W,
+±2 % at 200 W, ±1.2 % at 400 W. For steps at 100 W or less, the flow can drop to 0.5 L/min, which quadruples the
+rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
+
+**Pass for the laser.**
+
+- **Full power:** 100 % setpoint delivers **≥ 360 W** at the powder plane (90 % of the nameplate 400 W).
+  - The process's top power is 355 W (process README).
+  - Expected (estimate): 370–385 W, after the lens's > 96 % transmission (source), the window and the slide.
+- **Repeats:** the repeated steps agree with the first pass within **±2 % or ±3 W**, whichever is larger (estimate:
+  twice the calorimeter's uncertainty at 200–400 W).
+- **Stability:** at 300 W for 10 min, 30 s means stay within **±1 %**. IPG gives ±0.5 % over 4 h for the YLR series
+  (source: datasheet rev 2/26).
+- **Monotone:** each step delivers more than the one below it.
+
+**If it fails.**
+
+- Under 360 W at 100 %: measure again with the slide and window out. If they account for the gap, clean or replace
+  them.
+- Still under 360 W: the laser is weak. Raise it with the seller inside the 30-day return window (the plan's day ~21).
+  A unit under about 320 W can't reach the process's 355 W top.
+- Unstable or not monotone: read the STA word and the laser's own power monitor before blaming the calorimeter.
+
+**ftctl.** `zero_check(samples)` scores the zero. `calorimetric_power(t_in, t_out, flow_Lpm, zero_K, duty)` returns
+watts.
+
+## 5. S2: the power ladder's steps and holds (6.0033)
+
+The ladder's result replaces `config.Laser.calibration`. Until then that table assumes a straight line from 40 W at 10 %
+to 400 W at 100 % (estimate).
+
+**Beam pattern.** Scan a closed Ø10 mm circle at the dump's center, continuously, at 1000 mm/s for the whole hold. This
+spreads the heat on the absorbing cone, and stays far above ftctl's 100 mm/s floor. Before the first step, read in
+EKSMA's manual what a converging beam may do to the cone. The list's duty (laser-on time over list time) corrects the
+reading: P = P_measured / duty.
+
+**Steps.**
+
+1. Zero (5 min, laser off).
+2. Up from **10 % to 100 % in 10 % steps** (10 steps).
+3. Back down at **75, 50 and 25 %** (repeats).
+4. A mid-ladder zero after the 100 % step, and a final zero.
+
+**Hold at each step.** Hold for **at least max(120 s, 5τ + 60 s)**, and average the last 60 s.
+
+- τ is the water's thermal time constant (dump body, tees, probes). Fit it to the first step's rise (model: a first
+  order response reaches 99 % in 5τ).
+- A step is steady when the slope of the 10 s means is under 0.5 % of the step's rise per minute (estimate). If it isn't
+  steady at the end of the hold, extend the hold.
+- At τ = 20–40 s (estimate) the holds are 3–4 min. The ladder then takes about an hour with the zeros.
+
+**Pass.**
+
+- The table is monotone.
+- The 75, 50 and 25 % repeats fall within ±2 % or ±3 W of the up pass (estimate).
+- The 100 % point passes check 4.
+- The table goes into `Laser.calibration` as (setpoint %, W) pairs.
+- The backup laser takes the same ladder, stopping at 200 W (the video's beat 6.0033).
+- Re-check one point, 300 W, after any slide or window change, and on the first day of each month: within ±2 % of the
+  table (estimate).
+
+**The heaters' first heat** (6.0060) already has its pass: plate and block at 200 °C ±3 K for 60 s, about 6.5 min by
+the thermal model (source: ftctl's `Thermal`). Staging it is optional but cheap: 100, 150, then 200 °C, about 10 min at
+each.
+
+- At 150 °C, run the SOLOs' autotune.
+- At each stage, check that the plate, block and limit probes agree (check 11), and that the box air stays under 45 °C
+  and the window ring under 55 °C (ftctl's hold and warning, source).
+
+**ftctl.** `power_ladder(sup, read_temps, flow_Lpm)` runs the ladder into the dump. It holds each step until steady,
+logs every reading and returns the table. `ladder_table(rows)` checks the table and writes the calibration pairs.
+
+## 6. S2: the laser's step responses (6.0034)
+
+A fast photodiode looks into the dump's mouth: parts.csv L9b, Thorlabs DET10A2, an option at quantity 0 ($496). Read
+it on the PicoScope.
+
+**Procedure.**
+
+- Pulse the gate (LASERON) at 1, 10 and 50 kHz, 50 % duty, at about 100 W.
+- Step the analog input from 10 to 90 % with the gate held on.
+- Record the 10–90 % rise and fall, and the delay from the command edge.
+
+**Pass** (source: IPG's 24-pin guide, as quoted in `control/README.md` §5):
+
+| Input | Pass | IPG's figure |
+|---|---|---|
+| Gate | 10–90 % rise and fall each ≤ **20 µs**; at 50 kHz the light still modulates ≥ **90 %** | 20 µs, up to 50 kHz |
+| Analog | 10–90 % step ≤ **100 µs** | 100 µs; NIST measured 50–60 µs on a YLR-1000-SM (source) |
+
+**If it fails.** It isn't a reason to return the laser unless emission can't be controlled at all. Slower responses
+change the RTC's laser delays (`set_laser_delays`) and rule out closed-loop power control (mode 3) on this unit. Record
+the measured delays in `config` either way.
+
+**ftctl.** `step_response(t, y)` returns the 10–90 % times and delay from a scope trace.
+
+## 7. S2: the burned grid and its acceptance (6.0043)
+
+**Target.** An MK-18b plate on the MK-18a stand, at the powder plane (±0.05 mm, source). The height matters:
+
+- An f-theta lens isn't telecentric. At r = 20 mm the chief ray is tilted about 20/254 rad (model), so 1 mm of
+  height error moves a mark about 80 µm. That's more than the acceptance below.
+- The stand's ±0.05 mm costs about 4 µm (model).
+- The four countersunk M3 holes sit at (±24, ±24), outside the grid.
+
+**The pattern** (`burned_grid_layer`):
+
+- **9 × 9 crosses at 5 mm pitch over ±20 mm, centered on machine (0, 0).** This covers the Ø39.8 bed and the plate
+  margin. Each cross has arms ±1 mm long, marked at 50 W and 1000 mm/s. Black anodize takes a crisp white line; the
+  arms' intersection doesn't depend on the marking delays.
+- **The five points at y = −20, x = −10 to +10 fall inside the 15 mm keep-out about the lens axis.** Leave them out
+  (model, `out/marks.md`). The beam never scans there in a build, so the correction doesn't need them. If correXion
+  pro insists on a full grid, give those nodes values interpolated from their measured neighbors.
+- **An orientation mark:** an L of two 3 mm lines from (+23, 0), pointing +X and +Y, outside the grid. It confirms
+  the axis directions from check 1.
+- **No mark at the lens axis itself,** though (0, −30) lies on the 80 mm plate: it is the center of the keep-out. The
+  fit gives the axis: the card's origin mapped into the plate's frame.
+
+**Measurement.**
+
+- Scan the plate on a flatbed scanner at 2400 dpi (10.6 µm pixels), next to a chrome-on-glass reference grid. Flatbed
+  scanners stretch by a few tenths of a percent along their travel (estimate), and the glass grid removes that.
+- Or measure it on a CMM or a video measuring machine (BYU's metrology lab).
+- Find each cross's center by fitting lines to its two arms.
+
+**Acceptance.**
+
+1. Feed the measured grid to correXion pro. It writes `ft1_hs25_f254.ct5` (`config.Scan.correction_file`).
+2. With the new file loaded, burn a **check grid offset by half a pitch** on the spare plate: 8 × 8 crosses at
+   x, y = −17.5, −12.5, … +17.5 mm, leaving out the four inside the keep-out. A half-pitch grid tests the
+   interpolation between the nodes, not the nodes themselves.
+3. After removing the best-fit offset and rotation, but not scale:
+   - every point within **±50 µm**;
+   - RMS **≤ 25 µm**.
+
+Basis:
+
+- correXion pro reaches < 20 µm at f = 163 mm (source: SCANLAB). Scaled with f, that's 31 µm here (model).
+- 25 µm RMS is a quarter of the 0.10 mm hatch, and a third of the 76 µm spot (estimate).
+- Scale is kept in the fit because it is what the correction fixes.
+
+**If it fails.**
+
+- Burn and measure again, after checking focus (the focus ladder), the plate's height and the scanner's calibration.
+- After two tries between 50 and 100 µm: accept it for FT-1's density coupons, and note it in the build log. Their
+  geometry isn't judged.
+- Over 100 µm: something mechanical is loose. Check the head, the lens and the stand.
+
+**The lens axis.** From the grid, set `Scan.x_offset_mm` and `y_offset_mm`:
+
+| Offset of the measured axis from (0, −30) | Action |
+|---|---|
+| ≤ 1 mm | keep the fields and the keep-out as they are |
+| 1–3 mm | set the new offsets; recompute the scan fields and the back-reflection keep-out (`cad/ft_checks.py`) |
+| > 3 mm | fix the head's mount; the back-reflection study assumed (0, −30) |
+
+Basis (estimate): 1 mm is the gap between the 15 mm keep-out and the 14 mm radius where the large returns begin
+(`ftctl/backref.py`). 3 mm is where the back-reflection study's geometry starts to change.
+
+**ftctl.** `burned_grid_layer(cfg)` builds the crosses (keep-out points left out; checked by `backref.check_layer`).
+`field_fit` scores the check grid. `lens_axis_action(measured_xy)` picks the row of the table.
+
+## 8. The drift that fails a build (6.0044)
+
+The galvos date from 2003. The delay test pattern (beat 6.0044) measures their tracking error. This check sets how much
+**drift** over a build fails it.
+
+**What drift costs.** Drift moves every mark against the lens axis.
+
+- The keep-out stops vectors at 15 mm from the axis, and a smooth melt pool's large returns start inside 14 mm
+  (source: `ftctl/backref.py`). The Ø30 build area's front edge sits right at 15 mm. Drift toward the axis eats that
+  1 mm.
+- For FT-1's density coupons the geometry isn't judged, so the keep-out is what sets the limit.
+
+**Pass and fail** (the start-to-end shift of a reference mark):
+
+| Drift over the build | Verdict | Basis |
+|---|---|---|
+| ≤ 0.15 mm | pass | the head's 8 h drift is < 0.6 mrad (source: process README §6) = 0.153 mm at f = 254.4 (model) |
+| 0.15–0.5 mm | the build stands; the head isn't meeting its spec. Re-run the drift test below after a 1 h warm-up; check the chilled water (issue 411: the loop halves the head's drift, model) and the room (+5 K of room moves the spot 37 µm, model: `analysis/coupled/`) | estimate |
+| > 0.5 mm | the build fails: anything planned within 0.5 mm of the keep-out had less than half its margin. Take the head out of service until the drift test passes | half of the 1 mm margin (estimate) |
+
+**How to measure it.** The video's plan, a cross on the plate's margin at the start and end of each build, can't work
+as written: by the end, the plate is 15 mm down, under powder. Measure drift two ways instead:
+
+1. **The commissioning drift test** (S2 or FT-0, then monthly and after any service on the head). It's this folder's,
+   and it needs nothing new.
+   - Mark a "+" at five points: (0, 0), (±12, +12) and (±12, −2), all 30 mm or more from the axis. At S2, mark them on
+     a bare MK-18b on its stand. From FT-0 on, use a black-anodized Ø40 disc in the bore, raised to the powder plane.
+   - After a 30 min warm-up, run a 4 h build list with the laser off, the chilled water on, and from FT-0 on the plate
+     at 200 °C under argon.
+   - Mark a "×" (the same cross turned 45°) at the same commanded centers.
+   - Measure each "×" center against its "+" center under a microscope with a reticle or stage micrometer
+     (±10–20 µm, estimate).
+2. **Every build** needs one of these, neither of which is this folder's to make:
+   - a reference mark where the end of a build can reach it, for example a black-anodized witness insert in the well
+     block's top beside the bore, marked at the first and last layer. That needs a CAD change, and a field exception
+     in ftctl for the two marks, because the field check allows only the Ø39.8 bed;
+   - or the layer camera's view of each layer's contours against the plan, which waits on the camera's capture code.
+
+**ftctl.** `drift_check(start_xy, end_xy)` returns the largest shift and the verdict.
+
+## 9. FT-0: the trace O₂ cell's response and sample flow (6.0051)
+
+The trace analyzer is an Alpha Omega Series 3000 (parts.csv G5). Its data (source: datasheet text read 2026-12-17):
+
+- 90 % response < 10 s, typical, for the cell; ranges of 50 ppm and under depend on the sample system;
+- sample flow 1.0–2.0 SCFH (0.5–1.0 L/min) at 0.1–1.5 psig;
+- accuracy ±1 % of full scale.
+
+ftctl assumes `Gas.analyzer_t90_s` = 30 s (estimate: "not in the Series 3000 sheet") and settles for
+`trace_settle_s` = 90 s, three times t90.
+
+**Procedure.**
+
+1. Flowmeter in the sample line: a 0–5 SCFH rotameter for argon, or a timed soap film.
+2. With the box at its build pressure (+5 mbar) and the build flow on, read the sample flow.
+3. Step the analyzer's inlet with a 3-way valve close to the analyzer, from the box's gas after the purge to a
+   calibration gas of about 1000 ppm O₂ in argon, and back. Log the reading at 1 Hz.
+4. t90 is the time from the switch to 90 % of the step. Take the slower of the two directions.
+5. Span the OX-6 percent transmitter (G6) the same way, with its bump kit: its t90 to an air step.
+
+**Pass.**
+
+| Quantity | Pass | Basis |
+|---|---|---|
+| Sample flow at +5 mbar | 0.5–1.0 L/min | the analyzer's 1.0–2.0 SCFH (source) |
+| System t90, both directions | ≤ 30 s | ftctl's assumption; the cell's < 10 s (source) leaves 20 s for the line |
+| OX-6 t90 | ≤ 30 s | sets `Gas.pct_t90_s` (15 s, estimate) |
+| Span | reads the calibration gas within ±1 % of full scale | the analyzer's accuracy (source) |
+
+**If it fails.**
+
+- t90 of 30–60 s: set `Gas.analyzer_t90_s` to the measured value and `trace_settle_s` to three times it. A layer then
+  waits longer. That isn't a failure.
+- t90 over 60 s: shorten or narrow the sample line, or move the analyzer closer.
+- Flow under 0.5 L/min: fit the PMP-24 pump (parts.csv G8, $0–791; the low end means not needed).
+
+**ftctl.** `o2_step_response(t, ppm, t_switch)` returns t90 for each direction and the settings to write.
+
+## 10. FT-0: the cross-flow over the Ø40 (6.0057)
+
+On the Ø40 bed, a 45 × 4 mm slot nozzle (MK-11a) blows 27 L/min of argon: 2.5 m/s at the exit (source:
+`config.Gas.build_flow_Lpm`). The CFD gives 2.50 m/s 3 mm above the build area, and 94–99 % of the fume caught (model:
+`analysis/out/cfd/results.md`, which notes that nothing there has been checked against a measurement). The plan checks
+the T3 bed's gas sheet, not this one.
+
+**The probe: measure in argon with a total-pressure tube.** A thermal anemometer calibrated in air misreads argon, and
+the published LPBF measurements calibrated their hot-film probe in argon with a free jet (source: Schniedenharn,
+Wiedemann and Schleifenbaum 2018, doi:10.1108/RPJ-07-2017-0149).
+
+- Use a hypodermic tube, Ø0.8–1.2 mm, its square end facing the flow.
+- Read it against a static tap in the box wall on a micromanometer that resolves 0.1 Pa, for example The Energy
+  Conservatory's DG-1000 (estimate: ±0.9 % of reading or 0.12 Pa).
+- At 2.5 m/s, argon at 85.6 kPa and 20 °C (1.40 kg/m³) gives 4.4 Pa of dynamic pressure, so v comes to about ±1.5 %
+  (model).
+- At Re ≈ 160 on a 1 mm tube, a total-pressure tube needs no viscous correction (estimate).
+- A thermal anemometer calibrated in argon is the alternative. Or measure in air at the same volumetric flow: Re then
+  differs by about 11 % (model: ν of argon and air at Provo).
+
+**Procedure.**
+
+- Mount the tube on the recoater carriage through a gland, its tip 3 mm above the plate, set with a feeler gauge. The
+  carriage runs along X; move the mount for each Y.
+- Points: x = −15, −7.5, 0, 7.5 and 15 mm, at y = −10, 0 and +10 mm (the flow runs along Y), all at z = 3 mm. Add
+  z = 1.5 and 6 mm at the center.
+- Box closed, purged, build flow on. 30 s per point.
+- A light tuft of PTFE thread on the tube shows the direction.
+
+**Pass.**
+
+- The mean of the 15 points at z = 3 mm lies within **1.75–3.25 m/s**, ±30 % of the CFD's 2.50 m/s. Basis
+  (estimate): RANS slot jets near walls typically land within 10–20 % of measurements, plus the probe.
+- **No point is under 60 % of the mean** (estimate). A starved side is a blocked hole or a lifted screen.
+- **The blow test moves no powder.** Spread one layer of the lot to be used, run the build flow for 10 min with the
+  laser off, and photograph the bed under raking light before and after. Basis: the CFD's mean shear on the bed is
+  0.055 Pa, against a pick-up threshold of 0.053 Pa for 63 µm AlSi10Mg (model). The coupled model calls the gas side
+  settled and the powder's cohesion open: "a 10-minute blow test settles it" (`analysis/coupled/README.md` Q3).
+
+**If it fails.**
+
+- Too slow or lopsided: check the nozzle's seating and the screens before changing the flow.
+- The blow test moves powder: lower the flow in 10 % steps until it doesn't. Then confirm the fume still clears in the
+  first single tracks (camera, window ring temperature).
+
+**ftctl.** `crossflow_check(points)` turns the pressures into speeds (argon density from the box's pressure and
+temperature) and returns the mean, the low point and the verdict.
+
+## 11. FT-0: thermocouple calibration and polarity (6.0058)
+
+The probes:
+
+- **Type K:** plate, block and the CN708's limit (parts.csv H3); window ring and beam tube (MON6 patches, IEC-coded);
+  box air and stage.
+- **Type T:** the calorimeter's two probes (check 4).
+
+**Polarity first, before any heat.**
+
+1. **Colors.** On ANSI-coded probes (US) the red lead is negative. On IEC-coded probes (the Labfacility patches,
+   MON6) the white lead is negative. Mixing the two codes in one harness is the usual way to reverse a probe.
+2. **Magnet.** Type K's negative leg (alumel) is magnetic; its positive leg isn't. On type T the copper leg is
+   positive.
+3. **Warm-tip test.** Warm each tip with fingers or a hair dryer on low, one channel at a time.
+   - Pass: the named channel rises **≥ 2 K**; every other channel moves **< 0.5 K**; none falls.
+   - A channel that falls is reversed. If it rises but the reading is offset, warm the connector instead: a reversed
+     extension cable shows as a reading that moves the wrong way when its connector is warmed.
+4. **Open lead.** Pull each plug. ftctl raises TC_OPEN within a poll. Its check covers the plate, block, window ring,
+   beam tube, box air and stage channels. The limit probe is the CN708's, which shows its own sensor break.
+
+**Calibration, before installing** (all probes from one batch together):
+
+1. **Ice point (ASTM E563):** crushed ice from distilled water in a Dewar, topped with water and stirred, 15 min. Each
+   probe reads **0 °C within its ASTM E230 class**: type K standard ±2.2 °C, special ±1.1 °C; type T standard ±1.0 °C,
+   special ±0.5 °C (source).
+2. **Boiling point:** a rolling boil in a tall pot, probe tips 2 cm under the surface, clear of the bottom. At the
+   day's station pressure, water boils at **95.3 °C at 85.6 kPa** (model: Antoine, NIST WebBook parameters). That's
+   0.32 K per kPa, so read the pressure (not the sea-level value) on a barometer or a weather station. Pass: within the
+   same class tolerance (±2.2 °C for type K standard at 95 °C, source).
+3. Enter each probe's offset at the ice point as the SOLO's PV offset (plate and block). Note the window and box
+   probes' offsets for the record.
+
+**In place, hot.** At the first 200 °C hold (check 5's staging), after 30 min steady:
+
+- the plate, block and limit probes agree within **±5 K**;
+- the window ring and box air probes read plausibly against the model.
+
+Basis: two standard type K probes may differ by 4.4 K (source), plus about 1 K of real gradient across the block
+(estimate). Past 5 K, check each probe is seated (a probe that lifts reads low), then swap two probes to separate
+probe from position.
+
+**ftctl.** `thermocouple_check(readings)` scores the warm-tip test (rises per channel) and the fixed points (against the
+class tolerance). `boiling_point_C(p_kPa)` gives the local boiling point.
+
+## 12. FT-0: proving the 240 °C cutout (6.0059)
+
+The CN708 reads its own type K probe and opens K2 at 240 °C, latching. ftctl stops at 225 °C first
+(`Thermal.soft_limit_C`). Proving it at 240 °C would push the plate past its 225 °C soft limit. Prove it at a lowered
+setpoint instead, then restore it.
+
+**Procedure** (no powder, box closed and purged as for the first heat):
+
+1. **Record the CN708's settings.** Photograph its menu values: setpoint, the latch, the sensor type.
+2. **Lower its setpoint to 100 °C.** Set ftctl's soft limit to 110 °C for the test (`Thermal.soft_limit_C`; this
+   folder's function does it and puts it back).
+3. **Heat** with the SOLOs set to 115 °C, and log the limit probe, the plate probe and K2's state.
+4. **Pass:**
+   - K2 opens when the limit probe reaches **100 ± 5 °C** (estimate: the CN708's own accuracy plus the probe's class);
+   - the heater current drops to zero (a clamp meter on the heater bus);
+   - LIMIT_OK drops on the Pi, and ftctl raises LIMIT_TRIPPED;
+   - after cooling below the setpoint, K2 stays open until the CN708's manual reset is pressed.
+5. **Soft limit:** with the CN708 still at 100 °C, set ftctl's soft limit to 90 °C and heat again. ftctl raises
+   PLATE_OVERTEMP and turns the heaters off before the CN708 trips.
+6. **Restore:** set the CN708 back to 240 °C and ftctl's soft limit to 225 °C. A second person reads both back and signs
+   the log.
+7. **Optional, and better:** with a type K simulator (a calibrator that sources the mV for a temperature) in place of
+   the limit probe, step it to 235, 239, 240 and 241 °C with the setpoint at 240 °C. K2 must open between 238 and
+   242 °C (estimate). This proves the real setpoint without heating anything. Borrow one: a lab or the electrician
+   will have one.
+
+**Never above 120 °C on the plate** during the test (estimate: well under the 225 °C soft limit and the sealed parts'
+ratings). If K2 hasn't opened by 110 °C, stop: turn the SOLOs off and find out why.
+
+**If it fails.** K2 not opening, or re-closing without the reset: the CN708 is wired or set wrong (no latch, wrong
+sensor type, K2's coil on the wrong output). FT-0 doesn't heat until it passes.
+
+**ftctl.** `heater_cutout_test(sup, test_limit_C=100, operate)` runs steps 2–5 with prompts. It drives the heaters with
+the supervisor's limit check disarmed for the one expected trip, and restores the soft limit even if it fails.
+
+## 13. FT-0: the cover slide's loss that retires it (6.0062)
+
+The slide soots up with fume. The beat's test: scan a hatch at full power on aluminum, under argon, for 5 min, never
+parking the beam. Then refit the dump under the window, and measure what the slide still passes.
+
+**Measuring loss.** Use the calorimeter (check 4) at 300 W, alternating slides in the same session: **new, used, new,
+used**. Loss = 1 − (mean with the used slide / mean with the new one).
+
+- The same-session repeatability is about ±0.5–0.7 % (estimate, from check 4's uncertainty at 300 W, part of which
+  cancels between back-to-back readings).
+- A loss under 1 % is not distinguishable from none.
+
+**Pass and retire.**
+
+| Measured loss | Action |
+|---|---|
+| < 1 % | keep |
+| 1–2 % | clean as the slide's maker allows, measure again |
+| ≥ 2 % | **retire the slide** |
+| the 5 min full-power test shows ≥ 1 % | the gas isn't keeping fume off the window: check the cross-flow (check 10) before any build |
+
+Basis:
+
+- **Model, the process README §1.4 thermal lens (the cautious one):** at 2 % absorbed, the transient focus shift
+  while scanning reaches 2.36 mm, 0.61 of the Rayleigh range. The spot grows 17 % and the peak irradiance drops 28 %,
+  counting the 2 % lost (`out/marks.md`).
+  - The coupled model gives a far smaller layer-mean shift for 2 % soot: 0.033–0.074 mm (`analysis/coupled/` Q2).
+- **Model, the coupled model at 2 % soot:** the slide reaches 152 °C (102 °C with ftctl's dwell) and its stress
+  1.23 MPa, against fused silica's 6.9 MPa. Stress scales with absorbed power, so about 5 % loss would reach half the
+  limit (model, linear scaling an estimate). Never run a slide past 5 % loss.
+- **Model, the same:** ftctl's window-ring probe can't see soot. 2 % moves the ring only 1.6–3.2 K. An IR thermometer
+  on the slide would: about 40 °C clean, 100–160 °C sooted. If one is fitted, inspect the slide whenever it reads over
+  100 °C (estimate).
+- **Until the fouling rate is known,** change the slide every build (process README §1.4), and measure each used one
+  as above. Once three used slides in a row show < 2 % after a full build, change it at that interval.
+
+**ftctl.** `slide_loss(p_new, p_used)` returns the loss, its uncertainty from the readings' scatter, and the action.
+
+## 14. Rung 1: the bare-plate tracks' numeric acceptance, and sectioning (6.0065, 6.0070)
+
+**The program** (`process/scan_program.py` `ladder_programs`): 18 lines of 10 mm, 1.5 mm apart, on a bead-blasted or
+anodized 6061 disc at room temperature.
+
+- Two at 50 W, 0.5 m/s, then 100–400 W in 100 W steps × 0.25, 0.5, 1 and 2 m/s.
+- The lines stay inside r = 14 mm of the plate center, scanned from +Y to −Y.
+
+**Top view.** Read each line's width under a microscope at 100–200× with a stage micrometer, at 2.5, 5 and 7.5 mm
+along it.
+
+**Sectioning** (6.0070), the method the plan lacked:
+
+1. **Cut** once across all 18 lines at mid-length, with a precision saw and a diamond wafering blade, slow, with
+   coolant.
+2. **Mount** in cold-setting epoxy, cut face down.
+3. **Grind** with SiC, 320 → 600 → 1200 grit (→ 2500 for aluminum).
+4. **Polish** with 3 µm, then 1 µm diamond, and finish with colloidal silica.
+5. **Etch** with Keller's reagent, about 10–20 s, to show the fusion boundary.
+6. **Measure** at 100–500× with a calibrated scale bar: each track's width at the surface and its depth below the
+   original surface, in ImageJ.
+
+BYU's metallography lab has the saw, press and polishers (estimate: ask the lab that runs them). The same method serves
+rungs 2–3 and the pads.
+
+**Pass.**
+
+| Quantity | Pass | Basis |
+|---|---|---|
+| Placement | pitch 1.5 ± 0.05 mm; length 10 ± 0.1 mm; the pattern's center within ±0.3 mm of the plate's | the burned grid's accuracy (check 7) and the plate's seating (estimate) |
+| Back reflection | STA bit 3 clear for every line | `process/README.md` rule 3 |
+| Trend | at each speed, width rises with power; at each power, width falls with speed (within ±10 %, the reading's scatter) | Eagar–Tsai (model) |
+| One absorptivity | a single A fitted to every line that melted (Eagar–Tsai on 6061, `marks.py`) gives an RMS log error ≤ 0.25 | the model's own fits: ±17 % over 15 published AlSi10Mg tracks, ±10 % over Bosio's 11 (source: process README) |
+| Plausible A | 0.05 ≤ A ≤ 0.6 | flat aluminum ~0.05 (Boley 2016 via process README); 0.6 is past any conduction-mode figure for Al at 1070 nm (estimate) |
+| Continuity | every line the fitted model says should melt is continuous over ≥ 90 % of its length | estimate |
+
+The 200 W, 0.5 m/s line, for orientation: 70 µm wide at A = 0.1, 117 µm at A = 0.2 (model). On an anodized disc A
+starts higher, and the fit takes that in.
+
+**What A means.** The model's width depends only on A × P at a given speed, so A also absorbs any error in the power
+table. Check 4 pins the power, so the fitted A is the plate's. If A comes out outside 0.05–0.6:
+
+- recheck the power table (check 4), the focus (the focus ladder) and the surface finish before blaming the model;
+- don't fail the machine for it.
+
+**ftctl.** `rung1_fit(rows, model)` fits A by least squares on log width (the model's widths come from
+`process/meltpool.py`, or a table such as `out/marks.json`), and checks the trend, the RMS and the range.
+
+## 15. Single-layer pads (6.0071)
+
+Between single tracks and coupons: hatched areas one layer thick. Rungs 2–3 have set the starting set by then.
+
+**The program** (`pad_layer`): six 5 × 5 mm pads, at 200 °C, one 30 µm layer spread by the recoater.
+
+| Pad | P (W) | v (m/s) | Hatch (mm) | Tang value (model) | Energy (J/mm³) | Role |
+|---|---:|---:|---:|---:|---:|---|
+| A | 255 | 1.25 | 0.08 | 0.34 | 85 | a denser neighbor |
+| B | 255 | 1.25 | 0.10 | 0.45 | 68 | the cube set (source: process README §2.2) |
+| C | 255 | 1.25 | 0.12 | 0.59 | 57 | variant B (wider hatch) |
+| D | 255 | 1.25 | 0.14 | 0.76 | 49 | finds the edge |
+| E | 255 | 1.0 | 0.10 | 0.39 | 85 | variant C (the slower set) |
+| F | 205 | 1.25 | 0.10 | 0.59 | 55 | 50 W under |
+
+- Each pad has one contour at 150 W, 0.8 m/s (the process README's contour set).
+- Centers at x = −7, 0, +7 and y = +4, −3, with 2 mm gaps. Every pad sits inside r = 12 mm of the plate's center and
+  24 mm or more from the lens axis.
+- Hatch along X (sideways to the beam tilt), turned toward the lens axis by `backref.make_inward`.
+- The program passes ftctl's field check and back-reflection rules (the tests check it).
+- The Tang values are the process model's at A = 0.20 and 200 °C (`out/marks.md`): Tang, Pistorius and Beuth's 2017
+  criterion, where (H/W)² + (t/D)² ≤ 1 means full overlap. `pad_verdict` recomputes them from the track widths and
+  depths rung 3 measured.
+
+**Pass.**
+
+- **Top view (all pads).** Pad B and pad A are continuous over **≥ 95 %** of their area: no bare stripes between
+  tracks, no balling (beads) along the tracks. Every pad is flat and bonded: no edge lifts more than 0.1 mm (a feeler
+  gauge under a straightedge). Basis (estimate).
+- **Section (pads B and C,** cut across the hatch at mid-pad, as in check 14). Fused to the plate everywhere, no gaps
+  between tracks, and the measured Tang value ≤ **0.6** for the hatch carried to rung 4. Basis: Tang's ≤ 1 (source)
+  with the process model's margin (variant B is 0.60).
+- **During the scan:** STA bit 3 clear, O₂ under 1000 ppm (ftctl's layer start, source).
+
+**Carry to rung 4:** the largest hatch whose pad passes, but no more than 0.10 mm. If B fails and A passes, the coupons
+take A's hatch.
+
+**ftctl.** `pad_layer(cfg, pads)` builds the layer and checks it (field and back-reflection). `pad_verdict(results)`
+picks the hatch for rung 4.
+
+## 16. FT-1: the balance for the dose calibration (6.0074)
+
+The dose calibration (`commission.dose_calibration`) weighs what each stroke leaves in the overflow cup: about 0.1 g
+for two layers on the Ø40 (model: `layer_mass_g`, 0.050 g a layer). The 20-cycle test asks for a CV under 15 %
+(source: `dose_spread_test`). Nothing in parts.csv or PR 473's lines weighs to a milligram.
+
+- **For the dose alone, 1 mg readability is enough:** 1 % of a 0.1 g dose, 7 % of the 15 % CV's spread (model). A
+  10 mg kitchen scale is not.
+- **For the coupons' density (check 17), 0.1 mg is needed.** On the 5 × 5 mm cubes a 1 mg balance gives 0.3–1 % on
+  density by itself, against a 1.5 % pass band. A 0.1 mg balance gives 0.03–0.1 % (model, `out/marks.md`).
+- **So one analytical balance serves both:** 0.1 mg readability, at least 120 g capacity, internal calibration, a
+  draft shield, and a density kit (a bridge and basket over the pan). The overflow cup (MK-16, 6061, estimated
+  15–20 g) fits on the pan with room to spare. Weigh the powder on a metal or anti-static pan, and keep the balance
+  out of the box's draft.
+- **Price** (source: listings read through search on 2026-12-17): an Ohaus Pioneer PX124 (120 g × 0.1 mg, internal
+  calibration) was listed at about $2,500–3,500 new, and its density kit at about $1,000. A bridge and basket made in
+  house does the same job for about $50 (estimate).
+- **Borrow first.** Chemistry and materials labs at BYU have analytical balances. The BOM row's low end is $0 on that
+  assumption.
+
+The BOM rows are in [`bom-rows.csv`](bom-rows.csv): FT-0 0, FT-1 1, FT-1V 1.
+
+## 17. Rung 4: the coupons' acceptance (6.0082)
+
+The first build is three 10 × 10 mm cubes and two 5 × 5 mm cubes, 15 mm tall (process README; §3.11 asks for at least
+2–5 mm). The cubes are nominal, a 0.12 mm hatch, and 1.0 m/s. The reference is Bosio et al. (2019,
+doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosity.
+
+**Method.**
+
+1. **Archimedes, every cube** (ASTM B311).
+   - Saw or break each cube off the plate; remove the support stubs and loose powder (ultrasonic bath, then dry).
+   - Weigh it dry in air, then suspended in distilled water with a drop of surfactant, on the density kit. Read the
+     water temperature for its density.
+   - Weigh each cube three times and average.
+   - The as-built surface is rough and traps air: wet it, look for bubbles on the basket. If readings scatter more than
+     0.1 %, coat the cube (a thin lacquer, weighed) or rely on the section.
+2. **A polished section of the nominal cube, and of whichever cube scores lowest.** Cut along the build direction
+   (XZ), mid-cube, and prepare it as in check 14, without etching.
+   - Image the whole face at 50–100×, stitched.
+   - Measure porosity by thresholding in ImageJ, above the first 0.3 mm (the first 10 layers aren't representative:
+     §3.11).
+   - Look for cracks at 200×.
+
+**Pass.**
+
+| Measure | Pass | Basis |
+|---|---|---|
+| Archimedes density, each cube | ≥ **98.5 %** of 2.67 g/cm³, i.e. ≥ 2.630 g/cm³ | Bosio's < 1.5 % porosity (source); AlSi10Mg at 2,670 kg/m³ (source: Tang's inputs in `process/meltpool.py`) |
+| Section porosity, above 0.3 mm | ≤ **1.5 %** of the area | the same reference |
+| Cracks | none | the alloy shouldn't crack (AlSi10Mg); the crack-prone alloys come later |
+| Build | completed to height, no recoater crash or ftctl abort | FT-1's own exit (fast-track README) |
+
+- The reference density is uncertain by about ±0.01 g/cm³ (±0.4 %, estimate: published AlSi10Mg values range
+  2.66–2.68). That is why the section decides when the two disagree.
+- A helium pycnometer reading on the powder lot would pin the reference better. Use one if BYU has one free.
+
+**If it fails.** The O₂ log decides what comes next:
+
+- O₂ under 1000 ppm throughout: the process set is off. Move along the pads' and tracks' evidence: hatch first, then
+  speed.
+- O₂ high or wandering: the vacuum cube (FT-1V) is the next step, per FT-1's exit.
+
+**ftctl.** `coupon_density(m_air, m_water, water_C)` returns the density with B311's water correction.
+`coupon_verdict(densities, section_porosity)` applies the table.
+
+---
+
+## Instruments
+
+Borrow first. Only the balance goes in the BOM (check 16). The rest are standard lab or electrician's kit, and the
+build team should line them up before the stage that needs them.
+
+| Instrument | Check | Note |
+|---|---|---|
+| Printed 1 mm grid, steel rule, loupe or phone on a tripod | 1 | — |
+| Low-resistance ohmmeter or installation tester (IEC 61557-4) | 2 | the electrician's |
+| Hot-air rework station, thin type K probes, Kapton tape, hot plate | 3, 11 | — |
+| 5–10 L bucket, stopwatch, 1 g scale | 4, 5 | the timed flow catch |
+| Thorlabs DET10A2 kit (parts.csv L9b, option) and the PicoScope | 6 | $496 (source) |
+| Spare MK-18b plates (already ×2), flatbed scanner at 2400 dpi with a chrome-on-glass grid, or a CMM | 7, 8 | metrology lab |
+| Microscope with a reticle or stage micrometer | 8, 14, 15 | — |
+| Calibration gas, about 1000 ppm O₂ in argon, with a regulator; 0–5 SCFH rotameter; a 3-way valve | 9 | not priced |
+| Hypodermic total-pressure tube and a 0.1 Pa micromanometer, or an argon-calibrated thermal anemometer | 10 | not priced |
+| Ice Dewar, distilled water, barometer; type K simulator (optional) | 11, 12 | — |
+| Clamp meter | 12 | the peak-hold meter from first power-up |
+| Precision saw, mounting press or cold epoxy, polisher, Keller's reagent, colloidal silica | 14, 15, 17 | BYU metallography |
+| Analytical balance, 0.1 mg, with density kit | 16, 17 | BOM rows, `bom-rows.csv` |
+
+## Not settled here
+
+- **The LSO's Class 1 check (6.0036):** the LSO's to set and sign.
+- **The IPG back-reflection question (6.0030):** IPG's answer, with the unit's serial number.
+- **The purge time (6.0052–6.0053):** the self-consistency thread settles it. The plan's 13–31 min (`control/README.md`)
+  and the CFD's 3.1 min to 1000 ppm (fast-track README) still disagree. Checks 9, 10 and 13 start after "the purge",
+  whatever its length.
+- **The back-reflection ramp's steps (6.0047):** the back-reflection thread's.
+- **Per-build drift** (check 8) needs a witness insert (CAD) and a field exception (ftctl), or the layer camera's
+  capture code. Each belongs to its own thread.
+
+## Sources
+
+Read on 2026-12-17 unless noted. No publisher PDFs are kept here.
+
+- SCANLAB hurrySCAN 25 product page: nonlinearity < 3.5 mrad / 44°, gain error < 5 mrad, zero offset < 5 mrad, skew
+  < 1.5 mrad, galvo ranges ±0.26 and ±0.40 rad. SCANLAB correXion pro: < 20 µm after correction at f = 163 mm (as
+  summarized by search).
+- IEC 61010-1 protective bonding (0.1 Ω, 0.2 Ω with a non-detachable cord; 25 A or 1.5 × rated, 1 min), as summarized
+  by Hioki and In Compliance Magazine. NFPA 79 and IEC 60204-1 continuity tests (not read in full).
+- Sensata-Airpax 67L075 (75 ± 5 °C, NC, TO-220): distributor listings and RS's sheet, through search.
+- Alpha Omega Series 3000 trace O₂ analyzer datasheet (response, sample flow and pressure, accuracy).
+- IPG YLR-series datasheet (rev 2/26) and the 24-pin interface figures quoted in `control/README.md` §5.
+- ASTM E230 (thermocouple tolerances), ASTM E563 (ice point), ASTM B311 (density of PM materials, < 2 % porosity).
+- NIST Chemistry WebBook, water: Antoine parameters (Bridgeman and Aldrich 1964, 344–373 K). NIST Monograph 175:
+  type T polynomial.
+- Schniedenharn, Wiedemann and Schleifenbaum (2018), Rapid Prototyping Journal 24(8): 1296–1304,
+  doi:10.1108/RPJ-07-2017-0149: hot-film shielding-gas measurements in an LPBF chamber, calibrated in argon.
+- Bosio et al. (2019), Materials & Design 181: 107949, doi:10.1016/j.matdes.2019.107949.
+- Tang, Pistorius and Beuth (2017), the lack-of-fusion criterion, as used in `process/meltpool.py`.
+- This repo: `process/README.md` (§1.2, §1.4, §2.2, §6), `process/meltpool.py`, `analysis/out/cfd/results.md`,
+  `analysis/coupled/README.md`, `control/README.md`, `control/ftctl/config.py`, `fab/parts.py`, `parts.csv`.
