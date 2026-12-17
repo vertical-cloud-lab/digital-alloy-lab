@@ -566,6 +566,9 @@ exception).
   user, and the L40S partition accepts only the `gpu`, `gstandby` and `standby` QOSes. Docker is not available on the
   nodes, so a job that runs in Docker on a runner (OpenFOAM, for example) needs another way in; check `module avail`
   first.
+- Request the memory a job needs (`--mem`): hundreds of GB are fine when that avoids out-of-memory kills or a
+  cut in fidelity. Size it, and the time limit, from a short test on ORC (a few seeds or steps, with `sacct`'s
+  MaxRSS and elapsed time) rather than guessing, but don't let sizing delay the campaign.
 - Bring results back with `scp orc:dal_hpc/<path> <dest>` and commit them on the thread's branch.
 - The repository is public and so is this run's log. Keep ORC output in the thread short (counts, job ids, summary
   tables) and leave out the ORC username, home directory paths and the numeric user ID (`/run/user/<uid>`): write
