@@ -3,7 +3,9 @@
 | h_df1 | hopper | loose | 1 | 60 | 0.202 | pile | 0.092 | 4.6 | 18% | 49% | 11.3 | 0.62 | 1.02 | 3.78 | 0.42 | 7 |
 | h_df2 | hopper | loose | 2 | 120 | 0.403 | pile | 0.157 | 8.8 | 32% | 26% | 18.9 | 0.42 | 0.96 | 2.79 | 0.42 | 15 |
 | h_df2_r2 | hopper | loose | 2 | 120 | 0.403 | pile | 0.175 | 9.6 | 35% | 23% | 19.5 | 0.41 | 0.83 | 2.18 | 0.42 | 13 |
+| h_df2_r3 | hopper | loose | 2 | 120 | 0.403 | pile | 0.125 | 6.7 | 26% | 33% | 16.0 | 0.59 | 0.98 | 3.67 | 0.42 | 13 |
 | h_df2_x12 | hopper | loose | 2 | 120 | 0.484 | pile | 0.185 | 9.7 | 36% | 21% | 19.0 | 0.47 | 0.65 | 2.76 | 0.43 | 16 |
+| h_df2_x12_r2 | hopper | loose | 2 | 120 | 0.483 | pile | 0.201 | 10.7 | 39% | 18% | 20.0 | 0.39 | 0.87 | 2.17 | 0.43 | 16 |
 | pl_df1 | piston | loose | 1 | 60 | 0.262 | 1.28 | 0.116 | 6.5 | 24% | 40% | 15.6 | 0.65 | 1.01 | 3.00 | 0.41 | 27 |
 | pl_df2 | piston | loose | 2 | 120 | 0.491 | 1.20 | 0.159 | 9.2 | 33% | 25% | 19.8 | 0.37 | 0.45 | 2.77 | 0.42 | 46 |
 | pl_df2_l4 | piston | loose | 2 | 120 | 0.495 | 1.21 | 0.150 | 8.3 | 30% | 30% | 18.1 | 0.53 | 0.96 | 2.69 | 0.41 | 45 |
@@ -11,14 +13,16 @@
 | pl_df2_two | piston | loose | 2 | 120 | 0.483 | 1.18 | 0.185 | 10.2 | 37% | 22% | 20.3 | 0.45 | 0.58 | 2.41 | 0.40 | 59 |
 | pt_df2 | piston | tapped | 2 | 120 | 0.505 | 1.22 | 0.188 | 10.3 | 37% | 20% | 20.1 | 0.43 | 0.46 | 2.37 | 0.42 | 35 |
 | pt_df2_r2 | piston | tapped | 2 | 120 | 0.402 | 1.01 | 0.135 | 7.0 | 26% | 36% | 15.6 | 0.59 | 0.22 | 3.42 | 0.41 | 31 |
+| pt_df2_r3 | piston | tapped | 2 | 120 | 0.527 | 1.20 | 0.172 | 10.0 | 35% | 23% | 21.0 | 0.37 | 0.34 | 2.57 | 0.43 | 31 |
 
 Across runs (mean, and the range in brackets):
 
-| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |
-|---|---|---:|---:|---:|---:|---:|
-| chamber, loose fill, DF 2 | pl_df2, pl_df2_r2, pl_df2_two | 0.178 (0.159–0.189) | 36 (33–38) % | 23 (21–25) % | 10.2 (9.2–11.1) | 0.485 (0.482–0.491) |
-| chamber, tapped fill, DF 2 | pt_df2, pt_df2_r2 | 0.161 (0.135–0.188) | 32 (26–37) % | 28 (20–36) % | 8.7 (7.0–10.3) | 0.454 (0.402–0.505) |
-| hopper, DF 2 | h_df2, h_df2_r2 | 0.166 (0.157–0.175) | 34 (32–35) % | 25 (23–26) % | 9.2 (8.8–9.6) | 0.403 (0.403–0.403) |
+| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) | Solid laid per dose (um per mg/mm) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| chamber, loose fill, DF 2 | pl_df2, pl_df2_r2, pl_df2_two | 0.178 (0.159–0.189) | 36 (33–38) % | 23 (21–25) % | 10.2 (9.2–11.1) | 0.485 (0.482–0.491) | 21.0 (18.8–23.0) |
+| chamber, tapped fill, DF 2 | pt_df2, pt_df2_r2, pt_df2_r3 | 0.165 (0.135–0.188) | 33 (26–37) % | 26 (20–36) % | 9.1 (7.0–10.3) | 0.478 (0.402–0.527) | 18.9 (17.5–20.3) |
+| hopper, DF 2 | h_df2, h_df2_r2, h_df2_r3 | 0.153 (0.125–0.175) | 31 (26–35) % | 28 (23–33) % | 8.4 (6.7–9.6) | 0.403 | 20.8 (16.7–23.8) |
+| hopper, pile 1.2 times, DF 2 | h_df2_x12, h_df2_x12_r2 | 0.193 (0.185–0.201) | 38 (36–39) % | 19 (18–21) % | 10.2 (9.7–10.7) | 0.484 (0.483–0.484) | 21.1 (20.1–22.1) |
 
 Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 
@@ -27,7 +31,9 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 | h_df1 | 0.092 ± 0.017 | 18% ± 3% | 49% ± 8% | 4.6 ± 0.8 |
 | h_df2 | 0.157 ± 0.010 | 32% ± 2% | 26% ± 3% | 8.8 ± 0.7 |
 | h_df2_r2 | 0.175 ± 0.008 | 35% ± 1% | 23% ± 1% | 9.6 ± 0.4 |
+| h_df2_r3 | 0.125 ± 0.014 | 26% ± 2% | 34% ± 4% | 6.7 ± 0.7 |
 | h_df2_x12 | 0.185 ± 0.013 | 36% ± 3% | 21% ± 1% | 9.7 ± 1.1 |
+| h_df2_x12_r2 | 0.201 ± 0.014 | 39% ± 2% | 18% ± 2% | 10.7 ± 0.9 |
 | pl_df1 | 0.116 ± 0.014 | 24% ± 3% | 40% ± 5% | 6.5 ± 0.9 |
 | pl_df2 | 0.159 ± 0.006 | 33% ± 1% | 25% ± 2% | 9.2 ± 0.4 |
 | pl_df2_l4 | 0.150 ± 0.014 | 30% ± 3% | 30% ± 4% | 8.3 ± 1.0 |
@@ -35,6 +41,7 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 | pl_df2_two | 0.185 ± 0.017 | 37% ± 4% | 22% ± 4% | 10.2 ± 1.3 |
 | pt_df2 | 0.188 ± 0.016 | 37% ± 2% | 20% ± 3% | 10.3 ± 0.7 |
 | pt_df2_r2 | 0.135 ± 0.024 | 26% ± 5% | 36% ± 8% | 7.0 ± 1.3 |
+| pt_df2_r3 | 0.172 ± 0.011 | 35% ± 2% | 23% ± 3% | 10.0 ± 0.8 |
 
 | Case | Dose | delta (um) | Raised solid (mm² a mm) | Delivered (mm² a mm) | mg per mm of width | Pickup | From below the lip (mm²) | Left above the lip (mm²) | Chamber top after: mean (um), Sa (um) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -51,5 +58,6 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 | pl_df2_two | 1 | 120 | 0.1528 | 0.1801 | 0.483 | 1.18 | 0.0459 | 0.0154 | -24.1, 36.7 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 | pt_df2_r2 | 1 | 120 | 0.1480 | 0.1500 | 0.402 | 1.01 | 0.0226 | 0.0156 | -21.2, 33.8 |
+| pt_df2_r3 | 1 | 120 | 0.1632 | 0.1966 | 0.527 | 1.20 | 0.0575 | 0.0112 | -40.0, 42.0 |
 
 Dose delivered: solid that left the chamber over its front lip, per mm of the strip's width (the hopper: its whole pile). Pickup: that over the solid the step raised above the lips. Layer metrics in the measured zone (PR 355's offsets from the plate's ends): packing in the 40 µm gap, solid laid as an equivalent thickness, coverage of the plate on a 10 µm grid, holes wider than D50, Sa of the top surface, CV of the solid laid along x. First mm and far edge: the solid laid in the plate's first mm and last 0.6 mm over the zone's mean. Heap packing: solid over the heap's envelope in front of the cord, over the plate.

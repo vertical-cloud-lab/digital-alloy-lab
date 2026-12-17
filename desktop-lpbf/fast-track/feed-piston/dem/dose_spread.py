@@ -32,8 +32,9 @@ Two more geometries:
           row on the same chamber, to see how much each step delivers and how that varies layer to layer.
   two     (case pl_df2_two) a second chamber, flush, between the plate's far land and the pit: what the first
           chamber's surplus leaves on the second chamber's top on its way to the overflow (a two-sided layout).
-  replicates (cases *_r2) the same strip with another slice of the fill column (0.2 mm deeper, tiled 0.27 mm over)
-          or another hopper pile, and another rough floor: run-to-run noise.
+  replicates (cases *_r2, *_r3) the same strip with another slice of the fill column (0.2 mm deeper and tiled
+          0.27 mm over for run 2, 0.1 mm deeper and 0.15 mm over for run 3) or another hopper pile, and another rough
+          floor: run-to-run noise.
   land4   (case pl_df2_l4) the plate strip with FT-1's 4 mm land between the chamber and the plate instead of 0.5 mm:
           does the chamber's thin start on the plate go away when the heap has as far to travel as the hopper's?
   pile    (case h_df2_x12) the hopper's pile at 1.2 times the nominal dose, what a fresh chamber delivers: is the
@@ -110,7 +111,12 @@ CASES = {
     "h_df2_r2": dict(feed="hopper", fill="loose", df=2.0, geom="plate", rep=2),
     # the hopper's pile at what a fresh chamber delivers (1.2 times the nominal): is the gap feed or dose?
     "h_df2_x12": dict(feed="hopper", fill="loose", df=2.0, geom="plate", pile=1.2),
+    # third runs (and a second of the bigger pile), so that each condition has three
+    "pt_df2_r3": dict(feed="piston", fill="tapped", df=2.0, geom="plate", rep=3),
+    "h_df2_r3": dict(feed="hopper", fill="loose", df=2.0, geom="plate", rep=3),
+    "h_df2_x12_r2": dict(feed="hopper", fill="loose", df=2.0, geom="plate", pile=1.2, rep=2),
 }
+REP_CUT = {1: 0.0, 2: 0.2e-3, 3: 0.1e-3}                      # a replicate's slice of the fill: this much deeper
 
 
 def delta_for(df):
@@ -335,7 +341,7 @@ def run_case(name):
     else:
         rep = c.get("rep", 1)                                   # a replicate: another slice and tiling, other bumps
         pc, rc_, info = chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"], seed_shift=2 * (rep - 1),
-                                       cut_extra=0.2e-3 * (rep - 1))
+                                       cut_extra=REP_CUT[rep])
         pc = pc.copy()
         pc[:, 2] += delta                                      # the first step
         rows += [(0, T_CH, 2 * ri, *pi) for pi, ri in zip(pc, rc_)]
@@ -559,11 +565,13 @@ def post():
     # across runs: the same condition run more than once (another slice of the fill, pile or rough floor; pl_df2_two's
     # plate sees the same chamber as pl_df2 with a different far end, so it counts as a run of the loose chamber)
     groups = {"chamber, loose fill, DF 2": ("pl_df2", "pl_df2_r2", "pl_df2_two"),
-              "chamber, tapped fill, DF 2": ("pt_df2", "pt_df2_r2"),
-              "hopper, DF 2": ("h_df2", "h_df2_r2")}
+              "chamber, tapped fill, DF 2": ("pt_df2", "pt_df2_r2", "pt_df2_r3"),
+              "hopper, DF 2": ("h_df2", "h_df2_r2", "h_df2_r3"),
+              "hopper, pile 1.2 times, DF 2": ("h_df2_x12", "h_df2_x12_r2")}
     L_ += ["", "Across runs (mean, and the range in brackets):", "",
-           "| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |",
-           "|---|---|---:|---:|---:|---:|---:|"]
+           "| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) | "
+           "Solid laid per dose (um per mg/mm) |",
+           "|---|---|---:|---:|---:|---:|---:|---:|"]
     for gname, members in groups.items():
         rs = [rows[m] for m in members if m in rows and "layer" in rows[m]]
         if not rs:
@@ -571,12 +579,14 @@ def post():
 
         def cell(vals, fmt):
             v = np.array(vals, float)
-            return (fmt % v.mean()) + (f" ({fmt % v.min()}–{fmt % v.max()})" if len(v) > 1 else "")
+            spread = len(v) > 1 and fmt % v.min() != fmt % v.max()
+            return (fmt % v.mean()) + (f" ({fmt % v.min()}–{fmt % v.max()})" if spread else "")
         lay = [r_["layer"] for r_ in rs]
         dose = [r_["doses"][0].get("delivered_mg_per_mm", float("nan")) for r_ in rs]
         L_.append(f"| {gname} | {', '.join(r_['case'] for r_ in rs)} | {cell([x['packing'] for x in lay], '%.3f')} | "
                   f"{cell([100 * x['coverage'] for x in lay], '%.0f')} % | {cell([100 * x['holes_D50'] for x in lay], '%.0f')} % | "
-                  f"{cell([x['solid_um'] for x in lay], '%.1f')} | {cell(dose, '%.3f')} |")
+                  f"{cell([x['solid_um'] for x in lay], '%.1f')} | {cell(dose, '%.3f')} | "
+                  f"{cell([x['solid_um'] / d_ for x, d_ in zip(lay, dose)], '%.1f')} |")
     L_ += ["", "Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):", "",
            "| Case | Packing | Coverage | Holes > D50 | Solid laid (um) |", "|---|---:|---:|---:|---:|"]
     for name, r in rows.items():
@@ -614,9 +624,10 @@ def figures(rows):
     import matplotlib.pyplot as plt
     # the feed's color as in every figure here: chamber blue, tapped chamber aqua, hopper orange
     df2 = [("chamber, loose fill", ("pl_df2", "pl_df2_r2", "pl_df2_two"), "#257de0", "-"),
-           ("chamber, tapped fill", ("pt_df2", "pt_df2_r2"), "#00b894", "-"),
-           ("hopper pile, the chamber's nominal dose", ("h_df2", "h_df2_r2"), "#f47230", "-"),
-           ("hopper pile, 1.2 times (what a fresh chamber delivers)", ("h_df2_x12",), "#f47230", (0, (4, 2))),
+           ("chamber, tapped fill", ("pt_df2", "pt_df2_r2", "pt_df2_r3"), "#00b894", "-"),
+           ("hopper pile, the chamber's nominal dose", ("h_df2", "h_df2_r2", "h_df2_r3"), "#f47230", "-"),
+           ("hopper pile, 1.2 times (what a fresh chamber delivers)", ("h_df2_x12", "h_df2_x12_r2"), "#f47230",
+            (0, (4, 2))),
            ("chamber, loose fill, FT-1's 4 mm land", ("pl_df2_l4",), "#257de0", (0, (1, 1.5)))]
     df1 = [("chamber, loose fill", ("pl_df1",), "#257de0", "-"),
            ("hopper pile, the chamber's nominal dose", ("h_df1",), "#f47230", "-")]
