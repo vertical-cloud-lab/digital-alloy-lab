@@ -7,16 +7,19 @@ can give. Nothing here has been reviewed by an electrician. The numbers come fro
 [`power_calc.py`](power_calc.py) → [`out/power.json`](out/power.json). Each one is labeled: **source** (a datasheet
 or code table), **model** (another calculation in the repo) or **estimate**.
 
-**Under the $35,000 cap ([`../budget-35k/`](../budget-35k/README.md)):** F1 (20 A), its 10 AWG lead and Q1–Q4 on
-Eaton's 240 VAC FAZ-NA-L are booked now (`adds.csv` A23–A27). The FAZ-NA-L is the same breaker family rated for
-240 VAC in place of 480 VAC, $11–20 less a breaker, which pays for part of F1 and the chiller's hookup. Room circuit C
+**Under the $35,000 cap ([`../budget-35k/`](../budget-35k/README.md)):** F1 (20 A), its 10 AWG lead and Q1–Q3 on
+Eaton's 240 VAC FAZ-NA-L are booked now (`adds.csv` A494-1 to A494-4). The FAZ-NA-L is the same breaker family rated
+for 240 VAC in place of 480 VAC, $11–20 less a breaker, which pays for part of F1 and the chiller's hookup. Two of
+the parts first booked can't be ordered: AutomationDirect lists the C-curve FAZ-C20-1-NA-L-SP and the
+FAZ-C10-1-NA-L-SP as backordered and takes no backorders for them (read 2026-12-17 10:08 UTC). So F1 is the B-curve
+FAZ-B20-1-NA-L-SP, the same price and in stock, and Q4 stays bom-full's FAZ-C10-1-NA-SP ($40, in stock). Room circuit C
 (the chiller's own 20 A circuit) is needed now, because the chiller is in the now build. Circuit F (the loop's pump)
 waits with the loop. The first pass of this note had F1 at 25 A with a 13 A breaker a zone. That is now the
 upgrade, for $87 later (§1).
 
 ## Short answer
 
-- **F1 goes from 15 A to 20 A: an Eaton FAZ-C20-1-NA-L-SP** (booked, $29). On FT-1 the 24 V bus carries 16.7 A
+- **F1 goes from 15 A to 20 A: an Eaton FAZ-B20-1-NA-L-SP** (booked, $29, in stock). On FT-1 the 24 V bus carries 16.7 A
   with every heater on (source: 8 × 50 W at 24 V), 111 % of FT-0's 15 A. That is only for the 10–15 min warm-up;
   held, the T3 bed takes 3.6 A (model). Eaton calibrates the FAZ at 40 °C and tabulates 19.6 A for the 20 A size at
   the cabinet's 45 °C (source). So the warm-up is 85 % of what F1 carries there, and 125 % of the held load is
@@ -74,7 +77,7 @@ held 3.6 A.
 **The design (FT-1 and FT-1V; FT-0 keeps its 15 A F1 for 4 heaters at 8.3 A):**
 
 ```
-HRP-600-24 +V ── 10 AWG ── F1 (FAZ-C20-1-NA-L-SP) ─┬─ 12 AWG ── K1 pole 1 ── K2 pole 1 ── SSR1 ── platen's 4 heaters
+HRP-600-24 +V ── 10 AWG ── F1 (FAZ-B20-1-NA-L-SP) ─┬─ 12 AWG ── K1 pole 1 ── K2 pole 1 ── SSR1 ── platen's 4 heaters
                                                    └─ 12 AWG ── K1 pole 2 ── K2 pole 2 ── SSR2 ── block's 4 heaters
 HRP-600-24 −V ── 10 AWG ── 0 V terminal ── 12 AWG returns, one a zone
 ```
@@ -86,8 +89,14 @@ zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the 
 - **The breakers: why FAZ, not fuses.** The cabinet's Q1–Q4 are Eaton FAZ breakers (UL 489). Both the FAZ-NA
   (480Y/277 VAC) and the FAZ-NA-L (240 VAC) are rated **48 VDC a pole and interrupt 10 kA** (source:
   AutomationDirect's FAZ-NA spec sheet, [eatonfazna.pdf](https://cdn.automationdirect.com/static/specs/eatonfazna.pdf),
-  read 2026-12-17). The same sheet lists every single-pole C-curve FAZ-NA-L size at $29, and the 2-pole ones at $59
-  (its catalog prices; check the live ones). They are resettable, and they fit the DIN rail beside Q1–Q4. PR 506 calls
+  read 2026-12-17; the live pages give 14 kA for the 15 A to 25 A sizes). The same sheet lists every single-pole
+  FAZ-NA-L size at $29, and the 2-pole ones at $59, and the live pages agree (read 10:08 UTC). They are resettable,
+  and they fit the DIN rail beside Q1–Q4.
+- **Why a B curve for F1.** The C-curve 20 A is out of stock (above). A B curve trips on the same thermal curve; only
+  its magnetic release is lower (3–5 times the rating on AC, IEC 60898-1, and higher on DC). The HRP-600-24 limits
+  its output to 36.5 A, under either curve's magnetic release, so on this bus both trip thermally, as below. The
+  heaters are resistive, with no inrush to ride through. The D-curve FAZ-D20-1-NA-L-SP ($29, in stock) would also
+  do. PR 506 calls
   F1 a fuse on rail C; a fuse holder and a 20 A fuse rated for 32 VDC or more would do the same job.
 - **The wire between the supply and F1 must carry the supply's limit.** At a fault the HRP-600-24 holds up to
   36.5 A. F1 is a breaker at 1.46 × its rating, so it trips thermally and may take minutes. Use 10 AWG with 90 °C or
@@ -125,7 +134,7 @@ zone (F1a, F1b: FAZ-C13-1-NA-L-SP), $87, so that a fault in one zone leaves the 
 
 - **Q1's 20 A against 14 AWG** (the video's "ask the electrician"). A 20 A main breaker doesn't protect a 15 A plug
   or 14 AWG wiring on the cabinet's line side (NEC 240.4(D)). Swap it for the 15 A 2-pole FAZ-C15-2-NA-L
-  ($59 in AutomationDirect's catalog PDF; booked as `adds.csv` A24). With FT-1 at 14.0 A peak, that is 93 % of 15 A,
+  ($59 in AutomationDirect's catalog PDF and on its live page; booked as `adds.csv` A494-1). With FT-1 at 14.0 A peak, that is 93 % of 15 A,
   but only for the warm-up. The cabinet runs at about 40 °C, the FAZ's UL calibration temperature (source: the spec
   sheet), and a UL 489 breaker carries its rating there. Held, the load is 72 %.
 - **t3.md's 15.2 A.** The budget's T3 note says circuit B "reaches 15.2 A of its 16 A". That is
@@ -244,10 +253,10 @@ These are rows for [`bom-rows.csv`](bom-rows.csv), each with its phase. The now 
 
 | Ref | Part | Qty | Price (each) | Phase | Basis |
 |---|---|---|---|---|---|
-| F1 | Eaton FAZ-C20-1-NA-L-SP (20 A, C, 1-pole, 48 VDC) | 1 | $29.00 | now (A26) | source: AutomationDirect catalog PDF, read 2026-12-17 |
-| — | 10 AWG UL 1015 or MTW, red and black, about 1 m each (the supply to F1) | 1 lot | $15 | now (A27) | estimate; PSC stock if it has 10 AWG |
-| Q1 | Eaton FAZ-C15-2-NA-L in place of FAZ-C20-2-NA | 1 (swap) | $59.00 | now (A24) | source: the same |
-| Q2, Q3 | Eaton FAZ-C6-1-NA-L-SP in place of FAZ-C6-1-NA-SP | 2 (swap) | $29.00 | now (A25) | source: the same |
-| Q4 | Eaton FAZ-C10-1-NA-L-SP in place of FAZ-C10-1-NA-SP | 1 (swap) | $29.00 | now (A23) | source: the same |
+| F1 | Eaton FAZ-B20-1-NA-L-SP (20 A, B, 1-pole, 48 VDC) | 1 | $29.00 | now (A494-3) | source: AutomationDirect's live page, read 2026-12-17 10:08 UTC, in stock (the FAZ-C20-1-NA-L-SP is backordered) |
+| — | 10 AWG UL 1015 or MTW, red and black, about 1 m each (the supply to F1) | 1 lot | $15 | now (A494-4) | estimate; PSC stock if it has 10 AWG |
+| Q1 | Eaton FAZ-C15-2-NA-L in place of FAZ-C20-2-NA | 1 (swap) | $59.00 | now (A494-1) | source: the same read, in stock |
+| Q2, Q3 | Eaton FAZ-C6-1-NA-L-SP in place of FAZ-C6-1-NA-SP | 2 (swap) | $29.00 | now (A494-2) | source: the same read, in stock |
+| Q4 | Eaton FAZ-C10-1-NA-SP, as bom-full has it (B0353) | 1 | $40.00 | now | source: the same read, in stock; its FAZ-NA-L twin ($29) is backordered |
 | Q2, Q3 (only if they trip on inrush) | Eaton FAZ-D6-1-NA-L-SP | 0–2 | $29.00 | option | source: the same |
 | F1 upgrade | Eaton FAZ-C25-1-NA-L-SP, and FAZ-C13-1-NA-L-SP for F1a and F1b | 1 + 2 | $29.00 | later ($87) | source: the same |

@@ -60,7 +60,7 @@
   ],
   "chosen": {
    "F1": 20.0,
-   "F1_part": "Eaton FAZ-C20-1-NA-L-SP",
+   "F1_part": "Eaton FAZ-B20-1-NA-L-SP (B curve; the C-curve FAZ-C20-1-NA-L-SP is backordered at AutomationDirect, read 2026-12-17)",
    "F1_lead_awg": 10,
    "bus_awg": 12,
    "F1_warmup_share": 0.833,

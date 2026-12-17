@@ -64,10 +64,10 @@ INRUSH = [  # (unit, n, peak A, behind, basis)
     ("HDR-150-15 (+-15 V for the head)", 2, 35.0, "Q2", "source: Mean Well HDR-150-SPEC"),
 ]
 BREAKERS = {  # name: (In, curve, what, basis)
-    "Q1": (15.0, "C", "main, 2-pole", "budget-35k adds.csv A24: Eaton FAZ-C15-2-NA-L (was FAZ-C20-2-NA, cad/ft_electrical.py)"),
-    "Q2": (6.0, "C", "+-15 V supplies", "budget-35k adds.csv A25: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
-    "Q3": (6.0, "C", "24 V control supply", "budget-35k adds.csv A25: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
-    "Q4": (10.0, "C", "heater supply", "budget-35k adds.csv A23: FAZ-C10-1-NA-L-SP (was FAZ-C10-1-NA)"),
+    "Q1": (15.0, "C", "main, 2-pole", "budget-35k adds.csv A494-1: Eaton FAZ-C15-2-NA-L (was FAZ-C20-2-NA, cad/ft_electrical.py)"),
+    "Q2": (6.0, "C", "+-15 V supplies", "budget-35k adds.csv A494-2: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
+    "Q3": (6.0, "C", "24 V control supply", "budget-35k adds.csv A494-2: FAZ-C6-1-NA-L-SP (was FAZ-C6-1-NA)"),
+    "Q4": (10.0, "C", "heater supply", "bom-full B0353: FAZ-C10-1-NA-SP, as drawn (its FAZ-NA-L twin is backordered at AutomationDirect, read 2026-12-17)"),
 }
 CURVE = {"B": (3, 5), "C": (5, 10), "D": (10, 20)}   # instantaneous release, multiples of In (IEC 60898-1)
 # A capacitive inrush pulse: the bulk capacitor charging through the NTC, about a millisecond (estimate). A magnetic
@@ -127,7 +127,7 @@ def f1_design():
     dv_zone = Iz * 2 * 1.5 * FT_PER_M * R75[12] / 1000
     return dict(load_a=round(I, 2), zone_a=round(Iz, 2), held_a=round(held, 2), cabinet_c=round(t_cab, 1),
                 warmup_min=WARMUP_MIN[0], psu_limit_a=[round(x, 1) for x in lim], table=rows,
-                chosen=dict(F1=chosen, F1_part="Eaton FAZ-C20-1-NA-L-SP", F1_lead_awg=10, bus_awg=12,
+                chosen=dict(F1=chosen, F1_part="Eaton FAZ-B20-1-NA-L-SP (B curve; the C-curve FAZ-C20-1-NA-L-SP is backordered at AutomationDirect, read 2026-12-17)", F1_lead_awg=10, bus_awg=12,
                             F1_warmup_share=round(I / chosen, 3),
                             F1_warmup_share_at_cabinet=round(I / faz_capacity(chosen, t_cab), 3),
                             F1_held_share=round(held / chosen, 3),
