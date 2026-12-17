@@ -1,0 +1,229 @@
+{
+ "seconds": 574.93,
+ "lead": 0.4,
+ "tail": 0.6,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "Why aluminum is the problem",
+   "title": "Back reflection on FT-1",
+   "start": 0.0,
+   "seconds": 20.533,
+   "source": "/tmp/brv/slides/intro.png"
+  },
+  {
+   "id": "mirror",
+   "chapter": "Why aluminum is the problem",
+   "title": "At 1,070 nm, aluminum is a mirror",
+   "start": 20.533,
+   "seconds": 17.533,
+   "source": "/tmp/brv/slides/mirror.png"
+  },
+  {
+   "id": "catseye",
+   "chapter": "Why aluminum is the problem",
+   "title": "The lens sends a mirror's light straight back",
+   "start": 38.067,
+   "seconds": 25.333,
+   "source": "/tmp/brv/clips/flythrough.mp4"
+  },
+  {
+   "id": "fails",
+   "chapter": "Why aluminum is the problem",
+   "title": "What breaks is the laser, not the mirrors",
+   "start": 63.4,
+   "seconds": 32.033,
+   "source": "/tmp/brv/slides/fails.png"
+  },
+  {
+   "id": "tilt",
+   "chapter": "Geometry is everything",
+   "title": "A fraction of a degree decides it",
+   "start": 95.433,
+   "seconds": 24.233,
+   "source": "/tmp/brv/clips/tilt.mp4"
+  },
+  {
+   "id": "center",
+   "chapter": "Geometry is everything",
+   "title": "The center of the field is the worst place",
+   "start": 119.667,
+   "seconds": 32.067,
+   "source": "/tmp/brv/slides/center.png"
+  },
+  {
+   "id": "finish",
+   "chapter": "Geometry is everything",
+   "title": "Blasted beats polished, and machined is worst",
+   "start": 151.733,
+   "seconds": 21.067,
+   "source": "/tmp/brv/slides/finish.png"
+  },
+  {
+   "id": "pool",
+   "chapter": "The melt pool and the keyhole",
+   "title": "The melt pool is a mirror on any plate",
+   "start": 172.8,
+   "seconds": 22.7,
+   "source": "/tmp/brv/clips/pool.mp4"
+  },
+  {
+   "id": "hatch",
+   "chapter": "The melt pool and the keyhole",
+   "title": "Hatch toward the lens axis",
+   "start": 195.5,
+   "seconds": 18.5,
+   "source": "/tmp/brv/slides/hatch.png"
+  },
+  {
+   "id": "ripple",
+   "chapter": "The melt pool and the keyhole",
+   "title": "Ripples don't change the rule",
+   "start": 214.0,
+   "seconds": 16.333,
+   "source": "/tmp/brv/slides/ripple.png"
+  },
+  {
+   "id": "keyhole",
+   "chapter": "The melt pool and the keyhole",
+   "title": "Never park the beam",
+   "start": 230.333,
+   "seconds": 23.6,
+   "source": "/tmp/brv/clips/keyhole.mp4"
+  },
+  {
+   "id": "ladder",
+   "chapter": "The traps",
+   "title": "Trap 1: a ladder plate leaning the wrong way",
+   "start": 253.933,
+   "seconds": 25.2,
+   "source": "/tmp/brv/clips/ladder.mp4"
+  },
+  {
+   "id": "sign",
+   "chapter": "The traps",
+   "title": "Trap 2: a head tilted the wrong way",
+   "start": 279.133,
+   "seconds": 23.5,
+   "source": "/tmp/brv/slides/sign.png"
+  },
+  {
+   "id": "pivot",
+   "chapter": "The traps",
+   "title": "Trap 3: turn the head about the bed, not its seat",
+   "start": 302.633,
+   "seconds": 21.467,
+   "source": "/tmp/brv/clips/pivot.mp4"
+  },
+  {
+   "id": "skim",
+   "chapter": "The traps",
+   "title": "Trap 4: a plate with a sheen",
+   "start": 324.1,
+   "seconds": 22.4,
+   "source": "/tmp/brv/slides/skim.png"
+  },
+  {
+   "id": "stray",
+   "chapter": "Stray light",
+   "title": "The rest of the light lands in the box",
+   "start": 346.5,
+   "seconds": 21.7,
+   "source": "/tmp/brv/clips/stray.mp4"
+  },
+  {
+   "id": "ghost",
+   "chapter": "Stray light",
+   "title": "Ghosts: why the beam tube is bare inside",
+   "start": 368.2,
+   "seconds": 30.7,
+   "source": "/tmp/brv/slides/ghost.png"
+  },
+  {
+   "id": "parts",
+   "chapter": "Stray light",
+   "title": "Parts to keep an eye on",
+   "start": 398.9,
+   "seconds": 29.633,
+   "source": "/tmp/brv/slides/parts.png"
+  },
+  {
+   "id": "made",
+   "chapter": "What we do about it",
+   "title": "Already in ftctl and the design",
+   "start": 428.533,
+   "seconds": 26.333,
+   "source": "/tmp/brv/slides/made.png"
+  },
+  {
+   "id": "tilt1",
+   "chapter": "What we do about it",
+   "title": "Proposed: tilt the head 1\u00b0, about the bed",
+   "start": 454.867,
+   "seconds": 34.433,
+   "source": "/tmp/brv/slides/tilt1.png"
+  },
+  {
+   "id": "watch",
+   "chapter": "What we do about it",
+   "title": "Proposed: catch what's left, and ask IPG",
+   "start": 489.3,
+   "seconds": 22.533,
+   "source": "/tmp/brv/slides/watch.png"
+  },
+  {
+   "id": "worst",
+   "chapter": "What we do about it",
+   "title": "What's left: a few watts from the melt pool",
+   "start": 511.833,
+   "seconds": 24.767,
+   "source": "/tmp/brv/slides/worst.png"
+  },
+  {
+   "id": "checklist",
+   "chapter": "Checklist",
+   "title": "Checklist",
+   "start": 536.6,
+   "seconds": 31.867,
+   "source": "/tmp/brv/slides/checklist.png"
+  },
+  {
+   "id": "outro",
+   "chapter": "Checklist",
+   "title": "Where it all comes from",
+   "start": 568.467,
+   "seconds": 6.467,
+   "source": "/tmp/brv/slides/outro.png"
+  }
+ ],
+ "chapters": [
+  [
+   0.0,
+   "Why aluminum is the problem"
+  ],
+  [
+   95.433,
+   "Geometry is everything"
+  ],
+  [
+   172.8,
+   "The melt pool and the keyhole"
+  ],
+  [
+   253.933,
+   "The traps"
+  ],
+  [
+   346.5,
+   "Stray light"
+  ],
+  [
+   428.533,
+   "What we do about it"
+  ],
+  [
+   536.6,
+   "Checklist"
+  ]
+ ]
+}
