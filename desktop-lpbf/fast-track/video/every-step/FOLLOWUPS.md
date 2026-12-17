@@ -16,7 +16,7 @@ which only Sterling can start):
 **2. One video per chapter** (on issue 476, after YouTube's daily upload quota resets at midnight Pacific time):
 
 ```text
-@claude Upload chapters 1-8 of the every-step video as separate unlisted videos. Rebuild them from the committed storyboards on claude/every-step-video-20261216 (ch1/build_storyboard.py and ch2/gcode_anim.py regenerate their scratch clips first, then es.py tts and render; the narration is cached per sentence, so expect about 2 h of CPU). Write each description with publish.py: the chapter's sections as YouTube chapters, and a link to the full video at the chapter's start. The lab's API quota allows about 6 uploads a day across all runs, so leave room for other runs and split them over two days if needed. Add the links to the folder's README.
+@claude Upload chapters 1-8 of the every-step video as separate unlisted videos. Rebuild them from the committed storyboards on claude/every-step-video-20261216 (ch1/build_storyboard.py and ch2/gcode_anim.py regenerate their scratch clips first, then es.py tts and render; the narration is cached per sentence, so expect about 2 h of CPU). Write each description with publish.py: the chapter's sections as YouTube chapters, and a link to the full video at the chapter's start. Each upload takes 1,600 units of the lab's shared daily API quota, which other runs use too, so leave them room and split the uploads over two days if needed. Add the links to the folder's README.
 ```
 
 **3. Fold in the review** (on issue 476, once the build team has commented):
