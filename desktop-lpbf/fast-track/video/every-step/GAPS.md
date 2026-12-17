@@ -83,12 +83,12 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 0:54:42 | 3.0004 | The tools S1 to FT-1 calls for | Not set yet: a torque for any FT-1 joint (all are 'snug', an estimate) |
 | 0:54:56 | 3.0005 | Torque: none given, so every screw is snug | Gap: torque specs for the frame, box, cassette and stages are not written down |
 | 0:55:34 | 3.0007 | The hand-operations check never ran on FT-1 | Not run on FT-1: the hand-operations and interference check (analysis/ops) |
-| 0:58:17 | 3.0018 | First front post on its foot | Superseded since v4: #409 replaced these L feet with 5/8 in. foot plates (B2), shown later |
-| 0:58:49 | 3.0020 | Second front post | Superseded since v4: #409's foot plates (B2) replace these L feet |
+| 0:58:17 | 3.0018 | First front post on its foot plate | v4's render shows round 3's L foot; the procedure has #409's foot plate (B2) |
+| 0:58:49 | 3.0020 | Second front post | v4's render shows round 3's L foot; the procedure has #409's foot plate (B2) |
 | 1:02:15 | 3.0033 | The front cross-beam | Naming open (Edison fix 2): 13049 is an end-loading M8 nut; 30-2565 ships with 13025 slide-in nuts |
 | 1:02:23 | 3.0034 | Brace 1, built on the assembly table | v4 drives 16 M8 pivot screws; parts.csv E4 has 8 × M8 × 25 plus 8 × M6 SHCS into T-nuts |
 | 1:04:38 | 3.0041 | Not in v4: eight base-frame knee braces (B10) | Not in v4's render: #409's B10 braces (parts.csv B10; PR 473 counts their screws) |
-| 1:05:09 | 3.0043 | Feet screwed to the bench (v4) | Superseded: #409 replaced the wood screws with through-bolts (B2) and hold-downs (B3) |
+| 1:05:09 | 3.0043 | Foot plates bolted through the bench | v4's render shows round 3's #10 wood screws; the procedure has #409's through-bolts (B2) |
 | 1:05:18 | 3.0044 | Front-post foot plates (B2), since #409 | Not in v4's render: #409's foot plates (parts.csv B2) |
 | 1:05:34 | 3.0045 | Base-frame hold-downs (B3), since #409 | Size open: M6 × 60 bottoms in the 30-3030's core; PR 473's hole check says × 55 |
 | 1:06:03 | 3.0047 | Laser chocks (B4), since #409 | Not in v4's render: #409's chocks (parts.csv B4, B8) |
@@ -186,7 +186,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:01:07 | 5.0017 | Assemble and level the bench | Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top |
 | 2:01:31 | 5.0019 | B7: four anchor clips into the slab | Open with EHS: confirm the anchoring. Drill size and depth are not in the repo |
 | 2:01:50 | 5.0021 | Anchored, the bench passes | Not checked: whether CB 154 is at grade, and the slab's thickness |
-| 2:02:09 | 5.0023 | The frame's fixings, as the build reaches them | Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws |
 | 2:03:00 | 5.0028 | The laser onto the bench | Not planned: lifting the 50 kg laser onto the bench |
 | 2:03:19 | 5.0030 | Stiffness on this bench: under 60 Hz | Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced |
 | 2:03:49 | 5.0033 | B5: the wall tie, the drop tie and the reel disc | Not known: the enclosure wall's material, so the wall anchors aren't chosen |

@@ -492,8 +492,8 @@ beat(S3, "B8: threaded inserts in the maple top",
 # --- holding the machine to the bench ----------------------------------------------------------------------
 S4 = "Held to the bench"
 beat(S4, "The frame's fixings, as the build reaches them",
-     (("These fixings go in during chapter 3. One to catch: version 4's procedure still screws the front "
-     'posts down with wood screws. Issue 409 replaced those with thick plates.')),
+     (("These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through "
+     "the bench, where version 4 had L feet on wood screws.")),
      tbl("Issue 409's fixings (parts.csv B2–B10)", ["Line", "What", "Cost"],
          [["B2", "front-post foot plates", part_cost("B2")],
           ["B3", "base-frame hold-downs", part_cost("B3")],
@@ -504,7 +504,7 @@ beat(S4, "The frame's fixings, as the build reaches them",
           ["B10", "base-frame knee braces", part_cost("B10", 2)],
           ["B1–B10", "all, a machine", "$1,707–2,162"]],
          ["estimate", "estimate", "estimate", "estimate", "estimate", "estimate", "source", "source"]),
-     gap="Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws", min_s=9)
+     min_s=9)
 
 beat(S4, "B2: front-post foot plates",
      (('Each front post stands on a five-eighths inch aluminum plate, bolted through the top. A flat-head '

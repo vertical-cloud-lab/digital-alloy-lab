@@ -1281,7 +1281,7 @@
    "id": "5.0023",
    "section": "Held to the bench",
    "heading": "The frame's fixings, as the build reaches them",
-   "say": "These fixings go in during chapter 3. One to catch: version 4's procedure still screws the front posts down with wood screws. Issue 409 replaced those with thick plates.",
+   "say": "These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through the bench, where version 4 had L feet on wood screws.",
    "visual": {
     "type": "table",
     "title": "Issue 409's fixings (parts.csv B2–B10)",
@@ -1344,7 +1344,7 @@
     ]
    },
    "facts": [],
-   "gap": "Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws",
+   "gap": "",
    "min_s": 9
   },
   {

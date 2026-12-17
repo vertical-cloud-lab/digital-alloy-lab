@@ -66,7 +66,7 @@ Files and folders the chapter's scripts name:
 - `matplotlib.py`
 - `desktop-lpbf/fast-track/video/every-step`
 
-## Gaps shown on screen (36)
+## Gaps shown on screen (35)
 
 | Time | Beat | Step | Gap |
 |---|---|---|---|
@@ -82,7 +82,6 @@ Files and folders the chapter's scripts name:
 | 2:01:07 | 5.0017 | Assemble and level the bench | Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top |
 | 2:01:31 | 5.0019 | B7: four anchor clips into the slab | Open with EHS: confirm the anchoring. Drill size and depth are not in the repo |
 | 2:01:50 | 5.0021 | Anchored, the bench passes | Not checked: whether CB 154 is at grade, and the slab's thickness |
-| 2:02:09 | 5.0023 | The frame's fixings, as the build reaches them | Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws |
 | 2:03:00 | 5.0028 | The laser onto the bench | Not planned: lifting the 50 kg laser onto the bench |
 | 2:03:19 | 5.0030 | Stiffness on this bench: under 60 Hz | Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced |
 | 2:03:49 | 5.0033 | B5: the wall tie, the drop tie and the reel disc | Not known: the enclosure wall's material, so the wall anchors aren't chosen |
