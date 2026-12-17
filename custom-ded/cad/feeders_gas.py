@@ -29,12 +29,17 @@ SRC_FG = {
     "asco": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), "
             "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, "
             + R + "; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
-    "dwyer": "Dwyer Bulletin F-43 Rev 26, fig. 2 (RMC: A 384.2, F 63.5, G 36.5, J 50.8, K 390.5, L 57.15 mm), "
-             "https://assets.omega.com/manuals/RM-Series_manual.pdf, " + R + "; valve knob from fig. I (C)",
+    "dwyer": "Dwyer's STEP of the RMC series (2485_RMC.STEP, one solid without the valve; measured: back 384.17 x "
+             "50.80 x 36.51 mm, cover 390.53 x 57.15 mm with R 5.08 corners, front face 50.01 mm deep at the inlet end "
+             "rising 1.98 deg to 63.50 mm, 1/2 NPT ports in the back at 25.39 and 336.59 mm, blind 3/8-24 mounting "
+             "holes), linked from the RMC-104-SSV page, https://assets.dwyeromega.com/0/technical-drawings/"
+             "2485_RMC.STEP, " + R + " 07:03Z; valve knob on the inlet axis, tip 100 mm from the back (G + I, "
+             "outline drawing 2484_RM_DD, B), its diameters scaled from that drawing, which is not to scale (C)",
     "alicat": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/"
               "specifications/DOC-SPECS-BASIS.pdf, " + R + "; JST GH connector position scaled from the drawing (C)",
-    "smc_kq2": "SMC KQ2 catalog p. 2.1-27 (KQ2E06-00: M14x1, hex 17, L 34.5 mm), https://content2.smcetech.com/pdf/"
-               "KQ2.pdf, " + R,
+    "smc_kq2": "SMC KQ2 catalog, July 2025 edition, printed p. 128 (KQ2E06-00A: M14x1, hex 17, L 27.3 mm, M 13.3 mm, "
+               "28 g, panel hole 15 mm, panel up to 11 mm), https://content2.smcetech.com/pdf/KQ2_New.pdf, " + R +
+               " 07:07Z. It replaces the KQ2E06-00 (L 34.5 mm in the older catalog), discontinued in 5/2012",
     "smc_tau": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), "
                "https://static.smc.eu/pdf/Tubing.pdf, " + R,
     "smc_tu": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, " + R,
@@ -124,6 +129,25 @@ VENDOR_FG = [
      "DSE-0122_Twin150-LC_EN.pdf?download=true",
      {"DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"},
      "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."),
+    ("Dwyer RMC series STEP and RMA/RMB/RMC outline drawing (linked from the RMC-104-SSV page, https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-mountable/Series-RM/p/RMC-104-SSV)",
+     "https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP",
+     {"2485_RMC.STEP": "42f7e984ae4155cdafed0385a4325dc7af1b5b12b85020a19857541274df0ea2",
+      "2484_RM_DD.pdf (https://assets.dwyeromega.com/0/technical-drawings/2484_RM_DD.pdf)":
+          "1d496ad091fd379fefa4c15f4ad7aaff454695f3572a7d085b8bca43f902ce22"},
+     "Read 2026-12-17 07:03Z. The STEP is one solid for the whole RMC series, without the valve; rmc_104() is "
+     "built from its measured numbers and matches it to 0.1 % by volume (body, knob region excluded). The "
+     "drawing gives the knob's position (D 25.40 mm, I 63.50 mm full open); it is not to scale, so the knob's "
+     "diameters are scaled from it (C). The page states no CAD license and the drawing is marked Dwyer's "
+     "property, so neither file is committed."),
+    ("SMC KQ2 one-touch fittings catalog, July 2025 edition (linked from SMC USA's KQ2E page)",
+     "https://content2.smcetech.com/pdf/KQ2_New.pdf",
+     {"KQ2_New.pdf": "73a6ebd83050b7c474a84a2368b353f8bb17da4f2f3675d4db87b76b73020719"},
+     "Read 2026-12-17 07:07Z. Printed p. 128 (PDF p. 129): KQ2E06-00A/-00N, L 27.3 mm, M 13.3 mm, 28 g. SMC's "
+     "CAD needs a login (SMC USA, SMC World), so not used."),
+    ("HT Sensor catalog, December 2024 (TAL220B row)",
+     "http://www.htc-sensor.com/uploadfile/download/202412261734333660.pdf",
+     {"202412261734333660.pdf": "e2a3487b0f71c8682ec0bc295e48bc13b4d99cdc126682372a77b0cff502c4f5"},
+     "Read 2026-12-17 07:08Z. Agrees with the data sheet: 55 x 12.7 x 12.7 mm. No CAD from HT Sensor or SparkFun."),
     ("Alicat BASIS 2 operation manual rev 4", "https://documents.alicat.com/manuals/DOC-MANUAL-BASIS2.pdf",
      {"DOC-MANUAL-BASIS2.pdf": "0f6b51bd13b98c2b4387b55a4c58aa19780db43371dbbb2d59123837e0b53c2e"},
      "Read 2026-12-17. P. 5: the flow body must be mounted horizontally, flow arrow parallel to the ground (why the "
@@ -489,8 +513,12 @@ ASCO = {     # ASCO 8262/8263 H-series catalog p. 34, construction ref 4 (1/4 NP
     "L": 40.0, "W": 43.0, "H": 75.0, "port_z": 9.0, "K": 44.0, "hub": 19.0, "coil_l": 40.0, "mass": 0.46,
     "pn": "8262H022 24/DC",
 }
-RMC = {      # Dwyer Bulletin F-43 rev 26, fig. 2 (grade B; valve knob C)
-    "A": 384.2, "J": 50.8, "K": 390.5, "L": 57.15, "F": 63.5, "H": 50.0, "G": 36.5, "knob": 100.0,
+RMC = {      # Dwyer's STEP 2485_RMC (grade A) and Bulletin F-43 rev 26, fig. 2; valve knob from 2484_RM_DD (B/C)
+    "A": 384.17, "J": 50.8, "K": 390.53, "L": 57.15, "F": 63.5, "H": 50.01, "G": 36.51, "knob": 100.0,
+    "overhang": 3.18, "corner_r": 5.08,
+    "port": ((19.8, 13.6), (17.9, 9.0)),     # 1/2 NPT in the back face: thread (dia, depth), then the bore (STEP)
+    "tap": (8.44, 24.3),                     # 3/8-24 blind mounting holes: tap drill, depth (STEP, drawing)
+    "knob_d": ((24.0, 13.0), (14.0, 6.0), (30.0, 38.0)),   # stem (dia, length), neck, knob (dia near, far) (C)
     "inlet_z": 25.4, "outlet_z": 336.6, "holes_z": (69.85, 292.15), "mass": 1.106, "pn": "RMC-104-SSV",
 }
 GT350 = {    # ESAB/Victor 2023 catalog p. 2-38 (overall size, mass) + scaled Cyberweld photo (grade C)
@@ -498,8 +526,9 @@ GT350 = {    # ESAB/Victor 2023 catalog p. 2-38 (overall size, mass) + scaled Cy
     "gauges": ((-37.0, 68.0), (41.0, 66.0)), "inlet": (64.0, 106.0), "outlet": (-41.0, -32.0),
     "pn": "GT350-60-580 (0781-4264)",
 }
-KQ2E06 = {   # SMC KQ2 catalog p. 2.1-27: bulkhead union for 6 mm tube (grade B)
-    "thread": 14.0, "hex": 17.0, "L": 34.5, "hole": 15.0, "max_panel": 11.0, "mass": 0.033, "pn": "KQ2E06-00",
+KQ2E06 = {   # SMC KQ2 catalog (KQ2_New.pdf, July 2025) p. 128: bulkhead union for 6 mm tube (grade B)
+    "thread": 14.0, "hex": 17.0, "L": 27.3, "M": 13.3, "hole": 15.0, "max_panel": 11.0, "mass": 0.028,
+    "pn": "KQ2E06-00A",
 }
 
 
@@ -532,13 +561,30 @@ def asco_8262():
 
 
 def rmc_104():
-    """Rotameter standing on its back face (Z = 0 is the back, Z up the depth), length along +X (its height)."""
+    """Rotameter standing on its back face (Z = 0 is the back, Z up the depth), length along +X (its height).
+    Body from Dwyer's STEP (2485_RMC, grade A): the back block, then the cover, whose front face rises 1.98 deg from
+    the inlet end to the outlet end, with R 5.08 corners seen from the front; 1/2 NPT ports and blind 3/8-24 mounting
+    holes in the back. The valve knob (not in the STEP) sits on the inlet axis with its tip 100 mm from the back."""
     d = RMC
+    o = d["overhang"]
     back = _box(0, d["A"], -d["J"] / 2, d["J"] / 2, 0, d["G"])
-    front = _box(-3.0, d["K"] - 3.0, -d["L"] / 2, d["L"] / 2, d["G"], d["F"])
-    tube = _cyl((40, 0, d["F"] - 12), (1, 0, 0), 9, 300)                       # sight tube (estimate)
-    knob = _cyl((d["inlet_z"], 0, d["G"]), (0, 0, 1), 9.0, d["knob"] - d["G"])  # valve knob, tip 100 mm out (C)
-    return _fuse(back, front, knob).cut(tube)
+    x0, x1 = -o, d["A"] + o
+    prof = [(x0, d["G"]), (x1, d["G"]), (x1, d["F"]), (x0, d["H"])]
+    cover = (cq.Workplane("XZ").polyline(prof).close().extrude(d["L"] / 2, both=True)
+             .edges("|Z").fillet(d["corner_r"]).val())
+    body = back.fuse(cover)
+    for xx in (d["inlet_z"], d["outlet_z"]):                                 # 1/2 NPT ports, from the back
+        (dt, ht), (db, hb) = d["port"]
+        body = body.cut(_cylz(xx, 0, -1.0, ht, dt / 2)).cut(_cylz(xx, 0, ht - 0.5, ht + hb, db / 2))
+    for xx in d["holes_z"]:                                                   # blind tapped mounting holes
+        body = body.cut(_cylz(xx, 0, -1.0, d["tap"][1], d["tap"][0] / 2))
+    zf = d["H"] + (d["inlet_z"] - x0) * (d["F"] - d["H"]) / (x1 - x0)           # front face at the knob
+    (ds, ls), (dn, ln), (dk0, dk1) = d["knob_d"]
+    xk = d["inlet_z"]
+    stem = _cylz(xk, 0, zf - 1.0, zf + ls, ds / 2)
+    neck = _cylz(xk, 0, zf + ls, zf + ls + ln, dn / 2)
+    knob = _cone((xk, 0, zf + ls + ln), (0, 0, 1), dk0 / 2, dk1 / 2, d["knob"] - (zf + ls + ln))
+    return _fuse(body, stem, neck, knob)
 
 
 def gt350():
@@ -631,7 +677,7 @@ def gas_panel_local():
                     dict(mass=ASCO["mass"], grade="B", src="asco", color="valve")))
     rm = rmc_104().rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90).translate(cq.Vector(ru0, rv0, 0))
     out.append((f"purge rotameter (Dwyer {RMC['pn']}, 40-400 SCFH)", rm,
-                dict(mass=RMC["mass"], grade="B", src="dwyer", color="rmc")))
+                dict(mass=RMC["mass"], grade="A", src="dwyer", color="rmc")))
     u0, u1 = g["shelf_u"]
     for k, sv in enumerate(g["shelves_v"]):
         sh = _box(u0, u1, sv - 3, sv, 0, g["shelf_d"]).fuse(_box(u0, u1, sv - g["shelf_flange"], sv, 0, 3))

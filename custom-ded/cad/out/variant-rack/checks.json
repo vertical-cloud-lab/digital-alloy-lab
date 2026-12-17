@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 06:38",
+ "utc": "2026-12-17 07:30",
  "clash": {
   "pairs_intersected": 458,
   "summary": [
@@ -786,23 +786,23 @@
       "why": "hose into the housing's inlet"
      },
      {
-      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00A)",
       "b": "Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU)",
-      "volume_mm3": 300.82,
+      "volume_mm3": 300.66,
       "state": 6,
       "why": "line in its push-in union"
      },
      {
-      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00A)",
       "b": "Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU)",
-      "volume_mm3": 300.82,
+      "volume_mm3": 300.66,
       "state": 6,
       "why": "line in its push-in union"
      },
      {
-      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+      "a": "Gas panel: bulkhead unions (6, SMC KQ2E06-00A)",
       "b": "Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU)",
-      "volume_mm3": 300.82,
+      "volume_mm3": 300.66,
       "state": 6,
       "why": "line in its push-in union"
      },
@@ -1097,7 +1097,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 5.7
+  "seconds": 5.8
  },
  "motion": {
   "head_vs_static": [
@@ -1619,7 +1619,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 65.5
+  "seconds": 67.5
  },
  "bend": {
   "fiber": [
@@ -1997,5 +1997,5 @@
   },
   "mass_total_kg": 750.6
  },
- "seconds": 74.7
+ "seconds": 77.0
 }

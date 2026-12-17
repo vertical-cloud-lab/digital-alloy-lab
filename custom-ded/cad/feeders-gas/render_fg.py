@@ -87,7 +87,24 @@ def views():
     out.append(save(scene([(1650, -350, 1900), (1050, 425, 1500), (0, 0, 1)], ghost_op=0.10), "mixer"))
     # 6. the weighing feeder cut through its axis (Y = -190), seen from the front
     out.append(save(section(), "weighing-feeder-section"))
+    # 7. the purge rotameter (from Dwyer's STEP: tapered front, knob on the inlet axis), side profile from -X
+    out.append(save(rotameter_profile(), "rotameter"))
     return out
+
+
+def rotameter_profile():
+    """The gas panel seen edge-on from -X with a narrow lens: the rotameter's front face rises from 50 mm off the
+    plate at the inlet end to 63.5 mm at the outlet end (Dwyer's STEP), and the valve knob sits on the inlet axis."""
+    pl = scene([(-1800, 960, 830), (435, 960, 830), (0, 0, 1)], ghost_op=0.04)
+    pl.camera.view_angle = 14
+    y0, z0 = 893.0, 630.0                       # panel front face; rotameter bottom (panel frame v0 = 30)
+    labels = {"front face 63.5 mm off the plate (outlet end)": (435, y0 + 63.5, z0 + 380),
+              "50.0 mm (inlet end)": (435, y0 + 50.0, z0 + 2),
+              "valve knob, tip 100 mm out": (435, y0 + 100.0, z0 + 25.4),
+              "bulkhead unions (KQ2E06-00A)": (435, y0 + 12.0, z0 + 460)}
+    pl.add_point_labels(list(labels.values()), list(labels.keys()), font_size=18, point_size=8,
+                        point_color="#c0392b", shape_opacity=0.7, always_visible=True)
+    return pl
 
 
 def section(y_cut=-190.0):

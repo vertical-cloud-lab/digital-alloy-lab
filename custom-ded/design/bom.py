@@ -232,11 +232,12 @@ R = [
      1500.00),
     ("Gas", "Gas tubing and fittings (10 x 6.5 mm PU main and purge path, 6 x 4 mm PU carrier and shield lines, "
      "bulkhead unions, push-in elbows and adapters for the MFCs, valves, regulator and rotameter)", "SMC + others",
-     "TU1065 + TU0604 + KQ2E06-00 x 6 + KQ2LE10-00 + KQ2L, KQ2H and KQ2T fittings", 1, 300.00, "estimate",
-     "https://content2.smcetech.com/pdf/KQ2.pdf", "", "days",
+     "TU1065 + TU0604 + KQ2E06-00A x 6 + KQ2LE10-00 + KQ2L, KQ2H and KQ2T fittings", 1, 300.00, "estimate",
+     "https://content2.smcetech.com/pdf/KQ2_New.pdf", "", "days",
      "Parts from SMC's catalogs (read 2026-12-17); prices not read. Sized in custom-ded/cad/feeders-gas/README.md "
-     "(panel plumbing): 10 mm because a 4 mm bore runs 52 m/s at the 200 L/min purge. SMC's web catalog flags the "
-     "KQ2E06-00 suffix as discontinued (5/2012): confirm the current suffix when ordering", 200.00, 500.00),
+     "(panel plumbing): 10 mm because a 4 mm bore runs 52 m/s at the 200 L/min purge. Bulkhead unions: the "
+     "KQ2E06-00 was discontinued in 5/2012; the current KQ2E06-00A (brass, or -00N nickel-plated) is 27.3 mm long "
+     "instead of 34.5 (SMC KQ2 catalog, July 2025 edition, p. 128, read 2026-12-17T07:07Z)", 200.00, 500.00),
     # ---------------- Cooling (building chilled water; parts from the LPBF's #411 loop) ----------------
     ("Cooling", "Brazed-plate heat exchanger, B3-12A, 60 plates, 3/4 in. NPT", "Duda Energy", "B3-12A 60 plate", 1,
      150.00, "estimate", "https://www.dudadiesel.com/choose_item.php?id=HX1240", "2026-12-12", "days",

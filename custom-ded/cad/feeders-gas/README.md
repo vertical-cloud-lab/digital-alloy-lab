@@ -29,7 +29,7 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 - **Checks:** `checks.py` finds 0 clashes in all 8 build states of the baseline and all 7 of the rack variant.
 - **Merging:** a local trial merge with the other five CAD branches built and passed `checks.py` in both variants,
   with no clash in this subsystem. The main hose follows the head branch's new gland on its own (open question 10).
-- **Grades** (60 parts in this subsystem): A 2, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
+- **Grades** (60 parts in this subsystem): A 3, B 22, C 1, D 6, M 28. The six D parts are the two bought feeders,
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO unit's
   size is not published anywhere this run could reach: it is listed only on Alibaba, which showed a captcha on every
   route from the runner and the lab Pi, and the NTO family's reseller page shows its cabinet without dimensions.
@@ -47,6 +47,7 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 | Weighing feeder (new) | | ![](after-weighing-feeder.png) |
 | Weighing feeder, cut through its axis | | ![](after-weighing-feeder-section.png) |
 | Mixer and the main hose's bend | | ![](after-mixer.png) |
+| Purge rotameter from Dwyer's STEP, side profile (retry run) | | ![](after-rotameter.png) |
 
 The machine view uses the same camera in both columns. The other after views follow the parts to where they moved.
 The animation was not re-rendered, as the task asked.
@@ -75,9 +76,9 @@ listed there with their URL and sha256. They are not committed.
 |---|---|---|
 | Alicat BASIS 2 MFCs: 3 x BC-010L (carriers), 1 x BC-050L (shield) | B | spec sheet DOC-SPECS-BASIS p. 3; connector position scaled (C) |
 | ASCO 8262H022 24/DC solenoid valves (4: main, purge, carrier, shield) | B | ASCO 8262/8263 catalog, construction ref. 4 |
-| Dwyer RMC-104-SSV purge rotameter, surface-mounted | B | Bulletin F-43 fig. 2; valve knob scaled (C) |
+| Dwyer RMC-104-SSV purge rotameter, surface-mounted | A | Dwyer's STEP of the RMC series; knob position from the outline drawing (B), its diameters scaled (C) |
 | Victor GT350-60-580 two-stage regulator, CGA 580 | C | catalog size and mass; gauges and ports scaled from a photo |
-| SMC KQ2E06-00 bulkhead unions (6) | B | SMC KQ2 catalog |
+| SMC KQ2E06-00A bulkhead unions (6) | B | SMC KQ2 catalog, July 2025 edition |
 | TAL220B 5 kg load cell | B | data sheet |
 | Adafruit 4538 NAU7802 amplifier | A | Adafruit's STEP |
 | Pololu Tic T500 stepper controller | A | Pololu's STEP |
@@ -87,13 +88,38 @@ listed there with their URL and sha256. They are not committed.
 | Bought disc feeders (2 x cabinet, disc housing and hopper, outlet fitting) | D | class proxy: Raycham RC-PGF-S maker's page and scaled photo |
 | Weighing feeder made parts, stand, mixer and its bracket, clamp, panel plate, shelves, brackets, standoffs | M | designed here (`feeders_gas.py`) |
 
+**Maker CAD (second search, retry run, 2026-12-17 06:55-07:25 UTC).** Only Dwyer publishes CAD for any of these
+parts without a login.
+
+- **Dwyer RMC (now A).** The RMC-104-SSV page links a STEP of the RMC series and an outline drawing. The page answers
+  curl with "Access Denied" but loads in a plain browser with no challenge, and the files download directly.
+  - `rmc_104()` is rebuilt from the STEP's numbers and matches the maker's solid to 0.1 % by volume. The knob
+    region is left out of that comparison, because the STEP has no valve.
+  - Three things changed. The front face is not flat: it is 50.0 mm deep at the inlet end and rises 1.98 deg to
+    63.5 mm at the outlet end, so the old model was up to 13.5 mm too deep at the bottom. The cover has R 5.08 mm
+    corners. The 1/2 NPT ports and two blind 3/8-24 mounting holes are in the back face.
+  - The knob's tip is 100 mm from the back (the drawing's G + I, so B). Its diameters are scaled from the drawing,
+    which is not to scale (C).
+  - Neither file is committed: the page states no CAD license, and the drawing is marked as Dwyer's property.
+- **SMC bulkhead union (part change).** SMC discontinued the KQ2E06-00 in 5/2012. The current KQ2E06-00A (brass,
+  or -00N nickel-plated) has the same M14 x 1 thread and 17 mm hex, but it is 27.3 mm long instead of 34.5 and
+  weighs 28 g ([KQ2 catalog, July 2025 edition](https://content2.smcetech.com/pdf/KQ2_New.pdf), p. 128). The
+  model and BOM line G09 now use it. SMC's CAD needs a login.
+- **Still B or C.**
+  - Alicat gives CAD only through a request form, and ASCO's CAD sits behind Emerson's sign-in.
+  - Nobody publishes CAD for the Pololu 2267 stepper or the TAL220B cell. HT Sensor's December 2024 catalog
+    agrees with the cell's data sheet.
+  - The SMC tubing needs no CAD.
+
 The GT350 stays C. No dimensioned drawing or maker's CAD of it was found without a login (searched 2026-12-17):
 ESAB's manual library and esab.com, Victor's old site in the Wayback Machine, Josef Gases' spec sheets, Airgas and
 Grainger had none, and Zoro, GrabCAD and TraceParts blocked the runner or need a login. The nearest drawing is the
 single-stage G350's, figure 7-2 of ESAB's G-series manual
 [0056-3764](https://ldgsesabwe.blob.core.windows.net/instructionmanuals/BrandsVictor/0056-3764_AB.pdf). It is a
 different regulator, but it shows the family's outlet 45 deg below horizontal; the photo-scaled GT350 outlet is at
-48 deg.
+48 deg. The retry searched ESAB's public Manual Finder (nothing for GT350 or G350; part 0781-4264 finds only other
+manuals), Victor's regulator manual 0056-1625 (no dimensions) and likely file names in ESAB's manual store, with no
+GT350 drawing found. ESAB's US product pages for the GT350 and G350 return 404.
 
 ## Design notes
 
@@ -311,17 +337,20 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    contacts to `JOINTS_FG` and re-run the checks.
 9. **Purge rotameter range (BOM G02):** the RMC-104 reads 16-161 L/min of argon. If purges at 200 L/min are wanted,
    order the RMC-105-SSV (24-241 L/min, same body) instead. The low end then rises from 16 to 24 L/min.
-10. **Trial merge with the other five branches (local only, never pushed).** On 2026-12-17 at 06:15 UTC I merged
-    the heads of PRs 531 (coaxial head), 536 (motion and bed), 538 (lower bay), 529 (enclosure) and 534 (laser and
-    fiber) into this branch in a scratch worktree. Three conflicts, all mechanical:
+10. **Trial merge with the other five branches (local only, never pushed).** On 2026-12-17 at 06:15 UTC, and again
+    at 07:05 UTC on the same heads, I merged the heads of PRs 531 (coaxial head), 536 (motion and bed), 538 (lower
+    bay), 529 (enclosure) and 534 (laser and fiber) into this branch in a scratch worktree. Three conflicts, all
+    mechanical:
     - `checks.py`: each branch appends its own `JOINTS += ...` line at the same spot. Keep all of them.
     - `model.py`, `hose_route`: keep this branch's one-line delegation (item 1). PR 531's `MIX_Z` and `HOSE_K` go
       with it; nothing else uses them.
     - `model.py`, `machine_parts`: PR 538 ends with `return LB.swap(...)` and PR 529 with `return ENC.swap(...)`.
-      Chain them: `ps = LB.swap(ps, sys.modules[__name__], state)`, then PR 529's return line.
+      Chain them: keep PR 538's two lines above its return (the `sys.path` line and `from lower_bay import layout
+      as LB`), then `ps = LB.swap(ps, sys.modules[__name__], state)`, then PR 529's return line. Dropping the import
+      gives `NameError: name 'LB' is not defined`.
 
     The merged model (215 parts) built and passed `checks.py` in both variants. No clash involved this subsystem
     in any build state. The one clash was between two enclosure parts, the laser-safety window frame and the glove
-    ports (36 mm³, state 7). The main hose, now ending at PR 531's gland, keeps its 110 mm minimum radius at the rail
+    ports (36 mm³, state 7, in both variants). The main hose, now ending at PR 531's gland, keeps its 110 mm minimum radius at the rail
     bend. The span's own minimum radius is 283 mm or more, the hose clears the frame rails by 14.6 mm (14.1 on this
     branch), and it is 666-685 mm long instead of 580-608.

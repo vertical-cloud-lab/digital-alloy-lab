@@ -105,6 +105,31 @@
   "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."
  ],
  [
+  "Dwyer RMC series STEP and RMA/RMB/RMC outline drawing (linked from the RMC-104-SSV page, https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-mountable/Series-RM/p/RMC-104-SSV)",
+  "https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP",
+  {
+   "2485_RMC.STEP": "42f7e984ae4155cdafed0385a4325dc7af1b5b12b85020a19857541274df0ea2",
+   "2484_RM_DD.pdf (https://assets.dwyeromega.com/0/technical-drawings/2484_RM_DD.pdf)": "1d496ad091fd379fefa4c15f4ad7aaff454695f3572a7d085b8bca43f902ce22"
+  },
+  "Read 2026-12-17 07:03Z. The STEP is one solid for the whole RMC series, without the valve; rmc_104() is built from its measured numbers and matches it to 0.1 % by volume (body, knob region excluded). The drawing gives the knob's position (D 25.40 mm, I 63.50 mm full open); it is not to scale, so the knob's diameters are scaled from it (C). The page states no CAD license and the drawing is marked Dwyer's property, so neither file is committed."
+ ],
+ [
+  "SMC KQ2 one-touch fittings catalog, July 2025 edition (linked from SMC USA's KQ2E page)",
+  "https://content2.smcetech.com/pdf/KQ2_New.pdf",
+  {
+   "KQ2_New.pdf": "73a6ebd83050b7c474a84a2368b353f8bb17da4f2f3675d4db87b76b73020719"
+  },
+  "Read 2026-12-17 07:07Z. Printed p. 128 (PDF p. 129): KQ2E06-00A/-00N, L 27.3 mm, M 13.3 mm, 28 g. SMC's CAD needs a login (SMC USA, SMC World), so not used."
+ ],
+ [
+  "HT Sensor catalog, December 2024 (TAL220B row)",
+  "http://www.htc-sensor.com/uploadfile/download/202412261734333660.pdf",
+  {
+   "202412261734333660.pdf": "e2a3487b0f71c8682ec0bc295e48bc13b4d99cdc126682372a77b0cff502c4f5"
+  },
+  "Read 2026-12-17 07:08Z. Agrees with the data sheet: 55 x 12.7 x 12.7 mm. No CAD from HT Sensor or SparkFun."
+ ],
+ [
   "Alicat BASIS 2 operation manual rev 4",
   "https://documents.alicat.com/manuals/DOC-MANUAL-BASIS2.pdf",
   {

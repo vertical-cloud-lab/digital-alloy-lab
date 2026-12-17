@@ -24,8 +24,8 @@
  "grades": {
   "D": 6,
   "M": 28,
-  "B": 23,
-  "A": 2,
+  "B": 22,
+  "A": 3,
   "C": 1
  },
  "d_parts": [
@@ -521,19 +521,19 @@
   {
    "bulkhead": "carrier 2",
    "to": "Powder feeder 2",
-   "length_mm": 1289,
+   "length_mm": 1293,
    "min_radius_mm": 15.0
   },
   {
    "bulkhead": "carrier 1",
    "to": "Powder feeder 1",
-   "length_mm": 1820,
+   "length_mm": 1824,
    "min_radius_mm": 15.0
   },
   {
    "bulkhead": "carrier 3 (weighing feeder)",
    "to": "Weighing feeder",
-   "length_mm": 3210,
+   "length_mm": 3214,
    "min_radius_mm": 15.0
   }
  ],
