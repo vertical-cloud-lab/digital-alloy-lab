@@ -55,7 +55,7 @@ PARTS = [
     ("U14", "LDO 3.3 V from 12 V: the isolator's field side and the H-bridge's logic", "HT7533-1", 1, "jlc", ""),
     # protection on each field input
     ("D1", "Schottky, 3 A: 24 V reverse-polarity protection", "SS34", 1, "jlc", "JLC basic part"),
-    ("D2", "Schottky: the isolated 5 V into the Pico's VSYS beside USB", "B5819W", 1, "jlc", ""),
+    ("D2", "Schottky: the isolated 5 V into the Pico's VSYS beside USB", "B5819W SL", 1, "jlc", "JLC basic part"),
     ("D3", "TVS 33 V: 24 V input", "SMBJ33A", 1, "jlc", ""),
     ("D4", "TVS 15 V: 12 V input", "SMBJ15A", 1, "jlc", ""),
     ("D5,D6", "TVS 58 V: each 48 V feed, after its fuse", "SMBJ58A-13-F", 2, "jlc", "the TVS issue 551's board uses"),
@@ -75,7 +75,7 @@ DK_MPN = {
     "PZ254-1-20-Z-8.5": "PPTC201LFBN-RC",
     "74HCT125PW,118": "SN74HCT125PWR",
     "SS34": "SS34-E3/57T",
-    "B5819W": "B5819W-7-F",
+    "B5819W SL": "B5819W-7-F",
     "SMBJ33A": "SMBJ33A-13-F",
     "SMBJ15A": "SMBJ15A-13-F",
     "mSMD110-33V": "1812L110/33MR",
@@ -90,7 +90,8 @@ NOT_AT_JLC = {"SC1631": "not stocked (the search returns an unrelated part)"}
 
 # Off-board items the board's order needs (bought, not from JLC).
 OFF_BOARD = [
-    ("UM 72 DIN carrier (as the opto board's, parts.csv C3)", 20.00, "BOM (bom-full)"),
+    ("a 3D-printed DIN-rail carrier (PETG, printed at BYU; a Phoenix UM 72 like the opto board's is $20)", 0.00,
+     "BYU-printed"),
 ]
 
 # JLCPCB's published fees, as estimates for the order day (read at checkout).
@@ -202,9 +203,11 @@ def num(x):
         return None
 
 
-def estimate(rows):
+def estimate(rows, assembled=None):
+    """JLC's price for 5 PCBs with `assembled` of them assembled (JLC assembles as few as 2), plus the loose parts for
+    the assembled ones, the duty and the shipping share."""
     j = JLC
-    n = j["boards"]
+    n = assembled or j["boards"]
     ext = sorted({r["mpn"] for r in rows if r["placed_by"] == "jlc" and r.get("jlc_lib") == "expand"})
     parts = 0.0
     missing = []
@@ -234,24 +237,35 @@ def estimate(rows):
                 loose=loose, off_board=off_board, total=total)
 
 
-def write_md(rows, e):
+LEAN = 2  # the order the cap check prices: 5 PCBs, 2 assembled (one for FT-1, one spare)
+
+
+def write_md(rows, e, e2):
     j = JLC
+    rng = lambda a, b: f"${a:,.0f}-{b:,.0f}"
     L = ["# The piston and hopper board: JLC estimate", "",
-         f"Written by `phb_parts.py` from `out/phb-parts-live.csv`. Part prices are live reads (the times are in the CSV);",
+         "Written by `phb_parts.py` from `out/phb-parts-live.csv`. Part prices are live reads (the times are in the CSV);",
          "JLC's fees are its published ones as estimates, and the duty is an estimate: JLC's checkout shows the real one.", "",
-         f"| | {e['n']} boards, assembled |", "|---|---:|",
-         f"| PCB, 4-layer, about 100 x 72 mm (estimate) | ${j['pcb_usd'][0]:.0f}-{j['pcb_usd'][1]:.0f} |",
-         f"| Assembly setup, stencil and {len(e['ext'])} extended-part fees (${j['extended_fee_usd']:.0f} each) | ${e['fixed']:.2f} |",
-         f"| SMT and through-hole joints (estimate: {j['smt_joints']} and {j['tht_joints']} a board) | ${e['joints']:.2f} |",
-         f"| Parts JLC places, at its live prices with {int((j['attrition'] - 1) * 100)} % attrition | ${e['parts']:.2f} |",
-         f"| Basic passives and LEDs (estimate) | ${j['passives_usd_board'][0] * e['n']:.0f}-{j['passives_usd_board'][1] * e['n']:.0f} |",
-         f"| **JLC goods** | **${e['goods'][0]:.0f}-{e['goods'][1]:.0f}** |",
-         f"| US duty and fees ({int(j['duty_frac'][0] * 100)}-{int(j['duty_frac'][1] * 100)} %, estimate) | ${e['duty'][0]:.0f}-{e['duty'][1]:.0f} |",
-         f"| Half of one DHL shipment with issue 551's board (estimate) | ${j['ship_share_usd'][0]:.0f}-{j['ship_share_usd'][1]:.0f} |",
-         f"| Bought loose: {e['n']} Pico 2 (Digi-Key, live) and the terminal plugs (JLC, live) | ${e['loose']:.2f} |",
-         f"| Off the board: {', '.join(n for n, _, _ in OFF_BOARD)} | ${e['off_board']:.2f} |",
-         f"| **Total for {e['n']} boards** | **${e['total'][0]:.0f}-{e['total'][1]:.0f}** |",
-         f"| A board | ${e['total'][0] / e['n']:.0f}-{e['total'][1] / e['n']:.0f} |", ""]
+         f"| 5 PCBs, of which | {e['n']} assembled | {e2['n']} assembled |", "|---|---:|---:|",
+         f"| PCB, 4-layer, about 100 x 72 mm (estimate) | {rng(*j['pcb_usd'])} | {rng(*j['pcb_usd'])} |",
+         f"| Assembly setup, stencil and {len(e['ext'])} extended-part fees (${j['extended_fee_usd']:.0f} each) "
+         f"| ${e['fixed']:.2f} | ${e2['fixed']:.2f} |",
+         f"| SMT and through-hole joints (estimate: {j['smt_joints']} and {j['tht_joints']} a board) "
+         f"| ${e['joints']:.2f} | ${e2['joints']:.2f} |",
+         f"| Parts JLC places, at its live prices with {int((j['attrition'] - 1) * 100)} % attrition "
+         f"| ${e['parts']:.2f} | ${e2['parts']:.2f} |",
+         f"| Basic passives and LEDs (estimate) | {rng(j['passives_usd_board'][0] * e['n'], j['passives_usd_board'][1] * e['n'])} "
+         f"| {rng(j['passives_usd_board'][0] * e2['n'], j['passives_usd_board'][1] * e2['n'])} |",
+         f"| **JLC goods** | **{rng(*e['goods'])}** | **{rng(*e2['goods'])}** |",
+         f"| US duty and fees ({int(j['duty_frac'][0] * 100)}-{int(j['duty_frac'][1] * 100)} %, estimate) "
+         f"| {rng(*e['duty'])} | {rng(*e2['duty'])} |",
+         f"| Half of one DHL shipment with issue 551's board (estimate) | {rng(*j['ship_share_usd'])} | {rng(*j['ship_share_usd'])} |",
+         f"| Bought loose: a Pico 2 a board (Digi-Key, live) and the terminal plugs (JLC, live) "
+         f"| ${e['loose']:.2f} | ${e2['loose']:.2f} |",
+         f"| Off the board: {', '.join(n for n, _, _ in OFF_BOARD)} | ${e['off_board']:.2f} | ${e2['off_board']:.2f} |",
+         f"| **Total** | **{rng(*e['total'])}** | **{rng(*e2['total'])}** |",
+         f"| An assembled board | {rng(e['total'][0] / e['n'], e['total'][1] / e['n'])} "
+         f"| {rng(e2['total'][0] / e2['n'], e2['total'][1] / e2['n'])} |", ""]
     if e["missing"]:
         L += [f"Not priced at JLC (no live price): {', '.join(e['missing'])}.", ""]
     L += ["Extended parts (JLC charges a loading fee for each): " + ", ".join(e["ext"]) + ".", ""]
@@ -302,8 +316,8 @@ def main():
     else:
         with open(LIVE) as f:
             rows = list(csv.DictReader(f))
-    e = estimate(rows)
-    md = write_md(rows, e)
+    e, e2 = estimate(rows), estimate(rows, LEAN)
+    md = write_md(rows, e, e2)
     print(md)
     readme = HERE / "README.md"
     txt = readme.read_text()
