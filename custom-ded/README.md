@@ -36,7 +36,9 @@ DED's slow steps now, not after the LPBF runs.**
   - **Throughput.** In the campaign twin ([`compare/`](compare/README.md)), with the same 40 hours a week of people,
     it screens about **540 Cu-Ni-Al-Fe-Mn compositions a year against the LPBF's 33**. Each composition costs about
     **$53 against $769** in consumables and **3.5 against 28 people-hours**. The reason: one atomizer run feeds about
-    20 DED pads, while every LPBF composition needs its own successful atomizer lot.
+    20 DED pads, while every LPBF composition needs its own successful atomizer lot. The twin assumes the five
+    feeders that reach the whole box. CuDED-1 as drawn has three, which reach 3–5 % of it; two more disc feeders
+    cost about $6,500 at the audited listing ([`compare/`](compare/README.md), section 2).
   - **Powder.** In the lab's own C63000 lot, 69 % of the powder falls in the DED window (45–150 µm), against 23 % in
     the LPBF window ([`lab-fit/feedstock.md`](lab-fit/feedstock.md)).
   - **Funding.** The Navy money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA, ONR Global TOEE 27.1
@@ -45,11 +47,16 @@ DED's slow steps now, not after the LPBF runs.**
   - ask Facilities for the circuit, or for the 45 kVA transformer the atomizer's maker recommended;
   - run the Mines and Utah trial with the lab's NAB and CuNi powder, to set the window before buying;
   - do the back-reflection study and the six CAD reconstruction children.
-- **What would move the DED to first:**
+- **What would move the DED to first** ([`compare/`](compare/README.md), section 5):
   - the ONR YIP being funded;
-  - a circuit that comes quickly;
-  - the LPBF's used laser chain slipping;
+  - the atomizer failing to make usable aluminum powder, with no blended feed to fall back on;
+  - first-year throughput being the only goal: the twin gives 266 compositions in the first year from the order
+    with the DED first, against 183 with the LPBF first;
+  - the LPBF's used laser chain slipping past its 15-week top;
   - a requirement for graded Cu-Ni-Al-Fe-Mn libraries before aluminum parts.
+
+  A new circuit removes the DED's power blocker but doesn't change the order by itself. A pure-copper requirement
+  makes the DED later and dearer (cold-wire TIG or a 2 kW laser), which strengthens LPBF first.
 
 ### The leading DED design: CuDED-1
 
@@ -127,7 +134,7 @@ CB 154's circuits.
 | Part quality | 30 µm layers; fine features; tensile bars in the process the alloys are meant for | 1–2 mm beads; walls and pads that need machining; 99.5 % expected density | LPBF |
 | Compositions a year (twin) | 33 (17–50) | 539 (428–602) | DED, about 16× |
 | Consumables and people-hours a composition (twin) | $769; 28 h | $53; 3.5 h | DED |
-| Atomizer feedstock | Al melts far below 1,300 °C; 15–63 µm yield is the bottleneck | 69 % of C63000 powder in 45–150 µm; NAB yes, CuNi 90/10 probably, CuNi 70/30 no (60 °C margin) | DED |
+| Atomizer feedstock | Al melts far below 1,300 °C; 15–63 µm yield is the bottleneck | 69 % of C63000 powder in 45–150 µm; NAB yes, CuNi 90/10 probably, CuNi 70/30 no (60 °C margin) | LPBF on melting, DED on yield |
 | Funding | DOE Genesis (FLAIME), NRL Al-alloy BAA, NSF MRI | ONR YIP FY27 (pending), Navy ManTech, TOEE 27.1, America Makes DED call | both; more Navy money for DED |
 | Safety | 400 W in a Class 1 box; Al dust; no Ni | 1–1.5 kW in a Class 1 box; copper back reflection; Ni fume | LPBF |
 | Room fit | benchtop; runs on 1PA-3,5 | 1.3 × 0.9 m floor, 2.1 m tall, 625 kg; new circuit; HEPA duct | LPBF |
@@ -145,7 +152,9 @@ CB 154's circuits.
 | [`design/`](design/architecture.md) | What would we build, and does CB 154 power and cool it? | CuDED-1 (above). Power is the first decision. Building chilled water through a plate exchanger is enough |
 | [`cad/`](cad/README.md) | Does it fit? | Yes, with 0 clashes and every motion sweep clear. It misses the height target and needs a separate laser rack. Fidelity: 12 B, 58 D |
 | [`sim/meltpool/`](sim/meltpool/README.md) | What power does each alloy need, by wavelength? | See the figure above. The fast analytic model is within −20 % to +13 % of the transient 3D model. The IR validation points needed about half the liquid-pool power |
-| [`sim/stream-gas/`](sim/stream-gas/README.md), [`sim/wall/`](sim/wall/README.md), [`sim/cluster/`](sim/cluster/README.md) | Powder stream, shielding gas, wall distortion; cluster jobs | see each README |
+| [`sim/stream-gas/`](sim/stream-gas/README.md) | Where does the powder go, and is a gas shroud enough? | The 4-jet head's powder waist is about 2.6 mm wide whatever the carrier flow. A 2 mm pool catches 68 % at the focus and 35–40 % at ±2 mm of standoff error. In open air the pool sees 1,900–53,000 ppm O₂, so keep the purged chamber (9–130 ppm at 500 ppm, a floor). It purges to 500 ppm in about 19 min at 100 L/min |
+| [`sim/wall/`](sim/wall/README.md) | How hot and how bent does a small wall get? | A 60 × 40 mm NAB or CuNi wall reaches 480–690 °C at the top by layer 80, with no steady state. It bows 0.04–0.11 mm on a plate that floats on the heater, and 0.11–0.34 mm if clamped hot, so let the plate float. A pure-Cu wall on a cold plate stays below 200 °C for 63 layers, outside the 1.5 kW IR window |
+| [`sim/cluster/`](sim/cluster/README.md) | What is too big for the runner? | 26 ORC runs, about 2,400 core-hours (1,060 for priority 1): O₂ at the pool, powder stream, melt pool and a 3D wall. Ready to run; none submitted |
 | [`safety/`](safety/README.md) | What makes each route safe in CB 154? | Class 1 for any laser; back-reflection protection; Ni fume capture; argon O₂ monitor. Controls cost $20,500–83,500 for a laser gantry, including facility work |
 | [`fast-track/`](fast-track/README.md), [`pareto/`](pareto/README.md) | Cheapest dense copper wall; per-subsystem options | the table above |
 | [`compare/`](compare/README.md) | Which first? | the answer above; campaign twin in `compare/twin.py` |
