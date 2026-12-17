@@ -25,9 +25,10 @@ DED's slow steps now, not after the LPBF runs.**
     broken (PR 294's 200 W study). The lab already uses copper DED at Utah (InssTek MX-Lab, 500 W) and at Mines
     (FormAlloy X2, 1 kW, and a CMT cobot), which is where the ONR YIP proposal plans its DED work.
 - **Why the DED is not ready.**
-  - **It is a one-day design.** 34 of its 75 BOM lines are still estimates, and 52 of the 82 machine parts in its CAD are still envelopes.
-    Its first dense wall is about 21–22 weeks out with one student at 20 hours a week, or about 15 weeks with two
-    ([`fast-track/`](fast-track/README.md)). The LPBF has had a month of design; this has had a day.
+  - **It is a one-day design.** 34 of its 75 BOM lines are still estimates, and 52 of the 82 machine parts in its
+    CAD are still envelopes. Its first dense wall is about 21–22 weeks out with one student at 20 hours a week, or
+    about 15 weeks with two ([`fast-track/`](fast-track/README.md)). The LPBF has had a month of design; this has
+    had a day.
   - **It needs a circuit CB 154 doesn't have.** Its 1 kW laser needs a new 208 V 40 A two-pole circuit, or a panel
     on the atomizer's transformer interlocked so the two never run together ([`design/`](design/architecture.md)).
     PR 294's fast track already claims the one possibly free outlet, 1PA-3,5, for its own laser. So if both machines
@@ -35,16 +36,17 @@ DED's slow steps now, not after the LPBF runs.**
 - **Why the DED is the better discovery machine, and so comes second rather than never.**
   - **Throughput.** In the campaign twin ([`compare/`](compare/README.md)), with the same 40 hours a week of people,
     it screens about **540 Cu-Ni-Al-Fe-Mn compositions a year against the LPBF's 33**. Each composition costs about
-    **$53 against $769** in consumables and **3.5 against 28 people-hours**. The reason: one atomizer run (about 1 kg)
-    feeds about 15 DED pads (10–20), while every LPBF composition needs its own successful atomizer lot. The twin assumes the five
-    feeders that reach the whole box. CuDED-1 is designed for three (the CAD draws two), which reach 3–5 % of it.
-    Two more disc feeders cost about $6,500 at the audited listing, plus a fifth splitter inlet, carrier
-    mass-flow controller and feeder channel, since the design stops at four ([`compare/`](compare/README.md),
-    section 2).
+    **$53 against $769** in consumables and **3.5 against 28 people-hours**. The reason: one atomizer run (about
+    1 kg) feeds about 15 DED pads (10–20), while every LPBF composition needs its own successful atomizer lot. The
+    twin assumes the five feeders that reach the whole box. CuDED-1 is designed for three (the CAD draws two),
+    which reach 3–5 % of it. Two more disc feeders cost about $6,500 at the audited listing, plus a fifth splitter
+    inlet, carrier mass-flow controller and feeder channel, since the design stops at four
+    ([`compare/`](compare/README.md), section 2).
   - **Powder.** In the lab's own C63000 lot, a size model fitted to the SEM particle count puts 69 % of the powder
     in the DED window (45–150 µm), against 23 % in the LPBF window ([`lab-fit/feedstock.md`](lab-fit/feedstock.md)).
-  - **Funding.** Navy and other defense money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA, America Makes' DED
-    qualification call and DLA's strategic-materials BAA (`funding/leads/`, [`compare/`](compare/README.md) section 6).
+  - **Funding.** Navy and other defense money fits copper DED: ONR YIP FY27 (pending), the Navy ManTech BAA,
+    America Makes' DED qualification call and DLA's strategic-materials BAA (`funding/leads/`,
+    [`compare/`](compare/README.md) section 6).
 - **What to do this month, with no regrets.** Each of these is a drafted ping in [`pings/`](pings/README.md):
   - ask Facilities for the new circuit, and for the price of an interlocked panel on the atomizer's transformer;
   - run the Mines and Utah trial with the lab's NAB powder and a bought CuNi lot, to set the window before buying;
@@ -100,8 +102,8 @@ DED's slow steps now, not after the LPBF runs.**
     needs the heater managed, and a Raycus on 208 V needs a buck-boost transformer to 230 V (BOM line C08).
   - The 1.5 kW lasers cost no more than the 1 kW ones, so the circuit sets the laser size, not the price.
 - **CAD** ([`cad/`](cad/README.md)):
-  - 82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states. Motion sweeps clear by at least 5 mm, and the fiber bends at
-    150 mm.
+  - 82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states. Motion sweeps clear by at
+    least 5 mm, and the fiber bends at 150 mm.
   - It measures 1,320 × 871 mm, is 2,142 mm tall (over the 2.0 m target) and weighs about 625 kg (estimate).
   - The laser box needs its own rack.
 - **Safety** ([`safety/`](safety/README.md)):
@@ -116,7 +118,9 @@ DED's slow steps now, not after the LPBF runs.**
 
 [![CuDED-1 printing its test wall: still from the animation](media/poster.png)](media/cuded1-assembly-run.mp4)
 
-The text-free animation of CuDED-1 being assembled and printing its wall (108 s): [`media/cuded1-assembly-run.mp4`](media/cuded1-assembly-run.mp4), also [on YouTube](https://www.youtube.com/watch?v=fiUeDxkCFAE) (unlisted).
+The text-free animation of CuDED-1 being assembled and printing its wall (108 s):
+[`media/cuded1-assembly-run.mp4`](media/cuded1-assembly-run.mp4), also
+[on YouTube](https://www.youtube.com/watch?v=fiUeDxkCFAE) (unlisted).
 
 ![Minimum delivered power for a fused bead by alloy and heat source](sim/meltpool/figures/min_power_summary.png)
 
