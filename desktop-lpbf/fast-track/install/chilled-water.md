@@ -1,7 +1,14 @@
-# The chilled-water loop: bypass range, flow-switch trip point, bleeds and the tank vent (#494)
+# Chilled water for FT-1: the chiller's hookup now, the building loop's checks for later (#494)
 
-This note closes three checks that chapter 5 of the every-step video leaves open. The loop itself is #411's design,
-in [`../cooling/README.md`](../cooling/README.md) and [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv).
+**Under the $35,000 cap ([`../budget-35k/`](../budget-35k/README.md), issue 544), FT-1 cools its water-cooled laser,
+the scan head and the beam dump with a TEYU CW-6000DN chiller** (budget-35k `adds.csv` A06). The building loop (L10w,
+#411's design in [`../cooling/README.md`](../cooling/README.md) and [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv))
+waits until Facilities approves the tie-in and a later budget pays for it. So this note has two parts:
+
+- **§0, now:** the chiller's hookup: its bypass, the laser branch's flow switch, the fill and the air, and
+  commissioning. The budget had the chiller but none of this (it had stayed with the loop's later rows). It is now
+  booked within the cap: about $231 on top of the chiller.
+- **§1–4, later:** the three checks that chapter 5 of the every-step video leaves open on the loop.
 
 | Beat | The open check |
 |---|---|
@@ -9,10 +16,41 @@ in [`../cooling/README.md`](../cooling/README.md) and [`../cooling/parts-loop.cs
 | 5.0050 | whether the 1.0 gpm flow switch opens above 3.5 L/min on falling flow |
 | 5.0053 | a bleed valve at the high points, and a vent on the closed tank |
 
-Out of scope here, because they belong to other runs: the chiller circuit, the heat exchanger's plate grade, the ASCO
-fallback pressure, the pressure test's criterion, and the relay and `ftctl` code for the trip string.
+The numbers in §0 come from [`chiller_calc.py`](chiller_calc.py) → [`out/chiller.json`](out/chiller.json). Each is
+labeled **source**, **model** or **estimate**. Out of scope here, because they belong to other runs: the chiller
+circuit (the CW-5200 or the CW-6000DN; issue 493), the heat exchanger's plate grade, the ASCO fallback pressure, the
+pressure test's criterion, and the relay and `ftctl` code for the trip string (PR 510).
 
 ## Short answer
+
+**Now, on the chiller (§0):**
+
+- **A bypass at the chiller, from its supply back to its return.** TEYU doesn't say which pump the DN carries. Its
+  1.69 kW maximum draw is 0.56 kW over the DH's, whose pump is the 0.05 kW one. That fits the family's 0.6 kW pump,
+  rated to 4 bar (source: TEYU's page; the match is our inference). Without a bypass, our branches' 9.5–11.5 L/min
+  leave that pump near shutoff, at about 3.9 bar (model). That is over IPG's 3.5 bar. A ball valve partly open
+  (B0345, one of ten bought now) passes about 36 L/min back to the chiller and holds its front-panel gauge at 2.5 bar
+  (model). With the smaller 0.37 kW pump the branches alone give 2.6 bar, and the valve passes only about
+  11 L/min (model).
+- **One FS-150 flow switch on the laser branch** (B0338, one of two bought now), in series with the head's switch
+  (H-03) and the chiller's alarm contact, on the Pi's existing WATER_OK input. That needs no new input and no new
+  `ftctl` code. The chiller's own flow alarm can't stand in for it: with the bypass open, the chiller sees about
+  46 L/min (model) whether or not the laser branch is blocked.
+- **The laser branch has no valve.** The bypass sets its pressure, so nothing on the branch can be shut by mistake.
+  The needle valves (B0342) wait with the loop. Fit them only if commissioning finds the laser under 4.5 L/min.
+- **No separate gauge and no bleed valves.** The CW-6000 has its own water-pressure gauge on its front panel (source:
+  its manual's parts list), and the laser's inlet sits 0.2–0.4 bar below it (model). Air leaves the loop through
+  the chiller's own tank, which the returns flow into. TEYU's manual expects the first run to empty the air from the
+  pipes and the level to drop, and has you top up (source).
+- **Keep the head's 6 mm tube short: 2 m or less, in and out together.** Its 4 mm bore loses about 1.4 bar a meter at
+  5 L/min (model). With 2 m the head gets about 4.5 L/min; with 4 m, 3.0 L/min (model, against SCANLAB's "typical"
+  5 L/min). Run the 3/8 in. Push-Lok to within a meter of the head.
+- **The FS-150 has to be checked in place.** It can open anywhere from 2.6 to 4.35 L/min on falling flow (§2), below
+  IPG's 3.5 L/min minimum at the low end. Commissioning measures where the bought unit opens (§0.3). Keep it if
+  it opens at 3.6 L/min or more. If not, run the laser at 4.5 L/min or more, log it, and buy the adjustable FS-200
+  (W22b) when the budget allows.
+
+**Later, on the building loop (§1–4):**
 
 - **Bypass: the Procon 10820 as listed probably doesn't reach 30 psi. Order Procon's 30–59 psi spring instead.**
   - **What the listing says.** The seller's page (read 2026-12-17) gives "Pressure relief valve rated for 225 PSI",
@@ -42,13 +80,91 @@ fallback pressure, the pressure test's criterion, and the relay and `ftctl` code
   - set it in place to open at 3.8 L/min on falling flow, read on the branch's rotameter.
 
   A cheaper route is to keep the FS-150, measure its falling point on the loop, and keep it only if it opens at
-  3.6 L/min or more. This only matters when a water-cooled laser is on the loop: FT-1's YLR-300-AC is air-cooled,
-  and its switch position is jumpered.
+  3.6 L/min or more. FT-1's laser is the water-cooled YLR-400-SM-EOS (`parts.csv` L1), so this applies to the
+  chiller's laser branch now (§0) as well as to the loop.
 - **Bleeds and vent: three bleed valves and a vented tank, about $70–110 (estimate).** The bleeds go at the loop's
   three high points: the scan head's return, the laser's water block return, and the heat exchanger's upper
   loop-side port. The tank gets a third bulkhead on top, with a screened breather vent. The returns already drop into
   the tank's headspace, so the tank is where air leaves the loop; the bleeds are for the first fill and after
   service.
+
+## 0. Now: the CW-6000DN's hookup
+
+### 0.1 What goes where
+
+```
+chiller OUT (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┬─ 3/8 in. Push-Lok, 2 m ─ branch tees ─┬─ laser:  FS-150 ─ laser ──────────┐
+                                                 │                                       ├─ head:   3/8 in. to ≤ 1 m, then 6 mm ┤
+                                     bypass ball valve (B0345)                           └─ dump:   FT-110 (power checks) ──────┤
+                                                 │                                                                              │
+chiller IN  (Rp1/2) ─ BSPP x NPT adapter ─ tee ─┴─ 3/8 in. Push-Lok, 2 m ─ branch tees ────────────────────────────────────────┘
+```
+
+- **At the chiller:** BSPP-to-NPT adapters in its Rp1/2 ports (don't screw NPT straight into BSPP threads), a tee on
+  each, and the bypass ball valve across the two tees. With the bypass at the chiller, the hoses to the machine carry
+  only the branch flow.
+- **To the machine:** the 2 m pair of 3/8 in. Push-Lok already in B0313, and branch tees at the machine. At 11.5 L/min
+  the pair loses about 0.38 bar (model).
+- **The laser branch:** the FS-150 (1/2 in. MNPT, with 1/2 in. × 3/8 in. barb adapters) in the laser's supply line,
+  mounted with its terminals up as Gems calibrates it. There is no valve on this branch.
+- **The head:** 3/8 in. hose to within a meter of the head, then the 6 mm PU tube (B0084) on reducers. Its switch,
+  H-03, stays in the return as the I/O list has it.
+- **The dump:** as L9 has it, with its FT-110 turbine meter. It flows only during power checks.
+- **Parts:** `adds.csv` A28 lists the fittings (the adapters, tees, nipples, clamps and tape; $75, estimate) and A29
+  the first fill (distilled water, 5 gal, $10). The chiller's 12 L tank and the lines take about 14 L (estimate).
+
+### 0.2 Wiring the cooling string
+
+On the Pi's WATER_OK input (GPIO 2, through the opto board; `../control/io-list.csv` H-03), wire in series, all
+closed when healthy:
+
+1. **H-03,** the head's flow switch (normally open, closed at flow), as now;
+2. **the laser branch's FS-150** (SPST normally open, closed at flow);
+3. **the chiller's alarm contact:** whichever of its NO and NC contacts is closed while the chiller runs without an
+   alarm. The manual rates them under 5 A and under 300 V (source, its section 5). Pick the contact with a meter at
+   commissioning (§0.3, step 2).
+
+Any open contact raises `COOLING_FAULT`, the fault the control README already has. With the chiller off, both flow
+switches open, so a powered-down chiller can't read as healthy even if its alarm relay drops out to "no alarm".
+This adds no Pi input and no `ftctl` code (PR 510 owns the supervisor). The loop's K5, which also takes the string
+into the G9SE's channels in hardware (`../cooling/README.md` §2.5), waits with the loop (bom-full B0327). On the
+chiller, the laser's own temperature protection is the hardware backstop. This is machine protection, not a
+safety function in [`safety-pl.md`](safety-pl.md).
+
+### 0.3 Commissioning (an hour, with the laser off)
+
+1. **Fill.** Distilled water through the chiller's fill port into the level gauge's green band, slowly and without
+   overfilling (source: TEYU's manual, Installation, step 2).
+2. **Choose the alarm contact, before the machine's hoses go on.** Fit the adapters, tees and bypass valve at the
+   chiller, cap the two tee outlets, open the bypass and start the chiller. Then close the bypass: the flow stops and
+   the chiller raises its flow alarm. The contact that opens is the one for the string (§0.2). Open the bypass again
+   at once: a few seconds at shutoff head is fine for a centrifugal pump, minutes are not (estimate). Doing this with
+   the outlets capped keeps the 3.9 bar shutoff head (model) away from the laser.
+3. **Connect, run, leaks and air.** Connect the machine's hoses, bypass fully open, and start. Check every joint for
+   leaks at once (source: the manual, step 4). Run 10 minutes. The first run "empties the air in the water pipe", the
+   level drops, and you top it up; early bubbles can trip the flow alarm now and then (source: the manual, steps 4
+   and 5). At about 1 m/s or more in the laser's and the head's lines (model), the flow carries the air back to the
+   tank. If the head's flow stays low after that, crack its return push-in for a moment to let air out.
+4. **Set the pressure.** Close the bypass slowly until the chiller's front-panel gauge reads 2.5 bar (2.0–3.0 is
+   fine). The laser's inlet then sits about 0.2–0.4 bar lower, inside IPG's 1.5–3.5 bar (model). Never close the
+   bypass fully with the machine connected: about 3.9 bar with the 0.6 kW pump (model).
+5. **Measure the laser's flow.** With the chiller stopped, put the laser's return hose into a graduated bucket. Run
+   30 seconds and read the volume: 2.25 L is 4.5 L/min. Put the hose back and top up. Pass: 4.5 L/min or more (IPG's
+   minimum is 3.5). If it's under, close the bypass toward 3.0 bar and measure again.
+6. **Find where the FS-150 opens.** Open the bypass in steps. At each step, time a fill as in step 5 and note when
+   WATER_OK drops. Keep the switch if it opens at 3.6 L/min or more. If it opens lower, run the laser at 4.5 L/min or
+   more, note it in the build log, and put the FS-200 (W22b) on the next budget. Then reset the bypass as in step 4.
+7. **Check the string.** With everything flowing, WATER_OK reads high. Stop the chiller: WATER_OK drops. Unplug the
+   chiller's alarm lead: WATER_OK drops.
+8. **Temperature.** Set the chiller to constant-temperature mode at 22 °C, inside IPG's 21–25 °C plan window and
+   above the room's dew point up to 24 °C and 70 % RH (`../cooling/README.md` §2.4). Its intelligent mode tracks the
+   room, which can take the water out of that window (our reading of TEYU's two modes).
+
+### 0.4 Power
+
+The chiller needs its own 120 V 20 A circuit: up to 17.4 A at 110 V (source: TEYU). That is room circuit C in
+[`power.md`](power.md), Facilities' work, and is listed there as now. The building loop's pump circuit F waits with
+the loop.
 
 ## 1. The bypass valve (beat 5.0048)
 
@@ -144,9 +260,10 @@ FS-4 line, not the FS-150. On the same tolerances it would need about 7 L/min in
 5. **The head branch keeps its FS-150 at 1.0 gpm.** SCANLAB gives 5 L/min as "typical" and no minimum, so that switch
    is a flow-present check. At 5 L/min it closes with at least 13 % to spare.
 
-**This matters only with a water-cooled laser on the loop.** The cooling README plans FT-1, FT-1T3 and FT-1V on the
-air-cooled YLR-300-AC, with the laser branch's switch position jumpered (§2.5). The control README and `io-list.csv`
-name a YLR-400-SM-EOS. Which laser FT-1 carries is settled elsewhere. With a water-cooled one, do the above.
+**FT-1's laser is water-cooled,** the YLR-400-SM-EOS (`parts.csv` L1, bom-full B0073; the control README and
+`io-list.csv` agree). An earlier plan put FT-1 on the air-cooled YLR-300-AC with this switch position jumpered; that
+laser is now only the 120 V option L1v1. So the laser branch needs its switch on the chiller now (§0) and on the
+loop later.
 
 ## 3. Bleeds at the high points and a vent on the tank (beat 5.0053)
 
@@ -176,22 +293,33 @@ bubbles along at the branch speeds: about 1.2 m/s in the 3/8 in. branch hose at 
 outlet, the laser block and the head, in that order, until each runs clear. Repeat after any service that opens the
 loop.
 
-## 4. Parts this changes (in `parts-loop.csv` and `bom-rows.csv`)
+## 4. Parts this changes (in `parts-loop.csv`, `bom-rows.csv` and `budget-35k`)
+
+**Now, on the chiller** (booked in `../budget-35k/`; check.py passes):
+
+| Row | Change | Price |
+|---|---|---|
+| bom-full B0338 | one of the two FS-150s, on the laser branch (`decisions.csv`, qty 1) | $136.99 |
+| bom-full B0345 | one of the ten ball valves, for the bypass (qty 1) | $8.75 |
+| `adds.csv` A28 | the hookup's fittings: BSPP-to-NPT adapters, tees and nipples for the bypass, branch tees, barb adapters for the FS-150, clamps, tape | $75 (estimate) |
+| `adds.csv` A29 | distilled water, 5 gal: the first fill | $10 (estimate) |
+
+**Later, with the loop:**
 
 | Row | Change | Price |
 |---|---|---|
 | W5 | the external bypass with Procon's D spring (30–59 psi), range confirmed in writing; fallbacks as in §1 | $87.32 as listed for the 10820 (2026-12-17); the D version not read |
-| W22b (new, quantity 0) | Gems FS-200 adjustable 26615 + two 1 in. × 1/2 in. bushings, set in place, for the laser branch with a water-cooled laser; W22 then drops to 1, and the head branch keeps its FS-150 | $200–400 (estimate; not read) |
+| W22b (new, quantity 0) | Gems FS-200 adjustable 26615 + two 1 in. × 1/2 in. bushings, set in place, for the laser branch; W22 then drops to 1, and the head branch keeps its FS-150. On the chiller, the upgrade if the FS-150 opens under 3.6 L/min (§0.3) | $200–400 (estimate; not read) |
 | W37 (new) | three bleeds: head return, laser block return, HX outlet | $45–65 (estimate) |
 | W38 (new) | tank vent: 1/2 in. PP bulkhead + screened breather | $25–45 (estimate) |
 
-The loop's total changes by about $130–370 with a water-cooled laser (estimate: the FS-200 less one FS-150 at
-$136.99, plus the bleeds and the vent), or $70–110 without one (the bleeds and the vent only).
+The loop's total changes by about $130–370 (estimate: the FS-200 less one FS-150 at $136.99, plus the bleeds and the
+vent).
 
 These rows are in [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv) (W5 changed; W22b, W37 and W38 added at
-its end) and in [`bom-rows.csv`](bom-rows.csv) for PR 473. With them, `cooling.py`'s sum of the rows the loop buys
-goes from $3,472 (34 lines) to $3,562 (36 lines), still about $3,500. `cooling.py` wasn't rerun here, because the
-consistency run is editing it and its outputs now; its next run picks the rows up.
+its end) and in [`bom-rows.csv`](bom-rows.csv) for PR 473, with `phase` later. With them, `cooling.py`'s sum of the
+rows the loop buys goes from $3,472 (34 lines) to $3,562 (36 lines), still about $3,500. `cooling.py` wasn't rerun
+here, because the consistency run is editing it and its outputs now; its next run picks the rows up.
 
 ## Sources
 
@@ -211,3 +339,9 @@ consistency run is editing it and its outputs now; its next run picks the rows u
   FS-150 instruction bulletin 133690 Rev. K:
   <https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/GEMS_Sensors_FS-150_Series_Instruction_Bulletin.pdf>;
   FS-200 sheet: <https://www.farnell.com/datasheets/2552230.pdf>
+- TEYU, CW-6000 series page (pump options, 7.5–17.4 A for the DN, 1.69 kW maximum draw, Rp1/2 ports, 12 L tank; read
+  2026-12-17): <https://www.teyuchiller.com/industrial-chiller-system-cw-6000-3kw-cooling-capacity_in1>
+- S&A (TEYU) CW-6000 user manual: Installation (filling, first run, air and topping up), page 5; Alarm and output
+  terminal, page 10 (read 2026-12-17): <https://www.manualslib.com/manual/1754721/SAnda-Cw-6000.html?page=5>; its
+  parts list names the front-panel water pressure gauge (manuals.online copy:
+  <https://manuals.online/sanda/chiller/cw-6000/user-manual/1oc9p>)
