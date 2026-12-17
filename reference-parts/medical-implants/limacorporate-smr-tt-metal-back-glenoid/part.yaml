@@ -129,3 +129,70 @@ files:
   stl: limacorporate-smr-tt-metal-back-glenoid.stl
   render: render.png
 section_suggestion: none needed; print the whole part at 0.68x on D40
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K133349 (2014-06-03); K191746 (2019-11-22)
+  site: shoulder
+  status: production; FDA cleared 2014-06 [S2]
+lattice:
+  cell_type: hexagonal
+  why_this_cell: 'est.: Trabecular Titanium is hexagon-like in the Delta TT micro-CT; assumed the same here'
+  sourced:
+    pore_um:
+      value: 841
+      source: S3 via Delta TT cup micro-CT (est. transfer)
+    strut_um:
+      value: 472
+      source: same
+    porosity_pct:
+      value: 72.3
+      source: same
+    porous_layer_mm:
+      value: 1.35
+      source: 'est.: Delta TT lattice layer'
+  model:
+    cell_type: hexagonal
+    cell_mm:
+    - 1.2993
+    - 2.2505
+    - 1.2993
+    strut_dia_mm: 0.4375
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.9
+      pore_mean_local_thickness_um: 841.0
+      pore_max_sphere_um: 1066.0
+      pore_mean_intercept_um: 867.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.1
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: limacorporate-smr-tt-metal-back-glenoid
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the hexagonal lattice at full scale (1.3 mm cell, 0.438 mm struts) on a 2.6 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 4.0
+    volume_mm3: 238.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - none flagged
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 4.0
+      base: 2.6

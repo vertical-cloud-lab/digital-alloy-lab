@@ -42,7 +42,7 @@ part = Part(
     still_guessed=["every dimension", "the true shape follows the patient's anatomy and the adjacent endplates"],
     min_wall=1.0, min_hole=3.0, section_axis="y",
     method="A kidney outline extruded to the vertebral-body height, with a central channel and a side window cut through it.",
-    print_note="Fits FT-1 at full size (about 22.0 x 17.0 x 24.0 mm); the dimensions are guesses.",
+    print_note="Too tall for FT-1 whole (0.896x on D40); print a 11 mm tall section. Dimensions are guesses.",
     role="Replaces the C2 vertebral body removed for a tumor, sitting between C1 and C3 and restoring the load path of the upper cervical spine; posterior fixation is added.",
     view=(1, -1.3, 0.8),
 )

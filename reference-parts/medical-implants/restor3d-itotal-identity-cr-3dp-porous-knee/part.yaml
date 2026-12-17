@@ -1,0 +1,138 @@
+slug: restor3d-itotal-identity-cr-3dp-porous-knee
+part: restor3d iTotal Identity CR 3DP porous knee, tibial tray, typical 70 x 46 mm (AM Ti-6Al-4V, K243768)
+catalog_id: restor3d-itotal-identity-cr-3dp-porous-knee
+generated_utc: '2026-12-17T22:41:48Z'
+fidelity:
+  grade: D
+  reason: the tray is patient specific and S1 states no dimensions; this is a typical mid-size tray of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (S1: additive manufacturing with TIDAL Technology; laser or electron beam not named)'
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: iTotal Identity CR 3DP Porous Knee 510(k) summary
+    org: US FDA
+    date: '2025-05-19'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243768.pdf
+    license: US-gov public record
+    used_for: 'patient-specific cementless CR knee: CoCrMo femur, Ti-6Al-4V tibial tray and porous Ti-6Al-4V patellar
+      backing, made with TIDAL Technology (additive); no dimensions'
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of a mid-size tray (patient specific; no sizes in S1)'
+    uncertainty: +-8
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: anteroposterior depth, about 0.66 of ML for an average tibia'
+    uncertainty: +-6
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: tray plate thickness including the porous underside'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the polyethylene insert'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel diameter at the plate'
+    uncertainty: +-3
+  keel_len:
+    value: 28.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-8
+  wing_span:
+    value: 36.0
+    unit: mm
+    source: 'est.: span of the keel wings at the plate'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: wing thickness'
+    uncertainty: +-1
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: posterior notch for the retained PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+plausible_features:
+- 70 x 46 mm symmetric kidney outline with a PCL notch (a real tray is shaped to the patient's tibia)
+- keel with wings
+- insert-locking rim
+- the porous underside is drawn solid
+pins_down:
+- cementless CR knee with an additively manufactured Ti-6Al-4V tibial tray (S1)
+still_guessed:
+- outline and size (patient specific)
+- fixation features (keel, pegs)
+- locking rim
+- porous layer (thickness, pore size, porosity)
+model:
+  bbox_mm:
+  - 70.0
+  - 45.122
+  - 35.0
+  volume_mm3: 14027.8
+  valid_solid: true
+  mass_g_in_original_material: 62.1
+  mass_g_in_AlSi10Mg: 37.5
+  stl_triangles: 1210
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3143
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.12
+      height_mm: 35.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4286
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 35.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2971
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 35.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4286
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.429x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: restor3d-itotal-identity-cr-3dp-porous-knee.step
+  stl: restor3d-itotal-identity-cr-3dp-porous-knee.stl
+  render: render.png
+section_suggestion: the whole plate with the first 4 mm of the keel, 11 mm tall, fits T3 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K243768 (2025-05-19)
+  site: knee
+  status: production; FDA cleared 2025-05 [S1]

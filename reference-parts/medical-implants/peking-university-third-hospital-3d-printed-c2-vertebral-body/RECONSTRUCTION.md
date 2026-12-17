@@ -56,7 +56,7 @@ A kidney outline extruded to the vertebral-body height, with a central channel a
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (about 22.0 x 17.0 x 24.0 mm); the dimensions are guesses.
+Too tall for FT-1 whole (0.896x on D40); print a 11 mm tall section. Dimensions are guesses.
 
 ## Regulatory route
 

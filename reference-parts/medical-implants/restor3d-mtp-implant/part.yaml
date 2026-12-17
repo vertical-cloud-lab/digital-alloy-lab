@@ -1,0 +1,123 @@
+slug: restor3d-mtp-implant
+part: restor3d MTP Implant, first metatarsal head resurfacing, typical 14 mm size (LPBF CoCrMo, K201393)
+catalog_id: restor3d-mtp-implant
+generated_utc: '2026-12-17T22:41:39Z'
+fidelity:
+  grade: D
+  reason: S1 gives the type, material, process and polish but no dimensions; the cap and stem are a typical part
+    of the class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'LPBF (S1: laser powder bed fusion, one printed part)'
+material: CoCrMo
+sources:
+  S1:
+    title: restor3d MTP Implant 510(k) summary
+    org: US FDA
+    date: '2022-05-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201393.pdf
+    license: US-gov public record
+    used_for: metatarsal head resurfacing, CoCr (Co28Cr6Mo) printed by LPBF as one part, mirror-polished phalanx-facing
+      surface, press fit in the metatarsal
+dimensions:
+  cap_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: diameter of the articular cap for a first metatarsal head; no sizes in S1'
+    uncertainty: +-3
+  dome_r:
+    value: 9.5
+    unit: mm
+    source: 'est.: radius of curvature of the domed articular surface'
+    uncertainty: +-2
+  rim_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: cylindrical rim under the dome'
+    uncertainty: +-0.5
+  stem_len:
+    value: 9.0
+    unit: mm
+    source: 'est.: press-fit stem into the metatarsal'
+    uncertainty: +-3
+  stem_d0:
+    value: 4.5
+    unit: mm
+    source: 'est.: stem diameter at the cap'
+    uncertainty: +-1
+  stem_d1:
+    value: 3.0
+    unit: mm
+    source: 'est.: stem diameter at the tip'
+    uncertainty: +-1
+  fin_t:
+    value: 0.9
+    unit: mm
+    source: 'est.: two anti-rotation fins along the stem'
+    uncertainty: +-0.3
+  fin_w:
+    value: 2.0
+    unit: mm
+    source: 'est.: fin height off the stem surface'
+    uncertainty: +-0.8
+plausible_features:
+- 14 mm cap with a 9.5 mm dome radius
+- short tapered stem with two pairs of fins
+- a solid underside (any porous or textured bone face is not described)
+pins_down:
+- metatarsal head resurfacing implant in Co28Cr6Mo, LPBF as one part, polished articular surface (S1)
+still_guessed:
+- all dimensions and the size range
+- stem shape and fixation features
+- whether the bone-facing side is porous
+model:
+  bbox_mm:
+  - 13.991
+  - 13.996
+  - 13.267
+  volume_mm3: 562.7
+  valid_solid: true
+  mass_g_in_original_material: 4.7
+  mass_g_in_AlSi10Mg: 1.5
+  stl_triangles: 1471
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8291
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 13.99
+      - 14.0
+      height_mm: 13.27
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1306
+      up_axis: z
+      footprint_dia_mm: 14.0
+      height_mm: 13.27
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1306
+      up_axis: z
+      footprint_dia_mm: 14.0
+      height_mm: 13.27
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: restor3d-mtp-implant.step
+  stl: restor3d-mtp-implant.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K201393 (2022-05-25)
+  site: foot-ankle
+  status: production; FDA cleared 2022-05 [S1]

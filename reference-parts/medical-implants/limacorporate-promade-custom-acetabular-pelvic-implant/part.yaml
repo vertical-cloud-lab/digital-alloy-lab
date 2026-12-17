@@ -1,0 +1,259 @@
+slug: limacorporate-promade-custom-acetabular-pelvic-implant
+part: LimaCorporate ProMade custom acetabular and pelvic implant, generic 56 mm flanged cup (EBM Ti-6Al-4V, Trabecular
+  Titanium)
+catalog_id: limacorporate-promade-custom-acetabular-pelvic-implant
+generated_utc: '2026-12-17T22:45:32Z'
+fidelity:
+  grade: D
+  reason: the implant is patient specific and no dimensions are published (S1); the flanged cup is a generic case
+    of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (S1; Trabecular Titanium regions)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: A review of the design, manufacture, and outcomes of custom total joint replacement implants available
+      in the United States
+    org: J Clin Orthop Trauma 49:102354
+    date: 2024-02
+    url: https://doi.org/10.1016/j.jcot.2024.102354
+    license: copyrighted, cited only
+    used_for: ProMade point-of-care workflow, EBM Ti-6Al-4V with Trabecular Titanium regions, custom-made and compassionate-use
+      routes; patient-specific acetabular and pelvic implants (no dimensions)
+  S2:
+    title: 'Clinical and radiographic outcomes of a trabecular titanium acetabular component in hip arthroplasty:
+      results at minimum 5 years follow-up'
+    org: BMC Musculoskelet Disord
+    date: 2015-12
+    url: https://doi.org/10.1186/s12891-015-0822-9
+    license: copyrighted, cited only
+    used_for: clinical series of the off-the-shelf Delta TT cup (context only; no dimensions used)
+  S3:
+    title: 'Trabecular titanium cups in hip revision surgery: a systematic review'
+    org: Annals of Joint
+    date: 2023-10
+    url: https://doi.org/10.21037/aoj-23-28
+    license: copyrighted, cited only
+    used_for: Trabecular Titanium family porosity about 65 % and mean pore size about 640 um (the lattice); a review
+      paper, values not specific to ProMade
+dimensions:
+  od:
+    value: 56.0
+    unit: mm
+    source: 'est.: typical cup size for a custom pelvic reconstruction (patient specific; no sizes in S1)'
+    uncertainty: +-8
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: overall cup wall (dense plus Trabecular Titanium)'
+    uncertainty: +-1
+  n_holes:
+    value: 3
+    unit: count
+    source: 'est.: dome screw holes'
+    uncertainty: +-2
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for 6.5 mm cancellous screws'
+    uncertainty: +-0.5
+  hole_polar:
+    value: 30.0
+    unit: deg
+    source: 'est.: dome holes about 30 deg from the pole'
+    uncertainty: +-10
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: apical hole'
+    uncertainty: +-1.5
+  rim_band:
+    value: 4.5
+    unit: mm
+    source: 'est.: seat for the liner (S1: polyethylene liner machined from bar stock)'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  flange_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-1
+  iliac_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: iliac flange length from the rim (patient specific)'
+    uncertainty: +-15
+  iliac_span:
+    value: 70.0
+    unit: deg
+    source: 'est.: angular width of the iliac flange at the rim (about 38 mm)'
+    uncertainty: +-20
+  iliac_flare:
+    value: 50.0
+    unit: deg
+    source: 'est.: iliac flange turned out so it lies about 40 deg below the face plane, on the outer table of the
+      ilium'
+    uncertainty: +-15
+  ischial_len:
+    value: 28.0
+    unit: mm
+    source: 'est.: ischial flange length'
+    uncertainty: +-10
+  ischial_span:
+    value: 40.0
+    unit: deg
+    source: est.
+    uncertainty: +-15
+  ischial_flare:
+    value: 35.0
+    unit: deg
+    source: est.
+    uncertainty: +-15
+  pubic_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: pubic flange length'
+    uncertainty: +-8
+  pubic_span:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-10
+  pubic_flare:
+    value: 55.0
+    unit: deg
+    source: est.
+    uncertainty: +-15
+  flange_hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: flange screw holes for 6.5 mm screws'
+    uncertainty: +-1.5
+plausible_features:
+- 56 mm cup and 4 mm wall
+- iliac, ischial and pubic flanges, their sizes, angles and screw holes
+- three dome holes and an apical hole
+- the Trabecular Titanium regions are drawn solid in the envelope; see the lattice section
+pins_down:
+- patient-specific EBM Ti-6Al-4V acetabular/pelvic implant with Trabecular Titanium regions (S1)
+still_guessed:
+- every dimension (each implant is planned from the patient's CT)
+- flange layout and screws
+- which surfaces are Trabecular Titanium
+- the lattice uses Trabecular Titanium family values from a review paper (S3), not ProMade data
+model:
+  bbox_mm:
+  - 78.364
+  - 104.214
+  - 30.532
+  volume_mm3: 26493.5
+  valid_solid: true
+  mass_g_in_original_material: 117.4
+  mass_g_in_AlSi10Mg: 70.7
+  stl_triangles: 5764
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3603
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 78.36
+      - 104.21
+      height_mm: 30.53
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3343
+      up_axis: z
+      footprint_dia_mm: 107.07
+      height_mm: 30.53
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1943
+      up_axis: z
+      footprint_dia_mm: 107.07
+      height_mm: 30.53
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3603
+  fine_features:
+  - 'smallest wall 0.38 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.137 mm at 0.36 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.64 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.231 mm at 0.36 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.36x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: limacorporate-promade-custom-acetabular-pelvic-implant.step
+  stl: limacorporate-promade-custom-acetabular-pelvic-implant.stl
+  render: render.png
+section_suggestion: the cup's polar cap inside a 35.7 mm circle, 14.9 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: custom-made device / compassionate use
+  site: pelvis-oncology
+  status: in service; custom devices
+lattice:
+  cell_type: hexagonal
+  why_this_cell: Lima's Trabecular Titanium is a regular cell structure built from hexagonal cells; a hexagonal
+    cell stands in for it, as for the Delta TT cup in this field
+  sourced:
+    pore_um:
+      value: 640
+      source: 'S3 review: mean pore size of the Trabecular Titanium family (about 640 um); not ProMade data'
+    porosity_pct:
+      value: 65
+      source: 'S3 review: Trabecular Titanium family porosity (about 65 %); not ProMade data'
+  model:
+    cell_type: hexagonal
+    cell_mm:
+    - 1.0362
+    - 1.7947
+    - 1.0362
+    strut_dia_mm: 0.3814
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 65.6
+      pore_mean_local_thickness_um: 640.0
+      pore_max_sphere_um: 816.0
+      pore_mean_intercept_um: 656.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 33.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: limacorporate-promade-custom-acetabular-pelvic-implant
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the hexagonal lattice at full scale (1.04 mm cell, 0.381 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 94.9
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.381 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.64 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

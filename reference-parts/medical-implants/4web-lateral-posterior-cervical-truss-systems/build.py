@@ -96,8 +96,8 @@ part = Part(
     still_guessed=['heights', 'lordosis', 'strut diameter and layout'],
     min_wall=0.8, min_hole=3.0, section_axis='x',
     method='Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footprint.',
-    print_note='Fits FT-1 at full size (40 x 18 mm). Print flat; strut diameter 1.1 mm.',
-    section_suggestion='Full part fits FT-1; print whole.',
+    print_note='40 x 18 x 12.3 mm: 0.3 mm too tall for T3 at full size; print at 0.89x or as a half-length section. Strut diameter 1.1 mm.',
+    section_suggestion='Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section at full size.',
     role='Lateral (and, in smaller sizes, posterior and cervical) truss interbody cage that spans the disc space and carries load while bone grows through the open truss.', view=(1, -1.3, 0.9),
 )
 medlib.finish_implant(part, cage, HERE, lattice=lat, field_meta=medlib.field_meta(SLUG))

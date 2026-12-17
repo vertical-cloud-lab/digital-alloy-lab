@@ -141,6 +141,12 @@ SECTIONS = {
     "stryker-tritanium-pl-cage": [
         ("whole-part", "whole", {}, 1.0, 'the whole cage at full size, lying on its side: windows, teeth and the inserter thread boss'),
     ],
+    "k2m-cascadia-tl-3d-interbody": [
+        ("whole-part", "whole", {}, 1.0, "the whole cage at full size: banana outline, graft windows and teeth"),
+    ],
+    "4web-anterior-spine-truss-system-asts": [
+        ("whole-part", "whole", {}, 1.0, "the whole truss cage at full size: open struts between two endplate rims"),
+    ],
 }
 
 

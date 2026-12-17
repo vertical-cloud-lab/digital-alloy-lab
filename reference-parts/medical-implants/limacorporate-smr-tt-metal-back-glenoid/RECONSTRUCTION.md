@@ -61,3 +61,22 @@ Disc baseplate with a cylindrical peg tapering to a bullet nose and four periphe
 ## Printing it on FT-1
 
 Does not fit FT-1 at full size (40 mm wide, 22 mm tall); print at 0.68x on D40 and the full-size lattice coupon.
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K133349 (2014-06-03); K191746 (2019-11-22)
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **hexagonal** (est.: Trabecular Titanium is hexagon-like in the Delta TT micro-CT; assumed the same here)
+- Sourced pore um: 841 (S3 via Delta TT cup micro-CT (est. transfer))
+- Sourced strut um: 472 (same)
+- Sourced porosity pct: 72.3 (same)
+- Sourced porous layer mm: 1.35 (est.: Delta TT lattice layer)
+- Modeled: cell 1.3 x 2.25 x 1.3 mm, strut 0.438 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 70.9 %, pore size 841 um (mean local thickness), largest sphere 1066 um, mean void intercept 867 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); none flagged

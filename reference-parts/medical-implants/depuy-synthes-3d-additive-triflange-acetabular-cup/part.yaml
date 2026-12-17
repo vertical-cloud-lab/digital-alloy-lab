@@ -1,7 +1,7 @@
 slug: depuy-synthes-3d-additive-triflange-acetabular-cup
 part: DePuy Synthes 3D Additive TriFlange acetabular cup, 66 mm (additive Ti-6Al-4V ELI, K201348)
 catalog_id: depuy-synthes-3d-additive-triflange-acetabular-cup
-generated_utc: '2026-12-17T22:32:05Z'
+generated_utc: '2026-12-17T22:39:34Z'
 fidelity:
   grade: D
   reason: only the 66 mm cup OD and the three-flange layout are stated (S1); flanges are patient specific
@@ -33,21 +33,41 @@ dimensions:
     unit: mm
     source: 'est.: flange plate thickness'
     uncertainty: +-1
-  iliac_h:
-    value: 38.0
+  iliac_len:
+    value: 40.0
     unit: mm
-    source: 'est.: iliac flange height above the rim, patient specific'
+    source: 'est.: iliac flange length beyond the rim, patient specific'
     uncertainty: +-15
-  ischial_h:
+  iliac_w:
     value: 26.0
     unit: mm
-    source: 'est.: ischial flange height, patient specific'
+    source: 'est.: iliac flange width'
+    uncertainty: +-8
+  ischial_len:
+    value: 26.0
+    unit: mm
+    source: 'est.: ischial flange length beyond the rim, patient specific'
     uncertainty: +-10
-  pubic_h:
+  ischial_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: ischial flange width'
+    uncertainty: +-6
+  pubic_len:
     value: 20.0
     unit: mm
-    source: 'est.: pubic flange height, patient specific'
+    source: 'est.: pubic flange length beyond the rim, patient specific'
     uncertainty: +-10
+  pubic_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: pubic flange width'
+    uncertainty: +-5
+  flange_tilt:
+    value: 25.0
+    unit: deg
+    source: 'est.: the flanges slope back from the opening plane to lie on the bone around the acetabulum'
+    uncertainty: +-15
   hole_d:
     value: 4.5
     unit: mm
@@ -74,7 +94,7 @@ dimensions:
     source: 'est.: none modeled'
     uncertainty: +-4
 plausible_features:
-- flange outlines, heights and angles (patient specific)
+- flange outlines, lengths and angles (patient specific)
 - screw-hole positions
 - rim and cup wall
 pins_down:
@@ -85,45 +105,45 @@ still_guessed:
 - hole positions
 model:
   bbox_mm:
-  - 70.836
-  - 76.126
-  - 68.708
-  volume_mm3: 35025.4
+  - 80.298
+  - 113.517
+  - 33.0
+  volume_mm3: 28280.3
   valid_solid: true
-  mass_g_in_original_material: 155.2
-  mass_g_in_AlSi10Mg: 93.5
-  stl_triangles: 6498
+  mass_g_in_original_material: 125.3
+  mass_g_in_AlSi10Mg: 75.5
+  stl_triangles: 5868
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1601
+      scale: 0.3333
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 70.84
-      - 76.13
-      height_mm: 68.71
+      - 80.3
+      - 113.52
+      height_mm: 33.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2183
+      scale: 0.2977
       up_axis: z
-      footprint_dia_mm: 76.31
-      height_mm: 68.71
+      footprint_dia_mm: 120.27
+      height_mm: 33.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2183
-      up_axis: z
-      footprint_dia_mm: 76.31
-      height_mm: 68.71
+      scale: 0.1829
+      up_axis: x
+      footprint_dia_mm: 113.73
+      height_mm: 80.3
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2183
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3333
   fine_features:
-  - 'smallest wall 0.218 mm at 0.218 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  - 'smallest channel/hole 0.218 mm at 0.218 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.218x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.333 mm at 0.333 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.333 mm at 0.333 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.333x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: depuy-synthes-3d-additive-triflange-acetabular-cup.step
   stl: depuy-synthes-3d-additive-triflange-acetabular-cup.stl

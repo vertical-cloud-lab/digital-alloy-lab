@@ -1,7 +1,7 @@
 slug: materialise-amace-acetabular-implant
 part: Materialise aMace patient-specific acetabular implant, generic 52 mm flanged cup (3D printed Ti-6Al-4V)
 catalog_id: materialise-amace-acetabular-implant
-generated_utc: '2026-12-17T22:33:26Z'
+generated_utc: '2026-12-17T22:39:44Z'
 fidelity:
   grade: D
   reason: patient-specific; no dimensions are published, so the cup and flanges are a generic model
@@ -40,21 +40,41 @@ dimensions:
     unit: mm
     source: 'est.: flange plate thickness'
     uncertainty: +-1
-  iliac_h:
-    value: 38.0
+  iliac_len:
+    value: 40.0
     unit: mm
-    source: 'est.: iliac flange height above the rim, patient specific'
+    source: 'est.: iliac flange length beyond the rim, patient specific'
     uncertainty: +-15
-  ischial_h:
+  iliac_w:
     value: 26.0
     unit: mm
-    source: 'est.: ischial flange height, patient specific'
+    source: 'est.: iliac flange width'
+    uncertainty: +-8
+  ischial_len:
+    value: 26.0
+    unit: mm
+    source: 'est.: ischial flange length beyond the rim, patient specific'
     uncertainty: +-10
-  pubic_h:
+  ischial_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: ischial flange width'
+    uncertainty: +-6
+  pubic_len:
     value: 20.0
     unit: mm
-    source: 'est.: pubic flange height, patient specific'
+    source: 'est.: pubic flange length beyond the rim, patient specific'
     uncertainty: +-10
+  pubic_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: pubic flange width'
+    uncertainty: +-5
+  flange_tilt:
+    value: 25.0
+    unit: deg
+    source: 'est.: the flanges slope back from the opening plane to lie on the bone around the acetabulum'
+    uncertainty: +-15
   hole_d:
     value: 4.5
     unit: mm
@@ -81,7 +101,7 @@ dimensions:
     source: 'est.: none modeled'
     uncertainty: +-4
 plausible_features:
-- flange outlines, heights and angles (patient specific)
+- flange outlines, lengths and angles (patient specific)
 - screw-hole positions
 - rim and cup wall
 pins_down:
@@ -92,45 +112,44 @@ still_guessed:
 - hole positions
 model:
   bbox_mm:
-  - 56.843
-  - 62.126
-  - 61.708
-  volume_mm3: 22990.6
+  - 70.436
+  - 101.261
+  - 26.0
+  volume_mm3: 18683.1
   valid_solid: true
-  mass_g_in_original_material: 101.8
-  mass_g_in_AlSi10Mg: 61.4
-  stl_triangles: 6558
+  mass_g_in_original_material: 82.8
+  mass_g_in_AlSi10Mg: 49.9
+  stl_triangles: 5954
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1935
-      up_axis: x
+      scale: 0.4231
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 62.13
-      - 61.71
-      height_mm: 56.84
+      - 70.44
+      - 101.26
+      height_mm: 26.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2639
-      up_axis: x
-      footprint_dia_mm: 65.25
-      height_mm: 56.84
+      scale: 0.3365
+      up_axis: z
+      footprint_dia_mm: 106.38
+      height_mm: 26.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2639
+      scale: 0.2049
       up_axis: x
-      footprint_dia_mm: 65.25
-      height_mm: 56.84
+      footprint_dia_mm: 101.5
+      height_mm: 70.44
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2639
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4231
   fine_features:
-  - 'smallest wall 0.264 mm at 0.264 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  - 'smallest channel/hole 0.264 mm at 0.264 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.264x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.423 mm at 0.423 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.423x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: materialise-amace-acetabular-implant.step
   stl: materialise-amace-acetabular-implant.stl

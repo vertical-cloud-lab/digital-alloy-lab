@@ -1,0 +1,158 @@
+slug: choicespine-hawkeye-vbr-titanium
+part: Choice Spine Hawkeye VBR, titanium, 55 mm tall (AM Ti-6Al-4V ELI, K171686)
+catalog_id: choicespine-hawkeye-vbr-titanium
+generated_utc: '2026-12-17T22:41:10Z'
+fidelity:
+  grade: D
+  reason: only the height range (51-60 mm) and the shape in words (trapezoidal, window cutouts) are stated (S1);
+    the footprint is a typical size
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (S1: additive manufacturing per ASTM F3001; laser or electron beam not named)'
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: Choice Spine Hawkeye VBR System 510(k) summary
+    org: US FDA
+    date: '2017-09-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171686.pdf
+    license: US-gov public record
+    used_for: taller heights 51-60 mm added for the additive titanium version, multiple lordosis angles, trapezoidal
+      shape with window cutouts, Ti-6Al-4V ELI (ASTM F136 or F3001), T1-L5
+  S2:
+    title: Choice Spine Hawkeye VBR System 510(k) summary
+    org: US FDA
+    date: '2019-03-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183588.pdf
+    license: US-gov public record
+    used_for: later clearance of the same system (no new dimensions used)
+dimensions:
+  H:
+    value: 55.0
+    unit: mm
+    source: 'S1 (stated: heights up to 51-60 mm added in K171686); 55 mm taken mid-range, as the anterior height'
+    uncertainty: +-5
+  depth:
+    value: 25.0
+    unit: mm
+    source: 'est.: anteroposterior depth of a thoracolumbar VBR footprint'
+    uncertainty: +-5
+  w_front:
+    value: 20.0
+    unit: mm
+    source: 'est.: anterior width of the trapezoidal footprint (S1 says trapezoidal)'
+    uncertainty: +-4
+  w_back:
+    value: 15.0
+    unit: mm
+    source: 'est.: posterior width'
+    uncertainty: +-4
+  lordosis:
+    value: 6.0
+    unit: deg
+    source: 'est.: one of S1''s ''multiple lordosis angles'''
+    uncertainty: +-4
+  wall:
+    value: 2.5
+    unit: mm
+    source: 'est.: column wall'
+    uncertainty: +-0.8
+  corner_r:
+    value: 2.0
+    unit: mm
+    source: 'est.: rounded vertical edges'
+    uncertainty: +-1
+  win_h:
+    value: 9.0
+    unit: mm
+    source: 'est.: window cutouts (S1 mentions windows; sizes not stated)'
+    uncertainty: +-3
+  win_side_l:
+    value: 12.0
+    unit: mm
+    source: 'est.: lateral window length'
+    uncertainty: +-3
+  win_front_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: anterior and posterior window width'
+    uncertainty: +-3
+  win_pitch:
+    value: 14.0
+    unit: mm
+    source: 'est.: vertical pitch of the three window rows'
+    uncertainty: +-3
+  tooth_pitch:
+    value: 2.0
+    unit: mm
+    source: 'est.: serrations on both end faces'
+    uncertainty: +-0.5
+  tooth_depth:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+plausible_features:
+- 25 mm deep trapezoidal footprint, 20/15 mm wide
+- 2.5 mm wall and central graft channel
+- three rows of windows
+- serrated end faces
+- 6 deg lordosis
+pins_down:
+- heights 51-60 mm for the additive titanium version (S1)
+- trapezoidal with window cutouts (S1)
+still_guessed:
+- footprint and wall
+- window layout
+- end-face teeth
+- which lordosis angles are offered
+model:
+  bbox_mm:
+  - 25.0
+  - 19.58
+  - 54.903
+  volume_mm3: 7206.1
+  valid_solid: true
+  mass_g_in_original_material: 31.9
+  mass_g_in_AlSi10Mg: 19.2
+  stl_triangles: 5108
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5618
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.0
+      - 54.9
+      height_mm: 19.58
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6038
+      up_axis: y
+      footprint_dia_mm: 59.29
+      height_mm: 19.58
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3584
+      up_axis: x
+      footprint_dia_mm: 58.04
+      height_mm: 25.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6038
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.604x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: choicespine-hawkeye-vbr-titanium.step
+  stl: choicespine-hawkeye-vbr-titanium.stl
+  render: render.png
+section_suggestion: a 14.9 mm tall end slice (serrated face and one window row) fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K171686 (2017-09-15); K183588 (2019-03-06)
+  site: spine
+  status: production; FDA cleared 2017-09 [S1]

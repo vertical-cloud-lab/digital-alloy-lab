@@ -1,0 +1,208 @@
+slug: stryker-tritanium-x-expandable-cage
+part: Stryker Tritanium X expandable TL cage, 12 x 32 mm, collapsed 8 mm (AM Ti-6Al-4V)
+catalog_id: stryker-tritanium-x-expandable-cage
+generated_utc: '2026-12-17T22:44:18Z'
+fidelity:
+  grade: B
+  reason: 12 x 32 mm and the 8 mm collapsed / 10 mm expanded heights are stated (S2); the expansion mechanism is
+    not public and is not modeled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Stryker's laser rapid manufacturing)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Tritanium X Expandable cages 510(k) summary
+    org: US FDA
+    date: '2019-07-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183249.pdf
+    license: US-gov public record
+    used_for: 510(k) summary
+  S2:
+    title: Tritanium X TL Expandable Curved cage 510(k) summary
+    org: US FDA
+    date: '2020-04-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200613.pdf
+    license: US-gov public record
+    used_for: 'TL expandable curved cage: 12 x 32 mm, 8 to 10 mm'
+  S3:
+    title: FDA GUDID device records, brand Tritanium X (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Tritanium%20X%22&limit=100
+    license: US-gov public record
+    used_for: sizes
+  S4:
+    title: openFDA 510(k) database record for K183249 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K183249%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  L:
+    value: 32.0
+    unit: mm
+    source: S2 (stated)
+    uncertainty: exact
+  W:
+    value: 12.0
+    unit: mm
+    source: S2 (stated)
+    uncertainty: exact
+  H:
+    value: 8.0
+    unit: mm
+    source: S2 (stated collapsed height; 10 mm expanded)
+    uncertainty: exact
+  lordosis:
+    value: 0.0
+    unit: deg
+    source: 'est.: collapsed body modeled without lordosis'
+    uncertainty: +-6
+  radius_k:
+    value: 0.75
+    unit: mm
+    source: 'est.: arc radius as a fraction of the chord'
+    uncertainty: +-0.2
+  win_l:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  win_w:
+    value: 3.6
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.6
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- banana outline
+- two windows
+- teeth
+- 'the expansion wedge and screw are not modeled: the cage is in its collapsed state; expanded it is 10 mm tall'
+pins_down:
+- 12 x 32 mm; 8 mm collapsed and 10 mm expanded (S2)
+still_guessed:
+- arc radius
+- windows
+- the whole expansion mechanism
+- lordosis
+model:
+  bbox_mm:
+  - 34.0
+  - 15.694
+  - 8.0
+  volume_mm3: 2685.4
+  valid_solid: true
+  mass_g_in_original_material: 11.9
+  mass_g_in_AlSi10Mg: 7.2
+  stl_triangles: 1844
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.0
+      - 15.69
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.0215
+      up_axis: z
+      footprint_dia_mm: 35.05
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5955
+      up_axis: y
+      footprint_dia_mm: 34.93
+      height_mm: 15.69
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: stryker-tritanium-x-expandable-cage.step
+  stl: stryker-tritanium-x-expandable-cage.stl
+  render: render.png
+section_suggestion: Full part fits FT-1; print whole.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K183249 (2019-07); K200613 (2020-04)
+  site: spine
+  status: production; FDA cleared 2019-07 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it
+  sourced:
+    pore_um:
+      value: 450
+      source: 'S1 (Tritanium family, TL) sell sheet: 400-500 um (midpoint)'
+    porosity_pct:
+      value: 60
+      source: 'S1 (Tritanium family, TL) sell sheet: 55-65 % (midpoint)'
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 2.0102
+    - 2.0102
+    - 2.0102
+    strut_dia_mm: 0.3728
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 60.0
+      pore_mean_local_thickness_um: 451.0
+      pore_max_sphere_um: 827.0
+      pore_mean_intercept_um: 771.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 39.7
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: stryker-tritanium-x-expandable-cage
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (2.01 mm cell, 0.373 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 102.6
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.373 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.451 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

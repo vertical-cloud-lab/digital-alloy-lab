@@ -61,11 +61,11 @@ Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footpr
   - D40 (39.8 mm, 15 mm tall): largest scale 0.862 (up axis z, height 12.28 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.501 (up axis z, height 12.28 mm)
 - Fine features: none flagged
-- Full-size section that fits: Full part fits FT-1; print whole.
+- Full-size section that fits: Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section at full size.
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (40 x 18 mm). Print flat; strut diameter 1.1 mm.
+40 x 18 x 12.3 mm: 0.3 mm too tall for T3 at full size; print at 0.89x or as a half-length section. Strut diameter 1.1 mm.
 
 ## Regulatory route
 

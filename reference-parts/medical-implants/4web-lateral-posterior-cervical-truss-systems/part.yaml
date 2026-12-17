@@ -1,7 +1,7 @@
 slug: 4web-lateral-posterior-cervical-truss-systems
 part: 4WEB lateral truss cage, 18 x 40 mm, 12 mm (est.), 6 deg (AM Ti-6Al-4V)
 catalog_id: 4web-lateral-posterior-cervical-truss-systems
-generated_utc: '2026-12-17T22:20:23Z'
+generated_utc: '2026-12-17T22:42:51Z'
 fidelity:
   grade: D
   reason: only an 18 x 40 mm lateral footprint is named (secondary press summary); heights, lordosis and the truss
@@ -152,7 +152,8 @@ files:
   step: 4web-lateral-posterior-cervical-truss-systems.step
   stl: 4web-lateral-posterior-cervical-truss-systems.stl
   render: render.png
-section_suggestion: Full part fits FT-1; print whole.
+section_suggestion: Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section
+  at full size.
 field:
   field: medical-implants
   regulator: FDA 510(k) K171351 (2017-09); K172392 (2017-11); K173159 (2018-01)

@@ -21,9 +21,13 @@ d = {
     'od': Dim(66.0, 'S1 (stated 66 mm OD)', 'exact'),
     'wall': Dim(4.0, 'est.: solid cup wall of a custom flanged cup', '+-1'),
     'flange_t': Dim(3.0, 'est.: flange plate thickness', '+-1'),
-    'iliac_h': Dim(38.0, 'est.: iliac flange height above the rim, patient specific', '+-15'),
-    'ischial_h': Dim(26.0, 'est.: ischial flange height, patient specific', '+-10'),
-    'pubic_h': Dim(20.0, 'est.: pubic flange height, patient specific', '+-10'),
+    'iliac_len': Dim(40.0, 'est.: iliac flange length beyond the rim, patient specific', '+-15'),
+    'iliac_w': Dim(26.0, 'est.: iliac flange width', '+-8'),
+    'ischial_len': Dim(26.0, 'est.: ischial flange length beyond the rim, patient specific', '+-10'),
+    'ischial_w': Dim(18.0, 'est.: ischial flange width', '+-6'),
+    'pubic_len': Dim(20.0, 'est.: pubic flange length beyond the rim, patient specific', '+-10'),
+    'pubic_w': Dim(14.0, 'est.: pubic flange width', '+-5'),
+    'flange_tilt': Dim(25.0, 'est.: the flanges slope back from the opening plane to lie on the bone around the acetabulum', '+-15', unit='deg'),
     'hole_d': Dim(4.5, 'est.: flange screws, 3.5-4.5 mm class', '+-0.5'),
     'apex_hole_d': Dim(0.0, 'est.: no apical hole modeled', 'n/a'),
     'rim_band': Dim(5.0, 'est.: liner taper seat at the rim', '+-2'),
@@ -35,38 +39,31 @@ D = {k: float(v.value) for k, v in d.items()}
 R, Ri = D["od"] / 2.0, D["od"] / 2.0 - D["wall"]
 shape = medlib.acetabular_shell(D["od"], D["wall"], n_holes=0, apex_hole_d=D["apex_hole_d"], rim_band=D["rim_band"],
                                 rim_taper_deg=D["rim_taper"], n_scallops=int(D["n_scallops"]))
-FLANGES = [(90, 75, D['iliac_h'], D['flange_t'], 25, [(14, -22), (14, 0), (14, 22), (28, -10), (28, 10)]), (270, 45, D['ischial_h'], D['flange_t'], 20, [(12, -8), (12, 8), (20, 0)]), (0, 35, D['pubic_h'], D['flange_t'], 20, [(10, -6), (10, 6)])]
+# (azimuth deg, length beyond the rim, width, screw holes as (distance beyond the rim, sideways offset)), est.:
+# opening plane z = 0 faces the joint; +y is superior (ilium), the ischium is posterior-inferior, the pubis anterior-inferior
+FLANGES = [(100, D['iliac_len'], D['iliac_w'], [(9, -7), (9, 7), (21, -7), (21, 7), (33, 0)]),
+           (230, D['ischial_len'], D['ischial_w'], [(8, -4.5), (8, 4.5), (19, 0)]),
+           (320, D['pubic_len'], D['pubic_w'], [(7, 0), (15, 0)])]
 HOLES = [(60, 150)]  # (polar deg from the pole, azimuth deg), est.
 for pol, az in HOLES:
     p, a = math.radians(pol), math.radians(az)
     u = np.array([math.sin(p) * math.cos(a), math.sin(p) * math.sin(a), -math.cos(p)])
     shape = shape.cut(medlib.wp(medlib.cyl_between(u * (Ri - 3), u * (R + 3), D["hole_d"] / 2)))
 
-# three flanges as sectors of a cylindrical sleeve around the cup axis, flared outward, with radial screw holes
-def flange(az_c, span, height, t, flare_deg, holes):
-    ro = R + t
-    ring = cq.Workplane("XY").circle(ro).circle(R - 0.5).extrude(height + 6).translate((0, 0, -6))
-    a0, a1 = math.radians(az_c - span / 2), math.radians(az_c + span / 2)
-    big = 3 * ro
-    pts = [(0, 0), (big * math.cos(a0), big * math.sin(a0)), (big * math.cos(az_c * math.pi / 180), big * math.sin(az_c * math.pi / 180)),
-           (big * math.cos(a1), big * math.sin(a1))]
-    sector = cq.Workplane("XY").polyline(pts).close().extrude(height + 6).translate((0, 0, -6))
-    f = ring.intersect(sector)
-    # bend: tilt the flange outward about a tangent axis at the rim
-    ax = (R * math.cos(math.radians(az_c)), R * math.sin(math.radians(az_c)), 0)
-    tang = (-math.sin(math.radians(az_c)), math.cos(math.radians(az_c)), 0)
-    for (zh, daz) in holes:
-        a = math.radians(az_c + daz)
-        u = np.array([math.cos(a), math.sin(a), 0.0])
-        z = zh
-        c0 = u * (R - 6) + np.array([0, 0, z])
-        c1 = u * (R + t + 8) + np.array([0, 0, z])
-        f = f.cut(medlib.wp(medlib.cyl_between(c0, c1, D["hole_d"] / 2)))
-    f = f.rotate(ax, (ax[0] + tang[0], ax[1] + tang[1], 0), -flare_deg)
-    return f
+# each flange is a flat plate in the opening plane, rooted 3 mm into the cup wall, with a rounded outer end; it is then
+# tilted back (toward the dome) about the rim tangent so that it would lie on the bone around the acetabulum
+def flange(az_c, length, width, holes):
+    t, x0 = D["flange_t"], R - 3.0
+    x_end = R + length - width / 2.0
+    plate = (cq.Workplane("XY").center((x0 + x_end) / 2.0, 0).rect(x_end - x0, width).extrude(-t)
+             .union(cq.Workplane("XY").center(x_end, 0).circle(width / 2.0).extrude(-t)))
+    for (dr, dy) in holes:
+        plate = plate.cut(cq.Workplane("XY").workplane(offset=-t - 1).center(R + dr, dy).circle(D["hole_d"] / 2).extrude(t + 2))
+    plate = plate.rotate((x0, 0, 0), (x0, 1, 0), D["flange_tilt"])
+    return plate.rotate((0, 0, 0), (0, 0, 1), az_c)
 
-for (azc, span, h, t, fl, hs) in FLANGES:
-    shape = shape.union(flange(azc, span, h, t, fl, hs))
+for (azc, length, width, hs) in FLANGES:
+    shape = shape.union(flange(azc, length, width, hs))
 lat = None
 part = Part(
     slug=SLUG,
@@ -74,11 +71,11 @@ part = Part(
     catalog_id=SLUG, material='Ti-6Al-4V', process='powder bed fusion (AM)', grade='D',
     grade_reason='only the 66 mm cup OD and the three-flange layout are stated (S1); flanges are patient specific',
     sources=S, dims=d,
-    plausible=['flange outlines, heights and angles (patient specific)', 'screw-hole positions', 'rim and cup wall'],
+    plausible=['flange outlines, lengths and angles (patient specific)', 'screw-hole positions', 'rim and cup wall'],
     pins_down=['66 mm OD cup with three flanges (S1)'],
     still_guessed=['flange geometry', 'cup wall', 'hole positions'],
     min_wall=1.0, min_hole=1.0, section_axis='y',
-    method='Hemispherical cup with three flanges (iliac, ischial, pubic) as sectors of a flared sleeve, each with screw holes; all flange numbers are estimates for a generic case.',
+    method='Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outward from the rim and slope back from the opening plane by an estimated 25 degrees, as if lying on the bone around the acetabulum, each with screw holes; all flange numbers are estimates for a generic case.',
     print_note="The implant does not fit FT-1 at full size. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 50 % scale.",
     section_suggestion="the cup's polar cap inside a 35.8 mm circle fits D40 at full size",
     role='A patient-matched cup with flanges that bridge a large pelvic defect: the cup replaces the acetabulum and the iliac, ischial and pubic flanges are screwed to the remaining pelvic bone, carrying a liner for the femoral head.',

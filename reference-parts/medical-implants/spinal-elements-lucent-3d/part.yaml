@@ -1,0 +1,154 @@
+slug: spinal-elements-lucent-3d
+part: Spinal Elements Lucent 3D lumbar cage, 10 x 32 mm, 10 mm, 5 deg typical size (AM Ti-6Al-4V ELI, K203254)
+catalog_id: spinal-elements-lucent-3d
+generated_utc: '2026-12-17T22:40:53Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the shape ('generally box-shaped with various holes'); the size is a Lucent-family GUDID
+    size (S2) not confirmed for the 3D version, so this is a typical part of its class
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'powder bed fusion (S1: additive, ASTM F3001 material; laser or electron beam not named)'
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: Lucent 3D Spinal System 510(k) summary
+    org: US FDA
+    date: '2021-03-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203254.pdf
+    license: US-gov public record
+    used_for: box-shaped cage with holes for graft, L2-S1, Ti-6Al-4V ELI per ASTM F3001 (additive)
+  S2:
+    title: GUDID, Spinal Elements LUCENT devices
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:Lucent+AND+company_name:Spinal&limit=100
+    license: US-gov public record
+    used_for: Lucent-family footprints 10 x 22 to 22 x 50 mm; the 10 x 32 mm, 10 mm, 5 deg size (family, not confirmed
+      for the 3D version)
+dimensions:
+  L:
+    value: 32.0
+    unit: mm
+    source: S2 GUDID, a Lucent-family length (not confirmed for Lucent 3D); typical size
+    uncertainty: +-4
+  W:
+    value: 10.0
+    unit: mm
+    source: S2 GUDID, a Lucent-family width (not confirmed for Lucent 3D)
+    uncertainty: +-2
+  H:
+    value: 10.0
+    unit: mm
+    source: S2 GUDID, a Lucent-family height, taken as the taller (anterior) end (est.)
+    uncertainty: +-2
+  lordosis:
+    value: 5.0
+    unit: deg
+    source: S2 GUDID, a Lucent-family lordosis (not confirmed for Lucent 3D)
+    uncertainty: +-1
+  corner_r:
+    value: 2.0
+    unit: mm
+    source: 'est.: rounded box corners'
+    uncertainty: +-1
+  window_l:
+    value: 15.0
+    unit: mm
+    source: 'est.: central graft window'
+    uncertainty: +-4
+  window_w:
+    value: 4.8
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  side_window_l:
+    value: 5.0
+    unit: mm
+    source: 'est.: two lateral windows per side (''various holes'', S1)'
+    uncertainty: +-2
+  side_window_h:
+    value: 3.6
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+  inserter_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: threaded inserter hole at the trailing end'
+    uncertainty: +-0.5
+plausible_features:
+- central graft window
+- two lateral windows per side
+- endplate teeth
+- inserter hole
+- the cage is drawn solid; any internal lattice is not published
+pins_down:
+- box-shaped lumbar cage with graft holes (S1)
+- Lucent-family size range (S2)
+still_guessed:
+- which sizes the 3D version is made in
+- window layout
+- teeth
+- any porous regions
+model:
+  bbox_mm:
+  - 32.0
+  - 10.0
+  - 9.918
+  volume_mm3: 1693.3
+  valid_solid: true
+  mass_g_in_original_material: 7.5
+  mass_g_in_AlSi10Mg: 4.5
+  stl_triangles: 3516
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1091
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 32.0
+      - 10.0
+      height_mm: 9.92
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.097
+      up_axis: z
+      footprint_dia_mm: 32.64
+      height_mm: 9.92
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6373
+      up_axis: z
+      footprint_dia_mm: 32.64
+      height_mm: 9.92
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: spinal-elements-lucent-3d.step
+  stl: spinal-elements-lucent-3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K203254 (2021-03-26)
+  site: spine
+  status: production; FDA cleared 2021-03 [S1]

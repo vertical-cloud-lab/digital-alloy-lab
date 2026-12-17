@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Hemispherical cup with three flanges (iliac, ischial, pubic) as sectors of a flared sleeve, each with screw holes; all flange numbers are estimates for a generic case.
+Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outward from the rim and slope back from the opening plane by an estimated 25 degrees, as if lying on the bone around the acetabulum, each with screw holes; all flange numbers are estimates for a generic case.
 
 ## Dimensions
 
@@ -28,9 +28,13 @@ Hemispherical cup with three flanges (iliac, ischial, pubic) as sectors of a fla
 | `od` | 54 mm | est.: generic cup size; the implant is patient specific | +-8 |
 | `wall` | 4 mm | est.: solid cup wall of a custom flanged cup | +-1 |
 | `flange_t` | 3 mm | est.: flange plate thickness | +-1 |
-| `iliac_h` | 38 mm | est.: iliac flange height above the rim, patient specific | +-15 |
-| `ischial_h` | 26 mm | est.: ischial flange height, patient specific | +-10 |
-| `pubic_h` | 20 mm | est.: pubic flange height, patient specific | +-10 |
+| `iliac_len` | 40 mm | est.: iliac flange length beyond the rim, patient specific | +-15 |
+| `iliac_w` | 26 mm | est.: iliac flange width | +-8 |
+| `ischial_len` | 26 mm | est.: ischial flange length beyond the rim, patient specific | +-10 |
+| `ischial_w` | 18 mm | est.: ischial flange width | +-6 |
+| `pubic_len` | 20 mm | est.: pubic flange length beyond the rim, patient specific | +-10 |
+| `pubic_w` | 14 mm | est.: pubic flange width | +-5 |
+| `flange_tilt` | 25 deg | est.: the flanges slope back from the opening plane to lie on the bone around the acetabulum | +-15 |
 | `hole_d` | 4.5 mm | est.: flange screws, 3.5-4.5 mm class | +-0.5 |
 | `apex_hole_d` | 0 mm | est.: no apical hole modeled | n/a |
 | `rim_band` | 5 mm | est.: liner taper seat at the rim | +-2 |
@@ -46,18 +50,18 @@ Hemispherical cup with three flanges (iliac, ischial, pubic) as sectors of a fla
 - flange geometry
 - cup wall
 - hole positions
-- **Plausible, not from evidence:** flange outlines, heights and angles (patient specific)
+- **Plausible, not from evidence:** flange outlines, lengths and angles (patient specific)
 - **Plausible, not from evidence:** screw-hole positions
 - **Plausible, not from evidence:** rim and cup wall
 
 ## Model and FT-1
 
-- Bounding box 58.8 × 64.1 × 62.7 mm, volume 24.6 cm³ (108.8 g in Ti-6Al-4V by handbook density; 65.6 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.255x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.187 (up axis x, height 58.84 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.255 (up axis x, height 58.84 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.255 (up axis x, height 58.84 mm)
-- Fine features: smallest wall 0.255 mm at 0.255 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.255 mm at 0.255 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Bounding box 71.8 × 103.0 × 27.0 mm, volume 19.9 cm³ (88.2 g in Ti-6Al-4V by handbook density; 53.1 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.407x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.407 (up axis z, height 27.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.33 (up axis z, height 27.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.202 (up axis x, height 71.85 mm)
+- Fine features: smallest channel/hole 0.407 mm at 0.407 scale: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: the cup's polar cap inside a 35.8 mm circle fits D40 at full size
 
 ## Printing it on FT-1
