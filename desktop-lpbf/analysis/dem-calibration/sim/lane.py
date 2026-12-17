@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""GPU lane worker (issue 501): claims tasks from a shared, append-only task list and runs them one at a time on one GPU.
+
+tasks.txt: one task per line, "<cfg.json> <outdir>" (paths relative to the work folder). A task is claimed by creating
+claims/<line number> with O_CREAT|O_EXCL (atomic on the shared file system), so any number of lanes on any number of
+nodes can share one list, and new lines can be appended while the lanes run. Each claim file records host, GPU, start,
+end, exit code and wall time. A lane exits after --idle-exit seconds with nothing left to claim.
+Usage: python lane.py --gpu 0 [--tasks tasks.txt] [--claims claims] [--idle-exit 1200] [--timeout 20000]
+"""
+import argparse, json, os, socket, subprocess, sys, time
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--gpu", type=int, required=True)
+ap.add_argument("--tasks", default="tasks.txt")
+ap.add_argument("--claims", default="claims")
+ap.add_argument("--idle-exit", type=float, default=1200)
+ap.add_argument("--timeout", type=float, default=20000)
+ap.add_argument("--py", default=sys.executable)
+ap.add_argument("--driver", default="code/dem_multi.py")
+a = ap.parse_args()
+os.makedirs(a.claims, exist_ok=True)
+host = socket.gethostname()
+job = os.environ.get("SLURM_JOB_ID", "")
+env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(a.gpu))
+idle_since = time.time()
+while True:
+    lines = [l.split() for l in open(a.tasks).read().splitlines() if l.strip() and not l.startswith("#")]
+    got = None
+    for i, parts in enumerate(lines):
+        cl = os.path.join(a.claims, f"{i:05d}")
+        if os.path.exists(cl):
+            continue
+        try:
+            fd = os.open(cl, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+        except FileExistsError:
+            continue
+        got = (i, parts, fd)
+        break
+    if got is None:
+        if time.time() - idle_since > a.idle_exit:
+            print(f"[{time.strftime('%H:%M:%S')}] lane {a.gpu}: idle, exiting", flush=True)
+            break
+        time.sleep(30)
+        continue
+    i, (cfg, out), fd = got
+    rec = {"task": i, "cfg": cfg, "out": out, "host": host, "job": job, "gpu": a.gpu,
+           "start_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    os.write(fd, (json.dumps(rec) + "\n").encode())
+    t0 = time.time()
+    os.makedirs(os.path.dirname(out.rstrip("/")) or ".", exist_ok=True)
+    with open(out.rstrip("/") + ".stdout", "ab") as so:
+        try:
+            rc = subprocess.run([a.py, a.driver, cfg, out], stdout=so, stderr=subprocess.STDOUT, env=env,
+                                timeout=a.timeout).returncode
+        except subprocess.TimeoutExpired:
+            rc = -999
+    rec.update({"end_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rc": rc, "wall_s": round(time.time() - t0, 1)})
+    os.write(fd, (json.dumps(rec) + "\n").encode())
+    os.close(fd)
+    print(f"[{time.strftime('%H:%M:%S')}] lane {a.gpu}: task {i} rc {rc} {rec['wall_s']} s {out}", flush=True)
+    idle_since = time.time()
