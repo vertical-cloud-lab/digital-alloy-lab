@@ -113,6 +113,8 @@ for key, clasp in (("L canine", True), ("L first premolar", False), ("L first mo
 mp = D.arch_points(W, DP, n=14, t0=-0.99, t1=v("plate_from_t") + 0.12, inset=2.0, p=P)
 mesh = D.mesh_strip(mp, v("border_z") - 0.4, v("mesh_w"), v("mesh_bar"), v("mesh_t"), v("mesh_pitch"))
 fw = fw.union(mesh)
+ex, ey = inward(*mp[-2], 6.0)  # a post from the mesh's inner rail up into the plate
+fw = fw.union(cq.Workplane("XY").circle(1.0).extrude(shell_z(ex, ey) - T * 0.4 - 5.2).translate((ex, ey, 5.2)))
 
 # metal tutor: a rod rising and running behind the plate, ending in a wire loop that carries the velar obturator
 x0 = 2.0

@@ -87,7 +87,7 @@ part = Part(
 """,
     section_suggestion="the whole triple drill sleeve (about 30 x 26 x 9 mm) at full size, and the chisel blade end (35 mm)",
     print_note="""
-The sleeve (30 x 26 x 9 mm) fits the D40 plate whole; the chisel is 110 mm long and needs the T3 plate diagonal, or print
+The sleeve (30 x 26 x 9 mm) fits the D40 plate whole; the chisel is 110 mm long, just over the T3 plate (108 mm usable), so print
 its 35 mm blade and shaft only. The 1.5 mm blade is above FT-1's 0.40 mm wall line; the 3 mm bores are well above the
 0.8 mm hole line, so the sleeve checks bore roundness over 30 mm of depth. Print the sleeve with its bores vertical.
 """,

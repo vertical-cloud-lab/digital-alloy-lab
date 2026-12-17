@@ -21,6 +21,70 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
+    "eos-cocr-sp2-dmls-molar-coping": [
+        ("whole-coping", "whole", {}, 1.0,
+         "the whole coping at full size: a 0.5 mm shell with a 50 um cement gap over a turned die, margin up; "
+         "marginal gap and wall thickness compare directly with the study's DMLS copings"),
+    ],
+    "eos-sp2-dmls-3-unit-fdp-framework": [
+        ("whole-framework", "whole", {}, 1.0,
+         "the whole three-unit bridge framework at full size: two 0.5 mm abutment copings, a pontic and two "
+         "connectors; connector cross-section and span distortion are what fit studies measure"),
+    ],
+    "bego-wirobond-slm-akers-clasp": [
+        ("whole-clasp", "whole", {}, 1.0,
+         "the whole clasp specimen at full size, lying down: two arms tapering to a 0.8 x 1.6 mm half-round tip "
+         "over a mean molar, a rest and the 3 x 25 mm handle bar"),
+    ],
+    "chosun-slm-cocr-band-and-loop-space-maintainer": [
+        ("whole-appliance", "whole", {}, 1.0,
+         "the whole band-and-loop at full size: a 0.5 mm molar band with a 0.06 mm cement space and a 1.0 mm "
+         "loop spanning 7 mm, built band-up"),
+    ],
+    "sisma-mysint100-cocr-monolithic-bracket-crown": [
+        ("whole-pair", "whole", {}, 1.0,
+         "both bracket crowns at full size: 0.5 mm copings with the bracket and tube printed on, and the 0.022 in "
+         "(0.56 mm) archwire slot, near FT-1's limit"),
+    ],
+    "tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws": [
+        ("whole-jaws", "whole", {}, 1.0,
+         "the jaw pair at full size (12 x 5 x 4.6 mm): 1 mm 90 deg teeth, the cable slot and the axle bore; "
+         "a batch fits the D25 sleeve"),
+    ],
+    "tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks": [
+        ("whole-jig-and-block", "whole", {}, 1.0,
+         "the main jig and one cutting block at full size in 316L, FT-1's second powder: 1.2 mm saw slots "
+         "with a 0.6 mm septum and a 60 deg slope; slot width and flatness after removal from the plate"),
+    ],
+    "western-u-cocr-focused-2d-antiscatter-grid": [
+        ("corner-20mm", "box", dict(x0=75.36, x1=95.36, y0=60.71, y1=80.71, z0=0.0, z1=10.0), 1.0,
+         "a 20 x 20 mm corner of the focused CoCr grid at full size, with its rim: 0.1 mm septa on a 1.1 mm "
+         "pitch, 10 mm tall and tilted toward the focus (below FT-1's wall limit: how thin can it go)"),
+    ],
+    "wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator": [
+        ("center-34mm", "cyl", dict(r=17.0, z0=0.0, z1=10.0), 1.0,
+         "a 34 mm disk from the center of the hexagonal-hole collimator at full size: thin septa between "
+         "parallel hex holes 10 mm deep, to clear of powder"),
+    ],
+    "rita-leibinger-tta-rapid-cpti-porous-cage": [
+        ("whole-cage", "whole", {}, 1.0,
+         "the whole 9/16 TTA cage at full size: the porous wedge, its solid shell and screw ears; strut size "
+         "and pore clearing are the tests (the lattice is representative)"),
+    ],
+    "toolcraft-ifw-bone-drill-internal-cooling": [
+        ("whole-drill", "whole", {}, 1.0,
+         "the whole 6 mm drill at full size lying flat on T3: the internal coolant channels and their exits "
+         "at the tip (flutes simplified)"),
+    ],
+    "sonova-phonak-virto-b-titanium-shell": [
+        ("whole-shell", "whole", {}, 1.0,
+         "the whole hearing-aid shell at full size on its side: a 0.2 mm wall, at FT-1's resolution limit"),
+    ],
+    "philips-tungsten-2d-antiscatter-grid-cbct": [
+        ("lateral-end-25mm", "box", dict(x0=118.13, x1=143.13, y0=-12.5, y1=12.5, z0=0.0, z1=10.0), 1.0,
+         "the lower 10 mm of a 25 x 25 mm piece of the focused tungsten grid at full size: 0.1 mm septa on a "
+         "2 mm pitch, tilted toward the 150 cm focus"),
+    ],
 }
 
 

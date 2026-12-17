@@ -1,0 +1,128 @@
+slug: imperial-hamlyn-printed-metal-snake-robot-joint
+part: Notched-tube flexible joint for a snake-like surgical robot, printed in metal (Imperial College)
+catalog_id: imperial-hamlyn-printed-metal-snake-robot-joint
+generated_utc: '2026-12-17T22:48:31Z'
+fidelity:
+  grade: D
+  reason: Only the abstract page was read (metal powder-bed printed flexible joint, variations tested, one survived
+    100,000 cycles). The joint's actual cut pattern, sizes and alloy were not available; the notched tube with lumen
+    and tendon holes is a typical flexible-joint form with every size estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: Design and fabrication of a 3D printed metallic flexible joint for snake-like surgical robot
+    org: Hu Y, Zhang L, Li W, Yang G-Z, IEEE Robotics and Automation Letters 4(2):1557-1563
+    date: '2019'
+    url: https://doi.org/10.1109/LRA.2019.2896475
+    license: copyrighted, cited only
+    used_for: 'abstract page only: a metal powder-bed printed flexible joint for a multisection flexible endoscope,
+      design variations compared, an example surviving 100,000 full loading cycles'
+dimensions:
+  od:
+    value: 8.0
+    unit: mm
+    source: 'est.: snake-robot section for a flexible endoscope, 6-10 mm'
+    uncertainty: +-2 mm
+  lumen_d:
+    value: 3.5
+    unit: mm
+    source: 'est.: central working channel'
+    uncertainty: +-1 mm
+  length:
+    value: 30.0
+    unit: mm
+    source: 'est.: one flexible joint, about 4 diameters'
+    uncertainty: +-8 mm
+  n_notches:
+    value: 8.0
+    unit: count
+    source: 'est.: notch pairs along the joint'
+    uncertainty: +-3
+  notch_w:
+    value: 1.6
+    unit: mm
+    source: 'est.: notch width (axial)'
+    uncertainty: +-0.4 mm
+  notch_depth:
+    value: 5.0
+    unit: mm
+    source: 'est.: notch depth from the outside, leaves a 3 mm backbone'
+    uncertainty: +-1 mm
+  tendon_d:
+    value: 0.8
+    unit: mm
+    source: 'est.: tendon hole diameter'
+    uncertainty: +-0.2 mm
+  tendon_r:
+    value: 3.1
+    unit: mm
+    source: 'est.: tendon hole radius from the axis (0.9 mm from the outside)'
+    uncertainty: +-0.3 mm
+  end_ring:
+    value: 3.0
+    unit: mm
+    source: 'est.: solid end rings for the mounting'
+    uncertainty: +-1 mm
+plausible_features:
+- notched-tube form (the paper's joint may use another compliant pattern)
+- all dimensions
+- 316L
+- tendon holes
+pins_down:
+- a metal powder-bed printed flexure joint for a snake-like multisection endoscope that survives 100,000 loading
+  cycles (S1)
+still_guessed:
+- cut pattern
+- dimensions
+- alloy
+- tendon routing
+model:
+  bbox_mm:
+  - 8.0
+  - 8.0
+  - 30.0
+  volume_mm3: 859.1
+  valid_solid: true
+  mass_g_in_original_material: 6.8
+  mass_g_in_AlSi10Mg: 2.3
+  stl_triangles: 20504
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 8.0
+      - 30.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.1531
+      up_axis: x
+      footprint_dia_mm: 31.05
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.6699
+      up_axis: x
+      footprint_dia_mm: 31.05
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: imperial-hamlyn-printed-metal-snake-robot-joint.step
+  stl: imperial-hamlyn-printed-metal-snake-robot-joint.stl
+  render: render.png
+section_suggestion: the whole joint at full size (8 x 8 x 30 mm), standing on the D25 sleeve or lying on T3

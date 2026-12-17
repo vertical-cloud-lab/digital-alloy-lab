@@ -1,0 +1,136 @@
+slug: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021
+part: SLM Ti-6Al-4V pin-retained implant abutment (novel AM abutment, in-vitro test on Straumann analogs)
+catalog_id: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021
+generated_utc: '2026-12-17T22:48:49Z'
+fidelity:
+  grade: D
+  reason: S1 states the comparator's 6 mm x 1.5 mm cap and the 0.60 mm pin diameter; the AM abutment's own size,
+    pin count, pin length, connection and screw channel are not given. Those are estimated, so most of the geometry
+    is plausible rather than measured.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: In vitro assessment of a novel additive manufactured titanium implant abutment (J Clin Exp Dent 13(2):e99-e103)
+    org: Kalman L
+    date: '2021-02-01'
+    url: https://doi.org/10.4317/jced.57389
+    license: CC BY
+    used_for: 'Methods: the conventional abutment is a 6 mm diameter x 1.5 mm high Straumann regular neck closure
+      cap with 0.60 mm titanium dentine pins welded on; the AM abutment (dental-grade Ti-6Al-4V, SLM, tapped, heat
+      treated, bead blasted) carries pins as well; seated at 25 Ncm on a Straumann analog; pin failure load 364
+      N (AM) and torque 49.9 Ncm. Fig. 1 photos (not used for scaling here)'
+  S2:
+    title: Straumann Bone Level / Standard Plus regular neck implant (public product literature)
+    org: Institut Straumann AG
+    date: n.d.
+    url: https://www.straumann.com
+    license: copyrighted, cited only
+    used_for: 'regular neck platform class: 4.8 mm outer platform; used for the connection stub (est.)'
+dimensions:
+  cap_dia:
+    value: 6.0
+    unit: mm
+    source: 'S1 Methods (stated, comparator): 6 mm closure cap diameter; the AM abutment is assumed to share it'
+    uncertainty: +-0.5 mm
+  cap_h:
+    value: 1.5
+    unit: mm
+    source: 'S1 Methods (stated, comparator): 1.5 mm high cap'
+    uncertainty: +-0.3 mm
+  pin_dia:
+    value: 0.6
+    unit: mm
+    source: 'S1 Methods (stated): 0.60 mm titanium pins'
+    uncertainty: +-0.05 mm
+  pin_len:
+    value: 3.0
+    unit: mm
+    source: 'est.: pins stand about 3 mm above the cap to retain a prosthesis'
+    uncertainty: +-1 mm
+  n_pins:
+    value: 4
+    unit: '-'
+    source: 'est.: S1 Fig. 1 shows several pins; count not stated'
+    uncertainty: +-2
+  pin_circle:
+    value: 4.2
+    unit: mm
+    source: 'est.: pin circle diameter inside the 6 mm cap edge'
+    uncertainty: +-0.6 mm
+  stub_dia:
+    value: 4.8
+    unit: mm
+    source: S2 (regular neck platform class, est. for the connection)
+    uncertainty: +-0.3 mm
+  stub_h:
+    value: 2.0
+    unit: mm
+    source: 'est.: internal-connection stub below the cap'
+    uncertainty: +-0.5 mm
+  screw_hole:
+    value: 2.0
+    unit: mm
+    source: 'est.: screw channel through the abutment (torqued to 25 Ncm onto the analog)'
+    uncertainty: +-0.3 mm
+plausible_features:
+- the 4.8 mm connection stub and 2 mm screw channel
+- four pins on a 4.2 mm circle, 3 mm tall
+- cap edge chamfer
+pins_down:
+- 6 mm x 1.5 mm cap envelope and 0.60 mm pins (S1, comparator)
+- Ti-6Al-4V by SLM, tapped, heat treated and bead blasted (S1)
+still_guessed:
+- the connection (hex or conical) and the thread
+- pin count, length and layout
+- whether the AM version's pins are printed solid with the cap
+model:
+  bbox_mm:
+  - 6.0
+  - 5.998
+  - 6.5
+  volume_mm3: 65.1
+  valid_solid: true
+  mass_g_in_original_material: 0.3
+  mass_g_in_AlSi10Mg: 0.2
+  stl_triangles: 4410
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8339
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 6.0
+      - 6.5
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.5008
+      up_axis: y
+      footprint_dia_mm: 7.55
+      height_mm: 6.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 2.5008
+      up_axis: y
+      footprint_dia_mm: 7.55
+      height_mm: 6.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021.step
+  stl: slm-ti6al4v-pin-retained-implant-abutment-kalman-2021.stl
+  render: render.png
+section_suggestion: the whole abutment at full size, about 6 x 6 x 6.5 mm

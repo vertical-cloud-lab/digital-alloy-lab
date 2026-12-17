@@ -78,12 +78,12 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 71.2 × 73.1 × 24.4 mm, volume 2.1 cm³ (17.4 g in CoCr by handbook density; 5.6 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.476x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+- Bounding box 69.3 × 71.5 × 24.4 mm, volume 2.1 cm³ (17.6 g in CoCr by handbook density; 5.7 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.488x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.451 (up axis z, height 24.4 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.476 (up axis z, height 24.4 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.277 (up axis z, height 24.4 mm)
-- Fine features: smallest wall 0.381 mm at 0.476 scale: near FT-1's resolution (< 0.4 mm, est.)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.488 (up axis z, height 24.4 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.283 (up axis z, height 24.4 mm)
+- Fine features: smallest wall 0.39 mm at 0.488 scale: near FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: the plate with its left rests and clasps at full size, or the whole frame at about 0.5x
 
 ## Printing it on FT-1

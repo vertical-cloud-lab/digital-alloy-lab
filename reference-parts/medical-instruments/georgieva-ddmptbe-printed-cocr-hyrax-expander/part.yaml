@@ -1,0 +1,162 @@
+slug: georgieva-ddmptbe-printed-cocr-hyrax-expander
+part: 3D-printed CoCr tooth-borne hyrax expander (DDMPTBE; Georgieva et al. 2026; Wirobond C+, Truprint 1000)
+catalog_id: georgieva-ddmptbe-printed-cocr-hyrax-expander
+generated_utc: '2026-12-17T22:51:41Z'
+fidelity:
+  grade: D
+  reason: S1 states the round 1.5 mm arm diameter, the 0.08 mm offset of rings and abutments, the screw activation
+    and the anchorage teeth (first premolars and first molars), and shows the design only in photographs (fig. 2)
+    with no scale. The ring thickness and height, the screw body and the arm paths are estimated, as is the arch,
+    so D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser sintering per S1)
+material: CoCrMo
+sources:
+  S1:
+    title: 'Comparison of the Inclination Changes of the Upper First Molars Following Treatment with Two Types of
+      Hyrax Tooth-Borne Expanders: 3D-Printed and Laboratory-Fabricated (Appl Sci 16(21):10980)'
+    org: Georgieva M, Emiliyanov E, Krasteva A, Krasteva S
+    date: '2026-11-05'
+    url: https://doi.org/10.3390/app162110980
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods (full text read): both expanders share round 1.5 mm arms; offset of 0.08 mm for the rings
+      and abutments; screw with a quarter-turn activation of 0.20 mm; anchorage on the first premolars and first
+      molars (primary molars in younger patients); Wirobond C+ on a Truprint 1000; screw position planned in Exocad
+      on the merged scan and CBCT; support elements removed after printing'
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean crown sizes (MAX_TEETH, MAND_TEETH in _lib/dental.py) used to place and size the rings
+dimensions:
+  arm_dia:
+    value: 1.5
+    unit: mm
+    source: 'S1 Methods (stated): round arms 1.5 mm in diameter'
+    uncertainty: +-0.05 mm
+  bond_gap:
+    value: 0.08
+    unit: mm
+    source: 'S1 Methods (stated): 0.08 mm offset applied for the rings and abutments'
+    uncertainty: exact
+  ring_t:
+    value: 0.7
+    unit: mm
+    source: 'est.: printed molar rings in comparable designs are 0.5-0.7 mm (S1 gives no thickness)'
+    uncertainty: +-0.2 mm
+  ring_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: typical molar band height (not stated)'
+    uncertainty: +-1.0 mm
+  ring_z0:
+    value: 1.5
+    unit: mm
+    source: 'est.: ring starts 1.5 mm below the crown tip'
+    uncertainty: +-1.0 mm
+  arch_w:
+    value: 56.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch width at the molars (60 mm, S3 sizes) scaled by 0.93 for the mixed
+      adolescent sample (not stated)'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 39.0
+    unit: mm
+    source: 'est.: mean arch depth (42 mm) scaled by 0.93'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent'
+    uncertainty: +-0.3
+  screw_stroke:
+    value: 13.0
+    unit: mm
+    source: 'S1 Methods (stated): a 9-13 mm Leone screw for the conventional type; the printed type uses a screw
+      of the same family with 0.20 mm per quarter turn'
+    uncertainty: +-2 mm
+  screw_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: closed body of a 12-13 mm Leone-type hyrax screw, transverse (bought part)'
+    uncertainty: +-25 %
+  screw_l:
+    value: 8.0
+    unit: mm
+    source: 'est.: screw body front to back'
+    uncertainty: +-25 %
+  screw_t:
+    value: 3.6
+    unit: mm
+    source: 'est.: screw body thickness'
+    uncertainty: +-25 %
+  screw_y:
+    value: 14.0
+    unit: mm
+    source: 'est.: screw centered between the premolar and molar rings in the mid palate'
+    uncertainty: +-3 mm
+  screw_zc:
+    value: 12.5
+    unit: mm
+    source: 'est.: screw center about 2 mm below a palatal vault about 15 mm above the occlusal plane'
+    uncertainty: +-2 mm
+plausible_features:
+- rings on both first premolars and both first molars, 0.7 mm thick, 4 mm tall (S1 does not give them)
+- the screw body as a plain 12 x 8 x 3.6 mm block (a bought screw, welded or printed around)
+- one 1.5 mm arm from each screw corner to the palatal face of the nearest ring, bent down the palatal slope
+pins_down:
+- round 1.5 mm arms and a 0.08 mm ring offset, four anchorage rings (premolars and molars) and a central screw (S1)
+still_guessed:
+- ring wall and height
+- the screw's size and height in the palate
+- arm routes and any extra connecting bars
+- the patient's arch (a scaled mean arch is used)
+model:
+  bbox_mm:
+  - 62.259
+  - 24.238
+  - 12.8
+  volume_mm3: 803.2
+  valid_solid: true
+  mass_g_in_original_material: 6.7
+  mass_g_in_AlSi10Mg: 2.1
+  stl_triangles: 12810
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8594
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 62.26
+      - 24.24
+      height_mm: 12.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.575
+      up_axis: z
+      footprint_dia_mm: 62.26
+      height_mm: 12.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3341
+      up_axis: z
+      footprint_dia_mm: 62.26
+      height_mm: 12.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8594
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.859x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: georgieva-ddmptbe-printed-cocr-hyrax-expander.step
+  stl: georgieva-ddmptbe-printed-cocr-hyrax-expander.stl
+  render: render.png
+section_suggestion: one molar ring with its arm (about 14 x 14 x 8 mm), at full size

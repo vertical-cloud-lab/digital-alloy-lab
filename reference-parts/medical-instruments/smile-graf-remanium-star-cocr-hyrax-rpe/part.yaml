@@ -1,0 +1,185 @@
+slug: smile-graf-remanium-star-cocr-hyrax-rpe
+part: Laser-melted Remanium Star CoCr hyrax rapid palatal expander (Graf et al. 2017)
+catalog_id: smile-graf-remanium-star-cocr-hyrax-rpe
+generated_utc: '2026-12-17T22:51:14Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 state the screw (12 mm, 0.9 mm per turn), the 0.05 mm bonding gap, the alloy and that the clasps
+    run palatally from the molars to the deciduous canines, and show the design (S1 fig. 1, S2 fig. 6) without a
+    scale or a size table. The wire diameter and ring thickness are taken from the same group's 2018 printed appliance
+    (S5); the arch, the ring height, the screw body size and height and the arm paths are estimated. Most numbers
+    are estimates, so D.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr
+sources:
+  S1:
+    title: 'Computer-aided design and manufacture of hyrax devices: Can we really go digital? (Am J Orthod Dentofacial
+      Orthop 152(6):870-874)'
+    org: Graf S, Cornelis MA, Hauber Gameiro G, Cattaneo PM
+    date: '2017'
+    url: https://doi.org/10.1016/j.ajodo.2017.06.016
+    license: copyrighted, cited only
+    used_for: 'Methods read through the pocketdentistry.com mirror: Remanium Star powder, direct laser melting,
+      a 12 mm self-locking Forestadent screw (0.9 mm per turn) placed digitally, bonding gap 0.05 mm, electro polished;
+      clasps run palatally from the molars to the deciduous canines; 9 mm expansion in three patients'
+  S2:
+    title: Direct printed metal devices - the next level of computer-aided design and computer-aided manufacturing
+      applications in the orthodontic care (APOS Trends Orthod 7(6):253-259)
+    org: Graf S
+    date: '2017'
+    url: https://doi.org/10.4103/apos.apos_115_17
+    license: CC BY-NC-SA 3.0 (cited only; no figure reproduced)
+    used_for: Fig. 4 hyrax on the build plate, fig. 5 polished, fig. 6 design, fig. 7 laser-welding sites for the
+      screw; Remanium Star CL (Co 60.5, Cr 28, W 9, Si 1.5 wt%); Forestadent Snaplock Expander, 12 mm
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean crown sizes (MAX_TEETH, MAND_TEETH in _lib/dental.py) used to place and size the rings
+  S5:
+    title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
+      Dentofacial Orthop 154(6):877-882)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: '2018'
+    url: https://doi.org/10.1016/j.ajodo.2018.07.013
+    license: copyrighted, cited only
+    used_for: 'same group and process: 1.2 mm connecting wires, 0.7 mm molar ring, 0.05 mm bonding space, 2 x 9
+      mm mini-implants, flat rings on the implant necks; used as the analog for sizes this paper does not state'
+dimensions:
+  wire_dia:
+    value: 1.2
+    unit: mm
+    source: 'S5 Methods (stated for the same group''s printed appliance): connecting wires 1.2 mm; S1/S2 give no
+      wire size'
+    uncertainty: +-0.3 mm
+  ring_t:
+    value: 0.7
+    unit: mm
+    source: 'S5 Methods (stated for the same group''s printed appliance): circumferential ring 0.7 mm thick'
+    uncertainty: +-0.2 mm
+  bond_gap:
+    value: 0.05
+    unit: mm
+    source: 'S1 Methods (stated): bonding gap designed to be 0.05 mm'
+    uncertainty: exact
+  ring_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: occluso-gingival height of a molar ring, like a narrow band (not stated)'
+    uncertainty: +-1.0 mm
+  ring_z0:
+    value: 2.0
+    unit: mm
+    source: 'est.: ring''s occlusal edge 2 mm below the crown tip, in the middle third of the crown'
+    uncertainty: +-1.0 mm
+  arch_w:
+    value: 52.0
+    unit: mm
+    source: 'est.: mean maxillary arch (60 mm across the tooth centers, S3 sizes) scaled by 0.87 for the young patients
+      (mixed dentition) of S1; sets the molar-to-molar span'
+    uncertainty: +-4 mm
+  arch_d:
+    value: 36.5
+    unit: mm
+    source: 'est.: mean arch depth (42 mm) scaled by 0.87 with the width'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent (rounder front than a parabola)'
+    uncertainty: +-0.3
+  screw_stroke:
+    value: 12.0
+    unit: mm
+    source: 'S1 Methods (stated): 12 mm self-locking screw, 0.9 mm per full turn'
+    uncertainty: exact
+  screw_w:
+    value: 11.0
+    unit: mm
+    source: 'est.: closed body of a 12 mm hyrax-type screw, transverse (bought part, drawn as a block)'
+    uncertainty: +-25 %
+  screw_l:
+    value: 8.0
+    unit: mm
+    source: 'est.: screw body front to back'
+    uncertainty: +-25 %
+  screw_t:
+    value: 3.6
+    unit: mm
+    source: 'est.: screw body thickness'
+    uncertainty: +-25 %
+  screw_y:
+    value: 17.0
+    unit: mm
+    source: 'est.: screw centered in the mid palate between canines and first molars'
+    uncertainty: +-3 mm
+  screw_zc:
+    value: 13.0
+    unit: mm
+    source: 'est.: screw center about 2 mm below a palatal vault about 15 mm above the occlusal plane at the first
+      molars'
+    uncertainty: +-2 mm
+plausible_features:
+- the screw body as a plain 11 x 8 x 3.6 mm block (a bought Forestadent part, laser-welded in)
+- the paths of the four screw arms (down the palatal slope to the molar ring and the clasp)
+- the molar ring as an elliptical band of mean molar size, 3.5 mm tall, 0.7 mm thick
+- the clasps run to the permanent canine position of a mean arch; the real patients had deciduous canines
+pins_down:
+- a 12 mm screw welded between two halves, each half a molar ring plus a palatal clasp to the canine region, 0.05
+  mm bonding gap (S1)
+- round or near-round wire arms in laser-melted CoCr; the size class is a standard hyrax (about 60 mm wide and 24
+  mm long in plan)
+still_guessed:
+- the child's arch and palatal vault height
+- the wire and ring cross-sections (taken from S5)
+- the screw body's size and position
+- the real clasp outlines, which follow the tooth contours
+model:
+  bbox_mm:
+  - 60.344
+  - 24.295
+  - 12.8
+  volume_mm3: 599.7
+  valid_solid: true
+  mass_g_in_original_material: 5.0
+  mass_g_in_AlSi10Mg: 1.6
+  stl_triangles: 14636
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8594
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.34
+      - 24.29
+      height_mm: 12.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5933
+      up_axis: z
+      footprint_dia_mm: 60.34
+      height_mm: 12.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3447
+      up_axis: z
+      footprint_dia_mm: 60.34
+      height_mm: 12.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8594
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.859x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: smile-graf-remanium-star-cocr-hyrax-rpe.step
+  stl: smile-graf-remanium-star-cocr-hyrax-rpe.stl
+  render: render.png
+section_suggestion: one molar ring with its clasp wire and the back arm (about 14 x 20 x 5 mm), at full size

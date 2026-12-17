@@ -1,0 +1,31 @@
+{
+ "slug": "western-u-cocr-focused-2d-antiscatter-grid",
+ "piece": "corner-20mm",
+ "scale": 1.0,
+ "tests": "a 20 x 20 mm corner of the focused CoCr grid at full size, with its rim: 0.1 mm septa on a 1.1 mm pitch, 10 mm tall and tilted toward the focus (below FT-1's wall limit: how thin can it go)",
+ "extent_mm": [
+  20.0,
+  20.0,
+  10.0
+ ],
+ "volume_mm3": 669.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.1 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 75.36,
+  "x1": 95.36,
+  "y0": 60.71,
+  "y1": 80.71,
+  "z0": 0.0,
+  "z1": 10.0
+ }
+}

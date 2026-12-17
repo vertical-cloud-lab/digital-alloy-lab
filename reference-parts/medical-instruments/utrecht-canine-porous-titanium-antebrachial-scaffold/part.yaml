@@ -1,0 +1,150 @@
+slug: utrecht-canine-porous-titanium-antebrachial-scaffold
+part: Patient-specific porous titanium scaffold with integrated plate for an antebrachial defect in a dog (Utrecht
+  University; mean-size drawing)
+catalog_id: utrecht-canine-porous-titanium-antebrachial-scaffold
+generated_utc: '2026-12-17T22:53:55Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1): 70 % porosity, 500-600 um pores, dodecahedron unit cell, an inner scaffold tunnel, a plate
+    designed into the scaffold in dog 2. Not stated and estimated: the defect length, scaffold diameter, tunnel
+    size, plate size and holes. The lattice is drawn at about three times the real pore size.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Additive titanium manufacturing to repair critically sized antebrachial bone defects in two dogs
+    org: Janssens S, Willemsen K, Magre J, Meij B, VCOT Open 6(1):e75-e83
+    date: '2023'
+    url: https://doi.org/10.1055/s-0043-1769011
+    license: CC BY 4.0
+    used_for: press-fit porous titanium, 70 % porous, 500-600 um pores, dodecahedron unit cell; inner scaffold tunnel;
+      dog 1 held by two plates, dog 2 with a titanium plate designed into the scaffold; (abstract and snippets read;
+      the full text was not reachable)
+  S2:
+    title: 'Active materials for 3D printing in small animals: current modalities and future directions for orthopedic
+      applications'
+    org: Int J Mol Sci 23(3):1045
+    date: '2022'
+    url: https://www.mdpi.com/1422-0067/23/3/1045
+    license: CC BY 4.0
+    used_for: review text naming the same ulnar implant as selective laser melted porous Ti-6Al-4V
+dimensions:
+  pore:
+    value: 0.55
+    unit: mm
+    source: S1 (stated 500-600 um pores); drawn at a coarse pitch, see cell
+    uncertainty: +-0.05 mm
+  porosity:
+    value: 70.0
+    unit: '%'
+    source: S1 (stated 70 % porous)
+    uncertainty: exact
+  length:
+    value: 40.0
+    unit: mm
+    source: 'est.: critical-size antebrachial defect, not stated (catalog row)'
+    uncertainty: +-50 %
+  dia:
+    value: 14.0
+    unit: mm
+    source: 'est.: scaffold outer diameter for a medium-to-large dog ulna'
+    uncertainty: +-40 %
+  tunnel:
+    value: 4.0
+    unit: mm
+    source: 'est.: inner scaffold tunnel for graft or BMP (S1 states the tunnel, not its size)'
+    uncertainty: +-2 mm
+  cell:
+    value: 1.6
+    unit: mm
+    source: 'est.: drawn cell pitch, about 2.9x the real pore size, so the model stays small; the real cell is a
+      dodecahedron at 0.87 mm-scale pitch (70 % porosity with 0.55 mm pores)'
+    uncertainty: +-0.3 mm
+  channel:
+    value: 1.0
+    unit: mm
+    source: 'est.: drawn channel width at the coarse pitch (about 70 % porosity is 0.63 of the pitch)'
+    uncertainty: +-0.2 mm
+  plate_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: 2.4 mm-class locking plate width'
+    uncertainty: +-1.5 mm
+  plate_t:
+    value: 2.2
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-0.5 mm
+  plate_ext:
+    value: 18.0
+    unit: mm
+    source: 'est.: plate length beyond each scaffold end'
+    uncertainty: +-6 mm
+  plate_holes:
+    value: 2
+    unit: count
+    source: 'est.: screw holes per plate end'
+    uncertainty: +-1
+  hole:
+    value: 2.5
+    unit: mm
+    source: 'est.: 2.4 mm locking screw hole'
+    uncertainty: +-0.2 mm
+plausible_features:
+- a straight cylindrical scaffold; the real ones follow each dog's defect
+- a representative cubic channel lattice at a 1.6 mm pitch with 1.0 mm channels instead of the real 0.55 mm pores
+  in dodecahedron cells
+- a 0.8 mm skin and 3 mm solid end rings; plate of 8 x 2.2 mm with two holes beyond each end
+pins_down:
+- 70 % porosity, 500-600 um pores, dodecahedron cell, inner tunnel, integrated plate (S1)
+still_guessed:
+- length, diameter and tunnel size
+- plate size and hole count
+- the real lattice cell
+model:
+  bbox_mm:
+  - 14.0
+  - 15.598
+  - 76.0
+  volume_mm3: 4603.1
+  valid_solid: true
+  mass_g_in_original_material: 20.4
+  mass_g_in_AlSi10Mg: 12.3
+  stl_triangles: 43444
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7857
+      up_axis: x
+      turn_deg: 40.0
+      footprint_mm:
+      - 50.54
+      - 59.63
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4709
+      up_axis: x
+      footprint_dia_mm: 76.03
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2736
+      up_axis: x
+      footprint_dia_mm: 76.03
+      height_mm: 14.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7857
+  fine_features:
+  - 'smallest channel/hole 0.786 mm at 0.786 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.786x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: utrecht-canine-porous-titanium-antebrachial-scaffold.step
+  stl: utrecht-canine-porous-titanium-antebrachial-scaffold.stl
+  render: render.png
+section_suggestion: the whole scaffold with its plate at full size (about 76 x 14 x 17 mm)

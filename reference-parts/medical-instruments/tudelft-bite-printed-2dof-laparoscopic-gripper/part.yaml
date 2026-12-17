@@ -1,0 +1,136 @@
+slug: tudelft-bite-printed-2dof-laparoscopic-gripper
+part: SLM 2-DOF laparoscopic gripper wrist and jaws, 5 mm wide (TU Delft thesis on designing for post-processing)
+catalog_id: tudelft-bite-printed-2dof-laparoscopic-gripper
+generated_utc: '2026-12-17T22:49:50Z'
+fidelity:
+  grade: D
+  reason: 'Only the abstract was read: the 5 mm width limit, SLM printing, mass finishing that removed about 0.05
+    mm. The housing, knuckle, jaw and pin sizes, the alloy and the joint form are estimates, so the geometry is
+    a plausible 2-DOF 5 mm wrist-and-jaw, not the thesis'' design.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF), then mass finishing
+material: 316L
+sources:
+  S1:
+    title: 'Designing for Post-Processing: A Case Study of a 3D Printed Surgical Instrument'
+    org: Bruins M, TU Delft MSc thesis
+    date: '2021-02-11'
+    url: https://resolver.tudelft.nl/uuid:7c2e5cc4-abf4-425e-98fa-f4ca5490529c
+    license: copyrighted, cited only
+    used_for: 'abstract only: laparoscopic instruments are limited to 5 mm width, bordering SLM limits; centrifugal
+      disc finishing removed about 0.05 mm below the target width'
+dimensions:
+  width:
+    value: 5.0
+    unit: mm
+    source: 'S1 abstract (stated): instrument width limited to 5 mm'
+    uncertainty: exact (limit)
+  finish_loss:
+    value: 0.05
+    unit: mm
+    source: 'S1 abstract (stated): mass finishing took the surface about 0.05 mm below the target width'
+    uncertainty: +-0.02 mm
+  housing_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: distal housing with the yaw clevis'
+    uncertainty: +-3 mm
+  knuckle_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: pitch knuckle between housing and jaw base'
+    uncertainty: +-2 mm
+  jaw_len:
+    value: 10.0
+    unit: mm
+    source: 'est.: jaw length from the pivot (compare 12 mm of the Delft bipolar grasper jaw)'
+    uncertainty: +-3 mm
+  jaw_t:
+    value: 1.4
+    unit: mm
+    source: 'est.: jaw thickness'
+    uncertainty: +-0.3 mm
+  pin_d:
+    value: 1.0
+    unit: mm
+    source: 'est.: pivot pin bore'
+    uncertainty: +-0.2 mm
+  cable_d:
+    value: 0.5
+    unit: mm
+    source: 'est.: cable hole diameter'
+    uncertainty: +-0.1 mm
+  slot_w:
+    value: 3.4
+    unit: mm
+    source: 'est.: clevis slot width for the next link'
+    uncertainty: +-0.3 mm
+  gap:
+    value: 0.2
+    unit: mm
+    source: 'est.: print-in-place clearance'
+    uncertainty: +-0.05 mm
+  tooth:
+    value: 0.5
+    unit: mm
+    source: 'est.: serration depth on the jaws'
+    uncertainty: +-0.2 mm
+plausible_features:
+- the joint layout (pitch and yaw clevis pins, two jaws on a third pin)
+- all lengths and thicknesses
+- 316L
+- cable holes and jaw serrations
+pins_down:
+- the instrument is 5 mm wide (4.95 mm after finishing), printed by SLM (S1)
+still_guessed:
+- everything except the 5 mm width
+- the thesis' actual joint form and alloy
+model:
+  bbox_mm:
+  - 4.95
+  - 4.95
+  - 26.2
+  volume_mm3: 319.9
+  valid_solid: true
+  mass_g_in_original_material: 2.5
+  mass_g_in_AlSi10Mg: 0.9
+  stl_triangles: 6322
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 2.2222
+      up_axis: x
+      turn_deg: 46.0
+      footprint_mm:
+      - 21.68
+      - 21.13
+      height_mm: 4.95
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.35
+      up_axis: y
+      footprint_dia_mm: 26.52
+      height_mm: 4.95
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.7844
+      up_axis: y
+      footprint_dia_mm: 26.52
+      height_mm: 4.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: tudelft-bite-printed-2dof-laparoscopic-gripper.step
+  stl: tudelft-bite-printed-2dof-laparoscopic-gripper.stl
+  render: render.png
+section_suggestion: the whole wrist and jaws at full size (about 5 x 5 x 26 mm) on the D25 sleeve (lying 15 mm)
+  or the D40 plate

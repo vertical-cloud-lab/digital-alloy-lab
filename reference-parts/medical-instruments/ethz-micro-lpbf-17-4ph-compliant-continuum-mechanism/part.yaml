@@ -1,0 +1,126 @@
+slug: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism
+part: Micro-LPBF 17-4PH compliant continuum mechanism (ETH Zurich), representative chain of building blocks
+catalog_id: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism
+generated_utc: '2026-12-17T22:50:24Z'
+fidelity:
+  grade: D
+  reason: 'Stated in the abstract: the 80 um compliant beam thickness and the 100 um actuation hole, and that the
+    mechanisms are 17-4 PH from micro-LPBF. The block diameter and height, beam width and length, block count and
+    the beam layout are estimates; the full paper was not read.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: micro-LPBF
+material: 17-4PH
+sources:
+  S1:
+    title: Additive manufactured continuum mechanisms based on shape-programmable and micro-sized building blocks
+    org: Danun AN, Elmiger R, Leuenberger F, Niederhauser L, Szlauzys J, Fasel L, Meboldt M (ETH Zurich), Virtual
+      and Physical Prototyping 18(1)
+    date: '2023'
+    url: https://doi.org/10.1080/17452759.2023.2174146
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'abstract only: mechanisms made by micro-laser powder bed fusion in 17-4 PH, a compliant beam thickness
+      of 80 um and an actuation hole of 100 um'
+dimensions:
+  beam_t:
+    value: 0.08
+    unit: mm
+    source: 'S1 abstract (stated): compliant beam thickness 80 um'
+    uncertainty: +-0.01 mm
+  act_hole_d:
+    value: 0.1
+    unit: mm
+    source: 'S1 abstract (stated): actuation hole 100 um'
+    uncertainty: +-0.01 mm
+  block_d:
+    value: 1.2
+    unit: mm
+    source: 'est.: the building block is a round disc about a dozen beam-widths across, for an instrument-size continuum
+      robot'
+    uncertainty: +-0.4 mm
+  block_h:
+    value: 0.5
+    unit: mm
+    source: 'est.: rigid disc height'
+    uncertainty: +-0.15 mm
+  beam_w:
+    value: 0.4
+    unit: mm
+    source: 'est.: beam width (aspect 5:1 to the 80 um thickness)'
+    uncertainty: +-0.15 mm
+  beam_len:
+    value: 0.35
+    unit: mm
+    source: 'est.: beam length between discs'
+    uncertainty: +-0.15 mm
+  n_blocks:
+    value: 7.0
+    unit: count
+    source: 'est.: blocks shown in the chain (representative, not the paper''s count)'
+    uncertainty: +-3
+  hole_r:
+    value: 0.45
+    unit: mm
+    source: 'est.: actuation hole radius from the axis (a tendon hole near the rim)'
+    uncertainty: +-0.1 mm
+plausible_features:
+- 7 rigid discs joined by pairs of beams in alternating planes
+- the 1.2 mm disc diameter and 0.5 mm height
+- beam width and length
+- the single 100 um hole at 45 deg
+pins_down:
+- compliant beams 80 um thick and an actuation hole 100 um across in 17-4 PH, by micro-LPBF (S1)
+still_guessed:
+- building-block size and shape (the 'shape-programmable' geometry)
+- number of blocks
+- how the mechanism is actuated
+model:
+  bbox_mm:
+  - 1.2
+  - 1.2
+  - 5.6
+  volume_mm3: 4.1
+  valid_solid: true
+  mass_g_in_original_material: 0.0
+  mass_g_in_AlSi10Mg: 0.0
+  stl_triangles: 7296
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 9.1695
+      up_axis: y
+      turn_deg: 39.0
+      footprint_mm:
+      - 4.46
+      - 5.11
+      height_mm: 1.2
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 6.251
+      up_axis: x
+      footprint_dia_mm: 5.73
+      height_mm: 1.2
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 3.6319
+      up_axis: x
+      footprint_dia_mm: 5.73
+      height_mm: 1.2
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.08 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.1 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism.step
+  stl: ethz-micro-lpbf-17-4ph-compliant-continuum-mechanism.stl
+  render: render.png
+section_suggestion: the whole chain at full size (1.2 x 1.2 x 5.6 mm), but only after scaling it 5x for FT-1 to
+  resolve the beams

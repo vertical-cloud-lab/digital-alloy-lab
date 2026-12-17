@@ -1,0 +1,25 @@
+{
+ "slug": "rita-leibinger-tta-rapid-cpti-porous-cage",
+ "piece": "whole-cage",
+ "scale": 1.0,
+ "tests": "the whole 9/16 TTA cage at full size: the porous wedge, its solid shell and screw ears; strut size and pore clearing are the tests (the lattice is representative)",
+ "extent_mm": [
+  19.0,
+  17.0,
+  10.0
+ ],
+ "volume_mm3": 780.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

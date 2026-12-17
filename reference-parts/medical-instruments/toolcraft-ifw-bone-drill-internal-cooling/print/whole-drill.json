@@ -1,0 +1,24 @@
+{
+ "slug": "toolcraft-ifw-bone-drill-internal-cooling",
+ "piece": "whole-drill",
+ "scale": 1.0,
+ "tests": "the whole 6 mm drill at full size lying flat on T3: the internal coolant channels and their exits at the tip (flutes simplified)",
+ "extent_mm": [
+  6.0,
+  6.0,
+  70.0
+ ],
+ "volume_mm3": 1574.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

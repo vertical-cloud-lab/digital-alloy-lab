@@ -1,0 +1,87 @@
+# Ten medical, dental and device parts to print first on FT-1
+
+Issue 580. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
+([`desktop-lpbf/fast-track/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track),
+PR 294), picked the same way as the aerospace catalog's
+[`PRINT_FIRST.md`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/blob/main/PRINT_FIRST.md)
+(`rank_print_candidates.py`, then by hand for spread across systems). Each is a real part: a cleared or
+commercial product, a part in clinical or veterinary use, or a prototype built and tested in a published study.
+Eight of the ten have geometry from stated dimensions or scaled figures (grade B or C); the TTA cage is grade D
+but is a serial veterinary product and one of the field's [anchors](ANCHORS.md). Every piece fits an FT-1 bed
+at full size.
+
+The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
+`print/` folder has a preview and a JSON record of the fit, and the STEP and STL are in the release zip (see the
+[README](README.md)). Where a piece is a cut, the cut faces are flat and open any channels they cross, which
+also lets the powder out.
+
+**Materials.** FT-1's first powder is AlSi10Mg and its second is 316L. Only the USO jig and the bone drill were
+316L originally; the others were CoCr (ISO 22674 dental alloys), Ti-6Al-4V, CP titanium or pure tungsten. Printed
+in AlSi10Mg or 316L they test the geometry (thin shells and margins, slots, septa, lattices, powder removal and
+distortion), not the real part's strength, corrosion or biocompatibility.
+
+**Beds** (from `refpart.py`, with a 2 mm margin at each edge): the T3 plate is 112 x 51 mm with 11 mm builds; the
+D40 plate is 39.8 mm across with 15 mm builds; the D25 sleeve is 24.8 mm across with 15 mm builds. The FT-1
+thresholds below are our estimates from the 76 um spot and common LPBF practice, not FT-1 measurements: a wall
+under 0.4 mm is near the limit and under 0.2 mm is below it; a channel or slot under 0.8 mm is near the limit and
+under 0.4 mm is below it.
+
+| # | Part | Grade | Status | Piece (full size) | Bed | What it tests |
+|---|---|---|---|---|---|---|
+| 1 | [EOS CobaltChrome SP2 molar coping](eos-cocr-sp2-dmls-molar-coping/RECONSTRUCTION.md) | B | product in clinical use; this coping from an in-vitro fit study | [whole coping, 10.6 x 10.6 x 5.1 mm](eos-cocr-sp2-dmls-molar-coping/print/whole-coping.png) | D25 | a 0.5 mm shell over a 50 um cement gap, margin up; marginal gap against the study's 110 um (DMLS) and 106 um (cast) |
+| 2 | [EOS SP2 three-unit bridge framework](eos-sp2-dmls-3-unit-fdp-framework/RECONSTRUCTION.md) | B | product in clinical use; frameworks from an in-vitro fit study | [whole framework, 22.6 x 9.6 x 6.4 mm](eos-sp2-dmls-3-unit-fdp-framework/print/whole-framework.png) | D40 or T3 | two 0.5 mm copings joined through a pontic by two connectors; span distortion and connector size |
+| 3 | [BEGO Wirobond C+ Akers clasp](bego-wirobond-slm-akers-clasp/RECONSTRUCTION.md) | B | in-vitro retention and fatigue study | [whole clasp, 12.6 x 12.4 x 32.1 mm](bego-wirobond-slm-akers-clasp/print/whole-clasp.png) | D40, lying down | two arms tapering to a 0.8 x 1.6 mm half-round tip; the thin, flexing end of a partial denture |
+| 4 | [SLM CoCr band-and-loop space maintainer](chosun-slm-cocr-band-and-loop-space-maintainer/RECONSTRUCTION.md) | B | in-vitro study (2026) | [whole appliance, 17.6 x 12.1 x 4.0 mm](chosun-slm-cocr-band-and-loop-space-maintainer/print/whole-appliance.png) | D25 | a 0.5 mm molar band with a 0.06 mm cement space and a 1.0 mm loop spanning 7 mm |
+| 5 | [Sisma Mysint100 bracket crowns](sisma-mysint100-cocr-monolithic-bracket-crown/RECONSTRUCTION.md) | B | in-vitro study (2026) | [both crowns, 22.8 x 11.7 x 10.9 mm](sisma-mysint100-cocr-monolithic-bracket-crown/print/whole-pair.png) | D40 | copings with the bracket and buccal tube printed on; the 0.56 mm (0.022 in) archwire slot is near the limit |
+| 6 | [TU Delft bipolar grasper jaws](tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws/RECONSTRUCTION.md) | C | ex vivo tissue-tested prototype (2018) | [jaw pair, 12.0 x 5.0 x 4.6 mm](tudelft-bite-steerable-bipolar-grasper-ti6al4v-tip-jaws/print/whole-jaws.png) | D25 | 1 mm gripping teeth, the cable slot and the axle bore of a 5 mm instrument tip |
+| 7 | [TVGH/ITRI ulnar-shortening jig and cutting block](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/RECONSTRUCTION.md) | C | sawbone-tested prototype, 5th design (2024) | [jig and block, 76.0 x 36.4 x 10.5 mm](tvgh-itri-uso-system-3p5mm-dcp-main-jig-cutting-blocks/print/whole-jig-and-block.png) | T3 | 1.2 mm saw slots between 0.6 mm septa on a 60 deg face, in 316L as the original |
+| 8 | [Western University CoCr focused anti-scatter grid](western-u-cocr-focused-2d-antiscatter-grid/RECONSTRUCTION.md) | B | prototype tested on a bench CBCT (2022): septa measured at 101 +- 16 um | [corner, 20 x 20 x 10 mm](western-u-cocr-focused-2d-antiscatter-grid/print/corner-20mm.png) | D40 | 0.1 mm septa on a 1.1 mm pitch, tilted toward the focus: below FT-1's wall limit, so a test of how thin it can go |
+| 9 | [Wolfmet/ICR tungsten hexagonal-hole collimator](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/RECONSTRUCTION.md) | B | prototype tested with a line source and attenuation disks (2018-2019) | [center disk, 34 mm across, 10 mm tall](wolfmet-icr-slm-tungsten-hexagonal-parallel-hole-collimator/print/center-34mm.png) | D40 | 0.2 mm septa between parallel hexagonal holes 10 mm deep, to be cleared of powder |
+| 10 | [TTA RAPID porous CP-Ti cage, size 9/16](rita-leibinger-tta-rapid-cpti-porous-cage/RECONSTRUCTION.md) | D | serial veterinary product; over 10,000 dogs by 2015 (maker's claim) | [whole cage, 19.0 x 17.0 x 10.0 mm](rita-leibinger-tta-rapid-cpti-porous-cage/print/whole-cage.png) | D40 | a porous wedge with a solid shell and screw ears; strut size and pore clearing (the lattice is representative) |
+
+Also cut and ready: the [Toolcraft/IFW internally cooled bone drill](toolcraft-ifw-bone-drill-internal-cooling/print/whole-drill.png)
+(6 x 6 x 70 mm lying flat on T3; 1.2 mm coolant channels, grade D, 316L as the original), the
+[Sonova Phonak Virto B-Titanium shell](sonova-phonak-virto-b-titanium-shell/print/whole-shell.png) (9.7 x 7.0 x 18 mm on
+D25; a 0.2 mm wall on a serial product, grade D because the outline is a mean ear canal) and a
+[Philips tungsten CBCT grid piece](philips-tungsten-2d-antiscatter-grid-cbct/print/lateral-end-25mm.png) (24 x 25 x 10 mm;
+0.1 mm focused septa on a 2 mm pitch, grade B).
+
+## Why these ten
+
+1. **EOS CobaltChrome SP2 molar coping.** The simplest real dental part and the best documented: the study
+   (Ullattuthodi et al. 2017, [doi:10.4103/jips.jips_88_17](https://doi.org/10.4103/jips.jips_88_17)) states the
+   turned die (10 and 8 mm diameters, 5 mm tall), the 0.5 mm coping and the 50 um cement space, so the model is
+   grade B. Laser-melted CoCr copings like it are routine production in dental labs. Printed on FT-1 it gives a direct
+   marginal-gap comparison against the published DMLS and cast copings (110 and 106 um).
+2. **EOS SP2 three-unit bridge.** The next step up from a coping: two abutment copings and a pontic joined by
+   connectors. Fit studies measure how much the span distorts, which is what thermal stress in a small machine
+   would change.
+3. **BEGO Wirobond C+ Akers clasp.** The clasp is the part of a partial denture that flexes every time it goes in
+   and out, and the arm tapers to a 0.8 x 1.6 mm half-round tip (stated in the study, grade B). It tests a thin,
+   tapering cantilever printed lying down.
+4. **Band-and-loop space maintainer.** A whole orthodontic appliance at under 18 mm: a 0.5 mm band with a stated
+   0.06 mm cement space and a 1.0 mm wire loop, a free-standing thin loop that must not sag.
+5. **Sisma Mysint100 bracket crowns.** A coping with the orthodontic bracket and tube printed on as one piece. The
+   0.022 in archwire slot (0.56 mm) is a standard dimension that a gauge pin checks, which makes it the cleanest
+   slot-accuracy test in the field.
+6. **TU Delft bipolar grasper jaws.** A complete instrument tip at 12 mm: printed jaws with 1 mm teeth, a cable
+   slot and an axle bore, ex vivo tested in the original Ti-6Al-4V. Several fit on the D25 sleeve per build.
+7. **TVGH/ITRI ulnar-shortening jig.** The one part here that was 316L originally (FT-1's second powder), and a
+   piece whose function is dimensional: two 1.2 mm saw slots on a 60 deg face set the osteotomy angle and the
+   amount of shortening. Slot width, slot angle and flatness after removal from the plate are the checks.
+8. **Western University CoCr anti-scatter grid.** Focused 0.1 mm septa on a 1.1 mm pitch, stated in the paper
+   (grade B; the printed septa measured 101 +- 16 um). This is below FT-1's estimated wall limit on purpose: it finds the thinnest wall FT-1 can hold, and
+   it is the geometry that only AM can make (septa that all lean toward the X-ray focus).
+9. **Wolfmet/ICR tungsten collimator.** The best-documented imaging part (grade B, 0 of 8 dimensions estimated):
+   hexagonal holes 10 mm deep between 0.2 mm septa. Powder removal from deep, narrow cells is the test.
+10. **TTA RAPID cage.** A serial product with a large installed base and a porous body, and the part closest to
+    an anchor campaign ([ANCHORS.md](ANCHORS.md), anchor 3). The geometry is grade D (the maker gives the size
+    table, not the lattice), so the print is a lattice and shell test rather than a replica.
+
+## Not on the list, and why
+
+- **Full-arch frameworks and expanders** (the RPD frameworks, palatal expanders, Herbst appliances, implant
+  suprastructures) are mostly grade D and wider than the D40 plate; print a full-size half or a reduced copy.
+- **Long instruments** (forceps, clamps, the femoral trial stem and the microforceps) are longer than T3 or grade
+  D; their tips and jaws are the pieces worth printing.
+- **Veterinary plates and endoprostheses** are patient-specific and grade D.
