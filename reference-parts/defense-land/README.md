@@ -107,9 +107,10 @@ drawings. Photos and the occasional stated mass or size are what set the scale.
 
 Every model's STEP and STL, and every print piece's STEP and STL, are in one zip on this repository's draft release
 **`reference-parts-defense-land`**: [Releases](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases).
-The release is a draft, so it is visible to repository members until it is published. Inside the zip, paths match
-this folder (`<slug>/<slug>.step`, `<slug>/print/<piece>.stl`). [`RELEASE_MANIFEST.csv`](RELEASE_MANIFEST.csv)
-lists every file with its size and sha256. To rebuild locally instead, use CadQuery 2.8:
+The release is a draft, so it is visible to repository members until it is published. Inside the zip, everything
+sits under `reference-parts-defense-land/`, with paths matching this folder (`<slug>/<slug>.step`,
+`<slug>/print/<piece>.stl`). [`RELEASE_MANIFEST.csv`](RELEASE_MANIFEST.csv) lists every file with its size and
+sha256. To rebuild locally instead, use CadQuery 2.8:
 
 ```bash
 python _lib/runbuild.py <slug>            # one part (or several slugs); writes STEP, STL, render, part.yaml
