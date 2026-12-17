@@ -109,6 +109,20 @@ Model thresholds at 25 °C, delivered power (W), low layer height (model, [`out/
 | MX (0.4 mm) | CuNi 90/10 | 5 / 10 / 15 | 659 / 683 / 707 | 290–501 / 300–519 / 311–537 | 164 / 199 / 226 | 72–125 / 87–151 / 100–172 |
 | CuDED-1 (1 mm) | NAB | 5 / 10 | 1,496 / 1,611 | 658–1,137 / 709–1,224 | 515 / 677 | 226–391 / 298–515 |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="out/fig_windows_dark.png">
+  <img alt="Four panels of delivered laser power against scan speed, for NAB and CuNi 90/10 on the X2 and the MX. Each shows the model's published-IR fusion band on a cold plate and on a 400 °C plate, the planned coarse ladder, the machine's maximum and the power below which a fused track means 1 kW is enough on CuDED-1. The MX's 150-500 W ladder spans most of its cold-plate band; the X2's 500-1,000 W ladder reaches only the bottom of its cold-plate band but most of its 400 °C band." src="out/fig_windows_light.png">
+</picture>
+
+The same in absorptance, for CuDED-1 itself (table view: [`out/decision_thresholds.csv`](out/decision_thresholds.csv)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="out/fig_decision_dark.png">
+  <img alt="Dot plot of the effective absorptance CuDED-1 needs at 10 mm/s with a 1.3 times margin, for 1 kW and 1.5 kW lasers, against the published-IR band, for NAB and CuNi 90/10 pads on a cold plate, pads on a 400 °C plate, and one-bead walls. Walls need 0.12-0.19, below the whole band. Cold pads need about 0.42 at 1 kW, at or above the band's top, and about 0.28 at 1.5 kW. Pads on a 400 °C plate need about 0.31 at 1 kW, in the band's lower half, and about 0.21 at 1.5 kW." src="out/fig_decision_light.png">
+</picture>
+
+`figures.py` draws both, in light and dark versions.
+
 - **The CuDED-1 row reproduces** PR 471's [`process_windows.csv`](../sim/meltpool/process_windows.csv): 1,496 W
   plate and 515 W wall for NAB at 5 mm/s. `check_trials.py` checks this.
 - **Preheat:** a 400 °C plate cuts every plate threshold to 0.72–0.74 × the 25 °C value (model, section 2).
@@ -321,11 +335,13 @@ python plan.py          # writes matrix.csv, powder_budget.csv, lots.csv, feedst
 python check_trials.py  # checks the plan's own numbers
 python results/ingest.py               # after the sessions: thresholds, absorptance and the decision map
 python results/ingest.py --make-example  # the same on a synthetic trial (results/example/)
+python figures.py       # the two figures in out/, light and dark (needs matplotlib)
 ```
 
 Outputs: [`matrix.csv`](matrix.csv), [`powder_budget.csv`](powder_budget.csv), [`lots.csv`](lots.csv),
 [`feedstock_totals.csv`](feedstock_totals.csv) and [`substrates.csv`](substrates.csv); and in `out/`,
-`model_thresholds.csv`, `decision_thresholds.csv`, `block_times.csv` and `plan_summary.md`.
+`model_thresholds.csv`, `decision_thresholds.csv`, `block_times.csv` and `plan_summary.md`, and from
+`figures.py`, `fig_windows_*.png` and `fig_decision_*.png`.
 `check_trials.py` re-runs `plan.py`, so it also fails if a committed output is stale.
 
 `plan.py` imports `analytic.py` and `materials.py` from [`../sim/meltpool/`](../sim/meltpool/) without changing
