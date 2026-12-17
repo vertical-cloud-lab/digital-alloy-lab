@@ -1,0 +1,176 @@
+{
+ "bed": "d40",
+ "dropped": [
+  "Carriage bracket and arm (MK-08)",
+  "Cord clamp (MK-08)",
+  "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+  "Silicone-cord blade, 3 mm, 46 long",
+  "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+  "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+  "Vibration motor weight, swept disc Ø18 x 7.2 (clearance)",
+  "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+  "Well block, Ø40.00 bore (MK-03)",
+  "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+  "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+  "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+  "Well-block heaters, 4 x Ø6 x 20, 50 W",
+  "Well-block heaters: leads (KT-CP0013, 215 mm: Ø3.08 sleeve over the first 41 mm, Ø1.86 braid), to their splices",
+  "Well-block thermocouple, 1/16 in. type K (MON6)"
+ ],
+ "hits": [],
+ "near": [
+  {
+   "new": "Ø40 well block with the dose pocket, 97 x 80 x 40, 6061 (FPV-04, replaces MK-03)",
+   "ft1": "Fibreglass rope wiper",
+   "gap_mm": 0.02,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Ø40 well block with the dose pocket, 97 x 80 x 40, 6061 (FPV-04, replaces MK-03)",
+   "ft1": "Substrate disc Ø39.8 x 6 (MK-05)",
+   "gap_mm": 0.1,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Ø40 well block with the dose pocket, 97 x 80 x 40, 6061 (FPV-04, replaces MK-03)",
+   "ft1": "Heater plate Ø39.8 x 24 (MK-04)",
+   "gap_mm": 0.1,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes under the head (FPV-08)",
+   "ft1": "Deck plate, 306 x 245 (MK-01)",
+   "gap_mm": 2.24,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose rod, 3/8 x 0.035 in. 304 tube, 2 x Ø1.5 cross holes under the head (FPV-08)",
+   "ft1": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "gap_mm": 2.24,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+   "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+   "gap_mm": 3.0,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose arm and rod clamp, 6061, on the dose X-VSR20A's platform, 4 x M6 (FPV-11)",
+   "ft1": "X-VSR20A platform",
+   "gap_mm": 3.0,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose rod gland, 304, two FKM O-rings, 2 x M4 into deck taps (FPV-10)",
+   "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+   "gap_mm": 3.16,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Dose arm clamp screw, M4",
+   "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+   "gap_mm": 3.5,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+   "ft1": "Fibreglass rope wiper",
+   "gap_mm": 4.04,
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Fiberglass rope wiper round the head, 3 mm (FPV-18; PTFE braid the alternative)",
+   "ft1": "Heater plate Ø39.8 x 24 (MK-04)",
+   "gap_mm": 4.12,
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Fibreglass rope wiper",
+   "gap_mm": 4.17,
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Heater plate Ø39.8 x 24 (MK-04)",
+   "gap_mm": 4.25,
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+   "ft1": "X-VSR20A platform",
+   "gap_mm": 4.3,
+   "dose_stroke": 20.0,
+   "bed_pz": 5.0
+  },
+  {
+   "new": "Reducing union 3/8 to 1/8 in. on the rod's end: argon into the rod (FPV-20)",
+   "ft1": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+   "gap_mm": 4.3,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  },
+  {
+   "new": "Dose piston head, 6061, 3 x 3 rope groove (FPV-07)",
+   "ft1": "Substrate disc Ø39.8 x 6 (MK-05)",
+   "gap_mm": 4.37,
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  }
+ ],
+ "cord": {
+  "cord_x": [
+   -55.5,
+   23.5
+  ],
+  "hx": [
+   -43.5,
+   35.5
+  ],
+  "stage_hx": [
+   -69.95,
+   82.45
+  ],
+  "margin_mm": [
+   26.45,
+   46.95
+  ],
+  "stroke": 79.0,
+  "sweep_hits": [],
+  "back_lip": -54.0,
+  "note": "cord's lowest point 1.5 mm behind the back lip at the start, 1.5 mm into the overflow slot at the end (layout_time.py S_BACK)"
+ },
+ "positions": [
+  {
+   "dose_stroke": 0.0,
+   "bed_pz": 5.0
+  },
+  {
+   "dose_stroke": 0.0,
+   "bed_pz": -15.0
+  },
+  {
+   "dose_stroke": 20.0,
+   "bed_pz": 5.0
+  },
+  {
+   "dose_stroke": 20.0,
+   "bed_pz": -15.0
+  }
+ ],
+ "seconds": 286.3
+}
