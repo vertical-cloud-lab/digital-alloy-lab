@@ -224,18 +224,23 @@ class HeightField(Work):
         dxy = np.hypot(ds[:, 0], ds[:, 1])
         rate = -ds[:, 2] + self.Lmax * dxy          # fastest the gap can shrink per unit t
         alive &= rate > 0
-        for _ in range(400):
+        for _ in range(600):
             idx = np.nonzero(alive & ~hit)[0]
             if len(idx) == 0:
                 break
             q = ps[idx] + t[idx, None] * ds[idx]
             f = q[:, 2] - self.S(q[:, 0], q[:, 1])
-            gone = (q[:, 2] > self.zmax + 1e-9) & (ds[idx, 2] >= 0) | (q[:, 2] < self.zmin - 1.0)
+            gone = ((q[:, 2] > self.zmax + 1e-9) & (ds[idx, 2] >= 0)) | (q[:, 2] < self.zmin - 1.0)
             alive[idx[gone]] = False
-            done = (f < 2e-6) & ~gone
+            # A hit only where the ray is closing on the surface (df/dt < 0), or is already under it. A ray that has
+            # just left the surface at a grazing angle stays inside the tolerance for a step or two, and without this
+            # test it would hit the point it left (fix of 2026-12-17).
+            gx, gy = self.grad(q[:, 0], q[:, 1])
+            closing = (ds[idx, 2] - gx * ds[idx, 0] - gy * ds[idx, 1]) < 0
+            done = (((f < 2e-6) & closing) | (f < -2e-5)) & ~gone
             hit[idx[done]] = True
             step = np.where(done | gone, 0.0, np.maximum(f, 0) / rate[idx])
-            t[idx] += np.maximum(step, 1e-7)
+            t[idx] += np.maximum(step, 2e-5)
         # polish with Newton on the hits
         idx = np.nonzero(hit)[0]
         for _ in range(4):
@@ -285,7 +290,9 @@ class Bead(HeightField):
         self.sub_sigma = sub_sigma
         self.zmax = h + 1e-6
         self.zmin = -h - 0.01 if mode == "wall" else 0.0
-        self.Lmax = 4 * h / w + 1.6 * h / Lr + 0.05
+        # bound on |grad S| for the safe-step march: on a wall the new layer's parabola sits on the old one's, so the
+        # cross slopes add (8 h / w at the edge); elsewhere 4 h / w. Plus the rise's 1.5 h / Lr (fix of 2026-12-17).
+        self.Lmax = (8 if mode == "wall" else 4) * h / w + 1.6 * h / Lr + 0.05
         self.name = f"bead {mode} w {w:g} h {h:g} Lr {Lr:g}"
 
     def H(self, x):
