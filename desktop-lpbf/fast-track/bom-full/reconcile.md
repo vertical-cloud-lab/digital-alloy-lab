@@ -85,7 +85,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 
 | id | parts.csv item | qty | parts.csv FT-1 | BOM shop | BOM outside | BOM - midpoint | lines | from model |
 |---|---|---|---|---|---|---|---|---|
-| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's water push-ins | 1.0 | $1,000-$2,500 | $550 | $550 | -$1,200 | 2 | 0 |
+| L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's water push-ins | 1.0 | $1,000-$2,500 | $0.00 | $0.00 | -$1,750 | 2 | 0 |
 | L11 | Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input) | 1.0 | $40.00-$80.00 | $60.00 | $60.00 | $0.00 | 1 | 0 |
 | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig through it | 1.0 | $0.00-$791 | $791 | $791 | $396 | 1 | 0 |
 | G9 | Purge diffuser low on one wall and a vent with a ball valve through the top of the door (2 bulkheads) | 1.0 | $80.00-$190 | $188 | $188 | $52.82 | 3 | 0 |
@@ -125,10 +125,11 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 |---|---|---|---|---|---|---|---|---|
 | H4b | Four more ceramic standoffs under the T3 block: a second 5/16 in. x 6 in. glass-mica ceramic rod | 1.0 | $68.59-$68.59 | $0.00 | $0.00 | -$68.59 | 0 | 0 |
 
-## In the BOM, not priced in parts.csv (2)
+## In the BOM, not priced in parts.csv (3)
 
 | id | parts.csv item | qty | parts.csv FT-1 | BOM shop | BOM outside | BOM - midpoint | lines | from model |
 |---|---|---|---|---|---|---|---|---|
+| L10w | BOM lines with no parts.csv row of that id | 0 | - | $3,472 | $3,472 | $3,472 | 34 | 0 |
 | build consumables | BOM lines with no parts.csv row of that id | 0 | - | $398 | $423 | $398 | 8 | 0 |
 | made parts, ordered finished | BOM lines with no parts.csv row of that id | 0 | - | $129 | $7,845 | $129 | 75 | 75 |
 

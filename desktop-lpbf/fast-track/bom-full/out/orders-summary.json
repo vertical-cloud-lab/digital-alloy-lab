@@ -1,0 +1,65 @@
+{
+ "rows": 480,
+ "by_section": {
+  "A bought parts": {
+   "rows": 407,
+   "usd": 56464.84
+  },
+  "B made pieces bought outside": {
+   "rows": 41,
+   "usd": 2990.18
+  },
+  "C stock for pieces made here": {
+   "rows": 30,
+   "usd": 1322.05
+  },
+  "D shop time and services": {
+   "rows": 2,
+   "usd": 10260.97
+  }
+ },
+ "by_group": {
+  "now": {
+   "rows": 116,
+   "usd": 25304.65
+  },
+  "soon": {
+   "rows": 255,
+   "usd": 18507.82
+  },
+  "wait": {
+   "rows": 100,
+   "usd": 17326.85
+  },
+  "dropped": {
+   "rows": 0,
+   "usd": 0.0
+  },
+  "not on the order list": {
+   "rows": 8,
+   "usd": 437.75
+  },
+  "shop time (not an order)": {
+   "rows": 1,
+   "usd": 9460.97
+  }
+ },
+ "total_usd": 71038.04,
+ "made_pieces_FT-1": 63,
+ "made_here": 25,
+ "bought_outside": 38,
+ "hours_here": 112.4,
+ "hours_bench_on_bought": 33.1,
+ "bom_shop_route_usd": 71249.35,
+ "bom_outside_route_usd": 64651.14,
+ "plan_outside_pieces_usd": 2875.18,
+ "bom_outside_price_same_pieces_usd": 3419.51,
+ "bom_shop_time_usd": 12379.24,
+ "notes": [
+  "stock-services.csv:5 p-2254: only for pieces bought outside or not in FT-1 (MK-02c, MK-02d, MK-02i, MK-08c, MK-28c)",
+  "stock-services.csv:7 p-2320: only for pieces bought outside or not in FT-1 (MK-02e, MK-02j)",
+  "stock-services.csv:11 p-2299: only for pieces bought outside (MK-11a, MK-11b)",
+  "stock-services.csv:13 p-2189: only for pieces bought outside (MK-09c)",
+  "MK-27f (Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis): the plan buys it as a catalog part, which is section A's row"
+ ]
+}

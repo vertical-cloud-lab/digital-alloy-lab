@@ -193,7 +193,9 @@ def stats(bom: list[dict]) -> dict:
     vend = defaultdict(float)
     for r in live:
         vend[r["vendor"] or "(vendor not chosen)"] += fnum(r["ext_FT-1"])
+    est = [r for r in live if r not in cad and r not in mixed]
     return {"rows": len(live), "value": val(live), "charges_value": val(charges), "cad_rows": len(cad), "cad_value": val(cad), "mixed_rows": len(mixed),
+            "mixed_value": val(mixed), "est_value": val(est),
             "est_count_rows": len(live) - len(cad) - len(mixed), "est_price_rows": len(est_p), "est_price_value": val(est_p),
             "no_pn_rows": len(no_pn), "no_pn_value": val(no_pn), "no_url_rows": len(no_url),
             "no_pn_cats": sorted(cats.items(), key=lambda x: -x[1]), "vendors": sorted(vend.items(), key=lambda x: -x[1])}
@@ -211,6 +213,8 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         rstat[r["vendor"]][1] += r["status"].startswith("ok") and any(r.get(k) for k in ("each_usd", "pack_usd", "bulk_usd"))
     blocked = sorted({r["vendor"] for r in reads if r["status"].startswith("blocked")})
     o1 = f1["outside"]
+    os_ = json.loads((OUT / "orders-summary.json").read_text()) if (OUT / "orders-summary.json").exists() else {}
+    gs = json.loads((OUT / "gaps-summary.json").read_text()) if (OUT / "gaps-summary.json").exists() else {}
     L_ = [
         "# FT-1's full bill of materials, down to the screw",
         "",
@@ -218,7 +222,10 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         f"({f1['pieces_with_spares']:,} with spares) and {f1['length_rows']} parts bought by length. They cost "
         f"{usd(t['FT-1']['shop'], False)} if the lab makes the made parts (the shop route, as parts.csv prices it), or "
         f"{usd(t['FT-1']['outside'], False)} if they are ordered finished (the outside route). parts.csv gives "
-        f"{usd(pc['FT-1']['low'], False)}-{usd(pc['FT-1']['high'], False)} for FT-1.**",
+        f"{usd(pc['FT-1']['low'], False)}-{usd(pc['FT-1']['high'], False)} for FT-1.**" + (
+            f" PR 466's shop plan mixes the two piece by piece ({os_['made_here']} made pieces made here, "
+            f"{os_['bought_outside']} bought outside): **{usd(os_['total_usd'], False)}** as "
+            "[`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in." if os_ else ""),
         "",
         "| | FT-1 | FT-0 | FT-1V |",
         "|---|---|---|---|",
@@ -229,6 +236,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         f"| services and charges (shop time, outside EDM, 80/20 cuts and taps) | {f1['services']} | {f0['services']} | {fv['services']} |",
         f"| **cost, shop route** | **{usd(t['FT-1']['shop'])}** | {usd(t['FT-0']['shop'])} | {usd(t['FT-1V']['shop'])} |",
         f"| cost, outside route | {usd(t['FT-1']['outside'])} | {usd(t['FT-0']['outside'])} | {usd(t['FT-1V']['outside'])} |",
+        *([f"| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | {usd(os_['total_usd'])} | | |"] if os_ else []),
         f"| parts.csv, low-high | {usd(pc['FT-1']['low'])}-{usd(pc['FT-1']['high'])} | {usd(pc['FT-0']['low'])}-{usd(pc['FT-0']['high'])} | "
         f"{usd(pc['FT-1V']['low'])}-{usd(pc['FT-1V']['high'])} |",
         "",
@@ -237,8 +245,10 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; "
         "the tables give exact sums.",
         "",
-        f"Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), on "
-        "the model as of this branch's base (`claude/desktop-lpbf-fast-track`, 2026-12-16).",
+        f"Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7786691386) "
+        "and [its follow-up on PR 473](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/473), on the model as of "
+        "this branch's base (`claude/desktop-lpbf-fast-track`, merged in on 2026-12-17 with PR 466's shop plan and order list "
+        "and PR 477's every-step video).",
         "",
         "## The 10 parts with the most pieces (FT-1)",
         "",
@@ -261,7 +271,13 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "| [`cart-by-vendor.md`](cart-by-vendor.md) ([csv](cart-by-vendor.csv)) | what to order from each vendor, in packs |",
         "| [`reconcile.md`](reconcile.md) ([csv](reconcile.csv)) | parts.csv, row by row and kit by kit, against the lines that "
         "replace it |",
+        "| [`order-rows.md`](order-rows.md) ([csv](order-rows.csv)) | the order rows: every row to order for one FT-1 as PR "
+        "466's shop plan routes the made pieces, with the order list's group (now, soon, wait), route and dates |",
         "| [`holes.md`](holes.md) | holes with no fastener and fasteners with no hole |",
+        "| [`gaps.md`](gaps.md) | the every-step video's 183 empty holes, hole by hole ([`holes-resolved.csv`](holes-resolved.csv)), "
+        "its chapter 3 gaps ([`gaps-ch3.csv`](gaps-ch3.csv)), and every screw by thread size for the torque table |",
+        "| [`out/recount.md`](out/recount.md) | an independent recount of 94 sampled rows from the raw model tables, and what "
+        "was done with each finding |",
         "| [`lines/`](lines/) | the source: one file a work area, one row a line, with how it was counted and priced; "
         "`<area>-holes.csv` checks each made piece's hole table against the lines |",
         "| [`reads.csv`](reads.csv) | every vendor page read for this, with the time and what it showed |",
@@ -291,12 +307,32 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
         "5. **Spares and packs.** Small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, "
         "terminals, ferrules, ties, anchors) gets 10 % spares, at least 2. Packs are the cheaper of the vendor's two ways "
         "to buy (each or bag, length or spool) that covers the quantity and the spares.",
+        "6. **Checked twice.** `holes.py` and the hole tables in `lines/*-holes.csv` check every hole against a fastener "
+        "(below), `gaps.py` resolves the every-step video's empty holes one by one, and a second, independent count of 94 "
+        "sampled rows from the raw tables agreed on 87; the other 7 were fixed or explained (`out/recount.md`).",
+        "7. **Decisions since the model.** The order list's 2026-12-16 call to cool the laser from the building's chilled "
+        "water replaces the chiller (L10) with the cooling loop's 34 bought lines (L10w, `cooling/parts-loop.csv`), "
+        "counted as estimates because the model doesn't draw them.",
+        "",
+        "## Counted from the model, and estimated",
+        "",
+        f"| FT-1 parts | rows | cost |",
+        "|---|---|---|",
+        f"| counted from the CAD entirely | {st['cad_rows']} | {usd(st['cad_value'])} |",
+        f"| partly from the CAD (a drawn count plus undrawn extras) | {st['mixed_rows']} | {usd(st['mixed_value'])} |",
+        f"| estimated (safety items, consumables, undrawn hardware, the cooling loop) | {st['est_count_rows']} | "
+        f"{usd(st['est_value'])} |",
+        f"| services and charges (shop time, EDM, 80/20 cuts and taps) | | {usd(st['charges_value'])} |",
+        "",
+        "Every estimated line says how it was counted in `count_basis`. Of the 183 empty holes the every-step video "
+        "found in our made parts, the screws for 110 are counted (most from fab's hole tables, since the model doesn't "
+        "draw them); the other 73 take no screw or are flagged ([`gaps.md`](gaps.md)).",
         "",
         "## Part numbers and prices",
         "",
         "Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, "
         "`mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from "
-        f"{len(reads)} vendor pages read through the lab Pi's browser on 2026-12-16 (`vendor_read.py`, logged in "
+        f"{len(reads)} vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in "
         "[`reads.csv`](reads.csv)):",
         "",
         "| site | pages read | with a price |",
@@ -327,7 +363,7 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     L_ += [
         f"Every parts.csv row with a quantity maps to the BOM lines that replace it ([`reconcile.md`](reconcile.md)): "
         f"{len(mapped)} rows map to lines counted from the model; {len(notm)} map only to fixed lines, because the model "
-        f"doesn't draw them (safety items, shop time, the glovebox, the chiller); {len(nob)} {'maps' if len(nob) == 1 else 'map'} to nothing.",
+        f"doesn't draw them (safety items, shop time, the glovebox, the cooling loop); {len(nob)} {'maps' if len(nob) == 1 else 'map'} to nothing.",
         "",
         "| | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |",
         "|---|---|---|---|",
@@ -347,6 +383,32 @@ def readme(bom, summ, rec, recs, hs, sem, bad) -> None:
     only = [r for r in rec if r["status"] == "BOM only"]
     L_ += ["**In the BOM, not priced in parts.csv:** " + ("; ".join(f"{r['parts_csv_id']}: {usd(fnum(r['bom_shop_FT-1']))} shop route, "
                                                                      f"{usd(fnum(r['bom_outside_FT-1']))} outside route" for r in only) or "none") + ".", ""]
+    if os_:
+        bs, bg = os_["by_section"], os_["by_group"]
+        L_ += [
+            "## The order rows",
+            "",
+            f"[`order-rows.md`](order-rows.md) ([csv](order-rows.csv), `orders.py`) lists the {os_['rows']} rows to order "
+            "for one FT-1, following PR 466's shop plan: of FT-1's "
+            f"{os_['made_pieces_FT-1']} made pieces, {os_['made_here']} are made here and {os_['bought_outside']} are "
+            "bought outside. Each row takes the order list's group (now, soon or wait), route and approve-by date from its "
+            "parts.csv row (`../shop/out/order-now.csv`); a made piece's own hardware goes with the stock kit F1 (F1t "
+            "for the T3 bed), as `reconcile.py` maps it.",
+            "",
+            "| section | rows | cost |",
+            "|---|---|---|",
+            *[f"| {k} | {v['rows']} | {usd(v['usd'])} |" for k, v in bs.items()],
+            f"| **total** | **{os_['rows']}** | **{usd(os_['total_usd'])}** |",
+            "",
+            "| order list group | rows | cost |",
+            "|---|---|---|",
+            *[f"| {k} | {v['rows']} | {usd(v['usd'])} |" for k, v in bg.items() if v["rows"]],
+            "",
+            f"Shop time follows the plan's hours ({os_['hours_here']} h for the pieces made here, {os_['hours_bench_on_bought']} h "
+            f"of bench work on the bought ones, at $65/h) instead of parts.csv's F2b + F2d ({usd(os_['bom_shop_time_usd'])}), "
+            "which assume every piece is made here. Stock rows that only serve pieces bought outside drop out.",
+            "",
+        ]
     if hs:
         L_ += [
             "## Holes and fasteners",

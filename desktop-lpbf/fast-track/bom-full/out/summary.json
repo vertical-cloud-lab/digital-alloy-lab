@@ -1,22 +1,22 @@
 {
- "rows": 548,
- "lines": 709,
+ "rows": 581,
+ "lines": 743,
  "totals": {
   "FT-0": {
-   "shop": 53466.06,
-   "outside": 49898.83,
+   "shop": 54938.28,
+   "outside": 51371.05,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 68327.13,
-   "outside": 61728.92,
+   "shop": 71249.35,
+   "outside": 64651.14,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 75031.8,
-   "outside": 69415.89,
+   "shop": 77954.02,
+   "outside": 72338.11,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
@@ -37,50 +37,50 @@
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 355,
-  "pieces": 1757,
-  "pieces_with_spares": 2014,
-  "length_rows": 51,
+  "unique_parts": 387,
+  "pieces": 1802,
+  "pieces_with_spares": 2059,
+  "length_rows": 53,
   "services": 5,
   "outside": {
-   "unique_parts": 360,
-   "pieces": 1776,
-   "pieces_with_spares": 2033,
-   "length_rows": 37,
+   "unique_parts": 392,
+   "pieces": 1821,
+   "pieces_with_spares": 2078,
+   "length_rows": 39,
    "services": 4
   }
  },
  "FT-1": {
-  "unique_parts": 417,
-  "pieces": 1912,
-  "pieces_with_spares": 2211,
-  "length_rows": 59,
+  "unique_parts": 449,
+  "pieces": 1957,
+  "pieces_with_spares": 2256,
+  "length_rows": 61,
   "services": 7,
   "outside": {
-   "unique_parts": 440,
-   "pieces": 1953,
-   "pieces_with_spares": 2252,
-   "length_rows": 41,
+   "unique_parts": 472,
+   "pieces": 1998,
+   "pieces_with_spares": 2297,
+   "length_rows": 43,
    "services": 4
   }
  },
  "FT-1V": {
-  "unique_parts": 407,
-  "pieces": 1897,
-  "pieces_with_spares": 2192,
-  "length_rows": 58,
+  "unique_parts": 439,
+  "pieces": 1942,
+  "pieces_with_spares": 2237,
+  "length_rows": 60,
   "services": 5,
   "outside": {
-   "unique_parts": 418,
-   "pieces": 1926,
-   "pieces_with_spares": 2221,
-   "length_rows": 41,
+   "unique_parts": 450,
+   "pieces": 1971,
+   "pieces_with_spares": 2266,
+   "length_rows": 43,
    "services": 4
   }
  },
  "top10_FT-1": [
   {
-   "bom_id": "B0348",
+   "bom_id": "B0381",
    "description": "Insulated wire ferrules, 18 AWG (Z+F), 500/pk",
    "vendor": "AutomationDirect",
    "part_number": "V30AE000009",
@@ -101,21 +101,21 @@
    "qty": 125
   },
   {
-   "bom_id": "B0381",
+   "bom_id": "B0414",
    "description": "Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",
    "vendor": "",
    "part_number": "",
    "qty": 100
   },
   {
-   "bom_id": "B0346",
+   "bom_id": "B0379",
    "description": "Insulated wire ferrules, 14 AWG",
    "vendor": "",
    "part_number": "",
    "qty": 80
   },
   {
-   "bom_id": "B0379",
+   "bom_id": "B0412",
    "description": "Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk",
    "vendor": "AutomationDirect",
    "part_number": "DN-T12-A",
@@ -129,7 +129,7 @@
    "qty": 58
   },
   {
-   "bom_id": "B0347",
+   "bom_id": "B0380",
    "description": "Insulated wire ferrules, 22 AWG",
    "vendor": "",
    "part_number": "",

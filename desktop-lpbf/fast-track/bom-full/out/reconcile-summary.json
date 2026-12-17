@@ -1,5 +1,5 @@
 {
- "rows": 110,
+ "rows": 111,
  "mapped": [
   "L1",
   "L3",
@@ -115,6 +115,7 @@
   "H4b"
  ],
  "BOM only": [
+  "L10w",
   "build consumables",
   "made parts, ordered finished"
  ],
@@ -122,18 +123,18 @@
   34814.4,
   57538.31
  ],
- "bom_shop_FT-0": 53466.03,
- "bom_outside_FT-0": 49898.8,
+ "bom_shop_FT-0": 54938.25,
+ "bom_outside_FT-0": 51371.02,
  "pcsv_FT-1": [
   48304.52,
   77851.28
  ],
- "bom_shop_FT-1": 68327.09,
- "bom_outside_FT-1": 61728.88,
+ "bom_shop_FT-1": 71249.31,
+ "bom_outside_FT-1": 64651.1,
  "pcsv_FT-1V": [
   54630.15,
   82068.52
  ],
- "bom_shop_FT-1V": 75031.81,
- "bom_outside_FT-1V": 69415.9
+ "bom_shop_FT-1V": 77954.03,
+ "bom_outside_FT-1V": 72338.12
 }
