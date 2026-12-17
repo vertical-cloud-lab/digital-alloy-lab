@@ -1,0 +1,120 @@
+part_id,row_id,level,test,start_low,end_low,start_high,end_high,critical_low,critical_high
+P1-injector,P1-M01,material,Powder lot acceptance (3 lots),0,10,0,25,False,False
+P1-injector,P1-P01,process,"Machine qualification (IQ/OQ/PQ): laser power, spot, scanner, gas flow, artifacts",0,20,0,60,True,True
+P1-injector,P1-P02,process,"Qualified material process (QMP) builds: parameters frozen, specimens across the plate",20,35,60,105,True,True
+P1-injector,P1-P03,process,"Stress relief, HIP and solution anneal of QMP builds",35,50,105,145,True,True
+P1-injector,P1-M02,material,"Room-temperature tensile, XY, Z and 45 deg",50,70,145,190,False,False
+P1-injector,P1-M03,material,"Cryogenic tensile at 77 K (LOX posts), XY and Z",50,80,145,220,False,False
+P1-injector,P1-M04,material,"Elevated-temperature tensile at 538 C (injector face), XY and Z",50,75,145,195,False,False
+P1-injector,P1-M05,material,"High-cycle fatigue S-N, machined and as-built surface, XY and Z",50,85,145,235,False,False
+P1-injector,P1-M06,material,"Low-cycle fatigue (thermal strain range of the face), RT and 538 C",50,80,145,225,False,False
+P1-injector,P1-M07,material,Fracture toughness and fatigue crack growth (fracture control),50,80,145,220,False,False
+P1-injector,P1-M08,material,Hydrogen environment embrittlement of printed IN625 (GH2 side),50,95,145,265,False,False
+P1-injector,P1-M09,material,LOX compatibility: mechanical impact and promoted ignition,50,95,145,265,False,False
+P1-injector,P1-M10,material,"Chemistry of printed material, O/N pickup",50,60,145,170,False,False
+P1-injector,P1-M11,material,"Density, porosity and microstructure (metallography)",50,57,145,165,False,False
+P1-injector,P1-P04,process,Process control reference distribution (PCRD) and witness specimens per build,50,65,145,180,True,True
+P1-injector,P1-P05,process,Internal-passage finishing qualification (abrasive flow or chemical milling) and roughness,35,55,105,150,False,False
+P1-injector,P1-P06,process,CT technique qualification and probability-of-detection study,35,95,105,255,False,False
+P1-injector,P1-T01,part,Build the pre-production article and three qualification injectors,65,80,180,220,True,True
+P1-injector,P1-T02,part,"Post-process articles: heat treatment, HIP, machining, passage finishing, cleaning",80,100,220,265,True,True
+P1-injector,P1-T03,part,"CT and first article inspection of each article (passages, trapped powder, dimensions)",100,107,265,286,True,True
+P1-injector,P1-T04,part,"Pre-production article cut-up: metallography of posts, manifolds and face",107,117,286,316,False,False
+P1-injector,P1-T05,part,Proof pressure and helium leak test of each circuit,107,112,286,301,True,True
+P1-injector,P1-T06,part,"Water cold-flow calibration: flow coefficient per circuit, element uniformity",112,122,301,331,True,True
+P1-injector,P1-T07,part,Hot-fire qualification campaign (starts and seconds to 2x or more the duty cycle),122,182,331,511,True,True
+P1-injector,P1-T08,part,"Post-fire CT, flow re-check and sectioning of one unit",182,197,511,551,True,True
+P1-injector,P1-T09,part,"Qualification review: design values, structural and fracture assessment, M&P approval",197,227,551,641,True,True
+P2-tank,P2-M01,material,Powder lot acceptance (Ti-6Al-4V grade 5 or 23; oxygen is the watch item),0,10,0,25,False,False
+P2-tank,P2-P01,process,Machine qualification of a large-format LPBF machine (about 315 mm build circle),0,20,0,60,True,True
+P2-tank,P2-P02,process,QMP builds with coupon blanks across the plate,20,35,60,105,True,True
+P2-tank,P2-P03,process,Stress relief (AMS 2801) and HIP of QMP builds,35,50,105,145,False,False
+P2-tank,P2-M02,material,"Room-temperature tensile, XY, Z and 45 deg",50,65,145,185,False,False
+P2-tank,P2-M03,material,Low-cycle fatigue (pressure cycles 40-400 psi drive it),50,75,145,205,False,False
+P2-tank,P2-M04,material,High-cycle fatigue (random vibration drives it),50,75,145,215,False,False
+P2-tank,P2-M05,material,Fracture toughness and fatigue crack growth (NASGRO inputs),50,80,145,220,False,False
+P2-tank,P2-M06,material,"Chemistry: O, N, H, C and elements",50,60,145,170,False,False
+P2-tank,P2-M07,material,Density and microstructure,50,57,145,165,False,False
+P2-tank,P2-M08,material,Propellant compatibility (only for a green monopropellant; hydrazine has Ti-6Al-4V heritage),50,110,145,325,False,False
+P2-tank,P2-P04,process,CT technique qualification and flaw-detection demonstration (0.008-0.012 in flaws),35,95,105,255,True,True
+P2-tank,P2-P05,process,Fracture-control safe-life and leak-before-burst analysis,95,115,255,315,False,False
+P2-tank,P2-T01,part,Build four tanks (pre-production article and three qualification units),50,70,145,205,False,False
+P2-tank,P2-T02,part,"Post-process tanks: powder evacuation, stress relief, HIP, EDM off the plate, port machining, cleaning",70,90,205,250,False,False
+P2-tank,P2-T03,part,"CT, dimensions and internal volume of each tank",95,105,255,285,True,True
+P2-tank,P2-T04,part,"Proof test at 1.5x MEOP (600 psi), each tank",105,108,285,295,True,True
+P2-tank,P2-T05,part,"Helium leak test, each tank",108,111,295,305,True,True
+P2-tank,P2-T06,part,"Random vibration at GEVS qualification level, 14.1 Grms, 3 axes, 70% water fill at 400 psi",111,126,305,350,True,True
+P2-tank,P2-T07,part,"Pressure cycling 40-400 psi (SDL: 1,005 cycles on SN2)",126,136,350,380,True,True
+P2-tank,P2-T08,part,"Burst: hold 2x MEOP (800 psi), then to failure (SDL: 1,875 psi, leak before burst)",136,141,380,400,True,True
+P2-tank,P2-T09,part,Post-test CT and fractography of the burst origin against the predicted fillet,141,151,400,430,True,True
+P2-tank,P2-T10,part,"Range-safety and qualification data package (pressure system compliance, MSPSP inputs)",151,181,430,550,True,True
+P3-fuelnozzle,P3-M01,material,Powder lot acceptance (Co-28Cr-6Mo),0,10,0,25,False,False
+P3-fuelnozzle,P3-P01,process,Machine qualification,0,20,0,60,True,True
+P3-fuelnozzle,P3-P02,process,"Process qualification builds: key process variables frozen, process control plan",20,40,60,110,True,True
+P3-fuelnozzle,P3-P03,process,HIP and solution heat treatment of qualification builds,40,55,110,150,False,False
+P3-fuelnozzle,P3-M02,material,"Room-temperature tensile, XY, Z and 45 deg",55,85,150,225,False,False
+P3-fuelnozzle,P3-M03,material,Elevated-temperature tensile at two temperatures (about 650 and 870 C),55,85,150,220,False,False
+P3-fuelnozzle,P3-M04,material,Low-cycle fatigue at temperature (thermal cycling of the tip),55,100,150,270,False,False
+P3-fuelnozzle,P3-M05,material,"High-cycle fatigue at temperature, machined and as-built internal surface",55,100,150,270,False,False
+P3-fuelnozzle,P3-M06,material,Creep and stress rupture,55,115,150,300,False,False
+P3-fuelnozzle,P3-M07,material,Cyclic oxidation and hot corrosion,55,105,150,240,False,False
+P3-fuelnozzle,P3-M08,material,"Chemistry, density and microstructure of printed CoCr",55,65,150,175,False,False
+P3-fuelnozzle,P3-P04,process,As-built internal surface roughness and its effect on flow (channel coupons),40,55,110,150,False,False
+P3-fuelnozzle,P3-P05,process,CT inspection technique for production nozzles and its detection capability,40,100,110,260,True,True
+P3-fuelnozzle,P3-T01,part,"Build qualification nozzle tips (rig set plus spares, about 24)",55,70,150,190,False,False
+P3-fuelnozzle,P3-T02,part,"Post-process and join tips to stems (HIP, heat treat, machining, braze or weld)",70,90,190,240,False,False
+P3-fuelnozzle,P3-T03,part,CT and first article inspection,100,110,260,290,True,True
+P3-fuelnozzle,P3-T04,part,Proof pressure and leak test of each nozzle,110,120,290,315,True,True
+P3-fuelnozzle,P3-T05,part,Flow number and spray pattern (patternation) of each nozzle,120,125,315,335,True,True
+P3-fuelnozzle,P3-T06,part,Component vibration endurance on a shaker,125,140,335,375,False,False
+P3-fuelnozzle,P3-T07,part,"Combustor sector rig: ignition, lean blowout, emissions, pattern factor",125,185,335,515,True,True
+P3-fuelnozzle,P3-T08,part,Fuel coking and thermal cycling durability rig,125,185,335,515,False,False
+P3-fuelnozzle,P3-T09,part,"Engine tests: 150-h endurance, initial maintenance inspection test, teardown",185,305,515,880,True,True
+P3-fuelnozzle,P3-T10,part,FAA compliance findings and production approval of the AM process,305,365,880,1060,True,True
+P4-pylonbracket,P4-M01,material,Powder lot acceptance,0,10,0,25,False,False
+P4-pylonbracket,P4-P01,process,Machine qualification and supplier approval (Nadcap and airframer audit),0,30,0,90,True,True
+P4-pylonbracket,P4-P02,process,"Process qualification builds (frozen parameters, key process variables)",30,50,90,140,True,True
+P4-pylonbracket,P4-P03,process,Stress relief and HIP,50,65,140,180,True,True
+P4-pylonbracket,P4-M02,material,"Room-temperature tensile, XY, Z and 45 deg",65,85,180,225,False,False
+P4-pylonbracket,P4-M03,material,"Compression, bearing and shear (indirect)",65,85,180,225,False,False
+P4-pylonbracket,P4-M04,material,"High-cycle fatigue S-N, machined and as-built, XY and Z",65,100,180,270,False,False
+P4-pylonbracket,P4-M05,material,Fracture toughness and crack growth (only if 25.571 damage tolerance applies),65,95,180,255,False,False
+P4-pylonbracket,P4-M06,material,"Chemistry, density and microstructure",65,75,180,205,False,False
+P4-pylonbracket,P4-P04,process,"Witness coupons on each qualification build (tensile, density)",65,75,180,205,False,False
+P4-pylonbracket,P4-T01,part,Build first articles (6 brackets),65,75,180,210,True,True
+P4-pylonbracket,P4-T02,part,"Post-process: stress relief, HIP, machining of interfaces",75,90,210,250,True,True
+P4-pylonbracket,P4-T03,part,CT and first article inspection,90,97,250,271,True,True
+P4-pylonbracket,P4-T04,part,"Static test: limit load (no yield) and ultimate load (1.5x limit, no failure)",97,107,271,301,False,False
+P4-pylonbracket,P4-T05,part,Part fatigue test to 2-3 design lives,97,127,271,361,True,True
+P4-pylonbracket,P4-T06,part,Installation and fit check on the pylon,97,102,271,291,False,False
+P4-pylonbracket,P4-T07,part,"Compliance review (CS 25.603, 25.605, 25.613; CM-S-008) and airframer approval",127,157,361,481,True,True
+P5-kickbracket,P5-M01,material,Powder lot certification review and check test,0,10,0,25,False,False
+P5-kickbracket,P5-P01,process,Depot machine and process qualification,0,20,0,60,True,True
+P5-kickbracket,P5-P02,process,Process lock builds with witness coupons,20,30,60,90,True,True
+P5-kickbracket,P5-P03,process,Stress relief and HIP,30,40,90,120,True,True
+P5-kickbracket,P5-M02,material,"Room-temperature tensile, XY and Z (check against the requirement of the aluminum part it replaces)",40,50,120,150,False,False
+P5-kickbracket,P5-M03,material,"High-cycle fatigue screening, XY and Z",40,60,120,180,False,False
+P5-kickbracket,P5-M04,material,"Chemistry, density and microstructure",40,47,120,140,False,False
+P5-kickbracket,P5-T01,part,"First article inspection, CT and fit check against the kick panel",40,47,120,141,True,True
+P5-kickbracket,P5-T02,part,"Static (""stress"") test of the bracket to limit and ultimate load",47,57,141,171,False,False
+P5-kickbracket,P5-T03,part,Durability test of the bracket (only if the part category calls for it),47,67,141,201,True,True
+P5-kickbracket,P5-T04,part,"Engineering authority approval of the AM spare (part category, CSI screening, disposition)",67,97,201,321,True,True
+P5-kickbracket,P5-T05,part,Trial installation on one aircraft and in-service monitoring until it returns to depot,97,462,321,2511,True,True
+P5-kickbracket,P5-T06,part,"Fleet release: technical order change, installed on every F-22 at its depot visit",462,492,2511,2601,True,True
+P6-horn,P6-M01,material,"Powder lot acceptance (AlSi10Mg; or DAL's 319-type alloy, issue 279)",0,5,0,20,False,False
+P6-horn,P6-P01,process,"FT-1 machine qualification: laser power, spot, scanner calibration, artifacts",0,10,0,30,True,True
+P6-horn,P6-P02,process,"Parameter lock for thin features (0.28 mm teeth, 0.56 mm slots) with witness coupons",10,15,30,50,True,True
+P6-horn,P6-P03,process,Stress relief (ASTM F3318 condition) of builds,15,17,50,60,True,True
+P6-horn,P6-M02,material,"Room-temperature tensile (sub-size E8), XY and Z, against ASTM F3318 minimums",17,22,60,90,False,False
+P6-horn,P6-M03,material,"Density, porosity and microstructure",17,20,60,70,False,False
+P6-horn,P6-M04,material,"Chemistry (Si, Mg, Fe) of printed material",17,22,60,75,False,False
+P6-horn,P6-P04,process,"Surface finishing (bead blast, Ra 7.6 to 3.2 um) and conversion coat qualification",15,20,50,70,False,False
+P6-horn,P6-T01,part,Build protoflight and spare horns,17,19,60,67,True,True
+P6-horn,P6-T02,part,CT and dimensional check of corrugations and aperture,19,24,67,87,True,True
+P6-horn,P6-T03,part,Surface roughness of the bore and corrugations,24,25,87,92,True,True
+P6-horn,P6-T04,part,"Return loss (S11), WR-08 band",25,30,92,112,True,True
+P6-horn,P6-T05,part,Gain and far-field patterns at 118.75 GHz,30,40,112,157,True,True
+P6-horn,P6-T06,part,Random vibration at protoflight level (component or CubeSat level),40,50,157,187,True,True
+P6-horn,P6-T07,part,Thermal vacuum cycling,50,60,187,217,True,True
+P6-horn,P6-T08,part,Post-environment RF re-check (S11 and pattern cut),60,65,217,247,True,True
+P6-horn,P6-T09,part,Mission M&P and AM control plan sign-off; launch-provider compliance,65,75,247,292,True,True

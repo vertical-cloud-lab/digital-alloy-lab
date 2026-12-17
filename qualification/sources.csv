@@ -1,0 +1,46 @@
+key,title,url
+NASA-STD-6030,"NASA-STD-6030, Additive Manufacturing Requirements for Spaceflight Systems (2021)",https://standards.nasa.gov/standard/NASA/NASA-STD-6030
+NASA-STD-6033,"NASA-STD-6033, Additive Manufacturing Requirements for Equipment and Facility Control (2021)",https://standards.nasa.gov/standard/NASA/NASA-STD-6033
+MSFC-SPEC-3717,"MSFC-SPEC-3717, Specification for Control and Qualification of Laser Powder Bed Fusion Metallurgical Processes (2017)",https://standards.nasa.gov/standard/MSFC/MSFC-SPEC-3717
+NASA-STD-5012,"NASA-STD-5012, Strength and Life Assessment Requirements for Liquid-Fueled Space Propulsion System Engines",https://standards.nasa.gov/standard/NASA/NASA-STD-5012
+NASA-STD-5019,"NASA-STD-5019A, Fracture Control Requirements for Spaceflight Hardware",https://standards.nasa.gov/standard/NASA/NASA-STD-5019
+NASA-STD-5009,"NASA-STD-5009B, Nondestructive Evaluation Requirements for Fracture Critical Metallic Components",https://standards.nasa.gov/standard/NASA/NASA-STD-5009
+NASA-STD-5001,"NASA-STD-5001, Structural Design and Test Factors of Safety for Spaceflight Hardware",https://standards.nasa.gov/standard/NASA/NASA-STD-5001
+NASA-STD-6016,"NASA-STD-6016, Standard Materials and Processes Requirements for Spacecraft",https://standards.nasa.gov/standard/NASA/NASA-STD-6016
+NASA-STD-6001,"NASA-STD-6001, Flammability, Offgassing, and Compatibility Requirements and Test Procedures",https://standards.nasa.gov/standard/NASA/NASA-STD-6001
+GEVS,"GSFC-STD-7000, General Environmental Verification Standard (GEVS)",https://standards.nasa.gov/standard/GSFC/GSFC-STD-7000
+AFSPCMAN-91-710,"AFSPCMAN 91-710 Vol. 3, Range Safety User Requirements, ch. 12 flight hardware pressure systems",https://www.e-publishing.af.mil/
+AIAA-S-080,"ANSI/AIAA S-080, Space Systems: Metallic Pressure Vessels, Pressurized Structures, and Pressure Components",https://arc.aiaa.org/
+MMPDS,"Metallic Materials Properties Development and Standardization (MMPDS), ch. 9 statistical guidelines",https://www.mmpds.org/
+CMH-17,"CMH-17 Composite Materials Handbook, vol. 1 ch. 8 (B-basis sampling and equivalence), used here as the analog for reduced metal AM sampling",https://www.cmh17.org/
+ASTM-E739,"ASTM E739, Practice for Statistical Analysis of Linear or Linearized Stress-Life and Strain-Life Fatigue Data (replication guidance)",https://www.astm.org/
+14CFR25.613,"14 CFR 25.613, Material strength properties and material design values",https://www.ecfr.gov/current/title-14/section-25.613
+14CFR33,"14 CFR Part 33, Airworthiness Standards: Aircraft Engines (33.15, 33.19, 33.63, 33.64, 33.87, 33.90, 33.91)",https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-33
+AC-33.15-3,"FAA AC 33.15-3, additive manufacturing material and process guidance for engine parts (to be verified)",https://www.faa.gov/regulations_policies/advisory_circulars
+AC-20-107B,"FAA AC 20-107B, Composite Aircraft Structure (building-block approach, used by analogy)",https://www.faa.gov/regulations_policies/advisory_circulars
+EASA-CM-S-008,"EASA CM-S-008, Additive Manufacturing (certification memorandum)",https://www.easa.europa.eu/
+MIL-STD-1530,"MIL-STD-1530D, Aircraft Structural Integrity Program (ASIP)",http://everyspec.com/MIL-STD/MIL-STD-1500-1599/
+EZ-SB-19-01,"AFLCMC/EZ Structures Bulletin EZ-SB-19-01, Durability and Damage Tolerance Certification for Additive Manufacturing of Aircraft Structural Metallic Parts (2019)",
+MIL-HDBK-516,"MIL-HDBK-516C, Airworthiness Certification Criteria",http://everyspec.com/MIL-HDBK/MIL-HDBK-0500-0599/
+DODI-5000.93,"DoDI 5000.93, Use of Additive Manufacturing in the DoD (2021)",https://www.esd.whs.mil/Directives/issuances/dodi/
+ECSS-Q-ST-70-80C,"ECSS-Q-ST-70-80C, Processing and quality assurance requirements for metallic powder bed fusion technologies for space applications (2021)",https://ecss.nl/
+AMS7000,"SAE AMS7000 / AMS7001, L-PBF IN625 parts and IN625 powder",https://www.sae.org/
+AMS7002,"SAE AMS7002, Process requirements for production of metal powder feedstock for AM",https://www.sae.org/
+AMS7003,"SAE AMS7003, Laser powder bed fusion process",https://www.sae.org/
+AMS7032,"SAE AMS7032, Machine qualification for fusion-based metal additive manufacturing",https://www.sae.org/
+ASTM-F42,"ASTM F42 / ISO TC 261 specifications: F3056 (IN625 PBF), F2924 and F3001 (Ti-6Al-4V PBF), F3302 (Ti alloys PBF), F3318 (AlSi10Mg PBF-LB), F3213 (CoCrMo PBF), F3301 (post-processing), ISO/ASTM 52904, 52907, 52941",https://www.astm.org/products-services/standards-and-publications/standards/additive-manufacturing-technology-standards.html
+ASTM-METHODS,"ASTM test methods named in the row (E8/E8M, E21, E466, E606, E399, E1820, E647, E139, E1409, E1447, E1941, E2371, E1019, B311, B212, B213, B527, B822, E1570, E1695, E499, E1603)",https://www.astm.org/
+SDL-TANK,"Qualification of 3D-Printed Titanium Volume-Optimized Propulsion Tanks for Small Satellites, SSC24-XI-06 (Space Dynamics Laboratory, Velo3D, ATI; SmallSat 2024)",https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+NASA-1.2K,"Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments and Hot-Fire Testing Results, AIAA-2018-4625 (NASA MSFC)",https://ntrs.nasa.gov/citations/20180006344
+NASA-2013-HOTFIRE,"Hot-Fire Tests Show 3-D Printed Rocket Parts Rival Traditionally Manufactured Parts (NASA MSFC, 2013)",https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/
+GE-LEAP,"The transformation: the 3D walnut-sized part that changed how GE builds jet engines (GE, 2018)",https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines
+DELAVAN,"US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector (Delavan)",https://patents.google.com/patent/US20140367494A1/en
+AIRBUS-A350,"First titanium 3D-printed part installed into serial production aircraft (Airbus, 2017)",https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
+ARCONIC-AMD,"Arconic 3D prints part for Airbus production aircraft (Aerospace Manufacturing and Design, 2017): non-load-bearing pylon part, Ti-6Al-4V LPBF, machined",https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft
+AF-F22,"First metallic 3D printed part installed on F-22 (U.S. Air Force, 2019)",https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
+NIST-HORN,"Assessment of a 3D printed aluminum corrugated feed horn at 118.7503 GHz (NIST, 2017)",https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz
+IEEE-HORN,"An All-Metal, 3-D-Printed CubeSat Feed Horn, IEEE Antennas and Propagation Magazine 59(2), 2017",https://doi.org/10.1109/MAP.2017.2655574
+CATALOG,"aerospace-am-reference-parts catalog.csv and the part's RECONSTRUCTION.md (requirements, certification and test history)",https://github.com/vertical-cloud-lab/aerospace-am-reference-parts
+BYU-EQUIP,"DAL characterization equipment: genesis-mission-proposal/flaime-genesis-proposal.tex, Appendices 2 and 3 (BYU 100 kip Landmark and 20 kip 809 axial-torsional frames, Instron SI-1D3 impact, microhardness, Microscopy Center SEM/EDS/EBSD, XRD, ICP-MS, metallography lab, Keyence VHX-7000; U of U Versa 620 CT)",https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/genesis-mission-proposal/flaime-genesis-proposal.tex
+FT1-MODULES,FT-1 build modules for sub-size E8 bars in both orientations (DAL PR 562),https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/562
+RATES,"Unit rates in qualification/rates.csv (estimates, with their basis)",qualification/rates.csv
