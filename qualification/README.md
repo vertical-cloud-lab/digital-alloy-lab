@@ -474,6 +474,28 @@ a few tensile bars and builds, not a database.
 ![Gantt chart of P6-horn](figures/gantt_P6-horn.png)
 <!-- END generated: drivers P6-horn -->
 
+## Material specifications and test methods (ASTM F42 / ISO TC 261 and SAE AMS)
+
+The routes above say how many specimens are needed and why. The material specifications and test methods say what
+each specimen must meet and how to test it. They appear in the matrix's `standard` column:
+
+- **Material specifications for the printed alloys:**
+  - ASTM F3056 and SAE AMS 7000/7001 for Inconel 625;
+  - ASTM F2924 and F3001 (and F3302) for Ti-6Al-4V;
+  - ASTM F3213 for cobalt-chrome;
+  - ASTM F3318 for AlSi10Mg.
+- **Powder and process:** ISO/ASTM 52907 (powder), SAE AMS 7002 (powder production) and AMS 7003 (the LPBF process).
+- **Machines and post-processing:** ISO/ASTM 52941 and SAE AMS 7032 (machine acceptance and qualification),
+  ISO/ASTM 52902 (test artifacts), ISO/ASTM 52904 (process practice for critical metal parts) and ASTM F3301
+  (heat treatment).
+- **Test methods:**
+  - mechanical: E8/E8M and E21 (tensile); E466 and E606 (fatigue); E399, E1820 and E647 (fracture); E139 (creep);
+    E9, E238 and B769 (compression, bearing and shear);
+  - chemistry: E1019, E1409, E1447, E2371;
+  - powder and density: B212, B213, B311, B527, B822;
+  - metallography and CT: E1245, E112, E1570, E1695;
+  - leak testing: E499, E1603.
+
 ## Specimen counts: what each framework asks for
 
 Every material test in the matrix carries four counts:
