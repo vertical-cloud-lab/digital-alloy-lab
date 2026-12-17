@@ -1,0 +1,151 @@
+slug: aug-slm-tungsten-liquid-tin-module
+part: 'ASDEX Upgrade liquid tin module: SLM tungsten block with a 1.5 mm porous (capillary) top layer'
+catalog_id: aug-slm-tungsten-liquid-tin-module
+generated_utc: '2026-12-17T23:20:05Z'
+fidelity:
+  grade: B
+  reason: the 40 x 16 x 25 mm envelope and the 1.5 mm porous layer are stated in all three sources; the heater bore
+    is read from S2 fig. 4 and the thermocouple holes from S1 fig. 1.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: W
+sources:
+  S1:
+    title: Performance of a liquid Sn divertor target during ASDEX Upgrade L-mode and H-mode operation (Nucl. Mater.
+      Energy 37 (2023) 101522)
+    org: Eindhoven University of Technology, DIFFER, IPP Garching
+    date: '2023'
+    url: https://doi.org/10.1016/j.nme.2023.101522
+    license: CC BY 4.0
+    used_for: fig. 1 drawing (40, 16, 25, 1.5 mm; cartridge heater; holes for thermocouples; spring clamp 66 x 54
+      x 13 mm); 1.5 mm CPS layer, porosity 0.37, pore radius 23 um, about 1.5 g Sn; 40 x 16 mm face flush with the
+      TZM tile
+  S2:
+    title: Predictive and interpretative modelling of ASDEX-Upgrade liquid metal divertor experiment (Fusion Eng.
+      Des. 2023, 113886; accepted manuscript)
+    org: IPP Prague (CAS), Eindhoven University of Technology, DIFFER, IPP Garching
+    date: '2023'
+    url: https://doi.org/10.1016/j.fusengdes.2023.113886
+    license: accepted manuscript, cited only
+    used_for: 40 x 16 x 25 mm module; 1.5 mm CPS (porosity 0.37) on a 23.5 mm solid AM W bulk (porosity 0.12); drilled
+      heater hole; fig. 4 heater band about 3.3-9.8 mm below the surface, centered across the 16 mm width
+  S3:
+    title: Design and GLADIS testing of a liquid tin divertor module prior to exposure in ASDEX Upgrade (Nucl. Mater.
+      Energy 2023, 101528; abstract)
+    org: Eindhoven University of Technology, DIFFER, IPP Garching
+    date: '2023'
+    url: https://doi.org/10.1016/j.nme.2023.101528
+    license: CC BY 4.0 (abstract read)
+    used_for: SLM, 1.5 mm porous W layer on solid W bulk; 16 x 40 mm2 plasma-facing area; 1.54 g Sn; GLADIS 2-8
+      MW/m2, 1-10 s
+dimensions:
+  len:
+    value: 40.0
+    unit: mm
+    source: 'S1 fig. 1 and S2: 40 x 16 x 25 mm'
+    uncertainty: +-0
+  wid:
+    value: 16.0
+    unit: mm
+    source: 'S1 fig. 1 and S2: 40 x 16 x 25 mm'
+    uncertainty: +-0
+  height:
+    value: 25.0
+    unit: mm
+    source: 'S1 fig. 1 and S2: 40 x 16 x 25 mm'
+    uncertainty: +-0
+  cps_t:
+    value: 1.5
+    unit: mm
+    source: 'S1 fig. 1, S2, S3: 1.5 mm porous W layer (porosity 0.37) on the solid bulk (the same solid in the model)'
+    uncertainty: +-0
+  heater_d:
+    value: 6.5
+    unit: mm
+    source: 'S2 fig. 4: heater band from about 3.3 to 9.8 mm below the surface (square proxy of the circular hole);
+      est.'
+    uncertainty: +-1
+  heater_z:
+    value: 6.6
+    unit: mm
+    source: 'S2 fig. 4: heater center about 6.6 mm below the plasma face; est.'
+    uncertainty: +-1
+  heater_depth:
+    value: 36.0
+    unit: mm
+    source: 'est.: blind bore from one 16 mm end face (S1 fig. 1 shows the heater entering at one end and running
+      nearly the full length)'
+    uncertainty: +-4
+  tc_d:
+    value: 1.6
+    unit: mm
+    source: 'est.: thermocouple holes (S1 fig. 1 ''Hole for TC'')'
+    uncertainty: +-0.5
+  tc_depth:
+    value: 12.0
+    unit: mm
+    source: 'est.: TC holes drilled up from the bottom face, ending below the heater (S1 fig. 1)'
+    uncertainty: +-3
+  tc_x:
+    value: 12.0
+    unit: mm
+    source: 'est.: TC holes about 12 mm either side of the center (S1 fig. 1)'
+    uncertainty: +-3
+plausible_features:
+- heater bore depth and which end it enters
+- thermocouple hole size, depth and positions
+- the spring-clamp notches on the sides (not modeled)
+pins_down:
+- 40 x 16 x 25 mm W block, 1.5 mm porous layer (porosity 0.37, pore radius 23 um) on a 23.5 mm bulk (porosity 0.12)
+  (S1, S2)
+- selective laser melting; the porosity set by lowering the laser's volumetric energy density (S1, S3)
+- about 1.5 g Sn; 40 x 16 mm face flush with the surrounding TZM tile (S1)
+still_guessed:
+- the clamp interface
+- the heater bore's exact size and depth
+model:
+  bbox_mm:
+  - 40.0
+  - 16.0
+  - 25.0
+  volume_mm3: 14757.2
+  valid_solid: true
+  mass_g_in_original_material: 284.8
+  mass_g_in_AlSi10Mg: 39.4
+  stl_triangles: 768
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 40.0
+      - 25.0
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.759
+      up_axis: y
+      footprint_dia_mm: 47.17
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4828
+      up_axis: z
+      footprint_dia_mm: 43.08
+      height_mm: 25.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.759
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.759x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aug-slm-tungsten-liquid-tin-module.step
+  stl: aug-slm-tungsten-liquid-tin-module.stl
+  render: render.png
+section_suggestion: 'the top 11 mm (40 x 16 x 11 mm): porous layer, bulk and heater bore'
