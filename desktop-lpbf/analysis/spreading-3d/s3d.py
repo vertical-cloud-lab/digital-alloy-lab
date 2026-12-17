@@ -78,7 +78,7 @@ DEFAULTS = dict(
     tool="cord", feed="pile", v=0.040, v_ret=0.104, ret="teleport",  # ftctl: spread 40 mm/s, return 104 mm/s
     dose_factor=2.0, psd="spec", gamma_w=1.0, mu_pp=dem.MU_PP, mu_pw=dem.MU_PW, mu_r=0.2, E=1.0e6,
     roller_r=5.0e-3, roller_ratio=1.0,       # counter-rotating: surface speed = ratio x v, bottom moving forward
-    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, ch_freeze=0.6e-3, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
+    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, ch_freeze=0.3e-3, ch_reserve=0.25e-3, t_settle_ch=0.02, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
     seed=1, frame_dt=5.0e-3, frame_layers="0,9", t_settle=5.0e-3, t_step=4.0e-3, freeze_d50=2.5,
     bumps=True, cohesive_walls=True, cad=True, top=3.6e-3, bin=1.0e-4,      # cad: FT-1's cord and clamp (and, on t3/d40, block and plate) from cad/
     cad_bed=False,       # the CAD's land and plate meshes on t3/d40 (their long triangles cost; the procedural
@@ -439,7 +439,7 @@ def run(name, over, device=0):
         # down) must stay below it, or the fill starts inside that plane (the 10-layer chambers blew up at the start)
         xa, xb = g["chamber"]
         h_step = dose_area(c) / (c["fill_phi"] * (xb - xa))
-        depth = max(depth, c["layers"] * h_step + 0.6e-3 + 0.8e-3)
+        depth = max(depth, c["layers"] * h_step + c["ch_reserve"] + 0.8e-3)
     top = c["top"]                       # lid; the tools' meshes may reach above it (nothing gets there)
     y0, y1 = -0.2e-3, W + 0.2e-3
     z_lift = c["lift"]
@@ -474,7 +474,7 @@ def run(name, over, device=0):
     if g.get("chamber"):
         xa, xb = g["chamber"]
         h_step = dose_area(c) / (c["fill_phi"] * (xb - xa))
-        ch_depth = c["layers"] * h_step + 0.6e-3
+        ch_depth = c["layers"] * h_step + c["ch_reserve"]
         floor = dc.add_wall_mesh(solver, os.path.join(cdir, "floor.obj"), [dc.box(xa, xb, y0, y1, -depth, -ch_depth)],
                                  mats["wall"], F_FLOOR)
         floor.SetInitPos([0.0, 0.0, 0.0])
@@ -660,6 +660,18 @@ def run(name, over, device=0):
                                      for k, a in s.items()})
 
     n_frozen = n_bumps
+    if g.get("chamber"):
+        # let the RSA fill (~0.36 solid) settle in the chamber, then freeze all but its top ch_freeze: the stroke only
+        # shears the top, and the deep powder (most of the chamber's ~2e5 spheres on a 1 mm strip) then rides the
+        # floor without being integrated
+        log(0, "chamber_settle_start")
+        adv(c["t_settle_ch"], sync=True)
+        xa, xb = g["chamber"]
+        nch = solver.ChangeClumpFamily(F_CHFROZEN, (xa - 1e-4, xb + 1e-4), (-1.0, 1.0), (-1.0, -c["ch_freeze"]),
+                                       set(range(F_DOSE0, F_DOSE0 + NDOSE)))
+        log(0, "chamber_frozen")
+        print(f"chamber: settled {c['t_settle_ch'] * 1e3:.0f} ms, froze {int(nch)} spheres below "
+              f"{c['ch_freeze'] * 1e3:.2f} mm", flush=True)
     z_plate = -dz
     x_chk = g["x_park"]
     for k in range(c["layers"]):

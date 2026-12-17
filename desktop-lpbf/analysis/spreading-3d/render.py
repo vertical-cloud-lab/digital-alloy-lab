@@ -90,8 +90,10 @@ def draw_tool(ax, meta, xt_mm, zl_mm):
     t = meta["tool"]
     W = meta["W"] * 1e3
     kw = dict(fc="#4d4d4d", ec="#262626", lw=0.6, alpha=0.55, zorder=5)
-    for yy, a in ((W, 0.25), (0.0, 0.6)):
-        kw["alpha"] = a
+    # the back face (y = W) filled, behind the particles; the front face (y = 0) as an outline over them
+    for yy, front in ((W, False), (0.0, True)):
+        kw.update(fc="none" if front else "#9a9a9a", ec="#262626", lw=1.0 if front else 0.4,
+                  alpha=0.9 if front else 1.0, zorder=5 if front else 1)
         if t in ("cord", "roller"):
             R = 1.5 if t == "cord" else meta.get("roller_r", 5e-3) * 1e3
             cx, cz = project(xt_mm, yy, zl_mm + R)
@@ -139,7 +141,7 @@ def anim(out, cases, layer, window, every, fps, width_px=1100):
     if n == 0:
         raise SystemExit("no frames for layer %d" % layer)
     W = max(m["W"] for m in metas) * 1e3
-    win_h = 2.6 + OB * W
+    win_h = 2.2 + OB * W
     panel_h = win_h / (window + OB * W) * width_px
     fig_h = len(cases) * panel_h + 60
     fig = plt.figure(figsize=(width_px / 100, fig_h / 100), dpi=100)
@@ -156,7 +158,7 @@ def anim(out, cases, layer, window, every, fps, width_px=1100):
             x0 = xt - 0.70 * window
             x1 = x0 + window
             ax.set_xlim(x0, x1 + OB * W)
-            ax.set_ylim(-1.0, win_h - 1.0)
+            ax.set_ylim(-0.45, win_h - 0.45)
             ax.set_aspect("equal")
             ax.axis("off")
             draw_bed(ax, m, layer, x0, x1, win_h)
@@ -193,7 +195,8 @@ def tops(out, cases, layer, px=5e-6):
         x, y, z, r = (s[k].astype(float) for k in ("x", "y", "z", "r"))
         fam = s["family"].astype(int)
         Lp, W = m["Lp"], m["W"]
-        x0, x1 = 1e-3, Lp - 1e-3
+        edge = min(1e-3, 0.15 * Lp)
+        x0, x1 = edge, Lp - edge
         nx, ny = int((x1 - x0) / px), int(W / px)
         hm = np.full((ny, nx), -np.inf)
         dm = np.full((ny, nx), np.nan)

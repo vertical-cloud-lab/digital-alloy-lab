@@ -4,7 +4,7 @@
     python post.py --table out/cases.json DIR...  # also collects every case's summary into one JSON
 
 For each layer k (the snapshot layer_<k>.npz taken after the stroke, before the plate steps down), on the measured
-zone of the plate (1 mm in from each end):
+zone of the plate (1 mm in from each end, 15 % of the plate on plates under 6.7 mm):
   - solid_um: solid laid in layer k, per area (the bed's solid after layer k minus after layer k-1);
   - packing_top: solid fraction of the nominal layer, the slab between the land (z = 0, the tool's edge) and one
     layer below it (bumps' caps taken out on layer 0); packing_bed: the whole bed from the plate up to z = 0;
@@ -92,7 +92,8 @@ def post(cdir, maps=False):
     meta = json.load(open(os.path.join(cdir, "meta.json")))
     g = meta["geometry"]
     W, dz, Lp, lift = meta["W"], meta["dz"], meta["Lp"], meta.get("lift", 0.0)
-    x0, x1 = 1.0e-3, Lp - 1.0e-3
+    edge = min(1.0e-3, 0.15 * Lp)                 # 1 mm in from each end (less on the canaries' 2 mm plates)
+    x0, x1 = edge, Lp - edge
     area = (x1 - x0) * W
     layers = []
     lt = read_tsv(os.path.join(cdir, "layers.tsv")) if os.path.exists(os.path.join(cdir, "layers.tsv")) else None
