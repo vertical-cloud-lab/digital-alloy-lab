@@ -105,7 +105,11 @@ DED's slow steps now, not after the LPBF runs.**
   - 82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states. Motion sweeps clear by at
     least 5 mm, and the fiber bends at 150 mm.
   - It measures 1,320 × 871 mm, is 2,142 mm tall (over the 2.0 m target) and weighs about 625 kg (estimate).
-  - The laser box needs its own rack.
+  - **A variant meets the height:** with the laser and the controls in a 24U, 19-inch rack beside the machine, the
+    lower bay is 150 mm shorter and the machine is 1,992 mm tall. It has 0 clashes and a 200 mm fiber bend. The
+    footprint with the rack is 2,460 × 871 mm, and the rack adds about $1,500–2,000 (estimates;
+    [`cad/`](cad/README.md#8-variant-rack-the-laser-in-a-19-inch-rack-1992-mm-tall), section 8). The renders and the
+    animation show the baseline.
 - **Safety** ([`safety/`](safety/README.md)):
   - The direct beam and its mirror off copper stay above the eye limit for 70–118 m, so the enclosure must be
     Class 1.
@@ -153,7 +157,7 @@ CB 154's circuits.
 | Atomizer feedstock | Al melts far below 1,300 °C; 15–63 µm yield is the bottleneck | 69 % of C63000 powder in 45–150 µm; NAB yes, CuNi 90/10 probably, CuNi 70/30 no (60 °C margin) | LPBF on melting, DED on yield |
 | Funding | DOE Genesis (FLAIME), NRL Al-alloy BAA, NSF MRI | ONR YIP FY27 (pending), Navy ManTech, America Makes DED call, DLA strategic-materials BAA | both; more Navy money for DED |
 | Safety | 400 W in a Class 1 box; Al dust; no Ni | 1–1.5 kW in a Class 1 box; copper back reflection; Ni fume | LPBF |
-| Room fit | benchtop; runs on 1PA-3,5 if it is free | 1.3 × 0.9 m floor, 2.1 m tall, 625 kg; new circuit; HEPA duct | LPBF |
+| Room fit | benchtop; runs on 1PA-3,5 if it is free | 1.3 × 0.9 m floor, 2.1 m tall (2.0 m with the laser in a rack beside it), 625 kg; new circuit; HEPA duct | LPBF |
 | Shared if both | atomizer, argon and O₂ monitor, 1070 nm eyewear (OD at 1,080 nm for the LSO to confirm), chilled-water tie-in, glovebox, UR12e powder moves, controls and safety patterns, the LSO program, people | | both |
 
 ## What each part of the study found
@@ -166,7 +170,7 @@ CB 154's circuits.
 | [`routes/`](routes/README.md) | Laser powder, laser wire, arc wire or something else? | **Pure Cu:** TIG in an argon tent (102 % IACS), then blue, then 2 kW IR. **Naval alloys:** CMT or MIG, then 1 kW IR powder. **Graded libraries:** IR laser powder with two or more feeders. **Cheapest wall:** Mines' CMT cobot |
 | [`lab-fit/`](lab-fit/) | Alloy discovery, the atomizer, the robots | Discovery: 15 compositions per kg of atomizer charge (24 per kg of powder) and 32 a day on DED pads, against 2 per kg of charge on LPBF. Five feedstocks span the whole Cu-Ni-Al-Fe-Mn box. Don't feed elemental Ni. **The UR12e on the MiR250 should carry powder, not the head** (4–26 mm docking error at the nozzle) |
 | [`design/`](design/architecture.md) | What would we build, and does CB 154 power and cool it? | CuDED-1 (above). Power is the first decision. Building chilled water through a plate exchanger is enough if the supply is near 7 °C with 2–4 L/min to spare (both unconfirmed) |
-| [`cad/`](cad/README.md) | Does it fit? | Yes, with 0 clashes and every motion sweep clear. It misses the height target and needs a separate laser rack. Fidelity of the 82 machine parts: 3 B, 52 D, 27 made (the robot scene adds 9 B, 6 D) |
+| [`cad/`](cad/README.md) | Does it fit? | Yes, with 0 clashes and every motion sweep clear. The baseline is 2,142 mm tall against 2.0 m; a variant with the laser and controls in a 19-inch rack beside it is 1,992 mm, with 0 clashes. Fidelity of the 82 machine parts: 3 B, 52 D, 27 made (the robot scene adds 9 B, 6 D) |
 | [`sim/meltpool/`](sim/meltpool/README.md) | What power does each alloy need, by wavelength? | See the figure above. The fast analytic model is within −20 % to +13 % of the transient 3D model. Published IR walls ran at about 44–76 % of the model's liquid-pool power, so the IR numbers are conservative |
 | [`sim/stream-gas/`](sim/stream-gas/README.md) | Where does the powder go, and is a gas shroud enough? | The 4-jet head's powder waist is about 2.6 mm wide whatever the carrier flow. A 2 mm pool catches at most 68 % at the focus (a geometric bound; measured capture in the literature is 25 % or less) and 34–40 % at ±2 mm of standoff error. In open air the pool sees 1,900–53,000 ppm O₂, so keep the purged chamber (9–130 ppm at 500 ppm, a floor). It purges to 500 ppm in 19 min at 100 L/min if well mixed; allow 25–40 min to 100 ppm |
 | [`sim/wall/`](sim/wall/README.md) | How hot and how bent does a small wall get? | A 60 × 40 mm NAB or CuNi wall reaches 480–690 °C at the top by layer 80, with no steady state. It bows 0.06–0.11 mm (NAB up to 0.17 mm in the sensitivities) on a plate that floats on the heater, and 0.11–0.34 mm if clamped hot, so let the plate float. A pure-Cu wall on a cold plate stays below 200 °C for 63 layers, outside the 1.5 kW IR window |
@@ -184,7 +188,7 @@ CB 154's circuits.
 
 ```bash
 python custom-ded/check_all.py            # lints (US spelling, prose prices, contacts) and the quick model checks
-python custom-ded/check_all.py --heavy    # also the CAD clash, motion and reach sweep (about 3 minutes more)
+python custom-ded/check_all.py --heavy    # also the CAD sweeps of the baseline and the rack variant (about 2 minutes more)
 ```
 
 Each folder's README gives its own commands and run times. Python 3.12 with `numpy scipy matplotlib pandas cadquery

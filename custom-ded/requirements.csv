@@ -1,6 +1,6 @@
 id,requirement,source,where_addressed,status
 R01,"Explore a custom copper DED machine in depth as the alternative to the custom aluminum LPBF, developed the way the LPBF and CNT instruments were",https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/469#issuecomment-7785616579,custom-ded/README.md,done
-R02,End with a design you could start building,same,"custom-ded/design/architecture.md; custom-ded/cad/ (CuDED-1: 0 clashes; misses the 2.0 m height target, decision 10)",done
+R02,End with a design you could start building,same,custom-ded/design/architecture.md; custom-ded/cad/ (CuDED-1: 0 clashes; the rack variant in cad/ section 8 meets the 2.0 m height),done
 R03,End with a head-to-head comparison that says which machine the lab should build first,same,custom-ded/compare/README.md; custom-ded/compare/compare.csv,done
 R04,"Read the LPBF (260, 266, 294 and children) and CNT (issue 9 -> 17-26 -> 27-36 -> 38) histories before planning",same,custom-ded/process/README.md,done
 R05,Write a one-page summary of the process in the folder,same,custom-ded/process/README.md,done

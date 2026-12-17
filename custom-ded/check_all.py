@@ -39,6 +39,7 @@ CHECKS = [
     ("library throughput", ["lab-fit/library_throughput.py"], False),
     ("route wall power", ["routes/wall_power.py"], False),
     ("CAD clash, motion and reach sweep", ["cad/checks.py"], True),
+    ("CAD rack variant: clash, motion and fiber-bend sweep", ["cad/checks.py", "--variant", "rack"], True),
 ]
 
 
