@@ -94,21 +94,24 @@ def main():
         "number, for example \"Q3: ...\".",
         "",
     ]
+    ask = lines.index("We'd like your answers to seven questions. Please reply in a comment that starts with the "
+                      "question's number, for example \"Q3: ...\".")
+    extra = []
     v1 = HERE / "out" / "youtube_v1.json"
     if v1.exists():
-        lines[3:3] = [
+        extra += [
             f"v2 replaces v1 ({json.loads(v1.read_text())['url']}), uploaded the same day. An independent check of v1 "
             "found no wrong numbers, but places where it left out what the study says: when to start building the "
-            "DED, the third student that running both machines at once needs, and the baseline's tight fiber bend. "
-            "v2 adds them, and makes questions 3 and 7 answerable.",
+            "DED, that starting it in parallel needs a third student, and the baseline's tight fiber bend. v2 adds "
+            "them, and makes questions 3 and 7 answerable.",
             ""]
-    lines += [
+    extra += [
         "The do-now steps are already open GitHub issues, so please add to those rather than starting new "
         f"requests: power and Facilities {REPO}/issues/{ISSUES[1]}, the Mines and Utah trial "
         f"{REPO}/issues/{ISSUES[2]}, back reflection {REPO}/issues/{ISSUES[3]}, and the six CAD children, issues "
         f"{ISSUES[4]}, {ISSUES[5]} and {ISSUES[6]}–{ISSUES[9]}.",
-        "",
-    ]
+        ""]
+    lines[ask:ask] = extra
     for t, n, q in tl["questions"]:
         lines.append(f"{n} ({stamp(t)}): {q.replace(chr(0xa0), ' ')}")
     lines += ["", "Chapters"]
