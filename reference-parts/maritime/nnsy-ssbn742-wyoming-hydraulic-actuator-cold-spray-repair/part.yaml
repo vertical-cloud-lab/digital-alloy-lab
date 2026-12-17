@@ -1,0 +1,157 @@
+slug: nnsy-ssbn742-wyoming-hydraulic-actuator-cold-spray-repair
+part: 'Hydraulic actuator of USS Wyoming (SSBN 742): typical cylinder with end caps, rod and clevis eye, and a cold-spray
+  repair band on the rod (repair, not a new part)'
+catalog_id: nnsy-ssbn742-wyoming-hydraulic-actuator-cold-spray-repair
+generated_utc: '2026-12-17T23:19:42Z'
+fidelity:
+  grade: D
+  reason: S1 says only that a hydraulic actuator was repaired by cold spray (replacement lead time over 10 months);
+    no image, dimension, alloy or repair location is published, so the actuator is a typical cylinder with a rod
+    and clevis.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray additive repair of an existing actuator (S1)
+material: 17-4PH
+sources:
+  S1:
+    title: 'Eye on Innovation: The coolest team brings cold spray to NNSY'
+    org: Norfolk Naval Shipyard via navy.mil
+    date: '2019-09-12'
+    url: https://www.navy.mil/Press-Office/News-Stories/display-news/Article/2239797/eye-on-innovation-the-coolest-team-brings-cold-spray-to-nnsy
+    license: US-gov public domain
+    used_for: hydraulic actuator for USS Wyoming repaired by cold spray with Penn State ARL; first shipboard component
+      repaired this way at NNSY; replacement lead time over 10 months; NAVSEA-approved repair instruction; text
+      only
+dimensions:
+  barrel_od:
+    value: 140.0
+    unit: mm
+    source: 'est.: barrel of a medium hydraulic cylinder'
+    uncertainty: +-40 mm
+  barrel_id:
+    value: 100.0
+    unit: mm
+    source: 'est.: cylinder bore'
+    uncertainty: +-30 mm
+  barrel_len:
+    value: 380.0
+    unit: mm
+    source: 'est.: barrel length'
+    uncertainty: +-120 mm
+  cap_t:
+    value: 45.0
+    unit: mm
+    source: 'est.: end cap thickness'
+    uncertainty: +-15 mm
+  cap_od:
+    value: 170.0
+    unit: mm
+    source: 'est.: end cap square-ish flange diameter'
+    uncertainty: +-40 mm
+  rod_d:
+    value: 60.0
+    unit: mm
+    source: 'est.: piston rod'
+    uncertainty: +-20 mm
+  rod_out:
+    value: 260.0
+    unit: mm
+    source: 'est.: rod extended length beyond the cap'
+    uncertainty: +-100 mm
+  eye_od:
+    value: 100.0
+    unit: mm
+    source: 'est.: clevis eye outer diameter'
+    uncertainty: +-25 mm
+  eye_bore:
+    value: 40.0
+    unit: mm
+    source: 'est.: pin bore'
+    uncertainty: +-12 mm
+  eye_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: eye width'
+    uncertainty: +-15 mm
+  port_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: service ports in the end caps'
+    uncertainty: +-6 mm
+  repair_len:
+    value: 90.0
+    unit: mm
+    source: 'est.: worn or scored zone on the rod restored by cold spray (S1 does not say where)'
+    uncertainty: +-40 mm
+  repair_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: build-up before machining back'
+    uncertainty: +-1 mm
+  repair_at:
+    value: 100.0
+    unit: mm
+    source: 'est.: repair zone start from the rod''s cap end'
+    uncertainty: +-60 mm
+plausible_features:
+- a 140 mm barrel with a 100 mm bore, 380 mm long, with end caps and tie lugs
+- a 60 mm rod with a clevis eye
+- a 90 mm repair band with a 1.5 mm build-up on the rod (drawn proud; the real repair is machined flush)
+- 17-4PH as a stand-in (not stated)
+pins_down:
+- a hydraulic actuator of USS Wyoming (SSBN 742) was repaired by cold spray with Penn State ARL, the first shipboard
+  component repaired this way at NNSY (S1)
+- traditional repair failed and a replacement took over 10 months (S1)
+still_guessed:
+- every dimension and the actuator's form (cylinder vs. block)
+- alloy
+- where the damage and repair were
+- which system it serves (non-nuclear, est.)
+model:
+  bbox_mm:
+  - 820.0
+  - 169.762
+  - 170.0
+  volume_mm3: 7011183.3
+  valid_solid: true
+  mass_g_in_original_material: 54687.2
+  mass_g_in_AlSi10Mg: 18719.9
+  stl_triangles: 2882
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0648
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 820.0
+      - 170.0
+      height_mm: 169.76
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0431
+      up_axis: z
+      footprint_dia_mm: 831.0
+      height_mm: 170.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.025
+      up_axis: z
+      footprint_dia_mm: 831.0
+      height_mm: 170.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0648
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0648x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: nnsy-ssbn742-wyoming-hydraulic-actuator-cold-spray-repair.step
+  stl: nnsy-ssbn742-wyoming-hydraulic-actuator-cold-spray-repair.stl
+  render: render.png
+notes: An additive repair of an existing part. Non-nuclear status is an estimate (S1 does not name the system);
+  if the actuator turns out to serve a reactor or propulsion plant, drop it.
+section_suggestion: the half section shows the piston and bore; a 39 mm ring-sector coupon of rod with the 1.5 mm
+  layer is the useful FT-1 piece
