@@ -798,11 +798,10 @@ beat(S7, "Building side 3: exchanger, rotameter, check valve",
      img(f"{A}/loop-b3.png"),
      [F("Exchanger", "Duda B3-12A, 40 plates, 0.48 m²", "source"),
       F("Ports; rating", "3/4 in. NPT; 10 bar", "source"),
-      F("Plates", "304 (parts-loop.csv) or 316 (README)?", "gap"),
+      F("Plates", "304 stainless, copper brazed", "source"),
       F("Rotameter", "Dwyer VFB, 0.6–5 gpm", "source"),
       F("Check valve", "3/4 in. brass spring check", "estimate"),
-      F("Back-flush", "2 ball valves around the exchanger", "source")],
-     "Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter")
+      F("Back-flush", "2 ball valves around the exchanger", "source")])
 
 beat(S7, "Loop side 1: tank, level switch, pump",
      ('On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which '

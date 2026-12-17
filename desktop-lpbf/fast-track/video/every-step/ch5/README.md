@@ -3,7 +3,7 @@
 
 71 beats, 2,111 words of narration, 13.2 min rendered; it starts at 1:57:53 in the full video.
 
-Labels on screen: estimate 112, gap 48, model 101, source 228.
+Labels on screen: estimate 112, gap 47, model 101, source 229.
 
 The beats as a reviewer reads them (on screen, narration, panel, time in the video): [STORYBOARD.md](STORYBOARD.md). Rebuild: `build_storyboard.py` in this folder (see the docstring below), then `../es.py check|tts|render 5`.
 
@@ -55,7 +55,6 @@ Files and folders the chapter's scripts name:
 - `cooling/README.md`
 - `cooling.py`
 - `cad/ft_cooling.py`
-- `parts-loop.csv`
 - `cooling-route.json`
 - `io-list.csv`
 - `power-budget.csv`
@@ -67,7 +66,7 @@ Files and folders the chapter's scripts name:
 - `matplotlib.py`
 - `desktop-lpbf/fast-track/video/every-step`
 
-## Gaps shown on screen (39)
+## Gaps shown on screen (38)
 
 | Time | Beat | Step | Gap |
 |---|---|---|---|
@@ -93,7 +92,6 @@ Files and folders the chapter's scripts name:
 | 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0) |
 | 2:05:12 | 5.0041 | Step 1: Facilities' tie-in | Open with Facilities: who makes the tie-in, the work order, time and cost (question 7) |
 | 2:05:23 | 5.0042 | Step 2: the line to the skid | Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen |
-| 2:06:08 | 5.0046 | Building side 3: exchanger, rotameter, check valve | Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter |
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
 | 2:06:52 | 5.0050 | Loop side 4: the manifold and three branches | Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling |
 | 2:07:02 | 5.0051 | The trip string: water faults stop the laser | Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor |
@@ -111,7 +109,7 @@ Files and folders the chapter's scripts name:
 | 2:10:00 | 5.0067 | The room's oxygen monitor | Open with EHS: the O₂ sensor's height for argon, its set point, who bump-tests it |
 | 2:10:12 | 5.0068 | What CB 154 may already have, and the cost | Open with EHS: what CB 154 already has (S3, S4, S20–S23, S27, S28) |
 
-## Panel values tagged estimate or gap (80)
+## Panel values tagged estimate or gap (79)
 
 Judgments, allowances and mock values (estimate), and values not known yet (gap). Reviewers: these are the numbers to challenge first.
 
@@ -169,7 +167,6 @@ Judgments, allowances and mock values (estimate), and values not known yet (gap)
 | 2:05:23 | 5.0042 | Pipe | 3/4 in. PEX, or copper if required | estimate |
 | 2:05:37 | 5.0043 | Base | HDPE or plywood board | estimate |
 | 2:05:56 | 5.0045 | Globe valve | 1/2 in. brass: caps the draw at 8 L/min | estimate |
-| 2:06:08 | 5.0046 | Plates | 304 (parts-loop.csv) or 316 (README)? | gap |
 | 2:06:08 | 5.0046 | Check valve | 3/4 in. brass spring check | estimate |
 | 2:06:17 | 5.0047 | Bulkheads | not confirmed with the tank | gap |
 | 2:06:27 | 5.0048 | Its range | not read: must reach 30 psi | gap |

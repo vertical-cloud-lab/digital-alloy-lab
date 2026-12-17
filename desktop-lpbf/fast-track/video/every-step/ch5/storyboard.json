@@ -2455,8 +2455,8 @@
     },
     {
      "k": "Plates",
-     "v": "304 (parts-loop.csv) or 316 (README)?",
-     "tag": "gap"
+     "v": "304 stainless, copper brazed",
+     "tag": "source"
     },
     {
      "k": "Rotameter",
@@ -2474,7 +2474,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter"
+   "gap": ""
   },
   {
    "id": "5.0047",

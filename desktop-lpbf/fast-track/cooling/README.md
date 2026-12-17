@@ -206,8 +206,10 @@ For an air-cooled laser, flow switch 1 is left out and its position jumpered at 
   for this loop without its manual.
 - **Change it yearly**, the cartridge every six months. Cover the clear filter housing, because light grows algae.
   Keep a DI cartridge on the shelf (W21) in case a laser's manual asks for DI.
-- **Building water** sees only the heat exchanger's 316 plates and copper braze, the brass valves and the PEX, all
-  ordinary chilled-water materials. Facilities may require copper instead of PEX, or a backflow preventer (question 8).
+- **Building water** sees only the heat exchanger's 304 stainless plates and copper braze (Duda's page for HX1240;
+  Duda makes 316 plates only in its double-wall and nickel-brazed units), the brass valves and the PEX, all ordinary
+  chilled-water materials. Facilities may require copper instead of PEX, or a backflow preventer (question 8), or set
+  a limit on what the water may touch (question 9).
 
 ### 2.7 Commissioning
 
