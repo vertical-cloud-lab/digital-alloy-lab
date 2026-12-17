@@ -33,6 +33,10 @@ TORMACH = 649.00     # Tormach passive probe 50355, in stock
 TC001 = 289.00       # TOPDON TC001 USB thermal camera
 LEPTON = 172.00      # FLIR Lepton 3.5 module (GroupGets)
 GTS_CTRATIO2M = 3950.00
+COVER = 3.00         # Cloudray WSX fused-silica protective window D25.4 x 4 mm, each
+LINE650 = 8.95       # Adafruit 1057 line laser diode, 5 mW 650 nm, in stock
+GE_WIN = 725.00      # Thorlabs WG91050-E3 germanium window, 25 mm, AR 7-12 um
+BRACKET, SHIP, LED = 20.0, 10.0, 20.0   # printed bracket, small-order shipping, 850 nm LED panel (estimates)
 EUR = dict(CTL2MH=760, ACCTLAP=90, CTR2MH=2650, ACCTAPMHPW1M=90, XI05M=2900, ACXI05MAPL=225, PI08M=3850)
 
 U = {
@@ -57,6 +61,9 @@ U = {
     "dm3d": "https://dm3dtech.com/additive-manufacturing-metal-3d-printing-technology/ (DMD: 'Closed loop feedback controller', 'Proprietary vision system', copper among materials, read 2026-12-17 04:26 UTC)",
     "scan": "https://www.micro-epsilon.com/2d-3d-measurement/laser-profile-scanners/scancontrol-25x0-29x0/?sLang=en (scanCONTROL, red or blue line, no price; web search 2026-12-17 04:26 UTC)",
     "model": "custom-ded/pareto/subsystems/monitoring/drift.py (out/drift.json)",
+    "cover": "https://www.cloudraylaser.com/products.json (Cloudray WSX fused-silica protective window D25.4 x 4 mm, $3.00 each, in stock, read 2026-12-17 04:42 UTC)",
+    "line": "https://www.adafruit.com/product/1057 (line laser diode 5 mW 650 nm, $8.95, in stock; Adafruit product API, read 2026-12-17 04:43 UTC)",
+    "ge": "https://www.thorlabs.com/thorproduct.cfm?partnumber=WG91050-E3 (germanium window 25 mm, AR 7-12 um, $725.00, available today, read 2026-12-17 04:41 UTC via lab Pi)",
 }
 
 
@@ -101,42 +108,42 @@ add(option_id="Q-NONE-SS", area="monitoring",
     safety_pass="yes", status="estimate (procedure only; function from drift.py)", source_url=U["model"] + " (law open_ss)", read_utc=T,
     notes="Free: with the wall top above the powder focus, a layer that grows too tall moves away from the focus and catches less powder, and one that grows too short catches more, so the standoff settles where capture times the at-focus height equals the step. It loses about 10 % of the capture and fails once heat build-up pushes the at-focus height below the step. Build hours: two calibration walls.")
 
-cam_parts = ARDUCAM + FESH0900 + NE20A
+cam_parts = ARDUCAM + FESH0900 + NE20A + 10 * COVER + BRACKET + SHIP   # camera, filters, 10 cover windows
 add(option_id="Q-CAMMAN", area="monitoring",
     label="BOM C09 camera moved onto the Z carriage (Arducam OV9281 global-shutter USB, 900 nm shortpass, ND 2): the operator reads the standoff off a reticle every 10 layers (M0 pause) and corrects Z and the step",
-    cost_low=r2(ARDUCAM + FESH0900 + 20), cost_expected=r2(cam_parts + 40), cost_high=r2(ARDUCAM * 1.5 + 2 * (FESH0900 + NE20A) + 100),
+    cost_low=r2(ARDUCAM + FESH0900 + COVER + BRACKET), cost_expected=r2(cam_parts), cost_high=r2(ARDUCAM * 1.5 + 2 * (FESH0900 + NE20A) + 20 * COVER + 100 + SHIP),
     lead_weeks_low=1, lead_weeks_expected=2, lead_weeks_high=4, build_hours=6, wall_kw=0.0,
     compat="monitoring=camera_side;mount=z_carriage",
     function_metrics=fm("manual10", measures="standoff (side image)", control="manual every 10 layers", rate_hz=100,
                         resolution_mm=0.05, integration_h=6, operator_min_per_80_layer_wall=12, cu_risk=0.15, env_risk=0.05,
                         quote_only=False, beam_gate="pass", cu_ded_published="none found"),
     safety_pass="yes", status="listing (camera via lab Pi, filters via lab Pi); estimate (mount, high)",
-    source_url="; ".join([U["arducam"], U["fesh"], U["ne20a"]]), read_utc="2026-12-17 04:26 UTC",
-    notes="Low: no ND (short exposure instead) and a $20 printed bracket (estimate). Expected: camera + FESH0900 + NE20A-A + $40 bracket and cover glass (estimate). High: 50 % duty on the camera, a spare filter set, a $100 machined mount (estimates). The camera sits inside the Class 1 box on the head, so nothing opens the enclosure; the FESH0900 rejects 920-1,500 nm at OD > 5 (Thorlabs' table), so it blocks the 1,080 nm scatter. 8 pauses of about 1.5 min on an 80-layer wall (estimate). Replaces C09 ($200, estimate).")
+    source_url="; ".join([U["arducam"], U["fesh"], U["ne20a"], U["cover"]]), read_utc="2026-12-17 04:42 UTC",
+    notes="Low: no ND (short exposure instead), one cover window and a $20 printed bracket (estimate). Expected: camera + FESH0900 + NE20A-A + ten $3.00 fused-silica cover windows (spatter side) + $20 bracket + $10 shipping (estimates). High: 50 % duty on the camera, a spare filter set, 20 covers, a $100 machined mount (estimates). The camera sits inside the Class 1 box on the head, so nothing opens the enclosure; the FESH0900 rejects 920-1,500 nm at OD > 5 (Thorlabs' table), so it blocks the 1,080 nm scatter. 8 pauses of about 1.5 min on an 80-layer wall (estimate). Replaces C09 ($200, estimate).")
 
 add(option_id="Q-CAMAUTO", area="monitoring",
-    label="Same camera with an 850 nm LED backlight: OpenCV reads the standoff every layer and LinuxCNC corrects Z and the step between layers (layer-wise closed loop)",
-    cost_low=r2(ARDUCAM + FESH0900 + 20 + 10), cost_expected=r2(cam_parts + 40 + 20), cost_high=r2(ARDUCAM * 1.5 + 2 * (FESH0900 + NE20A) + 100 + 40),
+    label="Same camera with an 850 nm LED backlight across the wall: OpenCV reads the standoff from the wall's silhouette after every layer and LinuxCNC corrects Z and the step before the next (layer-wise closed loop)",
+    cost_low=r2(ARDUCAM + FESH0900 + COVER + BRACKET + 10), cost_expected=r2(cam_parts + LED), cost_high=r2(ARDUCAM * 1.5 + 2 * (FESH0900 + NE20A) + 20 * COVER + 100 + SHIP + 40),
     lead_weeks_low=1, lead_weeks_expected=2, lead_weeks_high=4, build_hours=8, wall_kw=0.0,
     compat="monitoring=camera_side;mount=z_carriage",
     function_metrics=fm("camera1", measures="standoff (side image)", control="layer-wise Z offset and step", rate_hz=100,
-                        resolution_mm=0.05, integration_h=50, operator_min_per_80_layer_wall=0, cu_risk=0.15, env_risk=0.05,
+                        resolution_mm=0.05, integration_h=50, operator_min_per_80_layer_wall=0, cu_risk=0.1, env_risk=0.05,
                         quote_only=False, beam_gate="pass", cu_ded_published="none found"),
     safety_pass="yes", status="listing (camera, filters); estimate (mount, LED, high)",
-    source_url="; ".join([U["arducam"], U["fesh"], U["ne20a"]]), read_utc="2026-12-17 04:26 UTC",
-    notes="Q-CAMMAN plus an 850 nm LED ($10-40, estimate) so the cold wall top reads as an edge between layers. Integration 40-60 h (estimate): calibration target, OpenCV edge or pool-centroid finder, a userspace HAL component, and a G-code layer loop that reads the correction with M66 and applies it before the next layer. Starts as Q-CAMMAN on the first walls.")
+    source_url="; ".join([U["arducam"], U["fesh"], U["ne20a"], U["cover"]]), read_utc="2026-12-17 04:42 UTC",
+    notes="Q-CAMMAN plus an 850 nm LED panel ($10-40, estimate) on the far side of the wall, so the wall top reads as a silhouette edge against the nozzle tip: geometry, not copper's reflectance or emissivity. The FESH0900 passes 850 nm. Integration 40-60 h (estimate): calibration target, OpenCV edge or pool-centroid finder, a userspace HAL component, and a G-code layer loop that reads the correction with M66 and applies it before the next layer. Starts as Q-CAMMAN on the first walls.")
 
-mv = BFS + MVL25 + FESH0900 + NE20A
+mv = BFS + MVL25 + FESH0900 + NE20A + 10 * COVER + SHIP
 add(option_id="Q-MVSIDE", area="monitoring",
     label="Machine-vision side camera (Blackfly S 1.6 MP mono, 226 fps) with a 25 mm lens, 900 nm shortpass and ND 2: standoff within the layer, Z through LinuxCNC external offsets",
-    cost_low=r2(BASLER + MVL25 + FESH0900 + 40), cost_expected=r2(mv + 40 + 20), cost_high=r2(BFS + MVL25 + 2 * (FESH0900 + NE20A) + 150),
+    cost_low=r2(BASLER + MVL25 + FESH0900 + COVER + 40), cost_expected=r2(mv + 40 + LED), cost_high=r2(BFS + MVL25 + 2 * (FESH0900 + NE20A) + 20 * COVER + 150 + SHIP),
     lead_weeks_low=1, lead_weeks_expected=4, lead_weeks_high=19, build_hours=8, wall_kw=0.0,
     compat="monitoring=camera_side;mount=z_carriage",
     function_metrics=fm("mv_rt", measures="standoff (side image)", control="real-time Z offset", rate_hz=226,
                         resolution_mm=0.03, integration_h=80, cu_risk=0.15, env_risk=0.05, quote_only=False, beam_gate="pass",
                         cu_ded_published="none found"),
     safety_pass="yes", status="listing (camera, lens, filters); estimate (mount, LED)",
-    source_url="; ".join([U["bfs"], U["basler"], U["mvl"], U["fesh"], U["ne20a"]]), read_utc="2026-12-17 04:23 UTC",
+    source_url="; ".join([U["bfs"], U["basler"], U["mvl"], U["fesh"], U["ne20a"], U["cover"]]), read_utc="2026-12-17 04:23 UTC",
     notes="Low uses the Basler ace 2 at $359.00, which quotes about 19 weeks (the high lead). Integration 60-100 h (estimate): image processing at 100 Hz or more in a userspace component feeding axis.z.eoffset. The CS-mount camera needs a 5 mm C-mount spacer (estimate, in the mount allowance).")
 
 coax = BFS + 150 + FESH0900 + NE20A
