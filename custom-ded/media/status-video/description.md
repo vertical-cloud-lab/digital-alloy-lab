@@ -4,27 +4,27 @@ This is a preliminary cut, v2. It reflects the study as merged in PR 471 (issue 
 
 v2 replaces v1 (https://www.youtube.com/watch?v=cHQ6MMo9KQU), uploaded the same day. An independent check of v1 found no wrong numbers, but places where it left out what the study says: when to start building the DED, that starting it in parallel needs a third student, and the baseline's tight fiber bend. v2 adds them, and makes questions 3 and 7 answerable.
 
-The do-now steps are already open GitHub issues, so please add to those rather than starting new requests: power and Facilities https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512, the Mines and Utah trial https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/513, back reflection https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/514, and the six CAD children, issues 515, 516 and 518–521.
+The do-now steps are already open GitHub issues, so please add to those rather than starting new requests: power and Facilities https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512, the Mines and Utah trial https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/513, back reflection https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/514, and the six CAD children https://github.com/vertical-cloud-lab/digital-alloy-lab/issues?q=is%3Aissue+%22CAD+fidelity%22.
 
 We'd like your answers to seven questions. Please reply in a comment that starts with the question's number, for example "Q3: ...".
 
-Q1 (6:40): LPBF first, DED second: do you agree? If not, what would change the order?
-Q2 (6:49): Must the first DED print pure copper, or are CuNi and NAB enough to start? Pure copper makes it later and dearer.
-Q3 (6:57): Once Facilities prices both, which would you fund: a new 40 A circuit, or the panel on the atomizer's transformer, which never runs with the atomizer but has room for 1.5 kW?
-Q4 (7:11): Leave room for five powder feeders, as the study suggests, or stay with three?
-Q5 (7:18): What should the Mines and Utah trial settle first: laser power, preheat, feeder count or local shielding?
-Q6 (7:27): Seen back reflection off copper damage a laser or a head? Would a 3–6° tilt and a return photodiode have stopped it?
-Q7 (7:37): Which DED subsystem would you own: laser and fiber, head, feeders and gas, motion, enclosure, or lower bay? What would you buy, and what build?
+Q1 (6:41): LPBF first, DED second: do you agree? If not, what would change the order?
+Q2 (6:50): Must the first DED print pure copper, or are CuNi and NAB enough to start? Pure copper makes it later and dearer.
+Q3 (6:57): Once Facilities prices both, which would you fund: a new 40 A circuit, or the panel on the atomizer's transformer, interlocked so the DED never runs with the atomizer, with room for 1.5 kW?
+Q4 (7:12): Leave room for five powder feeders, as the study suggests, or stay with three?
+Q5 (7:19): What should the Mines and Utah trial settle first: laser power, preheat, feeder count or local shielding?
+Q6 (7:28): Seen back reflection off copper damage a laser or a head? Would a 3–6° tilt and a return photodiode have stopped it?
+Q7 (7:38): Which DED subsystem would you own: laser and fiber, head, feeders and gas, motion, enclosure, or lower bay? What would you buy, and what build?
 
 Chapters
 0:00 The question and the answer
 0:35 Why the LPBF goes first
 1:23 CuDED-1, the leading design
 3:28 What it prints, and safety
-4:29 Why the DED comes second, not never
+4:30 Why the DED comes second, not never
 5:16 The fast track
 5:52 What to do now
-6:40 Seven questions
+6:41 Seven questions
 
 Sources, in our public repository (the study as merged, PR 471):
 The answer, the design and every number's source: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/920f77c410b8/custom-ded/README.md
@@ -35,6 +35,6 @@ Fast track and Pareto study: https://github.com/vertical-cloud-lab/digital-alloy
 Safety: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/920f77c410b8/custom-ded/safety/README.md
 The animation: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/920f77c410b8/custom-ded/media/README.md (on its own, without narration: https://www.youtube.com/watch?v=fiUeDxkCFAE)
 Drafted next steps: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/920f77c410b8/custom-ded/pings/README.md
-Script, number check and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4f6d7f7e06a0/custom-ded/media/status-video/README.md
+Script, number check and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/540f1f1c87fa/custom-ded/media/status-video/README.md
 
 Narration: Kokoro TTS (voice af_heart). Charts: matplotlib. CAD: CadQuery. Animation: PyVista.
