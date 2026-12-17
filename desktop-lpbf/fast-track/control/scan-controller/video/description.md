@@ -6,15 +6,15 @@ Chapters
 0:00 What the board does
 0:40 Four isolated islands
 1:19 The layout, part by part
-4:18 What the simulations show
+4:17 What the simulations show
 7:14 The enclosure
 8:17 Interference in the cabinet
 9:13 Cost and next steps
 
 Sources, in our public repository:
-The board, its simulations and the enclosure (README): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/961b0ee94047/desktop-lpbf/fast-track/control/scan-controller/README.md
-The circuit, block by block: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/961b0ee94047/desktop-lpbf/fast-track/control/scan-controller/design/spec.md
-Script, scene list and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/961b0ee94047/desktop-lpbf/fast-track/control/scan-controller/video/README.md
+The board, its simulations and the enclosure (README): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2c577b80fb8/desktop-lpbf/fast-track/control/scan-controller/README.md
+The circuit, block by block: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2c577b80fb8/desktop-lpbf/fast-track/control/scan-controller/design/spec.md
+Script, scene list and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2c577b80fb8/desktop-lpbf/fast-track/control/scan-controller/video/README.md
 Questions and discussion: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/551
 
 Narration: Kokoro TTS (voice af_heart). Slides: matplotlib. Board renders: KiCad. Enclosure: CadQuery.

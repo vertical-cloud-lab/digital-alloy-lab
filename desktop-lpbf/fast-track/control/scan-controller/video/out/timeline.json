@@ -1,5 +1,5 @@
 {
- "seconds": 588.57,
+ "seconds": 595.4,
  "lead": 0.4,
  "tail": 0.6,
  "scenes": [
@@ -56,14 +56,14 @@
    "chapter": "The layout, part by part",
    "title": "Head: isolated RS-422 to the DB-25",
    "start": 113.133,
-   "seconds": 19.9,
+   "seconds": 23.5,
    "source": "/tmp/scv/slides/head.png"
   },
   {
    "id": "laser",
    "chapter": "The layout, part by part",
    "title": "Laser: 0-10 V, and a gate behind an opto",
-   "start": 133.033,
+   "start": 136.633,
    "seconds": 19.433,
    "source": "/tmp/scv/slides/laser.png"
   },
@@ -71,7 +71,7 @@
    "id": "field",
    "chapter": "The layout, part by part",
    "title": "Field: four status inputs, read only",
-   "start": 152.467,
+   "start": 156.067,
    "seconds": 15.933,
    "source": "/tmp/scv/slides/field.png"
   },
@@ -79,7 +79,7 @@
    "id": "logic",
    "chapter": "The layout, part by part",
    "title": "Logic: the Pico 2 and two watchdogs",
-   "start": 168.4,
+   "start": 172.0,
    "seconds": 19.167,
    "source": "/tmp/scv/slides/logic.png"
   },
@@ -87,15 +87,15 @@
    "id": "permit",
    "chapter": "The layout, part by part",
    "title": "The gate permit: logic only, no code",
-   "start": 187.567,
-   "seconds": 41.5,
+   "start": 191.167,
+   "seconds": 37.1,
    "source": "/tmp/scv/slides/permit.png"
   },
   {
    "id": "power",
    "chapter": "The layout, part by part",
    "title": "24 V in: fuse, diode, clamp, 100 V buck",
-   "start": 229.067,
+   "start": 228.267,
    "seconds": 16.733,
    "source": "/tmp/scv/slides/power.png"
   },
@@ -103,7 +103,7 @@
    "id": "tps",
    "chapter": "The layout, part by part",
    "title": "Test points and LEDs everywhere",
-   "start": 245.8,
+   "start": 245.0,
    "seconds": 12.333,
    "source": "/tmp/scv/slides/tps.png"
   },
@@ -111,7 +111,7 @@
    "id": "eye",
    "chapter": "What the simulations show",
    "title": "RS-422 over 5 m: the eye stays open",
-   "start": 258.133,
+   "start": 257.333,
    "seconds": 22.067,
    "source": "/tmp/scv/slides/eye.png"
   },
@@ -119,23 +119,23 @@
    "id": "aout",
    "chapter": "What the simulations show",
    "title": "0-10 V settles long before the laser follows",
-   "start": 280.2,
-   "seconds": 13.9,
+   "start": 279.4,
+   "seconds": 14.2,
    "source": "/tmp/scv/slides/aout.png"
   },
   {
    "id": "reset",
    "chapter": "What the simulations show",
-   "title": "Disarmed, the output nears 0 V in 1.1 \u00b5s",
-   "start": 294.1,
-   "seconds": 19.7,
+   "title": "Disarmed: below 1 V in 1.9 \u00b5s",
+   "start": 293.6,
+   "seconds": 19.633,
    "source": "/tmp/scv/slides/reset.png"
   },
   {
    "id": "watchdog",
    "chapter": "What the simulations show",
    "title": "Frames stop: gate low within 38 \u00b5s",
-   "start": 313.8,
+   "start": 313.233,
    "seconds": 20.233,
    "source": "/tmp/scv/slides/watchdog.png"
   },
@@ -143,7 +143,7 @@
    "id": "permit_sim",
    "chapter": "What the simulations show",
    "title": "Gate permit: one bug found, and fixed",
-   "start": 334.033,
+   "start": 333.467,
    "seconds": 11.8,
    "source": "/tmp/scv/slides/permit_sim.png"
   },
@@ -151,15 +151,15 @@
    "id": "surge",
    "chapter": "What the simulations show",
    "title": "24 V input: surges, and one weak spot",
-   "start": 345.833,
-   "seconds": 24.9,
+   "start": 345.267,
+   "seconds": 25.4,
    "source": "/tmp/scv/slides/surge.png"
   },
   {
    "id": "iso",
    "chapter": "What the simulations show",
    "title": "The isolated supplies hold, light or loaded",
-   "start": 370.733,
+   "start": 370.667,
    "seconds": 13.0,
    "source": "/tmp/scv/slides/iso.png"
   },
@@ -167,7 +167,7 @@
    "id": "si",
    "chapter": "What the simulations show",
    "title": "On the board: short traces, small crosstalk",
-   "start": 383.733,
+   "start": 383.667,
    "seconds": 20.1,
    "source": "/tmp/scv/slides/si.png"
   },
@@ -175,7 +175,7 @@
    "id": "thermal",
    "chapter": "What the simulations show",
    "title": "Heat: fine in room air, over at 44 \u00b0C full load",
-   "start": 403.833,
+   "start": 403.767,
    "seconds": 31.0,
    "source": "/tmp/scv/slides/thermal.png"
   },
@@ -183,7 +183,7 @@
    "id": "enc_options",
    "chapter": "The enclosure",
    "title": "Three enclosures, compared",
-   "start": 434.833,
+   "start": 434.767,
    "seconds": 13.3,
    "source": "/tmp/scv/slides/enc_options.png"
   },
@@ -191,7 +191,7 @@
    "id": "enc_se",
    "chapter": "The enclosure",
    "title": "Conductive filament barely shields",
-   "start": 448.133,
+   "start": 448.067,
    "seconds": 20.333,
    "source": "/tmp/scv/slides/enc_se.png"
   },
@@ -199,7 +199,7 @@
    "id": "enc_build",
    "chapter": "The enclosure",
    "title": "The choice: a die-cast aluminum box",
-   "start": 468.467,
+   "start": 468.4,
    "seconds": 18.4,
    "source": "/tmp/scv/clips/enc_build.mp4"
   },
@@ -207,7 +207,7 @@
    "id": "enc_cab",
    "chapter": "The enclosure",
    "title": "At P3: on the bench, where the PC stood",
-   "start": 486.867,
+   "start": 486.8,
    "seconds": 10.633,
    "source": "/tmp/scv/clips/enc_cab.mp4"
   },
@@ -215,7 +215,7 @@
    "id": "emi_map",
    "chapter": "Interference in the cabinet",
    "title": "Why P3: 32 to 130 times less mains field",
-   "start": 497.5,
+   "start": 497.433,
    "seconds": 20.767,
    "source": "/tmp/scv/slides/emi_map.png"
   },
@@ -223,7 +223,7 @@
    "id": "emi_cable",
    "chapter": "Interference in the cabinet",
    "title": "The scan head cable needs its braid",
-   "start": 518.267,
+   "start": 518.2,
    "seconds": 21.133,
    "source": "/tmp/scv/slides/emi_cable.png"
   },
@@ -231,24 +231,24 @@
    "id": "emi_reco",
    "chapter": "Interference in the cabinet",
    "title": "Where to put it, and how to wire it",
-   "start": 539.4,
+   "start": 539.333,
    "seconds": 13.7,
    "source": "/tmp/scv/slides/emi_reco.png"
   },
   {
    "id": "cost",
    "chapter": "Cost and next steps",
-   "title": "5 assembled boards, delivered: about $555",
-   "start": 553.1,
-   "seconds": 22.667,
+   "title": "5 assembled boards, delivered: about $553",
+   "start": 553.033,
+   "seconds": 22.433,
    "source": "/tmp/scv/slides/cost.png"
   },
   {
    "id": "next",
    "chapter": "Cost and next steps",
    "title": "Next: firmware, then the bench",
-   "start": 575.767,
-   "seconds": 12.8,
+   "start": 575.467,
+   "seconds": 19.933,
    "source": "/tmp/scv/slides/next.png"
   }
  ],
@@ -266,19 +266,19 @@
    "The layout, part by part"
   ],
   [
-   258.133,
+   257.333,
    "What the simulations show"
   ],
   [
-   434.833,
+   434.767,
    "The enclosure"
   ],
   [
-   497.5,
+   497.433,
    "Interference in the cabinet"
   ],
   [
-   553.1,
+   553.033,
    "Cost and next steps"
   ]
  ]

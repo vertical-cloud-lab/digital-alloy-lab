@@ -6,16 +6,18 @@ place of the RTC4 card and its Windows PC, its four isolated domains and the fai
 test points and LEDs), what the simulations show, the enclosure and its place in the cabinet, the interference
 picture, and what the board costs from JLC.
 
-**Status: uploaded, unlisted: <https://youtu.be/XVwDMyWYKVA>** (9:49, 31 scenes, 2026-12-17). Every number is
-read from the results at build time ([`results.py`](results.py)). The cut was built from commit `961b0ee9`, and the
-description's links are pinned to it. The captions ([`captions.en.srt`](captions.en.srt)) are in the repository,
-not yet on YouTube: the upload token can't add captions or playlist entries, so that needs YouTube Studio or the
-full-control token.
+**Status: uploaded, unlisted: <https://youtu.be/SeodDh1bAXo>** (9:55, 31 scenes, 2026-12-17). This is the second cut,
+made after the pinout review ([`../README.md`](../README.md#found-by-the-pinout-review-fixed-on-this-board)):
+the renders show the corrected board, the head scene says five transceivers are fitted, the closing scene says
+what the review found, and the prices are the re-priced ones. It also has the deck audit's re-run numbers (13.9 µs
+settling, below 1 V 1.9 µs after ARM drops, the surge at C1's 1 Ω ESR). Every number is read from the results at build
+time ([`results.py`](results.py)). The cut was built from commit `b2c577b8`, and the description's links are
+pinned to it. The captions ([`captions.en.srt`](captions.en.srt)) are in the repository, not yet on YouTube: the
+upload token can't add captions or playlist entries, so that needs YouTube Studio or the full-control token.
 
-**Made before the pinout review** (11:00-11:30 UTC the same day, [`../README.md`](../README.md#found-by-the-pinout-review-fixed-on-this-board)).
-The narration names no changed part, but three things in the cut are now out of date: it quotes $389 and $555 (now
-$388 and $553), it says six RS-422 transceivers (five are fitted; the Z driver isn't), and its renders show the three
-surge diodes (D2, D10, D11) the old way round. A rebuild with `build.py` picks all three up from the results.
+The first cut, <https://youtu.be/XVwDMyWYKVA> (9:49, built from `961b0ee9`), is superseded. It quoted $389 and
+$555, said six transceivers, showed the three surge diodes the old way round, and had the 0-10 V numbers from decks
+without C44 (12.9 µs, 1.1 µs). The upload token can't delete it; YouTube Studio can.
 
 ## What is simulated and what is an estimate
 

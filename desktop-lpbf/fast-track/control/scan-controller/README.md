@@ -35,12 +35,11 @@ buck's on-time resistor tied to 24 V. All five are fixed on the board
   sits on the bench where FT-1's PC tower stood (P3) and clashes with nothing in FT-1's model. It gives 52-53 dB at
   2 MHz against plane waves (model). The conductive-PLA box gives 9 dB, and the plastic DIN housing doesn't fit the
   board.
-- **Video:** [FT-1's scan controller board: layout, simulations and enclosure](https://youtu.be/XVwDMyWYKVA)
-  (9:49, unlisted, Kokoro narration). Chapters: 0:00 What the board does · 0:40 Four isolated islands · 1:19 The
-  layout, part by part · 4:18 What the simulations show · 7:14 The enclosure · 8:17 Interference in the cabinet ·
-  9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt). The video was made before
-  the pinout review: it quotes $389 and $555 (now $388 and $553), says six RS-422 transceivers (five are fitted now),
-  and its renders show the three surge diodes the old way round.
+- **Video:** [FT-1's scan controller board: layout, simulations and enclosure](https://youtu.be/SeodDh1bAXo)
+  (9:55, unlisted, Kokoro narration). Chapters: 0:00 What the board does · 0:40 Four isolated islands · 1:19 The
+  layout, part by part · 4:17 What the simulations show · 7:14 The enclosure · 8:17 Interference in the cabinet ·
+  9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt). This is the second cut, made
+  after the pinout review and the deck audit; the first (https://youtu.be/XVwDMyWYKVA) is superseded.
 - **Budget:** the board ($553) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
   as in issue 549's plan. Now is **$34,951 against the $35,000 cap, $49 of headroom** (`budget.py --check` passes).
   Issue 552's piston and hopper board (PR 554) is priced against the same headroom without this board ($148-217 net,

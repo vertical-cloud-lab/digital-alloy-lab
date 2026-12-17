@@ -1,6 +1,6 @@
 # Script: FT-1's scan controller board (issue 551)
 
-31 scenes, 1452 words, 0 numbers still marked TODO. Written by [`scenes.py`](scenes.py) from the results (`results.py`). Nothing has been built or measured: every number is simulated, a model, an estimate, a data-sheet value or a quote, and the slides say which.
+31 scenes, 1468 words, 0 numbers still marked TODO. Written by [`scenes.py`](scenes.py) from the results (`results.py`). Nothing has been built or measured: every number is simulated, a model, an estimate, a data-sheet value or a quote, and the slides say which.
 
 ## What the board does
 
@@ -58,7 +58,7 @@ Sources: `design/spec.md §8`; `sim/si/out/summary.json (barrier)`
 
 **7. Head: isolated RS-422 to the DB-25** (`head`, visual `board:HEAD`)
 
-Above the DB-25 is the head block. Two isolators carry the clock, sync and position lines across the gap. Six SP3485 transceivers drive the pairs, each with a surge diode at the connector. An isolated module and a 3.3 volt regulator power the block.
+Above the DB-25 is the head block. Two isolators carry the clock, sync and position lines across the gap. Five SP3485 transceivers drive and receive the pairs, each with a surge diode at the connector; a sixth spot, for a Z axis, stays empty. An isolated module and a 3.3 volt regulator power the block.
 
 Assets: `kicad/renders/top.png`
 
@@ -90,7 +90,7 @@ Sources: `design/spec.md §2, §3`
 
 **11. The gate permit: logic only, no code** (`permit`, visual `board:PERMIT`)
 
-Below the watchdogs is the gate-permit section: logic only, no code. P1 needs the oxygen analyzer's relay and an open sample valve; P2, the host program's heartbeat; P3, a dwell timer, drops the gate if it stays on past 100 milliseconds. A latch clears the moment any permit drops and sets only on RESET, and a final AND before the gate's optocoupler needs the gate request, the dwell window and the latch. The Pico can read the permit, never drive it. It protects the laser, the optics and the build; it isn't a safety function for people, and the safety relay and interlocks are separate. And the gate's polarity is fixed in hardware: no setting can invert it.
+Below the watchdogs is the gate-permit section: logic only, no code. P1 needs the oxygen analyzer's relay and an open sample valve; P2, the host program's heartbeat; P3, a dwell timer, drops the gate if it stays on past 100 milliseconds. A latch clears the moment any permit drops and sets only on RESET. The Pico can read the permit, never drive it. It protects the laser, the optics and the build; it isn't a safety function for people, and the safety relay and interlocks are separate. And the gate's polarity is fixed in hardware: no setting can invert it.
 
 Assets: `kicad/renders/top.png`
 
@@ -124,15 +124,15 @@ Sources: `sim/spice/out/rs422.json`
 
 **15. 0-10 V settles long before the laser follows** (`aout`, visual `plot`)
 
-The 0 to 10 volt output settles to within one 16-bit step in 12.9 microseconds, simulated. The laser itself takes about 100 microseconds to follow, by IPG's data.
+The 0 to 10 volt output settles to within one 16-bit step in 13.9 microseconds, simulated. The laser itself takes about 100 microseconds to follow, by IPG's data.
 
 Assets: `sim/spice/img/video/analog_steps.png`
 
 Sources: `sim/spice/out/analog.json`; `control/README.md §5`
 
-**16. Disarmed, the output nears 0 V in 1.1 µs** (`reset`, visual `plot`)
+**16. Disarmed: below 1 V in 1.9 µs** (`reset`, visual `plot`)
 
-When the board disarms, the clamp pulls the output below 0.1 volts in 1.1 microseconds and holds it near 26 millivolts, simulated. At the hot worst case it holds 104, just over 1 percent; a 10 kilohm resistor in place of 1 kilohm would bring that to 10.
+When the board disarms, the clamp pulls the output below 1 volt in 1.9 microseconds and holds it near 26 millivolts, simulated. At the hot worst case it holds 104 millivolts, just over 1 percent; a 10 kilohm resistor in place of 1 kilohm would bring that to 10.
 
 Assets: `sim/spice/img/video/analog_arm_drop.png`
 
@@ -156,7 +156,7 @@ Sources: `sim/spice/out/summary.json (gate_permit)`; `design/spec.md §3a`
 
 **19. 24 V input: surges, and one weak spot** (`surge`, visual `plot`)
 
-The 24 volt input. A 58 volt load dump passes without the surge diode conducting. A half-kilovolt surge blows the fuse, and the buck's input stays at or under 100 volts, its rating. A negative surge is the weak spot: 473 volts across the 100 volt reverse diode, so the simulation suggests a two-way surge diode and a 200 volt part.
+The 24 volt input. A 58 volt load dump passes without the surge diode conducting. A half-kilovolt surge blows the fuse, but first takes the buck's input as high as 99 volts, just under its rating. A negative surge is the weak spot: 473 volts across the 100 volt reverse diode, so the simulation suggests a two-way surge diode and a 200 volt part.
 
 Assets: `sim/spice/img/video/input24_surge.png`
 
@@ -248,9 +248,9 @@ Sources: `sim/fields/README.md`; `sim/fields/out/summary.json`
 
 ## Cost and next steps
 
-**30. 5 assembled boards, delivered: about $555** (`cost`, visual `cost`)
+**30. 5 assembled boards, delivered: about $553** (`cost`, visual `cost`)
 
-From JLC's site, read live: 5 bare boards cost $40.70. Five assembled boards with parts come to about $389, or $555 delivered with shipping and the 35 percent tariff, estimates from live reads. They arrive 7 to 10 working days after a paid order, also an estimate.
+From JLC's site, read live: 5 bare boards cost $40.70. Five assembled boards with parts come to about $388, or $553 delivered with shipping and the 35 percent tariff, estimates from live reads. They arrive 7 to 10 working days after a paid order, also an estimate.
 
 Assets: drawn in slides.py
 
@@ -258,8 +258,8 @@ Sources: `kicad/out/jlc_assembled.json`; `kicad/out/jlc_live.json`
 
 **31. Next: firmware, then the bench** (`next`, visual `bullets`)
 
-Next is the firmware from issue 549, then a bench test with the guide beam only and a scope on every test point. The files and the code behind this video are in issue 551.
+A second check of every chip's pins against its data sheet found five wiring faults, all fixed before ordering. Next is the firmware from issue 549, then a bench test with the guide beam only and a scope on every test point. The files and the code behind this video are in issue 551.
 
 Assets: drawn in slides.py
 
-Sources: `issue 549`; `issue 551`
+Sources: `issue 549`; `issue 551`; `README.md (found by the pinout review)`
