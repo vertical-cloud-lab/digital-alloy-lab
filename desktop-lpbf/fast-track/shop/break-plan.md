@@ -68,9 +68,9 @@ on issue 455 that evening.
     Sterling's card).
   - **Bench work on the bought pieces:** SendCutSend's CNC pieces and OSH Cut's from Tue Dec 22 to Wed Dec 23, and
     SendCutSend's sheet pieces from Mon Dec 28 to Wed Dec 30.
-  - **Dec 21, Dec 28 and Dec 29 now hold work that needs nothing new:** CB 154 prep and the safety paperwork the
-    approvals need (Audrey), and the Pi I/O node (Josh). The laser check-in goes on Wed Dec 30, the laser's middle
-    date.
+  - **Dec 21 and Dec 28 now hold work that needs nothing new:** CB 154 prep and the safety paperwork the approvals
+    need (Audrey). The Pi I/O node goes on Tue Dec 29 (Josh), when C2's Pi lands (Dec 30 at worst), and the laser
+    check-in on Wed Dec 30, the laser's middle date.
   - **S1's frame:** from Mon Jan 4 to Tue Jan 5, when the 80/20 lengths are in. The gas panel moves up to Jan 4 in its
     place.
   - **101 CTB's Dec 21 session needs its stock on Sterling's card.** Placed by the office on Friday, McMaster's tubes
@@ -80,9 +80,10 @@ on issue 455 that evening.
   - **First coupons move from about Tue Jan 26 to about Thu Feb 4.** The Zaber stages (M1d and M2, with C5's 48 V
     supply, about $6,000) are over the card's $3,500 limit, so they go on a requisition. It reaches Zaber about
     Thu Jan 14 (Mon Dec 28 at best), and the stages are in hand about Wed Jan 20 - Fri Jan 29. FT-1 waits for them.
-- **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4. At the expected
-  hours nothing else moves: first tracks still come about Thu Jan 14, and the Zaber stages still land Jan 20-29
-  ([scenarios](#scenarios)).
+- **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4, and so do the
+  bench work, the Pi I/O node and the laser check-in set for Dec 23-30 (OSH Cut's will-call pieces excepted). At the
+  expected hours no later assembly step moves: first tracks still come about Thu Jan 14, and the Zaber stages still
+  land Jan 20-29 ([scenarios](#scenarios)).
 - **If the requisition takes 3 weeks to reach Zaber** (15 office days, not 10), it gets there about Fri Jan 22. The
   stages then land as late as Fri Feb 5, and first coupons slip to about mid-February.
 - **Card candidates** ([`order-now.md` section 0a](order-now.md#0a-card-candidates)). The card is the only route that
@@ -133,8 +134,8 @@ on issue 455 that evening.
   - FT-0 in the box: Tue Jan 12;
   - purge and heat: Wed Jan 13.
 - **Earliest first tracks (FT-0): about Thu Jan 14. Earliest first coupons (FT-1): about Thu Feb 4.**
-  - Before the shops closed, the plan had Wed Jan 13 and Mon Jan 25. Before the ordering lag, it had Thu Jan 14 and
-    Tue Jan 26.
+  - Before the shops closed, the published plan had Wed Jan 13 and Mon Jan 25. Before the ordering lag, it had Thu Jan 14
+    and Tue Jan 26. (Scenario A re-runs the pre-closure plan with the lag and today's hours.)
   - Jan 14 is the earliest. S1's checks and S2's full power share Jan 11-13 with S2's box and FT-0, so at the
     expected hours Fri Jan 15 is more likely.
   - First tracks hold only if the LSO, EHS and Facilities clear their parts by about Jan 11-13. First coupons hold only
@@ -161,7 +162,8 @@ on issue 455 that evening.
   - bench work on the bought pieces;
   - the cabinet's rails (Dec 22) and its wiring;
   - the gas panel;
-  - CB 154 prep, the safety paperwork, the Pi I/O node and the laser check-in, which need nothing new;
+  - CB 154 prep and the safety paperwork, which need nothing new, then the Pi I/O node and the laser check-in as the
+    Pi and the laser land;
   - the 80/20 frame, when it lands (about Jan 4-5).
 - **Remote work:**
   - Brandon checks the order list and the buy-or-make table on Sat Dec 19 and the January CAM on Sun Dec 20, then each
@@ -316,8 +318,8 @@ this schedule:
     [tooling below](#101-ctb-on-mon-dec-21-if-the-favor-session-happens) can't be borrowed, for Fri Dec 18.
 - **Thu Dec 17, through ME Orders** (the office places them Fri Dec 18):
   - everything else in "order now" and "order soon": 74 rows, about $27,500;
-  - the outside-cut pieces at OSH Cut and SendCutSend (section 5): OSH Cut's ready Wed Dec 23, SendCutSend's in hand
-    Wed Dec 30;
+  - the outside-cut pieces at OSH Cut and SendCutSend (section 5): OSH Cut's ready about Wed Dec 23 (Mon Dec 28 at
+    worst), SendCutSend's in hand about Wed Dec 30 (Mon Jan 4 at worst);
   - **Xometry's six pieces on quote Q45-2968-7519** (MK-02a, MK-02b, MK-03, MK-04, MK-05 and MK-07), about $1,500 on
     the economy tier, in hand Tue Jan 5 (Mon Jan 4 on the card). Set MK-05's quantity to 10 before checkout. Section 5b
     gives each piece's price and date;
@@ -326,7 +328,7 @@ this schedule:
   - the 80/20 lengths, cut only, in hand about Jan 4-5.
 - **If the card isn't used,** SendCutSend's two CNC pieces go through ME Orders too. They then land Wed Dec 23 if the
   office places them by 1 pm Mountain on Friday (Mon Dec 28 if not). The day plan uses these dates.
-- **These can't arrive before Jan 6:**
+- **These may not be in hand by Jan 6:**
   - the Zaber stages (above), about Jan 20-29;
   - G10b, the cylinder stand. S22's wall brackets stand in until it comes;
   - MON1, the HQ camera (about Jan 7-11), and MON2's LED;
@@ -425,7 +427,7 @@ prices and dates, and the reason for its call.
     standard. Placed by the office on Friday, each is a working day later, so economy is in time either way.
   - The economy tier is made outside the US, so allow for customs.
   - The quote is in Sterling's Xometry account. MK-05's quantity ended at 1 on it, so set 10 before checkout. Xometry
-    showed each price as about 30 % off a list price with no code entered, so check the total at checkout.
+    showed every price as 30-43 % off a list price with no code entered, so check the total at checkout.
 - **MK-22b stays in the shop, whatever the price.** Its bore is cut to the collimator's measured diameter + 0.10, and
   the collimator comes with the laser.
 - **MK-19b and MK-21a are anodized black for stray light.** The plan counts them done at their last shop session and
@@ -564,10 +566,11 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 - **The 101 CTB session moves no assembly date, at any of the three hour levels.** At the expected hours FT-1's pieces
   finish a day sooner (Thu Jan 7), still well before the Zaber stages. It frees about 4 hours in January's first week
   (about 5 with MK-10a's lathe work), which is buffer if the shop runs long.
-- **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4. At the low and
-  expected hours nothing else moves: S1's optics stay Fri Jan 8 and purge and heat Wed Jan 13. At the high hours it also
-  moves the gas panel from Mon Jan 4 to Mon Jan 11 and FT-1's pieces from Mon Jan 11 to Thu Jan 14, still well before
-  the Zaber stages.
+- **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4, and so do the bench
+  work, the Pi I/O node and the laser check-in set for Dec 23-30 (OSH Cut's will-call pieces excepted). At the low and
+  expected hours no later assembly step moves: S1's optics stay Fri Jan 8 and purge and heat Wed Jan 13. At the high
+  hours it also moves the gas panel from Mon Jan 4 to Mon Jan 11 and FT-1's pieces from Mon Jan 11 to Thu Jan 14, still
+  well before the Zaber stages.
 - **Compared with the plan before the follow-up (A),** the closure moves S1's optics from Wed Jan 6 to Fri Jan 8, and
   purge and heat from Mon Jan 11 to Wed Jan 13. Every scenario here, A included, counts BYU's ordering lag.
 

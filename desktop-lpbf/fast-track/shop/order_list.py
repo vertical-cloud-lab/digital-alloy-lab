@@ -95,7 +95,7 @@ NOW = {
     "S19": "flagged on Dec 12; the agent is in stock today (the sold-out item was the dustpan)",
     "G1b": "1-2 weeks", "L8b": "Edmund: 'CONTACT US' (not stocked)", "M1d": "Zaber's holiday closures",
     "M2": "Zaber's holiday closures", "S17": "DENIOS: 'Ships In: On request'",
-    "C5": "Zaber's supply: order with M1d and M2", "E1": "'In Stock' (Dec 17) but no ship date shown; the box is cut on the VF-4 Jan 6",
+    "C5": "the 24 V supply through ME Orders; Zaber's 48 V supply goes on the Zaber requisition with M1d and M2", "E1": "'In Stock' (Dec 17) but no ship date shown; the box is cut on the VF-4 Jan 6",
     "H2": "AutomationDirect had 4 SL4848-VR-D on Dec 16 and 3 on Dec 17; H2, H2b and H5 need all 3", "H2b": "as H2", "H5": "as H2",
     "M1e": "one cordset: 0 at Digi-Key until Jan 18", "MON2": "MCWHL7 on lead time; SM1T2 3-4 weeks",
     "G10b": "60 business days: order now or use a stand-in",
@@ -731,7 +731,15 @@ def card_section(rows):
         if not mvs or c["saved"] <= 0:
             continue
         mv = "; ".join(f"the {m[0]} step's parts in {fmt(m[2])}, not {fmt(m[1])}" for m in mvs)
-        md.append(f"| {esc(c['vendor'])} (the whole Thursday order) | {', '.join(c['ids'])} | {money(c['usd'])} | "
+        ids_txt, usd_txt = ', '.join(c['ids']), money(c['usd'])
+        if c["vendor"] == "AutomationDirect":   # its lines sit in several rows: C6, C6b, and H2, H2b and H5's SOLOs
+            ad = [x for r in rows if r["group"] in ("now", "soon") for x in r["lines"]
+                  if x["vendor"].startswith("AutomationDirect")]
+            solo = next(float(x["unit_usd"]) for x in ad if x["vendor"] == "AutomationDirect" and "SL4848" in x["part_number"])
+            usd = sum(float(x["line_usd"] or 0) for x in ad if x["vendor"] == "AutomationDirect") + solo * sum(
+                1 for x in ad if x["vendor"] != "AutomationDirect" and "SL4848" in x["part_number"])
+            ids_txt, usd_txt = "C6's rail parts, C6b's rail, and the SOLO controllers of H2, H2b and H5", f"about {round500(usd)}"
+        md.append(f"| {esc(c['vendor'])} (the whole Thursday order) | {ids_txt} | {usd_txt} | "
                   f"its slowest row on the path in hand {fmt(c['me'])} | {fmt(c['card'])} | "
                   f"{c['saved']} day{'s' if c['saved'] > 1 else ''} sooner: {mv}"
                   f"{'' if c['under'] else '; over the $3,500 limit'} |")
@@ -803,7 +811,7 @@ def write_doc(rows, outside, live, T):
                 f"({money(sum(float(c['usd']) for c in cnc_scs))}): in hand {span(cnc_scs)} if the office places it by "
                 f"12:00 PM PT (1 pm Mountain) Friday, or Tue Dec 22 on the card by 1 pm Mountain Thursday.\n"
                 f"  - {', '.join(c['pid'] for c in cnc_xom)} from Xometry, quote Q45-2968-7519 (Dec 17): "
-                f"{money(sum(float(c['usd']) for c in cnc_xom))} on the cheapest tier, economy (made outside the US), "
+                f"about {round500(sum(float(c['usd']) for c in cnc_xom))} on the cheapest tier, economy (made outside the US), "
                 f"in hand about {span(cnc_xom)} through the office or a day sooner on the card, at the same price. Set "
                 f"MK-05's quantity to 10 on the quote before checkout.\n"
                 f"  - The shop keeps {', '.join(c['pid'] for c in cnc_keep)} for January.") if cnc else ""
@@ -896,13 +904,14 @@ rounds anything over $1,000 to the nearest $500.
 {cnc_line}
 - **Can't be in hand by Wed Jan 6, even if approved on Dec 17:**
 {late_lines}
+  - The 80/20 cut lengths, and the brackets that ship with them, are the slowest of S1's parts. Order them cut only,
+    and tap the ends by hand at the bench (no shop until Jan 6). The schedule assembles the bench and frame as the
+    parts land.
   - L8b's window (#29-606) and L9's dump (EKSMA): neither page gives a date. Ask both, or buy the in-stock
     alternatives in section 1a.
 - **In hand by Jan 6, but after the date the schedule first wants them** (marked late in sections 1 and 2; dates are
   the high end of the lead):
 {tight_lines}
-  - The 80/20 cut lengths are the slowest of these. Order them cut only, and tap the ends by hand at the bench (no
-    shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
   - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at about $2,000, plus $300-600 of freight.
   - The Zaber order is about {round500(zab_usd)}, over that limit, and BYU Purchasing says a request to raise the limit "will not
@@ -938,13 +947,14 @@ rounds anything over $1,000 to the nearest $500.
 3. **Use Sterling's card where it changes something** (section 0a). The card is the only route that skips the
    office's queue, and it has the same $3,500 per-transaction limit.
 4. **Everything else goes through ME Orders today: {len(me_rows)} rows, about {round500(sum(r['price'] for r in me_rows))}.**
-   That is sections 1 and 2, less the rows above. The office places them Friday (Thursday at best).
+   That is sections 1 and 2, less the quotes above and the card rows in 0a. The office places them Friday (Thursday at
+   best).
 
 ### 0a. Card candidates
 
 These are the orders on the path to first tracks, compared both ways. In-stock orders through ME Orders come a day
 later than on the card, or 3-5 days later across the Christmas weekend. That moves no assembly step much, because the
-steps wait for the 80/20, the box or the approvals. The card counts where a cut-off, a one-off, a price tier or the
+steps wait for the 80/20, the box or the approvals. The card counts where a cut-off, a one-off, scarce stock or the
 office's closure is involved.
 
 {card_section(rows)}
@@ -1045,8 +1055,9 @@ inside its 30-day guarantee.
 These are the pieces the shop plan (PR 466's recommended mix) sends out. Prices are the standard-lead quotes in
 `../../pareto/byu-built/make_buy.csv`. Approve them with the S1 parts on Dec 17; the office places them Friday, and
 the shops' clocks start then. OSH Cut is in Spanish Fork, and its will-call pickup saves the shipping days and skips
-350 EB. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed,
-so a Xometry order placed now arrives in January.
+350 EB. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed. Even so, on the Dec 17 re-quote
+(section 5b) its standard tier still has the six CNC pieces in by Dec 28, for about $2,500; the plan takes economy,
+in by Jan 4.
 
 {T['outside']}
 
@@ -1065,10 +1076,10 @@ The six pieces Xometry makes were quoted again at 01:46-01:54 UTC on Dec 17, thr
 [`../fab/out/xometry/results/10-dec17-requote.json`](../fab/out/xometry/results/10-dec17-requote.json)). For an order
 placed Dec 17, Xometry's own estimate is Jan 4 for its economy and domestic economy tiers and Dec 28 for standard. The
 table takes those dates, a working day later for the office's Friday order. The cheapest tier, economy, is in time
-either way: $1,334.81 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
-$2,031.44 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
+either way: about $1,500 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
+about $2,000 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
 ordered. Set MK-05's quantity to 10 before checkout: the quote ended at 1, though its prices at 10 were read. Xometry
-showed each price as about 30 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
+showed every price as 30-43 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
 check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 {cnc_table(cnc)}
@@ -1187,8 +1198,10 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - **Made to order** (SendCutSend, OSH Cut, Xometry): the vendor's clock starts when the office places the order.
     SendCutSend's cut-off is 12:00 PM PT (1 pm Mountain), so a Friday placement after that is Monday's batch.
 - **Need-by dates are the shop's, not the approvals'.**
-  - They are when the break plan could first use each state's parts: S1 on Mon Dec 28, S2 on Mon Jan 4, FT-0 on Thu
-    Jan 7 and FT-1 on Mon Jan 11.
+  - They are the earliest dates the break plan could use each state's parts: S1 on Mon Dec 28, S2 on Mon Jan 4, FT-0
+    on Thu Jan 7 and FT-1 on Mon Jan 11. S1's is kept from the plan before the shops closed, so the frame and bench go
+    up as soon as they land. The re-flowed plan puts S1's frame up on Tue Jan 5, so a row marked late against Dec 28
+    may still be in time for it.
   - The approvals (the LSO, EHS, and Facilities' circuit and tie-in) will likely set later dates for the laser work.
   - Ordering to the shop's dates keeps parts from being what holds the build up.
 - **Rows read only in part ({len(partial)}):** {", ".join(partial)}. The part not read is priced at `parts.csv`'s

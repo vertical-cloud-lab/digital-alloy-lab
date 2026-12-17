@@ -75,7 +75,7 @@ rounds anything over $1,000 to the nearest $500.
   (section 5). Another $150.19 waits on the feed-piston study (issue 422), MON5 and the T3 bed.
 - **CNC pieces bought outside, since the shops are closed Dec 18 - Jan 5** (section 5b):
   - MK-09c, MK-09g from SendCutSend ($627.36): in hand Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday, or Tue Dec 22 on the card by 1 pm Mountain Thursday.
-  - MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry, quote Q45-2968-7519 (Dec 17): $1,335 on the cheapest tier, economy (made outside the US), in hand about Jan 5 through the office or a day sooner on the card, at the same price. Set MK-05's quantity to 10 on the quote before checkout.
+  - MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 from Xometry, quote Q45-2968-7519 (Dec 17): about $1,500 on the cheapest tier, economy (made outside the US), in hand about Jan 5 through the office or a day sooner on the card, at the same price. Set MK-05's quantity to 10 on the quote before checkout.
   - The shop keeps MK-22b, MK-10a, MK-10c, MK-06a, MK-03s, MK-19b, MK-21a, MK-15c for January.
 - **Can't be in hand by Wed Jan 6, even if approved on Dec 17:**
   - **B10** (80/20 knee braces): in hand about Thu Jan 7 at the high end of the lead, against S1's Mon Dec 28.
@@ -97,6 +97,9 @@ rounds anything over $1,000 to the nearest $500.
   - **M1e** (the recoater chain's cordsets): in hand about Fri Jan 22 at the high end of the lead, against FT-1's Mon Jan 11. One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.
   - **M2** (the piston stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. As M1d.
   - Rows whose pages showed no lead time, or that have no part chosen yet (B3, L11, E1, S11, S25, G10, G2, G7, S17, S23), are assumed at 3-10 business days, so in hand Thu Jan 7 at worst. Choose the parts on Thursday and the dates firm up.
+  - The 80/20 cut lengths, and the brackets that ship with them, are the slowest of S1's parts. Order them cut only,
+    and tap the ends by hand at the bench (no shop until Jan 6). The schedule assembles the bench and frame as the
+    parts land.
   - L8b's window (#29-606) and L9's dump (EKSMA): neither page gives a date. Ask both, or buy the in-stock
     alternatives in section 1a.
 - **In hand by Jan 6, but after the date the schedule first wants them** (marked late in sections 1 and 2; dates are
@@ -104,8 +107,6 @@ rounds anything over $1,000 to the nearest $500.
   - S1 (Mon Dec 28): L5b (Tue Dec 29), B8 (Wed Dec 30), B7 (Mon Jan 4), L1 (Tue Jan 5), B1 (Wed Jan 6)
   - S2 (Mon Jan 4): L9 (Wed Jan 6)
   - FT-1 (Mon Jan 11): C5 (Wed Jan 6; the cabinet wiring wants it Tue Jan 5)
-  - The 80/20 cut lengths are the slowest of these. Order them cut only, and tap the ends by hand at the bench (no
-    shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
   - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at about $2,000, plus $300-600 of freight.
   - The Zaber order is about $6,000, over that limit, and BYU Purchasing says a request to raise the limit "will not
@@ -145,13 +146,14 @@ rounds anything over $1,000 to the nearest $500.
 3. **Use Sterling's card where it changes something** (section 0a). The card is the only route that skips the
    office's queue, and it has the same $3,500 per-transaction limit.
 4. **Everything else goes through ME Orders today: 74 rows, about $27,500.**
-   That is sections 1 and 2, less the rows above. The office places them Friday (Thursday at best).
+   That is sections 1 and 2, less the quotes above and the card rows in 0a. The office places them Friday (Thursday at
+   best).
 
 ### 0a. Card candidates
 
 These are the orders on the path to first tracks, compared both ways. In-stock orders through ME Orders come a day
 later than on the card, or 3-5 days later across the Christmas weekend. That moves no assembly step much, because the
-steps wait for the 80/20, the box or the approvals. The card counts where a cut-off, a one-off, a price tier or the
+steps wait for the 80/20, the box or the approvals. The card counts where a cut-off, a one-off, scarce stock or the
 office's closure is involved.
 
 | order | rows | price | through ME Orders (placed Fri Dec 18) | on Sterling's card (placed Thu Dec 17) | what the card changes |
@@ -159,7 +161,7 @@ office's closure is involved.
 | **SendCutSend CNC** | MK-09c, MK-09g | $627.36 | in hand Wed Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday; Mon Dec 28 after that | in hand Tue Dec 22, if paid by 1 pm Mountain Thursday | 1 day sooner, or 6 if the office misses Friday's cut-off. The S1 frame's brackets and gussets: bench work over the break |
 | **Xometry CNC** (quote Q45-2968-7519, Dec 17) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,335 | the cheapest tiers still in time: $1,335, in hand Tue Jan 5 | the cheapest tiers in time: $1,335, in hand Mon Jan 4 | A day sooner, at the same price: each piece's cheapest tier (economy, made outside the US; customs not counted) is in time either way. The quote is in Sterling's Xometry account with every callout set; set MK-05's quantity to 10 before checkout (the quote ended at 1) |
 | **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the earliest, after a 7:30 am start | in hand Fri Dec 18, if each tube's page says 'Delivers tomorrow' (neither was read) | The session can only happen with the card. Without it, skip the session: it moves no date |
-| AutomationDirect (the whole Thursday order) | C6 | $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
+| AutomationDirect (the whole Thursday order) | C6's rail parts, C6b's rail, and the SOLO controllers of H2, H2b and H5 | about $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
 | **The used one-offs and L9** (one seller each) | L1, L3, L4, L5b, L9, G5 | $5,524 in all; each under $3,500 | ME Orders can buy from OCO's own store (L1), a day later; for eBay, 'special purchasing requirements will apply' | on the card Thursday | Holds each one-off a day sooner (each can sell), with no eBay paperwork in the office's queue. L9 is decided by Tue Dec 22, when only the card can place it before Jan 4 |
 | **Anything approved after Fri Dec 18** (a missed part, L9's fallback, a broken tool) | - | under $3,500 each | placed Mon Jan 4 at the earliest | placed the day it is approved | About two weeks sooner: over the break the card is the only way to place a new order |
 
@@ -249,7 +251,7 @@ the date the schedule first needs the part.
 | MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg): mounted white L | ME Orders | [Thorlabs: MCWHL7 mounted LED](https://www.thorlabs.com/item/MCWHL7)<br>[Thorlabs: SM1T2](https://www.thorlabs.com/item/SM1T2)<br>+2 more | 2 | $1,654 | $252.63; 'Available / Lead Time' (not in stock)<br>$25.29; 'Available / In Stock Overseas' (3-4 weeks)<br>(more lines in the CSV) | 17-25 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Jan 19 - Fri Jan 29 | FT-0, Thu Jan 7 **late** | MCWHL7 on lead time; SM1T2 3-4 weeks |
 | S17 | Grounding and bonding: a retracting 10 ft cable with two FM-approved c | ME Orders: DENIOS: 'Ships In: On request' (McMaster's bonding reel, $295, ships in 1-3 days) | [DENIOS: M320076W retracting grounding and bonding cable, 10 ft](https://www.denios-us.com/retracting-grounding-bonding-cable-coil-10-foot-length-includes-2-fm-approved-hand-clamps-m320076w)<br>parts.csv: the rest of the row (not read today) | 1 | $222.12 (est.) | $107.00 'Excl. Tax'; 'Freight charges apply'; 'Ships In: On request'<br>not read today: parts.csv's estimate for the rest, $115.12 | not shown | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Thu Jan 7 (lead assumed) | FT-0, Thu Jan 7 | DENIOS: 'Ships In: On request' |
 | S19 | Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bro | ME Orders | [Safety Emporium: 09450 Ansul Met-L-X Class D powder, 50 lb pail](https://safetyemporium.com/09450)<br>[Safety Emporium: 09449 'For Use On Combustible Metals Only' sign](https://safetyemporium.com/09449)<br>+2 more | 1 | $750.91 | $484.25; 'Normal availability: 1-3 business days'; '$20 per container' freight<br>$21.00; 'Normal availability: 1-2 business days'<br>(more lines in the CSV) | 3-8 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 23 - Tue Jan 5 | FT-0, Thu Jan 7 | flagged on Dec 12; the agent is in stock today (the sold-out item was the dustpan) |
-| C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages),  | ME Orders | [Zaber: PS14S-48V37 (48 V 3.75 A supply)](https://www.zaber.com/products/accessories/PS14S-48V37)<br>[Digi-Key (marketplace: Icomtech): SDR-240-24](https://www.digikey.com/en/products/detail/icomtech-inc/SDR-240-24/18086485) | 1 | $321.00 | 'Price: $112'; 'Lead Time: 1-5 Days'; the holiday banner<br>$209.00; 'In-Stock: 174'; 'MARKETPLACE PRODUCT', 'Will ship in approximately 5 days from ICOMTECH INC.' (read through a page fetcher) | 5-9 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Wed Jan 6 | FT-1, Tue Jan 5 **late** | Zaber's supply: order with M1d and M2 |
+| C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages),  | ME Orders | [Zaber: PS14S-48V37 (48 V 3.75 A supply)](https://www.zaber.com/products/accessories/PS14S-48V37)<br>[Digi-Key (marketplace: Icomtech): SDR-240-24](https://www.digikey.com/en/products/detail/icomtech-inc/SDR-240-24/18086485) | 1 | $321.00 | 'Price: $112'; 'Lead Time: 1-5 Days'; the holiday banner<br>$209.00; 'In-Stock: 174'; 'MARKETPLACE PRODUCT', 'Will ship in approximately 5 days from ICOMTECH INC.' (read through a page fetcher) | 5-9 | Thu Dec 17 | Fri Dec 18 | Tue Dec 29 - Wed Jan 6 | FT-1, Tue Jan 5 **late** | the 24 V supply through ME Orders; Zaber's 48 V supply goes on the Zaber requisition with M1d and M2 |
 | G1b | Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulat | ME Orders | [Global Test Supply: Dwyer RMC-104 (40-400 SCFH)](https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air)<br>[Baker's Gas & Welding: Harris 25GX regulator, 3000540](https://bakersgas.com/products/harris-3000540) | 1 | $329.85 | Sale $180.54 (regular $200.60); 'Availability 1 to 2 Weeks'<br>Sale price $149.31 (regular $166.65); 'ADD TO CART'; no stock or lead shown | 6-12 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Wed Dec 30 - Mon Jan 11 | FT-1, Mon Jan 11 | 1-2 weeks |
 | H2b | Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Me | ME Orders | [TRC Electronics: Mean Well HRP-600-24](https://www.trcelectronics.com/products/mean-well-hrp-600-24)<br>[AutomationDirect + Digi-Key: SL4848-VR-D + D1D20](https://www.automationdirect.com/pn/SL4848-VR-D)<br>+1 more | 1 | $538.38 (est.) | $153.19; '143 in stock, ready to ship'<br>as H2: SL4848-VR-D '3 Available' on Dec 17 (4 on Dec 16), D1D20 'In-Stock: 1,265' on Dec 17<br>not read today: parts.csv's estimate for the rest, $148.83 | 2-4 (+ a line not shown) | Thu Dec 17 | Fri Dec 18 | Tue Dec 22 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 | as H2 |
 | H5 | Second heater zone (plate and well block controlled apart): SOLO SL484 | ME Orders | [AutomationDirect + Digi-Key: SL4848-VR-D + D1D20](https://www.automationdirect.com/pn/SL4848-VR-D) | 1 | $236.36 | as H2: SL4848-VR-D '3 Available' on Dec 17 (4 on Dec 16), D1D20 'In-Stock: 1,265' on Dec 17 | 1-4 | Thu Dec 17 | Fri Dec 18 | Mon Dec 21 - Mon Dec 28 (Jan 4 if 350 EB is closed) | FT-1, Mon Jan 11 | as H2 |
@@ -437,8 +439,9 @@ inside its 30-day guarantee.
 These are the pieces the shop plan (PR 466's recommended mix) sends out. Prices are the standard-lead quotes in
 `../../pareto/byu-built/make_buy.csv`. Approve them with the S1 parts on Dec 17; the office places them Friday, and
 the shops' clocks start then. OSH Cut is in Spanish Fork, and its will-call pickup saves the shipping days and skips
-350 EB. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed,
-so a Xometry order placed now arrives in January.
+350 EB. Xometry's holiday dates for CNC and sheet metal (order by 12/9) have passed. Even so, on the Dec 17 re-quote
+(section 5b) its standard tier still has the six CNC pieces in by Dec 28, for about $2,500; the plan takes economy,
+in by Jan 4.
 
 | piece | state | vendor | price | lead, bd | approve | placed | in hand by | waits on |
 |---|---|---|---|---|---|---|---|---|
@@ -490,10 +493,10 @@ The six pieces Xometry makes were quoted again at 01:46-01:54 UTC on Dec 17, thr
 [`../fab/out/xometry/results/10-dec17-requote.json`](../fab/out/xometry/results/10-dec17-requote.json)). For an order
 placed Dec 17, Xometry's own estimate is Jan 4 for its economy and domestic economy tiers and Dec 28 for standard. The
 table takes those dates, a working day later for the office's Friday order. The cheapest tier, economy, is in time
-either way: $1,334.81 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
-$2,031.44 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
+either way: about $1,500 for all six. It is made outside the US, so allow for customs; US-made domestic economy is
+about $2,000 with the same date. The quote is in Sterling's Xometry account with every callout set, and nothing was
 ordered. Set MK-05's quantity to 10 before checkout: the quote ended at 1, though its prices at 10 were read. Xometry
-showed each price as about 30 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
+showed every price as 30-43 % off a list price ("Save $82.04" on MK-02a's economy). No promo code was entered, so
 check the total at checkout. The other pieces keep their Dec 11 quotes.
 
 | piece | state | buy from | qty | price | approve | in hand through ME Orders (placed Fri Dec 18) | on the card (placed Thu Dec 17) | then, at the bench | why |
@@ -662,8 +665,10 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - **Made to order** (SendCutSend, OSH Cut, Xometry): the vendor's clock starts when the office places the order.
     SendCutSend's cut-off is 12:00 PM PT (1 pm Mountain), so a Friday placement after that is Monday's batch.
 - **Need-by dates are the shop's, not the approvals'.**
-  - They are when the break plan could first use each state's parts: S1 on Mon Dec 28, S2 on Mon Jan 4, FT-0 on Thu
-    Jan 7 and FT-1 on Mon Jan 11.
+  - They are the earliest dates the break plan could use each state's parts: S1 on Mon Dec 28, S2 on Mon Jan 4, FT-0
+    on Thu Jan 7 and FT-1 on Mon Jan 11. S1's is kept from the plan before the shops closed, so the frame and bench go
+    up as soon as they land. The re-flowed plan puts S1's frame up on Tue Jan 5, so a row marked late against Dec 28
+    may still be in time for it.
   - The approvals (the LSO, EHS, and Facilities' circuit and tie-in) will likely set later dates for the laser work.
   - Ordering to the shop's dates keeps parts from being what holds the build up.
 - **Rows read only in part (11):** B5, B7, C6, S1, B6, G3, H2, S17, S24, H2b, MON5. The part not read is priced at `parts.csv`'s
