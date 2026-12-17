@@ -8595,7 +8595,7 @@ steps:
   device: Cover-slide holder (MK-02d, MK-02e)
   tool: 3 mm hex key
   fasteners:
-    type: 'M4 x 40 socket head (ISO 4762), 18-8, over 3 DIN 125 washers (length open: MK-02e''s height)'
+    type: M4 x 40 socket head (ISO 4762), 18-8, over 3 DIN 125 washers (or a 2.5 mm spacer)
     count: 4
     tool: 3 mm hex key
     torque: '1.6 N·m (model: fasteners/torques.csv AL-M4-SH)'
