@@ -14,7 +14,11 @@ Then, with the video id it prints:
 The upload token (YOUTUBE_UPLOAD_TOKEN_PICKLE_B64) has the youtube.upload and youtube.readonly scopes only.
 YouTube's captions.insert asks for youtube.force-ssl, so the captions step is expected to be refused with it;
 the refusal is recorded, and the captions can be attached later with the full-control token (CLAUDE.md, "YouTube
-uploads") or in YouTube Studio. thumbnails.set accepts youtube.upload. Nothing here prints a token.
+uploads"), which only the YouTube-admin workflow has:
+
+    python custom-ded/media/status-video/publish.py captions cHQ6MMo9KQU --full
+
+or by hand in YouTube Studio (Subtitles, then upload captions.en.srt). thumbnails.set accepts youtube.upload. Nothing here prints a token.
 """
 
 import datetime as dt
@@ -54,9 +58,12 @@ def sha256(path):
     return h.hexdigest()
 
 
+ACCESS = "upload"   # "full" with --full: the full-control token, which only exists in the YouTube-admin workflow
+
+
 def service():
     import yt_service
-    return yt_service.get_youtube_service("upload")
+    return yt_service.get_youtube_service(ACCESS)
 
 
 def http_error(e):
@@ -135,8 +142,12 @@ def thumbnail(video_id):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in {"record", "captions", "thumbnail"}:
+    args = [a for a in sys.argv[1:] if a != "--full"]
+    if "--full" in sys.argv:
+        ACCESS = "full"
+    if len(args) != 2 or args[0] not in {"record", "captions", "thumbnail"}:
         raise SystemExit(__doc__)
-    if not os.environ.get("YOUTUBE_UPLOAD_TOKEN_PICKLE_B64"):
-        raise SystemExit("YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 is not set")
-    {"record": record, "captions": captions, "thumbnail": thumbnail}[sys.argv[1]](sys.argv[2])
+    var = "YOUTUBE_TOKEN_PICKLE_B64" if ACCESS == "full" else "YOUTUBE_UPLOAD_TOKEN_PICKLE_B64"
+    if not os.environ.get(var):
+        raise SystemExit(f"{var} is not set")
+    {"record": record, "captions": captions, "thumbnail": thumbnail}[args[0]](args[1])
