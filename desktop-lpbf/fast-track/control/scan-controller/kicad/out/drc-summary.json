@@ -1,0 +1,11 @@
+{
+ "errors": 0,
+ "by_type": {
+  "warning: silk_over_copper": 81,
+  "warning: silk_edge_clearance": 12
+ },
+ "unconnected": 0,
+ "schematic_parity": 0,
+ "kicad": "9.0.8",
+ "date": "2026-12-17T11:35:09+0000"
+}
