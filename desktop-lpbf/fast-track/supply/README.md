@@ -17,15 +17,36 @@ $500 in prose; the tables keep each page's own figure.
 |---|---|
 | this README | the choices and why; the receiving address (§8) and the storage plan (§9) |
 | [`powder-lot-record.md`](powder-lot-record.md) | FT-1's first lot record (powder-spec.md §8's form), filled in as far as the order allows |
-| [`bom-lines.csv`](bom-lines.csv) | this issue's parts as lines in the schema of PR 473's `bom-full/lines/*.csv`, for PR 473 to take in |
+| [`../bom-full/lines/monitoring-safety.csv`](../bom-full/lines/monitoring-safety.csv) | P2-P6 as BOM lines, in the sub-assembly "Powder and lab tools" (B0590-B0598); the gas rows are in `gas-water.csv` and `electrical.csv`. [`bom-lines.csv`](bom-lines.csv), written while PR 473 was open, is superseded by them |
+| [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv) | each new row's phase under the $35,000 cap (below) |
 | [`../parts.csv`](../parts.csv) | P2 (powder), P3 (vacuum oven), P4 (balance), P5 (sieve), P6 (blast cabinet); the gas rows are listed in the gas-monitoring README |
 | [`../shop/order_list.py`](../shop/order_list.py) → [`../shop/order-now.md`](../shop/order-now.md) | the new rows in the order list, their groups, and §6's stock part numbers |
+
+## Under the $35,000 cap (Dec 17)
+
+FT-1 has a hard $35,000 hardware cap, labor excluded (issue 544, [`../budget-35k/`](../budget-35k/README.md)), and the
+build powder has to be on the order list (Sterling's comment of Dec 17, 08:37 UTC). `check.py --cap` passes at
+$34,987, $13 under (model: `budget.py`).
+
+- **Now: the powder (P2),** $830 (source) and its hazmat freight, $100 (estimate). It is on the order list in "wait",
+  on one decision: where EHS lets 22 lb of aluminum powder be kept (§9.1).
+- **Its matching cut: G2b's header set and the second cylinder** ($680) go to `later`. FT-1's one cylinder will already
+  be a third in CB 154, beside the atomizer's two, pending EHS, so a fourth on a manifold waits for EHS anyway. Until
+  then a T3 build changes cylinders partway ([`../budget-35k/t3.md`](../budget-35k/t3.md#ehss-cylinder-rule)).
+- **Later:** the vacuum oven (P3), before reused powder is loaded or if the first coupons show hydrogen porosity. Until
+  then each build takes fresh powder from a sealed container.
+- **Checks of owned items, at $0 now:** the lab's balance (P4), the lab's 63 µm sieve (P5) and a BYU shop's
+  glass-bead cabinet (P6). If one fails its check, its price moves to `now`, and the $13 doesn't cover any of them.
+- **The stock** follows `bom-full`'s Speedy Metals rows, which the cap counts; McMaster's part numbers are the
+  fallback (§6, §7).
+- **Storage** uses the atomizer's powder storage (S21's own cabinet is `later`) and S22's wall bracket (the gas stand
+  G10b is `later`; §9).
 
 ## 0. Every gap this issue closes, and where
 
 | beat | gap in the video | what closes it | where |
 |---|---|---|---|
-| 1.0087, 1.0088 | most stock part numbers not chosen; the BOM and the order list name different vendors | a McMaster part number for every stock row; one vendor for the stock | §6, §7 |
+| 1.0087, 1.0088 | most stock part numbers not chosen; the BOM and the order list name different vendors | a part number for every stock row: Speedy Metals first, as the BOM has it, McMaster the fallback; one vendor for the stock | §6, §7 |
 | 1.0091 | the build powder isn't on any order list | P2: 10 kg of Carpenter PowderRange AlSi10Mg, 20-63 µm, from Additive Plus | §1, order list |
 | 1.0119 | no receiving address or storage plan | the address, by kind of shipment, and a storage plan for powder, cylinders and optics | §8, §9 |
 | 2.0096 | no blast cabinet for the substrate discs | P6, if 117 EB has none | §5 |
@@ -163,53 +184,57 @@ stand, $1,228.45, "Delivers Monday via freight" (source: McMaster, read 2026-12-
 
 The order list (`shop/order-now.md` §6) buys the stock for the pieces the shop keeps for January. When the video was
 made, 15 of its 20 rows had no part number (video beat 1.0087). Since the Dec 17 re-quote, Xometry and SendCutSend cut
-most of those pieces, so the table has 8 rows. These are the part numbers for all 8, from McMaster's pages (read
-2026-12-17T04:04-04:48Z; the cube on its own product page, the rest from McMaster's tables, with the plate's 6 × 12 in.
-size, 89155K194, opened to see that it ships: $131.09, "Delivers Friday"):
+most of those pieces, so the table has 8 rows. **Buy them from Speedy Metals, as `bom-full`'s rows have them:** the cap
+counts those prices, and McMaster's cost about $130 more for the seven bars (model: the two columns' sums; not like
+for like, since two Speedy rows also cover other blanks), more than the cap's $13 of headroom. McMaster's part numbers, read 2026-12-17T04:04-04:48Z (the cube on its own product page, the
+rest from McMaster's tables), are the fallback for a size that can't arrive in time:
 
-| piece | stock (fab/parts.py) | McMaster part | buy | price (source) | PR 473's BOM line it replaces |
-|---|---|---|---|---|---|
-| MK-22b | 6061 bar 3-1/2 × 3-1/2 in., sawn 40 long | **8975K571**, 6061-T6511 3-1/2 in. cube, ±0.024 in. | 1 | $82.33, "Delivers Friday" | Speedy p-2507, 2 in. |
-| MK-10a | 6061 round tube for Ø95.25 × ID 88.9, 108.9 long | **9056K51**, 6061-T6511 round tube 4 in. OD × 1/4 in. wall (ID 3-1/2 in.); turn the OD to 95.25 | 1/2 ft | $50.12 | Speedy p-4630, 5 in. |
-| MK-10c | 1-3/4 in. 6061 plate, 140 × 140 | **89155K974**, 6061-T651 plate 1-3/4 × 6 × 6 in., 0/+0.060 in. | 1 | $75.04 | Speedy p-2335, 6 in. |
-| MK-15c | 6061 bar for a 44.45 × 69.85 × 43 blank | **9008K51**, 6061-T6511 bar 1-3/4 × 1-3/4 in., sawn 70 long (the BOM's blank: the 43 fits the 44.45) | 1/2 ft | $31.68 | Speedy p-2501 (FT-1 share) |
-| MK-06a | seamless 304 tube 1/2 in. OD × 0.035 in. wall, 89 long | **89895K744**, seamless 304, 1/2 in. ±0.005 in. OD × 0.035 in. wall | 1 ft | $11.88 | Speedy pc-4469 |
-| MK-19b | 6061 round bar 2 in., 50 long each (2) | **8974K71**, 6061-T6511 rod 2 in. | 1/2 ft | $28.13 | Speedy p-2464 |
-| MK-21a | 6061 round bar 2-1/2 in., 50 long each (2) | **8974K77**, 6061-T6511 rod 2-1/2 in. | 1/2 ft | $46.75 | Speedy p-2467 (FT-0 share) |
-| MK-03s | Macor rod 5/16 in. × 6 in. | **8489K75** (unchanged, parts.csv H4) | 1 | $68.59 | - |
+| piece | stock (fab/parts.py) | Speedy Metals, cut to length (bom-full row, FT-1) | McMaster fallback | McMaster price (source) |
+|---|---|---|---|---|
+| MK-22b | 6061 bar 3-1/2 × 3-1/2 in., sawn 40 long | **p-2507**, 2 in., $22.70 (B0560) | 8975K571, 3-1/2 in. cube, ±0.024 in. | $82.33, "Delivers Friday" |
+| MK-10a | 6061 round tube for Ø95.25 × ID 88.9, 108.9 long | **p-4630**, 4 in. OD × 0.250 in. wall, 5 in., $22.45 (B0564); turn the OD to 95.25 | 9056K51, 4 in. OD × 1/4 in. wall, 1/2 ft | $50.12 |
+| MK-10c | 1-3/4 in. 6061 plate, 140 × 140 | **p-2335**, flat bar 1-3/4 × 5-1/2 in., 6 in., $62.88 (B0550) | 89155K974, plate 1-3/4 × 6 × 6 in., 0/+0.060 in. | $75.04 |
+| MK-15c | 6061 bar for a 44.45 × 69.85 × 43 blank | **p-2501**, 1-3/4 in. square, 13 in. with the other blanks, $36.79 (B0558) | 9008K51, 1-3/4 × 1-3/4 in., sawn 70 long, 1/2 ft | $31.68 |
+| MK-06a | seamless 304 tube 1/2 in. OD × 0.035 in. wall, 89 long | **pc-4469**, 11 in., $6.71 (B0565); measure the OD on arrival | 89895K744, seamless 304, 1/2 in. ±0.005 in. OD | $11.88 a foot |
+| MK-19b | 6061 round bar 2 in., 50 long each (2) | **p-2464**, 3 in., $9.24 (B0555): `later`, with the camera (MON1) | 8974K71, rod 2 in., 1/2 ft | $28.13 |
+| MK-21a | 6061 round bar 2-1/2 in., 50 long each (2) | **p-2467**, 7 in. with MK-29a's sleeve, $33.67 (B0556) | 8974K77, rod 2-1/2 in., 1/2 ft | $46.75 |
+| MK-03s | Macor rod 5/16 in. × 6 in. | - | **8489K75** (unchanged, parts.csv H4) | $68.59 |
 
-All 8 come to $394.52 (model: the sum of the table). Notes:
+From McMaster, all 8 would come to $394.52 (model: the sum of the column). Notes:
 
 - **MK-10a:** McMaster sells no 3-3/4 in. 6061 tube with a 1/8 in. wall; the only 3-3/4 in. one has a 3/4 in. wall
   (9056K47; source). The 4 in. × 1/4 in. tube has the bore already. Turning 3.2 mm off each side leaves the drawn
   3.18 mm wall, as PR 473's BOM planned with Speedy's 4 in. tube (model: (101.6 − 95.25) / 2).
 - **MK-15c:** the order list's 1-3/4 × 2-3/4 in. bar isn't stocked (McMaster's 1-3/4 in. thick bars come 1-3/4, 2 and
   4 in. wide; source). The BOM's square bar gives the same blank, so it is used here.
-- **MK-06a:** the rod runs through MK-07's two AS568-112 rod seals. Measure the tube's OD on arrival: below 12.65 mm the
-  seals' squeeze drops (estimate). If it does, use McMaster's tight-tolerance tube 9925N46 (its tolerance wasn't read)
-  or 9773T18 (1/8 hard, ±0.003 in., $29.44 a foot; source).
-- **MK-21a:** 1/2 ft covers the two light-port blocks. If MK-29a (the Ø25 set's sleeve, FT-1T3) is made in the shop
-  too, buy 1 ft ($68.57; source), as the BOM counts it.
-- The part numbers are written into `fab/parts.py` (`stock_pn`), so the shop's drawings, `fab/out/hours.csv` and the
-  order list's §6 carry them.
+- **MK-06a:** the rod runs through MK-07's two AS568-112 rod seals. Speedy's tube is the BOM's; its seamless or welded
+  make and its tolerance weren't read. Measure its OD on arrival: below 12.65 mm the seals' squeeze drops (estimate).
+  If it does, use McMaster's seamless 89895K744 (±0.005 in.) or its tight-tolerance 9773T18 (1/8 hard, ±0.003 in.,
+  $29.44 a foot; source).
+- **MK-21a:** Speedy's 7 in. covers the two light-port blocks and MK-29a (the Ø25 set's sleeve), as the BOM counts it.
+  From McMaster, 1/2 ft covers the blocks; with MK-29a, buy 1 ft ($68.57; source).
+- **MK-19b and MK-21a are made later,** with the camera and the lights (MON1, MON2; `../lean/README.md`: "Their blocks
+  (MK-19b, MK-21a) and rings (MK-19) come later"). MK-19b's bar is `later` too; MK-21a's stays, for MK-29a.
+- The part numbers are written into `fab/parts.py` (`stock_pn`: Speedy's, then McMaster's), so the shop's drawings,
+  `fab/out/hours.csv` and the order list's §6 carry them.
 
 ## 7. Where the BOM and the order list name different vendors
 
-PR 473's full BOM (still open) and the order list name different vendors for the same item in these places. Each row
-gets one vendor here:
+The full BOM (PR 473, merged Dec 17) and the order list named different vendors for the same item in these places.
+Each row gets one vendor here. Under the cap the BOM's vendor wins where its price is lower, since the cap counts the
+BOM:
 
 | what | BOM (PR 473) | order list | one vendor | why |
 |---|---|---|---|---|
-| the shop's stock (§6's 8 rows) | Speedy Metals, cut to length | McMaster | **McMaster** | delivers in a day or two, read Dec 16 ("Delivers tomorrow") and Dec 17 ("Delivers Friday"); the rest of the order list's McMaster lines go on the same order. Speedy quoted 2-3 business days to ship (F1t's line), then ground freight. `bom-lines.csv` has the 8 McMaster lines for PR 473 |
-| B7's anchor clips (3 × 3 × 3/8 in. A36 angle) | Speedy p-3961, 1 ft | not listed (only the Simpson anchors) | **McMaster 9017K88**, 1 ft, $24.23 | S1's bench is due Dec 28; McMaster is on the same order (source: McMaster's A36 angle table, 2026-12-17T04:53Z) |
-| B5's wall-tie angle (2 × 2 × 1/4 in. A36) | Speedy p-3947, 1 ft | not listed | **McMaster 9017K694**, 1 ft, $10.18 | as B7 |
-| G6 and S4, the two Macurco OX-6 (exhaust and room) | JMAC Supply | Kele | **Kele** | one Kele order for both; Kele showed "3 IN STOCK" at $747.45 on Dec 16 (source: the order list's read). PR 473's G6 note says Kele's search answered 404, but the order list read the product's own page |
+| the shop's stock (§6's 8 rows) | Speedy Metals, cut to length | McMaster | **Speedy Metals**, McMaster the fallback | the cap counts the BOM's Speedy prices, about $130 under McMaster's for the seven bars (§6). Speedy quoted 2-3 business days to ship (F1t's line), so it makes Jan 6; McMaster delivers in a day or two (read Dec 16, "Delivers tomorrow", and Dec 17, "Delivers Friday"), so a size needed for the Dec 21 session comes from McMaster on Sterling's card |
+| B7's anchor clips (3 × 3 × 3/8 in. A36 angle) | Speedy p-3961, 1 ft, $21.60 | not listed (only the Simpson anchors) | **Speedy p-3961**, on the stock's order; McMaster 9017K88 ($24.23) the fallback | the BOM's price is the cap's; S1's bench is due Dec 28 (source: McMaster's A36 angle table, 2026-12-17T04:53Z) |
+| B5's wall-tie angle (2 × 2 × 1/4 in. A36) | Speedy p-3947, 1 ft, $9.57 | not listed | **Speedy p-3947**; McMaster 9017K694 ($10.18) the fallback | as B7 |
+| G6 and S4, the two Macurco OX-6 (exhaust and room) | JMAC Supply | Kele | **Kele** (S4 now; G6 is `later`) | one Kele order for both; Kele showed "3 IN STOCK" at $747.45 on Dec 16 (source: the order list's read). PR 473's G6 note says Kele's search answered 404, but the order list read the product's own page |
 | sub-lines inside a row (screws from Bolt Depot, the Pi's SD card and camera cable from PiShop.us, Push-Lok hose from Parker, a barb from MSC, Swagelok's thread sealant) | as listed | rolled into the row | **both stand** | not a conflict: the BOM breaks a row into lines the order list doesn't list one by one. They need adding to the order list's rows when PR 473 merges |
 
 Left as they are, for other runs or for Sterling: B4's and G10's 6061 angles and plate (Speedy in the BOM, "(6061 angle
 stock)" with no part number in the order list), L1's seller (eBay in parts.csv, OCO's store in the order list), and
-the T3 gas parts (G2b, G3b: in the BOM's Ø40 build, waiting for the T3 bed in the order list; the T3 bed is Sterling's
-decision).
+the T3 gas parts (G3b is now bought; G2b is `later` under the cap, waiting for EHS).
 
 ## 8. The receiving address
 
@@ -223,8 +248,8 @@ BYU's rules (source: [`../shop/byu_orders.py`](../shop/byu_orders.py), from purc
 | what | ship to | then |
 |---|---|---|
 | **Parcels: most orders** | **Department of Mechanical Engineering, 350 Engineering Building (350 EB), Brigham Young University, Provo, UT 84602** (source: me.byu.edu's contact page). Put "Attn:" the person who placed the order and "for CB 154, desktop LPBF" on the address line | collected at 350 EB; stock and gauges to the shop (117 EB), everything else to CB 154 |
-| **Freight over 70 lb:** the laser (L1), the bench (B1), the gas stand (G10b), a glovebox (P1), a blast cabinet (P6) | **the ELLB freight dock, 2350 N. Freedom Blvd, Provo, UT** (source: pf.byu.edu, via `byu_orders.py`), with the same attention line | the dock delivers to the building (2 business days assumed: `byu_orders.py`); the laser stays crated until S1's bench is up |
-| **Argon cylinders** (G2, G2b) and the span-gas cylinder (G5b) | the gas supplier delivers to **CB 154** on the lab's existing account (cylinders); the span gas comes by carrier, as a parcel | straight to the cylinder restraints (§9.2) |
+| **Freight over 70 lb:** the laser (L1) and the bench (B1); the gas stand (G10b), a glovebox (P1) and a blast cabinet (P6) if they are bought later | **the ELLB freight dock, 2350 N. Freedom Blvd, Provo, UT** (source: pf.byu.edu, via `byu_orders.py`), with the same attention line | the dock delivers to the building (2 business days assumed: `byu_orders.py`); the laser stays crated until S1's bench is up |
+| **Argon cylinders** (G2 now; G2b `later`) and the span-gas cylinder (G5b, `later`) | the gas supplier delivers to **CB 154** on the lab's existing account (cylinders). FT-1's one cylinder is a third in CB 154, beside the atomizer's two, pending EHS (Sterling, Dec 17). The span gas comes by carrier, as a parcel | straight to the cylinder restraints (§9.2) |
 | **The powder** (P2: a hazmat parcel, aluminum powder UN 1309, class 4.1, or UN 1396, class 4.3; its SDS says which) | **ask EHS first** whether a hazmat parcel may come through Mail Services to 350 EB, or must go to CB 154 or a chemical receiving point (§9.1) | straight into the powder cabinet, unopened |
 
 - The ELLB's ZIP code isn't in the repo's sources: take it from ME Orders, who ship freight there.
@@ -238,9 +263,10 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 
 ### 9.1 Powder (P2, and any fines)
 
-- **Where:** in CB 154, in the S21 steel cabinet (double wall, 17 × 17 × 22 in., Uline H-2569M), away from water,
-  heat and the exits (source: parts.csv S21; the fast-track README §3.7). EHS names the place: whether the atomizer's
-  powder storage in CB 154 has room is unknown (source: S21's note).
+- **Where:** in CB 154, in the atomizer's powder storage, away from water, heat and the exits (source: budget-35k's S21
+  cut: S21's own steel cabinet, Uline H-2569M, is `later`, bought if EHS asks for one of the machine's own; its steel
+  cans are bought now). EHS names the place: whether the atomizer's storage has room for two 5 kg containers is
+  unknown (source: S21's note).
 - **How:**
   - in the supplier's sealed containers until the first use; then opened only in the glovebox, under argon;
   - each container bonded to ground when it is opened (S17);
@@ -258,8 +284,9 @@ lab, the lab's powder room); "estimate" marks a place that hasn't been agreed wi
 
 ### 9.2 Gas cylinders (G2, G2b, the bump-test S23, the span gas G5b)
 
-- **Where:** CB 154, upright on S22's two-cylinder wall brackets until the gas stand G10b is up. Justrite quotes 60
-  business days for G10b, so the brackets carry them through FT-1 (source: the order list).
+- **Where:** CB 154, upright on S22's wall bracket. The gas stand G10b is `later` under the cap (S22's bracket and two
+  wall rails stand in for it), and Justrite quotes 60 business days for it anyway (source: the order list). FT-1's one
+  cylinder is a third in the room, beside the atomizer's two, pending EHS (Sterling, Dec 17).
 - **How** (source: the fast-track README §3.7a, from BYU's lab safety program):
   - each cylinder strapped to the wall twice, at about 1/3 and 2/3 of its height;
   - caps on whenever a regulator is off;
