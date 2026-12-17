@@ -33,7 +33,7 @@ Two more geometries:
   two     (case pl_df2_two) a second chamber, flush, between the plate's far land and the pit: what the first
           chamber's surplus leaves on the second chamber's top on its way to the overflow (a two-sided layout).
   replicates (cases *_r2) the same strip with another slice of the fill column (0.2 mm deeper, tiled 0.27 mm over)
-          and another rough floor: run-to-run noise.
+          or another hopper pile, and another rough floor: run-to-run noise.
   land4   (case pl_df2_l4) the plate strip with FT-1's 4 mm land between the chamber and the plate instead of 0.5 mm:
           does the chamber's thin start on the plate go away when the heap has as far to travel as the hopper's?
 
@@ -105,6 +105,7 @@ CASES = {
     # second runs of the loose and tapped chambers: is the tapped chamber's denser layer more than run-to-run noise?
     "pl_df2_r2": dict(feed="piston", fill="loose", df=2.0, geom="plate", rep=2),
     "pt_df2_r2": dict(feed="piston", fill="tapped", df=2.0, geom="plate", rep=2),
+    "h_df2_r2": dict(feed="hopper", fill="loose", df=2.0, geom="plate", rep=2),
 }
 
 
@@ -159,7 +160,7 @@ def plate_bumps(x0, x1, seed=1):
     return np.array(pts)
 
 
-def hopper_pile(solid_m2, x_cord):
+def hopper_pile(solid_m2, x_cord, seeds=SEEDS):
     """PR 425's pile_local: a loose pile packed by random addition in front of the cord, with `solid_m2` of solid a
     unit width (drawn to the PSD until it holds that much)."""
     a = solid_m2 / 0.40                                        # its bulk section at ~0.40 solids (PR 355's heaps)
@@ -169,7 +170,7 @@ def hopper_pile(solid_m2, x_cord):
     x0p = max(x_front, 0.15e-3) + 0.03e-3
     vbar = dem.mean_volume(1.0)
     n = int(solid_m2 * W / vbar * 1.5) + 50
-    dd = dem.sample_diameters(n, 1.0, seed=SEEDS[0])           # drawn by number, in random order
+    dd = dem.sample_diameters(n, 1.0, seed=seeds[0])           # drawn by number, in random order
     k = int(np.searchsorted(np.cumsum(np.pi / 6 * dd ** 3) / W, solid_m2)) + 1
     dd = dd[:k]                                                 # a random prefix that holds the solid: an unbiased PSD
     z0 = 15e-6 + C_CORD
@@ -179,7 +180,7 @@ def hopper_pile(solid_m2, x_cord):
             return False
         return z - r > z0
 
-    pos, dia = dem.rsa_pack(inside, (0.02e-3, x0p + 2.2 * lp, 0.0, W, z0, z0 + 1.2 * h + 0.2e-3), dd, seed=SEEDS[1],
+    pos, dia = dem.rsa_pack(inside, (0.02e-3, x0p + 2.2 * lp, 0.0, W, z0, z0 + 1.2 * h + 0.2e-3), dd, seed=seeds[1],
                             tries=200, periodic_y=(0.0, W))
     p = pos.copy()
     p[:, 0] = x_cord + pos[:, 0]
@@ -321,7 +322,8 @@ def run_case(name):
         # the piston's nominal dose at this fill's packing, as a loose pile in front of the cord
         pc, rc_, info = chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"])
         solid = info["packing_core"] * delta * (g["x_c1"] - g["x_c0"])
-        p, dia, pinfo = hopper_pile(solid, x_start)
+        rep = c.get("rep", 1)                                   # a replicate: another pile and other bumps
+        p, dia, pinfo = hopper_pile(solid, x_start, seeds=(SEEDS[0] + 100 * (rep - 1), SEEDS[1] + 100 * (rep - 1)))
         rows += [(0, T_PILE, di, *pi) for pi, di in zip(p, dia)]
         meta.update(pinfo, chamber_packing=info["packing_core"], target_solid_mm2=solid * 1e6)
         settle = 0.020                                         # the loose pile falls <= 0.9 mm and settles
@@ -587,14 +589,15 @@ def figures(rows):
     # the feed's color (chamber blue, hopper orange, as in every figure here); dose factor 1 dashed
     cols = {"pl_df2": "#257de0", "pt_df2": "#00b894", "pv_df2": "#f2a600", "h_df2": "#f47230", "pl_df1": "#257de0",
             "h_df1": "#f47230", "pl_df2_two": "#ee7fac", "pl_df2_l4": "#257de0", "pl_df2_r2": "#257de0",
-            "pt_df2_r2": "#00b894"}
+            "pt_df2_r2": "#00b894", "h_df2_r2": "#f47230"}
     dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2)), "pl_df2_l4": (0, (1, 1.5))}   # land 4 mm dotted
     labels = {"pl_df2": "piston, loose fill, DF 2", "pt_df2": "piston, tapped fill, DF 2",
               "pv_df2": "piston, vibrated fill, DF 2", "h_df2": "hopper pile, same solid as DF 2",
               "pl_df1": "piston, loose fill, DF 1", "h_df1": "hopper pile, same solid as DF 1",
               "pl_df2_two": "piston, loose, DF 2, second chamber downstream",
               "pl_df2_l4": "piston, loose fill, DF 2, 4 mm land (FT-1's concept)",
-              "pl_df2_r2": "piston, loose fill, DF 2, second run", "pt_df2_r2": "piston, tapped fill, DF 2, second run"}
+              "pl_df2_r2": "piston, loose fill, DF 2, second run", "pt_df2_r2": "piston, tapped fill, DF 2, second run",
+              "h_df2_r2": "hopper pile, DF 2, second run"}
     fig, ax = plt.subplots(figsize=(10, 4.2))
     for name, r in rows.items():
         if "layer" not in r:
