@@ -34,3 +34,4 @@ utc,url,method,what,result
 2026-12-17 04:26 UTC,websearch: flexible welding enclosure argon purge tent price,websearch,"argon tent prices (HFT, CK Worldwide)",no price (quote only)
 2026-12-17 04:29 UTC,https://store.alicat.com/products/basis.js,curl,Alicat BASIS mass flow controller prices (Shopify JSON),ok
 2026-12-17 04:38 UTC,https://www.pureairemonitoring.com/oxygen-analyzer-0-1000ppm/,webfetch,"PureAire 99097 re-read: diffusion sensor in the chamber through a KF fitting, no sample pump; 4-20 mA, 2 relays; 99097 $5,260, 99119 $5,395; In stock",ok
+2026-12-17 05:12 UTC,https://www.mtixtl.com/vgb6,curl,MTI VGB-6-LD page HTML re-read for a stated lead time,no price (no lead time stated; lead stays an estimate)
