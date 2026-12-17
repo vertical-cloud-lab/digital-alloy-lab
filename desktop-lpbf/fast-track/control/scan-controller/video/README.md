@@ -6,8 +6,11 @@ place of the RTC4 card and its Windows PC, its four isolated domains and the fai
 test points and LEDs), what the simulations show, the enclosure and its place in the cabinet, the interference
 picture, and what the board costs from JLC.
 
-**Status: draft (phase 2).** Every scene has its picture and every number is read from the results at build time
-([`results.py`](results.py)); the final cut waits for the simulations' last re-runs.
+**Status: uploaded, unlisted: <https://youtu.be/XVwDMyWYKVA>** (9:49, 31 scenes, 2026-12-17). Every number is
+read from the results at build time ([`results.py`](results.py)). The cut was built from commit `961b0ee9`, and the
+description's links are pinned to it. The captions ([`captions.en.srt`](captions.en.srt)) are in the repository,
+not yet on YouTube: the upload token can't add captions or playlist entries, so that needs YouTube Studio or the
+full-control token.
 
 ## What is simulated and what is an estimate
 

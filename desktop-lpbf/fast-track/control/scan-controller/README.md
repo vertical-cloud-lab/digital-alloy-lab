@@ -31,8 +31,10 @@ The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected
   sits on the bench where FT-1's PC tower stood (P3) and clashes with nothing in FT-1's model. It gives 52-53 dB at
   2 MHz against plane waves (model). The conductive-PLA box gives 9 dB, and the plastic DIN housing doesn't fit the
   board.
-- **Video:** a narrated walk-through of the board, the simulations and the enclosure is being rendered from
-  [`video/`](video/); its link goes here when it is up.
+- **Video:** [FT-1's scan controller board: layout, simulations and enclosure](https://youtu.be/XVwDMyWYKVA)
+  (9:49, unlisted, Kokoro narration). Chapters: 0:00 What the board does · 0:40 Four isolated islands · 1:19 The
+  layout, part by part · 4:18 What the simulations show · 7:14 The enclosure · 8:17 Interference in the cabinet ·
+  9:13 Cost and next steps. Captions: [`video/captions.en.srt`](video/captions.en.srt).
 - **Budget:** the board ($555) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
   as in issue 549's plan. Now is **$34,953 against the $35,000 cap, $47 of headroom** (`budget.py --check` passes).
   Issue 552's piston and hopper board (PR 554) is priced against the same headroom without this board ($148-217 net,

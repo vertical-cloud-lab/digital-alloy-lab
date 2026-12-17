@@ -28,9 +28,9 @@
    "words": 39
   },
   "barrier": {
-   "wav": "/tmp/scv/narr/barrier_378c3c2fa544.wav",
-   "seconds": 7.531,
-   "words": 21
+   "wav": "/tmp/scv/narr/barrier_9ba9d6b8b854.wav",
+   "seconds": 16.064,
+   "words": 40
   },
   "head": {
    "wav": "/tmp/scv/narr/head_c073670e5e77.wav",
@@ -108,9 +108,9 @@
    "words": 46
   },
   "thermal": {
-   "wav": "/tmp/scv/narr/thermal_e026245186dc.wav",
-   "seconds": 28.666,
-   "words": 70
+   "wav": "/tmp/scv/narr/thermal_b462b6793090.wav",
+   "seconds": 30.01,
+   "words": 74
   },
   "enc_options": {
    "wav": "/tmp/scv/narr/enc_options_91a72bcd0521.wav",

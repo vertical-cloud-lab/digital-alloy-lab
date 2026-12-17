@@ -14,7 +14,8 @@ Why it wins:
   other option can do this.
 - **Shielding (model).**
   - Plane wave at 2 MHz, the XY2-100 clock: 53 dB with the lid on its six screws, 59 dB with a conductive gasket in
-    the lid.
+    the lid. The fields model in [`../sim/fields/`](../sim/fields/) leaves the connector cutouts open, with no hood,
+    and gives 52 and 58 dB; the hood is worth about 1 dB at this frequency.
   - Magnetic: 34 dB at 2 MHz and 32 dB at 20 kHz, but only 0.2 dB at 60 Hz, like any thin non-magnetic box.
   - At P3, magnetic pickup leaves every board net at least 88 dB under its threshold even with no box (simulated).
     What the box is for is the electric field of a fast burst on a nearby mains cord. It lifts the tightest net, the
