@@ -813,12 +813,26 @@ def main_hose_fixed(M):
     return pts, probs
 
 
-def main_hose_span(M, z=0.0):
+def gland_end(M, z=0.0):
+    """End of the plate gland's elbow, where the main hose meets the head, and the hose's direction there.
+    When the model has the coaxial head's module (coaxial_head.py, issue 516, PR 531) as M.CH, this uses its gland
+    (offset, riser and outlet angle), so the merged model needs no edit here; else the envelope gland's elbow."""
     h = M.head_z(z)
+    CH = getattr(M, "CH", None)
+    if CH is not None and hasattr(CH, "V"):
+        gx, gy = CH.V("gland_xy")
+        ga = math.radians(CH.V("gland_dir"))
+        p1 = np.array([M.V("head_x") + gx + 30 * math.cos(ga), M.V("head_y") + gy + 30 * math.sin(ga),
+                       h["plate0"] + CH.V("gland_riser") + 8])
+        return p1, np.array([-math.cos(ga), -math.sin(ga), 0.0])
+    return np.array([M.V("head_x") + 115, M.V("head_y"), h["plate0"] + 38]), np.array([-1.0, 0.0, 0.0])
+
+
+def main_hose_span(M, z=0.0):
     cx, cy, cz = LAY["clamp"]
-    p1 = np.array([M.V("head_x") + 115, M.V("head_y"), h["plate0"] + 38])   # end of the gland's elbow
+    p1, d1 = gland_end(M, z)
     K = LAY["hose_k"]
-    return M.hermite(np.array([cx, cy, cz]), (-K, 0, 0), p1, (-K, 0, 0), 160)
+    return M.hermite(np.array([cx, cy, cz]), (-K, 0, 0), p1, tuple(K * d1), 160)
 
 
 def main_hose_route(M, z=0.0):

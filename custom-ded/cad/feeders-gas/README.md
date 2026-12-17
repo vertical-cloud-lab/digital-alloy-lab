@@ -247,9 +247,12 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
 ## Open questions and hand-offs
 
 1. **Head (another child):** `model.head_parts()` builds the distributor ring, the four ring-to-jet hoses, the
-   gland-to-ring hose, the plate gland and its elbow with subsystem `feed`, and they are still D. They ride on the
-   head, so I left them to the head's reconstruction. The main hose ends at the elbow's side port, (head_x + 115,
-   head_y, plate0 + 38). If the gland moves, `feeders_gas.main_hose_span()` needs the new point.
+   gland-to-ring hose, the plate gland and its elbow with subsystem `feed`, and they are still D on this branch.
+   They ride on the head, so I left them to the head's reconstruction (PR 531 redraws them). The main hose ends at
+   the gland elbow's side port. `feeders_gas.gland_end()` reads the gland (offset, riser and outlet angle) from the
+   head's module when the model has it as `M.CH`, as PR 531 does, and otherwise uses this branch's envelope point,
+   (head_x + 115, head_y, plate0 + 38). So when the two branches meet, keep `hose_route`'s one-line delegation to
+   `FG.main_hose_route` and the hose follows the new gland with no further edit (item 10).
 2. **NTO feeder size and hopper bottom:** ask the seller (Shenzhen YC-Mech) for an outline drawing, the hopper
    bottom (cone or stirred flat) and the remote speed input. Then swap `CAB` in `feeders_gas.py` and re-run the
    checks. If the unit is taller than 1.25 m, it must start at X 1135 or more.
@@ -270,8 +273,26 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    feeders by analog needs 6. The Alicats' RS-232 would need none.
 8. **Not modeled:** the argon cylinder and its two-cylinder manifold (BOM G08), the panel's internal tubing, and
    the shield and purge lines from the panel into the chamber (they end at the head's and the chamber's ports).
+   In the merged model (item 10), the shield line would end at the +x push-in elbow on the head's window block
+   (PR 531's "Gas push-in fittings (2, window block)", 6 mm), which moves with Z like the main hose, and the purge
+   line at PR 529's "Ar diffuser plenums (2)" low on the chamber's back wall, which have no inlet drawn yet. Once
+   the plenums have one, the purge line can leave from the rotameter's top-rear outlet behind the panel.
    To draw the tubing, raise `GP["reg"]` by about 50 mm and `GP["shelves_v"]` with it, lay the main and purge
    valves flat on the 10 mm path along the bottom, and route as "Panel plumbing" says. Then add the fittings'
    contacts to `JOINTS_FG` and re-run the checks.
 9. **Purge rotameter range (BOM G02):** the RMC-104 reads 16-161 L/min of argon. If purges at 200 L/min are wanted,
    order the RMC-105-SSV (24-241 L/min, same body) instead. The low end then rises from 16 to 24 L/min.
+10. **Trial merge with the other five branches (local only, never pushed).** On 2026-12-17 at 06:15 UTC I merged
+    the heads of PRs 531 (coaxial head), 536 (motion and bed), 538 (lower bay), 529 (enclosure) and 534 (laser and
+    fiber) into this branch in a scratch worktree. Three conflicts, all mechanical:
+    - `checks.py`: each branch appends its own `JOINTS += ...` line at the same spot. Keep all of them.
+    - `model.py`, `hose_route`: keep this branch's one-line delegation (item 1). PR 531's `MIX_Z` and `HOSE_K` go
+      with it; nothing else uses them.
+    - `model.py`, `machine_parts`: PR 538 ends with `return LB.swap(...)` and PR 529 with `return ENC.swap(...)`.
+      Chain them: `ps = LB.swap(ps, sys.modules[__name__], state)`, then PR 529's return line.
+
+    The merged model (215 parts) built and passed `checks.py` in both variants. No clash involved this subsystem
+    in any build state. The one clash was between two enclosure parts, the laser-safety window frame and the glove
+    ports (36 mm³, state 7). The main hose, now ending at PR 531's gland, keeps its 110 mm minimum radius at the rail
+    bend. The span's own minimum radius is 283 mm or more, the hose clears the frame rails by 14.6 mm (14.1 on this
+    branch), and it is 666-685 mm long instead of 580-608.
