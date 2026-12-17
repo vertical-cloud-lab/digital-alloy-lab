@@ -1091,8 +1091,13 @@ the supervisor doesn't read SIGN_LIT.
 draft for review with EHS and the laser safety officer before the first aluminum build: receiving (P-01); the
 operating SOP, the service procedure and training records (P-06a to P-06c); the powder steps from filling the hopper to
 passivating fines, the disc's fitting and reuse limit, and an attendance rule (P-07a to P-07i); the HEPA change, the
-dust hazard analysis input and the incident plan (P-08a to P-08c). The questions only EHS or the LSO can answer are in
-[`procedures/questions-ehs-lso.md`](procedures/questions-ehs-lso.md).
+dust hazard analysis input and the incident plan (P-08a to P-08c). The LSO's e-mail of Dec 16 asked for four things,
+and each has its own draft: alignment (P-06d), alignment training and its records (P-06c's level L and the alignment
+log), the emission light and signs (P-06e), and lockout/tagout wherever maintenance has a shock hazard (P-06f). They are
+written for the `now` machine under the $35,000 cap (glove bag, one argon cylinder, the room's Class D, the lab's
+respirators and vacuum once checked), and their tools add nothing to the `now` total
+([`procedures/tools-and-supplies.csv`](procedures/tools-and-supplies.csv)). The questions only EHS or the LSO can
+answer are in [`procedures/questions-ehs-lso.md`](procedures/questions-ehs-lso.md).
 
 ### 3.8 Parts and cost
 
