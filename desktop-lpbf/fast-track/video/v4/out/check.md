@@ -4,7 +4,7 @@
 
 The full check below also lists the soft findings, which are open items rather than render failures:
 - **refit: 3**: a part taken off and put back so a tool can reach a screw (the take-off and refit steps are in the procedure)
-- **floats: 24**: nothing within 1 mm in the model: flagged on screen as an open item (what holds it up isn't drawn)
+- **floats: 18**: nothing within 1 mm in the model: flagged on screen as an open item (what holds it up isn't drawn)
 - **access: 19**: a hex key's axis blocked by a part already in place: each accepted with its reason in out/access_known.md, to be checked on the real parts
 
 ## refit: 3
@@ -13,22 +13,16 @@ The full check below also lists the soft findings, which are open items rather t
 - FT-1V-423 KF-25 bulkhead U-clamps P108102 with their #10 screws [28/6…: take off T-slot base and support rails [2/10] first
 - FT-1V-423 KF-25 bulkhead U-clamps P108102 with their #10 screws [32/6…: take off T-slot base and support rails [2/10] first
 
-## floats: 24
+## floats: 18
 
-- S1-284 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm
 - S1-285 Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4): nothing in place within 1.0 mm
+- S1-284 Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4): nothing in place within 1.0 mm
 - S1-305 hurrySCAN input mirror (in the block): nothing in place within 1.0 mm
-- S2-008 Cover-slide holder, Ø92 opening (MK-02): nothing in place within 1.0 mm
-- FT-0-040 FT-0 lead terminal bracket (MK-17): nothing in place within 1.0 mm
-- FT-0-067 Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2): nothing in place within 1.0 mm
-- FT-0-073 Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3): nothing in place within 1.0 mm
 - FT-0-100 Pi node: Raspberry Pi 5, MCC 134, MCC 128: nothing in place within 1.0 mm
 - FT-0-208 Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS): nothing in place within 1.0 mm
 - FT-0-226 Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): nothing in place within 1.0 mm
 - FT-0-233 Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.: nothing in place within 1.0 mm
 - FT-1-115 Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): nothing in place within 1.0 mm
-- FT-1V-259 Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2): nothing in place within 1.0 mm
-- FT-1V-266 Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3): nothing in place within 1.0 mm
 - FT-1V-282 FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake: nothing in place within 1.0 mm
 - FT-1V-328 Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS): nothing in place within 1.0 mm
 - FT-1V-336 Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): nothing in place within 1.0 mm

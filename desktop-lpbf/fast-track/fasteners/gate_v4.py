@@ -6,6 +6,8 @@ on since, so this runs the branch's own procedure4.check on v4's units instead o
 procedures: V4_REF's (before the schedule) and the patched one.
 
     python gate_v4.py            # writes out/render-gate.json; exit 1 if the patched procedure has a hard failure
+    python gate_v4.py --write-v4 # also v4's out/check.json, out/check.md and out/gate.json, as procedure4.py and
+                                 # check_procedure.py write them, for the patched procedure (then run procedure_md.py)
 
 v4's units must be in $FT_VIDEO/cache (default /tmp/ft-video4-v4). They are built from v4's own commit, which needs
 cadquery (about 2 min a stage):
@@ -37,7 +39,28 @@ HARD = ("order", "twice", "never", "line_ends", "access")
 SOFT = ("refit", "floats", "access")
 
 
-def main():
+def write_v4(ok, f):
+    """v4's check outputs for the patched procedure: out/check.json and out/check.md in procedure4.write()'s form (its
+    fastener counts against parts.csv come from the model alone, so they are kept), then the render gate's verdict on
+    top of check.md and out/gate.json (check_procedure.report())."""
+    import check_procedure as G
+    out = V4 / "out"
+    bom = json.load(open(out / "check.json"))["bom"]
+    (out / "check.json").write_text(json.dumps(dict(ok=ok, findings=f, bom=bom), indent=1))
+    md = ["# Procedure check: %s" % ("PASS" if ok else "FAIL"), ""]
+    for k, v in f.items():
+        md += ["## %s: %d" % (k, len(v)), ""] + ["- %s" % x for x in v[:80]] + \
+              (["- ... %d more" % (len(v) - 80)] if len(v) > 80 else []) + [""]
+    md += ["## Fastener counts against parts.csv", "", "| Row | Item | parts.csv | Model | Match |", "|---|---|---|---|---|"]
+    md += ["| %s | %s | %s | %s | %s |" % (b["row"], b["item"], b["parts_csv"], b["model"], b["match"]) for b in bom]
+    (out / "check.md").write_text("\n".join(md) + "\n")
+    known = set(json.load(open(out / "access_known.json")))
+    hard = {k: [x for x in f.get(k, []) if not (k == "access" and x in known)] for k in HARD}
+    G.report(not any(hard.values()), hard)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
     patched = yaml.safe_load(open(V4 / "procedure.yaml"))
     sig = patched["meta"]["model"]
     U.model_sig = lambda: sig                      # v4's model, not the branch's later CAD
@@ -55,6 +78,8 @@ def main():
         ok, f = P.check(doc["steps"], units)
         f.pop("_blocks", None)
         f.pop("_refit", None)
+        if name == "patched" and "--write-v4" in argv:
+            write_v4(ok, f)
         hard = {k: [x for x in f.get(k, []) if not (k == "access" and x in known)] for k in HARD}
         F[name] = {k: set(map(str, v)) for k, v in f.items() if isinstance(v, list)}
         out[name] = dict(procedure=ref, steps=len(doc["steps"]), gate="FAIL" if any(hard.values()) else "PASS",
