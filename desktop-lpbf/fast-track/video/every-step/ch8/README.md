@@ -110,7 +110,6 @@ window's argon sweep (not modeled, no CFD).
 
 ## Where the files disagree (8.0089)
 
-- The interlock chain proof test is daily in `control/README.md` §2.2 and monthly in `maintenance-plan.md`.
 - The purge to 1000 ppm takes 3.1 min in the gas CFD and 14.6 min in `ftctl`'s simulation
   (`fast-track/README.md`).
 - `causes.csv` (L2) still says a tilted polished plate could return 320-330 W. The back-reflection

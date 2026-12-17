@@ -700,7 +700,7 @@ def build_beats():
     sec("Scheduled service")
     beat("The schedule at a glance",
          f"The whole schedule: about {T_DAILY[0]} minutes a day, half an hour before each build, up to an hour "
-         f"after it, under an hour a week, and about two hours a month.",
+         f"after it, under an hour a week, and under two hours a month.",
          img("schedule.png"),
          [F("Daily", f"{T_DAILY[0]} min", "estimate"), F("Before a build", rng(*T_BEFORE, "min"), "estimate"),
           F("After a build", rng(*T_AFTER, "min"), "estimate"), F("Weekly", rng(*T_WEEKLY, "min"), "estimate"),
@@ -716,16 +716,15 @@ def build_beats():
           F("Guards against", "X2, G3, C1, G5, G1", "source"), F("Tools", "none"), F("Who", "one trained operator")],
          min_s=7)
     beat("Daily: shut down, and prove the chain",
-         "At the end of the day: laser keyed off, argon closed, powder in closed metal cans. The control "
-         "design also asks for a daily proof test of the interlock chain; the maintenance plan tests it "
-         "monthly.",
+         "At the end of the day: laser keyed off, argon closed, powder in closed metal cans. Before the day's "
+         "work, with the laser off, the interlock chain's proof test opens the E-stop, the key, the lid and the "
+         "beam tube one at a time. A stuck contact in a series chain shows only when its own device is opened.",
          lst("End of the day, and the chain proof test",
              [("Laser off and keyed off", "", ""), ("Argon closed at the cylinders", "", ""),
               ("Powder and waste in closed, labeled metal containers", "5 min", "estimate"),
-              ("Proof test: E-stop, key, lid, beam tube, one at a time", "daily?", "gap")]),
+              ("Proof test: E-stop, key, lid, beam tube, one at a time", "daily, 3–5 min", "estimate")]),
          [F("Time", "5 min", "estimate"), F("Proof test", "commission.chain_proof_test"),
-          F("Control README", "daily, laser off"), F("Maintenance plan", "monthly")],
-         gap="Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan")
+          F("Interval", "daily, laser off", "source"), F("Why daily", "control §2.2's contact model", "source")])
 
     sec("Every build: before")
     beat("Before each build: a fresh cover slide",
@@ -874,16 +873,14 @@ def build_beats():
           F("Polished, 10° toward axis", "217–225 W back", "model"), F("Melt pool, tilted sideways", "23 W back", "model"),
           F("Time", "30 min", "estimate"), F("Guards against", "O1, O3, L2", "source")])
     monthly = [("Bump-test the room O₂ monitor with its kit", "10 min", "estimate"),
-               ("Each interlock switch and the E-stop, guide laser only", "15 min", "estimate"),
                ("Slow leak test: closed box at +10 mbar for 10 min", "15 min", "estimate"),
                ("Heater leads: strain relief; each thermocouple vs a reference", "15 min", "estimate")]
-    beat("Monthly: O₂, interlocks, leaks, heater leads",
-         "Also monthly: bump-test the room oxygen monitor, test every interlock with the guide laser only, "
-         "hold the closed box at plus 10 millibar for ten minutes, and check the heater leads and "
-         "thermocouples.",
+    beat("Monthly: O₂, leaks, heater leads",
+         "Also monthly: bump-test the room oxygen monitor, hold the closed box at plus 10 millibar for ten "
+         "minutes, and check the heater leads and thermocouples. The interlocks are proved daily.",
          lst("Monthly, the rest", monthly),
          [F("Monthly total", f"about {T_MONTHLY[0]} min", "estimate"), F("Sessions a year", "12 monthly + 2 six-monthly", "estimate"),
-          F("Guards against", "G3, X2, L3, G4, P2", "source")],
+          F("Guards against", "G3, X2, G4, P2", "source")],
          gap="Not written yet: the monthly checks scripted in ftctl's commissioning module")
     beat("Every six months, and at a year",
          "Every six months, span-check the trace analyzer against a certified gas, and service the cooling. At "
@@ -1481,11 +1478,10 @@ def build_beats():
               ("The window's argon sweep: not modeled, no CFD", "", "gap")]),
          [F("Status", "gaps, shown on screen")], gap="Not written or designed yet: the list on the left", min_s=10)
     beat("Where the files disagree",
-         "A few files disagree: the interlock proof test is daily in one and monthly in another; the purge "
-         "takes three minutes or nearly fifteen; and the causes file keeps an older plate figure.",
+         "A few files disagree: the purge takes three minutes or nearly fifteen; and the causes file keeps an "
+         "older plate figure.",
          lst("To settle",
-             [("Chain proof test: control README daily, plan monthly", "", "gap"),
-              ("Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min", "", "model"),
+             [("Purge to 1000 ppm: CFD 3.1 min, ftctl simulation 14.6 min", "", "model"),
               ("Tilted polished plate: causes.csv 320–330 W, analysis 217–225 W", "", "model"),
               ("Safe stop drops the heaters; the study's hold keeps them on", "", "gap")]),
          [F("For", "the build team")], min_s=8)

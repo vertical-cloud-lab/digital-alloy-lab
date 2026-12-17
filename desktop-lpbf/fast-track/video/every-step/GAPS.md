@@ -295,7 +295,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | Time | Beat | Step | Gap |
 |---|---|---|---|
 | 3:01:06 | 8.0005 | This plan assumes the study's changes | Not adopted yet: the changes are proposals in desktop-lpbf/reliability/causes.csv |
-| 3:01:41 | 8.0008 | Daily: shut down, and prove the chain | Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan |
 | 3:02:14 | 8.0011 | Before each build: clear the piston gap | Not written yet: the stroke-current check in ftctl |
 | 3:02:37 | 8.0013 | Before each build: argon and cooling | Not in the design yet: pressure transducers on the argon manifold |
 | 3:03:03 | 8.0015 | Arming: what the supervisor checks | Not designed yet: an input per contact, so ftctl can name the open one |
@@ -303,7 +302,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 3:03:30 | 8.0017 | During the build: what stops it | Not written yet: the per-stroke current log and the camera check (the Pi's camera code) |
 | 3:04:05 | 8.0020 | Weekly, or every 10 builds | Not chosen yet: the HEPA element's rated final pressure drop, which sets the change |
 | 3:04:18 | 8.0021 | Monthly: laser power into the dump | Not set yet: how far the measured power may drift before the laser is suspect |
-| 3:04:43 | 8.0023 | Monthly: O₂, interlocks, leaks, heater leads | Not written yet: the monthly checks scripted in ftctl's commissioning module |
+| 3:04:43 | 8.0023 | Monthly: O₂, leaks, heater leads | Not written yet: the monthly checks scripted in ftctl's commissioning module |
 | 3:04:56 | 8.0024 | Every six months, and at a year | Not quoted: the certified span gas and the spare analyzer cell |
 | 3:05:21 | 8.0026 | The filter change: what the procedure must settle | Not written yet: the filter procedure, to be agreed with EHS before the first aluminum build |
 | 3:06:38 | 8.0032 | Today, a fault ends the build | Not written yet: hold and resume in ftctl (today SAFE_STOP → STOPPED, heaters off) |
