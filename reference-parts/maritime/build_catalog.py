@@ -97,6 +97,7 @@ def status_class(s):
     """Earliest status word in the field's first statement (so 'flown ... not planned for production' reads flown)."""
     s = (s or "").lower()
     rules = ((r"(?<![a-z])(?:installed|in service|at sea|fielded|in use aboard)", "in service"),
+             (r"(?<![a-z])(?:class[- ])?approved|(?<![a-z])type[- ]approv", "approved"),
              (r"flight[- ]spare", "tested"), (r"flight hardware delivered|delivered", "production"),
              (r"(?<![a-z])production", "production"), (r"(?<![a-z])(?:flown|flight)", "flown"),
              (r"(?<![a-z])(?:tested|qualified)", "tested"), (r"(?<![a-z])(?:certified|in service|serial)", "production"),
@@ -163,7 +164,7 @@ def main():
     # within each system: best geometry first (grade A..D), then strongest qualification (flown, production,
     # tested, development, not stated), then maker
     g_rank = {"A": 0, "B": 1, "C": 2, "D": 3}
-    s_rank = {"in service": 0, "flown": 0, "production": 1, "tested": 2, "development": 3, "not stated": 4}
+    s_rank = {"in service": 0, "flown": 0, "production": 1, "approved": 1, "tested": 2, "development": 3, "not stated": 4}
 
     def best_grade(r):
         rc = recons.get(r["slug"], [])

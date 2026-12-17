@@ -1,0 +1,167 @@
+slug: ramlab-damen-waampeller
+part: 'WAAMpeller: wire-arc printed NAB propeller for the Damen Stan Tug 1606 (RAMLAB, Promarin, Autodesk, Bureau
+  Veritas)'
+catalog_id: ramlab-damen-waampeller
+generated_utc: '2026-12-17T21:49:58Z'
+fidelity:
+  grade: C
+  reason: diameter, blade count and mass stated (S1); hub, bore and blade outline scaled from a face-on photo (S2);
+    sections, pitch and thickness are those of a ducted tug propeller.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), then machined and ground
+material: NAB (C95800)
+sources:
+  S1:
+    title: 'Metal-AM: World''s first metal additively manufactured ship propeller nears completion'
+    org: Metal AM magazine
+    date: 2017-09
+    url: https://www.metal-am.com/worlds-first-metal-additively-manufactured-ship-propeller-nears-completion/
+    license: copyrighted, cited only
+    used_for: 1,350 mm diameter, 400 kg, triple-bladed, Promarin design used on the Damen Stan Tug 1606, NAB, WAAM
+      at RAMLAB (page blocked the runner; text from a search summary)
+  S2:
+    title: 3D printed WAAMpeller verified
+    org: 3DPrint.com
+    date: 2017-11
+    url: https://3dprint.com/195791/3d-printed-waampeller-verified/
+    license: copyrighted, cited only
+    used_for: 'photo ''Mounting WAAMpeller at Damen'': the propeller face-on, held by a worker, used to scale the
+      hub, bore and blade outline'
+  S3:
+    title: Damen Shipyards Group develop first 3D printed ship propeller with RAMLAB
+    org: 3D Printing Industry
+    date: 2017-05
+    url: https://3dprintingindustry.com/news/damen-shipyards-group-develop-first-3d-printed-ship-propeller-ramlab-113433/
+    license: copyrighted, cited only
+    used_for: project start; the earlier figures (1,300 mm, about 180 kg) and the Stan Tug 1606 photo
+  S4:
+    title: First class-approved 3D printed ship's propeller unveiled
+    org: The Maritime Executive
+    date: 2017-11
+    url: https://www.maritime-executive.com/article/first-class-approved-3d-printed-ships-propeller-unveiled
+    license: copyrighted, cited only
+    used_for: Bureau Veritas approval; unveiling photo shows the propeller in its nozzle on the tug
+  S5:
+    title: The Wageningen Propeller Series (G. Kuiper)
+    org: MARIN
+    date: '1992'
+    url: https://www.marin.nl/en/publications/the-wageningen-propeller-series
+    license: copyrighted, cited only
+    used_for: chord and thickness conventions behind the blade sections (shape of its class)
+dimensions:
+  D:
+    value: 1350.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-5 mm
+  Z:
+    value: 3
+    unit: blades
+    source: 'S1 (stated: triple-bladed)'
+    uncertainty: exact
+  mass:
+    value: 400.0
+    unit: kg
+    source: S1 (stated)
+    uncertainty: +-10 %
+    note: 'the model weighs less (see Notes): the stated mass may include the as-printed machining stock'
+  hub_d:
+    value: 205.0
+    unit: mm
+    source: S2 photo, scaled from D (tip circle about 324 px = 1,350 mm; hub about 49 px)
+    uncertainty: +-25 mm
+  hub_len:
+    value: 260.0
+    unit: mm
+    source: 'est.: about 1.3 hub diameters, typical of a fixed-pitch tug propeller'
+    uncertainty: +-60 mm
+  bore_d:
+    value: 90.0
+    unit: mm
+    source: S2 photo, scaled (bore about 22 px); a taper bore in reality, drawn straight
+    uncertainty: +-20 mm
+  bar:
+    value: 0.65
+    unit: ''
+    source: 'est.: blade area ratio of a ducted tug propeller; matches the S2 outline (tip chord about 0.68 R)'
+    uncertainty: +-0.1
+  pitch_ratio:
+    value: 1.0
+    unit: ''
+    source: 'est.: typical P/D of a ducted tug propeller (Ka-type blade in a 19A nozzle)'
+    uncertainty: +-0.2
+  skew:
+    value: 8.0
+    unit: deg
+    source: 'est.: low skew, as on Ka-type ducted blades (S2 outline is nearly symmetric)'
+    uncertainty: +-8
+  t_root:
+    value: 60.0
+    unit: mm
+    source: 'est.: about 0.045 D at 0.2 R, the thick root of a ducted tug propeller (S5 conventions)'
+    uncertainty: +-15 mm
+  t_tip:
+    value: 9.0
+    unit: mm
+    source: 'est.: truncated Ka-type tip with a working edge in the nozzle'
+    uncertainty: +-4 mm
+plausible_features:
+- blade sections (flat face, circular-arc back), constant pitch P/D 1.0, low skew
+- Ka-type chord distribution (wide, truncated tip) fitted to the photo outline
+- straight bore drawn for the real taper bore and keyway
+pins_down:
+- 1,350 mm, three blades, about 400 kg, NAB, WAAM, Bureau Veritas approved, 2017 (S1, S4)
+- hub about 205 mm across with a bore about 90 mm, wide blade tips (S2 photo)
+still_guessed:
+- pitch distribution, rake, skew and section thickness
+- hub length and bore taper
+model:
+  bbox_mm:
+  - 426.874
+  - 1344.281
+  - 1273.912
+  volume_mm3: 27639505.4
+  valid_solid: true
+  mass_g_in_original_material: 211165.8
+  mass_g_in_AlSi10Mg: 73797.5
+  stl_triangles: 97598
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0258
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1344.28
+      - 1273.91
+      height_mm: 426.87
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0252
+      up_axis: x
+      footprint_dia_mm: 1421.7
+      height_mm: 426.87
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0146
+      up_axis: x
+      footprint_dia_mm: 1421.7
+      height_mm: 426.87
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0258
+  fine_features:
+  - 'smallest wall 0.232 mm at 0.0258 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0258x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ramlab-damen-waampeller.step
+  stl: ramlab-damen-waampeller.stl
+  render: render.png
+notes: The model weighs about 210 kg in NAB, about half the 400 kg in S1. Earlier reports gave about 180 kg for
+  the planned 1,300 mm propeller (S3); the 400 kg figure may be the printed blank before machining, or the hub may
+  be larger than it looks behind the lifting strap in S2's photo. Blade thickness was not inflated to match it.
+section_suggestion: a 100 x 45 mm tip-chord coupon from the outer blade at full thickness exceeds T3's 11 mm height;
+  print the whole propeller at 0.05x (68 mm) on D40, or a full-size 11 mm slice of the trailing edge

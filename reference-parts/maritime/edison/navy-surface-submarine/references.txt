@@ -1,0 +1,43 @@
+1. (gaggero2024reportofthe pages 42-44): S Gaggero. Report of the resistance & propulsion committee. Unknown journal, 2024.
+
+2. (ziołkowski2020possibleapplicationsof pages 13-16): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+3. (dyl2026theanalysisof pages 6-9): Tomasz Cyryl Dyl. The analysis of additive manufacturing parameters to evaluate the feasibility of using spare parts in the shipbuilding industry. Materials, 19(21):4631, Oct 2026. URL: https://doi.org/10.3390/ma19214631, doi:10.3390/ma19214631. This article has 0 citations.
+
+4. (godec2022applicationsofam pages 224-227): Damir Godec, Tomislav Breški, Miodrag Katalenić, Axel Nordin, Olaf Diegel, Per Kristav, Damien Motte, and Jože Tavčar. Applications of am. Springer Tracts in Additive Manufacturing, pages 149-229, Jan 2022. URL: https://doi.org/10.1007/978-3-031-05863-9\_6, doi:10.1007/978-3-031-05863-9\_6. This article has 12 citations.
+
+5. (tang2026applicationofadditive pages 7-9): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+6. (tang2026applicationofadditive pages 13-15): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+7. (tang2026applicationofadditive pages 15-16): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+8. (tang2026applicationofadditive pages 9-11): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+9. (lampros2026maritimeapplicationsas pages 1-2): Eleftherios Lampros and Anna D. Zervaki. Maritime applications as motivation for analytical calculation of thermal history in low-carbon mild steel waam cylinders. Metals, 16(2):192, Feb 2026. URL: https://doi.org/10.3390/met16020192, doi:10.3390/met16020192. This article has 3 citations.
+
+10. (strieby2024operationalizingmetaladditive pages 48-53): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+11. (strieby2024operationalizingmetaladditive pages 53-59): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+12. (tang2026applicationofadditive pages 19-20): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+13. (ziołkowski2020possibleapplicationsof pages 16-19): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+14. (tang2026applicationofadditive pages 16-18): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+15. (tang2026applicationofadditive pages 11-12): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+16. (dyl2026theanalysisof pages 4-6): Tomasz Cyryl Dyl. The analysis of additive manufacturing parameters to evaluate the feasibility of using spare parts in the shipbuilding industry. Materials, 19(21):4631, Oct 2026. URL: https://doi.org/10.3390/ma19214631, doi:10.3390/ma19214631. This article has 0 citations.
+
+17. (tang2026applicationofadditive pages 24-25): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+18. (ford2016makeorbuy pages 63-67): David N. Ford, Tom Housel, Sandra Hom, and Johnathan Mun. Make or buy: an analysis of the impacts of 3d printing operations, 3d laser scanning technology, and collaborative product lifecycle management on ship maintenance and modernization cost savings. Unknown journal, Mar 2015. URL: https://doi.org/10.21236/ad1016676, doi:10.21236/ad1016676.
+
+19. (patel2022metal3dprinting pages 2-4): Prachi Patel. Metal 3d printing is showing its mettle. ACS Central Science, 8:1231-1234, Sep 2022. URL: https://doi.org/10.1021/acscentsci.2c01030, doi:10.1021/acscentsci.2c01030. This article has 1 citations and is from a highest quality peer-reviewed journal.
+
+20. (ziołkowski2020possibleapplicationsof pages 19-21): Marcin Ziółkowski and Tomasz Dyl. Possible applications of additive manufacturing technologies in shipbuilding: a review. Machines, 8:84, Dec 2020. URL: https://doi.org/10.3390/machines8040084, doi:10.3390/machines8040084. This article has 174 citations.
+
+21. (tang2026applicationofadditive pages 20-22): Hangbin Tang, Zhenyun Ma, Haiwen Ge, Wei Hua, and Pengpeng Dong. Application of additive manufacturing technology in marine equipment: a review. Metals, 16:596, May 2026. URL: https://doi.org/10.3390/met16060596, doi:10.3390/met16060596. This article has 2 citations.
+
+22. (ford2016…theimpacts pages 60-63): D Ford, T Housel, J Mun, and S Hom. … the impacts of 3d printing operations, 3d laser scanning technology, and collaborative product lifecycle management on ship maintenance and modernization …. Unknown journal, 2016.

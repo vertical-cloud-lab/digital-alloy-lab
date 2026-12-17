@@ -35,6 +35,12 @@ B_SERIES_CHORD = [(0.2, 1.662), (0.3, 1.882), (0.4, 2.050), (0.5, 2.152), (0.6, 
                   (0.8, 1.970), (0.9, 1.582), (0.95, 1.274), (1.0, 0.0)]
 
 
+# Kaplan-type blade for ducted propellers (wide, truncated tip), same normalization as B_SERIES_CHORD: a shape
+# estimate for Ka-series-like blades (our numbers, not Kuiper's table), mean about 1.97 over 0.2-1.0 R
+KA_TYPE_CHORD = [(0.2, 1.55), (0.3, 1.70), (0.4, 1.83), (0.5, 1.95), (0.6, 2.05), (0.7, 2.13), (0.8, 2.18),
+                 (0.9, 2.20), (1.0, 2.10)]
+
+
 def _interp(table, x):
     for (x0, y0), (x1, y1) in zip(table, table[1:]):
         if x0 <= x <= x1:
@@ -42,8 +48,8 @@ def _interp(table, x):
     return table[0][1] if x < table[0][0] else table[-1][1]
 
 
-def _section_wire(r, c, t, phi, y_shift, x_shift, n=13):
-    """Planar blade section at height z = r (blade axis +Z, shaft axis X). Flat face plus circular-arc back of max
+def _section_wire(r, c, t, phi, y_shift, x_shift, n=13, wrap=True, z_plane=None):
+    """Blade section on the cylinder of radius r (blade axis +Z, shaft axis X). Flat face plus circular-arc back of max
     thickness t, chord c, pitch angle phi (rad) from the tangential (+Y) direction; shifted by y_shift (skew) and
     x_shift (rake). Returns a closed wire of two edges (back spline, face line)."""
     cu, su = math.cos(phi), math.sin(phi)
@@ -53,17 +59,27 @@ def _section_wire(r, c, t, phi, y_shift, x_shift, n=13):
         v = max(t * (1 - (2 * u / c) ** 2), 0.0)
         if i in (0, n - 1):
             v = 0.0
-        # chord along (y=cos phi, x=sin phi); thickness along the normal (y=-sin phi, x=cos phi)
+        # chord along (y=cos phi, x=sin phi); thickness along the normal (y=-sin phi, x=cos phi); y is arc length on
+        # the cylinder of radius r, so the section is wrapped onto it (a true cylindrical section)
         y = u * cu - v * su + y_shift
         x = u * su + v * cu + x_shift
-        pts_back.append(cq.Vector(x, y, r))
+        if wrap:
+            th = y / r
+            pts_back.append(cq.Vector(x, r * math.sin(th), r * math.cos(th)))
+        else:
+            pts_back.append(cq.Vector(x, y, z_plane if z_plane is not None else r))
     back = cq.Edge.makeSpline(pts_back)
-    face = cq.Edge.makeLine(pts_back[-1], pts_back[0])
+    # the face follows the cylinder too (a 3-point spline through the chord's midpoint on the cylinder)
+    if wrap:
+        mid = cq.Vector(x_shift, r * math.sin(y_shift / r), r * math.cos(y_shift / r))
+        face = cq.Edge.makeSpline([pts_back[-1], mid, pts_back[0]])
+    else:
+        face = cq.Edge.makeLine(pts_back[-1], pts_back[0])
     return cq.Wire.assembleEdges([back, face])
 
 
 def propeller(D, Z, hub_d, hub_len, pitch_ratio=1.0, bar=0.55, skew_deg=15.0, rake_deg=0.0, t_root=None,
-              t_tip=None, bore_d=None, hub_taper=0.85, r_tip_frac=0.985, stations=None):
+              t_tip=None, bore_d=None, hub_taper=0.85, r_tip_frac=0.985, stations=None, chord="b-series"):
     """Fixed-pitch propeller on the X axis. D diameter, Z blades, hub_d (max) and hub_len, pitch P/D, blade area
     ratio, skew (deg at the tip), rake (deg). Thickness t_root (at 0.2R) and t_tip default to B-series-like
     0.035 D and 0.004 D."""
@@ -77,7 +93,8 @@ def propeller(D, Z, hub_d, hub_len, pitch_ratio=1.0, bar=0.55, skew_deg=15.0, ra
     wires = []
     for s in stations:
         r = s * R
-        k = _interp(B_SERIES_CHORD, max(s, 0.2))
+        table = KA_TYPE_CHORD if chord == "ka" else B_SERIES_CHORD
+        k = _interp(table, max(s, 0.2))
         c = max(k * D * bar / Z, 0.22 * 2.187 * D * bar / Z)
         frac = (max(s, 0.2) - 0.2) / 0.8
         t = t_root + (t_tip - t_root) * frac
@@ -85,7 +102,17 @@ def propeller(D, Z, hub_d, hub_len, pitch_ratio=1.0, bar=0.55, skew_deg=15.0, ra
         skew = math.radians(skew_deg) * frac ** 2
         y_shift = r * skew
         x_shift = -math.tan(math.radians(rake_deg)) * (r - r_h)
-        wires.append(_section_wire(r, c, t, phi, y_shift, x_shift))
+        # wrapped sections in between; the root (inside the hub) and tip sections are planar so the loft's end caps
+        # are planar faces (OCC builds an invalid solid from non-planar caps); the tip plane sits where the tip
+        # chord's corners reach the tip radius, a flat-cut tip like a Ka blade's
+        if s == stations[0]:
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift, wrap=False))
+        elif s == stations[-1]:
+            half = c * math.cos(phi) / 2
+            z_tip = math.sqrt(max(r * r - half * half, (0.9 * r) ** 2))
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift, wrap=False, z_plane=z_tip))
+        else:
+            wires.append(_section_wire(r, c, t, phi, y_shift, x_shift))
     blade = cq.Solid.makeLoft(wires, False)
     hub = (cq.Workplane("YZ").workplane(offset=-hub_len / 2).circle(r_h)
            .workplane(offset=hub_len).circle(r_h * hub_taper).loft())
@@ -286,4 +313,92 @@ def y_strainer(L, pipe_od, wall, body_d, branch_len, branch_d, cap_d, cap_t, end
     s = s.cut(cq.Workplane("YZ").workplane(offset=-L / 2 - 1).circle(pipe_od / 2 - (0 if end == "socket" else wall * 0.0)).extrude(L + 2))
     s = s.cut(cq.Workplane("XY").sphere(body_d / 2 - wall))
     s = s.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(branch_d / 2, branch_len - cap_t, cq.Vector(0, 0, 0), d)))
+    return s
+
+
+def crane_hook(seat_d, h, b, shank_d, shank_len, tip_h=None, tip_b=None, n_sections=16):
+    """Single crane hook in the XZ plane, load line on the Z axis through the seat center (origin). seat_d is the
+    seat (bowl) diameter, h x b the largest body section (radial x lateral, at the bottom of the seat), shank_d and
+    shank_len the shank above the body. Body = loft of ellipses along a spline centerline (shank base, back, seat,
+    tip); the shank is a plain cylinder (thread, nut or swivel not drawn)."""
+    rc = seat_d / 2 + h / 2
+    tip_h = tip_h or 0.45 * h
+    tip_b = tip_b or 0.55 * b
+    zs = rc * 1.25
+    ctrl = [(0.0, zs), (-0.30 * rc, zs * 0.86), (-0.80 * rc, 0.52 * rc), (-rc, 0.0), (-0.71 * rc, -0.71 * rc),
+            (0.0, -rc), (0.71 * rc, -0.71 * rc), (rc, 0.0), (0.92 * rc, 0.42 * rc), (0.70 * rc, 0.74 * rc)]
+    spine = cq.Edge.makeSpline([cq.Vector(x, 0, z) for x, z in ctrl], tangents=[cq.Vector(0, 0, -1), cq.Vector(-0.6, 0, 0.8)])
+    # section size against the spine parameter: shank -> full body section over the seat -> tip
+    def size(u):
+        if u < 0.12:
+            f = u / 0.12
+            return (shank_d + (0.9 * h - shank_d) * f, shank_d + (0.92 * b - shank_d) * f)
+        if u < 0.65:
+            f = min((u - 0.12) / 0.35, 1.0)
+            return (0.9 * h + 0.1 * h * f, 0.92 * b + 0.08 * b * f)
+        f = (u - 0.65) / 0.35
+        return (h + (tip_h - h) * f, b + (tip_b - b) * f)
+    wires = []
+    prev = None
+    for k in range(n_sections):
+        u = k / (n_sections - 1)
+        pnt = spine.positionAt(u)
+        t = spine.tangentAt(u).normalized()
+        radial = cq.Vector(-t.z, 0, t.x)
+        if prev is not None and radial.dot(prev) < 0:
+            radial = radial * -1
+        prev = radial
+        sh, sb = size(u)
+        if k == 0 or abs(sh - sb) < 1.0:
+            wires.append(cq.Wire.makeCircle((sh + sb) / 4 if k else shank_d / 2, pnt, t))
+        elif sh >= sb:
+            wires.append(cq.Wire.makeEllipse(sh / 2, sb / 2, pnt, t, radial))
+        else:
+            wires.append(cq.Wire.makeEllipse(sb / 2, sh / 2, pnt, t, cq.Vector(0, 1, 0)))
+    body = cq.Workplane("XY").add(cq.Solid.makeLoft(wires, False))
+    # the shank overlaps into the neck by a fifth of its diameter (a coplanar joint at the loft's cap fails)
+    dz = 0.2 * shank_d
+    shank = cq.Workplane("XY").workplane(offset=zs - dz).circle(shank_d / 2 * 0.98).extrude(shank_len + dz)
+    out = body.union(shank)
+    if not out.solids().vals():
+        # OCC's boolean fails on some lofted hook bodies (it returns an empty compound); keep the two overlapping
+        # solids as one compound instead (the overlap is about 2 % of the volume)
+        out = cq.Workplane("XY").add(cq.Compound.makeCompound([body.val(), shank.val()]))
+    return out
+
+
+def weld_neck_flange(od, t, bc, n_bolts, hole_d, bore, hub_base_d, hub_len, neck_od, rf_d=None, rf_h=1.6):
+    """Weld-neck flange on the Z axis: flange disc (z 0..t), tapered hub to a neck of neck_od (pipe OD) at z = t +
+    hub_len, bore through; optional raised face on the z = 0 side."""
+    f = cq.Workplane("XY").circle(od / 2).extrude(t)
+    hub = cq.Workplane("XY").workplane(offset=t).circle(hub_base_d / 2).workplane(offset=hub_len).circle(neck_od / 2).loft()
+    s = f.union(hub)
+    if rf_d:
+        s = s.union(cq.Workplane("XY").circle(rf_d / 2).extrude(-rf_h))
+    pts = [(bc / 2 * math.cos(2 * math.pi * (i + 0.5) / n_bolts), bc / 2 * math.sin(2 * math.pi * (i + 0.5) / n_bolts))
+           for i in range(n_bolts)]
+    s = s.cut(cq.Workplane("XY").workplane(offset=-rf_h - 1).pushPoints(pts).circle(hole_d / 2).extrude(t + rf_h + 2))
+    s = s.cut(cq.Workplane("XY").workplane(offset=-rf_h - 1).circle(bore / 2).extrude(t + hub_len + rf_h + 2))
+    return s
+
+
+def block_with_ports(L, W, H, ports, holes=(), fillet=0.0):
+    """Rectangular manifold block centered on the origin (x: L, y: W, z: H). ports: list of
+    (face, u, v, d, depth) with face in {'+x','-x','+y','-y','+z','-z'} and (u, v) the port center in that face's
+    plane coordinates; holes: through holes (u, v, d) along z."""
+    s = cq.Workplane("XY").box(L, W, H)
+    if fillet:
+        s = s.edges("|Z").fillet(fillet)
+    planes = {"+x": ("YZ", L / 2, -1), "-x": ("YZ", -L / 2, 1), "+y": ("XZ", -W / 2, 1), "-y": ("XZ", W / 2, -1),
+              "+z": ("XY", H / 2, -1), "-z": ("XY", -H / 2, 1)}
+    for face, u, v, d, depth in ports:
+        pl, off, sgn = planes[face]
+        if face in ("+y", "-y"):
+            # XZ workplane normal is -Y, so offsets run the other way
+            wp = cq.Workplane("XZ").workplane(offset=off).center(u, v)
+        else:
+            wp = cq.Workplane(pl).workplane(offset=off).center(u, v)
+        s = s.cut(wp.circle(d / 2).extrude(sgn * depth))
+    for u, v, d in holes:
+        s = s.cut(cq.Workplane("XY").workplane(offset=-H / 2 - 1).center(u, v).circle(d / 2).extrude(H + 2))
     return s
