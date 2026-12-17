@@ -61,7 +61,7 @@ def cap_lines() -> list[str]:
     return [
         f"**Hardware cap: $35,000 now, labor excluded (issue 544).** The first working FT-1, with the Ø40 and T3 beds (three sub-size E8 bars), buys about "
         f"{r5(t['now_total'])} of hardware with tax and shipping where known (${t['now_total']:,.0f}). About "
-        f"{r5(t['later_hardware'])} more waits for a later budget: the monitoring, the Ø25 bed, the chilled-water "
+        f"{r5(t['later_hardware'])} more waits for a later budget: the monitoring, the chilled-water "
         f"loop, the Zaber upgrades and the safety items EHS hasn't asked for. BYU's own shop time stays outside the cap; bought services, such as an outside shop's EDM, count against it. "
         f"Each row's `phase` column in [`bom-full.csv`](bom-full.csv) says now or later; the plan is in "
         f"[`../budget-35k/README.md`](../budget-35k/README.md), and `check.py` fails if the now total passes $35,000.",
