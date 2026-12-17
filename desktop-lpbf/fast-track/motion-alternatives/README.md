@@ -85,6 +85,7 @@ fit checks for A and B come later today.
 | 2 | Thorlabs, Sterling's card | KMTS50E/M | $1,986.20 | not the PAA701 extension (in stock overseas, 3-4 weeks): put the KDC101 within the stage's 0.5 m cable |
 | 3 | Zaber | the requisition for both stages | | don't start it; don't add the X-VSR20A-E01 to step 1 or to a second Zaber card order |
 | 4 | Xometry, OSH Cut, SendCutSend | MK-07, MK-15a, MK-15b | as planned | MK-07 keeps both grooves: one O-ring for the Thorlabs bridge now, both for a Zaber piston later. MK-15a and MK-15b are the Zaber piston's bracket and riser |
+| 5 | Tameson, as in the lean plan | the recoater's M8 cordset (in M1e) | $19.82 | every option needs it. `shop/order-now.md` shows Digi-Key at 0 until Jan 18, which would land it about Jan 22 and set FT-1's date whichever stages are bought |
 
 **Next week:**
 
@@ -93,9 +94,6 @@ fit checks for A and B come later today.
 - **The junction box JB1, through ME Orders:** it puts 48 V on the recoater cordset's pins, since the X-VSR20A used to
   carry the recoater's power and data.
 - **The counter-spring** (about 8 N lifting the rod-end block, about $10-20), with the bridge pieces.
-- **Every option needs the recoater's M8 cordset (M1e).** `shop/order-now.md` shows Digi-Key at 0 until Jan 18,
-  which would land it about Jan 22. The lean plan buys it from Tameson ($19.82) instead. If it comes late, it sets
-  FT-1's date whichever stages are bought.
 
 All the rows, with links, are in [`orders-thursday.csv`](orders-thursday.csv). It also has two other sets:
 
