@@ -57,7 +57,8 @@ rounds anything over $1,000 to the nearest $500.
   - **Approve-by dates:** the dates after Thursday (Mon Jan 4) assume the office
     places orders again from Jan 4. Approving on Thursday costs nothing and removes that risk.
 - **Order now: 23 rows, about $21,500.**
-  - The five used one-offs (L1, L3, L4, L5b, G5), about $5,000 in all. All five are still listed today.
+  - The five used one-offs (L1, L3, L4, L5b, G5), about $5,000 in all. All five were still listed on Dec 16. None could be
+    read again on Dec 17 without the Pi, so check each one is still for sale as you pay.
     The execution plan (section 1.4) also buys a backup of each on day 0, which costs about $5,500 more (section 1a).
   - The eight rows flagged on Dec 11-13 (MON1, L9, S19, G1b, L8b, M1d, M2, S17).
   - Ten rows the Dec 16 reads added: C5, E1, H2, H2b, H5, M1e, MON2, G10b, S1 and MON4 (section 1 says why).
