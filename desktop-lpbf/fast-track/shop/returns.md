@@ -429,7 +429,8 @@ the package comes late):
 - **Live reads, Dec 17 (UTC):**
   - OCO's returns page and the M6860 page, through the lab Pi (headed Chrome over the CubXL Pi's tunnel, which exits
     through BYU's network), 09:00-09:01, and again at 09:44-09:46. OCO's site refused the runner itself (HTTP 429, a
-    Vercel check). OCO still showed the M6860 as "1 in stock · ready to ship" at 09:44.
+    Vercel check). OCO still showed the M6860 as "1 in stock · ready to ship" at 09:44, and again at 23:13 ($2,099.99,
+    "Used - Good Condition").
   - eBay's Money Back Guarantee and Business Equipment Purchase Protection pages, through the Pi, 08:51-08:52.
   - Cloudray, Reebelo, Edmund, EKSMA, University Wafer, Esco Optics, Zaber, TEYU, IPG, SCANLAB and Process Insights:
     08:49-08:55, page text fetched directly; every quote was checked against the fetched text.
@@ -456,6 +457,11 @@ the package comes late):
   sale, SCANLAB's return page, Edmund's terms and FAQ, TRC's terms of service, Digi-Key's terms, AutomationDirect's
   FAQ and shipping terms, JLCPCB's help pages and TEYU's product page. Global Industrial refused the Pi too (HTTP 403),
   so its line is still a search snippet.
+- **Resume run, 23:13-23:22 UTC:** eBay refused every route (HTTP 403, its "Something went wrong on our end" page, for
+  item, search and home pages alike) through the CubXL Pi and two other lab Pis, so the eBay lines here are still the
+  09:45-09:47 reads ([`out/live-reads-2026-12-17-pi-returns.csv`](out/live-reads-2026-12-17-pi-returns.csv) logs both
+  passes). Digi-Key's API refused the token request (HTTP 401, the repo's `scripts/vendor_api.py` too), so its
+  non-returnable (NCNR) flags weren't checked: look for "Non-Cancellable/Non-Returnable" in the Digi-Key cart.
 - **Not read:** JMAC Supply (every route refused, the Pi too), the Salt Lake Swagelok center's terms (no page), and
   BYU's card agreement (the page came back empty; a search engine's copy is used).
 - **Estimates:** every return-shipping figure above. The in-hand dates and the people are `order-now.md`'s and
