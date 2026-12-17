@@ -85,15 +85,15 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **$33,065** | |
+| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **$32,945** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,262; ME Orders and POs are exempt) | $541 | |
-| **Now, total against the $35,000 cap** | **$34,017** | |
-| Headroom under the cap | $983 | |
-| Now, if tax were charged on everything | $35,939 | |
-| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,805** | |
+| **Now, total against the $35,000 cap** | **$33,897** | |
+| Headroom under the cap | $1,103 | |
+| Now, if tax were charged on everything | $35,810 | |
+| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$25,925** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $5,675 | |
-| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $21,714-22,204 | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $21,834-22,324 | |
 | **Full machine, now + later** | **$58,870** | |
 <!-- END summary -->
 
@@ -331,8 +331,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $4,673 | $0 |
-| **total** | **$62,213** | **$33,065** | **$25,805** |
+| Added lines (substitutes) | $0 | $4,553 | $120 |
+| **total** | **$62,213** | **$32,945** | **$25,925** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

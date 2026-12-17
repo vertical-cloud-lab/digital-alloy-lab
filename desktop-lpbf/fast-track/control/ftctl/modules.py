@@ -14,10 +14,12 @@ module, and each module allows only its own stroke below it:
   and a module that doesn't match the recipe's bed stops the run before anything moves or heats (MODULE_MISMATCH).
 
 The tall Ø40 (v40) leaves about 0.14 L of air in its tube under the plate after a swap, about 1,200 ppm if it mixed
-into the box. The supervisor flushes it in the purge, while the plate is still bare, by stroking the plate through
-its whole travel deadleg_strokes times: each stroke down pushes the gas under the plate up through the rope wiper into
-the box being purged, and each stroke up draws the box's gas back under it. With 2 mm left at the bottom of the
-stroke, each stroke leaves about 2 % of what was there (build-modules/README.md, "The swap").
+into the box. The supervisor flushes it in the purge, while the plate is still bare and once the box is below
+Gas.deadleg_below_pct (1.5 %), by stroking the plate through its whole travel deadleg_strokes times: each stroke down
+pushes the gas under the plate up through the rope wiper into the box being purged, and each stroke up draws the box's
+argon back under it. With 2 mm left at the bottom of the stroke, each stroke leaves about 2 % of what was there, so
+the tube ends at the box's 1.5 % (build-modules/README.md, "The dead-leg flush"). Unflushed, the tube's air would
+still add only about 23 ppm to the box at the 2 L/min low flow, bled out as the plate goes down through a build.
 """
 from __future__ import annotations
 

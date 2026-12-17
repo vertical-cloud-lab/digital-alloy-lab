@@ -317,56 +317,69 @@
     "volume_L": 0.138,
     "o2_L": 0.0288,
     "ppm_if_mixed_into_box": 1228,
-    "flush_L": 4.0,
-    "volume_changes": 29.0,
-    "left_ppm_after_flush": 0.0,
-    "bed_velocity_mm_s_at_2Lpm": 26.5
+    "strokes": 3,
+    "left_per_stroke": 0.0164,
+    "box_pct_at_flush": 1.5,
+    "tube_pct_after": 1.5,
+    "bleed_ppm_at_2Lpm_no_flush": 22.6,
+    "bleed_ppm_at_27Lpm_no_flush": 1.67,
+    "bleed_ppm_at_2Lpm_flushed": 1.6,
+    "bleed_ppm_at_27Lpm_flushed": 0.12
   },
   "bench": [
     {
       "f_n": 25.0,
       "stop_peak_um": 8.59,
-      "stop_after_0_5s_um": 1.786,
+      "stop_after_settle_um": 3.348,
       "fan_um": 0.11,
       "floor_tone_um": 8.44,
-      "floor_band_um": 1.5,
+      "floor_band_um": 4.39,
+      "floor_band_3sigma_um": 13.2,
+      "floor_max_um_s": 61,
       "chiller_um": 0.09,
       "galvo_um": 1e-05
     },
     {
       "f_n": 33.7,
       "stop_peak_um": 4.73,
-      "stop_after_0_5s_um": 0.569,
+      "stop_after_settle_um": 1.327,
       "fan_um": 1.03,
       "floor_tone_um": 6.26,
-      "floor_band_um": 1.11,
+      "floor_band_um": 3.26,
+      "floor_band_3sigma_um": 9.8,
+      "floor_max_um_s": 82,
       "chiller_um": 0.112,
       "galvo_um": 1e-05
     },
     {
       "f_n": 40.0,
       "stop_peak_um": 3.36,
-      "stop_after_0_5s_um": 0.272,
+      "stop_after_settle_um": 0.743,
       "fan_um": 0.11,
       "floor_tone_um": 5.27,
-      "floor_band_um": 0.93,
+      "floor_band_um": 2.75,
+      "floor_band_3sigma_um": 8.2,
+      "floor_max_um_s": 97,
       "chiller_um": 0.142,
       "galvo_um": 1e-05
     },
     {
       "f_n": 60.0,
       "stop_peak_um": 1.49,
-      "stop_after_0_5s_um": 0.034,
+      "stop_after_settle_um": 0.155,
       "fan_um": 0.02,
       "floor_tone_um": 3.51,
-      "floor_band_um": 0.62,
+      "floor_band_um": 1.83,
+      "floor_band_3sigma_um": 5.5,
+      "floor_max_um_s": 146,
       "chiller_um": 0.747,
       "galvo_um": 1e-05
     }
   ],
   "pieces": {
     "interface": {
-      "now": 341.0,
+      "now": 221.0,
+      "later": 120.0,
       "lines": [
         {
           "id": "A07",
@@ -384,31 +397,36 @@
           "id": "A40",
           "item": "Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 24 V solenoid valve 1/8 NPT, needle valve, check valve, push-to-connect fittings, 1/4 in. tube",
           "usd": 120.0,
-          "basis": "estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15, fittings and tube $20"
+          "basis": "estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15, fittings and tube $20",
+          "later": true
         },
         {
           "id": "A41",
           "item": "Build-module interface: module plugs: the carriage side and the shallow \u00d840's and T3's module sides, each 2 Anderson Powerpole 45 A pairs (two heater zones), 2 mini type-K thermocouple plugs and a 2-pin ID plug with its resistor",
           "usd": 75.0,
-          "basis": "estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10"
+          "basis": "estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10",
+          "later": false
         },
         {
           "id": "A42",
           "item": "Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-rings for port plate T on the tall tube's \u00d852, 4 \u00d86 dowel pins, M5 socket screws",
           "usd": 40.0,
-          "basis": "estimate"
+          "basis": "estimate",
+          "later": false
         },
         {
           "id": "A43",
           "item": "Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod clamp) and port plate T: 1/2 x 4 in. bar, 12 in., and 1/2 x 6 in. bar, 6 in.",
           "usd": 55.0,
-          "basis": "estimate from A15's stock price (1/2 x 6 in. bar)"
+          "basis": "estimate from A15's stock price (1/2 x 6 in. bar)",
+          "later": false
         },
         {
           "id": "A44",
           "item": "Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench top can't take a \u00d875 hole under the rod (6061 2 x 2 in. square bar, 15 in.)",
           "usd": 35.0,
-          "basis": "estimate"
+          "basis": "estimate",
+          "later": false
         }
       ]
     },
@@ -514,49 +532,57 @@
           "id": "A45",
           "item": "Tall \u00d840 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its \u00d852 tube, bored \u00d840.00 through (as B0560)",
           "usd": 79.45,
-          "basis": "bom-full B0560: $11.35 per in."
+          "basis": "bom-full B0560: $11.35 per in.",
+          "later": false
         },
         {
           "id": "A46",
           "item": "Tall \u00d840 module: 6061 2-1/2 in. round bar, 4 in., for its \u00d839.6 heater plate, ten \u00d839.6 substrates and the gland cap (as B0556)",
           "usd": 19.24,
-          "basis": "bom-full B0556: $4.81 per in."
+          "basis": "bom-full B0556: $4.81 per in.",
+          "later": false
         },
         {
           "id": "A47",
           "item": "Tall \u00d840 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565)",
           "usd": 7.32,
-          "basis": "bom-full B0565: $0.61 per in."
+          "basis": "bom-full B0565: $0.61 per in.",
+          "later": false
         },
         {
           "id": "A48",
           "item": "Tall \u00d840 module: 4 cartridge heaters, 24 V 50 W, \u00d86 x 20 mm (2 in the plate, 2 in the well top), as B0149",
           "usd": 80.0,
-          "basis": "order rows B0149: $20.00 each"
+          "basis": "order rows B0149: $20.00 each",
+          "later": false
         },
         {
           "id": "A49",
           "item": "Tall \u00d840 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6)",
           "usd": 45.0,
-          "basis": "bom-full B0202: $45.00"
+          "basis": "bom-full B0202: $45.00",
+          "later": false
         },
         {
           "id": "A50",
           "item": "Tall \u00d840 module: 2 AS568-112 FKM rod seals for the gland cap, its 1/8 NPT purge-port fitting, and 0.5 m of 3 mm fiberglass rope for the plate's wiper",
           "usd": 20.0,
-          "basis": "estimate; the O-rings are B0199 ($0.26 each at MSC)"
+          "basis": "estimate; the O-rings are B0199 ($0.26 each at MSC)",
+          "later": false
         },
         {
           "id": "A51",
           "item": "Tall \u00d840 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle and collector), laser-cut and bent 5052 sheet pieces",
           "usd": 75.0,
-          "basis": "estimate: the T3 hopper set MK-28 is $58.64"
+          "basis": "estimate: the T3 hopper set MK-28 is $58.64",
+          "later": false
         },
         {
           "id": "A52",
           "item": "Tall \u00d840 module: its module plug (2 Powerpole pairs, 2 mini type-K plugs, the ID resistor) and 1 m of high-temperature hookup wire",
           "usd": 25.0,
-          "basis": "estimate, as A41"
+          "basis": "estimate, as A41",
+          "later": false
         }
       ]
     },
@@ -661,54 +687,69 @@
     }
   ],
   "totals": {
-    "pr557": {
-      "now_total": 34746.27,
-      "headroom": 253.73,
-      "later": 24531.24,
+    "base": {
+      "now_total": 34950.98,
+      "headroom": 49.02,
+      "later": 24946.23,
       "if_owned_fail": 4906.0
     },
     "plan": {
-      "now_hardware": 33065.33,
+      "now_hardware": 32945.33,
       "shipping": 410.16,
       "tax": 541.04,
-      "now_total": 34016.53,
-      "headroom": 983.47,
-      "later": 25804.88,
+      "now_total": 33896.53,
+      "headroom": 1103.47,
+      "later": 25924.88,
       "if_owned_fail": 5675.0,
       "passes": true
     }
   },
+  "nilfisk_usd": 3189.78,
   "variants": {
     "V1": {
       "name": "shallow \u00d840 + tall \u00d840 + T3, the interface (recommended)",
-      "now": 34016.53,
-      "headroom": 983.47
+      "now": 33896.53,
+      "headroom": 1103.47,
+      "headroom_if_nilfisk_fails": -2086.31
     },
     "V1b": {
       "name": "V1 with the bought bench (the CB 154 bench fails its checks)",
-      "now": 34785.53,
-      "headroom": 214.47
+      "now": 34665.53,
+      "headroom": 334.47,
+      "headroom_if_nilfisk_fails": -2855.31
     },
     "V2": {
       "name": "shallow \u00d840 + tall \u00d840 now, T3 later",
-      "now": 33564.66,
-      "headroom": 1435.34
+      "now": 33444.66,
+      "headroom": 1555.34,
+      "headroom_if_nilfisk_fails": -1634.44
     },
     "V3": {
-      "name": "shallow \u00d840 + T3 now, tall \u00d840 later (PR 557 with the offsets)",
+      "name": "shallow \u00d840 + T3 now, tall \u00d840 later (fast-track with the offsets)",
       "now": 33324.52,
-      "headroom": 1675.48
+      "headroom": 1675.48,
+      "headroom_if_nilfisk_fails": -1514.3
+    },
+    "V0": {
+      "name": "shallow \u00d840 alone, with the offsets (the fallback)",
+      "now": 32872.65,
+      "headroom": 2127.35,
+      "headroom_if_nilfisk_fails": -1062.43
     },
     "V4": {
       "name": "one tall T3 module for both, in place of the tall \u00d840 and T3",
       "now": [
-        34458.53,
-        36058.53
+        34338.53,
+        35938.53
       ],
       "note": "plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now",
       "headroom": [
-        -1058.53,
-        541.47
+        -938.53,
+        661.47
+      ],
+      "headroom_if_nilfisk_fails": [
+        -4128.31,
+        -2528.31
       ]
     }
   }

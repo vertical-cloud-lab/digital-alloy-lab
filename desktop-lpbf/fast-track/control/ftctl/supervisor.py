@@ -468,6 +468,12 @@ class Supervisor:
             self.blower(True)
         mod = self.module()
         if mod is not None and mod.deadleg_strokes:     # issue 544: the tall Ø40's tube, while the plate is bare
+            # once the box is mostly argon: each up-stroke then draws the box's argon under the plate. Stroked at
+            # the start of the purge, the tube would end near the box's O2 of that moment (about 10 % after 30 s)
+            if not self.wait_until(lambda: self.snap["o2_pct"] < g.deadleg_below_pct, g.purge_timeout_s, poll=0.5):
+                raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.deadleg_below_pct:.1f} % for the tall module's "
+                                             f"flush in {g.purge_timeout_s:.0f} s (at {self.snap['o2_pct']:.2f} %)",
+                            self.clock.now())
             self.flush_deadleg(mod)
 
         def purged():
@@ -581,9 +587,10 @@ class Supervisor:
         self.log.event("info", "MODULE", f"{got.name} (ID {ohm:.0f} ohm)")
 
     def flush_deadleg(self, mod) -> None:
-        """Issue 544 (modules.py): in the purge, with the plate bare, stroke it through its whole travel so the air
-        left in the tall module's tube under it after a swap goes out through the rope wiper into the box being
-        purged. The stages home first (cold; HOME homes them again hot), and the recoater parks clear of the plate."""
+        """Issue 544 (modules.py): in the purge, with the plate bare and the box below Gas.deadleg_below_pct, stroke
+        it through its whole travel so the air left in the tall module's tube under it after a swap goes out through
+        the rope wiper into the box being purged. The stages home first (HOME homes them again hot), and the recoater
+        parks clear of the plate."""
         mo = self.cfg.motion
         t0 = self.clock.now()
         self.log.event("info", "DEADLEG", f"{mod.deadleg_strokes} flush strokes of the {mod.name}'s plate, "

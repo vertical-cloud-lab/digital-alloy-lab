@@ -37,6 +37,8 @@ class Gas:
     analyzer_t90_s: float = 30.0        # electrochemical trace cell, 90 % response (estimate; not in the Series 3000 sheet)
     analyzer_range_ppm: float = 10_000.0  # Alpha Omega Series 3000: ranges 0-1 ppm up to 0-10,000 ppm (datasheet)
     trace_open_below_pct: float = 1.5   # open the trace cell's sample valve only below this (keeps the cell out of air)
+    deadleg_below_pct: float = 1.5      # issue 544: the tall Ø40's flush strokes start once the box is below this, so
+                                        # the tube under its plate ends at the box's O2 then, not the air's
     trace_settle_s: float = 90.0        # the purge counts as done only once the cell has sampled this long (3 x
                                         # analyzer_t90_s): a cell left sealed in argon after the last vent reads low
                                         # until the box's gas reaches it (#426's second review)

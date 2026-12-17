@@ -10,7 +10,8 @@ Sterling's follow-ups of Dec 17 08:31-08:35 UTC, from PR 557's T3 plan (../budge
 
 Everything here is arithmetic on numbers already in the repo (fast_track.py, cad/ft_model.py, control/ftctl,
 analysis/out/fea/fixturing.md) plus the few new prices in ../budget-35k/adds.csv (A40-A52). The budget totals come
-from ../budget-35k/budget.py (the plan as re-marked here) and, for PR 557's plan, from the copies in pr557/.
+from ../budget-35k/budget.py (the plan as re-marked here) and, for the fast-track branch as merged before this plan
+(PR 557's T3 plan with issue 551's scan controller), from the copies in base/.
 
   python3 modules.py          print the numbers and write out/modules.json and the README's tables
 """
@@ -225,25 +226,37 @@ def layout():
     return OrderedDict(row_mm=(lx, ly), corner_radius=round(r, 2), edge_margin_on_39_6=round(39.6 / 2 - r, 2))
 
 
-def dead_leg():
+def dead_leg(strokes=3, box_pct=1.5, bottom_mm=2.0):
     """Gas under the tall module's plate at the top of the stroke (the plate up, the tube below it full of air after
-    a swap)."""
+    a swap), and ftctl's flush (control/ftctl/modules.py): with the plate bare and the box below box_pct, the plate is
+    stroked to bottom_mm off the gland and back, strokes times. Each down-stroke pushes the gas under it out through the
+    rope wiper into the box; each up-stroke draws the box's gas back under it. Then what that gas adds to the box as the
+    plate goes down through a build (the plate's descent pushes the tube's gas up through the wiper and the powder)."""
     s = stackup()
+    ann = math.pi / 4 * (40.0 ** 2 - ROD["od"] ** 2)                    # mm2 under the plate, the rod taken out
     h = (5.0 - PLATE_STACK) - s["tube_bottom"]
-    vol = h * (math.pi / 4 * (40.0 ** 2 - ROD["od"] ** 2)) / 1e6       # L
+    vol = h * ann / 1e6                                                # L
     o2_L = vol * 0.209
     mixed_ppm = o2_L / F.GAS_L * 1e6
-    flush_L = 2.0 * 2.0                                                # 2 L/min for 2 min
-    return OrderedDict(height_mm=round(h), volume_L=round(vol, 3), o2_L=round(o2_L, 4),
-                       ppm_if_mixed_into_box=round(mixed_ppm), flush_L=flush_L,
-                       volume_changes=round(flush_L / vol, 1), left_ppm_after_flush=round(
-                           0.209e6 * math.exp(-flush_L / vol) * vol / F.GAS_L, 3),
-                       bed_velocity_mm_s_at_2Lpm=round(2.0 / 60 * 1e6 / (math.pi / 4 * 40 ** 2), 1))
+    f = bottom_mm * ann / 1e6 / vol                                    # what a stroke leaves of the old gas
+    pct = box_pct + (20.9 - box_pct) * f ** strokes
+    v40 = build("v40", "vertical")
+    minutes = v40["hours"] * 60
+    out = OrderedDict(height_mm=round(h), volume_L=round(vol, 3), o2_L=round(o2_L, 4),
+                      ppm_if_mixed_into_box=round(mixed_ppm), strokes=strokes, left_per_stroke=round(f, 4),
+                      box_pct_at_flush=box_pct, tube_pct_after=round(pct, 3))
+    for tag, o2pct in (("no_flush", 20.9), ("flushed", pct)):
+        rate = vol * o2pct / 100 * 1000 / minutes                       # mL O2 per minute, out as the plate descends
+        out[f"bleed_ppm_at_2Lpm_{tag}"] = round(rate / (LOW_LPM * 1000) * 1e6, 1)
+        out[f"bleed_ppm_at_27Lpm_{tag}"] = round(rate / (27.0 * 1000) * 1e6, 2)
+    return out
 
 
 # --- the bench and the 60 Hz rule (analysis/out/fea/fixturing.md, issue 409) ---------------------------------------
 FEA = OrderedDict(anchored_first_Hz=33.7, anchored_share=0.53, rigid_base_Hz=46.5, modal_mass_kg=10.0)
 SPOT_UM = (80.0, 110.0)
+SETTLE_S = 0.3                                          # ftctl Config.scan_settle_s: spread's end to the scan
+THIRD_OCT = 2 ** (1 / 6) - 2 ** (-1 / 6)                # a 1/3-octave band's width over its center frequency, 0.2316
 
 
 def sdof(F_N, f_force, f_n, m=FEA["modal_mass_kg"], zeta=0.02, share=FEA["anchored_share"]):
@@ -262,13 +275,20 @@ def bench_table():
         # 1. the recoater stopping: 2 kg at 1 m/s2 (ftctl recoater_accel 1000 mm/s2), a step: peak 2 x static
         stop_peak = 2 * 2.0 / k * FEA["anchored_share"] * 1e6
         tau = 1 / (zeta * 2 * math.pi * fn)
-        after = stop_peak * math.exp(-0.5 / tau)             # what is left 0.5 s later (ftctl's release + settle)
+        after = stop_peak * math.exp(-SETTLE_S / tau)         # what is left when ftctl's scan_settle_s ends
         # 2. a fan's unbalance, 0.04 N at 33.3 Hz (Noctua 2000 rpm, G6.3 on a 30 g rotor)
         fan = sdof(0.04, 33.3, fn, zeta=zeta)
         # 3. the floor: 100 µm/s (a busy lab floor, VC-A is 50) at the mode, as a base acceleration
         a = 2 * math.pi * fn * 100e-6
         floor = a / (2 * math.pi * fn) ** 2 / (2 * zeta) * FEA["anchored_share"] * 1e6
-        floor_broadband = floor * math.sqrt(math.pi * zeta / 2)   # a 1/3-octave band, not a pure tone (rough)
+        # the same 100 µm/s as a 1/3-octave band (how floors are measured and the VC curves are written), flat over
+        # the band: Miles' equation for the relative motion, sigma = (v / w) sqrt(pi Q / (2 b)) with b the band's
+        # relative width, i.e. the tone times sqrt(pi zeta / b). (The first pass of Dec 17 09:29 used
+        # sqrt(pi zeta / 2): about 3x too small.)
+        floor_broadband = floor * math.sqrt(math.pi * zeta / THIRD_OCT)
+        # the floor's 1/3-octave level at the mode that keeps the band's 3-sigma spot motion within 10 % of the
+        # smallest spot (8 µm): everything here scales with the floor's level
+        floor_max = 100.0 * (0.1 * SPOT_UM[0]) / (3 * floor_broadband)
         # 4. the chiller's compressor, 57.5 Hz through the floor at 50 µm/s
         a2 = 2 * math.pi * 57.5 * 50e-6
         r = 57.5 / fn
@@ -276,9 +296,11 @@ def bench_table():
             FEA["anchored_share"] * 1e6
         # 5. the galvo's reaction: 1e-6 kg m2 mirrors at 2e5 rad/s2 on a 50 mm arm -> ~4 mN at ~1 kHz
         galvo = sdof(0.004, 1000.0, fn, zeta=zeta)
-        rows.append(OrderedDict(f_n=fn, stop_peak_um=round(stop_peak, 2), stop_after_0_5s_um=round(after, 3),
+        rows.append(OrderedDict(f_n=fn, stop_peak_um=round(stop_peak, 2), stop_after_settle_um=round(after, 3),
                                 fan_um=round(fan, 2), floor_tone_um=round(floor, 2),
-                                floor_band_um=round(floor_broadband, 2), chiller_um=round(chill, 3),
+                                floor_band_um=round(floor_broadband, 2),
+                                floor_band_3sigma_um=round(3 * floor_broadband, 1),
+                                floor_max_um_s=round(floor_max), chiller_um=round(chill, 3),
                                 galvo_um=round(galvo, 5)))
     return rows
 
@@ -299,7 +321,7 @@ def adds_by_piece():
         piece = NEW_ADDS.get(a["add_id"])
         if piece:
             by[piece].append(OrderedDict(id=a["add_id"], item=a["item"], usd=float(a["ext_usd"]),
-                                         basis=a["price_basis"]))
+                                         basis=a["price_basis"], later=a["group"] == "later"))
         elif a["add_id"] in DRIVE_DELTA:
             d = float(a["ext_usd"]) - DRIVE_DELTA[a["add_id"]]
             if abs(d) > 0.005:
@@ -314,9 +336,10 @@ def plan_rows():
     return prow, t
 
 
-def pr557():
+def baseline():
+    """The fast-track branch's plan as merged before this one: PR 557's T3 plan with issue 551's scan controller."""
     saved = (budget.DECISIONS, budget.ADDS)
-    budget.DECISIONS, budget.ADDS = HERE / "pr557" / "decisions.csv", HERE / "pr557" / "adds.csv"
+    budget.DECISIONS, budget.ADDS = HERE / "base" / "decisions.csv", HERE / "base" / "adds.csv"
     try:
         return budget.compute()[:2]
     finally:
@@ -375,16 +398,19 @@ def main():
     res["bench"] = bench_table()
 
     prow, t = plan_rows()
-    p557 = pr557()[1]
+    p557 = baseline()[1]
     by = adds_by_piece()
     o40 = [r for r in prow if r["bom_id"] in O40_ROWS]
     t3 = t3_now(prow)
     pieces = OrderedDict()
-    pieces["interface"] = OrderedDict(now=round(sum(x["usd"] for x in by["interface"]), 2), lines=by["interface"])
+    pieces["interface"] = OrderedDict(now=round(sum(x["usd"] for x in by["interface"] if not x.get("later")), 2),
+                                      later=round(sum(x["usd"] for x in by["interface"] if x.get("later")), 2),
+                                      lines=by["interface"])
     pieces["d40"] = OrderedDict(now=round(sum(r["cost_now"] for r in o40), 2),
                                 lines=[OrderedDict(id=r["bom_id"], item=r["description"][:80], usd=r["cost_now"])
                                        for r in o40])
-    pieces["v40"] = OrderedDict(now=round(sum(x["usd"] for x in by["v40"]), 2), lines=by["v40"])
+    pieces["v40"] = OrderedDict(now=round(sum(x["usd"] for x in by["v40"] if not x.get("later")), 2),
+                                lines=by["v40"])
     pieces["t3"] = OrderedDict(now=round(sum(x["now"] for x in t3), 2),
                                later=round(sum(x.get("later", 0.0) for x in t3), 2), lines=t3)
     res["pieces"] = pieces
@@ -397,7 +423,7 @@ def main():
                         ("B0151", "MK-15a: bracket plate drawn for the KMTS50E; the BYU drive has its own frame"),
                         ("B0152", "MK-15b: riser, the same"),
                         ("B0154", "MK-15d: the AE hold-down waits with MON5")])
-    p557_rows = {r["bom_id"]: r for r in pr557()[0]}
+    p557_rows = {r["bom_id"]: r for r in baseline()[0]}
     offs = []
     for k, what in keys.items():
         if k == "G2b":
@@ -410,7 +436,7 @@ def main():
                                 saved=round(now_a - now_b, 2)))
     res["offsets"] = offs
     res["totals"] = OrderedDict(
-        pr557=OrderedDict(now_total=p557["now_total"], headroom=p557["headroom"], later=p557["later_hardware"],
+        base=OrderedDict(now_total=p557["now_total"], headroom=p557["headroom"], later=p557["later_hardware"],
                           if_owned_fail=p557["later_if_owned_items_fail_checks"]),
         plan=OrderedDict(now_hardware=t["now_hardware"], shipping=t["now_shipping_known"], tax=t["now_sales_tax"],
                          now_total=t["now_total"], headroom=t["headroom"], later=t["later_hardware"],
@@ -427,21 +453,30 @@ def main():
     variants["V1b"] = OrderedDict(name="V1 with the bought bench (the CB 154 bench fails its checks)", now=v1 + bench)
     variants["V2"] = OrderedDict(name="shallow Ø40 + tall Ø40 now, T3 later",
                                  now=v1 - t3_inner + o40_gas_back)
-    variants["V3"] = OrderedDict(name="shallow Ø40 + T3 now, tall Ø40 later (PR 557 with the offsets)",
+    variants["V3"] = OrderedDict(name="shallow Ø40 + T3 now, tall Ø40 later (fast-track with the offsets)",
                                  now=v1 - pieces["v40"]["now"] - pieces["interface"]["now"])
+    variants["V0"] = OrderedDict(name="shallow Ø40 alone, with the offsets (the fallback)",
+                                 now=v1 - pieces["v40"]["now"] - pieces["interface"]["now"] - t3_inner + o40_gas_back)
     variants["V4"] = OrderedDict(name="one tall T3 module for both, in place of the tall Ø40 and T3",
                                  now=(v1 - pieces["v40"]["now"] - 256.99 + tall_t3["edm"][0] + tall_t3["hopper"],
                                       v1 - pieces["v40"]["now"] - 256.99 + tall_t3["edm"][1] + tall_t3["hopper"]),
                                  note="plus the header and a second cylinder for every vertical build "
                                       "(1.8-1.9 cylinders): +$680 now")
+    # the Nilfisk check (S20): if the lab's vacuum fails it, the NFPA 484 vacuum is bought now (ME Orders, no tax)
+    s20 = [r for r in prow if r["decision"] == "S20"]
+    nilfisk = round(sum(r["cost_if_check_fails"] for r in s20) * (1 + sum(budget.TAX for r in s20 if
+                                                                              budget.taxable(r)) / max(len(s20), 1)), 2)
+    res["nilfisk_usd"] = nilfisk
     for v in variants.values():
         n = v["now"]
         if isinstance(n, tuple):
             v["now"] = (round(n[0], 2), round(n[1], 2))
             v["headroom"] = (round(CAP - n[1], 2), round(CAP - n[0], 2))
+            v["headroom_if_nilfisk_fails"] = (round(CAP - n[1] - nilfisk, 2), round(CAP - n[0] - nilfisk, 2))
         else:
             v["now"] = round(n, 2)
             v["headroom"] = round(CAP - n, 2)
+            v["headroom_if_nilfisk_fails"] = round(CAP - n - nilfisk, 2)
     res["variants"] = variants
 
     OUT.mkdir(exist_ok=True)
@@ -459,11 +494,11 @@ def u(x):
 def md_pieces(res):
     p = res["pieces"]
     lines = ["| piece | bought now | what it is | made at BYU (labor, outside the cap) |", "|---|---:|---|---|"]
-    lines.append(f"| shared interface | {u(p['interface']['now'])} | one BYU screw drive with 120 mm of stroke "
-                 "(250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module "
-                 "type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), "
-                 "the dead-leg purge valve, risers if the bench can't be cut | drive frame, rod clamp, port plate T, "
-                 "risers |")
+    lines.append(f"| shared interface | {u(p['interface']['now'])} now + {u(p['interface']['later'])} later | one BYU "
+                 "screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box "
+                 "floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two "
+                 "thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits "
+                 "(`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |")
     lines.append(f"| Ø40 shallow (in PR 557) | {u(p['d40']['now'])} | Xometry's MK-03 well, MK-04 heater plate, "
                  "MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |")
     lines.append(f"| tall Ø40 (new) | {u(p['v40']['now'])} | a 6061 well with a Ø52 tube bored Ø40.00 through "
@@ -480,12 +515,13 @@ def md_lines(res):
     lines = ["| line | piece | item | $ | basis |", "|---|---|---|---:|---|"]
     for piece in ("interface", "v40"):
         for x in res["pieces"][piece]["lines"]:
-            lines.append(f"| {x['id']} | {piece} | {x['item'][:110]} | {x['usd']:,.2f} | {x['basis'][:110]} |")
+            amt = f"later: {x['usd']:,.2f}" if x.get("later") else f"{x['usd']:,.2f}"
+            lines.append(f"| {x['id']} | {piece} | {x['item'][:110]} | {amt} | {x['basis'][:110]} |")
     return "\n".join(lines)
 
 
 def md_offsets(res):
-    lines = ["| row | change | PR 557, now | here, now | saved |", "|---|---|---:|---:|---:|"]
+    lines = ["| row | change | fast-track, now | here, now | saved |", "|---|---|---:|---:|---:|"]
     for o in res["offsets"]:
         lines.append(f"| {o['key']} | {o['what']} | {u(o['before'])} | {u(o['now'])} | {u(o['saved'])} |")
     tot = sum(o["saved"] for o in res["offsets"])
@@ -494,20 +530,26 @@ def md_offsets(res):
 
 
 def md_variants(res):
-    lines = ["| variant | now: hardware + known shipping + tax | under $35,000? |", "|---|---:|---|"]
-    pr = res["totals"]["pr557"]
-    lines.append(f"| PR 557's plan: shallow Ø40 + T3 | {u(pr['now_total'])} | yes, {u(pr['headroom'])} left |")
+    nf = res["nilfisk_usd"]
+    lines = ["| variant | now: hardware + known shipping + tax | under $35,000? | if the Nilfisk fails its check "
+             f"(+{u(nf)} for the vacuum) |", "|---|---:|---|---|"]
+
+    def fit(h):
+        return f"yes, {u(h)} left" if h >= 0 else f"**no, {u(-h)} over**"
+    pr = res["totals"]["base"]
+    lines.append(f"| fast-track as merged (PR 557's shallow Ø40 + T3, issue 551's scan controller) | "
+                 f"{u(pr['now_total'])} | {fit(pr['headroom'])} | {fit(pr['headroom'] - nf)} |")
     for k, v in res["variants"].items():
-        n, h = v["now"], v["headroom"]
+        n, h, hn = v["now"], v["headroom"], v["headroom_if_nilfisk_fails"]
         if isinstance(n, (list, tuple)):
             amt = f"{u(n[0])}-{u(n[1])}"
             ok = "**no**" if h[1] < 0 else ("only at the low end" if h[0] < 0 else "yes")
+            okn = "**no**" if hn[1] < 0 else ("only at the low end" if hn[0] < 0 else "yes")
         else:
-            amt = u(n)
-            ok = f"yes, {u(h)} left" if h >= 0 else f"**no, {u(-h)} over**"
+            amt, ok, okn = u(n), fit(h), fit(hn)
         name = f"**{k}: {v['name']}**" if k == "V1" else f"{k}: {v['name']}"
         note = f" ({v['note']})" if v.get("note") else ""
-        lines.append(f"| {name}{note} | {amt} | {ok} |")
+        lines.append(f"| {name}{note} | {amt} | {ok} | {okn} |")
     return "\n".join(lines)
 
 
@@ -536,12 +578,14 @@ def md_powder(res):
 
 
 def md_bench(res):
-    lines = ["| first head-to-bed mode (Hz) | recoater stop, peak (µm) | its rest 0.5 s later (µm) | fan unbalance "
-             "(µm) | floor, 100 µm/s tone at the mode (µm) | floor, as a band (µm) | chiller 57.5 Hz (µm) |",
-             "|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = ["| first head-to-bed mode (Hz) | recoater stop, peak (µm) | its rest 0.3 s later (µm) | fan unbalance "
+             "(µm) | floor, 100 µm/s tone at the mode (µm) | floor, 100 µm/s as a 1/3-octave band: rms, 3σ (µm) "
+             "| floor level that keeps 3σ under 8 µm (µm/s) | chiller 57.5 Hz (µm) |",
+             "|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in res["bench"]:
-        lines.append(f"| {r['f_n']:g} | {r['stop_peak_um']:.2f} | {r['stop_after_0_5s_um']:.3f} | {r['fan_um']:.2f} | "
-                     f"{r['floor_tone_um']:.1f} | {r['floor_band_um']:.1f} | {r['chiller_um']:.3f} |")
+        lines.append(f"| {r['f_n']:g} | {r['stop_peak_um']:.2f} | {r['stop_after_settle_um']:.3f} | {r['fan_um']:.2f} | "
+                     f"{r['floor_tone_um']:.1f} | {r['floor_band_um']:.1f}, {r['floor_band_3sigma_um']:.1f} | "
+                     f"{r['floor_max_um_s']:,} | {r['chiller_um']:.3f} |")
     return "\n".join(lines)
 
 
@@ -565,7 +609,7 @@ def write_readme(res):
 
 def report(res):
     t = res["totals"]
-    print("PR 557:", t["pr557"])
+    print("fast-track as merged:", t["base"])
     print("plan:  ", t["plan"])
     for k, v in res["pieces"].items():
         print(f"piece {k}: now {v['now']:.2f}" + (f", later {v['later']:.2f}" if "later" in v else ""))

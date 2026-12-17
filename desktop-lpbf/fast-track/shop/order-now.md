@@ -10,12 +10,12 @@ order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
 
 - **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
-  Order soon: about $12,500 (was about $17,500). Wait: about
+  Order soon: about $12,000 (was about $17,500). Wait: about
   $2,000 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,065 of hardware, $34,017 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $25,805, waits for a later budget.
+- **All of it: $32,945 of hardware, $33,897 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $25,925, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are

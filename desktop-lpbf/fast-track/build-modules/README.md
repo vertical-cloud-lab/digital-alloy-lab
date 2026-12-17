@@ -1,35 +1,41 @@
 # Swappable heated build modules: tensile bars in both orientations under the $35,000 cap (issue 544)
 
-Sterling's four follow-ups of Dec 17, 08:31-08:35 UTC, worked from PR 557's [`../budget-35k/t3.md`](../budget-35k/t3.md).
-The numbers come from [`modules.py`](modules.py) (`python3 modules.py` rewrites the tables below and
-[`out/modules.json`](out/modules.json)). The budget lines are in [`../budget-35k/adds.csv`](../budget-35k/adds.csv)
-(A40-A52, with A07 and A08 lengthened) and [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). PR 557's
-inputs are copied in [`pr557/`](pr557/) for comparison. Prose rounds prices over $1,000 to the nearest $500, and the
-tables give exact amounts.
+Sterling's four follow-ups of Dec 17, 08:31-08:35 UTC, worked from PR 557's [`../budget-35k/t3.md`](../budget-35k/t3.md)
+and resumed on Dec 17-18 after the merge of PRs 554 and 555. The numbers come from [`modules.py`](modules.py)
+(`python3 modules.py` rewrites the tables below and [`out/modules.json`](out/modules.json)). The budget lines are in
+[`../budget-35k/adds.csv`](../budget-35k/adds.csv) (A40-A52, with A07 and A08 lengthened) and
+[`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). The fast-track branch's inputs as merged before this plan
+(PR 557's T3 plan with issue 551's scan controller) are copied in [`base/`](base/) for comparison. Prose rounds prices
+over $1,000 to the nearest $500, and the tables give exact amounts.
 
 ## The answer
 
 - **Three modules on one interface, all bought now:**
-  - **the shallow Ø40** (PR 557's), for first tracks and coupons;
+  - **the shallow Ø40** (already in the fast-track plan), for first tracks and coupons;
   - **a new tall Ø40** for three vertical E8 sub-size bars, with a 120 mm stroke;
   - **PR 557's T3** for three flat bars.
 
   One BYU-built screw drive with 120 mm of stroke moves all three. Each module's rod is cut so that its end meets
   the drive's clamp at the same height.
 - **Cost of each piece, bought now:**
-  - the shared interface: **$341**;
+  - the shared interface: **$221**, plus $120 later for a dead-leg purge valve, only if the first swap shows it's
+    needed;
   - the tall Ø40: **$351**;
   - the T3: **$823**, plus $680 later for the two-cylinder header and the second cylinder;
-  - the shallow Ø40: $856, already in PR 557.
-- **All three fit under the cap:** about **$34,000** with shipping and tax ($33,812), about $1,000 left. PR 557 was
-  $34,746 with $254 left. The offsets that pay for it:
-  - the bench already in CB 154 in place of the $769 one;
-  - FT-1's own single cylinder (the booth's third);
+  - the shallow Ø40: $856, already in the fast-track plan.
+- **All three fit under the cap: about $34,000 with shipping and tax ($33,897), about $1,000 left ($1,103).** The
+  fast-track branch as merged (PR 557's T3 plan and issue 551's scan controller) stands at $34,951, with $49 left. What
+  pays for the tall Ø40 and leaves room:
+  - the bench already in CB 154, in place of the $769 one;
+  - FT-1's own single cylinder, the booth's third ($200);
   - the T3 header waits ($480);
-  - the KMTS50E piston brackets and the AE hold-down wait ($179).
+  - the KMTS50E piston brackets and the AE hold-down wait ($179);
+  - the dead-leg valve waits ($120): `ftctl` flushes the tall module's tube by stroking the bare plate in the purge.
 
-  If the CB 154 bench fails its checks, buying the $769 bench still leaves about $400. The Nilfisk risk (+$3,190)
-  still breaks every variant, as in PR 557.
+  If the CB 154 bench fails its checks, buying the $769 bench still leaves $334.
+- **The Nilfisk check still decides whether any of this fits.** If the lab's vacuum fails its check, buying the
+  NFPA 484 vacuum ($3,190) puts this plan about $2,000 over ($2,086). Even the shallow Ø40 alone would be about $1,000
+  over ($1,062). So read the Nilfisk's nameplate before ordering, as PR 557 said.
 - **One module for both orientations (a tall T3) loses on every count:**
   - about 1.5 kg of powder per vertical build: three 0.5 kg lots and eight refills of T3's hopper;
   - 1.8-1.9 cylinders per build even with low flow between scans;
@@ -49,27 +55,39 @@ tables give exact amounts.
   Three blanks fit in a row on a Ø39.6 plate, with 3.45 mm to the edge.
 - **Cylinders:** FT-1's own cylinder is the third in the inert-gas booth. The industrial hygienist's Oct 8 rule allows
   two, not manifolded, so **ask now**. The Macurco OX-6 room monitor (S4) is already in the now total. It is the
-  likely condition, so order it with the first cylinder, not in "wait". The cylinder stand (G10b) is dropped: the
-  third spot takes FT-1's cylinder.
+  likely condition, so order it with the first cylinder, not in "wait". No new stand: the third spot takes FT-1's
+  cylinder, in S22's wall bracket.
 - **Bench and 60 Hz:**
   - **Origin:** the 60 Hz minimum is the fast-track README's design number, taken from PR 266's 100 Hz goal. It is
     not Sterling's number, and nothing in the process needs it.
-  - **At the modeled 33.7 Hz,** every source moves the spot less than about 1 µm while the laser runs: 10 % of the
-    spot is 8-11 µm. That holds as long as no scan starts within about 0.5 s of the recoater stopping, which `ftctl`
-    already ensures, and no fan runs at the mode.
-  - **The justified requirement:** a first head-to-bed mode of at least 25 Hz, at least 15 % away from any fan, pump
-    or compressor speed.
-  - **What matters more** is that the front gantry posts stand on the bench. That puts the bench inside the
-    head-to-bed loop: 46.5 Hz on a rigid base drops to 33.7 Hz on the bench. Tying the posts to the base rails takes
-    the bench out of the loop.
-  - **A softer bench is fine if** it passes the checks [below](#d-the-bench-and-the-60-hz-minimum).
+  - **What it protects:** the spot's place on the bed while the laser runs. 10 % of the 80-110 µm spot is 8-11 µm.
+  - **The machine's own sources are small.** At the modeled 33.7 Hz, the recoater's stop, the fans, the chiller and
+    the galvos each move the spot about 1.5 µm or less while the laser runs. That holds as long as no scan starts
+    within 0.3 s of the recoater stopping (`ftctl` now waits for it) and no fan runs at the mode.
+  - **The floor decides it.** Measured the usual way, as a 1/3-octave band, 100 µm/s of floor motion at the mode
+    moves the spot 3.3 µm rms (9.8 µm at 3σ) at 33.7 Hz. The modeled bench and frame are fine on a floor under about
+    80 µm/s. A 25 Hz frame needs a floor under about 60 µm/s, and 60 Hz allows about 150. (The first pass of Dec 17
+    had the floor's band 3x too small.) A slab on grade is often under 50 µm/s, but pumps, compressors and the
+    building's 1,800 rpm fans can put tones near the modes.
+  - **The justified requirement:**
+    - the first head-to-bed mode at least 25 Hz on a floor under 60 µm/s, 33 Hz under 80 µm/s, 40 Hz under 100 µm/s;
+    - no head-to-bed mode within 15 % of a fan, pump, compressor or building tone;
+    - at least 0.3 s between the spread and the scan.
+  - **The frame and the bench matter about equally** (the FE already in [`fixturing.md`](../analysis/out/fea/fixturing.md)):
+    - on a rigid base, the T-slot frame's first head-to-bed mode is 46.5 Hz; on the anchored bench, 33.7 Hz;
+    - a welded steel frame reaches 70.1 Hz on a rigid base and 56.5 Hz on the bench over a 2 in. steel plate;
+    - putting the front posts and the base frame on one 3/4 in. aluminum plate in the top only raised the T-slot
+      frame from 35.6 to 37.2 Hz. So tying the front posts to the base rails alone won't take the bench out of the
+      loop, as the first pass suggested.
+  - **So a softer bench is fine on a quiet floor.** Check the bench and the floor
+    ([below](#d-the-bench-and-the-60-hz-minimum)), then tap-test the machine once it's built.
 
 ## The pieces and what each costs
 
 <!-- BEGIN pieces -->
 | piece | bought now | what it is | made at BYU (labor, outside the cap) |
 |---|---:|---|---|
-| shared interface | $341 | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), the dead-leg purge valve, risers if the bench can't be cut | drive frame, rod clamp, port plate T, risers |
+| shared interface | $221 now + $120 later | one BYU screw drive with 120 mm of stroke (250 mm screw, 200 mm rails), a Ø57 port through the deck and box floor, a port plate per module type, a quick rod clamp, the module plug (two heater zones, two thermocouples, an ID resistor), risers if the bench can't be cut; the dead-leg purge valve waits (`ftctl` strokes the bare plate instead) | drive frame, rod clamp, port plate T, risers |
 | Ø40 shallow (in PR 557) | $856 | Xometry's MK-03 well, MK-04 heater plate, MK-05 discs, its nozzle, collector, cup, hopper set, the Ø25 inserts | none new |
 | tall Ø40 (new) | $351 | a 6061 well with a Ø52 tube bored Ø40.00 through (150 mm under the powder plane), its own Ø39.6 plate stack, rod, gland cap, 4 cartridges, a thermocouple, the MK-41 hopper (about 275 cm3) | well and tube, plate, discs, gland cap |
 | T3 (in PR 557) | $823 now + $680 later | Xometry's MK-24-S block, the T3 stock and hardware (F1t), 8 cartridges, the 86 L/min regulator and flowmeter, the hopper set; the header and second cylinder wait | platen, substrates, nozzle and collector (37-83 h) |
@@ -83,7 +101,7 @@ Jan 5; most are estimates, to be read before ordering):
 |---|---|---|---:|---|
 | A07 | interface | longer: SFU1204 C7 ball screw kit, 250 mm (the 200 mm read here is too short for the tall build module's 120 m | 10.00 | difference from PR 557's line: estimate: the same listing in 250 mm, about $10 over the 200 mm length's live r |
 | A08 | interface | longer: the tall module's 120 mm stroke), with 2 x MGN12H carriage blocks | 6.00 | difference from PR 557's line: estimate: the 150 mm pair read $22.79 (stage_parts.csv group B, Dec 14); 200 mm |
-| A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
+| A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | later: 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
 | A41 | interface | Build-module interface: module plugs: the carriage side and the shallow Ø40's and T3's module sides, each 2 An | 75.00 | estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10 |
 | A42 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
 | A43 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 55.00 | estimate from A15's stock price (1/2 x 6 in. bar) |
@@ -103,7 +121,7 @@ Jan 5; most are estimates, to be read before ordering):
 The offsets taken in [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv):
 
 <!-- BEGIN offsets -->
-| row | change | PR 557, now | here, now | saved |
+| row | change | fast-track, now | here, now | saved |
 |---|---|---:|---:|---:|
 | B0004 | the bench: the one in CB 154 (bought bench $769 if it fails the checks) | $769 | $0 | $769 |
 | B0247 | argon: FT-1's own cylinder only; the second waits for the T3 header | $400 | $200 | $200 |
@@ -119,24 +137,33 @@ The variants, each priced the same way as PR 557's (hardware now, plus known shi
 eBay buys):
 
 <!-- BEGIN variants -->
-| variant | now: hardware + known shipping + tax | under $35,000? |
-|---|---:|---|
-| PR 557's plan: shallow Ø40 + T3 | $34,746 | yes, $254 left |
-| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $34,017 | yes, $983 left |
-| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,786 | yes, $214 left |
-| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,565 | yes, $1,435 left |
-| V3: shallow Ø40 + T3 now, tall Ø40 later (PR 557 with the offsets) | $33,325 | yes, $1,675 left |
-| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,459-$36,059 | only at the low end |
+| variant | now: hardware + known shipping + tax | under $35,000? | if the Nilfisk fails its check (+$3,190 for the vacuum) |
+|---|---:|---|---|
+| fast-track as merged (PR 557's shallow Ø40 + T3, issue 551's scan controller) | $34,951 | yes, $49 left | **no, $3,141 over** |
+| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,897 | yes, $1,103 left | **no, $2,086 over** |
+| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,666 | yes, $334 left | **no, $2,855 over** |
+| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,445 | yes, $1,555 left | **no, $1,634 over** |
+| V3: shallow Ø40 + T3 now, tall Ø40 later (fast-track with the offsets) | $33,325 | yes, $1,675 left | **no, $1,514 over** |
+| V0: shallow Ø40 alone, with the offsets (the fallback) | $32,873 | yes, $2,127 left | **no, $1,062 over** |
+| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,339-$35,939 | only at the low end | **no** |
 <!-- END variants -->
 
-- **V1 is the recommendation.** It keeps about $1,000 of headroom, and about $400 if the bench has to be bought.
-- **V2 (T3 later)** would keep about $1,500. It gives up the flat bars until the next budget, and saves only the
-  T3's $823 now. PR 557 already showed the T3 fits.
-- **V3** is PR 557's plan with the offsets: it has no vertical bars.
+- **V1 is the recommendation.** It keeps about $1,000 of headroom ($1,103), and $334 if the bench has to be bought.
+- **V2 (T3 later)** would keep about $1,500 ($1,555). It gives up the flat bars until the next budget, and saves only
+  the T3's $823 now, less the Ø40's own gas line that comes back without it.
+- **V3** is the fast-track plan with the offsets: it has no vertical bars.
+- **V0, the shallow Ø40 alone,** is the fallback, but if the Nilfisk fails even it is about $1,000 over.
 - **V4, one tall T3 for both,** is over the cap at the high end of the EDM estimate. It also brings back the header
   and the second cylinder (+$680) for every vertical build.
-- **Other offsets** that are still open, if a price comes in high: issue 549's own scan controller (Pico 2 XY2-100,
-  $650-850 less), the BYU-built control cabinet ($172-292 less), the card buys without Utah tax ($572).
+- **Issue 552's piston and hopper board isn't in these totals yet.** Its own cap check
+  (`control/custom-pcbs/cap_check.py`), run on this branch: $34,045 with the board, $34,113 with the 24 V branch
+  fuses too, so $887 left.
+- **Other offsets still open,** if a price comes in high:
+  - 2 assembled scan controller boards and 3 bare ones in place of 5 assembled (about $140, issue 551);
+  - the BYU-built control cabinet enclosure ($172-292 less);
+  - the card and eBay buys without Utah tax ($541).
+
+  Issue 549's own scan controller is already taken: it's what moved the Windows PC to later.
 
 ## A. The modules and the shared interface
 
@@ -175,7 +202,7 @@ The machine keeps:
 (Crydom D1D20, 20 A) and the limit controller for the T3's 16.7 A (H2b), and every module draws less. One 20 A fuse
 in the heater line covers all three.
 
-### The shared interface ($341 now)
+### The shared interface ($221 now, $120 later)
 
 1. **Drive.** The BYU-built screw piston (A07-A16) gets a 250 mm SFU1204 screw (A07, was 200 mm) and 200 mm MGN12
    rails (A08, was 150 mm). That gives about 150 mm of travel with the nut and the BK10/BF10 supports, which covers the
@@ -198,14 +225,23 @@ in the heater line covers all three.
    end, outside the gas boundary. It gets a plug on the carriage:
    - two Powerpole pairs, one for each heater zone;
    - two mini type-K plugs;
-   - a 2-pin ID plug with a resistor that tells the drive's Teensy which module is in.
-4. **The dead-leg purge** (A40). Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a
-   swap. Mixed into the box's 23.5 L, that would be about 1,200 ppm O₂. Left alone, it bleeds out through the wiper
-   and the powder all through the build.
+   - a 2-pin ID plug with a 1 % resistor (1.0 k for the shallow Ø40, 2.2 k for its Ø25 sleeve, 4.7 k for the T3,
+     10 k for the tall Ø40), read by the Pi's MCC 128 on channel 6 (io-list M-01), that tells `ftctl` which module is
+     in.
+4. **The dead-leg flush.** Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a swap.
+   Mixed into the box's 23.5 L, that would be about 1,200 ppm O₂. `ftctl` flushes it in the purge, with the plate
+   bare, once the box reads below 1.5 % O₂: it strokes the plate to 2 mm off the gland cap and back three times. Each
+   stroke down pushes the gas under the plate out through the rope wiper into the box being purged, and each stroke
+   up draws the box's argon back under it. A stroke leaves 1.6 % of the old gas, so the tube ends at the box's 1.5 %.
 
-   A 24 V solenoid valve, a needle valve and a check valve feed argon into the gland cap's port at 2 L/min for 2 min
-   during the box purge: 29 volume changes. The valve must be shut before the first dose. At 2 L/min the gas would
-   rise through the powder at 26 mm/s and lift the bed. `ftctl` enforces this (below).
+   It matters less than it looks. Through a build the plate's descent pushes the tube's gas out through the wiper
+   and the powder over 10.6 h. Unflushed, that adds about 23 ppm to the box at the 2 L/min low flow between scans
+   (1.7 ppm at 27 L/min); flushed, 1.6 ppm. Either is far under the 1,000 ppm start limit.
+
+   So the valve set the first pass priced (A40: a 24 V solenoid, a needle valve and a check valve feeding argon into
+   the gland cap's port, $120) waits in `later`. Buy it only if the first swap's O₂ check shows the strokes don't
+   clear the tube. If it's ever fitted, it must be shut before the first dose: at 2 L/min the gas would rise through
+   the powder at 26 mm/s and lift the bed.
 5. **Locating and clamping.** Every well sits on the same Macor standoffs on the deck with the same screws, so the
    powder plane is the same for all three. The port plates use two Ø6 dowels and four M5 screws.
 6. **Under the bench top.** At the bottom of the tall stroke, the rod clamp's underside is at z = −302 mm (with the
@@ -227,23 +263,30 @@ Swaps happen cold. Each takes about 30 min, plus the purge.
    - Fit its port plate, its rod in the clamp and its plug.
    - `ftctl` reads the ID resistor and refuses a mismatch with the bed in the recipe.
 5. **Home and move.** Home the drive to the module's travel and move the plate to the top.
-6. **Purge.** Close the box and purge. On the tall module, the dead-leg valve runs during the purge.
+6. **Purge.** Close the box and purge. On the tall module, `ftctl` strokes the bare plate three times once the box
+   is below 1.5 % O₂.
 7. **Fit the module's own parts.** Each module needs its own hopper, its nozzle and collector, and its parks.
 
-### `ftctl` changes for a swap (to do in this PR)
+### `ftctl` changes for a swap (done, tested)
 
-- Add `Config.for_bed("v40")` with:
-  - 120 mm of piston travel and its build start;
-  - the tall hopper's parks and dose;
-  - `argon_low_between_scans` on (issue 426);
-  - a `scan_settle_s` of 0.3-0.5 s after the spread.
-- Add a module registry: ID resistor → bed. Before homing, check the ID against the recipe, and check the piston
-  travel against the drive's limits.
-- Add a dead-leg purge output. It may open only while the plate is bare, before the first dose. The supervisor shuts
-  it on any later state.
-- Add a powder check: the dose times the layers against the hopper. If a refill is needed, the pause is placed in a
-  grip, not in the gauge or fillets.
-- Add tests in `control/tests`.
+In [`../control/ftctl/`](../control/ftctl/), with [`../control/tests/test_modules.py`](../control/tests/test_modules.py)
+(12 tests; all 190 of `control/tests` pass):
+
+- **The module registry** (`modules.py`): each module's stroke, tallest build, bed area, ID resistor, hopper and
+  flush strokes; the two piston drives (the X-VSR20A's 20 mm and the BYU screw drive's 150 mm); the piston's window
+  for each module; and the powder a recipe takes against the module's hopper.
+- **`Config.for_bed("v40")`:** the tall Ø40's parks (−41.1 / +45.5 mm), dose, scan field (Ø39.6) and heat model. A
+  module that needs more travel than the drive has moves the config to the BYU screw drive.
+- **Before the purge:** the plug's ID resistor must name the recipe's module, or the run stops with
+  `MODULE_MISMATCH` before anything moves or heats. On the BYU drive an unwired ID is refused too, since the
+  piston's window depends on the module. A recipe taller than its module is refused the same way, and the log gives
+  the powder it takes and where a refill pause would fall.
+- **The dead-leg flush** (above), once the box is below `Gas.deadleg_below_pct` (1.5 %). The run of Dec 17 had the
+  strokes at the start of the purge, which would have left the tube near the box's O₂ of that moment (about 10 %).
+- **Homing:** the BYU drive homes up, to a switch at the top of its travel, so the recoater homes first and is clear
+  of the plate.
+- **`scan_settle_s` (0.3 s):** the time between the end of the spread and the scan, for the frame's ring after the
+  recoater stops (section D). Set it from the tap test's measured mode and damping.
 
 ## B. Vertical bars and the stroke
 
@@ -379,18 +422,18 @@ layer. It includes the purge (the Ø40's CFD, or T3's allowance) and the cool-do
 **Spot motion from each source** (single mode, modal mass 10 kg, 2 % damping, spot share 0.53):
 
 <!-- BEGIN bench -->
-| first head-to-bed mode (Hz) | recoater stop, peak (µm) | its rest 0.5 s later (µm) | fan unbalance (µm) | floor, 100 µm/s tone at the mode (µm) | floor, as a band (µm) | chiller 57.5 Hz (µm) |
-|---:|---:|---:|---:|---:|---:|---:|
-| 25 | 8.59 | 1.786 | 0.11 | 8.4 | 1.5 | 0.090 |
-| 33.7 | 4.73 | 0.569 | 1.03 | 6.3 | 1.1 | 0.112 |
-| 40 | 3.36 | 0.272 | 0.11 | 5.3 | 0.9 | 0.142 |
-| 60 | 1.49 | 0.034 | 0.02 | 3.5 | 0.6 | 0.747 |
+| first head-to-bed mode (Hz) | recoater stop, peak (µm) | its rest 0.3 s later (µm) | fan unbalance (µm) | floor, 100 µm/s tone at the mode (µm) | floor, 100 µm/s as a 1/3-octave band: rms, 3σ (µm) | floor level that keeps 3σ under 8 µm (µm/s) | chiller 57.5 Hz (µm) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 8.59 | 3.348 | 0.11 | 8.4 | 4.4, 13.2 | 61 | 0.090 |
+| 33.7 | 4.73 | 1.327 | 1.03 | 6.3 | 3.3, 9.8 | 82 | 0.112 |
+| 40 | 3.36 | 0.743 | 0.11 | 5.3 | 2.8, 8.2 | 97 | 0.142 |
+| 60 | 1.49 | 0.155 | 0.02 | 3.5 | 1.8, 5.5 | 146 | 0.747 |
 <!-- END bench -->
 
-- **The recoater** stops at about 2 N (2 kg at 1 m/s²). That rings the frame by 5 µm at 33.7 Hz and 9 µm at 25 Hz,
-  which has decayed to 0.6-1.8 µm 0.5 s later. `ftctl` never scans while the recoater or the hopper moves: release,
-  the photo and the dwell come between the spread and the scan. Adding a 0.3-0.5 s `scan_settle_s` after the spread
-  makes that explicit.
+- **The recoater** stops at about 2 N (2 kg at 1 m/s²). That rings the frame by 5 µm at 33.7 Hz and 9 µm at 25 Hz.
+  `ftctl` never scans while the recoater or the hopper moves, and now waits `scan_settle_s` (0.3 s) after the spread
+  ends. By then the ring is down to 1.3 µm at 33.7 Hz and 3.3 µm at 25 Hz. On a 25 Hz frame, set it to 0.5 s
+  (1.8 µm).
 - **The hopper's vibration motor** (QFF-130DHVZ, about 200 Hz) runs only while dosing, before the spread.
 - **Fans** (Noctua 33.3 Hz, the E3 pump 28.75 Hz) put about 0.04 N of unbalance into the frame. That moves the spot
   1 µm at worst if a fan sits on the mode, and 0.1 µm 15 % away from it. Detune the fan's PWM if a tap test finds a
@@ -398,26 +441,45 @@ layer. It includes the purge (the Ø40's CFD, or T3's allowance) and the cool-do
 - **The chiller** stands on the floor. Its 57.5 Hz reaches the frame through the floor, at 0.1 µm at 33.7 Hz. It would
   be the largest source only for a frame mode near 60 Hz.
 - **The galvo's reaction:** nanometers.
-- **The floor:**
-  - at 100 µm/s, a busy lab floor (VC-A is 50 µm/s), a pure tone right at the mode moves the spot 6 µm;
-  - as a band, the way floors are measured, it moves it about 1 µm;
-  - an "office" floor (400 µm/s) would move it about 4 µm.
+- **The floor** is the one source that can use up the 8 µm. Floors are measured, and the VC curves written, as rms
+  velocity in 1/3-octave bands. At 100 µm/s in the band around the mode:
+  - the spot moves 3.3 µm rms at 33.7 Hz, 9.8 µm at 3σ, so 33.7 Hz is fine up to about 80 µm/s;
+  - at 25 Hz it is fine up to about 60 µm/s, at 40 Hz about 100, at 60 Hz about 150;
+  - a pure tone right at the mode, from a pump or a fan in the building, moves it 6.3 µm per 100 µm/s at 33.7 Hz.
 
-**So the 60 Hz minimum isn't needed.** Replace R-FRAME-60HZ with:
+  For scale: VC-A, for optical benches and microscopes, is 50 µm/s; ISO's operating-theater curve is 100, office
+  400, workshop 800. The first pass of Dec 17 (09:29) put the band's effect at a third of this: it divided by 2 where
+  Miles' equation divides by the band's width, 0.23. The model also counts the whole mode as excited by the floor,
+  which is conservative for a mode in which the head and the bed move against each other.
 
-- a first head-to-bed mode of at least 25 Hz, measured by a tap test;
-- no head-to-bed mode within 15 % of a running fan, pump or compressor speed;
-- a settle of at least 0.3 s between the spread and the scan.
+**So the 60 Hz minimum isn't needed, but the floor sets what is.** Replace R-FRAME-60HZ with:
 
-At 25 Hz every source but a tuned floor tone stays under 2 µm while the laser is on.
+- a first head-to-bed mode, measured by a tap test, of at least 25 Hz on a floor under 60 µm/s, 33 Hz under 80 µm/s,
+  or 40 Hz under 100 µm/s (1/3-octave rms velocity at the mode);
+- no head-to-bed mode within 15 % of a running fan, pump, compressor or building tone;
+- at least 0.3 s between the spread and the scan (0.5 s below 30 Hz).
 
-**Head and bed on one frame matter more than the bench.** The front gantry posts stand on bench foot plates, so the
-bench is part of the head-to-bed loop: that is the drop from 46.5 Hz to 33.7 Hz. Tying the front posts' feet to the
-base rails, which carry the box and the bed, puts the head and the bed on one frame. Then the bench only carries the
-machine. That is a CAD and FE change, still to do in this PR. The existing bench then only has to be level, solid and
-free.
+**The frame and the bench matter about equally.** The FE of issue 409 ([`fixturing.md`](../../analysis/out/fea/fixturing.md) §3)
+already ran the cases that answer it. The first head-to-bed mode:
 
-**Checks on the CB 154 bench, for Sterling** (phone and tape measure, about 15 min):
+| frame | on a rigid base | on the anchored bench |
+|---|---:|---:|
+| T-slot as drawn (B10 braces) | 46.5 Hz | 33.7 Hz |
+| T-slot, base and back-post joints doubled | 50.1 Hz (with B10, brace ends too) | 35.6 Hz |
+| the same, front posts and base frame on one 3/4 in. aluminum plate in the top | | 37.2 Hz |
+| welded steel | 70.1 Hz | 56.5 Hz (on a 2 in. steel plate in the top) |
+
+- **The bench** costs 10-15 Hz whatever the frame.
+- **The frame** is worth 20 Hz or more from T-slot to welded steel.
+- **One plate under the head and the bed** gains under 2 Hz. The posts and the base frame then share a plate, but the
+  plate still lies on the bench top. The first pass said that tying the front posts to the base rails would take the
+  bench out of the loop; the plate case says it won't. Only a stand under the machine that is stiffer than the
+  bench, or a stiffer frame, moves the mode much.
+
+For the first coupons, the T-slot frame on the CB 154 bench is fine if the floor is under about 80 µm/s and a tap test
+finds the head-to-bed mode near the modeled 30-35 Hz. Welded steel is the fix if the floor is noisy.
+
+**Checks on the CB 154 bench and floor, for Sterling** (phone and tape measure, about 20 min):
 
 1. **Is it free?** The inventory found CB 154's tables in use by the atomizer.
 2. **Top:** what it is made of (steel, butcher block, laminate on particle board, phenolic) and how thick.
@@ -425,16 +487,27 @@ free.
 4. **Frame and legs:** welded or bolted; braced or not (a lower shelf or cross rails count); leveling feet; whether
    it is anchored to the wall or floor.
 5. **Knock test.**
-   - Put the phone flat on the bench's middle. Use phyphox's "Acceleration (without g)" with its FFT, or any
-     accelerometer app that shows a spectrum.
+   - Put the phone flat on the bench's middle. Use phyphox's acceleration spectrum, or any accelerometer app that
+     shows a spectrum.
    - Thump the top beside it with the side of a fist. Note the first clear peak in Hz, and how long the ringing lasts.
    - Then lean on a corner and push it sideways by hand. Does it rack?
-   - Above about 15 Hz, with the ringing gone in under half a second and no racking, it's fine.
-6. **Room under the bed:** can a Ø75 hole go through the top under the bed? Is there nothing (a drawer, a shelf, a
-   cross rail) within 80 mm below it? If not, use the risers (A44).
-7. **The cylinder spot:** does the booth's third spot have its own restraint at two heights? If so, S22 isn't needed.
+   - The modeled bench's top twists at 18.3 Hz. A first peak at about 15 Hz or more, with the ringing gone in under
+     half a second and no racking, means FT-1 should land near the modeled mode.
+6. **The floor.** Put the phone flat on the floor where the bench stands, for 60 s, with nobody walking and the
+   atomizer's pumps, the compressor and the room's HVAC running as they would during a build. Then do the same on the
+   bench top. Read the largest peak between 20 and 60 Hz.
+   - Under about 0.01 m/s² (1 mg): quiet. That is roughly 50-60 µm/s at 30 Hz, near what a phone can resolve.
+   - 0.01-0.02 m/s²: about 50-100 µm/s. Fine for the modeled 33.7 Hz frame only at the low end; note the peak's
+     frequency, and keep the machine's modes 15 % away from it.
+   - Over 0.02 m/s²: noisy for this frame. Look for the source (a pump on the same slab) or plan the welded frame.
 
-If the bench fails 1-5, buy B0004 ($769). The plan stays under the cap (V1b).
+   A phone is near its noise floor here. For a firm number, borrow a vibration meter or a piezo accelerometer.
+7. **Room under the bed:** can a Ø75 hole go through the top under the bed? Is there nothing (a drawer, a shelf, a
+   cross rail) within 80 mm below it? If not, use the risers (A44).
+8. **The cylinder spot:** does the booth's third spot have its own restraint at two heights? If so, S22 isn't needed.
+
+If the bench fails 1-5, buy B0004 ($769). The plan stays under the cap (V1b). If the floor fails 6, the bench doesn't
+fix it: the frame does.
 
 ## Dates
 
@@ -442,8 +515,8 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
 
 | milestone | date | what it waits for |
 |---|---|---|
-| order the new lines (A40-A52, A07 and A08 at 250 and 200 mm) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
-| ask the industrial hygienist about the third cylinder | now | issue 190's contact |
+| order the new lines (A41-A52, A07 and A08 at 250 and 200 mm; A40 waits) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
+| ask the industrial hygienist about the third cylinder; read the Nilfisk's nameplate; the bench and floor checks (section D) | now | issue 190's contact; Sterling |
 | first tracks, shallow Ø40 | about Jan 14 | PR 557's path, unchanged |
 | first coupons, shallow Ø40 | about Jan 26-27 | the parameters |
 | tall Ø40 made at BYU (well and tube, plate, discs, gland cap, port plate T, drive arm; about 12-20 h) | Jan 5-23 | the shop queue after FT-1's own pieces |
@@ -451,9 +524,11 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
 | **first flat bars, T3** | **about Feb 2-10** | the T3 pieces (37-83 shop hours); the 86 L/min checks (1-3 days); one bar per build on one cylinder |
 | three flat bars per build | after the industrial hygienist's OK for a header and a fourth cylinder | G2b and B0247's second cylinder (later, $680) |
 
-## Not done yet in this PR (planned for the rest of the run)
+## Not done yet in this PR
 
-- The CAD of the interface and the tall module in `cad/`: the well, port plate T, the drive and the clamp under the
-  box, the MK-41 hopper. Fit checks against the box floor, the base frame, the bench and the cover-slide holder.
-- The FE re-run with the front gantry posts tied to the base rails.
-- The `ftctl` changes and their tests.
+- **The CAD of the interface and the tall module** (in progress, Dec 18): the well, port plate T, the drive and the
+  clamp under the box, and their fit against the box floor, the base frame, the bench and the cover-slide holder.
+  The MK-41 hopper isn't drawn.
+- **No new FE run.** The issue 409 cases above already answer "frame or bench" and "one plate under both"; a case
+  with the front posts bolted to extended base rails would land between the 35.6 and 37.2 Hz cases.
+- **Most new lines are estimates** (A40-A44, A50-A52). Digi-Key's API was out of calls for the day when this ran.

@@ -214,12 +214,16 @@ def plan(rows, adds, live):
             raise SystemExit(f"unknown action {d['action']!r} for {d['key']}")
         out.append(row)
     for a in adds:
+        # an added line in group "later" (issue 544's build modules: the dead-leg valve set) is tracked, not bought now
+        later = a["group"] == "later"
         out.append(OrderedDict(
             kind="added line", bom_id=a["add_id"], order_list_id="", parts_csv_id=a["replaces"], section="added",
-            group="now", via=a["via"], subassembly="", description=a["item"], vendor=a["vendor"],
-            part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0, cost_base=MONEY(a["ext_usd"]),
-            phase="now", source=f"buy (in place of {a['replaces']})", cost_now=MONEY(a["ext_usd"]), cost_later=0.0,
-            cost_if_check_fails=0.0, decision=a["replaces"], category="substitute", when="",
+            group="later" if later else "now", via=a["via"], subassembly="", description=a["item"],
+            vendor=a["vendor"], part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0,
+            cost_base=MONEY(a["ext_usd"]), phase="later" if later else "now",
+            source="buy later" if later else f"buy (in place of {a['replaces']})",
+            cost_now=0.0 if later else MONEY(a["ext_usd"]), cost_later=MONEY(a["ext_usd"]) if later else 0.0,
+            cost_if_check_fails=0.0, decision=a["replaces"], category="defer" if later else "substitute", when="",
             price_status=a["price_basis"], cost_services=0.0))
     return out
 
@@ -675,7 +679,7 @@ def compute():
     for o in on:
         on_groups[o["group_cap"]] += o["cost_now"]
     for a in adds:
-        if a["order_list_id"] not in {o["id"] for o in on}:
+        if a["order_list_id"] not in {o["id"] for o in on} and a["group"] != "later":
             on_groups[a["group"]] += MONEY(a["ext_usd"])
     t["order_list_under_cap_by_group"] = {k: round(v, 2) for k, v in on_groups.items()}
     t["order_now_total"] = round(on_groups.get("now", 0), 2)

@@ -116,12 +116,15 @@ def test_the_tall_module_flushes_its_tube_homes_up_and_settles_before_each_scan(
     def move_abs(pos, *a, **k):
         if abs(pos - mo.piston_min_mm) < 1e-9:
             lows.append(r.sup.sm.state.value if hasattr(r.sup.sm, "state") else "")
+            pcts.append(r.sup.snap["o2_pct"])
         return mv(pos, *a, **k)
+    pcts = []
     r.m.piston.move_abs = move_abs
     s = r.run(3, finish=False)
     assert s["result"] == "complete", s.get("fault")
     assert len(lows) == MODULES["v40"].deadleg_strokes                     # three strokes to the bottom ...
     assert all(x in ("PURGE", "") for x in lows)                            # ... all in the purge, the plate bare
+    assert all(p < cfg.gas.deadleg_below_pct for p in pcts)                 # ... once the box is mostly argon
     assert any(e["code"] == "DEADLEG" for e in r.log.events) and r.sup.times["deadleg_s"] > 0
     # every homing: the recoater first, the piston only once it's done; the piston homes up, to the drive's top
     names = [n for _, n in homes]
