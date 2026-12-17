@@ -19,6 +19,10 @@ the tables give each sum to the dollar.
 - **Later: about $27,500 more**, for about $58,500 of hardware in the eventual machine. That's the monitoring, the T3
   and Ø25 beds, the chilled-water loop, the two new Zaber stages, a glovebox and the safety items EHS hasn't asked
   for yet. About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
+  - **That one can break the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $350
+    over. Two possible offsets, neither checked: a spare lab PC with a full-height PCIe slot in place of the
+    refurbished one ($415), or an existing lab bench in place of the new workbench ($769). If every owned item
+    failed, the total would be about $2,000 over.
 - **Before: about $61,500** of hardware in the order rows, or $59,000 in `bom-full`'s shop route, which the issue
   quotes. **Shop time and services, about $10,500, are labor and sit outside the cap** in every figure here.
 - **Nothing a safety review requires is cut** ([below](#kept-what-a-safety-review-requires)). The Class D stays: it's
