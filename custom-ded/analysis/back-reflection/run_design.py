@@ -68,6 +68,28 @@ def forward_radius(h, n=60_000, seed=3):
     return float(math.sqrt(np.average(r2, weights=down.w)))
 
 
+def escape_stats(esc, work):
+    """Where the light that leaves the nozzle region goes, in the machine frame (the work level, x the scan
+    direction, the head's top leaning toward -x for push): power, polar angle from straight up (5, 50 and 95 %) and
+    the weighted mean azimuth (0 = +x, 90 = +y)."""
+    if esc is None or len(esc) == 0 or esc.w.sum() <= 0:
+        return dict(W=0.0)
+    d = work.to_s(esc.d)
+    up = d[:, 2] > 0
+    w, d = esc.w[up], d[up]
+    if w.sum() <= 0:
+        return dict(W=0.0)
+    th = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1)))
+    o = np.argsort(th)
+    cw = np.cumsum(w[o]) / w.sum()
+    q = [float(th[o][min(np.searchsorted(cw, f), len(o) - 1)]) for f in (0.05, 0.5, 0.95)]
+    m = np.average(d, axis=0, weights=w)
+    return dict(W=round(float(esc.w.sum()), 2), W_up=round(float(w.sum()), 2),
+                polar_deg_p5_p50_p95=[round(x, 1) for x in q],
+                mean_azimuth_deg=round(float(np.degrees(np.arctan2(m[1], m[0]))) % 360, 1),
+                mean_dir=[round(float(x), 3) for x in m / np.linalg.norm(m)])
+
+
 def groups(t):
     g = lambda *k: sum(t.get(x, 0.0) for x in k)  # noqa: E731
     return dict(core=g("core"), cladding=g("cladding"),
@@ -138,7 +160,8 @@ def main():
         rows.append(dict(case=label, tilt=tilt, defocus=dz, **{k: round(v, 3) for k, v in g.items()},
                          return_rms_radius_at_window_mm=round(r_ret * 1e3, 2),
                          forward_rms_radius_at_window_mm=round(r_fwd * 1e3, 2), window=win,
-                         nozzle_water_dT_K_at_1p5_Lmin=round(g["nozzle"] / (1.5 / 60 * 4186), 2)))
+                         nozzle_water_dT_K_at_1p5_Lmin=round(g["nozzle"] / (1.5 / 60 * 4186), 2),
+                         escape=escape_stats(ex.get("escape"), work)))
         print(f"{label[:60]:60s} tilt {tilt:2d}: fiber end {g['fiber_end']:6.1f} (core {g['core']:6.2f} clad "
               f"{g['cladding']:6.1f}) walls {g['walls_all']:6.1f} nozzle {g['nozzle']:5.1f} tap {g['tap']:6.1f} "
               f"window {g['through_window']:6.1f} | window dT fumed {win['fumed']['dT_total_K']:6.1f} K "
