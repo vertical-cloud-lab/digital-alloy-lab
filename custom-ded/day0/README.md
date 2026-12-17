@@ -44,6 +44,10 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
   two-pole 20 A circuit of its own (about $2,500), or a 60 A circuit for the whole DED. The room would then take
   4.6–5.8 kW from the DED instead of 1.5–1.6 kW, since everything the DED and its chiller draw stays in the room
   ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
+- **How Facilities takes it on** (PF's work-order pages, read through the lab's BYU network link because they refuse
+  the runner): the college's representative files a work order and PF's estimate is free. Work over $5,000 needs the
+  dean's or director's and a vice president's approval as a priority project, so plans II–IV would likely need it and
+  plan I is at the line. The request asks for the estimate early, since that step adds time to every plan.
 - **FT-1's $35,000 hardware cap:** nothing here adds FT-1 hardware. Its circuits are Facilities' work, outside the cap
   (PR 294's `budget-35k/README.md`), and the request asks Facilities to price FT-1's part separately.
 
