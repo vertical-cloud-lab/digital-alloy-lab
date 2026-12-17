@@ -197,6 +197,19 @@ can make matched lots for an equivalency study. **Twin campaign:** pick three sp
 trim part, a bracket); print LPBF 316L coupons and features next to cast CF8M references; measure tensile,
 corrosion and surface finish in the passages; and build the equivalency data package a dedicating entity would use.
 
+## Starting points for the next wave
+
+Our proposal for where the market, letter-of-intent and twin-campaign work could start on each anchor. Organizations
+are named; people are not.
+
+| | A. Bottom nozzles and filters | B. Test-reactor capsules | C. Obsolete spares |
+|---|---|---|---|
+| Ask first | the fuel-engineering groups of the three US fuel vendors; EPRI's fuel reliability work | ORNL's HFIR experiment and AMMT teams; NSUF at INL; MIT's reactor lab | utilities' obsolescence and supply-chain groups; EPRI's plant-support and obsolescence work; commercial-grade dedicating entities |
+| Letter-of-intent ask | name a strut size range and alloy (316L, 718 or low-cobalt 718) for which they would screen printed coupons | name a capsule geometry and alloy they would test out of pile, then propose for an NSUF irradiation | name three obsolete items (an impeller, a valve trim part, a bracket) and the cast or wrought grade each must match |
+| First FT-1 run | strut and mesh coupons at 0.3-1.0 mm over a power and speed window, plus the [AMBN](westinghouse-am-bottom-nozzle-ambn-farley/print/filter-strip-8x3-cells.png) and [718 plate](westinghouse-am-in718-17x17-bottom-nozzle-plate-anl-ndt-article/print/gt-strip-7.5x3.5-pitch.png) strips | whole [316H](ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/print/whole-part.png) and [316L](ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule/print/whole-part.png) capsule housings and [thin-wall rings](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/print/ring-15mm.png) | coupons and small features in 316L printed next to cast CF8M reference bars |
+| Measure | strut diameter against nominal, porosity by CT, tensile strength of strut lattices | wall thickness and roundness, porosity, burst pressure | tensile, corrosion screening, roughness inside passages |
+| Go if (our targets) | a model predicts strut diameter within about 10 % across the window | walls hold within the drawing's tolerance at the capsule's size | printed 316L meets or beats CF8M's minimum properties with margin |
+
 ## Which to lead with
 
 - **B** is the quickest to a letter of intent. It has few, identifiable buyers, a DOE route that has already
