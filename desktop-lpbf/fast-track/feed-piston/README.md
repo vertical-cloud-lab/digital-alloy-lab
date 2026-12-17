@@ -195,8 +195,8 @@ vibrated: 0.0333333 -> 0.476, 0.0666667 -> 0.510, 0.1 -> 0.535 (s of shaking -> 
   the stress grows with depth as σ = ρgλ(e^{z/λ} − 1). This is Janssen's passive case, with k 0.4 and wall μ 0.3
   (estimates); λ = D_h/(4kμ). At the bottom of the T3's 85 mm column that is 2.1 kPa, where the DEM packs loose
   powder to 0.60. The Ø40's 25 mm column sees at most 0.4 kPa and packs to 0.55. So the powder a deep chamber doses
-  late in a build is denser than what it doses first: up to 16 % more mass a step on the T3 if it keeps that
-  compaction, which stiff metal grains mostly do. That is within a dose factor of 2.
+  late in a build is denser than what it doses first: up to 16 % more mass a step on the T3, if it keeps that
+  compaction when it reaches the lip (the DEM can't say; see the next point). That is within a dose factor of 2.
 - **A model limit.** Unloaded from 300 Pa or more, the DEM's columns spring back looser than they started. The
   softened 5 MPa contacts store about 580 times the elastic energy of real AlSi10Mg grains, so these values are
   artifacts and are flagged † in the table. The depth map uses the packing under load instead.
@@ -269,8 +269,8 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
   0.403 mg per mm of width. Even so, the packing, coverage, holes and roughness come out within a few percent, and the
   surplus goes to the overflow. The heap in front of the cord ends at the same packing, 0.42, whether it started from
   the chamber's 0.53 slab or the hopper's 0.44 pile. The cord sets the layer, not the supply.
-- **The chamber's layer starts thin.** Its first mm on the plate gets 0.45 of the measured zone's mean in both chamber
-  runs (loose and tapped), against 0.96 from the hopper. It isn't the heap: at the plate's edge the chamber's heap is
+- **At DF 2 the chamber's layer starts thin.** Its first mm on the plate gets 0.45 of the measured zone's mean in both
+  chamber runs (loose and tapped), against 0.96 from the hopper. At DF 1 it doesn't (1.01). It isn't the heap: at the plate's edge the chamber's heap is
   already as loose as the hopper's (0.43–0.45) and larger (0.16 against 0.13 mm² a mm). The strip has a 0.5 mm land
   after the chamber, where the hopper's pile travels 3.7 mm of deck before the plate. A run with FT-1's 4 mm land (pl_df2_l4) tests whether that is the cause; it is still running.
 - **The tapped chamber, one run: a denser layer, not yet beyond noise.** Packing 0.188 ± 0.016 against 0.159 ± 0.006 for the loose chamber, coverage 37 % against 33 %, holes 20 % against 25 %, with 3 % more solid delivered and the same heap packing (0.42). The difference is under two standard errors, and the pieces of one plate are neighbors, so the real run-to-run spread is larger. A second run of each, with another slice of the fill and another rough floor, is under way (cases pl_df2_r2 and pt_df2_r2).
