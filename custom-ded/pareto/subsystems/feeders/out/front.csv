@@ -1,0 +1,20 @@
+option_id,label,cost_expected,cost_per_channel,weeks_to_five,heel_frac,response_s,risk,coverage_pct,on_front,gated_out
+F-POW5VIB,"5 lab-built vibratory feeders (small hopper over a vibrating channel, on a load cell)",3815.0,763.0,12.8,0.02,4,0.23,95.2,True,
+F-POW5LAB,"Build five: 5 lab-built weighing feeders (one design, two groove sizes: 0.03-3 and 0.5-8 g/min)",4065.0,813.0,13.8,0.016,6,0.23,100.0,True,
+F-POW5MIX1,"Buy one, build four: 1 Chinese disc feeder (Cu base, and the first walls) + 4 lab-built weighing feeders (Monel 400, Al-50Cu, Fe, Cu-30Mn)",8077.5,1615.5,11.5,0.016,20,0.21,100.0,True,
+F-POW5PML,"5 Powder Motion Labs feeders: 1 X3W (Cu) + 4 X3E (Monel 400, Al-50Cu, Fe, Cu-30Mn)",57815.0,11563.0,9.0,0.03,5,0.15,100.0,True,
+F-POW1LAB,"1 lab-built small-lot weighing feeder (BOM H05: stepper disc, 150 mL hopper on a load cell, sealed housing; no MFC)",450.0,nan,5.5,0.016,6,0.2,0.0,False,not five channels; box coverage 0.0 %
+F-POW2LAB,"Lab-built 2-hopper powder feeder (stepper disc or auger, 50-200 mL hoppers for 0.5 kg atomizer lots)",2010.0,nan,7.0,0.016,6,0.2,0.0,False,not five channels; box coverage 0.0 %
+F-POW5AUG,5 lab-built micro-auger (screw) feeders on load cells,3815.0,763.0,12.8,0.04,8,0.23,9.8,False,box coverage 9.8 %
+F-POW1,1 commercial powder feeder (Chinese disc or scraper type),4462.5,nan,11.5,0.14,20,0.09,0.0,False,not five channels; box coverage 0.0 %
+F-POW2,"2 commercial powder feeders (one dual-hopper unit, Greenstone GST-SF2 class)",8523.75,nan,11.5,0.14,20,0.09,0.0,False,not five channels; box coverage 0.0 %
+F-POW2CN,"2 Chinese single-hopper disc feeders (0.5-1 L hoppers, Ar carrier, 0-10 V speed input)",8925.0,nan,11.5,0.14,20,0.09,0.0,False,not five channels; box coverage 0.0 %
+F-POW3CL,CuDED-1 as designed: 2 Chinese disc feeders + 1 lab-built weighing feeder (BOM H03 + H05),9375.0,nan,11.5,0.14,20,0.12,4.7,False,not five channels; box coverage 4.7 %
+F-POW5MIX,"Buy two, build three: 2 Chinese disc feeders (Cu, Monel 400) + 3 lab-built weighing feeders (Al-50Cu, Fe, Cu-30Mn)",12090.0,2418.0,11.5,0.016,20,0.18,64.9,False,box coverage 64.9 %; wall power 0.31 kW
+F-POW5US,"2 Chinese disc feeders (Cu, Monel 400) + 3 lab-built ultrasonic capillary feeders (Al-50Cu, Fe, Cu-30Mn)",12240.0,2448.0,11.5,0.01,20,0.18,56.9,False,box coverage 56.9 %
+F-POW4,4 commercial powder feeders (two dual-hopper units),17047.5,nan,11.5,0.14,20,0.09,40.0,False,not five channels; box coverage 40.0 %; wall power 0.40 kW
+F-POW5CN,"5 Chinese single-hopper disc feeders (Cu, Monel 400, Al-50Cu, Fe, Cu-30Mn)",24127.5,4825.5,11.5,0.14,20,0.09,0.4,False,box coverage 0.4 %; wall power 0.52 kW
+F-POW6DUAL,"3 Chinese dual-hopper disc feeders (6 hoppers, one spare)",27386.25,5477.25,11.5,0.14,20,0.09,0.4,False,box coverage 0.4 %; wall power 0.52 kW
+F-USED9MP,"Used Sulzer Metco 9MP fluidized-bed feeders (thermal spray), one per channel",44310.0,8862.0,4.8,0.6,30,0.05,0.0,False,box coverage 0.0 %; wall power 0.52 kW
+F-POW6TWIN,3 Oerlikon Metco Twin 150 volumetric disc feeders (6 hoppers),76815.0,15363.0,13.0,0.14,20,0.15,0.4,False,box coverage 0.4 %; wall power 0.52 kW
+F-POW5GTV,"5 GTV PF disc feeders with 0.5 L hoppers (no stirrer), one line each",76815.0,15363.0,11.0,0.08,20,0.15,0.4,False,box coverage 0.4 %; wall power 0.52 kW

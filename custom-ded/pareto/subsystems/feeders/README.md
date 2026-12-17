@@ -98,22 +98,26 @@ Notes on the numbers:
   load cell with an NAU7802 resolves, so the weight calibrates the volumetric feed and counts the powder used per pad
   and the heel; it doesn't close a seconds-scale loop (estimate). A 1 kg cell would help.
 
-## 4. The front (draft; `front.py` comes with checkpoint 2)
+## 4. The front
 
-Five-channel sets only, each with `X-CH5`, gated on box coverage of at least 90 % (model), a 45-150 µm Cu-alloy
-powder in argon carrier, and no more than 0.3 kW of wall power for the feeders (the design's budget gives 0.24 kW
-for two). Objectives: expected cost per channel, weeks to five working channels (lead plus build at 20 h a week),
-the heel as a share of a 0.5 kg lot, response, and risk.
+[`front.py`](front.py) writes [`out/front.csv`](out/front.csv) and [`out/front.png`](out/front.png). Candidates are
+the `F-` sets, each five-channel set with `X-CH5` added. Gates: five channels, box coverage of at least 90 % (model),
+powder in argon carrier, no more than 0.3 kW of wall power. Objectives, all minimized: cost per channel, weeks to
+five working channels (the larger of lead and build hours at 20 h a week, plus 1 week; estimate), heel as a share
+of a 0.5 kg lot, response, and risk. Risk is a heuristic (estimate): 0.05, plus 0.03 per lab-built channel, 0.03 if
+the first-wall feeder is lab-built, 0.04 for an import, 0.10 for quote only.
 
 | Set | Per channel | Weeks | Heel / 0.5 kg | Response | Risk |
 |---|---|---|---|---|---|
-| `F-POW5MIX1` (pick) | about $1,500 | about 12 | 1.6 % | 20 s | 0.17 |
-| `F-POW5LAB` | $813 | about 15 | 1.6 % | 6 s | 0.23 |
-| `F-POW5VIB` | $763 | about 14 | 2 % | 4 s | 0.19 |
-| `F-POW5PML` | about $11,500 | about 11 | 3 % | 5 s | 0.05 |
+| `F-POW5VIB` | $763 | 12.8 | 2 % | 4 s | 0.23 |
+| `F-POW5LAB` (runner-up) | $813 | 13.8 | 1.6 % | 6 s | 0.23 |
+| **`F-POW5MIX1` (pick)** | **$1,615.50** | **11.5** | **1.6 %** | 20 s | **0.21** |
+| `F-POW5PML` (quote only) | $11,563 | 9.0 | 3 % | 5 s | 0.15 |
 
-Gated out: every set with a 1 g/min floor on a solute channel (`F-POW5CN`, `F-POW6DUAL`, `F-POW6TWIN`,
-`F-POW5GTV`, `F-USED9MP`, `F-POW5MIX` at 65 %), the auger set (10 %) and the ultrasonic set (57 %).
+All four are non-dominated; the pick is the fastest and lowest-risk of the three sets with a price. Gated out: every
+set with a 1 g/min floor on a solute channel (`F-POW5CN`, `F-POW6DUAL`, `F-POW6TWIN`, `F-POW5GTV`, `F-USED9MP`,
+`F-POW5MIX` at 65 %; the first four and the used set also exceed 0.3 kW), the auger set (10 %), the ultrasonic set
+(57 %), and the sets with fewer than five channels.
 
 ## 5. The five feedstocks
 
@@ -182,16 +186,15 @@ If the lead extends L02's duty to the Chinese parts, take H03's duty out of the 
     Adafruit, Pololu and Alicat read);
   - Western feeders: Powder Motion Labs, Oerlikon Metco, GTV, and used Metco units;
   - the five feedstocks;
-  - the coverage model;
-  - options.csv, feedstocks.csv, reads.csv and pick.json.
-- Not done (checkpoint 2):
-  - `front.py` with `out/front.csv` and `out/front.png`: run `python3 front.py`;
-  - the heel model (`heel.py`) and the transport-delay model (`transport.py`);
-  - the powder cost per pad at the twin's rate.
+  - the coverage model, options.csv, feedstocks.csv, reads.csv and pick.json;
+  - `front.py`, `out/front.csv`, `out/front.png` (`python3 front.py`, under a second).
+- Not done:
+  - the heel model, the transport-delay model and the powder cost per pad at the twin's rate (extensions; resume by
+    writing `heel.py`, `transport.py` here and reading `custom-ded/compare/twin.py`).
 
 ## 9. Reads
 
-41 live reads (see `reads.csv`): Made-in-China by plain curl (12 pages), the lab Pi (4: AliExpress, the Oerlikon
+51 live reads (see `reads.csv`): Made-in-China by plain curl (12 pages), the lab Pi (4: AliExpress, the Oerlikon
 download center, Surplus Record, Alibaba), WebFetch (6), store JSON and HTML by curl, and 4 web searches. Blocked:
 Alibaba (CAPTCHA through the Pi, not retried), Surplus Record from the runner (Cloudflare; it loaded through the
 Pi), and eBay (403, known; not tried). Oerlikon, GTV, Greenstone and Powder Motion Labs publish no prices.
