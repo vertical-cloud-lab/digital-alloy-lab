@@ -1,0 +1,145 @@
+slug: spee3d-pc22-warrior-front-towing-eye
+part: UK Warrior IFV front towing eye, cold-spray printed in Al 6061 at Project Convergence 2022
+catalog_id: spee3d-pc22-warrior-front-towing-eye
+generated_utc: '2026-12-17T21:50:46Z'
+fidelity:
+  grade: D
+  reason: 'shape and proportions read from SPEE3D''s photo of the machined part (S1): a base plate with counterbored
+    holes along its long edges and a central lug with a sloped front and a machined pin bore. No dimension is published;
+    the size is set so the as-printed volume matches the stated 6 kg print weight, and the gloves beside the as-sprayed
+    part only bound it to 190-320 mm (+-25 %).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray AM (SPEE3D WarpSPEE3D), heat treated and machined
+material: Al 6061
+sources:
+  S1:
+    title: SPEE3D chosen by the British Army for the US Army's Project Convergence exercise
+    org: SPEE3D
+    date: 2022-11
+    url: https://www.spee3d.com/spee3d-chosen-by-the-british-army-for-the-us-armys-project-convergence-exercise/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: 'captions ''Aluminium 6061 UK Warrior IFV Front Towing Eye. Print time: 5 hours. Print weight: 6kg/13.2lbs.''
+      and ''... newly printed from WarpSPEE3D while at Project Convergence, Fort Irwin''; photo of the machined
+      part (base plate with a row of four counterbored holes along each long edge, a central lug with a sloped front
+      and a machined pin bore); photo of the as-sprayed part beside a pair of work gloves; towing eye and shackle
+      together printed in 8 hours, then heat treated and machined on site'
+  S2:
+    title: Additive manufacturing technology demonstrated at US Army Project Convergence exercise
+    org: Defense Advancement
+    date: 2022-11
+    url: https://www.defenseadvancement.com/news/additive-manufacturing-technology-demonstrated-at-us-army-project-convergence-exercise/
+    license: copyrighted, cited only
+    used_for: second account of the same parts
+dimensions:
+  base_l:
+    value: 280.0
+    unit: mm
+    source: sized so the as-printed volume matches the stated 6 kg in Al 6061 (2220 cm3) with a machining allowance
+      of about 20 % (the as-sprayed part in S1 is visibly oversize); the gloves beside it give up to about 320 mm
+    uncertainty: +-25 %
+    note: sets the scale; every other length is a ratio read from S1's machined-part photo
+  base_w:
+    value: 173.6
+    unit: mm
+    source: S1 machined photo, base width about 0.62 of its length
+    uncertainty: +-15 %
+  base_t:
+    value: 25.2
+    unit: mm
+    source: S1 machined photo, base plate thickness about 0.09 of its length
+    uncertainty: +-25 %
+  lug_t:
+    value: 95.2
+    unit: mm
+    source: S1, lug thickness (measured along the bore axis, parallel to the hole rows) about 0.34 of the base length
+    uncertainty: +-20 %
+  lug_h:
+    value: 140.0
+    unit: mm
+    source: S1, lug top about 0.50 of the base length above the base's underside
+    uncertainty: +-20 %
+  lug_len:
+    value: 121.0
+    unit: mm
+    source: S1, the lug runs front to back from just behind the front hole row to the back edge (about 0.7 of the
+      base width), sloping up from its toe
+    uncertainty: +-20 %
+  bore:
+    value: 47.6
+    unit: mm
+    source: S1, machined pin bore about 0.17 of the base length (about 0.5 of the lug thickness)
+    uncertainty: +-20 %
+  bolt_d:
+    value: 17.0
+    unit: mm
+    source: S1, four holes along each long edge about 0.068 of the base length (M16 clearance, est.)
+    uncertainty: +-3 mm
+  cbore_d:
+    value: 28.0
+    unit: mm
+    source: S1, the holes are counterbored (counterbore about 1.6x the hole)
+    uncertainty: +-5 mm
+  corner_r:
+    value: 18.0
+    unit: mm
+    source: S1, rounded base corners (radius est.)
+    uncertainty: +-8 mm
+plausible_features:
+- the two back-corner holes (S1's as-sprayed photo shows one at a back corner; the machined photo shows only the
+  front row of four)
+- the lug's exact side profile
+- counterbore depth
+pins_down:
+- 'the topology: bolt-on base plate and a single central towing lug with a transverse pin bore (S1)'
+- aluminum 6061, 6 kg as printed in 5 hours, heat treated and machined on site (S1)
+still_guessed:
+- absolute size (scaled to the print weight)
+- hole count and pitch on the far edge
+- the bore diameter, which must take the tow pin or shackle
+model:
+  bbox_mm:
+  - 280.0
+  - 173.6
+  - 140.0
+  volume_mm3: 1874979.8
+  valid_solid: true
+  mass_g_in_original_material: 5062.4
+  mass_g_in_AlSi10Mg: 5006.2
+  stl_triangles: 3938
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0786
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 280.0
+      - 173.6
+      height_mm: 140.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1071
+      up_axis: z
+      footprint_dia_mm: 316.12
+      height_mm: 140.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.074
+      up_axis: y
+      footprint_dia_mm: 281.13
+      height_mm: 173.6
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1071
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.107x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: spee3d-pc22-warrior-front-towing-eye.step
+  stl: spee3d-pc22-warrior-front-towing-eye.stl
+  render: render.png
+section_suggestion: 'the lug top with the pin bore: about 85 x 90 x 11 mm slices, or the whole eye at 0.34x on the
+  T3 plate'
