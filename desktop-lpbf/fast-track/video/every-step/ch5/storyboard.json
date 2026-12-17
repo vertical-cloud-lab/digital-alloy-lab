@@ -2384,8 +2384,8 @@
     },
     {
      "k": "In-stock fallback",
-     "v": "ASCO 8210G002, if the tap gives 0.35–0.5 bar",
-     "tag": "source"
+     "v": "ASCO 8210G002, if the tap gives ≥ 0.5 bar",
+     "tag": "model"
     },
     {
      "k": "Sealant",
@@ -2393,7 +2393,7 @@
      "tag": "source"
     }
    ],
-   "gap": "Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv)"
+   "gap": ""
   },
   {
    "id": "5.0045",

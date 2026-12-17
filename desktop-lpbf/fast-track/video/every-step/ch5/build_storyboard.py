@@ -779,9 +779,8 @@ beat(S7, "Building side 1: valve, strainer, solenoid",
       F("Strainer", "Watts LF777SI, 3/4 in., 20 mesh", "source"),
       F("Solenoid", "Burkert 6213, 1/2 in., NC, 24 V DC", "source"),
       F("Solenoid lead time", "made to order: weeks", "source"),
-      F("In-stock fallback", "ASCO 8210G002, if the tap gives 0.35–0.5 bar", "source"),
-      F("Sealant", "PTFE tape", "source")],
-     "Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv)")
+      F("In-stock fallback", "ASCO 8210G002, if the tap gives ≥ 0.5 bar", "model"),
+      F("Sealant", "PTFE tape", "source")])
 
 beat(S7, "Building side 2: the flow cap and control valve",
      ('Next, a globe valve set once to cap our draw at 8 L/min, so the atomizer keeps its share. Then the '

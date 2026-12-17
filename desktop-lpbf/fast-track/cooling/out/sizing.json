@@ -1280,6 +1280,19 @@
    "min_tap_bar": 0.571
   }
  ],
+ "asco_fallback": {
+  "mopd_bar": 0.345,
+  "cases": [
+   {
+    "case": "correlation U",
+    "min_tap_bar": 0.431
+   },
+   {
+    "case": "half U",
+    "min_tap_bar": 0.9
+   }
+  ]
+ },
  "route": {
   "primary_m": 8.66,
   "source": "cad/out/cooling-route.json",

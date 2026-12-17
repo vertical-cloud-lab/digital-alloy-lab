@@ -3,7 +3,7 @@
 
 71 beats, 2,111 words of narration, 13.2 min rendered; it starts at 1:57:53 in the full video.
 
-Labels on screen: estimate 112, gap 48, model 100, source 229.
+Labels on screen: estimate 112, gap 48, model 101, source 228.
 
 The beats as a reviewer reads them (on screen, narration, panel, time in the video): [STORYBOARD.md](STORYBOARD.md). Rebuild: `build_storyboard.py` in this folder (see the docstring below), then `../es.py check|tts|render 5`.
 
@@ -67,7 +67,7 @@ Files and folders the chapter's scripts name:
 - `matplotlib.py`
 - `desktop-lpbf/fast-track/video/every-step`
 
-## Gaps shown on screen (40)
+## Gaps shown on screen (39)
 
 | Time | Beat | Step | Gap |
 |---|---|---|---|
@@ -93,7 +93,6 @@ Files and folders the chapter's scripts name:
 | 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0) |
 | 2:05:12 | 5.0041 | Step 1: Facilities' tie-in | Open with Facilities: who makes the tie-in, the work order, time and cost (question 7) |
 | 2:05:23 | 5.0042 | Step 2: the line to the skid | Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen |
-| 2:05:45 | 5.0044 | Building side 1: valve, strainer, solenoid | Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv) |
 | 2:06:08 | 5.0046 | Building side 3: exchanger, rotameter, check valve | Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter |
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
 | 2:06:52 | 5.0050 | Loop side 4: the manifold and three branches | Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling |

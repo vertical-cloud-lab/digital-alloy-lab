@@ -370,6 +370,10 @@ KV_BUILDING = dict(strainer=7.0,     # 3/4 in. Y-strainer, clean 20 mesh (parts-
                    check=6.0,        # 3/4 in. spring check valve (W16)
                    balls=20.0)       # four 3/4 in. full-port ball valves together
 CONTROL_VALVE = dict(name="Belimo B209 (1/2 in., Cv 0.8)", kv=0.8 * 0.865)
+# #493: the in-stock fallback for the solenoid (W13) is the pilot-operated ASCO 8210G002. It needs 5 psi across itself
+# to open and stay open (ASCO's 8210 catalog page, 'Min.' column; its metric table rounds it to 0.3 bar), and at the
+# design flow it would drop almost nothing on its own, so the tap has to give that 5 psi on top of the rest.
+ASCO_MOPD_BAR = 5 * 0.0689476
 
 # Pumps
 PUMPS = {
@@ -504,6 +508,7 @@ def run():
     # ---- 4. building side: valve, lines, atomizer
     route = route_length()
     prim = []
+    asco = []
     design = primary_flow_needed(DESIGN_Q_W, LOOP_SET_C, lpm_to_kgs(11.0), BCHW_T_SUPPLY[1], N_PLATES)
     design_half = primary_flow_needed(DESIGN_Q_W, LOOP_SET_C, lpm_to_kgs(11.0), BCHW_T_SUPPLY[1], N_PLATES, 0.5)
     for label, d in (("correlation U", design), ("half U", design_half)):
@@ -513,6 +518,8 @@ def run():
         dp_parts = sum((q_m3h / kv) ** 2 for kv in KV_BUILDING.values())
         dp_fixed = dp_line / 1e5 + d["dp_p"] / 1e5 + dp_parts
         dp_valve_open = (q_m3h / CONTROL_VALVE["kv"]) ** 2
+        asco.append(dict(case=label, min_tap_bar=round(dp_fixed - (q_m3h / KV_BUILDING["solenoid"]) ** 2
+                                                       + ASCO_MOPD_BAR + dp_valve_open, 3)))
         for dp_tap in BCHW_DP_TAP:
             dp_valve = dp_tap - dp_fixed
             kv = kv_needed(q_p, dp_valve) if dp_valve > 0 else float("inf")
@@ -523,6 +530,7 @@ def run():
                              valve_kv_pct=round(100 * kv / CONTROL_VALVE["kv"], 0) if kv < 99 else None,
                              min_tap_bar=round(dp_fixed + dp_valve_open, 3)))
     res["primary"] = prim
+    res["asco_fallback"] = dict(mopd_bar=round(ASCO_MOPD_BAR, 3), cases=asco)
     res["route"] = route
     res["design"] = dict(n_plates=N_PLATES, prim_lpm=round(design["lpm"], 2), prim_lpm_half_ua=round(design_half["lpm"], 2),
                          t_return=round(design["tp_out"], 1), loop_return=round(design["ts_in"], 1))
@@ -862,6 +870,10 @@ def write_md(res):
                  f"{fmt(r['kv_needed'], 2) if r['kv_needed'] < 99 else '–'} | "
                  f"{fmt(r['valve_kv_pct'], 0) + ' %' if r['valve_kv_pct'] is not None else 'too little'} | "
                  f"{r['min_tap_bar']:.3f} |")
+    af = {r["case"]: r["min_tap_bar"] for r in res["asco_fallback"]["cases"]}
+    L += ["", f"With the in-stock ASCO 8210G002 in place of the Burkert solenoid, which needs "
+          f"{res['asco_fallback']['mopd_bar']:.2f} bar (5 psi) across itself (ASCO's catalog), the lowest tap ΔP that "
+          f"works is {af['correlation U']:.2f} bar ({af['half U']:.2f} bar with half U)."]
     L += ["", f"The atomizer takes {a['atomizer_lpm']:g} L/min for 10 kW (a {a['atomizer_dT_K']:g} K rise). At the "
           f"design duty the fast track adds {a['our_lpm']:g} L/min, {a['share_pct']:g} % of the atomizer's flow and "
           f"{a['our_kw_vs_atomizer_pct']:g} % of its heat. If both come off the same branch, the branch's own friction "

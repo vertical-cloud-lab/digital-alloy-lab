@@ -88,6 +88,8 @@ Route from the atomizer's chilled-water valves to the skid: 8.7 m each way (cad/
 | half U | 0.7 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 0.528 | 0.60 | 87 % | 0.571 |
 | half U | 1.5 | 7.29 | 17.3 | 0.091 | 0.003 | 0.077 | 1.328 | 0.38 | 55 % | 0.571 |
 
+With the in-stock ASCO 8210G002 in place of the Burkert solenoid, which needs 0.34 bar (5 psi) across itself (ASCO's catalog), the lowest tap ΔP that works is 0.43 bar (0.90 bar with half U).
+
 The atomizer takes 15 L/min for 10 kW (a 9.5 K rise). At the design duty the fast track adds 2.82 L/min, 19 % of the atomizer's flow and 25 % of its heat. If both come off the same branch, the branch's own friction loss rises by about 41 % while both run (flow squared). A globe valve on our supply, set once against the rotameter, caps our draw so the atomizer always gets its share.
 
 ## 5. The loop side: pump and pressures

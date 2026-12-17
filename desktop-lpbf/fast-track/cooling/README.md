@@ -243,7 +243,7 @@ The chiller candidates and their fit to each configuration are in [`out/sizing.m
 | | Building loop | CW-6000DN |
 |---|---|---|
 | Cost | $3,500 of parts + tie-in $500–2,000 (estimate) = **$4,000–5,500** | $1,700–2,333 + a new circuit $500–2,000 (estimate) = **$2,000–4,500** |
-| Lead time | parts in stock, days, except the Burkert solenoid (made to order: weeks; the in-stock ASCO 8210G002 works if the tap gives 0.35 bar or more). Plus Facilities' approval and tie-in: unknown | days (eBay; the 220 V unit is stocked in the US), plus Facilities for the circuit: unknown |
+| Lead time | parts in stock, days, except the Burkert solenoid (made to order: weeks; the in-stock ASCO 8210G002 works if the tap gives 0.5 bar or more: it needs 5 psi, 0.34 bar, across itself on top of what the rest of the building side takes, 0.43 bar in all in `out/sizing.md`, 0.9 bar with half the heat transfer). Plus Facilities' approval and tie-in: unknown | days (eBay; the 220 V unit is stocked in the US), plus Facilities for the circuit: unknown |
 | 120 V circuit | **none new**: the 5 A pump plugs into any receptacle with room (not circuit B, at 15.2 of 16 A); the valve, solenoid and controller run on the 24 V supply. The dual-voltage Procon 828 motor (2.8 A at 230 V) could go on circuit A instead if it is 20 A | **a dedicated 120 V 20 A circuit**: the third circuit `day0/README.md` counts |
 | Heat into the room | **0.3 kW** (the pump) | **1.9–2.5 kW**, 2.6–3.2 kW at peak (the load plus the compressor's work, COP 2.5 estimate) |
 | Noise | a pump and a 1/4 hp motor, no compressor or fan (not published) | a compressor and condenser fan (TEYU publishes no figure) |

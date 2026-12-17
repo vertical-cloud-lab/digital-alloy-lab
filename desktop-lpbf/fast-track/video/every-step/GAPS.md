@@ -196,7 +196,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0) |
 | 2:05:12 | 5.0041 | Step 1: Facilities' tie-in | Open with Facilities: who makes the tie-in, the work order, time and cost (question 7) |
 | 2:05:23 | 5.0042 | Step 2: the line to the skid | Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen |
-| 2:05:45 | 5.0044 | Building side 1: valve, strainer, solenoid | Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv) |
 | 2:06:08 | 5.0046 | Building side 3: exchanger, rotameter, check valve | Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter |
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
 | 2:06:52 | 5.0050 | Loop side 4: the manifold and three branches | Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling |
