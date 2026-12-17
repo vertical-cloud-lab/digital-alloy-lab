@@ -44,10 +44,10 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
 <!-- BEGIN cap-answer -->
 - **Cost, and the cap is now tight.** PR 557 (merged into the fast-track branch this morning) put the T3 bed in the
   `now` list: budget-35k's `budget.py` now gives **$34,746, $254 under the cap**. So the board goes
-  in lean: 5 PCBs with 2 assembled (one for FT-1, one spare), **$153-225** (all 5 assembled would be $251-348).
-  - The board alone, less what it replaces (the Teensy 4.1, the VIBRATOR relay and its MOS module): **$34,887, PASS**
-    ($113 under).
-  - With the 24 V branch fuses as well: **$34,956, PASS** ($44 under).
+  in lean: 5 PCBs with 2 assembled (one for FT-1, one spare), **$161-232** (all 5 assembled would be $269-366).
+  - The board alone, less what it replaces (the Teensy 4.1, the VIBRATOR relay and its MOS module): **$34,894, PASS**
+    ($106 under).
+  - With the 24 V branch fuses as well: **$34,963, PASS** ($37 under).
   - Room has to come from somewhere for 551's board in any case (see [below](#cost-under-the-35000-cap)): issue 549's
     PR 556 moves the Windows PC to `later`, which frees about $345 by its own run.
 <!-- END cap-answer -->
@@ -209,11 +209,11 @@ result: PASS: no net crosses the isolation barrier, every net has two or more pi
 |---|---|---|---:|---|---|---|
 | U1 | Raspberry Pi Pico 2 (RP2350), socketed: a field-replaceable module, as issue 551's board | SC1631 | 1 | loose | not stocked (the search returns an unrelated part) | [SC1631](https://www.digikey.com/en/products/detail/raspberry-pi/SC1631/24627136): 34,329, $6.12 |
 | J1,J2 | 1 x 20 female headers, 2.54 mm, for the Pico 2 | PZ254-1-20-Z-8.5 | 2 | BYU | C2894943 (extended), 591, $0.25 | [PPTC201LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC201LFBN-RC/810158): 20,346, $1.14 |
-| U2 | quad RS-422 line driver, 5 V: PUL, DIR and ENA into the CL42T's opto inputs, one spare | AM26C31IDR | 1 | JLC | C34923 (extended), 58,592, $0.28 | [AM26C31IDR](https://www.digikey.com/en/products/detail/texas-instruments/AM26C31IDR/1689905): 77,452, $1.49 |
-| U3 | quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK | 74HCT125PW,118 | 1 | JLC | C131316 (extended), 3,505, $0.38 | SN74HCT125PWR: no exact match |
+| U2 | quad buffer, 3-state, 5 V CMOS: PUL, DIR and ENA into the CL42T's 5 V opto inputs, single-ended; one spare | SN74ACT126BQAR | 1 | JLC | C52940836 (extended), 100, $0.56 | SN74ACT126BQAR: not read yet (the API's daily limit was used up; run --live after 00:00 UTC) |
+| U3 | quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK | SN74AHCT126PWR | 1 | JLC | C155177 (extended), 813, $0.45 | SN74AHCT126PWR: not read yet (the API's daily limit was used up; run --live after 00:00 UTC) |
 | U4,U5 | dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and BRK | SN74LVC2G17DBVR | 2 | JLC | C10429 (extended), 71,764, $0.18 | [SN74LVC2G17DBVR](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC2G17DBVR/479735): 824,139, $0.24 |
 | U10 | supervisor with a 1.6 s watchdog: resets the Pico if the firmware stops kicking it | TPS3823-33DBVR | 1 | JLC | C7719 (extended), 61,867, $0.36 | [TPS3823-33DBVR](https://www.digikey.com/en/products/detail/texas-instruments/TPS3823-33DBVR/277000): 72,172, $1.65 |
-| U11 | isolated DC-DC, 24 V to 5 V, 2 W: the logic domain's power, from 24 V CTRL | B2405S-2WR3 | 1 | BYU | C5365312 (extended), 265, $1.09 | [B2405S-2WR3](https://www.digikey.com/en/products/detail/mornsun-america-llc/B2405S-2WR3/13968733): 0, $2.71, not for new designs |
+| U11 | isolated DC-DC, regulated, 9-36 V in, 5 V 1.2 A out: the logic domain's power, from 24 V CTRL | URB2405S-6WR3 | 1 | BYU | C3031185 (extended), 6,145, $4.16 | URB2405S-6WR3: not read yet (the API's daily limit was used up; run --live after 00:00 UTC) |
 | U6,U7 | dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare | ISO1212DBQR | 2 | JLC | C2859667 (extended), 4,135, $0.79 | [ISO1212DBQR](https://www.digikey.com/en/products/detail/texas-instruments/ISO1212DBQR/7931888): 0, $1.33 |
 | U9 | 4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT | CA-IS3741HW | 1 | JLC | C428890 (extended), 7,781, $0.92 | [ISO7741DWR](https://www.digikey.com/en/products/detail/texas-instruments/ISO7741DWR/6165181): 0, $3.56 |
 | U12,U13,U15 | Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current, the CL42T's 48 V feed (the piston's stroke current) and the recoater's 48 V feed (the X-LSM150A has no encoder) | ACS724LLCTR-05AB-T | 3 | JLC | C459328 (extended), 384, $2.37 | [ACS724LLCTR-05AB-T](https://www.digikey.com/en/products/detail/allegro-microsystems/ACS724LLCTR-05AB-T/5400755): 0, $4.27 |
@@ -237,11 +237,11 @@ result: PASS: no net crosses the isolation barrier, every net has two or more pi
 | P8,P10 | their plugs, 3.81 mm, 6-way | KF2EDGK-3.81-6P | 2 | loose | C440862 (extended), 3,896, $0.37 | 1803607: no exact match |
 | P11 | its plug, 3.81 mm, 8-way | KF2EDGK-3.81-8P | 1 | loose | C440864 (extended), 6,459, $0.49 | 1803623: no exact match |
 
-Read live through Digi-Key's API (v4) and JLCPCB's parts library, 2026-12-17T08:53Z to 2026-12-17T08:53Z UTC.
+Read live through Digi-Key's API (v4) and JLCPCB's parts library, 2026-12-17T08:53Z to 2026-12-17T10:03Z UTC.
 <!-- END phb-parts -->
 
 <!-- BEGIN phb-stock -->
-**Thin at JLC and LCSC:** B2405S-2WR3 (265 in stock against 1 a board; Digi-Key has none, 15-week lead; not for new designs); ACS724LLCTR-05AB-T (384 in stock against 3 a board; Digi-Key has none, 40-week lead). Order before JLC's stock runs out, or buy them ahead into a JLC parts inventory.
+**Thin at JLC and LCSC:** SN74ACT126BQAR (100 in stock against 1 a board; Digi-Key not read yet); SN74AHCT126PWR (813 in stock against 1 a board; Digi-Key not read yet); ACS724LLCTR-05AB-T (384 in stock against 3 a board; Digi-Key has none, 40-week lead). Order before JLC's stock runs out, or buy them ahead into a JLC parts inventory.
 
 **None at Digi-Key today, plenty at JLC:** ISO1212DBQR (4,135), CA-IS3741HW (7,781), DRV8876PWPR (18,162), SMBJ33A (10,449). Buy these through JLC, not as spares from Digi-Key.
 <!-- END phb-stock -->
@@ -257,17 +257,17 @@ names each one.
 | PCB, 4-layer, about 100 x 72 mm (estimate) | $8-25 | $8-25 |
 | Assembly setup, stencil and 15 extended-part fees ($3 each) | $54.50 | $54.50 |
 | SMT joints (estimate: 400 a board; the through-hole parts are soldered at BYU) | $3.40 | $1.36 |
-| Parts JLC places, at its live prices with 10 % attrition | $73.50 | $29.40 |
+| Parts JLC places, at its live prices with 10 % attrition | $75.37 | $30.15 |
 | Basic passives and LEDs (estimate) | $10-20 | $4-8 |
-| **JLC goods** | **$149-176** | **$97-118** |
-| US duty and fees (25-55 %, estimate) | $37-97 | $24-65 |
+| **JLC goods** | **$151-178** | **$98-119** |
+| US duty and fees (25-55 %, estimate) | $38-98 | $25-65 |
 | Half of one DHL shipment with issue 551's board (estimate) | $10-20 | $10-20 |
-| Bought loose: one Pico 2 per board (Digi-Key, live); the through-hole parts and plugs (LCSC, shipped with the JLC order; live) | $54.69 | $21.87 |
+| Bought loose: one Pico 2 per board (Digi-Key, live); the through-hole parts and plugs (LCSC, shipped with the JLC order; live) | $70.03 | $28.01 |
 | Off the board: a 3D-printed DIN-rail carrier (PETG, printed at BYU; a Phoenix UM 72 like the opto board's is $20) | $0.00 | $0.00 |
-| **Total** | **$251-348** | **$153-225** |
-| An assembled board | $50-70 | $77-113 |
+| **Total** | **$269-366** | **$161-232** |
+| An assembled board | $54-73 | $80-116 |
 
-Extended parts (JLC charges a loading fee for each): 0451.500MRL, 0451003.MRL, 74HCT125PW,118, ACS724LLCTR-05AB-T, AM26C31IDR, CA-IS3741HW, DRV8876PWPR, ISO1212DBQR, SMBJ15A, SMBJ33A, SMBJ58A-13-F, SN74LVC2G17DBVR, TPS3823-33DBVR, mSMD020-60V, mSMD110-33V.
+Extended parts (JLC charges a loading fee for each): 0451.500MRL, 0451003.MRL, ACS724LLCTR-05AB-T, CA-IS3741HW, DRV8876PWPR, ISO1212DBQR, SMBJ15A, SMBJ33A, SMBJ58A-13-F, SN74ACT126BQAR, SN74AHCT126PWR, SN74LVC2G17DBVR, TPS3823-33DBVR, mSMD020-60V, mSMD110-33V.
 <!-- END phb-estimate -->
 
 The cap check prices the lean order: 5 PCBs with 2 assembled (one for FT-1, one spare), on a DIN carrier printed at
@@ -536,8 +536,8 @@ as merged, with the board's rows from [`out/budget-adds.csv`](out/budget-adds.cs
 | | `now` total | Against the cap |
 |---|---:|---|
 | budget-35k as merged (with PR 557's T3 bed) | $34,746 | PASS, $254 under |
-| + A23, the piston and hopper board: 5 PCBs, 2 assembled, with 2 Pico 2s, plugs, duty and half the DHL shipment (upper end of $153-225, parts live 08:53 UTC on 2026-12-17); less A11, the Teensy 4.1 ($31.50), and one PLC-RSC relay and one MOS module (B0397, B0398 trimmed by one each) | $34,887 | PASS, $113 under |
-| + A24, six 24 V branch fuse terminals with fuses and an end cover ($68.85, live) | $34,956 | PASS, $44 under |
+| + A23, the piston and hopper board: 5 PCBs, 2 assembled, with 2 Pico 2s, plugs, duty and half the DHL shipment (upper end of $161-232, parts live 10:03 UTC on 2026-12-17); less A11, the Teensy 4.1 ($31.50), and one PLC-RSC relay and one MOS module (B0397, B0398 trimmed by one each) | $34,894 | PASS, $106 under |
+| + A24, six 24 V branch fuse terminals with fuses and an end cover ($68.85, live) | $34,963 | PASS, $37 under |
 <!-- END cap-table -->
 
 Three things to know:

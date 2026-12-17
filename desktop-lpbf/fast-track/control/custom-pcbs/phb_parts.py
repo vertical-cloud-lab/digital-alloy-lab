@@ -1,6 +1,7 @@
 """The piston and hopper board's parts (issue 552): live Digi-Key and JLCPCB reads, and the JLC estimate.
 
     python phb_parts.py --live     # read Digi-Key (Product Information v4) and JLCPCB's parts library now
+    python phb_parts.py --update   # read only parts not in out/phb-parts-live.csv yet (JLC; Digi-Key too with --dk)
     python phb_parts.py            # rebuild the tables from out/phb-parts-live.csv without reading anything
 
 Writes out/phb-parts-live.csv (one row per part with both reads and the UTC time of each) and out/jlc-estimate.md,
@@ -32,16 +33,20 @@ PARTS = [
      "bought from Digi-Key: JLC has none; plugs into J1/J2"),
     ("J1,J2", "1 x 20 female headers, 2.54 mm, for the Pico 2", "PZ254-1-20-Z-8.5", 2, "hand",
      "through-hole: soldered at BYU"),
-    ("U2", "quad RS-422 line driver, 5 V: PUL, DIR and ENA into the CL42T's opto inputs, one spare", "AM26C31IDR", 1,
-     "jlc", "the CL42T's optos are the isolation; outputs off (high-Z) until OUT_EN"),
-    ("U3", "quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK", "74HCT125PW,118", 1, "jlc", ""),
+    ("U2", "quad buffer, 3-state, 5 V CMOS: PUL, DIR and ENA into the CL42T's 5 V opto inputs, single-ended; one spare",
+     "SN74ACT126BQAR", 1, "jlc", "3.7 V at 24 mA, at least, where the CL42T wants 3.5-5 V at 7-16 mA; the optos are the "
+     "isolation; outputs off (high-Z) until OUT_EN; 1 kOhm in series from the Pico"),
+    ("U3", "quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK", "SN74AHCT126PWR", 1, "jlc",
+     "inputs take up to 7 V with no clamp to VCC, so a Pico on USB alone doesn't feed the unpowered 5 V"),
     ("U4,U5", "dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and BRK", "SN74LVC2G17DBVR",
      2, "jlc", ""),
     ("U10", "supervisor with a 1.6 s watchdog: resets the Pico if the firmware stops kicking it", "TPS3823-33DBVR", 1,
-     "jlc", "the reset holds every output off through the pull-downs"),
+     "jlc", "the reset holds every output off through the pull-downs; WDI has 1 kOhm to ground (TI 7.3.4), so a pin "
+     "left floating can't switch the watchdog off"),
     # the isolation barrier: every part that crosses it
-    ("U11", "isolated DC-DC, 24 V to 5 V, 2 W: the logic domain's power, from 24 V CTRL", "B2405S-2WR3", 1, "hand",
-     "through-hole SIP-4, soldered at BYU; Digi-Key marks it not for new designs, JLC stocks it (live)"),
+    ("U11", "isolated DC-DC, regulated, 9-36 V in, 5 V 1.2 A out: the logic domain's power, from 24 V CTRL",
+     "URB2405S-6WR3", 1, "hand", "through-hole SIP-8, soldered at BYU; regulated, where the first draft's B2405S "
+     "wasn't and the 24 V supply can be set to 28 V; 100 uF across its input (C27)"),
     ("U6,U7", "dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare", "ISO1212DBQR", 2, "jlc",
      "field side powered by the input itself"),
     ("U9", "4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT",
@@ -49,7 +54,8 @@ PARTS = [
      "inputs are high, which brakes; the same part as issue 551's board"),
     ("U12,U13,U15", "Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current, the CL42T's 48 V feed "
      "(the piston's stroke current) and the recoater's 48 V feed (the X-LSM150A has no encoder)",
-     "ACS724LLCTR-05AB-T", 3, "jlc", "currents without a ground across the barrier; ratiometric to the 5 V, which ADC3 reads"),
+     "ACS724LLCTR-05AB-T", 3, "jlc", "currents without a ground across the barrier; ratiometric to the regulated 5 V; "
+     "the firmware zeroes each one before every stroke"),
     # the 12 V domain (DDR-30G-12): the hopper's vibration motor
     ("U8", "brushed-DC H-bridge, 37 V, 3.5 A: the hopper's vibration motor (and the M3s shutter's solenoid)",
      "DRV8876PWPR", 1, "jlc", "PWM mode; brake = both low-side on, as the relay's NC contact; IPROPI sets its own limit"),
@@ -83,7 +89,6 @@ PARTS = [
 # The same part's number at Digi-Key, where JLC's maker differs (generic diodes, terminals, headers).
 DK_MPN = {
     "PZ254-1-20-Z-8.5": "PPTC201LFBN-RC",
-    "74HCT125PW,118": "SN74HCT125PWR",
     "SS34": "SS34-E3/57T",
     "B5819W SL": "B5819W-TP",  # MCC; the Diodes Inc. -7-F is not listed
     "SMBJ33A": "SMBJ33A-13-F",
@@ -168,7 +173,8 @@ def digikey(mpn, cid, tok):
 
 
 # JLC's keyword search misses part numbers with a space in them; search those by their LCSC code instead
-JLC_CODE = {"B5819W SL": "C8598"}
+# and pin parts JLC lists several times (the URB2405S has ten listings; C3031185 is the one with stock)
+JLC_CODE = {"B5819W SL": "C8598", "URB2405S-6WR3": "C3031185"}
 
 
 def jlc(mpn):
@@ -204,17 +210,11 @@ FIELDS = ["ref", "function", "mpn", "qty_board", "placed_by", "note", "dk_mpn", 
           "jlc_p1", "jlc_p10", "jlc_error"]
 
 
-def read_live():
-    cid, tok = _dk_token()
-    rows = []
-    for ref, fn, mpn, q, by, note in PARTS:
-        r = dict(ref=ref, function=fn, mpn=mpn, qty_board=q, placed_by=by, note=note)
-        r["dk_mpn"] = DK_MPN.get(mpn, mpn)
-        r["dk_read_utc"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
-        r.update(digikey(r["dk_mpn"], cid, tok))
-        r["jlc_read_utc"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
-        r.update(jlc(mpn))
-        rows.append(r)
+def _now():
+    return time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+
+
+def _write_live(rows):
     OUT.mkdir(exist_ok=True)
     with open(LIVE, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
@@ -222,6 +222,53 @@ def read_live():
         for r in rows:
             w.writerow({k: r.get(k, "") for k in FIELDS})
     return rows
+
+
+def read_live():
+    cid, tok = _dk_token()
+    rows = []
+    for ref, fn, mpn, q, by, note in PARTS:
+        r = dict(ref=ref, function=fn, mpn=mpn, qty_board=q, placed_by=by, note=note)
+        r["dk_mpn"] = DK_MPN.get(mpn, mpn)
+        r["dk_read_utc"] = _now()
+        r.update(digikey(r["dk_mpn"], cid, tok))
+        r["jlc_read_utc"] = _now()
+        r.update(jlc(mpn))
+        rows.append(r)
+    return _write_live(rows)
+
+
+# Digi-Key's API allows 1,000 calls a day; the issue 552 run used them up on 2026-12-17 (HTTP 429 until 00:00 UTC).
+DK_NOT_READ = "not read yet (the API's daily limit was used up; run --live after 00:00 UTC)"
+
+
+def update_live(dk=False):
+    """Read only what changed since the last read: a part whose (ref, number) isn't in out/phb-parts-live.csv gets a
+    live JLC read (and a Digi-Key read with --dk); the rest keep their earlier reads, with this file's text."""
+    old = {}
+    if LIVE.exists():
+        with open(LIVE) as f:
+            old = {(r["ref"], r["mpn"]): r for r in csv.DictReader(f)}
+    cid = tok = None
+    rows = []
+    for ref, fn, mpn, q, by, note in PARTS:
+        r = dict(ref=ref, function=fn, mpn=mpn, qty_board=q, placed_by=by, note=note)
+        prev = old.get((ref, mpn))
+        if prev:
+            r.update({k: prev.get(k, "") for k in FIELDS if k not in r})
+        else:
+            r["dk_mpn"] = DK_MPN.get(mpn, mpn)
+            if dk:
+                if tok is None:
+                    cid, tok = _dk_token()
+                r["dk_read_utc"] = _now()
+                r.update(digikey(r["dk_mpn"], cid, tok))
+            else:
+                r["dk_error"] = DK_NOT_READ
+            r["jlc_read_utc"] = _now()
+            r.update(jlc(mpn))
+        rows.append(r)
+    return _write_live(rows)
 
 
 def num(x):
@@ -336,14 +383,17 @@ def md_stock(rows):
     parts Digi-Key has none of."""
     n = lambda x: int(float(x or 0))  # noqa: E731
     none_dk = [r for r in rows if r.get("dk_url") and n(r["dk_stock"]) == 0]
-    # thin: under 1,000 at JLC and no fallback (none at Digi-Key, or the maker is winding it down)
+    unread_dk = [r for r in rows if r.get("dk_error") == DK_NOT_READ]
+    # thin: under 1,000 at JLC and no known fallback (none at Digi-Key, not read there yet, or the maker is winding it
+    # down)
     thin = [r for r in rows if r["placed_by"] in ("jlc", "hand") and r.get("jlc_lcsc") and n(r["jlc_stock"]) < 1000
-            and (r in none_dk or (r.get("dk_status") or "Active") != "Active")]
+            and (r in none_dk or r in unread_dk or (r.get("dk_status") or "Active") != "Active")]
     L = []
     if thin:
         L.append("**Thin at JLC and LCSC:** " + "; ".join(
             f"{r['mpn']} ({n(r['jlc_stock']):,} in stock against {r['qty_board']} a board"
             + (f"; Digi-Key has none, {r['dk_lead_weeks']}-week lead" if r in none_dk and r.get("dk_lead_weeks") else "")
+            + ("; Digi-Key not read yet" if r in unread_dk else "")
             + (f"; {r['dk_status'].lower()}" if r.get("dk_status") and r["dk_status"] != "Active" else "") + ")"
             for r in thin) + ". Order before JLC's stock runs out, or buy them ahead into a JLC parts inventory.")
     rest = [r for r in none_dk if r not in thin and r["placed_by"] == "jlc"]
@@ -365,6 +415,8 @@ def replace_block(txt, name, body):
 def main():
     if "--live" in sys.argv:
         rows = read_live()
+    elif "--update" in sys.argv:
+        rows = update_live(dk="--dk" in sys.argv)
     else:
         with open(LIVE) as f:
             rows = list(csv.DictReader(f))

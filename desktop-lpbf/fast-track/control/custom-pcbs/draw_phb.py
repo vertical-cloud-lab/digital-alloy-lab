@@ -43,16 +43,16 @@ def block_dot():
     d.append('  subgraph cluster_logic { label=<<b>Logic domain</b><br/>the Pi\'s ground, through USB>; '
              f'style="rounded,filled"; fillcolor="{LOGIC}"; color="#93c5fd";\n')
     d.append(node("pico", "<b>Pico 2</b> (RP2350), socketed\nPIO step generator, SSI reader,\n"
-                  "ADC0-2 (ADC3 reads the 5 V), USB CDC to ftctl", "#bfdbfe"))
-    d.append(node("wd", "<b>TPS3823-33</b>: 0.9-2.5 s watchdog\nWDI from GP22 (JP1), reset to RUN", "#bfdbfe"))
-    d.append(node("am26", "<b>AM26C31</b>: 5 V differential\nPUL, DIR, ENA (GP10-12),\nhigh-Z until OUT_EN (GP15)",
+                  "ADC0-2 (zeroed before each stroke),\nUSB CDC to ftctl", "#bfdbfe"))
+    d.append(node("wd", "<b>TPS3823-33</b>: 0.9-2.5 s watchdog\nWDI from GP22 (JP1, 1 k to ground),\nreset to RUN", "#bfdbfe"))
+    d.append(node("am26", "<b>SN74ACT126</b>: 5 V, 24 mA\nPUL, DIR, ENA (GP10-12),\nhigh-Z until OUT_EN (GP15)",
                   "#bfdbfe"))
-    d.append(node("ssi", "<b>74HCT125</b>, <b>LVC2G17</b>\nSSI: CSn, CLK out at 5 V,\nDO in (GP2, GP3, GP14)", "#bfdbfe"))
+    d.append(node("ssi", "<b>SN74AHCT126</b>, <b>LVC2G17</b>\nSSI: CSn, CLK out at 5 V,\nDO in (GP2, GP3, GP14)", "#bfdbfe"))
     d.append(node("alm", "<b>LVC2G17</b>: ALM, BRK in\n(GP20, GP21), pull-ups", "#bfdbfe"))
     d.append('  }\n')
     d.append('  subgraph cluster_bar { label=<<b>Isolation barrier</b>>; style="rounded,filled"; '
              f'fillcolor="{BARRIER}"; color="#a78bfa";\n')
-    d.append(node("dcdc", "<b>B2405S-2WR3</b>\nisolated DC-DC, 24 V to 5 V, 2 W", "#ddd6fe"))
+    d.append(node("dcdc", "<b>URB2405S-6WR3</b>\nisolated DC-DC, regulated,\n9-36 V to 5 V, 6 W", "#ddd6fe"))
     d.append(node("iso1212", "<b>2 x ISO1212</b>: 4 isolated\n24 V inputs (GP6-GP9)", "#ddd6fe"))
     d.append(node("iso7741", "<b>CA-IS3741</b> (as ISO7741): IN1, IN2,\nnSLEEP out, nFAULT back (GP16-GP19)", "#ddd6fe"))
     d.append(node("acs12", "<b>ACS724</b> Hall, +/-5 A (ADC0)\nthe vibrator's current", "#ddd6fe"))
@@ -76,7 +76,7 @@ def block_dot():
                   BOUGHT))
     d.append(node("motor", "<b>Closed-loop NEMA 17</b>, 1000-line\nencoder, on the SFU1204 screw", BOUGHT))
     d.append(node("as5311", "<b>AS5311</b> adapter board on the\n1 mm magnetic strip (A16), 5 V", BOUGHT))
-    d.append(node("prox", "<b>Prox switches</b> (A12), M8, 24 V PNP:\nhome, over-travel low and high", BOUGHT))
+    d.append(node("prox", "<b>Prox switches</b> (A12), M8, 24 V PNP:\nhome (NO); over-travel low and high (NC)", BOUGHT))
     d.append(node("vib", "<b>Hopper vibration motor</b>, 12 V 0.45 A\n(+ the M3s shutter's solenoid)", BOUGHT))
     d.append(node("sdr", "<b>SDR-240-24</b>: 24 V CTRL", BOUGHT))
     d.append(node("ddr", "<b>DDR-30G-12</b>: 12 V (C5)", BOUGHT))
@@ -114,7 +114,7 @@ def block_dot():
         ("in48", "ps14", "48 V", "dir=back"),
         ("acs48", "cl42", "48 V through the Hall's primary", ""),
         ("acsrc", "rc", "48 V through the Hall's primary", ""),
-        ("am26", "cl42", "PUL, DIR, ENA (differential)", ""),
+        ("am26", "cl42", "PUL, DIR, ENA (single-ended, 0 V common)", ""),
         ("alm", "cl42", "ALM, BRK (opto outputs)", "dir=back"),
         ("ssi", "as5311", "SSI, shielded twisted pairs, about 2 m", "dir=both"),
         ("cl42", "motor", "motor and encoder (kit cables)", ""),
