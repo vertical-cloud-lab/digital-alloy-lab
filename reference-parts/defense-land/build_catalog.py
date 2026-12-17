@@ -5,7 +5,7 @@
 (Copied from vertical-cloud-lab/aerospace-am-reference-parts at commit 561a5fa for the defense-land field,
 digital-alloy-lab issue 575. Changes: the CSV keeps every aerospace column in the same order and appends two,
 `field` and `regulator`; this field's system categories; status, material and process rules extended
-for ground-vehicle wording (same output classes, plus 'bound-metal extrusion'); catalog.md text.)
+for ground-vehicle wording (same output classes, plus 'bound-metal extrusion', which also covers metal paste extrusion); catalog.md text.)
 
 catalog_source.jsonl holds one JSON object per part (fields below). Numbers in its text fields carry source tags
 like [S1] that point at the row's own `sources` list, or "(est.)". Each reconstruction folder's part.yaml (written
@@ -42,7 +42,7 @@ def process_class(p):
     Whole-word patterns, so 'threaded' or 'described' never reads as DED."""
     p = (p or "").lower()
     rules = ((r"binder", "binder jet"), (r"cold[- ]?spray|supersonic deposition", "cold spray"),
-             (r"bound[- ]metal|metal fff|fused filament|markforged|metal x\b|\bbmd\b", "bound-metal extrusion"), (r"friction", "friction-stir AM"),
+             (r"bound[- ]metal|metal fff|fused filament|markforged|metal x\b|\bbmd\b|metal paste|paste (?:deposition|extrusion)|rapidia", "bound-metal extrusion"), (r"friction", "friction-stir AM"),
              (r"\bwaam\b|wire[- ]arc|ded-wire-arc", "WAAM (wire-arc DED)"),
              (r"\bebam\b|ded-wire-eb|wire-eb|\bebf3?\b", "EB-wire DED (EBAM)"),
              (r"ded-wire-plasma|plasma|\brpd\b", "plasma-wire DED (RPD)"), (r"ded-wire-laser|wire-laser|laser[- ]wire", "laser-wire DED"),
