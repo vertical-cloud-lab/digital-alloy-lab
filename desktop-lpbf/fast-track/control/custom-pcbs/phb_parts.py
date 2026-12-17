@@ -331,6 +331,28 @@ def md_parts(rows):
     return "\n".join(L + ["", f"Read live through Digi-Key's API (v4) and JLCPCB's parts library, {when} UTC."])
 
 
+def md_stock(rows):
+    """Where stock is thin today: parts from JLC or LCSC with under 1,000 in stock and no fallback at Digi-Key, and
+    parts Digi-Key has none of."""
+    n = lambda x: int(float(x or 0))  # noqa: E731
+    none_dk = [r for r in rows if r.get("dk_url") and n(r["dk_stock"]) == 0]
+    # thin: under 1,000 at JLC and no fallback (none at Digi-Key, or the maker is winding it down)
+    thin = [r for r in rows if r["placed_by"] in ("jlc", "hand") and r.get("jlc_lcsc") and n(r["jlc_stock"]) < 1000
+            and (r in none_dk or (r.get("dk_status") or "Active") != "Active")]
+    L = []
+    if thin:
+        L.append("**Thin at JLC and LCSC:** " + "; ".join(
+            f"{r['mpn']} ({n(r['jlc_stock']):,} in stock against {r['qty_board']} a board"
+            + (f"; Digi-Key has none, {r['dk_lead_weeks']}-week lead" if r in none_dk and r.get("dk_lead_weeks") else "")
+            + (f"; {r['dk_status'].lower()}" if r.get("dk_status") and r["dk_status"] != "Active" else "") + ")"
+            for r in thin) + ". Order before JLC's stock runs out, or buy them ahead into a JLC parts inventory.")
+    rest = [r for r in none_dk if r not in thin and r["placed_by"] == "jlc"]
+    if rest:
+        L.append("**None at Digi-Key today, plenty at JLC:** " + ", ".join(
+            f"{r['mpn']} ({n(r['jlc_stock']):,})" for r in rest) + ". Buy these through JLC, not as spares from Digi-Key.")
+    return "\n\n".join(L) or "Every part JLC places has 1,000 or more in its stock."
+
+
 def replace_block(txt, name, body):
     a, b = f"<!-- BEGIN {name} -->", f"<!-- END {name} -->"
     if a not in txt or b not in txt:
@@ -354,6 +376,7 @@ def main():
     est = "\n".join(md.split("\n")[4:]).strip()  # the table and the extended-part list, without the file's heading
     txt = replace_block(txt, "phb-parts", md_parts(rows))
     txt = replace_block(txt, "phb-estimate", est)
+    txt = replace_block(txt, "phb-stock", md_stock(rows))
     readme.write_text(txt)
 
 

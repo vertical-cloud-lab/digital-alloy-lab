@@ -55,10 +55,10 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
 |---|---|---|---|---|---|---|---|---|
 | 1 | **Piston and hopper board** (screw-piston controller, linear-scale reader, stroke currents of the piston and the recoater; hopper H-bridge with current sense) | Teensy 4.1 (A11, $31.50 BOM); a perfboard of optos and level shifters (~$30, estimate); the VIBRATOR relay and its MOS module ($16.61 + $35.79, live) | bought route about $115 for one machine, with no current sensing; custom $153-225 for the lean order the cap check prices (5 PCBs, 2 assembled), $251-348 with all 5 assembled, with the Pico 2s, the plugs and the duty (parts live, JLC's fees and the duty estimates; [below](#jlc-estimate)) | pluggable terminals, not jumper wires beside a stepper driver; every field signal crosses an isolation barrier (ISO1212, CA-IS3741, three ACS724 Hall sensors, an isolated DC-DC, the CL42T's own optos); a hardware watchdog stops the step pulses and brakes the vibrator; TVS and fuses on each supply. The CL42T stays bought | not a safety function. Over-travel is machine protection (the CL42T also alarms at a stall) | the piston's parts arrive about Jan 7; the board rides with 551's order (order by about Dec 22, here about Jan 5-9, estimate). The firmware runs on a bare Pico 2 too, so a breadboard version runs first coupons if the board is late | 25-40 h: schematic from 551's blocks, layout, firmware, `ftctl` backend (the firmware and backend are needed for the BYU piston either way) | **custom now** |
 | 2 | **Hopper vibration-motor driver with current sensing** | as row 1 (it is on the same board) | $52.40 bought (relay + MOS, live); custom about $3 of parts on board 1 (a DRV8876 $0.62 and an ACS724 $2.37 at JLC, live) | an H-bridge brakes the motor as the relay's NC contact does; its current shows a stalled motor, an open lead or a stuck shutter solenoid; the MCU times the pulse to about 1 ms, not the Pi's poll | not safety | as row 1 | +5-10 h on row 1 | **custom now, on board 1** |
-| 3 | **Pi I/O HAT**: isolated DI and DO, 4-20 mA, thermocouples | MCC 134 ($153), MCC 128 ($199), 8 Weidmüller MOS ($286 live), opto board and carrier ($40), USB-RS485 ($13), 490's Modbus input module (~$35, estimate): about $725 (BOM, live) | custom about $150-250 a board (estimate); the 8 PLC-RSC relays ($16.61 each, live) stay either way | today: three stacked HATs, a ribbon and many short jumpers, and MOS inputs that float at boot (C3's note). A HAT gives defined boot states, a hardware watchdog and TVS on every field input, but its first boards carry the layout risk (isolation, ADC noise next to 24 V switching) | none of it is safety: heaters and gas have hardware cut-offs without the Pi (K1, K2, CN708, K4). The MCC, opto and Waveshare boards aren't listed either, so a HAT loses no listing; the listed relays stay at the loads | on the critical path from the first purge (O₂, valves, heaters). Bought: in stock now. Custom: design, JLC and bring-up end in late January at best | 60-100 h plus new drivers in `ftctl` (`pinode.py` uses MCC's `daqhats` today) | **keep off-the-shelf now; custom later** |
+| 3 | **Pi I/O HAT**: isolated DI and DO, 4-20 mA, thermocouples | MCC 134 ($153), MCC 128 ($199), 8 Weidmüller MOS ($286 live), opto board and carrier ($40), USB-RS485 ($13), 490's Modbus input module (~$35, estimate): about $725 (BOM, live) | custom $208-263 a board (parts live, the rest estimated; [below](#for-later-the-pi-io-hat)), against about $690 once board 1 takes the vibrator's MOS module; the PLC-RSC relays ($16.61 each, live) stay either way | today: three stacked HATs, a ribbon and many short jumpers, and MOS inputs that float at boot (C3's note). A HAT gives defined boot states, a hardware watchdog and TVS on every field input, but its first boards carry the layout risk (isolation, ADC noise next to 24 V switching) | none of it is safety: heaters and gas have hardware cut-offs without the Pi (K1, K2, CN708, K4). The MCC, opto and Waveshare boards aren't listed either, so a HAT loses no listing; the listed relays stay at the loads | on the critical path from the first purge (O₂, valves, heaters). Bought: in stock now. Custom: design, JLC and bring-up end in late January at best | 60-100 h plus new drivers in `ftctl` (`pinode.py` uses MCC's `daqhats` today) | **keep off-the-shelf now; custom later** |
 | 3a | – SSR drivers for the heaters | nothing: the SOLOs' 14 V pulse drives the Crydom D1D20s directly | – | the standalone SOLOs keep control running without the PC, by design | the CN708 and K2 limit is a hardware layer for the hot plate | – | – | **keep off-the-shelf** |
 | 3b | – the chiller and flow relays | K5/K6 (force-guided, the cooling string into both G9SE channels) and K7 (the pump's contactor) | – | listed force-guided relays and a contactor | **in or beside the safety chain** | – | – | **keep off-the-shelf; never custom** |
-| 4 | **Photodiode front end** (MON4's coaxial channel, the return-ring photodiodes of issue 451, the buffered split) | PDA36A2 ($400.01 BOM) and its supply per channel; the return photodiode (about $1,000, estimate); the split that MON10's front end needs anyway | bought ~$400-500 a channel; custom ~$30-60 a channel in parts (estimate) | the PDA36A2's gain, bandwidth and NEP are published and calibrated, which papers need. A custom TIA beside a 400 W laser's supply and stepper drivers lives or dies by its layout and shielding | a monitoring signal, not safety; a return-photodiode trip on the gate would be machine protection | MON4, MON8 and MON10 are deferred until after first coupons (budget-35k cuts 1 and 3): nothing to amplify before then | 30-60 h with the noise debugging | **custom later** (split, return ring, MON10 front end); the PDA36A2 stays for the coaxial channel |
+| 4 | **Photodiode front end** (MON4's coaxial channel, the return-ring photodiodes of issue 451, the buffered split) | PDA36A2 ($400.01 BOM) and its supply per channel; the return photodiode (about $1,000, estimate); the split that MON10's front end needs anyway | bought ~$400-500 a channel; custom $125-132 for a box with the split and one return channel, $54 for each more (parts live, the rest estimated; [below](#for-later-the-photodiode-front-end)) | the PDA36A2's gain, bandwidth and NEP are published and calibrated, which papers need. A custom TIA beside a 400 W laser's supply and stepper drivers lives or dies by its layout and shielding | a monitoring signal, not safety; a return-photodiode trip on the gate would be machine protection | MON4, MON8 and MON10 are deferred until after first coupons (budget-35k cuts 1 and 3): nothing to amplify before then | 30-60 h with the noise debugging | **custom later** (split, return ring, MON10 front end); the PDA36A2 stays for the coaxial channel |
 | 5 | **LED driver** for the build-plate lights | two LEDSupply BuckPuck 3021 (budget-35k's BYU-built lights, $153-193 for the set, BOM) | custom saves about $40 (estimate) | the BuckPuck is potted and proven, with a dimming input for the Pi | not safety | the lights and camera are deferred (MON1, MON2) | 5-10 h | **keep off-the-shelf** |
 | 6 | **Interlock and status monitor** (read-only) | 490's Waveshare 8-input Modbus module (P-10) and the opto board's SAFETY_OK and laser-status inputs | ~$35 bought; custom ~$30-60 (estimate) | a custom one could time-stamp every contact to about 10 µs and show which opened first; the module polls at the bus rate | reviewers will ask whether the monitor can touch the chain. With each device's own spare contact (490's S-18 to S-21) through opto inputs it can't, and a bought module is easier to show | not needed for first coupons | 20-30 h | **keep off-the-shelf**; first-out time stamps later, on the HAT. **Never part of the chain** |
 | 7 | **Power distribution and fusing** | Q1-Q4 breakers (AC), F1 15 A (heater bus), F2 1 A (door sign); the 24 V control bus (SDR-240-24, 10 A) has **no branch fuses** | fuse terminals $9.39 each (Phoenix UT 4-HESI, live): $68.85 for six branches with ten fuses and an end cover (live); a 4-channel electronic breaker with a status contact $116.29 (Phoenix CBMC E4, 2906032, live); custom eFuse board ~$40-80 (estimate) | listed fuse terminals and breakers are what an electrician expects in the cabinet | the hardest board to defend: power at 10 A, where reviewers want listed parts | fuse terminals are in stock and go in with the cabinet | 2-4 h | **keep off-the-shelf; add branch fuses** |
@@ -237,6 +237,12 @@ result: PASS: no net crosses the isolation barrier, every net has two or more pi
 Read live through Digi-Key's API (v4) and JLCPCB's parts library, 2026-12-17T08:53Z to 2026-12-17T08:53Z UTC.
 <!-- END phb-parts -->
 
+<!-- BEGIN phb-stock -->
+**Thin at JLC and LCSC:** B2405S-2WR3 (265 in stock against 1 a board; Digi-Key has none, 15-week lead; not for new designs); ACS724LLCTR-05AB-T (384 in stock against 3 a board; Digi-Key has none, 40-week lead). Order before JLC's stock runs out, or buy them ahead into a JLC parts inventory.
+
+**None at Digi-Key today, plenty at JLC:** ISO1212DBQR (4,135), CA-IS3741HW (7,781), DRV8876PWPR (18,162), SMBJ33A (10,449). Buy these through JLC, not as spares from Digi-Key.
+<!-- END phb-stock -->
+
 Passives (about 60 resistors and capacitors, JLC basic parts) are in the estimate below as a lump. The schematic
 names each one.
 
@@ -315,6 +321,124 @@ What is still open:
   and the recoater.
 - None of it waits on the board: it runs on a bare Pico 2 with a breadboard driver stage from the day the piston's
   parts arrive.
+
+## For later: the Pi I/O HAT
+
+![The Pi I/O HAT's block diagram: the Pi's side, the isolation barriers, the 24 V field side and the isolated 4-20 mA side, with the bought parts off the board and the safety chain read, never driven](img/hat-block.png)
+
+[SVG](img/hat-block.svg). `python draw_later.py` redraws both later boards' diagrams, and `python later_parts.py
+--live` re-reads their parts.
+
+A concept for the second JLC order, after first coupons. One board on the Pi 5's 40-pin header would take over the
+field I/O that two stacked MCC HATs, the opto board, the DIN output modules and a USB adapter share today
+(io-list P-01 to P-04):
+
+- **16 isolated 24 V inputs** (two ISO1228s on SPI0): the opto board's ten, the loop-flow switch (on an MCC 128
+  channel through a divider today, because no GPIO is left, G-11) and five spares. Each reads a device's own contact,
+  never a tap on the chain.
+- **8 isolated high-side outputs** (an ISO8200BQ, fed by a 74HC595): the seven relays left once the vibrator moves
+  to the piston and hopper board, and BLOWER. Its OUT_EN is pulled low and needs both a GPIO and the watchdog, so
+  the outputs stay off while the Pi boots, which fixes the floating MOS inputs C3's note describes.
+- **8 isolated 4-20 mA inputs** (two ADS1115s behind an ISO1540 and an isolated 5 V), across 249 Ω shunts with a PTC
+  and a TVS on each: box O₂ ppm and %, room O₂, frost point, and spares for pressure transducers. The room O₂
+  monitor's alarm relay stays wired into K4's coil; the HAT only logs its 4-20 mA.
+- **6 thermocouples** (MAX31856s, with open-thermocouple detection): the MCC 134's four and back-reflection rank
+  10's two. They are not isolated from the Pi, so the thermocouples stay ungrounded, as T-05 already specifies.
+- **Isolated RS-485** (an ADM2587E, with its own isolated supply) for the SOLO PIDs, in place of the USB adapter.
+- **A hardware watchdog** (TPS3823): if `ftctl` stops kicking it, the outputs drop.
+
+<!-- BEGIN hat-parts -->
+| What it does | Part | Qty | Digi-Key: stock, price at 1 | Extended |
+|---|---|---:|---|---:|
+| 16 isolated 24 V inputs (IEC 61131-2), 8 a chip, read over SPI: the opto board's ten (SAFETY_OK, the laser's READY, PS_ACTIVE and EMISSION, LIMIT_OK, ROOM_O2_OK, WATER_OK, LID_CLOSED, K1_ON, SIGN_LIT), LOOP_FLOW_OK and five spare | ISO1228DFBR | 2 | [ISO1228DFBR](https://www.digikey.com/en/products/detail/texas-instruments/ISO1228DFBR/22474916): 0, $4.52, none in stock (26-week lead) | $9.04 |
+| 8 isolated high-side outputs, 0.7 A each, with current limit and thermal shutdown, in place of the Weidmüller MOS modules: ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, HEAT_EN, LEDS, BEACON and BLOWER (VIBRATOR moves to the piston and hopper board). Parallel inputs; OUT_EN pulled low, so the outputs stay off until the Pi has written a state and the watchdog runs | ISO8200BQTR | 1 | [ISO8200BQTR](https://www.digikey.com/en/products/detail/stmicroelectronics/ISO8200BQTR/9916197): 4,906, $7.55 | $7.55 |
+| shift register: SPI0 to the ISO8200BQ's eight parallel inputs (the Pi has too few spare GPIOs) | 74HC595PW,118 | 1 | [74HC595PW,118](https://www.digikey.com/en/products/detail/nexperia-usa-inc/74HC595PW-118/946653): 457,926, $0.26 | $0.26 |
+| 4-20 mA inputs, 16-bit, 4 a chip, across 249 Ω shunts: box O₂ ppm, box O₂ %, room O₂ (read only: its alarm relay stays in K4's coil), frost point, and four spare for pressure transducers | ADS1115IDGSR | 2 | [ADS1115IDGSR](https://www.digikey.com/en/products/detail/texas-instruments/ADS1115IDGSR/2231567): 72,100, $5.59 | $11.18 |
+| isolated I²C for the 4-20 mA ADC | ISO1540DR | 1 | [ISO1540DR](https://www.digikey.com/en/products/detail/texas-instruments/ISO1540DR/3587222): 0, $4.68, none in stock (26-week lead) | $4.68 |
+| isolated 5 V for the 4-20 mA side | R1SX-0505/H-R | 1 | [R1SX-0505/H-R](https://www.digikey.com/en/products/detail/recom-power/R1SX-0505-H-R/6708869): 7,902, $5.38 | $5.38 |
+| type K thermocouples with cold-junction compensation and open-thermocouple detection: the MCC 134's four and back-reflection rank 10's two | MAX31856MUD+T | 6 | [MAX31856MUD+T](https://www.digikey.com/en/products/detail/analog-devices-inc-maxim-integrated/MAX31856MUD-T/5050206): 62,236, $14.26 | $85.56 |
+| isolated RS-485 with its own supply: the SOLO PIDs and any Modbus device | ADM2587EBRWZ | 1 | [ADM2587EBRWZ](https://www.digikey.com/en/products/detail/analog-devices-inc/ADM2587EBRWZ/2261070): 0, $17.36, none in stock (52-week lead) | $17.36 |
+| watchdog: the outputs' enable drops if ftctl stops kicking it | TPS3823-33DBVR | 1 | [TPS3823-33DBVR](https://www.digikey.com/en/products/detail/texas-instruments/TPS3823-33DBVR/277000): 72,172, $1.65 | $1.65 |
+| the HAT's ID EEPROM (the Pi's ID_SD and ID_SC) | 24LC32AT-I/OT | 1 | [24LC32AT-I/OT](https://www.digikey.com/en/products/detail/microchip-technology/24LC32AT-I-OT/2059640): 10,706, $0.44 | $0.44 |
+| Pluggable terminals, TVS and fuses on every field line, passives (estimate) | – | – | – | $25-40 |
+| The PCB and JLC's assembly, a share of an order (estimate) | – | – | – | $40-80 |
+| **A board** | | | | **$208-263** |
+
+The parts read live come to $143.10 a board. Read live through Digi-Key's API (v4), 2026-12-17T09:22Z to 2026-12-17T09:23Z UTC.
+<!-- END hat-parts -->
+
+**Against what it replaces:** about $690 of bought boards a machine (BOM, live): the MCC 134 ($153) and MCC 128
+($199), seven Weidmüller MOS modules once the piston and hopper board takes the vibrator's ($35.79 each, live), the
+opto board and its carrier ($40), the USB-RS485 adapter ($13) and issue 490's input module (about $35, estimate). The
+PLC-RSC relays stay at the loads either way.
+
+**Why later, not now:**
+- It sits on the critical path from the first purge (O₂, valves, heaters), and the bought stack is in stock today.
+- Its first spin carries the layout risk (isolation, ADC noise beside 24 V switching), and `ftctl` needs new drivers
+  (`pinode.py` uses MCC's `daqhats` today).
+- It pays off on a second machine and a tidier cabinet, once the I/O list stops moving. Three of its isolators
+  (ISO1228, ISO1540, ADM2587E) have none in stock at Digi-Key today, with 26- to 52-week leads, so check JLC's
+  stock or pick second sources when the time comes.
+
+## For later: the photodiode front end
+
+![The photodiode front end's block diagram: the PDA36A2 stays, the box splits its output and amplifies the return photodiodes, with the trip going out through an optocoupler to the gate permit](img/pd-block.png)
+
+[SVG](img/pd-block.svg).
+
+A concept for the second order. **The PDA36A2 stays for the coaxial channel:** its gain, bandwidth and NEP are
+published and calibrated, which papers need. One board in a cast box would:
+
+- **split** the PDA36A2's 0-10 V into two buffered copies (an OPA2810 on ±12 V), one to the PicoScope and one to
+  MON10's front end, so neither loads the other;
+- **amplify each return photodiode** (issue 451's return ring, or the MON4 branch's 1070 nm pick-off): an InGaAs
+  photodiode into an OPA380 transimpedance amplifier with four gains, picked by a DIP switch like the PDA36A2's knob,
+  then scaled to 0-10 V for the PicoScope. Silicon's response falls steeply past 1000 nm, hence InGaAs at 1070 nm;
+- **trip** a latch when the return passes a threshold set at commissioning, and send it through an optocoupler to
+  the gate-permit input. That is machine protection, not the safety chain. The Pi reads and resets the latch.
+
+<!-- BEGIN pd-parts -->
+| What it does | Part | Qty | Digi-Key: stock, price at 1 | Extended |
+|---|---|---:|---|---:|
+| *The split:* dual op amp on ±12 V, high-impedance input: the PDA36A2's 0-10 V split into two copies, one to the PicoScope and one to MON10's front end | OPA2810IDR | 1 | [OPA2810IDR](https://www.digikey.com/en/products/detail/texas-instruments/OPA2810IDR/10715569): 3,890, $6.40 | $6.40 |
+| *The split:* SMA jacks: the PDA36A2 in, two copies out | 132134 | 3 | [132134](https://www.digikey.com/en/products/detail/amphenol-rf/132134/1011907): 17,597, $7.30 | $21.90 |
+| *Each return channel:* InGaAs photodiode, 1 mm, 800-1750 nm, lens-top TO-46: a return photodiode at 1070 nm (the MON4 branch's pick-off, or one on issue 451's return ring); a Si diode's response falls steeply past 1000 nm | MTPD1346D-100 | 1 | [MTPD1346D-100](https://www.digikey.com/en/products/detail/marktech-optoelectronics/MTPD1346D-100/5866635): 591, $17.63 | $17.63 |
+| *Each return channel:* transimpedance amplifier, 90 MHz gain-bandwidth, 50 pA bias at most, for photodiodes | OPA380AIDGKR | 1 | [OPA380AIDGKR](https://www.digikey.com/en/products/detail/texas-instruments/OPA380AIDGKR/1572636): 10,988, $6.71 | $6.71 |
+| *Each return channel:* 4:1 switch, 20 pA off-leakage at most, on the ±12 V: four feedback resistors, 10 kΩ to 10 MΩ, picked by a DIP switch like the PDA36A2's gain knob | TMUX6104PWR | 1 | [TMUX6104PWR](https://www.digikey.com/en/products/detail/texas-instruments/TMUX6104PWR/9608032): 14,630, $7.21 | $7.21 |
+| *Each return channel:* low-noise 5 V for the TIA, from the +12 V (the OPA380 runs on 2.7-5.5 V) | ADP7118ARDZ-5.0-R7 | 1 | [ADP7118ARDZ-5.0-R7](https://www.digikey.com/en/products/detail/analog-devices-inc/ADP7118ARDZ-5-0-R7/5011958): 6,398, $2.83 | $2.83 |
+| *Each return channel:* dual op amp on ±12 V: the TIA's 0-4.4 V scaled to 0-10 V for the PicoScope, and a copy for the trip | OPA2810IDR | 1 | [OPA2810IDR](https://www.digikey.com/en/products/detail/texas-instruments/OPA2810IDR/10715569): 3,890, $6.40 | $6.40 |
+| *Each return channel:* SMA jack: the return signal out to the PicoScope | 132134 | 1 | [132134](https://www.digikey.com/en/products/detail/amphenol-rf/132134/1011907): 17,597, $7.30 | $7.30 |
+| *Each return channel:* fast comparator: the trip, against a threshold set at commissioning | TLV3501AIDBVR | 1 | [TLV3501AIDBVR](https://www.digikey.com/en/products/detail/texas-instruments/TLV3501AIDBVR/1669420): 30,746, $4.64 | $4.64 |
+| *Each return channel:* latch: holds the trip until the Pi resets it | SN74LVC1G74DCUR | 1 | [SN74LVC1G74DCUR](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G74DCUR/2195376): 0, $0.60, none in stock (26-week lead) | $0.60 |
+| *Each return channel:* optocouplers: the trip out to the gate-permit input (machine protection, not the safety chain), and the Pi's reset in | TLP291(GB-TP,SE | 2 | [TLP291(GB-TP,SE](https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/TLP291-GB-TP-SE/4562874): 1,245,466, $0.56 | $1.12 |
+| *The box:* isolated ±12 V, 3 W, from the 24 V | RS3-2412D | 1 | [RS3-2412D](https://www.digikey.com/en/products/detail/recom-power/RS3-2412D/2321446): 4,550, $19.94 | $19.94 |
+| *The box:* cast aluminum box, the shield | 1590BBK | 1 | [1590BBK](https://www.digikey.com/en/products/detail/hammond-manufacturing/1590BBK/460330): 848, $14.71 | $14.71 |
+| *Option:* Si PIN photodiode, 7 mm², 420-1120 nm, 72 pF at 0 V: the same TIA with this diode would make a coaxial channel in place of a PDA36A2 on a later machine | BPW 34 S-Z | 1 | [BPW 34 S-Z](https://www.digikey.com/en/products/detail/ams-osram-ag/BPW-34-S-Z/1893856): 333,816, $1.20 | $1.20 |
+| Precision feedback resistors, C0G capacitors, other passives (estimate) | – | – | – | $3-5 |
+| The PCB, a share of an order (estimate) | – | – | – | $5-10 |
+| **A box: the split and one return channel** | | | | **$125-132** |
+| **Each more return channel** | | | | **$54** |
+
+A Si coaxial channel on the same board, in place of a PDA36A2 ($400.01, BOM), would add about $32 in parts. Read live through Digi-Key's API (v4), 2026-12-17T09:22Z to 2026-12-17T09:23Z UTC.
+<!-- END pd-parts -->
+
+**The transimpedance stage's bandwidth at each gain,** from the OPA380 datasheet's equations (SBOS291: the feedback
+capacitor for a Butterworth response, and f₋₃dB = √(GBW / (2π R<sub>F</sub> C<sub>TOT</sub>))), with each diode's
+capacitance at 0 V. Bold is under bom-full's 100 kHz target for the PDA36A2:
+
+<!-- BEGIN pd-tia -->
+| Gain (feedback resistor) | BPW34 S (coaxial): C<sub>F</sub>, bandwidth | MTPD1346D-100 (return): C<sub>F</sub>, bandwidth |
+|---|---|---|
+| 10 kV/A | 5.0 pF, 4.3 MHz | 4.6 pF, 4.7 MHz |
+| 100 kV/A | 1.4 pF, 1.4 MHz | 1.3 pF, 1.5 MHz |
+| 1 MV/A | 0.3 pF, 434 kHz | 0.3 pF, 473 kHz |
+| 10 MV/A | none (its stray 0.2 pF), **80 kHz** | none (its stray 0.2 pF), **80 kHz** |
+<!-- END pd-tia -->
+
+**Why later:** MON4, MON8 and MON10 are deferred until after first coupons (budget-35k cuts 1 and 3), so there is
+nothing to amplify before then. And a transimpedance amplifier beside a 400 W laser's supply and stepper drivers
+lives or dies by its layout and shielding, which is easier to get right once the cabinet is built and its noise can
+be measured.
 
 ## The safety chain stays off custom boards
 
@@ -410,4 +534,5 @@ To make the rows real, copy them into budget-35k's `adds.csv` and `decisions.csv
   `out/budget-decisions.csv`. `cap_check.py` applies them to copies of budget-35k, and the fast-track branch's BOM is
   unchanged, so this survey's rows, 549's and 551's are merged once, in one place, by whoever settles the cap.
 - **The Weidmüller MOS module's price** is flagged, not settled: $15.84 in bom-full against $35.79 on Digi-Key today.
-- **The boards for later** (the Pi I/O HAT, the photodiode front end) have verdicts and estimates but no schematics.
+- **The boards for later** (the Pi I/O HAT, the photodiode front end) have block diagrams, key parts read live and
+  costs, but no schematics or simulations. Their pings wait until after first coupons.
