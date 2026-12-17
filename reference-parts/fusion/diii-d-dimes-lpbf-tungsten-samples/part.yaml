@@ -1,0 +1,105 @@
+slug: diii-d-dimes-lpbf-tungsten-samples
+part: DIII-D DiMES LPBF tungsten sample (grade D stand-in, DiMES-size cap)
+catalog_id: diii-d-dimes-lpbf-tungsten-samples
+generated_utc: '2026-12-17T22:22:55Z'
+fidelity:
+  grade: D
+  reason: the exposure, heat fluxes and density are stated (S1); the sample geometry is not, so this is a DiMES-size
+    placeholder.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: W
+sources:
+  S1:
+    title: Performance analysis of additively manufactured tungsten through L-mode and H-mode plasma exposures in
+      DIII-D (PSI conference contribution)
+    org: DIII-D team and partners
+    date: '2026'
+    url: https://plan.events.mpg.de/event/187/contributions/2963/
+    license: copyrighted, cited only
+    used_for: LPBF W ~95 % dense; L-mode 1.1-1.3 MW/m2, H-mode 1.4-1.6 MW/m2 with ELMs 3.5-4.0 MW/m2
+dimensions:
+  dia:
+    value: 47.8
+    unit: mm
+    source: 'est.: DiMES head size (about 4.8 cm)'
+    uncertainty: +-2
+  thk:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  boss_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: mounting boss'
+    uncertainty: +-6
+  boss_h:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  hole_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: tapped hole, drawn plain'
+    uncertainty: +-2
+  edge_ch:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+plausible_features:
+- every dimension
+- the mounting boss
+pins_down:
+- LPBF tungsten, about 95 % of theoretical density (S1)
+- exposed in DiMES in L-mode (1.1-1.3 MW/m2) and H-mode (1.4-1.6 MW/m2, ELMs to 3.5-4.0 MW/m2) (S1)
+still_guessed:
+- the sample's shape and size
+model:
+  bbox_mm:
+  - 47.77
+  - 47.785
+  - 12.0
+  volume_mm3: 11758.4
+  valid_solid: true
+  mass_g_in_original_material: 226.9
+  mass_g_in_AlSi10Mg: 31.4
+  stl_triangles: 878
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9167
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 47.77
+      - 47.79
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.749
+      up_axis: z
+      footprint_dia_mm: 47.8
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4351
+      up_axis: z
+      footprint_dia_mm: 47.8
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9167
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.917x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: diii-d-dimes-lpbf-tungsten-samples.step
+  stl: diii-d-dimes-lpbf-tungsten-samples.stl
+  render: render.png
+section_suggestion: a full-size half disk

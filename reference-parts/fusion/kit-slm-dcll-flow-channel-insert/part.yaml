@@ -1,0 +1,120 @@
+slug: kit-slm-dcll-flow-channel-insert
+part: KIT SLM Eurofer97 double-walled flow channel insert mock-up (DCLL blanket, 110 mm)
+catalog_id: kit-slm-dcll-flow-channel-insert
+generated_utc: '2026-12-17T22:18:13Z'
+fidelity:
+  grade: C
+  reason: height, wall and gap thicknesses are stated (S1); the U-shaped flow path is read from the CAD cut view
+    in S1 fig. 2 without dimensions, so its widths are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Eurofer97
+sources:
+  S1:
+    title: Fabrication of thin-walled fusion blanket components like flow channel inserts by selective laser manufacturing
+      (EUROfusion preprint WPBB-CPR(18) 20380)
+    org: Karlsruhe Institute of Technology
+    date: '2018'
+    url: https://scipub.euro-fusion.org/wp-content/uploads/eurofusion/WPBBCPR18_20380_submitted-4.pdf
+    license: copyrighted, cited only
+    used_for: Eurofer97 FCI mock-up 110 mm tall, double wall 0.8 mm each with 0.8 mm gap; fig. 2 CAD cut view (U-shaped
+      flow path), fig. 3 built at 45 deg (BKL); 316L Y-shaped model ~140 mm, 1.5 mm walls, 1 mm gap
+dimensions:
+  height:
+    value: 110.0
+    unit: mm
+    source: 'S1: FCI model height 110 mm'
+    uncertainty: +-0
+  wall:
+    value: 0.8
+    unit: mm
+    source: 'S1: 0.8 mm wall thickness each'
+    uncertainty: +-0
+  gap:
+    value: 0.8
+    unit: mm
+    source: 'S1: gap of 0.8 mm'
+    uncertainty: +-0
+  leg_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: width of each leg of the U-shaped flow path (S1 fig. 2)'
+    uncertainty: +-6
+  leg_d:
+    value: 24.0
+    unit: mm
+    source: 'est.: depth of the flow path'
+    uncertainty: +-8
+  leg_sep:
+    value: 6.8
+    unit: mm
+    source: 'est.: spacing between the two legs'' flow paths (outer walls 2 mm apart)'
+    uncertainty: +-3
+  turn_h:
+    value: 16.0
+    unit: mm
+    source: 'est.: height of the U-turn at the top'
+    uncertainty: +-5
+  spacer_h:
+    value: 1.5
+    unit: mm
+    source: 'est.: spacers joining the walls at the openings (S1 says spacers, size not given)'
+    uncertainty: +-1
+plausible_features:
+- leg width, depth and spacing
+- the height of the U-turn
+- the end spacers as a 1.5 mm ring
+pins_down:
+- Eurofer97 by SLM, 110 mm tall, double wall 0.8 + 0.8 gap + 0.8 mm (S1)
+- built inclined at 45 deg with supports, by BKL (S1 fig. 3)
+- gap filled with ZrO2 powder and capped; electrical insulation not yet achieved (S1)
+still_guessed:
+- the exact flow-path shape and size
+- the spacer shape
+model:
+  bbox_mm:
+  - 47.6
+  - 28.8
+  - 110.0
+  volume_mm3: 33612.2
+  valid_solid: true
+  mass_g_in_original_material: 260.5
+  mass_g_in_AlSi10Mg: 89.7
+  stl_triangles: 128
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3819
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 47.6
+      - 110.0
+      height_mm: 28.8
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3148
+      up_axis: x
+      footprint_dia_mm: 113.71
+      height_mm: 47.6
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1829
+      up_axis: x
+      footprint_dia_mm: 113.71
+      height_mm: 47.6
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3819
+  fine_features:
+  - 'smallest wall 0.306 mm at 0.382 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.306 mm at 0.382 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.382x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kit-slm-dcll-flow-channel-insert.step
+  stl: kit-slm-dcll-flow-channel-insert.stl
+  render: render.png
+section_suggestion: an 11 mm tall full-size slice across both legs (0.8 mm double walls, 0.8 mm gap)

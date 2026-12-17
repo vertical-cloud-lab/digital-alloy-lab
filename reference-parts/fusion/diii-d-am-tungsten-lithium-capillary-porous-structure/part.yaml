@@ -1,0 +1,124 @@
+slug: diii-d-am-tungsten-lithium-capillary-porous-structure
+part: DIII-D printed tungsten capillary porous structure for liquid lithium (grade D stand-in)
+catalog_id: diii-d-am-tungsten-lithium-capillary-porous-structure
+generated_utc: '2026-12-17T22:26:13Z'
+fidelity:
+  grade: D
+  reason: the concept (printed W CPS holding Li at the strike point) is stated (S1); no geometry is published.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (LPBF assumed)
+material: W
+sources:
+  S1:
+    title: Lithium transport and stability in capillary porous structures exposed to tokamak plasmas (APS DPP 2025,
+      UI04.5)
+    org: DIII-D team and partners
+    date: '2025'
+    url: https://meetings-archive.aps.org/dpp/2025/ui04/5
+    license: copyrighted, cited only (read via search summary)
+    used_for: AM W CPS with Li at the strike point
+  S2:
+    title: Overview of advanced plasma-facing materials testing for Fusion Pilot Plants at DIII-D (Nucl. Mater.
+      Energy)
+    org: DIII-D team and partners
+    date: '2026'
+    url: https://doi.org/10.1016/j.nme.2026.102064
+    license: open access, cited only
+    used_for: programme overview
+dimensions:
+  dia:
+    value: 47.8
+    unit: mm
+    source: 'est.: DiMES head size'
+    uncertainty: +-2
+  cup_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: cup height'
+    uncertainty: +-3
+  rim:
+    value: 2.0
+    unit: mm
+    source: 'est.: cup rim'
+    uncertainty: +-1
+  floor:
+    value: 1.5
+    unit: mm
+    source: 'est.: cup floor'
+    uncertainty: +-0.5
+  res_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: lithium reservoir below the lattice'
+    uncertainty: +-1.5
+  bar:
+    value: 0.4
+    unit: mm
+    source: 'est.: lattice bar width'
+    uncertainty: +-0.2
+  pore:
+    value: 0.4
+    unit: mm
+    source: 'est.: lattice pore width'
+    uncertainty: +-0.2
+  layers:
+    value: 6
+    unit: count
+    source: 'est.: woodpile layers of 0.5 mm (3 mm lattice)'
+    uncertainty: +-2
+plausible_features:
+- the DiMES-size cup
+- a woodpile lattice of 0.4 mm bars and pores
+- the reservoir and posts
+pins_down:
+- printed tungsten porous structure filled with lithium, exposed at DIII-D's divertor strike point (S1)
+still_guessed:
+- the whole geometry, pore size and lattice type
+model:
+  bbox_mm:
+  - 47.77
+  - 47.785
+  - 8.0
+  volume_mm3: 6876.9
+  valid_solid: true
+  mass_g_in_original_material: 132.7
+  mass_g_in_AlSi10Mg: 18.4
+  stl_triangles: 154312
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9839
+      up_axis: z
+      turn_deg: 50.0
+      footprint_mm:
+      - 47.79
+      - 47.77
+      height_mm: 8.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.749
+      up_axis: z
+      footprint_dia_mm: 47.8
+      height_mm: 8.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4351
+      up_axis: z
+      footprint_dia_mm: 47.8
+      height_mm: 8.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9839
+  fine_features:
+  - 'smallest wall 0.394 mm at 0.984 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.394 mm at 0.984 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.984x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: diii-d-am-tungsten-lithium-capillary-porous-structure.step
+  stl: diii-d-am-tungsten-lithium-capillary-porous-structure.stl
+  render: render.png
+section_suggestion: a full-size half disk with the lattice

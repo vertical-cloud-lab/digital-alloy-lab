@@ -1,0 +1,123 @@
+slug: type-one-hts-stellarator-coil-printed-radial-plates
+part: Type One Energy printed stainless radial plate for a non-planar HTS stellarator coil (grade D stand-in)
+catalog_id: type-one-hts-stellarator-coil-printed-radial-plates
+generated_utc: '2026-12-17T22:22:56Z'
+fidelity:
+  grade: D
+  reason: the role, material class and process are stated in conference abstracts (S1, S2); no geometry is published,
+    so this is a placeholder of plausible size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM (LPBF assumed)
+material: 316L
+sources:
+  S1:
+    title: Stellarator magnets using high temperature superconductors and advanced manufacturing (APS DPP 2022,
+      JM09.10)
+    org: Type One Energy and partners
+    date: '2022'
+    url: https://meetings-archive.aps.org/dpp/2022/jm09/10/
+    license: copyrighted, cited only (read via search summary)
+    used_for: printed non-planar stainless radial plates for a demonstration HTS coil
+  S2:
+    title: High temperature superconductor and 3D additive manufacturing for non-planar stellarator coils (APS DPP
+      2020, CO08.10)
+    org: Type One Energy and partners
+    date: '2020'
+    url: https://meetings-archive.aps.org/dpp/2020/co08/10/
+    license: copyrighted, cited only (read via search summary)
+    used_for: approach
+dimensions:
+  len:
+    value: 240.0
+    unit: mm
+    source: 'est.: racetrack length'
+    uncertainty: +-100
+  wid:
+    value: 140.0
+    unit: mm
+    source: 'est.: racetrack width'
+    uncertainty: +-60
+  thk:
+    value: 12.0
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-6
+  bore_len:
+    value: 150.0
+    unit: mm
+    source: 'est.: inner opening length'
+    uncertainty: +-60
+  bore_wid:
+    value: 50.0
+    unit: mm
+    source: 'est.: inner opening width'
+    uncertainty: +-30
+  n_groove:
+    value: 4
+    unit: count
+    source: 'est.: grooves (turns) for the HTS stack'
+    uncertainty: +-2
+  groove_w:
+    value: 4.5
+    unit: mm
+    source: 'est.: groove width for a 4 mm tape stack'
+    uncertainty: +-1.5
+  groove_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: groove depth'
+    uncertainty: +-2
+plausible_features:
+- the racetrack outline
+- four concentric grooves
+- every dimension
+pins_down:
+- printed stainless-steel radial plates carrying the HTS winding of a non-planar demonstration coil (S1)
+still_guessed:
+- the whole geometry, including the non-planar shape, which is not modeled
+model:
+  bbox_mm:
+  - 240.0
+  - 140.0
+  - 12.0
+  volume_mm3: 215331.0
+  valid_solid: true
+  mass_g_in_original_material: 1711.9
+  mass_g_in_AlSi10Mg: 574.9
+  stl_triangles: 2640
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3357
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 240.0
+      - 140.0
+      height_mm: 12.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1492
+      up_axis: z
+      footprint_dia_mm: 240.0
+      height_mm: 12.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0867
+      up_axis: z
+      footprint_dia_mm: 240.0
+      height_mm: 12.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3357
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.336x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: type-one-hts-stellarator-coil-printed-radial-plates.step
+  stl: type-one-hts-stellarator-coil-printed-radial-plates.stl
+  render: render.png
+section_suggestion: a 40 x 40 x 11 mm corner with three grooves, full size

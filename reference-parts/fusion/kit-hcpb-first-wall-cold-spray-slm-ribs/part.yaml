@@ -1,0 +1,139 @@
+slug: kit-hcpb-first-wall-cold-spray-slm-ribs
+part: 'KIT HCPB first-wall demonstrator: three helium channels under a cold-sprayed P92 cover, with SLM semi-detached
+  ribs'
+catalog_id: kit-hcpb-first-wall-cold-spray-slm-ribs
+generated_utc: '2026-12-17T22:18:19Z'
+fidelity:
+  grade: D
+  reason: the three-channel layout, the process chain, the ribs on pins and their ~0.1 mm clearance are stated (S1);
+    the channel size, wall thicknesses and rib shape are estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray + LPBF ribs
+material: P92 (cold spray) on 9Cr steel, Eurofer-type SLM ribs
+sources:
+  S1:
+    title: Advances in additive manufacturing of fusion materials (KIT repository version)
+    org: Karlsruhe Institute of Technology with Hermle
+    date: '2021'
+    url: https://publikationen.bibliothek.kit.edu/1000135038/150421104
+    license: copyrighted, cited only
+    used_for: cold-spray process chain (fig. 1-6), three-channel plate, channels > 500 mm, semi-detached SLM ribs
+      on riveting pins with ~0.1 mm clearance (fig. 7)
+dimensions:
+  len:
+    value: 100.0
+    unit: mm
+    source: 'est.: a 100 mm length of the > 500 mm channels (S1)'
+    uncertainty: +-0
+  n_ch:
+    value: 3
+    unit: count
+    source: 'S1: three parallel channels'
+    uncertainty: +-0
+  ch_w:
+    value: 15.0
+    unit: mm
+    source: 'est.: helium channel width'
+    uncertainty: +-5
+  ch_h:
+    value: 12.0
+    unit: mm
+    source: 'est.: helium channel height'
+    uncertainty: +-4
+  pitch:
+    value: 20.0
+    unit: mm
+    source: 'est.: channel pitch'
+    uncertainty: +-5
+  fw_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: heated wall between the channel and the plasma side'
+    uncertainty: +-1
+  cover_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: cold-sprayed P92 cover above the channels'
+    uncertainty: +-2
+  rib_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: rib thickness'
+    uncertainty: +-0.5
+  rib_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: rib height above the heated wall'
+    uncertainty: +-1
+  rib_gap:
+    value: 0.1
+    unit: mm
+    source: 'S1: about 1/10 mm between the rib wings and the channel surface'
+    uncertainty: +-0.05
+  pin_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: riveting pin diameter'
+    uncertainty: +-1
+  rib_pitch:
+    value: 25.0
+    unit: mm
+    source: 'est.: rib spacing along the channel'
+    uncertainty: +-10
+plausible_features:
+- 15 x 12 mm channels at 20 mm pitch
+- V-shaped ribs every 25 mm
+- 3 mm heated wall, 4 mm cover
+pins_down:
+- three parallel helium channels, > 500 mm long, closed by a cold-sprayed P92 cover then HIPed (S1)
+- SLM semi-detached ribs on riveting pins on the heated side, ~0.1 mm clear of the wall (S1)
+still_guessed:
+- all cross-section dimensions
+- the rib shape and spacing
+model:
+  bbox_mm:
+  - 100.0
+  - 60.0
+  - 19.0
+  volume_mm3: 60716.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 162.1
+  stl_triangles: 3744
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5789
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 60.0
+      height_mm: 19.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.307
+      up_axis: z
+      footprint_dia_mm: 116.62
+      height_mm: 19.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2043
+      up_axis: y
+      footprint_dia_mm: 101.79
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5789
+  fine_features:
+  - 'smallest channel/hole 0.1 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0579 mm at 0.579 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.579x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kit-hcpb-first-wall-cold-spray-slm-ribs.step
+  stl: kit-hcpb-first-wall-cold-spray-slm-ribs.stl
+  render: render.png
+section_suggestion: one channel cell with a rib (25 x 20 x 8 mm), full size
