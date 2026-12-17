@@ -110,10 +110,13 @@ parts without a login.
   - Alicat gives CAD only through a request form, and ASCO's CAD sits behind Emerson's sign-in. The MFCs now
     have their base holes from the spec sheet's bottom view (p. 3): two M3 x 0.5 tapped 6 mm deep and two 3.18 mm
     through holes, diagonally opposite. On the 10 SLPM body the tapped holes are 12.0 and 72.0 mm from the inlet
-    end, 3.7 mm in from the long sides. The model reads the view as third-angle (inlet left, LED side at the top);
-    the 5-20 SLPM pattern is point-symmetric, so only the 50 SLPM controller's, which sits 18.8 to 76.5 mm from one
-    end of a 114.8 mm body, depends on that reading. Each shelf has 3.4 mm holes under the tapped ones, and M3 x 8
-    screws come up through the 3 mm shelf, 5 mm into the 6 mm thread.
+    end, 3.7 mm in from the long sides. The sheet stacks the top, front and bottom views in line, so the bottom view
+    keeps the top view's left end, where the flow arrow starts (the inlet), and its LED side at the top
+    (third-angle). On the 50 SLPM controller the holes sit 18.8 to 76.5 mm from the inlet end of a 114.8 mm body,
+    so the controller's extra length is at the outlet end. The March 2024 revision of the sheet (in the BASIS 2
+    manual, p. 5) agrees: it puts the controller's through hole 38.1 mm from the outlet end, 1.1 mm from the current
+    sheet's 39.2. Each shelf has 3.4 mm holes under the tapped ones, and M3 x 8 screws come up through the 3 mm
+    shelf, 5 mm into the 6 mm thread.
   - Nobody publishes CAD for the Pololu 2267 stepper or the TAL220B cell. HT Sensor's December 2024 catalog
     agrees with the cell's data sheet.
   - The SMC tubing needs no CAD.

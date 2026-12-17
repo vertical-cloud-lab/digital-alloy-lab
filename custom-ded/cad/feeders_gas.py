@@ -95,6 +95,13 @@ VENDOR_FG = [
     ("Alicat BASIS 2 spec sheet DOC-SPECS-BASIS", "https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf",
      {"DOC-SPECS-BASIS.pdf": "f3f11b4c949caf92b6952b8a6f5cc0b9b2ca4d6a325d4ea3b878c6db51d9a507"},
      "Read 2026-12-17 04:07Z. Alicat gives STEP files only on request through a form (not used)."),
+    ("Alicat BASIS 2 manual with its specifications", "https://documents.alicat.com/specifications/"
+     "MANUAL+SPECS_BASIS2.pdf",
+     {"MANUAL+SPECS_BASIS2.pdf": "f8ec4537221306cac68f851ef9a4dfb6886a75f6c8e6dcb6eef648e306c4c988"},
+     "Read 2026-12-17 07:06Z and 08:31Z. P. 5 is the March 2024 revision (rev 16) of the spec sheet: the same "
+     "bottom-view holes, but I is measured from the outlet end (13.1 mm on the 5-20 SLPM body, 38.1 mm on the 50 "
+     "SLPM controller; the current sheet's J puts the same holes 13.1 and 39.2 mm from that end). P. 9: 'Use the (2) "
+     "M3 threaded mounting holes on the bottom to mount the instrument to flat panels'."),
     ("ASCO 8262/8263 H-series catalog pages", "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/"
      "Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf",
      {"Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf":
