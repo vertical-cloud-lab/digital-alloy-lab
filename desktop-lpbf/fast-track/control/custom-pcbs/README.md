@@ -29,10 +29,12 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
   board powers, switches, taps or bridges any of them (see [below](#the-safety-chain-stays-off-custom-boards)).
 - **Custom later, in a second JLC order after first coupons:**
   - one Pi I/O HAT, once the I/O list stops moving: isolated inputs and outputs, 4-20 mA, thermocouples, RS-485 and a
-    hardware watchdog. It replaces the MCC HATs, the opto board, the RS-485 adapter, issue 490's input module and the
-    MOS modules, about $700 of bought boards a machine, but it is on the critical path from the first purge;
-  - one photodiode front end: MON4's buffered split, the return-ring photodiodes and MON10's front end. All of their
-    optics are deferred until after first coupons.
+    hardware watchdog. At $208-263 a board it replaces the MCC HATs, the opto board, the RS-485 adapter, issue 490's
+    input module and the MOS modules, about $690 of bought boards a machine, but it is on the critical path from the
+    first purge;
+  - one photodiode front end: MON4's buffered split, the return-ring photodiodes and MON10's front end, $125-132 for
+    a box with one return channel. All of their optics are deferred until after first coupons. An ngspice check with
+    TI's amplifier model is [below](#for-later-the-photodiode-front-end).
 - **Keep off-the-shelf:**
   - heater control (SOLO PIDs, SSRs, the CN708 limit and K1/K2);
   - the LED driver (BuckPuck);
@@ -540,7 +542,7 @@ as merged, with the board's rows from [`out/budget-adds.csv`](out/budget-adds.cs
 Three things to know:
 
 - **The headroom is nearly gone.** PR 557 put the T3 bed in the `now` list this morning, leaving $254. The board fits
-  only in its lean form (2 of its 5 PCBs assembled, on a printed DIN carrier), and with the fuses about $19 is left.
+  only in its lean form (2 of its 5 PCBs assembled, on a printed DIN carrier), and with the fuses $44 is left.
 - **budget-35k may be under-priced by about $140.** bom-full prices the Weidmüller MOS output module (B0398) at
   $15.84. Digi-Key's API reads $35.79 today (08:39 UTC, 287 in stock, $31.87 at 10), and parts.csv C3 has $26.83 from
   Standard Electric Supply (Dec 10). At Digi-Key's price the 7 modules left after the trim add about $140, which

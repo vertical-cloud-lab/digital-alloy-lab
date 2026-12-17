@@ -28,8 +28,12 @@ issue 551's scan controller.**
 - Check its branch (`claude/scan-controller-pcb-20261217`) at the start and every 30 minutes. Share blocks where
   they match (the Pico 2 socket, USB, the 24 V input protection, LEDs and test points), and say on 551 which sheets
   you took or gave.
-- Plan one JLCPCB order: two designs (or one panel), 5 assembled of each, one DHL shipment, ordered by about Dec 22
-  so the boards land the first week of January.
+- Build this board with 551's pipeline rather than a new one. As of 09:23 UTC on Dec 17 its `kicad/` folder had
+  `design.py`, `gen_sch.py`, `gen_pcb.py`, `jlc_parts.py`, `export.py` and `check_netlist.py`, with Gerbers, DRC and
+  ERC reports, and a JLC BOM and CPL in `kicad/out/`.
+- Plan one JLCPCB order: two designs (or one panel), one DHL shipment, ordered by about Dec 22 so the boards land the
+  first week of January. For this board, 5 PCBs with 2 assembled, the lean order 552's cap check prices, unless the
+  cap has gained room by then.
 
 **The board:**
 - A KiCad 9 schematic from `phb_netlist.py`. Check every pin against KiCad's symbol and the datasheet, close the open
@@ -146,8 +150,13 @@ RS-485 adapter
 issue 552's row 3, with simulations and a narrated layout video, as issue 551 and the piston and hopper board's
 issue did.**
 
-- **Start from:** 552's README (row 3), `control/io-list.csv` as it stands then, the `ftctl` drivers (`pinode.py`
-  uses MCC's `daqhats` today), and the piston and hopper board's KiCad blocks (isolated inputs, watchdog, power entry).
+- **Start from:**
+  - 552's README: row 3 and "For later: the Pi I/O HAT" (its block diagram, `img/hat-block.png`, and its key parts,
+    read live by `later_parts.py`: 16 isolated inputs, 8 outputs, 8 4-20 mA inputs, 6 thermocouples, RS-485 and a
+    watchdog);
+  - `control/io-list.csv` as it stands then, and re-size the channel counts to it;
+  - the `ftctl` drivers (`pinode.py` uses MCC's `daqhats` today);
+  - the piston and hopper board's KiCad blocks (isolated inputs, watchdog, power entry).
 - **The board:**
   - isolated 24 V inputs for every opto-board channel and issue 490's monitor inputs;
   - isolated outputs for the PLC-RSC relay coils, off at boot (the MOS modules float today);
@@ -171,8 +180,13 @@ board
 @claude+opus **After FT-1's first coupons, and once MON4, MON8 or MON10 is back in the plan, design one photodiode
 front end from issue 552's rows 4 and 11, with simulations and a narrated layout video, as issue 551 did.**
 
-- **Start from:** 552's README (rows 4 and 11), `cad/vendor/monitoring/extensions.md` (E6, the buffered split), issue
-  451 (the return ring) and `control/README.md` §12 (MON10).
+- **Start from:**
+  - 552's README: rows 4 and 11 and "For later: the photodiode front end" (its block diagram, `img/pd-block.png`, and
+    its key parts, read live by `later_parts.py`);
+  - `pd_sim.py`, the ngspice check with TI's OPA380 model. Keep its two findings: the reference at 0.5 V, not 0.1 V,
+    and a fourth gain of 3 MΩ, since 10 MΩ misses 100 kHz;
+  - `cad/vendor/monitoring/extensions.md` (E6, the buffered split), issue 451 (the return ring) and
+    `control/README.md` §12 (MON10).
 - **The board:**
   - the buffered split of the PDA36A2's output for MON10;
   - transimpedance amplifiers for the return-ring photodiodes;
