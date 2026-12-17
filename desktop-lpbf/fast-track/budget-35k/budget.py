@@ -616,7 +616,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
       ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
       card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
     - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
-      a second cylinder on a manifold (the Oct 10 ruling allows at most two cylinders, not manifolded), and until the
+      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
       Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
       (variant (c) in t3.md, about $33,500).
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
