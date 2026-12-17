@@ -1,62 +1,68 @@
 # FT-1's own control code: what the flexibility buys, what it risks, and where the limits go
 
 For [issue #550](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/550), 2026-12-17. Stacked on
-`claude/desktop-lpbf-fast-track`. It works beside [issue #549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549),
-the XY2-100 controller driven from the Pi (branch `claude/xy2-100-linux-20261217`). This folder doesn't write that
-controller's driver or firmware. It says what the firmware must refuse.
+`claude/desktop-lpbf-fast-track` (PR #553). It works beside [issue #549](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/549),
+the XY2-100 controller driven from the Pi. This folder doesn't write that controller's driver or firmware. It says
+what the firmware must refuse ([`firmware-requirements.md`](firmware-requirements.md)).
 
-Nothing here has run on hardware. Literature claims carry a source, and our own judgments are labeled **estimate**.
-Sources and how each was checked are in [`sources.md`](sources.md).
-
-**Status: first answer (questions 1, 2 and 4).** The architecture (question 3) and the ranked additions are
-preliminary until the next push.
+Nothing here has run on hardware. Literature claims carry a source, listed with how each was checked in
+[`sources.md`](sources.md). Our own judgments are labeled **estimate**.
 
 ## The answer
 
-**Yes, the flexibility is worth it, but the payoff is automation and data, not unusual scan strategies. The added
-risk falls on the laser, the optics and the data, not on people, and most of it can be fenced off for about $50 in
-parts and a few days of work (estimate).**
+**Yes, the flexibility is worth it for this lab, but the payoff is automation and data, not unusual scan strategies.
+The added risk falls on the laser, the optics and the data, not on people, and it can be fenced off below Python:**
 
-- **What it buys.** Its job here is to let an optimizer run the printer. It writes each plate's conditions
-  (power, speed, hatch, per-coupon and per-layer changes), runs them with no person preparing the job in a GUI, and
-  records exactly what ran in the lab's database. Commercial machines can put many parameter sets on one plate too
-  ([EOS lists over 200 exposure parameters](https://www.eos.info/content/blog/2025/software-openness-in-metal-additive-manufacturing-part-1)).
-  What they don't offer is that loop. Every self-driving AM loop we found is extrusion
-  ([BEAR](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148087/), AM ARES) or directed energy deposition (DED)
-  ([GRCop-42](https://arxiv.org/abs/2601.17587)). We found no published LPBF campaign where an algorithm chose each
-  next build and the printer ran it with nobody preparing the job (from our search, not a proof of absence).
-  - **Next in value: per-vector power shaping.** Ramping the power down at turn points suppresses keyhole pores
+| Path | Items before first light and first coupons | Work (estimate) | Parts (estimate) |
+|---|---:|---|---|
+| RTC4 | 11 | 26-51 h, 3-6 working days | $20-40 |
+| Issue 549's controller | 14 | 45-89 h, 6-11 working days | $65-130 |
+
+- **What it buys.** Its job is to let an optimizer run the printer. The optimizer writes each plate's conditions
+  (power, speed, hatch, per-coupon and per-layer changes); the printer runs them with nobody preparing the job in a GUI;
+  and the record shows exactly what ran.
+  - Commercial machines can hold many parameter sets on one plate too ([EOS lists over 200 exposure parameters](https://www.eos.info/content/blog/2025/software-openness-in-metal-additive-manufacturing-part-1)).
+    What they don't offer is that loop.
+  - Every self-driving additive manufacturing (AM) loop we found is extrusion ([BEAR](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148087/),
+    [AM ARES](https://doi.org/10.1557/s43577-021-00051-1)) or directed energy deposition (DED)
+    ([GRCop-42](https://arxiv.org/abs/2601.17587)). An extended search found no LPBF campaign where an algorithm chose
+    each next build and the printer ran it unattended. That's a search result, not a proof of absence.
+  - Next in value: per-vector power shaping. Ramping power down at turn points suppresses keyhole pores
     ([Martin 2019](https://doi.org/10.1038/s41467-019-10009-2)), and small coupons are mostly ends and turns.
-  - **After first coupons: photodiode signals as a cheap screening objective,** in place of some metallography
+  - After first coupons: photodiode signals as a cheap screening objective in place of some metallography
     ([Gaikwad 2020](https://doi.org/10.1016/j.addma.2020.101659)).
 - **A commercial controller isn't really the alternative.** No closed LPBF controller is sold to bolt onto a
-  home-built machine. Open-parameter machines cost far more than the $35,000 cap, and EOS sells parameter editing as a
-  subscription. Each of FT-1's real options (the RTC4, a JCZ card, or issue 549's controller) needs our own supervisor
-  for the recoat, gas, heat and interlocks anyway. So the real choice is which layer holds the limits, not whether the
-  code is ours.
+  home-built machine. Open-parameter machines cost far more than the $35,000 cap, and EOS sells both parameter editing
+  and its closed loop ([Smart Fusion](https://www.eos.info/content/blog/2025/smart-fusion-feedback-loop-control-homogeneous-microstructures))
+  as subscriptions. Every FT-1 option (the RTC4, a JCZ card, issue 549's controller) needs our own supervisor for the
+  recoat, gas, heat and interlocks anyway. The real choice is which layer holds the limits.
 - **What it risks.** FT-1's laser can emit only through the hard-wired chain, and the Class 1 box contains 400 W, so a
-  software bug can't put the beam on a person. A bug *can* still:
+  software bug can't put the beam on a person. A bug can still:
   - park or crawl the beam: a still keyhole returns an estimated 40-150 W into the used fiber laser (issue 451);
   - lase into a box that isn't inert: the O₂ gate is software only, a fire path with AlSi10Mg powder;
   - record parameters that aren't the ones that ran, which misleads the optimizer.
-- **`ftctl` already does more than a typical lab build.** It has:
+- **`ftctl` already does more than a typical lab build:**
   - 26 faults, each tested to end in a safe stop;
   - field and back-reflection checks on every layer as released, including a 100 mm/s speed floor;
   - a signed envelope for closed-loop changes;
   - refusal of non-finite powers;
-  - an exhaustive contact-level check of the chain.
-
-  What's missing is limits *below* Python:
-  - a check in the card's own units;
-  - a dry run of each new program on the card with the laser disabled;
-  - a hardware O₂ permit (the trace analyzer has three alarm relays that nothing uses);
-  - a small gate-permit board that cuts LASERON on a dwell or when the host stops.
+  - an exhaustive check of the chain.
+- **What's missing is limits below Python.**
+  - A check in the card's own units. A units bug in the conversion passes today's mm/s rule; the check catches it
+    ([§5](#5-what-the-committed-programs-ask-of-the-card)).
+  - A dry run of each new program on the card.
+  - A hardware O₂ permit. The trace analyzer has three alarm relays that nothing uses.
+  - A small gate-permit board that cuts the gate on a dwell or a silent host
+    ([`gate-permit-board.md`](gate-permit-board.md)).
+  - The committed programs already carry a hazard the current rules can't see: isolated zero-length marks, each a
+    ~50 µs point exposure at 255 W.
 - **If issue 549's controller becomes the main path** (Sterling's lean), the protections the RTC4 gives for free move
-  into our firmware. Dropping the gate on a stalled stream then becomes the whole safety of the scan path. Specify it,
-  test it on the bench, and back it with the same independent board, all before first light.
-- **Build now:** the software-only capabilities (machine-written plates, per-coupon and per-layer parameters,
-  per-vector ramps, re-melts, provenance and a database writer), plus the safeguards marked "before first coupons"
-  below.
+  into our firmware. Dropping the gate on a stalled stream then becomes the whole safety of the scan path. Thirteen
+  requirements and their bench tests come before that path's first light.
+- **What to build when:**
+  - **Now:** the software-only capabilities (machine-written plates, per-coupon and per-layer parameters, per-vector
+    ramps, re-melts, provenance, a database writer), plus the additions marked "before first light" or "before first
+    coupons".
   - **After first coupons:** the photodiode and PicoScope (the first $5,000 of the `later` list), aligned logs, and
     layer-to-layer optimization (envelope modes 1-2).
   - **Later:** multi-alloy plates with the doser line, and in-layer closed loop (MON10).
@@ -69,7 +75,7 @@ parts and a few days of work (estimate).**
 |---:|---|---|---|---|
 | 1 | Machine-written plates: many power, speed and hatch conditions per plate, chosen by an optimizer, no person preparing the job | It is the discovery loop itself | Now: process NPZ → `ftctl` → RTC4 lists. Rung 2 already puts 25 single tracks on one layer | Now |
 | 2 | One record per vector and per coupon, with the program's hash, in the lab's database | The optimizer is only as good as its labels | Now: HDF5 and JSON lines exist; the database writer doesn't | Now |
-| 3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, re-melts | Pore- and crack-prone new alloys; small coupons are mostly ends | Now, per vector, if this laser has an analog input (§5 of the control README), else by gate duty cycle | Now |
+| 3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, re-melts | Pore- and crack-prone new alloys; small coupons are mostly ends | Now, per vector, if this laser has an analog input (control README §5), else by gate duty cycle | Now |
 | 4 | Photodiode (and acoustic emission) as the screening signal, aligned to vectors | Metallography is the slow step of every window map | Later list: MON4 ($1,916) + PicoScope ($3,057) | After first coupons |
 | 5 | Layer-to-layer changes inside a signed envelope (modes 1-2) | More conditions per build; recover a bad layer | Written in `ftctl` (§12); needs MON1 or MON4 to be informed | After first coupons |
 | 6 | Several alloys on one plate with the doser line | Several compositions per build from small lots | Doser line (~$1,000) and the T3 bed, both later | Later |
@@ -81,37 +87,42 @@ commercial option, is noted where it differs. Value ratings are our **estimates*
 
 | # | Capability | Value for alloy discovery | FT-1 now (RTC4, no sensors) | With the `later` list or issue 549's controller | Closed commercial | Who has done it |
 |---|---|---|---|---|---|---|
-| C1 | Machine-written plates: an optimizer picks each plate's conditions, nobody prepares the job by hand | **High** | Yes | Same | Per-part parameter sets set in the build processor. EOS's Parameter Editor is a paid tier; no documented scripting of build preparation | Printability maps from single tracks ([Johnson 2019](https://doi.org/10.1016/j.actamat.2019.07.005)); NiTi map, 10 days of tracks against 2-3 h computed ([arXiv 2304.04113](https://arxiv.org/abs/2304.04113)); Bayesian optimization of AA2024 from 5 starting sets ([Kosiba 2025](https://zenodo.org/records/15301681)) |
-| C2 | Parameters changed between layers of one build, per coupon | High: more conditions per build | Written: envelope modes 1-2; without sensors the trigger is a schedule or a person | Informed by MON1 or MON4 | Not documented mid-build; [Aconity's Python wrapper](https://aconity-control.readthedocs.io/en/latest/overview.html) changes part parameters for the next layer | Layer-wise control from melt-pool area ([Vasileska 2020](https://doi.org/10.2351/7.0000108)); layer-wise power and dwell ([Riensche 2022](https://doi.org/10.1016/j.matdes.2022.111351)) |
-| C3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, geometry-based power | Medium-high | Per vector: `write_da_1_list` between marks, 10-bit (0.4 W steps). Within a vector, only by splitting it, against 4,000-command lists: the T3 bars already need about 12,600 commands a layer, so they need `rtc4.py` to split layers across lists or use the card's circular queue, which isn't written (below) | Per point at 100 kHz from the controller, the NIST AMMT way | Per region (contour, hatch, skins); per vector on an EOS M290 through a third-party API (Dyndrite) | [Martin 2019](https://doi.org/10.1038/s41467-019-10009-2) (LLNL: an FPGA replaced the scan card's power output); [Yeung 2019](https://doi.org/10.1016/j.addma.2019.100844) (NIST AMMT, power from local geometry); [Kirschbaum 2025](https://arxiv.org/abs/2507.12557) (PANDA 11 with a SCANLAB head: geometric error −62 %, porosity −16.5 %) |
-| C4 | In-layer closed loop from melt-pool signals | Low-medium (estimate): it hides the raw window being mapped; it pays off on parts | No: no sensors, and the RTC4 has no analog input | MON4 + MON10 (Red Pitaya box, about $1,500, estimate) + the export-control answer (§12) | Vendor features, closed | [Craeghs 2010](https://doi.org/10.1016/j.phpro.2010.08.078) (KU Leuven, FPGA); [Renken 2019](https://doi.org/10.1007/s40964-019-00083-9) (up to 90 % less temperature deviation); [Yeung 2025](https://doi.org/10.1016/j.addma.2025.105041) (NIST, about 118 µs from measurement to power) |
+| C1 | Machine-written plates: an optimizer picks each plate's conditions, nobody prepares the job by hand | **High** | Yes | Same | Per-part parameter sets, set in the build processor. EOS's Parameter Editor is a paid add-on; scripting build preparation isn't documented | Printability maps from single tracks ([Johnson 2019](https://doi.org/10.1016/j.actamat.2019.07.005)); a NiTi map took 10 days of tracks against 2-3 h computed ([arXiv 2304.04113](https://arxiv.org/abs/2304.04113)); Bayesian optimization of AA2024 from 5 starting sets ([Kosiba 2025](https://zenodo.org/records/15301681)) |
+| C2 | Parameters changed between layers of one build, per coupon | High: more conditions per build | Written: envelope modes 1-2. Without sensors the trigger is a schedule or a person | Informed by MON1 or MON4 | Not documented mid-build. [Aconity's Python wrapper](https://aconity-control.readthedocs.io/en/latest/overview.html) changes part parameters for the next layer | Layer-wise control from melt-pool area ([Vasileska 2020](https://doi.org/10.2351/7.0000108)); layer-wise power and dwell ([Riensche 2022](https://doi.org/10.1016/j.matdes.2022.111351)) |
+| C3 | Per-vector power and speed: turn-point ramps, contour and hatch sets, geometry-based power | Medium-high | Per vector, with `write_da_1_list` between marks (10-bit, 0.4 W steps). Within a vector only by splitting it, against 4,000-command lists: the T3 bars already need about 12,600 commands a layer, so `rtc4.py` must split layers across lists or use the card's circular queue, which isn't written ([§5](#5-what-the-committed-programs-ask-of-the-card)) | Per point at 100 kHz from the controller, as on the NIST AMMT | Per region (contour, hatch, skins); per vector on an EOS M290 through a third-party API (Dyndrite) | [Martin 2019](https://doi.org/10.1038/s41467-019-10009-2) (LLNL: an FPGA replaced the scan card's power output); [Yeung 2019](https://doi.org/10.1016/j.addma.2019.100844) (NIST AMMT, power from local geometry); [Kirschbaum 2025](https://arxiv.org/abs/2507.12557) (PANDA 11 with a SCANLAB head: geometric error −62 %, porosity −16.5 %) |
+| C4 | In-layer closed loop from melt-pool signals | Low-medium (estimate): it hides the raw window being mapped, though it pays off on parts | No: no sensors, and the RTC4 has no analog input | MON4 + MON10 (Red Pitaya box, about $1,500, estimate) + the export-control answer (control README §12) | EOS Smart Fusion: power set per micro-vector from optical-tomography gray values, as a subscription, steering to EOS's own targets | [Craeghs 2010](https://doi.org/10.1016/j.phpro.2010.08.078) (KU Leuven, FPGA); [Renken 2019](https://doi.org/10.1007/s40964-019-00083-9) (up to 90 % less temperature deviation); [Shkoruta 2021](https://doi.org/10.1115/1.4051588) (RPI, camera); [Yeung 2025](https://doi.org/10.1016/j.addma.2025.105041) (NIST, about 118 µs from measurement to power) |
 | C5 | Melt-pool signals as the screening objective | **High**: replaces part of the metallography | No sensors on the `now` list | MON4 photodiode + PicoScope; vectors found from LASERON edges | Monitoring exists (EOSTATE, MPM); raw position-synced access not documented | [Gaikwad 2020](https://doi.org/10.1016/j.addma.2020.101659) (LLNL testbed: pyrometer and high-speed video predict single-track quality) |
-| C6 | Logs synchronized to galvo position | Medium-high: training data for models | RTC4: no position trace (`Rtc4Scan.trace()` returns `None`); planned vectors and the layer marker only | PicoScope with LASERON edges; the controller can log every commanded point | Vendor formats | NIST AMMT datasets ([Lane 2020](https://doi.org/10.6028/jres.125.027)); mirror position at 1 MHz (Martin 2019) |
+| C6 | Logs synchronized to galvo position | Medium-high: training data for models | RTC4: no position trace (`Rtc4Scan.trace()` returns `None`); the planned vectors and the layer marker only | PicoScope with LASERON edges; the controller can report every commanded point (FW-12) | Vendor formats | NIST AMMT datasets ([Lane 2020](https://doi.org/10.6028/jres.125.027)); mirror position at 1 MHz (Martin 2019) |
 | C7 | Spot (point) melting, beam wobble | Low for window mapping (estimate) | The RTC4 has `laser_on_list` and a wobbel function, but a still beam breaks the 100 mm/s back-reflection rule | Same | Renishaw's point-and-exposure laser is its standard mode | Mostly electron-beam spot melting; laser oscillation on AlSi10Mg in [Prog. Addit. Manuf. 2024](https://link.springer.com/10.1007/s40964-024-00899-0) |
 | C8 | Pre-heat and re-melt scans, custom contours, hatch rotation, islands | Medium: re-melts help crack-prone alloys and blends | Yes, as vectors; the envelope counts re-melts | Same | Mostly available | Common practice |
 | C9 | Several alloys or a gradient on one plate | High: several compositions per build | No | The doser line on its bridge lays three alloys a build on FT-1T3 ([`doser-line.md`](../../../doser-line.md)) | Not available; Aerosint's drums on an Aconity MIDI+ are the exception | In-situ alloying from blends on an AconityMINI with a 400 W single-mode fiber laser ([Ewald 2019](https://doi.org/10.3390/ma12101706)); Politecnico di Milano's custom hoppers |
 | C10 | Lab database and robot integration | High for autonomy | Software only | Robots belong to the full machine | REST or OPC UA for status and data | BEAR: G-code over OctoPrint, a local database, a Gaussian process |
 | C11 | Cost and powder per condition | High: lots are hundreds of grams | Set by the Ø40 bed and the dose, about 0.1 g a layer dispensed (estimate), not by the control. Control adds conditions per plate | | kg-scale fills; reduced-volume kits take a few hundred grams | EPFL's Ø30 station, about 10 g (the lab's claim) |
 
-**The counter-evidence matters.** Varying power, speed and hatch per coupon needs no custom control.
-Commercial machines do it with per-part parameter sets, and Renishaw's lasers expose point by point as standard. Custom
-control earns its keep in three places:
+**The counter-evidence.** Varying power, speed and hatch per coupon needs no custom control. Commercial machines do it
+with per-part parameter sets, and Renishaw's lasers expose point by point as standard. Custom control earns its keep in
+three places:
 - the unattended loop (C1, C2, C10);
-- within-vector and per-point power (C3), which closed controllers don't offer;
+- within-vector and per-point power (C3);
 - raw, aligned data (C5, C6).
+
+It also costs things a commercial machine doesn't:
+- every capability is code students must maintain;
+- every new strategy needs a review and a dry run;
+- closed-loop software raises the export-control question in control README §12 (ECCN 2B910).
 
 ## 2. Risks, and the safeguards a commercial controller gives that FT-1 must replace
 
 | # | Risk | Can it hurt a person on FT-1? | What `ftctl` does today | What's missing |
 |---|---|---|---|---|
-| R1 | Software parks or crawls the beam | No: the Class 1 box contains 400 W, and a beam on an aperture's edge trips the 75 °C bimetal switches, which open the chain. **The laser can be hurt:** a still keyhole returns an estimated 40-150 W into the fiber (issue 451) | BR_RULE refuses marks slower than 100 mm/s, or near the lens axis, on the recipe and on each layer as released. RTC_ERROR fires if a list runs 1 s past its plan. BACK_REFLECTION is polled at 5 Hz. The RTC4 lights only during marks, and each list ends at 0 W | The speed check is in mm/s, before the conversion to bits/ms, so a units bug in the conversion passes it. Nothing below Python limits a dwell: a card stuck mid-mark lights one spot for up to about 1.2 s before the overrun check |
-| R2 | Wrong power units or scaling | No: 400 W is contained | `setpoint_pct` clamps to 10-100 % and refuses NaN and a calibration that doesn't rise. `da()` clamps to 0-1023. The envelope's per-region bands apply when one is signed, and `lasers.py` checks the program against the laser | No always-on ceiling below 400 W. ANALOG OUT1's jumper (0-10 V or 0-2.56 V) and whether the laser has an analog input at all are unchecked until arrival. No independent power reading until the PicoScope |
-| R3 | Comms lost with emission on | RTC4: no. The card finishes or stops the list itself; `stop_execution` or /STOP turns off all laser signals ([RTC4 manual p. 13](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=13)); the chain still governs. **Issue 549's controller: only if its firmware drops the gate** when the host stalls | IO_LINK_LOST (2 s) and the Pi's 5 s watchdog (heaters, vibrator, blower). The safe stop sends `stop_execution`, analog 0 and EMOFF | Nothing drops the gate when the PC dies: EMON stays latched. Untested: what the RTC4's LASERON does through a PC reset. For the XY2-100 path, the firmware watchdog *is* the scan path's protection |
-| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values are refused. The RTC4 list size and the ±32,767-bit range are checked | The field check works in the machine frame. It doesn't apply the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and there is no dry run on the card. **The committed programs carry isolated zero-length marks** (16 in the first-coupon build, 114 in the T3 bars): each lights one spot for about 50 µs at 255 W, a parked exposure the 100 mm/s rule can't see, since its nominal speed is 800-1,200 mm/s (below) |
+| R1 | Software parks or crawls the beam | No: the Class 1 box contains 400 W, and a beam on an aperture's edge trips the 75 °C bimetal switches, which open the chain. **The laser can be hurt:** a still keyhole returns an estimated 40-150 W into the fiber (issue 451) | BR_RULE refuses marks slower than 100 mm/s, or near the lens axis, on the recipe and on each layer as released. RTC_ERROR fires if a list runs 1 s past its plan. BACK_REFLECTION is polled at 5 Hz. The RTC4 lights only during marks, and each list ends at 0 W | The speed check is in mm/s, before the conversion to bits/ms, so a units bug in the conversion passes it (§5 shows one). Nothing below Python limits a dwell: a card stuck mid-mark lights one spot for up to about 1.2 s before the overrun check |
+| R2 | Wrong power units or scaling | No: 400 W is contained | `setpoint_pct` clamps to 10-100 % and refuses NaN and a calibration that doesn't rise. `da()` clamps to 0-1023. The envelope's per-region bands apply when one is signed, and `lasers.py` checks the program against the laser | No always-on ceiling below 400 W. Unchecked until the laser arrives: ANALOG OUT1's jumper (0-10 V or 0-2.56 V), and whether the laser has an analog input at all. No independent power reading until the PicoScope |
+| R3 | Comms lost with emission on | RTC4: no. The card finishes or stops the list itself; `stop_execution` or /STOP turns off all laser signals ([RTC4 manual p. 13](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=13)); the chain still governs. **Issue 549's controller: only if its firmware drops the gate** when the host stalls | IO_LINK_LOST (2 s) and the Pi's 5 s watchdog (heaters, vibrator, blower). The safe stop sends `stop_execution`, analog 0 and EMOFF | Nothing drops the gate when the PC dies: EMON stays latched. Untested: what the RTC4's LASERON does through a PC reset. On the XY2-100 path, the firmware watchdog *is* the scan path's protection |
+| R4 | Bad scan file | No: field limits and the aperture switches | FIELD_LIMIT and BR_RULE on the whole recipe before the purge and on each layer as released. Non-finite values refused. The RTC4 list size and the ±32,767-bit range checked | The field check works in the machine frame, without the card's offsets, swap and flips (control README §1.5). No record ties a program's hash to the coupons it made, and no dry run on the card. **The committed programs carry isolated zero-length marks** (16 in the first-coupon build, 114 in the T3 bars). Each lights one spot for about 50 µs at 255 W, a parked exposure the 100 mm/s rule can't see because its nominal speed is 800-1,200 mm/s (§5) |
 | R5 | Lasing into a box that isn't inert | **A fire inside the box is possible** (AlSi10Mg powder in air). The O₂ gate is software only | O₂ start gate before each scan (< 1,000 ppm), O2_HIGH trip at 1,500 ppm, stale-cell and lost-signal checks | No hardware permit. The Series 3000 trace analyzer has three O₂ alarm relays (Form C, fail-safe configurable, [maker's page](https://www.process-insights.com/products-3/oxygen-analyzers/series-3000-trace-oxygen-analyzer/)), and none is wired |
-| R6 | Logged parameters aren't what ran | No, but it misleads the optimizer | HDF5 log of each released list, the `/control` record, and the count of turned hatch vectors | The RTC4 can't report what it executed. Nothing checks it independently until the photodiode and the laser's power monitor are recorded |
-| R7 | No validated parameter sets | No; it costs powder and time | Commissioning ladder (50 W bare plate, then single tracks, then cubes), an Eagar-Tsai window and Edison's review | No machine has validated sets for a new alloy; finding them is the mission. Put a reference-alloy coupon on each plate as a control |
-| R8 | No certification; the laser safety officer's asks | People's safety lives here, in hardware and procedures, not in `ftctl` | n/a | Written procedures (PR 505). The emission light: kept, the red EMISSION lamp wired from the laser's own output (`io-list.csv` L-12, S-15). Lockout: kept (S26). The chain's ISO 13849 performance level (PR 500). [ISO/ASTM 52938-1:2025](https://www.iso.org/standard/80712.html), the PBF-LB machine safety standard, as the checklist |
+| R6 | Logged parameters aren't what ran | No, but it misleads the optimizer | HDF5 log of each released list, the `/control` record, the count of turned hatch vectors | The RTC4 can't report what it executed. Nothing checks it independently until the photodiode and the laser's power monitor are recorded |
+| R7 | No validated parameter sets | No; it costs powder and time | Commissioning ladder (50 W bare plate, then single tracks, then cubes), an Eagar-Tsai window, Edison's review | No machine has validated sets for a new alloy; finding them is the mission. Put a reference-alloy coupon on each plate as a control |
+| R8 | No certification; the laser safety officer's asks | People's safety lives here, in hardware and procedures, not in `ftctl` | n/a | Written procedures (PR 505). The emission light is kept: the red EMISSION lamp is wired from the laser's own output (`io-list.csv` L-12, S-15). Lockout is kept (S26). The chain's ISO 13849 performance level is PR 500's. [ISO/ASTM 52938-1:2025](https://www.iso.org/standard/80712.html), the PBF-LB machine safety standard, serves as the checklist |
 | R9 | An optimizer, or someone remote, starts lasing | No: emission needs a person at the machine to turn the key and press SAFETY RESET and LASER START | Outside the envelope nothing is applied; mode 2 holds for a person | A review gate for new strategy types, and an always-on limits file the optimizer can't edit |
 
 **Safeguards a commercial machine ships with, and FT-1's replacement:**
@@ -119,56 +130,144 @@ control earns its keep in three places:
 | Commercial safeguard | FT-1's replacement | Status |
 |---|---|---|
 | Class 1 laser product certified to IEC 60825-1 and reported to FDA under 21 CFR 1040.10 | The sealed box and the G9SE chain, approved by BYU's laser safety officer under ANSI Z136.1, with written procedures | Hardware drawn; his asks of Dec 16 kept in the budget; procedures in PR 505 |
-| A safety relay or PLC with a performance level from ISO 13849-1 (ISO/ASTM 52938-1 gives required levels) | The two-channel G9SE-201 chain and its exhaustive contact-level check | Performance-level calculation in PR 500 |
-| Lasing gated on chamber O₂ by the machine | Software O₂ gate | Add the hardware permit (H3 below) |
-| The scan card suppresses the laser on a scan-head fault (RTC5 `set_laser_control`) | The RTC4 can't; `ftctl` polls the head at 5 Hz | Issue 549's firmware can read the head's status channel |
-| The build processor validates the job | `field.py`, `backref.py`, `envelope.py` | Add the card-unit check, the dry run and provenance |
-| Validated parameter sets for catalog alloys | The commissioning ladder and a reference alloy | Doesn't exist for new alloys on any machine |
-| Vendor-tested software releases and service | The tests in `control/tests/`, all in simulation | Add fault-injection tests and bench proofs on the hardware |
+| A safety relay or PLC with a performance level from ISO 13849-1 (ISO/ASTM 52938-1 gives the required levels) | The two-channel G9SE-201 chain and its exhaustive contact-level check | Performance-level calculation in PR 500 |
+| Lasing gated on chamber O₂ by the machine | Software O₂ gate | Add the hardware permit (A7) |
+| The scan card suppresses the laser on a scan-head fault (RTC5 `set_laser_control`) | The RTC4 can't; `ftctl` polls the head at 5 Hz | Issue 549's firmware can read the head's status channel (FW-9) |
+| The build processor validates the job | `field.py`, `backref.py`, `envelope.py` | Add the card-unit check, the dry run and provenance (A2, A8, A5) |
+| Validated parameter sets for catalog alloys | The commissioning ladder and a reference alloy | Don't exist for new alloys on any machine |
+| Vendor-tested software releases and service | The tests in `control/tests/`, all in simulation | Add fault-injection tests and bench proofs on the hardware (A11, A6) |
 
-## 3. Architecture (preliminary)
+## 3. Architecture: flexibility at the top, limits at the bottom
 
-Flexibility at the top, limits at the bottom. Each layer must stay safe whatever the layer above sends it.
+**Five rules:**
 
-| Layer | What it holds | What a bug there can do |
-|---|---|---|
-| L0, hardware | The G9SE chain into the laser's two interlock loops; the Class 1 box; aperture switches; the emission lamp from the laser's own output. New: a gate-permit board between LASERON and the laser's gate, ANDing an O₂ alarm relay, the Pi's heartbeat and a dwell timer, latched until reset | n/a: no software |
-| L1, executor (RTC4 or issue 549's firmware) | Runs lists. New: limits checked in the card's units. On the XY2-100 path, the firmware's own speed floor, power ceiling, field box and gate drop on a stalled stream, which the host can't change during a build | Mark the wrong vectors, inside L0's limits |
-| L2, supervisor (`ftctl`) | Sequence, faults, field, back-reflection and envelope checks, logging. New: an always-on limits file, a dry run, provenance, a strategy registry | Refuse or stop a good build |
-| L3, planner (Python, PySLM-style; the optimizer) | Writes programs and proposals; never touches a device | Propose bad conditions, which L2 refuses |
-| L4, orchestration (database, robots, agents) | Asks for builds | Queue the wrong build, which a person must arm |
+1. **People's safety never runs through code.** It doesn't today. The G9SE chain opens the laser's own loops, and
+   emission needs a person at the machine for the key, SAFETY RESET and LASER START. Keep it that way:
+   - no software output may close, bypass or reset the chain (as control README §12 already says for closed loop);
+   - the emission lamps run off the laser's own output (A1).
 
-## 4. Additions, ranked by risk reduced per hour (preliminary)
+   The Therac-25 is the standing lesson. Its makers removed the hardware interlocks of the earlier models and relied
+   on software, and a race condition overdosed patients
+   ([Leveson and Turner 1993](https://doi.org/10.1109/MC.1993.274940)).
+2. **Each layer is safe whatever the layer above sends it.** The executor's limits don't come from the planner, and
+   the board's don't come from the executor.
+3. **Limits are data: reviewed, hashed, and enforced at least twice.** They are checked in Python (L2), and again below
+   it, in the card's units or the firmware (L1) and on the gate-permit board (L0).
+4. **What runs is what was checked, and what ran is recorded:**
+   - a dry run on the card for every new program;
+   - the program's hash on every coupon;
+   - the controller's own report of each layer.
+5. **The optimizer moves freely inside boxes that people drew:**
+   - the envelope, signed per build (control README §12);
+   - the strategy registry, reviewed per strategy type (A10).
 
-Risk reduced is scored 1-5 and hours are a range, all **estimates**. Rubric:
-- **5:** removes a path to fire or injury that today rests on software alone;
+```mermaid
+flowchart LR
+  L4["L4 orchestration<br/>lab database, robots, agents"] -->|asks for a build| L3["L3 planner<br/>PySLM-style programs,<br/>Bayesian optimizer"]
+  L3 -->|program + proposals| L2["L2 supervisor: ftctl<br/>limits file, envelope, field,<br/>back reflection, dry run, provenance"]
+  L2 -->|checked lists or stream| L1["L1 executor: RTC4 lists,<br/>or issue 549's firmware<br/>(card-unit limits, watchdog)"]
+  L1 -->|gate| GPB["L0 gate-permit board<br/>O₂, heartbeat, dwell, motion"]
+  GPB -->|gate| LASER["Laser"]
+  CHAIN["L0 G9SE chain<br/>E-stop, lid, beam tube, key,<br/>temperature switches"] -->|both interlock loops| LASER
+```
+
+| Layer | What it holds | What it refuses, whatever arrives from above | What a bug there can do |
+|---|---|---|---|
+| L0, hardware | The G9SE chain into the laser's two interlock loops; the Class 1 box; the aperture switches; the emission lamp. New: the gate-permit board | Emission with the chain open (always). New: the gate when the box isn't inert, the host is silent, or the gate has stayed high past T_max (or, at stage 2, the mirrors stopped) | n/a: no software, except stage 2's decoder, which only removes a permit |
+| L1, executor | The RTC4 and its lists, or issue 549's firmware | New: marks below the floor or above the ceiling in the card's own units; zero-length marks; points outside the field box. On the XY2-100 path also an underrun, a lost heartbeat, a dwell, and limit changes while armed (FW-1 to FW-13) | Mark the wrong vectors inside L0's limits |
+| L2, supervisor (`ftctl`) | Sequence, faults, field, back-reflection and envelope checks, logging. New: an always-on limits file, the dry run, provenance, the strategy registry | Programs outside the field, the back-reflection rules, the envelope or the limits; unregistered strategy types; programs whose hash doesn't match their record | Refuse a good build, or stop one |
+| L3, planner | Writes programs (PySLM-style generators) and proposals (the optimizer); never touches a device | n/a | Propose bad conditions, which L2 refuses |
+| L4, orchestration | Asks for builds, files results in the lab's database | n/a | Queue the wrong build, which a person still has to arm |
+
+**How the optimizer fits.**
+- **Between builds (C1):** it picks the next plate's conditions. A registered generator writes the program, L2 checks
+  it, a new hash gets its dry run on the card, and a person arms the build.
+- **Within a build (C2):** it proposes layer changes inside the signed envelope (mode 2), or asks a person (mode 1).
+- **Nowhere:** it can't write the limits file, the firmware's limits block or the board's switches.
+
+**Dry run and simulation.** Three levels, each catching what the one before can't:
+1. `python -m ftctl simulate`: the whole build on the simulated machine (exists).
+2. **The card dry run (A8):** the real card runs every list with the laser disabled, and each list's time must match
+   the plan within 5 %. A units or list error shows up as a time error. On the XY2-100 path the firmware streams with
+   the gate forced low at its one choke point (FW-11), and its per-layer report (FW-12) is compared with the plan.
+3. **Replay:** recorded builds fed back through the closed-loop planner, offline (control README §12's first step).
+
+**Review gate (A10).** A strategy type is a generator plus what it may vary:
+- examples: meander hatch, stripes, islands, contours, turn-point ramps, re-melts, single tracks, point exposures;
+- each has tests that run its output through the field, back-reflection and limits checks, a dry-run record, and an
+  approval in code review;
+- `ftctl` refuses a program whose strategy isn't registered, or whose generator version doesn't match, except in a dry
+  run;
+- parameter changes inside a registered type, the limits and the envelope need no review: that's where the optimizer
+  lives.
+
+**The XY2-100 path.**
+- [`firmware-requirements.md`](firmware-requirements.md) lists what the firmware must refuse (FW-1 to FW-13) and how to
+  test each on the bench.
+- The gate-permit board backs it independently, so a firmware bug that defeats the watchdog still ends at the board's
+  dwell timer.
+
+## 4. Additions, ranked by risk reduced per hour
+
+Risk reduced is scored 1-5, and hours are a range; both are **estimates**. The score is risk over the hours' midpoint.
+
+**Risk rubric:**
+- **5:** removes a path to fire or injury that today rests on software alone, or is the only protection on its path;
 - **4:** removes a likely path to laser or optics damage, or to a wrong coupon record;
 - **3:** catches a likely error before light;
 - **2:** improves detection after the fact;
 - **1:** convenience.
 
-| Rank | Addition | Where | Risk (1-5) | Hours | Parts | When |
-|---:|---|---|---:|---|---:|---|
-| 1 | Confirm on arrival that both red emission indicators (the pilot lamp and S1's stack light) are driven by the laser's own Emission ON output, never by a Pi relay | hardware | 4 | 1 | $0 | before first light |
-| 2 | Field check in the card's frame too (offsets, swap, flips applied), once the burned grid sets them | `ftctl` | 3 | 1-3 | $0 | before first coupons |
-| 3 | Card-unit check: after conversion, re-check every mark's bits/ms against the floor and every DAC count against the ceiling, with independent constants. Refuse zero-length marks and `laser_on_list` unless a registered strategy allows them | `ftctl` (`hw/rtc4.py`), issue 549's driver | 4 | 2-4 | $0 | before first light |
-| 4 | Program provenance: the program's hash, generator commit, limits file, envelope, calibration and DLL/firmware versions in the log and on each coupon's record | `ftctl` | 4 | 2-4 | $0 | before first coupons |
-| 5 | Bench proof of the host dying mid-list (kill the process, reset the PC) with the beam in the dump: LASERON stays low, the list ends or stops | procedure | 3 | 2-4 | $0 | before first coupons |
-| 6 | Hardware O₂ permit: a Series 3000 alarm relay (fail-safe, at the 1,500 ppm trip) through an interposing relay into the gate path, ANDed with the trace valve being open. Until it's wired, the operator reads the analyzer before LASER START (SOP) | hardware | 4 | 3-5 | ~$20 | before first coupons |
-| 7 | Dry run of every new program on the card, laser disabled: each list's time on the card within ±5 % of plan | `ftctl` | 4 | 4-8 | $0 | before first coupons |
-| 8 | Always-on machine limits file (power ceiling, speed floor, longest continuous mark, energy a layer), hashed, changed only by review | `ftctl` | 3 | 3-6 | $0 | before first coupons |
-| 9 | Strategy registry and review gate: a new strategy type needs code review, tests and a dry-run record; parameter changes inside the limits and envelope don't | `ftctl` + repo | 3 | 3-6 | $0 | before first coupons |
-| 10 | Fault-injection tests: a fake card that crawls, hangs or gets units wrong; a dropped serial port; a stalled controller | `ftctl` tests | 3 | 4-8 | $0 | before first coupons |
-| 11 | Gate-permit board, stage 1: AND of the O₂ relay, the Pi's heartbeat relay and a dwell timer on LASERON, latched until a manual reset | hardware | 3 on the RTC4; 5 on issue 549's path | 8-16 | ~$30-60 | RTC4: before the first unattended build. XY2-100: before first light |
-| 12 | Issue 549's firmware: gate off on a buffer underrun or lost heartbeat, its own speed floor, power ceiling and field box, head status into the gate | firmware (issue 549) | 5 on that path | in 549's estimate | n/a | before that path's first light |
+The ratio sets the order. The "when" columns set what is required: A13 ranks last on the XY2-100 path only because
+it's the biggest job, and it's still required before that path's first light. Data in [`additions.csv`](additions.csv),
+table by [`rank.py`](rank.py).
 
-## What the committed programs ask of the card (`program_limits.py`)
+<!-- BEGIN additions -->
+| Rank, XY2-100 path | Rank, RTC4 path | Id | Addition | Where | Risk reduced (RTC4 / XY2-100) | Hours (estimate) | Parts (estimate) | When, RTC4 path | When, XY2-100 path |
+|---:|---:|---|---|---|---|---|---|---|---|
+| 1 | 1 | A1 | Check on arrival that both red emission indicators (the pilot lamp and S1's stack-light tier) run off the laser's own Emission ON output, never a Pi relay | hardware check | 4 / 4 | 1 | $0 | before first light | before first light |
+| 2 | 6 | A6 | Bench proof of a dead host, with the chain open so nothing can emit: kill the process and reset the PC mid-list (RTC4), or kill the Pi's process, unplug the link and stall the stream (XY2-100); scope LASERON and the gate | procedure | 3 / 5 | 2-4 | $0 | before first coupons | before first light |
+| 3 | 2 | A3 | Field check in the card's frame as well: the offsets, swap and flips applied, as the card will see the point | ftctl field.py | 3 / 3 | 1-3 | $0 | before first coupons | before first coupons |
+| 4 | 3 | A2 | Card-unit check: after the conversion, re-check every mark's speed (bits/ms) against the floor and every power (DAC counts) against the ceiling with constants from the limits file, not Config; refuse zero-length marks, and laser_on_list or wobble unless a registered strategy allows them | ftctl hw/rtc4.py and hw/rtc5.py; issue 549's driver | 4 / 4 | 2-4 | $0 | before first light | before first light |
+| 5 | 4 | A4 | Planner drops or merges marks shorter than about two spot widths | process/scan_program.py | 2 / 2 | 1-2 | $0 | before first coupons | before first coupons |
+| 6 | 5 | A5 | Provenance: the program's sha256, the generator's commit, the limits file, the envelope, the laser calibration and the DLL or firmware version in every build file and coupon record; a program whose hash doesn't match its record is refused | ftctl logger.py and supervisor.py | 4 / 4 | 2-4 | $0 | before first coupons | before first coupons |
+| 7 | 7 | A7 | Hardware O2 permit: one of the Series 3000's alarm relays (fail-safe, at the 1,500 ppm trip) through an interposing relay into the gate path, ANDed with the trace valve being open; until wired, the operator reads the analyzer before LASER START (written procedure) | hardware + procedure | 4 / 4 | 3-5 | $20-40 | before first coupons | before first coupons |
+| 8 | 9 | A9 | An always-on machine limits file: power ceiling, speed floor and ceiling, longest continuous LASERON per bed, shortest mark, energy a layer, field per state and bed; hashed, changed only by review, read by ftctl and, on the XY2-100 path, written into the firmware at boot | ftctl config.py; issue 549's firmware | 3 / 4 | 3-6 | $0 | before first coupons | before first coupons |
+| 9 | 12 | A14 | Host heartbeat into the gate-permit board through a charge-pump input: a toggled spare bit of the RTC4's output port (RTC4 path) or a Pi output through a USB GPIO adapter (XY2-100 path); a stuck or silent host drops the permit | ftctl + gate-permit board | 2 / 4 | 3-6 | $5-20 | after first coupons | before first light |
+| 10 | 8 | A8 | Dry run of each new program on the card with the laser disabled: every list's time on the card within 5 % of the plan, logged under the program's hash | ftctl supervisor.py and commission.py | 4 / 4 | 4-8 | $0 | before first coupons | before first coupons |
+| 11 | 10 | A10 | Strategy registry and review gate: a new strategy type (generator, tests, dry-run record) needs code review; parameter changes inside a registered type, the limits and the envelope don't | ftctl + repository (CODEOWNERS) | 3 / 3 | 3-6 | $0 | before first coupons | before first coupons |
+| 12 | 11 | A11 | Fault-injection tests: a fake card that crawls, hangs mid-list or gets units wrong; a serial port that drops; a stalled controller stream | ftctl tests | 3 / 3 | 4-8 | $0 | before first coupons | before first coupons |
+| 13 | 13 | A12 | Gate-permit board, stage 1: an AND of the O2 permit (A7), the host's heartbeat (A14) and a dwell timer on LASERON, latched off until a manual reset | hardware | 3 / 5 | 8-16 | $40-70 | before the first unattended build | before first light |
+| 14 | - | A13 | Issue 549's firmware: gate off within 1 ms of a buffer underrun or a lost heartbeat; its own speed floor (least travel a 10 us frame while gated), power ceiling and field box; no limit changes from the host during a build; head status into the gate | issue 549's firmware | n/a / 5 | 8-16 | $0 | n/a | before first light |
+| 15 | 14 | A16 | Independent check of what ran: the laser's power monitor and the photodiode on the PicoScope against the commanded power per vector | ftctl + MON4 and MON8 (later list) | 2 / 2 | 6-10 | $0 | after first coupons | after first coupons |
+| 16 | 15 | A15 | Gate-permit board, stage 2: decode the XY2-100 stream and cut the gate when the position words stop changing for more than ~1 ms while LASERON is high | hardware | 3 / 4 | 16-24 | $15-30 | after first coupons | after first coupons |
+| 17 | 16 | A17 | Local-first database writer: each build file written to disk first, then synced to the lab's database, so a build never waits on the network | ftctl | 1 / 1 | 6-10 | $0 | after first coupons | after first coupons |
+
+- **Before first light or first coupons, RTC4 path:** 11 items, 26-51 hours (about 3-6 working days), $20-40 in parts (estimates).
+- **Before first light or first coupons, XY2-100 path:** 14 items, 45-89 hours (about 6-11 working days), $65-130 in parts (estimates).
+<!-- END additions -->
+
+**Before first coupons, in order:**
+1. **On arrival:** A1. Two quick ones besides: confirm the trace analyzer's alarm relays and set one fail-safe at
+   the 1,500 ppm trip (A7), and run the dead-host bench proof (A6).
+2. **Before first light:** A2. On the XY2-100 path also A12 stage 1, A13 and A14.
+3. **Before first coupons:** A3-A5 and A7-A11.
+
+**After first coupons:**
+- A12 on the RTC4 path, before the first unattended build;
+- A14, A15 and A16 with the `later` list's PicoScope and photodiode;
+- A17 with the lab database.
+
+## 5. What the committed programs ask of the card
+
+[`program_limits.py`](program_limits.py) loads each committed program (`../../process/out/*.npz`) and writes
+[`out/program_limits.csv`](out/program_limits.csv) and this table.
 
 <!-- BEGIN program-limits -->
 | Program | Layers | Longest LASERON (ms) | Slowest mark (mm/s) | Highest power (W) | Longest mark (mm) | Zero-length marks | Marks under 50 µm | Most RTC4 commands in a layer (of 4,000) | Most energy in a layer (J) | Layers failing the card-unit check |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `build_first_coupons_15mm.npz` | 500 | 50.2 | 800 | 255 | 13.8 | 16 | 2,137 | 2,558 | 756 | 0 |
-| `build_t3_three_bars_11mm.npz` | 366 | 292.7 | 800 | 255 | 103.8 | 114 | 1,485 | 12,606 | 8412 | 0 |
+| `build_t3_three_bars_11mm.npz` | 366 | 292.7 | 800 | 255 | 103.8 | 114 | 1,485 | 12,606 | 8,412 | 0 |
 | `rung1_bare_plate.npz` | 1 | 20.2 | 250 | 400 | 5.0 | 0 | 0 | 156 | 79 | 0 |
 | `rung2_single_tracks.npz` | 1 | 7.5 | 620 | 355 | 4.5 | 0 | 0 | 212 | 54 | 0 |
 <!-- END program-limits -->
@@ -205,9 +304,30 @@ things:
   that don't come from `Config` (the field's half-width and the DAC's full scale), 394 of layer 0's marks fail the
   floor. With no bug, every layer of every program passes.
 
-## Done and not done (this push)
+## Files
 
-- Done: the answer; the capability and risk tables; the commercial-safeguard table; a preliminary architecture and
-  ranking; sources for the claims used (`sources.md`).
-- Not done yet: the deeper literature pass; the architecture in full; the ranked list as data with its script;
-  alignment with issue 549's branch, which isn't pushed yet; the Slack post.
+| File | What it is |
+|---|---|
+| [`README.md`](README.md) | this answer |
+| [`sources.md`](sources.md) | every source, with how it was checked |
+| [`additions.csv`](additions.csv), [`rank.py`](rank.py) | the ranked additions and the script that orders them and writes §4's table (`--check` for a stale table) |
+| [`program_limits.py`](program_limits.py), [`out/program_limits.csv`](out/program_limits.csv) | §5's numbers and the card-unit check (`--check` for a stale table) |
+| [`firmware-requirements.md`](firmware-requirements.md) | what issue 549's controller must refuse, with bench tests |
+| [`gate-permit-board.md`](gate-permit-board.md) | the independent board between the controller's gate and the laser |
+
+## Done and not done
+
+Done:
+- the answer;
+- the capability and risk tables, and the commercial-safeguard table;
+- the architecture;
+- the ranked additions, with their data and script;
+- the program measurements, with the card-unit check and its demonstration;
+- the firmware requirements and the gate-permit board;
+- sources, each checked.
+
+Not done:
+- **Nothing written into `ftctl` itself.** The additions are ranked with their hook points, but PR 510 is changing
+  `ftctl` today, so the code goes in a follow-up.
+- **No live prices for the board:** Digi-Key's API returned 401 to this run.
+- **No hardware run of anything.**

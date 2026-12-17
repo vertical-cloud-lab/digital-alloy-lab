@@ -150,7 +150,7 @@ def table(rows) -> str:
     for r in rows:
         lines.append(f"| `{r['program']}` | {r['layers']} | {r['longest_on_ms']:.1f} | {r['slowest_mm_s']:g} | "
                      f"{r['max_W']:g} | {r['longest_mark_mm']:.1f} | {r['zero_length_marks']} | {r['marks_under_50um']:,} | {r['max_cmds_layer']:,} | "
-                     f"{r['max_energy_J_layer']:.0f} | {r['card_check_layers_failed']} |")
+                     f"{r['max_energy_J_layer']:,.0f} | {r['card_check_layers_failed']} |")
     return "\n".join(lines)
 
 
