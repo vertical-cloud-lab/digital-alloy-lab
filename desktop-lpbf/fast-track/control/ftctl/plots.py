@@ -56,9 +56,13 @@ def figure(prog, n_layers, out_png):
         ax.grid(True, color=GRID, lw=0.6)
         for code, tt in marks.items():
             ax.axvline(tt, color=INK2, lw=0.6, ls=":")
+    last = None
     for code, tt in marks.items():
-        ax1.text(tt, 1.02, code.replace("_", " ").lower(), transform=ax1.get_xaxis_transform(), fontsize=7.5,
+        # #493: the purge now ends ~3.6 min in, so 'heat' would print over 'purge': drop a label that is too close
+        y = 0.90 if last is not None and tt - last < 0.04 * t[-1] else 1.02
+        ax1.text(tt, y, code.replace("_", " ").lower(), transform=ax1.get_xaxis_transform(), fontsize=7.5,
                  color=INK2, rotation=0, ha="left", va="bottom")
+        last = tt
     # O2
     pct_ppm = sm["o2_pct"] * 1e4
     ax1.semilogy(t, pct_ppm, color=S2, lw=1.6, label="percent sensor (exhaust)")

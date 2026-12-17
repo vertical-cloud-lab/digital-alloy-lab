@@ -1993,7 +1993,7 @@
    "id": "6.0052",
    "section": "FT-0 · gas and oxygen",
    "heading": "The first purge",
-   "say": "The first purge is a measurement. Argon at 20 L/min enters low through a diffuser, with the nozzle off and the plate cold, and leaves by a vent at the top of the door. Perfect mixing would reach 1000 ppm in 6.3 minutes, and the plan expects two to five times that. The CFD with the diffuser says about 3.",
+   "say": "The first purge is a measurement. Argon at 20 L/min enters low through a diffuser, with the nozzle off and the plate cold, and leaves by a vent at the top of the door. The CFD of that layout reaches 1000 ppm in about 3 minutes, because the heavier argon fills the box from the floor up. Perfect mixing, 6.3 minutes, is the slow end.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/purge.png"
@@ -2010,18 +2010,18 @@
      "tag": "source"
     },
     {
-     "k": "Perfect mixing to 1000 ppm",
-     "v": "6.3 min",
+     "k": "Expected to 1000 ppm, CFD",
+     "v": "3.1 min",
      "tag": "model"
     },
     {
-     "k": "Expected",
-     "v": "12.5–31.3 min",
-     "tag": "estimate"
+     "k": "Expected to 100 ppm, CFD",
+     "v": "≈ 4.9 min",
+     "tag": "model"
     },
     {
-     "k": "CFD, low diffuser",
-     "v": "3.1 min",
+     "k": "Slow end: perfect mixing",
+     "v": "6.3 min",
      "tag": "model"
     }
    ],
@@ -3076,7 +3076,7 @@
    "id": "6.0080",
    "section": "FT-1 · rung 4, first coupons",
    "heading": "What ftctl watches every layer",
-   "say": "During the build, these limits are checked at every poll. Any of the 22 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.",
+   "say": "During the build, these limits are checked at every poll. Any of the 26 fault codes ends in the same safe stop: the list stopped, emission off, the stages halted where they are, the heaters off, and the argon kept flowing unless the room's O2 is low.",
    "visual": {
     "type": "list",
     "title": "Checked at every poll (control §1.1, §1.2)",
@@ -3137,7 +3137,7 @@
    "id": "6.0081",
    "section": "FT-1 · rung 4, first coupons",
    "heading": "The simulated build: the yardstick",
-   "say": "ftctl's simulation of a 2 mm build gives the first real one a yardstick: purge to 1000 ppm in about 15 minutes, ready at 23, then 67 layers in 32 minutes, cooling and venting. About two hours from start to safe-to-open, and 1.2 cubic meters of argon. Every real number gets logged against these.",
+   "say": "ftctl's simulation of a 2 mm build gives the first real one a yardstick: purge to 1000 ppm in under 4 minutes, ready at 17, then 67 layers in 34 minutes, cooling and venting. About two hours from start to safe-to-open, and one cubic meter of argon. Every real number gets logged against these.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/control/img/sim-build-2mm.png",
@@ -3146,27 +3146,27 @@
    "facts": [
     {
      "k": "Purge to 1000 ppm",
-     "v": "14.6 min",
+     "v": "3.6 min",
      "tag": "model"
     },
     {
      "k": "Ready",
-     "v": "23.4 min",
+     "v": "17.2 min",
      "tag": "model"
     },
     {
      "k": "67 layers",
-     "v": "32 min",
+     "v": "34 min",
      "tag": "model"
     },
     {
      "k": "Start to safe-to-open",
-     "v": "2.0 h",
+     "v": "1.95 h",
      "tag": "model"
     },
     {
      "k": "Argon",
-     "v": "1.2 m³",
+     "v": "1.0 m³",
      "tag": "model"
     }
    ],

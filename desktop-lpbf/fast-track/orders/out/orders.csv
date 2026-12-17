@@ -1,6 +1,7 @@
 id,item,vendor,channel,stage,gates,order_date,out_date,ship_date,arrival_date,arrival_late,cost_low,cost_high,cost,note
 C1,PC with a free PCIe slot (Windows) for the RTC4,Lab PC,internal,S1,RTC4 card + PC and software,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2026-12-28,0,1000,"up to $1,000",
 B8,"Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and ",Woodcraft,PCard,FT-0,FT-0 assembled in the box,2026-12-14,2026-12-14,2026-12-14,2026-12-14,2026-12-17,0,0,under $250,
+L10w,Building chilled-water loop in place of L10 for a water-cooled laser: brazed-plate heat ex,Building-loop parts,PCard,S2,S2 FULL POWER INTO THE DUMP,2026-12-14,2026-12-14,2026-12-14,2026-12-15,2027-01-06,3500,5500,"$3,500-5,500",
 F1,"6061 deck plate, well block, plates, rod tube, seals, fasteners",McMaster,PCard,S1,McMaster stock and hardware,2026-12-14,2026-12-14,2026-12-14,2026-12-15,2026-12-16,500,500,$500,
 S20,"Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's ai",McMaster (dust vacuum),PCard,FT-0,FT-0 assembled in the box,2026-12-14,2026-12-14,2026-12-14,2026-12-15,2026-12-16,0,3000,"up to $3,000",
 S11,Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter shee,Uline,PCard,FT-0,FT-0 assembled in the box,2026-12-14,2026-12-14,2026-12-14,2026-12-15,2026-12-18,0,0,under $250,
@@ -59,7 +60,6 @@ C6b,"Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot fr
 E4,"Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, support posts, ",80/20 Inc.,PCard,S1,S1 optics bench assembled,2026-12-14,2026-12-14,2026-12-16,2026-12-21,2026-12-29,1000,1500,"$1,000-1,500",
 L12,"Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser,",80/20 Inc.,PCard,S1,S1 optics bench assembled,2026-12-14,2026-12-14,2026-12-16,2026-12-21,2026-12-29,0,500,up to $500,
 G8,"Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig throug",Alpha Omega,PCard,FT-0,O2 analyzers arrive,2026-12-14,2026-12-14,2026-12-17,2026-12-21,2027-01-04,0,1000,"up to $1,000",
-L10,Recirculating chiller for the water-cooled YLR-400-SM (L1) and the scan head's water push-,Chiller vendor,PCard,S1,S2 FULL POWER INTO THE DUMP,2026-12-14,2026-12-14,2026-12-17,2026-12-21,2027-01-07,1000,2500,"$1,000-2,500",
 G1b,"Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145 psig, CGA-",Global Test Supply,PCard,FT-1T3,argon for 86 L/min,2026-12-14,2026-12-14,2026-12-17,2026-12-21,2026-12-30,500,500,$500,
 C7,Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plu,Labfacility,PCard,FT-0,FT-0 assembled in the box,2026-12-14,2026-12-14,2026-12-15,2026-12-21,2026-12-30,0,0,under $250,
 MON6,"Extra thermocouples: self-adhesive silicone patches, type K (beam tube, window ring) with ",Labfacility,PCard,S2,S2 FULL POWER INTO THE DUMP,2026-12-14,2026-12-14,2026-12-15,2026-12-21,2026-12-30,500,500,$500,

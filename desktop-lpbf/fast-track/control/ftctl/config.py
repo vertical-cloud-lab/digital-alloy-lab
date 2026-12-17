@@ -17,14 +17,20 @@ class Gas:
     purge_flow_Lpm: float = 20.0        # study 3.4: purge at 20 L/min
     build_flow_Lpm: float = 27.0        # study 3.4: 45 x 4 mm slot nozzle at 2.5 m/s, ~27 L/min once-through
     idle_flow_Lpm: float = 5.0          # keeps the box at +5-10 mbar while cooling (estimate)
-    mixing_factor: float = 3.0          # study 3.4: real purge takes 2-5x the perfect-mixing time; mid value (estimate)
+    mixing_factor: float = 3.0          # study 3.4: real purge takes 2-5x the perfect-mixing time; mid value (estimate).
+                                        # Since #493 it is used outside the start-up purge only (the cross-flow, holds, the vent)
+    purge_mixing_factor: float = 0.48   # #493: the start-up purge, through G9's diffuser low on one wall with the nozzle off
+                                        # and the vent at the top open (README 3.4, parts.csv G9): argon fills the box from the
+                                        # floor up, 1000 ppm (box average) in 3.1 min against 6.4 min well mixed at 20 L/min
+                                        # (CFD R3.3 on CAD v2, analysis/out/cfd/results.md; model, isothermal, leak-free)
     argon_o2_ppm: float = 2.0           # UHP argon, O2 <= 1-2 ppm (supplier class spec; estimate)
     floor_ppm: float = 150.0            # leak + permeation floor at the purge flow (estimate; the analyzer measures it)
     air_o2_ppm: float = 209_460.0       # dry air
     o2_start_ppm: float = 1000.0        # a layer starts only below this (EOS M 290 Al threshold, study 3.4)
     o2_trip_ppm: float = 1500.0         # a running layer is aborted above this (estimate: start threshold x 1.5)
     o2_hold_timeout_s: float = 600.0    # wait this long for O2 to come back under o2_start_ppm before a fault (estimate)
-    purge_timeout_s: float = 3600.0     # start-up purge must reach o2_start_ppm within this (study: 13-31 min expected)
+    purge_timeout_s: float = 3600.0     # start-up purge must reach o2_start_ppm within this (#493: the CFD expects ~3 min
+                                        # through G9's diffuser; 33-50 min through the nozzle alone, so this covers both)
     heat_below_ppm: float = 10_000.0    # heaters may start once O2 < 1 % while the purge goes on (estimate)
     analyzer_t90_s: float = 30.0        # electrochemical trace cell, 90 % response (estimate; not in the Series 3000 sheet)
     analyzer_range_ppm: float = 10_000.0  # Alpha Omega Series 3000: ranges 0-1 ppm up to 0-10,000 ppm (datasheet)

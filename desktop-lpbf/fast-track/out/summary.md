@@ -4,16 +4,16 @@ Box 16 x 12 x 8 in: 25.2 L, gas volume ~23.5 L; purge at 20 L/min.
 
 | target_ppm | volume_changes | ideal_min | real_min_low | real_min_high | argon_L_low | argon_L_high |
 |---|---|---|---|---|---|---|
-| 1000 | 5.34 | 6.3 | 12.5 | 31.3 | 251 | 627 |
-| 500 | 6.04 | 7.1 | 14.2 | 35.4 | 283 | 708 |
-| 100 | 7.64 | 9.0 | 17.9 | 44.9 | 359 | 897 |
+| 1000 | 5.34 | 6.3 | 3.1 | 6.3 | 62 | 125 |
+| 500 | 6.04 | 7.1 | 3.6 | 7.1 | 73 | 142 |
+| 100 | 7.64 | 9.0 | 4.9 | 9.0 | 98 | 179 |
 
 Build time, argon and powder:
 
 | build_mm | layers | scan_s_per_layer | hours_low | hours_high | nozzle_L_min | argon_m3_low | argon_m3_high | builds_per_cylinder | argon_usd | powder_g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 28-117 | 33 |
-| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 38-162 | 50 |
+| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.11 | 3.16 | 3.0-4.5 | 21-96 | 33 |
+| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.08 | 4.66 | 2.0-3.1 | 31-141 | 50 |
 
 Heat budget at 200 °C (well block + plate on Macor standoffs):
 
@@ -75,7 +75,7 @@ FT-1T3's argon a build (PR 339 §10.2, re-derived; 'box' = volume at the box's p
 | lasing | 16.92 | 14.28 | 80% of 4.1 h at 86 L/min |
 | between scans | 0.10 | 0.08 | 20% of 4.1 h at 2 L/min |
 | build (PR 339's 'about 17 m3') | 17.02 | 14.36 | the two above |
-| purge to 100 ppm | 0.36-0.90 | 0.30-0.76 | purge(): 7.64 volume changes x 23.5 L x 2-5 (mixing) |
+| purge to 100 ppm | 0.36-0.90 | 0.30-0.76 | 7.64 volume changes x 23.5 L x 2-5: the T3 bed has no purge CFD, so it keeps the pre-CFD allowance (the Ø40's CFD: 0.10-0.18) |
 | cool-down | 0.24 | 0.20 | 0.8 h at 5 L/min |
 | a build, start to safe-to-open | 17.62-18.16 | 14.86-15.32 | the sum |
 
@@ -85,8 +85,8 @@ The count above runs 86 L/min and drops to 2 L/min whenever the laser is off. Is
 
 Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
 
-- **FT0**: $35,000-57,500 (without the monitoring group: $28,500-50,000); vendors at or over $3,500 (PO, exact): McMaster ($6,590); on cards (every other vendor, high prices): $42,500, 4.2x one card's $10,000 monthly limit (2.1x a department custodian card's $20,000)
-  - Laser and optics (used): $6,500-9,500
+- **FT0**: $37,500-60,500 (without the monitoring group: $31,000-53,000); vendors at or over $3,500 (PO, exact): McMaster ($6,590); on cards (every other vendor, high prices): $45,500, 4.5x one card's $10,000 monthly limit (2.3x a department custodian card's $20,000)
+  - Laser and optics (used): $9,000-12,500
   - Scan control and computing: $2,500-5,000
   - Motion: $0-0
   - Enclosure and chamber: $2,000-2,500
@@ -97,8 +97,8 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Powder handling: $0-2,500
   - Monitoring: $6,000-7,500
   - Bench and fixturing: $1,500-2,000
-- **FT1**: $48,500-78,000 (without the monitoring group: $41,500-69,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029), McMaster ($5,800); on cards (every other vendor, high prices): $49,500, 4.9x one card's $10,000 monthly limit (2.5x a department custodian card's $20,000)
-  - Laser and optics (used): $6,500-9,500
+- **FT1**: $51,000-81,000 (without the monitoring group: $44,000-72,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029), McMaster ($5,800); on cards (every other vendor, high prices): $52,500, 5.2x one card's $10,000 monthly limit (2.6x a department custodian card's $20,000)
+  - Laser and optics (used): $9,000-12,500
   - Scan control and computing: $2,500-5,000
   - Motion: $6,000-6,500
   - Enclosure and chamber: $2,000-3,000
@@ -109,8 +109,8 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Powder handling: $0-2,500
   - Monitoring: $7,000-9,000
   - Bench and fixturing: $1,500-2,000
-- **FT1V**: $54,500-82,000 (without the monitoring group: $48,000-73,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,500), McMaster ($6,120); on cards (every other vendor, high prices): $45,500, 4.6x one card's $10,000 monthly limit (2.3x a department custodian card's $20,000)
-  - Laser and optics (used): $6,000-8,500
+- **FT1V**: $57,000-85,000 (without the monitoring group: $50,500-76,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,500), McMaster ($6,120); on cards (every other vendor, high prices): $48,500, 4.9x one card's $10,000 monthly limit (2.4x a department custodian card's $20,000)
+  - Laser and optics (used): $8,500-11,500
   - Scan control and computing: $2,500-5,000
   - Motion: $6,000-6,000
   - Enclosure and chamber: $12,000-14,500
