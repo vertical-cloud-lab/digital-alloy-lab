@@ -13,7 +13,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | Id | Source | License | Used for |
 |---|---|---|---|
 | S1 | [BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefield](https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield) (EDR Magazine, 2026-05-04) | copyrighted, cited only (photos kept out of the repo) | the hub ('the hub to the final gear of a CV90, an around 25 kg piece that was printed and post-produced and is now running on a Swedish Army vehicle', beside a conventionally made one); the process (Wire Arc Additive Manufacturing on a six-axis robot with a two-axis turntable, then a five-axis machine brings the piece to tolerance; 2.5-5 kg/h; items about 1 m and 300 kg); and the photo placed with that paragraph (BSH_AM_04): a printed hub cut in half, from which the proportions are read |
-| S2 | [Additive Manufacturing: The future of spare parts](https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts) (BAE Systems, 2024-11-06) | copyrighted, cited only | the BAE/Saab Microfactory programme and its lead-time aim (about 30 to 4 weeks) |
+| S2 | [Additive Manufacturing: The future of spare parts](https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts) (BAE Systems, 2024-11-06) | copyrighted, cited only | the BAE/Saab Microfactory program and its lead-time aim (about 30 to 4 weeks) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

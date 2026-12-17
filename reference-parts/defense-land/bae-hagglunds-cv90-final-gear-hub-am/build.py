@@ -23,7 +23,7 @@ S = [
            "(BSH_AM_04): a printed hub cut in half, from which the proportions are read"),
     Source("S2", "Additive Manufacturing: The future of spare parts", "BAE Systems", "2024-11-06",
            "https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts",
-           "copyrighted, cited only", "the BAE/Saab Microfactory programme and its lead-time aim (about 30 to 4 weeks)"),
+           "copyrighted, cited only", "the BAE/Saab Microfactory program and its lead-time aim (about 30 to 4 weeks)"),
 ]
 # S1 photo BSH_AM_04 (800 x 534 px): the cut plane faces the camera, which looks down at about 27 deg (the flange's
 # top face reads as an ellipse with a 0.46 axis ratio), so vertical lengths on the cut face are scaled by 1/cos(27).

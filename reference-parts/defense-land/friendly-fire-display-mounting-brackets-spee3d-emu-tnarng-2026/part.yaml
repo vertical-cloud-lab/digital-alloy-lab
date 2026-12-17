@@ -1,7 +1,7 @@
 slug: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026
 part: Friendly-fire prevention display mounting bracket, cold-spray printed on SPEE3D's EMU (Tennessee ARNG, 2026)
 catalog_id: friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026
-generated_utc: '2026-12-17T22:12:36Z'
+generated_utc: '2026-12-17T22:16:51Z'
 fidelity:
   grade: D
   reason: 'the brackets are named in one sentence (S1, S2); no photo, display model, count or dimension is public,
@@ -99,11 +99,11 @@ model:
   - 100.0
   - 60.0
   - 100.0
-  volume_mm3: 102696.1
+  volume_mm3: 96725.9
   valid_solid: true
-  mass_g_in_original_material: 277.3
-  mass_g_in_AlSi10Mg: 274.2
-  stl_triangles: 732
+  mass_g_in_original_material: 261.2
+  mass_g_in_AlSi10Mg: 258.3
+  stl_triangles: 2112
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

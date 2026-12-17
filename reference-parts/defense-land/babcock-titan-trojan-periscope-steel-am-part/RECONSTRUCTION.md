@@ -2,7 +2,7 @@
 
 Small steel component of the periscope system on the British Army's Titan bridge-layer and Trojan armored engineer vehicles (both on the Challenger 2 hull), which gives the crews sight of their surroundings when closed down. The original was obsolete or needed only in small numbers; Babcock printed replacements at its additive manufacturing center with Plymouth Science Park and fitted them to in-service vehicles in January 2023, the first metal-printed parts on the Army's armored fleets (S1, S3).
 
-Catalog row `babcock-titan-trojan-periscope-steel-am-part` in [`../catalog.md`](../catalog.md). Process Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel, material 316L. **Fidelity D**: outline read from Babcock's photo of the printed parts held in gloved hands (S3): a small stepped L-shaped block with a part number marked on its face, about 47 x 34 mm scaled from the gloved fingers (+-25 %). Each part spans only about 30 px, its depth and any holes are not visible, and the MOD photo of the part fitted to the Titan (S1) could not be downloaded, so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed for the mass estimate.
+Catalog row `babcock-titan-trojan-periscope-steel-am-part` in [`../catalog.md`](../catalog.md). Process Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel, material 316L. **Fidelity D**: outline read from Babcock's photo of the printed parts held in gloved hands (S3): a small stepped L-shaped block with a part number marked on its face, about 47 x 34 mm scaled from the gloved fingers (+-25 %). Each part spans only about 30 px and its depth and any holes are not visible (S1's photo is a stock image of the vehicle, not the part), so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed for the mass estimate.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`babcock-titan-trojan-periscope-steel-am-part.step`](babcock-titan-trojan-periscope-steel-am-part.step), [`babcock-titan-trojan-periscope-steel-am-part.stl`](babcock-titan-trojan-periscope-steel-am-part.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Babcock produces first 3D metal parts for UK's armoured fleets](https://www.army-technology.com/news/babcock-produces-first-3d-metal-parts-for-uks-armoured-fleets/) (Army Technology, 2023-01-13) | copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0 (not downloaded: the image host refused the request) | 'the steel components have been fitted onto in-service Titan and Trojan vehicle fleets'; 'used on the vehicles' periscope system'; obsolete parts printable 'in just days'; caption 'The 3D metal part featured on the Titan armoured vehicle's periscope system' |
+| S1 | [Babcock produces first 3D metal parts for UK's armoured fleets](https://www.army-technology.com/news/babcock-produces-first-3d-metal-parts-for-uks-armoured-fleets/) (Army Technology, 2023-01-13) | copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0 | 'the steel components have been fitted onto in-service Titan and Trojan vehicle fleets'; 'used on the vehicles' periscope system'; obsolete parts printable 'in just days'. Its photo, captioned 'The 3D metal part featured on the Titan armoured vehicle's periscope system', is a stock MOD image of a Titan carrying its bridge: the part itself is not visible in it |
 | S2 | [Babcock installs first AM parts in active British Army vehicles](https://www.metal-am.com/babcock-installs-first-3d-printed-parts-in-active-british-army-vehicles/) (Metal AM magazine, 2023-01) | copyrighted, cited only | second account (not read: blocked) |
 | S3 | [Babcock produces first 3D metal parts for British Army Titan and Trojan vehicle fleets](https://militaryleak.com/2023/01/14/babcock-produces-first-3d-metal-parts-for-british-army-titan-and-trojan-vehicle-fleets) (Military Leak, 2023-01-14) | copyrighted, cited only (photo kept out of the repo) | Babcock's photo 'Babcock engineers first 3D metal parts for British Army to tackle obsolescence. (Photo by Babcock)' (800 x 548 px): two engineers each hold one small printed steel part, a stepped L-shaped block with a part number marked on its face, in gloved hands; shape and size are read from it |
 | S4 | [British Army tackles obsolescence with their first metal 3D printed parts](https://3dadept.com/british-army-tackles-obsolescence-with-their-first-metal-3d-printed-parts/) (3D ADEPT Media, 2023-01) | copyrighted, cited only | the same Babcock photo (465 x 350 px) and account |
@@ -24,8 +24,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 1. Babcock's photo (S3, also in S4) shows two printed parts in gloved hands: each a stepped L-shaped block, its tall
    end about 0.6 of the length and its lower step about 0.46 of the height, with a part number marked on the face.
 2. A gloved finger (about 22 mm) spans about 15 px, so about 1.45 mm/px: the part is about 47 x 34 mm.
-3. The depth (18 mm) and the hole in the lower step are assumed; the MOD photo of the fitted part (S1) was not
-   viewable here and could pin these down.
+3. The depth (18 mm) and the hole in the lower step are assumed. S1's photo shows only a Titan carrying its
+   bridge, so no published view shows the part fitted or its depth.
 
 ## Dimensions
 
@@ -67,5 +67,4 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 At about 47 x 18 x 34 mm the part is small: lying on its L-profile face it covers 47 x 34 mm of the T3 plate but
 stands 18 mm tall, over the 11 mm build height, so print it at about 0.6x whole, or full size in two slices along its
-depth. It is a good candidate for a full-size like-for-like LPBF print in 316L once the depth and holes are confirmed
-from the MOD photo of the fitted part.
+depth. It would make a good full-size, like-for-like LPBF print in 316L once its depth and holes are known.

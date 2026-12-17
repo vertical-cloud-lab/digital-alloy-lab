@@ -59,10 +59,10 @@ zc = t + (H - t) / 2 + 3
 for sx in (-1, 1):
     for sz in (-1, 1):
         body = body.cut(cq.Workplane("XZ").center(sx * v("vesa") / 2, zc + sz * v("vesa") / 2)
-                        .circle(v("vesa_hole") / 2).extrude(-t - 2).translate((0, 1, 0)))
+                        .circle(v("vesa_hole") / 2).extrude(t + 2).translate((0, 1, 0)))
     body = body.cut(cq.Workplane("XY").workplane(offset=-1).center(sx * W * 0.25, -B / 2 - t / 2)
                     .slot2D(v("slot_l"), v("slot_w"), 90).extrude(t + 2))
-body = body.cut(cq.Workplane("XZ").center(0, zc).rect(30, 30).extrude(-t - 2).translate((0, 1, 0)))  # cable pass
+body = body.cut(cq.Workplane("XZ").center(0, zc).rect(30, 30).extrude(t + 2).translate((0, 1, 0)))  # cable pass
 
 part = Part(
     slug="friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026",
@@ -92,9 +92,9 @@ part = Part(
 """,
     section_suggestion="the corner with a gusset and one base slot: about 50 x 47 x 11 mm on T3, or the upright plate (6 mm) flat",
     print_note="""
-At about 100 x 60 x 100 mm the bracket needs about 0.11x to fit the T3 plate whole (its 11 mm build height), or lay
-the upright and base as separate 6 mm plates: each is 100 mm long and fits the T3 plate's length, but the upright
-(100 mm tall) does not fit its 47 mm width, so print a 47 mm strip of it. The real part is cold-sprayed; AlSi10Mg
+At about 100 x 60 x 100 mm the bracket needs about 0.25x to fit FT-1 whole (on the D40 plate). At full size, print
+its plates separately: the base (100 x 60 x 6 mm) and a 47 mm wide strip of the upright with two display holes,
+each flat on the T3 plate. The real part is cold-sprayed; AlSi10Mg
 is the LPBF stand-in.
 """,
 )

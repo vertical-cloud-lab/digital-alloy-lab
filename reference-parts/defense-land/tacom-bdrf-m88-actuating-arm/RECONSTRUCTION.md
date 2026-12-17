@@ -67,6 +67,6 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 219 x 52 x 32 mm the arm needs about 0.34x to fit FT-1 whole. Full size, the drive boss with the keyway
+At about 245 x 52 x 32 mm the arm needs about 0.34x to fit FT-1 whole (the T3 plate's 11 mm build height). Full size, the drive boss with the keyway
 (an 11 mm slice, about 60 x 47 mm with the arm root) fits the T3 plate. The real alloy and process are not
 published.

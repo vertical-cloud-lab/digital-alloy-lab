@@ -77,7 +77,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 340 x 50 x 200 mm the cap does not fit FT-1's beds whole; a 0.15x copy fits the T3 plate lying on its side
+At about 340 x 50 x 200 mm the cap does not fit FT-1's beds whole; a 0.22x copy fits the T3 plate lying on its side
 (as SPEE3D printed it, arch axis vertical). Full-size pieces: a foot block with its counterbored hole and the leg's
 inner step, about 70 x 50 mm, in 11 mm slices; or a 47 mm-wide arc of the band lying flat (11 mm of its 50 mm
 width). The real part is cold-sprayed Al 6061; AlSi10Mg is the LPBF stand-in.

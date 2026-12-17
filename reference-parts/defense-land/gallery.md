@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real defense, land and munitions metal-AM parts
 
-27 reconstructions of the 59 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+30 reconstructions of the 59 parts in [`catalog.md`](catalog.md) (issue 575). Munitions and weapons are cataloged but only their support and sustainment parts are reconstructed. Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 10, D 16.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 1, C 12, D 17.
 
 **FT-1:** 1 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -34,7 +34,7 @@ Sources: [S1](https://info.ornl.gov/sites/publications/Files/Pub72376.pdf) Devel
 
 [<img src="bae-hagglunds-cv90-final-gear-hub-am/render.png" width="640" alt="render of bae-hagglunds-cv90-final-gear-hub-am">](bae-hagglunds-cv90-final-gear-hub-am/RECONSTRUCTION.md)
 
-**Grade C** · Metal AM in the Hagglunds Microfactory; deposition 2.5-5 kg  · HSLA steel · 320 × 320 × 134 mm · FT-1: 0.11x on D40 · status: field trial; printed hub running on a Swedish Army CV90 next · [`bae-hagglunds-cv90-final-gear-hub-am/`](bae-hagglunds-cv90-final-gear-hub-am/RECONSTRUCTION.md)
+**Grade C** · Wire arc DED (WAAM) on a six-axis robot with a two-axis turn · HSLA steel · 320 × 320 × 134 mm · FT-1: 0.11x on D40 · status: field trial; printed hub running on a Swedish Army CV90 next · [`bae-hagglunds-cv90-final-gear-hub-am/`](bae-hagglunds-cv90-final-gear-hub-am/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.edrmagazine.eu/bae-systems-hagglunds-microfactory-a-new-way-to-fully-support-customers-on-the-battlefield) BAE Systems Hagglunds Microfactory: a new way to fully support customers on the battlefiel · [S2](https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts) Additive Manufacturing: The future of spare parts
 
@@ -87,7 +87,7 @@ Sources: [S1](https://www.army-technology.com/news/babcock-produces-first-3d-met
 
 [<img src="anad-m1-final-drive-saddle-laser-repair/render.png" width="640" alt="render of anad-m1-final-drive-saddle-laser-repair">](anad-m1-final-drive-saddle-laser-repair/RECONSTRUCTION.md)
 
-**Grade D** · DED (laser powder-fed deposition; the depot calls it 'laser  · Carbon steel · 360 × 140 × 150 mm · FT-1: 0.097x on D40 · status: production; the one part approved for laser additive remanuf · [`anad-m1-final-drive-saddle-laser-repair/`](anad-m1-final-drive-saddle-laser-repair/RECONSTRUCTION.md)
+**Grade D** · DED (laser powder-fed deposition; the depot calls it 'laser  · Carbon steel · 300 × 212 × 182 mm · FT-1: 0.082x on D40 · status: production; the one part approved for laser additive remanuf · [`anad-m1-final-drive-saddle-laser-repair/`](anad-m1-final-drive-saddle-laser-repair/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.army.mil/article/226714) ANAD using additive remanufacturing to bring parts back to specifications · [S2](https://www.army.mil/article/219029/variety_powers_the_final_drive_branch) Variety powers the Final Drive Branch
 
@@ -126,13 +126,13 @@ Sources: [S1](https://www.army.mil/article/290034) Transforming Advanced Manufac
 
 ## field-fabrication
 
-11 parts.
+14 parts.
 
 ### MTVR/LVSR steering wheel removal device (puller plate), metal binder-jet printed for the Marine Corps
 
 [<img src="usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/render.png" width="640" alt="render of usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am">](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/RECONSTRUCTION.md)
 
-**Grade C** · Metal additive manufacturing (process not named); polymer pr · 17-4PH · 86 × 86 × 22 mm · FT-1: 0.5x on T3 · status: production; approved as a 'green bin' item for use and produ · [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/RECONSTRUCTION.md)
+**Grade C** · Metal binder jetting: printed green, decaked, then debound a · 17-4PH · 86 × 86 × 22 mm · FT-1: 0.5x on T3 · status: production; approved as a 'green bin' item for use and produ · [`usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/`](usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.dvidshub.net/news/398995/marines-create-innovative-vehicle-maintenance-tool-using-additive-manufacturing) Marines create innovative vehicle maintenance tool using additive manufacturing · [S2](https://www.dvidshub.net/image/6693659) Marines create innovative vehicle maintenance tool using additive manufacturing Image 2 of · [S3](https://www.dvidshub.net/image/6693658) Marines create innovative vehicle maintenance tool using additive manufacturing Image 1 of · [S4](https://www.thefabricator.com/additivereport/news/additive/marine-logistics-team-3d-prints-a-device-that-stops-steering-wheels-from-breaking-during-maintenance-operations) Marine logistics team 3D prints a device that stops steering wheels from breaking during m
 
@@ -140,9 +140,25 @@ Sources: [S1](https://www.dvidshub.net/news/398995/marines-create-innovative-veh
 
 [<img src="m113-wheel-bearing-cover-spee3d-australian-army-2021/render.png" width="640" alt="render of m113-wheel-bearing-cover-spee3d-australian-army-2021">](m113-wheel-bearing-cover-spee3d-australian-army-2021/RECONSTRUCTION.md)
 
-**Grade C** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 130 × 130 × 22 mm · FT-1: 0.36x on T3 · status: fielded (trial); printed, certified in the field and install · [`m113-wheel-bearing-cover-spee3d-australian-army-2021/`](m113-wheel-bearing-cover-spee3d-australian-army-2021/RECONSTRUCTION.md)
+**Grade C** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 110 × 110 × 21 mm · FT-1: 0.43x on T3 · status: fielded (trial); printed, certified in the field and install · [`m113-wheel-bearing-cover-spee3d-australian-army-2021/`](m113-wheel-bearing-cover-spee3d-australian-army-2021/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/) Australian military 3D prints over a dozen armoured vehicle parts in the field · [S2](https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/) Australian Army pushes SPEE3D 3D printer to the limit with latest field test · [S3](https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/) Australian Army succeeds in producing AM armoured vehicle parts in the field
+Sources: [S1](https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/) Australian military 3D prints over a dozen armoured vehicle parts in the field · [S2](https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/) Australian Army pushes SPEE3D 3D printer to the limit with latest field test · [S3](https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/) Australian Army succeeds in producing AM armoured vehicle parts in the field · [S4](https://www.spee3d.com/australian-army-trial-proves-metal-armored-vehicle-parts-can-be-3d-printed-and-certified-in-the-field/) Australian Army trial proves metal armored vehicle parts can be 3D printed and certified i
+
+### Aluminum jack base plate used to lift a Humvee, cold-spray printed at Marine Corps ITX 4-23 (NPS CAMRE)
+
+[<img src="humvee-lift-baseplate-spee3d-usmc-itx-4-23/render.png" width="640" alt="render of humvee-lift-baseplate-spee3d-usmc-itx-4-23">](humvee-lift-baseplate-spee3d-usmc-itx-4-23/RECONSTRUCTION.md)
+
+**Grade C** · Cold spray additive manufacturing (SPEE3D) [S1] · Al 6061 · 470 × 470 × 154 mm · FT-1: 0.076x on D40 · status: field trial; printed at ITX 4-23, Marine Corps Air Ground Co · [`humvee-lift-baseplate-spee3d-usmc-itx-4-23/`](humvee-lift-baseplate-spee3d-usmc-itx-4-23/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.digitalengineering247.com/article/spee3d-goes-to-boot-camp/Additive-Manufacturing) SPEE3D goes to boot camp · [S2](https://www.globenewswire.com/news-release/2023/08/03/2718114/0/en/SPEE3D-SUCCESSFULLY-PARTICIPATES-IN-ANNUAL-US-MARINE-CORPS-INTEGRATED-TRAINING-EXERCISE-4-23.html) SPEE3D successfully participates in annual US Marine Corps Integrated Training Exercise 4- · [S3](https://www.spee3d.com/spee3d-successfully-participates-in-annual-us-marines-corps-integrated-training-exercise-4-23/) SPEE3D successfully participates in annual US Marines Corps Integrated Training Exercise 4
+
+### Military Land Rover alternator mount, cold-spray printed in the field (9 Theatre Support Battalion REME, Steadfast Defender 2024)
+
+[<img src="land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/render.png" width="640" alt="render of land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024">](land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/RECONSTRUCTION.md)
+
+**Grade C** · Cold spray additive manufacturing, then heat treating, milli · Al 6061 · 115 × 45 × 105 mm · FT-1: 0.24x on T3 · status: field trial; printed during Steadfast Defender (spring 2024) · [`land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/`](land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprintingindustry.com/news/british-army-3d-printing-spare-parts-in-the-field-for-the-first-time-at-ex-steadfast-defender-230340/) British Army 3D printing spare parts in the field for the first time at Ex Steadfast Defen · [S2](https://www.gov.uk/government/news/world-leading-3d-printer-used-by-british-army-in-the-field-for-first-time) World-leading 3D printer used by British Army in the field for first time
 
 ### CVR(T) main drive sprocket wheel ring, cold-spray printed in Al 6061 at Project Convergence 2022
 
@@ -191,6 +207,14 @@ Sources: [S1](https://meltio3d.com/point-of-need-manufacturing-metal-additive-ma
 **Grade D** · Cold spray additive manufacturing [S1][S2] · Al 6061 · 100 × 60 × 100 mm · FT-1: 0.25x on D40 · status: field trial; printed during the Feb 2026 Tennessee demonstra · [`friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026/`](friendly-fire-display-mounting-brackets-spee3d-emu-tnarng-2026/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.spee3d.com/case_study/tennessee-army-national-guard/) University of Tennessee, Knoxville (DARC), Tennessee Army National Guard & DEVCOM Army Res · [S2](https://3dprintingindustry.com/news/from-six-weeks-to-ten-hours-spee3d-is-closing-the-u-s-armys-forward-logistics-gap-249613/) From six weeks to ten hours: SPEE3D is closing the U.S. Army's forward logistics gap · [S3](https://tickle.utk.edu/news/critical-components-on-demand/) Critical components on demand (UT Tickle College of Engineering news)
+
+### M113 exhaust pipe (elbow on a square base flange), cold-spray printed in the field at Exercise Koolendong 2021
+
+[<img src="m113-exhaust-pipe-spee3d-australian-army-2021/render.png" width="640" alt="render of m113-exhaust-pipe-spee3d-australian-army-2021">](m113-exhaust-pipe-spee3d-australian-army-2021/RECONSTRUCTION.md)
+
+**Grade D** · Cold spray additive manufacturing (SPEE3D) [S1][S2] · CP copper · 79 × 79 × 120 mm · FT-1: 0.19x on D40 · status: field trial; printed during Exercise Koolendong 2021 [S2][S3 · [`m113-exhaust-pipe-spee3d-australian-army-2021/`](m113-exhaust-pipe-spee3d-australian-army-2021/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprint.com/286608/australian-military-3d-prints-over-a-dozen-armoured-vehicle-parts-in-the-field/) Australian military 3D prints over a dozen armoured vehicle parts in the field · [S2](https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/) Australian Army pushes SPEE3D 3D printer to the limit with latest field test · [S3](https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/) Australian Army succeeds in producing AM armoured vehicle parts in the field
 
 ### MEDEVAC generator exhaust cover, cold-spray printed on SPEE3D's EMU (Tennessee ARNG, 2026)
 

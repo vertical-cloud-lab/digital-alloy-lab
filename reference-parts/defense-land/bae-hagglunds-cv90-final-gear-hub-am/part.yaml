@@ -1,7 +1,7 @@
 slug: bae-hagglunds-cv90-final-gear-hub-am
 part: CV90 final-gear hub, wire arc additive manufactured and machined in BAE Systems Hagglunds' Microfactory
 catalog_id: bae-hagglunds-cv90-final-gear-hub-am
-generated_utc: '2026-12-17T22:04:25Z'
+generated_utc: '2026-12-17T22:17:25Z'
 fidelity:
   grade: C
   reason: 'proportions read from S1''s photo of a printed hub cut in half (a display piece: flanged cup with a stepped
@@ -31,7 +31,7 @@ sources:
     date: '2024-11-06'
     url: https://www.baesystems.com/en/story/additive-manufacturing-the-future-of-spare-parts
     license: copyrighted, cited only
-    used_for: the BAE/Saab Microfactory programme and its lead-time aim (about 30 to 4 weeks)
+    used_for: the BAE/Saab Microfactory program and its lead-time aim (about 30 to 4 weeks)
 dimensions:
   flange_d:
     value: 320.0

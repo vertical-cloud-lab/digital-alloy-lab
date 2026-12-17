@@ -1,10 +1,11 @@
-"""Context view for the defense-land field: a schematic light tracked vehicle's rear running-gear corner with
+"""Context view for the defense-land field: a schematic light tracked vehicle's front running-gear corner with
 printed spares from the catalog in place, occluders (hull side, track, transmission) ghosted.
 
     python context-view/build_context.py      (CadQuery env, DISPLAY=:97)
 
 The vehicle geometry is generic and schematic: proportions of an M113-class light tracked vehicle (24 in road
-wheels, a front or rear drive sprocket, torsion-bar road arms), not any vehicle's drawings. The printed parts are
+wheels, a front drive sprocket as on the M113, Bradley, CV90 and CVR(T), torsion-bar road arms), not any vehicle's
+drawings. Forward is -x (the sprocket at x = 0 leads; the road wheels trail it), outboard is +y, up is +z. The printed parts are
 this folder's own reconstructions (their part.yaml files give the grades and sources), placed where they serve:
 
 - the drive sprocket (from the CVR(T) main drive sprocket printed by cold spray at Project Convergence 2022),
@@ -36,12 +37,12 @@ TMP.mkdir(exist_ok=True)
 
 # ---------------- schematic vehicle corner (mm); x forward, y outboard, z up; ground at z = 0
 RW_D, RW_W, RW_GAP = 610.0, 110.0, 60.0  # road wheel: 24 in, dual wheels with a gap
-TRACK_W, SHOE_T, PITCH = 380.0, 40.0, 150.0
+TRACK_W, SHOE_T, PITCH = 300.0, 40.0, 150.0
 AXLE_Z = RW_D / 2 + SHOE_T  # road wheel axle height above ground
 SPROCKET_PD = 560.0  # pitch diameter of the generic drive sprocket
-SPROCKET_X = 0.0  # rear corner: sprocket at the back (x = 0), wheels forward of it
+SPROCKET_X = 0.0  # front corner: sprocket at the front (x = 0), road wheels behind it at +x
 SPROCKET_Z = AXLE_Z + 260.0
-WHEEL_XS = [520.0, 1220.0]  # two road-wheel stations shown
+WHEEL_XS = [520.0, 1220.0]  # the first two road-wheel stations behind the sprocket
 HULL_Y = -60.0  # hull side plate's outer face (wheels are outboard, y > 0)
 
 
@@ -72,14 +73,37 @@ def hull_side():
 
 
 def track_band():
-    # a band around the sprocket and the two road wheels, drawn as a swept rectangle along a rounded polyline
-    pts = [(SPROCKET_X - SPROCKET_PD / 2 - SHOE_T / 2, SPROCKET_Z), (SPROCKET_X, SPROCKET_Z + SPROCKET_PD / 2 + SHOE_T / 2),
-           (WHEEL_XS[-1] + 400, SPROCKET_Z + SPROCKET_PD / 2 + SHOE_T / 2 - 40), (WHEEL_XS[-1] + 400, SHOE_T / 2),
-           (SPROCKET_X + 150, SHOE_T / 2)]
-    outer = cq.Workplane("XZ").polyline(pts).close().offset2D(SHOE_T / 2, "arc").extrude(-TRACK_W)
-    inner = cq.Workplane("XZ").polyline(pts).close().offset2D(-SHOE_T / 2, "arc").extrude(-TRACK_W)
-    band = outer.cut(inner)
-    return band.translate((0, 20.0, 0))
+    """The track as an open band: top run, wrap around the back of the sprocket, the run down to the first road
+    wheel, and the ground run under the wheels, cut off at the scene's front edge (no closing segment)."""
+    r_s, c_s = SPROCKET_PD / 2, np.array([SPROCKET_X, SPROCKET_Z])
+    r_w, c_w = RW_D / 2, np.array([WHEEL_XS[0], AXLE_Z])
+    x_end = WHEEL_XS[-1] + 450.0
+    # lower external tangent from the sprocket circle to the first road wheel (both wrapped on their undersides)
+    best = None
+    for a in np.radians(np.linspace(180, 330, 1501)):
+        p = c_s + r_s * np.array([math.cos(a), math.sin(a)])
+        t = np.array([-math.sin(a), math.cos(a)])  # tangent direction for counterclockwise travel
+        # the line p + s t must touch the wheel circle on its underside: distance from c_w equals r_w
+        v_ = c_w - p
+        dist = t[0] * v_[1] - t[1] * v_[0]  # signed: the wheel center must lie on the inner (left) side
+        if best is None or abs(dist - r_w) < best[0]:
+            best = (abs(dist - r_w), a, p, t)
+    _, a_t, p_t, t_t = best
+    s_t = float(np.dot(c_w - p_t, t_t))
+    q = p_t + s_t * t_t  # tangent point on the wheel
+    b_t = math.atan2(q[1] - c_w[1], q[0] - c_w[0])
+    path = [(x_end, SPROCKET_Z + r_s - 120.0)]
+    path += [tuple(c_s + r_s * np.array([math.cos(a), math.sin(a)])) for a in np.linspace(math.pi / 2, a_t, 40)]
+    path += [tuple(c_w + r_w * np.array([math.cos(b), math.sin(b)])) for b in np.linspace(b_t, -math.pi / 2, 12)]
+    path += [(x_end, AXLE_Z - r_w)]
+    P = np.array(path)
+    D = np.gradient(P, axis=0)
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    N = np.stack([D[:, 1], -D[:, 0]], axis=1)  # outward (away from the wheels) for this travel direction
+    outer = P + N * SHOE_T
+    poly = [tuple(map(float, v)) for v in P] + [tuple(map(float, v)) for v in outer[::-1]]
+    band = cq.Workplane("XZ").polyline(poly).close().extrude(-TRACK_W)
+    return band.translate((0, 30.0, 0))
 
 
 def final_drive():
@@ -210,9 +234,10 @@ def main():
                                  ("transmission", transmission(), ghost, 0.10), ("final drive", final_drive(), steel, 0.35)):
         actors.append((trimesh.load(export(shape, name.replace(" ", "-")), force="mesh"), col, op))
     for i, x in enumerate(WHEEL_XS):
-        actors.append((trimesh.load(export(wheel(x), f"wheel{i}"), force="mesh"), (0.20, 0.20, 0.22), 0.55))
-        actors.append((trimesh.load(export(road_arm(x), f"arm{i}"), force="mesh"), steel, 0.45))
-    hi = [(0.93, 0.45, 0.13), (0.10, 0.55, 0.65), (0.75, 0.20, 0.45), (0.25, 0.60, 0.20)]
+        actors.append((trimesh.load(export(wheel(x), f"wheel{i}"), force="mesh"), (0.20, 0.20, 0.22), 0.30))
+        actors.append((trimesh.load(export(road_arm(x), f"arm{i}"), force="mesh"), steel, 0.30))
+    hi = [(0.93, 0.45, 0.13), (0.10, 0.55, 0.65), (0.75, 0.20, 0.45), (0.25, 0.60, 0.20), (0.85, 0.70, 0.10),
+          (0.45, 0.30, 0.75)]
     spec = json.loads((HERE / "placements.json").read_text()) if (HERE / "placements.json").exists() else []
     for k, s in enumerate(spec):
         stl = load_part(s["slug"])
@@ -224,25 +249,30 @@ def main():
         actors.append((m, hi[k % len(hi)], 1.0))
         labels.append((s["label"], tuple(m.bounds.mean(axis=0))))
         placed.append({**s, "color": hi[k % len(hi)]})
-    img, disp, mmpp = render(actors, OUT / "context.png", labels=labels)
+    img, disp, mmpp = render(actors, OUT / "context.png", view=(-1.0, 1.5, 0.95), labels=labels)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(14.5, 10.5), dpi=110)
     ax.imshow(img)
     ax.set_axis_off()
-    for (text, x, y), p in zip(disp, placed):
-        ax.annotate(text, (x, y), xytext=(x + p.get("dx", 60), y + p.get("dy", -60)), fontsize=9,
-                    color="#111111", ha="left", arrowprops=dict(arrowstyle="-", color=p["color"], lw=1.6),
+    W_img = img.shape[1]
+    for (text, x, y), p in zip(disp, placed):  # labels sit in the left and right margins, at the given heights
+        left = p.get("side", "left") == "left"
+        tx = 20 if left else W_img - 20
+        ax.annotate(text, (x, y), xytext=(tx, p.get("ly", 150)), fontsize=9, color="#111111",
+                    ha="left" if left else "right", va="center",
+                    arrowprops=dict(arrowstyle="-", color=p["color"], lw=1.6),
                     bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=p["color"], lw=1.4))
     L = 500.0
     px = L / mmpp
     ax.plot([40, 40 + px], [img.shape[0] - 40] * 2, color="#222222", lw=3)
-    ax.text(40 + px / 2, img.shape[0] - 52, "500 mm (vehicle; printed parts at the scales in their labels)",
+    ax.text(40 + px / 2, img.shape[0] - 52, "500 mm",
             ha="center", va="bottom", fontsize=8.5)
-    ax.set_title("Printed spares in place on a schematic light tracked vehicle's running-gear corner "
-                 "(hull side, track and transmission ghosted)\nGeneric vehicle geometry; printed parts are this "
-                 "folder's reconstructions (grades and sources in each part.yaml)", fontsize=10)
+    ax.set_title("Printed spares in place on a schematic light tracked vehicle's front running-gear corner "
+                 "(hull side, track, wheels and transmission ghosted)\nGeneric M113-class geometry; the printed parts "
+                 "are this folder's reconstructions from several vehicles, all at 1.0x (grades and sources in each "
+                 "part.yaml)", fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "context.png", facecolor="white")
     (OUT / "scene.json").write_text(json.dumps(placed, indent=1))

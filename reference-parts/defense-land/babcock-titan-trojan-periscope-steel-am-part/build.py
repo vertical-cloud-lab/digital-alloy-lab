@@ -14,11 +14,11 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source("S1", "Babcock produces first 3D metal parts for UK's armoured fleets", "Army Technology", "2023-01-13",
            "https://www.army-technology.com/news/babcock-produces-first-3d-metal-parts-for-uks-armoured-fleets/",
-           "copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0 (not downloaded: the image host "
-           "refused the request)",
+           "copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0",
            "'the steel components have been fitted onto in-service Titan and Trojan vehicle fleets'; 'used on the "
-           "vehicles' periscope system'; obsolete parts printable 'in just days'; caption 'The 3D metal part "
-           "featured on the Titan armoured vehicle's periscope system'"),
+           "vehicles' periscope system'; obsolete parts printable 'in just days'. Its photo, captioned 'The 3D metal "
+           "part featured on the Titan armoured vehicle's periscope system', is a stock MOD image of a Titan "
+           "carrying its bridge: the part itself is not visible in it"),
     Source("S2", "Babcock installs first AM parts in active British Army vehicles", "Metal AM magazine", "2023-01",
            "https://www.metal-am.com/babcock-installs-first-3d-printed-parts-in-active-british-army-vehicles/",
            "copyrighted, cited only", "second account (not read: blocked)"),
@@ -68,9 +68,8 @@ part = Part(
     grade="D",
     grade_reason="outline read from Babcock's photo of the printed parts held in gloved hands (S3): a small stepped "
                  "L-shaped block with a part number marked on its face, about 47 x 34 mm scaled from the gloved "
-                 "fingers (+-25 %). Each part spans only about 30 px, its depth and any holes are not visible, and "
-                 "the MOD photo of the part fitted to the Titan (S1) could not be downloaded, so the model is an "
-                 "envelope. S1 says steel; the grade is not given, so 316L is assumed for the mass estimate.",
+                 "fingers (+-25 %). Each part spans only about 30 px and its depth and any holes are not visible "
+                 "(S1's photo is a stock image of the vehicle, not the part), so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed for the mass estimate.",
     sources=S, dims=d,
     plausible=["the through hole in the lower step", "the depth", "edge breaks"],
     pins_down=["a small stepped (L-profile) steel block, about 47 x 34 mm, marked with a part number (S3)",
@@ -87,15 +86,14 @@ part = Part(
 1. Babcock's photo (S3, also in S4) shows two printed parts in gloved hands: each a stepped L-shaped block, its tall
    end about 0.6 of the length and its lower step about 0.46 of the height, with a part number marked on the face.
 2. A gloved finger (about 22 mm) spans about 15 px, so about 1.45 mm/px: the part is about 47 x 34 mm.
-3. The depth (18 mm) and the hole in the lower step are assumed; the MOD photo of the fitted part (S1) was not
-   viewable here and could pin these down.
+3. The depth (18 mm) and the hole in the lower step are assumed. S1's photo shows only a Titan carrying its
+   bridge, so no published view shows the part fitted or its depth.
 """,
     section_suggestion="the whole part fits the T3 plate at full size lying on its side (47 x 34 mm footprint) if its 18 mm depth is sliced into two 9 mm builds, or at 0.6x whole",
     print_note="""
 At about 47 x 18 x 34 mm the part is small: lying on its L-profile face it covers 47 x 34 mm of the T3 plate but
 stands 18 mm tall, over the 11 mm build height, so print it at about 0.6x whole, or full size in two slices along its
-depth. It is a good candidate for a full-size like-for-like LPBF print in 316L once the depth and holes are confirmed
-from the MOD photo of the fitted part.
+depth. It would make a good full-size, like-for-like LPBF print in 316L once its depth and holes are known.
 """,
 )
 if __name__ == "__main__":

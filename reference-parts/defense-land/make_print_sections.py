@@ -22,7 +22,58 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
-    # filled in for this field's PRINT_FIRST.md parts
+    "ria-jmtc-m249-sight-adjustment-tool": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole provisioned tool at full size, lying flat: the T-handle's 1.8 mm slots and the 1.6 mm tip slot; "
+         "in 316L, the stainless the real tool was printed in"),
+    ],
+    "usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am": [
+        ("center-strip-88x47x11", "box", dict(x0=-44, x1=44, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "a full-size strip through the puller plate's center: the plate, the raised hub, the center hole and the "
+         "roots of both bolt bosses with their bores (11 of the plate's 22 mm height)"),
+    ],
+    "usmc-m1a1-abv-air-cleaner-impeller": [
+        ("blade-slice-108x47x11", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=40, z1=51), 1.0,
+         "an 11 mm slice across the impeller at mid-height, full size: the hub and bore with the twisted blades "
+         "crossing the cut (thin, inclined free edges)"),
+    ],
+    "aedc-tunnel9-refractory-petal-orifice-liner": [
+        ("petal-flare-wall-29x47x11", "box", dict(x0=10, x1=39, y0=-23.5, y1=23.5, z0=65.2, z1=76.3), 1.0,
+         "the top 11 mm of the liner wall at full size, where the four-lobed petal flare opens toward the orifice "
+         "(a sloped inner face; geometry only, since FT-1 does not print refractory metals)"),
+    ],
+    "ria-jmtc-m113a3-fuel-shutoff-arm-lpbf": [
+        ("whole-part-0.68x", "whole", {}, 0.68,
+         "the whole arm at 0.68x in AlSi10Mg, the alloy Rock Island printed it in by LPBF: the split clamp boss, the "
+         "arm and the two lugs with their cross holes"),
+    ],
+    "m113-wheel-bearing-cover-spee3d-australian-army-2021": [
+        ("flange-corner-46x46x11", "box", dict(x0=20, x1=66, y0=20, y1=66, z0=-1, z1=11), 1.0,
+         "a full-size corner of the cover: the bolted flange with one corner bolt hole and the foot of the raised "
+         "boss"),
+    ],
+    "spee3d-pc22-m109-specialist-bolt-tool": [
+        ("ring-segment-55x47x11", "box", dict(x0=-1, x1=54, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "a full-size segment of the socket ring: about half its circumference with two hex flats, 11 of its 20 mm "
+         "thickness (a thick aluminum section: distortion and flatness)"),
+    ],
+    "tnarng-mrap-battle-lock-handle-cold-spray": [
+        ("whole-part-0.58x", "whole", {}, 0.58,
+         "the whole handle at 0.58x in 316L (the real one is stainless): the joggled bar and the rounded-square "
+         "drive hole"),
+    ],
+    "gdls-titanium-cable-guard-ebm": [
+        ("whole-part-0.17x", "whole", {}, 0.17,
+         "the whole guard at 0.17x: the bent tube's wall comes down to about half a millimeter, a thin curved "
+         "shell built with no internal supports"),
+    ],
+    "land-rover-alternator-mount-xspee3d-9-reme-steadfast-defender-2024": [
+        ("foot-slice-108x45x11", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=-1, z1=11), 1.0,
+         "the bottom 11 mm of the mount at full size: its foot with the bolt holes"),
+    ],
+    "usmc-aav-steel-yoke-shifter-dmls": [
+        ("whole-part-0.27x", "whole", {}, 0.27, "the whole shift fork at 0.27x"),
+    ],
 }
 
 

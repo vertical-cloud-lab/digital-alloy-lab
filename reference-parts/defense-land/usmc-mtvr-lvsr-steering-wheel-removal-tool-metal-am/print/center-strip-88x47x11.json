@@ -1,0 +1,30 @@
+{
+ "slug": "usmc-mtvr-lvsr-steering-wheel-removal-tool-metal-am",
+ "piece": "center-strip-88x47x11",
+ "scale": 1.0,
+ "tests": "a full-size strip through the puller plate's center: the plate, the raised hub, the center hole and the roots of both bolt bosses with their bores (11 of the plate's 22 mm height)",
+ "extent_mm": [
+  86.0,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 35277.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -44,
+  "x1": 44,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": -1,
+  "z1": 11
+ }
+}

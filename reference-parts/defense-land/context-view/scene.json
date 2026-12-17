@@ -1,0 +1,111 @@
+[
+ {
+  "slug": "spee3d-pc22-cvrt-main-drive-sprocket",
+  "scale": 1.0,
+  "rot": [
+   [
+    1,
+    0,
+    0
+   ],
+   -90
+  ],
+  "at": [
+   0,
+   180,
+   605
+  ],
+  "label": "Drive sprocket ring\n(CVR(T), cold spray Al 6061 at Project Convergence 2022; grade C, 1.0x)",
+  "side": "right",
+  "ly": 240,
+  "color": [
+   0.93,
+   0.45,
+   0.13
+  ]
+ },
+ {
+  "slug": "bae-hagglunds-cv90-final-gear-hub-am",
+  "scale": 1.0,
+  "rot": [
+   [
+    1,
+    0,
+    0
+   ],
+   -90
+  ],
+  "at": [
+   0,
+   30,
+   605
+  ],
+  "label": "Final gear hub\n(CV90, wire-arc DED steel; grade C, 1.0x)",
+  "side": "right",
+  "ly": 380,
+  "color": [
+   0.1,
+   0.55,
+   0.65
+  ]
+ },
+ {
+  "slug": "anad-m1-final-drive-saddle-laser-repair",
+  "scale": 1.0,
+  "at": [
+   0,
+   -170,
+   300
+  ],
+  "label": "Final drive saddle\n(M1 Abrams, laser DED repair at Anniston Army Depot; grade D, 1.0x)",
+  "side": "right",
+  "ly": 860,
+  "color": [
+   0.75,
+   0.2,
+   0.45
+  ]
+ },
+ {
+  "slug": "bradley-transmission-mount-spee3d-cold-spray-utk-2024",
+  "scale": 1.0,
+  "at": [
+   450,
+   -285,
+   700
+  ],
+  "label": "Transmission mount cap\n(Bradley, cold spray in the field, 2024; grade D, 1.0x)",
+  "side": "left",
+  "ly": 240,
+  "color": [
+   0.25,
+   0.6,
+   0.2
+  ]
+ },
+ {
+  "slug": "m113-wheel-bearing-cover-spee3d-australian-army-2021",
+  "scale": 1.0,
+  "rot": [
+   [
+    1,
+    0,
+    0
+   ],
+   -90
+  ],
+  "at": [
+   520,
+   331,
+   345
+  ],
+  "label": "Road wheel bearing cover\n(M113, cold spray, Australian Army 2021; grade C, 1.0x)",
+  "side": "left",
+  "ly": 900,
+  "color": [
+   0.85,
+   0.7,
+   0.1
+  ]
+ }
+]

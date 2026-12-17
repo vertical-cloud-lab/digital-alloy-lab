@@ -52,7 +52,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 100.0 × 60.0 × 100.0 mm, volume 102.7 cm³ (277.3 g in Al 6061 by handbook density; 274.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 100.0 × 60.0 × 100.0 mm, volume 96.7 cm³ (261.2 g in Al 6061 by handbook density; 258.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.25x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.183 (up axis y, height 60.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.25 (up axis y, height 60.0 mm)
@@ -62,7 +62,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 100 x 60 x 100 mm the bracket needs about 0.11x to fit the T3 plate whole (its 11 mm build height), or lay
-the upright and base as separate 6 mm plates: each is 100 mm long and fits the T3 plate's length, but the upright
-(100 mm tall) does not fit its 47 mm width, so print a 47 mm strip of it. The real part is cold-sprayed; AlSi10Mg
+At about 100 x 60 x 100 mm the bracket needs about 0.25x to fit FT-1 whole (on the D40 plate). At full size, print
+its plates separately: the base (100 x 60 x 6 mm) and a 47 mm wide strip of the upright with two display holes,
+each flat on the T3 plate. The real part is cold-sprayed; AlSi10Mg
 is the LPBF stand-in.

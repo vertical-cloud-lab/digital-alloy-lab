@@ -1,13 +1,14 @@
 slug: anad-m1-final-drive-saddle-laser-repair
 part: M1 Abrams final drive saddle, restored by laser powder-fed deposition at Anniston Army Depot
 catalog_id: anad-m1-final-drive-saddle-laser-repair
-generated_utc: '2026-12-17T21:58:15Z'
+generated_utc: '2026-12-17T22:15:12Z'
 fidelity:
   grade: D
-  reason: 'no drawing, dimension or usable photo is public: S1 says only that the saddle is a mechanical housing
-    of the M1 final drive. It is drawn as a split bearing saddle of plausible size (a 200 mm bearing seat with cap-bolt
-    ears and a mounting foot), with a 2 mm laser-deposited layer on the seat. Housing and deposit alloys are not
-    published; cast carbon steel is assumed for the mass.'
+  reason: 'no drawing or dimension is public. S1''s one photo (uncaptioned) shows a cast housing under the laser
+    DED nozzle: a cylindrical boss with a stepped rim on a wider sloping body with a lug; it is taken to be the
+    saddle (in 2019 the only part approved for the process), and drawn from it with the scale set by an assumed
+    50 mm nozzle body (+-30 %). The hidden faces are plausible fill-ins. Housing and deposit alloys are not published;
+    cast carbon steel is assumed for the mass.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Laser powder-fed DED repair (build-up of the worn surface), then machined
@@ -22,8 +23,9 @@ sources:
     used_for: 'the process (worn parts tested against the specification; ''tiny layers of metal powder are fed through
       a nozzle onto the part being rebuilt'' and bonded with a laser; specimens to the depot Materials Laboratory;
       final cuts and measurements in the machine shop) and the part: ''only one part is approved for such a process'',
-      the saddle, a mechanical housing that is part of the M1 Abrams final drive. Its one photo (credited U.S. Army,
-      captioned with the headline only) could not be retrieved from the runner'
+      the saddle, a mechanical housing that is part of the M1 Abrams final drive; its one photo (credited U.S. Army,
+      captioned with the headline only; api.army.mil image 563798) shows an operator at an enclosed laser DED cell
+      with a cast housing under the nozzle, from which the shape is read'
   S2:
     title: Variety powers the Final Drive Branch
     org: Anniston Army Depot (army.mil)
@@ -33,113 +35,133 @@ sources:
     used_for: 'context: ANAD''s Final Drive Branch overhauls final drives for the M1 Abrams and other combat vehicles;
       no description of the saddle'
 dimensions:
-  bore_d:
+  boss_od:
     value: 200.0
     unit: mm
-    source: 'est.: a final-drive bearing seat of the 150-250 mm class; no M1 final drive dimension is public'
+    source: 'S1 photo: the boss is about 4.1 nozzle-body widths across, with the nozzle body assumed about 50 mm
+      (a typical coaxial powder nozzle); the operator''s hand, nearer the camera, gives at least 125 mm'
     uncertainty: +-30 %
-  width:
-    value: 90.0
+    note: sets the scale
+  bore_d:
+    value: 168.0
     unit: mm
-    source: 'est.: saddle width along the bore, about 0.45 of the bore'
+    source: S1, the bore leaves a wall about 0.08 of the boss diameter at the rim
+    uncertainty: +-15 %
+  boss_h:
+    value: 66.0
+    unit: mm
+    source: S1, boss height above its ledge about 0.33 of its diameter
+    uncertainty: +-20 %
+  ledge:
+    value: 6.0
+    unit: mm
+    source: S1, a narrow ledge ring at the boss's foot (width est.)
+    uncertainty: +-50 %
+  ledge_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: ledge height'
+    uncertainty: +-50 %
+  body_w_bot:
+    value: 300.0
+    unit: mm
+    source: S1, the body below spans about 1.5 boss diameters at its foot
+    uncertainty: +-20 %
+  body_w_top:
+    value: 229.99999999999997
+    unit: mm
+    source: S1, the body's sloping sides close to about 1.15 boss diameters at the top
+    uncertainty: +-20 %
+  body_d:
+    value: 200.0
+    unit: mm
+    source: 'est.: body depth front to back (the side faces are hidden behind the operator''s arm)'
     uncertainty: +-30 %
-  wall:
-    value: 35.0
+  body_h:
+    value: 108.0
     unit: mm
-    source: 'est.: wall under the bearing seat, typical of a cast steel housing at this size'
-    uncertainty: +-40 %
-  split_h:
-    value: 150.0
+    source: S1, the body is about 0.54 of the boss diameter tall
+    uncertainty: +-25 %
+  lower_bore:
+    value: 140.0
     unit: mm
-    source: 'est.: split line (the seat''s center) above the mounting face'
+    source: 'est.: a stepped, smaller bore through the body (bearing shoulder)'
+    uncertainty: +-25 %
+  lug_hole:
+    value: 20.0
+    unit: mm
+    source: S1, the lug's cross hole is about 0.1 of the boss diameter
     uncertainty: +-30 %
-  ear_len:
-    value: 45.0
+  slot_w:
+    value: 17.0
     unit: mm
-    source: 'est.: cap-bolt ears beyond the wall, one bolt each side'
+    source: S1, a vertical slot through the boss wall from the rim to the ledge, about 0.085 of the boss diameter
+      wide
     uncertainty: +-30 %
-  ear_t:
-    value: 45.0
-    unit: mm
-    source: 'est.: ear depth below the split line'
-    uncertainty: +-30 %
-  cap_bolt:
-    value: 22.0
-    unit: mm
-    source: 'est.: clearance for M20 cap bolts'
-    uncertainty: +-4 mm
-  foot_t:
-    value: 30.0
-    unit: mm
-    source: 'est.: mounting foot thickness'
-    uncertainty: +-30 %
-  foot_bolt:
-    value: 18.0
-    unit: mm
-    source: 'est.: clearance for M16 mounting bolts'
-    uncertainty: +-4 mm
   deposit_t:
     value: 2.0
     unit: mm
-    source: 'est.: worn layer machined off and rebuilt by laser deposition, then machined back to the bore (a typical
-      laser-cladding build-up of 1-3 mm)'
+    source: 'est.: worn bore surface machined back and rebuilt by laser deposition, then machined to size (a typical
+      build-up of 1-3 mm); S1''s nozzle is aimed at the bore'
     uncertainty: +-1 mm
 plausible_features:
-- 'the whole shape: a split bearing saddle (semicircular seat, two cap-bolt ears, gussets, a bolted foot)'
-- the rebuilt region on the bearing seat (the surface a housing most often wears)
-- every dimension
+- the identification of S1's photographed housing as the saddle
+- the back and side faces, the stepped lower bore and the second lug (hidden in S1)
+- the rebuilt region as a layer on the boss bore (S1's nozzle is aimed at it)
+- every absolute dimension
 pins_down:
 - the part is the saddle, a mechanical housing of the M1 Abrams final drive, and in 2019 the only part approved
   for laser additive remanufacturing at ANAD (S1)
 - 'the process: powder fed through a nozzle and fused by a laser onto the worn part, then specimen testing and final
   machining (S1)'
 still_guessed:
-- what the saddle looks like and which surface is rebuilt
-- its size and mass
+- absolute size (scaled from the nozzle)
+- which surfaces are rebuilt
 - housing and powder alloys
+- how the saddle sits in the final drive
 model:
   bbox_mm:
-  - 360.0
-  - 140.0
-  - 150.0
-  volume_mm3: 3066394.3
+  - 300.0
+  - 211.998
+  - 182.0
+  volume_mm3: 4371972.0
   valid_solid: true
-  mass_g_in_original_material: 24071.2
-  mass_g_in_AlSi10Mg: 8187.3
-  stl_triangles: 1862
+  mass_g_in_original_material: 34320.0
+  mass_g_in_AlSi10Mg: 11673.2
+  stl_triangles: 2624
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0786
-      up_axis: y
+      scale: 0.0604
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 360.0
-      - 150.0
-      height_mm: 140.0
+      - 300.0
+      - 212.0
+      height_mm: 182.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0965
+      scale: 0.0824
       up_axis: z
-      footprint_dia_mm: 371.08
-      height_mm: 150.0
+      footprint_dia_mm: 360.56
+      height_mm: 182.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0561
-      up_axis: z
-      footprint_dia_mm: 371.08
-      height_mm: 150.0
+      scale: 0.065
+      up_axis: y
+      footprint_dia_mm: 320.11
+      height_mm: 212.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0965
+  best_scale: 0.0824
   fine_features:
-  - 'smallest wall 0.193 mm at 0.0965 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  verdict: does not fit full size; best is 0.0965x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.165 mm at 0.0824 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0824x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: anad-m1-final-drive-saddle-laser-repair.step
   stl: anad-m1-final-drive-saddle-laser-repair.stl
   render: render.png
-section_suggestion: 'the bearing seat rim with the rebuilt layer: a 108 x 47 x 11 mm slice across the seat and wall,
-  full size on T3'
+section_suggestion: 'the boss wall with the rebuilt bore layer: a 108 x 47 x 11 mm slice across the rim, full size
+  on T3'

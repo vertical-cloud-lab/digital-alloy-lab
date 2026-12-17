@@ -122,7 +122,7 @@ part = Part(
 """,
     section_suggestion="the flange with its four holes, scallops and the tube's root: about 85 x 85 mm (too wide for T3), so a 47 mm strip across the flange through two holes and the tube root, 11 mm tall",
     print_note="""
-At about 172 x 85 x 87 mm the guard does not fit FT-1's beds at full size; a 0.13x copy fits the D40 or T3 bed. The
+At about 172 x 85 x 92 mm the guard does not fit FT-1's beds at full size; a 0.18x copy fits the D40 plate. The
 useful full-size pieces are a 47 mm-wide strip of the flange through two bolt holes and the tube's root (about 85 x
 47 mm, 11 mm tall), or the V trough's end (62 mm wide, its 4 mm walls a good thin-wall test). The real part is EBM
 titanium; Ti-6Al-4V by LPBF is the close stand-in.

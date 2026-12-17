@@ -1,15 +1,16 @@
 slug: m113-wheel-bearing-cover-spee3d-australian-army-2021
 part: M113 road-wheel bearing cover (hub cap), cold-spray printed in the field at Exercise Koolendong 2021
 catalog_id: m113-wheel-bearing-cover-spee3d-australian-army-2021
-generated_utc: '2026-12-17T21:58:43Z'
+generated_utc: '2026-12-17T22:22:24Z'
 fidelity:
   grade: C
-  reason: 'shape and size read from SPEE3D''s photo of the cover being bolted onto an M113 road-wheel hub (S2),
-    scaled from the hand and the cover''s bolt heads (about 0.40 mm/px, +-15 %) and checked against the wheel nuts
-    and hub of the 610 mm road wheel. The alloy is not published: copper is assumed from the pink-mauve as-sprayed
-    boss and the dark, pink-speckled copper look of the exhaust pipe printed in the same exercise; the stated 2
-    kg also needs a copper-density alloy (the model is about 1.5 kg in copper; in aluminum it would be about 0.45
-    kg, a quarter of the stated mass). Aluminum bronze is the other candidate.'
+  reason: 'shape read from SPEE3D''s close-up of the cover being bolted onto an M113 road-wheel hub (S2) and sized
+    from SPEE3D''s wide photo of the same fitting with the whole 610 mm road wheel in view (S4). The two photos
+    disagree on size (about 87 mm from the wheel, about 130 mm from the finger and bolt heads in the close-up),
+    so the 110 mm flange carries +-20 %. The alloy is not published: copper is assumed from the pink-mauve as-sprayed
+    boss and the dark, pink-speckled look of the exhaust pipe printed in the same exercise; the stated 2 kg (as
+    printed, 29 minutes at up to 100 g/min) also points to a copper-density alloy, since the finished model is about
+    1.1 kg in copper but only 0.3 kg in aluminum. Aluminum bronze is the other candidate.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Cold spray AM (SPEE3D WarpSPEE3D), flange machined
@@ -29,9 +30,9 @@ sources:
     date: '2021-11-01'
     url: https://3dprintingindustry.com/news/australian-army-pushes-spee3d-3d-printer-to-the-limit-with-latest-field-test-198827/
     license: copyrighted, cited only (photo kept out of the repo)
-    used_for: 'photo ''A 3D printed wheel bearing cover installed on the M113. Photo via SPEE3D.'' (1536 x 1024
-      px): a hand holds the cover against the road-wheel hub while its four corner bolts are run in; shape, proportions
-      and scale are read from it (the hand, the bolt heads, and the wheel nuts and hub of the 610 mm road wheel)'
+    used_for: 'close-up photo ''A 3D printed wheel bearing cover installed on the M113. Photo via SPEE3D.'' (1536
+      x 1024 px): a hand holds the cover against the road-wheel hub while its four corner bolts are run in; shape
+      and proportions are read from it'
   S3:
     title: Australian Army succeeds in producing AM armoured vehicle parts in the field
     org: Metal AM
@@ -39,57 +40,67 @@ sources:
     url: https://www.metal-am.com/australian-army-succeeds-in-producing-am-armoured-vehicle-parts-in-the-field/
     license: copyrighted, cited only
     used_for: second account (exhaust pipe and the 2 kg wheel bearing cover, 29 minutes)
+  S4:
+    title: Australian Army trial proves metal armored vehicle parts can be 3D printed and certified in the field
+      (media release and photos)
+    org: SPEE3D
+    date: '2021-11-01'
+    url: https://www.spee3d.com/australian-army-trial-proves-metal-armored-vehicle-parts-can-be-3d-printed-and-certified-in-the-field/
+    license: copyrighted, cited only (photo kept out of the repo)
+    used_for: '''The two-kilogram wheel bearing cover was printed in just 29 minutes''; parts were printed, heat
+      treated, machined, tested and validated in the field; wide photo (1920 x 1280 px) of a soldier fitting the
+      cover with the whole 610 mm road wheel in view, used for scale'
 dimensions:
   flange_w:
-    value: 130.0
+    value: 110.0
     unit: mm
-    source: S2 photo, the flange spans about 328 px top to bottom at about 0.40 mm/px
-    uncertainty: +-15 %
+    source: S4 wide photo against the 610 mm road wheel gives about 87 mm; S2 close-up (finger, bolt heads) about
+      130 mm; taken between them
+    uncertainty: +-20 %
     note: sets the scale of the rest
   corner_r:
-    value: 28.0
+    value: 22.0
     unit: mm
     source: S2, generously rounded flange corners (about 0.2 of the flange width)
     uncertainty: +-30 %
   flange_t:
-    value: 8.0
+    value: 7.0
     unit: mm
     source: S2, the flange's side face shows about 17 px wide at about 64 deg obliquity
     uncertainty: +-40 %
   bolt_sq:
-    value: 91.0
+    value: 78.0
     unit: mm
-    source: S2, the bolts sit 227 px apart top to bottom (square pattern assumed)
-    uncertainty: +-15 %
+    source: S2, the bolts sit 227 px apart over a 315 px flange (0.72; square pattern assumed)
+    uncertainty: +-20 %
   bolt_hole:
-    value: 10.0
+    value: 8.5
     unit: mm
-    source: 'est.: clearance for the 5/16-3/8 in hex bolts seen in S2'
+    source: 'est.: clearance for the 1/4-5/16 in hex bolts seen in S2 (heads about 11-14 mm across corners at this
+      scale)'
     uncertainty: +-2 mm
   boss_w:
-    value: 90.0
+    value: 76.0
     unit: mm
-    source: S2, the as-sprayed raised boss spans about the bolt spacing, its corners clear of the bolt heads
-    uncertainty: +-15 %
+    source: S2, the as-sprayed raised boss spans about 0.69 of the flange, its corners clear of the bolt heads
+    uncertainty: +-20 %
   boss_r:
-    value: 24.0
+    value: 20.0
     unit: mm
     source: S2, the boss corners are rounded clear of the bolts
     uncertainty: +-40 %
   boss_h:
     value: 14.0
     unit: mm
-    source: 'est.: the boss''s side wall reads about 5-15 mm in S2; chosen so the mass check lands near the stated
-      2 kg'
-    uncertainty: +-50 %
+    source: S2, the boss's lit side wall reads about 13-19 mm at this scale
+    uncertainty: +-40 %
   pocket_d:
-    value: 72.0
+    value: 58.0
     unit: mm
-    source: 'est.: a round recess under the boss to clear the hub''s bearing nut and spindle end (not visible in
-      S2)'
+    source: 'est.: a round recess under the boss to clear the hub''s bearing nut and spindle end (not visible)'
     uncertainty: +-25 %
   roof:
-    value: 8.0
+    value: 7.0
     unit: mm
     source: 'est.: wall left over the recess'
     uncertainty: +-50 %
@@ -100,8 +111,10 @@ plausible_features:
 pins_down:
 - a rounded-square flange with four corner bolts and a raised, rounded-square boss left as-sprayed while the flange
   is machined (S2)
-- about 130 mm across, bolted to the end of the road-wheel hub inside the ring of wheel nuts (S2)
-- 2 kg, printed in 29 minutes (S1, S3)
+- about 90-130 mm across, bolted to the end of the road-wheel hub inside the ring of wheel nuts, beside the hub's
+  plug (S2, S4)
+- 2 kg, printed in 29 minutes (S1, S3, S4)
+- printed, heat treated, machined, tested and validated in the field (S4)
 still_guessed:
 - the alloy (copper assumed)
 - thicknesses (flange, boss, roof)
@@ -109,47 +122,47 @@ still_guessed:
 - any spigot or gasket groove on the seating face
 model:
   bbox_mm:
-  - 130.0
-  - 130.0
-  - 22.0
-  volume_mm3: 175553.7
+  - 110.0
+  - 110.0
+  - 21.0
+  volume_mm3: 118235.8
   valid_solid: true
-  mass_g_in_original_material: 1573.0
-  mass_g_in_AlSi10Mg: 468.7
+  mass_g_in_original_material: 1059.4
+  mass_g_in_AlSi10Mg: 315.7
   stl_triangles: 4128
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.3615
+      scale: 0.4273
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 130.0
-      - 130.0
-      height_mm: 22.0
+      - 110.0
+      - 110.0
+      height_mm: 21.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2228
+      scale: 0.2607
       up_axis: z
-      footprint_dia_mm: 160.65
-      height_mm: 22.0
+      footprint_dia_mm: 137.34
+      height_mm: 21.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1295
+      scale: 0.1515
       up_axis: z
-      footprint_dia_mm: 160.65
-      height_mm: 22.0
+      footprint_dia_mm: 137.34
+      height_mm: 21.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.3615
+  best_scale: 0.4273
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.361x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.427x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: m113-wheel-bearing-cover-spee3d-australian-army-2021.step
   stl: m113-wheel-bearing-cover-spee3d-australian-army-2021.stl
   render: render.png
-section_suggestion: one flange corner with its bolt hole and the boss edge, about 65 x 47 mm, sliced to 11 mm, flat
+section_suggestion: one flange corner with its bolt hole and the boss edge, about 55 x 47 mm, sliced to 11 mm, flat
   on the T3 plate

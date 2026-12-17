@@ -66,6 +66,6 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 122 x 114 x 40 mm the yoke needs about 0.38x to fit the T3 plate whole (47 mm width). Full size, one fork
+At about 124 x 104 x 40 mm the yoke needs about 0.28x to fit the T3 plate whole (its 11 mm build height). Full size, one fork
 arm with its shoe lies flat within the T3 plate's 11 mm height (the fork is 8-10 mm thick), and the hub can be
 printed upright on the D40 plate if cut to 15 mm.

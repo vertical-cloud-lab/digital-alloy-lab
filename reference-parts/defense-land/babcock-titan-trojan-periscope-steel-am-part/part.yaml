@@ -1,14 +1,14 @@
 slug: babcock-titan-trojan-periscope-steel-am-part
 part: Titan / Trojan periscope-system part, additively manufactured in steel (Babcock, 2023)
 catalog_id: babcock-titan-trojan-periscope-steel-am-part
-generated_utc: '2026-12-17T22:10:22Z'
+generated_utc: '2026-12-17T22:23:04Z'
 fidelity:
   grade: D
   reason: 'outline read from Babcock''s photo of the printed parts held in gloved hands (S3): a small stepped L-shaped
     block with a part number marked on its face, about 47 x 34 mm scaled from the gloved fingers (+-25 %). Each
-    part spans only about 30 px, its depth and any holes are not visible, and the MOD photo of the part fitted to
-    the Titan (S1) could not be downloaded, so the model is an envelope. S1 says steel; the grade is not given,
-    so 316L is assumed for the mass estimate.'
+    part spans only about 30 px and its depth and any holes are not visible (S1''s photo is a stock image of the
+    vehicle, not the part), so the model is an envelope. S1 says steel; the grade is not given, so 316L is assumed
+    for the mass estimate.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Metal AM ('Additive Layer Manufacturing'; LPBF est.), steel
@@ -19,11 +19,11 @@ sources:
     org: Army Technology
     date: '2023-01-13'
     url: https://www.army-technology.com/news/babcock-produces-first-3d-metal-parts-for-uks-armoured-fleets/
-    license: 'copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0 (not downloaded: the image host
-      refused the request)'
+    license: copyrighted text; photo MOD/Defence Imagery via Flickr, CC BY-SA 2.0
     used_for: '''the steel components have been fitted onto in-service Titan and Trojan vehicle fleets''; ''used
-      on the vehicles'' periscope system''; obsolete parts printable ''in just days''; caption ''The 3D metal part
-      featured on the Titan armoured vehicle''s periscope system'''
+      on the vehicles'' periscope system''; obsolete parts printable ''in just days''. Its photo, captioned ''The
+      3D metal part featured on the Titan armoured vehicle''s periscope system'', is a stock MOD image of a Titan
+      carrying its bridge: the part itself is not visible in it'
   S2:
     title: Babcock installs first AM parts in active British Army vehicles
     org: Metal AM magazine
