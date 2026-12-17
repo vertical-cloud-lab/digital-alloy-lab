@@ -9,7 +9,8 @@ import numpy as np
 import pytest
 
 from ftctl import backref, commission as c
-from ftctl.config import Config
+from ftctl import field as fieldcheck
+from ftctl.config import Config, scan_field
 
 MARKS_JSON = pathlib.Path(__file__).resolve().parents[2] / "commissioning" / "out" / "marks.json"
 
@@ -59,6 +60,11 @@ def test_burned_grid_skips_the_keepout_and_passes_the_rules():
     check = c.burned_grid_layer(cfg, n=8, orientation=False)
     assert backref.check_layer(cfg.backref, axis, check)[0] == []
     assert np.all(np.abs(check.segs) <= 18.5 + 1e-9)
+    # the grid reaches past the 39.8 mm bed: S2's field takes it, FT-0's refuses it
+    assert fieldcheck.check_layer(scan_field("S2"), lay) == []
+    assert fieldcheck.check_layer(scan_field("FT-0"), lay) != []
+    with pytest.raises(ValueError):
+        c.burned_grid_layer(cfg, state="FT-0")
 
 
 def test_check_grid_verdict_and_lens_axis():
@@ -199,7 +205,8 @@ def test_step_response_from_a_trace():
     tau = 5e-6
     y = np.where(t < 10e-6, 0.0, 1.0 - np.exp(-(t - 10e-6) / tau))
     s = c.step_response(t, y, t_edge=0.0)
-    assert abs(s["t10_90_s"] - tau * math.log(9)) < 0.3e-6 and abs(s["delay_s"] - (10e-6 + tau * math.log(1 / 0.9))) < 0.3e-6
+    assert abs(s["t10_90_s"] - tau * math.log(9)) < 0.3e-6
+    assert abs(s["delay_s"] - (10e-6 + tau * math.log(1 / 0.9))) < 0.3e-6
     fall = c.step_response(t, 1.0 - y)
     assert not fall["rising"] and abs(fall["t10_90_s"] - tau * math.log(9)) < 0.3e-6
     v = c.step_response_verdict(11e-6, 12e-6, c.modulation_depth(np.r_[np.zeros(50), np.ones(50)]), 60e-6)

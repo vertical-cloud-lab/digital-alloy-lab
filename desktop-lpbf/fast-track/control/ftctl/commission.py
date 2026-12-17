@@ -359,12 +359,14 @@ def s1_field_verdict(fit: dict, axis_measured=None, directions_ok: bool = True, 
 
 def burned_grid_layer(cfg, n: int = MARKS.grid_n, pitch: float = MARKS.grid_pitch_mm, offset=(0.0, 0.0),
                       arm_mm: float = 1.0, P_W: float = 50.0, v_mm_s: float = 1000.0, orientation: bool = True,
-                      index: int = 0) -> Layer:
+                      index: int = 0, state: str = "S2") -> Layer:
     """[7] Crosses (arms +-arm_mm) on an n x n grid about the bed's center, for the MK-18b target at the powder plane.
     Crosses whose arms would reach into the back-reflection keep-out are left out (the beam never scans there in a
     build). orientation adds an L from (23, 0) pointing +X and +Y. The arms are turned toward the lens axis
     (backref.make_inward) and the layer must pass backref.check_layer. n=8 puts the crosses half a pitch from the
-    9 x 9 grid's nodes (x, y = -17.5 ... 17.5): the check grid after correction."""
+    9 x 9 grid's nodes (x, y = -17.5 ... 17.5): the check grid after correction. The corner crosses reach 29 mm from the
+    bed's center, past the 39.8 mm bed, so it is run with the config in S2 (cfg.for_state("S2")), whose 62.1 mm field
+    has no bed limit; the layer is checked against that field here."""
     axis = backref.axis_xy(cfg.scan)
     pts = grid_points(n, pitch, (0.0, 0.0), offset, axis, cfg.backref.r_min_mm + arm_mm)
     segs = []
@@ -376,9 +378,9 @@ def burned_grid_layer(cfg, n: int = MARKS.grid_n, pitch: float = MARKS.grid_pitc
     lay = Layer(index, 0.0, np.array(segs, float), np.full(k, float(P_W)), np.full(k, float(v_mm_s)),
                 np.zeros(k, np.uint8), np.zeros(k, np.uint8))
     lay = backref.make_inward(lay, axis, cfg.backref.min_angle_deg)
-    errors, _ = backref.check_layer(cfg.backref, axis, lay)
+    errors = fieldcheck.check_layer(scan_field(state), lay) + backref.check_layer(cfg.backref, axis, lay)[0]
     if errors:
-        raise ValueError("burned grid breaks the back-reflection rules: " + "; ".join(errors))
+        raise ValueError("burned grid breaks the field or the back-reflection rules: " + "; ".join(errors))
     return lay
 
 
