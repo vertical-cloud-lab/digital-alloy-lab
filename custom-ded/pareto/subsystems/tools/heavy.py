@@ -5,6 +5,9 @@
 Waits (polling every 10 s) until a slot is free. Logs to /tmp/dal-heavy.log."""
 import fcntl, os, subprocess, sys, time
 cmd = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+if not cmd or cmd[0] in ("-h", "--help"):
+    print(__doc__)
+    sys.exit(0)
 locks = [open(f"/tmp/dal-heavy-slot-{i}.lock", "w") for i in range(2)]
 slot, waited = None, 0
 while slot is None:
