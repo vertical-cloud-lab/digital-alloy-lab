@@ -13,7 +13,7 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $35,000 of hardware ($34,968), with tax and shipping where known.** That leaves $32 under the cap
+- **Now: about $35,000 of hardware ($34,979), with tax and shipping where known.** That leaves $21 under the cap
   (it was $254 before issue 494's run booked the chiller's hookup and the heater breaker F1, both missing;
   [`../install/README.md`](../install/README.md#under-the-35000-cap)).
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
@@ -73,16 +73,16 @@ the tables give each sum to the dollar.
 |---|---:|---:|
 | **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,054 | $9,461 |
 | Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,213 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,987** | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,998** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
-| **Now, total against the $35,000 cap** | **$34,968** | |
-| Headroom under the cap | $32 | |
-| Now, if tax were charged on everything | $36,929 | |
+| **Now, total against the $35,000 cap** | **$34,979** | |
+| Headroom under the cap | $21 | |
+| Now, if tax were charged on everything | $36,941 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,386** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,294-20,784 | |
-| **Full machine, now + later** | **$58,373** | |
+| **Full machine, now + later** | **$58,384** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -128,8 +128,8 @@ in the BOM, marked with its phase.
 | 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
 | 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| 23 | Cabinet breakers Q1-Q4: Eaton FAZ-NA-L (240 VAC) in place of FAZ-NA (480 VAC) | substitute | $53 | 1 | $53 | never (the cabinet runs on 120 V; the 240 VAC FAZ-NA-L covers it) |
-| | **all cuts** | | **$28,269** | | | |
+| 23 | Cabinet breakers Q1-Q3: Eaton FAZ-NA-L (240 VAC) in place of FAZ-NA (480 VAC) | substitute | $42 | 1 | $42 | never (the cabinet runs on 120 V; the 240 VAC FAZ-NA-L covers it) |
+| | **all cuts** | | **$28,258** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -157,7 +157,7 @@ What each cut gives up:
 20. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
 21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
 22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
-23. **Cabinet breakers Q1-Q4: Eaton FAZ-NA-L (240 VAC) in place of FAZ-NA (480 VAC)** ($53, risk 1): Q1-Q4 are Eaton's 240 VAC FAZ-NA-L in place of the 277/480 VAC FAZ-NA: the same frame, curve and UL 489 listing, 10 kA at 240 VAC against at most 2.2 kA available (estimate), and nothing in the cabinet runs above 120 V. Q1 also drops from 20 A to 15 A to match circuit B's 15 A receptacle (../install/power.md).
+23. **Cabinet breakers Q1-Q3: Eaton FAZ-NA-L (240 VAC) in place of FAZ-NA (480 VAC)** ($42, risk 1): Q1-Q3 are Eaton's 240 VAC FAZ-NA-L in place of the 277/480 VAC FAZ-NA: the same frame, curve and UL 489 listing, 10 kA at 240 VAC against at most 2.2 kA available (estimate), and nothing in the cabinet runs above 120 V. Q1 also drops from 20 A to 15 A to match circuit B's 15 A receptacle (../install/power.md). Q4 stays the FAZ-C10-1-NA-SP: its FAZ-NA-L twin is backordered at AutomationDirect.
 <!-- END gives-up -->
 
 ## Kept: what a safety review requires
@@ -293,7 +293,7 @@ the respirators and filters ($131) and the powder cabinet ($665).
 |---|---:|---:|---:|
 | Lab safety equipment | $12,386 | $3,619 | $3,861 |
 | Monitoring | $11,312 | $666 | $10,647 |
-| Control cabinet and wiring | $6,076 | $4,116 | $0 |
+| Control cabinet and wiring | $6,076 | $4,156 | $0 |
 | Laser and beam path | $5,715 | $5,715 | $0 |
 | Bed and piston drive | $5,563 | $2,396 | $3,025 |
 | Beam dump and cooling water | $4,355 | $1,029 | $3,326 |
@@ -307,8 +307,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $4,020 | $0 |
-| **total** | **$62,213** | **$33,987** | **$24,386** |
+| Added lines (substitutes) | $0 | $3,991 | $0 |
+| **total** | **$62,213** | **$33,998** | **$24,386** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

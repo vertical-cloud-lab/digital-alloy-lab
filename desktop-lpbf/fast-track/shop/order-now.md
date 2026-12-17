@@ -14,7 +14,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $3,000 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,987 of hardware, $34,968 with known shipping and the tax on card and
+- **All of it: $33,998 of hardware, $34,979 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $24,386, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -59,11 +59,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,766 | $15,020 |
+| now | 23 | $22,766 | $15,031 |
 | soon | 59 | $18,925 | $12,522 |
 | wait | 17 | $17,225 | $3,159 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,701** |
+| **total** | **100** | **$58,916** | **$30,712** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -73,7 +73,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | G1b | Argon regulator and flowmeter for 86 L/min | now | buy now | $362 | $0 |  |
 | G5 | Trace O2 analyzer | now | buy now | $650 | $0 |  |
 | H2 | Heater control | now | not ordered for FT-1: FT-0's heater supply; FT-1 uses H2b | $0 | $0 |  |
-| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) + 10 AWG lead, HRP-600-24 to F1; F1 heater-bus breaker, Eaton FAZ-C20-1-NA-L-SP; Q4 breaker, Eaton FAZ-C10-1-NA-L-SP (240 VAC) | $1,330 | $0 | never (the cabinet runs on 120 V; the 240 VAC FAZ-NA-L covers it) |
+| H2b | Heater control for FT-1 and FT-1V | now | buy now (bulk wire from PSC stock) + 10 AWG lead, HRP-600-24 to F1; F1 heater-bus breaker, Eaton FAZ-B20-1-NA-L-SP | $1,341 | $0 |  |
 | H5 | Second heater zone (plate and well block controlled apart) | now | not ordered for FT-1: counted in H2b's rows (the second zone's controller, SSR and heat sink) | $0 | $0 |  |
 | L1 | 400 W single-mode CW fiber laser, 1070 nm | now | buy now | $2,400 | $0 |  |
 | L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,  | now | buy now | $1,286 | $0 |  |
