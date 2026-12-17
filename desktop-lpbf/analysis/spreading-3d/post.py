@@ -109,6 +109,9 @@ def post(cdir, maps=False):
         bump = (fam == 60) & (np.abs(2 * r - 30e-6) < 1e-7) & (z < zp + 1e-6)
         powder = ~bump
         fresh = fam == k
+        if g.get("chamber"):
+            # the chamber's whole live content carries layer k's tag; the layer's dose is what left the chamber
+            fresh &= ~((x > g["chamber"][0]) & (x < g["chamber"][1]))
         zone = (x >= x0) & (x < x1)
         on_plate = (x >= 0) & (x <= Lp) & (z > zp - 1e-6)
         solid_bed = float(np.sum(vol[powder & zone & (z > zp)]) / area)

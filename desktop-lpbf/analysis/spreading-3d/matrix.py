@@ -7,6 +7,8 @@ of plate), 1 mm wide, 10 layers, at FT-1's 40 mm/s and 30 um unless a case says 
 (D50 37 um, 20-75 um) with #346's contact set (Gamma 1 mJ/m2, mu 0.5, mu_r 0.2), unless a case says otherwise.
 fl: the full-length beds (the 39.8 mm and 112 mm plates), 10 layers, long --time.
 cn: canaries: short, fast cases that reach the layer changes quickly.
+x: checks on the contact model: #501's prior point for commercial AlSi10Mg (posterior_v0.json, still the prior), and
+the softened stiffness (E 1 MPa here; #501 v0 uses 50 MPa) at 5 and 25 MPa on fewer layers.
 """
 import os
 
@@ -65,7 +67,17 @@ def fl():
             f"fl_d40_cord_chamber --bed d40 {b} --tool cord --feed chamber",
             f"fl_d40_steel_sheet --bed d40 {b} --tool steel --feed sheet",
             f"fl_d40_cord_sheet_dz20 --bed d40 {b} --tool cord --feed sheet --dz 20e-6",
-            f"fl_t3_cord_sheet --bed t3 {b} --tool cord --feed sheet"]
+            # the 112 mm T3 plate costs ~9x a 12 mm section per step and ~5x the steps: 4 layers on a 0.5 mm strip
+            # fit ORC's 3-day limit (10 layers on 1 mm would take about 6 days on a P100)
+            "fl_t3_cord_sheet --bed t3 --W 5e-4 --refine 5e-4 --layers 4 --frame-layers 0,3 --frame-dt 0.02 "
+            "--tool cord --feed sheet"]
+
+
+def x():
+    return [f"x_cord_sheet_ref501 {BASE} --tool cord --feed sheet --psd c2063 --gamma-w 0.2 --mu-pp 0.4 --mu-pw 0.4 "
+            "--mu-r 0.05",
+            f"x_cord_sheet_E5 {BASE} --tool cord --feed sheet --E 5e6 --layers 4 --frame-layers 3",
+            f"x_cord_sheet_E25 {BASE} --tool cord --feed sheet --E 2.5e7 --layers 3 --frame-layers 2"]
 
 
 def cn():
@@ -76,7 +88,7 @@ def cn():
 
 
 if __name__ == "__main__":
-    for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn())):
+    for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn()), ("x", x())):
         path = os.path.join(HERE, "orc", f"cases_{name}.txt")
         open(path, "w").write("\n".join(rows) + "\n")
         print(name, len(rows), path)

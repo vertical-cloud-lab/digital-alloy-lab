@@ -1,0 +1,3 @@
+x_cord_sheet_ref501 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --psd c2063 --gamma-w 0.2 --mu-pp 0.4 --mu-pw 0.4 --mu-r 0.05
+x_cord_sheet_E5 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --E 5e6 --layers 4 --frame-layers 3
+x_cord_sheet_E25 --bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01 --tool cord --feed sheet --E 2.5e7 --layers 3 --frame-layers 2
