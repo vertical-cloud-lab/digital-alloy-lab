@@ -81,6 +81,31 @@ SECTIONS = {
          "the top 11 mm across the 40 mm channel: the roof under the armor and the fins hanging from it; print it "
          "roof-down"),
     ],
+    "aug-slm-tungsten-liquid-tin-module": [
+        ("porous-top-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-8.5, y1=8.5, z0=14.0, z1=25.5), 1.0,
+         "the top 11 mm of the 40 x 16 mm block: the plasma face (the 1.5 mm porous layer in the real part, solid "
+         "here), the bulk and the heater bore opened at the end face; print it face-up, as the module was built"),
+    ],
+    "diii-d-hfs-lhcd-grcop84-launcher-module": [
+        ("two-rows-grill-11mm", "box", dict(x0=0.0, x1=97.5, y0=-18.5, y1=18.5, z0=39.0, z1=50.5), 1.0,
+         "two of the four poloidal rows, 11 mm deep from the grill face: twelve 5 x 47.56 mm apertures with 0.5 mm "
+         "walls and two-wall septa; print it grill-face down"),
+    ],
+    "kit-slm-eurofer-stiffening-plate-flow-distributor": [
+        ("inlet-corner-11mm", "box", dict(x0=0.0, x1=62.0, y0=-25.5, y1=21.0, z0=4.5, z1=15.5), 1.0,
+         "the inlet corner of the manifold band at stub height: the three 8.5 mm stubs, the manifold behind them and "
+         "the start of the parallel channels, all opened at the cut faces"),
+    ],
+    "ornl-lpbf-316l-helium-ribbed-channel-test-sections": [
+        ("ribbed-ring-14p5mm", "box", dict(x0=235.0, x1=249.5, y0=-17.0, y1=17.0, z0=-17.0, z1=17.0), 1.0,
+         "a 14.5 mm ring from the middle of the rifled length: the 26.3 mm bore, the five 1.9 x 3.0 mm helical ribs "
+         "and the 1.6 mm trough; print it axis-vertical on D40 so the ribs grow as overhangs, as in the real build"),
+    ],
+    "panta-slm-copper-helical-waveguide-antenna": [
+        ("boss-cap-9p5mm", "box", dict(x0=-23.0, x1=23.0, y0=55.0, y1=64.5, z0=-18.5, z1=55.5), 1.0,
+         "the outer cap of the three-turn coil with the three 18 mm aperture bosses and their radiating slots; print "
+         "it cap-down"),
+    ],
 }
 
 

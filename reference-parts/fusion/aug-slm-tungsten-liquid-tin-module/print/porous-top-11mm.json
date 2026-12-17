@@ -1,0 +1,30 @@
+{
+ "slug": "aug-slm-tungsten-liquid-tin-module",
+ "piece": "porous-top-11mm",
+ "scale": 1.0,
+ "tests": "the top 11 mm of the 40 x 16 mm block: the plasma face (the 1.5 mm porous layer in the real part, solid here), the bulk and the heater bore opened at the end face; print it face-up, as the module was built",
+ "extent_mm": [
+  40.0,
+  16.0,
+  11.0
+ ],
+ "volume_mm3": 5845.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -20.5,
+  "x1": 20.5,
+  "y0": -8.5,
+  "y1": 8.5,
+  "z0": 14.0,
+  "z1": 25.5
+ }
+}
