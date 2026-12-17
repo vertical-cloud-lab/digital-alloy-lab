@@ -217,8 +217,7 @@ def readme(name="every-step"):
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 # the commit the chapter videos were rendered from (claude/desktop-lpbf-fast-track after PR 477 and PR 466)
 RENDERED_FROM = "4582bad38f8d4946c6c43651b4e2181570aef328"
-CH_TREE = f"{REPO}/tree/{RENDERED_FROM}/desktop-lpbf/fast-track/video/every-step"
-CH_README = f"{REPO}/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/video/every-step#readme"
+CH_BLOB = f"{REPO}/blob/{RENDERED_FROM}/desktop-lpbf/fast-track/video/every-step"
 NCH = 8
 CH_GAP_S = 11                      # YouTube needs 10 s per chapter; 1 s of margin on the whole-second stamps
 
@@ -237,10 +236,10 @@ here has been built yet; the schedule and arrivals are mock.
 Sections:"""
 
 CH_OUTRO = """
-Every beat of this chapter (what is on screen, what is said, the panel): {tree}/ch{n}/STORYBOARD.md
-Sources, gaps and estimates: {tree}/ch{n}/README.md
-All chapters and their videos: {readme}
-Issue: {repo}/issues/476 · chapter videos: {repo}/issues/496"""
+Every beat of this chapter (on screen, narration, panel), timed in the full video ({start} after this video's \
+times): {blob}/ch{n}/STORYBOARD.md
+Sources, gaps and estimates: {blob}/ch{n}/README.md
+All eight chapter videos: {repo}/issues/496 · the full video: {repo}/issues/476"""
 
 
 def ch_title(n: int, title: str) -> str:
@@ -288,7 +287,7 @@ def describe_chapters(chs: list[int]):
                                start=stamp(start, True), start_s=int(start),
                                gaps=f" ({ngap} in this chapter)" if ngap else "")
         desc += "\n" + "\n".join(f"{stamp(t, long_)} {s}" for t, s in secs) + "\n"
-        desc += CH_OUTRO.format(tree=CH_TREE, n=n, readme=CH_README, repo=REPO)
+        desc += CH_OUTRO.format(blob=CH_BLOB, n=n, start=stamp(start, True), repo=REPO)
         for a, b_ in (("<", "under "), (">", "over ")):
             desc = desc.replace(a, b_)
         # yt_service.py appends "Requested in <comment link>" (about 110 bytes) in Actions
