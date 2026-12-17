@@ -326,6 +326,9 @@ the measured delays in `config` either way.
   the axis directions from check 1.
 - **No mark at the lens axis itself,** though (0, −30) lies on the 80 mm plate: it is the center of the keep-out. The
   fit gives the axis: the card's origin mapped into the plate's frame.
+- **Run it with ftctl in S2** (`cfg.for_state("S2")`). The corner crosses reach 29 mm from the center, and FT-0's and
+  FT-1's fields refuse anything past the Ø39.8 bed. S2's Ø62.1 field (the dump's aperture) has no bed limit and
+  takes it with 2 mm to spare.
 
 **Measurement.**
 
@@ -368,8 +371,8 @@ Basis:
 Basis (estimate): 1 mm is the gap between the 15 mm keep-out and the 14 mm radius where the large returns begin
 (`ftctl/backref.py`). 3 mm is where the back-reflection study's geometry starts to change.
 
-**ftctl.** `burned_grid_layer(cfg)` builds the crosses, with the keep-out's left out, and checks them with
-`backref.check_layer`; `burned_grid_layer(cfg, n=8, orientation=False)` is the check grid. `grid_verdict(commanded,
+**ftctl.** `burned_grid_layer(cfg)` builds the crosses, with the keep-out's left out, and checks them against S2's
+field and `backref.check_layer`; `burned_grid_layer(cfg, n=8, orientation=False)` is the check grid. `grid_verdict(commanded,
 measured)` scores the check grid with a rigid fit. `lens_axis_action(measured_xy)` picks the row of the table.
 
 ## 8. The drift that fails a build (6.0044)
