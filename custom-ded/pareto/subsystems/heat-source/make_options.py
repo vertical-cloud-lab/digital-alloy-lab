@@ -179,7 +179,7 @@ def main():
                     "a search snippet shows a used IPG YLS-1000-S2T-TR at $9,500 (https://igam.com/product/"
                     "ipg-photonics-yls-1000-s2t-tr-ytterbium-laser-system-used/, Cloudflare 403 to the runner and "
                     "the lab Pi); a new YLR-1000-U-K is row H-IPG1000NEW"),
-        notes=ft["H-IPG1000"]["notes"] + " IPG gives 200-240 V and generic back-reflection protection.",
+        notes=ft["H-IPG1000"]["notes"] + " IPG gives 200-240 V and generic back-reflection protection. Web search 2026-12-17 05:08 UTC: a 2019 YLR-1000-X source asked $5,525 (was $6,500) with emission unconfirmed (eBay item 365891439878); a 2011 YLR-1000-MM-WC cutting system $10,000 (igam, sold).",
         fm_extra={"entity_list": False, "supply_v": "200-240", "back_reflection": "generic protection claimed"})
 
     upd("H-BLUE500",
