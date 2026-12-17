@@ -1,12 +1,12 @@
 # Script: back reflection on FT-1 (issue 451)
 
-24 scenes, 1502 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
+24 scenes, 1583 words. Written by [`scenes.py`](scenes.py); every number comes from [`desktop-lpbf/analysis/optics/back-reflection/`](../../analysis/optics/back-reflection/README.md) and is simulated or an estimate.
 
 ## Why aluminum is the problem
 
 **1. Back reflection on FT-1** (`intro`, visual `hero`)
 
-This is for the team building FT-1. Aluminum reflects most of our laser's light, and some of it can come straight back into the laser. Here's why, which mistakes make it dangerous, and what we do about it. Every number is from the simulations in issue 451: simulated or estimated, none measured yet.
+This is for the team building FT-1. Aluminum reflects most of our laser's light, and some of it can come straight back into the laser. Here's why, which mistakes make it dangerous, and what we do about it. Every number is from the two studies in issue 451. Ours are simulated or estimated: none is measured yet.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md`
 
@@ -32,19 +32,19 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.3, §2, §3
 
 **5. A fraction of a degree decides it** (`tilt`, visual `anim:tilt`)
 
-Geometry decides how much gets in. On the lens axis, a level polished plate puts 341 watts into the fiber core. Tilt it a quarter of a degree: 156. Half a degree: about 15. One degree: a milliwatt. The light doesn't vanish, though. It moves into the cladding, then onto the collimator housing, and only past about 2 degrees does it miss the scan mirrors.
+Geometry decides how much gets in. In the simple model, a level polished plate on the lens axis puts 341 watts into the fiber core. Tilt it a quarter of a degree: 156. Half a degree: about 15. One degree: a milliwatt. The light doesn't vanish, though. It moves into the cladding, then onto the collimator housing, and only past about 2 degrees does it miss the scan mirrors.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, §10.2`; `desktop-lpbf/analysis/optics/back-reflection/out/returns.json (checks)`
 
 **6. The center of the field is the worst place** (`center`, visual `center`)
 
-Our lens isn't telecentric. Away from its axis, the beam lands leaning outward, so a flat mirror sends the light back beside the path. Only near the axis does it come straight down. So FT-1's lens axis sits 30 millimeters in front of the plate, with a 15 millimeter keep-out. On the axis, a polished plate returns 276 watts into the core. Over the blanks, a quarter of a watt.
+Our lens isn't telecentric. Away from its axis, the beam lands leaning outward, so a flat mirror sends the light back beside the path. Only near the axis does it come straight down. So FT-1's lens axis sits 30 millimeters toward the front, 13 clear of the plate's edge, and ftctl scans nothing within 15 millimeters of it. Traced through the window and cover slide, a polished plate on the axis returns 276 watts into the core. Over the blanks, a quarter of a watt.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §1.2, §10.3`; `desktop-lpbf/analysis/optics/back-reflection/out/core_maps.npz`; `desktop-lpbf/analysis/optics/back-reflection/out/returns.json`
 
 **7. Blasted beats polished, and machined is worst** (`finish`, visual `maps_finish`)
 
-Finish matters as much. A machined plate is the worst solid surface here. Its tool marks fan the light out like a grating, and part of the fan hits the fiber: 4 watts into the core, and 22 in one percent of spots. A glass-bead-blasted plate scatters it over the hemisphere: 5 hundredths of a watt. Powder: 2 hundredths.
+Finish matters as much. A machined plate is the worst solid surface here. Its tool marks fan the light out like a grating, and part of the fan hits the fiber: 4 to 6 watts into the core, and 22 in one percent of spots. A glass-bead-blasted plate scatters it over the hemisphere: 5 hundredths of a watt. Powder: 2 hundredths.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.3`; `desktop-lpbf/analysis/optics/back-reflection/out/design.json (plate_mean, plate_burst)`
 
@@ -52,7 +52,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.3`; `deskt
 
 **8. The melt pool is a mirror on any plate** (`pool`, visual `anim:pool`)
 
-Blasting leaves one mirror: the melt pool. The beam rides the pool's front wall, which leans back against the direction of travel. Away from the axis, our beam arrives leaning outward. If the hatch runs outward, the wall's lean cancels the beam's, and the wall faces straight back up the beam path: up to 29 watts into the core. Hatched toward the axis, it's 4.
+Blasting leaves one mirror: the melt pool. The beam rides the pool's front wall, which leans, facing back against the direction of travel. Away from the axis, our beam arrives leaning outward. If the hatch runs outward, the wall's lean cancels the beam's, and the wall faces straight back up the beam path: up to 29 watts into the core. Hatched toward the axis, it's 4.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.4`; `desktop-lpbf/analysis/optics/back-reflection/out/pool_direction.json`
 
@@ -70,7 +70,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.4`; `deskt
 
 **11. Never park the beam** (`keyhole`, visual `anim:keyhole`)
 
-The worst thing you can do is park the beam. A parked beam digs a symmetric keyhole, and a smooth, symmetric keyhole is a perfect cat's eye: 150 watts into the core. Once the beam moves and the keyhole leans, it's half a watt or less. So ftctl refuses marks slower than 100 millimeters per second, an estimated floor. No spot welds, no dwells.
+On a level plate, the worst thing you can do is park the beam. A parked beam digs a symmetric keyhole, and a smooth, symmetric keyhole is a perfect cat's eye: 150 watts into the core. Once the beam moves and the keyhole leans, it's about half a watt at most. So ftctl refuses marks slower than 100 millimeters per second, an estimated floor. No spot welds, no dwells.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.4, §10.8 rank 1`; `desktop-lpbf/analysis/optics/back-reflection/out/pool.json`
 
@@ -96,7 +96,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.4, §10.8`
 
 **15. Trap 4: a plate with a sheen** (`skim`, visual `skim`)
 
-Trap four: a plate skimmed and not blasted again, or blasted so lightly it keeps a sheen. Either can send bursts of up to 22 watts into the core. The drawings ask for an even matte face, about 1.5 to 3 microns Ra, with no facing marks. If you can see a lamp in it, blast it again.
+Trap four: a plate skimmed and not blasted again, or blasted so lightly it keeps a sheen. A skimmed plate can send bursts of up to 22 watts into the core; a light blast with a sheen, up to about 10. The drawings ask for an even matte face, about 1.5 to 3 microns Ra, with no facing marks. If you can see a lamp in it, blast it again.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.3, §5.4`; `desktop-lpbf/analysis/optics/back-reflection/out/sensitivity.json`; `desktop-lpbf/analysis/optics/back-reflection/out/design.json (plate_burst)`
 
@@ -116,7 +116,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.6`; `deskt
 
 **18. Parts to keep an eye on** (`parts`, visual `parts`)
 
-The window's O-rings sit in a ring that absorbs a few watts at most, far below their 204 degree limit. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor samples from outside the box. Keep printed parts out of the box. And it all ends up as heat: up to 95 watts more over a layer, enough to bring the box air near ftctl's 45 degree hold.
+The window's O-rings sit in a clamp ring that absorbs up to about 4 watts while lasing; their limit is 204 degrees Celsius. Keep the camera's filter in: it blocks our wavelength. The oxygen sensor samples from outside the box. Keep printed parts out of the box. And it all ends up as heat: up to 95 watts more over a layer. As an upper bound, that brings the box air to 44 degrees Celsius, near ftctl's 45 degree hold.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.5, §10.7`; `desktop-lpbf/analysis/optics/back-reflection/out/thermal.json`
 
@@ -124,13 +124,13 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.5, §10.7`
 
 **19. Already in ftctl and the design** (`made`, visual `made`)
 
-Already done: ftctl refuses slow marks, which removes the parked keyhole: 150 watts down to 29. It hatches toward the axis: 29 down to 4. It keeps 15 millimeters clear of the lens axis, and won't arm if the laser's back-reflection bit, status bit 3, is set. The substrates are drawn blasted, ladder plates lean away, the tube is bare, and the slide is V-coated.
+Already done: ftctl refuses slow marks, which removes the parked keyhole: 150 watts down to 29. It hatches toward the axis: the pool's 29 down to 4. It keeps 15 millimeters clear of the lens axis, and won't arm if the laser's back-reflection bit, status bit 3, is set. The substrates are drawn blasted, the tube is bare, the ladder rule is in the procedure, and the plan calls for a V-coated slide.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.8 ranks 1-8`; `desktop-lpbf/analysis/optics/back-reflection/out/design.json (steps)`
 
 **20. Proposed: tilt the head 1°, about the bed** (`tilt1`, visual `tilt1`)
 
-Proposed: a one-degree head tilt, turned about the bed: a shim, and the head moved back 6 millimeters. With the V-coated slide, the pool's worst drops from 4.65 watts into the core to 1.3, and the cladding from 18 to 9. Check the sign before any power: with one galvo command held over the plate, mark the guide beam on a card on the plate and 50 millimeters up. Tilted the right way, the offset between the marks grows by 0.87 millimeters.
+Proposed: a one-degree head tilt, turned about the bed: a shim, and the head moved back 6 millimeters. With the V-coated slide, the pool's worst drops from 4.65 watts into the core to 1.3, and the cladding from 18 to 9. Check the sign before any power: with one galvo command held over the plate, mark the guide beam on a card on the plate and 50 millimeters up, with the head level and then tilted. Tilted the right way, the offset between the marks grows by 0.87 millimeters. If it shrinks, the sign is wrong.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.8 rank 9, §10.9`; `desktop-lpbf/analysis/optics/back-reflection/out/design.json`
 
@@ -142,7 +142,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.7, §10.8 
 
 **22. What's left: a few watts from the melt pool** (`worst`, visual `worst`)
 
-With everything done, including the V-coated slide, which lets 13.5 percent more light back, the worst left is the melt pool: 4.65 watts into the core and 18 into the cladding, up to 23 if it ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted plate and powder each give under a watt. Are a few watts safe? No maker says. That's the question for IPG.
+With everything done, including the V-coated slide, which lets 13.5 percent more light back, the worst left is the melt pool: 4.65 watts into the core and 18 into the cladding, up to 23 if it ripples. With the one-degree tilt, 1.3 and 9. A moving keyhole, a blasted plate and powder each put under a watt into the core. Are a few watts safe? No maker says. That's the question for IPG.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.9`
 
@@ -150,7 +150,7 @@ Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §10.9`
 
 **23. Checklist** (`checklist`, visual `checklist`)
 
-The checklist. Before first light: get IPG's answer. Read the laser's status at every power-up, and never arm with bit 3 set. Measure the lens's telecentricity with 50 watt marks at two heights. Start with 50 watt lines on a blasted plate. Check any head tilt's sign and pivot with the guide beam. Every build: a matte, blasted plate, powder for first layers, every mark through ftctl, and ladder plates leaning away. If bit 3 trips, stop and find out why.
+The checklist. At startup: ask IPG, with the serial number. Read the laser's status word at every power-up, and never arm with bit 3 set. Measure the lens's telecentricity with 50 watt marks at two heights. Start with 50 watt lines on a blasted plate. Check any head tilt's sign and pivot with the guide beam. Every build: a matte, blasted plate, powder for first layers, every mark through ftctl, and ladder plates leaning away. If bit 3 trips, stop and find out why.
 
 Sources: `desktop-lpbf/analysis/optics/back-reflection/README.md §5.5, §5.6, §10.8, §10.9`
 

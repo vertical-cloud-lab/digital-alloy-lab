@@ -27,14 +27,30 @@ OUT = HERE / "out"
 MAXLINE, MAXCUE = 42, 84            # two lines of at most 42 characters
 
 
+UNIT = r"(?:watts?|W|millimeters?|mm|degrees?|percent|microns?|kelvin|K|nanometers?|nm|°)"
+
+
+def glued(p: str) -> set[int]:
+    """Indices of spaces a cue or line must not break at: inside a range ("309 to 357") or between a number and its
+    unit ("400 watts")."""
+    keep = set()
+    for m in re.finditer(r"\d[\d,.]*(\s+)(?:to|and|or)(\s+)\d", p):
+        keep |= {m.start(1), m.start(2)}
+    for m in re.finditer(r"\d[\d,.]*(\s+)" + UNIT + r"\b", p):
+        keep.add(m.start(1))
+    return keep
+
+
 def split_once(p: str) -> list[str]:
     """Split a too-long clause in two, nearest its middle: at punctuation if there is any in its middle 60 %, else
-    before a conjunction, else at a space."""
+    before a conjunction, else at a space; never inside a number range or between a number and its unit."""
     mid, lo, hi = len(p) / 2, 0.2 * len(p), 0.8 * len(p)
+    keep = glued(p)
     punct = [m.end() for m in re.finditer(r"[,;:—]\s", p)]
     conj = [m.start() + 1 for m in re.finditer(
-        r"\s(?:and|but|so|or|which|because|while|then|only|unless|until|when|with|from|into|onto)\s", p)]
-    spaces = [m.start() + 1 for m in re.finditer(r"\s", p)]
+        r"\s(?:and|but|so|or|which|because|while|then|only|unless|until|when|with|from|into|onto)\s", p)
+        if m.start() not in keep]
+    spaces = [m.start() + 1 for m in re.finditer(r"\s", p) if m.start() not in keep]
     for cands in ([c for c in punct if lo <= c <= hi], [c for c in conj if lo <= c <= hi], spaces):
         if cands:
             c = min(cands, key=lambda c: abs(c - mid))
@@ -46,7 +62,9 @@ def wrap(cue: str) -> str | None:
     """Two balanced lines of at most MAXLINE characters, or None if the cue doesn't fit."""
     if len(cue) <= MAXLINE:
         return cue
-    ok = [m.start() for m in re.finditer(r" ", cue) if m.start() <= MAXLINE and len(cue) - m.start() - 1 <= MAXLINE]
+    keep = glued(cue)
+    ok = [m.start() for m in re.finditer(r" ", cue)
+          if m.start() <= MAXLINE and len(cue) - m.start() - 1 <= MAXLINE and m.start() not in keep]
     if not ok:
         return None
     i = min(ok, key=lambda i: abs(i - len(cue) / 2))

@@ -123,7 +123,7 @@ def s_hero(path):
 
 
 def s_reflectance(path):
-    fig = L.new("At 1,070 nm, aluminum is a mirror", "The model's inputs · README §1.1")
+    fig = L.new("At 1,070 nm, aluminum is a mirror", "Published values and estimates · README §1.1, §10.4")
     ax = L.plain(fig.add_axes([0.27, 0.22, 0.36, 0.58]))
     rows = [  # label, low, high, central, kind, note
         ("Polished plate", 0.85, 0.94, 0.90, "mirror", "mirror"),
@@ -155,7 +155,8 @@ def s_reflectance(path):
 
 
 def s_fiber_end(path):
-    fig = L.new("What breaks is the laser, not the mirrors", "README §1.3, §2, §3, §10.7")
+    fig = L.new("What breaks is the laser, not the mirrors",
+                "Simulated and published values · README §1.3, §2, §3, §10.7")
     ax = L.off(fig.add_axes([0.02, 0.30, 0.58, 0.52]))
     ax.set_xlim(-10, 110)
     ax.set_ylim(-34, 34)
@@ -177,7 +178,7 @@ def s_fiber_end(path):
                 arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=3.5, connectionstyle="arc3,rad=0"))
     ax.annotate("", xy=(86.5, -14), xytext=(108, -14), arrowprops=dict(arrowstyle="-|>", color=INK, lw=3.5))
     rows = [(BLUE, "In the core: back into the laser"), (ORANGE, "In the cladding: stripped off as heat"),
-            (INK, "Missed: heats the collimator's housing")]
+            (INK, "Missed: heats the collimator housing")]
     y = 0.255
     for c, t in rows:
         fig.patches.append(Rectangle((0.045, y - 0.012), 0.03, 0.024, transform=fig.transFigure, fc=c, ec="none"))
@@ -200,7 +201,8 @@ def s_fiber_end(path):
 # ---------------------------------------------------------------------------------------------------------------
 def s_center(path):
     import beamline as B
-    fig = L.new("The center of the field is the worst place", "Simulated · 400 W · polished plate · README §10.3")
+    fig = L.new("The center of the field is the worst place",
+                "Simulated · 400 W · polished plate, full trace · README §10.3")
     # left: side view (y, z) with the real chief rays at k 0.72, the bottom 125 mm to scale
     ax = L.off(fig.add_axes([0.03, 0.12, 0.40, 0.70]))
     cfg = B.Config(k2=0.72)
@@ -226,17 +228,18 @@ def s_center(path):
     ax.set_xlim(-75, 62)
     ax.set_ylim(-24, ztop + 18)
     ax.set_aspect("equal")
-    fig.text(0.30, 0.72, "beam", fontsize=L.SMALL, color=INK, va="center")
-    fig.text(0.30, 0.665, "flat mirror's\nreturn", fontsize=L.SMALL, color=INK, va="top", linespacing=1.1)
-    fig.patches.append(Rectangle((0.282, 0.712), 0.014, 0.016, transform=fig.transFigure, fc=ORANGE, ec="none"))
-    fig.patches.append(Rectangle((0.282, 0.637), 0.014, 0.016, transform=fig.transFigure, fc=BLUE, ec="none"))
+    fig.text(0.329, 0.815, "beam", fontsize=L.SMALL, color=INK, va="center")
+    fig.text(0.429, 0.815, "flat mirror's return", fontsize=L.SMALL, color=INK, va="center")
+    fig.lines.append(plt.Line2D([0.300, 0.322], [0.815, 0.815], transform=fig.transFigure, color=ORANGE, lw=3))
+    fig.lines.append(plt.Line2D([0.400, 0.422], [0.815, 0.815], transform=fig.transFigure, color=BLUE, lw=2.5,
+                                ls=(0, (3, 2))))
     # right: the polished plate's core map
     ax2 = fig.add_axes([0.47, 0.14, 0.40, 0.62])
     norm = LogNorm(1e-3, 400)
     im, wb, wmax = core_map(ax2, "polished", norm)
     ax2.text(20, -38, "276 W on\nthe lens axis", fontsize=L.SMALL, color=INK, ha="left", va="center",
              linespacing=1.1)
-    ax2.text(0, 38, f"≤ {L.fmt_w(wb)} W over the blanks", ha="center", va="bottom", fontsize=L.BODY, color=INK)
+    ax2.text(-60, 38, f"≤ {L.fmt_w(wb)} W over the blanks", ha="left", va="bottom", fontsize=L.BODY, color=INK)
     ax2.text(-58, -38, "15 mm\nkeep-out", ha="left", va="center", fontsize=L.SMALL, color=INK, linespacing=1.1)
     cax = fig.add_axes([0.90, 0.22, 0.012, 0.44])
     cb = fig.colorbar(im, cax=cax, ticks=[1e-3, 1, 100])
@@ -247,7 +250,8 @@ def s_center(path):
 
 
 def s_maps_finish(path):
-    fig = L.new("Blasted beats polished, and machined is worst", "Simulated · 400 W · into the core · README §10.3")
+    fig = L.new("Blasted beats polished, and machined is worst",
+                "Simulated · into the core · surfaces are estimates · README §10.3")
     norm = LogNorm(1e-3, 400)
     d = J("design.json")
     burst = d["plate_burst"]
@@ -469,15 +473,15 @@ def s_ghost(path):
     fig.text(x0, 0.56, f"{vco['P_W']:.2f} W, up to {vco['worst_Wcm2'] / 1e3:.0f} kW/cm²", fontsize=L.SMALL,
              color=INK)
     fig.text(x0, 0.44, "If parked (uncoated slide)", fontsize=L.BODY, weight="semibold", color=INK)
-    fig.text(x0, 0.38, f"black anodize  +{anod['parked_dT_K']:.0f} K", fontsize=L.SMALL, color=INK)
-    fig.text(x0, 0.33, f"bare aluminum  +{bare['parked_dT_K']:.0f} K", fontsize=L.SMALL, color=INK)
+    fig.text(x0, 0.38, f"black anodize  +{round(anod['parked_dT_K'], -1):.0f} K", fontsize=L.SMALL, color=INK)
+    fig.text(x0, 0.33, f"bare aluminum  +{round(bare['parked_dT_K'], -1):.0f} K", fontsize=L.SMALL, color=INK)
     fig.text(x0, 0.20, "Tilting the glass moves the ghost;\nit doesn't dim it.", fontsize=L.SMALL, color=INK,
              linespacing=1.25)
     return L.save(fig, path)
 
 
 def s_parts(path):
-    fig = L.new("Parts to keep an eye on", "Estimates · README §10.5, §10.7")
+    fig = L.new("Parts to keep an eye on", "Simulated and estimated · README §10.5, §10.7")
     img = still("parts.png")
     an = anchors("parts_anchors.json")
     if img is not None:
@@ -505,20 +509,23 @@ def s_made(path):
     d = J("design.json")
     base = d["baseline"]
     steps = d["steps"]
-    rows = [("As drawn", base["worst_core_W"], base["worst_cladding_W"], "parked keyhole"),
+    rows = [("Before the changes", base["worst_core_W"], base["worst_cladding_W"], "parked keyhole"),
             ("+ speed floor", steps[0]["worst_core_W"], steps[0]["worst_cladding_W"], "melt pool"),
-            ("+ hatch rule", steps[1]["worst_core_W"], steps[1]["worst_cladding_W"], "machined-plate bursts"),
+            ("+ hatch rule", steps[1]["worst_core_W"], steps[1]["worst_cladding_W"], "machined plate"),
             ("+ blasted plates", steps[2]["worst_core_W"], steps[2]["worst_cladding_W"], "melt pool"),
             ("+ V-coated slide", steps[3]["worst_core_W"], steps[3]["worst_cladding_W"], "melt pool")]
     fig = L.new("Already in ftctl and the design", "Simulated · 400 W · worst over the blanks · README §10.8")
-    ax = L.plain(fig.add_axes([0.27, 0.18, 0.44, 0.60]))
+    ax = L.plain(fig.add_axes([0.30, 0.18, 0.41, 0.60]))
     y = np.arange(len(rows))[::-1] * 1.0
     for yi, (lab, core, clad, why) in zip(y, rows):
         ax.barh(yi + 0.19, core, height=0.34, color=BLUE, edgecolor="white", linewidth=2)
         ax.barh(yi - 0.19, clad, height=0.34, color=ORANGE, edgecolor="white", linewidth=2)
-        ax.text(-0.03, yi, lab, ha="right", va="center", fontsize=L.SMALL, color=INK,
+        ax.text(-0.03, yi + 0.19, lab, ha="right", va="center", fontsize=L.SMALL, color=INK,
                 transform=ax.get_yaxis_transform())
-        ax.text(core * 1.15, yi + 0.21, f"{L.fmt_w(core)} W", va="center", fontsize=L.SMALL, color=INK)
+        ax.text(-0.03, yi - 0.22, f"worst: {why}", ha="right", va="center", fontsize=L.SMALL, color=INK2,
+                transform=ax.get_yaxis_transform())
+        cw = f"{core:.3g}" if 1 <= core < 10 else L.fmt_w(core)
+        ax.text(core * 1.15, yi + 0.21, f"{cw} W", va="center", fontsize=L.SMALL, color=INK)
         ax.text(clad * 1.15, yi - 0.21, f"{L.fmt_w(clad)} W", va="center", fontsize=L.SMALL, color=INK)
     ax.set_xscale("log")
     ax.set_xlim(0.3, 400)
@@ -527,13 +534,15 @@ def s_made(path):
     ax.set_xticklabels(["1 W", "10 W", "100 W"])
     ax.spines["left"].set_visible(False)
     ax.set_ylim(-0.6, len(rows) - 0.4)
-    fig.text(0.30, 0.81, "into the core", fontsize=L.SMALL, color=INK, va="center")
-    fig.text(0.50, 0.81, "into the cladding", fontsize=L.SMALL, color=INK, va="center")
-    fig.patches.append(Rectangle((0.282, 0.80), 0.012, 0.022, transform=fig.transFigure, fc=BLUE, ec="none"))
-    fig.patches.append(Rectangle((0.482, 0.80), 0.012, 0.022, transform=fig.transFigure, fc=ORANGE, ec="none"))
-    fig.text(0.78, 0.74, "Also made", fontsize=L.SMALL, weight="semibold", color=INK, va="top")
-    fig.text(0.78, 0.68, "15 mm keep-out\nbit 3 checked\nbefore arming\nladders lean away\nbare beam tube",
-             fontsize=L.SMALL, color=INK, va="top", linespacing=1.3)
+    fig.text(0.33, 0.81, "into the core", fontsize=L.SMALL, color=INK, va="center")
+    fig.text(0.53, 0.81, "into the cladding", fontsize=L.SMALL, color=INK, va="center")
+    fig.patches.append(Rectangle((0.312, 0.80), 0.012, 0.022, transform=fig.transFigure, fc=BLUE, ec="none"))
+    fig.patches.append(Rectangle((0.512, 0.80), 0.012, 0.022, transform=fig.transFigure, fc=ORANGE, ec="none"))
+    fig.text(0.78, 0.74, "Also done", fontsize=L.SMALL, weight="semibold", color=INK, va="top")
+    fig.text(0.78, 0.68, "15 mm keep-out\nbit 3 checked\nbefore arming\nbare beam tube", fontsize=L.SMALL,
+             color=INK, va="top", linespacing=1.3)
+    fig.text(0.78, 0.36, "In the procedure", fontsize=L.SMALL, weight="semibold", color=INK, va="top")
+    fig.text(0.78, 0.30, "ladder plates\nlean away", fontsize=L.SMALL, color=INK, va="top", linespacing=1.3)
     return L.save(fig, path)
 
 
@@ -555,7 +564,7 @@ def s_tilt1(path):
     fig.text(0.05, 0.36, "A shim, plus the head\nmoved 6 mm back,\naway from the plate", fontsize=L.BODY,
              color=INK, va="top", linespacing=1.25)
     # right: the guide-beam sign check
-    ax = L.off(fig.add_axes([0.42, 0.08, 0.54, 0.58]))
+    ax = L.off(fig.add_axes([0.44, 0.06, 0.50, 0.52]))
     ax.set_xlim(-60, 75)
     ax.set_ylim(-12, 95)
     ax.set_aspect("equal")
@@ -573,16 +582,19 @@ def s_tilt1(path):
         ax.plot([x_plate - math.tan(lean) * 90, x_plate], [90, 0], color=c, lw=3, ls=ls)
         ax.plot([xc], [50.5], "o", ms=11, color=c, mec="white", mew=1.5, zorder=5)
     ax.plot([22], [0], "o", ms=11, color=INK, mec="white", mew=1.5, zorder=5)
+    ax.text(13.5, 80, "level", fontsize=L.SMALL, color=INK, va="center", ha="left")
+    ax.text(11, 25, "tilted", fontsize=L.SMALL, color=INK, va="center", ha="right")
     ax.text(30, 4, "mark on the plate", fontsize=L.SMALL, color=INK, va="bottom")
     ax.text(-58, 92, "angles\nexaggerated", fontsize=L.SMALL, color=INK2, va="top", linespacing=1.1)
-    fig.text(0.44, 0.80, "Right way: the offset between the two\nmarks grows by 0.87 mm. Shrinks: wrong sign.",
-             fontsize=L.SMALL, color=INK, va="top", linespacing=1.25)
+    fig.text(0.44, 0.80, "Mark with the head level, then tilted.\nRight way: the offset grows by 0.87 mm.\n"
+             "Shrinks: wrong sign.", fontsize=L.SMALL, color=INK, va="top", linespacing=1.25)
     return L.save(fig, path)
 
 
 def s_watch(path):
     ring = J("ring.json")
-    fig = L.new("Proposed: catch what's left, and ask IPG", "Simulated · costs are estimates · README §10.8")
+    fig = L.new("Proposed: catch what's left, and ask IPG",
+                "Simulated · costs are estimates · README §10.7, §10.8")
     img = still("inputblock.png")
     an = anchors("inputblock_anchors.json")
     if img is not None:
@@ -636,13 +648,13 @@ def s_worst(path):
 # ---------------------------------------------------------------------------------------------------------------
 def s_checklist(path):
     fig = L.new("Checklist", "From README §5.5, §5.6 and §10.8")
-    left = ["Ask IPG, with the serial number", "Read STA at power-up; bit 3 off",
-            "Measure k: 50 W marks, 2 heights", "First light: 50 W lines, blasted",
+    left = ["Ask IPG, with the serial number", "Status at power-up: bit 3 off",
+            "Telecentricity: 50 W, 2 heights", "First light: 50 W lines, blasted",
             "Head tilt: sign and pivot checks"]
     right = ["Matte blasted plate, no sheen", "First layers on powder", "Every mark through ftctl",
              "Ladder plates lean away", "Camera filter in", "No printed parts in the box",
              "Bit 3 trips: stop, find out why"]
-    fig.text(0.05, 0.80, "Before first light", fontsize=L.BODY, weight="semibold", color=INK, va="top")
+    fig.text(0.05, 0.80, "At startup", fontsize=L.BODY, weight="semibold", color=INK, va="top")
     fig.text(0.53, 0.80, "Every build", fontsize=L.BODY, weight="semibold", color=INK, va="top")
     for x, items in ((0.05, left), (0.53, right)):
         y = 0.70

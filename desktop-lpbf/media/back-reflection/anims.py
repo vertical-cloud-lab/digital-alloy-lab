@@ -227,7 +227,7 @@ def a_tilt(path):
     Yd = {k: np.interp(xs, deg, Y[k]) for k in Y}
 
     fig = L.new("A fraction of a degree decides it",
-                "Simulated · polished plate on the lens axis · README §1.2")
+                "Simulated · simple model · polished, on the axis · README §1.2, §10.2")
     fig.text(0.042, 0.775, "Plate tilt", fontsize=L.SMALL, color=INK2, va="center")
     t_deg = fig.text(0.042, 0.69, "", fontsize=60, weight="semibold", color=INK, va="center")
     fig.text(0.042, 0.585, "Where the 342 W go", fontsize=L.SMALL, color=INK2, va="center")
@@ -298,7 +298,7 @@ POOL_D, POOL_U0, POOL_AF, POOL_AB = 0.65, 0.2, 1.5, 3.0     # depth, bottom, fro
 
 
 def pool_profile(y, s):
-    """Free surface z(y) of a pool travelling toward s (+1: +y, outward; -1: toward the axis). Schematic: a long
+    """Free surface z(y) of a pool traveling toward s (+1: +y, outward; -1: toward the axis). Schematic: a long
     trailing slope and a straight front wall leaning back by atan(D / (AF - U0)) = 26.6 degrees."""
     u = s * y
     z = np.zeros_like(y)
@@ -323,7 +323,7 @@ def a_pool(path):
     d = J("design.json")
     w_any, w_rule = d["pool_any_direction_W"], d["pool_direction_rule_W"]
     fig = L.new("The melt pool is a mirror on any plate",
-                "Simulated · smooth pool, worst over the blanks · README §10.4")
+                "Simulated · smooth pool, uncoated slide · README §10.4")
     ax = L.off(fig.add_axes([0.03, 0.11, 0.58, 0.72]))
     ax.set_xlim(-3.9, 3.9)
     ax.set_ylim(-1.55, 3.95)
@@ -336,10 +336,10 @@ def a_pool(path):
     lean_max = math.degrees(math.atan(POOL_D / (POOL_AF - POOL_U0)))
     dyn = Dyn()
     T = lambda p, k=0: cue(sid, p, k)  # noqa: E731
-    t_flip = T("hatch", 1) - 0.1
+    t_flip = T("hatch(ed)?", 1) - 0.1
     t_front, t_leans = T("front"), T("leans")
     t_lean0, t_lean1 = T("arrives"), T("outward") + 0.4
-    t_hatch, t_straight = T("hatch"), T("straight")
+    t_hatch, t_straight = T("hatch(ed)?"), T("straight")
     t_r1, t_r2 = T("29"), T("four|4")
 
     def update(t):
@@ -401,10 +401,10 @@ def a_pool(path):
             dyn.add(ax.add_patch(arrow(ax, hp + off, hp + off + r * ln, BLUE, lw=4.5 if straight else 3, ms=20,
                                        z=4)))
         if t >= t_lean1 - 0.2:
-            dyn.add(ax.text(-3.7, 3.25, "beam leans outward", fontsize=L.SMALL, color=INK, va="top"))
+            dyn.add(ax.text(3.7, 3.3, "beam leans outward", fontsize=L.SMALL, color=INK, va="top", ha="right"))
         if straight:
-            dyn.add(ax.text(-3.7, 2.7, "straight back\nup the beam", fontsize=L.SMALL, color=INK, va="top",
-                            linespacing=1.15))
+            dyn.add(ax.text(3.7, 2.75, "straight back\nup the beam", fontsize=L.SMALL, color=INK, va="top",
+                            ha="right", linespacing=1.15))
         a1 = ease(t, t_r1 - 0.1, t_r1 + 0.25)
         if a1 > 0:
             for art in block(fig, 0.66, 0.74, "Hatched outward", f"up to {w_any:.0f} W", a1):
@@ -619,7 +619,7 @@ def a_pivot(path):
     tau = math.radians(1.0 * EX)
     F_K = 254.4 / 0.72                                 # chief rays fan out from F/k above the bed (k 0.72)
     fig = L.new("Trap 3: turn the head about the bed, not its seat",
-                "Simulated · melt pool, hatch rule · README §10.4 · tilt drawn 5× larger")
+                "Simulated · uncoated slide · README §10.4 · tilt drawn 5× larger")
     ax = L.off(fig.add_axes([0.02, 0.09, 0.56, 0.76]))
     ax.set_ylim(-48, 430)
     ax.set_xlim(-205, 245)
@@ -692,7 +692,7 @@ def a_pivot(path):
             dyn.add(ax.plot([71, apex[0] + 6], [268, apex[1] - 4], color=INK, lw=1.2, zorder=7)[0])
         if t >= ts1 - 0.3 and t < tm1 + 0.4:
             a = ease(t, ts1 - 0.3, ts1 + 0.2) * (1 - ease(t, tm1, tm1 + 0.4))
-            dyn.add(ax.text(foot[0] - 12, 18, "axis lands 6 mm\nnearer the plate", fontsize=L.SMALL, color=INK,
+            dyn.add(ax.text(foot[0] - 30, 18, "axis lands 6 mm\nnearer the plate", fontsize=L.SMALL, color=INK,
                             va="bottom", ha="right", alpha=a, linespacing=1.1))
         for (tr, lab, val, y) in ((t_r1, "Turned about the bed", f"{w_bed:.1f} W", 0.76),
                                   (t_r2, "About its seat (a shim alone)", f"{w_seat:.1f} W", 0.52),

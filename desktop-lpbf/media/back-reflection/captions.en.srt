@@ -1,763 +1,804 @@
 1
-00:00:00,400 --> 00:00:03,230
+00:00:00,400 --> 00:00:03,180
 This is for the team building FT-1.
 
 2
-00:00:03,280 --> 00:00:05,790
+00:00:03,230 --> 00:00:05,730
 Aluminum reflects most
 of our laser's light,
 
 3
-00:00:05,840 --> 00:00:08,440
+00:00:05,780 --> 00:00:08,320
 and some of it can come
 straight back into the laser.
 
 4
-00:00:08,490 --> 00:00:12,810
+00:00:08,370 --> 00:00:12,610
 Here's why, which mistakes make it
 dangerous, and what we do about it.
 
 5
-00:00:12,860 --> 00:00:16,320
+00:00:12,660 --> 00:00:16,180
 Every number is from the
-simulations in issue 451:
+two studies in issue 451.
 
 6
-00:00:16,370 --> 00:00:19,950
-simulated or estimated, none measured yet.
+00:00:16,230 --> 00:00:20,483
+Ours are simulated or estimated:
+none is measured yet.
 
 7
-00:00:20,400 --> 00:00:22,210
+00:00:20,933 --> 00:00:22,743
 At our 1,070 nanometers,
 
 8
-00:00:22,260 --> 00:00:27,740
-a polished aluminum plate reflects 85 to
-94 percent of the light, like a mirror.
+00:00:22,793 --> 00:00:24,463
+a polished aluminum plate reflects
 
 9
-00:00:27,790 --> 00:00:31,580
+00:00:24,513 --> 00:00:28,273
+85 to 94 percent of the
+light, like a mirror.
+
+10
+00:00:28,323 --> 00:00:32,113
 The melt pool reflects about
 88 percent, an estimate.
 
-10
-00:00:31,630 --> 00:00:34,920
+11
+00:00:32,163 --> 00:00:35,453
 Powder reflects about half,
 but scatters it everywhere.
 
-11
-00:00:34,970 --> 00:00:37,483
+12
+00:00:35,503 --> 00:00:38,016
 So what matters is where the light goes.
 
-12
-00:00:37,933 --> 00:00:41,323
+13
+00:00:38,467 --> 00:00:41,857
 Here's FT-1's beam path,
 traced in the study's model:
 
-13
-00:00:41,373 --> 00:00:43,203
+14
+00:00:41,907 --> 00:00:43,737
 the collimator, a fold mirror,
 
-14
-00:00:43,253 --> 00:00:48,173
+15
+00:00:43,787 --> 00:00:48,707
 two galvo mirrors, the f-theta lens, the
 window, the cover slide and the plate.
 
-15
-00:00:48,223 --> 00:00:51,183
+16
+00:00:48,757 --> 00:00:51,717
 A lens with a mirror at
 its focus is a cat's eye:
 
-16
-00:00:51,233 --> 00:00:55,603
+17
+00:00:51,767 --> 00:00:56,137
 light that comes back square to the beam
 is focused right back onto the fiber end.
 
-17
-00:00:55,653 --> 00:00:58,163
-A polished plate square
-to the beam sends 309
-
 18
-00:00:58,213 --> 00:01:02,816
-to 357 of our 400 watts
-back into the lens.
+00:00:56,187 --> 00:00:58,217
+A polished plate square to the beam sends
 
 19
-00:01:03,267 --> 00:01:05,737
+00:00:58,267 --> 00:01:03,350
+309 to 357 of our 400 watts
+back into the lens.
+
+20
+00:01:03,800 --> 00:01:06,270
 Light in the core runs
 back into the laser.
 
-20
-00:01:05,787 --> 00:01:08,367
+21
+00:01:06,320 --> 00:01:08,900
 Light in the cladding must
 be stripped off as heat,
 
-21
-00:01:08,417 --> 00:01:11,737
+22
+00:01:08,950 --> 00:01:12,270
 which is how older lasers
 burned their polymer parts.
 
-22
-00:01:11,787 --> 00:01:14,827
+23
+00:01:12,320 --> 00:01:15,360
 Light that misses lands on
 the collimator housing.
 
-23
-00:01:14,877 --> 00:01:16,867
+24
+00:01:15,410 --> 00:01:17,400
 No maker publishes a limit.
 
-24
-00:01:16,917 --> 00:01:18,817
+25
+00:01:17,450 --> 00:01:19,350
 The scan mirrors are fine:
 
-25
-00:01:18,867 --> 00:01:23,017
+26
+00:01:19,400 --> 00:01:23,550
 a full return is under a thousandth
 of what good coatings survive.
 
-26
-00:01:23,467 --> 00:01:25,917
+27
+00:01:24,000 --> 00:01:26,400
 Geometry decides how much gets in.
 
-27
-00:01:25,967 --> 00:01:31,197
-On the lens axis, a level polished plate
-puts 341 watts into the fiber core.
-
 28
-00:01:31,247 --> 00:01:33,267
-Tilt it a quarter of a degree: 156.
+00:01:26,450 --> 00:01:27,290
+In the simple model,
 
 29
-00:01:34,337 --> 00:01:36,347
-Half a degree: about 15.
+00:01:27,340 --> 00:01:32,480
+a level polished plate on the lens axis
+puts 341 watts into the fiber core.
 
 30
-00:01:36,397 --> 00:01:38,237
-One degree: a milliwatt.
+00:01:32,530 --> 00:01:34,480
+Tilt it a quarter of a degree: 156.
 
 31
-00:01:38,287 --> 00:01:39,967
-The light doesn't vanish, though.
+00:01:35,550 --> 00:01:37,540
+Half a degree: about 15.
 
 32
-00:01:40,017 --> 00:01:42,997
+00:01:37,590 --> 00:01:39,300
+One degree: a milliwatt.
+
+33
+00:01:39,350 --> 00:01:41,020
+The light doesn't vanish, though.
+
+34
+00:01:41,070 --> 00:01:44,090
 It moves into the cladding, then
 onto the collimator housing,
 
-33
-00:01:43,047 --> 00:01:46,784
+35
+00:01:44,140 --> 00:01:47,783
 and only past about 2 degrees
 does it miss the scan mirrors.
 
-34
-00:01:47,233 --> 00:01:49,003
+36
+00:01:48,233 --> 00:01:50,243
 Our lens isn't telecentric.
 
-35
-00:01:49,053 --> 00:01:51,853
+37
+00:01:50,293 --> 00:01:53,403
 Away from its axis, the
 beam lands leaning outward,
 
-36
-00:01:51,903 --> 00:01:54,893
+38
+00:01:53,453 --> 00:01:56,683
 so a flat mirror sends the
 light back beside the path.
 
-37
-00:01:54,943 --> 00:01:57,453
+39
+00:01:56,733 --> 00:01:59,333
 Only near the axis does
 it come straight down.
 
-38
-00:01:57,503 --> 00:02:01,123
-So FT-1's lens axis sits 30
-millimeters in front of the plate,
-
-39
-00:02:01,173 --> 00:02:03,263
-with a 15 millimeter keep-out.
-
 40
-00:02:03,313 --> 00:02:08,343
-On the axis, a polished plate
-returns 276 watts into the core.
+00:01:59,383 --> 00:02:03,293
+So FT-1's lens axis sits
+30 millimeters toward the front,
 
 41
-00:02:08,393 --> 00:02:10,916
-Over the blanks, a quarter of a watt.
+00:02:03,343 --> 00:02:09,193
+13 clear of the plate's edge, and ftctl
+scans nothing within 15 millimeters of it.
 
 42
-00:02:11,367 --> 00:02:13,037
-Finish matters as much.
+00:02:09,243 --> 00:02:11,553
+Traced through the window and cover slide,
 
 43
-00:02:13,087 --> 00:02:16,037
+00:02:11,603 --> 00:02:16,023
+a polished plate on the axis
+returns 276 watts into the core.
+
+44
+00:02:16,073 --> 00:02:19,583
+Over the blanks, a quarter of a watt.
+
+45
+00:02:20,033 --> 00:02:21,673
+Finish matters as much.
+
+46
+00:02:21,723 --> 00:02:24,683
 A machined plate is the
 worst solid surface here.
 
-44
-00:02:16,087 --> 00:02:18,697
+47
+00:02:24,733 --> 00:02:27,363
 Its tool marks fan the
 light out like a grating,
 
-45
-00:02:18,747 --> 00:02:20,657
+48
+00:02:27,413 --> 00:02:29,323
 and part of the fan hits the fiber:
 
-46
-00:02:20,707 --> 00:02:24,737
-4 watts into the core, and
+49
+00:02:29,373 --> 00:02:33,753
+4 to 6 watts into the core, and
 22 in one percent of spots.
 
-47
-00:02:24,787 --> 00:02:27,967
+50
+00:02:33,803 --> 00:02:36,993
 A glass-bead-blasted plate
 scatters it over the hemisphere:
 
-48
-00:02:28,017 --> 00:02:29,647
+51
+00:02:37,043 --> 00:02:38,663
 5 hundredths of a watt.
 
-49
-00:02:29,697 --> 00:02:31,617
+52
+00:02:38,713 --> 00:02:40,650
 Powder: 2 hundredths.
 
-50
-00:02:32,067 --> 00:02:34,657
+53
+00:02:41,100 --> 00:02:43,670
 Blasting leaves one mirror: the melt pool.
 
-51
-00:02:34,707 --> 00:02:36,707
-The beam rides the pool's front wall,
+54
+00:02:43,720 --> 00:02:46,360
+The beam rides the pool's
+front wall, which leans,
 
-52
-00:02:36,757 --> 00:02:39,387
-which leans back against
-the direction of travel.
+55
+00:02:46,410 --> 00:02:48,890
+facing back against the
+direction of travel.
 
-53
-00:02:39,437 --> 00:02:42,717
+56
+00:02:48,940 --> 00:02:52,230
 Away from the axis, our beam
 arrives leaning outward.
 
-54
-00:02:42,767 --> 00:02:46,217
+57
+00:02:52,280 --> 00:02:55,610
 If the hatch runs outward, the
 wall's lean cancels the beam's,
 
-55
-00:02:46,267 --> 00:02:51,407
+58
+00:02:55,660 --> 00:03:00,810
 and the wall faces straight back up the
 beam path: up to 29 watts into the core.
 
-56
-00:02:51,457 --> 00:02:53,917
+59
+00:03:00,860 --> 00:03:03,350
 Hatched toward the axis, it's 4.
 
-57
-00:02:54,367 --> 00:02:58,817
+60
+00:03:03,800 --> 00:03:08,250
 So ftctl turns every hatch
 toward the lens axis by default.
 
-58
-00:02:58,867 --> 00:03:02,137
+61
+00:03:08,300 --> 00:03:11,570
 Anything at least 90 degrees
 from outward passes.
 
-59
-00:03:02,187 --> 00:03:04,857
+62
+00:03:11,620 --> 00:03:14,290
 What's left, about 4 watts
 at the front of the blanks
 
-60
-00:03:04,907 --> 00:03:06,857
+63
+00:03:14,340 --> 00:03:16,290
 and under 1 beyond 30 millimeters,
 
-61
-00:03:06,907 --> 00:03:12,417
+64
+00:03:16,340 --> 00:03:21,850
 comes from a round pool right under the
 beam, which no hatch direction can turn.
 
-62
-00:03:12,867 --> 00:03:16,847
+65
+00:03:22,300 --> 00:03:26,280
 Real pools ripple, and no one has
 measured those ripples at this scale,
 
-63
-00:03:16,897 --> 00:03:19,267
+66
+00:03:26,330 --> 00:03:28,700
 so the study tried seven estimates.
 
-64
-00:03:19,317 --> 00:03:20,277
+67
+00:03:28,750 --> 00:03:29,710
 With the hatch rule,
 
-65
-00:03:20,327 --> 00:03:23,867
+68
+00:03:29,760 --> 00:03:33,300
 the core stayed within the noise
 of the smooth pool's 4 watts.
 
-66
-00:03:23,917 --> 00:03:26,217
+69
+00:03:33,350 --> 00:03:35,650
 The cladding may rise to about 20.
 
-67
-00:03:26,267 --> 00:03:28,750
+70
+00:03:35,700 --> 00:03:38,183
 The rule doesn't need a perfect mirror.
 
-68
-00:03:29,200 --> 00:03:31,500
-The worst thing you can
-do is park the beam.
+71
+00:03:38,633 --> 00:03:41,803
+On a level plate, the worst thing
+you can do is park the beam.
 
-69
-00:03:31,550 --> 00:03:33,810
+72
+00:03:41,853 --> 00:03:44,043
 A parked beam digs a symmetric
 keyhole, and a smooth,
 
-70
-00:03:33,860 --> 00:03:39,370
+73
+00:03:44,093 --> 00:03:49,553
 symmetric keyhole is a perfect
 cat's eye: 150 watts into the core.
 
-71
-00:03:39,420 --> 00:03:43,250
+74
+00:03:49,603 --> 00:03:53,553
 Once the beam moves and the keyhole
-leans, it's half a watt or less.
+leans, it's about half a watt at most.
 
-72
-00:03:43,300 --> 00:03:47,420
+75
+00:03:53,603 --> 00:03:57,633
 So ftctl refuses marks slower
 than 100 millimeters per second,
 
-73
-00:03:47,470 --> 00:03:49,020
+76
+00:03:57,683 --> 00:03:59,203
 an estimated floor.
 
-74
-00:03:49,070 --> 00:03:51,683
+77
+00:03:59,253 --> 00:04:01,783
 No spot welds, no dwells.
 
-75
-00:03:52,133 --> 00:03:54,753
+78
+00:04:02,233 --> 00:04:04,853
 Setup mistakes bring back
 the hundreds of watts.
 
-76
-00:03:54,803 --> 00:03:56,933
+79
+00:04:04,903 --> 00:04:07,033
 Trap one: the focus-ladder plate.
 
-77
-00:03:56,983 --> 00:03:59,843
+80
+00:04:07,083 --> 00:04:09,943
 Tilted 10 degrees with its
 normal toward the lens axis,
 
-78
-00:03:59,893 --> 00:04:01,923
+81
+00:04:09,993 --> 00:04:12,023
 it puts the retroreflection on the plate:
 
-79
-00:04:01,973 --> 00:04:08,043
+82
+00:04:12,073 --> 00:04:18,143
 up to 225 watts from a polished plate,
 and 165 from the pool, hatch rule or not.
 
-80
-00:04:08,093 --> 00:04:10,633
+83
+00:04:18,193 --> 00:04:20,733
 Sideways, the pool still gives 23.
 
-81
-00:04:10,683 --> 00:04:13,513
+84
+00:04:20,783 --> 00:04:23,613
 Only leaning away is
 safe: under half a watt.
 
-82
-00:04:13,563 --> 00:04:16,883
+85
+00:04:23,663 --> 00:04:26,983
 ftctl can't see the tilt,
 so that one's on you.
 
-83
-00:04:17,333 --> 00:04:19,173
+86
+00:04:27,433 --> 00:04:29,273
 Trap two: the head tilt.
 
-84
-00:04:19,223 --> 00:04:22,613
+87
+00:04:29,323 --> 00:04:32,713
 Tilted one degree the right way,
 every beam leans further outward,
 
-85
-00:04:22,663 --> 00:04:27,103
+88
+00:04:32,763 --> 00:04:37,203
 and the pool's core return
 drops from 4.1 watts to 1.1.
 
-86
-00:04:27,153 --> 00:04:31,093
+89
+00:04:37,253 --> 00:04:41,193
 Tilted the wrong way, it cancels
 the lean: 10 watts at one degree,
 
-87
-00:04:31,143 --> 00:04:37,283
+90
+00:04:41,243 --> 00:04:47,383
 but at three degrees, 166 from the pool
 and up to 276 from a polished plate.
 
-88
-00:04:37,333 --> 00:04:40,383
+91
+00:04:47,433 --> 00:04:50,483
 That's why the proposal
 is one degree, not three.
 
-89
-00:04:40,833 --> 00:04:42,523
+92
+00:04:50,933 --> 00:04:52,623
 Trap three is subtler.
 
-90
-00:04:42,573 --> 00:04:44,183
+93
+00:04:52,673 --> 00:04:54,283
 The tilt numbers assume the head turns
 
-91
-00:04:44,233 --> 00:04:46,933
+94
+00:04:54,333 --> 00:04:57,033
 about the point where
 its axis meets the bed.
 
-92
-00:04:46,983 --> 00:04:50,713
+95
+00:04:57,083 --> 00:05:00,813
 A shim turns it about its
 seat, 347 millimeters up,
 
-93
-00:04:50,763 --> 00:04:52,353
+96
+00:05:00,863 --> 00:05:02,453
 near where the beams fan out from,
 
-94
-00:04:52,403 --> 00:04:57,413
+97
+00:05:02,503 --> 00:05:07,513
 so they hardly change their lean:
 3 watts at one degree, not 1.1.
 
-95
-00:04:57,463 --> 00:05:01,850
-So the head must also slide back 6
-millimeters, away from the plate.
+98
+00:05:07,563 --> 00:05:11,950
+So the head must also slide back
+6 millimeters, away from the plate.
 
-96
-00:05:02,300 --> 00:05:05,300
+99
+00:05:12,400 --> 00:05:15,290
 Trap four: a plate skimmed
 and not blasted again,
 
-97
-00:05:05,350 --> 00:05:08,100
+100
+00:05:15,340 --> 00:05:17,970
 or blasted so lightly it keeps a sheen.
 
-98
-00:05:08,150 --> 00:05:11,610
-Either can send bursts of up
-to 22 watts into the core.
+101
+00:05:18,020 --> 00:05:21,750
+A skimmed plate can send bursts
+of up to 22 watts into the core;
 
-99
-00:05:11,660 --> 00:05:13,980
+102
+00:05:21,800 --> 00:05:24,980
+a light blast with a
+sheen, up to about 10.
+
+103
+00:05:25,030 --> 00:05:27,350
 The drawings ask for an even matte face,
 
-100
-00:05:14,030 --> 00:05:18,770
+104
+00:05:27,400 --> 00:05:31,770
 about 1.5 to 3 microns
 Ra, with no facing marks.
 
-101
-00:05:18,820 --> 00:05:21,383
+105
+00:05:31,820 --> 00:05:34,350
 If you can see a lamp
 in it, blast it again.
 
-102
-00:05:21,833 --> 00:05:24,583
+106
+00:05:34,800 --> 00:05:37,550
 Most of the reflected light
 never reaches the fiber.
 
-103
-00:05:24,633 --> 00:05:26,283
+107
+00:05:37,600 --> 00:05:39,250
 It lands in the box.
 
-104
-00:05:26,333 --> 00:05:30,703
+108
+00:05:39,300 --> 00:05:43,670
 A polished plate's mirror beam walks over
 the slide holder, the window's clamp ring,
 
-105
-00:05:30,753 --> 00:05:35,293
+109
+00:05:43,720 --> 00:05:48,260
 the beam tube and the lens nose,
 up to 320 watts on one part.
 
-106
-00:05:35,343 --> 00:05:39,563
-A blasted plate spreads about 250
-watts, nearly half of it onto the door,
+110
+00:05:48,310 --> 00:05:52,530
+A blasted plate spreads about 250 watts,
+nearly half of it onto the door,
 
-107
-00:05:39,613 --> 00:05:43,083
+111
+00:05:52,580 --> 00:05:56,050
 at no more than 6 watts
 per square centimeter.
 
-108
-00:05:43,533 --> 00:05:45,183
+112
+00:05:56,500 --> 00:05:58,150
 The glass makes ghosts.
 
-109
-00:05:45,233 --> 00:05:49,113
+113
+00:05:58,200 --> 00:06:02,080
 Each face of the window and cover
 slide reflects a little of the beam,
 
-110
-00:05:49,163 --> 00:05:51,573
+114
+00:06:02,130 --> 00:06:04,540
 which focuses again above the stack.
 
-111
-00:05:51,623 --> 00:05:54,783
+115
+00:06:04,590 --> 00:06:07,750
 An uncoated slide's ghost
 is 13 watts focused to
 
-112
-00:05:54,833 --> 00:05:58,763
+116
+00:06:07,800 --> 00:06:11,730
 about 76 microns on the
 beam tube or lens nose.
 
-113
-00:05:58,813 --> 00:06:00,393
+117
+00:06:11,780 --> 00:06:13,360
 Parked on black anodize,
 
-114
-00:06:00,443 --> 00:06:06,073
+118
+00:06:13,410 --> 00:06:19,040
 that's an estimated 690 kelvin
 rise; on bare aluminum, 120.
 
-115
-00:06:06,123 --> 00:06:07,903
+119
+00:06:19,090 --> 00:06:20,870
 So the tube is bare inside,
 
-116
-00:06:07,953 --> 00:06:11,443
+120
+00:06:20,920 --> 00:06:24,410
 and the slide's V-coat cuts
 the ghost thirteen times.
 
-117
-00:06:11,493 --> 00:06:13,783
+121
+00:06:24,460 --> 00:06:26,750
 Tilting the glass only moves it.
 
-118
-00:06:14,233 --> 00:06:17,993
-The window's O-rings sit in a ring
-that absorbs a few watts at most,
+122
+00:06:27,200 --> 00:06:29,310
+The window's O-rings sit in a clamp ring
 
-119
-00:06:18,043 --> 00:06:20,553
-far below their 204 degree limit.
+123
+00:06:29,360 --> 00:06:32,420
+that absorbs up to about
+4 watts while lasing;
 
-120
-00:06:20,603 --> 00:06:23,693
+124
+00:06:32,470 --> 00:06:35,530
+their limit is 204 degrees Celsius.
+
+125
+00:06:35,580 --> 00:06:38,830
 Keep the camera's filter in:
 it blocks our wavelength.
 
-121
-00:06:23,743 --> 00:06:26,783
+126
+00:06:38,880 --> 00:06:41,930
 The oxygen sensor samples
 from outside the box.
 
-122
-00:06:26,833 --> 00:06:28,963
+127
+00:06:41,980 --> 00:06:44,050
 Keep printed parts out of the box.
 
-123
-00:06:29,013 --> 00:06:32,993
+128
+00:06:44,100 --> 00:06:48,750
 And it all ends up as heat: up
-to 95 watts more over a layer,
+to 95 watts more over a layer.
 
-124
-00:06:33,043 --> 00:06:37,616
-enough to bring the box air
+129
+00:06:48,800 --> 00:06:52,590
+As an upper bound, that brings the
+box air to 44 degrees Celsius,
+
+130
+00:06:52,640 --> 00:06:56,383
 near ftctl's 45 degree hold.
 
-125
-00:06:38,067 --> 00:06:40,777
+131
+00:06:56,833 --> 00:06:59,543
 Already done: ftctl refuses slow marks,
 
-126
-00:06:40,827 --> 00:06:45,297
+132
+00:06:59,593 --> 00:07:03,913
 which removes the parked
 keyhole: 150 watts down to 29.
 
-127
-00:06:45,347 --> 00:06:48,647
-It hatches toward the axis: 29 down to 4.
+133
+00:07:03,963 --> 00:07:07,833
+It hatches toward the axis:
+the pool's 29 down to 4.
 
-128
-00:06:48,697 --> 00:06:50,777
+134
+00:07:07,883 --> 00:07:09,923
 It keeps 15 millimeters
 clear of the lens axis,
 
-129
-00:06:50,827 --> 00:06:55,687
+135
+00:07:09,973 --> 00:07:14,933
 and won't arm if the laser's
 back-reflection bit, status bit 3, is set.
 
-130
-00:06:55,737 --> 00:06:59,177
-The substrates are drawn blasted,
-ladder plates lean away,
+136
+00:07:14,983 --> 00:07:17,973
+The substrates are drawn
+blasted, the tube is bare,
 
-131
-00:06:59,227 --> 00:07:02,284
-the tube is bare, and
-the slide is V-coated.
+137
+00:07:18,023 --> 00:07:22,716
+the ladder rule is in the procedure, and
+the plan calls for a V-coated slide.
 
-132
-00:07:02,733 --> 00:07:06,443
+138
+00:07:23,167 --> 00:07:26,877
 Proposed: a one-degree head
 tilt, turned about the bed:
 
-133
-00:07:06,493 --> 00:07:09,603
+139
+00:07:26,927 --> 00:07:30,037
 a shim, and the head
 moved back 6 millimeters.
 
-134
-00:07:09,653 --> 00:07:11,093
+140
+00:07:30,087 --> 00:07:31,527
 With the V-coated slide,
 
-135
-00:07:11,143 --> 00:07:15,663
-the pool's worst drops from 4.65
-watts into the core to 1.3,
+141
+00:07:31,577 --> 00:07:36,097
+the pool's worst drops from
+4.65 watts into the core to 1.3,
 
-136
-00:07:15,713 --> 00:07:18,173
+142
+00:07:36,147 --> 00:07:38,617
 and the cladding from 18 to 9.
 
-137
-00:07:18,223 --> 00:07:22,723
+143
+00:07:38,667 --> 00:07:43,007
 Check the sign before any power: with
 one galvo command held over the plate,
 
-138
-00:07:22,773 --> 00:07:26,833
+144
+00:07:43,057 --> 00:07:46,177
 mark the guide beam on a card on
-the plate and 50 millimeters up.
+the plate and 50 millimeters up,
 
-139
-00:07:26,883 --> 00:07:32,683
+145
+00:07:46,227 --> 00:07:48,797
+with the head level and then tilted.
+
+146
+00:07:48,847 --> 00:07:54,507
 Tilted the right way, the offset between
 the marks grows by 0.87 millimeters.
 
-140
-00:07:33,133 --> 00:07:37,243
+147
+00:07:54,557 --> 00:07:57,150
+If it shrinks, the sign is wrong.
+
+148
+00:07:57,600 --> 00:08:01,710
 Also proposed: a return ring under the
 collimator, with a 12 millimeter bore,
 
-141
-00:07:37,293 --> 00:07:43,323
+149
+00:08:01,760 --> 00:08:07,790
 would cut the worst light on IPG's
 collimator face from 65 watts to under 10.
 
-142
-00:07:43,373 --> 00:07:45,423
+150
+00:08:07,840 --> 00:08:09,890
 Thermocouples on the collimator
 and the head entrance,
 
-143
-00:07:45,473 --> 00:07:49,913
+151
+00:08:09,940 --> 00:08:14,380
 and a photodiode on the return,
 would catch what the models missed.
 
-144
-00:07:49,963 --> 00:07:52,833
+152
+00:08:14,430 --> 00:08:17,300
 And we should ask IPG,
 with the serial number,
 
-145
-00:07:52,883 --> 00:07:55,216
+153
+00:08:17,350 --> 00:08:19,683
 what its core and cladding can take.
 
-146
-00:07:55,667 --> 00:07:58,137
+154
+00:08:20,133 --> 00:08:22,583
 With everything done,
 including the V-coated slide,
 
-147
-00:07:58,187 --> 00:08:00,757
+155
+00:08:22,633 --> 00:08:25,253
 which lets 13.5 percent more light back,
 
-148
-00:08:00,807 --> 00:08:02,607
+156
+00:08:25,303 --> 00:08:27,023
 the worst left is the melt pool:
 
-149
-00:08:02,657 --> 00:08:08,037
+157
+00:08:27,073 --> 00:08:32,433
 4.65 watts into the core and 18 into
 the cladding, up to 23 if it ripples.
 
-150
-00:08:08,087 --> 00:08:10,937
+158
+00:08:32,483 --> 00:08:35,333
 With the one-degree tilt, 1.3 and 9.
 
-151
-00:08:10,987 --> 00:08:14,897
-A moving keyhole, a blasted plate
-and powder each give under a watt.
+159
+00:08:35,383 --> 00:08:36,323
+A moving keyhole,
 
-152
-00:08:14,947 --> 00:08:16,207
+160
+00:08:36,373 --> 00:08:39,713
+a blasted plate and powder each
+put under a watt into the core.
+
+161
+00:08:39,763 --> 00:08:40,983
 Are a few watts safe?
 
-153
-00:08:16,257 --> 00:08:17,417
+162
+00:08:41,033 --> 00:08:42,103
 No maker says.
 
-154
-00:08:17,467 --> 00:08:19,784
+163
+00:08:42,153 --> 00:08:44,450
 That's the question for IPG.
 
-155
-00:08:20,233 --> 00:08:21,213
+164
+00:08:44,900 --> 00:08:45,890
 The checklist.
 
-156
-00:08:21,263 --> 00:08:24,163
-Before first light: get IPG's answer.
+165
+00:08:45,940 --> 00:08:49,710
+At startup: ask IPG,
+with the serial number.
 
-157
-00:08:24,213 --> 00:08:28,963
-Read the laser's status at every
+166
+00:08:49,760 --> 00:08:54,830
+Read the laser's status word at every
 power-up, and never arm with bit 3 set.
 
-158
-00:08:29,013 --> 00:08:33,203
+167
+00:08:54,880 --> 00:08:58,990
 Measure the lens's telecentricity
 with 50 watt marks at two heights.
 
-159
-00:08:33,253 --> 00:08:36,123
+168
+00:08:59,040 --> 00:09:01,900
 Start with 50 watt lines
 on a blasted plate.
 
-160
-00:08:36,173 --> 00:08:39,353
+169
+00:09:01,950 --> 00:09:05,130
 Check any head tilt's sign and
 pivot with the guide beam.
 
-161
-00:08:39,403 --> 00:08:43,523
+170
+00:09:05,180 --> 00:09:09,310
 Every build: a matte, blasted
 plate, powder for first layers,
 
-162
-00:08:43,573 --> 00:08:47,243
+171
+00:09:09,360 --> 00:09:12,250
 every mark through ftctl, and
 ladder plates leaning away.
 
-163
-00:08:47,293 --> 00:08:50,550
+172
+00:09:12,300 --> 00:09:16,317
 If bit 3 trips, stop and find out why.
 
-164
-00:08:51,000 --> 00:08:55,150
+173
+00:09:16,767 --> 00:09:20,917
 Every number here, and the scripts
 behind it, are in issue 451.
 
-165
-00:08:55,200 --> 00:08:57,017
+174
+00:09:20,967 --> 00:09:22,784
 Questions go there too.

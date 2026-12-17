@@ -34,6 +34,36 @@ FADE = 0.2
 
 DRAFT = "--draft" in sys.argv                # stand in a plain card for any picture not rendered yet
 
+# Text burned onto the 3D clips, which render3d.py draws without a headline or a source tag: (headline, tag).
+OVERLAY = {
+    "catseye": ("The lens sends a mirror's light straight back",
+                "Simulated · the study's ray tracer in the FT-1 CAD · README §1.2"),
+    "stray": (None, "Simulated · 400 W · green: reflected light · README §10.5"),
+}
+
+
+def overlay(sid: str) -> Path | None:
+    """A transparent 1920 x 1080 PNG with the scene's headline and tag on white plates, or None."""
+    if sid not in OVERLAY:
+        return None
+    import matplotlib.pyplot as plt
+    import look as L
+    title, tag = OVERLAY[sid]
+    fig = plt.figure(figsize=(L.W_IN, L.H_IN), dpi=L.DPI)
+    fig.patch.set_alpha(0.0)
+    plate = dict(boxstyle="round,pad=0.35,rounding_size=0.3", fc="white", ec="none", alpha=0.88)
+    if title:
+        fig.text(0.042, 0.915, title, fontsize=L.H1, weight="semibold", color=L.INK, va="center", ha="left",
+                 bbox=plate)
+    if tag:
+        fig.text(0.042, 0.045, tag, fontsize=L.SMALL, color=L.INK2, va="center", ha="left", bbox=plate)
+    L.check_fonts(fig)
+    out = SCR / "overlay" / f"{sid}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=L.DPI, transparent=True)
+    plt.close(fig)
+    return out
+
 
 def placeholder(s) -> Path:
     import look as L
@@ -87,7 +117,8 @@ def stamp(t):
 def segment(i, r):
     """One scene's picture as an H.264 segment of exactly its length, cached by its source's bytes and length."""
     d, src = r["seconds"], Path(r["source"])
-    h = hashlib.sha1(src.read_bytes() + f"{d:.3f}".encode()).hexdigest()[:10]
+    ov = overlay(r["id"])
+    h = hashlib.sha1(src.read_bytes() + (ov.read_bytes() if ov else b"") + f"{d:.3f}".encode()).hexdigest()[:10]
     seg = SCR / "seg" / f"{i:02d}_{r['id']}_{h}.mp4"
     seg.parent.mkdir(parents=True, exist_ok=True)
     if seg.exists():
@@ -98,8 +129,12 @@ def segment(i, r):
                "-vf", f"scale=1920:1080,{fade},format=yuv420p", "-tune", "stillimage"]
     else:
         vf = (f"scale=1920:1080,fps=30,tpad=stop_mode=clone:stop_duration={d + 1:.3f},"
-              f"trim=duration={d:.3f},setpts=PTS-STARTPTS,{fade},format=yuv420p")
-        cmd = ["-i", str(src), "-vf", vf, "-an"]
+              f"trim=duration={d:.3f},setpts=PTS-STARTPTS")
+        if ov:
+            cmd = ["-i", str(src), "-i", str(ov), "-filter_complex",
+                   f"[0:v]{vf}[v];[v][1:v]overlay=0:0:format=auto,{fade},format=yuv420p", "-an"]
+        else:
+            cmd = ["-i", str(src), "-vf", f"{vf},{fade},format=yuv420p", "-an"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *cmd, "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-r", "30", "-t", f"{d:.3f}", str(seg)], check=True)
     return seg
