@@ -7,6 +7,34 @@ note sizes the UPS, says what it carries and what it doesn't, and covers the wir
 numbers come from [`ups_calc.py`](ups_calc.py) → [`out/ups.json`](out/ups.json). Each is labeled **source**,
 **model** or **estimate**.
 
+## Under the cap
+
+The UPS waits for a later budget. FT-1's hardware has a $35,000 cap with $32 left
+([`../budget-35k/`](../budget-35k/README.md)), and the UPS with its cord, gland and relay cable comes to $1,193
+(§11; [`bom-rows.csv`](bom-rows.csv), phase `later`). FT-1 runs without it:
+
+- **A power cut ends the build in progress.** Everything stops at once: the laser, the heaters, the PC, the Pi, the
+  24 V control and the stages. The argon valves are normally closed, so the argon stops too (`control/io-list.csv`
+  P-03). The room's O₂ monitor is dark until the mains return.
+- **Nothing hazardous restarts by itself when they do** (§7). The G9SE needs its SAFETY RESET, the laser its key
+  and LASER START, K1 ftctl's `HEAT_EN`, and the valves the Pi's request through K4.
+- **The stages lose their positions,** so they home before the next build. Move the recoater clear of the part
+  first.
+- **What waiting costs:** the reliability study credits the UPS, with ftctl's hold and resume (PR 510), with about
+  one build saved per 250 running days (`../../reliability/causes.csv` F1). Until it is bought, expect to lose about
+  that many builds to power cuts.
+
+**A cheaper unit would do.** Any line-interactive UPS of about 1,000 W with a sine-wave output can carry the
+controls. CyberPower's CP1500PFCLCD (1,500 VA, 1,000 W, sine wave) runs 10 minutes at 500 W (source: CyberPower's
+product page, through a search on 2026-12-17). At the 230 W held load that should be about 25–45 minutes new, and
+still over the 12 minutes ftctl needs after §2's derating (estimate, extrapolated from that one point). It was
+$240 at B&H, against a $275 list (same search).
+
+- **It has no relay output.** A relay with a 120 VAC coil on the cabinet's first cord, behind Q1, gives ftctl the
+  same signal: its NC contact closes on input 8 (`ON_BATTERY`) when the mains fail, as the 5PX's relay does, with
+  no change to ftctl's code ($15–30, estimate).
+- **Check its transfer time against §3,** and its outlets against §4's load group, before buying.
+
 ## Short answer
 
 - **The UPS: an Eaton 5PX1500RTG2.** It is rated 1,440 VA and 1,440 W, line-interactive, with a pure sine wave on
@@ -119,8 +147,8 @@ circuit B receptacle ─┬─ 5PX1500RTG2 (5-15P) ─┬─ primary 5-15R: PC, 
 5PX USB ─ PC (ftctl, and the shutdown that switches the UPS's outputs off at the end of the hold)
 ```
 
-- **Q3 moves off Q1.** It becomes the control feed's own breaker, still a FAZ-C6-1-NA on the line conductor. The
-  plug is the disconnect. The neutral and PE land on X0, and PE bonds to the cabinet's PE bar as the first cord's
+- **Q3 moves off Q1.** It becomes the control feed's own breaker, still the FAZ-C6-1-NA-L-SP on the line conductor.
+  The plug is the disconnect. The neutral and PE land on X0, and PE bonds to the cabinet's PE bar as the first cord's
   does.
 - **A second gland** for the new cord is needed in the cabinet's bottom: one of the 11 if a spare is free, otherwise
   a twelfth hole. The point-to-point wire list belongs to the wiring run (issue 488), and these are the values it
@@ -222,7 +250,7 @@ hazard. The list above is how FT-1 meets that with the UPS fitted. The electrici
 
 ## 11. Parts
 
-These are rows for [`bom-rows.csv`](bom-rows.csv).
+These are rows for [`bom-rows.csv`](bom-rows.csv), all `later` (see Under the cap).
 
 | Ref | Part | Qty | Price | Basis |
 |---|---|---|---|---|

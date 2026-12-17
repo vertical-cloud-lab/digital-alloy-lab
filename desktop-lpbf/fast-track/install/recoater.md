@@ -9,6 +9,23 @@ limit". It estimates $150–450 for them. This note designs all three for FT-1's
 
 ![The breakaway cord flap and the brush-sealed slot](out/recoater-sketch.png)
 
+## Under the cap
+
+FT-1's hardware has a $35,000 cap with $32 left ([`../budget-35k/`](../budget-35k/README.md)). So the flap and the
+brush wait for a later budget: about $103 in parts with spares (the midpoints of the rows below, estimate), plus
+2–3 h of shop time for MK-28g. Until then:
+
+- **Set the stall-force limit now (§4).** It is a setting, so it costs nothing, and it does most of the protecting:
+  it cuts the crash moments from 2.4 and 0.75 N·m to 1.0 and 0.3 N·m (model). Set it with Zaber Launcher, and check
+  that the stage keeps it through a power cycle.
+- **A gauge isn't needed to set it.** The stage stalls at the same force in either direction. So a spring or luggage
+  scale from the lab, hooked to the cord's middle and tied back to the frame, reads the stall force as the stage
+  pulls away. Buy R3g ($45) only if the lab has no scale that reads 10 N to about 0.5 N.
+- **MK-28c, the clamp, stays.** A crash can nick the cord or move its setting, so check the cord's contact after any
+  crash, as chapter 8's restart does.
+- **The stage's slot stays open.** Clean the MK-12 shield and its slot at each turnaround, with the box's other
+  powder surfaces: powder in the slot is what harms the stage (§1).
+
 ## Short answer
 
 - **A crash can't break FT-1's stage by force alone.**
@@ -166,7 +183,7 @@ inside the skirt's top edge, so the shield on the bed's side of it is just a 2 m
 - **Zaber's yaw and roll ratings** for the X-LSM150B (§1).
 - **The bench tests in §5.**
 
-## Parts (rows for [`bom-rows.csv`](bom-rows.csv))
+## Parts (rows for [`bom-rows.csv`](bom-rows.csv), all `later`)
 
 | Ref | Part | Qty | Price | Basis |
 |---|---|---|---|---|
