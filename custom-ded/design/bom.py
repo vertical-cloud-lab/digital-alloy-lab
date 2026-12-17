@@ -201,8 +201,9 @@ R = [
     ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104-SSV", 1, 275.35,
      "list", "https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-"
      "mountable/Series-RM/p/RMC-104-SSV", "2026-12-17T08:11Z", "3 weeks, made to order (maker's store)",
-     "Maker's store, read through the lab Pi (the runner gets a 403): $275.35 each, 'Available to Order, Units made "
-     "to Order, Lead Time: 3 weeks'. PR 294 read $247.82 and 15+ weeks at GlobalTestSupply (2026-12-09, quoted in "
+     "Maker's store, read through the lab Pi (curl from the runner gets a 403): $275.35 each, 'Available to "
+     "Order, Units made to Order, Lead Time: 3 weeks'. PR 294 read $247.82 and 15+ weeks at GlobalTestSupply "
+     "(2026-12-09, quoted in "
      "the BOM audit), where the valveless RMC-104 is $180.54 (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an "
      "inline needle valve. The CAD draws the RMC-104-SSV from Dwyer's STEP (2485_RMC), surface-mounted through "
      "the panel. On argon the air scale reads "
