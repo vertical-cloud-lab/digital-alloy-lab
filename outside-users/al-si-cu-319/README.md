@@ -340,7 +340,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   the Al-Si eutectic, and attacks the crucible). In-crucible degassing and filters don't fit this furnace.
 - **Before the group's bar arrives**, run the lab's own 4047 through three passes (five runs) and measure O, N and H by
   inert gas fusion on each sieve cut, 27 analyses at an outside lab, about 4 lab days ([`recycling.md` §6](recycling.md#6-test-plan-the-labs-own-4047-before-the-bar-arrives)).
-- **Edison** refused all seven queries with HTTP 402 (twice); the literature came from a manual search, cited in
+- **Edison** refused all seven queries with HTTP 402 (three times); the literature came from a manual search, cited in
   [`recycling.md` §7](recycling.md#7-literature-and-edison).
 
 ## Files
@@ -354,7 +354,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   `data/recycle_summary.json`, and fills the tables between `<!-- BEGIN … -->` markers in this README and in
   `recycling.md`.
 - `recycling.md`: the re-atomization write-up.
-- `edison/run_edison.py`: the Edison queries, and `edison/_refused_*.json`, the two 402 refusals.
+- `edison/run_edison.py`: the Edison queries, and `edison/_refused_*.json`, the three 402 refusals.
 - `scripts/figures.py`: the eight figures in `figures/`, from `data/`, the particle table and the SEM images. The SEM
   images are read with `git show` from commit `9ae2c34` on PR 288's branch
   (`preliminary-data/sem-eds-atomized-powders/`), which isn't on `main`; if it's missing, run

@@ -123,9 +123,11 @@ estimates, bracketed by the literature where there is any):
   again". Powder2Powder feeds powder into a plasma-melted pool on the sonotrode; the lab has the induction module, not
   the plasma one. Neither page gives numbers.
 - **Chips into an ultrasonic atomizer.**
-  - Müller 2023 re-atomized CuAl9.5Fe (bronze) chips on a rePOWDER: 77 % of the charge became powder, and the chips'
-    727 ppm O fell to 125 ppm in the powder because the oxide rose into the slag
-    ([doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036), measured).
+  - Müller 2023 re-atomized CuAl9.5Fe (bronze) chips on a rePOWDER: 77 % of the charge became powder, and O fell from
+    727 ppm in the chips (sieved below 125 µm) to 125 ppm in the powder
+    ([doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036), measured). The rest
+    was "mainly slag consisting of organic and ceramic contaminations"; that the chips' oxide left with it is our
+    reading.
   - Medapati 2026 atomized AlSi10Mg milling chips, machined without coolant and charged without cleaning, on two
     vendors' induction ultrasonic atomizers (graphite crucibles; settings not given). One made 84.4 % of its powder
     below 100 µm, the other 51.2 %, put down to "oxidation or slag formation from contaminated feedstock". No O was
@@ -174,7 +176,7 @@ chamber O₂ readings, particle sizes from SEM, and the literature. The test pla
 | Source | How it scales | Value used (central; range) | Label |
 |---|---|---|---|
 | **Native oxide film on what is charged.** O = 6·t·ρ_ox·w_O / (d·ρ_metal) ≈ 4,040·t/d ppm (t in nm, d in µm) for a sphere of Sauter diameter d with an Al₂O₃ film t thick (3.95 g/cm³, 47 % O) | 1/d | At t = 4 nm (3–5): fines <15 µm (d₃₂ 12 µm) **1,347 ppm**; 15–63 µm (50 µm) 323; oversize 63–250 µm (110 µm) 147; shot >250 µm (300 µm) 54; dry chips (150 µm thick, 5 nm film) 45; fresh bar 20 (estimate) | Calculation; d₃₂ by class from the lab's SEM counts. Film: 4 nm on virgin gas-atomized AlSi10Mg, which carried about 500 ppm O (Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358)); 5 nm on atomized Al5Mn2.5Cr (Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707)), and independent of size from 5 to 50 µm (Nylund 1993, Chalmers thesis) (measured) |
-| **Share of the charged oxide that reaches the powder (φ).** The rest stays in the dross and skull | – | 0.5 (0.25–1.0) | Estimate. Bronze lost most of its chips' oxide to slag (727 → 125 ppm, φ below 0.17; Müller 2023), but Al₂O₃ films don't float out of liquid Al the same way (3.2) |
+| **Share of the charged oxide that reaches the powder (φ).** The rest stays in the dross and skull | – | 0.5 (0.25–1.0) | Estimate. Bronze chips went from 727 to 125 ppm O, which reads as φ below 0.17 if the oxide left with the slag (Müller 2023), but Al₂O₃ films don't float out of liquid Al the same way (3.2) |
 | **Pickup in flight**, until the droplet is solid | Flat in d; ∝ chamber O₂ | At the pour, limited by the O₂ in the chamber (57 L plus about 30 L of argon fed during the pour, over about 270 g atomized): 9 / 21 / 43 / 103 / 151 ppm at 20 / 50 / 100 / 240 / 352 ppm O₂. If a leak keeps refilling the O₂, gas-phase mass transfer bounds it at 1.8 ppm per ppm O₂ (36–634 ppm) | Simulation (`feedstock-mechanisms/` C) on the lab's chamber readings (measured) |
 | **The melt's own surface** in the crucible | – | At most 0.6–4 ppm per 30 min at 18 ppm O₂, 12–84 ppm at 350 ppm, if gas transport limits it; most stays in the surface skin, which the bottom pour leaves in the skull. Not in the model | Estimate (gas-phase mass transfer, 0.5 kg melt) |
 | **Moisture** on the revert | ∝ surface | Each ppm of water that reacts adds 0.89 ppm O and 0.11 ppm H (2Al + 3H₂O → Al₂O₃ + 3H₂): about 9 ppm O if dried (80 °C, at least 10 h, SOP), about 89 ppm as stored | Estimate |
@@ -212,7 +214,7 @@ than the 15–63 µm powder's own film.
   only 0.060 → 0.070 wt %) and about 0.5 (Tang 2017 thesis, [doi:10.1184/R1/6720185](https://doi.org/10.1184/R1/6720185))
   (estimates from measurements). One vacuum re-melt of AlSi9Cu3 scrap into gas-atomized 20–63 µm powder gave
   360 ppm O, against 490 ppm from ingot (Gobber 2025, measured). In bronze, Müller 2023's chips at 727 ppm O became
-  ultrasonic powder at 125 ppm because the oxide floated into the slag (their Table 2 as extracted in the lab's Edison
+  ultrasonic powder at 125 ppm, the rest of the charge being "mainly slag" (their Table 2 as extracted in the lab's Edison
   trajectory `feedstock-mechanisms/edison/precedent_size_resolved_phase_selection_trajectory.json`; not checked
   against the PDF). Al₂O₃ films in liquid Al don't float off like that. The model therefore takes φ = 0.5 as central
   and runs 0.25 and 1.0 as the bounds.
@@ -622,8 +624,8 @@ arrive in mid-to-late February, about when the bar does. **Decision rules** (est
 ## 7. Literature, and Edison
 
 **Edison.** All seven queries in [`edison/run_edison.py`](edison/run_edison.py) were refused with **HTTP 402 Payment
-Required**, at 08:37 and again at 09:23 UTC on Dec 17 (`edison/_refused_2026-12-17_0843.json`,
-`_refused_2026-12-17_0923.json`). No task was created, so there is nothing to fetch. When the account has credit,
+Required**, three times on Dec 17: at 08:37, 09:23 and 09:35 UTC (`edison/_refused_2026-12-17_0843.json`,
+`_0923.json` and `_0935.json`). No task was created, so there is nothing to fetch. When the account has credit,
 `python edison/run_edison.py submit`, then `wait` (in the foreground) and `fetch`, will run the same queries:
 recycling in atomization, oxygen per re-melt, chip recycling, induction melting of powder, LPBF Al oxygen limits,
 precedents for re-atomizing off-size powder, and ultrasonic Al setups.
