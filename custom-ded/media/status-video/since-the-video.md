@@ -95,6 +95,20 @@ answer them: that's for the PIs and students.
 | Q6, back reflection | In a preliminary model, 3° takes a flat plate's return off the fiber, but idealized domed pools still send 500–640 W into the core at 3° and up to 18 W at 6°. 10° or more defeats every shape tried; realistic beads are still running. The head child's tilt mount stops at 6°, so those two children need to agree on an angle. | 531, 533 |
 | Q7, which subsystem? | All six CAD children are still drafts, and each has its own issue (515, 516, 518–521) to follow. | 525, 529, 531, 534, 536, 538 |
 
+## Between the children
+
+Places where two children now disagree, or where one child's finding changes another's input. Each pair needs to
+settle on one answer before its work merges, or the merged design will mix them.
+
+| What | One child | The other |
+|---|---|---|
+| Head tilt | PR 531's tilt mount has index holes at 0, 3, 4.5 and 6°, and stops at 6°. Its plan says it will check PR 533 for an angle. | PR 533's preliminary model needs 10° or more to defeat every idealized pool shape it tried. |
+| Hood height and fiber loop | PR 534 expects the hood top to stay at about 2,143 mm with a 300 mm loop. Its branch still has the model's 420 mm head. | PR 531's real head is about 200 mm taller than that head, which raises the QBH plug and the loop. |
+| The fiber's way into the hood | PR 534 routes the fiber through a new slot in the hood's left wall, instead of the roof and floor grommets. | The slot has to keep the box light-tight for Class 1 and hold the argon purge (PR 529's door, window and exhaust work, and the LSO's review). |
+| Which laser | PRs 534 and 538 size the laser box, cooling and bay heat for the BOM's Raycus RFL-C1000. | PR 526's pick is a 1.5 kW laser from another maker. It draws 4.5 kW and needs 3.5 kW of cooling at 15 L/min or more. |
+| Feeders | PR 525 draws the study's three feeders: two bought and one lab-built. Its weighing feeder's heel is 0.05 g plus a tail (model). | PR 526's pick is one bought and four lab-built feeders, with an 8 g heel (estimate). |
+| Circuit size | PR 528 suggests 60 A. PR 532 builds the 800 W pick on 40 A. | PR 526's pick needs 50 A. Ping 1's Facilities request should name one size, or ask for a price on each. |
+
 ## For a v3
 
 When the children merge, redo these scenes, then point `factcheck.py` at the new commit:
