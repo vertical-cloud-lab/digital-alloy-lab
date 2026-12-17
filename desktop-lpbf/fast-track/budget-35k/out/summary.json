@@ -24,6 +24,18 @@
   "order_wait_total": 2448.31,
   "order_list_total_now": 27952.44,
   "not_on_order_list_now": 3227.4,
+  "byu_later_saves": [
+    3601.0,
+    4091.0
+  ],
+  "byu_later_hours": [
+    17.0,
+    34.0
+  ],
+  "later_hardware_if_byu_built": [
+    23192.3,
+    23682.3
+  ],
   "by_area": {
     "Lab safety equipment": {
       "before": 12386.14,

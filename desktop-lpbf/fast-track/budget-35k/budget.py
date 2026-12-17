@@ -46,6 +46,7 @@ ADDS = HERE / "adds.csv"
 MCMASTER = HERE / "mcmaster-2026-12-17.csv"
 DIGIKEY = HERE / "digikey-2026-12-17.csv"
 READS = HERE / "reads-2026-12-17.csv"
+BYU = HERE / "byu-built.csv"  # Sterling's follow-up of Dec 17 06:35 UTC: BYU-built options, like the screw piston
 
 # Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
 # earlier and are marked "re-read pending" until a local or API read lands (Sterling's follow-up, Dec 17).
@@ -364,6 +365,45 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
+def byu_totals():
+    """Sums over byu-built.csv: what the recommended BYU builds take off the later list, and their hours."""
+    rows = read(BYU) if BYU.exists() else []
+    later = [r for r in rows if r["take"] == "later"]
+    opts = [r for r in rows if r["take"] in ("option", "fallback")]
+    return dict(
+        later_saves_low=sum(MONEY(r["later_saves_low"]) for r in later),
+        later_saves_high=sum(MONEY(r["later_saves_high"]) for r in later),
+        later_hours_low=sum(MONEY(r["hours_low"]) for r in later),
+        later_hours_high=sum(MONEY(r["hours_high"]) for r in later),
+        later_items=[r["short"] for r in later],
+        options=[(r["short"], MONEY(r["now_saves_low"]), MONEY(r["now_saves_high"]), r["take"]) for r in opts],
+    ), rows
+
+
+def md_byu():
+    b, rows = byu_totals()
+    if not rows:
+        return ""
+    def rng(lo, hi, money=True):
+        f = (lambda x: usd(x)) if money else (lambda x: f"{x:g}")
+        return f(float(lo)) if float(lo) == float(hi) else f"{f(float(lo))}-{f(float(hi)).lstrip('$')}"
+    out = ["| option | BOM rows | bought | BYU-built | parts | build hours (labor, outside the cap) | risk (1-5) | "
+           "does a safety review need the bought one? | verdict |",
+           "|---|---|---:|---|---:|---:|---:|---|---|"]
+    for r in rows:
+        parts = rng(r["parts_low"], r["parts_high"]) if r["parts_basis"] else "n/a"
+        hours = rng(r["hours_low"], r["hours_high"], money=False) if MONEY(r["hours_high"]) else "n/a"
+        out.append(f"| {r['item']} | {r['bom_ids']} | {usd(MONEY(r['bought_usd']))} | {r['byu_built']} | {parts} | "
+                   f"{hours} | {r['risk'] or 'n/a'} | {r['safety_review_needs_bought']} | **{r['verdict']}** |")
+    out.append("")
+    out.append(f"Building {', '.join(b['later_items'][:-1])} and {b['later_items'][-1]} later takes "
+               f"**{usd(b['later_saves_low'])}-{usd(b['later_saves_high']).lstrip('$')} off the later "
+               f"list** for {b['later_hours_low']:g}-{b['later_hours_high']:g} hours of BYU labor, which doesn't count against "
+               f"the cap. Nothing on the now list changes. If the now list needs headroom (the vacuum check, say), the options "
+               f"are " + "; ".join(f"{i} ({rng(lo, hi)})" for i, lo, hi, _ in b["options"]) + ".")
+    return "\n".join(out)
+
+
 def md_summary(t, prow):
     lines = [
         "| | hardware | shop time and services (labor, outside the cap) |",
@@ -384,6 +424,12 @@ def md_summary(t, prow):
         f"{usd(t['later_if_owned_items_fail_checks'])} | |",
         f"| **Full machine, now + later** | **{usd(t['full_machine_hardware'])}** | |",
     ]
+    b, rows = byu_totals()
+    if rows:
+        lines.insert(-1, f"| Later, if {', '.join(b['later_items'][:-1])} and {b['later_items'][-1]} are BYU-built "
+                         f"([below](#byu-built-options); estimates) | "
+                         f"{usd(t['later_hardware'] - b['later_saves_high'])}-"
+                         f"{usd(t['later_hardware'] - b['later_saves_low']).lstrip('$')} | |")
     return "\n".join(lines)
 
 
@@ -545,6 +591,9 @@ a little from the single prices in the sections below. Prose rounds to the neare
     another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
   - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
     in the first Digi-Key batch.
+  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
+    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
   - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
     buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
 
@@ -596,6 +645,12 @@ def compute():
     t["order_wait_total"] = round(on_groups.get("wait", 0), 2)
     t["order_list_total_now"] = round(sum(on_groups.values()), 2)
     t["not_on_order_list_now"] = round(t["now_hardware"] - t["order_list_total_now"], 2)
+    b, brows = byu_totals()
+    if brows:
+        t["byu_later_saves"] = [round(b["later_saves_low"], 2), round(b["later_saves_high"], 2)]
+        t["byu_later_hours"] = [b["later_hours_low"], b["later_hours_high"]]
+        t["later_hardware_if_byu_built"] = [round(t["later_hardware"] - b["later_saves_high"], 2),
+                                            round(t["later_hardware"] - b["later_saves_low"], 2)]
     return prow, t, cs, gc, at, on, adds, decisions
 
 
@@ -709,6 +764,7 @@ def main(argv):
         txt = replace_block(txt, "later", md_later(cs))
         txt = replace_block(txt, "areas", md_areas(at))
         txt = replace_block(txt, "psc", md_psc(prow))
+        txt = replace_block(txt, "byu", md_byu())
         txt = replace_block(txt, "order-now", md_order_now(on, adds))
         txt = replace_block(txt, "order-rows", md_order_rows(on))
         readme.write_text(txt)

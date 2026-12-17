@@ -25,6 +25,10 @@ the tables give each sum to the dollar.
     failed, the total would be about $2,000 over.
 - **Before: about $61,500** of hardware in the order rows, or $59,000 in `bom-full`'s shop route, which the issue
   quotes. **Shop time and services, about $10,500, are labor and sit outside the cap** in every figure here.
+- **BYU-built** (Sterling's follow-up of 06:35 UTC, [below](#byu-built-options)): nothing on the now list changes.
+  Building the glovebox, the cylinder stand and the lights later takes about $3,500-4,000 off the later list, for
+  17-34 hours of BYU labor. The bench, the beam dump and the machine's sealed box stay bought. The control cabinet's
+  enclosure (about $200) and an existing bench ($769) are now-list options if headroom is needed.
 - **Nothing a safety review requires is cut** ([below](#kept-what-a-safety-review-requires)). The Class D stays: it's
   the room's own Amerex B570.
 - **What gets it there,** in dollars (ranked by dollars per unit of risk [below](#the-cut-plan-ranked-by-dollars-saved-per-unit-of-risk)):
@@ -51,6 +55,7 @@ the tables give each sum to the dollar.
 | Now, if tax were charged on everything | $33,913 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,283** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $23,192-23,682 | |
 | **Full machine, now + later** | **$58,463** | |
 <!-- END summary -->
 
@@ -190,6 +195,32 @@ Sterling's follow-up of Dec 17 (05:51 UTC) settled this: eBay is allowed, and th
   Facilities' work and sits outside the cap, and it puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
 - **The chilled-water loop (L10w, about $3,500)** moves to the later list, for when Facilities approves the tie-in.
 
+## BYU-built options
+
+Sterling's follow-up (Dec 17, 06:35 UTC) asked for eight more items to be checked as BYU-built, like the screw piston:
+the parts cost, the build hours (labor, kept out of the cap), the risk, and whether a safety review needs the bought
+version. Bought prices are the BOM's. BYU-built parts were read live where a page allowed it (Waveshare, LEDSupply,
+Thorlabs and Cleatech, Dec 17) and are estimated elsewhere; [`byu-built.csv`](byu-built.csv) says which. Kept
+bought, by Sterling's rule: the safety relay, the interlock switches and anything certified; the laser, scan head,
+lens and window; the O₂ monitors.
+
+<!-- BEGIN byu -->
+| option | BOM rows | bought | BYU-built | parts | build hours (labor, outside the cap) | risk (1-5) | does a safety review need the bought one? | verdict |
+|---|---|---:|---|---:|---:|---:|---|---|
+| Glovebox for powder loading | B0508 (P1) | $2,730 | static-dissipative acrylic or polycarbonate box, two 8 in. glove ports, butyl gloves, argon in and out through a check valve; O2 read by moving the trace analyzer's (G5) sample line to it | $700-1,100 | 12-24 | 2 | No. EHS hasn't asked for a glovebox. Fine aluminum powder and static don't mix (NFPA 484): use static-dissipative sheet, ground the box, and show EHS the design | **later: build it in place of the Cleatech** |
+| Gas-cylinder stand | B0246 (G10b) | $522 | Unistrut frame anchored to the floor and the wall, two chain restraints a cylinder | $250-300 | 3-6 | 2 | Only if EHS accepts a shop-built restraint (BYU's cylinder rules: each cylinder chained to a rigid support). Fixturing's anchor check, which needs the 3-1/4 in. embedment, applies to it too | **later: build it if EHS accepts it** |
+| Workbench: an existing lab bench | B0004 (B1) | $769 | a free bench at least 72 x 36 in. with a flat, level top, moved to the machine's place and anchored | $0 | 2-4 | 3 | Redo two checks done on the bought bench: the tilt, push and seismic anchoring (IEC 61010-1, ASCE 7; fixturing §1), and a tap test before the frame goes on | **option: only if such a bench is free; saves $769 now** |
+| Workbench: a BYU frame under a bought maple top | B0004 (B1) | $769 | 80/20 or welded steel-tube frame under the same 72 x 36 x 1-3/4 in. maple top | $470-700 | 8-24 | 2 | Same as above: the anchoring checks move to the new frame | **no: saves at most $300 for 8-24 h** |
+| Beam dump for the calorimetric power check | B0318 (L9) | $376 | copper cone dump, blackened (cupric oxide), with a water jacket on the chiller's dump branch, using L9's flowmeter and thermocouple tees | $140-230 | 8-14 | 3 | In effect yes. The LSO asked for written alignment and maintenance procedures, and the power check names the dump: a rated one comes with a data sheet, and a shop-built one needs his OK and a low-power test before 400 W | **keep the EKSMA; build the cone only if EKSMA can't give a ship date by Dec 22** |
+| Illumination: LED, driver and filter | B0470 B0446 (MON2); B0469 (MON1) | $1,942 | two white power LEDs on stars, two LEDSupply BuckPuck 3021 constant-current drivers on the cabinet's 24 V, and a Thorlabs FGS900-A KG3 filter in front of the HQ camera, which keeps its own IR-cut filter | $153-193 | 2-4 | 1 | No | **later, with the layer camera: in place of the Thorlabs LED, driver and filter** |
+| PicoScope and acoustic emission | B0451 (MON8); B0495 (MON5) | $3,808 | Waveshare ADS1256 AD/DA board on the Pi (24-bit, 30 kSPS): thermocouples, the O2 4-20 mA signals and the interlock drop timing | $35-60 | 4-8 | 1 | No. The interlock drop-timing check (tens of ms) runs fine at 30 kSPS | **optional now at about $35; the PicoScope stays on the later list for the fast signals** |
+| Wall-mount box: the machine's sealed box (Class 1 enclosure and argon box) | B0093 (E1) | $694 | laser-cut and bent 304 sheet (SendCutSend), TIG-welded seams, gasketed door with hinges and quarter-turn latches | $250-400 | 10-20 | 4 | Yes, in practice. It is the Class 1 enclosure the issue keeps, and the LSO would review a shop-built one | **keep bought** |
+| Wall-mount box: the control cabinet's enclosure | B0374 (C6) | $472 | 16 ga steel from SendCutSend, two bent halves riveted, a door on a piano hinge with a latch and gasket, bonded to ground | $180-300 | 6-10 | 2 | Not strictly. NFPA 79 asks for a closed, grounded enclosure, not a listed one, but a listed box answers the inspector's first question | **option: saves about $170-290 now for 6-10 h** |
+| Rated safety items: flammables cabinet, Class D, NFPA 484 vacuum | B0501 (S21); B0518 (S3); B0519 (S19); B0526 (S20) | $5,259 | not BYU-built (Sterling's rule): shared where CB 154 has them | n/a | n/a | n/a | Yes: rated items are bought or shared | **already shared, except the Met-L-X pail** |
+
+Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,091 off the later list** for 17-34 hours of BYU labor, which doesn't count against the cap. Nothing on the now list changes. If the now list needs headroom (the vacuum check, say), the options are an existing bench ($769); the copper cone dump, if EKSMA can't ship ($146-236); the control cabinet's enclosure ($172-292).
+<!-- END byu -->
+
 ## Later: what waits and when
 
 <!-- BEGIN later -->
@@ -322,6 +353,7 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 | [`decisions.csv`](decisions.csv) | one row a decision: key, action (later, lab, psc, qty, sub), category, risk, when it's bought later, what it gives up, evidence |
 | [`adds.csv`](adds.csv) | the 21 lines bought now in place of cut ones, with vendor, part number, price basis, read time and returns |
 | [`mcmaster-2026-12-17.csv`](mcmaster-2026-12-17.csv), [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | the Dec 17 live reads from Sterling's machine, and Digi-Key's API reads from his follow-up (Digi-Key is the data source) |
+| [`byu-built.csv`](byu-built.csv) | the BYU-built options (Sterling's follow-up of 06:35 UTC): bought price, BYU-built parts and their basis, build hours, risk, whether a safety review needs the bought one, verdict |
 | [`reads-2026-12-17.csv`](reads-2026-12-17.csv) | this run's second pass through the lab Pi rig: in-stock distributors, the chiller, the piston parts, and the pages that refused |
 | [`out/plan-rows.csv`](out/plan-rows.csv) | every order row and added line with its phase (now, later, dropped), source, cost now and later, and price status |
 | [`out/cuts.csv`](out/cuts.csv) | every decision with dollars saved, risk and dollars per unit of risk |

@@ -37,6 +37,9 @@ a little from the single prices in the sections below. Prose rounds to the neare
     another in-stock 4-hole 22 mm box. Confirm RS's count at checkout: its page refused the rig.
   - **Low stock:** the Omega CN708 limit controller (H2b) has only 6 at Digi-Key (12 weeks after that), so order it
     in the first Digi-Key batch.
+  - **BYU-built options** (Sterling's follow-up of 06:35 UTC): nothing on this list changes. The workbench, the beam
+    dump and both boxes stay bought. The glovebox, the cylinder stand and the lights get built later, and the copper
+    cone dump is the fallback if EKSMA gives no ship date by Dec 22 (the budget README's BYU-built table).
   - **Chiller (L10, wait):** Cloudray lists the S&A (TEYU) CW-6000DN, 110 V 60 Hz, at $999 but says to ask before
     buying (not in stock); with about $200 of freight estimated, it carries about $1,000 of the wait total.
 
