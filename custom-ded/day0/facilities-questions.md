@@ -52,7 +52,7 @@ transformer secondary's 40 A fuses):
 | (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; it is PR 294's | no | 300 W, heater managed |
 | **(b') a new 208 V 40 A two-pole circuit** | a 2-pole 40 A breaker in 1PA (or another 208 V panel), #8 copper in conduit to a lockable disconnect at the machine | **yes, with every load at its maximum** | about 1 kW strict, 1.35 kW heater managed |
 | **(c') 400Y/231 V from the atomizer's 30 kVA transformer, the atomizer and the DED interlocked never to run together** | one of three: (1) one receptacle, two plugs; (2) a double-throw switch and a second receptacle; (3) a small 480Y/277 V-rated panel with key-interlocked breakers | **yes** | about 2.3 kW with the existing 40 A fuses |
-| **(c'') a 45 kVA transformer and a panel on its secondary, both machines running** | a new transformer, a 70 A primary breaker and larger feeders, then a panel as in (c') | **yes** | about 2.3 kW |
+| **(c'') a 45 kVA transformer and a panel on its secondary, both machines running** | a new transformer, a 70 A primary breaker and larger feeders, then a panel as in (c') | **yes** | about 2.4 kW |
 
 ## The questions (citing work order R4939)
 
