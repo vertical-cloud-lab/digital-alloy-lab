@@ -55,3 +55,6 @@ utc,url,method,what,result
 2026-12-17 04:29 UTC,websearch: alibaba.com Chengdu Fuyu Technology FSL120 ball screw linear module product-detail,websearch,FUYU's own FSL120 listing,found
 2026-12-17 04:29 UTC,https://www.alibaba.com/product-detail/_60770139692.html,pi-browser,"FUYU FSL120 (Chengdu Fuyu Technology): $766 (1-99), $525 (100+); 100 kg horizontal, 50 kg vertical, 0.01 mm, 2050 N thrust, 7.3 kg; ocean freight from $0.84/kg (50 kg min), 17-24 days",ok
 2026-12-17 04:21 UTC,websearch: FUYU FSL120 ball screw linear module 300mm stroke price,websearch,FSL120 price,no price
+2026-12-17 05:04 UTC,https://www.trcelectronics.com/search?q=LRS-350-48,webfetch,Mean Well LRS-350-48 price,blocked
+2026-12-17 05:05 UTC,https://www.digikey.com/en/products/result?keywords=LRS-350-48,webfetch,Mean Well LRS-350-48 price,no price
+2026-12-17 05:05 UTC,https://www.igus.com/search?q=drylin+SHT+linear+module,pi-browser,igus drylin linear module price,no price
