@@ -98,6 +98,12 @@ jobs:
       # account; never add one or order. See the Xometry section of CLAUDE.md.
       XOMETRY_EMAIL: ${{ secrets.XOMETRY_EMAIL }}
       XOMETRY_PASSWORD: ${{ secrets.XOMETRY_PASSWORD }}
+      # Official vendor APIs for live price, stock and lead time (read-only):
+      # Digi-Key Product Information v4 (OAuth client credentials) and Mouser
+      # Search. See "Vendor price APIs" in CLAUDE.md.
+      DIGIKEY_CLIENT_ID: ${{ secrets.DIGIKEY_CLIENT_ID }}
+      DIGIKEY_CLIENT_SECRET: ${{ secrets.DIGIKEY_CLIENT_SECRET }}
+      MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
       # Sterling's vendor-CAD logins (copied from autonomous-cnt-growth 2026-12-12): CAD for fit and
       # fidelity checks only. See CLAUDE.md, "Vendor CAD logins". Never print them.
       LESKER_USERNAME: ${{ secrets.LESKER_USERNAME }}
