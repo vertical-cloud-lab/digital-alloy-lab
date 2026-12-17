@@ -26,7 +26,9 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
      read through the Pi at 09:45 UTC, says "US $2,099.99or Best Offer", "Used", "Freight", "Breathe easy. Free
      returns." and **"30 days returns. Seller pays for return shipping."** It shows eBay's Money Back Guarantee box and
      sits in eBay's Healthcare, Lab & Dental category (under Business & Industrial), not a heavy-equipment one. (On Nov 25 the same
-     unit was listed as 287712672728 with the same returns line.) Check the returns line at checkout.
+     unit was listed as 287712672728 with the same returns line.) Check the returns line at checkout: at 23:13-23:22
+     UTC eBay refused the lab's network, so the listing wasn't re-read, but OCO's own store still showed the unit as
+     "1 in stock · ready to ship" at 23:13.
    - In OCO's own store a unit that fails is covered: "Our 30 day warranty means we will, at our discretion, fix the
      item if you find it is not working, refund your money, or replace the item with another we have in stock." When a
      return is OCO's error, "You will receive a complete refund including original shipping." But its return steps say
@@ -249,12 +251,11 @@ lane where the listing showed one.
 
 - **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, SendCutSend's CNC pieces,
   the piston parts (Amazon, StepperOnline), and L9 if it's bought. Refunds go back to the card: eBay: "For most
-  purchases, buyers are refunded to their original payment method"; Reebelo: "to your original form of payment";
-  SendCutSend: "applied to your credit card or original method of payment". BYU's card agreement (a search engine's
-  copy; the page came back empty through the rig) puts returns on the cardholder and says merchants credit the card, never cash or
-  store credit. So when SendCutSend offers a gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
-- **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray, JLCPCB (A30) and the distributors. A return there is an RMA against BYU's order
-  and a credit to its account, and the office may not process one until Mon Jan 4. Global Industrial's refund is
+  purchases, buyers are refunded to their original payment method"; SendCutSend: "applied to your credit card or original method of payment". BYU's card agreement (a search engine's
+  copy; the page came back empty through the rig) puts returns on the cardholder and says merchants credit the card,
+  never cash or store credit. So when SendCutSend offers a gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
+- **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray, JLCPCB (A30) and the distributors. A return there is an RMA
+  against BYU's order and a credit to its account, and the office may not process one until Mon Jan 4. Global Industrial's refund is
   "credit ... toward future purchases only". Nothing in the window depends on the office, though: report damage and
   request an RMA from the receiving end (Audrey, with the PO number and photos), and let the office handle the credit.
 - **Requisitions and POs:** none now (the Zaber requisition is off).
@@ -301,8 +302,9 @@ borrowed by Jan 12, test the head on the new board (A30) once it passes T-A30, b
 1. **Inspect the head (the day it lands, Audrey, 15 min).** Photograph the label and serial. Look into the input
    aperture and through the output with a flashlight: mirrors present, no burns or chips, no loose parts rattling.
 2. **RTC4 enumerates (Josh, 30 min).** Fit the card in the borrowed PC, boot, and check Windows' Device Manager lists
-   it (a SCANLAB device). Install the driver; run SCANLAB's demo or a few lines against RTC4DLL that load the program and correction
-   files and read the card's version and serial. Pass: card found, driver loads, version and serial read back.
+   it (a SCANLAB device). Install the driver; run SCANLAB's demo or a few lines against RTC4DLL that load the program
+   and correction files and read the card's version and serial. Pass: card found, driver loads, version and serial
+   read back.
 3. **Test outputs (15 min).** Toggle the laser-control outputs (LASERON, and the laser 1/2 signals) from software and
    see them change on a multimeter or the lab's scope at the laser connector. Pass: each output follows the command.
 4. **Galvo motion (45 min).** Power the head from L6 (±15 V), connect L7, and command a 20 mm square and a line at
