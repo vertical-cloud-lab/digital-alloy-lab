@@ -39,9 +39,11 @@ def main():
         "FT-1: why back reflection matters, where it comes from, which setup mistakes make it dangerous, and what "
         "the design and our procedures do about it.",
         "",
-        "Every number in it comes from two ray-tracing studies of FT-1's beam path (issue 451). They are "
-        "simulated, or estimates where the video says so. None has been measured yet. The renders are of the "
-        "CAD model and the study's tracer, not photographs.",
+        "Every number in it comes from two ray-tracing studies of FT-1's beam path (issue 451). Our own numbers "
+        "are simulated, or estimates where the video says so, and none has been measured yet; a few are published "
+        "values the studies cite, such as reflectances and damage limits. The renders are of the CAD model and "
+        "the study's tracer, not photographs. Where the two place a part differently (the collimator), the "
+        "renders follow the tracer.",
         "",
         "Chapters",
     ]
