@@ -36,7 +36,9 @@ SRC_FG = {
              "2485_RMC.STEP, " + R + " 07:03Z; valve knob on the inlet axis, tip 100 mm from the back (G + I, "
              "outline drawing 2484_RM_DD, B), its diameters scaled from that drawing, which is not to scale (C)",
     "alicat": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/"
-              "specifications/DOC-SPECS-BASIS.pdf, " + R + "; JST GH connector position scaled from the drawing (C)",
+              "specifications/DOC-SPECS-BASIS.pdf, " + R + "; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm "
+              "deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the "
+              "drawing (C)",
     "smc_kq2": "SMC KQ2 catalog, July 2025 edition, printed p. 128 (KQ2E06-00A: M14x1, hex 17, L 27.3 mm, M 13.3 mm, "
                "28 g, panel hole 15 mm, panel up to 11 mm), https://content2.smcetech.com/pdf/KQ2_New.pdf, " + R +
                " 07:07Z. It replaces the KQ2E06-00 (L 34.5 mm in the older catalog), discontinued in 5/2012",
@@ -53,6 +55,8 @@ SRC_FG = {
     "pololu2267": "Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, "
                   "https://www.pololu.com/product/2267, " + R,
     "iso4762": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table)",
+    "iso4762_m3": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table); 8 mm long: 3 mm shelf "
+                  "and 5 mm into the MFC's 6 mm tapped hole",
     "raycham_pgf": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, "
                    "10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, " + R + ", its stack scaled "
                    "from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha "
@@ -505,9 +509,14 @@ def rise(pts):
 # ------------------------------------------------------------------------------------------------ gas-panel parts
 # Local frames: flow along +X, mounting face on Z = 0 (MFC base, valve body bottom), Y across.
 ALICAT = {   # Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026, p. 3 (grade B; connector position C)
-    "10": {"W": 84.0, "D": 25.4, "H": 45.7, "port_z": 14.8, "mass": 0.171, "pn": "BC-010L-N2V25A-00LV05"},
-    "50": {"W": 114.8, "D": 35.0, "H": 52.3, "port_z": 14.7, "mass": 0.350, "pn": "BC-050L-N2V25A-00FV18"},
+    # holes: the bottom view's C, E, F, G, I, J, K, L (rows "5 SLPM-20 SLPM" and "50 SLPM-100SLPM Controller")
+    "10": {"W": 84.0, "D": 25.4, "H": 45.7, "port_z": 14.8, "mass": 0.171, "pn": "BC-010L-N2V25A-00LV05",
+           "holes": (3.7, 21.7, 12.0, 72.0, 13.1, 70.9, 2.7, 22.7)},
+    "50": {"W": 114.8, "D": 35.0, "H": 52.3, "port_z": 14.7, "mass": 0.350, "pn": "BC-050L-N2V25A-00FV18",
+           "holes": (2.7, 32.3, 18.8, 76.5, 18.8, 75.6, 2.7, 32.3)},
     "conn_from_outlet": 7.5, "conn_from_side": 8.3, "conn": (10.75, 4.25, 4.05), "plug_room": 20.0,
+    "tap": (2.5, 6.0), "thru": 3.18,        # M3 x 0.5 tap drill and depth; through-hole diameter
+    "screw": (5.5, 3.0, 0.001, 3.4),       # ISO 4762 M3 x 8 head (dia, height), mass (estimate), shelf hole (ISO 273)
 }
 ASCO = {     # ASCO 8262/8263 H-series catalog p. 34, construction ref 4 (1/4 NPT), 8262H022 24/DC (grade B)
     "L": 40.0, "W": 43.0, "H": 75.0, "port_z": 9.0, "K": 44.0, "hub": 19.0, "coil_l": 40.0, "mass": 0.46,
@@ -532,10 +541,24 @@ KQ2E06 = {   # SMC KQ2 catalog (KQ2_New.pdf, July 2025) p. 128: bulkhead union f
 }
 
 
+def alicat_holes(size="10"):
+    """Base holes in alicat()'s frame (x from the inlet end, +y the LED side, -y the connector side): two M3 tapped
+    and two through, each pair diagonally opposite. The sheet's bottom view keeps the inlet on the left with the LED
+    side at the top (third-angle), so x = F, G, I, J and y = D/2 - C, E, K, L."""
+    C, E, F, G, I, J, K, L = ALICAT[size]["holes"]
+    y0 = ALICAT[size]["D"] / 2
+    return {"m3": ((F, y0 - C), (G, y0 - E)), "thru": ((J, y0 - K), (I, y0 - L))}
+
+
 def alicat(size="10"):
     d = ALICAT[size]
     W, Dd, H = d["W"], d["D"], d["H"]
     body = _box(0, W, -Dd / 2, Dd / 2, 0, H)
+    hl = alicat_holes(size)
+    for x, y in hl["m3"]:
+        body = body.cut(_cylz(x, y, -1, ALICAT["tap"][1], ALICAT["tap"][0] / 2))
+    for x, y in hl["thru"]:   # open at the top too: the sheet's top view shows them at the corners
+        body = body.cut(_cylz(x, y, -1, H + 1, ALICAT["thru"] / 2))
     # top cover sits slightly inside the flow block at both ends (assumption, see FIDELITY)
     body = body.cut(_box(-1, 3, -Dd / 2 - 1, Dd / 2 + 1, H - 6, H + 1)).cut(
         _box(W - 3, W + 1, -Dd / 2 - 1, Dd / 2 + 1, H - 6, H + 1))
@@ -679,9 +702,18 @@ def gas_panel_local():
     out.append((f"purge rotameter (Dwyer {RMC['pn']}, 40-400 SCFH)", rm,
                 dict(mass=RMC["mass"], grade="A", src="dwyer", color="rmc")))
     u0, u1 = g["shelf_u"]
+    sd, sh_, sm, so_d = ALICAT["screw"]
+    # MFC base screws from under the shelf: the MFC's local (x, y) is (u - uu, shelf_d / 2 - w) on the panel
+    scr = [(uu + x, row, g["shelf_d"] / 2 - y) for size, uu, row in g["mfc"] for x, y in alicat_holes(size)["m3"]]
     for k, sv in enumerate(g["shelves_v"]):
         sh = _box(u0, u1, sv - 3, sv, 0, g["shelf_d"]).fuse(_box(u0, u1, sv - g["shelf_flange"], sv, 0, 3))
+        for su, row, sw in scr:
+            if row == k:
+                sh = sh.cut(_cyl((su, sv - 4, sw), (0, 1, 0), so_d / 2, 5))
         out.append((f"MFC shelf {k + 1}", sh, dict(material="al", grade="M", src="fg", color="steel")))
+    heads = [_cyl((su, g["shelves_v"][row] - 3 - sh_, sw), (0, 1, 0), sd / 2, sh_) for su, row, sw in scr]
+    out.append((f"MFC screws ({len(heads)}, ISO 4762 M3 x 8)", _fuse(*heads),
+                dict(mass=len(heads) * sm, grade="B", src="iso4762_m3", color="steel")))
     for (size, uu, row), lab in zip(g["mfc"], GP_MFC):
         a = ALICAT[size]
         m = alicat(size).rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90).translate(

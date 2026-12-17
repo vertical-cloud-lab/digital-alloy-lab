@@ -5182,6 +5182,56 @@
    ]
   },
   {
+   "name": "Gas panel: MFC screws (8, ISO 4762 M3 x 8)",
+   "file": "stl/gas-panel-mfc-screws-8-iso-4762-m3-x-8.stl",
+   "subsystem": "gas",
+   "color": "#9aa3ab",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.008,
+   "grade": "B",
+   "source": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table); 8 mm long: 3 mm shelf and 5 mm into the MFC's 6 mm tapped hole",
+   "note": "",
+   "bbox_mm": [
+    [
+     585.2,
+     906.4,
+     819.0
+    ],
+    [
+     940.8,
+     941.6,
+     942.0
+    ]
+   ]
+  },
+  {
    "name": "Gas panel: MFC, carrier 1 (Alicat BASIS BC-010L-N2V25A-00LV05)",
    "file": "stl/gas-panel-mfc-carrier-1-alicat-basis-bc-010l-n2v25a-00lv05.stl",
    "subsystem": "gas",
@@ -5216,7 +5266,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5266,7 +5316,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5316,7 +5366,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5366,7 +5416,7 @@
    ],
    "mass_kg": 0.35,
    "grade": "B",
-   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [

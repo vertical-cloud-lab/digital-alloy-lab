@@ -29,7 +29,7 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 - **Checks:** `checks.py` finds 0 clashes in all 8 build states of the baseline and all 7 of the rack variant.
 - **Merging:** a local trial merge with the other five CAD branches built and passed `checks.py` in both variants,
   with no clash in this subsystem. The main hose follows the head branch's new gland on its own (open question 10).
-- **Grades** (60 parts in this subsystem): A 3, B 22, C 1, D 6, M 28. The six D parts are the two bought feeders,
+- **Grades** (61 parts in this subsystem): A 3, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO unit's
   size is not published anywhere this run could reach: it is listed only on Alibaba, which showed a captcha on every
   route from the runner and the lab Pi, and the NTO family's reseller page shows its cabinet without dimensions.
@@ -74,7 +74,8 @@ listed there with their URL and sha256. They are not committed.
 
 | Part | Grade | Source |
 |---|---|---|
-| Alicat BASIS 2 MFCs: 3 x BC-010L (carriers), 1 x BC-050L (shield) | B | spec sheet DOC-SPECS-BASIS p. 3; connector position scaled (C) |
+| Alicat BASIS 2 MFCs: 3 x BC-010L (carriers), 1 x BC-050L (shield) | B | spec sheet DOC-SPECS-BASIS p. 3, base holes from its bottom view; connector position scaled (C) |
+| MFC screws: 8 x ISO 4762 M3 x 8, from under the shelves | B | the standard's table |
 | ASCO 8262H022 24/DC solenoid valves (4: main, purge, carrier, shield) | B | ASCO 8262/8263 catalog, construction ref. 4 |
 | Dwyer RMC-104-SSV purge rotameter, surface-mounted | A | Dwyer's STEP of the RMC series; knob position from the outline drawing (B), its diameters scaled (C) |
 | Victor GT350-60-580 two-stage regulator, CGA 580 | C | catalog size and mass; gauges and ports scaled from a photo |
@@ -106,7 +107,13 @@ parts without a login.
   weighs 28 g ([KQ2 catalog, July 2025 edition](https://content2.smcetech.com/pdf/KQ2_New.pdf), p. 128). The
   model and BOM line G09 now use it. SMC's CAD needs a login.
 - **Still B or C.**
-  - Alicat gives CAD only through a request form, and ASCO's CAD sits behind Emerson's sign-in.
+  - Alicat gives CAD only through a request form, and ASCO's CAD sits behind Emerson's sign-in. The MFCs now
+    have their base holes from the spec sheet's bottom view (p. 3): two M3 x 0.5 tapped 6 mm deep and two 3.18 mm
+    through holes, diagonally opposite. On the 10 SLPM body the tapped holes are 12.0 and 72.0 mm from the inlet
+    end, 3.7 mm in from the long sides. The model reads the view as third-angle (inlet left, LED side at the top);
+    the 5-20 SLPM pattern is point-symmetric, so only the 50 SLPM controller's, which sits 18.8 to 76.5 mm from one
+    end of a 114.8 mm body, depends on that reading. Each shelf has 3.4 mm holes under the tapped ones, and M3 x 8
+    screws come up through the 3 mm shelf, 5 mm into the 6 mm thread.
   - Nobody publishes CAD for the Pololu 2267 stepper or the TAL220B cell. HT Sensor's December 2024 catalog
     agrees with the cell's data sheet.
   - The SMC tubing needs no CAD.
@@ -212,6 +219,7 @@ lines leave without crossing). The room over each MFC's connector is 67 mm (shel
 about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs. The MFCs sit base
 down on shelves because the BASIS 2 manual says the flow body must be mounted horizontally, with the flow arrow
 parallel to the ground (Operation Manual rev 4, p. 5); the spec sheet adds that it is calibrated that way (p. 1).
+Two M3 screws from under the shelf hold each MFC by its tapped base holes (spec sheet p. 3).
 
 **Carrier lines.** Three 6 x 4 mm PU lines (SMC TU0604, R 15 minimum) run from the bulkhead unions' backs through the
 40 mm gap behind the panel, down the machine's back-right corner outside the frame, and along the right side at Z 150.

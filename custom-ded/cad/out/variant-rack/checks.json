@@ -1,7 +1,7 @@
 {
- "utc": "2026-12-17 07:30",
+ "utc": "2026-12-17 07:46",
  "clash": {
-  "pairs_intersected": 458,
+  "pairs_intersected": 463,
   "summary": [
    {
     "state": 1,
@@ -35,13 +35,13 @@
    },
    {
     "state": 6,
-    "parts": 118,
+    "parts": 119,
     "clashes": 0,
     "contacts": 104
    },
    {
     "state": 7,
-    "parts": 135,
+    "parts": 136,
     "clashes": 0,
     "contacts": 141
    },
@@ -635,7 +635,7 @@
     "touching": 66
    },
    "6": {
-    "parts": 118,
+    "parts": 119,
     "clashes": [],
     "contacts": [
      {
@@ -821,10 +821,10 @@
       "why": "fiber leaves the laser's front panel"
      }
     ],
-    "touching": 101
+    "touching": 106
    },
    "7": {
-    "parts": 135,
+    "parts": 136,
     "clashes": [],
     "contacts": [
      {
@@ -1097,7 +1097,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 5.8
+  "seconds": 6.4
  },
  "motion": {
   "head_vs_static": [
@@ -1619,7 +1619,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 67.5
+  "seconds": 74.8
  },
  "bend": {
   "fiber": [
@@ -1997,5 +1997,5 @@
   },
   "mass_total_kg": 750.6
  },
- "seconds": 77.0
+ "seconds": 85.1
 }
