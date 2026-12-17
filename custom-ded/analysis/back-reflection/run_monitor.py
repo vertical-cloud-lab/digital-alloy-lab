@@ -47,18 +47,19 @@ CHAIN = dict(
     R_split=0.005,      # the camera splitter's reflectance at 1,080 nm, 45°: a dichroic made to pass the beam
                         # (T > 99 % typical), so 0.1-2 % (estimate; measured at commissioning)
     T_longpass=0.90,    # Thorlabs FELH1000 in its passband (estimate from the family's spec; not re-read)
-    T_nd=0.01,          # Thorlabs NE20B, OD 2 (its OD at 1,080 nm differs from the nominal; set at commissioning)
-    f_geom=0.10,        # share of the port's light on a 75 mm2 detector behind a 600-grit diffuser in a 25 mm port
-                        # (estimate: area ratio 75/490 times the diffuser's forward share)
-    resp=0.20,          # Si responsivity at 1,080 nm, A/W (estimate: the Si curve falls from ~0.6 at 960 nm)
-    gain=4.75e3,        # PDA100A2 at 10 dB into a high-impedance load, V/A (estimate from the Thorlabs spec sheet)
-    v_max=10.0,         # its output swing into a high-impedance load, V (estimate)
+    T_nd=1.0,           # no ND unless the splitter leaks more than ~2 % (then Thorlabs NE20B, OD 2)
+    f_geom=1.1e-3,      # share of the port's light on a 1 mm detector behind a 600-grit diffuser that fills a 30 mm
+                        # port: 0.785 / 707 mm2 (estimate)
+    resp=0.60,          # InGaAs at 1,080 nm, A/W (Hamamatsu G12180-010A, read by the coaxial-head CAD child,
+                        # custom-ded/cad/coaxial_head.py on PR 531's branch: about 0.6 A/W at 1,064-1,080 nm)
+    gain=1.0e3,         # the trip board's transimpedance, V/A (estimate; set at commissioning)
+    v_max=10.0,         # the amplifier's swing on a +-12 V or 15 V supply, V (estimate)
 )
 
 # ---- the timing budget, seconds
 TIMING = [
-    ("detector and amplifier (PDA100A2 at 10 dB, >= 1 MHz; or the trip board's own amplifier at >= 10 kHz)", 35e-6,
-     "estimate: 0.35 / 10 kHz rise time, the slower of the two"),
+    ("photodiode and the trip board's amplifier (bandwidth >= 10 kHz)", 35e-6,
+     "estimate: 0.35 / 10 kHz rise time; a 1 mm InGaAs diode into 1 kOhm is far faster"),
     ("comparator, latch, driver into the laser's MOD and EN inputs", 10e-6, "estimate"),
     ("laser emission off after MOD/EN goes low", 100e-6,
      "Raycus RFL-C1000 modulates up to 5 kHz (sources/laser-makers.md R2), so off within ~0.1 ms (estimate); IPG "

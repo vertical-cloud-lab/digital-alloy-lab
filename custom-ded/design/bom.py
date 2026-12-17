@@ -139,18 +139,19 @@ R = [
     ("Safety", "Chamber overpressure relief (10-20 mbar) and exhaust check valve", "", "", 1, 130.00, "estimate", "",
      "", "days", "the chamber is not a pressure vessel", 80.00, 250.00),
     # ---------------- Return monitor (issue 514: analysis/back-reflection/README.md, "The return monitor") ----------
-    ("Return monitor", "Return photodiode: amplified Si detector, switchable gain, 75 mm2, in the head's camera port "
-     "(sees the return's share reflected by the camera beam splitter). Now", "Thorlabs", "PDA100A2", 1, 439.90, "list",
-     "https://www.thorlabs.com/item/PDA100A2", "2026-12-17T09:21Z", "available",
-     "read through the lab Pi's tunnel; low: a bare FDS1010 (Thorlabs, $65.46 read 09:22Z) on the trip board's own "
-     "amplifier; high: an InGaAs detector (estimate)", 95.00, 600.00),
+    ("Return monitor", "Return photodiode: InGaAs PIN, 1 mm, TO-18, about 0.6 A/W "
+     "at 1,080 nm, in the head's camera port behind the filters (the coaxial-head CAD child's boss holds it). Now",
+     "Hamamatsu", "G12180-010A", 1, 100.00, "estimate", "", "", "weeks",
+     "price not readable (Digi-Key's API returned 401 and its pages a bot check; estimate). Low: a bare Si FDS1010 "
+     "(Thorlabs, $65.46 read 2026-12-17T09:22Z through the lab Pi's tunnel); high: an amplified Si detector, PDA100A2 "
+     "(Thorlabs, $439.90 read 09:21Z, https://www.thorlabs.com/item/PDA100A2)", 65.46, 439.90),
     ("Return monitor", "Longpass filter, 1,000 nm cut-on, 25 mm: passes 1,080 nm, blocks the process light. Now",
      "Thorlabs", "FELH1000", 1, 169.26, "list", "https://www.thorlabs.com/item/FELH1000", "2026-12-17T09:21Z",
      "available", "read through the lab Pi's tunnel", 169.26, 169.26),
-    ("Return monitor", "Absorptive ND filter OD 2.0, 25 mm, NIR-coated (keeps a full return inside the detector's "
-     "range). Now", "Thorlabs", "NE20B", 1, 43.55, "list", "https://www.thorlabs.com/item/NE20B",
+    ("Return monitor", "Absorptive ND filter OD 2.0, 25 mm, NIR-coated: fitted only if the head's splitter leaks "
+     "more than about 2 % at 1,080 nm. Now", "Thorlabs", "NE20B", 1, 43.55, "list", "https://www.thorlabs.com/item/NE20B",
      "2026-12-17T09:21Z", "available", "read through the lab Pi's tunnel; the OD is set from the head's real "
-     "splitter leak at commissioning", 43.55, 87.10),
+     "splitter leak at commissioning", 0.00, 87.10),
     ("Return monitor", "Ground-glass diffuser, 25 mm, 600 grit (makes the reading independent of where the return "
      "lands). Now", "Thorlabs", "DG10-600", 1, 18.95, "list", "https://www.thorlabs.com/item/DG10-600",
      "2026-12-17T09:22Z", "available", "read through the lab Pi's tunnel", 18.95, 18.95),
@@ -158,8 +159,9 @@ R = [
      "SM1A9 + SM1L10", 1, 39.37, "list", "https://www.thorlabs.com/item/SM1A9", "2026-12-17T09:22Z", "available",
      "SM1A9 $22.88 + SM1L10 $16.49 (https://www.thorlabs.com/item/SM1L10, 09:21Z), read through the lab Pi's "
      "tunnel", 39.37, 60.00),
-    ("Return monitor", "Trip board: comparator against a set fraction of the laser's 0-10 V power command, latch, "
-     "opto output to the laser's modulation input, relay contact in safety relay 1's input. Now", "", "", 1, 150.00,
+    ("Return monitor", "Trip board: photodiode amplifier, comparator against a set fraction of the laser's own "
+     "0-8 V output-power signal, latch, outputs to the laser's MOD and EN inputs, a relay contact in safety relay 1's "
+     "chain. Now", "", "", 1, 150.00,
      "estimate", "", "", "weeks",
      "parts, a small PCB and a DIN-rail case (estimate; Digi-Key was not readable: its API returned 401 and its "
      "pages a bot check)", 80.00, 400.00),

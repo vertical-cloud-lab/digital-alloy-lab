@@ -68,17 +68,32 @@ def props(alloy):
     return MM.ALLOYS[alloy]
 
 
-# start surfaces: (label, alloy for the thermal model, key into flat.json (alloy, finish), absorptance)
+# start surfaces: (label, alloy for the thermal model, key into the flat or powder results, absorptance, source)
 def surfaces():
     out = []
     for al in M.ALLOYS:
         a = M.ABSORPTANCE[al]["start"]
-        out += [(f"{M.LABEL[al]} polished", al, (al, "polished"), a[0]),
-                (f"{M.LABEL[al]} oxidized, smooth", al, (al, "oxidized"), a[1]),
-                (f"{M.LABEL[al]} grit-blasted", al, (al, "blasted"), a[1])]
-    out += [("316 stainless polished", "steel", ("steel", "polished"), M.STEEL["polished"]),
-            ("316 stainless grit-blasted", "steel", ("steel", "blasted"), M.STEEL["oxidized"])]
+        out += [(f"{M.LABEL[al]} polished", al, (al, "polished"), a[0], "flat"),
+                (f"{M.LABEL[al]} oxidized, smooth", al, (al, "oxidized"), a[1], "flat"),
+                (f"{M.LABEL[al]} grit-blasted", al, (al, "blasted"), a[1], "flat")]
+    out += [("316 stainless polished", "steel", ("steel", "polished"), M.STEEL["polished"], "flat"),
+            ("316 stainless grit-blasted", "steel", ("steel", "blasted"), M.STEEL["oxidized"], "flat")]
+    # powder first: a powder layer on the plate. Its absorptance is the traced share the work keeps (all bounces in
+    # the bed), at a 10° tilt; the heat-up uses the plate's properties (a powder layer heats faster: estimate)
+    pw = powder_rows()
+    for al in ("Cu", "NAB", "CuNi90"):
+        for cover in ("monolayer 0.6", "2 layers"):
+            sub = [r for r in pw if (r["alloy"], r["cover"], r["plate"], r["tilt"]) == (al, cover, "polished", 10)]
+            if sub:
+                A = sum(r["work_abs"] / r["on_work"] for r in sub) / len(sub)
+                out.append((f"{M.LABEL[al]} powder first ({cover}) on polished plate", al, (al, cover, "polished"),
+                            round(A, 3), "powder"))
     return out
+
+
+def powder_rows():
+    f = HERE / "out" / H.out_name("powder", WHICH)
+    return json.loads(f.read_text())["rows"] if f.exists() else []
 
 
 def melt_time(A, alloy, T0, ramp_s=0.0, P_full=P, t_max=60.0):
@@ -127,8 +142,9 @@ def groups(r):
 
 def main():
     rows = flat_rows()
+    prow = powder_rows()
     res = []
-    for label, alloy, key, A in surfaces():
+    for label, alloy, key, A, src in surfaces():
         for T0 in T0S:
             t_step, dT_ss, need, alpha = melt_time(A, alloy, T0)
             ramps = {}
@@ -137,8 +153,15 @@ def main():
             ret = {}
             for dz in (19.0, -19.0):
                 for tilt in (0, 3, 6, 10, 15):
-                    m = [r for r in rows if r["lens"] == "planoconvex" and r["defocus"] == dz and r["tilt"] == tilt
-                         and (r["alloy"], r["finish"]) == key]
+                    if src == "flat":
+                        m = [r for r in rows if r["lens"] == H.REAL_LENS[WHICH] and r["defocus"] == dz
+                             and r["tilt"] == tilt and (r["alloy"], r["finish"]) == key]
+                    else:                       # powder runs: focus +19 only; the mean of the random beds
+                        m = [r for r in prow if dz == 19.0 and r["tilt"] == tilt
+                             and (r["alloy"], r["cover"], r["plate"]) == key]
+                        if m:
+                            m = [{k: sum(x.get(k, 0.0) for x in m) / len(m) for k in m[0]
+                                  if isinstance(m[0][k], (int, float))}]
                     if m:
                         ret[f"{dz:+.0f}/{tilt}"] = {k: round(v, 3) for k, v in groups(m[0]).items()}
             res.append(dict(surface=label, alloy=alloy, A=A, T0_K=T0, melts=math.isfinite(t_step),
