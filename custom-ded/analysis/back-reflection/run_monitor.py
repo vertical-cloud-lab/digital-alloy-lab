@@ -5,7 +5,7 @@ fast it has to act.
 The sourced head (Head B, a Raytools BC104-class cladding head, sources/head-optics.md) has a camera beam splitter: a
 45° dichroic plate in the collimated beam between the collimator and the focus module, which sends visible process
 light sideways to a C-mount camera port and passes the 1,080 nm beam. Its small reflectance at 1,080 nm sends a
-share of everything travelling UP through the collimated space into the port, and the forward beam's share to the
+share of everything traveling UP through the collimated space into the port, and the forward beam's share to the
 opposite side. So a photodiode in the camera port sees the return that has come back up through the focus lens
 (`mon_tap` in the tracer), and not the forward beam. This script:
 

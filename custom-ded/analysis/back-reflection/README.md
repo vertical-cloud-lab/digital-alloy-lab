@@ -454,7 +454,7 @@ architecture.md §11's table is regenerated from it):
 | R07 | Two NC bimetal thermostats, about 60 °C, on the QBH receiver and the nozzle holder | $30 (*estimate*) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
-The subsystem comes to $551 expected, $393 low and $2,055 high (`design/out/bom-totals.md`), inside the $500-1,500
+The subsystem comes to $551 expected, $393 low and about $2,000 high (`design/out/bom-totals.md`), inside the $500-1,500
 that architecture.md §12 set aside.
 
 - Thorlabs prices were read through the lab Pi's tunnel on 2026-12-17 (the runner gets only a script stub).
