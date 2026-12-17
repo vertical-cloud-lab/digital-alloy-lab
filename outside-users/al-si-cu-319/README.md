@@ -13,6 +13,21 @@ Nothing here needed hardware, and nobody was contacted. Every number says whethe
 **calculation** from measurements, a **literature** value or an **estimate**. The group is not named, and costs,
 agreements and correspondence are kept out of this repo.
 
+## Data package to share
+
+[`al-si-cu-319-data-package.pdf`](al-si-cu-319-data-package.pdf) (5 pages) is the version to send the group. It
+names no one and holds no prices or correspondence. Each number is labeled as a measurement, calculation, literature
+value or estimate, as in this README.
+
+1. The machine, two frames from the lab's run videos, and the runs so far.
+2. SEM images of the bronze lot and two Al lots, and particle roundness.
+3. Size distributions of the eight Al lots and the bronze lot, and the bronze sieve result.
+4. The 15–63 µm estimate for a 319-type alloy, and what moves the distribution finer.
+5. Rod fit, charge per run and runs, what the lab needs from the group, and timing.
+
+Page images: [1](figures/pages/page-1.png), [2](figures/pages/page-2.png), [3](figures/pages/page-3.png),
+[4](figures/pages/page-4.png), [5](figures/pages/page-5.png).
+
 ## Answers
 
 ### 1. Rod fit: 1-inch bar does not fit. Ask for 3/4-inch bar before the order is placed
@@ -22,7 +37,7 @@ agreements and correspondence are kept out of this repo.
   [325](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/325)/[326](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/326),
   step 4.7). The training SOP, written from AMAZEMET's pre-install call and training videos, says
   "Maximum diameter 20 mm (sealing rod to crucible wall), inner height ~10–12 cm".
-- **The crucible.** It is graphite, 225 cm³ in AMAZEMET's quote. Its bore is about Ø57 mm and the sealing rod about
+- **The crucible.** It is graphite, 225 cm³ in AMAZEMET's specifications. Its bore is about Ø57 mm and the sealing rod about
   Ø12.6 mm, which leaves a gap of about 22 mm. AMAZEMET's engineer gave the gap as "around 20 mm". These two diameters
   are scaled from Indutherm's drawing of the same furnace, not measured
   (`atomizer-charge/` on branch `claude/issue-222-20260925-0343`).
@@ -137,7 +152,7 @@ measure the real yield before the rest is ordered.
 
 | Lever | What it does (literature, unless marked) | On the lab's machine |
 |---|---|---|
-| **Frequency** | The median droplet scales as f^(-2/3) (Lang 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)). For this alloy: about 94 µm at 20 kHz, **59 µm at 40 kHz** and 45 µm at 60 kHz (calculation). AMAZEMET's price list gives d50 80–100 µm at 20 kHz, finer at 40 kHz and finer again at 60 kHz, which is induction-only. On an induction rePOWDER, AlSi9Mg–SiC came out at about 170 µm at 40 kHz and 120 µm at 60 kHz (Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17)) | **Fixed at 40 kHz.** The lab has a single-frequency 40 kHz generator and transducer. 60 kHz would mean buying a new transducer, generator and plates: not by February |
+| **Frequency** | The median droplet scales as f^(-2/3) (Lang 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)). For this alloy: about 94 µm at 20 kHz, **59 µm at 40 kHz** and 45 µm at 60 kHz (calculation). AMAZEMET's product specifications give d50 80–100 µm at 20 kHz, finer at 40 kHz and finer again at 60 kHz, which is induction-only. On an induction rePOWDER, AlSi9Mg–SiC came out at about 170 µm at 40 kHz and 120 µm at 60 kHz (Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17)) | **Fixed at 40 kHz.** The lab has a single-frequency 40 kHz generator and transducer. 60 kHz would mean buying a new transducer, generator and plates: not by February |
 | **Melt flow rate** (nozzle bore, pour pressure) | Less melt per second keeps the film on the plate thin, so it breaks into smaller drops. Too much flow floods the plate and drips. In molten SAC305 at 20 kHz, more feed raised the median from 118 to 143 µm (Wisutmethangoon 2011, [doi:10.1016/j.powtec.2011.02.016](https://doi.org/10.1016/j.powtec.2011.02.016)) | **The main lever.** Graphite nozzles: 0.5 mm standard, 0.7 mm for Al-Si-Mg, which clogs less. The graining pressure was 0.17–0.23 bar, with turbo at 1.5 bar. The Oct 2 Al run poured too fast, so "most of it did not get atomized" (training notes). Use the smallest bore that pours without clogging and the lowest pressure that keeps the stream on the plate |
 | **Amplitude** | Too little and the melt freezes on the plate (Oct 8). More than enough makes the drops *coarser* and the spread wider: raising SAC305 from 60 to 90 % took the median from 100 to 116 µm (Wisutmethangoon 2011) | Slider 50–100 %, plus a choice of booster (1:1, 1.5:1 reducing, 1:1.5 amplifying). Use the lowest amplitude that keeps the whole stream atomizing: about 90 % on a Mo plate with the reducing booster |
 | **Superheat** | Hotter melt is a little less viscous and less likely to freeze on the plate or in the nozzle. SAC305 270 → 350 °C: median 143 → 130 µm (Wisutmethangoon 2011). More superheat also means more oxide | The setpoint is 800–840 °C on the wall thermocouple, against a liquidus of about 600–607 °C for 319.0 ([MakeItFrom](https://www.makeitfrom.com/material-properties/319.0-F-Cast-Aluminum), [Total Materia](https://www.totalmateria.com/en-us/material/3250896)). A small lever: mainly against clogging, since 319 freezes over 60–100 K |
@@ -199,7 +214,7 @@ assuming 60 % of the re-melted powder reaches the pour.
 |---|---|---|
 | Pick the cup route and get the cup: | | |
 | (a) repair the stock cup | days, once 5 measurements are taken | Spare glass and seals came in the spares kit (`atomizer-collection-cup/repair.md`). It is the design that failed, so it needs the cone shields, the splash plate the right way round and the stop rule |
-| (b) AMAZEMET's replacement container | about 4 weeks from order, plus shipping and customs | Per its Dec 3 quote in issue 269. Ordered in the first week of January, it arrives around early-to-mid February |
+| (b) AMAZEMET's replacement container | about 4 weeks from order, plus shipping and customs | Lead time AMAZEMET gave on Dec 3 (issue 269). Ordered in the first week of January, it arrives around early-to-mid February |
 | (c) the lab-built B′ cup | days to weeks | 4 lathe parts (one from 4 in bar), 2 TIG welds, then hydro and leak tests (`atomizer-collection-cup/procedure.md`) |
 | O₂ leak or sensor check, cone shields fitted | about a day | Rate-of-rise on the machine; check the O₂ sensor's flow |
 | Change from bronze back to Al | about 1 h | The full clean, an Al crucible, a Mo plate (38 in stock), a 0.5 or 0.7 mm graphite nozzle (59 in stock), and Al-only sieves |
@@ -220,5 +235,17 @@ every cut weighed, and send the group the measured yield before their bar arrive
   `data/`.
 - `data/rod_fit.csv`, `data/charges_run_so_far.csv`, `data/psd_15_63_by_lot.csv`, `data/lang_d50.csv`,
   `data/yield_scenarios.csv`, `data/summary.json`.
+- `scripts/figures.py`: the six figures in `figures/`, from `data/`, the particle table and the SEM images. The SEM
+  images are read with `git show` from commit `9ae2c34` on PR 288's branch
+  (`preliminary-data/sem-eds-atomized-powders/`), which isn't on `main`; if it's missing, run
+  `git fetch origin pull/288/head` first.
+- `scripts/build_pdf.py`: the PDF and its page images (`figures/pages/`). The two run photos are
+  `docs/static/images/run_melt.jpg` and `run_pour.jpg`.
+- `al-si-cu-319-data-package.pdf`: the data package.
 
-To rebuild: `pip install pandas numpy && python scripts/analysis.py`.
+To rebuild:
+
+```bash
+pip install pandas numpy matplotlib pillow reportlab pymupdf
+python scripts/analysis.py && python scripts/figures.py && python scripts/build_pdf.py
+```

@@ -39,7 +39,7 @@ BAR_1IN_MM = 25.4
 BAR_3_4IN_MM = 19.05
 SOP_MAX_FEED_DIAM_MM = 20.0  # "At most 20 mm across" (SOP PR 325/326, step 4.7); "Maximum diameter 20 mm
                              # (sealing rod to crucible wall)" (training SOP 93fdb54, from the pre-install call)
-CRUCIBLE_CM3_QUOTED = 225.0  # AMAZEMET's quote (atomizer-charge/repowder-reference §2)
+CRUCIBLE_CM3_QUOTED = 225.0  # AMAZEMET's specification (atomizer-charge/repowder-reference §2)
 CRUCIBLE_BORE_MM = 57.0      # scaled from Indutherm GU500 Fig. 61 to 225 cm3; not measured
 SEALING_ROD_MM = 12.6        # scaled, same drawing
 ADAPTER_HALF_WIDTH_MM = 11.0  # rod adapter over the axis, scaled (least certain number)
