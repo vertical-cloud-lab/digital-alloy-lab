@@ -830,6 +830,8 @@ build team should line them up before the stage that needs them.
 - **The back-reflection ramp's steps (6.0047):** the back-reflection thread's.
 - **Per-build drift** (check 8) needs a witness insert (CAD) and a field exception (ftctl), or the layer camera's
   capture code. Each belongs to its own thread.
+- **An input of its own for the calorimeter** (check 4): a second MCC 134, or the stage's input borrowed as check 4
+  describes. The wiring thread's call.
 
 ## Sources
 
