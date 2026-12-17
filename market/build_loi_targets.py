@@ -10,6 +10,8 @@ government labs).
 Usage:
     python market/build_loi_targets.py            # write loi_targets.csv and the README table
     python market/build_loi_targets.py --check    # validate only, write nothing
+    python market/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref <sha>
+        # read thread 1's file from elsewhere (its own branch) and say which commit it was
 
 Ranking: score = likelihood x value (1-25). Ties go to the regional target (Utah, then the
 rest of the Intermountain West, then national), then to the higher value, then to the
@@ -29,6 +31,7 @@ SOURCE = HERE / "loi_targets.yaml"
 OUT_CSV = HERE / "loi_targets.csv"
 VOLUMES = HERE / "part_volumes.csv"  # written by thread 1 (DAL issue 570) on its own branch
 README = HERE / "LOI_README.md"
+LETTERS = HERE / "loi_letters.md"
 
 PART_IDS = [
     "P1-injector",
@@ -107,18 +110,50 @@ def load_source():
     return data["parts"], data["targets"]
 
 
-def load_volumes():
+def _n(v):
+    try:
+        return f"{int(float(v)):,}"
+    except (TypeError, ValueError):
+        return (v or "").strip()
+
+
+def _span(row):
+    lo, mid, hi = (_n(row.get(k)) for k in ("units_low", "units_mid", "units_high"))
+    return f"{lo}-{hi} (mid {mid})" if lo and hi else mid
+
+
+def load_volumes(path=VOLUMES, ref=""):
     """Return {part_id: one-line volume statement} from thread 1's part_volumes.csv, if present.
 
-    Thread 1's column names were not fixed when this was written, so the reader looks for a
-    part-id column and a few likely volume columns, and joins whatever it finds.
+    Thread 1's file (DAL issue 570) has several rows per part. This uses the part's total row
+    (role "total") and its exact-part end-buyer rows, with the units each one counts. Any
+    other layout falls back to joining every column that looks like a volume.
     """
-    if not VOLUMES.exists():
+    path = Path(path)
+    if not path.exists():
         return {}
-    with open(VOLUMES, encoding="utf-8", newline="") as fh:
+    with open(path, encoding="utf-8", newline="") as fh:
         rows = list(csv.DictReader(fh))
     if not rows:
         return {}
+    tag = f"thread 1's part_volumes.csv{' @' + ref if ref else ''}, DAL issue 570; estimates"
+    out = {}
+    if {"part_id", "role", "scope", "units_mid", "unit_counted"} <= set(rows[0]):
+        for pid in PART_IDS:
+            mine = [r for r in rows if r["part_id"].strip() == pid]
+            total = next((r for r in mine if r["role"].strip() == "total"), None)
+            exact = [
+                r for r in mine
+                if r["role"].strip() == "end buyer" and r["scope"].strip().startswith("exact part")
+            ]
+            bits = []
+            if total:
+                bits.append(f"{total['unit_counted'].strip()}: {_span(total)}")
+            for r in exact:
+                bits.append(f"{r['customer_type'].strip()}, {r['unit_counted'].strip()}: {_span(r)}")
+            if bits:
+                out[pid] = "; ".join(bits) + f" [{tag}]"
+        return out
     id_col = next((c for c in ("part_id", "id", "part") if c in rows[0]), None)
     if id_col is None:
         return {}
@@ -128,7 +163,6 @@ def load_volumes():
         if any(k in c.lower() for k in ("unit", "volume", "per_year", "annual", "quantity", "demand"))
         and "source" not in c.lower()
     ]
-    out = {}
     for row in rows:
         pid = (row.get(id_col) or "").strip()
         if pid not in PART_IDS:
@@ -136,7 +170,7 @@ def load_volumes():
         bits = [f"{c}: {row[c].strip()}" for c in wanted if (row.get(c) or "").strip()]
         if bits:
             out.setdefault(pid, []).append("; ".join(bits))
-    return {k: " | ".join(v) + " (market/part_volumes.csv, DAL issue 570)" for k, v in out.items()}
+    return {k: " | ".join(v) + f" [{tag}]" for k, v in out.items()}
 
 
 OUTREACH = {
@@ -291,7 +325,7 @@ def check_outreach(limit=170):
     return errors, counts
 
 
-def readme_table(rows, parts):
+def readme_table(rows, parts, vol_note):
     lines = []
     for pid in PART_IDS:
         sub = [r for r in rows if r["part_id"] == pid]
@@ -308,7 +342,7 @@ def readme_table(rows, parts):
         lines.append("")
     n_named = sum(bool(r["public_speaker"]) for r in rows)
     n_regional = sum(r["region"] != "national" for r in rows)
-    vol = "filled from `part_volumes.csv`" if VOLUMES.exists() else "placeholders until thread 1's `part_volumes.csv` lands"
+    vol = vol_note
     lines.insert(
         0,
         f"{len(rows)} targets across six parts; {n_regional} in Utah or the Intermountain West; "
@@ -330,13 +364,43 @@ def update_readme(table):
     return True
 
 
+def update_letters(volumes):
+    """Fill each <!-- VOL:part --> ... <!-- /VOL --> span in loi_letters.md with a drafter's note."""
+    if not LETTERS.exists():
+        return False
+    text = LETTERS.read_text(encoding="utf-8")
+    for pid in PART_IDS:
+        if pid in volumes:
+            note = (
+                f"[Drafter's note, delete before sending: {volumes[pid]}. "
+                "Size the signer's own need against this.]"
+            )
+        else:
+            note = "[" + VOLUME_PLACEHOLDER.format(part=pid).strip("[]") + "]"
+        text = re.sub(
+            rf"(<!-- VOL:{re.escape(pid)} -->).*?(<!-- /VOL -->)",
+            lambda m: m.group(1) + note + m.group(2),
+            text,
+            flags=re.DOTALL,
+        )
+    LETTERS.write_text(text, encoding="utf-8")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="validate only, write nothing")
+    ap.add_argument("--volumes", default=str(VOLUMES), help="thread 1's part_volumes.csv (default: market/)")
+    ap.add_argument("--volumes-ref", default="", help="commit the volumes file came from, for the record")
     args = ap.parse_args()
 
     parts, targets = load_source()
-    volumes = load_volumes()
+    volumes = load_volumes(args.volumes, args.volumes_ref)
+    if volumes:
+        ref = f" at commit {args.volumes_ref}" if args.volumes_ref else ""
+        vol_note = f"from thread 1's `part_volumes.csv`{ref} (estimates)"
+    else:
+        vol_note = "placeholders until thread 1's `part_volumes.csv` lands"
     rows = rank([row_for(t, parts, volumes) for t in targets])
     errors = validate(rows, parts)
     mail_errors, mail_counts = check_outreach()
@@ -356,7 +420,9 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {OUT_CSV.relative_to(HERE.parent)}")
-    if update_readme(readme_table(rows, parts)):
+    if update_letters(volumes):
+        print(f"updated {LETTERS.relative_to(HERE.parent)}")
+    if update_readme(readme_table(rows, parts, vol_note)):
         print(f"updated {README.relative_to(HERE.parent)}")
 
 

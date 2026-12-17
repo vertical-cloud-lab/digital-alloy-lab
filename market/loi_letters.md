@@ -3,9 +3,9 @@
 *DAL issue 573. Drafts in the signer's voice, following [`loi_template.md`](loi_template.md). Nothing here has
 been sent or agreed: every bracket is for the signer to fill or strike, and no organization named below has seen
 these words. Part facts come from the catalog in
-[aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts); volumes come
-from thread 1's `market/part_volumes.csv` ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570))
-once it lands. Each letter opens and closes like the template (letterhead, date, "To", "Re", and the non-binding
+[aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts); each letter's
+volume note is filled by `build_loi_targets.py` from thread 1's `market/part_volumes.csv`
+([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)) and is for the drafter, not the signer. Each letter opens and closes like the template (letterhead, date, "To", "Re", and the non-binding
 statement and signature); only the body is written out here.*
 
 <!-- FITS lines name the top targets in loi_targets.csv; update them when the ranking changes. -->
@@ -29,7 +29,7 @@ powder becomes hard to clear from printed passages.
 **Why it matters to us.** [Injector faces drive many of our redesign loops, and each loop on a production
 printer costs us about N weeks.] [We would use more alloys than IN625 and IN718 if the data existed.]
 
-**Volume.** [VOLUME: P1-injector, from part_volumes.csv.] If printed cores meet the requirements below, we expect
+**Volume.** <!-- VOL:P1-injector -->[Drafter's note, delete before sending: main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.): 500-1,300 (mid 900); government and university test programs, subscale LOX/H2 or LOX/CH4 workhorse injectors a year: 1-20 (mid 5) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed cores meet the requirements below, we expect
 to need about [N] a year for [engine], from about [year].
 
 **Qualification route.** NASA-STD-6030 with NASA-STD-6033 machine and facility controls, and ASTM F3056 for the
@@ -63,7 +63,7 @@ yielded first in burst.
 **Why it matters to us.** [A conformal tank in our envelope gives about N % more delta-V than spheres.] [Tank lead
 time sets our schedule.]
 
-**Volume.** [VOLUME: P2-tank, from part_volumes.csv.] If tanks of this kind meet the requirements below, we expect
+**Volume.** <!-- VOL:P2-tank -->[Drafter's note, delete before sending: liquid-propellant tanks for spacecraft up to 1,200 kg, a year (Starlink-type electric propulsion excluded): 75-600 (mid 225); satellite makers, half-ESPA-class printed tanks a year (exact design and close variants): 2-40 (mid 10) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If tanks of this kind meet the requirements below, we expect
 to need about [N] a year for [bus or program], from about [year].
 
 **Qualification route.** AIAA S-080 for metallic pressure vessels, NASA-STD-5019 fracture control and NASA-STD-6030,
@@ -92,7 +92,7 @@ review.
 **Why it matters to us.** [Braze joints and machined passages set our cost and scrap rate.] [Coking or cracking
 at the tip sets our overhaul interval.]
 
-**Volume.** [VOLUME: P3-fuelnozzle, from part_volumes.csv.] A LEAP engine carries 18 or 19 nozzles. If printed
+**Volume.** <!-- VOL:P3-fuelnozzle -->[Drafter's note, delete before sending: LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed: 27,000-58,000 (mid 42,000) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> A LEAP engine carries 18 or 19 nozzles. If printed
 tips meet the requirements below, we expect to need about [N] a year for [engine], from about [year].
 
 **Qualification route.** Our process specification under the engine's type certificate (14 CFR Part 33), following
@@ -121,7 +121,7 @@ would review the lab's full-size section of that bracket (or the whole bracket a
 **Why it matters to us.** [A machined bracket wastes most of its titanium billet.] [Forging lead times set our
 schedule.]
 
-**Volume.** [VOLUME: P4-pylonbracket, from part_volumes.csv.] If printed brackets meet the requirements below, we
+**Volume.** <!-- VOL:P4-pylonbracket -->[Drafter's note, delete before sending: printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only): 290-1,400 (mid 530); airframers, A350 pylon brackets a year: 57-576 (mid 120) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed brackets meet the requirements below, we
 expect to need about [N] a year for [program], from about [year].
 
 **Qualification route.** [Our customer's process approval under 14 CFR Part 25 / an FAA Parts Manufacturer
@@ -148,7 +148,7 @@ F-22 cockpit kick-panel bracket that the 574th Aircraft Maintenance Squadron ins
 an aluminum part that was being replaced 80 percent of the time at depot, is the model. As a first article we
 would review the lab's print of that bracket at 0.6 scale, and then [parts we name].
 
-**Volume.** [VOLUME: P5-kickbracket, from part_volumes.csv.] The need covers [N] parts across [fleet], [N] of which
+**Volume.** <!-- VOL:P5-kickbracket -->[Drafter's note, delete before sending: printed metal spare parts a year for US military aircraft (est.): 1,300-20,000 (mid 5,000); depots and MRO shops, F-22 kick-panel brackets a year: 10-60 (mid 24) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> The need covers [N] parts across [fleet], [N] of which
 are titanium or aluminum brackets and fittings of this size. This states a need, not an order.
 
 **Acceptance.** [Engineering authority] disposition under MIL-HDBK-516C airworthiness criteria for secondary,
@@ -178,7 +178,7 @@ matching simulation), is the reference. As a first article we would review the l
 **Why it matters to us.** [Machined or electroformed horns at these bands take N weeks.] [A one-piece horn with an
 integral transition removes a flange and its alignment.]
 
-**Volume.** [VOLUME: P6-horn, from part_volumes.csv.] If printed horns meet the requirements below, we expect to
+**Volume.** <!-- VOL:P6-horn -->[Drafter's note, delete before sending: feed horns built a year for satellites, any route (Starlink-type phased arrays excluded): 1,200-4,900 (mid 2,400); government and university test programs, mm-wave horns for cubesat radiometers a year: 1-20 (mid 5) [thread 1's part_volumes.csv @80c27943, DAL issue 570; estimates]. Size the signer's own need against this.]<!-- /VOL --> If printed horns meet the requirements below, we expect to
 need about [N] a year for [missions or product line], from about [year].
 
 **Qualification route.** RF acceptance on an antenna range (gain, pattern, return loss), dimensional and

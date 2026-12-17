@@ -31,7 +31,8 @@ parts:
     qualification_route: >-
       AIAA S-080 metallic pressure vessels, NASA-STD-6030 and NASA-STD-5019 fracture control, range safety
       (AFSPCMAN 91-710 Vol. 3); Ti-6Al-4V powder-bed specification ASTM F2924; coupon tensile, fatigue,
-      toughness and crack growth, then proof, burst, pressure cycling and GEVS random vibration.
+      toughness and crack growth, then proof, burst, pressure cycling and GEVS random vibration (full test list:
+      qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       Tank requirements (MEOP, propellant, envelope), the vane-to-wall load cases, proof, burst and
       vibration test time, and in-kind engineering.
@@ -46,7 +47,8 @@ parts:
     qualification_route: >-
       The engine maker's process specification under the type certificate (14 CFR Part 33); SAE AMS7003
       for the laser powder-bed process; CoCr powder-bed specification ASTM F3213; flow number and spray
-      pattern, CT of internal passages, then rig and engine test.
+      pattern, CT of internal passages, then rig and engine test; FAA AC 33.15-3 (powder-bed fusion for engine
+      parts) and SAE AMS7032 machine qualification (full test list: qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       Flow-number and spray requirements for a nozzle-tip class, a releasable test geometry, flow-bench and
       spray-rig time, and cost share.
@@ -60,7 +62,9 @@ parts:
     qualification_route: >-
       Airframer process qualification under 14 CFR Part 25 or EASA CS-25; SAE AMS7003 (laser powder-bed
       process) and ASTM F2924 (Ti-6Al-4V); static and fatigue coupons, CT, and a part-level static test;
-      for a replacement part, FAA Parts Manufacturer Approval (14 CFR Part 21 subpart K).
+      for a replacement part, FAA Parts Manufacturer Approval (14 CFR Part 21 subpart K); EASA CM-S-008
+      (additive manufacturing) and SAE AMS7032 machine qualification (full test list: qualification/test_matrix.csv,
+      DAL issue 572).
     they_provide: >-
       A bracket drawing and load cases, allowables targets, static and fatigue test support, and cost
       share.
@@ -75,7 +79,9 @@ parts:
     qualification_route: >-
       USAF airworthiness (MIL-HDBK-516C) with the depot engineering authority's disposition for secondary,
       non-safety-of-flight structure: stress analysis, Ti-6Al-4V coupons (ASTM F2924, E8, E466), fit check,
-      then install and inspect at the next depot visit, as in 2018.
+      then install and inspect at the next depot visit, as in 2018; DoDI 5000.93 (DoD use of additive
+      manufacturing), MIL-STD-1530D structural integrity and the Air Force's AM structures bulletin EZ-SB-19-01
+      (full test list: qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       The legacy drawing or a reverse-engineering data package, loads, fit-check and installation support
       at depot, and a signed customer memorandum where the solicitation asks for one.
@@ -90,7 +96,8 @@ parts:
     qualification_route: >-
       RF acceptance on an antenna range (gain, pattern, return loss), dimensional and surface-roughness
       checks, GEVS random vibration and thermal vacuum; AlSi10Mg powder-bed specification ASTM F3318;
-      NASA-STD-6030 for spaceflight additive parts.
+      NASA-STD-6030 for spaceflight additive parts, at its low-consequence class (full test list:
+      qualification/test_matrix.csv, DAL issue 572).
     they_provide: >-
       RF requirements (band, gain, sidelobes, VSWR), a horn design to print, antenna-range time, and
       in-kind engineering.

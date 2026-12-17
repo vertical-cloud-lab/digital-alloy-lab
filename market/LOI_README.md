@@ -38,7 +38,7 @@ conversation does double duty.
 ## Top targets per part
 
 <!-- BEGIN:top -->
-55 targets across six parts; 35 in Utah or the Intermountain West; 15 with a named public speaker; volumes are placeholders until thread 1's `part_volumes.csv` lands.
+55 targets across six parts; 35 in Utah or the Intermountain West; 15 with a named public speaker; volumes are from thread 1's `part_volumes.csv` at commit 80c27943 (estimates).
 
 **`P1-injector`: NASA 1.2K LOX/GH2 shear-coax injector PC020 (Inconel 625)** (10 targets)
 
@@ -168,12 +168,15 @@ value (1 to 25); ties go to the regional target, then the higher value.
   and trade press. Rows say `verified` when the facts were read on the source page, and `partly verified` when
   some rest on search summaries (several af.mil and trade-press pages refused direct reads). Every named person was
   checked against the linked source; two names that failed were dropped.
-- **Volumes** come from thread 1's `market/part_volumes.csv` ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)).
-  Until that file is on this branch, each row carries a labeled placeholder plus any public figure specific to
-  that target.
-- **Qualification routes** name the main standard and test campaign only; thread 3's
-  `qualification/test_matrix.csv` ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572))
-  has the full test lists, specimen counts, cost and time.
+- **Volumes** come from thread 1's `market/part_volumes.csv` ([issue 570](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/570)):
+  each part's total and its exact-part rows, as estimates, plus any public figure specific to the target. That file
+  lives on thread 1's branch, so this branch does not copy it (the two PRs would conflict). Until it merges, rebuild
+  with `python market/build_loi_targets.py --volumes <their file> --volumes-ref <commit>`; the current numbers are
+  from its commit `80c27943`. Once it merges, a plain rebuild reads it from `market/`. In the letters the volume is
+  a drafter's note: the signer states their own need.
+- **Qualification routes** name the main standards and test campaign only, and use the same standards as thread 3's
+  `qualification/test_matrix.csv` ([issue 572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/572),
+  PR #585 at `32523ee8`), which has the full test lists, specimen counts, cost and time.
 
 ## Using it
 
