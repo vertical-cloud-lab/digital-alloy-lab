@@ -16,9 +16,19 @@ has the order. Sterling's card is the only route that skips the office's queue. 
 parts can land, and the days between get work that needs nothing new ([short answer](#short-answer)).
 
 **Revised again on Thu Dec 17: Jacob joins** (his comment on issue 455). He has run CNC machines, written
-toolpaths and done manual machining. He is in person until the evening of Tue Dec 22, then works remotely until Jan 5.
-The plan gives him the 101 CTB session, the machinist's checks the plan was missing, and the January programs
-([what he does](#jacob-dec-17---jan-5)).
+toolpaths and done manual machining. He is in person until Tue Dec 22, then works remotely until Jan 5. The plan gives
+him the machinist's checks the plan was missing, and the January programs ([what he does](#jacob-dec-17---jan-5)).
+
+**Revised again on Thu Dec 17: Jacob's answers** ([his second comment on issue 455](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/455#issuecomment-7797244301), 06:23 UTC).
+- **His hours:** Thu Dec 17 in the afternoon, Fri Dec 18 and Mon Dec 21 any time, and Tue Dec 22 from 11:30 am to 2 pm.
+  The 101 CTB rating moves from Thursday noon to Thursday afternoon.
+- **His skills:** he is signed off on all of 117 EB's machines and programs in Fusion 360, so the January programs are
+  his, in Fusion 360 with 117 EB's Haas posts.
+- **Josh runs the 101 CTB session, or it's skipped.** Jacob holds ME EN 372, which isn't one of the two courses 101 CTB's
+  manual machines require, and he'd rather Josh ran it ([101 CTB](#101-ctb-on-mon-dec-21-if-the-favor-session-happens)).
+- **From Jan 6** he expects about 4 h a week, and 4 h a day at best. The day-by-day plan leaves him out from Jan 6 until he
+  names his days, and [what his hours would change](#what-jacobs-hours-from-jan-6-would-change) compares the two.
+- **No date moves.**
 
 This is a draft for the people named below to confirm. **Nothing is booked or ordered yet.** ME Orders and approvals
 are Sterling's.
@@ -60,25 +70,29 @@ on issue 455 that evening.
 
 ## Short answer
 
-- **Jacob (from Dec 17):** in person Dec 17-22, then remote until Jan 5 ([his tasks](#jacob-dec-17---jan-5)).
-  - **Thu Dec 17, by noon:** he checks the 101 CTB session's steps, hours and tooling list as a machinist, before
-    Sterling buys its stock and tooling on the card. Until now no machinist had checked them. While 117 EB is still
-    open that day, he also writes down what the January programs have to match: the Haas holders, the ST-25Y's turret
-    and jaws, and its control.
+- **Jacob (from Dec 17):** in person on Thu Dec 17 (afternoon), Fri Dec 18, Mon Dec 21 and Tue Dec 22 (11:30-2), then
+  remote until Jan 5 ([his tasks](#jacob-dec-17---jan-5)).
+  - **Thu Dec 17, afternoon:** he rates each 101 CTB piece from its drawing and STEP file, and marks the tooling list,
+    before Sterling buys its stock and tooling on the card. Until now no machinist had checked them. Before 117 EB
+    closes at 5 pm that day, he also writes down what the January programs have to match: the Haas holders, the
+    ST-25Y's turret and jaws, its control, and the lab's Fusion 360 posts.
   - **Dec 17-18:** the January CAM, with Chris, before Chris leaves at midday on Dec 18.
-  - **Mon Dec 21:** he runs the 101 CTB session if he holds MFGEN 220 or ME EN 382 and TJ opens the lab; otherwise
-    Josh does. Whoever doesn't go fits the Dec 17 prints together at CB 154.
-  - **Tue Dec 22:** he checks January's stock as it lands, then hands off.
-  - **Remote, Dec 23 - Jan 5:** he finishes and checks the January programs:
-    - Haas posts in place of today's `linuxcnc` posts;
+  - **Mon Dec 21:** he fits the Dec 17 prints together at CB 154. Josh runs the 101 CTB session if TJ opens the lab and
+    Josh holds MFGEN 220 or ME EN 382.
+  - **Tue Dec 22, 11:30-2:** he checks January's stock if it has landed, then hands off.
+  - **Remote, Dec 23 - Jan 5, in Fusion 360:** he programs and checks the January pieces:
+    - Haas programs for the DM-1 and VF-4, in place of the repo's FreeCAD `linuxcnc` posts;
     - the ST-25Y programs, which don't exist yet;
     - MK-22b's bore, once the collimator is measured;
     - a run sheet for the Jan 6-8 shop days.
-  - **No date moves,** at the low, expected or high hours: his in-person days come before the parts do. What he adds
-    is a machinist on the programs that January's three shop days depend on, which the plan's hours already assume
-    are right.
-  - **If he is also in from Jan 6** (4 h a day, not confirmed), FT-1's pieces finish a day sooner at the expected
-    hours. At the high hours, FT-0's purge and heat moves from after Jan 15 to Thu Jan 14.
+  - **No date moves** with his hours as given, at the low, expected or high hours: his in-person days come before the
+    parts do. What he adds is a machinist on the programs that January's three shop days depend on, which the plan's
+    hours already assume are right.
+  - **From Jan 6, about 4 h a week (4 h a day at best).** Neither moves first tracks or first coupons. A 4 h block on
+    Wed Jan 6 finishes FT-1's pieces a day sooner, as 4 h a day does; a Friday block changes nothing. Where his hours
+    count is after Jan 15: FT-1T3's and FT-1V's 35 pieces still need about 136 h (72-205 h). At 4 h a day he could make
+    most of the T3 bed by first coupons; at 4 h a week, one slice of it
+    ([details](#what-jacobs-hours-from-jan-6-would-change)).
 - **BYU's ordering lag is now in every date** ([`order-now.md` section 0](order-now.md#0-thursday-morning-dec-17-in-this-order)).
   - Sterling approves on Thu Dec 17. The ME office places most orders on Fri Dec 18, and each vendor's lead time
     starts then. In-stock US orders are in hand Mon Dec 21 - Mon Dec 28 if 350 EB takes in packages over the break,
@@ -172,8 +186,9 @@ on issue 455 that evening.
   - January's shop would need about 22 more hours of machine and bench time (plus about 19 h of CAM, which fits in the
     break).
 - **101 CTB on Mon Dec 21, if TJ can open it as a favor.**
-  - Jacob runs it if he holds MFGEN 220 or ME EN 382, and Josh otherwise. Jacob checks its tooling list by noon on
-    Thu Dec 17.
+  - Josh runs it, if he holds MFGEN 220 or ME EN 382. 101 CTB's page allows no other way onto its manual machines
+    ("No exceptions to this rule"), and Jacob's ME EN 372 isn't on it. Without Josh, skip the session: it moves no date.
+  - Jacob rates each piece from its drawing and STEP file, and marks the tooling list, on Thursday afternoon.
   - Make MK-06a, the 304 stainless piston rod. SendCutSend can't make it, and Xometry would cost $688 to have it in
     time.
   - Then do MK-10a's lathe work as far as the day goes.
@@ -196,55 +211,100 @@ on issue 455 that evening.
     working day's video.
   - Ronnie and Chris review videos on Dec 21, 23 and 30, and Ronnie the gas panel's on Jan 5.
   - Audrey prepares remotely on Dec 19-20.
-  - Jacob finishes and checks the January programs from Dec 23 to Jan 5.
+  - Jacob programs and checks the January pieces in Fusion 360 from Dec 23 to Jan 5.
 
 ## People
 
 | Person | In person | Remote | In this plan | To confirm |
 |---|---|---|---|---|
 | Chris | Dec 17; Dec 18 until midday; back about Jan 4; classes from Jan 6 | reviews videos now and then | Dec 17-18: CAM with Jacob, fit-check prints, 117 EB bookings for Jan 6-15, the hand-off video. Jan 4-5: bench and assembly. From Jan 6: 117 EB and assembly | hours on Jan 4-5 and from Jan 6 |
-| Josh | Dec 21-23, and Dec 28 on, outside BYU holidays; classes from Jan 6 | - | the 101 CTB session if it happens and Jacob can't run it, else the fit-check of the prints (Dec 21); bench work on the bought pieces; the cabinet; the Pi I/O node (Dec 29) and the laser check-in (Dec 30); the frame and the cabinet wiring (Jan 5); from Jan 6, 117 EB and assembly | Dec 17; TJ's answer about Dec 21; MFGEN 220 or ME EN 382 |
+| Josh | Dec 21-23, and Dec 28 on, outside BYU holidays; classes from Jan 6 | - | the 101 CTB session if it happens (he runs it), else the fit-check of the prints (Dec 21); bench work on the bought pieces; the cabinet; the Pi I/O node (Dec 29) and the laser check-in (Dec 30); the frame and the cabinet wiring (Jan 5); from Jan 6, 117 EB and assembly | Dec 17; TJ's answer about Dec 21; MFGEN 220 or ME EN 382 |
 | Audrey | "a lot" from Sat Dec 19; classes from Jan 6 | yes | Dec 19-20: remote prep and the receiving checklist. Dec 21: CB 154 prep and the safety paperwork. Dec 21-23, Dec 28-30 and Jan 4: receiving, the paperwork (Dec 28) and bench work (Dec 30). Jan 5: cabinet wiring. From Jan 6: 117 EB and assembly | her days and hours; machine sign-offs |
 | Brandon | - | from Dec 19: videos, drawings, CAM, the order list | the order list and the buy-or-make table (Dec 19), the January CAM (Dec 20), then each working day's video and the next shop day's programs | time of day for reviews |
 | Ronnie | away until classes start; assumed in from Jan 6 | reviews videos | video reviews on Dec 21, 23 and 30, and Jan 5; from Jan 6, 117 EB and bench work (Jan 6-7), the cabinet wiring's last 1.5 h (Jan 7), and S2's box (Jan 11) | whether he's in from Jan 6, and his hours |
 | Michael Keyes | works in 117 EB | - | word of any day 117 EB's lights are on over the break; Haas sign-offs from Jan 6 | - |
-| Jacob | Dec 17 until the evening of Tue Dec 22 | from the evening of Dec 22 to Jan 5 | Dec 17: the 101 CTB check (by noon), the 117 EB read-off, CAM. Dec 18: CAM; 101 CTB's stock and kit, if the session is on. Dec 21: the 101 CTB session if he holds MFGEN 220 or ME EN 382, else the fit-check of the prints. Dec 22: the January stock check and his hand-off. Remote: Haas posts and checks (by Dec 29), the ST-25Y programs (by Jan 4), MK-22b's bore (from Dec 30), the Jan 6-8 run sheet (Jan 4) | MFGEN 220 or ME EN 382; his hours; machine sign-offs; his CAM software; whether he's in from Jan 6 |
+| Jacob | Thu Dec 17 afternoon; Fri Dec 18 and Mon Dec 21 any time; Tue Dec 22 11:30-2. From Jan 6 about 4 h a week (4 h a day at best), days not set | from Dec 22 to Jan 5 | signed off on all of 117 EB's machines; CAM in Fusion 360; volunteers. Dec 17: the 101 CTB rating, the 117 EB read-off, CAM. Dec 18: CAM; 101 CTB's stock and kit, if the session is on. Dec 21: the fit-check of the prints. Dec 22: the January stock check and his hand-off. Remote, in Fusion 360: Haas programs and checks (by Dec 29), the ST-25Y programs (by Jan 4), MK-22b's bore (from Dec 30), the Jan 6-8 run sheet (Jan 4). From Jan 6: only in the scenarios | his rating of the 101 CTB pieces; how he'd make MK-03s; his day and hours from Jan 6 |
 | Carl, Gage | unknown | unknown | the open slot in the "+ one more" scenario | availability |
 | Sterling | - | - | Thu Dec 17: the line to the ME office, the Zaber requisition, the card orders (SendCutSend by 1 pm Mountain) and everything else through ME Orders, Xometry's quote included; approvals | the ME office's answer |
 
 Audrey is the plan's third person: with Chris and Josh alone at the expected hours, S1's optics wait until Thu Jan 14
 and S2's box isn't done by Jan 15, so first tracks slip past the plan's window. Jacob moves no date in the model: his
-in-person days come before the parts land, and the plan doesn't count him from Jan 6 until he says. His value is the
-machinist's work on the programs, which the hours assume. The open slot stays for whichever of Carl or Gage can come
+in-person days come before the parts land, and the plan doesn't count him from Jan 6 until he names his days. His value
+is the machinist's work on the programs, which the hours assume. The open slot stays for whichever of Carl or Gage can come
 in.
 
 ## Jacob, Dec 17 - Jan 5
 
-Jacob (issue 455, Dec 17) has run CNC machines, written toolpaths and done manual machining. He is in person until the
-evening of Tue Dec 22 and works remotely from then until Jan 5. These are his sessions in the plan; his hours are the
-plan's assumption until he confirms them.
+Jacob (issue 455, Dec 17) has run CNC machines, written toolpaths and done manual machining. He is signed off on all of
+117 EB's machines, programs in Fusion 360, and volunteers. He is in on Thu Dec 17 in the afternoon, Fri Dec 18 and
+Mon Dec 21 any time, and Tue Dec 22 from 11:30 am to 2 pm, then works remotely until Jan 5. These are his sessions in
+the plan.
 
 | When | Where | Task |
 |---|---|---|
-| Thu Dec 17, by noon | desk | **101 CTB check.** Read the [session's steps, hours and tooling list](#101-ctb-on-mon-dec-21-if-the-favor-session-happens) as a machinist. Mark what 101 CTB or 117 EB can lend, what Sterling buys on the card that day, and what to drop. Tell Chris and Josh whether you hold MFGEN 220 or ME EN 382 |
-| Thu Dec 17 | 117 EB, on its last open day | **Read-off,** with the lab assistant's OK. Write down the DM-1's and VF-4's holders (CT40, per Michael Keyes) and the tools the lab stocks, and the ST-25Y's turret stations, live-tool holders, jaws and control version. Also note whether the lab has soft jaws for thin tube. The programs and set-up sheets have to match these, and the repo only has the makers' published figures |
-| Thu Dec 17 - Fri Dec 18 | desk, with Chris | **The January CAM.** In the generated plan, MK-10c, MK-06a, MK-15c and MK-12 are his. Settle the CAM software and the Haas post with Chris before Chris leaves at midday on Dec 18 |
-| Fri Dec 18 | CB 154 | **101 CTB prep,** only if the session is on. Receive its stock and tooling; mic MK-06a's tube (0.497-0.501 in.); print MK-10a's two Ø88.8 end plugs on the lab's H2D; pack the kit |
-| Mon Dec 21 | 101 CTB, or CB 154 | **The 101 CTB session,** if he holds MFGEN 220 or ME EN 382 and TJ opens the lab; Josh runs it otherwise. If he isn't at 101 CTB, he and Josh fit the Dec 17 prints together and against their drawings, and log what to change before January's metal |
-| Tue Dec 22 | CB 154 | **January stock check,** as McMaster's stock lands. Check alloy, size and length against each set-up sheet, mark the blanks, and stage each piece's stock with its printed set-up sheet. Then **the hand-off:** commit the CAM and notes, and list on issue 455 what is left |
-| By Tue Dec 29 | remote | **Haas posts and checks** for January's mill setups on the DM-1 and VF-4: MK-22b, MK-10a's mill work, MK-10c, MK-15c, MK-19b, MK-21a and the box (E1). Use a Haas post in place of today's `linuxcnc` posts (`%`, an O number, `M30`), put G54 at each set-up sheet's stock corner, and number the tools as 117 EB loads them. Simulate each, and check each set-up sheet's holding, stock, tools and stick-out |
-| By Mon Jan 4 | remote | **The ST-25Y programs,** which don't exist yet, for MK-06a, MK-10a, MK-19b and MK-21a. That covers the turned and live-tool operations, the turret's tool list, and how each thin wall is held (MK-06a's 0.89 mm; MK-10a's 3.18 mm on its end plugs). Simulate each |
+| Thu Dec 17, afternoon | desk | **101 CTB rating.** Rate each piece in the [101 CTB table](#101-ctb-on-mon-dec-21-if-the-favor-session-happens) from its drawing and STEP file: sure, probably, or not in a day, with your own hours. Mark the tooling list: what 101 CTB or 117 EB can lend, what Sterling buys on the card that day, and what to drop. Josh runs the session |
+| Thu Dec 17, before 5 pm | 117 EB, on its last open day | **Read-off,** with the lab assistant's OK. Write down the DM-1's and VF-4's holders (CT40, per Michael Keyes) and the tools the lab stocks, and the ST-25Y's turret stations, live-tool holders, jaws and control version. Also note whether the lab has soft jaws for thin tube, which Fusion 360 posts it uses for the three Haas machines, and whether the collet lathe takes MK-03s's 5/16 in. Macor rod. The programs and set-up sheets have to match these, and the repo only has the makers' published figures |
+| Thu Dec 17 - Fri Dec 18 | desk, with Chris | **The January CAM.** In the generated plan, MK-10c, MK-06a, MK-03s, MK-15c and MK-12 are his. Settle with Chris before he leaves at midday on Dec 18: Fusion 360, with 117 EB's Haas posts |
+| Fri Dec 18 | CB 154 | **101 CTB prep,** only if the session is on (Josh is away Dec 18-20). Receive its stock and tooling; mic MK-06a's tube (0.497-0.501 in.); print MK-10a's two Ø88.8 end plugs on the lab's H2D; pack the kit for Josh |
+| Mon Dec 21 | CB 154 | **Fit-check.** Fit the Dec 17 prints together and against their drawings (with Josh, if he isn't at 101 CTB), and log what to change before January's metal |
+| Tue Dec 22, 11:30-2 | CB 154 | **January stock check,** if McMaster's stock has landed (Audrey checks it in otherwise). Check alloy, size and length against each set-up sheet, mark the blanks, and stage each piece's stock with its printed set-up sheet. Then **the hand-off** by 2 pm: commit the CAM and notes, and list on issue 455 what is left |
+| By Tue Dec 29 | remote | **Haas programs and checks** for January's mill setups on the DM-1 and VF-4: MK-22b, MK-10a's mill work, MK-10c, MK-15c, MK-19b, MK-21a and the box (E1). Program each in Fusion 360 from its STEP file and post it with 117 EB's Haas posts, in place of the repo's FreeCAD `linuxcnc` posts. Put G54 at each set-up sheet's stock corner, and number the tools as 117 EB loads them. Simulate each, check each set-up sheet's holding, stock, tools and stick-out, and commit the posted programs and Fusion's set-up sheets beside the old ones |
+| By Mon Jan 4 | remote | **The ST-25Y programs,** which don't exist yet, for MK-06a, MK-10a, MK-19b and MK-21a, in Fusion 360. That covers the turned and live-tool operations, the turret's tool list, and how each thin wall is held (MK-06a's 0.89 mm; MK-10a's 3.18 mm on its end plugs). Simulate each |
 | From Wed Dec 30 | remote | **MK-22b's bore.** Once Josh has measured the collimator at the laser check-in, set the bore to the measured diameter + 0.10, then re-post and simulate it. MK-22b is S1's last piece, cut on Jan 6, so this is on the critical path |
 | Mon Jan 4 | remote | **The Jan 6-8 run sheet:** each Haas machine's setups in order, the tools to load, the stock cut list and the questions for the lab assistant. Flag any session whose hours look wrong. Brandon reviews it on Jan 5 |
 
 - **Where the programs are.** The repo's are FreeCAD CAM posted for LinuxCNC: [`../fab/gcode/`](../fab/gcode/), written
   by [`../fab/cam.py`](../fab/cam.py). Their set-up sheets are in [`../fab/out/setup-sheets.md`](../fab/out/setup-sheets.md),
-  generated and not yet checked by a machinist. Any CAM package will do, as long as each posted program and its set-up
-  sheet go in the repo beside the old ones.
+  generated and not yet checked by a machinist. Jacob programs in Fusion 360. Each piece's STEP file is in
+  [`../fab/out/xometry/step/current/`](../fab/out/xometry/step/current/) (the design merged at `7f43d8c9`), else
+  [`../flat/out/step-machined/`](../flat/out/step-machined/), and its drawing, which governs, in
+  [`../fab/drawings/`](../fab/drawings/). Each posted program and its set-up sheet go in the repo beside the old ones.
 - **No extra hours.** The plan's CAM allowance covers this work: 14 h for the pieces kept for January (7-20 h). The
   remote days are where it lands if Dec 17-18 runs short.
 - **MK-03s is Macor.** Michael Keyes says the ST-25Y's jaws would crush it, but the plan still has it on the ST-25Y on
-  Thu Jan 7. Jacob is asked [below](#open-questions-short-enough-to-paste-into-slack) how he would make it by hand.
+  Thu Jan 7 (1.5 h) until Jacob says how he'd make it by hand.
+  - **The files:** [drawing](../fab/drawings/MK-03s.pdf) and [STEP](../flat/out/step-machined/MK-03s.step).
+  - **The piece:** four standoffs that hold FT-0's heated well block (MK-03, about 200 °C) up off the deck, each on an
+    M3 304 screw from below. Each is Ø7.94 (the 5/16 in. rod as bought: McMaster 8489K75, `parts.csv` H4) x 12.70
+    +-0.02 long, with a Ø3.4 hole through, and the four have to match within 0.01 so the block sits level.
+  - **The fab plan's steps:** part off at 13.2, face both ends to length, and drill 3.4 through, with carbide, a slow
+    feed (0.02 mm/rev, pecking) and coolant to keep the dust wet. `route.py`'s other way is a diamond saw and a drill
+    press.
+  - **Questions for Jacob:** does 117 EB's collet lathe (it takes stock under 1 in.) hold the rod without crushing it?
+    Would the lab allow Macor on it? Would you lap the four together to length?
+  - **The same question comes back later:** MK-24s, the T3 block's Macor standoffs (FT-1T3), is made the same way.
+
+### What Jacob's hours from Jan 6 would change
+
+Jacob expects about 4 h a week from Jan 6, and 4 h a day at best. The plan runs both, with his weekly block early in the
+week (Wednesdays, so Jan 6, 117 EB's first day) or late (Fridays), because the day matters as much as the hours. The
+comparison is with the plan, which leaves him out from Jan 6. These are the
+[scenario rows](#scenarios) "with Jacob in from Jan 6".
+
+| From Jan 6 | Expected hours, through Jan 15 | High hours, through Jan 15 | First tracks and first coupons |
+|---|---|---|---|
+| None (the plan) | FT-1's pieces done Fri Jan 8; FT-0's purge and heat Wed Jan 13 | FT-1's pieces Mon Jan 11; S2's box Thu Jan 14; FT-0 in the box Fri Jan 15; purge and heat after Jan 15 | about Thu Jan 14 (Fri Jan 15 more likely), and about Thu Feb 4 |
+| 4 h a week, on Wednesdays | FT-1's pieces Thu Jan 7, a day sooner | S2's box Wed Jan 13; FT-0 in the box Thu Jan 14; purge and heat Fri Jan 15 | no change |
+| 4 h a week, on Fridays | no change | no change | no change |
+| 4 h a day | FT-1's pieces Thu Jan 7, a day sooner | FT-1's pieces Fri Jan 8; S1's optics Mon Jan 11; S2's box Tue Jan 12; FT-0 in the box Wed Jan 13; purge and heat Thu Jan 14 | no change |
+
+- **Neither moves first tracks or first coupons.** First tracks wait on the LSO, EHS, Facilities and a PC (about
+  Jan 14-15), and first coupons on the Zaber stages (about Feb 4). Through Jan 15, his hours are insurance for the high
+  case. At 4 h a day they bring FT-0's purge and heat back inside the window, and a Wednesday block nearly does.
+- **Where his hours count is after Jan 15.** FT-1T3, the T3 bed (21 pieces), and FT-1V, the cube (14 pieces), still
+  need about 136 h of machine, CAM and bench time: 72 h at the low hours, 205 h at the high ones. About 60 h of that is
+  on the Haas machines (`route.py`'s recommended mix). The T3 bed is 73 h of it (40-113 h): 14 h on the ST-25Y, 15 h on
+  the DM-1, 1 h on the router, 14 h at the bench and 29 h of CAM. Its block's wire EDM takes 6-16 working days out and
+  back, so the block goes first.
+  - **At 4 h a day,** he gives about 84 h from Jan 6 to first coupons, about Thu Feb 4 (21 working days, MLK Day out).
+    The plan's work through Jan 15 doesn't need him, so most of that could go to the T3 bed: about all of it at the
+    expected hours. He could own its machining while the others assemble and run FT-0 and FT-1.
+  - **At 4 h a week,** he gives about 16-20 h by Feb 4: one slice, such as the T3 bed's ST-25Y pieces (14 h), or the
+    Macor standoffs (MK-03s, then MK-24s) and the tight bores, or the programs. Chris, Josh, Audrey and Ronnie make the
+    rest while they also assemble and run FT-0 and FT-1.
+- **Either way, the machinist's work is what the plan lacks most:** the programs, the setups and the tight pieces
+  (MK-22b's bore, MK-19b's and MK-21a's ±.0005″ bores, the Macor standoffs). Four hours a week on those is worth more
+  than the same hours on bench work anyone can do.
 
 ## Labs and supervision
 
@@ -258,7 +318,9 @@ plan's assumption until he confirms them.
     high hours.
 - **101 CTB machining lab:**
   - In term, book at least 2 h ahead. A TA lets you in, one person per project, and a staff member has to meet us
-    there. Its manual machines need MFGEN 220 or ME EN 382.
+    there. Its manual machines need MFGEN 220 or ME EN 382. Its page (read through the lab Pi at 06:29 UTC on Dec 17)
+    says: "In order to use the Manual Machining Equipment during Open Hours, you must have completed, or be enrolled
+    in, MFGEN 220 or ME EN 382. No exceptions to this rule."
   - Over the break it is possible only on Mon Dec 21 (building open 7:30-3:30), only as a personal favor, and only
     with our own tooling.
 - **CB 154 (the build's lab): receiving, bench work, wiring and assembly.** No laser and no powder before the
@@ -274,23 +336,23 @@ These are the expected hours in scenario C:
 - 117 EB at semester hours from Jan 6;
 - the CNC pieces bought as `out/cnc-compare.md` says;
 - every order approved Thu Dec 17, with BYU's ordering lag, and 350 EB taking in packages on the break's working days;
-- Chris, Josh and Audrey; Jacob in person until Dec 22 and remote to Jan 5; Ronnie from Jan 6.
+- Chris, Josh and Audrey; Jacob in person on his hours until Dec 22 and remote to Jan 5; Ronnie from Jan 6.
 
 This is a copy of [`out/break-summary.md`](out/break-summary.md). [`out/break-days.md`](out/break-days.md) splits each
 day into sessions, with the low, expected and high hours and the supervision. The 101 CTB session shows on Dec 21 as an
-option: if it happens, Jacob is there all day (Josh if Jacob can't run it), and the other one does the fit-check of the
-prints. The scenario table shows that this moves no assembly date, whichever of them goes.
+option: if it happens, Josh is there all day, and Jacob does the fit-check of the prints. The scenario table shows that
+this moves no assembly date.
 
 <!-- summary:start (break_plan.py fills this in) -->
 | Date | In person | 117 EB machines (pieces, expected h) | Bench, prints and assembly | Remote and desk |
 |---|---|---|---|---|
-| Thu Dec 17 | Chris, Jacob | - | H2D prints MK-18a; bench: MK-18a (Chris); H2D prints MK-17b, MK-20a, MK-20c; 117 EB read-off (Jacob); fit-check prints (Chris) | CAM MK-22b, MK-10a, MK-10c (Chris); CAM MK-10c, MK-06a (Jacob); orders (Sterling); bookings (Chris); 101 CTB check (Jacob) |
-| Fri Dec 18 | Chris, Jacob | - | bench: MK-17b, MK-20a, MK-20c (Chris); hand-off (Chris); 101 CTB prep (Jacob) | CAM MK-06a, MK-03s, MK-15c (Chris); CAM MK-15c, MK-12 (Jacob) |
+| Thu Dec 17 | Chris, Jacob | - | H2D prints MK-18a; bench: MK-18a (Chris); 117 EB read-off (Jacob); fit-check prints (Chris) | CAM MK-22b, MK-10a, MK-10c (Chris); CAM MK-10c (Jacob); orders (Sterling); bookings (Chris); 101 CTB rating (Jacob) |
+| Fri Dec 18 | Chris, Jacob | - | H2D prints MK-17b, MK-20a, MK-20c; bench: MK-17b, MK-20a, MK-20c (Jacob); hand-off (Chris); 101 CTB prep (Jacob) | CAM MK-10c, MK-06a (Chris); CAM MK-06a, MK-03s, MK-15c, MK-12 (Jacob) |
 | Sat Dec 19 | - | - | - | review (remote) (Brandon); prep (remote) (Audrey) |
 | Sun Dec 20 | - | - | - | CAM review (remote) (Brandon); prep (remote) (Audrey) |
-| Mon Dec 21 | Josh, Audrey, Jacob | - | 101 CTB favor session (Jacob (if 101 CTB agrees; else Josh)); fit-check of the printed copies (Josh, Jacob); CB 154 prep (Audrey); receiving (Audrey) | video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
+| Mon Dec 21 | Josh, Audrey, Jacob | - | 101 CTB favor session (Josh (if 101 CTB agrees)); fit-check of the printed copies (Jacob, Josh); CB 154 prep (Audrey); receiving (Audrey) | video review (remote) (Ronnie, Chris); safety paperwork (Audrey) |
 | Tue Dec 22 | Josh, Audrey, Jacob | - | **assembly: cabinet rails** (Josh); January stock check (Jacob); receiving (Audrey) | hand-off (Jacob); video and CAM review (remote) (Brandon) |
-| Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); Haas posts and checks (remote) (Jacob); video and CAM review (remote) (Brandon) |
+| Wed Dec 23 | Josh, Audrey | - | bench: MK-01, MK-09a, MK-09c, MK-09d, MK-09f, MK-09g, MK-02c, MK-02e, MK-12, MK-15a (Josh); receiving (Audrey) | video review (remote) (Ronnie, Chris); Haas programs and checks (remote) (Jacob); video and CAM review (remote) (Brandon) |
 | Thu Dec 24 | BYU holiday | | | |
 | Fri Dec 25 | BYU holiday | | | |
 | Mon Dec 28 | Audrey | - | receiving (Audrey) | safety paperwork (Audrey); ST-25Y programs (remote) (Jacob); video and CAM review (remote) (Brandon) |
@@ -348,11 +410,11 @@ How the plan is filled ([`break_plan.py`](break_plan.py)):
 | CB 154 prep | Audrey | Mon Dec 21 | clear and measure the bench area; mark S1's footprint and the cabinet's place; check the outlets, the network drop and where the chilled-water tap is; set up a receiving shelf with bins labeled by `parts.csv` id. Needs nothing new |
 | Safety paperwork | Audrey, with Brandon's review | Mon Dec 21 and Mon Dec 28 (desk) | drafts of the laser SOP and the authorized-user list (S11) for the LSO, then the powder-handling notes for EHS's review. The LSO's word and EHS's review gate first tracks |
 | Receive and check each delivery | Audrey (Josh on Jan 5) | each working day 350 EB may take in packages: Dec 21-23, Dec 28-30, Jan 4-5 | pick up at 350 EB, and freight over 70 lb (the laser, the bench) at the ELLB freight dock; photos and a POV video of each. Unbox each used one-off (L1, L3, L4, L5b, G5) the day it lands, and check it while it can still be returned |
-| CAM and simulation for the pieces kept for January | Chris and Jacob (Dec 17-18), then Jacob remotely (Haas posts by Dec 29, the ST-25Y programs by Jan 4, MK-22b's bore from Dec 30); Brandon reviews (Dec 20, then before each shop day) | by Tue Jan 5 | simulate in CAMotics or NC Viewer. The set-up sheets are in [`../fab/out/setup-sheets.md`](../fab/out/setup-sheets.md). Every January program should be proven in simulation before Jan 6 |
+| CAM and simulation for the pieces kept for January | Chris and Jacob (Dec 17-18), then Jacob remotely in Fusion 360 (Haas programs by Dec 29, the ST-25Y programs by Jan 4, MK-22b's bore from Dec 30); Brandon reviews (Dec 20, then before each shop day) | by Tue Jan 5 | simulate in CAMotics or NC Viewer. The set-up sheets are in [`../fab/out/setup-sheets.md`](../fab/out/setup-sheets.md). Every January program should be proven in simulation before Jan 6 |
 | Fit-check prints | Chris | Thu Dec 17 on 117 EB's printers (its last open day), then the lab's H2D | window stack MK-02a/d/e, beam-tube half-shells MK-10a, T3 block and heater plate MK-24/25, T3 nozzle and collector MK-27a/c. If 101 CTB happens, also two Ø88.8 end plugs for MK-10a (Jacob, Dec 18) |
-| 101 CTB check, and 117 EB read-off | Jacob | Thu Dec 17 (the check by noon) | a machinist's check of the 101 CTB session's steps, hours and tooling before the card orders; the Haas holders, turret, jaws and control, written down while 117 EB is still open |
-| Fit the prints together | Josh and Jacob (whoever isn't at 101 CTB) | Mon Dec 21 | the Dec 17 prints against each other and their drawings; log what to change before January's metal. Needs nothing new |
-| January stock check | Jacob (Audrey if the stock lands after Dec 22) | Tue Dec 22 | McMaster's stock against each set-up sheet; mark the blanks; stage each piece's stock with its set-up sheet for Jan 6 |
+| 101 CTB rating, and 117 EB read-off | Jacob | Thu Dec 17, afternoon (117 EB closes at 5 pm) | a machinist's rating of the 101 CTB pieces and tooling before the card orders; the Haas holders, turret, jaws, control and Fusion 360 posts, written down while 117 EB is still open |
+| Fit the prints together | Jacob, with Josh if he isn't at 101 CTB | Mon Dec 21 | the Dec 17 prints against each other and their drawings; log what to change before January's metal. Needs nothing new |
+| January stock check | Jacob (Audrey if the stock isn't in by 2 pm on Dec 22) | Tue Dec 22, 11:30-2 | McMaster's stock against each set-up sheet; mark the blanks; stage each piece's stock with its set-up sheet for Jan 6 |
 | Jan 6-8 run sheet | Jacob, with Brandon's review | Mon Jan 4 (remote) | each Haas machine's setups in order, the tools to load, the stock cut list and the questions for the lab assistant |
 | Bench work on the bought pieces | Josh, Audrey and Chris | Wed Dec 23 (SendCutSend CNC and OSH Cut), Wed Dec 30 (SendCutSend sheet), Tue Jan 5 (Xometry) | deburr and check each piece, and tap MK-09g's three M5 holes by hand |
 | Cabinet: DIN rails cut and loaded, labeled and pre-wired | Josh | Tue Dec 22 | AutomationDirect's rail parts (C6), in on Dec 22 through ME Orders (Dec 21 on the card). This needs no enclosure, laser or frame |
@@ -503,17 +565,27 @@ prices and dates, and the reason for its call.
 ## 101 CTB on Mon Dec 21 (if the favor session happens)
 
 The building is open 7:30 am - 3:30 pm. With no paid staff, the lab opens only if TJ does it as a personal favor, and we
-bring our own tooling. Josh asks him. Chris, Josh and Jacob settle it by noon on Thu Dec 17, because the stock and any
-tooling bought must go on Sterling's card that day to be in hand on Fri Dec 18. **Jacob runs the session** if he holds
-MFGEN 220 or ME EN 382: he has manual machining experience, and Dec 22 is his last day in person. Otherwise Josh runs
-it. The lab takes one person per project, so the other one fits the Dec 17 prints together at CB 154. If TJ allows a
-second person, that one films and assists. Placed by the ME office on Friday, McMaster's
-tubes would land Mon Dec 21 at the earliest, too late for the session.
+bring our own tooling. Josh asks him, and settles it with Chris on Thu Dec 17, because the stock and any tooling bought
+must go on Sterling's card that day to be in hand on Fri Dec 18. Check that McMaster's pages still say "Delivers
+tomorrow" when paying: Jacob's rating comes in the afternoon, not by noon.
 
-**Pieces, in order.** These are manual hours from a desk estimate that no machinist has checked yet. Jacob checks
-them, and the tooling list below, by noon on Thu Dec 17. They come out about
-equal to the CNC plan's machine hours, because these pieces are nearly all setups. Someone new to the machines could
-take 25-50 % longer.
+**Josh runs the session,** if he holds MFGEN 220 or ME EN 382. 101 CTB's page, read through the lab Pi at 06:29 UTC on
+Dec 17, says: "In order to use the Manual Machining Equipment during Open Hours, you must have completed, or be enrolled
+in, MFGEN 220 or ME EN 382. No exceptions to this rule." Jacob holds ME EN 372, *Mechanical System Design Fundamentals*
+in BYU's catalog, which isn't one of the two. He volunteers, and he'd rather Josh ran it if Josh is willing. **If Josh
+holds neither course, skip the session:** it moves no date. The lab takes one person per project, so Jacob fits the
+Dec 17 prints together at CB 154. If TJ allows a second person, that one films and assists. Placed by the ME office on
+Friday, McMaster's tubes would land Mon Dec 21 at the earliest, too late for the session.
+
+**Pieces, in order.** These are manual hours from a desk estimate that no machinist has checked yet. Jacob rates each
+piece, and the tooling list below, on Thursday afternoon: sure, probably, or not in a day, with his own hours. They come
+out about equal to the CNC plan's machine hours, because these pieces are nearly all setups. Someone new to the
+machines could take 25-50 % longer.
+
+| Piece | Drawing (governs) | STEP | CNC set-up sheets (for the features) |
+|---|---|---|---|
+| MK-06a piston rod (FT-0), 1 | [`MK-06a.pdf`](../fab/drawings/MK-06a.pdf) | [`MK-06a.step`](../fab/out/xometry/step/current/MK-06a.step) | [MK-06a_A](../fab/out/setup-sheets.md#mk-06a_a-piston-rod-box-846-long--y-up), [MK-06a_B](../fab/out/setup-sheets.md#mk-06a_b-piston-rod-box-846-long-y-up): the sheet's 7 x 4.5 notch is out of date; cut 7 x 6.5, as drawn |
+| MK-10a beam tube (S2), 1 | [`MK-10a.pdf`](../fab/drawings/MK-10a.pdf) | [`MK-10a.step`](../fab/out/xometry/step/current/MK-10a.step) (the tube before slitting; the slit is on the drawing) | [MK-10a_A](../fab/out/setup-sheets.md#mk-10a_a-beam-tube-center-section-long-box-ø95-1089-long-split-in-two-half-shells-y-up), [MK-10a_B](../fab/out/setup-sheets.md#mk-10a_b-beam-tube-center-section-long-box-ø95-1089-long-split-in-two-half-shells--y-up): its M3 holes, for January |
 
 | # | Piece | h | Steps |
 |---|---|---:|---|
@@ -524,7 +596,9 @@ take 25-50 % longer.
 - **Lunch and cleanup:** lunch is 12:15-12:45, and machine cleanup takes 3:00-3:30.
 - **MK-09c and MK-09g** would fit instead of MK-10a (about 3.75 h, with a vise stop, R8 collets, 4.2, 5.5 and 6.6 mm
   drills and M5 taps). If the session is certain before SendCutSend's cut-off on Dec 17, making them here saves the
-  $627. If it isn't, buy them.
+  $627. If it isn't, buy them. Their files: [`MK-09c.pdf`](../fab/drawings/MK-09c.pdf) and
+  [`MK-09c.step`](../flat/out/step-machined/MK-09c.step); [`MK-09g.pdf`](../fab/drawings/MK-09g.pdf) and
+  [`MK-09g.step`](../fab/out/xometry/step/current/MK-09g.step).
 - **Not this session:**
   - MK-03s: Macor dust on a borrowed lathe needs the lab's OK, and the piece needs lapping.
   - MK-04 and MK-07: too tight for a manual day, and bought from Xometry anyway.
@@ -593,8 +667,9 @@ When each state's shop pieces are done, and how far the assembly gets by Jan 15:
 
 - **C, the plan:** buy as `out/cnc-compare.md` says.
 - **C, make every CNC piece from Jan 6:** nothing bought.
-- **C, plus the 101 CTB session:** MK-06a made on Dec 21, with Jacob there all day, or with Josh instead.
-- **C, with Jacob also in from Jan 6:** 4 h a day, like everyone else. Not confirmed.
+- **C, plus the 101 CTB session:** MK-06a made on Dec 21, with Josh there all day.
+- **C, with Jacob in from Jan 6:** at 4 h a day (his best case), or at 4 h a week (his likely case) in one block on
+  Wednesdays (Jan 6 and 13) or on Fridays (Jan 8 and 15). His days aren't set yet.
 - **C, if 350 EB takes in no packages Dec 19 - Jan 3:** everything due in that window is in on Mon Jan 4.
 - **A:** the plan before the follow-up (117 EB open all break, everything made there), for comparison.
 
@@ -617,22 +692,25 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 | C: buy as out/cnc-compare.md says (the plan) | + Audrey + Jacob + one more | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
 | C: make every CNC piece from Jan 6 | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
 | C: make every CNC piece from Jan 6 | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Mon Jan 11 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
-| C: make every CNC piece from Jan 6 | + Audrey + Jacob (the plan) | high | Thu Jan 7 | Fri Jan 8 | Wed Jan 13 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Wed Jan 13; gas panel Mon Jan 4; S1 optics Thu Jan 14 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Jacob there all day) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day instead) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
+| C: make every CNC piece from Jan 6 | + Audrey + Jacob (the plan) | high | Thu Jan 7 | Fri Jan 8 | Wed Jan 13 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Wed Dec 23; cabinet wiring Wed Jan 13; gas panel Mon Jan 4; S1 optics Thu Jan 14 |
+| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy, plus 101 CTB's Dec 21 session (MK-06a; Josh there all day) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
 | C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
 | C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
 | C: buy, if 350 EB takes in no packages Dec 19 - Jan 3 | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Thu Jan 14 | S1 frame Tue Jan 5; cabinet rails Mon Jan 4; cabinet wiring Mon Jan 11; gas panel Mon Jan 11; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
-| C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
-| C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
-| C: buy, with Jacob also in from Jan 6 (4 h a day; not confirmed) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
-| A: before the follow-up (117 EB open all break, all made here) | + Audrey + Jacob (the plan) | low | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Wed Dec 30 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
+| C: buy, with Jacob in from Jan 6 at 4 h a day (his best case) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy, with Jacob in from Jan 6 at 4 h a day (his best case) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy, with Jacob in from Jan 6 at 4 h a day (his best case) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Fri Jan 8; gas panel Mon Jan 4; S1 optics Mon Jan 11; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Wednesdays (Jan 6 and 13) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Wednesdays (Jan 6 and 13) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Wednesdays (Jan 6 and 13) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Wed Jan 13; FT-0 in the box Thu Jan 14; FT-0 purge and heat Fri Jan 15 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Fridays (Jan 8 and 15) | + Audrey + Jacob (the plan) | low | Wed Jan 6 | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Thu Jan 7; S2 box and interlocks Fri Jan 8; FT-0 in the box Mon Jan 11; FT-0 purge and heat Tue Jan 12 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Fridays (Jan 8 and 15) | + Audrey + Jacob (the plan) | expected | Wed Jan 6 | Thu Jan 7 | Thu Jan 7 | Fri Jan 8 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Thu Jan 7; gas panel Mon Jan 4; S1 optics Fri Jan 8; S2 box and interlocks Mon Jan 11; FT-0 in the box Tue Jan 12; FT-0 purge and heat Wed Jan 13 |
+| C: buy, with Jacob in from Jan 6 at 4 h a week, on Fridays (Jan 8 and 15) | + Audrey + Jacob (the plan) | high | Wed Jan 6 | Thu Jan 7 | Fri Jan 8 | Mon Jan 11 | S1 frame Tue Jan 5; cabinet rails Tue Dec 22; cabinet wiring Mon Jan 11; gas panel Mon Jan 4; S1 optics Tue Jan 12; S2 box and interlocks Thu Jan 14; FT-0 in the box Fri Jan 15 |
+| A: before the follow-up (117 EB open all break, all made here) | + Audrey + Jacob (the plan) | low | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Wed Dec 30 | S1 frame Tue Jan 5; cabinet rails Mon Dec 28; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
 | A: before the follow-up (117 EB open all break, all made here) | + Audrey + Jacob (the plan) | expected | Wed Dec 30 | Mon Jan 4 | Wed Dec 30 | Wed Dec 30 | S1 frame Tue Jan 5; cabinet rails Tue Dec 29; cabinet wiring Tue Jan 5; gas panel Mon Jan 4; S1 optics Wed Jan 6; S2 box and interlocks Thu Jan 7; FT-0 in the box Fri Jan 8; FT-0 purge and heat Mon Jan 11 |
-| A: before the follow-up (117 EB open all break, all made here) | + Audrey + Jacob (the plan) | high | Wed Dec 30 | Mon Jan 4 | Tue Jan 5 | Tue Jan 12 | S1 frame Wed Jan 6; cabinet rails Wed Jan 6; cabinet wiring Thu Jan 7; gas panel Wed Jan 6; S1 optics Fri Jan 8; S2 box and interlocks Tue Jan 12; FT-0 in the box Wed Jan 13; FT-0 purge and heat Thu Jan 14 |
+| A: before the follow-up (117 EB open all break, all made here) | + Audrey + Jacob (the plan) | high | Wed Dec 30 | Mon Jan 4 | Tue Jan 5 | Mon Jan 11 | S1 frame Wed Jan 6; cabinet rails Wed Jan 6; cabinet wiring Thu Jan 7; gas panel Fri Jan 8; S1 optics Mon Jan 11; S2 box and interlocks Wed Jan 13; FT-0 in the box Thu Jan 14; FT-0 purge and heat Fri Jan 15 |
 <!-- scenarios:end -->
 
 - **Buying moves the pieces earlier.** At the expected hours:
@@ -641,14 +719,16 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
   - purge and heat moves from Thu Jan 14 to Wed Jan 13.
 - **Jacob moves no date as the plan has him** (the "+ Audrey + Jacob" rows match "+ Audrey, without Jacob" at every
   hour level). His in-person days come before the parts land, and his remote days are desk work.
-- **If Jacob is also in from Jan 6,** at the expected hours FT-1's pieces finish Thu Jan 7, a day sooner. At the high
-  hours:
-  - S1's optics move from Tue Jan 12 to Mon Jan 11;
-  - S2's box moves from Thu Jan 14 to Tue Jan 12;
-  - FT-0's purge and heat is done Thu Jan 14 instead of after Jan 15.
+- **If Jacob is in from Jan 6** ([what his hours would change](#what-jacobs-hours-from-jan-6-would-change)):
+  - **At 4 h a day,** FT-1's pieces finish Thu Jan 7, a day sooner, at the expected hours. At the high hours S1's optics
+    move from Tue Jan 12 to Mon Jan 11 and S2's box from Thu Jan 14 to Tue Jan 12, and FT-0's purge and heat is done
+    Thu Jan 14 instead of after Jan 15.
+  - **At 4 h a week on Wednesdays,** the expected hours gain the same day on FT-1's pieces. At the high hours S2's box
+    moves to Wed Jan 13, and purge and heat is done Fri Jan 15.
+  - **At 4 h a week on Fridays,** nothing moves.
 - **With Chris and Josh alone,** at the expected hours S1's optics wait until Thu Jan 14 and S2's box isn't done by
   Jan 15. FT-1's pieces are done Thu Jan 14.
-- **The 101 CTB session moves no assembly date, at any of the three hour levels,** whether Jacob or Josh goes. At the
+- **The 101 CTB session moves no assembly date, at any of the three hour levels,** with Josh there. At the
   expected hours FT-1's pieces finish a day sooner (Thu Jan 7), still well before the Zaber stages. It frees about 4 hours in January's first week
   (about 5 with MK-10a's lathe work), which is buffer if the shop runs long.
 - **If 350 EB takes in no packages from Dec 19 to Jan 3,** the cabinet rails wait until Mon Jan 4, and so do the bench
@@ -668,9 +748,11 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
     MK-22b's bore is set before Jan 6? The plan has Josh check it in on Wed Dec 30, or the day it lands.
   - How many hours a day can you give from Jan 6? The plan assumes 4.
 - **Josh:**
-  - Will TJ open 101 CTB on Mon Dec 21 as a favor? We need to know by noon on Thu Dec 17, so the stock and tooling can
-    go on Sterling's card for Fri Dec 18. If he does, is he OK with Jacob running it?
-  - Do you have MFGEN 220 or ME EN 382, for 101 CTB's manual machines?
+  - Will TJ open 101 CTB on Mon Dec 21 as a favor? We need to know on Thu Dec 17, so the stock and tooling can go on
+    Sterling's card for Fri Dec 18.
+  - Do you have MFGEN 220 or ME EN 382? 101 CTB's manual machines need one of them, with no exceptions. Jacob would
+    rather you ran the session if you're willing (his ME EN 372 isn't on the list). Without either course, we skip it:
+    it moves no date.
   - Are you free on Thu Dec 17? The plan has you in on Dec 21-23 (the fit-check, or 101 CTB, on Dec 21), Dec 29-30
     and Jan 5. Does that work?
   - Which 117 EB machines are you signed off on?
@@ -690,15 +772,18 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
 - **Michael Keyes:**
   - If 117 EB's lights are on any day between Dec 18 and Jan 5, could you let Chris or Josh know?
   - Can a lab assistant sign Josh, Audrey and Ronnie off on the Haas machines in the first week of classes?
+  - Which Fusion 360 posts does 117 EB use for the DM-1, VF-4 and ST-25Y? Jacob is programming January's pieces in
+    Fusion 360.
+  - Could MK-03s, four small Macor standoffs from 5/16 in. rod, go on the collet lathe, cut wet?
 - **Jacob:**
-  - Do you hold MFGEN 220 or ME EN 382? If so, can you run 101 CTB's Dec 21 session, if TJ opens it?
-  - Can you check the 101 CTB steps and tooling list by noon on Thu Dec 17, before Sterling's card orders?
-  - Which hours can you be in on Dec 17-18 and Dec 21-22? The plan assumes full days.
-  - Which 117 EB machines are you signed off on, and which CAM software do you use? The repo's programs are FreeCAD,
-    and none has a Haas post yet.
-  - Are you in from Wed Jan 6, and for how many hours a day? At the high hours, 4 h a day from you finishes FT-0's
-    purge and heat by Thu Jan 14.
-  - MK-03s is Macor, and Michael says the ST-25Y's jaws would crush it. How would you make it by hand, and where?
+  - Can you rate the 101 CTB pieces (MK-06a, MK-10a's lathe work) from their drawings and STEP files on Thursday
+    afternoon: sure, probably, or not in a day? [The links](#101-ctb-on-mon-dec-21-if-the-favor-session-happens).
+  - Did you mean ME EN 372? BYU's catalog lists it as *Mechanical System Design Fundamentals*. If it was ME EN 382,
+    101 CTB's rule covers you, and you and Josh can settle who runs the session.
+  - MK-03s ([drawing](../fab/drawings/MK-03s.pdf), [STEP](../flat/out/step-machined/MK-03s.step)): how would you make
+    the four, and where? Would 117 EB's collet lathe hold the rod?
+  - From Jan 6: which day of the week would your 4 h be, and would you rather take the T3 bed's ST-25Y pieces, the
+    Macor and tight-bore pieces, or the programs?
 - **Carl and Gage:**
   - Can either of you be in between Dec 21 and Jan 15? Which days?
 - **Sterling:**
@@ -739,11 +824,13 @@ This is a copy of [`out/break-scenarios.md`](out/break-scenarios.md).
   - A bought piece adds 0.25 h at the bench, plus 0.1 h for each hole tapped by hand.
 - **People:**
   - Only the windows given on issue 455 carry work: Chris and Josh, plus Audrey and Brandon from the follow-ups of
-    Dec 16, and Jacob from his comment of Dec 17. Jacob's remote days (Dec 23 - Jan 5) take desk work only.
+    Dec 16, and Jacob from his comments of Dec 17. Jacob's hours are his own: 4 h on Thu Dec 17 (his afternoon; the plan takes 1-5 pm), 7 h on
+    Dec 18 and 21, and 2.5 h on Dec 22 (11:30-2), less his fixed sessions. His remote days (Dec 23 - Jan 5) take desk
+    work only.
   - Each person gives 7 h on the break's working days, and 4 h a day from Jan 6, around classes. Ronnie from Jan 6 is
     an assumption.
-  - Carl and Gage are the open slot. Jacob isn't counted from Jan 6 until he confirms (a scenario shows what he'd
-    add).
+  - Carl and Gage are the open slot. Jacob isn't counted from Jan 6 until he names his days. The scenarios put him at
+    4 h a day, or at 4 h a week in one block on Wednesdays or on Fridays.
 - **Machines:** one person per machine at a time.
 - **Parts,** with BYU's ordering lag ([`byu_orders.py`](byu_orders.py), from Sterling's records of past orders):
   - Every order is approved Thu Dec 17. Through ME Orders the office places it the next office day, Fri Dec 18 (the
