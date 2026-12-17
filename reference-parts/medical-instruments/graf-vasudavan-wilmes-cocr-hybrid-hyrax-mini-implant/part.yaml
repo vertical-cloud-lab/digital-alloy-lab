@@ -1,0 +1,224 @@
+slug: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant
+part: Laser-melted CoCr hybrid hyrax on two palatal mini-implants and the first molars (Graf, Vasudavan and Wilmes
+  2018; Remanium Star, Concept Laser)
+catalog_id: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant
+generated_utc: '2026-12-17T21:59:47Z'
+fidelity:
+  grade: C
+  reason: 'the elements'' own sizes are stated in S1: 1.2 mm wires, a 0.7 mm circumferential molar ring with a 0.05
+    mm bonding space, 2 x 9 mm mini-implants, a 12 mm screw, and a 6 x 3 x 2 cm envelope per appliance. The layout
+    is not: ring positions come from mean tooth sizes on an arch scaled to the stated 60 mm width, and the implant
+    positions, screw position and body, ring height, neck-ring size (from another printed appliance, S2) and the
+    arms'' paths are estimated. Between B and D; graded C because the overall size is fixed by the stated envelope
+    rather than by a figure.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (laser melting)
+material: CoCr
+sources:
+  S1:
+    title: CAD-CAM design and 3-dimensional printing of mini-implant retained orthodontic appliances (Am J Orthod
+      Dentofacial Orthop 154(6):877-882)
+    org: Graf S, Vasudavan S, Wilmes B
+    date: '2018'
+    url: https://doi.org/10.1016/j.ajodo.2018.07.013
+    license: copyrighted, cited only
+    used_for: 'Methods (read through the pocketdentistry.com mirror): 2 PSM mini-implants 2 mm x 9 mm in the anterior
+      hard palate; neck connections ''a round flat ring with the same height and diameter as the neck of the implant'';
+      connecting wires 1.2 mm between bonding site, implant head and screw; molar bands replaced by a circumferential
+      ring 0.7 mm thick, 0.05 mm bonding space, extended palatally with an arm to the second premolar and the second
+      molar; Forestadent screw, 12 mm, 0.9 mm/turn, welded in; Remanium Star CoCr on a Concept Laser unit (9 x 9
+      x 8 cm, 110 W, 25 um layers); ''a build volume of 6 x 3 x 2 cm'' per appliance. Fig. 3A as built with support
+      sticks, 3B before and after polishing'
+  S2:
+    title: Efficacy of miniscrew-assisted rapid palatal expansion (MARPE) in late adolescents and adults with the
+      Dutch Maxillary Expansion Device (Clin Oral Investig 26:6253-6263)
+    org: Kapetanovic A, Odrosslij BMMJ, Baan F, Berge SJ, Noverraz RRM, Schols JGJH, Xi T
+    date: '2022'
+    url: https://doi.org/10.1007/s00784-022-04577-9
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'analog only: the printed CoCr connector ring of another appliance for 2.0 mm PSM miniscrews, ID 2.2
+      mm, OD 3.6 mm, 1.8 mm tall, used as the estimate for the implant-neck rings'
+  S3:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+    org: Nelson SJ
+    date: '2015'
+    url: https://doi.org/10.1016/C2012-0-01325-2
+    license: copyrighted, cited only
+    used_for: mean maxillary crown sizes (MAX_TEETH in _lib/dental.py) used to place and size the rings
+dimensions:
+  wire_dia:
+    value: 1.2
+    unit: mm
+    source: 'S1 Methods (stated): connecting wires 1.2 mm'
+    uncertainty: +-0.05 mm
+  ring_t:
+    value: 0.7
+    unit: mm
+    source: 'S1 Methods (stated): circumferential molar ring 0.7 mm thick'
+    uncertainty: +-0.05 mm
+  bond_gap:
+    value: 0.05
+    unit: mm
+    source: 'S1 Methods (stated): ring 0.05 mm (bonding space) from the tooth'
+    uncertainty: +-0.01 mm
+  ring_h:
+    value: 3.5
+    unit: mm
+    source: 'est.: occluso-gingival height of the molar ring, like a narrow molar band (not stated)'
+    uncertainty: +-1.0 mm
+  ring_z0:
+    value: 2.0
+    unit: mm
+    source: 'est.: ring''s occlusal edge 2 mm above the occlusal plane, in the middle third of the crown'
+    uncertainty: +-1.0 mm
+  arch_w:
+    value: 54.0
+    unit: mm
+    source: 'est.: mean adult maxillary arch (60 mm across the tooth centers, S3 sizes) scaled by 0.9 so the molar
+      rings span the stated 60 mm of S1''s 6 x 3 x 2 cm envelope'
+    uncertainty: +-3 mm
+  arch_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: mean adult arch depth (42 mm) scaled by 0.9 with the width'
+    uncertainty: +-3 mm
+  arch_p:
+    value: 2.6
+    unit: '-'
+    source: 'est.: arch-form exponent (rounder front than a parabola)'
+    uncertainty: +-0.3
+  implant_dia:
+    value: 2.0
+    unit: mm
+    source: 'S1 Methods (stated): mini-implants 2 mm diameter'
+    uncertainty: exact
+  implant_len:
+    value: 9.0
+    unit: mm
+    source: 'S1 Methods (stated): mini-implants 9 mm long (not part of the printed appliance)'
+    uncertainty: exact
+  implant_x:
+    value: 4.0
+    unit: mm
+    source: 'est.: paramedian, one implant each side of the suture (a hyrax must split them), about 4 mm from the
+      midline'
+    uncertainty: +-1.5 mm
+  implant_y:
+    value: 27.0
+    unit: mm
+    source: 'est.: anterior palate at the canine to first premolar level (the ''T-zone''), set so the appliance
+      is about 30 mm long as S1''s envelope states'
+    uncertainty: +-3 mm
+  neck_ring_id:
+    value: 2.2
+    unit: mm
+    source: 'est.: S1 says the ring matches the implant neck; ID taken from S2''s printed ring for 2.0 mm PSM miniscrews'
+    uncertainty: +-0.3 mm
+  neck_ring_od:
+    value: 3.6
+    unit: mm
+    source: 'est.: from S2''s printed ring (OD 3.6 mm)'
+    uncertainty: +-0.5 mm
+  neck_ring_h:
+    value: 1.8
+    unit: mm
+    source: 'est.: from S2''s printed ring (1.8 mm tall); S1: ''same height ... as the neck'''
+    uncertainty: +-0.5 mm
+  neck_ring_z0:
+    value: 13.0
+    unit: mm
+    source: 'est.: implant necks about 1-2 mm above the anterior palatal mucosa, which is about 11-12 mm above the
+      occlusal plane at the canine to premolar level'
+    uncertainty: +-2 mm
+  screw_stroke:
+    value: 12.0
+    unit: mm
+    source: 'S1 Methods (stated): Forestadent screw, 12 mm expansion, 0.9 mm per turn'
+    uncertainty: exact
+  screw_w:
+    value: 11.0
+    unit: mm
+    source: 'est.: closed body of a 12 mm hyrax-type screw, transverse (bought part, drawn as a block)'
+    uncertainty: +-25 %
+  screw_l:
+    value: 8.0
+    unit: mm
+    source: 'est.: screw body front to back'
+    uncertainty: +-25 %
+  screw_t:
+    value: 3.6
+    unit: mm
+    source: 'est.: screw body thickness'
+    uncertainty: +-25 %
+  screw_y:
+    value: 17.0
+    unit: mm
+    source: 'est.: screw centered in the midpalate between the implants and the first molars'
+    uncertainty: +-3 mm
+  screw_zc:
+    value: 13.5
+    unit: mm
+    source: 'est.: screw center about 2 mm below a palatal vault about 17 mm above the occlusal plane at the molars'
+    uncertainty: +-2 mm
+plausible_features:
+- the screw body as a plain 11 x 8 x 3.6 mm block (a bought Forestadent part, welded in; drawn only to join the
+  halves and show its size)
+- the paths of the four 1.2 mm arms (screw to rings, screw to implant necks)
+- the implant-neck rings as plain 2.2/3.6 mm rings, 1.8 mm tall
+- the molar ring as an elliptical band of mean molar size, 3.5 mm tall
+pins_down:
+- 1.2 mm round wires, a 0.7 mm molar ring 0.05 mm off the tooth, palatal extension arms to the second premolar and
+  second molar, two neck rings for 2 mm mini-implants in the anterior palate and a welded-in 12 mm screw (S1)
+- 'the size class: about 60 x 30 mm in plan (S1''s 6 x 3 x 2 cm build volume per appliance)'
+still_guessed:
+- the patient's arch (mean tooth sizes on a 54 x 38 mm arch) and the palatal vault height
+- where exactly the mini-implants sit and how far the neck rings stand above the mucosa
+- the screw body's size and height above the occlusal plane
+- whether the envelope's 2 cm height includes the support sticks; the model is about 17 mm tall
+model:
+  bbox_mm:
+  - 61.183
+  - 30.997
+  - 13.3
+  volume_mm3: 591.2
+  valid_solid: true
+  mass_g_in_original_material: 4.9
+  mass_g_in_AlSi10Mg: 1.6
+  stl_triangles: 21840
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.8271
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 61.18
+      - 31.0
+      height_mm: 13.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5851
+      up_axis: z
+      footprint_dia_mm: 61.18
+      height_mm: 13.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.34
+      up_axis: z
+      footprint_dia_mm: 61.18
+      height_mm: 13.3
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.8271
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.827x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.step
+  stl: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.stl
+  render: render.png
+section_suggestion: one molar ring with its two palatal arms and the arm's root (about 14 x 18 x 5 mm), or the neck
+  ring and front arm, at full size on the D40 plate
