@@ -1428,8 +1428,9 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
   commissioning: step the plate before the return. In the DEM, the return at the spread's height drags the fresh
   layer, and stepping first stops that at no cost.
 - **A rising dose chamber instead of the hopper** (#422, [`feed-piston/`](feed-piston/README.md)): not adopted. In
-  the DEM the two lay the same layer (packing 0.159 against 0.157 at dose factor 2), because the cord loosens either
-  dose to the same heap. On the T3 the chamber has to be 85 mm deep, through the box floor. The Ø40 concept fits, but
+  the DEM the two lay the same layer within the spread between runs (dose factor 2, three runs each: packing 0.178
+  from a loose chamber and 0.153 from the hopper, and the same solid per mg delivered), because the cord loosens
+  either dose to the same heap. On the T3 the chamber has to be 85 mm deep, through the box floor. The Ø40 concept fits, but
   adds a third Zaber stage, a rope seal and an argon bleed for about $4,500–5,500. Its one gain is a dose set by volume
   whatever the lot: revisit it if the bench dose calibration (#413) scatters past the dose factor's margin.
 - **The coupled chamber model** (#424, [`analysis/coupled/`](analysis/coupled/README.md), simulated): FT-1 needs its box
