@@ -54,19 +54,24 @@ def vtp(path):
 
 
 def absorbed(log, P, t0, t1):
+    """Mean and sd of the deposited power over P between t0 and t1, and the solver's last time step. The ray tracer
+    prints "Total Q deposited" only while the beam is on, so the last time comes from the last "Time =" line (a
+    finished case ends at t_end, after the beam is off; reading it from the deposit lines made every case look
+    unfinished and pushed the cross-section off the mid plane)."""
     t, q, cur = [], [], None
     for ln in log.read_text(errors="ignore").splitlines():
         if ln.startswith("Time = "):
             cur = float(ln.split()[2])
         elif "Total Q deposited" in ln and cur is not None:
             t.append(cur); q.append(float(ln.split()[-1]))
+    t_last = cur or 0.0
     t, q = np.array(t), np.array(q)
     if len(t) == 0:
-        return None, None, 0.0
+        return None, None, t_last
     m = (t >= t0) & (t <= t1)
     if m.sum() < 10:
-        return None, None, float(t[-1])
-    return float(q[m].mean() / P), float(q[m].std() / P), float(t[-1])
+        return None, None, t_last
+    return float(q[m].mean() / P), float(q[m].std() / P), t_last
 
 
 def case_row(c):
@@ -106,8 +111,12 @@ def case_row(c):
                 if gas.any():
                     kh = max(kh, float(cm[gas, 1].max() - ysub))
     xbeam = {"xsec1": x0 + 0.2e-3, "xsec": 0.5 * (x0 + x1), "xsec2": x1 - 0.2e-3}
+    done = row["done"]
     for pl, tag in (("xsec1", "x1"), ("xsec", "mid"), ("xsec2", "x2")):
         passed = t_now > (xbeam[pl] - x0) / v + 1.5 * Lmax / v + 20e-6     # the pool's tail has gone by
+        # a finished case: the beam ran on past the plane by at least half the pool's length, so the pool's widest
+        # part (a third to a half of its length behind the beam) went through the plane before the beam stopped
+        passed = passed or (done and (x1 - xbeam[pl]) >= 0.5 * Lmax)
         e = ever.get(pl)
         if e is not None and e.any() and passed:
             y, z = coords[pl][e, 1], coords[pl][e, 2]
@@ -122,44 +131,64 @@ def case_row(c):
     row["xsec_used"] = best
     row["D_over_W"] = row["depth_below_sub_um"] / row["width_um"] if best and row["width_um"] else None
     row.update(pool_length_um=Lmax * 1e6, keyhole_depth_um=kh * 1e6,
-               centerline_depth_um=float(np.mean(cdep)) * 1e6 if cdep else None)
-    # end state (latest plane): continuity along the mid plane and enclosed gas
+               centerline_depth_um=float(np.mean(cdep)) * 1e6 if cdep else None,
+               # the pool reached a quasi-steady length only if it is well short of the 0.9 mm track
+               steady=bool(Lmax < 0.5 * (x1 - x0)))
+    # end state (latest plane): continuity along the mid plane and enclosed gas. Cells are binned into columns on the
+    # mesh spacing (the cut's polygon centroids jitter by far less than a cell, so exact-x matching split each column)
     t_last, d_last = times[-1]
     if (d_last / "mid.vtp").exists() and t_last > t_scan:
         cm, g = vtp(d_last / "mid.vtp")
+        dx = meta["dx_m"]
         sel = (cm[:, 0] > x0 + 50e-6) & (cm[:, 0] < x1 - 50e-6)
-        dxs = np.unique(np.round(cm[sel, 0], 8))
-        metal_top = []
-        for xv in dxs:
-            col = sel & (np.abs(cm[:, 0] - xv) < 1e-9) & (g["alpha.metal"] > 0.5)
-            metal_top.append(ysub - cm[col, 1].min() if col.any() else 0.0)
-        metal_top = np.array(metal_top)
-        row["continuity"] = float((metal_top > 10e-6).mean()) if len(metal_top) else None
-        row["track_height_mean_um"] = float(metal_top.mean() * 1e6) if len(metal_top) else None
-        # pores: gas cells below the local metal top and above the fused depth, inside the track
-        por = 0
-        for xv, top in zip(dxs, metal_top):
-            col = sel & (np.abs(cm[:, 0] - xv) < 1e-9)
-            yy, al = cm[col, 1], g["alpha.metal"][col]
+        ix = np.round((cm[:, 0] - x0) / dx).astype(int)
+        cols = np.unique(ix[sel])
+        metal = g["alpha.metal"] > 0.5
+        liq_end = (g.get("epsilon1", np.zeros(len(cm))) > 0.5) & metal
+        metal_top, por = [], 0
+        for k in cols:
+            col = sel & (ix == k)
+            mc = col & metal
+            top = ysub - cm[mc, 1].min() if mc.any() else 0.0
+            metal_top.append(top)
+            # pores: gas cells below the local metal top and above the fused depth, inside the track
+            yy, al_ = cm[col, 1], g["alpha.metal"][col]
             inside = (yy > ysub - top + 5e-6) & (yy < ysub + (row["depth_below_sub_um"] or 0.0) * 1e-6)
-            por += int(((al < 0.5) & inside).sum())
+            por += int(((al_ < 0.5) & inside).sum())
+        metal_top = np.array(metal_top)
+        if len(metal_top):
+            row["continuity"] = float((metal_top > 10e-6).mean())
+            row["track_height_mean_um"] = float(metal_top.mean() * 1e6)
+            row["track_height_sd_um"] = float(metal_top.std() * 1e6)
+            row["track_height_max_um"] = float(metal_top.max() * 1e6)
         row["pore_cells_mid"] = por
+        row["liquid_at_end"] = bool((liq_end & sel).any())
+        row["t_last_plane_ms"] = t_last * 1e3
     return row
+
+
+def safe_row(c):
+    try:
+        return case_row(c)
+    except Exception as e:  # noqa: BLE001
+        return dict(case=c.name, error=f"{type(e).__name__}: {e}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cases")
     ap.add_argument("--out", default="out")
+    ap.add_argument("--jobs", type=int, default=1, help="cases read in parallel")
     a = ap.parse_args()
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for c in sorted(pathlib.Path(a.cases).iterdir()):
-        if (c / "case_meta.json").exists() and (c / "log.laserbeamFoam").exists():
-            try:
-                rows.append(case_row(c))
-            except Exception as e:  # noqa: BLE001
-                rows.append(dict(case=c.name, error=f"{type(e).__name__}: {e}"))
+    cases = [c for c in sorted(pathlib.Path(a.cases).iterdir())
+             if (c / "case_meta.json").exists() and (c / "log.laserbeamFoam").exists()]
+    if a.jobs > 1:
+        from multiprocessing import Pool
+        with Pool(a.jobs) as pool:
+            rows = pool.map(safe_row, cases, chunksize=1)
+    else:
+        rows = [safe_row(c) for c in cases]
     keys = list(dict.fromkeys(k for r in rows for k in r))
     fmt = lambda v: "" if v is None else (f"{v:.4g}" if isinstance(v, float) else str(v))
     (out / "meltpool_summary.csv").write_text(",".join(keys) + "\n" + "\n".join(",".join(fmt(r.get(k)) for k in keys) for r in rows) + "\n")
