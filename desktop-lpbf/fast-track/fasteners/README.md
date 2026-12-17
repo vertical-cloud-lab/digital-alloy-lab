@@ -90,6 +90,7 @@ needs no correction. The set is about $1,000 (estimate). Its rows are in `bom-ro
 | The 16 brace pivot screws: v4's 16 × M8, or E4's 8 × M8 + 8 × M6? | **8 × M8 × 25** (80/20 11-8525) into the braces' end taps, 13 N·m; **6 × M6 × 18** (11-6518) into 13129 T-nuts on the 45 posts and **2 × 75-3595** in the 30-series cross-beam, 4.5 N·m | Each 14014 pivot takes an M8 into the brace's end tap and an M6 into the face it sits on. |
 | The front knee braces' T-nuts: 13049 or 13025? | **13049** (45 series) in the two 45 posts, **13025** (30 series) in the cross-beam; M8 × 16 from the 30-2565 kits, 9 N·m | Both are M8 slide-in T-nuts loaded from the profile's end; the series follows the profile. |
 | The box's hinge screws (v4: "M?") | **#10-32 × 3/8 in. stainless button head Torx** (Saginaw 102483) into 10-32 nut plates (102140); 2.0 N·m; T25 | Saginaw's SCE-3918SS hinge kit list. |
+| FT-1V's window flange: v4's 6 × M4 flat heads, or the drawing's? | **8 × M5 × 25 flat head** (ISO 10642), 18-8, into MK-13's M5 taps; 3.0 N·m | MK-02h's drawing (holes A) has 8 countersunk holes for M5, and PR 473 orders 8 × M5 × 25 (B0130). v4's model draws 6 × M4 × 12, so its step shows 6 drawn screws for 8. |
 | The dog points (PR 473: M3 × 8 for MK-04 and MK-29c) | MK-04: **× 12**, once hole D is tapped to the socket (flag below). MK-29c: **× 6**. MK-25: **× 12**. | MK-04 D's 9 mm thread and a dog of 1.5 mm at most can't reach the rod 13.5 mm in. MK-29c has 5.9 mm of wall, so an × 8 or longer stands proud and jams the plate in its bore. |
 
 ## Parts that floated in the model (v4's `out/check.md`)
@@ -119,13 +120,19 @@ keyed to v4's IDs and would have to be mapped by hand.
 - **Torques:** 154 fastener steps get one. Each also gets its joint's ID and a `torque_tool`. Only S1-181 and S1-182
   still say "snug": with S1-031, they are v4's round-3 L feet and belong to the self-inconsistency run, so they were
   left alone.
-- **Labels (208 fixes):**
+- **Labels (218 type fixes, plus 24 tools, 24 sources and 5 counts):**
+  - 132 add the length and material that v4 left out ("M6 button head (ISO 7380)" becomes "M6 x 12 button head (ISO 7380),
+    18-8"), and 48 add a T-nut's series. New and fixed screws are written the way v4 writes its own, so PROCEDURE.md's
+    count by type lists each screw once (71 types).
   - The window flange's M3 × 20 flat heads were typed "washer", tool "hand".
   - The latch bezels and the 3/32 in. rivets were typed "nut", tool "wrench".
   - The hinge screws were typed "M?".
   - All 16 pivot screws were typed M8.
   - The T-nuts are now named by where they sit (10 × 13129 and 42 × 13117; 13049 and 13025).
+  - FT-1V's window flange said 6 × M4 flat heads; it is MK-02h's 8 × M5 × 25 (above).
   - Also fixed: the bracket screws' lengths, and the box screws' and banjos' counts.
+- **PROCEDURE.md's torque note** said every screw was "snug". `procedure_md.py` now says where the torques come from
+  whenever the steps carry a joint, and keeps the old note when they don't.
 - **Order (12 moves), where v4 drove a screw before the part it goes into:**
 
   | Steps | Now after | Why |
@@ -212,7 +219,7 @@ Done:
 - A screw for all 183 holes, in 49 groups, each in a joint.
 - The hinge screws' size.
 - A joint for each floating part. The cube-to-plate joint is proposed, pending a drawing change.
-- The size questions: B3, MK-15c, the pivots, the T-nuts, the hinge, the dog points.
+- The size questions: B3, MK-15c, the pivots, the T-nuts, the hinge, the dog points, FT-1V's window flange.
 - #409's B2, B3, B4, B8, B9, B10 and C6b in v4's procedure.
 - v4's label and order errors.
 - An answer for every one of chapter 3's 51 banners.
