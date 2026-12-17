@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""The return monitor (issue 514): what a photodiode in the head's camera port reads, where its trip goes, and how
+fast it has to act.
+
+The sourced head (Head B, a Raytools BC104-class cladding head, sources/head-optics.md) has a camera beam splitter: a
+45° dichroic plate in the collimated beam between the collimator and the focus module, which sends visible process
+light sideways to a C-mount camera port and passes the 1,080 nm beam. Its small reflectance at 1,080 nm sends a
+share of everything travelling UP through the collimated space into the port, and the forward beam's share to the
+opposite side. So a photodiode in the camera port sees the return that has come back up through the focus lens
+(`mon_tap` in the tracer), and not the forward beam. This script:
+
+  1. traces the forward beam's own ghosts off the faces below the splitter (focus lens and window, ar_R each): the
+     floor every reading sits on, proportional to the laser's output;
+  2. collects the tap in every case run: out/bead.json (deposition, every scan direction and tilt), out/flat.json
+     (cold plates) and out/design.json (the hazards and the start pad);
+  3. picks the trip as a fraction k of the laser's own output signal, checks that no deposition case in the push
+     sector reaches it and that every case with a high fiber-end load does;
+  4. converts to volts through the detector chain and works out the timing budget.
+
+    python run_monitor.py          # < 1 min; needs out/bead.json, out/flat.json, out/design.json (Head B)
+Writes out/monitor.json and out/monitor.md.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import head as H  # noqa: E402
+
+WHICH = H.head_arg()
+P = 1000.0
+
+# ---- acceptance limits for a continuous return (design choices, estimates; no laser maker publishes one:
+#      sources/laser-makers.md)
+LIM_FIBER_END = 100.0   # W onto the fiber end (core + cladding + holder): 1/5 of a water-cooled QBH's 0.5 kW of
+                        # stripped light (Coherent; Lightel < 500 W), which also takes the laser's own cladding light
+LIM_CORE = 10.0         # W into the core (1 % of rated power; estimate, the laser's limit is unpublished)
+
+# ---- the detector chain (each an estimate unless a source is given)
+CHAIN = dict(
+    R_split=0.005,      # the camera splitter's reflectance at 1,080 nm, 45°: a dichroic made to pass the beam
+                        # (T > 99 % typical), so 0.1-2 % (estimate; measured at commissioning)
+    T_longpass=0.90,    # Thorlabs FELH1000 in its passband (estimate from the family's spec; not re-read)
+    T_nd=0.01,          # Thorlabs NE20B, OD 2 (its OD at 1,080 nm differs from the nominal; set at commissioning)
+    f_geom=0.10,        # share of the port's light on a 75 mm2 detector behind a 600-grit diffuser in a 25 mm port
+                        # (estimate: area ratio 75/490 times the diffuser's forward share)
+    resp=0.20,          # Si responsivity at 1,080 nm, A/W (estimate: the Si curve falls from ~0.6 at 960 nm)
+    gain=4.75e3,        # PDA100A2 at 10 dB into a high-impedance load, V/A (estimate from the Thorlabs spec sheet)
+    v_max=10.0,         # its output swing into a high-impedance load, V (estimate)
+)
+
+# ---- the timing budget, seconds
+TIMING = [
+    ("detector and amplifier (PDA100A2 at 10 dB, >= 1 MHz; or the trip board's own amplifier at >= 10 kHz)", 35e-6,
+     "estimate: 0.35 / 10 kHz rise time, the slower of the two"),
+    ("comparator, latch, driver into the laser's MOD and EN inputs", 10e-6, "estimate"),
+    ("laser emission off after MOD/EN goes low", 100e-6,
+     "Raycus RFL-C1000 modulates up to 5 kHz (sources/laser-makers.md R2), so off within ~0.1 ms (estimate); IPG "
+     "YLR-1000-K: 30 us typical, 50 us max (I2)"),
+]
+BACKUP = [
+    ("safety relay 1 (G9SE-201) opens on the trip board's contact", 10e-3, "estimate"),
+    ("laser stops on its interlock pins opening", 1e-3, "Raycus: 'immediately interrupt the light' (R2); estimate"),
+]
+
+
+def ghost_floor(h, n=400_000, seed=11):
+    """Forward-beam ghosts from the faces below the splitter that reach the camera port, W at 1 kW."""
+    rng = np.random.default_rng(seed)
+    down, gh = H.forward(h, n, rng, H.Tally(), want_ghosts=True)
+    out = {}
+    for name, rays in gh:
+        if name in ("foc_top", "foc"):
+            out[name] = float(rays.w.sum())            # made above the focus lens, going up: straight to the splitter
+        elif name in ("foc_bot", "win_top", "win_bot"):
+            t = H.Tally()
+            H.up_train(rays, h, t, start_after=name)
+            out[name] = float(t.get("mon_tap", 0.0))
+    return out
+
+
+def fiber_end(r):
+    return r["core"] + r["cladding"] + r.get("fiber_unguided", 0.0) + r["ferrule"] + r["qbh_face"]
+
+
+def sector(az):
+    az = az % 360
+    if 225 <= az <= 315:
+        return "push"
+    if 45 <= az <= 135:
+        return "drag"
+    return "across"
+
+
+def volts(tap_w, chain=CHAIN):
+    c = chain
+    return tap_w * c["R_split"] * c["T_longpass"] * c["T_nd"] * c["f_geom"] * c["resp"] * c["gain"]
+
+
+def main():
+    out = dict(head=WHICH, chain=CHAIN, limits=dict(fiber_end_W=LIM_FIBER_END, core_W=LIM_CORE))
+    h = H.trim_focus(H.make(WHICH, defocus=19.0))
+    g = ghost_floor(h)
+    floor = sum(g.values())
+    out["ghost_floor_W"] = {k: round(v, 3) for k, v in g.items()}
+    out["ghost_floor_total_W"] = round(floor, 3)
+
+    bead = json.loads((HERE / "out" / H.out_name("bead", WHICH)).read_text())
+    flat = json.loads((HERE / "out" / H.out_name("flat", WHICH)).read_text())
+    design = json.loads((HERE / "out" / H.out_name("design", WHICH)).read_text())
+
+    # every deposition case: tap (plus the ghost floor) against the fiber-end load
+    rows = []
+    for r in bead["rows"]:
+        rows.append(dict(src="bead", mode=r["mode"], shape=r["shape"], tilt=r["tilt"], azim=r["azim"],
+                         defocus=r["defocus"], sector=sector(r["azim"]) if r["tilt"] else "level",
+                         tap=r["mon_tap"] + floor, fiber_end=fiber_end(r), core=r["core"]))
+    for r in flat["rows"]:
+        if r["lens"] == "ideal":
+            continue
+        rows.append(dict(src="flat", mode=f"{r['alloy']} {r['finish']}", shape="plate", tilt=r["tilt"], azim=None,
+                         defocus=r["defocus"], sector="plate", tap=r["mon_tap"] + floor, fiber_end=fiber_end(r),
+                         core=r["core"]))
+    # the trip fraction: above every push-sector deposition case at the working tilts, with margin
+    push = [r for r in rows if r["src"] == "bead" and r["sector"] == "push" and r["tilt"] in (6, 10, 15)]
+    push10 = [r for r in push if r["tilt"] == 10]
+    max_push10 = max(r["tap"] for r in push10)
+    max_push = max(r["tap"] for r in push)
+    k = max(0.05, 2.0 * max_push10 / P)                # at least 5 %, and twice the worst push case at 10°
+    k = math.ceil(k * 100) / 100
+    out["trip_fraction"] = k
+    hot = [r for r in rows if r["fiber_end"] > LIM_FIBER_END or r["core"] > LIM_CORE]
+    missed = [r for r in hot if r["tap"] < k * P]
+    nuis = [r for r in push10 if r["tap"] >= k * P]
+    out["deposition_push_tap_max_W"] = dict(tilt10=round(max_push10, 2), tilt6_10_15=round(max_push, 2))
+    out["cases_over_limits"] = len(hot)
+    out["cases_over_limits_missed"] = [dict(r, tap=round(r["tap"], 1), fiber_end=round(r["fiber_end"], 1))
+                                       for r in missed]
+    out["nuisance_trips_push10"] = len(nuis)
+    # how well the tap tracks the fiber end
+    fe = np.array([r["fiber_end"] for r in rows])
+    tp = np.array([r["tap"] for r in rows])
+    out["tap_over_fiber_end_min"] = round(float(np.min(tp[fe > 20] / fe[fe > 20])), 3)
+
+    # per tilt and sector: the largest tap and fiber end
+    tab = []
+    for tilt in sorted({r["tilt"] for r in rows if r["src"] == "bead"}):
+        for sec in ("level", "push", "across", "drag"):
+            sub = [r for r in rows if r["src"] == "bead" and r["tilt"] == tilt and r["sector"] == sec]
+            if not sub:
+                continue
+            tab.append(dict(tilt=tilt, sector=sec, n=len(sub), tap_max=round(max(r["tap"] for r in sub), 1),
+                            fiber_end_max=round(max(r["fiber_end"] for r in sub), 1),
+                            core_max=round(max(r["core"] for r in sub), 2),
+                            trips=sum(r["tap"] >= k * P for r in sub)))
+    out["bead_table"] = tab
+
+    # the design cases
+    dz = []
+    for r in design["rows"]:
+        tap = r["tap"] + floor
+        dz.append(dict(case=r["case"], tilt=r["tilt"], tap=round(tap, 1), fiber_end=round(r["fiber_end"], 1),
+                       core=round(r["core"], 2), volts=round(volts(tap), 3), trips=tap >= k * P))
+    out["design_cases"] = dz
+
+    # timing
+    fast = sum(t for _, t, _ in TIMING)
+    slow = sum(t for _, t, _ in BACKUP)
+    out["timing"] = dict(fast_s=fast, backup_s=slow, fast_parts=TIMING, backup_parts=BACKUP)
+    worst_fe = max(r["fiber_end"] for r in rows)
+    worst_core = max(r["core"] for r in rows)
+    out["energy_before_trip_J"] = dict(fiber_end_fast=round(worst_fe * fast, 3), core_fast=round(worst_core * fast, 4),
+                                       fiber_end_backup=round(worst_fe * slow, 2),
+                                       core_backup=round(worst_core * slow, 3))
+    out["volts"] = dict(floor=round(volts(floor), 4), trip=round(volts(k * P), 3), full=round(volts(P), 3),
+                        push10_max=round(volts(max_push10), 4))
+    (HERE / "out" / H.out_name("monitor", WHICH)).write_text(json.dumps(out, indent=1, default=str))
+
+    L = ["# Return monitor: readings, trip and timing (generated by run_monitor.py)\n",
+         f"Head {WHICH}, 1 kW. 'Tap' = the return leaving the focus lens upward plus the forward ghosts ({floor:.1f} W "
+         "at 1 kW), which the camera-port photodiode sees through the splitter's leak. 'Fiber end' = core + "
+         "cladding + the end cap's holder and the QBH face. Limits (estimates): fiber end "
+         f"{LIM_FIBER_END:.0f} W, core {LIM_CORE:.0f} W, continuous.\n",
+         f"**Trip at {k * 100:.0f} % of the laser's output.** Largest tap pushing at 10°: {max_push10:.1f} W "
+         f"(at 6-15°: {max_push:.1f} W). Cases over a limit: {len(hot)}, of which the trip misses {len(missed)}. "
+         f"Nuisance trips pushing at 10°: {len(nuis)}. The tap is at least {out['tap_over_fiber_end_min']:.2f} x the "
+         "fiber-end load wherever that load is over 20 W.\n",
+         "| Tilt | Scan sector | Cases | Largest tap, W | Largest fiber end, W | Largest core, W | Trips |",
+         "|---:|---|---:|---:|---:|---:|---:|"]
+    for t in tab:
+        L.append(f"| {t['tilt']}° | {t['sector']} | {t['n']} | {t['tap_max']:.1f} | {t['fiber_end_max']:.1f} | "
+                 f"{t['core_max']:.2f} | {t['trips']} |")
+    L += ["", "| Design case | Tilt | Tap, W | Fiber end, W | Core, W | Photodiode, V | Trips |",
+          "|---|---:|---:|---:|---:|---:|---|"]
+    for r in dz:
+        L.append(f"| {r['case']} | {r['tilt']}° | {r['tap']:.1f} | {r['fiber_end']:.1f} | {r['core']:.2f} | "
+                 f"{r['volts']:.3f} | {'yes' if r['trips'] else 'no'} |")
+    L += ["", f"Photodiode (estimate chain): floor {volts(floor):.3f} V, trip {volts(k * P):.3f} V, a full return "
+          f"{volts(P):.2f} V (swing {CHAIN['v_max']:.0f} V). Fast path {fast * 1e3:.2f} ms: "
+          f"{worst_fe * fast:.2f} J onto the fiber end and {worst_core * fast:.3f} J into the core in the worst case "
+          f"before emission stops; the relay backup alone, {slow * 1e3:.0f} ms: {worst_fe * slow:.1f} J and "
+          f"{worst_core * slow:.2f} J."]
+    (HERE / "out" / H.out_name("monitor", WHICH, ext=".md")).write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()

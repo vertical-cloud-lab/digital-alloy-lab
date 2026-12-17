@@ -47,7 +47,7 @@ SHAPES = {"low": dict(w=2.5, h=0.3, Lr=2.5, xf=1.0), "nominal": dict(w=2.0, h=0.
 MODES = ["plate", "wall", "pad"]
 KEYS = ["core", "cladding", "fiber_unguided", "ferrule", "qbh_face", "collimator_housing", "collimator_mount",
         "upper_tube", "focus_mount", "lower_tube", "window_mount", "window_abs", "drawer", "bore", "tip_face",
-        "outer_cone", "chamber", "work_abs", "reflected", "on_work", "through_window"]
+        "outer_cone", "chamber", "work_abs", "reflected", "on_work", "through_window", "mon_tap"]
 
 _HEADS = {}
 
@@ -106,6 +106,7 @@ def main():
                                                for r in sub),
                             nozzle_max=max(r["bore"] + r["tip_face"] + r["outer_cone"] for r in sub),
                             through_window_max=max(r["through_window"] for r in sub),
+                            tap_max=max(r["mon_tap"] for r in sub),
                             worst=max(sub, key=lambda r: r["core"] + r["cladding"])))
     out = dict(note=__doc__.split("\n\n")[0], n_rays=N, shapes=SHAPES, azims=AZIMS, rows=rows, worst_rerun=rows2,
                envelope=env, seconds=round(time.time() - t0, 1))

@@ -113,12 +113,20 @@ def cases():
         out.append(("cold plate: grit-blasted Cu", 19.0, S.Plane(cu["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
         out.append(("cold plate: grit-blasted 316 pad", 19.0, S.Plane(st["oxidized"], sigma=0.4, tilt_deg=tilt), tilt))
     pool = json.loads((HERE / "out" / H.out_name("pool_scan", WHICH)).read_text())
+    # per tilt, two smooth caps from the scan (pool centers within 1.5 mm of the beam): the one with the most core
+    # power, and the one with the most on the fiber end; the second also in NAB and CuNi 90/10
     for tilt in TILTS:
-        env = [e for e in pool["envelope"] if e["tilt"] == tilt]
-        w = max((e["worst"] for e in env), key=lambda r: r["core"] + r["cladding"])
-        Rc = w["Rc"] if w["Rc"] is not None else math.inf
-        out.append((f"worst smooth cap (Rc {Rc:g} mm, {w['w']:g} mm wide, offset {w['y0']:g})", w["defocus"],
-                    S.Cap(Rc, w["w"], cu["liquid_hi"], cu["polished"], y0=w["y0"], tilt_deg=tilt), tilt))
+        sub = [r for r in pool["rows"] if r["tilt"] == tilt and abs(r["y0"]) <= 1.5]
+        picks = [("core", max(sub, key=lambda r: r["core"])),
+                 ("fiber end", max(sub, key=lambda r: r["core"] + r["cladding"] + r["ferrule"] + r["qbh_face"]))]
+        for what, w in picks:
+            Rc = w["Rc"] if w["Rc"] is not None else math.inf
+            alloys = ("Cu",) if what == "core" else ("Cu", "NAB", "CuNi90")
+            for al in alloys:
+                st = M.states(al)
+                out.append((f"smooth cap worst for the {what}, {al} (Rc {Rc:g} mm, {w['w']:g} mm wide, offset "
+                             f"{w['y0']:g})", w["defocus"],
+                             S.Cap(Rc, w["w"], st["liquid_hi"], st["polished"], y0=w["y0"], tilt_deg=tilt), tilt))
     bead = json.loads((HERE / "out" / H.out_name("bead", WHICH)).read_text())
     for tilt in TILTS:
         for label, azs in (("bead, beam pointing back at the bead (drag)", (90,)),

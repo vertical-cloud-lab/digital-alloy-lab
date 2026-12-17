@@ -44,7 +44,7 @@ PLATES = ["polished", "oxidized"]
 SEEDS = [11, 12, 13]
 KEYS = ["core", "cladding", "fiber_unguided", "ferrule", "qbh_face", "collimator_housing", "collimator_mount",
         "upper_tube", "focus_mount", "lower_tube", "window_mount", "window_abs", "drawer", "bore", "tip_face",
-        "outer_cone", "chamber", "work_abs", "reflected", "through_window", "unresolved"]
+        "outer_cone", "chamber", "work_abs", "reflected", "through_window", "unresolved", "mon_tap"]
 _H = {}
 
 

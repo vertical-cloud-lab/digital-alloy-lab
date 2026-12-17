@@ -32,7 +32,7 @@ WHICH = H.head_arg()
 TILTS = [0, 3, 6, 10, 15]
 KEYS = ["core", "cladding", "fiber_unguided", "ferrule", "qbh_face", "collimator_housing", "collimator_mount",
         "upper_tube", "focus_mount", "lower_tube", "window_mount", "window_abs", "drawer", "bore", "tip_face",
-        "outer_cone", "chamber", "work_abs", "reflected", "on_work"]
+        "outer_cone", "chamber", "work_abs", "reflected", "on_work", "mon_tap"]
 
 
 def plates():
