@@ -25937,23 +25937,6 @@ steps:
   id: FT-1V-258
 - kind: move
   section: monitoring
-  title: 'Move: Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
-  units:
-  - 'Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
-  device: 'Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
-  tool: hand
-  prereq: []
-  support: []
-  module: null
-  what: Thorlabs MCWHL7 white LED (MON2/3)
-  why: low-angle light that shows each layer's surface
-  source: Thorlabs product pages
-  url: https://www.thorlabs.com
-  pid: MON2
-  stage: FT-1V
-  id: FT-1V-259
-- kind: move
-  section: monitoring
   title: 'Move: Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused…'
   units:
   - 'Light port ring and window (MK-21, MON2): the window, Ø25.4 x 3 fused silica'
@@ -25980,7 +25963,6 @@ steps:
   tool: hand
   prereq:
   - FT-1V-258
-  - FT-1V-259
   support:
   - Light port ring and window (MK-21, MON2)
   - 'Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
@@ -25992,6 +25974,24 @@ steps:
   pid: MON2
   stage: FT-1V
   id: FT-1V-261
+- kind: move
+  section: monitoring
+  title: 'Move: Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
+  units:
+  - 'Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
+  device: 'Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)'
+  tool: hand
+  prereq:
+  - FT-1V-261
+  support: []
+  module: null
+  what: Thorlabs MCWHL7 white LED (MON2/3)
+  why: low-angle light that shows each layer's surface
+  source: Thorlabs product pages
+  url: https://www.thorlabs.com
+  pid: MON2
+  stage: FT-1V
+  id: FT-1V-259
 - kind: move
   section: monitoring
   title: 'Move: Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pas…'
@@ -26074,23 +26074,6 @@ steps:
   id: FT-1V-265
 - kind: move
   section: monitoring
-  title: 'Move: Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
-  units:
-  - 'Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
-  device: 'Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
-  tool: hand
-  prereq: []
-  support: []
-  module: null
-  what: Thorlabs MCWHL7 white LED (MON2/3)
-  why: low-angle light that shows each layer's surface
-  source: Thorlabs product pages
-  url: https://www.thorlabs.com
-  pid: MON3
-  stage: FT-1V
-  id: FT-1V-266
-- kind: move
-  section: monitoring
   title: 'Move: Raking light from -y, 30 deg: SM1T2 coupler (MON3)'
   units:
   - 'Raking light from -y, 30 deg: SM1T2 coupler (MON3)'
@@ -26098,7 +26081,6 @@ steps:
   tool: hand
   prereq:
   - FT-1V-263
-  - FT-1V-266
   support:
   - Light port ring and window (MK-21, MON3)
   - 'Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
@@ -26110,6 +26092,24 @@ steps:
   pid: MON3
   stage: FT-1V
   id: FT-1V-267
+- kind: move
+  section: monitoring
+  title: 'Move: Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
+  units:
+  - 'Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
+  device: 'Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)'
+  tool: hand
+  prereq:
+  - FT-1V-267
+  support: []
+  module: null
+  what: Thorlabs MCWHL7 white LED (MON2/3)
+  why: low-angle light that shows each layer's surface
+  source: Thorlabs product pages
+  url: https://www.thorlabs.com
+  pid: MON3
+  stage: FT-1V
+  id: FT-1V-266
 - kind: place
   section: monitoring
   title: 'Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm…'

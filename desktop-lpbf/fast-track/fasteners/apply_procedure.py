@@ -67,6 +67,10 @@ MOVES = [
      "the LED threads onto the SM1T2 coupler: after the coupler"),
     (["FT-0-073"], "FT-0-074", {"FT-0-074": ["FT-0-073"]}, {"FT-0-073": ["FT-0-074"]},
      "the LED threads onto the SM1T2 coupler: after the coupler"),
+    (["FT-1V-259"], "FT-1V-261", {"FT-1V-261": ["FT-1V-259"]}, {"FT-1V-259": ["FT-1V-261"]},
+     "the LED threads onto the SM1T2 coupler: after the coupler (as in FT-0)"),
+    (["FT-1V-266"], "FT-1V-267", {"FT-1V-267": ["FT-1V-266"]}, {"FT-1V-266": ["FT-1V-267"]},
+     "the LED threads onto the SM1T2 coupler: after the coupler (as in FT-0)"),
     (["FT-1-031"], "FT-1-040", {}, {"FT-1-031": ["FT-1-040"]},
      "the bracket plate's screws go into the base rails' T-nuts: after the module is on the machine"),
 ]
