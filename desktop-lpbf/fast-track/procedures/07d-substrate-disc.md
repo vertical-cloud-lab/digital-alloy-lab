@@ -3,9 +3,10 @@
 > **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
 > Closes the every-step video's gaps at 2:45:06 (beat 7.0025: "Not written: the disc's screw torque, fitting order
 > and flatness check") and 2:56:30 (beat 7.0069: "Not written: the reuse limit for a disc").
-> **The torque value is the fasteners run's** (issue 476's follow-up 4; issue 485, PR 498, in progress on 2026-12-17,
-> lists "the substrate disc's screws" among the joints it will torque); this draft leaves it as a gap and says where
-> it goes. Reviewers: the fasteners run (torque, tool), the shop (reconditioning), the commissioning run (§3's limit).
+> **The torque value is the fasteners run's** (issue 476's follow-up 4; issue 485, PR 498, still open on 2026-12-17).
+> PR 498's schedule sets it at 0.15 N·m for the Ø40 disc's three M2 flat heads and 0.45 N·m for the T3 substrate's
+> four M3 socket heads; this draft uses those values (§3.5, §5) and should be checked against PR 498 when it merges.
+> Reviewers: the fasteners run (torque, tool), the shop (reconditioning), the commissioning run (§3's limit).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
 
@@ -46,19 +47,22 @@ powder in the box (after a build, [P-07e](07e-depowder.md) has already cleared i
 1. **Raise the piston** with `ftctl` so the heater plate's face is reachable through the lid (*source*: beat 7.0025).
 2. **Clean the heater plate's face and its three M2 holes:** brush, then a lint-free wipe with isopropanol. A 63 µm
    grain under the disc tilts its face by about two layers (*estimate*: 63 µm against 30 µm layers).
-3. **Check the screws:** stainless M2 countersunk, threads clean and undamaged. Replace any screw that doesn't run in
-   freely by hand. Don't force a screw: the heater plate's M2 threads are in 6061.
+3. **Check the screws:** three M2 × 8 flat heads, 316 stainless, ISO 10642 (*source*: PR 498's
+   `fasteners/schedule.csv`, joint SUB40), threads clean and undamaged. Replace any screw that doesn't run in freely
+   by hand. Don't force a screw: the heater plate's M2 threads are in 6061.
 4. **Set the disc on,** its countersinks over the holes.
-5. **Fitting order:** number the screws 1, 2, 3 round the disc.
+5. **Fitting order,** cold (the plate under 60 °C): number the screws 1, 2, 3 round the disc.
    1. Start all three by hand, two turns each.
-   2. Run each down until its head just touches, in the order 1-2-3, with the hex key (1.3 mm, *estimate* beat
-      7.0025) held by its short arm.
-   3. Tighten to half the final torque, 1-2-3.
+   2. Run each down until its head just touches, in the order 1-2-3, with the 1.3 mm hex key (ISO 10642's for M2,
+      *source* PR 498's SUB40) held by its short arm.
+   3. Tighten to 0.10 N·m, 1-2-3: the torque screwdriver's lowest setting, about two-thirds of the final.
    4. Tighten to the final torque, 1-2-3, then go round once more at the final torque: a screw that still turns was
       not seated.
-   - **Final torque: from the fasteners run's schedule (gap: not set, beat 7.0025).** Its tool, a torque screwdriver
-     that reaches it, comes with the schedule. Until it lands, "snug" (as every FT-1 joint is today, GAPS.md 3.0004),
-     and the flatness check below is what decides whether the disc is fitted well.
+   - **Final torque: 0.15 N·m, set cold and never re-torqued hot** (*model*: PR 498's `fasteners/torques.csv`, class
+     AL-M2-FH-HOT, VDI 2230's short form with the preload capped for the M2 thread at 200 °C; PR 498 is still open).
+     **Tool:** TD-1, a Wera 7430 adjustable torque screwdriver, 0.10-0.34 N·m, with a 1/4 in. hex-shank bit of
+     1.27 mm (0.050 in.) (*source*: PR 498's `fasteners/bom-rows.csv`). Until PR 498 merges, check the value there;
+     the flatness check below still decides whether the disc is fitted well.
 6. **Heads below the face:** lay the straightedge across each head. A head standing above the face catches the
    blade's cord, which runs over it on every stroke. Each head should sit 0.05-0.2 mm below the face (*estimate*); one
    that is proud means the countersink needs recutting (§4).
@@ -111,7 +115,9 @@ has what's needed.
 ## 5. T3 substrate (summary)
 
 The plate and the rod come out together, lifted 104 mm out of the bore once the cover-slide holder is off (*source*:
-beat 7.0071 and README §3.3), and the substrate is unscrewed from below on the bench. Fit it on the bench in the
-same three-step order as §3.5 (by hand; seated; half torque; full torque), over its two dowels, with the fasteners
-run's torque for M3. The level check (§3.7) and the reuse limit (§4) are the same, over the 104 × 13 mm bar blanks
+beat 7.0071 and README §3.3), and the substrate is unscrewed from below on the bench. Fit it on the bench, cold, in
+the same order as §3.5 (by hand; seated; part torque; full torque, crosswise over the four), over its two dowels:
+four M3 × 25 socket heads, 316, at 0.45 N·m with TD-2, a Wera 7440 (0.3-1.2 N·m), and a 2.5 mm hex bit; the part
+torque is 0.3 N·m, TD-2's lowest setting (*model*: PR 498's `fasteners/torques.csv`, class AL-M3-SH-HOT, joint
+T3-SUB; still open). The level check (§3.7) and the reuse limit (§4) are the same, over the 104 × 13 mm bar blanks
 instead of the Ø30 area.

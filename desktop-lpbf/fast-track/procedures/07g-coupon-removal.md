@@ -2,8 +2,8 @@
 
 > **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
 > Closes the every-step video's gap at 2:56:03 (beat 7.0067): "Not chosen: how the coupons come off the disc (saw or
-> wire EDM), or who does it". **The coupons' acceptance test is the commissioning run's** (issue 476's follow-up 7);
-> this draft only gets the coupons off in a state that test can use.
+> wire EDM), or who does it". **The coupons' acceptance test is the commissioning run's** (issue 476's follow-up 7;
+> issue 489, PR 508, still open on 2026-12-17); this draft only gets the coupons off in a state that test can use.
 > Reviewers: the lab (who does it); the ME Project Support Center and PF Manufacturing (their machines' rules).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
@@ -48,7 +48,11 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 ## 4. After
 
 - The disc goes to reconditioning ([P-07d](07d-substrate-disc.md) §4): bow measured first, then skimmed.
-- The coupons go to the acceptance test the commissioning run writes (*gap* 7.0068: not designed yet).
+- The coupons go to the commissioning run's acceptance test (beats 6.0082 and 7.0068). On PR 508's branch
+  (2026-12-17, still open): Archimedes density (ASTM B311) of every cube, passing at 98.5 % of 2.67 g/cm³ or more on the
+  nominal cubes A, d and e; a polished section of cube A, at most 1.5 % porous above its first 0.3 mm; and no cracks
+  (*source*: PR 508's `commissioning/README.md` §17, after Bosio et al. 2019). Its method cleans loose powder off in an
+  ultrasonic bath, so the coupons reach it depowdered (§2) and deburred (§3).
 - Log the date, the method, who cut and anything unusual in the build log.
 
 **Time:** 30-60 min at the saw for one disc, booking and training aside (*estimate*; the video has none, *gap*

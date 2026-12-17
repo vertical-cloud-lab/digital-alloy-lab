@@ -4,9 +4,10 @@
 > Closes the every-step video's gaps at 3:05:21 (beat 8.0026, "Not written yet: the filter procedure, to be agreed
 > with EHS before the first aluminum build") and 3:12:52 (beat 8.0062, "Not written yet: the filter procedure").
 > **Not settled here:** the element and its change point (the rated final pressure drop, beat 8.0020) are the gas and
-> filtration thread's to choose, and the pressure-drop gauge (beat 8.0061) with them; this procedure leaves both as
-> gaps. Reviewers: EHS (the whole procedure, and the passivation route with the waste contractor; questions EHS-H1 to
-> EHS-H4 in [`questions-ehs-lso.md`](questions-ehs-lso.md)).
+> filtration thread's to choose, and the pressure-drop gauge (beat 8.0061) with them (issue 495, PR 517, still open on
+> 2026-12-17). §2 quotes PR 517's picks as they stood; check them when it merges. Reviewers: EHS (the whole
+> procedure, and the passivation route with the waste contractor; questions EHS-H1 to EHS-H4 in
+> [`questions-ehs-lso.md`](questions-ehs-lso.md)).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
 *gap* (not settled anywhere yet).
@@ -39,14 +40,22 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 - **During the vent** the box takes air in slowly through its inlet filter (control README §1.1). How much of that air
   reaches the element, and so how far it is passivated by the time the lid opens, isn't known (*gap*). Treat every
   used element as unpassivated.
-- **When to change it:** at the element's rated final pressure drop (*gap*: the gas and filtration thread picks the
-  element and its limit, beat 8.0020), read on a gauge across the housing (*gap*: no gauge in the design, beat 8.0061).
+- **When to change it: whichever comes first of**
+  1. **the pressure-drop change point the gas and filtration run sets.** On PR 517's branch (2026-12-17): keep the
+     McMaster 9179K14 element, buy two spares, and read a Dwyer MSX-W12-IN-LCD gauge across the housing (parts.csv
+     G4b there, 0-5 in. w.c., to the Pi as G-17); change the Ø40 bed's element at a rise of 7.5 mbar (3.0 in. w.c.)
+     over the new element's reading at the build's flow, with a warning at 5.5 mbar, and the T3 bed's with the CB75
+     check valve at 1.5 mbar; recompute both at commissioning from the relief's real set point (*model*: PR 517's
+     `gas-monitoring/README.md` §3.3, from `fast_track.py`'s exhaust budget). Compare readings at the same flow only.
+     No rated final drop is published for the element (*source*: the same section);
+  2. **a count of builds**, which PR 517 leaves to this procedure: after 10 builds the first time (*estimate*), or
+     sooner if parts show more porosity or the plume lingers on the camera. Weigh what comes out of the first
+     elements (§5 step 9) and set the count, or a mass, from that.
+
   A clean HEPA reads about 0.25 kPa (1 in. of water) (*source*: maintenance plan, weekly). G4's own drop at 86 L/min
   isn't published (an estimate of 0.9–2.3 mbar for its media, *source*: G4's note). The plan expects 2–12 changes a year
   as designed, 2–8 per 250 days of running with a settling trap (*estimate*: beat 8.0061; maintenance plan).
-- **Until the gauge exists,** change the element on a count of builds the first time (*estimate*: after 10 builds,
-  or sooner if parts show more porosity or the plume lingers on the camera), weigh what comes out, and set the count
-  from that.
+- **Until the gauge is fitted,** the count of builds is the only trigger.
 
 ## 3. The proposed method: close it under argon, open it in the glovebox, drop it into oil
 
@@ -65,6 +74,10 @@ filtration thread may fold them into its own pick):
   qty 0 for once-through). Today the housing hangs on a hex nipple under the check valve (G3b), so the valves change
   that joint: a change for the gas thread's drawing, not made here;
 - **caps or plugs** for the valves' open ends once the housing is off.
+
+**The gauge's taps** (PR 517 puts a 1/8 NPT tap in the line on each side of the housing): with the valves fitted, put
+the taps between the housing and its valves, so the gauge reads the housing alone, and take the gauge's two tubes off
+(capping the taps) before the housing comes off (*estimate*; for the gas and filtration thread's drawing).
 
 ## 4. Before the change
 
@@ -106,8 +119,8 @@ glovebox, stop the change there and call EHS.
 
 1. **Leak check:** close the box, hold it at +10 mbar and watch the decay (*source*: maintenance plan; beat 8.0062).
 2. **Purge** as for a build ([P-06a](06a-operating-sop.md) §4.2); the exhaust's O₂ must fall as usual.
-3. **Log the new element's pressure drop** at the build's flow, to plan the next change (*source*: beat 8.0062), once a
-   gauge exists.
+3. **Log the new element's pressure drop** on the gauge at the build's flow, and the box's pressure while lasing, as
+   the zero for the next change point (*source*: beat 8.0062; PR 517 §3.3 asks for both), once the gauge is fitted.
 4. **The service log** ([`forms/service-log.csv`](forms/service-log.csv)): date, the two people, the builds since the
    last change, the element's pressure drop before and after, the can's id, anything unusual; and a downtime-log row.
 

@@ -98,6 +98,7 @@ EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 | LSO-O2 | **Stops to report:** which faults do you want to hear about (an interlock opening with nobody at the lid, a stray-beam trip, back reflection), and do you want to see the machine before it re-arms? | P-06a §7 | those three, before re-arming | – |
 | LSO-O3 | **Laser training:** which of BYU's laser courses do operators of a Class 1 machine with an embedded Class 4 laser need? And those who service it with the box open (guide laser only)? | P-06a §2, P-06c §2 | your standard course for both | LSO 7 |
 | LSO-O4 | **The SOP:** must it be in your template, and who signs it? | P-06a §11 | this format until the template arrives | LSO 7 |
+| LSO-O5 | **Holding a build after an interlock opens:** PR 510 (still open) would let `ftctl` hold a build after some faults instead of ending it, and lists INTERLOCK_OPEN among them; the hold keeps the beam off, and resuming needs SAFETY RESET and LASER START by hand. It is off by default until you and EHS have reviewed it. May an opened interlock hold a build, or must it always end it? | P-06a §7, [P-07c](07c-cup-overflow-refill.md) §4 | every fault ends the build (the hold stays off) | – |
 | LSO-V1 | **Repeating the Class 1 check:** which changes need it repeated (the window, its ring, the camera port, a box panel, the beam tube, the head)? Which need a new registration? | P-06b §6 | tell you after any of them; you decide | LSO 1 |
 | LSO-V2 | **The guide laser:** is service with the box open on the guide laser alone fine with the NOTICE sign and no eyewear (its class from IPG's manual)? | P-06b §2 | yes, no staring into apertures | LSO 2, 5 |
 | LSO-V3 | **The chain:** who may work on the interlock chain, and do you want to witness its re-test after a change? | P-06b §4, §5 | level C, with you told before | LSO 6 |
@@ -108,8 +109,8 @@ EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 ## Not for EHS or the LSO (other threads)
 
 These came up while drafting; they belong to other runs, so the drafts leave them as gaps:
-- the disc's screw torque and the tool (the fasteners run, PR 498; [P-07d](07d-substrate-disc.md));
+- the disc's screw torque and the tool (the fasteners run, PR 498, which sets 0.15 N·m; [P-07d](07d-substrate-disc.md) uses it);
 - the hopper's capacity and the powder per build (the hopper run, PR 511; P-07a, P-07c);
-- the HEPA element, its final pressure drop and the gauge (the remaining-gaps run, PR 517; P-08a);
-- the coupons' acceptance limit (the commissioning run, PR 508; [P-07g](07g-coupon-removal.md));
+- the HEPA element, its final pressure drop and the gauge (the remaining-gaps run, PR 517, which proposes them; P-08a quotes them);
+- the coupons' acceptance limit (the commissioning run, PR 508, which proposes it; [P-07g](07g-coupon-removal.md) points to it);
 - the receiving address and storage plan (the remaining-gaps run, PR 517; P-01).

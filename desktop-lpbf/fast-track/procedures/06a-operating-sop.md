@@ -8,7 +8,7 @@
 > (`day0/README.md` §1 and §5); neither is in the repo yet. Until they are, this draft follows PR 266's SOP outline
 > (`desktop-lpbf/safety.md` §12) cut down to FT-1, and NIH's SOP template for 3D printers with metal powders (*source*:
 > NIH Division of Safety, `3d-printing-sop-for-metal-powders.docx`, read 2026-12-17). Move it into BYU's template
-> when that arrives. Reviewers: the LSO (§2, §4, §9.3, questions LSO-O1 to LSO-O4) and EHS (§3, §6, §9, questions
+> when that arrives. Reviewers: the LSO (§2, §4, §9.3, questions LSO-O1 to LSO-O5) and EHS (§3, §6, §9, questions
 > EHS-O1 to EHS-O3) in [`questions-ehs-lso.md`](questions-ehs-lso.md).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
@@ -59,8 +59,9 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 4. Count the full argon cylinders against the day's builds (a Ø40 build: 1.6–3.0 m³ while building plus 0.3–0.9 m³
    for the purge, *model* README §3.4; a T3 build about 15 std m³, *model* README §3.4; PR 509, still open, puts the
    purge through the low diffuser at 0.06–0.13 m³). Order more before the last spare is on the manifold.
-5. Read the HEPA's pressure drop and the last build's log; act on anything flagged. (*Gap:* FT-1 has no gauge on the
-   HEPA yet, beat 8.0061; until it has one, log "not read".)
+5. Read the HEPA's pressure drop and the last build's log; act on anything flagged, and change the element at
+   [P-08a](08a-hepa-change.md) §2's point. (*Gap:* FT-1's design has no gauge on the HEPA yet, beat 8.0061; PR 517,
+   still open, adds one (G4b). Until it is fitted, log "not read" and the builds since the last change.)
 6. **The chain's proof test, with the laser off:** `ftctl`'s `chain_proof_test` asks you to open the E-stop, the key,
    the lid and the beam tube one at a time; each must drop SAFETY_OK on its own, and the chain re-arms with SAFETY
    RESET (*source*: `control/ftctl/commission.py`). Any device that doesn't open the chain: stop, tag the machine
@@ -128,6 +129,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 
 `ftctl`'s safe stop (*source*: control README §1.1): stops the scan, EMOFF, stops both stages where they are, vibrator
 off, heaters off, argon kept flowing unless the room's O₂ is low. The layer in progress is logged incomplete.
+PR 510 (still open) adds a hold (HELD) after some faults instead of a stop. It is off by default until the LSO and EHS
+have reviewed it, and this SOP assumes it stays off: every fault ends the build (question LSO-O5).
 
 1. **Read the fault code and the log** before touching anything. Note the time and the code in the downtime log.
 2. **Keep the lid shut** while the plate is hot. The box is under argon; let it cool.
@@ -203,7 +206,8 @@ out. Campus emergencies: **911**.
   powder is safe ([P-07b](07b-spill-response.md)).
 - A power cut: the laser, heaters and stages stop. Leave the lid shut, and treat the box as hot and under argon until
   the power is back and the plate reads under 60 °C; then vent as in §7.3. (*Gap*: FT-1 has no UPS on its controls,
-  beat 8.0084.)
+  beat 8.0084. PR 510, still open, teaches `ftctl` to read one and resume from its state file; the UPS itself isn't in
+  parts.csv.)
 
 ## 10. Records
 

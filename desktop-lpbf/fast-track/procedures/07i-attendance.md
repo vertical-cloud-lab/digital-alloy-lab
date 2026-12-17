@@ -17,7 +17,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
   ends in a safe stop on any fault.
 - **What nothing watches yet:** the HEPA's pressure drop (no gauge, *gap* 8.0061) and so a loading filter; smoke or a
   glow in the box (no detector in the design); the argon's level (no transducers, *gap* 8.0013); and there is no
-  alarm that reaches a person outside CB 154 (none in the design).
+  alarm that reaches a person outside CB 154 (none in the design). PR 517 (still open) adds the HEPA gauge (G4b), the
+  cylinder transducers (G2d) and an automatic changeover (G2c); PR 510 (still open) teaches `ftctl` to read a UPS.
 - **What others say:** NIH's SOP template for 3D printers with metal powders: "It is recommended not to leave 3D
   printers unattended (Note: Consult with DS to review operations involving lengthy printing time)" (*source*: NIH
   Division of Safety, `3d-printing-sop-for-metal-powders.docx`, read 2026-12-17). No university rule for overnight
@@ -41,7 +42,9 @@ the purge to safe-to-open. No exceptions.
 4. **A build starts only if a trained operator will be there until safe-to-open.** If not, shorten or split it, or
    start it another day.
 5. The first hour of every build (the purge, the heat, arming and the first layers) is watched in person (*estimate*).
-6. A build in HOLD is never left: the operator stays until it resumes or ends (*estimate*).
+6. A build in HOLD (waiting for O₂ or box air) or HELD (PR 510's hold after a fault, still open and off by default) is
+   never left: the operator stays until it resumes or ends (*estimate*). PR 510 ends a hold after 10 h (*source*: its
+   `config.py`, `Hold.timeout_s`, after Moser et al. 2024).
 
 **C. Overnight or unattended builds: not allowed** until EHS and the LSO agree in writing, and all of these exist:
 
@@ -49,11 +52,11 @@ the purge to safe-to-open. No exceptions.
 |---|---|
 | An alarm that reaches a person outside the room: `ftctl` faults, the room O₂ monitor, smoke or heat | not designed (*gap*) |
 | A smoke or heat detector over the machine, or confirmation that CB 154's own covers it | not known (question EHS-A2) |
-| A gauge on the HEPA's pressure drop, logged and alarmed | not in the design (*gap* 8.0061; the remaining-gaps run) |
-| Argon on the manifold for the whole build plus margin, read by transducers | not in the design (*gap* 8.0013) |
+| A gauge on the HEPA's pressure drop, logged and alarmed | proposed in PR 517 (G4b, read by the Pi as G-17, with a warning at 3/4 of the change point), not merged (*gap* 8.0061) |
+| Argon on the manifold for the whole build plus margin, read by transducers | proposed in PR 517 (G2d transducers, G2c changeover), not merged (*gap* 8.0013) |
 | Facilities' notice of chilled-water outages (a loss of water stops the laser, safely, in 1.6-2.9 min, *model* beat 8.0068) | open with Facilities (*gap* 8.0069) |
 | At least 25 attended builds of the same kind without a safety stop, logged (*estimate*) | none yet |
-| A UPS on the controls, so a power cut ends in a known state | not designed for FT-1 (*gap* 8.0084) |
+| A UPS on the controls, so a power cut ends in a known state | `ftctl` can read one (PR 510, not merged); the UPS itself is not in parts.csv (*gap* 8.0084) |
 
 **D. Lone work.** Whether one trained person may run FT-1 alone in CB 154 is EHS's to say (question EHS-A1). This
 draft asks for a second person **in the room** for powder handling with the lid open, the HEPA change (always two

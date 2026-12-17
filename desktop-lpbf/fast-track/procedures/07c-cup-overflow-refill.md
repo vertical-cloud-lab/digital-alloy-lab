@@ -80,8 +80,11 @@ At safe-to-open, in the unloading sequence of [P-07e](07e-depowder.md):
 **Rule (draft): until all three of these exist, nobody opens FT-1 during a build to refill the hopper or empty the
 overflow. A build that needs either is not started; it is shortened or split.**
 
-1. **Hold and resume in `ftctl`.** Today every stop ends the build (beat 8.0032); hold and resume are the
-   supervisor-features run's.
+1. **Hold and resume in `ftctl`, with a cool-down and vent inside the hold.** Today every stop ends the build (beat
+   8.0032). PR 510 (the supervisor-features run, still open) adds a HELD state and a resume that purges, heats,
+   re-homes hot and asks for the arming by hand, off by default until the LSO's and EHS's review. Its hold keeps the
+   argon on and the heaters on while the box is under 1 % O₂ (*source*: PR 510's `config.py`, `Hold`), so the plate
+   stays hot: a lid-open refill still needs the hold to cool and vent first (§5's table), which PR 510 doesn't do.
 2. **The hopper run's decision** on the Ø40's capacity (about 42 g in the hopper, about 25 g of excess against a
    12 cm³ overflow, *model*, beat 7.0013; PR 511, in progress, revises these to about 27.5 g usable, 18 g of excess and
    19.5 cm³ of slot and cup): a bigger hopper, a written mid-build refill, or a shorter first build.
