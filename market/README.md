@@ -29,7 +29,7 @@ animations), [#572](https://github.com/vertical-cloud-lab/digital-alloy-lab/issu
 | [`sensitivity.py`](sensitivity.py), [`sensitivity.csv`](sensitivity.csv) | Monte Carlo ranges (P10, P50, P90) of annual spend and of the value of a faster qualification, and which input moves each value most |
 | [`edison/`](edison/) | The eight Edison literature queries and the Edison analysis of the CSV: scripts, task ids, answers, metadata and full trajectories |
 
-Rebuild with `python market/build_part_volumes.py && python market/plot_summary.py`.
+Rebuild with `python market/build_part_volumes.py && python market/plot_summary.py && python market/sensitivity.py`.
 
 ## Summary
 
@@ -87,7 +87,7 @@ printed main injectors for liquid rocket engines. The main buyers are launch and
 own: SpaceX, Rocket Lab, Blue Origin, Relativity and L3Harris Aerojet Rocketdyne. Other buyers are government and
 university test programs (MSFC had this injector printed by a service bureau), defense primes building missile and
 upper-stage engines, and startups that buy from bureaus. Volume follows engines built: about 900 Western liquid
-engines in 2025, with one main injector each. No production injector price is public. The mid estimate of $50K is a
+engines in 2025, with one main injector each. No production injector price is public. The mid estimate of $52.5K is a
 weighted average over the 2025 engine mix, with the arithmetic in the `method` column. The firmest anchor is NASA's
 2013 work, in which the printed injector cost half as much as a machined and brazed one and took weeks instead of
 months. Qualification is hard: NASA-STD-6030 Class A, then hot fire. A longer-life injector alloy matters most for
@@ -98,7 +98,7 @@ tanks for ESPA-class and smaller spacecraft. The buyers are satellite makers (ES
 and startups. The incumbents forge, machine and weld titanium tanks with welded-in propellant management devices:
 Northrop Grumman (the former PSI), L3Harris (ARDE), MT Aerospace, ArianeGroup, Rafael, Nammo, IHI and Moog. Their
 prices are not public, and lead times run from 8 months to 2 years. SDL estimates the printed half-ESPA tank at under
-$40K in 8-12 weeks. Volume is estimated from 955 non-broadband smallsats launched in 2025, of which 10-25% carry
+$40K in 8-12 weeks. Volume is estimated from 955 non-broadband smallsats launched in 2025, of which about 8-25% carry
 liquid chemical propulsion. Tanks are pressure vessels under range-safety rules, so qualification is moderate to hard.
 SDL qualified the exact design in 2024, but no orders are public.
 
@@ -131,7 +131,7 @@ own engineering approval, though, and that is the bottleneck.
 **P6, mm-wave feed horn.** The anchor is PolarCube's 118.75 GHz corrugated horn in AlSi10Mg. Its family is feed horns
 for satellites. The buyers are satellite makers (a GEO multibeam satellite carries 70-150 feeds), smallsat startups,
 and government and university missions such as PolarCube itself. The incumbents machine split blocks or electroform.
-Printed feed chains come from SWISSto12, Optisys, and Airbus with 3D Systems. Catalog horns are cheap: a machined
+Printed RF hardware comes from SWISSto12 and Optisys (feed chains and antennas) and from Airbus with 3D Systems (an RF filter). Catalog horns are cheap: a machined
 W-band horn lists at $2,310. Printing therefore wins mainly on lead time and on integration, since a whole feed chain
 can be printed as one part. Qualification is moderate: RF tests, vibration, thermal vacuum, and multipaction for
 high-power feeds.
@@ -248,16 +248,22 @@ buyers each year. It is a part-specific estimate, with its arithmetic in `benefi
 - P4: fuel saved by converting more brackets, plus a cheaper print;
 - P5: inventory that need not be held against long lead times.
 
-**Why 40% and 20%.** These are the time and cost goals for ICME-based qualification in Peralta et al. 2016
-(`peralta2016`). They sit between two records. Conventional material qualification "can take millions of dollars and
-... five to fifteen years" (Brice 2011, `brice2011`). QuesTek's ICME-designed Ferrium M54 steel was "first
-commercialized in four years with formal qualification three years later" (NIST, `nist_m54`). NASA reports that
-printed propulsion parts cut lead times 2-10x and cost by more than half (Gradl 2026, `gradl2026_amrl`). Thread 3
-(DAL issue 572) supplies the qualification cost and time; this thread does not estimate them again.
+**Why 40% and 20%.** These are the time and cost goals of ICME-based qualification in Peralta et al. 2016
+(`peralta2016`). For scale, three other records:
+
+- qualifying a new material the conventional way takes "millions of dollars and ... five to fifteen years"
+  (Brice 2011, `brice2011`);
+- QuesTek's computationally designed Ferrium M54 steel was "first commercialized in four years with formal
+  qualification three years later" (NIST, `nist_m54`);
+- NASA reports that printing rocket-engine parts cut lead times 2-10x and cost by more than half (Gradl 2026,
+  `gradl2026_amrl`).
+
+Thread 3 (DAL issue 572) supplies the qualification cost and time; this thread does not estimate them again.
 
 **Evidence.** The `evidence` column says which numbers come from a primary source (an OEM, an agency or a paper),
 which are derived from primary numbers, and which are estimates. Estimates carry "est." and their arithmetic in
-`method`. Edison answers are cited as `edison_*` sources and used only where a primary source backs them.
+`method`. Edison answers are cited as `edison_*` sources. Where a row uses a figure from an Edison answer, it names the
+paper Edison cited, and Edison figures that disagreed with primary sources were not used.
 
 **For thread 5 (byu-vcl issue 579)**, use the total rows (`customer_type` = `all (total)`). Use the low and high
 columns as the range for a sensitivity sweep. `faster_qual_value_usd_mid` and `value_per_month_earlier_usd_mid` are
@@ -292,7 +298,7 @@ read are saved as `edison/analysis/files/input_*.csv`, and their sha256 matches 
   - P2's and P4's benefits used rounded intermediate values. Both now use the exact arithmetic.
   - P5's low conventional price broke its own 2x rule. It is now $600.
   - A display bug printed $1,950 as "$1.9K". The fix is in `money()`.
-- **Monte Carlo and sensitivity:** Edison's results are below.
+- **Monte Carlo and sensitivity:** below. `sensitivity.py` reruns them on the corrected CSV.
 
 **Ranges and sensitivity** ([`sensitivity.py`](sensitivity.py), rerun on the corrected CSV with the same assumptions;
 Edison's own numbers on the earlier CSV agree within a few percent). Units, printed price and yearly benefit are drawn
@@ -309,8 +315,8 @@ independently from triangular distributions, with benefit at 0.5x, 1x and 2x its
 
 Two things follow for thread 5:
 
-- **The medians sit above the mid estimates.** For most parts the median spend is above units mid x price mid,
-  because most ranges reach further above the mid than below it. A sweep should use the low and high columns, not
+- **The medians sit above the mid estimates.** For five of the six parts the median spend is above units mid x
+  price mid, because their ranges reach further above the mid than below it. A sweep should use the low and high columns, not
   only the mid.
 - **The one assumption that reorders the parts is P5's qualification time.** Thread 3 puts it at 16-85 months. P5
   falls to fourth at 16 months, and it overtakes P3 for first place once it passes about 66 months. For the other
@@ -328,8 +334,10 @@ Two things follow for thread 5:
   are not public.
 - **P5's family volume** has no published total. Counts of printed part numbers from DLA and the services would pin
   it down.
-- **What the values leave out.** Readiness and launch schedule are not priced, so P5's and P1's values are low
-  bounds.
+- **What the values leave out.** Readiness and launch schedule are not priced, so the values for P1, P2 and P5
+  are low bounds.
+- **P5's qualification time** (thread 3: 16-85 months) is the one input that reorders the parts. Finding out how
+  long the Air Force's engineering approval of a printed secondary bracket takes would settle P5's rank.
 - **Thread 3's numbers are drafts.** The value columns move with them. To refresh, update `THREAD3` in
   `build_part_volumes.py` and rebuild.
 - **What the counts leave out.** Chinese engines and satellites are excluded from P1, P2 and P6, and so are
