@@ -1003,21 +1003,21 @@
   {
    "config": "FT-1-d40",
    "metric": "argon_per_build",
-   "value": "2.83-3.88",
+   "value": "2.11-3.16",
    "unit": "m3",
    "status": "from repo",
    "source": "out/build.csv:build_mm 10,argon_m3_low/high",
-   "note": "a 10 mm build; 3.8-5.37 m3 for 15 mm; 2.4-3.4 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds)",
+   "note": "a 10 mm build; 3.08-4.66 m3 for 15 mm; 3.0-4.5 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus about 0.4 m3 while the plate heats and 0.06-0.18 m3 for the purge (round 2's simulated builds; the purge since issue 493)",
    "read_from": "generated"
   },
   {
    "config": "FT-1-d40",
    "metric": "argon_cost_per_build",
-   "value": "33-124",
+   "value": "21-96",
    "unit": "USD",
    "status": "from repo",
    "source": "out/build.csv:build_mm 10,argon_usd",
-   "note": "45-172 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
+   "note": "31-141 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
    "read_from": "generated"
   },
   {
@@ -1043,21 +1043,21 @@
   {
    "config": "FT-1V",
    "metric": "argon_per_build",
-   "value": "2.83-3.88",
+   "value": "2.11-3.16",
    "unit": "m3",
    "status": "from repo",
    "source": "out/build.csv:build_mm 10,argon_m3_low/high",
-   "note": "a 10 mm build; 3.8-5.37 m3 for 15 mm; 2.4-3.4 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds); the cube's pump-purge takes about 45 L instead of the flow purge",
+   "note": "a 10 mm build; 3.08-4.66 m3 for 15 mm; 3.0-4.5 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus about 0.4 m3 while the plate heats and 0.06-0.18 m3 for the purge (round 2's simulated builds; the purge since issue 493); the cube's pump-purge takes about 45 L instead of the flow purge",
    "read_from": "generated"
   },
   {
    "config": "FT-1V",
    "metric": "argon_cost_per_build",
-   "value": "33-124",
+   "value": "21-96",
    "unit": "USD",
    "status": "from repo",
    "source": "out/build.csv:build_mm 10,argon_usd",
-   "note": "45-172 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
+   "note": "31-141 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
    "read_from": "generated"
   },
   {
@@ -1087,7 +1087,7 @@
    "unit": "m3",
    "status": "from repo",
    "source": "out/build.csv",
-   "note": "no build: tracks and pads; the purge alone takes 0.36-0.90 m3 to 100 ppm (out/purge.csv)",
+   "note": "no build: tracks and pads; the purge alone takes 0.10-0.18 m3 to 100 ppm (out/purge.csv)",
    "read_from": "generated"
   },
   {
@@ -1123,11 +1123,11 @@
   {
    "config": "FT-0",
    "metric": "purge_time",
-   "value": "12-31 to 1000 ppm, 18-45 to 100 ppm",
+   "value": "3-6 to 1000 ppm, 5-9 to 100 ppm",
    "unit": "min",
    "status": "estimate",
    "source": "out/purge.csv:real_min_low/high",
-   "note": "at 20 L/min, perfect mixing x 2-5; the round 3 CFD with a low diffuser and a vent at the top of the door gives 3.1 min to 1000 ppm and about 4.9 min to 100 ppm (README.md §3.4)",
+   "note": "at 20 L/min through G9's low diffuser with a vent at the top of the door: from the round 3 CFD's 3.1 min to 1000 ppm and about 4.9 min to 100 ppm to perfect mixing, the slow end (README.md §3.4; issue 493)",
    "read_from": "generated"
   },
   {
@@ -1143,11 +1143,11 @@
   {
    "config": "FT-1-d40",
    "metric": "purge_time",
-   "value": "12-31 to 1000 ppm, 18-45 to 100 ppm",
+   "value": "3-6 to 1000 ppm, 5-9 to 100 ppm",
    "unit": "min",
    "status": "estimate",
    "source": "out/purge.csv:real_min_low/high",
-   "note": "at 20 L/min, perfect mixing x 2-5; the round 3 CFD with a low diffuser and a vent at the top of the door gives 3.1 min to 1000 ppm and about 4.9 min to 100 ppm (README.md §3.4)",
+   "note": "at 20 L/min through G9's low diffuser with a vent at the top of the door: from the round 3 CFD's 3.1 min to 1000 ppm and about 4.9 min to 100 ppm to perfect mixing, the slow end (README.md §3.4; issue 493)",
    "read_from": "generated"
   },
   {
@@ -1167,7 +1167,7 @@
    "unit": "min",
    "status": "estimate",
    "source": "README.md §FT-1T3 (decision 2)",
-   "note": "by §3.4's mixing model; 18-45 min at 20 L/min; the box's 23.6 L turns over every 16 s while lasing",
+   "note": "by §3.4's pre-CFD mixing model; the Ø40 box's CFD reaches 100 ppm in about 4.9 min at 20 L/min through the low diffuser; the box's 23.6 L turns over every 16 s while lasing",
    "read_from": "prose"
   },
   {
@@ -2219,8 +2219,8 @@
    "out/summary.md": "2026-12-10T22:25:27Z",
    "out/costs.csv": "2026-12-10T22:25:27Z",
    "out/schedule.csv": "2026-12-10T22:25:27Z",
-   "out/build.csv": "2026-12-09T16:24:03Z",
-   "out/purge.csv": "2026-11-26T05:50:34Z",
+   "out/build.csv": "2026-12-17T04:05:34Z",
+   "out/purge.csv": "2026-12-17T04:05:34Z",
    "parts.csv": "2026-12-11T17:18:41Z",
    "fast_track.py": "2026-12-09T17:11:48Z",
    "fab/out/hours.json": "2026-12-11T15:47:53Z",
@@ -2280,8 +2280,8 @@
    },
    {
     "what": "argon a build on the Ø40 bed",
-    "a": "out/build.csv: 2.8-3.9 m3 for 10 mm and 3.8-5.4 m3 for 15 mm (27 L/min for the whole build, plus the purge)",
-    "b": "README.md §3.4: 1.6-3.0 m3 while building 15 mm with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds); about three times that without the low flow in dwells",
+    "a": "out/build.csv: 2.1-3.2 m3 for 10 mm and 3.1-4.7 m3 for 15 mm (27 L/min for the whole build, plus the purge)",
+    "b": "README.md §3.4: 1.6-3.0 m3 while building 15 mm with a 5 L/min hold in dwells, plus about 0.4 m3 while the plate heats and 0.06-0.18 m3 for the purge (round 2's simulated builds; the purge since issue 493); about three times that without the low flow in dwells",
     "newer": "out/build.csv is the later file; they assume different flows in the dwells",
     "used": "out/build.csv, with the README's figure in the note"
    },

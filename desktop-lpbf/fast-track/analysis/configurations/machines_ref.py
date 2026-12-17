@@ -400,7 +400,8 @@ def main(plots=True):
             "out/build.csv:build_mm 10,argon_m3_low/high",
             f"a 10 mm build; {b15['argon_m3_low']}-{b15['argon_m3_high']} m3 for 15 mm; {b10['builds_per_cylinder']} builds a "
             "size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, "
-            "plus 0.3-0.9 m3 for the purge (round 2's simulated builds)" + ("; the cube's pump-purge takes about 45 L instead of "
+            "plus about 0.4 m3 while the plate heats and 0.06-0.18 m3 for the purge (round 2's simulated builds; the purge "
+            "since issue 493)" + ("; the cube's pump-purge takes about 45 L instead of "
             "the flow purge" if cfg == "FT-1V" else ""), "generated", "argon_per_build_m3")
         add(cfg, "argon_cost_per_build", b10["argon_usd"], "USD", "from repo", "out/build.csv:build_mm 10,argon_usd",
             f"{b15['argon_usd']} for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, "
@@ -429,12 +430,14 @@ def main(plots=True):
             f"{float(p100['real_min_low']):.0f}-{float(p100['real_min_high']):.0f} to 100 ppm")
     for cfg in ("FT-0", "FT-1-d40"):
         add(cfg, "purge_time", ptxt, "min", "estimate", "out/purge.csv:real_min_low/high",
-            "at 20 L/min, perfect mixing x 2-5; the round 3 CFD with a low diffuser and a vent at the top of the door gives "
-            "3.1 min to 1000 ppm and about 4.9 min to 100 ppm (README.md §3.4)", "generated", "purge_time_min")
+            "at 20 L/min through G9's low diffuser with a vent at the top of the door: from the round 3 CFD's 3.1 min to "
+            "1000 ppm and about 4.9 min to 100 ppm to perfect mixing, the slow end (README.md §3.4; issue 493)", "generated",
+            "purge_time_min")
         add(cfg, "purge_time_cfd", "3.1 to 1000 ppm, about 4.9 to 100 ppm", "min", "from repo", "README.md §3.4 (round 3's CFD)",
             "OpenFOAM, isothermal, leak-free, box average", "prose")
     add("FT-1T3", "purge_time", "4-10 to 100 ppm at 86 L/min", "min", "estimate", "README.md §FT-1T3 (decision 2)",
-        "by §3.4's mixing model; 18-45 min at 20 L/min; the box's 23.6 L turns over every 16 s while lasing", "prose",
+        "by §3.4's pre-CFD mixing model; the Ø40 box's CFD reaches 100 ppm in about 4.9 min at 20 L/min through the low "
+        "diffuser; the box's 23.6 L turns over every 16 s while lasing", "prose",
         "purge_time_min")
     add("FT-1V", "purge_time", "about 7 (two pump cycles to 1 mbar)", "min", "from repo", "README.md §3.4 (Box gas volume) "
         "and cad/out/checks.md", "about 44-45 L of argon; a flow purge of the cube reaches 1000 / 100 ppm in 2.1 / 3.5 min "
@@ -824,9 +827,10 @@ DISAGREEMENTS = [
          newer="process/README.md is the later analysis; out/build.csv is the later file",
          used="process/README.md §R3.3, as the README's Short answer does"),
     dict(what="argon a build on the Ø40 bed",
-         a="out/build.csv: 2.8-3.9 m3 for 10 mm and 3.8-5.4 m3 for 15 mm (27 L/min for the whole build, plus the purge)",
-         b="README.md §3.4: 1.6-3.0 m3 while building 15 mm with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge "
-           "(round 2's simulated builds); about three times that without the low flow in dwells",
+         a="out/build.csv: 2.1-3.2 m3 for 10 mm and 3.1-4.7 m3 for 15 mm (27 L/min for the whole build, plus the purge)",
+         b="README.md §3.4: 1.6-3.0 m3 while building 15 mm with a 5 L/min hold in dwells, plus about 0.4 m3 while the plate "
+           "heats and 0.06-0.18 m3 for the purge (round 2's simulated builds; the purge since issue 493); about three times "
+           "that without the low flow in dwells",
          newer="out/build.csv is the later file; they assume different flows in the dwells",
          used="out/build.csv, with the README's figure in the note"),
     dict(what="shop hours to FT-1, all machined (low / expected / high)",
@@ -899,7 +903,7 @@ def write_readme(meta, cost_plot, sched_plot, cf, cum, rerun, resched, alts, ms)
              f"coupons | Ø40 plate, hand-spread single layers | 100-1000 ppm (flow purge) | 27 L/min | {sh('FT-0')} |")
     L.append(f"| FT-1-d40 | {money(*c['FT-1-d40'][:2])} (hand calculation) | {money(*c['FT-1-d40'][2:])} | coupons at "
              f"{rng(*sched_plot['FT-1-d40'])} weeks | Ø40 disc, 15 mm builds, 30 g a 10 mm build | "
-             f"100-1000 ppm | 27 L/min, 2.8-3.9 m³ a 10 mm build | {sh('FT-1')} |")
+             f"100-1000 ppm | 27 L/min, 2.1-3.2 m³ a 10 mm build | {sh('FT-1')} |")
     L.append(f"| FT-1T3 | {money(*c['FT-1T3'][:2])} | {money(*c['FT-1T3'][2:])} | coupons at {rng(*sched_plot['FT-1T3 coupons'])} "
              f"weeks on the Ø40, bars at {rng(*sched_plot['FT-1T3'])} | 112 × 51 mm plate, three E8 bars 11 mm tall, 164 g "
              f"smallest load (15 g in its Ø25 sleeve) | 100-1000 ppm | 86 L/min, about 15 std m³ a build | {sh('FT-1T3')} |")
