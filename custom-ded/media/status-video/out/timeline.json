@@ -1,0 +1,397 @@
+{
+ "seconds": 462.33,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question and the answer",
+   "title": "Copper DED or aluminum LPBF first?",
+   "q": null,
+   "start": 0.0,
+   "seconds": 19.8,
+   "frames": 594,
+   "speech": 18.709,
+   "slide": "/tmp/cuv/slides/intro.png",
+   "clip": null
+  },
+  {
+   "id": "answer",
+   "chapter": "The question and the answer",
+   "title": "The answer",
+   "q": null,
+   "start": 19.8,
+   "seconds": 15.8,
+   "frames": 474,
+   "speech": 14.699,
+   "slide": "/tmp/cuv/slides/answer.png",
+   "clip": null
+  },
+  {
+   "id": "ready",
+   "chapter": "Why the LPBF goes first",
+   "title": "The LPBF is ready",
+   "q": null,
+   "start": 35.6,
+   "seconds": 25.9,
+   "frames": 777,
+   "speech": 24.789,
+   "slide": "/tmp/cuv/slides/ready.png",
+   "clip": null
+  },
+  {
+   "id": "notready",
+   "chapter": "Why the LPBF goes first",
+   "title": "The DED is not ready",
+   "q": null,
+   "start": 61.5,
+   "seconds": 23.967,
+   "frames": 719,
+   "speech": 22.869,
+   "slide": "/tmp/cuv/slides/notready.png",
+   "clip": null
+  },
+  {
+   "id": "clipA",
+   "chapter": "CuDED-1, the leading design",
+   "title": "CuDED-1, assembled from its CAD",
+   "q": null,
+   "start": 85.467,
+   "seconds": 28.0,
+   "frames": 840,
+   "speech": 25.707,
+   "slide": "/tmp/cuv/slides/clipA.png",
+   "clip": [
+    0.0,
+    28.0
+   ]
+  },
+  {
+   "id": "clipB",
+   "chapter": "CuDED-1, the leading design",
+   "title": "Lower bay, feeders and fiber",
+   "q": null,
+   "start": 113.467,
+   "seconds": 24.5,
+   "frames": 735,
+   "speech": 22.08,
+   "slide": "/tmp/cuv/slides/clipB.png",
+   "clip": [
+    28.0,
+    52.5
+   ]
+  },
+  {
+   "id": "clipC",
+   "chapter": "CuDED-1, the leading design",
+   "title": "Purge, laser on, and a test wall",
+   "q": null,
+   "start": 137.967,
+   "seconds": 31.0,
+   "frames": 930,
+   "speech": 27.962,
+   "slide": "/tmp/cuv/slides/clipC.png",
+   "clip": [
+    74.0,
+    105.0
+   ]
+  },
+  {
+   "id": "cad",
+   "chapter": "CuDED-1, the leading design",
+   "title": "The CAD, and a variant under 2 m",
+   "q": null,
+   "start": 168.967,
+   "seconds": 22.333,
+   "frames": 670,
+   "speech": 21.227,
+   "slide": "/tmp/cuv/slides/cad.png",
+   "clip": null
+  },
+  {
+   "id": "cost",
+   "chapter": "CuDED-1, the leading design",
+   "title": "What it costs",
+   "q": null,
+   "start": 191.3,
+   "seconds": 22.933,
+   "frames": 688,
+   "speech": 21.845,
+   "slide": "/tmp/cuv/slides/cost.png",
+   "clip": null
+  },
+  {
+   "id": "meltpool",
+   "chapter": "What it prints, and safety",
+   "title": "What 1 kW of IR prints (melt-pool model)",
+   "q": null,
+   "start": 214.233,
+   "seconds": 24.367,
+   "frames": 731,
+   "speech": 23.275,
+   "slide": "/tmp/cuv/slides/meltpool.png",
+   "clip": null
+  },
+  {
+   "id": "safety",
+   "chapter": "What it prints, and safety",
+   "title": "Safety shapes the machine",
+   "q": null,
+   "start": 238.6,
+   "seconds": 26.267,
+   "frames": 788,
+   "speech": 25.152,
+   "slide": "/tmp/cuv/slides/safety.png",
+   "clip": null
+  },
+  {
+   "id": "twin",
+   "chapter": "Why the DED comes second, not never",
+   "title": "The DED is the better discovery machine",
+   "q": null,
+   "start": 264.867,
+   "seconds": 29.1,
+   "frames": 873,
+   "speech": 28.005,
+   "slide": "/tmp/cuv/slides/twin.png",
+   "clip": null
+  },
+  {
+   "id": "feeders",
+   "chapter": "Why the DED comes second, not never",
+   "title": "Five feeders reach the whole box",
+   "q": null,
+   "start": 293.967,
+   "seconds": 13.667,
+   "frames": 410,
+   "speech": 12.565,
+   "slide": "/tmp/cuv/slides/feeders.png",
+   "clip": null
+  },
+  {
+   "id": "pareto",
+   "chapter": "The fast track",
+   "title": "The cheapest dense copper wall (Pareto study)",
+   "q": null,
+   "start": 307.633,
+   "seconds": 29.433,
+   "frames": 883,
+   "speech": 28.346,
+   "slide": "/tmp/cuv/slides/pareto.png",
+   "clip": null
+  },
+  {
+   "id": "donow",
+   "chapter": "What to do now",
+   "title": "Do now, with no regrets",
+   "q": null,
+   "start": 337.067,
+   "seconds": 19.267,
+   "frames": 578,
+   "speech": 18.155,
+   "slide": "/tmp/cuv/slides/donow.png",
+   "clip": null
+  },
+  {
+   "id": "movers",
+   "chapter": "What to do now",
+   "title": "What would move the DED to first",
+   "q": null,
+   "start": 356.333,
+   "seconds": 24.033,
+   "frames": 721,
+   "speech": 22.933,
+   "slide": "/tmp/cuv/slides/movers.png",
+   "clip": null
+  },
+  {
+   "id": "q1",
+   "chapter": "Seven questions",
+   "title": "Q1",
+   "q": "LPBF first, DED second: do you agree? If not, what would change the order?",
+   "start": 380.367,
+   "seconds": 10.5,
+   "frames": 315,
+   "speech": 7.403,
+   "slide": "/tmp/cuv/slides/q1.png",
+   "clip": null
+  },
+  {
+   "id": "q2",
+   "chapter": "Seven questions",
+   "title": "Q2",
+   "q": "Must the first DED print pure copper, or are CuNi and NAB enough to start?",
+   "start": 390.867,
+   "seconds": 9.067,
+   "frames": 272,
+   "speech": 5.952,
+   "slide": "/tmp/cuv/slides/q2.png",
+   "clip": null
+  },
+  {
+   "id": "q3",
+   "chapter": "Seven questions",
+   "title": "Q3",
+   "q": "A new 40\u00a0A circuit, or a panel on the atomizer's transformer? A 1\u00a0kW laser, or 1.5\u00a0kW?",
+   "start": 399.933,
+   "seconds": 11.3,
+   "frames": 339,
+   "speech": 8.192,
+   "slide": "/tmp/cuv/slides/q3.png",
+   "clip": null
+  },
+  {
+   "id": "q4",
+   "chapter": "Seven questions",
+   "title": "Q4",
+   "q": "Three feeders as designed, or room for five? Which would you buy, and which build?",
+   "start": 411.233,
+   "seconds": 9.8,
+   "frames": 294,
+   "speech": 6.699,
+   "slide": "/tmp/cuv/slides/q4.png",
+   "clip": null
+  },
+  {
+   "id": "q5",
+   "chapter": "Seven questions",
+   "title": "Q5",
+   "q": "What should the Mines and Utah trial measure first?",
+   "start": 421.033,
+   "seconds": 10.467,
+   "frames": 314,
+   "speech": 7.36,
+   "slide": "/tmp/cuv/slides/q5.png",
+   "clip": null
+  },
+  {
+   "id": "q6",
+   "chapter": "Seven questions",
+   "title": "Q6",
+   "q": "Seen back reflection off copper damage a fiber laser or a head? What stopped it?",
+   "start": 431.5,
+   "seconds": 10.233,
+   "frames": 307,
+   "speech": 7.147,
+   "slide": "/tmp/cuv/slides/q6.png",
+   "clip": null
+  },
+  {
+   "id": "q7",
+   "chapter": "Seven questions",
+   "title": "Q7",
+   "q": "Which part of the DED would you want to build and own?",
+   "start": 441.733,
+   "seconds": 8.0,
+   "frames": 240,
+   "speech": 4.885,
+   "slide": "/tmp/cuv/slides/q7.png",
+   "clip": null
+  },
+  {
+   "id": "close",
+   "chapter": "Seven questions",
+   "title": "Seven questions",
+   "q": null,
+   "start": 449.733,
+   "seconds": 12.6,
+   "frames": 378,
+   "speech": 11.499,
+   "slide": "/tmp/cuv/slides/close.png",
+   "clip": null
+  }
+ ],
+ "chapters": [
+  [
+   0.0,
+   "The question and the answer"
+  ],
+  [
+   35.6,
+   "Why the LPBF goes first"
+  ],
+  [
+   85.467,
+   "CuDED-1, the leading design"
+  ],
+  [
+   214.233,
+   "What it prints, and safety"
+  ],
+  [
+   264.867,
+   "Why the DED comes second, not never"
+  ],
+  [
+   307.633,
+   "The fast track"
+  ],
+  [
+   337.067,
+   "What to do now"
+  ],
+  [
+   380.367,
+   "Seven questions"
+  ]
+ ],
+ "questions": [
+  [
+   380.367,
+   "Q1",
+   "LPBF first, DED second: do you agree? If not, what would change the order?"
+  ],
+  [
+   390.867,
+   "Q2",
+   "Must the first DED print pure copper, or are CuNi and NAB enough to start?"
+  ],
+  [
+   399.933,
+   "Q3",
+   "A new 40\u00a0A circuit, or a panel on the atomizer's transformer? A 1\u00a0kW laser, or 1.5\u00a0kW?"
+  ],
+  [
+   411.233,
+   "Q4",
+   "Three feeders as designed, or room for five? Which would you buy, and which build?"
+  ],
+  [
+   421.033,
+   "Q5",
+   "What should the Mines and Utah trial measure first?"
+  ],
+  [
+   431.5,
+   "Q6",
+   "Seen back reflection off copper damage a fiber laser or a head? What stopped it?"
+  ],
+  [
+   441.733,
+   "Q7",
+   "Which part of the DED would you want to build and own?"
+  ]
+ ],
+ "loudness": {
+  "target_lufs": -16.0,
+  "input_lufs": -22.58,
+  "output_lufs": -16.0,
+  "true_peak_dbfs": -1.4
+ },
+ "file": {
+  "bytes": 30611478,
+  "duration": 462.333333,
+  "streams": [
+   {
+    "codec_type": "video",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "30/1",
+    "duration": "462.333333"
+   },
+   {
+    "codec_type": "audio",
+    "r_frame_rate": "0/0",
+    "duration": "462.333000"
+   }
+  ]
+ }
+}

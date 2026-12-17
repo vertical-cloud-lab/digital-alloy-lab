@@ -523,7 +523,7 @@
   },
   {
    "where": "pareto",
-   "say": "sixty-eight thousand and twenty-one point three weeks",
+   "say": "sixty-eight thousand dollars and twenty-one point three weeks",
    "src": "custom-ded/README.md",
    "quote": "about $68,000 ($37,500–148,000) | 21.3 weeks",
    "ok": true,
@@ -598,6 +598,294 @@
    "say": "four seventy-one",
    "src": "custom-ded/pings/README.md",
    "quote": "PR 471",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:issue",
+   "say": "Issue 469",
+   "src": "custom-ded/README.md",
+   "quote": "(issue 469)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:pr",
+   "say": "PR 471",
+   "src": "custom-ded/pings/README.md",
+   "quote": "PR 471",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:lpbf_weeks",
+   "say": "6.7 weeks (4.7–15.1)",
+   "src": "custom-ded/compare/README.md",
+   "quote": "first sub-size E8 bars 6.7 working weeks from the order (4.7-15.1)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ded_weeks_1",
+   "say": "21.3 weeks (13.8–38.0), one student",
+   "src": "custom-ded/compare/README.md",
+   "quote": "first dense wall 21.3 weeks (13.8-38.0) with one student at 20 h a week",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ded_weeks_2",
+   "say": "15.0 weeks with two students",
+   "src": "custom-ded/compare/README.md",
+   "quote": "15.0 with two students",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:lpbf_allin",
+   "say": "$75,500 all-in",
+   "src": "custom-ded/README.md",
+   "quote": "It costs about $75,500 all-in",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:bom_est",
+   "say": "34 of 75 BOM lines",
+   "src": "custom-ded/README.md",
+   "quote": "34 of its 75 BOM lines are still estimates",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:cad_env",
+   "say": "52 of 82 machine parts",
+   "src": "custom-ded/README.md",
+   "quote": "52 of the 82 machine parts in its CAD are still envelopes",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:circuit",
+   "say": "208 V, 40 A circuit",
+   "src": "custom-ded/README.md",
+   "quote": "a new 208 V 40 A two-pole circuit",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:height_base",
+   "say": "2,142 mm tall",
+   "src": "custom-ded/README.md",
+   "quote": "is 2,142 mm tall (over the 2.0 m target)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:mass",
+   "say": "about 625 kg (estimate)",
+   "src": "custom-ded/README.md",
+   "quote": "weighs about 625 kg (estimate)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:height_rack",
+   "say": "1,992 mm tall",
+   "src": "custom-ded/README.md",
+   "quote": "the machine is 1,992 mm tall",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:clashes",
+   "say": "0 clashes in 7 build states",
+   "src": "custom-ded/README.md",
+   "quote": "with 0 clashes in 7 build states",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:rack_clash",
+   "say": "rack variant: 0 clashes, 200 mm fiber bend",
+   "src": "custom-ded/README.md",
+   "quote": "It has 0 clashes and a 200 mm fiber bend",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:cost_lpbf",
+   "say": "LPBF all-in $60,500 / $75,500 / $92,000",
+   "src": "custom-ded/compare/README.md",
+   "quote": "$60,500 / $75,500 / $92,000 all-in",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:cost_ded",
+   "say": "CuDED-1 all-in $41,500 / $73,500 / $153,500",
+   "src": "custom-ded/compare/README.md",
+   "quote": "CuDED-1 in the fast track's model $41,500 / $73,500 / $153,500",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:cost_bom",
+   "say": "CuDED-1 audited BOM $25,000 / $54,500 / $171,500",
+   "src": "custom-ded/README.md",
+   "quote": "**$25,000 low / $54,500 expected / $171,500 high**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:not_carried",
+   "say": "not carried: about $6,000–8,000",
+   "src": "custom-ded/README.md",
+   "quote": "Together they come to about $6,000–8,000",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ir_1kw",
+   "say": "1 kW IR covers CuNi and NAB walls, CuNi pads on a 200–400 °C plate",
+   "src": "custom-ded/README.md",
+   "quote": "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:hazard_m",
+   "say": "70–118 m",
+   "src": "custom-ded/README.md",
+   "quote": "stay above the eye limit for 70–118 m",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:backrefl_w",
+   "say": "810–970 W",
+   "src": "custom-ded/README.md",
+   "quote": "can return 810–970 W toward the fiber",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:tilt",
+   "say": "3–6° head tilt",
+   "src": "custom-ded/README.md",
+   "quote": "a 3–6° head tilt and a return photodiode",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:fume",
+   "say": "97–99.9 %",
+   "src": "custom-ded/README.md",
+   "quote": "Nickel fume needs 97–99.9 % capture at the source",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:twin_hours",
+   "say": "40 hours a week of people",
+   "src": "custom-ded/README.md",
+   "quote": "with the same 40 hours a week of people",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:twin_feeders",
+   "say": "five feeders",
+   "src": "custom-ded/README.md",
+   "quote": "The twin assumes the five feeders that reach the whole box",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:reach",
+   "say": "3 feeders 3–5 %, best 4 40 %, 5 100 %",
+   "src": "custom-ded/decisions.md",
+   "quote": "Three feeders reach 3–5 % of the Cu-Ni-Al-Fe-Mn box, the best four 40 %, five 100 %",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:two_more",
+   "say": "two more disc feeders: about $6,500",
+   "src": "custom-ded/README.md",
+   "quote": "Two more disc feeders cost about $6,500",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:stops_at_four",
+   "say": "the design stops at four channels",
+   "src": "custom-ded/README.md",
+   "quote": "since the design stops at four",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:mig",
+   "say": "pulsed MIG: about $36,000, 11.5 weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:tig",
+   "say": "TIG cold wire: about $40,500, 15.6 weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about $40,500 ($17,500–88,500) | 15.6 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ir800",
+   "say": "800 W IR: about $68,000, 21.3 weeks",
+   "src": "custom-ded/README.md",
+   "quote": "about $68,000 ($37,500–148,000) | 21.3 weeks",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ir800_w",
+   "say": "800 W",
+   "src": "custom-ded/README.md",
+   "quote": "800 W air-cooled IR laser",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:year1",
+   "say": "266 against 183 in the first year from the order",
+   "src": "custom-ded/README.md",
+   "quote": "the twin gives 266 compositions in the first year from the order with the DED first, against 183 with the LPBF first",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:slip",
+   "say": "LPBF slipping past 15 weeks",
+   "src": "custom-ded/README.md",
+   "quote": "slipping past its 15-week top",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:pings",
+   "say": "pings 1, 2, 3 and 4–9",
+   "src": "custom-ded/pings/README.md",
+   "quote": "Wave B (CAD fidelity):** pings 4–9",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:laser_sizes",
+   "say": "1 kW or 1.5 kW",
+   "src": "custom-ded/decisions.md",
+   "quote": "**Laser power: 1 kW or 1.5 kW**",
    "ok": true,
    "note": "found"
   }

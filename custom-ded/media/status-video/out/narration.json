@@ -43,14 +43,14 @@
    "words": 59
   },
   "cost": {
-   "wav": "/tmp/cuv/narr/cost_f60f040e28ff.wav",
-   "seconds": 21.845,
-   "words": 58
+   "wav": "/tmp/cuv/narr/cost_7222627c2102.wav",
+   "seconds": 21.909,
+   "words": 60
   },
   "meltpool": {
-   "wav": "/tmp/cuv/narr/meltpool_9bfa07483cf3.wav",
-   "seconds": 23.275,
-   "words": 68
+   "wav": "/tmp/cuv/narr/meltpool_a86758828acd.wav",
+   "seconds": 24.043,
+   "words": 71
   },
   "safety": {
    "wav": "/tmp/cuv/narr/safety_c892ee3faef3.wav",
@@ -68,9 +68,9 @@
    "words": 34
   },
   "pareto": {
-   "wav": "/tmp/cuv/narr/pareto_33f2fbfe9223.wav",
-   "seconds": 28.346,
-   "words": 75
+   "wav": "/tmp/cuv/narr/pareto_da58d50c43b1.wav",
+   "seconds": 31.951,
+   "words": 84
   },
   "donow": {
    "wav": "/tmp/cuv/narr/donow_0f6056d6bf5b.wav",

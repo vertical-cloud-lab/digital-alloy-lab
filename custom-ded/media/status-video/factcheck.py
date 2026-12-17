@@ -3,7 +3,7 @@
 Two checks, both against the study as merged on `main` (scenes.STUDY, the merge of PR 471), read with `git show`
 so later edits to the study on other branches can't make a stale number pass:
 
-1. **Quotes.** Each fact in scenes.py (spoken words) and slides.ONSCREEN (on-screen text) names a committed file
+1. **Quotes.** Each fact in scenes.py (spoken words) and onscreen.ONSCREEN (on-screen text) names a committed file
    and the exact text in it that the number comes from. The quote must be in that file at that commit (whitespace
    runs are collapsed, so line wraps don't matter).
 2. **Coverage.** Every number word left in the narration, once the facts' own words and the listed non-data phrases
@@ -65,11 +65,8 @@ def leftovers(s) -> list[str]:
 def main():
     S.check()
     items = [(s["id"], f) for s in SCENES_WITH_FACTS() for f in s["facts"]]
-    try:
-        import slides
-        items += [(f"screen:{w}", f) for w, f in slides.ONSCREEN]
-    except ImportError:
-        pass
+    import onscreen
+    items += [(f"screen:{w}", f) for w, f in onscreen.ONSCREEN]
     rows, bad = check_quotes(items)
     uncovered = {s["id"]: leftovers(s) for s in S.SCENES}
     uncovered = {k: v for k, v in uncovered.items() if v}

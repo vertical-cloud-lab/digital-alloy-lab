@@ -92,13 +92,17 @@ NUMWORD = set(UNITS) | set(TEENS) | set(TENS) | {"hundred", "thousand", "half", 
 
 
 def _small(ws):
-    """A run under 1,000 like 'a hundred fifty-three' or 'seventy': value, or None."""
+    """A run under 1,000 like 'a hundred fifty-three' or 'seventy': value, or None. 'a' counts as one only before
+    'hundred' or 'thousand' ('a hundred'); elsewhere it is the article ('a nineteen-inch rack')."""
     v, cur = 0, 0
-    for w in ws:
+    for k, w in enumerate(ws):
+        nxt = ws[k + 1] if k + 1 < len(ws) else None
         if w == "and":
             continue
         if w == "a":
-            cur = cur or 1
+            if nxt in ("hundred", "thousand"):
+                cur = cur or 1
+            continue
         elif w in UNITS:
             cur += UNITS[w]
         elif w in TEENS:
@@ -112,17 +116,62 @@ def _small(ws):
     return v + cur
 
 
+def _run_values(run):
+    """Values in one run of number words."""
+    vals = []
+    while run and run[-1] in ("a", "and"):
+        run.pop()
+    if not run or run == ["half"]:
+        if run == ["half"]:
+            vals.append(0.5)
+        return vals
+    # decimals: "<int> point d d" or "point d d"
+    if "point" in run:
+        k = run.index("point")
+        whole = _small(run[:k]) if run[:k] else 0
+        digits = "".join(str(UNITS[w]) for w in run[k + 1:] if w in UNITS)
+        if whole is not None and digits:
+            vals.append(float(f"{whole}.{digits}"))
+        return vals
+    # "X and a half thousand" / "X and a half"
+    scale = 1000 if run[-1] == "thousand" else 1
+    core = run[:-1] if scale == 1000 else run
+    half = 0.0
+    if core[-3:] == ["and", "a", "half"]:
+        half, core = 0.5, core[:-3]
+    if "thousand" in core:
+        k = core.index("thousand")
+        hi, lo = _small(core[:k]), _small(core[k + 1:]) if core[k + 1:] else 0
+        if hi is not None and lo is not None:
+            vals.append(hi * 1000 + lo)
+        return vals
+    # "four sixty-nine", "ten eighty", "two oh eight": a units or teens word, then tens or 'oh'
+    if len(core) >= 2 and (core[0] in UNITS or core[0] in TEENS) and (core[1] in TENS or core[1] == "oh") \
+            and "hundred" not in core:
+        head = UNITS.get(core[0], TEENS.get(core[0]))
+        tail = _small([w for w in core[1:] if w != "oh"]) or 0
+        vals.append(float(f"{head}{tail:02d}"))
+        return vals
+    v = _small([w for w in core if w != "and"])
+    if v is not None:
+        vals.append((v + half) * scale)
+    return vals
+
+
 def words_to_values(text: str) -> list[float]:
     """Every number in spoken English, as values: 'seventy-three and a half thousand' -> 73500, 'six point seven' ->
     6.7, 'two-oh-eight' -> 208, 'four sixty-nine' -> 469 (the way issue and model numbers are said)."""
-    toks = re.findall(r"[a-z]+|\d[\d,]*(?:\.\d+)?", text.lower().replace("-", " "))
+    toks = re.findall(r"[a-z]+|\d[\d,]*(?:\.\d+)?|[.;:?!]|,(?!\d)", text.lower().replace("-", " "))
     vals, i = [], 0
+    to_after = set()                                   # indexes in vals that follow the word "to"
     while i < len(toks):
         t = toks[i]
         if re.match(r"\d", t):
             vals.append(float(t.replace(",", "")))
             i += 1
             continue
+        if t == "to" and vals:
+            to_after.add(len(vals))
         if t not in NUMWORD or t in ("a", "and", "point") and not (i + 1 < len(toks) and toks[i + 1] in
                                                                    set(UNITS) | set(TEENS) | set(TENS) | {"hundred", "half"}):
             i += 1
@@ -131,55 +180,41 @@ def words_to_values(text: str) -> list[float]:
         while j < len(toks) and toks[j] in NUMWORD:
             j += 1
         run = toks[i:j]
-        while run and run[-1] in ("a", "and"):
-            run.pop()
         i = j
-        if not run or run == ["half"]:
-            if run == ["half"]:
-                vals.append(0.5)
-            continue
-        # decimals: "<int> point d d" or "point d d"
-        if "point" in run:
-            k = run.index("point")
-            whole = _small(run[:k]) if run[:k] else 0
-            digits = "".join(str(UNITS[w]) for w in run[k + 1:] if w in UNITS)
-            if whole is not None and digits:
-                vals.append(float(f"{whole}.{digits}"))
-            continue
-        # "X and a half thousand" / "X and a half"
-        scale = 1000 if run[-1] == "thousand" else 1
-        core = run[:-1] if scale == 1000 else run
-        half = 0.0
-        if core[-3:] == ["and", "a", "half"]:
-            half, core = 0.5, core[:-3]
-        if "thousand" in core:
-            k = core.index("thousand")
-            hi, lo = _small(core[:k]), _small(core[k + 1:]) if core[k + 1:] else 0
-            if hi is not None and lo is not None:
-                vals.append(hi * 1000 + lo)
-            continue
-        # "four sixty-nine", "ten eighty", "two oh eight": a units or teens word, then tens or 'oh'
-        if len(core) >= 2 and (core[0] in UNITS or core[0] in TEENS) and (core[1] in TENS or core[1] == "oh") \
-                and "hundred" not in core:
-            head = UNITS.get(core[0], TEENS.get(core[0]))
-            tail = _small([w for w in core[1:] if w != "oh"]) or 0
-            vals.append(float(f"{head}{tail:02d}"))
-            continue
-        v = _small([w for w in core if w != "and"])
-        if v is not None:
-            vals.append((v + half) * scale)
+        # "sixty-eight thousand and twenty-one point three": two numbers; split at an "and" after "thousand"
+        # unless "a half" follows ("seventy-three and a half thousand" stays whole)
+        subruns, cur = [], []
+        for k, w in enumerate(run):
+            if w == "and" and cur and cur[-1] == "thousand" and run[k + 1:k + 3] != ["a", "half"]:
+                subruns.append(cur)
+                cur = []
+            else:
+                cur.append(w)
+        subruns.append(cur)
+        for sub in subruns:
+            vals += _run_values(sub)
+    for k in sorted(to_after):                         # "six to eight thousand" -> 6000, 8000
+        if 0 < k < len(vals) and vals[k] >= 1000 and vals[k] % 1000 == 0 and vals[k - 1] < 100 \
+                and vals[k - 1] * 1000 < vals[k]:
+            vals[k - 1] *= 1000
     return vals
 
 
 def heard_values(text: str) -> list[float]:
-    t = re.sub(r"(?<=\d),(?=\d{3})", "", text)
+    t = re.sub(r"\bClass I\b", "Class 1", text)
+    t = re.sub(r"(\d+)(?:,000)? and a half thousand", lambda m: str(int(m.group(1)) * 1000 + 500), t)
+    t = re.sub(r"(\d+) and a half\b", lambda m: m.group(1) + ".5", t)
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
     t = re.sub(r"(\d+(?:\.\d+)?)\s*(?:k\b|thousand)", lambda m: str(float(m.group(1)) * 1000), t)
     return words_to_values(t)
 
 
 def canon(text: str) -> list[str]:
-    """Words for the match score, with every number replaced by its value."""
-    t = text.lower().replace("-", " ").replace("$", " ")
+    """Words for the match score, with every number replaced by its value, spelled letters joined ("D E D" ->
+    "ded") and letters split from digits ("CUDED1" -> "cuded 1")."""
+    t = re.sub(r"\bClass I\b", "Class 1", text).lower().replace("-", " ").replace("$", " ")
+    t = re.sub(r"\b(?:[a-z] )+[a-z]\b", lambda m: m.group(0).replace(" ", ""), t)
+    t = re.sub(r"([a-z])(\d)", r"\1 \2", t)
     out = []
     for piece in re.split(r"([a-z]+|\d[\d,]*(?:\.\d+)?)", t):
         if re.fullmatch(r"[a-z]+|\d[\d,]*(?:\.\d+)?", piece or ""):

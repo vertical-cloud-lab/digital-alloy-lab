@@ -1,0 +1,561 @@
+1
+00:00:00,500 --> 00:00:05,910
+What if the lab built a custom copper
+DED instead of the aluminum LPBF?
+
+2
+00:00:05,960 --> 00:00:08,710
+Here's the answer from
+a one-day design study.
+
+3
+00:00:08,760 --> 00:00:11,230
+Nothing has been bought, built or quoted,
+
+4
+00:00:11,280 --> 00:00:16,050
+and the Laser Safety Officer, EHS
+and Facilities haven't reviewed it.
+
+5
+00:00:16,100 --> 00:00:19,750
+Seven questions for students
+and PIs come at the end.
+
+6
+00:00:20,300 --> 00:00:22,100
+The answer: don't switch.
+
+7
+00:00:22,150 --> 00:00:23,630
+Build both machines.
+
+8
+00:00:23,680 --> 00:00:30,090
+The aluminum LPBF goes first, as already
+decided, and the copper DED second.
+
+9
+00:00:30,140 --> 00:00:35,550
+And start the DED's slow steps now,
+not after the LPBF is running.
+
+10
+00:00:36,100 --> 00:00:39,510
+The LPBF goes first because it's ready.
+
+11
+00:00:39,560 --> 00:00:41,870
+PR 294's pick prints its
+first sub-size tensile
+
+12
+00:00:41,920 --> 00:00:44,450
+bars about 6.7 working
+weeks after the order,
+
+13
+00:00:44,500 --> 00:00:48,130
+for about $75,500 all-in.
+
+14
+00:00:48,180 --> 00:00:51,850
+It runs on an existing outlet, if
+Facilities confirms it's free,
+
+15
+00:00:51,900 --> 00:00:54,730
+and EHS has approved the aluminum work.
+
+16
+00:00:54,780 --> 00:00:57,210
+And the lab has no working LPBF today,
+
+17
+00:00:57,260 --> 00:01:01,450
+while it already uses copper
+DED at Utah and Mines.
+
+18
+00:01:02,000 --> 00:01:03,800
+The DED isn't ready.
+
+19
+00:01:03,850 --> 00:01:09,140
+Its first dense wall is about 21 weeks
+out with one student, or 15 with two.
+
+20
+00:01:09,190 --> 00:01:13,660
+34 of its 75 bill-of-materials
+lines are still estimates,
+
+21
+00:01:13,710 --> 00:01:17,520
+and 52 of its 82 machine parts
+are envelopes in the CAD.
+
+22
+00:01:17,570 --> 00:01:21,930
+And its 1 kW laser needs a
+new 208 V, 40 A circuit,
+
+23
+00:01:21,980 --> 00:01:25,417
+or an interlocked panel on
+the atomizer's transformer.
+
+24
+00:01:25,967 --> 00:01:30,797
+This is the leading design,
+CuDED-1, assembled from its CAD.
+
+25
+00:01:30,847 --> 00:01:36,237
+A 1 kW fiber laser at 1,080 nm feeds
+a coaxial powder head with four jets.
+
+26
+00:01:36,287 --> 00:01:40,667
+The head moves up and down on the
+roof of a steel box of 0.38 m³,
+
+27
+00:01:40,717 --> 00:01:44,647
+which is both the Class 1 laser
+enclosure and the argon chamber.
+
+28
+00:01:44,697 --> 00:01:48,937
+Under it, a 300 × 300 mm ball-screw
+table carries the plate,
+
+29
+00:01:48,987 --> 00:01:51,667
+on a heater that reaches 400 °C.
+
+30
+00:01:53,967 --> 00:01:57,237
+The laser, the controls and the
+cooling go in the lower bay.
+
+31
+00:01:57,287 --> 00:01:58,427
+There's no chiller:
+
+32
+00:01:58,477 --> 00:02:01,877
+building chilled water runs through
+a brazed-plate heat exchanger,
+
+33
+00:02:01,927 --> 00:02:04,357
+and a typical build takes
+about 2 liters a minute,
+
+34
+00:02:04,407 --> 00:02:07,237
+about 13 % of the atomizer's flow.
+
+35
+00:02:07,287 --> 00:02:09,837
+Two disc feeders sit on
+a shelf at the side.
+
+36
+00:02:09,887 --> 00:02:12,737
+A third, lab-built feeder
+that weighs its hopper,
+
+37
+00:02:12,787 --> 00:02:16,207
+for the atomizer's 0.5 kg
+lots, isn't drawn yet.
+
+38
+00:02:18,467 --> 00:02:20,827
+With the door shut, the run starts.
+
+39
+00:02:20,877 --> 00:02:24,557
+The chamber is flow-purged with
+argon at 100 liters a minute,
+
+40
+00:02:24,607 --> 00:02:29,217
+which takes 25–40 minutes
+to reach 100 ppm of oxygen.
+
+41
+00:02:29,267 --> 00:02:32,177
+The head comes down to its 12 mm standoff,
+
+42
+00:02:32,227 --> 00:02:35,707
+and the four powder jets
+meet 2 mm below the surface.
+
+43
+00:02:35,757 --> 00:02:38,967
+The run is illustrative, not a simulation.
+
+44
+00:02:39,017 --> 00:02:42,457
+It grows the CAD's 60 ×
+10 × 40 mm test wall,
+
+45
+00:02:42,507 --> 00:02:46,487
+with the first layers slowed down
+and the rest as a time-lapse.
+
+46
+00:02:49,467 --> 00:02:53,947
+In the CAD, 82 machine parts show
+no clashes in seven build states.
+
+47
+00:02:53,997 --> 00:02:57,957
+The baseline stands 2.1 m
+tall, over the 2 m target,
+
+48
+00:02:58,007 --> 00:03:02,397
+and weighs about 625 kg, an estimate.
+
+49
+00:03:02,447 --> 00:03:06,377
+A variant with the laser and controls
+in a 19-inch rack beside it is
+
+50
+00:03:06,427 --> 00:03:11,250
+1,992 mm tall, also with no clashes.
+
+51
+00:03:11,800 --> 00:03:20,810
+On the LPBF's all-in basis of $75,500,
+CuDED-1 is about $73,500 expected.
+
+52
+00:03:20,860 --> 00:03:25,050
+Its audited bill of materials
+alone is about $54,500.
+
+53
+00:03:25,100 --> 00:03:28,920
+Not yet carried: the return
+photodiode, a tilt mount, the rack,
+
+54
+00:03:28,970 --> 00:03:34,183
+and freight and duty, about
+$6,000–8,000 more, by estimate.
+
+55
+00:03:34,733 --> 00:03:35,953
+In the melt-pool model,
+
+56
+00:03:36,003 --> 00:03:40,603
+1 kW of infrared covers walls of
+copper-nickel and nickel-aluminum bronze,
+
+57
+00:03:40,653 --> 00:03:46,393
+which need about 0.4–0.7 kW, and
+copper-nickel pads on a preheated plate.
+
+58
+00:03:46,443 --> 00:03:49,853
+Bronze pads need about 1.5 kW cold,
+
+59
+00:03:49,903 --> 00:03:53,513
+one reason to take 1.5 kW
+if the circuit allows.
+
+60
+00:03:53,563 --> 00:03:58,550
+Pure copper walls need about 2 kW
+of infrared, or 0.5 kW of blue.
+
+61
+00:03:59,100 --> 00:04:00,770
+Safety shapes the machine.
+
+62
+00:04:00,820 --> 00:04:05,850
+The beam and its mirror off copper
+stay above the eye limit for 70–118 m,
+
+63
+00:04:05,900 --> 00:04:08,110
+so the enclosure must be Class 1.
+
+64
+00:04:08,160 --> 00:04:13,800
+Polished copper square to the beam can
+send 810–970 W back toward the fiber,
+
+65
+00:04:13,850 --> 00:04:18,390
+so the study asks for a 3–6° head
+tilt and a return photodiode,
+
+66
+00:04:18,440 --> 00:04:20,190
+neither designed in yet.
+
+67
+00:04:20,240 --> 00:04:24,817
+And nickel fume needs 97–99.9 % capture.
+
+68
+00:04:25,367 --> 00:04:27,867
+So why build the DED at all?
+
+69
+00:04:27,917 --> 00:04:30,187
+It's the far better discovery machine.
+
+70
+00:04:30,237 --> 00:04:34,127
+In the campaign twin, with the
+same 40 hours a week of people,
+
+71
+00:04:34,177 --> 00:04:39,867
+it screens about 540 compositions
+a year against the LPBF's 33,
+
+72
+00:04:39,917 --> 00:04:44,417
+at about $53 of consumables
+each against $769.
+
+73
+00:04:44,467 --> 00:04:49,287
+One atomizer run of about a
+kilogram feeds about 15 DED pads,
+
+74
+00:04:49,337 --> 00:04:53,917
+while every LPBF composition
+needs its own atomizer lot.
+
+75
+00:04:54,467 --> 00:04:58,507
+That count assumes five feeders, which
+reach the whole composition box.
+
+76
+00:04:59,887 --> 00:05:04,317
+CuDED-1 is designed for three,
+which reach 3–5 % of it.
+
+77
+00:05:04,367 --> 00:05:07,584
+Two more cost about $6,500.
+
+78
+00:05:08,133 --> 00:05:12,383
+The Pareto study's cheapest dense
+copper walls: for any copper alloy,
+
+79
+00:05:12,433 --> 00:05:18,123
+pulsed MIG in a welding booth,
+about $36,000 and 11.5 weeks.
+
+80
+00:05:18,173 --> 00:05:24,093
+For pure copper, TIG with cold wire
+in an argon box, about $40,500.
+
+81
+00:05:24,143 --> 00:05:28,003
+For powder-fed gradients,
+an 800 W infrared laser,
+
+82
+00:05:28,053 --> 00:05:31,773
+about $68,000 and 21.3 weeks.
+
+83
+00:05:31,823 --> 00:05:33,173
+With no capital at all,
+
+84
+00:05:33,223 --> 00:05:37,016
+the first walls can be printed
+on Mines' and Utah's machines.
+
+85
+00:05:37,567 --> 00:05:39,747
+So, this month, with no regrets:
+
+86
+00:05:39,797 --> 00:05:43,847
+ask Facilities for the new circuit and
+the price of the interlocked panel.
+
+87
+00:05:43,897 --> 00:05:46,857
+Run a trial at Mines and Utah
+with the lab's bronze powder
+
+88
+00:05:46,907 --> 00:05:49,897
+and a bought copper-nickel
+lot, before buying.
+
+89
+00:05:49,947 --> 00:05:53,497
+And run the back-reflection study and
+the six CAD reconstruction children.
+
+90
+00:05:53,547 --> 00:05:56,284
+Each is a drafted ping.
+
+91
+00:05:56,833 --> 00:05:58,863
+What would move the DED to first?
+
+92
+00:05:58,913 --> 00:06:02,293
+The ONR Young Investigator
+proposal being funded.
+
+93
+00:06:02,343 --> 00:06:05,663
+The atomizer failing to make
+usable aluminum powder.
+
+94
+00:06:05,713 --> 00:06:07,923
+First-year throughput being the only goal:
+
+95
+00:06:07,973 --> 00:06:10,023
+the twin gives 266 compositions
+
+96
+00:06:10,073 --> 00:06:13,493
+in the first year from the
+order with the DED first,
+
+97
+00:06:13,543 --> 00:06:16,883
+against 183 with the LPBF first.
+
+98
+00:06:16,933 --> 00:06:20,316
+Or the LPBF slipping past 15 weeks.
+
+99
+00:06:20,867 --> 00:06:22,887
+Question one, for the PIs.
+
+100
+00:06:22,937 --> 00:06:26,617
+LPBF first and DED second: do you agree?
+
+101
+00:06:26,667 --> 00:06:28,387
+If not, what would change the order?
+
+102
+00:06:31,367 --> 00:06:32,447
+Question two.
+
+103
+00:06:32,497 --> 00:06:34,517
+Must the first DED print pure copper,
+
+104
+00:06:34,567 --> 00:06:37,447
+or are copper-nickel and
+bronze enough to start?
+
+105
+00:06:40,433 --> 00:06:41,533
+Question three.
+
+106
+00:06:41,583 --> 00:06:46,133
+For power, a new 40 A circuit, or a
+panel on the atomizer's transformer?
+
+107
+00:06:46,183 --> 00:06:48,673
+And a 1 kW laser, or 1.5 kW?
+
+108
+00:06:51,733 --> 00:06:53,513
+Question four, for students.
+
+109
+00:06:53,563 --> 00:06:56,703
+Three powder feeders as
+designed, or room for five?
+
+110
+00:06:56,753 --> 00:06:58,573
+Which would you buy, and which build?
+
+111
+00:07:01,533 --> 00:07:02,723
+Question five.
+
+112
+00:07:02,773 --> 00:07:05,563
+What should the trial at
+Mines and Utah measure first:
+
+113
+00:07:05,613 --> 00:07:08,953
+the power for a dense wall, the
+preheat, or the powder catch?
+
+114
+00:07:12,000 --> 00:07:14,700
+Question six, for anyone
+who has run copper.
+
+115
+00:07:14,750 --> 00:07:18,310
+Have you seen back reflection
+damage a fiber laser or a head?
+
+116
+00:07:18,360 --> 00:07:19,400
+What stopped it?
+
+117
+00:07:22,233 --> 00:07:24,323
+Question seven, for students.
+
+118
+00:07:24,373 --> 00:07:27,253
+Which part of the DED would
+you want to build and own?
+
+119
+00:07:30,233 --> 00:07:33,603
+That's the study as merged in PR 471.
+
+120
+00:07:33,653 --> 00:07:37,513
+The designs, models and sources
+are linked in the description.
+
+121
+00:07:37,563 --> 00:07:41,113
+Please answer in a comment that
+starts with the question's number.
+
+122
+00:07:41,163 --> 00:07:42,283
+Thank you.

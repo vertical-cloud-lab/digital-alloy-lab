@@ -140,7 +140,7 @@ SCENES = [
          narration=(
              "On the LPBF's all-in basis of seventy-five and a half thousand dollars, CuDED-1 is about seventy-three "
              "and a half thousand expected. Its audited bill of materials alone is about fifty-four and a half "
-             "thousand. Not yet carried: the return photodiode, a tilt mount, the rack, and freight and duty, about "
+             "thousand. Not yet in the bill: the return photodiode, a tilt mount, the rack, and freight and duty, about "
              "six to eight thousand dollars more, by estimate."),
          facts=[F("seventy-five and a half thousand dollars", README, "on the same all-in basis as the LPBF's $75,500"),
                 F("seventy-three and a half thousand expected", README, "about **$73,500 expected on the same all-in basis"),
@@ -154,8 +154,8 @@ SCENES = [
              "In the melt-pool model, one kilowatt of infrared covers walls of copper-nickel and nickel-aluminum "
              "bronze, which need about point four to point seven kilowatts, and copper-nickel pads on a preheated "
              "plate. Bronze pads need about one point five kilowatts cold, one reason to take one and a half "
-             "kilowatts if the circuit allows. Pure copper walls need about two kilowatts of infrared, or half a "
-             "kilowatt of blue."),
+             "kilowatts if the circuit allows. Pure copper walls at room temperature need about two kilowatts of "
+             "infrared, or half a kilowatt of blue."),
          facts=[F("one kilowatt of infrared covers walls", README,
                   "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate"),
                 F("point four to point seven kilowatts", README, "NAB walls need about 0.4–0.7 kW of IR"),
@@ -211,13 +211,14 @@ SCENES = [
              "The Pareto study's cheapest dense copper walls: for any copper alloy, pulsed MIG in a welding booth, "
              "about thirty-six thousand dollars and eleven and a half weeks. For pure copper, TIG with cold wire in "
              "an argon box, about forty and a half thousand. For powder-fed gradients, an eight-hundred-watt "
-             "infrared laser, about sixty-eight thousand and twenty-one point three weeks. With no capital at all, "
-             "the first walls can be printed on Mines' and Utah's machines."),
+             "infrared laser, about sixty-eight thousand dollars and twenty-one point three weeks. Arc wire is the "
+             "cheapest dense route, but it can't use the atomizer's powder. That's why the discovery machine is "
+             "the laser powder design."),
          facts=[F("thirty-six thousand dollars and eleven and a half weeks", README,
                   "about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks"),
                 F("forty and a half thousand", README, "about $40,500 ($17,500–88,500) | 15.6 weeks"),
                 F("eight-hundred-watt infrared laser", README, "800 W air-cooled IR laser (price an estimate)"),
-                F("sixty-eight thousand and twenty-one point three weeks", README,
+                F("sixty-eight thousand dollars and twenty-one point three weeks", README,
                   "about $68,000 ($37,500–148,000) | 21.3 weeks")],
          sources=[README, FT, "custom-ded/pareto/README.md", "custom-ded/fast-track/img/cost_vs_weeks_fronts.png"]),
     # ---- What to do now --------------------------------------------------------------------------------------
@@ -252,7 +253,7 @@ SCENES = [
                     "start?"),
          facts=[], sources=[DEC]),
     dict(id="q3", chapter="Seven questions", title="Q3", visual="qcard",
-         q="A new 40 A circuit, or a panel on the atomizer's transformer? A 1 kW laser, or 1.5 kW?",
+         q="A new 40\u00a0A circuit, or a panel on the atomizer's transformer? A 1\u00a0kW laser, or 1.5\u00a0kW?",
          who="For the PIs and Facilities",
          narration=("Question three. For power, a new forty amp circuit, or a panel on the atomizer's transformer? "
                     "And a one-kilowatt laser, or one and a half?"),

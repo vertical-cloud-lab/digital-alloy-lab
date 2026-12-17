@@ -1,6 +1,6 @@
 # Script: Copper DED, the study's answer for the PIs
 
-Issue 524 (ping 12 of the issue 469 study). 24 scenes, 7 questions, 1181 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the lines under it say what is on screen and which committed files its numbers come from (the study as merged on `main`, 920f77c410, PR 471).
+Issue 524 (ping 12 of the issue 469 study). 24 scenes, 7 questions, 1195 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the lines under it say what is on screen and which committed files its numbers come from (the study as merged on `main`, 920f77c410, PR 471).
 
 ## The question and the answer
 
@@ -66,7 +66,7 @@ In the CAD, eighty-two machine parts show no clashes in seven build states. The 
 
 **What it costs**
 
-On the LPBF's all-in basis of seventy-five and a half thousand dollars, CuDED-1 is about seventy-three and a half thousand expected. Its audited bill of materials alone is about fifty-four and a half thousand. Not yet carried: the return photodiode, a tilt mount, the rack, and freight and duty, about six to eight thousand dollars more, by estimate.
+On the LPBF's all-in basis of seventy-five and a half thousand dollars, CuDED-1 is about seventy-three and a half thousand expected. Its audited bill of materials alone is about fifty-four and a half thousand. Not yet in the bill: the return photodiode, a tilt mount, the rack, and freight and duty, about six to eight thousand dollars more, by estimate.
 
 *On screen:* low, expected and high cost on one axis: the LPBF all-in, CuDED-1 all-in, CuDED-1's audited BOM.
 *Sources:* `custom-ded/README.md`, `custom-ded/compare/README.md`, `custom-ded/design/audit/README.md`
@@ -75,7 +75,7 @@ On the LPBF's all-in basis of seventy-five and a half thousand dollars, CuDED-1 
 
 **What 1 kW of IR prints (melt-pool model)**
 
-In the melt-pool model, one kilowatt of infrared covers walls of copper-nickel and nickel-aluminum bronze, which need about point four to point seven kilowatts, and copper-nickel pads on a preheated plate. Bronze pads need about one point five kilowatts cold, one reason to take one and a half kilowatts if the circuit allows. Pure copper walls need about two kilowatts of infrared, or half a kilowatt of blue.
+In the melt-pool model, one kilowatt of infrared covers walls of copper-nickel and nickel-aluminum bronze, which need about point four to point seven kilowatts, and copper-nickel pads on a preheated plate. Bronze pads need about one point five kilowatts cold, one reason to take one and a half kilowatts if the circuit allows. Pure copper walls at room temperature need about two kilowatts of infrared, or half a kilowatt of blue.
 
 *On screen:* the committed melt-pool figure `min_power_summary.png`, with the IR column of the naval alloys boxed.
 *Sources:* `custom-ded/README.md`, `custom-ded/sim/meltpool/README.md`, `custom-ded/sim/meltpool/figures/min_power_summary.png`
@@ -107,7 +107,7 @@ That count assumes five feeders, which reach the whole composition box. CuDED-1 
 
 **The cheapest dense copper wall (Pareto study)**
 
-The Pareto study's cheapest dense copper walls: for any copper alloy, pulsed MIG in a welding booth, about thirty-six thousand dollars and eleven and a half weeks. For pure copper, TIG with cold wire in an argon box, about forty and a half thousand. For powder-fed gradients, an eight-hundred-watt infrared laser, about sixty-eight thousand and twenty-one point three weeks. With no capital at all, the first walls can be printed on Mines' and Utah's machines.
+The Pareto study's cheapest dense copper walls: for any copper alloy, pulsed MIG in a welding booth, about thirty-six thousand dollars and eleven and a half weeks. For pure copper, TIG with cold wire in an argon box, about forty and a half thousand. For powder-fed gradients, an eight-hundred-watt infrared laser, about sixty-eight thousand dollars and twenty-one point three weeks. Arc wire is the cheapest dense route, but it can't use the atomizer's powder. That's why the discovery machine is the laser powder design.
 
 *On screen:* the committed Pareto fronts `fast-track/img/cost_vs_weeks_fronts.png`, the three picks named.
 *Sources:* `custom-ded/README.md`, `custom-ded/fast-track/README.md`, `custom-ded/pareto/README.md`, `custom-ded/fast-track/img/cost_vs_weeks_fronts.png`
@@ -144,7 +144,7 @@ Question two. Must the first DED print pure copper, or are copper-nickel and bro
 *On screen:* a numbered question card, with who it is for.
 *Sources:* `custom-ded/decisions.md`
 
-**Q3** — card: “A new 40 A circuit, or a panel on the atomizer's transformer? A 1 kW laser, or 1.5 kW?”
+**Q3** — card: “A new 40 A circuit, or a panel on the atomizer's transformer? A 1 kW laser, or 1.5 kW?”
 
 Question three. For power, a new forty amp circuit, or a panel on the atomizer's transformer? And a one-kilowatt laser, or one and a half?
 
