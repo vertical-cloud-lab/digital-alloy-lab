@@ -1200,7 +1200,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     - McMaster answered "403 - Forbidden: Access is denied" three times in a row at 03:25 UTC, so the reader stopped
       there and didn't retry. The Dec 16 McMaster reads stand.
     - eBay returned its error page ("Something went wrong on our end", HTTP 403) on about half the loads. Five
-      fallbacks never loaded, after two to five tries each and one plain page fetch: eBay 403846449609 (L3),
+      fallbacks never loaded, after two to four tries each and one plain page fetch: eBay 403846449609 (L3),
       267580930595 (L4), 157071393653 and 358030746607 (L5b), and the Teledyne 3190, 267812014705 (G5). Their Dec 16
       reads stand. Each matters only if its first choice sells.
     - Global Industrial's first load returned HTTP 403; the second, 13 minutes later, loaded.
