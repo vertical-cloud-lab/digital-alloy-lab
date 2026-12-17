@@ -1,0 +1,221 @@
+slug: si-bone-ifuse-3d
+part: SI-BONE iFuse-3D sacroiliac joint fusion implant, 7.0 x 45 mm (AM Ti-6Al-4V ELI, K162733)
+catalog_id: si-bone-ifuse-3d
+generated_utc: '2026-12-17T22:14:44Z'
+fidelity:
+  grade: B
+  reason: the core diameter, length and porous-layer thickness are stated (S2); the triangle's exact profile, tip,
+    cannula and fenestrations are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion (AM; process not named in S1)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: iFuse Implant System - iFuse-3D implant 510(k) summary
+    org: US FDA
+    date: '2017-03-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K162733.pdf
+    license: US-gov public record
+    used_for: additively manufactured Ti-6Al-4V ELI (ASTM F136/F3001); clearance
+  S2:
+    title: 'Fortifying the Bone-Implant Interface Part 2: In Vivo Evaluation of 3D-Printed and TPS-Coated Triangular
+      Implants'
+    org: MacBarb RF et al., Int J Spine Surg
+    date: '2017'
+    url: https://doi.org/10.14444/4016
+    license: CC BY 4.0
+    used_for: 7.0 mm inscribed core, 45 mm length, 0.75 mm porous layer, 60 % porosity, 300 um pores
+  S3:
+    title: Prospective Trial of Sacroiliac Joint Fusion Using 3D-Printed Triangular Titanium Implants (SALLY)
+    org: Patel V et al., Med Devices (Auckl)
+    date: '2020'
+    url: https://doi.org/10.2147/MDER.S253741
+    license: CC BY-NC 3.0
+    used_for: 51 patients, bridging 77 percent at 12 months
+  S4:
+    title: iFuse Implant System GUDID records (openFDA UDI API)
+    org: US FDA / NLM
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22iFuse%20Implant%20System%22&limit=100
+    license: US-gov public record
+    used_for: outer dimension 7.0 and 10.75 mm, lengths 30-45 mm in the sample
+  S5:
+    title: iFuse 3D Implant
+    org: SI-BONE
+    date: '2024'
+    url: https://si-bone.com/providers/solutions/ifuse/ifuse-3d
+    license: copyrighted, cited only
+    used_for: 5-year trial 103 patients; FuSIon 3D porous surface
+  S6:
+    title: openFDA 510(k) database record for K162733 (decision date, applicant, product code)
+    org: US FDA
+    date: 2026-12
+    url: https://api.fda.gov/device/510k.json?search=k_number:%22K162733%22
+    license: US-gov public record
+    used_for: decision date and applicant
+dimensions:
+  core_d:
+    value: 7.0
+    unit: mm
+    source: S2 (stated inscribed core diameter)
+    uncertainty: exact
+  side:
+    value: 12.12435565298214
+    unit: mm
+    source: 'derived: equilateral triangle around the 7.0 mm inscribed circle (S2); the triangle is assumed equilateral'
+    uncertainty: +-1
+  length:
+    value: 45.0
+    unit: mm
+    source: S2 (stated)
+    uncertainty: exact
+  porous_layer:
+    value: 0.75
+    unit: mm
+    source: S2 (stated)
+    uncertainty: exact
+  cannula_d:
+    value: 2.5
+    unit: mm
+    source: 'est.: the implant is placed over a guide pin; cannula sized for it'
+    uncertainty: +-0.5
+  tip_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: tapered leading end'
+    uncertainty: +-3
+  windows_per_face:
+    value: 3
+    unit: count
+    source: 'est.: fenestrations through each flat face (S5 shows a fenestrated implant)'
+    uncertainty: +-1
+  window_len:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+plausible_features:
+- equilateral triangle with 0.97 mm corner radius
+- tip taper
+- 2.5 mm cannula
+- three fenestrations per face
+- the porous layer is drawn solid in the envelope
+pins_down:
+- 7.0 mm inscribed core and 45 mm length (S2)
+- 0.75 mm porous layer at 60 % porosity, 300 um pores (S2)
+still_guessed:
+- fenestration count and size
+- cannula diameter
+model:
+  bbox_mm:
+  - 10.704
+  - 9.53
+  - 45.0
+  volume_mm3: 1805.6
+  valid_solid: true
+  mass_g_in_original_material: 8.0
+  mass_g_in_AlSi10Mg: 4.8
+  stl_triangles: 5262
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1542
+      up_axis: y
+      turn_deg: 41.0
+      footprint_mm:
+      - 37.07
+      - 40.37
+      height_mm: 9.53
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7787
+      up_axis: y
+      footprint_dia_mm: 45.98
+      height_mm: 9.53
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4524
+      up_axis: y
+      footprint_dia_mm: 45.98
+      height_mm: 9.53
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.3 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: si-bone-ifuse-3d.step
+  stl: si-bone-ifuse-3d.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K162733 (2017-03); later K193524 (2020-03), K203110, K182983
+  site: sacroiliac
+  status: production; FDA cleared 2017-03 [S1]
+lattice:
+  cell_type: dodecahedron
+  why_this_cell: 'est.: S2 does not name the cell; a rhombic dodecahedron cell is common in powder-bed titanium
+    implants'
+  sourced:
+    pore_um:
+      value: 300
+      source: S2 (stated)
+    porosity_pct:
+      value: 60
+      source: S2 (stated)
+    porous_layer_mm:
+      value: 0.75
+      source: S2 (stated)
+  model:
+    cell_type: dodecahedron
+    cell_mm:
+    - 0.6803
+    - 0.6803
+    - 0.6803
+    strut_dia_mm: 0.1604
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 57.8
+      pore_mean_local_thickness_um: 299.0
+      pore_max_sphere_um: 379.0
+      pore_mean_intercept_um: 239.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 41.1
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: si-bone-ifuse-3d
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the dodecahedron lattice at full scale (0.68 mm cell, 0.16 mm struts) on a 2.0 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 2.75
+    volume_mm3: 115.3
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.16 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+    - 'smallest channel/hole 0.299 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 2.75
+      base: 2.0

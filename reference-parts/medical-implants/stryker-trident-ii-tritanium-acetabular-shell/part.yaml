@@ -1,0 +1,241 @@
+slug: stryker-trident-ii-tritanium-acetabular-shell
+part: Stryker Trident II Tritanium acetabular shell, 54 mm Clusterhole (LPBF Ti-6Al-4V ELI, K161569)
+catalog_id: stryker-trident-ii-tritanium-acetabular-shell
+generated_utc: '2026-12-17T22:13:57Z'
+fidelity:
+  grade: B
+  reason: the outer diameter and the overall, dense and porous wall thicknesses are stated (S2, S3); hole positions,
+    the apical hole and the liner seat are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Stryker's laser rapid manufacturing)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K161569, Trident II Tritanium Acetabular Shells and 6.5 mm Low Profile Hex Screws
+    org: US FDA (510(k) summary)
+    date: '2016-10-14'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf16/K161569.pdf
+    license: US-gov public record
+    used_for: material (Ti-6Al-4V ELI), 6.5 mm screws, laser rapid manufacturing (AM) of the shell
+  S2:
+    title: Comparative analysis of conventionally and additively manufactured acetabular shells from a single manufacturer
+    org: Hothi H, Henckel J, Nicum A, Di Laura A, Schlueter-Brust K, Hart A; 3D Printing in Medicine
+    date: '2024'
+    url: https://doi.org/10.1186/s41205-024-00233-y
+    license: CC BY-NC-ND 4.0, cited only
+    used_for: '54 mm shell: dense wall 3.8 mm, porous layer 1.12 mm; lattice medians (pore 0.36 mm, strut 0.36 mm,
+      porosity 53.5 %)'
+  S3:
+    title: Comparative analysis of current 3D printed acetabular titanium implants
+    org: Dall'Ava L, Hothi H, Henckel J, Di Laura A, Shearing P, Hart A; 3D Printing in Medicine 5:15
+    date: '2019'
+    url: https://doi.org/10.1186/s41205-019-0052-0
+    license: CC BY 4.0
+    used_for: '54 mm shell: overall wall 4.955 mm (Table 2), five screw holes, lattice 1.04 mm; pore 521 um, strut
+      421 um, porosity 63 %'
+  S4:
+    title: Trident II acetabular system product page (Tritanium fixation data)
+    org: Stryker
+    date: '2025'
+    url: https://www.stryker.com/gb/en/joint-replacement/products/trident-ii.html
+    license: copyrighted, cited only
+    used_for: Clusterhole pattern; Tritanium pore and porosity marketing values
+  S5:
+    title: Trident II Tritanium Acetabular Shell Outcomes Study NCT02999009
+    org: ClinicalTrials.gov
+    date: '2016'
+    url: https://clinicaltrials.gov/study/NCT02999009
+    license: public record
+    used_for: 'Registration: 383 enrolled, primary outcome no revision at 5 years'
+dimensions:
+  od:
+    value: 54.0
+    unit: mm
+    source: S3 (stated, the 54 mm cup measured); S2 lists 54 mm as a nominal size
+    uncertainty: +-0.1
+  wall:
+    value: 4.955
+    unit: mm
+    source: S3 Table 2, overall wall (dense + porous)
+    uncertainty: +-0.1
+  dense_wall:
+    value: 3.8
+    unit: mm
+    source: S2, median dense wall of the 54 mm shell; S3 gives 3.97 mm
+    uncertainty: +-0.2
+  porous_layer:
+    value: 1.12
+    unit: mm
+    source: S2, median porous layer of the 54 mm shell; S3 gives 1.04 mm
+    uncertainty: +-0.15
+  n_holes:
+    value: 5
+    unit: count
+    source: 'S3 (stated: five screw holes on the 54 mm Clusterhole cup)'
+    uncertainty: exact
+  hole_d:
+    value: 6.9
+    unit: mm
+    source: 'est.: clearance for S1''s 6.5 mm screws'
+    uncertainty: +-0.3
+  hole_polar:
+    value: 40.0
+    unit: deg
+    source: 'est.: Clusterhole holes sit in one quadrant about 40 deg from the pole; S4 names the pattern but positions
+      are not published'
+    uncertainty: +-10
+  hole_spread:
+    value: 28.0
+    unit: deg
+    source: 'est.: azimuth step between neighboring cluster holes'
+    uncertainty: +-8
+  apex_hole_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: threaded apical hole for the impactor, typical of the shell family'
+    uncertainty: +-1.5
+  rim_band:
+    value: 5.0
+    unit: mm
+    source: 'est.: liner seat (taper and locking band) at the rim'
+    uncertainty: +-2
+  rim_taper:
+    value: 9.0
+    unit: deg
+    source: 'est.: liner taper half-angle'
+    uncertainty: +-3
+  n_scallops:
+    value: 12
+    unit: count
+    source: 'est.: anti-rotation scallops for the polyethylene insert'
+    uncertainty: +-4
+plausible_features:
+- screw-hole positions (one cluster, 40 deg from the pole)
+- apical hole
+- liner taper band and 12 anti-rotation scallops
+- the porous layer is drawn as solid in the envelope; see the lattice section
+pins_down:
+- 54 mm OD and 4.96 mm overall wall (S3)
+- 3.8 mm dense wall under a 1.1 mm porous layer (S2)
+- five screw holes (S3)
+still_guessed:
+- the liner locking geometry
+- hole positions and the exact apical feature
+model:
+  bbox_mm:
+  - 53.966
+  - 53.983
+  - 26.833
+  volume_mm3: 17315.8
+  valid_solid: true
+  mass_g_in_original_material: 76.7
+  mass_g_in_AlSi10Mg: 46.2
+  stl_triangles: 4612
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4099
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 53.97
+      - 53.98
+      height_mm: 26.83
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.559
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3852
+      up_axis: z
+      footprint_dia_mm: 54.0
+      height_mm: 26.83
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.559
+  fine_features:
+  - 'smallest wall 0.36 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.201 mm at 0.559 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.36 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.201 mm at 0.559 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.559x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: stryker-trident-ii-tritanium-acetabular-shell.step
+  stl: stryker-trident-ii-tritanium-acetabular-shell.stl
+  render: render.png
+section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K161569 (2016-10-14)
+  site: hip
+  status: production; FDA cleared 2016-10 [S1]
+lattice:
+  cell_type: voronoi
+  why_this_cell: Tritanium is a randomized (stochastic) open-cell structure (S2, S3); a periodic Voronoi foam stands
+    in for it
+  sourced:
+    pore_um:
+      value: 360
+      source: 'S2, median pore size of the 54 mm shell (S3: 521 um; S4: about 434 um)'
+    porosity_pct:
+      value: 53.5
+      source: 'S2, median porosity of the 54 mm shell (S3: 63 %; S4: about 60 %)'
+    strut_um:
+      value: 360
+      source: 'S2, median strut size (S3: 421 um); not used in the solve, compared below'
+    porous_layer_mm:
+      value: 1.12
+      source: S2
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.693
+    - 1.693
+    - 1.693
+    strut_dia_mm: 0.3494
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 53.6
+      pore_mean_local_thickness_um: 359.0
+      pore_max_sphere_um: 688.0
+      pore_mean_intercept_um: 598.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 46.2
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: stryker-trident-ii-tritanium-acetabular-shell
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.69 mm cell, 0.349 mm struts) on a 3.8 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 4.92
+    volume_mm3: 337.2
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.349 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.359 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 4.92
+      base: 3.8

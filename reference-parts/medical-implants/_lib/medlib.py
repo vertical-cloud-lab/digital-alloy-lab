@@ -627,13 +627,19 @@ class Lattice:
         box = cq.Solid.makeBox(*cell)
         return cq.Workplane("XY").add(u.intersect(box))
 
-    def coupon_mesh(self, voxel=None, target_faces=250000):
+    def cell_mesh(self):
+        """The unit cell (struts clipped to the cell box) as a mesh, by the same distance-field method."""
+        cell = self.solved["cell_mm"]
+        return self.coupon_mesh(coupon={"shape": "box", "x": cell[0], "y": cell[1], "height": cell[2], "base": 0},
+                                voxel=max(0.006, self.solved["strut_dia_mm"] / 12), target_faces=10 ** 9)
+
+    def coupon_mesh(self, voxel=None, target_faces=250000, coupon=None):
         """Full-scale coupon (cylinder or box of lattice on a solid base) by marching cubes on a signed distance field."""
         import trimesh
         from skimage import measure
         cell = np.array(self.solved["cell_mm"])
         r = self.solved["strut_dia_mm"] / 2
-        c = self.coupon
+        c = coupon or self.coupon
         voxel = voxel or max(0.025, min(r / 2.0, 0.07))
         if c["shape"] == "cylinder":
             ext = np.array([c["dia"], c["dia"], c["height"]])
@@ -686,11 +692,17 @@ def _lattice_outputs(lat: Lattice, here: Path, slug: str):
     out.mkdir(exist_ok=True)
     pr = here / "print"
     pr.mkdir(exist_ok=True)
-    cell = lat.cell_solid()
-    cq.exporters.export(cell, str(out / "cell.step"))
-    cq.exporters.export(cell, str(out / "cell.stl"), tolerance=0.002, angularTolerance=0.2)
-    cell_vol = float(cell.val().Volume())
     cbox = float(np.prod(lat.solved["cell_mm"]))
+    nseg = len(_images_near_box(lat.segments(), tuple(lat.solved["cell_mm"]), lat.solved["strut_dia_mm"] / 2))
+    cell_vol = None
+    if nseg <= 60:  # OpenCASCADE unions of more struts (stochastic foams) take too long; those get the mesh only
+        cell = lat.cell_solid()
+        cq.exporters.export(cell, str(out / "cell.step"))
+        cell_vol = float(cell.val().Volume())
+    cm = lat.cell_mesh()
+    cm.export(out / "cell.stl")
+    if cell_vol is None and cm.is_watertight:
+        cell_vol = float(cm.volume)
     m = lat.coupon_mesh()
     name = "lattice-coupon"
     stl = pr / f"{name}.stl"
@@ -729,8 +741,9 @@ def _lattice_outputs(lat: Lattice, here: Path, slug: str):
     plt.close(fig)
     return {"cell_type": lat.kind, "why_this_cell": lat.cell_note,
             "sourced": {k: {"value": v[0], "source": v[1]} for k, v in lat.sourced.items() if v},
-            "model": {**lat.solved, "cell_solid_volume_fraction_pct": round(100 * cell_vol / cbox, 1)},
-            "files": {"cell_step": "lattice/cell.step", "cell_stl": "lattice/cell.stl", "coupon_stl": f"print/{name}.stl",
+            "model": {**lat.solved, "cell_solid_volume_fraction_pct": round(100 * cell_vol / cbox, 1) if cell_vol else None},
+            "files": {"cell_step": "lattice/cell.step" if (out / "cell.step").exists() else None,
+                      "cell_stl": "lattice/cell.stl", "coupon_stl": f"print/{name}.stl",
                       "render": "lattice.png"},
             "coupon": rec}
 
@@ -774,3 +787,36 @@ def finish_implant(part, shape, here, lattice: Lattice | None = None, field_meta
     if extra:
         (here / "RECONSTRUCTION.md").write_text(md.rstrip("\n") + "\n" + "\n".join(extra) + "\n")
     return rec
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# catalog helpers: a build.py takes its sources and regulator from the catalog row, so they never drift apart
+# ------------------------------------------------------------------------------------------------------------------
+FIELD_DIR = Path(__file__).resolve().parent.parent
+
+
+def catalog_row(slug):
+    for line in (FIELD_DIR / "catalog_source.jsonl").read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            if r["slug"] == slug:
+                return r
+    raise KeyError(slug)
+
+
+def sources_from_catalog(slug, used_for=None, extra=()):
+    """refpart.Source objects for the row's sources (all of them, in order), plus any extra Source objects.
+    `used_for` maps a source id to what the reconstruction takes from it."""
+    used_for = used_for or {}
+    out = []
+    for s in catalog_row(slug).get("sources") or []:
+        out.append(refpart.Source(s.get("id", ""), s.get("title", ""), s.get("org", ""), str(s.get("date", "")),
+                                  s.get("url", ""), s.get("license", "") or "copyrighted, cited only",
+                                  used_for.get(s.get("id"), s.get("shows", ""))))
+    return out + list(extra)
+
+
+def field_meta(slug):
+    r = catalog_row(slug)
+    return {"field": "medical-implants", "regulator": r.get("regulator", ""), "site": r.get("system_category", ""),
+            "status": (r.get("status") or "").split("|")[0].strip()}
