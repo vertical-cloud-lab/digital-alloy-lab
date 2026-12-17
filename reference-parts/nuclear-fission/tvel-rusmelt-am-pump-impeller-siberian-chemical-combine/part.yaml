@@ -1,0 +1,198 @@
+slug: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine
+part: Centrifugal pump impeller (working wheel) for the uranium conversion (sublimate) plant
+catalog_id: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine
+generated_utc: '2026-12-17T22:09:54Z'
+fidelity:
+  grade: D
+  reason: Rosatom publishes no dimension, blade count or photo of the part; it says only that the impeller has a
+    strictly defined shape with bends (S1). The model is a typical closed single-suction impeller of a ~200 mm process
+    cooling-water pump, within the RusMelt-300 class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting, RusMelt-300)
+material: metal (alloy not stated; 316L density used)
+sources:
+  S1:
+    title: V Rosatome vpervye na 3D-printere napechatana detal' dlya yadernogo ob'ekta (press release, Russian)
+    org: Rosatom Fuel Division (TVEL), via Atommedia
+    date: '2024-11-06'
+    url: https://atommedia.online/wp-content/uploads/2024/11/koleso-6-11-10.00.docx
+    license: copyrighted, cited only
+    used_for: SLM on RusMelt-300, impeller for SCC sublimate plant, planned use, 10 reference parts
+  S2:
+    title: Rosatom 3D-prints first part for use in a nuclear facility
+    org: World Nuclear News
+    date: '2024-11-06'
+    url: https://world-nuclear-news.org/articles/rosatom-3d-prints-first-part-for-use-in-a-nuclear-facility
+    license: copyrighted, cited only
+    used_for: summary, 10 reference samples incl. anti-debris filter and VVER-TOI baffle
+  S3:
+    title: Rosatom 3D prints first part for nuclear facility
+    org: Nuclear Engineering International
+    date: '2024-11-07'
+    url: https://neimagazine.com/?p=91293
+    license: copyrighted, cited only
+    used_for: uranium conversion facility in Seversk, centrifugal pump circulating water through an internal heat
+      exchanger, HF production, RusMelt-300 by NPO Centrotech
+  S4:
+    title: Rosatom vpervye ispol'zuet na atomnom ob'ekte detal', napechatannuyu na 3D-printere
+    org: Interfax
+    date: '2024-11-06'
+    url: https://www.interfax.ru/russia/990364
+    license: copyrighted, cited only
+    used_for: pump duty (water circulation through an internal heat exchanger, HF production area)
+dimensions:
+  impeller_outer_diameter:
+    value: 200
+    unit: mm
+    source: 'est.: typical closed impeller of a process cooling-water pump; RusMelt-300 build plate (~300 mm class
+      by its name) bounds it'
+    uncertainty: +-80
+    note: impeller outer diameter
+  blade_count:
+    value: 6
+    unit: count
+    source: 'est.: typical closed centrifugal impeller'
+    uncertainty: +-2
+    note: blade count
+  eye_d:
+    value: 84.0
+    unit: mm
+    source: 'est.: eye ~0.42 x D2, typical of a low-specific-speed closed impeller'
+    uncertainty: +-20
+    note: eye (inlet) diameter
+  b2:
+    value: 12.0
+    unit: mm
+    source: 'est.: outlet width ~0.06 x D2'
+    uncertainty: +-5
+    note: outlet width
+  b1:
+    value: 20.0
+    unit: mm
+    source: 'est.: inlet width ~1.6 x b2'
+    uncertainty: +-6
+    note: blade height at the inlet
+  shroud_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: typical shroud thickness at this size'
+    uncertainty: +-2
+    note: back and front shroud thickness
+  blade_t:
+    value: 4.5
+    unit: mm
+    source: 'est.: typical blade thickness at this size'
+    uncertainty: +-1.5
+    note: blade thickness
+  beta1:
+    value: 18.0
+    unit: deg
+    source: 'est.: typical inlet blade angle to the tangent'
+    uncertainty: +-5
+    note: blade inlet angle
+  beta2:
+    value: 24.0
+    unit: deg
+    source: 'est.: typical outlet blade angle to the tangent'
+    uncertainty: +-5
+    note: blade outlet angle
+  hub_d:
+    value: 50.0
+    unit: mm
+    source: 'est.: hub boss around a 32 mm bore'
+    uncertainty: +-10
+    note: hub boss diameter
+  hub_len:
+    value: 18.0
+    unit: mm
+    source: 'est.: hub boss length behind the back shroud'
+    uncertainty: +-8
+    note: hub boss length
+  bore_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: typical shaft of a ~200 mm process-pump impeller'
+    uncertainty: +-8
+    note: shaft bore
+  neck_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: eye neck (wear-ring land) height'
+    uncertainty: +-5
+    note: eye neck height above the front shroud
+  neck_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: eye neck wall'
+    uncertainty: +-2
+    note: eye neck wall thickness
+  keyway_w:
+    value: 10.0
+    unit: mm
+    source: 'est.: DIN 6885 key for a 30-38 mm shaft'
+    uncertainty: +-2
+    note: keyway width
+  keyway_d:
+    value: 3.3
+    unit: mm
+    source: 'est.: DIN 6885 hub keyway depth for a 10 x 8 key'
+    uncertainty: +-0.5
+    note: keyway depth into the hub
+plausible_features:
+- 'the whole geometry: a 200 mm closed impeller with six backward-curved blades, coned front shroud, eye neck and
+  keyed hub (2D-curved blades stand in for the 3D-twisted ones)'
+pins_down:
+- a centrifugal pump impeller for the pump that circulates water through an internal heat exchanger in the HF production
+  area of the Seversk conversion plant (S3, S4)
+- printed by SLM on a RusMelt-300 in November 2024 for planned use (S1)
+still_guessed:
+- size, blade count and shape
+- alloy
+- whether it was installed
+model:
+  bbox_mm:
+  - 199.876
+  - 199.938
+  - 62.0
+  volume_mm3: 355713.4
+  valid_solid: true
+  mass_g_in_original_material: 2827.9
+  mass_g_in_AlSi10Mg: 949.8
+  stl_triangles: 4944
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1774
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 199.88
+      - 199.94
+      height_mm: 62.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.179
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 62.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.104
+      up_axis: z
+      footprint_dia_mm: 200.0
+      height_mm: 62.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.179
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.179x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine.step
+  stl: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine.stl
+  render: render.png
+section_suggestion: an 11 mm slice of the back shroud with blade roots, as a ~100 x 47 mm rim sector on T3, or the
+  50 mm hub with its keyed bore on D40 at 0.7x

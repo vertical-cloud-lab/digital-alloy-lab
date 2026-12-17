@@ -100,7 +100,7 @@ for x, y in pts:
     r_ = rod.translate((x, y, 0))
     rods = r_ if rods is None else rods.union(r_)
 body = plate.union(rods)
-# spring (helix sweep), post and holddown bar
+# spring (stacked coils), post and holddown bar
 sh, sw, sd = v('spring_h'), v('spring_wire'), v('spring_mean_d')
 # five coils drawn as a stack of round-section rings (a swept helix breaks the half-section boolean)
 n_coils = 5
@@ -143,7 +143,7 @@ part = Part(
     section_at=0.0,
     view=(1, -1.2, -0.6),
     role='Seats on the fuel assembly top nozzle and plugs the upper ends of the 24 guide thimbles in assemblies that hold no control rods or other inserts, cutting core bypass flow; its spring is compressed by the upper core plate (S6, S8).',
-    method='Rodlet centers come from the standard 17x17 guide-thimble pattern (`nf_common.GT_17x17`) at the BEAVRS pitch (S5). Westinghouse\'s photo of the printed device (S2, not committed) was scaled against that pattern: the outer rodlets sit on a rounded-square frame whose corner arc passes through the four corner-diagonal rodlets (corner radius 43 mm), an inner web of ribs carries the rest, and each rodlet has a reduced tip with a conical point. The holddown spring is a helix swept around a central post that carries the bent holddown bar. The wrought 304 plate and the printed 316L rodlets are one solid here.',
+    method='Rodlet centers come from the standard 17x17 guide-thimble pattern (`nf_common.GT_17x17`) at the BEAVRS pitch (S5). Westinghouse\'s photo of the printed device (S2, not committed) was scaled against that pattern: the outer rodlets sit on a rounded-square frame whose corner arc passes through the four corner-diagonal rodlets (corner radius 43 mm), an inner web of ribs carries the rest, and each rodlet has a reduced tip with a conical point. The holddown spring is drawn as five stacked round-wire coils joined by short links (not a helix, so the half section cuts cleanly) around a central post that carries the bent holddown bar. The wrought 304 plate and the printed 316L rodlets are one solid here.',
     section_suggestion='one rodlet with its boss and a 20 mm piece of frame, full size, laid on its side on T3 (about 105 x 17 x 11 mm); or a 35 mm frame corner with three rodlet stubs on D40',
     print_note='The device is about 175 mm across and 250 mm tall: far beyond FT-1. Full-size test pieces that matter: (1) a rodlet coupon, the 10.7 mm rod with its 8.5 mm reduced tip and cone, cut to 100 mm and printed lying down on T3 (watch the round underside; the real rodlets were built standing on the plate, S3); (2) a frame corner with three rodlet roots on D40, to check the boss-to-plate joint that the axial pull, bending and baseplate weld tests loaded (S6). The 316L coupon pairs with the ORNL HFIR data in `../qualification.md`.',
 )

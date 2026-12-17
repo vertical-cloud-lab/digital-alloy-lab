@@ -1,0 +1,305 @@
+slug: burloak-kinectrics-am-hydraulic-manifold-candu
+part: LPBF 17-4PH pressure-retaining hydraulic manifold (obsolescence replacement demonstrator)
+catalog_id: burloak-kinectrics-am-hydraulic-manifold-candu
+generated_utc: '2026-12-17T22:09:21Z'
+fidelity:
+  grade: D
+  reason: No dimension is published; only the proof pressure (2,812 psig) is stated (S1). Kinectrics' photo of the
+    printed and conventional manifolds side by side (S1 Fig. 2) fixes the features (round body, milled flat with
+    two stacked ports, window, D-shaped head with three ports, grooved lower band), but the scale rests on an assumed
+    ~1 in port size (+-30 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (PBF-LB, EOS M290), HIP and CNC machining
+material: 17-4PH
+sources:
+  S1:
+    title: Suitability for metal additive manufacturing in nuclear applications (project case study)
+    org: Kinectrics
+    date: '2025'
+    url: https://www.kinectrics.com/projects/suitability-for-metal-additive-manufacturing-in-nuclear-applications
+    license: copyrighted, cited only
+    used_for: 17-4PH, EOS M290, HIP, CNC, 2,812 psig proof test, density, photo of printed vs conventional manifold
+  S2:
+    title: Kinectrics and Burloak Technologies demonstrate suitability for metal additive manufacturing in nuclear
+      applications
+    org: Kinectrics
+    date: '2025-09-18'
+    url: https://www.kinectrics.com/media-center/news-releases/2025-kinectrics-burloak-technologies-demonstrate-suitability-for-metal-additive-manufacturing-in-nuclear-applications
+    license: copyrighted, cited only
+    used_for: pressure-retaining manifold, CANDU obsolescence focus, partnership since 2021
+  S3:
+    title: Kinectrics and Burloak address obsolescence with nuclear-grade AM parts
+    org: Metal AM magazine (Inovar Communications)
+    date: '2025'
+    url: https://www.metal-am.com/kinectrics-and-burloak-address-obsolescence-with-nuclear-grade-am-parts/
+    license: copyrighted, cited only
+    used_for: 17-4PH on EOS M290 PBF-LB, density > 99.9%, AS9100/ISO 9001 facility (seen via search summary; page
+      returned 403 to direct fetch)
+dimensions:
+  body_outer_diameter:
+    value: 100
+    unit: mm
+    source: 'est.: S1 Fig. 2, large threaded ports are about one third of the body width; assuming ~1 in. class
+      hydraulic ports'
+    uncertainty: +-30
+    note: body outer diameter
+  body_length:
+    value: 240
+    unit: mm
+    source: 'est.: S1 Fig. 2 length/diameter about 2.2-2.5; must fit the EOS M290 build height (325 mm)'
+    uncertainty: +-70
+    note: body length
+  large_side_ports:
+    value: 2
+    unit: count
+    source: S1 Fig. 2 (two stacked ports on one milled flat)
+    uncertainty: exact
+    note: large side ports
+  proof_test_pressure:
+    value: 19.39
+    unit: MPa
+    source: S1 (stated 2,812 psig)
+    uncertainty: +-0.01
+    note: proof test pressure
+  design_pressure:
+    value: 15.51
+    unit: MPa
+    source: 'est.: S1 test pressure / 1.25 = 2,250 psig'
+    uncertainty: +-0.1
+    note: design pressure
+  flat_depth:
+    value: 12.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, the milled flat with the two large ports is set well into the round body'
+    uncertainty: +-5
+    note: depth of the milled flat
+  flat_z0:
+    value: 45.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, the flat starts above the lower grooved band'
+    uncertainty: +-15
+    note: flat lower end above the base
+  flat_z1:
+    value: 205.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, the flat runs up to just under the top head'
+    uncertainty: +-20
+    note: flat upper end
+  port_d:
+    value: 27.0
+    unit: mm
+    source: 'est.: ~1 in class hydraulic port (SAE 1-1/16-12 UN thread minor diameter ~25.6 mm), about a quarter
+      of the body width in S1 Fig. 2'
+    uncertainty: +-6
+    note: large port bore
+  port_spot_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: spot face around each large port (S1 Fig. 2)'
+    uncertainty: +-8
+    note: large port spot-face diameter
+  port_spot_depth:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: spot-face depth
+  port_reach:
+    value: 5.0
+    unit: mm
+    source: 'est.: the large ports are drilled just past the body axis to meet the gallery'
+    uncertainty: +-5
+    note: large port depth past the axis
+  port_z1:
+    value: 90.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, lower large port'
+    uncertainty: +-20
+    note: lower large port height
+  port_z2:
+    value: 135.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, upper large port about 1.7 port diameters above the lower'
+    uncertainty: +-20
+    note: upper large port height
+  window_w:
+    value: 18.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, long milled window above the ports'
+    uncertainty: +-6
+    note: upper window width
+  window_z0:
+    value: 160.0
+    unit: mm
+    source: 'est.: S1 Fig. 2'
+    uncertainty: +-20
+    note: upper window lower end
+  window_z1:
+    value: 200.0
+    unit: mm
+    source: 'est.: S1 Fig. 2'
+    uncertainty: +-20
+    note: upper window upper end
+  window_depth:
+    value: 25.0
+    unit: mm
+    source: 'est.: S1 Fig. 2 shows a deep window'
+    uncertainty: +-10
+    note: upper window depth from the flat
+  head_step:
+    value: 30.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, the D-shaped top plate stands above the cut-down front half'
+    uncertainty: +-10
+    note: height of the D-shaped head above the step
+  gallery_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: drilled internal gallery joining the top port and the two side ports (not visible; typical of
+      hydraulic manifolds)'
+    uncertainty: +-4
+    note: internal gallery bore
+  gallery_x:
+    value: -12.0
+    unit: mm
+    source: 'est.: gallery set behind the axis so it lies inside the D-shaped head'
+    uncertainty: +-6
+    note: gallery position (x)
+  top_port_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, largest of the three ports on the D-shaped top'
+    uncertainty: +-5
+    note: top main port
+  top_port_depth:
+    value: 25.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+    note: top main port depth
+  top_small_port_d:
+    value: 10.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, two smaller ports on the top'
+    uncertainty: +-4
+    note: top small ports
+  top_small_port_depth:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: top small port depth
+  top_small_port_x:
+    value: -30.0
+    unit: mm
+    source: 'est.: S1 Fig. 2 layout on the D-shaped top'
+    uncertainty: +-8
+    note: top small ports, x
+  top_small_port_y:
+    value: 22.0
+    unit: mm
+    source: 'est.: S1 Fig. 2 layout on the D-shaped top'
+    uncertainty: +-8
+    note: top small ports, +-y
+  top_bolt_d:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance holes on the top plate (S1 Fig. 2)'
+    uncertainty: +-2
+    note: top bolt holes
+  top_bolt_depth:
+    value: 15.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+    note: top bolt hole depth
+  top_bolt_x:
+    value: -40.0
+    unit: mm
+    source: 'est.: S1 Fig. 2 layout'
+    uncertainty: +-6
+    note: top bolt holes, x
+  top_bolt_y:
+    value: 15.0
+    unit: mm
+    source: 'est.: S1 Fig. 2 layout'
+    uncertainty: +-6
+    note: top bolt holes, +-y
+  groove_z:
+    value: 30.0
+    unit: mm
+    source: 'est.: S1 Fig. 2, annular groove band near the lower end'
+    uncertainty: +-10
+    note: lower groove position
+  groove_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: S1 Fig. 2'
+    uncertainty: +-4
+    note: lower groove width
+  groove_depth:
+    value: 5.0
+    unit: mm
+    source: 'est.: S1 Fig. 2'
+    uncertainty: +-3
+    note: lower groove depth
+plausible_features:
+- internal gallery joining the top port and the two side ports (the galleries are not visible)
+- port sizes and depths, hole layout on the head
+- 'only the main features are drawn: the photo shows further small holes, pockets and slots around the body'
+pins_down:
+- cylindrical machined-bar style body, length about 2.2-2.5 x diameter (S1 Fig. 2)
+- a milled flat carrying two stacked large ports, a long window above them, a D-shaped head with three ports and
+  bolt holes, and a grooved band near the base (S1 Fig. 2)
+- 17-4PH by PBF-LB on an EOS M290, HIP, machined; hydrostatic proof test at 2,812 psig for 10 min (S1)
+still_guessed:
+- absolute size (100 mm diameter, 240 mm long, from an assumed port size)
+- all internal passages
+- which CANDU system it serves (not named)
+model:
+  bbox_mm:
+  - 100.0
+  - 100.0
+  - 240.0
+  volume_mm3: 1579016.0
+  valid_solid: true
+  mass_g_in_original_material: 12316.3
+  mass_g_in_AlSi10Mg: 4216.0
+  stl_triangles: 3874
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.11
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 240.0
+      height_mm: 100.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1377
+      up_axis: x
+      footprint_dia_mm: 259.99
+      height_mm: 100.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.08
+      up_axis: x
+      footprint_dia_mm: 259.99
+      height_mm: 100.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1377
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.138x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: burloak-kinectrics-am-hydraulic-manifold-candu.step
+  stl: burloak-kinectrics-am-hydraulic-manifold-candu.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the two large ports and the gallery, trimmed to 108 x 47 mm, on the T3
+  plate

@@ -26,7 +26,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Rodlet centers come from the standard 17x17 guide-thimble pattern (`nf_common.GT_17x17`) at the BEAVRS pitch (S5). Westinghouse's photo of the printed device (S2, not committed) was scaled against that pattern: the outer rodlets sit on a rounded-square frame whose corner arc passes through the four corner-diagonal rodlets (corner radius 43 mm), an inner web of ribs carries the rest, and each rodlet has a reduced tip with a conical point. The holddown spring is a helix swept around a central post that carries the bent holddown bar. The wrought 304 plate and the printed 316L rodlets are one solid here.
+Rodlet centers come from the standard 17x17 guide-thimble pattern (`nf_common.GT_17x17`) at the BEAVRS pitch (S5). Westinghouse's photo of the printed device (S2, not committed) was scaled against that pattern: the outer rodlets sit on a rounded-square frame whose corner arc passes through the four corner-diagonal rodlets (corner radius 43 mm), an inner web of ribs carries the rest, and each rodlet has a reduced tip with a conical point. The holddown spring is drawn as five stacked round-wire coils joined by short links (not a helix, so the half section cuts cleanly) around a central post that carries the bent holddown bar. The wrought 304 plate and the printed 316L rodlets are one solid here.
 
 ## Dimensions
 

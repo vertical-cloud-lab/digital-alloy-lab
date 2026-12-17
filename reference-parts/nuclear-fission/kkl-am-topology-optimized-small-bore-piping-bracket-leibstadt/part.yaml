@@ -1,0 +1,205 @@
+slug: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt
+part: Topology-optimized LPBF small-bore piping bracket
+catalog_id: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt
+generated_utc: '2026-12-17T22:10:55Z'
+fidelity:
+  grade: D
+  reason: 'Nothing about the shape or size is readable: the article that shows the bracket (S1) refused direct fetches,
+    and its content is known only from a search summary (topology-optimized with nTopology, verified by stress and
+    modal analysis, printed by LPBF). The model is a generic strut bracket for a 1 in line in a 150 mm envelope.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: stainless steel (grade not stated; 316L density used)
+sources:
+  S1:
+    title: 'Transforming nuclear power: the game-changing potential of additive manufacturing'
+    org: AM Chronicle
+    date: '2024'
+    url: https://amchronicle.com/insights/transforming-nuclear-power-the-game-changing-potential-of-additive-manufacturing
+    license: copyrighted, cited only
+    used_for: KKL small-bore piping bracket, nTopology topology optimization, stress and modal analysis, LPBF (content
+      via search summary; direct fetch 403)
+dimensions:
+  pipe_outer_diameter_supported:
+    value: 33.4
+    unit: mm
+    source: 'est.: small-bore line, assumed 1 in. NPS (0.5-2 in. range)'
+    uncertainty: +-25
+    note: pipe outer diameter supported
+  bracket_envelope:
+    value: 150
+    unit: mm
+    source: 'est.: fits a typical LPBF build plate'
+    uncertainty: +-75
+    note: bracket envelope
+  plate_l:
+    value: 100.0
+    unit: mm
+    source: 'est.: base plate bolted to a stiff structure, within the 150 mm envelope'
+    uncertainty: +-30
+    note: base plate length (x)
+  plate_w:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+    note: base plate width (y)
+  plate_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+    note: base plate thickness
+  plate_bolt:
+    value: 11.0
+    unit: mm
+    source: 'est.: clearance for M10 anchor bolts'
+    uncertainty: +-2
+    note: base plate bolt hole
+  plate_bolt_x:
+    value: 38.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+    note: bolt hole position, +-x
+  plate_bolt_y:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: bolt hole position, +-y
+  pipe_axis_z:
+    value: 120.0
+    unit: mm
+    source: 'est.: pipe axis height above the mounting face, so the clamp tops out near the 150 mm envelope'
+    uncertainty: +-40
+    note: pipe axis height
+  clamp_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: clamp ring wall'
+    uncertainty: +-3
+    note: clamp ring radial thickness
+  clamp_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: clamp ring width along the pipe'
+    uncertainty: +-10
+    note: clamp ring width
+  lug_len:
+    value: 16.0
+    unit: mm
+    source: 'est.: bolted lugs at the split of the clamp'
+    uncertainty: +-5
+    note: clamp lug projection
+  lug_h:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+    note: clamp lug height
+  lug_bolt:
+    value: 9.0
+    unit: mm
+    source: 'est.: clearance for M8 clamp bolts'
+    uncertainty: +-2
+    note: clamp lug bolt hole
+  strut_d_base:
+    value: 12.0
+    unit: mm
+    source: 'est.: lower struts of a topology-optimized bracket for a ~1 in line'
+    uncertainty: +-4
+    note: strut diameter at the base
+  strut_d_top:
+    value: 9.0
+    unit: mm
+    source: 'est.: upper struts'
+    uncertainty: +-3
+    note: strut diameter at the clamp
+  foot_x:
+    value: 22.0
+    unit: mm
+    source: 'est.: strut feet inboard of the anchor bolts'
+    uncertainty: +-10
+    note: strut foot position, +-x
+  foot_y:
+    value: 15.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: strut foot position, +-y
+  node_x:
+    value: 12.0
+    unit: mm
+    source: 'est.: the two strut pairs merge at nodes under the clamp'
+    uncertainty: +-8
+    note: strut node position, +-x
+  node_z:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+    note: strut node height
+  side_z:
+    value: -5.0
+    unit: mm
+    source: 'est.: upper side struts meet the clamp ring just below its mid-height'
+    uncertainty: +-10
+    note: side strut attachment height, relative to the pipe axis
+plausible_features:
+- 'the whole geometry: a bolted base plate, branching tapered struts (four from the plate merging at two nodes,
+  then to the clamp) and a split clamp ring with bolted lugs on a 1 in (33.4 mm) pipe'
+pins_down:
+- a small-bore piping bracket for KKL, designed by topology optimization (nTopology), checked by stress and modal
+  analysis and printed by LPBF (S1)
+still_guessed:
+- every dimension, the pipe size and the strut layout
+- alloy
+- whether it was installed
+model:
+  bbox_mm:
+  - 100.0
+  - 77.4
+  - 144.67
+  volume_mm3: 130187.3
+  valid_solid: true
+  mass_g_in_original_material: 1035.0
+  mass_g_in_AlSi10Mg: 347.6
+  stl_triangles: 10636
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1421
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 144.67
+      height_mm: 77.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1938
+      up_axis: y
+      footprint_dia_mm: 163.18
+      height_mm: 77.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1378
+      up_axis: x
+      footprint_dia_mm: 150.9
+      height_mm: 100.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1938
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.194x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.step
+  stl: kkl-am-topology-optimized-small-bore-piping-bracket-leibstadt.stl
+  render: render.png
+section_suggestion: a strut node (two base struts merging) with 20 mm of each strut, about 50 x 40 x 11 mm, on the
+  T3 plate
