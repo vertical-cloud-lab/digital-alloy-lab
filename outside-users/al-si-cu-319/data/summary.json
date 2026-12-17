@@ -105,6 +105,8 @@
       "vol_d10_um": 45.8,
       "vol_d50_um": 103.6,
       "vol_d90_um": 207.9,
+      "num_d50_um": 46.9,
+      "min_ecd_um": 6.8,
       "max_ecd_um": 300.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -124,6 +126,8 @@
       "vol_d10_um": 61.0,
       "vol_d50_um": 97.4,
       "vol_d90_um": 149.9,
+      "num_d50_um": 60.4,
+      "min_ecd_um": 9.9,
       "max_ecd_um": 198.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -143,6 +147,8 @@
       "vol_d10_um": 70.7,
       "vol_d50_um": 105.8,
       "vol_d90_um": 205.1,
+      "num_d50_um": 77.7,
+      "min_ecd_um": 10.1,
       "max_ecd_um": 281.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -162,6 +168,8 @@
       "vol_d10_um": 62.2,
       "vol_d50_um": 84.1,
       "vol_d90_um": 130.8,
+      "num_d50_um": 69.0,
+      "min_ecd_um": 10.8,
       "max_ecd_um": 171.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -181,6 +189,8 @@
       "vol_d10_um": 99.2,
       "vol_d50_um": 161.4,
       "vol_d90_um": 256.5,
+      "num_d50_um": 70.4,
+      "min_ecd_um": 9.9,
       "max_ecd_um": 297.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -200,6 +210,8 @@
       "vol_d10_um": 80.3,
       "vol_d50_um": 141.1,
       "vol_d90_um": 284.4,
+      "num_d50_um": 53.8,
+      "min_ecd_um": 9.0,
       "max_ecd_um": 311.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -219,6 +231,8 @@
       "vol_d10_um": 84.1,
       "vol_d50_um": 126.8,
       "vol_d90_um": 179.3,
+      "num_d50_um": 84.0,
+      "min_ecd_um": 6.9,
       "max_ecd_um": 234.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     },
@@ -238,6 +252,8 @@
       "vol_d10_um": 101.4,
       "vol_d50_um": 159.1,
       "vol_d90_um": 218.9,
+      "num_d50_um": 24.0,
+      "min_ecd_um": 9.0,
       "max_ecd_um": 251.0,
       "basis": "measurement (SEM, of the powder on one stub; not of the charge)"
     }
@@ -283,48 +299,24 @@
   "yield_scenarios": [
     {
       "estimate": "low",
-      "yield_15_63_pct_of_bar": 5.0,
-      "bar_kg_for_3kg_one_pass": 60.0,
-      "bar_kg_for_3kg_with_cup_remelt": 44.0,
-      "in_range_kg_from_5kg_one_pass": 0.24,
-      "in_range_kg_from_5kg_with_cup_remelt": 0.33,
-      "cup_remelt_gain": 1.36,
-      "cup_remelt_runs_factor": 1.59,
-      "reasoning": "The lab's Al runs as they are. SEM puts 4 % (4047) and 12 % (6063) of the collected powder in 15-63 um, and the same method put 1.8x more of NAB's powder below 63 um than the sieve did. No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get most of the charge through the plate; without them it would be 1-4 %.",
-      "yield_2_full_remelts_e50_pct": 9.0,
-      "melt_per_kg_bar_e50": 1.7,
-      "yield_2_full_remelts_e70_pct": 11.0,
-      "melt_per_kg_bar_e70": 2.11
+      "yield_15_63_pct_of_bar_charged": 5.0,
+      "in_range_kg_from_5kg": 0.24,
+      "bar_kg_for_3kg": 61.0,
+      "reasoning": "The lab's Al runs as they are. SEM puts 4 % (4047) and 12 % (6063) of the collected powder in 15-63 um. On NAB the same method put 1.8x more of the powder below 63 um than the sieve did, though its field-to-field spread covers the sieve value. No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get most of the charge through the plate; without them it would be 1-4 %."
     },
     {
       "estimate": "mid",
-      "yield_15_63_pct_of_bar": 10.0,
-      "bar_kg_for_3kg_one_pass": 30.0,
-      "bar_kg_for_3kg_with_cup_remelt": 22.0,
-      "in_range_kg_from_5kg_one_pass": 0.49,
-      "in_range_kg_from_5kg_with_cup_remelt": 0.66,
-      "cup_remelt_gain": 1.36,
-      "cup_remelt_runs_factor": 1.59,
-      "reasoning": "The lab's best weighed run, NAB on Oct 27: 17 % of the charge below 63 um by sieve. At 40 kHz an Al-Si-Cu melt makes droplets 1.23x larger than NAB (Lang), which keeps 60 % of that: 10 % of the bar.",
-      "yield_2_full_remelts_e50_pct": 17.0,
-      "melt_per_kg_bar_e50": 1.65,
-      "yield_2_full_remelts_e70_pct": 20.0,
-      "melt_per_kg_bar_e70": 2.03
+      "yield_15_63_pct_of_bar_charged": 10.0,
+      "in_range_kg_from_5kg": 0.49,
+      "bar_kg_for_3kg": 31.0,
+      "reasoning": "The lab's best weighed run, NAB on Oct 27: 17 % of the charge below 63 um by sieve. At 40 kHz an Al-Si-Cu melt makes droplets 1.23x larger than NAB (Lang), which keeps 60 % of that: 10 % of the bar."
     },
     {
       "estimate": "high",
-      "yield_15_63_pct_of_bar": 30.0,
-      "bar_kg_for_3kg_one_pass": 10.0,
-      "bar_kg_for_3kg_with_cup_remelt": 7.0,
-      "in_range_kg_from_5kg_one_pass": 1.47,
-      "in_range_kg_from_5kg_with_cup_remelt": 1.99,
-      "cup_remelt_gain": 1.36,
-      "cup_remelt_runs_factor": 1.59,
-      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31.",
-      "yield_2_full_remelts_e50_pct": 44.0,
-      "melt_per_kg_bar_e50": 1.47,
-      "yield_2_full_remelts_e70_pct": 52.0,
-      "melt_per_kg_bar_e70": 1.73
+      "yield_15_63_pct_of_bar_charged": 30.0,
+      "in_range_kg_from_5kg": 1.47,
+      "bar_kg_for_3kg": 10.0,
+      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); the paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31."
     }
   ],
   "mid_estimate_working": {
@@ -336,5 +328,31 @@
     "as made (.120 in wall)": 0.185,
     "thin (.060 in wall)": 0.372
   },
-  "remelt_recovery_assumed": 0.6
+  "remelt_recovery_assumed": 0.6,
+  "cup_route": {
+    "as made (.120 in wall)": {
+      "bar_g_per_cup": 70.9,
+      "metal_g_per_cup": 39.6,
+      "chips_g_per_cup": 31.3,
+      "powder_g_per_cup": 8.8,
+      "in_range_output_per_g_bar_vs_plain": 0.65,
+      "same_if_chips_recharged_at_e": 0.92
+    },
+    "thin (.060 in wall)": {
+      "bar_g_per_cup": 64.7,
+      "metal_g_per_cup": 27.4,
+      "chips_g_per_cup": 37.3,
+      "powder_g_per_cup": 15.9,
+      "in_range_output_per_g_bar_vs_plain": 0.58,
+      "same_if_chips_recharged_at_e": 0.94
+    }
+  },
+  "lt15_mass_pct_range": [
+    0.0,
+    0.06
+  ],
+  "smallest_counted_ecd_um": [
+    6.8,
+    10.8
+  ]
 }

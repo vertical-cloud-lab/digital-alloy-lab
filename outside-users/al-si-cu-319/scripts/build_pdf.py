@@ -99,6 +99,7 @@ def footer(canvas, doc) -> None:
 
 def build() -> None:
     sc = {r["estimate"]: r for r in S["yield_scenarios"]}
+    cr = S["cup_route"]
     lots = {r["lot"]: r for r in S["lots"]}
     sieve = S["nab_sieve"]
     runs = S["runs_for_5kg"]
@@ -115,12 +116,12 @@ def build() -> None:
         P(f"<b>1. Rod fit.</b> 1-inch (25.4 mm) bar does not fit the crucible: the limit is 20 mm across. "
           f"<b>Please order 3/4-inch (19.05 mm) bar.</b><br/>"
           f"<b>2. Runs.</b> 300 g per run, so 5 kg of bar takes <b>{runs['300 g']} runs</b>, plus one tuning run.<br/>"
-          f"<b>3. Yield.</b> Expect <b>5–30 % of the bar</b> as 15–63 µm powder (mid estimate {sc['mid']['yield_15_63_pct_of_bar']:.0f} %). "
-          f"From 5 kg of bar that is about {sc['low']['in_range_kg_from_5kg_one_pass']:.2f}–{sc['high']['in_range_kg_from_5kg_one_pass']:.1f} kg, "
-          f"not 3 kg. 3 kg in range needs about {sc['high']['bar_kg_for_3kg_one_pass']:.0f}–{sc['mid']['bar_kg_for_3kg_one_pass']:.0f} kg of bar, "
-          f"or a wider size cut.<br/>"
+          f"<b>3. Yield.</b> Expect <b>5–30 % of the bar</b> as 15–63 µm powder (mid estimate {sc['mid']['yield_15_63_pct_of_bar_charged']:.0f} %). "
+          f"From 5 kg of bar that is about {sc['low']['in_range_kg_from_5kg']:.2f}–{sc['high']['in_range_kg_from_5kg']:.1f} kg, "
+          f"not 3 kg. 3 kg in range needs {sc['high']['bar_kg_for_3kg']:.0f}–{sc['low']['bar_kg_for_3kg']:.0f} kg of bar "
+          f"({sc['mid']['bar_kg_for_3kg']:.0f} kg at the mid estimate), or a wider size cut.<br/>"
           f"<b>4. Timing.</b> The atomizer should run by mid-February if its collection cup, damaged on Nov 13, "
-          f"is repaired or replaced in January.", "key"),
+          f"is repaired or a lab-built one is made in January (late February with AMAZEMET's replacement).", "key"),
         P("The machine", "h"),
         P("An AMAZEMET rePOWDER ultrasonic atomizer with the induction melting module, installed at BYU and commissioned "
           "on Sep 28, 2026. A 10 kW, 7 kHz induction coil heats a graphite crucible (225 cm³) to as much as 1300 °C under "
@@ -148,14 +149,14 @@ def build() -> None:
              "fast, a plate out of place, too little amplitude. The Al powder was not weighed."],
             ["Oct 27", "Nickel-aluminum bronze (C63000)", "1", "1,080 g",
              f"Atomized from the first seconds. Sieved: {sieve['oct27_lt250_pct_of_charge']:.0f} % of the charge below "
-             f"250 µm, about {sieve['oct27_lt63_pct_of_charge_est']:.0f} % below 63 µm."],
+             f"250 µm, about {sieve['oct27_lt63_pct_of_charge_est']:.0f} % below 63 µm (calculation)."],
             ["Oct 28 – Nov 13", "C63000", "4", "816–952 g",
              "One good run (about 75 % of the charge as powder, by eye), one failed start, one generator trip, and on Nov 13 a run that made "
              "shot and damaged the collection cup. No run since."],
         ], [0.85 * inch, 1.45 * inch, 0.4 * inch, 0.7 * inch, W - 3.4 * inch]),
         Spacer(1, 4),
-        P("Eight Al lots and the first bronze lot were imaged by SEM, and their particles were counted and measured "
-          "(5,252 Al particles, 5,937 bronze). Pages 2–3 show the images, size distributions and shapes. Page 4 gives "
+        P("Eight Al lots and the first bronze lot were imaged by SEM, and the particles of the bronze lot and seven "
+          "of the Al lots were counted and measured (5,937 bronze particles, 5,252 Al). Pages 2–3 show the images, size distributions and shapes. Page 4 gives "
           "the 15–63 µm estimate for your alloy, and page 5 the rod fit and what we need from you.", "b"),
         PageBreak(),
     ]
@@ -191,27 +192,35 @@ def build() -> None:
         P(f"<b>By SEM</b> (measurement): <b>{nab['mass_pct_15_63']:.1f} %</b> of the bronze powder's mass is in "
           f"15–63 µm, against <b>{a63['mass_pct_15_63']:.1f} %</b> for 6063 and <b>{a47['mass_pct_15_63']:.1f} %</b> "
           f"for 4047. Volume-weighted D50 is {nab['vol_d50_um']:.0f}, {a63['vol_d50_um']:.0f} and "
-          f"{a47['vol_d50_um']:.0f} µm. Almost nothing is below 15 µm: about 0.01 % of the mass in every lot. These "
+          f"{a47['vol_d50_um']:.0f} µm. Almost nothing is below 15 µm: under 0.1 % of the mass in every lot (particles "
+          f"are counted from about 7–11 µm up). These "
           f"are shares of the collected powder, not of the charge. The Al runs weren't weighed, so their share of the "
           f"charge is unknown."),
         img("fig4_nab_sieve.png", W),
         P(f"<b>The only sieved powder.</b> The bronze from Oct 27 and 28 was sieved together. Of the powder below 250 µm, "
           f"<b>{sieve['lt63_pct_of_lt250_powder']:.1f} %</b> passed 63 µm, against "
-          f"{nab['mass_pct_15_63'] / (100 - nab['mass_pct_gt250']) * 100:.0f} % by SEM. So the SEM shares are probably "
-          f"high, by up to {S['sem_overcount_of_fines_vs_sieve_nab']:.1f}×: fines stick to the SEM tape better than "
-          f"large particles do. The sieve may also have held back some fines. The truth is likely between the two, "
-          f"and laser diffraction on the next lots would settle it."),
+          f"{nab['mass_pct_15_63'] / (100 - nab['mass_pct_gt250']) * 100:.0f} % by SEM. SEM's field-to-field spread on "
+          f"that basis is about 16–59 %, so the sieve value is inside it. The SEM shares may run high (one possible "
+          f"reason, not tested: fines may stick to the carbon tape better than large particles do), and the sieve is "
+          f"the better number for the bronze. Laser diffraction on the next lots would settle it."),
         table([
-            ["Lot", "Alloy and run", "Particles", "15–63 µm, % of powder (SEM)", "Volume D10 / D50 / D90, µm"],
-            *[[l, w, f"{lots[l]['particles']:,}", f"{lots[l]['mass_pct_15_63']:.1f} ({lots[l]['mass_pct_15_63_ci_particles']})",
-               f"{lots[l]['vol_d10_um']:.0f} / {lots[l]['vol_d50_um']:.0f} / {lots[l]['vol_d90_um']:.0f}"]
+            ["Lot", "Alloy and run", "Particles", "15–63 µm, % of powder (SEM)", "Volume D10 / D50 / D90, µm",
+             "Count D50, µm"],
+            *[[l, w, f"{lots[l]['particles']:,}",
+               f"{lots[l]['mass_pct_15_63']:.1f} ({lots[l]['mass_pct_15_63_ci_particles']}; "
+               f"{lots[l]['mass_pct_15_63_ci_fields']})",
+               f"{lots[l]['vol_d10_um']:.0f} / {lots[l]['vol_d50_um']:.0f} / {lots[l]['vol_d90_um']:.0f}",
+               f"{lots[l]['num_d50_um']:.0f}"]
               for l, w in [("k7m2q9", "C63000 bronze, Oct 27"), ("4yghtr", "Al 6063, Oct 6"), ("c3k0n5", "Al 4047, Oct 22"),
                            ("abc57t", "Al, run not recorded"), ("9fxeqt", "Al, run not recorded"),
-                           ("09pol5", "Al, run not recorded"), ("by02uy", "Al, run not recorded"),
-                           ("lo7ty1", "Al, run not recorded")]],
-        ], [0.7 * inch, 1.6 * inch, 0.75 * inch, 1.8 * inch, W - 4.85 * inch]),
-        P("Brackets: 95 % particle-bootstrap intervals. Particle counts from SEM fields with the lab's segmentation "
-          "pipeline (ISO 9276-6 descriptors, edge-corrected). Mass is taken as diameter cubed.", "cap"),
+                           ("09pol5", "Al, run not recorded †"), ("by02uy", "Al, run not recorded †"),
+                           ("lo7ty1", "Al, run not recorded †")]],
+        ], [0.65 * inch, 1.55 * inch, 0.65 * inch, 2.05 * inch, 1.35 * inch, W - 6.25 * inch]),
+        P("Brackets: 95 % intervals from resampling particles; then from resampling SEM fields, which is wider and "
+          "the fairer measure of sampling error. Particle counts from SEM fields with the lab's segmentation "
+          "pipeline (ISO 9276-6 descriptors, edge-corrected). Mass is taken as diameter cubed. Lang's relation "
+          "predicts the count median. † Burned-in image labels are counted as small particles; they barely move "
+          "the mass shares but pull the count D50 down. Lot u23y78 (Oct 2) was imaged but not counted.", "cap"),
         PageBreak(),
     ]
 
@@ -222,15 +231,15 @@ def build() -> None:
         Table([[[
             P("Each estimate is the share of the <b>bar charged</b> that ends up as 15–63 µm powder."),
             *bullets([
-                f"<b>Low, {sc['low']['yield_15_63_pct_of_bar']:.0f} %:</b> the lab's Al runs as they were. SEM puts "
-                f"{a47['mass_pct_15_63']:.0f}–{a63['mass_pct_15_63']:.0f} % of the Al powder in range. That method ran "
-                f"high on bronze, and the Al runs made little powder (estimate from measurements).",
-                f"<b>Mid, {sc['mid']['yield_15_63_pct_of_bar']:.0f} %:</b> the lab's best weighed run, scaled to Al. Oct "
+                f"<b>Low, {sc['low']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> the lab's Al runs as they were. SEM puts "
+                f"{a47['mass_pct_15_63']:.0f}–{a63['mass_pct_15_63']:.0f} % of the Al powder in range. That method may "
+                f"run high, and the Al runs made little powder (estimate from measurements).",
+                f"<b>Mid, {sc['mid']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> the lab's best weighed run, scaled to Al. Oct "
                 f"27 put {sieve['oct27_lt63_pct_of_charge_est']:.0f} % of its charge below 63 µm. At 40 kHz an Al-Si-Cu "
                 f"melt makes droplets about {lr['lang_ratio_al_over_nab']:.2f}× larger than bronze (Lang's capillary-wave "
                 f"relation, literature). That keeps {lr['nab_in_range_kept_after_scaling']*100:.0f} % of the bronze's "
                 f"in-range mass (calculation).",
-                f"<b>High, {sc['high']['yield_15_63_pct_of_bar']:.0f} %:</b> a tuned process, as published. Al-10Cu on a "
+                f"<b>High, {sc['high']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> a tuned process, as published. Al-10Cu on a "
                 f"rePOWDER had d50 65 µm (Ukabhai et al. 2025), so a little under half of it was below 63 µm (we use "
                 f"40 %, as the paper's size basis is unclear), and a rePOWDER turned 77 % of a bronze charge into "
                 f"powder (Müller et al. 2023): 0.40 × 0.77 ≈ 30 %. The lab hasn't reached this yet (literature).",
@@ -239,25 +248,25 @@ def build() -> None:
             style=[("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
         Spacer(1, 3),
         table([
-            ["Estimate", "15–63 µm, % of bar", "From 5 kg of bar: one pass", "With oversize re-melted",
-             "Bar for 3 kg: one pass", "Bar for 3 kg: with re-melt"],
-            *[[e, f"{sc[e]['yield_15_63_pct_of_bar']:.0f} %", f"{sc[e]['in_range_kg_from_5kg_one_pass']:.2f} kg",
-               f"{sc[e]['in_range_kg_from_5kg_with_cup_remelt']:.2f} kg", f"{sc[e]['bar_kg_for_3kg_one_pass']:.0f} kg",
-               f"{sc[e]['bar_kg_for_3kg_with_cup_remelt']:.0f} kg"] for e in ("low", "mid", "high")],
-        ], [0.75 * inch, 1.1 * inch, 1.25 * inch, 1.25 * inch, 1.1 * inch, W - 5.45 * inch]),
-        P("2 % of the bar is lost to saw cuts. <b>Re-melting the oversize</b>, the lab's Oct 2 method: cups are turned "
-          "from the same bar, packed with >63 µm powder from earlier runs and plugged, and charged plug-up, so the powder "
-          "drops into metal that is already liquid. Thin-walled cups carry 37 % powder. Assuming 60 % of it reaches the "
-          "pour, that gives 1.36× the in-range output for 1.59× the runs (calculation). Each re-melt adds oxide, so keep it "
-          "to one pass and measure oxygen.", "cap"),
+            ["Estimate", "15–63 µm, % of bar charged", "In range from 5 kg of bar", "Bar for 3 kg in range"],
+            *[[e, f"{sc[e]['yield_15_63_pct_of_bar_charged']:.0f} %", f"{sc[e]['in_range_kg_from_5kg']:.2f} kg",
+               f"{sc[e]['bar_kg_for_3kg']:.0f} kg"] for e in ("low", "mid", "high")],
+        ], [1.0 * inch, 1.9 * inch, 1.9 * inch, W - 4.8 * inch]),
+        P(f"Both kg columns allow 2 % of the bar for saw cuts. <b>Re-melting the oversize</b> (the lab's Oct 2 method: "
+          f"a cup turned from the same bar, packed with >63 µm powder and plugged) would not help here. Boring a thin "
+          f"cup turns about {cr['thin (.060 in wall)']['chips_g_per_cup']:.0f} g of bar into chips to carry "
+          f"{cr['thin (.060 in wall)']['powder_g_per_cup']:.0f} g of powder, so it gives about "
+          f"{cr['thin (.060 in wall)']['in_range_output_per_g_bar_vs_plain']:.2f}× the output per kg of bar "
+          f"(calculation). Re-charging a failed run's metal and the shot above 250 µm, which need no boring, would "
+          f"help (estimate).", "cap"),
         P(f"<b>3 kg of 15–63 µm powder from 5 kg of bar would need 60 % of the bar in range:</b> twice the high estimate. "
-          f"The options are to order more bar (about {sc['high']['bar_kg_for_3kg_one_pass']:.0f} kg if the process "
-          f"reaches published results, {sc['mid']['bar_kg_for_3kg_one_pass']:.0f} kg at the mid estimate), to accept "
-          f"less powder, or to widen the cut. In the bronze run, 63–250 µm was four times the <63 µm mass. A weighed Al "
+          f"The options are to order more bar (about {sc['high']['bar_kg_for_3kg']:.0f} kg if the process "
+          f"reaches published results, {sc['mid']['bar_kg_for_3kg']:.0f} kg at the mid estimate), to accept "
+          f"less powder, or to widen the cut. In the bronze runs, 63–250 µm was 4.4 times the <63 µm mass. A weighed Al "
           f"run in January (page 5) will narrow the range before more bar is ordered.", "key"),
         P("What moves the distribution finer, and what we can change", "h"),
         *bullets([
-            "<b>Frequency</b> sets the median: d ≈ 0.34 (8πσ/ρf²)<super>1/3</super> (Lang 1962). That is about 94 µm at 20 kHz, "
+            "<b>Frequency</b> sets the count median: d ≈ 0.34 (8πσ/ρf²)<super>1/3</super> (Lang 1962). That is about 94 µm at 20 kHz, "
             "<b>59 µm at 40 kHz</b> and 45 µm at 60 kHz for this alloy (calculation). Our unit is fixed at 40 kHz; "
             "60 kHz would need new hardware.",
             "<b>Melt flow rate</b> (nozzle bore, pour pressure) is our main lever. Less flow keeps the film thin; too "
@@ -269,9 +278,10 @@ def build() -> None:
             "keeps the nozzle from clogging.",
             "<b>Where the stream lands:</b> a stream that misses the plate, or lands on a frozen lump, doesn't atomize "
             "(lab runs Oct 6, 8 and 21). A gauge now sets the plate height the same way every run.",
-            "Lang's relation puts the 40 kHz median near 59 µm, and no setting changes the frequency. These levers can "
-            "bring the Al powder from its current D50 of about 100 µm toward it: the step from the low to the mid "
-            "estimate, and beyond.",
+            "Lang's relation predicts the count median: 48 µm for bronze (the Oct 27 lot measured 47 µm) and 59 µm "
+            "for this alloy (the 6063 lot measured 60 µm). What keeps most of the mass above 63 µm is a coarse tail, "
+            "with volume D50 about 100 µm. Flooding, dripping and partial atomization make that tail, and the levers "
+            "above act on it: the step from the low to the mid estimate.",
         ]),
         PageBreak(),
     ]
@@ -318,10 +328,11 @@ def build() -> None:
             "density, oxygen), and should it be packed under argon?",
         ]),
         P("Timing", "h"),
-        P("The Nov 13 run damaged the collection cup under the chamber. A repair from the spare parts on hand, AMAZEMET's "
-          "replacement (about four weeks from order) or a lab-built cup can each be ready by late January if the "
-          "choice is made in early January. Then come a chamber leak check, the clean-out from bronze back to Al, and "
-          "a weighed restart run on our own 4047 alloy. We expect to be running by mid-February, with little slack."),
+        P("The Nov 13 run damaged the collection cup under the chamber. A repair (if the spares kit has the glass and "
+          "seals; not yet checked) or a lab-built cup could be ready in January. AMAZEMET's replacement takes about "
+          "four weeks from order plus shipping, so ordered in early January it would arrive about mid-February. Then come a chamber leak check, the clean-out from bronze back to Al, and "
+          "a weighed restart run on our own 4047 alloy. With the repair or the lab-built cup, we expect to be running by "
+          "mid-February, with little slack; with AMAZEMET's replacement, by late February."),
         P("Sources: the lab's run log, SOP and analyses at github.com/vertical-cloud-lab/digital-alloy-lab "
           "(folder outside-users/al-si-cu-319, issue 480). Literature: Lang 1962, doi:10.1121/1.1909020; Müller et al. "
           "2023, doi:10.1088/1757-899X/1296/1/012036; Ukabhai et al. 2025, doi:10.1051/matecconf/202541703001; "

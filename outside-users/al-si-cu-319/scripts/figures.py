@@ -150,7 +150,8 @@ def fig_psd() -> None:
     for y, lot in zip(ys, order):
         r = lots.loc[lot]
         v = r.mass_pct_15_63
-        lo, hi = (float(t) for t in str(r.mass_pct_15_63_ci_particles).split("-"))
+        ci = r.mass_pct_15_63_ci_fields if "-" in str(r.mass_pct_15_63_ci_fields) else r.mass_pct_15_63_ci_particles
+        lo, hi = (float(t) for t in str(ci).split("-"))
         col = colors.get(lot, "#b4b4b4")
         b.barh(y, v, height=0.62, color=col, lw=0)
         b.plot([lo, hi], [y, y], color=INK, lw=0.8)
@@ -162,16 +163,16 @@ def fig_psd() -> None:
     b.set_ylim(-0.6, ys[0] + 1.0)
     b.set_yticks(ys)
     b.set_yticklabels([names[o] for o in order], fontsize=7.5)
-    b.set_xlim(0, 40)
+    b.set_xlim(0, 60)
     b.set_xlabel("15–63 µm (% of powder mass, SEM)")
     b.grid(True, axis="x", color=GRID, lw=0.5)
     b.set_axisbelow(True)
     b.set_title("B. Share in 15–63 µm, by lot", fontsize=8.5, loc="left", color=INK)
     fig.text(0.01, 0.005,
              "MEASUREMENT. SEM particle counts (PR 226 pipeline, edge-corrected); mass taken as diameter cubed. Each value is "
-             "a share of that lot's\ncollected powder, not of the charge. Whiskers: 95 % particle bootstrap. * Run not recorded. "
-             "Diamond: the NAB sieve result (Oct 27 + 28\npooled), on the same basis (share of the powder below 250 µm). "
-             "The SEM counts put more of the mass below 63 µm than the sieve did.",
+             "a share of that lot's\ncollected powder, not of the charge. Whiskers: 95 % field bootstrap (particle "
+             "bootstrap for lo7ty1, one field). * Run not recorded.\nDiamond: the NAB sieve result (Oct 27 + 28 pooled) "
+             "as a share of the powder below 250 µm; on that basis SEM gives 33 %.",
              fontsize=6.6, color=INK2, va="bottom")
     fig.subplots_adjust(left=0.08, right=0.98, top=0.9, bottom=0.31)
     fig.savefig(FIG / "fig2_psd.png")
@@ -235,7 +236,7 @@ def fig_sieve() -> None:
     a.spines["left"].set_visible(False)
     a.set_title("NAB, Oct 27 + 28 pooled: where the 1,938 g charge went", fontsize=8.2, loc="left")
     fig.text(0.01, 0.01, "MEASUREMENT. Sieve weights, Oct 29 (issue 219); 9 g unaccounted. Oct 28 failed and made "
-             "almost no powder;\nby the lab's split, Oct 27 alone put about 17 % of its charge below 63 µm.",
+             "almost no powder;\nfrom the lab's estimated split, Oct 27 alone put about 17 % of its charge below 63 µm (calculation).",
              fontsize=6.4, color=INK2, va="bottom")
     fig.subplots_adjust(left=0.015, right=0.93, top=0.84, bottom=0.36)
     fig.savefig(FIG / "fig4_nab_sieve.png")
@@ -247,27 +248,20 @@ def fig_yield() -> None:
     fig, a = plt.subplots(figsize=(3.6, 2.75))
     xs = np.arange(3)
     for i, est in enumerate(["low", "mid", "high"]):
-        one = sc.loc[est, "in_range_kg_from_5kg_one_pass"]
-        rem = sc.loc[est, "in_range_kg_from_5kg_with_cup_remelt"]
-        a.bar(i - 0.19, one, width=0.36, color=RAMP[i], lw=0)
-        a.bar(i + 0.19, rem, width=0.36, color="white", edgecolor=RAMP[i], hatch="////", lw=1.0)
-        a.text(i - 0.19, one + 0.05, f"{one:.2f}", ha="center", va="bottom", fontsize=7, color=INK)
-        a.text(i + 0.19, rem + 0.05, f"{rem:.2f}", ha="center", va="bottom", fontsize=7, color=INK)
+        one = sc.loc[est, "in_range_kg_from_5kg"]
+        a.bar(i, one, width=0.5, color=RAMP[i], lw=0)
+        a.text(i, one + 0.05, f"{one:.2f} kg", ha="center", va="bottom", fontsize=7, color=INK)
     a.axhline(3.0, color=INK, lw=0.9, ls="--")
     a.text(2.45, 3.05, "requested: 3 kg", ha="right", va="bottom", fontsize=7.2, color=INK)
     a.set_xticks(xs)
-    a.set_xticklabels([f"{e}\n{int(sc.loc[e, 'yield_15_63_pct_of_bar'])} % of bar" for e in ["low", "mid", "high"]],
+    a.set_xticklabels([f"{e}\n{int(sc.loc[e, 'yield_15_63_pct_of_bar_charged'])} % of bar" for e in ["low", "mid", "high"]],
                       fontsize=7.5)
     a.set_ylim(0, 3.5)
     a.set_ylabel("15–63 µm powder from 5 kg of bar (kg)")
     a.grid(True, axis="y", color=GRID, lw=0.5)
     a.set_axisbelow(True)
-    from matplotlib.patches import Patch
-    a.legend(handles=[Patch(color=RAMP[1], label="one pass"),
-                      Patch(facecolor="white", edgecolor=RAMP[1], hatch="////", label="oversize re-melted in cups")],
-             fontsize=6.8, frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.82))
     a.set_title("Expected 15–63 µm powder from 5 kg", fontsize=8.5, loc="left")
-    fig.text(0.01, 0.005, "ESTIMATE from measurements and literature (README §3).",
+    fig.text(0.01, 0.005, "ESTIMATE from measurements and literature (README §3); 2 % saw loss.",
              fontsize=6.4, color=INK2, va="bottom")
     fig.subplots_adjust(left=0.15, right=0.97, top=0.9, bottom=0.2)
     fig.savefig(FIG / "fig5_yield.png")

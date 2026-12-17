@@ -157,6 +157,14 @@ def volume_quantile(x: np.ndarray, w: np.ndarray, q: float) -> float:
     return float(np.interp(q, c, x))
 
 
+def number_quantile(x: np.ndarray, w: np.ndarray, q: float) -> float:
+    """Count-based quantile (edge-corrected weights). Lang's relation predicts this median, not the volume one."""
+    o = np.argsort(x)
+    x, n = x[o], w[o]
+    c = np.cumsum(n) / n.sum()
+    return float(np.interp(q, c, x))
+
+
 def lot_table(n_boot: int = 2000) -> pd.DataFrame:
     d = pd.read_csv(PARTICLES)
     d = d[d.included == True].copy()  # noqa: E712  (counted particles, as in feedstock-mechanisms)
@@ -194,6 +202,8 @@ def lot_table(n_boot: int = 2000) -> pd.DataFrame:
             "vol_d10_um": round(volume_quantile(x, w, 0.10), 1),
             "vol_d50_um": round(volume_quantile(x, w, 0.50), 1),
             "vol_d90_um": round(volume_quantile(x, w, 0.90), 1),
+            "num_d50_um": round(number_quantile(x, w, 0.50), 1),
+            "min_ecd_um": round(float(x.min()), 1),
             "max_ecd_um": round(float(x.max()), 0),
             "basis": "measurement (SEM, of the powder on one stub; not of the charge)",
         })
@@ -250,18 +260,6 @@ def lang_table() -> pd.DataFrame:
 TARGET_G = 3000.0
 
 
-def remelt_cumulative(y: float, e: float, passes: int) -> tuple[float, float]:
-    """In-range yield per gram of bar, and melt mass processed per gram of bar, when everything outside
-    the cut (oversize powder and skull) is re-melted `passes` more times and a fraction e of it comes
-    back as pourable melt each time. Single pass: (y, 1)."""
-    yc, processed, feed = 0.0, 0.0, 1.0
-    for _ in range(passes + 1):
-        processed += feed
-        yc += y * feed
-        feed = feed * (1 - y) * e
-    return yc, processed
-
-
 def lang_scaled_nab_fraction(lots_csv: Path = PARTICLES) -> tuple[float, float]:
     """Share of NAB's SEM mass in 15-63 um after its sizes are scaled up by the Lang ratio (Al/NAB),
     divided by the unscaled share: how much of NAB's in-range mass an Al melt would keep."""
@@ -272,17 +270,41 @@ def lang_scaled_nab_fraction(lots_csv: Path = PARTICLES) -> tuple[float, float]:
     return ratio, mass_fraction(x, w, LO / ratio, HI / ratio) / mass_fraction(x, w, LO, HI)
 
 
-# Re-melting the oversize in cups turned from the same bar (the Oct 2 method). Powder share of a full cup
-# and its plug, as made and thin-walled (atomizer-charge/composition_spread.py, branch claude/issue-222-...).
-CUP_POWDER_SHARE = {"as made (.120 in wall)": 8.8 / (8.8 + 38.7), "thin (.060 in wall)": 15.9 / (15.9 + 26.8)}
+# Re-melting the oversize in cups turned from the same bar (the Oct 2 method). Cups and plugs as made and
+# thin-walled, from atomizer-charge/README.md "Composition spread" (branch claude/issue-222-20260925-0343):
+# 2.750 in cup; as made: 1/2 in drill 2.25 in deep, plug 0.5625 in long, cup + plug 38.7 g of 6063, 8.8 g of
+# powder when full; thin: 5/8 in drill, 1/4 in plug, 26.8 g, 15.9 g. Powder at 1.60 g/cm3 tapped. Every piece
+# takes its length plus ~3 mm of bar for kerf and facing (same README, "Bar budget").
 REMELT_RECOVERY = 0.6  # share of re-melted powder that ends up in the pour (estimate: 60-83 % for Al chips
                        # without flux, ~90 % with good argon practice, powder worse; Edison review in atomizer-charge/)
+RHO_6063 = 2.70
+INCH = 25.4
+CUPS = {  # name: (cup length in, plug length in, cup + plug metal g in 6063, powder g when full)
+    "as made (.120 in wall)": (2.750, 0.5625, 38.7, 8.8),
+    "thin (.060 in wall)": (2.750, 0.250, 26.8, 15.9),
+}
+CUP_POWDER_SHARE = {k: v[3] / (v[3] + v[2]) for k, v in CUPS.items()}
 
 
-def cup_recycle(y: float, p: float, e: float = REMELT_RECOVERY) -> tuple[float, float]:
-    """Every charge is cups of bar packed with oversize powder from earlier runs. Returns (in-range output
-    relative to one pass of plain bar, runs relative to plain bar)."""
-    return (1 - p + p * e) / (1 - p), 1 / (1 - p)
+def cup_route(e: float = REMELT_RECOVERY, allowance_mm: float = 3.0, bar_mm: float = 19.05) -> dict:
+    """Per cup charge: bar used (cup and plug stock plus allowances, all from the 3/4-inch bar), metal charged,
+    powder carried, and the in-range output per gram of bar relative to charging the same bar as plain slugs
+    (which lose CUT_LOSS to saw cuts). The powder is free (oversize from earlier runs); the bored-out metal
+    leaves as chips."""
+    area_cm2 = math.pi / 4 * (bar_mm / 10) ** 2
+    out = {}
+    for name, (cup_in, plug_in, metal_6063_g, powder_g) in CUPS.items():
+        stock_mm = cup_in * INCH + plug_in * INCH + 2 * allowance_mm
+        bar_g = area_cm2 * stock_mm / 10 * RHO_319
+        metal_g = metal_6063_g * RHO_319 / RHO_6063
+        chips_g = bar_g - metal_g
+        rel = (metal_g + e * powder_g) / ((1 - CUT_LOSS) * bar_g)
+        rel_chips_back = (metal_g + e * powder_g + e * chips_g) / ((1 - CUT_LOSS) * bar_g)
+        out[name] = {"bar_g_per_cup": round(bar_g, 1), "metal_g_per_cup": round(metal_g, 1),
+                     "chips_g_per_cup": round(chips_g, 1), "powder_g_per_cup": powder_g,
+                     "in_range_output_per_g_bar_vs_plain": round(rel, 2),
+                     "same_if_chips_recharged_at_e": round(rel_chips_back, 2)}
+    return out
 
 
 def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dict]:
@@ -297,7 +319,8 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
     cases = [
         ("low", 0.05,
          f"The lab's Al runs as they are. SEM puts {l4047:.0f} % (4047) and {l6063:.0f} % (6063) of the collected powder in "
-         f"15-63 um, and the same method put {sem_bias:.1f}x more of NAB's powder below 63 um than the sieve did. "
+         f"15-63 um. On NAB the same method put {sem_bias:.1f}x more of the powder below 63 um than the sieve did, "
+         "though its field-to-field spread covers the sieve value. "
          "No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get "
          "most of the charge through the plate; without them it would be 1-4 %."),
         ("mid", round(mid, 2),
@@ -310,27 +333,15 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          "paper's size basis is unclear, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into "
          "powder (Mueller 2023). 0.40 x 0.77 = 0.31."),
     ]
-    p_thin = CUP_POWDER_SHARE["thin (.060 in wall)"]
     rows = []
     for name, y, why in cases:
-        gain, runs_x = cup_recycle(y, p_thin)
         rows.append({
             "estimate": name,
-            "yield_15_63_pct_of_bar": round(100 * y, 0),
-            "bar_kg_for_3kg_one_pass": round(TARGET_G / y / 1000, 0),
-            "bar_kg_for_3kg_with_cup_remelt": round(TARGET_G / (y * gain) / 1000, 0),
-            "in_range_kg_from_5kg_one_pass": round(BAR_TOTAL_G * (1 - CUT_LOSS) * y / 1000, 2),
-            "in_range_kg_from_5kg_with_cup_remelt": round(BAR_TOTAL_G * (1 - CUT_LOSS) * y * gain / 1000, 2),
-            "cup_remelt_gain": round(gain, 2),
-            "cup_remelt_runs_factor": round(runs_x, 2),
+            "yield_15_63_pct_of_bar_charged": round(100 * y, 0),
+            "in_range_kg_from_5kg": round(BAR_TOTAL_G * (1 - CUT_LOSS) * y / 1000, 2),
+            "bar_kg_for_3kg": round(TARGET_G / (y * (1 - CUT_LOSS)) / 1000, 0),
             "reasoning": why,
         })
-    # Upper bound if all oversize and skull were re-melted twice more as plain melt, at 50 and 70 % recovery.
-    for r, (name, y, _) in zip(rows, cases):
-        for e in (0.5, 0.7):
-            yc, proc = remelt_cumulative(y, e, passes=2)
-            r[f"yield_2_full_remelts_e{int(e*100)}_pct"] = round(100 * yc, 0)
-            r[f"melt_per_kg_bar_e{int(e*100)}"] = round(proc, 2)
     return pd.DataFrame(rows), sem_bias, extra
 
 
@@ -377,6 +388,9 @@ def main() -> None:
         "mid_estimate_working": extra,
         "cup_powder_share": {k: round(v, 3) for k, v in CUP_POWDER_SHARE.items()},
         "remelt_recovery_assumed": REMELT_RECOVERY,
+        "cup_route": cup_route(),
+        "lt15_mass_pct_range": [float(lots.mass_pct_lt15.min()), float(lots.mass_pct_lt15.max())],
+        "smallest_counted_ecd_um": [float(lots.min_ecd_um.min()), float(lots.min_ecd_um.max())],
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
 
@@ -392,6 +406,7 @@ def main() -> None:
     print(lang.to_string(index=False), "\n")
     print(sc.drop(columns=["reasoning"]).to_string(index=False))
     print(extra)
+    print(json.dumps(summary["cup_route"], indent=1))
 
 
 if __name__ == "__main__":
