@@ -38,6 +38,9 @@ OVERRIDES: dict[str, dict | str] = {
     "B0360": {"pack_qty": "1.8288", "why": "one 6 ft length = 1.829 m"},
     "B0145": {"pack_qty": "12.192", "alt_pack_qty": "60.96", "why": "10 sticks of 4 ft = 12.19 m; the 200 ft spool = 60.96 m"},
     "B0331": {"pack_qty": "1", "why": "one 65 ft coil covers the 10 ft line"},
+    "B0479": {"alt_pack_qty": "", "alt_pack_usd": "", "why": "the $39 break applies only to larger orders"},
+    "B0503": "skip: BeePlastic's selector offers only 100 x 100 mm squares, too short for MK-27b and MK-27d (135 mm "
+             "long); the estimate stays until a 150 mm sheet is found",
     "B0144": "skip: AutomationDirect sells this sleeving only in 164 and 325 ft coils ($212-246) for 2.6 m; "
              "the estimate stays, buy a short length elsewhere",
 }

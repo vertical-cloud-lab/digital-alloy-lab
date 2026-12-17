@@ -4,19 +4,19 @@
 
 | section | rows | cost |
 |---|---:|---:|
-| A bought parts | 404 | $57,300 |
+| A bought parts | 404 | $57,264 |
 | B made pieces bought outside | 41 | $2,990 |
-| C stock for pieces made here | 30 | $1,023 |
+| C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
 
 By the order list's groups (`../shop/out/order-now.md`; a BOM row takes the group of its parts.csv row):
 
 | group | rows | cost |
 |---|---:|---:|
-| now | 116 | $25,533 |
-| soon | 252 | $18,817 |
+| now | 116 | $25,519 |
+| soon | 252 | $18,794 |
 | wait | 100 | $17,326 |
-| not on the order list | 8 | $437.75 |
+| not on the order list | 8 | $421.75 |
 | shop time (not an order) | 1 | $9,461 |
 
 Notes:
@@ -37,7 +37,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | id | item | group | via | order list | BOM rows | BOM |
 |---|---|---|---|---:|---:|---:|
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10… | now | ME Orders | $321.00 | 3 | $251.74 |
-| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one mo… | now | ME Orders | $694.24 | 2 | $734.24 |
+| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one mo… | now | ME Orders | $694.24 | 2 | $722.24 |
 | G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, control panel on top (… | now | ME Orders | $522.00 | 1 | $522.00 |
 | G1b | Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145… | now | ME Orders | $329.85 | 4 | $361.65 |
 | G5 | Trace O2 analyzer | now | Sterling's card | $677.65 | 1 | $650.00 |
@@ -49,14 +49,14 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | L4 | f-theta lens, f = 254 mm, 1064 nm | now | Sterling's card | $539.99 | 1 | $539.99 |
 | L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads natively) | now | Sterling's card | $340.00 | 1 | $400.00 |
 | L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II coa… | now | ME Orders | $972.98 | 2 | $1,150 |
-| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocoupl… | now | Sterling's card | $526.00 | 13 | $820.30 |
+| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocoupl… | now | Sterling's card | $526.00 | 13 | $821.88 |
 | M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | now | quote or PO | $3,004 | 2 | $3,018 |
 | M1e | Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut t… | now | ME Orders | $84.37 | 2 | $61.10 |
 | M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | now | quote or PO | $3,025 | 2 | $3,028 |
 | MON1 | Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Thorlabs FES… | now | ME Orders | $318.38 | 7 | $819.14 |
 | MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg): mounted white LED on an … | now | ME Orders | $1,654 | 4 | $1,428 |
 | MON4 | Coaxial photodiode: short-pass dichroic in place of the head's 45 deg input mir… | now | ME Orders | $1,853 | 10 | $1,872 |
-| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch,… | now | ME Orders | $1,000 | 13 | $951.18 |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch,… | now | ME Orders | $1,000 | 13 | $948.43 |
 | S17 | Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps (po… | now | ME Orders | $222.12 | 2 | $222.12 |
 | S19 | Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze dustp… | now | ME Orders | $750.91 | 5 | $795.91 |
 | B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga b… | soon | ME Orders | $769.00 | 1 | $769.00 |
@@ -67,16 +67,16 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapp… | soon | ME Orders | $150.00 | 17 | $240.10 |
 | B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. e… | soon | ME Orders | $100.00 | 4 | $99.92 |
 | B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide,… | soon | ME Orders | $90.00 | 6 | $65.66 |
-| B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-… | soon | ME Orders | $16.99 | 2 | $29.98 |
+| B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-… | soon | ME Orders | $16.99 | 2 | $31.98 |
 | B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, coun… | soon | ME Orders | $200.00 | 9 | $139.40 |
-| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O nod… | soon | ME Orders | $110.90 | 5 | $193.73 |
-| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VT… | soon | ME Orders | $802.18 | 6 | $530.72 |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O nod… | soon | ME Orders | $110.90 | 5 | $182.61 |
+| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VT… | soon | ME Orders | $802.18 | 6 | $531.71 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the… | soon | ME Orders | $33.22 | 2 | $199.88 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel,… | soon | ME Orders | $1,000 | 46 | $2,417 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel,… | soon | ME Orders | $1,000 | 46 | $2,421 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front … | soon | ME Orders | $321.00 | 8 | $162.72 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's… | soon | ME Orders | $67.50 | 2 | $53.04 |
 | E4 | Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, supp… | soon | ME Orders | $1,250 | 18 | $716.01 |
-| E6 | Door hold-down and relief: two toggle clamps on the box's front wall near the d… | soon | ME Orders | $130.00 | 2 | $160.00 |
+| E6 | Door hold-down and relief: two toggle clamps on the box's front wall near the d… | soon | ME Orders | $130.00 | 2 | $137.98 |
 | E7 | 120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finge… | soon | ME Orders | $42.12 | 5 | $79.98 |
 | E8 | Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm clampin… | soon | ME Orders | $30.00 | 2 | $23.50 |
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | soon | ME Orders | $475.00 | 57 | $1,746 |
@@ -103,7 +103,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | MON8 | Digitizer: 8 channels on one clock (photodiode, AE, laser gate, layer marker, p… | soon | ME Orders | $2,999 | 1 | $2,999 |
 | MON8b | PicoScope USB 3.0 cable: straight A to up-angle B, 1 m (the scope's B port is 2… | soon | ME Orders | $57.69 | 1 | $57.79 |
 | S10 | NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system… | soon | ME Orders | $29.92 | 1 | $29.92 |
-| S11 | Posted procedures and authorized-user list: two-pocket acrylic wall holder for … | soon | ME Orders | $40.00 | 1 | $40.00 |
+| S11 | Posted procedures and authorized-user list: two-pocket acrylic wall holder for … | soon | ME Orders | $40.00 | 1 | $43.00 |
 | S13 | Half-facepiece respirator, 3M 6502QL (medium; size at the fit test) | soon | ME Orders | $86.00 | 1 | $86.00 |
 | S14 | P100 particulate filters, 3M 2091, 2 per pack | soon | ME Orders | $45.00 | 1 | $45.00 |
 | S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antist… | soon | ME Orders | $259.90 | 1 | $259.90 |
@@ -141,23 +141,23 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 
 | group | via | approve by | vendor | part number | what | qty | packs | cost | BOM row |
 |---|---|---|---|---|---|---:|---:|---:|---|
-| now | ME Orders | 2026-12-17 |  |  | Emergency stop legend plate, yellow, for a 22 mm E-stop (behind the station's mushroom) | 1 each | 1 | $6.00 | B0427 |
 | now | ME Orders | 2026-12-17 |  |  | Expandable braided PET sleeving, 1/2 in. nominal, black (over the harness and well-block … | 2.6 m | 1 | $12.00 | B0144 |
 | now | ME Orders | 2026-12-17 |  |  | Pluggable terminal block, 10 positions, 5.08 mm pitch: screw plug and its header (the hea… | 1 each | 1 | $12.00 | B0141 |
 | now | ME Orders | 2026-12-17 |  |  | Pluggable terminal block, 4 positions, 5.08 mm pitch: screw plug and its header (the heat… | 1 each | 1 | $6.00 | B0142 |
 | now | ME Orders | 2026-12-17 |  |  | Pluggable terminal block, 6 positions, 5.08 mm pitch: screw plug and its header (the heat… | 1 each | 1 | $8.00 | B0143 |
-| now | Sterling's card | 2026-12-17 |  |  | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose… | 2 each | 2 | $10.00 | B0304 |
 | now | ME Orders | 2026-12-17 |  |  | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', … | 4 each | 6 | $1.80 | B0256 |
 | now | Sterling's card | 2026-12-17 |  |  | Spacer ring, 14 mm OD x 8.2 mm ID x 3 mm, steel or aluminum, under each banjo | 2 each | 4 | $4.00 | B0350 |
 | now | ME Orders | 2026-12-17 |  | HS201DR | Crydom HS201DR DIN-rail heat sink for one panel-mount SSR, 2.0 C/W | 2 each | 2 | $60.00 | B0388 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [A3092004-1](https://www.automationdirect.com/pn/A3092004-1) | Control cable, 4 x 20 AWG (0.5 mm2) + overall shield (the G9SE's outputs to the laser's I… | 6 ft | 1 | $37.80 | B0423 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [CWBS12-33-30C03](https://www.automationdirect.com/pn/CWBS12-33-30C03) | WEG CWBS12-33-30C03 safety contactor, 12 A, 24 VDC coil, 3 NO + 3 NC mirror auxiliaries (… | 2 each | 2 | $240.00 | B0396 |
+| now | ME Orders | 2026-12-17 | AutomationDirect | [ECX1651](https://www.automationdirect.com/pn/ECX1651) | Emergency stop legend plate, yellow, for a 22 mm E-stop (behind the station's mushroom) | 1 each | 1 | $3.25 | B0427 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [FAZ-C10-1-NA-SP](https://www.automationdirect.com/pn/FAZ-C10-1-NA-SP) | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | 1 each | 1 | $40.00 | B0353 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [H62023-1](https://www.automationdirect.com/pn/H62023-1) | Control cable, 5 x 20 AWG (0.5 mm2), PVC jacket (the stack light), by the foot [substitut… | 5 ft | 1 | $23.80 | B0424 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [L602012-1](https://www.automationdirect.com/pn/L602012-1) | Control cable, 12 x 20 AWG (0.5 mm2), oil-resistant, PVC/PUR jacket (the interlock statio… | 6 ft | 1 | $71.20 | B0425 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [LR4-302WJNW-RYG](https://www.automationdirect.com/pn/LR4-302WJNW-RYG) | PATLITE LR4-302WJNW-RYG LED signal tower, 3 tiers (red, amber, green), 24 VDC, direct mou… | 1 each | 1 | $103.00 | B0431 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [MTW16BK](https://www.automationdirect.com/pn/MTW16BK) | Hook-up wire 16 AWG (1.3 mm2), stranded, 600 V, 105 C (UL 1015 / MTW), black (heater retu… | 10.3 m | 1 | $71.00 | B0207 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [MTW16RD](https://www.automationdirect.com/pn/MTW16RD) | Hook-up wire 16 AWG (1.3 mm2), stranded, 600 V, 105 C (UL 1015 / MTW), red (heater supply… | 10.3 m | 1 | $71.00 | B0208 |
+| now | ME Orders | 2026-12-17 | AutomationDirect | [SCE-DLSBB](https://www.automationdirect.com/pn/SCE-DLSBB) | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners… | 1 each | 1 | $28.00 | B0088 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [SL4848-VR-D](https://www.automationdirect.com/pn/SL4848-VR-D) | AutomationDirect SOLO SL4848-VR-D temperature controller, 1/16 DIN, 24 VDC, voltage-pulse… | 2 each | 2 | $286.00 | B0365 |
 | now | ME Orders | 2026-12-17 | AutomationDirect | [THMWK-UL-20-1S-F-1](https://www.automationdirect.com/pn/THMWK-UL-20-1S-F-1) | Type K thermocouple extension wire, 20 AWG shielded pair, PLTC, by the foot | 17 ft | 1 | $79.50 | B0209 |
 | now | ME Orders | 2026-12-17 | Baker's Gas & Welding (Harris) | [3000540](https://www.bakersgas.com/products/harris-3000540) | Inert-gas cylinder regulator, 0-145 psig delivery, CGA 580 inlet, 3000 psig max inlet, br… | 1 each | 1 | $149.31 | B0251 |
@@ -183,8 +183,9 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | now | ME Orders | 2026-12-17 | IDEC | HW1P-1FQD-R-24V | IDEC HW1P-1FQD-R-24V pilot light, red LED, 24 V (EMISSION ON) | 1 each | 1 | $32.24 | B0436 |
 | now | ME Orders | 2026-12-17 | IDEC | XW1E-BV403M-R | IDEC XW1E-BV403M-R emergency stop switch, 40 mm mushroom, push-lock turn-reset, 3 NC | 1 each | 1 | $79.46 | B0437 |
 | now | ME Orders | 2026-12-17 | Justrite | [35306](https://www.justrite.com/gas-cylinder-process-stand-2-cylinder-capacity-steel-35306) | Gas-cylinder process stand, 2 cylinders, welded 11-gauge steel, control panel on top, 1.5… | 1 each | 1 | $522.00 | B0246 |
-| now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [125HBL-6-4](https://www.mscdirect.com/product/details/01045442) | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a te… | 4 each | 4 | $28.24 | B0306 |
-| now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [126HBL-6-6](https://www.mscdirect.com/product/details/01045608) | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter'… | 2 each | 2 | $13.28 | B0307 |
+| now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [125HBL-6-4](https://www.mscdirect.com/product/details/01045442) | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a te… | 4 each | 4 | $28.24 | B0305 |
+| now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [126HBL-6-6](https://www.mscdirect.com/product/details/01045608) | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter'… | 2 each | 2 | $13.28 | B0306 |
+| now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [22-6-8](https://www.mscdirect.com/product/details/01795442) | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose… | 2 each | 2 | $11.58 | B0307 |
 | now | Sterling's card | 2026-12-17 | MSC Industrial Supply | [34982-8-4](https://www.mscdirect.com/product/details/30312367) | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) [substitut… | 2 each | 2 | $47.78 | B0308 |
 | now | quote or PO | 2026-12-17 | McMaster-Carr | [92290A113](https://www.mcmaster.com/92290A113/) | Socket head screw, M3 x 0.5 x 8 mm, 316 stainless, fully threaded (X-LSM base to the deck… | 14 each | 1 | $14.30 | B0486 |
 | now | Sterling's card | 2026-12-17 | Omega Engineering (DwyerOmega) | TC-T-NPT-U-72 | Thermocouple probe, type T, ungrounded, 1/4 NPT pipe plug, Ø6.4 mm tip (Omega TC-T-NPT-U-… | 2 each | 2 | $100.00 | B0337 |
@@ -196,7 +197,6 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | now | ME Orders | 2026-12-17 | Safety Emporium | [09449](https://safetyemporium.com/09449) | Sign: For Use On Combustible Metals Only (for the Met-L-X pail) | 1 each | 1 | $21.00 | B0505 |
 | now | ME Orders | 2026-12-17 | Safety Emporium | [09450](https://safetyemporium.com/09450) | Class D extinguishing agent, Ansul Met-L-X, 50 lb pail | 1 each | 1 | $484.25 | B0519 |
 | now | ME Orders | 2026-12-17 | Solutions Direct (Saginaw) | [SCE-16EL1208SSLP](https://www.solutionsdirectonline.com/saginaw-control-engineering-16x12x8-304-stainless-steel-wall-mount-electrical-enclosure-sce-16el1208sslp) | 304 stainless NEMA 4X wall-mount box, 16 x 12 x 8 in., 0.075 in., concealed hinges, quart… | 1 each | 1 | $694.24 | B0093 |
-| now | ME Orders | 2026-12-17 | Solutions Direct (Saginaw) | SCE-DLSBB | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners… | 1 each | 1 | $40.00 | B0088 |
 | now | Sterling's card | 2026-12-17 | Stafford Vehicle Components | M8x1.25-SBBP | Banjo bolt, M8 x 1.25, 20 mm under the hex, steel (Stafford Vehicle Components M8x1.25-SB… | 2 each | 2 | $16.00 | B0310 |
 | now | ME Orders | 2026-12-17 | SustainableSupply | D-50 | Non-sparking dustpan, aluminum bronze, Ampco D-50 | 1 each | 1 | $211.66 | B0529 |
 | now | ME Orders | 2026-12-17 | Swagelok | [SS-600-1-8](https://products.swagelok.com/en/c/straights/p/SS-600-1-8) | Male connector, 3/8 in. tube x 1/2 NPT male, 316 stainless (Swagelok SS-600-1-8), the RMC… | 1 each | 1 | $30.00 | B0244 |
@@ -260,12 +260,9 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 |  |  | Snap hook for 3/16 in. chain, zinc plated steel, about 2-1/2 in. | 4 each | 4 | $12.00 | B0255 |
 | soon | ME Orders | 2026-12-17 |  |  | Thermocouple probe, type K, 1/16 in. 316 SS sheath, ungrounded, about 6 in., with lead (b… | 1 each | 1 | $45.00 | B0491 |
 | soon | ME Orders | 2026-12-17 |  |  | Thermocouple probe, type K, 1/16 in. sheath, with TT-K-24 lead: the heater plate's (not c… | 1 each | 1 | $45.00 | B0201 |
-| soon | ME Orders | 2026-12-17 |  |  | Toggle clamp, hold-down, on the box's front wall near each of the door's front corners (a… | 2 each | 2 | $60.00 | B0087 |
-| soon | ME Orders | 2026-12-17 |  |  | Two-pocket acrylic wall holder for letter sheets (SOP, service procedure, authorized user… | 1 each | 1 | $40.00 | B0509 |
 | soon | ME Orders | 2026-12-17 |  |  | Vent ball valve, 3/8 in., 316 stainless, through the top of the door | 1 each | 1 | $45.00 | B0299 |
 | soon | ME Orders | 2026-12-17 |  |  | Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input) | 1 each | 1 | $60.00 | B0332 |
 | soon | ME Orders | 2027-01-04 |  |  | Window, Ø25.4 x 3.0 mm UV fused silica, uncoated (port blocks MK-19b and MK-21a) | 3 each | 3 | $225.00 | B0462 |
-| soon | ME Orders | 2026-12-17 |  |  | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG | 1 each | 1 | $25.00 | B0385 |
 | soon | ME Orders | 2026-12-17 |  | 09670090344 | HARTING 09670090344 D-sub metal hood, 9 positions, with jackscrews | 3 each | 3 | $30.00 | B0050 |
 | soon | ME Orders | 2026-12-17 |  | 09670250344 | HARTING 09670250344 D-sub metal hood, 25 positions, with jackscrews | 3 each | 3 | $36.00 | B0051 |
 | soon | ME Orders | 2026-12-17 |  | AS21919WCH05 | AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads) | 1 each | 1 | $1.50 | B0139 |
@@ -297,7 +294,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-EB35](https://www.automationdirect.com/pn/DN-EB35) | End bracket for 35 mm DIN rail, screw-down (DINnector), 50/pk | 8 each | 1 | $79.00 | B0370 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-EC1210](https://www.automationdirect.com/pn/DN-EC1210) | Terminal block end cover for DN-T12 / DN-T10 blocks, 100/pk | 3 each | 1 | $51.00 | B0406 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-G10-10](https://www.automationdirect.com/pn/DN-G10-10) | Grounding terminal block, screw, yellow/green, 24-10 AWG (DINnector), 10/pk | 4 each | 1 | $46.00 | B0407 |
-| soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-LA100](https://www.automationdirect.com/pn/DN-LA100) | Terminal marking tags, numbered 1-100, 5 of each (DINnector) | 1 each | 1 | $66.00 | B0386 |
+| soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-LA100](https://www.automationdirect.com/pn/DN-LA100) | Terminal marking tags, numbered 1-100, 5 of each (DINnector) | 1 each | 1 | $66.00 | B0385 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-R35HS1](https://www.automationdirect.com/pn/DN-R35HS1) | DIN rail 35 x 15 mm, slotted steel, 1 m lengths (10/pk), cut for rail A (480 mm, the SDR-… | 0.48 m | 1 | $71.00 | B0371 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-R35S1](https://www.automationdirect.com/pn/DN-R35S1) | DIN rail 35 x 7.5 mm, slotted steel, 1 m lengths (10/pk), cut for rails B, C (480 mm) and… | 1.171 m | 1 | $42.50 | B0372 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [DN-T12-A](https://www.automationdirect.com/pn/DN-T12-A) | Feed-through terminal block, screw, gray, 24-12 AWG (DINnector), 100/pk | 72 each | 1 | $75.00 | B0408 |
@@ -312,6 +309,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [MTW18BL](https://www.automationdirect.com/pn/MTW18BL) | Hook-up wire 18 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), blue (cabinet wiring) | 30 m | 1 | $49.00 | B0421 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [MTW18WB](https://www.automationdirect.com/pn/MTW18WB) | Hook-up wire 18 AWG, stranded, 600 V, 105 C (UL 1015 / MTW), white/blue (cabinet wiring) | 20 m | 1 | $55.00 | B0422 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [P-4](https://www.automationdirect.com/pn/P-4) | Spiral wrap, 1/2 in., black, 10 ft (the door devices' wires across the hinge) [substitute… | 1 each | 1 | $45.00 | B0364 |
+| soon | ME Orders | 2026-12-17 | AutomationDirect | [PLD-CAS-WT-1](https://www.automationdirect.com/pn/PLD-CAS-WT-1) | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG [substitute: Auto… | 1 each | 1 | $29.00 | B0386 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [Q8508-1](https://www.automationdirect.com/pn/Q8508-1) | Multi-pair cable, 4 twisted pairs 24 AWG, overall shield, by the foot (laser control: RTC… | 5 ft | 1 | $22.80 | B0045 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [SCE-24H2408LP](https://www.automationdirect.com/pn/SCE-24H2408LP) | Saginaw SCE-24H2408LP wall-mount enclosure, 24 x 24 x 8 in., carbon steel, NEMA 4/12, hin… | 1 each | 1 | $472.00 | B0374 |
 | soon | ME Orders | 2026-12-17 | AutomationDirect | [SCE-24P24](https://www.automationdirect.com/pn/SCE-24P24) | Saginaw SCE-24P24 subpanel for the 24 x 24 in. enclosure, carbon steel (the cabinet's bac… | 1 each | 1 | $91.00 | B0375 |
@@ -447,14 +445,16 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | Uline | [H-9542](https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium) | Half-facepiece respirator, 3M 6502QL, medium (size at the fit test) | 2 each | 2 | $86.00 | B0512 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-13387L](https://www.uline.com/Product/Detail/S-13387L/Heat-Resistant-Gloves/Showa-8814-Charguard-Gloves-Large) | Heat-resistant gloves, Showa 8814 Charguard, to 500 F, large (pair) | 2 pair | 2 | $36.00 | B0513 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-17120](https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100) | P100 particulate filters, 3M 2091, pack of 2 | 3 each | 3 | $45.00 | B0514 |
+| soon | ME Orders | 2026-12-17 | Uline | [S-19918](https://www.uline.com/Product/Detail/S-19918/Literature-Displays/Single-Sheet-Holders-8-1-2-x-11-Wall-Mount) | Two-pocket acrylic wall holder for letter sheets (SOP, service procedure, authorized user… | 1 each | 1 | $43.00 | B0509 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-7342](https://www.uline.com/Product/Detail/S-7342) | Unlined metal paint cans with lids, 1 gal, carton of 34 | 1 each | 1 | $156.00 | B0500 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-9643L](https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large) | Nitrile gloves, powder-free, 6 mil, blue, large (carton) | 2 each | 2 | $34.00 | B0515 |
 | soon | ME Orders | 2026-12-17 | Unistrut (Unistrut Ohio) | [P1000](https://unistrutohio.com/products/p1000) | Unistrut P1000 strut channel, 1-5/8 x 1-5/8 in., 12 ga, pre-galvanized, 10 ft (a 300 mm p… | 1 each | 1 | $82.00 | B0053 |
 | soon | ME Orders | 2026-12-17 | Unistrut (Unistrut Ohio) | [P1010](https://unistrutohio.com/products/p1010) | Unistrut P1010 channel nut with spring, 1/2-13, electro-galvanized | 2 each | 4 | $12.00 | B0074 |
-| soon | ME Orders | 2026-12-17 | Waveshare | USB TO RS485 | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | 1 each | 1 | $12.00 | B0361 |
-| soon | ME Orders | 2026-12-17 | Winford Engineering | DINP07-PI01M | Winford DIN-rail mounting plate for Raspberry Pi (DINP07-PI01M) | 1 each | 1 | $25.00 | B0352 |
-| soon | ME Orders | 2026-12-17 | Woodcraft |  | E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3) | 4 each | 1 | $14.99 | B0005 |
-| soon | ME Orders | 2026-12-17 | Woodcraft | [191091](https://www.woodcraft.com/products/e-z-lok-e-z-knife-1-4-20-brass-threaded-insert-25-piece) | E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4) | 8 each | 1 | $14.99 | B0006 |
+| soon | ME Orders | 2026-12-17 | Waveshare | [USB TO RS485 (SKU 17286)](https://www.waveshare.com/usb-to-rs485.htm) | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | 1 each | 1 | $12.99 | B0361 |
+| soon | ME Orders | 2026-12-17 | Winford Engineering | [DINP07-PI01M](https://www.winford.com/products/dinp07-pi01.php) | Winford DIN-rail mounting plate for Raspberry Pi (DINP07-PI01M) | 1 each | 1 | $13.88 | B0352 |
+| soon | ME Orders | 2026-12-17 | Woodcraft | [191091](https://www.woodcraft.com/products/e-z-lok-e-z-knife-1-4-20-brass-threaded-insert-25-piece) | E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4) | 8 each | 1 | $14.99 | B0005 |
+| soon | ME Orders | 2026-12-17 | Woodcraft | [Item #143938 / Model GH-201B (200 lb)](https://www.woodcraft.com/products/woodriver-low-silhouette-toggle-clamp) | Toggle clamp, hold-down, on the box's front wall near each of the door's front corners (a… | 2 each | 2 | $37.98 | B0087 |
+| soon | ME Orders | 2026-12-17 | Woodcraft | [Item #191090 / Model 400-3](https://www.woodcraft.com/products/e-z-lok-e-z-knife-10-24-brass-threaded-insert-25-piece) | E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3) | 4 each | 1 | $16.99 | B0006 |
 | soon | ME Orders | 2026-12-17 | an AS21919 clamp supplier | MS21919WCH4 | Cushioned loop clamp, 1/4 in. ID, MS21919WCH4 (AS21919 class: cadmium-free steel band, ch… | 5 each | 5 | $7.50 | B0047 |
 | soon | ME Orders | 2026-12-17 | eletechsup | 24DIA16_R | eletechsup 24DIA16_R 16-channel NPN opto input board, RS485 Modbus RTU | 1 each | 1 | $20.00 | B0369 |
 | soon | ME Orders | 2026-12-17 | local gas supplier |  | Argon cylinder, size 300 (about 336 cu ft), UHP, CGA 580 valve: rental and first fill | 2 each | 2 | $400.00 | B0247 |
@@ -473,7 +473,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | wait | ME Orders | 2026-12-17 | (not chosen) |  | PEX tubing, 3/4 in., 100 ft coil, with fittings (building supply and return from the tap … | 1 each | 1 | $150.00 | B0339 |
 | wait | ME Orders | 2026-12-17 | (not chosen) |  | Pt100 RTD probe, 1/4 in. NPT, in the loop's supply after the heat exchanger (cooling loop… | 1 each | 1 | $45.00 | B0333 |
 | wait | ME Orders | 2026-12-17 | (not chosen) |  | Spring check valve, 3/4 in., brass (building return) (cooling loop W16) | 1 each | 1 | $20.00 | B0343 |
-| wait | ME Orders | 2026-12-17 | (various) |  | Fittings allowance: barbs, unions, tees, adapters, clamps, bulkheads, spare 5 um cartridg… | 1 each | 1 | $250.00 | B0305 |
+| wait | ME Orders | 2026-12-17 | (various) |  | Fittings allowance: barbs, unions, tees, adapters, clamps, bulkheads, spare 5 um cartridg… | 1 each | 1 | $250.00 | B0304 |
 | wait | ME Orders | 2026-12-17 | Adafruit | [Sensirion via Adafruit SHT45 breakout (…](https://www.adafruit.com/product/5665) | Room temperature and humidity sensor (dew point), I2C, for the Pi (cooling loop W29) | 1 each | 1 | $12.50 | B0334 |
 | wait | ME Orders | 2026-12-17 | AutomationDirect | [AutomationDirect SOLO SL4848-LR (24 VDC…](https://cdn.automationdirect.com/static/specs/solosl4848.pdf) | PID controller, 1/16 DIN, RTD input, 0-10 V output to W8, two alarm relays (the low and h… | 1 each | 1 | $143.00 | B0328 |
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [21678](https://boltdepot.com/Product-Details?product=21678) | Hex nut, nylon, M4 x 0.7: holds the AE thumb screw in MK-15d's 4.5 hole | 1 each | 3 | $0.78 | B0460 |
@@ -624,7 +624,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | wait | ME Orders | 2026-12-17 | Motion | [11743702](https://www.motion.com/products/sku/11743702) | Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in. | 1 each | 1 | $15.40 | B0537 |
 | wait | ME Orders | 2026-12-17 | Speedy Metals | [p-2290](https://www.speedymetals.com/p-2290-58-x-1-14-6061-t6511-aluminum-extruded.aspx) | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | 7 in | 7 | $6.16 | B0547 |
 | wait | ME Orders | 2026-12-17 | Speedy Metals | [p-2445](https://www.speedymetals.com/p-2445-1-rd-6061-t6511-aluminum-extruded.aspx) | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | 6 in | 6 | $4.80 | B0553 |
-| not on the order list |  |  | Bambu Lab |  | Bambu Lab PC filament, 1.75 mm, 1 kg with spool | 1 each | 1 | $39.99 | B0532 |
+| not on the order list |  |  | Bambu Lab | [PC filament (color variant not chosen; …](https://us.store.bambulab.com/products/pc-filament) | Bambu Lab PC filament, 1.75 mm, 1 kg with spool | 1 each | 1 | $23.99 | B0532 |
 | not on the order list |  |  | MSC Industrial Supply | [00262352](https://www.mscdirect.com/product/details/00262352) | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | 1 each | 1 | $14.30 | B0572 |
 
 ## D shop time and services

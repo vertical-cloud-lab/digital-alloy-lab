@@ -12,8 +12,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | B10 E4 | bracket | 80/20 30-2565 45 degree support, 30-3030, 160 mm long, with 2 x M8 x 16 SHCS, 2 x 8.51 mm washers and 2 x 13025 slide-in T-nuts | 80/20 Inc. | 30-2565 | 10 each | 10 | 10 | $272 | CAD | B0002 |
 | B5 B9 | bracket | 80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners) | 80/20 Inc. | 30-4302 | 9 each | 9 | 9 | $47.25 | CAD | B0003 |
 | B1 | furniture | Workbench 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted steel legs (adjustable 30-42 in., set at 36 in.), top and lower rails, foot plates with anchor holes, leveling glides | Global Industrial | 606987BL | 1 each | 1 | 1 | $769 | CAD | B0004 |
-| B8 | insert | E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3) | Woodcraft |  | 4 each | 4 | 4 | $2.40 | CAD | B0005 |
-| B8 | insert | E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4) | Woodcraft | 191091 | 8 each | 8 | 8 | $4.80 | CAD | B0006 |
+| B8 | insert | E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3) | Woodcraft | Item #191090 / Model 400-3 | 4 each | 4 | 4 | $2.72 | CAD | B0006 |
+| B8 | insert | E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4) | Woodcraft | 191091 | 8 each | 8 | 8 | $4.80 | CAD | B0005 |
 | B7 | nut | 3/8-16 hex nylon-insert lock nut, grade 5 (or 2) steel, zinc plated | Bolt Depot | 21806 | 4 each | 4 | 4 | $0.80 | CAD | B0007 |
 | B2 B5 B9 | nut | M8 x 1.25 hex nylon-insert lock nut, class 8 steel, zinc plated (DIN 985) | Bolt Depot | 4806 | 24 each | 24 | 24 | $3.60 | CAD | B0008 |
 | B4 | screw | #10-24 x 5/8 in. socket button head cap screw, 18-8 stainless | Bolt Depot | 4396 | 4 each | 4 | 4 | $0.44 | CAD | B0011 |
@@ -124,12 +124,12 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Box enclosure
 
-16 lines, $2,224 in FT-1.
+16 lines, $2,190 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
-| E6 | clamp | Toggle clamp, hold-down, on the box's front wall near each of the door's front corners (about 140 N each at +50 mbar) |  |  | 2 each | 2 | 0 | $60.00 | estimate | B0087 |
-| E1 | enclosure | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | Solutions Direct (Saginaw) | SCE-DLSBB | 1 each | 1 | 0 | $40.00 | CAD | B0088 |
+| E6 | clamp | Toggle clamp, hold-down, on the box's front wall near each of the door's front corners (about 140 N each at +50 mbar) [substitute: Woodcraft Item #143938 / Model GH-201B (200 lb) (WoodRiver), Hold-down toggle clamp, 200 lb] | Woodcraft | Item #143938 / Model GH-201B (200 lb) | 2 each | 2 | 0 | $37.98 | estimate | B0087 |
+| E1 | enclosure | Quarter-turn latch for the Saginaw box, the second one (moved to the door's front corners), Saginaw SCE-DLSBB | AutomationDirect | SCE-DLSBB | 1 each | 1 | 0 | $28.00 | CAD | B0088 |
 | E7 | fan | Fan, 120 x 120 x 25 mm, 24 VDC, 7.4 W, 170 m3/h, ebm-papst 4414 F | Digi-Key | 381-2954-ND | 1 each | 0 | 1 | $42.12 | CAD | B0090 |
 | E7 | fan | Finger guard for 120 mm fans, ebm-papst LZ30-4 | Digi-Key | 381-2530-ND | 1 each | 0 | 1 | $11.58 | CAD | B0089 |
 | E8 | gland | Cable gland M25 x 1.5, IP68, nylon, 13-18 mm clamping, with locknut (the dump's 3/8 in. water lines through the box's right wall) | AutomationDirect | BMSPX-25-W | 2 each | 2 | 0 | $6.20 | CAD | B0091 |
@@ -387,7 +387,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Beam dump and cooling water
 
-49 lines, $4,349 in FT-1.
+49 lines, $4,350 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -396,10 +396,10 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | L10w | consumable | Filter housing 10 in., 3/4 in. FNPT, with a 5 um sediment cartridge (cooling loop W20) | iSpring | iSpring 10 in. transparent housing + 5 um | 1 each | 1 | 1 | $39.99 | estimate | B0303 |
 | L9 | fitting | Banjo bolt, M8 x 1.25, 20 mm under the hex, steel (Stafford Vehicle Components M8x1.25-SBBP) | Stafford Vehicle Components | M8x1.25-SBBP | 2 each | 2 | 2 | $16.00 | CAD | B0310 |
 | L9 | fitting | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) [substitute: MSC Industrial Supply 34982-8-4 (Parker), MSC lists the part with Material: Steel] | MSC Industrial Supply | 34982-8-4 | 2 each | 2 | 2 | $47.78 | CAD | B0308 |
-| L10w | fitting | Fittings allowance: barbs, unions, tees, adapters, clamps, bulkheads, spare 5 um cartridges, PTFE tape (cooling loop W33) | (various) |  | 1 each | 1 | 1 | $250 | estimate | B0305 |
-| L9 | fitting | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | MSC Industrial Supply | 125HBL-6-4 | 4 each | 4 | 4 | $28.24 | CAD | B0306 |
-| L9 | fitting | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | MSC Industrial Supply | 126HBL-6-6 | 2 each | 2 | 2 | $13.28 | CAD | B0307 |
-| L9 | fitting | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. |  |  | 2 each | 2 | 2 | $10.00 | estimate | B0304 |
+| L10w | fitting | Fittings allowance: barbs, unions, tees, adapters, clamps, bulkheads, spare 5 um cartridges, PTFE tape (cooling loop W33) | (various) |  | 1 each | 1 | 1 | $250 | estimate | B0304 |
+| L9 | fitting | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | MSC Industrial Supply | 125HBL-6-4 | 4 each | 4 | 4 | $28.24 | CAD | B0305 |
+| L9 | fitting | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | MSC Industrial Supply | 126HBL-6-6 | 2 each | 2 | 2 | $13.28 | CAD | B0306 |
+| L9 | fitting | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. | MSC Industrial Supply | 22-6-8 | 2 each | 2 | 2 | $11.58 | estimate | B0307 |
 | L9 | fitting | Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple | Parker Hannifin | 2203P-4 | 2 each | 2 | 2 | $18.00 | CAD | B0309 |
 | L10w | fitting | Y-strainer, 3/4 in., lead-free brass, 20 mesh (cooling loop W12) | USA Blue Book (KSCdirect $116.31 in stock) | Watts LF777SI 3/4 in. (0379112) | 1 each | 1 | 1 | $48.95 | estimate | B0311 |
 | L10w | hose | Hose, 1/2 in. ID EPDM, 300 psi (skid and loop to the laser) (cooling loop W30) | ProcessHose | Continental (ContiTech) Frontier red EPDM 1/2 in. | 30 ft | 30 | 30 | $65.70 | estimate | B0314 |
@@ -443,21 +443,21 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Control cabinet and wiring
 
-79 lines, $4,588 in FT-1.
+79 lines, $4,582 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
 | C6 | bracket | 80/20 30-4302 30 series 2-hole inside corner bracket (tie bars to the uprights) | 80/20 Inc. | 30-4302 | 4 each | 4 | 4 | $21.00 | estimate | B0003 |
 | C6b | bracket | 80/20 30-4302 inside corner bracket, 30 series, 2 hole (no fasteners): the cabinet table's joints | 80/20 Inc. | 30-4302 | 8 each | 8 | 8 | $42.00 | estimate | B0003 |
 | B9 | bracket | 80/20 30-4336 tall gusseted inside corner bracket, 30 series, 4 hole (no fasteners) | 80/20 Inc. | 30-4336 | 4 each | 4 | 4 | $44.64 | CAD | B0351 |
-| C2 | bracket | Winford DIN-rail mounting plate for Raspberry Pi (DINP07-PI01M) | Winford Engineering | DINP07-PI01M | 1 each | 1 | 1 | $25.00 | CAD | B0352 |
+| C2 | bracket | Winford DIN-rail mounting plate for Raspberry Pi (DINP07-PI01M) | Winford Engineering | DINP07-PI01M | 1 each | 1 | 1 | $13.88 | CAD | B0352 |
 | H2b | breaker | Eaton FAZ-C10-1-NA-SP miniature circuit breaker, 1-pole 10 A, C curve (Q4 heater supply) | AutomationDirect | FAZ-C10-1-NA-SP | 1 each | 1 | 1 | $40.00 | CAD | B0353 |
 | C6 | breaker | Eaton FAZ-C20-2-NA miniature circuit breaker, 2-pole 20 A, C curve, UL 489 (Q1 main) | AutomationDirect | FAZ-C20-2-NA | 1 each | 1 | 1 | $79.00 | CAD | B0354 |
 | C6 | breaker | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | AutomationDirect | FAZ-C6-1-NA-SP | 2 each | 2 | 2 | $80.00 | CAD | B0355 |
 | C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) |  |  | 1 each | 1 | 1 | $10.00 | CAD | B0356 |
 | C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot |  |  | 4 ft | 4 | 4 | $6.00 | CAD | B0357 |
 | C2 | computer | Raspberry Pi 5, 4 GB (board only) | CanaKit | PI5-4GB | 1 each | 1 | 1 | $110 | CAD | B0358 |
-| C3 | computer | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | Waveshare | USB TO RS485 | 1 each | 1 | 1 | $12.00 | CAD | B0361 |
+| C3 | computer | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | Waveshare | USB TO RS485 (SKU 17286) | 1 each | 1 | 1 | $12.99 | CAD | B0361 |
 | C1 | computer | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | Dell | Dell Pro Tower QCT1250 | 1 each | 1 | 1 | $1,010 | CAD | B0359 |
 | C2 | computer | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) | PiShop.us | PiShop SKU 174 | 1 each | 1 | 1 | $21.95 | estimate | B0360 |
 | C6 | connector | NEMA 5-15P straight-blade plug, 15 A 125 V, industrial grade, for a 14/3 cord (cabinet cord) |  |  | 1 each | 1 | 1 | $15.00 | estimate | B0362 |
@@ -483,8 +483,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | C6 | gland | HUMMEL HSK-K cable gland M16 x 1.5, polyamide, black, IP68, clamping 5-10 mm (the 4 mm TC and 4.5 mm fan cables need its reducing insert) [substitute: AutomationDirect BMSPX-21-W (Bimed BMSP), Hummel HSK-K itself not on AutomationDirect] | AutomationDirect | BMSPX-21-W | 6 each | 6 | 5 | $7.50 | CAD | B0384 |
 | C6 | gland | HUMMEL HSK-K cable gland M20 x 1.5, polyamide, black, IP68, clamping 6-12 mm [substitute: AutomationDirect BM-ENX-22-W (Bimed BM-EN), Equivalent-spec Bimed gland] | AutomationDirect | BM-ENX-22-W | 7 each | 7 | 6 | $6.30 | CAD | B0382 |
 | C6 | gland | HUMMEL HSK-K cable gland M25 x 1.5, polyamide, black, IP68, clamping 11-17 mm [substitute: AutomationDirect BM-ENX-23-W (Bimed BM-EN), Equivalent-spec Bimed gland] | AutomationDirect | BM-ENX-23-W | 1 each | 1 | 1 | $1.15 | CAD | B0383 |
-| C6 | label | Terminal marking tags, numbered 1-100, 5 of each (DINnector) | AutomationDirect | DN-LA100 | 1 each | 1 | 1 | $66.00 | estimate | B0386 |
-| C6 | label | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG |  |  | 1 each | 1 | 1 | $25.00 | estimate | B0385 |
+| C6 | label | Terminal marking tags, numbered 1-100, 5 of each (DINnector) | AutomationDirect | DN-LA100 | 1 each | 1 | 1 | $66.00 | estimate | B0385 |
+| C6 | label | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG [substitute: AutomationDirect PLD-CAS-WT-1 (Partex), Not printable and not sleeves: preprinted number tape for the Partex dispenser] | AutomationDirect | PLD-CAS-WT-1 | 1 each | 1 | 1 | $29.00 | estimate | B0386 |
 | H2c | made part (outside) | LRS-350 shelf (#408): 0.080 in. 5052-H32, 195 x 155.5 mm flat with eight 4.5 mm holes, one 90 deg bend (cut and bent from fast-track/cad/out/H2c-shelf.dxf) | SendCutSend |  | 0 each | 1 | 0 | $0.00 | CAD | B0387 |
 | H2b H5 | other | Crydom HS201DR DIN-rail heat sink for one panel-mount SSR, 2.0 C/W |  | HS201DR | 2 each | 1 | 2 | $60.00 | CAD | B0388 |
 | C6 | other | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | MSC Industrial Supply | C1LG6 | 1.911 m | 1.911 | 1.911 | $5.49 | CAD | B0389 |
@@ -529,7 +529,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Safety chain
 
-25 lines, $1,125 in FT-1.
+25 lines, $1,123 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -537,7 +537,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | S1 | cable | Control cable, 4 x 20 AWG (0.5 mm2) + overall shield (the G9SE's outputs to the laser's INTERLOCK), by the foot [substitute: AutomationDirect A3092004-1 (LUTZE Silflex), Shielded, 4 conductors INCLUDING green/yellow ground, 20 AWG] | AutomationDirect | A3092004-1 | 6 ft | 6 | 6 | $11.34 | CAD | B0423 |
 | S1 | cable | Control cable, 5 x 20 AWG (0.5 mm2), PVC jacket (the stack light), by the foot [substitute: AutomationDirect H62023-1 (Helukabel TrayControl 600), 5 conductors incl. green/yellow ground, 20 AWG, PVC jacket, unshielded] | AutomationDirect | H62023-1 | 5 ft | 5 | 5 | $5.95 | CAD | B0424 |
 | S1 | enclosure | IDEC FB3W-413Z control box, 3 holes for 22 mm operators, IP66 (the interlock station) | Digi-Key | FB3W-413Z | 1 each | 1 | 1 | $49.10 | CAD | B0426 |
-| S1 | label | Emergency stop legend plate, yellow, for a 22 mm E-stop (behind the station's mushroom) |  |  | 1 each | 1 | 1 | $6.00 | CAD | B0427 |
+| S1 | label | Emergency stop legend plate, yellow, for a 22 mm E-stop (behind the station's mushroom) | AutomationDirect | ECX1651 | 1 each | 1 | 1 | $3.25 | CAD | B0427 |
 | S5 | made part (outside) | Key L-bracket, 3 mm aluminum, 30 wide (ef_safety.key_bracket), for the lid or door key | SendCutSend |  | 1 each | 1 | 1 | $15.00 | CAD | B0428 |
 | S1 | made part (outside) | Stack-light plate, 3 mm 6061 aluminum, 85 x 50 mm: 3 stud holes Ø4, a Ø12 cable hole and a Ø6.6 hole for the screw into the post | SendCutSend |  | 1 each | 1 | 1 | $15.00 | CAD | B0429 |
 | S5 | nut | Nylon-insert lock nut M4 x 0.7, 18-8 stainless | Bolt Depot | 4793 | 2 each | 2 | 0 | $0.16 | CAD | B0094 |
@@ -630,7 +630,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Lab safety equipment
 
-32 lines, $12,383 in FT-1.
+32 lines, $12,354 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -644,7 +644,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | S19 | label | Sign: For Use On Combustible Metals Only (for the Met-L-X pail) | Safety Emporium | 09449 | 1 each | 1 | 1 | $21.00 | estimate | B0505 |
 | S24 | label | WARNING HOT SURFACE labels, pack of 5 (SafetySign.com J6100-DF) | SafetySign.com | J6100-DF | 1 each | 1 | 1 | $20.03 | estimate | B0506 |
 | P1 | major | Inert glovebox for powder loading, Cleatech 2100-2-E | Cleatech | 2100-2-E | 1 each | 1 | 1 | $2,730 | estimate | B0508 |
-| S11 | other | Two-pocket acrylic wall holder for letter sheets (SOP, service procedure, authorized users) |  |  | 1 each | 1 | 1 | $40.00 | estimate | B0509 |
+| S11 | other | Two-pocket acrylic wall holder for letter sheets (SOP, service procedure, authorized users) [substitute: Uline S-19918, Clear acrylic single-sheet wall holder] | Uline | S-19918 | 1 each | 1 | 1 | $10.75 | estimate | B0509 |
 | S15 | ppe | Flame-resistant lab coat, Bulwark KNL2, Nomex IIIA, royal blue (size per person) | Global Industrial | KNL2RBRGL | 2 each | 2 | 2 | $260 | estimate | B0510 |
 | S13 | ppe | Half-facepiece respirator, 3M 6502QL, medium (size at the fit test) | Uline | H-9542 | 2 each | 2 | 2 | $86.00 | estimate | B0512 |
 | S24 | ppe | Heat-resistant gloves, Showa 8814 Charguard, to 500 F, large (pair) | Uline | S-13387L | 2 pair | 2 | 2 | $36.00 | estimate | B0513 |
@@ -669,7 +669,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Raw stock for made parts
 
-34 lines, $1,257 in FT-1.
+34 lines, $1,241 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -703,7 +703,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | Speedy Metals | p-2507 | 2 in | 2 | 2 | $22.70 | CAD | B0560 |
 | B5 | raw stock | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide) | Speedy Metals | p-3947 (12 in.) | 1 each | 1 | 1 | $9.57 | estimate | B0561 |
 | B7 | raw stock | A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide) | Speedy Metals | p-3961 (12 in.) | 1 each | 1 | 1 | $21.60 | estimate | B0562 |
-| none | raw stock | Bambu Lab PC filament, 1.75 mm, 1 kg with spool | Bambu Lab |  | 1 each | 1 | 1 | $39.99 | estimate | B0532 |
+| none | raw stock | Bambu Lab PC filament, 1.75 mm, 1 kg with spool | Bambu Lab | PC filament (color variant not chosen; no SKU shown) | 1 each | 1 | 1 | $23.99 | estimate | B0532 |
 | F1t | raw stock | PEEK sheet, unfilled (virgin), extruded, 2 x 150 x 150 mm | BeePlastic |  | 1 each | 0 | 0 | $50.87 | CAD | B0533 |
 | F1t | raw stock | Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in. | Motion | 11743702 | 1 each | 0 | 0 | $15.40 | CAD | B0537 |
 | F1t | raw stock | Woven wire cloth, T304 stainless, 12 x 12 mesh, 0.023 in. wire, 12 x 12 in. piece (sheared) | Alcobra Metals | 12 Mesh x .023 Wire T304 Stainless Woven, 12 x 12 in. | 1 each | 0 | 0 | $41.90 | CAD | B0531 |

@@ -9,9 +9,9 @@
 | pieces with spares | 2,236 | 2,039 | 2,219 |
 | parts bought by length (extrusion, tube, wire, stock) | 61 | 53 | 60 |
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
-| **cost, shop route** | **$72,084** | $55,748 | $78,797 |
-| cost, outside route | $65,487 | $52,182 | $73,182 |
-| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,575 | | |
+| **cost, shop route** | **$72,047** | $55,712 | $78,794 |
+| cost, outside route | $65,434 | $52,130 | $73,163 |
+| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,523 | | |
 | parts.csv, low-high | $48,305-$77,851 | $34,814-$57,538 | $54,630-$82,069 |
 
 On the outside route FT-1 has 469 unique parts and 1,984 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
@@ -63,46 +63,53 @@ Built for [the request on PR 294](https://github.com/vertical-cloud-lab/digital-
 
 | FT-1 parts | rows | cost |
 |---|---|---|
-| counted from the CAD entirely | 303 | $38,266 |
+| counted from the CAD entirely | 303 | $38,243 |
 | partly from the CAD (a drawn count plus undrawn extras) | 13 | $714 |
-| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,777 |
+| estimated (safety items, consumables, undrawn hardware, the cooling loop) | 130 | $19,763 |
 | services and charges (shop time, EDM, 80/20 cuts and taps) | | $13,328 |
 
 Every estimated line says how it was counted in `count_basis`. Of the 183 empty holes the every-step video found in our made parts, the screws for 110 are counted (most from fab's hole tables, since the model doesn't draw them); the other 73 take no screw or are flagged ([`gaps.md`](gaps.md)).
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 665 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 765 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
-| boltdepot.com | 174 | 174 |
-| automationdirect.com | 126 | 98 |
-| mscdirect.com | 106 | 106 |
+| boltdepot.com | 185 | 185 |
+| automationdirect.com | 156 | 127 |
+| mscdirect.com | 129 | 129 |
 | speedymetals.com | 84 | 45 |
 | digikey.com | 29 | 13 |
 | 8020.net | 20 | 18 |
+| uline.com | 16 | 16 |
 | thorlabs.com | 11 | 10 |
-| zoro.com | 9 | 0 |
+| zoro.com | 10 | 0 |
 | pishop.us | 9 | 7 |
 | idealvac.com | 8 | 8 |
 | brennaninc.com | 7 | 7 |
 | (refused: not on the allowed list) | 6 | 0 |
 | idec.com | 6 | 0 |
+| woodcraft.com | 6 | 6 |
 | swagelok.com | 5 | 0 |
-| uline.com | 5 | 5 |
+| bambulab.com | 5 | 4 |
 | winford.com | 5 | 3 |
 | trcelectronics.com | 4 | 3 |
+| solutionsdirectonline.com | 4 | 1 |
 | escooptics.com | 4 | 1 |
 | machinevisiondirect.com | 3 | 1 |
-| solutionsdirectonline.com | 3 | 1 |
-| bambulab.com | 3 | 2 |
+| tameson.com | 3 | 3 |
+| gemssensors.com | 3 | 2 |
 | safetysign.com | 3 | 2 |
 | beeplastic.com | 3 | 2 |
-| tameson.com | 2 | 2 |
+| strongtie.com | 3 | 0 |
+| fastenal.com | 3 | 3 |
+| ampcosafetytools.com | 3 | 0 |
+| homedepot.com | 2 | 0 |
 | omega.com | 2 | 0 |
 | grainger.com | 2 | 0 |
-| gemssensors.com | 2 | 2 |
+| harting.com | 2 | 0 |
+| sustainablesupply.com | 2 | 1 |
 | waveshare.com | 2 | 2 |
 | mcmaster.com | 1 | 0 |
 | safetyemporium.com | 1 | 1 |
@@ -112,7 +119,6 @@ Part numbers and prices come from the repo first (parts.csv and its notes, `cad/
 | mouser.com | 1 | 0 |
 | onlinemetals.com | 1 | 0 |
 | galco.com | 1 | 0 |
-| homedepot.com | 1 | 0 |
 | cleatech.com | 1 | 1 |
 | airgas.com | 1 | 0 |
 | teyuchiller.com | 1 | 0 |
@@ -120,15 +126,14 @@ Part numbers and prices come from the repo first (parts.csv and its notes, `cad/
 | alliedelec.com | 1 | 0 |
 | newark.com | 1 | 0 |
 | harrisproductsgroup.com | 1 | 0 |
-| harting.com | 1 | 0 |
 | crydom.com | 1 | 0 |
 | labfacility.com | 1 | 0 |
 | partssource.com | 1 | 0 |
-| sustainablesupply.com | 1 | 0 |
-| strongtie.com | 1 | 0 |
+| dwyeromega.com | 1 | 0 |
+| hummel.com | 1 | 0 |
 
 - **Blocked:** albanycountyfasteners.com, digikey.com, galco.com, mcmaster.com, mouser.com, newark.com, wolfautomation.com answered the rig with a block page or a bot check. Each was recorded once and not retried. **McMaster-Carr** was blocked from the first read, so new McMaster part numbers could not be priced; McMaster parts the repo had already read keep those prices and dates. New screws, nuts and washers come from **Bolt Depot**, whose product pages carry exact product numbers and each, bag and bulk prices.
-- **Gaps:** 95 of FT-1's 446 parts carry an estimated price ($4,000 of the $59,000 spent on parts; shop time, services and charges are the other $13,500); 67 have no exact part number yet ($2,500: 6 connector, 5 valve, 5 consumable, 4 made part (outside), 4 screw, 4 sensor), and 107 have no link. Each says why in `notes`. Made parts carry their piece ID (and Xometry quote number, where there is one) as the part number, and link to their drawing in `fab/drawings/`.
+- **Gaps:** 86 of FT-1's 446 parts carry an estimated price ($3,500 of the $58,500 spent on parts; shop time, services and charges are the other $13,500); 61 have no exact part number yet ($2,500: 6 connector, 5 valve, 5 consumable, 4 made part (outside), 4 screw, 4 sensor), and 98 have no link. Each says why in `notes`. Made parts carry their piece ID (and Xometry quote number, where there is one) as the part number, and link to their drawing in `fab/drawings/`.
 
 ## Reconciliation with parts.csv
 
@@ -136,7 +141,7 @@ Every parts.csv row with a quantity maps to the BOM lines that replace it ([`rec
 
 | | parts.csv FT-1 | BOM FT-1, shop route | BOM FT-1, outside route |
 |---|---|---|---|
-| total | $48,305-$77,851 | $72,084 | $65,487 |
+| total | $48,305-$77,851 | $72,047 | $65,434 |
 
 Largest differences against parts.csv's midpoint (FT-1, shop route):
 
@@ -146,7 +151,7 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | $350-$600 | $2,168 | +$1,693 |
 | S20 | Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA | $0.00-$3,190 | $3,190 | +$1,595 |
 | P1 | Inert glovebox for powder loading (if the lab has none free) | $0.00-$2,730 | $2,730 | +$1,365 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its ba | $1,000-$1,500 | $2,374 | +$1,124 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its ba | $1,000-$1,500 | $2,378 | +$1,128 |
 | H2b | Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Me | $538-$768 | $1,172 | +$519 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | $0.00-$1,000 | $1,010 | +$510 |
 | MON1 | Layer camera: Raspberry Pi HQ Camera (IMX477), 16 mm C-mount lens, Tho | $320-$340 | $819 | +$489 |
@@ -157,7 +162,7 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 **Priced in parts.csv, not in the BOM:** H4b (Four more ceramic standoffs under the T3 block: a second 5/16 in. x 6 in. glass-).
 
-**In the BOM, not priced in parts.csv:** L10w: $3,472 shop route, $3,472 outside route; build consumables: $398 shop route, $423 outside route; made parts, ordered finished: $129 shop route, $7,845 outside route.
+**In the BOM, not priced in parts.csv:** L10w: $3,472 shop route, $3,472 outside route; build consumables: $398 shop route, $407 outside route; made parts, ordered finished: $129 shop route, $7,845 outside route.
 
 ## The order rows
 
@@ -165,18 +170,18 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 
 | section | rows | cost |
 |---|---|---|
-| A bought parts | 404 | $57,300 |
+| A bought parts | 404 | $57,264 |
 | B made pieces bought outside | 41 | $2,990 |
-| C stock for pieces made here | 30 | $1,023 |
+| C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
-| **total** | **477** | **$71,575** |
+| **total** | **477** | **$71,523** |
 
 | order list group | rows | cost |
 |---|---|---|
-| now | 116 | $25,533 |
-| soon | 252 | $18,817 |
+| now | 116 | $25,519 |
+| soon | 252 | $18,794 |
 | wait | 100 | $17,326 |
-| not on the order list | 8 | $438 |
+| not on the order list | 8 | $422 |
 | shop time (not an order) | 1 | $9,461 |
 
 Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of bench work on the bought ones, at $65/h) instead of parts.csv's F2b + F2d ($12,379), which assume every piece is made here. Stock rows that only serve pieces bought outside drop out.
@@ -193,12 +198,12 @@ Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of 
 - **The order rows:** [`order-rows.md`](order-rows.md), 477 rows following PR 466's shop plan and order list, checked against the order list's 100 rows.
 - **The every-step video's gaps (PR 477, chapter 3):** all 183 empty holes resolved one by one, and its 51 gaps answered ([`gaps.md`](gaps.md)). 4 screws were lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all 493 screws by thread size.
 - **An independent recount** of 94 sampled rows agreed on 87; the rest were fixed or explained ([`out/recount.md`](out/recount.md)).
-- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 34 exact parts and 17 substitutes found for the 152 rows that still lacked a part number or link, folded into 56 lines (16 marked `[substitute: ...]` in their description).
+- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 42 exact parts and 21 substitutes found for the 152 rows that still lacked a part number or link, folded into 66 lines (19 marked `[substitute: ...]` in their description).
 - **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the laser from the building's water: the cooling loop's 34 bought lines replace the chiller.
 
 ## Not done
 
-- **Part numbers:** 67 of FT-1's parts still have no exact part number ($2,500) and 107 no link; 95 carry an estimated price ($4,000). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, AutomationDirect or MSC where those sell the same part.
+- **Part numbers:** 61 of FT-1's parts still have no exact part number ($2,500) and 98 no link; 86 carry an estimated price ($3,500). McMaster-Carr, Digi-Key, Mouser, Galco and Newark block the lab Pi's browser, so their parts keep the prices the repo already had, and new ones from them went to Bolt Depot, AutomationDirect or MSC where those sell the same part.
 - **Torque values** for the joints the video shows as snug: [`gaps.md`](gaps.md) has every screw by thread size and where torque matters most, but no values are set.
 - **Design questions flagged, not changed in the CAD:** MK-22a's 4 cage-rod holes; MK-04 hole D's set screw stops short of the rod; the B5 plate lacks 2 M6 taps and the B9 plate its taps; the reel disc's DXF lacks its holes; the cube-to-plate joint; banjo-bolt access; the E7 fan bracket's feet on the argon-tight wall; MK-10c/d's M3 taps against the interlock switch's M4 screws; and MK-01 hole F, drawn for #10 studs where the model has 3/8-16.
 - **Substitutes to confirm before ordering:** a cup-point set screw for MK-25's dog point, 20 AWG ferrules on the 22 AWG signal wires, Bimed glands for Hummel's, and AutomationDirect's control cables (conductor counts include the ground).

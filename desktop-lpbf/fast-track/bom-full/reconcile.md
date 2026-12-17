@@ -14,14 +14,14 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser | 1.0 | $50.00-$150 | $151 | $151 | $51.30 | 7 | 7 |
 | L8 | Chamber window: 50.8 mm fused silica, 1064 nm V-coat, plus two cover slides | 0.0 | - | $0.00 | $0.00 | $0.00 | 2 | 2 |
 | L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, λ/10, plus two Ø4 in. x 1 mm fused-sil | 1.0 | $1,041-$1,150 | $1,150 | $1,150 | $54.51 | 2 | 2 |
-| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spac | 1.0 | $526-$676 | $820 | $820 | $219 | 13 | 10 |
+| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spac | 1.0 | $526-$676 | $822 | $822 | $221 | 13 | 10 |
 | L12 | Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser, cushioned loop clamps on the  | 1.0 | $150-$250 | $280 | $280 | $80.34 | 13 | 12 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | 1.0 | $0.00-$1,000 | $1,010 | $1,010 | $510 | 1 | 1 |
-| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer) | 1.0 | $100-$140 | $194 | $194 | $73.73 | 5 | 4 |
-| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16 | 1.0 | $815-$965 | $531 | $531 | -$359 | 6 | 6 |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer) | 1.0 | $100-$140 | $183 | $183 | $62.61 | 5 | 4 |
+| C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16 | 1.0 | $815-$965 | $532 | $532 | -$358 | 6 | 6 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor) | 2.0 | $33.22-$33.22 | $200 | $200 | $167 | 2 | 2 |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 to 12 V DI | 1.0 | $212-$356 | $252 | $252 | -$32.26 | 3 | 3 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,374 | $2,374 | $1,124 | 47 | 21 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,378 | $2,378 | $1,128 | 47 | 21 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $182 | $169 | -$68.09 | 9 | 5 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extension cable  | 1.0 | $45.00-$90.00 | $53.04 | $53.04 | -$14.46 | 2 | 2 |
 | M1c | Recoater stage: 101.6 mm, integrated controller, 104 mm/s, 25 N | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
@@ -30,7 +30,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | 1.0 | $3,025-$3,025 | $3,028 | $3,028 | $3.30 | 2 | 2 |
 | M3 | Moving hopper and blade: bent 304 sheet hopper (MK-08a/b, MK-28a/b, 4 x 3/32 in. blind rivets), silicone-cord blade in i | 1.0 | $80.00-$200 | $156 | $156 | $16.42 | 9 | 9 |
 | M4 | FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4 in. ground flat stock, with shims | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
-| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the door's front | 1.0 | $694-$1,000 | $734 | $734 | -$113 | 2 | 2 |
+| E1 | 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the door's front | 1.0 | $694-$1,000 | $722 | $722 | -$125 | 2 | 2 |
 | E2 | Vacuum chamber: 12 in aluminium cube frame, five 12 x 12 in blank plates (the top plate is ours, MK-13), two door hinges | 0.0 | - | $0.00 | $0.00 | $0.00 | 5 | 5 |
 | E3 | Pump-purge kit: rotary-vane pump, KF-25 valve, hoses, clamps, Pirani gauge | 0.0 | - | $0.00 | $0.00 | $0.00 | 14 | 14 |
 | E5 | Cube feedthroughs: 2 x KF-25 multi-pin electrical (heaters, thermocouples, the recoater stage's M8 data and power), KF-2 | 0.0 | - | $0.00 | $0.00 | $0.00 | 9 | 9 |
@@ -58,7 +58,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | G10b | Gas-cylinder process stand, 2 cylinders, 11-gauge steel, control panel on top (the cylinders strapped to its bracket; FT | 1.0 | $522-$522 | $522 | $522 | $0.00 | 1 | 1 |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters: welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female nuts both ends,  | 1.0 | $38.58-$46.58 | $42.58 | $42.58 | $0.00 | 3 | 3 |
 | G10d | FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with the 78595 | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
-| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri | 1.0 | $1,000-$1,000 | $948 | $948 | -$51.83 | 13 | 12 |
+| S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri | 1.0 | $1,000-$1,000 | $945 | $945 | -$54.58 | 13 | 12 |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube | 2.0 | $222-$222 | $239 | $239 | $17.72 | 10 | 10 |
 | F1 | 6061 deck plate, well block, plates, rod tube, seals, fasteners | 1.0 | $350-$600 | $2,168 | $1,245 | $1,693 | 85 | 63 |
 | F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.), ~7 substrates (1/4 x 2-1/2 x 36 in.),  | 1.0 | $421-$600 | $119 | $57.30 | -$391 | 6 | 1 |
@@ -77,7 +77,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $217 | $207 | $26.68 | 19 | 16 |
 | B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base hole | 1.0 | $100-$140 | $99.92 | $99.92 | -$20.08 | 4 | 3 |
 | B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $65.66 | $44.06 | -$49.34 | 6 | 4 |
-| B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24 | 1.0 | $15.00-$35.00 | $29.98 | $29.98 | $4.98 | 2 | 2 |
+| B8 | Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24 | 1.0 | $15.00-$35.00 | $31.98 | $31.98 | $6.98 | 2 | 2 |
 | B9 | Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back upright's corne | 1.0 | $200-$340 | $110 | $110 | -$160 | 9 | 9 |
 | B10 | Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each support post, each with 2 M8 x 16 SHCS, washer | 1.0 | $218-$218 | $136 | $136 | -$81.69 | 1 | 1 |
 
@@ -89,13 +89,13 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | L11 | Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input) | 1.0 | $40.00-$80.00 | $60.00 | $60.00 | $0.00 | 1 | 0 |
 | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig through it | 1.0 | $0.00-$791 | $791 | $791 | $396 | 1 | 0 |
 | G9 | Purge diffuser low on one wall and a vent with a ball valve through the top of the door (2 bulkheads) | 1.0 | $80.00-$190 | $188 | $188 | $52.82 | 3 | 0 |
-| E6 | Door hold-down and relief: two toggle clamps on the box's front wall near the door's front corners (if the delivered doo | 1.0 | $60.00-$200 | $160 | $160 | $30.00 | 2 | 0 |
+| E6 | Door hold-down and relief: two toggle clamps on the box's front wall near the door's front corners (if the delivered doo | 1.0 | $60.00-$200 | $138 | $138 | $7.98 | 2 | 0 |
 | S2 | Laser safety glasses, Universal frame (fits over prescription glasses): OD 7+ and EN 207 D LB6 at >950-1080 nm, 59 % VLT | 3.0 | $652-$652 | $652 | $652 | $0.00 | 1 | 0 |
 | S3 | Class D extinguisher | 1.0 | $920-$920 | $920 | $920 | $0.00 | 1 | 0 |
 | S4 | Room O2-deficiency monitor | 1.0 | $663-$1,275 | $554 | $554 | -$416 | 1 | 0 |
 | S6 | Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tube and window ring | 1.0 | $32.44-$32.44 | $32.72 | $32.72 | $0.28 | 2 | 0 |
 | S10 | NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system with an embedded Class 4 laser; service  | 1.0 | $29.92-$29.92 | $29.92 | $29.92 | $0.00 | 1 | 0 |
-| S11 | Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, by the NOTICE sign | 1.0 | $20.00-$60.00 | $40.00 | $40.00 | $0.00 | 1 | 0 |
+| S11 | Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, by the NOTICE sign | 1.0 | $20.00-$60.00 | $43.00 | $43.00 | $3.00 | 1 | 0 |
 | S13 | Half-facepiece respirator, 3M 6502QL (medium; size at the fit test) | 2.0 | $86.00-$86.00 | $86.00 | $86.00 | $0.00 | 1 | 0 |
 | S14 | P100 particulate filters, 3M 2091, 2 per pack | 3.0 | $45.00-$45.00 | $45.00 | $45.00 | $0.00 | 1 | 0 |
 | S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic) | 2.0 | $260-$260 | $260 | $260 | $0.00 | 1 | 0 |
@@ -130,6 +130,6 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | id | parts.csv item | qty | parts.csv FT-1 | BOM shop | BOM outside | BOM - midpoint | lines | from model |
 |---|---|---|---|---|---|---|---|---|
 | L10w | BOM lines with no parts.csv row of that id | 0 | - | $3,472 | $3,472 | $3,472 | 34 | 0 |
-| build consumables | BOM lines with no parts.csv row of that id | 0 | - | $398 | $423 | $398 | 8 | 0 |
+| build consumables | BOM lines with no parts.csv row of that id | 0 | - | $398 | $407 | $398 | 8 | 0 |
 | made parts, ordered finished | BOM lines with no parts.csv row of that id | 0 | - | $129 | $7,845 | $129 | 75 | 75 |
 
