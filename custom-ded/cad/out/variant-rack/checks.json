@@ -1,7 +1,7 @@
 {
- "utc": "2026-12-17 02:21",
+ "utc": "2026-12-17 05:03",
  "clash": {
-  "pairs_intersected": 331,
+  "pairs_intersected": 400,
   "summary": [
    {
     "state": 1,
@@ -29,21 +29,21 @@
    },
    {
     "state": 5,
-    "parts": 51,
+    "parts": 85,
     "clashes": 0,
-    "contacts": 67
+    "contacts": 78
    },
    {
     "state": 6,
-    "parts": 66,
+    "parts": 115,
     "clashes": 0,
-    "contacts": 82
+    "contacts": 93
    },
    {
     "state": 7,
-    "parts": 83,
+    "parts": 132,
     "clashes": 0,
-    "contacts": 116
+    "contacts": 127
    },
    {
     "state": 8,
@@ -432,29 +432,22 @@
     "touching": 44
    },
    "5": {
-    "parts": 51,
+    "parts": 85,
     "clashes": [],
     "contacts": [
      {
-      "a": "Frame posts (4)",
-      "b": "Feeder shelf (side bracket)",
+      "a": "Frame rails",
+      "b": "Y mixer bracket (on the right top rail)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "shelf bolted to the frame"
+      "why": "bracket bolted to the right top rail"
      },
      {
       "a": "Frame rails",
-      "b": "Feeder shelf (side bracket)",
+      "b": "Main powder hose clamp (on the right top rail)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "shelf bolted to the frame"
-     },
-     {
-      "a": "Chamber roof plate (6 mm steel)",
-      "b": "Feeder shelf (side bracket)",
-      "volume_mm3": 0.0,
-      "state": 5,
-      "why": "shelf bracket at the plate edge"
+      "why": "clamp bolted on the right top rail"
      },
      {
       "a": "Powder inlet barbs (4)",
@@ -500,65 +493,149 @@
      },
      {
       "a": "Plate gland elbow (powder)",
-      "b": "Main powder hose (mixer to head)",
-      "volume_mm3": 0.02,
+      "b": "Main powder hose (mixer to head, antistatic 6 x 4)",
+      "volume_mm3": 0.06,
       "state": 5,
       "why": "hose on the gland's elbow"
      },
      {
-      "a": "Feeder shelf (side bracket)",
-      "b": "Powder feeder 1 (disc, Ar carrier)",
-      "volume_mm3": 0.0,
+      "a": "Powder feeder 1: disc housing and 3 L hopper (NTO class proxy)",
+      "b": "Powder feeder 1: powder outlet fitting",
+      "volume_mm3": 325.53,
       "state": 5,
-      "why": "feeder on the shelf"
+      "why": "outlet fitting threaded into the neck"
      },
      {
-      "a": "Feeder shelf (side bracket)",
-      "b": "Powder feeder 2 (disc, Ar carrier)",
+      "a": "Powder feeder 1: powder outlet fitting",
+      "b": "Powder feeder 1 hose to the mixer (antistatic 6 x 4 PU)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "feeder on the shelf"
+      "why": "hose in the feeder's outlet fitting"
      },
      {
-      "a": "Powder feeder 1 (disc, Ar carrier)",
-      "b": "Feeder 1 outlet hose",
+      "a": "Powder feeder 2: disc housing and 3 L hopper (NTO class proxy)",
+      "b": "Powder feeder 2: powder outlet fitting",
+      "volume_mm3": 325.52,
+      "state": 5,
+      "why": "outlet fitting threaded into the neck"
+     },
+     {
+      "a": "Powder feeder 2: powder outlet fitting",
+      "b": "Powder feeder 2 hose to the mixer (antistatic 6 x 4 PU)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "hose on the feeder outlet"
+      "why": "hose in the feeder's outlet fitting"
      },
      {
-      "a": "Feeder 1 outlet hose",
-      "b": "Y mixer",
+      "a": "Weighing feeder: pickup tube (6 x 4 stainless)",
+      "b": "Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "hose on the mixer inlet"
+      "why": "tube in its fitting"
      },
      {
-      "a": "Powder feeder 2 (disc, Ar carrier)",
-      "b": "Feeder 2 outlet hose",
+      "a": "Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in)",
+      "b": "Weighing feeder: powder loop (antistatic 6 x 4 PU)",
+      "volume_mm3": 2.05,
+      "state": 5,
+      "why": "tube in its fitting"
+     },
+     {
+      "a": "Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in)",
+      "b": "Weighing feeder: carrier-gas loop (6 x 4 PU)",
+      "volume_mm3": 0.86,
+      "state": 5,
+      "why": "tube in its fitting"
+     },
+     {
+      "a": "Weighing feeder: powder loop (antistatic 6 x 4 PU)",
+      "b": "Weighing feeder: P-clips (2)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "hose on the feeder outlet"
+      "why": "hose in its clip"
      },
      {
-      "a": "Feeder 2 outlet hose",
-      "b": "Y mixer",
+      "a": "Weighing feeder: powder loop (antistatic 6 x 4 PU)",
+      "b": "Weighing feeder hose to the mixer (antistatic 6 x 4 PU)",
       "volume_mm3": 0.0,
       "state": 5,
-      "why": "hose on the mixer inlet"
+      "why": "one hose: the loop continues past the clip"
      },
      {
-      "a": "Y mixer",
-      "b": "Main powder hose (mixer to head)",
-      "volume_mm3": 0.02,
+      "a": "Weighing feeder: carrier-gas loop (6 x 4 PU)",
+      "b": "Weighing feeder: P-clips (2)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its clip"
+     },
+     {
+      "a": "Weighing feeder: P-clips (2)",
+      "b": "Weighing feeder hose to the mixer (antistatic 6 x 4 PU)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its clip"
+     },
+     {
+      "a": "Powder feeder 1 hose to the mixer (antistatic 6 x 4 PU)",
+      "b": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its mixer fitting"
+     },
+     {
+      "a": "Powder feeder 2 hose to the mixer (antistatic 6 x 4 PU)",
+      "b": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its mixer fitting"
+     },
+     {
+      "a": "Weighing feeder hose to the mixer (antistatic 6 x 4 PU)",
+      "b": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its mixer fitting"
+     },
+     {
+      "a": "Y mixer (5 into 1, machined aluminum)",
+      "b": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "fittings threaded into the body"
+     },
+     {
+      "a": "Y mixer (5 into 1, machined aluminum)",
+      "b": "Y mixer bracket (on the right top rail)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "mixer on its bracket"
+     },
+     {
+      "a": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+      "b": "Main powder hose (mixer to head, antistatic 6 x 4)",
+      "volume_mm3": 0.0,
       "state": 5,
       "why": "hose on the mixer outlet"
+     },
+     {
+      "a": "Y mixer bracket (on the right top rail)",
+      "b": "Main powder hose (mixer to head, antistatic 6 x 4)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose on the mixer outlet"
+     },
+     {
+      "a": "Main powder hose clamp (on the right top rail)",
+      "b": "Main powder hose (mixer to head, antistatic 6 x 4)",
+      "volume_mm3": 0.0,
+      "state": 5,
+      "why": "hose in its clamp"
      }
     ],
-    "touching": 26
+    "touching": 66
    },
    "6": {
-    "parts": 66,
+    "parts": 115,
     "clashes": [],
     "contacts": [
      {
@@ -591,7 +668,7 @@
      },
      {
       "a": "Frame rails",
-      "b": "Gas panel (outside right side)",
+      "b": "Gas panel: standoffs (4, M6, 40 mm)",
       "volume_mm3": 0.0,
       "state": 6,
       "why": "panel bolted to the frame"
@@ -667,10 +744,10 @@
       "why": "fiber leaves the laser's front panel"
      }
     ],
-    "touching": 52
+    "touching": 70
    },
    "7": {
-    "parts": 83,
+    "parts": 132,
     "clashes": [],
     "contacts": [
      {
@@ -786,14 +863,14 @@
       "why": "hood fixed to the column"
      },
      {
-      "a": "Main powder hose (mixer to head)",
+      "a": "Main powder hose (mixer to head, antistatic 6 x 4)",
       "b": "Hood over Z tower and fiber loop (1.5 mm)",
       "volume_mm3": 0.0,
       "state": 7,
       "why": "hose passes the hood's brush slot"
      },
      {
-      "a": "Gas panel (outside right side)",
+      "a": "Gas panel: standoffs (4, M6, 40 mm)",
       "b": "Lower-bay side and back skins",
       "volume_mm3": 0.0,
       "state": 7,
@@ -922,7 +999,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 3.1
+  "seconds": 5.0
  },
  "motion": {
   "head_vs_static": [
@@ -963,6 +1040,12 @@
     "at_z": 10
    },
    {
+    "moving": "Main powder hose (mixer to head, antistatic 6 x 4)",
+    "static": "Frame rails",
+    "min_mm": 14.1,
+    "at_z": 0
+   },
+   {
     "moving": "Z arm (25 mm aluminum)",
     "static": "Z ballscrew module (200 mm stroke)",
     "min_mm": 15.0,
@@ -987,22 +1070,22 @@
     "at_z": 110
    },
    {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Bellows seat collar (sunk 80 mm)",
-    "min_mm": 24.9,
-    "at_z": 0
-   },
-   {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Chamber roof plate (6 mm steel)",
-    "min_mm": 25.1,
-    "at_z": 0
-   },
-   {
     "moving": "Powder hoses, ring to jets (4)",
     "static": "Bellows lower flange",
     "min_mm": 26.9,
     "at_z": 110
+   },
+   {
+    "moving": "Main powder hose (mixer to head, antistatic 6 x 4)",
+    "static": "Bellows seat collar (sunk 80 mm)",
+    "min_mm": 28.2,
+    "at_z": 0
+   },
+   {
+    "moving": "Main powder hose (mixer to head, antistatic 6 x 4)",
+    "static": "Chamber roof plate (6 mm steel)",
+    "min_mm": 28.7,
+    "at_z": 0
    },
    {
     "moving": "Z arm (25 mm aluminum)",
@@ -1059,22 +1142,16 @@
     "at_z": 0
    },
    {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Frame rails",
-    "min_mm": 43.1,
-    "at_z": 200
-   },
-   {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Feeder 1 outlet hose",
-    "min_mm": 43.1,
+    "moving": "Bellows top flange / head clamp plate",
+    "static": "Hood over Z tower and fiber loop (1.5 mm)",
+    "min_mm": 43.5,
     "at_z": 0
    },
    {
-    "moving": "Main powder hose (mixer to head)",
-    "static": "Feeder 2 outlet hose",
-    "min_mm": 43.1,
-    "at_z": 0
+    "moving": "Protective window cartridge",
+    "static": "Bellows lower flange",
+    "min_mm": 43.6,
+    "at_z": 110
    }
   ],
   "head_vs_static_contacts": [],
@@ -1444,7 +1521,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 32.3
+  "seconds": 59.0
  },
  "bend": {
   "fiber": [
@@ -1517,47 +1594,47 @@
   "hose": [
    {
     "z": 0,
-    "min_radius_mm": 476.6,
+    "min_radius_mm": 110.0,
     "at": [
-     864.0,
+     1109.0,
      425.0,
-     1526.0
+     1522.0
     ]
    },
    {
     "z": 50,
-    "min_radius_mm": 5354.8,
+    "min_radius_mm": 110.0,
     "at": [
-     860.0,
+     1109.0,
      425.0,
-     1530.0
+     1522.0
     ]
    },
    {
     "z": 100,
-    "min_radius_mm": 409.3,
+    "min_radius_mm": 110.0,
     "at": [
-     866.0,
+     1109.0,
      425.0,
-     1534.0
+     1522.0
     ]
    },
    {
     "z": 150,
-    "min_radius_mm": 224.8,
+    "min_radius_mm": 110.0,
     "at": [
-     661.0,
+     1109.0,
      425.0,
-     1629.0
+     1522.0
     ]
    },
    {
     "z": 200,
-    "min_radius_mm": 159.0,
+    "min_radius_mm": 110.0,
     "at": [
-     894.0,
+     1109.0,
      425.0,
-     1533.0
+     1522.0
     ]
    }
   ],
@@ -1567,8 +1644,73 @@
   "fiber_route_length_mm": 1948.0,
   "fiber_spare_mm": 8052.0,
   "fiber_spare_turns_on_400mm_coil": 6.4,
-  "hose_min_radius_mm": 159.0,
+  "hose_min_radius_mm": 110.0,
   "hose_note": "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)",
+  "powder_lines": [
+   {
+    "line": "Main powder hose, mixer to gland (z = 0)",
+    "min_radius_mm": 110.0,
+    "length_mm": 608,
+    "rise_mm": 130,
+    "gas_m_s": 6.63,
+    "transit_s": 0.11,
+    "ok_100": true
+   },
+   {
+    "line": "Main powder hose, mixer to gland (z = 100)",
+    "min_radius_mm": 110.0,
+    "length_mm": 580,
+    "rise_mm": 130,
+    "gas_m_s": 6.63,
+    "transit_s": 0.11,
+    "ok_100": true
+   },
+   {
+    "line": "Main powder hose, mixer to gland (z = 200)",
+    "min_radius_mm": 110.0,
+    "length_mm": 585,
+    "rise_mm": 194,
+    "gas_m_s": 6.63,
+    "transit_s": 0.11,
+    "ok_100": true
+   },
+   {
+    "line": "Powder feeder 1 hose to the mixer",
+    "min_radius_mm": 180.8,
+    "length_mm": 663,
+    "rise_mm": 608,
+    "gas_m_s": 6.63,
+    "transit_s": 0.12,
+    "ok_100": true
+   },
+   {
+    "line": "Powder feeder 2 hose to the mixer",
+    "min_radius_mm": 173.2,
+    "length_mm": 660,
+    "rise_mm": 608,
+    "gas_m_s": 6.63,
+    "transit_s": 0.12,
+    "ok_100": true
+   },
+   {
+    "line": "Weighing feeder hose to the mixer",
+    "min_radius_mm": 110.0,
+    "length_mm": 777,
+    "rise_mm": 250,
+    "gas_m_s": 6.63,
+    "transit_s": 0.15,
+    "ok_100": true
+   },
+   {
+    "line": "Weighing feeder powder loop (slack, inside the feeder)",
+    "min_radius_mm": 110.0,
+    "length_mm": 231,
+    "rise_mm": 127,
+    "gas_m_s": 6.63,
+    "transit_s": 0.04,
+    "ok_100": true
+   }
+  ],
   "hose_ok_100": true,
   "height_from_fiber_loop_mm": 1992.0,
   "laser_fit": [
@@ -1669,11 +1811,11 @@
   "overall_bbox_mm": {
    "x": [
     -1140.0,
-    1320.0
+    1560.0
    ],
    "y": [
-    -21.0,
-    850.0
+    -340.0,
+    1066.0
    ],
    "z": [
     0.0,
@@ -1681,8 +1823,8 @@
    ]
   },
   "footprint_mm": [
-   2460.0,
-   871.0
+   2700.0,
+   1406.0
   ],
   "height_mm": 1992.0,
   "frame_mm": [
@@ -1710,11 +1852,27 @@
     "passes_0.8m_rule": true
    },
    {
-    "module": "feeder shelf with two feeders",
-    "w": 320,
-    "d": 830,
-    "h": 560,
-    "min_horizontal_mm": 320,
+    "module": "disc feeder cabinet (NTO class proxy, Raycham RC-PGF-S outline)",
+    "w": 351.0,
+    "d": 450.0,
+    "h": 1000.0,
+    "min_horizontal_mm": 351.0,
+    "passes_0.8m_rule": true
+   },
+   {
+    "module": "weighing feeder on its stand",
+    "w": 420.0,
+    "d": 300.0,
+    "h": 1001,
+    "min_horizontal_mm": 300.0,
+    "passes_0.8m_rule": true
+   },
+   {
+    "module": "gas panel",
+    "w": 600.0,
+    "d": 220,
+    "h": 520.0,
+    "min_horizontal_mm": 220,
     "passes_0.8m_rule": true
    },
    {
@@ -1730,15 +1888,16 @@
    "bed": 12.8,
    "build": 0.2,
    "encl": 121.3,
-   "feed": 71.8,
+   "feed": 130.7,
    "frame": 174.8,
+   "gas": 9.6,
    "head": 28.7,
    "laser": 57.0,
-   "lower": 96.6,
+   "lower": 91.6,
    "motion": 44.6,
    "rack": 79.0
   },
-  "mass_total_kg": 686.9
+  "mass_total_kg": 750.4
  },
- "seconds": 37.0
+ "seconds": 67.3
 }

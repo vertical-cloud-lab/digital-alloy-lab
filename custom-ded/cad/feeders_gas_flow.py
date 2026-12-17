@@ -35,16 +35,29 @@ SRC_FLOW = {
     "study_heel": "custom-ded/lab-fit/feedstock_use.py HEEL_G = 30 g per hopper (estimate; no vendor publishes a "
                   "minimum charge)",
     "lot": "custom-ded/design/architecture.md section 4: the atomizer's 0.5 kg lots, 110-120 mL",
+    "timmons": "Timmons, Nasiri, Bishop 2025, J. Manuf. Mater. Process. 9, 147, https://doi.org/10.3390/jmmp9050147: "
+               "gas-atomized Al-Si bronze C64200, apparent density 4.45 g/cm3, tap 4.55 g/cm3",
+    "lanzerstorfer": "Lanzerstorfer 2025, Int. J. Adv. Manuf. Technol. 136, 5427-5435, "
+                     "https://doi.org/10.1007/s00170-025-15175-w, fig. 8 (read by eye): wall friction of gas-atomized "
+                     "316L, CoCr and tool-steel powders on 304 stainless, about 29 deg at 240 Pa, 20-23 deg at 2 kPa",
+    "wassgren": "Wassgren, Powder Storage and Flow (Purdue notes, 2024), section 9.1, eq. 9.1, "
+                "https://engineering.purdue.edu/~wassgren/notes/Powder_Storage_and_Flow_Wassgren.pdf: the same "
+                "Arnold-McLean fit, with 3 deg of margin for cones",
+    "metco_twin": "Oerlikon Metco Twin 150-LC data sheet DSE-0122.2 (2022), https://www.metcojoiningcladding.com/"
+                  "ecoma/files/DSE-0122_Twin150-LC_EN.pdf: disc grooves 2 x 0.3 to 16 x 3.2 mm; for <= 5 g/min a "
+                  "3.5 x 0.3 mm groove; suction and spreader heights -0.2 to +1.5 mm over the disc; 0.2-10 rpm",
 }
 
 # Powder properties: (low, expected, high) with the source key or "estimate".
 POWDER = {
-    "bulk_g_cm3": ((4.2, 4.35, 4.5), "bulk"),
+    # low: the PR 245 survey's 4.2; expected: measured apparent density of a gas-atomized Cu-Al-Si bronze; high:
+    # an NAB tap-density estimate (4.6-5.1 g/cm3 tapped, estimate)
+    "bulk_g_cm3": ((4.2, 4.45, 4.7), "bulk, timmons (4.7: estimate)"),
     # drained angle of repose: 20.1 deg measured for the gas-atomized reference; the ultrasonic powder's 13.7 deg is
     # the low end; 35 deg is a conservative high for a satellited or moist lot (estimate)
     "repose_deg": ((13.7, 20.1, 35.0), "repose (35 deg high: estimate)"),
-    # wall friction of spherical metal powder on machined aluminum or stainless: estimate 12-25 deg
-    "wall_friction_deg": ((12.0, 18.0, 25.0), "estimate"),
+    # wall friction of gas-atomized metal powder on stainless at the 0.2-2 kPa of a small hopper (measured)
+    "wall_friction_deg": ((20.0, 25.0, 30.0), "lanzerstorfer"),
     # effective angle of internal friction of a free-flowing spherical powder: estimate 30-40 deg
     "delta_deg": ((30.0, 35.0, 40.0), "estimate"),
 }
@@ -55,8 +68,12 @@ def p(key, which=1):
 
 
 # ------------------------------------------------------------------------------------------------ hopper physics
+CONE_MARGIN_DEG = 3.0   # wassgren: design a cone 3 deg steeper than the limit
+
+
 def mass_flow_half_angle(phi_w_deg, delta_deg):
-    """Largest cone half-angle (from vertical) that still gives mass flow (Arnold and McLean 1976)."""
+    """Largest cone half-angle (from vertical) that still gives mass flow (Arnold and McLean 1976), before the
+    3 deg margin."""
     sd = math.sin(math.radians(delta_deg))
     a = math.degrees(math.acos((1 - sd) / (2 * sd)))
     b = phi_w_deg + math.degrees(math.asin(math.sin(math.radians(phi_w_deg)) / sd))
@@ -111,7 +128,7 @@ def heel(hopper, which=1):
     tail = math.pi * hopper["r0"] ** 2 * hopper.get("tube", 0.0)
     theta_mf = mass_flow_half_angle(phw, p("delta_deg", which))
     return {"wall_g": wall * rho, "heap_g": heap * rho, "heel_g": (wall + heap) * rho, "tail_g": tail * rho,
-            "mass_flow_limit_deg": theta_mf, "mass_flow": hopper["theta"] <= theta_mf,
+            "mass_flow_limit_deg": theta_mf, "mass_flow": hopper["theta"] <= theta_mf - CONE_MARGIN_DEG,
             "cone_ml": cone_volume_mm3(hopper["R"], hopper["r0"], hopper["theta"]) / 1000.0}
 
 
@@ -146,7 +163,7 @@ def holdup_g(feed_g_min, transit):
 
 if __name__ == "__main__":
     print("mass-flow half-angle limits (deg):",
-          [round(mass_flow_half_angle(phw, d), 1) for phw, d in ((12, 30), (18, 35), (25, 40), (25, 30))])
+          [round(mass_flow_half_angle(phw, d), 1) for phw, d in ((20, 35), (25, 35), (30, 35), (30, 40))])
     test = {"R": 30, "r0": 3, "theta": 20, "gap": 1.5, "tube": 10, "vol_ml": 150}
     for w, r in zip(("low", "expected", "high"), heel_range(test)):
         print(w, {k: round(v, 2) if isinstance(v, float) else v for k, v in r.items()})

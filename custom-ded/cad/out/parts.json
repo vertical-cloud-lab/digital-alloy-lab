@@ -2232,10 +2232,10 @@
    ]
   },
   {
-   "name": "Feeder shelf (side bracket)",
-   "file": "stl/feeder-shelf-side-bracket.stl",
+   "name": "Powder feeder 1: cabinet on casters (touch screen, PLC; NTO class proxy)",
+   "file": "stl/powder-feeder-1-cabinet-on-casters-touch-screen-plc-nto-clas.stl",
    "subsystem": "feed",
-   "color": "#6e7378",
+   "color": "#3f9e5a",
    "state": 5,
    "motion_group": "static",
    "transform": [
@@ -2264,28 +2264,328 @@
      1.0
     ]
    ],
-   "mass_kg": 31.023,
+   "mass_kg": 42.0,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
+   "bbox_mm": [
+    [
+     1060.0,
+     -10.0,
+     0.0
+    ],
+    [
+     1518.0,
+     391.0,
+     526.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 1: disc housing and 3 L hopper (NTO class proxy)",
+   "file": "stl/powder-feeder-1-disc-housing-and-3-l-hopper-nto-class-proxy.stl",
+   "subsystem": "feed",
+   "color": "#d6eef5",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 3.4,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
+   "bbox_mm": [
+    [
+     1191.5,
+     97.0,
+     526.0
+    ],
+    [
+     1378.5,
+     284.0,
+     999.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 1: powder outlet fitting",
+   "file": "stl/powder-feeder-1-powder-outlet-fitting.stl",
+   "subsystem": "feed",
+   "color": "#c9a23f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "side and height scaled from the class photo (C for the proxy)",
+   "bbox_mm": [
+    [
+     1279.0,
+     244.3,
+     591.8
+    ],
+    [
+     1291.0,
+     278.9,
+     626.4
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy)",
+   "file": "stl/powder-feeder-2-cabinet-on-casters-touch-screen-plc-nto-clas.stl",
+   "subsystem": "feed",
+   "color": "#3f9e5a",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 42.0,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
+   "bbox_mm": [
+    [
+     1060.0,
+     441.0,
+     0.0
+    ],
+    [
+     1518.0,
+     842.0,
+     526.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 2: disc housing and 3 L hopper (NTO class proxy)",
+   "file": "stl/powder-feeder-2-disc-housing-and-3-l-hopper-nto-class-proxy.stl",
+   "subsystem": "feed",
+   "color": "#d6eef5",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 3.4,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
+   "bbox_mm": [
+    [
+     1191.5,
+     548.0,
+     526.0
+    ],
+    [
+     1378.5,
+     735.0,
+     999.0
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 2: powder outlet fitting",
+   "file": "stl/powder-feeder-2-powder-outlet-fitting.stl",
+   "subsystem": "feed",
+   "color": "#c9a23f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.05,
+   "grade": "D",
+   "source": "raycham_pgf",
+   "note": "side and height scaled from the class photo (C for the proxy)",
+   "bbox_mm": [
+    [
+     1279.0,
+     553.1,
+     591.8
+    ],
+    [
+     1291.0,
+     587.7,
+     626.4
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder stand (welded steel table)",
+   "file": "stl/weighing-feeder-stand-welded-steel-table.stl",
+   "subsystem": "feed",
+   "color": "#5b6470",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 32.066,
    "grade": "M",
-   "source": "this model (CHANGES 3)",
+   "source": "fg",
    "note": "",
    "bbox_mm": [
     [
-     1000.0,
-     10.0,
-     900.0
+     1140.0,
+     -340.0,
+     0.0
     ],
     [
-     1320.0,
-     840.0,
-     1450.0
+     1560.0,
+     -40.0,
+     750.0
     ]
    ]
   },
   {
-   "name": "Powder feeder 1 (disc, Ar carrier)",
-   "file": "stl/powder-feeder-1-disc-ar-carrier.stl",
+   "name": "Weighing feeder: isolation pad (10 mm neoprene)",
+   "file": "stl/weighing-feeder-isolation-pad-10-mm-neoprene.stl",
    "subsystem": "feed",
-   "color": "#3f9e5a",
+   "color": "#4a4a4a",
    "state": 5,
    "motion_group": "static",
    "transform": [
@@ -2314,26 +2614,1076 @@
      1.0
     ]
    ],
-   "mass_kg": 20.0,
-   "grade": "D",
-   "source": "design P7 (300 x 400 x 550, estimate)",
+   "mass_kg": 0.86,
+   "grade": "M",
+   "source": "fg",
    "note": "",
    "bbox_mm": [
     [
-     1010.0,
-     15.0,
-     1450.0
+     1150.0,
+     -275.0,
+     750.0
     ],
     [
-     1310.0,
-     415.0,
-     2000.0
+     1557.0,
+     -105.0,
+     760.0
     ]
    ]
   },
   {
-   "name": "Feeder 1 outlet hose",
-   "file": "stl/feeder-1-outlet-hose.stl",
+   "name": "Weighing feeder: base plate",
+   "file": "stl/weighing-feeder-base-plate.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.495,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1150.0,
+     -275.0,
+     760.0
+    ],
+    [
+     1557.0,
+     -105.0,
+     768.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: load-cell shim",
+   "file": "stl/weighing-feeder-load-cell-shim.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.003,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1397.0,
+     -198.0,
+     768.0
+    ],
+    [
+     1412.0,
+     -182.0,
+     772.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: load cell (TAL220B 5 kg, 55 x 12.7 x 12.7)",
+   "file": "stl/weighing-feeder-load-cell-tal220b-5-kg-55-x-12-7-x-12-7.stl",
+   "subsystem": "feed",
+   "color": "#b9c3cc",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.03,
+   "grade": "B",
+   "source": "tal220b",
+   "note": "",
+   "bbox_mm": [
+    [
+     1397.0,
+     -196.4,
+     772.0
+    ],
+    [
+     1452.0,
+     -183.6,
+     784.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: overload stops (2, 1 mm under the module)",
+   "file": "stl/weighing-feeder-overload-stops-2-1-mm-under-the-module.stl",
+   "subsystem": "feed",
+   "color": "#9aa3ab",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.101,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1336.0,
+     -266.0,
+     768.0
+    ],
+    [
+     1348.0,
+     -114.0,
+     824.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: electronics box (ABS)",
+   "file": "stl/weighing-feeder-electronics-box-abs.stl",
+   "subsystem": "feed",
+   "color": "#3b3f44",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.12,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1507.0,
+     -235.0,
+     768.0
+    ],
+    [
+     1550.0,
+     -145.0,
+     798.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: load-cell amplifier (Adafruit 4538 NAU7802 Rev C)",
+   "file": "stl/weighing-feeder-load-cell-amplifier-adafruit-4538-nau7802-re.stl",
+   "subsystem": "feed",
+   "color": "#1e5aa8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.002,
+   "grade": "A",
+   "source": "nau7802",
+   "note": "",
+   "bbox_mm": [
+    [
+     1512.0,
+     -230.0,
+     771.0
+    ],
+    [
+     1537.4,
+     -207.1,
+     781.1
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: stepper controller (Pololu Tic T500)",
+   "file": "stl/weighing-feeder-stepper-controller-pololu-tic-t500.stl",
+   "subsystem": "feed",
+   "color": "#2a7a3a",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.006,
+   "grade": "A",
+   "source": "tic",
+   "note": "",
+   "bbox_mm": [
+    [
+     1509.5,
+     -198.0,
+     771.0
+    ],
+    [
+     1547.6,
+     -170.0,
+     781.1
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: clip post (slack loops to the fixed lines)",
+   "file": "stl/weighing-feeder-clip-post-slack-loops-to-the-fixed-lines.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.345,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1154.0,
+     -212.0,
+     768.0
+    ],
+    [
+     1170.0,
+     -168.0,
+     1000.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: module plate (housing floor)",
+   "file": "stl/weighing-feeder-module-plate-housing-floor.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.688,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1332.0,
+     -270.0,
+     825.7
+    ],
+    [
+     1492.0,
+     -110.0,
+     835.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: load post (cell to module)",
+   "file": "stl/weighing-feeder-load-post-cell-to-module.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.027,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1437.0,
+     -198.0,
+     784.7
+    ],
+    [
+     1452.0,
+     -182.0,
+     825.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: stepper (Pololu 2267, NEMA 17, 42 x 38)",
+   "file": "stl/weighing-feeder-stepper-pololu-2267-nema-17-42-x-38.stl",
+   "subsystem": "feed",
+   "color": "#3a3a3a",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.285,
+   "grade": "B",
+   "source": "pololu2267",
+   "note": "",
+   "bbox_mm": [
+    [
+     1390.8,
+     -213.6,
+     787.7
+    ],
+    [
+     1433.2,
+     -168.8,
+     849.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: grooved disc (stainless, 3.5 x 0.3 mm groove at R 32)",
+   "file": "stl/weighing-feeder-grooved-disc-stainless-3-5-x-0-3-mm-groove-a.stl",
+   "subsystem": "feed",
+   "color": "#aab4bd",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.506,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1362.0,
+     -240.0,
+     837.7
+    ],
+    [
+     1462.0,
+     -140.0,
+     849.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: housing (aluminum tube, 150 OD)",
+   "file": "stl/weighing-feeder-housing-aluminum-tube-150-od.stl",
+   "subsystem": "feed",
+   "color": "#8c99a6",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.674,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1327.0,
+     -275.0,
+     835.7
+    ],
+    [
+     1497.0,
+     -105.0,
+     950.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: lid with hopper collar",
+   "file": "stl/weighing-feeder-lid-with-hopper-collar.stl",
+   "subsystem": "feed",
+   "color": "#b8c0c8",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.528,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1327.0,
+     -275.0,
+     950.0
+    ],
+    [
+     1497.0,
+     -105.0,
+     983.8
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: lid screws (6, DIN 464 M5 knurled)",
+   "file": "stl/weighing-feeder-lid-screws-6-din-464-m5-knurled.stl",
+   "subsystem": "feed",
+   "color": "#9aa3ab",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.072,
+   "grade": "B",
+   "source": "din464",
+   "note": "",
+   "bbox_mm": [
+    [
+     1334.7,
+     -278.0,
+     958.0
+    ],
+    [
+     1489.3,
+     -102.0,
+     967.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction)",
+   "file": "stl/weighing-feeder-pressure-port-1-8-npt-for-a-transducer-press.stl",
+   "subsystem": "feed",
+   "color": "#c9a23f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.02,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1361.0,
+     -241.0,
+     958.0
+    ],
+    [
+     1373.0,
+     -229.0,
+     970.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: hopper canister (176 mL, 15 deg cone, 316L)",
+   "file": "stl/weighing-feeder-hopper-canister-176-ml-15-deg-cone-316l.stl",
+   "subsystem": "feed",
+   "color": "#c9d6df",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.179,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1404.0,
+     -230.0,
+     846.0
+    ],
+    [
+     1484.0,
+     -150.0,
+     986.8
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: hopper cap (screw cap, sealed for transfer from the glovebox)",
+   "file": "stl/weighing-feeder-hopper-cap-screw-cap-sealed-for-transfer-fro.stl",
+   "subsystem": "feed",
+   "color": "#d9d9d9",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.03,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1409.0,
+     -225.0,
+     986.8
+    ],
+    [
+     1479.0,
+     -155.0,
+     1000.8
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: suction pickup (PTFE)",
+   "file": "stl/weighing-feeder-suction-pickup-ptfe.stl",
+   "subsystem": "feed",
+   "color": "#f2f2f2",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.005,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1372.0,
+     -198.0,
+     846.0
+    ],
+    [
+     1388.0,
+     -182.0,
+     857.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: pickup tube (6 x 4 stainless)",
+   "file": "stl/weighing-feeder-pickup-tube-6-x-4-stainless.stl",
+   "subsystem": "feed",
+   "color": "#c0c6cc",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.005,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1333.0,
+     -193.0,
+     849.7
+    ],
+    [
+     1372.0,
+     -187.0,
+     855.7
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in)",
+   "file": "stl/weighing-feeder-compression-fittings-2-6-mm-tube-powder-out-.stl",
+   "subsystem": "feed",
+   "color": "#c9a23f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.04,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1321.0,
+     -196.0,
+     846.7
+    ],
+    [
+     1345.9,
+     -147.5,
+     926.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: powder loop (antistatic 6 x 4 PU)",
+   "file": "stl/weighing-feeder-powder-loop-antistatic-6-x-4-pu.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2364,28 +3714,28 @@
      1.0
     ]
    ],
-   "mass_kg": 0.05,
-   "grade": "D",
-   "source": "estimate",
+   "mass_kg": 0.01,
+   "grade": "B",
+   "source": "smc_tau",
    "note": "",
    "bbox_mm": [
     [
-     941.0,
-     211.0,
-     1526.1
+     1171.0,
+     -203.0,
+     849.8
     ],
     [
-     1010.0,
-     380.0,
-     1533.9
+     1325.2,
+     -187.0,
+     980.0
     ]
    ]
   },
   {
-   "name": "Powder feeder 2 (disc, Ar carrier)",
-   "file": "stl/powder-feeder-2-disc-ar-carrier.stl",
+   "name": "Weighing feeder: carrier-gas loop (6 x 4 PU)",
+   "file": "stl/weighing-feeder-carrier-gas-loop-6-x-4-pu.stl",
    "subsystem": "feed",
-   "color": "#3f9e5a",
+   "color": "#3d7ea6",
    "state": 5,
    "motion_group": "static",
    "transform": [
@@ -2414,26 +3764,126 @@
      1.0
     ]
    ],
-   "mass_kg": 20.0,
-   "grade": "D",
-   "source": "design P7 (300 x 400 x 550, estimate)",
+   "mass_kg": 0.01,
+   "grade": "B",
+   "source": "smc_tu",
    "note": "",
    "bbox_mm": [
     [
-     1010.0,
-     435.0,
-     1450.0
+     1171.0,
+     -183.0,
+     917.1
     ],
     [
-     1310.0,
-     835.0,
-     2000.0
+     1333.7,
+     -146.4,
+     980.1
     ]
    ]
   },
   {
-   "name": "Feeder 2 outlet hose",
-   "file": "stl/feeder-2-outlet-hose.stl",
+   "name": "Weighing feeder: P-clips (2)",
+   "file": "stl/weighing-feeder-p-clips-2.stl",
+   "subsystem": "feed",
+   "color": "#9aa3ab",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.01,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1170.0,
+     -205.5,
+     974.5
+    ],
+    [
+     1179.0,
+     -174.5,
+     985.5
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder: motor leads (4 x AWG 26, slack)",
+   "file": "stl/weighing-feeder-motor-leads-4-x-awg-26-slack.stl",
+   "subsystem": "feed",
+   "color": "#262626",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.01,
+   "grade": "B",
+   "source": "pololu2267",
+   "note": "",
+   "bbox_mm": [
+    [
+     1410.0,
+     -227.0,
+     781.0
+    ],
+    [
+     1506.0,
+     -214.2,
+     794.2
+    ]
+   ]
+  },
+  {
+   "name": "Powder feeder 1 hose to the mixer (antistatic 6 x 4 PU)",
+   "file": "stl/powder-feeder-1-hose-to-the-mixer-antistatic-6-x-4-pu.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2464,26 +3914,126 @@
      1.0
     ]
    ],
-   "mass_kg": 0.05,
-   "grade": "D",
-   "source": "estimate",
+   "mass_kg": 0.021,
+   "grade": "B",
+   "source": "smc_tau",
    "note": "",
    "bbox_mm": [
     [
-     941.0,
-     470.0,
-     1526.1
+     1111.4,
+     272.6,
+     620.1
     ],
     [
-     1010.0,
-     639.0,
-     1533.9
+     1288.0,
+     414.7,
+     1380.0
     ]
    ]
   },
   {
-   "name": "Y mixer",
-   "file": "stl/y-mixer.stl",
+   "name": "Powder feeder 2 hose to the mixer (antistatic 6 x 4 PU)",
+   "file": "stl/powder-feeder-2-hose-to-the-mixer-antistatic-6-x-4-pu.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.021,
+   "grade": "B",
+   "source": "smc_tau",
+   "note": "",
+   "bbox_mm": [
+    [
+     1111.4,
+     435.3,
+     620.1
+    ],
+    [
+     1288.0,
+     559.4,
+     1380.0
+    ]
+   ]
+  },
+  {
+   "name": "Weighing feeder hose to the mixer (antistatic 6 x 4 PU)",
+   "file": "stl/weighing-feeder-hose-to-the-mixer-antistatic-6-x-4-pu.stl",
+   "subsystem": "feed",
+   "color": "#5fb8e6",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.024,
+   "grade": "B",
+   "source": "smc_tau",
+   "note": "",
+   "bbox_mm": [
+    [
+     1095.7,
+     -203.0,
+     980.0
+    ],
+    [
+     1176.9,
+     419.8,
+     1380.0
+    ]
+   ]
+  },
+  {
+   "name": "Y mixer (5 into 1, machined aluminum)",
+   "file": "stl/y-mixer-5-into-1-machined-aluminum.stl",
    "subsystem": "feed",
    "color": "#2e7d4f",
    "state": 5,
@@ -2514,26 +4064,176 @@
      1.0
     ]
    ],
-   "mass_kg": 0.2,
-   "grade": "D",
-   "source": "design P7 (Y mixer)",
+   "mass_kg": 0.36,
+   "grade": "M",
+   "source": "fg",
    "note": "",
    "bbox_mm": [
     [
-     925.0,
-     380.0,
-     1515.0
+     1085.0,
+     400.0,
+     1400.0
     ],
     [
-     965.0,
-     470.0,
-     1545.0
+     1135.0,
+     450.0,
+     1470.0
     ]
    ]
   },
   {
-   "name": "Main powder hose (mixer to head)",
-   "file": "stl/main-powder-hose-mixer-to-head.stl",
+   "name": "Y mixer fittings (6, compression, 6 mm) and 2 plugs",
+   "file": "stl/y-mixer-fittings-6-compression-6-mm-and-2-plugs.stl",
+   "subsystem": "feed",
+   "color": "#c9a23f",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.12,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1093.2,
+     406.2,
+     1380.0
+    ],
+    [
+     1129.5,
+     443.8,
+     1490.0
+    ]
+   ]
+  },
+  {
+   "name": "Y mixer bracket (on the right top rail)",
+   "file": "stl/y-mixer-bracket-on-the-right-top-rail.stl",
+   "subsystem": "feed",
+   "color": "#9aa3ab",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.722,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     1000.0,
+     400.0,
+     1420.0
+    ],
+    [
+     1085.0,
+     450.0,
+     1600.0
+    ]
+   ]
+  },
+  {
+   "name": "Main powder hose clamp (on the right top rail)",
+   "file": "stl/main-powder-hose-clamp-on-the-right-top-rail.stl",
+   "subsystem": "feed",
+   "color": "#9aa3ab",
+   "state": 5,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.055,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     968.0,
+     410.0,
+     1600.0
+    ],
+    [
+     998.0,
+     440.0,
+     1626.0
+    ]
+   ]
+  },
+  {
+   "name": "Main powder hose (mixer to head, antistatic 6 x 4)",
+   "file": "stl/main-powder-hose-mixer-to-head-antistatic-6-x-4.stl",
    "subsystem": "feed",
    "color": "#5fb8e6",
    "state": 5,
@@ -2564,20 +4264,20 @@
      1.0
     ]
    ],
-   "mass_kg": 0.15,
-   "grade": "D",
-   "source": "estimate",
+   "mass_kg": 0.03,
+   "grade": "B",
+   "source": "smc_tau",
    "note": "",
    "bbox_mm": [
     [
      615.0,
-     420.0,
-     1519.1
+     422.0,
+     1490.0
     ],
     [
-     925.0,
-     430.0,
-     1534.9
+     1112.9,
+     428.0,
+     1622.9
     ]
    ]
   },
@@ -2982,10 +4682,10 @@
    ]
   },
   {
-   "name": "Gas panel (outside right side)",
-   "file": "stl/gas-panel-outside-right-side.stl",
-   "subsystem": "lower",
-   "color": "#3d7ea6",
+   "name": "Gas panel: panel plate (3 mm aluminum)",
+   "file": "stl/gas-panel-panel-plate-3-mm-aluminum.stl",
+   "subsystem": "gas",
+   "color": "#7d8790",
    "state": 6,
    "motion_group": "static",
    "transform": [
@@ -3014,20 +4714,770 @@
      1.0
     ]
    ],
-   "mass_kg": 5.0,
-   "grade": "D",
-   "source": "design P13 (400 x 120 x 400)",
+   "mass_kg": 2.509,
+   "grade": "M",
+   "source": "fg",
    "note": "",
    "bbox_mm": [
     [
-     1000.0,
-     300.0,
-     300.0
+     380.0,
+     890.0,
+     600.0
     ],
     [
-     1120.0,
-     700.0,
-     700.0
+     980.0,
+     893.0,
+     1120.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: two-stage argon regulator (Victor GT350-60-580 (0781-4264), on a CGA 580 pigtail)",
+   "file": "stl/gas-panel-two-stage-argon-regulator-victor-gt350-60-580-0781.stl",
+   "subsystem": "gas",
+   "color": "#c9a23f",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.7,
+   "grade": "C",
+   "source": "gt350",
+   "note": "",
+   "bbox_mm": [
+    [
+     779.0,
+     893.0,
+     656.2
+    ],
+    [
+     951.7,
+     1065.7,
+     797.7
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: regulator bracket",
+   "file": "stl/gas-panel-regulator-bracket.stl",
+   "subsystem": "gas",
+   "color": "#9aa3ab",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.706,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     840.0,
+     893.0,
+     630.0
+    ],
+    [
+     890.0,
+     953.0,
+     660.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: solenoid valve, main (ASCO 8262H022 24/DC, NC)",
+   "file": "stl/gas-panel-solenoid-valve-main-asco-8262h022-24-dc-nc.stl",
+   "subsystem": "gas",
+   "color": "#2d2d2d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.46,
+   "grade": "B",
+   "source": "asco",
+   "note": "",
+   "bbox_mm": [
+    [
+     683.5,
+     893.0,
+     660.0
+    ],
+    [
+     726.5,
+     968.0,
+     719.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: solenoid valve, purge (ASCO 8262H022 24/DC, NC)",
+   "file": "stl/gas-panel-solenoid-valve-purge-asco-8262h022-24-dc-nc.stl",
+   "subsystem": "gas",
+   "color": "#2d2d2d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.46,
+   "grade": "B",
+   "source": "asco",
+   "note": "",
+   "bbox_mm": [
+    [
+     623.5,
+     893.0,
+     660.0
+    ],
+    [
+     666.5,
+     968.0,
+     719.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: solenoid valve, carrier (ASCO 8262H022 24/DC, NC)",
+   "file": "stl/gas-panel-solenoid-valve-carrier-asco-8262h022-24-dc-nc.stl",
+   "subsystem": "gas",
+   "color": "#2d2d2d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.46,
+   "grade": "B",
+   "source": "asco",
+   "note": "",
+   "bbox_mm": [
+    [
+     563.5,
+     893.0,
+     660.0
+    ],
+    [
+     606.5,
+     968.0,
+     719.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: solenoid valve, shield (ASCO 8262H022 24/DC, NC)",
+   "file": "stl/gas-panel-solenoid-valve-shield-asco-8262h022-24-dc-nc.stl",
+   "subsystem": "gas",
+   "color": "#2d2d2d",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.46,
+   "grade": "B",
+   "source": "asco",
+   "note": "",
+   "bbox_mm": [
+    [
+     503.5,
+     893.0,
+     660.0
+    ],
+    [
+     546.5,
+     968.0,
+     719.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: purge rotameter (Dwyer RMC-104-SSV, 40-400 SCFH)",
+   "file": "stl/gas-panel-purge-rotameter-dwyer-rmc-104-ssv-40-400-scfh.stl",
+   "subsystem": "gas",
+   "color": "#999999",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 1.106,
+   "grade": "B",
+   "source": "dwyer",
+   "note": "",
+   "bbox_mm": [
+    [
+     406.4,
+     893.0,
+     627.0
+    ],
+    [
+     463.6,
+     993.0,
+     1017.5
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC shelf 1",
+   "file": "stl/gas-panel-mfc-shelf-1.stl",
+   "subsystem": "gas",
+   "color": "#9aa3ab",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.335,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     500.0,
+     893.0,
+     795.0
+    ],
+    [
+     965.0,
+     955.0,
+     825.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC shelf 2",
+   "file": "stl/gas-panel-mfc-shelf-2.stl",
+   "subsystem": "gas",
+   "color": "#9aa3ab",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.335,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     500.0,
+     893.0,
+     915.0
+    ],
+    [
+     965.0,
+     955.0,
+     945.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC, carrier 1 (Alicat BASIS BC-010L-N2V25A-00LV05)",
+   "file": "stl/gas-panel-mfc-carrier-1-alicat-basis-bc-010l-n2v25a-00lv05.stl",
+   "subsystem": "gas",
+   "color": "#d8dde2",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.171,
+   "grade": "B",
+   "source": "alicat",
+   "note": "",
+   "bbox_mm": [
+    [
+     866.0,
+     911.3,
+     825.0
+    ],
+    [
+     950.0,
+     936.7,
+     874.8
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC, carrier 2 (Alicat BASIS BC-010L-N2V25A-00LV05)",
+   "file": "stl/gas-panel-mfc-carrier-2-alicat-basis-bc-010l-n2v25a-00lv05.stl",
+   "subsystem": "gas",
+   "color": "#d8dde2",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.171,
+   "grade": "B",
+   "source": "alicat",
+   "note": "",
+   "bbox_mm": [
+    [
+     721.0,
+     911.3,
+     825.0
+    ],
+    [
+     805.0,
+     936.7,
+     874.8
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC, carrier 3 (Alicat BASIS BC-010L-N2V25A-00LV05)",
+   "file": "stl/gas-panel-mfc-carrier-3-alicat-basis-bc-010l-n2v25a-00lv05.stl",
+   "subsystem": "gas",
+   "color": "#d8dde2",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.171,
+   "grade": "B",
+   "source": "alicat",
+   "note": "",
+   "bbox_mm": [
+    [
+     576.0,
+     911.3,
+     825.0
+    ],
+    [
+     660.0,
+     936.7,
+     874.8
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: MFC, shield (Alicat BASIS BC-050L-N2V25A-00FV18)",
+   "file": "stl/gas-panel-mfc-shield-alicat-basis-bc-050l-n2v25a-00fv18.stl",
+   "subsystem": "gas",
+   "color": "#d8dde2",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.35,
+   "grade": "B",
+   "source": "alicat",
+   "note": "",
+   "bbox_mm": [
+    [
+     835.2,
+     906.5,
+     945.0
+    ],
+    [
+     950.0,
+     941.5,
+     1001.4
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: standoffs (4, M6, 40 mm)",
+   "file": "stl/gas-panel-standoffs-4-m6-40-mm.stl",
+   "subsystem": "gas",
+   "color": "#9aa3ab",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.049,
+   "grade": "M",
+   "source": "fg",
+   "note": "",
+   "bbox_mm": [
+    [
+     389.0,
+     850.0,
+     609.0
+    ],
+    [
+     971.0,
+     890.0,
+     1111.0
+    ]
+   ]
+  },
+  {
+   "name": "Gas panel: bulkhead unions (6, SMC KQ2E06-00)",
+   "file": "stl/gas-panel-bulkhead-unions-6-smc-kq2e06-00.stl",
+   "subsystem": "gas",
+   "color": "#c9a23f",
+   "state": 6,
+   "motion_group": "static",
+   "transform": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "mass_kg": 0.198,
+   "grade": "B",
+   "source": "smc_kq2",
+   "note": "",
+   "bbox_mm": [
+    [
+     510.2,
+     874.2,
+     1080.2
+    ],
+    [
+     929.8,
+     908.8,
+     1099.8
     ]
    ]
   },

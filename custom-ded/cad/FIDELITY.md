@@ -6,11 +6,11 @@ Each bought part in `model.py` is graded like the desktop LPBF's `FIDELITY.md` f
 
 | Grade | Parts |
 |---|---|
-| A | 0 |
-| B | 12 |
-| C | 0 |
-| D | 58 |
-| M | 31 |
+| A | 2 |
+| B | 32 |
+| C | 1 |
+| D | 57 |
+| M | 58 |
 
 By the subsystems the brief names (goal: no D on the head, laser, stages, feeders):
 
@@ -19,7 +19,7 @@ By the subsystems the brief names (goal: no D on the head, laser, stages, feeder
 | head | 0 | 0 | 0 | 9 | 6 |
 | laser | 0 | 1 | 0 | 2 | 0 |
 | stages | 0 | 0 | 0 | 8 | 1 |
-| feeders | 0 | 0 | 0 | 11 | 1 |
+| feeders | 2 | 10 | 0 | 11 | 23 |
 
 **The goal is not met.** Only the laser is B. The head, the three ballscrew modules and the feeders are D because no part has been picked yet: the design notes give envelopes for them, and this run could not search for data sheets (the session's web-search budget was used up by the other workers; known URLs were fetched directly). The upgrade path is in the last column below.
 
@@ -62,19 +62,41 @@ The length is the catch. The carriage sits 102 mm from the body's motor end at t
 | Z ballscrew module (200 mm stroke) | motion | 4 | D | design P4 (120 x 90 x 480, estimate) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
 | Bellows lower flange | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Fabric bellows (ID 220 / OD 300) | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
-| Powder feeder 1 (disc, Ar carrier) | feed | 5 | D | design P7 (300 x 400 x 550, estimate) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Feeder 1 outlet hose | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Powder feeder 2 (disc, Ar carrier) | feed | 5 | D | design P7 (300 x 400 x 550, estimate) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Feeder 2 outlet hose | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Y mixer | feed | 5 | D | design P7 (Y mixer) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Main powder hose (mixer to head) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 1: cabinet on casters (touch screen, PLC; NTO class proxy) | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 1: disc housing and 3 L hopper (NTO class proxy) | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 1: powder outlet fitting | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy) | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 2: disc housing and 3 L hopper (NTO class proxy) | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 2: powder outlet fitting | feed | 5 | D | raycham_pgf | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: load cell (TAL220B 5 kg, 55 x 12.7 x 12.7) | feed | 5 | B | tal220b | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: load-cell amplifier (Adafruit 4538 NAU7802 Rev C) | feed | 5 | A | nau7802 | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: stepper controller (Pololu Tic T500) | feed | 5 | A | tic | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: stepper (Pololu 2267, NEMA 17, 42 x 38) | feed | 5 | B | pololu2267 | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: lid screws (6, DIN 464 M5 knurled) | feed | 5 | B | din464 | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: powder loop (antistatic 6 x 4 PU) | feed | 5 | B | smc_tau | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: carrier-gas loop (6 x 4 PU) | feed | 5 | B | smc_tu | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder: motor leads (4 x AWG 26, slack) | feed | 5 | B | pololu2267 | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 1 hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | smc_tau | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 2 hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | smc_tau | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Weighing feeder hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | smc_tau | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Main powder hose (mixer to head, antistatic 6 x 4) | feed | 5 | B | smc_tau | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
 | Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches) | lower | 6 | D | design P14 (600 x 400 x 450) | outline from the chosen part's data sheet |
 | Brazed-plate heat exchanger (Duda B3-12A, 60 plates) | lower | 6 | B | design P20: Duda table 199 x 85 (40-plate 107 thick); 60-plate ~150 thick (estimate) | outline from the chosen part's data sheet |
 | Fiber laser 1 kW (Raycus RFL-C1000 single-module box) | laser | 6 | B | https://en.raycuslaser.com/products/3000w-single-module-cw-fiber-laser.html (single-module family 485 x 727 x 172 with handle, under 55 kg; via design P1 v2) | Raycus gives outline drawings in its user guide; a STEP would make it A |
 | Electrical cabinet | lower | 6 | D | design P12 (600 x 200 x 600) | outline from the chosen part's data sheet |
 | HEPA exhaust housing | lower | 6 | D | design P15 (250 x 250 x 350) | outline from the chosen part's data sheet |
 | Buck-boost transformer 208 -> 230 V, 1.5 kVA | lower | 6 | D | design P19 (200 x 150 x 250) | outline from the chosen part's data sheet |
-| Gas panel (outside right side) | lower | 6 | D | design P13 (400 x 120 x 400) | outline from the chosen part's data sheet |
+| Gas panel: two-stage argon regulator (Victor GT350-60-580 (0781-4264), on a CGA 580 pigtail) | gas | 6 | C | gt350 | - |
+| Gas panel: solenoid valve, main (ASCO 8262H022 24/DC, NC) | gas | 6 | B | asco | - |
+| Gas panel: solenoid valve, purge (ASCO 8262H022 24/DC, NC) | gas | 6 | B | asco | - |
+| Gas panel: solenoid valve, carrier (ASCO 8262H022 24/DC, NC) | gas | 6 | B | asco | - |
+| Gas panel: solenoid valve, shield (ASCO 8262H022 24/DC, NC) | gas | 6 | B | asco | - |
+| Gas panel: purge rotameter (Dwyer RMC-104-SSV, 40-400 SCFH) | gas | 6 | B | dwyer | - |
+| Gas panel: MFC, carrier 1 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | alicat | - |
+| Gas panel: MFC, carrier 2 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | alicat | - |
+| Gas panel: MFC, carrier 3 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | alicat | - |
+| Gas panel: MFC, shield (Alicat BASIS BC-050L-N2V25A-00FV18) | gas | 6 | B | alicat | - |
+| Gas panel: bulkhead unions (6, SMC KQ2E06-00) | gas | 6 | B | smc_kq2 | - |
 | O2 analyzer (outside right side) | lower | 6 | D | design P16 | outline from the chosen part's data sheet |
 | Exhaust hose 3/4 in. to HEPA | lower | 6 | D | design P15 says 1 in.; OD 27 is the most the 32 mm gap takes | outline from the chosen part's data sheet |
 | Exhaust elbow at the port | lower | 6 | D | estimate | outline from the chosen part's data sheet |
@@ -106,7 +128,7 @@ The length is the catch. The carriage sits 102 mm from the body's motor end at t
 
 ## Made parts (M)
 
-Frame posts (4), Frame rails, Chamber floor plate (10 mm steel), Chamber roof plate (6 mm steel), XY base plate, Heater plate 200 x 200 x 25 (steel), Substrate 150 x 150 x 12, Power-meter bracket, Test wall 60 x 10 x 40 (the build), Bellows top flange / head clamp plate, Head clamp block, Z arm (25 mm aluminum), Z column plate (10 mm steel), Z column gussets (2), Bellows seat collar (sunk 80 mm), Feeder shelf (side bracket), Drip tray, Laser shelf, Chamber left wall (3 mm), Chamber right wall (3 mm), Chamber back wall (3 mm), Chamber front plate with door opening, Front door (3 mm skin, 25 x 25 frame), Ar diffuser plenums (2), Lower-bay side and back skins, Lower-bay front doors (2), Hood over Z tower and fiber loop (1.5 mm), Fixed table 700 x 700 (steel), Heater plate (robot table), Substrate (robot table), Test wall (robot table).
+Frame posts (4), Frame rails, Chamber floor plate (10 mm steel), Chamber roof plate (6 mm steel), XY base plate, Heater plate 200 x 200 x 25 (steel), Substrate 150 x 150 x 12, Power-meter bracket, Test wall 60 x 10 x 40 (the build), Bellows top flange / head clamp plate, Head clamp block, Z arm (25 mm aluminum), Z column plate (10 mm steel), Z column gussets (2), Bellows seat collar (sunk 80 mm), Weighing feeder stand (welded steel table), Weighing feeder: isolation pad (10 mm neoprene), Weighing feeder: base plate, Weighing feeder: load-cell shim, Weighing feeder: overload stops (2, 1 mm under the module), Weighing feeder: electronics box (ABS), Weighing feeder: clip post (slack loops to the fixed lines), Weighing feeder: module plate (housing floor), Weighing feeder: load post (cell to module), Weighing feeder: grooved disc (stainless, 3.5 x 0.3 mm groove at R 32), Weighing feeder: housing (aluminum tube, 150 OD), Weighing feeder: lid with hopper collar, Weighing feeder: pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction), Weighing feeder: hopper canister (176 mL, 15 deg cone, 316L), Weighing feeder: hopper cap (screw cap, sealed for transfer from the glovebox), Weighing feeder: suction pickup (PTFE), Weighing feeder: pickup tube (6 x 4 stainless), Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in), Weighing feeder: P-clips (2), Y mixer (5 into 1, machined aluminum), Y mixer fittings (6, compression, 6 mm) and 2 plugs, Y mixer bracket (on the right top rail), Main powder hose clamp (on the right top rail), Drip tray, Laser shelf, Gas panel: panel plate (3 mm aluminum), Gas panel: regulator bracket, Gas panel: MFC shelf 1, Gas panel: MFC shelf 2, Gas panel: standoffs (4, M6, 40 mm), Chamber left wall (3 mm), Chamber right wall (3 mm), Chamber back wall (3 mm), Chamber front plate with door opening, Front door (3 mm skin, 25 x 25 frame), Ar diffuser plenums (2), Lower-bay side and back skins, Lower-bay front doors (2), Hood over Z tower and fiber loop (1.5 mm), Fixed table 700 x 700 (steel), Heater plate (robot table), Substrate (robot table), Test wall (robot table).
 
 ## Vendor files fetched (not committed)
 

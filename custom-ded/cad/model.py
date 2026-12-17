@@ -29,6 +29,8 @@ import time
 import numpy as np
 import cadquery as cq
 
+import feeders_gas as FG          # feeders and gas (issue 518): part builders and layout
+
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
 
@@ -93,7 +95,9 @@ P = {
     "laser_env_d": (760, "design P1 v2 envelope (covers RECI FSC 1000 at 754 deep)"),
     "fiber_bend_lb": (150, "this model: largest bend the lower bay allows with a 727 mm laser"),
     # feeders (design P7)
-    "feeder_w": (300, "design (estimate)"), "feeder_d": (400, "design (estimate)"), "feeder_h": (550, "design (estimate)"),
+    "feeder_w": (351, "class proxy Raycham RC-PGF-S, maker's page (the NTO feeder itself is unread: grade D)"),
+    "feeder_d": (450, "class proxy Raycham RC-PGF-S, maker's page"),
+    "feeder_h": (1000, "class proxy Raycham RC-PGF-S, maker's page (stand-ins read 2026-12-17: 1000-1617 mm)"),
 }
 
 
@@ -108,8 +112,9 @@ CHANGES = [
      "above the head's top at the lowest Z, so nothing would be left to clamp (see checks, bellows)."),
     ("Ar diffuser", "Split into two plenums (X 100-370 and 630-900): a full-width plenum low on the back wall "
      "overlaps the Y module's back end and the XY base plate."),
-    ("Feeders", "On a shelf outside the frame's right side (X 1000-1320, Z 1450): two 300 x 400 feeders do not fit "
-     "on the roof inside the frame next to the hood."),
+    ("Feeders", "On the floor at the frame's right side (issue 518): bought disc feeders are 1.0-1.6 m cabinets on "
+     "casters, which neither the roof nor the old Z 1450 shelf can hold. The lab-built weighing feeder has its own "
+     "stand at the front right; a 5-into-1 mixer hangs off the right top rail (feeders_gas.py, LAY)."),
     ("Laser", "The expected Raycus RFL-C1000 box (727 mm deep) lies flat on a shelf above the cooling skid with its "
      "front panel facing -X. That leaves room for a 150 mm fiber bend inside the frame (the task's minimum), not "
      "the 200 mm the design notes estimate for the armored fiber, and no room for the rear connectors (see checks, "
@@ -127,8 +132,9 @@ CHANGES = [
     ("Power meter", "The table top's and insulation board's front-left corners are notched (R 56) so the Ø100 "
      "power-meter head at the table offset (-150, -150) clears them; at x = y = +150 it sits under the nozzle."),
     ("Buck-boost transformer", "On a shelf over the HEPA housing (design: beside the electrical cabinet)."),
-    ("Gas panel, O2 analyzer", "Outside the right side panel (gas panel Z 300-700, analyzer Z 1250-1400) because "
-     "the lower bay is full."),
+    ("Gas panel, O2 analyzer", "Outside the frame because the lower bay is full: the gas panel (600 x 520 mm at its "
+     "real size, issue 518) on the back face near the chamber's back-wall diffusers, since the floor feeders take "
+     "the right side; the O2 analyzer outside the right side panel (Z 1250-1400)."),
     ("Hood", "Spans X 40-700 to cover the fiber loop; its height comes from the fiber loop (check d)."),
 ]
 
@@ -604,37 +610,13 @@ def fiber_route(z=0.0, R_lb=None):
 
 
 def hose_route(z=0.0):
-    """Main powder hose from the Y mixer (fixed, beside the feeders) to the plate gland (moves with Z)."""
-    h = head_z(z)
-    p0 = np.array([925.0, 425.0, MIX_Z])
-    p1 = np.array([V("head_x") + 115, V("head_y"), h["plate0"] + 38])   # end of the gland's elbow
-    return hermite(p0, (-HOSE_K, 0, 0), p1, (-HOSE_K, 0, 0), 160)
-
-
-MIX_Z = 1530.0    # mixer height: below the frame's top rail (Z 1560-1600), near mid-stroke of the gland (estimate)
-HOSE_K = 400.0    # Hermite tangent length (sets the S-span's shape)
+    """Main powder hose from the mixer (fixed, on the right top rail) to the plate gland (moves with Z)."""
+    return FG.main_hose_route(sys.modules[__name__], z)
 
 
 def feeder_parts():
-    parts = []
-    fz = 1450.0
-    parts.append(Part("Feeder shelf (side bracket)", "feed", COL["frame"], 5,
-                      fuse(box(1000, 1320, 10, 840, fz - 10, fz),
-                           box(1000, 1040, 10, 40, 900, fz - 10), box(1000, 1040, 810, 840, 900, fz - 10)),
-                      material="steel", grade="M", src="this model (CHANGES 3)"))
-    for i, (y0, y1) in enumerate(((15, 415), (435, 835))):
-        parts.append(Part(f"Powder feeder {i + 1} (disc, Ar carrier)", "feed", COL["feed"], 5,
-                          box(1010, 1310, y0, y1, fz, fz + V("feeder_h")), mass=20.0, grade="D",
-                          src="design P7 (300 x 400 x 550, estimate)"))
-        yo = (y0 + y1) / 2
-        parts.append(Part(f"Feeder {i + 1} outlet hose", "feed", COL["hose"], 5, None,
-                          mesh=tube_mesh(fillet_path([[1010, yo, MIX_Z], [945, yo, MIX_Z], [945, 425 + (1 if i else -1) * 45, MIX_Z]], 40)[0], 4.0),
-                          mass=0.05, grade="D", src="estimate"))
-    parts.append(Part("Y mixer", "feed", "#2e7d4f", 5, box(925, 965, 380, 470, MIX_Z - 15, MIX_Z + 15), mass=0.2,
-                      grade="D", src="design P7 (Y mixer)"))
-    parts.append(Part("Main powder hose (mixer to head)", "feed", COL["hose"], 5, None, group="flexz",
-                      mesh=tube_mesh(hose_route(0.0), 5.0), mass=0.15, grade="D", src="estimate"))
-    return parts
+    """Feeders, weighing feeder, hoses, mixer and main hose: built in feeders_gas.py (issue 518)."""
+    return FG.feeder_parts(sys.modules[__name__])
 
 
 def lower_parts():
@@ -662,8 +644,7 @@ def lower_parts():
                       grade="D", src="design P15 (250 x 250 x 350)"))
     parts.append(Part("Buck-boost transformer 208 -> 230 V, 1.5 kVA", "lower", "#4d4d4d", 6,
                       box(715, 915, 70, 220, 455, 705), mass=15.0, grade="D", src="design P19 (200 x 150 x 250)"))
-    parts.append(Part("Gas panel (outside right side)", "lower", "#3d7ea6", 6, box(1000, 1120, 300, 700, 300, 700),
-                      mass=5.0, grade="D", src="design P13 (400 x 120 x 400)"))
+    parts += FG.gas_panel_parts(sys.modules[__name__], FG.panel_T())           # issue 518: on the back face
     parts.append(Part("O2 analyzer (outside right side)", "lower", "#2b5f75", 6,
                       box(1000, 1100, 60, 260, 1250, 1400), mass=2.0, grade="D", src="design P16"))
     # exhaust hose: chamber outlet (right wall, high) -> down the right gap -> forward above the floor plate (the
@@ -788,8 +769,8 @@ def _machine_parts_base(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
         ps += feeder_parts()
         if z:
             for p in ps:
-                if p.name.startswith("Main powder hose"):
-                    p.mesh = tube_mesh(hose_route(z), 5.0)
+                if p.name.startswith("Main powder hose ("):
+                    p.mesh = tube_mesh(hose_route(z), FG.LAY["hose_od"] / 2)
     if state >= 6:
         ps += lower_parts()
         if z:
@@ -1260,7 +1241,7 @@ def export(outdir=OUT):
     # flexible lines at three Z positions, for a renderer
     flex = []
     for z in (0.0, 100.0, 200.0):
-        hose = tube_mesh(hose_route(z), 5.0)
+        hose = tube_mesh(hose_route(z), FG.LAY["hose_od"] / 2)
         if VARIANT == "rack":
             hose.apply_translation([0, 0, -RACK_DZ])
         fr = fiber_route_rack(z) if VARIANT == "rack" else fiber_route(z)

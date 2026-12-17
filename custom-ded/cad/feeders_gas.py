@@ -70,10 +70,12 @@ NEMA17 = {  # Pololu 2267 = SY42STH38-1684A
     "sq": 42.3, "len": 38.0, "boss_d": 22.0, "boss_h": 2.0, "shaft_d": 5.0, "shaft_l": 24.0, "hole_pitch": 31.0,
     "hole": "M3", "mass": 0.285, "src": "pololu2267", "grade": "B",
 }
-TAL220B = {  # SparkFun SEN-14729 (TAL220B, 5 kg)
-    "l": 80.0, "w": 12.7, "h": 12.7, "holes": [(5.0, "M5"), (20.0, "M5"), (60.0, "M5"), (75.0, "M5")],
-    "cap_kg": 5.0, "mass": 0.04, "src": "tal220b", "grade": "B",
+TAL220B = {  # SparkFun SEN-14729 = HT Sensor TAL220B 5 kg: data sheet (grade B)
+    "l": 55.0, "w": 12.7, "h": 12.7, "holes": [(7.5, "M5"), (47.5, "M5")], "bore_r": 4.5, "bore_dx": 3.4,
+    "cap_kg": 5.0, "mass": 0.03, "src": "tal220b", "grade": "B",
 }
+NAU7802 = {"l": 25.40, "w": 22.86, "t": 1.57, "tb": (4.86, 20.54, 16.46, 22.66, 10.12), "src": "nau7802", "grade": "A"}
+TIC_T500 = {"l": 38.10, "w": 28.04, "t": 1.57, "top": 10.08, "src": "tic", "grade": "A"}
 
 
 def nema17(face_center, up=True):
@@ -92,64 +94,77 @@ def nema17(face_center, up=True):
             body = body.cut(_cylz(x + sx * d["hole_pitch"] / 2, y + sy * d["hole_pitch"] / 2, z - 4.5, z + 1, 1.25))
     boss = _cylz(x, y, z, z + d["boss_h"], d["boss_d"] / 2)
     shaft = _cylz(x, y, z, z + d["shaft_l"], d["shaft_d"] / 2)
-    conn = _box(x + s - 1, x + s + 7, y - 8, y + 8, z - d["len"] + 2, z - d["len"] + 14)   # side connector (JST)
-    return _fuse(body, boss, shaft, conn)
+    # 4 bare leads leave the middle of one side face (-Y) 4.6 mm from the rear face (data sheet, scaled: C)
+    grom = _cyl((x, y - s + 0.5, z - d["len"] + 4.6), (0, -1, 0), 3.0, 3.0)
+    return _fuse(body, boss, shaft, grom)
 
 
-def load_cell(x0, y, z0, along=(1, 0, 0)):
-    """Straight-bar load cell lying along +X from x0, bottom at z0, centered on y."""
+def load_cell(x0, y, z0):
+    """TAL220B straight-bar cell lying along +X from x0, bottom at z0, centered on y: the binocular bore across
+    the width at mid-length and one M5 through-hole 7.5 mm from each end (data sheet)."""
     d = TAL220B
     bar = _box(x0, x0 + d["l"], y - d["w"] / 2, y + d["w"] / 2, z0, z0 + d["h"])
-    # the parallel-beam cut-out (two joined bores and a slot) through the middle, as on the data sheet
-    for xc in (x0 + d["l"] / 2 - 8, x0 + d["l"] / 2 + 8):
-        bar = bar.cut(_cyl((xc, y - 10, z0 + d["h"] / 2), (0, 1, 0), 4.5, 20))
-    bar = bar.cut(_box(x0 + d["l"] / 2 - 8, x0 + d["l"] / 2 + 8, y - 10, y + 10, z0 + d["h"] / 2 - 1.2,
-                       z0 + d["h"] / 2 + 1.2))
+    for dx in (-d["bore_dx"], d["bore_dx"]):
+        bar = bar.cut(_cyl((x0 + d["l"] / 2 + dx, y - 10, z0 + d["h"] / 2), (0, 1, 0), d["bore_r"], 20))
     for xh, _ in d["holes"]:
         bar = bar.cut(_cylz(x0 + xh, y, z0 - 1, z0 + d["h"] + 1, 2.5))
     return bar
 
 
+def board(x0, y0, z0, d, top):
+    """A PCB with its tallest connector as a block (outline from the maker's STEP, measured)."""
+    pcb = _box(x0, x0 + d["l"], y0, y0 + d["w"], z0, z0 + d["t"])
+    return pcb.fuse(_box(x0 + 3, x0 + d["l"] - 3, y0 + d["w"] - 7, y0 + d["w"] - 1, z0 + d["t"], z0 + top))
+
+
 # ------------------------------------------------------------------------------------------------ weighing feeder
-# The lab-built small-lot feeder (BOM H05), designed here. A hopper hangs from a straight-bar load cell inside a
-# sealed, argon-pressurized aluminum housing. Its outlet tube drops into a fixed PTFE shoe that rides on a grooved
-# disc, with 1 mm of radial clearance, so the weighed hopper touches nothing but the load cell. The disc carries the
-# powder half a turn to a suction pickup. The housing gas flows into the pickup and out through the powder bulkhead.
-# Local frame: origin at the center of the isolation pad's bottom, X right, Y back, Z up.
+# The lab-built small-lot feeder (BOM H05), designed here. Loss-in-weight feeders weigh the whole feeder, not just
+# the hopper (Coperion K-Tron 2016, 2018), and the powder column rests on the disc, so a hopper-only scale would miss
+# an estimated 15-30 g that drifts with fill level. So the whole module (hopper, housing, grooved disc, stepper)
+# stands on one TAL220B parallel-beam cell. Fixed: pad, base plate, cell shim, two overload stops, electronics box
+# and a clip post. The module touches them only through the cell and three slack loops (powder out, carrier in,
+# motor leads), its only force shunts. With the whole module weighed, gas drag on the powder bed and the housing
+# pressure are internal forces. The hopper is a removable 176 mL canister with a screw cap, filled and capped in the
+# glovebox (the safety plan's loading rule) and dropped into the lid's collar.
+# Local frame: origin at the pad's bottom center, X right, Y back, Z up.
 WF = {
-    "pad": (220.0, 220.0, 10.0),            # isolation pad (cut from 10 mm neoprene sheet; design)
-    "base": (220.0, 220.0, 8.0),            # base plate
-    "standoff_z": 62.0, "standoff_at": 92.0, "standoff_r": 6.0,
-    "floor": (200.0, 200.0, 12.0),          # housing floor, carries the motor below and the disc above
-    "housing": 180.0, "wall": 6.0, "housing_h": 180.0, "lid_t": 12.0,
-    "disc_d": 110.0, "disc_t": 10.0, "disc_gap": 2.0,   # disc 2 mm over the floor
-    "groove_r": 40.0, "groove_w": 2.0, "groove_d": 1.0,  # 2 x 1 mm groove at R 40: 503 mm3, ~2.2 g a turn
-    "hopper_R": 30.0, "hopper_wall": 2.0, "hopper_r0": 3.0, "hopper_theta": 18.0, "hopper_tube": 12.0,
-    "hopper_cyl": 31.4, "flange_d": 80.0, "flange_t": 4.0,
-    "tube_wall": 1.0,                       # outlet tube 6 x 8 mm
-    "shoe_bore_r": 5.0, "shoe_h": 8.0, "tube_in_shoe": 5.0,   # the hopper tube ends 3 mm over the disc, 1 mm radial gap
+    "pad": (-262.0, 145.0, 85.0, 10.0),    # x0, x1, half-width in Y, thickness (neoprene isolation pad)
+    "base_t": 8.0, "shim_t": 4.0,
+    "cell_x0": -15.0,                      # cell along +X from here: fixed end at -X, loaded end at +X
+    "motor_gap": 3.0,                      # stepper's rear face over the cell
+    "plate": (80.0, 10.0),                 # module plate (= housing floor) half-size, thickness
+    "disc_r": 50.0, "disc_t": 8.0, "disc_gap": 2.0, "hub_r": 8.0, "hub_h": 4.0,
+    "groove_r": 32.0, "groove_w": 3.5, "groove_d": 0.3,    # Metco's 3.5 x 0.3 mm groove for <= 5 g/min
+    "housing_r": 75.0, "wall": 4.0, "housing_top": 200.0, "ring": (71.0, 85.0, 8.0), "lid_t": 8.0,
+    "hopper_R": 30.0, "hopper_wall": 1.0, "hopper_r0": 3.0, "hopper_theta": 15.0, "hopper_tube": 12.0,
+    "hopper_cyl": 25.0, "hopper_gap": 0.3,  # outlet 0.3 mm over the disc (Metco spreaders: +0.2 to +0.4 mm)
+    "collar": (33.0, 40.0), "hopper_flange": (40.0, 3.0), "cap": (35.0, 14.0),
+    "stop_gap": 1.0, "stops_at": ((-70.0, -70.0), (-70.0, 70.0)), "stop_r": 6.0,
+    "ebox": (95.0, 138.0, -45.0, 45.0, 30.0, 2.0),          # x0, x1, y0, y1, height, wall
+    "post": (-258.0, -246.0, -22.0, 22.0, 250.0),           # clip post x0, x1, y0, y1, top
+    "pickup_z": 7.0,                                        # pickup tube axis over the disc face
+    "gas_in_deg": 156.0, "gas_in_z": 170.0,
 }
 
 
 def wf_levels():
-    w = WF
-    z = {}
-    z["pad1"] = w["pad"][2]
-    z["base1"] = z["pad1"] + w["base"][2]
-    z["floor0"] = z["base1"] + w["standoff_z"]
-    z["floor1"] = z["floor0"] + w["floor"][2]
-    z["disc0"] = z["floor1"] + w["disc_gap"]
+    w, z = WF, {}
+    z["pad1"] = w["pad"][3]
+    z["base1"] = z["pad1"] + w["base_t"]
+    z["cell0"] = z["base1"] + w["shim_t"]
+    z["cell1"] = z["cell0"] + TAL220B["h"]
+    z["plate0"] = z["cell1"] + w["motor_gap"] + NEMA17["len"]          # the stepper's face under the plate
+    z["plate1"] = z["plate0"] + w["plate"][1]
+    z["disc0"] = z["plate1"] + w["disc_gap"]
     z["disc1"] = z["disc0"] + w["disc_t"]
-    z["tube0"] = z["disc1"] + (w["shoe_h"] - w["tube_in_shoe"])       # hopper outlet tube end over the disc
+    z["tube0"] = z["disc1"] + w["hopper_gap"]
     z["cone0"] = z["tube0"] + w["hopper_tube"]
     z["cone1"] = z["cone0"] + (w["hopper_R"] - w["hopper_r0"]) / math.tan(math.radians(w["hopper_theta"]))
     z["cyl1"] = z["cone1"] + w["hopper_cyl"]
-    z["flange1"] = z["cyl1"] + w["flange_t"]
-    z["yoke1"] = z["flange1"] + 6.0
-    z["cell0"] = z["yoke1"] + 2.0
-    z["cell1"] = z["cell0"] + TAL220B["h"]
-    z["wall1"] = z["floor1"] + w["housing_h"]
+    z["wall1"] = w["housing_top"]
     z["lid1"] = z["wall1"] + w["lid_t"]
+    z["flange1"] = z["cyl1"] + w["hopper_flange"][1]
+    z["cap1"] = z["flange1"] + w["cap"][1]
     return z
 
 
@@ -164,10 +179,9 @@ def wf_hopper_volume_ml():
 def wf_hopper_dict():
     """The weighing feeder's hopper in the form feeders_gas_flow.heel() takes."""
     w = WF
-    return {"R": w["hopper_R"], "r0": w["hopper_r0"], "theta": w["hopper_theta"],
-            "gap": w["shoe_h"] - w["tube_in_shoe"], "tube": w["hopper_tube"], "vol_ml": wf_hopper_volume_ml(),
-            "shoe_r": w["shoe_bore_r"],
-            "note": "hopper tube ends 3 mm over the disc inside the fixed shoe; the shoe's walls limit the heap"}
+    return {"R": w["hopper_R"], "r0": w["hopper_r0"], "theta": w["hopper_theta"], "gap": w["hopper_gap"],
+            "tube": w["hopper_tube"], "vol_ml": wf_hopper_volume_ml(),
+            "note": "15 deg cone; outlet tube 0.3 mm over the 3.5 x 0.3 mm groove (no shoe)"}
 
 
 def _revolve_profile(pts, cx, cy):
@@ -176,91 +190,144 @@ def _revolve_profile(pts, cx, cy):
     return wp.val().translate(cq.Vector(cx, cy, 0))
 
 
+def wf_ports(origin=(0.0, 0.0, 0.0)):
+    """World points where the feeder's lines leave its clip post (upward), for the hoses to the mixer and panel."""
+    w, ox, oy, oz = WF, *origin
+    x = w["post"][1] + 8.0
+    return {"powder": np.array([ox + x, oy - 10.0, oz + w["post"][4] - 20.0]),
+            "gas": np.array([ox + x, oy + 10.0, oz + w["post"][4] - 20.0])}
+
+
 def weighing_feeder(M, origin, state=5, name="Weighing feeder"):
-    """Parts of the lab-built weighing feeder with its local origin (pad bottom center) at `origin`."""
+    """Parts of the lab-built weighing feeder with its local origin (pad bottom center) at `origin`.
+    Returns (parts, info): info has the weighed-module mass, the cell load and the loop radii."""
     w, z = WF, wf_levels()
     ox, oy, oz = origin
     T = lambda s: s.translate(cq.Vector(ox, oy, oz))           # noqa: E731
-    P = []
-    hx = w["groove_r"]                                              # hopper axis over the groove, at +X
-    px = -w["groove_r"]                                             # pickup half a turn later, at -X
-    ph, pw = w["pad"][0] / 2, w["pad"][1] / 2
-    P.append(M.Part(f"{name}: isolation pad (10 mm neoprene)", "feed", COLF["rubber"], state,
-                    T(_box(-ph, ph, -pw, pw, 0, z["pad1"])), material="rubber", grade="M", src="fg"))
-    base = _box(-ph, ph, -pw, pw, z["pad1"], z["base1"])
-    P.append(M.Part(f"{name}: base plate", "feed", COLF["al"], state, T(base), material="al", grade="M", src="fg"))
-    so = [_cylz(sx * w["standoff_at"], sy * w["standoff_at"], z["base1"], z["floor0"], w["standoff_r"])
-          for sx in (-1, 1) for sy in (-1, 1)]
-    P.append(M.Part(f"{name}: standoffs (4)", "feed", COLF["steel"], state, T(_fuse(*so)), material="al",
-                    grade="M", src="fg"))
-    fh = w["floor"][0] / 2
-    floor = _box(-fh, fh, -fh, fh, z["floor0"], z["floor1"])
-    floor = floor.cut(_cylz(0, 0, z["floor0"] - 1, z["floor1"] + 1, 4.0))                 # shaft and lip seal
-    floor = floor.cut(_cylz(0, 0, z["floor0"] - 1, z["floor0"] + 2.5, 11.25))             # boss recess
-    P.append(M.Part(f"{name}: housing floor with shaft seal", "feed", COLF["al"], state, T(floor), material="al",
-                    grade="M", src="fg"))
-    P.append(M.Part(f"{name}: stepper (Pololu 2267, NEMA 17, 42 x 38)", "feed", COLF["motor"], state,
-                    T(nema17((0, 0, z["floor0"]))), mass=NEMA17["mass"], grade=NEMA17["grade"],
-                    src=NEMA17["src"]))
-    disc = _cylz(0, 0, z["disc0"], z["disc1"], w["disc_d"] / 2)
-    disc = disc.cut(_cylz(0, 0, z["disc1"] - w["groove_d"], z["disc1"] + 1, w["groove_r"] + w["groove_w"] / 2).cut(
-        _cylz(0, 0, z["disc1"] - w["groove_d"] - 1, z["disc1"] + 2, w["groove_r"] - w["groove_w"] / 2)))
-    disc = disc.cut(_cylz(0, 0, z["disc0"] - 1, z["disc1"] + 1, NEMA17["shaft_d"] / 2))
-    P.append(M.Part(f"{name}: grooved disc (groove 2 x 1 at R 40)", "feed", COLF["steel"], state, T(disc),
-                    material="ss", grade="M", src="fg"))
-    hs = w["housing"] / 2
-    wt = w["wall"]
-    shell = _box(-hs, hs, -hs, hs, z["floor1"], z["wall1"]).cut(
-        _box(-hs + wt, hs - wt, -hs + wt, hs - wt, z["floor1"] - 1, z["wall1"] + 1))
-    # ports: powder out and gas in on the left wall, cable gland on the back wall
-    shell = shell.cut(_cyl((-hs - 1, 0, z["disc1"] + 26), (1, 0, 0), 6.5, wt + 2))
-    shell = shell.cut(_cyl((-hs - 1, 50, z["wall1"] - 40), (1, 0, 0), 6.5, wt + 2))
-    shell = shell.cut(_cyl((hx, hs + 1, z["wall1"] - 22), (0, -1, 0), 6.0, wt + 2))
-    P.append(M.Part(f"{name}: housing (6 mm walls, O-ring lid)", "feed", COLF["al"], state, T(shell), material="al",
-                    grade="M", src="fg"))
-    lid = _box(-hs, hs, -hs, hs, z["wall1"], z["lid1"])
-    P.append(M.Part(f"{name}: lid", "feed", COLF["al"], state, T(lid), material="al", grade="M", src="fg"))
-    knobs = [_cylz(sx * (hs - 14), sy * (hs - 14), z["lid1"], z["lid1"] + 7.5, 12.0).fuse(
-        _cylz(sx * (hs - 14), sy * (hs - 14), z["lid1"] + 7.5, z["lid1"] + 9.5, 6.0))
-        for sx in (-1, 1) for sy in (-1, 1)]
-    P.append(M.Part(f"{name}: lid thumb screws (4, DIN 464 M6)", "feed", COLF["steel"], state, T(_fuse(*knobs)),
-                    mass=0.08, grade="B", src="din464"))
-    # hopper: outlet tube, 18 deg cone (mass flow, see feeders_gas_flow), cylinder, flange
-    R, r0, tw = w["hopper_R"], w["hopper_r0"], w["hopper_wall"]
-    prof = [(r0, z["tube0"]), (r0 + w["tube_wall"], z["tube0"]), (r0 + w["tube_wall"], z["cone0"] - 1.0),
-            (r0 + tw, z["cone0"]), (R + tw, z["cone1"]),
-            (R + tw, z["cyl1"]), (w["flange_d"] / 2, z["cyl1"]), (w["flange_d"] / 2, z["flange1"]),
-            (R, z["flange1"]), (R, z["cone1"]), (r0, z["cone0"])]
-    hop = _revolve_profile(prof, hx, 0)
-    P.append(M.Part(f"{name}: hopper (176 mL, 18 deg cone, 6 mm outlet)", "feed", COLF["hopper"], state, T(hop),
-                    material="ss", grade="M", src="fg"))
-    yoke = _box(hx - 6, hx + 6, -w["flange_d"] / 2, w["flange_d"] / 2, z["flange1"], z["yoke1"])
-    yoke = yoke.fuse(_box(hx - 6, hx + 6, -6, 26, z["yoke1"], z["cell0"]))
-    P.append(M.Part(f"{name}: hopper yoke", "feed", COLF["steel"], state, T(yoke), material="al", grade="M",
-                    src="fg"))
-    # load cell along Y above the hopper: free end over the hopper axis, fixed end on a bracket on the back wall
-    cell = load_cell(-0.0, 0.0, 0.0).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 90)
-    cell = cell.translate(cq.Vector(hx, -6.0, z["cell0"]))
-    P.append(M.Part(f"{name}: load cell (TAL220B, 5 kg)", "feed", "#9e9e9e", state, T(cell), mass=TAL220B["mass"],
-                    grade=TAL220B["grade"], src=TAL220B["src"]))
-    brk = _box(hx - 8, hx + 8, 48, hs - wt, z["cell0"] - 40, z["cell0"])
-    P.append(M.Part(f"{name}: load-cell bracket", "feed", COLF["steel"], state, T(brk), material="al", grade="M",
-                    src="fg"))
-    # fixed PTFE shoe around the outlet tube, riding on the disc, on an arm from the floor
-    shoe = _cylz(hx, 0, z["disc1"] + 0.2, z["disc1"] + w["shoe_h"], 9.0).cut(
-        _cylz(hx, 0, z["disc1"], z["disc1"] + w["shoe_h"] + 1, w["shoe_bore_r"]))
-    shoe = shoe.fuse(_box(hx + 9, hs - wt, -5, 5, z["disc1"] + 2, z["disc1"] + w["shoe_h"]))
-    P.append(M.Part(f"{name}: outlet shoe (PTFE) and arm", "feed", "#f0f0f0", state, T(shoe), material="pc",
-                    grade="M", src="fg"))
-    pick = _box(px - 8, px + 8, -7, 7, z["disc1"] + 0.3, z["disc1"] + 14).fuse(
-        _cylz(px, 0, z["disc1"] + 14, z["disc1"] + 26, 3.0))
-    P.append(M.Part(f"{name}: suction pickup", "feed", COLF["brass"], state, T(pick), material="brass", grade="M",
-                    src="fg"))
-    pts = [[px, 0, z["disc1"] + 26], [px, 0, z["disc1"] + 26 + 0.1], [-hs + 2, 0, z["disc1"] + 26]]
-    return P
+    Tp = lambda pts: np.asarray(pts, float) + np.array([ox, oy, oz])   # noqa: E731
+    P, weighed = [], []
+
+    def add(label, shape, color, *, wgt, **kw):
+        part = M.Part(f"{name}: {label}", "feed", color, state, None if shape is None else T(shape), **kw)
+        P.append(part)
+        if wgt:
+            weighed.append(part)
+        return part
+
+    px0, px1, py, pt = w["pad"]
+    add("isolation pad (10 mm neoprene)", _box(px0, px1, -py, py, 0, z["pad1"]), COLF["rubber"], wgt=False,
+        mass=round((px1 - px0) * 2 * py * pt * 1.25e-6, 2), grade="M", src="fg")
+    add("base plate", _box(px0, px1, -py, py, z["pad1"], z["base1"]), COLF["al"], wgt=False, material="al",
+        grade="M", src="fg")
+    cx0 = w["cell_x0"]
+    add("load-cell shim", _box(cx0, cx0 + 15, -8, 8, z["base1"], z["cell0"]), COLF["al"], wgt=False, material="al",
+        grade="M", src="fg")
+    add(f"load cell (TAL220B 5 kg, 55 x 12.7 x 12.7)", load_cell(cx0, 0.0, z["cell0"]), "#b9c3cc", wgt=False,
+        mass=TAL220B["mass"], grade="B", src="tal220b")
+    stops = [_cylz(sx, sy, z["base1"], z["plate0"] - w["stop_gap"], w["stop_r"]) for sx, sy in w["stops_at"]]
+    add(f"overload stops (2, {w['stop_gap']:.0f} mm under the module)", _fuse(*stops), COLF["steel"], wgt=False,
+        material="steel", grade="M", src="fg")
+    ex0, ex1, ey0, ey1, eh, et = w["ebox"]
+    shell = _box(ex0, ex1, ey0, ey1, z["base1"], z["base1"] + eh).cut(
+        _box(ex0 + et, ex1 - et, ey0 + et, ey1 - et, z["base1"] + et, z["base1"] + eh - et))
+    add("electronics box (ABS)", shell, "#3b3f44", wgt=False, mass=0.12, grade="M", src="fg")
+    bz = z["base1"] + et + 1.0
+    add("load-cell amplifier (Adafruit 4538 NAU7802 Rev C)", board(ex0 + 5, ey0 + 5, bz, NAU7802, NAU7802["tb"][4]),
+        COLF["pcb"], wgt=False, mass=0.0023, grade="A", src="nau7802")
+    add("stepper controller (Pololu Tic T500)", board(ex0 + 2.5, -8.0, bz, TIC_T500, TIC_T500["top"]), "#2a7a3a",
+        wgt=False, mass=0.006, grade="A", src="tic")
+    qx0, qx1, qy0, qy1, qz1 = w["post"]
+    post = _box(qx0, qx1, qy0, qy1, z["base1"], qz1).fuse(_box(qx0, qx1 + 4, qy0, qy1, qz1 - 30, qz1))
+    add("clip post (slack loops to the fixed lines)", post, COLF["al"], wgt=False, material="al", grade="M",
+        src="fg")
+    # ---- the weighed module
+    hp, ht = w["plate"]
+    add("module plate (housing floor)", _box(-hp, hp, -hp, hp, z["plate0"], z["plate1"]).cut(
+        _cylz(0, 0, z["plate0"] - 1, z["plate1"] + 1, 3.0)).cut(
+        _cylz(0, 0, z["plate0"] - 1, z["plate0"] + NEMA17["boss_h"], NEMA17["boss_d"] / 2 + 0.25)),
+        COLF["al"], wgt=True, material="al", grade="M", src="fg")
+    xl = cx0 + TAL220B["holes"][1][0]
+    add("load post (cell to module)", _box(xl - 7.5, xl + 7.5, -8, 8, z["cell1"], z["plate0"]), COLF["al"],
+        wgt=True, material="al", grade="M", src="fg")
+    add("stepper (Pololu 2267, NEMA 17, 42 x 38)", nema17((0, 0, z["plate0"])), COLF["motor"], wgt=True,
+        mass=NEMA17["mass"], grade=NEMA17["grade"], src=NEMA17["src"])
+    disc = _cylz(0, 0, z["disc0"], z["disc1"], w["disc_r"]).fuse(
+        _cylz(0, 0, z["disc1"], z["disc1"] + w["hub_h"], w["hub_r"]))
+    gr = w["groove_r"]
+    disc = disc.cut(_cylz(0, 0, z["disc1"] - w["groove_d"], z["disc1"] + 0.01, gr + w["groove_w"] / 2).cut(
+        _cylz(0, 0, z["disc1"] - 1, z["disc1"] + 1, gr - w["groove_w"] / 2)))
+    disc = disc.cut(_cylz(0, 0, z["disc0"] - 1, z["disc1"] + w["hub_h"] + 1, NEMA17["shaft_d"] / 2))
+    add(f"grooved disc (stainless, {w['groove_w']} x {w['groove_d']} mm groove at R {gr:.0f})", disc, "#aab4bd",
+        wgt=True, material="ss", grade="M", src="fg")
+    hr, wt = w["housing_r"], w["wall"]
+    r0, r1, rt = w["ring"]
+    hous = _cylz(0, 0, z["plate1"], z["wall1"], hr).cut(_cylz(0, 0, z["plate1"] - 1, z["wall1"] + 1, hr - wt))
+    hous = hous.fuse(_cylz(0, 0, z["wall1"] - rt, z["wall1"], r1).cut(_cylz(0, 0, z["wall1"] - rt - 1,
+                                                                            z["wall1"] + 1, r0)))
+    a = math.radians(w["gas_in_deg"])
+    pz = z["disc1"] + w["pickup_z"]
+    for (cx_, cy_, cz_, dx_, dy_) in ((-hr + wt / 2, 0.0, pz, -1.0, 0.0),
+                                      (hr * math.cos(a), hr * math.sin(a), w["gas_in_z"], math.cos(a), math.sin(a))):
+        hous = hous.cut(_cyl((cx_ - dx_ * 10, cy_ - dy_ * 10, cz_), (dx_, dy_, 0), 3.2, 20))
+    add("housing (aluminum tube, 150 OD)", hous, "#8c99a6", wgt=True, material="al", grade="M", src="fg")
+    hx = gr                                                        # hopper axis over the groove, at +X
+    lid = _cylz(0, 0, z["wall1"], z["lid1"], r1).cut(_cylz(hx, 0, z["wall1"] - 1, z["lid1"] + 1, w["collar"][0]))
+    lid = lid.fuse(_cylz(hx, 0, z["lid1"], z["cyl1"], w["collar"][1]).cut(
+        _cylz(hx, 0, z["lid1"] - 1, z["cyl1"] + 1, w["collar"][0])))
+    add("lid with hopper collar", lid, COLF["al"], wgt=True, material="al", grade="M", src="fg")
+    sc = [_cylz(80 * math.cos(math.radians(d)), 80 * math.sin(math.radians(d)), z["lid1"], z["lid1"] + 9, 8.0)
+          for d in (30, 90, 150, 210, 270, 330)]
+    add("lid screws (6, DIN 464 M5 knurled)", _fuse(*sc), COLF["steel"], wgt=True, mass=6 * 0.012, grade="B",
+        src="din464")
+    add("pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction)",
+        _cylz(-45, -45, z["lid1"], z["lid1"] + 12, 6.0), COLF["brass"], wgt=True, mass=0.02, grade="M", src="fg")
+    R, r0h, wl = w["hopper_R"], w["hopper_r0"], w["hopper_wall"]
+    prof = [(r0h, z["tube0"]), (r0h + wl, z["tube0"]), (r0h + wl, z["cone0"]), (R + wl, z["cone1"]),
+            (R + wl, z["cyl1"]), (w["hopper_flange"][0], z["cyl1"]), (w["hopper_flange"][0], z["flange1"]),
+            (R, z["flange1"]), (R, z["cone1"]), (r0h, z["cone0"])]
+    add(f"hopper canister ({wf_hopper_volume_ml():.0f} mL, {w['hopper_theta']:.0f} deg cone, 316L)",
+        _revolve_profile(prof, hx, 0.0), COLF["hopper"], wgt=True, material="ss", grade="M", src="fg")
+    add("hopper cap (screw cap, sealed for transfer from the glovebox)",
+        _cylz(hx, 0, z["flange1"], z["cap1"], w["cap"][0]), "#d9d9d9", wgt=True, mass=0.03, grade="M", src="fg")
+    pk = _box(-gr - 8, -gr + 8, -8, 8, z["tube0"], pz + 5).cut(_cylz(-gr, 0, z["tube0"] - 1, pz, 2.0))
+    add("suction pickup (PTFE)", pk, "#f2f2f2", wgt=True, mass=0.005, grade="M", src="fg")
+    tube = _cyl((-gr - 8, 0, pz), (-1, 0, 0), 3.0, hr - gr - 8 + 4).cut(
+        _cyl((-gr - 9, 0, pz), (-1, 0, 0), 2.0, hr - gr + 6))
+    add("pickup tube (6 x 4 stainless)", tube, "#c0c6cc", wgt=True, material="ss", grade="M", src="fg")
+    fit = [_cyl((-hr, 0, pz), (-1, 0, 0), 6.0, 16.0).cut(_cyl((-hr + 1, 0, pz), (-1, 0, 0), 3.0, 18.0)),
+           _cyl((hr * math.cos(a), hr * math.sin(a), w["gas_in_z"]), (math.cos(a), math.sin(a), 0), 6.0, 16.0).cut(
+               _cyl((hr * math.cos(a), hr * math.sin(a), w["gas_in_z"]), (math.cos(a), math.sin(a), 0), 3.0, 18.0))]
+    add("compression fittings (2, 6 mm tube, powder out and gas in)", _fuse(*fit), COLF["brass"], wgt=True,
+        mass=0.04, grade="M", src="fg")
+    # ---- slack loops from the module's fittings to the clip post (they continue as the fixed lines)
+    ports = wf_ports((0, 0, 0))
+    pp = ports["powder"]
+    p_out = np.array([-hr - 12.0, 0.0, pz])
+    loop_p, _ = M.fillet_path([p_out, np.array([pp[0], pp[1], pz]), pp], 110.0)
+    g0 = np.array([(hr + 12.0) * math.cos(a), (hr + 12.0) * math.sin(a), w["gas_in_z"]])
+    loop_g = M.hermite(g0, (math.cos(a) * 150, math.sin(a) * 150, 0), ports["gas"], (0, 0, 150.0), 60)
+    add("powder loop (antistatic 6 x 4 PU)", None, COLF["hose"], wgt=False, mass=0.01, grade="B", src="smc_tau")
+    P[-1].mesh = M.tube_mesh(Tp(loop_p), 3.0)
+    add("carrier-gas loop (6 x 4 PU)", None, COLF["gas"], wgt=False, mass=0.01, grade="B", src="smc_tu")
+    P[-1].mesh = M.tube_mesh(Tp(loop_g), 3.0)
+    clip = [_cyl((qx1 + 4, pp[1], pp[2]), (1, 0, 0), 5.5, 9.0),
+            _cyl((qx1 + 4, ports["gas"][1], ports["gas"][2]), (1, 0, 0), 5.5, 9.0)]
+    add("P-clips (2)", _fuse(*clip).cut(_cylz(pp[0], pp[1], pp[2] - 20, pp[2] + 20, 3.6)).cut(
+        _cylz(ports["gas"][0], ports["gas"][1], pp[2] - 20, pp[2] + 20, 3.6)), COLF["steel"], wgt=False,
+        mass=0.01, grade="M", src="fg")
+    lead = M.hermite(np.array([0.0, -NEMA17["sq"] / 2 - 3.2, z["plate0"] - NEMA17["len"] + 4.6]), (0, -60.0, 0),
+                     np.array([ex0 - 1.0, -30.0, z["base1"] + 15]), (120.0, 0, 0), 40)
+    add("motor leads (4 x AWG 26, slack)", None, COLF["black"], wgt=False, mass=0.01, grade="B", src="pololu2267")
+    P[-1].mesh = M.tube_mesh(Tp(lead), 2.0)
+    m_w = sum(p.mass_kg() if hasattr(p, "mass_kg") else (p.mass or 0) for p in weighed)
+    info = {"weighed_kg": m_w, "weighed_parts": [p.name for p in weighed],
+            "loop_powder": Tp(loop_p),
+            "loop_min_r": {"powder": float(np.min(M.radii_along(loop_p))),
+                           "gas": float(np.min(M.radii_along(loop_g)))},
+            "levels": z}
+    return P, info
 
 
-# ------------------------------------------------------------------------------------------------ powder lines
 def polyline_radii(pts):
     """Minimum radius of curvature along a polyline (circumcircle of points ~10 mm apart), mm."""
     pts = np.asarray(pts, float)
@@ -454,6 +521,9 @@ def gas_panel_local():
             cq.Vector(uu, g["shelves_v"][row], g["shelf_d"] / 2))
         out.append((f"MFC, {lab} (Alicat BASIS {a['pn']})", m, dict(mass=a["mass"], grade="B", src="alicat",
                                                                     color="mfc")))
+    so = [_cylz(cu, cv, -g["t"] - LAY["panel_standoff"], -g["t"], 6.0)
+          for cu, cv in ((15, 15), (g["PU"] - 15, 15), (15, g["PV"] - 15), (g["PU"] - 15, g["PV"] - 15))]
+    out.append(("standoffs (4, M6, 40 mm)", _fuse(*so), dict(material="al", grade="M", src="fg", color="steel")))
     bh = [kq2e06(g["t"]).translate(cq.Vector(uu, g["outlet_v"], -g["t"])) for uu in g["outlets_u"]]
     out.append((f"bulkhead unions ({len(bh)}, SMC {KQ2E06['pn']})", _fuse(*bh),
                 dict(mass=len(bh) * KQ2E06["mass"], grade="B", src="smc_kq2", color="brass")))
@@ -474,3 +544,287 @@ def gas_panel_parts(M, T, state=6, name="Gas panel"):
         col = COLF.get(kw.pop("color"), "#999999")
         P.append(M.Part(f"{name}: {lab}", "gas", col, state, place(shp, T), **kw))
     return P
+
+
+# ------------------------------------------------------------------------------------------------ bought disc feeder
+# Class proxy for BOM H03 until the NTO listing is read: Raycham RC-PGF-S, a single-hopper touch-screen disc feeder
+# (maker's page: 35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove; grade B), its stack scaled from the maker's photo
+# at 2.01 mm/px (C). The NTO unit itself is D. Local frame: x toward the front (touch screen), y to its left, z up,
+# origin at the footprint center on the floor.
+CAB = {"w": 351.0, "d": 450.0, "h": 1000.0, "body_h": 526.0, "caster_h": 75.0, "bevel": 20.0,
+       "disc_housing": (93.5, 48.0), "neck": (60.0, 72.0), "cap_lo": (78.5, 40.0), "tube": (64.0, 257.0),
+       "cap_hi": (78.5, 32.0), "knob": (15.0, 24.0),
+       "outlet_dz": 22.0, "outlet_len": 35.0, "screen": (180.0, 130.0, 8.0), "mass": 45.0,
+       "hopper_l": 3.0, "groove": (10.0, 0.8), "rpm": (0.0, 10.0)}
+
+
+def cabinet_levels():
+    c = CAB
+    z = {"body1": c["body_h"]}
+    z["disc1"] = z["body1"] + c["disc_housing"][1]
+    z["neck1"] = z["disc1"] + c["neck"][1]
+    z["caplo1"] = z["neck1"] + c["cap_lo"][1]
+    z["tube1"] = z["caplo1"] + c["tube"][1]
+    z["caphi1"] = z["tube1"] + c["cap_hi"][1]
+    z["knob1"] = z["caphi1"] + c["knob"][1]
+    z["outlet"] = z["disc1"] + c["outlet_dz"]
+    return z
+
+
+def cabinet_local(outlet_side=+1):
+    """Shapes of one cabinet feeder in its local frame: [(label, shape, kw)], and the outlet point and direction."""
+    c, z = CAB, cabinet_levels()
+    d2, w2 = c["d"] / 2, c["w"] / 2
+    out = []
+    b = c["bevel"]
+    prof = [(-d2, c["caster_h"]), (d2, c["caster_h"]), (d2, c["body_h"] - b), (d2 - b, c["body_h"]),
+            (-d2 + b, c["body_h"]), (-d2, c["body_h"] - b)]
+    body = cq.Workplane("XZ").polyline(prof).close().extrude(c["w"]).val()
+    bb = body.BoundingBox()
+    body = body.translate(cq.Vector(0, -(bb.ymin + bb.ymax) / 2, 0))                 # top edges beveled (photo)
+    out.append(("cabinet (touch screen, PLC, disc drive)", body, dict(color="feeder", mass=c["mass"] - 6.0)))
+    cw = [_cylz(sx * (d2 - 45), sy * (w2 - 45), 0, c["caster_h"], 30.0) for sx in (-1, 1) for sy in (-1, 1)]
+    out.append(("casters (4)", _fuse(*cw), dict(color="black", mass=2.0)))
+    sw, sh, st = c["screen"]
+    out.append(("touch screen (7 in. class, estimate)", _box(d2, d2 + st, -sw / 2, sw / 2, c["body_h"] - 60 - sh,
+                                                             c["body_h"] - 60), dict(color="black", mass=0.6)))
+    hd = [_box(-60, 60, min(sy * w2, sy * (w2 + 25)), max(sy * w2, sy * (w2 + 25)), c["body_h"] - 90,
+               c["body_h"] - 70) for sy in (-1, 1)]
+    out.append(("side handles (2, estimate)", _fuse(*hd), dict(color="steel", mass=0.4)))
+    stack = _fuse(_cylz(0, 0, z["body1"], z["disc1"], c["disc_housing"][0]),
+                  _cylz(0, 0, z["disc1"], z["neck1"], c["neck"][0]),
+                  _cylz(0, 0, z["neck1"], z["caplo1"], c["cap_lo"][0]),
+                  _cylz(0, 0, z["tube1"], z["caphi1"], c["cap_hi"][0]),
+                  _cylz(0, 0, z["caphi1"], z["knob1"], c["knob"][0]))
+    out.append(("disc housing, neck and hopper caps", stack, dict(color="feeder_dark", mass=2.5)))
+    out.append((f"hopper tube ({c['hopper_l']:.0f} L, clear)", _cylz(0, 0, z["caplo1"], z["tube1"], c["tube"][0]),
+                dict(color="acrylic", mass=0.9)))
+    s = outlet_side
+    n0 = np.array([0.0, s * c["neck"][0] - s * 2.0, z["outlet"]])
+    dn = np.array([0.0, s * math.cos(math.radians(45)), math.sin(math.radians(45))])
+    fit = _cyl(tuple(n0), tuple(dn), 6.0, c["outlet_len"] + 2.0).cut(
+        _cyl(tuple(n0 + dn * 3), tuple(dn), 3.0, c["outlet_len"] + 2.0))
+    out.append(("powder outlet fitting (compression, 6 mm)", fit, dict(color="brass", mass=0.05)))
+    return out, n0 + dn * (c["outlet_len"] + 2.0), dn
+
+
+def place_local(shape, origin, yaw_deg):
+    return shape.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), yaw_deg).translate(cq.Vector(*origin))
+
+
+def rot_z(v, yaw_deg):
+    c, s = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
+    return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]])
+
+
+# ------------------------------------------------------------------------------------------------ layout
+# All world mm, baseline frame (origin at the frame's front-left floor corner). The feeders stand on the floor at the
+# machine's right side: a 1 m cabinet cannot sit on the old Z 1450 shelf (its hopper lid would be near Z 2450). The
+# weighing feeder has its own stand at the front-right, where small lots are loaded most often. The mixer hangs off
+# the right top rail; the main hose leaves it up and over the rail to a clamp at the rail, then makes the S-span to
+# the head. The gas panel is on the back face, near the chamber's back-wall diffusers and the cylinder.
+LAY = {
+    "cab": [{"name": "Powder feeder 1", "xy": (1285.0, 190.5), "yaw": 0.0, "outlet": +1},
+            {"name": "Powder feeder 2", "xy": (1285.0, 641.5), "yaw": 0.0, "outlet": -1}],
+    "wf_stand": (1140.0, 1560.0, -340.0, -40.0, 750.0),     # x0, x1, y0, y1, top
+    "wf_origin": (1412.0, -190.0),                          # weighing feeder pad center on the stand
+    "mixer": (1110.0, 425.0, 1400.0, 70.0, 25.0),           # x, y, body bottom z, body height, body radius
+    "mixer_inlets": 5, "mixer_inlet_r": 14.0,
+    "inlet_of": {"Powder feeder 1": 4, "Weighing feeder": 3, "Powder feeder 2": 1},   # inlets 0 and 2: spares
+    "clamp": (1000.0, 425.0, 1620.0),                       # main hose clamp on the right top rail
+    "bend_r": 110.0,                                        # main hose's fixed bend over the rail
+    "hose_k": 500.0,                                        # S-span Hermite tangent length
+    "panel_T": ((980.0, 893.0, 600.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, 1.0, 0.0)),
+    "panel_standoff": 40.0,
+    "hose_r": 110.0, "hose_od": 6.0,
+}
+
+
+def floor_dz(M):
+    """Floor-standing parts are pre-raised in the rack variant, which lowers everything not in RACK_KEEP."""
+    return M.RACK_DZ if getattr(M, "VARIANT", "baseline") == "rack" else 0.0
+
+
+def mixer_inlets():
+    x, y, z0, h, r = LAY["mixer"]
+    n, ri = LAY["mixer_inlets"], LAY["mixer_inlet_r"]
+    return [np.array([x + ri * math.cos(2 * math.pi * k / n), y + ri * math.sin(2 * math.pi * k / n), z0 - 20.0])
+            for k in range(n)]
+
+
+def main_hose_fixed(M):
+    """Mixer outlet up, a fixed bend over the right top rail, to the clamp."""
+    x, y, z0, h, r = LAY["mixer"]
+    cx, cy, cz = LAY["clamp"]
+    R = LAY["bend_r"]
+    top = np.array([x, y, z0 + h + 20.0])
+    pts, probs = M.fillet_path([top, np.array([x, y, cz]), np.array([cx, cy, cz])], R)
+    return pts, probs
+
+
+def main_hose_span(M, z=0.0):
+    h = M.head_z(z)
+    cx, cy, cz = LAY["clamp"]
+    p1 = np.array([M.V("head_x") + 115, M.V("head_y"), h["plate0"] + 38])   # end of the gland's elbow
+    K = LAY["hose_k"]
+    return M.hermite(np.array([cx, cy, cz]), (-K, 0, 0), p1, (-K, 0, 0), 160)
+
+
+def main_hose_route(M, z=0.0):
+    fixed, _ = main_hose_fixed(M)
+    span = main_hose_span(M, z)
+    return np.vstack([fixed[:-1], span])
+
+
+def feed_hoses(M, dz=0.0):
+    """Hoses from each feeder's outlet to a mixer inlet: list of (label, points). dz pre-raises the floor end."""
+    ins = mixer_inlets()
+    out = []
+    for k, cb in enumerate(LAY["cab"]):
+        _, p_out, d_out = cabinet_local(cb["outlet"])
+        p0 = rot_z(p_out, cb["yaw"]) + np.array([cb["xy"][0], cb["xy"][1], dz])
+        t0 = rot_z(d_out, cb["yaw"])
+        pin = ins[LAY["inlet_of"][cb["name"]]]
+        out.append((f"{cb['name']} hose to the mixer", M.hermite(p0, t0 * 500.0, pin, (0, 0, 700.0), 120)))
+    ports = wf_ports((LAY["wf_origin"][0], LAY["wf_origin"][1], LAY["wf_stand"][4] + dz))
+    p0, pin = ports["powder"], ins[LAY["inlet_of"]["Weighing feeder"]]
+    zc = (p0[2] + pin[2]) / 2.0                     # two 90 deg bends need 2 R of rise (rack variant: 250 mm)
+    pts, _ = M.fillet_path([p0, np.array([p0[0], p0[1], zc]), np.array([pin[0], pin[1], zc]), pin], LAY["hose_r"])
+    out.append(("Weighing feeder hose to the mixer", pts))
+    return out
+
+
+def panel_T():
+    return frame_matrix(*[np.array(v, float) for v in LAY["panel_T"]])
+
+
+def mixer_shapes():
+    """The 5-into-1 mixer (designed here: a machined aluminum body, inlets from below on a 14 mm circle, outlet on
+    top, compression fittings for 6 mm tube), its rail bracket, and the main hose's clamp on the right top rail."""
+    x, y, z0, h, r = LAY["mixer"]
+    body = _cylz(x, y, z0, z0 + h, r)
+    top = np.array([x, y, z0 + h])
+    for p in mixer_inlets():
+        a = np.array([p[0], p[1], z0])
+        d = top - a
+        body = body.cut(_cyl(tuple(a - d / np.linalg.norm(d) * 2), tuple(d), 2.0, float(np.linalg.norm(d)) + 4))
+    fits = [_cylz(p[0], p[1], z0 - 20.0, z0, 5.5).cut(_cylz(p[0], p[1], z0 - 21.0, z0 + 1, 3.0))
+            for p in mixer_inlets()]
+    fits.append(_cylz(x, y, z0 + h, z0 + h + 20.0, 5.5).cut(_cylz(x, y, z0 + h - 1, z0 + h + 21, 3.0)))
+    used = set(LAY["inlet_of"].values())
+    plugs = [_cylz(p[0], p[1], z0 - 18.0, z0 - 2.0, 3.0) for k, p in enumerate(mixer_inlets()) if k not in used]
+    brk = _box(1000.0, 1006.0, y - 25, y + 25, z0 + 20, 1600.0).fuse(
+        _box(1006.0, x - r, y - 12, y + 12, z0 + 20, z0 + 40))
+    cx, cy, cz = LAY["clamp"]
+    clamp = _box(cx - 32, cx - 2, cy - 15, cy + 15, 1600.0, 1606.0).fuse(
+        _box(cx - 20, cx - 8, cy - 4, cy + 4, 1606.0, cz - 5.9)).fuse(
+        _cyl((cx - 20, cy, cz), (1, 0, 0), 6.0, 12.0).cut(_cyl((cx - 21, cy, cz), (1, 0, 0), 3.6, 14.0)))
+    return body, _fuse(*fits), _fuse(*plugs), brk, clamp
+
+
+def wf_stand():
+    x0, x1, y0, y1, zt = LAY["wf_stand"]
+    legs = [_box(xx, xx + 30, yy, yy + 30, 0, zt - 6) for xx in (x0 + 10, x1 - 40) for yy in (y0 + 10, y1 - 40)]
+    shelf = _box(x0 + 10, x1 - 10, y0 + 10, y1 - 10, 150, 156)
+    return _fuse(_box(x0, x1, y0, y1, zt - 6, zt), shelf, *legs)
+
+
+def feeder_parts(M):
+    """This subsystem's state-5 parts: floor feeders, weighing feeder and its stand, hoses, mixer, clamp, main hose."""
+    dz = floor_dz(M)
+    P = []
+    for cb in LAY["cab"]:
+        shapes, _, _ = cabinet_local(cb["outlet"])
+        groups = {"cabinet": [], "stack": [], "outlet": []}
+        mass = {"cabinet": 0.0, "stack": 0.0, "outlet": 0.0}
+        for lab, s, kw in shapes:
+            g = "outlet" if "outlet" in lab else ("stack" if ("hopper" in lab or "disc housing" in lab) else "cabinet")
+            groups[g].append(s)
+            mass[g] += kw.get("mass", 0.0)
+        o = (cb["xy"][0], cb["xy"][1], dz)
+        note = ("BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade "
+                "D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo")
+        P.append(M.Part(f"{cb['name']}: cabinet on casters (touch screen, PLC; NTO class proxy)", "feed",
+                        COLF["feeder"], 5, place_local(_fuse(*groups["cabinet"]), o, cb["yaw"]), mass=mass["cabinet"],
+                        grade="D", src="raycham_pgf", note=note))
+        P.append(M.Part(f"{cb['name']}: disc housing and 3 L hopper (NTO class proxy)", "feed", COLF["acrylic"], 5,
+                        place_local(_fuse(*groups["stack"]), o, cb["yaw"]), mass=mass["stack"], grade="D",
+                        src="raycham_pgf", note=note))
+        P.append(M.Part(f"{cb['name']}: powder outlet fitting", "feed", COLF["brass"], 5,
+                        place_local(_fuse(*groups["outlet"]), o, cb["yaw"]), mass=mass["outlet"], grade="D",
+                        src="raycham_pgf", note="side and height scaled from the class photo (C for the proxy)"))
+    P.append(M.Part("Weighing feeder stand (welded steel table)", "feed", COLF["stand"], 5,
+                    wf_stand().translate(cq.Vector(0, 0, dz)), material="steel", grade="M", src="fg"))
+    wps, info = weighing_feeder(M, (LAY["wf_origin"][0], LAY["wf_origin"][1], LAY["wf_stand"][4] + dz), 5)
+    P += wps
+    for lab, pts in feed_hoses(M, dz):
+        P.append(M.Part(lab + " (antistatic 6 x 4 PU)", "feed", COLF["hose"], 5, None, mesh=M.tube_mesh(pts, 3.0),
+                        mass=round(polyline_length(pts) * 2.6e-5, 3), grade="B", src="smc_tau"))
+    body, fits, plugs, brk, clamp = mixer_shapes()
+    P.append(M.Part("Y mixer (5 into 1, machined aluminum)", "feed", "#2e7d4f", 5, body, material="al", grade="M",
+                    src="fg"))
+    P.append(M.Part("Y mixer fittings (6, compression, 6 mm) and 2 plugs", "feed", COLF["brass"], 5,
+                    _fuse(fits, plugs), mass=0.12, grade="M", src="fg"))
+    P.append(M.Part("Y mixer bracket (on the right top rail)", "feed", COLF["steel"], 5, brk, material="steel",
+                    grade="M", src="fg"))
+    P.append(M.Part("Main powder hose clamp (on the right top rail)", "feed", COLF["steel"], 5, clamp,
+                    material="steel", grade="M", src="fg"))
+    P.append(M.Part("Main powder hose (mixer to head, antistatic 6 x 4)", "feed", COLF["hose"], 5, None,
+                    group="flexz", mesh=M.tube_mesh(main_hose_route(M, 0.0), 3.0), mass=0.03, grade="B",
+                    src="smc_tau"))
+    return P
+
+
+# Designed contacts of this subsystem, matched by substring like checks.JOINTS (checks.py appends these).
+JOINTS_FG = [
+    ("disc housing and 3 L hopper", "powder outlet fitting", "outlet fitting threaded into the neck"),
+    ("hose to the mixer", "powder outlet fitting", "hose in the feeder's outlet fitting"),
+    ("hose to the mixer", "Y mixer fittings", "hose in its mixer fitting"),
+    ("Y mixer fittings", "Y mixer (5", "fittings threaded into the body"),
+    ("Y mixer (5", "Y mixer bracket", "mixer on its bracket"),
+    ("Y mixer bracket", "Frame rails", "bracket bolted to the right top rail"),
+    ("Main powder hose clamp", "Frame rails", "clamp bolted on the right top rail"),
+    ("Main powder hose clamp", "Main powder hose (", "hose in its clamp"),
+    ("Weighing feeder: compression fittings", "Weighing feeder: powder loop", "tube in its fitting"),
+    ("Weighing feeder: compression fittings", "Weighing feeder: carrier-gas loop", "tube in its fitting"),
+    ("Weighing feeder: compression fittings", "Weighing feeder: pickup tube", "tube in its fitting"),
+    ("Weighing feeder: powder loop", "Weighing feeder hose to the mixer", "one hose: the loop continues past the clip"),
+    ("Weighing feeder: P-clips", "Weighing feeder hose to the mixer", "hose in its clip"),
+    ("Weighing feeder: P-clips", "Weighing feeder: powder loop", "hose in its clip"),
+    ("Weighing feeder: P-clips", "Weighing feeder: carrier-gas loop", "hose in its clip"),
+    ("Weighing feeder: stepper", "Weighing feeder: motor leads", "leads leave the motor"),
+    ("Gas panel: standoffs", "Lower-bay side and back skins", "panel standoffs on the back skin"),
+]
+
+
+def powder_lines(M, z=0.0):
+    """Every powder line with its points (world, baseline): the main hose at Z position z and the static lines."""
+    out = [("Main powder hose (mixer to head)", main_hose_route(M, z))]
+    out += feed_hoses(M, 0.0)
+    _, info = weighing_feeder(M, (LAY["wf_origin"][0], LAY["wf_origin"][1], LAY["wf_stand"][4]), 5)
+    out.append(("Weighing feeder powder loop (slack, weighed side)", info["loop_powder"]))
+    return out
+
+
+CARRIER_L_MIN = 5.0   # carrier argon per line (estimate; Metco Twin 150 allows up to 16 NLPM, Raycham 1-20 L/min)
+
+
+def powder_line_report(M):
+    rows = []
+    for z in (0.0, 100.0, 200.0):
+        pts = main_hose_route(M, z)
+        rows.append(_line_row(M, f"Main powder hose, mixer to gland (z = {z:.0f})", pts))
+    for lab, pts in feed_hoses(M, floor_dz(M)):          # the rack variant's floor-to-rail lines are 150 mm shorter
+        rows.append(_line_row(M, lab, pts))
+    _, info = weighing_feeder(M, (LAY["wf_origin"][0], LAY["wf_origin"][1], LAY["wf_stand"][4]), 5)
+    rows.append(_line_row(M, "Weighing feeder powder loop (slack, inside the feeder)", info["loop_powder"]))
+    return rows
+
+
+def _line_row(M, name, pts):
+    r = float(np.min(M.radii_along(pts)))
+    L = polyline_length(pts)
+    idm = LAY["hose_od"] - 2.0
+    return {"line": name, "min_radius_mm": round(r, 1), "length_mm": round(L), "rise_mm": round(rise(pts)[0]),
+            "gas_m_s": round(FL.line_speed(CARRIER_L_MIN, idm), 2),
+            "transit_s": round(FL.transit_s(L, CARRIER_L_MIN, idm), 2), "ok_100": r >= 100.0}

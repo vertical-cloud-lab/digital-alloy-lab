@@ -188,6 +188,7 @@ JOINTS = [
     ("Substrate (robot table)", "Heater plate (robot table)", "stacked"),
     ("Test wall (robot table)", "Substrate (robot table)", "the build on its substrate"),
 ]
+JOINTS += M.FG.JOINTS_FG   # feeders and gas (issue 518): designed contacts listed in feeders_gas.py
 
 
 def joint_of(a, b):
@@ -486,7 +487,8 @@ def bend_check():
     out["fiber_spare_turns_on_400mm_coil"] = round((M.V("fiber_len") - L) / (math.pi * 400), 1)
     out["hose_min_radius_mm"] = hmin
     out["hose_note"] = "powder hose minimum radius 100 mm (estimate; a tighter bend risks pulsing and clogging)"
-    out["hose_ok_100"] = hmin >= 100
+    out["powder_lines"] = M.FG.powder_line_report(M)          # every powder line (issue 518)
+    out["hose_ok_100"] = hmin >= 100 and all(r["ok_100"] for r in out["powder_lines"])
     out["height_from_fiber_loop_mm"] = round(max(f["loop_top_Z"] for f in out["fiber"]) + 6 + 20, 0)
     # laser fit across the X width of the lower bay: box + rear connectors + strain relief + bend + fiber leg
     inner = M.V("frame_w") - 2 * M.V("tube")
@@ -760,7 +762,12 @@ def fit_and_mass():
          "h": frame[2]},
         {"module": "hood with Z tower (bolt-on)", "w": 660, "d": 610,
          "h": round(hood_top - M.D["roof_top"] + DZ(), 0)},
-        {"module": "feeder shelf with two feeders", "w": 320, "d": 830, "h": 560},
+        {"module": "disc feeder cabinet (NTO class proxy, Raycham RC-PGF-S outline)", "w": M.FG.CAB["w"],
+         "d": M.FG.CAB["d"], "h": M.FG.CAB["h"]},
+        {"module": "weighing feeder on its stand", "w": M.FG.LAY["wf_stand"][1] - M.FG.LAY["wf_stand"][0],
+         "d": M.FG.LAY["wf_stand"][3] - M.FG.LAY["wf_stand"][2], "h": round(M.FG.LAY["wf_stand"][4] +
+                                                                           M.FG.wf_levels()["cap1"])},
+        {"module": "gas panel", "w": M.FG.GP["PU"], "d": 220, "h": M.FG.GP["PV"]},
     ]
     if M.VARIANT == "rack":
         frame = (frame[0], frame[1], frame[2] - DZ())
@@ -846,9 +853,12 @@ def write_report(R):
           f"{d['fiber_spare_mm']:.0f} mm is {d['fiber_spare_turns_on_400mm_coil']} turns on the Ø400 coil in the "
           "lower bay.",
           f"- Main powder hose S-span: minimum radius {d['hose_min_radius_mm']} mm over the stroke "
-          f"({d['hose_note']}; ok = {d['hose_ok_100']}).",
+          f"({d['hose_note']}; all powder lines ok = {d['hose_ok_100']}).",
           f"- The fiber loop sets the machine height: hood top Z {d['height_from_fiber_loop_mm']:.0f} mm.", "",
           md_table(d["hose"], ["z", "min_radius_mm", "at"]),
+          "Every powder line (feeders_gas.py; carrier 5 L/min in 4 mm ID, estimate):", "",
+          md_table(d["powder_lines"], ["line", "min_radius_mm", "length_mm", "rise_mm", "gas_m_s", "transit_s",
+                                       "ok_100"]),
           f"Laser fit across the lower bay ({d['laser_fit_note']}):", "",
           md_table(d["laser_fit"], ["laser", "depth_mm", "rear_connector_room_mm", "largest_bend_mm", "ok_150",
                                     "ok_200", "frame_width_for_200_mm"])]
@@ -933,7 +943,8 @@ def write_variant_report(R):
          f"{bd['fiber_ok_150']}; meets 200: {bd['fiber_ok_200']}); route {bd['fiber_route_length_mm']:.0f} mm, "
          f"so {bd['fiber_spare_mm']:.0f} mm of the 10 m fiber coils in the rack "
          f"({bd['fiber_spare_turns_on_400mm_coil']} turns on Ø400).",
-         f"- Main powder hose minimum radius {bd['hose_min_radius_mm']} mm (unchanged).", "",
+         f"- Main powder hose minimum radius {bd['hose_min_radius_mm']} mm; every powder line at least 100 mm: "
+         f"{bd['hose_ok_100']} (the floor feeders stay put and their hoses are 150 mm shorter).", "",
          md_table(bd["fiber"], ["z", "min_radius_mm", "U_radius", "loop_top_Z", "length_mm"])]
     (OUT / "checks.md").write_text("\n".join(L))
 
