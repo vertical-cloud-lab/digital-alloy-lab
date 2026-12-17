@@ -695,8 +695,9 @@ LIFT_WAYS = ("down", "front", "right", "left", "back", "front-down 100", "right-
 # (as _lay grows a cable), and the planner's world holds it open meanwhile, so the parts behind it come apart and go in
 # on checked paths where they can. What must come off first slides off first: the beam tube's center section, split
 # for this, its halves straight out sideways (ft_checks.tube_removal: free 54 and 60 mm in FT-1, the halves 47.6 wide).
-# Box lid: the concealed hinges' L-pins along x (ft_model.door_hinge: y 188.0, z 154.6), free to 21 deg with the layer
-# camera on it (ef-checks.md: the camera meets the input-mirror block at 22). Cabinet door: on its left edge (as drawn,
+# Box lid: the concealed hinges' L-pins along x (ft_model.door_hinge: y 188.0, z 154.6), opened 21 deg, #350's free
+# angle with the layer camera on it (ef-checks.md: the camera met the input-mirror block as then drawn at 22; on the
+# merged model it swings free to 25, issue 493). Cabinet door: on its left edge (as drawn,
 # the -y edge; enclosures.py: hinges at x = 0 of the enclosure's own frame), opened 95 deg toward +x. Cube door: the
 # two P106868 hinges' pin, vertical (ef-checks.md: pin (-186.8, -113.8), free to 120 deg), opened 100 deg toward -y.
 CUBE_DOOR = ("Cube front plate", "Door quick knobs", "Door interlock key", "Raking light from -y",
