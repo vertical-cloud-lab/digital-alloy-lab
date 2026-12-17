@@ -1006,16 +1006,17 @@ beat(S, "Valve coils",
 
 purge = rows_of(PURGE)
 beat(S, "The purge, by the numbers",
-     "Purging at 20 liters a minute through the nozzle alone, the box reaches 1000 parts per million in 13 to 31 "
-     "minutes, and 100 in 18 to 45. The flow model says a low diffuser and a high vent would cut that to about 3 "
-     "minutes, but neither is designed yet.",
-     table("Purge at 20 L/min (out/purge.csv)", ["Target", "Volume changes", "Ideal", "Expected", "Argon"],
-           [[f"{r['target_ppm']} ppm", r["volume_changes"], f"{r['ideal_min']} min",
-             f"{r['real_min_low']}-{r['real_min_high']} min", f"{r['argon_L_low']}-{r['argon_L_high']} L"]
+     "Purging at 20 liters a minute through a diffuser low on one wall, out a vent at the top of the door, the "
+     "flow model reaches 1000 parts per million in about 3 minutes and 100 in about 5. Perfect mixing, the slow "
+     "end, takes 6 and 9. Through the nozzle alone it would take over half an hour.",
+     table("Purge at 20 L/min (out/purge.csv)", ["Target", "Volume changes", "Expected (purge CFD)",
+                                                 "Perfect mixing", "Argon"],
+           [[f"{r['target_ppm']} ppm", r["volume_changes"], f"{r['real_min_low']} min",
+             f"{r['real_min_high']} min", f"{r['argon_L_low']}-{r['argon_L_high']} L"]
             for r in purge], ["model"] * len(purge)),
      [("Box gas", "about 23.5 L", "source"), ("CFD: nozzle alone", "33-50 min to 1000 ppm", "model"),
-      ("CFD: diffuser + vent", "2.6 min (R3: 3.1)", "model"), ("Diffuser, vent", "not chosen", "gap")],
-     gap="Not designed: the purge diffuser and the door-top vent", min_s=7,
+      ("CFD: diffuser + vent", "3.1 min (R3.3; v1 2.6)", "model"), ("Diffuser, vent", "G9: part not chosen", "gap")],
+     gap="Not chosen: the purge diffuser's and the door-top vent's parts (G9)", min_s=7,
      src=(PURGE, FTR + " §3.4", PARTS + " G9"))
 
 beat(S, "The purge sequence",

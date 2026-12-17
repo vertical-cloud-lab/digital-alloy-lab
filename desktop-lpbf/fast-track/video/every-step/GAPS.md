@@ -161,7 +161,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 1:50:15 | 4.0073 | Box pressure, from the flow model | Not chosen: the box relief and the flow-cap orifice |
 | 1:50:57 | 4.0075 | Oxygen instruments: power and signal | Not in the cable list: the O2 instruments' power and signal |
 | 1:51:15 | 4.0076 | Valve coils | Not in the cable list: the four valve cables |
-| 1:51:27 | 4.0077 | The purge, by the numbers | Not designed: the purge diffuser and the door-top vent |
+| 1:51:27 | 4.0077 | The purge, by the numbers | Not chosen: the purge diffuser's and the door-top vent's parts (G9) |
 | 1:52:05 | 4.0079 | Leak checks, joint by joint | Not written yet: the box pressure-decay test |
 | 1:53:16 | 4.0084 | Mains current at FT-1 | Open with Facilities: a 15 A outlet or a 20 A circuit (chapter 5) |
 | 1:54:36 | 4.0089 | Move the main valve ahead of the meter | Open: re-plumb the main valve between the regulator and the flowmeter |
