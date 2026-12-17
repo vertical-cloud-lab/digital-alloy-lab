@@ -36,11 +36,11 @@ rounds anything over $1,000 to the nearest $500.
 - **Thursday morning, in this order** (section 0):
   1. Send the ME office one line about its break staffing and Thursday's and Friday's order cut-off.
   2. Start the slowest orders to place: the quotes, requisitions and POs. The Zaber requisition (M1d, M2 and C5's 48 V
-     supply, about $6,500) reaches Zaber about Thu Jan 14 (Mon Dec 28 at best). The stages
+     supply, about $6,000) reaches Zaber about Thu Jan 14 (Mon Dec 28 at best). The stages
      are then in hand about Wed Jan 20 - Fri Jan 29, after FT-1's Jan 11, so FT-1 waits for them.
   3. Use the card where it helps (section 0a):
      - SendCutSend's CNC pieces, by 1 pm Mountain;
-     - Xometry's, in the same sitting as the re-quote: about $550 less for the same dates;
+     - Xometry's, in the same sitting as the re-quote: about $550 less, still in time for S2 and FT-0, on slower tiers;
      - the used one-offs;
      - 101 CTB's stock, only if that session happens.
   4. Approve everything else through ME Orders: 74 rows, about $27,500.
@@ -52,7 +52,7 @@ rounds anything over $1,000 to the nearest $500.
   - **The laser (L1):** in hand Mon Dec 28 - Tue Jan 5. It is 100 lb on LTL freight, so it goes to BYU's
     freight dock at the ELLB (2350 N Freedom Blvd) first.
   - **The Zaber stages:** in hand about Wed Jan 20 - Fri Jan 29, or about Fri Feb 5 if the
-    office is closed over the break.
+    requisition takes 3 weeks to reach Zaber.
   - **Approve-by dates:** the dates after Thursday (Mon Jan 4) assume the office
     places orders again from Jan 4. Approving on Thursday costs nothing and removes that risk.
 - **Order now: 23 rows, about $21,500.**
@@ -88,7 +88,7 @@ rounds anything over $1,000 to the nearest $500.
   - **MON1** (the layer camera): in hand about Mon Jan 11 at the high end of the lead, against FT-0's Thu Jan 7. Digi-Key has 0 and expects 90 on Dec 28. If it hasn't come by FT-0, photograph the tracks off the machine.
   - **MON2** (the raking lights): in hand about Fri Jan 29 at the high end of the lead, against FT-0's Thu Jan 7. The LED (MCWHL7) is on lead time and SM1T2 ships from overseas. If they haven't come by FT-0, a bench lamp can stand in for the raking light.
   - **G1b** (FT-1's argon regulator and flowmeter): in hand about Mon Jan 11 at the high end of the lead, against FT-1's Mon Jan 11. Not late for FT-1 (Jan 11), but it lands after the break.
-  - **M1d** (the recoater stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. A requisition (with M2 and C5's 48 V supply, about $6,500): Zaber has it about Jan 14, then 3-10 business days with customs. FT-1 waits for it.
+  - **M1d** (the recoater stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. A requisition (with M2 and C5's 48 V supply, about $6,000): Zaber has it about Jan 14, then 3-10 business days with customs. FT-1 waits for it.
   - **M1e** (the recoater chain's cordsets): in hand about Fri Jan 22 at the high end of the lead, against FT-1's Mon Jan 11. One cordset (7000-08101) is out until Jan 18. Ask Digi-Key for another length or maker.
   - **M2** (the piston stage): in hand about Fri Jan 29 at the high end of the lead, against FT-1's Mon Jan 11. As M1d.
   - Rows whose pages showed no lead time, or that have no part chosen yet (B3, L11, E1, S11, S25, G10, G2, G7, S17, S23), are assumed at 3-10 business days, so in hand Thu Jan 7 at worst. Choose the parts on Thursday and the dates firm up.
@@ -102,8 +102,8 @@ rounds anything over $1,000 to the nearest $500.
   - The 80/20 cut lengths are the slowest of these. Order them cut only, and tap the ends by hand at the bench (no
     shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
-  - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at $2,100, plus $300-600 of freight.
-  - The Zaber order is about $6,500, over that limit, and BYU Purchasing says a request to raise the limit "will not
+  - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at about $2,000, plus $300-600 of freight.
+  - The Zaber order is about $6,000, over that limit, and BYU Purchasing says a request to raise the limit "will not
     be approved". So it is a requisition (a Workday PO), and over the break that makes the stages the slowest part of
     FT-1: start it on Thursday. It is also past the $5,000 at which Purchasing recommends competitive bids, and Zaber
     may need setting up as a vendor; ask the office about both.
@@ -128,9 +128,9 @@ rounds anything over $1,000 to the nearest $500.
 
 | id | item | group | why a quote or PO | price | the vendor has it | in hand | first needed |
 |---|---|---|---|---|---|---|---|
-| M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 2 | now | over $3,500 (with M2 and C5's 48 V supply); don't split it | $3,004 | about Thu Jan 14 (Mon Dec 28 at best) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed) | FT-1, Mon Jan 11 |
-| M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | now | as M1d | $3,025 | about Thu Jan 14 (Mon Dec 28 at best) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed) | FT-1, Mon Jan 11 |
-| F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | a wire-EDM quote | $350.00 | about Thu Jan 14 (Mon Dec 28 at best) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed; lead assumed) | FT-1, Mon Jan 11 |
+| M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 2 | now | over $3,500 (with M2 and C5's 48 V supply); don't split it | $3,004 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 |
+| M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | now | as M1d | $3,025 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 |
+| F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | a wire-EDM quote | $350.00 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks; lead assumed) | FT-1, Mon Jan 11 |
 
    For the Zaber stages, request Zaber's quote online first thing (the "Buy / Quote" button on each stage's page).
    A requisition needs a written quote anyway, and Zaber's holiday banner says it "will continue to provide accurate
@@ -152,7 +152,7 @@ office's closure is involved.
 | order | rows | price | through ME Orders (placed Fri Dec 18) | on Sterling's card (placed Thu Dec 17) | what the card changes |
 |---|---|---:|---|---|---|
 | **SendCutSend CNC** | MK-09c, MK-09g | $627.36 | in hand Wed Dec 23 if the office places it by 12:00 PM PT (1 pm Mountain) Friday; Mon Dec 28 after that | in hand Tue Dec 22, if paid by 1 pm Mountain Thursday | 1 day sooner, or 6 if the office misses Friday's cut-off. The S1 frame's brackets and gussets: bench work over the break |
-| **Xometry CNC** (after the re-quote) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,500-$2,000 | the cheapest tiers still in time: $2,232, in hand Mon Jan 4 - Thu Jan 7 | the cheapest tiers in time: $1,679, in hand Mon Jan 4 - Thu Jan 7 | About $553 less for the same dates: a day later, the cheaper tiers miss S2's Jan 6 and FT-0's Jan 7. Sterling re-quotes anyway, so he can pay in the same sitting |
+| **Xometry CNC** (after the re-quote) | MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 | $1,500-$2,000 | the cheapest tiers still in time: $2,232, in hand Mon Jan 4 - Thu Jan 7 | the cheapest tiers in time: $1,679, in hand Mon Jan 4 - Thu Jan 7 | About $553 less, still in time for S2's Jan 6 and FT-0's Jan 7, but on slower tiers: MK-02a lands about Jan 6 and MK-03 and MK-07 about Jan 7, not Jan 4, and MK-03 and MK-05 come on the economy tier (made outside the US; customs not counted). Placed by the office a day later, those tiers miss the need dates. Sterling re-quotes anyway, so he can pay in the same sitting |
 | **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the earliest, after a 7:30 am start | McMaster's 'Delivers tomorrow': in hand Fri Dec 18 | The session can only happen with the card. Without it, skip the session: it moves no date |
 | AutomationDirect (the whole Thursday order) | C6 | $1,000 | its slowest row on the path in hand Tue Dec 22 | Mon Dec 21 | 1 day sooner: the cabinet rails step's parts in Mon Dec 21, not Tue Dec 22 |
 | 80/20 (the whole Thursday order) | B10, B5, E4, L12, C6b | $2,139 | its slowest row on the path in hand Thu Jan 7 | Wed Jan 6 | 1 day sooner: the cabinet wiring step's parts in Mon Jan 4, not Tue Jan 5 |
@@ -227,8 +227,8 @@ the date the schedule first needs the part.
 
 | id | item | via | vendor: part number (link) | qty | price today | stock and lead today (quoted) | lead, bd | approve by | placed | in hand | first needed | why now |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | quote or PO: over $3,500 (with M2 and C5's 48 V supply); don't split it | [Zaber: X-LSM150B-E03](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) | 1 | $3,004 | 'Starting Price: $3,004'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; banner: 'Due to holidays, Zaber's lead times may be longer than advertised until Jan… | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
-| M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | quote or PO: as M1d | [Zaber: X-VSR20A-E01](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) | 1 | $3,025 | 'Starting Price: $3,025'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; the same holiday banner | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
+| M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | quote or PO: over $3,500 (with M2 and C5's 48 V supply); don't split it | [Zaber: X-LSM150B-E03](https://www.zaber.com/products/linear-stages/X-LSM-E/details/X-LSM150B-E03) | 1 | $3,004 | 'Starting Price: $3,004'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; banner: 'Due to holidays, Zaber's lead times may be longer than advertised until Jan… | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
+| M2 | Piston stage: 20 mm vertical lift, 0.095 um microstep, 100 N | quote or PO: as M1d | [Zaber: X-VSR20A-E01](https://www.zaber.com/products/vertical-stages/X-VSR-E/details/X-VSR20A-E01) | 1 | $3,025 | 'Starting Price: $3,025'; 'Lead Time: 1-5 Days'; 'Buy / Quote'; the same holiday banner | 3-10 | Thu Dec 17 | about Thu Jan 14 (Mon Dec 28 at best, Fri Jan 22 if it takes 3 weeks) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks) | FT-1, Mon Jan 11 **late** | Zaber's holiday closures |
 | L1 | 400 W single-mode CW fiber laser, 1070 nm | Sterling's card: one in stock at OCO; the card holds it a day sooner (ME Orders can buy from OCO's own store) | [OCO Industrial (own store): IPG YLR-400-SM-EOS, SKU M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860) | 1 | $2,100 | $2,099.99; '1 in stock · ready to ship'; 'Used - Good Condition'; 1 phase 220 VAC, 100 lb; 'Ships from El Paso, TX. Most orders head out the same day… | 3-7 | Thu Dec 17 | Thu Dec 17 | Mon Dec 28 - Tue Jan 5 (freight, through the ELLB dock) | S1, Mon Dec 28 **late** | used one-off (OCO has 1) |
 | L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optic | Sterling's card: eBay, 'LAST ONE'; through ME Orders eBay carries 'special purchasing requirements' | [eBay (Leander TX): SCANLAB hurrySCAN 25, eBay 358291508540](https://www.ebay.com/itm/358291508540) | 1 | $1,340 | US $1,286.29 or Best Offer + US $53.73 UPS Ground; 'LAST ONE'; 'Used', 'Removed from a working system'; 'Estimated between Fri, Dec 18 and Tue, Dec 2… | 1-3 | Thu Dec 17 | Thu Dec 17 | Fri Dec 18 - Tue Dec 22 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off ('LAST ONE') |
 | L4 | f-theta lens, f = 254 mm, 1064 nm | Sterling's card: eBay; as L3 | [eBay (Baroda MI): LINOS F-Theta-Ronar 4401-288-000-20 (f = 254 mm, 1064 nm), eBay 298724791756](https://www.ebay.com/itm/298724791756) | 1 | $539.99 | US $539.99 or Best Offer (was $599.99; $514.99 with a coupon); 'Free delivery - Arrives before Christmas', 'Get it between Sat, Dec 19 and Wed, Dec 2… | 2-4 | Thu Dec 17 | Thu Dec 17 | Mon Dec 21 - Wed Dec 23 (Jan 4 if 350 EB is closed) | S1, Mon Dec 28 | used one-off |
@@ -279,7 +279,8 @@ the date the schedule first needs the part.
     fixed to the fiber. The 25 mm head takes that beam. Read the label on arrival.
   - The 200 W backup must come with its own collimator; otherwise IPG's D25 is quote-only, 2-6 weeks.
   - L1 is water-cooled, so it needs the L10w loop, and it needs a 200-240 V circuit. Both are Facilities' work.
-  - OCO's 30-day guarantee runs from delivery. If the laser arrives about Dec 22-30, it has to be fired by about Jan 21-29.
+  - OCO's 30-day guarantee runs from delivery. If the laser arrives about Mon Dec 28 - Tue Jan 5, it has to
+    be fired by about Wed Jan 27 - Thu Feb 4.
 - **The O2 analyzer and its pump: G5 and G8.** The PMP-24 (G8) is an Alpha Omega accessory for the Series 3000 (G5).
   With the Teledyne fallback, G8 doesn't apply.
 
@@ -405,7 +406,7 @@ part. Approve them all on Thursday: an approval after Fri Dec 18 may not be plac
 | a glovebox free in the lab | P1 | Inert glovebox for powder loading (if the lab has none free) | ME Orders | [Cleatech: 2100-2-E glovebox](https://www.cleatech.com/product/isolation-laboratory-gloveboxes/) | $2,730 | '$2,730.00'; 'To Request A Quote, Choose The Required Options' | not shown | FT-0, Thu Jan 7 | Thu Dec 17 (too late for the break if bought) | Tue Dec 29 - Mon Jan 11 (lead assumed; freight, through the ELLB dock) |
 | a spare PC with a free PCIe slot in the lab | C1 | PC with a free PCIe slot (Windows) for the RTC4 | ME Orders: only if the lab has no spare: ME Orders if BYU lets the office buy a PC on the card; through BYU's computer purchasing it would be a requisition, 1-3 weeks more | [Dell: Dell Pro Tower QCT1250](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) | $980.00 | Dell Price $980.00; 'Get it free by Friday, Jan 8' (to 84601) | 12 | S1, Mon Dec 28 | Thu Dec 17 (too late for the break if bought) | Mon Jan 11 |
 | acoustic emission: not needed for first coupons | MON5 | Acoustic emission: resonant 150 kHz sensor with integrated p | ME Orders | [eBay: PXR15 acoustic emission sensor, eBay 168624831133](https://www.ebay.com/itm/168624831133)<br>parts.csv: the rest of the row (not read today) | $505.00 (est.) | US $267.30 or Best Offer<br>not read today: parts.csv's estimate for the rest, $237.70 | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
-| the T3 bed | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | quote or PO: a wire-EDM quote | (not chosen): wire EDM of the T3 block's bore and slot (quote) | $350.00 | not read: a quote | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Jan 20 - Fri Jan 29 (Feb 5 if 350 EB is closed; lead assumed) |
+| the T3 bed | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | quote or PO: a wire-EDM quote | (not chosen): wire EDM of the T3 block's bore and slot (quote) | $350.00 | not read: a quote | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Jan 20 - Fri Jan 29 (Feb 5 if the requisition takes 3 weeks; lead assumed) |
 | the T3 bed | F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen  | ME Orders | [Speedy Metals: 6061 for the T3 block, platen and the rest](https://www.speedymetals.com/) | $420.75 | 'our current estimated lead time is 2-3 business days' | 4-7 | FT-1, Mon Jan 11 | Thu Dec 17 | Mon Dec 28 - Mon Jan 4 |
 | the T3 bed | G2b | Second size-300 argon cylinder (rental and fill) and a two-c | ME Orders: as G2 | local gas supplier: second argon cylinder and a two-cylinder manifold (quote) | $260.00 | not read: a call to the supplier | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
 | the T3 bed | G3b | FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 fe | ME Orders | [McMaster + Speedy Metals + Raptor Supplies: 8077K237 + Brennan fittings + 3/8 in. 304 tube](https://www.mcmaster.com/8077K237/) | $1,000 | 8077K237 $173.09 'Delivers tomorrow' (read for G3); the Brennan fitting page didn't load | not shown | FT-1, Mon Jan 11 | Thu Dec 17 (too late for the break if bought) | Wed Dec 23 - Thu Jan 7 (lead assumed) |
@@ -499,42 +500,41 @@ the cheaper tiers (in brackets) still make those dates.
 Kept for the shop in January (117 EB from Wed Jan 6):
 
 - **MK-22b** Collimator adapter on the hurrySCAN's input plate: 84 mm… (S1, 5.2 h expected): its bore is cut to the collimator's measured diameter + 0.10 (the drawing), and the collimator comes with the laser (L1, about Dec 30).
-- **MK-10a** Beam tube center section, long (box), Ø95 (108.9 long)… (S2, 6.6 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs $1,018.
+- **MK-10a** Beam tube center section, long (box), Ø95 (108.9 long)… (S2, 6.6 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs about $1,000.
 - **MK-10c** Lens collar with the tube's upper spigot Ø87 (box) (S2, 5.4 h expected): the shop finishes it Thu Jan 7, 1 working day after Jan 6; the cheapest Xometry tier in time costs $708.
 - **MK-06a** Piston rod, box (84.6 long) (FT-0, 6.4 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7; the cheapest Xometry tier in time costs $688.
 - **MK-03s** Macor standoffs (4) (FT-0, 2.2 h expected): the shop finishes it Fri Jan 8, 1 working day after Jan 7.
-- **MK-19b** Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along… (FT-0, 3.4 h expected): the shop finishes it Fri Jan 8 (anodized after first tracks), 1 working day after Jan 7; the cheapest Xometry tier in time costs $2,538.
-- **MK-21a** Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22… (FT-0, 3.5 h expected): the shop finishes it Mon Jan 11 (anodized after first tracks), 2 working days after Jan 7; the cheapest Xometry tier in time costs $1,379.
+- **MK-19b** Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along… (FT-0, 3.4 h expected): the shop finishes it Fri Jan 8 (anodized after first tracks), 1 working day after Jan 7; the cheapest Xometry tier in time costs about $2,500.
+- **MK-21a** Light-port block: 46 x 46 x 6 flange, Ø36 boss bored Ø22… (FT-0, 3.5 h expected): the shop finishes it Mon Jan 11 (anodized after first tracks), 2 working days after Jan 7; the cheapest Xometry tier in time costs about $1,500.
 - **MK-15c** Rod-end block: rod clamp, lead pocket, AE face (FT-1, 6.8 h expected): the shop finishes it Mon Jan 11, by Jan 11; Xometry's economy ($244, about Jan 11) is the fallback if January's shop time runs short.
 
 ## 6. Stock for the pieces made in the shop
 
 Approve this from McMaster on Dec 17; the office places it Friday, so it is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4
 if 350 EB is closed). It is needed by Wed Jan 6, when 117 EB opens. If 101 CTB's Dec 21 session happens, MK-06a's 304
-tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday gets them there
-(McMaster's "Delivers tomorrow"). The pieces now bought outside (section 5b) need no stock. Every McMaster page read on
+tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday can get them there.
+Neither tube's delivery date was read, so check that the page says "Delivers tomorrow" before paying. The pieces now
+bought outside (section 5b) and those printed on the lab's H2D need no stock. Every McMaster page that was read on
 Dec 16 said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
 them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
 | stock | part number | pieces | first needed | read today |
 |---|---|---|---|---|
-| 6061 square bar 2-1/2 in. (63.5) sawn 55 long | 6061 square bar 2-1/2 in. (PN not read) | MK-18a | S1 | not read (no part number chosen) |
 | 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | 6061 bar 3-1/2 x 3-1/2 in. (PN not read) | MK-22b | S1 | not read (no part number chosen) |
 | 6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9) | 6061 round tube (PN not read) | MK-10a | S2 | not read (no part number chosen) |
 | 1-3/4 in. 6061 plate (44.45), 140 x 140 | 1-3/4 in. 6061-T651 plate (PN not read) | MK-10c | S2 | not read (no part number chosen) |
 | McMaster 8489K75 Macor rod, 5/16 in. x 6 in. (parts.csv H4) | McMaster 8489K75 | MK-03s | FT-0 | 8489K75 (Macor): $68.59 each; 'Delivers tomorrow' |
 | seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubi | MK-06a | FT-0 | 89895K623: length choice (1, 3 or 6 ft) before price and delivery show; not clicked |
-| SendCutSend 5052-H32, 0.080 in. | flat pattern out/dxf/MK-17b.dxf | MK-17b | FT-0 | not read (no part number chosen) |
 | 6061 round bar 2 in. (50.8), 50 long each | 6061 round bar 2 in. (PN not read) | MK-19b | FT-0 | not read (no part number chosen) |
-| 6061 round bar 1-1/4 in. (31.75) sawn 12 long | 6061 round bar 1-1/4 in. (PN not read) | MK-20a | FT-0 | not read (no part number chosen) |
-| 6061 round bar 1-3/4 in. (44.45), 12 long each | 6061 round bar 1-3/4 in. (PN not read) | MK-20c | FT-0 | not read (no part number chosen) |
 | 6061 round bar 2.5 in. (63.5), 50 long each | 6061 round bar 2.5 in. (PN not read) | MK-21a | FT-0 | not read (no part number chosen) |
 | 6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long | 6061 bar 1-3/4 x 2-3/4 in. (PN not read) | MK-15c | FT-1 | not read (no part number chosen) |
 
 ## 7. Gauges for the shop's checks
 
-From `../../tooling-bom.csv`. The thread gauges are needed from the first tapped holes (S1, Dec 22), and the bore gauge
-for MK-03 (FT-0).
+From `../../tooling-bom.csv`. The thread gauges are needed from the first holes tapped in the shop (117 EB, from
+Jan 6), and the bore gauge for MK-03 (FT-0). The first tapped holes of all are MK-09g's three M5 holes, tapped by hand
+at the bench on Wed Dec 23. The M5 gauge (K7, McMaster 23585A119, $144.43) is set to 0 in `tooling-bom.csv`, so check
+those holes with an M5 screw, or add K7 to the order.
 
 | id | gauge | McMaster | buy | for | first needed | price, stock and lead today |
 |---|---|---|---|---|---|---|
@@ -608,7 +608,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
   - Edmund's window page lists an in-stock clamp. The window itself says "CONTACT US".
   - S19's "Sold out" on Dec 12 was the kit's dustpan, not the Class D agent, which is "1-3 business days" today.
-- **How lead times are counted** (business days from an order on Dec 17 to delivery at BYU; BYU receiving days skip
+- **How lead times are counted** (business days from the day the order is placed to delivery at BYU; BYU receiving days skip
   weekends and Dec 24-25 and Dec 31 - Jan 1):
   - McMaster "Delivers tomorrow" and AutomationDirect's "FREE Delivery Fri, Dec 18": 1-2 bd.
   - In stock at Digi-Key, Thorlabs ("Available Today"), Uline ("SHIPS TODAY"), TRC, L-com or Kele: 2-4 bd.
@@ -623,8 +623,8 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     vendor's lead runs. Our own orders took about 1-4 business days from approval to in hand when the vendor had
     stock (the argon regulator, the Al rod, the sieves, the filament, the OT-2 camera parts).
   - **Quote or PO:** over $3,500, a vendor not set up, or anything that needs a quote. 5-15 office days before the
-    vendor has the order (10 expected), counted only on days the office places orders. The office's last PO, sent
-    Dec 8, was still going back and forth on Dec 16.
+    vendor has the order (10 expected, 15 slow), counted only on days the office places orders. The office's last PO,
+    sent Dec 8, was still going back and forth on Dec 16. The bracketed "350 EB closed" dates keep the expected 10.
   - **Sterling's card:** placed the day it is approved; the only route that skips the office's queue.
   - **The office's calendar (assumed until it answers):** it places orders on Dec 17-18 and again from Mon Jan 4, and
     350 EB takes in packages on every BYU working day. The bracketed dates assume 350 EB takes in nothing from Dec 19 to

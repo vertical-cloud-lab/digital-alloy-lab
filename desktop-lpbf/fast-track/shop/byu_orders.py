@@ -27,15 +27,16 @@ The routes ("via"):
 - Sterling's card: he places the order himself on the day he approves it. It is the only route that skips the office's
   queue, and it has the same $3,500 per-transaction limit. Don't split an order to get under it.
 
-The office's calendar over the break is unknown (a question for Sterling to ask the ME office on Thu Dec 17), so three
+The office's calendar over the break is unknown (a question for Sterling to ask the ME office on Thu Dec 17), so these
 cases:
 
 - expected: the office places orders on Thu-Fri Dec 17-18 and again from Mon Jan 4. Nothing approved after Fri Dec 18
   is placed before Jan 4. 350 EB receives packages on every BYU working day, Dec 21-23 and Dec 28-30 included (Sterling's
   own estimate, "approved Thu Dec 17, most likely in hand Mon Dec 21 to Wed Dec 23", assumes this).
 - closed: as expected, and 350 EB receives nothing from Sat Dec 19 to Sun Jan 3. Packages that land then wait there
-  until Mon Jan 4.
+  until Mon Jan 4. A quote or PO still takes the expected 10 office days.
 - staffed: the office places orders the day they are approved and receives on every BYU working day (the best case).
+- slow (quotes and POs only): 15 office days before the vendor has the order, otherwise as expected.
 
 BYU's holidays (HR's schedule): Dec 24-25 and Dec 31 - Jan 1; and Mon Jan 18, Martin Luther King Jr. Day. Packages that
 land on a closed day wait at 350 EB. Freight over 70 lb goes to BYU's freight dock at the ELLB (2350 N Freedom Blvd)
@@ -75,7 +76,8 @@ HOLIDAYS = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1), D(
 DARK = (D(2026, 12, 19), D(2027, 1, 3))      # the office places no orders (expected), and receives nothing (closed)
 CARD_LIMIT = 3500.0                          # BYU P-card, per transaction (purchasing.byu.edu, read Dec 16)
 CENTRAL_RECEIVING_DAYS = 2                   # over 70 lb: through the ELLB freight dock (assumed)
-PO_DAYS = (5, 10, 15)                        # office days before the vendor has a quote-or-PO order (1-3 weeks)
+PO_DAYS = (5, 10, 15)                        # office days before the vendor has a quote-or-PO order: best, expected
+                                             # (also when 350 EB is closed), slow (1-3 weeks)
 CASES = ("staffed", "expected", "closed")
 VIAS = ("ME Orders", "quote or PO", "Sterling's card")
 
@@ -123,7 +125,7 @@ def placed(approve, via, case="expected", po_days=None):
         return approve
     if via == "quote or PO":
         n = po_days if po_days is not None else {"staffed": PO_DAYS[0], "expected": PO_DAYS[1],
-                                                  "closed": PO_DAYS[2]}[case]
+                                                  "closed": PO_DAYS[1]}[case]
         d = approve
         for _ in range(n):
             d = nxt(d, lambda x: places(x, case))
@@ -153,6 +155,9 @@ def when(via, lead_lo, lead_hi, approve=APPROVE, heavy=False):
     out["best"] = in_hand(out["placed_best"], lo, "staffed", heavy)
     out["closed"] = in_hand(out["placed_worst"], lead_hi, "closed", heavy)
     out["closed_mid"] = in_hand(placed(approve, via, "closed"), mid, "closed", heavy)
+    # a quote or PO that takes 3 weeks to reach the vendor (the closed case keeps the expected 2 weeks)
+    out["placed_slow"] = placed(approve, via, "expected", po_days=PO_DAYS[2] if via == "quote or PO" else None)
+    out["slow"] = in_hand(out["placed_slow"], lead_hi, "expected", heavy)
     out["card_hi"] = in_hand(approve, lead_hi, "expected", heavy)
     out["card_mid"] = in_hand(approve, mid, "expected", heavy)
     return out

@@ -187,7 +187,7 @@ LATE_NOTE = {
     "S1": "IDEC's FB3W-413Z box isn't stocked at Digi-Key (27-week factory lead). Any in-stock 4-hole box for 22 mm "
           "operators takes the same switches. The PATLITE tower light ships in about 15 days. The E-stop, key switch, "
           "pushbutton and indicator were priced from Digi-Key's results list, which shows no stock.",
-    "M1d": "A requisition (with M2 and C5's 48 V supply, about $6,500): Zaber has it about Jan 14, then 3-10 business "
+    "M1d": "A requisition (with M2 and C5's 48 V supply, about $6,000): Zaber has it about Jan 14, then 3-10 business "
            "days with customs. FT-1 waits for it.",
     "M2": "As M1d.",
     "E4": "80/20 cuts to length in 2-5 processing days, plus ground shipping. Order it cut only; tap the ends by hand.",
@@ -323,7 +323,8 @@ def build_rows(parts, live):
                          price=price, price_est=est, lines=lines, alts=alts, via=via, heavy=heavy, assumed=assumed,
                          a_lo=a_lo, a_hi=a_hi, placed=w["placed"], placed_best=w["placed_best"], in_lo=w["lo"],
                          in_mid=w["mid"], in_hi=w["hi"], in_best=w["best"], in_closed=w["closed"],
-                         in_closed_mid=w["closed_mid"], card_hi=w["card_hi"], card_mid=w["card_mid"]))
+                         in_closed_mid=w["closed_mid"], card_hi=w["card_hi"], card_mid=w["card_mid"],
+                         placed_slow=w["placed_slow"], in_slow=w["slow"]))
     order = {s: i for i, s in enumerate(STATES)}
     rows.sort(key=lambda x: (order.get(x["state"], 9), x["id"]))
     return rows
@@ -366,6 +367,8 @@ def stock_rows():
     groups = defaultdict(list)
     for pid, p in P.items():
         if p["kind"] != "here" or p["state"] not in STATES or pid not in hours:
+            continue
+        if all(m in ("H2D", "hand") for m, _ in p["steps"]):   # printed on the lab's H2D: no metal stock
             continue
         h = hours[pid]
         groups[h["stock_pn"] or h["stock"]].append((pid, p["state"], h["stock"]))
@@ -436,7 +439,8 @@ def via_cell(r, why=True):
 
 def placed_cell(r):
     if r["via"] == "quote or PO":
-        return f"about {fmt(r['placed'])} ({fmt(r['placed_best'])} at best)"
+        return (f"about {fmt(r['placed'])} ({fmt(r['placed_best'])} at best, {fmt(r['placed_slow'])} if it takes 3 "
+                f"weeks)")
     return fmt(r["placed"])
 
 
@@ -446,6 +450,8 @@ def inhand_cell(r):
     notes = []
     if r["in_closed"] > r["in_hi"]:
         notes.append(f"{r['in_closed']:%b %-d} if 350 EB is closed")
+    if r["in_slow"] > r["in_hi"]:
+        notes.append(f"{r['in_slow']:%b %-d} if the requisition takes 3 weeks")
     if r["assumed"]:
         notes.append("lead assumed")
     if r["heavy"]:
@@ -698,8 +704,10 @@ def card_section(rows):
         md.append(f"| **Xometry CNC** (after the re-quote) | {', '.join(c['pid'] for c in xom)} | "
                   f"{round500(cd_usd)}-{round500(me_usd)} | the cheapest tiers still in time: {money(me_usd)}, in hand "
                   f"{O.span(a[0], a[-1])} | the cheapest tiers in time: {money(cd_usd)}, in hand {O.span(b[0], b[-1])} | "
-                  f"About ${me_usd - cd_usd:,.0f} less for the same dates: a day later, the cheaper tiers miss "
-                  f"S2's Jan 6 and FT-0's Jan 7. Sterling re-quotes anyway, so he can pay in the same sitting |")
+                  f"About ${me_usd - cd_usd:,.0f} less, still in time for S2's Jan 6 and FT-0's Jan 7, but on slower "
+                  f"tiers: MK-02a lands about Jan 6 and MK-03 and MK-07 about Jan 7, not Jan 4, and MK-03 and MK-05 "
+                  f"come on the economy tier (made outside the US; customs not counted). Placed by the office a day "
+                  f"later, those tiers miss the need dates. Sterling re-quotes anyway, so he can pay in the same sitting |")
     md.append("| **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 "
               "tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) "
               "lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the "
@@ -794,6 +802,8 @@ def write_doc(rows, outside, live, T):
         not r["lines"] or all(x["status"].lower().startswith("not read") for x in r["lines"]))]
     byid = {r["id"]: r for r in rows}
     zab = byid["M1d"]
+    zab_usd = sum(float(x["line_usd"] or 0) for i in ("M1d", "M2", "C5") for x in byid[i]["lines"]
+                  if x["vendor"] == "Zaber" and x["counts"] == "1")   # the requisition: the stages and their 48 V supply
     l1, e4 = byid["L1"], byid["E4"]
     w12, w24 = O.when("ME Orders", 1, 2), O.when("ME Orders", 2, 4)
     me_rows = [r for r in rows if r["group"] in ("now", "soon") and r["via"] == "ME Orders"]
@@ -838,11 +848,11 @@ rounds anything over $1,000 to the nearest $500.
 - **Thursday morning, in this order** (section 0):
   1. Send the ME office one line about its break staffing and Thursday's and Friday's order cut-off.
   2. Start the slowest orders to place: the quotes, requisitions and POs. The Zaber requisition (M1d, M2 and C5's 48 V
-     supply, about $6,500) reaches Zaber about {fmt(zab['placed'])} ({fmt(zab['placed_best'])} at best). The stages
+     supply, about {round500(zab_usd)}) reaches Zaber about {fmt(zab['placed'])} ({fmt(zab['placed_best'])} at best). The stages
      are then in hand about {O.span(zab['in_lo'], zab['in_hi'])}, after FT-1's Jan 11, so FT-1 waits for them.
   3. Use the card where it helps (section 0a):
      - SendCutSend's CNC pieces, by 1 pm Mountain;
-     - Xometry's, in the same sitting as the re-quote: about $550 less for the same dates;
+     - Xometry's, in the same sitting as the re-quote: about $550 less, still in time for S2 and FT-0, on slower tiers;
      - the used one-offs;
      - 101 CTB's stock, only if that session happens.
   4. Approve everything else through ME Orders: {len(me_rows)} rows, about {round500(sum(r['price'] for r in me_rows))}.
@@ -853,8 +863,8 @@ rounds anything over $1,000 to the nearest $500.
   - **The 80/20 lengths:** in hand {O.span(e4['in_lo'], e4['in_hi'])}.
   - **The laser (L1):** in hand {O.span(l1['in_lo'], l1['in_hi'])}. It is 100 lb on LTL freight, so it goes to BYU's
     freight dock at the ELLB (2350 N Freedom Blvd) first.
-  - **The Zaber stages:** in hand about {O.span(zab['in_lo'], zab['in_hi'])}, or about {fmt(zab['in_closed'])} if the
-    office is closed over the break.
+  - **The Zaber stages:** in hand about {O.span(zab['in_lo'], zab['in_hi'])}, or about {fmt(zab['in_slow'])} if the
+    requisition takes 3 weeks to reach Zaber.
   - **Approve-by dates:** the dates after Thursday ({', '.join(fmt(d) for d in later) or 'none'}) assume the office
     places orders again from Jan 4. Approving on Thursday costs nothing and removes that risk.
 - **Order now: {len(by['now'])} rows, about {round500(tot['now'])}.**
@@ -881,8 +891,8 @@ rounds anything over $1,000 to the nearest $500.
   - The 80/20 cut lengths are the slowest of these. Order them cut only, and tap the ends by hand at the bench (no
     shop until Jan 6). The schedule assembles the bench and frame as the parts land.
 - **Paying:**
-  - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at $2,100, plus $300-600 of freight.
-  - The Zaber order is about $6,500, over that limit, and BYU Purchasing says a request to raise the limit "will not
+  - A BYU P-card covers up to $3,500 per transaction. The laser fits on one at about $2,000, plus $300-600 of freight.
+  - The Zaber order is about {round500(zab_usd)}, over that limit, and BYU Purchasing says a request to raise the limit "will not
     be approved". So it is a requisition (a Workday PO), and over the break that makes the stages the slowest part of
     FT-1: start it on Thursday. It is also past the $5,000 at which Purchasing recommends competitive bids, and Zaber
     may need setting up as a vendor; ask the office about both.
@@ -976,7 +986,8 @@ the date the schedule first needs the part.
     fixed to the fiber. The 25 mm head takes that beam. Read the label on arrival.
   - The 200 W backup must come with its own collimator; otherwise IPG's D25 is quote-only, 2-6 weeks.
   - L1 is water-cooled, so it needs the L10w loop, and it needs a 200-240 V circuit. Both are Facilities' work.
-  - OCO's 30-day guarantee runs from delivery. If the laser arrives about Dec 22-30, it has to be fired by about Jan 21-29.
+  - OCO's 30-day guarantee runs from delivery. If the laser arrives about {O.span(l1['in_lo'], l1['in_hi'])}, it has to
+    be fired by about {O.span(l1['in_lo'] + dt.timedelta(days=30), l1['in_hi'] + dt.timedelta(days=30))}.
 - **The O2 analyzer and its pump: G5 and G8.** The PMP-24 (G8) is an Alpha Omega accessory for the Series 3000 (G5).
   With the Teledyne fallback, G8 doesn't apply.
 
@@ -1047,8 +1058,9 @@ the cheaper tiers (in brackets) still make those dates.
 
 Approve this from McMaster on Dec 17; the office places it Friday, so it is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4
 if 350 EB is closed). It is needed by Wed Jan 6, when 117 EB opens. If 101 CTB's Dec 21 session happens, MK-06a's 304
-tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday gets them there
-(McMaster's "Delivers tomorrow"). The pieces now bought outside (section 5b) need no stock. Every McMaster page read on
+tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only Sterling's card on Thursday can get them there.
+Neither tube's delivery date was read, so check that the page says "Delivers tomorrow" before paying. The pieces now
+bought outside (section 5b) and those printed on the lab's H2D need no stock. Every McMaster page that was read on
 Dec 16 said "Delivers tomorrow". Most sizes have no part number yet, because PR 466's stock list didn't pick one. Choose
 them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
@@ -1056,8 +1068,10 @@ them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
 ## 7. Gauges for the shop's checks
 
-From `../../tooling-bom.csv`. The thread gauges are needed from the first tapped holes (S1, Dec 22), and the bore gauge
-for MK-03 (FT-0).
+From `../../tooling-bom.csv`. The thread gauges are needed from the first holes tapped in the shop (117 EB, from
+Jan 6), and the bore gauge for MK-03 (FT-0). The first tapped holes of all are MK-09g's three M5 holes, tapped by hand
+at the bench on Wed Dec 23. The M5 gauge (K7, McMaster 23585A119, $144.43) is set to 0 in `tooling-bom.csv`, so check
+those holes with an M5 screw, or add K7 to the order.
 
 {T['gauges']}
 
@@ -1110,7 +1124,7 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
   - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
   - Edmund's window page lists an in-stock clamp. The window itself says "CONTACT US".
   - S19's "Sold out" on Dec 12 was the kit's dustpan, not the Class D agent, which is "1-3 business days" today.
-- **How lead times are counted** (business days from an order on Dec 17 to delivery at BYU; BYU receiving days skip
+- **How lead times are counted** (business days from the day the order is placed to delivery at BYU; BYU receiving days skip
   weekends and Dec 24-25 and Dec 31 - Jan 1):
   - McMaster "Delivers tomorrow" and AutomationDirect's "FREE Delivery Fri, Dec 18": 1-2 bd.
   - In stock at Digi-Key, Thorlabs ("Available Today"), Uline ("SHIPS TODAY"), TRC, L-com or Kele: 2-4 bd.
@@ -1125,8 +1139,8 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
     vendor's lead runs. Our own orders took about 1-4 business days from approval to in hand when the vendor had
     stock (the argon regulator, the Al rod, the sieves, the filament, the OT-2 camera parts).
   - **Quote or PO:** over $3,500, a vendor not set up, or anything that needs a quote. 5-15 office days before the
-    vendor has the order (10 expected), counted only on days the office places orders. The office's last PO, sent
-    Dec 8, was still going back and forth on Dec 16.
+    vendor has the order (10 expected, 15 slow), counted only on days the office places orders. The office's last PO,
+    sent Dec 8, was still going back and forth on Dec 16. The bracketed "350 EB closed" dates keep the expected 10.
   - **Sterling's card:** placed the day it is approved; the only route that skips the office's queue.
   - **The office's calendar (assumed until it answers):** it places orders on Dec 17-18 and again from Mon Jan 4, and
     350 EB takes in packages on every BYU working day. The bracketed dates assume 350 EB takes in nothing from Dec 19 to

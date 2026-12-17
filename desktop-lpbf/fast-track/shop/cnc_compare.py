@@ -84,6 +84,11 @@ def money(x):
     return float(str(x).replace(",", "").replace("$", "")) if str(x).strip() not in ("", "None") else None
 
 
+def prose_usd(x):
+    """A price in prose: to the dollar under $1,000, else to the nearest $500 (the repo's rule)."""
+    return f"${x:,.0f}" if x < 1000 else f"about ${int(round(x / 500.0)) * 500:,}"
+
+
 def pieces():
     """The CNC pieces of S1-FT-1 in route.py's mix (a step on the ST-25Y, DM-1 or VF-4), excluding waiting ones."""
     P = B.pieces_and_hours()
@@ -196,7 +201,7 @@ def main():
             rec, why = "make in January", (f"the shop finishes it {B.fmt_d(make_d)}{anod}"
                                            + (f", {late} working day{'s' if late > 1 else ''} after {need:%b %-d}"
                                               if late else f", by {need:%b %-d}")
-                                           + ((f"; the cheapest Xometry tier in time costs ${in_time[0]['usd']:,.0f}"
+                                           + ((f"; the cheapest Xometry tier in time costs {prose_usd(in_time[0]['usd'])}"
                                                if late else
                                                f"; Xometry's {in_time[0]['tier'].replace('_', ' ')} (${in_time[0]['usd']:,.0f}, "
                                                f"about {in_time[0]['arrive']:%b %-d}) is the fallback if January's "
@@ -283,12 +288,12 @@ def write_md(rows):
     made = [r for r in rows if r["recommendation"] == "make in January"]
     L += ["", "## Totals", ""]
     for k, rs in buy.items():
-        L.append(f"- **{k}:** {', '.join(r['pid'] for r in rs)}: ${sum(float(r['usd']) for r in rs):,.2f} at FT-1's "
-                 f"quantities, in hand {', '.join(fmt(a) for a in sorted({r['arrives'] for r in rs}))}.")
+        L.append(f"- **{k}:** {', '.join(r['pid'] for r in rs)}: {prose_usd(sum(float(r['usd']) for r in rs))} at "
+                 f"FT-1's quantities (each piece's price is in the table), in hand {', '.join(fmt(a) for a in sorted({r['arrives'] for r in rs}))}.")
     for k, rs in buy.items():
         if rs:
             L.append(f"- **{k}, on Sterling's card (placed Thu Dec 17):** "
-                     f"${sum(float(r['usd_on_card'] or r['usd']) for r in rs):,.2f}, in hand "
+                     f"{prose_usd(sum(float(r['usd_on_card'] or r['usd']) for r in rs))}, in hand "
                      f"{', '.join(fmt(a) for a in sorted({r['arrives_on_card'] for r in rs if r['arrives_on_card']}))}"
                      + (" (the cheapest tiers still in time from Thursday)." if k == "Xometry now" else "."))
     L.append(f"- **Made in 117 EB from Jan 6:** {', '.join(r['pid'] for r in made)}: "
