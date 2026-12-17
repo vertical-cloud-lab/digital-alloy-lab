@@ -40,12 +40,12 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## Top targets per part
 
 <!-- BEGIN:top -->
-55 targets; 35 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+56 targets; 36 in Utah or the Intermountain West; 15 with a named public speaker; volumes from thread 1's `part_volumes.csv` at commit d9b69bc6 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `P1-injector` (10) | Agile Space Industries (16) | Ursa Major (16) | NASA Marshall (15) | Sierra Space (12) | Phantom Space (12) |
-| `P2-tank` (9) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
+| `P2-tank` (10) | Space Dynamics Laboratory (20) | Agile Space Industries (16) | Orbit Fab (12) | True Anomaly (12) | Velo3D (12) |
 | `P3-fuelnozzle` (9) | Williams International (12) | Woodward (12) | Beehive Industries (12) | Parker Aerospace (12) | Solar Turbines (12) |
 | `P4-pylonbracket` (9) | Ogden ALC (574th AMXS and RAPID) (16) | Wichita State's NIAR (16) | Barnes Aerospace (12) | Norsk Titanium (12) | Airbus (10) |
 | `P5-kickbracket` (9) | Ogden ALC, 574th AMXS (F-22 depot) (20) | Ogden ALC, RAPID lab (16) | AFLCMC F-22 Division (15) | KIHOMAC (12) | Lockheed Martin F-22 Sustainment (10) |

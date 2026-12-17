@@ -829,6 +829,41 @@ targets:
       https://www.businesswire.com/news/home/20260328031741/en/Momentus-Launches-Vigoride-7-Orbital-Service-Vehicle-on-SpaceX-Transporter16-Mission
     - https://en.wikipedia.org/wiki/Momentus_space
     notes: Result of the tank flight test not found. Vigoride uses water propellant.
+  - part_id: P2-tank
+    target: Blue Canyon Technologies (RTX)
+    short_name: Blue Canyon Technologies
+    unit_or_program: ESPA-class small-satellite buses (X-SAT Saturn, Saturn-400)
+    location: Lafayette, CO
+    region: intermountain-west
+    target_type: smallsat-bus
+    relation_to_part: >-
+      buys: builds ESPA-class buses and buys their propulsion; Dawn Aerospace supplies turnkey chemical propulsion,
+      tanks included, for its ESPA Grande-class X-SAT Saturn bus (2022). RTX counted 83 of its small satellites
+      launched and more than 160 spacecraft orders (Aug 2025).
+    role_to_approach: Saturn-class bus program manager or propulsion subsystem lead
+    gain: >-
+      Printed conformal tanks would let its propulsion suppliers fit more propellant into ESPA-class buses, and
+      coupon data on the wall-and-vane joint would let it judge printed tanks before specifying one.
+    letter_they_provide: >-
+      Bus-level tank requirements (envelope, MEOP, propellant), introductions to its propulsion suppliers, and
+      environmental-test data.
+    likelihood: 2
+    likelihood_reason: RTX-owned and buys propulsion rather than making it, so a letter goes through corporate review.
+    value: 3
+    value_reason: Buys ESPA-class propulsion systems, tanks included, through suppliers.
+    confidence: verified
+    sources:
+    - >-
+      https://www.rtx.com/news/news-center/2025/08/04/rtxs-blue-canyon-technologies-announces-new-larger-spacecraft
+    - >-
+      https://satnews.com/2022/05/10/dawn-aerospace-wins-blue-canyons-x-sat-saturn-class-propulsion-business/
+    - >-
+      https://satnews.com/2026/03/12/york-space-systems-acquires-orbion-space-technology-to-deepen-vertical-integration-for-sda-constellations/
+    notes: >-
+      Thread 1 lists it among ESPA-class bus makers. It does not make propulsion, so a letter would state the bus
+      maker's need, and its tank suppliers would make the part. York Space Systems (Colorado) was considered and left
+      out: its buses use Hall-effect electric propulsion (it bought Orbion in March 2026; last source), not
+      liquid-propellant tanks.
 
   # ---------------------------------------------------------------- P3-fuelnozzle
   - part_id: P3-fuelnozzle
