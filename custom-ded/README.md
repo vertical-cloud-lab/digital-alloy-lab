@@ -168,7 +168,7 @@ CB 154's circuits.
 
 ```bash
 python custom-ded/check_all.py            # lints (US spelling, prose prices, contacts) and the quick model checks
-python custom-ded/check_all.py --heavy    # also the CAD clash, motion and reach sweep (about 10 minutes)
+python custom-ded/check_all.py --heavy    # also the CAD clash, motion and reach sweep (about 3 minutes more)
 ```
 
 Each folder's README gives its own commands and run times. Python 3.12 with `numpy scipy matplotlib pandas cadquery

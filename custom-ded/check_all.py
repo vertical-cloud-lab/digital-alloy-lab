@@ -58,7 +58,11 @@ def lint_spelling():
         for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
             if "http" in line and BRITISH_RE.search(re.sub(r"\S*https?://\S+", "", line)) is None:
                 continue
-            for m in BRITISH_RE.finditer(re.sub(r"\S*https?://\S+", "", line)):
+            # quoted identifiers (an API's status strings, for example "cancelled") are left as they are
+            text = re.sub(r"\S*https?://\S+", "", line)
+            if p.suffix == ".py":
+                text = re.sub(r'"[a-z_]+"', "", text)
+            for m in BRITISH_RE.finditer(text):
                 hits.append(f"{p.relative_to(ROOT)}:{i}: '{m.group(0)}'")
     return hits
 
