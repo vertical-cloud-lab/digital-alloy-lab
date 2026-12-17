@@ -78,6 +78,8 @@ the trainer's initials. The checklists are the procedures' own numbered steps, s
 
 ## 6. What it costs
 
-The first round, for two operators (*estimate*): about 2 h each for level A, 6–8 h plus three supervised builds for level
-B, and 2 h plus one supervised change for level D; the trainers' time about the same again. So 20–40 person-hours
-before routine builds, beside the builds themselves.
+The reliability study's fix for "no trained operator free" is to train three operators, at 20–40 person-hours
+(*estimate*: beat 8.0063; it takes the days lost a year from 7.2 to 2.8, *model*). Split by level (*estimate*): about
+2 h each for level A, 6–8 h plus three supervised builds for level B, and 2 h plus one supervised change for level D
+for two of them, with the trainers' time on top. The supervised builds are real builds, so they cost machine time but
+no extra argon or powder.
