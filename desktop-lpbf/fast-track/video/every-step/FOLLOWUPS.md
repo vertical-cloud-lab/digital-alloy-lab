@@ -57,6 +57,8 @@ which only Sterling can start):
 @claude Add to ftctl what chapters 5, 7 and 8 of the every-step video show as missing: hold and resume, the per-stroke piston current check and its log, the camera-frame check of each spread layer, PicoScope acquisition, the dew-point check at arming (SHT45), the chilled-water flow relay, and an input per safety contact so a fault names the open one. Settle where the repo disagrees: the chain proof test's interval (daily in control/README.md, monthly in the maintenance plan), the purge time (3.1 min from CFD, 14.6 min in ftctl, 13-31 min in the purge study), and the fault codes (22 in control/README.md, 26 in faults.py).
 ```
 
+*Its last sentence is done: issue 493 settled the proof test (daily), the purge time (about 3 min to 1000 ppm, from the purge CFD; `ftctl` simulates 3.6 min) and the fault codes (26, as `faults.py` has). The features are still open.*
+
 **9. Written procedures** (on PR 294):
 
 ```text

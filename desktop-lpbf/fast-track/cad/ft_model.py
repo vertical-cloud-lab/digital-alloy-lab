@@ -1339,7 +1339,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # bolt: 20 mm deep, the barbs 9 under the back so the 1/4 in. Push-Lok hose, Ø12.7, clears it), on a 28 mm stand
         # (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
         # tee in each line and the flowmeter in the return, outside the box on the bench in front of the PC, both lines
-        # leaving toward the bench's front edge for the chiller (L10). The lines at their OD, each bend at Parker's
+        # leaving toward the bench's front edge for the water (#493: the building-water loop L10w, or the chiller L10 if
+        # Facilities refuses it). The lines at their OD, each bend at Parker's
         # minimum radius: 1/4 in. Push-Lok (Ø12.7, R 65) to a 1/4 x 3/8 reducer in the box, 3/8 in. (Ø15.9, R 75) on;
         # the reducer (its barbs in the hoses, its collar within the 3/8 in. OD) isn't drawn
         E = LO.EKS

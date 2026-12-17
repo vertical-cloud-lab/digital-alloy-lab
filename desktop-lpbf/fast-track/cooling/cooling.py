@@ -230,8 +230,8 @@ BPHE = dict(
     gap=0.0020,               # m, channel gap (estimate: 2.0 mm is typical of small BPHEs)
     phi=1.17,                 # area enlargement of the corrugation (estimate)
     beta=60,                  # chevron angle, deg (estimate)
-    t_plate=0.0004,           # m, 316 stainless plate (estimate)
-    k_plate=16.0,             # W/m K, 316 stainless
+    t_plate=0.0004,           # m, stainless plate (estimate); #493: Duda's plates are 304, copper brazed, not 316
+    k_plate=16.0,             # W/m K, austenitic stainless, 304 and 316 alike (estimate)
     port_d=0.016,             # m, port inner diameter for 3/4 in. connections (estimate)
     r_foul=(0.00005, 0.00002),# m2K/W: building side (treated, closed), secondary (distilled) (estimate, TEMA-class)
 )

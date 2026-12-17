@@ -551,7 +551,7 @@ def schedule_md(L, B, S, tasks, f):
            "cut and fitted; FT-0: assembled in the box; FT-1: the upgrade; FT-1T3: the bed in; FT-1V: the transfer), "
            "except: the laser chain, RTC4, McMaster stock, safety parts, window, enclosure, O2 analyzers, argon, stages, "
            "T3 argon, cube and pump hold the tasks `ft_progression.py` already gives them; the beam dump (L9) and the "
-           "chiller (L10) hold S2's full-power test; the glovebox (P1) holds FT-0's powder step; monitoring lines hold "
+           "building-water loop (L10w; #493: the chiller L10 until 2026-12-16) hold S2's full-power test; the glovebox (P1) holds FT-0's powder step; monitoring lines hold "
            "their stage's milestone, since they are fitted while it commissions.",
            "- **Stages overlap where `ft_progression.py` lets them:** FT-1's upgrade starts once FT-0's O2 log is in and "
            "the stages are here, so it runs alongside FT-0's first tracks and hand-spread pads; FT-1's powder layers "
