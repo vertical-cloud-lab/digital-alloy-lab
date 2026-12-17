@@ -1,17 +1,17 @@
 {
  "board": "scan-controller.kicad_pcb",
- "n_tracks": 1115,
+ "n_tracks": 1117,
  "n_arcs": 0,
  "n_vias": 343,
  "n_pads": 780,
  "n_zone_layers": 16,
- "track_length_mm": 4826.5,
+ "track_length_mm": 4830.2,
  "copper_fraction_by_domain": {
   "LOGIC": {
    "F.Cu": 0.888,
    "In1.Cu": 0.957,
    "In2.Cu": 0.859,
-   "B.Cu": 0.907
+   "B.Cu": 0.906
   },
   "HEAD": {
    "F.Cu": 0.899,

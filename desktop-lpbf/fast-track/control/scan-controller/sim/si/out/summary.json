@@ -2,10 +2,10 @@
  "issue": 551,
  "board": {
   "file": "scan-controller.kicad_pcb",
-  "tracks": 1115,
+  "tracks": 1117,
   "vias": 343,
   "pads": 780,
-  "label": "measured (pcbnew); the extraction matches the final board: 1115 tracks, 343 vias (the '(via' text count of 360 includes 17 '(vias not_allowed)' keep-out rules)"
+  "label": "measured (pcbnew); the extraction matches the final board: 1117 tracks, 343 vias (the '(via' text count of 360 includes 17 '(vias not_allowed)' keep-out rules)"
  },
  "solver_validation": {
   "label": "simulated vs published",
@@ -56,11 +56,11 @@
    "aggressor": "ETH_RST",
    "victim": "IN4",
    "domain": "LOGIC",
-   "coupled_mm": 41.5,
+   "coupled_mm": 43.1,
    "spacing_mm": 0.174,
-   "peak_mV": 369.0,
+   "peak_mV": 374.0,
    "limit_mV": 800.0,
-   "share_of_limit_pct": 46.0
+   "share_of_limit_pct": 47.0
   },
   "over_limit": [],
   "by_group": {
@@ -195,10 +195,10 @@
    "other logic -> watchdog/permit": {
     "worst": "ETH_RST -> IN4",
     "domain": "LOGIC",
-    "coupled_mm": 41.5,
-    "peak_mV": 369.0,
+    "coupled_mm": 43.1,
+    "peak_mV": 374.0,
     "limit_mV": 800.0,
-    "share_of_limit_pct": 46.0
+    "share_of_limit_pct": 47.0
    },
    "other logic -> other logic": {
     "worst": "XY_X -> XY_Y",

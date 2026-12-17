@@ -1,6 +1,6 @@
 # On-board signal integrity of the scan controller (issue 551)
 
-The routed board (`../../kicad/scan-controller.kicad_pcb`: KiCad 9, 4 layers, 166 × 100 mm, 1115 track segments,
+The routed board (`../../kicad/scan-controller.kicad_pcb`: KiCad 9, 4 layers, 166 × 100 mm, 1117 track segments,
 343 vias) read with pcbnew, its cross-sections solved with a small open 2D field solver, and the worst couplings run in
 ngspice. Labels: **measured** (read off the routed board), **simulated** (field solver or ngspice), **data sheet**,
 **published**, **estimate**.
@@ -10,7 +10,7 @@ ngspice. Labels: **measured** (read off the routed board), **simulated** (field 
 | Question (issue 551) | Answer |
 |---|---|
 | RS-422 pairs' trace impedance | Each leg is 18-31 mm (measured) at Z0 49-59 Ω (simulated), so a pair is 99-117 Ω differential where its legs run apart and 94-114 Ω where they run together (simulated). It does not matter: a leg's one-way delay is 137-212 ps (simulated) against SP3485 edges of 5-20 ns (data sheet), 24× or more longer, so every leg is a lumped wire. The cable and the head's 100-120 Ω termination (spec.md, estimate) set the signal (see `../spice`). |
-| Crosstalk between the gate, analog and clock lines | Small everywhere (simulated). Clock onto the gate path: 5 mV against an 0.8 V margin (1 %). Gate onto the analog chain: 2 mV against 25 mV (8 %). Clock onto analog: none, because no clock runs beside an analog net within 1 mm. The worst of all 154 aggressor → victim cases is 369 mV against 0.8 V (46 %; `ETH_RST` onto `IN4`), and none is over its limit. |
+| Crosstalk between the gate, analog and clock lines | Small everywhere (simulated). Clock onto the gate path: 5 mV against an 0.8 V margin (1 %). Gate onto the analog chain: 2 mV against 25 mV (8 %). Clock onto analog: none, because no clock runs beside an analog net within 1 mm. The worst of all 154 aggressor → victim cases is 374 mV against 0.8 V (47 %; `ETH_RST` onto `IN4`), and none is over its limit. |
 | Return paths across the isolation barrier | No copper crosses a barrier (measured): no net sits in two domains, and nothing but the bridging parts' pins sits in a barrier band. Each signal returns in its own domain's plane. What crosses is common-mode displacement current, 24-25 pF per powered barrier (80-84 % of it in the B05xxS module; data sheet and simulated), so 120-126 mA at 5 kV/µs. |
 
 Things in the design this turned up (measured or simulated, as marked):
@@ -41,7 +41,9 @@ The earlier `routed_geometry.json`, and the pair, crosstalk and barrier results 
 routing of the same netlist: the tracks differ (`XY_STATUS` beside `XY_Z` for 39 mm then and 84 mm now, `DAC_CS`
 beside `LASER_PG` for 51 mm then and 1 mm now; measured). The extraction itself was current: the same 1115 tracks
 and 343 vias. The "360 vias" figure comes from counting `(via` in the file, which also matches its 17
-`(vias not_allowed)` keep-out rules. Everything below was re-run on the final board on 2026-12-17.
+`(vias not_allowed)` keep-out rules. Everything below was re-run on the final board on 2026-12-17. It was run once more after the U51 fix (10:12 UTC: U51's pins 1-2 swapped from GND/`IN4` to
+`IN4`/`+3V3`, which moved 6 mm of `IN4` on B.Cu and added 3.5 mm of `+3V3` on In2.Cu): 1117 tracks now, and the only
+result that moved is `ETH_RST` onto `IN4`, 369 → 374 mV over 43.1 mm coupled, from 41.5 mm (simulated).
 
 ## Setup
 
@@ -138,13 +140,13 @@ In2.Cu over B.Cu, 0.21 mm apart, 33 % directly over and 13 % at 1 mm offset.
 | clock → watchdog/permit | `XY_CLK` → `PERMIT` | 9 mm | 30 mV | 0.8 V | 4 % |
 | gate/arm → watchdog/permit | `ARM` → `WD_HB` | 15 mm | 122 mV | 0.8 V | 15 % |
 | RS-422 leg → RS-422 leg | `Y_N` → `Z_N` | | 7 mV | 1.3 V | 1 % |
-| anything → anything | `ETH_RST` → `IN4` | 42 mm | 369 mV | 0.8 V | 46 % |
+| anything → anything | `ETH_RST` → `IN4` | 43 mm | 374 mV | 0.8 V | 47 % |
 
 - The nets that matter most see little: `XY_SYNC` (the frame watchdog's trigger) 15 mV, `WD_HB` (the firmware
   watchdog's) 197 mV, the latch's `BTN` and `BTN_RC` 26 and 38 mV, `GATE_DRV` 2 mV, `GATE_FINAL` 7 mV, `NGATE`
   0.4 mV. `GATE_OUT`, `AOUT`, `OPA_OUT`, `OPA_IN`, `VREF_2V5`, `BUCK_FB`, `PERMITS_OK`, `HB_OK`, `NARM` and
   `ARM_L` have no neighbor running beside them for 2 mm or more within 1 mm.
-- The largest numbers are on the slow, high-impedance inputs: `ETH_RST` onto `IN4` (369 mV) and `P2_OK` onto `IN1`
+- The largest numbers are on the slow, high-impedance inputs: `ETH_RST` onto `IN4` (374 mV) and `P2_OK` onto `IN1`
   (318 mV), with the victim held by its 10 kΩ pull-up. That is the high state, where the margin is 1.3 V, so 28 % of
   it; when the opto is lit the phototransistor holds the line instead. `ETH_RST` moves only when the W5500 is reset.
 - The longest parallel run is `XY_X` beside `XY_Y`: 119 mm at 0.15 mm on In2.Cu (measured), 341 mV (simulated), 43 %

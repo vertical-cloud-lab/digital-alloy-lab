@@ -50,7 +50,7 @@ def main():
     out = dict(
         issue=551,
         board=dict(file=bs["board"], tracks=bs["n_tracks"], vias=bs["n_vias"], pads=bs["n_pads"],
-                   label="measured (pcbnew); the extraction matches the final board: 1115 tracks, 343 vias (the "
+                   label="measured (pcbnew); the extraction matches the final board: 1117 tracks, 343 vias (the "
                          "'(via' text count of 360 includes 17 '(vias not_allowed)' keep-out rules)"),
         solver_validation=dict(
             label="simulated vs published",

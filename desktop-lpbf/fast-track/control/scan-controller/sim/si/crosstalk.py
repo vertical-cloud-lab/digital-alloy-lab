@@ -276,7 +276,7 @@ def main():
         x.pop("_trace")
     out = dict(label="simulated (fieldsolve2d coupling + weakly coupled line formulas + ngspice ladders); drivers, "
                      "edges and receivers are estimates from data-sheet classes",
-               board="scan-controller.kicad_pcb as routed (1115 tracks, 343 vias), routed_geometry.json",
+               board="scan-controller.kicad_pcb as routed (1117 tracks, 343 vias), routed_geometry.json",
                width_mm=W, tables=tab,
                assumptions=dict(logic_V=LOGIC_V, tr_fast_s=TR_FAST, rs_driver_ohm=RS_DRV, c_in_F=C_IN,
                                 logic_margin_V=MARGIN_LOGIC, analog_limit_V=LIMIT_ANALOG,
