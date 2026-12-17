@@ -1168,11 +1168,21 @@ models the firmware for the tests and the simulation.
     at rest.
 - **No reduced-current margin stroke:** the CL42T's current isn't set from the PC. The ALM covers a stall.
 - **Commissioning checks, before the first move with the screw coupled:**
-  - the CL42T's input levels and the 74AHCT125 buffer;
+  - the CL42T's input-level switch on 5 V for the 74AHCT125 buffer (S3, 24 V from the factory, as PR 554 reads its
+    manual; the manual's download was behind a bot check for this run). Its inputs take 7-16 mA and pulses of
+    2.5 µs or more (StepperOnline's kit page, read through the Pi rig on 2026-12-17); the firmware's pulses are 10 µs;
   - ENA's and ALM's polarity, and the driver's position-error alarm limit (StepperOnline's tuning software);
   - `DIR_SIGN` and `SCALE_SIGN`;
   - the switch levels at the Teensy (24 V through 22k / 3.3k);
   - the T3 bed's 85 mm stroke in `Config.screw.travel_mm` and `Motion.piston_travel_mm`.
+
+- **PR 554's board** ([issue 552](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/552), open on
+  2026-12-17) drafts a custom piston and hopper board: a Pico 2 in place of this Teensy and its perfboard, which also
+  measures the CL42T's supply current through each stroke. Its README says issue 490's stroke check reads only a Zaber
+  encoder; this section's scale check now covers the screw piston, and §15.2's drift check the X-LSM150A. If the
+  board is built, `hw/stepdir.py` needs no change as long as its firmware speaks the same line protocol over USB
+  serial, and its current traces become a second load source for `stroke.py`. Until then the Teensy route uses only
+  bought parts.
 
 ### 15.2 The used X-LSM150A: drift check, capped current, 26 mm/s
 
