@@ -1,10 +1,10 @@
 slug: anatomics-csiro-titanium-calcaneus-2014
-part: Anatomics / CSIRO titanium calcaneus, 2014 (generic adult heel-bone envelope, EBM Ti-6Al-4V)
+part: Anatomics / CSIRO titanium calcaneus, 2014 (generic adult heel-bone shape, EBM Ti-6Al-4V)
 catalog_id: anatomics-csiro-titanium-calcaneus-2014
-generated_utc: '2026-12-17T22:24:05Z'
+generated_utc: '2026-12-17T23:42:36Z'
 fidelity:
   grade: D
-  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+  reason: the sources give no dimensions (patient specific); the envelope is a typical adult calcaneus and the shape
     a plausible one
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
@@ -29,71 +29,90 @@ dimensions:
   L:
     value: 80.0
     unit: mm
-    source: 'est.: adult calcaneus length 70-85 mm (anatomy; not in the sources)'
+    source: 'est.: adult calcaneus length 70-85 mm in published adult anatomy (not in the sources; patient specific)'
     uncertainty: +-8
   W:
-    value: 40.0
+    value: 42.0
     unit: mm
-    source: 'est.: width at the tuberosity about 40 mm'
-    uncertainty: +-6
+    source: 'est.: width across the sustentaculum tali, about 38-45 mm in adults'
+    uncertainty: +-5
   H:
-    value: 50.0
+    value: 44.0
     unit: mm
-    source: 'est.: height at the posterior facet 45-55 mm'
-    uncertainty: +-6
+    source: 'est.: height from the plantar tuberosity to the top of the posterior facet, about 40-48 mm'
+    uncertainty: +-5
+  tub_h:
+    value: 36.0
+    unit: mm
+    source: 'est.: height of the posterior tuberosity (raw model, before scaling)'
+    uncertainty: +-5
+  sust_out:
+    value: 10.0
+    unit: mm
+    source: 'est.: medial overhang of the sustentaculum tali beyond the body (raw model)'
+    uncertainty: +-3
+  boehler:
+    value: 30.0
+    unit: deg
+    source: 'est.: Boehler''s angle of the upper outline (normal adult range 20-40 deg)'
+    uncertainty: +-8
+  cuboid_r:
+    value: 30.0
+    unit: mm
+    source: 'est.: radius of the concave cuboid face'
+    uncertainty: +-10
 plausible_features:
-- entire shape
-- sustentaculum shelf
-- flat sole
+- 'generic calcaneus shape: rounded posterior tuberosity, curved underside rising forward, convex posterior facet,
+  sustentaculum tali shelf, concave seat over the middle and anterior facets, sulcus, concave cuboid face'
 pins_down:
 - Ti-6Al-4V powder, electron beam melting on an Arcam A1 (S1)
 still_guessed:
-- all dimensions and the shape; the porous regions and suture holes are not modeled
+- all dimensions and the shape; the porous regions, suture holes and internal structure are not modeled
 model:
   bbox_mm:
   - 80.0
-  - 39.817
-  - 49.985
-  volume_mm3: 77795.0
-  valid_solid: true
-  mass_g_in_original_material: 344.6
-  mass_g_in_AlSi10Mg: 207.7
-  stl_triangles: 2790
+  - 41.99
+  - 43.931
+  volume_mm3: 56304.3
+  valid_solid: false
+  mass_g_in_original_material: 249.4
+  mass_g_in_AlSi10Mg: 150.3
+  stl_triangles: 3226
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.2763
+      scale: 0.262
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 80.0
-      - 49.98
-      height_mm: 39.82
+      - 43.93
+      height_mm: 41.99
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3767
+      scale: 0.3572
       up_axis: y
-      footprint_dia_mm: 89.01
-      height_mm: 39.82
+      footprint_dia_mm: 87.5
+      height_mm: 41.99
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.2466
       up_axis: z
-      footprint_dia_mm: 84.36
-      height_mm: 49.98
+      footprint_dia_mm: 84.35
+      height_mm: 43.93
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.3767
+  best_scale: 0.3572
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.377x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: anatomics-csiro-titanium-calcaneus-2014.step
   stl: anatomics-csiro-titanium-calcaneus-2014.stl
   render: render.png
-section_suggestion: A 10 mm thick horizontal slab of the lower body, printed flat.
+section_suggestion: An 11 mm thick horizontal slab of the lower body (heel to front), printed flat.
 field:
   field: medical-implants
   regulator: custom-made device (Australia)

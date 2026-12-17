@@ -1,7 +1,7 @@
 slug: stryker-trident-ii-tritanium-acetabular-shell
 part: Stryker Trident II Tritanium acetabular shell, 54 mm Clusterhole (LPBF Ti-6Al-4V ELI, K161569)
 catalog_id: stryker-trident-ii-tritanium-acetabular-shell
-generated_utc: '2026-12-17T22:13:57Z'
+generated_utc: '2026-12-17T23:38:28Z'
 fidelity:
   grade: B
   reason: the outer diameter and the overall, dense and porous wall thicknesses are stated (S2, S3); hole positions,
@@ -79,16 +79,22 @@ dimensions:
     unit: mm
     source: 'est.: clearance for S1''s 6.5 mm screws'
     uncertainty: +-0.3
-  hole_polar:
-    value: 40.0
+  hole_polar_in:
+    value: 30.0
     unit: deg
-    source: 'est.: Clusterhole holes sit in one quadrant about 40 deg from the pole; S4 names the pattern but positions
-      are not published'
+    source: 'est.: Clusterhole holes sit in one quadrant; a row of three about 30 deg from the pole; S4 names the
+      pattern but positions are not published'
+    uncertainty: +-10
+  hole_polar_out:
+    value: 55.0
+    unit: deg
+    source: 'est.: a row of two about 55 deg from the pole, between the inner three'
     uncertainty: +-10
   hole_spread:
-    value: 28.0
+    value: 50.0
     unit: deg
-    source: 'est.: azimuth step between neighboring cluster holes'
+    source: 'est.: azimuth step between neighbors in a row, which leaves about 2.4 mm of metal between the inner
+      three at the inner surface'
     uncertainty: +-8
   apex_hole_d:
     value: 6.0
@@ -111,7 +117,8 @@ dimensions:
     source: 'est.: anti-rotation scallops for the polyethylene insert'
     uncertainty: +-4
 plausible_features:
-- screw-hole positions (one cluster, 40 deg from the pole)
+- 'screw-hole positions (one cluster: three holes 30 deg from the pole and two 55 deg from it, at least 2.4 mm of
+  metal between neighbors at the inner surface)'
 - apical hole
 - liner taper band and 12 anti-rotation scallops
 - the porous layer is drawn as solid in the envelope; see the lattice section
@@ -127,11 +134,11 @@ model:
   - 53.966
   - 53.983
   - 26.833
-  volume_mm3: 17315.8
+  volume_mm3: 17315.7
   valid_solid: true
   mass_g_in_original_material: 76.7
   mass_g_in_AlSi10Mg: 46.2
-  stl_triangles: 4612
+  stl_triangles: 4572
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

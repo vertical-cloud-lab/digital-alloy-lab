@@ -1,7 +1,7 @@
 slug: zimmer-biomet-g7-osseoti-acetabular-shell
 part: Zimmer Biomet G7 OsseoTi acetabular shell, 54 mm multi-hole (additive Ti-6Al-4V, K140669)
 catalog_id: zimmer-biomet-g7-osseoti-acetabular-shell
-generated_utc: '2026-12-17T22:22:30Z'
+generated_utc: '2026-12-17T23:36:35Z'
 fidelity:
   grade: D
   reason: no shell dimensions are published; the envelope is a typical shell of the class, the lattice numbers are
@@ -53,6 +53,16 @@ dimensions:
     unit: count
     source: 'est.: multi-hole variant; count not published'
     uncertainty: +-3
+  hole_polar_in:
+    value: 28.0
+    unit: deg
+    source: 'est.: inner ring of three holes near the pole; layout not published'
+    uncertainty: +-8
+  hole_polar_out:
+    value: 55.0
+    unit: deg
+    source: 'est.: outer ring of three holes, offset 60 deg in azimuth from the inner ring, below the liner seat'
+    uncertainty: +-8
   hole_d:
     value: 6.9
     unit: mm
@@ -79,7 +89,9 @@ dimensions:
     source: 'est.: anti-rotation scallops for the liner'
     uncertainty: +-4
 plausible_features:
-- 54 mm OD, 5 mm wall, six holes
+- 54 mm OD, 5 mm wall
+- six holes in two rings of three spread over the dome (the multi-hole layout is not published), at least 1.5 mm
+  of metal between neighbors at the inner surface
 - liner taper band and scallops
 - porous layer drawn solid in the envelope
 pins_down:
@@ -93,11 +105,11 @@ model:
   - 53.966
   - 53.983
   - 26.833
-  volume_mm3: 17256.6
+  volume_mm3: 17255.5
   valid_solid: true
   mass_g_in_original_material: 76.4
   mass_g_in_AlSi10Mg: 46.1
-  stl_triangles: 4844
+  stl_triangles: 4802
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

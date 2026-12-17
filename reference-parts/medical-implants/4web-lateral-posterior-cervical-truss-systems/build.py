@@ -1,6 +1,8 @@
 """4WEB Medical Lateral / Posterior / Cervical Spine Truss Systems, lateral truss cage (additively manufactured Ti-6Al-4V).
 Material Ti-6Al-4V; 4WEB additive manufacturing process; 510(k)s K171351 (posterior), K143258 and later (lateral, cervical).
 Reconstruction for issue 579 (grade D): only an 18 x 40 mm lateral footprint is named (secondary press summary); heights, lordosis and the truss layout are typical for the class and not published here.
+The GUDID records for the lateral truss implants (S6, for example LSTS-MD1814-50-SP) carry no description or size
+fields, so they give no stated size; the model-number code is not published.
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py .)
 """
 import math
@@ -12,10 +14,16 @@ import cadquery as cq
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 from refpart import Dim, Part  # noqa: E402
+import refpart  # noqa: E402
 import medlib  # noqa: E402
 
 SLUG = HERE.name
-S = medlib.sources_from_catalog(SLUG, used_for={'S2': 'lateral truss 510(k) summary: Ti-6Al-4V, 4WEB additive manufacturing', 'S4': 'strut diameters of the truss study'})
+S = medlib.sources_from_catalog(SLUG, used_for={'S2': 'lateral truss 510(k) summary: Ti-6Al-4V, 4WEB additive manufacturing', 'S4': 'strut diameters of the truss study'}, extra=(
+    refpart.Source("S6", "GUDID record LSTS-MD1814-50-SP (4WEB Medical lateral truss cage)", "US FDA (GUDID, via openFDA)",
+                   "2026-12", "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22LSTS-MD1814-50-SP%22",
+                   "US-gov public record",
+                   "confirms sterile metallic interbody cage records; no description or size is given, so no dimension is taken"),
+))
 d = {
     'L': Dim(40.0, 'press summary of a biomechanical comparison (secondary; est.)', '+-3'),
     'W': Dim(18.0, 'same (est.)', '+-2'),
@@ -93,11 +101,14 @@ part = Part(
     sources=S, dims=d,
     plausible=['whole truss layout (taken from the ASTS reconstruction)', 'height and lordosis', 'endplate rims'],
     pins_down=['18 x 40 mm footprint is named in a secondary source (est.)', 'open-truss construction in Ti-6Al-4V'],
-    still_guessed=['heights', 'lordosis', 'strut diameter and layout'],
+    still_guessed=['heights', 'lordosis', 'strut diameter and layout', 'footprint (GUDID gives no sizes, S6)'],
     min_wall=0.8, min_hole=3.0, section_axis='x',
     method='Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footprint.',
-    print_note='40 x 18 x 12.3 mm: 0.3 mm too tall for T3 at full size; print at 0.89x or as a half-length section. Strut diameter 1.1 mm.',
-    section_suggestion='Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section at full size.',
+    print_note='40 x 18 x 12.3 mm: 1.3 mm too tall for T3 (11 mm build height) at full size, and at 41.5 mm across too wide '
+               'for a D40 plate. Print at 0.89x on T3, or the full-size piece lower-11mm (the lower 10.9 mm of the cage, '
+               '40 x 18 mm, on a T3 plate). Strut diameter 1.1 mm.',
+    section_suggestion='lower-11mm: the lower 10.9 mm of the cage at full size (40 x 18 x 10.8 mm) on a T3 plate; or a 20 mm '
+                       'half-length (20 x 18 x 12.3 mm) on a D40 plate.',
     role='Lateral (and, in smaller sizes, posterior and cervical) truss interbody cage that spans the disc space and carries load while bone grows through the open truss.', view=(1, -1.3, 0.9),
 )
 medlib.finish_implant(part, cage, HERE, lattice=lat, field_meta=medlib.field_meta(SLUG))

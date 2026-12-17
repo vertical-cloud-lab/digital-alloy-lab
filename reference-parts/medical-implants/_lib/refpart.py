@@ -294,7 +294,17 @@ def _vtk_render(stl_path, view, size=RENDER_PX, color=(0.70, 0.73, 0.78), cut=No
     cam.SetViewUp(0, 0, 1) if abs(vd[2]) < 0.95 else cam.SetViewUp(0, 1, 0)
     cam.SetParallelProjection(1 if parallel else 0)
     ren.ResetCamera()
-    cam.SetParallelScale(cam.GetParallelScale() * 0.92)
+    # Fit the parallel scale to the part's projected extent, with a 6 % margin. (Medical-implants change, issue 579:
+    # the aerospace copy shrank ResetCamera's bounding-sphere fit by 0.92, which clipped the ends of long parts, such
+    # as screws and vertebral-body cages, in some views.)
+    dvec = np.array(cam.GetFocalPoint()) - np.array(cam.GetPosition())
+    dvec /= np.linalg.norm(dvec)
+    upv = np.array(cam.GetViewUp(), dtype=float)
+    upv = upv - dvec * upv.dot(dvec)
+    upv /= np.linalg.norm(upv)
+    rgt = np.cross(dvec, upv)
+    P = V - c
+    cam.SetParallelScale(max(np.abs(P @ upv).max(), np.abs(P @ rgt).max() * size[1] / size[0]) * 1.06)
     ren.ResetCameraClippingRange()
     win.Render()
     w2i = vtkWindowToImageFilter()

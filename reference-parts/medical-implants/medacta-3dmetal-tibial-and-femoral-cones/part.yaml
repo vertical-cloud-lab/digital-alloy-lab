@@ -1,7 +1,7 @@
 slug: medacta-3dmetal-tibial-and-femoral-cones
 part: Medacta 3DMetal tibial cone, size M, 25 mm high (estimated footprint)
 catalog_id: medacta-3dmetal-tibial-and-femoral-cones
-generated_utc: '2026-12-17T22:32:44Z'
+generated_utc: '2026-12-17T23:33:06Z'
 fidelity:
   grade: C
   reason: the height is stated (S1) but no footprint is; a stated height alone gives a partial envelope, so the
@@ -26,38 +26,46 @@ sources:
     license: US-gov public record
     used_for: femoral cones, four sizes
 dimensions:
-  a_top:
+  top_ML:
+    value: 48.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size M cone is drawn 48 x 36
+      mm at the top, tapering to 34 x 26 mm at the bottom over 25 mm; no footprint is published'
+    uncertainty: +-6
+  top_AP:
+    value: 36.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size M cone is drawn 48 x 36
+      mm at the top, tapering to 34 x 26 mm at the bottom over 25 mm; no footprint is published'
+    uncertainty: +-5
+  bot_ML:
     value: 34.0
     unit: mm
-    source: 'S1 stated height 25 mm; footprint est.: typical size-M cone'
-    uncertainty: height exact, footprint +-6
-  b_top:
-    value: 29.0
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size M cone is drawn 48 x 36
+      mm at the top, tapering to 34 x 26 mm at the bottom over 25 mm; no footprint is published'
+    uncertainty: +-6
+  bot_AP:
+    value: 26.0
     unit: mm
-    source: 'S1 stated height 25 mm; footprint est.: typical size-M cone'
-    uncertainty: height exact, footprint +-6
-  a_bot:
-    value: 20.0
-    unit: mm
-    source: 'S1 stated height 25 mm; footprint est.: typical size-M cone'
-    uncertainty: height exact, footprint +-6
-  b_bot:
-    value: 17.0
-    unit: mm
-    source: 'S1 stated height 25 mm; footprint est.: typical size-M cone'
-    uncertainty: height exact, footprint +-6
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size M cone is drawn 48 x 36
+      mm at the top, tapering to 34 x 26 mm at the bottom over 25 mm; no footprint is published'
+    uncertainty: +-5
   height:
     value: 25.0
     unit: mm
-    source: 'S1 stated height 25 mm; footprint est.: typical size-M cone'
-    uncertainty: height exact, footprint +-6
+    source: S1 stated height 25 mm (20 or 25 mm)
+    uncertainty: exact
   wall:
-    value: 5.0
+    value: 4.0
     unit: mm
-    source: 'est.: dense wall plus porous layer; typical cone wall'
+    source: 'est.: dense inner wall plus porous outer layer; leaves room inside for the tray keel and cement'
     uncertainty: +-1.5
 plausible_features:
-- elliptical frustum footprint
+- elliptical frustum footprint about 48 x 36 mm, inside a tibia under the tray
 - wall thickness
 pins_down:
 - height 20 or 25 mm, sizes XS-L (S1)
@@ -66,14 +74,14 @@ still_guessed:
 - dense inner and porous outer split
 model:
   bbox_mm:
-  - 67.979
-  - 57.983
+  - 47.994
+  - 35.985
   - 25.0
-  volume_mm3: 17828.3
+  volume_mm3: 10085.8
   valid_solid: true
-  mass_g_in_original_material: 79.0
-  mass_g_in_AlSi10Mg: 47.6
-  stl_triangles: 640
+  mass_g_in_original_material: 44.7
+  mass_g_in_AlSi10Mg: 26.9
+  stl_triangles: 672
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -81,31 +89,31 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 67.98
-      - 57.98
+      - 47.99
+      - 35.98
       height_mm: 25.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.5265
+      scale: 0.6
       up_axis: z
-      footprint_dia_mm: 67.99
+      footprint_dia_mm: 48.0
       height_mm: 25.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.3059
+      scale: 0.4334
       up_axis: z
-      footprint_dia_mm: 67.99
+      footprint_dia_mm: 48.0
       height_mm: 25.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.5265
+  best_scale: 0.6
   fine_features:
-  - 'smallest wall 0.263 mm at 0.526 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.3 mm at 0.6 scale: near FT-1''s resolution (< 0.4 mm, est.)'
   - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
-  - 'smallest channel/hole 0.263 mm at 0.526 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.526x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.3 mm at 0.6 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.6x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: medacta-3dmetal-tibial-and-femoral-cones.step
   stl: medacta-3dmetal-tibial-and-femoral-cones.stl

@@ -1,7 +1,7 @@
 slug: globus-hedron-t-p-lumbar-spacers
 part: Globus HEDRON P lumbar spacer, 10 x 26 mm, 11 mm, 8 deg (AM Ti-6Al-4V ELI)
 catalog_id: globus-hedron-t-p-lumbar-spacers
-generated_utc: '2026-12-17T22:32:14Z'
+generated_utc: '2026-12-17T23:36:46Z'
 fidelity:
   grade: B
   reason: 10 x 26 mm, 11 mm and 8 deg are the stated size-table values (S1); nose, window and teeth are plausible.
@@ -119,12 +119,12 @@ model:
   bbox_mm:
   - 26.0
   - 10.0
-  - 10.869
-  volume_mm3: 1375.9
+  - 11.0
+  volume_mm3: 1369.2
   valid_solid: true
   mass_g_in_original_material: 6.1
   mass_g_in_AlSi10Mg: 3.7
-  stl_triangles: 2200
+  stl_triangles: 1576
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -133,20 +133,20 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 26.0
-      - 10.87
+      - 11.0
       height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.3224
       up_axis: z
       footprint_dia_mm: 27.07
-      height_mm: 10.87
+      height_mm: 11.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7683
+      scale: 0.7684
       up_axis: z
       footprint_dia_mm: 27.07
-      height_mm: 10.87
+      height_mm: 11.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

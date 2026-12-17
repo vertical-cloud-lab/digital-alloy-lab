@@ -1,7 +1,7 @@
 slug: globus-hedron-c-ic-l-cervical-lateral
 part: Globus HEDRON C cervical spacer, 14 x 16 mm, 7 mm, 7 deg (AM Ti-6Al-4V ELI)
 catalog_id: globus-hedron-c-ic-l-cervical-lateral
-generated_utc: '2026-12-17T22:38:35Z'
+generated_utc: '2026-12-17T23:33:58Z'
 fidelity:
   grade: B
   reason: 14 x 16 mm, 7 mm and 7 deg are the stated size-table values (S1); which side is the AP depth is an assumption.
@@ -113,34 +113,34 @@ model:
   bbox_mm:
   - 16.0
   - 14.0
-  - 6.893
-  volume_mm3: 962.6
+  - 7.0
+  volume_mm3: 958.8
   valid_solid: true
-  mass_g_in_original_material: 4.3
+  mass_g_in_original_material: 4.2
   mass_g_in_AlSi10Mg: 2.6
-  stl_triangles: 1588
+  stl_triangles: 896
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.5959
+      scale: 1.5714
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 16.0
       - 14.0
-      height_mm: 6.89
+      height_mm: 7.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.9036
       up_axis: z
       footprint_dia_mm: 18.81
-      height_mm: 6.89
+      height_mm: 7.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 1.106
       up_axis: z
       footprint_dia_mm: 18.81
-      height_mm: 6.89
+      height_mm: 7.0
       fits_full_size: true
   margin_mm: 2.0
   fits_full_size_on:

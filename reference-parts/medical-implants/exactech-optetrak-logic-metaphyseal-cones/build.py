@@ -16,15 +16,16 @@ import medlib  # noqa: E402
 SLUG = HERE.name
 S = medlib.sources_from_catalog(SLUG, used_for={'S1': 'predicates and reference device', 'S2': 'same EBM material as the Link cones'})
 d = {
-    'a_top': Dim(35.0, 'est.: typical medium cone; no size published', '+-6', unit='mm'),
-    'b_top': Dim(30.0, 'est.: typical medium cone; no size published', '+-6', unit='mm'),
-    'a_bot': Dim(20.0, 'est.: typical medium cone; no size published', '+-6', unit='mm'),
-    'b_bot': Dim(17.0, 'est.: typical medium cone; no size published', '+-6', unit='mm'),
-    'height': Dim(30.0, 'est.: typical medium cone; no size published', '+-6', unit='mm'),
-    'wall': Dim(5.0, 'est.: dense wall plus porous layer; typical cone wall', '+-1.5', unit='mm'),
+    'top_ML': Dim(46.0, 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35 mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published', '+-6', unit='mm'),
+    'top_AP': Dim(35.0, 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35 mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published', '+-5', unit='mm'),
+    'bot_ML': Dim(32.0, 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35 mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published', '+-6', unit='mm'),
+    'bot_AP': Dim(25.0, 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35 mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published', '+-5', unit='mm'),
+    'height': Dim(30.0, 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35 mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published', '+-6', unit='mm'),
+    'wall': Dim(4.0, 'est.: dense inner wall plus porous outer layer; leaves room inside for the tray keel and cement', '+-1.5', unit='mm'),
 }
 D = {k: float(v.value) for k, v in d.items()}
-shape = medlib.frustum_shell(D['a_top'], D['b_top'], D['a_bot'], D['b_bot'], D['height'], D['wall'])
+# medlib.frustum_shell takes semi-axes, so the full widths are halved here
+shape = medlib.frustum_shell(D['top_ML'] / 2, D['top_AP'] / 2, D['bot_ML'] / 2, D['bot_AP'] / 2, D['height'], D['wall'])
 
 
 part = Part(
@@ -32,12 +33,12 @@ part = Part(
     catalog_id=SLUG, material='Ti-6Al-4V', process='EBM (electron beam melting; S2)', grade='D',
     grade_reason='no dimensions are published',
     sources=S, dims=d,
-    plausible=['elliptical frustum'],
+    plausible=['elliptical frustum about 46 x 35 mm at the top, inside a tibia under the tray'],
     pins_down=['EBM titanium with a porous outer surface (S1, S2)'],
     still_guessed=['every dimension'],
     min_wall=0.5, min_hole=0.5, section_axis='y',
     method='Elliptical frustum shell (medlib.frustum_shell), wide end up.',
-    print_note='The cone (70 x 60 mm) exceeds FT-1; print at 50 %.',
+    print_note="The whole cone (46 x 35 mm at the top, 30 mm tall) is taller than FT-1's 11-15 mm build height in every orientation, and wider than D40; print it at 0.5x on D40, or the half-ring-11mm piece (half of the cone's bottom 11 mm) at full size on T3.",
     section_suggestion='a 36 x 30 mm window of the wall fits D40 at full size',
     role='Fills a bone defect in revision knee surgery under the tibial or femoral component and gives bone a porous surface to grow into.',
     view=(1, -1.3, 0.9),

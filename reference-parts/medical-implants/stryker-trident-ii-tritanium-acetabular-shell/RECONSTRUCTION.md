@@ -22,7 +22,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Hemispherical shell from the stated 54 mm OD and 4.955 mm overall wall (S3). The dense/porous split (3.8 + 1.12 mm, S2) is recorded for the lattice coupon. Holes are radial cylinders; positions are estimates.
+Hemispherical shell from the stated 54 mm OD and 4.955 mm overall wall (S3). The dense/porous split (3.8 + 1.12 mm, S2) is recorded for the lattice coupon. Holes are radial cylinders; positions are estimates, spaced so that neighbors keep at least 1.5 mm of metal between them at the inner surface (the build checks it).
 
 ## Dimensions
 
@@ -34,8 +34,9 @@ Hemispherical shell from the stated 54 mm OD and 4.955 mm overall wall (S3). The
 | `porous_layer` | 1.12 mm | S2, median porous layer of the 54 mm shell; S3 gives 1.04 mm | +-0.15 |
 | `n_holes` | 5 count | S3 (stated: five screw holes on the 54 mm Clusterhole cup) | exact |
 | `hole_d` | 6.9 mm | est.: clearance for S1's 6.5 mm screws | +-0.3 |
-| `hole_polar` | 40 deg | est.: Clusterhole holes sit in one quadrant about 40 deg from the pole; S4 names the pattern but positions are not published | +-10 |
-| `hole_spread` | 28 deg | est.: azimuth step between neighboring cluster holes | +-8 |
+| `hole_polar_in` | 30 deg | est.: Clusterhole holes sit in one quadrant; a row of three about 30 deg from the pole; S4 names the pattern but positions are not published | +-10 |
+| `hole_polar_out` | 55 deg | est.: a row of two about 55 deg from the pole, between the inner three | +-10 |
+| `hole_spread` | 50 deg | est.: azimuth step between neighbors in a row, which leaves about 2.4 mm of metal between the inner three at the inner surface | +-8 |
 | `apex_hole_d` | 6 mm | est.: threaded apical hole for the impactor, typical of the shell family | +-1.5 |
 | `rim_band` | 5 mm | est.: liner seat (taper and locking band) at the rim | +-2 |
 | `rim_taper` | 9 deg | est.: liner taper half-angle | +-3 |
@@ -51,7 +52,7 @@ Hemispherical shell from the stated 54 mm OD and 4.955 mm overall wall (S3). The
 
 - the liner locking geometry
 - hole positions and the exact apical feature
-- **Plausible, not from evidence:** screw-hole positions (one cluster, 40 deg from the pole)
+- **Plausible, not from evidence:** screw-hole positions (one cluster: three holes 30 deg from the pole and two 55 deg from it, at least 2.4 mm of metal between neighbors at the inner surface)
 - **Plausible, not from evidence:** apical hole
 - **Plausible, not from evidence:** liner taper band and 12 anti-rotation scallops
 - **Plausible, not from evidence:** the porous layer is drawn as solid in the envelope; see the lattice section
@@ -88,11 +89,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.69 x 1.69 x 1.69 mm, strut 0.349 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 53.6 %, pore size 359 um (mean local thickness), largest sphere 688 um, mean void intercept 598 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [10.0, 10.0, 4.92] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.349 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.359 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 13.9 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

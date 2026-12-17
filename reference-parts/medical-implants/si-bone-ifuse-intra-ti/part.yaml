@@ -1,7 +1,7 @@
 slug: si-bone-ifuse-intra-ti
 part: SI-BONE iFuse INTRA Ti intra-articular implant, typical size (AM Ti-6Al-4V ELI, K253488)
 catalog_id: si-bone-ifuse-intra-ti
-generated_utc: '2026-12-17T22:20:23Z'
+generated_utc: '2026-12-17T23:42:59Z'
 fidelity:
   grade: D
   reason: no dimension is published; only the class (a porous intra-articular block) is known
@@ -24,6 +24,13 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K253488%22
     license: US-gov public record
     used_for: decision date and applicant
+  S3:
+    title: 'GUDID record 6030K: iFuse INTRA Ti Implant'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22iFuse%20INTRA%20Ti%20Implant%22
+    license: US-gov public record
+    used_for: confirms one sterile implant record; it states no size, so no dimension is taken from it
 dimensions:
   L:
     value: 25.0
@@ -67,6 +74,7 @@ plausible_features:
 - every dimension
 pins_down:
 - Ti-6Al-4V ELI, additively manufactured, intra-articular placement (S1)
+- a single implant catalog entry, 6030K, with no stated size (S3)
 still_guessed:
 - all dimensions
 - shape
@@ -76,11 +84,11 @@ model:
   - 25.0
   - 12.0
   - 8.0
-  volume_mm3: 1588.6
+  volume_mm3: 1586.6
   valid_solid: true
   mass_g_in_original_material: 7.0
   mass_g_in_AlSi10Mg: 4.2
-  stl_triangles: 928
+  stl_triangles: 696
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

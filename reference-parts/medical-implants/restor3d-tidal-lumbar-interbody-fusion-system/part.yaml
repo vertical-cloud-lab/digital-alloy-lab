@@ -1,7 +1,7 @@
 slug: restor3d-tidal-lumbar-interbody-fusion-system
 part: restor3d TiDAL lumbar interbody cage, typical curved TLIF size 28 x 10 x 10 mm (AM Ti-6Al-4V, K220523 / K234087)
 catalog_id: restor3d-tidal-lumbar-interbody-fusion-system
-generated_utc: '2026-12-17T22:47:34Z'
+generated_utc: '2026-12-17T23:33:49Z'
 fidelity:
   grade: D
   reason: the summaries give the features (windows, endplate lattices, teeth) but no sizes; the curved TLIF envelope
@@ -107,11 +107,11 @@ model:
   - 27.967
   - 12.01
   - 10.0
-  volume_mm3: 1716.5
+  volume_mm3: 1714.6
   valid_solid: true
   mass_g_in_original_material: 7.6
   mass_g_in_AlSi10Mg: 4.6
-  stl_triangles: 2536
+  stl_triangles: 2272
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

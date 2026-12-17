@@ -1,7 +1,7 @@
 slug: si-bone-ifuse-3d
 part: SI-BONE iFuse-3D sacroiliac joint fusion implant, 7.0 x 45 mm (AM Ti-6Al-4V ELI, K162733)
 catalog_id: si-bone-ifuse-3d
-generated_utc: '2026-12-17T22:14:44Z'
+generated_utc: '2026-12-17T23:34:31Z'
 fidelity:
   grade: B
   reason: the core diameter, length and porous-layer thickness are stated (S2); the triangle's exact profile, tip,
@@ -112,33 +112,33 @@ model:
   - 10.704
   - 9.53
   - 45.0
-  volume_mm3: 1805.6
+  volume_mm3: 1561.4
   valid_solid: true
-  mass_g_in_original_material: 8.0
-  mass_g_in_AlSi10Mg: 4.8
-  stl_triangles: 5262
+  mass_g_in_original_material: 6.9
+  mass_g_in_AlSi10Mg: 4.2
+  stl_triangles: 5604
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 1.1542
       up_axis: y
-      turn_deg: 41.0
+      turn_deg: 36.0
       footprint_mm:
-      - 37.07
-      - 40.37
+      - 32.25
+      - 40.62
       height_mm: 9.53
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7787
-      up_axis: y
-      footprint_dia_mm: 45.98
-      height_mm: 9.53
+      scale: 0.7847
+      up_axis: x
+      footprint_dia_mm: 45.62
+      height_mm: 10.7
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4524
-      up_axis: y
-      footprint_dia_mm: 45.98
-      height_mm: 9.53
+      scale: 0.4559
+      up_axis: x
+      footprint_dia_mm: 45.62
+      height_mm: 10.7
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

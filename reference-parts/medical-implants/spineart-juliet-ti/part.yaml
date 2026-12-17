@@ -1,10 +1,11 @@
 slug: spineart-juliet-ti
-part: Spineart Juliet Ti cage, typical size (SLM Ti-6Al-4V ELI)
+part: Spineart JULIET Ti PO cage, 24 x 8 mm, 8 mm, 6 deg (SLM Ti-6Al-4V ELI)
 catalog_id: spineart-juliet-ti
-generated_utc: '2026-12-17T22:33:17Z'
+generated_utc: '2026-12-17T23:41:28Z'
 fidelity:
-  grade: D
-  reason: no size stated; typical envelope
+  grade: B
+  reason: length, width, height and lordosis are the structured sizes of GUDID record JUN-P6 24 08-S (S5); the nose,
+    window, teeth and inserter hole are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: SLM (selective laser melting; S2)
@@ -38,36 +39,54 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K153621%22
     license: US-gov public record
     used_for: decision date and applicant
+  S5:
+    title: 'GUDID record JUN-P6 24 08-S: LUMBAR POSTERIOR Ti CAGE (JULIET Ti PO; Length 24 mm, Width 8 mm, Height
+      8 mm, Angle 6 deg)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22JUN-P6%2024%2008-S%22
+    license: US-gov public record
+    used_for: length, width, height and lordosis of the modeled size
 dimensions:
   L:
-    value: 28.0
+    value: 24.0
     unit: mm
-    source: 'est.: typical; none stated'
-    uncertainty: +-4
+    source: S5 GUDID JUN-P6 24 08-S (stated Length)
+    uncertainty: exact
   W:
-    value: 10.0
+    value: 8.0
     unit: mm
-    source: est.
-    uncertainty: +-2
+    source: S5 GUDID JUN-P6 24 08-S (stated Width)
+    uncertainty: exact
   H:
-    value: 11.0
+    value: 8.0
     unit: mm
-    source: est.
-    uncertainty: +-3
+    source: S5 GUDID JUN-P6 24 08-S (stated Height); taken as the leading (anterior) height (est.)
+    uncertainty: exact
   lordosis:
     value: 6.0
     unit: deg
-    source: est.
-    uncertainty: +-6
-  window_l:
-    value: 14.0
+    source: S5 GUDID JUN-P6 24 08-S (stated Angle)
+    uncertainty: exact
+  nose:
+    value: 6.0
     unit: mm
-    source: 'est.: central graft window, about 50 % of the length'
+    source: 'est.: bullet nose length for distraction on insertion'
+    uncertainty: +-2
+  tip_w:
+    value: 3.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  window_l:
+    value: 11.0
+    unit: mm
+    source: 'est.: central graft window, about 45 % of the length'
     uncertainty: +-3
   window_w:
-    value: 5.0
+    value: 3.6
     unit: mm
-    source: 'est.: about 50 % of the width'
+    source: 'est.: about 45 % of the width'
     uncertainty: +-1
   tooth_pitch:
     value: 1.5
@@ -75,52 +94,61 @@ dimensions:
     source: 'est.: endplate teeth'
     uncertainty: +-0.4
   tooth_depth:
-    value: 0.6
+    value: 0.5
     unit: mm
     source: est.
     uncertainty: +-0.2
+  inserter_d:
+    value: 3.5
+    unit: mm
+    source: 'est.: threaded inserter hole at the trailing end'
+    uncertainty: +-0.5
 plausible_features:
 - bullet outline
 - window
 - teeth
+- inserter hole
+- the porous body is drawn solid in the envelope; see the lattice section
 pins_down:
+- 24 x 8 mm, 8 mm, 6 deg (S5 GUDID JUN-P6 24 08-S)
 - porosity 72.5 % and pore 650 um (S3, maker)
 - SLM (S2)
 still_guessed:
-- all dimensions
+- nose, window and teeth
+- which end the stated height is measured at
 - cell type
 model:
   bbox_mm:
-  - 28.0
-  - 10.0
-  - 10.902
-  volume_mm3: 1598.8
+  - 24.0
+  - 8.0
+  - 8.0
+  volume_mm3: 810.3
   valid_solid: true
-  mass_g_in_original_material: 7.1
-  mass_g_in_AlSi10Mg: 4.3
-  stl_triangles: 1660
+  mass_g_in_original_material: 3.6
+  mass_g_in_AlSi10Mg: 2.2
+  stl_triangles: 962
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1
+      scale: 1.375
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 28.0
-      - 10.9
-      height_mm: 10.0
+      - 24.0
+      - 8.0
+      height_mm: 8.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.2333
+      scale: 1.4443
       up_axis: z
-      footprint_dia_mm: 29.03
-      height_mm: 10.9
+      footprint_dia_mm: 24.79
+      height_mm: 8.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7166
+      scale: 0.8391
       up_axis: z
-      footprint_dia_mm: 29.03
-      height_mm: 10.9
+      footprint_dia_mm: 24.79
+      height_mm: 8.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

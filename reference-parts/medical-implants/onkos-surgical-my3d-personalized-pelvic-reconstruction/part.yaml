@@ -1,7 +1,7 @@
 slug: onkos-surgical-my3d-personalized-pelvic-reconstruction
 part: Onkos Surgical My3D personalized pelvic reconstruction, generic 54 mm flanged cup (additive titanium, K212815)
 catalog_id: onkos-surgical-my3d-personalized-pelvic-reconstruction
-generated_utc: '2026-12-17T22:39:50Z'
+generated_utc: '2026-12-17T23:40:20Z'
 fidelity:
   grade: D
   reason: patient-specific; no dimensions are published, so the cup and flanges are a generic model
@@ -116,11 +116,11 @@ model:
   - 71.845
   - 103.012
   - 27.0
-  volume_mm3: 19902.2
+  volume_mm3: 19896.5
   valid_solid: true
-  mass_g_in_original_material: 88.2
+  mass_g_in_original_material: 88.1
   mass_g_in_AlSi10Mg: 53.1
-  stl_triangles: 5948
+  stl_triangles: 5822
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

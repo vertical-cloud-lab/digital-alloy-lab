@@ -57,17 +57,17 @@ Rounded rectangle, lordotic wedge across the width, two graft windows, teeth.
 
 ## Model and FT-1
 
-- Bounding box 55.0 × 22.0 × 14.9 mm, volume 9.4 cm³ (41.5 g in Ti-6Al-4V by handbook density; 25.0 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.74x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.74 (up axis z, height 14.87 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.633 (up axis z, height 14.87 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.368 (up axis z, height 14.87 mm)
-- Fine features: smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.296 mm at 0.74 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Bounding box 55.0 × 22.0 × 15.0 mm, volume 9.3 cm³ (41.4 g in Ti-6Al-4V by handbook density; 25.0 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.733 (up axis z, height 15.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.633 (up axis z, height 15.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.368 (up axis z, height 15.0 mm)
+- Fine features: smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.293 mm at 0.733 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: Half-length section (22 x 27 mm) at full size on T3.
 
 ## Printing it on FT-1
 
-55 mm long and 15 mm tall: does not fit FT-1 whole; print a 22 x 28 mm half-length section or scale to 0.7.
+Does not fit FT-1 whole at full size: laid flat (55 x 22 mm) it is 15 mm tall, over T3's 11 mm, and its 57 mm diagonal is too wide for D40. Print the half-length piece (print/half-length.stl, about 28 x 22 x 15 mm, full size), or the whole cage at 0.7x on T3.
 
 ## Regulatory route
 
@@ -85,11 +85,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 0.463 x 0.463 x 0.463 mm, strut 0.19 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 70.1 %, pore size 399 um (mean local thickness), largest sphere 462 um, mean void intercept 315 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.19 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.399 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/half-length.stl` ([preview](print/half-length.png)) | 27.6 x 22 x 14.9 | D40 | half of the lateral cage at full size and full height: both toothed endplates, the graft window and the lattice walls |

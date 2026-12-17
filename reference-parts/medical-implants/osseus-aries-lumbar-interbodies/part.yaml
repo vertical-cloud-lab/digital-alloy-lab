@@ -1,10 +1,11 @@
 slug: osseus-aries-lumbar-interbodies
-part: Osseus Aries lumbar cage, typical size (3D-printed Ti-6Al-4V)
+part: Osseus Aries-TC curved TLIF cage, 10 x 30 mm, 10 mm, 7 deg (3D-printed Ti-6Al-4V)
 catalog_id: osseus-aries-lumbar-interbodies
-generated_utc: '2026-12-17T22:23:57Z'
+generated_utc: '2026-12-17T23:40:01Z'
 fidelity:
-  grade: D
-  reason: no size stated; typical envelope
+  grade: B
+  reason: width, length, height and lordosis are stated in GUDID record 1200-1203 (S3); the curvature, windows and
+    teeth are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (3D printed; process not named)
@@ -24,36 +25,48 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K181347%22
     license: US-gov public record
     used_for: decision date and applicant
+  S3:
+    title: 'GUDID record 1200-1203: 10x30x10, 7 Deg, Sterile, TLIF Interbody, Aries-TC'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221200-1203%22
+    license: US-gov public record
+    used_for: width, length, height and lordosis of the modeled size
 dimensions:
   L:
-    value: 26.0
+    value: 30.0
     unit: mm
-    source: est.
-    uncertainty: +-4
+    source: S3 GUDID 1200-1203 (stated; overall length along the chord)
+    uncertainty: exact
   W:
     value: 10.0
     unit: mm
-    source: est.
-    uncertainty: +-2
+    source: S3 GUDID 1200-1203 (stated)
+    uncertainty: exact
   H:
     value: 10.0
     unit: mm
-    source: est.
-    uncertainty: +-3
+    source: S3 GUDID 1200-1203 (stated); taken as the anterior (convex-side, tallest) height (est.)
+    uncertainty: exact
   lordosis:
-    value: 6.0
+    value: 7.0
     unit: deg
-    source: est.
-    uncertainty: +-6
-  window_l:
-    value: 13.0
+    source: S3 GUDID 1200-1203 (stated)
+    uncertainty: exact
+  radius_k:
+    value: 0.75
     unit: mm
-    source: 'est.: central graft window, about 50 % of the length'
-    uncertainty: +-3
-  window_w:
-    value: 5.0
+    source: 'est.: arc radius of the cage midline as a fraction of the length (typical TLIF banana)'
+    uncertainty: +-0.2
+  win_l:
+    value: 7.5
     unit: mm
-    source: 'est.: about 50 % of the width'
+    source: 'est.: two graft windows either side of a central strut'
+    uncertainty: +-2
+  win_w:
+    value: 4.5
+    unit: mm
+    source: 'est.: about 45 % of the width'
     uncertainty: +-1
   tooth_pitch:
     value: 1.5
@@ -66,45 +79,50 @@ dimensions:
     source: est.
     uncertainty: +-0.2
 plausible_features:
-- bullet outline
-- window
+- banana curvature (TC read as curved)
+- two graft windows
 - teeth
+- porous body drawn solid in the envelope
 pins_down:
-- material only (S1)
+- 10 x 30 mm, 10 mm, 7 deg (S3 GUDID 1200-1203)
+- 3D-printed Ti-6Al-4V (S1)
 still_guessed:
-- all dimensions
+- that TC is curved, and its arc radius
+- windows
+- which side the stated height is measured on
+- inserter attachment (left out)
 model:
   bbox_mm:
-  - 26.0
+  - 29.98
+  - 12.334
   - 10.0
-  - 9.902
-  volume_mm3: 1314.9
+  volume_mm3: 1898.1
   valid_solid: true
-  mass_g_in_original_material: 5.8
-  mass_g_in_AlSi10Mg: 3.5
-  stl_triangles: 1580
+  mass_g_in_original_material: 8.4
+  mass_g_in_AlSi10Mg: 5.1
+  stl_triangles: 1548
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1108
+      scale: 1.1
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 26.0
-      - 10.0
-      height_mm: 9.9
+      - 29.98
+      - 12.33
+      height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.3208
+      scale: 1.1941
       up_axis: z
-      footprint_dia_mm: 27.1
-      height_mm: 9.9
+      footprint_dia_mm: 29.98
+      height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.7674
+      scale: 0.6938
       up_axis: z
-      footprint_dia_mm: 27.1
-      height_mm: 9.9
+      footprint_dia_mm: 29.98
+      height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

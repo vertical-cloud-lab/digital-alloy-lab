@@ -1,7 +1,7 @@
 slug: materialise-amace-acetabular-implant
 part: Materialise aMace patient-specific acetabular implant, generic 52 mm flanged cup (3D printed Ti-6Al-4V)
 catalog_id: materialise-amace-acetabular-implant
-generated_utc: '2026-12-17T22:39:44Z'
+generated_utc: '2026-12-17T23:36:30Z'
 fidelity:
   grade: D
   reason: patient-specific; no dimensions are published, so the cup and flanges are a generic model
@@ -115,11 +115,11 @@ model:
   - 70.436
   - 101.261
   - 26.0
-  volume_mm3: 18683.1
+  volume_mm3: 18677.6
   valid_solid: true
-  mass_g_in_original_material: 82.8
+  mass_g_in_original_material: 82.7
   mass_g_in_AlSi10Mg: 49.9
-  stl_triangles: 5954
+  stl_triangles: 5822
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

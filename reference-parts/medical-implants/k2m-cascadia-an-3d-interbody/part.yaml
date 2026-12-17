@@ -1,7 +1,7 @@
 slug: k2m-cascadia-an-3d-interbody
 part: K2M Cascadia AN 3D interbody, 10 x 28 mm, 10 mm, 6 deg (AM titanium alloy)
 catalog_id: k2m-cascadia-an-3d-interbody
-generated_utc: '2026-12-17T22:41:09Z'
+generated_utc: '2026-12-17T23:28:43Z'
 fidelity:
   grade: B
   reason: 10 x 28 mm, 10 mm are stated sell-sheet sizes (S4) and 6 deg is the GUDID value (S7); the oval outline,
@@ -124,34 +124,34 @@ model:
   bbox_mm:
   - 28.0
   - 10.0
-  - 9.902
-  volume_mm3: 1185.8
+  - 10.0
+  volume_mm3: 1182.8
   valid_solid: true
-  mass_g_in_original_material: 5.3
+  mass_g_in_original_material: 5.2
   mass_g_in_AlSi10Mg: 3.2
-  stl_triangles: 2216
+  stl_triangles: 1288
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1109
-      up_axis: z
+      scale: 1.1
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 28.0
       - 10.0
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.2786
       up_axis: z
       footprint_dia_mm: 28.0
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 0.7429
       up_axis: z
       footprint_dia_mm: 28.0
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

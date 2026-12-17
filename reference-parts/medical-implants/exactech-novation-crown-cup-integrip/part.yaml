@@ -1,7 +1,7 @@
 slug: exactech-novation-crown-cup-integrip
 part: Exactech Novation Crown Cup with InteGrip, 54 mm cluster-hole shell (additive titanium, K102975)
 catalog_id: exactech-novation-crown-cup-integrip
-generated_utc: '2026-12-17T22:30:25Z'
+generated_utc: '2026-12-17T23:36:21Z'
 fidelity:
   grade: D
   reason: no dimensions are published; typical shell of the class
@@ -45,8 +45,19 @@ dimensions:
   n_holes:
     value: 5
     unit: count
-    source: 'est.: cluster-hole shell, five holes in one quadrant'
+    source: 'est.: cluster-hole shell, five holes on the superior side'
     uncertainty: +-2
+  hole_polar:
+    value: 45.0
+    unit: deg
+    source: 'est.: the cluster sits on one arc 45 deg from the pole; layout not published'
+    uncertainty: +-10
+  hole_step:
+    value: 36.0
+    unit: deg
+    source: 'est.: azimuth step between neighboring holes, which leaves about 2.7 mm of metal between them at the
+      inner surface'
+    uncertainty: +-6
   hole_d:
     value: 6.9
     unit: mm
@@ -73,7 +84,8 @@ dimensions:
     source: 'est.: anti-rotation scallops for the liner'
     uncertainty: +-4
 plausible_features:
-- 54 mm OD, 5 mm wall, five cluster holes
+- 54 mm OD, 5 mm wall
+- five cluster holes on one arc, 36 deg apart, with about 2.7 mm of metal between neighbors at the inner surface
 - liner taper band and scallops
 pins_down:
 - additive titanium alloy, cluster-hole design (S1)
@@ -85,11 +97,11 @@ model:
   - 53.966
   - 53.983
   - 26.833
-  volume_mm3: 17444.4
+  volume_mm3: 17443.4
   valid_solid: true
   mass_g_in_original_material: 77.3
   mass_g_in_AlSi10Mg: 46.6
-  stl_triangles: 4332
+  stl_triangles: 4442
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

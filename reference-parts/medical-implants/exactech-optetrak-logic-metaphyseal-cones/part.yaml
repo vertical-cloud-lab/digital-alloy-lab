@@ -1,7 +1,7 @@
 slug: exactech-optetrak-logic-metaphyseal-cones
 part: Exactech Optetrak Logic metaphyseal cone (estimated envelope)
 catalog_id: exactech-optetrak-logic-metaphyseal-cones
-generated_utc: '2026-12-17T22:32:50Z'
+generated_utc: '2026-12-17T23:33:42Z'
 fidelity:
   grade: D
   reason: no dimensions are published
@@ -25,52 +25,62 @@ sources:
     license: US-gov public record
     used_for: same EBM material as the Link cones
 dimensions:
-  a_top:
+  top_ML:
+    value: 46.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35
+      mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-6
+  top_AP:
     value: 35.0
     unit: mm
-    source: 'est.: typical medium cone; no size published'
-    uncertainty: +-6
-  b_top:
-    value: 30.0
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35
+      mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-5
+  bot_ML:
+    value: 32.0
     unit: mm
-    source: 'est.: typical medium cone; no size published'
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35
+      mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published'
     uncertainty: +-6
-  a_bot:
-    value: 20.0
+  bot_AP:
+    value: 25.0
     unit: mm
-    source: 'est.: typical medium cone; no size published'
-    uncertainty: +-6
-  b_bot:
-    value: 17.0
-    unit: mm
-    source: 'est.: typical medium cone; no size published'
-    uncertainty: +-6
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35
+      mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published'
+    uncertainty: +-5
   height:
     value: 30.0
     unit: mm
-    source: 'est.: typical medium cone; no size published'
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the medium cone is drawn 46 x 35
+      mm at the top, tapering to 32 x 25 mm at the bottom over 30 mm; no footprint is published'
     uncertainty: +-6
   wall:
-    value: 5.0
+    value: 4.0
     unit: mm
-    source: 'est.: dense wall plus porous layer; typical cone wall'
+    source: 'est.: dense inner wall plus porous outer layer; leaves room inside for the tray keel and cement'
     uncertainty: +-1.5
 plausible_features:
-- elliptical frustum
+- elliptical frustum about 46 x 35 mm at the top, inside a tibia under the tray
 pins_down:
 - EBM titanium with a porous outer surface (S1, S2)
 still_guessed:
 - every dimension
 model:
   bbox_mm:
-  - 69.978
-  - 59.983
+  - 45.997
+  - 34.999
   - 30.0
-  volume_mm3: 21862.4
+  volume_mm3: 11531.6
   valid_solid: true
-  mass_g_in_original_material: 96.9
-  mass_g_in_AlSi10Mg: 58.4
-  stl_triangles: 634
+  mass_g_in_original_material: 51.1
+  mass_g_in_AlSi10Mg: 30.8
+  stl_triangles: 658
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -78,20 +88,20 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 69.98
-      - 59.98
+      - 46.0
+      - 35.0
       height_mm: 30.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.5
       up_axis: z
-      footprint_dia_mm: 69.99
+      footprint_dia_mm: 46.0
       height_mm: 30.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2972
+      scale: 0.4522
       up_axis: z
-      footprint_dia_mm: 69.99
+      footprint_dia_mm: 46.0
       height_mm: 30.0
       fits_full_size: false
   margin_mm: 2.0

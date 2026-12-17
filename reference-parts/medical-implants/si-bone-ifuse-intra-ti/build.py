@@ -1,6 +1,7 @@
 """SI-BONE iFuse INTRA Ti intra-articular SI joint implant (AM Ti-6Al-4V ELI per ASTM F3001, FDA 510(k) K253488).
 Reconstruction for issue 579 (grade D): S1 gives only material, process and that the implant is porous and sits in the joint;
-no dimension is published. A typical small intra-articular block (about 25 x 12 x 8 mm) with a graft window is drawn.
+no dimension is published. GUDID lists a single implant record, 6030K (S3), with no size in its description or size
+fields. A typical small intra-articular block (about 25 x 12 x 8 mm) with a graft window is drawn.
 No pore size is published, so no lattice section.
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py .)
 """
@@ -11,10 +12,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 from refpart import Dim, Part  # noqa: E402
+import refpart  # noqa: E402
 import medlib  # noqa: E402
 
 SLUG = HERE.name
-S = medlib.sources_from_catalog(SLUG)
+S = medlib.sources_from_catalog(SLUG, extra=(
+    refpart.Source("S3", "GUDID record 6030K: iFuse INTRA Ti Implant", "US FDA (GUDID, via openFDA)", "2026-12",
+                   "https://api.fda.gov/device/udi.json?search=brand_name:%22iFuse%20INTRA%20Ti%20Implant%22",
+                   "US-gov public record",
+                   "confirms one sterile implant record; it states no size, so no dimension is taken from it"),
+))
 d = {
     "L": Dim(25.0, "est.: the SI joint's articular part is a few tens of mm long; none stated (S1)", "+-8"),
     "W": Dim(12.0, "est.", "+-4"),
@@ -35,11 +42,13 @@ part = Part(
     grade_reason="no dimension is published; only the class (a porous intra-articular block) is known",
     sources=S, dims=d,
     plausible=["bullet-shaped block", "one graft window", "surface teeth", "every dimension"],
-    pins_down=["Ti-6Al-4V ELI, additively manufactured, intra-articular placement (S1)"],
+    pins_down=["Ti-6Al-4V ELI, additively manufactured, intra-articular placement (S1)",
+               "a single implant catalog entry, 6030K, with no stated size (S3)"],
     still_guessed=["all dimensions", "shape", "pore structure"],
     min_wall=1.0, min_hole=2.0, section_axis="y",
     method="Bullet outline extruded to a constant height; a window and teeth are cut.",
-    print_note="Fits FT-1 at full size, but the dimensions are guesses.",
+    print_note="Fits FT-1 at full size lying flat on a T3 or D40 plate (25 x 12 x 8 mm), but every dimension is a "
+               "guess.",
     role="Placed inside the sacroiliac joint space (between the sacrum and ilium) rather than across it, it holds the joint and lets bone grow through it to fuse it.",
     view=(1, -1.3, 0.9),
 )

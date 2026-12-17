@@ -1,7 +1,7 @@
 slug: depuy-synthes-3d-additive-triflange-acetabular-cup
 part: DePuy Synthes 3D Additive TriFlange acetabular cup, 66 mm (additive Ti-6Al-4V ELI, K201348)
 catalog_id: depuy-synthes-3d-additive-triflange-acetabular-cup
-generated_utc: '2026-12-17T22:39:34Z'
+generated_utc: '2026-12-17T23:36:26Z'
 fidelity:
   grade: D
   reason: only the 66 mm cup OD and the three-flange layout are stated (S1); flanges are patient specific
@@ -108,11 +108,11 @@ model:
   - 80.298
   - 113.517
   - 33.0
-  volume_mm3: 28280.3
+  volume_mm3: 28274.0
   valid_solid: true
   mass_g_in_original_material: 125.3
   mass_g_in_AlSi10Mg: 75.5
-  stl_triangles: 5868
+  stl_triangles: 5742
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

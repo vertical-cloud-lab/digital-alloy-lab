@@ -45,7 +45,7 @@ part = Part(
     still_guessed=['window layout', 'corner radius'],
     min_wall=1.0, min_hole=0.4, section_axis='x',
     method='Rounded rectangle, lordotic wedge across the width, two graft windows, teeth.',
-    print_note='55 mm long and 15 mm tall: does not fit FT-1 whole; print a 22 x 28 mm half-length section or scale to 0.7.',
+    print_note='Does not fit FT-1 whole at full size: laid flat (55 x 22 mm) it is 15 mm tall, over T3\'s 11 mm, and its 57 mm diagonal is too wide for D40. Print the half-length piece (print/half-length.stl, about 28 x 22 x 15 mm, full size), or the whole cage at 0.7x on T3.',
     section_suggestion='Half-length section (22 x 27 mm) at full size on T3.',
     role="Long cage placed from the patient's side (lateral lumbar interbody fusion) so it rests on the strong outer rim of the vertebrae and spans the disc space.", view=(1, -1.3, 0.9),
 )

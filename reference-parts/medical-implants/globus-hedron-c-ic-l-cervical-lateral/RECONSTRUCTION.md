@@ -55,11 +55,11 @@ Rounded rectangle, lordotic wedge, central window, teeth.
 
 ## Model and FT-1
 
-- Bounding box 16.0 × 14.0 × 6.9 mm, volume 1.0 cm³ (4.3 g in Ti-6Al-4V ELI by handbook density; 2.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 16.0 × 14.0 × 7.0 mm, volume 1.0 cm³ (4.2 g in Ti-6Al-4V ELI by handbook density; 2.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.6 (up axis z, height 6.89 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.9 (up axis z, height 6.89 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 1.11 (up axis z, height 6.89 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.57 (up axis z, height 7.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.9 (up axis z, height 7.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 1.11 (up axis z, height 7.0 mm)
 - Fine features: smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.)
 - Full-size section that fits: Full part fits FT-1; print whole.
 

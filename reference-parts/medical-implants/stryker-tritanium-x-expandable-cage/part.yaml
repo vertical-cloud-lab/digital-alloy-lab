@@ -1,7 +1,7 @@
 slug: stryker-tritanium-x-expandable-cage
 part: Stryker Tritanium X expandable TL cage, 12 x 32 mm, collapsed 8 mm (AM Ti-6Al-4V)
 catalog_id: stryker-tritanium-x-expandable-cage
-generated_utc: '2026-12-17T22:48:14Z'
+generated_utc: '2026-12-17T23:31:53Z'
 fidelity:
   grade: B
   reason: 12 x 32 mm and the 8 mm collapsed / 10 mm expanded heights are stated (S2); the expansion mechanism is
@@ -102,11 +102,11 @@ model:
   - 31.947
   - 14.156
   - 8.0
-  volume_mm3: 2260.1
+  volume_mm3: 2262.4
   valid_solid: true
   mass_g_in_original_material: 10.0
   mass_g_in_AlSi10Mg: 6.0
-  stl_triangles: 1860
+  stl_triangles: 1540
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

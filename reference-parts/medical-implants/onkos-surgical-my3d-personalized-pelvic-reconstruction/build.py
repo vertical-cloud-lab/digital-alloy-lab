@@ -66,6 +66,13 @@ def flange(az_c, length, width, holes):
 
 for (azc, length, width, hs) in FLANGES:
     shape = shape.union(flange(azc, length, width, hs))
+# re-cut the cup's cavity after the flanges are added: each flange root, tilted about its top inner edge, would
+# otherwise poke about 0.4 mm into the liner's taper seat just below the rim; the cavity is the inner sphere plus the
+# same taper-seat cone that medlib.acetabular_shell cuts (Ri - 0.4 at rim_band below the rim, widening at rim_taper)
+r_seat = Ri + D["rim_band"] * math.tan(math.radians(D["rim_taper"]))
+cavity = cq.Workplane("XY").sphere(Ri).union(medlib.wp(cq.Solid.makeCone(
+    Ri - 0.4, r_seat, D["rim_band"] + 0.01, cq.Vector(0, 0, -D["rim_band"]), cq.Vector(0, 0, 1))))
+shape = shape.cut(cavity)
 lat = medlib.Lattice('voronoi', {'pore_um': (1300, 'S2 typical median (est., not this device)'), 'porosity_pct': (60, 'S2 typical median (est.)'), 'porous_layer_mm': (1.2, 'S2 typical median (est.)')}, 'est.: S2 says five of six makers use TPMS, one stochastic; the cell for this device is unknown', coupon={'shape': 'cylinder', 'dia': 10.0, 'height': 5.2, 'base': 4.0})
 part = Part(
     slug=SLUG,
@@ -78,7 +85,7 @@ part = Part(
     still_guessed=['flange geometry', 'cup wall', 'hole positions'],
     min_wall=1.0, min_hole=1.0, section_axis='y',
     method='Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outward from the rim and slope back from the opening plane by an estimated 25 degrees, as if lying on the bone around the acetabulum, each with screw holes; all flange numbers are estimates for a generic case.',
-    print_note="The implant does not fit FT-1 at full size. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 50 % scale.",
+    print_note="The implant (72 x 103 mm across the flanges, 27 mm deep) does not fit FT-1 at full size: the cup alone is 27 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 0.40x on T3.",
     section_suggestion="the cup's polar cap inside a 35.8 mm circle fits D40 at full size",
     role='A patient-matched cup with flanges that bridge a large pelvic defect: the cup replaces the acetabulum and the iliac, ischial and pubic flanges are screwed to the remaining pelvic bone, carrying a liner for the femoral head.',
     view=(1, -1, 1.1),

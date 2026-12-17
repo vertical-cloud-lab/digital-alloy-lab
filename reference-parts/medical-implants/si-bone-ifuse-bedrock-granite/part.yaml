@@ -1,10 +1,11 @@
 slug: si-bone-ifuse-bedrock-granite
-part: SI-BONE iFuse Bedrock Granite SAI implant, 9.5 x 40 mm sleeve, open head (Ti-6Al-4V ELI)
+part: SI-BONE iFuse Bedrock Granite SAI implant 095040BG, 9.5 x 40 mm, open head (Ti-6Al-4V ELI)
 catalog_id: si-bone-ifuse-bedrock-granite
-generated_utc: '2026-12-17T22:20:17Z'
+generated_utc: '2026-12-17T23:42:52Z'
 fidelity:
-  grade: D
-  reason: only the 9.5 mm diameter, 40-120 mm length range and rod size are stated (S1, S2); the rest is plausible
+  grade: B
+  reason: the outer diameter and length are stated for one listed implant, GUDID 095040BG (S4); reading the length
+    as the shank below the head, and the head, post and thread form, are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (porous sleeve; whole-implant process not stated, S1)
@@ -32,17 +33,25 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K222774%22
     license: US-gov public record
     used_for: decision date and applicant
+  S4:
+    title: 'GUDID record 095040BG: 9.5 mm x 40 mm iFuse Bedrock Granite Implant'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22095040BG%22
+    license: US-gov public record
+    used_for: outer diameter 9.5 mm and length 40 mm of the modeled implant (sterile; GMDN spinal bone screw)
 dimensions:
   major_d:
     value: 9.5
     unit: mm
-    source: S2 GUDID (stated)
+    source: S4 GUDID 095040BG (stated outer diameter)
     uncertainty: exact
   thread_len:
     value: 40.0
     unit: mm
-    source: S2 GUDID (stated length 40-120 mm; whether it is the threaded length or overall is not stated, est.)
-    uncertainty: +-5
+    source: S4 GUDID 095040BG (stated length; 40 mm is the shortest of 40-120 mm, chosen so the part stays printable;
+      taken as the shank below the head, as labeled bone-screw lengths are, est.)
+    uncertainty: exact
   thread_depth:
     value: 1.0
     unit: mm
@@ -94,9 +103,10 @@ plausible_features:
 - post and neck diameters
 - the sleeve is drawn solid in the envelope; the real one is porous
 pins_down:
-- 9.5 mm diameter, 40-120 mm lengths (S2)
+- 9.5 mm outer diameter and 40 mm length of implant 095040BG (S4); 40-120 mm lengths offered (S2)
 - 5.5 or 6.0 mm rods (S1)
 still_guessed:
+- whether the 40 mm length excludes the head (taken as the shank, est.)
 - thread form
 - head and post sizes
 - pore structure
@@ -145,8 +155,8 @@ files:
   step: si-bone-ifuse-bedrock-granite.step
   stl: si-bone-ifuse-bedrock-granite.stl
   render: render.png
-section_suggestion: 'Sleeve cut at 20 mm from the head plus the head: about 9.5 x 37 mm, which fits FT-1 lying on
-  a T3 plate.'
+section_suggestion: 'end-15mm: the first 15 mm of the threaded sleeve at full size (9.5 x 9.5 x 14.8 mm), standing
+  on a D40 plate; the 11.5 mm head is taller than T3 allows lying down.'
 field:
   field: medical-implants
   regulator: FDA 510(k) K222774 (2022-12); K220195 (2022-05)

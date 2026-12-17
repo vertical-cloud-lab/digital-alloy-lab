@@ -1,0 +1,159 @@
+slug: degen-medical-solar-and-psi
+part: Solar monolithic ALIF spacer 34W x 26D x 16H mm x 20 deg; modeled 34 x 26 mm, 16 mm tall, 20 deg (3D-printed
+  CP titanium)
+catalog_id: degen-medical-solar-and-psi
+generated_utc: '2026-12-17T23:42:37Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: CP titanium
+sources:
+  S1:
+    title: '510(k) summary K231199: Solar Lumbar Interbody Fusion System'
+    org: US FDA (applicant Degen Medical)
+    date: '2023-06-16'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231199.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: "510(k) summary K240326: Solar\x99 Lumbar Interbody Fusion System"
+    org: US FDA (applicant Degen Medical, Inc.)
+    date: '2024-07-29'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240326.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K241077: DeGen Medical Patient Specific Implant (PSI) System'
+    org: US FDA (applicant Degen Medical)
+    date: '2024-10-29'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241077.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K250667: DeGen Medical Patient Specific Implant (PSI) System'
+    org: US FDA (applicant Degen Medical)
+    date: '2025-04-04'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250667.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K251829: DeGen Medical Patient Specific Implant (PSI) System'
+    org: US FDA (applicant Degen Medical)
+    date: '2025-12-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K251829.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Degen%20Medical%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Solar%22+AND+company_name:%22DeGen%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 34
+    unit: mm
+    source: S7 GUDID '34W X 26D X 16H X 20 deg Solar Monolithic ALIF Spacer' (stated)
+    uncertainty: exact
+  W:
+    value: 26
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 20
+    unit: deg
+    source: S7 (stated)
+    uncertainty: exact
+  H:
+    value: 16
+    unit: mm
+    source: S7 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.5
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 34 (S7 GUDID '34W X 26D X 16H X 20 deg Solar Monolithic ALIF Spacer' (stated))
+- W 26 (S7 (stated))
+- lordosis 20 (S7 (stated))
+- H 16 (S7 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 34.0
+  - 26.0
+  - 16.0
+  volume_mm3: 5920.0
+  valid_solid: true
+  mass_g_in_original_material: 26.7
+  mass_g_in_AlSi10Mg: 15.8
+  stl_triangles: 948
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.0
+      - 26.0
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.9375
+      up_axis: z
+      footprint_dia_mm: 37.12
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5769
+      up_axis: y
+      footprint_dia_mm: 34.81
+      height_mm: 26.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9375
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.938x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: degen-medical-solar-and-psi.step
+  stl: degen-medical-solar-and-psi.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K231199 (2023-06); K240326 (2024-07); K241077 (2024-10); K250667 (2025-04) and 1 more
+  site: spine
+  status: production; FDA cleared 2023-06 [S1], latest listed clearance 2025-12 [S5]

@@ -1,7 +1,7 @@
 slug: stryker-triathlon-tritanium-cone-augments
-part: Stryker Triathlon Tritanium tibial cone, medium (symmetric, estimated envelope)
+part: Stryker Triathlon Tritanium symmetric tibial cone, size C (estimated envelope)
 catalog_id: stryker-triathlon-tritanium-cone-augments
-generated_utc: '2026-12-17T22:23:59Z'
+generated_utc: '2026-12-17T23:31:54Z'
 fidelity:
   grade: D
   reason: the maker publishes no cone dimensions; only the porous layer is stated, so the envelope is a typical
@@ -32,62 +32,82 @@ sources:
     url: https://stryker.com/content/dam/stryker/joint-replacement/training-and-education/2023-jr-fellows-summit/resources/TRITS-PG-6_Rev-1_21969.pdf
     license: copyrighted, cited only
     used_for: pore 458 um, porous thickness 1.212 mm, porosity 64 %, family names
+  S4:
+    title: 'GUDID record 5549-A-130: Tritanium Tibial Symmetric Cone Augment, Alpha Code: C'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%225549-A-130%22
+    license: US-gov public record
+    used_for: the symmetric tibial cone comes in five sizes, A-E (5549-A-110 to -150); size C, the middle one, is
+      modeled; the record lists no dimensions
 dimensions:
-  a_top:
+  top_ML:
+    value: 50.0
+    unit: mm
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-6
+  top_AP:
     value: 38.0
     unit: mm
-    source: 'est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not
-      published'
-    uncertainty: +-6
-  b_top:
-    value: 33.0
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-5
+  bot_ML:
+    value: 34.0
     unit: mm
-    source: 'est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not
-      published'
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
     uncertainty: +-6
-  a_bot:
-    value: 22.0
+  bot_AP:
+    value: 26.0
     unit: mm
-    source: 'est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not
-      published'
-    uncertainty: +-6
-  b_bot:
-    value: 19.0
-    unit: mm
-    source: 'est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not
-      published'
-    uncertainty: +-6
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
+    uncertainty: +-5
   height:
     value: 30.0
     unit: mm
-    source: 'est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not
-      published'
+    source: 'est.: a tibial cone sits inside the proximal tibia under a tray of about 64-80 x 42-52 mm, so a mid
+      size is about 40-60 mm side to side by 30-40 mm front to back at the top; the size C (the middle of five,
+      A-E; S4) cone is drawn 50 x 38 mm at the top, tapering to 34 x 26 mm at the bottom over 30 mm; no footprint
+      is published'
     uncertainty: +-6
   wall:
-    value: 5.0
+    value: 4.0
     unit: mm
-    source: 'est.: dense wall plus porous layer; typical cone wall'
+    source: 'est.: a dense inner wall plus the 1.212 mm porous layer (S3); leaves room inside for the tray keel
+      and cement'
     uncertainty: +-1.5
 plausible_features:
-- elliptical frustum
+- elliptical frustum about 50 x 38 mm at the top, inside a tibia under a 70 x 46 mm tray
 - 30 mm height
-- 5 mm wall
-- no lobes (the T2B asymmetric version has them)
+- 4 mm wall
+- no lobes (the asymmetric version has them)
 pins_down:
 - porous layer 1.212 mm, pore 458 um, porosity 64 % (S3)
+- five symmetric tibial sizes, A-E (S4)
 still_guessed:
-- every envelope dimension
+- every envelope dimension (GUDID gives size letters only)
 - dense core thickness
 model:
   bbox_mm:
-  - 75.976
-  - 65.981
+  - 49.997
+  - 37.999
   - 30.0
-  volume_mm3: 24246.2
+  volume_mm3: 12486.4
   valid_solid: true
-  mass_g_in_original_material: 109.4
-  mass_g_in_AlSi10Mg: 64.7
-  stl_triangles: 662
+  mass_g_in_original_material: 56.3
+  mass_g_in_AlSi10Mg: 33.3
+  stl_triangles: 668
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -95,31 +115,31 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 75.98
-      - 65.98
+      - 50.0
+      - 38.0
       height_mm: 30.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.4711
+      scale: 0.5
       up_axis: z
-      footprint_dia_mm: 75.99
+      footprint_dia_mm: 50.0
       height_mm: 30.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2737
+      scale: 0.416
       up_axis: z
-      footprint_dia_mm: 75.99
+      footprint_dia_mm: 50.0
       height_mm: 30.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.4711
+  best_scale: 0.5
   fine_features:
-  - 'smallest wall 0.188 mm at 0.471 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest wall 0.2 mm at 0.5 scale: near FT-1''s resolution (< 0.4 mm, est.)'
   - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
-  - 'smallest channel/hole 0.188 mm at 0.471 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.471x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.2 mm at 0.5 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.5x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: stryker-triathlon-tritanium-cone-augments.step
   stl: stryker-triathlon-tritanium-cone-augments.stl

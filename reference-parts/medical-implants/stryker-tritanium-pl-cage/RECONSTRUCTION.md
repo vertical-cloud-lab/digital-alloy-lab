@@ -62,11 +62,11 @@ Bullet outline extruded and cut by the lordotic wedge; windows and teeth cut fro
 
 ## Model and FT-1
 
-- Bounding box 28.0 × 9.0 × 9.9 mm, volume 1.2 cm³ (5.1 g in Ti-6Al-4V by handbook density; 3.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 28.0 × 9.0 × 10.0 mm, volume 1.1 cm³ (5.1 g in Ti-6Al-4V by handbook density; 3.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 1.22 (up axis y, height 9.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.24 (up axis z, height 9.9 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.722 (up axis z, height 9.9 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.24 (up axis z, height 10.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.722 (up axis z, height 10.0 mm)
 - Fine features: smallest wall 0.3 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.)
 
 ## Printing it on FT-1
@@ -89,11 +89,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 2.01 x 2.01 x 2.01 mm, strut 0.373 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 60.0 %, pore size 451 um (mean local thickness), largest sphere 827 um, mean void intercept 771 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.373 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.451 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/whole-part.stl` ([preview](print/whole-part.png)) | 28 x 9 x 9.9 | D40 | the whole cage at full size, lying on its side: windows, teeth and the inserter thread boss |

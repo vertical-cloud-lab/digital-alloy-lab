@@ -20,7 +20,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Typical hemispherical shell (estimates); porous exterior drawn solid.
+Typical hemispherical shell (estimates); porous exterior drawn solid. Five radial holes on one arc 45 deg from the pole, 36 deg apart; the build checks that neighbors keep at least 1.5 mm of metal between them at the inner surface.
 
 ## Dimensions
 
@@ -28,7 +28,9 @@ Typical hemispherical shell (estimates); porous exterior drawn solid.
 |---|---|---|---|
 | `od` | 54 mm | est.: typical mid size; no Novation Crown Cup dimensions are in S1-S3 | +-8 |
 | `wall` | 5 mm | est.: comparable additive shells measure 5-6.4 mm overall | +-1 |
-| `n_holes` | 5 count | est.: cluster-hole shell, five holes in one quadrant | +-2 |
+| `n_holes` | 5 count | est.: cluster-hole shell, five holes on the superior side | +-2 |
+| `hole_polar` | 45 deg | est.: the cluster sits on one arc 45 deg from the pole; layout not published | +-10 |
+| `hole_step` | 36 deg | est.: azimuth step between neighboring holes, which leaves about 2.7 mm of metal between them at the inner surface | +-6 |
 | `hole_d` | 6.9 mm | est.: clearance for 6.5 mm bone screws | +-0.3 |
 | `apex_hole_d` | 6 mm | est.: apical hole for the introducer, typical of the cup family | +-1.5 |
 | `rim_band` | 5 mm | est.: liner taper seat at the rim | +-2 |
@@ -43,7 +45,8 @@ Typical hemispherical shell (estimates); porous exterior drawn solid.
 
 - every dimension
 - porous structure
-- **Plausible, not from evidence:** 54 mm OD, 5 mm wall, five cluster holes
+- **Plausible, not from evidence:** 54 mm OD, 5 mm wall
+- **Plausible, not from evidence:** five cluster holes on one arc, 36 deg apart, with about 2.7 mm of metal between neighbors at the inner surface
 - **Plausible, not from evidence:** liner taper band and scallops
 
 ## Model and FT-1
@@ -63,11 +66,3 @@ The shell does not fit FT-1 at full size. Print the polar cap as a full-size sec
 ## Regulatory route
 
 - Regulator: FDA 510(k) K102975 (2010-11-05)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 14 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

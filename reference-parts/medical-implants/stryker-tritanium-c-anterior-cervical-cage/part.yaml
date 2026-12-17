@@ -1,7 +1,7 @@
 slug: stryker-tritanium-c-anterior-cervical-cage
 part: Stryker Tritanium C cervical cage, 14 x 17 mm, 6 mm, 6 deg (AM Ti-6Al-4V)
 catalog_id: stryker-tritanium-c-anterior-cervical-cage
-generated_utc: '2026-12-17T22:21:18Z'
+generated_utc: '2026-12-17T23:30:11Z'
 fidelity:
   grade: B
   reason: footprint, height and lordosis of the representative size are the stated sell-sheet values (S1); the window,
@@ -114,33 +114,33 @@ model:
   bbox_mm:
   - 17.0
   - 14.0
-  - 5.908
-  volume_mm3: 877.1
+  - 6.0
+  volume_mm3: 873.5
   valid_solid: true
   mass_g_in_original_material: 3.9
   mass_g_in_AlSi10Mg: 2.3
-  stl_triangles: 1564
+  stl_triangles: 896
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.8619
+      scale: 1.8333
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 17.0
       - 14.0
-      height_mm: 5.91
+      height_mm: 6.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.8264
       up_axis: z
       footprint_dia_mm: 19.6
-      height_mm: 5.91
+      height_mm: 6.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 1.0714
       up_axis: y
-      footprint_dia_mm: 17.91
+      footprint_dia_mm: 17.93
       height_mm: 14.0
       fits_full_size: true
   margin_mm: 2.0

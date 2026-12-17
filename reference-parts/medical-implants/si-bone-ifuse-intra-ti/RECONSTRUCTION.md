@@ -14,6 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [iFuse INTRA Ti Implant System 510(k) summary](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253488.pdf) (US FDA, 2026-02-11) | US-gov public record | 510(k) summary |
 | S2 | [openFDA 510(k) database record for K253488 (decision date, applicant, product code)](https://api.fda.gov/device/510k.json?search=k_number:%22K253488%22) (US FDA, 2026-12) | US-gov public record | decision date and applicant |
+| S3 | [GUDID record 6030K: iFuse INTRA Ti Implant](https://api.fda.gov/device/udi.json?search=brand_name:%22iFuse%20INTRA%20Ti%20Implant%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | confirms one sterile implant record; it states no size, so no dimension is taken from it |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -36,6 +37,7 @@ Bullet outline extruded to a constant height; a window and teeth are cut.
 ## What the evidence pins down
 
 - Ti-6Al-4V ELI, additively manufactured, intra-articular placement (S1)
+- a single implant catalog entry, 6030K, with no stated size (S3)
 
 ## Still guessed
 
@@ -58,7 +60,7 @@ Bullet outline extruded to a constant height; a window and teeth are cut.
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size, but the dimensions are guesses.
+Fits FT-1 at full size lying flat on a T3 or D40 plate (25 x 12 x 8 mm), but every dimension is a guess.
 
 ## Regulatory route
 

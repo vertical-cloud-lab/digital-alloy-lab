@@ -269,6 +269,105 @@ def interbody_cage(kind, L, W, h_front, h_back, lord_axis="x", windows=(), side_
     return body
 
 
+CAGE_KINDS = {
+    # kind: (outline, lordosis axis, teeth axis, inserter side)
+    "alif": ("d-shape", "y", "y", "+y"),
+    "cervical": ("rounded-rect", "y", "y", "+y"),
+    "lateral": ("rounded-rect", "y", "x", "-x"),
+    "bullet": ("bullet", "x", "x", "-x"),
+    "banana": ("banana", "y", "x", "-x"),
+    "expandable": ("rounded-rect", "y", "x", "-x"),
+    "column": ("rounded-rect", "y", "y", None),
+    "flat": ("rounded-rect", "y", "x", "-x"),
+}
+
+
+def banana_sagitta(chord, W, radius=None):
+    """How far the middle of a banana_solid band sits above its end caps (mm), for centering a window on the band."""
+    radius = radius or chord * 0.75
+    half = math.asin(max(0.05, min(0.999, (chord / 2 - W / 2) / radius)))
+    return radius * (1 - math.cos(half))
+
+
+def cage_from_dims(kind, L, W, H, lordosis=0.0, tooth_pitch=1.5, tooth_depth=0.5, screws=0, screw_d=5.0,
+                   screw_angle=40.0, inserter_d=4.0):
+    """A generic interbody cage of a given kind (see CAGE_KINDS) from its envelope: footprint L (x) by W (y), tallest
+    height H, lordosis in degrees across the lordosis axis (the +y side, or the +x nose of a bullet, is the taller,
+    anterior side). Adds a graft window (two on a lateral cage), side windows on lateral cages and corpectomy columns,
+    endplate teeth, an inserter hole, and `screws` integrated-fixation holes through the anterior (+y) face that
+    alternate down and up at `screw_angle` from horizontal and exit through the endplates. Returns (shape, h_low)."""
+    outline, lax, tax, ins = CAGE_KINDS[kind]
+    kw = {}
+    if outline == "rounded-rect":
+        kw["r"] = {"cervical": min(L, W) * 0.2, "lateral": 3.0, "column": min(L, W) * 0.3}.get(kind, 2.0)
+    span = W if lax == "y" else L
+    if kind == "banana":
+        sag = banana_sagitta(L, W)
+        span = W + sag
+    h_low = H - span * math.tan(math.radians(lordosis))
+    h_low = max(h_low, H * 0.35)
+    win = {
+        "alif": [(0.0, -W * 0.05, L * 0.42, W * 0.40, 2.0)],
+        "cervical": [(0.0, 0.0, L * 0.45, W * 0.45, 1.5)],
+        "lateral": [(-L * 0.2, 0.0, L * 0.28, W * 0.5, 2.0), (L * 0.2, 0.0, L * 0.28, W * 0.5, 2.0)],
+        "bullet": [(-L * 0.08, 0.0, L * 0.40, W * 0.42, 1.5)],
+        "banana": [(0.0, banana_sagitta(L, W) / 2 if kind == "banana" else 0.0, L * 0.30, W * 0.40, 1.5)],
+        "expandable": [(0.0, 0.0, L * 0.45, W * 0.42, 1.5)],
+        "column": [(0.0, 0.0, L * 0.55, W * 0.50, 1.5)],
+        "flat": [(0.0, 0.0, L * 0.40, W * 0.40, 1.5)],
+    }[kind]
+    lz = max(1.0, min(H * 0.35, h_low * 0.45))
+    side = []
+    if kind == "lateral":
+        side = [("y", -L * 0.2, lz, L * 0.18, 1.0), ("y", L * 0.2, lz, L * 0.18, 1.0)]
+    elif kind == "column":
+        side = [("y", 0.0, min(H * 0.45, h_low * 0.6), L * 0.4, 2.0), ("x", 0.0, min(H * 0.45, h_low * 0.6), W * 0.35, 2.0)]
+    use_ins = ins is not None and inserter_d > 0 and inserter_d < h_low - 2 * tooth_depth - 1.0
+    body = interbody_cage(outline, L, W, h_low, H, lord_axis=lax, windows=win, side_windows=side,
+                          tooth_pitch=tooth_pitch, tooth_depth=tooth_depth, teeth_axis=tax,
+                          inserter_d=inserter_d if use_ins else 0.0, inserter_side=ins or "-x", **kw)
+    if screws:
+        a = math.radians(screw_angle)
+        xs = {1: [0.0], 2: [-L * 0.18, L * 0.18], 3: [-L * 0.24, 0.0, L * 0.24], 4: [-L * 0.3, -L * 0.1, L * 0.1, L * 0.3]}[min(screws, 4)]
+        for i, x in enumerate(xs):
+            up = (i % 2 == 1) if len(xs) != 1 else True
+            sgn = 1 if up else -1
+            z0 = -sgn * H * 0.12
+            p0 = (x, W / 2 + 6 * math.cos(a), z0 - sgn * 6 * math.sin(a))
+            p1 = (x, W / 2 - (W + 12) * math.cos(a), z0 + sgn * (W + 12) * math.sin(a))
+            body = body.cut(wp(cyl_between(p0, p1, screw_d / 2)))
+    return body, h_low
+
+
+def threaded_si_screw(major_d, length, thread_depth=None, pitch=3.0, tip_len=6.0, cannula_d=3.4, drive_af=6.0,
+                      drive_depth=8.0, fen_d=3.0, fen_count=4):
+    """Cannulated, fenestrated SI-joint screw along z: a sawtooth profile revolved about the axis gives ring teeth (a
+    stand-in for the helical thread), a tapered tip at z = 0 and a rounded trailing end; a cannula, a hex drive recess
+    and alternating cross fenestrations are cut (the iFuse TORQ build's method)."""
+    R = major_d / 2
+    thread_depth = thread_depth if thread_depth is not None else max(0.8, 0.11 * major_d)
+    r = R - thread_depth
+    L, tip, p = length, tip_len, pitch
+    pts = [(0, 0), (r * 0.55, 0), (r, tip)]
+    z = tip
+    while z + p < L - 1.0:
+        pts += [(r, z + 0.2 * p), (R, z + 0.35 * p), (R, z + 0.65 * p), (r, z + 0.8 * p)]
+        z += p
+    pts += [(r, z + 0.2 * p), (R, z + 0.35 * p), (R, L - 0.5), (R - 0.5, L), (0, L)]
+    body = cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    if cannula_d:
+        body = body.cut(cq.Workplane("XY").circle(cannula_d / 2).extrude(L + 2).translate((0, 0, -1)))
+    if drive_af:
+        body = body.cut(cq.Workplane("XY").polygon(6, drive_af / math.cos(math.pi / 6)).extrude(drive_depth + 1)
+                        .translate((0, 0, L - drive_depth)))
+    zs0, zs1 = tip + 4, L - drive_depth - 3
+    for i in range(int(fen_count)):
+        zc = zs0 + (zs1 - zs0) * (i + 0.5) / fen_count
+        cyl = cq.Workplane("YZ").circle(fen_d / 2).extrude(R * 3, both=True).translate((0, 0, zc))
+        body = body.cut(cyl.rotate((0, 0, 0), (0, 0, 1), 90.0 * (i % 2)))
+    return body
+
+
 def frustum_shell(a_top, b_top, a_bot, b_bot, height, wall, steps=0):
     """Elliptical cone augment (tibial or femoral cone): outer frustum from ellipse (a_bot, b_bot) at z = 0 to
     (a_top, b_top) at z = height (semi-axes), minus the inner frustum offset by `wall`. Open both ends."""
@@ -779,6 +878,8 @@ def finish_implant(part, shape, here, lattice: Lattice | None = None, field_meta
         rec["lattice"] = refpart._plain(_lattice_outputs(lattice, here, part.slug))
     (here / "part.yaml").write_text(yaml.safe_dump(refpart._plain(rec), sort_keys=False, allow_unicode=True, width=110))
     md = (here / "RECONSTRUCTION.md").read_text()
+    if "{fit}" in md:  # a print note can start from the computed fit, so it never contradicts it
+        md = md.replace("{fit}", fit_sentence(rec["ft1"]))
     extra = []
     if field_meta:
         extra += ["", "## Regulatory route", "", f"- Regulator: {field_meta.get('regulator', '')}"]
@@ -806,6 +907,16 @@ def finish_implant(part, shape, here, lattice: Lattice | None = None, field_meta
     md = md.rstrip("\n") + "\n" + ("\n".join(extra) + "\n" if extra else "")
     (here / "RECONSTRUCTION.md").write_text(unlink_meshes(md))
     return rec
+
+
+def fit_sentence(ft):
+    """One sentence on whether the whole part fits FT-1, from refpart.ft1_fit's record (for `{fit}` in a print note)."""
+    full = ft.get("fits_full_size_on") or []
+    if full:
+        return "The whole part fits FT-1 at full size on " + " and ".join(full) + "."
+    best = math.floor(float(ft["best_scale"]) * 100) / 100
+    return (f"The whole part does not fit FT-1 at full size; the largest scale that fits is {best:.2f}x, on "
+            f"{ft['best_bed']}.")
 
 
 _MESH_LINK = re.compile(r"\[`([^`\]]+\.(?:stl|step))`\]\(([^)]+\.(?:stl|step))\)")

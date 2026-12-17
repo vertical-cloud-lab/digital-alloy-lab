@@ -56,7 +56,7 @@ Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outwa
 
 ## Model and FT-1
 
-- Bounding box 70.4 × 101.3 × 26.0 mm, volume 18.7 cm³ (82.8 g in Ti-6Al-4V by handbook density; 49.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 70.4 × 101.3 × 26.0 mm, volume 18.7 cm³ (82.7 g in Ti-6Al-4V by handbook density; 49.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.423x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.423 (up axis z, height 26.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.337 (up axis z, height 26.0 mm)
@@ -66,16 +66,8 @@ Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outwa
 
 ## Printing it on FT-1
 
-The implant does not fit FT-1 at full size. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 50 % scale.
+The implant (70 x 101 mm across the flanges, 26 mm deep) does not fit FT-1 at full size: the cup alone is 26 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 0.42x on T3.
 
 ## Regulatory route
 
 - Regulator: CE (custom-made); no FDA record
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/pole-cap-36mm.stl` ([preview](print/pole-cap-36mm.png)) | 35.7 x 35.7 x 13.1 | D40 | the polar cap at full size, inside a 35.7 mm circle and 14.9 mm tall: the dome's porous outer layer on the dense wall, the apical hole and the edges of the nearest screw holes |

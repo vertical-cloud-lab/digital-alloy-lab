@@ -1,7 +1,7 @@
 slug: k2m-cascadia-lateral-3d-interbody
 part: K2M Cascadia Lateral 3D interbody, 22 x 55 mm, 15 mm, 8 deg (AM titanium alloy)
 catalog_id: k2m-cascadia-lateral-3d-interbody
-generated_utc: '2026-12-17T22:42:57Z'
+generated_utc: '2026-12-17T23:32:11Z'
 fidelity:
   grade: B
   reason: 22 x 55 mm, 15 mm and 8 deg are stated GUDID values (S7); windows, corner radius and teeth are plausible.
@@ -127,43 +127,43 @@ model:
   bbox_mm:
   - 55.0
   - 22.0
-  - 14.871
-  volume_mm3: 9367.7
+  - 15.0
+  volume_mm3: 9347.1
   valid_solid: true
-  mass_g_in_original_material: 41.5
+  mass_g_in_original_material: 41.4
   mass_g_in_AlSi10Mg: 25.0
-  stl_triangles: 2648
+  stl_triangles: 1348
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.7397
+      scale: 0.7333
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 55.0
       - 22.0
-      height_mm: 14.87
+      height_mm: 15.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.6328
       up_axis: z
       footprint_dia_mm: 56.57
-      height_mm: 14.87
+      height_mm: 15.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.3677
       up_axis: z
       footprint_dia_mm: 56.57
-      height_mm: 14.87
+      height_mm: 15.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.7397
+  best_scale: 0.7333
   fine_features:
   - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
-  - 'smallest channel/hole 0.296 mm at 0.74 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.74x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest channel/hole 0.293 mm at 0.733 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.733x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: k2m-cascadia-lateral-3d-interbody.step
   stl: k2m-cascadia-lateral-3d-interbody.stl

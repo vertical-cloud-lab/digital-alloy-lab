@@ -90,6 +90,13 @@
   "k_number": "K072336",
   "product_code": "JWH"
  },
+ "K080411": {
+  "applicant": "Life Spine",
+  "decision_date": "2008-05-15",
+  "device_name": "PLATEAU SPACER SYSTEM",
+  "k_number": "K080411",
+  "product_code": "MAX"
+ },
  "K081171": {
   "applicant": "Howmedica Osteonics Corp.",
   "decision_date": "2008-07-22",
@@ -146,6 +153,13 @@
   "k_number": "K101761",
   "product_code": "LPH"
  },
+ "K102738": {
+  "applicant": "Lanx, LLC",
+  "decision_date": "2011-02-10",
+  "device_name": "LANX FUSION SYSTEM",
+  "k_number": "K102738",
+  "product_code": "OVD"
+ },
  "K102896": {
   "applicant": "Zimmer Trabecular Metal Technology",
   "decision_date": "2010-12-13",
@@ -159,6 +173,13 @@
   "device_name": "NOVATION CROWN CUP WITH INTEGRIP ACETABULAR SHELL, CLUSTER-HOLE",
   "k_number": "K102975",
   "product_code": "LPH"
+ },
+ "K103034": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2010-12-10",
+  "device_name": "GENESYS SPINE INTERBODY FUSION SYSTEM",
+  "k_number": "K103034",
+  "product_code": "MAX"
  },
  "K112316": {
   "applicant": "4-Web, Inc.",
@@ -174,6 +195,13 @@
   "k_number": "K112898",
   "product_code": "LPH"
  },
+ "K113447": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2012-01-26",
+  "device_name": "RISE SPACER",
+  "k_number": "K113447",
+  "product_code": "MAX"
+ },
  "K113609": {
   "applicant": "Exactech, Inc.",
   "decision_date": "2012-01-04",
@@ -188,6 +216,13 @@
   "k_number": "K120990",
   "product_code": "MBH"
  },
+ "K121148": {
+  "applicant": "Medical Design, LLC",
+  "decision_date": "2012-08-20",
+  "device_name": "SAMBA SCREW, 9MM DIA., 25MM LONG, SAMBIA SCREW, 9MM DIA., 30MM LONG, SAMBA SCREW 9MM DIA., 35MM LONG, SAMBA SCREW, 9MM D",
+  "k_number": "K121148",
+  "product_code": "HWC"
+ },
  "K121149": {
   "applicant": "Biomet Manufacturing Corp",
   "decision_date": "2012-05-16",
@@ -201,6 +236,13 @@
   "device_name": "G7 ACETABULAR SYSTEM",
   "k_number": "K121874",
   "product_code": "PBI"
+ },
+ "K122317": {
+  "applicant": "Signus Medizintechnik GmbH",
+  "decision_date": "2012-08-29",
+  "device_name": "TETRIS II",
+  "k_number": "K122317",
+  "product_code": "MAX"
  },
  "K122382": {
   "applicant": "Wrightmedicaltechnologyinc",
@@ -286,6 +328,13 @@
   "k_number": "K140749",
   "product_code": "HSN"
  },
+ "K140786": {
+  "applicant": "Xenco Medical, LLC",
+  "decision_date": "2014-09-03",
+  "device_name": "XENCO MEDICAL CERVICAL INTERBODY SYSTEM",
+  "k_number": "K140786",
+  "product_code": "ODP"
+ },
  "K140883": {
   "applicant": "Biomet, Inc.",
   "decision_date": "2014-07-30",
@@ -306,6 +355,20 @@
   "device_name": "ALTEON 6.5MM BONE SCREWS",
   "k_number": "K141797",
   "product_code": "LPH"
+ },
+ "K141953": {
+  "applicant": "Titan Spine, LLC",
+  "decision_date": "2014-10-27",
+  "device_name": "ENDOSKELETON; TA IBD AND VBR, TO AND TT, TAS, TC, TL",
+  "k_number": "K141953",
+  "product_code": "MAX"
+ },
+ "K142095": {
+  "applicant": "Renovis Surgical Technologies, Inc.",
+  "decision_date": "2014-10-15",
+  "device_name": "RENOVIS S134 ANTERIOR LUMBAR INTERBODY FUSION (ALIF) SYSTEM",
+  "k_number": "K142095",
+  "product_code": "OVD"
  },
  "K142606": {
   "applicant": "Mako Surgical Corp.",
@@ -335,6 +398,13 @@
   "k_number": "K150017",
   "product_code": "OUR"
  },
+ "K150135": {
+  "applicant": "Medtronic Sofamor Danek USA, Inc.",
+  "decision_date": "2015-06-11",
+  "device_name": "DIVERGENCE-L Anterior/Oblique Lumbar Fusion System",
+  "k_number": "K150135",
+  "product_code": "MAX"
+ },
  "K150481": {
   "applicant": "K2m, Inc.",
   "decision_date": "2015-08-20",
@@ -349,12 +419,33 @@
   "k_number": "K150790",
   "product_code": "LPH"
  },
+ "K150847": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2015-08-13",
+  "device_name": "Foundation Interbody Devices",
+  "k_number": "K150847",
+  "product_code": "ODP"
+ },
+ "K151322": {
+  "applicant": "Amendia, Inc.",
+  "decision_date": "2015-09-10",
+  "device_name": "Amendia Interbody Fusion Devices",
+  "k_number": "K151322",
+  "product_code": "MAX"
+ },
  "K151692": {
   "applicant": "Bioarchitects USA, LLC",
   "decision_date": "2015-11-20",
   "device_name": "BioArchitects Patient Specific Cranial/Craniofacial Plate",
   "k_number": "K151692",
   "product_code": "GXN"
+ },
+ "K151818": {
+  "applicant": "Zyga Technology, Inc.",
+  "decision_date": "2015-08-05",
+  "device_name": "SImmetry Sacroiliac Joint Fusion System",
+  "k_number": "K151818",
+  "product_code": "OUR"
  },
  "K152062": {
   "applicant": "Wrightmedicaltechnologyinc",
@@ -391,6 +482,13 @@
   "k_number": "K153250",
   "product_code": "OVE"
  },
+ "K153352": {
+  "applicant": "Spinal Elements, Inc.",
+  "decision_date": "2016-08-01",
+  "device_name": "Vertu\u00ae & Vertu\u00ae Ti-Bond and Crystal\u00ae & Crystal\u00ae Ti-Bond Cervical Interbody System",
+  "k_number": "K153352",
+  "product_code": "OVE"
+ },
  "K153436": {
   "applicant": "4Web, Inc.",
   "decision_date": "2016-06-06",
@@ -410,6 +508,13 @@
   "decision_date": "2016-07-15",
   "device_name": "Juliet\u00ae Ti",
   "k_number": "K153621",
+  "product_code": "MAX"
+ },
+ "K153783": {
+  "applicant": "Spinevision S.A.",
+  "decision_date": "2016-05-04",
+  "device_name": "SpaceVision\u00ae PLIF, SpaceVision\u00ae OLIF, SpaceVision\u00ae TLIF",
+  "k_number": "K153783",
   "product_code": "MAX"
  },
  "K160125": {
@@ -433,6 +538,13 @@
   "k_number": "K160652",
   "product_code": "OUR"
  },
+ "K160699": {
+  "applicant": "Met 1 Technologies, LLC",
+  "decision_date": "2016-08-01",
+  "device_name": "VIRTU Lumbar Spacer System",
+  "k_number": "K160699",
+  "product_code": "MAX"
+ },
  "K160955": {
   "applicant": "Stryker",
   "decision_date": "2016-07-21",
@@ -453,6 +565,13 @@
   "device_name": "Trident\u00ae II Tritanium\u00ae Acetabular Shells and 6.5 mm Low Profile Hex Screws",
   "k_number": "K161569",
   "product_code": "LPH"
+ },
+ "K162236": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2017-04-20",
+  "device_name": "Ax Stand-Alone ALIF System",
+  "k_number": "K162236",
+  "product_code": "OVD"
  },
  "K162262": {
   "applicant": "Stryker",
@@ -538,6 +657,48 @@
   "k_number": "K170288",
   "product_code": "MBH"
  },
+ "K170318": {
+  "applicant": "Ht Medical, LLC",
+  "decision_date": "2017-07-12",
+  "device_name": "NeoFuse Ti3D PLIF/TLIF/Cervical Interbody",
+  "k_number": "K170318",
+  "product_code": "ODP"
+ },
+ "K170341": {
+  "applicant": "Medyssey USA, Inc.",
+  "decision_date": "2017-11-02",
+  "device_name": "Medussa-PL Cage",
+  "k_number": "K170341",
+  "product_code": "MAX"
+ },
+ "K170399": {
+  "applicant": "Titan Spine, LLC",
+  "decision_date": "2017-07-06",
+  "device_name": "Endoskeleton TO Interbody Fusion Device (IBD)",
+  "k_number": "K170399",
+  "product_code": "MAX"
+ },
+ "K170503": {
+  "applicant": "Eit Emerging Implant Technologies GmbH",
+  "decision_date": "2017-07-11",
+  "device_name": "EIT Cellular Titanium Cervical Cage, EIT Cellular Titanium PLIF Cages, EIT Cellular Titanium TLIF Cages, and EIT Cellular Titanium ALIF Cages",
+  "k_number": "K170503",
+  "product_code": "MAX"
+ },
+ "K170592": {
+  "applicant": "Nu Vasive, Incorporated",
+  "decision_date": "2017-04-26",
+  "device_name": "NuVasive BASE Interfixated Titanium System",
+  "k_number": "K170592",
+  "product_code": "OVD"
+ },
+ "K170676": {
+  "applicant": "Hd Lifesciences, LLC",
+  "decision_date": "2017-07-13",
+  "device_name": "HD Lumbar Interbody System",
+  "k_number": "K170676",
+  "product_code": "MAX"
+ },
  "K170851": {
   "applicant": "4Web, Inc.",
   "decision_date": "2017-08-07",
@@ -572,6 +733,13 @@
   "device_name": "DynaNail TTC Fusion System",
   "k_number": "K171376",
   "product_code": "HSB"
+ },
+ "K171495": {
+  "applicant": "Zimmer Biomet Spine, Inc.",
+  "decision_date": "2018-02-12",
+  "device_name": "Zyston Strut Open Titanium Spacer System",
+  "k_number": "K171495",
+  "product_code": "MAX"
  },
  "K171496": {
   "applicant": "Stryker Spine",
@@ -643,6 +811,13 @@
   "k_number": "K172446",
   "product_code": "ODP"
  },
+ "K172465": {
+  "applicant": "Clariance, Sas",
+  "decision_date": "2017-12-15",
+  "device_name": "Idys\u0099 TLIF 3DTi Cages",
+  "k_number": "K172465",
+  "product_code": "MAX"
+ },
  "K172551": {
   "applicant": "Corin U.S.A. Limited",
   "decision_date": "2018-06-15",
@@ -699,6 +874,13 @@
   "k_number": "K173347",
   "product_code": "MAX"
  },
+ "K173432": {
+  "applicant": "Camber Spine Technologies",
+  "decision_date": "2018-04-18",
+  "device_name": "ENZA-A Titanium ALIF",
+  "k_number": "K173432",
+  "product_code": "OVD"
+ },
  "K173476": {
   "applicant": "Stryker",
   "decision_date": "2018-01-18",
@@ -727,6 +909,20 @@
   "k_number": "K173800",
   "product_code": "MQP"
  },
+ "K180076": {
+  "applicant": "Zavation Medical Products, LLC",
+  "decision_date": "2018-07-27",
+  "device_name": "Ti 3Z Interbody System",
+  "k_number": "K180076",
+  "product_code": "MAX"
+ },
+ "K180230": {
+  "applicant": "Paonan Biotech Co., Ltd.",
+  "decision_date": "2019-01-25",
+  "device_name": "NEST Interbody System",
+  "k_number": "K180230",
+  "product_code": "MAX"
+ },
  "K180239": {
   "applicant": "Additive Orthopaedics, LLC",
   "decision_date": "2018-05-16",
@@ -741,12 +937,68 @@
   "k_number": "K180263",
   "product_code": "LZO"
  },
+ "K180347": {
+  "applicant": "Fims Co., Ltd.",
+  "decision_date": "2019-10-28",
+  "device_name": "3d Cage",
+  "k_number": "K180347",
+  "product_code": "MAX"
+ },
+ "K180364": {
+  "applicant": "Hd Lifesciences, LLC",
+  "decision_date": "2018-06-27",
+  "device_name": "HD LifeSciences Cervical IBFD System",
+  "k_number": "K180364",
+  "product_code": "ODP"
+ },
+ "K180401": {
+  "applicant": "Kalitec Direct, LLC",
+  "decision_date": "2018-06-14",
+  "device_name": "TiWAVE-C\u0099 Porous Titanium Cervical Cage",
+  "k_number": "K180401",
+  "product_code": "ODP"
+ },
+ "K180437": {
+  "applicant": "Spinevision, S.A.S.",
+  "decision_date": "2018-05-04",
+  "device_name": "Hexanium\u00ae TLIF",
+  "k_number": "K180437",
+  "product_code": "MAX"
+ },
+ "K180502": {
+  "applicant": "Renovis Surgical Technologies, Inc.",
+  "decision_date": "2018-06-14",
+  "device_name": "S128 Anterior Lumbar Interbody Fusion (ALIF) System",
+  "k_number": "K180502",
+  "product_code": "OVD"
+ },
+ "K180556": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2018-07-27",
+  "device_name": "Corelink Foundation 3D Anterior Lumbar System",
+  "k_number": "K180556",
+  "product_code": "MAX"
+ },
+ "K180695": {
+  "applicant": "Fbc Device Aps",
+  "decision_date": "2018-07-12",
+  "device_name": "FBC 921 (ALIF)",
+  "k_number": "K180695",
+  "product_code": "OVD"
+ },
  "K180724": {
   "applicant": "Camber Spine Technologies, LLC",
   "decision_date": "2018-06-25",
   "device_name": "SPIRA Open Matrix LLIF",
   "k_number": "K180724",
   "product_code": "MAX"
+ },
+ "K180818": {
+  "applicant": "Tenon Medical, Inc.",
+  "decision_date": "2018-06-13",
+  "device_name": "Catamaran Sacroiliac Joint Fixation System (CAT SIJ Fixation System)",
+  "k_number": "K180818",
+  "product_code": "OUR"
  },
  "K180990": {
   "applicant": "Captiva Spine, Inc.",
@@ -760,6 +1012,13 @@
   "decision_date": "2018-07-18",
   "device_name": "Tritanium PL Cage",
   "k_number": "K181014",
+  "product_code": "MAX"
+ },
+ "K181048": {
+  "applicant": "Neo Medical SA",
+  "decision_date": "2019-01-29",
+  "device_name": "Neo Cage System TM",
+  "k_number": "K181048",
   "product_code": "MAX"
  },
  "K181203": {
@@ -776,6 +1035,13 @@
   "k_number": "K181229",
   "product_code": "ODP"
  },
+ "K181295": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2018-08-29",
+  "device_name": "Genesys Spine AIS-C Cervical Stand-Alone System",
+  "k_number": "K181295",
+  "product_code": "OVE"
+ },
  "K181347": {
   "applicant": "Osseus Fusion Systems, LLC",
   "decision_date": "2018-08-15",
@@ -789,6 +1055,27 @@
   "device_name": "REDAPT Porous Acetabular Shell",
   "k_number": "K181366",
   "product_code": "LPH"
+ },
+ "K181621": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2018-10-19",
+  "device_name": "Stable-C Interbody System",
+  "k_number": "K181621",
+  "product_code": "OVE"
+ },
+ "K181655": {
+  "applicant": "Renovis Surgical Technologies",
+  "decision_date": "2018-09-11",
+  "device_name": "Renovis S180 Lateral Lumbar Interbody Fusion System",
+  "k_number": "K181655",
+  "product_code": "MAX"
+ },
+ "K181818": {
+  "applicant": "Spineart",
+  "decision_date": "2018-10-09",
+  "device_name": "Scarlet AL-T",
+  "k_number": "K181818",
+  "product_code": "OVD"
  },
  "K182007": {
   "applicant": "Renovis Surgical Technologies",
@@ -804,12 +1091,47 @@
   "k_number": "K182099",
   "product_code": "LPH"
  },
+ "K182139": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2019-06-21",
+  "device_name": "AXTi Titanium Stand-Alone ALIF System",
+  "k_number": "K182139",
+  "product_code": "OVD"
+ },
+ "K182210": {
+  "applicant": "Kalitec Medical, LLC",
+  "decision_date": "2019-01-07",
+  "device_name": "TiWAVE-L Porous Titanium Lumbar Cage",
+  "k_number": "K182210",
+  "product_code": "MAX"
+ },
  "K182346": {
   "applicant": "Exactech, Inc.",
   "decision_date": "2018-11-26",
   "device_name": "TRULIANT Porous Tibial Tray and Exactech Alteon Bone Screws",
   "k_number": "K182346",
   "product_code": "MBH"
+ },
+ "K182477": {
+  "applicant": "Additive Implants, LLC",
+  "decision_date": "2019-01-28",
+  "device_name": "Cervical Spacer",
+  "k_number": "K182477",
+  "product_code": "ODP"
+ },
+ "K182608": {
+  "applicant": "Silony Medical GmbH",
+  "decision_date": "2019-06-13",
+  "device_name": "Oyster ACIF Cage",
+  "k_number": "K182608",
+  "product_code": "ODP"
+ },
+ "K182920": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2019-03-13",
+  "device_name": "MiRus\u0099 Lumbar Interbody Fusion System consisting of CALLISTO\u0099 PEEK Posterior Lumbar Interbody Fusion (PLIF); HYPERION\u0099 PEEK Transforaminal Lumbar Interbody Fusion (TLIF); CALPYSO\u0099 PEEK Lateral Lumbar Interbody Fusion (LLIF); ANTARES\u0099 PEEK Anterior Lumbar Interbody Fusion (ALIF)",
+  "k_number": "K182920",
+  "product_code": "MAX"
  },
  "K182983": {
   "applicant": "SI-BONE, Inc.",
@@ -818,6 +1140,13 @@
   "k_number": "K182983",
   "product_code": "OUR"
  },
+ "K182987": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2019-12-12",
+  "device_name": "Genesys Spine 3DP Lumbar Interbody System",
+  "k_number": "K182987",
+  "product_code": "MAX"
+ },
  "K183011": {
   "applicant": "Additive Orthopaedics",
   "decision_date": "2019-01-10",
@@ -825,11 +1154,39 @@
   "k_number": "K183011",
   "product_code": "HRS"
  },
+ "K183064": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2019-06-28",
+  "device_name": "TxTi IBF System",
+  "k_number": "K183064",
+  "product_code": "MAX"
+ },
+ "K183239": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2018-12-19",
+  "device_name": "CoreLink F3D\u0099 Lateral System",
+  "k_number": "K183239",
+  "product_code": "MAX"
+ },
  "K183249": {
   "applicant": "Stryker Spine",
   "decision_date": "2019-07-25",
   "device_name": "Tritanium X PL Expandable Posterior Lumbar Cage, Tritanium X TL Expandable Curved Posterior Lumbar Cage",
   "k_number": "K183249",
+  "product_code": "MAX"
+ },
+ "K183342": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2019-04-30",
+  "device_name": "SambaScrew 3D SI Fusion System",
+  "k_number": "K183342",
+  "product_code": "OUR"
+ },
+ "K183407": {
+  "applicant": "Medyssey USA, Inc.",
+  "decision_date": "2019-08-30",
+  "device_name": "Triton Cage",
+  "k_number": "K183407",
   "product_code": "MAX"
  },
  "K183588": {
@@ -845,6 +1202,13 @@
   "device_name": "IdentiTi Porous Ti Interbody System",
   "k_number": "K183705",
   "product_code": "MAX"
+ },
+ "K190291": {
+  "applicant": "Addivation Medical, LLC",
+  "decision_date": "2019-07-30",
+  "device_name": "Addivation Medical Cervical Interbody System",
+  "k_number": "K190291",
+  "product_code": "ODP"
  },
  "K190483": {
   "applicant": "Camber Spine Technologies",
@@ -866,6 +1230,13 @@
   "device_name": "G7 Acetabular System Longevity Highly Crosslinked Polyethylene, G7 Acetabular System Vivacit-E Vitamin E Highly Crosslinked Polyethylene",
   "k_number": "K190660",
   "product_code": "LPH"
+ },
+ "K190680": {
+  "applicant": "Silony Medical GmbH",
+  "decision_date": "2019-07-18",
+  "device_name": "FAVO S-TLIF",
+  "k_number": "K190680",
+  "product_code": "MAX"
  },
  "K190847": {
   "applicant": "Smith & Nephew, Inc.",
@@ -909,6 +1280,13 @@
   "k_number": "K191243",
   "product_code": "ODP"
  },
+ "K191354": {
+  "applicant": "Zavation Medical Products, LLC",
+  "decision_date": "2019-09-09",
+  "device_name": "Ti3Z Cervical Interbody System",
+  "k_number": "K191354",
+  "product_code": "ODP"
+ },
  "K191391": {
   "applicant": "Globus Medical, Inc.",
   "decision_date": "2019-09-18",
@@ -922,6 +1300,27 @@
   "device_name": "Nexxt Matrixx System",
   "k_number": "K191408",
   "product_code": "MAX"
+ },
+ "K191489": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2020-01-08",
+  "device_name": "Genesys Spine 3DP Cervical Interbody System",
+  "k_number": "K191489",
+  "product_code": "OVE"
+ },
+ "K191581": {
+  "applicant": "Titan Spine, Inc.",
+  "decision_date": "2020-01-08",
+  "device_name": "Endoskeleton TL Interbody Fusion Device, Endoskeleton TL Hyperlordotic Interbody Fusion Device",
+  "k_number": "K191581",
+  "product_code": "OVD"
+ },
+ "K191621": {
+  "applicant": "Choice Spine, LLC",
+  "decision_date": "2019-08-15",
+  "device_name": "ChoiceSpine Octane A/T/P Spinal Implant System, ChoiceSpine Cervical Interbody Spacer System Ascendant PC, ChoiceSpine Cervical Interbody Spacer System Ascendant, ChoiceSpine Cervical Spacer System Blackhawk, ChoiceSpine Intervertebral Fusion Device Octane Straight, ChoiceSpine Intervertebral Fusion Device Octane Straight PC, ChoiceSpine VEO Laterial Access & Interbody Fusion System",
+  "k_number": "K191621",
+  "product_code": "ODP"
  },
  "K191622": {
   "applicant": "Lima Corporate S.P.A.",
@@ -937,12 +1336,61 @@
   "k_number": "K191746",
   "product_code": "PHX"
  },
+ "K191796": {
+  "applicant": "Neo Medical SA",
+  "decision_date": "2019-12-13",
+  "device_name": "Neo Cage System",
+  "k_number": "K191796",
+  "product_code": "MAX"
+ },
+ "K191812": {
+  "applicant": "Additive Device, Inc. (Adi) D/B/A Restor3D",
+  "decision_date": "2019-10-24",
+  "device_name": "ADI Cervical Interbody Fusion Device",
+  "k_number": "K191812",
+  "product_code": "ODP"
+ },
+ "K191906": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2020-05-18",
+  "device_name": "MiRus 3D Printed Lumbar Interbody Fusion Systems consisting of the Callisto 3D Printed PLIF, HYPERION 3D Printed TLIF, CALYPSO 3D Printed LLIF, and ANTARES 3D Printed ALIF",
+  "k_number": "K191906",
+  "product_code": "MAX"
+ },
+ "K192115": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2020-01-14",
+  "device_name": "SABLE Expandable Spacer",
+  "k_number": "K192115",
+  "product_code": "MAX"
+ },
+ "K192168": {
+  "applicant": "Clariance, Sas",
+  "decision_date": "2019-11-04",
+  "device_name": "Idys ALIF ZP 3DTi",
+  "k_number": "K192168",
+  "product_code": "OVD"
+ },
+ "K192687": {
+  "applicant": "Nexxt Spine, LLC",
+  "decision_date": "2020-01-09",
+  "device_name": "TrellOss\u0099-L MPF",
+  "k_number": "K192687",
+  "product_code": "MAX"
+ },
  "K192760": {
   "applicant": "Nu Vasive, Incorporated",
   "decision_date": "2019-10-18",
   "device_name": "NuVasive Modulus XLIF Interbody System",
   "k_number": "K192760",
   "product_code": "MAX"
+ },
+ "K192993": {
+  "applicant": "Spineart",
+  "decision_date": "2020-01-22",
+  "device_name": "SCARLET AL-T",
+  "k_number": "K192993",
+  "product_code": "OVD"
  },
  "K192994": {
   "applicant": "Paragon 28, Inc.",
@@ -951,6 +1399,13 @@
   "k_number": "K192994",
   "product_code": "HSN"
  },
+ "K193000": {
+  "applicant": "Spinevision, S.A.S.",
+  "decision_date": "2020-10-20",
+  "device_name": "Hexanium\u00ae ACIF",
+  "k_number": "K193000",
+  "product_code": "OVE"
+ },
  "K193153": {
   "applicant": "Camber Spine Technologies",
   "decision_date": "2020-04-24",
@@ -958,12 +1413,26 @@
   "k_number": "K193153",
   "product_code": "OVE"
  },
+ "K193258": {
+  "applicant": "Life Spine, Inc.",
+  "decision_date": "2020-01-31",
+  "device_name": "ProLift Expandable System",
+  "k_number": "K193258",
+  "product_code": "MAX"
+ },
  "K193320": {
   "applicant": "Kyocera Medical Technologies, Inc.",
   "decision_date": "2020-02-04",
   "device_name": "KMTI Tesera SA Anterior Lumbar Interbody Fusion (ALIF) System",
   "k_number": "K193320",
   "product_code": "OVD"
+ },
+ "K193359": {
+  "applicant": "Additive Implants, Inc.",
+  "decision_date": "2020-01-03",
+  "device_name": "SureMAX Family of Cervical Spacers",
+  "k_number": "K193359",
+  "product_code": "ODP"
  },
  "K193370": {
   "applicant": "Nexxt Spine, LLC",
@@ -986,6 +1455,13 @@
   "k_number": "K193524",
   "product_code": "OUR"
  },
+ "K193593": {
+  "applicant": "Nu Vasive, Incorporated",
+  "decision_date": "2020-03-25",
+  "device_name": "NuVasive 3DP Interfixated ALIF System",
+  "k_number": "K193593",
+  "product_code": "OVD"
+ },
  "K200002": {
   "applicant": "4Web, Inc.",
   "decision_date": "2020-05-29",
@@ -999,6 +1475,13 @@
   "device_name": "3DMetal Diaphyseal Femoral Cones",
   "k_number": "K200075",
   "product_code": "JWH"
+ },
+ "K200087": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2020-06-15",
+  "device_name": "F3D Cervical Stand-Alone Interbody Fusion System",
+  "k_number": "K200087",
+  "product_code": "OVE"
  },
  "K200113": {
   "applicant": "Waldemar Link GmbH & Co. KG",
@@ -1014,6 +1497,20 @@
   "k_number": "K200171",
   "product_code": "PHX"
  },
+ "K200283": {
+  "applicant": "Medyssey USA, Inc.",
+  "decision_date": "2020-06-18",
+  "device_name": "Medussa-PL Cage",
+  "k_number": "K200283",
+  "product_code": "MAX"
+ },
+ "K200312": {
+  "applicant": "Spineart",
+  "decision_date": "2020-04-06",
+  "device_name": "Tryptik Ti",
+  "k_number": "K200312",
+  "product_code": "ODP"
+ },
  "K200316": {
   "applicant": "Medicrea International SA",
   "decision_date": "2020-10-30",
@@ -1021,12 +1518,40 @@
   "k_number": "K200316",
   "product_code": "MAX"
  },
+ "K200429": {
+  "applicant": "NGMedical GmbH",
+  "decision_date": "2021-01-29",
+  "device_name": "BEE Cages",
+  "k_number": "K200429",
+  "product_code": "ODP"
+ },
+ "K200458": {
+  "applicant": "Bespoke Technologies",
+  "decision_date": "2020-12-28",
+  "device_name": "Tailored-C Cervical Interbody Fusion System",
+  "k_number": "K200458",
+  "product_code": "ODP"
+ },
+ "K200541": {
+  "applicant": "Hd Lifesciences, LLC",
+  "decision_date": "2020-04-28",
+  "device_name": "Hive\u0099 Stand-alone Anterior Lumbar Interbody System",
+  "k_number": "K200541",
+  "product_code": "OVD"
+ },
  "K200543": {
   "applicant": "Nexxt Spine, LLC",
   "decision_date": "2020-03-23",
   "device_name": "NEXXT MATRIXX Stand Alone Cervical-Turn Lock (-TL) System",
   "k_number": "K200543",
   "product_code": "OVE"
+ },
+ "K200549": {
+  "applicant": "Lucero Medical, LLC",
+  "decision_date": "2020-12-16",
+  "device_name": "Lucero Medical Cervical Cage System",
+  "k_number": "K200549",
+  "product_code": "ODP"
  },
  "K200613": {
   "applicant": "Stryker Corporation",
@@ -1049,6 +1574,34 @@
   "k_number": "K200656",
   "product_code": "LPH"
  },
+ "K200685": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2020-06-11",
+  "device_name": "RIGEL 3DR Anterior Cervical Interbody Fusion System",
+  "k_number": "K200685",
+  "product_code": "ODP"
+ },
+ "K200696": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2020-04-02",
+  "device_name": "FIREBIRD SI Fusion System",
+  "k_number": "K200696",
+  "product_code": "OUR"
+ },
+ "K200919": {
+  "applicant": "Clariance",
+  "decision_date": "2021-04-12",
+  "device_name": "Idys ALIF 3DTi",
+  "k_number": "K200919",
+  "product_code": "MAX"
+ },
+ "K200920": {
+  "applicant": "Clariance, Sas",
+  "decision_date": "2020-05-29",
+  "device_name": "Idys ALIF ZP 3DTi",
+  "k_number": "K200920",
+  "product_code": "MAX"
+ },
  "K200969": {
   "applicant": "Nexxt Spine, LLC",
   "decision_date": "2020-05-21",
@@ -1068,6 +1621,13 @@
   "decision_date": "2020-08-26",
   "device_name": "Adaptix Interbody System with Titan nanoLOCK Surface Technology",
   "k_number": "K201267",
+  "product_code": "MAX"
+ },
+ "K201287": {
+  "applicant": "Degen Medical",
+  "decision_date": "2020-12-22",
+  "device_name": "Impulse Interbody Fusion System",
+  "k_number": "K201287",
   "product_code": "MAX"
  },
  "K201314": {
@@ -1098,6 +1658,34 @@
   "k_number": "K201393",
   "product_code": "KWD"
  },
+ "K201453": {
+  "applicant": "Paradigm Spine GmbH",
+  "decision_date": "2020-10-07",
+  "device_name": "Fortilink Cages with TiPlus Technology",
+  "k_number": "K201453",
+  "product_code": "MAX"
+ },
+ "K201614": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2020-07-15",
+  "device_name": "TxTiHA IBF System, AxTiHA Stand-Alone ALIF System",
+  "k_number": "K201614",
+  "product_code": "MAX"
+ },
+ "K201664": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2020-09-15",
+  "device_name": "FIREBIRD SI Fusion System",
+  "k_number": "K201664",
+  "product_code": "OUR"
+ },
+ "K201671": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2021-05-04",
+  "device_name": "A-Link Z",
+  "k_number": "K201671",
+  "product_code": "OVD"
+ },
  "K201692": {
   "applicant": "Nu Vasive, Incorporated",
   "decision_date": "2020-10-29",
@@ -1110,6 +1698,27 @@
   "decision_date": "2020-12-15",
   "device_name": "WaveForm L Interbody System, WaveForm TO Interbody System, WaveForm TA Interbody System",
   "k_number": "K201755",
+  "product_code": "MAX"
+ },
+ "K201939": {
+  "applicant": "Printerprezz",
+  "decision_date": "2020-10-08",
+  "device_name": "GAIA Lumbar Interbody Fusion Device (LIFD) Family",
+  "k_number": "K201939",
+  "product_code": "MAX"
+ },
+ "K202032": {
+  "applicant": "Clariance, Sas",
+  "decision_date": "2021-04-01",
+  "device_name": "Idys LLIF 3DTi",
+  "k_number": "K202032",
+  "product_code": "OVD"
+ },
+ "K202034": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2020-12-03",
+  "device_name": "aprevo Intervertebral Body Fusion Device",
+  "k_number": "K202034",
   "product_code": "MAX"
  },
  "K202194": {
@@ -1126,12 +1735,47 @@
   "k_number": "K202230",
   "product_code": "OVD"
  },
+ "K202266": {
+  "applicant": "Reliance Medical Systems, LLC",
+  "decision_date": "2022-03-29",
+  "device_name": "Reliance Cervical IBF System",
+  "k_number": "K202266",
+  "product_code": "ODP"
+ },
+ "K202398": {
+  "applicant": "Zavation Medical Products, LLC",
+  "decision_date": "2021-01-29",
+  "device_name": "Ti3Z Cervical Interbody System",
+  "k_number": "K202398",
+  "product_code": "ODP"
+ },
+ "K202488": {
+  "applicant": "Zsfab, Inc.",
+  "decision_date": "2021-01-07",
+  "device_name": "ZSFab Cervical Interbody System",
+  "k_number": "K202488",
+  "product_code": "ODP"
+ },
  "K202568": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2021-12-20",
   "device_name": "Mpact\u00ae 3D Metal Implants - DMLS Technology",
   "k_number": "K202568",
   "product_code": "LPH"
+ },
+ "K202637": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2020-12-23",
+  "device_name": "F3D Corpectomy System",
+  "k_number": "K202637",
+  "product_code": "MQP"
+ },
+ "K202666": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2020-10-14",
+  "device_name": "CONSTRUX Mini PTC Spacer System",
+  "k_number": "K202666",
+  "product_code": "ODP"
  },
  "K202812": {
   "applicant": "Alphatec Spine, Inc.",
@@ -1140,12 +1784,33 @@
   "k_number": "K202812",
   "product_code": "OVE"
  },
+ "K203014": {
+  "applicant": "Joimax GmbH",
+  "decision_date": "2021-09-01",
+  "device_name": "EndoLIF Delta-Cage and DoubleWedge-Cage",
+  "k_number": "K203014",
+  "product_code": "MAX"
+ },
+ "K203038": {
+  "applicant": "Integrity Implants, Inc.",
+  "decision_date": "2021-03-26",
+  "device_name": "Toro-L Interbody Fusion System",
+  "k_number": "K203038",
+  "product_code": "MAX"
+ },
  "K203110": {
   "applicant": "SI-BONE, Inc.",
   "decision_date": "2020-11-09",
   "device_name": "iFuse Implant System - iFuse Navigation",
   "k_number": "K203110",
   "product_code": "OLO"
+ },
+ "K203138": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2020-11-18",
+  "device_name": "FIREBIRD SI Fusion System",
+  "k_number": "K203138",
+  "product_code": "OUR"
  },
  "K203247": {
   "applicant": "SI-BONE, Inc.",
@@ -1168,6 +1833,20 @@
   "k_number": "K203278",
   "product_code": "MAX"
  },
+ "K203311": {
+  "applicant": "Choice Spine, LLC",
+  "decision_date": "2021-05-10",
+  "device_name": "ChoiceSpine Blackhawk Ti Cervical Spacer System",
+  "k_number": "K203311",
+  "product_code": "OVE"
+ },
+ "K203342": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2021-03-18",
+  "device_name": "CONSTRUX Mini Ti Spacer System",
+  "k_number": "K203342",
+  "product_code": "ODP"
+ },
  "K203420": {
   "applicant": "Implantcast GmbH",
   "decision_date": "2021-02-03",
@@ -1188,6 +1867,13 @@
   "device_name": "IdentiTi ALIF Standalone Interbody System",
   "k_number": "K203742",
   "product_code": "OVD"
+ },
+ "K210090": {
+  "applicant": "Degen Medical",
+  "decision_date": "2021-08-30",
+  "device_name": "Impulse AM Interbody Fusion System",
+  "k_number": "K210090",
+  "product_code": "MAX"
  },
  "K210099": {
   "applicant": "Meticuly Co., Ltd.",
@@ -1210,12 +1896,26 @@
   "k_number": "K210271",
   "product_code": "OVD"
  },
+ "K210359": {
+  "applicant": "Spinevision, S.A.S.",
+  "decision_date": "2021-03-10",
+  "device_name": "Hexanium TLIF",
+  "k_number": "K210359",
+  "product_code": "MAX"
+ },
  "K210521": {
   "applicant": "Aurora Spine, Inc.",
   "decision_date": "2021-08-02",
   "device_name": "DEXA-C Cervical Interbody System",
   "k_number": "K210521",
   "product_code": "ODP"
+ },
+ "K210542": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2021-06-30",
+  "device_name": "aprevo Transforaminal IBF",
+  "k_number": "K210542",
+  "product_code": "MAX"
  },
  "K210583": {
   "applicant": "SeaSpine Orthopedics Corporation",
@@ -1231,12 +1931,33 @@
   "k_number": "K210595",
   "product_code": "MAX"
  },
+ "K210667": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2021-03-25",
+  "device_name": "FIREBIRD SI Fusion System",
+  "k_number": "K210667",
+  "product_code": "OUR"
+ },
+ "K211111": {
+  "applicant": "Additive Implants, Inc.",
+  "decision_date": "2021-07-16",
+  "device_name": "SureMAX-SA Cervical Standalone System",
+  "k_number": "K211111",
+  "product_code": "OVE"
+ },
  "K211221": {
   "applicant": "Smith & Nephew, Inc.",
   "decision_date": "2021-10-01",
   "device_name": "Porous Patella and Porous Tibia Baseplate",
   "k_number": "K211221",
   "product_code": "MBH"
+ },
+ "K211258": {
+  "applicant": "Medtronic Sofamor Danek USA, Inc.",
+  "decision_date": "2021-05-26",
+  "device_name": "Endoskeleton TC Interbody System, Endoskeleton TCS Interbody System, Endoskeleton TA Interbody System, Endoskeleton TAS & TAS Hyp Interbody System, Endoskeleton TL Interbody System, Endoskeleton TL Hyp. Interbody System, Endoskeleton TO Interbody System, Endoskeleton TT Interbody System",
+  "k_number": "K211258",
+  "product_code": "MAX"
  },
  "K211388": {
   "applicant": "4Web Medical, Inc.",
@@ -1245,11 +1966,60 @@
   "k_number": "K211388",
   "product_code": "MAX"
  },
+ "K211413": {
+  "applicant": "NGMedical GmbH",
+  "decision_date": "2021-08-27",
+  "device_name": "BEE PLIF Cage",
+  "k_number": "K211413",
+  "product_code": "MAX"
+ },
+ "K211417": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2022-02-04",
+  "device_name": "F3D-C2 Cervical Stand-Alone System",
+  "k_number": "K211417",
+  "product_code": "OVE"
+ },
+ "K211449": {
+  "applicant": "Choice Spine, LLC",
+  "decision_date": "2021-08-31",
+  "device_name": "Triton\u0099 Sacroiliac Joint Fixation System",
+  "k_number": "K211449",
+  "product_code": "OUR"
+ },
+ "K211474": {
+  "applicant": "BAAT Medical Products B.V.",
+  "decision_date": "2021-09-14",
+  "device_name": "Kleiner KG2 System",
+  "k_number": "K211474",
+  "product_code": "MAX"
+ },
+ "K211496": {
+  "applicant": "Foundation Fusion Solutions, LLC (Dba Cornerloc)",
+  "decision_date": "2022-07-27",
+  "device_name": "TransLoc 3D",
+  "k_number": "K211496",
+  "product_code": "OUR"
+ },
  "K211805": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2021-09-22",
   "device_name": "IdentiTi Porous Ti Interbody System, Transcend PEEK Interbody System, IdentiTi NanoTec Interbody System, Transcend NanoTec Interbody System",
   "k_number": "K211805",
+  "product_code": "MAX"
+ },
+ "K211845": {
+  "applicant": "Southern Spine, LLC",
+  "decision_date": "2021-11-16",
+  "device_name": "Deploy Expandable Interbody System",
+  "k_number": "K211845",
+  "product_code": "MAX"
+ },
+ "K212070": {
+  "applicant": "Kyocera Medical Technologies, Inc.",
+  "decision_date": "2021-08-30",
+  "device_name": "KMTI S141 Lumbar Interbody Fusion System",
+  "k_number": "K212070",
   "product_code": "MAX"
  },
  "K212075": {
@@ -1259,12 +2029,47 @@
   "k_number": "K212075",
   "product_code": "MAX"
  },
+ "K212562": {
+  "applicant": "Clariance, SA",
+  "decision_date": "2021-10-12",
+  "device_name": "Idys-C ZP 3DTi",
+  "k_number": "K212562",
+  "product_code": "OVE"
+ },
+ "K212701": {
+  "applicant": "Eminent Spine",
+  "decision_date": "2023-02-06",
+  "device_name": "Eminent Spine 3D Cervical Interbody Fusion System",
+  "k_number": "K212701",
+  "product_code": "ODP"
+ },
+ "K212811": {
+  "applicant": "Zavation Medical Products, LLC",
+  "decision_date": "2022-04-12",
+  "device_name": "Ti3Z Lumbar Interbody System",
+  "k_number": "K212811",
+  "product_code": "MAX"
+ },
  "K212815": {
   "applicant": "Onkos Surgical",
   "decision_date": "2022-07-06",
   "device_name": "My3D\u00ae Personalized Pelvic Reconstruction",
   "k_number": "K212815",
   "product_code": "LPH"
+ },
+ "K212831": {
+  "applicant": "Medacta International S.A.",
+  "decision_date": "2021-10-29",
+  "device_name": "MectaLIF Extension",
+  "k_number": "K212831",
+  "product_code": "MAX"
+ },
+ "K212853": {
+  "applicant": "Eminent Spine, LLC",
+  "decision_date": "2021-11-05",
+  "device_name": "Cervical Stand-Alone System",
+  "k_number": "K212853",
+  "product_code": "OVE"
  },
  "K212904": {
   "applicant": "SeaSpine Orthopedics Corporation",
@@ -1273,6 +2078,20 @@
   "k_number": "K212904",
   "product_code": "OVE"
  },
+ "K212962": {
+  "applicant": "Orthofundamentals, LLC",
+  "decision_date": "2022-04-11",
+  "device_name": "TRELLIS\u0099 SI Joint Fusion System",
+  "k_number": "K212962",
+  "product_code": "OUR"
+ },
+ "K212967": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2021-10-15",
+  "device_name": "AxTiHA Stand-Alone ALIF System",
+  "k_number": "K212967",
+  "product_code": "OVD"
+ },
  "K212980": {
   "applicant": "Kyocera Medical Technologies, Inc.",
   "decision_date": "2022-01-07",
@@ -1280,12 +2099,33 @@
   "k_number": "K212980",
   "product_code": "OVD"
  },
+ "K213355": {
+  "applicant": "Integrity Implants, Inc.",
+  "decision_date": "2022-03-25",
+  "device_name": "Toro-L Interbody Fusion System",
+  "k_number": "K213355",
+  "product_code": "MAX"
+ },
  "K213359": {
   "applicant": "SeaSpine Orthopedics Corporation",
   "decision_date": "2021-12-09",
   "device_name": "SeaSpine WaveForm, C Interbody System",
   "k_number": "K213359",
   "product_code": "OVE"
+ },
+ "K213417": {
+  "applicant": "Life Spine, Inc.",
+  "decision_date": "2022-09-29",
+  "device_name": "Ghost Spacer System",
+  "k_number": "K213417",
+  "product_code": "MAX"
+ },
+ "K213493": {
+  "applicant": "Paradigm Spine",
+  "decision_date": "2022-01-27",
+  "device_name": "Fortilink with TiPlus Technology",
+  "k_number": "K213493",
+  "product_code": "ODP"
  },
  "K213667": {
   "applicant": "SI-BONE, Inc.",
@@ -1301,11 +2141,67 @@
   "k_number": "K213781",
   "product_code": "MBH"
  },
+ "K213791": {
+  "applicant": "Edisoninno Co., Ltd.",
+  "decision_date": "2022-08-05",
+  "device_name": "Unispace SA Cervical Cage",
+  "k_number": "K213791",
+  "product_code": "OVE"
+ },
+ "K213815": {
+  "applicant": "Vgi Medical, Inc.",
+  "decision_date": "2023-03-29",
+  "device_name": "SiJoin\u00aeT3",
+  "k_number": "K213815",
+  "product_code": "OUR"
+ },
+ "K213935": {
+  "applicant": "Osseus Fusion Systems",
+  "decision_date": "2022-05-06",
+  "device_name": "PISCES-SA Standalone ALIF Interbody System",
+  "k_number": "K213935",
+  "product_code": "OVD"
+ },
+ "K214123": {
+  "applicant": "Cutting Edge Spine, LLC",
+  "decision_date": "2022-06-24",
+  "device_name": "T-FIX\u00ae 3DSI Joint Fusion System",
+  "k_number": "K214123",
+  "product_code": "OUR"
+ },
+ "K220096": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2022-03-09",
+  "device_name": "Genesys Spine 3DP Lumbar Interbody System",
+  "k_number": "K220096",
+  "product_code": "MAX"
+ },
+ "K220115": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2022-05-13",
+  "device_name": "ANTARES 3DR Standalone Anterior Lumbar Interbody Fusion System",
+  "k_number": "K220115",
+  "product_code": "OVD"
+ },
  "K220195": {
   "applicant": "SI-BONE, Inc.",
   "decision_date": "2022-05-26",
   "device_name": "iFuse Bedrock Granite\u0099 Implant System",
   "k_number": "K220195",
+  "product_code": "OUR"
+ },
+ "K220261": {
+  "applicant": "Paonan Biotech Co., Ltd.",
+  "decision_date": "2023-04-24",
+  "device_name": "NEST-C Interbody System",
+  "k_number": "K220261",
+  "product_code": "ODP"
+ },
+ "K220274": {
+  "applicant": "Anjali Investments L.L.C",
+  "decision_date": "2023-04-24",
+  "device_name": "Kisar Stratford SI Screw System",
+  "k_number": "K220274",
   "product_code": "OUR"
  },
  "K220463": {
@@ -1329,6 +2225,13 @@
   "k_number": "K220523",
   "product_code": "MAX"
  },
+ "K220696": {
+  "applicant": "Ulrich Medical USA",
+  "decision_date": "2022-08-19",
+  "device_name": "uCerv Flux-C 3D Porous Titanium Cervical Interbody",
+  "k_number": "K220696",
+  "product_code": "ODP"
+ },
  "K220782": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2022-06-09",
@@ -1336,12 +2239,47 @@
   "k_number": "K220782",
   "product_code": "MAX"
  },
+ "K220875": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2022-08-26",
+  "device_name": "HAcancellous PEEK-C Porous HA PEEK Cervical IBF System",
+  "k_number": "K220875",
+  "product_code": "ODP"
+ },
+ "K221047": {
+  "applicant": "Aurora Spine, Inc.",
+  "decision_date": "2022-10-03",
+  "device_name": "SILO TFX MIS Sacroiliac Joint Fixation System",
+  "k_number": "K221047",
+  "product_code": "OUR"
+ },
+ "K221138": {
+  "applicant": "Sagico VA USA, LLC",
+  "decision_date": "2023-08-04",
+  "device_name": "Titus Titanium Cervical by SAGICO",
+  "k_number": "K221138",
+  "product_code": "OVE"
+ },
+ "K221162": {
+  "applicant": "Vy Spine, LLC",
+  "decision_date": "2022-11-04",
+  "device_name": "UniVy OsteoVy Cervical IBF System",
+  "k_number": "K221162",
+  "product_code": "ODP"
+ },
  "K221266": {
   "applicant": "4Web Medical, Inc.",
   "decision_date": "2023-01-05",
   "device_name": "Cervical Spine Truss System (CSTS) Interbody Fusion Device",
   "k_number": "K221266",
   "product_code": "ODP"
+ },
+ "K221324": {
+  "applicant": "Camber Spine Technologies",
+  "decision_date": "2023-03-30",
+  "device_name": "ENZA-O Titanium Lateral Anterior Lumbar Interbody Fusion (ALIF)",
+  "k_number": "K221324",
+  "product_code": "OVD"
  },
  "K221479": {
   "applicant": "Zimmer, Inc.",
@@ -1357,6 +2295,20 @@
   "k_number": "K221490",
   "product_code": "ODP"
  },
+ "K221535": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2022-07-22",
+  "device_name": "Align Lumbar Interbody Fusion System",
+  "k_number": "K221535",
+  "product_code": "MAX"
+ },
+ "K221578": {
+  "applicant": "Spinevision, S.A.S.",
+  "decision_date": "2022-11-14",
+  "device_name": "Hexanium ACIF",
+  "k_number": "K221578",
+  "product_code": "OVE"
+ },
  "K221850": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2022-08-23",
@@ -1364,11 +2316,46 @@
   "k_number": "K221850",
   "product_code": "MBH"
  },
+ "K221858": {
+  "applicant": "Zsfab, Inc.",
+  "decision_date": "2022-10-14",
+  "device_name": "ZSFab Lumbar Interbody System",
+  "k_number": "K221858",
+  "product_code": "MAX"
+ },
+ "K221936": {
+  "applicant": "Eminent Spine",
+  "decision_date": "2022-10-17",
+  "device_name": "Standalone ALIF Interbody Fusion System",
+  "k_number": "K221936",
+  "product_code": "OVD"
+ },
+ "K222009": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2022-11-22",
+  "device_name": "aprevo\u00ae anterior lumbar interbody fusion device with interfixation",
+  "k_number": "K222009",
+  "product_code": "OVD"
+ },
+ "K222015": {
+  "applicant": "Nvision Biomedical Technologies, Inc.",
+  "decision_date": "2023-07-05",
+  "device_name": "Integral Titanium Cervical Interbody",
+  "k_number": "K222015",
+  "product_code": "ODP"
+ },
  "K222028": {
   "applicant": "Alphatec Spine",
   "decision_date": "2022-10-07",
   "device_name": "IdentiTi\u0099 Porous Ti Interbody System, IdentiTi\u0099 NanoTec\u0099 Interbody System, Transcend\u0099 PEEK Interbody System, Transcend\u0099 NanoTec\u0099 Interbody System, IdentiTi\u0099 ALIF Standalone Interbody System, IdentiTi\u0099 NanoTec\u0099 ALIF Standalone Interbody System",
   "k_number": "K222028",
+  "product_code": "MAX"
+ },
+ "K222082": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2022-08-12",
+  "device_name": "aprevo\u00ae anterior and lateral lumbar interbody fusion devices, aprevo\u00ae transforaminal lumbar interbody fusion devices",
+  "k_number": "K222082",
   "product_code": "MAX"
  },
  "K222270": {
@@ -1392,6 +2379,13 @@
   "k_number": "K222427",
   "product_code": "MBF"
  },
+ "K222561": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2022-09-23",
+  "device_name": "Align",
+  "k_number": "K222561",
+  "product_code": "OVD"
+ },
  "K222605": {
   "applicant": "SI-BONE, Inc.",
   "decision_date": "2022-09-29",
@@ -1413,12 +2407,54 @@
   "k_number": "K222774",
   "product_code": "OUR"
  },
+ "K222833": {
+  "applicant": "Spinal Elements, Inc.",
+  "decision_date": "2023-05-19",
+  "device_name": "Ventana\u0099 C Spinal System",
+  "k_number": "K222833",
+  "product_code": "ODP"
+ },
+ "K222903": {
+  "applicant": "Bespoke Technologies, LLC",
+  "decision_date": "2022-11-18",
+  "device_name": "Tailored-H Cervical Stand Alone System",
+  "k_number": "K222903",
+  "product_code": "OVE"
+ },
  "K222973": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2022-11-17",
   "device_name": "IdentiTi and Transcend Interbody Systems: IndentiTi Cervical Porous Ti Interbody System, IdentiTi NanoTec Cervical Interbody System, Transcend Cervical PEEK Interbody System, Transcend NanoTec Cervical Interbody System, IdentiTi Cervical Standalone Interbody System, IdentiTi NanoTec Cervical Standalone Interbody Sytem",
   "k_number": "K222973",
   "product_code": "ODP"
+ },
+ "K222988": {
+  "applicant": "Ht Medical D.B.A. Xenix Medical",
+  "decision_date": "2023-09-01",
+  "device_name": "neoWave LS Lumbar Straight, neoWave C Cervical, and Ti3D Cervical",
+  "k_number": "K222988",
+  "product_code": "ODP"
+ },
+ "K223146": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2023-02-07",
+  "device_name": "EVOLUTION SPINE Interbody System",
+  "k_number": "K223146",
+  "product_code": "OVD"
+ },
+ "K223190": {
+  "applicant": "NanoHive Medical, LLC",
+  "decision_date": "2022-12-12",
+  "device_name": "Hive\u0099 Standalone Cervical System",
+  "k_number": "K223190",
+  "product_code": "OVE"
+ },
+ "K223251": {
+  "applicant": "Spinevision, S.A.S.",
+  "decision_date": "2022-12-16",
+  "device_name": "Hexanium PLIF",
+  "k_number": "K223251",
+  "product_code": "MAX"
  },
  "K223316": {
   "applicant": "Conformis, Inc.",
@@ -1434,12 +2470,47 @@
   "k_number": "K223348",
   "product_code": "LPH"
  },
+ "K223413": {
+  "applicant": "Osseus Fusion Systems",
+  "decision_date": "2023-02-10",
+  "device_name": "Pisces\u0099-SA STANDALONE ALIF Interbody System",
+  "k_number": "K223413",
+  "product_code": "OVD"
+ },
+ "K223418": {
+  "applicant": "Degen Medical",
+  "decision_date": "2023-03-17",
+  "device_name": "DeGen Impulse AM\u0099 System",
+  "k_number": "K223418",
+  "product_code": "MAX"
+ },
+ "K223513": {
+  "applicant": "Vy Spine, LLC",
+  "decision_date": "2023-04-18",
+  "device_name": "UniVy\u0099 OsteoVy\u0099-Ti Cervical IBF System",
+  "k_number": "K223513",
+  "product_code": "ODP"
+ },
+ "K223654": {
+  "applicant": "Medyssey USA, Inc.",
+  "decision_date": "2022-12-28",
+  "device_name": "Medussa-PL Cage",
+  "k_number": "K223654",
+  "product_code": "MAX"
+ },
  "K223688": {
   "applicant": "Medos International S\u00e0rl",
   "decision_date": "2023-03-08",
   "device_name": "CONDUIT\u0099 Lateral Lumbar Intervertebral Fusion Cage, CONDUIT\u0099 Instruments",
   "k_number": "K223688",
   "product_code": "MAX"
+ },
+ "K223708": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2023-03-21",
+  "device_name": "Entasis 3D Dual-Lead Sacroiliac Implant System",
+  "k_number": "K223708",
+  "product_code": "OUR"
  },
  "K223731": {
   "applicant": "Nuvasive, Inc.",
@@ -1455,6 +2526,20 @@
   "k_number": "K223837",
   "product_code": "OVE"
  },
+ "K223868": {
+  "applicant": "GS Medical Co., Ltd.",
+  "decision_date": "2023-04-26",
+  "device_name": "PYXIS 3D Titanium Cage System",
+  "k_number": "K223868",
+  "product_code": "MAX"
+ },
+ "K223869": {
+  "applicant": "Choice Spine, LLC",
+  "decision_date": "2023-09-14",
+  "device_name": "ChoiceSpine Blackhawk Ti Cervical Spacer System",
+  "k_number": "K223869",
+  "product_code": "OVE"
+ },
  "K230088": {
   "applicant": "4Web Medical, Inc.",
   "decision_date": "2024-03-21",
@@ -1462,12 +2547,68 @@
   "k_number": "K230088",
   "product_code": "SAI"
  },
+ "K230219": {
+  "applicant": "Eminent Spine, LLC",
+  "decision_date": "2023-05-16",
+  "device_name": "Eminent Spine 3D Lumbar Interbody Fusion Systems",
+  "k_number": "K230219",
+  "product_code": "MAX"
+ },
+ "K230329": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2023-06-06",
+  "device_name": "F3D Interbody System",
+  "k_number": "K230329",
+  "product_code": "ODP"
+ },
+ "K230583": {
+  "applicant": "Spineart SA",
+  "decision_date": "2023-03-22",
+  "device_name": "Tryptik Ti",
+  "k_number": "K230583",
+  "product_code": "ODP"
+ },
+ "K230639": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2023-12-01",
+  "device_name": "Align Cervical Interbody Fusion System",
+  "k_number": "K230639",
+  "product_code": "ODP"
+ },
+ "K230689": {
+  "applicant": "Cutting Edge Spine, LLC",
+  "decision_date": "2023-04-05",
+  "device_name": "T-FIX\u0099 3DSI Joint Fusion System",
+  "k_number": "K230689",
+  "product_code": "OUR"
+ },
+ "K230731": {
+  "applicant": "Zavation Medical Products, LLC",
+  "decision_date": "2023-06-14",
+  "device_name": "Zavation ALIF System",
+  "k_number": "K230731",
+  "product_code": "OVD"
+ },
  "K230846": {
   "applicant": "Conformis, Inc.",
   "decision_date": "2023-07-17",
   "device_name": "iTotal Identity Knee Replacement System; Identity Imprint Knee Replacement System",
   "k_number": "K230846",
   "product_code": "JWH"
+ },
+ "K230851": {
+  "applicant": "Met One Technologies, LLC",
+  "decision_date": "2023-05-26",
+  "device_name": "Kodiak Lumbar Spacer System",
+  "k_number": "K230851",
+  "product_code": "MAX"
+ },
+ "K230872": {
+  "applicant": "Shanghai Sanyou Medical Co, Ltd.",
+  "decision_date": "2023-12-12",
+  "device_name": "Halis\u0099 Lumbar Cage System, Lydia\u0099 Anterior Lumbar Fusion System, Dica\u0099 Direction Changeable Lumbar Cage System, KEYSTONE Cage System",
+  "k_number": "K230872",
+  "product_code": "MAX"
  },
  "K230894": {
   "applicant": "Nu Vasive, Incorporated",
@@ -1483,12 +2624,75 @@
   "k_number": "K230942",
   "product_code": "MAX"
  },
+ "K231140": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2023-05-19",
+  "device_name": "aprevo\u00ae transforaminal lumbar interbody fusion device",
+  "k_number": "K231140",
+  "product_code": "MAX"
+ },
+ "K231199": {
+  "applicant": "Degen Medical",
+  "decision_date": "2023-06-16",
+  "device_name": "Solar Lumbar Interbody Fusion System",
+  "k_number": "K231199",
+  "product_code": "MAX"
+ },
+ "K231241": {
+  "applicant": "NanoHive Medical, LLC",
+  "decision_date": "2023-07-12",
+  "device_name": "NanoHive Medical Lumbar Interbody System",
+  "k_number": "K231241",
+  "product_code": "MAX"
+ },
+ "K231252": {
+  "applicant": "Spinal Elements, Inc.",
+  "decision_date": "2023-06-30",
+  "device_name": "Ventana\u0099 L Spinal System",
+  "k_number": "K231252",
+  "product_code": "MAX"
+ },
+ "K231486": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2023-10-12",
+  "device_name": "Stable-L Standalone Lumbar Interbody System",
+  "k_number": "K231486",
+  "product_code": "OVD"
+ },
  "K231689": {
   "applicant": "SI-BONE, Inc.",
   "decision_date": "2023-06-30",
   "device_name": "iFuse TORQ\u00ae Implant System",
   "k_number": "K231689",
   "product_code": "OUR"
+ },
+ "K231743": {
+  "applicant": "Corelink, LLC",
+  "decision_date": "2023-12-08",
+  "device_name": "F3D Lateral Lumbar Interbody System, CL5 Lateral Lumbar Interbody System, and Oro Lateral Plate System",
+  "k_number": "K231743",
+  "product_code": "MAX"
+ },
+ "K231763": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2023-08-21",
+  "device_name": "Stable-C Interbody System",
+  "k_number": "K231763",
+  "product_code": "OVE"
+ },
+ "K231829": {
+  "applicant": "Ht Medical D.B.A. Xenix Medical",
+  "decision_date": "2023-08-15",
+  "device_name": "Xenix Medical Sacroiliac Fixation System",
+  "k_number": "K231829",
+  "product_code": "OUR"
+ },
+ "K231899": {
+  "applicant": "Innovasis, Inc.",
+  "decision_date": "2023-10-17",
+  "device_name": "HAtetracell\u0099-C Titanium Cervical IBF System",
+  "k_number": "K231899",
+  "product_code": "ODP"
  },
  "K232097": {
   "applicant": "Alphatec Spine, Inc.",
@@ -1497,12 +2701,75 @@
   "k_number": "K232097",
   "product_code": "OVD"
  },
+ "K232149": {
+  "applicant": "Sail Fusion, LLC",
+  "decision_date": "2024-04-20",
+  "device_name": "BowTie\u0099 SI Joint Fusion System",
+  "k_number": "K232149",
+  "product_code": "OUR"
+ },
+ "K232150": {
+  "applicant": "Zsfab, Inc.",
+  "decision_date": "2023-08-18",
+  "device_name": "ZSFab Cervical Interbody System",
+  "k_number": "K232150",
+  "product_code": "ODP"
+ },
+ "K232154": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2023-09-11",
+  "device_name": "MiRus 3DR Lateral Lumbar Interbody Fusion System with Integrated Plate Fixation",
+  "k_number": "K232154",
+  "product_code": "OVD"
+ },
+ "K232282": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-03-22",
+  "device_name": "aprevo\u00ae anterior and lateral lumbar interbody fusion device, aprevo\u00ae transforaminal lumbar interbody fusion device",
+  "k_number": "K232282",
+  "product_code": "MAX"
+ },
+ "K232292": {
+  "applicant": "Gbs Commonwealth Co., Ltd.",
+  "decision_date": "2023-11-07",
+  "device_name": "Peridot-EX Expandable Intervertebral Body Fusion System",
+  "k_number": "K232292",
+  "product_code": "MAX"
+ },
  "K232303": {
   "applicant": "Depuy Ireland UC",
   "decision_date": "2023-12-11",
   "device_name": "ATTUNE\u00ae Porous Fixed Bearing Tibial Base, Medialized Dome Patella and Medialized Anatomic Patella with AFFIXIUM\u0099 3DP Technology",
   "k_number": "K232303",
   "product_code": "MBH"
+ },
+ "K232348": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2023-10-27",
+  "device_name": "RIGEL\u0099 3DR Standalone Anterior Cervical Interbody Fusion System",
+  "k_number": "K232348",
+  "product_code": "OVE"
+ },
+ "K232432": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2024-01-30",
+  "device_name": "E3D\u0099-A Interbody System",
+  "k_number": "K232432",
+  "product_code": "OVD"
+ },
+ "K232481": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2023-10-13",
+  "device_name": "RIGEL\u0099 3DR Anterior Cervical Corpectomy System",
+  "k_number": "K232481",
+  "product_code": "PLR"
+ },
+ "K232530": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2023-09-18",
+  "device_name": "Stable-L Standalone Lumbar Interbody System, Stable-C Interbody System",
+  "k_number": "K232530",
+  "product_code": "OVD"
  },
  "K232556": {
   "applicant": "Depuy Ireland UC",
@@ -1518,12 +2785,54 @@
   "k_number": "K232595",
   "product_code": "HSN"
  },
+ "K232878": {
+  "applicant": "Foundation Fusion Solutions, LLC (Dba Cornerloc)",
+  "decision_date": "2023-10-17",
+  "device_name": "TransLoc 3D",
+  "k_number": "K232878",
+  "product_code": "OUR"
+ },
  "K232889": {
   "applicant": "Meticuly Co., Ltd.",
   "decision_date": "2024-04-30",
   "device_name": "METICULY Patient-specific titanium maxillofacial mesh implant",
   "k_number": "K232889",
   "product_code": "JEY"
+ },
+ "K232996": {
+  "applicant": "Shanghai Iatrical-Ti Technologies CO , Ltd.",
+  "decision_date": "2024-09-06",
+  "device_name": "Iatrical Interbody Lumbar Fusion Systems  (Model ALIF, Model TLIF, Model LLIF)",
+  "k_number": "K232996",
+  "product_code": "MAX"
+ },
+ "K233084": {
+  "applicant": "Gbs Commonwealth Co., Ltd.",
+  "decision_date": "2023-11-21",
+  "device_name": "Peridot-PT Anterior Cervical Intervertebral body fusion System, Peridot-PT Intervertebral body fusion system",
+  "k_number": "K233084",
+  "product_code": "ODP"
+ },
+ "K233191": {
+  "applicant": "Spinal Analytics & Geometrical Implant Co, LLC",
+  "decision_date": "2023-11-21",
+  "device_name": "TotalTi ACDF by SAGICO",
+  "k_number": "K233191",
+  "product_code": "OVE"
+ },
+ "K233241": {
+  "applicant": "Ht Medical, LLC Dba Xenix Medical",
+  "decision_date": "2023-10-27",
+  "device_name": "SOLACE Sacroiliac Fixation System",
+  "k_number": "K233241",
+  "product_code": "OUR"
+ },
+ "K233375": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2024-03-20",
+  "device_name": "Tranquil-L Interbody System",
+  "k_number": "K233375",
+  "product_code": "MAX"
  },
  "K233508": {
   "applicant": "SI-BONE, Inc.",
@@ -1532,11 +2841,32 @@
   "k_number": "K233508",
   "product_code": "OUR"
  },
+ "K233594": {
+  "applicant": "Genesys Spine",
+  "decision_date": "2023-12-13",
+  "device_name": "Genesys Spine 3DP AIS-C II Cervical Interbody System",
+  "k_number": "K233594",
+  "product_code": "OVE"
+ },
  "K233694": {
   "applicant": "SeaSpine Orthopedics Corporation",
   "decision_date": "2024-01-12",
   "device_name": "Meridian Interbody System; WaveForm A Interbody System",
   "k_number": "K233694",
+  "product_code": "MAX"
+ },
+ "K233839": {
+  "applicant": "Gbs Commonwealth Co., Ltd.",
+  "decision_date": "2023-12-20",
+  "device_name": "Peridot-PT Anterior Cervical Intervertebral body fusion System; Peridot-PT Intervertebral body fusion system; The Peridot-TD Anterior Cervical Intervertebral body fusion system; The Peridot-TD Intervertebral body fusion system",
+  "k_number": "K233839",
+  "product_code": "ODP"
+ },
+ "K233947": {
+  "applicant": "Ctl Medical Corporation",
+  "decision_date": "2024-10-10",
+  "device_name": "KLIMT\u0099 Expandable Lumbar Interbody Fusion (LIF) Cage System",
+  "k_number": "K233947",
   "product_code": "MAX"
  },
  "K233966": {
@@ -1553,6 +2883,13 @@
   "k_number": "K234011",
   "product_code": "JWH"
  },
+ "K234035": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2024-09-06",
+  "device_name": "COSINE\u0099 Spacer",
+  "k_number": "K234035",
+  "product_code": "MAX"
+ },
  "K234077": {
   "applicant": "Camber Spine Technologies",
   "decision_date": "2024-07-12",
@@ -1567,6 +2904,20 @@
   "k_number": "K234087",
   "product_code": "MAX"
  },
+ "K234119": {
+  "applicant": "Innosys Co., Ltd.",
+  "decision_date": "2024-04-19",
+  "device_name": "UniSpace\u00ae Stand-Alone C Cage",
+  "k_number": "K234119",
+  "product_code": "OVE"
+ },
+ "K240126": {
+  "applicant": "Pro Surgical, Inc.",
+  "decision_date": "2024-05-03",
+  "device_name": "ProAM ALIF System",
+  "k_number": "K240126",
+  "product_code": "OVD"
+ },
  "K240299": {
   "applicant": "Zimmer, Inc.",
   "decision_date": "2024-04-26",
@@ -1574,12 +2925,40 @@
   "k_number": "K240299",
   "product_code": "MBH"
  },
+ "K240326": {
+  "applicant": "Degen Medical, Inc.",
+  "decision_date": "2024-07-29",
+  "device_name": "Solar\u0099 Lumbar Interbody Fusion System",
+  "k_number": "K240326",
+  "product_code": "MAX"
+ },
+ "K240368": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2024-05-15",
+  "device_name": "E3D\u0099-A Interbody System",
+  "k_number": "K240368",
+  "product_code": "OVD"
+ },
  "K240388": {
   "applicant": "4Web Medical, Inc.",
   "decision_date": "2024-11-01",
   "device_name": "Osteotomy Truss System (OTS)",
   "k_number": "K240388",
   "product_code": "HRS"
+ },
+ "K240416": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2024-03-12",
+  "device_name": "Tranquil-C Interbody System",
+  "k_number": "K240416",
+  "product_code": "ODP"
+ },
+ "K240505": {
+  "applicant": "Eminent Spine, LLC",
+  "decision_date": "2024-06-04",
+  "device_name": "Eminent Spine SI Screw System",
+  "k_number": "K240505",
+  "product_code": "OUR"
  },
  "K240591": {
   "applicant": "Restor3D, Inc.",
@@ -1595,6 +2974,55 @@
   "k_number": "K240678",
   "product_code": "MBH"
  },
+ "K240699": {
+  "applicant": "Spineart SA",
+  "decision_date": "2024-05-10",
+  "device_name": "SCARLET\u00ae AC-Ti",
+  "k_number": "K240699",
+  "product_code": "OVE"
+ },
+ "K240715": {
+  "applicant": "Clariance",
+  "decision_date": "2024-03-22",
+  "device_name": "Idys\u00ae C ZP 3DTi",
+  "k_number": "K240715",
+  "product_code": "OVE"
+ },
+ "K240749": {
+  "applicant": "Orthofix, Inc.",
+  "decision_date": "2024-05-28",
+  "device_name": "PILLAR SA Ti Spacer System (82-XXX)",
+  "k_number": "K240749",
+  "product_code": "MAX"
+ },
+ "K241019": {
+  "applicant": "Carlsmed",
+  "decision_date": "2024-07-09",
+  "device_name": "aprevo\u00ae TLIF-C Articulating System",
+  "k_number": "K241019",
+  "product_code": "MAX"
+ },
+ "K241077": {
+  "applicant": "Degen Medical",
+  "decision_date": "2024-10-29",
+  "device_name": "DeGen Medical Patient Specific Implant (PSI) System",
+  "k_number": "K241077",
+  "product_code": "OVD"
+ },
+ "K241328": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-08-12",
+  "device_name": "aprevo\u00ae Anterior and Lateral Lumbar Interbody Fusion device (ALIF/LLIF); aprevo\u00ae Transforaminal Lumbar Interbody Fusion device (TLIF); aprevo\u00ae Anterior Lumbar Interbody Fusion device with Interfixation (ALIF-X)",
+  "k_number": "K241328",
+  "product_code": "MAX"
+ },
+ "K241332": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-09-20",
+  "device_name": "aprevo\u00ae anterior and lateral lumbar interbody fusion device; aprevo\u00ae anterior lumbar interbody fusion devices with interfixation; aprevo\u00ae transforaminal lumbar interbody fusion device",
+  "k_number": "K241332",
+  "product_code": "MAX"
+ },
  "K241375": {
   "applicant": "Alphatec Spine",
   "decision_date": "2025-02-03",
@@ -1602,12 +3030,54 @@
   "k_number": "K241375",
   "product_code": "MAX"
  },
+ "K241396": {
+  "applicant": "Ulrich Medical USA, Inc.",
+  "decision_date": "2024-05-23",
+  "device_name": "uCerv Flux\u0099-C 3D Porous Titanium Cervical Interbody",
+  "k_number": "K241396",
+  "product_code": "ODP"
+ },
+ "K241438": {
+  "applicant": "Signus Medizintechnik GmbH",
+  "decision_date": "2024-09-11",
+  "device_name": "Signus Tetris\u0099 St; Signus Tetris\u0099 R St",
+  "k_number": "K241438",
+  "product_code": "MAX"
+ },
+ "K241467": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2024-07-17",
+  "device_name": "Stable-C Interbody System",
+  "k_number": "K241467",
+  "product_code": "OVE"
+ },
+ "K241468": {
+  "applicant": "Foundation Surgical Group, Inc.",
+  "decision_date": "2024-11-07",
+  "device_name": "Vertiwedge\u00ae Intraosseous System",
+  "k_number": "K241468",
+  "product_code": "MQP"
+ },
+ "K241477": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-10-09",
+  "device_name": "aprevo\u00ae anterior lumbar interbody fusion device with interfixation",
+  "k_number": "K241477",
+  "product_code": "OVD"
+ },
  "K241482": {
   "applicant": "Restor3D",
   "decision_date": "2024-07-22",
   "device_name": "Kinos Total Ankle System",
   "k_number": "K241482",
   "product_code": "HSN"
+ },
+ "K241487": {
+  "applicant": "Foundation Surgical Group, Inc.",
+  "decision_date": "2024-10-02",
+  "device_name": "Interwedge\u00ae Standalone Lateral",
+  "k_number": "K241487",
+  "product_code": "OVD"
  },
  "K241504": {
   "applicant": "SI-BONE, Inc.",
@@ -1623,12 +3093,40 @@
   "k_number": "K241574",
   "product_code": "OUR"
  },
+ "K241738": {
+  "applicant": "GS Medical Co., Ltd.",
+  "decision_date": "2024-08-20",
+  "device_name": "PYXIS 3D Titanium Cervical Cage system",
+  "k_number": "K241738",
+  "product_code": "ODP"
+ },
+ "K241783": {
+  "applicant": "Vy Spine, LLC",
+  "decision_date": "2025-03-18",
+  "device_name": "FortiVy\u0099 OsteoVy\u0099 Lumbar IBF",
+  "k_number": "K241783",
+  "product_code": "MAX"
+ },
+ "K241846": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2024-08-12",
+  "device_name": "E3D\u0099-C Interbody System",
+  "k_number": "K241846",
+  "product_code": "OVE"
+ },
  "K242232": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2025-04-23",
   "device_name": "Mpact 3D Metal Augments II",
   "k_number": "K242232",
   "product_code": "LPH"
+ },
+ "K242260": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-11-15",
+  "device_name": "aprevo\u00ae Cervical ACDF; aprevo\u00ae Cervical ACDF-X; aprevo\u00ae Cervical ACDF-X NO CAM",
+  "k_number": "K242260",
+  "product_code": "ODP"
  },
  "K242356": {
   "applicant": "Restor3D, Inc.",
@@ -1643,6 +3141,27 @@
   "device_name": "IdentiTi\u0099 II Interbody System",
   "k_number": "K242364",
   "product_code": "MAX"
+ },
+ "K242431": {
+  "applicant": "Omnia Medical, LLC",
+  "decision_date": "2025-06-06",
+  "device_name": "Omnia Medical PsiF DNA\u0099 System",
+  "k_number": "K242431",
+  "product_code": "OUR"
+ },
+ "K242517": {
+  "applicant": "Pro Surgical, Inc.",
+  "decision_date": "2024-11-20",
+  "device_name": "ProAM ACDF System",
+  "k_number": "K242517",
+  "product_code": "OVE"
+ },
+ "K242734": {
+  "applicant": "Zsfab",
+  "decision_date": "2024-11-07",
+  "device_name": "ZSFab Cervical Interbody System; ZSFab Lumbar Interbody System",
+  "k_number": "K242734",
+  "product_code": "ODP"
  },
  "K242744": {
   "applicant": "Corin U.S.A. Limited",
@@ -1665,12 +3184,54 @@
   "k_number": "K242868",
   "product_code": "HSN"
  },
+ "K243188": {
+  "applicant": "Signus Medizintechnik GmbH",
+  "decision_date": "2025-02-11",
+  "device_name": "CYLOX\u00ae ST",
+  "k_number": "K243188",
+  "product_code": "OVE"
+ },
+ "K243386": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2025-04-22",
+  "device_name": "Ventris Intervertebral Body Fusion Device",
+  "k_number": "K243386",
+  "product_code": "OVD"
+ },
+ "K243565": {
+  "applicant": "Promethean Restorative, LLC",
+  "decision_date": "2025-02-28",
+  "device_name": "DYNAMIS\u0099 SI Screw System",
+  "k_number": "K243565",
+  "product_code": "OUR"
+ },
+ "K243635": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2024-12-13",
+  "device_name": "aprevo\u00ae anterior lumbar interbody fusion device with interfixation",
+  "k_number": "K243635",
+  "product_code": "OVD"
+ },
+ "K243673": {
+  "applicant": "Xenco Medical, LLC",
+  "decision_date": "2025-01-29",
+  "device_name": "Xenco Medical CancelleX Cervical Interbody System",
+  "k_number": "K243673",
+  "product_code": "ODP"
+ },
  "K243768": {
   "applicant": "Restor3D, Inc.",
   "decision_date": "2025-03-27",
   "device_name": "iTotal\u00ae Identity\u0099 Cruciate Retaining 3DP Porous Knee Replacement System",
   "k_number": "K243768",
   "product_code": "MBH"
+ },
+ "K243802": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2025-03-17",
+  "device_name": "aprevo\u00ae anterior and lateral lumbar interbody fusion device, aprevo\u00ae anterior lumbar interbody fusion device with interfixation",
+  "k_number": "K243802",
+  "product_code": "OVD"
  },
  "K243838": {
   "applicant": "Nexxt Spine",
@@ -1679,12 +3240,33 @@
   "k_number": "K243838",
   "product_code": "OUR"
  },
+ "K243915": {
+  "applicant": "Jeil Medical Corporation",
+  "decision_date": "2025-02-18",
+  "device_name": "FIX-C 3D Ti ACIF System",
+  "k_number": "K243915",
+  "product_code": "ODP"
+ },
+ "K243934": {
+  "applicant": "Nexus Spine, LLC",
+  "decision_date": "2025-04-30",
+  "device_name": "Stable-L Lumbar Interbody System",
+  "k_number": "K243934",
+  "product_code": "OVD"
+ },
  "K243977": {
   "applicant": "Depuy Ireland UC",
   "decision_date": "2025-01-22",
   "device_name": "EMPHASYS Acetabular System",
   "k_number": "K243977",
   "product_code": "LPH"
+ },
+ "K250335": {
+  "applicant": "K&J Consulting",
+  "decision_date": "2025-08-29",
+  "device_name": "IVA & AEON Cervical and Lumbar Cage System",
+  "k_number": "K250335",
+  "product_code": "ODP"
  },
  "K250641": {
   "applicant": "Paragon 28, Inc.",
@@ -1693,11 +3275,67 @@
   "k_number": "K250641",
   "product_code": "HSN"
  },
+ "K250647": {
+  "applicant": "Sivantage",
+  "decision_date": "2025-07-29",
+  "device_name": "SImmetry+ System",
+  "k_number": "K250647",
+  "product_code": "OUR"
+ },
+ "K250667": {
+  "applicant": "Degen Medical",
+  "decision_date": "2025-04-04",
+  "device_name": "DeGen Medical Patient Specific Implant (PSI) System",
+  "k_number": "K250667",
+  "product_code": "MAX"
+ },
  "K250669": {
   "applicant": "Medtronic Sofamor Danek USA, Inc.",
   "decision_date": "2025-04-22",
   "device_name": "Adaptix\u0099 Interbody System with Titan nanoLOCK\u0099 Surface Technology",
   "k_number": "K250669",
+  "product_code": "MAX"
+ },
+ "K250764": {
+  "applicant": "Lincotek Medical",
+  "decision_date": "2025-12-05",
+  "device_name": "SpineLinc Anterior Cervical Implant System",
+  "k_number": "K250764",
+  "product_code": "ODP"
+ },
+ "K250769": {
+  "applicant": "Precision Spine, Inc.",
+  "decision_date": "2025-11-24",
+  "device_name": "Dakota LP System",
+  "k_number": "K250769",
+  "product_code": "ODP"
+ },
+ "K250827": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2025-07-07",
+  "device_name": "aprevo\u00ae anterior lumbar interbody fusion device; aprevo\u00ae lateral lumbar interbody fusion device; aprevo\u00ae anterior lumbar interbody fusion device with interfixation; aprevo\u00ae transforaminal lumbar interbody fusion device; aprevo\u00ae TLIF-CA Articulating System; aprevo\u00ae Cervical ACDF; aprevo\u00ae Cervical ACDF-X; aprevo\u00ae Cervical ACDF-X No Cams",
+  "k_number": "K250827",
+  "product_code": "MAX"
+ },
+ "K250894": {
+  "applicant": "Eminent Spine",
+  "decision_date": "2025-10-07",
+  "device_name": "Eminent Spine Posterior SI System",
+  "k_number": "K250894",
+  "product_code": "OUR"
+ },
+ "K250987": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2025-06-30",
+  "device_name": "aprevo\u00ae posterior/transforaminal lumbar interbody fusion device",
+  "k_number": "K250987",
+  "product_code": "MAX"
+ },
+ "K251016": {
+  "applicant": "Medacta International S.A.",
+  "decision_date": "2025-07-17",
+  "device_name": "MectaLIF 3D Metal",
+  "k_number": "K251016",
   "product_code": "MAX"
  },
  "K251043": {
@@ -1707,6 +3345,13 @@
   "k_number": "K251043",
   "product_code": "LPH"
  },
+ "K251075": {
+  "applicant": "Promethean Restorative, LLC",
+  "decision_date": "2025-04-25",
+  "device_name": "DYNAMIS\u0099 Implant System",
+  "k_number": "K251075",
+  "product_code": "OUR"
+ },
  "K251080": {
   "applicant": "Alphatec Spine, Inc.",
   "decision_date": "2025-07-03",
@@ -1714,11 +3359,39 @@
   "k_number": "K251080",
   "product_code": "ODP"
  },
+ "K251335": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2025-06-02",
+  "device_name": "Tera Lumbar Interbody Fusion System (Various PNs)",
+  "k_number": "K251335",
+  "product_code": "MAX"
+ },
+ "K251444": {
+  "applicant": "Medtronic Sofamor Danek USA, Inc.",
+  "decision_date": "2025-09-04",
+  "device_name": "Endoskeleton\u0099 Interbody Systems",
+  "k_number": "K251444",
+  "product_code": "MAX"
+ },
+ "K251479": {
+  "applicant": "Mobarn Medical Devices, LLC",
+  "decision_date": "2025-09-18",
+  "device_name": "Mobarn 80:20 Lumbar Interbody Fusion System (Posterior Lumbar Interbody Fusion Cage (PLIF)); Mobarn 80:20 Lumbar Interbody Fusion System (Transforaminal Lumbar Interbody Fusion Cage (TLIF)); Mobarn 80:20 Lumbar Interbody Fusion System (Direct Lateral Lumbar Interbody Fusion Cage (DLIF)); Mobarn 80:20 Lumbar Interbody Fusion System (Anterior Lumbar Interbody Fusion Cage (ALIF))",
+  "k_number": "K251479",
+  "product_code": "MAX"
+ },
  "K251575": {
   "applicant": "Alphatec Spine",
   "decision_date": "2025-09-03",
   "device_name": "IdentiTi\u0099 II ALIF Standalone Interbody System; Transcend\u0099 ALIF Standalone Interbody System",
   "k_number": "K251575",
+  "product_code": "OVD"
+ },
+ "K251644": {
+  "applicant": "Pro Surgical, Inc.",
+  "decision_date": "2025-06-24",
+  "device_name": "ProAM ALIF System",
+  "k_number": "K251644",
   "product_code": "OVD"
  },
  "K251718": {
@@ -1728,6 +3401,20 @@
   "k_number": "K251718",
   "product_code": "LPH"
  },
+ "K251735": {
+  "applicant": "Acuity Surgical Devices, LLC",
+  "decision_date": "2025-07-30",
+  "device_name": "Stabilis SA Cervical Stand-Alone System (Various PNs)",
+  "k_number": "K251735",
+  "product_code": "OVE"
+ },
+ "K251829": {
+  "applicant": "Degen Medical",
+  "decision_date": "2025-12-08",
+  "device_name": "DeGen Medical Patient Specific Implant (PSI) System",
+  "k_number": "K251829",
+  "product_code": "OVD"
+ },
  "K252067": {
   "applicant": "Restor3D, Inc.",
   "decision_date": "2025-12-05",
@@ -1735,12 +3422,54 @@
   "k_number": "K252067",
   "product_code": "LPH"
  },
+ "K252351": {
+  "applicant": "Cg Medtech Co., Ltd.",
+  "decision_date": "2025-10-28",
+  "device_name": "UniSpace\u00ae TPLIF Cage",
+  "k_number": "K252351",
+  "product_code": "MAX"
+ },
+ "K252432": {
+  "applicant": "Spinepoint, LLC",
+  "decision_date": "2026-03-25",
+  "device_name": "Flex-Z\u0099 Cervical Cage",
+  "k_number": "K252432",
+  "product_code": "ODP"
+ },
  "K252451": {
   "applicant": "Implantcast GmbH",
   "decision_date": "2026-04-24",
   "device_name": "EPORE\u00ae XO cup system",
   "k_number": "K252451",
   "product_code": "OQI"
+ },
+ "K252610": {
+  "applicant": "Zsfab, Inc.",
+  "decision_date": "2025-11-25",
+  "device_name": "ZSFab Lumbar Interbody System",
+  "k_number": "K252610",
+  "product_code": "MAX"
+ },
+ "K252711": {
+  "applicant": "Intelivation Technologies",
+  "decision_date": "2026-01-08",
+  "device_name": "Advantage-C\u0099 Ti3D Cervical Interbody Fusion Device",
+  "k_number": "K252711",
+  "product_code": "ODP"
+ },
+ "K252737": {
+  "applicant": "Degen Medical",
+  "decision_date": "2025-10-10",
+  "device_name": "DeGen Medical Latitude-C AM Cervical Interbody Fusion System",
+  "k_number": "K252737",
+  "product_code": "ODP"
+ },
+ "K252894": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2026-01-06",
+  "device_name": "aprevo\u00ae cervical interbody system",
+  "k_number": "K252894",
+  "product_code": "ODP"
  },
  "K252958": {
   "applicant": "Meticuly Co., Ltd.",
@@ -1756,12 +3485,26 @@
   "k_number": "K253094",
   "product_code": "OUR"
  },
+ "K253260": {
+  "applicant": "SpineCraft",
+  "decision_date": "2026-04-16",
+  "device_name": "ORIO-3D Cage System",
+  "k_number": "K253260",
+  "product_code": "ODP"
+ },
  "K253328": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2026-02-26",
   "device_name": "GMK 3D Metal Tibial Tray Extension",
   "k_number": "K253328",
   "product_code": "MBH"
+ },
+ "K253401": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2026-04-29",
+  "device_name": "SCRIPT\u0099 Implant System",
+  "k_number": "K253401",
+  "product_code": "OVD"
  },
  "K253488": {
   "applicant": "SI-BONE, Inc.",
@@ -1784,6 +3527,13 @@
   "k_number": "K253559",
   "product_code": "OVD"
  },
+ "K253583": {
+  "applicant": "Xenix Medical",
+  "decision_date": "2026-02-23",
+  "device_name": "LUX Expandable Lumbar Interbody System",
+  "k_number": "K253583",
+  "product_code": "MAX"
+ },
  "K253630": {
   "applicant": "Medacta International S.A.",
   "decision_date": "2026-08-28",
@@ -1798,6 +3548,41 @@
   "k_number": "K253876",
   "product_code": "OVE"
  },
+ "K254017": {
+  "applicant": "Implanet",
+  "decision_date": "2026-02-26",
+  "device_name": "SWINGO-3D Lumbar Cage System",
+  "k_number": "K254017",
+  "product_code": "MAX"
+ },
+ "K254105": {
+  "applicant": "NanoHive Medical, LLC",
+  "decision_date": "2026-02-13",
+  "device_name": "Hive\u0099 Standalone Cervical System and Hive\u0099 C Interbody System",
+  "k_number": "K254105",
+  "product_code": "ODP"
+ },
+ "K254202": {
+  "applicant": "Medacta International S.A.",
+  "decision_date": "2026-05-05",
+  "device_name": "MectaLIF 3D Metal Anterior",
+  "k_number": "K254202",
+  "product_code": "OVD"
+ },
+ "K260036": {
+  "applicant": "Medyssey Co, Ltd.",
+  "decision_date": "2026-06-15",
+  "device_name": "NeckTune\u0099 3D SA Cervical Cage",
+  "k_number": "K260036",
+  "product_code": "OVE"
+ },
+ "K260038": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2026-02-04",
+  "device_name": "E3D\u0099-C Interbody System",
+  "k_number": "K260038",
+  "product_code": "OVE"
+ },
  "K260506": {
   "applicant": "Spinal Elements, Inc.",
   "decision_date": "2026-05-15",
@@ -1805,11 +3590,81 @@
   "k_number": "K260506",
   "product_code": "MAX"
  },
+ "K260549": {
+  "applicant": "Zsfab, Inc.",
+  "decision_date": "2026-04-24",
+  "device_name": "ZSFab Cervical Interbody System and ZSFab Lumbar Interbody System",
+  "k_number": "K260549",
+  "product_code": "ODP"
+ },
+ "K260641": {
+  "applicant": "Globus Medical, Inc.",
+  "decision_date": "2026-11-19",
+  "device_name": "AVAIL\u0099 Spacer",
+  "k_number": "K260641",
+  "product_code": "OVD"
+ },
+ "K261020": {
+  "applicant": "Medtronic Sofamor Danek USA, Inc.",
+  "decision_date": "2026-07-14",
+  "device_name": "Symmetrix\u0099 L Spinal System",
+  "k_number": "K261020",
+  "product_code": "MAX"
+ },
+ "K261067": {
+  "applicant": "NGMedical GmbH",
+  "decision_date": "2026-04-30",
+  "device_name": "BEE PLIF Cage",
+  "k_number": "K261067",
+  "product_code": "MAX"
+ },
+ "K261279": {
+  "applicant": "Nexus Spine",
+  "decision_date": "2026-06-22",
+  "device_name": "DeltaNEC Interbody System",
+  "k_number": "K261279",
+  "product_code": "OVE"
+ },
  "K261353": {
   "applicant": "Kyocera Medical Technologies, Inc.",
   "decision_date": "2026-07-15",
   "device_name": "Tesera-K Anterior Lumbar Interbody Fusion (ALIF) System; Tesera-K XL System; Lumbar Anchor System",
   "k_number": "K261353",
+  "product_code": "OVD"
+ },
+ "K261408": {
+  "applicant": "Elevation Spine",
+  "decision_date": "2026-08-03",
+  "device_name": "SABER-XA System",
+  "k_number": "K261408",
+  "product_code": "OVD"
+ },
+ "K261451": {
+  "applicant": "ZSFab, Inc.",
+  "decision_date": "2026-07-31",
+  "device_name": "ZSAlign Cervical Interbody System",
+  "k_number": "K261451",
+  "product_code": "OVE"
+ },
+ "K261810": {
+  "applicant": "Foundation Surgical Group",
+  "decision_date": "2026-07-31",
+  "device_name": "Vertiwedge\u00ae Intraosseous System",
+  "k_number": "K261810",
+  "product_code": "MQP"
+ },
+ "K261882": {
+  "applicant": "Osseus Fusions Systems, LLC",
+  "decision_date": "2026-08-21",
+  "device_name": "Pisces-SC Standalone Cervical Interbody System",
+  "k_number": "K261882",
+  "product_code": "OVE"
+ },
+ "K262025": {
+  "applicant": "INNO Holdings Inc. DBA Innovasis",
+  "decision_date": "2026-09-11",
+  "device_name": "Innovasis AxTiHA\u00ae Stand-Alone ALIF System;Innovasis TxTiHA\u00ae IBF System;Innovasis HAtetracell\u00ae-C Titanium Cervical IBF System",
+  "k_number": "K262025",
   "product_code": "OVD"
  },
  "K262061": {
@@ -1825,6 +3680,41 @@
   "device_name": "iFuse Granite Onyx\u0099 Implant System",
   "k_number": "K262067",
   "product_code": "NKB"
+ },
+ "K262094": {
+  "applicant": "Evolution Spine",
+  "decision_date": "2026-07-22",
+  "device_name": "E3D\u0099-C Interbody System",
+  "k_number": "K262094",
+  "product_code": "OVE"
+ },
+ "K262102": {
+  "applicant": "Carlsmed, Inc.",
+  "decision_date": "2026-11-30",
+  "device_name": "aprevo\u00ae posterior and transforaminal lumbar interbody system",
+  "k_number": "K262102",
+  "product_code": "MAX"
+ },
+ "K262371": {
+  "applicant": "MiRus, LLC",
+  "decision_date": "2026-11-17",
+  "device_name": "EUROPA\u00ae SI Joint Fusion System",
+  "k_number": "K262371",
+  "product_code": "OUR"
+ },
+ "K263049": {
+  "applicant": "Elevation Spine",
+  "decision_date": "2026-09-23",
+  "device_name": "SABER-C System",
+  "k_number": "K263049",
+  "product_code": "OVE"
+ },
+ "K263113": {
+  "applicant": "ZSFab, Inc.",
+  "decision_date": "2026-10-02",
+  "device_name": "ZSAlign Cervical Interbody System",
+  "k_number": "K263113",
+  "product_code": "OVE"
  },
  "K263510": {
   "applicant": "DePuy Ireland UC",
