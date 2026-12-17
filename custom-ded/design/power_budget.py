@@ -22,6 +22,7 @@ JPT_RACK = "https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-rack-500
 JPT_AIR = "https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w"
 RAYCUS_C = "https://lenlasers.ru/upload/iblock/044/100W_750W-CW-fiber-laser-User-Guide.pdf"
 RAYCUS_1500H = "https://en.raycuslaser.com/view/2057.html"
+RAYCUS_C1000 = "https://rustan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf"   # read 2026-12-17
 IPG_YLR = "https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf"
 IPG_EFF = "https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers"
 
@@ -36,6 +37,9 @@ LASERS = [
     dict(key="L1000ipg", label="1 kW water-cooled (IPG YLR-1000)", p=1000, wall=2500, cooling="water",
          supply="200-240 VAC", src=IPG_YLR + " ; " + IPG_EFF,
          status="estimate: IPG gives no consumption; 'typically >40 % efficient' for YLS -> 1,000 W / 0.40"),
+    dict(key="L1000r", label="1 kW water-cooled (Raycus RFL-C1000, the BOM's L01)", p=1000, wall=4000,
+         cooling="water", supply="220 VAC +/-10 %", src=RAYCUS_C1000,
+         status="datasheet (user guide Table 5, 'Max. Power Consumption 4000 W'; Table 3, power capacity 4.0 kW)"),
     dict(key="L1500a", label="1.5 kW air-cooled (JPT YDFLC-1500-L-A)", p=1500, wall=4000, cooling="air",
          supply="220 VAC", src=JPT_AIR, status="datasheet"),
     dict(key="L1500w", label="1.5 kW water-cooled (Raycus RFL-C020H-CE)", p=1500, wall=5400, cooling="water",
@@ -45,6 +49,7 @@ LASERS = [
 # wall power per W of rated output above 1 kW. Used to find the largest laser a scenario can carry.
 WALL_PER_W = 3.0
 WALL_PER_W_IPG = 2.5      # estimate (IPG ">40 %")
+WALL_PER_W_RAYCUS = 4.0   # Raycus RFL-C1000: 4,000 W at 1 kW (RAYCUS_C1000, Table 5); the 1.5 kW RFL-C020H-CE is 3.6
 LASER_TYPICAL_FRACTION = 0.8   # wall draw while depositing CuNi/NAB at ~80 % of rated power (estimate)
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -110,34 +115,54 @@ LOADS = [
 # --------------------------------------------------------------------------------------------------------------------
 # 4. CB 154 facts behind the scenarios, each with its status (issue 512, 2026-12-17)
 # --------------------------------------------------------------------------------------------------------------------
-# Sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in
-# desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch (claude/desktop-lpbf-fast-track); the drawing is
-# in a private lab repo. When Facilities answers custom-ded/day0/facilities-questions.md, change the value here, set
-# status to "confirmed by Facilities (date)", and rerun: every scenario below is derived from this table.
+# Two sources so far, neither of them Facilities:
+# - "drawing": sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in
+#   desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch (the drawing is in a private lab repo);
+# - "photo": the room as built, from the PI's seven videos of 2026-12-16, read frame by frame in byu-vcl PR 441
+#   (PHOTO below, public). Where the two differ, the photo wins.
+# When Facilities answers custom-ded/day0/facilities-questions.md, change the value here, set status to "confirmed by
+# Facilities (date)", and rerun: every scenario below is derived from this table.
 E10 = "sheet E1.0"
 E10_LONG = ("sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in "
             "desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch")
+PHOTO = "https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/README.md"
+PH = "byu-vcl PR 441's read of the PI's videos of 2026-12-16"
 FACILITY = {
     "panel_1pa_volts": dict(value=208, status="assumed",
-                            source="most likely 208Y/120 V (LPBF cb154-facility.md); not on " + E10,
-                            question="A1"),
+                            source="most likely 208Y/120 V (LPBF cb154-facility.md); not on " + E10 + ". A 120/208 V "
+                            "three-phase twist-lock in the room shows a 208Y/120 V system is there (" + PH + "), but "
+                            "not which panel feeds it", question="A1"),
     "circuit_1pa35_amps": dict(value=20, status="assumed", source="two-pole circuit 1PA-3,5; breaker size not on "
-                               + E10 + "; claimed by PR 294 for the LPBF's laser", question="A2"),
-    "xfmr_kva": dict(value=30, status="drawing", source=E10 + " (the atomizer's maker recommended 45 kVA; which one "
-                     "was installed is not recorded)", question="B2"),
-    "xfmr_secondary_volts": dict(value=400, status="drawing", source=E10 + ": 480 V to 400Y/231 V", question="B2"),
-    "xfmr_secondary_ocpd_amps": dict(value=40, status="drawing", source=E10 + ": 60 A disconnect fused at 40 A on "
-                                     "the secondary", question="B3"),
-    "xfmr_primary_breaker_amps": dict(value=40, status="drawing", source=E10 + ": 480 V panel, 40 A breaker, 60 A "
-                                      "disconnect", question="B1"),
+                               + E10 + ". Its Type F receptacle was never installed: the box beside the heat exchanger "
+                               "has a blank cover (" + PH + "). PR 294 has asked for it for the LPBF's laser",
+                               question="A2"),
+    "twistlock_amps": dict(value=30, status="photo", source="a Hubbell 30 A twist-lock under a plate engraved "
+                           "'120/208V 3Ø 5W' in the sink backsplash (" + PH + "); not on " + E10 + "; its panel, "
+                           "breaker and use are not known", question="A7"),
+    "xfmr_kva": dict(value=45, status="photo", source="nameplate: Federal Pacific T48LH40-45, 45 kVA, 480 V delta to "
+                     "400Y/231 V, 4.30 % impedance, 455 lb (" + PH + "). " + E10 + " drew 30 kVA", question="B2"),
+    "xfmr_secondary_volts": dict(value=400, status="photo", source="nameplate: 400Y/231 V; taps from 433 to 504 V on "
+                                 "the 480 V side", question="B2"),
+    "xfmr_secondary_ocpd_amps": dict(value=40, status="photo", source="a Square D VH362 60 A fused disconnect, "
+                                     "'from x former to equipment', with three Bussmann FRS-R-40 (40 A, Class RK5) "
+                                     "(" + PH + "); as " + E10, question="B3"),
+    "xfmr_secondary_switch_amps": dict(value=60, status="photo", source="the VH362 is a 60 A switch, so it takes "
+                                       "fuses up to 60 A if the conductors allow", question="B3"),
+    "xfmr_primary_breaker_amps": dict(value=40, status="drawing", source=E10 + ": a 40 A three-pole breaker, not seen. "
+                                      "The feeder's disconnect, a Square D VHU362 (60 A, 600 V, not fused), is labeled "
+                                      "'1LH-2,4,6 Feeds X-former': panel 1LH, where E1.0 says 1LA (" + PH + ")",
+                                      question="B1"),
+    "xfmr_primary_switch_amps": dict(value=60, status="photo", source="the VHU362 is a 60 A switch", question="B1"),
     "atomizer_amps": dict(value=32, status="maker", source="atomizer nameplate, 400 V three-phase 32 A (LPBF "
                           "cb154-facility.md); about 22 kVA", question="B4"),
-    "atomizer_continuous": dict(value=False, status="assumed", source="estimate: an atomizer run lasts under 3 h, so "
-                                "it is not a continuous load under NEC 100", question="B4"),
-    "xfmr_45kva_secondary_ocpd_amps": dict(value=80, status="assumed", source="estimate: 45 kVA at 400 V is 65 A; "
-                                           "NEC 450.3(B) allows 125 % (81 A); 80 A assumed", question="D2"),
-    "panel_1pa_spare_spaces": dict(value=None, status="unknown", source="not on " + E10, question="A3"),
-    "panel_480_spare_amps": dict(value=None, status="unknown", source="not on " + E10, question="B1"),
+    "atomizer_continuous": dict(value=False, status="assumed", source="estimate: the induction module draws its "
+                                "32 A only while melting, part of a run (a run takes about 6 h of a day in "
+                                "custom-ded/compare/'s twin), so not a continuous load under NEC 100 (3 h or more "
+                                "at its maximum)", question="B4"),
+    "panel_1pa_spare_spaces": dict(value=None, status="unknown", source="not on " + E10 + "; no panel appears in the "
+                                   "videos", question="A3"),
+    "panel_1lh_spare_amps": dict(value=None, status="unknown", source="panel 1LH's rating, load and spare spaces are "
+                                 "not known", question="B1"),
 }
 
 
@@ -150,40 +175,48 @@ def xfmr_fla(kva, volts=None):
     return kva * 1000 / (math.sqrt(3) * (volts or fact("xfmr_secondary_volts")))
 
 
-def secondary_limit(kva, ocpd, atomizer_on):
+def secondary_limit(kva, sec_ocpd, pri_ocpd, atomizer_on):
     """Current (A) per phase a continuous DED load may draw from the transformer's secondary.
 
-    Two limits: the transformer's nameplate current (a continuous rating) less the atomizer's, and the secondary's
-    overcurrent device, which must be at least the non-continuous load plus 125 % of the continuous load
-    (NEC 210.20(A)/215.3). With the atomizer counted as continuous, both loads take the 125 %."""
+    Three limits, each less the atomizer's 32 A when it runs:
+    - the transformer's nameplate current (a continuous rating);
+    - the secondary's fuses, which must carry the non-continuous load plus 125 % of the continuous one
+      (NEC 210.20(A), 215.3);
+    - the primary's breaker in panel 1LH, the same way, referred to the secondary by the 480:400 V ratio. That
+      assumes balanced loading, which is conservative for a load on one phase: a delta primary shares it between two
+      lines.
+    With the atomizer counted as continuous, its current takes the 125 % too."""
     fla = xfmr_fla(kva)
     atom = fact("atomizer_amps") if atomizer_on else 0.0
+    pri_eq = pri_ocpd * 480 / fact("xfmr_secondary_volts")
     by_xfmr = fla - atom
     if fact("atomizer_continuous"):
-        by_ocpd = ocpd / 1.25 - atom
+        by_sec, by_pri = sec_ocpd / 1.25 - atom, pri_eq / 1.25 - atom
     else:
-        by_ocpd = (ocpd - atom) / 1.25
-    return max(0.0, min(by_xfmr, by_ocpd)), dict(xfmr_fla=fla, by_xfmr=by_xfmr, by_ocpd=by_ocpd, kva=kva, ocpd=ocpd,
-                                                 atomizer_on=atomizer_on)
+        by_sec, by_pri = (sec_ocpd - atom) / 1.25, (pri_eq - atom) / 1.25
+    lim = max(0.0, min(by_xfmr, by_sec, by_pri))
+    return lim, dict(xfmr_fla=fla, by_xfmr=by_xfmr, by_sec=by_sec, by_pri=by_pri, pri_eq=pri_eq, kva=kva,
+                     sec_ocpd=sec_ocpd, pri_ocpd=pri_ocpd, atomizer_on=atomizer_on)
 
 
 V1PA = fact("panel_1pa_volts")
+KVA, SEC, PRI = fact("xfmr_kva"), fact("xfmr_secondary_ocpd_amps"), fact("xfmr_primary_breaker_amps")
 LIM = {
-    "c30": secondary_limit(fact("xfmr_kva"), fact("xfmr_secondary_ocpd_amps"), atomizer_on=True),
-    "c30f60": secondary_limit(fact("xfmr_kva"), 60, atomizer_on=True),
-    "c30i": secondary_limit(fact("xfmr_kva"), fact("xfmr_secondary_ocpd_amps"), atomizer_on=False),
-    "c30if60": secondary_limit(fact("xfmr_kva"), 60, atomizer_on=False),
-    "c45": secondary_limit(45, fact("xfmr_45kva_secondary_ocpd_amps"), atomizer_on=True),
+    "c40": secondary_limit(KVA, SEC, PRI, atomizer_on=True),      # as found
+    "c40i": secondary_limit(KVA, SEC, PRI, atomizer_on=False),    # as found, never both at once
+    "c60": secondary_limit(KVA, 60, PRI, atomizer_on=True),       # secondary fuses raised to 60 A only
+    "c60p60": secondary_limit(KVA, 60, 60, atomizer_on=True),     # secondary fuses and primary breaker at 60 A
+    "c80p70": secondary_limit(KVA, 80, 70, atomizer_on=True),     # the transformer's full rating
 }
 
 
 def _lim_note(key):
     lim, p = LIM[key]
-    xf = (f"transformer {p['xfmr_fla']:.1f} A per phase, less the atomizer's {fact('atomizer_amps')} A: "
-          f"{p['by_xfmr']:.1f} A" if p["atomizer_on"] else
-          f"transformer {p['xfmr_fla']:.1f} A per phase with the atomizer off")
-    return (f"{xf}; the secondary's {p['ocpd']:.0f} A fuse or breaker at 125 % of a continuous load: "
-            f"{p['by_ocpd']:.1f} A; so {lim:.1f} A per phase at 231 V")
+    atom = f", less the atomizer's {fact('atomizer_amps')} A" if p["atomizer_on"] else " with the atomizer off"
+    return (f"per phase at 231 V{atom}: transformer {p['xfmr_fla']:.1f} A -> {p['by_xfmr']:.1f} A; the secondary's "
+            f"{p['sec_ocpd']:.0f} A fuses at 125 % of a continuous load -> {p['by_sec']:.1f} A; the primary's "
+            f"{p['pri_ocpd']:.0f} A breaker ({p['pri_eq']:.0f} A referred to the secondary) -> {p['by_pri']:.1f} A; "
+            f"so {lim:.1f} A")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -201,23 +234,30 @@ SCEN = [
          note="needs breaker space and capacity in panel 1PA (Facilities question A3)"),
     dict(key="b40", label=f"(b') new {V1PA} V 40 A two-pole circuit", v=V1PA, breaker=40, kind="1ph",
          note="#8 Cu, 2-pole 40 A breaker, lockable disconnect (custom-ded/day0/out/routes.md)"),
-    dict(key="b3ph", label="(b'') new 208Y/120 V three-phase 30 A circuit", v=V1PA, breaker=30, kind="3ph_ll",
-         note="laser on L1-L2, heater on L2-L3, the rest on L3-L1"),
-    dict(key="c30", label="(c) atomizer's 30 kVA transformer as drawn (40 A fuses), atomizer at full power", v=231,
-         per_phase_a=LIM["c30"][0], kind="3ph_ln",
-         note="400Y/231 V; laser on phase A, heater on B, rest on C; " + _lim_note("c30")),
-    dict(key="c30f60", label="(c60) the same, with the secondary's fuses raised to 60 A", v=231,
-         per_phase_a=LIM["c30f60"][0], kind="3ph_ln",
-         note="if the secondary conductors allow 60 A (Facilities question B3); " + _lim_note("c30f60")),
-    dict(key="c30i", label="(c') the 30 kVA transformer as drawn, DED and atomizer interlocked never to run together",
-         v=231, per_phase_a=LIM["c30i"][0], kind="3ph_ln",
+    dict(key="b60", label=f"(b'60) new {V1PA} V 60 A two-pole circuit", v=V1PA, breaker=60, kind="1ph",
+         note="#6 Cu; what a 1.5 kW laser needs on 208 V single-phase (decision 3)"),
+    dict(key="b3ph", label=f"(b'') a 208Y/120 V three-phase {fact('twistlock_amps')} A circuit: the twist-lock "
+                           "already in the sink backsplash if it is free, or a new one", v=V1PA,
+         breaker=fact("twistlock_amps"), kind="3ph_ll",
+         note="laser on L1-L2, heater on L2-L3, the rest on L3-L1; the twist-lock's panel and breaker are not known "
+              "(Facilities question A7)"),
+    dict(key="c40", label="(c) the 45 kVA transformer as found (40 A primary breaker, 40 A secondary fuses), "
+                          "atomizer at full power", v=231, per_phase_a=LIM["c40"][0], kind="3ph_ln",
+         note="laser on phase A, heater on B, rest on C; " + _lim_note("c40")),
+    dict(key="c40i", label="(c') the 45 kVA transformer as found, DED and atomizer interlocked never to run together",
+         v=231, per_phase_a=LIM["c40i"][0], kind="3ph_ln",
          note="one receptacle and two plugs, a double-throw switch, or a panel with key-interlocked breakers "
-              "(custom-ded/day0/out/routes.md); " + _lim_note("c30i")),
-    dict(key="c30if60", label="(c'60) the same, interlocked, with the secondary's fuses raised to 60 A", v=231,
-         per_phase_a=LIM["c30if60"][0], kind="3ph_ln", note=_lim_note("c30if60")),
-    dict(key="c45", label="(c'') a 45 kVA transformer (the atomizer maker's recommendation) and a panel, both running",
-         v=231, per_phase_a=LIM["c45"][0], kind="3ph_ln",
-         note="80 A secondary protection assumed (Facilities question D2); " + _lim_note("c45")),
+              "(custom-ded/day0/out/routes.md); " + _lim_note("c40i")),
+    dict(key="c60", label="(c60) both running: a panel on the secondary, its fuses raised to 60 A, the primary breaker "
+                          "left at 40 A", v=231, per_phase_a=LIM["c60"][0], kind="3ph_ln",
+         note="if the secondary conductors allow 60 A (question B3); " + _lim_note("c60")),
+    dict(key="c60p60", label="(c'') both running: a panel on the secondary, its fuses and the primary breaker raised "
+                             "to 60 A", v=231, per_phase_a=LIM["c60p60"][0], kind="3ph_ln",
+         note="no new transformer; both 60 A disconnects stay; if the primary and secondary conductors allow 60 A "
+              "(questions B1, B3); " + _lim_note("c60p60")),
+    dict(key="c80p70", label="(c''80) both running at the transformer's full rating: 80 A secondary, 70 A primary",
+         v=231, per_phase_a=LIM["c80p70"][0], kind="3ph_ln",
+         note="both 60 A disconnects replaced with 100 A ones and larger conductors; " + _lim_note("c80p70")),
 ]
 
 
@@ -293,6 +333,7 @@ def run():
                                  fits="yes" if r["fits"] else "no"))
     big = {s["key"]: dict(strict=largest_laser(s, "strict"), managed=largest_laser(s, "managed"),
                           managed_ipg=largest_laser(s, "managed", WALL_PER_W_IPG),
+                          strict_raycus=largest_laser(s, "strict", WALL_PER_W_RAYCUS),
                           draw_strict=largest_draw(s, "strict"), draw_managed=largest_draw(s, "managed"))
            for s in SCEN}
 
@@ -327,8 +368,8 @@ def run():
              f"substrate; warm-up from 25 C on {HEATER['installed_w']} W takes **{WARMUP_MIN:.0f} min**.\n")
     L.append("## 2. Which laser fits which scenario\n")
     L.append("| Scenario | Limit | Laser wall draw that fits, strict / managed | Largest laser that fits, strict | "
-             "Largest, managed | Largest, managed, IPG-class efficiency | Note |")
-    L.append("|---|---|---|---|---|---|---|")
+             "Largest, managed | Largest, managed, IPG-class efficiency | Largest, strict, Raycus-class | Note |")
+    L.append("|---|---|---|---|---|---|---|---|")
     for s in SCEN:
         lim = (f"{s['breaker'] * 0.8:.0f} A at {s['v']} V" if s["kind"] != "3ph_ln" else
                f"{s['per_phase_a']:.1f} A per phase at {s['v']} V")
@@ -337,19 +378,24 @@ def run():
         b = big[s["key"]]
         f = lambda w: f"{w:,} W" if w else "none"
         L.append(f"| {s['label']} | {lim} | {b['draw_strict'] / 1000:.2f} / {b['draw_managed'] / 1000:.2f} kW | "
-                 f"{f(b['strict'])} | {f(b['managed'])} | {f(b['managed_ipg'])} | {s['note']} |")
+                 f"{f(b['strict'])} | {f(b['managed'])} | {f(b['managed_ipg'])} | {f(b['strict_raycus'])} | "
+                 f"{s['note']} |")
     L.append("")
     L.append(f"Largest laser = rated power P whose wall draw {WALL_PER_W:.1f} x P (JPT's water-cooled rack family: "
              f"1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses "
-             f"{WALL_PER_W_IPG} x P (estimate from IPG's '>40 %').\n")
-    L.append("**Voltage.** A nominal 208 V is inside IPG's 200-240 VAC and JPT's 220 VAC +/-10 % (198-242 V, if "
-             "that is JPT's tolerance: estimate), but only 0.5 % above the bottom of Raycus's 230 VAC +/-10 % "
-             "(207-253 V; Raycus guide section 2.6). And ANSI C84.1 lets a 208Y/120 V system deliver as little as "
-             "187 V at the equipment (Range A utilization voltage, as PacifiCorp's standard 1C.2.1 reproduces it: "
+             f"{WALL_PER_W_IPG} x P (estimate from IPG's '>40 %'), and the Raycus column {WALL_PER_W_RAYCUS} x P (the "
+             "RFL-C1000's user guide: 4,000 W at 1 kW).\n")
+    L.append("**Voltage.** A nominal 208 V is inside IPG's 200-240 VAC, JPT's 220 VAC +/-10 % (198-242 V, if that "
+             "is JPT's tolerance: estimate) and the Raycus RFL-C1000's 220 V +/-10 % (198-242 V; its user guide, "
+             "Tables 3 and 5), but only 0.5 % above the floor of the older RFL-C750's 230 VAC +/-10 % (207-253 V; "
+             "its guide, section 2.6). And ANSI C84.1 lets a 208Y/120 V system deliver as little as 187 V at the "
+             "equipment (Range A utilization voltage, as PacifiCorp's standard 1C.2.1 reproduces it: "
              "https://www.pacificpower.net/content/dam/pcorp/documents/en/pp-rmp/power-quality-standards/1C_2_1_PF.pdf), "
-             "below all three makers' floors. So any laser on a 208 V circuit should get a buck-boost transformer "
-             "(BOM C08; custom-ded/day0/out/routes.md checks the ranges), or a 231 V supply (scenarios c). The atomizer "
-             "transformer's 231 V line-to-neutral suits all three makers.\n")
+             "below every maker's floor. So a laser on a 208 V circuit should get a buck-boost transformer (BOM C08) "
+             "unless a reading at the panel shows the voltage holds above the laser's floor (Facilities question A6; "
+             "custom-ded/day0/out/routes.md checks the ranges), or a 231 V supply (scenarios c). The transformer's "
+             "231 V line-to-neutral suits every maker, and its taps (433-504 V on the 480 V side, about 2.5 % apart, on the "
+             "nameplate) can trim it if the building's 480 V runs high.\n")
     L.append("## 3. Each laser in each scenario (worst conductor current against its limit)\n")
     hdr = "| Laser | " + " | ".join(s["key"] for s in SCEN) + " |"
     L.append("Columns: " + "; ".join(f"**{s['key']}** = {s['label']}" for s in SCEN) + ".\n")
@@ -387,30 +433,40 @@ def run():
         L.append(f"| `{k}` | {val} | {v['status']} | {v['source']} | {v['question']} |")
     L.append("")
     L.append("**How the transformer scenarios are limited.** A DED load on the atomizer transformer's secondary must "
-             "stay within two limits on each phase: the transformer's nameplate current (a continuous rating) less "
-             "the atomizer's 32 A when it runs, and the secondary's fuse, which must carry the non-continuous load "
-             "plus 125 % of the continuous one (NEC 210.20(A), 215.3). Sheet E1.0 fuses the 30 kVA secondary at "
-             "40 A, below the transformer's 43.3 A, so **the fuses, not the transformer, set (c) and (c')**:\n")
-    for key in ("c30", "c30f60", "c30i", "c30if60", "c45"):
-        s = next(x for x in SCEN if x["key"] == key)
-        L.append(f"- {s['label']}: {_lim_note(key)}.")
+             "stay within three limits on each phase: the transformer's nameplate current (a continuous rating), the "
+             "secondary's fuses and the primary's breaker, each less the atomizer's 32 A when it runs. A fuse or "
+             "breaker must carry the non-continuous load plus 125 % of the continuous one (NEC 210.20(A), 215.3). "
+             f"The transformer is {KVA} kVA ({xfmr_fla(KVA):.1f} A per phase), but the 40 A secondary fuses and the "
+             "40 A primary breaker hold it to less than that, so **the fuses set (c) and (c'), and raising them (with "
+             "the primary breaker) is all that (c'') needs: no new transformer**:\n")
+    for key in ("c40", "c40i", "c60", "c60p60", "c80p70"):
+        s_ = next(x for x in SCEN if x["key"] == key)
+        L.append(f"- {s_['label']}: {_lim_note(key)}.")
     L.append("")
     L.append("## 6. What changed on 2026-12-17 (issue 512)\n")
-    L.append("PR 471's version applied 80 % to the transformer's spare kVA and ignored the 40 A secondary fuses on "
-             "sheet E1.0. Rederived from the facts in section 5:\n")
+    L.append("PR 471's version took sheet E1.0's 30 kVA, applied 80 % to the transformer's spare kVA and left out the "
+             "40 A secondary fuses. Since then: (1) the fuses are on the drawing and in the photos (Bussmann FRS-R-40), "
+             "and (2) **the transformer's nameplate reads 45 kVA** (Federal Pacific T48LH40-45, " + PHOTO + "): the "
+             "45 kVA the atomizer's maker recommended is what was installed. Rederived from the facts in section 5:\n")
     L.append("| Scenario | PR 471 (2026-12-16) | Now | Why |")
     L.append("|---|---|---|---|")
-    L.append(f"| (c) 30 kVA, atomizer running | 11.0 A per phase; 800 W | {LIM['c30'][0]:.1f} A per phase; "
-             f"{big['c30']['strict'] or 'none'} | the 40 A fuses leave {LIM['c30'][0]:.1f} A for a continuous load "
-             "after the atomizer's 32 A; with 60 A fuses it is the old 800 W (new row c60) |")
-    L.append(f"| (c') 30 kVA, interlocked | 34.6 A per phase; 2,500 W | {LIM['c30i'][0]:.1f} A per phase; "
-             f"{big['c30i']['strict']:,} W | 80 % of the 40 A fuses; with 60 A fuses the transformer's 43.3 A "
-             f"(new row c'60: {big['c30if60']['strict']:,} W) |")
-    L.append(f"| (c'') 45 kVA, both running | 26.6 A per phase; 1,900 W | {LIM['c45'][0]:.1f} A per phase; "
-             f"{big['c45']['strict']:,} W | the transformer's 65 A less the atomizer's 32 A, both continuous ratings; "
-             "the 80 % rule applies to the fuse or breaker (80 A assumed), not to the transformer |")
+    L.append(f"| (c) atomizer running, as found | 30 kVA: 11.0 A per phase; 800 W | {LIM['c40'][0]:.1f} A per phase; "
+             f"{big['c40']['strict'] or 'none'} | the 40 A fuses leave {LIM['c40'][0]:.1f} A for a continuous load "
+             "after the atomizer's 32 A |")
+    L.append(f"| (c') interlocked, as found | 30 kVA: 34.6 A per phase; 2,500 W | {LIM['c40i'][0]:.1f} A per phase; "
+             f"{big['c40i']['strict']:,} W | 80 % of the 40 A fuses |")
+    L.append(f"| (c'') both running | a new 45 kVA transformer and a panel: 26.6 A per phase; 1,900 W | the installed "
+             f"45 kVA, a panel, 60 A secondary fuses and a 60 A primary breaker: {LIM['c60p60'][0]:.1f} A per phase; "
+             f"{big['c60p60']['strict']:,} W | no transformer to buy; the 60 A fuses set it. At the transformer's full "
+             f"rating (row c''80): {LIM['c80p70'][0]:.1f} A, {big['c80p70']['strict']:,} W |")
+    L.append(f"| (b'') a 208Y/120 V three-phase 30 A circuit | new: 1,200 W | the same, and **one may already exist**: "
+             f"the 30 A twist-lock in the sink backsplash; {big['b3ph']['strict']:,} W strict | if its circuit is free "
+             "(question A7) |")
+    L.append("| Lasers | JPT and IPG at 1 kW | adds the BOM's Raycus RFL-C1000 at 4,000 W from its user guide: on (b') "
+             f"it fits only with the heater managed ({check(next(x for x in SCEN if x['key'] == 'b40'), next(la for la in LASERS if la['key'] == 'L1000r'), 'managed')['worst_a']:.1f} of 32 A) | "
+             "the 1 kW Raycus draws a third more than JPT's 1 kW |")
     L.append("")
-    L.append("README.md, decisions.md (2), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and "
+    L.append("README.md, decisions.md (2, 3), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and "
              "compare/twin.py still quote the PR 471 numbers; they are outside issue 512's files, so the session "
              "that merges the children should update them.\n")
     (OUT / "power-budget.md").write_text("\n".join(L) + "\n")
