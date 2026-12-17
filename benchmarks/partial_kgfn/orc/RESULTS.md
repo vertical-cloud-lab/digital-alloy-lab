@@ -1079,13 +1079,32 @@ sha256 and its last step and cost. It was written on the runner, since ORC refus
 For 11 of these seeds, `pk_lpbf/provenance/step3_pkgfn_a_long_seed{S}.json` is the record of an
 earlier try (16440246, killed for memory), whose log the later tries overwrote.
 
-**The reruns.** A run writes its records (the inputs it chose) only when it ends, and its log
-keeps only each step's group, cost and regrets, so a died run can't pick up where its log stops.
-16494002 reruns the 23 seeds from the start, with the same snapshot (`dca04b5`) and settings, 64
-GB and a 58 h cap. It writes to a folder under `/nobackup`, since home still refused writes. It
-started at 22:36 UTC on Dec 17 and should finish 25 to 32 h later. Each rerun is deterministic,
-so it repeats its died log step for step before going on, which checks it. To bring them in,
-fetch them and rerun the analysis, which puts each finished rerun in place of its seed's log:
+**The reruns.** A run writes its records (the inputs it chose) only when it ends, so the died
+runs' choices went with them; their logs keep each step's group, knowledge gradient per unit
+cost, cost and regrets. The 23 seeds run again twice, in a folder under `/nobackup`, since home
+still refused writes:
+
+- **From the start**, 16494002: the same snapshot (`dca04b5`) and settings, 64 GB and a 58 h cap.
+  It started at 22:36 UTC on Dec 17 and should finish 25 to 32 h later.
+- **Resumed from the died logs**, 16494800 (tag `_long3`, at `f7dbcc5b`, 64 GB and the long
+  array's 48 h cap): started at 23:20 UTC. Each run repeats its died log's steps, then carries on
+  (`pkgfn_lpbf.py`'s `replay_log`, `step3 --replay-log`). Every step is a deterministic function
+  of the seed and the steps before it, and the replay is the only change since `dca04b5` to the
+  code the runs use. A repeated step computes the knowledge gradient of the logged group only
+  (the groups before it still draw their candidates, which keeps the generator in step). It must
+  give the logged group and cost, the logged knowledge gradient per unit cost to within 1% and
+  both regrets to within 1.5e-4, or the run stops. A check job (16494676) cut seed 0's log to 5
+  steps (and a sixth line cut short, as a dying process leaves one) and ran 8 steps. All 8, the 5
+  repeated and the 3 searched after them, matched seed 0's finished run in every field of the
+  history (group, parent, inputs, knowledge gradient, cost, both regrets, the refined
+  recommendation), and so did all 120 records. Repeated steps took 2 to 4 s of acquisition
+  against 32 to 43 s logged. So a died log's 280 to 380 steps should take about 5 h (their NUTS
+  refits, 2.4 h, are repeated in full), and the remaining 0 to 7.5 full evaluations up to 11 h
+  more, about 15 h sooner than the runs from the start.
+
+The analysis puts each finished resumed run, or failing that the run from the start, in place of
+its seed's log, and `summary.json`'s `reruns_match_died_logs` checks both against the died logs
+step for step, and against each other. To bring them in, fetch them and rerun the analysis:
 
 ```bash
 RUN_REMOTE='/nobackup/autodelete/usr/$USER/dal_hpc/runs/468-50122072171' \

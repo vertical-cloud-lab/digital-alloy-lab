@@ -77,13 +77,15 @@ if [ "$UNSCRUB_HERE" -eq 1 ]; then
 fi
 
 mkdir -p "$DEST"
+# --no-links: symbolic links are left out (the replay check's out/replay_test links the session's
+# initial fits and optimum.json, which are copies of committed files; the stream hashes files only)
 for item in "$TMP/x/out/"*/; do
     name="$(basename "$item")"
     case "$name" in
-    slurm) rsync -a "$item" "$DEST/slurm/" ;;
+    slurm) rsync -a --no-links "$item" "$DEST/slurm/" ;;
     pk_lpbf|pk_smoke|pk_probe|manu_repro)
-        rsync -a --exclude='init/seed*.json' --exclude='optimum.json' "$item" "$DEST/$name/" ;;
-    *) rsync -a "$item" "$DEST/$name/" ;;
+        rsync -a --no-links --exclude='init/seed*.json' --exclude='optimum.json' "$item" "$DEST/$name/" ;;
+    *) rsync -a --no-links "$item" "$DEST/$name/" ;;
     esac
 done
 find "$DEST" -type d -empty -delete
