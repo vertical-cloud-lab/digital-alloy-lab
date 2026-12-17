@@ -687,66 +687,23 @@ def lower_parts():
     return parts
 
 
+def _load_enclosure():
+    """The enclosure subsystem's real parts (issue 520): enclosure/enclosure_parts.py, loaded by path."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cuded_enclosure", HERE / "enclosure" / "enclosure_parts.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+ENC = _load_enclosure()
+CHANGES += ENC.CHANGES
+
+
 def enclosure_parts():
     W, Dp, t = V("frame_w"), V("frame_d"), V("tube")
-    x0, x1, y0, y1, z0, z1 = V("ch_x0"), V("ch_x1"), V("ch_y0"), V("ch_y1"), V("ch_z0"), V("ch_z1")
-    wt = V("wall_t")
-    hx = V("head_x")
-    parts = []
-    parts.append(Part("Chamber left wall (3 mm)", "encl", COL["encl"], 7, box(x0 - wt, x0, y0 - wt, y1 + wt, z0, z1),
-                      material="steel", grade="M", src="design M2"))
-    rw = box(x1, x1 + wt, y0 - wt, y1 + wt, z0, z1).cut(cyl((x1 - 5, 600, 1400), (1, 0, 0), 17, 20))
-    parts.append(Part("Chamber right wall (3 mm)", "encl", COL["encl"], 7, rw, material="steel", grade="M",
-                      src="design M2"))
-    bw = box(x0, x1, y1, y1 + wt, z0, z1).cut(cyl((300, y1 - 5, 1150), (0, 1, 0), 4, 20))
-    parts.append(Part("Chamber back wall (3 mm)", "encl", COL["encl"], 7, bw, material="steel", grade="M",
-                      src="design M2"))
-    ox0, ox1 = hx - V("door_w") / 2, hx + V("door_w") / 2
-    oz0 = (z0 + z1) / 2 - V("door_h") / 2
-    oz1 = oz0 + V("door_h")
-    fp = box(x0, x1, y0 - wt, y0, z0, z1).cut(box(ox0, ox1, y0 - 10, y0 + 10, oz0, oz1))
-    parts.append(Part("Chamber front plate with door opening", "encl", COL["encl"], 7, fp, material="steel",
-                      grade="M", src="design (opening 750 x 500)"))
-    # door: 3 mm skin + 25 x 25 tube frame, overlapping the opening by 25 mm; hinge on the left
-    dx0, dx1, dz0, dz1 = ox0 - 25, ox1 + 25, oz0 - 25, oz1 + 25
-    dy0, dy1 = y0 - wt - 28, y0 - wt - 0.5
-    wx0, wx1 = hx - 150, hx + 150
-    wz0 = oz1 - 20 - 200
-    door = box(dx0, dx1, dy0, dy0 + 3, dz0, dz1)
-    door = door.fuse(box(dx0, dx1, dy0 + 3, dy1, dz0, dz0 + 25)).fuse(box(dx0, dx1, dy0 + 3, dy1, dz1 - 25, dz1))
-    door = door.fuse(box(dx0, dx0 + 25, dy0 + 3, dy1, dz0, dz1)).fuse(box(dx1 - 25, dx1, dy0 + 3, dy1, dz0, dz1))
-    door = door.cut(box(wx0, wx1, dy0 - 5, dy1 + 5, wz0, wz0 + 200))
-    gp = [(hx - 210, oz0 + 128), (hx + 210, oz0 + 128)]
-    for gx, gz in gp:
-        door = door.cut(cyl((gx, dy0 - 5, gz), (0, 1, 0), 100, 40))
-    parts.append(Part("Front door (3 mm skin, 25 x 25 frame)", "encl", "#aab3bb", 7, door, group="door",
-                      material="steel", grade="M", src="design M2"))
-    wf = box(wx0 - 20, wx1 + 20, dy0 - 8, dy0, wz0 - 20, wz0 + 220).cut(box(wx0, wx1, dy0 - 10, dy0 + 1, wz0, wz0 + 200))
-    parts.append(Part("Laser-safety window frame", "encl", "#555555", 7, wf, group="door", material="steel",
-                      grade="D", src="design P9"))
-    parts.append(Part("Laser-safety window 300 x 200 x 6 (1070 nm, OD 7+)", "encl", COL["window"], 7,
-                      box(wx0, wx1, dy0 + 1, dy0 + 7, wz0, wz0 + 200), group="door", material="pc", grade="D",
-                      src="design P9"))
-    gps = []
-    for gx, gz in gp:
-        gps.append(cyl((gx, dy0 - 40, gz), (0, 1, 0), 130, 40).cut(cyl((gx, dy0 - 45, gz), (0, 1, 0), 100, 50)))
-        gps.append(cyl((gx, dy0, gz), (0, 1, 0), 100, 28).cut(cyl((gx, dy0 - 1, gz), (0, 1, 0), 95, 30)))
-    parts.append(Part("Glove ports 8 in. (2)", "encl", "#333333", 7, fuse(*gps), group="door", mass=2.0,
-                      grade="D", src="design P10 (flange Ø260 x 40)"))
-    hinges = [box(dx0 - 12, dx0, dy0 - 4, y0 - wt, hz, hz + 80) for hz in (dz0 + 60, dz1 - 140)]
-    parts.append(Part("Door hinges (2)", "encl", "#444444", 7, fuse(*hinges), mass=0.6, grade="D", src="estimate"))
-    sw = [box(dx1 + 5, dx1 + 35, y0 - wt - 30, y0 - wt, sz, sz + 95) for sz in (dz0 + 80, dz1 - 175)]
-    parts.append(Part("Door interlock switches (2, Omron D4NS class)", "encl", "#f1c40f", 7, fuse(*sw),
-                      mass=0.2, grade="B", src="omron (30 x 30 x 95 class), position estimate"))
-    lights = [box(200, 800, y0 + 10, y0 + 30, z1 - 25, z1 - 10)]
-    parts.append(Part("LED light bar", "encl", COL["light"], 7, fuse(*lights), mass=0.4, grade="D", src="estimate"))
-    pl = [box(100, 370, y1 - 30, y1, z0 + 10, z0 + 110), box(630, 900, y1 - 30, y1, z0 + 10, z0 + 110)]
-    parts.append(Part("Ar diffuser plenums (2)", "encl", "#8fa3b0", 7, fuse(*pl), material="ss", grade="M",
-                      src="design M6 (split, CHANGES 2)"))
-    parts.append(Part("Exhaust port 1 in. (right wall, high)", "encl", "#777777", 7,
-                      cyl((x1 - 35, 600, 1400), (1, 0, 0), 17, 38), mass=0.2, grade="D", src="design"))
-    parts.append(Part("O2 sample port", "encl", "#777777", 7, cyl((300, y1 - 25, 1150), (0, 1, 0), 6, 25), mass=0.05,
-                      grade="D", src="design P16"))
+    # chamber shell, door and everything on it, diffuser, ports and light: enclosure/enclosure_parts.py (issue 520)
+    parts = ENC.chamber_parts(sys.modules[__name__])
     # lower-bay skins (1.5 mm) and front doors
     skins = [box(0, 1.5, t, Dp - t, 90, V("lb_top")), box(W - 1.5, W, t, Dp - t, 90, V("lb_top")),
              box(t, W - t, Dp - 1.5, Dp, 90, V("lb_top"))]
@@ -773,7 +730,7 @@ def machine_parts(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
     ps = _machine_parts_base(x, y, z, state, with_wall)
     if VARIANT == "rack":
         ps = rack_variant(ps, z, state)
-    return ps
+    return ENC.swap(sys.modules[__name__], ps, state)   # the exhaust train and O2 analyzer (issue 520)
 
 
 def _machine_parts_base(x=0.0, y=0.0, z=0.0, state=7, with_wall=True):
@@ -1282,8 +1239,8 @@ def export(outdir=OUT):
             "bellows": "scale along Z between its lower flange (fixed) and the clamp plate (moves with z)",
             "flexz": "re-shaped with z: use flex[] meshes at z = 0, 100, 200",
             "flexy": "bellows covers on the Y screw (stretch with dy)", "flexxy": "bellows covers on the X screw",
-            "door": "rotate about the hinge axis X = %.0f, Y = %.0f (vertical), 0-100 degrees outward" % (
-                V("head_x") - V("door_w") / 2 - 25, V("ch_y0") - V("wall_t") - 14),
+            "door": "rotate about the hinge axis X = %.1f, Y = %.1f (vertical), 0-%d degrees outward" % (
+                *ENC.door_hinge(sys.modules[__name__]), ENC.DOOR_OPEN_DEG),
         },
         "home_pose": {"x": HOME[0], "y": HOME[1], "z": HOME[2],
                       "note": "z = 0 is the lowest head position (tip 12 mm over the substrate); the STLs are at "
