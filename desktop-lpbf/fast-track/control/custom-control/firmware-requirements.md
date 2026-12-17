@@ -15,6 +15,10 @@ is that every row has a test that passes before that path's first light.
 - it turns off all laser signals on `stop_execution` or on /STOP held low for 10 µs
   ([RTC4 manual p. 13](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=13)).
 
+The nearest published precedent for issue 549's controller is DTU's open XY2-100 controller, a Teensy 3.6 using
+DMA that enables the laser as each position word goes out ([Andersen 2022](https://utw10945.utweb.utexas.edu/sites/default/files/2022/A%20Unified%20System%20Controller%20for%20Open-Source%20Powder.pdf)). Its paper doesn't
+mention a watchdog, an interlock or what the gate does when the stream stops. Those are ours to add.
+
 Protocol v1 copies the RTC4's model: the host loads a whole layer as a list, the controller checks its CRC, then runs it
 from its own memory on a 10 µs clock. Its §5 covers a stalled stream well. A hardware one-shot fed by SYNC drops the
 gate 30 µs after frames stop, and a pull-down holds the gate off through a reset. What v1 doesn't yet check is **what
