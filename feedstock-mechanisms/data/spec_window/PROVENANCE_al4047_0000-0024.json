@@ -1,0 +1,151 @@
+{
+ "job_id": "local",
+ "array_task": null,
+ "node_type": "x86_64",
+ "utc_start": "2026-12-15T19:50:03Z",
+ "utc_end": "2026-12-15T19:52:12Z",
+ "commit": "f47c1036e68aa321933959c4d6c81fba6c10fd4d",
+ "worktree_dirty": true,
+ "command": "spec_window_scheil.py run --alloy al4047 --n 24 --start 0 --stop 24 --workers 4",
+ "alloy": "al4047",
+ "n": 24,
+ "start": 0,
+ "stop": 24,
+ "seed": 456,
+ "python": "3.14.4",
+ "packages": {
+  "pycalphad": "0.12.0",
+  "scheil": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "inputs": [
+  {
+   "file": "mc_al_v2.032.pycalphad.tdb",
+   "sha256": "54624a7b064106333d541d2a5e81d972d8a83a549f6ecee8ead2aa66900d6d20"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "al4047_0000.json",
+   "bytes": 877,
+   "sha256": "58dbbf6020ab91e755df9ee14b166d513809be43d8fbee9c245de7b820436f26"
+  },
+  {
+   "file": "al4047_0001.json",
+   "bytes": 876,
+   "sha256": "c63d1188050f1951d02cc4bb1bf7372674b55e4702b477b4f9808279739943db"
+  },
+  {
+   "file": "al4047_0002.json",
+   "bytes": 875,
+   "sha256": "60e7518a3e334ff4ac79f6ddcaa9eb7e2ab87ff31164c90626a00c80428530bc"
+  },
+  {
+   "file": "al4047_0003.json",
+   "bytes": 879,
+   "sha256": "660ea215bb62ca687537ac92d20aa4310ee5f9f3d4675eb4c429b0207d11c29f"
+  },
+  {
+   "file": "al4047_0004.json",
+   "bytes": 881,
+   "sha256": "7f7321caa4da956f062a9a7fd7062dc7d65f9d0b619899b7d0aabb5e7ffc5580"
+  },
+  {
+   "file": "al4047_0005.json",
+   "bytes": 881,
+   "sha256": "e43233cf04bdc80e40a7818d66c8a4fe5a1d11f19cbdd42622c5e9d90f1ca005"
+  },
+  {
+   "file": "al4047_0006.json",
+   "bytes": 874,
+   "sha256": "a065063fe152e3fcf08d454b24128e4fd180bd6e555a4f49301d3f494ac5f5bd"
+  },
+  {
+   "file": "al4047_0007.json",
+   "bytes": 872,
+   "sha256": "af88bfdde573f4e177c67d8f593f11e116cfb0d84f780310ee45f22e2675dd48"
+  },
+  {
+   "file": "al4047_0008.json",
+   "bytes": 875,
+   "sha256": "f542fdf9419e2083a4a4501a5da8b7a3d51738d53c57b7eb1c54abdf7dc5e2a7"
+  },
+  {
+   "file": "al4047_0009.json",
+   "bytes": 876,
+   "sha256": "9f12fc8e249bb5260f660b2b97672307df79def02f55ec0a1b8323284dddd160"
+  },
+  {
+   "file": "al4047_0010.json",
+   "bytes": 877,
+   "sha256": "bd203c51bc7ff00264c5246e734ff1005a2ede58b62cddbe8a372f5b0a896787"
+  },
+  {
+   "file": "al4047_0011.json",
+   "bytes": 878,
+   "sha256": "7f6e3b782a0f01f60084748ffbff7ce5eb2d5da1bcb7129dfb141d8a973dbc57"
+  },
+  {
+   "file": "al4047_0012.json",
+   "bytes": 874,
+   "sha256": "d6362e1b12aaecba61a748316b1fee4840d2e0491bcb48fae8bc6f8fc36f0e09"
+  },
+  {
+   "file": "al4047_0013.json",
+   "bytes": 878,
+   "sha256": "9b8e9f4dcdca4c10f2d1ae6f1447f3a3e98ceadfcdef5138e88761d86e6e4d96"
+  },
+  {
+   "file": "al4047_0014.json",
+   "bytes": 876,
+   "sha256": "59ab37c89efe64d11a761e6a65479c39a0b7f68f2ec9d396918e22f33306dfbc"
+  },
+  {
+   "file": "al4047_0015.json",
+   "bytes": 879,
+   "sha256": "559f529c426a8152adac83b06d93e20647cb3fd591324e93c919003993b98fb6"
+  },
+  {
+   "file": "al4047_0016.json",
+   "bytes": 874,
+   "sha256": "496cdb0b4e2f3f930a7898866b6fc484e22de9cb241c1f7dafb7186e56a006cf"
+  },
+  {
+   "file": "al4047_0017.json",
+   "bytes": 876,
+   "sha256": "f2afe50c21081f1476aec77354fbd067bd4bc0caba40d450e44a80bbc5c7ca96"
+  },
+  {
+   "file": "al4047_0018.json",
+   "bytes": 878,
+   "sha256": "0193f1bae81e39ffb44b7772149742c8a55885a55964d9ced83416b29e9ec5b1"
+  },
+  {
+   "file": "al4047_0019.json",
+   "bytes": 877,
+   "sha256": "632e3c91d07a3d8548a69b9f553b99e4e2fdb9941a9158225f69686073c0f179"
+  },
+  {
+   "file": "al4047_0020.json",
+   "bytes": 877,
+   "sha256": "13044e90103496c61a218f998ddea94e4cabf71992c96b4092c267caf05c939f"
+  },
+  {
+   "file": "al4047_0021.json",
+   "bytes": 875,
+   "sha256": "e80374b17a67959e0bbc9e0ee8eb5670ab9042031001660b088590f3db056082"
+  },
+  {
+   "file": "al4047_0022.json",
+   "bytes": 880,
+   "sha256": "47bddaa75c4287e249845757fef51898e936122a8116ced7953d5ef4f286b767"
+  },
+  {
+   "file": "al4047_0023.json",
+   "bytes": 877,
+   "sha256": "c6da970d8798e07b2a1183f09eb001e39f9fe76100f00e644c4b05a43b61dea4"
+  }
+ ]
+}

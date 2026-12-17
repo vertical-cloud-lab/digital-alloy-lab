@@ -21,6 +21,8 @@ python scripts/lpbf_slack.py recent --limit 30           # what's already there 
 python scripts/lpbf_slack.py recent --thread <ts>        # replies to one post
 python scripts/lpbf_slack.py post --file msg.md --skip-if-posted https://youtu.be/<id> --dry-run
 python scripts/lpbf_slack.py post --file msg.md --skip-if-posted https://youtu.be/<id>
+python scripts/lpbf_slack.py post --file msg.md --thread <ts> --broadcast   # reply, also shown in channel
+python scripts/lpbf_slack.py edit --ts <ts> --file msg.md --note "23 to order now (was 21)"
 ```
 
 ## Which threads count
@@ -37,7 +39,9 @@ reliability, back reflection, optimizer work and the aerospace parts catalog.
 
 ## When to post
 
-Post one top-level message in these cases:
+Post **once, near the end of the run**, when the work is pushed and final. Put everything new from
+the run in that one post (the order list and the break schedule together, say), not one post per
+finding as you go. Post one top-level message in these cases:
 
 - **A new LPBF video** is uploaded and belongs in one of these playlists:
   - PLZm3aDUArLXE (design and build animation);
@@ -49,8 +53,17 @@ Post one top-level message in these cases:
 
 Reply in an existing thread instead of starting a new one when:
 
-- the run revises a video or result that was already posted (find it with `recent`);
+- the run revises a video or result that an earlier run posted (find it with `recent`);
 - the run answers a builder's Slack reply or YouTube comment. Say what changed and link the PR.
+
+If the reply changes something people act on (a number, a date, an order, the ask), pass
+`--broadcast` so it also shows in the channel. Thread replies alone reach only people who follow
+the thread.
+
+Edits are silent: Slack notifies nobody and doesn't show what changed. Use `edit` only to fix your
+own run's post (a typo, a link, a wrong number) before anyone has replied or reacted; the script
+refuses after that. Never post a second message "adding to the one above". Edit the first one. When
+an edit changes the meaning, pass `--note` so the post shows "Updated <time>: <what changed>".
 
 Don't post in these cases:
 
@@ -63,19 +76,46 @@ At most one top-level post per run.
 
 ## What to write
 
-Three to five lines in Slack mrkdwn:
+Builders skim this on a phone. A top-level post is short: the script refuses one over 700
+characters unless you pass `--long`. Write it in this order:
 
-1. What is new, in one sentence.
-2. The link: `youtu.be/<id>` or the permalink of your GitHub comment.
-3. One specific ask, if any. Builders give feedback on what looks good, what might go wrong and what
-   needs investigating. Timestamped YouTube comments are best, and replies in the thread work too.
+1. **A bold headline**: what is new, in one sentence.
+2. **One or two lines of context**, ending with a labeled link. Use `<url|label>` or
+   `[label](url)`, never a bare long URL. Link `youtu.be/<id>`, your GitHub comment, or the doc
+   with the details.
+3. **At most four bullets**, each under about 15 words, only if the reader must act on them.
+4. **The ask**, if there is one, on its own line, starting with `*Ask:*`. Builders give feedback on
+   what looks good, what might go wrong and what needs investigating. Timestamped YouTube comments
+   are best, and replies in the thread work too.
 
-Example:
+Leave a blank line between parts. Name parts in plain words ("the laser", "the scan head"), not by
+the BOM's item codes (L1, M1d, G10b): builders don't know the codes. Put lists, dates and
+fallbacks in the linked doc. If builders really need them in Slack, post them as a reply in your
+post's thread.
+
+The script converts GitHub-style `**bold**`, `[label](url)`, `#` headings and `-` bullets to
+Slack's format, so either style works. Leave out tables and HTML.
+
+A video:
 
 ```
-New cut: the chamber door now slides on shorter rails, so it clears the bench (from Jacob's comment).
-https://youtu.be/<id>
-Does the 4:10 assembly step match how you'd lift the lid? A timestamped YouTube comment is best.
+*New cut: the chamber door slides on shorter rails, so it clears the bench*
+From Jacob's comment on the last version. <https://youtu.be/<id>|Watch (5 min)>
+
+*Ask:* does the 4:10 step match how you'd lift the lid? A timestamped YouTube comment is best.
+```
+
+A list:
+
+```
+*Winter-break order list is ready* (nothing ordered yet; Sterling approves every order)
+21 items to order now (about $18,500), 61 soon, 17 waiting on a decision. <url|Full list with dates and fallbacks>
+
+Order first, because stock is short:
+• Laser, scan head, f-theta lens and scanner card (used one-offs; fallbacks in the list)
+• Trace oxygen analyzer (last one, by Dec 26)
+
+*Ask:* is there a spare Windows PC with a free PCIe slot for the scanner card? If not, a new one arrives about Jan 8.
 ```
 
 The repo's public-content rules apply here too:
@@ -84,8 +124,6 @@ The repo's public-content rules apply here too:
 - no private share links;
 - US spelling;
 - no `@`-mentions of people. Name them in plain text.
-
-Plain text is fine for the builders, so leave out GitHub markdown such as tables and HTML.
 
 ## Reading replies
 

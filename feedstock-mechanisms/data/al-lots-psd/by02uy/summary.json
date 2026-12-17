@@ -1,0 +1,783 @@
+{
+  "tool": "sem_psd.py 1.0",
+  "image_dir": "(temporary crops)",
+  "settings": {
+    "image_dir": "(temporary crops)",
+    "out_dir": "/home/runner/work/digital-alloy-lab/digital-alloy-lab/feedstock-mechanisms/data/al-lots-psd/by02uy",
+    "include": [
+      "*.tif"
+    ],
+    "exclude": [],
+    "max_px_um": 2.0,
+    "min_hfw_um": 1000.0,
+    "k_sigma": 5.0,
+    "h_rel": 0.15,
+    "min_px": 10.0,
+    "shape_min_px": 20.0,
+    "band": [
+      50.0,
+      200.0
+    ],
+    "fines": 20.0,
+    "ar_flag": 0.85,
+    "solidity_flag": 0.96,
+    "agglomerate_solidity": 0.9,
+    "agglomerate_ar": 0.7,
+    "no_edge_correction": false,
+    "no_dedupe": true,
+    "mask_annotations": true,
+    "n_boot": 1000,
+    "overlay_field": null,
+    "save_labels": false
+  },
+  "n_regions": 689,
+  "n_counted": 491,
+  "n_edge_excluded": 144,
+  "n_duplicate_excluded": 0,
+  "n_below_cut": 54,
+  "area_analysed_mm2": 5.7132,
+  "size": {
+    "number": {
+      "D10": {
+        "value": 17.804713376731083,
+        "ci_particles": [
+          14.450240253464901,
+          19.80204034171788
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "D50": {
+        "value": 84.13789291785818,
+        "ci_particles": [
+          80.21777963386594,
+          87.81584579904457
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "D90": {
+        "value": 132.56878783584503,
+        "ci_particles": [
+          127.29836761052434,
+          142.6132554785234
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "span": 1.3639998635472768
+    },
+    "volume": {
+      "D10": {
+        "value": 84.21598009195627,
+        "ci_particles": [
+          80.99605320260012,
+          87.57049822032616
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "D50": {
+        "value": 127.01146615904713,
+        "ci_particles": [
+          119.3045583816703,
+          133.48355894540882
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "D90": {
+        "value": 184.0729472052074,
+        "ci_particles": [
+          166.430572133043,
+          223.55422802284897
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ]
+      },
+      "span": 0.7862043493632898
+    }
+  },
+  "shares": {
+    "band": {
+      "range_um": [
+        50.0,
+        200.0
+      ],
+      "number": {
+        "share": 0.7634392552894684,
+        "ci_particles": [
+          0.725964283009869,
+          0.8004201761736525
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 367
+      },
+      "volume": {
+        "share": 0.9147833024454279,
+        "ci_particles": [
+          0.8222599410110029,
+          0.9946008630279284
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 367
+      }
+    },
+    "fines": {
+      "range_um": [
+        0.0,
+        20.0
+      ],
+      "number": {
+        "share": 0.13102131370051173,
+        "ci_particles": [
+          0.10279563674063592,
+          0.1593945154632484
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 70
+      },
+      "volume": {
+        "share": 0.00040151601400633926,
+        "ci_particles": [
+          0.0002784713409802558,
+          0.0005496657795262969
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 70
+      }
+    },
+    "above_band": {
+      "range_um": [
+        200.0,
+        null
+      ],
+      "number": {
+        "share": 0.007426889977988906,
+        "ci_particles": [
+          0.0,
+          0.017311048837770498
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 3
+      },
+      "volume": {
+        "share": 0.0801241132711214,
+        "ci_particles": [
+          0.0,
+          0.17311306206014782
+        ],
+        "ci_fields": [
+          NaN,
+          NaN
+        ],
+        "n_particles": 3
+      }
+    }
+  },
+  "shape": {
+    "circularity": {
+      "n": 454,
+      "mean": 0.9055313364158255,
+      "p10": 0.7349995253058854,
+      "q1": 0.8810783986749057,
+      "median": 0.9506437483874463,
+      "q3": 0.9767006266778463,
+      "p90": 0.9919111062642132,
+      "iqr": 0.09562222800294062
+    },
+    "form_factor": {
+      "n": 454,
+      "mean": 0.8320954394059797,
+      "p10": 0.5402264788509149,
+      "q1": 0.7762995812735132,
+      "median": 0.903723536525516,
+      "q3": 0.953944115563633,
+      "p90": 0.9838876512414655,
+      "iqr": 0.17764453429011984
+    },
+    "aspect_ratio": {
+      "n": 454,
+      "mean": 0.8090941997960108,
+      "p10": 0.5776084092035051,
+      "q1": 0.7443139596106049,
+      "median": 0.8579353782313474,
+      "q3": 0.9274363368777436,
+      "p90": 0.9557440288416874,
+      "iqr": 0.18312237726713876
+    },
+    "ellipse_ratio": {
+      "n": 454,
+      "mean": 0.8264144065904707,
+      "p10": 0.5280408054960151,
+      "q1": 0.7583844851599898,
+      "median": 0.9033278848933117,
+      "q3": 0.9655684881585664,
+      "p90": 0.978912381012667,
+      "iqr": 0.20718400299857664
+    },
+    "solidity": {
+      "n": 454,
+      "mean": 0.932680626911735,
+      "p10": 0.8316907780240695,
+      "q1": 0.9356532017194246,
+      "median": 0.9664540628295389,
+      "q3": 0.9808088354146639,
+      "p90": 0.9879767184580373,
+      "iqr": 0.04515563369523934
+    },
+    "convexity": {
+      "n": 454,
+      "mean": 0.9652848241594949,
+      "p10": 0.9040160491354391,
+      "q1": 0.9534510953300749,
+      "median": 0.98014256813789,
+      "q3": 0.9925066168734857,
+      "p90": 0.997401630261025,
+      "iqr": 0.039055521543410854
+    },
+    "aspect_ratio_norm": {
+      "n": 454,
+      "mean": 0.8195257862378388,
+      "p10": 0.5835334763683802,
+      "q1": 0.7521381110938061,
+      "median": 0.8680214426681219,
+      "q3": 0.9387877145563772,
+      "p90": 0.9662091830055226,
+      "iqr": 0.1866496034625711
+    },
+    "solidity_norm": {
+      "n": 454,
+      "mean": 0.9429591433130854,
+      "p10": 0.8505550383453728,
+      "q1": 0.9436204663898561,
+      "median": 0.9755086552470625,
+      "q3": 0.9899460988472836,
+      "p90": 0.9973403214388701,
+      "iqr": 0.04632563245742749
+    },
+    "n": 454
+  },
+  "shape_3000px": {
+    "circularity": {
+      "n": 385,
+      "mean": 0.9316873156910975,
+      "p10": 0.8442504524440672,
+      "q1": 0.9081402929229834,
+      "median": 0.9552431795785312,
+      "q3": 0.9782661310157678,
+      "p90": 0.9920091928080884,
+      "iqr": 0.07012583809278439
+    },
+    "form_factor": {
+      "n": 385,
+      "mean": 0.873329808989896,
+      "p10": 0.7127588299599781,
+      "q1": 0.824722101402521,
+      "median": 0.9124896139470183,
+      "q3": 0.9570046260767838,
+      "p90": 0.9840822394124561,
+      "iqr": 0.13228252467426282
+    },
+    "aspect_ratio": {
+      "n": 385,
+      "mean": 0.8471374644006644,
+      "p10": 0.6929396968514555,
+      "q1": 0.7904749028403176,
+      "median": 0.8702058386922807,
+      "q3": 0.9359521698545157,
+      "p90": 0.9577934244044187,
+      "iqr": 0.14547726701419805
+    },
+    "ellipse_ratio": {
+      "n": 385,
+      "mean": 0.8734950194974557,
+      "p10": 0.6892804519883278,
+      "q1": 0.8140966281514573,
+      "median": 0.9232976528559231,
+      "q3": 0.9688253073254428,
+      "p90": 0.9805451146118317,
+      "iqr": 0.15472867917398547
+    },
+    "solidity": {
+      "n": 385,
+      "mean": 0.9565646184797549,
+      "p10": 0.9196769389768978,
+      "q1": 0.9485297958934423,
+      "median": 0.9705053911257023,
+      "q3": 0.9816687726516629,
+      "p90": 0.9887127451655293,
+      "iqr": 0.03313897675822053
+    },
+    "convexity": {
+      "n": 385,
+      "mean": 0.9686751911477638,
+      "p10": 0.9175905603579061,
+      "q1": 0.9645237181254885,
+      "median": 0.9825189617203413,
+      "q3": 0.9924840341458752,
+      "p90": 0.9970612259462817,
+      "iqr": 0.027960316020386622
+    },
+    "n": 385
+  },
+  "flags": {
+    "none": 277,
+    "irregular": 114,
+    "agglomerate_or_elongated": 97,
+    "irregular+oversize": 2,
+    "oversize": 1
+  },
+  "flagged_number_share": 0.43598438594993066,
+  "size_excluding_flagged": {
+    "number": {
+      "D10": 12.567504005215808,
+      "D50": 84.86442117574171,
+      "D90": 127.62008151271552
+    },
+    "volume": {
+      "D10": 80.78087370362465,
+      "D50": 115.78604879622209,
+      "D90": 166.46896026007795
+    }
+  },
+  "size_sphere_fit": {
+    "number": {
+      "D10": 17.543432437315825,
+      "D50": 83.18364095022541,
+      "D90": 132.28185136893552
+    },
+    "volume": {
+      "D10": 83.42718568665627,
+      "D50": 126.5846453492551,
+      "D90": 185.43274438485182
+    }
+  },
+  "n_sphere_fit_replaced": 40,
+  "size_no_edge_offset_correction": {
+    "number": {
+      "D10": 17.804713376731083,
+      "D50": 84.13789291785818,
+      "D90": 132.56878783584503
+    },
+    "volume": {
+      "D10": 84.21598009195627,
+      "D50": 127.01146615904713,
+      "D90": 184.0729472052074
+    }
+  },
+  "largest_particles": [
+    {
+      "field": "by02uy_sem-2",
+      "label": 280,
+      "ecd_um": 233.901,
+      "circle_fit_um": NaN,
+      "circularity": 0.876,
+      "aspect_ratio": 0.861,
+      "solidity": 0.945,
+      "flag": "irregular+oversize",
+      "cx_px": 2768.912,
+      "cy_px": 1711.718
+    },
+    {
+      "field": "by02uy_sem-1",
+      "label": 191,
+      "ecd_um": 219.679,
+      "circle_fit_um": 227.867,
+      "circularity": 0.988,
+      "aspect_ratio": 0.92,
+      "solidity": 0.993,
+      "flag": "oversize",
+      "cx_px": 1674.947,
+      "cy_px": 1439.451
+    },
+    {
+      "field": "by02uy_sem-1",
+      "label": 138,
+      "ecd_um": 209.017,
+      "circle_fit_um": NaN,
+      "circularity": 0.872,
+      "aspect_ratio": 0.796,
+      "solidity": 0.939,
+      "flag": "irregular+oversize",
+      "cx_px": 2722.162,
+      "cy_px": 1084.74
+    },
+    {
+      "field": "by02uy_sem-1",
+      "label": 152,
+      "ecd_um": 193.728,
+      "circle_fit_um": NaN,
+      "circularity": 0.819,
+      "aspect_ratio": 0.722,
+      "solidity": 0.914,
+      "flag": "irregular",
+      "cx_px": 2450.343,
+      "cy_px": 1170.941
+    },
+    {
+      "field": "by02uy_sem-1",
+      "label": 50,
+      "ecd_um": 180.111,
+      "circle_fit_um": NaN,
+      "circularity": 0.87,
+      "aspect_ratio": 0.661,
+      "solidity": 0.94,
+      "flag": "agglomerate_or_elongated",
+      "cx_px": 1781.399,
+      "cy_px": 456.217
+    },
+    {
+      "field": "by02uy_sem-1",
+      "label": 132,
+      "ecd_um": 175.357,
+      "circle_fit_um": NaN,
+      "circularity": 0.851,
+      "aspect_ratio": 0.827,
+      "solidity": 0.929,
+      "flag": "irregular",
+      "cx_px": 1584.803,
+      "cy_px": 1065.175
+    },
+    {
+      "field": "by02uy_sem-2",
+      "label": 257,
+      "ecd_um": 174.267,
+      "circle_fit_um": 173.983,
+      "circularity": 0.937,
+      "aspect_ratio": 0.936,
+      "solidity": 0.97,
+      "flag": "",
+      "cx_px": 1224.692,
+      "cy_px": 1481.877
+    },
+    {
+      "field": "by02uy_sem-2",
+      "label": 219,
+      "ecd_um": 172.863,
+      "circle_fit_um": NaN,
+      "circularity": 0.93,
+      "aspect_ratio": 0.78,
+      "solidity": 0.966,
+      "flag": "irregular",
+      "cx_px": 2548.643,
+      "cy_px": 1150.581
+    }
+  ],
+  "registration": [],
+  "per_field": [
+    {
+      "field": "by02uy_sem-1",
+      "px_um": 0.673828125,
+      "n_regions": 324,
+      "n_counted": 226,
+      "edge_offset_px": 0.0,
+      "D50_number_um": 82.87513468999587,
+      "D50_number_lo": 76.76914137128965,
+      "D50_number_hi": 90.80876457060447,
+      "D50_volume_um": 129.79900433217495,
+      "D50_volume_lo": 120.61603650780751,
+      "D50_volume_hi": 151.4515098133035,
+      "band_number_share": 0.7297477699071306
+    },
+    {
+      "field": "by02uy_sem-2",
+      "px_um": 0.673828125,
+      "n_regions": 365,
+      "n_counted": 265,
+      "edge_offset_px": 0.0,
+      "D50_number_um": 84.59794066719367,
+      "D50_number_lo": 78.30619589906925,
+      "D50_number_hi": 87.95255877501653,
+      "D50_volume_um": 124.60957255165907,
+      "D50_volume_lo": 113.71599996643957,
+      "D50_volume_hi": 131.64315354258014,
+      "band_number_share": 0.7921358336289183
+    }
+  ],
+  "fields": [
+    {
+      "field": "by02uy_sem-1",
+      "file": "by02uy_sem-1.tif",
+      "nx": 3072,
+      "ny": 2048,
+      "px_um": 0.673828125,
+      "hfw_um": 2070.0,
+      "stage_x_um": 0.0,
+      "stage_y_um": 0.0,
+      "stage_r": 0.0,
+      "stage_t": 0.0,
+      "scan_rotation": 0.0,
+      "hv_kV": 5.0,
+      "current_nA": 3.2,
+      "detector": "ETD SE",
+      "dwell_us": NaN,
+      "acquired": "10/28/2026 11:03:51 AM",
+      "acq_order": 1,
+      "annotation_px": 182233,
+      "bg_mode": 72,
+      "bg_valley": 79,
+      "bg_coef": [
+        73.204,
+        -2.179,
+        5.021,
+        0.616,
+        -4.781,
+        -0.806
+      ],
+      "sigma_bg": 1.97,
+      "threshold_above_bg": 9.85,
+      "foreground_fraction": 0.5873,
+      "edge_offset_px": 0.0,
+      "edge_offset_n": 6,
+      "gx0": 0.0,
+      "gy0": 0.0,
+      "stage_sign": [
+        0,
+        0
+      ],
+      "priority": 1,
+      "grid_um": 2.6953125,
+      "own_area_um2": 2856600.0
+    },
+    {
+      "field": "by02uy_sem-2",
+      "file": "by02uy_sem-2.tif",
+      "nx": 3072,
+      "ny": 2048,
+      "px_um": 0.673828125,
+      "hfw_um": 2070.0,
+      "stage_x_um": 0.0,
+      "stage_y_um": 0.0,
+      "stage_r": 0.0,
+      "stage_t": 0.0,
+      "scan_rotation": 0.0,
+      "hv_kV": 5.0,
+      "current_nA": 3.2,
+      "detector": "ETD SE",
+      "dwell_us": NaN,
+      "acquired": "10/28/2026 11:01:06 AM",
+      "acq_order": 0,
+      "annotation_px": 239054,
+      "bg_mode": 72,
+      "bg_valley": 78,
+      "bg_coef": [
+        72.514,
+        0.414,
+        4.338,
+        0.005,
+        -3.635,
+        -4.073
+      ],
+      "sigma_bg": 1.966,
+      "threshold_above_bg": 9.83,
+      "foreground_fraction": 0.6767,
+      "edge_offset_px": 0.0,
+      "edge_offset_n": 6,
+      "gx0": 3070.0,
+      "gy0": 0.0,
+      "stage_sign": [
+        0,
+        0
+      ],
+      "priority": 0,
+      "grid_um": 2.6953125,
+      "own_area_um2": 2856600.0
+    }
+  ],
+  "pixelation_bias": [
+    {
+      "diameter_px": 4,
+      "ecd_rel_err": -0.0228,
+      "circularity_unclipped": 1.0171,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.8713,
+      "aspect_ratio": 0.8,
+      "solidity": 1.0,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 5,
+      "ecd_rel_err": -0.0163,
+      "circularity_unclipped": 1.0132,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.919,
+      "aspect_ratio": 0.8575,
+      "solidity": 0.9524,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 6,
+      "ecd_rel_err": -0.0049,
+      "circularity_unclipped": 1.0119,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9267,
+      "aspect_ratio": 0.8321,
+      "solidity": 0.9667,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 8,
+      "ecd_rel_err": -0.0026,
+      "circularity_unclipped": 0.9991,
+      "circularity": 0.9991,
+      "form_factor": 0.9981,
+      "ellipse_ratio": 0.9464,
+      "aspect_ratio": 0.8677,
+      "solidity": 0.9444,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 10,
+      "ecd_rel_err": 0.0029,
+      "circularity_unclipped": 1.0016,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9857,
+      "aspect_ratio": 0.8945,
+      "solidity": 0.9571,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 12,
+      "ecd_rel_err": -0.0049,
+      "circularity_unclipped": 0.9987,
+      "circularity": 0.9987,
+      "form_factor": 0.9974,
+      "ellipse_ratio": 0.9792,
+      "aspect_ratio": 0.9204,
+      "solidity": 0.9538,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 15,
+      "ecd_rel_err": 0.0008,
+      "circularity_unclipped": 1.0044,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9881,
+      "aspect_ratio": 0.9285,
+      "solidity": 0.9672,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 20,
+      "ecd_rel_err": -0.0011,
+      "circularity_unclipped": 1.0003,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9909,
+      "aspect_ratio": 0.9423,
+      "solidity": 0.9662,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 25,
+      "ecd_rel_err": -0.0009,
+      "circularity_unclipped": 1.0026,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9926,
+      "aspect_ratio": 0.9587,
+      "solidity": 0.9722,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 30,
+      "ecd_rel_err": 0.0005,
+      "circularity_unclipped": 1.0006,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9941,
+      "aspect_ratio": 0.9603,
+      "solidity": 0.9751,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 40,
+      "ecd_rel_err": -0.0003,
+      "circularity_unclipped": 1.0002,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9971,
+      "aspect_ratio": 0.9701,
+      "solidity": 0.9782,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 60,
+      "ecd_rel_err": 0.0,
+      "circularity_unclipped": 0.9997,
+      "circularity": 0.9997,
+      "form_factor": 0.9994,
+      "ellipse_ratio": 0.9981,
+      "aspect_ratio": 0.9789,
+      "solidity": 0.9833,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 80,
+      "ecd_rel_err": 0.0001,
+      "circularity_unclipped": 1.0004,
+      "circularity": 1.0,
+      "form_factor": 1.0,
+      "ellipse_ratio": 0.9991,
+      "aspect_ratio": 0.9844,
+      "solidity": 0.987,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 120,
+      "ecd_rel_err": 0.0001,
+      "circularity_unclipped": 0.9999,
+      "circularity": 0.9997,
+      "form_factor": 0.9995,
+      "ellipse_ratio": 0.9992,
+      "aspect_ratio": 0.9896,
+      "solidity": 0.9904,
+      "convexity": 1.0
+    },
+    {
+      "diameter_px": 200,
+      "ecd_rel_err": -0.0,
+      "circularity_unclipped": 0.9997,
+      "circularity": 0.9997,
+      "form_factor": 0.9994,
+      "ellipse_ratio": 0.9997,
+      "aspect_ratio": 0.9935,
+      "solidity": 0.9937,
+      "convexity": 1.0
+    }
+  ],
+  "runtime_s": 25.9
+}

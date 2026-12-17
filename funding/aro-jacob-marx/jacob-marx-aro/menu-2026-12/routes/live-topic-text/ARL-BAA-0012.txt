@@ -1,0 +1,18 @@
+title: Materials Design
+
+office: Army Research Office (ARO)
+
+pocs: ['Evan L Runnerstrom, PhD']
+
+text: The overarching goal of the Materials Design program is to establish new smart materials concepts by pursuing fundamental science that exploits multiple physical and chemical forces at play during directed self-assembly to create stimuli-responsive, multifunctional materials with designer geometries, hierarchical complexity, and the ability to dynamically switch among configurations, thereby enabling the future Warfighter to adapt to any environment or situation. Bottom-up materials science, functional materials, and soft matter are the unifying themes of the Materials Design program. The program supports experimental, theoretical, and computational advances to better design, create, understand, and manipulate novel functional materials from the bottom up. The foundations established here support the realization of 3D metamaterials, reconfigurable optics and electronics, bio-mimetic materials, and multi-functional materials that dynamically respond to their environment.
+The Science of Self-Assembly supports basic research into the multiple physical and chemical forces at play during directed, bottom-up 3-D assembly into super-structures incorporating multiple components. The goal is to design novel self-assembled materials that would be impossible to create using top-down techniques. Self-assembling materials systems of interest include: colloids; nanocrystals; liquid crystals; functional biomaterials and bio-hybrid materials; and/or hybrids (e.g., polymeric composites) of these materials. Specific research interests include: non-equilibrium and dissipative self-assembly; 3-D photonic crystals and structural color; interactions between self-assembled materials and water; and non-traditional assembly directing forces (e.g., turbulence).
+Reconfigurable Materials supports the design and synthesis of soft matter capable of reversible transformations. The goal is to elucidate the design rules for creating novel functional materials with dynamic property contrast and/or emergent behavior and develop new methods to “program” materials with the ability to respond in specific ways to external stimuli. Reconfigurable materials systems of interest include: bio-mimetic materials; liquid crystal elastomers; colloidal metamaterials; 3D/4D metamaterials; and active matter. Specific research interests include: 3D/4D printing of functional materials with molecular-scale precision; materials that form reconfigurable networks; “natural” (i.e., non-robotic) active matter capable of autonomous collective behavior and/or computation, and, in particular, materials capable of changing their shape, color, or texture.
+Computer-aided Materials Design seeks to leverage recent advances in machine learning, artificial intelligence, computational materials science, and other numerical approaches to solve difficult materials design problems, particularly those in soft matter, self-assembly, and reconfigurable materials. Points of interest include inverse design of self-assembled materials; data-driven design of heterogeneous hierarchical materials; and novel models or algorithms for solving materials-specific problems. Specific research interests include: “self-driving” materials simulations; unified simulation approaches that bridge all time- and length-scales of interest; and designing soft materials to perform AI/ML computations (e.g., physical artificial neural networks).
+
+published: 2022-11-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Materials Science;Physics
+
+id: a3Ft0000002Y38yEAC
