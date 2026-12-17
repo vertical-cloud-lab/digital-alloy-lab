@@ -3,7 +3,8 @@
     python phb_parts.py --live     # read Digi-Key (Product Information v4) and JLCPCB's parts library now
     python phb_parts.py            # rebuild the tables from out/phb-parts-live.csv without reading anything
 
-Writes out/phb-parts-live.csv (one row per part with both reads and the UTC time of each) and out/jlc-estimate.md.
+Writes out/phb-parts-live.csv (one row per part with both reads and the UTC time of each) and out/jlc-estimate.md,
+and rewrites the phb-parts and phb-estimate blocks in README.md.
 Digi-Key needs DIGIKEY_CLIENT_ID / DIGIKEY_CLIENT_SECRET in the environment; they are never printed. A stray byte-order
 mark at the start of either (U+FEFF, which the repo's secrets had on 2026-12-17) is stripped. JLCPCB's parts search
 needs no login. Both are read-only: nothing is added to a cart or ordered.
@@ -44,8 +45,9 @@ PARTS = [
      "field side powered by the input itself"),
     ("U9", "4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT",
      "ISO7741DWR", 1, "jlc", "default-high outputs: with the logic side unpowered both inputs are high, which brakes"),
-    ("U12,U13", "Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current and the CL42T's 48 V feed",
-     "ACS724LLCTR-05AB-T", 2, "jlc", "the stroke current and the dose pulse's current, without a ground across the barrier"),
+    ("U12,U13,U15", "Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current, the CL42T's 48 V feed "
+     "(the piston's stroke current) and the recoater's 48 V feed (the X-LSM150A has no encoder)",
+     "ACS724LLCTR-05AB-T", 3, "jlc", "currents without a ground across the barrier; ratiometric to the 5 V, which ADC3 reads"),
     # the 12 V domain (DDR-30G-12): the hopper's vibration motor
     ("U8", "brushed-DC H-bridge, 37 V, 3.5 A: the hopper's vibration motor (and the M3s shutter's solenoid)",
      "DRV8876PWPR", 1, "jlc", "PWM mode; brake = both low-side on, as the relay's NC contact; IPROPI sets its own limit"),
@@ -57,13 +59,14 @@ PARTS = [
     ("D4", "TVS 15 V: 12 V input", "SMBJ15A", 1, "jlc", ""),
     ("D5", "TVS 58 V: 48 V input", "SMBJ58A-13-F", 1, "jlc", ""),
     ("F1", "fuse 500 mA: 24 V input", "0451.500MRL", 1, "jlc", ""),
-    ("F2", "fuse 3 A: the 48 V feed through to the CL42T", "0451003.MRL", 1, "jlc", ""),
+    ("F2,F5", "fuses 3 A: the 48 V feeds through to the CL42T and to the recoater", "0451003.MRL", 2, "jlc",
+     "the PS14S-48V37 gives 3.75 A for both"),
     ("F3", "PTC 1.1 A hold, 33 V: the 12 V vibrator input (motor 0.45 A, shutter 0.3 A)", "mSMD110-33V", 1, "jlc",
      "check the motor's start current against the PTC's trip"),
     ("F4", "PTC 0.2 A hold: the prox switches' 24 V", "mSMD020-60V", 1, "jlc", ""),
-    ("J3-J9", "pluggable terminal headers, 3.81 mm (2, 4, 6, 8 way)", "KF2EDGR-3.81-4P", 9, "jlc",
-     "about 40 ways in all; mixed sizes, priced at the 4-way"),
-    ("P3-P9", "their plugs", "KF2EDGK-3.81-4P", 9, "off", "loose, with the boards"),
+    ("J3-J11", "pluggable terminal headers, 3.81 mm (2, 4, 6, 8 way)", "KF2EDGR-3.81-4P", 9, "jlc",
+     "about 44 ways in all; mixed sizes, priced at the 4-way"),
+    ("P3-P11", "their plugs", "KF2EDGK-3.81-4P", 9, "off", "loose, with the boards"),
 ]
 
 # The same part's number at Digi-Key, where JLC's maker differs (generic diodes, terminals, headers).
@@ -79,6 +82,9 @@ DK_MPN = {
     "KF2EDGR-3.81-4P": "1803293",
     "KF2EDGK-3.81-4P": "1803581",
 }
+
+# Parts JLC doesn't stock, whose keyword search returns something unrelated (shown as such in README.md).
+NOT_AT_JLC = {"SC1631": "not stocked (the search returns an unrelated part)"}
 
 # Off-board items the board's order needs (bought, not from JLC).
 OFF_BOARD = [
@@ -251,6 +257,43 @@ def write_md(rows, e):
     return "\n".join(L)
 
 
+def money(x):
+    v = num(x)
+    return "" if v is None else f"${v:,.2f}"
+
+
+def md_parts(rows):
+    """The parts table for README.md: what each part does, and both live reads."""
+    where = {"jlc": "JLC", "off": "loose", "hand": "BYU"}
+    L = ["| Ref | What it does | Part | Qty | Placed | JLCPCB: LCSC, stock, price at 10 | Digi-Key: stock, price at 1 |",
+         "|---|---|---|---:|---|---|---|"]
+    for r in rows:
+        jl = (f"{r['jlc_lcsc']} ({'basic' if r.get('jlc_lib') == 'base' else 'extended'}), {int(float(r['jlc_stock'] or 0)):,}, "
+              f"{money(r['jlc_p10']) or money(r['jlc_p1'])}") if r.get("jlc_lcsc") else (r.get("jlc_error") or "no match")
+        if r["mpn"] in NOT_AT_JLC:
+            jl = NOT_AT_JLC[r["mpn"]]
+        if r.get("dk_url"):
+            dk = f"[{r['dk_mpn']}]({r['dk_url']}): {int(float(r['dk_stock'] or 0)):,}, {money(r['dk_p1'])}"
+            if r.get("dk_status") and r["dk_status"] != "Active":
+                dk += f", {r['dk_status'].lower()}"
+        else:
+            dk = f"{r['dk_mpn']}: {r.get('dk_error') or 'no match'}"
+        L.append(f"| {r['ref']} | {r['function']} | {r['mpn']} | {r['qty_board']} | {where.get(r['placed_by'], r['placed_by'])} "
+                 f"| {jl} | {dk} |")
+    t = sorted({r[k] for r in rows for k in ("dk_read_utc", "jlc_read_utc") if r.get(k)})
+    when = f"{t[0]} to {t[-1]}" if t else "not read"
+    return "\n".join(L + ["", f"Read live through Digi-Key's API (v4) and JLCPCB's parts library, {when} UTC."])
+
+
+def replace_block(txt, name, body):
+    a, b = f"<!-- BEGIN {name} -->", f"<!-- END {name} -->"
+    if a not in txt or b not in txt:
+        return txt
+    pre, rest = txt.split(a, 1)
+    _, post = rest.split(b, 1)
+    return f"{pre}{a}\n{body}\n{b}{post}"
+
+
 def main():
     if "--live" in sys.argv:
         rows = read_live()
@@ -258,7 +301,14 @@ def main():
         with open(LIVE) as f:
             rows = list(csv.DictReader(f))
     e = estimate(rows)
-    print(write_md(rows, e))
+    md = write_md(rows, e)
+    print(md)
+    readme = HERE / "README.md"
+    txt = readme.read_text()
+    est = "\n".join(md.split("\n")[4:]).strip()  # the table and the extended-part list, without the file's heading
+    txt = replace_block(txt, "phb-parts", md_parts(rows))
+    txt = replace_block(txt, "phb-estimate", est)
+    readme.write_text(txt)
 
 
 if __name__ == "__main__":

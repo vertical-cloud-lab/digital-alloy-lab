@@ -42,7 +42,7 @@ def block_dot():
     d.append('  subgraph cluster_logic { label=<<b>Logic domain</b><br/>the Pi\'s ground, through USB>; '
              f'style="rounded,filled"; fillcolor="{LOGIC}"; color="#93c5fd";\n')
     d.append(node("pico", "<b>Pico 2</b> (RP2350), socketed\nPIO step generator, SSI reader,\n"
-                  "ADC0-1, USB CDC to ftctl", "#bfdbfe"))
+                  "ADC0-2 (ADC3 reads the 5 V), USB CDC to ftctl", "#bfdbfe"))
     d.append(node("wd", "<b>TPS3823-33</b>: 1.6 s watchdog\nWDI from GP22, reset to RUN", "#bfdbfe"))
     d.append(node("am26", "<b>AM26C31</b>: 5 V differential\nPUL, DIR, ENA (GP10-12),\nhigh-Z until OUT_EN (GP15)",
                   "#bfdbfe"))
@@ -55,7 +55,8 @@ def block_dot():
     d.append(node("iso1212", "<b>2 x ISO1212</b>: 4 isolated\n24 V inputs (GP6-GP9)", "#ddd6fe"))
     d.append(node("iso7741", "<b>ISO7741</b>: IN1, IN2, nSLEEP out,\nnFAULT back (GP16-GP19)", "#ddd6fe"))
     d.append(node("acs12", "<b>ACS724</b> Hall, +/-5 A (ADC0)\nthe vibrator's current", "#ddd6fe"))
-    d.append(node("acs48", "<b>ACS724</b> Hall, +/-5 A (ADC1)\nthe CL42T's supply current:\nthe stroke current", "#ddd6fe"))
+    d.append(node("acs48", "<b>ACS724</b> Hall, +/-5 A (ADC1)\nthe CL42T's supply current:\nthe piston's stroke current", "#ddd6fe"))
+    d.append(node("acsrc", "<b>ACS724</b> Hall, +/-5 A (ADC2)\nthe recoater's supply current:\nits stroke current", "#ddd6fe"))
     d.append('  }\n')
     d.append(f'  subgraph cluster_24 {{ label=<<b>24 V domain</b>>; style="rounded,filled"; fillcolor="{F24}"; color="#fbbf24";\n')
     d.append(node("in24", "F1 0.5 A, D1 reverse,\nD3 TVS 33 V; F4 PTC 0.2 A\nto the switches' supply", "#fde68a"))
@@ -66,7 +67,7 @@ def block_dot():
     d.append(node("ldo", "<b>HT7533</b>: 3.3 V for\nthe isolator's far side", "#bbf7d0"))
     d.append('  }\n')
     d.append(f'  subgraph cluster_48 {{ label=<<b>48 V domain</b>>; style="rounded,filled"; fillcolor="{F48}"; color="#fb7185";\n')
-    d.append(node("in48", "F2 3 A, D5 TVS 58 V;\n48 V passes through", "#fecdd3"))
+    d.append(node("in48", "D5 TVS 58 V; F2 and F5 3 A:\n48 V passes through to the\nCL42T and the recoater", "#fecdd3"))
     d.append('  }\n')
     d.append('  }\n')
     d.append('  subgraph cluster_off { label=<<b>Bought, off the board</b>>; style="dashed"; color="#6b7280";\n')
@@ -78,7 +79,8 @@ def block_dot():
     d.append(node("vib", "<b>Hopper vibration motor</b>, 12 V 0.45 A\n(+ the M3s shutter's solenoid)", BOUGHT))
     d.append(node("sdr", "<b>SDR-240-24</b>: 24 V CTRL", BOUGHT))
     d.append(node("ddr", "<b>DDR-30G-12</b>: 12 V (C5)", BOUGHT))
-    d.append(node("ps14", "<b>Zaber PS14S-48V37</b>: 48 V", BOUGHT))
+    d.append(node("ps14", "<b>Zaber PS14S-48V37</b>: 48 V, 3.75 A", BOUGHT))
+    d.append(node("rc", "<b>Recoater</b>: used Zaber X-LSM150A,\n48 V, no encoder", BOUGHT))
     d.append('  }\n')
     d.append('  subgraph cluster_safe { label=<<b>Safety chain: no wire to this board</b>>; style="dashed,filled"; '
              f'fillcolor="{SAFETY}"; color="#dc2626"; fontcolor="#991b1b";\n')
@@ -96,11 +98,13 @@ def block_dot():
         ("pico", "iso7741", "", "dir=both"),
         ("pico", "acs12", "", "dir=back"),
         ("pico", "acs48", "", "dir=back"),
+        ("pico", "acsrc", "", "dir=back"),
         ("dcdc", "in24", "", "dir=back"),
         ("iso7741", "drv", "", "dir=both"),
         ("iso7741", "ldo", "3.3 V", "dir=back"),
         ("acs12", "drv", "OUT1", "dir=back"),
         ("acs48", "in48", "", "dir=back"),
+        ("acsrc", "in48", "", "dir=back"),
         ("in24", "sdr", "24 V", "dir=back"),
         ("in24", "prox", "+24 V, 0 V", ""),
         ("iso1212", "prox", "3 outputs", "dir=back"),
@@ -108,6 +112,7 @@ def block_dot():
         ("acs12", "vib", "M+ through the Hall; M- from OUT2", ""),
         ("in48", "ps14", "48 V", "dir=back"),
         ("acs48", "cl42", "48 V through the Hall's primary", ""),
+        ("acsrc", "rc", "48 V through the Hall's primary", ""),
         ("am26", "cl42", "PUL, DIR, ENA (differential)", ""),
         ("alm", "cl42", "ALM, PEND (opto outputs)", "dir=back"),
         ("ssi", "as5311", "SSI, shielded twisted pairs, about 2 m", "dir=both"),
@@ -115,7 +120,7 @@ def block_dot():
     ]
     for a, b, lab, ex in E:
         d.append(f'  {a} -> {b} [label="{lab}"{", " + ex if ex else ""}];\n')
-    d.append('  { rank=same; cl42; as5311; prox; vib; sdr; ddr; ps14; }\n')
+    d.append('  { rank=same; cl42; as5311; prox; vib; sdr; ddr; ps14; rc; }\n')
     d.append('  chain -> pi [style=invis];\n')
     d.append('}\n')
     return "".join(d)

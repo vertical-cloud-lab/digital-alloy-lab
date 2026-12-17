@@ -5,7 +5,7 @@ digraph PHB {
   pi [label=<<b>Raspberry Pi 5</b><br/>ftctl supervisor<br/>(in the cabinet)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
   subgraph cluster_board { label=<<b>Piston and hopper board</b>: about 100 x 72 mm, 4 layers, on a UM 72 DIN carrier in the cabinet>; style="rounded,bold"; color="#1d4ed8"; penwidth=2;
   subgraph cluster_logic { label=<<b>Logic domain</b><br/>the Pi's ground, through USB>; style="rounded,filled"; fillcolor="#dbeafe"; color="#93c5fd";
-  pico [label=<<b>Pico 2</b> (RP2350), socketed<br/>PIO step generator, SSI reader,<br/>ADC0-1, USB CDC to ftctl>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  pico [label=<<b>Pico 2</b> (RP2350), socketed<br/>PIO step generator, SSI reader,<br/>ADC0-2 (ADC3 reads the 5 V), USB CDC to ftctl>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
   wd [label=<<b>TPS3823-33</b>: 1.6 s watchdog<br/>WDI from GP22, reset to RUN>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
   am26 [label=<<b>AM26C31</b>: 5 V differential<br/>PUL, DIR, ENA (GP10-12),<br/>high-Z until OUT_EN (GP15)>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
   ssi [label=<<b>74HCT125</b>, <b>LVC2G17</b><br/>SSI: CSn, CLK out at 5 V,<br/>DO in (GP2, GP3, GP14)>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
@@ -16,7 +16,8 @@ digraph PHB {
   iso1212 [label=<<b>2 x ISO1212</b>: 4 isolated<br/>24 V inputs (GP6-GP9)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   iso7741 [label=<<b>ISO7741</b>: IN1, IN2, nSLEEP out,<br/>nFAULT back (GP16-GP19)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   acs12 [label=<<b>ACS724</b> Hall, +/-5 A (ADC0)<br/>the vibrator's current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
-  acs48 [label=<<b>ACS724</b> Hall, +/-5 A (ADC1)<br/>the CL42T's supply current:<br/>the stroke current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  acs48 [label=<<b>ACS724</b> Hall, +/-5 A (ADC1)<br/>the CL42T's supply current:<br/>the piston's stroke current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  acsrc [label=<<b>ACS724</b> Hall, +/-5 A (ADC2)<br/>the recoater's supply current:<br/>its stroke current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   }
   subgraph cluster_24 { label=<<b>24 V domain</b>>; style="rounded,filled"; fillcolor="#fef3c7"; color="#fbbf24";
   in24 [label=<F1 0.5 A, D1 reverse,<br/>D3 TVS 33 V; F4 PTC 0.2 A<br/>to the switches' supply>, shape=box, style="rounded,filled", fillcolor="#fde68a"];
@@ -26,7 +27,7 @@ digraph PHB {
   ldo [label=<<b>HT7533</b>: 3.3 V for<br/>the isolator's far side>, shape=box, style="rounded,filled", fillcolor="#bbf7d0"];
   }
   subgraph cluster_48 { label=<<b>48 V domain</b>>; style="rounded,filled"; fillcolor="#ffe4e6"; color="#fb7185";
-  in48 [label=<F2 3 A, D5 TVS 58 V;<br/>48 V passes through>, shape=box, style="rounded,filled", fillcolor="#fecdd3"];
+  in48 [label=<D5 TVS 58 V; F2 and F5 3 A:<br/>48 V passes through to the<br/>CL42T and the recoater>, shape=box, style="rounded,filled", fillcolor="#fecdd3"];
   }
   }
   subgraph cluster_off { label=<<b>Bought, off the board</b>>; style="dashed"; color="#6b7280";
@@ -37,7 +38,8 @@ digraph PHB {
   vib [label=<<b>Hopper vibration motor</b>, 12 V 0.45 A<br/>(+ the M3s shutter's solenoid)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
   sdr [label=<<b>SDR-240-24</b>: 24 V CTRL>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
   ddr [label=<<b>DDR-30G-12</b>: 12 V (C5)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
-  ps14 [label=<<b>Zaber PS14S-48V37</b>: 48 V>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  ps14 [label=<<b>Zaber PS14S-48V37</b>: 48 V, 3.75 A>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  rc [label=<<b>Recoater</b>: used Zaber X-LSM150A,<br/>48 V, no encoder>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
   }
   subgraph cluster_safe { label=<<b>Safety chain: no wire to this board</b>>; style="dashed,filled"; fillcolor="#fee2e2"; color="#dc2626"; fontcolor="#991b1b";
   chain [label=<G9SE-201, E-stop, lid, tube and key switches,<br/>bimetal switches, K1-K7, the CN708 limit,<br/>the O<sub>2</sub> monitor's relay: bought, wired as before>, shape=box, style="rounded,filled", fillcolor="#fecaca"];
@@ -53,11 +55,13 @@ readings, heartbeat", dir=both];
   pico -> iso7741 [label="", dir=both];
   pico -> acs12 [label="", dir=back];
   pico -> acs48 [label="", dir=back];
+  pico -> acsrc [label="", dir=back];
   dcdc -> in24 [label="", dir=back];
   iso7741 -> drv [label="", dir=both];
   iso7741 -> ldo [label="3.3 V", dir=back];
   acs12 -> drv [label="OUT1", dir=back];
   acs48 -> in48 [label="", dir=back];
+  acsrc -> in48 [label="", dir=back];
   in24 -> sdr [label="24 V", dir=back];
   in24 -> prox [label="+24 V, 0 V"];
   iso1212 -> prox [label="3 outputs", dir=back];
@@ -65,10 +69,11 @@ readings, heartbeat", dir=both];
   acs12 -> vib [label="M+ through the Hall; M- from OUT2"];
   in48 -> ps14 [label="48 V", dir=back];
   acs48 -> cl42 [label="48 V through the Hall's primary"];
+  acsrc -> rc [label="48 V through the Hall's primary"];
   am26 -> cl42 [label="PUL, DIR, ENA (differential)"];
   alm -> cl42 [label="ALM, PEND (opto outputs)", dir=back];
   ssi -> as5311 [label="SSI, shielded twisted pairs, about 2 m", dir=both];
   cl42 -> motor [label="motor and encoder (kit cables)"];
-  { rank=same; cl42; as5311; prox; vib; sdr; ddr; ps14; }
+  { rank=same; cl42; as5311; prox; vib; sdr; ddr; ps14; rc; }
   chain -> pi [style=invis];
 }

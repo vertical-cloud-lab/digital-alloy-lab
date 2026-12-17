@@ -12,20 +12,21 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
 
 - **One more board now: the piston and hopper board.** It rides in the same JLCPCB order as issue 551's scan
   controller. A Pico 2 runs the BYU-built screw piston's bought closed-loop driver (step and direction), reads its
-  linear scale and its home and over-travel switches, measures the driver's supply current on every stroke, and
-  drives the hopper's vibration motor through an H-bridge that brakes it and measures its current.
-  - **Why now:** without it, the BYU-built piston has no stroke-load check. Issue 490's check reads a Zaber
-    encoder's following error, and the `now` plan replaced the Zaber piston with the BYU-built one, whose CL42T driver
-    gives no current or following-error readout, only an alarm output (StepperOnline's listing; to confirm in its
-    manual). The piston needs a small controller board anyway (the plan lists a Teensy 4.1 for it).
+  linear scale and its home and over-travel switches, measures the piston's and the recoater's 48 V supply currents
+  on every stroke, and drives the hopper's vibration motor through an H-bridge that brakes it and measures its current.
+  - **Why now:** without it, neither moving axis of the `now` plan has a stroke-load check. Issue 490's check reads a
+    Zaber encoder's following error, but the `now` plan replaced the Zaber piston with the BYU-built one, whose CL42T
+    driver gives no current or following-error readout, only an alarm output (StepperOnline's listing; to confirm in
+    its manual), and the used X-LSM150A recoater has no encoder. Their supply currents, measured on this board, are the
+    load signal both have left. The piston needs a small controller board anyway (the plan lists a Teensy 4.1 for it).
   - **What it replaces:** the Teensy 4.1, a perfboard of optos and level shifters, and the vibrator's changeover relay
     and its MOS output module.
   - **What it keeps bought:** the CL42T driver itself, the 12 V and 48 V supplies, and every relay at a field load.
 - **Nothing in the safety chain goes on a custom board.** The G9SE-201 safety relay, the E-stop, the lid, beam-tube
   and key switches, the four bimetal switches, the relays K1-K7 (heater contactors, the RTC's /STOP relay, the
   room-O₂ argon cut, the door sign's and the cooling string's force-guided relays, the pump contactor), the CN708
-  over-temperature limit and the room O₂ monitor's alarm relay all stay bought parts from their makers. No custom board powers,
-  switches, taps or bridges any of them (see [below](#the-safety-chain-stays-off-custom-boards)).
+  over-temperature limit and the room O₂ monitor's alarm relay all stay bought parts from their makers. No custom
+  board powers, switches, taps or bridges any of them (see [below](#the-safety-chain-stays-off-custom-boards)).
 - **Custom later, in a second JLC order after first coupons:**
   - one Pi I/O HAT, once the I/O list stops moving: isolated inputs and outputs, 4-20 mA, thermocouples, RS-485 and a
     hardware watchdog. It replaces the MCC HATs, the opto board, the RS-485 adapter, issue 490's input module and the
@@ -38,15 +39,16 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
   - power distribution, with per-branch fuses added on the 24 V bus, which has none today;
   - the read-only interlock monitor (issue 490's input module);
   - the laser interface breakout and the ±15 V head supply.
-- **Cost:** about **$150-300 more** in the `now` list for the piston and hopper board (5 boards from JLC, its
-  off-board parts and the duty, minus the parts it replaces), plus **about $60-120** for 24 V branch fuses. Both fit
-  under the cap's $2,839 headroom, beside 551's board ([below](#cost-under-the-35000-cap)).
+- **Cost:** the board is **$306-414 for an order of 5** ($61-83 a board). With it at the upper end, a spare AS5311
+  board and the 24 V branch fuses added to budget-35k's list and the Teensy 4.1 taken out, budget-35k's own
+  `budget.py` gives a `now` total of **$32,680: PASS, $2,320 under the cap**, before 551's board
+  ([below](#cost-under-the-35000-cap)).
 
 <!-- BEGIN verdicts -->
 | # | Candidate | What it replaces | Cost: bought vs custom | Reliability (connectors, isolation, noise, certification) | LSO and EHS | Schedule vs first coupons (Jan 26-27) | Student effort | Verdict |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **Piston and hopper board** (screw-piston controller, linear-scale reader, stroke current; hopper H-bridge with current sense) | Teensy 4.1 (A11, $31.50 BOM); a perfboard of optos and level shifters (~$30, estimate); the VIBRATOR relay and its MOS module ($16.61 + $35.79, live) | bought route ~$80-110; custom ~$40-60 a board at 5 from JLC (estimate; parts live below) | pluggable terminals, not jumper wires beside a stepper driver; opto-isolated 24 V inputs; a hardware watchdog stops the step pulses and the vibrator; 24 V TVS and reverse-polarity protection. The CL42T stays bought | not a safety function. Over-travel is machine protection (the CL42T also alarms at a stall) | the piston's parts arrive about Jan 7; the board rides with 551's order (order by about Dec 22, here about Jan 5-9, estimate). The firmware runs on a bare Pico 2 too, so a breadboard version runs first coupons if the board is late | 25-40 h: schematic from 551's blocks, layout, firmware, `ftctl` backend (the firmware and backend are needed for the BYU piston either way) | **custom now** |
-| 2 | **Hopper vibration-motor driver with current sensing** | as row 1 (it is on the same board) | $52.40 bought (relay + MOS, live); custom about $3 of parts on board 1 (DRV8876 $0.73 at JLC, live) | an H-bridge brakes the motor as the relay's NC contact does; its current shows a stalled motor, an open lead or a stuck shutter solenoid; the MCU times the pulse to about 1 ms, not the Pi's poll | not safety | as row 1 | +5-10 h on row 1 | **custom now, on board 1** |
+| 1 | **Piston and hopper board** (screw-piston controller, linear-scale reader, stroke currents of the piston and the recoater; hopper H-bridge with current sense) | Teensy 4.1 (A11, $31.50 BOM); a perfboard of optos and level shifters (~$30, estimate); the VIBRATOR relay and its MOS module ($16.61 + $35.79, live) | bought route about $115 for one machine, with no current sensing; custom $61-83 a board, $306-414 for an order of 5 with the Pico 2s, the plugs and the duty (parts live, JLC's fees and the duty estimates; [below](#jlc-estimate)) | pluggable terminals, not jumper wires beside a stepper driver; every field signal crosses an isolation barrier (ISO1212, ISO7741, three ACS724 Hall sensors, an isolated DC-DC, the CL42T's own optos); a hardware watchdog stops the step pulses and brakes the vibrator; TVS and fuses on each supply. The CL42T stays bought | not a safety function. Over-travel is machine protection (the CL42T also alarms at a stall) | the piston's parts arrive about Jan 7; the board rides with 551's order (order by about Dec 22, here about Jan 5-9, estimate). The firmware runs on a bare Pico 2 too, so a breadboard version runs first coupons if the board is late | 25-40 h: schematic from 551's blocks, layout, firmware, `ftctl` backend (the firmware and backend are needed for the BYU piston either way) | **custom now** |
+| 2 | **Hopper vibration-motor driver with current sensing** | as row 1 (it is on the same board) | $52.40 bought (relay + MOS, live); custom about $3 of parts on board 1 (a DRV8876 $0.62 and an ACS724 $2.37 at JLC, live) | an H-bridge brakes the motor as the relay's NC contact does; its current shows a stalled motor, an open lead or a stuck shutter solenoid; the MCU times the pulse to about 1 ms, not the Pi's poll | not safety | as row 1 | +5-10 h on row 1 | **custom now, on board 1** |
 | 3 | **Pi I/O HAT**: isolated DI and DO, 4-20 mA, thermocouples | MCC 134 ($153), MCC 128 ($199), 8 Weidmüller MOS ($286 live), opto board and carrier ($40), USB-RS485 ($13), 490's Modbus input module (~$35, estimate): about $725 (BOM, live) | custom about $150-250 a board (estimate); the 8 PLC-RSC relays ($16.61 each, live) stay either way | today: three stacked HATs, a ribbon and many short jumpers, and MOS inputs that float at boot (C3's note). A HAT gives defined boot states, a hardware watchdog and TVS on every field input, but its first boards carry the layout risk (isolation, ADC noise next to 24 V switching) | none of it is safety: heaters and gas have hardware cut-offs without the Pi (K1, K2, CN708, K4). The MCC, opto and Waveshare boards aren't listed either, so a HAT loses no listing; the listed relays stay at the loads | on the critical path from the first purge (O₂, valves, heaters). Bought: in stock now. Custom: design, JLC and bring-up end in late January at best | 60-100 h plus new drivers in `ftctl` (`pinode.py` uses MCC's `daqhats` today) | **keep off-the-shelf now; custom later** |
 | 3a | – SSR drivers for the heaters | nothing: the SOLOs' 14 V pulse drives the Crydom D1D20s directly | – | the standalone SOLOs keep control running without the PC, by design | the CN708 and K2 limit is a hardware layer for the hot plate | – | – | **keep off-the-shelf** |
 | 3b | – the chiller and flow relays | K5/K6 (force-guided, the cooling string into both G9SE channels) and K7 (the pump's contactor) | – | listed force-guided relays and a contactor | **in or beside the safety chain** | – | – | **keep off-the-shelf; never custom** |
@@ -59,6 +61,180 @@ Digi-Key's or JLCPCB's API, with the time), **BOM** (`bom-full` and `budget-35k`
 | 10 | **Scan head ±15 V** (2 × HDR-150-15) | – | – | fuse each rail (io-list H-01) with the same fuse terminals as row 7 | – | – | – | **keep off-the-shelf** |
 | 11 | **MON10's front end** (closed loop, option at 0) | Finder 40.52 enable relay, the 0-10 V stage, the clamp and the watchdog | already planned as our own board (about $1,500 for the box, estimate, parts.csv MON10) | reuse 551's isolated 0-10 V stage | the enable relay is a process interlock, not the laser's safety chain | after first coupons, and after export control's answer | with row 4 | **custom later**, with row 4 |
 <!-- END verdicts -->
+
+## The piston and hopper board
+
+![The piston and hopper board's block diagram: the logic domain on the Pi's ground, the isolation barrier, the 24, 12 and 48 V domains, and the bought parts off the board](img/phb-block.png)
+
+[SVG](img/phb-block.svg). `python draw_phb.py` redraws it from [`img/phb-block.dot`](img/phb-block.dot).
+
+### What it does
+
+- **Runs the screw piston.** A PIO state machine on the Pico 2 makes the step pulses (counted, with ramps), and an
+  AM26C31 drives them differentially into the CL42T's opto inputs (PUL, DIR, ENA). The CL42T closes its own loop on
+  the motor's 1000-line encoder, and its ALM and PEND outputs come back to the Pico.
+- **Reads the linear scale.** The AS5311 adapter board (A16) gives 12-bit SSI positions within each 2 mm pole pair
+  of the 1 mm magnetic strip (0.488 µm counts). The Pico reads it at a few kHz and counts pole pairs from home, so
+  every layer's step is checked against the scale: the step-to-step check A16 was bought for.
+- **Reads the home and over-travel switches** (A12, 24 V) through two ISO1212 isolated inputs. The PIO program checks
+  the over-travel input of the direction it is moving before each pulse, so it stops without the CPU.
+- **Measures the piston's and the recoater's stroke currents.** Both 48 V feeds from the PS14S-48V37 pass through the
+  board, each through an ACS724 Hall sensor's primary. The Pico samples them through every stroke and sends `ftctl`
+  the trace. At constant speed the supply current rises with the load, so a jam, a powder bind or a dragging blade
+  shows as a rise over the stroke's own baseline. This is the BYU piston's and the X-LSM150A's version of issue 490's
+  stroke-load check, which needs an encoder neither of them has. Whether the rise clears the sensor's noise at these
+  loads is the first bench test (open check 5).
+- **Drives the hopper's vibration motor.** A DRV8876 H-bridge on the 12 V pulses the motor, then brakes it (both
+  low-side switches on), as the changeover relay's NC contact does today. The Pico times the pulse to about 1 ms
+  rather than the Pi's poll, and a third ACS724 measures the motor's current: a stalled motor, an open lead or a
+  stuck M3s shutter solenoid shows on the first pulse.
+- **Talks to `ftctl`** over USB (CDC serial): moves, homing, pulses, readings and a heartbeat.
+
+### Isolation
+
+Four domains on one board, with no copper between the logic ground and any field ground:
+
+- **Logic:** the Pico 2, the watchdog, the line driver and the SSI and ALM buffers, on the Pi's ground through USB.
+  It is powered from the 24 V through a B2405S-2WR3 isolated DC-DC (24 V to 5 V, 2 W), so it runs with USB unplugged
+  and its watchdog still works.
+- **24 V:** the switches' supply and the ISO1212s' field side (which the inputs power themselves).
+- **12 V:** the DRV8876, and an HT7533 LDO for the ISO7741's far side.
+- **48 V:** two pass-through feeds, each fused at 3 A, behind one 58 V TVS.
+- **What crosses:** the B2405S (power), the ISO1212s (the switches), the ISO7741 (the H-bridge's IN1, IN2 and
+  nSLEEP; nFAULT back), the three ACS724s (currents) and the CL42T's own optocouplers (PUL, DIR, ENA in; ALM, PEND
+  out).
+
+The AS5311 board runs from the logic domain's 5 V at the end of about 2 m of shielded cable. Mount it on insulating
+standoffs, so the logic ground meets the frame only through the Pi.
+
+### Safe states and watchdogs
+
+- **Every output is off until the firmware turns it on.** OUT_EN (GP15) drives the AM26C31's enable through a 4.7 kΩ
+  pull-down, so while the Pico is in reset, unprogrammed or booting, the outputs are high-Z and the CL42T sees no
+  pulses. The pull-downs are external and 4.7 kΩ or less because of the RP2350's E9 erratum (a pin with only the
+  internal pull-down can sit at about 2 V).
+- **With its inputs high-Z, the CL42T holds position** (an unpowered ENA opto means enabled on drivers of this kind;
+  to confirm in its manual). Holding is the safer state for a vertical piston on a ball screw, which can back-drive.
+- **The vibrator brakes if the logic side dies.** The ISO7741's outputs go high when its logic side loses power, and
+  IN1 = IN2 = high is the DRV8876's brake.
+- **A TPS3823 resets the Pico** if the firmware stops toggling GP22 for about 1.6 s, which floats every output back
+  to its pull-down. The RP2350's own watchdog and `ftctl`'s heartbeat sit inside that: if the Pi goes quiet for
+  0.5 s during a move, the firmware stops the piston and brakes the vibrator.
+- **None of this is a safety function.** If EHS wants the piston to stop when the lid opens, that is done with
+  listed parts in the CL42T's supply ([below](#the-safety-chain-stays-off-custom-boards)), not on this board.
+
+### Pin map (Pico 2)
+
+| Pico 2 pin | Net | Goes to |
+|---|---|---|
+| GP0, GP1 | UART TX, RX | debug header |
+| GP2, GP3 | SSI_CSn, SSI_CLK | 74HCT125 (5 V out) to the AS5311 |
+| GP14 | SSI_DO | LVC2G17 (5 V-tolerant in) from the AS5311 |
+| GP4, GP5 | I2C SDA, SCL | spare header (a later sensor) |
+| GP6-GP9 | HOME, OT_LOW, OT_HIGH, IN_SPARE | ISO1212 outputs |
+| GP10, GP11, GP12 | STEP, DIR, ENA | AM26C31 inputs (fourth channel spare, from GP13) |
+| GP15 | OUT_EN | AM26C31 enable, 4.7 kΩ pull-down |
+| GP16, GP17, GP18 | VIB_IN1, VIB_IN2, VIB_nSLEEP | ISO7741 to the DRV8876 |
+| GP19 | VIB_nFAULT | ISO7741 back from the DRV8876 |
+| GP20, GP21 | ALM, PEND | LVC2G17 from the CL42T's opto outputs, pull-ups to 3.3 V |
+| GP22 | WDI | TPS3823 |
+| GP26 (ADC0), GP27 (ADC1), GP28 (ADC2) | I_VIB, I_PISTON, I_RECOATER | the ACS724s, through 10k/20k dividers and RC filters |
+| ADC3 (internal) | VSYS/3 | the isolated 5 V, for the ACS724s' ratiometric correction |
+| RUN | nRESET | TPS3823 |
+| GP25 | LED | the Pico's own LED (heartbeat) |
+
+### Parts, read live
+
+<!-- BEGIN phb-parts -->
+| Ref | What it does | Part | Qty | Placed | JLCPCB: LCSC, stock, price at 10 | Digi-Key: stock, price at 1 |
+|---|---|---|---:|---|---|---|
+| U1 | Raspberry Pi Pico 2 (RP2350), socketed: a field-replaceable module, as issue 551's board | SC1631 | 1 | loose | not stocked (the search returns an unrelated part) | [SC1631](https://www.digikey.com/en/products/detail/raspberry-pi/SC1631/24627136): 34,334, $6.12 |
+| J1,J2 | 1 x 20 female headers, 2.54 mm, for the Pico 2 | PZ254-1-20-Z-8.5 | 2 | JLC | C2894943 (extended), 591, $0.25 | [PPTC201LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC201LFBN-RC/810158): 20,346, $1.14 |
+| U2 | quad RS-422 line driver, 5 V: PUL, DIR and ENA into the CL42T's opto inputs, one spare | AM26C31IDR | 1 | JLC | C34923 (extended), 58,892, $0.28 | [AM26C31IDR](https://www.digikey.com/en/products/detail/texas-instruments/AM26C31IDR/1689905): 77,452, $1.49 |
+| U3 | quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK | 74HCT125PW,118 | 1 | JLC | C131316 (extended), 3,535, $0.38 | SN74HCT125PWR: no exact match |
+| U4,U5 | dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and PEND | SN74LVC2G17DBVR | 2 | JLC | C10429 (extended), 71,784, $0.18 | [SN74LVC2G17DBVR](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC2G17DBVR/479735): 824,116, $0.24 |
+| U10 | supervisor with a 1.6 s watchdog: resets the Pico if the firmware stops kicking it | TPS3823-33DBVR | 1 | JLC | C7719 (extended), 61,352, $0.36 | [TPS3823-33DBVR](https://www.digikey.com/en/products/detail/texas-instruments/TPS3823-33DBVR/277000): 72,172, $1.65 |
+| U11 | isolated DC-DC, 24 V to 5 V, 2 W: the logic domain's power, from 24 V CTRL | B2405S-2WR3 | 1 | JLC | C5365312 (extended), 265, $1.09 | [B2405S-2WR3](https://www.digikey.com/en/products/detail/mornsun-america-llc/B2405S-2WR3/13968733): 0, $2.71, not for new designs |
+| U6,U7 | dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare | ISO1212DBQR | 2 | JLC | C2859667 (extended), 4,140, $0.79 | [ISO1212DBQR](https://www.digikey.com/en/products/detail/texas-instruments/ISO1212DBQR/7931888): 0, $1.33 |
+| U9 | 4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT | ISO7741DWR | 1 | JLC | C571196 (extended), 3,344, $1.08 | [ISO7741DWR](https://www.digikey.com/en/products/detail/texas-instruments/ISO7741DWR/6165181): 0, $3.56 |
+| U12,U13,U15 | Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current, the CL42T's 48 V feed (the piston's stroke current) and the recoater's 48 V feed (the X-LSM150A has no encoder) | ACS724LLCTR-05AB-T | 3 | JLC | C459328 (extended), 384, $2.37 | [ACS724LLCTR-05AB-T](https://www.digikey.com/en/products/detail/allegro-microsystems/ACS724LLCTR-05AB-T/5400755): 0, $4.27 |
+| U8 | brushed-DC H-bridge, 37 V, 3.5 A: the hopper's vibration motor (and the M3s shutter's solenoid) | DRV8876PWPR | 1 | JLC | C575551 (extended), 18,164, $0.62 | [DRV8876PWPR](https://www.digikey.com/en/products/detail/texas-instruments/DRV8876PWPR/10270191): 0, $1.95 |
+| U14 | LDO 3.3 V from 12 V: the isolator's field side and the H-bridge's logic | HT7533-1 | 1 | JLC | C14289 (basic), 235,784, $0.13 | [HT7533-1](https://www.digikey.com/en/products/detail/umw/HT7533-1/17635239): 9,576, $0.25 |
+| D1 | Schottky, 3 A: 24 V reverse-polarity protection | SS34 | 1 | JLC | C8678 (basic), 1,296,895, $0.03 | [SS34-E3/57T](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/SS34-E3-57T/1091554): 35,970, $1.02 |
+| D2 | Schottky: the isolated 5 V into the Pico's VSYS beside USB | B5819W | 1 | JLC | C64885 (extended), 335,735, $0.02 | B5819W-7-F: no exact match |
+| D3 | TVS 33 V: 24 V input | SMBJ33A | 1 | JLC | C10219 (extended), 10,415, $0.09 | [SMBJ33A-13-F](https://www.digikey.com/en/products/detail/diodes-incorporated/SMBJ33A-13-F/775754): 0, $0.63 |
+| D4 | TVS 15 V: 12 V input | SMBJ15A | 1 | JLC | C83846 (extended), 43,368, $0.13 | [SMBJ15A-13-F](https://www.digikey.com/en/products/detail/diodes-incorporated/SMBJ15A-13-F/814781): 856,876, $0.63 |
+| D5 | TVS 58 V: 48 V input | SMBJ58A-13-F | 1 | JLC | C135085 (extended), 30,596, $0.29 | [SMBJ58A-13-F](https://www.digikey.com/en/products/detail/diodes-incorporated/SMBJ58A-13-F/814635): 151,798, $0.59 |
+| F1 | fuse 500 mA: 24 V input | 0451.500MRL | 1 | JLC | C142836 (extended), 5,192, $0.22 | [0451.500MRL](https://www.digikey.com/en/products/detail/littelfuse-inc/0451-500MRL/700814): 524, $2.47 |
+| F2,F5 | fuses 3 A: the 48 V feeds through to the CL42T and to the recoater | 0451003.MRL | 2 | JLC | C13982 (extended), 15,228, $0.22 | [0451003.MRL](https://www.digikey.com/en/products/detail/littelfuse-inc/0451003-MRL/700824): 30,384, $2.47 |
+| F3 | PTC 1.1 A hold, 33 V: the 12 V vibrator input (motor 0.45 A, shutter 0.3 A) | mSMD110-33V | 1 | JLC | C70119 (extended), 64,598, $0.07 | [1812L110/33MR](https://www.digikey.com/en/products/detail/littelfuse-inc/1812L110-33MR/2023966): 283,494, $0.74 |
+| F4 | PTC 0.2 A hold: the prox switches' 24 V | mSMD020-60V | 1 | JLC | C70108 (extended), 46,666, $0.05 | 1812L020/60MR: no exact match |
+| J3-J11 | pluggable terminal headers, 3.81 mm (2, 4, 6, 8 way) | KF2EDGR-3.81-4P | 9 | JLC | C441184 (extended), 24,614, $0.10 | [1803293](https://www.digikey.com/en/products/detail/phoenix-contact/1803293/260576): 15,714, $1.51 |
+| P3-P11 | their plugs | KF2EDGK-3.81-4P | 9 | loose | C440860 (extended), 12,451, $0.26 | [1803581](https://www.digikey.com/en/products/detail/phoenix-contact/1803581/260530): 21,324, $3.14 |
+
+Read live through Digi-Key's API (v4) and JLCPCB's parts library, 2026-12-17T08:22Z to 2026-12-17T08:23Z UTC.
+<!-- END phb-parts -->
+
+Passives (about 60 resistors and capacitors, JLC basic parts) are in the estimate below as a lump. The schematic
+names each one.
+
+### JLC estimate
+
+<!-- BEGIN phb-estimate -->
+| | 5 boards, assembled |
+|---|---:|
+| PCB, 4-layer, about 100 x 72 mm (estimate) | $8-25 |
+| Assembly setup, stencil and 19 extended-part fees ($3 each) | $66.50 |
+| SMT and through-hole joints (estimate: 400 and 140 a board) | $15.51 |
+| Parts JLC places, at its live prices with 10 % attrition | $86.72 |
+| Basic passives and LEDs (estimate) | $10-20 |
+| **JLC goods** | **$187-214** |
+| US duty and fees (25-55 %, estimate) | $47-118 |
+| Half of one DHL shipment with issue 551's board (estimate) | $10-20 |
+| Bought loose: 5 Pico 2 (Digi-Key, live) and the terminal plugs (JLC, live) | $42.28 |
+| Off the board: UM 72 DIN carrier (as the opto board's, parts.csv C3) | $20.00 |
+| **Total for 5 boards** | **$306-414** |
+| A board | $61-83 |
+
+Extended parts (JLC charges a loading fee for each): 0451.500MRL, 0451003.MRL, 74HCT125PW,118, ACS724LLCTR-05AB-T, AM26C31IDR, B2405S-2WR3, B5819W, DRV8876PWPR, ISO1212DBQR, ISO7741DWR, KF2EDGR-3.81-4P, PZ254-1-20-Z-8.5, SMBJ15A, SMBJ33A, SMBJ58A-13-F, SN74LVC2G17DBVR, TPS3823-33DBVR, mSMD020-60V, mSMD110-33V.
+<!-- END phb-estimate -->
+
+Five boards: one for FT-1, one spare, and three for bench work or a second machine. JLC can assemble as few as 2 of
+the 5 PCBs, which saves about $50 of parts but not the fees.
+
+### Open design checks
+
+1. **The CL42T's manual** (StepperOnline's page refused the read today): its input levels (5 V differential assumed),
+   ENA's polarity (unpowered = enabled assumed), ALM and PEND (open-collector optos assumed) and whether the V4.1 has
+   PEND at all.
+2. **Where the CL42T's power comes from.** The plan doesn't say. Here it shares the PS14S-48V37 with the recoater
+   (3.75 A for both); the other choice is a fused 24 V branch, at a lower top speed.
+3. **The prox switches' output** (24 V PNP, normally open assumed for DW-AS-623-M8-001) and their cable runs.
+4. **The AS5311** is discontinued at Digi-Key (6,322 chips in stock there today): buy a spare adapter board (A23 in
+   the cap check). Its SSI is 5 V single-ended over about 2 m: clock it at 250 kHz or less, and simulate the cable in
+   the layout run.
+5. **The stroke-current signal.** The CL42T's closed loop trims its phase current to the load, which helps; the
+   X-LSM150A's open loop does not. Bench test with a $10 ACS724 carrier on the piston kit when it arrives (about
+   Jan 7). If the Hall sensors' noise hides the load, an AMC3301 and a shunt per feed is the precise option.
+6. **The DRV8876's current limit:** RIPROPI and VREF set a trip of about 1.2 A, about 2.5 times the motor's 0.45 A.
+   Check AIPROPI and the motor's start current (and F3's trip) in the datasheets.
+7. **The B2405S-2WR3 is unregulated** (its 5 V moves with load), and the ACS724s are ratiometric to it: the firmware
+   reads VSYS on ADC3 and corrects. Digi-Key marks it not for new designs, and JLC had 265 in stock today: pick a
+   second source in the layout run.
+8. **The RP2350's E9 erratum:** external pull-downs of 4.7 kΩ or less on every enable; no internal pull-downs.
+9. **Plugs that can't be swapped:** the 12 V and 48 V plugs differ in size from the 24 V ones. Reverse polarity on
+   them is caught by each TVS and fuse, not prevented.
+10. **Heat:** the board's dissipation is about 1 W; check the warmest corner of the cabinet in the layout run.
+
+### Firmware and `ftctl`
+
+- The firmware uses the same toolchain as 551's board, and two PIO programs: the step generator (with the
+  over-travel check) and the SSI reader (18 bits: 12 of position, then the AS5311's status and parity bits).
+- An `ftctl` backend for the BYU piston (move, home, position, the stroke-current trace) with the Zaber piston's
+  interface. Issue 490's `stroke.py` then gets a second load source, the supply-current traces, for both the piston
+  and the recoater.
+- None of it waits on the board: it runs on a bare Pico 2 with a breadboard driver stage from the day the piston's
+  parts arrive.
 
 ## The safety chain stays off custom boards
 
@@ -86,7 +262,9 @@ listed parts (a third safety output, or a listed relay in the drives' supply), n
 
 - **Order 1, now:** 551's scan controller and the piston and hopper board, as two designs in one JLCPCB order
   (5 of each, assembled), one DHL shipment and one customs entry. Both use the Pico 2, the same 24 V input protection
-  and the same USB and status-LED blocks, so the second board copies the first's schematic sheets.
+  and the same USB and status-LED blocks, so the second board copies the first's schematic sheets. Neither 549's nor
+  551's branch was on GitHub when this ran, so this board's blocks are drawn here first; whichever run lays out first
+  shares its sheets with the other.
 - **Order 2, after first coupons:** the Pi I/O HAT and the photodiode front end (with MON10's), if they are still
   wanted then.
 
@@ -96,20 +274,24 @@ before first coupons, and Chinese New Year (Feb 6, 2027) slows JLC from late Jan
 
 ## Cost under the $35,000 cap
 
-budget-35k (PR 547) puts the `now` list at **$32,161**, $2,839 under the cap. This survey adds (estimates until the
-next section's live reads):
+`python cap_check.py` copies budget-35k into a temporary folder, adds this folder's
+[`out/budget-adds.csv`](out/budget-adds.csv) to its `adds.csv`, drops A11 (the Teensy 4.1) and runs budget-35k's own
+`budget.py` ([`out/cap-check.txt`](out/cap-check.txt)):
 
-| | Now | Note |
+| | Now | Basis |
 |---|---:|---|
-| Piston and hopper board: 5 assembled from JLC, its off-board parts and the duty | +$200-350 | shares 551's shipping |
-| Less what it replaces: the Teensy 4.1 (A11), one PLC-RSC relay and one MOS module | −$84 | live and BOM |
-| 24 V branch fuses: six Phoenix UT 4-HESI terminals and fuses | +$60-120 | live |
-| **Net** | **+$180-390** | |
+| budget-35k as merged (PR 547) | $32,161 | `budget.py` |
+| A22: the piston and hopper board, 5 from JLC with the Pico 2s, plugs, duty and half the DHL shipment | +$414 | upper end of $306-414 (parts live) |
+| A23: a spare AS5311 adapter board | +$16.66 | BOM (A16's basis) |
+| A24: six 24 V branch fuse terminals (Phoenix UT 4-HESI) with fuses | +$120 | upper end; terminals $9.39 each, live |
+| less A11, the Teensy 4.1 | −$31.50 | BOM |
+| **`now` total** | **$32,680** | **PASS, $2,320 under the cap** |
 
-That leaves about $2,450-2,650 under the cap before 551's board, whose own run prices it.
+The VIBRATOR relay and its MOS module, which the board frees, stay in the list as spares. Issue 551's board is
+priced in its own run and comes out of the same $2,320. The rows are not in budget-35k's `adds.csv` yet: to make them
+real, copy them in (renumbered if 551's rows have taken A22-A24) and run `budget.py` there.
 
 ## Not done yet
 
-This is the first push. Still to come in this run: the piston and hopper board's block diagram, its parts with live
-Digi-Key and JLC reads, the JLC estimate, a schematic, and the drafted follow-up ping for its layout, simulation and
-video.
+The schematic and the drafted follow-up ping for this board's layout, simulation and video are still to come in this
+run.
