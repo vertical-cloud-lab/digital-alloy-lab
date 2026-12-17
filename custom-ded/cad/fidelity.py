@@ -19,9 +19,12 @@ UPGRADE = {
             "drawings to buyers); then B or A",
     "motion": "get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, "
               "see the module check above), or pick another series with a STEP; then B or A",
-    "feed": "NTO feeders (BOM H03): ask the seller for an outline drawing, or retry its Alibaba listing through the "
-            "Pi rig (captcha on 2026-12-17). Ring, plate gland and the hoses on the head: redraw with the head's "
-            "real powder inlets (built in head_parts). The rest is A, B or M (issue 518)",
+    "feed": "NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, "
+            "behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's "
+            "reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a "
+            "feeder whose maker publishes its outline (fit table in out/feeders-gas.md). Ring, plate gland and the "
+            "hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, "
+            "C or M (issue 518)",
     "gas": "Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A)",
     "laser": "Raycus gives outline drawings in its user guide; a STEP would make it A",
     "lower": "outline from the chosen part's data sheet",

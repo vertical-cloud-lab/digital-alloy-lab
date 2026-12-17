@@ -51,7 +51,10 @@ SRC_FG = {
     "raycham_pgf": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, "
                    "10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, " + R + ", its stack scaled "
                    "from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha "
-                   "from the runner and through the Pi on 2026-12-17",
+                   "from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is "
+                   "listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its "
+                   "reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/"
+                   "nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions",
 }
 
 
@@ -109,6 +112,14 @@ VENDOR_FG = [
      {"rc-pgf-s_580.jpg": "51bde29480aba33e27addc34d1a24ed327278da11783ce1cabdb53b8d47c71bd"},
      "Read 2026-12-17 04:09Z. Scaled at 2.01 mm/px from the published 100 cm height; the cabinet width checks at "
      "351 mm against the published 35 cm."),
+    ("NTO-family double-barrel disc feeder, photo on the brand reseller's page (Demark, 'Laser Cladding Powder Feeder' section of its NTO head page)",
+     "https://www.demarkchina.cn/uploads/28903/products/20241217113445717f4.jpg",
+     {"20241217113445717f4.jpg": "cdffb66e7767f3c46b5b4ba83f0e9da3c458bb5724a0ed9a7394bac62c40b13c"},
+     "Read 2026-12-17 06:57Z. White cabinet on four casters, a 7 in. class touch screen with a selector and green and "
+     "red buttons, a rotameter on each side panel, and two clear tube hoppers on round disc housings. Scaled at about "
+     "1.45 mm/px from an assumed 200 mm screen bezel, checked against the buttons' 22 mm-type bezels (estimate): "
+     "about 455 mm wide over the side rotameters and 0.83-0.9 m to the hopper caps; depth not visible. Not the H03 "
+     "unit itself (hopper count and size unconfirmed), so the feeders stay D."),
     ("Oerlikon Metco Twin 150-LC data sheet DSE-0122.2", "https://www.metcojoiningcladding.com/ecoma/files/"
      "DSE-0122_Twin150-LC_EN.pdf?download=true",
      {"DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"},

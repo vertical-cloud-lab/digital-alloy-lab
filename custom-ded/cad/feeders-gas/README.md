@@ -30,9 +30,12 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 - **Merging:** a local trial merge with the other five CAD branches built and passed `checks.py` in both variants,
   with no clash in this subsystem. The main hose follows the head branch's new gland on its own (open question 10).
 - **Grades** (60 parts in this subsystem): A 2, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
-  three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO listing
-  showed a captcha from the runner and through the lab Pi. If the real unit is bigger, a pair of Guosheng-size
-  cabinets (533 x 480 x 1617 mm) would still fit the floor zone. A Greenstone or Metco dual-hopper cabinet would not.
+  three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO unit's
+  size is not published anywhere this run could reach: it is listed only on Alibaba, which showed a captcha on every
+  route from the runner and the lab Pi, and the NTO family's reseller page shows its cabinet without dimensions.
+  Seven of the ten cabinets whose makers publish a size would fit the floor zone, including a pair of Guosheng-size
+  units (533 x 480 x 1617 mm). A Greenstone or Metco dual-hopper cabinet, or two Xinghe Keer monocular units, would
+  not.
 
 ## Before and after
 
@@ -141,6 +144,25 @@ different regulator, but it shows the family's outlet 45 deg below horizontal; t
 - Published cabinets range from 0.95 to 1.73 m tall and up to 647 x 671 mm. The fit table in `out/feeders-gas.md`
   shows that a pair of Guosheng-size units (533 x 480 x 1617 mm, 75 kg) would fit at X 1135-1615. A Greenstone dual
   (647 x 671 mm) or a Metco Twin 150 (645 x 622 mm) would not fit between the mixer and the robot scene (X 1700).
+- **Second search (retry run, 2026-12-17 06:53-07:11 UTC).** No outline, mass, hopper size or count, hopper bottom,
+  groove or remote input for the NTO unit turned up anywhere. The listing exists only on Alibaba. Its trade search,
+  showroom pages, guessed seller minisites and the Spanish and German mirrors all showed the captcha, and 1688 showed
+  its own. Made-in-China, AliExpress, Global Sources (403) and eBay (403) have no NTO feeder.
+  - "NTO" is a Chinese cladding-head brand. Its reseller Demark, which the BOM audit also saw on Alibaba, shows the
+    family's feeders on its
+    [NTO head page](https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html):
+    a white double-barrel cabinet on four casters, with a 7 in. class touch screen, a selector and start and stop
+    buttons, a rotameter on each side panel and two clear tube hoppers on round disc housings, and a six-hopper
+    version. It gives no dimensions.
+  - Scaled from that photo at about 1.45 mm/px (an assumed 200 mm screen bezel, checked against the buttons' 22 mm-type
+    bezels; estimate), the double-barrel cabinet is about 455 mm wide over its rotameters and 0.83-0.9 m to the hopper
+    caps. Its depth is not visible. It would fit the floor zone if it is less than 680 mm deep.
+  - That photo is not the H03 unit, which may have one hopper or two, so it doesn't raise the grade. The proxy stays
+    the Raycham, whose maker publishes its size.
+  - Five more cabinets with a published size are now in the fit table: Greenstone's PVS modular single tube
+    (250 x 290 x 945 mm) and PVS cabinet (535 x 480 x 1400 mm), Xinghe Keer's monocular (600 x 500 x 1400 mm) and
+    binocular (500 x 570 x 1300 mm), and Nistar's PFM01 (360 x 480 x 1355 mm, listed at about $8,000). Only
+    Oerlikon Metco publishes a dimensioned outline drawing. None of them publishes a STEP.
 
 ### Hoses and the Y mixer
 
@@ -256,8 +278,11 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    (head_x + 115, head_y, plate0 + 38). So when the two branches meet, keep `hose_route`'s one-line delegation to
    `FG.main_hose_route` and the hose follows the new gland with no further edit (item 10).
 2. **NTO feeder size and hopper bottom:** ask the seller (Shenzhen YC-Mech) for an outline drawing, the hopper
-   bottom (cone or stirred flat) and the remote speed input. Then swap `CAB` in `feeders_gas.py` and re-run the
-   checks. If the unit is taller than 1.25 m, it must start at X 1135 or more.
+   count and bottom (cone or stirred flat), the disc groove and the remote speed input. Messaging the seller needs an
+   Alibaba sign-in, so a person has to ask. Then swap `CAB` in `feeders_gas.py` and re-run the
+   checks. If the unit is taller than 1.25 m, it must start at X 1135 or more. If the seller can't send a drawing,
+   the alternative is a feeder whose maker publishes its size (the fit table in `out/feeders-gas.md`). That
+   would move these six parts to B or C.
 3. **Heel in the feedstock study:** `custom-ded/lab-fit/feedstock_use.py` uses HEEL_G = 30 g. That is within the
    bought-feeder range above. The weighing feeder's heel is 0.05 g, so lots run on it waste almost nothing.
 4. **O2 analyzer (BOM G05, the enclosure branch's):** PR 529 takes it over (`enclosure_parts.exhaust_parts`) but

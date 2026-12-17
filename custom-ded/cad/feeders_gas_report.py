@@ -59,6 +59,18 @@ CANDIDATES = [
      "additive-manufacturing/"),
     ("Oerlikon Metco Twin 150 (645 x 622 x 1733 mm, 110 kg)", 645.0, 622.0, 1733.0, 2,
      "https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf"),
+    # added by the retry run, read 2026-12-17 07:08-07:10Z (W x D x H as each maker gives it)
+    ("Greenstone PVS modular single-tube feeder (250 x 290 x 945 mm, 3 or 9 L)", 250.0, 290.0, 945.0, 1,
+     "https://www.greenstone-tech.com/machinery-equipment/pvs-integrated-powder-feeder/"),
+    ("Greenstone PVS integrated cabinet (535 x 480 x 1400 mm, 3 L)", 535.0, 480.0, 1400.0, 1,
+     "https://www.greenstone-tech.com/machinery-equipment/pvs-integrated-powder-feeder/"),
+    ("Qingdao Xinghe Keer monocular feeder (600 x 500 x 1400 mm, 4 L)", 600.0, 500.0, 1400.0, 1,
+     "https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html"),
+    ("Qingdao Xinghe Keer binocular feeder (500 x 570 x 1300 mm, 2 x 1.5 L)", 500.0, 570.0, 1300.0, 2,
+     "https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html"),
+    ("Suzhou Nistar PFM01, single hopper (360 x 480 x 1355 mm, listed at US$7,800)", 360.0, 480.0, 1355.0, 1,
+     "https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailrpLYVyvKSFkd/"
+     "China-Rotary-Disk-Pneumatic-Powder-Feeder-Pem01.html"),
 ]
 # Floor zone for the cabinets (model.py and feeders_gas.LAY): X from the right side skin (1000, +10 mm) to the robot
 # scene (X >= 1700, -10 mm); Y from behind the weighing stand (Y -40, +10 mm) to the gas panel's back line (Y 1066).
@@ -385,7 +397,12 @@ def render(r):
     for x in r["fit"]:
         L.append(f"| [{x['unit']}]({x['url']}) | {x['cabinets']} | {'yes' if x['fits'] else 'no'} | "
                  + (f"{x['x_used'][0]:.0f}-{x['x_used'][1]:.0f} | {x['y_used']:.0f} |" if x["fits"] else "- | - |"))
-    L.append("")
+    L += ["", f"{sum(x['fits'] for x in r['fit'])} of the {len(r['fit'])} published units fit. The NTO family's own "
+          "double-barrel cabinet, on its reseller's page (FIDELITY.md, vendor files), scales to about 455 mm wide "
+          "over its side rotameters and 0.83-0.9 m to the hopper caps (about 1.45 mm/px from an assumed 7 in. "
+          "screen, estimate); its depth is not visible. One such cabinet would fit the zone in either orientation "
+          "if it is less than 680 mm deep. It is not confirmed as the H03 unit, which may have one hopper or two.",
+          ""]
 
     # carrier lines
     L += ["## Carrier lines, panel to feeders", "",

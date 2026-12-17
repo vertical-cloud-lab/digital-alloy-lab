@@ -367,6 +367,78 @@
    "url": "https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf",
    "x_used": null,
    "y_used": null
+  },
+  {
+   "unit": "Greenstone PVS modular single-tube feeder (250 x 290 x 945 mm, 3 or 9 L)",
+   "w": 250.0,
+   "d": 290.0,
+   "h": 945.0,
+   "cabinets": 2,
+   "x0": 1010.0,
+   "fits": true,
+   "url": "https://www.greenstone-tech.com/machinery-equipment/pvs-integrated-powder-feeder/",
+   "x_used": [
+    1010.0,
+    1300.0
+   ],
+   "y_used": 500.0
+  },
+  {
+   "unit": "Greenstone PVS integrated cabinet (535 x 480 x 1400 mm, 3 L)",
+   "w": 535.0,
+   "d": 480.0,
+   "h": 1400.0,
+   "cabinets": 2,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.greenstone-tech.com/machinery-equipment/pvs-integrated-powder-feeder/",
+   "x_used": [
+    1135.0,
+    1615.0
+   ],
+   "y_used": 1070.0
+  },
+  {
+   "unit": "Qingdao Xinghe Keer monocular feeder (600 x 500 x 1400 mm, 4 L)",
+   "w": 600.0,
+   "d": 500.0,
+   "h": 1400.0,
+   "cabinets": 2,
+   "x0": 1135.0,
+   "fits": false,
+   "url": "https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html",
+   "x_used": null,
+   "y_used": null
+  },
+  {
+   "unit": "Qingdao Xinghe Keer binocular feeder (500 x 570 x 1300 mm, 2 x 1.5 L)",
+   "w": 500.0,
+   "d": 570.0,
+   "h": 1300.0,
+   "cabinets": 1,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html",
+   "x_used": [
+    1135.0,
+    1635.0
+   ],
+   "y_used": 570.0
+  },
+  {
+   "unit": "Suzhou Nistar PFM01, single hopper (360 x 480 x 1355 mm, listed at US$7,800)",
+   "w": 360.0,
+   "d": 480.0,
+   "h": 1355.0,
+   "cabinets": 2,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailrpLYVyvKSFkd/China-Rotary-Disk-Pneumatic-Powder-Feeder-Pem01.html",
+   "x_used": [
+    1135.0,
+    1615.0
+   ],
+   "y_used": 720.0
   }
  ],
  "footprint": {
