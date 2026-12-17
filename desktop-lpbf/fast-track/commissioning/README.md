@@ -806,6 +806,7 @@ build team should line them up before the stage that needs them.
 | Low-resistance ohmmeter or installation tester (IEC 61557-4) | 2 | the electrician's |
 | Hot-air rework station, thin type K probes, Kapton tape, hot plate | 3, 11 | — |
 | 5–10 L bucket, stopwatch, 1 g scale | 4, 5 | the timed flow catch |
+| An MCC 134 input for the calorimeter's series-opposed pair | 4, 5, 13 | the stage's ch3, borrowed with the heaters off; or a second MCC 134 ($153, parts.csv C3), the wiring thread's call |
 | Thorlabs DET10A2 kit (parts.csv L9b, option) and the PicoScope | 6 | $496 (source) |
 | Spare MK-18b plates (already ×2), flatbed scanner at 2400 dpi with a chrome-on-glass grid, or a CMM | 7, 8 | metrology lab |
 | Microscope with a reticle or stage micrometer | 8, 14, 15 | — |
@@ -838,6 +839,8 @@ Read on 2026-12-17 unless noted. No publisher PDFs are kept here.
   by Hioki and In Compliance Magazine. NFPA 79 and IEC 60204-1 continuity tests (not read in full).
 - Sensata-Airpax 67L075 (75 ± 5 °C, NC, TO-220): distributor listings and RS's sheet, through search.
 - Alpha Omega Series 3000 trace O₂ analyzer datasheet (response, sample flow and pressure, accuracy).
+- MCC 134 electrical specification, rev 1.0 (2019): 24 bits, ±78.125 mV, types J, K, R, S, T, N, E and B, 1 s
+  update interval; no noise figure given.
 - IPG YLR-series datasheet (rev 2/26) and the 24-pin interface figures quoted in `control/README.md` §5.
 - ASTM E230 (thermocouple tolerances), ASTM E563 (ice point), ASTM B311 (density of PM materials, < 2 % porosity).
 - NIST Chemistry WebBook, water: Antoine parameters (Bridgeman and Aldrich 1964, 344–373 K). NIST Monograph 175:
@@ -845,6 +848,11 @@ Read on 2026-12-17 unless noted. No publisher PDFs are kept here.
 - Schniedenharn, Wiedemann and Schleifenbaum (2018), Rapid Prototyping Journal 24(8): 1296–1304,
   doi:10.1108/RPJ-07-2017-0149: hot-film shielding-gas measurements in an LPBF chamber, calibrated in argon.
 - Bosio et al. (2019), Materials & Design 181: 107949, doi:10.1016/j.matdes.2019.107949.
+- Tanaka et al. (2001), Metrologia 38: 301–309, doi:10.1088/0026-1394/38/4/3: the density of water against
+  temperature, used by `coupon_density`.
+- Prices: TEquipment's Ohaus PX124 AM page (catalog 30429838: $2,884.05, list $3,393.00, in stock); Rice Lake's
+  Pioneer PX series page, Options table (191877, density kit, list $1,465.00), read through the CubXL Pi rig because
+  the page refuses the runner. Fisher's kit page (01919323) put up a security check, so it wasn't read.
 - Tang, Pistorius and Beuth (2017), the lack-of-fusion criterion, as used in `process/meltpool.py`.
 - This repo: `process/README.md` (§1.2, §1.4, §2.2, §6), `process/meltpool.py`, `analysis/out/cfd/results.md`,
   `analysis/coupled/README.md`, `control/README.md`, `control/ftctl/config.py`, `fab/parts.py`, `parts.csv`.
