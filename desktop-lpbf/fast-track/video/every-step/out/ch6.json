@@ -1,0 +1,848 @@
+{
+ "chapter": 6,
+ "title": "Testing and commissioning",
+ "frames": 49514,
+ "seconds": 1650.467,
+ "beats": [
+  {
+   "id": "6.0001",
+   "heading": "",
+   "section": "Overview",
+   "start": 0.0,
+   "dur": 15.2,
+   "frames": 456,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "6.0002",
+   "heading": "The ladder the checks climb",
+   "section": "Overview",
+   "start": 15.2,
+   "dur": 19.567,
+   "frames": 587,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0003",
+   "heading": "What this chapter leaves to others",
+   "section": "Overview",
+   "start": 34.767,
+   "dur": 18.6,
+   "frames": 558,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0004",
+   "heading": "Nothing here is measured yet",
+   "section": "Overview",
+   "start": 53.367,
+   "dur": 18.2,
+   "frames": 546,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0005",
+   "heading": "When each check happens",
+   "section": "Overview",
+   "start": 71.567,
+   "dur": 19.6,
+   "frames": 588,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0006",
+   "heading": "One rule: power only in the closed box",
+   "section": "Overview",
+   "start": 91.167,
+   "dur": 19.633,
+   "frames": 589,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0007",
+   "heading": "Five sign-offs at every stage",
+   "section": "Overview",
+   "start": 110.8,
+   "dur": 20.933,
+   "frames": 628,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0008",
+   "heading": "Day 0: the laser safety officer",
+   "section": "People gates",
+   "start": 131.733,
+   "dur": 19.4,
+   "frames": 582,
+   "visual": "image",
+   "gap": "Not sent yet: the LSO request (BYU's laser-safety pages need a login)"
+  },
+  {
+   "id": "6.0009",
+   "heading": "Day 0: EHS and the fire marshal",
+   "section": "People gates",
+   "start": 151.133,
+   "dur": 22.8,
+   "frames": 684,
+   "visual": "image",
+   "gap": "Open with EHS: confirming the lab's aluminum approval covers FT-1"
+  },
+  {
+   "id": "6.0010",
+   "heading": "Day 0: the laser's own circuit",
+   "section": "People gates",
+   "start": 173.933,
+   "dur": 17.0,
+   "frames": 510,
+   "visual": "list",
+   "gap": "Open with Facilities: the laser's 208/240 V circuit"
+  },
+  {
+   "id": "6.0011",
+   "heading": "Written procedures and training",
+   "section": "People gates",
+   "start": 190.933,
+   "dur": 20.6,
+   "frames": 618,
+   "visual": "image",
+   "gap": "Not written yet: the SOP, the service procedure and the training records"
+  },
+  {
+   "id": "6.0012",
+   "heading": "The people gates, and when each closes",
+   "section": "People gates",
+   "start": 211.533,
+   "dur": 16.833,
+   "frames": 505,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "6.0013",
+   "heading": "The laser arrives: the no-emission check",
+   "section": "S1 · arrival, no emission",
+   "start": 228.367,
+   "dur": 19.0,
+   "frames": 570,
+   "visual": "image",
+   "gap": "Open: powering the laser needs its 208/240 V circuit, which the plan gates only for emission"
+  },
+  {
+   "id": "6.0014",
+   "heading": "The laser's interface, measured",
+   "section": "S1 · arrival, no emission",
+   "start": 247.367,
+   "dur": 20.233,
+   "frames": 607,
+   "visual": "list",
+   "gap": "Unknown until measured: this unit's pins, and whether it has an analog power input"
+  },
+  {
+   "id": "6.0015",
+   "heading": "Inrush, and water before power",
+   "section": "S1 · arrival, no emission",
+   "start": 267.6,
+   "dur": 16.967,
+   "frames": 509,
+   "visual": "image",
+   "gap": "Not computed: inrush coordination, earth leakage, the available fault current"
+  },
+  {
+   "id": "6.0016",
+   "heading": "The 2003 scan head on the bench",
+   "section": "S1 · arrival, no emission",
+   "start": 284.567,
+   "dur": 17.433,
+   "frames": 523,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0017",
+   "heading": "The RTC4 card and the PC",
+   "section": "S1 · arrival, no emission",
+   "start": 302.0,
+   "dur": 21.333,
+   "frames": 640,
+   "visual": "image",
+   "gap": "Never run: ftctl's RTC4 driver on a real card"
+  },
+  {
+   "id": "6.0018",
+   "heading": "S1: the guide laser over the field",
+   "section": "S1 · arrival, no emission",
+   "start": 323.333,
+   "dur": 19.667,
+   "frames": 590,
+   "visual": "image",
+   "gap": "Not set: the pass mark for the field's size and distortion at S1"
+  },
+  {
+   "id": "6.0019",
+   "heading": "A faint guide spot is expected",
+   "section": "S1 · arrival, no emission",
+   "start": 343.0,
+   "dur": 19.967,
+   "frames": 599,
+   "visual": "list",
+   "gap": "Open with the LSO: how to run S1 if the guide laser needs the loops made"
+  },
+  {
+   "id": "6.0020",
+   "heading": "S1 hold point: the frame, de-energized",
+   "section": "S1 · arrival, no emission",
+   "start": 362.967,
+   "dur": 18.167,
+   "frames": 545,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0021",
+   "heading": "Protective earth before any mains",
+   "section": "S2 · earth and interlocks",
+   "start": 381.133,
+   "dur": 19.1,
+   "frames": 573,
+   "visual": "clip",
+   "gap": "Not set: the bond resistance limit. Not done: an electrician's review"
+  },
+  {
+   "id": "6.0022",
+   "heading": "The chain being proven",
+   "section": "S2 · earth and interlocks",
+   "start": 400.233,
+   "dur": 19.767,
+   "frames": 593,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0023",
+   "heading": "The chain, checked in a model",
+   "section": "S2 · earth and interlocks",
+   "start": 420.0,
+   "dur": 19.067,
+   "frames": 572,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "6.0024",
+   "heading": "Dead test: each device opens the chain",
+   "section": "S2 · earth and interlocks",
+   "start": 439.067,
+   "dur": 19.8,
+   "frames": 594,
+   "visual": "image",
+   "gap": "Not written: how to open each 75 °C thermostat for this test"
+  },
+  {
+   "id": "6.0025",
+   "heading": "Timing the drop",
+   "section": "S2 · earth and interlocks",
+   "start": 458.867,
+   "dur": 17.8,
+   "frames": 534,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0026",
+   "heading": "Safe states for gas and heat",
+   "section": "S2 · earth and interlocks",
+   "start": 476.667,
+   "dur": 19.5,
+   "frames": 585,
+   "visual": "list",
+   "gap": "Open with EHS: who bump-tests the room O2 monitor, and at what height it hangs"
+  },
+  {
+   "id": "6.0027",
+   "heading": "The scan card's signals, key off",
+   "section": "S2 · earth and interlocks",
+   "start": 496.167,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0028",
+   "heading": "Every day: the chain proof test",
+   "section": "S2 · earth and interlocks",
+   "start": 510.9,
+   "dur": 18.0,
+   "frames": 540,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0029",
+   "heading": "The LSO signs off; eyewear on",
+   "section": "S2 · earth and interlocks",
+   "start": 528.9,
+   "dur": 23.233,
+   "frames": 697,
+   "visual": "image",
+   "gap": "Not agreed yet: the LSO's acceptance of the closed box for first light"
+  },
+  {
+   "id": "6.0030",
+   "heading": "S2: into the water-cooled dump",
+   "section": "S2 · first emission and power",
+   "start": 552.133,
+   "dur": 18.233,
+   "frames": 547,
+   "visual": "image",
+   "gap": "Ask IPG with the serial number: is back-reflection protection fitted, and when does it trip?"
+  },
+  {
+   "id": "6.0031",
+   "heading": "First emission, at the 40 W floor",
+   "section": "S2 · first emission and power",
+   "start": 570.367,
+   "dur": 20.267,
+   "frames": 608,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0032",
+   "heading": "The calorimetric power check",
+   "section": "S2 · first emission and power",
+   "start": 590.633,
+   "dur": 21.167,
+   "frames": 635,
+   "visual": "image",
+   "gap": "Not set: the power tolerance, and how well the probes must agree at a 0.3–2.9 K rise"
+  },
+  {
+   "id": "6.0033",
+   "heading": "The power ladder sets ftctl's table",
+   "section": "S2 · first emission and power",
+   "start": 611.8,
+   "dur": 18.367,
+   "frames": 551,
+   "visual": "list",
+   "gap": "Not set: the setpoint steps and how long each is held"
+  },
+  {
+   "id": "6.0034",
+   "heading": "Step responses into the dump",
+   "section": "S2 · first emission and power",
+   "start": 630.167,
+   "dur": 20.6,
+   "frames": 618,
+   "visual": "list",
+   "gap": "Not set: the response time that passes"
+  },
+  {
+   "id": "6.0035",
+   "heading": "Cooling, with the dump at full power",
+   "section": "S2 · first emission and power",
+   "start": 650.767,
+   "dur": 21.367,
+   "frames": 641,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0036",
+   "heading": "The Class 1 check with the LSO",
+   "section": "S2 · first emission and power",
+   "start": 672.133,
+   "dur": 18.167,
+   "frames": 545,
+   "visual": "image",
+   "gap": "Open with the LSO: the meter, the positions and the limit for the Class 1 check"
+  },
+  {
+   "id": "6.0037",
+   "heading": "Why back reflection has its own checks",
+   "section": "S2 · focus, field, back reflection",
+   "start": 690.3,
+   "dur": 22.267,
+   "frames": 668,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0038",
+   "heading": "A burn plate in the dump's place",
+   "section": "S2 · focus, field, back reflection",
+   "start": 712.567,
+   "dur": 16.133,
+   "frames": 484,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0039",
+   "heading": "First light: the focus ladder",
+   "section": "S2 · focus, field, back reflection",
+   "start": 728.7,
+   "dur": 20.533,
+   "frames": 616,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0040",
+   "heading": "If the ladder plate is tilted",
+   "section": "S2 · focus, field, back reflection",
+   "start": 749.233,
+   "dur": 22.167,
+   "frames": 665,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0041",
+   "heading": "If the back-reflection bit trips",
+   "section": "S2 · focus, field, back reflection",
+   "start": 771.4,
+   "dur": 13.467,
+   "frames": 404,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0042",
+   "heading": "Measure the field's lean",
+   "section": "S2 · focus, field, back reflection",
+   "start": 784.867,
+   "dur": 24.367,
+   "frames": 731,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0043",
+   "heading": "Field calibration: the burned grid",
+   "section": "S2 · focus, field, back reflection",
+   "start": 809.233,
+   "dur": 16.967,
+   "frames": 509,
+   "visual": "list",
+   "gap": "Not designed yet: the grid pattern and its acceptance error"
+  },
+  {
+   "id": "6.0044",
+   "heading": "The galvos, 23 years old",
+   "section": "S2 · focus, field, back reflection",
+   "start": 826.2,
+   "dur": 20.4,
+   "frames": 612,
+   "visual": "list",
+   "gap": "Not set: the drift that fails a build"
+  },
+  {
+   "id": "6.0045",
+   "heading": "Only if fitted: the head tilt's sign",
+   "section": "S2 · focus, field, back reflection",
+   "start": 846.6,
+   "dur": 23.3,
+   "frames": 699,
+   "visual": "image",
+   "gap": "Proposed, not built: the 1° head tilt"
+  },
+  {
+   "id": "6.0046",
+   "heading": "The tilt's pivot: about the bed",
+   "section": "S2 · focus, field, back reflection",
+   "start": 869.9,
+   "dur": 21.567,
+   "frames": 647,
+   "visual": "image",
+   "gap": "Proposed, not built: the 1° head tilt"
+  },
+  {
+   "id": "6.0047",
+   "heading": "The back-reflection test, then the ramp",
+   "section": "S2 · focus, field, back reflection",
+   "start": 891.467,
+   "dur": 21.167,
+   "frames": 635,
+   "visual": "list",
+   "gap": "Proposed, not fitted: thermocouples on the collimator and head entrance, a return photodiode"
+  },
+  {
+   "id": "6.0048",
+   "heading": "ftctl's back-reflection limits",
+   "section": "S2 · focus, field, back reflection",
+   "start": 912.633,
+   "dur": 22.2,
+   "frames": 666,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "6.0049",
+   "heading": "FT-0 hold point: gas before powder",
+   "section": "FT-0 · gas and oxygen",
+   "start": 934.833,
+   "dur": 17.067,
+   "frames": 512,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0050",
+   "heading": "Leak check: the panel, then the box",
+   "section": "FT-0 · gas and oxygen",
+   "start": 951.9,
+   "dur": 20.467,
+   "frames": 614,
+   "visual": "image",
+   "gap": "Not chosen yet: the relief valve. Not in the BOM: a box pressure gauge"
+  },
+  {
+   "id": "6.0051",
+   "heading": "Span both O2 sensors",
+   "section": "FT-0 · gas and oxygen",
+   "start": 972.367,
+   "dur": 22.367,
+   "frames": 671,
+   "visual": "list",
+   "gap": "Unknown until measured: the trace cell's response time and its sample flow"
+  },
+  {
+   "id": "6.0052",
+   "heading": "The first purge",
+   "section": "FT-0 · gas and oxygen",
+   "start": 994.733,
+   "dur": 21.667,
+   "frames": 650,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0053",
+   "heading": "The purge: pass and fail",
+   "section": "FT-0 · gas and oxygen",
+   "start": 1016.4,
+   "dur": 19.667,
+   "frames": 590,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0054",
+   "heading": "Proof the trace cell sees the box",
+   "section": "FT-0 · gas and oxygen",
+   "start": 1036.067,
+   "dur": 21.467,
+   "frames": 644,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0055",
+   "heading": "ftctl's oxygen limits",
+   "section": "FT-0 · gas and oxygen",
+   "start": 1057.533,
+   "dur": 22.267,
+   "frames": 668,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0056",
+   "heading": "The vent, and safe to open",
+   "section": "FT-0 · gas and oxygen",
+   "start": 1079.8,
+   "dur": 22.967,
+   "frames": 689,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0057",
+   "heading": "Not planned: the gas sheet on the Ø40",
+   "section": "FT-0 · gas and oxygen",
+   "start": 1102.767,
+   "dur": 18.767,
+   "frames": 563,
+   "visual": "image",
+   "gap": "Not planned: measuring the cross-flow over the Ø40 plate"
+  },
+  {
+   "id": "6.0058",
+   "heading": "Thermocouples before any heat",
+   "section": "FT-0 · heat",
+   "start": 1121.533,
+   "dur": 21.433,
+   "frames": 643,
+   "visual": "image",
+   "gap": "Not written: a thermocouple calibration and polarity procedure"
+  },
+  {
+   "id": "6.0059",
+   "heading": "Prove the heater cutout",
+   "section": "FT-0 · heat",
+   "start": 1142.967,
+   "dur": 18.567,
+   "frames": 557,
+   "visual": "list",
+   "gap": "Not written: how to prove the 240 °C cutout without overheating the plate"
+  },
+  {
+   "id": "6.0060",
+   "heading": "First heat to 200 °C, logging O2",
+   "section": "FT-0 · heat",
+   "start": 1161.533,
+   "dur": 23.0,
+   "frames": 690,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0061",
+   "heading": "Measure how the plate sheds heat",
+   "section": "FT-0 · heat",
+   "start": 1184.533,
+   "dur": 22.9,
+   "frames": 687,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0062",
+   "heading": "Cover-slide fouling at full power",
+   "section": "FT-0 · heat",
+   "start": 1207.433,
+   "dur": 20.8,
+   "frames": 624,
+   "visual": "list",
+   "gap": "Not set: the transmission loss that retires a slide"
+  },
+  {
+   "id": "6.0063",
+   "heading": "Rung 1: laser, scanner, interlocks together",
+   "section": "FT-0 · rung 1, bare plate",
+   "start": 1228.233,
+   "dur": 18.033,
+   "frames": 541,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0064",
+   "heading": "The rung 1 program",
+   "section": "FT-0 · rung 1, bare plate",
+   "start": 1246.267,
+   "dur": 19.033,
+   "frames": 571,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0065",
+   "heading": "Rung 1: pass and fail",
+   "section": "FT-0 · rung 1, bare plate",
+   "start": 1265.3,
+   "dur": 22.067,
+   "frames": 662,
+   "visual": "list",
+   "gap": "Not set: a numeric acceptance for the bare-plate widths"
+  },
+  {
+   "id": "6.0066",
+   "heading": "Gate: powder enters the lab",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1287.367,
+   "dur": 20.467,
+   "frames": 614,
+   "visual": "image",
+   "gap": "Open with the fire code official: whether a field evaluation is needed before powder"
+  },
+  {
+   "id": "6.0067",
+   "heading": "Rung 2: one hand-spread layer",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1307.833,
+   "dur": 20.333,
+   "frames": 610,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0068",
+   "heading": "Rung 2: what the model expects",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1328.167,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0069",
+   "heading": "Rung 3: the same grid at 200 °C",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1345.933,
+   "dur": 18.667,
+   "frames": 560,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0070",
+   "heading": "Measuring the tracks: not planned yet",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1364.6,
+   "dur": 15.8,
+   "frames": 474,
+   "visual": "image",
+   "gap": "Not in the plan: sectioning and measuring the tracks. Not written: the camera capture code"
+  },
+  {
+   "id": "6.0071",
+   "heading": "Single-layer pads",
+   "section": "FT-0 · rungs 2–3, one layer",
+   "start": 1380.4,
+   "dur": 13.867,
+   "frames": 416,
+   "visual": "list",
+   "gap": "Not designed yet: the single-layer pad program and its pass mark"
+  },
+  {
+   "id": "6.0072",
+   "heading": "FT-1 hold point: motion without powder",
+   "section": "FT-1 · piston, dose, spread",
+   "start": 1394.267,
+   "dur": 16.933,
+   "frames": 508,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0073",
+   "heading": "The hot piston test",
+   "section": "FT-1 · piston, dose, spread",
+   "start": 1411.2,
+   "dur": 23.933,
+   "frames": 718,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0074",
+   "heading": "Dose calibration, for each lot",
+   "section": "FT-1 · piston, dose, spread",
+   "start": 1435.133,
+   "dur": 20.8,
+   "frames": 624,
+   "visual": "image",
+   "gap": "Not in the BOM: a balance that reads milligrams for the dose calibration"
+  },
+  {
+   "id": "6.0075",
+   "heading": "Does the lot run free?",
+   "section": "FT-1 · piston, dose, spread",
+   "start": 1455.933,
+   "dur": 19.067,
+   "frames": 572,
+   "visual": "image",
+   "gap": "Unfilled in the repo: the DEM's dose for the base lot (control README §1.5)"
+  },
+  {
+   "id": "6.0076",
+   "heading": "Dose and spread: 20 cycles",
+   "section": "FT-1 · piston, dose, spread",
+   "start": 1475.0,
+   "dur": 23.3,
+   "frames": 699,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0077",
+   "heading": "Rung 4: the first coupon build",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1498.3,
+   "dur": 26.667,
+   "frames": 800,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0078",
+   "heading": "How tall, and why",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1524.967,
+   "dur": 19.5,
+   "frames": 585,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "6.0079",
+   "heading": "Checks before the first layer",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1544.467,
+   "dur": 20.4,
+   "frames": 612,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0080",
+   "heading": "What ftctl watches every layer",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1564.867,
+   "dur": 16.167,
+   "frames": 485,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0081",
+   "heading": "The simulated build: the yardstick",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1581.033,
+   "dur": 23.267,
+   "frames": 698,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "6.0082",
+   "heading": "Judging the coupons: not written yet",
+   "section": "FT-1 · rung 4, first coupons",
+   "start": 1604.3,
+   "dur": 20.567,
+   "frames": 617,
+   "visual": "image",
+   "gap": "Not designed yet: the coupons' acceptance test, its method and its limit"
+  },
+  {
+   "id": "6.0083",
+   "heading": "The biggest gaps, for the reviewers",
+   "section": "Wrap-up",
+   "start": 1624.867,
+   "dur": 10.0,
+   "frames": 300,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "6.0084",
+   "heading": "",
+   "section": "Wrap-up",
+   "start": 1634.867,
+   "dur": 15.6,
+   "frames": 468,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

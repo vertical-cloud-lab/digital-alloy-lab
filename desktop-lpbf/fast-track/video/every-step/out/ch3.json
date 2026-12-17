@@ -1,0 +1,1938 @@
+{
+ "chapter": 3,
+ "title": "Assembly, step by step",
+ "frames": 68413,
+ "seconds": 2280.433,
+ "beats": [
+  {
+   "id": "3.0001",
+   "heading": "Assembly, step by step",
+   "section": "Chapter 3",
+   "start": 0.0,
+   "dur": 15.4,
+   "frames": 462,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "3.0002",
+   "heading": "What this chapter covers, and what it leaves out",
+   "section": "Chapter 3",
+   "start": 15.4,
+   "dur": 26.467,
+   "frames": 794,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0003",
+   "heading": "Where the order comes from",
+   "section": "Chapter 3",
+   "start": 41.867,
+   "dur": 21.167,
+   "frames": 635,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0004",
+   "heading": "The tools S1 to FT-1 calls for",
+   "section": "Chapter 3",
+   "start": 63.033,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "list",
+   "gap": "Not set yet: a torque for any FT-1 joint (all are 'snug', an estimate)"
+  },
+  {
+   "id": "3.0005",
+   "heading": "Torque: none given, so every screw is snug",
+   "section": "Chapter 3",
+   "start": 76.733,
+   "dur": 17.867,
+   "frames": 536,
+   "visual": "list",
+   "gap": "Gap: torque specs for the frame, box, cassette and stages are not written down"
+  },
+  {
+   "id": "3.0006",
+   "heading": "Which steps the design gives a robot: none",
+   "section": "Chapter 3",
+   "start": 94.6,
+   "dur": 20.4,
+   "frames": 612,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "3.0007",
+   "heading": "The hand-operations check never ran on FT-1",
+   "section": "Chapter 3",
+   "start": 115.0,
+   "dur": 20.933,
+   "frames": 628,
+   "visual": "image",
+   "gap": "Not run on FT-1: the hand-operations and interference check (analysis/ops)"
+  },
+  {
+   "id": "3.0008",
+   "heading": "How to read the pictures",
+   "section": "Chapter 3",
+   "start": 135.933,
+   "dur": 19.733,
+   "frames": 592,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0009",
+   "heading": "S1: frame, laser, optics",
+   "section": "S1 · frame, laser, optics",
+   "start": 155.667,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "3.0010",
+   "heading": "S1 at a glance",
+   "section": "S1 · frame, laser, optics",
+   "start": 166.133,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0011",
+   "heading": "S1: the parts we make",
+   "section": "S1 · frame, laser, optics",
+   "start": 180.433,
+   "dur": 11.8,
+   "frames": 354,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0012",
+   "heading": "S1: every fastener, and its tool",
+   "section": "S1 · frame, laser, optics",
+   "start": 192.233,
+   "dur": 22.333,
+   "frames": 670,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0013",
+   "heading": "S1: the tools to lay out first",
+   "section": "S1 · frame, laser, optics",
+   "start": 214.567,
+   "dur": 19.8,
+   "frames": 594,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0014",
+   "heading": "Four rails on the bench",
+   "section": "S1 · the frame",
+   "start": 234.367,
+   "dur": 10.433,
+   "frames": 313,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0015",
+   "heading": "First corner joint, in full",
+   "section": "S1 · the frame",
+   "start": 244.8,
+   "dur": 13.9,
+   "frames": 417,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0016",
+   "heading": "Second base corner",
+   "section": "S1 · the frame",
+   "start": 258.7,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0017",
+   "heading": "Third and fourth base corners",
+   "section": "S1 · the frame",
+   "start": 265.7,
+   "dur": 11.833,
+   "frames": 355,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0018",
+   "heading": "First front post on its foot",
+   "section": "S1 · the frame",
+   "start": 277.533,
+   "dur": 20.067,
+   "frames": 602,
+   "visual": "clip",
+   "gap": "Superseded since v4: #409 replaced these L feet with 5/8 in. foot plates (B2), shown later"
+  },
+  {
+   "id": "3.0019",
+   "heading": "Square the base",
+   "section": "S1 · the frame",
+   "start": 297.6,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0020",
+   "heading": "Second front post",
+   "section": "S1 · the frame",
+   "start": 309.6,
+   "dur": 9.667,
+   "frames": 290,
+   "visual": "clip",
+   "gap": "Superseded since v4: #409's foot plates (B2) replace these L feet"
+  },
+  {
+   "id": "3.0021",
+   "heading": "A support rail and its two brackets",
+   "section": "S1 · the frame",
+   "start": 319.267,
+   "dur": 18.433,
+   "frames": 553,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0022",
+   "heading": "The next rail and its brackets",
+   "section": "S1 · the frame",
+   "start": 337.7,
+   "dur": 14.633,
+   "frames": 439,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0023",
+   "heading": "A cross member and its brackets",
+   "section": "S1 · the frame",
+   "start": 352.333,
+   "dur": 18.467,
+   "frames": 554,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0024",
+   "heading": "The fourth upper member",
+   "section": "S1 · the frame",
+   "start": 370.8,
+   "dur": 14.633,
+   "frames": 439,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0025",
+   "heading": "Three more brackets on the support rail",
+   "section": "S1 · the frame",
+   "start": 385.433,
+   "dur": 18.5,
+   "frames": 555,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0026",
+   "heading": "The last two members",
+   "section": "S1 · the frame",
+   "start": 403.933,
+   "dur": 14.5,
+   "frames": 435,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0027",
+   "heading": "The two back posts",
+   "section": "S1 · the frame",
+   "start": 418.433,
+   "dur": 10.4,
+   "frames": 312,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0028",
+   "heading": "Brackets at the back posts",
+   "section": "S1 · the frame",
+   "start": 428.833,
+   "dur": 19.367,
+   "frames": 581,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0029",
+   "heading": "Brackets for the cross-beam",
+   "section": "S1 · the frame",
+   "start": 448.2,
+   "dur": 19.4,
+   "frames": 582,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0030",
+   "heading": "Brackets for the front cross-beam",
+   "section": "S1 · the frame",
+   "start": 467.6,
+   "dur": 19.3,
+   "frames": 579,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0031",
+   "heading": "The cross-beam at head height",
+   "section": "S1 · the frame",
+   "start": 486.9,
+   "dur": 9.233,
+   "frames": 277,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0032",
+   "heading": "The cross-beam's last brackets",
+   "section": "S1 · the frame",
+   "start": 496.133,
+   "dur": 19.067,
+   "frames": 572,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0033",
+   "heading": "The front cross-beam",
+   "section": "S1 · the frame",
+   "start": 515.2,
+   "dur": 8.133,
+   "frames": 244,
+   "visual": "clip",
+   "gap": "Naming open (Edison fix 2): 13049 is an end-loading M8 nut; 30-2565 ships with 13025 slide-in nuts"
+  },
+  {
+   "id": "3.0034",
+   "heading": "Brace 1, built on the assembly table",
+   "section": "S1 · the frame",
+   "start": 523.333,
+   "dur": 17.033,
+   "frames": 511,
+   "visual": "clip",
+   "gap": "v4 drives 16 M8 pivot screws; parts.csv E4 has 8 × M8 × 25 plus 8 × M6 SHCS into T-nuts"
+  },
+  {
+   "id": "3.0035",
+   "heading": "Brace 1 onto the machine",
+   "section": "S1 · the frame",
+   "start": 540.367,
+   "dur": 10.167,
+   "frames": 305,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0036",
+   "heading": "Brace 2",
+   "section": "S1 · the frame",
+   "start": 550.533,
+   "dur": 23.5,
+   "frames": 705,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0037",
+   "heading": "Front knee braces",
+   "section": "S1 · the frame",
+   "start": 574.033,
+   "dur": 19.3,
+   "frames": 579,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0038",
+   "heading": "Brace 3, a back knee brace",
+   "section": "S1 · the frame",
+   "start": 593.333,
+   "dur": 25.333,
+   "frames": 760,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0039",
+   "heading": "The front cross-beam's last brackets",
+   "section": "S1 · the frame",
+   "start": 618.667,
+   "dur": 14.567,
+   "frames": 437,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0040",
+   "heading": "Brace 4, the other back knee brace",
+   "section": "S1 · the frame",
+   "start": 633.233,
+   "dur": 25.333,
+   "frames": 760,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0041",
+   "heading": "Not in v4: eight base-frame knee braces (B10)",
+   "section": "S1 · the frame",
+   "start": 658.567,
+   "dur": 19.067,
+   "frames": 572,
+   "visual": "image",
+   "gap": "Not in v4's render: #409's B10 braces (parts.csv B10; PR 473 counts their screws)"
+  },
+  {
+   "id": "3.0042",
+   "heading": "Level the frame",
+   "section": "S1 · the frame",
+   "start": 677.633,
+   "dur": 11.8,
+   "frames": 354,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0043",
+   "heading": "Feet screwed to the bench (v4)",
+   "section": "S1 · the frame",
+   "start": 689.433,
+   "dur": 9.1,
+   "frames": 273,
+   "visual": "clip",
+   "gap": "Superseded: #409 replaced the wood screws with through-bolts (B2) and hold-downs (B3)"
+  },
+  {
+   "id": "3.0044",
+   "heading": "Front-post foot plates (B2), since #409",
+   "section": "S1 · the frame",
+   "start": 698.533,
+   "dur": 16.133,
+   "frames": 484,
+   "visual": "image",
+   "gap": "Not in v4's render: #409's foot plates (parts.csv B2)"
+  },
+  {
+   "id": "3.0045",
+   "heading": "Base-frame hold-downs (B3), since #409",
+   "section": "S1 · the frame",
+   "start": 714.667,
+   "dur": 18.0,
+   "frames": 540,
+   "visual": "image",
+   "gap": "Size open: M6 × 60 bottoms in the 30-3030's core; PR 473's hole check says × 55"
+  },
+  {
+   "id": "3.0046",
+   "heading": "The laser chassis onto the bench",
+   "section": "S1 · laser and PC on the bench",
+   "start": 732.667,
+   "dur": 11.2,
+   "frames": 336,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0047",
+   "heading": "Laser chocks (B4), since #409",
+   "section": "S1 · laser and PC on the bench",
+   "start": 743.867,
+   "dur": 13.233,
+   "frames": 397,
+   "visual": "image",
+   "gap": "Not in v4's render: #409's chocks (parts.csv B4, B8)"
+  },
+  {
+   "id": "3.0048",
+   "heading": "The PC, and the RTC4 card in its slot",
+   "section": "S1 · laser and PC on the bench",
+   "start": 757.1,
+   "dur": 10.067,
+   "frames": 302,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0049",
+   "heading": "The cabinet stand, first pieces",
+   "section": "S1 · laser and PC on the bench",
+   "start": 767.167,
+   "dur": 18.767,
+   "frames": 563,
+   "visual": "clip",
+   "gap": "Not in v4: the stand's screws. PR 473 counts 4 × M8 × 25 flat heads and 30 × M6 (B9)"
+  },
+  {
+   "id": "3.0050",
+   "heading": "The cabinet stand, last pieces",
+   "section": "S1 · laser and PC on the bench",
+   "start": 785.933,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "clip",
+   "gap": "Not in v4: the stand's screws and T-nuts (C6b, B9)"
+  },
+  {
+   "id": "3.0051",
+   "heading": "Cabinet stand base plates (B9), since #409",
+   "section": "S1 · laser and PC on the bench",
+   "start": 798.733,
+   "dur": 14.533,
+   "frames": 436,
+   "visual": "image",
+   "gap": "Not in v4's render; PR 473: 15 of the 30 M6 go into taps the plates' drawings lack"
+  },
+  {
+   "id": "3.0052",
+   "heading": "The fiber's bend restrictor",
+   "section": "S1 · laser and PC on the bench",
+   "start": 813.267,
+   "dur": 7.067,
+   "frames": 212,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0053",
+   "heading": "The cabinet onto its stand",
+   "section": "S1 · laser and PC on the bench",
+   "start": 820.333,
+   "dur": 26.333,
+   "frames": 790,
+   "visual": "clip",
+   "gap": "Not in v4: the cabinet-to-stand bolts (C6b's cross-bar, #408). Glands and back panel: chapter 4"
+  },
+  {
+   "id": "3.0054",
+   "heading": "The fiber mast and its first brackets",
+   "section": "S1 · optics",
+   "start": 846.667,
+   "dur": 18.3,
+   "frames": 549,
+   "visual": "clip",
+   "gap": "Mast base plate (B5) and wall tie: chapter 5"
+  },
+  {
+   "id": "3.0055",
+   "heading": "The spare-fiber reel",
+   "section": "S1 · optics",
+   "start": 864.967,
+   "dur": 7.0,
+   "frames": 210,
+   "visual": "clip",
+   "gap": "Not drawn: the disc's 4 M6 holes to the mast (PR 473's hole check)"
+  },
+  {
+   "id": "3.0056",
+   "heading": "The boom and the drop",
+   "section": "S1 · optics",
+   "start": 871.967,
+   "dur": 20.333,
+   "frames": 610,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0057",
+   "heading": "The head's far-side support",
+   "section": "S1 · optics",
+   "start": 892.3,
+   "dur": 14.9,
+   "frames": 447,
+   "visual": "clip",
+   "gap": "Not in the model: the screws for MK-09's support plate and brackets"
+  },
+  {
+   "id": "3.0058",
+   "heading": "Photodiode branch: standoffs and plate",
+   "section": "S1 · optics",
+   "start": 907.2,
+   "dur": 10.7,
+   "frames": 321,
+   "visual": "clip",
+   "gap": "Open (PR 473): the plate's 4 M4 counterbores get 2 screws; the block's holes are estimated"
+  },
+  {
+   "id": "3.0059",
+   "heading": "Photodiode branch: fold and cage",
+   "section": "S1 · optics",
+   "start": 917.9,
+   "dur": 8.467,
+   "frames": 254,
+   "visual": "clip",
+   "gap": "Not in the model: what joins the cube to the plate. The cage floats (check.md)"
+  },
+  {
+   "id": "3.0060",
+   "heading": "Photodiode optics and detector",
+   "section": "S1 · optics",
+   "start": 926.367,
+   "dur": 8.967,
+   "frames": 269,
+   "visual": "clip",
+   "gap": "Floats in the model (check.md): the optics touch nothing within 1 mm"
+  },
+  {
+   "id": "3.0061",
+   "heading": "Collimator adapter and collimator",
+   "section": "S1 · optics",
+   "start": 935.333,
+   "dur": 7.8,
+   "frames": 234,
+   "visual": "clip",
+   "gap": "Not in the model: the adapter's screws (PR 473: its 6 holes are empty)"
+  },
+  {
+   "id": "3.0062",
+   "heading": "Head-plate top flange",
+   "section": "S1 · optics",
+   "start": 943.133,
+   "dur": 5.133,
+   "frames": 154,
+   "visual": "clip",
+   "gap": "Not in the model: the flange's screws to the cross-beams"
+  },
+  {
+   "id": "3.0063",
+   "heading": "Head plate on the table: plate and brackets",
+   "section": "S1 · optics",
+   "start": 948.267,
+   "dur": 19.667,
+   "frames": 590,
+   "visual": "clip",
+   "gap": "Not in the model: screws for the brackets"
+  },
+  {
+   "id": "3.0064",
+   "heading": "Head plate on the table: gussets",
+   "section": "S1 · optics",
+   "start": 967.933,
+   "dur": 4.633,
+   "frames": 139,
+   "visual": "clip",
+   "gap": "Not in the model: screws for the gussets"
+  },
+  {
+   "id": "3.0065",
+   "heading": "The input mirror block and its mount",
+   "section": "S1 · optics",
+   "start": 972.567,
+   "dur": 9.1,
+   "frames": 273,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0066",
+   "heading": "The hurrySCAN, its turret and lens cell",
+   "section": "S1 · optics",
+   "start": 981.667,
+   "dur": 11.4,
+   "frames": 342,
+   "visual": "clip",
+   "gap": "Open (Edison fix 5): turret, mirror block and lens cell drawn from listing photos"
+  },
+  {
+   "id": "3.0067",
+   "heading": "Head labels, input plate, sockets, push-ins",
+   "section": "S1 · optics",
+   "start": 993.067,
+   "dur": 8.8,
+   "frames": 264,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0068",
+   "heading": "Head plate onto the machine",
+   "section": "S1 · optics",
+   "start": 1001.867,
+   "dur": 9.067,
+   "frames": 272,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0069",
+   "heading": "The f-theta lens",
+   "section": "S1 · optics",
+   "start": 1010.933,
+   "dur": 7.867,
+   "frames": 236,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0070",
+   "heading": "Collimator strain relief",
+   "section": "S1 · optics",
+   "start": 1018.8,
+   "dur": 5.0,
+   "frames": 150,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0071",
+   "heading": "The deck plate",
+   "section": "S1 · the deck",
+   "start": 1023.8,
+   "dur": 9.767,
+   "frames": 293,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0072",
+   "heading": "Guide-laser target stand, on the table",
+   "section": "S1 · the deck",
+   "start": 1033.567,
+   "dur": 6.5,
+   "frames": 195,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0073",
+   "heading": "Target stand onto the deck",
+   "section": "S1 · the deck",
+   "start": 1040.067,
+   "dur": 5.2,
+   "frames": 156,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0074",
+   "heading": "The process fiber",
+   "section": "S1 · the deck",
+   "start": 1045.267,
+   "dur": 8.967,
+   "frames": 269,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0075",
+   "heading": "Five loop clamps on the fiber",
+   "section": "S1 · the deck",
+   "start": 1054.233,
+   "dur": 8.7,
+   "frames": 261,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0076",
+   "heading": "S1: screws the full BOM adds or corrects",
+   "section": "S1 · the deck",
+   "start": 1062.933,
+   "dur": 16.633,
+   "frames": 499,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0077",
+   "heading": "S1: what the model check found",
+   "section": "S1 · the deck",
+   "start": 1079.567,
+   "dur": 18.967,
+   "frames": 569,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0078",
+   "heading": "S1: how long it takes",
+   "section": "S1 · the deck",
+   "start": 1098.533,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0079",
+   "heading": "S1: what chapter 4 picks up",
+   "section": "S1 · the deck",
+   "start": 1112.1,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0080",
+   "heading": "S1 reached: the hold point",
+   "section": "S1 · the deck",
+   "start": 1126.233,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0081",
+   "heading": "S2: the box around the beam",
+   "section": "S2 · the box around the beam",
+   "start": 1139.267,
+   "dur": 11.267,
+   "frames": 338,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "3.0082",
+   "heading": "S2 at a glance",
+   "section": "S2 · the box around the beam",
+   "start": 1150.533,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0083",
+   "heading": "S2: the parts we make",
+   "section": "S2 · the box around the beam",
+   "start": 1162.533,
+   "dur": 7.133,
+   "frames": 214,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0084",
+   "heading": "S2: every fastener, and its tool",
+   "section": "S2 · the box around the beam",
+   "start": 1169.667,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0085",
+   "heading": "S2: the tools to lay out first",
+   "section": "S2 · the box around the beam",
+   "start": 1185.0,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0086",
+   "heading": "The target stand comes off",
+   "section": "S2 · the box",
+   "start": 1202.767,
+   "dur": 5.633,
+   "frames": 169,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0087",
+   "heading": "The cover-slide holder",
+   "section": "S2 · the box",
+   "start": 1208.4,
+   "dur": 5.433,
+   "frames": 163,
+   "visual": "clip",
+   "gap": "Floats in the model (check.md): the holder touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0088",
+   "heading": "Box mounting screws, first rail",
+   "section": "S2 · the box",
+   "start": 1213.833,
+   "dur": 11.3,
+   "frames": 339,
+   "visual": "clip",
+   "gap": "Order error in v4: these screws come before the box (S2-033); PR 473 counts 4 screws, v4 drives 8"
+  },
+  {
+   "id": "3.0089",
+   "heading": "A frame screw off for the key, then the second rail",
+   "section": "S2 · the box",
+   "start": 1225.133,
+   "dur": 8.7,
+   "frames": 261,
+   "visual": "clip",
+   "gap": "v4 check: a take-off and refit (S2-010, S2-012) so a straight key reaches"
+  },
+  {
+   "id": "3.0090",
+   "heading": "The cover slide",
+   "section": "S2 · the box",
+   "start": 1233.833,
+   "dur": 8.667,
+   "frames": 260,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0091",
+   "heading": "Panel studs and the water-line glands",
+   "section": "S2 · the box",
+   "start": 1242.5,
+   "dur": 6.7,
+   "frames": 201,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0092",
+   "heading": "Ground stud and latch cams",
+   "section": "S2 · the box",
+   "start": 1249.2,
+   "dur": 9.4,
+   "frames": 282,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0093",
+   "heading": "Concealed hinges and their pins",
+   "section": "S2 · the box",
+   "start": 1258.6,
+   "dur": 5.433,
+   "frames": 163,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0094",
+   "heading": "Door ground stud and gasket",
+   "section": "S2 · the box",
+   "start": 1264.033,
+   "dur": 6.467,
+   "frames": 194,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0095",
+   "heading": "Inner clamp ring and door label",
+   "section": "S2 · the box",
+   "start": 1270.5,
+   "dur": 5.3,
+   "frames": 159,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0096",
+   "heading": "The window stack: ring and window",
+   "section": "S2 · the box",
+   "start": 1275.8,
+   "dur": 8.4,
+   "frames": 252,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0097",
+   "heading": "The window stack: flange and 8 screws",
+   "section": "S2 · the box",
+   "start": 1284.2,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "clip",
+   "gap": "Label error in v4: the 8 M3 flat heads are typed 'washer', tool 'hand'; PR 473 orders × 20"
+  },
+  {
+   "id": "3.0098",
+   "heading": "The window stack onto the lid",
+   "section": "S2 · the box",
+   "start": 1294.667,
+   "dur": 4.4,
+   "frames": 132,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0099",
+   "heading": "The beam tube's center section",
+   "section": "S2 · the box",
+   "start": 1299.067,
+   "dur": 11.233,
+   "frames": 337,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0100",
+   "heading": "The lens collar",
+   "section": "S2 · the box",
+   "start": 1310.3,
+   "dur": 3.667,
+   "frames": 110,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0101",
+   "heading": "The box onto the rails",
+   "section": "S2 · the box",
+   "start": 1313.967,
+   "dur": 5.467,
+   "frames": 164,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0102",
+   "heading": "Hinge screws",
+   "section": "S2 · the box",
+   "start": 1319.433,
+   "dur": 7.7,
+   "frames": 231,
+   "visual": "clip",
+   "gap": "Size unknown: the hinge screws are 'M?' in the procedure (4 × socket head, 3 mm key)"
+  },
+  {
+   "id": "3.0103",
+   "heading": "The lid onto its hinges",
+   "section": "S2 · the box",
+   "start": 1327.133,
+   "dur": 4.6,
+   "frames": 138,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0104",
+   "heading": "The two quarter-turn latches",
+   "section": "S2 · the box",
+   "start": 1331.733,
+   "dur": 6.3,
+   "frames": 189,
+   "visual": "clip",
+   "gap": "Label error in v4: the latch bezels are typed 'nut' with a 'wrench'"
+  },
+  {
+   "id": "3.0105",
+   "heading": "Thermocouple tees and the flowmeter",
+   "section": "S2 · the dump",
+   "start": 1338.033,
+   "dur": 7.667,
+   "frames": 230,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0106",
+   "heading": "The step-response detector",
+   "section": "S2 · the dump",
+   "start": 1345.7,
+   "dur": 6.333,
+   "frames": 190,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0107",
+   "heading": "The beam dump on the table, with its banjos",
+   "section": "S2 · the dump",
+   "start": 1352.033,
+   "dur": 17.133,
+   "frames": 514,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0108",
+   "heading": "The dump onto its stand, and into the box",
+   "section": "S2 · the dump",
+   "start": 1369.167,
+   "dur": 6.1,
+   "frames": 183,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0109",
+   "heading": "The lid's interlock switch and key",
+   "section": "S2 · the dump",
+   "start": 1375.267,
+   "dur": 9.567,
+   "frames": 287,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0110",
+   "heading": "The beam tube's interlock switch",
+   "section": "S2 · the dump",
+   "start": 1384.833,
+   "dur": 5.533,
+   "frames": 166,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0111",
+   "heading": "The dump's water lines and banjo bolts",
+   "section": "S2 · the dump",
+   "start": 1390.367,
+   "dur": 12.033,
+   "frames": 361,
+   "visual": "clip",
+   "gap": "Access item (v4 check): the banjo bolts' axis runs through the box wall and the stand (Edison fix 13)"
+  },
+  {
+   "id": "3.0112",
+   "heading": "The deck clamp cups",
+   "section": "S2 · the dump",
+   "start": 1402.4,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0113",
+   "heading": "The deck plate into the box",
+   "section": "S2 · the dump",
+   "start": 1415.967,
+   "dur": 4.667,
+   "frames": 140,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0114",
+   "heading": "S2: the seals and fittings",
+   "section": "S2 · the dump",
+   "start": 1420.633,
+   "dur": 20.667,
+   "frames": 620,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0115",
+   "heading": "S2: screws the full BOM adds or corrects",
+   "section": "S2 · the dump",
+   "start": 1441.3,
+   "dur": 20.233,
+   "frames": 607,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0116",
+   "heading": "S2: what the model check found",
+   "section": "S2 · the dump",
+   "start": 1461.533,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0117",
+   "heading": "S2: how long it takes",
+   "section": "S2 · the dump",
+   "start": 1476.867,
+   "dur": 12.5,
+   "frames": 375,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0118",
+   "heading": "S2: what chapter 4 picks up",
+   "section": "S2 · the dump",
+   "start": 1489.367,
+   "dur": 14.333,
+   "frames": 430,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0119",
+   "heading": "S2 reached: the hold point",
+   "section": "S2 · the dump",
+   "start": 1503.7,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0120",
+   "heading": "FT-0: the cassette and the first-track hardware",
+   "section": "FT-0 · cassette, first-track hardware",
+   "start": 1515.7,
+   "dur": 13.8,
+   "frames": 414,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "3.0121",
+   "heading": "FT-0 at a glance",
+   "section": "FT-0 · cassette, first-track hardware",
+   "start": 1529.5,
+   "dur": 13.067,
+   "frames": 392,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0122",
+   "heading": "FT-0: the parts we make",
+   "section": "FT-0 · cassette, first-track hardware",
+   "start": 1542.567,
+   "dur": 12.767,
+   "frames": 383,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0123",
+   "heading": "FT-0: every fastener, and its tool",
+   "section": "FT-0 · cassette, first-track hardware",
+   "start": 1555.333,
+   "dur": 16.4,
+   "frames": 492,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0124",
+   "heading": "FT-0: the tools to lay out first",
+   "section": "FT-0 · cassette, first-track hardware",
+   "start": 1571.733,
+   "dur": 13.367,
+   "frames": 401,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0125",
+   "heading": "The dump's water lines, banjos and dump come out",
+   "section": "FT-0 · out with the dump",
+   "start": 1585.1,
+   "dur": 5.8,
+   "frames": 174,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0126",
+   "heading": "The detector, glands, stand and fittings come out",
+   "section": "FT-0 · out with the dump",
+   "start": 1590.9,
+   "dur": 7.5,
+   "frames": 225,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0127",
+   "heading": "Heater and thermocouple leads, ready",
+   "section": "FT-0 · the cassette",
+   "start": 1598.4,
+   "dur": 9.033,
+   "frames": 271,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0128",
+   "heading": "The cassette on the table: four Macor standoffs",
+   "section": "FT-0 · the cassette",
+   "start": 1607.433,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0129",
+   "heading": "The well block and its thermocouple",
+   "section": "FT-0 · the cassette",
+   "start": 1619.667,
+   "dur": 6.967,
+   "frames": 209,
+   "visual": "clip",
+   "gap": "Not in the model: the block's screws (PR 473: 11 of its Ø2.5 holes are empty)"
+  },
+  {
+   "id": "3.0130",
+   "heading": "Heater plate, two heaters, thermocouple",
+   "section": "FT-0 · the cassette",
+   "start": 1626.633,
+   "dur": 6.667,
+   "frames": 200,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0131",
+   "heading": "The substrate disc",
+   "section": "FT-0 · the cassette",
+   "start": 1633.3,
+   "dur": 5.967,
+   "frames": 179,
+   "visual": "clip",
+   "gap": "Not in the model: the substrate's screws and dowels on the Ø40 (PR 473: holes empty)"
+  },
+  {
+   "id": "3.0132",
+   "heading": "The rope wiper and the overflow cup",
+   "section": "FT-0 · the cassette",
+   "start": 1639.267,
+   "dur": 9.4,
+   "frames": 282,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0133",
+   "heading": "The cassette onto the deck",
+   "section": "FT-0 · the cassette",
+   "start": 1648.667,
+   "dur": 5.633,
+   "frames": 169,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0134",
+   "heading": "The spreader bar, parked",
+   "section": "FT-0 · the cassette",
+   "start": 1654.3,
+   "dur": 7.733,
+   "frames": 232,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0135",
+   "heading": "The block's thermocouple lead",
+   "section": "FT-0 · the cassette",
+   "start": 1662.033,
+   "dur": 4.633,
+   "frames": 139,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0136",
+   "heading": "The rod collar",
+   "section": "FT-0 · the cassette",
+   "start": 1666.667,
+   "dur": 7.233,
+   "frames": 217,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0137",
+   "heading": "Lead terminal bracket and block",
+   "section": "FT-0 · the cassette",
+   "start": 1673.9,
+   "dur": 6.7,
+   "frames": 201,
+   "visual": "clip",
+   "gap": "Floats in the model (check.md): the bracket touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0138",
+   "heading": "The piston rod and its potted plug",
+   "section": "FT-0 · the cassette",
+   "start": 1680.6,
+   "dur": 8.1,
+   "frames": 243,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0139",
+   "heading": "The rod gland on the table",
+   "section": "FT-0 · the cassette",
+   "start": 1688.7,
+   "dur": 13.9,
+   "frames": 417,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0140",
+   "heading": "The rod gland onto the box floor",
+   "section": "FT-0 · the cassette",
+   "start": 1702.6,
+   "dur": 4.367,
+   "frames": 131,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0141",
+   "heading": "Back to the bench: blanking plugs and a spare gland",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1706.967,
+   "dur": 9.633,
+   "frames": 289,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0142",
+   "heading": "The lid back, and the leads' gland",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1716.6,
+   "dur": 6.067,
+   "frames": 182,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0143",
+   "heading": "The argon feed bulkhead",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1722.667,
+   "dur": 6.3,
+   "frames": 189,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0144",
+   "heading": "The slot nozzle, its feed tube and reducer",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1728.967,
+   "dur": 8.3,
+   "frames": 249,
+   "visual": "clip",
+   "gap": "Not in the model: the nozzle's screws (PR 473: a Ø6.4 hole is empty)"
+  },
+  {
+   "id": "3.0145",
+   "heading": "The exhaust collector",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1737.267,
+   "dur": 7.2,
+   "frames": 216,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0146",
+   "heading": "Two light port rings",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1744.467,
+   "dur": 8.567,
+   "frames": 257,
+   "visual": "clip",
+   "gap": "Not in the model: each port ring's screws (PR 473: 4 × Ø3.4 and 4 × Ø6.0 holes empty)"
+  },
+  {
+   "id": "3.0147",
+   "heading": "The side light: LED, window, coupler, filter",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1753.033,
+   "dur": 11.667,
+   "frames": 350,
+   "visual": "clip",
+   "gap": "Floats in the model (check.md): the LED touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0148",
+   "heading": "The front light: window, filter, LED, coupler",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1764.7,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "clip",
+   "gap": "Floats in the model (check.md): the LED touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0149",
+   "heading": "The camera post and swivel clamp",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1776.933,
+   "dur": 4.3,
+   "frames": 129,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0150",
+   "heading": "The camera port: ring, window, filter",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1781.233,
+   "dur": 10.533,
+   "frames": 316,
+   "visual": "clip",
+   "gap": "Not in the model: the camera port ring's screws (PR 473: its 8 holes are empty)"
+  },
+  {
+   "id": "3.0151",
+   "heading": "The camera wedge",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1791.767,
+   "dur": 5.067,
+   "frames": 152,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0152",
+   "heading": "The layer camera and its lens",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1796.833,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0153",
+   "heading": "FT-0: the seals and fittings",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1807.3,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0154",
+   "heading": "FT-0: screws the full BOM adds or corrects",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1825.067,
+   "dur": 16.833,
+   "frames": 505,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0155",
+   "heading": "FT-0: what the model check found",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1841.9,
+   "dur": 16.967,
+   "frames": 509,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0156",
+   "heading": "FT-0: how long it takes",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1858.867,
+   "dur": 13.7,
+   "frames": 411,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0157",
+   "heading": "FT-0: what chapter 4 picks up",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1872.567,
+   "dur": 16.2,
+   "frames": 486,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0158",
+   "heading": "FT-0 reached: the hold point",
+   "section": "FT-0 · box fittings and ports",
+   "start": 1888.767,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0159",
+   "heading": "FT-1: the piston, the recoater, the hopper and the heater",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "start": 1901.567,
+   "dur": 12.3,
+   "frames": 369,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "3.0160",
+   "heading": "FT-1 at a glance",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "start": 1913.867,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0161",
+   "heading": "FT-1: the parts we make",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "start": 1924.233,
+   "dur": 7.967,
+   "frames": 239,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0162",
+   "heading": "FT-1: every fastener, and its tool",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "start": 1932.2,
+   "dur": 15.067,
+   "frames": 452,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0163",
+   "heading": "FT-1: the tools to lay out first",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "start": 1947.267,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0164",
+   "heading": "Gas-side parts come off",
+   "section": "FT-1 · out with the hand-spreading parts",
+   "start": 1958.433,
+   "dur": 26.267,
+   "frames": 788,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0165",
+   "heading": "Spreader bar, rod collar, lead bracket come off",
+   "section": "FT-1 · out with the hand-spreading parts",
+   "start": 1984.7,
+   "dur": 12.3,
+   "frames": 369,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0166",
+   "heading": "Piston module on the table: bracket plate",
+   "section": "FT-1 · the piston",
+   "start": 1997.0,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "clip",
+   "gap": "Order question: a table build whose 4 screws go 'to the base rails'"
+  },
+  {
+   "id": "3.0167",
+   "heading": "The vertical stage, its platform and knob",
+   "section": "FT-1 · the piston",
+   "start": 2011.3,
+   "dur": 5.433,
+   "frames": 163,
+   "visual": "clip",
+   "gap": "Not in the model: the stage's screws to the riser (PR 473: MK-15's holes empty)"
+  },
+  {
+   "id": "3.0168",
+   "heading": "The rod-end block and its clamp screw",
+   "section": "FT-1 · the piston",
+   "start": 2016.733,
+   "dur": 7.5,
+   "frames": 225,
+   "visual": "clip",
+   "gap": "Not in the model: the block's 4 screws to the platform; PR 473: M6 × 35 too short, × 40"
+  },
+  {
+   "id": "3.0169",
+   "heading": "The acoustic emission sensor",
+   "section": "FT-1 · the piston",
+   "start": 2024.233,
+   "dur": 7.7,
+   "frames": 231,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0170",
+   "heading": "The lead terminal block, on the module",
+   "section": "FT-1 · the piston",
+   "start": 2031.933,
+   "dur": 5.567,
+   "frames": 167,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0171",
+   "heading": "Piston module under the box",
+   "section": "FT-1 · the piston",
+   "start": 2037.5,
+   "dur": 4.833,
+   "frames": 145,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0172",
+   "heading": "The recoater stage on the deck",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2042.333,
+   "dur": 6.867,
+   "frames": 206,
+   "visual": "clip",
+   "gap": "Not in the model: the stage's screws to the deck plate"
+  },
+  {
+   "id": "3.0173",
+   "heading": "The stage's carriage",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2049.2,
+   "dur": 5.1,
+   "frames": 153,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0174",
+   "heading": "The hopper: two walls, four rivets",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2054.3,
+   "dur": 13.933,
+   "frames": 418,
+   "visual": "clip",
+   "gap": "Label error in v4: the 4 rivets are typed 'nut' with a 'wrench'"
+  },
+  {
+   "id": "3.0175",
+   "heading": "The silicone cord blade",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2068.233,
+   "dur": 5.267,
+   "frames": 158,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0176",
+   "heading": "The cord clamp",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2073.5,
+   "dur": 7.4,
+   "frames": 222,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0177",
+   "heading": "Vibration motor saddle and ties",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2080.9,
+   "dur": 5.8,
+   "frames": 174,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0178",
+   "heading": "The vibration motor and its weight",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2086.7,
+   "dur": 7.433,
+   "frames": 223,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0179",
+   "heading": "The carriage bracket and arm",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2094.133,
+   "dur": 8.9,
+   "frames": 267,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0180",
+   "heading": "The hopper onto the carriage",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2103.033,
+   "dur": 11.833,
+   "frames": 355,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0181",
+   "heading": "The stage shield",
+   "section": "FT-1 · recoater and hopper",
+   "start": 2114.867,
+   "dur": 8.967,
+   "frames": 269,
+   "visual": "clip",
+   "gap": "Not in the model: the shield's 3 screws (PR 473: its Ø3.4 holes are empty)"
+  },
+  {
+   "id": "3.0182",
+   "heading": "Four more heaters in the well block",
+   "section": "FT-1 · heater and fan",
+   "start": 2123.833,
+   "dur": 7.667,
+   "frames": 230,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0183",
+   "heading": "The box fan, on the table",
+   "section": "FT-1 · heater and fan",
+   "start": 2131.5,
+   "dur": 7.9,
+   "frames": 237,
+   "visual": "clip",
+   "gap": "Not in the model: the fan's and bracket's screws"
+  },
+  {
+   "id": "3.0184",
+   "heading": "The box fan onto the machine",
+   "section": "FT-1 · heater and fan",
+   "start": 2139.4,
+   "dur": 5.167,
+   "frames": 155,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0185",
+   "heading": "FT-1: screws the full BOM adds or corrects",
+   "section": "FT-1 · heater and fan",
+   "start": 2144.567,
+   "dur": 18.3,
+   "frames": 549,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0186",
+   "heading": "FT-1: what the model check found",
+   "section": "FT-1 · heater and fan",
+   "start": 2162.867,
+   "dur": 19.333,
+   "frames": 580,
+   "visual": "list",
+   "gap": "Not run on FT-1: the hand-operations and interference check"
+  },
+  {
+   "id": "3.0187",
+   "heading": "FT-1: how long it takes",
+   "section": "FT-1 · heater and fan",
+   "start": 2182.2,
+   "dur": 8.033,
+   "frames": 241,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0188",
+   "heading": "FT-1: what chapter 4 picks up",
+   "section": "FT-1 · heater and fan",
+   "start": 2190.233,
+   "dur": 14.033,
+   "frames": 421,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0189",
+   "heading": "FT-1 reached: the hold point",
+   "section": "FT-1 · heater and fan",
+   "start": 2204.267,
+   "dur": 13.6,
+   "frames": 408,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "3.0190",
+   "heading": "Fasteners: v4's procedure against the full BOM",
+   "section": "Chapter 3 · summary",
+   "start": 2217.867,
+   "dur": 12.033,
+   "frames": 361,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "3.0191",
+   "heading": "Holes with no fastener (PR 473's hole check)",
+   "section": "Chapter 3 · summary",
+   "start": 2229.9,
+   "dur": 17.633,
+   "frames": 529,
+   "visual": "list",
+   "gap": "Not designed yet: the screws for 183 holes in our own parts"
+  },
+  {
+   "id": "3.0192",
+   "heading": "Gaps this chapter showed",
+   "section": "Chapter 3 · summary",
+   "start": 2247.533,
+   "dur": 20.533,
+   "frames": 616,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "3.0193",
+   "heading": "Next: chapter 4, wiring and gas",
+   "section": "Chapter 3 · summary",
+   "start": 2268.067,
+   "dur": 12.367,
+   "frames": 371,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

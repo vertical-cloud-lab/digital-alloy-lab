@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Synthesize narration as storyboards are written (#476): scans the main checkout and every agent worktree for
+chN/storyboard.json, and speaks each sentence that has no cached WAV yet, a batch at a time inside a heavy slot
+(released between batches so the other heavy jobs get turns). Runs until --until (UTC HH:MM) or until killed.
+
+    python tts_worker.py --until 03:00 [--batch 30]
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import es  # noqa: E402
+
+MAIN = HERE.parents[3]
+
+
+def roots():
+    rs = [MAIN] + sorted((MAIN / ".claude" / "worktrees").glob("agent-*"))
+    return [r for r in rs if r.is_dir()]
+
+
+def pending():
+    todo, seen = [], set()
+    for r in roots():
+        for n in range(0, 9):
+            p = r / es.REL / f"ch{n}" / "storyboard.json"
+            if not p.exists():
+                continue
+            try:
+                story = json.loads(p.read_text())
+            except Exception:                    # noqa: BLE001  (a file being written)
+                continue
+            for b in story.get("beats", []):
+                for s in es.sentences(b.get("say", "")):
+                    k = es.tts_key(s)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    if not es.tts_path(s).exists():
+                        todo.append((n, s))
+    # chapters in playing order, so the early ones finish first
+    todo.sort(key=lambda x: x[0])
+    return todo
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--until", default="03:30")
+    ap.add_argument("--batch", type=int, default=30)
+    a = ap.parse_args()
+    hh, mm = map(int, a.until.split(":"))
+    done = 0
+    t_start = time.time()
+    while True:
+        now = time.gmtime()
+        if (now.tm_hour, now.tm_min) >= (hh, mm) and now.tm_hour < 12:
+            print("time's up", flush=True)
+            return
+        todo = pending()
+        if not todo:
+            time.sleep(45)
+            continue
+        batch = todo[:a.batch]
+        with es.heavy_slot("tts worker"):
+            t0 = time.time()
+            secs = 0.0
+            for n, s in batch:
+                y = es.synth(s)
+                secs += len(y) / es.SR
+                done += 1
+        dt = time.time() - t0
+        print(f"{time.strftime('%H:%M:%S', time.gmtime())} spoke {len(batch)} sentences ({secs:.0f} s of audio) in "
+              f"{dt:.0f} s; {len(todo) - len(batch)} waiting; {done} in all since start "
+              f"({(time.time() - t_start) / 60:.0f} min)", flush=True)
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()
