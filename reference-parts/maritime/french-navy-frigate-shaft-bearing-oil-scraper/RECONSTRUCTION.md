@@ -63,7 +63,7 @@ Plain CadQuery: a 150 deg curved body of 75 mm radius and 5 mm wall, 36 mm wide;
 
 ## Printing it on FT-1
 
-About 160 mm wide, over T3's 112 mm. At about 0.65x on T3 it prints whole, flat on its side; or print a full-size 11 mm slice through the arc and lip. It is the part the source chose as a first test, since it carries no critical load.
+About 160 mm wide, over T3's 112 mm. At about 0.31x on T3 it prints whole, flat on its side; or print a full-size 11 mm slice through the arc and lip. It is the part the source chose as a first test, since it carries no critical load.
 
 ## Notes
 

@@ -61,12 +61,12 @@ Plain CadQuery: an 85 mm cylindrical coupler body with a 63 mm socket and gasket
   - D40 (39.8 mm, 15 mm tall): largest scale 0.177 (up axis y, height 84.95 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.155 (up axis y, height 84.95 mm)
 - Fine features: smallest channel/hole 0.565 mm at 0.177 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: a full-size 11 mm slice through the socket and shank (about 110 x 85 mm) fits T3 only at 0.5x in width; the 62 mm hose shank with barbs fits T3 at full size on its side
+- Full-size section that fits: a full-size 11 mm slice through the socket and shank (about 110 x 85 mm) is cut to T3 size: the 62 mm hose shank with barbs fits T3 at full size on its side
 
 ## Printing it on FT-1
 
-About 115 x 110 x 90 mm: just over T3 in width and over its 11 mm height. The shank alone (53 mm diameter, 62 mm long) fits D40 at about 0.75x, standing up. A cold-spray part is dense metal with machined faces; LPBF would replace the machined barbs and groove.
+About 115 x 110 x 90 mm: just over T3 in width and over its 11 mm height. The whole fitting fits D40 at about 0.18x. A cold-spray part is dense metal with machined faces; LPBF would replace the machined barbs and groove.
 
 ## Notes
 
-Compare the model's mass with the stated 660 g in part.yaml; it is not tuned, so a difference shows the sizes are estimates.
+The model weighs about 535 g in 6061 against the stated 660 g (about 19 % low), so the real fitting is somewhat heavier than drawn (thicker walls or a longer body); sizes are not tuned to the mass.

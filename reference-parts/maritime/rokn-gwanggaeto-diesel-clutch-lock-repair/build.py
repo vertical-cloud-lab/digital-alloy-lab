@@ -77,7 +77,7 @@ part = Part(
            f"the sources describe the repair and not the part, this is a stand-in of the right class.",
     section_suggestion="the ring is about 190 mm across and 51 mm tall; a full-size 11 mm slice through three teeth and the thin rim (about 50 x 40 mm) fits T3",
     print_note="About 190 x 190 x 51 mm: too wide for FT-1 at full size. A full-size slice of a few teeth with the 3 mm rim tests the narrow, thin feature that was "
-               "damaged and repaired; the whole ring at about 0.2x fits D40.",
+               "damaged and repaired; the whole ring at about 0.21x fits T3.",
     notes="A repair: the damaged volume is a narrow, thin region; the deposited volume in the model is the 50 deg sector of the 3 mm rim. The part's real design is not public.",
 )
 if __name__ == "__main__":

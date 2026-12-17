@@ -64,7 +64,7 @@ A repair part: the repaired thin rim is part of the solid. A toothed ring of 180
 
 ## Printing it on FT-1
 
-About 190 x 190 x 51 mm: too wide for FT-1 at full size. A full-size slice of a few teeth with the 3 mm rim tests the narrow, thin feature that was damaged and repaired; the whole ring at about 0.2x fits D40.
+About 190 x 190 x 51 mm: too wide for FT-1 at full size. A full-size slice of a few teeth with the 3 mm rim tests the narrow, thin feature that was damaged and repaired; the whole ring at about 0.21x fits T3.
 
 ## Notes
 

@@ -1,7 +1,7 @@
 slug: ran-armidale-hmas-broome-camlock-fitting
 part: 50 mm Type C camlock hose fitting (RAN Armidale-class patrol boat), cold spray 6061 aluminum (SPEE3D)
 catalog_id: ran-armidale-hmas-broome-camlock-fitting
-generated_utc: '2026-12-17T22:59:08Z'
+generated_utc: '2026-12-17T23:22:02Z'
 fidelity:
   grade: D
   reason: S1 states the type (Type C camlock), the nominal size (50 mm), the alloy and the mass (660 g); the shape
@@ -138,7 +138,7 @@ files:
   step: ran-armidale-hmas-broome-camlock-fitting.step
   stl: ran-armidale-hmas-broome-camlock-fitting.stl
   render: render.png
-notes: Compare the model's mass with the stated 660 g in part.yaml; it is not tuned, so a difference shows the sizes
-  are estimates.
-section_suggestion: a full-size 11 mm slice through the socket and shank (about 110 x 85 mm) fits T3 only at 0.5x
-  in width; the 62 mm hose shank with barbs fits T3 at full size on its side
+notes: The model weighs about 535 g in 6061 against the stated 660 g (about 19 % low), so the real fitting is somewhat
+  heavier than drawn (thicker walls or a longer body); sizes are not tuned to the mass.
+section_suggestion: 'a full-size 11 mm slice through the socket and shank (about 110 x 85 mm) is cut to T3 size:
+  the 62 mm hose shank with barbs fits T3 at full size on its side'

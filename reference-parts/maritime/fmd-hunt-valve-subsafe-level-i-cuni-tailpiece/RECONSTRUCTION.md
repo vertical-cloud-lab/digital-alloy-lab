@@ -53,13 +53,13 @@ The graphic shows the part from above at an angle: a square flange with four hol
 - every dimension (scale from the stated 2-inch size only)
 - the inside passage and the angle of the elbow
 - the exact alloy (70/30 or 90/10)
-- **Plausible, not from evidence:** bore down the spigot and a slanted bore through one leg to the foot (the elbow's inside is not visible)
+- **Plausible, not from evidence:** bore down the spigot and one slanted bore to the foot, enclosed by a neck that joins the two legs (the inside and the space between the legs are not visible)
 - **Plausible, not from evidence:** the leg and foot geometry past the view
 - **Plausible, not from evidence:** CuNi 70/30 density as a stand-in (S1 says only copper-nickel)
 
 ## Model and FT-1
 
-- Bounding box 175.0 × 264.8 × 174.0 mm, volume 1598.6 cm³ (14291.2 g in CuNi 70/30 (C71500) by handbook density; 4268.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 175.0 × 264.8 × 174.0 mm, volume 1615.6 cm³ (14443.9 g in CuNi 70/30 (C71500) by handbook density; 4313.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0862x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0632 (up axis z, height 174.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0862 (up axis z, height 174.0 mm)

@@ -30,6 +30,7 @@ builds of hundreds of kilograms, far from what FT-1 and the atomizer make; they 
 | CuNi valve assembly (Hunt Valve with Lincoln Electric) | contract to make it for installation, April 2024 | [grade C](huntvalve-lincoln-cuni-submarine-valve-assembly/RECONSTRUCTION.md) |
 | CuNi angle valve (PL114) for USS *Pennsylvania* (SSBN 735), LPBF on an EOS M400 at the Navy's AM Center of Excellence | printed (the center's 100th part, August 2024), requested by Puget Sound Naval Shipyard | [grade D](amcoe-ssbn735-cuni-angle-valve-pl114/RECONSTRUCTION.md) |
 | Metal bilge strainer for attack submarines (alloy not published) | approved by NAVSEA (January 2023 briefing) | [grade D](navsea-ssn-am-metal-bilge-strainer/RECONSTRUCTION.md) |
+| 2-inch angled CuNi tailpiece (Fairbanks Morse Defense / Hunt Valve, with Lincoln Electric), the first printed part to meet SUBSAFE Level I | shipped 30 Oct 2026, replacing a casting | [grade C](fmd-hunt-valve-subsafe-level-i-cuni-tailpiece/RECONSTRUCTION.md) |
 | CuNi ship service ball valves (wire-arc), trim and drain valve tailpiece, Austal CuNi fluid-control parts | produced or on order, 2025-2026 | see the catalog |
 
 **Customers.** The Navy's Maritime Industrial Base (MIB) and Submarine Industrial Base (SIB) program offices and
@@ -52,6 +53,11 @@ print for the Navy (Hunt Valve, VACCO, Penn United, Marotta).
   2024 ([Seapower, Aug 2024](https://seapowermagazine.org/austal-usa-expands-advanced-technology-operations/)), and
   by November 2026 it reported more than 1,100 items made and over 30 parts installed on Navy and Coast Guard vessels
   ([Metal AM, Nov 2026](https://www.metal-am.com/austal-usa-reports-over-1100-additively-manufactured-items-at-us-navy-centre/)).
+  In October 2026 Fairbanks Morse Defense shipped the first printed part to meet SUBSAFE Level I, the submarine
+  program's tightest tier: a 2-inch CuNi tailpiece that replaces a casting, met Government Contract Quality Assurance
+  from start to finish under the Navy's new AM standards, and is backed by underwater-explosion shock tests of a
+  separate printed tailpiece
+  ([3DPrinting.com, Nov 2026](https://3dprinting.com/news/fairbanks-morse-defense-ships-first-3d-printed-subsafe-level-i-submarine-part/)).
 - *Volume (estimate):* a submarine's seawater systems are copper-nickel throughout; we assume a few thousand cast or
   forged CuNi and bronze fittings, flanges, strainers and valve bodies per boat. If 1 to 2 % of them move to printed
   parts, that is about 30 to 100 parts per new boat, or roughly 100 to 300 a year at three boats a year, plus a

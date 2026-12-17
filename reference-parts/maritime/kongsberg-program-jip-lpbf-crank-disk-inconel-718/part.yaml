@@ -1,0 +1,132 @@
+slug: kongsberg-program-jip-lpbf-crank-disk-inconel-718
+part: Crank disk, LPBF Inconel 718 (ProGRAM JIP case study, Kongsberg, printed by Aidro)
+catalog_id: kongsberg-program-jip-lpbf-crank-disk-inconel-718
+generated_utc: '2026-12-17T23:20:52Z'
+fidelity:
+  grade: D
+  reason: S1 shows photos of a round printed disk and names the alloy and process; it gives no size and the photo
+    has no scale, so a plausible disk is drawn at a size that fits an LPBF plate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Aidro), Inconel 718
+material: IN718
+sources:
+  S1:
+    title: Oil and gas industry consortium completes two projects to accelerate adoption of AM
+    org: 3D Printing Industry
+    date: '2020-03-13'
+    url: https://3dprintingindustry.com/news/oil-and-gas-industry-consortium-completes-two-projects-to-accelerate-adoption-of-am-169056/
+    license: copyrighted, cited only
+    used_for: 'ProGRAM JIP case study: Kongsberg crank disk, LPBF Inconel 718, printed by Aidro; photos of a round
+      disk; no dimensions'
+dimensions:
+  od:
+    value: 180.0
+    unit: mm
+    source: 'est.: sized for an LPBF build plate of about 250 mm; the S1 photos give no scale'
+    uncertainty: +-35 %
+  t:
+    value: 30.0
+    unit: mm
+    source: 'est.: disk thickness'
+    uncertainty: +-30 %
+  boss_d:
+    value: 110.0
+    unit: mm
+    source: 'est.: raised boss that the blade foot bolts to'
+    uncertainty: +-25 %
+  boss_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: boss height'
+    uncertainty: +-4 mm
+  bolts:
+    value: 6
+    unit: count
+    source: 'est.: bolts on the boss'
+    uncertainty: +-2
+  bolt_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: M10 tap drill/clearance'
+    uncertainty: +-2 mm
+  bolt_circle:
+    value: 85.0
+    unit: mm
+    source: 'est.: bolt circle on the boss'
+    uncertainty: +-12 mm
+  pin_bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: eccentric bore for the crankpin'
+    uncertainty: +-10 mm
+  pin_off:
+    value: 58.0
+    unit: mm
+    source: 'est.: crankpin offset from the disk axis'
+    uncertainty: +-15 mm
+  ctr_bore:
+    value: 24.0
+    unit: mm
+    source: 'est.: central bore (lube or the blade stud)'
+    uncertainty: +-10 mm
+plausible_features:
+- every dimension
+- boss and its bolt circle
+- eccentric crankpin bore and a central bore
+- the function (a crank disk of a CPP hub is our reading)
+pins_down:
+- a crank disk (a round disk) printed in Inconel 718 by LPBF by Aidro for the Kongsberg case study of the ProGRAM
+  JIP (S1)
+still_guessed:
+- all dimensions
+- its features and how it is used
+- whether it is a full-size or a reduced-size part
+model:
+  bbox_mm:
+  - 179.888
+  - 179.944
+  - 38.0
+  volume_mm3: 793077.4
+  valid_solid: true
+  mass_g_in_original_material: 6495.3
+  mass_g_in_AlSi10Mg: 2117.5
+  stl_triangles: 2666
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2613
+      up_axis: z
+      turn_deg: 30.0
+      footprint_mm:
+      - 179.94
+      - 179.89
+      height_mm: 38.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1989
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 38.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1156
+      up_axis: z
+      footprint_dia_mm: 180.0
+      height_mm: 38.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2613
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.261x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kongsberg-program-jip-lpbf-crank-disk-inconel-718.step
+  stl: kongsberg-program-jip-lpbf-crank-disk-inconel-718.stl
+  render: render.png
+notes: The row suspects this is the same crank-disk design as the WAAM carbon-steel disc (kongsberg-program-jip-waam-crank-disc-carbon-steel);
+  the sources do not say.
+section_suggestion: a full-size 11 mm-thick slice of the disk through the pin bore and the boss (about 110 x 30
+  mm) fits T3 and tests an Inconel 718 section

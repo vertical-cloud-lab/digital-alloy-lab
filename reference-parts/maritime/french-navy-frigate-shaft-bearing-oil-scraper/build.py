@@ -85,7 +85,7 @@ part = Part(
            "rib on the outside of the other end; two mounting lugs with M8 holes. The sources give the function and the tolerance, not "
            "the outline, so every dimension is an estimate of a part of this class.",
     section_suggestion="the whole scraper is about 160 x 120 x 36 mm; a full-size 11 mm slice through the arc and lip (36 x 60 x 11 mm) fits T3",
-    print_note="About 160 mm wide, over T3's 112 mm. At about 0.65x on T3 it prints whole, flat on its side; or print a full-size 11 mm slice through the arc and lip. "
+    print_note="About 160 mm wide, over T3's 112 mm. At about 0.31x on T3 it prints whole, flat on its side; or print a full-size 11 mm slice through the arc and lip. "
                "It is the part the source chose as a first test, since it carries no critical load.",
     notes="Size is a guess; the first test was selected because the part carries no critical mechanical stress for ship safety (S1).",
 )

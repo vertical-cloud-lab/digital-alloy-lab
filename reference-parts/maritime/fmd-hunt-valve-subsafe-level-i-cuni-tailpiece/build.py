@@ -60,13 +60,24 @@ for sx in (-1, 1):
     leg = cq.Workplane("XY").add(cq.Solid.makeCylinder(v("leg_d") / 2, dv.Length, a, dv.normalized()))
     body = body.union(leg)
 body = body.union(foot)
-# internal passage (plausible): bore down the spigot, a slanted bore to the foot, bore through the foot
-body = body.cut(cq.Workplane("XY").workplane(offset=T - 55).circle(v("bore") / 2).extrude(55 + v("ring_h") + v("spigot_h") + 1))
-a = cq.Vector(0, 0, T - 55)
-b = cq.Vector(0, -off, foot_top - v("foot_t") + 10)
-dv = b - a
-body = body.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(v("bore") / 2 - 3, dv.Length, a, dv.normalized())))
-body = body.cut(cq.Workplane("XY").workplane(offset=foot_top - v("foot_t") - 1).center(0, -off).circle(v("bore") / 2 - 3).extrude(30))
+# internal passage (plausible): the spigot bore down through the flange, then one slanted bore to the foot. The
+# passage runs between the two legs, so a neck around it (wall 6 mm) joins them and keeps the passage enclosed; the
+# legs read as its outer lobes, as in the photo.
+rp = v("bore") / 2 - 3
+A = cq.Vector(0, 0, 5)
+B = cq.Vector(0, -off, foot_top - v("foot_t") - 1)
+ax = (B - A).normalized()
+neck_a = A - ax * 20  # on the passage's axis, starting inside the flange so its end cap is buried
+z_foot_bottom = foot_top - v("foot_t")
+neck_b = A + (B - A) * ((z_foot_bottom - 20 - A.z) / (B.z - A.z))  # same axis, run past the foot ...
+nd = neck_b - neck_a
+neck = cq.Workplane("XY").add(cq.Solid.makeCylinder(rp + 6, nd.Length, neck_a, nd.normalized()))
+neck = neck.intersect(cq.Workplane("XY").box(400, 400, 200, centered=(True, True, False)).translate((0, 0, z_foot_bottom)))  # ... and trimmed flush with the foot's underside
+body = body.union(neck)
+body = body.cut(cq.Workplane("XY").workplane(offset=-5).circle(v("bore") / 2).extrude(5 + T + v("ring_h") + v("spigot_h") + 1))
+dv = B - A
+body = body.cut(cq.Workplane("XY").add(cq.Solid.makeCylinder(rp, dv.Length, A, dv.normalized())))
+body = body.cut(cq.Workplane("XY").workplane(offset=foot_top - v("foot_t") - 1).center(0, -off).circle(rp).extrude(v("foot_t") - 2))  # straight bore out of the foot, kept inside it
 SHAPE = cq.Workplane("XY").add(body.val())
 part = Part(
     slug="fmd-hunt-valve-subsafe-level-i-cuni-tailpiece", sources=S, dims=d,
@@ -77,10 +88,10 @@ part = Part(
     grade="C",
     grade_reason="Shape and proportions are read from one company graphic; the only scale is the stated 2-inch nominal size taken "
                  "as the spigot bore (about 83 px = 52.5 mm), so the sizes are good to about 25 %, not better. The inside is not shown.",
-    plausible=["bore down the spigot and a slanted bore through one leg to the foot (the elbow's inside is not visible)", "the leg and foot geometry past the view", "CuNi 70/30 density as a stand-in (S1 says only copper-nickel)"],
+    plausible=["bore down the spigot and one slanted bore to the foot, enclosed by a neck that joins the two legs (the inside and the space between the legs are not visible)", "the leg and foot geometry past the view", "CuNi 70/30 density as a stand-in (S1 says only copper-nickel)"],
     pins_down=["a square flange with four corner holes, a raised round land and a short spigot with a bore", "an offset round flange below, joined by two parallel legs", "machined copper-nickel, a replacement for a casting (S1)"],
     still_guessed=["every dimension (scale from the stated 2-inch size only)", "the inside passage and the angle of the elbow", "the exact alloy (70/30 or 90/10)"],
-    min_wall=7.0, min_hole=8.0,
+    min_wall=6.0, min_hole=8.0,
     section_axis="x", section_at=0.0, view=(1, -1, 0.6),
     role="Pipe-end fitting (tailpiece) of a submarine valve or pipe joint; it replaces a casting and is the first AM part to meet SUBSAFE Level I (S1).",
     method="The graphic shows the part from above at an angle: a square flange with four holes, a raised round land and a spigot, and below it an offset round flange joined by two parallel legs. The 2-inch nominal size was taken as the spigot bore to scale everything; perspective reduces the near features by an estimated 15 %.",

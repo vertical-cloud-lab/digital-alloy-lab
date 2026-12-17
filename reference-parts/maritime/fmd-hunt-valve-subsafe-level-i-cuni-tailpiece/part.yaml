@@ -2,7 +2,7 @@ slug: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece
 part: 2-inch angled copper-nickel tailpiece with a square flange (Hunt Valve / Fairbanks Morse Defense, first AM
   SUBSAFE Level I part)
 catalog_id: fmd-hunt-valve-subsafe-level-i-cuni-tailpiece
-generated_utc: '2026-12-17T23:18:30Z'
+generated_utc: '2026-12-17T23:25:04Z'
 fidelity:
   grade: C
   reason: Shape and proportions are read from one company graphic; the only scale is the stated 2-inch nominal size
@@ -109,7 +109,8 @@ dimensions:
     source: 'S1 photo: small tapped holes on the flange face (two visible)'
     uncertainty: +-3 mm
 plausible_features:
-- bore down the spigot and a slanted bore through one leg to the foot (the elbow's inside is not visible)
+- bore down the spigot and one slanted bore to the foot, enclosed by a neck that joins the two legs (the inside
+  and the space between the legs are not visible)
 - the leg and foot geometry past the view
 - CuNi 70/30 density as a stand-in (S1 says only copper-nickel)
 pins_down:
@@ -125,11 +126,11 @@ model:
   - 175.0
   - 264.769
   - 174.0
-  volume_mm3: 1598572.7
+  volume_mm3: 1615643.8
   valid_solid: true
-  mass_g_in_original_material: 14291.2
-  mass_g_in_AlSi10Mg: 4268.2
-  stl_triangles: 2206
+  mass_g_in_original_material: 14443.9
+  mass_g_in_AlSi10Mg: 4313.8
+  stl_triangles: 2272
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
