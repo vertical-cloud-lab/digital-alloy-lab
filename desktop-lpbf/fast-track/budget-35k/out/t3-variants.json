@@ -445,7 +445,7 @@
         {
           "variants": "b",
           "group": "T3 bed",
-          "item": "B0149: 7 more heater cartridges (15: the T3 bed's 8, the \u00d840's 6, one spare)",
+          "item": "B0149: 7 more heater cartridges (15, as bom-full counts them: the T3 bed's 8, the \u00d840's 6, the \u00d825 platen's 1)",
           "now": 140.0,
           "later": -140.0,
           "note": ""

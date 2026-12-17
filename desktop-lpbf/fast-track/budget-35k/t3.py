@@ -148,7 +148,7 @@ def main():
         "second length each of 3/8 and 1/2 in. tube", t3_g3b, -t3_g3b, "in (c) it stays in the later list")
     add("ab", "T3 bed", "B0247: the second size-300 argon cylinder (rental and first fill)", 200.00, -200.00,
         "a T3 build takes 14.9-15.3 std m3, 1.6 cylinders (fast_track.py argon_t3())")
-    add("b", "T3 bed", "B0149: 7 more heater cartridges (15: the T3 bed's 8, the Ø40's 6, one spare)",
+    add("b", "T3 bed", "B0149: 7 more heater cartridges (15, as bom-full counts them: the T3 bed's 8, the Ø40's 6, the Ø25 platen's 1)",
         7 * CARTRIDGE[1], -7 * CARTRIDGE[1])
     add("a", "T3 bed", "B0149: 2 more heater cartridges (10: the T3 bed's 8 and 2 spares)", 2 * CARTRIDGE[1],
         -7 * CARTRIDGE[1], "the other 5 aren't needed without the Ø40 and Ø25 beds")
