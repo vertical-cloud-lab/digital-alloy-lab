@@ -1,0 +1,145 @@
+slug: anad-m1-final-drive-saddle-laser-repair
+part: M1 Abrams final drive saddle, restored by laser powder-fed deposition at Anniston Army Depot
+catalog_id: anad-m1-final-drive-saddle-laser-repair
+generated_utc: '2026-12-17T21:58:15Z'
+fidelity:
+  grade: D
+  reason: 'no drawing, dimension or usable photo is public: S1 says only that the saddle is a mechanical housing
+    of the M1 final drive. It is drawn as a split bearing saddle of plausible size (a 200 mm bearing seat with cap-bolt
+    ears and a mounting foot), with a 2 mm laser-deposited layer on the seat. Housing and deposit alloys are not
+    published; cast carbon steel is assumed for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser powder-fed DED repair (build-up of the worn surface), then machined
+material: Carbon steel
+sources:
+  S1:
+    title: ANAD using additive remanufacturing to bring parts back to specifications
+    org: Anniston Army Depot / AMC (army.mil)
+    date: '2019-09-05'
+    url: https://www.army.mil/article/226714
+    license: US-gov public domain
+    used_for: 'the process (worn parts tested against the specification; ''tiny layers of metal powder are fed through
+      a nozzle onto the part being rebuilt'' and bonded with a laser; specimens to the depot Materials Laboratory;
+      final cuts and measurements in the machine shop) and the part: ''only one part is approved for such a process'',
+      the saddle, a mechanical housing that is part of the M1 Abrams final drive. Its one photo (credited U.S. Army,
+      captioned with the headline only) could not be retrieved from the runner'
+  S2:
+    title: Variety powers the Final Drive Branch
+    org: Anniston Army Depot (army.mil)
+    date: '2019'
+    url: https://www.army.mil/article/219029/variety_powers_the_final_drive_branch
+    license: US-gov public domain
+    used_for: 'context: ANAD''s Final Drive Branch overhauls final drives for the M1 Abrams and other combat vehicles;
+      no description of the saddle'
+dimensions:
+  bore_d:
+    value: 200.0
+    unit: mm
+    source: 'est.: a final-drive bearing seat of the 150-250 mm class; no M1 final drive dimension is public'
+    uncertainty: +-30 %
+  width:
+    value: 90.0
+    unit: mm
+    source: 'est.: saddle width along the bore, about 0.45 of the bore'
+    uncertainty: +-30 %
+  wall:
+    value: 35.0
+    unit: mm
+    source: 'est.: wall under the bearing seat, typical of a cast steel housing at this size'
+    uncertainty: +-40 %
+  split_h:
+    value: 150.0
+    unit: mm
+    source: 'est.: split line (the seat''s center) above the mounting face'
+    uncertainty: +-30 %
+  ear_len:
+    value: 45.0
+    unit: mm
+    source: 'est.: cap-bolt ears beyond the wall, one bolt each side'
+    uncertainty: +-30 %
+  ear_t:
+    value: 45.0
+    unit: mm
+    source: 'est.: ear depth below the split line'
+    uncertainty: +-30 %
+  cap_bolt:
+    value: 22.0
+    unit: mm
+    source: 'est.: clearance for M20 cap bolts'
+    uncertainty: +-4 mm
+  foot_t:
+    value: 30.0
+    unit: mm
+    source: 'est.: mounting foot thickness'
+    uncertainty: +-30 %
+  foot_bolt:
+    value: 18.0
+    unit: mm
+    source: 'est.: clearance for M16 mounting bolts'
+    uncertainty: +-4 mm
+  deposit_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: worn layer machined off and rebuilt by laser deposition, then machined back to the bore (a typical
+      laser-cladding build-up of 1-3 mm)'
+    uncertainty: +-1 mm
+plausible_features:
+- 'the whole shape: a split bearing saddle (semicircular seat, two cap-bolt ears, gussets, a bolted foot)'
+- the rebuilt region on the bearing seat (the surface a housing most often wears)
+- every dimension
+pins_down:
+- the part is the saddle, a mechanical housing of the M1 Abrams final drive, and in 2019 the only part approved
+  for laser additive remanufacturing at ANAD (S1)
+- 'the process: powder fed through a nozzle and fused by a laser onto the worn part, then specimen testing and final
+  machining (S1)'
+still_guessed:
+- what the saddle looks like and which surface is rebuilt
+- its size and mass
+- housing and powder alloys
+model:
+  bbox_mm:
+  - 360.0
+  - 140.0
+  - 150.0
+  volume_mm3: 3066394.3
+  valid_solid: true
+  mass_g_in_original_material: 24071.2
+  mass_g_in_AlSi10Mg: 8187.3
+  stl_triangles: 1862
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0786
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 360.0
+      - 150.0
+      height_mm: 140.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0965
+      up_axis: z
+      footprint_dia_mm: 371.08
+      height_mm: 150.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0561
+      up_axis: z
+      footprint_dia_mm: 371.08
+      height_mm: 150.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0965
+  fine_features:
+  - 'smallest wall 0.193 mm at 0.0965 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0965x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: anad-m1-final-drive-saddle-laser-repair.step
+  stl: anad-m1-final-drive-saddle-laser-repair.stl
+  render: render.png
+section_suggestion: 'the bearing seat rim with the rebuilt layer: a 108 x 47 x 11 mm slice across the seat and wall,
+  full size on T3'

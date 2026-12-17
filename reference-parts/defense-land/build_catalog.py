@@ -183,6 +183,8 @@ def main():
             fine = "; ".join(fit["fine_features"])
             recon = ", ".join(f"{f}/" for f, _ in rc)
             grade = "/".join(dd["fidelity"]["grade"] for _, dd in rc)
+        elif r.get("not_reconstructed"):  # catalog-only rows (weapons rule, or no specific part named)
+            fit_txt, scale_txt, fine, recon, grade = "not reconstructed: " + r["not_reconstructed"], "", "", "", ""
         else:
             fit_txt, scale_txt, fine, recon, grade = ("not reconstructed yet; " + (size_note(r) or "size not published")), "", "", "", ""
         o = {"id": rid, "slug": r["slug"]}

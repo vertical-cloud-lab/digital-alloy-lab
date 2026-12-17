@@ -1,0 +1,51 @@
+1. (stankiewicz2023additivemanufacturingin pages 10-13): Grzegorz Stankiewicz, Robert Kocur, and Kazimierz Kowalski. Additive manufacturing in military using. Systemy Logistyczne Wojsk, 58:127-146, Sep 2023. URL: https://doi.org/10.37055/slw/175936, doi:10.37055/slw/175936. This article has 8 citations.
+
+2. (stankiewiczUnknownyearadditivemanufacturingin pages 10-13): G Stankiewicz, K Kowalski, and R Kocur. Additive manufacturing in military using produkcja przyrostowa w zastosowaniach wojskowych. Unknown journal, Unknown year.
+
+3. (stavropoulos2026additivemanufacturingin pages 7-9): Panagiotis G. Stavropoulos, H. Bikas, and Fotis Stamatopoulos. Additive manufacturing in defense: applications and implementation framework for smaller nations. Journal of Manufacturing and Materials Processing, 10:428, Oct 2026. URL: https://doi.org/10.3390/jmmp10100428, doi:10.3390/jmmp10100428. This article has 0 citations.
+
+4. (wells2022mechanicalandphysicala pages 10-15): MC Wells. Mechanical and physical properties in additive friction stir deposited aluminum. Unknown journal, 2022.
+
+5. (wells2022mechanicalandphysical pages 10-15): MC Wells. Mechanical and physical properties in additive friction stir deposited aluminum. Unknown journal, 2022.
+
+6. (strieby2024operationalizingmetaladditive pages 48-53): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+7. (heiple2017additivemanufacturingsolutions pages 39-42): A Heiple and Z Daugherty. Additive manufacturing solutions in the united states marine corps. Unknown journal, 2017.
+
+8. (strieby2024operationalizingmetaladditive pages 53-59): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+9. (stampfl2020amsindustrialimpact pages 115-117): J Stampfl, N Asnafi, B Hribernik, and G Hackl. Am's industrial impact celebrated as sweden hosts asmet's fourth metal additive manufacturing conference. Unknown journal, 2020.
+
+10. (stampfl2020amsindustrialimpact pages 117-119): J Stampfl, N Asnafi, B Hribernik, and G Hackl. Am's industrial impact celebrated as sweden hosts asmet's fourth metal additive manufacturing conference. Unknown journal, 2020.
+
+11. (karahan2024applicationofcold pages 110-114): B KARAHAN. Application of cold spray technique in defence industry. Unknown journal, 2024.
+
+12. (ashokkumar2022anoverviewof pages 9-12): Mohankumar Ashokkumar, Duraisamy Thirumalaikumarasamy, Tushar Sonar, Sampathkumar Deepak, Packkirisamy Vignesh, and Mani Anbarasu. An overview of cold spray coating in additive manufacturing, component repairing and other engineering applications. Journal of the Mechanical Behavior of Materials, 31:514-534, Jan 2022. URL: https://doi.org/10.1515/jmbm-2022-0056, doi:10.1515/jmbm-2022-0056. This article has 123 citations.
+
+13. (daugherty2020assessmentofthe pages 174-175): TJ Daugherty. Assessment of the ballistic performance of compositional and mesostructural functionally graded materials produced by additive manufacturing. Unknown journal, 2020.
+
+14. (daugherty2020assessmentofthe pages 168-174): TJ Daugherty. Assessment of the ballistic performance of compositional and mesostructural functionally graded materials produced by additive manufacturing. Unknown journal, 2020.
+
+15. (daugherty2020assessmentofthe pages 146-157): TJ Daugherty. Assessment of the ballistic performance of compositional and mesostructural functionally graded materials produced by additive manufacturing. Unknown journal, 2020.
+
+16. (daugherty2020assessmentofthea pages 121-127): TJ Daugherty. Assessment of the ballistic performance of compositional and mesostructural functionally graded materials produced by additive manufacturing. Unknown journal, 2020.
+
+17. (kravcov2026utilizationofadditive pages 1-3): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+18. (kravcov2026utilizationofadditive pages 6-9): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+19. (kravcov2026utilizationofadditive pages 3-6): Alexander Ilkstrom-Kravcov, S. Rautio, M. Vlkovský, M. H. Rodriguez, F. Khoshnaw, and T. Slajs. Utilization of additive manufacturing for rapid repair in military applications. Advances in Military Technology, pages 325-344, Jun 2026. URL: https://doi.org/10.3849/aimt.02032, doi:10.3849/aimt.02032. This article has 1 citations.
+
+20. (tan2020reviewofmanufacturing pages 14-15): Kun Tan, Sergii Markovych, Wenjie Hu, Oleksandr Shorinov, and Yurong Wang. Review of manufacturing and repair of aircraft and engine parts based on cold spraying technology and additive manufacturing technology. ArXiv, pages 53-70, Jun 2020. URL: https://doi.org/10.32620/aktt.2020.3.06, doi:10.32620/aktt.2020.3.06. This article has 28 citations.
+
+21. (daugherty2020assessmentofthe pages 121-127): TJ Daugherty. Assessment of the ballistic performance of compositional and mesostructural functionally graded materials produced by additive manufacturing. Unknown journal, 2020.
+
+22. (council2021departmentofdefense pages 8-9): JDM Council. Department of defense additive manufacturing strategy. Unknown journal, 2021.
+
+23. (strieby2024operationalizingmetaladditive pages 63-66): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+24. (strieby2024operationalizingmetaladditive pages 39-43): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+25. (strieby2024operationalizingmetaladditive pages 43-48): S Strieby. Operationalizing metal additive manufacturing for expeditionary employment by the united states marine corps. Unknown journal, 2024.
+
+26. (hagen2022navigatingdepartmentof pages 34-39): B Hagen, M Mickley, and P Swank. Navigating department of defense additive manufacturing acquisition practices. Unknown journal, 2022.
