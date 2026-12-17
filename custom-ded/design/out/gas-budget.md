@@ -23,7 +23,7 @@ Process flow 25 std L/min: carrier 8 (2 feeders x 4), shield/center gas 10, cham
 | 100 ppm | 12 mL/min |
 | 50 ppm | 6 mL/min |
 
-The chamber runs a few mbar above the room (overpressure relief at 10-20 mbar, BOM S11), so air can only diffuse in against the outflow; the tightness test is a pressure-decay check before each purge.
+The chamber runs a few pascals above the room (at least +3 Pa at the top, sim/stream-gas) (overpressure relief at 10-20 mbar, BOM S11), so air can only diffuse in against the outflow; the tightness test is a pressure-decay check before each purge.
 
 ## 3. Per build day and per month
 

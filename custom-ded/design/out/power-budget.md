@@ -33,7 +33,7 @@ Heater model (this file, inputs are estimates): hold at 400 C takes **485 W** (r
 | (b'') new 208Y/120 V three-phase 30 A circuit | 24 A per line, 208 V 3-phase | 3.70 / 3.70 kW | 1,200 W | 1,200 W | 1,450 W | laser on L1-L2, heater on L2-L3, the rest on L3-L1 |
 | (c) panel on the atomizer's 30 kVA transformer, atomizer at full power | 11.0 A per phase at 231 V | 2.40 / 2.40 kW | 800 W | 800 W | 950 W | 400Y/231 V; atomizer ~22 kVA leaves ~8 kVA, ~11 A per phase; laser on phase A, heater on B, rest on C |
 | (c') same panel, DED and atomizer interlocked never to run together | 34.6 A per phase at 231 V | 7.60 / 7.60 kW | 2,500 W | 2,500 W | 3,000 W | 30 kVA / (3 x 231 V) = 43.3 A per phase; 80 % for a continuous load on the new panel's feeder (estimate) |
-| (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation) | 33.2 A per phase at 231 V | 7.25 / 7.25 kW | 2,400 W | 2,400 W | 2,900 W | 45 kVA - 22 kVA = 23 kVA spare |
+| (c'') panel on a 45 kVA transformer (the atomizer maker's recommendation) | 26.6 A per phase at 231 V | 5.80 / 5.80 kW | 1,900 W | 1,900 W | 2,300 W | 45 kVA - 22 kVA = 23 kVA spare = 33.2 A per phase; 80 % for a continuous load, as in (c') (estimate) |
 
 Largest laser = rated power P whose wall draw 3.0 x P (JPT's water-cooled rack family: 1.8 kW at 500 W, 3.0 kW at 1 kW, 6.0 kW at 2 kW) plus the other loads fits; the IPG column uses 2.5 x P (estimate from IPG's '>40 %').
 
@@ -47,23 +47,23 @@ Columns: **a208** = (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if 
 
 | Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30i | c45 |
 |---|---|---|---|---|---|---|---|---|
-| 800 W air-cooled (JPT YDFLC-800-L-A) | no (29.5/16.0 A) | no (26.7/16.0 A) | no (29.5/24.0 A) | fits (29.5/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/33.2 A) |
-| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (34.3/16.0 A) | no (31.1/16.0 A) | no (34.3/24.0 A) | no (34.3/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/33.2 A) |
-| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (30.6/16.0 A) | no (27.6/16.0 A) | no (30.6/24.0 A) | fits (30.6/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/33.2 A) |
-| 1 kW water-cooled (IPG YLR-1000) | no (28.0/16.0 A) | no (25.3/16.0 A) | no (28.0/24.0 A) | fits (28.0/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/33.2 A) |
-| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (35.6/16.0 A) | no (32.2/16.0 A) | no (35.6/24.0 A) | no (35.6/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/33.2 A) |
-| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (42.7/16.0 A) | no (38.6/16.0 A) | no (42.7/24.0 A) | no (42.7/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/33.2 A) |
+| 800 W air-cooled (JPT YDFLC-800-L-A) | no (29.5/16.0 A) | no (26.7/16.0 A) | no (29.5/24.0 A) | fits (29.5/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/26.6 A) |
+| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (34.3/16.0 A) | no (31.1/16.0 A) | no (34.3/24.0 A) | no (34.3/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/26.6 A) |
+| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (30.6/16.0 A) | no (27.6/16.0 A) | no (30.6/24.0 A) | fits (30.6/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/26.6 A) |
+| 1 kW water-cooled (IPG YLR-1000) | no (28.0/16.0 A) | no (25.3/16.0 A) | no (28.0/24.0 A) | fits (28.0/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/26.6 A) |
+| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (35.6/16.0 A) | no (32.2/16.0 A) | no (35.6/24.0 A) | no (35.6/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/26.6 A) |
+| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (42.7/16.0 A) | no (38.6/16.0 A) | no (42.7/24.0 A) | no (42.7/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/26.6 A) |
 
 **managed**
 
 | Laser | a208 | a230 | b30 | b40 | b3ph | c30 | c30i | c45 |
 |---|---|---|---|---|---|---|---|---|
-| 800 W air-cooled (JPT YDFLC-800-L-A) | no (25.0/16.0 A) | no (22.6/16.0 A) | no (25.0/24.0 A) | fits (25.0/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/33.2 A) |
-| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (29.8/16.0 A) | no (27.0/16.0 A) | no (29.8/24.0 A) | fits (29.8/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/33.2 A) |
-| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (26.0/16.0 A) | no (23.5/16.0 A) | no (26.0/24.0 A) | fits (26.0/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/33.2 A) |
-| 1 kW water-cooled (IPG YLR-1000) | no (23.5/16.0 A) | no (21.2/16.0 A) | fits (23.5/24.0 A) | fits (23.5/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/33.2 A) |
-| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (31.1/16.0 A) | no (28.1/16.0 A) | no (31.1/24.0 A) | fits (31.1/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/33.2 A) |
-| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (38.2/16.0 A) | no (34.5/16.0 A) | no (38.2/24.0 A) | no (38.2/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/33.2 A) |
+| 800 W air-cooled (JPT YDFLC-800-L-A) | no (25.0/16.0 A) | no (22.6/16.0 A) | no (25.0/24.0 A) | fits (25.0/32.0 A) | fits (19.6/24.0 A) | no (12.8/11.0 A) | fits (12.8/34.6 A) | fits (12.8/26.6 A) |
+| 750 W water-cooled (Raycus RFL-C750, older single-mode series) | no (29.8/16.0 A) | no (27.0/16.0 A) | no (29.8/24.0 A) | fits (29.8/32.0 A) | no (24.1/24.0 A) | no (17.1/11.0 A) | fits (17.1/34.6 A) | fits (17.1/26.6 A) |
+| 1 kW water-cooled (JPT YDFLC-1000-L2-W) | no (26.0/16.0 A) | no (23.5/16.0 A) | no (26.0/24.0 A) | fits (26.0/32.0 A) | fits (20.5/24.0 A) | no (13.7/11.0 A) | fits (13.7/34.6 A) | fits (13.7/26.6 A) |
+| 1 kW water-cooled (IPG YLR-1000) | no (23.5/16.0 A) | no (21.2/16.0 A) | fits (23.5/24.0 A) | fits (23.5/32.0 A) | fits (18.2/24.0 A) | no (11.4/11.0 A) | fits (11.4/34.6 A) | fits (11.4/26.6 A) |
+| 1.5 kW air-cooled (JPT YDFLC-1500-L-A) | no (31.1/16.0 A) | no (28.1/16.0 A) | no (31.1/24.0 A) | fits (31.1/32.0 A) | no (25.3/24.0 A) | no (18.2/11.0 A) | fits (18.2/34.6 A) | fits (18.2/26.6 A) |
+| 1.5 kW water-cooled (Raycus RFL-C020H-CE) | no (38.2/16.0 A) | no (34.5/16.0 A) | no (38.2/24.0 A) | no (38.2/32.0 A) | no (32.2/24.0 A) | no (24.6/11.0 A) | fits (24.6/34.6 A) | fits (24.6/26.6 A) |
 
 ## 4. Heat into the room while depositing (for HVAC)
 

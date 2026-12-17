@@ -70,7 +70,7 @@ def run():
         ql = tgt / C0_PPM * proc * 1000
         res[f"leak_ml_min_{tgt}"] = ql
         L.append(f"| {tgt} ppm | {ql:.0f} mL/min |")
-    L.append("\nThe chamber runs a few mbar above the room (overpressure relief at 10-20 mbar, BOM S11), so air can "
+    L.append("\nThe chamber runs a few pascals above the room (at least +3 Pa at the top, sim/stream-gas) (overpressure relief at 10-20 mbar, BOM S11), so air can "
              "only diffuse in against the outflow; the tightness test is a pressure-decay check before each purge.\n")
     # build-day and month budget
     purge100 = purge(100, 100, CIN_PPM["welding"])

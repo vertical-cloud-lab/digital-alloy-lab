@@ -1,7 +1,7 @@
 id,requirement,source,where_addressed,status
 R01,"Explore a custom copper DED machine in depth as the alternative to the custom aluminum LPBF, developed the way the LPBF and CNT instruments were",https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/469#issuecomment-7785616579,custom-ded/README.md,done
 R02,End with a design you could start building,same,"custom-ded/design/architecture.md; custom-ded/cad/ (CuDED-1: 0 clashes; misses the 2.0 m height target, decision 10)",done
-R03,End with a head-to-head comparison that says which machine the lab should build first,same,custom-ded/compare/README.md,open
+R03,End with a head-to-head comparison that says which machine the lab should build first,same,custom-ded/compare/README.md; custom-ded/compare/compare.csv,done
 R04,"Read the LPBF (260, 266, 294 and children) and CNT (issue 9 -> 17-26 -> 27-36 -> 38) histories before planning",same,custom-ded/process/README.md,done
 R05,Write a one-page summary of the process in the folder,same,custom-ded/process/README.md,done
 R06,Edison and manual searches as CLAUDE.md says,same,"custom-ded/edison/README.md (5 queries, all HTTP 402: no credits); manual searches in custom-ded/survey/",partial
@@ -15,7 +15,7 @@ R13,Robot arms: UR12e on MiR250 carrying a DED head vs a gantry or a CNC convers
 R14,"Architecture and BOM: head, source, feeders, motion, enclosure or local shielding, gas, cooling, controls and interlocks",same,custom-ded/design/architecture.md; custom-ded/design/bom.csv; custom-ded/design/audit/bom_audited.csv,done
 R15,"Cooling: CB 154 building chilled water, no chiller",same,custom-ded/design/cooling.md; custom-ded/design/out/cooling-sizing.md,done
 R16,"Power: 30 kVA transformer, ~11 A per phase at 231 V after the atomizer; maybe no free 208/240 V circuit",same,custom-ded/design/power_budget.py; custom-ded/design/out/power-budget.md,done
-R17,"Live prices and part numbers through the Pi (McMaster, Digikey, Thorlabs, laser and welding vendors) and the used market (eBay, LabX)",same,custom-ded/design/audit/ (live reads on part of the BOM; the rest still estimates); custom-ded/design/used-market.csv; custom-ded/survey/used-market.csv,partial
+R17,"Live prices and part numbers through the Pi (McMaster, Digikey, Thorlabs, laser and welding vendors) and the used market (eBay, LabX)",same,custom-ded/design/audit/ (41 of 75 lines carry a live or reused read; 34 still estimates); custom-ded/design/used-market.csv; custom-ded/survey/used-market.csv,partial
 R18,"Round prices over $1,000 to the nearest $500 in prose",same,all prose; linted by custom-ded/check_all.py,done
 R19,CadQuery CAD with vendor CAD where it exists,same,"custom-ded/cad/ (CadQuery, 101 parts; no vendor CAD used yet: fidelity 12 B, 58 D, see custom-ded/cad/FIDELITY.md)",partial
 R20,Interference and reach checks,same,custom-ded/cad/out/checks.md,done
@@ -29,7 +29,7 @@ R27,"Fast track: cheapest DED setup that makes a dense copper test wall, like PR
 R28,"Pareto table over cost, weeks to first part, density and risk",same,custom-ded/fast-track/; custom-ded/pareto/,done
 R29,"Head to head vs aluminum LPBF using PR 294's numbers: cost, time to first part, part quality, alloy discovery, funding; safety, room fit, shared parts",same,custom-ded/compare/README.md; custom-ded/compare/compare.csv,done
 R30,"Say which to build first, or both, and why",same,custom-ded/README.md,done
-R31,"Render a short, text-free animation of the leading design being assembled and running, in the style of the LPBF animations",same,custom-ded/media/,open
+R31,"Render a short, text-free animation of the leading design being assembled and running, in the style of the LPBF animations",same,"custom-ded/media/ (cuded1-assembly-run.mp4, 108 s, no text; also unlisted on YouTube)",done
 R32,"Draft the next child pings (like 348-353), ready to post but not posted",same,"custom-ded/pings/README.md (12 drafted, not posted)",done
 R33,Results in custom-ded/ with a README that starts with the answer,same,custom-ded/README.md,done
 R34,Branch claude/custom-ded-cu-20261216 from main; open a PR into main early,same,PR 471,done

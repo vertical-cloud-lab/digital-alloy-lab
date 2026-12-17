@@ -59,11 +59,11 @@
    "draw_managed": 7600
   },
   "c45": {
-   "strict": 2400,
-   "managed": 2400,
-   "managed_ipg": 2900,
-   "draw_strict": 7250,
-   "draw_managed": 7250
+   "strict": 1900,
+   "managed": 1900,
+   "managed_ipg": 2300,
+   "draw_strict": 5800,
+   "draw_managed": 5800
   }
  },
  "rows": [
@@ -999,7 +999,7 @@
    "mode": "strict",
    "total_kva": 6.14,
    "worst_amps": 12.8,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1010,7 +1010,7 @@
    "mode": "managed",
    "total_kva": 5.2,
    "worst_amps": 12.8,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1021,7 +1021,7 @@
    "mode": "strict",
    "total_kva": 7.14,
    "worst_amps": 17.1,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1032,7 +1032,7 @@
    "mode": "managed",
    "total_kva": 6.2,
    "worst_amps": 17.1,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1043,7 +1043,7 @@
    "mode": "strict",
    "total_kva": 6.35,
    "worst_amps": 13.7,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1054,7 +1054,7 @@
    "mode": "managed",
    "total_kva": 5.41,
    "worst_amps": 13.7,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1065,7 +1065,7 @@
    "mode": "strict",
    "total_kva": 5.83,
    "worst_amps": 11.4,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1076,7 +1076,7 @@
    "mode": "managed",
    "total_kva": 4.89,
    "worst_amps": 11.4,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1087,7 +1087,7 @@
    "mode": "strict",
    "total_kva": 7.41,
    "worst_amps": 18.2,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1098,7 +1098,7 @@
    "mode": "managed",
    "total_kva": 6.46,
    "worst_amps": 18.2,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1109,7 +1109,7 @@
    "mode": "strict",
    "total_kva": 8.88,
    "worst_amps": 24.6,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   },
   {
@@ -1120,7 +1120,7 @@
    "mode": "managed",
    "total_kva": 7.94,
    "worst_amps": 24.6,
-   "limit_amps": 33.2,
+   "limit_amps": 26.6,
    "fits": "yes"
   }
  ]

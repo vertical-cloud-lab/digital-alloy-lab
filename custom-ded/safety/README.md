@@ -31,7 +31,7 @@ have not seen it, and their evaluation decides.** Every number has a source, a s
    camera behind a small rated window instead of a large window.
 3. **Back reflection from copper is a machine-design problem, not only a safety one.** Polished copper reflects
    0.973 of 1070 nm light (0.54 at 450 nm). Square to the beam, the return goes straight back up the head: about
-   810 W onto the fiber core at 1 kW with 3 mm defocus. A 1° tilt still leaves about 225 W. The design needs a
+   810 W onto a 400 µm fiber core at 1 kW with 3 mm defocus (CuDED-1's 50 µm fiber is not yet run). A 1° tilt still leaves about 225 W. The design needs a
    head tilt of 3-6°, a rough or oxidized start surface, a power ramp at start, a return photodiode that trips the
    laser, and the laser maker's back-reflection protection. With those, what is left is the convex pool's
    return: about 4-12 W into the head at 1 kW IR, and 4-14 W at 500 W blue.

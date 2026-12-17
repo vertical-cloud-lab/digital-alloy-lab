@@ -30,8 +30,8 @@ read times.
   the exhaust duct). The expected machine costs less than the desktop LPBF's Pareto pick ($75,500 all-in) and falls inside its FT-1
   range ($48,500-78,000), and a quarter or less of a commercial compact DED ($200-400k, PR 245 survey,
   `equipment/printer-survey/ded-options.md`). Low and high bound each line independently: high is a Western head, a
-  new protected laser, Powder Motion Labs feeders and Zaber stages together. **54 of 75 lines are estimates**: the
-  shared web-search budget was spent before this run started, Made-in-China, Alibaba and most shop sites blocked the
+  new protected laser, Powder Motion Labs feeders and Zaber stages together. **54 of 75 lines are estimates** in `bom.csv` (34 after the price audit in
+  [`audit/`](audit/README.md)): the shared web-search budget was spent before this run started, Made-in-China, Alibaba and most shop sites blocked the
   runner, and McMaster-Carr showed a bot check through the lab Pi. The three largest expected lines are a laser read
   live and two estimates (the head and the feeders); see section 11.
 - **Power decides the laser, and CB 154 has no circuit for a 1 kW DED today** ([`out/power-budget.md`](out/power-budget.md)):
@@ -43,7 +43,7 @@ read times.
     managed; a 208Y/120 V three-phase 30 A circuit (b'') 1.2 kW.
   - (c) a panel on the atomizer's 30 kVA transformer (400Y/231 V) with the atomizer at full power leaves ~11 A per
     phase: an **800 W** laser at most (950 W at IPG-class efficiency). Interlocked so the DED and the atomizer never
-    run together, the same panel carries **2.5 kW**; a 45 kVA transformer, 2.4 kW with both running.
+    run together, the same panel carries **2.5 kW**; a 45 kVA transformer, about 1.9 kW with both running (the 80 % rule, as in (c')).
   - **The laser's wall draw, not its rating, is what has to fit**: about 1.0 kW of laser draw on (a), 2.4 kW on (c),
     2.6 kW on (b), 3.7 kW on (b''), 4.15 kW on (b') and 7.3-7.6 kW on (c') and (c''), with the heater managed. So
     **a 1 kW laser (3.0 kW at most for JPT's; about 2.5 kW for IPG's, estimate) fits (b'), (b''), (c') and the 45 kVA
@@ -123,7 +123,7 @@ estimated 25 % duty allowance and a 208 → 230 V buck-boost transformer.
   IPG and Raycus for a quote and a written returned-power limit** before buying; until then the BOM's high case is
   the protected laser (estimate $20,000).
 - **Voltage.** Raycus's guide asks for 230 VAC ±10 % (207-253 V). CB 154's panel 1PA is most likely 208Y/120 V, so a
-  Raycus on a 208 V circuit sits 0.5 % above its floor: add a 1.5 kVA buck-boost (BOM C09) or put it on the atomizer
+  Raycus on a 208 V circuit sits 0.5 % above its floor: add a 1.5 kVA buck-boost (BOM C08) or put it on the atomizer
   transformer's 231 V. IPG and nLIGHT take 200-240 V.
 - **Rejected:** a handheld 1.5 kW laser welder as a cheap laser-plus-chiller (about $3,000-3,500 new in the US): Raycus
   welder modules use an IQB connector and a 25 µm core, not QBH (research helper, Raycus pages), its chiller is the
@@ -181,7 +181,7 @@ roof that moves the head, all on NEMA 23 closed-loop steppers (Z with a 24 V bra
 ## 6. Chamber, enclosure and gas
 
 **Pick: a welded 40 x 40 mm steel frame with 2-3 mm steel skins, an inert chamber 850 x 750 x 600 mm inside (0.38 m3;
-0.37 m3 of gas with the bellows and parts), a side-hinged front door with a 1,070 nm laser-safety window (OD 8+) and two
+0.37 m3 of gas with the bellows and parts), a side-hinged front door with a laser-safety window that must be rated OD 8+ at 1,080 nm (the listed P5P21 is rated OD 8+ only to 1,075 nm; confirm or replace) and two
 optional 8 in. glove ports, an argon diffuser low on the back wall and the outlet high on the right wall through a
 HEPA housing to the building exhaust, and an overpressure relief at 10-20 mbar.**
 
@@ -195,7 +195,7 @@ HEPA housing to the building exhaust, and an overpressure relief at 10-20 mbar.*
   | 100 ppm | 7.70 | 49 min | 24 min | 12 min | 2.4 std m3 |
 
   While depositing, 25 L/min (two carriers at 4, center gas 10, chamber sweep 7; estimates). Holding 100 ppm then
-  allows at most 12 mL/min of air in-leak (500 ppm: 60 mL/min), so the chamber runs a few mbar above the room and gets
+  allows at most 12 mL/min of air in-leak (500 ppm: 60 mL/min), so the chamber runs a few pascals above the room (at least +3 Pa at the top, [`../sim/stream-gas/`](../sim/stream-gas/README.md)) and gets
   a pressure-decay check before each purge. **A four-hour build day takes 8.4 std m3, one size-300 cylinder; a month
   of 10 build days about 10 cylinders**, or one 180 L liquid cylinder (141 std m3) if EHS allows it in CB 154.
 - **Process gas targets (estimates for commissioning):** CuNi 90/10 and 70/30 under 500 ppm O2; NAB (9-11 % Al)
@@ -284,7 +284,7 @@ the cooling PID runs the building valve on its own; both report alarms by contac
 | Laser ready, laser fault, emission on | laser DB25 | 3 digital |
 | Cooling OK (K5) and each flow switch, level, leak | cooling skid | 6 digital |
 | Chamber O2 (ppm) and its two alarm relays (below 500 ppm, below set point) | O2 analyzer | 4-20 mA or Modbus + 2 digital |
-| Chamber overpressure OK (1-5 mbar differential switch) | pressure switch | digital |
+| Chamber overpressure OK (differential switch set at a few Pa; the 25 L/min flow holds only +5 to +80 Pa, [`../sim/stream-gas/`](../sim/stream-gas/README.md)) | pressure switch | digital |
 | Argon supply pressure OK | manifold switch | digital |
 | Room O2 alarm | room monitor relay | digital |
 | Heater at temperature; heater over-temperature trip | PIDs | 2 digital |
@@ -337,7 +337,7 @@ material lines.
 
 ## 12. Not done, or uncertain
 
-- **54 of 75 BOM lines are estimates**, including the head, the feeders, the power meter, the motion modules and the
+- **54 of 75 BOM lines are estimates** (34 after the price audit in [`audit/`](audit/README.md)), including the head, the feeders, the power meter, the motion modules and the
   MFCs: the web-search budget was spent before the run, Made-in-China, Alibaba, StepperOnline, Duda Diesel and others
   refused the runner, eBay began returning error pages after nine searches through the lab Pi (and a 403 on its
   home page when retried at 21:55 UTC), and McMaster-Carr showed a bot check (one screenshot each, no retry).

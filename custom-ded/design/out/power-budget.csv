@@ -83,15 +83,15 @@ c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500
 c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,34.6,yes
 c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,34.6,yes
 c30i,"(c') same panel, DED and atomizer interlocked never to run together",L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,34.6,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,33.2,yes
-c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,33.2,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),strict,6.14,12.8,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750a,800 W air-cooled (JPT YDFLC-800-L-A),managed,5.2,12.8,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",strict,7.14,17.1,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L750w,"750 W water-cooled (Raycus RFL-C750, older single-mode series)",managed,6.2,17.1,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),strict,6.35,13.7,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000w,1 kW water-cooled (JPT YDFLC-1000-L2-W),managed,5.41,13.7,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),strict,5.83,11.4,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1000ipg,1 kW water-cooled (IPG YLR-1000),managed,4.89,11.4,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),strict,7.41,18.2,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500a,1.5 kW air-cooled (JPT YDFLC-1500-L-A),managed,6.46,18.2,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),strict,8.88,24.6,26.6,yes
+c45,(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation),L1500w,1.5 kW water-cooled (Raycus RFL-C020H-CE),managed,7.94,24.6,26.6,yes

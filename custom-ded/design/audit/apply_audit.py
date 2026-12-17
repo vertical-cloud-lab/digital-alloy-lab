@@ -53,8 +53,10 @@ AUDIT_DAYS = ("2026-12-16", "2026-12-17")  # the audit ran past midnight UTC
 
 
 def counts(rows):
-    live = sum(1 for r in rows if r["read_utc"].startswith(AUDIT_DAYS))
-    reused = sum(1 for r in rows if r["read_utc"] and not r["read_utc"].startswith(AUDIT_DAYS))
+    # an estimate line with a partial read (one component priced live) counts as an estimate only
+    priced = [r for r in rows if r["price_type"] != "estimate"]
+    live = sum(1 for r in priced if r["read_utc"].startswith(AUDIT_DAYS))
+    reused = sum(1 for r in priced if r["read_utc"] and not r["read_utc"].startswith(AUDIT_DAYS))
     est = sum(1 for r in rows if r["price_type"] == "estimate")
     return live, reused, est
 

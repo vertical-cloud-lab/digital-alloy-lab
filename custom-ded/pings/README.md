@@ -56,7 +56,7 @@ it.
    - its Fronius CMT cobot;
    - the University of Utah InssTek MX-Lab (500 W IR).
 2. Cover these materials:
-   - the lab's atomizer C63000 NAB lot and a CuNi 90/10 lot;
+   - the lab's atomizer C63000 NAB lot and a bought gas-atomized CuNi 90/10 lot (the lab has made only C63000);
    - ERCuNiAl wire;
    - 99.99 % Cu wire with TIG in an argon tent, after the 102 % IACS result in `custom-ded/routes/README.md`.
 3. Vary power, speed, feed, preheat and head tilt. Plan single tracks, a 60 × 10 × 30 mm wall and density cubes for
@@ -120,7 +120,7 @@ Pings 4–9 share one body. Paste the header of each, then this body:
 | Ping | Subsystem | Parts, and the known problem to fix |
 |---|---|---|
 | 4 | The laser and the fiber | **Parts:** the 1 kW fiber laser chassis (Raycus RFL-C1000 or MAX MFSC-1000: front and rear panels, QBH exit, interlock and control sockets, water ports, handles), the armored fiber and its bend restrictor, the roof feedthrough. **Problems:** the 727 mm Raycus box leaves only a 67 mm bend for its rear connectors, so design a separate 19-inch rack or a wider lower bay. The fiber bend is 150 mm against about 200 mm assumed for armored fiber. |
-| 5 | The coaxial head | **Parts:** QBH collimator, focus module, protective-window cartridge, 4-jet nozzle with its water, gas and powder ports, the 3–15° tilt mount from the back-reflection study, the Z bellows and the head clamp. **Problem:** check the 12 mm standoff and powder focus 2 mm below the surface against the real nozzle. |
+| 5 | The coaxial head | **Parts:** QBH collimator, focus module, protective-window cartridge, 4-jet nozzle with its water, gas and powder ports, the 3–6° tilt mount the safety study asks for, the Z bellows and the head clamp. **Problem:** check the 12 mm standoff and powder focus 2 mm below the surface against the real nozzle. |
 | 6 | Powder feeders and gas | **Parts:** two disc feeders and the lab-built weighing feeder (hopper, disc, stepper, load cell), hoses, the Y mixer, carrier-gas mass-flow controllers and the gas panel. **Problem:** the feeders currently sit on a shelf outside the frame. Check the hose bend (159 mm now) and the heel each hopper leaves. |
 | 7 | Motion, bed and heater | **Parts:** the 300 × 300 mm ball-screw XY table and the 200 mm Z (FUYU FSL120 or another, with a folded motor no taller than NEMA 23; the inline-motor version does not fit centered), the 400 °C heater block, insulation, plate clamps. **Also:** the energy chain, the Mesa 7I96S and drives. Check the XY table's stiffness and thermal growth. |
 | 8 | Enclosure, door, window and exhaust | **Parts:** the steel Class 1 chamber (0.38 m³), the interlocked door and its switch, the laser-safety window (OD from `custom-ded/safety/out/laser_hazard.md`), glove ports and gloves, the argon diffuser, the O₂ analyzer port, the HEPA unit and the exhaust duct. **Problems:** the machine is 2,142 mm tall against a 2.0 m target, and its 850 mm frame depth needs the CB 154 door width. |

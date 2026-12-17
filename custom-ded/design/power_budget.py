@@ -128,7 +128,8 @@ SCEN = [
          per_phase_a=43.3 * 0.8, kind="3ph_ln", note="30 kVA / (3 x 231 V) = 43.3 A per phase; 80 % for a "
                                                      "continuous load on the new panel's feeder (estimate)"),
     dict(key="c45", label="(c'') panel on a 45 kVA transformer (the atomizer maker's recommendation)", v=231,
-         per_phase_a=(45000 - 22000) / (3 * 231), kind="3ph_ln", note="45 kVA - 22 kVA = 23 kVA spare"),
+         per_phase_a=(45000 - 22000) / (3 * 231) * 0.8, kind="3ph_ln",
+         note="45 kVA - 22 kVA = 23 kVA spare = 33.2 A per phase; 80 % for a continuous load, as in (c') (estimate)"),
 ]
 
 

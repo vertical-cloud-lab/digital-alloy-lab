@@ -50,7 +50,7 @@ Notes:
 3. **`meltpool_lbf` case.**
    - Domain: 3D, 5 × 5 × 6 mm, with 75 µm cells (0.36M). The plate runs from y = 1 to 4 mm.
    - Laser: a 1.5 mm spot at 10 mm/s for 0.3 s, starting from a 673 K plate.
-   - Absorptivity comes from laserbeamFoam's Drude-Fresnel model. M01 uses an effective electron density, fitted to give A = 0.55 at normal incidence (estimate), because a Drude model cannot represent Cu's interband absorption at 450 nm. `python make_case.py --absorptivity` prints the absorptivity of each row: 0.55, 0.059, 0.110 and 0.132 for M01–M04.
+   - Absorptivity comes from laserbeamFoam's Drude-Fresnel model. M01 uses an effective electron density, fitted to give A = 0.55 at normal incidence (estimate), because a Drude model cannot represent Cu's interband absorption at 450 nm. `python make_case.py --absorptivity` prints the absorptivity of each row: 0.55, 0.059, 0.110 and 0.132 for M01–M04. The IR values are 1.6–2.5× below the melt-pool study's base values (0.15, 0.18 and 0.22, `../meltpool/README.md`), so either set M02–M04 to those or expect pools that don't fuse.
 4. **`wall_ccx` case.**
    - Geometry and mesh: the 60 × 40 × 2 mm wall on the 150 × 150 × 10 mm plate, as a half model with C3D8 elements (20,772 elements, or about 53k on the fine mesh).
    - Heat transfer: a heat-transfer analysis with element birth by 10 mm segment, alternating direction, at the same absorbed power, losses and heater contact as `../wall/thermal.py`.

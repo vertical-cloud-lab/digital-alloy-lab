@@ -79,7 +79,7 @@ How to read the tables:
 ## Feed
 
 - **MIG/CMT wire comes with the welding package** (F-MIGWIRE, no extra cost) and is on every arc front point.
-- **Two Chinese disc feeders win goal 3.** Two single-hopper disc feeders (F-POW2CN, about $3,500 each: the design
+- **Two Chinese disc feeders win goal 3.** Two single-hopper disc feeders (F-POW2CN, about $6,500 for the two: the design
   worker's audited listing, the feeders of CuDED-1) feed the goal 3 pick and are on 62 of its 69 front points. The
   dual-hopper commercial unit (F-POW2, $12,000 expected, estimate) is on none. The lab-built two-hopper feeder
   (F-POW2LAB, 50-200 mL hoppers for the atomizer's 0.5 kg lots) is cheaper and suits small lots, but adds about 100
