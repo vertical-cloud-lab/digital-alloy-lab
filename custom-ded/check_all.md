@@ -1,11 +1,11 @@
 # check_all results
 
-Run 2026-12-17 01:35 UTC.
+Run 2026-12-17 02:19 UTC.
 
 | Check | Result | Seconds |
 |---|---|---|
 | power budget | pass | 0.0 |
-| fast-track Pareto | pass | 26.4 |
+| fast-track Pareto | pass | 26.1 |
 | laser hazard (ANSI Z136.1) | pass | 0.0 |
 | library throughput | pass | 2.5 |
 | route wall power | pass | 0.0 |

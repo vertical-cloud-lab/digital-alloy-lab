@@ -40,5 +40,5 @@ R38,Sub-agents in parallel with worktrees and sub-branches merged in; at most 2 
 R39,Re-mint the token before minute 55 of every hour,same,session,done
 R40,"Every number needs a source link, a model, or the label estimate",same,"all files (spot-checked; the CSVs carry a URL, a model or the label estimate per row)",done
 R41,US spelling,same,all files; linted by custom-ded/check_all.py,done
-R42,Background sub-agent polling the issue every 2 minutes for sgbaird comments starting 'Follow-up for the running job'; fold each in; check once more before the final push,same,session,open
-R43,"End with the recommendation, the leading DED design and its cost, the comparison table, the drafted next pings, and done / not done lists",same,tracking comment; custom-ded/README.md,open
+R42,Background sub-agent polling the issue every 2 minutes for sgbaird comments starting 'Follow-up for the running job'; fold each in; check once more before the final push,same,session: poller ran every 2 minutes; no follow-up comments arrived; checked again before the final push,done
+R43,"End with the recommendation, the leading DED design and its cost, the comparison table, the drafted next pings, and done / not done lists",same,tracking comment (final report); custom-ded/README.md,done
