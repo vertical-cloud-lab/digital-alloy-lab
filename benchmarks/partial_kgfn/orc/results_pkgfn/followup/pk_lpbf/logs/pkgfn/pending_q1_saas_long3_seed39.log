@@ -1,0 +1,2 @@
+  lpbf pkgfn seed 39 step 1: energy (kg/cost 9.04e-05), cost 16916, regret rec 0.0106 refined 0.0292, acq 5.1 s, fit 14.6 s (replayed)
+  lpbf pkgfn seed 39 step 2: calphad (kg/cost 2.93e-06), cost 16917, regret rec 0.0106 refined 0.0295, acq 7.8 s, fit 14.7 s (replayed)

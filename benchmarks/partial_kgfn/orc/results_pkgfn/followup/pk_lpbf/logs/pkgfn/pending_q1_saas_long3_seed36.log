@@ -1,0 +1,2 @@
+  lpbf pkgfn seed 36 step 1: energy (kg/cost 0.000141), cost 16916, regret rec 0.0106 refined 0.0153, acq 4.5 s, fit 15.6 s (replayed)
+  lpbf pkgfn seed 36 step 2: energy (kg/cost 2.05e-05), cost 17016, regret rec 0.0106 refined 0.0138, acq 4.6 s, fit 16.2 s (replayed)
