@@ -1,0 +1,93 @@
+{
+ "stage": {
+  "thrust_n": 25.0,
+  "pitch_nm": 4.0,
+  "speed_mm_s": 104.0,
+  "basis": "source: Zaber X-LSM datasheet as recorded in cad/ft_vendor.py (X-LSM100B: 25 N continuous thrust, 4 N m pitch; the X-LSM150B is the same family with a longer channel)"
+ },
+ "geom": {
+  "stage_y": 106.0,
+  "bed_y": 8.5,
+  "dz_cord_over_guide": 30.0,
+  "cord_z": 1.5,
+  "v_top_z": 30.0,
+  "hopper_top_z": 95.0,
+  "clamp_top_z": 42.0,
+  "wall_t": 0.79,
+  "clamp_t": 4.0,
+  "blade_len": 57.0,
+  "basis": "model: cad/ft_model.py (RC150 y 106; T3 c y 8.5; hopper 30 x 57 x 95, V below z 30; the cord \u00d83 at z 1.5); fab/parts.py mk28 (304 walls 0.79 mm; MK-28c 4 x 57 up to z 42); the 30 mm from the carriage's guide to the cord is an estimate (well block 40 on the deck, carriage top 21 over the deck)"
+ },
+ "vib": {
+  "rpm": 11000.0,
+  "weight_r_mm": 9.0,
+  "weight_l_mm": 7.2,
+  "rho_g_cm3": 7.5,
+  "basis": "source: parts.csv M3 (QFF-130DHVZ-12290: 11,000 rpm, an R9 x 7.2 eccentric weight); the weight's density (brass or zinc alloy) and the half-cylinder shape are estimates",
+  "weight_g": 6.9,
+  "ecc_mm": 3.82,
+  "force_n": 34.8,
+  "hopper_acc_m_s2": [
+   116,
+   77
+  ]
+ },
+ "flap": {
+  "hinge_z": 66.0,
+  "magnet_z": 33.0,
+  "stop_gap_mm": 1.0,
+  "stub_above_hinge_mm": 4.0,
+  "mass_g": [
+   25.0,
+   30.0
+  ],
+  "centroid_below_hinge_mm": 32.0,
+  "target_release_n": 6.0,
+  "basis": "proposal (this note): the clamp extended up wall A to z 70 and lightened with two windows, hinged on two M2 pins at z 66, two magnets at z 33 on a 430 striker; mass from 6061 at 4 x 57 x 70 less the windows (estimate)",
+  "lever_cord_mm": 64.5,
+  "lever_magnet_mm": 33.0,
+  "magnet_pull_needed_n": 11.7,
+  "vib_moment_nmm": 111.4,
+  "hold_moment_nmm": 387.0,
+  "hold_over_vib": 3.5,
+  "stop_deg": 14.5,
+  "lift_at_stop_mm": 2.05,
+  "back_at_stop_mm": 16.1,
+  "release_over_spread_drag": 6.0
+ },
+ "stage_moments": [
+  {
+   "force_n": 25.0,
+   "yaw_nm": 2.44,
+   "pitch_nm": 0.75,
+   "yaw_vs_pitch_rating": 0.61
+  },
+  {
+   "force_n": 10.0,
+   "yaw_nm": 0.98,
+   "pitch_nm": 0.3,
+   "yaw_vs_pitch_rating": 0.24
+  },
+  {
+   "force_n": 6.0,
+   "yaw_nm": 0.58,
+   "pitch_nm": 0.18,
+   "yaw_vs_pitch_rating": 0.15
+  }
+ ],
+ "thrust_needed_n": {
+  "value": 3.9,
+  "parts": {
+   "spread": [
+    0.1,
+    1.0
+   ],
+   "brushes": [
+    0.2,
+    2.0
+   ],
+   "accel": 0.9
+  },
+  "basis": "estimates; the stall limit proposed is 10 N, 2.6 x this"
+ }
+}
