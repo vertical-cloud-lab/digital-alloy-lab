@@ -1,0 +1,75 @@
+utc,url,method,what,result
+2026-12-17 04:13 UTC,https://en.raycuslaser.com/products/1000w-single-module-cw-fiber-laser.html,curl,Raycus 1 kW single-module page,404 (no 1 kW page in Raycus's current Global series)
+2026-12-17 04:13 UTC,https://en.raycuslaser.com/products/1500w-single-module-cw-fiber-laser.html,curl,Raycus 1.5 kW single-module page,404
+2026-12-17 04:13 UTC,https://en.raycuslaser.com/products/1200w-single-module-cw-fiber-laser.html,curl,"RFL-C015H1-CE 1.2 kW handheld module: max consumption < 3.5 kW, IQB, 25 um",ok (data sheet)
+2026-12-17 04:13 UTC,https://en.raycuslaser.com/view/2057.html,curl,"RFL-C020H-CE 1.5 kW handheld module: < 5.4 kW, 220 VAC, IQB, 25 um",ok (data sheet)
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/Global-Version-cw-fiber-lasers.html,curl,"Raycus Global-series list (1.2 kW H, 1.5 kW H, 2 kW H, 3 kW+; no 1 kW QBH module)",ok
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/fiber-delivered-direct-diode-lasers.html,curl,"Raycus direct-diode list (RFL-A500D/A1000D/A1500D, RFL-B500D)",ok
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/1000w-medium-powered-fiber-delivered-direct-diode-lasers.html,curl,"RFL-A1000D: 1 kW 915 nm, QBH 300 um, air-cooled, 220 VAC single phase, AD control; no consumption, no price",ok (data sheet)
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/1500w-medium-powered-fiber-delivered-direct-diode-lasers.html,curl,"RFL-A1500D: 1.5 kW 915 nm, QBH 400 um, air-cooled, 380 VAC",ok (data sheet)
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/RFL-B500D.html,curl,"RFL-B500D blue 500 W: 430-470 nm, 400 um, air-cooled, 220 VAC, RS-232/AD; no price",ok (data sheet)
+2026-12-17 04:14 UTC,https://en.raycuslaser.com/products/2000w-single-module-cw-fiber-laser.html,curl,RFL-C025H-CE 2 kW handheld: < 6.5 kW,ok (data sheet)
+2026-12-17 04:14 UTC,websearch: Raycus RFL-C1000 datasheet power consumption 220VAC QBH,websearch,Raycus RFL-C1000 user guides,"ok (snippet: RFL-C1000/C1000H max 3,500 W)"
+2026-12-17 04:15 UTC,https://RuStan.ru/sites/default/files/instructions/user-guide-raycus-rfl-c1000-1.pdf,curl,"Raycus CW user guide, RFL-C100 to C1000: 220 V +/-10 %, max consumption C750 3,000 W, C1000 4,000 W; cooling > 3,000 W at 8 L/min; QBH 50 um; RS-232/AD/Ethernet",ok (data sheet)
+2026-12-17 04:15 UTC,https://cdn.shopify.com/s/files/1/0514/1099/3312/files/CW1000-FLC-SUP.pdf,curl,"reseller spec sheet with RFL-C1000S-CE: QBH 50 um, RS-232/AD/Ethernet, 20 kHz, 440 x 586 x 149 mm, < 25 kg; no consumption",ok
+2026-12-17 04:15 UTC,https://www.manualslib.com/manual/2586705/Raycus-Rfl-C1000.html,curl,Raycus RFL-C1000 manual,blocked (403)
+2026-12-17 04:15 UTC,https://www.manualslib.com/manual/3295180/Raycus-Rfl-C-Series.html,curl,Raycus RFL-C1000S/C1500S-CE manual,blocked (403)
+2026-12-17 04:16 UTC,https://www.manualslib.com/manual/3295180/Raycus-Rfl-C-Series.html,webfetch,"RFL-C1000S-CE/C1500S-CE manual: QBH, 50 um, 220 V input; consumption not in the excerpt",no data (partial page)
+2026-12-17 04:16 UTC,https://www.manualslib.com/manual/3295180/Raycus-Rfl-C-Series.html?page=12,webfetch,"same manual, spec table page",no data (table cut off)
+2026-12-17 04:16 UTC,https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-air-cooled-800-2000w,curl,"JPT YDFLC-800-L-A 2.8 kW max, YDFLC-1500-L-A 4 kW, YDFLC-2000-L-A 7 kW, 220 VAC, air",ok (data sheet)
+2026-12-17 04:16 UTC,https://en.jptoe.com/products/lasers/cw-qcw-fiber-lasers/cw-rack-500-6000w,curl,"JPT YDFLC-500-L2-W 1.8 kW, YDFLC-1000-L2-W 3 kW, YDFLC-2000-L2-W 6 kW, 220 VAC, water",ok (data sheet)
+2026-12-17 04:17 UTC,https://www.maxphotonics.com/,curl,MAX Photonics site,blocked (no connection from the runner)
+2026-12-17 04:17 UTC,https://www.reci.com/,curl,Reci site,blocked (no connection from the runner)
+2026-12-17 04:17 UTC,https://www.nlight.net/s/nLIGHT_AFX_Series_Product_Sheet.pdf,curl,"nLIGHT AFX-1000/1500: 200-240 VAC single phase, water, QBH, hardware back-reflection protection; no consumption, no price",ok (data sheet)
+2026-12-17 04:17 UTC,https://www.ipgphotonics.com/products/lasers/industrial-cw-fiber-lasers/high-power-fiber-lasers,curl,IPG high-power CW page,ok
+2026-12-17 04:14 UTC,https://www.cloudraylaser.com/search/suggest.json?q=raycus,curl,"Cloudray store search (Raycus, MAX, JPT, fiber laser source)","ok (Raycus 1.5/2/3 kW only; no 1 kW, no JPT or MAX CW)"
+2026-12-17 04:14 UTC,https://www.cloudraylaser.com/products/cloudray-1-5kw-2kw-3kw-raycus-single-module-cw-fiber-laser-source.js,curl,"Raycus 1.5 kW for cutting (RFL-C020-CE) $4,699; 2 kW $7,599",ok (listing)
+2026-12-17 04:14 UTC,https://www.cloudraylaser.com/products/cloudray-1-5kw-2kw-raycus-single-module-cw-fiber-laser-source-for-welding.js,curl,"Raycus 1.5 kW for welding (C020H, IQB) $4,499",ok (listing)
+2026-12-17 04:15 UTC,https://www.cloudraylaser.com/products/cloudray-1-5kw-2kw-3kw-raycus-single-module-cw-fiber-laser-source,webfetch,Cloudray product page,blocked (429)
+2026-12-17 04:15 UTC,https://www.cloudraylaser.com/products/cloudray-1-5kw-2kw-3kw-raycus-single-module-cw-fiber-laser-source,curl,"Cloudray terms: China warehouse, 5-7 processing days, express 3-8 business days; warranty excludes back-reflection damage from copper and brass",ok
+2026-12-17 04:17 UTC,https://www.alibaba.com/product-introduction/CE-RAYCUS-CW-Single-Module-Raycus_1600974479071.html,pi-browser,"Raycus RFL-C1500 listing: $1,100-12,000 range across 1.5-3 kW",no price (range only)
+2026-12-17 04:18 UTC,websearch: alibaba Raycus 1000W fiber laser source RFL-C1000 QBH price,websearch,Alibaba listings for RFL-C1000,ok
+2026-12-17 04:18 UTC,https://maxwavelaser.en.alibaba.com/product/1600487416100-913493242/New_Original_Fiber_Laser_Cutting_Machine_1000w_1500w_RFL_C1000_RFL_C1500_Raycus_laser_source.html,pi-browser,"Raycus RFL-C1000 $3,200 (MOQ 1), economy shipping $34.85-54.85, delivery Jan 24-Feb 28, supplier average dispatch 16 days",ok (listing via lab Pi; attributes look reused)
+2026-12-17 04:18 UTC,websearch: JPT YDFLC-800-L-A air cooled 800W price,websearch,JPT 800 W air-cooled price,ok (found the Skyfire store)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/bwt-air-cooling-fiber-laser-source.js,curl,"BWT BFL-ACW10 800 W air-cooled $1,674 (3.0 kW, 220 +/-20 V, QBH 20 um); BFL-ACW15 1.2 kW $2,068 (5.0 kW)",ok (listing)
+2026-12-17 04:19 UTC,https://reach.dog/shop/sky-fire-laser/products/bwt-air-cooling-fiber-laser-source,curl,same listing on reach.dog,410 gone
+2026-12-17 04:19 UTC,https://alleriastore.com/products/bwt-air-cooling-fiber-laser-source,curl,"Skyfire terms: dispatch within 15 days for one unit, 2-year warranty, CIF or DDP",ok
+2026-12-17 04:19 UTC,https://alleriastore.com/search/suggest.json?q=raycus,curl,"Skyfire store search (10 queries: raycus, max, jpt, reci, bwt, ipg, diode, blue, sources, air cooling)",ok
+2026-12-17 04:19 UTC,https://alleriastore.com/products/raycus-fiber-laser.js,curl,"Raycus RFL-C1000-CE $2,078; RFL-C1500-CE (C020-CE) $1,989; RFL-C2000S-CE $3,545; H modules: C015H < 3.5 kW, C020H < 5.4 kW",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/jpt-continuous-wave-fiber-lasers-800w-20000w.js,curl,"JPT YDFLC-800-L-A $1,536 (2,700 W typical, 14 um); 1200-L-A $2,068 (4,100 W); 1500-L-A $2,403 (5,400 W); 1000-L2-W $1,182 (3 kW, 57.5 VDC, DC supply excluded); 1500-L2-W $1,674 (4.5 kW)",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/max-cw-fiber-lasers.js,curl,"MAX MFSC-1500X cutting $1,970; MFSC-1500C welding $1,773; MFSC 1-2 kW 220 VAC -15/+10 %",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/bfsc-series-fiber-laser.js,curl,"MAX JFSC-800M air-cooled $2,273 (2.8 kW at 100 %, 48 VDC input); JFSC-1500M $2,652 (5.25 kW)",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/bwt-fiber-laser-source.js,curl,"BWT BFL-CW1000 $1,123 (3.0 kW, 220 V, QBH 14-50 um, 2.5 kW cooling, > 10 L/min); BFL-CW1500 $1,103 (4.5 kW)",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/raycus-air-cooling-laser-source-for-welding.js,curl,"Raycus RFL-C800A1 $1,773, C1200A1 $2,167, C1500A1 $3,250 (25 um, ventilated QBH); seller: Raycus on the US Entity List since 2021, FedEx entry not assured, recommends MAX",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/raycus-f-series-lasers-high-speed-cutting.js,curl,"Raycus F-series for highly reflective materials: 3 kW and up only (RFL-3000S-F $4,924, 380 V three-phase)",ok (listing)
+2026-12-17 04:19 UTC,https://alleriastore.com/products/ipg-fiber-laser-source.js,curl,"IPG YLR-1000-U-K $10,977; YLR-1500-U-K $12,197",ok (listing)
+2026-12-17 04:20 UTC,websearch: Wuhan Raycus Entity List Commerce BIS,websearch,Entity List status of Raycus,ok (added 2021-07-12)
+2026-12-17 04:20 UTC,https://www.commerce.gov/news/press-releases/2021/07/commerce-department-adds-34-entities-entity-list-target-enablers-chinas,curl,Commerce press release,blocked (403)
+2026-12-17 04:20 UTC,https://www.commerce.gov/news/press-releases/2021/07/commerce-department-adds-34-entities-entity-list-target-enablers-chinas,webfetch,Commerce press release,blocked (403)
+2026-12-17 04:20 UTC,https://opensanctions.org/entities/trade-csl-ffca79a12fc04ee112f3098fbfd2a1b7528a23a8fe66d04f768a9171/,curl,"Wuhan Raycus on the US Consolidated Screening List: BIS Entity List from 2021-07-12, no end date",ok
+2026-12-17 04:21 UTC,https://www.machineseeker.com/mss/ipg+ylr,curl,used IPG YLR search,no results (404)
+2026-12-17 04:21 UTC,https://www.labx.com/search?q=ipg%20ylr,curl,used IPG at LabX,"no data (202, script-rendered)"
+2026-12-17 04:21 UTC,https://surplusrecord.com/?s=ipg+ylr-1000,curl,used IPG at Surplus Record,blocked (403)
+2026-12-17 04:22 UTC,websearch: used IPG YLR-1000 fiber laser source for sale price,websearch,used IPG YLR-1000 listings,"ok (EUR 8,500 YLR-1000-K listing; igam YLS-1000 $9,500 in a snippet)"
+2026-12-17 04:22 UTC,https://www.machineseeker.nz/ipg-ylr-1000-k/i-16148718,curl,"2020 IPG YLR-1000-K, EUR 8,500 + VAT",410 gone
+2026-12-17 04:22 UTC,https://igam.com/product/ipg-photonics-yls-1000-s2t-tr-ytterbium-laser-system-used/,curl,used IPG YLS-1000,blocked (403)
+2026-12-17 04:23 UTC,https://igam.com/product/ipg-photonics-yls-1000-s2t-tr-ytterbium-laser-system-used/,pi-browser,used IPG YLS-1000,blocked (Cloudflare 403; not retried)
+2026-12-17 04:23 UTC,https://www.semiconductor-today.com/news_items/2026/sep/nuburu-160926.shtml,curl,"Nuburu, 2026-09-16: a dual-use defense and security company; blue lasers now through its Lyocon unit",ok
+2026-12-17 04:23 UTC,https://semiconductor-today.com/news_items/2026/jan/nuburu2-200126.shtml,curl,Nuburu completed the Lyocon acquisition 2026-01-20 to restart its blue-laser business,ok
+2026-12-17 04:23 UTC,https://www.bwt-bj.com/en/content/details24_6995.html,curl,BWT 800 W and 500 W blue at 200 um (SPIE Photonics West 2025 debut); no price,ok (no price)
+2026-12-17 04:23 UTC,https://www.bwt-bj.com/en/content/details64_6751.html,curl,BWT 445 nm 250 W blue,ok (no price)
+2026-12-17 04:24 UTC,websearch: 450nm blue fiber coupled diode laser 500W price USD,websearch,blue 500 W price,no price (quote only)
+2026-12-17 04:24 UTC,https://www.everlastgenerators.com/products/powertig-210ext,curl,"Everlast PowerTIG 210EXT with W375 cooler, cart and torch kit $1,369 (was $1,419), free shipping; 240 V I1max 23.5 A, I1eff 19 A; 210 A at 60 %",ok (listing)
+2026-12-17 04:24 UTC,https://www.weldersupply.com/C/854/ACDCTIGWelders?pageNumber=2&pageSize=24&sort=0,curl,"AC/DC TIG list (68 from $1,598.99); Miller and ESAB not on this page today",no price for the fast track's two models
+2026-12-17 04:25 UTC,https://m.indiamart.com/proddetail/plasma-transferred-arc-welding-system-14267009588.html,curl,"PTA system 200 A, 3-phase 420 V, INR 8,00,000 (Chennai); another seller INR 9,50,000 at 440 V",ok (listing)
+2026-12-17 04:25 UTC,websearch: Acme T111683 buck boost transformer 1 kVA price,websearch,"1 kVA 120x240 to 12/24 V buck-boost: $278 (Platt clearance), $299.99 (Zoro), $364.39 (Steiner), $640.24 (Crescent), $692.74 (HESCO)",ok (search snippets)
+2026-12-17 04:25 UTC,https://www.steinerelectric.com/Catalog/Transformers/DistributionDry-Type-Transformers/Buck-Boost-Transformers/Acme-Electric-T111683-Encapsulated-Buck-Boost-Transformer120-240-VAC-Primary12-24-VAC-Secondary1-kVA60-Hz-4221,curl,Acme T111683 at Steiner,no price (script-rendered)
+2026-12-17 04:25 UTC,https://www.platt.com/p/0001318/acme/transformer-1kva-1p-120x240v-12-24-buck-boost/047503084533/acmt111683,curl,Acme T111683 at Platt,blocked (429)
+2026-12-17 04:25 UTC,https://hts.usitc.gov/reststop/search?keyword=9013.20.00,curl,HTS 9013.20 duty rate,blocked (403)
+2026-12-17 04:25 UTC,https://www.bwt-bj.com/en/content/details79_3749.html,curl,BWT Lightning 1500 W fiber laser page,no data (specs script-rendered)
+2026-12-17 04:26 UTC,https://www.maxphotonics.com/,pi-browser,MAX Photonics site,blocked (no connection through the Pi either)
+2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=Raycus,curl,"screening search: Wuhan Raycus, export controlled (US CSL)",ok
+2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=BWT+Beijing,curl,screening search: no match,ok (no match)
+2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=Maxphotonics,curl,screening search: no match,ok (no match)
+2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=JPT+Opto-Electronics,curl,screening search: no match,ok (no match)
+2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=Reci+Laser,curl,screening search: no match,ok (no match)
