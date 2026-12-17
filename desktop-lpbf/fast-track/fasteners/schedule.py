@@ -25,7 +25,8 @@ Torques. Each joint gets a class (CLASSES). A class's torque comes from one of t
     a washer, Macor, a T-slot's lips). mu = 0.12 for stainless (clean, dry), 0.14 for zinc-plated steel, and a flat
     head's cone takes mu / cos 45 deg. The torque set is the model's rounded down (0.05 N m steps under 1 N m,
     0.1 to 2, 0.5 to 10, then 1);
-  * estimate: a judgment, said as such (set screws, plastic, the latch nut).
+  * estimate: a judgment, said as such (set screws, plastic, the latch nut). A torque from the model on a cap that is
+    itself a judgment (EST_CAP: the preload chosen, not derived) is labeled estimate too.
 Cross-check: Fastenal's A2/A4-70 table (K = 0.16, 75 % of yield: M3 0.81, M4 1.90, M5 3.83, M6 6.52, M8 15.8,
 M12 54.6 N m, read 2026-12-17) sits 10-15 % above the screw-limited SHCS values here, which use 60 % of proof.
 """
@@ -336,6 +337,13 @@ cls("RN-M4", "M4 x 8 socket head (18-8) and washer into a closed-end stainless M
           "end keeps the wall sealed. Set the rivet nuts with a hand rivet-nut tool, then 1.2 N m")
 
 
+# Caps that are a judgment, not a limit worked out from the parts: the torque is VDI 2230's, but on a chosen preload,
+# so it is labeled estimate. The other caps are worked out (maple: half its published bearing strength; the inserts:
+# half the maker's pull-out; AL-M2-FH-HOT: the hot growth; AL-M3-FH-SEAL: the gaskets' squeeze).
+EST_CAP = {"TS-M8-SLIDE", "AL-M3-SH-HOT", "CE-M3-SH", "VN-M6-SH", "VN-M5-SH", "ST-3/8-NUT", "OP-4-40-ROD",
+           "AL-M4-SLIT", "SP-M4-PAN", "IV-1/4-SH"}
+
+
 def calc(c):
     """Fill in a class's preload, governing limit, model torque and the torque set."""
     if "torque" in c:
@@ -359,7 +367,11 @@ def calc(c):
     T = vdi_torque(th, F, head, mu, d_w=c.get("d_w"))
     c.update(F=round(F), gov=gov, limits={k: round(v) for k, v in lims.items()}, T_model=round(T, 3),
              T=floor_step(T), label="model", mu_used=mu)
-    if gov == "cap":
+    if gov == "cap" and c["cid"] in EST_CAP:
+        c["label"] = "estimate"
+        c["basis"] = ("VDI 2230 short form, mu %.2f, on an estimated preload of %.2f kN: %s"
+                      % (mu, F / 1000, c["cap"][1]))
+    elif gov == "cap":
         c["basis"] = "VDI 2230 short form, mu %.2f: preload capped at %.2f kN: %s" % (mu, F / 1000, c["cap"][1])
     else:
         c["basis"] = "VDI 2230 short form, mu %.2f: preload %.2f kN set by the %s" % (mu, F / 1000, gov)
@@ -1279,6 +1291,9 @@ def write_csv(path, rows, cols):
 
 
 def main():
+    stale = sorted(k for k in EST_CAP if k not in C or C[k].get("gov") != "cap")
+    if stale:
+        sys.exit("EST_CAP names classes not set by their cap: %s" % stale)
     st = steps()
     by, loose, twice = joint_steps(st)
     holes = pr473("holes-resolved.csv")

@@ -1881,7 +1881,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 16
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: fasteners/torques.csv TS-M8-SLIDE
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
     washer: the kit's washers
@@ -3320,7 +3320,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -3345,7 +3345,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -3413,7 +3413,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -3438,7 +3438,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -6830,7 +6830,7 @@ steps:
     type: 4-40 x 1/4 in. socket head, 18-8
     count: 4
     tool: 3/32 in. hex key
-    torque: '0.35 N·m (model: fasteners/torques.csv OP-4-40-ROD)'
+    torque: '0.35 N·m (estimate: fasteners/torques.csv OP-4-40-ROD)'
     source: fasteners/torques.csv OP-4-40-ROD
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: the rods' 4-40 tapped ends (stainless)
@@ -6932,7 +6932,7 @@ steps:
     type: M4 x 12 socket head (ISO 4762), 18-8
     count: 1
     tool: 3 mm hex key
-    torque: '0.45 N·m (model: fasteners/torques.csv AL-M4-SLIT)'
+    torque: '0.45 N·m (estimate: fasteners/torques.csv AL-M4-SLIT)'
     source: fasteners/torques.csv AL-M4-SLIT
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-22b's own M4 tap across the slit (B)
@@ -7360,7 +7360,7 @@ steps:
     type: M6 x 12 socket head (ISO 4762), 18-8
     count: 4
     tool: 5 mm hex key
-    torque: '3.5 N·m (model: fasteners/torques.csv VN-M6-SH)'
+    torque: '3.5 N·m (estimate: fasteners/torques.csv VN-M6-SH)'
     source: fasteners/torques.csv VN-M6-SH
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: the head's M6 taps (pattern estimated)
@@ -7644,7 +7644,7 @@ steps:
     type: M5 x 12 socket head (ISO 4762), 18-8
     count: 4
     tool: 4 mm hex key
-    torque: '2 N·m (model: fasteners/torques.csv VN-M5-SH)'
+    torque: '2 N·m (estimate: fasteners/torques.csv VN-M5-SH)'
     source: fasteners/torques.csv VN-M5-SH
     torque_tool: 'TD-3: torque screwdriver 1.2-3.0 N·m (Wera 7441)'
     into: the head's far face (no holes known there)
@@ -9763,7 +9763,7 @@ steps:
     type: 3/8-16 hex nut, 18-8
     count: 1
     tool: 9/16 in. socket wrench
-    torque: '4.5 N·m (model: fasteners/torques.csv ST-3/8-NUT)'
+    torque: '4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -9808,7 +9808,7 @@ steps:
     type: 3/8-16 hex nut, 18-8
     count: 1
     tool: 9/16 in. socket wrench
-    torque: '4.5 N·m (model: fasteners/torques.csv ST-3/8-NUT)'
+    torque: '4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -10682,7 +10682,7 @@ steps:
     type: M3 x 35 socket head (ISO 4762), 316
     count: 4
     tool: 2.5 mm hex key
-    torque: '0.35 N·m (model: fasteners/torques.csv CE-M3-SH)'
+    torque: '0.35 N·m (estimate: fasteners/torques.csv CE-M3-SH)'
     source: fasteners/torques.csv CE-M3-SH
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-03's M3 taps (C)
@@ -11343,7 +11343,7 @@ steps:
     type: M3 x 14 socket head (ISO 4762), 316
     count: 2
     tool: 2.5 mm hex key
-    torque: '0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT)'
+    torque: '0.45 N·m (estimate: fasteners/torques.csv AL-M3-SH-HOT)'
     source: fasteners/torques.csv AL-M3-SH-HOT
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-03's M3 taps (D)
@@ -11426,7 +11426,7 @@ steps:
     type: M3 x 16 socket head (ISO 4762), 18-8
     count: 2
     tool: 2.5 mm hex key
-    torque: '0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT)'
+    torque: '0.45 N·m (estimate: fasteners/torques.csv AL-M3-SH-HOT)'
     source: fasteners/torques.csv AL-M3-SH-HOT
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
     into: MK-03's M3 taps (E)
@@ -16947,7 +16947,7 @@ steps:
     type: M6 x 40 socket head (ISO 4762), 316
     count: 4
     tool: 5 mm hex key
-    torque: '3.5 N·m (model: fasteners/torques.csv VN-M6-SH)'
+    torque: '3.5 N·m (estimate: fasteners/torques.csv VN-M6-SH)'
     source: fasteners/torques.csv VN-M6-SH
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
     into: the platform's M6 grid (7 mm thick in the model)
@@ -19772,7 +19772,7 @@ steps:
     type: M3 x 25 socket head (ISO 4762), 316, partly threaded
     count: 4
     tool: 2.5 mm hex key
-    torque: '0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT)'
+    torque: '0.45 N·m (estimate: fasteners/torques.csv AL-M3-SH-HOT)'
     source: ISO 4762
     torque_tool: 'TD-2: torque screwdriver 0.3-1.2 N·m (Wera 7440)'
   prereq:
@@ -23269,7 +23269,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -23294,7 +23294,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -23360,7 +23360,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -23385,7 +23385,7 @@ steps:
     type: M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer
     count: 1
     tool: 6 mm hex key
-    torque: '9 N·m (model: fasteners/torques.csv TS-M8-SLIDE)'
+    torque: '9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE)'
     source: ISO 4762
     torque_tool: 'TW-1: 1/4 in. drive torque wrench 2.5-25 N·m (Wera Click-Torque A 5)'
   prereq:
@@ -24359,7 +24359,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 6
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24422,7 +24422,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 16
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24485,7 +24485,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 16
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24547,7 +24547,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 15
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24610,7 +24610,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 15
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24659,7 +24659,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 4
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24712,7 +24712,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 4
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24893,7 +24893,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 5
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -24923,7 +24923,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 5
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -26354,7 +26354,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 1
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:
@@ -27127,7 +27127,7 @@ steps:
     type: 1/4-20 x 5/16 in. socket head, 18-8
     count: 1
     tool: 3/16 in. hex key
-    torque: '4 N·m (model: fasteners/torques.csv IV-1/4-SH)'
+    torque: '4 N·m (estimate: fasteners/torques.csv IV-1/4-SH)'
     source: estimate
     torque_tool: 'TD-4: torque screwdriver 3.0-6.0 N·m (Wera 7442)'
   prereq:

@@ -172,18 +172,18 @@ S1-142,type,80/20 drop-in T-nut 13129,80/20 drop-in T-nut 13129 (45 series),E4-P
 S1-142,source,https://8020.net/13117.html,https://8020.net/13129.html,E4-PIVOT-TNUT
 S1-144,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
 S1-144,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
-S1-146,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-146,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 S1-146,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 S1-146,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]",E4-KNEE-M8
-S1-147,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-147,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 S1-147,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 S1-147,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
 S1-148,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
 S1-148,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
-S1-150,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-150,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 S1-150,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 S1-150,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]",E4-KNEE-M8
-S1-151,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+S1-151,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 S1-151,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 S1-151,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
 S1-155,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
@@ -296,10 +296,10 @@ S2-071,tool,13 mm wrench,13 mm wrench; a 13 mm crowfoot on TW-1 for the torque,B
 S2-071,count,2,1,BANJO
 S2-071,type,M8 x 1.25 banjo bolt,M8 x 1.25 x 20 banjo bolt (Stafford) with its sealing washers,BANJO
 S2-071,title,2 x M8 x 1.25 banjo bolt: Dump water lines,1 x M8 x 1.25 x 20 banjo bolt: Dump water lines,BANJO
-S2-078,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv ST-3/8-NUT),STUD
+S2-078,torque,snug (no torque given: estimate),4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT),STUD
 S2-078,type,3/8-16 nut,"3/8-16 hex nut, 18-8",STUD
 S2-078,title,"1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) [1]","1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [1]",STUD
-S2-080,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv ST-3/8-NUT),STUD
+S2-080,torque,snug (no torque given: estimate),4.5 N·m (estimate: fasteners/torques.csv ST-3/8-NUT),STUD
 S2-080,type,3/8-16 nut,"3/8-16 hex nut, 18-8",STUD
 S2-080,title,"1 x 3/8-16 nut: Deck clamp cups on the front panel studs (2, our turned 6061) [2]","1 x 3/8-16 hex nut: Deck clamp cups on the front panel studs (2, our turned 6061) [2]",STUD
 FT-0-046,torque,snug (no torque given: estimate),3 N·m (model: fasteners/torques.csv AL-M5-SH-SEAL),GLAND
@@ -345,7 +345,7 @@ FT-1-097,title,"1 x nut: Gas panel: RMC-104 inlet adapter, 3/8 MNPT x 9/16-18 B-
 FT-1-116,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
 FT-1-116,type,nut,"hose nut (5/8-18 or 9/16-18, as the step names)",GAS-HOSE
 FT-1-116,title,"1 x nut: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)","1 x hose nut: Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)",GAS-HOSE
-FT-1T3-041,torque,snug (no torque given: estimate),0.45 N·m (model: fasteners/torques.csv AL-M3-SH-HOT),T3-SUB
+FT-1T3-041,torque,snug (no torque given: estimate),0.45 N·m (estimate: fasteners/torques.csv AL-M3-SH-HOT),T3-SUB
 FT-1T3-041,type,M3 socket head (ISO 4762),"M3 x 25 socket head (ISO 4762), 316, partly threaded",T3-SUB
 FT-1T3-041,title,4 x M3 socket head (ISO 4762): Heater plate 112 x 51 x 24 (MK-25),4 x M3 x 25 socket head: Heater plate 112 x 51 x 24 (MK-25),T3-SUB
 FT-1T3-071,torque,snug (no torque given: estimate),none: set with a hand riveter until the mandrel snaps,RIVET
@@ -417,18 +417,18 @@ FT-1V-142,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13025 (30 serie
 FT-1V-142,source,https://8020.net/13117.html,https://8020.net/13025.html,E4-KNEE-TNUT
 FT-1V-144,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
 FT-1V-144,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
-FT-1V-146,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-146,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 FT-1V-146,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 FT-1V-146,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [1]",E4-KNEE-M8
-FT-1V-147,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-147,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 FT-1V-147,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 FT-1V-147,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
 FT-1V-148,type,80/20 drop-in T-nut 13049,80/20 M8 slide-in T-nut 13049 (45 series),E4-KNEE-TNUT
 FT-1V-148,source,https://8020.net/13117.html,https://8020.net/13049.html,E4-KNEE-TNUT
-FT-1V-150,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-150,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 FT-1V-150,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 FT-1V-150,title,"1 x M8 socket head (ISO 4762): Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]","1 x M8 x 16 socket head: Gantry knee braces, front: 80/20 30-2565 45 degree supports (2) [2]",E4-KNEE-M8
-FT-1V-151,torque,snug (no torque given: estimate),9 N·m (model: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
+FT-1V-151,torque,snug (no torque given: estimate),9 N·m (estimate: fasteners/torques.csv TS-M8-SLIDE),E4-KNEE-M8
 FT-1V-151,type,M8 socket head (ISO 4762),"M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",E4-KNEE-M8
 FT-1V-151,title,"1 x M8 socket head (ISO 4762): Gantry cross-beam, front (under the head plate's front end)","1 x M8 x 16 socket head: Gantry cross-beam, front (under the head plate's front end)",E4-KNEE-M8
 FT-1V-155,torque,snug (no torque given: estimate),4.5 N·m (model: fasteners/torques.csv TS-M6-SH),E4-PIVOT-M6
@@ -485,31 +485,31 @@ FT-1V-188,count,6,8,V-WINDOW
 FT-1V-188,tool,2.5 mm hex key,3 mm hex key,V-WINDOW
 FT-1V-188,source,ISO 10642,fab/parts.py MK-02h (holes A),V-WINDOW
 FT-1V-188,title,6 x M4 flat head (ISO 10642): Window retaining flange (MK-02),8 x M5 x 25 flat head: Window retaining flange (MK-02),V-WINDOW
-FT-1V-195,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-195,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-195,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-195,title,"6 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","6 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
-FT-1V-197,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-197,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-197,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-197,title,16 x 1/4-20 socket head: Cube back plate P108171 (KF-25 bulkhead ports),16 x 1/4-20 x 5/16 in. socket head: Cube back plate P108171 (KF-25 bulkhead ports),V-PLATES
-FT-1V-199,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-199,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-199,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-199,title,"16 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port","16 x 1/4-20 x 5/16 in. socket head: Cube left plate P108171 (pump and gauge ports), light port",V-PLATES
-FT-1V-201,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-201,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-201,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-201,title,"15 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent)","15 x 1/4-20 x 5/16 in. socket head: Cube right plate P108171 (argon in, exhaust, vent)",V-PLATES
-FT-1V-203,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-203,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-203,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-203,title,"15 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for…","15 x 1/4-20 x 5/16 in. socket head: Cube top plate, ours: P108171's outline without its grips, bored for…",V-PLATES
-FT-1V-205,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-205,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-205,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-205,title,"4 x 1/4-20 socket head: Cube left plate P108171 (pump and gauge ports), light port","4 x 1/4-20 x 5/16 in. socket head: Cube left plate P108171 (pump and gauge ports), light port",V-PLATES
-FT-1V-207,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-207,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-207,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-207,title,"4 x 1/4-20 socket head: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)…","4 x 1/4-20 x 5/16 in. socket head: Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936)…",V-PLATES
-FT-1V-211,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-211,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-211,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-211,title,"5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","5 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
-FT-1V-212,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-212,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-212,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-212,title,"5 x 1/4-20 socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)","5 x 1/4-20 x 5/16 in. socket head: Cube bottom plate P108171, bored for the rod gland (MK-14)",V-PLATES
 FT-1V-214,torque,snug (no torque given: estimate),5.5 N·m (model: fasteners/torques.csv AL-M6-SH),V-DECK
@@ -531,7 +531,7 @@ FT-1V-249,title,1 x M3 button head (ISO 7380): Carriage bracket and arm (MK-08),
 FT-1V-251,torque,snug (no torque given: estimate),0.7 N·m (model: fasteners/torques.csv ZB-M3-SH),CARRIAGE
 FT-1V-251,type,M3 socket head (ISO 4762),"M3 x 6 socket head (ISO 4762), 316",CARRIAGE
 FT-1V-251,title,4 x M3 socket head (ISO 4762): Carriage bracket and arm (MK-08),4 x M3 x 6 socket head: Carriage bracket and arm (MK-08),CARRIAGE
-FT-1V-280,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-280,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-280,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-280,title,"1 x 1/4-20 socket head: Cube right plate P108171 (argon in, exhaust, vent)","1 x 1/4-20 x 5/16 in. socket head: Cube right plate P108171 (argon in, exhaust, vent)",V-PLATES
 FT-1V-283,torque,snug (no torque given: estimate),the wing nut by hand (estimate),V-KF
@@ -547,7 +547,7 @@ FT-1V-287,title,"2 x #10-32 socket head: Cube right plate P108171 (argon in, exh
 FT-1V-288,torque,snug (no torque given: estimate),2.5 N·m (model: fasteners/torques.csv AL-10-32-SH),V-UCLAMP
 FT-1V-288,type,#10-32 socket head,"#10-32 x 3/4 in. socket head, 18-8, on a #10 washer",V-UCLAMP
 FT-1V-288,title,2 x #10-32 socket head: Cube back plate P108171 (KF-25 bulkhead ports),2 x #10-32 x 3/4 in. socket head: Cube back plate P108171 (KF-25 bulkhead ports),V-UCLAMP
-FT-1V-314,torque,snug (no torque given: estimate),4 N·m (model: fasteners/torques.csv IV-1/4-SH),V-PLATES
+FT-1V-314,torque,snug (no torque given: estimate),4 N·m (estimate: fasteners/torques.csv IV-1/4-SH),V-PLATES
 FT-1V-314,type,1/4-20 socket head,"1/4-20 x 5/16 in. socket head, 18-8",V-PLATES
 FT-1V-314,title,"1 x 1/4-20 socket head: Cube top plate, ours: P108171's outline without its grips, bored for…","1 x 1/4-20 x 5/16 in. socket head: Cube top plate, ours: P108171's outline without its grips, bored for…",V-PLATES
 FT-1V-330,torque,snug (no torque given: estimate),"wrench-tight on the metal seat, then a soap leak check at working pressure (estimate)",GAS-HOSE
