@@ -19,7 +19,7 @@ Nothing has been bought or quoted by a person, and the LSO has not seen any of t
   height.** An Arducam OV9281 global-shutter USB camera ($59.99), a Thorlabs FESH0900 shortpass ($169.26; it passes
   550-880 nm and rejects 920-1,500 nm at OD > 5, so the 1,080 nm scatter never reaches the sensor), an ND 2 filter
   ($96.26) and an 850 nm LED. It reads the nozzle-to-wall standoff from the image after every layer, and LinuxCNC
-  trims Z and the layer step before the next one. About $385 expected ($259-761), 2 weeks, 8 build hours and 40-60
+  trims Z and the layer step before the next one. About $400 expected ($262-831), 2 weeks, 8 build hours and 40-60
   hours of integration (estimate). It sits inside the Class 1 box, so nothing opens the enclosure.
 - **Why.** In the drift model ([`drift.py`](drift.py)), the fast track's plain open loop (a fixed step taken from a
   calibration wall, standoff set at the powder focus) loses the standoff (more than 2 mm, where the 4-jet head's
@@ -55,8 +55,8 @@ BOM carries C09, a $200 USB side camera with an ND/bandpass filter (estimate, $1
   z-height drift among the failures of low-cost rigs ([`survey/systems.md`](../../../survey/systems.md)), and the
   stream-gas study asks for the standoff to stay within ±1 mm.
 - **C09's price is low for a camera that can watch a 1,080 nm process:** the camera is $59.99 live, but the filter
-  that blocks the laser line is $169.26 and the ND $96.26, so the filtered camera is about $365-385 against $200.
-  The pick adds about $185 to C09 and $385 to the fast track's model, which carries no monitoring line.
+  that blocks the laser line is $169.26 and the ND $96.26, so the filtered camera is about $385-405 against $200.
+  The pick adds about $205 to C09 and $405 to the fast track's model, which carries no monitoring line.
 
 ## Options
 
@@ -68,9 +68,9 @@ means the error grows without bound once it passes 2 mm. Integration is LinuxCNC
 |---|---|---|---|---|---|---|---|
 | **Q-NONE** (fast track) | $0 | 0 | nothing | runs away | 46 % / 59 % | 0 | estimate (model) |
 | Q-NONE-SS | $0 | 0 | nothing; self-stabilizing setup | runs away in 11 % | 3 % / 11 % | 0 | estimate (model) |
-| Q-CAMMAN | $365.51 ($249.25-721.02) | 2 (1-4) | side image / manual every 10 layers | 1.10 | 0 / 0.1 % | 6 | listing (via lab Pi) |
-| **Q-CAMAUTO** (pick) | $385.51 ($259.25-761.02) | 2 (1-4) | side image / Z and step every layer | 0.95 | 0 / 0 | 50 | listing (via lab Pi) |
-| Q-MVSIDE | $945.66 ($817.40-1,301.18) | 4 (1-19) | side image at 226 fps / Z in real time | 0.68 | 0 / 0 | 80 | listing |
+| Q-CAMMAN | $385.51 ($252.25-791.02) | 2 (1-4) | side image / manual every 10 layers | 1.10 | 0 / 0.1 % | 6 | listing (via lab Pi) |
+| **Q-CAMAUTO** (pick) | $405.51 ($262.25-831.02) | 2 (1-4) | side image / Z and step every layer | 0.95 | 0 / 0 | 50 | listing (via lab Pi) |
+| Q-MVSIDE | $985.66 ($820.40-1,371.18) | 4 (1-19) | side image at 226 fps / Z in real time | 0.68 | 0 / 0 | 80 | listing |
 | Q-COAX | $786.52 ($590.26-3,202.04) | 4 (1-8) | coaxial pool width / laser power | 1.36 | 1.1 % / 3.5 % | 100 | listing; estimate |
 | Q-PD | $708.27 ($668.27-908.27) | 2 (1-4) | pool emission / alarm | as Q-NONE-SS | 3 % / 11 % | 20 | listing |
 | Q-PYRO1 | $1,406.41 ($1,108.84-1,828.33) | 6 (2-10) | 1-color temperature at 1.6 µm / power or dwell | 1.36 | 1.1 % / 3.5 % | 30 | catalog; estimate |
@@ -104,7 +104,7 @@ plain open loop (44 % / 55 %). The small Pareto front (`front.py`) comes at chec
 
 | BOM line | What changes | Old (audited) | New | Source |
 |---|---|---|---|---|
-| C09 (Controls) | camera moves to the Z carriage and becomes the standoff sensor; FESH0900 shortpass, NE20A-A ND, 850 nm LED, bracket | $200.00 ($100.00-1,500.00), estimate | $385.51 ($259.25-761.02) | Q-CAMAUTO; reads.csv |
+| C09 (Controls) | camera moves to the Z carriage and becomes the standoff sensor; FESH0900 shortpass, NE20A-A ND, 850 nm LED, bracket | $200.00 ($100.00-1,500.00), estimate | $405.51 ($262.25-831.02) | Q-CAMAUTO; reads.csv |
 
 ## Open questions
 
