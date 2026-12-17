@@ -259,6 +259,11 @@ by 0.2 Hz at most.
 | Global bench | anchored, welded aluminum, 1 in. steel plate in the top | 8.5, 9.5, 18.2, 28.6 | **51.7** (0.64) | 28.6 (0.37), 34.9 (0.17) | 51.7 (0.64), 54.9 (0.60) |
 | Global bench | anchored, welded steel, 1 in. steel plate in the top | 8.1, 9.1, 18.0, 27.2 | **53.2** (0.55) | 27.2 (0.31), 34.6 (0.09), 39.0 (0.30) | 53.2 (0.55), 57.7 (0.25) |
 | Global bench | anchored, welded steel, 2 in. steel plate in the top | 7.5, 8.4, 17.8, 27.0 | **56.5** (0.61) | 27.0 (0.33), 37.6 (0.16) | 56.5 (0.61), 64.5 (0.15) |
+| pedestal (#494) | T-slot as drawn (B10) | 25.4, 27.6, 36.8, 41.6 | **41.6** (0.61) | 25.4 (0.11), 27.6 (0.14), 36.8 (0.23) | 51.0 (0.75), 59.1 (1.67), 64.7 (1.71) |
+| pedestal (#494) | the same, MK-09 at 10.37 kg | 24.5, 27.4, 35.9, 39.0 | **39.0** (0.66) | 24.5 (0.17), 27.4 (0.25), 35.9 (0.41), 39.0 (0.66) | 50.9 (1.05), 56.9 (1.56), 63.4 (1.90), 72.0 (1.38) |
+| pedestal (#494) | welded or doweled aluminum | 26.7, 28.8, 45.4, 48.5 | **48.5** (0.54) | 26.7 (0.06), 28.8 (0.04) | 48.5 (0.54), 56.3 (0.29) |
+| pedestal (#494) | **welded steel** | 26.1, 28.1, 45.2, 47.9 | **81.9** (0.68) | 26.1 (0.04), 28.1 (0.03) | 47.9 (0.35), 59.4 (0.17) |
+| pedestal (#494) | **the same, MK-09 at 10.37 kg** | 25.9, 27.9, 44.6, 46.8 | **80.9** (0.98) | 25.9 (0.04), 28.0 (0.05) | 46.8 (0.38), 58.7 (0.24) |
 
 (`ft_fixture.py tables`; the share in brackets. MK-09 at 7.14 kg unless a row says 10.37.)
 <!-- /gantry-table -->
@@ -518,6 +523,12 @@ gives 66.9 Hz.)
 frame reaches 60 Hz on it, and a welded steel frame gets 53–57 Hz on a steel plate in the top. 60 Hz needs both a welded
 steel frame and a rigid stand: a welded steel machine stand with a thick steel top, or a pedestal, in place of the
 bench. That route wasn't priced here.
+
+**Priced and modeled in #494** ([`../../install/bench-stiffness.md`](../../install/bench-stiffness.md)): a welded
+steel pedestal from the slab up under the bench top, under the machine's footprint (case `pedestal` in §3's table).
+On it the welded steel frame reaches **81.9 Hz** (80.9 Hz with MK-09 at 10.37 kg), welded or doweled aluminum
+48.5 Hz, and the T-slot frame as drawn 41.6 Hz. So the pedestal is the rigid stand, and the frame must still be
+welded steel.
 
 **Recommendation.** Build the T-slot frame as drawn, with B10's braces, on the anchored bench for the first coupons.
 That is what the schedule supports, and nothing cheaper reaches 60 Hz. On arrival:

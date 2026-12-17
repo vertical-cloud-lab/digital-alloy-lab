@@ -1017,7 +1017,8 @@ def plot_summary(path=None):
     cb.set_label("each mode: the spot's motion on the bed / the larger of the two motions", fontsize=8, color=INK)
     fig.suptitle("Gantry on its table (#409; CalculiX, C3D10, hmax 12 mm, bench 25 mm): every mode to 80 Hz. On the bench, "
                  "modes that move the spot on the bed\nsit in the fans' and pump's band in every configuration; only a "
-                 "welded steel frame on a rigid base gets its first such mode over 60 Hz", fontsize=10, color=INK, x=0.01,
+                 "welded steel frame on a rigid base or the pedestal (#494) gets its first such mode over 60 Hz",
+                 fontsize=10, color=INK, x=0.01,
                  ha="left")
     fig.tight_layout(rect=(0, 0.09, 0.9, 1))
     path = path or OUT / "struct-fixture-summary.png"
