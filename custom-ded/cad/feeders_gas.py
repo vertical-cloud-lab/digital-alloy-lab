@@ -142,6 +142,15 @@ VENDOR_FG = [
      "DSE-0122_Twin150-LC_EN.pdf?download=true",
      {"DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"},
      "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."),
+    ("Guosheng-size two-tube powder feeder, photo on Demark's laser cladding powder conveyor page (https://www."
+     "demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html)",
+     "https://www.demarkchina.cn/uploads/202228903/laser-cladding-powder-conveyor55131633061.jpg",
+     {"laser-cladding-powder-conveyor55131633061.jpg":
+          "007d137138b6cfeaa732cbad41c2a6ae937b78757ba91b211e6fe3f695c915bc"},
+     "Read 2026-12-17 08:41Z. The page gives 2 x 6 L tubes, 533 x 480 x 1617 mm and 75 kg, the numbers Guosheng "
+     "gives for the same cabinet with one tube or two. The photo shows a gray cabinet with a red control panel, "
+     "not the white NTO-family cabinet on Demark's NTO head page, so the feeders stay D. Used only in the fit "
+     "table (out/feeders-gas.md)."),
     ("Dwyer RMC series STEP and RMA/RMB/RMC outline drawing (linked from the RMC-104-SSV page, https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-mountable/Series-RM/p/RMC-104-SSV)",
      "https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP",
      {"2485_RMC.STEP": "42f7e984ae4155cdafed0385a4325dc7af1b5b12b85020a19857541274df0ea2",

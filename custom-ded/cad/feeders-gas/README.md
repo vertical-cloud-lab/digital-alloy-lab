@@ -33,9 +33,9 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO unit's
   size is not published anywhere this run could reach: it is listed only on Alibaba, which showed a captcha on every
   route from the runner and the lab Pi, and the NTO family's reseller page shows its cabinet without dimensions.
-  Seven of the ten cabinets whose makers publish a size would fit the floor zone, including a pair of Guosheng-size
-  units (533 x 480 x 1617 mm). A Greenstone or Metco dual-hopper cabinet, or two Xinghe Keer monocular units, would
-  not.
+  Eight of the eleven cabinets whose makers publish a size would fit the floor zone, including a pair of
+  Guosheng-size units (533 x 480 x 1617 mm) or one two-tube unit of that size, which Demark, the NTO head's
+  reseller, also sells. A Greenstone or Metco dual-hopper cabinet, or two Xinghe Keer monocular units, would not.
 
 ## Before and after
 
@@ -204,6 +204,13 @@ GT350 drawing found. ESAB's US product pages for the GT350 and G350 return 404.
     (250 x 290 x 945 mm) and PVS cabinet (535 x 480 x 1400 mm), Xinghe Keer's monocular (600 x 500 x 1400 mm) and
     binocular (500 x 570 x 1300 mm), and Nistar's PFM01 (360 x 480 x 1355 mm, listed at about $8,000). Only
     Oerlikon Metco publishes a dimensioned outline drawing. None of them publishes a STEP.
+  - **One cabinet, one tube or two (read 08:42 UTC).** Guosheng lists "Powder tube quantity 1/2" for its
+    533 x 480 x 1617 mm, 75 kg cabinet (6 L per tube, 4-200 g/min, 1-25 L/min of carrier gas). Demark sells the
+    two-tube version as its
+    [laser cladding powder conveyor](https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html),
+    the page after its NTO head, with the same numbers. That page's photo shows the gray Guosheng-style cabinet,
+    not the white one on the NTO head page, so it doesn't give the NTO unit's size either. One two-tube cabinet
+    would serve both feed lines and fits at X 1135-1615, taking 533 mm along Y (the fit table's last row).
 
 ### Hoses and the Y mixer
 
@@ -327,7 +334,8 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    Alibaba sign-in, so a person has to ask. Then swap `CAB` in `feeders_gas.py` and re-run the
    checks. If the unit is taller than 1.25 m, it must start at X 1135 or more. If the seller can't send a drawing,
    the alternative is a feeder whose maker publishes its size (the fit table in `out/feeders-gas.md`). That
-   would move these six parts to B or C.
+   would move these six parts to B or C. The nearest is one Guosheng-size two-tube cabinet (533 x 480 x 1617 mm,
+   75 kg, 2 x 6 L), sold by Guosheng and by Demark: one cabinet serves both feed lines, and it fits.
 3. **Heel in the feedstock study:** `custom-ded/lab-fit/feedstock_use.py` uses HEEL_G = 30 g. That is within the
    bought-feeder range above. The weighing feeder's heel is 0.05 g, so lots run on it waste almost nothing.
 4. **O2 analyzer (BOM G05, the enclosure branch's):** PR 529 takes it over (`enclosure_parts.exhaust_parts`) but

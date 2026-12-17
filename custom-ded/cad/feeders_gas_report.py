@@ -52,7 +52,7 @@ CANDIDATES = [
     ("Raycham RC-PGF-S (the CAD's class proxy)", 351.0, 450.0, 1000.0, 1,
      "https://www.raycham.com/index.php?c=show&id=57"),
     ("Raycham RC-PGF-D (70 x 50 x 140 cm)", 500.0, 700.0, 1400.0, 2, "https://www.raycham.com/index.php?c=show&id=27"),
-    ("Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)", 533.0, 480.0, 1617.0, 1,
+    ("Guosheng touch-screen PLC feeder, one tube (533 x 480 x 1617 mm, 75 kg)", 533.0, 480.0, 1617.0, 1,
      "https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html"),
     ("Greenstone dual-hopper feeder (647 x 671 x 1389-1502 mm)", 647.0, 671.0, 1502.0, 2,
      "https://www.greenstone-tech.com/machinery-equipment/dual-hopper-powder-feeder-for-laser-cladding-and-ded-"
@@ -71,6 +71,10 @@ CANDIDATES = [
     ("Suzhou Nistar PFM01, single hopper (360 x 480 x 1355 mm, listed at US$7,800)", 360.0, 480.0, 1355.0, 1,
      "https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailrpLYVyvKSFkd/"
      "China-Rotary-Disk-Pneumatic-Powder-Feeder-Pem01.html"),
+    # read 2026-12-17 08:42Z: Guosheng lists 1 or 2 tubes in the same cabinet ("Powder tube quantity 1/2"), and
+    # Demark, the NTO head's reseller, sells the two-tube one as its laser cladding powder conveyor
+    ("Guosheng-size two-tube feeder, sold by Demark (533 x 480 x 1617 mm, 75 kg, 2 x 6 L)", 533.0, 480.0, 1617.0, 2,
+     "https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html"),
 ]
 # Floor zone for the cabinets (model.py and feeders_gas.LAY): X from the right side skin (1000, +10 mm) to the robot
 # scene (X >= 1700, -10 mm); Y from behind the weighing stand (Y -40, +10 mm) to the gas panel's back line (Y 1066).
@@ -401,7 +405,9 @@ def render(r):
           "double-barrel cabinet, on its reseller's page (FIDELITY.md, vendor files), scales to about 455 mm wide "
           "over its side rotameters and 0.83-0.9 m to the hopper caps (about 1.45 mm/px from an assumed 7 in. "
           "screen, estimate); its depth is not visible. One such cabinet would fit the zone in either orientation "
-          "if it is less than 680 mm deep. It is not confirmed as the H03 unit, which may have one hopper or two.",
+          "if it is less than 680 mm deep. It is not confirmed as the H03 unit, which may have one hopper or two. "
+          "Demark's own powder-conveyor page gives a size, 533 x 480 x 1617 mm, but its photo shows a different "
+          "cabinet: the gray Guosheng-style one, which Guosheng sells with one tube or two.",
           ""]
 
     # carrier lines

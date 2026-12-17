@@ -330,7 +330,7 @@
    "y_used": 700.0
   },
   {
-   "unit": "Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)",
+   "unit": "Guosheng touch-screen PLC feeder, one tube (533 x 480 x 1617 mm, 75 kg)",
    "w": 533.0,
    "d": 480.0,
    "h": 1617.0,
@@ -439,6 +439,21 @@
     1615.0
    ],
    "y_used": 720.0
+  },
+  {
+   "unit": "Guosheng-size two-tube feeder, sold by Demark (533 x 480 x 1617 mm, 75 kg, 2 x 6 L)",
+   "w": 533.0,
+   "d": 480.0,
+   "h": 1617.0,
+   "cabinets": 1,
+   "x0": 1135.0,
+   "fits": true,
+   "url": "https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html",
+   "x_used": [
+    1135.0,
+    1615.0
+   ],
+   "y_used": 533.0
   }
  ],
  "footprint": {

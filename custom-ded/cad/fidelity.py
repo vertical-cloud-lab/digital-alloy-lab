@@ -22,9 +22,10 @@ UPGRADE = {
     "feed": "NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, "
             "behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's "
             "reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a "
-            "feeder whose maker publishes its outline (fit table in out/feeders-gas.md). Ring, plate gland and the "
-            "hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, "
-            "C or M (issue 518)",
+            "feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one "
+            "Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate "
+            "gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The "
+            "rest is A, B, C or M (issue 518)",
     "gas": "Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again "
            "2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and "
            "SMC (login) give CAD only behind a form or a login, so those parts stay B",

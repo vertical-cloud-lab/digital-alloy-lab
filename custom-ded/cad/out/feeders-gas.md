@@ -80,7 +80,7 @@ The whole feeder module (plate, stepper, disc, housing, lid, hopper, cap and the
 |---|---:|---|---|---:|
 | [Raycham RC-PGF-S (the CAD's class proxy)](https://www.raycham.com/index.php?c=show&id=57) | 2 | yes | 1010-1460 | 702 |
 | [Raycham RC-PGF-D (70 x 50 x 140 cm)](https://www.raycham.com/index.php?c=show&id=27) | 1 | yes | 1135-1635 | 700 |
-| [Guosheng touch-screen PLC feeder (533 x 480 x 1617 mm, 75 kg)](https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html) | 2 | yes | 1135-1615 | 1066 |
+| [Guosheng touch-screen PLC feeder, one tube (533 x 480 x 1617 mm, 75 kg)](https://www.guoshenglaser.com/laser-equipment-accessories/powder-feeder.html) | 2 | yes | 1135-1615 | 1066 |
 | [Greenstone dual-hopper feeder (647 x 671 x 1389-1502 mm)](https://www.greenstone-tech.com/machinery-equipment/dual-hopper-powder-feeder-for-laser-cladding-and-ded-additive-manufacturing/) | 1 | no | - | - |
 | [Oerlikon Metco Twin 150 (645 x 622 x 1733 mm, 110 kg)](https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf) | 1 | no | - | - |
 | [Greenstone PVS modular single-tube feeder (250 x 290 x 945 mm, 3 or 9 L)](https://www.greenstone-tech.com/machinery-equipment/pvs-integrated-powder-feeder/) | 2 | yes | 1010-1300 | 500 |
@@ -88,8 +88,9 @@ The whole feeder module (plate, stepper, disc, housing, lid, hopper, cap and the
 | [Qingdao Xinghe Keer monocular feeder (600 x 500 x 1400 mm, 4 L)](https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html) | 2 | no | - | - |
 | [Qingdao Xinghe Keer binocular feeder (500 x 570 x 1300 mm, 2 x 1.5 L)](https://www.miningmachine-xhke.com/laser-cladding-powder-feeder.html) | 1 | yes | 1135-1635 | 570 |
 | [Suzhou Nistar PFM01, single hopper (360 x 480 x 1355 mm, listed at US$7,800)](https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailrpLYVyvKSFkd/China-Rotary-Disk-Pneumatic-Powder-Feeder-Pem01.html) | 2 | yes | 1135-1615 | 720 |
+| [Guosheng-size two-tube feeder, sold by Demark (533 x 480 x 1617 mm, 75 kg, 2 x 6 L)](https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html) | 1 | yes | 1135-1615 | 533 |
 
-7 of the 10 published units fit. The NTO family's own double-barrel cabinet, on its reseller's page (FIDELITY.md, vendor files), scales to about 455 mm wide over its side rotameters and 0.83-0.9 m to the hopper caps (about 1.45 mm/px from an assumed 7 in. screen, estimate); its depth is not visible. One such cabinet would fit the zone in either orientation if it is less than 680 mm deep. It is not confirmed as the H03 unit, which may have one hopper or two.
+8 of the 11 published units fit. The NTO family's own double-barrel cabinet, on its reseller's page (FIDELITY.md, vendor files), scales to about 455 mm wide over its side rotameters and 0.83-0.9 m to the hopper caps (about 1.45 mm/px from an assumed 7 in. screen, estimate); its depth is not visible. One such cabinet would fit the zone in either orientation if it is less than 680 mm deep. It is not confirmed as the H03 unit, which may have one hopper or two. Demark's own powder-conveyor page gives a size, 533 x 480 x 1617 mm, but its photo shows a different cabinet: the gray Guosheng-style one, which Guosheng sells with one tube or two.
 
 ## Carrier lines, panel to feeders
 
