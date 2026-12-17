@@ -59,7 +59,10 @@ SHIPPING = [
      300.00, "parts.csv L1: $2,099.99 + LTL freight $300-600"),
     ("L3", "Scan head delivery: $1,360.00 with delivery against the $1,286.29 listing", 73.71,
      "parts.csv L3 unit_high"),
-    ("L5b", "RTC4 card shipping", 8.80, "parts.csv L5b: US $400.00 + US $8.80 shipping"),
+    ("L5b", "RTC4 card shipping: free FedEx Ground since Dec 17 (was $8.80)", 0.00,
+     "shop/out/live-reads-2026-12-17-pi.csv L5b: US $340.00, free FedEx Ground (read 03:15 UTC through the lab Pi)"),
+    ("L5p", "XY2-100 controller parts shipping: SparkFun, Adafruit, Bipom and one Digi-Key or Mouser order", 30.00,
+     "estimate (control/xy2-100/bom.csv, issue 549)"),
     ("G5", "Trace O2 analyzer shipping", 27.65, "parts.csv G5: US $650.00 + US $27.65 shipping"),
 ]
 
@@ -178,7 +181,9 @@ def plan(rows, adds, live):
         if d is None:
             row.update(phase="now", source="buy", cost_now=round(base, 2))
         elif d["action"] == "later":
-            row.update(phase="later", source="buy later", cost_later=round(base, 2))
+            # later_usd: what the later buy costs when it isn't this row's own item (issue 549: C1's new Dell
+            # becomes the refurbished tower, bought only if the XY2-100 controller's fallback is used)
+            row.update(phase="later", source="buy later", cost_later=round(MONEY(d.get("later_usd")) or base, 2))
         elif d["action"] == "lab":
             row.update(phase="now", source="already in the lab", cost_if_check_fails=round(base, 2))
         elif d["action"] == "psc":
@@ -268,7 +273,8 @@ def cuts(prow, decisions, adds):
         risk = int(d["risk"])
         res.append(OrderedDict(
             key=d["key"], category=d["category"], action=d["action"], rows=len(mine), cost_before=round(base, 2),
-            cost_now=round(now, 2), saved_now=round(saved, 2), risk=risk, saved_per_risk=round(saved / risk, 2),
+            cost_now=round(now, 2), cost_later=round(sum(r["cost_later"] for r in mine), 2),
+            saved_now=round(saved, 2), risk=risk, saved_per_risk=round(saved / risk, 2),
             when=d["when"], gives_up=d["gives_up"], evidence=d["evidence"],
             items="; ".join(sorted({r["description"][:70] for r in mine}))[:300]))
     # adds whose key is a token-matched G-line etc. are attributed to the decision named in `replaces`
@@ -484,7 +490,7 @@ def md_later(cs):
     for c in sorted(cs, key=lambda c: -c["cost_before"]):
         if c["action"] not in ("later", "sub", "qty") or c["cost_before"] <= 0:
             continue
-        later = c["cost_before"] if c["action"] != "qty" else c["cost_before"] - c["cost_now"]
+        later = c["cost_later"]
         if c["action"] == "sub" and c["when"].lower().startswith("never"):
             continue
         lines.append(f"| {c['key']} | {c['rows']} | {usd(later)} | {c['when']} |")
@@ -567,7 +573,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   Order soon: about {usd500(t['order_soon_total'])} (was about {usd500(was['soon'])}). Wait: about
   {usd500(t['order_wait_total'])} (was about {usd500(was['wait'])}).
 - **Also bought now, outside these rows:** about {usd500(t['not_on_order_list_now'])} of made pieces bought outside
-  (sections 5 and 5b) and build consumables.
+  (sections 5 and 5b), build consumables, and the XY2-100 controller's parts and bench tools (issue 549).
 - **All of it: {usd(t['now_hardware'])} of hardware, {usd(t['now_total'])} with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, {usd(t['later_hardware'])}, waits for a later budget.
 - **Thursday morning changes** (section 0):
@@ -704,12 +710,15 @@ def mark_bom_full(prow, adds, path=BOM):
         w.writerows(rows)
 
 
-def mark_parts_csv(on, adds, path=FT / "parts.csv"):
+def mark_parts_csv(on, adds, path=FT / "parts.csv", prow=()):
     """Add or refresh parts.csv's phase columns from the order list's status under the cap."""
     with open(path, newline="") as fh:
         rd = csv.DictReader(fh)
         fields, rows = _with_cols(rd.fieldnames), list(rd)
     st = {o["id"]: o for o in on}
+    # parts.csv ids with FT-1 order rows bought now but not on the Dec 16 order list (issue 549's L5p)
+    off_list = {r["parts_csv_id"] for r in prow if r["kind"] == "order row" and r["phase"] == "now"
+                and not r["order_list_id"] and " " not in r["parts_csv_id"]}
     add_ids = defaultdict(list)
     for a in adds:
         add_ids[a["order_list_id"]].append(a)
@@ -721,6 +730,9 @@ def mark_parts_csv(on, adds, path=FT / "parts.csv"):
                 r["phase"], r["phase_when"] = "now", ""
                 r["phase_note"] = "bought for FT-1's Ø40 bed in place of " + ", ".join(
                     sorted({a["replaces"] for a in add_ids[r["id"]]}))
+            elif o is None and r["id"] in off_list:
+                r["phase"], r["phase_when"] = "now", ""
+                r["phase_note"] = "on FT-1's order rows (bom-full), not on the Dec 16 order list"
             else:
                 r["phase"], r["phase_when"] = "not for FT-1", ""
                 r["phase_note"] = (o["status"].replace("not ordered for FT-1: ", "") if o else
@@ -771,7 +783,7 @@ def main(argv):
     write_order_now_md(t, on, adds)
     if "--mark" in argv:
         mark_bom_full(prow, adds)
-        mark_parts_csv(on, adds)
+        mark_parts_csv(on, adds, prow=prow)
     print(f"now: hardware {usd(t['now_hardware'])} + shipping {usd(t['now_shipping_known'])} + tax "
           f"{usd(t['now_sales_tax'])} = {usd(t['now_total'])} against {usd(CAP)} "
           f"({'PASS' if t['passes'] else 'FAIL'}, headroom {usd(t['headroom'])})")

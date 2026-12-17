@@ -28,7 +28,7 @@
 
      Rev A boards come later, if the PCB plan says to build them.
    - **`later`:** $0-415 for a PC, only if the fallback is used.
-   - **Net change to the $35,000 `now` list:** about −$270 before tax.
+   - **Net change to the $35,000 `now` list:** −$345, from $32,161 to $31,816. Headroom goes from $2,839 to $3,184.
 5. **Schedule.**
    - **Bench time:** about 20-40 h to first guide-beam traces, and another 20-40 h to match the RTC4 (delays,
      sky-writing, field correction, watchdog tests).
@@ -96,8 +96,9 @@ $8.80 from Dec 11.
 **Effect on the budget** (`../../budget-35k/`), for (c):
 - The OptiPlex (A20, $445.91 with tax) moves to `later`.
 - The controller's prototype and tools come in at $144.55.
-- **Net: `now` falls by about $270 before tax** (−$414.99 + $144.55). The card's newer price takes about $69 more off.
-  §9 has the pipeline's totals.
+- **Net: `now` falls by $345 with shipping and tax.** That is $32,161 → $31,816 against the $35,000 cap, and the
+  card's newer price is part of it. `later` rises by the $415 PC, bought only if the fallback is used. §9 has the
+  pipeline's totals.
 
 If the controller works by Jan 12, the card can go back for about $325 after return shipping. It is better kept as
 the spare and the reference.
@@ -349,9 +350,50 @@ this applies, because the Pi 5 runs `ftctl` on Linux, on the tailnet.
 
 ## 9. What changes in the plan
 
-Only the recommended option goes into `../../parts.csv`, `../../bom-full/` and `../../budget-35k/`:
-- **`now`:** the controller's prototype and tools.
-- **`later`:** the refurbished OptiPlex (A20), only if the fallback is used.
-- **Unchanged:** the RTC4 card (L5b) stays `now`.
+Only the recommended option, rerun through the pipeline:
+1. `bom-full/bom_full.py`
+2. `orders.py`
+3. `budget-35k/budget.py --mark`
+4. `bom-full/check.py`
 
-The $35,000 check is rerun after the change.
+The cap check **passes**.
+
+| | Before (PR 547) | After | Change |
+|---|---:|---:|---:|
+| `now` hardware | $31,179.84 | $30,849.40 | −$330.44 |
+| `now` known shipping | $410.16 | $431.36 | +$21.20 |
+| `now` tax (card and eBay buys) | $570.77 | $535.38 | −$35.39 |
+| **`now` total, against $35,000** | **$32,160.77** | **$31,816.14** | **−$344.63** (headroom $2,839 → $3,184) |
+| `later` hardware | $27,283.30 | $27,698.29 | +$414.99 (the PC, only if the fallback is used) |
+| Full machine | $58,463.14 | $58,548.14 | +$85.00 |
+
+What changed:
+
+**`../../parts.csv`**
+- **New row L5p:** this controller, `now`, $105.60 for the controller or $144.55 with the bench tools.
+- **L5b:** the RTC4 card stays `now`, at $340 with free FedEx Ground. That is the Dec 17 03:15 UTC read through the
+  lab Pi, in `shop/out/live-reads-2026-12-17-pi.csv`, down from $400 + $8.80. Its notes now call it the fallback.
+- **C1:** the Windows PC is now `later`, "only if the XY2-100 controller misses its Jan 12 bench gate."
+
+**`../../bom-full/`**
+- **Lines:** `lines/electrical.csv` has 16 fixed lines for the controller, under a new subassembly, "XY2-100 scan
+  controller."
+- **Ids:** that subassembly comes last in `lines.py`, so every earlier row keeps its `bom_id`. The new rows are
+  B0579-B0594.
+- **The RTC4's line:** $340.
+
+**`../../budget-35k/`**
+- **`decisions.csv`:**
+  - C1 is now `later`.
+  - A new `later_usd` column puts the later buy at the refurbished tower's $414.99, not the new Dell's $1,010.
+- **`adds.csv`:** loses A20, the OptiPlex.
+- **`reads-2026-12-17.csv`:** carries the RTC4 at $340.
+- **`budget.py`:**
+  - shipping: the RTC4's is now $0, and the controller's four small orders are $30 (estimate);
+  - `later_usd`;
+  - parts.csv rows that are on FT-1's order rows but not on the Dec 16 order list, such as L5p, are marked `now`.
+- **The README's answer** says the same.
+
+Not changed:
+- **No rev A boards.** They wait for the PCB plan (§2.3).
+- **The laser and its interface rows,** and the safety chain.

@@ -57,6 +57,7 @@ SUBASSEMBLIES = [
     "Bed and piston drive", "Recoater", "Gas panel and argon supply", "Gas nozzle and exhaust",
     "Beam dump and cooling water", "Control cabinet and wiring", "Safety chain", "Monitoring",
     "Lab safety equipment", "Raw stock for made parts", "Services", "Build consumables",
+    "XY2-100 scan controller",   # issue 549; last, so adding it kept every earlier row's bom_id
 ]
 CATEGORIES = [
     "screw", "nut", "washer", "t-nut", "insert", "pin", "standoff", "rivet", "anchor", "bracket", "extrusion",

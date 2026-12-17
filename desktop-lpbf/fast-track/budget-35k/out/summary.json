@@ -1,29 +1,29 @@
 {
   "cap": 35000.0,
-  "before_hardware_order_rows": 61254.49,
-  "before_hardware_with_dec17_reads": 61412.51,
+  "before_hardware_order_rows": 61339.04,
+  "before_hardware_with_dec17_reads": 61497.06,
   "services_order_rows": 10260.97,
-  "now_hardware": 31179.84,
-  "now_shipping_known": 410.16,
-  "now_taxed_purchases": 7661.33,
-  "now_sales_tax": 570.77,
-  "now_total": 32160.77,
-  "headroom": 2839.23,
-  "now_total_if_tax_on_everything": 33912.9,
-  "later_hardware": 27283.3,
+  "now_hardware": 30849.4,
+  "now_shipping_known": 431.36,
+  "now_taxed_purchases": 7186.34,
+  "now_sales_tax": 535.38,
+  "now_total": 31816.14,
+  "headroom": 3183.86,
+  "now_total_if_tax_on_everything": 33579.04,
+  "later_hardware": 27698.29,
   "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58463.14,
+  "full_machine_hardware": 58547.69,
   "passes": true,
   "order_list_under_cap_by_group": {
     "soon": 12167.98,
-    "wait": 2448.31,
-    "now": 13336.15
+    "wait": 2033.32,
+    "now": 13276.15
   },
-  "order_now_total": 13336.15,
+  "order_now_total": 13276.15,
   "order_soon_total": 12167.98,
-  "order_wait_total": 2448.31,
-  "order_list_total_now": 27952.44,
-  "not_on_order_list_now": 3227.4,
+  "order_wait_total": 2033.32,
+  "order_list_total_now": 27477.45,
+  "not_on_order_list_now": 3371.95,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -33,8 +33,8 @@
     34.0
   ],
   "later_hardware_if_byu_built": [
-    23192.3,
-    23682.3
+    23607.29,
+    24097.29
   ],
   "by_area": {
     "Lab safety equipment": {
@@ -50,11 +50,11 @@
     "Control cabinet and wiring": {
       "before": 6075.83,
       "now": 4314.83,
-      "later": 0.0
+      "later": 414.99
     },
     "Laser and beam path": {
-      "before": 5714.65,
-      "now": 5714.65,
+      "before": 5654.65,
+      "now": 5654.65,
       "later": 0.0
     },
     "Bed and piston drive": {
@@ -112,9 +112,14 @@
       "now": 397.76,
       "later": 0.0
     },
+    "XY2-100 scan controller": {
+      "before": 144.55,
+      "now": 144.55,
+      "later": 0.0
+    },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3859.63,
+      "now": 3444.64,
       "later": 0.0
     }
   },
@@ -133,9 +138,15 @@
     },
     {
       "id": "L5b",
-      "what": "RTC4 card shipping",
-      "usd": 8.8,
-      "source": "parts.csv L5b: US $400.00 + US $8.80 shipping"
+      "what": "RTC4 card shipping: free FedEx Ground since Dec 17 (was $8.80)",
+      "usd": 0.0,
+      "source": "shop/out/live-reads-2026-12-17-pi.csv L5b: US $340.00, free FedEx Ground (read 03:15 UTC through the lab Pi)"
+    },
+    {
+      "id": "L5p",
+      "what": "XY2-100 controller parts shipping: SparkFun, Adafruit, Bipom and one Digi-Key or Mouser order",
+      "usd": 30.0,
+      "source": "estimate (control/xy2-100/bom.csv, issue 549)"
     },
     {
       "id": "G5",
@@ -243,19 +254,19 @@
       ]
     },
     {
-      "cut": "New Dell PC (C1): a refurbished OptiPlex 7060",
-      "saved_now": 595.01,
-      "risk": 1,
-      "categories": [
-        "substitute"
-      ]
-    },
-    {
       "cut": "Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay",
       "saved_now": 1686.0,
       "risk": 3,
       "categories": [
         "substitute"
+      ]
+    },
+    {
+      "cut": "Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)",
+      "saved_now": 1010.0,
+      "risk": 2,
+      "categories": [
+        "defer"
       ]
     },
     {

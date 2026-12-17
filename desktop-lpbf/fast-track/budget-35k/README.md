@@ -13,16 +13,24 @@ the tables give each sum to the dollar.
 ## The answer
 
 - **Now: about $32,000 of hardware, with tax and shipping where known.** That leaves about $3,000 under the cap.
-  It buys a working FT-1 on the Ø40 bed: the used laser, scan head, lens and scan card, the sealed Class 1 box and its
+  It buys a working FT-1 on the Ø40 bed: the used laser, scan head and lens, the sealed Class 1 box and its
   interlocks, eyewear, the room O₂ monitor, the beam dump, FT-0's 27 L/min gas line, the heated Ø40 bed, the control
-  cabinet, a used Zaber recoater and a BYU-built screw piston.
+  cabinet, a used Zaber recoater and a BYU-built screw piston. The scan path is our own XY2-100 controller, with the
+  RTC4 card as its fallback (next bullet).
+- **Scan path without Windows (issue 549, [`../control/xy2-100/`](../control/xy2-100/README.md)):**
+  - **Controller:** a Raspberry Pi Pico 2 driving the scan head over XY2-100 from the Pi 5, $145 with its bench tools.
+    It is on the now list (`parts.csv` L5p, `bom-full` B0579-B0594).
+  - **RTC4 card:** stays on the now list as the returnable fallback. Its price is $340 with free shipping since
+    Dec 17, down from $400 + $8.80.
+  - **Windows PC (C1):** moves to later. The refurbished OptiPlex ($415) or CAEDM's PC ($0) is bought only if the
+    controller misses its Jan 12 bench gate.
+  - **Effect:** now falls by about $345, and later rises by $415.
 - **Later: about $27,500 more**, for about $58,500 of hardware in the eventual machine. That's the monitoring, the T3
   and Ø25 beds, the chilled-water loop, the two new Zaber stages, a glovebox and the safety items EHS hasn't asked
   for yet. About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
-  - **That one can break the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $350
-    over. Two possible offsets, neither checked: a spare lab PC with a full-height PCIe slot in place of the
-    refurbished one ($415), or an existing lab bench in place of the new workbench ($769). If every owned item
-    failed, the total would be about $2,000 over.
+  - **That one still reaches the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about
+    $6 over. Before issue 549 took the PC off the now list it was $350 over. The offset, not checked: an existing lab
+    bench in place of the new workbench ($769). If every owned item failed, the total would be about $1,500 over.
 - **Before: about $61,500** of hardware in the order rows, or $59,000 in `bom-full`'s shop route, which the issue
   quotes. **Shop time and services, about $10,500, are labor and sit outside the cap** in every figure here.
 - **BYU-built** (Sterling's follow-up of 06:35 UTC, [below](#byu-built-options)): nothing on the now list changes.
@@ -45,18 +53,18 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,254 | $10,261 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,413 | |
-| **Now:** bought for the first working FT-1 (Ø40 bed) | **$31,180** | |
-| + shipping known but not in the prices | $410 | |
-| + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
-| **Now, total against the $35,000 cap** | **$32,161** | |
-| Headroom under the cap | $2,839 | |
-| Now, if tax were charged on everything | $33,913 | |
-| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,283** | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $61,339 | $10,261 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $61,497 | |
+| **Now:** bought for the first working FT-1 (Ø40 bed) | **$30,849** | |
+| + shipping known but not in the prices | $431 | |
+| + Utah sales tax, 7.45 %, on card and eBay buys ($7,186; ME Orders and POs are exempt) | $535 | |
+| **Now, total against the $35,000 cap** | **$31,816** | |
+| Headroom under the cap | $3,184 | |
+| Now, if tax were charged on everything | $33,579 | |
+| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$27,698** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
-| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $23,192-23,682 | |
-| **Full machine, now + later** | **$58,463** | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $23,607-24,097 | |
+| **Full machine, now + later** | **$58,548** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -91,8 +99,8 @@ in the BOM, marked with its phase.
 | 10 | Zaber X-VSR20A piston (M2): the BYU-built screw piston | substitute | $2,681 | 3 | $894 | upgrade, and with the T3 bed (100 N for its two O-rings) |
 | 11 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
 | 12 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,395 | 2 | $697 | after first coupons |
-| 13 | New Dell PC (C1): a refurbished OptiPlex 7060 | substitute | $595 | 1 | $595 | never (the refurbished tower stays) |
-| 14 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
+| 13 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
+| 14 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $1,010 | 2 | $505 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 15 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
 | 16 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
 | 17 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
@@ -101,7 +109,7 @@ in the BOM, marked with its phase.
 | 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
 | 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if a second cylinder or the T3 header comes |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$30,233** | | | |
+| | **all cuts** | | **$30,648** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -119,8 +127,8 @@ What each cut gives up:
 10. **Zaber X-VSR20A piston (M2): the BYU-built screw piston** ($2,681, risk 3): A BYU-built SFU1204 ball-screw piston with a closed-loop NEMA 17 (issue 435) in place of the Zaber X-VSR20A: new build, new ftctl backend, commissioning time.
 11. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
 12. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,395, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged.
-13. **New Dell PC (C1): a refurbished OptiPlex 7060** ($595, risk 1): A refurbished tower with a full-height PCIe x16 slot in place of a new Dell Pro Tower.
-14. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
+13. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
+14. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($1,010, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
 15. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
 16. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
 17. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
@@ -235,6 +243,7 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 | MON2 | 4 | $1,428 | after first coupons |
 | G3b | 11 | $1,289 | with the T3 bed |
 | MON5 | 5 | $1,015 | after first coupons |
+| C1 | 1 | $415 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | MON1 | 7 | $819 | after first coupons |
 | G8 | 1 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
 | S23 | 1 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
@@ -269,8 +278,8 @@ the respirators and filters ($131) and the powder cabinet ($665).
 |---|---:|---:|---:|
 | Lab safety equipment | $12,386 | $3,619 | $3,861 |
 | Monitoring | $11,312 | $666 | $10,647 |
-| Control cabinet and wiring | $6,076 | $4,315 | $0 |
-| Laser and beam path | $5,715 | $5,715 | $0 |
+| Control cabinet and wiring | $6,076 | $4,315 | $415 |
+| Laser and beam path | $5,655 | $5,655 | $0 |
 | Bed and piston drive | $5,563 | $2,233 | $3,187 |
 | Beam dump and cooling water | $4,355 | $883 | $3,472 |
 | Recoater | $3,343 | $281 | $3,063 |
@@ -282,8 +291,9 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Safety chain | $1,221 | $1,221 | $0 |
 | Raw stock for made parts | $865 | $745 | $119 |
 | Build consumables | $398 | $398 | $0 |
-| Added lines (substitutes) | $0 | $3,860 | $0 |
-| **total** | **$61,413** | **$31,180** | **$27,283** |
+| XY2-100 scan controller | $145 | $145 | $0 |
+| Added lines (substitutes) | $0 | $3,445 | $0 |
+| **total** | **$61,497** | **$30,849** | **$27,698** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull
@@ -343,7 +353,8 @@ Sterling's follow-up (Dec 17, 05:48 UTC): the Project Support Center has spools.
 - **Tax:** BYU's Utah sales-tax exemption covers ME Orders and purchase orders. Card and eBay buys are taxed here at
   Provo's 7.45 % (eBay collects Utah's tax); the summary also shows the total if tax were charged on everything.
 - **Shipping:** counted where a page showed it (the laser's freight at the high end of OCO's $300-600, the scan head,
-  the RTC4 card, the O₂ analyzer, the used Zaber). Elsewhere the listing's price stands.
+  the O₂ analyzer, the used Zaber; the RTC4 card's is free since Dec 17), plus $30 estimated for the XY2-100
+  controller's four small orders. Elsewhere the listing's price stands.
 
 ## Files
 

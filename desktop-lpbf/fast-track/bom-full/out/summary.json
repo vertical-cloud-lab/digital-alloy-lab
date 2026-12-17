@@ -1,79 +1,79 @@
 {
- "rows": 578,
- "lines": 743,
+ "rows": 594,
+ "lines": 759,
  "totals": {
   "FT-0": {
-   "shop": 55691.75,
-   "outside": 52109.65,
+   "shop": 55776.3,
+   "outside": 52194.2,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72040.25,
-   "outside": 65427.17,
+   "shop": 72124.8,
+   "outside": 65511.72,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78726.09,
-   "outside": 73095.31,
+   "shop": 78810.64,
+   "outside": 73179.86,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
  },
  "parts_csv": {
   "FT-0": {
-   "low": 34814.4,
-   "high": 57538.31
+   "low": 37360.0,
+   "high": 60622.86
   },
   "FT-1": {
-   "low": 48304.52,
-   "high": 77851.28
+   "low": 50850.12,
+   "high": 80935.83
   },
   "FT-1V": {
-   "low": 54630.15,
-   "high": 82068.52
+   "low": 57175.75,
+   "high": 85153.07
   }
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
-  "unique_parts": 384,
-  "pieces": 1788,
-  "pieces_with_spares": 2039,
+  "unique_parts": 400,
+  "pieces": 1805,
+  "pieces_with_spares": 2068,
   "length_rows": 53,
   "services": 5,
   "outside": {
-   "unique_parts": 389,
-   "pieces": 1807,
-   "pieces_with_spares": 2058,
+   "unique_parts": 405,
+   "pieces": 1824,
+   "pieces_with_spares": 2087,
    "length_rows": 39,
    "services": 4
   }
  },
  "FT-1": {
-  "unique_parts": 446,
-  "pieces": 1943,
-  "pieces_with_spares": 2236,
+  "unique_parts": 462,
+  "pieces": 1960,
+  "pieces_with_spares": 2265,
   "length_rows": 61,
   "services": 7,
   "outside": {
-   "unique_parts": 469,
-   "pieces": 1984,
-   "pieces_with_spares": 2277,
+   "unique_parts": 485,
+   "pieces": 2001,
+   "pieces_with_spares": 2306,
    "length_rows": 43,
    "services": 4
   }
  },
  "FT-1V": {
-  "unique_parts": 436,
-  "pieces": 1930,
-  "pieces_with_spares": 2219,
+  "unique_parts": 452,
+  "pieces": 1947,
+  "pieces_with_spares": 2248,
   "length_rows": 60,
   "services": 5,
   "outside": {
-   "unique_parts": 447,
-   "pieces": 1959,
-   "pieces_with_spares": 2248,
+   "unique_parts": 463,
+   "pieces": 1976,
+   "pieces_with_spares": 2277,
    "length_rows": 43,
    "services": 4
   }

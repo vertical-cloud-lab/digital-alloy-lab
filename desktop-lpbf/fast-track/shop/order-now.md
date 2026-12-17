@@ -11,11 +11,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 - **New order-now total: about $13,500** (the Dec 16 list said about $21,500).
   Order soon: about $12,000 (was about $17,500). Wait: about
-  $2,500 (was about $16,000).
-- **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
-  (sections 5 and 5b) and build consumables.
-- **All of it: $31,180 of hardware, $32,161 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $27,283, waits for a later budget.
+  $2,000 (was about $16,000).
+- **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
+  (sections 5 and 5b), build consumables, and the XY2-100 controller's parts and bench tools (issue 549).
+- **All of it: $30,849 of hardware, $31,816 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $27,698, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -28,7 +28,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
-  - **Substituted:** C1, G10b, L10w, M1d, M2, P1: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
+  - **Substituted:** G10b, L10w, M1d, M2, P1: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
@@ -45,11 +45,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,766 | $13,336 |
+| now | 23 | $22,706 | $13,276 |
 | soon | 59 | $18,925 | $12,168 |
-| wait | 17 | $16,425 | $2,448 |
+| wait | 17 | $16,425 | $2,033 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,116** | **$27,952** |
+| **total** | **100** | **$58,056** | **$27,477** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -64,7 +64,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | L1 | 400 W single-mode CW fiber laser, 1070 nm | now | buy now | $2,400 | $0 |  |
 | L3 | 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W,  | now | buy now | $1,286 | $0 |  |
 | L4 | f-theta lens, f = 254 mm, 1064 nm | now | buy now | $540 | $0 |  |
-| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads native | now | buy now | $400 | $0 |  |
+| L5b | Scan controller card, RTC4 PCIe (drives XY2-100 heads native | now | buy now | $340 | $0 |  |
 | L8b | Chamber window for the box | now | buy now | $1,150 | $0 |  |
 | L9 | Calorimetric power check | now | buy now | $822 | $0 |  |
 | M1d | Recoater stage | now | substitute now: Used Zaber X-LSM150A linear stage, 152.4 mm, bui; eBay 257294464067; this row later | $1,332 | $3,004 | upgrade (encoder, 104 mm/s) |
@@ -135,7 +135,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
 | S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
-| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |
+| C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | later | $0 | $415 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | not ordered for FT-1: the T3 bore's wire EDM: later, with the T3 bed (a service, outside the cap) | $0 | $0 |  |
 | F1t | FT-1T3 stock | wait | later | $0 | $187 | with the T3 bed |
 | G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | later | $0 | $480 | with the T3 bed |
