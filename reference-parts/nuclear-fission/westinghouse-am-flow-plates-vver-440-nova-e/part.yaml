@@ -1,7 +1,7 @@
 slug: westinghouse-am-flow-plates-vver-440-nova-e
 part: Top flow plate of the VVER-440 fuel assembly, LPBF 316L (Westinghouse, NOVA E fuel; serial production)
 catalog_id: westinghouse-am-flow-plates-vver-440-nova-e
-generated_utc: '2026-12-17T22:21:59Z'
+generated_utc: '2026-12-17T23:12:07Z'
 fidelity:
   grade: D
   reason: 'Only assembly-level data are stated (126 rods, S2; 12.2 mm triangular pitch and 9.1 mm rods, S5). The
@@ -162,14 +162,14 @@ still_guessed:
 - pin size and the hub and central-tube bore
 model:
   bbox_mm:
-  - 164.194
-  - 142.998
+  - 162.813
+  - 141.0
   - 34.0
-  volume_mm3: 104039.7
+  volume_mm3: 104034.6
   valid_solid: true
   mass_g_in_original_material: 827.1
   mass_g_in_AlSi10Mg: 277.8
-  stl_triangles: 4378
+  stl_triangles: 4336
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -177,20 +177,20 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 164.19
-      - 143.0
+      - 162.81
+      - 141.0
       height_mm: 34.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.218
+      scale: 0.2199
       up_axis: z
-      footprint_dia_mm: 164.19
+      footprint_dia_mm: 162.81
       height_mm: 34.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1267
+      scale: 0.1278
       up_axis: z
-      footprint_dia_mm: 164.19
+      footprint_dia_mm: 162.81
       height_mm: 34.0
       fits_full_size: false
   margin_mm: 2.0

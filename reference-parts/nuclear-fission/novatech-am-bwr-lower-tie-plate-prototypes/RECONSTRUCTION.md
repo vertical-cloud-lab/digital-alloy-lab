@@ -2,7 +2,7 @@
 
 Bottom end of a BWR fuel assembly: seats in the fuel support, carries the fuel rods and water rods, filters debris from the inlet flow and seals the gap to the channel (S1, S2).
 
-Catalog row `novatech-am-bwr-lower-tie-plate-prototypes` in [`../catalog.md`](../catalog.md). Process AM (process not stated; LPBF likely, est.) [S2], material Alloy 718 (Concept E also printed in stainless steel). **Fidelity D**: No dimension is public. The concept features (single-hump tortuous path, teardrop bypass holes, flat cantilever seal springs; GE14 10x10 basis) are stated in the concept table (S2); the envelope is a typical BWR lower tie plate inside a ~134.5 mm channel (S3), and every size is an estimate.
+Catalog row `novatech-am-bwr-lower-tie-plate-prototypes` in [`../catalog.md`](../catalog.md). Process AM (process not stated; LPBF likely, est.) [S2], material not stated for Concept A (Concept E: one Alloy 718 and one stainless steel unit, S2; Alloy 718 density used). **Fidelity D**: No dimension is public. The concept features (single-hump tortuous path, teardrop bypass holes, flat cantilever seal springs; GE14 10x10 basis) are stated in the concept table (S2); the envelope is a typical BWR lower tie plate inside a ~134.5 mm channel (S3), and every size is an estimate.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`novatech-am-bwr-lower-tie-plate-prototypes.step`](novatech-am-bwr-lower-tie-plate-prototypes.step), [`novatech-am-bwr-lower-tie-plate-prototypes.stl`](novatech-am-bwr-lower-tie-plate-prototypes.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -69,7 +69,7 @@ Built bottom-up: a round nose piece, a lofted round-to-square transition, a squa
 
 ## Model and FT-1
 
-- Bounding box 137.4 × 137.4 × 200.0 mm, volume 474.2 cm³ (3883.5 g in Alloy 718 (Concept E also printed in stainless steel) by handbook density; 1266.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 137.4 × 137.4 × 200.0 mm, volume 474.2 cm³ (3883.5 g in not stated for Concept A (Concept E: one Alloy 718 and one stainless steel unit, S2; Alloy 718 density used) by handbook density; 1266.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0801 (up axis x, height 137.4 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.109 (up axis x, height 137.4 mm)

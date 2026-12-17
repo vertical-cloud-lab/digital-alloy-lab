@@ -61,8 +61,9 @@ grid = grid.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints(gts).circle(g
 grid = grid.union(cq.Workplane("XY").pushPoints(gts).circle(gro).circle(gri).extrude(H))
 # conical mesh filters on top of the flow cells (the nodes between four rods), one slotted cone copied to each node
 rc, hc, tc = v('cone_r'), v('cone_h'), v('cone_t')
-cone = cq.Workplane("XY").add(cq.Solid.makeCone(rc, 0.0, hc)).cut(
-    cq.Workplane("XY").add(cq.Solid.makeCone(rc - tc, 0.0, hc - tc * 1.6, pnt=cq.Vector(0, 0, -0.01))))
+# blunt tip (0.8 mm top radius, closed by a 0.4 mm cap) so the mesh has no degenerate apex
+cone = cq.Workplane("XY").add(cq.Solid.makeCone(rc, 0.8, hc)).cut(
+    cq.Workplane("XY").add(cq.Solid.makeCone(rc - tc, 0.8 - tc, hc - tc, pnt=cq.Vector(0, 0, -0.01))))
 for ang in (0, 90):
     cone = cone.cut(cq.Workplane("XY").workplane(offset=1.5).rect(2 * rc + 2, v('slot_w')).extrude(hc - 3.5)
                     .rotate((0, 0, 0), (0, 0, 1), ang + 45))

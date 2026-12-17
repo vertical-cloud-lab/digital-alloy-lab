@@ -49,7 +49,7 @@ d = {
     'seal_gap': Dim(1.5, 'est.: spring stands off the wall so it bears on the channel (132 + 2 x 2.7 = 137.4 mm > 134.5 mm channel)', '+-0.5', note='spring stand-off'),
 }
 v = lambda k: float(d[k].value)
-refpart.DENSITY.setdefault('Alloy 718 (Concept E also printed in stainless steel)', 8.19)
+refpart.DENSITY.setdefault('not stated for Concept A (Concept E: one Alloy 718 and one stainless steel unit, S2; Alloy 718 density used)', 8.19)
 
 # ---- geometry: nose at the bottom (z = 0), round-to-square transition, filter box, grid plate on top ----
 W, Htot, wl = v('lower_tie_plate_width'), v('overall_height_incl_nose_piece'), v('wall')
@@ -117,7 +117,7 @@ part = Part(
     slug='novatech-am-bwr-lower-tie-plate-prototypes', sources=S, dims=d,
     name='Monolithic AM BWR lower tie plate (nose piece, tie plate with debris filter, channel seal), Concept A on the GE14 10x10 basis (NovaTech)',
     catalog_id='novatech-am-bwr-lower-tie-plate-prototypes',
-    material='Alloy 718 (Concept E also printed in stainless steel)',
+    material='not stated for Concept A (Concept E: one Alloy 718 and one stainless steel unit, S2; Alloy 718 density used)',
     process='AM (process not stated; LPBF likely, est.) [S2]',
     grade='D',
     grade_reason='No dimension is public. The concept features (single-hump tortuous path, teardrop bypass holes, flat cantilever seal springs; GE14 10x10 basis) are stated in the concept table (S2); the envelope is a typical BWR lower tie plate inside a ~134.5 mm channel (S3), and every size is an estimate.',

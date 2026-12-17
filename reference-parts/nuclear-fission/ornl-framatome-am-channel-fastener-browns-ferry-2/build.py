@@ -115,7 +115,7 @@ part = Part(
     role='Bolts the fuel channel to the upper tie plate of a BWR fuel assembly and carries the leaf spring that sets the assembly against its neighbors in the core cell (S3).',
     method='Drawn from the Framatome photo (S4, CC BY; not committed): a front block that carries the bolt along the length of the part, a flat base strip with a raised wedge-shaped ridge under the leaf spring, two triangular wings that flare down at the back, and a short lip under the bolt head. Proportions are scaled from the bolt head, estimated at 13 mm across. Only the printed bracket is modeled; the spring, bolt and locking cup are conventional parts.',
     section_suggestion='the whole part fits FT-1 only at reduced scale; a full-size front block with the bolt bore (22 x 26 x 24 mm) fits D40 standing on its base',
-    print_note='The bracket is about 81 x 35 x 30 mm: it fits T3 lying on its side at about 0.37 scale, or full size as a front-block section on D40. Print it standing on the flat base as Framatome did (built on a base plate, S9); the bolt bore then needs to be printed as a horizontal hole (drop-shaped or machined afterwards, as the real part was, S6).',
+    print_note='The bracket is about 81 x 35 x 30 mm: it fits T3 lying on its side at about 0.37 scale, or full size as a front-block section on D40. Print it standing on the flat base; the bolt bore is then a horizontal hole, best printed drop-shaped or undersize and machined afterwards (the real part was built up from a solid base plate, then machined and heat treated, S6, S9).',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

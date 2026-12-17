@@ -4,12 +4,14 @@ thimble-plugging device (TPD) seated in the top nozzle, with the fuel rods, guid
 ghosted.
 
 Writes `fuel_assembly_context.png`: a schematic full-length elevation (where the two windows are), the lower end
-and the upper end, each 3D panel orthographic with a scale bar.
+and the upper end, each 3D panel orthographic with a scale bar. With `--gif` it writes
+`fuel_assembly_turntable.gif` instead: the two 3D windows turning together, one full turn.
 
 Needs the two parts' STL files, which are git-ignored: run their build.py first (or `python3 _lib/runbuild.py
 nuclear-fission/<slug>` from reference-parts/). Run with the CadQuery environment on a virtual display:
 
-    DISPLAY=:97 python build_context.py
+    DISPLAY=:97 python build_context.py          # the still
+    DISPLAY=:97 python build_context.py --gif    # the turntable animation
 
 Every length below is either from a public source or marked est. (see README.md next to this file):
 - BEAVRS benchmark specification (MIT CRPG, MIT license; https://github.com/mit-crpg/BEAVRS): pin pitch, guide tube
@@ -214,7 +216,13 @@ def nice(x):
     return max([c for c in cands if c <= x] or [cands[0]])
 
 
-def main():
+BLUE, ORANGE = (0.25, 0.47, 0.85), (0.93, 0.52, 0.16)
+ROD, TUBE, GRID, NOZ = (0.55, 0.57, 0.60), (0.30, 0.55, 0.35), (0.45, 0.45, 0.52), (0.50, 0.50, 0.56)
+VIEW = (1.0, -1.25, 0.55)
+
+
+def scene():
+    """The two 3D windows as lists of (trimesh, rgb, opacity), plus the axial numbers the elevation needs."""
     global AMBN_TOP
     for p in (AMBN, TPD):
         if not p.exists():
@@ -226,9 +234,6 @@ def main():
     tn0, tn1 = zrod(TOP_NOZZLE_CM[0]), zrod(TOP_NOZZLE_CM[1])
     # the TPD's base plate (its z = 0) rests on the top-nozzle adapter plate
     tpd.apply_translation((0, 0, tn0 + TN_ADAPTER_T))
-
-    BLUE, ORANGE = (0.25, 0.47, 0.85), (0.93, 0.52, 0.16)
-    ROD, TUBE, GRID, NOZ = (0.55, 0.57, 0.60), (0.30, 0.55, 0.35), (0.45, 0.45, 0.52), (0.50, 0.50, 0.56)
     rod0 = AMBN_TOP + NOZZLE_GAP
 
     # lower end: AMBN, rod bottoms, guide thimbles and grid 1, cut at z_lo_top
@@ -248,9 +253,16 @@ def main():
         (grid(zrod(GRIDS_CM[7][0]), zrod(GRIDS_CM[7][1])), GRID, 0.08),
         (top_nozzle(tn0, tn1), NOZ, 0.16),
     ]
-    view = (1.0, -1.25, 0.55)
-    img_lo, mpp_lo = render(lower, view)
-    img_up, mpp_up = render(upper, view)
+    return dict(lower=lower, upper=upper, tpd=tpd, tn0=tn0, tn1=tn1, rod0=rod0, z_lo_top=z_lo_top,
+                z_up_bot=z_up_bot)
+
+
+def main():
+    sc = scene()
+    lower, upper, tpd = sc["lower"], sc["upper"], sc["tpd"]
+    tn0, tn1, rod0, z_lo_top, z_up_bot = sc["tn0"], sc["tn1"], sc["rod0"], sc["z_lo_top"], sc["z_up_bot"]
+    img_lo, mpp_lo = render(lower, VIEW)
+    img_up, mpp_up = render(upper, VIEW)
 
     import matplotlib
     matplotlib.use("Agg")
@@ -307,5 +319,54 @@ def main():
     print("wrote", out)
 
 
+def animate(n=24, panel=(500, 540), ms=140):
+    """Turntable GIF: both windows turning together about the assembly axis, one frame every 360/n degrees.
+    Same scene, colors and ghosting as the still; the camera's parallel scale is fixed by the scene's bounding
+    box, so the scale bar holds for every frame."""
+    from PIL import Image, ImageDraw, ImageFont
+    import matplotlib
+    sc = scene()
+    font_dir = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
+    f_title = ImageFont.truetype(str(font_dir / "DejaVuSans.ttf"), 17)
+    f_small = ImageFont.truetype(str(font_dir / "DejaVuSans.ttf"), 13)
+    W, H = panel
+    head, foot = 56, 46
+    frames = []
+    v0 = np.array(VIEW, float)
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        view = (v0[0] * math.cos(a) - v0[1] * math.sin(a), v0[0] * math.sin(a) + v0[1] * math.cos(a), v0[2])
+        canvas = Image.new("RGB", (2 * W, H + head + foot), "white")
+        d = ImageDraw.Draw(canvas)
+        for j, (key, title) in enumerate((("lower", "Lower end: printed bottom nozzle (AMBN)"),
+                                          ("upper", "Upper end: printed thimble-plugging device"))):
+            img, mpp = render(sc[key], view, size=panel)
+            canvas.paste(Image.fromarray(np.ascontiguousarray(img)), (j * W, head))
+            d.text((j * W + W / 2, head - 6), title, fill=(51, 51, 51), font=f_small, anchor="md")
+            L = nice(W * mpp * 0.25)
+            px = L / mpp
+            y0 = head + H - 22
+            d.line([(j * W + 24, y0), (j * W + 24 + px, y0)], fill=(34, 34, 34), width=3)
+            d.text((j * W + 24 + px / 2, y0 - 5), f"{L:g} mm", fill=(34, 34, 34), font=f_small, anchor="md")
+        d.text((W, 8), "Printed parts in a Westinghouse 17x17 PWR fuel assembly (everything else ghosted)",
+               fill=(17, 17, 17), font=f_title, anchor="ma")
+        x = 24
+        for col, op, lab in ((BLUE, 1.0, "AM bottom nozzle (grade C)"), (ORANGE, 1.0, "AM thimble-plugging device (grade C)"),
+                             (ROD, 0.45, "fuel rods"), (TUBE, 1.0, "guide thimbles"), (GRID, 0.55, "grids, top nozzle")):
+            rgb = tuple(int(255 * (op * c + (1 - op))) for c in col)
+            yb = H + head + 16
+            d.rectangle([x, yb, x + 14, yb + 14], fill=rgb)
+            d.text((x + 20, yb + 7), lab, fill=(51, 51, 51), font=f_small, anchor="lm")
+            x += 28 + d.textlength(lab, font=f_small)
+        frames.append(canvas.quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
+        print(f"frame {k + 1}/{n}", flush=True)
+    out = HERE / "fuel_assembly_turntable.gif"
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=ms, loop=0, optimize=True)
+    print("wrote", out, f"{out.stat().st_size / 1e6:.2f} MB")
+
+
 if __name__ == "__main__":
-    main()
+    if "--gif" in sys.argv:
+        animate()
+    else:
+        main()

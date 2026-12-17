@@ -2,7 +2,7 @@ slug: novatech-am-bwr-lower-tie-plate-prototypes
 part: Monolithic AM BWR lower tie plate (nose piece, tie plate with debris filter, channel seal), Concept A on the
   GE14 10x10 basis (NovaTech)
 catalog_id: novatech-am-bwr-lower-tie-plate-prototypes
-generated_utc: '2026-12-17T22:29:05Z'
+generated_utc: '2026-12-17T23:14:41Z'
 fidelity:
   grade: D
   reason: No dimension is public. The concept features (single-hump tortuous path, teardrop bypass holes, flat cantilever
@@ -11,7 +11,8 @@ fidelity:
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: AM (process not stated; LPBF likely, est.) [S2]
-material: Alloy 718 (Concept E also printed in stainless steel)
+material: 'not stated for Concept A (Concept E: one Alloy 718 and one stainless steel unit, S2; Alloy 718 density
+  used)'
 sources:
   S1:
     title: Additive Manufacturing of BWR Lower Tie Plates (AMM Technical Review Meeting webinar, Dec 17-18, 2019)

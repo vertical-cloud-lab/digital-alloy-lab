@@ -1,7 +1,7 @@
 slug: kepco-nf-am-debris-filtering-bottom-grid-16x16
 part: 3D-printed debris filtering bottom grid (DFBG), full-size 16x16 prototype, Alloy 718 (KEPCO Nuclear Fuel)
 catalog_id: kepco-nf-am-debris-filtering-bottom-grid-16x16
-generated_utc: '2026-12-17T22:25:23Z'
+generated_utc: '2026-12-17T23:13:14Z'
 fidelity:
   grade: D
   reason: 'Only the 16 x 16 array and the design ideas are stated (S1): diamond cells whose walls act as springs,
@@ -156,11 +156,11 @@ model:
   - 206.0
   - 206.0
   - 42.5
-  volume_mm3: 188281.1
+  volume_mm3: 191292.5
   valid_solid: true
-  mass_g_in_original_material: 1542.0
-  mass_g_in_AlSi10Mg: 502.7
-  stl_triangles: 253372
+  mass_g_in_original_material: 1566.7
+  mass_g_in_AlSi10Mg: 510.8
+  stl_triangles: 286572
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

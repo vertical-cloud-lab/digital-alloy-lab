@@ -251,7 +251,7 @@ def main():
         for pat, lab in ((r"US NRC", "US NRC"), (r"US DOE", "US DOE"), (r"STUK", "Finland STUK"),
                          (r"\bSSM\b", "Sweden SSM"), (r"ENSI", "Switzerland ENSI"), (r"SNSA|Sloven", "Slovenia SNSA"),
                          (r"SUJB", "Czech SUJB"), (r"NSSC|KINS", "Korea NSSC"), (r"NNSA", "China NNSA"),
-                         (r"Rostekhnadzor", "Russia Rostekhnadzor"), (r"CNSC", "Canada CNSC"), (r"\bASN", "France ASN"),
+                         (r"Rostekhnadzor", "Russia Rostekhnadzor"), (r"CNSC", "Canada CNSC"), (r"\bASN", "France ASN/ASNR"),
                          (r"SNRIU", "Ukraine SNRIU")):
             if re.search(pat, t):
                 return lab

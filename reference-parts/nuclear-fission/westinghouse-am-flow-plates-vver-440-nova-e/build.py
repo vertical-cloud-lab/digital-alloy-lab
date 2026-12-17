@@ -72,7 +72,7 @@ for i in range(6):
 body = body.union(cq.Workplane("XY").circle(v('hub_od') / 2).extrude(rh))
 body = body.cut(cq.Workplane("XY").workplane(offset=-1).circle(v('hub_bore') / 2).extrude(rh + 2))
 # pins standing on the six rim corners (printed in one piece with the plate, S4)
-r_pin = R_out - v('rim_w') / 2 / c30
+r_pin = R_out - v('pin_d') / 2 / c30 - 0.1  # pin as far out as the 120-degree rim corner allows
 pins = [(r_pin * math.cos(math.radians(60 * i)), r_pin * math.sin(math.radians(60 * i))) for i in range(6)]
 body = body.union(cq.Workplane("XY").workplane(offset=v('rim_h') - 0.5).pushPoints(pins).circle(v('pin_d') / 2).extrude(v('pin_h') + 0.5)
                   .faces(">Z").edges().chamfer(1.0))

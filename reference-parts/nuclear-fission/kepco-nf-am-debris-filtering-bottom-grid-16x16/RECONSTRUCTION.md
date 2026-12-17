@@ -62,7 +62,7 @@ The rods sit on a square lattice (16 x 16 at an estimated 12.85 mm pitch). The w
 
 ## Model and FT-1
 
-- Bounding box 206.0 × 206.0 × 42.5 mm, volume 188.3 cm³ (1542.0 g in Alloy 718 by handbook density; 502.7 g in AlSi10Mg), valid solid: True.
+- Bounding box 206.0 × 206.0 × 42.5 mm, volume 191.3 cm³ (1566.7 g in Alloy 718 by handbook density; 510.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.228x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.228 (up axis z, height 42.5 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.123 (up axis z, height 42.5 mm)

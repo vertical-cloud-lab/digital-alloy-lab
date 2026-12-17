@@ -85,4 +85,4 @@ Drawn from the Framatome photo (S4, CC BY; not committed): a front block that ca
 
 ## Printing it on FT-1
 
-The bracket is about 81 x 35 x 30 mm: it fits T3 lying on its side at about 0.37 scale, or full size as a front-block section on D40. Print it standing on the flat base as Framatome did (built on a base plate, S9); the bolt bore then needs to be printed as a horizontal hole (drop-shaped or machined afterwards, as the real part was, S6).
+The bracket is about 81 x 35 x 30 mm: it fits T3 lying on its side at about 0.37 scale, or full size as a front-block section on D40. Print it standing on the flat base; the bolt bore is then a horizontal hole, best printed drop-shaped or undersize and machined afterwards (the real part was built up from a solid base plate, then machined and heat treated, S6, S9).

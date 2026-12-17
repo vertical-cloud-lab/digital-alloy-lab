@@ -62,11 +62,11 @@ Rod rings are fixed by the stated 12.2 mm triangular pitch (S5) and the 126-rod 
 
 ## Model and FT-1
 
-- Bounding box 164.2 × 143.0 × 34.0 mm, volume 104.0 cm³ (827.1 g in 316L by handbook density; 277.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 162.8 × 141.0 × 34.0 mm, volume 104.0 cm³ (827.1 g in 316L by handbook density; 277.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.324x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.324 (up axis z, height 34.0 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.218 (up axis z, height 34.0 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.127 (up axis z, height 34.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.22 (up axis z, height 34.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.128 (up axis z, height 34.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: a full-size 60-degree sector from the hub to one corner pin (about 82 x 47 x 34 mm), cut to 11 mm tall for T3; or the corner with its pin and two rib ends on D40
 
