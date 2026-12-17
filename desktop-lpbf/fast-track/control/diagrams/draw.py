@@ -200,7 +200,7 @@ def single_line():
     ax.text(0.3, 1.2, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V: a 15 A "
             "receptacle or a 20 A circuit; Q1 15 A), C if water-cooled; PE bonding of the box, stages and laser (powder: "
             "<= 0.1 ohm, PR 266).\n[UPS]: on the controls' UPS (install/ups.md). Inrush coordination, earth leakage "
-            "(about 2.4 mA on B) and available fault current (2.2 kA at most, estimate): install/power.md; the laser's "
+            "(about 2.4 mA on B, 2.9 mA with the UPS) and available fault current (2.2 kA at most, estimate): install/power.md; the laser's "
             "inrush is not published.", fontsize=7.5, color=GREY, va="bottom")
     return fig
 
