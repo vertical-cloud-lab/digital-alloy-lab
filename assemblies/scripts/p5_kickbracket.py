@@ -113,7 +113,7 @@ def build():
 
 
 SHOTS = {
-    "exploded": dict(az=-120, el=24, fill=0.92, lens=40),
+    "exploded": dict(az=-120, el=24, fill=0.92, lens=40, ghost=["kick_panels"]),
     "assembly": dict(az0=-140, az1=-110, el0=22, el1=30, lens0=35, lens1=60, end_fill=0.5,
                      ghost_final=["fuselage", "canopy", "consoles", "panel", "seat", "kick_panels", "pedals", "tub"],
                      ghost_on_arrive=["canopy", "fuselage", "tub", "kick_panels"], end_az=-100, end_el=35),

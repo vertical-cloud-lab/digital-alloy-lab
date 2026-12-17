@@ -114,7 +114,7 @@ def build():
 
 
 SHOTS = {
-    "exploded": dict(az=-118, el=18, fill=0.92, lens=40),
+    "exploded": dict(az=-118, el=18, fill=0.92, lens=40, ghost=["side_outboard"]),
     "assembly": dict(az0=-120, az1=-95, el0=18, el1=24, lens0=35, lens1=60, end_fill=0.45,
                      ghost_final=["wing", "fairings", "side_outboard", "nacelle", "mounts", "side_inboard", "pylon_box"],
                      ghost_on_arrive=["fairings", "wing"], always_ghost=["side_outboard"], end_az=-105, end_el=32),

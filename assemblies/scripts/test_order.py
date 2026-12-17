@@ -55,8 +55,9 @@ def read_matrix(ref):
     try:
         txt = subprocess.run(["git", "show", f"{ref}:qualification/test_matrix.csv"], check=True,
                              capture_output=True, text=True, cwd=HERE).stdout
-        sha = subprocess.run(["git", "rev-parse", "--short", ref], check=True, capture_output=True, text=True,
-                             cwd=HERE).stdout.strip()
+        # the commit that last changed the matrix, not the branch tip
+        sha = subprocess.run(["git", "log", "-1", "--format=%h", ref, "--", ":/qualification/test_matrix.csv"],
+                             check=True, capture_output=True, text=True, cwd=HERE).stdout.strip()
         return list(csv.DictReader(io.StringIO(txt))), sha
     except subprocess.CalledProcessError:
         return None, None

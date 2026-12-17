@@ -34,7 +34,11 @@ def parse():
     p.add_argument("--measure", action="store_true")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--save-blend", action="store_true")
+    p.add_argument("--anchor-only", action="store_true", help="exploded shot: only the anchor-alone inset")
     return p.parse_args(argv)
+
+
+LABEL_ROOM = 0.70
 
 
 def fit(asm, comps=None, exploded=0.0):
@@ -83,6 +87,11 @@ def visible_comps(asm, hidden):
 def shot_exploded(mod, asm, args):
     spec = mod.SHOTS["exploded"]
     comps = visible_comps(asm, spec.get("hide", []))
+    # components that would hide the anchor in the exploded layout are ghosted, and the anchor gets its rim
+    for c in comps:
+        if c.name in spec.get("ghost", []):
+            lib.key_prop(c.objects(), "ghost", 1.0, 1)
+    lib.key_prop(asm.anchor_objects(), "hl", 0.6, 1)
     lib.world()
     center, radius = fit(asm, comps, exploded=0.0)
     lib.studio_lights(center, radius * 1.1)
@@ -90,7 +99,9 @@ def shot_exploded(mod, asm, args):
     center = center + Vector(spec.get("target_offset", (0, 0, 0)))
     cam, tgt = lib.camera(spec.get("lens", 50))
     pts = lib.bbox_points([o for c in comps for o in c.objects()])
-    d = lib.fit_dist(pts, center, spec["az"], spec["el"], spec.get("lens", 50), fill=spec.get("fill", 0.85))
+    # LABEL_ROOM leaves side margins for the label columns that compose.py draws
+    d = lib.fit_dist(pts, center, spec["az"], spec["el"], spec.get("lens", 50),
+                     fill=spec.get("fill", 0.85), fill_x=LABEL_ROOM)
     lib.cam_key(cam, tgt, 1, lib.orbit_point(center, d, spec["az"], spec["el"]), center, spec.get("lens", 50))
     lib.render_settings(args.quality or "still")
     bpy.context.scene.frame_set(1)
@@ -101,8 +112,40 @@ def shot_exploded(mod, asm, args):
         labels.append(dict(name=c.name, label=c.label, role=c.role, grade=c.grade, x=x, y=y, depth=z))
     json.dump(labels, open(os.path.join(args.out, "labels.json"), "w"), indent=1)
     if not args.no_render:
-        bpy.context.scene.render.filepath = os.path.join(args.out, "exploded.png")
-        bpy.ops.render.render(write_still=True)
+        if not args.anchor_only:
+            bpy.context.scene.render.filepath = os.path.join(args.out, "exploded.png")
+            bpy.ops.render.render(write_still=True)
+        render_anchor_alone(asm, spec, cam, tgt, os.path.join(args.out, "anchor.png"))
+
+
+def render_anchor_alone(asm, spec, cam, tgt, path):
+    """The anchor by itself from the same side, for the detail inset beside the exploded still (the printed
+    parts are 2 to 25 cm across, so in a scene several meters wide they are only a few pixels)."""
+    sc = bpy.context.scene
+    anchor = set(asm.anchor_objects())
+    for o in bpy.data.objects:
+        if o.type not in ("CAMERA", "LIGHT") and o not in anchor:
+            o.hide_render = True
+    for o in anchor:
+        o["hl"] = 0.0
+    pts = lib.bbox_points(list(anchor))
+    mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    c = (mn + mx) / 2
+    dims = sorted((round(v * 1000) for v in (mx - mn)), reverse=True)
+    json.dump(dict(dims_mm=dims), open(os.path.splitext(path)[0] + ".json", "w"))
+    az, el = spec.get("anchor_az", spec["az"]), spec.get("anchor_el", max(spec["el"], 20))
+    d = lib.fit_dist(pts, c, az, el, 60, fill=0.95)
+    lib.cam_key(cam, tgt, 1, lib.orbit_point(c, d, az, el), c, 60)
+    # lights scaled to the part, not the scene
+    for o in bpy.data.objects:
+        if o.type == "LIGHT":
+            o.hide_render = True
+    lib.studio_lights(c, (mx - mn).length / 2 * 1.1, key=0.6)
+    sc.frame_set(1)
+    sc.render.resolution_x, sc.render.resolution_y = 800, 450
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
 
 
 def shot_assembly(mod, asm, args):
@@ -194,6 +237,45 @@ def shot_assembly(mod, asm, args):
             bpy.ops.render.render(write_still=True)
 
 
+def shot_export(mod, asm, args):
+    """Assembled scene as GLB for the mesh bundle: uncut (section cutters off), modifiers applied, one node per
+    component with its label, role and grade in the node's extras."""
+    asm.set_exploded(0.0)
+    bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        for m in getattr(o, "modifiers", []):
+            if m.type == "BOOLEAN":
+                m.show_viewport = m.show_render = False
+    bpy.ops.object.select_all(action="DESELECT")
+    keep = []
+    for c in asm.comps:
+        c.root["component"] = c.name
+        c.root["label"] = c.label
+        c.root["role"] = c.role
+        c.root["grade"] = c.grade
+        c.root.select_set(True)
+        for o in c.objects():
+            if o.get("is_cutter"):
+                continue
+            o.hide_set(False)
+            o.select_set(True)
+            keep.append(o)
+    for o in bpy.data.objects:
+        if o.name.startswith("ASM_ROOT"):
+            o.select_set(True)
+    path = os.path.join(args.out, f"{mod.PART_ID}-assembled.glb")
+    try:
+        bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
+                                  export_extras=True, export_cameras=False, export_lights=False,
+                                  export_animations=False, export_materials="EXPORT")
+    except Exception as e:  # custom ghost/highlight shaders: fall back to plain materials
+        print("gltf materials failed:", e)
+        bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_apply=True,
+                                  export_extras=True, export_cameras=False, export_lights=False,
+                                  export_animations=False, export_materials="PLACEHOLDER")
+    print("EXPORTED", path, len(keep), "objects")
+
+
 def main():
     args = parse()
     os.makedirs(args.out, exist_ok=True)
@@ -206,6 +288,8 @@ def main():
         shot_exploded(mod, asm, args)
     elif args.shot == "assembly":
         shot_assembly(mod, asm, args)
+    elif args.shot == "export":
+        shot_export(mod, asm, args)
     if args.save_blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(args.out, f"{mod.PART_ID}-{args.shot}.blend"))
 

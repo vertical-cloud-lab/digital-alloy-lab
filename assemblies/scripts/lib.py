@@ -657,8 +657,9 @@ def frame_dist(radius, lens, aspect=16 / 9, fill=0.8):
     return radius / (math.tan(half) * fill)
 
 
-def fit_dist(points, center, az, el, lens, fill=0.85, aspect=16 / 9):
-    """Camera distance (orbit at az/el around ``center``) at which every point fits inside ``fill`` of the frame."""
+def fit_dist(points, center, az, el, lens, fill=0.85, aspect=16 / 9, fill_x=1.0):
+    """Camera distance (orbit at az/el around ``center``) at which every point fits inside ``fill`` of the frame
+    (``fill * fill_x`` across)."""
     c = Vector(center)
     fwd = (c - orbit_point(c, 1.0, az, el)).normalized()
     right = fwd.cross(Vector((0, 0, 1))).normalized()
@@ -673,7 +674,7 @@ def fit_dist(points, center, az, el, lens, fill=0.85, aspect=16 / 9):
         for p in points:
             v = Vector(p) - cam
             z = v.dot(fwd)
-            if z <= 1e-6 or abs(v.dot(right) / z) > tx * fill or abs(v.dot(up) / z) > ty * fill:
+            if z <= 1e-6 or abs(v.dot(right) / z) > tx * fill * fill_x or abs(v.dot(up) / z) > ty * fill:
                 ok = False
                 break
         if ok:

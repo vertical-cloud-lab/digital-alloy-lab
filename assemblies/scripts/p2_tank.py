@@ -71,9 +71,14 @@ def build():
     }
     order = {"panel_inboard": 2, "panel_bottom": 3, "panel_plus_y": 4, "panel_outboard": 9, "panel_minus_y": 10,
              "panel_top": 11}
+    names = {"panel_inboard": "Bus panel on the ring side (Al honeycomb)",
+             "panel_outboard": "Outboard bus panel (Al honeycomb)",
+             "panel_minus_y": "Side bus panel, -Y (Al honeycomb)",
+             "panel_plus_y": "Side bus panel, +Y, with stowed array",
+             "panel_top": "Top panel with solar cells",
+             "panel_bottom": "Bottom panel (thruster mounts)"}
     for nm, (size, loc, ex) in panels.items():
-        c = a.comp(nm, "Bus panel (Al honeycomb)" if nm != "panel_top" else "Top panel with solar cells",
-                   role="occluder", explode=ex, order=order[nm], grade="D")
+        c = a.comp(nm, names[nm], role="occluder", explode=ex, order=order[nm], grade="D")
         lib.box(nm, size, M("honeycomb"), loc=loc, parent=c.root, bevel=0.003)
         if nm == "panel_top":
             lib.box("top_cells", (BUS_L * 0.9, BUS_W * 0.9, 0.004), M("solar"), loc=(loc[0], 0, loc[2] + t / 2 + 0.002),

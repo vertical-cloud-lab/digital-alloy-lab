@@ -232,43 +232,80 @@ def draw_chart(img, kind, pid, p):
 
 # ------------------------------------------------------------------------------------------------ stills
 
+def wrap_px(d, text, ff, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=ff) > maxw:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = t
+    lines.append(cur)
+    return lines
+
+
+def inset(base, d, path, box, caption, outline):
+    x, y, w, h = box
+    if not os.path.exists(path):
+        return
+    ins = fit_image(path, w, h)
+    d.rectangle((x - 3, y - 3, x + w + 2, y + h + 2), outline=outline, width=3)
+    base.paste(ins, (x, y))
+    tw = d.textlength(caption, font=font(13))
+    d.rectangle((x - 3, y - 24, x + max(w + 2, tw + 8), y - 4), fill=(12, 14, 18))
+    d.text((x + 2, y - 22), caption, font=font(13), fill=(225, 228, 232))
+
+
 def labeled_still(key):
+    """Exploded still with labeled components and two insets: the printed part alone (it is a few pixels across
+    in the full scene) and the part in place at the end of the assembly shot."""
     m = META[key]
-    base = Image.open(os.path.join(OUT, key, "exploded", "exploded.png")).convert("RGB").resize((W, H), Image.LANCZOS)
-    labels = json.load(open(os.path.join(OUT, key, "exploded", "labels.json")))
+    exp = os.path.join(OUT, key, "exploded")
+    base = Image.open(os.path.join(exp, "exploded.png")).convert("RGB").resize((W, H), Image.LANCZOS)
+    labels = json.load(open(os.path.join(exp, "labels.json")))
     d = ImageDraw.Draw(base)
-    left = sorted([l for l in labels if l["x"] < 0.5], key=lambda l: l["y"])
-    right = sorted([l for l in labels if l["x"] >= 0.5], key=lambda l: l["y"])
-    f = font(15)
-    fb = font(16, True)
-    for side, items in (("l", left), ("r", right)):
+    f = font(14)
+    fb = font(15, True)
+    maxw = 236
+    top, bot = 66, 500
+    placed = []
+    for side in ("l", "r"):
+        items = sorted([l for l in labels if (l["x"] < 0.5) == (side == "l")], key=lambda l: l["y"])
         n = len(items)
-        top, bot = 110, H - 120
         for k, l in enumerate(items):
-            ty = top + (bot - top) * (k + 0.5) / max(n, 1)
-            px, py = l["x"] * W, l["y"] * H
-            txt = f"{l['label']}  [{l['grade']}]"
             ff = fb if l["role"] == "anchor" else f
-            tw = d.textlength(txt, font=ff)
+            lines = wrap_px(d, f"{l['label']}  [{l['grade']}]", ff, maxw)
+            tw = max(d.textlength(t, font=ff) for t in lines)
+            th = 18 * len(lines)
+            ty = top + (bot - top) * (k + 0.5) / max(n, 1) - th / 2
             tx = 16 if side == "l" else W - tw - 16
-            col = ORANGE if l["role"] == "anchor" else (225, 228, 232)
-            d.rectangle((tx - 5, ty - 11, tx + tw + 5, ty + 11), fill=(12, 14, 18))
-            d.text((tx, ty - 9), txt, font=ff, fill=col)
+            px, py = l["x"] * W, l["y"] * H
             ex = tx + tw + 6 if side == "l" else tx - 6
-            d.line((ex, ty, px, py), fill=col, width=2 if l["role"] == "anchor" else 1)
-            d.ellipse((px - 3, py - 3, px + 3, py + 3), fill=col)
-    inset_src = os.path.join(OUT, key, "assembly", "f0120.png")
-    if os.path.exists(inset_src):
-        ins = Image.open(inset_src).convert("RGB").resize((352, 198), Image.LANCZOS)
-        x, y = W - 352 - 20, H - 198 - 46
-        d.rectangle((x - 3, y - 3, x + 352 + 2, y + 198 + 2), outline=ORANGE, width=3)
-        base.paste(ins, (x, y))
-        d.text((x, y + 200), "anchor in place (end of the assembly shot)", font=font(13), fill=(225, 228, 232))
+            placed.append((l, lines, ff, tx, ty, tw, th, ex, px, py))
+    for l, lines, ff, tx, ty, tw, th, ex, px, py in placed:     # leaders under the boxes
+        col = ORANGE if l["role"] == "anchor" else (225, 228, 232)
+        d.line((ex, ty + th / 2, px, py), fill=col, width=2 if l["role"] == "anchor" else 1)
+    for l, lines, ff, tx, ty, tw, th, ex, px, py in placed:
+        col = ORANGE if l["role"] == "anchor" else (225, 228, 232)
+        d.rectangle((tx - 5, ty - 2, tx + tw + 5, ty + th + 2), fill=(12, 14, 18))
+        for j, t in enumerate(lines):
+            d.text((tx, ty + 18 * j), t, font=ff, fill=col)
+        r = 4 if l["role"] == "anchor" else 3
+        d.ellipse((px - r, py - r, px + r, py + r), fill=col, outline=(12, 14, 18))
+    iw, ih = 256, 144
+    cap = "The printed part alone, enlarged"
+    aj = os.path.join(exp, "anchor.json")
+    if os.path.exists(aj):
+        cap += " ({} x {} x {} mm)".format(*json.load(open(aj))["dims_mm"])
+    inset(base, d, os.path.join(exp, "anchor.png"), (16, H - 36 - ih, iw, ih), cap, ORANGE)
+    inset(base, d, os.path.join(OUT, key, "assembly", "f0120.png"), (W - 16 - iw, H - 36 - ih, iw, ih),
+          "In place: end of the assembly shot", ORANGE)
     title = f"{m['id']}: {m['name']} ({m['mat']}; grade {m['grade']})"
     d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
     d.text((16, 12), title, font=font(19, True), fill=(240, 242, 245))
     foot = ("Exploded view. Grades: A maker's CAD, B dimensioned or stated, C scaled from photos, D envelope or "
-            "plausible. Draft render, Blender Cycles.")
+            "plausible. Blender Cycles.")
     d.rectangle((0, H - 30, W, H), fill=(12, 14, 18))
     d.text((16, H - 24), foot, font=font(13), fill=(190, 196, 205))
     return base
@@ -294,17 +331,23 @@ def evidence_panel(key):
     n = len(files)
     cols = 2 if n > 1 else 1
     rws = (n + cols - 1) // cols
-    cw, ch = (W - 40 - 20 * (cols - 1)) // cols, (H - 46 - 90 - 30 * rws) // rws
+    # the bottom 110 px stay free for the linked-only line and the burned-in captions
+    cw, ch = (W - 40 - 20 * (cols - 1)) // cols, (H - 46 - 14 - 110 - 50 * rws) // rws
     for k, fname in enumerate(files):
         c, r = k % cols, k // cols
-        x, y = 20 + c * (cw + 20), 60 + r * (ch + 38)
+        x, y = 20 + c * (cw + 20), 56 + r * (ch + 50)
         img.paste(fit_image(os.path.join(EVD, fname), cw, ch), (x, y))
         row = cr.get(fname, {})
         cap = f"{row.get('shows', '')}. {row.get('credit', '')}, {row.get('license', '')}."
-        for j, ln in enumerate(textwrap.wrap(cap, width=int(cw / 7.2))[:2]):
+        lines = wrap_px(d, cap, font(12), cw)
+        if len(lines) > 3:
+            lines = lines[:2] + [" ".join(lines[2:])]
+            while d.textlength(lines[2], font=font(12)) > cw and len(lines[2]) > 4:
+                lines[2] = lines[2][:-5].rstrip() + "..."
+        for j, ln in enumerate(lines):
             d.text((x, y + ch + 3 + 15 * j), ln, font=font(12), fill=(200, 205, 212))
     linked = [r for r in rows if r["part_id"] == META[key]["id"] and r["file"] == "(not shown)"]
-    yy = H - 40
+    yy = H - 112
     for r in linked[:1]:
         d.text((20, yy), f"Linked, not shown: {r['shows']} ({r['credit']}; {r['license']}).", font=font(13),
                fill=(255, 190, 120))
@@ -387,8 +430,8 @@ class Cut:
         with open(srt, "w") as fh:
             for k, (s, e, c) in enumerate(self.caps, 1):
                 fh.write(f"{k}\n{ts(s)} --> {ts(e)}\n{c}\n\n")
-        style = ("FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00FFFFFF,BackColour=&HA0000000,BorderStyle=4,"
-                 "Outline=0,Shadow=0,MarginV=22")
+        style = ("FontName=DejaVu Sans,FontSize=10,PrimaryColour=&H00FFFFFF,BackColour=&HA0000000,BorderStyle=4,"
+                 "Outline=0,Shadow=0,MarginV=16")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i",
                         os.path.join(self.dir, "%05d.jpg"), "-i", wav, "-vf",
                         f"fps=24,subtitles={srt}:force_style='{style}'", "-c:v", "libx264", "-preset", "medium",
@@ -402,7 +445,7 @@ def ts(s):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def caption_chunks(text, n=78):
+def caption_chunks(text, n=54):
     words, out, cur = text.split(), [], ""
     for w_ in words:
         if len(cur) + len(w_) + 1 > n and cur:
@@ -528,3 +571,8 @@ if __name__ == "__main__":
         cmd_part(sys.argv[2])
     elif c == "full":
         cmd_full()
+    elif c == "evidence":
+        os.makedirs(os.path.join(OUT, "stills"), exist_ok=True)
+        for key in ORDER:
+            evidence_panel(key).save(os.path.join(OUT, "stills", f"{META[key]['id']}-evidence.jpg"), quality=85)
+            print("evidence", key)
