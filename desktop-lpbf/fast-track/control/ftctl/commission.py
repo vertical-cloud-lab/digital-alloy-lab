@@ -174,23 +174,6 @@ def dose_spread_test(sup, weigh: Callable[[int], float], cycles: int = 20, cv_li
     return res
 
 
-def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
-                     operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
-    """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
-    operate(device, open) is the operator (or the simulation)."""
-    sup.m.laser.emission(False)
-    sup.armed = False                    # the chain is about to open on purpose
-    out = []
-    for dev in devices:
-        sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
-        operate(dev, True)
-        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
-        operate(dev, False)
-        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
-        out.append(dict(device=dev, opened_chain=dropped))
-    return out
-
-
 # =====================================================================================================================
 # Pass marks for chapter 6's gaps (issue 489). The procedures, the marks and their bases are in
 # desktop-lpbf/fast-track/commissioning/README.md; the numbers in [brackets] are its check numbers. Most of these score
@@ -1151,3 +1134,20 @@ def coupon_verdict(densities_g_cm3: Dict[str, float], section_porosity: Optional
         next_set = better[0] if better else None
     return dict(relative_density={k: round(r, 4) for k, r in rel.items()}, archimedes_ok=arch_ok, section_ok=sec_ok,
                 set_ok=by_set, judged=judged, next_set=next_set, cracks=cracks, completed=completed, passed=passed)
+
+
+def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
+                     operate: Optional[Callable[[str, bool], None]] = None, timeout: float = 120.0) -> List[dict]:
+    """Daily: with the laser off, each device alone opens the chain (SAFETY_OK drops), then the chain re-arms.
+    operate(device, open) is the operator (or the simulation)."""
+    sup.m.laser.emission(False)
+    sup.armed = False                    # the chain is about to open on purpose
+    out = []
+    for dev in devices:
+        sup.log.event("prompt", f"PROOF_{dev.upper()}", f"open the {dev} alone")
+        operate(dev, True)
+        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+        operate(dev, False)
+        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
+        out.append(dict(device=dev, opened_chain=dropped))
+    return out
