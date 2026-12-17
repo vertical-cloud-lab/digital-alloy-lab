@@ -13,26 +13,43 @@ manual). Stopping a zone writes SV = 0 C (no unconfirmed run/stop register is us
 
 Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator, the LEDs and the loop's
 blower (#426) on its own. Argon is left as it is: inert gas over hot powder is the safe state.
+
+Issue 490 (control/README.md §14): an 8-channel opto-isolated RS-485 Modbus input module at address 3 on the SOLOs'
+bus (io-list P-10) reads every safety contact's own monitor contact, K6's third NO (WATER_OK) and NC (K6_RELEASED),
+the pump contactor's aux (PUMP_ON) and the UPS's on-battery contact (ON_BATTERY); WATER_OK and LID_CLOSED moved there
+from GPIO 2 and 3, which now carry I2C1 for the room's SHT45 (hw/sht45.py, address 0x44). The chilled-water loop's
+SOLO is address 4 (its PV is loop_supply_C). The layer camera (the HQ camera on the CSI port, Picamera2) hands its
+frame to the PC binned and compressed (op 'capture'; RemoteCamera on the PC).
 """
 from __future__ import annotations
 
+import base64
 import json
 import math
+import pathlib
 import socket
 import socketserver
 import threading
 import time
-from typing import Callable, Dict, Optional
+import zlib
+from typing import Callable, Dict, List, Optional
 
-from .interfaces import ANALOG, INPUTS, OUTPUTS, TEMPS, HeaterZone, IoNode
+from .interfaces import ANALOG, INPUTS, OUTPUTS, TEMPS, Camera, HeaterZone, IoNode
 
 # BCM numbers. Outputs drive a ULN2803A into 24 V DIN-rail interface relays (active high); inputs come from an
 # opto-isolated 24 V input board whose outputs pull the pin low when the 24 V signal is present (active low).
 OUT_PINS = {"ARGON": 17, "ARGON_LOW": 27, "VENT": 22, "TRACE_SAMPLE": 23, "VIBRATOR": 24, "HEAT_EN": 25, "LEDS": 4,
             "BEACON": 18, "BLOWER": 6}   # #426: GPIO 6, the last free pin (the HATs use 8-13 and 26), a ninth MOS module
 IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 16, "LASER_READY": 19, "LIMIT_OK": 20,
-           "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7,   # GPIO 7 needs dtoverlay=spi0-1cs
+           "ROOM_O2_OK": 21, "K1_ON": 7,   # GPIO 7 needs dtoverlay=spi0-1cs
            "SIGN_LIT": 5}   # #412: the lit door sign's interlock relay (io-list S-17)
+# issue 490: WATER_OK and LID_CLOSED left GPIO 2 and 3 (now I2C1 for the SHT45) for the RS-485 input module (io-list
+# P-10), with the new monitor inputs: its inputs 1-8, Modbus discrete inputs 0-7 (function 2), address 3
+MODBUS_DI = {"ESTOP_OK": 0, "LID_CLOSED": 1, "TUBE_CLOSED": 2, "KEY_ON": 3, "WATER_OK": 4, "K6_RELEASED": 5,
+             "PUMP_ON": 6, "ON_BATTERY": 7}
+DI_ADDRESS = 3
+LOOP_SOLO_ADDRESS = 4
+_BUS = threading.Lock()     # the SOLOs and the input module share one RS-485 port
 TC_CHANNELS = {"window": 0, "beam_tube": 1, "box_air": 2, "stage": 3}      # MCC 134, type K
 MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0),  # MCC 128
                "h2o_fp_C": (5, -80.0, 20.0)}   # #426: the loop's dew-point transmitter, 4-20 mA = -80 to +20 C frost
@@ -68,7 +85,8 @@ class SoloPid(HeaterZone):
         self.sv = 0.0
 
     def pv(self) -> float:
-        raw = self.ins.read_register(self.PV, 0, functioncode=3, signed=False)
+        with _BUS:
+            raw = self.ins.read_register(self.PV, 0, functioncode=3, signed=False)
         if 0x8002 <= raw <= 0x8007:
             return float("nan")
         if raw >= 0x8000:
@@ -79,13 +97,79 @@ class SoloPid(HeaterZone):
         self.sv = celsius
 
     def run(self, on: bool) -> None:
-        self.ins.write_register(self.SV, int(round((self.sv if on else 0.0) * 10)), 0, functioncode=6)
+        with _BUS:
+            self.ins.write_register(self.SV, int(round((self.sv if on else 0.0) * 10)), 0, functioncode=6)
+
+
+class DiModule:
+    """The 8-channel opto-isolated RS-485 Modbus RTU input module (io-list P-10): read() -> 8 bools (True = 24 V on
+    the input, the contact closed). One request for all eight, at most every min_period_s."""
+
+    def __init__(self, port: str, address: int = DI_ADDRESS, instrument=None, min_period_s: float = 0.1):
+        if instrument is None:
+            import minimalmodbus
+            instrument = minimalmodbus.Instrument(port, address)
+            instrument.serial.baudrate = 9600
+            instrument.serial.timeout = 0.2
+        self.ins = instrument
+        self.min_period_s = min_period_s
+        self._t = -1e9
+        self._bits: List[bool] = [False] * 8
+
+    def read(self) -> List[bool]:
+        now = time.monotonic()
+        if now - self._t >= self.min_period_s:
+            with _BUS:
+                self._bits = [bool(b) for b in self.ins.read_bits(0, 8, functioncode=2)]
+            self._t = now
+        return self._bits
+
+
+class PiCamera:
+    """The layer camera (the HQ camera on the Pi 5's CSI port; Picamera2). grab() -> a gray uint8 frame binned by
+    `binning` (the mean of each binning x binning block), the frame the spread check reads (Config.spread.px_mm is the
+    binned pixel)."""
+
+    def __init__(self, size=(4056, 3040), binning: int = 6, cam=None):
+        if cam is None:
+            from picamera2 import Picamera2
+            cam = Picamera2()
+            cam.configure(cam.create_still_configuration(main={"size": tuple(size), "format": "RGB888"}))
+            cam.start()
+        self.cam = cam
+        self.binning = binning
+
+    def grab(self):
+        import numpy as np
+        a = np.asarray(self.cam.capture_array("main"), dtype=np.float32)
+        g = a[..., :3].mean(axis=2) if a.ndim == 3 else a          # the channels' mean: no B/G/R order to assume
+        b = max(1, int(self.binning))
+        h, w = (g.shape[0] // b) * b, (g.shape[1] // b) * b
+        g = g[:h, :w].reshape(h // b, b, w // b, b).mean(axis=(1, 3))
+        return np.clip(np.round(g), 0, 255).astype(np.uint8)
+
+
+def encode_frame(img) -> dict:
+    return dict(shape=list(img.shape), data=base64.b64encode(zlib.compress(img.tobytes(), 1)).decode("ascii"))
+
+
+def decode_frame(d: dict):
+    import numpy as np
+    return np.frombuffer(zlib.decompress(base64.b64decode(d["data"])), dtype=np.uint8).reshape(d["shape"])
 
 
 class PiIoNode(IoNode):
     def __init__(self, pin_factory=None, tc_reader: Optional[Callable[[int], float]] = None,
                  volt_reader: Optional[Callable[[int], float]] = None, zones: Optional[Dict[str, HeaterZone]] = None,
-                 watchdog_s: float = 5.0):
+                 watchdog_s: float = 5.0, di_reader: Optional[Callable[[], List[bool]]] = None,
+                 room_reader: Optional[Callable[[], tuple]] = None, loop_pv: Optional[Callable[[], float]] = None,
+                 camera: Optional[PiCamera] = None):
+        """Issue 490: di_reader (DiModule.read), room_reader (Sht45.read), loop_pv (the loop SOLO's pv) and camera are
+        optional: without them the monitor inputs read open with DI_OK False, and the room and the loop read NaN."""
+        self.di_reader = di_reader
+        self.room_reader = room_reader
+        self.loop_pv = loop_pv
+        self.camera = camera
         from gpiozero import DigitalInputDevice, OutputDevice
         kw = {"pin_factory": pin_factory} if pin_factory is not None else {}
         self.outs = {n: OutputDevice(p, active_high=True, initial_value=False, **kw) for n, p in OUT_PINS.items()}
@@ -129,9 +213,23 @@ class PiIoNode(IoNode):
     def set(self, name, on):
         self.outs[name].on() if on else self.outs[name].off()
 
+    def _di(self):
+        """The input module's eight inputs and whether it answered: (bits, ok). Not answering, all read open."""
+        if self.di_reader is None:
+            return [False] * 8, False
+        try:
+            return list(self.di_reader()), True
+        except Exception:                                # noqa: BLE001 (a lost module is never a good reading)
+            return [False] * 8, False
+
     def get(self, name):
         if name in DI_CHANNELS:
             return self.volt_reader(DI_CHANNELS[name]) > DI_THRESHOLD_V
+        if name == "DI_OK":
+            return self._di()[1]
+        if name in MODBUS_DI:
+            bits, ok = self._di()
+            return ok and bits[MODBUS_DI[name]]
         return bool(self.ins[name].value)               # pull_up=True: gpiozero reads a low pin (24 V present) as 1
 
     def temps(self):
@@ -142,7 +240,25 @@ class PiIoNode(IoNode):
         return out
 
     def analog(self):
-        return {k: ma_to_value(self.volt_reader(ch), lo, hi) for k, (ch, lo, hi) in MA_CHANNELS.items()}
+        out = {k: ma_to_value(self.volt_reader(ch), lo, hi) for k, (ch, lo, hi) in MA_CHANNELS.items()}
+        nan = float("nan")
+        try:
+            room = self.room_reader() if self.room_reader else (nan, nan)
+        except Exception:                                # noqa: BLE001
+            room = (nan, nan)
+        try:
+            sup = float(self.loop_pv()) if self.loop_pv else nan
+        except Exception:                                # noqa: BLE001
+            sup = nan
+        out.update(room_C=float(room[0]), room_rh_pct=float(room[1]), loop_supply_C=sup)
+        return out
+
+    def capture(self, binning=None):
+        if self.camera is None:
+            raise RuntimeError("no camera on this node")
+        if binning:
+            self.camera.binning = int(binning)
+        return encode_frame(self.camera.grab())
 
     def close(self):
         self._stop.set()
@@ -178,6 +294,8 @@ class _Handler(socketserver.StreamRequestHandler):
                         data = None
                     else:
                         raise ValueError(cmd)
+                elif op == "capture":                    # issue 490: the layer camera's frame
+                    data = node.capture(req.get("binning"))
                 elif op == "ping":
                     data = "pong"
                 else:
@@ -255,6 +373,24 @@ class RemoteIoNode(IoNode):
             self.sock = self.f = None
 
 
+class RemoteCamera(Camera):
+    """The layer camera through the Pi node (issue 490), on a connection of its own with a longer timeout. Each frame
+    is saved as <out_dir>/frames/<layer>-<tag>.npy and handed over as dict(path, image) for the spread check."""
+
+    def __init__(self, host: str, port: int = 5055, out_dir=".", timeout: float = 5.0, binning: Optional[int] = None):
+        self.node = RemoteIoNode(host, port, timeout=timeout)
+        self.dir = pathlib.Path(out_dir) / "frames"
+        self.binning = binning
+
+    def capture(self, tag, layer):
+        import numpy as np
+        img = decode_frame(self.node._call(op="capture", binning=self.binning))
+        self.dir.mkdir(parents=True, exist_ok=True)
+        path = self.dir / f"{int(layer):05d}-{tag}.npy"
+        np.save(path, img)
+        return dict(path=str(path), image=img.astype(np.float32) / 255.0)
+
+
 class RemoteZone(HeaterZone):
     def __init__(self, node: RemoteIoNode, name: str):
         self.node = node
@@ -277,9 +413,20 @@ def main(argv=None):
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=5055)
     p.add_argument("--rs485", default="/dev/ttyUSB0")
+    p.add_argument("--no-di", action="store_true", help="no RS-485 input module (io-list P-10)")
+    p.add_argument("--no-sht45", action="store_true", help="no room sensor on I2C1")
+    p.add_argument("--no-loop-solo", action="store_true", help="no chilled-water loop SOLO at address 4")
+    p.add_argument("--no-camera", action="store_true")
     a = p.parse_args(argv)
     zones = {"plate": SoloPid(a.rs485, 1, "plate"), "block": SoloPid(a.rs485, 2, "block")}
-    node = PiIoNode(zones=zones)
+    di = None if a.no_di else DiModule(a.rs485).read
+    room = None
+    if not a.no_sht45:
+        from .sht45 import Sht45
+        room = Sht45().read
+    loop = None if a.no_loop_solo else SoloPid(a.rs485, LOOP_SOLO_ADDRESS, "loop").pv
+    cam = None if a.no_camera else PiCamera()
+    node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam)
     srv = serve(node, a.host, a.port)
     try:
         srv.serve_forever()
@@ -291,4 +438,5 @@ if __name__ == "__main__":
     main()
 
 
-__all__ = ["PiIoNode", "RemoteIoNode", "RemoteZone", "SoloPid", "serve", "OUT_PINS", "IN_PINS", "INPUTS", "OUTPUTS"]
+__all__ = ["PiIoNode", "RemoteIoNode", "RemoteZone", "RemoteCamera", "SoloPid", "DiModule", "PiCamera", "serve",
+           "OUT_PINS", "IN_PINS", "MODBUS_DI", "INPUTS", "OUTPUTS"]

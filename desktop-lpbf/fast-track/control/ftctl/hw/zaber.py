@@ -20,6 +20,11 @@ DEVICES = {"piston": "X-VSR20A", "recoater": "X-LSM150B"}
 DEVICES_FT1V = {"piston": "X-VSR20A", "recoater": "X-LSM100B"}
 SPEC = {"piston": (48.0, 200.0), "recoater": (104.0, 1000.0)}     # max speed mm/s (zaber.com), accel mm/s2 (estimate)
 THRUST_N = {"piston": 100.0, "recoater": 25.0}                    # continuous thrust (zaber.com, read 2026-11-27)
+# issue 490: a full step and an encoder count at the carriage. X-VSR20A-E01: 1.2192 mm a turn, 200 steps, 500 CPR
+# quadrature (2,000 states); X-LSM150B-E03 (and -100B-E03): 2.4384 mm a turn, 200 steps, 200 CPR (800 states) (zaber.com)
+FULL_STEP_UM = {"piston": 6.096, "recoater": 12.192}
+COUNT_UM = {"piston": 0.6096, "recoater": 3.048}
+MICROSTEPS = 64                                                    # Zaber's default resolution (microsteps a step)
 
 
 class ZaberAxis(Axis):
@@ -30,6 +35,8 @@ class ZaberAxis(Axis):
         self.vmax = vmax
         self.amax = amax
         self.thrust_N = THRUST_N.get(name, float("nan"))
+        self.full_step_um = FULL_STEP_UM.get(name, float("nan"))
+        self.count_um = COUNT_UM.get(name, float("nan"))
         self.U = Units
 
     def home(self, wait: bool = True) -> None:
@@ -63,6 +70,18 @@ class ZaberAxis(Axis):
         if not hasattr(self, "_i_run0"):
             self._i_run0 = st.get("driver.current.run")
         st.set("driver.current.run", self._i_run0 * fraction)
+
+    def following_error_um(self) -> Optional[float]:
+        """encoder.pos.error (= pos - encoder.pos, read-only; Zaber ASCII protocol manual) in um: the load angle the
+        stroke check reads (issue 490). In native units (microsteps) if the library can't convert the setting."""
+        st = self.ax.settings
+        try:
+            return float(st.get("encoder.pos.error", self.U.LENGTH_MICROMETRES))
+        except Exception:                                # noqa: BLE001
+            try:
+                return float(st.get("encoder.pos.error")) * self.full_step_um / MICROSTEPS
+            except Exception:                            # noqa: BLE001 (no encoder: the check is skipped)
+                return None
 
     def diagnostics(self) -> Dict[str, float]:
         st = self.ax.device.settings
