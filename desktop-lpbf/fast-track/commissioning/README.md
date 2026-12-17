@@ -12,7 +12,7 @@ Every number carries a label:
 Where the pass marks live:
 
 - **Runs and scoring in `ftctl`:** the functions added to [`../control/ftctl/commission.py`](../control/ftctl/commission.py)
-  are named in each check. The existing functions are unchanged. Tests:
+  are named in each check, and `commission.Marks` holds every threshold. The existing functions are unchanged. Tests:
   [`../control/tests/test_commission_marks.py`](../control/tests/test_commission_marks.py).
 - **The fast-track README:** its commissioning list (§3.11) points here.
 - **BOM:** [`bom-rows.csv`](bom-rows.csv) holds the balance and its density kit as rows in PR 473's `bom-full/lines/`
@@ -22,21 +22,21 @@ Where the pass marks live:
 
 | # | Stage | Check (video beat) | Pass mark | Basis | `ftctl` |
 |---|---|---|---|---|---|
-| 1 | S1 | [Guide-laser field](#1-s1-the-guide-laser-field-60018) (6.0018) | axes as configured; ±20 mm square within ±2 % in scale; every point of a 5 × 5 grid within ±0.5 mm of its best fit; lens axis within ±2 mm of (0, −30) | hurrySCAN 25 gain and offset (source) at f = 254.4 (model); reading ±0.25 mm (estimate) | `field_fit`, `grid_points` |
+| 1 | S1 | [Guide-laser field](#1-s1-the-guide-laser-field-60018) (6.0018) | axes as configured; ±20 mm square within ±2 % in scale; every point of a 5 × 5 grid within ±0.5 mm of its best fit; lens axis within ±2 mm of (0, −30) | hurrySCAN 25 gain and offset (source) at f = 254.4 (model); reading ±0.25 mm (estimate) | `grid_points`, `field_fit`, `s1_field_verdict` |
 | 2 | S2 | [Protective-earth bonds](#2-s2-protective-earth-bonds-60021) (6.0021) | ≤ 0.1 Ω from the PE bar to every bonded part, 4-wire at ≥ 0.2 A | IEC 61010-1 via test-equipment vendors (source); the electrician's NFPA 79 review governs | `bond_check` |
 | 3 | S2 | [Opening each 75 °C thermostat](#3-s2-opening-each-75-c-thermostat-60024) (6.0024) | bench: opens at 70–80 °C; in place: SAFETY_OK drops before 80 °C, stays down until reset | 67L075 75 ± 5 °C (source) | `thermostat_bench_check`, `thermostat_proof_test` |
-| 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `calorimetric_power`, `zero_check` |
+| 4 | S2 | [Calorimetric power check](#4-s2-the-calorimetric-power-check-60032) (6.0032) | zero drift ≤ ±0.03 K over 5 min; flow by timed catch; 100 % setpoint ≥ 360 W; repeats within ±2 % or ±3 W | 0.03 K is 10 % of the 0.29 K rise at 40 W (model); IPG stability (source) | `zero_check`, `calorimetric_power`, `power_uncertainty` |
 | 5 | S2 | [Power ladder's steps and holds](#5-s2-the-power-ladders-steps-and-holds-60033) (6.0033) | 10 → 100 % in 10 % steps, then 75, 50, 25 %; hold ≥ max(120 s, 5τ + 60 s), mean of the last 60 s; table monotone | thermal time constant measured at the first step (model); 2 % repeat band (estimate) | `power_ladder`, `ladder_table` |
-| 6 | S2 | [Laser step responses](#6-s2-the-lasers-step-responses-60034) (6.0034) | gate: 10–90 % ≤ 20 µs and ≥ 90 % modulation at 50 kHz; analog: 10–90 % ≤ 100 µs | IPG's 24-pin guide (source, `control/README.md` §5) | `step_response` |
-| 7 | S2 | [Burned grid](#7-s2-the-burned-grid-and-its-acceptance-60043) (6.0043) | 9 × 9 crosses at 5 mm over ±20 mm (5 inside the keep-out left out); after correction, a half-pitch check grid within ±50 µm, RMS ≤ 25 µm | correXion pro's 20 µm at f = 163 → 31 µm here (source, model); half the 0.10 mm hatch (estimate) | `burned_grid_layer`, `field_fit`, `lens_axis_action` |
+| 6 | S2 | [Laser step responses](#6-s2-the-lasers-step-responses-60034) (6.0034) | gate: 10–90 % ≤ 20 µs and ≥ 90 % modulation at 50 kHz; analog: 10–90 % ≤ 100 µs | IPG's 24-pin guide (source, `control/README.md` §5) | `step_response`, `modulation_depth`, `step_response_verdict` |
+| 7 | S2 | [Burned grid](#7-s2-the-burned-grid-and-its-acceptance-60043) (6.0043) | 9 × 9 crosses at 5 mm over ±20 mm (the 8 that would reach into the keep-out left out); after correction, a half-pitch check grid within ±50 µm, RMS ≤ 25 µm | correXion pro's 20 µm at f = 163 → 31 µm here (source, model); a quarter of the 0.10 mm hatch (estimate) | `burned_grid_layer`, `grid_verdict`, `lens_axis_action` |
 | 8 | S2 on | [Drift that fails a build](#8-the-drift-that-fails-a-build-60044) (6.0044) | ≤ 0.15 mm passes; 0.15–0.5 mm: build stands, head checked; > 0.5 mm: build fails, head out of service | 0.6 mrad in 8 h (source) = 0.15 mm (model); half the 1 mm between the 15 mm keep-out and the 14 mm large-return radius (source, model) | `drift_check` |
-| 9 | FT-0 | [Trace O₂ response and sample flow](#9-ft-0-the-trace-o-cells-response-and-sample-flow-60051) (6.0051) | system t90 ≤ 30 s both ways; sample flow 0.5–1.0 L/min at the box's +5 mbar | Series 3000: < 10 s cell, 1–2 SCFH (source); ftctl's 90 s settle is 3 × t90 (source, estimate) | `o2_step_response` |
+| 9 | FT-0 | [Trace O₂ response and sample flow](#9-ft-0-the-trace-o-cells-response-and-sample-flow-60051) (6.0051) | system t90 ≤ 30 s both ways; sample flow 0.5–1.0 L/min at the box's +5 mbar | Series 3000: < 10 s cell, 1–2 SCFH (source); ftctl's 90 s settle is 3 × t90 (source, estimate) | `o2_step_response`, `o2_verdict` |
 | 10 | FT-0 | [Cross-flow over the Ø40](#10-ft-0-the-cross-flow-over-the-ø40-60057) (6.0057) | mean at 3 mm within 1.75–3.25 m/s (±30 % of the CFD's 2.50); no point under 60 % of the mean; 10 min blow test moves no powder | CFD (model); ±30 % (estimate); the coupled model's open cohesion question (model) | `crossflow_check` |
-| 11 | FT-0 | [Thermocouple calibration and polarity](#11-ft-0-thermocouple-calibration-and-polarity-60058) (6.0058) | each probe within its ASTM E230 class at 0 °C and at the local boiling point (95.3 °C at 85.6 kPa); warm-tip test moves only its own channel the right way; open lead → TC_OPEN; at 200 °C plate, block and limit within ±5 K | ASTM E230, E563 (source); Antoine (source, model) | `thermocouple_check`, `boiling_point_C` |
+| 11 | FT-0 | [Thermocouple calibration and polarity](#11-ft-0-thermocouple-calibration-and-polarity-60058) (6.0058) | each probe within its ASTM E230 class at 0 °C and at the local boiling point (95.3 °C at 85.6 kPa); warm-tip test moves only its own channel the right way; open lead → TC_OPEN; at 200 °C plate, block and limit within ±5 K | ASTM E230, E563 (source); Antoine (source, model) | `warm_tip_check`, `fixed_point_check`, `hot_agreement`, `boiling_point_C` |
 | 12 | FT-0 | [Proving the 240 °C cutout](#12-ft-0-proving-the-240-c-cutout-60059) (6.0059) | CN708 set to 100 °C trips K2 at 100 ± 5 °C on its own probe, latches, needs a manual reset; ftctl's soft limit trips when lowered; 240 °C restored and read back by a second person | the CN708's own setpoint (source); never above 120 °C on the plate (estimate) | `heater_cutout_test` |
 | 13 | FT-0 | [Cover slide's loss that retires it](#13-ft-0-the-cover-slides-loss-that-retires-it-60062) (6.0062) | keep < 1 %; clean and re-measure 1–2 %; retire ≥ 2 %; the 5 min full-power test must show < 1 % | thermal lens: 2 % → 0.61 z_R, −28 % peak irradiance (model); calorimeter resolution (model) | `slide_loss` |
-| 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit` |
-| 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict` |
+| 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit`, `table_model` |
+| 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict`, `tang_value` |
 | 16 | FT-1 | [A balance for the dose calibration](#16-ft-1-the-balance-for-the-dose-calibration-60074) (6.0074) | needed: 1 mg would do for the dose; 0.1 mg for the coupons' density, so buy or borrow one 0.1 mg balance with a density kit | dose 0.1 g; coupon uncertainty table (model) | — |
 | 17 | Rung 4 | [Coupons' acceptance](#17-rung-4-the-coupons-acceptance-60082) (6.0082) | Archimedes (ASTM B311) ≥ 98.5 % of 2.67 g/cm³ on each cube; then a polished section of the nominal cube ≤ 1.5 % area porosity above the first 0.3 mm, no cracks | Bosio 2019's < 1.5 % (source); B311 (source) | `coupon_density`, `coupon_verdict` |
 
@@ -87,7 +87,7 @@ paper grid on it:
   field limits assume (0, −30).
 
 **ftctl.** `grid_points(n, pitch)` gives the grid. `field_fit(commanded, measured)` returns the offset, rotation,
-scales and residuals, and the verdict against these marks.
+scales and residuals of an affine fit, and `s1_field_verdict(fit, axis_measured)` applies these marks.
 
 ## 2. S2: protective-earth bonds (6.0021)
 
@@ -158,9 +158,10 @@ switches are operated by hand. The four thermostats must be heated to open:
 - SAFETY_OK doesn't drop: that channel's wiring bypasses the switch, or a jumper is still in. Fix it before any
   emission.
 
-**ftctl.** `thermostat_bench_check(open_C, close_C)` scores the bench readings.
+**ftctl.** `thermostat_bench_check({name: (open_C, close_C)})` scores the bench readings.
 `thermostat_proof_test(sup, operate, read_probe_C)` runs the in-place test: it prompts each heating, records the probe
-temperature when the chain opens, and prompts the E-stop cycle and the reset.
+temperature when the chain opens, and prompts the E-stop cycle and the reset. For the test it lifts ftctl's window
+and beam-tube faults above the abort temperature, and puts them back after.
 
 ## 4. S2: the calorimetric power check (6.0032)
 
@@ -208,8 +209,8 @@ rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
   A unit under about 320 W can't reach the process's 355 W top.
 - Unstable or not monotone: read the STA word and the laser's own power monitor before blaming the calorimeter.
 
-**ftctl.** `zero_check(samples)` scores the zero. `calorimetric_power(t_in, t_out, flow_Lpm, zero_K, duty)` returns
-watts.
+**ftctl.** `zero_check(means_K)` scores the zero. `calorimetric_power(dT_K, flow_Lpm, duty)` returns watts from the
+zeroed rise, and `power_uncertainty(P_W, flow_Lpm)` its 1σ.
 
 ## 5. S2: the power ladder's steps and holds (6.0033)
 
@@ -254,8 +255,11 @@ each.
 - At each stage, check that the plate, block and limit probes agree (check 11), and that the box air stays under 45 °C
   and the window ring under 55 °C (ftctl's hold and warning, source).
 
-**ftctl.** `power_ladder(sup, read_temps, flow_Lpm)` runs the ladder into the dump. It holds each step until steady,
-logs every reading and returns the table. `ladder_table(rows)` checks the table and writes the calibration pairs.
+**ftctl.** `power_ladder(sup, read_dT, flow_Lpm)` runs the ladder into the dump, re-starting the circle's list for the
+whole hold. It fits τ on the first step, holds each step until steady, and divides by the laser-on share of the lists
+actually run, gaps included. It returns the rows, the zeros and the table. `ladder_table(rows)` checks the table and
+gives the calibration pairs. On the simulation, with a laser delivering 93 % of its table, it reads within 1 % and
+fits τ within 1 s.
 
 ## 6. S2: the laser's step responses (6.0034)
 
@@ -279,7 +283,8 @@ it on the PicoScope.
 change the RTC's laser delays (`set_laser_delays`) and rule out closed-loop power control (mode 3) on this unit. Record
 the measured delays in `config` either way.
 
-**ftctl.** `step_response(t, y)` returns the 10–90 % times and delay from a scope trace.
+**ftctl.** `step_response(t, y, t_edge)` returns the 10–90 % time and the delay from a scope trace.
+`modulation_depth(y)` reads the 50 kHz trace, and `step_response_verdict(...)` applies the table.
 
 ## 7. S2: the burned grid and its acceptance (6.0043)
 
@@ -295,9 +300,10 @@ the measured delays in `config` either way.
 - **9 × 9 crosses at 5 mm pitch over ±20 mm, centered on machine (0, 0).** This covers the Ø39.8 bed and the plate
   margin. Each cross has arms ±1 mm long, marked at 50 W and 1000 mm/s. Black anodize takes a crisp white line; the
   arms' intersection doesn't depend on the marking delays.
-- **The five points at y = −20, x = −10 to +10 fall inside the 15 mm keep-out about the lens axis.** Leave them out
-  (model, `out/marks.md`). The beam never scans there in a build, so the correction doesn't need them. If correXion
-  pro insists on a full grid, give those nodes values interpolated from their measured neighbors.
+- **Leave out the crosses whose arms would reach into the 15 mm keep-out about the lens axis:** the five at y = −20
+  (x = −10 to +10) and three at y = −15 (x = −5, 0, +5), leaving 73. The beam never scans there in a build, so the
+  correction doesn't need them. If correXion pro insists on a full grid, give those nodes values interpolated from
+  their measured neighbors.
 - **An orientation mark:** an L of two 3 mm lines from (+23, 0), pointing +X and +Y, outside the grid. It confirms
   the axis directions from check 1.
 - **No mark at the lens axis itself,** though (0, −30) lies on the 80 mm plate: it is the center of the keep-out. The
@@ -314,7 +320,7 @@ the measured delays in `config` either way.
 
 1. Feed the measured grid to correXion pro. It writes `ft1_hs25_f254.ct5` (`config.Scan.correction_file`).
 2. With the new file loaded, burn a **check grid offset by half a pitch** on the spare plate: 8 × 8 crosses at
-   x, y = −17.5, −12.5, … +17.5 mm, leaving out the four inside the keep-out. A half-pitch grid tests the
+   x, y = −17.5, −12.5, … +17.5 mm, leaving out the four at y = −17.5 near the keep-out (60 crosses). It tests the
    interpolation between the nodes, not the nodes themselves.
 3. After removing the best-fit offset and rotation, but not scale:
    - every point within **±50 µm**;
@@ -344,8 +350,9 @@ Basis:
 Basis (estimate): 1 mm is the gap between the 15 mm keep-out and the 14 mm radius where the large returns begin
 (`ftctl/backref.py`). 3 mm is where the back-reflection study's geometry starts to change.
 
-**ftctl.** `burned_grid_layer(cfg)` builds the crosses (keep-out points left out; checked by `backref.check_layer`).
-`field_fit` scores the check grid. `lens_axis_action(measured_xy)` picks the row of the table.
+**ftctl.** `burned_grid_layer(cfg)` builds the crosses, with the keep-out's left out, and checks them with
+`backref.check_layer`; `burned_grid_layer(cfg, n=8, orientation=False)` is the check grid. `grid_verdict(commanded,
+measured)` scores the check grid with a rigid fit. `lens_axis_action(measured_xy)` picks the row of the table.
 
 ## 8. The drift that fails a build (6.0044)
 
@@ -423,7 +430,8 @@ ftctl assumes `Gas.analyzer_t90_s` = 30 s (estimate: "not in the Series 3000 she
 - t90 over 60 s: shorten or narrow the sample line, or move the analyzer closer.
 - Flow under 0.5 L/min: fit the PMP-24 pump (parts.csv G8, $0–791; the low end means not needed).
 
-**ftctl.** `o2_step_response(t, ppm, t_switch)` returns t90 for each direction and the settings to write.
+**ftctl.** `o2_step_response(t, ppm, t_switch)` returns one direction's t90. `o2_verdict(t90_up, t90_down,
+sample_Lpm)` applies the table and gives the settings to write.
 
 ## 10. FT-0: the cross-flow over the Ø40 (6.0057)
 
@@ -470,8 +478,8 @@ Wiedemann and Schleifenbaum 2018, doi:10.1108/RPJ-07-2017-0149).
 - The blow test moves powder: lower the flow in 10 % steps until it doesn't. Then confirm the fume still clears in the
   first single tracks (camera, window ring temperature).
 
-**ftctl.** `crossflow_check(points)` turns the pressures into speeds (argon density from the box's pressure and
-temperature) and returns the mean, the low point and the verdict.
+**ftctl.** `crossflow_check(points, p_box_kPa, T_C, blow_test_ok)` turns the pressures into speeds (argon's density
+from the box's pressure and temperature) and returns the mean, the low point and the verdict.
 
 ## 11. FT-0: thermocouple calibration and polarity (6.0058)
 
@@ -515,8 +523,9 @@ Basis: two standard type K probes may differ by 4.4 K (source), plus about 1 K o
 (estimate). Past 5 K, check each probe is seated (a probe that lifts reads low), then swap two probes to separate
 probe from position.
 
-**ftctl.** `thermocouple_check(readings)` scores the warm-tip test (rises per channel) and the fixed points (against the
-class tolerance). `boiling_point_C(p_kPa)` gives the local boiling point.
+**ftctl.** `warm_tip_check(channel, rises_K)` scores the warm-tip test. `fixed_point_check(readings, p_kPa)` scores the
+ice and boiling points against `e230_tolerance_C`, and `boiling_point_C(p_kPa)` gives the local boiling point.
+`hot_agreement(readings_C)` checks the 200 °C spread.
 
 ## 12. FT-0: proving the 240 °C cutout (6.0059)
 
@@ -550,8 +559,9 @@ ratings). If K2 hasn't opened by 110 °C, stop: turn the SOLOs off and find out 
 **If it fails.** K2 not opening, or re-closing without the reset: the CN708 is wired or set wrong (no latch, wrong
 sensor type, K2's coil on the wrong output). FT-0 doesn't heat until it passes.
 
-**ftctl.** `heater_cutout_test(sup, test_limit_C=100, operate)` runs steps 2–5 with prompts. It drives the heaters with
-the supervisor's limit check disarmed for the one expected trip, and restores the soft limit even if it fails.
+**ftctl.** `heater_cutout_test(sup, operate, test_C=100)` runs steps 2–6. It heats with the SOLOs 15 K over the test
+setpoint and expects ftctl's LIMIT_TRIPPED (the CN708 opening K2), then PLATE_OVERTEMP with the soft limit under it.
+It restores ftctl's limits, and asks for the CN708 to be set back, even if the test fails.
 
 ## 13. FT-0: the cover slide's loss that retires it (6.0062)
 
@@ -589,7 +599,8 @@ Basis:
 - **Until the fouling rate is known,** change the slide every build (process README §1.4), and measure each used one
   as above. Once three used slides in a row show < 2 % after a full build, change it at that interval.
 
-**ftctl.** `slide_loss(p_new, p_used)` returns the loss, its uncertainty from the readings' scatter, and the action.
+**ftctl.** `slide_loss(p_new_W, p_used_W)` returns the loss, its uncertainty from the readings' scatter, and the
+action.
 
 ## 14. Rung 1: the bare-plate tracks' numeric acceptance, and sectioning (6.0065, 6.0070)
 
@@ -636,8 +647,9 @@ table. Check 4 pins the power, so the fitted A is the plate's. If A comes out ou
 - recheck the power table (check 4), the focus (the focus ladder) and the surface finish before blaming the model;
 - don't fail the machine for it.
 
-**ftctl.** `rung1_fit(rows, model)` fits A by least squares on log width (the model's widths come from
-`process/meltpool.py`, or a table such as `out/marks.json`), and checks the trend, the RMS and the range.
+**ftctl.** `rung1_fit(rows, model)` fits A by least squares on log width, and checks the trend, the RMS, the range
+and the continuity. The model's widths come from `process/meltpool.py`, or from `out/marks.json`'s table through
+`table_model(rows)`.
 
 ## 15. Single-layer pads (6.0071)
 
@@ -660,8 +672,8 @@ Between single tracks and coupons: hatched areas one layer thick. Rungs 2–3 ha
 - Hatch along X (sideways to the beam tilt), turned toward the lens axis by `backref.make_inward`.
 - The program passes ftctl's field check and back-reflection rules (the tests check it).
 - The Tang values are the process model's at A = 0.20 and 200 °C (`out/marks.md`): Tang, Pistorius and Beuth's 2017
-  criterion, where (H/W)² + (t/D)² ≤ 1 means full overlap. `pad_verdict` recomputes them from the track widths and
-  depths rung 3 measured.
+  criterion, where (H/W)² + (t/D)² ≤ 1 means full overlap. `tang_value(W, D, hatch)` recomputes them from the track
+  widths and depths rung 3 measured.
 
 **Pass.**
 
@@ -676,8 +688,8 @@ Between single tracks and coupons: hatched areas one layer thick. Rungs 2–3 ha
 **Carry to rung 4:** the largest hatch whose pad passes, but no more than 0.10 mm. If B fails and A passes, the coupons
 take A's hatch.
 
-**ftctl.** `pad_layer(cfg, pads)` builds the layer and checks it (field and back-reflection). `pad_verdict(results)`
-picks the hatch for rung 4.
+**ftctl.** `pad_layer(cfg)` builds the layer and checks it (field and back-reflection). `pad_verdict(results)` picks
+the hatch for rung 4. A section over 0.6 rules out its own hatch and every wider one.
 
 ## 16. FT-1: the balance for the dose calibration (6.0074)
 
@@ -742,8 +754,9 @@ doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosi
   speed.
 - O₂ high or wandering: the vacuum cube (FT-1V) is the next step, per FT-1's exit.
 
-**ftctl.** `coupon_density(m_air, m_water, water_C)` returns the density with B311's water correction.
-`coupon_verdict(densities, section_porosity)` applies the table.
+**ftctl.** `coupon_density(m_air_g, m_water_g, water_C)` returns the density. It takes the water's density at its
+temperature (Tanaka et al. 2001) and corrects for the air's buoyancy. `coupon_verdict(densities, section_porosity)`
+applies the table.
 
 ---
 
