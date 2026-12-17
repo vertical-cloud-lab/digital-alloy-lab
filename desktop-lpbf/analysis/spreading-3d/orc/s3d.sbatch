@@ -1,28 +1,22 @@
 #!/bin/bash
-# One GPU, several s3d.py cases at once (they are small: the GPU is mostly idle with one). CASES_FILE lists one case
-# per line ("name --key value ..."); SLURM_ARRAY_TASK_ID picks a block of PER_GPU lines.
+# s3d.py cases on one GPU. CASES_FILE lists one case per line ("name --key value ..."); array task i runs lines
+# i*PER_GPU+1 .. (i+1)*PER_GPU at once (MPS=1 shares the GPU through CUDA MPS). A case with wall.json is skipped.
+#   RUN_DIR=... CASES_FILE=... sbatch -p m13l,m9g --gpus=1 --array=0-N --time=... --output=$RUN_DIR/logs/%x_%A_%a.out s3d.sbatch
 #SBATCH --job-name=s3d
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
-#SBATCH --output=logs/%x_%A_%a.out
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=24G
 set -o pipefail
 : "${CASES_FILE:?}" "${RUN_DIR:?}"
-PER_GPU="${PER_GPU:-4}"
-export VCL_HPC_DIR=$HOME/dal_hpc DAL_REPO=$RUN_DIR/repo
-export DEME_JIT_CACHE_DIR="${DEME_JIT_CACHE_DIR:-$RUN_DIR/jit_cache_$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1 | tr -cd 'A-Za-z0-9')}"
-export S3D_WORK="${S3D_WORK:-$RUN_DIR/s3d}"
-mkdir -p "$DEME_JIT_CACHE_DIR" "$S3D_WORK"
-source "$RUN_DIR/repo/desktop-lpbf/analysis/powder/deposit/gpu/orc/env.sh"
-activate
+PER_GPU="${PER_GPU:-1}"
+source "$RUN_DIR/repo/desktop-lpbf/analysis/spreading-3d/orc/env_s3d.sh"
 cd "$RUN_DIR/repo/desktop-lpbf/analysis/spreading-3d"
-echo "job ${SLURM_JOB_ID} task ${SLURM_ARRAY_TASK_ID:-0} on $(hostname): $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader)"
-echo "repo $(git -C "$RUN_DIR/repo" rev-parse --short HEAD 2>/dev/null)"
+echo "job ${SLURM_JOB_ID} task ${SLURM_ARRAY_TASK_ID:-0} on $(hostname -s): $(nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader); start $(date -u +%FT%TZ)"
+echo "repo $(git -C "$RUN_DIR/repo" rev-parse --short HEAD 2>/dev/null) (+ files copied from the runner: see $RUN_DIR/repo_overlay.txt)"
 ulimit -c 0
-if [ "${MPS:-0}" = "1" ] && command -v nvidia-cuda-mps-control >/dev/null; then
-    # several processes on one GPU: without MPS they time-slice and each runs several times slower (12 Dec note)
-    export CUDA_MPS_PIPE_DIRECTORY=$TMPDIR/mps_pipe_$SLURM_JOB_ID CUDA_MPS_LOG_DIRECTORY=$TMPDIR/mps_log_$SLURM_JOB_ID
+if [ "${MPS:-0}" = "1" ] && [ "$PER_GPU" -gt 1 ] && command -v nvidia-cuda-mps-control >/dev/null; then
+    export CUDA_MPS_PIPE_DIRECTORY=${TMPDIR:-/tmp}/mps_pipe_$SLURM_JOB_ID CUDA_MPS_LOG_DIRECTORY=${TMPDIR:-/tmp}/mps_log_$SLURM_JOB_ID
     mkdir -p $CUDA_MPS_PIPE_DIRECTORY $CUDA_MPS_LOG_DIRECTORY
     nvidia-cuda-mps-control -d && echo "MPS daemon started"
     trap 'echo quit | nvidia-cuda-mps-control' EXIT
@@ -36,9 +30,9 @@ for j in $(seq 0 $((PER_GPU - 1))); do
     [ "$args" = "$line" ] && args=""
     mkdir -p "$S3D_WORK/$name"
     if [ -f "$S3D_WORK/$name/wall.json" ]; then echo "skip $name (done)"; continue; fi
-    ( python s3d.py run --case "$name" $args > "$S3D_WORK/$name/run.log" 2>&1; echo "$name exit $?" ) &
+    ( /usr/bin/time -f "$name: %e s wall, %M kB max RSS" python s3d.py run --case "$name" $args > "$S3D_WORK/$name/run.log" 2>&1; rc=$?; echo "$name exit $rc"; tail -2 "$S3D_WORK/$name/run.log" ) &
     pids+=($!)
-    sleep 2
+    sleep 1
 done
 for p in "${pids[@]}"; do wait $p; done
-echo "all done"
+echo "all done $(date -u +%FT%TZ)"

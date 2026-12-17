@@ -78,9 +78,14 @@ DEFAULTS = dict(
     tool="cord", feed="pile", v=0.040, v_ret=0.104, ret="teleport",  # ftctl: spread 40 mm/s, return 104 mm/s
     dose_factor=2.0, psd="spec", gamma_w=1.0, mu_pp=dem.MU_PP, mu_pw=dem.MU_PW, mu_r=0.2, E=1.0e6,
     roller_r=5.0e-3, roller_ratio=1.0,       # counter-rotating: surface speed = ratio x v, bottom moving forward
-    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
+    chamber_len=None, chamber_land=4.0e-3, fill_phi=0.45, ch_freeze=0.6e-3, sheet_h=0.95e-3, sheet_phi=0.50, pile_phi=0.42,
     seed=1, frame_dt=5.0e-3, frame_layers="0,9", t_settle=5.0e-3, t_step=4.0e-3, freeze_d50=2.5,
     bumps=True, cohesive_walls=True, cad=True, top=3.6e-3, bin=1.0e-4,      # cad: FT-1's cord and clamp (and, on t3/d40, block and plate) from cad/
+    cad_bed=False,       # the CAD's land and plate meshes on t3/d40 (their long triangles cost; the procedural
+                         # walls have the same dimensions, from cad/geometry.json, and refine splits them)
+    dcap=0.15,           # the cord's and roller's overlap cap (x the sphere's radius): see deme_common.JKR_MODEL
+    max_frames=0,        # benchmark: stop after this many frames of the first stroke (0: run every layer)
+    refine=0.0,          # > 0: split the procedural walls' faces into quads no longer than this (m)
 )
 
 
@@ -160,12 +165,14 @@ def timestep(c):
 # ------------------------------------------------------------------ geometry ---------------------------------------
 def tool_front(c):
     """How far the tool reaches ahead of its reference point (its lowest spreading point), for placing doses."""
-    return {"cord": 1.5e-3, "roller": c["roller_r"], "steel": 0.0, "rubber": 0.0, "brush": 0.15e-3}[c["tool"]]
+    # the cord's clamp (MK-28c / MK-08c, cad/) reaches 2.0 mm ahead of the cord's axis from z 1.5 mm up, further than
+    # the cord (1.5 mm): a dose packed from 1.5 mm overlapped it and blew up at the start (17 Dec benchmarks)
+    return {"cord": 2.05e-3, "roller": c["roller_r"], "steel": 0.0, "rubber": 0.0, "brush": 0.15e-3}[c["tool"]]
 
 
 def tool_back(c):
     """How far the tool (and its holder) reaches behind its reference point."""
-    return {"cord": 1.955e-3, "roller": c["roller_r"], "steel": 1.0e-3, "rubber": 2.0e-3, "brush": 0.6e-3}[c["tool"]]
+    return {"cord": 2.05e-3, "roller": c["roller_r"], "steel": 1.0e-3, "rubber": 2.0e-3, "brush": 0.6e-3}[c["tool"]]
 
 
 def dose_geom(c):
@@ -254,6 +261,39 @@ def tool_solids(c, x0, z0, y0, y1, top):
 
 
 CAD = os.path.join(HERE, "cad")
+
+
+def refined(solid, h):
+    """An 8-corner hexahedron (dc.box) as (vertices, quad faces) with every face split into quads no longer than h:
+    DEME bins a triangle into every bin its box touches, so a 100 mm face is costly; small ones are not."""
+    if not h or h <= 0:
+        return solid
+    v0 = np.asarray(solid, float)
+    lo, hi = v0.min(axis=0), v0.max(axis=0)
+    verts, faces, index = [], [], {}
+
+    def vid(p):
+        key = tuple(np.round(p, 12))
+        if key not in index:
+            index[key] = len(verts)
+            verts.append(p)
+        return index[key]
+    for ax in range(3):
+        a, b = [i for i in range(3) if i != ax]
+        na = max(1, int(math.ceil((hi[a] - lo[a]) / h)))
+        nb = max(1, int(math.ceil((hi[b] - lo[b]) / h)))
+        ga = np.linspace(lo[a], hi[a], na + 1)
+        gb = np.linspace(lo[b], hi[b], nb + 1)
+        for side in (lo[ax], hi[ax]):
+            for i in range(na):
+                for j in range(nb):
+                    quad = []
+                    for (ia, jb) in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
+                        p = np.zeros(3)
+                        p[ax], p[a], p[b] = side, ga[ia], gb[jb]
+                        quad.append(vid(p))
+                    faces.append(quad)
+    return np.array(verts), faces
 
 
 def obj_shells(path):
@@ -390,7 +430,7 @@ def run(name, over, device=0):
     dt = timestep(c)
     gw = c["gamma_w"] * 1e-3
     gww = gw if c["cohesive_walls"] else 0.0
-    use_cad_bed = c["cad"] and c["bed"] in ("t3", "d40") and c["feed"] in ("pile", "sheet", "doser")
+    use_cad_bed = c["cad_bed"] and c["bed"] in ("t3", "d40") and c["feed"] in ("pile", "sheet", "doser")
     use_cad_cord = c["cad"] and c["tool"] == "cord"
     cadkey = "d40" if c["bed"] == "d40" else "t3"
     depth = max(c["layers"] * dz + 1.6e-3, 6.6e-3 if use_cad_bed else 0.0)
@@ -408,7 +448,8 @@ def run(name, over, device=0):
               "rubber": dem.model(E=max(5.0e6, E), gamma_w=gww, mu=0.8, mu_r=c["mu_r"], l=1.0),
               "roller": dem.model(E=E, gamma_w=gww, mu=c["mu_pw"], mu_r=c["mu_r"], l=1.0),
               "lid": dem.model(E=E, gamma_w=0, mu=0, mu_r=0, l=1.0, cohesive=False)}
-    table = dc.material_table(models, radii={"cord": 1.5e-3, "roller": c["roller_r"]})
+    table = dc.material_table(models, radii={"cord": 1.5e-3, "roller": c["roller_r"]},
+                              caps={"cord": c["dcap"], "roller": c["dcap"]})
     mats = dc.load_materials(solver, table)
     cen, edg = classes(c["psd"])
     templates = [solver.LoadSphereType(dem.RHO * math.pi / 6 * d ** 3, d / 2, mats["powder"]) for d in cen]
@@ -418,11 +459,11 @@ def run(name, over, device=0):
         add_obj(solver, os.path.join(CAD, f"{cadkey}_land.obj"), mats["wall"], F_LAND, (0.0, 0.5 * W, 0.0))
         add_obj(solver, os.path.join(CAD, f"{cadkey}_plate.obj"), mats["wall"], F_PLATE, (0.0, 0.5 * W, -dz))
     else:
-        land = dc.add_wall_mesh(solver, os.path.join(cdir, "land.obj"), land_solids(c, g, y0, y1, depth),
-                                mats["wall"], F_LAND)
+        land = dc.add_wall_mesh(solver, os.path.join(cdir, "land.obj"),
+                                [refined(b, c["refine"]) for b in land_solids(c, g, y0, y1, depth)], mats["wall"], F_LAND)
         land.SetInitPos([0.0, 0.0, 0.0])
-        plate = dc.add_wall_mesh(solver, os.path.join(cdir, "plate.obj"), [dc.box(0.0, Lp, y0, y1, -depth, -dz)],
-                                 mats["wall"], F_PLATE)
+        plate = dc.add_wall_mesh(solver, os.path.join(cdir, "plate.obj"),
+                                 [refined(dc.box(0.0, Lp, y0, y1, -depth, -dz), c["refine"])], mats["wall"], F_PLATE)
         plate.SetInitPos([0.0, 0.0, 0.0])
     if g.get("chamber"):
         xa, xb = g["chamber"]
@@ -538,7 +579,8 @@ def run(name, over, device=0):
                                       (-depth - 0.3e-3, top + 0.3e-3))
     # bins about 1.3 D_max: DEME's default here (a 1e6-bin target over this long, tall box) gave 0.24 mm bins, ~140
     # spheres in a full one, and contact detection 2x slower than #346's short strip
-    solver.SetInitBinSize(float(c["bin"]))
+    if c["bin"] and float(c["bin"]) > 0:
+        solver.SetInitBinSize(float(c["bin"]))
     solver.InstructBoxDomainBoundingBC("none", mats["lid"])
     solver.SetTimeStepSize(dt)
     solver.SetGravitationalAcceleration([0, 0, -dem.G])
@@ -561,7 +603,7 @@ def run(name, over, device=0):
     pg = open(os.path.join(cdir, "progress.tsv"), "w")
     pg.write("layer\tphase\tsim_t\twall_s\tn_owners\tn_contacts\n")
     ff = open(os.path.join(cdir, "force.tsv"), "w")
-    ff.write("layer\tt_stroke\tx_tool\tFx\tFy\tFz\n")
+    ff.write("layer\tt_stroke\tx_tool\tFx\tFy\tFz\twall_s\n")
     lt = open(os.path.join(cdir, "layers.tsv"), "w")
     lt.write("layer\tn_added\tn_purged_ovf\tn_purged_gap\tn_frozen_total\tn_thrown_max\tt_sim\twall_s\n")
     sim_t = [0.0]
@@ -621,11 +663,21 @@ def run(name, over, device=0):
         n_add = 0
         if k > 0:
             if c["feed"] == "chamber":
+                # powder deeper than ch_freeze under the land rides the floor as a rigid block (no integration); what
+                # rises above that comes back to life as this layer's dose
+                xa, xb = g["chamber"]
+                dyn = set(range(F_DOSE0, F_DOSE0 + NDOSE))
+                solver.ChangeClumpFamily(F_CHFROZEN, (xa - 1e-4, xb + 1e-4), (-1.0, 1.0), (-1.0, -c["ch_freeze"]), dyn)
                 solver.ChangeFamily(F_FLOOR, F_FLOOR_UP)
                 solver.ChangeFamily(F_CHFROZEN, F_CHFROZEN_UP)
                 adv(c["t_step"], sync=True)
                 solver.ChangeFamily(F_FLOOR_UP, F_FLOOR)
                 solver.ChangeFamily(F_CHFROZEN_UP, F_CHFROZEN)
+                solver.ChangeClumpFamily(F_DOSE0 + min(k, NDOSE - 1), (xa - 1e-4, xb + 1e-4), (-1.0, 1.0),
+                                         (-c["ch_freeze"], 1.0), {F_CHFROZEN})
+                # this layer's dose is whatever sits in the chamber now: tag it k, so post.py can tell it apart
+                n_add = int(solver.ChangeClumpFamily(F_DOSE0 + min(k, NDOSE - 1), (xa - 1e-4, xb + 1e-4), (-1.0, 1.0),
+                                                     (-1.0, 1.0), dyn))
             else:
                 x_t = float(tool_pos()[0])
                 xa_, xb_ = dose_region(c, g, x_t, fwd)
@@ -651,11 +703,31 @@ def run(name, over, device=0):
         nfr = max(1, int(math.ceil(T / c["frame_dt"])))
         h = T / nfr
         thrown_max = 0
+        t_stroke0 = time.time()
         for i in range(nfr):
             adv(h, sync=True)
             xt = float(tool_pos()[0])
             acc = np.asarray(trk[0][1].ContactAcc(), float) * 1e3
-            ff.write(f"{k}\t{(i + 1) * h:.5f}\t{xt:.6e}\t{acc[0]:.6e}\t{acc[1]:.6e}\t{acc[2]:.6e}\n")
+            ff.write(f"{k}\t{(i + 1) * h:.5f}\t{xt:.6e}\t{acc[0]:.6e}\t{acc[1]:.6e}\t{acc[2]:.6e}\t"
+                     f"{time.time() - t_wall0:.1f}\n")
+            ff.flush()
+            if i % 10 == 0 or c["max_frames"]:
+                print(f"layer {k} frame {i + 1}/{nfr}: tool x {xt * 1e3:.2f} mm, wall {time.time() - t_wall0:.0f} s, "
+                      f"{solver.GetNumContacts()} contacts", flush=True)
+            if c["max_frames"] and i + 1 >= c["max_frames"]:
+                ff.flush()
+                steps = (i + 1) * h / dt
+                dc.write_json(os.path.join(cdir, "wall.json"), dict(
+                    wall_s=time.time() - t_wall0, init_s=t_init, sim_t=sim_t[0], bench=True, stroke_steps=steps,
+                    ms_per_step=1e3 * (time.time() - t_stroke0) / steps, n_owners=int(solver.GetNumOwners()),
+                    engine="deme " + getattr(deme, "__version__", "?")))
+                print(f"bench: {1e3 * (time.time() - t_stroke0) / steps:.3f} ms per step over {steps:.0f} steps",
+                      flush=True)
+                try:
+                    solver.ShowTimingStats()
+                except Exception:
+                    pass
+                return cdir
             if k in frame_layers or i % 10 == 0:
                 s = state(full=False)
                 thrown_max = max(thrown_max, int(np.sum(s["z"] > 3.0e-3)))
@@ -740,7 +812,7 @@ def parse_over(extra):
             raise SystemExit(f"unknown key {key}")
         try:
             val = float(val) if any(ch in val for ch in ".e") or val.lstrip("-").isdigit() else val
-            if key in ("layers", "seed") and isinstance(val, float):
+            if key in ("layers", "seed", "max_frames") and isinstance(val, float):
                 val = int(val)
         except ValueError:
             pass

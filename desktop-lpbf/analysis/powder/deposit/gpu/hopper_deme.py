@@ -90,6 +90,44 @@ def case_dir(name, smoke=False):
     return os.path.join(dc.WORK, "hopper", name + ("_smoke" if smoke else ""))
 
 
+def motion_table(c, mm):
+    """MuJoCo's table for the case (motor_mujoco.dem_motion). With f_hz and/or a_scale set (issue 502's frequency x
+    amplitude sweep), the motor's waveform at the case's voltage is time-warped to f_hz and scaled by a_scale about
+    its rest values: the slit's x and z vibration and the cord's x vibration are multiplied by a_scale, the cord's gap
+    about its rest gap (run() still keeps the cord g_min above the bed). The stage's speed is left alone."""
+    f_hz, a_sc = c.get("f_hz"), c.get("a_scale")
+    t_end = c["t_end"] + 0.01
+    if c["volts"] is None or not (f_hz or a_sc):
+        return mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None, t_end=t_end,
+                             t_stage=c.get("t_stage", 0.05), hopper=c["hopper"], pos=c.get("pos", "mid"),
+                             t_off=c.get("t_off"))
+    a_sc = float(a_sc or 1.0)
+    probe, _ = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=0.31, t_stage=c.get("t_stage", 0.05),
+                             hopper=c["hopper"], pos=c.get("pos", "mid"))
+    t = probe[:, 0]
+    sel = t > 0.15                                                       # the motor is up to speed by then
+    tt = np.linspace(t[sel][0], t[sel][-1], 2 ** 14)
+    sp = sum(np.abs(np.fft.rfft(np.interp(tt, t, probe[:, j]) - np.mean(probe[sel, j]))) for j in (2, 3))
+    fq = np.fft.rfftfreq(tt.size, tt[1] - tt[0])
+    band = (fq > 40.0) & (fq < 220.0)                                    # the motor's own speed (80-170 Hz, 6-12 V);
+    f0 = float(fq[band][np.argmax(sp[band])])                            # the Ø40's x has a strong 2nd harmonic
+    ratio = float(f_hz) / f0 if f_hz else 1.0
+    base, info = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=t_end * max(1.0, ratio) + 0.01,
+                               t_stage=c.get("t_stage", 0.05), hopper=c["hopper"], pos=c.get("pos", "mid"),
+                               t_off=c.get("t_off"))
+    tb = base[:, 0]
+    tn = tb[tb <= t_end + 1e-12]
+    out = np.empty((tn.size, base.shape[1]))
+    out[:, 0] = tn
+    out[:, 1] = np.interp(tn, tb, base[:, 1])
+    for j in (2, 3, 4):
+        out[:, j] = a_sc * np.interp(tn * ratio, tb, base[:, j])
+    g0 = base[0, 5]
+    out[:, 5] = g0 + a_sc * (np.interp(tn * ratio, tb, base[:, 5]) - g0)
+    info = dict(info, f_base_hz=f0, f_hz=f0 * ratio, a_scale=a_sc, warp="issue 502: MuJoCo waveform time-warped and scaled")
+    return out, info
+
+
 def prep(name, smoke=False):
     c = config(name, smoke)
     cdir = case_dir(name, smoke)
@@ -98,9 +136,7 @@ def prep(name, smoke=False):
     for z in (hd.Z_LIP, 0.5 * (hd.Z_LIP + z_top), z_top):           # one source of truth for the V
         assert abs(float(halfwidth(hop, slit, z)) - hd.inner_halfwidth(hop, slit, z)) < 1e-12
     import motor_mujoco as mm
-    tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None,
-                              t_end=c["t_end"] + 0.01, t_stage=c.get("t_stage", 0.05), hopper=hop,
-                              pos=c.get("pos", "mid"), t_off=c.get("t_off"))
+    tab, info = motion_table(c, mm)
     np.savetxt(os.path.join(cdir, "motion.csv"), tab, delimiter=",", fmt="%.7e")
     zs = np.linspace(hd.Z_LIP, z_top, 200)
     area = np.trapezoid(2 * halfwidth(hop, slit, zs), zs)

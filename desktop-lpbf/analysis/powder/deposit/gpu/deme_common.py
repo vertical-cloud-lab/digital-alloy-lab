@@ -35,7 +35,7 @@ WORK = os.environ.get("DEME_WORK", os.path.join(os.environ.get("DEPOSIT_WORK", "
 
 # ------------------------------------------------------------------ contact law ----------------------------------
 PAIR_PROPS = ("p_E", "p_Kt", "p_eta", "p_xt", "p_mu", "p_g", "p_kr", "p_gr", "p_mur")
-MAT_PROPS = ("p_Rw",)
+MAT_PROPS = ("p_Rw", "p_dcap")
 WILDCARDS = ("ht_x", "ht_y", "ht_z", "hr_x", "hr_y", "hr_z", "h_tw", "jtouch")
 
 ROLL_CAP = None        # off: LAMMPS's kr and gr. A number caps them at that fraction of the explicit limit (JKR_MODEL)
@@ -58,7 +58,18 @@ JKR_MODEL = r"""
     } else {
         Reff = fmaxf(rA, rB);
     }
-    const float delta = (float)overlapDepth;
+    float delta = (float)overlapDepth;
+    {
+        // p_dcap (per material, 0 = off): the overlap the force sees is capped at p_dcap x the sphere's radius. Set on
+        // a compliant or round tool (issue 502: FT-1's silicone cord, the roller) riding on a rigid land: a sphere
+        // wedged under it then passes under at a bounded force, as it would under silicone, instead of being crushed
+        // (a kinematic, rigid cord crushes it and DEME aborts, #346 item 6).
+        const float cap = fmaxf(p_dcap[bodyAMatType], p_dcap[bodyBMatType]);
+        if (cap > 0.f) {
+            const float rp = wallA ? BRadius : ARadius;
+            delta = fminf(delta, cap * rp);
+        }
+    }
     // LAMMPS GranSubModNormalJKR::touch(): once touching, held until the pull-off distance
     const float dpull = (gco > 0.f) ? 1.2277228507842888f * cbrtf(Reff * gco * gco / (Emx * Emx)) : 0.f;
     const bool touching = (delta > 0.f) || (jtouch > 0.5f && delta > -dpull);
@@ -250,14 +261,17 @@ def jkr_check(Emix, gam, R, delta):
 
 
 # ------------------------------------------------------------------ materials ------------------------------------
-def material_table(models, radii=None):
+def material_table(models, radii=None, caps=None):
     """models: {name: dem.model() string}; the first is the powder (powder-powder), each other one the powder's
-    contact with that wall. radii: {name: wall radius of curvature} (0 = flat). Returns {name: {prop: value}}."""
+    contact with that wall. radii: {name: wall radius of curvature} (0 = flat). caps: {name: overlap cap as a fraction
+    of the sphere's radius} (0 = none; JKR_MODEL's p_dcap). Returns {name: {prop: value}}."""
     radii = radii or {}
+    caps = caps or {}
     out = {}
     for k, s in models.items():
         d = lammps_terms(s)
         d["p_Rw"] = float(radii.get(k, 0.0))
+        d["p_dcap"] = float(caps.get(k, 0.0))
         out[k] = d
     return out
 

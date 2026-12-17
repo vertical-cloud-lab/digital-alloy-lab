@@ -1,0 +1,82 @@
+"""The case lists for s3d.py on ORC (issue 502). Each line: "name --key value ...", one case.
+
+    python matrix.py          # writes orc/cases_*.txt and prints the counts
+
+m1: the 12 mm plate section ("sec" bed: FT-1's piston gaps, land and overflow slot at either end of a 12 mm stretch
+of plate), 1 mm wide, 10 layers, at FT-1's 40 mm/s and 30 um unless a case says otherwise. Powder: #346's spec PSD
+(D50 37 um, 20-75 um) with #346's contact set (Gamma 1 mJ/m2, mu 0.5, mu_r 0.2), unless a case says otherwise.
+fl: the full-length beds (the 39.8 mm and 112 mm plates), 10 layers, long --time.
+cn: canaries: short, fast cases that reach the layer changes quickly.
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOLS = ("cord", "steel", "rubber", "brush", "roller")
+FEEDS = ("sheet", "pile", "doser", "chamber", "two-sided")
+BASE = "--bed sec --W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.01"
+LOTS = ("09pol5", "4yghtr", "9fxeqt", "abc57t", "by02uy", "c3k0n5", "lo7ty1")
+
+
+def m1():
+    out = []
+    add = lambda name, extra="": out.append(f"m1_{name} {BASE} {extra}".rstrip())  # noqa: E731
+    # A. every tool with every feed, 30 um
+    for t in TOOLS:
+        for f in FEEDS:
+            add(f"{t}_{f}", f"--tool {t} --feed {f}")
+    # B. thinner layers with the hopper's sheet
+    for t in TOOLS:
+        add(f"{t}_sheet_dz20", f"--tool {t} --feed sheet --dz 20e-6")
+    for t in ("cord", "steel", "roller"):
+        add(f"{t}_sheet_dz15", f"--tool {t} --feed sheet --dz 15e-6")
+    # C. recoat speed
+    for t in ("cord", "steel"):
+        for v in ("0.02", "0.08"):
+            add(f"{t}_sheet_v{int(float(v) * 1e3)}", f"--tool {t} --feed sheet --v {v}")
+    # D. the tool's gap over the land (blade gap above the layer)
+    for t in ("cord", "steel"):
+        for lift in ("10e-6", "20e-6"):
+            add(f"{t}_sheet_lift{int(float(lift) * 1e6)}", f"--tool {t} --feed sheet --lift {lift}")
+    # E. powders: commercial 20-63 um and the lab's lots, sieved 20-63 um (as atomized they run to 280 um, D50 ~100 um
+    # by volume: far coarser than a 30 um layer, so they are not run)
+    add("cord_sheet_c2063", "--tool cord --feed sheet --psd c2063")
+    for lot in LOTS:
+        add(f"cord_sheet_lot_{lot}", f"--tool cord --feed sheet --psd lot:{lot}")
+    # F. prior ensemble over cohesion, sliding and rolling friction (until #501's posterior lands)
+    prior = {"g05": "--gamma-w 0.5 --mu-pp 0.4 --mu-r 0.1", "g2": "--gamma-w 2", "g3": "--gamma-w 3",
+             "g1lo": "--mu-pp 0.3 --mu-r 0.05", "g1hi": "--mu-pp 0.7 --mu-r 0.3"}
+    for k, v in prior.items():
+        add(f"cord_sheet_{k}", f"--tool cord --feed sheet {v}")
+    for k in ("g05", "g2"):
+        add(f"cord_chamber_{k}", f"--tool cord --feed chamber {prior[k]}")
+        add(f"steel_sheet_{k}", f"--tool steel --feed sheet {prior[k]}")
+    # G. FT-1 as drawn: the return at the spread's height, before the plate steps down
+    add("cord_sheet_retsim", "--tool cord --feed sheet --ret sim")
+    add("cord_sheet_dz20_retsim", "--tool cord --feed sheet --dz 20e-6 --ret sim")
+    # H. dose
+    for dfac in ("1.5", "3"):
+        add(f"cord_sheet_dose{dfac.replace('.', 'p')}", f"--tool cord --feed sheet --dose-factor {dfac}")
+    return out
+
+
+def fl():
+    b = "--W 1e-3 --refine 5e-4 --layers 10 --frame-layers 0,9 --frame-dt 0.02"
+    return [f"fl_d40_cord_sheet --bed d40 {b} --tool cord --feed sheet",
+            f"fl_d40_cord_chamber --bed d40 {b} --tool cord --feed chamber",
+            f"fl_d40_steel_sheet --bed d40 {b} --tool steel --feed sheet",
+            f"fl_d40_cord_sheet_dz20 --bed d40 {b} --tool cord --feed sheet --dz 20e-6",
+            f"fl_t3_cord_sheet --bed t3 {b} --tool cord --feed sheet"]
+
+
+def cn():
+    b = "--bed sec --Lp 2e-3 --W 5e-4 --refine 5e-4 --layers 3 --v 0.1 --frame-layers 2 --frame-dt 0.01"
+    return [f"cn_{t}_{f} {b} --tool {t} --feed {f}" for t, f in
+            (("cord", "sheet"), ("cord", "chamber"), ("cord", "two-sided"), ("roller", "pile"), ("brush", "doser"),
+             ("steel", "chamber"))]
+
+
+if __name__ == "__main__":
+    for name, rows in (("m1", m1()), ("fl", fl()), ("cn", cn())):
+        path = os.path.join(HERE, "orc", f"cases_{name}.txt")
+        open(path, "w").write("\n".join(rows) + "\n")
+        print(name, len(rows), path)
