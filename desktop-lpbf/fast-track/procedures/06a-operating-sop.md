@@ -74,7 +74,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
    every build).
 3. **Look along the blade's silicone cord**; cut a new one at any nick (maintenance plan).
 4. **Vacuum the gap around the plate** (only with a vacuum listed for Class II Group E, question EHS-P5; otherwise
-   damp wipes) and check the piston runs its full stroke.
+   brush it out, [P-07e](07e-depowder.md) §3 step 7) and check the piston runs its full stroke.
 5. **Fill the hopper** with a dried lot ([P-07a](07a-hopper-fill.md)) and empty the overflow and the calibration cup
    ([P-07c](07c-cup-overflow-refill.md)). If the lot is new, calibrate the dose ([P-07c](07c-cup-overflow-refill.md)
    §2).

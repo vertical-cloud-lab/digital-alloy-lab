@@ -71,7 +71,7 @@ At safe-to-open, in the unloading sequence of [P-07e](07e-depowder.md):
    not overfill it (§4).
 4. **Weigh the cup with what's in it, then tip it into a bonded steel can** (the "recovered" can, bonded to the frame
    with S17). Log the overflow's mass: the strokes' doses less the layers' powder should match it, which is the
-   build's own check on the cold calibration (*proposal*, §2).
+   build's own check on the cold calibration (*estimate*: a mass balance, §2).
 5. Brush the cup clean over the can with the horsehair brush, and refit it.
 
 ## 4. Refilling the hopper or emptying the overflow during a build: not allowed yet
