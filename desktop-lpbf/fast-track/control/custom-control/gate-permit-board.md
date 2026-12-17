@@ -29,6 +29,38 @@ the only thing between a person and the beam. The board protects the laser, the 
 software. Don't route anything from the chain through it, and don't count it in PR 500's performance-level
 calculation.
 
+**What it can't catch.** P3 times the gate, not the mirrors. So it can't be set tighter than the longest good
+polyline, and it can't see a brief still exposure: the committed programs' zero-length marks each light one spot for
+260 µs (README §5). Those are for the checks made when a list is loaded: the planner's short-mark rule (A4), the
+card-unit check (A2) and, on issue 549's controller, FW-5 and FW-14 ([`firmware-requirements.md`](firmware-requirements.md)).
+P4 sees stillness directly, but only after about 1 ms.
+
+## How it fits issue 549's controller (PR #556)
+
+[PR #556](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556)'s protocol v1 puts its own hardware
+one-shot on the controller (`WD_OK`). It is fed by the XY2-100 SYNC line and by a 1 ms heartbeat from core 1, and it
+drops the gate 30 µs after frames stop or 5 ms after core 1 hangs. That covers what stops the frames. This board
+covers what keeps them running:
+- a long laser-off or polygon delay;
+- a units bug in MARK_SPEED;
+- a firmware bug that defeats the list checks;
+- the O₂ and host permits, which v1 doesn't take.
+
+The two don't overlap.
+
+Issue 549's second follow-up asks whether to build a custom PCB for the controller, with a hardware watchdog on the
+gate. If it does, this board's stage 1 can go on that PCB as a separate section: the P1 optocouplers, the P3 timer and
+its switches, the latch, the reset button, the AND gate and the output buffer. That saves the box and a cable, about
+$15-30 (estimate). The conditions that keep it independent:
+- the RP2350 drives only GATE_REQ into the section, and reads PERMIT_OK and the permit lines as inputs. Nothing from
+  the MCU can set or reset the latch, or change T_max;
+- the latch resets only from the physical button;
+- the AND gate, the buffer and the pull-down are the last parts before the gate's connector, after the controller's
+  own `WD_OK` AND;
+- P4, if fitted there, runs on its own small MCU, not on the RP2350 that makes the frames.
+
+If the RTC4 fallback is used instead, build the standalone box.
+
 ## Stage 1 parts (estimates)
 
 | Part | Example | Each (estimate) |
