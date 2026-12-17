@@ -186,3 +186,243 @@ def chain_proof_test(sup, devices=("estop", "key", "lid", "beam_tube"),
         sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
         out.append(dict(device=dev, opened_chain=dropped))
     return out
+
+
+# ------------------------------------------------------------------------------------------------- the monthly checks
+# Issue 490 (the every-step video's chapter 8, 8.0021-8.0023; reliability/maintenance-plan.md, "Monthly"): each check
+# that the machine can run or read, scripted, and one runner that writes a dated record. A person still does what
+# needs hands: the bump gas, the reference thermometer, the handheld manometer while no box-pressure transmitter is
+# fitted, the dump's meter, and the look at the heater leads. Pass marks marked (estimate) are to be set from the
+# first months' records.
+
+MONTHLY_POWER_TOL = 0.10        # measured power within 10 % of the calibration (estimate: the plan sets no band yet)
+MONTHLY_POWER_DRIFT = 0.05      # and within 5 % of last month's reading at the same setting (estimate)
+LEAK_MAX_DECAY_MBAR = 5.0       # the closed box keeps at least half of +10 mbar over 10 min (estimate)
+LEAK_TREND = 1.5                # a decay over 1.5 x the first month's is a gasket or a joint going (estimate)
+TC_REF_UNCERTAINTY_C = 0.5      # the reference thermometer's own uncertainty, added to the tolerance (estimate)
+
+
+def tc_tolerance_C(t: float) -> float:
+    """IEC 60584-1 class 2 for type K: +/-2.5 C, or +/-0.0075 |t| above 333 C."""
+    return max(2.5, 0.0075 * abs(t))
+
+
+def dump_layer(P_W: float, v_mm_s: float = 200.0, size_mm: float = 10.0, pitch_mm: float = 0.5,
+               center=(0.0, 0.0), index: int = 0) -> Layer:
+    """A raster over the dump's absorber (state S2: the beam goes into the dump), lines alternating in x."""
+    n = int(round(size_mm / pitch_mm)) + 1
+    x0, x1 = center[0] - size_mm / 2, center[0] + size_mm / 2
+    rows = []
+    for i in range(n):
+        y = center[1] - size_mm / 2 + i * pitch_mm
+        rows.append([x0, y, x1, y] if i % 2 == 0 else [x1, y, x0, y])
+    segs = np.array(rows, float)
+    return Layer(index, 0.0, segs, np.full(n, P_W), np.full(n, v_mm_s), np.zeros(n, np.uint8),
+                 np.zeros(n, np.uint8))
+
+
+def laser_power_check(sup, read_W: Callable[[float], float], powers_W=(100.0, 200.0, 350.0), fire_s: float = 30.0,
+                      history: Optional[dict] = None, tol: float = MONTHLY_POWER_TOL,
+                      drift: float = MONTHLY_POWER_DRIFT) -> List[dict]:
+    """Monthly (L1): the laser into the calorimetric dump (parts.csv L9) at three settings, each for fire_s, against
+    the calibration (Config.laser.calibration, which the arrival's calorimetric check sets) and against last month's
+    readings (history: {P_W: measured_W}). read_W(P) is the dump's reading for setting P, after the lists (its meter,
+    or the water's flow and temperature rise). Run in state S2 (the dump in the beam), armed (READY); the lists are a
+    raster over the dump's absorber, so the beam never parks."""
+    m = sup.m
+    out = []
+    for i, P in enumerate(powers_W):
+        lay = dump_layer(P, index=i)
+        t0 = sup.clock.now()
+        while sup.clock.now() - t0 < fire_s:
+            planned = m.scan.load_layer(lay, sup.cfg.laser)
+            sup.scanning = True
+            m.scan.start()
+            ok = sup.wait_until(lambda: not m.scan.busy(), planned["t_list"] + 1.0)
+            sup.scanning = False
+            if not ok:
+                m.scan.stop()
+                raise Fault(Code.RTC_ERROR, "dump raster overran", sup.clock.now())
+        meas = float(read_W(P))
+        last = None if history is None else history.get(P)
+        row = dict(P_W=P, measured_W=round(meas, 1), ratio=round(meas / P, 3),
+                   in_band=abs(meas - P) <= tol * P,
+                   last_W=last, drift=None if not last else round(meas / last - 1.0, 3))
+        row["passed"] = row["in_band"] and (last is None or abs(meas / last - 1.0) <= drift)
+        out.append(row)
+    sup.log.event("commission", "MONTHLY_POWER", str(out))
+    return out
+
+
+def room_o2_bump_test(sup, apply_gas: Callable[[bool], None], timeout: float = 120.0) -> dict:
+    """Monthly (G3, X2): the room O2 monitor's bump test with its kit (parts.csv S23). apply_gas(True) puts the kit's
+    gas on the sensor, apply_gas(False) takes it off. Pass: the reading falls under the alarm and the monitor's
+    relay (ROOM_O2_OK, K4) opens within timeout, then both come back. Run with the box idle: K4 shuts both argon
+    valves while it is open. The I/O node is read directly, since the supervisor's poll would stop on ROOM_O2_LOW."""
+    g = sup.cfg.gas
+    t0 = sup.clock.now()
+
+    def snap():
+        return sup.m.io.snapshot()
+
+    apply_gas(True)
+    low, t_alarm, lowest = None, None, 100.0
+    while sup.clock.now() - t0 < timeout:
+        s = snap()
+        lowest = min(lowest, s["room_o2_pct"])
+        if s["room_o2_pct"] < g.room_alarm_pct and not s["ROOM_O2_OK"]:
+            low, t_alarm = True, sup.clock.now() - t0
+            break
+        sup.clock.sleep(0.5)
+    apply_gas(False)
+    t1 = sup.clock.now()
+    back = None
+    while sup.clock.now() - t1 < timeout:
+        s = snap()
+        if s["room_o2_pct"] >= g.room_alarm_pct and s["ROOM_O2_OK"]:
+            back = sup.clock.now() - t1
+            break
+        sup.clock.sleep(0.5)
+    res = dict(alarm_s=None if t_alarm is None else round(t_alarm, 1), lowest_pct=round(lowest, 2),
+               recovered_s=None if back is None else round(back, 1), passed=bool(low) and back is not None)
+    sup.log.event("commission", "MONTHLY_ROOM_O2", str(res))
+    return res
+
+
+MONITOR_OF = {"estop": "ESTOP_OK", "key": "KEY_ON", "lid": "LID_CLOSED", "beam_tube": "TUBE_CLOSED",
+              "water": "WATER_OK"}
+
+
+def interlock_monitor_check(sup, operate: Callable[[str, bool], None],
+                            devices=("estop", "key", "lid", "beam_tube", "water"), timeout: float = 60.0) -> List[dict]:
+    """Monthly (L3), the laser disarmed, the guide laser only: each device alone opens the chain AND reads open on its
+    own monitor input, and no other monitor input moves (issue 490: the inputs that name the open contact). 'water'
+    is the cooling string: close the loop's supply valve; K6 drops, its NC (K6_RELEASED) must read closed. A device
+    whose chain opens but whose input doesn't follow has a broken monitor wire: the fault would be named wrong."""
+    from .hw.interfaces import MONITOR_INPUTS
+    sup.m.laser.emission(False)
+    sup.armed = False
+    out = []
+    for dev in devices:
+        key = MONITOR_OF[dev]
+        before = sup.m.io.snapshot()
+        sup.log.event("prompt", f"MONTHLY_{dev.upper()}", f"open the {dev} alone")
+        operate(dev, True)
+        dropped = sup.wait_until(lambda: not sup.snap["SAFETY_OK"], timeout, poll=0.2)
+        s = sup.m.io.snapshot()
+        named = not s.get(key, True)
+        moved = sorted(k for k in MONITOR_INPUTS if k not in (key, "K6_RELEASED") and k in s
+                       and bool(s[k]) != bool(before.get(k)))
+        k6 = None if dev != "water" else bool(s.get("K6_RELEASED"))
+        operate(dev, False)
+        if dev == "water":
+            sup.wait_until(lambda: bool(sup.snap.get("WATER_OK")), timeout, poll=0.5)
+        sup.ask("safety_reset", "close it again and press SAFETY RESET", lambda: sup.snap["SAFETY_OK"], timeout)
+        row = dict(device=dev, opened_chain=dropped, named=named, others_moved=moved)
+        if k6 is not None:
+            row["k6_nc_closed"] = k6
+        row["passed"] = dropped and named and not moved and (k6 is None or k6)
+        out.append(row)
+    sup.log.event("commission", "MONTHLY_INTERLOCKS", str(out))
+    return out
+
+
+def leak_test(sup, read_mbar: Callable[[], float], start_mbar: float = 10.0, hold_s: float = 600.0,
+              every_s: float = 10.0, fill_timeout_s: float = 120.0, first_decay_mbar: Optional[float] = None) -> dict:
+    """Monthly (G4): fill the closed box with argon to +start_mbar, shut the argon, and log the pressure for hold_s.
+    read_mbar() is the box's gauge pressure (a handheld manometer on the box's test port until a box-pressure
+    transmitter is fitted). The exhaust capped and the vent and the trace sample shut; the loop's blower off. Pass:
+    a decay under LEAK_MAX_DECAY_MBAR, and under LEAK_TREND x the first month's (first_decay_mbar)."""
+    for name in ("VENT", "TRACE_SAMPLE", "ARGON_LOW", "BLOWER"):
+        sup.set_out(name, False)
+    sup.set_out("ARGON", True)
+    t0 = sup.clock.now()
+    try:
+        while read_mbar() < start_mbar:
+            if sup.clock.now() - t0 > fill_timeout_s:
+                raise Fault(Code.O2_TIMEOUT, f"leak test: the box reached only {read_mbar():.1f} mbar in "
+                                             f"{fill_timeout_s:.0f} s (the exhaust open, or a gross leak)",
+                            sup.clock.now())
+            sup.clock.sleep(1.0)
+    finally:
+        sup.set_out("ARGON", False)
+    t1 = sup.clock.now()
+    trace = []
+    while True:
+        dt = sup.clock.now() - t1
+        trace.append((round(dt, 1), round(float(read_mbar()), 3)))
+        if dt >= hold_s:
+            break
+        sup.clock.sleep(every_s)
+    p0, p1 = trace[0][1], trace[-1][1]
+    decay = p0 - p1
+    tau = None
+    if p1 > 0 and p0 > p1:
+        tau = round(hold_s / math.log(p0 / p1), 0)
+    # the leak that decay means, at the start: V dP/dt / P_atm (L/min), with Provo's 85.6 kPa (estimate)
+    leak_Lpm = sup.cfg.gas.box_volume_L * (decay / hold_s * 60.0) / 856.0
+    res = dict(start_mbar=p0, end_mbar=p1, decay_mbar=round(decay, 3), tau_s=tau, leak_Lpm=round(leak_Lpm, 5),
+               first_decay_mbar=first_decay_mbar, trace=trace)
+    res["passed"] = decay <= LEAK_MAX_DECAY_MBAR and (first_decay_mbar is None or
+                                                      decay <= LEAK_TREND * max(first_decay_mbar, 0.1))
+    sup.log.event("commission", "MONTHLY_LEAK", str({k: v for k, v in res.items() if k != "trace"}))
+    return res
+
+
+def thermocouple_check(sup, reference: Callable[[str], float],
+                       channels=("plate_C", "block_C", "window", "beam_tube", "box_air", "stage")) -> List[dict]:
+    """Monthly (P2): each thermocouple against a reference thermometer at the same spot (reference(channel) -> C).
+    Pass within IEC 60584-1 class 2 for type K plus the reference's own TC_REF_UNCERTAINTY_C. The CN708 limit
+    controller's own thermocouple is read off its display by hand; the heater leads' strain relief is a look."""
+    s = sup.poll()
+    out = []
+    for ch in channels:
+        v, ref = float(s[ch]), float(reference(ch))
+        tol = tc_tolerance_C(ref) + TC_REF_UNCERTAINTY_C
+        out.append(dict(channel=ch, reading_C=round(v, 2), reference_C=round(ref, 2), diff_C=round(v - ref, 2),
+                        tol_C=round(tol, 2), passed=math.isfinite(v) and abs(v - ref) <= tol))
+    sup.log.event("commission", "MONTHLY_TC", str(out))
+    return out
+
+
+def monthly_checks(sup, out_dir, date: str, power=None, room_o2=None, interlocks=None, leak=None,
+                   thermocouples=None, ladder: bool = False, notes: str = "") -> dict:
+    """Run the monthly checks that have what they need, and write <out_dir>/monthly-<date>.json. Each argument is the
+    keyword arguments of its check (None skips it): power -> laser_power_check, room_o2 -> room_o2_bump_test,
+    interlocks -> interlock_monitor_check, leak -> leak_test, thermocouples -> thermocouple_check; ladder runs
+    focus_ladder (the scanner grid is read off the witness plate by hand). The record carries a downtime-log row
+    (reliability/downtime-log.csv's columns: the monthly checks are cause X3)."""
+    import json
+    import pathlib
+    t0 = sup.clock.now()
+    rec = dict(date=date, checks={}, skipped=[])
+    plan = [("power", power, laser_power_check), ("room_o2", room_o2, room_o2_bump_test),
+            ("interlocks", interlocks, interlock_monitor_check), ("leak", leak, leak_test),
+            ("thermocouples", thermocouples, thermocouple_check)]
+    if ladder:
+        rec["checks"]["focus_ladder"] = focus_ladder(sup)
+    for name, kw, fn in plan:
+        if kw is None:
+            rec["skipped"].append(name)
+            continue
+        rec["checks"][name] = fn(sup, **kw)
+
+    def ok(v):
+        if isinstance(v, list):
+            return all(r.get("passed", True) for r in v)
+        return v.get("passed", True) if isinstance(v, dict) else True
+
+    rec["passed"] = all(ok(v) for v in rec["checks"].values())
+    rec["failed"] = [k for k, v in rec["checks"].items() if not ok(v)]
+    hands_on_h = round((sup.clock.now() - t0) / 3600.0, 2)
+    rec["downtime_row"] = dict(date=date, build_id="", cause_id="X3", during_build=0, build_lost=0,
+                               hands_on_h=hands_on_h, wait_service_d=0, wait_for="", wait_parts_d=0, part="",
+                               part_cost_usd=0, notes=("monthly checks" + (f"; failed: {', '.join(rec['failed'])}"
+                                                                         if rec["failed"] else "") +
+                                                       (f"; {notes}" if notes else "")))
+    path = pathlib.Path(out_dir) / f"monthly-{date}.json"
+    path.write_text(json.dumps(rec, indent=1, default=str))
+    rec["file"] = str(path)
+    sup.log.event("commission", "MONTHLY", f"{'passed' if rec['passed'] else 'FAILED: ' + ', '.join(rec['failed'])};"
+                                           f" record {path.name}")
+    return rec
