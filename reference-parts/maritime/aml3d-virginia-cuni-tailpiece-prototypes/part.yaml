@@ -1,0 +1,152 @@
+slug: aml3d-virginia-cuni-tailpiece-prototypes
+part: 'Copper-nickel tailpiece prototypes (AML3D, wire arc AM), Virginia-class submarine: typical flanged valve
+  tailpiece, NPS 3'
+catalog_id: aml3d-virginia-cuni-tailpiece-prototypes
+generated_utc: '2026-12-17T23:05:21Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give the process, the alloy family, the lead time and the order but no photo, size or system;
+    the model is a typical NPS 3 Class 150 flanged tailpiece, estimated throughout.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc additive manufacturing (AML3D ARCEMY), S1
+material: CuNi 70/30 (C71500)
+sources:
+  S1:
+    title: AML3D delivers AM components for testing on US Virginia-class nuclear submarines
+    org: Metal AM magazine
+    date: '2025-01-06'
+    url: https://www.metal-am.com/aml3d-delivers-am-components-for-testing-on-us-virginia-class-nuclear-submarines/
+    license: copyrighted, cited only
+    used_for: prototype copper-nickel tailpiece components, WAM, under five weeks against a 17-month conventional
+      lead time; no size or photo
+  S2:
+    title: AML3D is fast-tracking 3D printed parts for U.S. Navy submarines
+    org: 3DPrint.com
+    date: '2025-01-08'
+    url: https://3dprint.com/315514/aml3d-is-fast-tracking-3d-printed-parts-for-u-s-navy-submarines/
+    license: copyrighted, cited only
+    used_for: says the tailpiece is at the rear of the submarine and supports the propeller or rudder (doubtful;
+      see notes)
+  S3:
+    title: ASME B16.5 Class 150 flange table and ASME B36.10 pipe OD (standard tables, as coded in _lib/marine_shapes.py)
+    org: ASME
+    date: n/a
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: NPS 3 flange and pipe dimensions
+dimensions:
+  flange_od:
+    value: 190.5
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 3 (est. class size; S1 gives none)
+    uncertainty: typical
+  flange_t:
+    value: 23.9
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 3
+    uncertainty: typical
+  bc:
+    value: 152.4
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 3
+    uncertainty: typical
+  n_bolts:
+    value: 4
+    unit: '-'
+    source: S3 ASME B16.5 Cl 150, NPS 3
+    uncertainty: ''
+  hole:
+    value: 19.1
+    unit: mm
+    source: S3 ASME B16.5 Cl 150, NPS 3
+    uncertainty: typical
+  pipe_od:
+    value: 88.9
+    unit: mm
+    source: S3 ASME B36.10, NPS 3
+    uncertainty: typical
+  wall:
+    value: 7.0
+    unit: mm
+    source: 'est.: heavy-wall copper-nickel tail for a valve end'
+    uncertainty: +-2 mm
+  tail_len:
+    value: 130.0
+    unit: mm
+    source: 'est.: tailpiece long enough to weld to the piping run'
+    uncertainty: +-40 mm
+  bevel:
+    value: 30.0
+    unit: deg
+    source: 'est.: standard 37.5 deg weld bevel, rounded'
+    uncertainty: +-7 deg
+  boss_od:
+    value: 110.0
+    unit: mm
+    source: 'est.: thickened collar behind the flange where the valve end seats'
+    uncertainty: +-15 mm
+  boss_len:
+    value: 28.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+plausible_features:
+- NPS 3 Class 150 flange and a 7 mm wall tail
+- a valve-end collar behind the flange
+- '70/30 copper-nickel (S1: ''copper-nickel'')'
+pins_down:
+- copper-nickel tailpiece components, WAM, built in under five weeks instead of about 17 months (S1)
+- prototypes for testing and in-service trials aboard a Virginia-class submarine, January 2025 (S1)
+still_guessed:
+- what the tailpiece is (valve end fitting here; S2 says rear of the boat, which seems doubtful)
+- size, class and every dimension
+- alloy grade
+model:
+  bbox_mm:
+  - 190.5
+  - 189.967
+  - 181.9
+  volume_mm3: 898497.2
+  valid_solid: true
+  mass_g_in_original_material: 8032.6
+  mass_g_in_AlSi10Mg: 2399.0
+  stl_triangles: 1654
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0605
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 190.5
+      - 189.97
+      height_mm: 181.9
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0825
+      up_axis: z
+      footprint_dia_mm: 190.5
+      height_mm: 181.9
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0825
+      up_axis: z
+      footprint_dia_mm: 190.5
+      height_mm: 181.9
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0825
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0825x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aml3d-virginia-cuni-tailpiece-prototypes.step
+  stl: aml3d-virginia-cuni-tailpiece-prototypes.stl
+  render: render.png
+notes: Order value and delivery details are in S1; Austal's later order for three large CuNi fluid control components
+  is a separate row.
+section_suggestion: the whole tailpiece (190 x 190 x 180 mm) is too big for T3; a full-size 100 x 45 mm half-wall
+  slice through the flange, collar and tail, 11 mm thick, fits T3

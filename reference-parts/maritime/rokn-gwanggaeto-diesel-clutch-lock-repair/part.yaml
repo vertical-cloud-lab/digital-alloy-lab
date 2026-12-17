@@ -1,0 +1,143 @@
+slug: rokn-gwanggaeto-diesel-clutch-lock-repair
+part: Clutch locking device of a diesel engine, destroyer Gwanggaeto the Great (ROKN), worn part rebuilt by laser-wire
+  DED
+catalog_id: rokn-gwanggaeto-diesel-clutch-lock-repair
+generated_utc: '2026-12-17T22:59:12Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 name the part, its job, its process and that the damaged area was narrow and thin, but give
+    no dimensions and the photos show no scale; it is drawn as a plausible toothed locking ring with a thin rim.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Laser-wire DED repair (robot arm, wire feeder and laser; KITECH), then machining
+material: AISI 4340
+sources:
+  S1:
+    title: Navy ship engine parts repaired by metal 3D printing (The Asia Business Daily)
+    org: The Asia Business Daily
+    date: '2023-04-10'
+    url: https://www.asiae.co.kr/en/article/2023041014093163595
+    license: copyrighted, cited only
+    used_for: clutch locking device, a reducer in the diesel engine; worn; replacement takes more than 3 months;
+      laser-wire DED repair
+  S2:
+    title: Navy engine part repaired by metal wire 3D printing (Financial News)
+    org: Financial News (fnnews)
+    date: '2023-04-10'
+    url: https://www.fnnews.com/news/202304100929066510
+    license: copyrighted, cited only
+    used_for: robot arm, wire feeder and laser; damaged area narrow and thin; photos of the repair and the installation;
+      no dimensions
+dimensions:
+  od:
+    value: 180.0
+    unit: mm
+    source: 'est.: a clutch lock ring of a medium-speed marine diesel gear, no size published'
+    uncertainty: +-40 %
+  bore:
+    value: 110.0
+    unit: mm
+    source: 'est.: bore of the lock ring on its hub'
+    uncertainty: +-40 %
+  length:
+    value: 48.0
+    unit: mm
+    source: 'est.: axial length of the toothed section'
+    uncertainty: +-40 %
+  n_teeth:
+    value: 30
+    unit: count
+    source: 'est.: external lock teeth'
+    uncertainty: +-10
+  tooth_h:
+    value: 9.0
+    unit: mm
+    source: 'est.: tooth height'
+    uncertainty: +-3 mm
+  rim_t:
+    value: 3.0
+    unit: mm
+    source: 'S1/S2: damaged area narrow and thin; est. a 3 mm thin retaining rim at one end'
+    uncertainty: +-1.5 mm
+  rim_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: radial height of the rim above the tooth root'
+    uncertainty: +-5 mm
+  repair_arc:
+    value: 50.0
+    unit: deg
+    source: 'est.: sector of the rim rebuilt by DED (S1/S2: narrow area)'
+    uncertainty: +-30 deg
+  n_holes:
+    value: 6
+    unit: count
+    source: 'est.: lubrication/lock holes through the web'
+    uncertainty: +-2
+  hole_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: hole diameter'
+    uncertainty: +-2 mm
+plausible_features:
+- 'the whole form: toothed ring with a thin end rim and web holes'
+- all dimensions
+- 'AISI 4340 as the steel (S1, S2: material not stated)'
+- 'the repaired sector: a 50 deg arc of the thin rim'
+pins_down:
+- a clutch locking device that acts as a reducer in the diesel engine (S1)
+- repaired by laser-wire DED with a robot, wire feeder and laser; a made-to-order replacement takes more than three
+  months (S1, S2)
+- the damaged area was narrow and thin (S1, S2)
+still_guessed:
+- form and size of the whole part
+- alloy
+- where on the part the damage was
+model:
+  bbox_mm:
+  - 189.882
+  - 189.941
+  - 51.0
+  volume_mm3: 650579.0
+  valid_solid: true
+  mass_g_in_original_material: 5107.0
+  mass_g_in_AlSi10Mg: 1737.0
+  stl_triangles: 3012
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2157
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 189.88
+      - 189.94
+      height_mm: 51.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1884
+      up_axis: z
+      footprint_dia_mm: 190.0
+      height_mm: 51.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1095
+      up_axis: z
+      footprint_dia_mm: 190.0
+      height_mm: 51.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2157
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.216x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rokn-gwanggaeto-diesel-clutch-lock-repair.step
+  stl: rokn-gwanggaeto-diesel-clutch-lock-repair.stl
+  render: render.png
+notes: 'A repair: the damaged volume is a narrow, thin region; the deposited volume in the model is the 50 deg sector
+  of the 3 mm rim. The part''s real design is not public.'
+section_suggestion: the ring is about 190 mm across and 51 mm tall; a full-size 11 mm slice through three teeth
+  and the thin rim (about 50 x 40 mm) fits T3

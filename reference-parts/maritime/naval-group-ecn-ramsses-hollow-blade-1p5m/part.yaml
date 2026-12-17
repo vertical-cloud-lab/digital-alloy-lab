@@ -1,0 +1,162 @@
+slug: naval-group-ecn-ramsses-hollow-blade-1p5m
+part: Hollow propeller blade demonstrator No. 2 (half scale, 1.5 m high), WAAM duplex stainless steel, 8-dof cell
+  (Naval Group, Centrale Nantes, RAMSSES)
+catalog_id: naval-group-ecn-ramsses-hollow-blade-1p5m
+generated_utc: '2026-12-17T23:01:40Z'
+fidelity:
+  grade: D
+  reason: S1-S3 give the blade height, scale, process, filler and the design wall thickness at full scale, but no
+    drawing with dimensions; the outline is a Wageningen-B-like blade of the scaled 7.5 m propeller (5 blades, EAR
+    0.8), so the form class is right and the section details are guessed.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), duplex stainless filler G 22 9 3 NL, 1.5 m blade
+material: Duplex 2205
+sources:
+  S1:
+    title: Hollow propeller blade by WAAM, Naval Group and Centrale Nantes (RAMSSES)
+    org: Centrale Nantes / GeM; Naval Group Research; J. Laser Manuf. Process. 2021
+    date: '2021'
+    url: https://arxiv.org/abs/2609.17104
+    license: copyrighted, cited only
+    used_for: Fig. 1 monobloc propeller with hollow blades, 7.5 m diameter; WAAM in one setup on an 8-dof cell;
+      blade No. 2 at half scale, 1.5 m high, torch kept vertical by the 8-dof cell, deviation maps of both faces
+  S2:
+    title: Design of hollow propeller blades (SIREHNA, Naval Group)
+    org: SIREHNA; Naval Group, Smart Ship Technology / SMP 2019
+    date: 2019-05
+    url: https://zenodo.org/records/2635190/files/paperSMP19_final.pdf
+    license: copyrighted, cited only
+    used_for: 'hollow-blade design rules at full scale: wall 115 mm at the root, 30 mm at 0.7R, minimum 10 mm, 20
+      mm near the tip; KCS reference propeller (5 blades, P/D about 1, EAR 0.8); Fig. 7 hollow blade on a flat-plate
+      root'
+  S3:
+    title: Naval Group and Centrale Nantes print the world's first hollow propeller blade
+    org: Ecole Centrale de Nantes
+    date: '2019-04-15'
+    url: https://research.ec-nantes.fr/en/reinvent-engineering/naval-group-and-centrale-nantes-print-the-worlds-first-hollow-propeller-blade
+    license: copyrighted, cited only
+    used_for: demonstrator at 1/3 scale, about 1 m high, about 300 kg (blade No. 1)
+dimensions:
+  D_full:
+    value: 7500.0
+    unit: mm
+    source: 'S1 Fig. 1: 7.5 m diameter container-ship propeller (S2 uses a 7.9 m KCS)'
+    uncertainty: +-5 %
+  scale:
+    value: 0.5
+    unit: mm
+    source: 'S1: 0.5 downscale of a 7.5 m propeller; 3750 mm propeller'
+    uncertainty: stated
+  D:
+    value: 3750.0
+    unit: mm
+    source: D_full x scale
+    uncertainty: +-5 %
+  blades:
+    value: 5
+    unit: count
+    source: 'S2: KCS propeller has 5 blades'
+    uncertainty: stated
+  height:
+    value: 1500.0
+    unit: mm
+    source: 'S1: 1.5 m high (our model: 0.985R - 0.2R = about 1.47 m)'
+    uncertainty: +-5 %
+  pitch_ratio:
+    value: 0.997
+    unit: mm
+    source: 'est.: KCS reference propeller P/D (S2 names the KCS but not its pitch in the row)'
+    uncertainty: +-0.1
+  bar:
+    value: 0.8
+    unit: mm
+    source: 'est.: KCS expanded area ratio 0.8'
+    uncertainty: +-0.1
+  skew:
+    value: 10.0
+    unit: deg
+    source: 'est.: moderate skew of a container-ship propeller'
+    uncertainty: +-8
+  wall_root:
+    value: 57.5
+    unit: mm
+    source: 'S2: design wall 115 mm at the root at full scale, scaled'
+    uncertainty: +-30 %
+  wall_07:
+    value: 15.0
+    unit: mm
+    source: 'S2: 30 mm at 0.7R at full scale, scaled'
+    uncertainty: +-30 %
+  wall_tip:
+    value: 10.0
+    unit: mm
+    source: 'S2: 20 mm near the tip at full scale, scaled (minimum 10 mm)'
+    uncertainty: +-30 %
+  plate_t:
+    value: 45.0
+    unit: mm
+    source: S2 Fig. 7 shows a flat-plate root; thickness est.
+    uncertainty: +-40 %
+plausible_features:
+- the blade's chord, thickness, skew and pitch (a B-series-like blade, not Naval Group's design)
+- a closed internal cavity of the stated wall thickness, with edge thickening
+- flat root plate size and thickness
+- Duplex 2205 as the closest density (filler G 22 9 3 NL is a 22Cr 9Ni 3Mo duplex)
+pins_down:
+- a hollow blade, 1.5 m high, the half of a 7.5 m container-ship propeller (S1, S3)
+- WAAM with a duplex stainless filler; blade built on a flat plate in one setup (S1, S2)
+- wall 115 mm at the root to 30 mm at 0.7R and 20 mm near the tip at full scale, minimum 10 mm (S2)
+still_guessed:
+- blade outline, pitch, skew and section thickness
+- cavity shape (assumed centered, rounded edges)
+- how the cavity opens at the root
+model:
+  bbox_mm:
+  - 928.594
+  - 1181.612
+  - 1516.089
+  volume_mm3: 101400689.3
+  valid_solid: true
+  mass_g_in_original_material: 790925.4
+  mass_g_in_AlSi10Mg: 270739.8
+  stl_triangles: 6908
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0118
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1181.61
+      - 1516.09
+      height_mm: 928.59
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0162
+      up_axis: x
+      footprint_dia_mm: 1708.16
+      height_mm: 928.59
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0125
+      up_axis: y
+      footprint_dia_mm: 1660.52
+      height_mm: 1181.61
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0162
+  fine_features:
+  - 'smallest wall 0.243 mm at 0.0162 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.648 mm at 0.0162 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0162x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: naval-group-ecn-ramsses-hollow-blade-1p5m.step
+  stl: naval-group-ecn-ramsses-hollow-blade-1p5m.stl
+  render: render.png
+notes: Distinct from demonstrator No. 1 (1 m, 6-dof robot, 34 % mass reduction). The model's cavity is closed; the
+  real blades presumably open at the root plate to drain powder or for inspection (not stated).
+section_suggestion: a full-size 11 mm tangential slice through the blade wall at 0.7R (about 100 x 40 mm) fits T3
+  and tests the 3-10 mm wall and edge

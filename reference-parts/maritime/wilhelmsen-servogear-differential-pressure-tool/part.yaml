@@ -1,0 +1,114 @@
+slug: wilhelmsen-servogear-differential-pressure-tool
+part: Servogear differential-pressure tool for the propulsion system (Wilhelmsen printed spare)
+catalog_id: wilhelmsen-servogear-differential-pressure-tool
+generated_utc: '2026-12-17T23:01:26Z'
+fidelity:
+  grade: B
+  reason: S1 states the size (28 x 50 x 52 mm), alloy family (AlSi) and process; the ports and passages are drawn
+    plausibly since the slide's photo was not scaled.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+    org: Wilhelmsen / SINTEF
+    date: '2023'
+    url: https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 8: Servogear tool for differential pressure on the propulsion system, LPBF, AlSi aluminum,
+      28 x 50 x 52 mm'
+dimensions:
+  x:
+    value: 28.0
+    unit: mm
+    source: 'S1 slide 8 (stated): 28 x 50 x 52 mm; the order of the three numbers is assumed'
+    uncertainty: stated
+  y:
+    value: 50.0
+    unit: mm
+    source: S1 slide 8 (stated)
+    uncertainty: stated
+  z:
+    value: 52.0
+    unit: mm
+    source: S1 slide 8 (stated)
+    uncertainty: stated
+  port_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: 1/4 in BSP port drilled for a pressure line (the tool measures the pressure difference between
+      two points)'
+    uncertainty: +-30 %
+  port_depth:
+    value: 24.0
+    unit: mm
+    source: 'est.: port depth'
+    uncertainty: +-30 %
+  bore:
+    value: 6.0
+    unit: mm
+    source: 'est.: connecting passage'
+    uncertainty: +-30 %
+  mount_d:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 mounting holes through the block'
+    uncertainty: +-20 %
+plausible_features:
+- a filleted block with four 1/4 in ports, connecting passages and two mounting holes
+- port positions and the axis assignment of 28, 50 and 52 mm
+- 'AlSi10Mg as the alloy (S1: an AlSi alloy)'
+pins_down:
+- 28 x 50 x 52 mm, LPBF, AlSi aluminum alloy, tool for differential pressure on a Servogear propulsion system (S1)
+still_guessed:
+- everything inside the envelope
+- port count and sizes
+model:
+  bbox_mm:
+  - 28.0
+  - 50.0
+  - 52.0
+  volume_mm3: 66569.2
+  valid_solid: true
+  mass_g_in_original_material: 177.7
+  mass_g_in_AlSi10Mg: 177.7
+  stl_triangles: 6178
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3929
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 50.0
+      - 52.0
+      height_mm: 28.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4963
+      up_axis: x
+      footprint_dia_mm: 72.14
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3
+      up_axis: y
+      footprint_dia_mm: 59.06
+      height_mm: 50.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4963
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.496x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wilhelmsen-servogear-differential-pressure-tool.step
+  stl: wilhelmsen-servogear-differential-pressure-tool.stl
+  render: render.png
+notes: The assignment of 28, 50 and 52 to axes is assumed.
+section_suggestion: 'the whole tool (28 x 50 x 52 mm) lies flat on T3 as 28 x 50 x 11 only if cut; print it standing
+  at 0.28x on D40 or a full-size half 28 x 50 x 26... too tall: use a 11 mm slice'

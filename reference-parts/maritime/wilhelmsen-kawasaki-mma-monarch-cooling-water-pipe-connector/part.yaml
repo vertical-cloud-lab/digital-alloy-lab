@@ -1,0 +1,139 @@
+slug: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
+part: Cooling water pipe connector, Kawasaki engine on an MMA Offshore vessel (Wilhelmsen printed spare)
+catalog_id: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector
+generated_utc: '2026-12-17T22:59:38Z'
+fidelity:
+  grade: D
+  reason: the sources show a photo of the connector but give no dimension, process or material; the form is a typical
+    short flanged cooling-water connector at DN50 size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (process not stated)
+material: Bronze (C90300)
+sources:
+  S1:
+    title: Kawasaki's 3D printed spare part flown to ship via drone
+    org: 3DPrint.com
+    date: '2021-04-27'
+    url: https://3dprint.com/281008/kawasakis-3d-printed-spare-part-flown-to-ship-via-drone/
+    license: copyrighted, cited only
+    used_for: photo 'The 3D printed cooling water pipe connector' (credit Wilhelmsen); no dimensions
+  S2:
+    title: 'Wilhelmsen: 3D printing, a stronger and more resilient supply chain for spare parts'
+    org: Wilhelmsen
+    date: n.d.
+    url: https://www.wilhelmsen.com/marine-products/digital-ventures-mp/3d-printing-Offering-A-Stronger-and-More-Resilient-Supply-Chain-for-Spare-Parts/
+    license: copyrighted, cited only
+    used_for: photo captioned '3D Printed Cooling Water Pipe Connector'
+  S3:
+    title: Wilhelmsen, On-demand manufacturing of spare parts (NAMC 2023 slides)
+    org: Wilhelmsen / SINTEF
+    date: '2023'
+    url: https://www.sintef.no/contentassets/2b8ec8146d3c4de2a6b0ad8143aa6444/namc-2023---wilhelmsen---on-demand-manufacturing-of-spare-parts.pdf
+    license: copyrighted, cited only
+    used_for: 'slide 3: obsolete legacy part with a 135-day lead time'
+dimensions:
+  L:
+    value: 110.0
+    unit: mm
+    source: 'est.: a connector between two engine cooling-water pipes; no size published'
+    uncertainty: +-40 %
+  pipe_od:
+    value: 60.3
+    unit: mm
+    source: 'est.: DN50 pipe (ASME B36.10, 2 in), a usual cooling-water line on a medium-speed engine'
+    uncertainty: +-30 %
+  bore:
+    value: 46.0
+    unit: mm
+    source: 'est.: pipe OD less two 7 mm walls'
+    uncertainty: +-30 %
+  fl_od:
+    value: 125.0
+    unit: mm
+    source: 'est.: DN50 PN10 flange OD per EN 1092-1 (165 mm) reduced to a compact 125 mm connector flange'
+    uncertainty: +-30 %
+  fl_t:
+    value: 14.0
+    unit: mm
+    source: 'est.: flange thickness'
+    uncertainty: +-30 %
+  bc:
+    value: 95.0
+    unit: mm
+    source: 'est.: bolt circle for the 125 mm flange'
+    uncertainty: +-20 %
+  bolt:
+    value: 13.5
+    unit: mm
+    source: 'est.: four M12 clearance holes'
+    uncertainty: +-10 %
+  body_od:
+    value: 70.0
+    unit: mm
+    source: 'est.: connector body OD with a 12 mm wall'
+    uncertainty: +-30 %
+  mid_od:
+    value: 90.0
+    unit: mm
+    source: 'est.: a raised central bead (sensor or drain boss, assumed)'
+    uncertainty: +-30 %
+plausible_features:
+- flanged two-way connector, DN50 class
+- a central bead with a small port
+- bronze as the alloy (not stated; the row notes the part may not be metal)
+pins_down:
+- a printed cooling water pipe connector, a legacy part with a 135-day lead time, delivered by drone to a vessel
+  in 2021 (S1, S3)
+still_guessed:
+- all dimensions
+- material and process
+- flange or threaded ends
+model:
+  bbox_mm:
+  - 110.0
+  - 124.961
+  - 125.0
+  volume_mm3: 525027.2
+  valid_solid: true
+  mass_g_in_original_material: 4620.2
+  mass_g_in_AlSi10Mg: 1401.8
+  stl_triangles: 4144
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 124.96
+      - 125.0
+      height_mm: 110.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: x
+      footprint_dia_mm: 125.0
+      height_mm: 110.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: x
+      footprint_dia_mm: 125.0
+      height_mm: 110.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1364
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.136x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector.step
+  stl: wilhelmsen-kawasaki-mma-monarch-cooling-water-pipe-connector.stl
+  render: render.png
+notes: The row flags that the material is not stated and may not be metal; the model assumes bronze for the density
+  only.
+section_suggestion: the whole connector at 0.3x fits D40 (36 mm long), or a full-size 11 mm slice through one flange
+  and the pipe wall on T3

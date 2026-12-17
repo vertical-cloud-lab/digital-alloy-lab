@@ -1,0 +1,155 @@
+slug: navy-cuni-ship-service-ball-valve-waam
+part: 'Copper-nickel ship service ball valve body (wire arc AM, Maritime Industrial Base): typical NPS 2 flanged
+  ball valve'
+catalog_id: navy-cuni-ship-service-ball-valve-waam
+generated_utc: '2026-12-17T23:05:54Z'
+fidelity:
+  grade: D
+  reason: S1 names the part type, the alloy family and the process only; the body is a typical 2 in flanged ball
+    valve (B16.10 length, B16.5 flanges), with its internals simplified to the ball chamber and stem bore.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Wire arc additive manufacturing (S1)
+material: CuNi 90/10 (C70600)
+sources:
+  S1:
+    title: Navy's MIB Program celebrates year of focused effort to strengthen maritime industrial capability and
+      capacity
+    org: Maritime Industrial Base Program via DVIDS
+    date: '2025-10-02'
+    url: https://www.dvidshub.net/news/549872/navys-mib-program-celebrates-year-focused-effort-strengthen-maritime-industrial-capability-and-capacity
+    license: US-gov public domain
+    used_for: '''the Navy''s first additively manufactured copper-nickel ship service ball valves using Wire Arc
+      technology''; text only'
+  S2:
+    title: ASME B16.5 Class 150 flange table (standard table, as coded in _lib/marine_shapes.py)
+    org: ASME
+    date: n/a
+    url: https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-through-nps-24-metric-inch-standard
+    license: copyrighted, cited only
+    used_for: NPS 2 flange dimensions
+dimensions:
+  ftf:
+    value: 178.0
+    unit: mm
+    source: 'est.: ASME B16.10 face-to-face of a 2 in flanged ball valve is about 178 mm (7 in)'
+    uncertainty: +-10 mm
+  flange_od:
+    value: 152.4
+    unit: mm
+    source: S2 ASME B16.5 Cl 150, NPS 2 (est. class size)
+    uncertainty: typical
+  flange_t:
+    value: 19.1
+    unit: mm
+    source: S2 ASME B16.5 Cl 150, NPS 2
+    uncertainty: typical
+  bc:
+    value: 120.7
+    unit: mm
+    source: S2 ASME B16.5 Cl 150, NPS 2
+    uncertainty: typical
+  n_bolts:
+    value: 4
+    unit: '-'
+    source: S2
+    uncertainty: ''
+  hole:
+    value: 19.1
+    unit: mm
+    source: S2
+    uncertainty: typical
+  bore:
+    value: 38.0
+    unit: mm
+    source: 'est.: standard-port bore of a 2 in ball valve'
+    uncertainty: +-4 mm
+  body_d:
+    value: 88.0
+    unit: mm
+    source: 'est.: barrel around the ball'
+    uncertainty: +-8 mm
+  wall:
+    value: 7.0
+    unit: mm
+    source: 'est.: cast-equivalent copper-nickel wall'
+    uncertainty: +-2 mm
+  ball_d:
+    value: 58.0
+    unit: mm
+    source: 'est.: ball chamber'
+    uncertainty: +-5 mm
+  neck_d:
+    value: 38.0
+    unit: mm
+    source: 'est.: stem neck OD'
+    uncertainty: +-5 mm
+  neck_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: stem neck above the barrel axis'
+    uncertainty: +-8 mm
+  stem_hole:
+    value: 14.0
+    unit: mm
+    source: 'est.: stem bore'
+    uncertainty: +-2 mm
+plausible_features:
+- NPS 2 Class 150 flanges, 178 mm face to face
+- barrel body, round stem neck and lever stop
+- ball chamber and stem bore, no trim (ball, seats, stem and lever are separate parts)
+- '90/10 copper-nickel (S1: ''copper-nickel'')'
+pins_down:
+- a copper-nickel ball valve for ship service piping, made by wire arc AM, the Navy's first (S1)
+still_guessed:
+- valve size and end connections
+- body style (one, two or three piece)
+- alloy grade
+- every dimension
+model:
+  bbox_mm:
+  - 178.0
+  - 151.974
+  - 152.4
+  volume_mm3: 1284370.0
+  valid_solid: true
+  mass_g_in_original_material: 11482.3
+  mass_g_in_AlSi10Mg: 3429.3
+  stl_triangles: 3357
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0724
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 178.0
+      - 152.4
+      height_mm: 151.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0987
+      up_axis: y
+      footprint_dia_mm: 234.33
+      height_mm: 151.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0889
+      up_axis: z
+      footprint_dia_mm: 234.06
+      height_mm: 152.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0987
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0987x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: navy-cuni-ship-service-ball-valve-waam.step
+  stl: navy-cuni-ship-service-ball-valve-waam.stl
+  render: render.png
+notes: Maker, ship and size not named. A placeholder until a photo or drawing appears.
+section_suggestion: the whole body (152 x 152 x 130 mm) does not fit T3; a full-size 100 x 45 mm half-section through
+  the ball chamber wall, neck and one flange, 11 mm thick, fits T3

@@ -1,0 +1,144 @@
+slug: ran-armidale-hmas-broome-camlock-fitting
+part: 50 mm Type C camlock hose fitting (RAN Armidale-class patrol boat), cold spray 6061 aluminum (SPEE3D)
+catalog_id: ran-armidale-hmas-broome-camlock-fitting
+generated_utc: '2026-12-17T22:59:08Z'
+fidelity:
+  grade: D
+  reason: S1 states the type (Type C camlock), the nominal size (50 mm), the alloy and the mass (660 g); the shape
+    follows the standard cam-and-groove coupler with a barbed hose shank, but no dimension is read from the photos.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray (SPEE3D supersonic deposition) of 6061 aluminum, machined to the thread-free cam-and-groove
+  form
+material: Al 6061
+sources:
+  S1:
+    title: Camlock fitting (RAN Armidale-class patrol boat)
+    org: SPEE3D
+    date: '2021'
+    url: https://www.spee3d.com/case_study/camlock-fitting/
+    license: copyrighted, cited only
+    used_for: 50 mm Type C camlock, 6061 aluminum, cold spray, 660 g, installed on a pump of the patrol boat; photos
+      of the part held, on hoses and installed
+dimensions:
+  nominal:
+    value: 50.0
+    unit: mm
+    source: 'S1: 50 mm Type C camlock (hose and bore size, 2 inch)'
+    uncertainty: stated
+  body_od:
+    value: 85.0
+    unit: mm
+    source: 'est.: standard 2 inch cam-and-groove female coupler outside diameter about 85 mm'
+    uncertainty: +-8 mm
+  body_len:
+    value: 52.0
+    unit: mm
+    source: 'est.: coupler body length'
+    uncertainty: +-8 mm
+  mouth_id:
+    value: 63.0
+    unit: mm
+    source: 'est.: socket that takes the 2 inch male adapter''s nose (about 60 mm)'
+    uncertainty: +-5 mm
+  mouth_depth:
+    value: 32.0
+    unit: mm
+    source: 'est.: socket depth to the gasket seat'
+    uncertainty: +-5 mm
+  shank_od:
+    value: 53.0
+    unit: mm
+    source: 'est.: hose shank OD for a 2 inch hose, about 53 mm over the barbs'
+    uncertainty: +-4 mm
+  shank_id:
+    value: 46.0
+    unit: mm
+    source: 'est.: through bore of the shank, a little under 50 mm'
+    uncertainty: +-4 mm
+  shank_len:
+    value: 62.0
+    unit: mm
+    source: 'est.: hose shank length with three barbs'
+    uncertainty: +-10 mm
+  n_barbs:
+    value: 3
+    unit: count
+    source: 'est.: barbs on the shank'
+    uncertainty: +-1
+  arm_len:
+    value: 62.0
+    unit: mm
+    source: 'est.: cam arm length when folded along the body'
+    uncertainty: +-8 mm
+  arm_w:
+    value: 11.0
+    unit: mm
+    source: 'est.: cam arm width'
+    uncertainty: +-3 mm
+  arm_t:
+    value: 7.0
+    unit: mm
+    source: 'est.: cam arm thickness'
+    uncertainty: +-2 mm
+plausible_features:
+- body, socket and shank diameters and lengths, read from the standard 2 inch coupler form
+- three barbs on the shank
+- cam arms drawn folded as simple bars with a pin hole
+- gasket groove in the socket
+pins_down:
+- 'a 50 mm Type C camlock: a female cam-and-groove coupler with a hose shank (S1)'
+- 6061 aluminum, cold spray, 660 g (S1)
+- installed on a pump of an Armidale-class patrol boat (S1)
+still_guessed:
+- 'every dimension (the mass tells the volume: about 244 cm3 at 2.70 g/cm3)'
+- arm shape
+- the exact barb form
+model:
+  bbox_mm:
+  - 114.0
+  - 84.947
+  - 115.0
+  volume_mm3: 198148.8
+  valid_solid: true
+  mass_g_in_original_material: 535.0
+  mass_g_in_AlSi10Mg: 529.1
+  stl_triangles: 3454
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1295
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 114.0
+      - 115.0
+      height_mm: 84.95
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1766
+      up_axis: y
+      footprint_dia_mm: 133.86
+      height_mm: 84.95
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1554
+      up_axis: y
+      footprint_dia_mm: 133.86
+      height_mm: 84.95
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1766
+  fine_features:
+  - 'smallest channel/hole 0.565 mm at 0.177 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.177x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ran-armidale-hmas-broome-camlock-fitting.step
+  stl: ran-armidale-hmas-broome-camlock-fitting.stl
+  render: render.png
+notes: Compare the model's mass with the stated 660 g in part.yaml; it is not tuned, so a difference shows the sizes
+  are estimates.
+section_suggestion: a full-size 11 mm slice through the socket and shank (about 110 x 85 mm) fits T3 only at 0.5x
+  in width; the 62 mm hose shank with barbs fits T3 at full size on its side

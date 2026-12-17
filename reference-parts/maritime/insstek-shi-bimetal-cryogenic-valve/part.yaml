@@ -1,0 +1,100 @@
+slug: insstek-shi-bimetal-cryogenic-valve
+part: Bi-metal cryogenic valve body (316L, Inconel 625 lined), InssTek DED for Samsung Heavy Industries
+catalog_id: insstek-shi-bimetal-cryogenic-valve
+generated_utc: '2026-12-17T23:00:01Z'
+fidelity:
+  grade: D
+  reason: S1 gives the alloys, the process and the 3 mm lining thickness but no body dimension; the body is a generic
+    DN100 flanged globe valve.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder DED (InssTek Blown Powder Technology), 5-axis
+material: 316L/IN625
+sources:
+  S1:
+    title: Additive manufacturing enters the maritime mainstream
+    org: DNV
+    date: '2022-03-24'
+    url: https://www.dnv.com/expert-story/maritime-impact/Additive-Manufacturing-enters-the-maritime-mainstream/
+    license: copyrighted, cited only
+    used_for: 'InssTek BPT, 5-axis, two nozzles alternating; SUS316L body, 3 mm Inconel 625 lining; photo (credit
+      InssTek): the valve body'
+dimensions:
+  lining:
+    value: 3.0
+    unit: mm
+    source: 'S1 text: 3 mm Inconel 625 inner lining'
+    uncertainty: stated
+  nps:
+    value: 4.0
+    unit: NPS
+    source: 'est.: DN100 (NPS 4), a usual size for LNG fuel and cargo valves; no size published'
+    uncertainty: +-50 %
+  ftf:
+    value: 292.0
+    unit: mm
+    source: ASME B16.10 face-to-face of a Class 150 flanged globe valve, NPS 4
+    uncertainty: +-10 %
+  wall:
+    value: 13.0
+    unit: mm
+    source: 'est.: body wall of 10 mm 316L plus the 3 mm lining (S1)'
+    uncertainty: +-30 %
+plausible_features:
+- flanged globe-valve body at DN100
+- ASME B16.5 Class 150 flanges
+- 'single solid shown: the 3 mm lining is inside the 13 mm wall and not drawn as a separate body'
+pins_down:
+- 316L body with a 3 mm Inconel 625 lining on the wetted surface, printed in one setup by powder DED with two nozzles
+  alternating (S1)
+still_guessed:
+- valve type and size
+- port layout
+- the real wall and flange class
+model:
+  bbox_mm:
+  - 292.0
+  - 239.661
+  - 300.038
+  volume_mm3: 4494927.3
+  valid_solid: true
+  mass_g_in_original_material: 36858.4
+  mass_g_in_AlSi10Mg: 12001.5
+  stl_triangles: 9238
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0459
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 292.0
+      - 300.04
+      height_mm: 239.66
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0626
+      up_axis: y
+      footprint_dia_mm: 392.2
+      height_mm: 239.66
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.053
+      up_axis: y
+      footprint_dia_mm: 392.2
+      height_mm: 239.66
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0626
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0626x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: insstek-shi-bimetal-cryogenic-valve.step
+  stl: insstek-shi-bimetal-cryogenic-valve.stl
+  render: render.png
+notes: The row's valve type is not stated in S1; a globe body is a stand-in.
+section_suggestion: an 11 mm slice across the body wall and one flange (about 100 mm wide) on T3, to test the 316L/IN625
+  interface
