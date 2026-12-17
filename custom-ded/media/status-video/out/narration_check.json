@@ -101,7 +101,7 @@
   "heard": "In the CAD, 82 machine parts show no clashes in seven build states.  The baseline stands 2.1 meters tall over the 2 meter target and weighs about 625 kilograms,  an estimate.  A variant with the laser and controls in a 19-inch rack beside it is 1,992 millimeters tall,  also with no clashes."
  },
  "cost": {
-  "ratio": 0.921,
+  "ratio": 0.891,
   "numbers": [
    1.0,
    6000.0,
@@ -111,7 +111,7 @@
    75500.0
   ],
   "numbers_missing": [],
-  "heard": "On the LPBF's all-in basis of $75,500, CUDED1 is about $73,500 expected.  Its audited bill of materials alone is about $54,500.  Not yet carried, the return photo diode, a tilt mount, the rack and freight and duty, about  $6,000 to $8,000 more by estimate."
+  "heard": "On the LPBFs all in basis of $75,500, CUDED1 is about $73,500 expected.  Its audited bill of materials alone is about $54,500.  Not yet in the bill, the return photo diode, a tilt mount, the rack and freight and duty  about $6,000 to $8,000 more by estimate."
  },
  "meltpool": {
   "ratio": 1.0,
@@ -126,7 +126,7 @@
    2.0
   ],
   "numbers_missing": [],
-  "heard": "In the melt pool model, one kilowatt of infrared  covers walls of copper nickel and nickel aluminum bronze,  which need about 0.4 to 0.7 kilowatts,  and copper nickel pads on a preheated plate.  Bronze pads need about 1.5 kilowatts cold,  one reason to take one and a half kilowatts  if the circuit allows.  Pure copper walls need about two kilowatts of infrared  or half a kilowatt of blue."
+  "heard": "In the melt pool model, one kilowatt of infrared  covers walls of copper nickel and nickel aluminum bronze,  which need about 0.4 to 0.7 kilowatts,  and copper nickel pads on a preheated plate.  Bronze pads need about 1.5 kilowatts cold,  one reason to take one and a half kilowatts  if the circuit allows.  Pure copper walls at room temperature  need about two kilowatts of infrared  or half a kilowatt of blue."
  },
  "safety": {
   "ratio": 0.971,
@@ -173,15 +173,17 @@
   "heard": "That count assumes five feeters, which reach the whole composition box.  CUDED1 is designed for three, which reach three to five percent of it.  Two more cost about six and a half thousand dollars."
  },
  "pareto": {
-  "ratio": 0.901,
+  "ratio": 0.966,
   "numbers": [
    11.5,
+   21.3,
    800.0,
    36000.0,
-   40500.0
+   40500.0,
+   68000.0
   ],
   "numbers_missing": [],
-  "heard": "The Pareto studies cheapest dense copper walls.  For any copper alloy, pulsed MIG in a welding booth,  about $36,000 and 11 and a half weeks.  For pure copper, TIG with cold wire in an argon box,  about 40 and a half thousand.  For powder fed gradients, an 800 watt infrared laser,  about 68,000 and 21.3 weeks.  With no capital at all,  the first walls can be printed on mines and Utah's machines."
+  "heard": "The Pareto studies cheapest dense copper walls.  For any copper alloy, pulsed MIG in a welding booth,  about $36,000 and 11 and a half weeks.  For pure copper, TIG with cold wire in an argon box,  about 40 and a half thousand.  For powder fed gradients, an 800 watt infrared laser,  about $68,000 and 21.3 weeks.  Arc wire is the cheapest dense route,  but it can't use the atomizer's powder.  That's why the Discovery Machine is the laser powder design."
  },
  "donow": {
   "ratio": 0.969,
