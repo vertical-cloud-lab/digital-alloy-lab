@@ -1,0 +1,510 @@
+{
+ "f1": {
+  "load_a": 16.67,
+  "zone_a": 8.33,
+  "psu_limit_a": [
+   28.4,
+   36.5
+  ],
+  "table": [
+   {
+    "fuse_a": 15.0,
+    "load_a": 16.67,
+    "ratio": 1.111,
+    "derated_ok": false,
+    "min_awg": 14
+   },
+   {
+    "fuse_a": 20.0,
+    "load_a": 16.67,
+    "ratio": 0.833,
+    "derated_ok": false,
+    "min_awg": 12
+   },
+   {
+    "fuse_a": 25.0,
+    "load_a": 16.67,
+    "ratio": 0.667,
+    "derated_ok": true,
+    "min_awg": 10
+   },
+   {
+    "fuse_a": 30.0,
+    "load_a": 16.67,
+    "ratio": 0.556,
+    "derated_ok": true,
+    "min_awg": 10
+   }
+  ],
+  "chosen": {
+   "F1": 25.0,
+   "F1_part": "Eaton FAZ-C25-1-NA",
+   "F1_awg": 10,
+   "F1a_F1b": 13.0,
+   "F1a_F1b_part": "2 x Eaton FAZ-C13-1-NA",
+   "dc_rating": "48 VDC a pole, 10 kAIC at 48 VDC (source: AutomationDirect's FAZ-NA spec sheet, eatonfazna.pdf, read 2026-12-17)",
+   "zone_awg": 14,
+   "k_pole_use": 0.46,
+   "k_pole_use_if_one_pole": 0.93,
+   "ssr_use": 0.42,
+   "bus_10awg_ampacity_90c_a": 40,
+   "dv_bus_v": 0.136,
+   "dv_zone_v": 0.258,
+   "heater_power_loss_pct": 3.25
+  },
+  "basis": [
+   "source: parts.csv H1 (24 V 50 W cartridges), README FT-1T3: 4 in the platen, 4 in the block, one SOLO + D1D20 per zone (H2b, H5)",
+   "source: Mean Well HRP-600-SPEC (read 2026-12-17): 27 A; overload 105-135 % of rated power, constant current limiting; inrush 35 A typ. at 115 VAC cold; leakage < 1.2 mA at 240 VAC",
+   "source: control/io-list.csv T-02 (WEG CWBS12, 18 A DC-1 a pole)",
+   "source: parts.csv H2 (Crydom D1D20, 20 A DC)",
+   "source: NEC 240.4(D)",
+   "source: NEC Ch. 9 Table 8",
+   "estimate: fuses run at <= 75 % of rating at 25 C (makers' usual application rule), and about 0.9 more at the cabinet's 40-45 C (it runs +20.4 K over the room with every heater on: cad/out/electrical.md, FT-1)",
+   "source: NEC Table 310.16, 10 AWG copper 90 C column 40 A (the bus must carry the supply's current limit, 36.5 A at most, while F1 takes its time)"
+  ]
+ },
+ "mains": {
+  "peak": 14.0,
+  "held": 10.8,
+  "basis": "model: cad/out/electrical.md (ft_electrical.py check), FT-1 at 115 VAC: every heater on 14.0 A, held 10.8 A; with the PC (3.0 A max input) and the Zaber supply (2.5 A)",
+  "budget": {
+   "peak": 15.2,
+   "rated_sum": 24.6,
+   "basis": "estimate: control/power-budget.csv circuit B (peak load 15.2 A; the supplies' rated inputs sum to 24.6 A with the PC and monitor)"
+  }
+ },
+ "inrush": [
+  {
+   "breaker": "Q2",
+   "In": 6.0,
+   "curve": "C",
+   "what": "+-15 V supplies",
+   "units": [
+    "2 x HDR-150-15 (+-15 V for the head)"
+   ],
+   "peak_sum_a": 70.0,
+   "release_a": [
+    30.0,
+    60.0
+   ],
+   "peak_over_release_low": 2.33,
+   "i2t_inrush": 1.23,
+   "i2t_release": 7.5,
+   "margin_i2t": 6.1
+  },
+  {
+   "breaker": "Q3",
+   "In": 6.0,
+   "curve": "C",
+   "what": "24 V control supply",
+   "units": [
+    "1 x SDR-240-24 (24 V control)",
+    "1 x HDR-60-5 (the Pi's 5 V)"
+   ],
+   "peak_sum_a": 63.0,
+   "release_a": [
+    30.0,
+    60.0
+   ],
+   "peak_over_release_low": 2.1,
+   "i2t_inrush": 0.99,
+   "i2t_release": 7.5,
+   "margin_i2t": 7.5
+  },
+  {
+   "breaker": "Q4",
+   "In": 10.0,
+   "curve": "C",
+   "what": "heater supply",
+   "units": [
+    "1 x HRP-600-24 (heater supply)"
+   ],
+   "peak_sum_a": 35.0,
+   "release_a": [
+    50.0,
+    100.0
+   ],
+   "peak_over_release_low": 0.7,
+   "i2t_inrush": 0.61,
+   "i2t_release": 20.8,
+   "margin_i2t": 34.0
+  },
+  {
+   "breaker": "Q1",
+   "In": 20.0,
+   "curve": "C",
+   "what": "main, every supply at once",
+   "units": [
+    "all of the above"
+   ],
+   "peak_sum_a": 168.0,
+   "release_a": [
+    100.0,
+    200.0
+   ],
+   "peak_over_release_low": 1.68,
+   "i2t_inrush": 2.83,
+   "i2t_release": 83.3,
+   "margin_i2t": 29.4
+  },
+  {
+   "breaker": "panel 15 A (Facilities)",
+   "In": 15.0,
+   "curve": "thermal-magnetic, est. 10-20 x",
+   "what": "circuit B's branch",
+   "units": [
+    "the cabinet (Q1 closed, Q2-Q4 closed)"
+   ],
+   "peak_sum_a": 168.0,
+   "release_a": [
+    150.0,
+    300.0
+   ],
+   "peak_over_release_low": 1.12,
+   "i2t_inrush": 2.83,
+   "i2t_release": 187.5,
+   "margin_i2t": 66.2
+  },
+  {
+   "breaker": "panel 20 A (Facilities)",
+   "In": 20.0,
+   "curve": "thermal-magnetic, est. 10-20 x",
+   "what": "circuit B's branch",
+   "units": [
+    "the cabinet (Q1 closed, Q2-Q4 closed)"
+   ],
+   "peak_sum_a": 168.0,
+   "release_a": [
+    200.0,
+    400.0
+   ],
+   "peak_over_release_low": 0.84,
+   "i2t_inrush": 2.83,
+   "i2t_release": 333.3,
+   "margin_i2t": 117.7
+  }
+ ],
+ "leakage": {
+  "rows": [
+   {
+    "unit": "HRP-600-24",
+    "n": 1,
+    "ma_each": 0.6,
+    "basis": "source: < 1.2 mA at 240 V (Mean Well); halved for 120 V (estimate)"
+   },
+   {
+    "unit": "SDR-240-24",
+    "n": 1,
+    "ma_each": 0.5,
+    "basis": "source: < 1 mA at 240 V (Mean Well); halved for 120 V (estimate)"
+   },
+   {
+    "unit": "HDR-150-15, HDR-60-5",
+    "n": 3,
+    "ma_each": 0.0,
+    "basis": "source: Class II DIN supplies, no FG terminal (Mean Well)"
+   },
+   {
+    "unit": "PC with the RTC4 (ATX supply)",
+    "n": 1,
+    "ma_each": 0.75,
+    "basis": "estimate: a desktop ATX supply, typically 0.3-0.75 mA at 120 V"
+   },
+   {
+    "unit": "Zaber PS14S-48V37 (C14 inlet)",
+    "n": 1,
+    "ma_each": 0.25,
+    "basis": "estimate: an external Class I adapter"
+   },
+   {
+    "unit": "PC monitor",
+    "n": 1,
+    "ma_each": 0.25,
+    "basis": "estimate"
+   }
+  ],
+  "total_ma": 2.35,
+  "gfci": [
+   4.0,
+   6.0,
+   "source: UL 943 Class A GFCI trips between 4 and 6 mA"
+  ],
+  "touch_limit": [
+   3.5,
+   "source: IEC/UL 61010-1 6.3.2, single-fault touch current 3.5 mA a.c. (PE open)"
+  ],
+  "margin_to_gfci_low_ma": 1.65,
+  "share_of_gfci_low": 0.59
+ },
+ "fault": {
+  "V": 120.0,
+  "rows": [
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 10.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 933,
+    "at_q1_min_a": 837,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 10.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 1096,
+    "at_q1_min_a": 998,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 25.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 582,
+    "at_q1_min_a": 505,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 25.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 758,
+    "at_q1_min_a": 668,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 50.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 358,
+    "at_q1_min_a": 304,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 50.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 501,
+    "at_q1_min_a": 431,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 100.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 202,
+    "at_q1_min_a": 169,
+    "q1_magnetic_sure": false
+   },
+   {
+    "panel_ka": 2.0,
+    "branch_ft": 100.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 298,
+    "at_q1_min_a": 252,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 10.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 1296,
+    "at_q1_min_a": 1117,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 10.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 1633,
+    "at_q1_min_a": 1425,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 25.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 706,
+    "at_q1_min_a": 595,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 25.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 981,
+    "at_q1_min_a": 836,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 50.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 401,
+    "at_q1_min_a": 335,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 50.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 589,
+    "at_q1_min_a": 495,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 100.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 215,
+    "at_q1_min_a": 178,
+    "q1_magnetic_sure": false
+   },
+   {
+    "panel_ka": 5.0,
+    "branch_ft": 100.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 327,
+    "at_q1_min_a": 272,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 10.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 1489,
+    "at_q1_min_a": 1258,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 10.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 1951,
+    "at_q1_min_a": 1662,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 25.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 759,
+    "at_q1_min_a": 633,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 25.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 1087,
+    "at_q1_min_a": 912,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 50.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 418,
+    "at_q1_min_a": 346,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 50.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 626,
+    "at_q1_min_a": 520,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 100.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 220,
+    "at_q1_min_a": 182,
+    "q1_magnetic_sure": false
+   },
+   {
+    "panel_ka": 10.0,
+    "branch_ft": 100.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 338,
+    "at_q1_min_a": 280,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 10.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 1621,
+    "at_q1_min_a": 1350,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 10.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 2183,
+    "at_q1_min_a": 1828,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 25.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 792,
+    "at_q1_min_a": 656,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 25.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 1156,
+    "at_q1_min_a": 960,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 50.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 428,
+    "at_q1_min_a": 353,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 50.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 648,
+    "at_q1_min_a": 536,
+    "q1_magnetic_sure": true
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 100.0,
+    "branch_awg": 14,
+    "at_q1_max_a": 223,
+    "at_q1_min_a": 183,
+    "q1_magnetic_sure": false
+   },
+   {
+    "panel_ka": 22.0,
+    "branch_ft": 100.0,
+    "branch_awg": 12,
+    "at_q1_max_a": 345,
+    "at_q1_min_a": 284,
+    "q1_magnetic_sure": true
+   }
+  ],
+  "cord": [
+   1.0,
+   "source: cad/out/electrical.md: 0.86 m needed, 3 m stock; 1 m used here"
+  ],
+  "upper_bound_a": 2183,
+  "basis": [
+   "Facilities: the panel's available fault current and the branch's length and gauge (swept here)",
+   "source: NEC Ch. 9 Table 8 resistances",
+   "estimate: the source impedance taken resistive and line-to-neutral equal to V / AFC (an upper bound on current: reactance and the neutral's share would lower it)"
+  ]
+ }
+}
