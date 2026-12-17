@@ -10,9 +10,14 @@ recommended mix, out/queue.md), this compares
   threads here are tapped by hand at the bench.
 - **Xometry, ordered now:** the Dec 11 quotes (fab/out/xometry-quotes.csv, quoted with each piece's drawing, so to its
   tolerances). Today's re-quote stopped at a captcha on Xometry's sign-in, so these prices are five days old. Arrival is
-  estimated: the tier's production days from Thu Dec 17 (skipping weekends and Dec 24-25, Dec 31 - Jan 1), plus its
-  shipping days (expedite 1, standard 2, domestic economy 3, economy 4), and never before Mon Jan 4, since Xometry's
-  holiday page says CNC orders had to be in by Dec 9 to arrive by Dec 31.
+  estimated: the tier's production days from the day the order reaches Xometry (skipping weekends and Dec 24-25, Dec 31
+  - Jan 1), plus its shipping days (expedite 1, standard 2, domestic economy 3, economy 4), and never before Mon Jan 4,
+  since Xometry's holiday page says CNC orders had to be in by Dec 9 to arrive by Dec 31.
+
+Since Sterling's comment of 2026-12-17 00:22 UTC, the vendors' clocks start when the ME office places the order, not at
+approval (byu_orders.py): approved Thu Dec 17, placed Fri Dec 18, so SendCutSend's read date (Thursday's batch) moves a
+working day later, if the office places it by SendCutSend's 12:00 PM PT cut-off, and then waits for a day 350 EB
+receives. The CSV also gives each date on Sterling's card (placed Thursday), the card-candidate comparison.
 - **Made in the first week of Winter semester:** break_plan.py's no-shop scenario (C) with every piece made in house:
   117 EB from Wed Jan 6 at semester hours, four people at a class day (4 h) each. The cost is the hours at $65/h, the
   rate the fab tables use.
@@ -47,11 +52,13 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import break_plan as B  # noqa: E402
+import byu_orders as O  # noqa: E402
 
 FT = HERE.parent
 OUT = HERE / "out"
 D = dt.date
-ORDER = D(2026, 12, 17)
+ORDER = D(2026, 12, 17)                 # Sterling approves (and, on his card, places)
+PLACED = O.placed(ORDER, "ME Orders")   # the ME office places it: Fri Dec 18 (expected)
 XOM_FIRST = D(2027, 1, 4)            # Xometry: CNC ordered after Dec 9 doesn't arrive by Dec 31
 XOM_CLOSED = {D(2026, 12, 24), D(2026, 12, 25), D(2026, 12, 31), D(2027, 1, 1)}
 SHIP = {"expedite": 1, "standard": 2, "domestic_economy": 3, "economy": 4}
@@ -93,8 +100,19 @@ def inhouse_dates(P):
     return last, fin
 
 
-def xometry_options(q, qty):
-    """[(tier, made, price at the FT-1 quantity, production days, arrival estimate)] from the Dec 11 quote."""
+def nbd(a, b):
+    """Working days from a to b (b after a)."""
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in XOM_CLOSED:
+            n += 1
+    return n
+
+
+def xometry_options(q, qty, placed=PLACED):
+    """[(tier, made, price at the FT-1 quantity, production days, in-hand estimate)] from the Dec 11 quote, for an
+    order that reaches Xometry on `placed`."""
     opts = []
     for slot in ("least", "standard", "fastest"):
         tier = q.get(f"xometry_{slot}_tier")
@@ -102,7 +120,7 @@ def xometry_options(q, qty):
         days = q.get(f"xometry_{slot}_own_lead_days")
         if not tier or price is None or not days:
             continue
-        arr = max(bd(ORDER, int(float(days)) + SHIP.get(tier, 3)), XOM_FIRST)
+        arr = O.in_hand(max(bd(placed, int(float(days)) + SHIP.get(tier, 3)), XOM_FIRST), 0)
         opts.append(dict(tier=tier, made=q.get(f"xometry_{slot}_made", ""), usd=price, days=int(float(days)), arrive=arr))
     return opts
 
@@ -129,7 +147,9 @@ def main():
             make_d = bd(make_d, ANODIZE_BD)
         # SendCutSend
         scs_usd = money(s.get("ft1_subtotal_usd")) if s else None
-        scs_arr = D.fromisoformat(s["ft1_arrives"]) if s.get("ft1_arrives") else None
+        # the read date is Thursday's batch (read after Wednesday's cut-off); the office places it a working day later
+        scs_card = D.fromisoformat(s["ft1_arrives"]) if s.get("ft1_arrives") else None
+        scs_arr = O.in_hand(bd(scs_card, nbd(ORDER, PLACED)), 0) if scs_card else None
         if not s:
             scs_why = "not 6061" if not mat.startswith("6061") else "not read"
         elif s.get("error"):
@@ -191,6 +211,12 @@ def main():
                                            + (f" ({xom_why})" if xom_why else "; no vendor is in time at a fair price"))
         bench = round(0.25 + (0.1 * threads if rec == "SendCutSend now" else 0.0), 2)
         arrive = scs_arr if rec == "SendCutSend now" else (xpick["arrive"] if rec == "Xometry now" else None)
+        # on Sterling's card the order reaches Xometry Thursday: the cheapest tier in time from then
+        xo_c = xometry_options(q, qty, placed=ORDER)
+        in_time_c = sorted([o for o in xo_c if o["arrive"] <= need], key=lambda o: o["usd"])
+        xcard = in_time_c[0] if in_time_c else (min(xo_c, key=lambda o: (o["arrive"], o["usd"])) if xo_c else None)
+        card = scs_card if rec == "SendCutSend now" else (xcard["arrive"] if rec == "Xometry now" and xcard else None)
+        card_usd = scs_usd if rec == "SendCutSend now" else (xcard["usd"] if rec == "Xometry now" and xcard else None)
         usd = scs_usd if rec == "SendCutSend now" else (xpick["usd"] if rec == "Xometry now" else round(h_ex * RATE))
         rows.append(dict(
             pid=pid, name=p["name"], state=st, qty=qty, material=mat, tightest=tight or "±.005″ (standard)",
@@ -205,7 +231,11 @@ def main():
             xom_fastest=(f"{fastest['tier']} ${fastest['usd']:.2f} about {fastest['arrive']:%b %-d}" if fastest else ""),
             xom_quote=q.get("xometry_quote", ""), xom_note=xom_why or "Dec 11 price (today's re-quote stopped at a captcha)",
             recommendation=rec, why=why, order_by=ORDER.isoformat() if rec != "make in January" else "",
-            arrives=arrive.isoformat() if arrive else "", usd=f"{usd:.2f}" if usd is not None else "",
+            placed=PLACED.isoformat() if rec != "make in January" else "",
+            arrives=arrive.isoformat() if arrive else "", arrives_on_card=card.isoformat() if card else "",
+            card_tier=(xcard["tier"] if rec == "Xometry now" and xcard else ""),
+            usd_on_card=f"{card_usd:.2f}" if card_usd is not None else "",
+            usd=f"{usd:.2f}" if usd is not None else "",
             bench_h_after_arrival=bench if rec != "make in January" else ""))
     OUT.mkdir(exist_ok=True)
     with open(OUT / "cnc-compare.csv", "w", newline="") as f:
@@ -229,10 +259,13 @@ def usd(x):
 
 def write_md(rows):
     L = ["# Buy or make: the CNC pieces on the path to FT-1 (`cnc_compare.py`)", "",
-         "No shop access Dec 18 - Jan 5 (issue 455, follow-up of Dec 16). Each piece: SendCutSend CNC ordered Dec 17 "
-         "(today's live price and date; 6061 only, ±.005″, no drawing), Xometry ordered Dec 17 (Dec 11 price with "
-         "the drawing's tolerances; arrival estimated, Jan 4 at the earliest), or made in 117 EB from Jan 6 (scenario C, "
-         "everything made here). Prices are at FT-1's quantity.", "",
+         "No shop access Dec 18 - Jan 5 (issue 455, follow-up of Dec 16). Each piece: SendCutSend CNC (the Dec 16 "
+         "live price and date; 6061 only, ±.005″, no drawing), Xometry (Dec 11 price with the drawing's tolerances; "
+         "arrival estimated, Jan 4 at the earliest), or made in 117 EB from Jan 6 (scenario C, everything made here). "
+         "Prices are at FT-1's quantity.", "",
+         "Dates count BYU's ordering lag (`byu_orders.py`, Sterling's comment of Dec 17): approved Thu Dec 17, the ME "
+         "office places the order Fri Dec 18, and the vendor's clock starts then. On Sterling's card it starts "
+         "Thursday; the totals give both.", "",
          "| Piece | State | Qty | Tightest callout | Make: hours (low / exp. / high), done | SendCutSend now | "
          "Xometry now (Dec 11 price) | Recommendation |",
          "|---|---|---:|---|---|---|---|---|"]
@@ -252,6 +285,12 @@ def write_md(rows):
     for k, rs in buy.items():
         L.append(f"- **{k}:** {', '.join(r['pid'] for r in rs)}: ${sum(float(r['usd']) for r in rs):,.2f} at FT-1's "
                  f"quantities, in hand {', '.join(fmt(a) for a in sorted({r['arrives'] for r in rs}))}.")
+    for k, rs in buy.items():
+        if rs:
+            L.append(f"- **{k}, on Sterling's card (placed Thu Dec 17):** "
+                     f"${sum(float(r['usd_on_card'] or r['usd']) for r in rs):,.2f}, in hand "
+                     f"{', '.join(fmt(a) for a in sorted({r['arrives_on_card'] for r in rs if r['arrives_on_card']}))}"
+                     + (" (the cheapest tiers still in time from Thursday)." if k == "Xometry now" else "."))
     L.append(f"- **Made in 117 EB from Jan 6:** {', '.join(r['pid'] for r in made)}: "
              f"{sum(float(r['make_hours_expected']) for r in made):.1f} h expected.")
     L += ["", "## How each piece was called", "",

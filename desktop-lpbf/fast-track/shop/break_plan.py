@@ -48,6 +48,7 @@ from collections import defaultdict
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import route as R  # noqa: E402
+import byu_orders as O  # noqa: E402
 
 FT = HERE.parent
 OUT = HERE / "out"
@@ -358,34 +359,35 @@ def bd_fwd(d, n):
     return d
 
 
+# BYU's ordering lag (Sterling's comment of 2026-12-17 00:22 UTC; byu_orders.py): approved Thu Dec 17, the ME office
+# places the order Fri Dec 18, and it is in hand at 350 EB on a day 350 EB takes in packages. CLOSED_350EB is the
+# scenario where 350 EB takes in nothing from Dec 19 to Jan 3 (set per scenario in main()).
+CLOSED_350EB = False
 # rows whose slow line has an in-stock substitute (order-now.md): the date the plan uses instead
 ARRIVAL_OVERRIDE = {
-    "C6-rails": D(2026, 12, 21),   # C6's AutomationDirect lines, ordered Thu Dec 17: free delivery in 1-2 business
-                                   # days (read Dec 16: "FREE Delivery Fri, Dec 18" for an order placed that day)
+    # C6's AutomationDirect lines: free delivery in 1-2 business days from the office's Friday placement
+    "C6-rails": O.when("ME Orders", 1, 2)["mid"],
     "S1": PARTS_UNKNOWN_IN,   # IDEC's FB3W-413Z box is a 27-week factory order: an in-stock 4-hole 22 mm box instead;
                               # the tower light (about 15 days) is needed for full power, not for proving the interlocks
 }
 
 
 def arrivals():
-    """parts.csv id -> (expected, latest) date in hand, for orders placed Dec 17 (out/order-now.csv)."""
-    out = {k: (v, None) for k, v in ARRIVAL_OVERRIDE.items()}
+    """parts.csv id -> (expected, latest) date in hand at 350 EB for an approval on Thu Dec 17: out/order-now.csv's
+    in_hand_mid and in_hand_high (order_list.py, with byu_orders.py's lag), or its closed-350 EB dates."""
+    ov = dict(ARRIVAL_OVERRIDE)
+    if CLOSED_350EB:
+        ov = {k: max(v, O.in_hand(v, 0, "closed")) for k, v in ov.items()}
+    out = {k: (v, None) for k, v in ov.items()}
     path = OUT / "order-now.csv"
     if not path.exists():
         return out
     for r in csv.DictReader(open(path, newline="")):
-        if r["id"] in ARRIVAL_OVERRIDE:
+        if r["id"] in ov or r["group"] == "dropped" or not r.get("in_hand_mid"):
             continue
-        lo = R.fnum(r["lead_bd_low"]) if r["lead_bd_low"].strip() else None
-        hi = R.fnum(r["lead_bd_high"]) if r["lead_bd_high"].strip() else None
-        if hi is None:
-            out[r["id"]] = (PARTS_UNKNOWN_IN, None)
-        else:
-            mid = bd_fwd(START, int(-(-((lo if lo is not None else hi) + hi) // 2)))
-            if "not read" in r["stock_and_lead_today"]:    # a line with no lead time: assume PARTS_UNKNOWN_IN
-                out[r["id"]] = (max(mid, PARTS_UNKNOWN_IN), None)
-            else:
-                out[r["id"]] = (mid, bd_fwd(START, int(hi)))
+        mid = D.fromisoformat(r["in_hand_mid_if_350eb_closed" if CLOSED_350EB else "in_hand_mid"])
+        hi = D.fromisoformat(r["in_hand_if_350eb_closed" if CLOSED_350EB else "in_hand_high"])
+        out[r["id"]] = (mid, hi)
     return out
 
 
