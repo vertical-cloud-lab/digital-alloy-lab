@@ -69,7 +69,7 @@ Not in the table: the beam tube (MK-10, with its collar) and the window stack's 
 ## What the reconstruction changed in the assembly
 
 - **Laser:** 6U (266 mm) and water-cooled, not 4U, and the fiber leaves from the back. `P["laser"] = "L1b"` draws the backup YLR-200-SM-EOS in its place, on the same fiber route (render: [`lo-l1b.png`](../../../img/lo-l1b.png)). It stands at the bench's left
-  end facing the operator, behind FT-1V's pump, which keeps its place. Its water needs the chiller (L10).
+  end facing the operator, behind FT-1V's pump, which keeps its place. Its water comes from the building-water loop (L10w), or from the chiller L10 if Facilities refuses it (issue 493).
 - **Fiber:** routed out of the rear strip, up, then over the laser in one diagonal to above the input port, and down
   into the vertical collimator: 3 bends at R 145, 1869 mm (1884 mm in FT-1V). #363: the measured port sits 35 mm nearer
   the laser, which left no room for separate forward and across legs (4 bends, 2069 mm, before). #363's integration
