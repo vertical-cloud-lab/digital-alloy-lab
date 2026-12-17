@@ -45,7 +45,7 @@ def two(ref, value, mpn, sheet, domain, a, b, kind="r"):
 
 # ---------------------------------------------------------------- sheet 1: power entry and the isolated supply
 S1 = "1 power"
-part("J3", "24 V CTRL in", "KF2EDGR-3.81-2P", S1, F24, [(1, "1", "+24V_IN"), (2, "2", "0V_24")], kind="conn")
+part("J3", "24 V CTRL in", "KF2EDGR-5.08-2P", S1, F24, [(1, "1", "+24V_IN"), (2, "2", "0V_24")], kind="conn")
 two("F1", "0.5 A", "0451.500MRL", S1, F24, "+24V_IN", "+24V_F", kind="f")
 two("D3", "SMBJ33A", "SMBJ33A", S1, F24, "0V_24", "+24V_F", kind="tvs")
 two("D1", "SS34", "SS34", S1, F24, "+24V_F", "+24V", kind="d")
@@ -53,7 +53,7 @@ two("C1", "4.7 µF 50 V", "", S1, F24, "+24V", "0V_24", kind="c")
 two("R1", "10 kΩ", "", S1, F24, "+24V", "LED24_A")
 two("LED1", "green", "", S1, F24, "LED24_A", "0V_24", kind="led")
 part("U11", "B2405S-2WR3", "B2405S-2WR3", S1, None, [
-    (1, "GND", "0V_24", F24), (2, "VIN", "+24V", F24), (3, "0V", "GND_L", L), (4, "+VO", "+5V_ISO", L)])
+    (1, "VIN", "+24V", F24), (2, "GND", "0V_24", F24), (4, "0V", "GND_L", L), (6, "+VO", "+5V_ISO", L)])
 two("C2", "10 µF 10 V", "", S1, L, "+5V_ISO", "GND_L", kind="c")
 two("D2", "B5819W", "B5819W", S1, L, "+5V_ISO", "VSYS", kind="d")
 two("R2", "1 kΩ", "", S1, L, "+5V_ISO", "LED5_A")
@@ -61,8 +61,7 @@ two("LED2", "green", "", S1, L, "LED5_A", "GND_L", kind="led")
 two("R3", "10 kΩ", "", S1, L, "+5V_ISO", "PWR_OK")
 two("R4", "20 kΩ", "", S1, L, "PWR_OK", "GND_L")
 
-part("J4", "12 V in, vibrator out", "KF2EDGR-3.81-4P", S1, F12,
-     [(1, "1", "+12V_IN"), (2, "2", "0V_12"), (3, "3", "VIB_M_P"), (4, "4", "VIB_M_N")], kind="conn")
+part("J4", "12 V in", "KF2EDGR-5.08-2P", S1, F12, [(1, "1", "+12V_IN"), (2, "2", "0V_12")], kind="conn")
 two("F3", "PTC 1.1 A", "mSMD110-33V", S1, F12, "+12V_IN", "+12V", kind="f")
 two("D4", "SMBJ15A", "SMBJ15A", S1, F12, "0V_12", "+12V", kind="tvs")
 two("C3", "22 µF 25 V", "", S1, F12, "+12V", "0V_12", kind="c")
@@ -72,22 +71,25 @@ two("C5", "10 µF 10 V", "", S1, F12, "+3V3_12", "0V_12", kind="c")
 two("R5", "4.7 kΩ", "", S1, F12, "+12V", "LED12_A")
 two("LED3", "green", "", S1, F12, "LED12_A", "0V_12", kind="led")
 
-part("J5", "48 V in (PS14S-48V37)", "KF2EDGR-3.81-2P", S1, F48, [(1, "1", "+48V_IN"), (2, "2", "0V_48")], kind="conn")
+part("J5", "48 V in (PS14S-48V37)", "KF2EDGR-5.08-2P", S1, F48, [(1, "1", "+48V_IN"), (2, "2", "0V_48")], kind="conn")
 two("F2", "3 A", "0451003.MRL", S1, F48, "+48V_IN", "+48V_F2", kind="f")
 two("F5", "3 A", "0451003.MRL", S1, F48, "+48V_IN", "+48V_F5", kind="f")
 two("D5", "SMBJ58A", "SMBJ58A-13-F", S1, F48, "0V_48", "+48V_F2", kind="tvs")
 two("D6", "SMBJ58A", "SMBJ58A-13-F", S1, F48, "0V_48", "+48V_F5", kind="tvs")
 two("R6", "47 kΩ", "", S1, F48, "+48V_IN", "LED48_A")
 two("LED4", "green", "", S1, F48, "LED48_A", "0V_48", kind="led")
-part("J6", "48 V out to the CL42T", "KF2EDGR-3.81-2P", S1, F48, [(1, "1", "+48V_CL"), (2, "2", "0V_48")], kind="conn")
-part("J7", "48 V out to the recoater", "KF2EDGR-3.81-2P", S1, F48, [(1, "1", "+48V_RC"), (2, "2", "0V_48")],
+part("J6", "48 V out to the CL42T", "KF2EDGR-5.08-2P", S1, F48, [(1, "1", "+48V_CL"), (2, "2", "0V_48")], kind="conn")
+part("J7", "48 V out to the recoater", "KF2EDGR-5.08-2P", S1, F48, [(1, "1", "+48V_RC"), (2, "2", "0V_48")],
      kind="conn")
 for ref, ip, im, out in (("U13", "+48V_F2", "+48V_CL", "I_PISTON_RAW"), ("U15", "+48V_F5", "+48V_RC", "I_RECOATER_RAW")):
     part(ref, "ACS724LLCTR-05AB", "ACS724LLCTR-05AB-T", S1, None, [
         (1, "IP+", ip, F48), (2, "IP+", ip, F48), (3, "IP-", im, F48), (4, "IP-", im, F48),
-        (5, "GND", "GND_L", L), (6, "BW_SEL", "GND_L", L), (7, "VIOUT", out, L), (8, "VCC", "+5V_ISO", L)])
+        (5, "GND", "GND_L", L), (6, "FILTER", f"{ref}_FILTER", L), (7, "VIOUT", out, L), (8, "VCC", "+5V_ISO", L)])
 two("C6", "100 nF", "", S1, L, "+5V_ISO", "GND_L", kind="c")
 two("C7", "100 nF", "", S1, L, "+5V_ISO", "GND_L", kind="c")
+# 47 nF with the internal 1.8 kOhm: about 1.9 kHz, for the stroke currents (lower noise)
+two("C24", "47 nF", "", S1, L, "U13_FILTER", "GND_L", kind="c")
+two("C25", "47 nF", "", S1, L, "U15_FILTER", "GND_L", kind="c")
 
 # ---------------------------------------------------------------- sheet 2: the Pico 2 and the logic domain
 S2 = "2 logic"
@@ -97,7 +99,7 @@ PICO = [
     (11, "GP8", "OT_HIGH"), (12, "GP9", "IN_SPARE"), (13, "GND", "GND_L"), (14, "GP10", "STEP"), (15, "GP11", "DIR"),
     (16, "GP12", "ENA"), (17, "GP13", "PWR_OK"), (18, "GND", "GND_L"), (19, "GP14", "SSI_DO"), (20, "GP15", "OUT_EN"),
     (21, "GP16", "VIB_IN1_L"), (22, "GP17", "VIB_IN2_L"), (23, "GND", "GND_L"), (24, "GP18", "VIB_NSLEEP_L"),
-    (25, "GP19", "VIB_NFAULT_L"), (26, "GP20", "ALM"), (27, "GP21", "PEND"), (28, "GND", "GND_L"), (29, "GP22", "WDI"),
+    (25, "GP19", "VIB_NFAULT_L"), (26, "GP20", "ALM"), (27, "GP21", "BRK"), (28, "GND", "GND_L"), (29, "GP22", "WDI_PICO"),
     (30, "RUN", "RUN_N"), (31, "GP26_A0", "ADC0"), (32, "GP27_A1", "ADC1"), (33, "AGND", "GND_L"), (34, "GP28_A2", "ADC2"),
     (35, "ADC_VREF", "NC_ADC_VREF"), (36, "3V3_OUT", "+3V3_L"), (37, "3V3_EN", "NC_3V3_EN"), (38, "GND", "GND_L"),
     (39, "VSYS", "VSYS"), (40, "VBUS", "NC_VBUS")]
@@ -105,6 +107,7 @@ part("U1", "Pico 2 (socketed, J1/J2)", "SC1631", S2, L, PICO)
 part("U10", "TPS3823-33", "TPS3823-33DBVR", S2, L,
      [(1, "~RESET", "RUN_N"), (2, "GND", "GND_L"), (3, "~MR", "+3V3_L"), (4, "WDI", "WDI"), (5, "VDD", "+3V3_L")])
 two("C8", "100 nF", "", S2, L, "+3V3_L", "GND_L", kind="c")
+part("JP1", "watchdog on (shunt)", "2-pin header", S2, L, [(1, "1", "WDI_PICO"), (2, "2", "WDI")], kind="conn")
 part("U2", "AM26C31", "AM26C31IDR", S2, L, [
     (1, "1A", "STEP"), (2, "1Y", "PUL_P"), (3, "1Z", "PUL_N"), (4, "G", "OUT_EN"), (5, "2Z", "DIR_N"), (6, "2Y", "DIR_P"),
     (7, "2A", "DIR"), (8, "GND", "GND_L"), (9, "3A", "ENA"), (10, "3Y", "ENA_P"), (11, "3Z", "ENA_N"),
@@ -114,12 +117,12 @@ two("R7", "4.7 kΩ", "", S2, L, "OUT_EN", "GND_L")
 part("J8", "CL42T: PUL, DIR, ENA", "KF2EDGR-3.81-6P", S2, L, [
     (1, "PUL+", "PUL_P"), (2, "PUL-", "PUL_N"), (3, "DIR+", "DIR_P"), (4, "DIR-", "DIR_N"), (5, "ENA+", "ENA_P"),
     (6, "ENA-", "ENA_N")], kind="conn")
-part("J9", "CL42T: ALM, PEND", "KF2EDGR-3.81-4P", S2, L,
-     [(1, "ALM+", "ALM_IN"), (2, "ALM-", "GND_L"), (3, "PEND+", "PEND_IN"), (4, "PEND-", "GND_L")], kind="conn")
+part("J9", "CL42T: ALM, BRK, COM-", "KF2EDGR-3.81-3P", S2, L,
+     [(1, "ALM", "ALM_IN"), (2, "BRK", "BRK_IN"), (3, "COM-", "GND_L")], kind="conn")
 two("R8", "4.7 kΩ", "", S2, L, "+3V3_L", "ALM_IN")
-two("R9", "4.7 kΩ", "", S2, L, "+3V3_L", "PEND_IN")
+two("R9", "4.7 kΩ", "", S2, L, "+3V3_L", "BRK_IN")
 part("U5", "SN74LVC2G17", "SN74LVC2G17DBVR", S2, L,
-     [(1, "1A", "ALM_IN"), (2, "GND", "GND_L"), (3, "2A", "PEND_IN"), (4, "2Y", "PEND"), (5, "VCC", "+3V3_L"), (6, "1Y", "ALM")])
+     [(1, "1A", "ALM_IN"), (2, "GND", "GND_L"), (3, "2A", "BRK_IN"), (4, "2Y", "BRK"), (5, "VCC", "+3V3_L"), (6, "1Y", "ALM")])
 two("C10", "100 nF", "", S2, L, "+3V3_L", "GND_L", kind="c")
 part("U3", "74HCT125", "74HCT125PW,118", S2, L, [
     (1, "~1OE", "GND_L"), (2, "1A", "SSI_CSN"), (3, "1Y", "CSN_5V_R"), (4, "~2OE", "GND_L"), (5, "2A", "SSI_CLK"),
@@ -150,21 +153,23 @@ part("J11", "prox switches (24 V)", "KF2EDGR-3.81-8P", S3, F24, [
     (1, "+24V", "+24V_PROX"), (2, "0V", "0V_24"), (3, "HOME", "HOME_24"), (4, "OT_LOW", "OT_LOW_24"),
     (5, "OT_HIGH", "OT_HIGH_24"), (6, "SPARE", "SPARE_24"), (7, "+24V", "+24V_PROX"), (8, "0V", "0V_24")], kind="conn")
 two("F4", "PTC 0.2 A", "mSMD020-60V", S3, F24, "+24V", "+24V_PROX", kind="f")
-# ISO1212 (DBQ): pin numbers to fill from the datasheet's pin table; field input per TI's typical circuit
+# ISO1212 (DBQ, TI SLLSEY7G): field input -> R_THR -> SENSE; R_SENSE from SENSE to IN sets the 2.25 mA limit; C_IN
+# from SENSE to FGND; SUB unconnected; EN tied to VCC1 ("in noisy applications"). R_THR 1 kOhm is IEC 61131-2 Type 3.
 ISO_IN = [("U6", "HOME_24", "OT_LOW_24", "HOME", "OT_LOW"), ("U7", "OT_HIGH_24", "SPARE_24", "OT_HIGH", "IN_SPARE")]
+rn, cn = 41, 31
 for k, (ref, in1, in2, out1, out2) in enumerate(ISO_IN):
-    rA, rB = 21 + 2 * k, 22 + 2 * k
     part(ref, "ISO1212", "ISO1212DBQR", S3, None, [
-        (None, "VCC1", "+3V3_L", L), (None, "GND1", "GND_L", L), (None, "OUT1", out1, L), (None, "OUT2", out2, L),
-        (None, "SENSE1", f"{ref}_SENSE1", F24), (None, "IN1", f"{ref}_IN1", F24), (None, "FGND1", "0V_24", F24),
-        (None, "SUB1", f"NC_{ref}_SUB1", F24),
-        (None, "SENSE2", f"{ref}_SENSE2", F24), (None, "IN2", f"{ref}_IN2", F24), (None, "FGND2", "0V_24", F24),
-        (None, "SUB2", f"NC_{ref}_SUB2", F24)])
-    two(f"R{rA}", "562 Ω", "", S3, F24, in1, f"{ref}_SENSE1")
-    two(f"R{rB}", "562 Ω", "", S3, F24, in2, f"{ref}_SENSE2")
+        (1, "GND1", "GND_L", L), (2, "VCC1", "+3V3_L", L), (3, "EN", "+3V3_L", L), (4, "OUT1", out1, L),
+        (5, "OUT2", out2, L), (6, "NC", f"NC_{ref}_6", L), (7, "NC", f"NC_{ref}_7", L), (8, "GND1", "GND_L", L),
+        (9, "FGND2", "0V_24", F24), (10, "IN2", f"{ref}_IN2", F24), (11, "SENSE2", f"{ref}_SENSE2", F24),
+        (12, "SUB2", f"NC_{ref}_SUB2", F24), (13, "SUB1", f"NC_{ref}_SUB1", F24), (14, "FGND1", "0V_24", F24),
+        (15, "IN1", f"{ref}_IN1", F24), (16, "SENSE1", f"{ref}_SENSE1", F24)])
+    for ch, src in ((1, in1), (2, in2)):
+        two(f"R{rn}", "1 kΩ 0.25 W", "", S3, F24, src, f"{ref}_SENSE{ch}")          # R_THR
+        two(f"R{rn + 1}", "562 Ω", "", S3, F24, f"{ref}_SENSE{ch}", f"{ref}_IN{ch}")  # R_SENSE
+        two(f"C{cn}", "10 nF 50 V", "", S3, F24, f"{ref}_SENSE{ch}", "0V_24", kind="c")  # C_IN
+        rn, cn = rn + 2, cn + 1
     two(f"C{16 + k}", "100 nF", "", S3, L, "+3V3_L", "GND_L", kind="c")
-# placeholders until the datasheet check: SENSE to IN through the part's own path
-JUMP = []
 part("U9", "CA-IS3741HW", "CA-IS3741HW", S3, None, [
     (1, "VCC1", "+3V3_L", L), (2, "GND1", "GND_L", L), (3, "INA", "VIB_IN1_L", L), (4, "INB", "VIB_IN2_L", L),
     (5, "INC", "VIB_NSLEEP_L", L), (6, "OUTD", "VIB_NFAULT_L", L), (7, "EN1", "+3V3_L", L), (8, "GND1", "GND_L", L),
@@ -178,9 +183,11 @@ two("R27", "10 kΩ", "", S3, L, "+3V3_L", "VIB_NSLEEP_L")
 two("R28", "10 kΩ", "", S3, F12, "+3V3_12", "VIB_NFAULT")
 part("U8", "DRV8876", "DRV8876PWPR", S3, F12, [
     (1, "EN/IN1", "VIB_IN1"), (2, "PH/IN2", "VIB_IN2"), (3, "nSLEEP", "VIB_NSLEEP"), (4, "nFAULT", "VIB_NFAULT"),
-    (5, "VREF", "DRV_VREF"), (6, "IPROPI", "DRV_IPROPI"), (7, "IMODE", "0V_12"), (8, "PMODE", "+3V3_12"),
-    (9, "GND", "0V_12"), (10, "CPL", "DRV_CPL"), (11, "CPH", "DRV_CPH"), (12, "VCP", "DRV_VCP"), (13, "VM", "+12V"),
-    (14, "OUT1", "VIB_OUT1"), (15, "PGND", "0V_12"), (16, "OUT2", "VIB_M_N"), (17, "PAD", "0V_12")])
+    (5, "VREF", "DRV_VREF"), (6, "IPROPI", "DRV_IPROPI"), (7, "IMODE", "DRV_IMODE"), (8, "OUT1", "VIB_OUT1"),
+    (9, "PGND", "0V_12"), (10, "OUT2", "VIB_M_N"), (11, "VM", "+12V"), (12, "VCP", "DRV_VCP"), (13, "CPH", "DRV_CPH"),
+    (14, "CPL", "DRV_CPL"), (15, "GND", "0V_12"), (16, "PMODE", "+3V3_12"), (17, "PAD", "0V_12")])
+two("R32", "20 kΩ", "", S3, F12, "DRV_IMODE", "0V_12")  # IMODE: cycle-by-cycle limit at ITRIP, auto retry
+part("J13", "vibrator out", "KF2EDGR-5.08-2P", S3, F12, [(1, "M+", "VIB_M_P"), (2, "M-", "VIB_M_N")], kind="conn")
 two("C20", "22 nF 50 V", "", S3, F12, "DRV_CPH", "DRV_CPL", kind="c")
 two("C21", "100 nF 16 V", "", S3, F12, "DRV_VCP", "+12V", kind="c")
 two("C22", "100 nF 25 V", "", S3, F12, "+12V", "0V_12", kind="c")
@@ -189,11 +196,23 @@ two("R30", "1 kΩ", "", S3, F12, "+3V3_12", "DRV_VREF")
 two("R31", "10 kΩ", "", S3, F12, "DRV_VREF", "0V_12")
 part("U12", "ACS724LLCTR-05AB", "ACS724LLCTR-05AB-T", S3, None, [
     (1, "IP+", "VIB_OUT1", F12), (2, "IP+", "VIB_OUT1", F12), (3, "IP-", "VIB_M_P", F12), (4, "IP-", "VIB_M_P", F12),
-    (5, "GND", "GND_L", L), (6, "BW_SEL", "GND_L", L), (7, "VIOUT", "I_VIB_RAW", L), (8, "VCC", "+5V_ISO", L)])
+    (5, "GND", "GND_L", L), (6, "FILTER", "U12_FILTER", L), (7, "VIOUT", "I_VIB_RAW", L), (8, "VCC", "+5V_ISO", L)])
 two("C23", "100 nF", "", S3, L, "+5V_ISO", "GND_L", kind="c")
+# 4.7 nF: about 18 kHz, fast enough to see the vibrator's 1 ms pulse
+two("C26", "4.7 nF", "", S3, L, "U12_FILTER", "GND_L", kind="c")
 
-# Where each pin table comes from (filled in from the datasheet check).
-PIN_SOURCES = {}
+# Modules with their own decoupling on board (the Pico 2 has its own VSYS and 3V3 capacitors).
+MODULES = {"U1"}
+
+# Where each pin table comes from: the makers' datasheets, read 2026-12-17.
+PIN_SOURCES = {
+    "U1": "Raspberry Pi Pico 2 datasheet RP-008299-DS release 5; RP2350 datasheet RP-008373-DS release 9 (erratum E9)",
+    "U2": "TI AM26C31 SLLS103P", "U3": "Nexperia 74HC_HCT125 Rev. 8", "U4,U5": "TI SN74LVC2G17 SCES381O",
+    "U6,U7": "TI ISO1212 SLLSEY7G", "U8": "TI DRV8876 SLVSDS7B", "U9": "Chipanalog CA-IS3741HW, pin-compatible with TI ISO7741 SLLSEP4K",
+    "U10": "TI TPS3823 SLVS165O", "U11": "Mornsun B_S-2WR3 2026.09.01-A/8", "U12,U13,U15": "Allegro ACS724 datasheet Rev. 25",
+    "U14": "Holtek HT75xx-1 V2.81", "J8,J9": "StepperOnline CL42T V4.1 manual Rev. 4.1",
+    "J10": "ams AS5311 Rev. 1.13; AS5311-TS_EK_AB adapter manual Rev. 1.2 (J1: GND, DO, CLK, CSn, 3V3, 5V, Prg)",
+}
 
 
 def nets():
@@ -228,9 +247,9 @@ def erc():
                 bad.append(f"GROUND PIN: {p['ref']}.{name} on {net}, not {GROUND[dom]}")
     # enables: an external pull-down of 4.7 kOhm or less on OUT_EN (RP2350 erratum E9)
     pd = [p for p in PARTS if p["kind"] == "r" and {x[2] for x in p["pins"]} == {"OUT_EN", "GND_L"}]
-    ok = any(float(p["value"].split()[0]) <= 4.7 for p in pd if "kΩ" in p["value"])
+    ok = any(float(p["value"].split()[0]) <= 8.2 for p in pd if "kΩ" in p["value"])
     (notes if ok else bad).append(f"OUT_EN pull-down: {', '.join(p['ref'] + ' ' + p['value'] for p in pd) or 'none'}"
-                                  + (" (<= 4.7 kOhm, RP2350-E9)" if ok else " MISSING or too weak"))
+                                  + (" (8.2 kOhm or less, for the RP2350's erratum E9)" if ok else " MISSING or too weak"))
     # the vibrator's inputs default to brake: pull-ups on IN1 and IN2 at the logic side
     for net in ("VIB_IN1_L", "VIB_IN2_L", "VIB_NSLEEP_L"):
         pu = [p["ref"] for p in PARTS if p["kind"] == "r" and {x[2] for x in p["pins"]} == {net, "+3V3_L"}]
@@ -238,7 +257,7 @@ def erc():
     # every IC's supply pin has a capacitor to its ground in the same domain
     caps = {frozenset(x[2] for x in p["pins"]) for p in PARTS if p["kind"] == "c"}
     for p in PARTS:
-        if p["kind"] != "ic":
+        if p["kind"] != "ic" or p["ref"] in MODULES:
             continue
         for num, name, net, dom in p["pins"]:
             if name in ("VCC", "VCC1", "VCC2", "VDD", "VM", "VIN", "VSYS"):

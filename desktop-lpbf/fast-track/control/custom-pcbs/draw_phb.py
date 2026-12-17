@@ -43,11 +43,11 @@ def block_dot():
              f'style="rounded,filled"; fillcolor="{LOGIC}"; color="#93c5fd";\n')
     d.append(node("pico", "<b>Pico 2</b> (RP2350), socketed\nPIO step generator, SSI reader,\n"
                   "ADC0-2 (ADC3 reads the 5 V), USB CDC to ftctl", "#bfdbfe"))
-    d.append(node("wd", "<b>TPS3823-33</b>: 1.6 s watchdog\nWDI from GP22, reset to RUN", "#bfdbfe"))
+    d.append(node("wd", "<b>TPS3823-33</b>: 0.9-2.5 s watchdog\nWDI from GP22 (JP1), reset to RUN", "#bfdbfe"))
     d.append(node("am26", "<b>AM26C31</b>: 5 V differential\nPUL, DIR, ENA (GP10-12),\nhigh-Z until OUT_EN (GP15)",
                   "#bfdbfe"))
     d.append(node("ssi", "<b>74HCT125</b>, <b>LVC2G17</b>\nSSI: CSn, CLK out at 5 V,\nDO in (GP2, GP3, GP14)", "#bfdbfe"))
-    d.append(node("alm", "<b>LVC2G17</b>: ALM, PEND in\n(GP20, GP21), pull-ups", "#bfdbfe"))
+    d.append(node("alm", "<b>LVC2G17</b>: ALM, BRK in\n(GP20, GP21), pull-ups", "#bfdbfe"))
     d.append('  }\n')
     d.append('  subgraph cluster_bar { label=<<b>Isolation barrier</b>>; style="rounded,filled"; '
              f'fillcolor="{BARRIER}"; color="#a78bfa";\n')
@@ -71,7 +71,7 @@ def block_dot():
     d.append('  }\n')
     d.append('  }\n')
     d.append('  subgraph cluster_off { label=<<b>Bought, off the board</b>>; style="dashed"; color="#6b7280";\n')
-    d.append(node("cl42", "<b>CL42T V4.1</b> closed-loop driver (A09)\nopto inputs PUL, DIR, ENA;\nopto outputs ALM, PEND",
+    d.append(node("cl42", "<b>CL42T V4.1</b> closed-loop driver (A09)\nopto inputs PUL, DIR, ENA (S3 at 5 V);\nopto outputs ALM, BRK",
                   BOUGHT))
     d.append(node("motor", "<b>Closed-loop NEMA 17</b>, 1000-line\nencoder, on the SFU1204 screw", BOUGHT))
     d.append(node("as5311", "<b>AS5311</b> adapter board on the\n1 mm magnetic strip (A16), 5 V", BOUGHT))
@@ -114,7 +114,7 @@ def block_dot():
         ("acs48", "cl42", "48 V through the Hall's primary", ""),
         ("acsrc", "rc", "48 V through the Hall's primary", ""),
         ("am26", "cl42", "PUL, DIR, ENA (differential)", ""),
-        ("alm", "cl42", "ALM, PEND (opto outputs)", "dir=back"),
+        ("alm", "cl42", "ALM, BRK (opto outputs)", "dir=back"),
         ("ssi", "as5311", "SSI, shielded twisted pairs, about 2 m", "dir=both"),
         ("cl42", "motor", "motor and encoder (kit cables)", ""),
     ]

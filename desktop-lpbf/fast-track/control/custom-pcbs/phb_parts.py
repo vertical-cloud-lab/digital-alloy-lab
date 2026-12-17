@@ -30,17 +30,18 @@ PARTS = [
     # the logic domain: the Pico 2 and everything on the Pi's ground (through USB)
     ("U1", "Raspberry Pi Pico 2 (RP2350), socketed: a field-replaceable module, as issue 551's board", "SC1631", 1, "off",
      "bought from Digi-Key: JLC has none; plugs into J1/J2"),
-    ("J1,J2", "1 x 20 female headers, 2.54 mm, for the Pico 2", "PZ254-1-20-Z-8.5", 2, "jlc", "through-hole"),
+    ("J1,J2", "1 x 20 female headers, 2.54 mm, for the Pico 2", "PZ254-1-20-Z-8.5", 2, "hand",
+     "through-hole: soldered at BYU"),
     ("U2", "quad RS-422 line driver, 5 V: PUL, DIR and ENA into the CL42T's opto inputs, one spare", "AM26C31IDR", 1,
      "jlc", "the CL42T's optos are the isolation; outputs off (high-Z) until OUT_EN"),
     ("U3", "quad buffer, TTL in, 5 V out: the AS5311's CSn and CLK", "74HCT125PW,118", 1, "jlc", ""),
-    ("U4,U5", "dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and PEND", "SN74LVC2G17DBVR",
+    ("U4,U5", "dual Schmitt buffer, 3.3 V, 5 V-tolerant in: the AS5311's DO, the CL42T's ALM and BRK", "SN74LVC2G17DBVR",
      2, "jlc", ""),
     ("U10", "supervisor with a 1.6 s watchdog: resets the Pico if the firmware stops kicking it", "TPS3823-33DBVR", 1,
      "jlc", "the reset holds every output off through the pull-downs"),
     # the isolation barrier: every part that crosses it
-    ("U11", "isolated DC-DC, 24 V to 5 V, 2 W: the logic domain's power, from 24 V CTRL", "B2405S-2WR3", 1, "jlc",
-     "through-hole; Digi-Key marks it not for new designs, JLC stocks it (live)"),
+    ("U11", "isolated DC-DC, 24 V to 5 V, 2 W: the logic domain's power, from 24 V CTRL", "B2405S-2WR3", 1, "hand",
+     "through-hole SIP-4, soldered at BYU; Digi-Key marks it not for new designs, JLC stocks it (live)"),
     ("U6,U7", "dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare", "ISO1212DBQR", 2, "jlc",
      "field side powered by the input itself"),
     ("U9", "4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT",
@@ -65,9 +66,18 @@ PARTS = [
     ("F3", "PTC 1.1 A hold, 33 V: the 12 V vibrator input (motor 0.45 A, shutter 0.3 A)", "mSMD110-33V", 1, "jlc",
      "check the motor's start current against the PTC's trip"),
     ("F4", "PTC 0.2 A hold: the prox switches' 24 V", "mSMD020-60V", 1, "jlc", ""),
-    ("J3-J11", "pluggable terminal headers, 3.81 mm (2, 4, 6, 8 way)", "KF2EDGR-3.81-4P", 9, "jlc",
-     "about 44 ways in all; mixed sizes, priced at the 4-way"),
-    ("P3-P11", "their plugs", "KF2EDGK-3.81-4P", 9, "off", "loose, with the boards"),
+    # pluggable terminals: 5.08 mm for every power connector, 3.81 mm for signals, so no power plug fits a signal
+    # header; through-hole, soldered at BYU (no JLC loading fee for each size)
+    ("J3-J7,J13", "pluggable headers, 5.08 mm, 2-way: 24 V, 12 V and 48 V in, the two 48 V outputs, the vibrator",
+     "KF2EDGR-5.08-2P", 6, "hand", "the 24 V input header issue 551's board uses"),
+    ("J9", "pluggable header, 3.81 mm, 3-way: the CL42T's ALM, BRK and COM-", "KF2EDGR-3.81-3P", 1, "hand", ""),
+    ("J8,J10", "pluggable headers, 3.81 mm, 6-way: the CL42T's PUL, DIR and ENA; the AS5311", "KF2EDGR-3.81-6P", 2,
+     "hand", ""),
+    ("J11", "pluggable header, 3.81 mm, 8-way: the prox switches", "KF2EDGR-3.81-8P", 1, "hand", ""),
+    ("P3-P7,P13", "their plugs, 5.08 mm, 2-way", "KF2EDGK-5.08-2P", 6, "off", "loose, with the boards"),
+    ("P9", "its plug, 3.81 mm, 3-way", "KF2EDGK-3.81-3P", 1, "off", "loose, with the boards"),
+    ("P8,P10", "their plugs, 3.81 mm, 6-way", "KF2EDGK-3.81-6P", 2, "off", "loose, with the boards"),
+    ("P11", "its plug, 3.81 mm, 8-way", "KF2EDGK-3.81-8P", 1, "off", "loose, with the boards"),
 ]
 
 # The same part's number at Digi-Key, where JLC's maker differs (generic diodes, terminals, headers).
@@ -82,6 +92,14 @@ DK_MPN = {
     "mSMD020-60V": "1812L020/60MR",
     "KF2EDGR-3.81-4P": "1803293",
     "KF2EDGK-3.81-4P": "1803581",
+    "KF2EDGR-3.81-3P": "1803280",
+    "KF2EDGK-3.81-3P": "1803578",
+    "KF2EDGR-3.81-6P": "1803316",
+    "KF2EDGK-3.81-6P": "1803607",
+    "KF2EDGR-3.81-8P": "1803332",
+    "KF2EDGK-3.81-8P": "1803623",
+    "KF2EDGR-5.08-2P": "1757242",
+    "KF2EDGK-5.08-2P": "1757019",
     "CA-IS3741HW": "ISO7741DWR",    # Chipanalog at JLC; TI's pin-compatible part at Digi-Key, as the second source
 }
 
@@ -102,7 +120,7 @@ JLC = dict(
     stencil_usd=1.5,
     extended_fee_usd=3.0,           # a unique extended part
     smt_joints=400, smt_usd_joint=0.0017,
-    tht_joints=140, tht_usd_joint=0.0173,
+    tht_joints=0, tht_usd_joint=0.0173,  # every through-hole part is soldered at BYU
     passives_usd_board=(2.0, 4.0),  # basic resistors, capacitors and LEDs (estimate)
     attrition=1.1,
     duty_frac=(0.25, 0.55),         # US duty and fees on the goods, as JLC's checkout shows (2025-26 range; estimate)
@@ -162,17 +180,23 @@ def jlc(mpn):
             if attempt == 2:
                 return dict(jlc_error=str(e)[:80])
             time.sleep(3)
-    hit = next((c for c in lst if (c.get("componentModelEn") or "").upper() == mpn.upper()), None)
+    model = lambda c: (c.get("componentModelEn") or "").upper()  # noqa: E731
+    stocked = lambda c: (c.get("stockCount") or 0) > 0  # noqa: E731
+    exact = [c for c in lst if model(c) == mpn.upper()]
+    # prefer an exact match in stock, then a stocked variant of the same part (JLC lists placeholders with none)
+    pool = ([c for c in exact if stocked(c)] or [c for c in lst if model(c).startswith(mpn.upper()) and stocked(c)]
+            or exact)
+    hit = pool[0] if pool else None
     if hit is None:
         return dict(jlc_error="no exact match")
     pr = hit.get("componentPrices") or []
     at = lambda n: next((p["productPrice"] for p in pr if p["startNumber"] <= n <= (p.get("endNumber") or 1e9)), None)  # noqa: E731
-    return dict(jlc_lcsc=hit.get("componentCode"), jlc_lib=hit.get("componentLibraryType"),
+    return dict(jlc_lcsc=hit.get("componentCode"), jlc_lib=hit.get("componentLibraryType"), jlc_model=hit.get("componentModelEn"),
                 jlc_stock=hit.get("stockCount"), jlc_p1=at(1), jlc_p10=at(10))
 
 
 FIELDS = ["ref", "function", "mpn", "qty_board", "placed_by", "note", "dk_mpn", "dk_read_utc", "dk_stock", "dk_p1", "dk_p10",
-          "dk_lead_weeks", "dk_status", "dk_url", "dk_error", "jlc_read_utc", "jlc_lcsc", "jlc_lib", "jlc_stock",
+          "dk_lead_weeks", "dk_status", "dk_url", "dk_error", "jlc_read_utc", "jlc_lcsc", "jlc_lib", "jlc_model", "jlc_stock",
           "jlc_p1", "jlc_p10", "jlc_error"]
 
 
@@ -221,7 +245,7 @@ def estimate(rows, assembled=None):
         parts += p * int(r["qty_board"]) * n * j["attrition"]
     loose = 0.0
     for r in rows:
-        if r["placed_by"] == "off":
+        if r["placed_by"] in ("off", "hand"):
             p = num(r.get("dk_p1")) if r["mpn"] == "SC1631" else (num(r.get("jlc_p10")) or num(r.get("jlc_p1")))
             loose += (p or 0.0) * int(r["qty_board"]) * n
     off_board = sum(p for _, p, _ in OFF_BOARD)
@@ -250,7 +274,7 @@ def write_md(rows, e, e2):
          f"| PCB, 4-layer, about 100 x 72 mm (estimate) | {rng(*j['pcb_usd'])} | {rng(*j['pcb_usd'])} |",
          f"| Assembly setup, stencil and {len(e['ext'])} extended-part fees (${j['extended_fee_usd']:.0f} each) "
          f"| ${e['fixed']:.2f} | ${e2['fixed']:.2f} |",
-         f"| SMT and through-hole joints (estimate: {j['smt_joints']} and {j['tht_joints']} a board) "
+         f"| SMT joints (estimate: {j['smt_joints']} a board; the through-hole parts are soldered at BYU) "
          f"| ${e['joints']:.2f} | ${e2['joints']:.2f} |",
          f"| Parts JLC places, at its live prices with {int((j['attrition'] - 1) * 100)} % attrition "
          f"| ${e['parts']:.2f} | ${e2['parts']:.2f} |",
@@ -260,7 +284,7 @@ def write_md(rows, e, e2):
          f"| US duty and fees ({int(j['duty_frac'][0] * 100)}-{int(j['duty_frac'][1] * 100)} %, estimate) "
          f"| {rng(*e['duty'])} | {rng(*e2['duty'])} |",
          f"| Half of one DHL shipment with issue 551's board (estimate) | {rng(*j['ship_share_usd'])} | {rng(*j['ship_share_usd'])} |",
-         f"| Bought loose: a Pico 2 a board (Digi-Key, live) and the terminal plugs (JLC, live) "
+         f"| Bought loose: a Pico 2 a board (Digi-Key, live); the through-hole parts and plugs (LCSC, shipped with the JLC order; live) "
          f"| ${e['loose']:.2f} | ${e2['loose']:.2f} |",
          f"| Off the board: {', '.join(n for n, _, _ in OFF_BOARD)} | ${e['off_board']:.2f} | ${e2['off_board']:.2f} |",
          f"| **Total** | **{rng(*e['total'])}** | **{rng(*e2['total'])}** |",
@@ -286,6 +310,8 @@ def md_parts(rows):
     for r in rows:
         jl = (f"{r['jlc_lcsc']} ({'basic' if r.get('jlc_lib') == 'base' else 'extended'}), {int(float(r['jlc_stock'] or 0)):,}, "
               f"{money(r['jlc_p10']) or money(r['jlc_p1'])}") if r.get("jlc_lcsc") else (r.get("jlc_error") or "no match")
+        if r.get("jlc_model") and r["jlc_model"].upper() != r["mpn"].upper():
+            jl = f"{r['jlc_model']}: " + jl
         if r["mpn"] in NOT_AT_JLC:
             jl = NOT_AT_JLC[r["mpn"]]
         if r.get("dk_url"):

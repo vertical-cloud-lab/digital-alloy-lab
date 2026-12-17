@@ -14,15 +14,15 @@
 <text xml:space="preserve" text-anchor="start" x="666.23" y="-756.59" font-family="Helvetica,sans-Serif" font-size="22.00">Yellow, green, pink: the 24 V, 12 V and 48 V field domains. Gray: bought, off the board. Red: the safety chain, which has no wire to the board.</text>
 <g id="clust1" class="cluster">
 <title>cluster_board</title>
-<path fill="none" stroke="#1d4ed8" stroke-width="2" d="M104.36,-131.49C104.36,-131.49 1980.9,-131.49 1980.9,-131.49 1986.9,-131.49 1992.9,-137.49 1992.9,-143.49 1992.9,-143.49 1992.9,-730.49 1992.9,-730.49 1992.9,-736.49 1986.9,-742.49 1980.9,-742.49 1980.9,-742.49 104.36,-742.49 104.36,-742.49 98.36,-742.49 92.36,-736.49 92.36,-730.49 92.36,-730.49 92.36,-143.49 92.36,-143.49 92.36,-137.49 98.36,-131.49 104.36,-131.49"/>
-<text xml:space="preserve" text-anchor="start" x="510.88" y="-718.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="22.00">Piston and hopper board</text>
-<text xml:space="preserve" text-anchor="start" x="816.88" y="-718.59" font-family="Helvetica,sans-Serif" font-size="22.00">: about 100 x 72 mm, 4 layers, on a UM 72 DIN carrier in the cabinet</text>
+<path fill="none" stroke="#1d4ed8" stroke-width="2" d="M89.36,-131.49C89.36,-131.49 1980.9,-131.49 1980.9,-131.49 1986.9,-131.49 1992.9,-137.49 1992.9,-143.49 1992.9,-143.49 1992.9,-730.49 1992.9,-730.49 1992.9,-736.49 1986.9,-742.49 1980.9,-742.49 1980.9,-742.49 89.36,-742.49 89.36,-742.49 83.36,-742.49 77.36,-736.49 77.36,-730.49 77.36,-730.49 77.36,-143.49 77.36,-143.49 77.36,-137.49 83.36,-131.49 89.36,-131.49"/>
+<text xml:space="preserve" text-anchor="start" x="503.38" y="-718.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="22.00">Piston and hopper board</text>
+<text xml:space="preserve" text-anchor="start" x="809.38" y="-718.59" font-family="Helvetica,sans-Serif" font-size="22.00">: about 100 x 72 mm, 4 layers, on a UM 72 DIN carrier in the cabinet</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_logic</title>
-<path fill="#dbeafe" stroke="#93c5fd" stroke-width="2" d="M112.36,-484.49C112.36,-484.49 1721.37,-484.49 1721.37,-484.49 1727.37,-484.49 1733.37,-490.49 1733.37,-496.49 1733.37,-496.49 1733.37,-688.49 1733.37,-688.49 1733.37,-694.49 1727.37,-700.49 1721.37,-700.49 1721.37,-700.49 112.36,-700.49 112.36,-700.49 106.36,-700.49 100.36,-694.49 100.36,-688.49 100.36,-688.49 100.36,-496.49 100.36,-496.49 100.36,-490.49 106.36,-484.49 112.36,-484.49"/>
-<text xml:space="preserve" text-anchor="start" x="834.36" y="-676.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="22.00">Logic domain</text>
-<text xml:space="preserve" text-anchor="start" x="757.86" y="-654.59" font-family="Helvetica,sans-Serif" font-size="22.00">the Pi&#39;s ground, through USB</text>
+<path fill="#dbeafe" stroke="#93c5fd" stroke-width="2" d="M97.36,-484.49C97.36,-484.49 1721.37,-484.49 1721.37,-484.49 1727.37,-484.49 1733.37,-490.49 1733.37,-496.49 1733.37,-496.49 1733.37,-688.49 1733.37,-688.49 1733.37,-694.49 1727.37,-700.49 1721.37,-700.49 1721.37,-700.49 97.36,-700.49 97.36,-700.49 91.36,-700.49 85.36,-694.49 85.36,-688.49 85.36,-688.49 85.36,-496.49 85.36,-496.49 85.36,-490.49 91.36,-484.49 97.36,-484.49"/>
+<text xml:space="preserve" text-anchor="start" x="826.86" y="-676.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="22.00">Logic domain</text>
+<text xml:space="preserve" text-anchor="start" x="750.36" y="-654.59" font-family="Helvetica,sans-Serif" font-size="22.00">the Pi&#39;s ground, through USB</text>
 </g>
 <g id="clust3" class="cluster">
 <title>cluster_bar</title>
@@ -83,17 +83,17 @@
 <!-- wd -->
 <g id="node3" class="node">
 <title>wd</title>
-<path fill="#bfdbfe" stroke="black" d="M323.64,-584.81C323.64,-584.81 120.36,-584.81 120.36,-584.81 114.36,-584.81 108.36,-578.81 108.36,-572.81 108.36,-572.81 108.36,-560.17 108.36,-560.17 108.36,-554.17 114.36,-548.17 120.36,-548.17 120.36,-548.17 323.64,-548.17 323.64,-548.17 329.64,-548.17 335.64,-554.17 335.64,-560.17 335.64,-560.17 335.64,-572.81 335.64,-572.81 335.64,-578.81 329.64,-584.81 323.64,-584.81"/>
-<text xml:space="preserve" text-anchor="start" x="117" y="-568.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">TPS3823&#45;33</text>
-<text xml:space="preserve" text-anchor="start" x="211.5" y="-568.19" font-family="Helvetica,sans-Serif" font-size="14.00">: 1.6 s watchdog</text>
-<text xml:space="preserve" text-anchor="start" x="120.38" y="-554.19" font-family="Helvetica,sans-Serif" font-size="14.00">WDI from GP22, reset to RUN</text>
+<path fill="#bfdbfe" stroke="black" d="M338.64,-584.81C338.64,-584.81 105.36,-584.81 105.36,-584.81 99.36,-584.81 93.36,-578.81 93.36,-572.81 93.36,-572.81 93.36,-560.17 93.36,-560.17 93.36,-554.17 99.36,-548.17 105.36,-548.17 105.36,-548.17 338.64,-548.17 338.64,-548.17 344.64,-548.17 350.64,-554.17 350.64,-560.17 350.64,-560.17 350.64,-572.81 350.64,-572.81 350.64,-578.81 344.64,-584.81 338.64,-584.81"/>
+<text xml:space="preserve" text-anchor="start" x="103.12" y="-568.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">TPS3823&#45;33</text>
+<text xml:space="preserve" text-anchor="start" x="197.62" y="-568.19" font-family="Helvetica,sans-Serif" font-size="14.00">: 0.9&#45;2.5 s watchdog</text>
+<text xml:space="preserve" text-anchor="start" x="102" y="-554.19" font-family="Helvetica,sans-Serif" font-size="14.00">WDI from GP22 (JP1), reset to RUN</text>
 </g>
 <!-- pico&#45;&gt;wd -->
 <g id="edge2" class="edge">
 <title>pico&#45;&gt;wd</title>
-<path fill="none" stroke="#374151" d="M778.46,-529.6C644.16,-538.52 465.09,-550.42 347.03,-558.26"/>
-<polygon fill="#374151" stroke="#374151" points="778.42,-533.11 788.17,-528.96 777.96,-526.13 778.42,-533.11"/>
-<polygon fill="#374151" stroke="#374151" points="347.11,-554.74 337.37,-558.9 347.58,-561.73 347.11,-554.74"/>
+<path fill="none" stroke="#374151" d="M778.5,-529.6C649.86,-538.14 480.13,-549.42 362.29,-557.24"/>
+<polygon fill="#374151" stroke="#374151" points="778.39,-533.12 788.13,-528.96 777.92,-526.13 778.39,-533.12"/>
+<polygon fill="#374151" stroke="#374151" points="362.35,-553.73 352.6,-557.89 362.81,-560.72 362.35,-553.73"/>
 </g>
 <!-- am26 -->
 <g id="node4" class="node">
@@ -130,15 +130,15 @@
 <!-- alm -->
 <g id="node6" class="node">
 <title>alm</title>
-<path fill="#bfdbfe" stroke="black" d="M1702.12,-528.81C1702.12,-528.81 1537.84,-528.81 1537.84,-528.81 1531.84,-528.81 1525.84,-522.81 1525.84,-516.81 1525.84,-516.81 1525.84,-504.17 1525.84,-504.17 1525.84,-498.17 1531.84,-492.17 1537.84,-492.17 1537.84,-492.17 1702.12,-492.17 1702.12,-492.17 1708.12,-492.17 1714.12,-498.17 1714.12,-504.17 1714.12,-504.17 1714.12,-516.81 1714.12,-516.81 1714.12,-522.81 1708.12,-528.81 1702.12,-528.81"/>
-<text xml:space="preserve" text-anchor="start" x="1534.48" y="-512.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">LVC2G17</text>
-<text xml:space="preserve" text-anchor="start" x="1602.73" y="-512.19" font-family="Helvetica,sans-Serif" font-size="14.00">: ALM, PEND in</text>
+<path fill="#bfdbfe" stroke="black" d="M1697.24,-528.81C1697.24,-528.81 1542.71,-528.81 1542.71,-528.81 1536.71,-528.81 1530.71,-522.81 1530.71,-516.81 1530.71,-516.81 1530.71,-504.17 1530.71,-504.17 1530.71,-498.17 1536.71,-492.17 1542.71,-492.17 1542.71,-492.17 1697.24,-492.17 1697.24,-492.17 1703.24,-492.17 1709.24,-498.17 1709.24,-504.17 1709.24,-504.17 1709.24,-516.81 1709.24,-516.81 1709.24,-522.81 1703.24,-528.81 1697.24,-528.81"/>
+<text xml:space="preserve" text-anchor="start" x="1539.35" y="-512.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">LVC2G17</text>
+<text xml:space="preserve" text-anchor="start" x="1607.6" y="-512.19" font-family="Helvetica,sans-Serif" font-size="14.00">: ALM, BRK in</text>
 <text xml:space="preserve" text-anchor="start" x="1540.85" y="-498.19" font-family="Helvetica,sans-Serif" font-size="14.00">(GP20, GP21), pull&#45;ups</text>
 </g>
 <!-- pico&#45;&gt;alm -->
 <g id="edge5" class="edge">
 <title>pico&#45;&gt;alm</title>
-<path fill="none" stroke="#374151" d="M1145.39,-515.55C1268.97,-514.23 1427.09,-512.54 1525.72,-511.49"/>
+<path fill="none" stroke="#374151" d="M1145.18,-515.55C1270.73,-514.21 1431.99,-512.49 1530.31,-511.44"/>
 <polygon fill="#374151" stroke="#374151" points="1145.39,-512.05 1135.43,-515.65 1145.46,-519.05 1145.39,-512.05"/>
 </g>
 <!-- dcdc -->
@@ -231,17 +231,17 @@
 <!-- cl42 -->
 <g id="node17" class="node">
 <title>cl42</title>
-<path fill="#f3f4f6" stroke="black" d="M2364.05,-253.81C2364.05,-253.81 2110.52,-253.81 2110.52,-253.81 2104.52,-253.81 2098.52,-247.81 2098.52,-241.81 2098.52,-241.81 2098.52,-215.17 2098.52,-215.17 2098.52,-209.17 2104.52,-203.17 2110.52,-203.17 2110.52,-203.17 2364.05,-203.17 2364.05,-203.17 2370.05,-203.17 2376.05,-209.17 2376.05,-215.17 2376.05,-215.17 2376.05,-241.81 2376.05,-241.81 2376.05,-247.81 2370.05,-253.81 2364.05,-253.81"/>
+<path fill="#f3f4f6" stroke="black" d="M2366.3,-253.81C2366.3,-253.81 2108.27,-253.81 2108.27,-253.81 2102.27,-253.81 2096.27,-247.81 2096.27,-241.81 2096.27,-241.81 2096.27,-215.17 2096.27,-215.17 2096.27,-209.17 2102.27,-203.17 2108.27,-203.17 2108.27,-203.17 2366.3,-203.17 2366.3,-203.17 2372.3,-203.17 2378.3,-209.17 2378.3,-215.17 2378.3,-215.17 2378.3,-241.81 2378.3,-241.81 2378.3,-247.81 2372.3,-253.81 2366.3,-253.81"/>
 <text xml:space="preserve" text-anchor="start" x="2107.16" y="-237.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00">CL42T V4.1</text>
 <text xml:space="preserve" text-anchor="start" x="2195.66" y="-237.19" font-family="Helvetica,sans-Serif" font-size="14.00"> closed&#45;loop driver (A09)</text>
-<text xml:space="preserve" text-anchor="start" x="2144.29" y="-223.19" font-family="Helvetica,sans-Serif" font-size="14.00">opto inputs PUL, DIR, ENA;</text>
-<text xml:space="preserve" text-anchor="start" x="2152.54" y="-209.19" font-family="Helvetica,sans-Serif" font-size="14.00">opto outputs ALM, PEND</text>
+<text xml:space="preserve" text-anchor="start" x="2104.91" y="-223.19" font-family="Helvetica,sans-Serif" font-size="14.00">opto inputs PUL, DIR, ENA (S3 at 5 V);</text>
+<text xml:space="preserve" text-anchor="start" x="2157.41" y="-209.19" font-family="Helvetica,sans-Serif" font-size="14.00">opto outputs ALM, BRK</text>
 </g>
 <!-- am26&#45;&gt;cl42 -->
 <g id="edge26" class="edge">
 <title>am26&#45;&gt;cl42</title>
-<path fill="none" stroke="#374151" d="M1725.45,-538.63C1728.32,-536.19 1730.98,-533.48 1733.37,-530.49 1752.44,-506.7 1721.06,-278.05 1742.37,-256.24 1766.18,-231.88 1950.2,-227.05 2086.7,-226.91"/>
-<polygon fill="#374151" stroke="#374151" points="2086.58,-230.41 2096.58,-226.91 2086.58,-223.41 2086.58,-230.41"/>
+<path fill="none" stroke="#374151" d="M1725.45,-538.63C1728.32,-536.19 1730.98,-533.48 1733.37,-530.49 1752.44,-506.7 1721.06,-278.05 1742.37,-256.24 1766.05,-232.01 1948.23,-227.11 2084.5,-226.91"/>
+<polygon fill="#374151" stroke="#374151" points="2084.37,-230.41 2094.37,-226.91 2084.37,-223.41 2084.37,-230.41"/>
 <text xml:space="preserve" text-anchor="middle" x="1863.63" y="-259.09" font-family="Helvetica,sans-Serif" font-size="12.00">PUL, DIR, ENA (differential)</text>
 </g>
 <!-- as5311 -->
@@ -263,9 +263,9 @@
 <!-- alm&#45;&gt;cl42 -->
 <g id="edge27" class="edge">
 <title>alm&#45;&gt;cl42</title>
-<path fill="none" stroke="#374151" d="M1723.77,-490.1C1727.29,-487.27 1730.52,-484.08 1733.37,-480.49 1752.2,-456.8 1720.62,-229.29 1742.37,-208.24 1792.29,-159.95 1976.57,-180.82 2105.32,-202.71"/>
-<polygon fill="#374151" stroke="#374151" points="1722.03,-487.05 1715.74,-495.57 1725.97,-492.84 1722.03,-487.05"/>
-<text xml:space="preserve" text-anchor="middle" x="1863.63" y="-211.09" font-family="Helvetica,sans-Serif" font-size="12.00">ALM, PEND (opto outputs)</text>
+<path fill="none" stroke="#374151" d="M1719.52,-493.26C1724.71,-489.7 1729.4,-485.48 1733.37,-480.49 1752.2,-456.8 1720.62,-229.29 1742.37,-208.24 1792.29,-159.95 1976.57,-180.82 2105.32,-202.71"/>
+<polygon fill="#374151" stroke="#374151" points="1717.9,-490.15 1711.02,-498.21 1721.42,-496.2 1717.9,-490.15"/>
+<text xml:space="preserve" text-anchor="middle" x="1863.63" y="-211.09" font-family="Helvetica,sans-Serif" font-size="12.00">ALM, BRK (opto outputs)</text>
 </g>
 <!-- in24 -->
 <g id="node13" class="node">
@@ -366,8 +366,8 @@
 <!-- acs48&#45;&gt;cl42 -->
 <g id="edge24" class="edge">
 <title>acs48&#45;&gt;cl42</title>
-<path fill="none" stroke="#374151" d="M1454.76,-236.04C1467.47,-231.05 1479.49,-224.39 1489.59,-215.49 1513.14,-194.77 1492.11,-171.37 1514.59,-149.49 1591.41,-74.74 1636.68,-88.11 1742.37,-70.24 1852.16,-51.69 1893.76,-19.56 1992.9,-70.24 2053.55,-101.25 2025.72,-157.08 2082.65,-194.49 2084.49,-195.7 2086.37,-196.87 2088.28,-198"/>
-<polygon fill="#374151" stroke="#374151" points="2086.28,-200.9 2096.74,-202.57 2089.61,-194.74 2086.28,-200.9"/>
+<path fill="none" stroke="#374151" d="M1454.76,-236.04C1467.47,-231.05 1479.49,-224.39 1489.59,-215.49 1513.14,-194.77 1492.11,-171.37 1514.59,-149.49 1591.41,-74.74 1636.68,-88.11 1742.37,-70.24 1852.16,-51.69 1893.76,-19.56 1992.9,-70.24 2053.55,-101.25 2025.72,-157.08 2082.65,-194.49 2084.08,-195.43 2085.53,-196.34 2086.99,-197.23"/>
+<polygon fill="#374151" stroke="#374151" points="2085.19,-200.23 2095.63,-202 2088.57,-194.1 2085.19,-200.23"/>
 <text xml:space="preserve" text-anchor="middle" x="1863.63" y="-73.09" font-family="Helvetica,sans-Serif" font-size="12.00">48 V through the Hall&#39;s primary</text>
 </g>
 <!-- acsrc&#45;&gt;in48 -->
@@ -451,8 +451,8 @@
 <!-- cl42&#45;&gt;motor -->
 <g id="edge29" class="edge">
 <title>cl42&#45;&gt;motor</title>
-<path fill="none" stroke="#374151" d="M2376.55,-228.49C2448.18,-228.49 2535.47,-228.49 2607.43,-228.49"/>
-<polygon fill="#374151" stroke="#374151" points="2607.33,-231.99 2617.33,-228.49 2607.33,-224.99 2607.33,-231.99"/>
+<path fill="none" stroke="#374151" d="M2378.57,-228.49C2449.89,-228.49 2536.33,-228.49 2607.66,-228.49"/>
+<polygon fill="#374151" stroke="#374151" points="2607.46,-231.99 2617.46,-228.49 2607.46,-224.99 2607.46,-231.99"/>
 <text xml:space="preserve" text-anchor="middle" x="2501.55" y="-231.34" font-family="Helvetica,sans-Serif" font-size="12.00">motor and encoder (kit cables)</text>
 </g>
 <!-- chain -->
