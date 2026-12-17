@@ -343,7 +343,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Gas nozzle and exhaust
 
-37 lines, $2,258 in FT-1.
+37 lines, $2,268 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -353,7 +353,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | G3b | fitting | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS), box left wall | Brennan Industries | N2700-LN-06-06-SS | 1 each | 1 | 0 | $53.91 | CAD | B0271 |
 | G9 | fitting | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS): G9's two, the diffuser's wall and the door vent | Brennan Industries | N2700-LN-06-06-SS | 2 each | 2 | 0 | $108 | estimate | B0271 |
 | G3 | fitting | Cap, 1/2 in. tube OD, 316 stainless (Swagelok SS-810-C), on bulkhead 2's inner end with the Ø40 and Ø25 beds | Swagelok | SS-810-C | 1 each | 1 | 0 | $25.00 | CAD | B0281 |
-| G4 | fitting | Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HEPA housing | Parker Hannifin | 216P-12-8 | 1 each | 1 | 1 | $12.00 | CAD | B0273 |
+| G4 | fitting | Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HEPA housing | MSC Industrial Supply | 216P-12-8 | 1 each | 1 | 1 | $22.27 | CAD | B0273 |
 | G7 | fitting | Male connector, 1/4 in. tube x 1/8 NPT male, 316 stainless (Swagelok SS-400-1-2), in the CB75's tap | Swagelok | SS-400-1-2 | 1 each | 1 | 1 | $18.00 | CAD | B0275 |
 | G3b | fitting | Male connector, 3/4 in. tube x 3/4 NPT male, 316 stainless (Brennan N2404-12-12-SS), into the CB75 | Brennan Industries | N2404-12-12-SS | 1 each | 1 | 1 | $79.36 | CAD | B0268 |
 | G3 | fitting | Plug, 3/4 in. tube fitting, 316 stainless (Swagelok SS-1210-P), in the exhaust tee's unused port (FT-1V) | Swagelok | SS-1210-P | 0 each | 0 | 1 | $0.00 | CAD | B0274 |
@@ -387,7 +387,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Beam dump and cooling water
 
-49 lines, $4,355 in FT-1.
+49 lines, $4,349 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -395,12 +395,12 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | L10w | consumable | Distilled water, 5 gal (cooling loop W35) | (any) |  | 1 each | 1 | 1 | $10.00 | estimate | B0301 |
 | L10w | consumable | Filter housing 10 in., 3/4 in. FNPT, with a 5 um sediment cartridge (cooling loop W20) | iSpring | iSpring 10 in. transparent housing + 5 um | 1 each | 1 | 1 | $39.99 | estimate | B0303 |
 | L9 | fitting | Banjo bolt, M8 x 1.25, 20 mm under the hex, steel (Stafford Vehicle Components M8x1.25-SBBP) | Stafford Vehicle Components | M8x1.25-SBBP | 2 each | 2 | 2 | $16.00 | CAD | B0310 |
-| L9 | fitting | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) | Parker Hannifin | 34982-8-4 | 2 each | 2 | 2 | $57.68 | CAD | B0309 |
+| L9 | fitting | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) [substitute: MSC Industrial Supply 34982-8-4 (Parker), MSC lists the part with Material: Steel] | MSC Industrial Supply | 34982-8-4 | 2 each | 2 | 2 | $47.78 | CAD | B0308 |
 | L10w | fitting | Fittings allowance: barbs, unions, tees, adapters, clamps, bulkheads, spare 5 um cartridges, PTFE tape (cooling loop W33) | (various) |  | 1 each | 1 | 1 | $250 | estimate | B0305 |
-| L9 | fitting | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | Parker Hannifin | 125HBL-6-4 | 4 each | 4 | 4 | $24.00 | CAD | B0306 |
-| L9 | fitting | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | Parker Hannifin | 126HBL-6-6 | 2 each | 2 | 2 | $14.00 | CAD | B0307 |
+| L9 | fitting | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | MSC Industrial Supply | 125HBL-6-4 | 4 each | 4 | 4 | $28.24 | CAD | B0306 |
+| L9 | fitting | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | MSC Industrial Supply | 126HBL-6-6 | 2 each | 2 | 2 | $13.28 | CAD | B0307 |
 | L9 | fitting | Reducing hose barb union, 1/4 in. x 3/8 in. hose ID, brass, where the dump's 1/4 in. hose meets the 3/8 in. |  |  | 2 each | 2 | 2 | $10.00 | estimate | B0304 |
-| L9 | fitting | Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple | Parker Hannifin | 2203P-4 | 2 each | 2 | 2 | $18.00 | CAD | B0308 |
+| L9 | fitting | Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple | Parker Hannifin | 2203P-4 | 2 each | 2 | 2 | $18.00 | CAD | B0309 |
 | L10w | fitting | Y-strainer, 3/4 in., lead-free brass, 20 mesh (cooling loop W12) | USA Blue Book (KSCdirect $116.31 in stock) | Watts LF777SI 3/4 in. (0379112) | 1 each | 1 | 1 | $48.95 | estimate | B0311 |
 | L10w | hose | Hose, 1/2 in. ID EPDM, 300 psi (skid and loop to the laser) (cooling loop W30) | ProcessHose | Continental (ContiTech) Frontier red EPDM 1/2 in. | 30 ft | 30 | 30 | $65.70 | estimate | B0314 |
 | L9 | hose | Push-on hose, 1/4 in. ID x 1/2 in. OD, 300 psi, by the foot (Parker Push-Lok 801-4): banjos to the reducers | Parker Hannifin | 801-4 | 1 ft | 1 | 1 | $3.00 | CAD | B0312 |
@@ -443,7 +443,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Control cabinet and wiring
 
-79 lines, $4,608 in FT-1.
+79 lines, $4,588 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -456,10 +456,10 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | C6 | breaker | Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control) | AutomationDirect | FAZ-C6-1-NA-SP | 2 each | 2 | 2 | $80.00 | CAD | B0355 |
 | C2 | cable | Cat 6 S/FTP patch cable, RJ45 both ends, 2 m (the PC to the Pi node) |  |  | 1 each | 1 | 1 | $10.00 | CAD | B0356 |
 | C6 | cable | Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot |  |  | 4 ft | 4 | 4 | $6.00 | CAD | B0357 |
-| C2 | computer | Raspberry Pi 5, 4 GB (board only) | CanaKit | PI5-4GB | 1 each | 1 | 1 | $110 | CAD | B0359 |
+| C2 | computer | Raspberry Pi 5, 4 GB (board only) | CanaKit | PI5-4GB | 1 each | 1 | 1 | $110 | CAD | B0358 |
 | C3 | computer | Waveshare USB TO RS485 adapter (FT232, SP485EEN), on a printed DIN carrier | Waveshare | USB TO RS485 | 1 each | 1 | 1 | $12.00 | CAD | B0361 |
-| C1 | computer | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | Dell | Dell Pro Tower QCT1250 | 1 each | 1 | 1 | $1,010 | CAD | B0360 |
-| C2 | computer | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) |  |  | 1 each | 1 | 1 | $12.00 | estimate | B0358 |
+| C1 | computer | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | Dell | Dell Pro Tower QCT1250 | 1 each | 1 | 1 | $1,010 | CAD | B0359 |
+| C2 | computer | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) | PiShop.us | PiShop SKU 174 | 1 each | 1 | 1 | $21.95 | estimate | B0360 |
 | C6 | connector | NEMA 5-15P straight-blade plug, 15 A 125 V, industrial grade, for a 14/3 cord (cabinet cord) |  |  | 1 each | 1 | 1 | $15.00 | estimate | B0362 |
 | C6 | consumable | Heat-shrink tubing assortment, polyolefin 2:1 |  |  | 1 each | 1 | 1 | $12.00 | estimate | B0363 |
 | C6 | consumable | Spiral wrap, 1/2 in., black, 10 ft (the door devices' wires across the hinge) [substitute: AutomationDirect P-4 (Iboco SPIRALITE), Natural color] | AutomationDirect | P-4 | 1 each | 1 | 1 | $45.00 | estimate | B0364 |
@@ -487,8 +487,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | C6 | label | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG |  |  | 1 each | 1 | 1 | $25.00 | estimate | B0385 |
 | H2c | made part (outside) | LRS-350 shelf (#408): 0.080 in. 5052-H32, 195 x 155.5 mm flat with eight 4.5 mm holes, one 90 deg bend (cut and bent from fast-track/cad/out/H2c-shelf.dxf) | SendCutSend |  | 0 each | 1 | 0 | $0.00 | CAD | B0387 |
 | H2b H5 | other | Crydom HS201DR DIN-rail heat sink for one panel-mount SSR, 2.0 C/W |  | HS201DR | 2 each | 1 | 2 | $60.00 | CAD | B0388 |
-| C6 | other | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | Digi-Key | C1LG6 | 1.911 m | 1.911 | 1.911 | $10.60 | CAD | B0389 |
-| C6 | other | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | Digi-Key | G1X2LG6 | 1.911 m | 1.911 | 1.911 | $47.61 | CAD | B0390 |
+| C6 | other | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | MSC Industrial Supply | C1LG6 | 1.911 m | 1.911 | 1.911 | $5.49 | CAD | B0389 |
+| C6 | other | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | MSC Industrial Supply | G1X2LG6 | 1.911 m | 1.911 | 1.911 | $22.74 | CAD | B0390 |
 | C5 | power supply | Mean Well DDR-30G-12 DIN-rail DC-DC converter, 9-36 V in, 12 V 2.5 A out (hopper vibrator) | TRC Electronics | DDR-30G-12 | 1 each | 0 | 1 | $35.36 | CAD | B0391 |
 | C2 | power supply | Mean Well HDR-60-5 DIN-rail supply, 5 V 6.5 A (the Pi node) | TRC Electronics | HDR-60-5 | 1 each | 1 | 1 | $26.78 | CAD | B0392 |
 | H2b | power supply | Mean Well HRP-600-24 enclosed supply, 24 V 27 A, PFC, fan cooled (FT-1 and FT-1V heaters) | TRC Electronics | HRP-600-24 | 1 each | 0 | 1 | $153 | CAD | B0393 |
@@ -567,7 +567,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 |---|---|---|---|---|---|---|---|---|---|---|
 | MON5 | cable | BNC male to BNC male cable, RG58C/U, 72 in. (Pomona): AE sensor to decoupler, decoupler to PicoScope, PDA36A2 to PicoScope | Digi-Key | BNC-C-72 | 3 each | 1 | 3 | $127 | CAD | B0440 |
 | MON8b | cable | L-com CA3A-90UB-1M USB 3.0 cable, straight A to up-angle B, 1 m | L-com | CA3A-90UB-1M | 1 each | 1 | 1 | $57.79 | CAD | B0441 |
-| MON1 | cable | Raspberry Pi 5 camera cable, standard (15-pin) to mini (22-pin), 500 mm | PiShop.us |  | 1 each | 1 | 1 | $3.95 | estimate | B0442 |
+| MON1 | cable | Raspberry Pi 5 camera cable, standard (15-pin) to mini (22-pin), 500 mm | PiShop.us | PiShop SKU 1540-1 | 1 each | 1 | 1 | $3.95 | estimate | B0442 |
 | MON1 | camera | Raspberry Pi High Quality Camera, IMX477, C/CS mount (SC1220; was SC0261) | Digi-Key | SC1220 | 1 each | 1 | 1 | $50.00 | CAD | B0443 |
 | C7 | connector | Labfacility IM-K-FS type K miniature in-line socket (IEC green), XE-1102-001 | Labfacility | IM-K-FS (XE-1102-001) | 2 each | 2 | 2 | $7.54 | CAD | B0445 |
 | MON6 | connector | Labfacility IM-K-M miniature flat-pin plug, type K, IEC (XE-1100-001) | Digi-Key | XE-1100-001 | 2 each | 2 | 2 | $10.02 | CAD | B0444 |

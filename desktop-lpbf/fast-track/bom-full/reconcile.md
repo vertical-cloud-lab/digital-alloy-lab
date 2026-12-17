@@ -14,14 +14,14 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | L7 | XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser | 1.0 | $50.00-$150 | $151 | $151 | $51.30 | 7 | 7 |
 | L8 | Chamber window: 50.8 mm fused silica, 1064 nm V-coat, plus two cover slides | 0.0 | - | $0.00 | $0.00 | $0.00 | 2 | 2 |
 | L8b | Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, λ/10, plus two Ø4 in. x 1 mm fused-sil | 1.0 | $1,041-$1,150 | $1,150 | $1,150 | $54.51 | 2 | 2 |
-| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spac | 1.0 | $526-$676 | $827 | $827 | $226 | 13 | 10 |
+| L9 | Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spac | 1.0 | $526-$676 | $820 | $820 | $219 | 13 | 10 |
 | L12 | Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser, cushioned loop clamps on the  | 1.0 | $150-$250 | $280 | $280 | $80.34 | 13 | 12 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | 1.0 | $0.00-$1,000 | $1,010 | $1,010 | $510 | 1 | 1 |
-| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer) | 1.0 | $100-$140 | $184 | $184 | $63.78 | 5 | 4 |
+| C2 | Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer) | 1.0 | $100-$140 | $194 | $194 | $73.73 | 5 | 4 |
 | C3 | Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16 | 1.0 | $815-$965 | $531 | $531 | -$359 | 6 | 6 |
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor) | 2.0 | $33.22-$33.22 | $200 | $200 | $167 | 2 | 2 |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 to 12 V DI | 1.0 | $212-$356 | $252 | $252 | -$32.26 | 3 | 3 |
-| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,432 | $2,432 | $1,182 | 47 | 21 |
+| C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,374 | $2,374 | $1,124 | 47 | 21 |
 | C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $182 | $169 | -$68.09 | 9 | 5 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extension cable  | 1.0 | $45.00-$90.00 | $53.04 | $53.04 | -$14.46 | 2 | 2 |
 | M1c | Recoater stage: 101.6 mm, integrated controller, 104 mm/s, 25 N | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
@@ -50,7 +50,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | G2b | Second size-300 argon cylinder (rental and fill) and a two-cylinder manifold with pigtails: FT-1T3 uses about 1.6 cylind | 1.0 | $260-$700 | $480 | $480 | $0.00 | 6 | 6 |
 | G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve | 0.0 | - | $82.60 | $82.60 | $82.60 | 7 | 7 |
 | G3b | FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 feed tube and bulkhead, 3/8 in. stubs and SS-810-6-6 reducing  | 1.0 | $1,000-$1,606 | $1,343 | $1,343 | $40.31 | 12 | 11 |
-| G4 | Exhaust HEPA housing and element | 1.0 | $157-$205 | $169 | $169 | -$12.37 | 3 | 3 |
+| G4 | Exhaust HEPA housing and element | 1.0 | $157-$205 | $179 | $179 | -$2.09 | 3 | 3 |
 | G5 | Trace O2 analyzer | 1.0 | $650-$780 | $650 | $650 | -$65.00 | 1 | 1 |
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm | 1.0 | $554-$663 | $566 | $566 | -$42.27 | 3 | 2 |
 | G7 | 3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, trace-cell isolation) + a needle valve | 1.0 | $527-$577 | $832 | $832 | $280 | 7 | 7 |

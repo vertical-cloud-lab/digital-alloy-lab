@@ -13,18 +13,18 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Cleatech | 1 | $2,730 |
 | eBay: OCO Industrial (El Paso TX) | 1 | $2,400 |
 | Uline | 14 | $1,951 |
-| Digi-Key | 20 | $1,853 |
+| Digi-Key | 18 | $1,742 |
 | 80/20 Inc. | 17 | $1,596 |
-| (vendor not chosen) | 54 | $1,318 |
+| (vendor not chosen) | 53 | $1,306 |
 | eBay (Leander TX) | 1 | $1,286 |
 | JMAC Supply | 2 | $1,224 |
 | eBay | 2 | $1,190 |
 | Global Industrial | 3 | $1,144 |
 | (not chosen) | 6 | $1,105 |
 | Brennan Industries | 7 | $1,073 |
+| MSC Industrial Supply | 19 | $1,066 |
 | Dell | 1 | $1,010 |
 | Edmund Optics | 1 | $905 |
-| MSC Industrial Supply | 13 | $900 |
 | eBay (China) | 1 | $809 |
 | Speedy Metals | 29 | $792 |
 | Instrumart (Alpha Omega) | 1 | $791 |
@@ -49,7 +49,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | (various) | 1 | $250 |
 | Esco Optics | 1 | $245 |
 | Tameson | 2 | $224 |
-| Parker Hannifin | 9 | $223 |
 | SustainableSupply | 1 | $212 |
 | Voomi Supply | 1 | $206 |
 | Global Test Supply (Dwyer) | 1 | $181 |
@@ -60,6 +59,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Spill911 | 1 | $143 |
 | Fisher Scientific | 1 | $120 |
 | Gems Sensors | 1 | $120 |
+| Parker Hannifin | 5 | $115 |
 | CanaKit | 1 | $110 |
 | Duda Diesel | 1 | $109 |
 | DENIOS | 1 | $107 |
@@ -87,6 +87,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Pexco | 1 | $40.00 |
 | iSpring | 1 | $39.99 |
 | Woodcraft | 2 | $29.98 |
+| PiShop.us | 2 | $25.90 |
 | Winford Engineering | 1 | $25.00 |
 | SafetySign.com | 1 | $20.03 |
 | eletechsup | 1 | $20.00 |
@@ -98,7 +99,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | (any) | 1 | $10.00 |
 | an AS21919 clamp supplier | 1 | $7.50 |
 | LJ Device | 1 | $6.00 |
-| PiShop.us | 1 | $3.95 |
 | Conrad | 1 | $0.45 |
 | Bambu Lab | 1 | $0.00 |
 | JLC3DP | 2 | $0.00 |
@@ -263,7 +263,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | S-7342 | Unlined metal paint cans with lids, 1 gal, carton of 34 | 1 x 1 each | $156 | $156 |  | B0500 | [link](https://www.uline.com/Product/Detail/S-7342) |
 | S-9643L | Nitrile gloves, powder-free, 6 mil, blue, large (carton) | 2 x 1 each | $17.00 | $34.00 |  | B0515 | [link](https://www.uline.com/Product/Detail/S-9643L/Nitrile-Gloves/Uline-Industrial-Nitrile-Gloves-Powder-Free-6-Mil-Large) |
 
-## Digi-Key: $1,853
+## Digi-Key: $1,742
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -275,11 +275,9 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 723-1207-ND | Bimetal thermostat, 75 C, normally closed, TO-220, Sensata-Airpax 67L075 | 4 x 1 each | $8.11 | $32.44 |  | B0439 | [link](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) |
 | 8937920000 | Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A output module, 6.1 mm DIN (Pi GPIO to 24 V) | 8 x 1 each | $15.84 | $127 |  | B0398 | [link](https://www.digikey.com/en/products/detail/weidm%C3%BCller/8937920000/2842928) |
 | BNC-C-72 | BNC male to BNC male cable, RG58C/U, 72 in. (Pomona): AE sensor to decoupler, decoupler to PicoScope, PDA36A2 to PicoScope | 3 x 1 each | $42.22 | $127 |  | B0440 | [link](https://www.digikey.com/en/products/detail/pomona-electronics/BNC-C-72/738007) |
-| C1LG6 | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | 2 x 1.8288 m | $10.14 | $20.28 |  | B0389 |  |
 | CN708 | DwyerOmega CN708 temperature limit controller, 24 VAC/VDC, latching (K2's limit) | 1 x 1 each | $213 | $213 |  | B0366 | [link](https://www.digikey.com/en/products/detail/omega/CN708/25638178) |
 | D1D20 | Sensata Crydom D1D20 DC solid-state relay, 1-100 VDC 20 A out, 3.5-32 VDC in | 2 x 1 each | $93.36 | $187 |  | B0399 | [link](https://www.digikey.com/en/products/detail/sensata-crydom/D1D20/7525) |
 | FB3W-413Z | IDEC FB3W-413Z control box, 3 holes for 22 mm operators, IP66 (the interlock station) | 1 x 1 each | $49.10 | $49.10 |  | B0426 | [link](https://www.digikey.com/en/products/detail/idec/FB3W-413Z/18704839) |
-| G1X2LG6 | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | 2 x 1.8288 m | $45.56 | $91.12 |  | B0390 |  |
 | G9SE-201 | Omron G9SE-201 safety relay unit, 2 safety outputs, 24 VDC, screw terminals | 1 x 1 each | $275 | $275 |  | B0430 | [link](https://www.digikey.com/en/products/detail/omron-automation-and-safety/G9SE-201/7495167) |
 | SC0123 | Raspberry Pi 16 mm telephoto C-mount lens for the HQ camera (SC0123) | 1 x 1 each | $50.00 | $50.00 |  | B0463 | [link](https://www.digikey.com/en/products/detail/raspberry-pi/SC0123/12339166) |
 | SC1220 | Raspberry Pi High Quality Camera, IMX477, C/CS mount (SC1220; was SC0261) | 1 x 1 each | $50.00 | $50.00 |  | B0443 | [link](https://www.digikey.com/en/products/detail/raspberry-pi/SC1220/12339164) |
@@ -310,7 +308,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 45-4545 cut charge | 80/20 cut charge, 45-4545 cut to length (one cut a post) | 4 x 1 each | $3.00 | $12.00 |  | B0026 | [link](https://8020.net/45-4545.html) |
 | 75-3595 | 80/20 75-3595 bolt assembly: M6 x 16 black SHCS with a standard drop-in T-nut (13117 class), bright zinc | 4 x 1 each | $1.89 | $7.56 |  | B0034 | [link](https://8020.net/75-3595.html) |
 
-## (vendor not chosen): $1,318
+## (vendor not chosen): $1,306
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -363,7 +361,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input) | 1 x 1 each | $60.00 | $60.00 |  | B0332 |  |
 |  | Window, Ø25.4 x 3.0 mm UV fused silica, uncoated (port blocks MK-19b and MK-21a) | 3 x 1 each | $75.00 | $225 |  | B0462 |  |
 |  | Wire marker sleeves or self-laminating labels, printable, for 12-22 AWG | 1 x 1 each | $25.00 | $25.00 |  | B0385 |  |
-|  | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) | 1 x 1 each | $12.00 | $12.00 |  | B0358 |  |
 | 09670090344 | HARTING 09670090344 D-sub metal hood, 9 positions, with jackscrews | 3 x 1 each | $10.00 | $30.00 |  | B0050 |  |
 | 09670250344 | HARTING 09670250344 D-sub metal hood, 25 positions, with jackscrews | 3 x 1 each | $12.00 | $36.00 |  | B0051 |  |
 | AS21919WCH05 | AS21919WCH05 cushioned loop clamp, 5/16 in., stainless band (the well-block leads) | 1 x 1 each | $1.50 | $1.50 |  | B0139 |  |
@@ -420,27 +417,19 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | N2700-LN-06-06-SS | Bulkhead union, 3/8 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-06-06-SS), box left wall | 3 x 1 each | $53.91 | $162 |  | B0271 | [link](https://brennaninc.com/n2700-ln-06-06-ss/) |
 | N2700-LN-08-08-SS | Bulkhead union, 1/2 in. tube OD, 316 stainless, with locknut (Brennan N2700-LN-08-08-SS), box right and back walls | 2 x 1 each | $101 | $202 |  | B0272 | [link](https://brennaninc.com/n2700-ln-08-08-ss/) |
 
-## Dell: $1,010
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| Dell Pro Tower QCT1250 | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | 1 x 1 each | $1,010 | $1,010 |  | B0360 | [link](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) |
-
-## Edmund Optics: $905
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| 29-606 | Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10, Edmund #29-606 | 1 x 1 each | $905 | $905 |  | B0095 | [link](https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/) |
-
-## MSC Industrial Supply: $900
+## MSC Industrial Supply: $1,066
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | 00262352 | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | 1 x 1 each | $14.30 | $14.30 | shop | B0572 | [link](https://www.mscdirect.com/product/details/00262352) |
 | 00270207 | Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot | 1 x 1 each | $48.32 | $48.32 |  | B0573 | [link](https://www.mscdirect.com/product/details/00270207) |
+| 125HBL-6-4 | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | 4 x 1 each | $7.06 | $28.24 |  | B0306 | [link](https://www.mscdirect.com/product/details/01045442) |
+| 126HBL-6-6 | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | 2 x 1 each | $6.64 | $13.28 |  | B0307 | [link](https://www.mscdirect.com/product/details/01045608) |
 | 13606645 | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | 1 x 1 box | $25.56 | $25.56 |  | B0574 | [link](https://www.mscdirect.com/product/details/13606645) |
+| 216P-12-8 | Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HEPA housing | 1 x 1 each | $22.27 | $22.27 |  | B0273 | [link](https://www.mscdirect.com/product/details/83295386) |
 | 30930200 | High-vacuum silicone grease, Molykote, 100 g tube (the rod gland's O-rings: 'a lightly greased O-ring gland') | 1 x 1 each | $75.16 | $75.16 |  | B0147 | [link](https://www.mscdirect.com/product/details/30930200) |
 | 31940042 | Viton (FKM) rubber sheet, 1/32 in. (0.8 mm) thick, 12 x 12 in., black: the window stacks' knife-cut gaskets | 3 x 1 each | $88.56 | $266 |  | B0100 | [link](https://www.mscdirect.com/product/details/31940042) |
+| 34982-8-4 | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) [substitute: MSC Industrial Supply 34982-8-4 (Parker), MSC lists the part with Material: Steel] | 2 x 1 each | $23.89 | $47.78 |  | B0308 | [link](https://www.mscdirect.com/product/details/30312367) |
 | 35101690 | Cable tie, 304 stainless, 201 x 4.6 mm (holds the vibration motor on its saddle) | 1 x 100 each | $128 | $128 |  | B0233 | [link](https://www.mscdirect.com/product/details/35101690) |
 | 43243005 | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | 1 x 1 each | $21.28 | $21.28 |  | B0575 | [link](https://www.mscdirect.com/product/details/43243005) |
 | 45289147 | O-ring AS568-112 (1/2 in. ID x 3/32 in.), FKM (Viton) (rod seals on the Ø12.7 rod) | 1 x 25 each | $6.50 | $6.50 |  | B0199 | [link](https://www.mscdirect.com/product/details/45289147) |
@@ -449,6 +438,20 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 45289519 | O-ring AS568-028 (1.380 in. ID x 1/16 in.), FKM (Viton): MK-19b's face groove | 1 x 25 each | $19.25 | $19.25 |  | B0490 | [link](https://www.mscdirect.com/product/details/45289519) |
 | 68739192 | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | 1 x 1 roll | $137 | $137 |  | B0576 | [link](https://www.mscdirect.com/product/details/68739192) |
 | 92513779 | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | 1 x 12 bottle | $139 | $139 |  | B0577 | [link](https://www.mscdirect.com/product/details/92513779) |
+| C1LG6 | Panduit C1LG6 duct cover, 1 in., light gray, 6 ft length | 2 x 1.8288 m | $5.25 | $10.50 |  | B0389 | [link](https://www.mscdirect.com/product/details/36424406) |
+| G1X2LG6 | Panduit G1X2LG6 slotted wiring duct, 1 x 2 in., light gray, 6 ft length (duct only) | 2 x 1.8288 m | $21.76 | $43.52 |  | B0390 | [link](https://www.mscdirect.com/product/details/31046618) |
+
+## Dell: $1,010
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| Dell Pro Tower QCT1250 | Windows PC tower with a free full-height PCIe x16 slot for the RTC4: Dell Pro Tower QCT1250 (Core i5-14500, Windows 11 Pro, 8 GB, 256 GB SSD, the cheapest configuration read), with its IEC C13 power cord | 1 x 1 each | $1,010 | $1,010 |  | B0359 | [link](https://www.dell.com/en-us/shop/desktop-computers/spd/dellprotowerqct1250) |
+
+## Edmund Optics: $905
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 29-606 | Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10, Edmund #29-606 | 1 x 1 each | $905 | $905 |  | B0095 | [link](https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525/) |
 
 ## eBay (China): $809
 
@@ -643,7 +646,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-| P140040 | Cover slide, Ø101.6 x 1.0 mm fused silica, uncoated (Esco P140040) | 2 x 1 each | $122 | $245 |  | B0096 |  |
+| P140040 | Cover slide, Ø101.6 x 1.0 mm fused silica, uncoated (Esco P140040) | 2 x 1 each | $122 | $245 |  | B0096 | [link](https://escooptics.com/products/windows-commercial-quality-circular-s1-uv-grade-fused-silica?variant=19494814083) |
 
 ## Tameson: $224
 
@@ -651,20 +654,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | 7000-08101-6310500 | Murrelektronik 7000-08101-6310500 M8 female right-angle cordset, 4 poles, PUR 4 x 0.25 mm2, 5 m (cut to about 0.8 m) | 1 x 1 each | $19.82 | $19.82 |  | B0211 |  |
 | Burkert 6213 (267215) | Solenoid valve, 1/2 in. NPT, normally closed, brass, NBR, 24 VDC, 0-10 bar, no minimum differential (cooling loop W13) | 1 x 1 each | $204 | $204 |  | B0346 | [link](https://tameson.com/products/267215-solenoid-valve-2-2-way-1-2-inch-brass-nbr-0-10bar-24vdc) |
-
-## Parker Hannifin: $223
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| 125HBL-6-4 | Hose barb, 3/8 in. hose ID x 1/4 NPT male, brass (Parker 125HBL-6-4), in each end of a tee's run | 4 x 1 each | $6.00 | $24.00 |  | B0306 |  |
-| 126HBL-6-6 | Hose barb, 3/8 in. hose ID x 3/8 NPT female, brass (Parker 126HBL-6-6), on the flowmeter's ends | 2 x 1 each | $7.00 | $14.00 |  | B0307 |  |
-| 216P-12-8 | Hex nipple reducer, brass, 3/4 NPT male x 1/2 NPT male (Parker 216P-12-8), CB75 to the HEPA housing | 1 x 1 each | $12.00 | $12.00 |  | B0273 |  |
-| 2203P-4 | Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple | 2 x 1 each | $9.00 | $18.00 |  | B0308 |  |
-| 34982-8-4 | Banjo, DIN metric, 8 mm bolt x 1/4 in. Push-Lok barb, brass (Parker 34982-8-4) | 2 x 1 each | $28.84 | $57.68 |  | B0309 |  |
-| 801-4 | Push-on hose, 1/4 in. ID x 1/2 in. OD, 300 psi, by the foot (Parker Push-Lok 801-4): banjos to the reducers | 1 x 1 ft | $3.00 | $3.00 |  | B0312 |  |
-| 801-6 | Push-on hose, 3/8 in. ID x 5/8 in. OD, 300 psi, by the foot (Parker Push-Lok 801-6): the reducers to the tees, the flowmeter and the chiller | 19 x 1 ft | $4.00 | $76.00 |  | B0313 |  |
-| 853009-8 | Copper sealing washer for an 8 mm banjo bolt, about 8 x 14 x 1 mm (Parker 853009-8) | 8 x 1 each | $1.00 | $8.00 |  | B0331 |  |
-| EM25 | Muffler/breather, sintered bronze, 1/4 NPT male (Parker EM25), on G-03's inlet | 1 x 1 each | $10.00 | $10.00 |  | B0243 |  |
 
 ## SustainableSupply: $212
 
@@ -737,7 +726,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 3882 | Wood screw, #10 x 3/4 in., pan head, 18-8 stainless: the panel's two feet into the maple bench top (B1) [substitute: Bolt Depot 3882, Bolt Depot has no pan head wood screw in 18-8 #10] | 6 x 1 each | $0.29 | $1.74 |  | B0257 | [link](https://boltdepot.com/Product-Details?product=3882) |
 | 391 | 1/2-13 x 1-1/4 in. hex head cap screw, grade 5 steel, zinc plated | 4 x 1 each | $0.73 | $2.92 |  | B0078 | [link](https://boltdepot.com/Product-Details?product=391) |
 | 4396 | #10-24 x 5/8 in. socket button head cap screw, 18-8 stainless | 6 x 1 each | $0.11 | $0.66 |  | B0011 | [link](https://boltdepot.com/Product-Details?product=4396) |
-| 4412 | 1/4-20 x 3/4 in. socket button head cap screw, 18-8 stainless | 10 x 1 each | $0.23 | $2.30 |  | B0012 | [link](https://boltdepot.com/Product-Details?Units=US&Category=Socket_screws&F_Head_style=Button&Knurled=&Drive_type=Allen&F_Material=Stainless_steel&Plating=&F_Grade=18--8&Finish=&F_Diameter=1%2f4%22&F_Thread_count=20&F_Length=3%2f4%22) |
+| 4412 | 1/4-20 x 3/4 in. socket button head cap screw, 18-8 stainless | 10 x 1 each | $0.23 | $2.30 |  | B0012 | [link](https://boltdepot.com/Product-Details?product=4412) |
 | 4513 | Flat washer, M3, 18-8 stainless: under the box-side lock nuts | 14 x 1 each | $0.05 | $0.70 |  | B0497 | [link](https://boltdepot.com/Product-Details?product=4513) |
 | 4514 | M4 flat washer, DIN 125, 18-8 stainless (under the duct screws) | 20 x 1 each | $0.05 | $1.00 |  | B0413 | [link](https://boltdepot.com/Product-Details?product=4514) |
 | 4515 | Flat washer M5, 18-8 stainless | 6 x 1 each | $0.05 | $0.30 |  | B0086 | [link](https://boltdepot.com/Product-Details?product=4515) |
@@ -794,11 +783,21 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | 173931 | Turbine flowmeter, 0.5-5 L/min, 3/8 NPT male ends, NPN pulse output (Gems Sensors FT-110 TurboFlow 173931) | 1 x 1 each | $120 | $120 |  | B0335 |  |
 
+## Parker Hannifin: $115
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| 2203P-4 | Tee, brass, 1/4 NPT female all ports (Parker 2203P-4), one in each dump line for a thermocouple | 2 x 1 each | $9.00 | $18.00 |  | B0309 |  |
+| 801-4 | Push-on hose, 1/4 in. ID x 1/2 in. OD, 300 psi, by the foot (Parker Push-Lok 801-4): banjos to the reducers | 1 x 1 ft | $3.00 | $3.00 |  | B0312 |  |
+| 801-6 | Push-on hose, 3/8 in. ID x 5/8 in. OD, 300 psi, by the foot (Parker Push-Lok 801-6): the reducers to the tees, the flowmeter and the chiller | 19 x 1 ft | $4.00 | $76.00 |  | B0313 |  |
+| 853009-8 | Copper sealing washer for an 8 mm banjo bolt, about 8 x 14 x 1 mm (Parker 853009-8) | 8 x 1 each | $1.00 | $8.00 |  | B0331 |  |
+| EM25 | Muffler/breather, sintered bronze, 1/4 NPT male (Parker EM25), on G-03's inlet | 1 x 1 each | $10.00 | $10.00 |  | B0243 |  |
+
 ## CanaKit: $110
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
-| PI5-4GB | Raspberry Pi 5, 4 GB (board only) | 1 x 1 each | $110 | $110 |  | B0359 | [link](https://www.canakit.com/raspberry-pi-5-4gb.html) |
+| PI5-4GB | Raspberry Pi 5, 4 GB (board only) | 1 x 1 each | $110 | $110 |  | B0358 | [link](https://www.canakit.com/raspberry-pi-5-4gb.html) |
 
 ## Duda Diesel: $109
 
@@ -974,6 +973,13 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |  | E-Z Lok E-Z Knife threaded insert for hardwood, #10-24, brass, 25-pack (400-3) | 1 x 25 each | $14.99 | $14.99 |  | B0005 |  |
 | 191091 | E-Z Lok E-Z Knife threaded insert for hardwood, 1/4-20, brass, 25-pack (400-4) | 1 x 25 each | $14.99 | $14.99 |  | B0006 | [link](https://www.woodcraft.com/products/e-z-lok-e-z-knife-1-4-20-brass-threaded-insert-25-piece) |
 
+## PiShop.us: $25.90
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| PiShop SKU 1540-1 | Raspberry Pi 5 camera cable, standard (15-pin) to mini (22-pin), 500 mm | 1 x 1 each | $3.95 | $3.95 |  | B0442 | [link](https://www.pishop.us/product/camera-cable-for-raspberry-pi-5/) |
+| PiShop SKU 174 | microSD card, 32 GB, A1 class (Raspberry Pi OS for the Pi node) | 1 x 1 each | $21.95 | $21.95 |  | B0360 | [link](https://www.pishop.us/product/sanddisk-extreme-microsd-card-32-gb-class-10-blank/) |
+
 ## Winford Engineering: $25.00
 
 | part number | item | packs | per pack | total | route | BOM row | page |
@@ -1039,12 +1045,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
 | QFF-130DHVZ-12290 | Vibration motor, 12 V, 11000 rpm, 130-size can Ø20.4 with flats, R9 x 7.2 weight (hopper doser) | 1 x 1 each | $6.00 | $6.00 |  | B0228 |  |
-
-## PiShop.us: $3.95
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-|  | Raspberry Pi 5 camera cable, standard (15-pin) to mini (22-pin), 500 mm | 1 x 1 each | $3.95 | $3.95 |  | B0442 | [link](https://www.pishop.us/product/camera-cable-for-raspberry-pi-5/) |
 
 ## Conrad: $0.45
 

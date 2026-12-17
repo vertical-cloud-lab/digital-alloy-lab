@@ -33,6 +33,9 @@ OVERRIDES: dict[str, dict | str] = {
     "B0393": {"alt_pack_qty": "", "alt_pack_usd": "", "why": "20 ft minimum cut"},
     "B0394": {"alt_pack_qty": "", "alt_pack_usd": "", "why": "20 ft minimum cut"},
     "B0395": {"alt_pack_qty": "", "alt_pack_usd": "", "why": "20 ft minimum cut"},
+    "B0009": {"url": "https://boltdepot.com/Product-Details?product=4412", "why": ""},
+    "B0359": {"pack_qty": "1.8288", "why": "one 6 ft length = 1.829 m"},
+    "B0360": {"pack_qty": "1.8288", "why": "one 6 ft length = 1.829 m"},
     "B0145": {"pack_qty": "12.192", "alt_pack_qty": "60.96", "why": "10 sticks of 4 ft = 12.19 m; the 200 ft spool = 60.96 m"},
     "B0331": {"pack_qty": "1", "why": "one 65 ft coil covers the 10 ft line"},
     "B0144": "skip: AutomationDirect sells this sleeving only in 164 and 325 ft coils ($212-246) for 2.6 m; "
@@ -42,10 +45,15 @@ OVERRIDES: dict[str, dict | str] = {
 NUT_INCLUDED = {"B0355": "B0349", "B0356": "B0350", "B0357": "B0351"}
 
 
+ALIAS = {"MSC Direct": "MSC Industrial Supply", "MSC": "MSC Industrial Supply", "McMaster": "McMaster-Carr"}
+
+
 def vendor_of(v: str) -> tuple[str, str]:
-    """'AutomationDirect (Lapp OLFLEX 190)' -> ('AutomationDirect', 'Lapp OLFLEX 190'): the seller, and the maker."""
+    """'AutomationDirect (Lapp OLFLEX 190)' -> ('AutomationDirect', 'Lapp OLFLEX 190'): the seller, as the other
+    lines name it, and the maker."""
     m = re.match(r"\s*([^(]+?)\s*\((.*)\)\s*$", v)
-    return (m.group(1), m.group(2)) if m else (v.strip(), "")
+    seller, maker = (m.group(1), m.group(2)) if m else (v.strip(), "")
+    return ALIAS.get(seller, seller), maker
 
 
 def site(url: str) -> str:
