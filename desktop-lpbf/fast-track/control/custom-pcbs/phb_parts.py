@@ -44,7 +44,8 @@ PARTS = [
     ("U6,U7", "dual isolated 24 V digital input (IEC 61131-2): home, two over-travel, one spare", "ISO1212DBQR", 2, "jlc",
      "field side powered by the input itself"),
     ("U9", "4-channel digital isolator, 3 forward and 1 back: the H-bridge's IN1, IN2, nSLEEP and nFAULT",
-     "ISO7741DWR", 1, "jlc", "default-high outputs: with the logic side unpowered both inputs are high, which brakes"),
+     "CA-IS3741HW", 1, "jlc", "fail-safe high (as TI's ISO7741, pin-compatible): with the logic side unpowered both "
+     "inputs are high, which brakes; the same part as issue 551's board"),
     ("U12,U13,U15", "Hall current sensor, +/-5 A, 400 mV/A, isolated: the vibrator's current, the CL42T's 48 V feed "
      "(the piston's stroke current) and the recoater's 48 V feed (the X-LSM150A has no encoder)",
      "ACS724LLCTR-05AB-T", 3, "jlc", "currents without a ground across the barrier; ratiometric to the 5 V, which ADC3 reads"),
@@ -57,7 +58,7 @@ PARTS = [
     ("D2", "Schottky: the isolated 5 V into the Pico's VSYS beside USB", "B5819W", 1, "jlc", ""),
     ("D3", "TVS 33 V: 24 V input", "SMBJ33A", 1, "jlc", ""),
     ("D4", "TVS 15 V: 12 V input", "SMBJ15A", 1, "jlc", ""),
-    ("D5", "TVS 58 V: 48 V input", "SMBJ58A-13-F", 1, "jlc", ""),
+    ("D5,D6", "TVS 58 V: each 48 V feed, after its fuse", "SMBJ58A-13-F", 2, "jlc", "the TVS issue 551's board uses"),
     ("F1", "fuse 500 mA: 24 V input", "0451.500MRL", 1, "jlc", ""),
     ("F2,F5", "fuses 3 A: the 48 V feeds through to the CL42T and to the recoater", "0451003.MRL", 2, "jlc",
      "the PS14S-48V37 gives 3.75 A for both"),
@@ -81,6 +82,7 @@ DK_MPN = {
     "mSMD020-60V": "1812L020/60MR",
     "KF2EDGR-3.81-4P": "1803293",
     "KF2EDGK-3.81-4P": "1803581",
+    "CA-IS3741HW": "ISO7741DWR",    # Chipanalog at JLC; TI's pin-compatible part at Digi-Key, as the second source
 }
 
 # Parts JLC doesn't stock, whose keyword search returns something unrelated (shown as such in README.md).

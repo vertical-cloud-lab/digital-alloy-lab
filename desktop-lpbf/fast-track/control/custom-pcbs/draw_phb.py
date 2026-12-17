@@ -53,7 +53,7 @@ def block_dot():
              f'fillcolor="{BARRIER}"; color="#a78bfa";\n')
     d.append(node("dcdc", "<b>B2405S-2WR3</b>\nisolated DC-DC, 24 V to 5 V, 2 W", "#ddd6fe"))
     d.append(node("iso1212", "<b>2 x ISO1212</b>: 4 isolated\n24 V inputs (GP6-GP9)", "#ddd6fe"))
-    d.append(node("iso7741", "<b>ISO7741</b>: IN1, IN2, nSLEEP out,\nnFAULT back (GP16-GP19)", "#ddd6fe"))
+    d.append(node("iso7741", "<b>CA-IS3741</b> (as ISO7741): IN1, IN2,\nnSLEEP out, nFAULT back (GP16-GP19)", "#ddd6fe"))
     d.append(node("acs12", "<b>ACS724</b> Hall, +/-5 A (ADC0)\nthe vibrator's current", "#ddd6fe"))
     d.append(node("acs48", "<b>ACS724</b> Hall, +/-5 A (ADC1)\nthe CL42T's supply current:\nthe piston's stroke current", "#ddd6fe"))
     d.append(node("acsrc", "<b>ACS724</b> Hall, +/-5 A (ADC2)\nthe recoater's supply current:\nits stroke current", "#ddd6fe"))
@@ -140,5 +140,100 @@ def block():
         print("graphviz's dot is not on the PATH: wrote img/phb-block.dot only")
 
 
+SHEET_TITLES = {
+    "1 power": "Sheet 1 of 3: power entry, the isolated 5 V and the 48 V pass-through with its Hall sensors",
+    "2 logic": "Sheet 2 of 3: the logic domain (the Pico 2, its watchdog, the CL42T and AS5311 interfaces, the ADC inputs)",
+    "3 field": "Sheet 3 of 3: across the barrier (the switches' isolated inputs, the vibrator's H-bridge and its Hall sensor)",
+}
+
+
+def schematic():
+    """Draws img/phb-schematic-<n>.{svg,png} from phb_netlist.PARTS: each IC and connector with its pins, a net label
+    at every pin (colored by domain), and the two-terminal parts in a grid with their nets at each end. A net-label
+    schematic: parts with the same net label are connected."""
+    import schemdraw
+    import schemdraw.elements as elm
+
+    import phb_netlist as nl
+    col = {nl.L: "#1d4ed8", nl.F24: "#b45309", nl.F12: "#15803d", nl.F48: "#be123c"}
+    dname = {nl.L: "logic (the Pi's ground)", nl.F24: "24 V field", nl.F12: "12 V field", nl.F48: "48 V field"}
+    CW = 0.115  # width of a character at fontsize 9, in drawing units (measured by eye)
+    for sheet in sorted({p["sheet"] for p in nl.PARTS}):
+        parts = [p for p in nl.PARTS if p["sheet"] == sheet]
+        boxes = [p for p in parts if p["kind"] in ("ic", "conn")]
+        twos = [p for p in parts if p["kind"] not in ("ic", "conn")]
+        with schemdraw.Drawing(show=False) as d:
+            d.config(fontsize=9, unit=2.0, lw=1.1)
+            d += elm.Label().at((0, 3.2)).label(f"Piston and hopper board (issue 552), draft: {SHEET_TITLES[sheet]}",
+                                                 halign="left", fontsize=14)
+            lx = 0.0
+            for dom in (nl.L, nl.F24, nl.F12, nl.F48):
+                d += elm.Label().at((lx, 2.3)).label(f"\u25a0 {dname[dom]}", halign="left", color=col[dom], fontsize=11)
+                lx += 0.105 * 11 / 9 * (len(dname[dom]) + 4) + 0.8
+            d += elm.Label().at((0, 1.5)).label(
+                "Net labels are connections: every pin with the same label is one net. NC: no connection. "
+                "Pin names as in the datasheets; numbers where the package is fixed.", halign="left", fontsize=9,
+                color="#4b5563")
+            x, y, row_h, maxw = 0.0, -0.4, 0.0, 62.0
+            for p in boxes:
+                pins = p["pins"]
+                # schemdraw stacks a side's pins from the bottom up: reverse the left side so pin 1 is at the top
+                # left and the package's order runs down the left and back up the right, as on the part
+                if p["kind"] == "conn":
+                    left, right = [], pins[::-1]
+                else:
+                    h = (len(pins) + 1) // 2
+                    left, right = pins[:h][::-1], pins[h:]
+                lab = lambda q: max([len(n) for _, n, _, _ in q] or [0])
+                netw = lambda q: max([len(nt) for _, _, nt, _ in q] or [0])
+                w = max(2.2, 0.6 + CW * (lab(left) + lab(right)) + 0.6, CW * (len(p["value"]) + 2))
+                lw, rw = (0.9 + CW * netw(left)) if left else 0.3, (0.9 + CW * netw(right)) if right else 0.3
+                cellw = lw + w + rw + 1.2
+                hgt = 0.6 * max(len(left), len(right)) + 0.6
+                if x + cellw > maxw and x > 0:
+                    x, y, row_h = 0.0, y - row_h - 1.6, 0.0
+                ic_pins = []
+                for i, (num, name, net, dom) in enumerate(left):
+                    ic_pins.append(elm.IcPin(name=name, pin=num, side="left", anchorname=f"L{i}"))
+                for i, (num, name, net, dom) in enumerate(right):
+                    ic_pins.append(elm.IcPin(name=name, pin=num, side="right", anchorname=f"R{i}"))
+                ic = elm.Ic(pins=ic_pins, w=w, pinspacing=0.6, leadlen=0.45, plblsize=8)
+                ic.label(f"{p['ref']}  {p['value']}", loc="top", fontsize=9.5)
+                top = y
+                ic = ic.at((x + lw, top - hgt))
+                d += ic
+                for side, q in (("L", left), ("R", right)):
+                    for i, (num, name, net, dom) in enumerate(q):
+                        ax, ay = ic.absanchors[f"{side}{i}"]
+                        sgn = -1 if side == "L" else 1
+                        if net.startswith("NC_"):
+                            d += elm.Label().at((ax + sgn * 0.15, ay)).label("NC", halign="right" if side == "L" else "left",
+                                                                           color="#6b7280", fontsize=8)
+                            continue
+                        d += elm.Line().at((ax, ay)).to((ax + sgn * 0.3, ay)).color(col[dom])
+                        d += elm.Label().at((ax + sgn * 0.38, ay)).label(net, halign="right" if side == "L" else "left",
+                                                                        color=col[dom], fontsize=8.5)
+                row_h = max(row_h, hgt + 1.2)
+                x += cellw
+            # two-terminal parts in a grid below
+            y2 = y - row_h - 1.4
+            colw, ncol = 10.0, 6
+            for k, p in enumerate(twos):
+                cx, cy = (k % ncol) * colw, y2 - (k // ncol) * 1.9
+                (n1, a1, net1, d1), (n2, a2, net2, d2) = p["pins"]
+                sx = cx + 3.6
+                E = {"r": elm.Resistor, "c": elm.Capacitor, "d": elm.Diode, "tvs": elm.Zener, "led": elm.LED,
+                     "f": elm.Fuse}[p["kind"]]
+                d += E().at((sx, cy)).right().length(2.6).label(f"{p['ref']} {p['value']}", loc="top", fontsize=8)
+                d += elm.Label().at((sx - 0.1, cy)).label(net1, halign="right", color=col[d1], fontsize=8.5)
+                d += elm.Label().at((sx + 2.7, cy)).label(net2, halign="left", color=col[d2], fontsize=8.5)
+            stem = "phb-schematic-" + sheet.split()[0]
+            d.save(str(IMG / f"{stem}.svg"))
+            d.save(str(IMG / f"{stem}.png"), dpi=110)
+
+
 if __name__ == "__main__":
+    import sys as _sys
+    _sys.path.insert(0, str(HERE))
     block()
+    schematic()

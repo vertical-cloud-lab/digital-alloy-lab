@@ -1,5 +1,5 @@
-budget-35k as merged (PR 547):
+budget-35k as merged:
   now: hardware $31,180 + shipping $410 + tax $571 = $32,161 against $35,000 (PASS, headroom $2,839)
 
-with out/budget-adds.csv added (A22 $414.00, A23 $16.66, A24 $120.00) and A11 dropped (the Teensy 4.1: the board's Pico 2 runs the piston):
-  now: hardware $31,699 + shipping $410 + tax $571 = $32,680 against $35,000 (PASS, headroom $2,320)
+with out/budget-adds.csv added (A22 $415.00, A23 $16.66, A24 $120.00) and A11 dropped (the Teensy 4.1: the board's Pico 2 runs the piston):
+  now: hardware $31,700 + shipping $410 + tax $571 = $32,681 against $35,000 (PASS, headroom $2,319)

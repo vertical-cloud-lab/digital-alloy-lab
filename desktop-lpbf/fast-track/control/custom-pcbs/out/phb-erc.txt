@@ -1,0 +1,19 @@
+piston and hopper board netlist: 92 parts, 351 pins, 90 nets (12 pins left unconnected on purpose)
+
+L: 48 nets
+F24: 18 nets
+F12: 17 nets
+F48: 7 nets
+
+checks:
+  ok: OUT_EN pull-down: R7 4.7 kΩ (<= 4.7 kOhm, RP2350-E9)
+  ok: VIB_IN1_L pull-up: R25
+  ok: VIB_IN2_L pull-up: R26
+  ok: VIB_NSLEEP_L pull-up: R27
+  FAIL: SINGLE: net U6_IN1 has one pin (U6.IN1)
+  FAIL: SINGLE: net U6_IN2 has one pin (U6.IN2)
+  FAIL: SINGLE: net U7_IN1 has one pin (U7.IN1)
+  FAIL: SINGLE: net U7_IN2 has one pin (U7.IN2)
+  FAIL: DECOUPLING: U1.VSYS (VSYS) has no capacitor to GND_L
+
+result: FAIL (5)

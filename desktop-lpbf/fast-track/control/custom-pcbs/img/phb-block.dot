@@ -14,7 +14,7 @@ digraph PHB {
   subgraph cluster_bar { label=<<b>Isolation barrier</b>>; style="rounded,filled"; fillcolor="#ede9fe"; color="#a78bfa";
   dcdc [label=<<b>B2405S-2WR3</b><br/>isolated DC-DC, 24 V to 5 V, 2 W>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   iso1212 [label=<<b>2 x ISO1212</b>: 4 isolated<br/>24 V inputs (GP6-GP9)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
-  iso7741 [label=<<b>ISO7741</b>: IN1, IN2, nSLEEP out,<br/>nFAULT back (GP16-GP19)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  iso7741 [label=<<b>CA-IS3741</b> (as ISO7741): IN1, IN2,<br/>nSLEEP out, nFAULT back (GP16-GP19)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   acs12 [label=<<b>ACS724</b> Hall, +/-5 A (ADC0)<br/>the vibrator's current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   acs48 [label=<<b>ACS724</b> Hall, +/-5 A (ADC1)<br/>the CL42T's supply current:<br/>the piston's stroke current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
   acsrc [label=<<b>ACS724</b> Hall, +/-5 A (ADC2)<br/>the recoater's supply current:<br/>its stroke current>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
