@@ -1,0 +1,66 @@
+# P-07i Attendance: who stays with a running build, and overnight builds
+
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> Closes the every-step video's gap at 2:52:14 (beat 7.0052): "Not written: whether a build may run unattended, or
+> overnight". Reviewers: EHS and the LSO (questions EHS-A1 to EHS-A3, LSO-A1).
+
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
+
+## 1. Why it needs a rule
+
+- **Builds are long.** The first-coupon build is 5 h 50 min from start to safe-to-open, 4 h 21 min of it layers
+  (*model*: `ftctl`'s simulation, beats 7.0050 and 7.0059). Three T3 bars take 4.1-6.2 h of layers with the block
+  20 K under the plate, 5.5-11.0 h with both at 200 °C (*model*: README §3.10). Many builds will end after hours.
+- **What stops FT-1 on its own** (*source*: README §3.7, beats 7.0035, 7.0047, 7.0051, 8.0030): the hard-wired chain cuts
+  the laser on any open contact; a limit controller on its own thermocouple cuts the heaters at 240 °C and latches;
+  the room O₂ monitor shuts the argon; `ftctl` stops a layer above 1500 ppm O₂, holds before a layer at 1000 ppm, and
+  ends in a safe stop on any fault.
+- **What nothing watches yet:** the HEPA's pressure drop (no gauge, *gap* 8.0061) and so a loading filter; smoke or a
+  glow in the box (no detector in the design); the argon's level (no transducers, *gap* 8.0013); and there is no
+  alarm that reaches a person outside CB 154 (none in the design).
+- **What others say:** NIH's SOP template for 3D printers with metal powders: "It is recommended not to leave 3D
+  printers unattended (Note: Consult with DS to review operations involving lengthy printing time)" (*source*: NIH
+  Division of Safety, `3d-printing-sop-for-metal-powders.docx`, read 2026-12-17). No university rule for overnight
+  metal powder bed fusion was found in a short search.
+
+## 2. The rule (draft)
+
+**A. Commissioning (until the LSO's Class 1 check has passed and ten builds have run without a safety stop,
+*estimate*):** a trained operator ([P-06c](06c-training-records.md), level B) stays in CB 154 for the whole build, from
+the purge to safe-to-open. No exceptions.
+
+**B. Routine builds in working hours:**
+
+1. A trained operator is **responsible for the build** from the purge to safe-to-open, and is named in the attendance
+   log ([`forms/attendance-log.csv`](forms/attendance-log.csv)).
+2. The operator may leave the room but **stays in the building, within 5 minutes of the machine** (*estimate*), and
+   **looks at the machine at least every 30 minutes** (*estimate*), in person or on `ftctl`'s screen and the layer
+   camera: the frames for streaks, bumps and bare patches; the O₂ trend; the window ring's temperature; and the argon
+   gauges, by eye (*source*: beat 7.0052's list).
+3. Hand-overs are to another trained operator only, in person, and are logged.
+4. **A build starts only if a trained operator will be there until safe-to-open.** If not, shorten or split it, or
+   start it another day.
+5. The first hour of every build (the purge, the heat, arming and the first layers) is watched in person (*estimate*).
+6. A build in HOLD is never left: the operator stays until it resumes or ends (*estimate*).
+
+**C. Overnight or unattended builds: not allowed** until EHS and the LSO agree in writing, and all of these exist:
+
+| Needed | Status |
+|---|---|
+| An alarm that reaches a person outside the room: `ftctl` faults, the room O₂ monitor, smoke or heat | not designed (*gap*) |
+| A smoke or heat detector over the machine, or confirmation that CB 154's own covers it | not known (question EHS-A2) |
+| A gauge on the HEPA's pressure drop, logged and alarmed | not in the design (*gap* 8.0061; the remaining-gaps run) |
+| Argon on the manifold for the whole build plus margin, read by transducers | not in the design (*gap* 8.0013) |
+| Facilities' notice of chilled-water outages (a loss of water stops the laser, safely, in 1.6-2.9 min, *model* beat 8.0068) | open with Facilities (*gap* 8.0069) |
+| At least 25 attended builds of the same kind without a safety stop, logged (*estimate*) | none yet |
+| A UPS on the controls, so a power cut ends in a known state | not designed for FT-1 (*gap* 8.0084) |
+
+**D. Lone work.** Whether one trained person may run FT-1 alone in CB 154 is EHS's to say (question EHS-A1). This
+draft asks for a second person **in the room** for powder handling with the lid open, the HEPA change (always two
+people, [P-08a](08a-hepa-change.md)) and any service ([P-06b](06b-service.md)); and for someone who knows the operator
+is there for everything else.
+
+## 3. Record
+
+The attendance log: build id, start and end, who was responsible, hand-overs with times, and each check (time,
+what was seen). `ftctl`'s own build log keeps the machine's side.

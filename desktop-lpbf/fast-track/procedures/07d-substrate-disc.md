@@ -1,0 +1,110 @@
+# P-07d The substrate disc: fitting, flatness check, reconditioning and reuse limit
+
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> Closes the every-step video's gaps at 2:45:06 (beat 7.0025: "Not written: the disc's screw torque, fitting order
+> and flatness check") and 2:56:30 (beat 7.0069: "Not written: the reuse limit for a disc").
+> **The torque value is the fasteners run's** (issue 476's follow-up 4); this draft leaves it as a gap and says where
+> it goes. Reviewers: the fasteners run (torque, tool), the shop (reconditioning), the commissioning run (§3's limit).
+
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
+
+## 1. The disc
+
+- **Ø40 bed:** a 6061 disc, Ø39.8 × 6 mm, held to the heater plate by three countersunk M2 screws at r = 17.1 mm,
+  outside the Ø30 mm build area; it lifts out with the coupons after a build, so the design says make several
+  (*source*: README §3.3). Ten come from one bar (GAPS.md 2.0096; their ST-25Y program and the M2 holes are the shop
+  programs run's).
+- **Top face:** glass-bead blasted until evenly matte, Ra about 1.5-3 µm, flat to 0.02 mm after blasting; no mirror
+  image of a lamp in it (*source*: beat 7.0024 and the back-reflection analysis it cites). A polished or freshly
+  machined face sends far more laser light back toward the fiber: about 0.04 W blasted against 0.2-2 W as machined
+  (*model*, beat 8.0014).
+- **T3 bed:** a 112 × 51 × 6 mm 6061 substrate held from below by two dowels and four M3 screws; the bars come out with
+  the plate and the rod, and the substrate is unscrewed on the bench (*source*: README §3.3). §5 covers it.
+
+## 2. Before it goes in: blast, clean, measure (in the shop)
+
+1. **Blast** the top face with fine glass beads at about 2-3 bar (*source*: beat 7.0024) until evenly matte. The bead
+   blaster is the shop's (*gap* 7.0024: none in parts.csv; question for the shop, not EHS).
+2. **Clean the media off before the disc meets powder** (*source*: beat 7.0069): brush, then wipe with isopropanol
+   and lint-free wipes, both faces and the three countersunk holes. A bead left under the disc tilts it.
+3. **Check the face:** hold it under a lamp; no mirror image of the lamp (*source*: beat 7.0024).
+4. **Measure** on a surface plate: the thickness at three points with a micrometer, and the flatness of the top face
+   with a dial indicator or a straightedge and feeler gauges. Pass: flat to 0.02 mm (*source*: beat 7.0024) and above
+   the reuse limit's thickness (§4).
+5. **Mark its id** on the underside (D01, D02, ...) with an etching pen, never a punch: a raised burr would tilt it.
+6. **Log** the id, thickness, flatness and reuse count in the disc log ([`forms/disc-log.csv`](forms/disc-log.csv)),
+   and bag it until it is fitted.
+
+## 3. Fitting it in FT-1 (Ø40)
+
+**Preconditions:** the laser key out; the heaters off and the plate under 60 °C (*estimate*: `ftctl`'s open-plate
+limit, beat 7.0057); the lid open ([P-07a](07a-hopper-fill.md) §5.3). Powder PPE is needed only if there is loose
+powder in the box (after a build, [P-07e](07e-depowder.md) has already cleared it).
+
+1. **Raise the piston** with `ftctl` so the heater plate's face is reachable through the lid (*source*: beat 7.0025).
+2. **Clean the heater plate's face and its three M2 holes:** brush, then a lint-free wipe with isopropanol. A 63 µm
+   grain under the disc tilts its face by about two layers (*estimate*: 63 µm against 30 µm layers).
+3. **Check the screws:** stainless M2 countersunk, threads clean and undamaged. Replace any screw that doesn't run in
+   freely by hand. Don't force a screw: the heater plate's M2 threads are in 6061.
+4. **Set the disc on,** its countersinks over the holes.
+5. **Fitting order:** number the screws 1, 2, 3 round the disc.
+   1. Start all three by hand, two turns each.
+   2. Run each down until its head just touches, in the order 1-2-3, with the hex key (1.3 mm, *estimate* beat
+      7.0025) held by its short arm.
+   3. Tighten to half the final torque, 1-2-3.
+   4. Tighten to the final torque, 1-2-3, then go round once more at the final torque: a screw that still turns was
+      not seated.
+   - **Final torque: from the fasteners run's schedule (gap: not set, beat 7.0025).** Its tool, a torque screwdriver
+     that reaches it, comes with the schedule. Until it lands, "snug" (as every FT-1 joint is today, GAPS.md 3.0004),
+     and the flatness check below is what decides whether the disc is fitted well.
+6. **Heads below the face:** lay the straightedge across each head. A head standing above the face catches the
+   blade's cord, which runs over it on every stroke. Each head should sit 0.05-0.2 mm below the face (*estimate*); one
+   that is proud means the countersink needs recutting (§4).
+7. **Level and flatness check, in the well:**
+   1. Bring the disc's face level with the well top with `ftctl` (its build start, 15.5 mm, is an estimate set at
+      commissioning, *source* `control/ftctl/config.py`).
+   2. Lay the straightedge across the well top over the disc, along x and then along y.
+   3. With feeler gauges, find the gap at the center and near each edge of the Ø30 build area.
+   4. **Pass if every gap is within ±0.02 mm of their mean** (*estimate*: two-thirds of a 30 µm layer, and the blasted
+      disc's own 0.02 mm, *source* beat 7.0024). If not, take the disc off, clean both faces again, and refit. If it
+      fails twice, check it on the surface plate (§2.4).
+   5. **The build start:** if the disc's face isn't flush at 15.5 mm (a thinner, reconditioned disc sits lower),
+      find the stage position where it is flush, and use it as this build's start. Today that is a value typed into
+      `ftctl`'s `Motion.piston_build_start_mm`; a per-disc setting is a request for the supervisor-features run.
+8. **Log** the disc's id against the build.
+
+## 4. After the build: recondition, and the reuse limit
+
+Once the coupons are off ([P-07g](07g-coupon-removal.md)):
+
+1. **Measure the bow** of the used disc on the surface plate, before anything else, and log it: it is the only record
+   of how much the build stressed the disc.
+2. **Skim the top face** on the ST-25Y or a mill, taking off the coupons' stubs and the fused layer under them: about
+   0.3 mm below the old face (*estimate*: the first layers melt into the disc; measure the fusion depth on the first
+   sectioned coupons and correct this). Hold the face flat to 0.02 mm and parallel to the underside.
+3. **Recut the three countersinks** so the heads sit 0.05-0.2 mm below the new face (§3.6). Skimming the face makes
+   the heads stand proud by the depth removed.
+4. **Blast, clean, check, measure and log** (§2).
+
+**Reuse limit (draft): retire a disc at the first of these.**
+
+| Limit | Value | Why |
+|---|---|---|
+| Thickness after skimming | under 5.0 mm (*estimate*) | The plate stack's heat capacity and the build start were modeled with a 6 mm disc (20 g, *source* `control/ftctl/config.py`); 5.0 mm keeps the disc's bending stiffness above about 58 % of a new one's (*model*: stiffness goes as thickness cubed) and its start 1 mm higher at most |
+| Bow after a build | over 0.1 mm (*estimate*) | A disc that bows that much has yielded; skimming hides it until the next build |
+| Flatness after skimming | can't be brought to 0.02 mm | §2.4's pass mark |
+| Cracks, or countersinks and threads that recutting can't clean up | any | - |
+| Alloy | one alloy per disc | A disc used under one alloy stays with that alloy, so no powder or fused metal carries over (*estimate*) |
+
+At about 0.3 mm a skim (*estimate*), a new 6.0 mm disc takes three skims before the 5.0 mm limit
+(6.0, 5.7, 5.4, 5.1 mm), so **about four builds a disc**, and ten discs from one bar give about forty builds
+(*estimate*). Revisit both numbers after the first ten discs: the log ([`forms/disc-log.csv`](forms/disc-log.csv))
+has what's needed.
+
+## 5. T3 substrate (summary)
+
+The plate and the rod come out together, lifted 104 mm out of the bore once the cover-slide holder is off (*source*:
+beat 7.0071 and README §3.3), and the substrate is unscrewed from below on the bench. Fit it on the bench in the
+same three-step order as §3.5 (by hand; seated; half torque; full torque), over its two dowels, with the fasteners
+run's torque for M3. The level check (§3.7) and the reuse limit (§4) are the same, over the 104 × 13 mm bar blanks
+instead of the Ø30 area.

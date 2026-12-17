@@ -1,0 +1,55 @@
+# P-07g Taking the coupons off the disc
+
+> **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
+> Closes the every-step video's gap at 2:56:03 (beat 7.0067): "Not chosen: how the coupons come off the disc (saw or
+> wire EDM), or who does it". **The coupons' acceptance test is the commissioning run's** (issue 476's follow-up 7);
+> this draft only gets the coupons off in a state that test can use.
+> Reviewers: the lab (who does it); the ME Project Support Center and PF Manufacturing (their machines' rules).
+
+Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
+
+## 1. Choice (draft)
+
+| Case | How | Where and who | Why |
+|---|---|---|---|
+| **Ø40 cubes, routine (the default)** | Abrasive cut-off saw, the cut parallel to the disc's face about 1 mm above it (*estimate*) | The ME Project Support Center's cut-off saw in CB 104 or CB 121, in the lab's own building; by an FT-1 operator the Center has trained on it (15-120 min of training per machine, *source*: `pareto/byu-built/research/shops_notes.md`) | In the building, no program, no outside order; a metallographic cut-off saw cuts small aluminum pieces cleanly under coolant |
+| **Bases that must be flat and undistorted, and the T3's bars** | Wire EDM | PF Manufacturing (CTB 108) by work order, staff-run, last published at $65/h; or MFGEN 101's TA-run wire EDM, by consultation (*source*: `shops_notes.md`) | Thin bars distort under a saw (*estimate*); wire EDM is the usual way to free tensile bars from a plate (*estimate*) |
+| **Fallback** | Band saw, the disc in a vise by its rim | EB 117's or the CTB shop's band saw (*source*: `pareto/byu-built/research/inventory_notes.md`), under that shop's sign-off | Rougher, a wider kerf, and a small disc is awkward to hold; only if neither of the above is available |
+
+**Who decides:** the lab (Sterling) confirms the default and books the Center's training for the operators
+([P-06c](06c-training-records.md)). Nothing here has been asked of the Center or PF yet.
+
+**Why 1 mm above the face:** it keeps the saw off the disc, so the disc can be skimmed and reused
+([P-07d](07d-substrate-disc.md) §4), and the first ~33 layers it takes off the coupons are not representative anyway
+(about the first 10 layers aren't steady, *source*: README §3.11 rung 4; 1 mm is 33 layers of 30 µm, *model*).
+
+## 2. Before cutting
+
+1. The coupons are depowdered ([P-07e](07e-depowder.md)). **No loose powder goes to another lab's saw or EDM**: it
+   would end up in their coolant.
+2. Label each coupon by its place, A, B and C, then d and e (*source*: beat 7.0067), on its side with a fine
+   permanent marker, and mark the recoat direction (+x) on the disc's edge. Photograph the disc from above with a
+   scale in the frame.
+3. Log the disc id, the build id and the lot.
+
+## 3. Cutting (the cut-off saw)
+
+1. Follow the Center's own rules for the saw: its training, its PPE, its booking.
+2. Clamp the disc by its rim in the saw's vise, the coupons facing the wheel's path, so the cut runs parallel to the
+   disc's face about 1 mm above it.
+3. Cut slowly under the saw's coolant. Catch the coupons as they come off (a small part can be thrown by the wheel:
+   use the saw's guard and catch tray).
+4. Rinse the coupons and the disc in water and dry them at once; then isopropanol, if the Center allows, and dry.
+   Solid aluminum in water is fine; it is loose fines that make hydrogen.
+5. Deburr each coupon's cut face lightly by hand on fine abrasive paper, keeping its label.
+6. Bag each coupon, labeled with the build, the lot, its letter and its settings (beat 7.0046: A, d and e the
+   starting set; B the wider hatch; C the slower speed, *model*).
+
+## 4. After
+
+- The disc goes to reconditioning ([P-07d](07d-substrate-disc.md) §4): bow measured first, then skimmed.
+- The coupons go to the acceptance test the commissioning run writes (*gap* 7.0068: not designed yet).
+- Log the date, the method, who cut and anything unusual in the build log.
+
+**Time:** 30-60 min at the saw for one disc, booking and training aside (*estimate*; the video has none, *gap*
+7.0067). Wire EDM by work order: days, not hours (*estimate*), so plan for it when the T3's bars start.
