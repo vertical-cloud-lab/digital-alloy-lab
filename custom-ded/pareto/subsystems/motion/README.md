@@ -18,9 +18,9 @@ Mesa 7I96S. It costs about $4,000 expected ($3,500-6,000), not $2,500, and takes
 - **The drives are not the decision.** Three closed-loop kits (Z with a 2.8 N·m brake) cost $233 live, and three
   400 W AC servos with step/dir input $318.
 - **The error at the nozzle comes from the table, not the module.** The table tilts under the moving 16 kg payload
-  (about 50 µm), and the screw grows under the 400 °C heater (about 50 µm at a 15 K rise, an estimate). Together
-  they outweigh the module's repeatability and backlash (40 µm). The total is about 140 µm.
-- **Runner-up: Velmex BiSlide stages** (`M-VELMEX`). They have the lowest error (77 µm), take 3 weeks, are US-made
+  (about 50 µm), and the screw grows under the 400 °C heater (about 30 µm over a 4 h build, from [`table_model.py`](table_model.py), an estimate). Together
+  they outweigh the module's repeatability and backlash (40 µm). The total is about 120 µm.
+- **Runner-up: Velmex BiSlide stages** (`M-VELMEX`). They have the lowest error (55 µm), take 3 weeks, are US-made
   and run on any step/dir drive. They cost about $6,000, but Velmex publishes no prices, so that is an estimate.
 - **Cheaper, but riskier:** generic HGR20 sliding tables (about $2,000) and TBI or KNK enclosed modules (about
   $2,000). Both are listings whose stroke and ratings the pages don't confirm; the HGR20 tables are open.
@@ -57,17 +57,17 @@ repeatability / backlash, um; nozzle error, um; risk; failed gates; status -->
 
 | Option | Cost, expected (low-high) | Lead, wk | Rating H / V, kg | Rep. / backlash, µm | Nozzle error, µm | Risk | Gates failed | Status |
 |---|---|---|---|---|---|---|---|---|
-| `M-LINKIT` **pick** | $3,951 ($3,566-$5,833) | 6 (3-10) | 100 / 50 | 20 / 20 | 141 | 0.35 | none | listing; estimate (freight, duty, covers, lead) |
-| `M-CNMOD` (TBI JTG12, KNK KD) | $1,826 ($1,299-$4,546) | 7 (5-10) | 70 / 20 | 20 / 20 | 165 | 0.45 | none | listing (ranges); estimate |
-| `M-HGR20` (generic tables) | $2,087 ($1,243-$3,579) | 4 (2-8) | 250 / 50 | 30 / 50 | 157 | 0.52 | none | listing (search page); estimate |
-| `M-KKHIWIN` | $4,678 ($3,352-$7,209) | 4 (2-8) | 60 / 20 | 10 / 20 | 155 | 0.31 | none | estimate (quote only) |
-| `M-USCAT` (MISUMI, Thomson, Lintech) | $5,278 ($3,652-$9,309) | 3 (1-7) | 50 / 20 | 10 / 20 | 155 | 0.31 | none | estimate |
-| `M-VELMEX` runner-up | $6,028 ($3,652-$10,059) | 3 (2-6) | 136 / 45 | 4 / 13 | 77 | 0.35 | none | data sheet; estimate (price) |
-| `M-FSLSERVO` (AC servos) | $4,030 ($3,652-$5,529) | 6 (3-10) | 100 / 50 | 20 / 20 | 141 | 0.37 | none (dominated) | listing; estimate |
-| `M-CBEAM` (V-slot, comparison) | $1,349 ($1,178-$2,450) | 2 (1-4) | 15 / 10 | 50 / 50 | 872 | 0.59 | table and Z payload | listing; estimate |
-| `M-GANTRY` (head moves in XY) | $5,313 ($4,750-$7,775) | 6 (3-10) | 100 / 50 | 20 / 20 | 104 | 0.60 | layout and chamber | listing; estimate |
-| `M-PRECSTAGE` | $11,819 ($9,408-$26,500) | 1 (1-3) | 100 / 20 | 5 / 25 | 144 | 0.59 | Z moment; step/dir | listing |
-| `M-CNCCONV` | $7,000 ($4,000-$11,000) | 3 (1-6) | 68 / 20 | 20 / 25 | 101 | 0.58 | travel; layout | estimate; listing (high) |
+| `M-LINKIT` **pick** | $3,951 ($3,566-$5,833) | 6 (3-10) | 100 / 50 | 20 / 20 | 119 | 0.35 | none | listing; estimate (freight, duty, covers, lead) |
+| `M-CNMOD` (TBI JTG12, KNK KD) | $1,826 ($1,299-$4,546) | 7 (5-10) | 70 / 20 | 20 / 20 | 143 | 0.45 | none | listing (ranges); estimate |
+| `M-HGR20` (generic tables) | $2,087 ($1,243-$3,579) | 4 (2-8) | 250 / 50 | 30 / 50 | 135 | 0.52 | none | listing (search page); estimate |
+| `M-KKHIWIN` | $4,678 ($3,352-$7,209) | 4 (2-8) | 60 / 20 | 10 / 20 | 133 | 0.31 | none | estimate (quote only) |
+| `M-USCAT` (MISUMI, Thomson, Lintech) | $5,278 ($3,652-$9,309) | 3 (1-7) | 50 / 20 | 10 / 20 | 133 | 0.31 | none | estimate |
+| `M-VELMEX` runner-up | $6,028 ($3,652-$10,059) | 3 (2-6) | 136 / 45 | 4 / 13 | 55 | 0.35 | none | data sheet; estimate (price) |
+| `M-FSLSERVO` (AC servos) | $4,030 ($3,652-$5,529) | 6 (3-10) | 100 / 50 | 20 / 20 | 119 | 0.37 | none (dominated) | listing; estimate |
+| `M-CBEAM` (V-slot, comparison) | $1,349 ($1,178-$2,450) | 2 (1-4) | 15 / 10 | 50 / 50 | 850 | 0.59 | table and Z payload | listing; estimate |
+| `M-GANTRY` (head moves in XY) | $5,313 ($4,750-$7,775) | 6 (3-10) | 100 / 50 | 20 / 20 | 97 | 0.60 | layout and chamber | listing; estimate |
+| `M-PRECSTAGE` | $11,819 ($9,408-$26,500) | 1 (1-3) | 100 / 20 | 5 / 25 | 122 | 0.59 | Z moment; step/dir | listing |
+| `M-CNCCONV` | $7,000 ($4,000-$11,000) | 3 (1-6) | 68 / 20 | 20 / 25 | 79 | 0.58 | travel; layout | estimate; listing (high) |
 | `M-UR12E` | $2,500 ($1,000-$5,000) | 2 (1-4) | 12 / - | 50 / 0 | 100 | 0.54 | layout; step/dir; safety | estimate |
 
 ![front](out/front.png)
@@ -79,7 +79,7 @@ repeatability / backlash, um; nozzle error, um; risk; failed gates; status -->
 - **Expected lead**, from order to arrival.
 - **Nozzle error.** This is how much the deposit point's XY position varies over the travel and over a build:
   repeatability, plus backlash, plus the Y carriage's roll under the X payload at the end of travel times the
-  deposit height (0.18 m), plus the X screw's growth over 0.3 m at a 15 K rise (estimate). The roll stiffness is
+  deposit height (0.18 m), plus the X screw's growth over 0.3 m (31 µm over a 4 h build, from `table_model.py`, estimate). The roll stiffness is
   the maker's where published (Zaber, Velmex) and an estimate elsewhere.
 - **Risk:** 1 minus the product of (1 - p) over four estimated chances. These are powder or spatter getting into the
   axes, a thermal problem, an integration problem (unclear specs, no step/dir, tuning) and a supply slip. The values
@@ -87,6 +87,26 @@ repeatability / backlash, um; nozzle error, um; risk; failed gates; status -->
 
 The front holds six options. The pick rule is the cheapest on the front with risk at most 0.40 and error at most
 150 µm. Both thresholds are estimates: ±75 µm is a third of a 0.5 mm layer and well inside a 2 mm bead.
+
+## The table under the heater ([`table_model.py`](table_model.py), under 1 s, writes `out/table_model.json`)
+
+A lumped conduction, convection and radiation network of the heater stack, table top, X module and Y module, stepped
+over 6 h. Masses are the CAD's; insulation values are the design's (25 mm board, k 0.08 W/m K); contact conductances,
+emissivities and exposed areas are estimates, so read the results as screening numbers.
+
+| Case | Table top, steady | X screw rise over a 4 h build | Screw drift |
+|---|---|---|---|
+| As the CAD draws it (board and four ceramic standoffs on the table top) | 69 °C | 8.8 K | 31 µm |
+| Thicker board (50 mm) | 50 °C | 5.1 K | 18 µm |
+| With the water-cooled base plate of BOM line T03 | 29 °C | 0.8 K | 3 µm |
+
+- **Heat into the table is small** (about 60 W as drawn), so the table stays under 70 °C and no module sees its
+  rating limit. The thermal term is 31 µm of the 119 µm nozzle error; a cooled plate or a 50 mm board removes most of it.
+- **Tilt dominates:** the Y carriage rolls 0.015° under the X payload at the end of travel (FSL120 roll stiffness is
+  an estimate), which moves the nozzle 48 µm; Velmex's published stiffness gives 7 µm. The X module's bending is under 1 µm.
+- **Warm-up growth of the parts on the table:** the heater plate grows 0.9 mm and the substrate 1.0 mm, so the
+  fixtures must float (the design's pins do).
+- The model is unmeasured: log the screw's temperature and a dial indicator reading at the first heat-up.
 
 ## Proposed BOM changes (for the integration step; `bom.csv` not edited)
 
@@ -110,19 +130,17 @@ Together these add about $2,000 to the audited BOM's Motion subtotal (exact valu
     track plan: build weeks 6-9).
 - **For the controls study:** the Mesa 7I96S was out of stock at 04:14 UTC. The three drives' alarm outputs need
   three more inputs, which go on the 7I84U.
-- **For the CAD children (ping 7: motion, bed and heater):** see the extensions below (deflection, thermal growth,
-  Z brake, limits), which will add to this list.
+- **For the CAD children (ping 7: motion, bed and heater):** the table model above gives the loads and temperatures to draw against. Still to answer: Z brake and limit wiring.
   - The BOM's T03 lists a water-cooled base plate under the heater, but the CAD doesn't draw one. Is there one?
   - FUYU's folded-motor FSL120 drawing (FSL120-X) is still unread.
 
 ## Done / not done
 
 - Done: live reads of the leading options and of every fast-track M- row except `M-UR12E` (the lab's arm);
-  `options.csv` (12 options); `motion_model.py`; `front.py` with `out/front.csv` and `out/front.png`; `pick.json`.
+  `options.csv` (12 options); `motion_model.py`; `front.py` with `out/front.csv` and `out/front.png`; `pick.json`; `table_model.py` (feeds `front.py`).
 - Not done (checkpoint 2 and extensions):
   - re-read TRC's LRS-350-48 (429 today; `WebFetch` it again);
   - an igus drylin price (its pages returned 404);
-  - the table's deflection and thermal model (`table_model.py`);
   - the Z brake and the homing and limit wiring.
 
 ## Reads

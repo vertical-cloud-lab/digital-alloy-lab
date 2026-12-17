@@ -19,7 +19,7 @@
  "runner_up": {
   "rows": ["M-VELMEX"],
   "cost_expected": 6028.28,
-  "why": "Velmex BiSlide stages driven by the same closed-loop steppers: lowest nozzle error (77 um: 4 um repeatability, 13 um backlash, 10,272 N m per degree), 136 kg / 45 kg / 56.5 N m, -18 to 82 C, US-made, about 3 weeks; price is an estimate (RFQ only)."
+  "why": "Velmex BiSlide stages driven by the same closed-loop steppers: lowest nozzle error (55 um: 4 um repeatability, 13 um backlash, 10,272 N m per degree), 136 kg / 45 kg / 56.5 N m, -18 to 82 C, US-made, about 3 weeks; price is an estimate (RFQ only)."
  },
  "delta_vs_fast_track_expected_usd": 1450.78,
  "replaces_fast_track_rows": {"M-LINKIT": "M-LINKIT"},
