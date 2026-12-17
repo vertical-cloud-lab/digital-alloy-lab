@@ -328,6 +328,9 @@ def main() -> None:
     r.add_argument("--refine-rec", action="store_true",
                    help="lpbf EIFN: also record the regret of the recommendation refined with L-BFGS-B "
                         "(pKGFN always does)")
+    r.add_argument("--replay-log", default=None,
+                   help="lpbf pKGFN: repeat the steps of this log ({seed} is replaced by the seed), checking "
+                        "each against it, then carry on (issue 464: tasks that died at ORC's file quota)")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])

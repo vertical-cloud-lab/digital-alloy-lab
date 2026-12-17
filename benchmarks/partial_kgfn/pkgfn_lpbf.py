@@ -83,12 +83,32 @@ every node's draws, and on seed 0's initial fit that spread CALPHAD's knowledge 
 +-8e-4 against 2e-5 with equal weights, so it is off. The inner set's points are evaluated
 one at a time (no ``G x G`` covariance) and the nodes upstream of the evaluated group are not
 evaluated again; one step's acquisition took 17 s instead of 85 s on a GitHub runner.
+
+**Resuming a run from its log** (``replay_log``). Issue 464's long (a) array lost 23 tasks to
+ORC's home file quota after about 20 h, and a run writes its chosen inputs only at its end.
+Every step is a deterministic function of the run's seed and the steps before it: the
+candidates' generator is seeded per step, the fantasies, window draws and inner set by fixed
+seeds, each NUTS refit by its own seed, and the noise by the inputs. So a run can repeat a
+logged run's steps without searching every group: ``pkgfn_step(..., only_group=g)`` draws the
+candidates of every group up to the logged group ``g`` (so that the generator reaches ``g``
+in the same state) and computes the knowledge gradient of group ``g`` only, about a quarter
+of a step's acquisition time. Each repeated step must give the logged group and cost, the
+logged knowledge gradient per unit cost to within 1%, and both regrets to within 1.5e-4 of the
+four decimals logged, or the run stops (``SystemExit``). After the log's last complete step
+the run carries on as usual. Repeated steps are flagged ``replayed`` in the history, with the
+logged run's times (``acq_seconds_log``, ``fit_seconds_log``), which ``wall`` adds up in place
+of the replay's own; their ``by_group`` holds only the logged group (and any earlier group
+with no candidates). The result's ``replay`` gives the log's sha256, how many steps were
+repeated and how many matched every logged figure exactly.
 """
 
 from __future__ import annotations
 
+import hashlib
 import math
+import re
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import torch
@@ -441,9 +461,13 @@ def lpbf_group_kg(models, prob: LPBFNetwork, nodes: list[int], inputs: dict[int,
 # ---------------------------------------------------------------------------
 
 
-def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, seed: int) -> dict:
+def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, seed: int,
+               only_group: int | None = None) -> dict:
     """The evaluation with the largest knowledge gradient per unit cost over every group's
-    candidates. Returns the choice and, per group, the best value found."""
+    candidates. Returns the choice and, per group, the best value found. With ``only_group``
+    (a logged step repeated, ``replay_log``), only that group's knowledge gradient is computed;
+    the groups before it still draw their candidates, so that the generator reaches it in the
+    same state."""
     prob = lin.prob
     K = prob.n_nodes
     F = args.fantasies
@@ -461,10 +485,14 @@ def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, s
     best = {"value": -math.inf}
     by_group = {}
     for g, name in enumerate(GROUPS):
+        if only_group is not None and g > only_group:
+            break
         cands = group_candidates(lin, g, x_rec, score, args.n_cand, args.sab_sigma, gen,
                                  sobol_seed=seed + 1 + g)
         if not cands:
             by_group[name] = {"n": 0}
+            continue
+        if only_group is not None and g < only_group:
             continue
         inputs = {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands]) for k in GROUP_NODES[g]}
         kg = lpbf_group_kg(models, prob, GROUP_NODES[g], inputs, X_inner, z, cf, args.chunk, xi,
@@ -479,6 +507,38 @@ def pkgfn_step(models, lin: Lineages, x_rec: Tensor, costs: list[float], args, s
     best["by_group"] = by_group
     best["n_inner"] = X_inner.shape[0]
     return best
+
+
+REPLAY_STEP = re.compile(r"lpbf pkgfn seed (\d+) step (\d+): (\w+) \(kg/cost ([^)]*)\), cost (\S+), "
+                         r"regret rec (\S+) refined (\S+), acq ([0-9.]+) s, fit ([0-9.]+) s$")
+
+
+def read_replay_log(path: str | Path, seed: int) -> list[dict]:
+    """A logged run's steps in order, as its log prints them (strings): ``group``, ``kg`` (the
+    knowledge gradient per unit cost), ``cost``, the regrets ``rec`` and ``refined``, and the
+    step's ``acq`` and ``fit`` seconds. A last line cut short by the process dying does not
+    match and is left out; a number the job's log scrub replaced (``<uid>``) is not checked."""
+    steps: list[dict] = []
+    for line in Path(path).read_text(errors="replace").splitlines():
+        m = REPLAY_STEP.search(line)
+        if not m or int(m.group(1)) != seed:
+            continue
+        if int(m.group(2)) != len(steps) + 1:
+            raise SystemExit(f"replay log {path}: step {m.group(2)} follows step {len(steps)}")
+        steps.append(dict(zip(("group", "kg", "cost", "rec", "refined", "acq", "fit"), m.groups()[2:])))
+    return steps
+
+
+def replay_check(rp: dict, got: dict, kg: float) -> tuple[bool, bool]:
+    """Whether a repeated step matches its logged line ``rp``: within the tolerances (group and
+    cost exactly, the knowledge gradient per unit cost to 1%, each regret to 1.5e-4) and exactly
+    as printed. ``got`` holds the step's figures formatted as the log prints them."""
+    known = [k for k in got if "<" not in rp[k]]
+    exact = all(got[k] == rp[k] for k in known)
+    close = (got["group"] == rp["group"] and ("cost" not in known or got["cost"] == rp["cost"])
+             and ("kg" not in known or math.isclose(kg, float(rp["kg"]), rel_tol=0.01, abs_tol=1e-15))
+             and all(abs(float(got[k]) - float(rp[k])) < 1.5e-4 for k in ("rec", "refined") if k in known))
+    return close, exact
 
 
 def fit_group(models, data, nodes, args, seed: int, batch: int) -> float:
@@ -512,6 +572,10 @@ def run_pkgfn_lpbf(seed: int, method: str, args, opt: dict) -> dict:
     spend = [0.0] * len(GROUPS)
     n_eval = [0] * len(GROUPS)
     state = {"x_rec": None}
+    replay_path = getattr(args, "replay_log", None)
+    replay_path = replay_path.format(seed=seed) if replay_path else None
+    replay = read_replay_log(replay_path, seed) if replay_path else []
+    n_exact = 0
 
     def record(b, fit_s, acq_s, step=None):
         Xc = lin.complete_inputs()
@@ -542,8 +606,12 @@ def run_pkgfn_lpbf(seed: int, method: str, args, opt: dict) -> dict:
             truncated = True
             break
         b += 1
+        rp = replay[b - 1] if b <= len(replay) else None
         t0 = time.perf_counter()
-        step = pkgfn_step(models, lin, state["x_rec"], costs, args, seed=1000 * seed + b)
+        step = pkgfn_step(models, lin, state["x_rec"], costs, args, seed=1000 * seed + b,
+                          only_group=GROUPS.index(rp["group"]) if rp else None)
+        if "group" not in step:
+            raise SystemExit(f"replay of seed {seed} step {b}: no {rp['group']} candidates")
         g, r, u = step["group"], step["parent"], step["own"]
         obs, true = lin.evaluate(g, r, u)
         acq_s = time.perf_counter() - t0
@@ -554,12 +622,26 @@ def run_pkgfn_lpbf(seed: int, method: str, args, opt: dict) -> dict:
         spend[g] += costs[g]
         n_eval[g] += 1
         fit_s = fit_group(models, data, GROUP_NODES[g], args, seed, b)
-        wall += acq_s + fit_s
+        wall += float(rp["acq"]) + float(rp["fit"]) if rp else acq_s + fit_s
         hist.append(record(b, fit_s, acq_s, step))
         h = hist[-1]
         print(f"  lpbf pkgfn seed {seed} step {b}: {GROUPS[g]} (kg/cost {step['value']:.3g}), cost {cost:.0f}, "
               f"regret rec {h['regret_recommended']:.4f} refined {h['regret_refined']:.4f}, "
-              f"acq {acq_s:.1f} s, fit {fit_s:.1f} s", flush=True)
-    return {"history": hist, "problem": "lpbf", "window": prob.window, "noise_sd": prob.noise_sd.tolist(),
-            "groups": GROUPS, "group_costs": costs, "full_cost": full, "budget": budget,
-            "truncated": truncated, "records": lin.to_json(), "spend": spend, "n_eval": n_eval}
+              f"acq {acq_s:.1f} s, fit {fit_s:.1f} s" + (" (replayed)" if rp else ""), flush=True)
+        if rp:
+            h.update({"replayed": True, "acq_seconds_log": float(rp["acq"]), "fit_seconds_log": float(rp["fit"])})
+            got = {"group": GROUPS[g], "kg": f"{step['value']:.3g}", "cost": f"{cost:.0f}",
+                   "rec": f"{h['regret_recommended']:.4f}", "refined": f"{h['regret_refined']:.4f}"}
+            close, exact = replay_check(rp, got, step["value"])
+            if not close:
+                raise SystemExit(f"replay of seed {seed} step {b} differs from its log: {got} against {rp}")
+            n_exact += exact
+            if b == len(replay):
+                print(f"  replayed {b} logged steps ({n_exact} exactly as logged); carrying on", flush=True)
+    out = {"history": hist, "problem": "lpbf", "window": prob.window, "noise_sd": prob.noise_sd.tolist(),
+           "groups": GROUPS, "group_costs": costs, "full_cost": full, "budget": budget,
+           "truncated": truncated, "records": lin.to_json(), "spend": spend, "n_eval": n_eval}
+    if replay_path:
+        out["replay"] = {"log": replay_path, "sha256": hashlib.sha256(Path(replay_path).read_bytes()).hexdigest(),
+                         "steps": len(replay), "replayed": min(b, len(replay)), "exact": n_exact}
+    return out

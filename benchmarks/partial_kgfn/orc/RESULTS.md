@@ -882,9 +882,9 @@ per evaluation, so the budget, 24 full passes after the design, is 25,224 for pK
 hundreds of steps, each a NUTS refit of the group's nodes and a knowledge gradient over seven
 groups, so the 3 h 10 min arrays measured the first part of the budget and the two long arrays
 carried the same runs to the end. They repeat the 3 h 10 min runs step for step: for each arm,
-47 of 48 seeds log the same group, cost and both regrets at every step both made. In the 48th
-(seed 32 of (a), seed 34 of (d)), one step's refined regret reads 0.0001 in one log and 0.0000
-in the other, and every group, cost and regret by C's rule is the same. The tables below use the
+all 48 seeds log the same group, cost and both regrets at every step both made. (A first count
+said 47 of 48: the analysis had read a logged regret of 0.0000 as its floor, 5e-5, before
+comparing, which printed as 0.0001. It now compares the logged figures.) The tables below use the
 long arms for (a) and (d).
 
 **Regret against cost.** Geometric-mean regret (×10⁻³) over the 48 seeds after the 16-point design,

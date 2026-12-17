@@ -181,11 +181,11 @@ Over every step of every run: the share of steps at which the group had candidat
 
 ## pKGFN (a), 48 h cap against the 3 h 10 min runs
 
-Over the steps both made, 47 of 48 seeds chose the same group and recorded the same cost and regrets (as the logs give them, to four decimals) at every step; the earliest difference is at step 85.
+Over the steps both made, 48 of 48 seeds chose the same group and recorded the same cost and regrets (as the logs give them, to four decimals) at every step.
 
 ## pKGFN (d), 9 h cap against the 3 h 10 min runs
 
-Over the steps both made, 47 of 48 seeds chose the same group and recorded the same cost and regrets (as the logs give them, to four decimals) at every step; the earliest difference is at step 93.
+Over the steps both made, 48 of 48 seeds chose the same group and recorded the same cost and regrets (as the logs give them, to four decimals) at every step.
 
 ## Compute
 

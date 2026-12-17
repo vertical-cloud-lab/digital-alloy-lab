@@ -1693,13 +1693,13 @@
  "long_matches_short": {
   "pkgfn_long": {
    "n": 48,
-   "identical": 47,
-   "first_diff_min": 85
+   "identical": 48,
+   "first_diff_min": null
   },
   "pkgfn_d_long": {
    "n": 48,
-   "identical": 47,
-   "first_diff_min": 93
+   "identical": 48,
+   "first_diff_min": null
   }
  }
 }

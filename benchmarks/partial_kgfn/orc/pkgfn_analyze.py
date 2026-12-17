@@ -29,8 +29,13 @@ group), and the knowledge-gradient table leaves it out.
 The same goes for the 23 tasks of the long (a) array (16444610) that died when ORC's home reached
 its file quota on 2026-12-17 (``results_pkgfn/died_16444610.json``): every write failed, so their
 logs stop at the last step they completed, without /usr/bin/time's report. They are read from
-their logs up to that step. Once their reruns (16494002, tag ``_long2``, fetched into
-``results_pkgfn/followup/``) have written their results, each replaces its seed's log.
+their logs up to that step. They were run again twice, into ``results_pkgfn/followup/``: from the
+start (16494002, tag ``_long2``) and resumed from their logs (tag ``_long3``: each run repeats its
+log's steps, checking every one against it, then carries on; ``pkgfn_lpbf.py``'s ``replay_log``).
+Once either has written a seed's result, it replaces that seed's log (the resumed run first, as
+it ends sooner). A repeated step's times are the died run's, as its log gives them
+(``acq_seconds_log``, ``fit_seconds_log``), in the compute table, and the knowledge-gradient table
+leaves repeated steps out (they computed only the logged group's).
 
 Run from the repo root::
 
@@ -100,7 +105,7 @@ def from_log(path: Path, atomization: float, ended: bool = False) -> dict | None
         _, b, g, kpc, cost, rec, ref, acq, fit = m.groups()
         hist.append({"batch": int(b), "group": g, "kg_per_cost": float(kpc), "cost": float(cost),
                      "regret_recommended": float(rec) or LOG_ZERO, "regret_refined": float(ref) or LOG_ZERO,
-                     "acq_seconds": float(acq), "fit_seconds": float(fit)})
+                     "acq_seconds": float(acq), "fit_seconds": float(fit), "line": (g, cost, rec, ref)})
     if not hist:
         return None
     n_eval = [sum(e["group"] == g for e in hist) for g in GROUPS]
@@ -127,15 +132,22 @@ RERUN_CHECK: dict = {}
 
 
 def merge_reruns(long_: dict) -> dict:
-    """Each finished rerun of a seed that died at the quota replaces that seed's log-read run
-    (``RERUN_CHECK`` records whether the reruns repeat the died logs step for step)."""
-    rr = load(RERUN / "pkgfn" / "q1", "pending_long2") if RERUN.exists() else {}
+    """Each finished rerun of a seed that died at the quota replaces that seed's log-read run: the
+    run resumed from its log (``_long3``) if it has ended, else the one from the start (``_long2``).
+    ``RERUN_CHECK`` records whether each kind repeats the died logs step for step, and whether the
+    two kinds agree where both have ended."""
+    q1 = RERUN / "pkgfn" / "q1"
+    rr = load(q1, "pending_long2") if q1.exists() else {}
+    rs = load(q1, "pending_long3") if q1.exists() else {}
     died = {s: r for s, r in long_.items() if r.get("died_at_quota")}
-    if rr:
-        RERUN_CHECK.update(overlap(died, rr))
-    for s, r in rr.items():
-        if s in died:
-            long_[s] = r | {"rerun": True}
+    for key, runs in (("from_start", rr), ("resumed", rs)):
+        if runs:
+            RERUN_CHECK[key] = overlap(died, runs)
+    if rr and rs:
+        RERUN_CHECK["resumed_vs_from_start"] = overlap(rr, rs)
+    for s in died:
+        if s in rs or s in rr:
+            long_[s] = (rs.get(s) or rr[s]) | {"rerun": "resumed" if s in rs else "from_start"}
     return long_
 
 
@@ -282,9 +294,9 @@ def spend(runs: dict) -> dict:
 
 def overlap(a: dict, b: dict) -> dict:
     """Whether the runs in ``b`` repeat those in ``a`` step for step where both have steps."""
-    def steps(r):  # every step as its log line records it (a log-rebuilt run has nothing more)
-        return [(e["group"], f"{e['cost']:.0f}", f"{e['regret_recommended']:.4f}",
-                 f"{e['regret_refined']:.4f}") for e in steps_of(r)]
+    def steps(r):  # every step as its log line records it (a log-rebuilt run keeps its line)
+        return [e.get("line") or (e["group"], f"{e['cost']:.0f}", f"{e['regret_recommended']:.4f}",
+                                  f"{e['regret_refined']:.4f}") for e in steps_of(r)]
 
     seeds = sorted(set(a) & set(b))
     ident, first = 0, []
@@ -303,8 +315,9 @@ def kg_table(runs: dict) -> dict:
     knowledge gradient was positive, the medians of that knowledge gradient and of it per unit
     cost, and how often the group was chosen; and the share of chosen candidates that were local."""
     runs = {k: r for k, r in runs.items() if not r.get("from_log")}
-    # each step with its run's group costs (the runs record the knowledge gradient per unit cost)
-    steps = [(e, r["group_costs"]) for r in runs.values() for e in r["history"][1:]]
+    # each step with its run's group costs (the runs record the knowledge gradient per unit cost);
+    # a step a resumed run repeated from its log computed only the logged group's
+    steps = [(e, r["group_costs"]) for r in runs.values() for e in r["history"][1:] if not e.get("replayed")]
     out = {"steps": len(steps), "runs": len(runs),
            "local_share": float(np.mean([e.get("kind") == "local" for e, _ in steps])) if steps else None}
     for gi, g in enumerate(GROUPS):
@@ -353,6 +366,13 @@ def tables(A_: dict, summary: dict) -> list[str]:
               "give step 0, the recommendation from the initial fit: option (a)'s is EIFN's (the same fit, rule and "
               f"refinement; identical on every run with a results file: {chk}), so those runs take EIFN's, and the "
               "(d) runs read from logs have no value at budget 0.", ""]
+    rer = {k: sum(r.get("rerun") == k for r in A_.get("pkgfn_long", {}).values()) for k in ("resumed", "from_start")}
+    if any(rer.values()):
+        summary["reruns_merged"] = rer
+        L += [f"Of the long (a) runs that died at ORC's home file quota, {sum(rer.values())} are their reruns' "
+              f"results: {rer['resumed']} resumed from the died logs and {rer['from_start']} run again from the "
+              "start (`summary.json`'s `reruns_match_died_logs` checks them against the died logs, step for step).",
+              ""]
     for key, title in (("regret_refined", "refined recommendation (L-BFGS-B), recorded by this session's runs"),
                        ("regret_recommended", "recommendation by C's rule (1024 Sobol points and the completely evaluated points)")):
         L += [f"## Regret of the {title}", "",
@@ -475,8 +495,9 @@ def tables(A_: dict, summary: dict) -> list[str]:
         if not runs:
             continue
         hs = [steps_of(r) for r in runs.values()]
-        acq = [sum(e["acq_seconds"] for e in h) for h in hs]
-        fit = [sum(e["fit_seconds"] for e in h) for h in hs]
+        # a step repeated from a died run's log counts that run's times, as the log gives them
+        acq = [sum(e.get("acq_seconds_log", e["acq_seconds"]) for e in h) for h in hs]
+        fit = [sum(e.get("fit_seconds_log", e["fit_seconds"]) for e in h) for h in hs]
         per = [(a + f) / max(len(h), 1) for a, f, h in zip(acq, fit, hs)]
         rss = [r["max_rss_kb"] / 1024 ** 2 for r in runs.values() if r.get("killed") and r.get("max_rss_kb")]
         L.append(f"| {LABELS[arm]} | {len(runs)} | {np.median([len(h) for h in hs]):.0f} | {np.median(per):.1f} | "
