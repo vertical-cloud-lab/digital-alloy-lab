@@ -20,13 +20,100 @@ import cadquery as cq
 import feeders_gas_flow as FL
 
 # ------------------------------------------------------------------------------------------------ sources
+R = "read 2026-12-17"
 SRC_FG = {
     "fg": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
+    "gt350": "ESAB/Victor Gas Equipment catalog 2023 p. 2-38 (172.5 x 134.9 x 172.7 mm, 1.70 kg), https://cdn.shopify."
+             "com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf, " + R + "; gauges, "
+             "inlet and outlet scaled from Cyberweld's product photo at 0.151 mm/px from the maker's width (C)",
+    "asco": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), "
+            "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, "
+            + R + "; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
+    "dwyer": "Dwyer Bulletin F-43 Rev 26, fig. 2 (RMC: A 384.2, F 63.5, G 36.5, J 50.8, K 390.5, L 57.15 mm), "
+             "https://assets.omega.com/manuals/RM-Series_manual.pdf, " + R + "; valve knob from fig. I (C)",
+    "alicat": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/"
+              "specifications/DOC-SPECS-BASIS.pdf, " + R + "; JST GH connector position scaled from the drawing (C)",
+    "smc_kq2": "SMC KQ2 catalog p. 2.1-27 (KQ2E06-00: M14x1, hex 17, L 34.5 mm), https://content2.smcetech.com/pdf/"
+               "KQ2.pdf, " + R,
+    "smc_tau": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), "
+               "https://static.smc.eu/pdf/Tubing.pdf, " + R,
+    "smc_tu": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, " + R,
+    "tal220b": "HT Sensor TAL220B data sheet (55 x 12.7 x 12.7 mm, 2-M5 40 mm apart) via SparkFun SEN-14729, "
+               "https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf, " + R,
+    "nau7802": "Adafruit's STEP of 4538 NAU7802 Rev C (adafruit/Adafruit_CAD_Parts at 0be074c1, measured: 25.40 x "
+               "22.86 mm, terminal block 10.1 mm tall), https://github.com/adafruit/Adafruit_CAD_Parts/tree/"
+               "0be074c1c4855bdb660f1d18809d5897756d6f3c/4538%20NAU7802, " + R,
+    "tic": "Pololu's STEP of the Tic T500 (measured: 38.10 x 28.04 mm, 10.1 mm tall), https://www.pololu.com/file/"
+           "0J1746/tic-stepper-motor-controller-models.zip, " + R,
+    "pololu2267": "Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, "
+                  "https://www.pololu.com/product/2267, " + R,
+    "iso4762": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table)",
+    "raycham_pgf": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, "
+                   "10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, " + R + ", its stack scaled "
+                   "from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha "
+                   "from the runner and through the Pi on 2026-12-17",
 }
 
+
+def resolve_src(parts):
+    """Turn this module's source keys into the full source text that parts.json and FIDELITY.md show."""
+    for p in parts:
+        p.src = SRC_FG.get(p.src, p.src)
+    return parts
+
+
 # Vendor files read for this subsystem (never committed; kept in /tmp/vendor-cad/feeders-gas on the runner):
-# (title, url, {file: sha256}, note)
-VENDOR_FG = []
+# (title, url, {file: sha256}, note). report() writes them to out/vendor-feeders-gas.json for fidelity.py.
+VENDOR_FG = [
+    ("Adafruit 4538 NAU7802 Rev C STEP (Adafruit_CAD_Parts at 0be074c1)",
+     "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/0be074c1c4855bdb660f1d18809d5897756d6f3c/"
+     "4538%20NAU7802/4538%20NAU7802%20Rev%20C.step",
+     {"4538_NAU7802_Rev_C.step": "4ed18913702f1db5e1ec20fcfe7f8f4008ddfa6c002ec3c573c8d59ff26b04bf"},
+     "Read 2026-12-17 04:10Z. Measured: board 25.40 x 22.86 x 1.57 mm, 4 x 2.5 mm holes on 20.32 x 17.78 mm, "
+     "terminal block top 10.12 mm."),
+    ("Pololu Tic stepper controller STEP models (zip)", "https://www.pololu.com/file/0J1746/tic-stepper-motor-"
+     "controller-models.zip",
+     {"tic-stepper-motor-controller-models.zip": "b947e262efdbfd54aade07a69f7ab9ce9f4c173c814aad85d497f0c1038a03cf",
+      "tic-t500-usb-multi-interface-stepper-motor-controller.step":
+          "da943d7a0375ab9eb311bb57738d238a8a083aefd0fe6f4446e195dd20eee66a"},
+     "Read 2026-12-17 04:12Z. Measured: T500 board 38.10 x 28.04 mm, 2 x 2.18 mm holes at (5.08, 2.54) and "
+     "(35.56, 24.13) mm."),
+    ("Alicat BASIS 2 spec sheet DOC-SPECS-BASIS", "https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf",
+     {"DOC-SPECS-BASIS.pdf": "f3f11b4c949caf92b6952b8a6f5cc0b9b2ca4d6a325d4ea3b878c6db51d9a507"},
+     "Read 2026-12-17 04:07Z. Alicat gives STEP files only on request through a form (not used)."),
+    ("ASCO 8262/8263 H-series catalog pages", "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/"
+     "Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf",
+     {"Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf":
+          "7cf37c1ad2da9bfdfdb6ac9b1e9218c22ae6bbbd0309f00844f0260e03f17ceb"},
+     "Read 2026-12-17 04:11Z. ASCO's own catalog pages, on a distributor's server."),
+    ("Dwyer Rate-Master Bulletin F-43", "https://assets.omega.com/manuals/RM-Series_manual.pdf",
+     {"RM-Series_manual.pdf": "aeda55eef0c8d0424e7cc02f40f5c39281220842dbcfac501bfc3c76cfc988ba"},
+     "Read 2026-12-17 04:13Z."),
+    ("ESAB/Victor Gas Equipment section catalog 2023", "https://cdn.shopify.com/s/files/1/2778/4524/files/"
+     "Victor-ESAB_GasEquipment_Section_catalog-2023.pdf",
+     {"Victor-ESAB_GasEquipment_Section_catalog-2023.pdf":
+          "995765094981dcab81a7458d0f10182228afea9c8ac9419bf4c2fa914c416052"},
+     "Read 2026-12-17 04:15Z. The front-view photo used for the gauge and port layout is Cyberweld's image of the "
+     "GT350-30-580 (same body), sha256 920d88700c0e0398c1c2a5265c18f58efddbf1774269e77256ec580513731e8c."),
+    ("SMC KQ2 one-touch fittings catalog", "https://content2.smcetech.com/pdf/KQ2.pdf",
+     {"SMC_KQ2.pdf": "4cfb36b27dc51a8f88b9660d24ac05184f4068e7b651363267f5d772960fe8e1"}, "Read 2026-12-17 04:17Z."),
+    ("SMC TU polyurethane tubing catalog", "https://content2.smcetech.com/pdf/TU.pdf",
+     {"SMC_TU.pdf": "29f83aec0dbd74168356851a4da6f546989b30b982b529f445f64db5a1a156ab"}, "Read 2026-12-17 04:18Z."),
+    ("TAL220B load cell data sheet (SparkFun)", "https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf",
+     {"TAL220B.pdf": "641b4150169e53e4e1fd33bc859d30ca371204243dc30b9987d6048ffd021181"}, "Read 2026-12-17 04:07Z."),
+    ("Pololu 2267 stepper data sheet", "https://www.pololu.com/file/0J714/SY42STH38-1684A.pdf",
+     {"SY42STH38-1684A.pdf": "0c0d8e87a3c910433468c3f66562952f9219169c345c478929999e25f3c8f94a"},
+     "Read 2026-12-17 04:11Z."),
+    ("Raycham RC-PGF-S maker's photo (class proxy for the NTO feeder)",
+     "https://www.raycham.com/uploadfile/thumb/0266e33d3f546cb5436a10798e657d97/580x580_auto.jpg",
+     {"rc-pgf-s_580.jpg": "51bde29480aba33e27addc34d1a24ed327278da11783ce1cabdb53b8d47c71bd"},
+     "Read 2026-12-17 04:09Z. Scaled at 2.01 mm/px from the published 100 cm height; the cabinet width checks at "
+     "351 mm against the published 35 cm."),
+    ("Oerlikon Metco Twin 150-LC data sheet DSE-0122.2", "https://www.metcojoiningcladding.com/ecoma/files/"
+     "DSE-0122_Twin150-LC_EN.pdf?download=true",
+     {"DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"},
+     "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."),
+]
 
 COLF = {"feeder": "#3f9e5a", "feeder_dark": "#2b6e3f", "hopper": "#c9d6df", "steel": "#9aa3ab", "al": "#b8c0c8",
         "black": "#262626", "motor": "#3a3a3a", "pcb": "#1e5aa8", "hose": "#5fb8e6", "brass": "#c9a23f",
@@ -275,10 +362,10 @@ def weighing_feeder(M, origin, state=5, name="Weighing feeder"):
     lid = lid.fuse(_cylz(hx, 0, z["lid1"], z["cyl1"], w["collar"][1]).cut(
         _cylz(hx, 0, z["lid1"] - 1, z["cyl1"] + 1, w["collar"][0])))
     add("lid with hopper collar", lid, COLF["al"], wgt=True, material="al", grade="M", src="fg")
-    sc = [_cylz(80 * math.cos(math.radians(d)), 80 * math.sin(math.radians(d)), z["lid1"], z["lid1"] + 9, 8.0)
+    sc = [_cylz(80 * math.cos(math.radians(d)), 80 * math.sin(math.radians(d)), z["lid1"], z["lid1"] + 5, 4.25)
           for d in (30, 90, 150, 210, 270, 330)]
-    add("lid screws (6, DIN 464 M5 knurled)", _fuse(*sc), COLF["steel"], wgt=True, mass=6 * 0.012, grade="B",
-        src="din464")
+    add("lid screws (6, ISO 4762 M5 x 16)", _fuse(*sc), COLF["steel"], wgt=True, mass=6 * 0.004, grade="B",
+        src="iso4762")
     add("pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction)",
         _cylz(-45, -45, z["lid1"], z["lid1"] + 12, 6.0), COLF["brass"], wgt=True, mass=0.02, grade="M", src="fg")
     R, r0h, wl = w["hopper_R"], w["hopper_r0"], w["hopper_wall"]
@@ -543,7 +630,7 @@ def gas_panel_parts(M, T, state=6, name="Gas panel"):
         kw = dict(kw)
         col = COLF.get(kw.pop("color"), "#999999")
         P.append(M.Part(f"{name}: {lab}", "gas", col, state, place(shp, T), **kw))
-    return P
+    return resolve_src(P)
 
 
 # ------------------------------------------------------------------------------------------------ bought disc feeder
@@ -772,7 +859,7 @@ def feeder_parts(M):
     P.append(M.Part("Main powder hose (mixer to head, antistatic 6 x 4)", "feed", COLF["hose"], 5, None,
                     group="flexz", mesh=M.tube_mesh(main_hose_route(M, 0.0), 3.0), mass=0.03, grade="B",
                     src="smc_tau"))
-    return P
+    return resolve_src(P)
 
 
 # Designed contacts of this subsystem, matched by substring like checks.JOINTS (checks.py appends these).

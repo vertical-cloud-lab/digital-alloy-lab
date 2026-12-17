@@ -2266,7 +2266,7 @@
    ],
    "mass_kg": 42.0,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
@@ -2316,7 +2316,7 @@
    ],
    "mass_kg": 3.4,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
@@ -2366,7 +2366,7 @@
    ],
    "mass_kg": 0.05,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "side and height scaled from the class photo (C for the proxy)",
    "bbox_mm": [
     [
@@ -2416,7 +2416,7 @@
    ],
    "mass_kg": 42.0,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
@@ -2466,7 +2466,7 @@
    ],
    "mass_kg": 3.4,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "BOM H03 is the NTO feeder (Alibaba, behind a captcha from the runner and the Pi, 2026-12-17): grade D. Outline from the class proxy Raycham RC-PGF-S (35 x 45 x 100 cm, maker's page) and its photo",
    "bbox_mm": [
     [
@@ -2516,7 +2516,7 @@
    ],
    "mass_kg": 0.05,
    "grade": "D",
-   "source": "raycham_pgf",
+   "source": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17",
    "note": "side and height scaled from the class photo (C for the proxy)",
    "bbox_mm": [
     [
@@ -2566,7 +2566,7 @@
    ],
    "mass_kg": 32.066,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2616,7 +2616,7 @@
    ],
    "mass_kg": 0.86,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2666,7 +2666,7 @@
    ],
    "mass_kg": 1.495,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2716,7 +2716,7 @@
    ],
    "mass_kg": 0.003,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2766,7 +2766,7 @@
    ],
    "mass_kg": 0.03,
    "grade": "B",
-   "source": "tal220b",
+   "source": "HT Sensor TAL220B data sheet (55 x 12.7 x 12.7 mm, 2-M5 40 mm apart) via SparkFun SEN-14729, https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -2816,7 +2816,7 @@
    ],
    "mass_kg": 0.101,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2866,7 +2866,7 @@
    ],
    "mass_kg": 0.12,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -2916,7 +2916,7 @@
    ],
    "mass_kg": 0.002,
    "grade": "A",
-   "source": "nau7802",
+   "source": "Adafruit's STEP of 4538 NAU7802 Rev C (adafruit/Adafruit_CAD_Parts at 0be074c1, measured: 25.40 x 22.86 mm, terminal block 10.1 mm tall), https://github.com/adafruit/Adafruit_CAD_Parts/tree/0be074c1c4855bdb660f1d18809d5897756d6f3c/4538%20NAU7802, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -2966,7 +2966,7 @@
    ],
    "mass_kg": 0.006,
    "grade": "A",
-   "source": "tic",
+   "source": "Pololu's STEP of the Tic T500 (measured: 38.10 x 28.04 mm, 10.1 mm tall), https://www.pololu.com/file/0J1746/tic-stepper-motor-controller-models.zip, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3016,7 +3016,7 @@
    ],
    "mass_kg": 0.345,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3066,7 +3066,7 @@
    ],
    "mass_kg": 0.688,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3116,7 +3116,7 @@
    ],
    "mass_kg": 0.027,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3166,7 +3166,7 @@
    ],
    "mass_kg": 0.285,
    "grade": "B",
-   "source": "pololu2267",
+   "source": "Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, https://www.pololu.com/product/2267, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3216,7 +3216,7 @@
    ],
    "mass_kg": 0.506,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3266,7 +3266,7 @@
    ],
    "mass_kg": 0.674,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3316,7 +3316,7 @@
    ],
    "mass_kg": 0.528,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3332,8 +3332,8 @@
    ]
   },
   {
-   "name": "Weighing feeder: lid screws (6, DIN 464 M5 knurled)",
-   "file": "stl/weighing-feeder-lid-screws-6-din-464-m5-knurled.stl",
+   "name": "Weighing feeder: lid screws (6, ISO 4762 M5 x 16)",
+   "file": "stl/weighing-feeder-lid-screws-6-iso-4762-m5-x-16.stl",
    "subsystem": "feed",
    "color": "#9aa3ab",
    "state": 5,
@@ -3364,20 +3364,20 @@
      1.0
     ]
    ],
-   "mass_kg": 0.072,
+   "mass_kg": 0.024,
    "grade": "B",
-   "source": "din464",
+   "source": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table)",
    "note": "",
    "bbox_mm": [
     [
-     1334.7,
-     -278.0,
+     1338.5,
+     -274.2,
      958.0
     ],
     [
-     1489.3,
-     -102.0,
-     967.0
+     1485.5,
+     -105.8,
+     963.0
     ]
    ]
   },
@@ -3416,7 +3416,7 @@
    ],
    "mass_kg": 0.02,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3466,7 +3466,7 @@
    ],
    "mass_kg": 0.179,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3516,7 +3516,7 @@
    ],
    "mass_kg": 0.03,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3566,7 +3566,7 @@
    ],
    "mass_kg": 0.005,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3616,7 +3616,7 @@
    ],
    "mass_kg": 0.005,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3666,7 +3666,7 @@
    ],
    "mass_kg": 0.04,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3716,7 +3716,7 @@
    ],
    "mass_kg": 0.01,
    "grade": "B",
-   "source": "smc_tau",
+   "source": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3766,7 +3766,7 @@
    ],
    "mass_kg": 0.01,
    "grade": "B",
-   "source": "smc_tu",
+   "source": "SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3816,7 +3816,7 @@
    ],
    "mass_kg": 0.01,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -3866,7 +3866,7 @@
    ],
    "mass_kg": 0.01,
    "grade": "B",
-   "source": "pololu2267",
+   "source": "Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, https://www.pololu.com/product/2267, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3916,7 +3916,7 @@
    ],
    "mass_kg": 0.021,
    "grade": "B",
-   "source": "smc_tau",
+   "source": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -3966,7 +3966,7 @@
    ],
    "mass_kg": 0.021,
    "grade": "B",
-   "source": "smc_tau",
+   "source": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -4016,7 +4016,7 @@
    ],
    "mass_kg": 0.024,
    "grade": "B",
-   "source": "smc_tau",
+   "source": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -4066,7 +4066,7 @@
    ],
    "mass_kg": 0.36,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4116,7 +4116,7 @@
    ],
    "mass_kg": 0.12,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4166,7 +4166,7 @@
    ],
    "mass_kg": 0.722,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4216,7 +4216,7 @@
    ],
    "mass_kg": 0.055,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4266,7 +4266,7 @@
    ],
    "mass_kg": 0.03,
    "grade": "B",
-   "source": "smc_tau",
+   "source": "SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [
@@ -4716,7 +4716,7 @@
    ],
    "mass_kg": 2.509,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4766,7 +4766,7 @@
    ],
    "mass_kg": 1.7,
    "grade": "C",
-   "source": "gt350",
+   "source": "ESAB/Victor Gas Equipment catalog 2023 p. 2-38 (172.5 x 134.9 x 172.7 mm, 1.70 kg), https://cdn.shopify.com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf, read 2026-12-17; gauges, inlet and outlet scaled from Cyberweld's product photo at 0.151 mm/px from the maker's width (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -4816,7 +4816,7 @@
    ],
    "mass_kg": 0.706,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -4866,7 +4866,7 @@
    ],
    "mass_kg": 0.46,
    "grade": "B",
-   "source": "asco",
+   "source": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
    "note": "",
    "bbox_mm": [
     [
@@ -4916,7 +4916,7 @@
    ],
    "mass_kg": 0.46,
    "grade": "B",
-   "source": "asco",
+   "source": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
    "note": "",
    "bbox_mm": [
     [
@@ -4966,7 +4966,7 @@
    ],
    "mass_kg": 0.46,
    "grade": "B",
-   "source": "asco",
+   "source": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
    "note": "",
    "bbox_mm": [
     [
@@ -5016,7 +5016,7 @@
    ],
    "mass_kg": 0.46,
    "grade": "B",
-   "source": "asco",
+   "source": "ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
    "note": "",
    "bbox_mm": [
     [
@@ -5066,7 +5066,7 @@
    ],
    "mass_kg": 1.106,
    "grade": "B",
-   "source": "dwyer",
+   "source": "Dwyer Bulletin F-43 Rev 26, fig. 2 (RMC: A 384.2, F 63.5, G 36.5, J 50.8, K 390.5, L 57.15 mm), https://assets.omega.com/manuals/RM-Series_manual.pdf, read 2026-12-17; valve knob from fig. I (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5116,7 +5116,7 @@
    ],
    "mass_kg": 0.335,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -5166,7 +5166,7 @@
    ],
    "mass_kg": 0.335,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -5216,7 +5216,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "alicat",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5266,7 +5266,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "alicat",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5316,7 +5316,7 @@
    ],
    "mass_kg": 0.171,
    "grade": "B",
-   "source": "alicat",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5366,7 +5366,7 @@
    ],
    "mass_kg": 0.35,
    "grade": "B",
-   "source": "alicat",
+   "source": "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; JST GH connector position scaled from the drawing (C)",
    "note": "",
    "bbox_mm": [
     [
@@ -5416,7 +5416,7 @@
    ],
    "mass_kg": 0.049,
    "grade": "M",
-   "source": "fg",
+   "source": "custom-ded/cad/feeders_gas.py (designed here, issue 518)",
    "note": "",
    "bbox_mm": [
     [
@@ -5466,7 +5466,7 @@
    ],
    "mass_kg": 0.198,
    "grade": "B",
-   "source": "smc_kq2",
+   "source": "SMC KQ2 catalog p. 2.1-27 (KQ2E06-00: M14x1, hex 17, L 34.5 mm), https://content2.smcetech.com/pdf/KQ2.pdf, read 2026-12-17",
    "note": "",
    "bbox_mm": [
     [

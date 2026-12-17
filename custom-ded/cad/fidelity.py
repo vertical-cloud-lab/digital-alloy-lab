@@ -19,7 +19,10 @@ UPGRADE = {
             "drawings to buyers); then B or A",
     "motion": "get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, "
               "see the module check above), or pick another series with a STEP; then B or A",
-    "feed": "PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one",
+    "feed": "NTO feeders (BOM H03): ask the seller for an outline drawing, or retry its Alibaba listing through the "
+            "Pi rig (captcha on 2026-12-17). Ring, plate gland and the hoses on the head: redraw with the head's "
+            "real powder inlets (built in head_parts). The rest is A, B or M (issue 518)",
+    "gas": "Victor GT350: a dimensioned drawing from ESAB would make it B; Alicat gives STEP on request (A)",
     "laser": "Raycus gives outline drawings in its user guide; a STEP would make it A",
     "lower": "outline from the chosen part's data sheet",
     "encl": "outline from the chosen part's data sheet",
@@ -51,6 +54,10 @@ VENDOR = [
      "housings; the upper-arm and forearm tubes are thinner than the end housings, which the shoulder and elbow "
      "capsules cover."),
 ]
+
+
+for _f in sorted((HERE / "out").glob("vendor-*.json")):     # vendor files listed by a subsystem's own module
+    VENDOR += [tuple(v) for v in json.loads(_f.read_text())]
 
 
 def main():

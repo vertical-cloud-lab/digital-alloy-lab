@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 05:03",
+ "utc": "2026-12-17 05:08",
  "clash": {
   "pairs_intersected": 400,
   "summary": [
@@ -999,7 +999,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 5.0
+  "seconds": 6.1
  },
  "motion": {
   "head_vs_static": [
@@ -1521,7 +1521,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 59.0
+  "seconds": 70.9
  },
  "bend": {
   "fiber": [
@@ -1888,7 +1888,7 @@
    "bed": 12.8,
    "build": 0.2,
    "encl": 121.3,
-   "feed": 130.7,
+   "feed": 130.6,
    "frame": 174.8,
    "gas": 9.6,
    "head": 28.7,
@@ -1899,5 +1899,5 @@
   },
   "mass_total_kg": 750.4
  },
- "seconds": 67.3
+ "seconds": 80.5
 }

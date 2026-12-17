@@ -1,0 +1,539 @@
+{
+ "head_side": [
+  [
+   "Powder distributor ring",
+   "D"
+  ],
+  [
+   "Powder hoses, ring to jets (4)",
+   "D"
+  ],
+  [
+   "Powder hose, plate gland to ring",
+   "D"
+  ],
+  [
+   "Plate gland (powder)",
+   "D"
+  ],
+  [
+   "Plate gland elbow (powder)",
+   "D"
+  ]
+ ],
+ "grades": {
+  "D": 6,
+  "M": 28,
+  "B": 20,
+  "A": 2,
+  "C": 1
+ },
+ "d_parts": [
+  "Powder feeder 1: cabinet on casters (touch screen, PLC; NTO class proxy)",
+  "Powder feeder 1: disc housing and 3 L hopper (NTO class proxy)",
+  "Powder feeder 1: powder outlet fitting",
+  "Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy)",
+  "Powder feeder 2: disc housing and 3 L hopper (NTO class proxy)",
+  "Powder feeder 2: powder outlet fitting"
+ ],
+ "mass_kg": 140.0,
+ "heel": [
+  {
+   "feeder": "weighing feeder (designed here)",
+   "case": "15 deg cone, low powder",
+   "wall_g": 0.0,
+   "heap_g": 0.052,
+   "heel_g": 0.052,
+   "tail_g": 1.425,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": true,
+   "cone_ml": 105.416
+  },
+  {
+   "feeder": "weighing feeder (designed here)",
+   "case": "15 deg cone, expected powder",
+   "wall_g": 0.0,
+   "heap_g": 0.049,
+   "heel_g": 0.049,
+   "tail_g": 1.51,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": true,
+   "cone_ml": 105.416
+  },
+  {
+   "feeder": "weighing feeder (designed here)",
+   "case": "15 deg cone, high powder",
+   "wall_g": 0.0,
+   "heap_g": 0.046,
+   "heel_g": 0.046,
+   "tail_g": 1.595,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 105.416
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "cone at mass flow (15 deg half-angle), low powder",
+   "wall_g": 0.0,
+   "heap_g": 0.502,
+   "heel_g": 0.502,
+   "tail_g": 4.222,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": true,
+   "cone_ml": 843.92
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "cone at mass flow (15 deg half-angle), expected powder",
+   "wall_g": 0.0,
+   "heap_g": 0.411,
+   "heel_g": 0.411,
+   "tail_g": 4.474,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": true,
+   "cone_ml": 843.92
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "cone at mass flow (15 deg half-angle), high powder",
+   "wall_g": 0.0,
+   "heap_g": 0.331,
+   "heel_g": 0.331,
+   "tail_g": 4.725,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 843.92
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "60 deg cone (30 deg half-angle), funnel flow, low powder",
+   "wall_g": 0.0,
+   "heap_g": 0.502,
+   "heel_g": 0.502,
+   "tail_g": 4.222,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": false,
+   "cone_ml": 391.665
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "60 deg cone (30 deg half-angle), funnel flow, expected powder",
+   "wall_g": 0.0,
+   "heap_g": 0.411,
+   "heel_g": 0.411,
+   "tail_g": 4.474,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": false,
+   "cone_ml": 391.665
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "60 deg cone (30 deg half-angle), funnel flow, high powder",
+   "wall_g": 0.0,
+   "heap_g": 0.331,
+   "heel_g": 0.331,
+   "tail_g": 4.725,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 391.665
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 1 mm blade gap, low powder",
+   "wall_g": 47.29,
+   "heap_g": 0.502,
+   "heel_g": 47.791,
+   "tail_g": 4.222,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 1 mm blade gap, expected powder",
+   "wall_g": 50.105,
+   "heap_g": 0.411,
+   "heel_g": 50.516,
+   "tail_g": 4.474,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 1 mm blade gap, high powder",
+   "wall_g": 52.919,
+   "heap_g": 0.331,
+   "heel_g": 53.25,
+   "tail_g": 4.725,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 2 mm blade gap, low powder",
+   "wall_g": 94.58,
+   "heap_g": 0.502,
+   "heel_g": 95.081,
+   "tail_g": 4.222,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 2 mm blade gap, expected powder",
+   "wall_g": 100.209,
+   "heap_g": 0.411,
+   "heel_g": 100.621,
+   "tail_g": 4.474,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, stirrer with a 2 mm blade gap, high powder",
+   "wall_g": 105.839,
+   "heap_g": 0.331,
+   "heel_g": 106.17,
+   "tail_g": 4.725,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, no stirrer, low powder",
+   "wall_g": 416.929,
+   "heap_g": 0.502,
+   "heel_g": 417.431,
+   "tail_g": 4.222,
+   "mass_flow_limit_deg": 28.42,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, no stirrer, expected powder",
+   "wall_g": 663.141,
+   "heap_g": 0.411,
+   "heel_g": 663.552,
+   "tail_g": 4.474,
+   "mass_flow_limit_deg": 19.681,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  },
+  {
+   "feeder": "bought disc feeder (estimate)",
+   "case": "flat bottom, no stirrer, high powder",
+   "wall_g": 1340.143,
+   "heap_g": 0.331,
+   "heel_g": 1340.473,
+   "tail_g": 4.725,
+   "mass_flow_limit_deg": 12.534,
+   "mass_flow": false,
+   "cone_ml": 0.0
+  }
+ ],
+ "study_heel_g": 30.0,
+ "weighing_hopper_ml": 176.4,
+ "weighing": {
+  "weighed_kg": 3.01,
+  "weighed_parts": [
+   "Weighing feeder: module plate (housing floor)",
+   "Weighing feeder: load post (cell to module)",
+   "Weighing feeder: stepper (Pololu 2267, NEMA 17, 42 x 38)",
+   "Weighing feeder: grooved disc (stainless, 3.5 x 0.3 mm groove at R 32)",
+   "Weighing feeder: housing (aluminum tube, 150 OD)",
+   "Weighing feeder: lid with hopper collar",
+   "Weighing feeder: lid screws (6, ISO 4762 M5 x 16)",
+   "Weighing feeder: pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction)",
+   "Weighing feeder: hopper canister (176 mL, 15 deg cone, 316L)",
+   "Weighing feeder: hopper cap (screw cap, sealed for transfer from the glovebox)",
+   "Weighing feeder: suction pickup (PTFE)",
+   "Weighing feeder: pickup tube (6 x 4 stainless)",
+   "Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in)"
+  ],
+  "cell_kg": 5.0,
+  "load_with_lot_pct": 70,
+  "full_hopper_g": 785,
+  "load_full_pct": 76,
+  "loop_min_r_mm": {
+   "powder": 110.0,
+   "gas": 29.3
+  },
+  "cap_top_z": 1000.8,
+  "levels": {
+   "pad1": 10.0,
+   "base1": 18.0,
+   "cell0": 22.0,
+   "cell1": 34.7,
+   "plate0": 75.7,
+   "plate1": 85.7,
+   "disc0": 87.7,
+   "disc1": 95.7,
+   "tube0": 96.0,
+   "cone0": 108.0,
+   "cone1": 208.8,
+   "cyl1": 233.8,
+   "wall1": 200.0,
+   "lid1": 208.0,
+   "flange1": 236.8,
+   "cap1": 250.8
+  }
+ },
+ "cabinet": {
+  "lid_z": 975.0,
+  "knob_z": 999.0,
+  "outlet_z": 596.0,
+  "w": 351.0,
+  "d": 450.0,
+  "h": 1000.0
+ },
+ "panel": {
+  "plug_room_row1_mm": 67.2,
+  "plug_room_row2_mm": 78.8,
+  "plug_room_needed_mm": 20.0,
+  "free_on_shelf2_mm": 335.2
+ },
+ "footprint": {
+  "all": [
+   [
+    0.0,
+    -340.0,
+    0.0
+   ],
+   [
+    1560.0,
+    1065.7,
+    2142.3
+   ]
+  ],
+  "without_feeders_gas": [
+   [
+    0.0,
+    -21.0,
+    0.0
+   ],
+   [
+    1100.0,
+    850.0,
+    2142.3
+   ]
+  ],
+  "gas_panel": [
+   [
+    380.0,
+    850.0,
+    600.0
+   ],
+   [
+    980.0,
+    1065.7,
+    1120.0
+   ]
+  ],
+  "weighing": [
+   [
+    1140.0,
+    -340.0,
+    0.0
+   ],
+   [
+    1560.0,
+    -40.0,
+    1000.8
+   ]
+  ],
+  "cabinets": [
+   [
+    1060.0,
+    -10.0,
+    0.0
+   ],
+   [
+    1518.0,
+    842.0,
+    999.0
+   ]
+  ]
+ },
+ "o2_gap": [
+  {
+   "part": "Weighing feeder hose to the mixer (antistatic 6 x 4 PU)",
+   "gap_mm": 69.2
+  },
+  {
+   "part": "Y mixer (5 into 1, machined aluminum)",
+   "gap_mm": 140.4
+  },
+  {
+   "part": "Y mixer bracket (on the right top rail)",
+   "gap_mm": 141.4
+  }
+ ],
+ "lines": [
+  {
+   "line": "Main powder hose, mixer to gland (z = 0)",
+   "min_radius_mm": 110.0,
+   "length_mm": 608,
+   "rise_mm": 130,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Main powder hose, mixer to gland (z = 100)",
+   "min_radius_mm": 110.0,
+   "length_mm": 580,
+   "rise_mm": 130,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Main powder hose, mixer to gland (z = 200)",
+   "min_radius_mm": 110.0,
+   "length_mm": 585,
+   "rise_mm": 194,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Powder feeder 1 hose to the mixer",
+   "min_radius_mm": 141.6,
+   "length_mm": 803,
+   "rise_mm": 758,
+   "gas_m_s": 6.63,
+   "transit_s": 0.15,
+   "ok_100": true,
+   "holdup_g": 0.005
+  },
+  {
+   "line": "Powder feeder 2 hose to the mixer",
+   "min_radius_mm": 136.2,
+   "length_mm": 800,
+   "rise_mm": 758,
+   "gas_m_s": 6.63,
+   "transit_s": 0.15,
+   "ok_100": true,
+   "holdup_g": 0.005
+  },
+  {
+   "line": "Weighing feeder hose to the mixer",
+   "min_radius_mm": 110.0,
+   "length_mm": 927,
+   "rise_mm": 400,
+   "gas_m_s": 6.63,
+   "transit_s": 0.17,
+   "ok_100": true,
+   "holdup_g": 0.006
+  },
+  {
+   "line": "Weighing feeder powder loop (slack, inside the feeder)",
+   "min_radius_mm": 110.0,
+   "length_mm": 231,
+   "rise_mm": 127,
+   "gas_m_s": 6.63,
+   "transit_s": 0.04,
+   "ok_100": true,
+   "holdup_g": 0.001
+  }
+ ],
+ "lines_rack": [
+  {
+   "line": "Main powder hose, mixer to gland (z = 0)",
+   "min_radius_mm": 110.0,
+   "length_mm": 608,
+   "rise_mm": 130,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Main powder hose, mixer to gland (z = 100)",
+   "min_radius_mm": 110.0,
+   "length_mm": 580,
+   "rise_mm": 130,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Main powder hose, mixer to gland (z = 200)",
+   "min_radius_mm": 110.0,
+   "length_mm": 585,
+   "rise_mm": 194,
+   "gas_m_s": 6.63,
+   "transit_s": 0.11,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Powder feeder 1 hose to the mixer",
+   "min_radius_mm": 180.8,
+   "length_mm": 663,
+   "rise_mm": 608,
+   "gas_m_s": 6.63,
+   "transit_s": 0.12,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Powder feeder 2 hose to the mixer",
+   "min_radius_mm": 173.2,
+   "length_mm": 660,
+   "rise_mm": 608,
+   "gas_m_s": 6.63,
+   "transit_s": 0.12,
+   "ok_100": true,
+   "holdup_g": 0.004
+  },
+  {
+   "line": "Weighing feeder hose to the mixer",
+   "min_radius_mm": 110.0,
+   "length_mm": 777,
+   "rise_mm": 250,
+   "gas_m_s": 6.63,
+   "transit_s": 0.15,
+   "ok_100": true,
+   "holdup_g": 0.005
+  },
+  {
+   "line": "Weighing feeder powder loop (slack, inside the feeder)",
+   "min_radius_mm": 110.0,
+   "length_mm": 231,
+   "rise_mm": 127,
+   "gas_m_s": 6.63,
+   "transit_s": 0.04,
+   "ok_100": true,
+   "holdup_g": 0.001
+  }
+ ],
+ "clash": {
+  "baseline": {
+   "clashes": 0,
+   "states": 8,
+   "contacts": 424
+  },
+  "rack": {
+   "clashes": 0,
+   "states": 7,
+   "contacts": 397
+  }
+ },
+ "gas": {
+  "carrier_l_min": 5.0,
+  "id_mm": 4.0,
+  "speed_m_s": 6.63,
+  "re": 1940
+ }
+}
