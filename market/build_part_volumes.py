@@ -27,7 +27,7 @@ TIME_CUT = 0.40
 COST_CUT = 0.20
 DAYS_PER_MONTH = 30.44
 
-# Thread 3 (DAL issue 572, PR 585), qualification/summary.csv at commit 0799ca6e (2026-12-17 21:51 UTC):
+# Thread 3 (DAL issue 572, PR 585), qualification/summary.csv at commit 32523ee8 (2026-12-17 22:01 UTC; same values as 0799ca6e):
 # total cost (sum of all test rows) and calendar days (critical path), low and high, per part.
 THREAD3 = {
     "P1-injector": (760870, 4212400, 227, 641),

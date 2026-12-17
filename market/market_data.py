@@ -118,8 +118,8 @@ SOURCES = {
     "thread3_qual": dict(
         title="How each part gets qualified: tests, specimen counts, standards, cost and time (DAL issue 572, PR 585), qualification/summary.csv",
         org="vertical-cloud-lab/digital-alloy-lab, thread 3 of issue 568", date="2026-12-17",
-        url="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-572-20261217-2132/qualification/summary.csv",
-        used_for="per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot at commit 0799ca6e"),
+        url="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/32523ee8/qualification/summary.csv",
+        used_for="per-part conventional qualification cost (sum of test rows) and calendar time (critical path), low and high; snapshot at commit 32523ee8 (values unchanged since 0799ca6e)"),
     "laureijs2017": dict(
         title="Metal additive manufacturing: cost competitive beyond low volumes (J. Manuf. Sci. Eng. 139:081010)",
         org="Carnegie Mellon University", date="2017",
@@ -139,7 +139,7 @@ SOURCES = {
         title="Techno-economic analysis of light isotope-enriched elements for lightweighting applications (arXiv 2605.24474)",
         org="arXiv preprint", date="2026",
         url="https://arxiv.org/pdf/2605.24474",
-        used_for="checked and set aside: its airliner weight value (about $235 per kg per year, $13,200 per kg over 30 years) implies about 7,400 flight hours a year at the FAA factor it quotes (0.0061 gal/h per lb at $2.35/gal = $0.0316/h per kg); P4 uses Laureijs 2017 instead"),
+        used_for="checked and set aside: its rate of about $235 per kg per year implies about 7,400 flight hours a year at the FAA factor it quotes (0.0061 gal/h per lb at $2.35/gal = $0.0316/h per kg), and its $13,200 per kg over 30 years, discounted, does not follow from that rate; P4 uses Laureijs 2017 instead"),
 }
 
 NONAERO = [

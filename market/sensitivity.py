@@ -105,7 +105,10 @@ def update_readme(csv_path, t_cross):
                      + " / ".join(money(float(r[f'faster_qual_value_p{q}'])) for q in (10, 50, 90)) + " | "
                      + f"{float(r['share_ranked_first']):.1%} | {names[r['biggest_driver']]} |")
     lines.append("")
-    lines.append(f"With every other input at its mid value, P5 overtakes P3 once P5's qualification time passes {t_cross:.0f} months.")
+    r5 = rows[next(k for k in rows if k.startswith("P5"))]
+    lo, hi = float(r5["qual_time_months_low"]), float(r5["qual_time_months_high"])
+    lines.append(f"With every other input at its mid value, P5 ranks above P3 whenever P5's qualification time is above {t_cross:.0f} months"
+                 f" (thread 3's range for P5 is {lo:.0f}-{hi:.0f} months).")
     text = readme.read_text()
     start, end = "<!-- sensitivity:start -->", "<!-- sensitivity:end -->"
     if start in text and end in text:
