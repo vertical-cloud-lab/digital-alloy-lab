@@ -51,8 +51,13 @@ def ports(g):
 MC.ports = ports
 
 
-def les_files(meta_closed, out_patch, inlets, wall_re):
+def les_files(closed, out_patch, inlets, walls):
+    """WALE LES fields. Wall functions go on true walls only: the closed ports and the closed nozzle and collector
+    openings are 'patch' type (carved by createPatch), where OpenFOAM refuses a wall function (the first L1 run, job
+    16473263, stopped at t = 0 on exactly that), so they get nut = 0 and k zero-gradient instead."""
     allin = "|".join(inlets)
+    shut = "|".join(closed)
+    closed_nut = ('    "(%s)" { type calculated; value uniform 0; }\n' % shut) if shut else ""
     f = {}
     f["constant/turbulenceProperties"] = MC.hdr("dictionary", "turbulenceProperties") + """simulationType LES;
 LES
@@ -65,25 +70,35 @@ LES
     cubeRootVolCoeffs { deltaCoeff 1; }
 }
 """
-    f["0/nut"] = MC.hdr("volScalarField", "nut") + f"""dimensions [0 2 -1 0 0 0 0];
-internalField uniform 0;
-boundaryField
-{{
-    "({allin})" {{ type calculated; value uniform 0; }}
-    {out_patch} {{ type calculated; value uniform 0; }}
-    "({wall_re})" {{ type nutUSpaldingWallFunction; value uniform 0; }}
-}}
-"""
-    f["0/k"] = MC.hdr("volScalarField", "k") + f"""dimensions [0 2 -2 0 0 0 0];
-internalField uniform 0;
-boundaryField
-{{
-    "({allin})" {{ type fixedValue; value uniform 0; }}
-    {out_patch} {{ type inletOutlet; inletValue uniform 0; value uniform 0; }}
-    "({wall_re})" {{ type zeroGradient; }}
-}}
-"""
+    f["0/nut"] = (MC.hdr("volScalarField", "nut") + "dimensions [0 2 -1 0 0 0 0];\ninternalField uniform 0;\nboundaryField\n{\n"
+                  + '    "(%s)" { type calculated; value uniform 0; }\n' % allin
+                  + "    %s { type calculated; value uniform 0; }\n" % out_patch
+                  + '    "(%s)" { type nutUSpaldingWallFunction; value uniform 0; }\n' % walls
+                  + closed_nut + "}\n")
+    f["0/k"] = (MC.hdr("volScalarField", "k") + "dimensions [0 2 -2 0 0 0 0];\ninternalField uniform 0;\nboundaryField\n{\n"
+                + '    "(%s)" { type fixedValue; value uniform 0; }\n' % allin
+                + "    %s { type inletOutlet; inletValue uniform 0; value uniform 0; }\n" % out_patch
+                + '    "(%s)" { type zeroGradient; }\n' % (walls + ("|" + shut if shut else ""))
+                + "}\n")
     return f
+
+
+def constraint_types(case):
+    """Put OpenFOAM's constraint-type defaults (processor, empty, symmetry ...) at the top of every boundaryField in 0/,
+    so the 0 fields can be copied straight into processor*/0 after a parallel mesh (no reconstructParMesh and second
+    decomposePar: the second decomposePar is where the first L2 and L3 jobs died, unable to create processorN/0)."""
+    inc = '    #includeEtc "caseDicts/setConstraintTypes"\n'
+    for fp in sorted((case / "0").glob("*")):
+        t = fp.read_text()
+        if "setConstraintTypes" in t:
+            continue
+        if "boundaryField\n{\n" in t:
+            t = t.replace("boundaryField\n{\n", "boundaryField\n{\n" + inc, 1)
+        elif "boundaryField {" in t:
+            t = t.replace("boundaryField {", "boundaryField {\n" + inc, 1)
+        else:
+            raise SystemExit(f"{fp}: no boundaryField")
+        fp.write_text(t)
 
 
 def main():
@@ -97,6 +112,7 @@ def main():
     ap.add_argument("--t-end", type=float, default=600.0)
     ap.add_argument("--t-write", type=float, default=30.0)
     ap.add_argument("--max-co", type=float, default=0.9)
+    ap.add_argument("--n-outer", type=int, default=2, help="PIMPLE outer correctors (3 for Courant numbers above 1)")
     ap.add_argument("--np", type=int, default=64)
     ap.add_argument("--laminar", action="store_true", help="laminar instead of WALE (for a model check)")
     a = ap.parse_args()
@@ -119,20 +135,18 @@ def main():
     meta = json.loads((out / "case_meta.json").read_text())
     ins, vent = list(meta["inlets"]), meta["outlet"]
     closed = meta["closed"]
-    wall_re = MC.WALLS[2:-2] + ("|" + "|".join(closed) if closed else "")
+    walls = MC.WALLS[2:-2]
     if not a.laminar:
-        for k, v in les_files(closed, vent, ins, wall_re).items():
+        for k, v in les_files(closed, vent, ins, walls).items():
             (out / k).write_text(v)
-        at = out / "0/alphat"
-        at.write_text(MC.hdr("volScalarField", "alphat") + f"""dimensions [1 -1 -1 0 0 0 0];
-internalField uniform 0;
-boundaryField
-{{
-    "({'|'.join(ins)})" {{ type calculated; value uniform 0; }}
-    {vent} {{ type calculated; value uniform 0; }}
-    "({wall_re})" {{ type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }}
-}}
-""")
+        shut = "|".join(closed)
+        (out / "0/alphat").write_text(
+            MC.hdr("volScalarField", "alphat") + "dimensions [1 -1 -1 0 0 0 0];\ninternalField uniform 0;\nboundaryField\n{\n"
+            + '    "(%s)" { type calculated; value uniform 0; }\n' % "|".join(ins)
+            + "    %s { type calculated; value uniform 0; }\n" % vent
+            + '    "(%s)" { type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }\n' % walls
+            + (('    "(%s)" { type calculated; value uniform 0; }\n' % shut) if shut else "") + "}\n")
+    constraint_types(out)
     # schemes: second order in time, LUST for momentum (LES); species stay bounded (limitedLinear01)
     fs = out / "system/fvSchemes"
     s = fs.read_text().replace("ddtSchemes { default Euler; }", "ddtSchemes { default CrankNicolson 0.9; }")
@@ -140,7 +154,7 @@ boundaryField
     s = s.replace("default none;", "default none;\n    div(phi,k) Gauss limitedLinear 1;")
     fs.write_text(s)
     fv = out / "system/fvSolution"
-    s = fv.read_text().replace("nOuterCorrectors 2;", "nOuterCorrectors 2;\n    nCorrectors 3;").replace("    nCorrectors 2;\n", "")
+    s = fv.read_text().replace("    nCorrectors 2;\n", "").replace("nOuterCorrectors 2;", f"nOuterCorrectors {a.n_outer};\n    nCorrectors 3;")
     fv.write_text(s)
     # control: Courant 0.9, dt cap 0.05 s, probes in the door layer and the corners, checkpoints every t_write
     x0, x1, y0, y1, z0, z1 = g["enclosure"]
@@ -161,7 +175,7 @@ boundaryField
     cd.write_text(s)
     (out / "system/decomposeParDict").write_text(MC.hdr("dictionary", "decomposeParDict") + f"numberOfSubdomains {a.np};\nmethod scotch;\n")
     meta.update(hifi=dict(res=a.res, background_h_mm=[8 * MC.RES[a.res], 12 * MC.RES[a.res], 4 * MC.RES[a.res]],
-                          turbulence="laminar" if a.laminar else "LES WALE", max_co=a.max_co, t_end_s=a.t_end, np=a.np,
+                          turbulence="laminar" if a.laminar else "LES WALE", max_co=a.max_co, n_outer=a.n_outer, t_end_s=a.t_end, np=a.np,
                           vent=a.vent, lpm=a.lpm, probes=pts, issue=503))
     (out / "case_meta.json").write_text(json.dumps(meta, indent=1, default=float))
     print(f"hifi: {out.name}: {a.res} LES={not a.laminar} vent={a.vent} {a.lpm} L/min np={a.np}")
