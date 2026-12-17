@@ -221,6 +221,30 @@ def main():
                                    start_high=round(s["start_high"]), end_high=round(s["end_high"]),
                                    critical_low=r["row_id"] in crit_lo, critical_high=r["row_id"] in crit_hi))
         gantt(p, pr, sched, set(crit_hi), totals)
+    gate_rows = []
+    gate_desc = {
+        "G1": "feedstock accepted",
+        "G2": "process locked (machine and parameters and heat treatment)",
+        "G3": "design values in hand",
+        "G4": "part qualified (qualification-unit tests passed)",
+        "G5": "approved for flight or service",
+    }
+    for p in parts:
+        pr = [r for r in rows if r["part_id"] == p]
+        for g in sorted(gate_desc):
+            members = [r for r in pr if r["gate"] <= g]
+            gate_rows.append(dict(
+                part_id=p, gate=g, description=gate_desc[g],
+                rows=";".join(r["row_id"] for r in pr if r["gate"] == g),
+                day_low=round(max(sched[r["row_id"]]["end_low"] for r in members)),
+                day_high=round(max(sched[r["row_id"]]["end_high"] for r in members)),
+                cost_to_gate_low=round(sum(r["cost_low_usd"] for r in members)),
+                cost_to_gate_high=round(sum(r["cost_high_usd"] for r in members)),
+            ))
+    with open(HERE / "gates.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(gate_rows[0]))
+        w.writeheader()
+        w.writerows(gate_rows)
     with open(HERE / "schedule.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(sched_rows[0]))
         w.writeheader()
