@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15 20:17 UTC",
+ "made": "2026-12-17 03:58 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -7832,8 +7832,8 @@
    "qty": 1,
    "route": "CNC mill",
    "state": "S2",
-   "stock": "1/2 in. 6061 plate faced to 26.6, 126 x 126",
-   "stock_pn": "McMaster 89155K135 (1/2 x 12 x 24 in.)",
+   "stock": "1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to 26.6",
+   "stock_pn": "1-1/4 in. 6061-T651 plate, 6 x 6 in. or larger (PN not read)",
    "blank": {
     "type": "box",
     "box": [
@@ -7841,8 +7841,8 @@
      63,
      -63,
      63,
-     0.0,
-     12.7
+     -2.5649999999999995,
+     29.185000000000002
     ]
    },
    "seal": false,
@@ -7911,7 +7911,7 @@
      "n": 4,
      "kind": "clear",
      "size": "M4",
-     "callout": "4.5 M4 clearance through - M4 x 25 into MK-02c",
+     "callout": "4.5 M4 clearance through - M4 x 40 SHCS with a 2.5 mm spacer under the head, up through the base and this cover into MK-02c: 5.3 mm of thread in its 6.0",
      "axis": "-z",
      "pts": [
       [
@@ -7940,6 +7940,19 @@
    "setups": [
     {
      "name": "MK-02e_A",
+     "up": "-Z",
+     "face": [
+      2,
+      0.0
+     ],
+     "outline": null,
+     "label": "bottom up: face the bottom (the base's seat)",
+     "hold": "vise on the blank's edges, on parallels",
+     "stock_note": "",
+     "repeat": 1
+    },
+    {
+     "name": "MK-02e_B",
      "up": "+Z",
      "face": [
       2,
@@ -7949,28 +7962,29 @@
       2,
       -0.3
      ],
-     "label": "top up: face, opening, holes, outline",
-     "hold": "screwed to a sacrificial plate through holes A",
+     "label": "top up: face to 26.6, opening, holes, outline",
+     "hold": "toe clamps on the blank's corners, then screwed to a sacrificial plate through holes A",
      "stock_note": "",
      "repeat": 1
     }
    ],
    "lathe": [],
    "manual": [],
-   "tol": [],
-   "notes": [
-    "NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], #350: Saginaw's STEP), so the cover reaching the clamp ring is 26.6 tall: more than the 1/2 in. plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, or a shorter cover with a spacer, need a decision; the program and the hours are still for the 10.9 mm cover"
+   "tol": [
+    "height 26.62 +-0.10; top and bottom parallel within 0.05 (the slide's height under the clamp ring)"
    ],
+   "notes": [],
    "changes": [
     "FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the cover is 26.6 tall; \u00d8120 and \u00d892 as the base",
-    "#348: 0.1 taller (26.6), as the base's top drops 0.1 with the 1.0 mm slide's pocket"
+    "#348: 0.1 taller, as the base's top drops 0.1 with the 1.0 mm slide's pocket",
+    "issue 486 (settled): 26.6 tall, the model's height (ft_model puts the box's roof on the door's inner face since #350, so the clamp ring is 15.7 mm higher than when the cover was 10.9). From 1-1/4 in. plate faced both sides (two setups; it is no longer a 1/2 in. flat plate). The 4 x M4 become M4 x 40 SHCS with a 2.5 mm spacer under each head (were M4 x 25, which reach only with the 10.9 cover): 5.3 mm of thread in MK-02c's 6.0"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
    "n_holes": 4,
-   "start_volume_cm3": 201.63
+   "start_volume_cm3": 504.06
   },
   {
    "pid": "MK-02g",
@@ -14073,12 +14087,12 @@
   {
    "pid": "MK-02j",
    "mk": "MK-02",
-   "name": "Cover-slide holder cover \u00d870 (cube, 26.7 tall)",
+   "name": "Cover-slide holder cover \u00d870 (cube, 10.9 tall)",
    "material": "6061-T651",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1V",
-   "stock": "1/2 in. 6061 plate faced to 26.7, 76 x 76",
+   "stock": "1/2 in. 6061 plate faced to 10.9, 76 x 76",
    "stock_pn": "1/2 in. 6061 plate (PN not read)",
    "blank": {
     "type": "box",
@@ -14099,9 +14113,9 @@
     -35.0,
     35.0,
     0.0,
-    26.72
+    10.9
    ],
-   "volume_cm3": 60.93,
+   "volume_cm3": 24.85,
    "features": [
     {
      "kind": "bore",
@@ -14113,7 +14127,7 @@
       0,
       0
      ],
-     "z_top": 26.72,
+     "z_top": 10.9,
      "z_bot": 0,
      "finish": null
     },
@@ -14127,17 +14141,17 @@
       [
        1.83697019872103e-15,
        30.0,
-       26.72
+       10.9
       ],
       [
        -30.0,
        3.67394039744206e-15,
-       26.72
+       10.9
       ],
       [
        -5.510910596163089e-15,
        -30.0,
-       26.72
+       10.9
       ]
      ],
      "depth": 0.0,
@@ -14158,17 +14172,17 @@
       [
        0.0,
        30.0,
-       26.72
+       10.9
       ],
       [
        -30.0,
        0.0,
-       26.72
+       10.9
       ],
       [
        -0.0,
        -30.0,
-       26.72
+       10.9
       ]
      ]
     }
@@ -14179,7 +14193,7 @@
      "up": "+Z",
      "face": [
       2,
-      26.72
+      10.9
      ],
      "outline": [
       2,
@@ -14194,13 +14208,12 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [
-    "NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now puts on the door's inner face (#350: Saginaw's STEP), so it is 26.7 tall: more than the 1/2 in. plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm cover"
-   ],
+   "notes": [],
    "changes": [
-    "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 26.7 tall (v1 4.4); opening 44",
+    "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 10.9 tall (v1 4.4); opening 44",
     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is made 2.1 mm shorter so round 3's 11.0 cover fits",
-    "FT-1T3: the cube's alone (FT-1V); the box's holder is the \u00d8120 one for the \u00d8101.6 slide (MK-02d/e)"
+    "FT-1T3: the cube's alone (FT-1V); the box's holder is the \u00d8120 one for the \u00d8101.6 slide (MK-02d/e)",
+    "issue 486 (settled): 10.9 tall, from the cube's drop tube MK-02f (its bottom at ft_model's cs_top less 2.1 mm), not the box's roof, which #350 moved up and made this cover read 26.7"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -17871,7 +17884,7 @@
     0.0,
     12.0
    ],
-   "volume_cm3": 400.7,
+   "volume_cm3": 359.35,
    "features": [
     {
      "kind": "drill",
@@ -18010,27 +18023,7 @@
      "pts": [
       [
        -84.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -84.15,
-       -15.0,
-       12.0
-      ],
-      [
-       -84.15,
        22.0,
-       12.0
-      ],
-      [
-       -109.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -109.15,
-       -15.0,
        12.0
       ],
       [
@@ -18054,27 +18047,7 @@
      "pts": [
       [
        -84.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -84.15,
-       -15.0,
-       12.0
-      ],
-      [
-       -84.15,
        22.0,
-       12.0
-      ],
-      [
-       -109.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -109.15,
-       -15.0,
        12.0
       ],
       [
@@ -18084,6 +18057,120 @@
       ]
      ],
      "hole_d": 5.5
+    },
+    {
+     "kind": "drill",
+     "hid": "D",
+     "axis": "-z",
+     "d": 4.5,
+     "tool": 29,
+     "pts": [
+      [
+       -84.15,
+       -101.6,
+       12.0
+      ],
+      [
+       -109.15,
+       -101.6,
+       12.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "M4",
+     "hole_kind": "cbore"
+    },
+    {
+     "kind": "cbore",
+     "hid": "D",
+     "axis": "-z",
+     "d": 8.0,
+     "depth": 4.5,
+     "tool": 4,
+     "pts": [
+      [
+       -84.15,
+       -101.6,
+       12.0
+      ],
+      [
+       -109.15,
+       -101.6,
+       12.0
+      ]
+     ],
+     "hole_d": 4.5
+    },
+    {
+     "kind": "drill",
+     "hid": "E",
+     "axis": "-z",
+     "d": 4.5,
+     "tool": 29,
+     "pts": [
+      [
+       -84.15,
+       -16.0,
+       12.0
+      ],
+      [
+       -109.15,
+       -16.0,
+       12.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "M4",
+     "hole_kind": "clear"
+    },
+    {
+     "kind": "custom_gcode",
+     "name": "c'bores 8.0 x 4.5 at holes E, open to the POWER IN slot (helix)",
+     "axis": "-z",
+     "tool": 4,
+     "late": true,
+     "gcode": [
+      "G0 Z17.000",
+      "G0 X-81.838 Y-16.000",
+      "G0 Z13.000",
+      "G1 Z12.100 F164.6",
+      "G3 X-81.838 Y-16.000 Z11.600 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z11.100 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z10.600 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z10.100 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z9.600 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z9.100 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z8.600 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z8.100 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z7.600 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 Z7.500 I-2.312 J0.000 F164.6",
+      "G3 X-81.838 Y-16.000 I-2.312 J0.000 F329.2",
+      "G1 X-81.738 Y-16.000 F329.2",
+      "G3 X-81.738 Y-16.000 I-2.413 J0.000 F329.2",
+      "G1 X-82.238 Y-16.000 F329.2",
+      "G0 Z17.000",
+      "G0 Z17.000",
+      "G0 X-106.838 Y-16.000",
+      "G0 Z13.000",
+      "G1 Z12.100 F164.6",
+      "G3 X-106.838 Y-16.000 Z11.600 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z11.100 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z10.600 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z10.100 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z9.600 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z9.100 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z8.600 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z8.100 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z7.600 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 Z7.500 I-2.312 J0.000 F164.6",
+      "G3 X-106.838 Y-16.000 I-2.312 J0.000 F329.2",
+      "G1 X-106.738 Y-16.000 F329.2",
+      "G3 X-106.738 Y-16.000 I-2.413 J0.000 F329.2",
+      "G1 X-107.238 Y-16.000 F329.2",
+      "G0 Z17.000"
+     ]
     }
    ],
    "holes": [
@@ -18149,40 +18236,60 @@
     },
     {
      "id": "C",
-     "n": 6,
+     "n": 2,
      "kind": "cbore",
      "size": "M5",
-     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - M5 x 20 into the gussets' top edges (MK-09e at y 22.0, MK-09g at y -100.6, -15.0: the same two holes, 15 and 40 out from the flange plate)",
+     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - M5 x 20 into the full gusset's top edge (MK-09e at y 22.0), 15 and 40 out from the flange plate",
      "axis": "-z",
      "pts": [
       [
        -84.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -84.15,
-       -15.0,
-       12.0
-      ],
-      [
-       -84.15,
        22.0,
        12.0
       ],
       [
        -109.15,
-       -100.6,
-       12.0
-      ],
-      [
-       -109.15,
-       -15.0,
-       12.0
-      ],
-      [
-       -109.15,
        22.0,
+       12.0
+      ]
+     ]
+    },
+    {
+     "id": "D",
+     "n": 2,
+     "kind": "cbore",
+     "size": "M4",
+     "callout": "4.5 through, c'bore 8.0 x 4.5 (M4 SHCS) - M4 x 16 into the trapezoid gusset's top edge (MK-09g at y -100.6), 1.0 mm to -y of its mid-plane (issue 486)",
+     "axis": "-z",
+     "pts": [
+      [
+       -84.15,
+       -101.6,
+       12.0
+      ],
+      [
+       -109.15,
+       -101.6,
+       12.0
+      ]
+     ]
+    },
+    {
+     "id": "E",
+     "n": 2,
+     "kind": "clear",
+     "size": "M4",
+     "callout": "4.5 M4 clearance through - M4 x 16 into the trapezoid gusset's top edge (MK-09g at y -15.0), 1.0 mm to -y of its mid-plane; c'bore 8.0 x 4.5, open 0.9 mm into the POWER IN slot's wall (issue 486)",
+     "axis": "-z",
+     "pts": [
+      [
+       -84.15,
+       -16.0,
+       12.0
+      ],
+      [
+       -109.15,
+       -16.0,
        12.0
       ]
      ]
@@ -18222,10 +18329,12 @@
    "lathe": [],
    "manual": [],
    "tol": [],
-   "notes": [],
+   "notes": [
+    "issue 486: POWER IN slot x -143.2 to the +x edge, y -12.88 to 12.12 (25 wide, a 9 mm bridge at the -x edge); notch for MK-22b x to -136.05, y -103.38 to -16.38 (its 84 mm flange + 1.5 a side); inside corners R6.50 (1/2 in. cutter)"
+   ],
    "changes": [
     "new in v2 (g2/g3 frame, ft_model): a 95 x 359 x 12 flange on both beams' tops, bolted to the flange plate's top edge and the three gussets",
-    "not here (the model's #348 cuts, MK-09 being #350's): the slot over the head's POWER IN plug (y -12.9 to 12.1 since #364, 1 mm wider on +y) and the notch at the -x edge round MK-22b's flange. The slot would break into the counterbores of holes C at y -15 (their edge at y -10.3)",
+    "issue 486: drawn here at last, as ft_model cuts them: the slot over the head's POWER IN plug (y -12.9 to 12.1, 9 mm bridge at the -x edge, open at +x) and the notch at the -x edge round MK-22b's flange (x to -136.1, y -103.4 to -16.4). The slot passes over the gusset at y -15, so the trapezoids' screws (holes D and E) are M4 1.0 mm off their mid-planes (were M5 on them, holes C, whose c'bores the slot cut through); the slot's wall still opens holes E's c'bores 0.9 mm, so they are a hand-written helix",
     "#364 (resume): 83 deep (was 60), so the POWER IN slot's 9 mm bridge sits 30.6 mm past the +-15 V plug (it had 7.6). At 60, MK-22b's flange stopped 8.4 mm short of the -x edge; at 83 it reaches about 14.6 mm in, so this piece needs the model's notch (MK-22b's footprint plus 1.5 mm) and the slot before it is made. The Xometry quote of issue 367 priced the 60 mm piece"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -18441,7 +18550,7 @@
     76.8,
     100.0
    ],
-   "volume_cm3": 8.44,
+   "volume_cm3": 8.57,
    "features": [
     {
      "kind": "drill",
@@ -18465,23 +18574,23 @@
      "kind": "drill",
      "hid": "B",
      "axis": "-z",
-     "d": 4.2,
-     "tool": 28,
+     "d": 3.3,
+     "tool": 26,
      "pts": [
       [
        -15.0,
-       0.0,
+       -1.0,
        100.0
       ],
       [
        -40.0,
-       0.0,
+       -1.0,
        100.0
       ]
      ],
      "depth": 12.0,
      "through": false,
-     "size": "M5",
+     "size": "M4",
      "hole_kind": "tap"
     }
    ],
@@ -18505,18 +18614,18 @@
      "id": "B",
      "n": 2,
      "kind": "tap",
-     "size": "M5",
-     "callout": "M5 x 10 deep thread, tap drill 4.20 x 12.0 - from the top flange; 8 mm edge: tap straight",
+     "size": "M4",
+     "callout": "M4 x 10 deep thread, tap drill 3.30 x 12.0 - from the top flange (MK-09d holes D), 1.0 mm to -y of the mid-plane: wall 1.3 mm to the tap drill, 1.0 to the thread; tap straight",
      "axis": "-z",
      "pts": [
       [
        -15.0,
-       0.0,
+       -1.0,
        100.0
       ],
       [
        -40.0,
-       0.0,
+       -1.0,
        100.0
       ]
      ]
@@ -18554,7 +18663,7 @@
      "up": "+Z",
      "face": null,
      "outline": null,
-     "label": "top edge up (vise): 2 x M5",
+     "label": "top edge up (vise): 2 x M4, 1.0 mm off the mid-plane",
      "hold": "vise",
      "stock_note": "",
      "repeat": 1
@@ -18566,6 +18675,7 @@
    "notes": [],
    "changes": [
     "new in v2 (g2/g3 frame): 55 x 100 triangles, 8 mm in ft_model, 5/16 in. (7.94) plate here; bolted to the flange plate and the top flange (the model fuses them)",
+    "issue 486: the top edge's two screws are M4, 1.0 mm to -y of the mid-plane (MK-09d's holes D): MK-09d's POWER IN slot passes 2.1 mm inside the gusset at y -15, where an M5 on the mid-plane has no room",
     "#364 (new piece): ft_model's gussets at y -100.6 and -15 stop 2 mm above the input stack's input plate (they crossed its rail, input plate and turret), so the triangle's lower 76.8 mm is cut off: a trapezoid with a 23.2 mm plate edge and a 42.2 mm lower edge. One plate-edge screw at z 82 (MK-09a's holes C follow); MK-09's FEA to re-run"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -21423,7 +21533,7 @@
      "kind": "pocket",
      "name": "lead pocket 16 x 28 x 12, open to -y",
      "axis": "+y",
-     "tool": 3,
+     "tool": 10,
      "probe": [
       0,
       8.0,
@@ -21680,7 +21790,8 @@
    "changes": [
     "v2: the rod clamp becomes the rod-end block (ft_model): 64 x 40 x 40, a lead pocket open to -y for the potted plug's pigtail, 4 x M6 into the stage's platform (read from Zaber's STEP), a flat AE face",
     "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand",
-    "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)"
+    "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)",
+    "issue 486: the lead pocket is cut with T10, a 1/4 in. end mill with 1-1/4 in. (31.75) flutes: it is 28 mm deep from the -y face, past T3's 1 in. flutes"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,

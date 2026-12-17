@@ -686,8 +686,11 @@ def mk02_holder():
     pcb.changes += ["the model's one-piece holder had a 1.2 mm undercut slot; split at the slide plane into a base "
                     "with an open 2.5D pocket and a plain cover, held by the same 3 x M4 screws",
                     "v2: opening 40 -> %.0f (ft_model cs_id); OD 70 and the pocket as v1" % P["cs_id"]]
-    zs = P["cs_z"]                                         # slide's lower face above the bed (box)
-    hc = round((L_BOX["roof_in"] - 6.0) - (zs + 1.1), 2)    # from the base's top to the clamp ring (ft_model cs_top)
+    zs = P["cs_z"]                                         # slide's lower face above the bed
+    # issue 486: the cube's cover reaches the drop tube MK-02f, whose bottom is ft_model's cs_top (zs + 10) less the
+    # 2.1 mm mk02_drop() shortens it by, so the cover is (zs + 12.1) - (the base's top, zs + 1.2) = 10.9 tall. It was
+    # taken from the box's roof (L_BOX), which #350 moved up, and read 26.7
+    hc = round((zs + 10.0 + 2.1) - (zs + 1.2), 2)
     pcc = Piece("MK-02j", "MK-02", "Cover-slide holder cover Ø70 (cube, %.1f tall)" % hc, material="6061-T651", qty=1,
                 route="CNC mill", state="FT-1V", stock="1/2 in. 6061 plate faced to %.1f, 76 x 76" % hc,
                 stock_pn="1/2 in. 6061 plate (PN not read)",
@@ -702,12 +705,8 @@ def mk02_holder():
                     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is "
                     "made 2.1 mm shorter so round 3's 11.0 cover fits",
                     "FT-1T3: the cube's alone (FT-1V); the box's holder is the Ø120 one for the Ø101.6 slide (MK-02d/e)"]
-    if hc > 12.7 - 0.3:
-        pcc.notes += ["NOT RESOLVED (#363): this cover's height is taken from the box's roof (L_BOX), which ft_model now "
-                      "puts on the door's inner face (#350: Saginaw's STEP), so it is %.1f tall: more than the 1/2 in. "
-                      "plate here, and the M4 x 20 no longer reach MK-02f. Whether the cube's cover (under the drop "
-                      "tube) should change at all needs a decision; the program and the hours are still for the 11.0 mm "
-                      "cover" % hc]
+    pcc.changes += ["issue 486 (settled): %.1f tall, from the cube's drop tube MK-02f (its bottom at ft_model's cs_top "
+                    "less 2.1 mm), not the box's roof, which #350 moved up and made this cover read 26.7" % hc]
     return [pcb, pcc]
 
 
@@ -853,24 +852,38 @@ def mk02_box():
                     "P140040; parts.csv L8b), not the 1.1 drawn before (1.3 and 5.7)" % (pd, hb)]
     out.append(pcb)
     hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + pd), 2)    # from the base's top
+    # issue 486 (settled): the cover is the model's height, 26.6, from 1-1/4 in. plate faced both sides. The holder
+    # hangs from the clamp ring MK-02c, which ft_model puts under the door's inner face since #350, and the slide
+    # stays at cs_z; a shorter cover would move the slide or need a spacer. Screws: M4 x 40 SHCS with a 2.5 mm spacer
+    # (or three M4 washers) under each head, up through the base (5.6) and the cover (26.6): 40 - 32.2 - 2.5 = 5.3 mm
+    # in MK-02c's 6.0 mm thread, 0.7 short of the door (ISO 4762's +-0.5 on the length leaves 0.2)
+    m4_len, m4_sp = 40.0, 2.5
+    m4_eng = m4_len - (hb + hc) - m4_sp
+    blank_t = mm(1.25)
     pcc = Piece("MK-02e", "MK-02", "Cover-slide holder cover Ø120 (box, %.1f tall)" % hc, material="6061-T651", qty=1,
-                route="CNC mill", state="S2", stock="1/2 in. 6061 plate faced to %.1f, 126 x 126" % hc,
-                stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, 0.0, 12.7),
+                route="CNC mill", state="S2", stock="1-1/4 in. 6061-T651 plate (31.75), 126 x 126, faced both sides to "
+                                                  "%.1f" % hc,
+                stock_pn="1-1/4 in. 6061-T651 plate, 6 x 6 in. or larger (PN not read)",
+                blank=blank_box(-63, 63, -63, 63, -(blank_t - hc) / 2, hc + (blank_t - hc) / 2),
                 pos="part z 0 = the base's top (stacks on the base)")
     pcc.solid = cyl(ho, 0, hc)
     pcc.bore("opening %.0f" % (2 * cs_ri), cs_ri, 0, 0, hc, 0, tool=2)
-    pcc.hole("A", "clear", "M4", [(x, y, hc) for x, y in hp], through=True, note="M4 x 25 into MK-02c")
-    pcc.setup("+Z", face=(2, hc), outline=(2, -0.3), label="top up: face, opening, holes, outline",
-              hold="screwed to a sacrificial plate through holes A")
+    pcc.hole("A", "clear", "M4", [(x, y, hc) for x, y in hp], through=True,
+             note="M4 x %.0f SHCS with a %.1f mm spacer under the head, up through the base and this cover into MK-02c: "
+                  "%.1f mm of thread in its 6.0" % (m4_len, m4_sp, m4_eng))
+    pcc.setup("-Z", face=(2, 0.0), label="bottom up: face the bottom (the base's seat)",
+              hold="vise on the blank's edges, on parallels")
+    pcc.setup("+Z", face=(2, hc), outline=(2, -0.3), label="top up: face to %.1f, opening, holes, outline" % hc,
+              hold="toe clamps on the blank's corners, then screwed to a sacrificial plate through holes A")
+    pcc.tol += ["height %.2f +-0.10; top and bottom parallel within 0.05 (the slide's height under the clamp ring)" % hc]
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
-    pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
-    if hc > 12.7 - 0.3:
-        pcc.notes += ["NOT RESOLVED (#363): ft_model now puts the box's roof on the door's inner face (L['roof_in'], "
-                      "#350: Saginaw's STEP), so the cover reaching the clamp ring is %.1f tall: more than the 1/2 in. "
-                      "plate here, and the M4 x 25 no longer reach MK-02c. Thicker stock (1-1/4 in.) and longer screws, "
-                      "or a shorter cover with a spacer, need a decision; the program and the hours are still for the "
-                      "10.9 mm cover" % hc]
+    pcc.changes += ["#348: 0.1 taller, as the base's top drops 0.1 with the 1.0 mm slide's pocket",
+                    "issue 486 (settled): %.1f tall, the model's height (ft_model puts the box's roof on the door's "
+                    "inner face since #350, so the clamp ring is 15.7 mm higher than when the cover was 10.9). From "
+                    "1-1/4 in. plate faced both sides (two setups; it is no longer a 1/2 in. flat plate). The 4 x M4 "
+                    "become M4 x %.0f SHCS with a %.1f mm spacer under each head (were M4 x 25, which reach only with "
+                    "the 10.9 cover): %.1f mm of thread in MK-02c's 6.0" % (hc, m4_len, m4_sp, m4_eng)]
     out.append(pcc)
     return out
 
