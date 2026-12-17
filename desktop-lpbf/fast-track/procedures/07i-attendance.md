@@ -59,9 +59,10 @@ the purge to safe-to-open. No exceptions.
 | A UPS on the controls, so a power cut ends in a known state | `ftctl` can read one (PR 510, not merged); the UPS itself is not in parts.csv (*gap* 8.0084) |
 
 **D. Lone work.** Whether one trained person may run FT-1 alone in CB 154 is EHS's to say (question EHS-A1). This
-draft asks for a second person **in the room** for powder handling with the lid open, the HEPA change (always two
-people, [P-08a](08a-hepa-change.md)) and any service ([P-06b](06b-service.md)); and for someone who knows the operator
-is there for everything else.
+draft asks for a second person **in the room** for open powder at the machine (filling the hopper, the cup and the
+overflow, depowdering), the HEPA change (always two people, [P-08a](08a-hepa-change.md)) and any service that needs a
+lockout ([P-06b](06b-service.md) §4) (*estimate*; question EHS-P4 asks whether EHS requires it for powder); and for
+someone who knows the operator is there for everything else.
 
 ## 3. Record
 

@@ -50,7 +50,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
      No rated final drop is published for the element (*source*: the same section);
   2. **a count of builds**, which PR 517 leaves to this procedure: after 10 builds the first time (*estimate*), or
      sooner if parts show more porosity or the plume lingers on the camera. Weigh what comes out of the first
-     elements (§5 step 9) and set the count, or a mass, from that.
+     elements (§5 step 6) and set the count, or a mass, from that.
 
   A clean HEPA reads about 0.25 kPa (1 in. of water) (*source*: maintenance plan, weekly). G4's own drop at 86 L/min
   isn't published (an estimate of 0.9–2.3 mbar for its media, *source*: G4's note). The plan expects 2–12 changes a year
@@ -102,11 +102,17 @@ the taps between the housing and its valves, so the gauge reads the housing alon
 3. **Bond** the housing to the frame with the bonding cable before undoing anything (*source*: `safety.md` §7.3).
 4. **Undo the two unions** outside the valves, lift the housing with its valves off the cradle, and cap the open
    lines on the machine side. Keep it level; don't knock it.
-5. **Into the glovebox** through the antechamber, with the antechamber's cycles as usual.
-6. **In the glovebox:** open the housing, lift the element out, and lower it straight into the oil can. Wipe the
+5. **Into the glovebox** through the antechamber. If its cycles pull a vacuum, the closed housing then holds about
+   1 bar over its outside: check the housing's rating for that first, or flush the antechamber with argon instead
+   of evacuating it (*estimate*; the 5169K72 is sold as a vacuum intake filter, so its rating against pressure inside
+   is a *gap*).
+6. **In the glovebox:** open the housing and lift the element out. Weigh it, if a balance there takes it (the
+   0.001 g balance stops at 120 g, *source*: its BOM row), against its weight when new (step 7): the difference is
+   the condensate, which sets §2's count. Then lower it straight into the oil can. Wipe the
    housing's inside with the oil-wetted wipes; they go into the same can. Close the can's lid loosely at first
    (*estimate*: any gas the oil displaces can leave), and close it after 1 h (as P-07h §3).
-7. **Fit the new element,** close the housing, open its valves only once it is back on the machine.
+7. **Fit the new element,** weighed and logged first, close the housing, and open its valves only once it is back on
+   the machine.
 8. **Refit the housing,** remove the caps, make the unions, open the valves.
 9. **Label the can** (contents: aluminum condensate in mineral oil, HEPA element; date; build count; who) and take it to
    the waste place ([P-07h](07h-fines-waste.md) §4). Log it in the powder log ([`forms/powder-log.csv`](forms/powder-log.csv)).

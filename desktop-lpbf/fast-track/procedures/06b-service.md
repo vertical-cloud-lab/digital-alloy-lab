@@ -3,8 +3,8 @@
 > **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
 > Closes the service part of the every-step video's gap at 2:14:14 (beat 6.0011): "Not written yet: the SOP, the
 > service procedure and the training records". Posted with the SOP in the wall holder by the strip doors (parts.csv
-> S11). Reviewers: the LSO (§2, §3, §6; questions LSO-V1 to LSO-V3) and EHS (§4; questions EHS-V1 and EHS-V2) in
-> [`questions-ehs-lso.md`](questions-ehs-lso.md).
+> S11). Reviewers: the LSO (§2, §3, §6; questions LSO-V1 to LSO-V3) and EHS (§3, §4; questions EHS-V1, EHS-V2 and
+> EHS-A1) in [`questions-ehs-lso.md`](questions-ehs-lso.md).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked),
 *gap* (not settled anywhere yet).
@@ -40,16 +40,18 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 
 ## 3. Before any service
 
-1. **The machine is in SAFE TO OPEN or cold:** the plate and block under 60 °C (*estimate*, `config.py`
+1. **Two people** for any task that needs a lockout (§4): a second person in the room for the whole job
+   ([P-07i](07i-attendance.md) §2.D, *estimate*; lone work is question EHS-A1).
+2. **The machine is in SAFE TO OPEN or cold:** the plate and block under 60 °C (*estimate*, `config.py`
    `open_plate_C`), the box at air (percent-range O₂ ≥ 19.5 %, parts.csv G6). If a build stopped on a fault, vent it as
    in [P-06a](06a-operating-sop.md) §7 first.
-2. **Depowder and clean the box** before the work ([P-07e](07e-depowder.md)), so the work isn't done in powder: the hopper
+3. **Depowder and clean the box** before the work ([P-07e](07e-depowder.md)), so the work isn't done in powder: the hopper
    empty or capped, the overflow and cup emptied ([P-07c](07c-cup-overflow-refill.md)), the box wiped damp. The PPE
    for open powder until that is done ([P-07a](07a-hopper-fill.md) §2).
-3. **Key off and out,** in the pocket of the person doing the work.
-4. **Lock out what the task touches** (§4), tag it with your name and the date.
-5. **Post the NOTICE sign** at the strip doors.
-6. **Write the job in the service log** ([`forms/service-log.csv`](forms/service-log.csv)): the task, the lockout
+4. **Key off and out,** in the pocket of the person doing the work.
+5. **Lock out what the task touches** (§4), tag it with your name and the date.
+6. **Post the NOTICE sign** at the strip doors.
+7. **Write the job in the service log** ([`forms/service-log.csv`](forms/service-log.csv)): the task, the lockout
    points, who.
 
 ## 4. Lockout: what to isolate, by task

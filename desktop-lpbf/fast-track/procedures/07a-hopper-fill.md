@@ -26,8 +26,9 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 
 ## 2. People, PPE and kit
 
-- **Who:** a trained powder user ([P-06c](06c-training-records.md), level A or above). One person; a second person in
-  the room is recommended (*estimate*; lone work is question EHS-P4).
+- **Who:** a trained powder user ([P-06c](06c-training-records.md), level A or above), with a second person in the
+  room while the powder is open at the machine ([P-07i](07i-attendance.md) §2.D, *estimate*; whether EHS requires it
+  is question EHS-P4).
 - **PPE for any open powder** (parts.csv S13-S16; what EHS requires is open, questions EHS-P1 to EHS-P3):
   flame-resistant lab coat (S15), nitrile gloves (S16), safety goggles (no line in parts.csv yet:
   [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)), and the half-face respirator with P100 filters (S13, S14) for
