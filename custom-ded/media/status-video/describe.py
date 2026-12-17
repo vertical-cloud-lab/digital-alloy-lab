@@ -10,6 +10,7 @@ it at 5,000 characters; both are checked, with room for the "Requested in" line 
 from __future__ import annotations
 
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -153,8 +154,11 @@ def srt_cues(path):
         h, m, rest = t.split(":")
         return int(h) * 3600 + int(m) * 60 + float(rest.replace(",", "."))
     cues = []
-    for block in path.read_text().strip().split("\n\n"):
-        lines = block.strip().splitlines()
+    text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    for block in re.split(r"\n[ \t]*\n", text.strip()):
+        lines = [x.strip() for x in block.strip().splitlines()]
+        if len(lines) < 3:
+            continue
         a, b = lines[1].split(" --> ")
         cues.append((secs(a), secs(b), " ".join(lines[2:])))
     return cues
@@ -172,11 +176,16 @@ def write_transcript(tl):
                                                    else "") + ". The script with each scene's on-screen notes and "
           "sources is [`script.md`](script.md); the questions, with where each answer goes, are "
           "[`questions.md`](questions.md). Written by `describe.py`.", ""]
-    used, chapter = 0, None
-    for sc in tl["scenes"]:
-        a, b = sc["start"], sc["start"] + sc["seconds"]
-        mine = [c for c in cues if a - 0.05 <= c[0] < b]
-        used += len(mine)
+    # Each cue goes to the last scene starting at or before it (50 ms of slack for rounding), so no cue is used
+    # twice; and each must end inside its scene.
+    scenes = tl["scenes"]
+    owner = [max(i for i, sc in enumerate(scenes) if sc["start"] - 0.05 <= c[0]) for c in cues]
+    for c, i in zip(cues, owner):
+        assert c[1] <= scenes[i]["start"] + scenes[i]["seconds"] + 0.05, (c, scenes[i]["id"])
+    chapter = None
+    for k, sc in enumerate(scenes):
+        a = sc["start"]
+        mine = [c for c, i in zip(cues, owner) if i == k]
         if sc["chapter"] != chapter:
             chapter = sc["chapter"]
             md += [f"## {chapter}", ""]
@@ -185,7 +194,6 @@ def write_transcript(tl):
             at = f"[{at}](https://www.youtube.com/watch?v={vid}&t={int(a)}s)"
         head = sc["title"] if sc["title"][-1] in ".?!" else sc["title"] + "."
         md += [f"**{at} {head}** " + " ".join(c[2] for c in mine), ""]
-    assert used == len(cues), (used, len(cues))
     (HERE / "transcript.md").write_text("\n".join(md))
     print(f"wrote transcript.md ({len(cues)} cues in {len(tl['scenes'])} scenes)")
 
