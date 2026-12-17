@@ -104,6 +104,10 @@ chain or the interlocks passes through it, and it doesn't count in PR 500's perf
 | P2, host | IN4: a heartbeat from the host's control program (a USB GPIO adapter on the Pi, 3.3-5 V logic, **20 Hz or more**, so one missed beat can't drop P2), through a 470 Ω input and an EL357N | U51 74LVC1G123 retriggered by IN4's falling edges on A, with B tied to +3V3: R60 249 kΩ, C60 1 µF → **tw ≈ 250 ms**. IN4 idles high with no host, so the CLR edge at power-up can't fire it (with A grounded and IN4 on B, as first drawn, P2 read true for 250 ms after power-up with no host: `../sim/spice/`) | the host program is alive; a line stuck high or low drops P2 after ~250 ms |
 | P3, dwell | the gate itself (GATE_DRV = GATE_REQ AND ARM) | U52 74LVC1G123, B and CLR both on GATE_DRV: a window that opens on each rising edge and closes when the gate falls. R61 100 kΩ, C61 1 µF → **T_max ≈ 100 ms** (Ø40 bed; no good program holds the gate past 50.2 ms); JP2 adds C62 3.3 µF → **≈ 430 ms** (the T3 bars' contours run 293 ms) | the gate has been high for less than T_max without a break |
 
+- **P2 at power-up.** With no host, P2 stays false at power-up, and a RESET then leaves the gate off (simulated,
+  `../sim/spice/`). One case is left: a host whose line is already stuck on (IN4 low) when the board powers up
+  fires U51 once from WD_CLR's rising edge, so P2 reads true for about 250 ms. The host should hold its line off
+  until its program runs. A hung host can't stream a list either, so the firmware has nothing to gate.
 - **The latch.** U55 (74LVC1G11): PERMITS_OK = P1_OK AND P2_OK AND no dwell fault. PERMITS_OK drives both D and CLR of
   U56 (74LVC1G175), so the latch **clears the moment any permit drops** and **sets only on RESET while every permit
   holds**. RESET is SW2 on the board or a panel button on J9, debounced by R63/C64 and a Schmitt inverter (U53). At

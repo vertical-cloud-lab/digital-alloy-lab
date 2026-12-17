@@ -220,7 +220,8 @@ def plot_eye(res, cases):
             ax.set_title(lab, fontsize=st["label"], color=C.INK, loc="left")
             ax.text(-235, 0.55 * r['min_level_V'], f"eye {r['setup_ns'] + r['hold_ns']:.0f} ns\n"
                                 f"±{r['min_level_V']:.2f} V",
-                    fontsize=st["note"], color=C.INK2, va="center", ha="left")
+                    fontsize=st["note"], color=C.INK2, va="center", ha="left",
+                    bbox=dict(fc=C.SURFACE, ec="none", pad=2), zorder=5)
         axes[0].set_ylabel("data at the head, differential (V)")
         fig.supxlabel("time from the clock's sampling (falling) edge, ns", fontsize=st["label"], color=C.INK2)
         C.title(fig, st, "XY2-100 data eye at the hurrySCAN 25 (simulated, ngspice)",

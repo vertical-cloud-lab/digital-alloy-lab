@@ -1,10 +1,10 @@
 """Run every scan-controller ngspice simulation (issue 551) and regenerate out/*.json and img/.
 
-    python3 run_all.py            # all five, about 10 minutes on one core
+    python3 run_all.py            # all six, then summary.py; about 10 minutes
     python3 run_all.py gate rs422 # a subset, by module name
 
-Needs ngspice (tested with 45.2), numpy and matplotlib. Each module writes its decks (*.cir) next to this file,
-so any case can be rerun by hand with `ngspice -b <deck>.cir`.
+Needs ngspice (tested with 45.2), numpy and matplotlib; permit.py runs three ngspice processes at once. Each module
+writes its decks (*.cir) next to this file, so any case can be rerun by hand with `ngspice -b <deck>.cir`.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import importlib
 import sys
 import time
 
-ORDER = ["rs422", "analog", "gate", "input24", "isosupply"]
+ORDER = ["rs422", "analog", "gate", "permit", "input24", "isosupply", "summary"]
 
 
 def main(argv):

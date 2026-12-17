@@ -1,5 +1,5 @@
 {
-  "label": "simulated (ngspice LTRA); skews: data sheet maxima and estimates as listed",
+  "label": "simulated (ngspice 45, RLGC ladder line); skews: data sheet maxima and estimates as listed",
   "cases": {
     "rs422_2m_typ": {
       "setup_ns": 249.5,

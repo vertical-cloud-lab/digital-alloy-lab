@@ -14,7 +14,8 @@ Models (numbers from the data sheets unless marked):
   for large-signal transients (model); en 5.5 nV/rtHz at 1 kHz, 10.5 at 100 Hz (data sheet).
 - 2N7002: level-1 MOSFET, typ VGS(th) 1.8 V / RDS(on) 2.6 ohm at 5 V; worst 2.5 V / 7.5 ohm (data-sheet maximum);
   'hot' 10.5 ohm (7.5 ohm x 1.4 at about 85 C, estimate).
-Variants: the design (R10 = 1.00 k) and the suggested change (R10 = 10.0 k), which cuts the level the clamp leaves
+Variants: the design (R10 = 1.00 k with C43 = 1 nF, as on the board) and the suggested change (R10 = 10.0 k with
+C43 = 100 pF, the same 1 us), which cuts the level the clamp leaves
 at the output tenfold.
 """
 from __future__ import annotations
@@ -28,7 +29,9 @@ import models as M
 
 LSB_OUT = 10.0 / 65536 * 1.0              # 1 LSB at the laser input, ~0.153 mV (gain 4 x 2.5 V / 65536)
 
-VARIANTS = {"design_1k": dict(r10=1.0e3, cin=0.0), "alt_10k": dict(r10=10.0e3, cin=0.0)}
+# R10 is R26 on the board (kicad/design.py), and the board adds C43, 1 nF C0G, from the op-amp's + input to GND_L
+# (a 1 us RC with R26). The suggested 10 k keeps the same 1 us with 100 pF.
+VARIANTS = {"design_1k": dict(r10=1.0e3, cin=1.0e-9), "alt_10k": dict(r10=10.0e3, cin=100e-12)}
 
 
 def opamp(ro):
@@ -201,10 +204,15 @@ def run_ac(var, cable):
     d = C.read_wrdata(f"{nm}.txt")
     f = d["frequency"] if "frequency" in d else list(d.values())[0]
     h = d["h"]
+    # the op-amp stage alone (from its + input, after R10/C43), where any peaking from the cable load shows; and
+    # the whole path from the DAC, which C43's 1 us pole rolls off first
+    ha = h / np.maximum(d["hin"], 1e-12)
     return dict(f=f, h=h, hin=d["hin"], ph=d["ph"]), dict(
         dc_gain=round(float(h[0]), 4), peak_gain=round(float(np.max(h)), 4),
         peaking_dB=round(20 * math.log10(float(np.max(h)) / float(h[0])), 2),
-        f_3dB_kHz=round(float(f[np.argmax(h < h[0] / math.sqrt(2))]) / 1e3, 1))
+        f_3dB_kHz=round(float(f[np.argmax(h < h[0] / math.sqrt(2))]) / 1e3, 1),
+        amp_stage_peaking_dB=round(20 * math.log10(float(np.max(ha)) / float(ha[0])), 2),
+        amp_stage_f_3dB_kHz=round(float(f[np.argmax(ha < ha[0] / math.sqrt(2))]) / 1e3, 1))
 
 
 def noise(ac, var):
@@ -297,7 +305,7 @@ def plots(keep, res):
         ax.set_title("error from the final value (mV)", loc="left", fontsize=st["label"], color=C.INK2)
         s0 = steps[0]
         C.title(fig, st, f"0 → 10 V settles to 1 LSB in {s0['settle_1LSB_us']:.1f} µs, DAC-limited (simulated)",
-                f"design values: 1.00 k, OPA197 gain 4, 49.9 Ω into 10 kΩ ∥ 2 nF; slew {s0['max_slew_V_per_us']:.1f} V/µs; "
+                f"design values: 1.00 k and 1 nF, OPA197 gain 4, 49.9 Ω into 10 kΩ ∥ 2 nF; slew {s0['max_slew_V_per_us']:.1f} V/µs; "
                 "the laser itself responds in 100 µs")
         fig.subplots_adjust(left=0.06, right=0.98, bottom=0.14 if st["tick"] < 20 else 0.15, top=0.80, wspace=0.25)
         return fig
@@ -306,16 +314,16 @@ def plots(keep, res):
         fig, axes = C.figure(st, 1, 2)
         ax = axes[0]
         C.style_axes(ax, st)
-        series = [("armdrop_design_1k_typ", "design 1.00 k, typical FET"),
-                  ("armdrop_design_1k_worst_hot", "design 1.00 k, worst FET, hot"),
-                  ("armdrop_alt_10k_worst_hot", "suggested 10.0 k, worst FET, hot")]
+        series = [("armdrop_design_1k_typ", "1.00 k, typical FET"),
+                  ("armdrop_design_1k_worst_hot", "1.00 k, worst FET, hot"),
+                  ("armdrop_alt_10k_worst_hot", "10.0 k, worst FET, hot")]
         for i, (key, lab) in enumerate(series):
             dd = keep[key]
             ax.plot((dd["time"] - 20e-6) * 1e6, dd["v(aout)"], color=C.SERIES[i], lw=st["lw"], label=lab)
-        ax.set_xlim(-2, 10)
+        ax.set_xlim(-0.5, 10)   # the edge sits at the left, clear of the legend
         ax.set_xlabel("time after ARM drops (µs)")
         ax.set_title("laser analog input (V)", loc="left", fontsize=st["label"], color=C.INK2)
-        ax.legend(fontsize=st["legend"], frameon=False, loc="upper right")
+        ax.legend(fontsize=st["legend"], frameon=False, loc="center right")
         ax = axes[1]
         C.style_axes(ax, st)
         keys = [("armdrop_design_1k_typ", "1.00 k, typ"), ("armdrop_design_1k_worst", "1.00 k, worst"),
@@ -326,17 +334,21 @@ def plots(keep, res):
         cols = [C.SERIES[0] if "1.00" in lab else C.SERIES[2] for _, lab in keys]
         ax.barh(y, vals, color=cols, height=0.6)
         for yy, v in zip(y, vals):
-            ax.text(v + 2, yy, f"{v:.1f} mV", va="center", fontsize=st["note"], color=C.INK)
+            if v > 60:   # long bars: the value inside the bar, clear of the 0.1 V line
+                ax.text(v - 2, yy, f"{v:.1f} mV", ha="right", va="center", fontsize=st["note"], color="white")
+            else:
+                ax.text(v + 2, yy, f"{v:.1f} mV", va="center", fontsize=st["note"], color=C.INK)
         ax.set_yticks(y, [lab for _, lab in keys])
         ax.axvline(100, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
         ax.text(98, y[0] + 0.55, "limit 0.1 V", ha="right", va="center", fontsize=st["note"], color=C.INK2)
         ax.set_xlim(0, 130)
         ax.set_ylim(-0.7, y[0] + 1.0)
-        ax.set_xlabel("held output, DAC stuck at full scale (mV)")
-        r0 = res["armdrop_design_1k_typ"]
-        C.title(fig, st, f"ARM off: the output falls below 0.1 V in {r0['below_0p1V_after_arm_drop_us']:.1f} µs "
-                         "(simulated)",
-                "the DAC keeps its last code through a logic reset; the clamp FET's RDS(on) against R10 sets the level")
+        ax.set_xlabel("held output (mV)")
+        r0 = res["armdrop_design_1k_worst_hot"]
+        C.title(fig, st, f"ARM off: 10 V falls below 1 V in {r0['below_1V_after_arm_drop_us']:.1f} µs (simulated)",
+                "the DAC keeps its code through a logic reset, so the clamp FET's RDS(on) against the input "
+                f"resistor (R26) sets the held level: up to {r0['held_level_mV']:.0f} mV with 1 k as built, "
+                f"{res['armdrop_alt_10k_worst_hot']['held_level_mV']:.0f} mV with 10 k")
         fig.subplots_adjust(left=0.06, right=0.97, bottom=0.14 if st["tick"] < 20 else 0.15, top=0.80,
                             wspace=0.45 if st["tick"] < 20 else 0.62)
         return fig
@@ -364,7 +376,7 @@ def plots(keep, res):
         ax.set_xlabel("time (ms)")
         ax.set_title("laser analog input (mV)", loc="left", fontsize=st["label"], color=C.INK2)
         ax.legend(fontsize=st["legend"], frameon=False, loc="center right")
-        ax.text(0.1, 12, "both cases sit on the op-amp's 5 mV output floor", fontsize=st["note"], color=C.INK2,
+        ax.text(0.1, 12, "both cases: the op-amp's 5 mV floor", fontsize=st["note"], color=C.INK2,
                 va="bottom")
         mx = max(res[f"{k}"]["aout_max_mV"] for k, _ in cases)
         C.title(fig, st, f"Power-up: the output stays below {max(mx, 0.01):.1f} mV (simulated)",
@@ -385,11 +397,12 @@ def plots(keep, res):
         ax.axvline(100e3, color=C.INK2, lw=st["ref_lw"], ls=(0, (6, 4)))
         ax.set_xlabel("frequency (Hz)")
         ax.set_ylabel("noise at the laser input (nV/√Hz)")
-        ax.legend(fontsize=st["legend"], frameon=False, loc="lower left")
+        ax.legend(fontsize=st["legend"], frameon=False, ncol=2, loc="upper left", bbox_to_anchor=(0.15, 0.64))
         r = res["noise_design_1k"]
-        C.title(fig, st, f"Output noise {r['total_uVrms'] / 1e3:.2f} mV rms, 10 Hz-100 kHz: "
-                         f"{r['total_LSB_rms']:.1f} LSB, 1 % of the laser's 1 % step (estimate)",
-                "data-sheet noise densities through the simulated transfer function; the REF3025 dominates")
+        C.title(fig, st, f"Output noise {r['total_uVrms'] / 1e3:.2f} mV rms ({r['total_LSB_rms']:.0f} LSB), "
+                         "mostly the reference",
+                "estimate: data-sheet noise densities through the simulated transfer function, 10 Hz-100 kHz, "
+                "full-scale code; about 1 % of the laser's 1 % power step (0.1 V)")
         fig.subplots_adjust(left=0.10, right=0.98, bottom=0.14 if st["tick"] < 20 else 0.15, top=0.82)
         return fig
 

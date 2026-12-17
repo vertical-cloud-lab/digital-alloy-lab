@@ -69,59 +69,59 @@
   },
   "results": {
     "gate_edges_typ": {
-      "on_delay_ns": 91.3,
-      "off_delay_ns": 93.2,
+      "on_delay_ns": 95.0,
+      "off_delay_ns": 96.9,
       "pulse_width_change_ns": 1.9,
       "gate_high_at_laser_V": 11.22,
       "label": "simulated; delays to 6 V (half of 12 V) at the laser input"
     },
     "gate_edges_long": {
-      "on_delay_ns": 138.0,
-      "off_delay_ns": 139.9,
-      "pulse_width_change_ns": 1.9,
+      "on_delay_ns": 142.0,
+      "off_delay_ns": 144.0,
+      "pulse_width_change_ns": 2.0,
       "gate_high_at_laser_V": 11.22,
       "label": "simulated; delays to 6 V (half of 12 V) at the laser input"
     },
     "gate_sync_stop_low_short": {
       "tw_K_R_C_us": 26.89,
       "syncok_low_after_last_sync_edge_us": 26.913,
-      "gate_below_1V_after_last_sync_edge_us": 27.059,
-      "opto_and_driver_delay_ns": 146.2,
+      "gate_below_1V_after_last_sync_edge_us": 27.06,
+      "opto_and_driver_delay_ns": 147.4,
       "label": "simulated"
     },
     "gate_sync_stop_low_typ": {
       "tw_K_R_C_us": 31.91,
       "syncok_low_after_last_sync_edge_us": 31.925,
-      "gate_below_1V_after_last_sync_edge_us": 32.104,
-      "opto_and_driver_delay_ns": 179.1,
+      "gate_below_1V_after_last_sync_edge_us": 32.107,
+      "opto_and_driver_delay_ns": 182.0,
       "label": "simulated"
     },
     "gate_sync_stop_low_long": {
       "tw_K_R_C_us": 37.35,
       "syncok_low_after_last_sync_edge_us": 37.367,
-      "gate_below_1V_after_last_sync_edge_us": 37.593,
-      "opto_and_driver_delay_ns": 226.4,
+      "gate_below_1V_after_last_sync_edge_us": 37.598,
+      "opto_and_driver_delay_ns": 231.3,
       "label": "simulated"
     },
     "gate_sync_stop_high_short": {
       "tw_K_R_C_us": 26.89,
       "syncok_low_after_last_sync_edge_us": 26.913,
-      "gate_below_1V_after_last_sync_edge_us": 27.059,
-      "opto_and_driver_delay_ns": 146.3,
+      "gate_below_1V_after_last_sync_edge_us": 27.06,
+      "opto_and_driver_delay_ns": 147.3,
       "label": "simulated"
     },
     "gate_sync_stop_high_typ": {
       "tw_K_R_C_us": 31.91,
       "syncok_low_after_last_sync_edge_us": 31.925,
-      "gate_below_1V_after_last_sync_edge_us": 32.104,
-      "opto_and_driver_delay_ns": 179.2,
+      "gate_below_1V_after_last_sync_edge_us": 32.107,
+      "opto_and_driver_delay_ns": 182.1,
       "label": "simulated"
     },
     "gate_sync_stop_high_long": {
       "tw_K_R_C_us": 37.35,
       "syncok_low_after_last_sync_edge_us": 37.367,
-      "gate_below_1V_after_last_sync_edge_us": 37.593,
-      "opto_and_driver_delay_ns": 226.3,
+      "gate_below_1V_after_last_sync_edge_us": 37.598,
+      "opto_and_driver_delay_ns": 231.4,
       "label": "simulated"
     },
     "gate_hb_stop_low_short": {
@@ -181,20 +181,20 @@
       "label": "Monte Carlo (uniform over the data-sheet tolerances and the estimates above)",
       "frame_gate_low_after_last_sync_edge_us": {
         "min": 27.05,
-        "p1": 27.86,
+        "p1": 27.87,
         "median": 32.01,
         "p99": 36.45,
-        "max": 37.38
+        "max": 37.39
       },
       "heartbeat_tw_ms": {
-        "min": 3.358,
-        "p1": 3.525,
-        "median": 4.604,
-        "p99": 5.84,
-        "max": 6.071
+        "min": 3.346,
+        "p1": 3.52,
+        "median": 4.598,
+        "p99": 5.831,
+        "max": 6.067
       },
       "frame_false_trip_margin_x": 2.69,
-      "heartbeat_false_trip_margin_x": 1.68
+      "heartbeat_false_trip_margin_x": 1.67
     }
   }
 }

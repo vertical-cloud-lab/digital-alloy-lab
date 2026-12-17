@@ -3,7 +3,9 @@
 .subckt mono b clr q vcc params: rext=30.1k cext=1n k=1.2 tdis=30n
 Rbd b bd 1k
 Cbd bd 0 {tdis/1k}
-Btrig trig 0 V = (V(b) > 1.65 && V(bd) < 1.55) ? 3.3 : 0
+Rcd clr cd 1k
+Ccd cd 0 {tdis/1k}
+Btrig trig 0 V = ((V(b) > 1.65 && V(bd) < 1.55) || (V(clr) > 1.65 && V(cd) < 1.55 && V(b) > 1.65)) ? 3.3 : 0
 Sdis cx 0 trig 0 swdis
 .model swdis sw vt=1.65 vh=0.05 ron=0.5 roff=1e10
 Rx vcc cx {rext}
@@ -20,6 +22,15 @@ Rq2 qd q 1
 
 .subckt and2 a b y vcc params: td=3n
 Ba x 0 V = (V(a) > 1.5 && V(b) > 1.5) ? 1 : 0
+Ta x 0 xd 0 Z0=50 TD={td}
+Rta xd 0 50
+By yi 0 V = V(xd) > 0.5 ? V(vcc) : 0
+Ry yi y 25
+.ends
+
+
+.subckt and3 a b c y vcc params: td=3n
+Ba x 0 V = (V(a) > 1.5 && V(b) > 1.5 && V(c) > 1.5) ? 1 : 0
 Ta x 0 xd 0 Z0=50 TD={td}
 Rta xd 0 50
 By yi 0 V = V(xd) > 0.5 ? V(vcc) : 0
@@ -76,7 +87,8 @@ XU10 sync clr syncok vcc mono rext=30100 cext=1e-09 k=1.06 tdis=30n
 XU12 hb clr hbok vcc mono rext=49900 cext=1e-07 k=1 tdis=500n
 XU11 syncok hbok arm vcc and2 td=3e-09
 XU13 greq arm gdrv vcc and2 td=3e-09
-R20 gdrv a20 150
+XU57 gdrv vcc vcc gfin vcc and3 td=2.5e-09
+R12 gfin a20 150
 XU20 a20 0 ngate gl opto td=4e-08
 R21 arm a21 150
 XU21 a21 0 narm gl opto td=4e-08

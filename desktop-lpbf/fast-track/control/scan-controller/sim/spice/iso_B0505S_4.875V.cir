@@ -49,7 +49,7 @@ Co vo 0 10u
 Rbleed vo 0 1k
 XU30 vo v33 0 ldo vset=3.3 vdo=1.0 rdo=0.5 iq=5m
 C33 v33 0 22u
-Ih v33 0 PWL(0 0.015 5m 0.015 5.01m 0.095 7m 0.095 7.01m 0.015)
+Ih v33 0 PWL(0 0.015 5m 0.015 5.01m 0.095 7m 0.095 7.01m 0.015 8m 0.015 8.01m 0)
 .options method=gear reltol=1e-4
 .control
 set wr_singlescale

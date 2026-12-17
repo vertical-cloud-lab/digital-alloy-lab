@@ -7,52 +7,52 @@
         {
           "step": "0 to 10 V",
           "final_V": 9.97008,
-          "rise_10_90_us": 1.861,
-          "max_slew_V_per_us": 7.229,
+          "rise_10_90_us": 3.08,
+          "max_slew_V_per_us": 3.793,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.827,
-          "settle_0p1pct_FS_us": 5.427,
-          "settle_1LSB_us": 8.347
+          "settle_1pct_us": 6.301,
+          "settle_0p1pct_FS_us": 8.661,
+          "settle_1LSB_us": 12.881
         },
         {
           "step": "10 V to 1 V",
           "final_V": 0.99702,
-          "rise_10_90_us": 1.82,
-          "max_slew_V_per_us": 6.341,
+          "rise_10_90_us": 3.06,
+          "max_slew_V_per_us": 3.488,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.746,
-          "settle_0p1pct_FS_us": 5.286,
-          "settle_1LSB_us": 8.206
+          "settle_1pct_us": 6.238,
+          "settle_0p1pct_FS_us": 8.478,
+          "settle_1LSB_us": 12.718
         },
         {
           "step": "1 V to 10 V (10 % to 100 %)",
           "final_V": 9.97008,
-          "rise_10_90_us": 1.825,
-          "max_slew_V_per_us": 6.334,
+          "rise_10_90_us": 3.04,
+          "max_slew_V_per_us": 3.488,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.751,
-          "settle_0p1pct_FS_us": 5.291,
-          "settle_1LSB_us": 8.211
+          "settle_1pct_us": 6.234,
+          "settle_0p1pct_FS_us": 8.494,
+          "settle_1LSB_us": 12.714
         },
         {
           "step": "10 V to 5 V",
           "final_V": 4.98511,
-          "rise_10_90_us": 1.64,
-          "max_slew_V_per_us": 4.498,
+          "rise_10_90_us": 2.94,
+          "max_slew_V_per_us": 2.077,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.509,
-          "settle_0p1pct_FS_us": 4.649,
-          "settle_1LSB_us": 7.569
+          "settle_1pct_us": 6.041,
+          "settle_0p1pct_FS_us": 7.681,
+          "settle_1LSB_us": 11.921
         },
         {
           "step": "5.0 V to 5.1 V (1 % step)",
           "final_V": 5.08482,
-          "rise_10_90_us": 1.56,
-          "max_slew_V_per_us": 0.103,
+          "rise_10_90_us": 2.88,
+          "max_slew_V_per_us": 0.043,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.408,
-          "settle_0p1pct_FS_us": 1.788,
-          "settle_1LSB_us": 4.728
+          "settle_1pct_us": 5.941,
+          "settle_0p1pct_FS_us": 3.501,
+          "settle_1LSB_us": 7.861
         }
       ],
       "dc_gain_vs_ideal": 0.99454,
@@ -60,8 +60,8 @@
     },
     "armdrop_design_1k_typ": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.736,
-      "below_0p1V_after_arm_drop_us": 1.068,
+      "below_1V_after_arm_drop_us": 0.726,
+      "below_0p1V_after_arm_drop_us": 1.066,
       "held_level_mV": 25.856,
       "op_amp_input_mV": 6.4832,
       "label": "simulated",
@@ -69,8 +69,8 @@
     },
     "armdrop_design_1k_worst": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.759,
-      "below_0p1V_after_arm_drop_us": 1.088,
+      "below_1V_after_arm_drop_us": 0.755,
+      "below_0p1V_after_arm_drop_us": 1.085,
       "held_level_mV": 74.425,
       "op_amp_input_mV": 18.6619,
       "label": "simulated",
@@ -78,8 +78,8 @@
     },
     "armdrop_design_1k_worst_hot": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.756,
-      "below_0p1V_after_arm_drop_us": 1.092,
+      "below_1V_after_arm_drop_us": 0.766,
+      "below_0p1V_after_arm_drop_us": 1.085,
       "held_level_mV": 104.02,
       "op_amp_input_mV": 26.0825,
       "label": "simulated",
@@ -101,26 +101,30 @@
     },
     "ac_design_1k_1nF": {
       "dc_gain": 3.9881,
-      "peak_gain": 6.2207,
-      "peaking_dB": 3.86,
-      "f_3dB_kHz": 1412.5,
+      "peak_gain": 3.9881,
+      "peaking_dB": 0.0,
+      "f_3dB_kHz": 167.9,
+      "amp_stage_peaking_dB": 3.87,
+      "amp_stage_f_3dB_kHz": 1412.5,
       "label": "simulated (small-signal, Ro 375 ohm)"
     },
     "ac_design_1k_2nF": {
       "dc_gain": 3.9881,
-      "peak_gain": 6.1083,
-      "peaking_dB": 3.7,
-      "f_3dB_kHz": 1000.0,
+      "peak_gain": 3.9881,
+      "peaking_dB": 0.0,
+      "f_3dB_kHz": 177.8,
+      "amp_stage_peaking_dB": 3.71,
+      "amp_stage_f_3dB_kHz": 1000.0,
       "label": "simulated (small-signal, Ro 375 ohm)"
     },
     "noise_design_1k": {
-      "REF3025 (estimate, from 80 uVrms)": 1014.29,
-      "DAC8551 (estimate)": 316.97,
+      "REF3025 (estimate, from 80 uVrms)": 957.36,
+      "DAC8551 (estimate)": 299.18,
       "OPA197 voltage noise": 7.06,
-      "resistors": 15.07,
-      "total_uVrms": 1062.8,
-      "total_LSB_rms": 6.97,
-      "vs_laser_1pct_0p1V": "1.06 % of 1 %",
+      "resistors": 14.97,
+      "total_uVrms": 1003.2,
+      "total_LSB_rms": 6.57,
+      "vs_laser_1pct_0p1V": "1.00 % of 1 %",
       "label": "estimate (data-sheet densities through the simulated transfer function), 10 Hz-100 kHz, full-scale code"
     },
     "steps_alt_10k": {
@@ -128,52 +132,52 @@
         {
           "step": "0 to 10 V",
           "final_V": 9.97008,
-          "rise_10_90_us": 1.863,
-          "max_slew_V_per_us": 7.064,
+          "rise_10_90_us": 3.16,
+          "max_slew_V_per_us": 3.719,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.869,
-          "settle_0p1pct_FS_us": 5.469,
-          "settle_1LSB_us": 8.409
+          "settle_1pct_us": 6.466,
+          "settle_0p1pct_FS_us": 8.926,
+          "settle_1LSB_us": 13.326
         },
         {
           "step": "10 V to 1 V",
           "final_V": 0.99702,
-          "rise_10_90_us": 1.82,
-          "max_slew_V_per_us": 6.285,
+          "rise_10_90_us": 3.12,
+          "max_slew_V_per_us": 3.418,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.8,
-          "settle_0p1pct_FS_us": 5.32,
-          "settle_1LSB_us": 8.26
+          "settle_1pct_us": 6.418,
+          "settle_0p1pct_FS_us": 8.738,
+          "settle_1LSB_us": 13.158
         },
         {
           "step": "1 V to 10 V (10 % to 100 %)",
           "final_V": 9.97008,
-          "rise_10_90_us": 1.827,
-          "max_slew_V_per_us": 6.278,
+          "rise_10_90_us": 3.12,
+          "max_slew_V_per_us": 3.418,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.8,
-          "settle_0p1pct_FS_us": 5.32,
-          "settle_1LSB_us": 8.26
+          "settle_1pct_us": 6.416,
+          "settle_0p1pct_FS_us": 8.756,
+          "settle_1LSB_us": 13.156
         },
         {
           "step": "10 V to 5 V",
           "final_V": 4.98511,
-          "rise_10_90_us": 1.66,
-          "max_slew_V_per_us": 4.426,
+          "rise_10_90_us": 3.02,
+          "max_slew_V_per_us": 2.03,
           "overshoot_mV": -0.0,
-          "settle_1pct_us": 3.56,
-          "settle_0p1pct_FS_us": 4.68,
-          "settle_1LSB_us": 7.62
+          "settle_1pct_us": 6.221,
+          "settle_0p1pct_FS_us": 7.921,
+          "settle_1LSB_us": 12.341
         },
         {
           "step": "5.0 V to 5.1 V (1 % step)",
           "final_V": 5.08482,
-          "rise_10_90_us": 1.56,
-          "max_slew_V_per_us": 0.101,
+          "rise_10_90_us": 2.98,
+          "max_slew_V_per_us": 0.042,
           "overshoot_mV": 0.0,
-          "settle_1pct_us": 3.461,
-          "settle_0p1pct_FS_us": 1.841,
-          "settle_1LSB_us": 4.761
+          "settle_1pct_us": 6.121,
+          "settle_0p1pct_FS_us": 3.601,
+          "settle_1LSB_us": 8.121
         }
       ],
       "dc_gain_vs_ideal": 0.99454,
@@ -181,8 +185,8 @@
     },
     "armdrop_alt_10k_typ": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.739,
-      "below_0p1V_after_arm_drop_us": 1.063,
+      "below_1V_after_arm_drop_us": 0.727,
+      "below_0p1V_after_arm_drop_us": 1.051,
       "held_level_mV": 4.959,
       "op_amp_input_mV": 0.6498,
       "label": "simulated",
@@ -190,8 +194,8 @@
     },
     "armdrop_alt_10k_worst": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.77,
-      "below_0p1V_after_arm_drop_us": 1.101,
+      "below_1V_after_arm_drop_us": 0.747,
+      "below_0p1V_after_arm_drop_us": 1.074,
       "held_level_mV": 7.474,
       "op_amp_input_mV": 1.8742,
       "label": "simulated",
@@ -199,8 +203,8 @@
     },
     "armdrop_alt_10k_worst_hot": {
       "before_V": 9.97,
-      "below_1V_after_arm_drop_us": 0.772,
-      "below_0p1V_after_arm_drop_us": 1.104,
+      "below_1V_after_arm_drop_us": 0.748,
+      "below_0p1V_after_arm_drop_us": 1.081,
       "held_level_mV": 10.461,
       "op_amp_input_mV": 2.623,
       "label": "simulated",
@@ -222,26 +226,30 @@
     },
     "ac_alt_10k_1nF": {
       "dc_gain": 3.9881,
-      "peak_gain": 5.9861,
-      "peaking_dB": 3.53,
-      "f_3dB_kHz": 1412.5,
+      "peak_gain": 3.9881,
+      "peaking_dB": 0.0,
+      "f_3dB_kHz": 158.5,
+      "amp_stage_peaking_dB": 3.87,
+      "amp_stage_f_3dB_kHz": 1412.5,
       "label": "simulated (small-signal, Ro 375 ohm)"
     },
     "ac_alt_10k_2nF": {
       "dc_gain": 3.9881,
-      "peak_gain": 5.9882,
-      "peaking_dB": 3.53,
-      "f_3dB_kHz": 1000.0,
+      "peak_gain": 3.9881,
+      "peaking_dB": 0.0,
+      "f_3dB_kHz": 167.9,
+      "amp_stage_peaking_dB": 3.71,
+      "amp_stage_f_3dB_kHz": 1000.0,
       "label": "simulated (small-signal, Ro 375 ohm)"
     },
     "noise_alt_10k": {
-      "REF3025 (estimate, from 80 uVrms)": 1014.09,
-      "DAC8551 (estimate)": 316.9,
+      "REF3025 (estimate, from 80 uVrms)": 953.1,
+      "DAC8551 (estimate)": 297.84,
       "OPA197 voltage noise": 7.06,
-      "resistors": 21.6,
-      "total_uVrms": 1062.7,
-      "total_LSB_rms": 6.96,
-      "vs_laser_1pct_0p1V": "1.06 % of 1 %",
+      "resistors": 20.87,
+      "total_uVrms": 998.8,
+      "total_LSB_rms": 6.55,
+      "vs_laser_1pct_0p1V": "1.00 % of 1 %",
       "label": "estimate (data-sheet densities through the simulated transfer function), 10 Hz-100 kHz, full-scale code"
     }
   }

@@ -24,6 +24,7 @@ Bdo dacs 0 V = max(0, min(V(dx), V(v5l)))
 Rdo dacs dacx 1
 Vac dacx dac DC 0 AC 1
 R10 dac inp 1000
+Cin inp 0 1e-09
 Varm armx 0 3.3
 R21 armx a21 175
 XU21 a21 0 narm 0 opto td=40n

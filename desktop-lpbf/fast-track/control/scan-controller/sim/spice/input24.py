@@ -120,7 +120,9 @@ def analyze(name, d, alt=False):
                d1_reverse_peak_V=round(float(np.max(d["v(vin)"] - d["v(fb)"])), 1),
                d1_reverse_current_peak_A=round(float(max(0.0, -np.min(d["i(vd1)"]))), 3),
                fuse_peak_A=round(float(np.max(np.abs(i_f))), 2), fuse_I2t_A2s=round(i2t, 5),
-               fuse_I2t_fraction=round(i2t / I2T_FUSE, 3), fuse_opens=bool(i2t >= I2T_FUSE))
+               fuse_I2t_fraction=round(i2t / I2T_FUSE, 3), fuse_opens=bool(i2t >= I2T_FUSE),
+               vin_end_V=round(float(np.mean(d["v(vc)"][t > 0.9 * t[-1]])), 3),
+               d1_current_end_mA=round(float(np.mean(d["i(vd1)"][t > 0.9 * t[-1]])) * 1e3, 4))
     if res["fuse_opens"]:
         k = int(np.argmax(ci2 >= I2T_FUSE))
         res["fuse_opens_at_ms"] = round(float(t[k]) * 1e3, 4)

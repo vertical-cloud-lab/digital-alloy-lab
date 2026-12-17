@@ -1,0 +1,299 @@
+{
+  "label": "headline numbers of the scan controller's ngspice simulations (issue 551); see README.md for the setups and the models",
+  "date": "2026-12-17",
+  "rs422": {
+    "eye_height_5m_worst": {
+      "value": 3.71,
+      "unit": "V",
+      "label": "simulated (5 m, 100 ohm cable, weakest driver, 120 ohm termination)",
+      "threshold": "receiver +/-0.2 V",
+      "margin_x": 9.2
+    },
+    "eye_width_5m_worst": {
+      "value": 496.0,
+      "unit": "ns",
+      "label": "simulated; time every trace stays beyond +/-0.2 V, of a 500 ns bit",
+      "unit_interval_ns": 500
+    },
+    "setup_hold_margin_after_skew_5m_worst": {
+      "value": 156.4,
+      "unit": "ns",
+      "label": "simulated eye minus the worst-case skew budget (data-sheet maxima and estimates)",
+      "skew_budget_ns": 89.0
+    },
+    "setup_hold_margin_after_skew_5m_typ": {
+      "value": 235.3,
+      "unit": "ns",
+      "label": "simulated eye minus the typical skew budget (estimate)"
+    },
+    "clock_pp_at_head_5m_worst": {
+      "value": 3.96,
+      "unit": "V",
+      "label": "simulated"
+    }
+  },
+  "analog_output": {
+    "settle_to_1LSB_worst_step": {
+      "value": 12.881,
+      "unit": "us",
+      "label": "simulated (full-scale and 10-100 % steps into 10 kohm and 2 nF; R26 (spec R10) 1 k with C43 1 nF, as on the board)",
+      "lsb_mV": 0.1526
+    },
+    "settle_to_0p1pct_FS_worst_step": {
+      "value": 8.661,
+      "unit": "us",
+      "label": "simulated"
+    },
+    "slew_max": {
+      "value": 3.793,
+      "unit": "V/us",
+      "label": "simulated; set by the DAC8551's 1.8 V/us (data sheet) and the 1 us R26/C43 input filter, times the gain of 4; the OPA197 slews 20 V/us"
+    },
+    "amp_stage_peaking_2nF": {
+      "value": 3.71,
+      "unit": "dB",
+      "label": "simulated (small signal, OPA197 open-loop output impedance 375 ohm from the data sheet) with 2 nF of cable",
+      "f_3dB_kHz": 1000.0
+    },
+    "overshoot": {
+      "value": 0.0,
+      "unit": "mV",
+      "label": "simulated"
+    },
+    "full_scale_output": {
+      "value": 9.97008,
+      "unit": "V",
+      "label": "simulated; 0.30 % under 10 V: the gain of 4.01 (30.1 k / 10.0 k) is 0.25 % high, and R29 (spec R11, 49.9 ohm), outside the feedback loop, loses 0.55 % into the laser's ~10 kohm input (estimate) and R30's 100 k"
+    },
+    "noise_10Hz_100kHz": {
+      "value": 1003.2,
+      "unit": "uVrms",
+      "label": "estimate (data-sheet noise densities through the simulated transfer function), full-scale code",
+      "lsb_rms": 6.57
+    },
+    "power_up_max": {
+      "value": 4.959,
+      "unit": "mV",
+      "label": "simulated; 12 V_L ramping, DAC at its power-on zero"
+    },
+    "power_loss_max": {
+      "value": 9.97,
+      "unit": "V",
+      "label": "simulated; 12 V_L collapsing while armed at full scale: the output only falls (never above the commanded level)",
+      "monotonic_fall": true
+    },
+    "mcu_reset_clamped_level_worst": {
+      "value": 104.02,
+      "unit": "mV",
+      "label": "simulated; ARM drops with the DAC still at full scale (the DAC keeps its code through an MCU reset); 2N7002 at its 7.5 ohm maximum x 1.4 hot (estimate); R26 (spec R10) = 1 k as on the board",
+      "with_R26_10k_C43_100pF_mV": 10.461
+    },
+    "mcu_reset_below_1V_after_last_sync": {
+      "value": 38.1,
+      "unit": "us",
+      "label": "simulated: the frame watchdog's slowest corner plus the clamp pulling 10 V below 1 V; it settles at the clamped level within about 2 us"
+    }
+  },
+  "watchdogs": {
+    "frame_lost_stream_to_gate_low": {
+      "min": 27.06,
+      "max": 37.598,
+      "unit": "us",
+      "label": "simulated at the K, R, C and delay corners; from the last SYNC edge to GATE_OUT below 1 V",
+      "monte_carlo_max": 37.39,
+      "frame_period_us": 10,
+      "false_trip_margin_x": 2.69
+    },
+    "firmware_hang_to_gate_low": {
+      "min": 3.335,
+      "max": 6.094,
+      "unit": "ms",
+      "label": "simulated at the corners; from the last heartbeat edge, frames still running",
+      "monte_carlo": {
+        "min": 3.346,
+        "p1": 3.52,
+        "median": 4.598,
+        "p99": 5.831,
+        "max": 6.067
+      },
+      "heartbeat_period_ms": 2,
+      "false_trip_margin_x": 1.67
+    },
+    "gate_edge_delay_slowest": {
+      "value": 144.0,
+      "unit": "ns",
+      "label": "simulated, slowest parts; GATE_REQ to GATE_OUT at 6 V",
+      "on_delay_ns": 142.0
+    },
+    "gate_high_level_at_laser": {
+      "value": 11.22,
+      "unit": "V",
+      "label": "simulated, 12 V supply, 6.8 mA laser input (estimate)"
+    }
+  },
+  "gate_permit": {
+    "p1_o2_or_valve_drop_to_gate_low": {
+      "min": 40.94,
+      "max": 201.02,
+      "unit": "us",
+      "label": "simulated; the EL357N's turn-off (estimate, 40-200 us) dominates",
+      "logic_and_driver_ns_max": 260.3
+    },
+    "p2_heartbeat_stop_to_gate_low": {
+      "min": 162.38,
+      "max": 332.63,
+      "unit": "ms",
+      "label": "simulated over the tw corners (estimates), from the host's last edge; 20 Hz heartbeat (spec.md's minimum); U51 as rewired (A = IN4, B = +3V3)",
+      "window_ms": [
+        187.36,
+        332.61
+      ],
+      "heartbeat_period_ms": 50,
+      "shortest_window_over_period_x": 3.75
+    },
+    "p3_dwell_T_max": {
+      "min": 75.25,
+      "max": 133.58,
+      "unit": "ms",
+      "label": "simulated over the K, R, C corners (estimates); JP2 open",
+      "longest_good_gate_ms": 50.2
+    },
+    "p3_dwell_T_max_jp2": {
+      "min": 323.56,
+      "max": 574.39,
+      "unit": "ms",
+      "label": "simulated; JP2 fitted",
+      "t3_contour_ms": 293
+    },
+    "p3_gate_low_after_window": {
+      "value": 223.0,
+      "unit": "ns",
+      "label": "simulated, slowest parts"
+    },
+    "p3_latch_clears_after_window": {
+      "value": 1.153,
+      "unit": "us",
+      "label": "simulated; through the 1 us filter at U53's VT+ maximum (2.2 V)"
+    },
+    "dwell_filter_race_peak": {
+      "value": 65.1,
+      "unit": "mV",
+      "label": "simulated; slowest U52/U53 and VT+ at its 1.3 V minimum",
+      "threshold_V": 1.3,
+      "glitch_ns": 20.45
+    },
+    "power_up_gate_before_reset": {
+      "value": 0.0,
+      "unit": "V",
+      "label": "simulated; latch forced to power up set; firmware armed and pulsing"
+    },
+    "power_up_no_host_gate_max": {
+      "value": 0.0,
+      "unit": "V",
+      "label": "simulated; no host (IN4 high), RESET pressed at 100 ms: P2 never reads true, so the gate stays off (fixed on the board: U51 rewired to A = IN4, B = +3V3; before, P2 read true from 1.2 to 250 ms here)",
+      "p2_ever_true": false
+    },
+    "power_up_in4_low_p2_true_until": {
+      "value": 250.2,
+      "unit": "ms",
+      "label": "simulated (typical tw); the host's output stuck at its lit level (IN4 low) from power-up: WD_CLR's rising edge triggers U51 once (CLR rising with A low and B high, data sheet), so P2 reads true for one window; with RESET at 100 ms the gate ran until gate_on_until_ms",
+      "p2_true_from_ms": 1.18,
+      "gate_on_until_ms": 247.0
+    }
+  },
+  "input_24V": {
+    "load_dump_clamped_58V_buck_input_peak": {
+      "value": 57.63,
+      "unit": "V",
+      "label": "simulated (ISO 16750-2 test B, 58 V clamped, 1 ohm)",
+      "rating_V": 100,
+      "tvs_conducts": false
+    },
+    "load_dump_unclamped_151V_buck_input_peak": {
+      "value": 94.93,
+      "unit": "V",
+      "label": "simulated (ISO 16750-2 test A, 151 V, 8 ohm, 100 ms)",
+      "rating_V": 100,
+      "fuse_opens_ms": 28.4925,
+      "tvs_energy_until_fuse_opens_J": 0.9605
+    },
+    "surge_0p5kV_2ohm_buck_input_peak": {
+      "value": 99.92,
+      "unit": "V",
+      "label": "simulated (IEC 61000-4-5 0.5 kV, 2 ohm) with F1 held closed (conservative); F1 reaches its melting I^2t 7.4 us into the surge, so the surge blows it",
+      "rating_V": 100,
+      "vin_peak_until_fuse_melts_V": 65.82,
+      "with_SMCJ58CA_at_J1_V": 94.38
+    },
+    "surge_d1_reverse_peak": {
+      "value": 472.7,
+      "unit": "V",
+      "label": "simulated; D1 (SS210) is rated 100 V and not avalanche-rated",
+      "rating_V": 100
+    },
+    "reverse_polarity_buck_input_min": {
+      "value": -0.02,
+      "unit": "V",
+      "label": "simulated; -24 V hot-plugged through 3 m"
+    },
+    "reverse_polarity_d1_current_peak": {
+      "value": 73.0,
+      "unit": "mA",
+      "label": "simulated; a capacitive spike while J1 rings to -35.4 V",
+      "steady_mA": -0.005,
+      "d1_reverse_peak_V": 35.4
+    },
+    "hot_plug_ring_peak_at_J1": {
+      "value": 25.4,
+      "unit": "V",
+      "label": "simulated (1-3 m cable, ESR 0.3-1 ohm)",
+      "buck_input_peak_V": 23.72
+    },
+    "hot_plug_inrush_peak": {
+      "value": 45.47,
+      "unit": "A",
+      "label": "simulated",
+      "fuse_I2t_fraction_max": 0.521
+    }
+  },
+  "isolated_supplies": {
+    "B0505S": {
+      "module_output": {
+        "min": 5.098,
+        "max": 5.69,
+        "unit": "V",
+        "label": "simulated (module model tuned to the data sheet's load regulation), 4.875-5.125 V in, empty to loaded"
+      },
+      "regulator_output": {
+        "min": 3.2981,
+        "max": 3.3,
+        "unit": "V",
+        "label": "simulated, +3V3_H"
+      },
+      "headroom_min": {
+        "value": 1.798,
+        "unit": "V",
+        "label": "simulated, at the heaviest load and lowest input"
+      }
+    },
+    "B0512S": {
+      "module_output": {
+        "min": 12.022,
+        "max": 13.361,
+        "unit": "V",
+        "label": "simulated (module model tuned to the data sheet's load regulation), 4.875-5.125 V in, empty to loaded"
+      },
+      "regulator_output": {
+        "min": 4.9993,
+        "max": 5.0,
+        "unit": "V",
+        "label": "simulated, +5V_L"
+      },
+      "headroom_min": {
+        "value": 7.022,
+        "unit": "V",
+        "label": "simulated, at the heaviest load and lowest input"
+      }
+    }
+  }
+}

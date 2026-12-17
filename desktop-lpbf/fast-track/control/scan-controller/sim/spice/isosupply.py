@@ -159,9 +159,11 @@ def main():
         print(mod, cal[mod], flush=True)
     res["calibration"] = cal
     # step loads: plugged/unplugged head cable; laser side unarmed -> armed with the gate on -> unarmed
-    head = "0 0.015 5m 0.015 5.01m 0.095 7m 0.095 7.01m 0.015"
-    l5 = "0 0.01975 5m 0.01975 5.01m 0.03325 7m 0.03325 7.01m 0.01975"
-    l12 = "0 0.0012 5m 0.0012 5.01m 0.0123 7m 0.0123 7.01m 0.0012"
+    # ... and from 8 ms 'empty': nothing on the regulator outputs (only the regulators' own quiescent current and,
+    # on the B0505S, its 1 k bleeder), the lightest load the modules can see
+    head = "0 0.015 5m 0.015 5.01m 0.095 7m 0.095 7.01m 0.015 8m 0.015 8.01m 0"
+    l5 = "0 0.01975 5m 0.01975 5.01m 0.03325 7m 0.03325 7.01m 0.01975 8m 0.01975 8.01m 0"
+    l12 = "0 0.0012 5m 0.0012 5.01m 0.0123 7m 0.0123 7.01m 0.0012 8m 0.0012 8.01m 0"
     for mod in MODULES:
         n, rs = cal[mod]["n"], cal[mod]["rs_ohm"]
         for vin in (4.875, 5.0, 5.125):
@@ -173,17 +175,17 @@ def main():
             vl = d["v(v33)"] if mod == "B0505S" else d["v(v5l)"]
             iin = -d["i(Vin)"]
             r = dict(vin_V=vin)
-            for tag, (a, b) in dict(light=(4.5e-3, 4.95e-3), heavy=(6.5e-3, 6.95e-3)).items():
+            for tag, (a, b) in dict(light=(4.5e-3, 4.95e-3), heavy=(6.5e-3, 6.95e-3), empty=(8.5e-3, 8.95e-3)).items():
                 vmod = cycle_avg(t, vo, a, b)
                 vldo = cycle_avg(t, vl, a, b)
                 ii = cycle_avg(t, iin, a, b)
                 if mod == "B0505S":
-                    iload = 0.015 if tag == "light" else 0.095
+                    iload = dict(light=0.015, heavy=0.095, empty=0.0)[tag]
                     iout_mod = iload + 0.005 + vmod / 1e3
                     vreg, pd = 3.3, (vmod - vldo) * iload
                 else:
-                    i5 = 0.01975 if tag == "light" else 0.03325
-                    i12 = 0.0012 if tag == "light" else 0.0123
+                    i5 = dict(light=0.01975, heavy=0.03325, empty=0.0)[tag]
+                    i12 = dict(light=0.0012, heavy=0.0123, empty=0.0)[tag]
                     iout_mod = i5 + 0.004 + i12
                     vreg, pd = 5.0, (vmod - vldo) * (i5)
                 pout = vmod * iout_mod
@@ -222,19 +224,20 @@ def plots(keep, res):
             ax.plot(t, d["v(vo)"], color=C.SERIES[0], lw=st["lw"] * 0.75, label=lab_mod)
             ax.plot(t, d[ldo], color=C.SERIES[1], lw=st["lw"], label=lab_ldo)
             ax.axvspan(5, 7, color=C.GRID, alpha=0.6, lw=0)
+            ax.axvspan(8, 9, color=C.GRID, alpha=0.3, lw=0)
             ax.set_xlabel("time (ms)")
             ax.set_title(ttl, loc="left", fontsize=st["label"], color=C.INK2)
             ax.legend(fontsize=st["legend"], frameon=False, loc="lower right")
-        axes[0].text(6, 0.6, "cable plugged:\n95 mA", ha="center", va="bottom", fontsize=st["note"], color=C.INK2)
-        axes[1].text(6, 1.2, "armed,\ngate on", ha="center", va="bottom", fontsize=st["note"], color=C.INK2)
-        axes[0].set_ylim(0, 6.2)
-        axes[1].set_ylim(0, 14.5)
+        for ax, top, lab in ((axes[0], 7.0, "head cable\nplugged"), (axes[1], 16.2, "armed,\ngate on")):
+            ax.text(6, top, lab, ha="center", va="top", fontsize=st["note"], color=C.INK2)
+            ax.text(8.5, top, "empty", ha="center", va="top", fontsize=st["note"], color=C.INK2)
+        axes[0].set_ylim(0, 7.3)
+        axes[1].set_ylim(0, 16.8)
         h = res["iso_B0505S_5V"]["heavy"]
         l = res["iso_B0512S_5V"]["heavy"]
-        C.title(fig, st, f"Isolated supplies: AMS1117 keeps {h['ldo_headroom_V']:.1f} V of headroom, 78L05 "
-                         f"{l['ldo_headroom_V']:.1f} V (simulated)",
-                "+5V ramps in 3 ms; module model tuned to the B0505S/B0512S load-regulation data; loads estimated "
-                "from the parts' data sheets")
+        C.title(fig, st, "Isolated rails hold 3.30 V and 5.00 V, empty to loaded",
+                f"simulated at 5 V in: AMS1117 headroom {h['ldo_headroom_V']:.1f} V, 78L05 {l['ldo_headroom_V']:.1f} V "
+                "at full load; module model tuned to the data sheets' load regulation; loads estimated")
         fig.subplots_adjust(left=0.06, right=0.98, bottom=0.14 if st["tick"] < 20 else 0.15, top=0.80, wspace=0.18)
         return fig
 
