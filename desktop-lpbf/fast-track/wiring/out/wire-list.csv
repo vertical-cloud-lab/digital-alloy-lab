@@ -36,8 +36,8 @@ PE-6,PE,X1:12,shield bar,14 AWG,green/yellow,2.5 mm2,520.0,PE: the field cables'
 201-4,201,X2:6,G6:Vin-,18 AWG,white/blue,1.0 mm2,340.0,12 V converter in -,
 200-5,200,X2:3,X3:33,18 AWG,blue,1.0 mm2,690.0,+24 V to the field group (X3 33-38),
 201-5,201,X2:7,X3:25,18 AWG,white/blue,1.0 mm2,710.0,0 V to the field group (X3 25-30),
-201-6,201,X2:7,X4:22,18 AWG,white/blue,1.0 mm2,600.0,0 V to the laser common (X4 22-23),
-200-6,200,X2:3,X4:25,18 AWG,blue,1.0 mm2,610.0,+24 V to the monitor contacts (X4 25-26),
+201-6,201,X2:7,X4:20,18 AWG,white/blue,1.0 mm2,610.0,"0 V to the laser common (X4:20, twin ferrule with laser core 4)",
+200-6,200,X2:3,X4:22,18 AWG,blue,1.0 mm2,620.0,+24 V to the monitor contacts' common (X4:22),
 200-7,200,X2:3,X4:9,18 AWG,blue,1.0 mm2,660.0,+24 V to the E-stop's NC3 (K1's coil circuit),
 200-8,200,X2:4,K4:11,18 AWG,blue,1.0 mm2,1170.0,+24 V to K4's contact (argon permit),
 200-9,200,K4:11,KA3:11,18 AWG,blue,1.0 mm2,340.0,+24 V link to the VENT relay's COM,
@@ -50,7 +50,7 @@ PE-6,PE,X1:12,shield bar,14 AWG,green/yellow,2.5 mm2,520.0,PE: the field cables'
 201-8,201,X2:8,KA1:A2,18 AWG,white/blue,1.0 mm2,970.0,"0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)",
 201-9,201,X2:8,K1:A2,18 AWG,white/blue,1.0 mm2,990.0,0 V to K1's coil,
 201-10,201,K1:A2,K2:A2,18 AWG,white/blue,1.0 mm2,350.0,0 V link to K2's coil,
-201-11,201,X2:7,U10.1:IN-,18 AWG,white/blue,1.0 mm2,880.0,0 V to the opto inputs' input common (bridged U10.1-U10.10),
+201-11,201,X2:7,U10.1:A2,18 AWG,white/blue,1.0 mm2,880.0,0 V to the opto modules' A2 (bridged U10.1-U10.10 with a Finder 093.16 jumper link),
 200-15,200,X2:4,A3:12,18 AWG,blue,1.0 mm2,1650.0,SOLO plate: power + (door loop),
 201-12,201,X2:8,A3:11,18 AWG,white/blue,1.0 mm2,1630.0,SOLO plate: power 0 V (door loop),
 200-16,200,A3:12,A4:12,18 AWG,blue,1.0 mm2,220.0,SOLO block: power + (on the door),
@@ -63,25 +63,26 @@ PE-6,PE,X1:12,shield bar,14 AWG,green/yellow,2.5 mm2,520.0,PE: the field cables'
 214-1,214,A3:1,SSR1:4,18 AWG,black,1.0 mm2,1030.0,SOLO plate OUT1 - -> SSR1 control -,
 215-1,215,A4:2,SSR2:3,18 AWG,red,1.0 mm2,1140.0,SOLO block OUT1 + -> SSR2 control +,
 216-1,216,A4:1,SSR2:4,18 AWG,black,1.0 mm2,1140.0,SOLO block OUT1 - -> SSR2 control -,
-217-1,217,U11:A+,A3:10,Belden 3105A pair,pair,,1080.0,RS-485 DATA+ to the SOLO plate (address 1),
-218-1,218,U11:B-,A3:9,Belden 3105A pair,pair,,1080.0,RS-485 DATA- to the SOLO plate,
+217-1,217,U11:A+,A3:10,Belden 3105A pair,pair,,1210.0,RS-485 DATA+ to the SOLO plate (address 1),
+218-1,218,U11:B-,A3:9,Belden 3105A pair,pair,,1210.0,RS-485 DATA- to the SOLO plate,
 217-2,217,A3:10,A4:10,Belden 3105A pair,pair,,220.0,RS-485 DATA+ on to the SOLO block (address 2),
 218-2,218,A3:9,A4:9,Belden 3105A pair,pair,,220.0,RS-485 DATA-; 120 ohm across A4 9-10 (the bus's far end),
-219-1,219,U11:GND,X2:8,Belden 3105A drain,drain,,870.0,RS-485 reference: the adapter's GND to 0 V; the shield's drain at this end only,
+219-1,219,U11:GND,X2:8,Belden 3105A drain,drain,,740.0,RS-485 reference: the adapter's GND to 0 V; the shield's drain at this end only,
+USB-1,USB,U11:USB,A2:USB-A,USB A-A cable (the adapter's own),cable,,810.0,"the SOLOs' bus adapter (now on rail A) to a Pi USB port: top duct, the panel's left edge, the A-B duct",length to check against the adapter's lead
 TC-P-1,TC-P,harness TC-P +,A3:4,"type K, harness pair 1",yellow/red,,,plate TC (PID) straight to the SOLO plate: no copper terminal in the loop,
 TC-L-1,TC-L,harness TC-L +,A5:1,"type K, harness pair 2",yellow/red,,,plate TC (limit) straight to the CN708,
 TC-B-1,TC-B,block cable TC +,A4:4,"type K, block cable pair",yellow/red,,,block TC straight to the SOLO block,
-301-1,301,A1:T11,X4:1,18 AWG,blue,1.0 mm2,890.0,safety input 1 source: out to the station,
-304-1,304,X4:4,A1:T12,18 AWG,blue,1.0 mm2,900.0,"safety input 1 return, from J1 (beam tube, temperature switches)",
-305-1,305,A1:T21,X4:5,18 AWG,blue,1.0 mm2,910.0,safety input 2 source,
-308-1,308,X4:8,A1:T22,18 AWG,blue,1.0 mm2,910.0,safety input 2 return,
-311-1,311,A1:T31,X4:11,18 AWG,blue,1.0 mm2,920.0,reset/feedback: out to the RESET button,
-312-1,312,X4:12,A1:T32,18 AWG,blue,1.0 mm2,920.0,reset: back from the RESET button (no contactor feedback on the laser path),
-310-1,310,X4:10,KA6:11,18 AWG,blue,1.0 mm2,1000.0,E-stop NC3 -> HEAT_EN relay COM,
+301-1,301,A1:T11,X4:1,18 AWG,blue,1.0 mm2,870.0,safety input 1 source: out to the station,
+304-1,304,X4:4,A1:T12,18 AWG,blue,1.0 mm2,880.0,"safety input 1 return, from J1 (beam tube, temperature switches)",
+305-1,305,A1:T21,X4:5,18 AWG,blue,1.0 mm2,880.0,safety input 2 source,
+308-1,308,X4:8,A1:T22,18 AWG,blue,1.0 mm2,890.0,safety input 2 return,
+311-1,311,A1:T31,X4:11,18 AWG,blue,1.0 mm2,900.0,reset/feedback: out to the RESET button,
+312-1,312,X4:12,A1:T32,18 AWG,blue,1.0 mm2,900.0,reset: back from the RESET button (no contactor feedback on the laser path),
+310-1,310,X4:10,KA6:11,18 AWG,blue,1.0 mm2,980.0,E-stop NC3 -> HEAT_EN relay COM,
 320-1,320,KA6:14,K1:A1,18 AWG,blue,1.0 mm2,600.0,HEAT_EN relay NO -> K1 coil,
 330-1,330,A1:X1,K3:A1,18 AWG,blue,1.0 mm2,510.0,G9SE aux output (PNP) -> K3 coil,
-330-2,330,K3:A1,U10.1:IN+,18 AWG,blue,1.0 mm2,430.0,-> opto SAFETY_OK,
-330-3,330,U10.1:IN+,X3:46,18 AWG,blue,1.0 mm2,620.0,-> door-sign relay K5 (option #412),
+330-2,330,K3:A1,U10.1:A1,18 AWG,blue,1.0 mm2,430.0,-> opto SAFETY_OK,
+330-3,330,U10.1:A1,X3:46,18 AWG,blue,1.0 mm2,620.0,-> door-sign relay K5 (option #412),
 200-19,200,X2:3,X3:18,18 AWG,blue,1.0 mm2,770.0,+24 V for the door sign's interlock contact (option #412),
 201-15,201,X3:47,X3:25,18 AWG,white/blue,1.0 mm2,450.0,K5 coil return to the 0 V field group (option #412),
 201-16,201,X2:8,K3:A2,18 AWG,white/blue,1.0 mm2,990.0,K3 coil 0 V (bridged with KA1-KA8 A2),
@@ -96,7 +97,7 @@ TC-B-1,TC-B,block cable TC +,A4:4,"type K, block cable pair",yellow/red,,,block 
 200-20,200,X2:3,X3:37,18 AWG,blue,1.0 mm2,670.0,+24 V to the room OX-6 alarm relay's COM (X3:37 is in the bridged 33-38 group),covered by the bridge; listed so the relay's feed is explicit
 230-1,230,K4:14,KA1:11,18 AWG,blue,1.0 mm2,330.0,argon permit (K4 NO) -> ARGON relay COM,
 230-2,230,KA1:11,KA2:11,18 AWG,blue,1.0 mm2,330.0,argon permit -> ARGON_LOW relay COM,
-230-3,230,KA2:11,U10.6:IN+,18 AWG,blue,1.0 mm2,730.0,argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn with one CO),
+230-3,230,KA2:11,U10.6:A1,18 AWG,blue,1.0 mm2,730.0,argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn with one CO),
 400-1,400,G5:+V,F1:1,12 AWG,red,4 mm2,320.0,heater supply + -> F1,
 401-1,401,F1:2,K1:1,12 AWG,red,4 mm2,480.0,F1 -> K1 pole 1 (line),
 402-1,402,K1:2,K2:1,12 AWG,red,4 mm2,1310.0,K1 pole 1 (load) -> K2 pole 1 (line),
@@ -107,23 +108,23 @@ TC-B-1,TC-B,block cable TC +,A4:4,"type K, block cable pair",yellow/red,,,block 
 406-1,406,X3:5,G5:-V,12 AWG,black,4 mm2,1050.0,plate heaters - (X3 5-8 bridged) -> heater supply -,
 406-2,406,X3:13,G5:-V,12 AWG,black,4 mm2,1010.0,block heaters - (X3 13-16 bridged) -> heater supply - (twin ferrule),
 406-3,406,G5:-V,X2:7,18 AWG,white/blue,1.0 mm2,510.0,"heater supply - to the control 0 V: one reference (the SOLO's voltage-pulse outputs drive the SSRs' inputs, which are isolated; the bond keeps the heater bus from floating)",
-501-1,501,X5:11,U1:IN+,22 AWG,violet,0.34 mm2,580.0,GPIO 17 (ARGON) -> MOS module 1 input,
+501-1,501,X5:11,U1:IN+,22 AWG,violet,0.34 mm2,550.0,GPIO 17 (ARGON) -> MOS module 1 input,
 511-1,511,U1:OUT,KA1:A1,18 AWG,blue,1.0 mm2,370.0,MOS module 1 output -> relay KA1 coil (ARGON),
-502-1,502,X5:13,U2:IN+,22 AWG,violet,0.34 mm2,570.0,GPIO 27 (ARGON_LOW) -> MOS module 2 input,
+502-1,502,X5:13,U2:IN+,22 AWG,violet,0.34 mm2,540.0,GPIO 27 (ARGON_LOW) -> MOS module 2 input,
 512-1,512,U2:OUT,KA2:A1,18 AWG,blue,1.0 mm2,370.0,MOS module 2 output -> relay KA2 coil (ARGON_LOW),
-503-1,503,X5:15,U3:IN+,22 AWG,violet,0.34 mm2,570.0,GPIO 22 (VENT) -> MOS module 3 input,
+503-1,503,X5:15,U3:IN+,22 AWG,violet,0.34 mm2,540.0,GPIO 22 (VENT) -> MOS module 3 input,
 513-1,513,U3:OUT,KA3:A1,18 AWG,blue,1.0 mm2,370.0,MOS module 3 output -> relay KA3 coil (VENT),
-504-1,504,X5:16,U4:IN+,22 AWG,violet,0.34 mm2,560.0,GPIO 23 (TRACE_SAMPLE) -> MOS module 4 input,
+504-1,504,X5:16,U4:IN+,22 AWG,violet,0.34 mm2,530.0,GPIO 23 (TRACE_SAMPLE) -> MOS module 4 input,
 514-1,514,U4:OUT,KA4:A1,18 AWG,blue,1.0 mm2,360.0,MOS module 4 output -> relay KA4 coil (TRACE_SAMPLE),
-505-1,505,X5:18,U5:IN+,22 AWG,violet,0.34 mm2,550.0,GPIO 24 (VIBRATOR) -> MOS module 5 input,
+505-1,505,X5:18,U5:IN+,22 AWG,violet,0.34 mm2,530.0,GPIO 24 (VIBRATOR) -> MOS module 5 input,
 515-1,515,U5:OUT,KA5:A1,18 AWG,blue,1.0 mm2,360.0,MOS module 5 output -> relay KA5 coil (VIBRATOR),
-506-1,506,X5:22,U6:IN+,22 AWG,violet,0.34 mm2,550.0,GPIO 25 (HEAT_EN) -> MOS module 6 input,
+506-1,506,X5:22,U6:IN+,22 AWG,violet,0.34 mm2,520.0,GPIO 25 (HEAT_EN) -> MOS module 6 input,
 516-1,516,U6:OUT,KA6:A1,18 AWG,blue,1.0 mm2,360.0,MOS module 6 output -> relay KA6 coil (HEAT_EN),
-507-1,507,X5:7,U7:IN+,22 AWG,violet,0.34 mm2,540.0,GPIO 4 (LEDS) -> MOS module 7 input,
+507-1,507,X5:7,U7:IN+,22 AWG,violet,0.34 mm2,510.0,GPIO 4 (LEDS) -> MOS module 7 input,
 517-1,517,U7:OUT,KA7:A1,18 AWG,blue,1.0 mm2,360.0,MOS module 7 output -> relay KA7 coil (LEDS),
-508-1,508,X5:12,U8:IN+,22 AWG,violet,0.34 mm2,540.0,GPIO 18 (BEACON) -> MOS module 8 input,
+508-1,508,X5:12,U8:IN+,22 AWG,violet,0.34 mm2,510.0,GPIO 18 (BEACON) -> MOS module 8 input,
 518-1,518,U8:OUT,KA8:A1,18 AWG,blue,1.0 mm2,360.0,MOS module 8 output -> relay KA8 coil (BEACON),
-GND-1,GND,X5:6,U1:IN-,22 AWG,black,0.34 mm2,580.0,Pi GND -> MOS modules' input common (bridged U1-U8),
+GND-1,GND,X5:6,U1:IN-,22 AWG,black,0.34 mm2,550.0,Pi GND -> MOS modules' input common (bridged U1-U8),
 206-1,206,X2:15,U1:5V,22 AWG,red,0.34 mm2,1050.0,"+5 V to the MOS modules' 5 V side (bridged; Weidmüller 8937920000, 9 mA each)",terminal names to check on the module (README.md 2.3)
 521-1,521,KA1:14,X3:19,18 AWG,blue,1.0 mm2,850.0,ARGON -> G-01,
 522-1,522,KA2:14,X3:20,18 AWG,blue,1.0 mm2,870.0,ARGON_LOW -> G-02,
@@ -136,26 +137,34 @@ GND-1,GND,X5:6,U1:IN-,22 AWG,black,0.34 mm2,580.0,Pi GND -> MOS modules' input c
 528-1,528,X2:15,KA7:11,22 AWG,red,0.34 mm2,1060.0,+5 V on the LEDS relay's COM (the LEDD1B trigger is TTL; README.md 3.6),
 529-1,529,KA7:14,X3:24,22 AWG,red,0.34 mm2,920.0,LEDS -> the drivers' trigger,
 206-2,206,X2:16,X3:32,22 AWG,black,0.34 mm2,630.0,trigger return (Pi GND),
-530-1,530,KA8:14,X4:24,18 AWG,blue,1.0 mm2,960.0,BEACON -> stack green (SAFE TO OPEN),
-621-1,621,U10.1:OUT,X5:8,22 AWG,violet,0.34 mm2,530.0,"opto 1 output (NPN) -> GPIO 14 SAFETY_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-602-1,602,X4:18,U10.2:IN+,18 AWG,orange,1.0 mm2,610.0,LASER_PS_ACTIVE -> opto 2 input +,"orange: the laser's own 24 V, live with the cabinet off"
-622-1,622,U10.2:OUT,X5:10,22 AWG,violet,0.34 mm2,520.0,"opto 2 output (NPN) -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-603-1,603,X4:20,U10.3:IN+,18 AWG,orange,1.0 mm2,600.0,LASER_EMISSION -> opto 3 input +,"orange: the laser's own 24 V, live with the cabinet off"
-623-1,623,U10.3:OUT,X5:36,22 AWG,violet,0.34 mm2,510.0,"opto 3 output (NPN) -> GPIO 16 LASER_EMISSION (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-604-1,604,X4:17,U10.4:IN+,18 AWG,orange,1.0 mm2,590.0,LASER_READY -> opto 4 input +,"orange: the laser's own 24 V, live with the cabinet off"
-624-1,624,U10.4:OUT,X5:35,22 AWG,violet,0.34 mm2,510.0,"opto 4 output (NPN) -> GPIO 19 LASER_READY (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-605-1,605,K2:14,U10.5:IN+,18 AWG,blue,1.0 mm2,420.0,LIMIT_OK -> opto 5 input +,
-625-1,625,U10.5:OUT,X5:38,22 AWG,violet,0.34 mm2,500.0,"opto 5 output (NPN) -> GPIO 20 LIMIT_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-626-1,626,U10.6:OUT,X5:40,22 AWG,violet,0.34 mm2,490.0,"opto 6 output (NPN) -> GPIO 21 ROOM_O2_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-607-1,607,X3:17,U10.7:IN+,18 AWG,blue,1.0 mm2,430.0,WATER_OK -> opto 7 input +,
-627-1,627,U10.7:OUT,X5:3,22 AWG,violet,0.34 mm2,490.0,"opto 7 output (NPN) -> GPIO 2 WATER_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-608-1,608,X4:27,U10.8:IN+,18 AWG,blue,1.0 mm2,590.0,LID_CLOSED -> opto 8 input +,
-628-1,628,U10.8:OUT,X5:5,22 AWG,violet,0.34 mm2,480.0,"opto 8 output (NPN) -> GPIO 3 LID_CLOSED (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-609-1,609,K1:14,U10.9:IN+,18 AWG,blue,1.0 mm2,490.0,K1_ON -> opto 9 input +,
-629-1,629,U10.9:OUT,X5:26,22 AWG,violet,0.34 mm2,470.0,"opto 9 output (NPN) -> GPIO 7 K1_ON (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-610-1,610,X3:48,U10.10:IN+,18 AWG,blue,1.0 mm2,560.0,SIGN_LIT -> opto 10 input +,
-630-1,630,U10.10:OUT,X5:29,22 AWG,violet,0.34 mm2,470.0,"opto 10 output (NPN) -> GPIO 5 SIGN_LIT (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
-GND-2,GND,X5:9,U10.1:OUT-,22 AWG,black,0.34 mm2,530.0,Pi GND -> the opto outputs' emitters (bridged U10.1-U10.10),
+530-1,530,KA8:14,X4:21,18 AWG,blue,1.0 mm2,960.0,BEACON -> stack green (SAFE TO OPEN),
+621-1,621,U10.1:13+,X5:8,22 AWG,violet,0.34 mm2,500.0,"opto 1 output 13+ -> GPIO 14 SAFETY_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+602-1,602,X4:18,U10.2:A1,18 AWG,orange,1.0 mm2,590.0,LASER_PS_ACTIVE -> opto 2 input +,"orange: the laser's own 24 V, live with the cabinet off"
+622-1,622,U10.2:13+,X5:10,22 AWG,violet,0.34 mm2,490.0,"opto 2 output 13+ -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+603-1,603,X4:19,U10.3:A1,18 AWG,orange,1.0 mm2,590.0,LASER_EMISSION -> opto 3 input +,"orange: the laser's own 24 V, live with the cabinet off"
+623-1,623,U10.3:13+,X5:36,22 AWG,violet,0.34 mm2,490.0,"opto 3 output 13+ -> GPIO 16 LASER_EMISSION (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+604-1,604,X4:17,U10.4:A1,18 AWG,orange,1.0 mm2,580.0,LASER_READY -> opto 4 input +,"orange: the laser's own 24 V, live with the cabinet off"
+624-1,624,U10.4:13+,X5:35,22 AWG,violet,0.34 mm2,480.0,"opto 4 output 13+ -> GPIO 19 LASER_READY (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+605-1,605,K2:14,U10.5:A1,18 AWG,blue,1.0 mm2,420.0,LIMIT_OK -> opto 5 input +,
+625-1,625,U10.5:13+,X5:38,22 AWG,violet,0.34 mm2,470.0,"opto 5 output 13+ -> GPIO 20 LIMIT_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+626-1,626,U10.6:13+,X5:40,22 AWG,violet,0.34 mm2,470.0,"opto 6 output 13+ -> GPIO 21 ROOM_O2_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+607-1,607,X3:17,U10.7:A1,18 AWG,blue,1.0 mm2,430.0,WATER_OK -> opto 7 input +,
+627-1,627,U10.7:13+,X5:3,22 AWG,violet,0.34 mm2,460.0,"opto 7 output 13+ -> GPIO 2 WATER_OK (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+608-1,608,X4:23,U10.8:A1,18 AWG,blue,1.0 mm2,570.0,LID_CLOSED -> opto 8 input +,
+628-1,628,U10.8:13+,X5:5,22 AWG,violet,0.34 mm2,450.0,"opto 8 output 13+ -> GPIO 3 LID_CLOSED (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+609-1,609,K1:14,U10.9:A1,18 AWG,blue,1.0 mm2,490.0,K1_ON -> opto 9 input +,
+629-1,629,U10.9:13+,X5:26,22 AWG,violet,0.34 mm2,440.0,"opto 9 output 13+ -> GPIO 7 K1_ON (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+610-1,610,X3:48,U10.10:A1,18 AWG,blue,1.0 mm2,560.0,SIGN_LIT -> opto 10 input +,
+630-1,630,U10.10:13+,X5:29,22 AWG,violet,0.34 mm2,440.0,"opto 10 output 13+ -> GPIO 5 SIGN_LIT (pulled low when the input is on; ftctl reads it active-low, pull_up=True)",
+GND-2,GND,X5:9,U10.1:14,22 AWG,black,0.34 mm2,500.0,Pi GND -> the opto outputs' 14 (bridged U10.1-U10.10 with a second 093.16),
+PU-1,PU,X5:8,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 14 (SAFETY_OK) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-2,PU,X5:10,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 15 (LASER_PS_ACTIVE) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-3,PU,X5:36,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 16 (LASER_EMISSION) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-4,PU,X5:35,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 19 (LASER_READY) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-5,PU,X5:38,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 20 (LIMIT_OK) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-6,PU,X5:40,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 21 (ROOM_O2_OK) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-7,PU,X5:26,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 7 (K1_ON) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
+PU-8,PU,X5:29,X5:1,10 kOhm 0.25 W resistor,-,,,pull-up: GPIO 5 (SIGN_LIT) to 3.3 V,on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads
 701-1,701,X3:44,A2:MCC128 CH0,22 AWG twisted with 709,white,0.34 mm2,830.0,AO3000 4-20 mA -> 1-5 V on a 250 ohm 0.1 % shunt (CH0-AGND),
 702-1,702,X3:43,A2:MCC128 CH1,22 AWG twisted with 709,white,0.34 mm2,830.0,exhaust OX-6 4-20 mA (shunt CH1-AGND),
 703-1,703,X3:42,A2:MCC128 CH2,22 AWG twisted with 709,white,0.34 mm2,840.0,room OX-6 4-20 mA (shunt CH2-AGND),
@@ -171,9 +180,9 @@ TC3-1,TC3,stage-body TC extension,A2:MCC134 CH3,type K extension,green,,,stage b
 205-2,205,G4:+V,X2:15,18 AWG,red,1.0 mm2,920.0,+5 V to X2:15 (twin ferrule at G4:+V),
 206-4,206,G4:-V,X2:16,18 AWG,black,1.0 mm2,910.0,Pi GND to X2:16 (twin ferrule at G4:-V),
 206-5,206,X2:16,A2:MCC128 AGND,18 AWG,black,1.0 mm2,910.0,Pi GND = AGND: tied to the instruments' 0 V through 709 and to the control 0 V at X2,the single 0 V / PE bond is X2:8 -> X1:9
-810-1,810,X4:28,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: beam-tube switch NO 33-34 (BEAM_TUBE_IN),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
-811-1,811,X4:29,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: E-stop NO block (ESTOP_OK),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
-812-1,812,X4:30,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: key switch NO4 (KEY_ON),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+810-1,810,X4:24,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: beam-tube switch NO 33-34 (BEAM_TUBE_IN),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+811-1,811,X4:25,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: E-stop NO block (ESTOP_OK),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
+812-1,812,X4:26,(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: key switch NO4 (KEY_ON),no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 813-1,813,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare: lid switch is already on LID_CLOSED,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 814-1,814,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)
 815-1,815,(none),(input chosen by the supervisor run),18 AWG,blue,1.0 mm2,,reserved: spare,no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)

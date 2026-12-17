@@ -92,16 +92,12 @@ X4,14,lower,KEYb,station core 8 + laser core 6
 X4,15,upper,STa,station core 11 + laser core 7 (remote START)
 X4,16,lower,STb,station core 12 + laser core 8
 X4,17,upper,RDY,laser core 1 (Error/Ready) -> U10.4 LASER_READY
-X4,18,lower,ARM1,laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; jumper to 19
-X4,19,upper,ARM2,stack amber core
-X4,20,lower,EMI1,laser core 3 (emission ON) -> U10.3 LASER_EMISSION; jumper to 21
-X4,21,upper,EMI2,stack red core + station core 13 (EMISSION lamp +)
-X4,22,lower,LCOM1,laser core 4 (common) -> X2:7 (0 V); jumper to 23
-X4,23,upper,LCOM2,station core 14 (lamp -) + stack common core
-X4,24,lower,GRN,KA8:14 (BEACON) -> stack green core
-X4,25,upper,MON+,+24 V (X2:3) -> lid core 5 + J1 trunk core 5; jumper to 26
-X4,26,lower,MON+,station core 15 (reserved: the monitor contacts' common)
-X4,27,upper,LID,lid core 6 (NO 33-34) -> U10.8 LID_CLOSED
-X4,28,lower,BTMON,J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input
-X4,29,upper,ESMON,station core 16 (E-stop NO block): reserved for the supervisor run
-X4,30,lower,KYMON,"station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"
+X4,18,lower,ARM,laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; field side: laser core 2 + stack amber core (twin ferrule)
+X4,19,upper,EMI,laser core 3 (emission ON) -> U10.3 LASER_EMISSION; field side: stack red core + station core 13 (EMISSION lamp +) (twin ferrule); internal side: laser core 3 + the opto wire (twin ferrule)
+X4,20,lower,LCOM,"laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station core 14 (lamp -) + stack common core (twin ferrule)"
+X4,21,upper,GRN,KA8:14 (BEACON) -> stack green core
+X4,22,lower,MON+,"+24 V (X2:3) + station core 15 (twin ferrule, internal side) -> lid core 5 + J1 trunk core 5 (twin ferrule, field side): the monitor contacts' common"
+X4,23,upper,LID,lid core 6 (NO 33-34) -> U10.8 LID_CLOSED
+X4,24,lower,BTMON,J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input
+X4,25,upper,ESMON,station core 16 (E-stop NO block): reserved for the supervisor run
+X4,26,lower,KYMON,"station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"

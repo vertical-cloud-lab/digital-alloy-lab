@@ -87,8 +87,9 @@ MODEL_DEV = {    # designation -> (model name prefix, index, count, what)
 for _i in range(8):
     MODEL_DEV[f"KA{_i + 1}"] = ("Pi output relays (8 x PLC-RSC-24DC/21)", _i, 8, "Phoenix PLC-RSC-24DC/21, 1 CO")
     MODEL_DEV[f"U{_i + 1}"] = ("Pi output interface: 8 x Weidm", _i, 8, "Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)")
-for _i in range(10):     # the ten opto inputs take the drawn 16-ch board's 70 mm on rail B (section 4 of README.md)
-    MODEL_DEV[f"U10.{_i + 1}"] = ("16-channel opto input board", _i, 10, "opto input, 24 V PNP in, NPN out")
+for _i in range(10):     # the ten opto inputs take the drawn 16-ch board's 70 mm on rail B (README.md 2.2)
+    MODEL_DEV[f"U10.{_i + 1}"] = ("16-channel opto input board", _i, 10, "Finder 38.81.7.024.7048 opto module "
+                                  "(6.2 mm; A1/A2 in, 13+/14 out); alternate Phoenix PLC-OSC-24DC/48DC/100, 2966728")
 
 DOOR = {"A3", "A4", "A5"}
 SIDE_TOP = {"A", "B"}        # which duct a device's top / bottom terminals open into, by rail
@@ -104,37 +105,49 @@ def dev_box(d):
     if d == "X3" and "F1" in NEW_DEV:             # X3 moves +u to make room for F1 (README.md 4.2)
         dx = NEW_DEV["F1"]["u1"] + 1.0 - u0
         u0, u1 = u0 + dx, u1 + dx
-    if d == "U11" and "X5" in NEW_DEV:            # the USB-RS485 adapter moves 20 mm +u (README.md 4.3)
-        u0, u1 = u0 + 20.0, u1 + 20.0
     return dict(u0=u0, u1=u1, v0=v0, v1=v1, door=d in DOOR)
 
 
-# devices this design adds (not in the model yet): panel boxes in the cabinet frame (estimates, README.md section 4)
-RB = POS["rails"]["B"]
-_rs485 = dev_box("U11") if False else None
+# devices this design adds or moves (not in the model yet): panel boxes in the cabinet frame (README.md section 4)
+RA, RB = POS["rails"]["A"], POS["rails"]["B"]
 NEW_DEV = {}
+LAYOUT = {}      # rail ends and margins, for README.md 4 and tables.md
 
 
 def _add_new():
+    # U11, the USB-RS485 adapter, moves from rail B to rail A's free right end; rail A's end clamp moves past it
     b = bbox("USB-RS485 adapter")
-    u_end = to_cab(0, b[4], 0)[0]                  # the adapter's +u end
-    shift = 20.0                                   # the adapter moves 20 mm +u for the ribbon's plug (README 4.3)
-    u = u_end + shift + 1.0
-    NEW_DEV["X5"] = dict(u0=u, u1=u + X5_W, v0=RB["v"] - 45.0, v1=RB["v"] + 45.0, door=False)
+    u11_w = b[4] - b[1]
+    _, v0, _ = to_cab(b[0], b[1], b[2])
+    _, v1, _ = to_cab(b[3], b[4], b[5])
+    ca = bbox("End clamp, rail A right")
+    ua = to_cab(0, ca[1], 0)[0] + 1.0
+    NEW_DEV["U11"] = dict(u0=ua, u1=ua + u11_w, v0=RA["v"] - (RB["v"] - v0), v1=RA["v"] + (v1 - RB["v"]), door=False)
+    LAYOUT["railA_end_clamp"] = (round(ua + u11_w + 1.0, 1), round(ua + u11_w + 10.0, 1))
+    LAYOUT["railA_free"] = round(RA["u1"] - (ua + u11_w + 10.0), 1)
+    # rail B: X5 (the IDC40 breakout) right of the Pi node, then X4 (double level) and the end clamp
+    pi = bbox("Pi node: Raspberry Pi 5, MCC 134, MCC 128")
+    u = to_cab(0, pi[4], 0)[0] + 1.0
+    NEW_DEV["X5"] = dict(u0=u, u1=u + X5_W, v0=RB["v"] - 38.1, v1=RB["v"] + 38.1, door=False)
     u += X5_W + 1.0
     n4 = math.ceil(len(X4) / 2)
-    NEW_DEV["X4"] = dict(u0=u, u1=u + n4 * X4_PITCH, v0=RB["v"] - 30.0, v1=RB["v"] + 30.0, door=False)
+    NEW_DEV["X4"] = dict(u0=u, u1=u + n4 * X4_PITCH, v0=RB["v"] - 37.5, v1=RB["v"] + 37.5, door=False)
     NEW_DEV["X4"]["n"] = n4
-    u += n4 * X4_PITCH + 1.0
+    u += n4 * X4_PITCH + X4_END + 1.0
     NEW_DEV["_railB_end"] = dict(u0=u, u1=u + 9.0, v0=0, v1=0, door=False)
-    # F1 goes on rail C between SSR2 and X3 (X3 moves 18 mm +u into rail C's free end; README 4.2)
+    LAYOUT["railB_end_clamp"] = (round(u, 1), round(u + 9.0, 1))
+    LAYOUT["railB_free"] = round(RB["u1"] - (u + 9.0), 1)
+    # F1 goes on rail C between SSR2 and X3 (X3 moves 18.5 mm +u into rail C's free end; README 4.2)
     s2 = bbox("SSR zone 2: Crydom D1D20 on heat sink")
     uf = to_cab(0, s2[4], 0)[0] + 1.0
     NEW_DEV["F1"] = dict(u0=uf, u1=uf + 17.5, v0=158.0 - 40.0, v1=158.0 + 40.0, door=False)
+    x3 = dev_box("X3")
+    LAYOUT["railC_free"] = round(POS["rails"]["C"]["u1"] - (x3["u1"] + 1.0 + 9.0), 1)
 
 
-X5_W = 52.0      # the IDC40 DIN breakout's width along the rail (estimate until README 4.3's part is read)
-X4_PITCH = 5.2   # double-level feed-through terminals, 5.2 mm a position (estimate: the class's usual width)
+X5_W = 91.4      # Winford BRKG2X20-L-DIN: 3.6 in along the rail (source: winford.com drawing, README.md 4.3)
+X4_PITCH = 6.0   # AutomationDirect DN-D10-A double-level block: 6 mm wide, 75 mm tall (source: AD catalog tTBL-99)
+X4_END = 2.0     # DN-DEC10 end cover (estimate: its thickness is not printed)
 
 # ------------------------------------------------------------------------------------------------------------------
 # 2. Terminal strips
@@ -208,19 +221,19 @@ X4 = [
     ("13", "KEYa", "station core 7 + laser core 5 (remote key)"), ("14", "KEYb", "station core 8 + laser core 6"),
     ("15", "STa", "station core 11 + laser core 7 (remote START)"), ("16", "STb", "station core 12 + laser core 8"),
     ("17", "RDY", "laser core 1 (Error/Ready) -> U10.4 LASER_READY"),
-    ("18", "ARM1", "laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; jumper to 19"),
-    ("19", "ARM2", "stack amber core"),
-    ("20", "EMI1", "laser core 3 (emission ON) -> U10.3 LASER_EMISSION; jumper to 21"),
-    ("21", "EMI2", "stack red core + station core 13 (EMISSION lamp +)"),
-    ("22", "LCOM1", "laser core 4 (common) -> X2:7 (0 V); jumper to 23"),
-    ("23", "LCOM2", "station core 14 (lamp -) + stack common core"),
-    ("24", "GRN", "KA8:14 (BEACON) -> stack green core"),
-    ("25", "MON+", "+24 V (X2:3) -> lid core 5 + J1 trunk core 5; jumper to 26"),
-    ("26", "MON+", "station core 15 (reserved: the monitor contacts' common)"),
-    ("27", "LID", "lid core 6 (NO 33-34) -> U10.8 LID_CLOSED"),
-    ("28", "BTMON", "J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input"),
-    ("29", "ESMON", "station core 16 (E-stop NO block): reserved for the supervisor run"),
-    ("30", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"),
+    ("18", "ARM", "laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; field side: laser core 2 + stack amber core "
+     "(twin ferrule)"),
+    ("19", "EMI", "laser core 3 (emission ON) -> U10.3 LASER_EMISSION; field side: stack red core + station core 13 "
+     "(EMISSION lamp +) (twin ferrule); internal side: laser core 3 + the opto wire (twin ferrule)"),
+    ("20", "LCOM", "laser core 4 (common) + the 0 V feed from X2:7 (twin ferrule, internal side); field side: station "
+     "core 14 (lamp -) + stack common core (twin ferrule)"),
+    ("21", "GRN", "KA8:14 (BEACON) -> stack green core"),
+    ("22", "MON+", "+24 V (X2:3) + station core 15 (twin ferrule, internal side) -> lid core 5 + J1 trunk core 5 "
+     "(twin ferrule, field side): the monitor contacts' common"),
+    ("23", "LID", "lid core 6 (NO 33-34) -> U10.8 LID_CLOSED"),
+    ("24", "BTMON", "J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input"),
+    ("25", "ESMON", "station core 16 (E-stop NO block): reserved for the supervisor run"),
+    ("26", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"),
 ]
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -275,8 +288,8 @@ w(200, "X2:2", "G6:Vin+", "18 AWG", DCP, "12 V converter in +")
 w(201, "X2:6", "G6:Vin-", "18 AWG", DC0, "12 V converter in -")
 w(200, "X2:3", "X3:33", "18 AWG", DCP, "+24 V to the field group (X3 33-38)")
 w(201, "X2:7", "X3:25", "18 AWG", DC0, "0 V to the field group (X3 25-30)")
-w(201, "X2:7", "X4:22", "18 AWG", DC0, "0 V to the laser common (X4 22-23)")
-w(200, "X2:3", "X4:25", "18 AWG", DCP, "+24 V to the monitor contacts (X4 25-26)")
+w(201, "X2:7", "X4:20", "18 AWG", DC0, "0 V to the laser common (X4:20, twin ferrule with laser core 4)")
+w(200, "X2:3", "X4:22", "18 AWG", DCP, "+24 V to the monitor contacts' common (X4:22)")
 w(200, "X2:3", "X4:9", "18 AWG", DCP, "+24 V to the E-stop's NC3 (K1's coil circuit)")
 w(200, "X2:4", "K4:11", "18 AWG", DCP, "+24 V to K4's contact (argon permit)")
 w(200, "K4:11", "KA3:11", "18 AWG", DCP, "+24 V link to the VENT relay's COM")
@@ -289,7 +302,8 @@ w(201, "X2:8", "U1:0V", "18 AWG", DC0, "0 V to the MOS modules' output side (bri
 w(201, "X2:8", "KA1:A2", "18 AWG", DC0, "0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)")
 w(201, "X2:8", "K1:A2", "18 AWG", DC0, "0 V to K1's coil")
 w(201, "K1:A2", "K2:A2", "18 AWG", DC0, "0 V link to K2's coil")
-w(201, "X2:7", "U10.1:IN-", "18 AWG", DC0, "0 V to the opto inputs' input common (bridged U10.1-U10.10)")
+w(201, "X2:7", "U10.1:A2", "18 AWG", DC0, "0 V to the opto modules' A2 (bridged U10.1-U10.10 with a Finder 093.16 "
+  "jumper link)")
 # --- 210: the door's controllers (through the hinge loop)
 w(200, "X2:4", "A3:12", "18 AWG", DCP, "SOLO plate: power + (door loop)")
 w(201, "X2:8", "A3:11", "18 AWG", DC0, "SOLO plate: power 0 V (door loop)")
@@ -310,6 +324,8 @@ w(217, "A3:10", "A4:10", "Belden 3105A pair", "pair", "RS-485 DATA+ on to the SO
 w(218, "A3:9", "A4:9", "Belden 3105A pair", "pair", "RS-485 DATA-; 120 ohm across A4 9-10 (the bus's far end)")
 w(219, "U11:GND", "X2:8", "Belden 3105A drain", "drain", "RS-485 reference: the adapter's GND to 0 V; the shield's "
   "drain at this end only")
+w("USB", "U11:USB", "A2:USB-A", "USB A-A cable (the adapter's own)", "cable", "the SOLOs' bus adapter (now on rail A) "
+  "to a Pi USB port: top duct, the panel's left edge, the A-B duct", "length to check against the adapter's lead")
 w("TC-P", "harness TC-P +", "A3:4", "type K, harness pair 1", "yellow/red", "plate TC (PID) straight to the SOLO "
   "plate: no copper terminal in the loop")
 w("TC-L", "harness TC-L +", "A5:1", "type K, harness pair 2", "yellow/red", "plate TC (limit) straight to the CN708")
@@ -324,8 +340,8 @@ w(312, "X4:12", "A1:T32", "18 AWG", DCP, "reset: back from the RESET button (no 
 w(310, "X4:10", "KA6:11", "18 AWG", DCP, "E-stop NC3 -> HEAT_EN relay COM")
 w(320, "KA6:14", "K1:A1", "18 AWG", DCP, "HEAT_EN relay NO -> K1 coil")
 w(330, "A1:X1", "K3:A1", "18 AWG", DCP, "G9SE aux output (PNP) -> K3 coil")
-w(330, "K3:A1", "U10.1:IN+", "18 AWG", DCP, "-> opto SAFETY_OK")
-w(330, "U10.1:IN+", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
+w(330, "K3:A1", "U10.1:A1", "18 AWG", DCP, "-> opto SAFETY_OK")
+w(330, "U10.1:A1", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
 w(200, "X2:3", "X3:18", "18 AWG", DCP, "+24 V for the door sign's interlock contact (option #412)")
 w(201, "X3:47", "X3:25", "18 AWG", DC0, "K5 coil return to the 0 V field group (option #412)")
 w(201, "X2:8", "K3:A2", "18 AWG", DC0, "K3 coil 0 V (bridged with KA1-KA8 A2)")
@@ -343,7 +359,7 @@ w(200, "X2:3", "X3:37", "18 AWG", DCP, "+24 V to the room OX-6 alarm relay's COM
   "covered by the bridge; listed so the relay's feed is explicit")
 w(230, "K4:14", "KA1:11", "18 AWG", DCP, "argon permit (K4 NO) -> ARGON relay COM")
 w(230, "KA1:11", "KA2:11", "18 AWG", DCP, "argon permit -> ARGON_LOW relay COM")
-w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
+w(230, "KA2:11", "U10.6:A1", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
   "K4 is drawn with one CO)")
 # --- 400: heater power (12 AWG; the T3 bed's 16.7 A; F1's size belongs to the installation and power run)
 w(400, "G5:+V", "F1:1", "12 AWG", "red", "heater supply + -> F1")
@@ -379,19 +395,28 @@ w(527, "G6:Vout-", "X3:31", "18 AWG", "black", "12 V return -> motor's other lea
 w(528, "X2:15", "KA7:11", "22 AWG", "red", "+5 V on the LEDS relay's COM (the LEDD1B trigger is TTL; README.md 3.6)")
 w(529, "KA7:14", "X3:24", "22 AWG", "red", "LEDS -> the drivers' trigger")
 w(206, "X2:16", "X3:32", "22 AWG", "black", "trigger return (Pi GND)")
-w(530, "KA8:14", "X4:24", "18 AWG", DCP, "BEACON -> stack green (SAFE TO OPEN)")
+w(530, "KA8:14", "X4:21", "18 AWG", DCP, "BEACON -> stack green (SAFE TO OPEN)")
 # --- 600: inputs: field / panel -> opto -> GPIO (X5)
-INS = [(1, 14, "SAFETY_OK", "A1:X1 (wired above)"), (2, 15, "LASER_PS_ACTIVE", "X4:18"), (3, 16, "LASER_EMISSION", "X4:20"),
+INS = [(1, 14, "SAFETY_OK", "A1:X1 (wired above)"), (2, 15, "LASER_PS_ACTIVE", "X4:18"), (3, 16, "LASER_EMISSION", "X4:19"),
        (4, 19, "LASER_READY", "X4:17"), (5, 20, "LIMIT_OK", "K2:14"), (6, 21, "ROOM_O2_OK", "argon permit (wired above)"),
-       (7, 2, "WATER_OK", "X3:17"), (8, 3, "LID_CLOSED", "X4:27"), (9, 7, "K1_ON", "K1:14"), (10, 5, "SIGN_LIT", "X3:48")]
+       (7, 2, "WATER_OK", "X3:17"), (8, 3, "LID_CLOSED", "X4:23"), (9, 7, "K1_ON", "K1:14"), (10, 5, "SIGN_LIT", "X3:48")]
 for k, g, nm, src in INS:
     if not src.endswith("(wired above)"):
-        w(600 + k, src, f"U10.{k}:IN+", "18 AWG", EXT if src.startswith("X4:1") or src.startswith("X4:20") else DCP,
+        w(600 + k, src, f"U10.{k}:A1", "18 AWG", EXT if src in ("X4:17", "X4:18", "X4:19") else DCP,
           f"{nm} -> opto {k} input +", "orange: the laser's own 24 V, live with the cabinet off" if src in
-          ("X4:17", "X4:18", "X4:20") else "")
-    w(620 + k, f"U10.{k}:OUT", f"X5:{PIN_OF[g]}", "22 AWG", LOG, f"opto {k} output (NPN) -> GPIO {g} {nm} (pulled low "
+          ("X4:17", "X4:18", "X4:19") else "")
+    w(620 + k, f"U10.{k}:13+", f"X5:{PIN_OF[g]}", "22 AWG", LOG, f"opto {k} output 13+ -> GPIO {g} {nm} (pulled low "
       "when the input is on; ftctl reads it active-low, pull_up=True)")
-w("GND", "X5:9", "U10.1:OUT-", "22 AWG", "black", "Pi GND -> the opto outputs' emitters (bridged U10.1-U10.10)")
+w("GND", "X5:9", "U10.1:14", "22 AWG", "black", "Pi GND -> the opto outputs' 14 (bridged U10.1-U10.10 with a second "
+  "093.16)")
+# pull-ups: the Finder module's output is rated down to 0.05 mA; the Pi's own ~50 kOhm pull-up gives only ~50-66 uA,
+# so each input gets 10 kOhm to 3.3 V (0.33 mA) on the breakout's solder pads. GPIO 2 and 3 already have the Pi's
+# 1.8 kOhm pull-ups (README.md 2.2)
+for k, g, nm, src in INS:
+    if g in (2, 3):
+        continue
+    w("PU", f"X5:{PIN_OF[g]}", "X5:1", "10 kOhm 0.25 W resistor", "-", f"pull-up: GPIO {g} ({nm}) to 3.3 V",
+      "on X5's pads (3 a pin at 0.1 in.); the resistors' far legs on a bare bus wire to pin 1's pads")
 # --- 700: analog and thermocouples (MCC 128, MCC 134)
 w(701, "X3:44", "A2:MCC128 CH0", "22 AWG twisted with 709", "white", "AO3000 4-20 mA -> 1-5 V on a 250 ohm 0.1 % shunt "
   "(CH0-AGND)")
@@ -414,8 +439,8 @@ w(206, "G4:-V", "X2:16", "18 AWG", "black", "Pi GND to X2:16 (twin ferrule at G4
 w(206, "X2:16", "A2:MCC128 AGND", "18 AWG", "black", "Pi GND = AGND: tied to the instruments' 0 V through 709 and "
   "to the control 0 V at X2", "the single 0 V / PE bond is X2:8 -> X1:9")
 # --- reserved for the supervisor run (an input per safety contact; README.md 2.4)
-for i, (term, what) in enumerate((("X4:28", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
-                                  ("X4:29", "E-stop NO block (ESTOP_OK)"), ("X4:30", "key switch NO4 (KEY_ON)"),
+for i, (term, what) in enumerate((("X4:24", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
+                                  ("X4:25", "E-stop NO block (ESTOP_OK)"), ("X4:26", "key switch NO4 (KEY_ON)"),
                                   ("(none)", "spare: lid switch is already on LID_CLOSED"),
                                   ("(none)", "spare"), ("(none)", "spare"))):
     w(810 + i, term, "(input chosen by the supervisor run)", "18 AWG", DCP, f"reserved: {what}",
@@ -446,8 +471,10 @@ def side(dev, t):
     if dev.startswith("KA") or dev in ("K3", "K4"):
         return "bottom" if t0 in ("A1", "A2") else "top"
     if dev.startswith("U10."):
-        return "bottom" if t0.startswith("IN") else "top"
-    if dev.startswith("U") and dev != "U11":
+        return "bottom" if t0 in ("A1", "A2") else "top"
+    if dev == "U11":
+        return "top" if t0 == "USB" else "bottom"
+    if dev.startswith("U"):
         return "top" if t0.startswith("IN") or t0 == "5V" else "bottom"
     if dev == "X4":
         return "top"            # the field side; internal wires use the lower face (see panel_len)
@@ -478,7 +505,7 @@ def anchor(term, field=False):
     b = dev_box(dev)
     uc = (b["u0"] + b["u1"]) / 2
     if dev in ("X1", "X2", "X3", "X4") and t.split()[0].isdigit():
-        n = dict(X1=12, X2=16, X3=48, X4=NEW_DEV.get("X4", {}).get("n", 18))[dev]
+        n = dict(X1=12, X2=16, X3=48, X4=NEW_DEV["X4"]["n"])[dev]
         k = int(t.split()[0]) - 1
         if dev == "X4":
             k //= 2
@@ -841,7 +868,7 @@ def main():
     rows = []
     for r in W:
         seq[r["node"]] = seq.get(r["node"], 0) + 1
-        L = panel_len(r["a"], r["b"])
+        L = None if "resistor" in r["size"] else panel_len(r["a"], r["b"])
         rows.append(dict(wire=f"{r['node']}-{seq[r['node']]}", node=r["node"], from_=r["a"], to=r["b"],
                          size=r["size"], color=r["color"],
                          ferrule=FERRULE.get(r["size"].split(" twisted")[0], ""),
