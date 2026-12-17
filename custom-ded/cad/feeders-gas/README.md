@@ -22,6 +22,10 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
 - **Weighing feeder:** the whole module (hopper, disc, motor, housing and powder) sits on one 5 kg TAL220B cell, so
   the carrier gas's drag and pressure act inside the weighed body. The module weighs 3.0 kg, so with a 0.5 kg lot
   the cell carries 70% of its rating.
+- **Gas panel plumbing (sized, not drawn):** the main and purge path needs 10 mm tube. At the gas budget's 200 L/min
+  purge, a 4 mm bore would run 52 m/s and lose 0.54 bar per meter. The regulator and the valves are big enough.
+  The purge rotameter (RMC-104) tops out at 161 L/min of argon, which covers the 100 L/min purge but not 200 L/min;
+  the RMC-105, in the same body, would.
 - **Checks:** `checks.py` finds 0 clashes in all 8 build states of the baseline and all 7 of the rack variant.
 - **Grades** (60 parts in this subsystem): A 2, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO listing
