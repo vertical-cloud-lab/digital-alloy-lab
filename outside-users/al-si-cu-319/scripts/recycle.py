@@ -557,6 +557,14 @@ def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dic
         rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f} | {r.pellets_o_ppm:.0f} | {r.pellets_max_run_o_ppm:.0f} | "
                     f"{r.pellets_mean_pass:.1f} |")
     out["loop_oxygen"] = "\n".join(rows)
+    rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | "
+            "+ oversize pressed into pellets |", "|---|---|---|---|---|---|"]
+    for e in ORDER:
+        r = t.loc[e]
+        cell = lambda k: f"{r[k + '_o_ppm']:.0f} / {r[k + '_max_run_o_ppm']:.0f}, {r[k + '_mean_pass']:.1f} melts"  # noqa: E731
+        rows.append(f"| {NAMES[e]} | {r.one_pass_o_ppm:.0f}, 1 melt | {cell('solid')} | {cell('cups')} | {cell('foil')} | "
+                    f"{cell('pellets')} |")
+    out["loop_o_routes"] = "\n".join(rows)
     rows = ["| Estimate | y: 15–63 µm | o: 63–250 µm | s: >250 µm shot | f: <15 µm | k: skull | L: lost | Basis |",
             "|---|---|---|---|---|---|---|---|"]
     for e in ORDER:

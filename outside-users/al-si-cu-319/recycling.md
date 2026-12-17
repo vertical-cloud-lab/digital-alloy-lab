@@ -276,6 +276,18 @@ Re-melts counted are those after the first melt while the in-range powder stays 
 - **Fines below 15 µm: never.** One re-melt as the whole charge puts the in-range powder at 1,039 ppm in the central
   case, and even at half a charge it is 697 ppm.
 
+**Per route, over a whole campaign** (central case; 15–63 µm powder O, average / worst run, ppm, and the mean
+number of melts each gram has been through; simulated):
+
+<!-- BEGIN loop_o_routes -->
+| Estimate | One pass | Skull and shot re-charged | + oversize in cups | + oversize in foil packets | + oversize pressed into pellets |
+|---|---|---|---|---|---|
+| Low | 367, 1 melt | 372 / 406, 1.5 melts | 386 / 445, 1.7 melts | 423 / 526, 2.9 melts | 439 / 547, 4.1 melts |
+| Mid | 355, 1 melt | 357 / 357, 1.1 melts | 369 / 423, 1.2 melts | 418 / 529, 2.1 melts | 441 / 554, 3.2 melts |
+| Tuned setup | 356, 1 melt | 357 / 378, 1.1 melts | 369 / 406, 1.1 melts | 408 / 555, 1.9 melts | 425 / 580, 2.5 melts |
+| High | 359, 1 melt | 362 / 397, 1.2 melts | 375 / 418, 1.3 melts | 395 / 480, 1.8 melts | 404 / 473, 2.1 melts |
+<!-- END loop_o_routes -->
+
 **What never goes back:** the fines below 15 µm, the skull's dross cap, anything wetted by coolant or stored undried
 for weeks, and revert from a run whose chamber read above 100 ppm O₂ during the pour, unless inert gas fusion clears
 it.
@@ -413,7 +425,7 @@ E2792) with the O (§6).
 
 ## 5. Setup audit: which runs show what the machine can do
 
-Sterling expects better yields once the booster setup and plate are right. This is what each run used, from the run log
+Sterling expects better yields once the booster setup and plate are right. Every run used the same 40 kHz sonotrode and transducer (the generator is fixed at 40 kHz), so the booster, the plate and the amplitude are what changed. This is what each run used, from the run log
 ([PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286)'s `atomizer-runs/runs.csv`), issues
 [159](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159) and
 [219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219), and the training notes. The booster ratio is
@@ -543,7 +555,7 @@ about 0.6 kg. The plan below uses about 1.2 kg of fresh 4047 (four 300 g charges
 |---|---|---|
 | R1 | 300 g fresh 4047 | Pass 1 with the tuned setup: the split and the PSD, O and H by sieve cut |
 | R2 | 300 g fresh 4047, amplitude 80 % if R1 was stable at 90 % | Repeatability, the effect of amplitude, and more oversize for R3 |
-| R3 | 300 g of revert only: the 63–250 µm cut of R1 and R2 by the chosen route, plus their shot and trimmed skull | Pass 2 at 100 % revert: φ (the strongest signal) and the route's η |
+| R3 | 300 g of revert only: the 63–250 µm cut of R1 and R2 pressed into pellets (in foil packets if no press is found), their shot and trimmed skull, and the dry chips from cutting the R1–R2 slugs | Pass 2 at 100 % revert: φ (the strongest signal) and the route's η |
 | R4 | 150 g revert + 150 g fresh | Pass 2 at the 50 % blend the campaign would use |
 | R5 | 300 g of the R3 and R4 revert | Pass 3: does oxygen keep climbing or level off? |
 
