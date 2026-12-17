@@ -29,9 +29,10 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 2. **Clean the media off before the disc meets powder** (*source*: beat 7.0069): brush, then wipe with isopropanol
    and lint-free wipes, both faces and the three countersunk holes. A bead left under the disc tilts it.
 3. **Check the face:** hold it under a lamp; no mirror image of the lamp (*source*: beat 7.0024).
-4. **Measure** on a surface plate: the thickness at three points with a micrometer, and the flatness of the top face
-   with a dial indicator or a straightedge and feeler gauges. Pass: flat to 0.02 mm (*source*: beat 7.0024) and above
-   the reuse limit's thickness (§4).
+4. **Measure** on the shop's surface plate: the thickness at three points with a micrometer, and the flatness of the
+   top face with the shop's dial indicator on a stand. Feeler gauges can't show 0.02 mm here: the thinnest leaf in a
+   metric set sold in the US is 0.03 mm (*source*: Mitutoyo's Series 184 list at Penn Tool, read 2026-12-17). Pass:
+   flat to 0.02 mm (*source*: beat 7.0024) and above the reuse limit's thickness (§4).
 5. **Mark its id** on the underside (D01, D02, ...) with an etching pen, never a punch: a raised burr would tilt it.
 6. **Log** the id, thickness, flatness and reuse count in the disc log ([`forms/disc-log.csv`](forms/disc-log.csv)),
    and bag it until it is fitted.
@@ -63,15 +64,20 @@ powder in the box (after a build, [P-07e](07e-depowder.md) has already cleared i
    that is proud means the countersink needs recutting (§4).
 7. **Level and flatness check, in the well:**
    1. Bring the disc's face level with the well top with `ftctl` (its build start, 15.5 mm, is an estimate set at
-      commissioning, *source* `control/ftctl/config.py`).
+      commissioning, *source* `control/ftctl/config.py`), **then lower it 0.05 mm** (*estimate*), so every gap falls
+      on the feeler set's 0.03-0.10 mm leaves, which step by 0.01 mm (Mitutoyo 184-307S, *source*: Penn Tool's page,
+      read 2026-12-17; a row in [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv)).
    2. Lay the straightedge across the well top over the disc, along x and then along y.
-   3. With feeler gauges, find the gap at the center and near each edge of the Ø30 build area.
+   3. With the feeler gauges, find the gap at the center and near each edge of the Ø30 build area: the thickest leaf
+      that slides in with a light drag. If the straightedge rocks on the disc, the face is proud: lower it another
+      0.05 mm and count that in step 5.
    4. **Pass if every gap is within ±0.02 mm of their mean** (*estimate*: two-thirds of a 30 µm layer, and the blasted
       disc's own 0.02 mm, *source* beat 7.0024). If not, take the disc off, clean both faces again, and refit. If it
       fails twice, check it on the surface plate (§2.4).
-   5. **The build start:** if the disc's face isn't flush at 15.5 mm (a thinner, reconditioned disc sits lower),
-      find the stage position where it is flush, and use it as this build's start. Today that is a value typed into
-      `ftctl`'s `Motion.piston_build_start_mm`; a per-disc setting is a request for the supervisor-features run.
+   5. **The build start:** the mean gap less the amount lowered is how far the face sits below flush at 15.5 mm (a
+      thinner, reconditioned disc sits lower). If that is more than 0.01 mm (*estimate*: one leaf step), move the
+      start by it and use that as this build's start. Today that is a value typed into `ftctl`'s
+      `Motion.piston_build_start_mm`; a per-disc setting is a request for the supervisor-features run.
 8. **Log** the disc's id against the build.
 
 ## 4. After the build: recondition, and the reuse limit
