@@ -351,10 +351,11 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    contacts to `JOINTS_FG` and re-run the checks.
 9. **Purge rotameter range (BOM G02):** the RMC-104 reads 16-161 L/min of argon. If purges at 200 L/min are wanted,
    order the RMC-105-SSV (24-241 L/min, same body) instead. The low end then rises from 16 to 24 L/min.
-10. **Trial merge with the other five branches (local only, never pushed).** On 2026-12-17 at 06:15 UTC, and again
-    at 07:05 UTC on the same heads, I merged the heads of PRs 531 (coaxial head), 536 (motion and bed), 538 (lower
-    bay), 529 (enclosure) and 534 (laser and fiber) into this branch in a scratch worktree. Three conflicts, all
-    mechanical:
+10. **Trial merge with the other five branches (local only, never pushed).** On 2026-12-17 at 06:15 UTC, again at
+    07:05 UTC on the same heads, and at 08:13 UTC on this branch's `e9d06e15` (rotameter from Dwyer's STEP, the
+    shorter KQ2E06-00A unions, the MFC screws) with the same five heads, I merged the heads of PRs 531 (coaxial
+    head, `96bf6a80`), 536 (motion and bed, `d6be186b`), 538 (lower bay, `d043f8d4`), 529 (enclosure, `74aeee7e`)
+    and 534 (laser and fiber, `86c1f717`) into this branch in a scratch worktree. Three conflicts, all mechanical:
     - `checks.py`: each branch appends its own `JOINTS += ...` line at the same spot. Keep all of them.
     - `model.py`, `hose_route`: keep this branch's one-line delegation (item 1). PR 531's `MIX_Z` and `HOSE_K` go
       with it; nothing else uses them.
@@ -363,7 +364,8 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
       as LB`), then `ps = LB.swap(ps, sys.modules[__name__], state)`, then PR 529's return line. Dropping the import
       gives `NameError: name 'LB' is not defined`.
 
-    The merged model (215 parts) built and passed `checks.py` in both variants. No clash involved this subsystem
+    The merged model (216 parts at 08:13, 215 before the MFC screws) built and passed `checks.py` in both variants
+    each time. No clash involved this subsystem
     in any build state. The one clash was between two enclosure parts, the laser-safety window frame and the glove
     ports (36 mm³, state 7, in both variants). The main hose, now ending at PR 531's gland, keeps its 110 mm minimum radius at the rail
     bend. The span's own minimum radius is 283 mm or more, the hose clears the frame rails by 14.6 mm (14.1 on this
