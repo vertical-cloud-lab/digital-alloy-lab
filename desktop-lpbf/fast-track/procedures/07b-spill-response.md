@@ -4,6 +4,7 @@
 > Closes the every-step video's gap at 2:42:56 (beat 7.0017): "Not written: FT-1's spill response (PR 266's fire
 > steps: E-stop, leave, call 911)". It builds on those steps, PR 266's [`safety.md`](../../safety.md) §12 item 9.
 > Reviewers: EHS (the size limit for a spill a user cleans up, the waste, questions EHS-S1 to EHS-S3).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17.
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
 
@@ -21,9 +22,11 @@ Signs: smoke, glow, sparks, a hot spot, a crackling sound, or heat from a pile o
    are in the room.
 4. **Never use water, CO₂ or compressed air on a metal fire.** Water on hot aluminum gives off hydrogen; CO₂ and air
    jets scatter the powder.
-5. A small fire may be fought **only by a person trained on the Class D extinguisher** (S3), or smothered with the
-   Class D agent or dry sand from the spill kit (S19), poured gently from close by so it doesn't scatter the powder.
-   If it doesn't go out at once, leave.
+5. A small fire may be fought **only by a person trained on the Class D extinguisher** (S3: the room's own Amerex
+   B570, in CB 154 since February 2026, issue 126), or smothered with the Class D agent or dry sand from the spill kit
+   (S19), poured gently from close by so it doesn't scatter the powder. If it doesn't go out at once, leave.
+   The B570 covers the bench if it hangs within 75 ft of travel (NFPA 10; *source*: `budget-35k/README.md` cut 8).
+   *Gap*: no record says it is wall-mounted yet (`pareto/byu-built/inventory.csv`).
 6. **Report any extinguisher use** to BYU Risk Management (*source*: `safety.md` §12 item 9), and follow
    [P-08c](08c-incident-plan.md) (the incident plan). FT-1 stays locked out until EHS clears it.
 
@@ -42,11 +45,13 @@ Signs: smoke, glow, sparks, a hot spot, a crackling sound, or heat from a pile o
 2. **No air movement:** no compressed air, no fans pointed at it, don't shake out cloths.
 3. **Remove ignition sources nearby:** no hot work; switch off the laser key if the spill is at the machine; keep the
    hot plate covered and switched off if it is near.
-4. **Put on the powder PPE** ([P-07a](07a-hopper-fill.md) §2): FR coat, nitrile gloves, goggles and the respirator.
+4. **Put on the powder PPE** ([P-07a](07a-hopper-fill.md) §2): FR coat, nitrile gloves and the full-face respirator
+   (no separate goggles under a full facepiece).
 5. **Sweep gently** with the horsehair brush into the bronze dustpan (S19), slowly, keeping the brush low so no
    cloud forms. Tip it into a 1 gal steel can (S21) and close the lid.
-6. **What's left:** only the dust vacuum listed for Class II Group E (S20), if its nameplate says so (question
-   EHS-P5). If it isn't listed, use damp wipes only (step 7).
+6. **What's left:** damp wipes only (step 7) until the lab's Nilfisk CFM 118EXP (S20) passes both its checks: a
+   nameplate showing Class II Div 1 Group E, and Nilfisk's acceptance of AlSi10Mg in writing (`budget-35k/README.md`
+   cut 3; question EHS-P5). After that, the Nilfisk may take what the brush leaves.
 7. **Wipe the surface with damp wipes, not wet ones** (*source*: beat 7.0066): water on aluminum fines gives off
    hydrogen, 1.25 L per gram of aluminum (*source*: `safety.md` §7.2). Wipes go in the same can.
 8. **Label the can:** "Aluminum powder spill: alloy, lot, date, about how many grams; not passivated". Swept-up
@@ -81,7 +86,7 @@ Fines are the most dangerous material in the lab: filter dust ignites below 3 mJ
 |---|---|
 | Skin | Brush off gently, then wash with soap and water |
 | Clothes | Take the coat off in the room, fold it inward, and put it in a closed bag to be cleaned. Don't shake it or blow it off |
-| Eyes | The eyewash (S28, outside the powder enclosure) for 15 minutes, holding the eye open; then get it seen |
+| Eyes | The nearest plumbed eyewash for 15 minutes, holding the eye open; then get it seen. S28's station at the bench is `later`, bought if EHS asks (*gap*: where the nearest plumbed eyewash is, and that it works, isn't confirmed: `pareto/byu-built/inventory.csv`) |
 | Breathed in | Fresh air. If you cough, feel short of breath or unwell, get medical help |
 
 Report each to the supervising faculty member, and through BYU's incident reporting ([P-08c](08c-incident-plan.md) §4).

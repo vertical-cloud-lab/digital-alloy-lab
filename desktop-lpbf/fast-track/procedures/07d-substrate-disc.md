@@ -44,6 +44,11 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 limit, beat 7.0057); the lid open ([P-07a](07a-hopper-fill.md) §5.3). Powder PPE is needed only if there is loose
 powder in the box (after a build, [P-07e](07e-depowder.md) has already cleared it).
 
+**The piston** in the `now` set is the BYU-built screw piston (issue 435); the Zaber X-VSR20A (M2) is `later`
+(`budget-35k/README.md`, "Motion"). The steps below move it with `ftctl` (*gap*: `ftctl` has only a Zaber backend,
+`control/ftctl/hw/zaber.py`, and still carries the X-VSR20A's 20 mm travel in `config.py`; the screw piston's
+step/direction backend isn't written yet).
+
 1. **Raise the piston** with `ftctl` so the heater plate's face is reachable through the lid (*source*: beat 7.0025).
 2. **Clean the heater plate's face and its three M2 holes:** brush, then a lint-free wipe with isopropanol. A 63 µm
    grain under the disc tilts its face by about two layers (*estimate*: 63 µm against 30 µm layers).

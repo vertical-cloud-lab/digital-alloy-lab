@@ -5,6 +5,7 @@
 > argon") and 2:56:56 (beat 7.0071: "Not written: refilling the T3's hopper and emptying its overflow during a
 > build"), and the two "not written" rows at 2:41:55 (beat 7.0013: refill mid-build, empty the overflow).
 > Reviewers: EHS (open powder at the machine during calibration); the hopper run and `ftctl`'s owners (§4, §5).
+> Brought in line with the $35,000 plan's `now` set (`budget-35k/README.md`), 2026-12-17.
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).
 
@@ -90,9 +91,11 @@ overflow. A build that needs either is not started; it is shortened or split.**
    19.5 cm³ of slot and cup): a bigger hopper, a written mid-build refill, or a shorter first build.
 3. **For the T3, a way to get the cup out** (§1).
 
-Why not open it hot: the lid opens only after the plate is under 60 °C and the box has vented slowly to 19.5 % O₂,
-which passivates the fresh condensate gently (*source*: beats 7.0057-7.0058). Air let in onto a 200 °C plate and
-fresh condensate is the hazard that rule exists to prevent.
+Why not open it hot: the lid opens only after the plate is under 60 °C and the box has vented slowly, which
+passivates the fresh condensate gently (*source*: beats 7.0057-7.0058). Air let in onto a 200 °C plate and fresh
+condensate is the hazard that rule exists to prevent. In the `now` set the vent is a timed air purge: the exhaust's
+percent-range O₂ reading (G6) that ended it at 19.5 % is `later` (`budget-35k/README.md` cut 20). (*Gap*: `ftctl`
+still waits for G6's reading before SAFE TO OPEN, and has no timed vent yet, [README](README.md) §4 finding 10.)
 
 ## 5. Draft for when §4's three things exist: a planned stop
 
@@ -103,11 +106,11 @@ of build and start of build again:
 |---|---|---|
 | `ftctl` holds at a layer boundary, after the scan, with the hopper at its left park; it marks the layer | ftctl | - |
 | Cool under argon to under 60 °C | ftctl | 47 min (*model*: 46.6 min, beat 7.0057) |
-| Vent slowly to 19.5 % O₂ | ftctl | 19 min (*model*, beat 7.0058) |
+| Vent slowly: the timed air purge, until `ftctl` shows SAFE TO OPEN (G6's 19.5 % reading is `later`; *gap*: no timed vent in `ftctl` yet, §4) | ftctl | 19 min to 19.5 % (*model*, beat 7.0058) |
 | PPE, lid open; refill the hopper ([P-07a](07a-hopper-fill.md) §5) and/or empty the overflow (§3); lid closed | person | 10-20 min (*estimate*) |
 | Pressure-decay check and purge to under 1000 ppm | ftctl | 15 min (*model*: 14.6 min, beat 7.0032) |
-| Heat to 200 °C and hold, home hot, and look at the last camera frame | ftctl, person | 9 min (*model*: 8.8 min, beat 7.0034) |
-| Resume at the marked layer, recoating once first if the frame shows a short layer | ftctl | - |
+| Heat to 200 °C and hold, and home hot | ftctl | 9 min (*model*: 8.8 min, beat 7.0034) |
+| Resume at the marked layer. The layer camera (MON1) is `later` and the box has no viewing window, so nothing shows a short layer before the resume (*gap*: whether to recoat once first, for `ftctl`'s owners with the hold and resume) | ftctl | - |
 | **About 1.7 h a stop** | | *model* sum, plus the person's time |
 
 PR 509 (still open) puts the purge through the low diffuser at about 3 min (*model*: the purge CFD), which would make a
