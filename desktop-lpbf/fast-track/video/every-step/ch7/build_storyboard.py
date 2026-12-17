@@ -727,15 +727,15 @@ def build_beats(day_h: float, fp_clip: Path | None):
          gap="Open: whether the lab has a glovebox free; not in parts.csv: a balance")
     beat("Open the lid: the beam tube comes off first",
          "The lid can't open with the beam tube in place. Slide the tube's two half-shells out sideways, which opens "
-         "the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 21 degrees, so the front "
-         "gap is about 10 centimeters high.",
-         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="Lid open, half-shells out (an older CAD render at 24°; now 21°)"),
+         "the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 25 degrees, so its front "
+         "edge rises about 12 centimeters.",
+         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="Lid open, half-shells out (an older CAD render at 24°; it swings free to 25°)"),
          [F("Half-shells slide", "−x 54 mm, +x 60 mm", "model"), F("Latches", "2, quarter-turn", "source"),
-          F("Lid opens", "21° (25° camera unclipped)", "model"), F("Front edge", "105.9 mm up", "model"),
+          F("Lid opens", "25°, camera on or unclipped", "model"), F("Front edge", "124.8 mm up", "model"),
           F("Time", "2–4 min", "estimate"), F("CAD README", "'tight for plate changes'", "source")])
     beat("Fill the hopper",
          "The hopper rides on the recoater carriage inside the box. How it gets filled isn't written: through the "
-         "21 degree lid, or taken off its carriage to the glovebox. Either way, it holds about 30 cubic "
+         "25 degree lid, or taken off its carriage to the glovebox. Either way, it holds about 30 cubic "
          "centimeters, and feeds through a one and a half millimeter slit.",
          v4(6, "Ø40 hopper and blade (MK-08, M3): onto the machine", "4 x M3 socket head",
             caption="The Ø40 hopper going onto its carriage (v4)"),
@@ -1169,8 +1169,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "Slide out the beam tube's half-shells, undo the latches and raise the lid. Look before touching anything: "
          "the coupons, soot on the cover slide, how full the overflow is, and powder on the gasket. Photograph it "
          "for the build log.",
-         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="The lid open (an older CAD render at 24°; now 21°)"),
-         [F("Lid", "21°", "model"), F("Look at", "coupons, slide, overflow, gasket"), F("Time", "2–5 min", "estimate")])
+         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="The lid open (an older CAD render at 24°; it swings free to 25°)"),
+         [F("Lid", "25°", "model"), F("Look at", "coupons, slide, overflow, gasket"), F("Time", "2–5 min", "estimate")])
     beat("Recover the loose powder",
          f"Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush "
          f"the deck with the horsehair brushes, and use only a vacuum listed for aluminum dust, never compressed "
@@ -1343,12 +1343,12 @@ def build_beats(day_h: float, fp_clip: Path | None):
          img("robot-reach-lance.png", caption="PR 474, MuJoCo: a UR10e on a MiR250, 260 mm lance at the T3 hopper, "
              "lid at 21°")
          if access.exists() else
-         lst("PR 474's reach test", [("Bottle through the 21° lid", "no", "model"),
+         lst("PR 474's reach test", [("Bottle, lid at 21°", "no", "model"),
                                      ("260 mm lance, arm on the bench", "+4.0 mm", "model")]),
          [F("Hopper tested", "the T3's, 30 × 57 mm", "source"), F("Bottle, lid at 21°", "collides", "model"),
           F("Fill lance", "+4.0 mm; +9.1 mm out", "model"), F("Way out", "only with the arm on the bench", "model"),
-          F("Status", "PR 474, not merged", "source")],
-         gap="Not in FT-1's design: any robot step; PR 474's study is not merged")
+          F("Status", "PR 474, merged Dec 17", "source")],
+         gap="Not in FT-1's design: any robot step. PR 474's study opened the lid to 21°, not its full 25°")
     beat("The feed, in MuJoCo: motors only",
          "The same study timed the feed in MuJoCo, motors only: about three and a half seconds a recoat on the 40 mm "
          "bed. The clip shows a dose-chamber variant on the T3 that was not adopted; FT-1 keeps the vibrated "

@@ -77,8 +77,8 @@ whether a threshold is tagged `source` or `estimate`.
   `desktop-lpbf/preheat-and-plates.md` (powder from a hot build is its own lot).
 - `desktop-lpbf/fast-track/fab/parts.py` (the disc's bead blast and flatness) and
   `desktop-lpbf/analysis/optics/back-reflection/README.md` (blast after each skim; the surface-finish figure).
-- `desktop-lpbf/fast-track/cad/README.md`: the beam-tube half-shells, the quarter-turn latches, the 21° lid and
-  its 105.9 mm front edge. CAD renders from `desktop-lpbf/fast-track/img/` and `control/img/`, `control/diagrams/`.
+- `desktop-lpbf/fast-track/cad/README.md`: the beam-tube half-shells, the quarter-turn latches, the 25° lid and
+  its 124.8 mm front edge (issue 493). CAD renders from `desktop-lpbf/fast-track/img/` and `control/img/`, `control/diagrams/`.
 - `desktop-lpbf/safety.md` (PR 266's): the fire steps quoted in 7.0017's gap.
 - `desktop-lpbf/analysis/out/robot/ops_r6b.md` (PR 266's robot jobs and times) and, on PR 474's unmerged branch,
   `feed-piston/README.md` §5, `out/mujoco/robot_access.md` and `sequence.md`.
@@ -104,7 +104,7 @@ whether a threshold is tagged `source` or `estimate`.
 - 7.0013: whether the Ø40's hopper (~30 cm³, ~42 g) and overflow slot (12 cm³) last a 15 mm build (45-50 g,
   ~25 g of excess) without a stop isn't checked; refilling and emptying mid-build aren't written.
 - 7.0014: whether the lab has a glovebox free; no balance in `parts.csv`.
-- 7.0016: how the hopper is filled (through the 21° lid, or off its carriage in the glovebox) isn't written.
+- 7.0016: how the hopper is filled (through the 25° lid, or off its carriage in the glovebox) isn't written.
 - 7.0017: FT-1's spill response isn't written (PR 266's fire steps: E-stop, leave, call 911).
 - 7.0020: no balance in `parts.csv`; how the calibration cup is emptied (in air or under argon) isn't written.
 - 7.0024: no bead blaster in `parts.csv` (the shop's is assumed).
@@ -124,7 +124,7 @@ whether a threshold is tagged `source` or `estimate`.
 - 7.0069: the reuse limit for a disc isn't written.
 - 7.0071: refilling the T3's hopper and emptying its overflow during a build aren't written.
 - 7.0074: how the fines are passivated and who takes them is open with EHS.
-- 7.0079: no robot step in FT-1's design; PR 474's reach study isn't merged.
+- 7.0079: no robot step in FT-1's design; PR 474's reach study opened the lid to 21°, not its full 25°.
 
 Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003, 7.0052), the cabinet choice
 (EHS, 7.0018), the coupons' testing (7.0005), coupon removal and disc reconditioning times (7.0081).
@@ -138,9 +138,6 @@ Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003
 - Layers with the block 20 K below: about 1.6 h in `control/README.md`, 1.75 h in `build_times_v2.csv` at
   absorptivity 0.45 (1.2-2.3 h over 0.3-0.6). At the set point: 4 h 21 min in `ftctl`'s simulation, 4.4 h in
   the FE at 0.45.
-- The lid: the fast-track README's CAD summary says it opens 24°; `cad/README.md` says 21° since the real
-  box's parts were modeled (the lid sits 15.7 mm higher and turns about the hinges' L-pins; 25° with the camera
-  unclipped). The chapter uses 21°, as PR 474's reach test does.
 
 ## The estimates that matter most
 
@@ -163,8 +160,8 @@ Gaps tagged in lists and panels besides the banners: the attendance rule (7.0003
 None, as designed. FT-1 has no robot features ("robot features later" in the fast-track README), so a trained
 person does every powder, plate and part step, a person at the machine arms each build, and `ftctl` runs
 everything from the purge to safe-to-open. The chapter then shows what exists elsewhere: PR 266's low-profile
-machine has simulated robot jobs (UR12e, 2F-85, D405 on a MiR250) at 8-31 s each, and PR 474 (not merged) found
-that a bottle can't reach the hopper through FT-1's 21° lid, while a 260 mm fill lance reaches the T3 hopper with
+machine has simulated robot jobs (UR12e, 2F-85, D405 on a MiR250) at 8-31 s each, and PR 474 (merged Dec 17) found
+that a bottle can't reach the hopper with FT-1's lid at 21° (not re-run at its full 25°), while a 260 mm fill lance reaches the T3 hopper with
 4 mm to spare and gets out only with the arm bolted to the bench. Its MuJoCo feed sequence is motors only.
 
 ## Not done

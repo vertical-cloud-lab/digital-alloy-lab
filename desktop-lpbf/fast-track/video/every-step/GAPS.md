@@ -285,7 +285,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:56:30 | 7.0069 | The used disc: skim, blast, reuse | Not written: the reuse limit for a disc |
 | 2:56:56 | 7.0071 | On the T3 plate, the day differs | Not written: refilling the T3's hopper and emptying its overflow during a build |
 | 2:57:39 | 7.0074 | Waste: fines, oversize, wipes | Open with EHS: how the fines are passivated and who takes them |
-| 2:58:52 | 7.0079 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step; PR 474's study is not merged |
+| 2:58:52 | 7.0079 | Could an arm reach FT-1's hopper? | Not in FT-1's design: any robot step. PR 474's study opened the lid to 21°, not its full 25° |
 
 ## 8. Maintenance and failure recovery
 

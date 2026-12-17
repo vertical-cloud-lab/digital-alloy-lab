@@ -672,11 +672,11 @@
    "id": "7.0015",
    "section": "Powder into the hopper",
    "heading": "Open the lid: the beam tube comes off first",
-   "say": "The lid can't open with the beam tube in place. Slide the tube's two half-shells out sideways, which opens the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 21 degrees, so the front gap is about 10 centimeters high.",
+   "say": "The lid can't open with the beam tube in place. Slide the tube's two half-shells out sideways, which opens the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 25 degrees, so its front edge rises about 12 centimeters.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "Lid open, half-shells out (an older CAD render at 24°; now 21°)"
+    "caption": "Lid open, half-shells out (an older CAD render at 24°; it swings free to 25°)"
    },
    "facts": [
     {
@@ -691,12 +691,12 @@
     },
     {
      "k": "Lid opens",
-     "v": "21° (25° camera unclipped)",
+     "v": "25°, camera on or unclipped",
      "tag": "model"
     },
     {
      "k": "Front edge",
-     "v": "105.9 mm up",
+     "v": "124.8 mm up",
      "tag": "model"
     },
     {
@@ -716,7 +716,7 @@
    "id": "7.0016",
    "section": "Powder into the hopper",
    "heading": "Fill the hopper",
-   "say": "The hopper rides on the recoater carriage inside the box. How it gets filled isn't written: through the 21 degree lid, or taken off its carriage to the glovebox. Either way, it holds about 30 cubic centimeters, and feeds through a one and a half millimeter slit.",
+   "say": "The hopper rides on the recoater carriage inside the box. How it gets filled isn't written: through the 25 degree lid, or taken off its carriage to the glovebox. Either way, it holds about 30 cubic centimeters, and feeds through a one and a half millimeter slit.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2577,12 +2577,12 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "The lid open (an older CAD render at 24°; now 21°)"
+    "caption": "The lid open (an older CAD render at 24°; it swings free to 25°)"
    },
    "facts": [
     {
      "k": "Lid",
-     "v": "21°",
+     "v": "25°",
      "tag": "model"
     },
     {
@@ -3345,11 +3345,11 @@
     },
     {
      "k": "Status",
-     "v": "PR 474, not merged",
+     "v": "PR 474, merged Dec 17",
      "tag": "source"
     }
    ],
-   "gap": "Not in FT-1's design: any robot step; PR 474's study is not merged"
+   "gap": "Not in FT-1's design: any robot step. PR 474's study opened the lid to 21°, not its full 25°"
   },
   {
    "id": "7.0080",
