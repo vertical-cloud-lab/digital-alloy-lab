@@ -1,0 +1,599 @@
+{
+  "params_central": {
+    "film_nm": 3.0,
+    "phi": 0.5,
+    "o2_ppm": 50.0,
+    "flight_bound": false,
+    "o_cap_ppm": 1000.0
+  },
+  "film_ppm_by_class_central": {
+    "fines_lt15": 1010,
+    "in_range_15_63": 243,
+    "oversize_63_250": 110,
+    "shot_gt250": 40
+  },
+  "chip_film_ppm": 45,
+  "inflight_ppm_at_o2": {
+    "20": {
+      "inventory": 9,
+      "bound": 36
+    },
+    "50": {
+      "inventory": 21,
+      "bound": 90
+    },
+    "100": {
+      "inventory": 43,
+      "bound": 180
+    },
+    "240": {
+      "inventory": 103,
+      "bound": 432
+    },
+    "352": {
+      "inventory": 151,
+      "bound": 634
+    }
+  },
+  "splits": {
+    "low": {
+      "name": "low",
+      "y": 0.05,
+      "o": 0.52,
+      "s": 0.03,
+      "f": 0.0,
+      "k": 0.35,
+      "L": 0.05,
+      "basis": "Al runs as run so far, with the restart fixes: about 60 % of the charge atomized (estimate), 8 % of that powder in range (SEM of the 4047 and 6063 lots, measurement), 5 % of it above 250 um (4047 SEM, measurement); the rest stays in the crucible or pours unatomized"
+    },
+    "mid": {
+      "name": "mid",
+      "y": 0.101,
+      "o": 0.7606,
+      "s": 0.0774,
+      "f": 0.003,
+      "k": 0.028,
+      "L": 0.03,
+      "basis": "NAB Oct 27 by sieve (91.2 % of the charge below 250 um, measurement), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated"
+    },
+    "high": {
+      "name": "high",
+      "y": 0.3,
+      "o": 0.42,
+      "s": 0.03,
+      "f": 0.02,
+      "k": 0.18,
+      "L": 0.05,
+      "basis": "Published rePOWDER results: 77 % of the charge to powder (Mueller 2023), 40 % of it below 63 um (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate)"
+    },
+    "tuned": {
+      "name": "tuned",
+      "y": 0.225,
+      "o": 0.645,
+      "s": 0.02,
+      "f": 0.01,
+      "k": 0.05,
+      "L": 0.05,
+      "basis": "Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27), 25 % of the powder in range (estimate, README 'Setup audit')"
+    }
+  },
+  "routes": {
+    "solid": {
+      "name": "Skull and >250 um shot re-charged (no special equipment)",
+      "eta": {
+        "k": 0.92,
+        "s": 0.85
+      },
+      "max_share": 0.5,
+      "now": "yes: band saw, sieve, IPA, oven",
+      "notes": "Cut the skull below its dross cap into pieces under 20 mm; charge shot on top of the slugs"
+    },
+    "cups": {
+      "name": "Oversize packed in thin cups bored from bar, chips re-charged loose",
+      "eta": {
+        "k": 0.92,
+        "s": 0.85,
+        "o": 0.7,
+        "c": 0.75
+      },
+      "max_share": 0.36720554272517325,
+      "now": "yes: lathe (done Oct 2)",
+      "notes": "Each cup carries 15.9 g of powder and turns 37.6 g of bar into chips"
+    },
+    "pellets": {
+      "name": "Oversize and chips cold-pressed into pellets and pucks",
+      "eta": {
+        "k": 0.92,
+        "s": 0.85,
+        "o": 0.8,
+        "c": 0.85
+      },
+      "max_share": 0.5,
+      "now": "needs a hydraulic press and a 16-19 mm die (not checked at BYU)",
+      "notes": "Pressed dry, no die lubricant; pellets dried before charging"
+    }
+  },
+  "cup_powder_share": 0.367,
+  "nab_scaled": {
+    "lang_ratio": 1.234,
+    "share_of_sub250_moved_above_250": 0.05191895305219214
+  },
+  "loop": [
+    {
+      "estimate": "low",
+      "y_15_63": 0.05,
+      "o_63_250": 0.52,
+      "s_gt250": 0.03,
+      "f_lt15": 0.0,
+      "k_skull": 0.35,
+      "L_lost": 0.05,
+      "one_pass_kg_from_5kg": 0.24,
+      "one_pass_pct_of_bar": 4.9,
+      "one_pass_runs": 17,
+      "one_pass_bar_kg_for_3kg": 61.2,
+      "one_pass_runs_for_3kg": 200,
+      "one_pass_o_ppm": 296,
+      "solid_kg_from_5kg": 0.37,
+      "solid_pct_of_bar": 7.4,
+      "solid_runs": 26,
+      "solid_o_ppm": 299,
+      "solid_mean_pass": 1.51,
+      "solid_max_run_o_ppm": 330,
+      "solid_bar_kg_for_3kg": 40.0,
+      "solid_runs_for_3kg": 207,
+      "solid_o_ppm_for_3kg": 299,
+      "cups_kg_from_5kg": 0.38,
+      "cups_pct_of_bar": 7.6,
+      "cups_runs": 29,
+      "cups_o_ppm": 309,
+      "cups_mean_pass": 1.68,
+      "cups_max_run_o_ppm": 364,
+      "cups_bar_kg_for_3kg": 39.3,
+      "cups_runs_for_3kg": 225,
+      "cups_o_ppm_for_3kg": 309,
+      "pellets_kg_from_5kg": 1.02,
+      "pellets_pct_of_bar": 20.4,
+      "pellets_runs": 79,
+      "pellets_o_ppm": 349,
+      "pellets_mean_pass": 4.11,
+      "pellets_max_run_o_ppm": 447,
+      "pellets_bar_kg_for_3kg": 14.6,
+      "pellets_runs_for_3kg": 229,
+      "pellets_o_ppm_for_3kg": 349,
+      "pellets_unlimited_pct_of_bar": 20.7
+    },
+    {
+      "estimate": "mid",
+      "y_15_63": 0.101,
+      "o_63_250": 0.7606,
+      "s_gt250": 0.0774,
+      "f_lt15": 0.003,
+      "k_skull": 0.028,
+      "L_lost": 0.03,
+      "one_pass_kg_from_5kg": 0.49,
+      "one_pass_pct_of_bar": 9.9,
+      "one_pass_runs": 17,
+      "one_pass_bar_kg_for_3kg": 30.4,
+      "one_pass_runs_for_3kg": 100,
+      "one_pass_o_ppm": 284,
+      "solid_kg_from_5kg": 0.54,
+      "solid_pct_of_bar": 10.8,
+      "solid_runs": 18,
+      "solid_o_ppm": 285,
+      "solid_mean_pass": 1.09,
+      "solid_max_run_o_ppm": 285,
+      "solid_bar_kg_for_3kg": 27.5,
+      "solid_runs_for_3kg": 101,
+      "solid_o_ppm_for_3kg": 285,
+      "cups_kg_from_5kg": 0.55,
+      "cups_pct_of_bar": 11.0,
+      "cups_runs": 21,
+      "cups_o_ppm": 294,
+      "cups_mean_pass": 1.18,
+      "cups_max_run_o_ppm": 343,
+      "cups_bar_kg_for_3kg": 27.2,
+      "cups_runs_for_3kg": 111,
+      "cups_o_ppm_for_3kg": 293,
+      "pellets_kg_from_5kg": 1.63,
+      "pellets_pct_of_bar": 32.5,
+      "pellets_runs": 64,
+      "pellets_o_ppm": 347,
+      "pellets_mean_pass": 3.2,
+      "pellets_max_run_o_ppm": 442,
+      "pellets_bar_kg_for_3kg": 9.2,
+      "pellets_runs_for_3kg": 117,
+      "pellets_o_ppm_for_3kg": 347,
+      "pellets_unlimited_pct_of_bar": 33.0
+    },
+    {
+      "estimate": "high",
+      "y_15_63": 0.3,
+      "o_63_250": 0.42,
+      "s_gt250": 0.03,
+      "f_lt15": 0.02,
+      "k_skull": 0.18,
+      "L_lost": 0.05,
+      "one_pass_kg_from_5kg": 1.47,
+      "one_pass_pct_of_bar": 29.4,
+      "one_pass_runs": 17,
+      "one_pass_bar_kg_for_3kg": 10.2,
+      "one_pass_runs_for_3kg": 34,
+      "one_pass_o_ppm": 289,
+      "solid_kg_from_5kg": 1.81,
+      "solid_pct_of_bar": 36.2,
+      "solid_runs": 21,
+      "solid_o_ppm": 290,
+      "solid_mean_pass": 1.23,
+      "solid_max_run_o_ppm": 323,
+      "solid_bar_kg_for_3kg": 8.3,
+      "solid_runs_for_3kg": 34,
+      "solid_o_ppm_for_3kg": 290,
+      "cups_kg_from_5kg": 1.83,
+      "cups_pct_of_bar": 36.5,
+      "cups_runs": 23,
+      "cups_o_ppm": 299,
+      "cups_mean_pass": 1.34,
+      "cups_max_run_o_ppm": 337,
+      "cups_bar_kg_for_3kg": 8.2,
+      "cups_runs_for_3kg": 38,
+      "cups_o_ppm_for_3kg": 299,
+      "pellets_kg_from_5kg": 3.06,
+      "pellets_pct_of_bar": 61.3,
+      "pellets_runs": 38,
+      "pellets_o_ppm": 321,
+      "pellets_mean_pass": 2.07,
+      "pellets_max_run_o_ppm": 378,
+      "pellets_bar_kg_for_3kg": 4.9,
+      "pellets_runs_for_3kg": 38,
+      "pellets_o_ppm_for_3kg": 322,
+      "pellets_unlimited_pct_of_bar": 62.2
+    },
+    {
+      "estimate": "tuned",
+      "y_15_63": 0.225,
+      "o_63_250": 0.645,
+      "s_gt250": 0.02,
+      "f_lt15": 0.01,
+      "k_skull": 0.05,
+      "L_lost": 0.05,
+      "one_pass_kg_from_5kg": 1.1,
+      "one_pass_pct_of_bar": 22.1,
+      "one_pass_runs": 17,
+      "one_pass_bar_kg_for_3kg": 13.6,
+      "one_pass_runs_for_3kg": 45,
+      "one_pass_o_ppm": 285,
+      "solid_kg_from_5kg": 1.17,
+      "solid_pct_of_bar": 23.5,
+      "solid_runs": 18,
+      "solid_o_ppm": 285,
+      "solid_mean_pass": 1.07,
+      "solid_max_run_o_ppm": 306,
+      "solid_bar_kg_for_3kg": 12.8,
+      "solid_runs_for_3kg": 45,
+      "solid_o_ppm_for_3kg": 285,
+      "cups_kg_from_5kg": 1.19,
+      "cups_pct_of_bar": 23.8,
+      "cups_runs": 20,
+      "cups_o_ppm": 294,
+      "cups_mean_pass": 1.15,
+      "cups_max_run_o_ppm": 329,
+      "cups_bar_kg_for_3kg": 12.6,
+      "cups_runs_for_3kg": 50,
+      "cups_o_ppm_for_3kg": 294,
+      "pellets_kg_from_5kg": 2.6,
+      "pellets_pct_of_bar": 51.9,
+      "pellets_runs": 45,
+      "pellets_o_ppm": 333,
+      "pellets_mean_pass": 2.31,
+      "pellets_max_run_o_ppm": 463,
+      "pellets_bar_kg_for_3kg": 5.8,
+      "pellets_runs_for_3kg": 52,
+      "pellets_o_ppm_for_3kg": 333,
+      "pellets_unlimited_pct_of_bar": 52.4
+    }
+  ],
+  "sensitivity": [
+    {
+      "estimate": "mid",
+      "variant": "central",
+      "kg_from_5kg": 1.63,
+      "runs": 64,
+      "o_ppm": 347,
+      "max_run_o_ppm": 442,
+      "bar_kg_for_3kg": 9.2,
+      "runs_for_3kg": 117
+    },
+    {
+      "estimate": "mid",
+      "variant": "eta_oversize=0.6",
+      "kg_from_5kg": 1.08,
+      "runs": 48,
+      "o_ppm": 332,
+      "max_run_o_ppm": 422,
+      "bar_kg_for_3kg": 13.8,
+      "runs_for_3kg": 132
+    },
+    {
+      "estimate": "mid",
+      "variant": "eta_oversize=0.9",
+      "kg_from_5kg": 2.18,
+      "runs": 81,
+      "o_ppm": 356,
+      "max_run_o_ppm": 472,
+      "bar_kg_for_3kg": 6.9,
+      "runs_for_3kg": 110
+    },
+    {
+      "estimate": "mid",
+      "variant": "phi=0.25",
+      "kg_from_5kg": 1.63,
+      "runs": 64,
+      "o_ppm": 302,
+      "max_run_o_ppm": 352,
+      "bar_kg_for_3kg": 9.2,
+      "runs_for_3kg": 117
+    },
+    {
+      "estimate": "mid",
+      "variant": "phi=1.0",
+      "kg_from_5kg": 1.28,
+      "runs": 49,
+      "o_ppm": 485,
+      "max_run_o_ppm": 951,
+      "bar_kg_for_3kg": 11.7,
+      "runs_for_3kg": 115
+    },
+    {
+      "estimate": "mid",
+      "variant": "O2=20 ppm",
+      "kg_from_5kg": 1.63,
+      "runs": 64,
+      "o_ppm": 325,
+      "max_run_o_ppm": 385,
+      "bar_kg_for_3kg": 9.2,
+      "runs_for_3kg": 117
+    },
+    {
+      "estimate": "mid",
+      "variant": "O2=240 ppm, leak-fed (bound)",
+      "kg_from_5kg": 0.92,
+      "runs": 34,
+      "o_ppm": 844,
+      "max_run_o_ppm": 941,
+      "bar_kg_for_3kg": 16.2,
+      "runs_for_3kg": 111
+    },
+    {
+      "estimate": "mid",
+      "variant": "O cap 500 ppm",
+      "kg_from_5kg": 1.63,
+      "runs": 64,
+      "o_ppm": 347,
+      "max_run_o_ppm": 442,
+      "bar_kg_for_3kg": 9.2,
+      "runs_for_3kg": 117
+    },
+    {
+      "estimate": "mid",
+      "variant": "pessimistic O, cap 1000",
+      "kg_from_5kg": 0.63,
+      "runs": 22,
+      "o_ppm": 925,
+      "max_run_o_ppm": 937,
+      "bar_kg_for_3kg": 23.2,
+      "runs_for_3kg": 105
+    },
+    {
+      "estimate": "tuned",
+      "variant": "central",
+      "kg_from_5kg": 2.6,
+      "runs": 45,
+      "o_ppm": 333,
+      "max_run_o_ppm": 463,
+      "bar_kg_for_3kg": 5.8,
+      "runs_for_3kg": 52
+    },
+    {
+      "estimate": "tuned",
+      "variant": "eta_oversize=0.6",
+      "kg_from_5kg": 1.99,
+      "runs": 38,
+      "o_ppm": 322,
+      "max_run_o_ppm": 420,
+      "bar_kg_for_3kg": 7.5,
+      "runs_for_3kg": 57
+    },
+    {
+      "estimate": "tuned",
+      "variant": "eta_oversize=0.9",
+      "kg_from_5kg": 3.06,
+      "runs": 50,
+      "o_ppm": 339,
+      "max_run_o_ppm": 458,
+      "bar_kg_for_3kg": 4.9,
+      "runs_for_3kg": 49
+    },
+    {
+      "estimate": "tuned",
+      "variant": "phi=0.25",
+      "kg_from_5kg": 2.6,
+      "runs": 45,
+      "o_ppm": 300,
+      "max_run_o_ppm": 376,
+      "bar_kg_for_3kg": 5.8,
+      "runs_for_3kg": 52
+    },
+    {
+      "estimate": "tuned",
+      "variant": "phi=1.0",
+      "kg_from_5kg": 2.58,
+      "runs": 44,
+      "o_ppm": 458,
+      "max_run_o_ppm": 907,
+      "bar_kg_for_3kg": 5.8,
+      "runs_for_3kg": 51
+    },
+    {
+      "estimate": "tuned",
+      "variant": "O2=20 ppm",
+      "kg_from_5kg": 2.6,
+      "runs": 45,
+      "o_ppm": 312,
+      "max_run_o_ppm": 392,
+      "bar_kg_for_3kg": 5.8,
+      "runs_for_3kg": 52
+    },
+    {
+      "estimate": "tuned",
+      "variant": "O2=240 ppm, leak-fed (bound)",
+      "kg_from_5kg": 2.12,
+      "runs": 35,
+      "o_ppm": 846,
+      "max_run_o_ppm": 881,
+      "bar_kg_for_3kg": 7.0,
+      "runs_for_3kg": 50
+    },
+    {
+      "estimate": "tuned",
+      "variant": "O cap 500 ppm",
+      "kg_from_5kg": 2.6,
+      "runs": 45,
+      "o_ppm": 333,
+      "max_run_o_ppm": 463,
+      "bar_kg_for_3kg": 5.8,
+      "runs_for_3kg": 52
+    },
+    {
+      "estimate": "tuned",
+      "variant": "pessimistic O, cap 1000",
+      "kg_from_5kg": 1.46,
+      "runs": 23,
+      "o_ppm": 931,
+      "max_run_o_ppm": 968,
+      "bar_kg_for_3kg": 10.2,
+      "runs_for_3kg": 47
+    }
+  ],
+  "example_runs_mid_pellets": [
+    {
+      "run": 1,
+      "charge_g": 300.0,
+      "bar_g": 300.0,
+      "revert_g": 0.0,
+      "o_melt_ppm": 20.0,
+      "o_in_range_ppm": 283.0,
+      "mean_pass": 1.0,
+      "in_range_g": 30.3
+    },
+    {
+      "run": 2,
+      "charge_g": 300.0,
+      "bar_g": 141.6,
+      "revert_g": 158.4,
+      "o_melt_ppm": 46.8,
+      "o_in_range_ppm": 312.1,
+      "mean_pass": 1.47,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 3,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 51.8,
+      "o_in_range_ppm": 317.1,
+      "mean_pass": 1.64,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 4,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 53.6,
+      "o_in_range_ppm": 318.9,
+      "mean_pass": 1.72,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 5,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 54.5,
+      "o_in_range_ppm": 319.8,
+      "mean_pass": 1.77,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 6,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 54.9,
+      "o_in_range_ppm": 320.2,
+      "mean_pass": 1.8,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 7,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.1,
+      "o_in_range_ppm": 320.5,
+      "mean_pass": 1.82,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 8,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.3,
+      "o_in_range_ppm": 320.6,
+      "mean_pass": 1.83,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 9,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.4,
+      "o_in_range_ppm": 320.7,
+      "mean_pass": 1.84,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 10,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.5,
+      "o_in_range_ppm": 320.8,
+      "mean_pass": 1.85,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 11,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.5,
+      "o_in_range_ppm": 320.8,
+      "mean_pass": 1.86,
+      "in_range_g": 27.2
+    },
+    {
+      "run": 12,
+      "charge_g": 300.0,
+      "bar_g": 142.5,
+      "revert_g": 157.5,
+      "o_melt_ppm": 55.6,
+      "o_in_range_ppm": 320.9,
+      "mean_pass": 1.86,
+      "in_range_g": 27.2
+    }
+  ]
+}

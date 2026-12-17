@@ -144,6 +144,28 @@ Both kg columns allow 2 % of the bar for saw cuts. *Correction (Dec 17): an earl
 more columns for re-melting the oversize in cups (44 / 22 / 7 kg). They left out the metal bored out of each cup;
 counted, cups lower the output per kg of bar (see the re-melt section below).*
 
+**Recycle loop, one pass against re-charging the off-size (v1, Dec 17, 08:55 UTC; recovery factors and the tuned
+row are being checked against the literature and may move by ~11:00 UTC).** Model: `scripts/recycle.py`, table:
+`data/recycle_loop.csv`. Estimates, with the central oxygen case (3 nm film, chamber O₂ 50 ppm at the pour, half of
+the re-charged oxide reaching the powder, O cap 1,000 ppm, revert dried). 300 g per run.
+
+| Estimate | 15–63 µm per pass | One pass: from 5 kg of bar | Loop, skull and shot only | Loop, cups bored from bar | Loop, pressed pellets |
+|---|---|---|---|---|---|
+| Low | 5 % | 0.24 kg, 17 runs, O 296 ppm | 0.37 kg, 26 runs | 0.38 kg, 29 runs | **1.02 kg** (20 % of bar), 79 runs, O 349 ppm |
+| Mid | 10 % | 0.49 kg, 17 runs, O 284 ppm | 0.54 kg, 18 runs | 0.55 kg, 21 runs | **1.63 kg** (33 %), 64 runs, O 347 ppm |
+| High | 30 % | 1.47 kg, 17 runs, O 289 ppm | 1.81 kg, 21 runs | 1.83 kg, 23 runs | **3.06 kg** (61 %), 38 runs, O 321 ppm |
+| Tuned setup | 22 % | 1.10 kg, 17 runs, O 285 ppm | 1.17 kg, 18 runs | 1.19 kg, 20 runs | **2.60 kg** (52 %), 45 runs, O 333 ppm |
+
+| Estimate | Bar for 3 kg, one pass | Bar for 3 kg, loop with pellets |
+|---|---|---|
+| Low | 61 kg, 200 runs | 14.6 kg, 229 runs, O 349 ppm |
+| Mid | 30 kg, 100 runs | 9.2 kg, 117 runs, O 347 ppm |
+| High | 10 kg, 34 runs | 4.9 kg, 38 runs, O 322 ppm |
+| Tuned setup | 14 kg, 45 runs | 5.8 kg, 52 runs, O 333 ppm |
+
+The loop trades bar for runs. Oxygen does not limit it in the central case, but it does if the chamber O₂ during
+the pour stays near the 240 ppm read on Oct 27 (`data/recycle_sensitivity.csv`). Full write-up below, in progress.
+
 - **Low.** SEM puts 4 % (4047) and 12 % (6063) of the collected Al powder in range, and that method may run high
   (on NAB it put 1.8× the sieve's share below 63 µm). The logs say the Al runs made "little powder". 5 % assumes the restart fixes get most of the charge
   through the plate; without them it would be 1–4 %.

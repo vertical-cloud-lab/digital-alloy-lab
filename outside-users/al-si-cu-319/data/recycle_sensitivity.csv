@@ -1,0 +1,19 @@
+estimate,variant,kg_from_5kg,runs,o_ppm,max_run_o_ppm,bar_kg_for_3kg,runs_for_3kg
+mid,central,1.63,64,347,442,9.2,117
+mid,eta_oversize=0.6,1.08,48,332,422,13.8,132
+mid,eta_oversize=0.9,2.18,81,356,472,6.9,110
+mid,phi=0.25,1.63,64,302,352,9.2,117
+mid,phi=1.0,1.28,49,485,951,11.7,115
+mid,O2=20 ppm,1.63,64,325,385,9.2,117
+mid,"O2=240 ppm, leak-fed (bound)",0.92,34,844,941,16.2,111
+mid,O cap 500 ppm,1.63,64,347,442,9.2,117
+mid,"pessimistic O, cap 1000",0.63,22,925,937,23.2,105
+tuned,central,2.6,45,333,463,5.8,52
+tuned,eta_oversize=0.6,1.99,38,322,420,7.5,57
+tuned,eta_oversize=0.9,3.06,50,339,458,4.9,49
+tuned,phi=0.25,2.6,45,300,376,5.8,52
+tuned,phi=1.0,2.58,44,458,907,5.8,51
+tuned,O2=20 ppm,2.6,45,312,392,5.8,52
+tuned,"O2=240 ppm, leak-fed (bound)",2.12,35,846,881,7.0,50
+tuned,O cap 500 ppm,2.6,45,333,463,5.8,52
+tuned,"pessimistic O, cap 1000",1.46,23,931,968,10.2,47
