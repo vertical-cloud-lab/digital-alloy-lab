@@ -11,11 +11,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 - **New order-now total: about $15,000** (the Dec 16 list said about $21,500).
   Order soon: about $12,500 (was about $17,500). Wait: about
-  $3,000 (was about $16,000).
-- **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
+  $2,500 (was about $16,000).
+- **Also bought now, outside these rows:** about $3,000 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,765 of hardware, $34,746 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $24,531, waits for a later budget.
+- **All of it: $32,830 of hardware, $33,812 with known shipping and the tax on card and
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $25,390, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -25,7 +25,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
     not under the cap.
   - **Don't order now; these wait** (the table says until when): MON1, MON2, MON4 from "now"; C7, G6, MON6, MON8, MON8b, S23 from
     "soon". Most are the in-situ monitoring.
-  - **Already in the lab, don't order:** S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
+  - **Already in the lab, don't order:** B1, S13, S14, S20, S3. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In S21, buy
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
   - **Substituted:** C1, F1e, G10b, L10w, M1d, M2, P1: see the table.
@@ -59,11 +59,11 @@ a little from the single prices in the sections below. Prose rounds to the neare
 
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
-| now | 23 | $22,766 | $14,987 |
-| soon | 59 | $18,925 | $12,564 |
-| wait | 17 | $17,225 | $2,928 |
+| now | 23 | $22,766 | $15,003 |
+| soon | 59 | $18,925 | $11,595 |
+| wait | 17 | $17,225 | $2,448 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,479** |
+| **total** | **100** | **$58,916** | **$29,046** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -83,14 +83,14 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | L9 | Calorimetric power check | now | buy now | $822 | $0 |  |
 | M1d | Recoater stage | now | substitute now: Used Zaber X-LSM150A linear stage, 152.4 mm, bui; eBay 257294464067; this row later | $1,332 | $3,004 | upgrade (encoder, 104 mm/s) |
 | M1e | Recoater chain cabling | now | buy now | $61 | $0 |  |
-| M2 | Piston stage | now | substitute now: BYU-built piston; this row later | $348 | $3,025 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
+| M2 | Piston stage | now | substitute now: BYU-built piston; this row later | $364 | $3,025 | upgrade only: the screw piston carries both beds (about 294 N usable against the T3 bed's 61.8 N with two O-rings) |
 | MON1 | Layer camera | now | later | $0 | $819 | after first coupons |
 | MON2 | Raking lights (2, from -x at 15 deg and -y at 30 deg) | now | later | $0 | $1,428 | after first coupons |
 | MON4 | Coaxial photodiode | now | later | $0 | $1,872 | after first coupons |
 | S1 | Safety relay (Omron G9SE-201), interlock station (IDEC box,  | now | buy now | $976 | $0 |  |
 | S17 | Grounding and bonding | now | buy now | $222 | $0 |  |
 | S19 | Powder spill kit | now | buy now | $796 | $0 |  |
-| B1 | Workbench | soon | buy now | $769 | $0 |  |
+| B1 | Workbench | soon | already in the lab | $0 | $0 | if the CB 154 bench fails the checks in build-modules/README.md (free, top and frame, size, legs, a knock test, a Ø75 hole under the rod): buy B0004 ($769) |
 | B10 | Base-frame knee braces | soon | buy now | $272 | $0 |  |
 | B2 | Front-post foot plates | soon | buy now | $74 | $0 |  |
 | B3 | Base-frame hold-downs | soon | buy now | $5 | $0 |  |
@@ -115,7 +115,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | G10 | Gas panel hardware | soon | buy now | $344 | $0 |  |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | buy now | $35 | $0 |  |
 | G10d | FT-0's and FT-1V's panel inlet adapter | soon | not ordered for FT-1: G10c (the RMC-104's hose and CGA 022 adapter) replaces it (t3.md) | $0 | $0 |  |
-| G2 | Argon cylinder rental and first fill (UHP, size 300) | soon | buy now | $400 | $0 |  |
+| G2 | Argon cylinder rental and first fill (UHP, size 300) | soon | buy now, trimmed (rest later) | $200 | $200 | the second cylinder with G2b, after the industrial hygienist clears a fourth cylinder on a manifold, or never with the recirculating loop (issue 426) |
 | G3 | Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot n | soon | buy now | $83 | $0 |  |
 | G4 | Exhaust HEPA housing and element | soon | buy now | $179 | $0 |  |
 | G6 | Percent-range O2 transmitter on the exhaust (4-20 mA) | soon | later | $0 | $569 | after first coupons |
@@ -152,7 +152,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 | wait | substitute now: T3 well block MK-24-S from Xometry, 6061, bore 1; this row dropped | $257 | $0 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
 | F1t | FT-1T3 stock | wait | buy now | $187 | $0 |  |
-| G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | buy now | $480 | $0 |  |
+| G2b | Second size-300 argon cylinder (rental and fill) and a two-c | wait | later | $0 | $480 | after the industrial hygienist's OK for a fourth cylinder on a manifold (issue 190's rule: two, not manifolded), or never with the recirculating loop (issue 426) |
 | G3b | FT-1T3's gas plumbing | wait | buy now | $1,289 | $0 |  |
 | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar  | wait | later | $0 | $791 | at commissioning, only if the box can't push the trace analyzer's sample |
 | H4b | Four more ceramic standoffs under the T3 block | wait | not ordered for FT-1: covered by H4's rod: one 5/16 x 6 in. Macor rod makes both blocks' standoffs (bom-full B0181) | $0 | $0 |  |

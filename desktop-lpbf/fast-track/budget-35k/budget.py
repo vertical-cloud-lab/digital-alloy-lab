@@ -433,7 +433,7 @@ def md_summary(t, prow):
         f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
         f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
         f"| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | {usd(t['before_hardware_with_dec17_reads'])} | |",
-        f"| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **{usd(t['now_hardware'])}** | |",
+        f"| **Now:** bought for the first working FT-1 (the shallow Ø40, tall Ø40 and T3 modules) | **{usd(t['now_hardware'])}** | |",
         f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
         f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
         f"| {usd(t['now_sales_tax'])} | |",

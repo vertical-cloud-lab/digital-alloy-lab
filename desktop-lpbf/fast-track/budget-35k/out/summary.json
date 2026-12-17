@@ -3,27 +3,27 @@
   "before_hardware_order_rows": 62054.49,
   "before_hardware_with_dec17_reads": 62212.51,
   "services_order_rows": 9460.97,
-  "now_hardware": 33765.34,
+  "now_hardware": 32829.7,
   "now_shipping_known": 410.16,
-  "now_taxed_purchases": 7661.33,
-  "now_sales_tax": 570.77,
-  "now_total": 34746.27,
-  "headroom": 253.73,
-  "now_total_if_tax_on_everything": 36691.02,
-  "later_hardware": 24531.24,
-  "later_if_owned_items_fail_checks": 4906.0,
-  "full_machine_hardware": 58296.58,
+  "now_taxed_purchases": 7677.33,
+  "now_sales_tax": 571.96,
+  "now_total": 33811.82,
+  "headroom": 1188.18,
+  "now_total_if_tax_on_everything": 35685.67,
+  "later_hardware": 25389.89,
+  "later_if_owned_items_fail_checks": 5675.0,
+  "full_machine_hardware": 58219.59,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12563.89,
-    "wait": 2928.31,
-    "now": 14987.1
+    "soon": 12270.9,
+    "wait": 2448.31,
+    "now": 15003.1
   },
-  "order_now_total": 14987.1,
-  "order_soon_total": 12563.89,
-  "order_wait_total": 2928.31,
-  "order_list_total_now": 30479.3,
-  "not_on_order_list_now": 3286.04,
+  "order_now_total": 15003.1,
+  "order_soon_total": 12270.9,
+  "order_wait_total": 2448.31,
+  "order_list_total_now": 29722.31,
+  "not_on_order_list_now": 3107.39,
   "byu_later_saves": [
     3601.0,
     4091.0
@@ -33,8 +33,8 @@
     34.0
   ],
   "later_hardware_if_byu_built": [
-    20440.24,
-    20930.24
+    21298.89,
+    21788.89
   ],
   "by_area": {
     "Lab safety equipment": {
@@ -59,8 +59,8 @@
     },
     "Bed and piston drive": {
       "before": 5562.51,
-      "now": 2395.51,
-      "later": 3025.0
+      "now": 2216.86,
+      "later": 3203.65
     },
     "Beam dump and cooling water": {
       "before": 4355.03,
@@ -74,8 +74,8 @@
     },
     "Gas panel and argon supply": {
       "before": 2970.6,
-      "now": 2448.12,
-      "later": 522.48
+      "now": 1768.12,
+      "later": 1202.48
     },
     "Box enclosure": {
       "before": 2382.36,
@@ -84,7 +84,7 @@
     },
     "Bench and base frame": {
       "before": 1711.43,
-      "now": 1711.43,
+      "now": 942.43,
       "later": 0.0
     },
     "Gas nozzle and exhaust": {
@@ -119,7 +119,7 @@
     },
     "Added lines (substitutes)": {
       "before": 0.0,
-      "now": 3745.33,
+      "now": 4437.34,
       "later": 0.0
     }
   },
@@ -215,19 +215,19 @@
       ]
     },
     {
-      "cut": "Zaber X-VSR20A piston (M2): the BYU-built screw piston",
-      "saved_now": 2680.65,
-      "risk": 3,
-      "categories": [
-        "substitute"
-      ]
-    },
-    {
       "cut": "Bulk hookup wire (C6, H2b): PSC stock",
       "saved_now": 893.0,
       "risk": 1,
       "categories": [
         "from PSC stock"
+      ]
+    },
+    {
+      "cut": "Zaber X-VSR20A piston (M2): the BYU-built screw piston",
+      "saved_now": 2664.65,
+      "risk": 3,
+      "categories": [
+        "substitute"
       ]
     },
     {
@@ -271,6 +271,14 @@
       ]
     },
     {
+      "cut": "The workbench (B1): the bench already in CB 154",
+      "saved_now": 769.0,
+      "risk": 2,
+      "categories": [
+        "already in the lab"
+      ]
+    },
+    {
       "cut": "O2 monitor bump-test kit (S23)",
       "saved_now": 670.0,
       "risk": 2,
@@ -311,6 +319,14 @@
       ]
     },
     {
+      "cut": "Two-cylinder header (G2b): later",
+      "saved_now": 480.0,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
       "cut": "Cylinder stand (G10b): S22's wall bracket and two wall rails",
       "saved_now": 440.0,
       "risk": 2,
@@ -319,11 +335,35 @@
       ]
     },
     {
+      "cut": "Piston brackets MK-15a/b: drawn for the KMTS50E; the BYU drive has its own frame",
+      "saved_now": 162.67,
+      "risk": 1,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
       "cut": "Respirators and P100 filters (S13, S14): the lab's",
       "saved_now": 131.0,
       "risk": 1,
       "categories": [
         "already in the lab"
+      ]
+    },
+    {
+      "cut": "Argon cylinders (G2): FT-1's own third cylinder now, the second with the T3 header",
+      "saved_now": 200.0,
+      "risk": 2,
+      "categories": [
+        "defer"
+      ]
+    },
+    {
+      "cut": "AE sensor hold-down MK-15d: with MON5",
+      "saved_now": 15.98,
+      "risk": 1,
+      "categories": [
+        "defer"
       ]
     }
   ]
