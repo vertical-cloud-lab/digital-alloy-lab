@@ -209,7 +209,7 @@ PART_ROWS = [
          sources="nasa2013_1p2k;launcher_inhouse",
          method="est.: 10-15% of the family is printed outside the OEM (startups, NASA, primes' overflow): 0.12 x 900 = 108"),
     # ------------------------------------------------------------------ P2
-    dict(P2_COMMON, counted_short="small spacecraft tanks, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P2_COMMON, counted_short="ESPA-class and smaller tanks, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="ESPA-class bus makers and operators, defense space programs, orbital transfer vehicle makers, NASA science smallsats",
          unit_counted="liquid-propellant tanks a year for ESPA-class and smaller spacecraft (CubeSats to about 180 kg), any route",
          units_low=46, units_mid=85, units_high=136,

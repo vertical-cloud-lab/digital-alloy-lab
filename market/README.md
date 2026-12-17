@@ -42,7 +42,7 @@ prices are in 2025-2026 US dollars per part.
 | Part | Units/yr (low / **mid** / high) | Printed price per part | Conventional price | Lead time, printed vs conventional | Annual spend, mid | Qualification difficulty (1-5) | Yearly benefit of a qualified new alloy or process, mid | Value of a 40% faster qualification, mid |
 |---|---|---|---|---|---|---|---|---|
 | `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20K / **$52.5K** / $200K | $40K / **$105K** / $400K | 3-12 wk vs 26-78 wk | $47.2M | 4 | $7.09M/yr | $3.33M |
-| `P2-tank` Ti propellant tank<br>*counts small spacecraft tanks, any route* | 46 / **85** / 136 | $30K / **$40K** / $80K | $100K / **$200K** / $500K | 8-13 wk vs 35-104 wk | $3.4M | 3 | $1.95M/yr | $784K |
+| `P2-tank` Ti propellant tank<br>*counts ESPA-class and smaller tanks, any route* | 46 / **85** / 136 | $30K / **$40K** / $80K | $100K / **$200K** / $500K | 8-13 wk vs 35-104 wk | $3.4M | 3 | $1.95M/yr | $784K |
 | `P3-fuelnozzle` LEAP fuel nozzle tip<br>*counts the exact part* | 27,000 / **42,000** / 58,000 | $700 / **$2K** / $3K | $1K / **$2.9K** / $4.3K | 2-6 wk vs 26-78 wk | $84M | 5 | $8.29M/yr | $7.27M |
 | `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 291 / **530** / 1,356 | $800 / **$1.95K** / $3.2K | $400 / **$1.8K** / $3K | 2-8 wk vs 8-39 wk | $1.03M | 4 | $642K/yr | $260K |
 | `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5K | $600 / **$3K** / $10K | 0.4-3 wk vs 17-121 wk | $7.5M | 2 | $3.28M/yr | $4.1M |
