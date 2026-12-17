@@ -108,8 +108,8 @@ EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 ## Not for EHS or the LSO (other threads)
 
 These came up while drafting; they belong to other runs, so the drafts leave them as gaps:
-- the disc's screw torque and the tool (the fasteners run; [P-07d](07d-substrate-disc.md));
-- the hopper's capacity and the powder per build (the hopper run; P-07a, P-07c);
-- the HEPA element, its final pressure drop and the gauge (the gas and filtration run; P-08a);
-- the coupons' acceptance limit (the commissioning run; [P-07g](07g-coupon-removal.md));
-- the receiving address and storage plan (the ordering run; P-01).
+- the disc's screw torque and the tool (the fasteners run, PR 498; [P-07d](07d-substrate-disc.md));
+- the hopper's capacity and the powder per build (the hopper run, PR 511; P-07a, P-07c);
+- the HEPA element, its final pressure drop and the gauge (the remaining-gaps run, PR 517; P-08a);
+- the coupons' acceptance limit (the commissioning run, PR 508; [P-07g](07g-coupon-removal.md));
+- the receiving address and storage plan (the remaining-gaps run, PR 517; P-01).

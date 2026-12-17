@@ -93,9 +93,16 @@ Found while drafting; not changed here, because each belongs to another run.
 
 ## 5. What these drafts don't settle
 
-Left to other runs, as issue 491 set out: the HEPA element and its change point (the gas, filtration and ordering run);
-the coupons' acceptance limit (the commissioning run); the hopper's capacity and the powder per build (the hopper run);
-the receiving address and storage plan (the ordering run); the disc's torque (the fasteners run).
+Left to other runs, as issue 491 set out (each was in progress on 2026-12-17):
+
+| What | Whose | Where |
+|---|---|---|
+| The HEPA element, its change point and the pressure-drop gauge | the remaining-gaps run (gas, filtration, ordering) | issue 495, PR 517 |
+| The receiving address and the storage plan | the same run | issue 495, PR 517 |
+| The coupons' acceptance limit | the commissioning run | issue 489, PR 508 |
+| The hopper's capacity, the powder per build and the drying time | the hopper run | issue 492, PR 511 |
+| The disc's screw torque and its tool | the fasteners run | issue 485, PR 498 |
+| Hold and resume, and the other `ftctl` requests in §4 | the supervisor run | issue 490, PR 510 |
 
 ## 6. Sources read for these drafts
 
