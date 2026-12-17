@@ -97,8 +97,9 @@ US $2,499.99 ([eBay 188743591545](https://www.ebay.com/itm/188743591545), 02:43)
   needs no temporary controlled area (`day0/safety-equipment.md` §2). **About 1.5–2.5 weeks**, if those are ready. The 30-day window runs from
   delivery, so a laser delivered in week 2 has to be fired by about week 6.
 - **Ask the seller before paying** ([`day0/README.md`](day0/README.md) §4): hours, back-reflection protection, which
-  collimator and beam diameter, and **water or air cooling**. Aucto's text says water-cooled. If it is, FT-1 needs a
-  1.5–3 kW recirculating chiller and a third circuit (`parts.csv` L10, not chosen and not read today).
+  collimator and beam diameter, and **water or air cooling**. Aucto's text says water-cooled. If it is, FT-1 needs
+  1.1–1.8 kW of cooling: the building chilled-water loop (`parts.csv` L10w, counted since 2026-12-16), or, if Facilities
+  refuses it, a TEYU CW-6000DN chiller on a third circuit (`cooling/README.md`; #493).
 - **If it fails:** the Houston YLR-200-SM-EOS. Bought on day 0, it is already on the bench: about 1 week to swap and
   retest. Bought only after the failure: 2–3 weeks. At 200 W FT-1 still runs (README §3.2 cites 99 % dense AlSi10Mg at
   200 W) but builds slower. If neither works, a new IPG ordered then (week 3–4) arrives 12–15 weeks later, and the first
