@@ -133,6 +133,7 @@ def slide():
 # --------------------------------------------------------------------------------------------------
 RHO_ALSI = 2670.0        # kg/m3, AlSi10Mg (source: process/meltpool.py, Tang's thesis inputs)
 RHO_WATER_22 = 997.8     # kg/m3, water at 22 C (source: CRC Handbook)
+P4_SIGMA_MG = 2.0        # mg, the Scout STX223's repeatability, 1 sigma (source: Ohaus's datasheet via search; PR 517's P4)
 
 
 def archimedes():
@@ -143,7 +144,7 @@ def archimedes():
         mw = ma * (1 - RHO_WATER_22 / RHO_ALSI)           # g, apparent in water
         D = ma - mw
         r = dict(coupon_mm=name, mass_g=round(ma, 3))
-        for s_mg in (0.1, 1.0, 10.0):
+        for s_mg in (0.1, 1.0, P4_SIGMA_MG, 10.0):
             s = s_mg * 1e-3
             # rho = ma rho_w / (ma - mw): d rho / rho from each weighing's sigma
             rel = math.hypot(mw / (ma * D) * s, 1.0 / D * s)
@@ -152,6 +153,27 @@ def archimedes():
     return dict(rho_ref_kg_m3=RHO_ALSI, rows=rows,
                 note="1 sigma relative uncertainty of the density from the two weighings alone; bubbles and water "
                      "temperature add to it (B311's surfactant and temperature correction)")
+
+
+# --------------------------------------------------------------------------------------------------
+# Dose calibration (FT-1): what a 1 mg balance (parts.csv P4, PR 517) does to the dose's numbers
+# --------------------------------------------------------------------------------------------------
+LAYER_G = 0.050          # g, one 30 um layer on the Ø40 (model: commission.layer_mass_g)
+TARGET_LAYERS = 2.0      # the dose's target, in layers (source: commission.dose_calibration's default)
+FREE_FLOW_LAYERS = 0.5   # its free-flow mark, in layers (source: the same)
+REPEATS = 3              # strokes at each pulse length (source: the same)
+CV_LIMIT = 0.15          # dose_spread_test's pass mark (source: commission.dose_spread_test)
+
+
+def dose():
+    s = P4_SIGMA_MG * 1e-3
+    target, free = TARGET_LAYERS * LAYER_G, FREE_FLOW_LAYERS * LAYER_G
+    return dict(sigma_g=s, target_g=target, free_flow_g=free,
+                u_rel_target=round(s / target, 4), u_rel_free_mean=round(s / free / math.sqrt(REPEATS), 4),
+                cv_measured_at_limit=round(math.hypot(CV_LIMIT, s / target), 4),
+                note="the balance's 1 sigma on one stroke's dose at the target, on the mean of the repeats at the "
+                     "free-flow mark, and the CV the 20-cycle test would read for a true CV at its limit (the two "
+                     "add in quadrature)")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -223,9 +245,17 @@ def markdown(res):
     L += [f"| {100 * x['loss']:.0f} % | {x['dz_mm']} | {x['dz_over_zR']} | {x['spot_growth']} | "
           f"{x['peak_irradiance']} |" for x in s["rows"]]
     L += ["", "## Archimedes density: 1 sigma from the weighings alone", "",
-          "| Coupon (mm) | Mass (g) | 0.1 mg balance | 1 mg | 10 mg |", "|---|---:|---:|---:|---:|"]
+          "Columns: the balance's 1 sigma per weighing. 2 mg is the Scout STX223's repeatability (parts.csv P4, "
+          "PR 517).", "",
+          "| Coupon (mm) | Mass (g) | 0.1 mg | 1 mg | 2 mg (P4) | 10 mg |", "|---|---:|---:|---:|---:|---:|"]
     L += [f"| {x['coupon_mm']} | {x['mass_g']} | {100 * x['u_rel_0.1mg']:.3f} % | {100 * x['u_rel_1mg']:.2f} % | "
-          f"{100 * x['u_rel_10mg']:.1f} % |" for x in a["rows"]]
+          f"{100 * x['u_rel_2mg']:.2f} % | {100 * x['u_rel_10mg']:.1f} % |" for x in a["rows"]]
+    d = res["dose"]
+    L += ["", f"## Dose calibration on a balance with {1e3 * d['sigma_g']:g} mg 1 sigma (P4)", "",
+          f"- One stroke at the target ({d['target_g']:.3f} g): {100 * d['u_rel_target']:.1f} %.",
+          f"- The mean of the repeats at the free-flow mark ({d['free_flow_g']:.3f} g): "
+          f"{100 * d['u_rel_free_mean']:.1f} %.",
+          f"- The 20-cycle test: a true CV of 15 % reads {100 * d['cv_measured_at_limit']:.2f} %."]
     As = r["A"]
     L += ["", "## Rung 1: Eagar–Tsai width (µm) on 6061 at 25 °C against absorptivity A", "",
           "| P (W) | v (m/s) | " + " | ".join(f"A {A:g}" for A in As) + " |",
@@ -243,7 +273,7 @@ def markdown(res):
 
 def main():
     res = dict(calorimeter=calorimeter(), thermocouples=thermocouples(), field=field(), slide=slide(),
-               archimedes=archimedes(), rung1=rung1(), pads=pads())
+               archimedes=archimedes(), dose=dose(), rung1=rung1(), pads=pads())
     OUT.mkdir(exist_ok=True)
     (OUT / "marks.json").write_text(json.dumps(res, indent=1) + "\n")
     (OUT / "marks.md").write_text(markdown(res))

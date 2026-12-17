@@ -15,9 +15,11 @@ Where the pass marks live:
   are named in each check, and `commission.Marks` holds every threshold. The existing functions are unchanged. Tests:
   [`../control/tests/test_commission_marks.py`](../control/tests/test_commission_marks.py).
 - **The fast-track README:** its commissioning list (§3.11) points here.
-- **BOM:** [`bom-rows.csv`](bom-rows.csv) holds the balance and its density kit as rows in PR 473's `bom-full/lines/`
-  format, for PR 473 to take in. It hadn't merged when this was written. [`parts-row.csv`](parts-row.csv) is the same
-  pair as one proposed parts.csv row (P2), not yet added (check 16 says why).
+- **BOM:** the dose calibration's milligram balance is parts.csv P4, which PR 517 adds; this folder adds no other.
+  [`bom-rows.csv`](bom-rows.csv) holds the coupons' 0.1 mg analytical balance and its density kit as rows in PR 473's
+  `bom-full/lines/` format, for PR 473 to take in if the lab must buy them. PR 473 hadn't merged when this was
+  written. [`parts-row.csv`](parts-row.csv) is the same pair as one proposed parts.csv row (P7), not yet added (check
+  16 says why).
 
 ## Summary
 
@@ -38,7 +40,7 @@ Where the pass marks live:
 | 13 | FT-0 | [Cover slide's loss that retires it](#13-ft-0-the-cover-slides-loss-that-retires-it-60062) (6.0062) | keep < 1 %; clean and re-measure 1–2 %; retire ≥ 2 %; the 5 min full-power test must show < 1 % | thermal lens: 2 % → 0.61 z_R, −28 % peak irradiance (model); calorimeter resolution (model) | `slide_loss` |
 | 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit`, `table_model` |
 | 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict`, `tang_value` |
-| 16 | FT-1 | [A balance for the dose calibration](#16-ft-1-the-balance-for-the-dose-calibration-60074) (6.0074) | needed: 1 mg would do for the dose; 0.1 mg for the coupons' density, so buy or borrow one 0.1 mg balance with a density kit | dose 0.1 g; coupon uncertainty table (model) | — |
+| 16 | FT-1 | [A balance for the dose calibration](#16-ft-1-the-balance-for-the-dose-calibration-60074) (6.0074) | needed: 1 mg for the dose, which is PR 517's P4 (Scout STX223, 2 mg 1σ); its 100 mg check weight reads 0.100 ± 0.003 g. The coupons need 0.1 mg (check 17): borrow an analytical balance with a density kit first | dose 0.025–0.100 g (model); B311's Table 1 (source); coupon uncertainty table (model) | — |
 | 17 | Rung 4 | [Coupons' acceptance](#17-rung-4-the-coupons-acceptance-60082) (6.0082) | judged on the nominal cubes (A, d, e): Archimedes (ASTM B311) ≥ 98.5 % of 2.67 g/cm³ on each; then a polished section of cube A ≤ 1.5 % area porosity above the first 0.3 mm, no cracks; the variants B and C scored, not judged | Bosio 2019's < 1.5 % (source); B311 (source) | `coupon_density`, `coupon_verdict` |
 
 The checks that are not this folder's are listed [at the end](#not-settled-here).
@@ -58,8 +60,9 @@ paper grid on it:
 
 **Procedure.**
 
-1. Load the scan card with SCANLAB's correction file for this head and lens, or the 1:1 file with K set for
-   f = 254.4 mm (ftctl's default K = 2²⁰ / (2 f θ)).
+1. Load the scan card with SCANLAB's correction file for this head and lens, or the 1:1 file with ftctl's
+   K = 2²⁰ / (2 f θ). ftctl's `Scan.focal_mm` is 254.0, the lens's nominal; its EFL is 254.4 mm (source: the
+   comment in `config.py`). The 0.16 % between them is far inside this check's ±2 %.
 2. Jog the guide spot to +x, then +y. It must move toward the machine's +X (recoat direction) and +Y (back). If it
    doesn't, set `Scan.swap_xy`, `flip_x` and `flip_y` now. The burned grid (check 7) confirms them.
 3. Park the spot at the card's field origin, which is the lens axis. Read where it lands.
@@ -210,7 +213,9 @@ rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
 **Pass for the laser.**
 
 - **Full power:** 100 % setpoint delivers **≥ 360 W** at the powder plane (90 % of the nameplate 400 W).
-  - The process's top power is 355 W (process README).
+  - Rung 2's single-track grid tops out at 355 W (process README), the highest power the plan asks for after rung 1.
+    Rung 1's 400 W lines run at 100 % whatever the table's top is: `Laser.setpoint_pct` clamps at 100 % (source:
+    `config.py`). Check 14 records them at the measured top power.
   - Expected (estimate): 370–385 W, after the lens's > 96 % transmission (source), the window and the slide.
 - **Repeats:** the repeated steps agree with the first pass within **±2 % or ±3 W**, whichever is larger (estimate:
   twice the calorimeter's uncertainty at 200–400 W).
@@ -226,7 +231,7 @@ rise: 40 W gives 1.15 K, about ±3 %. Catch the flow again at that setting.
 - Under 360 W at 100 %: measure again with the slide and window out. If they account for the gap, clean or replace
   them.
 - Still under 360 W: the laser is weak. Raise it with the seller inside the 30-day return window (the plan's day ~21).
-  Under 355 W, the process's top power is out of reach altogether.
+  Under 355 W, rung 2's top row is out of reach.
 - Unstable or not monotone: read the STA word and the laser's own power monitor before blaming the calorimeter.
 
 **ftctl.** `pair_rise_K(volts_V, zero_V, water_C)` turns the pair's voltage into the rise (ITS-90 type T).
@@ -268,9 +273,11 @@ reading: P = P_measured / duty.
 - Re-check one point, 300 W, after any slide or window change, and on the first day of each month: within ±2 % of the
   table (estimate).
 
-**The heaters' first heat** (6.0060) already has its pass: plate and block at 200 °C ±3 K for 60 s, about 6.5 min by
-the thermal model (source: ftctl's `Thermal`). Staging it is optional but cheap: 100, 150, then 200 °C, about 10 min at
-each.
+**The heaters' first heat** (6.0060) already has its pass: plate and block at 200 °C ±3 K for 60 s (source: ftctl's
+`Thermal.ready_band_K` and `ready_hold_s`). The thermal FEA reaches 199 °C at the substrate in 6.5 min with the four
+block heaters, 9.5 min with two (model: fast-track README, "What else the thermal FEA found"). ftctl allows 45 min
+(`Thermal.heat_timeout_s`, whose note expects 15–20 min). Staging it is optional but cheap: 100, 150, then 200 °C,
+about 10 min at each.
 
 - At 150 °C, run the SOLOs' autotune.
 - At each stage, check that the plate, block and limit probes agree (check 11), and that the box air stays under 45 °C
@@ -429,30 +436,42 @@ The trace analyzer is an Alpha Omega Series 3000 (parts.csv G5). Its data (sourc
 ftctl assumes `Gas.analyzer_t90_s` = 30 s (estimate: "not in the Series 3000 sheet") and settles for
 `trace_settle_s` = 90 s, three times t90.
 
+**The span gas and its port are PR 517's** (issue 495, `gas-monitoring/README.md` §4.1 on its branch): G5b, 500 ppm
+O₂ in N₂ (±2 %) through a fixed 0.5 L/min stainless regulator, into a span port (a tee and a ball valve) just before
+the analyzer's inlet. The sample isolation valve G-04 (`control/io-list.csv`) closes while the span gas flows.
+
 **Procedure.**
 
-1. Flowmeter in the sample line: a 0–5 SCFH rotameter for argon, or a timed soap film.
-2. With the box at its build pressure (+5 mbar) and the build flow on, read the sample flow.
-3. Step the analyzer's inlet with a 3-way valve close to the analyzer, from the box's gas after the purge to a
-   calibration gas of about 1000 ppm O₂ in argon, and back. Log the reading at 1 Hz.
-4. t90 is the time from the switch to 90 % of the step. Take the slower of the two directions.
-5. Span the OX-6 percent transmitter (G6) the same way, with its bump kit: its t90 to an air step.
+1. **Sample flow.** Put a flowmeter in the sample line: a 0–5 SCFH rotameter for argon, or a timed soap film. With the
+   box at its build pressure (+5 mbar) and the build flow on, read the sample flow.
+2. **Span.** Close G-04, open the span valve, and adjust the analyzer to read the gas, as its manual says. Record the
+   as-found reading first.
+3. **The cell's t90, at the span port.** Once the box reads under 100 ppm after the purge (estimate: a step five or
+   more times its own size), switch from the box's gas to the span gas, and back. Log the reading at 1 Hz. t90 is the
+   time from the switch to 90 % of the step. Take the slower of the two directions.
+4. **The line's delay.** The sample line adds its volume over the flow (model): 2 m of 1/8 in. tube (1.75 mm bore)
+   at 0.5 L/min adds under 1 s, and 3 m of 1/4 in. tube (4.6 mm bore) adds 6 s. Add any filter's or flowmeter's
+   volume. The system's t90 is the cell's plus the line's.
+5. **The OX-6 percent transmitter (G6),** the same way: its t90 to a step from air. The room monitor's bump kit
+   (parts.csv S23) fits it, since G6 is the same OX-6 model as the room's S4.
 
 **Pass.**
 
 | Quantity | Pass | Basis |
 |---|---|---|
 | Sample flow at +5 mbar | 0.5–1.0 L/min | the analyzer's 1.0–2.0 SCFH (source) |
-| System t90, both directions | ≤ 30 s | ftctl's assumption; the cell's < 10 s (source) leaves 20 s for the line |
+| System t90 (the cell's, the slower direction, plus the line's delay) | ≤ 30 s | ftctl's assumption; the cell's < 10 s (source) leaves 20 s for the line |
 | OX-6 t90 | ≤ 30 s | sets `Gas.pct_t90_s` (15 s, estimate) |
-| Span | reads the calibration gas within ±1 % of full scale | the analyzer's accuracy (source) |
+| Span | after adjusting, reads 500 ± 20 ppm on the 0–1,000 ppm range, steady for 2 min | the analyzer's ±1 % of full scale plus the gas's ±2 % (source); 2 min (estimate) |
 
 **If it fails.**
 
 - t90 of 30–60 s: set `Gas.analyzer_t90_s` to the measured value and `trace_settle_s` to three times it. A layer then
   waits longer. That isn't a failure.
 - t90 over 60 s: shorten or narrow the sample line, or move the analyzer closer.
-- Flow under 0.5 L/min: fit the PMP-24 pump (parts.csv G8, $0–791; the low end means not needed).
+- Flow under 0.5 L/min: fit the PMP-24 pump (parts.csv G8, $0–791; the low end means not needed). The analyzer asks
+  for 0.1–1.5 psig at its inlet (source), and the box's +5 mbar is 0.07 psig, so expect to need it.
+- A cell that won't span, or one whose as-found reading is far off and drifts: fit the spare cell (G5c, PR 517).
 
 **ftctl.** `o2_step_response(t, ppm, t_switch)` returns one direction's t90. `o2_verdict(t90_up, t90_down,
 sample_Lpm)` applies the table and gives the settings to write.
@@ -492,9 +511,13 @@ Wiedemann and Schleifenbaum 2018, doi:10.1108/RPJ-07-2017-0149).
   (estimate): RANS slot jets near walls typically land within 10–20 % of measurements, plus the probe.
 - **No point is under 60 % of the mean** (estimate). A starved side is a blocked hole or a lifted screen.
 - **The blow test moves no powder.** Spread one layer of the lot to be used, run the build flow for 10 min with the
-  laser off, and photograph the bed under raking light before and after. Basis: the CFD's mean shear on the bed is
-  0.055 Pa, against a pick-up threshold of 0.053 Pa for 63 µm AlSi10Mg (model). The coupled model calls the gas side
-  settled and the powder's cohesion open: "a 10-minute blow test settles it" (`analysis/coupled/README.md` Q3).
+  laser off, and photograph the bed under raking light before and after. Basis (model):
+  - On the Ø40, the CFD's bed shear averages 0.055 Pa over the build area, with a maximum of 0.071 Pa, and 0.083 Pa
+    on the plate (`analysis/out/cfd/results.md`).
+  - 63 µm AlSi10Mg starts to lift somewhere in 0.0525–0.1179 Pa, depending on the powder's cohesion
+    (`analysis/coupled/README.md` Q3). The Ø40's shear sits at the band's bottom.
+  - The coupled model found the same on the T3 bed at 86 L/min: the gas side settled, the cohesion open, and "a
+    10-minute blow test ... settles it". The same test serves the Ø40.
 
 **If it fails.**
 
@@ -614,8 +637,8 @@ used**. Loss = 1 − (mean with the used slide / mean with the new one).
 Basis:
 
 - **Model, the process README §1.4 thermal lens (the cautious one):** at 2 % absorbed, the transient focus shift
-  while scanning reaches 2.36 mm, 0.61 of the Rayleigh range. The spot grows 17 % and the peak irradiance drops 28 %,
-  counting the 2 % lost (`out/marks.md`).
+  while scanning reaches 2.34–2.38 mm, about 0.6 of the Rayleigh range (this folder's recomputation: 2.36 mm). The
+  spot grows 17 % and the peak irradiance drops 28 %, counting the 2 % lost (`out/marks.md`).
   - The coupled model gives a far smaller layer-mean shift for 2 % soot: 0.033–0.074 mm (`analysis/coupled/` Q2).
 - **Model, the coupled model at 2 % soot:** the slide reaches 152 °C (102 °C with ftctl's dwell) and its stress
   1.23 MPa, against fused silica's 6.9 MPa. Stress scales with absorbed power, so about 5 % loss would reach half the
@@ -659,7 +682,7 @@ rungs 2–3 and the pads.
 | Quantity | Pass | Basis |
 |---|---|---|
 | Placement | pitch 1.5 ± 0.05 mm; length 10 ± 0.1 mm; the pattern's center within ±0.3 mm of the plate's | the burned grid's accuracy (check 7) and the plate's seating (estimate) |
-| Back reflection | STA bit 3 clear for every line | `process/README.md` rule 3 |
+| Back reflection | STA bit 3 ("High Back Reflection Level") clear for every line | the bit is logged from rung 1's first line (process README §1.5, item 3); ftctl stops on it (`faults.py`, BACK_REFLECTION) |
 | Trend | at each speed, width rises with power; at each power, width falls with speed (within ±10 %, the reading's scatter) | Eagar–Tsai (model) |
 | One absorptivity | a single A fitted to every line that melted (Eagar–Tsai on 6061, `marks.py`) gives an RMS log error ≤ 0.25 | the model's own fits: ±17 % over 15 published AlSi10Mg tracks, ±10 % over Bosio's 11 (source: process README) |
 | Plausible A | 0.05 ≤ A ≤ 0.6 | flat aluminum ~0.05 (Boley 2016 via process README); 0.6 is past any conduction-mode figure for Al at 1070 nm (estimate) |
@@ -720,30 +743,58 @@ the hatch for rung 4. A section over 0.6 rules out its own hatch and every wider
 
 ## 16. FT-1: the balance for the dose calibration (6.0074)
 
-The dose calibration (`commission.dose_calibration`) weighs what each stroke leaves in the overflow cup: about 0.1 g
-for two layers on the Ø40 (model: `layer_mass_g`, 0.050 g a layer). The 20-cycle test asks for a CV under 15 %
-(source: `dose_spread_test`). Nothing in parts.csv or PR 473's lines weighs to a milligram.
+**Needed: yes, one that reads 1 mg.** The dose calibration (`commission.dose_calibration`) weighs what each stroke
+leaves in the overflow cup: 0.100 g at its target of two layers on the Ø40, and 0.025 g at its free-flow mark of half
+a layer (model: `layer_mass_g`, 0.050 g a layer). The 20-cycle test (`dose_spread_test`) asks for a CV under 15 %
+(source). Nothing in parts.csv on this branch weighs to a milligram.
 
-- **For the dose alone, 1 mg readability is enough:** 1 % of a 0.1 g dose, 7 % of the 15 % CV's spread (model). A
-  10 mg kitchen scale is not.
-- **For the coupons' density (check 17), 0.1 mg is needed.** On the 5 × 5 mm cubes a 1 mg balance gives 0.3–1 % on
-  density by itself, against a 1.5 % pass band. A 0.1 mg balance gives 0.03–0.1 % (model, `out/marks.md`).
-- **So one analytical balance serves both:** 0.1 mg readability, at least 120 g capacity, internal calibration, a
-  draft shield, and a density kit (a bridge and basket over the pan). The overflow cup (MK-16, 6061, estimated
-  15–20 g) fits on the pan with room to spare. Weigh the powder on a metal or anti-static pan, and keep the balance
-  out of the box's draft.
-- **Price** (source, read 2026-12-17): the Ohaus Pioneer PX124 AM (120 g × 0.1 mg, internal calibration, catalog
-  30429838) sells for about $3,000 at TEquipment (list about $3,500; in stock). Rice Lake lists the PX's density kit
-  (its part 191877) at about $1,500. A bridge and basket made in house does the kit's job for about $50 (estimate).
-- **Borrow first.** Chemistry and materials labs at BYU have analytical balances. The BOM row's low end is $0 on that
-  assumption.
+**The balance is parts.csv P4, from PR 517.** PR 517 (issue 495) adds P4, an Ohaus Scout STX223, with its line in
+PR 473's format (`supply/bom-lines.csv` on its branch). Its specifications (source: Ohaus's datasheet and Fisher's
+listing, as summarized by search, 2026-12-17):
 
-The BOM rows are in [`bom-rows.csv`](bom-rows.csv), in the columns of PR 473's `bom-full/lines/` (area
-monitoring-safety, sub-assembly Monitoring): the balance and the kit, each FT-0 0, FT-1 1, FT-1V 1, priced as read.
-[`parts-row.csv`](parts-row.csv) gives the pair as one parts.csv row, P2 in Powder handling, $0 to about $4,500, with
-the low end for a borrowed balance as P1 does for the glovebox. It is not in parts.csv yet: parts.csv feeds the
-fast-track README's totals and the order lists, which other threads are editing now, so it goes in with the next run
-of `fast_track.py`.
+- 220 g capacity, 0.001 g readability;
+- repeatability 0.002 g (1σ), linearity ±0.003 g;
+- a weigh-below hook;
+- runs on AA cells as well as its adapter, so it works inside the glovebox.
+
+It meets the dose's need (model, [`out/marks.md`](out/marks.md)):
+
+- 2 mg (1σ) is 2 % of one stroke's dose at the target;
+- at the free-flow mark, the mean of the three repeats carries 4.6 %;
+- in the 20-cycle test, a true CV of 15 % reads 15.1 %.
+
+PR 505's procedures name an A&D EJ-123 (120 g × 0.001 g) for the same job and defer to PR 517's pick. **This folder
+adds no third balance.**
+
+**Check the balance before each dose calibration** (estimate, from its datasheet):
+
+- level it, and shield it from drafts: the box's open door, the glovebox's circulation;
+- a 100 mg check weight (OIML class F1 or better) reads 0.100 ± 0.003 g;
+- ten weighings of the empty cup scatter no more than 0.002 g (1σ).
+
+If it fails, fix the setup before blaming the dose.
+
+**The coupons need a finer balance (check 17).** ASTM B311's Table 1 asks for a balance that reads 0.0001 g on
+specimens under 10 g (source, as summarized by search; the standard itself was not read). FT-1's cubes weigh 1.0–4.0 g
+(model). On P4, one weighing of a 5 × 5 mm cube carries ±0.63 % on its density (model), against a 1.5 % pass band. P4's
+weigh-below hook can screen the 10 mm cubes (±0.16 %, model), but not judge rung 4. So rung 4 needs a 0.1 mg analytical
+balance with a density kit:
+
+- **Borrow one first.** BYU's chemistry and materials labs have analytical balances (estimate).
+- **If none can be borrowed,** buy one. Prices (source, read 2026-12-17):
+  - the Ohaus Pioneer PX124 AM (120 g × 0.1 mg, internal calibration, catalog 30429838): about $3,000 at TEquipment
+    (list about $3,500; in stock);
+  - Rice Lake lists the PX's density kit (its part 191877) at about $1,500.
+
+  A bridge and basket made in house does the kit's job for about $50 (estimate).
+
+The analytical balance and its kit are in [`bom-rows.csv`](bom-rows.csv), in the columns of PR 473's `bom-full/lines/`
+(area monitoring-safety, sub-assembly Monitoring), for PR 473 to take in if the lab must buy them. PR 473's lines leave
+out borrowed items: they have no row for P1's glovebox. [`parts-row.csv`](parts-row.csv) gives the pair as one proposed
+parts.csv row, P7 in Powder handling, $0 to about $4,500, with the low end for a borrowed balance as P1 does for the
+glovebox. P7 follows PR 517's P2–P6; renumber it if another row takes P7 first. It is not in parts.csv yet:
+parts.csv feeds the fast-track README's totals and the order lists, which other threads are editing now, so it goes in
+with the next run of `fast_track.py`.
 
 ## 17. Rung 4: the coupons' acceptance (6.0082)
 
@@ -800,8 +851,9 @@ build if the nominal fails.
 
 ## Instruments
 
-Borrow first. Only the balance goes in the BOM (check 16). The rest are standard lab or electrician's kit, and the
-build team should line them up before the stage that needs them.
+Borrow first. Only the balances are BOM rows (check 16): P4 from PR 517, and the analytical balance if none can be
+borrowed. The rest are standard lab or electrician's kit, and the build team should line them up before the stage that
+needs them.
 
 | Instrument | Check | Note |
 |---|---|---|
@@ -813,12 +865,13 @@ build team should line them up before the stage that needs them.
 | Thorlabs DET10A2 kit (parts.csv L9b, option) and the PicoScope | 6 | $496 (source) |
 | Spare MK-18b plates (already ×2), flatbed scanner at 2400 dpi with a chrome-on-glass grid, or a CMM | 7, 8 | metrology lab |
 | Microscope with a reticle or stage micrometer | 8, 14, 15 | — |
-| Calibration gas, about 1000 ppm O₂ in argon, with a regulator; 0–5 SCFH rotameter; a 3-way valve | 9 | not priced |
+| Span gas, 500 ppm O₂ in N₂, its 0.5 L/min regulator and the span port (G5b and its port, PR 517); a 0–5 SCFH rotameter | 9 | G5b is PR 517's row; the rotameter isn't priced |
 | Hypodermic total-pressure tube and a 0.1 Pa micromanometer, or an argon-calibrated thermal anemometer | 10 | not priced |
 | Ice Dewar, distilled water, barometer; type K simulator (optional) | 11, 12 | — |
 | Clamp meter | 12 | the peak-hold meter from first power-up |
 | Precision saw, mounting press or cold epoxy, polisher, Keller's reagent, colloidal silica | 14, 15, 17 | BYU metallography |
-| Analytical balance, 0.1 mg, with density kit | 16, 17 | BOM rows, `bom-rows.csv` |
+| Milligram balance (parts.csv P4, PR 517) and a 100 mg check weight, class F1 | 16 | the dose; P4's row is PR 517's |
+| Analytical balance, 0.1 mg, with density kit | 17 | borrow; else the rows in `bom-rows.csv` |
 
 ## Not settled here
 
