@@ -23,7 +23,7 @@ are likelihood x value.
 
 | # | Target | Parts | Why first |
 |---|---|---|---|
-| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU has had an Educational Partnership Agreement with Hill since 2022 |
+| 1 | Ogden Air Logistics Complex, Hill AFB (574th AMXS, the F-22 depot; RAPID, its reverse-engineering and AM lab) | P5 (20), P4 (16) | installed the anchor bracket in Dec 2018; BYU's five-year Educational Partnership Agreement with the Air Force (Sept 2022) covers work with Hill personnel |
 | 2 | Space Dynamics Laboratory, North Logan | P2 (20), P6 (8) | designed and qualified the anchor tank (2024); also built radios for microwave-sounder CubeSats and can run vibration and thermal-vacuum tests |
 | 3 | Weather Stream (Orbital Micro Systems), Boulder | P6 (20) | builds 118 and 183 GHz small-satellite sounders, the anchor horn's band, with a NOAA award from Aug 2026 |
 | 4 | Agile Space Industries, Durango | P1 (16), P2 (16) | prints thruster and preburner hardware, makes propellant tanks, and runs hot-fire stands for outside customers |
@@ -32,7 +32,7 @@ are likelihood x value.
 | 7 | Ursa Major, Berthoud | P1 (16) | prints and hot-fires its own engines; keeps injector designs in-house, so ask for requirements and test data |
 | 8 | AFLCMC F-22 Division (program director and product support manager at Hill since 2020) | P5 (15) | the office that would sign an AFWERX Phase II Government Engagement Memorandum for the bracket |
 | 9 | Williams International, Ogden | P3 (12) | Utah's engine maker; check first whether its combustors use nozzle tips of this kind or rotary injection |
-| 10 | Barnes Aerospace, Ogden | P4 (12) | makes titanium pylon fairing assemblies by superplastic forming, diffusion bonding and machining; printing would be new to it |
+| 10 | Barnes Aerospace, Ogden | P4 (12) | lists pylon fairing assemblies, superplastic forming, diffusion bonding and titanium among its products and capabilities, and no printing |
 
 The 47G UAMMI Institute (Utah's aerospace and defense association, merged with UAMMI in May 2024) scores lower (10)
 because its letter would be general, but it is an easy ask and can introduce the lab to its members.
@@ -55,7 +55,7 @@ because its letter would be general, but it is an easy ask and can introduce the
 ## What the research found
 
 - **P1:** no Utah target (Northrop Grumman's Utah sites build solid motors only). The nearest injector makers are
-  in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and L3Harris print injectors in volume, but in-house.
+  in Colorado: Agile, Ursa Major and Sierra Space. Rocket Lab and Rocketdyne (the RL10 maker, sold by L3Harris in Aug 2026) print injectors in volume, but in-house.
 - **P2:** the tank's designer, SDL, plus Colorado's propulsion cluster. Agile also makes tanks; Orbit Fab, True
   Anomaly and Momentus use or make them.
 - **P3:** the Utah link is weak. Williams (Ogden) may use rotary injection rather than nozzle tips, Woodward builds
@@ -64,8 +64,8 @@ because its letter would be general, but it is an easy ask and can introduce the
 - **P4:** no evidence that Arconic's Austin site, which printed the bracket, still runs under Howmet. Utah's
   titanium makers (Barnes, and PCC Aerostructures, formerly Klune) form and machine. Wichita State's NIAR leads the
   JMADD allowables for L-PBF Ti-6Al-4V (spec ND-ME 004, Aug 2025).
-- **P5:** the customer is in Utah. The F-22 program office moved to Hill in 2020, RAPID prints metal parts on base,
-  and KIHOMAC reverse-engineers spares in Layton.
+- **P5:** the customer is in Utah. The F-22 program director and product support manager moved to Hill in 2020, RAPID
+  prints metal parts on base, and KIHOMAC reverse-engineers spares in Layton.
 - **P6:** Weather Stream's NOAA award (Aug 2026) covers 118 and 183 GHz sounders, the horn's band, and the horn's
   designers (CU Boulder) and testers (NIST) are nearby.
 - **AFWERX:** Phase I needs no memo; Phase II needs a Government Engagement Memorandum with one CAC-enabled

@@ -111,7 +111,8 @@ targets:
   - part_id: P1-injector
     target: Ursa Major
     unit_or_program: >-
-      Liquid engines (Hadley, H13, Draper), Berthoud headquarters; Longmont site for avionics and in-space propulsion
+      Liquid engines (Hadley, including its H13 version, and Draper), Berthoud headquarters; Longmont site for avionics
+      and in-space propulsion
     location: Berthoud, CO
     region: intermountain-west
     target_type: engine-oem
@@ -137,7 +138,8 @@ targets:
       hot-fire slot
     likelihood: 4
     likelihood_reason: >-
-      Regional (Colorado) and AM-centric, but keeps injector designs proprietary and has changed leaders since 2024.
+      Regional (Colorado) and AM-centric, but likely to treat injector designs as proprietary, and has changed leaders
+      since 2024.
     value: 4
     value_reason: Makes printed engine hardware in volume and owns hot-fire test capability.
     confidence: verified
@@ -148,26 +150,28 @@ targets:
     - https://www.tctmagazine.com/ursa-major-announces-new-ceo-as-founder-joe-laurienti-steps/
     - >-
       https://techcrunch.com/2022/05/04/ursa-major-lands-order-for-200-rocket-engines-from-phantom-space
+    - https://3dprintingindustry.com/news/ursa-majors-h13-engine-completes-first-hot-fire-tests-249605/
     notes: >-
-      Active: six sites, and a Longmont site opened 2026-08-20. The 2024 interview cited was given by the founder,
+      Active: six sites, and a Longmont site opened 2026-08-20. H13, the newest Hadley version, first hot-fired in
+      March 2026. The 2024 interview cited was given by the founder,
       who stepped down as CEO in Aug 2024, so no name is given. Hadley is LOX/kerosene, not LOX/H2 or LOX/CH4, and
       printed injectors specifically were not confirmed.
   - part_id: P1-injector
     target: Agile Space Industries
     unit_or_program: >-
-      Thrusters and engines; Agile Additive (metal AM subsidiary, Mt. Pleasant, PA); Sunshine and Animas hot-fire
+      Thrusters and engines; Agile Additive (metal AM subsidiary near Pittsburgh, PA); Sunshine and Animas hot-fire
       stands in Durango
     location: Durango, CO
     region: intermountain-west
     target_type: in-space-propulsion
     relation_to_part: >-
-      makes and tests: 3D-printed most of the AX19 preburner for Sierra Space's VRM5500 engine, prints propulsion
+      makes and tests: 3D-printed most of the AX19 preburner for Sierra Space's VRM5500-H engine, prints propulsion
       parts in-house since buying Tronix3D, and runs vacuum hot-fire stands that also test outside engines (Firefly's
       Spectre).
     role_to_approach: chief engineer or head of Agile Additive
-    public_speaker: Chris Pearson, CEO (2024)
+    public_speaker: Chris Pearson, CEO (2023)
     public_speaker_source: >-
-      https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
+      https://3dprint.com/305220/sierra-spaces-new-engine-uses-agile-spaces-3d-printed-preburner-for-better-propulsion/
     gain: >-
       A cheap, fast way to screen fine-feature injector faces and new alloys in small powder lots before committing
       production printers, plus monitoring data that could feed acceptance of printed injectors.
@@ -199,9 +203,8 @@ targets:
     - https://satnews.com/2025/11/10/agiles-test-stands-supporting-fireflys-lunar-program/
     - https://ruralinnovation.us/blog/agile-space-industries-scales-with-confidence/
     notes: >-
-      Propellants are hypergolic (hydrazine/MON, MMH blends), not LOX/H2. A search summary says a 2023 paper describes
-      the A110 thruster's injector as printed cobalt-chrome; that paper was not opened. Pearson's title is as of 2024.
-      Also a P2 target (it makes tanks).
+      Propellants are hypergolic (hydrazine/MON, MMH blends), not LOX/H2. Pearson spoke on the printed AX19 preburner
+      (2023); his title is as of then. Also a P2 target (it makes tanks).
   - part_id: P1-injector
     target: Sierra Space
     unit_or_program: >-
@@ -391,15 +394,17 @@ targets:
     - https://satnews.com/2025/02/17/sierra-space-completes-vortex-lh2-engine-test-campaign/
     notes: Role only (AFRL). Its 2024 printed chamber used laser powder DED, not LPBF.
   - part_id: P1-injector
-    target: L3Harris Aerojet Rocketdyne
+    target: Rocketdyne (formerly L3Harris Aerojet Rocketdyne)
+    short_name: Rocketdyne (RL10)
     unit_or_program: >-
-      Space Propulsion and Power Systems: RL10 program (West Palm Beach, FL); RS-25 (Canoga Park, CA)
-    location: West Palm Beach, FL
+      RL10 program; AE Industrial bought 60 % of L3Harris's space propulsion business in Aug 2026 and renamed it
+      Rocketdyne (L3Harris keeps 40 % and the RS-25)
+    location: Melbourne, FL (headquarters); West Palm Beach, FL (RL10)
     region: national
     target_type: engine-oem
     relation_to_part: >-
       makes: the RL10 LOX/LH2 engine flies with an additively manufactured injector (since the RL10C-1-1 in 2021),
-      and the RL10E-1 adds a printed copper thrust chamber.
+      and the RL10E-1 adds a printed copper thrust chamber; the new Rocketdyne will focus on the RL10.
     role_to_approach: RL10 program lead or additive manufacturing engineering lead
     public_speaker: Jim Maus, vice president of program execution and integration, Aerojet Rocketdyne (2023)
     public_speaker_source: >-
@@ -417,7 +422,9 @@ targets:
       RL10 engine qualification and acceptance hot-fire; NASA-STD-6030 for NASA programs (SLS with Centaur V)
     letter_they_provide: element requirements, alloy and inspection specs; drawings unlikely
     likelihood: 2
-    likelihood_reason: Large OEM that prints its injectors in-house and rarely signs outside letters.
+    likelihood_reason: >-
+      Large engine maker that prints its injectors in-house and rarely signs outside letters; new owners since Aug
+      2026.
     value: 4
     value_reason: Makes the closest production analog (printed LOX/H2 main injector) in rising volume.
     confidence: verified
@@ -429,10 +436,12 @@ targets:
     - https://aerospaceamerica.aiaa.org/departments/improving-on-the-gold-standard/
     - >-
       https://3dprintingindustry.com/news/ula-purchases-116-3d-printed-rl10c-x-rocket-engines-aerojet-rocketdynes-largest-order-yet-207964/
-    - https://en.wikipedia.com/wiki/RL-10
+    - https://en.wikipedia.org/wiki/RL10
+    - https://www.airandspaceforces.com/private-investors-buy-l3harris-space-propulsion-business/
     notes: >-
-      Maus's title is as of 2023. The president of Space Propulsion and Power Systems spoke for the printed RL10E-1
-      chamber in the 2024 release (the chamber, not the injector, so not named here).
+      Maus spoke for Aerojet Rocketdyne in 2023; his role after the 2026 sale was not checked. The RS-25 stays with
+      L3Harris, a separate target for an RS-25-class letter. Where RL10 work sits after the sale was not confirmed;
+      West Palm Beach is from the 2023-2024 sources.
   - part_id: P1-injector
     target: Rocket Lab
     unit_or_program: Rutherford (Electron) and Archimedes (Neutron) engine production
@@ -514,8 +523,10 @@ targets:
     region: utah
     target_type: in-space-propulsion
     relation_to_part: >-
-      designs and tests: designed, analyzed and qualified the anchor tank with Velo3D and ATI (400 psi MEOP, 600 psi
-      proof, burst at 1,875 psi, 14.1 Grms) and printed a full-ESPA version.
+      designs and tests: designed, analyzed and qualification-tested the anchor tank with Velo3D (400 psi MEOP, 600 psi
+      proof, burst-to-failure at 1,875 psi with leak before burst, 14.1 Grms); with ATI it printed a full-ESPA version
+      on ATI's Velo3D Sapphire XC, not yet qualified. Its shaker and thermal-vacuum chambers serve its contracted
+      missions.
     role_to_approach: propulsion tank principal investigator or SDL mechanical engineering lead
     public_speaker: Robert Fowler, first author of SSC24-XI-06, Space Dynamics Laboratory (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -539,9 +550,11 @@ targets:
     confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    - https://www.sdl.usu.edu/downloads/brochures/space-qualification.pdf
     notes: >-
-      SDL is a UARC of Utah State University, not a national lab. Score 5 if a BYU or USU contact can introduce the
-      team.
+      SDL is a UARC of Utah State University, not a national lab or a lab partner, and the named author wrote the paper
+      on this tank. Score 5 if a BYU or USU contact can introduce the team. The tank's thermal cycling was run at
+      ambient pressure, not in thermal vacuum.
     originator: true
   - part_id: P2-tank
     target: Agile Space Industries
@@ -616,12 +629,11 @@ targets:
     - >-
       https://satnews.com/2024/05/06/agile-space-industries-to-provide-propulsion-capability-for-true-anomalys-space-operations/
     - >-
-      https://www.trueanomaly.space/newsroom/true-anomaly-opens-new-colorado-manufacturing-facility
-    - >-
-      https://metrodenver.org/news/space-security-company-true-anomaly-announces-expansion-operations-metro-denver
-    - https://spacenews.com/?p=369316
+      https://satnews.com/2023/08/21/true-anomaly-announces-opening-of-gravityworks-spacecraft-manufacturing-facility-federal-ok-to-demo-non-earth-imaging-rendezvous-proximity-ops/
+    - https://www.trueanomaly.space/about-us
     notes: >-
-      Agile did not supply the propulsion on True Anomaly's first two Jackals, per SpaceNews (seen as a search summary).
+      Rogers spoke on the Jackal propulsion package that includes the tanks, not on tanks alone; still listed as CEO
+      and co-founder in Dec 2026.
   - part_id: P2-tank
     target: Orbit Fab
     unit_or_program: RAVEN refueling shuttle and NEST depot; RAFTI refueling interface
@@ -769,7 +781,9 @@ targets:
     region: national
     target_type: am-service-bureau
     relation_to_part: >-
-      makes: printed the anchor tank (co-author of SSC24-XI-06) and a fuel tank designed by Momentus (2026).
+      makes: its Sapphire printers built all six half-ESPA tanks in the anchor paper (SSC24-XI-06, which it
+      co-authored): Velo3D printed four in its own lab, and others printed the qualification unit and the full-ESPA
+      tank; it also printed a fuel tank designed by Momentus (2026).
     role_to_approach: space and defense applications lead
     public_speaker: Sid Raje, co-author of SSC24-XI-06, Velo3D (2024)
     public_speaker_source: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -786,7 +800,7 @@ targets:
     likelihood: 3
     likelihood_reason: Mid-size co-author of the anchor part; recovering financially.
     value: 4
-    value_reason: Owns the production line that printed the anchor part.
+    value_reason: Makes the printers that built the anchor part, and printed most of its units.
     confidence: verified
     sources:
     - https://digitalcommons.usu.edu/smallsat/2024/all2024/128
@@ -1059,7 +1073,8 @@ targets:
       LEAP fuel nozzle tip (CoCr, LPBF) and its repair or replacement in nozzle overhaul; printed industrial gas turbine
       nozzle tip
     letter_volume_hint: >-
-      18-19 nozzles per LEAP engine; GE Auburn shipped its 100,000th printed tip in summer 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
+      19 nozzles per LEAP engine (https://fortune.com/2015/03/05/ge-engine-3d-printing/); GE Auburn shipped its
+      100,000th printed tip in summer 2021 (https://www.madeinalabama.com/2021/08/ge-aviations-auburn-plant-ships-100000th-3-d-printed-fuel-nozzle/)
     letter_qualification_route: >-
       GE/CFM engineering approval within the FAA/EASA-certified LEAP type design; GE-approved repair procedures for
       overhaul; customer approval for industrial nozzles
@@ -1153,7 +1168,10 @@ targets:
     - >-
       https://governor.alabama.gov/newsroom/2019/03/governor-ivey-announces-ge-aviation-to-boost-3-d-printing-in-auburn-with-milestone-expansion/
     - https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
-    notes: Speaker named in a 2021 article on the part; role may have changed.
+    - https://fortune.com/2015/03/05/ge-engine-3d-printing/
+    notes: >-
+      Speaker named in a 2021 article on the part; role may have changed. GE calls the tip's alloy a superalloy; CoCr
+      is the catalog's material.
   - part_id: P3-fuelnozzle
     target: Collins Aerospace (RTX)
     unit_or_program: >-
@@ -1232,8 +1250,8 @@ targets:
     target: Ogden Air Logistics Complex (USAF)
     short_name: Ogden ALC (574th AMXS and RAPID)
     unit_or_program: >-
-      309th Maintenance Wing: 574th Aircraft Maintenance Squadron (F-22 depot) and RAPID lab (809th Maintenance Support
-      Squadron)
+      574th Aircraft Maintenance Squadron (309th Aircraft Maintenance Group, the F-22 depot) and RAPID lab (809th
+      Maintenance Support Squadron)
     location: Hill AFB, Utah
     region: utah
     target_type: defense-depot
@@ -1241,7 +1259,7 @@ targets:
       sustains: in December 2018 (reported January 2019) the 574th AMXS installed the first metal 3D-printed part
       on an operational F-22, a titanium cockpit kick-panel bracket replacing a corroding aluminum one; RAPID reverse-engineers
       and prints parts.
-    role_to_approach: RAPID lab supervisor; 574th AMXS F-22 depot engineering lead
+    role_to_approach: RAPID lab flight chief; 574th AMXS F-22 depot engineering lead
     gain: >-
       Faster qualification of printed Ti replacement brackets, using in-situ monitoring records and small-coupon data
       from a Utah lab.
@@ -1266,9 +1284,14 @@ targets:
       https://www.afmc.af.mil/News/Article-Display/Article/3238128/hills-3d-printing-office-supports-af-maintenance-operations/
     - >-
       https://www.afsc.af.mil/News/Article/4503779/rapid-lab-delivers-additively-manufactured-f35-canopy-frame/
+    - >-
+      https://news.byu.edu/byu-and-air-force-enter-new-educational-partnership-to-foster-ongoing-collaboration
     notes: >-
       Role only. Same office as P5's top target: one conversation can cover both parts. The F-22 bracket is also a
-      catalog part (f22-cockpit-kick-panel-bracket).
+      catalog part (f22-cockpit-kick-panel-bracket). BYU signed a five-year Educational Partnership Agreement with
+      the Air Force in Sept 2022 that lets faculty and students work with Hill personnel (the Air Force signer was
+      the Nuclear Weapons Center's engineering director, not the Ogden ALC). The 2026 RAPID frames were plastic; its
+      metal powder-bed printing is from the 2022 article.
   - part_id: P4-pylonbracket
     target: Barnes Aerospace
     unit_or_program: Ogden site (complex fabrication and new product introduction)
@@ -1276,8 +1299,8 @@ targets:
     region: utah
     target_type: aerostructure-supplier
     relation_to_part: >-
-      makes: engine, nacelle and airframe components in titanium and nickel alloys, including pylon fairing assemblies,
-      by superplastic forming, diffusion bonding and machining.
+      makes: engine, nacelle and airframe components; its Ogden page lists pylon fairing assemblies among its products,
+      and superplastic forming, diffusion bonding, machining, titanium and nickel alloys among its capabilities.
     role_to_approach: new product introduction engineering manager, Ogden
     gain: >-
       A low-cost route to add printed Ti brackets and fittings to its formed pylon and nacelle assemblies, with local
@@ -1288,13 +1311,12 @@ targets:
     likelihood: 4
     likelihood_reason: Utah supplier focused on new product introduction
     value: 3
-    value_reason: builds titanium pylon hardware but does not print
+    value_reason: builds pylon fairing assemblies, but its Ogden page lists no additive manufacturing
     confidence: verified
     sources:
     - https://barnesaero.com/ogden
-    - https://www.businesswire.com/news/home/20251021759634/en
     - >-
-      https://www.nasdaq.com/press-release/apollo-funds-complete-acquisition-barnes-group-2025-01-27
+      https://barnesaero.com/blog/barnes-completes-separation-into-two-companies-barnes-aerospace-and-the-industrial-solutions-group/
     notes: >-
       Apollo funds took Barnes Group private in Jan 2025; Barnes Aerospace became a standalone company in Oct 2025.
   - part_id: P4-pylonbracket
@@ -1447,10 +1469,10 @@ targets:
     sources:
     - >-
       https://3dprintingindustry.com/news/norsk-titanium-and-airbus-take-rpd-from-proof-to-production-252173/
-    - >-
-      https://live.euronext.com/en/products/equities/company-news/2026-06-02-norsk-titanium-and-airbus-are-partnering-industrialize
     - https://www.metal-am.com/norsk-titanium-signs-qualification-agreement-with-airbus/
-    notes: Euronext-listed; the plant is in the US.
+    notes: >-
+      Norwegian company; the production plant is in Plattsburgh, New York. Its process is wire-fed Rapid Plasma
+      Deposition, not powder bed.
   - part_id: P4-pylonbracket
     target: Airbus
     unit_or_program: A350 XWB program (pylon); US A350 site in Kinston, NC (from Spirit, Dec 2025)
@@ -1573,7 +1595,7 @@ targets:
     short_name: Ogden ALC, RAPID lab
     unit_or_program: >-
       RAPID lab (Reverse Engineering, Advanced Manufacturing, Prototyping, Innovation, and Design), 809th Maintenance
-      Support Squadron)
+      Support Squadron
     location: Hill AFB, Utah
     region: utah
     target_type: defense-depot
@@ -1615,12 +1637,13 @@ targets:
     unit_or_program: >-
       F-22 Division (AFLCMC/WAU), Fighters and Advanced Aircraft Directorate; System Program Director and Product
       Support Manager at Hill AFB since 2020
-    location: Hill AFB, Utah (program director); Wright-Patterson AFB, Ohio (PEO)
+    location: Hill AFB, Utah (program director); Wright-Patterson AFB, Ohio (Portfolio Acquisition Executive)
     region: utah
     target_type: defense-program-office
     relation_to_part: >-
-      sustains: the F-22 program office that owns fleet configuration and product support, which would approve fleet-wide
-      use of a validated printed bracket.
+      sustains: the F-22 program office that owns fleet configuration and product support; its program director and
+      product support manager moved to Hill in 2020. The 2019 article says a validated bracket would go on every
+      F-22 during maintenance.
     role_to_approach: F-22 Product Support Manager
     gain: >-
       A cheaper second source and qualification data for low-volume, corrosion-prone or obsolete spares on a small
@@ -1652,11 +1675,13 @@ targets:
     - >-
       https://afwerx.com/wp-content/uploads/26-0423-SBIR_STTR-Reauthorization-Webinar-QA-_Final-1.pdf
     notes: >-
-      AFWERX: Phase I open topic needs no customer memo (July 2025 FAQ; support letters optional, unscored). Phase
-      II and D2P2 need a CAC-signed memo: a Customer Memorandum with three signatures (TPOC, customer, end user; May
-      2025 FAQ), replaced from 25.5 Release 9 by a Government Engagement Memorandum with one CAC signature from the
-      Primary Customer Organization, without which a proposal is non-responsive. The April 2026 Q&A expects no format
-      change after reauthorization. This office is the natural Primary Customer.
+      AFWERX: a Phase I open topic expects no particular customer, and letters are not required (July 2025 FAQ).
+      Phase II and D2P2 need a CAC-signed memo: a Customer Memorandum with three signatures (TPOC, customer, end user;
+      the May 2025 FAQ, which also says support letters are not graded), replaced from 25.5 Release 9 by a Government
+      Engagement Memorandum with one CAC signature from the Primary Customer Organization; the form calls it
+      mandatory, and a proposal without it is not accepted. The April 2026 Q&A expects no format change after
+      reauthorization. This office is the natural Primary Customer. The hill.af.mil and aflcmc.af.mil pages were
+      read from Wayback Machine copies (they refuse the runner).
   - part_id: P5-kickbracket
     target: KIHOMAC
     unit_or_program: >-
@@ -1741,12 +1766,13 @@ targets:
     unit_or_program: >-
       Utah aerospace and defense association 47G, merged with the Utah Advanced Materials and Manufacturing Initiative
       (UAMMI) in May 2024
-    location: Hill AFB area, Utah (office in a Weber State building near Hill AFB)
+    location: Salt Lake City, Utah (headquarters), with an office in a Weber State building near Hill AFB
     region: utah
     target_type: industry-consortium
     relation_to_part: >-
-      convenes: Utah's aerospace-defense association and advanced-materials institute, whose members supply Hill AFB;
-      it pursues federal workforce and industry-development funding.
+      convenes: Utah's aerospace-defense association and advanced-materials institute, whose members include
+      aerospace and defense firms such as Boeing and Northrop Grumman; it pursues federal workforce and
+      industry-development funding.
     role_to_approach: President of the 47G UAMMI Institute
     gain: >-
       A Utah supply-chain story for printed sustainment spares near Hill, and member companies that could produce
@@ -1761,10 +1787,11 @@ targets:
     value_reason: Indirect (association).
     confidence: verified
     sources:
-    - https://www.utahbusiness.com/47g-uammi-merger
+    - https://www.utahbusiness.com/press-releases/2024/05/15/47g-uammi-merger/
     - https://www.ksl.com/article/51011625/will-this-merger-remake-utahs-defense-industry
     notes: >-
       UAMMI no longer stands alone. Named people in the merger article did not speak on printed spares, so role only.
+      Whether the institute still uses the merged name in 2026 was not checked.
   - part_id: P5-kickbracket
     target: Air Force Rapid Sustainment Office
     unit_or_program: >-
@@ -1972,9 +1999,9 @@ targets:
     region: intermountain-west
     target_type: spacecraft-instrument
     relation_to_part: >-
-      makes: builds CubeSat microwave radiometers with 104-125 GHz (118 GHz) and 155-190 GHz channels, developed GEMS-1
-      with CU Boulder's Center for Environmental Technology, and won a NOAA award in Aug 2026 to develop, launch and
-      operate a sounder.
+      makes: builds CubeSat microwave radiometers with channels in the 118 and 183 GHz bands (GEMS2: 24 channels),
+      developed its first GEMS sounder with CU Boulder's Center for Environmental Technology, and won a NOAA award in
+      Aug 2026 to develop, launch and operate a sounder.
     role_to_approach: Chief scientist or payload and antenna lead
     gain: >-
       Faster, cheaper 118 and 183 GHz feed horns and waveguide parts for a growing constellation, with data on printed
@@ -1996,11 +2023,10 @@ targets:
       https://www.nesdis.noaa.gov/news/noaa-teams-three-companies-advance-satellite-technology-tracking-severe-weather
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://space.oscar.wmo.int/instruments/view/gems2
-    - https://ipwg12.imgw.pl/wp-content/uploads/2026/06/ipwg2026_weatherstream_abstract.pdf
     notes: >-
-      Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026). Co-founded by the PolarCube
-      PI, who was its chief scientist in 2019 (CU Today); no source shows a company spokesperson on horns, so role
-      only.
+      Still operating: NOAA lists it as Orbital Micro Systems DBA Weather Stream (Aug 2026). Co-founded by the CU
+      professor who co-authored the PolarCube horn paper, who was its chief scientist in 2019 (CU Today); no source
+      shows a company spokesperson on horns, so role only.
   - part_id: P6-horn
     target: University of Colorado Boulder
     unit_or_program: >-
@@ -2012,7 +2038,7 @@ targets:
     relation_to_part: >-
       designs: designed the PolarCube 118 GHz radiometer and its printed AlSi10Mg horn, and co-authored the 2017 NIST
       range measurement of that horn.
-    role_to_approach: PolarCube principal investigator
+    role_to_approach: PolarCube radiometer faculty lead (Center for Environmental Technology)
     public_speaker: >-
       Albin Gasiewski, professor of electrical, computer and energy engineering, CU Boulder (2017)
     public_speaker_source: https://experts.colorado.edu/display/pubid_154986
@@ -2035,7 +2061,11 @@ targets:
     - https://experts.colorado.edu/display/pubid_154986
     - https://www.colorado.edu/today/2019/05/03/constellation-weather-satellites-cover-globe
     - https://scholar.colorado.edu/downloads/kk91fk84m
-    notes: Named as a co-author of the horn paper (2017); confirm he is still active at CU.
+    - >-
+      https://www.colorado.edu/center/spacegrant/sites/default/files/attached-files/11_PolarCube_A_Student_Led_CubeSat_Mission.pdf
+    notes: >-
+      Named as a co-author of the horn paper (2017); still listed as a professor in 2026. He also co-founded Weather
+      Stream (Orbital Micro Systems), so the two letters could be asked together.
     originator: true
   - part_id: P6-horn
     target: National Institute of Standards and Technology (NIST), Boulder

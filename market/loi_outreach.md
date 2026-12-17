@@ -26,7 +26,7 @@ BYU address. Say what the target itself makes; don't send two targets the same p
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer and using
-it to find where printed injector faces stop working. Our test piece is the 36 mm core of NASA's public 1.2K lbf
+it to find where printed injector faces stop working. Our test piece reconstructs the 36 mm core of NASA's public 1.2K lbf
 shear-coax injector (PC020): 12 coax elements with 0.35 mm fuel gaps, in Inconel 625.
 
 [Organization] prints [engine or thruster], so you know which of these features matter. We're applying to
@@ -48,7 +48,7 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer for alloy
-and process studies. One of our first test pieces is the wall-and-vane joint of the half-ESPA titanium tank that
+and process studies. One of our first test pieces reconstructs the wall-and-vane joint of the half-ESPA titanium tank that
 Space Dynamics Laboratory, Velo3D and ATI qualified in 2024: the fillet where that tank yielded first in burst.
 
 [Organization] [builds spacecraft that carry / makes] propellant tanks. We're applying to [program] and would like a short,
@@ -69,7 +69,7 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer to map how
-fine features print in cobalt-chrome and nickel alloys. Our test piece is the exit end of the dual-fuel nozzle
+fine features print in cobalt-chrome and nickel alloys. Our test piece reconstructs the exit end of the dual-fuel nozzle
 tip in Delavan's patent application US 2014/0367494: swirl vanes, 0.6 mm ports and a fuel prefilmer, the same
 class as the printed LEAP tip.
 
@@ -136,7 +136,7 @@ Thanks,
 Hi [name],
 
 I'm [name] at BYU's Vertical Cloud Lab in Provo, Utah. We're building a small laser powder-bed printer, first in
-AlSi10Mg, and working on new aluminum alloys for space. Our first print is the aperture end of the PolarCube
+AlSi10Mg, and working on new aluminum alloys for space. Our first print reconstructs the aperture end of the PolarCube
 118.75 GHz corrugated feed horn that CU Boulder and NIST measured in 2017: 0.28 mm teeth on a 0.84 mm pitch.
 
 [Organization] builds [antennas, radiometers or payloads], so you know how fine a printed horn has to be. We're

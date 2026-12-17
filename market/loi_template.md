@@ -57,9 +57,10 @@ Sincerely,
 
 - **Check the solicitation's letter rules first.** Programs differ: some want letters of support, some accept
   only letters of commitment, and some have a form of their own. Use their wording when there is one.
-- **AFWERX and SpaceWERX SBIR/STTR** (checked 2026-12-17): a Phase I open-topic proposal needs no customer
-  memo, and support letters are optional and unscored
-  ([Phase I FAQ, July 2025](https://afwerx.com/wp-content/uploads/20250702_Ventures_Open_Topic_Phase_I_FAQs_update_CLEARED_AFRL-2025-3235.pdf)).
+- **AFWERX and SpaceWERX SBIR/STTR** (checked 2026-12-17): a Phase I open-topic proposal expects no particular
+  customer, and letters are not required
+  ([Phase I FAQ, July 2025](https://afwerx.com/wp-content/uploads/20250702_Ventures_Open_Topic_Phase_I_FAQs_update_CLEARED_AFRL-2025-3235.pdf));
+  the May 2025 memorandum FAQ adds that support letters are not graded.
   For Phase II, the last form we read (the 25.5 Release 9 Direct-to-Phase-II open topic) is a Government
   Engagement Memorandum in AFWERX's own format. It is mandatory, it names an Air Force or Space Force "primary
   customer organization" that would manage any Phase III, and it takes one CAC-enabled digital signature from a
