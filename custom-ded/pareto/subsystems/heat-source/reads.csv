@@ -73,3 +73,4 @@ utc,url,method,what,result
 2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=Maxphotonics,curl,screening search: no match,ok (no match)
 2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=JPT+Opto-Electronics,curl,screening search: no match,ok (no match)
 2026-12-17 04:28 UTC,https://www.opensanctions.org/search/?q=Reci+Laser,curl,screening search: no match,ok (no match)
+2026-12-17 05:08 UTC,https://www.ebay.com/itm/365891439878 (via web search),websearch,used IPG YLR-1000 asking prices,ok: YLR-1000-X 2019 source $5525 (was $6500) emission unconfirmed; 2011 YLR-1000-MM-WC cutter $10000

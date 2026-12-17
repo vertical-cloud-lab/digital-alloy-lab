@@ -16,7 +16,7 @@ the front by [`front.py`](front.py) in [`out/`](out/), the roll-up's summary in 
   continuous) with a 1 kVA buck-boost. With every CuDED-1 load at maximum it draws 38.1 of 40 A
   ([`out/power_gate.csv`](out/power_gate.csv), using [`power_budget.py`](../../../design/power_budget.py)).
   Source, circuit and buck-boost: about $6,500 expected against about $9,000 for the fast track's Raycus on 40 A,
-  so **about $2,500 less** (-$2,262 in [`pick.json`](pick.json)).
+  so **about $2,500 less** (about -$2,500 in [`pick.json`](pick.json)).
 - **Ask Facilities for 50 A, not 40 A (decision 2).** The 50 A circuit is an estimate of about $500 more. If 1PA
   can't carry it, the interlocked atomizer panel (c') takes the pick, or a 2 kW source (6.0 kW input, margin 1.71).
 - **Don't buy Raycus.** Raycus's user guides give the RFL-C1000 a 3.5-4.0 kW maximum input, so it doesn't fit 40 A
@@ -32,7 +32,7 @@ the front by [`front.py`](front.py) in [`out/`](out/), the roll-up's summary in 
 ## The fast track's assumption: partly confirmed
 
 The fast track ([`options.csv`](../../../fast-track/options.csv) row H-IR1000) put a 1 kW Raycus RFL-C1000-class
-source at $3,277 / $4,880 / $5,620 with duty, 3 weeks and 3.0 kW at the wall (estimate), on FW-NEW208 (40 A).
+source at about $3,500 / $5,000 / $5,500 with duty, 3 weeks and 3.0 kW at the wall (estimate), on FW-NEW208 (40 A).
 
 | Claim | Now | Source |
 |---|---|---|
@@ -108,6 +108,20 @@ Pads on a 400 °C plate ([`out/margin_sensitivity.csv`](out/margin_sensitivity.c
 | blue 500 W | 1.07 | 1.04 | 1.10 | none at 1.1 |
 | PTA 5 kW | 2.43 | 2.27 | 2.26 | 1.5 |
 
+## What gates the pick
+
+- **CB 154 power:** the source's wall draw is added to the rest of CuDED-1 (about 2.7-2.8 kW, `power_budget.py`).
+  1PA-3,5 (3.3 kW, 16 A) carries no candidate above 0.75 kW of laser; the new 208 V circuit (6.66 kW) carries
+  1 kW on 40 A and 1.5 kW only on 50 A; 2 kW and PTA need the atomizer panel (7.6 kVA, 34.6 A on one phase).
+  The pick's 38.1 of 40 A is the strict case; holding the heater gives 33.6 A.
+- **IR against blue absorptivity on Cu:** solid polished Cu absorbs about 0.03-0.10 at 1,070 nm against about 0.4-0.6
+  at 450 nm, and about 0.15 once molten ([meltpool model](../../../sim/meltpool/README.md)). Blue therefore
+  needs about half the power (500 W blue: NAB pad margin 1.07 against 1.28 for 1.5 kW IR) but costs about $50,000
+  (estimate) with one Entity-Listed maker, so 1.5 kW IR wins on cost at the same margin.
+- **Chiller:** the BWT 1.5 kW sheds about 3.5 kW into water at 15 L/min or more. The front's gate is the 5.6 kW
+  building-water loop (source heat plus 1 kW for the head); the pick passes. Chiller and loop cost sit in the
+  cooling study's lines (W01-W07), not in this cost.
+
 ## Proposed BOM changes (audited BOM; not edited here)
 
 | Line | What changes | Old | New | Source |
@@ -138,7 +152,7 @@ Net on the audited BOM: about $3,500 less (the four lines' expected values).
 
 ## Done and not done
 
-- Done: 34 rows (18 read live today, 22 fast-track rows re-read or carried with their date), the front, the power
+- Done (retry added the lint fix, the gate section and one used-IPG re-read at 05:08 UTC): 34 rows (18 read live today, 22 fast-track rows re-read or carried with their date), the front, the power
   gate for every source in eight scenarios, the margin sensitivity, `pick.json`.
 - Not done: MAX's input power (maxphotonics.com unreachable; 4.5 kW is an estimate), BWT's voltage tolerance and
   nameplate current (script-rendered), the HTS duty rate (USITC 403), live used-IPG prices (listing gone, LabX,
