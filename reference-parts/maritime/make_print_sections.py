@@ -57,9 +57,10 @@ SECTIONS = {
          "printed flat, with their overhanging faces"),
     ],
     "fdrmc-ddg51-vcht-eductor": [
-        ("chamber-throat-slab", "box", dict(x0=177.5, x1=224.5, y0=-5.5, y1=5.5, z0=-38, z1=70), 1.0,
-         "an 11 mm slab through the suction chamber at full size: the 8 mm spherical wall and the motive bore meeting "
-         "the throat, from the stainless eductor that replaced a cast bronze one"),
+        ("neck-chamber-slab", "box", dict(x0=108, x1=155, y0=-5.5, y1=5.5, z0=-54, z1=54), 1.0,
+         "an 11 mm slab through the axis where the motive-inlet neck enters the suction chamber, at full size: the "
+         "neck wall around the 40 mm motive bore and the cap of the 8 mm spherical chamber wall, from the stainless "
+         "eductor that replaced a cast bronze one"),
     ],
 }
 

@@ -1,0 +1,30 @@
+{
+ "slug": "man-truck-bus-replique-bronze-cooling-water-manifold",
+ "piece": "flange-plate-slice",
+ "scale": 1.0,
+ "tests": "the mounting flange at full size (both bolt lobes, the 25 mm bore and the root of the boss): a grade B part with stated dimensions, so the print can be checked against numbers",
+ "extent_mm": [
+  47.0,
+  95.5,
+  11.0
+ ],
+ "volume_mm3": 20581.4,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -23.5,
+  "x1": 23.5,
+  "y0": -47.8,
+  "y1": 47.8,
+  "z0": 0,
+  "z1": 11
+ }
+}

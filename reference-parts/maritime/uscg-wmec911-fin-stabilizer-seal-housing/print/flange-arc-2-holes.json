@@ -1,0 +1,30 @@
+{
+ "slug": "uscg-wmec911-fin-stabilizer-seal-housing",
+ "piece": "flange-arc-2-holes",
+ "scale": 1.0,
+ "tests": "an arc of the flange at full size, 11 mm from the hull-side face, with two countersunk screw holes: flatness of a thin wide ring segment and countersink geometry",
+ "extent_mm": [
+  46.4,
+  107.0,
+  11.0
+ ],
+ "volume_mm3": 42295.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 144,
+  "x1": 190.5,
+  "y0": -9,
+  "y1": 98,
+  "z0": 0,
+  "z1": 11
+ }
+}

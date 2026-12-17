@@ -1,0 +1,30 @@
+{
+ "slug": "woodside-okha-fpso-seawater-lift-pump-inducer",
+ "piece": "vane-tip-slice",
+ "scale": 1.0,
+ "tests": "an 11 mm slice through the hub wall and a vane out to its tip at full size: thin helical vane sections printed flat, with their overhanging faces",
+ "extent_mm": [
+  49.5,
+  20.8,
+  11.0
+ ],
+ "volume_mm3": 3783.9,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 60,
+  "x1": 117.5,
+  "y0": -23.5,
+  "y1": 23.5,
+  "z0": 60,
+  "z1": 71
+ }
+}
