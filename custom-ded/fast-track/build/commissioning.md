@@ -187,8 +187,9 @@ feeder settle.
   power need and the 500 ppm O₂ limit), then NAB at 400 °C (100 ppm), then the 200 °C and 25 °C plates.
 - **Feed:** the mass flow for a 0.5 mm layer of a 1.5 mm bead at 30 % catch: 6-17 g/min (estimates). C7.1's curve
   turns that into volts.
-- **Powder:** about 104 g fed over the whole matrix, about 45 g each for CuNi and NAB. A 0.5 kg atomizer lot covers
-  the NAB block and two thin walls (see [`first-wall.md`](first-wall.md)).
+- **Powder,** counting the whole time the feeder runs (4 s settle, run-in, track, run-out): about 104 g of CuNi
+  90/10, 89 g of NAB and 8 g of 316L over the matrix. With the C7 heel on top, a 0.5 kg atomizer lot covers the NAB
+  block and two thin NAB walls at the most (see [`first-wall.md`](first-wall.md)).
 
 **Measure on every track** (columns in `out/single_tracks.csv`): continuity, width, height, cracks (10x loupe), the
 photodiode's peak signal, and the chamber O₂ at the start. **Section** the 4-6 most promising tracks per block

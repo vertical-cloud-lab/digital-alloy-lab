@@ -12,7 +12,9 @@ a bot check or a login wall (status "blocked"). Nothing is ordered and no vendor
 
     python rig_read.py urls.csv reads.csv [--only ID,ID] [--shots DIR]
 
-urls.csv columns: read_id, line, component, kind, url
+urls.csv columns: read_id, line, component, kind, url[, variant_hint]
+variant_hint: for Shopify and WooCommerce pages with sizes or powers, a substring of the variant's name (e.g.
+800W, 12"x12") that picks its price; a Shopify ?variant=<id> in the URL picks it too
 kind: vendor | ebay_search | ebay_item | labx_search | labx_item | alibaba | other
 """
 from __future__ import annotations
@@ -131,6 +133,48 @@ def ebay_item(page) -> dict:
         return {}
 
 
+def shopify_variants(page) -> dict | None:
+    """Shopify stores serve the product as JSON at <product path>.js; read it from the page's own origin (a plain
+    GET, as the page's scripts do) to get each variant's price, not just the first one's."""
+    js = """async () => {
+      if (!/\\/products\\//.test(location.pathname)) return null;
+      try {
+        const r = await fetch(location.pathname.replace(/\\/$/, '') + '.js', {credentials: 'omit'});
+        if (!r.ok) return null;
+        const d = await r.json();
+        if (!d || !d.variants) return null;
+        return {title: d.title, variants: d.variants.map(v => ({id: v.id, title: v.title, price: v.price,
+                available: v.available, sku: v.sku}))};
+      } catch (e) { return null; }
+    }"""
+    try:
+        return page.evaluate(js)
+    except Exception:
+        return None
+
+
+def woo_variants(page) -> list | None:
+    """WooCommerce product pages carry every size's price in form.variations_form[data-product_variations]."""
+    js = """() => {
+      const f = document.querySelector('form.variations_form');
+      if (!f) return null;
+      try {
+        const d = JSON.parse(f.getAttribute('data-product_variations') || 'null');
+        if (!d) return null;
+        return d.map(v => ({attrs: Object.values(v.attributes || {}).join(' / '), price: v.display_price,
+                            in_stock: v.is_in_stock, sku: v.sku || ''}));
+      } catch (e) { return null; }
+    }"""
+    try:
+        return page.evaluate(js)
+    except Exception:
+        return None
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9.]", "", (t or "").lower())
+
+
 def read_one(ctx, row: dict, shots: str | None) -> dict:
     rec = {k: row.get(k, "") for k in ("read_id", "line", "component", "kind", "url")}
     rec.update(read_utc=now_utc(), status="", final_url="", title="", price="", price_source="", stock_text="",
@@ -166,6 +210,36 @@ def read_one(ctx, row: dict, shots: str | None) -> dict:
             info = ebay_item(page)
             rec["price"], rec["price_source"] = info.get("price", ""), "ebay .x-price-primary"
             rec["extra"] = json.dumps(info, ensure_ascii=False)
+        hint = _norm(row.get("variant_hint", ""))
+        if kind == "vendor" and "/products/" in rec["final_url"]:
+            sv = shopify_variants(page)
+            if sv:
+                m = re.search(r"[?&]variant=(\d+)", row["url"])
+                want = int(m.group(1)) if m else None
+                pick = next((v for v in sv["variants"] if v["id"] == want), None) if want else None
+                if pick is None and hint:
+                    pick = next((v for v in sv["variants"] if hint in _norm(v["title"])), None)
+                if pick is None and len(sv["variants"]) == 1:
+                    pick = sv["variants"][0]
+                if pick is not None:
+                    rec["price"] = f"{pick['price'] / 100:.2f}"
+                    rec["price_source"] = (f"Shopify variant {pick['id']} '{pick['title']}' "
+                                           f"available={pick['available']} sku={pick.get('sku') or ''}")
+                rec["extra"] = json.dumps({"variants": [f"{v['title']}: {v['price'] / 100:.2f}"
+                                                        f"{'' if v['available'] else ' (unavailable)'}"
+                                                        for v in sv["variants"]][:40]}, ensure_ascii=False)
+        if kind == "vendor" and not rec["price"]:
+            wv = woo_variants(page)
+            if wv:
+                rec["extra"] = json.dumps({"variants": [f"{v['attrs']} ({v['sku']}): {v['price']}"
+                                                        f"{'' if v['in_stock'] else ' (out of stock)'}"
+                                                        for v in wv][:40]}, ensure_ascii=False)
+                pick = next((v for v in wv if hint and (hint in _norm(v["attrs"]) or hint in _norm(v["sku"]))),
+                            None)
+                if pick is not None:
+                    rec["price"] = f"{float(pick['price']):.2f}"
+                    rec["price_source"] = (f"WooCommerce variation '{pick['attrs']}' sku={pick['sku']} "
+                                           f"in_stock={pick['in_stock']}")
         if not rec["price"] and kind not in ("ebay_search", "labx_search"):
             offers = jsonld_offers(page)
             if offers:

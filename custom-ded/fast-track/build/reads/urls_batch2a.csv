@@ -1,0 +1,45 @@
+read_id,line,component,kind,url
+A01,H-IR800AC,JPT Opto-electronics YDFLC-800-L-A,vendor,https://alleriastore.com/products/jpt-continuous-wave-fiber-lasers-800w-20000w?variant=49118942232827
+A01b,H-IR800AC,"BWT BFL-ACW10 (800 W, air-cooled, QBH, 20 um, 12 m)",vendor,https://alleriastore.com/products/bwt-air-cooling-fiber-laser-source?variant=46474616570107
+A02,H-IR800AC,"MAX Photonics MFSC-1500X (cutting version, 50 um QBH, 10 m)",vendor,https://alleriastore.com/products/max-cw-fiber-lasers?variant=44797798383867
+A02b,H-IR800AC,"JPT YDFLC-1500-L2-W (25 um, 10 m, 4.5 kW, '220V external DC power supply input')",vendor,https://alleriastore.com/products/jpt-continuous-wave-fiber-lasers-800w-20000w?variant=49118941937915
+A03,D-CNCOAX,Raytools BC04K (4 kW laser cladding head),vendor,https://alleriastore.com/products/raytools-bc04k-bc06k-laser-cladding-head?variant=49074810487035
+A03b,D-CNCOAX,Suzhou Nistar Laser Tech CM04 transmissive coaxial laser cladding head,vendor,https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailQRuUmeKAqFcG/China-Transmissive-Coaxial-Laser-Cladding-Head-Cm04.html
+A04,D-CNCOAX,Greenstone (huirui-laser.com redirects to greenstone-tech.com) GSTN-C46K coaxial 4-jet cladding nozzle,vendor,https://www.greenstone-tech.com/machinery-equipment/high-power-1-6kw-coaxial-4-jet-laser-cladding-nozzle-for-large-spot-ded-applications/
+A04b,D-CNCOAX,Huirui CF-1317-01 coaxial four-point nozzle (with one-to-four powder separator),vendor,https://www.huirui-laser.com/?p=1872
+A05,D-CNCOAX,(head seller) D37 x 5 mm fused-silica protective window for BC04K,vendor,https://alleriastore.com/products/laser-protective-lens
+A05b,D-CNCOAX,"Cloudray PW02FS37X7 (HC JGS1, D37 x 7 mm, 0-12 kW) - only if the drawer takes 7 ",vendor,https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows
+A06,D-CNCOAX,"SMC TAU0604B-20 (antistatic polyurethane, black)",vendor,https://www.motion.com/products/sku/02004144
+A07,F-POW2CN,"Shenzhen YC-Mech 'NTO powder feeder (touch screen, PLC)' - exact model code unconfirmed",alibaba,https://www.alibaba.com/trade/search?SearchText=laser+cladding+powder+feeder
+A07b,F-POW2CN,"Greenstone GST-SF1 single-hopper feeder (1.5/2/3 L, 1-300 g/min) - quote only",vendor,https://www.greenstone-tech.com/machinery-equipment/greenstone-gst-sf-series-high-precision-laser-powder-feeder-system-gas-carrier-type-sealed-hopper-optional-heating-agitation-for-laser-cladding-metal-3d-printing/
+A08,S-LASER,Thorlabs LG11,vendor,https://www.thorlabs.com/item/LG11
+A08b,S-LASER,"Thorlabs LG1 (light green, 59 % VLT, Universal frame that fits over prescription",vendor,https://www.thorlabs.com/item/LG1
+A09,S-LASER,Laser Safety Industries (Laservision filter) P5P10 window 12 x 12 x 0.125 in (SKU 000.P5P10.5001),vendor,https://lasersafety.com/product/p5p10-window/
+A09b,S-LASER,Laser Safety Industries P5P21 12 x 12 x 0.125 in (000.P5P21.5001); same filter f,vendor,https://lasersafety.com/product/p5p21-window/
+A10,S-LASER,Thorlabs PDA20CS2,vendor,https://www.thorlabs.com/item/PDA20CS2
+A10b,S-LASER,"Thorlabs PDA36A2 (Si, 350-1100 nm, 12 MHz, 13 mm2)",vendor,https://www.thorlabs.com/item/PDA36A2
+A11,S-LASER,Thorlabs FBH1070-40,vendor,https://www.thorlabs.com/item/FBH1070-40
+A11b,S-LASER,"Andover Corp. 1080 nm / 20 nm bandpass, 25 mm (part '1080.0 / 20.0 - 77879', 'Cu",vendor,https://store.andovercorp.com/?p=19046
+A12,S-LASER,Thorlabs NENIR20A,vendor,https://www.thorlabs.com/item/NENIR20A
+A12b,S-LASER,"Thorlabs NENIR30A (OD 3.0), 'Available Today' (04:24Z)",vendor,https://www.thorlabs.com/item/NENIR30A
+A13,S-LASER,Thorlabs SM1L10,vendor,https://www.thorlabs.com/item/SM1L10
+A13b,S-LASER,"Thorlabs SM1RR extra retaining ring ($5.21, 'Available Today', 04:21Z)",vendor,https://www.thorlabs.com/item/SM1RR
+A14,S-LASER,Thorlabs TR2,vendor,https://www.thorlabs.com/item/TR2
+A15,S-LASER,Thorlabs PH2,vendor,https://www.thorlabs.com/item/PH2
+A16,S-LASER,Ophir (MKS) BDFL1500A-BB-65 (7Z17203),vendor,https://www.ophiropt.com/en/p/7Z17203
+A16b,S-LASER,"Ophir BD5000W-BB-50 (7Z17206), water-cooled, 5 kW, 50 mm",vendor,https://www.ophiropt.com/en/p/7Z17206
+A17,S-LASER,Coherent PM3K+ (1409627),vendor,https://www.edmundoptics.com/p/coherentr-high-power-water-cooled-thermopile-sensor-pm3k-1098462-3kw-max-power/41266/
+A17b,S-LASER,"Coherent PM1K+ (1409621), water-cooled, 5 W-1 kW, 50 mm (Edmund #12-399, 'CONTAC",vendor,https://www.edmundoptics.com/p/coherentr-high-power-water-cooled-thermopile-sensor-pm1k-1098392-1kw-max-power/41265/
+A18,S-LASER,Coherent FieldMaxII-TO (1098579),vendor,https://www.edmundoptics.com/p/coherentreg-fieldmaxii-to-laser-power-meter/30669/
+A18b,S-LASER,"Coherent FieldMaxII-TOP (1098580), power and energy (Edmund #66-277)",vendor,https://www.edmundoptics.com/search/?criteria=fieldmax&Tab=Products
+A19,S-LASER,Basler a2A1920-160umBAS (ace 2 Basic),vendor,https://www.edmundoptics.com/p/basler-ace2-a2a1920-160umbas-monochrome-usb3-basic-camera/44059/
+A19b,S-LASER,"Teledyne FLIR BFS-U3-23S3M-C Blackfly S USB3 mono (Edmund #12-747, 'CONTACT US')",vendor,https://www.edmundoptics.com/p/bfs-u3-23s3m-c-usb3-blackflyreg-s-monochrome-camera/41346/
+A20,S-LASER,Thorlabs MVL50M23,vendor,https://www.thorlabs.com/item/MVL50M23
+A20b,S-LASER,"Thorlabs MVL25M23 (25 mm, f/1.4, wider view)",vendor,https://www.thorlabs.com/item/MVL25M23
+A21,S-LASER,Thorlabs FESH1000,vendor,https://www.thorlabs.com/item/FESH1000
+A21b,S-LASER,"Thorlabs NF1064-44 notch (CWL 1064 nm, FWHM 44 nm, OD > 6 at center), 'In Stock ",vendor,https://www.thorlabs.com/item/NF1064-44
+A22,S-LASER,Thorlabs NE20A,vendor,https://www.thorlabs.com/item/NE20A
+A22b,S-LASER,Thorlabs NE30A (OD 3.0),vendor,https://www.thorlabs.com/item/NE30A
+A23,S-LASER,Thorlabs SM1A9,vendor,https://www.thorlabs.com/item/SM1A9
+A24,S-LASER,Thorlabs SM1A10,vendor,https://www.thorlabs.com/item/SM1A10
+A25,S-LASER,Thorlabs SM1L05,vendor,https://www.thorlabs.com/item/SM1L05
