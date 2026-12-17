@@ -11,7 +11,11 @@ timestamped comments and become the next pings.
 **It reflects the study as merged in PR 471** (`main` at `920f77c4`). The CAD and Pareto children started after
 PR 471 are changing the design in parallel; none of their work is in this cut.
 
-**On YouTube:** _link added after the upload_ (unlisted, a preliminary cut, subscribers not notified).
+**On YouTube:** https://www.youtube.com/watch?v=cHQ6MMo9KQU (unlisted, a preliminary cut, subscribers not
+notified; uploaded 2026-12-17). The questions start at [6:31](https://www.youtube.com/watch?v=cHQ6MMo9KQU&t=391s);
+[`questions.md`](questions.md) links each one. The captions ([`captions.en.srt`](captions.en.srt)) are not attached
+on YouTube yet: the upload token lacks the captions scope (`out/youtube.json`), so they need the full-control token
+or YouTube Studio.
 
 ## How the numbers are checked
 

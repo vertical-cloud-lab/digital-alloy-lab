@@ -1,0 +1,32 @@
+{
+ "video_id": "cHQ6MMo9KQU",
+ "url": "https://www.youtube.com/watch?v=cHQ6MMo9KQU",
+ "privacy": "unlisted",
+ "notify_subscribers": false,
+ "uploaded_utc": "2026-12-17T05:22:33Z",
+ "title": "Copper DED or aluminum LPBF first? The study's answer, for the PIs (preliminary cut)",
+ "file": {
+  "name": "cuded-status.mp4",
+  "bytes": 31399708,
+  "sha256": "97f09df74e6ee73d5eef68714c9d101815c1f398141dd3494dd7026823841ed9",
+  "duration_s": 474.1
+ },
+ "channel_check": {
+  "checked_utc": "2026-12-17T05:22:34Z",
+  "privacyStatus": "unlisted",
+  "uploadStatus": "uploaded",
+  "duration": "P0D"
+ },
+ "captions": {
+  "ok": false,
+  "http_status": 403,
+  "reason": "insufficientPermissions",
+  "message": "Request had insufficient authentication scopes.",
+  "tried_utc": "2026-12-17T05:22:34Z"
+ },
+ "thumbnail": {
+  "ok": true,
+  "source": "the title card (slides.py, scene intro)",
+  "tried_utc": "2026-12-17T05:22:37Z"
+ }
+}
