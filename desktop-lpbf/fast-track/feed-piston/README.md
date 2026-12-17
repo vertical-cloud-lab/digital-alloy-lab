@@ -229,6 +229,7 @@ from section 3.1's columns.
 | d_tapped | 3 | 120 | 0.0882 | 0.0952 | 0.255 | 1.08 | 0.0240 | 0.0051 | -29.0, 31.2 |
 | pl_df1 | 1 | 60 | 0.0767 | 0.0979 | 0.262 | 1.28 | 0.0328 | 0.0152 | -22.1, 34.7 |
 | pl_df2 | 1 | 120 | 0.1528 | 0.1832 | 0.491 | 1.20 | 0.0510 | 0.0145 | -29.2, 38.6 |
+| pl_df2_two | 1 | 120 | 0.1528 | 0.1801 | 0.483 | 1.18 | 0.0459 | 0.0154 | -24.1, 36.7 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 | pt_df2_r2 | 1 | 120 | 0.1480 | 0.1500 | 0.402 | 1.01 | 0.0226 | 0.0156 | -21.2, 33.8 |
 
@@ -250,6 +251,7 @@ is PR 425's `pile_local`, the shape PR 355 gave the hopper's heap.
 | h_df2 | hopper | loose | 2 | 120 | 0.403 | pile | 0.157 | 8.8 | 32% | 26% | 18.9 | 0.42 | 0.96 | 2.79 | 0.42 | 15 |
 | pl_df1 | piston | loose | 1 | 60 | 0.262 | 1.28 | 0.116 | 6.5 | 24% | 40% | 15.6 | 0.65 | 1.01 | 3.00 | 0.41 | 27 |
 | pl_df2 | piston | loose | 2 | 120 | 0.491 | 1.20 | 0.159 | 9.2 | 33% | 25% | 19.8 | 0.37 | 0.45 | 2.77 | 0.42 | 46 |
+| pl_df2_two | piston | loose | 2 | 120 | 0.483 | 1.18 | 0.185 | 10.2 | 37% | 22% | 20.3 | 0.45 | 0.58 | 2.41 | 0.40 | 59 |
 | pt_df2 | piston | tapped | 2 | 120 | 0.505 | 1.22 | 0.188 | 10.3 | 37% | 20% | 20.1 | 0.43 | 0.46 | 2.37 | 0.42 | 35 |
 | pt_df2_r2 | piston | tapped | 2 | 120 | 0.402 | 1.01 | 0.135 | 7.0 | 26% | 36% | 15.6 | 0.59 | 0.22 | 3.42 | 0.41 | 31 |
 
@@ -263,6 +265,7 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 | h_df2 | 0.157 ± 0.010 | 32% ± 2% | 26% ± 3% | 8.8 ± 0.7 |
 | pl_df1 | 0.116 ± 0.014 | 24% ± 3% | 40% ± 5% | 6.5 ± 0.9 |
 | pl_df2 | 0.159 ± 0.006 | 33% ± 1% | 25% ± 2% | 9.2 ± 0.4 |
+| pl_df2_two | 0.185 ± 0.017 | 37% ± 4% | 22% ± 4% | 10.2 ± 1.3 |
 | pt_df2 | 0.188 ± 0.016 | 37% ± 2% | 20% ± 3% | 10.3 ± 0.7 |
 | pt_df2_r2 | 0.135 ± 0.024 | 26% ± 5% | 36% ± 8% | 7.0 ± 1.3 |
 
@@ -283,7 +286,21 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 
 ### 3.4 One chamber or two
 
-The second-chamber case (pl_df2_two) is queued.
+Case pl_df2_two puts a second chamber, flush with the deck, between the plate's far land and the pit, as a
+two-sided layout would have it (PR 425's two-sided recoat, and the two feeds this issue asks about). The first
+chamber's surplus crosses it on the way to the overflow.
+
+- **The surplus leaves powder on the second chamber.** It leaves 0.025 mm² a mm of solid on top, 10 µm thick on
+  average over the chamber's 2.4 mm. That is about 16 % of the dose that chamber raises next (120 µm at 0.53
+  packing). Each chamber would then dose its own step plus the other's leftovers. That is harmless at DF 2, but it
+  mixes the two chambers' powders, so both have to hold the same lot.
+- **The plate's layer came out at 0.185 ± 0.017** (coverage 37 %, holes 22 %). The chamber, the fill slice and the
+  rough floor are the same as in pl_df2, which laid 0.159; only the strip's far end differs. That is the run-to-run
+  spread again, here from identical starting grains.
+- **Two chambers make the T3 worse.** On the X-LSM150B both chambers share the travel that allows one 31 mm chamber.
+  Each would be about 14 mm long, and each would have to be about 95 mm deep for half the layers (estimate, from
+  the layout model's stroke arithmetic). PR 425 found the same travel limit for a two-sided recoat on the T3. The
+  Ø40 has room for two, at 25 mm or less each.
 
 ### 3.5 The bed piston's own powder
 
