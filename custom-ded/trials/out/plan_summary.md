@@ -1,0 +1,193 @@
+# Plan summary (written by plan.py; do not edit by hand)
+
+## 1. Model thresholds at 25 C (delivered W; base = liquid-pool absorptance; band = 0.44-0.76 x base)
+
+| Machine | Alloy | v (mm/s) | feed (g/min) | layer (mm) | plate fusion | plate band | wall fusion | wall band | plate, powder-assisted |
+|---|---|---|---|---|---|---|---|---|---|
+| CuDED-1 ref | NAB | 5 |  | 0.50 | 1496 | 658-1137 | 515 | 226-391 | 816 |
+| CuDED-1 ref | NAB | 10 |  | 0.50 | 1611 | 709-1224 | 677 | 298-515 | 879 |
+| CuDED-1 ref | CuNi90 | 5 |  | 0.50 | 1342 | 590-1020 | 482 | 212-366 | 767 |
+| CuDED-1 ref | CuNi90 | 10 |  | 0.50 | 1460 | 642-1109 | 642 | 283-488 | 834 |
+| X2 | NAB | 5 | 1.47 | 0.40 | 1798 | 791-1366 | 596 | 262-453 | 981 |
+| X2 | NAB | 5 | 2.57 | 0.70 | 1835 | 808-1395 | 691 | 304-525 | 1001 |
+| X2 | NAB | 10 | 2.93 | 0.40 | 1937 | 852-1472 | 774 | 340-588 | 1057 |
+| X2 | NAB | 10 | 5.13 | 0.70 | 2013 | 886-1530 | 937 | 412-712 | 1098 |
+| X2 | NAB | 15 | 4.4 | 0.40 | 2076 | 913-1578 | 927 | 408-704 | 1132 |
+| X2 | NAB | 15 | 7.7 | 0.70 | 2190 | 963-1664 | 1156 | 509-878 | 1194 |
+| X2 | CuNi90 | 5 | 1.72 | 0.40 | 1613 | 710-1226 | 556 | 245-423 | 921 |
+| X2 | CuNi90 | 5 | 3.0 | 0.70 | 1651 | 727-1255 | 651 | 286-495 | 944 |
+| X2 | CuNi90 | 10 | 3.43 | 0.40 | 1756 | 773-1335 | 731 | 322-556 | 1004 |
+| X2 | CuNi90 | 10 | 6.01 | 0.70 | 1834 | 807-1394 | 895 | 394-680 | 1048 |
+| X2 | CuNi90 | 15 | 5.15 | 0.40 | 1899 | 836-1443 | 883 | 389-671 | 1085 |
+| X2 | CuNi90 | 15 | 9.01 | 0.70 | 2015 | 887-1532 | 1114 | 490-847 | 1152 |
+| MX | NAB | 5 | 0.18 | 0.12 | 740 | 326-562 | 178 | 78-135 | 404 |
+| MX | NAB | 5 | 0.31 | 0.20 | 744 | 327-566 | 194 | 85-147 | 406 |
+| MX | NAB | 10 | 0.37 | 0.12 | 763 | 336-580 | 214 | 94-163 | 416 |
+| MX | NAB | 10 | 0.61 | 0.20 | 772 | 339-586 | 238 | 105-181 | 421 |
+| MX | NAB | 15 | 0.55 | 0.12 | 786 | 346-598 | 243 | 107-184 | 429 |
+| MX | NAB | 15 | 0.92 | 0.20 | 799 | 352-607 | 275 | 121-209 | 436 |
+| MX | CuNi90 | 5 | 0.21 | 0.12 | 659 | 290-501 | 164 | 72-125 | 376 |
+| MX | CuNi90 | 5 | 0.36 | 0.20 | 663 | 292-504 | 179 | 79-136 | 379 |
+| MX | CuNi90 | 10 | 0.43 | 0.12 | 683 | 300-519 | 199 | 87-151 | 390 |
+| MX | CuNi90 | 10 | 0.72 | 0.20 | 691 | 304-525 | 222 | 98-169 | 395 |
+| MX | CuNi90 | 15 | 0.64 | 0.12 | 707 | 311-537 | 226 | 100-172 | 404 |
+| MX | CuNi90 | 15 | 1.07 | 0.20 | 720 | 317-547 | 258 | 114-196 | 411 |
+| X2 gradient | CuNi70 | 5 | 1.72 | 0.40 | 1270 | 559-965 | 471 | 207-358 | 735 |
+| X2 gradient | CuNi_25 | 5 | 1.72 | 0.40 | 1281 | 564-974 | 474 | 208-360 | 739 |
+| X2 gradient | CuNi_20 | 5 | 1.72 | 0.40 | 1402 | 617-1065 | 504 | 222-383 | 806 |
+| X2 gradient | CuNi_15 | 5 | 1.72 | 0.40 | 1601 | 704-1217 | 554 | 244-421 | 918 |
+| X2 gradient | CuNi90 | 5 | 1.72 | 0.40 | 1613 | 710-1226 | 556 | 245-423 | 921 |
+| X2 gradient | CuNi_7.5 | 5 | 1.72 | 0.40 | 2396 | 1054-1821 | 750 | 330-570 | 1331 |
+| X2 gradient | CuNi_5 | 5 | 1.72 | 0.40 | 3102 | 1365-2358 | 919 | 404-698 | 1670 |
+| X2 gradient | CuNi_2.5 | 5 | 1.72 | 0.40 | 4485 | 1973-3408 | 1229 | 541-934 | 2332 |
+| X2 gradient | Cu | 5 | 1.72 | 0.40 | 8518 | 3748-6473 | 2048 | 901-1556 | 4259 |
+
+## 2. 400 C plate (if a heater is available), low layer
+
+| Machine | Alloy | v (mm/s) | plate fusion | plate band | ratio to 25 C |
+|---|---|---|---|---|---|
+| X2 | NAB | 5 | 1304 | 574-991 | 0.73 |
+| X2 | NAB | 10 | 1402 | 617-1066 | 0.72 |
+| X2 | NAB | 15 | 1500 | 660-1140 | 0.72 |
+| X2 | CuNi90 | 5 | 1195 | 526-908 | 0.74 |
+| X2 | CuNi90 | 10 | 1300 | 572-988 | 0.74 |
+| X2 | CuNi90 | 15 | 1405 | 618-1068 | 0.74 |
+| MX | NAB | 5 | 537 | 236-408 | 0.73 |
+| MX | NAB | 10 | 554 | 244-421 | 0.73 |
+| MX | NAB | 15 | 570 | 251-433 | 0.72 |
+| MX | CuNi90 | 5 | 488 | 215-371 | 0.74 |
+| MX | CuNi90 | 10 | 505 | 222-384 | 0.74 |
+| MX | CuNi90 | 15 | 523 | 230-397 | 0.74 |
+
+## 3. Gradient steps on a cold one-bead wall, X2, 5 mm/s (model; intermediate steps estimated)
+
+| wt% Ni | wall fusion (base) | band | planned power | does 1 kW reach the band? |
+|---|---|---|---|---|
+| 30 | 471 | 207-358 | 350 | yes |
+| 25 | 474 | 208-360 | 350 | yes |
+| 20 | 504 | 222-383 | 400 | yes |
+| 15 | 554 | 244-421 | 400 | yes |
+| 10 | 556 | 245-423 | 400 | yes |
+| 7.5 | 750 | 330-570 | 550 | yes |
+| 5 | 919 | 404-698 | 700 | yes |
+| 2.5 | 1229 | 541-934 | 950 | yes |
+| 0 | 2048 | 901-1556 | 1000 | yes |
+
+## 4. Matrix by block
+
+| Site | Machine | Feedstock | Block | Plan | Specimens | Beam or arc min | Machine min (estimate) |
+|---|---|---|---|---|---|---|---|
+| Mines | X2 | NAB | single tracks | base | 36 | 3 | 46 |
+| Mines | X2 | NAB | single tracks, 400 C plate | option | 18 | 2 | 35 |
+| Mines | X2 | NAB | single tracks, tilted | base | 6 | 0 | 28 |
+| Mines | X2 | NAB | one-bead walls | base | 4 | 6 | 53 |
+| Mines | X2 | NAB | wall | base | 1 | 55 | 93 |
+| Mines | X2 | NAB | density cubes | base | 4 | 20 | 67 |
+| Mines | X2 | CuNi | single tracks | base | 36 | 3 | 46 |
+| Mines | X2 | CuNi | single tracks, 400 C plate | option | 18 | 2 | 35 |
+| Mines | X2 | CuNi | single tracks, tilted | base | 6 | 0 | 28 |
+| Mines | X2 | CuNi | one-bead walls | base | 4 | 6 | 53 |
+| Mines | X2 | CuNi | wall | base | 1 | 64 | 104 |
+| Mines | X2 | CuNi | wall, local shielding | option | 1 | 64 | 104 |
+| Mines | X2 | CuNi | density cubes | base | 4 | 24 | 71 |
+| Utah | MX | NAB | single tracks | base | 48 | 3 | 38 |
+| Utah | MX | NAB | single tracks, 400 C plate | option | 24 | 2 | 26 |
+| Utah | MX | NAB | single tracks, tilted | base | 6 | 0 | 18 |
+| Utah | MX | NAB | one-bead walls | base | 4 | 8 | 65 |
+| Utah | MX | NAB | wall | base | 1 | 50 | 84 |
+| Utah | MX | NAB | wall, full size (optional) | option | 1 | 600 | 737 |
+| Utah | MX | NAB | density cubes | base | 3 | 51 | 107 |
+| Utah | MX | CuNi | single tracks | base | 48 | 3 | 38 |
+| Utah | MX | CuNi | single tracks, 400 C plate | option | 24 | 2 | 26 |
+| Utah | MX | CuNi | single tracks, tilted | base | 6 | 0 | 18 |
+| Utah | MX | CuNi | one-bead walls | base | 4 | 8 | 65 |
+| Utah | MX | CuNi | wall | base | 1 | 50 | 84 |
+| Utah | MX | CuNi | wall, full size (optional) | option | 1 | 600 | 737 |
+| Utah | MX | CuNi | density cubes | base | 3 | 51 | 107 |
+| Mines | X2 | Cu + C71500 | two-feeder Cu-Ni gradient | base | 9 | 27 | 94 |
+| Mines | X2 | CuNi | feeder run-down | base | 1 | 0 | 57 |
+| Mines | CMT | ERCuNiAl | beads on plate | base | 9 | 2 | 49 |
+| Mines | CMT | ERCuNiAl | beads, torch angle | base | 2 | 1 | 27 |
+| Mines | CMT | ERCuNiAl | wall | base | 2 | 11 | 95 |
+| Mines or BYU | TIG | Cu9999 | beads in the tent | base | 3 | 2 | 61 |
+| Mines or BYU | TIG | Cu9999 | wall | base | 2 | 71 | 180 |
+| Mines or BYU | TIG | Cu9999 | wall, local shielding | base | 1 | 41 | 110 |
+
+Machine hours by site and plan: Mines X2 base 12.3 h; Mines X2 option 2.9 h; Utah MX base 10.4 h; Utah MX option 25.4 h; Mines CMT base 2.9 h; Mines or BYU TIG base 5.8 h
+
+## 5. Powder and wire by block (g)
+
+| Site | Machine | Feedstock | Block | Plan | Specimens | Deposit | Used at 30 % | 50 % | 70 % |
+|---|---|---|---|---|---|---|---|---|---|
+| Mines | X2 | NAB | single tracks | base | 36 | 5 | 58 | 58 | 58 |
+| Mines | X2 | NAB | single tracks, 400 C plate | option | 18 | 2 | 21 | 21 | 21 |
+| Mines | X2 | NAB | single tracks, tilted | base | 6 | 1 | 7 | 7 | 7 |
+| Mines | X2 | NAB | one-bead walls | base | 4 | 9 | 35 | 24 | 18 |
+| Mines | X2 | NAB | wall | base | 1 | 138 | 468 | 285 | 206 |
+| Mines | X2 | NAB | density cubes | base | 4 | 53 | 186 | 116 | 85 |
+| Mines | X2 | CuNi | single tracks | base | 36 | 6 | 68 | 68 | 68 |
+| Mines | X2 | CuNi | single tracks, 400 C plate | option | 18 | 2 | 25 | 25 | 25 |
+| Mines | X2 | CuNi | single tracks, tilted | base | 6 | 1 | 8 | 8 | 8 |
+| Mines | X2 | CuNi | one-bead walls | base | 4 | 10 | 41 | 27 | 22 |
+| Mines | X2 | CuNi | wall | base | 1 | 161 | 546 | 332 | 240 |
+| Mines | X2 | CuNi | wall, local shielding | option | 1 | 161 | 546 | 332 | 240 |
+| Mines | X2 | CuNi | density cubes | base | 4 | 62 | 215 | 133 | 98 |
+| Utah | MX | NAB | single tracks | base | 48 | 1 | 7 | 7 | 7 |
+| Utah | MX | NAB | single tracks, 400 C plate | option | 24 | 0 | 3 | 3 | 3 |
+| Utah | MX | NAB | single tracks, tilted | base | 6 | 0 | 1 | 1 | 1 |
+| Utah | MX | NAB | one-bead walls | base | 4 | 2 | 6 | 4 | 3 |
+| Utah | MX | NAB | wall | base | 1 | 12 | 39 | 24 | 17 |
+| Utah | MX | NAB | wall, full size (optional) | option | 1 | 138 | 459 | 276 | 197 |
+| Utah | MX | NAB | density cubes | base | 3 | 12 | 40 | 24 | 18 |
+| Utah | MX | CuNi | single tracks | base | 48 | 1 | 8 | 8 | 8 |
+| Utah | MX | CuNi | single tracks, 400 C plate | option | 24 | 0 | 3 | 3 | 3 |
+| Utah | MX | CuNi | single tracks, tilted | base | 6 | 0 | 1 | 1 | 1 |
+| Utah | MX | CuNi | one-bead walls | base | 4 | 2 | 7 | 4 | 3 |
+| Utah | MX | CuNi | wall | base | 1 | 13 | 46 | 28 | 20 |
+| Utah | MX | CuNi | wall, full size (optional) | option | 1 | 161 | 537 | 323 | 231 |
+| Utah | MX | CuNi | density cubes | base | 3 | 14 | 47 | 29 | 21 |
+| Mines | X2 | Cu + C71500 | two-feeder Cu-Ni gradient | base | 9 | 23 | 81 | 50 | 36 |
+| Mines | CMT | ERCuNiAl | beads on plate | base | 9 | 130 | 130 | 130 | 130 |
+| Mines | CMT | ERCuNiAl | beads, torch angle | base | 2 | 40 | 40 | 40 | 40 |
+| Mines | CMT | ERCuNiAl | wall | base | 2 | 636 | 668 | 668 | 668 |
+| Mines or BYU | TIG | Cu9999 | beads in the tent | base | 3 | 23 | 23 | 23 | 23 |
+| Mines or BYU | TIG | Cu9999 | wall | base | 2 | 627 | 658 | 658 | 658 |
+| Mines or BYU | TIG | Cu9999 | wall, local shielding | base | 1 | 358 | 376 | 376 | 376 |
+
+## 6. Each site's need against its lot (g; catchment 30 / 50 / 70 %)
+
+| Site | Feedstock | Scope | Used | On hand needed | Lot | Fits at 50 % | at 30 % |
+|---|---|---|---|---|---|---|---|
+| Mines (X2) | NAB | base | 755 / 489 / 375 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | NAB | with options | 776 / 510 / 397 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | CuNi | base | 879 / 569 / 436 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | CuNi | with options | 1450 / 925 / 700 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Utah (MX) | NAB | base | 93 / 60 / 46 | 123 / 90 / 76 | 500 | yes | yes |
+| Utah (MX) | NAB | with options | 555 / 338 / 246 | 585 / 368 / 276 | 500 | yes | no |
+| Utah (MX) | CuNi | base | 109 / 70 / 54 | 139 / 100 / 84 | 500 | yes | yes |
+| Utah (MX) | CuNi | with options | 649 / 396 / 288 | 679 / 426 / 318 | 500 | yes | no |
+| Mines (X2) | Cu | base | 40 / 25 / 18 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | Cu | with options | 40 / 25 / 18 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | C71500 | base | 40 / 25 / 18 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (X2) | C71500 | with options | 40 / 25 / 18 | 2000 / 2000 / 2000 | 2000 | yes | yes |
+| Mines (CMT) | ERCuNiAl | base | 838 / 838 / 838 | 1047 / 1047 / 1047 |  |  |  |
+| Mines (CMT) | ERCuNiAl | with options | 838 / 838 / 838 | 1047 / 1047 / 1047 |  |  |  |
+| Mines or BYU (TIG) | Cu9999 | base | 1057 / 1057 / 1057 | 1321 / 1321 / 1321 |  |  |  |
+| Mines or BYU (TIG) | Cu9999 | with options | 1057 / 1057 / 1057 | 1321 / 1321 / 1321 |  |  |  |
+
+## 7. Feedstock totals (on hand needed, g) and what to buy or make
+
+| Feedstock | Scope | At 30 / 50 / 70 % | Lab has | Short at 50 % | Action |
+|---|---|---|---|---|---|
+| NAB | base | 2123 / 2090 / 2076 | 703 | 1387 | atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield) |
+| NAB | with options | 2585 / 2368 / 2276 | 703 | 1665 | atomize 3 more runs of about 1.08 kg (682 g of 45-150 um powder each at the Oct 27 yield) |
+| CuNi | base | 2139 / 2100 / 2084 | 0 | 2100 | buy 2.5 kg |
+| CuNi | with options | 2679 / 2426 / 2318 | 0 | 2426 | buy 2.5 kg |
+| Cu | base | 2000 / 2000 / 2000 | 0 | 2000 | buy 2.0 kg |
+| Cu | with options | 2000 / 2000 / 2000 | 0 | 2000 | buy 2.0 kg |
+| C71500 | base | 2000 / 2000 / 2000 | 0 | 2000 | buy 2.0 kg |
+| C71500 | with options | 2000 / 2000 / 2000 | 0 | 2000 | buy 2.0 kg |
+| ERCuNiAl | base | 1047 / 1047 / 1047 | 0 | 1047 | buy 2 kg (one spool or more) |
+| ERCuNiAl | with options | 1047 / 1047 / 1047 | 0 | 1047 | buy 2 kg (one spool or more) |
+| Cu9999 | base | 1321 / 1321 / 1321 | 0 | 1321 | buy 2 kg (one spool or more) |
+| Cu9999 | with options | 1321 / 1321 / 1321 | 0 | 1321 | buy 2 kg (one spool or more) |

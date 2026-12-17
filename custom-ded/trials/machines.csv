@@ -1,0 +1,38 @@
+machine,key,value,unit,status,basis
+X2,name,"FormAlloy X2 blown-powder laser DED, Colorado School of Mines (ADAPT center and Shared Instrumentation Facility, Golden)",,source,https://adapt.mines.edu/capabilities/ ; ONR YIP Facilities attachment (branch onr-yip-figs-oct27-integrate @b553306: near-term-submissions/onr-yip/attachments/src/field10-facilities.html)
+X2,laser_power_max,1000,W,source,https://adapt.mines.edu/capabilities/ (1 kW laser)
+X2,wavelength,1070,nm,proxy,"Purdue's FormAlloy page (titled L2, same 250 x 250 x 300 mm envelope): 1 kW CW IR, 1070 nm, https://engineering.purdue.edu/MMRL/equipment/formalloy-x2 ; confirm for Mines"
+X2,spot_1e2_diameter,1.2,mm,proxy,"Purdue's FormAlloy page: 1.2 mm focused spot, https://engineering.purdue.edu/MMRL/equipment/formalloy-x2 ; confirm for Mines (question M2 in outreach/mines-request.md)"
+X2,feeders,4,count,source,https://adapt.mines.edu/capabilities/ (4 powder feeding stations for alloy development and graded alloys)
+X2,envelope,250 x 250 x 300,mm,source,https://adapt.mines.edu/capabilities/
+X2,powder_size,50-200,um,source,ONR YIP Facilities attachment (field10-facilities.html @b553306): the X2 takes powder from 50 to 200 um
+X2,hopper_fill_per_powder,2000,g,source,"ONR YIP Facilities attachment @b553306 (needs about 2 kg of each powder to fill its hoppers); issue 219 comment 6475748437"
+X2,catchment_staff_rule,0.5,fraction,source,ONR YIP Facilities attachment @b553306 (catches about half of the powder fed)
+X2,chamber_o2,100,ppm,proxy,"Purdue's FormAlloy page: inert chamber below 100 ppm O2 and H2O; PR 245 survey (FormAlloy < 100 ppm, as cited in ../sim/stream-gas/README.md); confirm for Mines"
+X2,melt_pool_control,closed loop,,source,https://adapt.mines.edu/capabilities/ (factory in-situ melt pool monitoring with closed-loop feedback control)
+X2,substrate_heater,unknown,,ask,not found; question M4 in outreach/mines-request.md
+X2,head_tilt,unknown,,ask,"not found (the X-series offers up to 5 axes, https://3dprint.com/211627/formalloy-x-series-lmd-3d-printer/); question M5. Fallback: the lab's 3 and 6 degree wedge plates"
+X2,copper_history,CuNi pre-placed tracks,,source,ONR YIP Facilities attachment @b553306 (Fig. 3c: copper-nickel powder spread in a groove and melted into a track at Mines)
+X2,session_reference,four 25 mm cubes in about 3 machine h and 2 labor h,,source,ONR YIP Facilities attachment @b553306
+X2,feed_rate_walls,5,g/min,estimate,"backed out of the session reference: four 25 mm cubes (62.5 cm3) in 3 machine h at about half catchment is about 5 g/min fed"
+CMT,name,"Wire arc additive manufacturing cobot: Universal Robots UR10e with a Fronius TPSi400 and CMT, Colorado School of Mines (ADAPT)",,source,https://adapt.mines.edu/capabilities/
+CMT,toolpaths,taught online or G-code from the Cura slicer,,source,https://adapt.mines.edu/capabilities/
+CMT,tig_on_tpsi,unconfirmed,,ask,"Fronius's TPS/i page lists MIG/MAG packages (Standard, Pulse, LSC, PMC, CMT) and no TIG, https://www.fronius.com/en/welding-technology/products/manual-welding/migmag/tpsi/tps-i/tps-320i ; question M8"
+CMT,cold_wire_feeder,unconfirmed,,ask,"Fronius documents TIG cold wire (DynamicWire) for the iWave line, https://www.fronius.com/en/welding/products/process-technologies/tig-dynamicwire ; question M8"
+CMT,shielding,local torch gas,,source,"every CMT CuNi and NAB wall in ../survey/cu-ded-record.csv (W02, W09, W10, W21) used local torch gas"
+MX,name,"InssTek MX-Lab, Department of Metallurgical Engineering, University of Utah (45 miles from BYU)",,source,ONR YIP Facilities attachment @b553306 ; https://3dprinting.metallurgy.utah.edu/direct_energy_deposition/index.php
+MX,laser_power_max,500,W,source,"ONR YIP Facilities attachment @b553306 (500 W fiber laser); Chalmers' MX-Lab, 500 W CW, https://labbokning.ims.chalmers.se/WebForms/Equipment/EquipmentView.aspx?toolId=40 . The 2020 datasheet gives 300 W max (https://dipaul.ru/upload/iblock/c19/74xw2oocyxtfsb060f664hnz00l0ya8i.pdf), so confirm (question U1)"
+MX,wavelength,1070,nm,estimate,Yb fiber laser (datasheet above); wavelength not stated
+MX,spot_1e2_diameter,0.4,mm,source,"MX-Lab technical data Rev.3: optical module SDM 400, 400 um beam, https://dipaul.ru/upload/iblock/c19/74xw2oocyxtfsb060f664hnz00l0ya8i.pdf ; confirm (question U2)"
+MX,feeders,6,count,source,ONR YIP Facilities attachment @b553306 (six powder feeders that can be run separately); datasheet (CVM Hexa feeder)
+MX,feed_rate_range,0.03-2,g/min,source,datasheet above (Ti-6Al-4V)
+MX,hopper_volume,0.42,L,source,datasheet above
+MX,lot_size,500,g,source,"ONR YIP Facilities attachment @b553306 (blown-powder tracks, thin walls and small blocks from about 0.5 kg); issue 219 comment 6475748437 (0.5 kg for the U one)"
+MX,travel,150 x 150 x 150,mm,source,ONR YIP Facilities attachment @b553306; datasheet above
+MX,layer_height,0.15,mm,source,datasheet above (150 +- 50 um)
+MX,build_rate,1.5,cm3/h,source,datasheet above (1.5 +- 0.2 cm3/h)
+MX,melt_pool_control,melt-pool height control (DMT),,source,ONR YIP Facilities attachment @b553306; DMT is optional on the datasheet
+MX,atmosphere,shielding gas during deposition; chamber purge level unknown,,ask,"datasheet above; Chalmers' unit purges to 50 ppm O2 (link above); PR 245 survey: InssTek <= 50 ppm; question U4"
+MX,substrate_heater,unknown,,ask,not found; question U5
+MX,head_tilt,none (3-axis),,source,datasheet above (A and C axes N/A). Use the lab's wedge plates
+MX,copper_history,Al-bronze C95300 at 98.9 % on InssTek DMT machines (machine not named),,source,"InssTek materials database, https://www.phillipscorp.com/wp-content/uploads/2026/04/InssTek-Materials-Database.pdf (47.8-115 um powder; 7.448 against 7.530 g/cm3)"
