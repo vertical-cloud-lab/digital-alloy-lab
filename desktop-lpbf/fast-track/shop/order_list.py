@@ -112,6 +112,11 @@ WAIT = {
     "S28": "what CB 154 already has (EHS)", "P1": "a glovebox free in the lab",
     "G8": "the sample-flow test on G5 (box pressure alone may be enough)",
     "MON5": "acoustic emission: not needed for first coupons", "C1": "a spare PC with a free PCIe slot in the lab",
+    # #495 (supply/README.md): the changeover is FT-1T3's; the powder waits on EHS (NFPA 660's 5 lb), the oven and the
+    # blast cabinet on what the lab and 117 EB already have
+    "G2c": "the T3 bed", "P2": "EHS: where 22 lb of aluminum powder may be kept (NFPA 660's notice and written plan "
+                                 "from 5 lb); in stock, ships the next day",
+    "P3": "a vacuum oven to 200 C in the lab already (MTI shows 1 left)", "P6": "a blast cabinet in 117 EB already",
 }
 DROPPED = {"L10": "dropped: the laser is cooled from the building's chilled water (Sterling, 2026-12-16), so the "
                   "L10w loop replaces it"}
@@ -148,7 +153,7 @@ VIA_WHY = {
     "L4": "eBay; as L3", "L5b": "eBay; as L3", "G5": "eBay, 'LAST ITEM AVAILABLE'; as L3",
 }
 HEAVY = {"L1": "100 lb, LTL freight", "B1": "a 72 x 36 in. maple bench, freight", "G10b": "a steel cylinder stand",
-         "P1": "a glovebox, freight"}   # over 70 lb: to BYU's freight dock at the ELLB, then 350 EB
+         "P1": "a glovebox, freight", "P6": "a blast cabinet on its stand, freight"}   # over 70 lb: to BYU's freight dock at the ELLB, then 350 EB
 VIA_ORDER = {"quote or PO": 0, "Sterling's card": 1, "ME Orders": 2}
 # the made pieces' outside cuts (route.py's recommended mix): what waits, and on what
 OUTSIDE_WAIT = {"MK-08a": "the feed piston (issue 422)", "MK-08b": "the feed piston (issue 422)",
@@ -175,7 +180,8 @@ LATE_NAME = {"G10b": "the gas-cylinder process stand", "MON1": "the layer camera
              "M2": "the piston stage", "E4": "the scan-head frame's 80/20", "B10": "80/20 knee braces",
              "L12": "the fiber mast's 80/20", "C6b": "the cabinet table's 80/20", "B5": "the fiber mast base",
              "B2": "the front-post foot plates", "B9": "the cabinet stand's base plates", "MON6": "extra thermocouples",
-             "C7": "thermocouple extensions"}
+             "C7": "thermocouple extensions", "G5b": "the O2 analyzer's span gas",
+             "G2d": "the cylinder pressure transducers"}
 LATE_NOTE = {
     "G10b": "Justrite says 'Usually ships in 60 business days'. Until it comes, S22's wall brackets (or a plain McMaster "
             "stand) hold the cylinders and the gas panel goes on the wall.",
@@ -196,6 +202,9 @@ LATE_NOTE = {
           "adapter shows no ship time). The cabinet wiring (Jan 5) can go ahead without the board, and S2's "
           "interlocks (Jan 11) need it.",
     "MON6": "From the UK (Labfacility), 5-10 business days.", "C7": "From the UK, as MON6.",
+    "G5b": "Darley says the GASCO regulator 'Typically ships in 2 weeks'. Ask Darley or another GASCO distributor for "
+           "one in stock: the cylinder is no use without it.",
+    "G2d": "AutomationDirect shows the transducer 'Backordered', with 45 more by Dec 30. Not late for FT-1 (Jan 11).",
     "MON4": "The XY mount (ST1XY-S) and SM1T2 ship from Thorlabs' overseas stock, 3-4 weeks, and the photodiode "
             "(PDA36A2) is on lead time with no date shown. The rest is in stock. Fit the coaxial branch after S1's "
             "checks, and ask Thorlabs for dates.",
@@ -241,7 +250,8 @@ def fnum(x, d=None):
         return d
 
 
-READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv")   # Dec 17: the critical-path rows, read again
+READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv",   # Dec 17: the critical-path rows, read again
+         "live-reads-2026-12-17-supply.csv")   # Dec 17: #495's gas, powder and tool rows and the shop's stock
 
 
 def load_live():
