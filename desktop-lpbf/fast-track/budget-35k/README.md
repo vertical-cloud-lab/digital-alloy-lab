@@ -109,7 +109,9 @@ tools that `GAPS.md` found missing. Under the cap (Sterling's comment of Dec 17,
   cylinder will already be a third in CB 154, pending EHS. See the bullet above and cut 21.
 - **The camera port block's bar** (B0555, $9.24) follows MON1 to `later`: MK-19b is made with the camera
   ([`../lean/README.md`](../lean/README.md), "Keep the ports' places clear").
-- **Net:** +$241 in `now`, so the headroom falls from $254 to $13 (model: `budget.py`).
+- **The dump stand MK-31** (designed for issue 495, [`../fab/README.md`](../fab/README.md)): its 2 in. of 3-1/2 in.
+  bar goes on B0557 ($18.86), paid for by MK-21a's 4 in. of B0556 ($19.24), which follows MON2 to `later`.
+- **Net:** about +$240 in `now`, so the headroom falls from $254 to $13 (model: `budget.py`).
 - **Later, new rows:** the cylinder transducers (G2d) and the MCC 118 that reads them (C3b), the automatic changeover
   (G2c), the box and HEPA transmitters (G6b, G4b), span gas (G5b), a spare trace O₂ cell (G5c) and the vacuum
   drying oven (P3). The box gauge from PR 506 shows the box pressure until G6b, and the HEPA's change point is read
