@@ -1106,6 +1106,7 @@ callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downti
 | Interlocks | each device alone (E-stop, key, lid, beam tube, water), laser disarmed: the chain opens, the device's own monitor input names it, and RESET closes the chain again | all |
 | Leak | +10 mbar, closed, 10 min, read every 10 s | decay ≤ 5 mbar, and ≤ 1.5 × the first month's |
 | Thermocouples | each against a reference thermometer | IEC 60584-1 class 2 (± the larger of 2.5 °C and 0.75 % of t, a standard) plus 0.5 °C for the reference |
+| Heater leads | by eye: each lead's strain relief and insulation; the person's finding goes in the record (`heater_leads=dict(ok=..., note=...)`) | no cracked insulation, no strain on a terminal; not recorded is listed as skipped |
 
 ### 14.10 Not done
 

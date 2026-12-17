@@ -386,11 +386,13 @@ def thermocouple_check(sup, reference: Callable[[str], float],
 
 
 def monthly_checks(sup, out_dir, date: str, power=None, room_o2=None, interlocks=None, leak=None,
-                   thermocouples=None, ladder: bool = False, notes: str = "") -> dict:
+                   thermocouples=None, ladder: bool = False, notes: str = "", heater_leads=None) -> dict:
     """Run the monthly checks that have what they need, and write <out_dir>/monthly-<date>.json. Each argument is the
     keyword arguments of its check (None skips it): power -> laser_power_check, room_o2 -> room_o2_bump_test,
     interlocks -> interlock_monitor_check, leak -> leak_test, thermocouples -> thermocouple_check; ladder runs
-    focus_ladder (the scanner grid is read off the witness plate by hand). The record carries a downtime-log row
+    focus_ladder (the scanner grid is read off the witness plate by hand). heater_leads is the person's look at each
+    heater lead's strain relief and insulation (the maintenance plan's P2 line), as dict(ok=bool, note=str): the
+    script can't see them, so it records what the person found. The record carries a downtime-log row
     (reliability/downtime-log.csv's columns: the monthly checks are cause X3)."""
     import json
     import pathlib
@@ -406,6 +408,12 @@ def monthly_checks(sup, out_dir, date: str, power=None, room_o2=None, interlocks
             rec["skipped"].append(name)
             continue
         rec["checks"][name] = fn(sup, **kw)
+    if heater_leads is None:
+        rec["skipped"].append("heater_leads")
+    else:
+        rec["checks"]["heater_leads"] = dict(passed=bool(heater_leads.get("ok", False)),
+                                             how="by eye: each heater lead's strain relief and insulation",
+                                             note=str(heater_leads.get("note", "")))
 
     def ok(v):
         if isinstance(v, list):

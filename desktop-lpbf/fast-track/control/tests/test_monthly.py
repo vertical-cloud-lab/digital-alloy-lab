@@ -89,8 +89,22 @@ def test_monthly_record(rig, tmp_path):
         power=dict(read_W=lambda P: 0.98 * P, fire_s=2.0),
         room_o2=dict(apply_gas=lambda on: setattr(w, "room_o2_pct", 17.5 if on else 20.9)),
         interlocks=dict(operate=lambda dev, opened: setattr(w, ATTR[dev], not opened)),
-        thermocouples=dict(reference=lambda ch: r.sup.snap[ch]))
+        thermocouples=dict(reference=lambda ch: r.sup.snap[ch]),
+        heater_leads=dict(ok=True, note="plate heater's lead re-tied at the gland"))
     assert rec["passed"] and rec["skipped"] == ["leak"] and rec["failed"] == []
     on_disk = json.loads((tmp_path / "monthly-2027-01-15.json").read_text())
     assert on_disk["downtime_row"]["cause_id"] == "X3" and set(on_disk["checks"]) == {
-        "power", "room_o2", "interlocks", "thermocouples"}
+        "power", "room_o2", "interlocks", "thermocouples", "heater_leads"}
+    assert on_disk["checks"]["heater_leads"]["note"].startswith("plate heater")
+
+
+def test_monthly_heater_leads_by_eye(rig, tmp_path):
+    """The maintenance plan's monthly P2 line: a person's look at the heater leads goes in the record, and a frayed lead
+    fails the month; with no look recorded it's listed as skipped, never as passed."""
+    r = ready(rig)
+    rec = commission.monthly_checks(r.sup, tmp_path, "2027-02-15",
+                                    heater_leads=dict(ok=False, note="block heater's insulation cracked at the clamp"))
+    assert not rec["passed"] and rec["failed"] == ["heater_leads"]
+    assert "heater_leads" in rec["downtime_row"]["notes"]
+    rec = commission.monthly_checks(r.sup, tmp_path, "2027-03-15")
+    assert "heater_leads" in rec["skipped"] and "heater_leads" not in rec["checks"]
