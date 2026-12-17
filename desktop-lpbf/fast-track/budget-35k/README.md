@@ -84,8 +84,9 @@ the tables give each sum to the dollar.
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
-**order now about $13,500, order soon about $12,000, wait about $2,500** (each row's status there), plus about
-$3,000 of made pieces bought outside and build consumables that sit in its sections 5 and 5b.
+**order now about $15,000, order soon about $12,500, wait about $3,000** (each row's status there), plus about
+$3,500 of made pieces bought outside and build consumables that sit in its sections 5 and 5b. With the T3 bed in
+the now build, order now went up from about $13,500: G1b and all of G3b ([`t3.md`](t3.md#order-now-changes)).
 
 ## The cut plan, ranked by dollars saved per unit of risk
 
