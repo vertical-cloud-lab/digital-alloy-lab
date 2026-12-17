@@ -1,7 +1,7 @@
 slug: layerwise-xilloc-total-mandible-2012
 part: LayerWise / Xilloc custom total mandible, adult-size (representative envelope)
 catalog_id: layerwise-xilloc-total-mandible-2012
-generated_utc: '2026-12-17T22:33:17Z'
+generated_utc: '2026-12-17T22:58:01Z'
 fidelity:
   grade: D
   reason: only the mass and layer density are published (S1); the shape is a typical adult mandible, not this patient's
@@ -18,57 +18,58 @@ sources:
     license: copyrighted, cited only
     used_for: case, mass 107 g, 33 layers per mm
 dimensions:
-  ax:
-    value: 40.0
+  half_span:
+    value: 47.0
     unit: mm
-    source: 'est.: half outer width of the body at the chin curve; adult male mandible about 100-110 mm bigonial'
-    uncertainty: +-8
-  ay:
-    value: 36.0
+    source: 'est.: half the bigonial width; adult mandibles are about 90-105 mm across the angles'
+    uncertainty: +-6
+  arch_depth:
+    value: 72.0
     unit: mm
-    source: 'est.: outer semi-axis front to back of the body arc'
+    source: 'est.: chin to the line between the angles; adults about 65-80 mm'
     uncertainty: +-8
   wall:
-    value: 9.0
+    value: 10.0
     unit: mm
     source: 'est.: body thickness (cheek to tongue side)'
     uncertainty: +-3
   body_h:
-    value: 24.0
+    value: 28.0
     unit: mm
-    source: 'est.: body height at the chin (symphysis); adult about 28-32 mm'
+    source: 'est.: body height; adults about 25-33 mm at the chin'
     uncertainty: +-5
-  ramus_len:
+  ramus_w:
     value: 30.0
     unit: mm
-    source: 'est.: ramus front to back width'
-    uncertainty: +-6
+    source: 'est.: minimum front-to-back breadth of the ramus; adults about 28-35 mm'
+    uncertainty: +-5
   ramus_h:
-    value: 45.0
+    value: 30.0
     unit: mm
-    source: 'est.: ramus height above the body'
-    uncertainty: +-8
+    source: 'est.: condyle top above the body; ramus height from the angle about 55-60 mm'
+    uncertainty: +-6
   ramus_t:
-    value: 8.0
+    value: 7.0
     unit: mm
     source: 'est.: ramus thickness'
     uncertainty: +-2
-  ext:
-    value: 30.0
-    unit: mm
-    source: 'est.: body straight run behind the arc'
-    uncertainty: +-8
   cond_r:
-    value: 6.0
+    value: 5.0
     unit: mm
-    source: 'est.: condyle head radius'
+    source: 'est.: condyle head radius front to back'
     uncertainty: +-1.5
+  cond_len:
+    value: 16.0
+    unit: mm
+    source: 'est.: condyle head length side to side'
+    uncertainty: +-3
 plausible_features:
-- elliptical body arc
-- straight rami
-- spherical condyles
-- no teeth sockets or ceramic coating
-- solid; the real part was lighter (107 g) so was partly hollow or lattice
+- parabolic body arch of constant height
+- flat rami with a coronoid process, sigmoid notch and condylar neck
+- capsule-shaped condyles
+- no teeth sockets, nerve channels or ceramic coating
+- 'solid: the envelope would weigh about three times the stated 107 g in Ti-6Al-4V, so most of the real part must
+  be hollow or porous'
 pins_down:
 - mass 107 g, 33 layers per mm (S1)
 still_guessed:
@@ -76,50 +77,50 @@ still_guessed:
 - internal structure
 model:
   bbox_mm:
-  - 97.979
-  - 67.986
-  - 79.0
-  volume_mm3: 65491.7
+  - 118.977
+  - 98.0
+  - 61.0
+  volume_mm3: 74726.2
   valid_solid: true
-  mass_g_in_original_material: 290.1
-  mass_g_in_AlSi10Mg: 174.9
-  stl_triangles: 3362
+  mass_g_in_original_material: 331.0
+  mass_g_in_AlSi10Mg: 199.5
+  stl_triangles: 5104
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.1618
-      up_axis: y
+      scale: 0.1803
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 97.98
-      - 79.0
-      height_mm: 67.99
+      - 118.98
+      - 98.0
+      height_mm: 61.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2206
-      up_axis: y
-      footprint_dia_mm: 122.79
-      height_mm: 67.99
+      scale: 0.2459
+      up_axis: z
+      footprint_dia_mm: 131.74
+      height_mm: 61.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1899
+      scale: 0.1579
       up_axis: z
-      footprint_dia_mm: 100.48
-      height_mm: 79.0
+      footprint_dia_mm: 131.74
+      height_mm: 61.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2206
+  best_scale: 0.2459
   fine_features:
-  - 'smallest wall 0.221 mm at 0.221 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  - 'smallest channel/hole 0.221 mm at 0.221 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.221x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.246 mm at 0.246 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.246 mm at 0.246 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.246x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: layerwise-xilloc-total-mandible-2012.step
   stl: layerwise-xilloc-total-mandible-2012.stl
   render: render.png
-section_suggestion: a 36 mm slice through the chin (body only) fits D40 at full size
+section_suggestion: an 11 mm slab of the chin and front body fits T3 at full size
 field:
   field: medical-implants
   regulator: custom-made device (Belgium)

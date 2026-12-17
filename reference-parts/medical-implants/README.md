@@ -17,7 +17,14 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 (surgical instruments, dental and veterinary devices are covered there, not here).
 
 <!-- status:begin -->
-**Status (2026-12-17, catalog draft):** 87 cataloged products. Reconstructions are being added in batches.
+**Status (2026-12-17):**
+
+- **Catalog:** 100 products.
+- **Reconstructions:** all 100, graded 21 B, 12 C and 67 D, each with a render, `part.yaml` and `RECONSTRUCTION.md`.
+- **Lattices:** 33 products have a solved lattice and a full-scale FT-1 coupon.
+- **FT-1 pieces:** every part that doesn't fit FT-1 whole has a full-size piece (67 in all).
+- **Write-ups:** [`PRINT_FIRST.md`](PRINT_FIRST.md) and [`ANCHORS.md`](ANCHORS.md).
+- **STEP and STL files:** in the zip on the draft release `reference-parts-medical-implants`.
 <!-- status:end -->
 
 ## Layout
@@ -29,7 +36,8 @@ Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/is
 | `gallery.md` | every render, grouped by anatomical site, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
 | `PRINT_FIRST.md` | the parts to print first on FT-1, with the reasons and links to the cut pieces and lattice coupons |
 | `ANCHORS.md` | three candidate anchor parts for the market, letter-of-intent and twin-campaign wave |
-| `context/` | the field's context view: a hip joint with its printed cup in place, bone ghosted |
+| `lattice-limits.png`, `lattice-limits.csv` | every solved lattice's strut and pore size against FT-1's estimated limits (`lattice_chart.py`) |
+| `context/` | the field's context view: a total hip with its printed cup in place, and an L4-L5 segment with two printed cages, bone ghosted (`hip-and-spine.png`, `hip-turntable.gif`) |
 | `<slug>/` | one folder per product: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit, the lattice), `RECONSTRUCTION.md`, `render.png` (isometric view and half section, with a scale bar) and, where the product is porous, `lattice.png` |
 | `<slug>/lattice/`, `<slug>/print/` | the representative unit cell and the FT-1 pieces (lattice coupon, full-size sections); their STEP and STL files are in the release zip |
 | `_lib/refpart.py`, `_lib/runbuild.py` | copied unchanged from the aerospace repository (`_lib/` at `561a5fa`) |
@@ -82,8 +90,11 @@ software reports as trabecular separation); the largest inscribed sphere and the
 ASTM F1854) are reported too, because makers measure pore size in different ways. The cell type (dodecahedral,
 diamond, hexagonal, octet, or a stochastic Voronoi foam) follows the maker's description where there is one, and is
 labeled as an estimate where there is not. Each porous product gets a full-scale FT-1 lattice coupon
-(`print/lattice-coupon.stl`) on a thin solid base: struts of 0.2-0.5 mm and pores of 0.3-0.8 mm sit right at FT-1's
-76 um spot, which is what makes them good test pieces.
+(`print/lattice-coupon.stl`): the porous layer at its published thickness on a dense base. The solved struts run from
+0.16 to 0.44 mm and the pores from 0.30 to 1.0 mm. Most sit at or below FT-1's estimated limits
+([`lattice-limits.png`](lattice-limits.png)), which is what makes them good test pieces. A cell with 60 or fewer struts
+also gets a STEP file (`lattice/cell.step`). Stochastic Voronoi cells are meshes only (`lattice/cell.stl`), because
+the boolean union of hundreds of struts is too slow.
 
 ## FT-1 fit
 
@@ -103,6 +114,7 @@ python build_catalog.py               # catalog.csv and catalog.md
 python build_gallery.py               # gallery.md
 python make_print_sections.py <slug>  # that part's full-size print/ sections
 python rank_print_candidates.py       # print-first ranking
+python lattice_chart.py               # lattice-limits.png and .csv
 ```
 
 ## Sources, images and privacy

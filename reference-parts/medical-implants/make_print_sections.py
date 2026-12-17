@@ -262,6 +262,10 @@ SECTIONS = {
         ("plate-middle-108mm", "box", dict(x0=-23.5, x1=23.5, y0=-54.0, y1=54.0, z0=-8.95, z1=2.05), 1.0,
          'the middle 108 mm of the sternal body at full size, with the roots of the rib rods cut flat'),
     ],
+    "layerwise-xilloc-total-mandible-2012": [
+        ("chin-slab-11mm", "box", dict(x0=-54.0, x1=54.0, y0=-78.0, y1=-31.0, z0=-0.1, z1=10.9), 1.0,
+         "the chin and front of the jaw at full size, the lower 10.9 mm of the body, flat on its lower border"),
+    ],
 }
 
 

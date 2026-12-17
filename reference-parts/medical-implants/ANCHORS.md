@@ -9,18 +9,18 @@ Network News.
 
 | | 1. Porous titanium interbody cage | 2. Porous acetabular shell | 3. Patient-specific implant |
 |---|---|---|---|
-| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 30 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 7 more shells | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
+| Reference products here | [Tritanium PL](stryker-tritanium-pl-cage/RECONSTRUCTION.md), [Tritanium C](stryker-tritanium-c-anterior-cervical-cage/RECONSTRUCTION.md), [4WEB ASTS](4web-anterior-spine-truss-system-asts/RECONSTRUCTION.md), 29 more cages in the catalog | [Trident II Tritanium](stryker-trident-ii-tritanium-acetabular-shell/RECONSTRUCTION.md), [Delta TT](limacorporate-delta-tt-acetabular-cup/RECONSTRUCTION.md), [Mpact 3D Metal](medacta-mpact-3d-metal-acetabular-shell/RECONSTRUCTION.md), 11 more shells and cups | [talus spacer (HDE)](additive-orthopaedics-patient-specific-talus-spacer/RECONSTRUCTION.md), [restor3d talus (HDE)](restor3d-total-talus-replacement/RECONSTRUCTION.md), [KLS Martin IPS mandible plates](kls-martin-ips-implants-mandibular-reconstruction/RECONSTRUCTION.md), [Meticuly meshes](meticuly-patient-specific-titanium-mesh-implants/RECONSTRUCTION.md) |
 | Alloy | Ti-6Al-4V (ELI) | Ti-6Al-4V ELI | CoCr (talus), Ti-6Al-4V and CP Ti (CMF) |
 | US volume | about 455,500 spinal fusion stays a year [A1]; metal in 65 % of interbody procedures [A2] | 635,000 primary hips a year by 2030 [A3] | at most 8,000 patients a year for each HDE indication [A4] |
-| FT-1 | whole cage at full size (T3 or D40) | 1.1 mm porous wall on a 3.8 mm dense disc, and the 36 mm polar cap, at full size | thin CMF plates and meshes on T3; the talus at about 0.5x or as sections |
+| FT-1 | whole cage at full size (T3 or D40), plus its lattice coupon | the 35.7 mm polar cap (D40) and a 10 mm wall coupon, at full size | CMF plates and meshes whole on T3; an 11 mm talus slab on T3 |
 
 ## 1. Porous titanium interbody fusion cage (lumbar and cervical)
 
 **What it is.** A spacer placed between two vertebrae after the disc is removed. It restores disc height and
 lordosis and holds bone graft while the vertebrae fuse; pedicle screws or a plate usually carry most of the load.
 Printed cages put a stochastic or regular titanium lattice (pores of roughly 300-700 um) at the endplates or through
-the whole body, so bone grows into the implant rather than only around it. The catalog has 33 printed cage products
-from at least 20 makers, almost all cleared by FDA 510(k).
+the whole body, so bone grows into the implant rather than only around it. The catalog has 32 printed interbody cage
+products from 23 makers, almost all cleared by FDA 510(k).
 
 **Customers.** Spine device makers (Stryker, Globus Medical and NuVasive, Medtronic, J&J DePuy Synthes, Orthofix and
 SeaSpine, Alphatec, 4WEB, Camber, Centinel, Nexxt and others in the catalog) and the contract manufacturers that print
@@ -31,7 +31,7 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
 - In 2022, metal interbody devices (titanium and trabecular metal) were used in 65 % of interbody procedures in a
   244-hospital sample, PEEK in 21 % and allograft in 13 % [A2].
 - With one or two cages a level and some multilevel cases, that is **roughly 250,000-450,000 metal cages a year in
-  the US (est.)**. How many of them are printed is not published. The 33 printed products cataloged here, against few
+  the US (est.)**. How many of them are printed is not published. The 32 printed products cataloged here, against few
   new machined titanium launches, suggest most new titanium cages are printed (est.).
 - Price: no free source gives a per-cage price for metal or PEEK. A purchasing-data study says their average selling
   prices did not change significantly from 2013 to 2022, while allograft fell from $3,685 to $2,004 [A2]. **Est. $2,000-
@@ -51,9 +51,12 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
   510(k) with full material characterization, which is the case a qualification twin helps.
 
 **How it fits the lab.**
-- *FT-1.* The whole cage fits at full size: the 28 x 9 x 10 mm Tritanium PL on T3 or D40, and the 17 x 14 x 6 mm
-  cervical cage. The lattice coupons (`print/lattice-coupon.stl`) put 0.25-0.45 mm struts and 0.3-0.5 mm pores right
-  at the 76 um spot, which is the test that matters.
+- *FT-1.* Whole cages print at full size: 25 of the 32 cage reconstructions fit a bed whole. These include the
+  28 x 9 x 9.9 mm Tritanium PL (T3 or D40) and the 17 x 14 x 5.9 mm Tritanium C. The other seven have full-size slabs
+  or halves in their `print/` folders.
+- *FT-1 lattices.* The cage lattices solved to published numbers have 0.16-0.37 mm struts and 0.30-0.65 mm pores.
+  That is at or below FT-1's estimated limits of 0.4 mm struts and 0.8 mm pores (see the chart in
+  [`PRINT_FIRST.md`](PRINT_FIRST.md)). Five of them are on its lattice plate, the test that matters.
 - *Atomizer.* Small batches of beta-titanium or Ti-Ta powder for alloy screening, if the atomizer can melt reactive
   titanium cleanly (to be confirmed).
 - *Alloy work.* Directly titanium. Print the same lattice in AlSi10Mg first to set strut resolution and powder removal
@@ -64,9 +67,11 @@ for them. The end buyers are hospitals and ambulatory surgery centers, mostly th
 **What it is.** The socket half of a total hip. It is pressed into the reamed acetabulum, held by bone ingrowth into
 its porous outer layer (about 1-1.5 mm thick on a 3-4 mm dense wall) and optional screws, and carries the
 polyethylene or ceramic liner. Printing makes the porous layer and the dense shell in one piece, in place of a
-sintered-bead or plasma-sprayed coating. Printed shells have been cleared in the US since 2012 (LimaCorporate's
-electron-beam-melted Delta TT, K112898), and the catalog has ten. The cementless tibial baseplate is the same technology in the knee: Stryker reports more than
-1 million printed Tritanium cementless knees since 2013 [A9].
+sintered-bead or plasma-sprayed coating. Printed shells have been cleared in the US since November 2010 (Exactech's
+electron-beam-melted Novation Crown Cup with InteGrip, K102975; LimaCorporate's Delta TT followed in 2012, K112898).
+The catalog has 14 printed shells and cups, plus four custom flanged cups for pelvic defects. The cementless tibial
+baseplate is the same technology in the knee: Stryker reports more than 1 million printed Tritanium cementless knees
+since 2013 [A9].
 
 **Customers.** Large-joint makers (Stryker, Zimmer Biomet, J&J DePuy Synthes, Smith+Nephew, Enovis/LimaCorporate,
 Medacta, Exactech, Link, Adler, Implantcast, AK Medical in the catalog) and their contract printers. The end buyers
@@ -93,9 +98,13 @@ are hospitals through group purchasing organizations.
   `am-tantalum-hip-joint-prosthesis-dalian-2024`).
 
 **How it fits the lab.**
-- *FT-1.* A 54-58 mm shell does not fit (0.52-0.56x on D40), but two full-size pieces do. The wall coupon is the
-  1.1 mm stochastic layer on a 3.8 mm dense disc, at the cup's own thicknesses. The polar cap is the dome inside a
-  35.8 mm circle, 15 mm tall, with the apical hole.
+- *FT-1.* A 48-58 mm shell does not fit (0.52-0.63x on D40), but two full-size pieces do.
+  - The wall coupon is the porous layer on a dense disc, 10 mm across, at the cup's own thicknesses. For the
+    Trident II that is the 1.12 mm Voronoi layer on a 3.8 mm dense disc.
+  - The polar cap is the dome inside a 35.7 mm circle, 10.1-14.9 mm tall, with the apical hole. All 19 printed and
+    custom cups have one.
+  - Only Lima's Trabecular Titanium (0.44 mm struts, 0.84 mm pores) clears both of FT-1's estimated limits. The
+    Trident II's 0.36 mm pores are below the pore limit, so its coupon is a hard test.
 - *Atomizer.* ELI-grade titanium powder with controlled oxygen, to map how reuse and oxygen pick-up move the
   porous-layer properties.
 - *Alloy work.* Titanium; the dense-wall fatigue question is the same as in the lab's structural titanium work.
@@ -132,10 +141,16 @@ product.
   A faster material-change route has a concrete precedent here.
 
 **How it fits the lab.**
-- *FT-1.* CMF plates (1-3 mm thick) and meshes (0.4-0.9 mm thick) are thin, curved and patient-specific, which is
-  FT-1's T3 plate and 11 mm build height. The talus reconstruction prints at about 0.5x, or as full-size sections.
+- *FT-1.* CMF plates (1-3 mm thick) and meshes (0.4-0.9 mm thick) are thin, curved and patient-specific, which
+  suits FT-1's T3 plate and 11 mm build height.
+  - Whole on T3 at full size: the KLS Martin plate (89.6 x 29.9 x 2.5 mm), the Meticuly mesh (50 x 40 x 5.4 mm) and
+    the TRUMATCH plate.
+  - The talus does not fit whole (0.52x), so it prints as an 11 mm slab of its lower body (54 x 37.5 mm), also on T3.
+  - The total-mandible and chest-wall cases print as full-size slabs of their middles.
 - *Alloy work.* Titanium for the CMF parts. CoCr for the talus is next to the lab's nickel-superalloy processing
-  (carbide-forming, high-melting, similar LPBF behavior; est.).
+  (carbide-forming, high-melting, similar LPBF behavior; est.). FT-1's second powder, 316L, is an implant steel in its
+  wrought form (ASTM F138), used for temporary devices such as trauma plates. So 316L CMF-style plates are the
+  closest of FT-1's two powders to a real implant material, though no printed 316L implant is in the catalog.
 - *Atomizer.* Small custom lots for per-patient alloys are not needed. The atomizer's role is powder-lot qualification
   data.
 

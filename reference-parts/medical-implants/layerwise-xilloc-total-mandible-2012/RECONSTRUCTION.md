@@ -18,21 +18,21 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Elliptical ring body, front half only, with straight runs and rectangular rami topped with condyle spheres.
+Parabolic arch swept as a 10 mm band and extruded to the body height; flat rami with coronoid, sigmoid notch and condylar neck; capsule condyles. A typical adult envelope, not the patient.
 
 ## Dimensions
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `ax` | 40 mm | est.: half outer width of the body at the chin curve; adult male mandible about 100-110 mm bigonial | +-8 |
-| `ay` | 36 mm | est.: outer semi-axis front to back of the body arc | +-8 |
-| `wall` | 9 mm | est.: body thickness (cheek to tongue side) | +-3 |
-| `body_h` | 24 mm | est.: body height at the chin (symphysis); adult about 28-32 mm | +-5 |
-| `ramus_len` | 30 mm | est.: ramus front to back width | +-6 |
-| `ramus_h` | 45 mm | est.: ramus height above the body | +-8 |
-| `ramus_t` | 8 mm | est.: ramus thickness | +-2 |
-| `ext` | 30 mm | est.: body straight run behind the arc | +-8 |
-| `cond_r` | 6 mm | est.: condyle head radius | +-1.5 |
+| `half_span` | 47 mm | est.: half the bigonial width; adult mandibles are about 90-105 mm across the angles | +-6 |
+| `arch_depth` | 72 mm | est.: chin to the line between the angles; adults about 65-80 mm | +-8 |
+| `wall` | 10 mm | est.: body thickness (cheek to tongue side) | +-3 |
+| `body_h` | 28 mm | est.: body height; adults about 25-33 mm at the chin | +-5 |
+| `ramus_w` | 30 mm | est.: minimum front-to-back breadth of the ramus; adults about 28-35 mm | +-5 |
+| `ramus_h` | 30 mm | est.: condyle top above the body; ramus height from the angle about 55-60 mm | +-6 |
+| `ramus_t` | 7 mm | est.: ramus thickness | +-2 |
+| `cond_r` | 5 mm | est.: condyle head radius front to back | +-1.5 |
+| `cond_len` | 16 mm | est.: condyle head length side to side | +-3 |
 
 ## What the evidence pins down
 
@@ -42,25 +42,25 @@ Elliptical ring body, front half only, with straight runs and rectangular rami t
 
 - every dimension
 - internal structure
-- **Plausible, not from evidence:** elliptical body arc
-- **Plausible, not from evidence:** straight rami
-- **Plausible, not from evidence:** spherical condyles
-- **Plausible, not from evidence:** no teeth sockets or ceramic coating
-- **Plausible, not from evidence:** solid; the real part was lighter (107 g) so was partly hollow or lattice
+- **Plausible, not from evidence:** parabolic body arch of constant height
+- **Plausible, not from evidence:** flat rami with a coronoid process, sigmoid notch and condylar neck
+- **Plausible, not from evidence:** capsule-shaped condyles
+- **Plausible, not from evidence:** no teeth sockets, nerve channels or ceramic coating
+- **Plausible, not from evidence:** solid: the envelope would weigh about three times the stated 107 g in Ti-6Al-4V, so most of the real part must be hollow or porous
 
 ## Model and FT-1
 
-- Bounding box 98.0 × 68.0 × 79.0 mm, volume 65.5 cm³ (290.1 g in Ti-6Al-4V by handbook density; 174.9 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.221x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.162 (up axis y, height 67.99 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.221 (up axis y, height 67.99 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.19 (up axis z, height 79.0 mm)
-- Fine features: smallest wall 0.221 mm at 0.221 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.221 mm at 0.221 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: a 36 mm slice through the chin (body only) fits D40 at full size
+- Bounding box 119.0 × 98.0 × 61.0 mm, volume 74.7 cm³ (331.0 g in Ti-6Al-4V by handbook density; 199.5 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.246x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.18 (up axis z, height 61.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.246 (up axis z, height 61.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.158 (up axis z, height 61.0 mm)
+- Fine features: smallest wall 0.246 mm at 0.246 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.246 mm at 0.246 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Full-size section that fits: an 11 mm slab of the chin and front body fits T3 at full size
 
 ## Printing it on FT-1
 
-Does not fit FT-1 at full size (about 62 mm wide at the body, 80 mm tall); print at 50 %.
+Does not fit FT-1 at full size (about 120 mm across the condyles and 61 mm tall). Print the chin (`print/chin-slab-11mm.stl`: the front of the body, 11 mm of its height, flat) at full size, or the whole jaw at about 0.2x.
 
 ## Regulatory route
 

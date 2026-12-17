@@ -892,7 +892,7 @@ Sources: [S1](https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173039.pdf) 510(k)
 
 [<img src="layerwise-xilloc-total-mandible-2012/render.png" width="640" alt="render of layerwise-xilloc-total-mandible-2012">](layerwise-xilloc-total-mandible-2012/RECONSTRUCTION.md)
 
-**Grade D** · Laser melting of titanium powder (LPBF) built 33 layers per  · Ti-6Al-4V · 98 × 68 × 79 mm · FT-1: 0.22x on D40 · status: in service; operated 2011-06, publicized 2012-02 [S1] · custom-made device (Belgium) · [`layerwise-xilloc-total-mandible-2012/`](layerwise-xilloc-total-mandible-2012/RECONSTRUCTION.md)
+**Grade D** · Laser melting of titanium powder (LPBF) built 33 layers per  · Ti-6Al-4V · 119 × 98 × 61 mm · FT-1: 0.25x on D40 · status: in service; operated 2011-06, publicized 2012-02 [S1] · custom-made device (Belgium) · [`layerwise-xilloc-total-mandible-2012/`](layerwise-xilloc-total-mandible-2012/RECONSTRUCTION.md)
 
 Sources: [S1](https://abcnews.go.com/blogs/health/2012/02/07/woman-83-has-worlds-first-lower-jaw-replacement-in-3d) Woman, 83, has world's first lower jaw replacement, in 3D
 
