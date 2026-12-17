@@ -48,7 +48,7 @@ part = Part(
     method="Box block with a through-bore for the brazed feed tube, read from S1's text and the fig. 5 cutaway: the "
            "pipe runs the length of the block, the 30 mm armor tile sits on the middle of the top.",
     print_note="50 x 30 x 20 mm is too tall for T3's 11 mm builds; print the top 11 mm half (armor face down) at full "
-               "size, which keeps the 4 mm ligament over the bore, or the whole block at 0.55x.",
+               "size, which keeps the 5 mm ligament over the bore, or the whole block at 0.55x.",
     section_suggestion="the top 11 mm of the block (armor side) at full size",
     role="EBM copper heat sink of a small divertor test element, compared against a machined twin in HIVE.",
     view=(1, -1.3, 0.9),

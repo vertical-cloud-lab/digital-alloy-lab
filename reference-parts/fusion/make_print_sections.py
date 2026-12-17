@@ -20,7 +20,68 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
-    # filled for the fusion parts in PRINT_FIRST.md
+    "ipp-igcv-w-cu-lattice-composite-heat-sink-mockups": [
+        ("armor-and-graded-lattice-11mm", "box", dict(x0=-31, x1=31, y0=-12, y1=12, z0=11.0, z1=22.5), 1.0,
+         "the castellated armor (4 mm tiles, 0.25 mm gaps) and the top 6 mm of the honeycomb, walls stepping from 1.0 "
+         "to 0.48 mm; built armor-down, as Fraunhofer IGCV built the tungsten preform"),
+    ],
+    "kit-ebm-tungsten-armor-mockups": [
+        ("roof-and-fins-11mm", "box", dict(x0=-29, x1=29, y0=-14, y1=14, z0=4.0, z1=15.0), 1.0,
+         "the hypervapotron channel's roof with its 4 mm fins at 3 mm pitch and the channel side walls; print it "
+         "roof-down so the fins grow up from the plate"),
+    ],
+    "amaze-ccfe-ebm-copper-divertor-element": [
+        ("armor-half-11mm", "box", dict(x0=-26, x1=26, y0=-16, y1=16, z0=9.0, z1=20.5), 1.0,
+         "the armor-side half of the block: the ligament over the 12 mm bore (opened as a half channel at the cut) and "
+         "the braze seat; print it armor-face down"),
+    ],
+    "tue-differ-printed-tungsten-liquid-metal-target": [
+        ("slot-profile-slab-11mm", "box", dict(x0=-14, x1=14, y0=-5.5, y1=5.5, z0=-0.5, z1=20.5), 1.0,
+         "an 11 mm slab through the middle, base included, laid on its cut face: each layer holds the whole slot "
+         "profile, from the 2-4 mm cavities to the 0.1 mm gaps (below FT-1's resolution), so it shows where slots close"),
+    ],
+    "kit-slm-dcll-flow-channel-insert": [
+        ("open-end-double-wall-11mm", "box", dict(x0=-25, x1=25, y0=-15, y1=15, z0=-0.5, z1=11.0), 1.0,
+         "the bottom 11 mm of both legs, built spacer-down: two 0.8 mm walls with a 0.8 mm gap all round, the feature KIT "
+         "found at the limit of SLM, open at the top so the powder can come out"),
+    ],
+    "ornl-cfs-waam-vacuum-vessel-toroidal-segment": [
+        ("lip-and-arm-slab-11mm", "box", dict(x0=-5.5, x1=5.5, y0=285, y1=341, z0=194, z1=242), 1.0,
+         "an 11 mm slab of the half ring at 90 degrees: the end lip and the top of the 7.5 mm diagonal arm, full size; "
+         "print it lying on the cut face"),
+    ],
+    "demo-divertor-wishbone-slm-ti6al4v-mockup": [
+        ("head-slice-11mm", "box", dict(x0=-54, x1=54, y0=-23.5, y1=23.5, z0=109, z1=120.5), 1.0,
+         "the head with both 30 mm pin bores, full size, trimmed to the middle 47 mm of its depth"),
+    ],
+    "epos-alsi10mg-nonplanar-coil-winding-frame": [
+        ("frame-arc-11mm", "box", dict(x0=40, x1=63, y0=-22, y1=22, z0=4.5, z1=15.5), 1.0,
+         "a 44 mm arc of the non-planar frame with its 3.2 x 5 mm trench, full size, in AlSi10Mg like the original"),
+    ],
+    "diii-d-am-tungsten-lithium-capillary-porous-structure": [
+        ("half-disk", "box", dict(x0=-25, x1=25, y0=0, y1=25, z0=-0.5, z1=8.5), 1.0,
+         "half of the stand-in cup with its six-layer woodpile (0.4 mm bars and pores, at FT-1's near-limit flags)"),
+    ],
+    "woodruff-am-plasma-diagnostic-components": [
+        ("ridge-top-11mm", "box", dict(x0=-15, x1=15, y0=-11, y1=11, z0=5.0, z1=16.5), 1.0,
+         "the top 11 mm of the stand-in head: ridge, both slits, the analyzer cavities and the cooling channel 0.5 mm "
+         "under the ridge"),
+    ],
+    "freemelt-ebpbf-tungsten-components-jt60sa": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole stand-in tile at full size: flatness and edge quality only, since the real JT-60SA part geometry "
+         "isn't published"),
+    ],
+    "diii-d-dimes-lpbf-tungsten-samples": [
+        ("half-disk-11mm", "box", dict(x0=-25, x1=25, y0=0, y1=25, z0=-5.0, z1=6.5), 1.0,
+         "half the stand-in sample head at full size, its boss trimmed by 1 mm so it is 11 mm tall; a fit check until "
+         "the real sample geometry is known"),
+    ],
+    "jt60sa-lpbf-cucrzr-flat-tile-heat-sink": [
+        ("roof-and-fins-11mm", "box", dict(x0=-50, x1=50, y0=-23.5, y1=23.5, z0=19.0, z1=30.5), 1.0,
+         "the top 11 mm across the 40 mm channel: the roof under the armor and the fins hanging from it; print it "
+         "roof-down"),
+    ],
 }
 
 

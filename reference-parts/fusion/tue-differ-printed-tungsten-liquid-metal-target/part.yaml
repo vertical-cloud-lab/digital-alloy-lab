@@ -1,7 +1,7 @@
 slug: tue-differ-printed-tungsten-liquid-metal-target
 part: TU/e - DIFFER 3D-printed tungsten liquid-metal divertor target (tree-type, lithium-filled in Magnum-PSI)
 catalog_id: tue-differ-printed-tungsten-liquid-metal-target
-generated_utc: '2026-12-17T21:56:36Z'
+generated_utc: '2026-12-17T22:45:15Z'
 fidelity:
   grade: C
   reason: outer size (24.5 mm square), 17 mm height and the 2/4 mm cavity and 0.1 mm channel widths are dimensioned
@@ -124,4 +124,4 @@ files:
   step: tue-differ-printed-tungsten-liquid-metal-target.step
   stl: tue-differ-printed-tungsten-liquid-metal-target.stl
   render: render.png
-section_suggestion: the top 11 mm (the tapering slots and capillary surface) at full size on T3
+section_suggestion: an 11 mm slab through the middle, base included, laid on its cut face on T3

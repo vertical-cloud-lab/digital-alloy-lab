@@ -60,7 +60,12 @@ def section(th):
 
 
 N = 120  # ruled loft through N sections, closed on itself (a periodic sweep collapses in OCCT's fixed-binormal mode)
-frame = cq.Workplane().add(cq.Solid.makeLoft([section(2 * math.pi * i / N) for i in range(N)] + [section(0)], ruled=True))
+# two half lofts fused at theta = 0 and 180 deg: one loft closed on itself leaves its end caps coincident, which
+# splits any cut across theta = 0 into two solids and leaves the STL non-manifold there
+_h = N // 2
+frame = (cq.Workplane().add(cq.Solid.makeLoft([section(2 * math.pi * i / N) for i in range(_h + 1)], ruled=True))
+         .union(cq.Workplane().add(cq.Solid.makeLoft([section(2 * math.pi * i / N) for i in range(_h, N)] + [section(0)],
+                                                     ruled=True))))
 # flat plate for the cold head on the inside at theta = 90 deg, joined to the frame by a web
 p = d["plate"].value
 c90 = path_pt(math.pi / 2)

@@ -1,0 +1,30 @@
+{
+ "slug": "diii-d-am-tungsten-lithium-capillary-porous-structure",
+ "piece": "half-disk",
+ "scale": 1.0,
+ "tests": "half of the stand-in cup with its six-layer woodpile (0.4 mm bars and pores, at FT-1's near-limit flags)",
+ "extent_mm": [
+  47.8,
+  23.9,
+  8.0
+ ],
+ "volume_mm3": 3438.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -25,
+  "x1": 25,
+  "y0": 0,
+  "y1": 25,
+  "z0": -0.5,
+  "z1": 8.5
+ }
+}

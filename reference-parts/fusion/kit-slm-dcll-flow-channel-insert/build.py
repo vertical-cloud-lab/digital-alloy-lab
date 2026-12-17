@@ -65,9 +65,11 @@ part = Part(
     method="The U-shaped liquid-metal flow path is modeled as two legs and a top turn; the inner wall is that path grown "
            "by 0.8 mm, and the outer wall the band from 1.6 to 2.4 mm, leaving the stated 0.8 mm gap. A thin ring at the "
            "openings stands for the spacers that hold the walls together until the gap is filled.",
-    print_note="47 x 29 x 110 mm. An 11 mm tall full-size slice through both legs fits FT-1's T3 bed and tests the "
-               "0.8 mm walls with a 0.8 mm gap, the feature S1 says sits at the limit of SLM; print it in 316L.",
-    section_suggestion="an 11 mm tall full-size slice across both legs (0.8 mm double walls, 0.8 mm gap)",
+    print_note="47 x 29 x 110 mm. The bottom 11 mm of both legs fits FT-1's T3 bed at full size: built spacer-down, "
+               "the two 0.8 mm walls rise from the 1.5 mm spacer ring with a 0.8 mm gap between them, the feature S1 says "
+               "sits at the limit of SLM, and the gap stays open at the top so the powder can come out. Print it in "
+               "316L. A slice from mid-height would fall apart into four loose rings.",
+    section_suggestion="the bottom 11 mm of both legs at full size (spacer ring, 0.8 mm double walls, 0.8 mm gap)",
     role="Electrically insulating liner for the lead-lithium channels of a DCLL breeding blanket.",
     view=(1, -1.4, 0.9),
 )

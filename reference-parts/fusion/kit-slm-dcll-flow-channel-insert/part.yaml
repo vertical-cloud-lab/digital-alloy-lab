@@ -1,7 +1,7 @@
 slug: kit-slm-dcll-flow-channel-insert
 part: KIT SLM Eurofer97 double-walled flow channel insert mock-up (DCLL blanket, 110 mm)
 catalog_id: kit-slm-dcll-flow-channel-insert
-generated_utc: '2026-12-17T22:18:13Z'
+generated_utc: '2026-12-17T22:45:21Z'
 fidelity:
   grade: C
   reason: height, wall and gap thicknesses are stated (S1); the U-shaped flow path is read from the CAD cut view
@@ -117,4 +117,4 @@ files:
   step: kit-slm-dcll-flow-channel-insert.step
   stl: kit-slm-dcll-flow-channel-insert.stl
   render: render.png
-section_suggestion: an 11 mm tall full-size slice across both legs (0.8 mm double walls, 0.8 mm gap)
+section_suggestion: the bottom 11 mm of both legs at full size (spacer ring, 0.8 mm double walls, 0.8 mm gap)

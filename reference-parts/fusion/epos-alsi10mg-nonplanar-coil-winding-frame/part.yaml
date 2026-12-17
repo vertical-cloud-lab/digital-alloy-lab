@@ -1,7 +1,7 @@
 slug: epos-alsi10mg-nonplanar-coil-winding-frame
 part: 'EPOS non-planar ReBCO test coil: SLM AlSi10Mg winding frame (strain-optimized, 10-cm scale)'
 catalog_id: epos-alsi10mg-nonplanar-coil-winding-frame
-generated_utc: '2026-12-17T22:11:18Z'
+generated_utc: '2026-12-17T22:42:01Z'
 fidelity:
   grade: D
   reason: the trench (3.2 x 5 mm), tape and leads, the cold-head plate and the 10-cm scale are stated (S1); the
@@ -92,7 +92,7 @@ model:
   valid_solid: true
   mass_g_in_original_material: 67.2
   mass_g_in_AlSi10Mg: 67.2
-  stl_triangles: 2090
+  stl_triangles: 2078
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

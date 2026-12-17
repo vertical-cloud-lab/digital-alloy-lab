@@ -55,8 +55,8 @@ The U-shaped liquid-metal flow path is modeled as two legs and a top turn; the i
   - D40 (39.8 mm, 15 mm tall): largest scale 0.315 (up axis x, height 47.6 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.183 (up axis x, height 47.6 mm)
 - Fine features: smallest wall 0.306 mm at 0.382 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.306 mm at 0.382 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: an 11 mm tall full-size slice across both legs (0.8 mm double walls, 0.8 mm gap)
+- Full-size section that fits: the bottom 11 mm of both legs at full size (spacer ring, 0.8 mm double walls, 0.8 mm gap)
 
 ## Printing it on FT-1
 
-47 x 29 x 110 mm. An 11 mm tall full-size slice through both legs fits FT-1's T3 bed and tests the 0.8 mm walls with a 0.8 mm gap, the feature S1 says sits at the limit of SLM; print it in 316L.
+47 x 29 x 110 mm. The bottom 11 mm of both legs fits FT-1's T3 bed at full size: built spacer-down, the two 0.8 mm walls rise from the 1.5 mm spacer ring with a 0.8 mm gap between them, the feature S1 says sits at the limit of SLM, and the gap stays open at the top so the powder can come out. Print it in 316L. A slice from mid-height would fall apart into four loose rings.

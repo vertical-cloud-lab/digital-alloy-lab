@@ -1,7 +1,7 @@
 slug: epos-lpbf-steel-titanium-coil-frames
 part: 'EPOS non-planar coil frames: SLM 1.4404 steel and Ti-6Al-4V twins, scanned for manufacturing tolerances'
 catalog_id: epos-lpbf-steel-titanium-coil-frames
-generated_utc: '2026-12-17T22:11:19Z'
+generated_utc: '2026-12-17T22:42:03Z'
 fidelity:
   grade: D
   reason: S1 gives the materials, process and measured deviations but no dimensions; the geometry is the AlSi10Mg
@@ -95,7 +95,7 @@ model:
   valid_solid: true
   mass_g_in_original_material: 200.1
   mass_g_in_AlSi10Mg: 67.2
-  stl_triangles: 2090
+  stl_triangles: 2078
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

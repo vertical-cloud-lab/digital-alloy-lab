@@ -40,9 +40,10 @@ part = Part(
     min_wall=None, min_hole=d["hole_d"].value, section_axis="y", section_at=0.0,
     method="A flat disk of DiMES-head size with a chamfered edge and a boss with a mounting hole behind; the printed "
            "tungsten face sits flush with the divertor floor.",
-    print_note="About 48 mm across, just over the 47 mm usable width of FT-1's T3 bed: it fits at 0.92x, or print a "
-               "full-size half disk. Useful only as a fit check until the real sample geometry is known.",
-    section_suggestion="a full-size half disk",
+    print_note="About 48 mm across and 12 mm tall with its boss, just over the 47 mm usable width and 11 mm height of "
+               "FT-1's T3 bed: it fits at 0.92x, or print a full-size half disk with the boss trimmed by 1 mm. Useful "
+               "only as a fit check until the real sample geometry is known.",
+    section_suggestion="a full-size half disk, boss trimmed to 11 mm overall",
     role="Material sample exposed to divertor plasma through DIII-D's DiMES port.",
     view=(1, -1.2, 1.1),
 )

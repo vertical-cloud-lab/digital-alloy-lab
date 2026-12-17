@@ -56,8 +56,8 @@ Square W body on a stepped base; vertical slots cut as tapered profiles from a w
   - D40 (39.8 mm, 15 mm tall): largest scale 0.75 (up axis z, height 20.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.545 (up axis x, height 27.5 mm)
 - Fine features: smallest wall 0.3 mm at 0.75 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.1 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.075 mm at 0.75 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: the top 11 mm (the tapering slots and capillary surface) at full size on T3
+- Full-size section that fits: an 11 mm slab through the middle, base included, laid on its cut face on T3
 
 ## Printing it on FT-1
 
-The whole target fits FT-1's D40 plate at full size only if the 20 mm height is cut to 15 mm; the T3 plate takes the top 11 mm. The 0.1 mm channels are below FT-1's resolution (they need a ~25 um process): print it to test the 2-4 mm cavities and the taper, not the capillary gaps.
+27.5 x 27.5 x 20 mm. Above the base the slots split the body into fins and posts, so a slice of the top would come off the plate as loose posts. Instead print an 11 mm slab through the middle, base included, laid on its cut face on the T3 plate: every layer then holds the whole slot profile, from the 2-4 mm cavities to the 0.1 mm gap, so one print shows how narrow a slot FT-1 keeps open. The 0.1 mm gaps themselves are below FT-1's resolution (they need a ~25 um process).

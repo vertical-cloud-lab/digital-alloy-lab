@@ -1,0 +1,31 @@
+{
+ "slug": "tue-differ-printed-tungsten-liquid-metal-target",
+ "piece": "slot-profile-slab-11mm",
+ "scale": 1.0,
+ "tests": "an 11 mm slab through the middle, base included, laid on its cut face: each layer holds the whole slot profile, from the 2-4 mm cavities to the 0.1 mm gaps (below FT-1's resolution), so it shows where slots close",
+ "extent_mm": [
+  27.5,
+  11.0,
+  20.0
+ ],
+ "volume_mm3": 3136.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.1 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -14,
+  "x1": 14,
+  "y0": -5.5,
+  "y1": 5.5,
+  "z0": -0.5,
+  "z1": 20.5
+ }
+}

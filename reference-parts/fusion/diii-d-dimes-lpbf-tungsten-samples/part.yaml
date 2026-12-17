@@ -1,7 +1,7 @@
 slug: diii-d-dimes-lpbf-tungsten-samples
 part: DIII-D DiMES LPBF tungsten sample (grade D stand-in, DiMES-size cap)
 catalog_id: diii-d-dimes-lpbf-tungsten-samples
-generated_utc: '2026-12-17T22:22:55Z'
+generated_utc: '2026-12-17T22:42:59Z'
 fidelity:
   grade: D
   reason: the exposure, heat fluxes and density are stated (S1); the sample geometry is not, so this is a DiMES-size
@@ -102,4 +102,4 @@ files:
   step: diii-d-dimes-lpbf-tungsten-samples.step
   stl: diii-d-dimes-lpbf-tungsten-samples.stl
   render: render.png
-section_suggestion: a full-size half disk
+section_suggestion: a full-size half disk, boss trimmed to 11 mm overall

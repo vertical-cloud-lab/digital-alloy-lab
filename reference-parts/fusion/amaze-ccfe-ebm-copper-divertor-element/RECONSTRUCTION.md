@@ -57,4 +57,4 @@ Box block with a through-bore for the brazed feed tube, read from S1's text and 
 
 ## Printing it on FT-1
 
-50 x 30 x 20 mm is too tall for T3's 11 mm builds; print the top 11 mm half (armor face down) at full size, which keeps the 4 mm ligament over the bore, or the whole block at 0.55x.
+50 x 30 x 20 mm is too tall for T3's 11 mm builds; print the top 11 mm half (armor face down) at full size, which keeps the 5 mm ligament over the bore, or the whole block at 0.55x.

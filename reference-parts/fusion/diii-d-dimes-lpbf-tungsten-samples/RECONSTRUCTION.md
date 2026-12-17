@@ -50,8 +50,8 @@ A flat disk of DiMES-head size with a chamfered edge and a boss with a mounting 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.749 (up axis z, height 12.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.435 (up axis z, height 12.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size half disk
+- Full-size section that fits: a full-size half disk, boss trimmed to 11 mm overall
 
 ## Printing it on FT-1
 
-About 48 mm across, just over the 47 mm usable width of FT-1's T3 bed: it fits at 0.92x, or print a full-size half disk. Useful only as a fit check until the real sample geometry is known.
+About 48 mm across and 12 mm tall with its boss, just over the 47 mm usable width and 11 mm height of FT-1's T3 bed: it fits at 0.92x, or print a full-size half disk with the boss trimmed by 1 mm. Useful only as a fit check until the real sample geometry is known.

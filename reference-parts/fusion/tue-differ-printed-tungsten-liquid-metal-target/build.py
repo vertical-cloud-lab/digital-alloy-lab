@@ -67,10 +67,12 @@ part = Part(
     method="Square W body on a stepped base; vertical slots cut as tapered profiles from a wide cavity at the bottom to a "
            "0.1 mm channel at the top, plus narrower cross slots that make the branches. The 0.1 mm channels are drawn at "
            "their stated width.",
-    print_note="The whole target fits FT-1's D40 plate at full size only if the 20 mm height is cut to 15 mm; the T3 plate "
-               "takes the top 11 mm. The 0.1 mm channels are below FT-1's resolution (they need a ~25 um process): print "
-               "it to test the 2-4 mm cavities and the taper, not the capillary gaps.",
-    section_suggestion="the top 11 mm (the tapering slots and capillary surface) at full size on T3",
+    print_note="27.5 x 27.5 x 20 mm. Above the base the slots split the body into fins and posts, so a slice of the top "
+               "would come off the plate as loose posts. Instead print an 11 mm slab through the middle, base included, "
+               "laid on its cut face on the T3 plate: every layer then holds the whole slot profile, from the 2-4 mm "
+               "cavities to the 0.1 mm gap, so one print shows how narrow a slot FT-1 keeps open. The 0.1 mm gaps "
+               "themselves are below FT-1's resolution (they need a ~25 um process).",
+    section_suggestion="an 11 mm slab through the middle, base included, laid on its cut face on T3",
     role="Printed tungsten capillary structure that holds liquid lithium or tin as a self-replenishing divertor surface.",
     view=(1, -1, 0.9),
 )
