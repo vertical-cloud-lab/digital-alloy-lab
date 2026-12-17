@@ -381,8 +381,8 @@
    "limits": "the BOM's Raycus RFL-C1000 with every load at its maximum (35.7 of 40 A); not a 1.5 kW laser (42.8 of 40 A)",
    "cost": {
     "material": [
-     737.1030708661417,
-     1320.2658530183726,
+     740.6130708661417,
+     1322.0208530183727,
      2313.943727034121
     ],
     "hours": [
@@ -406,19 +406,19 @@
      250
     ],
     "total": [
-     1559.2094667322833,
-     4325.176270406824,
+     1563.8514417322833,
+     4327.4972579068235,
      9092.672956955379
     ],
     "lines": [
      {
       "item": "brk_2p50",
-      "note": "2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate",
+      "note": "2-pole 50 A breaker to match panel 1PA, whose make is not known: Eaton BR250 ($33.85 Elliott) to Square D QOB250 ($91.54 list), up to a high-interrupting version (the $300 top is an estimate, as for 60 A). Digi-Key's API was over its daily quota on 2026-12-17, so these come from the sellers' pages",
       "qty": 1,
       "unit": "each",
-      "low": 30.34,
+      "low": 33.85,
       "high": 300.0,
-      "src": "br240 qob240 dk estimate"
+      "src": "br250 qob250 estimate"
      },
      {
       "item": "thhn8",
@@ -1897,6 +1897,14 @@
    "https://elliottelectric.com/P/Item/ETN/BR240",
    "Eaton BR240 2-pole 40 A: $30.34"
   ],
+  "br250": [
+   "https://elliottelectric.com/P/Item/ETN/BR250",
+   "Eaton BR250 2-pole 50 A 120/240 V 10 kA: $33.85 each"
+  ],
+  "qob250": [
+   "https://www.se.com/us/en/product/QOB250/",
+   "Square D QOB250 2-pole 50 A 120/240 V 10 kA: $91.54 list"
+  ],
   "qob240h": [
    "https://www.crescentelectric.com/product/193763/qob240h-miniature-circuit-breaker-40-amp-2-pole-120240v",
    "Square D QOB240H: $274.65"
@@ -2039,11 +2047,11 @@
    "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"
   ],
   "brk_2p50": [
-   30.34,
+   33.85,
    300.0,
    "each",
-   "br240 qob240 dk estimate",
-   "2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate"
+   "br250 qob250 estimate",
+   "2-pole 50 A breaker to match panel 1PA, whose make is not known: Eaton BR250 ($33.85 Elliott) to Square D QOB250 ($91.54 list), up to a high-interrupting version (the $300 top is an estimate, as for 60 A). Digi-Key's API was over its daily quota on 2026-12-17, so these come from the sellers' pages"
   ],
   "brk_2p60": [
    60.0,

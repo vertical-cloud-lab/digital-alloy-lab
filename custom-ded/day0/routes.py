@@ -321,6 +321,8 @@ SOURCES: dict[str, tuple[str, str]] = {
               "$175, electrical inspection $75, plan review 65 % of the building permit fee"),
     "qob240": ("https://www.se.com/us/en/product/QOB240/", "Square D QOB240 2-pole 40 A bolt-on: $91.54 list"),
     "br240": ("https://elliottelectric.com/P/Item/ETN/BR240", "Eaton BR240 2-pole 40 A: $30.34"),
+    "br250": ("https://elliottelectric.com/P/Item/ETN/BR250", "Eaton BR250 2-pole 50 A 120/240 V 10 kA: $33.85 each"),
+    "qob250": ("https://www.se.com/us/en/product/QOB250/", "Square D QOB250 2-pole 50 A 120/240 V 10 kA: $91.54 list"),
     "qob240h": ("https://www.crescentelectric.com/product/193763/qob240h-miniature-circuit-breaker-40-amp-2-pole-120240v",
                 "Square D QOB240H: $274.65"),
     "thhn8": ("https://www.elliottelectric.com/P/Item/COP/THHN8RDPCS/", "#8 THHN copper: $0.73/ft"),
@@ -407,10 +409,10 @@ SOURCES: dict[str, tuple[str, str]] = {
 PRICES: dict[str, tuple[float, float, str, str, str]] = {
     "brk_2p40": (30.34, 274.65, "each", "br240 qob240 qob240h dk", "2-pole 40 A breaker to match panel 1PA, whose make "
                  "is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"),
-    "brk_2p50": (30.34, 300.0, "each", "br240 qob240 dk estimate", "2-pole 50 A breaker to match panel 1PA: the same "
-                 "families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at "
-                 "Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP "
-                 "429) on 2026-12-17, so this is an estimate"),
+    "brk_2p50": (33.85, 300.0, "each", "br250 qob250 estimate", "2-pole 50 A breaker to match panel 1PA, whose make "
+                 "is not known: Eaton BR250 ($33.85 Elliott) to Square D QOB250 ($91.54 list), up to a high-interrupting "
+                 "version (the $300 top is an estimate, as for 60 A). Digi-Key's API was over its daily quota on "
+                 "2026-12-17, so these come from the sellers' pages"),
     "brk_2p60": (60.0, 300.0, "each", "nedes23 dk estimate", "2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; "
                  "NEDES's material $185; the range is an estimate, up to a high-interrupting version)"),
     "thhn8": (0.61, 0.85, "ft", "nedes23 thhn8", "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)"),

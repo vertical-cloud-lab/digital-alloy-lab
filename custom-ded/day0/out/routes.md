@@ -23,7 +23,7 @@ Cost = (material x (1 + markup) + labor + design + permit) x (1 + contingency), 
 |---|---|---|---|---|---|---|
 | (b'') | $484 | 6.4 | $642 | $136 | $125 | $590 / $1,678 / $3,248 |
 | (b') | $1,308 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,308 / $9,059 |
-| (b'50) | $1,320 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,325 / $9,093 |
+| (b'50) | $1,322 | 15.7 | $1,575 | $543 | $125 | $1,564 / $4,327 / $9,093 |
 | (b'60) | $1,862 | 16.4 | $1,643 | $543 | $125 | $2,014 / $5,119 / $9,820 |
 | (c'1) | $125 | 2.5 | $250 | $136 | $0 | $161 / $609 / $1,180 |
 | (c'2) | $3,347 | 11.7 | $1,174 | $1,289 | $125 | $3,736 / $7,403 / $11,795 |
@@ -51,7 +51,7 @@ Line items, at the expected run lengths (the low total takes the low prices at t
 | (b') | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
 | (b') | design, at $135.68/h | 0-8 h | $0 | $1,085 | `cub estimate` |
 | (b') | permit and inspection | 1 | $0 | $250 | `provo estimate` |
-| (b'50) | 2-pole 50 A breaker to match panel 1PA: the same families as the 40 and 60 A ones (Eaton BR240 $30.34-40.25; Square D QOB240 and QOB260 $91.54 each at Digi-Key), up to a high-interrupting version. Digi-Key's API refused reads of the 50 A ones (HTTP 429) on 2026-12-17, so this is an estimate | 1 each | $30 | $300 | `br240 qob240 dk estimate` |
+| (b'50) | 2-pole 50 A breaker to match panel 1PA, whose make is not known: Eaton BR250 ($33.85 Elliott) to Square D QOB250 ($91.54 list), up to a high-interrupting version (the $300 top is an estimate, as for 60 A). Digi-Key's API was over its daily quota on 2026-12-17, so these come from the sellers' pages | 1 each | $34 | $300 | `br250 qob250 estimate` |
 | (b'50) | #8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %) | 270.7 ft | $165 | $230 | `nedes23 thhn8` |
 | (b'50) | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 90.2 ft | $35 | $52 | `thhn10 nedes23` |
 | (b'50) | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 90.2 ft | $98 | $168 | `emt34 nedes23` |
@@ -247,6 +247,8 @@ With any of them the DED can't build while the atomizer melts. The campaign twin
 | `provo` | https://www.utah.gov/pmn/files/1357219.pdf | Provo City consolidated fee schedule in a 2025-12-02 council packet (pp. 42-44): commercial electrical $175, electrical inspection $75, plan review 65 % of the building permit fee |
 | `qob240` | https://www.se.com/us/en/product/QOB240/ | Square D QOB240 2-pole 40 A bolt-on: $91.54 list |
 | `br240` | https://elliottelectric.com/P/Item/ETN/BR240 | Eaton BR240 2-pole 40 A: $30.34 |
+| `br250` | https://elliottelectric.com/P/Item/ETN/BR250 | Eaton BR250 2-pole 50 A 120/240 V 10 kA: $33.85 each |
+| `qob250` | https://www.se.com/us/en/product/QOB250/ | Square D QOB250 2-pole 50 A 120/240 V 10 kA: $91.54 list |
 | `qob240h` | https://www.crescentelectric.com/product/193763/qob240h-miniature-circuit-breaker-40-amp-2-pole-120240v | Square D QOB240H: $274.65 |
 | `thhn8` | https://www.elliottelectric.com/P/Item/COP/THHN8RDPCS/ | #8 THHN copper: $0.73/ft |
 | `thhn10` | https://www.elliottelectric.com/P/Item/COP/THHN10STGN500/ | #10 THHN copper: $0.39/ft |
