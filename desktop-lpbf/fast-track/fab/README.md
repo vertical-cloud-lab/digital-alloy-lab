@@ -91,6 +91,14 @@ the Xometry test). The set is 79 pieces in 138 mill setups and 425 operations. E
 redrawn (the pieces above, and those that merges had changed since they were last drawn), MK-09g, MK-15d, MK-19b and
 MK-21a get their first, and the contact sheet is redrawn.
 
+**MK-31, the S2 dump stand (issue 495), makes 80 pieces.** The model's MK-31 (`lo_parts.dump_stand()`) had no fab
+entry. It now has one and a drawing ([`drawings/MK-31.pdf`](drawings/MK-31.pdf)): one piece from Speedy's 3-1/2 in.
+round bar (p-2472, 2 in., $18.86 on bom-full B0557), the plate left at the bar's Ø88.9 (the model's Ø100), three Ø12 ×
+22 legs and an Ø10 M6 boss, 28 tall, in two setups on the DM-1. The M6 × 30 flat head (B0330) sits in a Ø14 × 2.5
+recess under the plate, so it reaches 5.0 mm into the dump's 6.5 mm deep M6; flush, it would reach 2 mm (model). Its
+CAM isn't written yet (`cam.py` needs FreeCAD), so `hours.py` counts its setups, CAM and deburr (3.5 h) but no mill
+time (estimate: 25-40 min), and the contact sheet isn't redrawn.
+
 ![The 79 drawing sheets (#363)](img/drawings-contact.png)
 
 ## FT-1T3 (2026-12-09): the T3 bed, the Ø100 window stack and the X-LSM150B
@@ -182,12 +190,12 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
 | State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** | Cumulative (the machine), low / expected / high h, round 3 -> **now** | Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |
 |---|---|---|---|---|---|
 | S1 | 10 -> 11 | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 19.3 / 45.8 / 62.8 -> **20.9 / 49.3 / 67.8** | 27-35 / 32-44 -> **29-38 / 35-47** | - |
-| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.9 / 27.7 / 43.2** | 34.8 / 74.9 / 107.8 -> **35.8 / 77.0 / 111.0** | 46-59 / 56-75 -> **48-61 / 58-78** | - |
-| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **71.7 / 138.2 / 209.6** | 86-111 / 105-145 -> **95-127 / 116-170** | - |
-| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **87.8 / 171.9 / 256.9** | 107-137 / 129-177 -> **116-155 / 141-203** | - |
-| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **132.4 / 262.2 / 396.4** | - -> **175-234 / 213-308** | $350-1,250 |
-| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **120.4 / 234.8 / 348.3** | 132-173 / 161-228 -> **160-214 / 195-283** | - |
-| every piece | 47 -> 79 | | 99.3 / 199.8 / 295.9 -> **164.9 / 325.2 / 487.9** | | |
+| S2 | 8 -> 8 | 15.5 / 29.1 / 45.1 -> **16.6 / 31.3 / 48.3** | 34.8 / 74.9 / 107.8 -> **37.5 / 80.6 / 116.0** | 46-59 / 56-75 -> **50-64 / 60-82** | - |
+| FT-0 | 14 -> 15 | 31.1 / 58.1 / 94.6 -> **36.0 / 61.2 / 98.7** | 65.9 / 133.1 / 202.4 -> **73.4 / 141.8 / 214.7** | 86-111 / 105-145 -> **97-130 / 119-174** | - |
+| FT-1 | 9 -> 10 | 15.4 / 32.9 / 46.5 -> **16.1 / 33.7 / 47.2** | 81.2 / 165.9 / 248.9 -> **89.5 / 175.5 / 262.0** | 107-137 / 129-177 -> **118-158 / 144-207** | - |
+| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.5 / 90.3 / 139.6** | - -> **134.1 / 265.8 / 401.5** | - -> **177-237 / 216-312** | $350-1,250 |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.5 / 62.9 / 91.5** | 99.3 / 199.8 / 295.9 -> **122.1 / 238.4 / 353.4** | 132-173 / 161-228 -> **162-216 / 198-286** | - |
+| every piece | 47 -> 80 | | 99.3 / 199.8 / 295.9 -> **166.6 / 328.7 / 493.0** | | |
 <!-- /T3_STATES -->
 
 The pieces added or changed since round 3:
@@ -246,6 +254,7 @@ The pieces added or changed since round 3:
 | MK-29c | Ø25 heater plate (Ø24.8 x 24, one heater on the axis) | FT-1T3 | lathe + CNC mill | 3 / 2 | 0.2 / 0.4 | 2.7 | **6.9** | 10.2 | new |
 | MK-29d | Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper) | FT-1T3 | CNC mill | 1 / 0 | 0.4 / 0.5 | 1.5 | **2.3** | 3.2 | new |
 | MK-30 | T3 overflow cup (inside 7.4 x 58 x 20.7) | FT-1T3 | CNC mill | 2 / 0 | 1.3 / 1.7 | 1.6 | **3.5** | 5.0 | new |
+| MK-31 | Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump) | S2 | CNC mill | 2 / 0 | 0.0 / 0.0 | 1.7 | **3.5** | 5.1 | new |
 | MK-19 | Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3) | FT-0 | dropped | | | | | | 4.7 |
 | MK-23 | Deck clamps on the box's panel studs (4) | S2 | dropped | | | | | | 2.3 |
 <!-- /T3_PIECES -->

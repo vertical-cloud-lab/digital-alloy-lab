@@ -3368,6 +3368,73 @@ def mk30():
     return pc
 
 
+# ====================================================================================================================
+# MK-31, the S2 dump stand (issue 495; the model's lo_parts.dump_stand(), #348). The EKSMA 990-0820 beam dump stands
+# aperture up on three legs, its banjo bolts' heads over two holes, its M6 (6.5 deep, "M6x6 deep" on EKSMA's drawing)
+# pulled down by the BOM's M6 x 30 flat head (B0330) through a boss. Flush under the plate that screw would reach 2 mm
+# into the M6 (30 - 28), so its head sits in a recess: 5 mm of thread, 1 mm short of the thread's end.
+# ====================================================================================================================
+DUMP_BAR_IN = 3.5                  # Speedy p-2472, 6061-T6511 round bar 3-1/2 in., $9.43/in. (bom-full reads.csv, Dec 16)
+DUMP_RECESS = (14.0, 2.5)          # the flat head's recess under the plate: diameter, depth
+DUMP_SCREW_L = 30.0                # B0330: Bolt Depot 6690, M6 x 30 flat head (DIN 7991: head Ø12, 90 deg)
+
+
+def mk31():
+    """the S2 dump stand (ft_model MK-31): one piece from round bar, the plate as extruded"""
+    E = M.LO.EKS
+    d_model, t, hl = E["stand"]                          # the model's Ø100 x 6 plate and 22 legs
+    mx = E["m6"][0]                                      # the dump's M6, x -25 on the banjos' line
+    H = t + hl                                           # 28: the dump's back face
+    R = DUMP_BAR_IN * 25.4 / 2                           # 44.45
+    legs = [polar(36.0, a) for a in (45.0, 165.0, 285.0)]   # as the model: between the banjos' barbs
+    rd, hd = DUMP_RECESS
+    csk_mouth = hd                                       # the countersink starts at the recess's floor
+    head_top = csk_mouth + (T.CSK["M6"] - 12.0) / 2      # a Ø12 head seats 0.5 above the countersink's mouth
+    reach = head_top + DUMP_SCREW_L - H
+    deck_top = M.levels("S2")["deck_top"]                # as ft_model places the stand (zd - 28)
+    pc = Piece("MK-31", "MK-31", "Dump stand: Ø88.9 x 6 plate on three Ø12 x 22 legs and an M6 boss (S2's beam dump)",
+               material="6061-T6511", qty=1, route="CNC mill", state="S2",
+               stock="6061 round bar 3-1/2 in. (88.9), the OD as extruded, sawn 31 long",
+               stock_pn="Speedy Metals p-2472 (6061-T6511 round bar 3-1/2 in., cut to length, 2 in.; bom-full B0557, with MK-02f's 4 in. on FT-1V)",
+               blank=blank_cyl(R, -1.5, H + 1.5),
+               pos="part (x, y) = world (x, y): the dump's axis at the origin, its M6 at x %.0f, its banjos at x %.0f "
+                   "and %.0f; part z 0 = the deck's top in S2 (world z %.1f), +z = world +z; the dump's back face at "
+                   "z %.0f" % (mx, E["barb"][0], E["barb"][1], deck_top, H))
+    pc.solid = cyl(R, 0.0, t)
+    for (x, y) in legs:
+        pc.solid = pc.solid.fuse(cyl(6.0, t - 0.01, H, x, y))
+    pc.solid = pc.solid.fuse(cyl(5.0, t - 0.01, H, mx, 0.0)).clean()
+    pc.cam_solid = pc.solid
+    pc.boss("three legs Ø12 and the M6 boss Ø10, 22 tall: Adaptive round them to the plate's top (all four tops at "
+            "z %.0f)" % H, (legs[0][0], legs[0][1], H), t, tool=2)
+    for bx in E["barb"]:
+        pc.bore("banjo bolt head clearance Ø16 through the plate (the hex 12 heads stand 2 above it)", 8.0, bx, 0.0,
+                t, 0.0, tool=2)
+    pc.bore("recess Ø%.0f x %.1f under the plate for the flat head" % (rd, hd), rd / 2, mx, 0.0, 0.0, hd, axis="+z",
+            tool=2)
+    pc.hole("B", "csk", "M6", [(mx, 0.0, csk_mouth)], axis="+z", through=True,
+            note="from below, at the recess's floor: the M6 x 30 flat head (B0330) up through the boss into the dump's "
+                 "M6, %.1f of thread in its 6.5 deep hole; snug only" % reach)
+    pc.setup("-Z", face=(2, 0.0), label="bottom up: face; the recess, the c'sink and the Ø6.6 through (peck, 4.7 D)",
+             hold="vise with V or soft jaws on the bar's OD")
+    pc.setup("+Z", face=(2, H), label="top up: face to height %.0f; Adaptive round the legs and the boss to z %.0f; "
+             "the two Ø16 holes (helix)" % (H, t),
+             hold="soft jaws on the plate's OD (its lower 5 mm), the base on parallels")
+    pc.manual.append(("saw the 2 in. piece to 31 long", 5.0))
+    pc.tol += ["height %.2f +-0.05: the dump's aperture as S2's checks place it" % H,
+               "the legs' and the boss's tops in one plane, parallel to the base within 0.05",
+               "the M6 hole at x %.1f +-0.1 from the legs' circle's center (the dump's M6 on EKSMA's drawing)" % mx]
+    pc.changes += ["new (issue 495): ft_model's MK-31 had no fab entry (bom-full gaps.md)",
+                   "plate Ø%.1f, the 3-1/2 in. bar as extruded, not the model's Ø%.0f: the legs (r 36 + 6) stay %.2f "
+                   "inside its edge, and the bar costs less than 4 in. bar" % (2 * R, d_model, R - 42.0),
+                   "the M6 x 30 flat head sits in a Ø%.0f x %.1f recess: flush under the plate it would reach %.0f mm "
+                   "into the dump's M6, here %.1f" % (rd, hd, DUMP_SCREW_L - H, reach)]
+    pc.notes += ["no CAM program yet: cam.py (FreeCAD) wasn't run for it, so hours.py counts its setups, CAM and "
+                 "deburr but not its mill time (estimate: 25-40 min, mostly the Adaptive round the legs, about "
+                 "130 cm3 of chips)"]
+    return pc
+
+
 def build_all():
     pcs = [mk01(), mk01_cube(), *mk02_box(), mk02_ring(), mk02_flange(), *mk02_holder(), mk02_drop(), *mk03(), mk04(),
            mk05(), mk06("box"), mk06("cube"), mk06("box", "t3"), mk06("box", "d25"), mk07(), *mk08_hopper(), mk08_clamp(), mk08_arm("box"), mk08_arm("cube"),
@@ -3375,7 +3442,7 @@ def build_all():
            mk10_tube("long"), mk10_tube("short"), mk10_collar("box"), mk10_collar("cube"), mk11_nozzle(),
            mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk15_ae_hold_down(), mk16(),
            mk17_buy(), mk17_bracket(), *mk18(), mk19b_block(), mk21a_block(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_adapter(),
-           *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30()]
+           *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30(), mk31()]
     return pcs
 
 

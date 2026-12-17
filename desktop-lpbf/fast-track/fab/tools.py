@@ -78,7 +78,7 @@ def feed_mm_min(t, ipt=None):
 TAP_DRILL = {"M2": 1.6, "M2.5": 2.05, "M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0}
 CLEAR = {"M2": 2.4, "M2.5": 2.9, "M3": 3.4, "M4": 4.5, "M5": 5.5, "M6": 6.6}
 CBORE = {"M2": (4.4, 2.4), "M3": (6.5, 3.4), "M4": (8.0, 4.5), "M5": (9.5, 5.5), "M6": (11.0, 6.6)}   # diameter, depth for SHCS heads
-CSK = {"M2": 4.4, "M3": 6.9, "M4": 9.2, "M5": 11.4}                                  # 90 deg countersink diameter
+CSK = {"M2": 4.4, "M3": 6.9, "M4": 9.2, "M5": 11.4, "M6": 13.0}                                  # 90 deg countersink diameter
 PITCH = {"M2": 0.4, "M2.5": 0.45, "M3": 0.5, "M4": 0.7, "M5": 0.8, "M6": 1.0}
 
 # --- time allowances, from PR 266's hours.py (desktop-lpbf/analysis/machining/hours.py) and robot-shop.md -----------
