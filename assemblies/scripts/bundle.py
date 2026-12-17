@@ -1,5 +1,6 @@
 """Pack the release assets: the mesh bundle (assembled GLBs, animated .blend scenes, the anchor STLs, scene.json with
-every component's grade) and the stills bundle (labeled exploded stills, evidence panels).
+every component's grade), the stills bundle (labeled exploded stills, full-quality in-place frames, evidence panels),
+the per-frame visibility CSVs, and the videos with their captions and chapters.
 
     python bundle.py           # reads $DAL571_OUT and $DAL571_BUNDLE, writes zips into $DAL571_OUT/release
 """
@@ -50,7 +51,8 @@ def sha(path):
 
 
 def main():
-    os.makedirs(REL, exist_ok=True)
+    shutil.rmtree(REL, ignore_errors=True)
+    os.makedirs(REL)
     mz = os.path.join(REL, "assemblies-571-mesh-bundle.zip")
     with zipfile.ZipFile(mz, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("README.txt", README)
@@ -68,7 +70,24 @@ def main():
     with zipfile.ZipFile(sz, "w", zipfile.ZIP_STORED) as z:
         for f in sorted(glob.glob(os.path.join(OUT, "stills", "*.png")) + glob.glob(os.path.join(OUT, "stills", "*-evidence.jpg"))):
             z.write(f, os.path.basename(f))
-    for f in sorted(glob.glob(os.path.join(OUT, "video", "*.mp4")) + glob.glob(os.path.join(OUT, "video", "*.srt"))):
+        for p in ORDER:
+            pid = json.load(open(os.path.join(OUT, p, "exploded", "scene.json")))["part"]
+            hero = os.path.join(OUT, p, "hero", "f0120.png")
+            if os.path.exists(hero):
+                z.write(hero, f"{pid}-in-place.png")
+    vz = os.path.join(REL, "assemblies-571-visibility-per-frame.zip")
+    with zipfile.ZipFile(vz, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in ORDER:
+            pid = json.load(open(os.path.join(OUT, p, "exploded", "scene.json")))["part"]
+            for shot in ("assembly", "tests"):
+                f = os.path.join(OUT, p, shot, "visibility.csv")
+                if os.path.exists(f):
+                    z.write(f, f"{pid}-{shot}-visibility.csv")
+            tl = os.path.join(OUT, p, "tests", "timeline.json")
+            if os.path.exists(tl):
+                z.write(tl, f"{pid}-tests-timeline.json")
+    for f in sorted(glob.glob(os.path.join(OUT, "video", "*.mp4")) + glob.glob(os.path.join(OUT, "video", "*.srt"))
+                    + glob.glob(os.path.join(OUT, "video", "*.chapters.txt"))):
         shutil.copy(f, REL)
     with open(os.path.join(REL, "SHA256SUMS"), "w") as fh:
         for f in sorted(os.listdir(REL)):

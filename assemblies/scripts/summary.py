@@ -24,10 +24,12 @@ def row(part, shot, rows, station="", f0=None, f1=None):
     if not rs:
         return None
     m = min(rs, key=lambda r: r["visible_fraction"])
+    last = max(rs, key=lambda r: r["frame"])
     return dict(part_id=IDS[part], shot=shot, station=station, frames=len(rs),
                 min_visible=round(m["visible_fraction"], 3), at_frame=int(m["frame"]),
                 mean_visible=round(sum(r["visible_fraction"] for r in rs) / len(rs), 3),
                 frames_below_0p5=sum(r["visible_fraction"] < 0.5 for r in rs),
+                last_frame_visible=round(last["visible_fraction"], 3),
                 min_in_frame=round(min(r["in_frame_fraction"] for r in rs), 3),
                 min_screen_fraction=round(min(r.get("screen_bbox_fraction", 0) for r in rs), 4))
 
@@ -54,11 +56,19 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(out[0].keys()))
         w.writeheader()
         w.writerows(out)
-    print("| Part | Shot | Station | Frames | Min visible | At frame | Mean | Frames < 0.5 |")
+    print("| Part | Shot | Frames | Min visible | At frame | Mean | Frames < 0.5 | Last frame |")
     print("|---|---|---|---|---|---|---|---|")
     for r in out:
-        print(f"| `{r['part_id']}` | {r['shot']} | {r['station'] or 'whole shot'} | {r['frames']} | "
-              f"**{r['min_visible']:.2f}** | {r['at_frame']} | {r['mean_visible']:.2f} | {r['frames_below_0p5']} |")
+        if not r["station"]:
+            print(f"| `{r['part_id']}` | {r['shot']} | {r['frames']} | **{r['min_visible']:.2f}** | {r['at_frame']} | "
+                  f"{r['mean_visible']:.2f} | {r['frames_below_0p5']} | {r['last_frame_visible']:.2f} |")
+    print()
+    print("| Part | Test station | Frames | Min visible | At frame | Mean | Frames < 0.5 | Min screen fraction |")
+    print("|---|---|---|---|---|---|---|---|")
+    for r in out:
+        if r["station"]:
+            print(f"| `{r['part_id']}` | {r['station']} | {r['frames']} | **{r['min_visible']:.2f}** | {r['at_frame']} | "
+                  f"{r['mean_visible']:.2f} | {r['frames_below_0p5']} | {r['min_screen_fraction']:.4f} |")
 
 
 def fidelity():
