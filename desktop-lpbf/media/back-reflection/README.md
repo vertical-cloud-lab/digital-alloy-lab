@@ -12,14 +12,15 @@ names the README section. Where the first study and the full trace (§10) differ
 tilted ladder plate puts up to 225 W into the core in §10.3, not the ~330 W the first study and
 `img/tilted_ladder_plate.png` show.
 
-**On YouTube:** [youtu.be/L8-5Vb9OiUE](https://youtu.be/L8-5Vb9OiUE) (unlisted, 9:23, uploaded 2026-12-17; record
+**On YouTube:** [youtu.be/0rxzestNtsI](https://youtu.be/0rxzestNtsI) (unlisted, 9:35, uploaded 2026-12-17; record
 in [`out/upload.json`](out/upload.json)). The cut itself is [`out/back-reflection.mp4`](out/back-reflection.mp4)
-(32.6 MB). Chapters are in [`chapters.txt`](chapters.txt) and captions in [`captions.en.srt`](captions.en.srt). A
+(33.1 MB). It replaces a first upload, [youtu.be/L8-5Vb9OiUE](https://youtu.be/L8-5Vb9OiUE) (9:23), which left out
+the isolator. That one is still unlisted, because deleting a video needs the channel's full-control token. Chapters are in [`chapters.txt`](chapters.txt) and captions in [`captions.en.srt`](captions.en.srt). A
 plain run's YouTube token is upload-only, so the captions go up from a session with the channel's full token, or by
 hand in YouTube Studio.
 
-0:00 Why aluminum is the problem · 1:23 Geometry is everything · 2:40 The melt pool and the keyhole · 4:01 The
-traps · 5:34 Stray light · 6:56 What we do about it · 8:44 Checklist
+0:00 Why aluminum is the problem · 1:35 Geometry is everything · 2:52 The melt pool and the keyhole · 4:13 The
+traps · 5:46 Stray light · 7:08 What we do about it · 8:56 Checklist
 
 **Checked before upload.** An independent pass checked every number on screen and in the narration against the
 README and `out/*.json`, and the draft was fixed before the upload:
@@ -31,6 +32,9 @@ README and `out/*.json`, and the draft was fixed before the upload:
 - The sign check marks the guide beam with the head level and then tilted.
 - The O-ring line gives the clamp ring's absorbed watts and the rubber's limit (the ring's temperature wasn't
   computed), and the 44 °C box air is an upper bound.
+- Added in the second upload: don't count on an isolator. None of the five makers' sheets mentions one, a
+  free-space one would cost an estimated $5,000–15,000, and with the other measures in place it isn't needed
+  (README §2, §3).
 
 ## What is simulated and what is an estimate
 
@@ -54,7 +58,8 @@ README and `out/*.json`, and the draft was fixed before the upload:
 Python 3.12 with numpy, scipy, matplotlib, pyvista, kokoro-onnx, faster-whisper, soundfile and cadquery-ocp, plus
 ffmpeg and the Inter font. Scratch files (narration, slides, clips, the MP4) go to `$BRV_SCRATCH` (default
 `/tmp/brv`). The scripts, the small outputs below, and the final cut (`out/back-reflection.mp4`, under the
-50 MB limit set for this video) are committed.
+50 MB limit set for this video) are committed. The branch's history also holds the first cut, so a squash merge
+keeps only the second.
 
 | Step | Script | Writes |
 |---|---|---|

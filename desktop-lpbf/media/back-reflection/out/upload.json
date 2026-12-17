@@ -1,31 +1,43 @@
 {
- "video_id": "L8-5Vb9OiUE",
- "url": "https://youtu.be/L8-5Vb9OiUE",
+ "video_id": "0rxzestNtsI",
+ "url": "https://youtu.be/0rxzestNtsI",
+ "version": 2,
  "channel": "BYU Vertical Cloud Lab",
  "privacy": "unlisted",
  "notify_subscribers": false,
- "uploaded_utc": "2026-12-17T00:10Z",
+ "uploaded_utc": "2026-12-17T00:23Z",
  "title": "Back reflection on a desktop LPBF printer: where the laser light comes back, and how we keep it out",
  "description_file": "description.md",
- "description_links_pinned_to": "b11e4bbf464d",
- "duration_s": 562.833,
+ "description_links_pinned_to": "501615ddee98",
+ "duration_s": 574.933,
  "mp4": {
   "path": "out/back-reflection.mp4",
-  "bytes": 32580242,
-  "sha256": "bf6c37739d9a1deb6c33dc9bc792496a31e474fdb5d344fa7d608eb2ccee4056",
+  "bytes": 33125486,
+  "sha256": "3623b86baee763e1c621b5babe3e97d885001bde000f43babf4748b664d2b6be",
   "video": "h264 1920x1080 30 fps",
   "audio": "aac 192k 48 kHz",
   "loudness_LUFS": -16.0
  },
- "captions": "captions.en.srt (174 cues; not uploaded: the run's token is upload-only)",
+ "captions": "captions.en.srt (178 cues; not uploaded: the run's token is upload-only)",
  "chapters": [
   "0:00 Why aluminum is the problem",
-  "1:23 Geometry is everything",
-  "2:40 The melt pool and the keyhole",
-  "4:01 The traps",
-  "5:34 Stray light",
-  "6:56 What we do about it",
-  "8:44 Checklist"
+  "1:35 Geometry is everything",
+  "2:52 The melt pool and the keyhole",
+  "4:13 The traps",
+  "5:46 Stray light",
+  "7:08 What we do about it",
+  "8:56 Checklist"
  ],
- "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/451#issuecomment-7787985574"
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/451#issuecomment-7787985574",
+ "superseded": [
+  {
+   "video_id": "L8-5Vb9OiUE",
+   "url": "https://youtu.be/L8-5Vb9OiUE",
+   "version": 1,
+   "uploaded_utc": "2026-12-17T00:10Z",
+   "duration_s": 562.833,
+   "mp4_sha256": "bf6c37739d9a1deb6c33dc9bc792496a31e474fdb5d344fa7d608eb2ccee4056",
+   "why": "left out the isolator, which the request listed among the parts that fail; still unlisted, and deleting it needs the channel's full-control token"
+  }
+ ]
 }

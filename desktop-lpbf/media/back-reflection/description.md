@@ -4,17 +4,17 @@ Every number in it comes from two ray-tracing studies of FT-1's beam path (issue
 
 Chapters
 0:00 Why aluminum is the problem
-1:23 Geometry is everything
-2:40 The melt pool and the keyhole
-4:01 The traps
-5:34 Stray light
-6:56 What we do about it
-8:44 Checklist
+1:35 Geometry is everything
+2:52 The melt pool and the keyhole
+4:13 The traps
+5:46 Stray light
+7:08 What we do about it
+8:56 Checklist
 
 Sources, in our public repository:
-The study, with every number in this video (README sections 1-10): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b11e4bbf464d/desktop-lpbf/analysis/optics/back-reflection/README.md
-The tracer and the scripts behind the numbers: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b11e4bbf464d/desktop-lpbf/analysis/optics/back-reflection/sim/README.md
-Script, scene list and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b11e4bbf464d/desktop-lpbf/media/back-reflection/README.md
+The study, with every number in this video (README sections 1-10): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/501615ddee98/desktop-lpbf/analysis/optics/back-reflection/README.md
+The tracer and the scripts behind the numbers: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/501615ddee98/desktop-lpbf/analysis/optics/back-reflection/sim/README.md
+Script, scene list and the code that made this video: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/501615ddee98/desktop-lpbf/media/back-reflection/README.md
 Questions and discussion: https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/451
 
 Narration: Kokoro TTS (voice af_heart). Charts and animations: matplotlib. 3D renders: PyVista, from the FT-1 CAD and the study's tracer.
