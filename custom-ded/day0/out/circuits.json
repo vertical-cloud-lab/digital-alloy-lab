@@ -1,5 +1,24 @@
 {
  "read": "2026-12-17",
+ "applicable": {
+  "plans": [
+   "I",
+   "II",
+   "III",
+   "IV"
+  ],
+  "b": [
+   "1PA-12",
+   "new"
+  ],
+  "open": [
+   "A2",
+   "A7",
+   "A9"
+  ],
+  "note": "plans I, II, III, IV (A2, A7, A9 not answered yet)",
+  "plans_text": "plans I, II, III and IV"
+ },
  "needs": [
   {
    "key": "L-A",

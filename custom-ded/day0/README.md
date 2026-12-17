@@ -46,7 +46,9 @@ below is an estimate from public contractor, wage and distributor data ([`out/ro
   (PR 294's `budget-35k/README.md`), and the request asks Facilities to price FT-1's part separately.
 
 The one-page message to Facilities is [`facilities-request.md`](facilities-request.md). Its answers go into
-`power_budget.py`'s `FACILITY` table, and rerunning the three scripts below updates every number here.
+`power_budget.py`'s `FACILITY` table, and rerunning the scripts below updates every number here. Setting
+`circuit_1pa35_live` (A2), `twistlock_free` (A7) and `circuit_1pa12_free` (A9) to `True` or `False` makes
+`circuits.py` name the plan that applies and drop the others from the request's table.
 
 ## What is here
 

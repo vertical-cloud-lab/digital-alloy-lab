@@ -1807,10 +1807,22 @@
    "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). The LPBF (PR 294) plans its laser's 208/240 V 15 A two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both machines' circuits",
    "question": "A2"
   },
+  "circuit_1pa35_live": {
+   "value": null,
+   "status": "unknown",
+   "source": "whether 1PA-3,5 was pulled to the blank-covered box C3 beside the heat exchanger and is live, and free for FT-1's laser (True/False); with twistlock_free it picks the plan in custom-ded/day0/circuits.py",
+   "question": "A2"
+  },
   "twistlock_amps": {
    "value": 30,
    "status": "photo",
    "source": "a Hubbell 30 A twist-lock under a plate engraved '120/208V 3\u00d8 5W' in the sink backsplash (byu-vcl PR 441's read of the PI's videos of 2026-12-16); not on sheet E1.0; its panel, breaker and use are not known",
+   "question": "A7"
+  },
+  "twistlock_free": {
+   "value": null,
+   "status": "unknown",
+   "source": "whether the twist-lock's circuit is free and may be dedicated to the DED (True/False); it isn't on sheet E1.0, so what it was installed for isn't known. With circuit_1pa35_live it picks the plan in custom-ded/day0/circuits.py",
    "question": "A7"
   },
   "xfmr_kva": {

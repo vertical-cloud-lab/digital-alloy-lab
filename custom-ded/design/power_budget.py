@@ -140,9 +140,16 @@ FACILITY = {
                                "two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU "
                                "CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both "
                                "machines' circuits", question="A2"),
+    "circuit_1pa35_live": dict(value=None, status="unknown", source="whether 1PA-3,5 was pulled to the blank-covered "
+                               "box C3 beside the heat exchanger and is live, and free for FT-1's laser (True/False); "
+                               "with twistlock_free it picks the plan in custom-ded/day0/circuits.py", question="A2"),
     "twistlock_amps": dict(value=30, status="photo", source="a Hubbell 30 A twist-lock under a plate engraved "
                            "'120/208V 3Ø 5W' in the sink backsplash (" + PH + "); not on " + E10 + "; its panel, "
                            "breaker and use are not known", question="A7"),
+    "twistlock_free": dict(value=None, status="unknown", source="whether the twist-lock's circuit is free and may be "
+                           "dedicated to the DED (True/False); it isn't on " + E10 + ", so what it was installed for "
+                           "isn't known. With circuit_1pa35_live it picks the plan in custom-ded/day0/circuits.py",
+                           question="A7"),
     "xfmr_kva": dict(value=45, status="photo", source="nameplate: Federal Pacific T48LH40-45, 45 kVA, 480 V delta to "
                      "400Y/231 V, 4.30 % impedance, 455 lb (" + PH + "). " + E10 + " drew 30 kVA", question="B2"),
     "xfmr_secondary_volts": dict(value=400, status="photo", source="nameplate: 400Y/231 V; taps from 433 to 504 V on "

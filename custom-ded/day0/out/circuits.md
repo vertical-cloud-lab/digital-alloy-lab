@@ -2,6 +2,8 @@
 
 For [issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/512), 2026-12-17. Two machines want circuits in CB 154: the aluminum LPBF (FT-1, PR 294) and the copper DED (CuDED-1). BYU Facilities visited the room on the morning of 2026-12-17; what they found isn't recorded here yet. Asking for both machines at once lets Facilities do the work in one visit. **Costs are estimates from public data, priced with [`routes.py`](../routes.py)'s model, not quotes.** Facilities' work sits outside FT-1's $35,000 hardware cap (PR 294's `budget-35k/README.md`).
 
+**Which plan applies now:** plans I, II, III, IV (A2, A7, A9 not answered yet). Set `circuit_1pa35_live` (A2), `twistlock_free` (A7) and `circuit_1pa12_free` (A9) in `power_budget.py`'s `FACILITY` to `True` or `False` as Facilities answers, then rerun; the plans that no longer apply drop out of the request's table.
+
 ## 1. What each machine needs
 
 | Key | Machine | What | Circuit | Source |

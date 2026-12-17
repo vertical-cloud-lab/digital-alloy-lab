@@ -193,6 +193,26 @@ PLANS = [
                  ("D-1", "new 208 V 40 A two-pole, route (b')", "b'")],
          alt="the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000"),
 ]
+PLAN_ANSWERS = {"I": (True, True), "II": (True, False), "III": (False, True), "IV": (False, False)}
+
+
+def applicable() -> dict:
+    """The plans still possible, from FACILITY's circuit_1pa35_live (A2) and twistlock_free (A7), and where the rest
+    of FT-1 goes, from circuit_1pa12_free (A9). None means not answered yet."""
+    live, free, p12 = (PB.FACILITY[k]["value"] for k in ("circuit_1pa35_live", "twistlock_free", "circuit_1pa12_free"))
+    plans = [p for p, (a2, a7) in PLAN_ANSWERS.items()
+             if (live is None or bool(live) == a2) and (free is None or bool(free) == a7)]
+    b = ["1PA-12", "new"] if p12 is None else (["1PA-12"] if p12 else ["new"])
+    open_q = [q for q, v in (("A2", live), ("A7", free), ("A9", p12)) if v is None]
+    if len(plans) == 1 and len(b) == 1:
+        note = f"plan {plans[0]}, with the rest of FT-1 on {'1PA-12' if b == ['1PA-12'] else 'a new circuit'}"
+    else:
+        note = (f"plan{'s' if len(plans) > 1 else ''} {', '.join(plans)} "
+                f"({', '.join(open_q)} not answered yet)" if open_q else f"plans {', '.join(plans)}")
+    plans_text = ("plan " + plans[0]) if len(plans) == 1 else ("plans " + ", ".join(plans[:-1]) + " and " + plans[-1])
+    return dict(plans=plans, b=b, open=open_q, note=note, plans_text=plans_text)
+
+
 DED_LINE = {"b''": lambda: PB.line_currents(SCEN["b3ph"], JPT, "strict"),
             "b'": lambda: PB.line_currents(SCEN["b40"], JPT, "strict"),
             "b'60": lambda: PB.line_currents(SCEN["b40"], JPT, "strict"),
@@ -280,6 +300,10 @@ def write_md(rows: list[dict]) -> str:
          "machines at once lets Facilities do the work in one visit. **Costs are estimates from public data, priced "
          "with [`routes.py`](../routes.py)'s model, not quotes.** Facilities' work sits outside FT-1's $35,000 hardware "
          "cap (PR 294's `budget-35k/README.md`).", ""]
+    ap = applicable()
+    L += [f"**Which plan applies now:** {ap['note']}. Set `circuit_1pa35_live` (A2), `twistlock_free` (A7) and "
+          "`circuit_1pa12_free` (A9) in `power_budget.py`'s `FACILITY` to `True` or `False` as Facilities answers, "
+          "then rerun; the plans that no longer apply drop out of the request's table.", ""]
     L += ["## 1. What each machine needs", "", "| Key | Machine | What | Circuit | Source |", "|---|---|---|---|---|"]
     for n in NEEDS:
         L.append(f"| {n['key']} | {n['machine']} | {n['what']} | {n['circuit']} | {n['src']} |")
@@ -388,8 +412,10 @@ def write_md(rows: list[dict]) -> str:
 def request_table(rows: list[dict]) -> str:
     L = ["| If Facilities finds | FT-1's laser | FT-1's chiller | The DED | New spaces in 1PA | Both, one visit, "
          "estimate (expected) |", "|---|---|---|---|---|---|"]
+    ap = applicable()
+    verb = "applies" if len(ap["plans"]) == 1 else "apply"
     for r in rows:
-        if r["b"] != "1PA-12":
+        if r["b"] != "1PA-12" or r["plan"] not in ap["plans"]:
             continue
         a = {n: sup for n, sup, _ in r["assign"]}
         t = r["together"]
@@ -398,7 +424,9 @@ def request_table(rows: list[dict]) -> str:
                  f"{RT.money_range(t[0], t[2])} ({money(t[1])}; {money(new_b['together'][1])}) |")
     L.append("")
     L.append("In brackets: with the rest of FT-1 on a new 120 V circuit too, if 1PA-12 isn't free. Estimates from "
-             "public data (`circuits.py`), not quotes; Facilities' own figures replace them.")
+             "public data (`circuits.py`), not quotes; Facilities' own figures replace them."
+             + ("" if len(ap["plans"]) == 4 else f" Only {ap['plans_text']} still {verb} (`FACILITY`); the others "
+                                                 "are left out."))
     return "\n".join(L)
 
 
@@ -414,11 +442,12 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     rows = plan_rows()
     (OUT / "circuits.md").write_text(write_md(rows))
-    js = dict(read=READ, needs=NEEDS, existing=EXISTING, kva_at_most=kva_at_most(),
+    js = dict(read=READ, applicable=applicable(), needs=NEEDS, existing=EXISTING, kva_at_most=kva_at_most(),
               plans=[{k: v for k, v in r.items()} for r in rows], heat=HEAT, heat_ded_chiller=HEAT_DED_CHILLER)
     (OUT / "circuits.json").write_text(json.dumps(js, indent=1, default=str))
     if "<!-- allocation-table:start -->" in REQUEST.read_text():
         replace_block(REQUEST, "allocation-table", request_table(rows))
+    print("applies now:", applicable()["note"])
     for r in rows:
         t = r["together"]
         print(f"plan {r['plan']:3s} B on {r['b']:6s} spaces {r['spaces']}  together {money(t[1]):>7s} "
