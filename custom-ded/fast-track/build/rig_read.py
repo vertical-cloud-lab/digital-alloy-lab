@@ -35,6 +35,7 @@ BLOCK_PATTERNS = [
     r"just a moment\.\.\.", r"attention required", r"unusual traffic", r"access denied",
     r"slide to verify", r"please slide", r"security check", r"checking your browser",
     r"failed to verify your browser", r"request blocked", r"bot detection",
+    r"access has been restricted", r"detected something unusual",
 ]
 STOCK_RE = re.compile(
     r"([^.\n]{0,80}\b(in stock|out of stock|backorder(ed)?|ships? (in|within|today|tomorrow|from)|"

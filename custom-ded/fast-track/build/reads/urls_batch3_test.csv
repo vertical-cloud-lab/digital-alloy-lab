@@ -1,0 +1,4 @@
+read_id,line,component,kind,url
+R3-B06,M-LINKIT,"igus 1500-050-075-0 (series 15 e-chain, sold per 1 m; Digi-Key 4903-1500-050-075-0-ND)",vendor,https://www.digikey.com/en/products/result?keywords=1500-050-075-0
+R3-C00,E-DIYBOX,"McMaster-Carr (house) 6527K374 (ASTM A513 Type 1, 1-1/2 x 1-1/2 x 0.12 in. wall, 12 ft)",vendor,https://www.mcmaster.com/6527K374/
+R3-C04,E-DIYBOX,"(steel service center) 1/4 in. A36 hot-rolled plate, cut to size",vendor,https://www.zoro.com/zoro-select-hot-rolled-sheet-mild-steel-36-hp250-24x36/i/G613344628/

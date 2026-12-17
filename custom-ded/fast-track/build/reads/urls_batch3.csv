@@ -1,0 +1,51 @@
+read_id,line,component,kind,url
+R3-B13s,X-CONTROLS,Saginaw Control & Engineering SCE-24P24,vendor,https://www.automationdirect.com/pn/SCE-24P24
+R3-C47,X-CONS-POWDER,SaiShu Technology (Guangzhou) spherical 316L powder for 3D printing (size cut to confirm: ,vendor,https://www.made-in-china.com/products-search/hot-china-products/316L_Powder.html
+R3-D23,FW-NEW208,"Eaton BR240 (type BR plug-in, 40 A 2-pole 120/240 V, 10 kA)",vendor,https://www.elliottelectric.com/P/Item/ETN/BR240/
+R3-D24,FW-NEW208,"Eaton DG222URB (general duty, 60 A, 240 V, 2-pole, non-fusible, NEMA 3R)",vendor,https://www.elliottelectric.com/P/Item/CHD/DG222URB/
+R3-D25,FW-NEW208,"Hubbell Wiring Device-Kellems HBL9367 (6-50R, 50 A 250 V, 2-pole 3-wire)",vendor,https://www.kellyhayes.com/hbl9367-250-v-50-a-6-50r-2-pole-3-wire-black-reinforced-thermoplastic-polyester-grounding-single-straight-blade-power-receptacle.html
+R3-D26,FW-NEW208,"Southwire THHN 8 STR, by the foot (Elliott THHN8RDPCS red; same in black and green)",vendor,https://www.elliottelectric.com/P/Item/COP/THHN8RDPCS/
+R3-D27,FW-NEW208,(EMT stock) + Bridgeport EMT34 (3/4 in. EMT); fittings Bridgeport 231DC2 set-screw connect,vendor,https://www.elliottelectric.com/P/Keyword/List/3%2F4%20EMT
+R3-D32,FW-EXHAUST,"Oneida Air Systems DPP240605 (6 in. x 5 ft spiral pipe, 24 ga galvanized)",vendor,https://www.oneida-air.com/6-inch-5-foot-dust-collection-spiral-pipe
+R3-D33,FW-EXHAUST,Oneida Air Systems DGA060000 (6 in. aluminum blast gate),vendor,https://www.oneida-air.com/6-inch-aluminum-dust-collection-blast-gate
+R3-D34,FW-EXHAUST,"Nordfab 3255-0600 (Quick-Fit in-line spark trap, 6 in., galvanized, 22 ga)",vendor,https://catalog.jamiesonequipment.com/Asset/Nordfab_In-line_Spark_Trap%20JEC.pdf
+R3-D35,FW-EXHAUST,"Atmosphere BDD-6 (6 in. round backdraft damper, galvanized steel)",vendor,https://www.supplyhouse.com/Atmosphere-BDD-6-6-Round-Backdraft-Damper-Galvanized-Steel
+R3-D37,AP-FIELDEVAL,UL Solutions Field Evaluation service (quote only),vendor,https://www.ul.com/services/field-evaluations
+R3-D00,H-MIGP,Miller Electric 907964 (Millermatic 255 Auto-Line),vendor,https://store.cyberweld.com/products/millermatic-255-auto-line-mig-welder-907964
+R3-D01,H-MIGP,"Miller Electric 907734 (Millermatic 255, 208-240 V)",vendor,https://store.cyberweld.com/products/millermatic-255-mig-welder-907734
+R3-D02,H-MIGP,Miller Electric 907728 (Multimatic 255),vendor,https://store.cyberweld.com/products/miller-multimatic-255-multiprocess-welder-907728
+R3-D03,H-MIGP,Lincoln Electric K5378-1 (POWER MIG 262P),vendor,https://store.cyberweld.com/products/lincoln-power-mig-262p-pulsed-mig-welder-k5378-1
+R3-D04,H-MIGP,ESAB 0558012702 (Rebel EMP 235ic),vendor,https://store.cyberweld.com/products/esab-rebel-emp-235ic-multiprocess-welder-0558012702
+R3-D05,H-MIGP,Everlast CLN-263PI-240 (Cyclone 263Pi),vendor,https://everlastgenerators.com/cyclone-263pi
+R3-D06,D-MIG,"Tregaskiss (Bernard/Tregaskiss, ITW) MA15D01GA0EM (MA1 350 A, medium 180-degree neck, 6 ft",vendor,https://www.autumnsupply.com/P/223755/Tregaskiss350AmpMA1045AirCooledAutomaticMIGGun-6CableMillerStyleConnector
+R3-D08,E-BOOTH,"Black Stallion (Revco) 64-5186 (Saf-Vu orange vinyl screen, QuickFrame 3/4 in. steel tube)",vendor,https://store.cyberweld.com/products/black-stallion-welding-screen-6x6-orange-vinyl-64-5186
+R3-D09,E-BOOTH,Ace Industries 73-201-HEPA,vendor,https://store.cyberweld.com/products/ace-welding-fume-extractor-73-201-hepa
+R3-D10,E-BOOTH,"CK Worldwide TS300 (Clip-On Trailing Shield, medium)",vendor,https://weld-ready.com/products/ck-worldwide-clip-on-trailing-shield
+R3-D11,S-ARC,"Miller Electric 296765 (Digital Elite ClearLight 4x, black)",vendor,https://store.cyberweld.com/products/miller-black-digital-elite-clearlight-4x-welding-helmet-296765
+R3-D12,S-ARC,Lincoln Electric K3106 (Traditional split leather-sleeved jacket; K3106-M/-L/-XL/-2XL/-3XL,vendor,https://store.cyberweld.com/products/lincoln-traditional-split-leather-sleeved-welding-jacket-k3106
+R3-D13,S-ARC,Lincoln Electric K3806 (DynaMIG HD; K3806-M/-L/-XL; 2XL $34.99),vendor,https://store.cyberweld.com/products/lincoln-dynamig-hd-professional-mig-welding-gloves-k3806
+R3-D18,S-ARC,Uline H-10677,vendor,https://www.uline.com/Product/Detail/H-10677
+R3-D17,S-ARC,"Fuji Electric SC-E2G-24VDC (IEC contactor 40 A, 3 NO, 24 VDC coil)",vendor,https://www.automationdirect.com/adc/shopping/catalog/motor_controls/iec_magnetic_contactors/iec_contactors/sc-e2g-24vdc
+R3-D19,X-CONS-WIRE,"AMPCO METAL AMPCO-TRODE 46, 71046045 (.045 in. x 30 lb 12 in. spool, AWS A5.7 ERCuNiAl); L",vendor,https://www.lindedirect.com/store/product-detail/ampco-trode-ercunial-(46)-wire-0.045-amp4604530/unbamp4604530
+R3-D20,X-CONS-WIRE,"Arcos Industries Arcos 813, S813-X-S2-1B (.035 in. x 2 lb 4 in. spool, ERCuNi); Airgas AH2",vendor,https://www.airgas.com/product/Welding-Products/Filler-Metal/MIG-Wire-%28GMAW-%26-SAW%29/MIG-Wire---Nickel-Alloy/p/AH2S813XS2
+R3-D22,X-CONS-WIRE,"Speedy Metals 1/2 in. x 6 in. A-36 hot-rolled steel flat, 12 in. length (product p-4093)",vendor,https://www.speedymetals.com/p-4093-12-x-6-a-36-1020-hot-rolled-steel.aspx
+R3-D29,FW-ATOMPANEL,"Square D (Schneider Electric) DTU362 (double throw, non-fusible, 60 A, 600 VAC, 3-pole, NE",vendor,https://blackhawksupply.com/products/schneider-electric-dtu362-switch-not-fusible-dt-n1-600v-60a-3p
+R3-D30,FW-ATOMPANEL,"Eaton DH361FGK (heavy duty, 30 A, 600 V, 3-pole, fusible, NEMA 1)",vendor,https://www.elliottelectric.com/P/Item/CHD/DH361FGK/
+LX3-01,H-IR800AC,LabX search: fiber laser,labx_search,https://www.labx.com/search?sw=fiber+laser
+LX3-02,H-IR800AC,LabX search: JPT laser,labx_search,https://www.labx.com/search?sw=JPT+laser
+LX3-03,D-CNCOAX,LabX search: laser cladding,labx_search,https://www.labx.com/search?sw=laser+cladding
+LX3-04,D-CNCOAX,LabX search: Precitec,labx_search,https://www.labx.com/search?sw=Precitec
+LX3-05,F-POW2CN,LabX search: thermal spray powder feeder,labx_search,https://www.labx.com/search?sw=thermal+spray+powder+feeder
+LX3-06,S-LASER,LabX search: thermopile,labx_search,https://www.labx.com/search?sw=thermopile
+LX3-07,S-LASER,LabX search: Ophir,labx_search,https://www.labx.com/search?sw=Ophir
+LX3-08,S-LASER,LabX search: laser safety glasses,labx_search,https://www.labx.com/search?sw=laser+safety+glasses
+LX3-09,X-GAS,LabX search: Alicat,labx_search,https://www.labx.com/search?sw=Alicat
+LX3-10,X-GAS,LabX search: trace oxygen analyzer,labx_search,https://www.labx.com/search?sw=trace+oxygen+analyzer
+LX3-11,M-LINKIT,LabX search: linear actuator,labx_search,https://www.labx.com/search?sw=linear+actuator
+LX3-12,X-POWDER,LabX search: flammable storage cabinet,labx_search,https://www.labx.com/search?sw=flammable+storage+cabinet
+LX3-13,H-MIGP,LabX search: Miller welder,labx_search,https://www.labx.com/search?sw=Miller+welder
+LX3-14,H-MIGP,LabX search: Lincoln welder,labx_search,https://www.labx.com/search?sw=Lincoln+welder
+LX3-15,E-BOOTH,LabX search: welding screen,labx_search,https://www.labx.com/search?sw=welding+screen
+LX3-16,C-RAD,LabX search: water recirculator,labx_search,https://www.labx.com/search?sw=water+recirculator
+LX3-17,X-CONTROLS,LabX search: industrial PC,labx_search,https://www.labx.com/search?sw=industrial+PC
+LX3-18,P-HEAT400,LabX search: hot plate 450,labx_search,https://www.labx.com/search?sw=hot+plate+450

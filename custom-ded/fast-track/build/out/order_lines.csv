@@ -1,0 +1,22 @@
+line,goals,item,model_low,model_expected,model_high,model_lead_weeks,parts_pick_usd,parts_cond_usd,labor_hours,labor_usd_low,labor_usd_high,route_usd,line_total_usd,n_counted,n_rig,n_rig_new,n_runner,n_study,n_estimate,usd_rig,usd_runner,usd_study,usd_estimate,lead_weeks_max
+H-IR800AC,3,"IR fiber laser 800 W CW, air-cooled, new Chinese (JPT YDFLC-800-L-A class), no chiller",2500,4120,5000,3,1536.0,0,0,0,0,0,1536.0,1,1,0,0,0,0,1536.0,0.0,0.0,0.0,4.0
+F-POW2CN,3,"2 Chinese single-hopper disc feeders (0.5-1 L hoppers, Ar carrier, 0-10 V speed input)",6500,6500,12000,4,6500.0,0,0,0,0,0,6500.0,1,1,0,0,0,0,6500.0,0.0,0.0,0.0,6.0
+D-CNCOAX,3,"Chinese coaxial powder cladding head with optics (QBH, collimator, focus lens, window drawer, 4-jet nozzle)",3000,5000,15000,5,4398.1,1000.0,0,0,0,0,5398.1,6,2,0,0,0,4,3708.1,0.0,0.0,1690.0,6.0
+M-LINKIT,"1, 3","Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller",1500,2500,5000,3,2470.11,0,0,0,0,0,2470.11,7,3,0,1,1,2,341.79,223.83,104.49,1800.0,4.0
+E-DIYBOX,3,"DIY Class 1 steel box with argon flow purge (beam enclosed, window, HEPA vent)",3750,6500,11000,3,4586.66,0,0,0,0,0,4586.66,17,0,0,12,3,2,0.0,1713.86,2247.8,625.0,5.0
+C-RAD,3,Closed-loop torch cooler with air radiator (no compressor),449,600,1130,1,1142.9,0,0,0,0,0,1142.9,2,1,1,0,0,0,1142.9,0.0,0.0,0.0,1.0
+S-LASER,3,"Laser Class 1 kit: interlock chain, key, lit sign, OD 7+ eyewear, camera window, back-reflection photodiode, beam dump, thermal switches, O2 monitor; LSO SOP",6678,10946,15214,2,12763.42,0,0,0,0,0,12763.42,34,18,0,14,2,0,9546.19,2751.16,466.07,0.0,4.0
+P-HEAT400,3,"400 C heater plate (cartridge heaters, steel plate, PID, insulation)",400,1320,2060,2,650.75,0,0,0,0,0,650.75,7,3,0,3,1,0,106.33,204.82,339.6,0.0,1.0
+X-CONTROLS,"1, 3","PC, I/O and wiring between motion, source, feeder and interlocks",500,1200,2500,1,1850.99,0,0,0,0,0,1850.99,10,5,0,4,1,0,1099.0,452.0,299.99,0.0,1.0
+X-GAS,"1, 3","Argon regulators, flowmeters, manifold and hoses",300,700,1500,1,4730.61,791.0,0,0,0,0,5521.61,11,3,0,8,0,0,1464.64,4056.97,0.0,0.0,8.0
+X-CONS-POWDER,3,"Consumables to the first wall, powder routes (5-10 kg gas-atomized Cu-alloy or Cu powder, argon, substrates)",800,1500,3000,2,1235.89,0,0,0,0,0,1235.89,6,1,0,2,1,2,270.08,600.81,125.0,240.0,6.0
+X-POWDER,3,"Powder handling set (powder-fed only): PAPR, grounding and bonding, sealed storage, combustible-dust vacuum and Class D extinguisher if the room's can't be shared",3500,6555,24610,2,4229.72,4038.78,0,0,0,0,8268.5,10,0,0,8,2,0,0.0,4963.6,3304.9,0.0,2.0
+FW-NEW208,"1, 3","New 208 V 40 A two-pole circuit (32 A continuous, 6.7 kW) with lockable disconnect",2000,4000,8000,8,516.79,0,12.0,1080,1800,0,1956.79,6,0,0,6,0,0,0.0,516.79,0.0,0.0,1.0
+FW-EXHAUST,"1, 3",Exhaust connection: chamber vent and fume exhaust ducted to the building exhaust,3000,6000,12000,4,870.19,0,12.0,1080,1800,0,2310.19,5,0,0,5,0,0,0.0,870.19,0.0,0.0,1.0
+AP-FIELDEVAL,"1, 3",Field evaluation of a lab-built AM machine (IFC 2024 section 319 / UL 2011),2500,6000,20000,3,0.0,0,0,0,0,0,6000.0,1,0,0,0,0,0,0.0,0.0,0.0,0.0,3.0
+H-MIGP,1,"Pulsed MIG, 200-250 A class, single-phase 208/240 V",1649,4391,5134,1,4391.0,0,0,0,0,0,4391.0,1,0,0,1,0,0,0.0,4391.0,0.0,0.0,1.0
+D-MIG,1,"Machine MIG torch, straight neck, with its mount (pulsed MIG)",300,700,1500,1,1210.45,0,0,0,0,0,1210.45,2,0,0,1,0,1,0.0,1110.45,0.0,100.0,4.0
+E-BOOTH,1,Welding-curtain booth + fume arm with HEPA + local shielding (arc only),3220,5700,12600,2,2602.08,0,0,0,0,0,2602.08,3,0,0,3,0,0,0.0,2602.08,0.0,0.0,1.0
+S-ARC,1,"Arc basics: helmets, FR gear, arc interlock, O2 monitor with argon cut-off, cylinder restraints, P100 masks",2834,4884,6934,2,1540.38,134.0,0,0,0,0,1674.38,8,0,0,6,2,0,0.0,1205.27,469.11,0.0,7.0
+X-CONS-WIRE,1,"Consumables to the first wall, wire routes (Cu-alloy wire spools, argon, substrates)",300,800,1500,1,1339.02,0,0,0,0,0,1339.02,4,0,0,3,1,0,0.0,1274.94,64.08,0.0,2.0
+FW-ATOMPANEL,route,the atomizer-panel route (circuit.md),,,,,0,0,0,0,0,1726.87,0.0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,
