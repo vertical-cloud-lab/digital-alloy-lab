@@ -1,0 +1,2 @@
+date_received,received_by,vendor,order_ref,carrier,tracking,parts_csv_id,vendor_part_number,description,qty_ordered,qty_received,condition,damage_noted_on_receipt,photos,stored_at,return_by,measured_on_arrival,told_orderer,notes
+2026-12-21,(example) receiving lead,Uline,(card order),UPS,(tracking),S13,H-9542 (3M 6502QL),"Half-facepiece respirator, medium",2,2,ok,n/a,2026-12-21_uline_S13_1.jpg,CB 154 bin S13,,no,no,(example row: delete when the first real box is logged)
