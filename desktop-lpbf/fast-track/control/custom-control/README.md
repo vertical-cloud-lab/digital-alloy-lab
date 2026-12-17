@@ -122,6 +122,18 @@ It also costs things a commercial machine doesn't:
 - every new strategy needs a review and a dry run;
 - closed-loop software raises the export-control question in control README §12 (ECCN 2B910).
 
+**JCZ and EZCAD, and Aconity.**
+- **JCZ's marking boards** (BJJCZ, run by EZCAD) have a TTL gate and no analog power output. So per-vector power
+  (C3) would need JCZ's DLC-3DP, the one card the process Pareto found built for powder beds, with four analog outputs
+  ([`pareto/process`](../../../pareto/process/README.md)).
+- **EZCAD itself** is Windows marking software. It knows nothing of recoating, gas or back reflection, so a JCZ card
+  would still sit under `ftctl`, behind a new driver: about 37-40 h (estimate,
+  [`pareto/controls`](../../../pareto/controls/README.md)). The open galvoplotter library already drives EZCAD2-class
+  boards from Python ([desktop LPBF README](../../../README.md)).
+- **Aconity's machines** are the open commercial option. Its API changes part parameters for the next layer, and
+  Ewald 2019's in-situ alloying ran on an AconityMINI. Like the other open-parameter machines, it costs far more than
+  the cap (estimate).
+
 ## 2. Risks, and the safeguards a commercial controller gives that FT-1 must replace
 
 | # | Risk | Can it hurt a person on FT-1? | What `ftctl` does today | What's missing |
