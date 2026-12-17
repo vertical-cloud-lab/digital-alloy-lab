@@ -3366,7 +3366,7 @@
    ],
    "mass_kg": 0.024,
    "grade": "B",
-   "source": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table)",
+   "source": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table: dk max 8.50, k max 5.00 at https://www.fasteners.eu/standards/ISO/4762/, read 2026-12-17 08:29Z)",
    "note": "",
    "bbox_mm": [
     [
@@ -5216,7 +5216,7 @@
    ],
    "mass_kg": 0.008,
    "grade": "B",
-   "source": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table); 8 mm long: 3 mm shelf and 5 mm into the MFC's 6 mm tapped hole",
+   "source": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table: dk max 5.50, k max 3.00 at https://www.fasteners.eu/standards/ISO/4762/, read 2026-12-17 08:29Z); 8 mm long: 3 mm shelf and 5 mm into the MFC's 6 mm tapped hole",
    "note": "",
    "bbox_mm": [
     [

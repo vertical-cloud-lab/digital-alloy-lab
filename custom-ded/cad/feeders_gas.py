@@ -54,9 +54,11 @@ SRC_FG = {
            "0J1746/tic-stepper-motor-controller-models.zip, " + R,
     "pololu2267": "Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, "
                   "https://www.pololu.com/product/2267, " + R,
-    "iso4762": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table)",
-    "iso4762_m3": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table); 8 mm long: 3 mm shelf "
-                  "and 5 mm into the MFC's 6 mm tapped hole",
+    "iso4762": "ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table: dk max 8.50, k max 5.00 at "
+               "https://www.fasteners.eu/standards/ISO/4762/, " + R + " 08:29Z)",
+    "iso4762_m3": "ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table: dk max 5.50, k max 3.00 "
+                  "at https://www.fasteners.eu/standards/ISO/4762/, " + R + " 08:29Z); 8 mm long: 3 mm shelf and 5 mm "
+                  "into the MFC's 6 mm tapped hole",
     "raycham_pgf": "class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, "
                    "10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, " + R + ", its stack scaled "
                    "from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha "
