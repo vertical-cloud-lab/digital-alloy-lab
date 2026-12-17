@@ -27,7 +27,22 @@ from edison_client import EdisonClient, JobNames
 
 sys.path.insert(0, str(next(p / "scripts" for p in Path(__file__).resolve().parents
                             if (p / "scripts" / "edison_redact.py").is_file())))
-from edison_redact import scrub  # noqa: E402
+from edison_redact import EMAIL_MARK, scrub as _scrub  # noqa: E402
+
+# edison_redact leaves an address alone when text runs straight on from its domain ("...@kit.edu4.2.2 Laser"),
+# which PDF extraction produces at section breaks; catch that case here too.
+_GLUED_EMAIL = re.compile(r"(?<![\w.%+-])[A-Za-z0-9][\w.%+-]*@(?:[A-Za-z0-9-]+\.)+[a-z]{2,24}(?=\d)")
+
+
+def scrub(x):
+    x = _scrub(x)
+    if isinstance(x, str):
+        return _GLUED_EMAIL.sub(EMAIL_MARK, x)
+    if isinstance(x, list):
+        return [scrub(v) for v in x]
+    if isinstance(x, dict):
+        return {k: scrub(v) for k, v in x.items()}
+    return x
 
 HERE = Path(__file__).resolve().parent
 DONE = {"success", "fail", "failed", "cancelled", "error"}
