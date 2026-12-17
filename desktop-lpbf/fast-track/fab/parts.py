@@ -1065,8 +1065,8 @@ def mk06(which, bed="d40"):
                material="304 seamless tube 1/2 x 0.035 in.", qty=1, route="cut-off saw + lathe + CNC mill",
                state=("FT-0" if which == "box" else "FT-1V") if bed == "d40" else "FT-1T3",
                stock="seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut %.0f long" % (ln + 4),
-               stock_pn="McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is "
-                        "the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+               stock_pn="McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in. wall, 1 ft; read "
+                        "2026-12-17, supply/README.md 6)",
                blank=blank_cyl(P["rod_od"] / 2, -2.0, ln + 2.0),
                pos="part z 0 = rod bottom end; z %.1f = top end in the plate socket" % ln)
     ro, ri = P["rod_od"] / 2, P["rod_od"] / 2 - P["rod_wall"]
@@ -1761,7 +1761,7 @@ def mk22_adapter():
                material="6061-T6511", qty=1, route="CNC mill + saw slit", state="S1",
                stock="6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a "
                      "2-1/2 or 3 in. bar no longer covers it)",
-               stock_pn="6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+               stock_pn="McMaster 8975K571 (6061-T6511 3-1/2 in. cube; read 2026-12-17, supply/README.md 6)",
                blank=blank_box(-44.45, 44.45, -44.45, 44.45, -2.0, ze + 2.0),
                pos="part z 0 = the input plate's top face (world z %.1f in S1 to FT-1, %.1f in FT-1V), +z = world +z; "
                    "the bore's axis on the plate's Ø48.7 port at world (%.1f, %.1f); part +x = world -x, +y = world -y"
@@ -1844,7 +1844,8 @@ def mk10_tube(which):
         hr = W3["window"][1] + 2.5                                      # the box ring's height (ft_model)
         ln = (L["lens_bot"] - 10.0) - (L["roof_out"] + hr + 6.0)
         ro, ri = mm(3.75) / 2, mm(3.75) / 2 - mm(0.125)                 # 95.25 x 3.18 wall: ID 88.9
-        stock = "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)"
+        stock = ("6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (McMaster has no "
+                 "3-3/4 x 1/8 in. 6061 tube)")
         o_cl = 20.0
     else:
         ln = beam_tube_len(L)
@@ -1858,7 +1859,9 @@ def mk10_tube(which):
                % ("long (box)" if box_ else "short (cube)", 2 * ro, ln),
                material="6061-T6 tube %s" % ("3-3/4 x 0.125 in." if box_ else "2-3/8 x 0.125 in."), qty=1,
                route="saw + lathe + CNC mill + slitting saw", state="S2" if box_ else "FT-1V",
-               stock=stock, stock_pn="6061 round tube (PN not read)", blank=blank_cyl(ro, -2.0, ln + 2.0),
+               stock=stock, stock_pn=("McMaster 9056K51 (6061-T6511 round tube 4 in. OD x 1/4 in. wall, 1/2 ft; read "
+                                      "2026-12-17, supply/README.md 6)" if box_ else "6061 round tube (PN not read)"),
+               blank=blank_cyl(ro, -2.0, ln + 2.0),
                pos="part z 0 = bottom end on the window flange's spigot; the halves slide off along %s" % split)
     turned = ring(ro, ri, 0, ln)
     if box_:                                        # ft_model d82410f: a counterbore over the flange's Ø91 spigot
@@ -1934,7 +1937,8 @@ def mk10_collar(which="box"):
     pc = Piece("MK-10c" if box_ else "MK-10d", "MK-10",
                "Lens collar with the tube's upper spigot Ø%.0f (%s)" % (2 * sp_r, "box" if box_ else "cube"),
                material="6061-T651", qty=1, route="CNC mill", state="S2" if box_ else "FT-1V",
-               stock="1-3/4 in. 6061 plate (44.45), 140 x 140", stock_pn="1-3/4 in. 6061-T651 plate (PN not read)",
+               stock="1-3/4 in. 6061 plate (44.45), 140 x 140",
+               stock_pn="McMaster 89155K974 (6061-T651 plate 1-3/4 x 6 x 6 in.; read 2026-12-17, supply/README.md 6)",
                blank=blank_box(-70, 70, -70, 70, -3.7, 40.75),
                pos="part (x, y) = from the lens axis; part z 0 = the floor's underside (world z %.1f); the spigot "
                    "hangs 3 below at (%.0f, %.0f)" % (lb - 10.0, tx, ty))
@@ -2241,8 +2245,9 @@ def mk15_clamp():
     z_rod = 16.0                                     # ft_model: the rod bore from 16 up; the rod's end at rod_end_z
     pc = Piece("MK-15c", "MK-15", "Rod-end block: rod clamp, lead pocket, AE face", material="6061-T6511", qty=1,
                route="CNC mill + saw slit", state="FT-1",
-               stock="6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
-               stock_pn="6061 bar 1-3/4 x 2-3/4 in. (PN not read)", blank=blank_box(-34.9, 34.9, -22.2, 22.2, -1.5, 41.5),
+               stock="6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (McMaster has no 1-3/4 x 2-3/4 in. bar)",
+               stock_pn="McMaster 9008K51 (6061-T6511 bar 1-3/4 x 1-3/4 in., 1/2 ft; read 2026-12-17, supply/README.md 6)",
+               blank=blank_box(-34.9, 34.9, -22.2, 22.2, -1.5, 41.5),
                pos="part z 0 = underside on the X-VSR20A platform; the rod on the z axis")
     pc.solid = box(-32, 32, -20, 20, 0, bh)
     pc.bore("rod bore 12.95", THROAT / 2, 0, 0, bh, z_rod, tool=3)
@@ -2395,7 +2400,10 @@ def _tilted_port(pid, mk, name, qty, angles, blk_fn, stations_fn, boss_d, flange
     bar = mm(bar_in)
     pc = Piece(pid, mk, name, material="6061-T6511, black anodized", qty=qty, route="lathe + sine plate on the mill",
                state="FT-0", seal=True, stock="6061 round bar %g in. (%.1f), 50 long each" % (bar_in, bar),
-               stock_pn="6061 round bar %g in. (PN not read)" % bar_in, blank=blank_cyl(bar / 2, -16.0, s_end + 12.0),
+               stock_pn=("McMaster %s (6061-T6511 rod %g in., 1/2 ft; read 2026-12-17, supply/README.md 6)"
+                         % ({2.0: "8974K71", 2.5: "8974K77"}[bar_in], bar_in) if bar_in in (2.0, 2.5)
+                         else "6061 round bar %g in. (PN not read)" % bar_in),
+               blank=blank_cyl(bar / 2, -16.0, s_end + 12.0),
                pos="part z 0 = the face on the enclosure (the boss's axis through its center, tilted %.1f deg)" % a0)
     pc.solid = blk_fn(a0)[0]
     L = s_end + 28.0

@@ -548,14 +548,14 @@ them on McMaster's 6061 bar and plate pages, which list cut lengths.
 
 | stock | part number | pieces | first needed | read today |
 |---|---|---|---|---|
-| 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | 6061 bar 3-1/2 x 3-1/2 in. (PN not read) | MK-22b | S1 | not read (no part number chosen) |
-| 6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9) | 6061 round tube (PN not read) | MK-10a | S2 | not read (no part number chosen) |
-| 1-3/4 in. 6061 plate (44.45), 140 x 140 | 1-3/4 in. 6061-T651 plate (PN not read) | MK-10c | S2 | not read (no part number chosen) |
+| 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | McMaster 8975K571 (6061-T6511 3-1/2 in. cube; read 2026-12-17, supply/ | MK-22b | S1 | 8975K571: $82.33 each; 'Delivers Friday' |
+| 6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 | McMaster 9056K51 (6061-T6511 round tube 4 in. OD x 1/4 in. wall, 1/2 f | MK-10a | S2 | 9056K51: $50.12 for 1/2 ft (McMaster's table; delivery not shown) |
+| 1-3/4 in. 6061 plate (44.45), 140 x 140 | McMaster 89155K974 (6061-T651 plate 1-3/4 x 6 x 6 in.; read 2026-12-17 | MK-10c | S2 | 89155K974: $75.04 (McMaster's table; its 6 x 12 in. size, 89155K194, $131.09, 'Delivers Friday') |
 | McMaster 8489K75 Macor rod, 5/16 in. x 6 in. (parts.csv H4) | McMaster 8489K75 | MK-03s | FT-0 | 8489K75 (Macor): $68.59 each; 'Delivers tomorrow' |
-| seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubi | MK-06a | FT-0 | 89895K623: length choice (1, 3 or 6 ft) before price and delivery show; not clicked |
-| 6061 round bar 2 in. (50.8), 50 long each | 6061 round bar 2 in. (PN not read) | MK-19b | FT-0 | not read (no part number chosen) |
-| 6061 round bar 2.5 in. (63.5), 50 long each | 6061 round bar 2.5 in. (PN not read) | MK-21a | FT-0 | not read (no part number chosen) |
-| 6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long | 6061 bar 1-3/4 x 2-3/4 in. (PN not read) | MK-15c | FT-1 | not read (no part number chosen) |
+| seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in.  | MK-06a | FT-0 | 89895K744: $11.88 for 1 ft (McMaster's table; delivery not shown) |
+| 6061 round bar 2 in. (50.8), 50 long each | McMaster 8974K71 (6061-T6511 rod 2 in., 1/2 ft; read 2026-12-17, suppl | MK-19b | FT-0 | 8974K71: $28.13 for 1/2 ft (McMaster's table; delivery not shown) |
+| 6061 round bar 2.5 in. (63.5), 50 long each | McMaster 8974K77 (6061-T6511 rod 2.5 in., 1/2 ft; read 2026-12-17, sup | MK-21a | FT-0 | 8974K77: $46.75 for 1/2 ft (McMaster's table; delivery not shown) |
+| 6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (McMaster has no 1-3/4 x  | McMaster 9008K51 (6061-T6511 bar 1-3/4 x 1-3/4 in., 1/2 ft; read 2026- | MK-15c | FT-1 | 9008K51: $31.68 for 1/2 ft (McMaster's table; delivery not shown) |
 
 ## 7. Gauges for the shop's checks
 

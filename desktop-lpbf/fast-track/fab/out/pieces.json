@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15 20:17 UTC",
+ "made": "2026-12-17 05:06 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -15428,7 +15428,7 @@
    "route": "cut-off saw + lathe + CNC mill",
    "state": "FT-0",
    "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long",
-   "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+   "stock_pn": "McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in. wall, 1 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 6.35,
@@ -15569,7 +15569,7 @@
    "route": "cut-off saw + lathe + CNC mill",
    "state": "FT-1V",
    "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 102 long",
-   "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+   "stock_pn": "McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in. wall, 1 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 6.35,
@@ -15710,7 +15710,7 @@
    "route": "cut-off saw + lathe + CNC mill",
    "state": "FT-1T3",
    "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long",
-   "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+   "stock_pn": "McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in. wall, 1 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 6.35,
@@ -15854,7 +15854,7 @@
    "route": "cut-off saw + lathe + CNC mill",
    "state": "FT-1T3",
    "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long",
-   "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
+   "stock_pn": "McMaster 89895K744 (seamless 304, 1/2 in. +/-0.005 in. OD x 0.035 in. wall, 1 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 6.35,
@@ -18822,8 +18822,8 @@
    "qty": 1,
    "route": "saw + lathe + CNC mill + slitting saw",
    "state": "S2",
-   "stock": "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)",
-   "stock_pn": "6061 round tube (PN not read)",
+   "stock": "6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 (McMaster has no 3-3/4 x 1/8 in. 6061 tube)",
+   "stock_pn": "McMaster 9056K51 (6061-T6511 round tube 4 in. OD x 1/4 in. wall, 1/2 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 47.625,
@@ -19257,7 +19257,7 @@
    "route": "CNC mill",
    "state": "S2",
    "stock": "1-3/4 in. 6061 plate (44.45), 140 x 140",
-   "stock_pn": "1-3/4 in. 6061-T651 plate (PN not read)",
+   "stock_pn": "McMaster 89155K974 (6061-T651 plate 1-3/4 x 6 x 6 in.; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "box",
     "box": [
@@ -19482,7 +19482,7 @@
    "route": "CNC mill",
    "state": "FT-1V",
    "stock": "1-3/4 in. 6061 plate (44.45), 140 x 140",
-   "stock_pn": "1-3/4 in. 6061-T651 plate (PN not read)",
+   "stock_pn": "McMaster 89155K974 (6061-T651 plate 1-3/4 x 6 x 6 in.; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "box",
     "box": [
@@ -21380,8 +21380,8 @@
    "qty": 1,
    "route": "CNC mill + saw slit",
    "state": "FT-1",
-   "stock": "6061 bar 1-3/4 x 2-3/4 in. (44.45 x 69.85) sawn 43 long",
-   "stock_pn": "6061 bar 1-3/4 x 2-3/4 in. (PN not read)",
+   "stock": "6061 bar 1-3/4 x 1-3/4 in. (44.45 square) sawn 70 long (McMaster has no 1-3/4 x 2-3/4 in. bar)",
+   "stock_pn": "McMaster 9008K51 (6061-T6511 bar 1-3/4 x 1-3/4 in., 1/2 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "box",
     "box": [
@@ -22388,7 +22388,7 @@
    "route": "lathe + sine plate on the mill",
    "state": "FT-0",
    "stock": "6061 round bar 2 in. (50.8), 50 long each",
-   "stock_pn": "6061 round bar 2 in. (PN not read)",
+   "stock_pn": "McMaster 8974K71 (6061-T6511 rod 2 in., 1/2 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 25.4,
@@ -22452,7 +22452,7 @@
    "route": "lathe + sine plate on the mill",
    "state": "FT-0",
    "stock": "6061 round bar 2.5 in. (63.5), 50 long each",
-   "stock_pn": "6061 round bar 2.5 in. (PN not read)",
+   "stock_pn": "McMaster 8974K77 (6061-T6511 rod 2.5 in., 1/2 ft; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "cyl",
     "r": 31.75,
@@ -22929,7 +22929,7 @@
    "route": "CNC mill + saw slit",
    "state": "S1",
    "stock": "6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 mm flange (a 2-1/2 or 3 in. bar no longer covers it)",
-   "stock_pn": "6061 bar 3-1/2 x 3-1/2 in. (PN not read)",
+   "stock_pn": "McMaster 8975K571 (6061-T6511 3-1/2 in. cube; read 2026-12-17, supply/README.md 6)",
    "blank": {
     "type": "box",
     "box": [

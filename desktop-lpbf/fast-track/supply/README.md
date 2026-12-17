@@ -164,7 +164,8 @@ stand, $1,228.45, "Delivers Monday via freight" (source: McMaster, read 2026-12-
 The order list (`shop/order-now.md` §6) buys the stock for the pieces the shop keeps for January. When the video was
 made, 15 of its 20 rows had no part number (video beat 1.0087). Since the Dec 17 re-quote, Xometry and SendCutSend cut
 most of those pieces, so the table has 8 rows. These are the part numbers for all 8, from McMaster's pages (read
-2026-12-17T04:04-04:48Z; the cube and the 1-3/4 in. plate on their own product pages, the rest from McMaster's tables):
+2026-12-17T04:04-04:48Z; the cube on its own product page, the rest from McMaster's tables, with the plate's 6 × 12 in.
+size, 89155K194, opened to see that it ships: $131.09, "Delivers Friday"):
 
 | piece | stock (fab/parts.py) | McMaster part | buy | price (source) | PR 473's BOM line it replaces |
 |---|---|---|---|---|---|
@@ -187,7 +188,7 @@ All 8 come to $394.52 (model: the sum of the table). Notes:
 - **MK-06a:** the rod runs through MK-07's two AS568-112 rod seals. Measure the tube's OD on arrival: below 12.65 mm the
   seals' squeeze drops (estimate). If it does, use McMaster's tight-tolerance tube 9925N46 (its tolerance wasn't read)
   or 9773T18 (1/8 hard, ±0.003 in., $29.44 a foot; source).
-- **MK-21a:** 1/2 ft covers the two light-port blocks. If MK-29a (the Ø25 set's sleeve, FT-1) is made in the shop
+- **MK-21a:** 1/2 ft covers the two light-port blocks. If MK-29a (the Ø25 set's sleeve, FT-1T3) is made in the shop
   too, buy 1 ft ($68.57; source), as the BOM counts it.
 - The part numbers are written into `fab/parts.py` (`stock_pn`), so the shop's drawings, `fab/out/hours.csv` and the
   order list's §6 carry them.
