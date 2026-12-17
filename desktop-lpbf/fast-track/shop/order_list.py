@@ -20,6 +20,8 @@ ordered by this script or by the run that wrote it; ME Orders and approvals are 
 Writes order-now.md (next to this script) and out/order-now.csv; with --json, also /tmp/order-rows.json for checking.
 out/live-reads-2026-12-16.csv is the input: the reads, curated by hand. out/live-reads-2026-12-17.csv re-reads the
 critical-path rows that could be read without the Pi, and its lines replace the Dec 16 ones.
+out/live-reads-2026-12-17-pi.csv re-reads, through the lab Pi, the rows that blocked the runner (OCO's laser, the eBay
+one-offs, Global Industrial's bench, Dell's PC; McMaster refused the Pi), and its lines replace both.
 Standard library only.
 """
 from __future__ import annotations
@@ -89,7 +91,7 @@ ONE_OFFS = ["L1", "L3", "L4", "L5b", "G5"]
 FLAGGED_BY_STERLING = ["MON1", "L9", "S19", "G1b", "L8b", "M1d", "M2", "S17"]
 # Order now: Sterling's list (follow-up, 2026-12-16 21:53 UTC), then what today's reads added
 NOW = {
-    "L1": "used one-off (OCO has 1)", "L3": "used one-off ('LAST ONE')", "L4": "used one-off",
+    "L1": "used one-off (OCO has 1)", "L3": "used one-off (a single unit)", "L4": "used one-off",
     "L5b": "used one-off", "G5": "used one-off ('LAST ITEM AVAILABLE')",
     "MON1": "out of stock: Digi-Key 0 (90 due Dec 28), Adafruit out", "L9": "out of stock at EKSMA",
     "S19": "flagged on Dec 12; the agent is in stock today (the sold-out item was the dustpan)",
@@ -144,7 +146,7 @@ VIA_WHY = {
     "C1": "only if the lab has no spare: ME Orders if BYU lets the office buy a PC on the card; through BYU's computer "
           "purchasing it would be a requisition, 1-3 weeks more",
     "L1": "one in stock at OCO; the card holds it a day sooner (ME Orders can buy from OCO's own store)",
-    "L3": "eBay, 'LAST ONE'; through ME Orders eBay carries 'special purchasing requirements'",
+    "L3": "eBay, a single unit; through ME Orders eBay carries 'special purchasing requirements'",
     "L4": "eBay; as L3", "L5b": "eBay; as L3", "G5": "eBay, 'LAST ITEM AVAILABLE'; as L3",
 }
 HEAVY = {"L1": "100 lb, LTL freight", "B1": "a 72 x 36 in. maple bench, freight", "G10b": "a steel cylinder stand",
@@ -241,7 +243,8 @@ def fnum(x, d=None):
         return d
 
 
-READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv")   # Dec 17: the critical-path rows, read again
+READS = ("live-reads-2026-12-16.csv", "live-reads-2026-12-17.csv",   # Dec 17: the critical-path rows, read again
+         "live-reads-2026-12-17-pi.csv")   # Dec 17, 03:14-03:33 UTC: the rows that blocked the runner, read through the Pi
 
 
 def load_live():
@@ -790,8 +793,12 @@ def write_doc(rows, outside, live, T):
                        f"dates firm up.")
     utc = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-16"))
     t0, t1 = utc[0], utc[-1]
-    re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17"))
-    re17_ids = {x["id"] for v in live.values() for x in v if x["read_utc"].startswith("2026-12-17")}
+    is17 = lambda x: x["read_utc"].startswith("2026-12-17") and x["read_utc"] < "2026-12-17T03"   # 00:56-02:07 UTC
+    isPi = lambda x: x["read_utc"] >= "2026-12-17T03"   # the Pi re-read, 03:14-03:33 UTC
+    re17 = sorted(x["read_utc"][11:16] for v in live.values() for x in v if is17(x))
+    re17_ids = {x["id"] for v in live.values() for x in v if is17(x)}
+    rePi = sorted(x["read_utc"][11:16] for v in live.values() for x in v if isPi(x))
+    rePi_ids = sorted({x["id"] for v in live.values() for x in v if isPi(x)}, key=lambda i: (ONE_OFFS.index(i) if i in ONE_OFFS else 9, i))
     mt17 = lambda t: f"{(int(t[:2]) + 24 - 7) % 24 - 12}:{t[3:]}"   # UTC 19:00-06:59 to Mountain (pm)
     mt = lambda t: f"{int(t[:2]) - 7 - 12}:{t[3:]}"   # UTC to Mountain (pm), for 19:00-23:59 UTC
     partial = [r["id"] for r in rows if any(x["role"] == "rest" for x in r.get("lines", []))]
@@ -835,14 +842,17 @@ Mountain), through a lab Pi on BYU's network, and each read was checked by hand 
 only in part; section 9 lists them. The critical-path pages that could be read without the Pi were read again at
 {re17[0]}-{re17[-1]} UTC on Dec 17 ({mt17(re17[0])}-{mt17(re17[-1])} pm Mountain on Wed Dec 16): {len(re17)} lines of
 {len(re17_ids)} rows. No lead time read on Dec 16 changed, but C3's opto input board, read for the first time, ships in
-6-10 days (section 9).
+6-10 days (section 9). The rows that blocked the runner then were read through the lab Pi at {rePi[0]}-{rePi[-1]} UTC
+({mt17(rePi[0])}-{mt17(rePi[-1])} pm Mountain on Wed Dec 16): {len(rePi)} lines of {', '.join(rePi_ids)}. **Every first
+choice is still listed, at Dec 16's price and delivery**; McMaster refused the Pi, so its Dec 16 reads stand (section 9).
 **Nothing has been ordered. ME Orders and approvals are Sterling's.** The tables give each page's own price; the prose
 rounds anything over $1,000 to the nearest $500.
 
 - Files: [`out/order-now.csv`](out/order-now.csv) has one line per `parts.csv` row, with its route, approve-by,
   placement and in-hand dates. [`out/live-reads-2026-12-16.csv`](out/live-reads-2026-12-16.csv) has every page read,
   with the quote, price, lead time and read time, and
-  [`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv) the critical-path lines read again on Dec 17.
+  [`out/live-reads-2026-12-17.csv`](out/live-reads-2026-12-17.csv) the critical-path lines read again on Dec 17, and
+  [`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv) the one-offs, B1 and C1 read through the Pi.
   [`order_list.py`](order_list.py) writes the order CSV and this file;
   [`byu_orders.py`](byu_orders.py) holds the ordering lag.
 - The need dates come from the break schedule, [`break-plan.md`](break-plan.md).
@@ -985,11 +995,15 @@ the date the schedule first needs the part.
 
 | one-off | first choice (today) | next-best fallback (today) | after that |
 |---|---|---|---|
-| L1 laser | OCO M6860, $2,099.99, 1 in stock, LTL from El Paso | Houston YLR-200-SM-EOS (eBay 257041174571), $2,450, "LAST ONE", manufacturer-refurbished, 200 W | Laser Resale YLR-500-AC-Y11, $14,000 (air-cooled); a new IPG is 10-12 weeks. OCO's M6861 ($1,299.99) has a cut fiber |
-| L3 scan head | eBay 358291508540, $1,286.29 + $53.73, "LAST ONE", Dec 18-22 | eBay 403846449609, $1,200, free delivery "before Christmas" | eBay 178238338055, $1,571.87 + $71.49, "4 available" |
-| L4 f-theta lens | eBay 298724791756, $539.99, Dec 19-23, 30-day warranty | eBay 267580930595 (the same LINOS lens), $299.99, "LAST ONE" | Edmund #15-182 (new, M85 x 1, f = 254 mm), $856.95, "CLEARANCE 2 In Stock"; Digi-Key's new LINOS, $1,821.92, last-time buy Dec 23, due Jan 13 |
-| L5b RTC4 card | eBay 366737163447, now $340, Dec 21-29 | eBay 157071393653, RTC4 V1.1, $605.50, "More than 10 available"; check PCIe before buying | eBay 358030746607, RTC5 PCIe, $1,499.99 + $20.56, "Last one"; needs SCANLAB's XY2-100 converter (quote) |
-| G5 trace O2 analyzer | eBay 327057111430, $650 + $27.65, "LAST ITEM AVAILABLE", by Dec 26 | eBay 267812014705, Teledyne 3190, $779, "Last one", Dec 21-29 | OCO's Teledyne 316RAI20-2, $2,637.45 (execution plan, Dec 12; not re-read); a new Series 3000, $5,620 |
+| L1 laser | OCO M6860, $2,099.99, 1 in stock, LTL from El Paso | Houston YLR-200-SM-EOS (eBay 257041174571), $2,450 + freight, a single unit, manufacturer-refurbished, 200 W | Laser Resale YLR-500-AC-Y11, $14,000 (air-cooled); a new IPG is 10-12 weeks. OCO's M6861 ($1,299.99) has a cut fiber |
+| L3 scan head | eBay 358291508540, $1,286.29 + $53.73, a single unit, Dec 18-22 | eBay 403846449609, $1,200, free delivery "before Christmas" (Dec 16; eBay refused every read on Dec 17) | eBay 178238338055, $1,571.87 + $71.49, "4 available", Dec 18-21; its 15% sale ends about Sun Dec 20 |
+| L4 f-theta lens | eBay 298724791756, $539.99, Dec 19-23, 30-day warranty | eBay 267580930595 (the same LINOS lens), $299.99, "LAST ONE" (Dec 16; not readable on Dec 17) | Edmund #15-182 (new, M85 x 1, f = 254 mm), $856.95, "CLEARANCE 2 In Stock"; Digi-Key's new LINOS, $1,821.92, last-time buy Dec 23, due Jan 13 |
+| L5b RTC4 card | eBay 366737163447, now $340, Dec 21-29 | eBay 157071393653, RTC4 V1.1, $605.50, "More than 10 available"; check PCIe before buying (Dec 16; not readable on Dec 17) | eBay 358030746607, RTC5 PCIe, $1,499.99 + $20.56, "Last one"; needs SCANLAB's XY2-100 converter (quote) |
+| G5 trace O2 analyzer | eBay 327057111430, $650 + $27.65, "LAST ITEM AVAILABLE", by Dec 26 | eBay 267812014705, Teledyne 3190, $779, "Last one", Dec 21-29 (Dec 16; not readable on Dec 17) | OCO's Teledyne 316RAI20-2, $2,637.45, "1 in stock" (read through the Pi on Dec 17); a new Series 3000, $5,620 |
+
+All five first choices were read again through the lab Pi at 03:14-03:22 UTC on Dec 17 (8:14-8:22 pm Mountain on Dec 16)
+and are still listed at Dec 16's prices and delivery dates. None has sold, so no fallback moves up. L3's listing no
+longer says "LAST ONE", but it shows no quantity, so it is a single unit. A cell marked "Dec 16" couldn't be read again.
 
 **What must match:**
 
@@ -1152,8 +1166,8 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
       Worldwide 6-10 days". Counted as 6-10 working days, C3 is in hand about Dec 30 - Jan 7, not Dec 22-28. No step
       moves: the cabinet wiring (Jan 5) can go ahead without the board, and S2's interlocks need it on Jan 11. C3 is
       now read in full.
-  - **Not read again.** Each was tried once from the runner, with a plain request and then a browser, and none was
-    retried:
+  - **Not read again in that pass** (read through the Pi at 03:14-03:33 UTC instead; next bullet). Each was tried
+    once from the runner, with a plain request and then a browser, and none was retried:
     - OCO's laser page (L1): HTTP 429, then a "Vercel Security Checkpoint";
     - the eBay listings (L3, L4, L5b, G5): HTTP 403, then eBay's error page;
     - Global Industrial's bench (B1): HTTP 403, then an empty page;
@@ -1163,6 +1177,33 @@ The days that are both BYU workdays and carrier delivery days are Dec 17-18, Dec
       note by the buy buttons, so check it before ordering. The browser got "Access Denied".
 
     Check each used one-off on Thursday before paying: any of them can sell at any time.
+- **Read again through the lab Pi at {rePi[0]}-{rePi[-1]} UTC on Dec 17 ({mt17(rePi[0])}-{mt17(rePi[-1])} pm Mountain on Dec 16)**
+  ([`out/live-reads-2026-12-17-pi.csv`](out/live-reads-2026-12-17-pi.csv)), at Sterling's request: the rows that blocked
+  the runner. As on Dec 16: headed Chrome on the runner, its traffic through a lab Pi on BYU's network (AS6510), and
+  each page loaded over DevTools, with no typing, clicks, sign-in, cart or forms. Each line replaces its earlier one.
+  - **Unchanged:**
+    - every first choice: OCO's M6860 laser (L1), the hurrySCAN 25 (L3), the LINOS lens (L4), the RTC4 PCIe (L5b),
+      the Alpha Omega analyzer (G5), Global Industrial's bench (B1, $769.00, "Ships within 1 Business Day") and Dell's
+      PC (C1, $980.00, "Get it free by Friday, Jan 8"), all at Dec 16's prices and dates;
+    - the fallbacks that loaded: OCO's M6861 and Laser Resale's YLR-500 (L1), the Houston YLR-200 on eBay (L1),
+      Thorlabs' FTH254-1064 (L4, "In Stock Overseas"), and Digi-Key's new LINOS (L4: last-time buy Dec 23, one due
+      Jan 13; no price in the page text this time).
+  - **What changed:**
+    - L3's hurrySCAN and the Houston YLR-200 no longer say "LAST ONE". Neither shows a quantity, so each is a single
+      unit, as before.
+    - Dell's page, with its scripts, has "Add to Cart" and no "Sold Out". The "Sold Out" in the pass before came from
+      the page's text without scripts.
+    - The third hurrySCAN (eBay 178238338055) now delivers Dec 18-21, and its 15% sale ends about Sun Dec 20.
+    - G5's third fallback, OCO's Teledyne 316RAI20-2, was read for the first time since Dec 12: $2,637.45, "1 in
+      stock", unchanged.
+  - **Not readable:**
+    - McMaster answered "403 - Forbidden: Access is denied" three times in a row at 03:25 UTC, so the reader stopped
+      there and didn't retry. The Dec 16 McMaster reads stand.
+    - eBay returned its error page ("Something went wrong on our end", HTTP 403) on about half the loads. Five
+      fallbacks never loaded, after two to five tries each and one plain page fetch: eBay 403846449609 (L3),
+      267580930595 (L4), 157071393653 and 358030746607 (L5b), and the Teledyne 3190, 267812014705 (G5). Their Dec 16
+      reads stand. Each matters only if its first choice sells.
+    - Global Industrial's first load returned HTTP 403; the second, 13 minutes later, loaded.
 - **Every read was checked by hand against the page text.** That check caught four false readings:
   - Thorlabs pages carry a hidden "3-4 weeks" transfer note on every item. LG1 and LSS10N say "Available Today".
   - AutomationDirect's breaker page lists backordered busbars. The breaker itself has "122 Available".
