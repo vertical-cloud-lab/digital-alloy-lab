@@ -1,0 +1,63 @@
+digraph HAT {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, nodesep=0.22, ranksep=0.7, splines=true, newrank=true, labelloc=t, label=<<b>Pi I/O HAT, for after first coupons</b> (issue 552): a concept. Blue: the Pi's ground. Purple: crosses an isolation barrier.<br/>Yellow: the 24 V field side. Green: the isolated 4-20 mA side. Gray: bought, off the board. Red: the safety chain.>];
+  node [fontname="Helvetica", fontsize=14, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=12, color="#374151"];
+  pi [label=<<b>Raspberry Pi 5</b><br/>ftctl's I/O node<br/>(pinode.py)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  subgraph cluster_board { label=<<b>Pi I/O HAT</b>: one board on the Pi's 40-pin header, pluggable terminals on its edges>; style="rounded,bold"; color="#1d4ed8"; penwidth=2;
+  subgraph cluster_logic { label=<<b>The Pi's side</b>>; style="rounded,filled"; fillcolor="#dbeafe"; color="#93c5fd";
+  eep [label=<<b>24LC32</b>: HAT ID EEPROM<br/>(ID_SD, ID_SC)>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  wd [label=<<b>TPS3823-33</b> watchdog:<br/>no kick, the outputs' enable drops>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  tc [label=<<b>6 x MAX31856</b> on SPI1:<br/>type K, cold-junction compensation,<br/>open-thermocouple flag>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  sr [label=<<b>74HC595</b> on SPI0:<br/>the outputs' eight inputs>, shape=box, style="rounded,filled", fillcolor="#bfdbfe"];
+  }
+  subgraph cluster_bar { label=<<b>Isolation barriers</b>>; style="rounded,filled"; fillcolor="#ede9fe"; color="#a78bfa";
+  di [label=<<b>2 x ISO1228</b>: 16 isolated<br/>24 V inputs, on SPI0>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  do [label=<<b>ISO8200BQ</b>: 8 isolated high-side<br/>outputs, 0.7 A each; OUT_EN from the<br/>watchdog AND a GPIO, pulled low>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  i2c [label=<<b>ISO1540</b>: isolated I²C>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  dc [label=<<b>R1SX-0505</b>: isolated 5 V>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  rs485 [label=<<b>ADM2587E</b>: isolated RS-485<br/>with its own supply (UART)>, shape=box, style="rounded,filled", fillcolor="#ddd6fe"];
+  }
+  subgraph cluster_ai { label=<<b>Isolated 4-20 mA side</b>>; style="rounded,filled"; fillcolor="#dcfce7"; color="#4ade80";
+  adc [label=<<b>2 x ADS1115</b>, 16-bit: 8 inputs across<br/>249 Ω shunts, PTC and TVS on each>, shape=box, style="rounded,filled", fillcolor="#bbf7d0"];
+  }
+  subgraph cluster_24 { label=<<b>24 V field side</b>>; style="rounded,filled"; fillcolor="#fef3c7"; color="#fbbf24";
+  in24 [label=<24 V in: fuse, reverse diode,<br/>TVS; the outputs' supply>, shape=box, style="rounded,filled", fillcolor="#fde68a"];
+  }
+  }
+  subgraph cluster_off { label=<<b>Bought, off the board</b>>; style="dashed"; color="#6b7280";
+  st [label=<<b>Status contacts</b>, the opto board's ten: SAFETY_OK<br/>(the G9SE's aux output); the laser's READY,<br/>PS_ACTIVE, EMISSION; LIMIT_OK; ROOM_O2_OK; WATER_OK;<br/>LID_CLOSED; K1_ON; SIGN_LIT; and LOOP_FLOW_OK>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  rel [label=<<b>The PLC-RSC relays</b> (they stay) and the<br/>24 V valves: ARGON, ARGON_LOW, VENT,<br/>TRACE_SAMPLE; HEAT_EN, LEDS, BEACON, BLOWER>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  o2 [label=<<b>4-20 mA transmitters</b>: box O₂ ppm,<br/>box O₂ %, room O₂ (read only),<br/>frost point (option); spares>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  tcs [label=<<b>Thermocouples</b>, type K, ungrounded:<br/>window ring, beam tube, box air,<br/>stage body, collimator, head entrance>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  solo [label=<<b>SOLO PIDs</b> (Modbus RTU)>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  psu [label=<<b>SDR-240-24</b>: 24 V CTRL,<br/>on its own fused branch>, shape=box, style="rounded,filled", fillcolor="#f3f4f6"];
+  }
+  subgraph cluster_safe { label=<<b>Safety chain: read, never driven</b>>; style="dashed,filled"; fillcolor="#fee2e2"; color="#dc2626"; fontcolor="#991b1b";
+  chain [label=<G9SE-201, E-stop, interlocks, K1-K7, CN708:<br/>bought, wired as before. Its aux output<br/>is one isolated input, like any status contact>, shape=box, style="rounded,filled", fillcolor="#fecaca"];
+  }
+  pi -> eep [label="", dir=both];
+  pi -> wd [label="kick"];
+  pi -> tc [label="SPI1", dir=both];
+  pi -> di [label="SPI0", dir=both];
+  pi -> sr [label="SPI0"];
+  sr -> do [label="IN1-IN8"];
+  pi -> do [label="enable"];
+  wd -> do [label="enable"];
+  pi -> i2c [label="I²C", dir=both];
+  pi -> dc [label="5 V"];
+  pi -> rs485 [label="UART", dir=both];
+  i2c -> adc [label="", dir=both];
+  dc -> adc [label="5 V"];
+  di -> st [label="16 inputs, 11 used", dir=back];
+  do -> rel [label="8 outputs, 24 V"];
+  do -> in24 [label="24 V", dir=back];
+  in24 -> psu [label="", dir=back];
+  adc -> o2 [label="loops", dir=back];
+  tc -> tcs [label="6 inputs", dir=back];
+  rs485 -> solo [label="RS-485", dir=both];
+  { rank=same; eep; wd; tc; sr; }
+  { rank=same; di; do; i2c; dc; rs485; }
+  { rank=same; adc; in24; }
+  { rank=same; st; rel; o2; tcs; solo; psu; }
+  chain -> pi [style=invis];
+}

@@ -1,0 +1,3 @@
+cut,key,match,action,new_qty,category,when,risk,gives_up,evidence
+Piston and hopper board drives the vibrator (issue 552),B0397,bom,trim,9,substitute,never (the board's H-bridge replaces the VIBRATOR relay),1,the VIBRATOR relay: the board pulses and brakes the motor itself,"control/custom-pcbs/README.md, rows 1-2"
+Piston and hopper board drives the vibrator (issue 552),B0398,bom,trim,7,substitute,never (the board's H-bridge replaces the VIBRATOR relay's driver),1,the MOS module that drove the VIBRATOR relay's coil,"control/custom-pcbs/README.md, rows 1-2"
