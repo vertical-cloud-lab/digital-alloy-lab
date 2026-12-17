@@ -1,0 +1,162 @@
+slug: gdls-titanium-cable-guard-ebm
+part: Titanium cable guard for a US ground combat vehicle, EBM printed (GDLS with GE Additive, 2019)
+catalog_id: gdls-titanium-cable-guard-ebm
+generated_utc: '2026-12-17T22:08:05Z'
+fidelity:
+  grade: C
+  reason: 'shape read from GE Additive''s floor photo of the printed guard beside the 18-part steel guard (S1):
+    a four-hole mounting flange with scalloped edges, a hollow tube that leaves it square and turns through about
+    90 deg, and an open V trough at the end. Size scaled from the hands in GE Additive''s hand-held photo (fingers
+    and thumb, about 1.3 mm/px, +-25 %). S1 says titanium; Ti-6Al-4V (the usual EBM alloy) is assumed.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron-beam powder bed fusion, GE Additive Arcam Q20plus)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: GE Additive and General Dynamics Land Systems collaborate on 3D printed metal part for US ground combat
+      vehicle
+    org: 3DPrint.com
+    date: '2019-05-24'
+    url: https://3dprint.com/245066/ge-additive-dynamic-land-systems-collaborate-on-3d-printed-metal-part-us-ground-combat-vehicle/
+    license: copyrighted, cited only (photos kept out of the repo)
+    used_for: '''a titanium cable guard'', printed at GDLS''s Pittsburgh production site, to ''replace an older
+      18-part steel component'', production on EBM Q20plus machines; GE Additive photo ''Additive specialists from
+      GDLS demonstrating cable guard evolution'' (GEADPR019, 777 x 495 px: the old steel guard and the printed guard
+      held in hands, in front of a vehicle display marked ''M1A...''); a second GE Additive photo (764 x 436 px)
+      of the printed guard beside the steel one on the floor, from which the shape is read'
+  S2:
+    title: GE Additive to assist General Dynamics Land Systems with metal Additive Manufacturing incorporation
+    org: Metal AM magazine
+    date: 2019-05
+    url: https://www.metal-am.com/ge-additive-to-assist-general-dynamics-land-systems-with-metal-additive-manufacturing-incorporation/
+    license: copyrighted, cited only
+    used_for: 'second account (not read: blocked); reported 85 % weight reduction (search summary)'
+dimensions:
+  flange_w:
+    value: 85.0
+    unit: mm
+    source: S1 hand-held photo, the flange spans about 63 px at about 1.3 mm/px (fingers and thumb for scale)
+    uncertainty: +-25 %
+    note: sets the scale of the rest
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: thin mounting plate (S1 floor photo, edge seen at low resolution)'
+    uncertainty: +-2 mm
+  bolt_sq:
+    value: 68.0
+    unit: mm
+    source: S1 floor photo, the four holes sit near the tab ends, about 0.8 of the flange width apart
+    uncertainty: +-15 %
+  bolt_hole:
+    value: 9.0
+    unit: mm
+    source: 'est.: M8 clearance; holes about 0.1 of the flange width in the floor photo'
+    uncertainty: +-2 mm
+  scallop_r:
+    value: 18.0
+    unit: mm
+    source: S1 floor photo, the flange edges are scalloped between the four bolt tabs
+    uncertainty: +-40 %
+  tube_od:
+    value: 34.0
+    unit: mm
+    source: S1 floor photo, the tube is about 0.4 of the flange width across
+    uncertainty: +-20 %
+  tube_id:
+    value: 24.0
+    unit: mm
+    source: 'est.: a hollow tube carrying the cable (wall about 5 mm)'
+    uncertainty: +-30 %
+  rise:
+    value: 25.0
+    unit: mm
+    source: S1 floor photo, the tube leaves the flange square before bending (straight run est.)
+    uncertainty: +-50 %
+  bend_r:
+    value: 45.0
+    unit: mm
+    source: S1 floor photo, the tube turns through about 90 deg on a radius about half the flange width
+    uncertainty: +-30 %
+  run:
+    value: 40.0
+    unit: mm
+    source: S1 floor photo, straight run after the bend before the trough
+    uncertainty: +-40 %
+  trough_w:
+    value: 62.0
+    unit: mm
+    source: S1 floor photo, the open V trough at the end is about 0.7 of the flange width across
+    uncertainty: +-25 %
+  trough_l:
+    value: 45.0
+    unit: mm
+    source: S1 floor photo, trough length about half the flange width
+    uncertainty: +-30 %
+  trough_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: trough wall'
+    uncertainty: +-1.5 mm
+plausible_features:
+- a hollow tube (the cable is taken to run inside it, as in the steel box guard)
+- the single gusset between flange and tube
+- the trough as a plain 90 deg V
+- the tube path as one 90 deg bend (the photo shows a smoother S)
+pins_down:
+- one printed titanium part replacing an 18-part welded steel guard (S1)
+- flange with four bolt holes, curved tubular arm, open trough at the end (S1 floor photo)
+- about 85 mm across the flange and about 170 mm long overall (S1 hand-held photo)
+- EBM on GE Additive Q20plus machines (S1)
+still_guessed:
+- every size to +-25 %
+- wall thicknesses and whether the tube is closed
+- the alloy grade
+- the vehicle (S1 says only 'US ground combat vehicle'; the photo was taken in front of an Abrams-marked display)
+model:
+  bbox_mm:
+  - 172.5
+  - 85.0
+  - 92.0
+  volume_mm3: 105532.5
+  valid_solid: true
+  mass_g_in_original_material: 467.5
+  mass_g_in_AlSi10Mg: 281.8
+  stl_triangles: 8038
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1294
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 172.5
+      - 92.0
+      height_mm: 85.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1765
+      up_axis: y
+      footprint_dia_mm: 194.11
+      height_mm: 85.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1131
+      up_axis: z
+      footprint_dia_mm: 183.93
+      height_mm: 92.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1765
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.176x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: gdls-titanium-cable-guard-ebm.step
+  stl: gdls-titanium-cable-guard-ebm.stl
+  render: render.png
+section_suggestion: 'the flange with its four holes, scallops and the tube''s root: about 85 x 85 mm (too wide for
+  T3), so a 47 mm strip across the flange through two holes and the tube root, 11 mm tall'

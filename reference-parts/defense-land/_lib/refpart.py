@@ -58,7 +58,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "AF-96": 7.85, "AF9628": 7.85, "4340": 7.85, "4140": 7.85, "HSLA steel": 7.85, "Armor steel": 7.85,
     "Carbon steel": 7.85, "Tool steel H13": 7.80, "Al 6061": 2.70, "Al 7075": 2.81, "A356": 2.68, "A205": 2.80,
     "CP aluminum (cold spray)": 2.70, "CP copper": 8.96, "Bronze": 8.80, "NAB": 7.64, "CP titanium": 4.51,
-    "Ti-6Al-4V ELI": 4.43, "Tungsten heavy alloy": 17.6, "Nb C103": 8.85, "Steel 4130": 7.85,
+    "Ti-6Al-4V ELI": 4.43, "Tungsten heavy alloy": 17.6, "Nb C103": 8.85, "Steel 4130": 7.85, "Al 5083": 2.66,
 }
 
 

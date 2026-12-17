@@ -86,7 +86,7 @@ part = Part(
                "about 100 hours on M1A1 tanks with no unusual wear (S1)"],
     still_guessed=["every size to +-20 % or worse", "blade count (10 from six on the near half)",
                    "blade angle and wrap", "the stainless grade and the printing process"],
-    min_wall=v("blade_t"), min_hole=v("bore"), section_axis="y", view=(1.0, -1.0, -0.9),
+    min_wall=v("blade_t"), min_hole=v("bore"), section_axis="y", view=(1.0, -1.0, 0.45),
     role="Impeller of the blower that scavenges the dust separated by the Abrams engine air cleaner's precleaner and "
          "blows it overboard, keeping the filters clean; a worn impeller may not pull enough air (S1). OEM spares took "
          "six to 10 months to reach the Marines; the printed stainless impeller ran about 100 hours on M1A1 tanks at "
@@ -101,13 +101,13 @@ part = Part(
 3. Ten blades (six visible on the near half), each a straight radial plate twisted about 70 deg over its length, on
    a hub tapering from about 50 to 40 mm; a back disc 0.9 of the tip diameter with a raised boss round the bore.
 """,
-    section_suggestion="a 0.4x whole impeller (44 mm across, 34 mm long) on the D40 plate is too tall; print a full-size 11 mm slice of the bladed section at 0.4x, or a 47 mm-wide blade-and-hub segment",
+    section_suggestion="an 11 mm slice across the bladed section, trimmed to a 47 mm-wide strip from the bore to the blade tips (about 60 x 47 mm), flat on the T3 plate",
     print_note="""
-At about 110 mm across and 91 mm long the impeller does not fit FT-1's beds at full size. A 0.33x whole impeller
-(36 mm across, 30 mm long) is too tall for the 15 mm D40 build, so the useful prints are slices: an 11 mm-tall
-full-diameter slice of the bladed section at about 0.4x on the T3 plate, or the back disc with its boss and blade
-roots at about 0.35x on the D40 plate. Full size, a single blade with its root on a hub segment (about 47 x 35 mm in
-plan) tests thin twisted walls. 316L is a common LPBF alloy, so this is a like-for-like process.
+At about 110 mm across and 91 mm long the impeller does not fit FT-1's beds at full size; the whole impeller fits
+only at about 0.17x on the D40 plate (15 mm build height). The useful full-size piece is an 11 mm slice across the
+bladed section, trimmed to a 47 mm-wide strip from the bore to the blade tips (about 60 x 47 mm), which carries the
+hub wall and three thin (3 mm) twisted blade sections, flat on the T3 plate. 316L is a common LPBF alloy, so the
+print is like for like in process as well as geometry.
 """,
 )
 if __name__ == "__main__":

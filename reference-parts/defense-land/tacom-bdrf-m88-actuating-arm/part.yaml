@@ -1,0 +1,149 @@
+slug: tacom-bdrf-m88-actuating-arm
+part: M88 recovery vehicle actuating arm, BDRF temporary-use part printed in metal at Rock Island Arsenal
+catalog_id: tacom-bdrf-m88-actuating-arm
+generated_utc: '2026-12-17T22:06:46Z'
+fidelity:
+  grade: D
+  reason: 'nothing about the arm is public beyond its name and that it beat the original in key tests (S1): no photo,
+    dimension, function or alloy. It is drawn as a generic forged-style actuating lever (a keyed drive boss and
+    a clevis eye joined by an I-section arm). RIA-JMTC prints in steel and titanium (S1); 17-4PH steel is assumed
+    for the mass.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal AM at RIA-JMTC (process not stated; LPBF assumed), from a scan and CAD model
+material: 17-4PH
+sources:
+  S1:
+    title: Maj. Gen. Lalor showcases advanced manufacturing, other key TACOM initiatives at AUSA Global Force
+    org: TACOM (army.mil)
+    date: '2025-04-30'
+    url: https://www.army.mil/article/284278
+    license: US-gov public domain
+    used_for: some BDRF-produced parts, 'such as an M88 actuating arm', outperformed their original counterparts
+      in key tests; 'more than 50 different lines of approved temporary use parts'; Rock Island Arsenal's printers
+      make parts 'using titanium and steel'; no photo of the arm
+  S2:
+    title: Additive manufacturing advances support Army ground vehicle readiness, extend fight
+    org: DEVCOM GVSC (army.mil)
+    date: '2025'
+    url: https://www.army.mil/article/283566
+    license: US-gov public domain
+    used_for: the BDRF process (3D scan, CAD model, AM machines; temporary replacements for hard-to-get or obsolete
+      parts; some tested better than the originals); photos of unnamed BDRF parts made at RIA-JMTC
+dimensions:
+  centers:
+    value: 200.0
+    unit: mm
+    source: 'est.: boss-to-boss length of an actuating lever on a 56-70 t recovery vehicle'
+    uncertainty: +-40 %
+  hub_od:
+    value: 52.0
+    unit: mm
+    source: 'est.: drive boss on its shaft'
+    uncertainty: +-30 %
+  hub_h:
+    value: 32.0
+    unit: mm
+    source: 'est.: drive boss height'
+    uncertainty: +-30 %
+  shaft_d:
+    value: 25.4
+    unit: mm
+    source: 'est.: 1 in shaft bore'
+    uncertainty: +-30 %
+  key_w:
+    value: 6.35
+    unit: mm
+    source: 'est.: 1/4 in keyway'
+    uncertainty: +-2 mm
+  eye_od:
+    value: 38.0
+    unit: mm
+    source: 'est.: eye boss for the clevis or rod end'
+    uncertainty: +-30 %
+  eye_h:
+    value: 24.0
+    unit: mm
+    source: 'est.: eye boss height'
+    uncertainty: +-30 %
+  pin_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: clevis-pin hole'
+    uncertainty: +-30 %
+  arm_t:
+    value: 18.0
+    unit: mm
+    source: 'est.: arm thickness at the rim'
+    uncertainty: +-30 %
+  web_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: web between the rims (forged I-section)'
+    uncertainty: +-30 %
+  arm_w_root:
+    value: 40.0
+    unit: mm
+    source: 'est.: arm width at the drive boss'
+    uncertainty: +-30 %
+  arm_w_tip:
+    value: 28.0
+    unit: mm
+    source: 'est.: arm width at the eye'
+    uncertainty: +-30 %
+plausible_features:
+- the whole shape and size
+- the keyed drive boss and the clevis eye
+- the I-section arm
+pins_down:
+- an M88 part printed under TACOM's BDRF program at RIA-JMTC that outperformed the original in key tests (S1)
+- BDRF parts are temporary-use replacements for hard-to-get or obsolete parts, made from scans and CAD models (S2)
+still_guessed:
+- which mechanism the arm actuates (brake, steering, spade or hoist linkage)
+- geometry, size and alloy
+- the print process
+model:
+  bbox_mm:
+  - 245.0
+  - 52.0
+  - 32.0
+  volume_mm3: 136526.8
+  valid_solid: true
+  mass_g_in_original_material: 1064.9
+  mass_g_in_AlSi10Mg: 364.5
+  stl_triangles: 2692
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3438
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 245.0
+      - 52.0
+      height_mm: 32.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1461
+      up_axis: z
+      footprint_dia_mm: 245.0
+      height_mm: 32.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0849
+      up_axis: z
+      footprint_dia_mm: 245.0
+      height_mm: 32.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3438
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.344x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: tacom-bdrf-m88-actuating-arm.step
+  stl: tacom-bdrf-m88-actuating-arm.stl
+  render: render.png
+section_suggestion: 'the drive boss with its keyed bore: about 52 x 52 mm, cut to an 11 mm slice, full size on T3'
