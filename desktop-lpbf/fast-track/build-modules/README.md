@@ -3,7 +3,7 @@
 Sterling's four follow-ups of Dec 17, 08:31-08:35 UTC, worked from PR 557's [`../budget-35k/t3.md`](../budget-35k/t3.md).
 The numbers come from [`modules.py`](modules.py) (`python3 modules.py` rewrites the tables below and
 [`out/modules.json`](out/modules.json)). The budget lines are in [`../budget-35k/adds.csv`](../budget-35k/adds.csv)
-(A23-A35, with A07 and A08 lengthened) and [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). PR 557's
+(A40-A52, with A07 and A08 lengthened) and [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). PR 557's
 inputs are copied in [`pr557/`](pr557/) for comparison. Prose rounds prices over $1,000 to the nearest $500, and the
 tables give exact amounts.
 
@@ -83,19 +83,19 @@ Jan 5; most are estimates, to be read before ordering):
 |---|---|---|---:|---|
 | A07 | interface | longer: SFU1204 C7 ball screw kit, 250 mm (the 200 mm read here is too short for the tall build module's 120 m | 10.00 | difference from PR 557's line: estimate: the same listing in 250 mm, about $10 over the 200 mm length's live r |
 | A08 | interface | longer: the tall module's 120 mm stroke), with 2 x MGN12H carriage blocks | 6.00 | difference from PR 557's line: estimate: the 150 mm pair read $22.79 (stage_parts.csv group B, Dec 14); 200 mm |
-| A23 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
-| A24 | interface | Build-module interface: module plugs: the carriage side and the shallow Ø40's and T3's module sides, each 2 An | 75.00 | estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10 |
-| A25 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
-| A26 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 55.00 | estimate from A15's stock price (1/2 x 6 in. bar) |
-| A27 | interface | Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench t | 35.00 | estimate |
-| A28 | v40 | Tall Ø40 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its Ø52 tube, bored Ø40.00 thr | 79.45 | bom-full B0560: $11.35 per in. |
-| A29 | v40 | Tall Ø40 module: 6061 2-1/2 in. round bar, 4 in., for its Ø39.6 heater plate, ten Ø39.6 substrates and the gla | 19.24 | bom-full B0556: $4.81 per in. |
-| A30 | v40 | Tall Ø40 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565) | 7.32 | bom-full B0565: $0.61 per in. |
-| A31 | v40 | Tall Ø40 module: 4 cartridge heaters, 24 V 50 W, Ø6 x 20 mm (2 in the plate, 2 in the well top), as B0149 | 80.00 | order rows B0149: $20.00 each |
-| A32 | v40 | Tall Ø40 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6) | 45.00 | bom-full B0202: $45.00 |
-| A33 | v40 | Tall Ø40 module: 2 AS568-112 FKM rod seals for the gland cap, its 1/8 NPT purge-port fitting, and 0.5 m of 3 m | 20.00 | estimate; the O-rings are B0199 ($0.26 each at MSC) |
-| A34 | v40 | Tall Ø40 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle a | 75.00 | estimate: the T3 hopper set MK-28 is $58.64 |
-| A35 | v40 | Tall Ø40 module: its module plug (2 Powerpole pairs, 2 mini type-K plugs, the ID resistor) and 1 m of high-tem | 25.00 | estimate, as A24 |
+| A40 | interface | Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 2 | 120.00 | estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15 |
+| A41 | interface | Build-module interface: module plugs: the carriage side and the shallow Ø40's and T3's module sides, each 2 An | 75.00 | estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10 |
+| A42 | interface | Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-r | 40.00 | estimate |
+| A43 | interface | Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod  | 55.00 | estimate from A15's stock price (1/2 x 6 in. bar) |
+| A44 | interface | Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench t | 35.00 | estimate |
+| A45 | v40 | Tall Ø40 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its Ø52 tube, bored Ø40.00 thr | 79.45 | bom-full B0560: $11.35 per in. |
+| A46 | v40 | Tall Ø40 module: 6061 2-1/2 in. round bar, 4 in., for its Ø39.6 heater plate, ten Ø39.6 substrates and the gla | 19.24 | bom-full B0556: $4.81 per in. |
+| A47 | v40 | Tall Ø40 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565) | 7.32 | bom-full B0565: $0.61 per in. |
+| A48 | v40 | Tall Ø40 module: 4 cartridge heaters, 24 V 50 W, Ø6 x 20 mm (2 in the plate, 2 in the well top), as B0149 | 80.00 | order rows B0149: $20.00 each |
+| A49 | v40 | Tall Ø40 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6) | 45.00 | bom-full B0202: $45.00 |
+| A50 | v40 | Tall Ø40 module: 2 AS568-112 FKM rod seals for the gland cap, its 1/8 NPT purge-port fitting, and 0.5 m of 3 m | 20.00 | estimate; the O-rings are B0199 ($0.26 each at MSC) |
+| A51 | v40 | Tall Ø40 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle a | 75.00 | estimate: the T3 hopper set MK-28 is $58.64 |
+| A52 | v40 | Tall Ø40 module: its module plug (2 Powerpole pairs, 2 mini type-K plugs, the ID resistor) and 1 m of high-tem | 25.00 | estimate, as A41 |
 <!-- END lines -->
 
 ## Under the $35,000 cap
@@ -122,11 +122,11 @@ eBay buys):
 | variant | now: hardware + known shipping + tax | under $35,000? |
 |---|---:|---|
 | PR 557's plan: shallow Ø40 + T3 | $34,746 | yes, $254 left |
-| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $33,812 | yes, $1,188 left |
-| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,581 | yes, $419 left |
-| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,360 | yes, $1,640 left |
-| V3: shallow Ø40 + T3 now, tall Ø40 later (PR 557 with the offsets) | $33,120 | yes, $1,880 left |
-| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,254-$35,854 | only at the low end |
+| **V1: shallow Ø40 + tall Ø40 + T3, the interface (recommended)** | $34,017 | yes, $983 left |
+| V1b: V1 with the bought bench (the CB 154 bench fails its checks) | $34,786 | yes, $214 left |
+| V2: shallow Ø40 + tall Ø40 now, T3 later | $33,565 | yes, $1,435 left |
+| V3: shallow Ø40 + T3 now, tall Ø40 later (PR 557 with the offsets) | $33,325 | yes, $1,675 left |
+| V4: one tall T3 module for both, in place of the tall Ø40 and T3 (plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now) | $34,459-$36,059 | only at the low end |
 <!-- END variants -->
 
 - **V1 is the recommendation.** It keeps about $1,000 of headroom, and about $400 if the bench has to be bought.
@@ -194,12 +194,12 @@ in the heater line covers all three.
    seals the port from below:
    - **port plate S:** MK-07, the rod gland plate, redrawn as a Ø100 flange with a face O-ring;
    - **port plate T:** a 6061 ring with two radial FKM O-rings on the tall tube's Ø52.
-3. **The module plug** (A24, A35). The heater and thermocouple pigtail already leaves through the hollow rod's lower
+3. **The module plug** (A41, A52). The heater and thermocouple pigtail already leaves through the hollow rod's lower
    end, outside the gas boundary. It gets a plug on the carriage:
    - two Powerpole pairs, one for each heater zone;
    - two mini type-K plugs;
    - a 2-pin ID plug with a resistor that tells the drive's Teensy which module is in.
-4. **The dead-leg purge** (A23). Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a
+4. **The dead-leg purge** (A40). Under the tall module's plate, at the top of the stroke, is 0.14 L of air after a
    swap. Mixed into the box's 23.5 L, that would be about 1,200 ppm O₂. Left alone, it bleeds out through the wiper
    and the powder all through the build.
 
@@ -211,7 +211,7 @@ in the heater line covers all three.
 6. **Under the bench top.** At the bottom of the tall stroke, the rod clamp's underside is at z = −302 mm (with the
    40 mm block, −322). The bench top is at −272.6, so the clamp ends 29 mm below it. Two ways to make room:
    - a Ø75 hole through the bench top under the rod, if the CB 154 bench can be cut;
-   - six 60 mm risers (A27, $35) under the base rails and the front gantry posts' feet.
+   - six 60 mm risers (A44, $35) under the base rails and the front gantry posts' feet.
 
 ### The swap
 
@@ -431,7 +431,7 @@ free.
    - Then lean on a corner and push it sideways by hand. Does it rack?
    - Above about 15 Hz, with the ringing gone in under half a second and no racking, it's fine.
 6. **Room under the bed:** can a Ø75 hole go through the top under the bed? Is there nothing (a drawer, a shelf, a
-   cross rail) within 80 mm below it? If not, use the risers (A27).
+   cross rail) within 80 mm below it? If not, use the risers (A44).
 7. **The cylinder spot:** does the booth's third spot have its own restraint at two heights? If so, S22 isn't needed.
 
 If the bench fails 1-5, buy B0004 ($769). The plan stays under the cap (V1b).
@@ -442,7 +442,7 @@ The shops close Dec 18 - Jan 5. These dates follow PR 557's schedule ([`t3.md`](
 
 | milestone | date | what it waits for |
 |---|---|---|
-| order the new lines (A23-A35, A07 and A08 at 250 and 200 mm) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
+| order the new lines (A40-A52, A07 and A08 at 250 and 200 mm) | by Fri Dec 18 (ME Orders), or on the card by Jan 4 | this PR |
 | ask the industrial hygienist about the third cylinder | now | issue 190's contact |
 | first tracks, shallow Ø40 | about Jan 14 | PR 557's path, unchanged |
 | first coupons, shallow Ø40 | about Jan 26-27 | the parameters |

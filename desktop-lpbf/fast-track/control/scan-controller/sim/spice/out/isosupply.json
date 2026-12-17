@@ -1,0 +1,303 @@
+{
+  "label": "simulated (ngspice 45, push-pull model tuned to the Mornsun data sheet)",
+  "results": {
+    "calibration": {
+      "B0505S": {
+        "n": 1.1638,
+        "rs_ohm": 1.5779,
+        "iterations": [
+          {
+            "n": 1.18,
+            "rs": 1.0,
+            "v10": 5.5925,
+            "v100": 5.1966
+          },
+          {
+            "n": 1.1638,
+            "rs": 1.5779,
+            "v10": 5.4979,
+            "v100": 5.0009
+          }
+        ],
+        "label": "model tuned to the data sheet's typical load regulation"
+      },
+      "B0512S": {
+        "n": 2.61367,
+        "rs_ohm": 5.7225,
+        "iterations": [
+          {
+            "n": 2.648,
+            "rs": 1.0,
+            "v10": 13.1143,
+            "v100": 12.5442
+          },
+          {
+            "n": 2.59914,
+            "rs": 4.5701,
+            "v10": 12.777,
+            "v100": 12.0241
+          },
+          {
+            "n": 2.61367,
+            "rs": 5.7225,
+            "v10": 12.8313,
+            "v100": 11.9959
+          }
+        ],
+        "label": "model tuned to the data sheet's typical load regulation"
+      }
+    },
+    "iso_B0505S_4.875V": {
+      "vin_V": 4.875,
+      "light": {
+        "module_out_V": 5.331,
+        "ldo_out_V": 3.2997,
+        "ldo_headroom_V": 2.031,
+        "ldo_dissipation_W": 0.03,
+        "module_load_mA": 25.3,
+        "module_load_pct": 12.7,
+        "input_current_mA": 39.1,
+        "efficiency_pct": 70.8,
+        "module_ripple_mVpp": 0.59,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 5.098,
+        "ldo_out_V": 3.2981,
+        "ldo_headroom_V": 1.798,
+        "ldo_dissipation_W": 0.171,
+        "module_load_mA": 105.1,
+        "module_load_pct": 52.5,
+        "input_current_mA": 131.3,
+        "efficiency_pct": 83.7,
+        "module_ripple_mVpp": 1.64,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 5.4,
+        "ldo_out_V": 3.3,
+        "ldo_headroom_V": 2.1,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 10.4,
+        "module_load_pct": 5.2,
+        "input_current_mA": 21.8,
+        "efficiency_pct": 52.8,
+        "module_ripple_mVpp": 0.59,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 2.394,
+      "module_out_max_V": 5.4,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    },
+    "iso_B0505S_5V": {
+      "vin_V": 5.0,
+      "light": {
+        "module_out_V": 5.477,
+        "ldo_out_V": 3.2997,
+        "ldo_headroom_V": 2.177,
+        "ldo_dissipation_W": 0.033,
+        "module_load_mA": 25.5,
+        "module_load_pct": 12.7,
+        "input_current_mA": 39.3,
+        "efficiency_pct": 71.0,
+        "module_ripple_mVpp": 0.6,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 5.243,
+        "ldo_out_V": 3.2981,
+        "ldo_headroom_V": 1.943,
+        "ldo_dissipation_W": 0.185,
+        "module_load_mA": 105.2,
+        "module_load_pct": 52.6,
+        "input_current_mA": 131.5,
+        "efficiency_pct": 83.9,
+        "module_ripple_mVpp": 1.63,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 5.545,
+        "ldo_out_V": 3.3,
+        "ldo_headroom_V": 2.245,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 10.5,
+        "module_load_pct": 5.3,
+        "input_current_mA": 22.0,
+        "efficiency_pct": 53.1,
+        "module_ripple_mVpp": 0.6,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 2.337,
+      "module_out_max_V": 5.545,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    },
+    "iso_B0505S_5.125V": {
+      "vin_V": 5.125,
+      "light": {
+        "module_out_V": 5.622,
+        "ldo_out_V": 3.2997,
+        "ldo_headroom_V": 2.322,
+        "ldo_dissipation_W": 0.035,
+        "module_load_mA": 25.6,
+        "module_load_pct": 12.8,
+        "input_current_mA": 39.5,
+        "efficiency_pct": 71.1,
+        "module_ripple_mVpp": 0.62,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 5.388,
+        "ldo_out_V": 3.2981,
+        "ldo_headroom_V": 2.088,
+        "ldo_dissipation_W": 0.199,
+        "module_load_mA": 105.4,
+        "module_load_pct": 52.7,
+        "input_current_mA": 131.7,
+        "efficiency_pct": 84.1,
+        "module_ripple_mVpp": 1.6,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 5.69,
+        "ldo_out_V": 3.3,
+        "ldo_headroom_V": 2.39,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 10.7,
+        "module_load_pct": 5.3,
+        "input_current_mA": 22.2,
+        "efficiency_pct": 53.4,
+        "module_ripple_mVpp": 0.62,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 2.282,
+      "module_out_max_V": 5.69,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    },
+    "iso_B0512S_4.875V": {
+      "vin_V": 4.875,
+      "light": {
+        "module_out_V": 12.288,
+        "ldo_out_V": 4.9996,
+        "ldo_headroom_V": 7.288,
+        "ldo_dissipation_W": 0.144,
+        "module_load_mA": 24.9,
+        "module_load_pct": 29.7,
+        "input_current_mA": 79.2,
+        "efficiency_pct": 79.4,
+        "module_ripple_mVpp": 2.0,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 12.022,
+        "ldo_out_V": 4.9993,
+        "ldo_headroom_V": 7.022,
+        "ldo_dissipation_W": 0.233,
+        "module_load_mA": 49.6,
+        "module_load_pct": 59.0,
+        "input_current_mA": 142.9,
+        "efficiency_pct": 85.5,
+        "module_ripple_mVpp": 1.98,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 12.687,
+        "ldo_out_V": 5.0,
+        "ldo_headroom_V": 7.687,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 4.0,
+        "module_load_pct": 4.8,
+        "input_current_mA": 25.4,
+        "efficiency_pct": 41.1,
+        "module_ripple_mVpp": 5.39,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 1.625,
+      "module_out_max_V": 12.701,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    },
+    "iso_B0512S_5V": {
+      "vin_V": 5.0,
+      "light": {
+        "module_out_V": 12.616,
+        "ldo_out_V": 4.9996,
+        "ldo_headroom_V": 7.616,
+        "ldo_dissipation_W": 0.15,
+        "module_load_mA": 24.9,
+        "module_load_pct": 29.7,
+        "input_current_mA": 79.3,
+        "efficiency_pct": 79.4,
+        "module_ripple_mVpp": 2.08,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 12.35,
+        "ldo_out_V": 4.9993,
+        "ldo_headroom_V": 7.35,
+        "ldo_dissipation_W": 0.244,
+        "module_load_mA": 49.6,
+        "module_load_pct": 59.0,
+        "input_current_mA": 143.0,
+        "efficiency_pct": 85.6,
+        "module_ripple_mVpp": 1.93,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 13.024,
+        "ldo_out_V": 5.0,
+        "ldo_headroom_V": 8.024,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 4.0,
+        "module_load_pct": 4.8,
+        "input_current_mA": 25.5,
+        "efficiency_pct": 40.9,
+        "module_ripple_mVpp": 5.82,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 1.586,
+      "module_out_max_V": 13.039,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    },
+    "iso_B0512S_5.125V": {
+      "vin_V": 5.125,
+      "light": {
+        "module_out_V": 12.945,
+        "ldo_out_V": 4.9996,
+        "ldo_headroom_V": 7.945,
+        "ldo_dissipation_W": 0.157,
+        "module_load_mA": 24.9,
+        "module_load_pct": 29.7,
+        "input_current_mA": 79.4,
+        "efficiency_pct": 79.4,
+        "module_ripple_mVpp": 2.15,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "heavy": {
+        "module_out_V": 12.679,
+        "ldo_out_V": 4.9993,
+        "ldo_headroom_V": 7.679,
+        "ldo_dissipation_W": 0.255,
+        "module_load_mA": 49.6,
+        "module_load_pct": 59.0,
+        "input_current_mA": 143.0,
+        "efficiency_pct": 85.7,
+        "module_ripple_mVpp": 1.92,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "empty": {
+        "module_out_V": 13.361,
+        "ldo_out_V": 5.0,
+        "ldo_headroom_V": 8.361,
+        "ldo_dissipation_W": 0.0,
+        "module_load_mA": 4.0,
+        "module_load_pct": 4.8,
+        "input_current_mA": 25.6,
+        "efficiency_pct": 40.8,
+        "module_ripple_mVpp": 6.19,
+        "ldo_ripple_mVpp": 0.0
+      },
+      "ldo_90pct_ms": 1.548,
+      "module_out_max_V": 13.377,
+      "label": "simulated (module model tuned to the data sheet; loads estimated)"
+    }
+  }
+}

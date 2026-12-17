@@ -9,7 +9,7 @@ Sterling's follow-ups of Dec 17 08:31-08:35 UTC, from PR 557's T3 plan (../budge
   D. the existing bench, and whether the 60 Hz head-to-bed minimum is needed.
 
 Everything here is arithmetic on numbers already in the repo (fast_track.py, cad/ft_model.py, control/ftctl,
-analysis/out/fea/fixturing.md) plus the few new prices in ../budget-35k/adds.csv (A23-A35). The budget totals come
+analysis/out/fea/fixturing.md) plus the few new prices in ../budget-35k/adds.csv (A40-A52). The budget totals come
 from ../budget-35k/budget.py (the plan as re-marked here) and, for PR 557's plan, from the copies in pr557/.
 
   python3 modules.py          print the numbers and write out/modules.json and the README's tables
@@ -286,8 +286,8 @@ def bench_table():
 # --- costs ---------------------------------------------------------------------------------------------------------
 ADDS_CSV = FT / "budget-35k" / "adds.csv"
 NEW_ADDS = {   # adds.csv lines this plan adds, and the piece each belongs to
-    "A23": "interface", "A24": "interface", "A25": "interface", "A26": "interface", "A27": "interface",
-    "A28": "v40", "A29": "v40", "A30": "v40", "A31": "v40", "A32": "v40", "A33": "v40", "A34": "v40", "A35": "v40",
+    "A40": "interface", "A41": "interface", "A42": "interface", "A43": "interface", "A44": "interface",
+    "A45": "v40", "A46": "v40", "A47": "v40", "A48": "v40", "A49": "v40", "A50": "v40", "A51": "v40", "A52": "v40",
 }
 DRIVE_DELTA = {"A07": 65.90, "A08": 22.79}   # PR 557's prices of the 200 mm screw kit and 150 mm rails
 

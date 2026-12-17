@@ -381,31 +381,31 @@
           "basis": "difference from PR 557's line: estimate: the 150 mm pair read $22.79 (stage_parts.csv group B, Dec 14); 200 mm about $6 more. Read before ordering (Amazon refuses the runner's reads)"
         },
         {
-          "id": "A23",
+          "id": "A40",
           "item": "Build-module interface: dead-leg purge valve set from the gas panel's purge line to the module's gland port: 24 V solenoid valve 1/8 NPT, needle valve, check valve, push-to-connect fittings, 1/4 in. tube",
           "usd": 120.0,
           "basis": "estimate (build-modules/README.md): a 24 V brass 1/8 NPT solenoid $45-70, needle valve $20-30, check valve $15, fittings and tube $20"
         },
         {
-          "id": "A24",
+          "id": "A41",
           "item": "Build-module interface: module plugs: the carriage side and the shallow \u00d840's and T3's module sides, each 2 Anderson Powerpole 45 A pairs (two heater zones), 2 mini type-K thermocouple plugs and a 2-pin ID plug with its resistor",
           "usd": 75.0,
           "basis": "estimate: Powerpole housings and contacts about $2 a pair, Omega SMPW-K-MF mini plug pairs about $8-10"
         },
         {
-          "id": "A25",
+          "id": "A42",
           "item": "Build-module interface: port seals and locating: 2 FKM face-seal O-rings for the port plates, 2 FKM radial O-rings for port plate T on the tall tube's \u00d852, 4 \u00d86 dowel pins, M5 socket screws",
           "usd": 40.0,
           "basis": "estimate"
         },
         {
-          "id": "A26",
+          "id": "A43",
           "item": "Build-module interface: 6061 stock for the longer drive (the screw's tower plate, the carriage arm to the rod clamp) and port plate T: 1/2 x 4 in. bar, 12 in., and 1/2 x 6 in. bar, 6 in.",
           "usd": 55.0,
           "basis": "estimate from A15's stock price (1/2 x 6 in. bar)"
         },
         {
-          "id": "A27",
+          "id": "A44",
           "item": "Build-module interface: six 60 mm risers under the base rails and the front gantry posts' feet, if the bench top can't take a \u00d875 hole under the rod (6061 2 x 2 in. square bar, 15 in.)",
           "usd": 35.0,
           "basis": "estimate"
@@ -511,52 +511,52 @@
       "now": 351.01,
       "lines": [
         {
-          "id": "A28",
+          "id": "A45",
           "item": "Tall \u00d840 module (MK-40): 6061 3-1/2 in. square bar, 7 in., for the well top and its \u00d852 tube, bored \u00d840.00 through (as B0560)",
           "usd": 79.45,
           "basis": "bom-full B0560: $11.35 per in."
         },
         {
-          "id": "A29",
+          "id": "A46",
           "item": "Tall \u00d840 module: 6061 2-1/2 in. round bar, 4 in., for its \u00d839.6 heater plate, ten \u00d839.6 substrates and the gland cap (as B0556)",
           "usd": 19.24,
           "basis": "bom-full B0556: $4.81 per in."
         },
         {
-          "id": "A30",
+          "id": "A47",
           "item": "Tall \u00d840 module: 304 tube 1/2 in. OD x 0.035 in. wall, 12 in., the rod (as B0565)",
           "usd": 7.32,
           "basis": "bom-full B0565: $0.61 per in."
         },
         {
-          "id": "A31",
+          "id": "A48",
           "item": "Tall \u00d840 module: 4 cartridge heaters, 24 V 50 W, \u00d86 x 20 mm (2 in the plate, 2 in the well top), as B0149",
           "usd": 80.0,
           "basis": "order rows B0149: $20.00 each"
         },
         {
-          "id": "A32",
+          "id": "A49",
           "item": "Tall \u00d840 module: type K probe for its plate, as B0202 (Omega KMTXL-062U-6)",
           "usd": 45.0,
           "basis": "bom-full B0202: $45.00"
         },
         {
-          "id": "A33",
+          "id": "A50",
           "item": "Tall \u00d840 module: 2 AS568-112 FKM rod seals for the gland cap, its 1/8 NPT purge-port fitting, and 0.5 m of 3 mm fiberglass rope for the plate's wiper",
           "usd": 20.0,
           "basis": "estimate; the O-rings are B0199 ($0.26 each at MSC)"
         },
         {
-          "id": "A34",
+          "id": "A51",
           "item": "Tall \u00d840 module: MK-41 hopper, about 275 cm3 (40 mm in x, 46 mm in y at the blade, widening above the nozzle and collector), laser-cut and bent 5052 sheet pieces",
           "usd": 75.0,
           "basis": "estimate: the T3 hopper set MK-28 is $58.64"
         },
         {
-          "id": "A35",
+          "id": "A52",
           "item": "Tall \u00d840 module: its module plug (2 Powerpole pairs, 2 mini type-K plugs, the ID resistor) and 1 m of high-temperature hookup wire",
           "usd": 25.0,
-          "basis": "estimate, as A24"
+          "basis": "estimate, as A41"
         }
       ]
     },
@@ -668,12 +668,12 @@
       "if_owned_fail": 4906.0
     },
     "plan": {
-      "now_hardware": 32829.7,
+      "now_hardware": 33065.33,
       "shipping": 410.16,
-      "tax": 571.96,
-      "now_total": 33811.82,
-      "headroom": 1188.18,
-      "later": 25389.89,
+      "tax": 541.04,
+      "now_total": 34016.53,
+      "headroom": 983.47,
+      "later": 25804.88,
       "if_owned_fail": 5675.0,
       "passes": true
     }
@@ -681,34 +681,34 @@
   "variants": {
     "V1": {
       "name": "shallow \u00d840 + tall \u00d840 + T3, the interface (recommended)",
-      "now": 33811.82,
-      "headroom": 1188.18
+      "now": 34016.53,
+      "headroom": 983.47
     },
     "V1b": {
       "name": "V1 with the bought bench (the CB 154 bench fails its checks)",
-      "now": 34580.82,
-      "headroom": 419.18
+      "now": 34785.53,
+      "headroom": 214.47
     },
     "V2": {
       "name": "shallow \u00d840 + tall \u00d840 now, T3 later",
-      "now": 33359.95,
-      "headroom": 1640.05
+      "now": 33564.66,
+      "headroom": 1435.34
     },
     "V3": {
       "name": "shallow \u00d840 + T3 now, tall \u00d840 later (PR 557 with the offsets)",
-      "now": 33119.81,
-      "headroom": 1880.19
+      "now": 33324.52,
+      "headroom": 1675.48
     },
     "V4": {
       "name": "one tall T3 module for both, in place of the tall \u00d840 and T3",
       "now": [
-        34253.82,
-        35853.82
+        34458.53,
+        36058.53
       ],
       "note": "plus the header and a second cylinder for every vertical build (1.8-1.9 cylinders): +$680 now",
       "headroom": [
-        -853.82,
-        746.18
+        -1058.53,
+        541.47
       ]
     }
   }
