@@ -39,7 +39,11 @@ Every number in the video comes from the committed study, and four checks hold i
    seconds of the animation. Result: [`out/cut_check.json`](out/cut_check.json).
 
 The committed figures shown whole (the melt-pool summary, the campaign twin, the Pareto fronts) carry their own
-numbers, as committed.
+numbers, as committed. The brief named `custom-ded/pareto/` for the Pareto figures, but at `920f77c4` that folder
+holds only the option tables (`README.md`, `options.csv`); the fronts drawn from those options are
+`custom-ded/fast-track/img/cost_vs_weeks_fronts.png`, which is the one shown. The weeks, cost and feeder charts are
+redrawn from the study's numbers (each one a fact in `onscreen.py`), and the CAD stills are the study's own renders
+(`custom-ded/cad/out/`).
 
 ## What is here
 
@@ -56,6 +60,7 @@ numbers, as committed.
 | [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
 | [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
 | [`transcript.md`](transcript.md) | the narration as the captions show it, one paragraph per scene, each linked to its time in the video (written by `describe.py`) |
+| [`stale.py`](stale.py) | before a v3: re-reads every fact's quote at `origin/main` or at each open custom-ded PR's head (`--prs`) and lists the facts whose quote changed, with their scene's time. Snapshot: [`out/stale.md`](out/stale.md) |
 | [`answers.py`](answers.py) | collects the answers: reads the comments on issue 524 and PR 527 (and on both uploads when `YOUTUBE_API_KEY` is set), sorts each under its question by its number or by the question on screen at its timestamp, and drafts a comment for each ping issue the question feeds. Writes `/tmp/cuv/answers.md`; posts nothing. `--selftest` checks the sorting offline |
 | [`contact-sheet.jpg`](contact-sheet.jpg), [`sheet.py`](sheet.py) | one frame from the middle of each scene of the uploaded cut, with its time and title, to see the whole video at a glance |
 | [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
@@ -93,6 +98,7 @@ python ../../../youtube/yt_service.py upload /tmp/cuv/cuded-status.mp4 --title "
 python3 describe.py                            # again, so questions.md links each question to its time
 /tmp/venv312/bin/python sheet.py               # contact-sheet.jpg, from the committed cut
 GH_TOKEN=$DEFAULT_WORKFLOW_TOKEN python3 answers.py   # later: the answers so far, sorted, with drafts for the ping issues
+python3 stale.py --prs --out out/stale.md     # later: which of the video's facts the children change
 ```
 
 ## Look and sound
