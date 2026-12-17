@@ -34,7 +34,9 @@ the usual feed on commercial machines (section 2), but on FT-1:
    with every step, and a 36 mm deep pocket has to be cleaned at every alloy change. The Ø40 concept costs about
    $4,500–5,500 and the T3 about $6,000–8,500 (section 6).
 4. **It doesn't save powder or help the robot.** At dose factor 2 the chamber holds about what the hopper holds: 174 g
-   against 164 g for the tensile bars, and 35 g against about 42 g on the Ø40. Neither can be filled from a bottle
+   against 164 g for the tensile bars, and 35 g against about 42 g on the Ø40 (#492 later ran the Ø40 hopper's walls
+   up to 60 mm, ~59 g a fill, for a 15 mm build's 50 g; a chamber would need 35 mm of depth and ~30 mm of piston
+   travel for that build, more than the X-VSR20A's 20 mm, `out/layout.md`). Neither can be filled from a bottle
    through the 21° door. A lance from a bench-mounted arm reaches the hopper with at least 4 mm to spare and misses
    over the chamber by 4 mm on the way out. A chamber cartridge can't be swapped through the door (section 5.2).
 5. **Its real advantage is a dose set by volume.** A step lifts the same volume whatever the lot. The hopper's dose
@@ -400,7 +402,8 @@ Loose fill at 0.52 (Kraner 2020's apparent density). A tapped fill (0.56) adds 8
 - **The Ø40 bed's chamber fits easily:** 30 × 42 mm and 25 mm deep. A second X-VSR20A, the bed piston's stage, covers
   its 19.6 mm of travel (section 6).
 - **Powder:** 174 g for the T3's tensile bars at DF 2, against the T3 hopper's 164 g smallest load (FT-1 README); 35 g
-  for the Ø40's coupons, against the Ø40 hopper's ~30 cm³ (about 42 g loose). About what the hoppers hold.
+  for the Ø40's coupons, against the Ø40 hopper's ~30 cm³ (about 42 g loose). About what the hoppers hold. (#492:
+  the Ø40 hopper now holds ~59 g, enough for a 15 mm build's 50 g; the chamber would need 52 g, 35 mm deep.)
 
 **Layer time.** The recoat sequence as ftctl's Supervisor.build() runs it (return, plate step, 0.10 s settle, spread,
 host), with ftctl's motion settings (return 104 mm/s, spread 40 mm/s, 1000 mm/s²; pistons 5 mm/s, 200 mm/s²). The
