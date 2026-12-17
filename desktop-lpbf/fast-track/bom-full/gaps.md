@@ -26,7 +26,7 @@ Flags raised while resolving them:
 - **MK-22a's counterbores:** the BOM now orders 4 screws and 4 standoffs for the plate's 4 holes. The mirror block's pattern was drawn from listing photos, so measure the block before the plate is made.
 - **MK-15c's screws:** the hole table calls M6 x 35, which engages 1.6 mm of the stage platform's thread. The BOM now orders M6 x 40 (Bolt Depot 22525, 316). Change the callout, and check the platform's thread depth.
 - **MK-04's set screw (hole D):** an M3 x 8 in a 9 mm thread stops about 4.5 mm short of the rod. MK-25's "thread to the socket, M3 x 12" is the pattern to copy. Nothing is reordered until the drawing changes.
-- **MK-31, the dump stand,** has no `fab/parts.py` entry or drawing, so its countersink and its M6 x 30's reach are unchecked.
+- **MK-31, the dump stand,** now has a `fab/parts.py` entry and a drawing (issue 495): the M6 x 30 flat head sits in a Ø14 x 2.5 recess under the plate, so it reaches 5.0 mm into the dump's 6.5 mm deep M6 (flush, 2 mm).
 - **B5's plate** is missing the 2 M6 taps under its brackets' legs (the screws are counted).
 
 | id | part | Ø mm | holes | hole table | what goes in | resolution | BOM line | note |
@@ -79,7 +79,7 @@ Flags raised while resolving them:
 | MK-29 | Heater plate Ø24.8 x 24 (MK-29) | 1.7 | 1 | MK-29c B | thermocouple hole | no screw: another part fills it | (a type K probe, MON6) |  |
 | MK-29 | Substrate disc Ø24.8 x 6 (MK-29) | 2.4 | 2 | MK-29b A | M2 countersunk through holes | counted, not drawn | Bolt Depot 24863 M2 x 8 flat head 316 (the same 2 as MK-29c C) |  |
 | MK-29 | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) | 3.4 | 3 | MK-29a A | M3 clearance through the flange | counted, not drawn | McMaster 92290A113 M3 x 8 SHCS 316 (3, up into MK-03 F) |  |
-| MK-31 | Dump stand (MK-31) | 6.6 | 1 | (no fab/parts.py entry) | M6 clearance up into the beam dump's M6 tap | counted, not drawn | Bolt Depot 6690 M6 x 30 flat head (1) | FLAG: MK-31 has no fab/parts.py entry or drawing, so its countersink and the screw's reach (2 mm into the dump's 6.5 mm thread) are unchecked |
+| MK-31 | Dump stand (MK-31) | 6.6 | 1 | MK-31 B | M6 clearance up into the beam dump's M6 tap | counted, not drawn | Bolt Depot 6690 M6 x 30 flat head (1) | fab/parts.py mk31() (issue 495): 6.6 through, c'sink 90 deg to 13.0 at the floor of a Ø14 x 2.5 recess under the plate, so the flat head reaches 5.0 mm into the dump's 6.5 mm deep M6 (flush, it would reach 2 mm) |
 
 ## 2. Chapter 3's gap banners, one by one
 

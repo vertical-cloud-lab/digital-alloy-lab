@@ -26,3 +26,4 @@ STOCK,stock,McMaster,9008K51,https://www.mcmaster.com/9008K51/,1,31.68,31.68,$31
 STOCK,stock,McMaster,89895K744,https://www.mcmaster.com/89895K744/,1,11.88,11.88,$11.88 for 1 ft (McMaster's table; delivery not shown),,,2026-12-17T04:47Z,0,MK-06a
 STOCK,stock,McMaster,8974K71,https://www.mcmaster.com/8974K71/,1,28.13,28.13,$28.13 for 1/2 ft (McMaster's table; delivery not shown),,,2026-12-17T04:07Z,0,MK-19b
 STOCK,stock,McMaster,8974K77,https://www.mcmaster.com/8974K77/,1,46.75,46.75,$46.75 for 1/2 ft (McMaster's table; delivery not shown),,,2026-12-17T04:08Z,0,MK-21a
+STOCK,stock,Speedy Metals,p-2472,https://www.speedymetals.com/p-2472-3-12-rd-6061-t6511-aluminum-extruded.aspx,2,9.43,18.86,"$9.43 an inch, cut to length (bom-full/reads.csv, read Dec 16; not re-read today)",,,2026-12-16T22:30Z,0,MK-31

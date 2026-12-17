@@ -669,7 +669,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Raw stock for made parts
 
-34 lines, $1,241 in FT-1.
+34 lines, $1,260 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -697,7 +697,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | Speedy Metals | p-2453 | 8 in | 8 | 8 | $18.88 | CAD | B0554 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 3 in | 3 | 3 | $9.24 | CAD | B0555 |
 | F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | Speedy Metals | p-2467 | 7 in | 5 | 5 | $33.67 | CAD | B0556 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 0 in | 0 | 4 | $0.00 | CAD | B0557 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 2 in | 2 | 6 | $18.86 | CAD | B0557 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | Speedy Metals | p-2501 | 13 in | 0 | 6 | $36.79 | CAD | B0558 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | Speedy Metals | p-2505 | 3 in | 3 | 3 | $17.34 | CAD | B0559 |
 | F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | Speedy Metals | p-2507 | 2 in | 2 | 2 | $22.70 | CAD | B0560 |

@@ -29,8 +29,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | Additive Plus (Carpenter Additive) | 2 | $930 |
 | Edmund Optics | 1 | $905 |
 | Zoro, Transcat or Fisher (Ohaus) | 1 | $890 |
+| Speedy Metals | 30 | $811 |
 | eBay (China) | 1 | $809 |
-| Speedy Metals | 29 | $792 |
 | Instrumart (Alpha Omega) | 1 | $791 |
 | Solutions Direct (Saginaw) | 1 | $694 |
 | Swagelok | 8 | $643 |
@@ -481,13 +481,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 |---|---|---|---|---|---|---|---|
 | STX223 (30253006) | Balance, 220 g x 0.001 g, AC adapter or 4 AA cells (Ohaus Scout STX223, 30253006) | 1 x 1 each | $890 | $890 |  | B0593 | [link](https://transcat.com/ohaus-scale-scout-stx-touch-screen-balance-220g) |
 
-## eBay (China): $809
-
-| part number | item | packs | per pack | total | route | BOM row | page |
-|---|---|---|---|---|---|---|---|
-| PXR15I | Acoustic-emission sensor, 150 kHz resonant, integrated 40 dB preamp, BNC (PXR15I; drawn as a MISTRAS R15I-AST) | 1 x 1 each | $809 | $809 |  | B0495 | [link](https://www.ebay.com/itm/167907977766) |
-
-## Speedy Metals: $792
+## Speedy Metals: $811
 
 | part number | item | packs | per pack | total | route | BOM row | page |
 |---|---|---|---|---|---|---|---|
@@ -510,6 +504,7 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | p-2453 | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | 8 x 1 in | $2.36 | $18.88 | shop | B0554 | [link](https://www.speedymetals.com/p-2453-1-34-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2464 | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | 3 x 1 in | $3.08 | $9.24 | shop | B0555 | [link](https://www.speedymetals.com/p-2464-2-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2467 | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | 7 x 1 in | $4.81 | $33.67 | shop | B0556 | [link](https://www.speedymetals.com/p-2467-2-12-rd-6061-t6511-aluminum-extruded.aspx) |
+| p-2472 | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | 2 x 1 in | $9.43 | $18.86 | shop | B0557 | [link](https://www.speedymetals.com/p-2472-3-12-rd-6061-t6511-aluminum-extruded.aspx) |
 | p-2501 | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | 13 x 1 in | $2.83 | $36.79 | shop | B0558 | [link](https://www.speedymetals.com/p-2501-1-34-sq-6061-t6511-aluminum-extruded.aspx) |
 | p-2505 | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | 3 x 1 in | $5.78 | $17.34 | shop | B0559 | [link](https://www.speedymetals.com/p-2505-2-12-sq-6061-t6511-aluminum-extruded.aspx) |
 | p-2507 | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | 2 x 1 in | $11.35 | $22.70 | shop | B0560 | [link](https://www.speedymetals.com/p-2507-3-12-sq-6061-t6511-aluminum-extruded.aspx) |
@@ -520,6 +515,12 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | pc-4469 | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | 11 x 1 in | $0.61 | $6.71 | shop | B0565 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
 | pc-4469-8276 | Tube, 304 stainless, annealed, 1/2 in. OD x 0.035 in. wall, cut to 48 in.: the exhaust lines | 2 x 48 in | $26.40 | $52.80 |  | B0297 | [link](https://www.speedymetals.com/pc-4469-8276-12-od-x-0035-wall-tube-304-stainless-steel-annealed.aspx) |
 | pc-4477-8276 | Tube, 304 stainless, annealed, 3/4 in. OD x 0.065 in. wall, cut to 60 in.: the exhaust tee's stub | 1 x 60 in | $30.00 | $30.00 |  | B0298 | [link](https://www.speedymetals.com/pc-4477-8276-34-od-x-0065-wall-tube-304-stainless-steel-annealed.aspx) |
+
+## eBay (China): $809
+
+| part number | item | packs | per pack | total | route | BOM row | page |
+|---|---|---|---|---|---|---|---|
+| PXR15I | Acoustic-emission sensor, 150 kHz resonant, integrated 40 dB preamp, BNC (PXR15I; drawn as a MISTRAS R15I-AST) | 1 x 1 each | $809 | $809 |  | B0495 | [link](https://www.ebay.com/itm/167907977766) |
 
 ## Instrumart (Alpha Omega): $791
 

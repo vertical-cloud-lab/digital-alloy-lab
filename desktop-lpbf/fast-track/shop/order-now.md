@@ -15,7 +15,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
 - **All of it: $34,006 of hardware, $34,987 with known shipping and the tax on card and
-  eBay buys, against $35,000.** The rest of FT-1's hardware, $31,933, waits for a later budget.
+  eBay buys, against $35,000.** The rest of FT-1's hardware, $31,952, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
     shipping + an import fee; last unit, 30-day returns): buy it first. Zaber's 48 V supply and X-USBDC (C5, M1e) are
@@ -60,10 +60,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
 | now | 23 | $22,766 | $14,987 |
-| soon | 67 | $22,142 | $12,355 |
+| soon | 67 | $22,161 | $12,354 |
 | wait | 21 | $23,955 | $3,378 |
 | dropped | 1 | $0 | $0 |
-| **total** | **112** | **$68,863** | **$30,720** |
+| **total** | **112** | **$68,882** | **$30,720** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -111,7 +111,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | E6 | Door hold-down and relief | soon | buy now | $138 | $0 |  |
 | E7 | 120 mm box fan | soon | buy now | $79 | $0 |  |
 | E8 | Dump water-line glands | soon | buy now | $24 | $0 |  |
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,083 | $630 | after first coupons |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,083 | $650 | after first coupons |
 | G1 | Argon regulator / flowmeter (0-70 scfh) | soon | not ordered for FT-1: G1b (the 86 L/min regulator and RMC-104 flowmeter) serves the Ø40 bed too, so FT-0's 27 L/min line isn't bought again for FT-1 (t3.md) | $0 | $0 |  |
 | G10 | Gas panel hardware | soon | buy now | $344 | $0 |  |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | buy now | $35 | $0 |  |
@@ -742,6 +742,7 @@ McMaster page that was read on Dec 16 said "Delivers tomorrow".
 | 6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long: 2.4 mm a side over the 84 | Speedy Metals p-2507 (6061-T6511 3-1/2 in. square bar, cut to length;  | MK-22b | S1 | 8975K571: $82.33 each; 'Delivers Friday' |
 | 6061 round tube 4 x 1/4 in. wall (101.6 x 6.35; ID 88.9), the OD turned to 95.25 | Speedy Metals p-4630 (6061-T6 round tube 4 in. OD x 0.250 in. wall, cu | MK-10a | S2 | 9056K51: $50.12 for 1/2 ft (McMaster's table; delivery not shown) |
 | 1-3/4 in. 6061 plate (44.45), 140 x 140 | Speedy Metals p-2335 (6061-T6511 flat bar 1-3/4 x 5-1/2 in., cut to le | MK-10c | S2 | 89155K974: $75.04 (McMaster's table; its 6 x 12 in. size, 89155K194, $131.09, 'Delivers Friday') |
+| 6061 round bar 3-1/2 in. (88.9), the OD as extruded, sawn 31 long | Speedy Metals p-2472 (6061-T6511 round bar 3-1/2 in., cut to length, 2 | MK-31 | S2 | p-2472: $9.43 an inch, cut to length (bom-full/reads.csv, read Dec 16; not re-read today) |
 | McMaster 8489K75 Macor rod, 5/16 in. x 6 in. (parts.csv H4) | McMaster 8489K75 | MK-03s | FT-0 | 8489K75 (Macor): $68.59 each; 'Delivers tomorrow' |
 | seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 89 long | Speedy Metals pc-4469 (304 tube 1/2 in. OD x 0.035 in. wall, cut to le | MK-06a | FT-0 | 89895K744: $11.88 for 1 ft (McMaster's table; delivery not shown) |
 | 6061 round bar 2 in. (50.8), 50 long each | Speedy Metals p-2464 (6061-T6511 round bar 2 in., cut to length; bom-f | MK-19b | FT-0 | 8974K71: $28.13 for 1/2 ft (McMaster's table; delivery not shown) |

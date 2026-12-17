@@ -77,18 +77,18 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $72,002 | $9,461 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $72,160 | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $72,021 | $9,691 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $72,179 | |
 | **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$34,006** | |
 | + shipping known but not in the prices | $410 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,661; ME Orders and POs are exempt) | $571 | |
 | **Now, total against the $35,000 cap** | **$34,987** | |
 | Headroom under the cap | $13 | |
-| Now, if tax were charged on everything | $36,950 | |
-| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$31,933** | |
+| Now, if tax were charged on everything | $36,949 | |
+| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$31,952** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $7,211 | |
-| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $27,842-28,332 | |
-| **Full machine, now + later** | **$65,939** | |
+| Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $27,861-28,351 | |
+| **Full machine, now + later** | **$65,958** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -137,7 +137,7 @@ in the BOM, marked with its phase.
 | 2 | Automatic changeover (G2c) | defer (issue 495, new row) | $1,974 | 1 | $1,974 | with G2b, and only if EHS allows two FT-1 cylinders on a manifold |
 | 3 | Coaxial photodiode branch (MON4, MK-22) | defer | $1,916 | 1 | $1,916 | after first coupons |
 | 4 | NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP | already in the lab | $3,190 | 2 | $1,595 | if the lab's Nilfisk fails either check, buy S20 (McMaster 5572N116, $3,189.78 read Dec 17) |
-| 5 | Raking lights (MON2, MK-21) | defer | $1,440 | 1 | $1,440 | after first coupons |
+| 5 | Raking lights (MON2, MK-21) | defer | $1,460 | 1 | $1,460 | after first coupons; after first coupons, with MON2 |
 | 6 | Glovebox (P1): a glove bag | substitute | $2,600 | 2 | $1,300 | next budget (if EHS or the first loads call for a glovebox) |
 | 7 | Vacuum drying oven and pump (P3) | defer (issue 495, new row) | $2,598 | 2 | $1,299 | before reused powder is loaded, or if the first coupons show hydrogen porosity |
 | 8 | Chilled-water loop (L10w): a TEYU CW-6000DN chiller | substitute | $2,273 | 2 | $1,137 | if Facilities approves the tie-in and a later budget pays for it |
@@ -166,7 +166,7 @@ in the BOM, marked with its phase.
 | 31 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
 | 32 | 63 µm sieve (P5): the lab's | already in the lab (issue 495, new row) | $187 | 1 | $187 | if the lab's 63 µm sieve isn't stainless, or can't be kept for AlSi10Mg |
 | 33 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$38,154** | | | |
+| | **all cuts** | | **$38,173** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -176,7 +176,7 @@ What each cut gives up:
 2. **Automatic changeover (G2c)** ($1,974, risk 1): No automatic switchover: G2b's manual header feeds both cylinders together, so both run down together.
 3. **Coaxial photodiode branch (MON4, MK-22)** ($1,916, risk 1): No coaxial melt-pool photodiode; leave room behind the scan head's input mirror. The coaxial branch plate and its standoffs.
 4. **NFPA 484 vacuum (S20): the lab's Nilfisk CFM 118EXP** ($3,190, risk 2): Nothing if the Nilfisk passes: its nameplate must show Class II Div 1 Group E and Nilfisk must accept AlSi10Mg in writing.
-5. **Raking lights (MON2, MK-21)** ($1,440, risk 1): No raking lights for layer images. The light port block's hardware.
+5. **Raking lights (MON2, MK-21)** ($1,460, risk 1): No raking lights for layer images. MK-21a's 4 in. of the 2-1/2 in. bar: the light-port blocks are made with MON2 (MK-29a's 3 in. stays now). The light port block's hardware.
 6. **Glovebox (P1): a glove bag** ($2,600, risk 2): Powder is loaded in an argon-flushed two-hand glove bag, not a rigid glovebox; slower, single use.
 7. **Vacuum drying oven and pump (P3)** ($2,598, risk 2): No drying: each build takes fresh powder from a sealed container, opened under argon in the glove bag.
 8. **Chilled-water loop (L10w): a TEYU CW-6000DN chiller** ($2,273, risk 2): A TEYU CW-6000DN chiller on a dedicated 20 A circuit (Facilities' work, kept apart) puts 1.9-2.5 kW into the room, where the loop puts 0.3 kW.
@@ -334,6 +334,7 @@ Building the glovebox, the cylinder stand and the lights later takes **$3,601-4,
 | MON8b | 1 | $58 | after first coupons |
 | C7 | 2 | $53 | after first coupons |
 | MK-22 | 3 | $44 | after first coupons |
+| B0556 | 1 | $19 | after first coupons, with MON2 |
 | MK-21 | 3 | $13 | after first coupons |
 | B0555 | 1 | $9 | after first coupons |
 | MK-20 | 1 | $0 | after first coupons |
@@ -362,11 +363,11 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Gas nozzle and exhaust | $1,661 | $1,661 | $0 |
 | Scan-head frame | $1,454 | $1,454 | $0 |
 | Safety chain | $1,221 | $1,221 | $0 |
-| Raw stock for made parts | $865 | $803 | $9 |
+| Raw stock for made parts | $883 | $803 | $28 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
 | Added lines (substitutes) | $0 | $3,745 | $0 |
-| **total** | **$72,160** | **$34,006** | **$31,933** |
+| **total** | **$72,179** | **$34,006** | **$31,952** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

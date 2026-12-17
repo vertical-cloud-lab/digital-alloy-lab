@@ -1,28 +1,28 @@
 {
   "cap": 35000.0,
-  "before_hardware_order_rows": 72002.16,
-  "before_hardware_with_dec17_reads": 72160.18,
-  "services_order_rows": 9460.97,
-  "now_hardware": 34006.1,
+  "before_hardware_order_rows": 72021.02,
+  "before_hardware_with_dec17_reads": 72179.04,
+  "services_order_rows": 9691.28,
+  "now_hardware": 34005.72,
   "now_shipping_known": 410.16,
   "now_taxed_purchases": 7661.33,
   "now_sales_tax": 570.77,
-  "now_total": 34987.03,
-  "headroom": 12.97,
-  "now_total_if_tax_on_everything": 36949.71,
-  "later_hardware": 31933.01,
+  "now_total": 34986.65,
+  "headroom": 13.35,
+  "now_total_if_tax_on_everything": 36949.31,
+  "later_hardware": 31952.25,
   "later_if_owned_items_fail_checks": 7211.14,
-  "full_machine_hardware": 65939.11,
+  "full_machine_hardware": 65957.97,
   "passes": true,
   "order_list_under_cap_by_group": {
-    "soon": 12354.65,
+    "soon": 12354.27,
     "wait": 3378.31,
     "now": 14987.1
   },
   "order_now_total": 14987.1,
-  "order_soon_total": 12354.65,
+  "order_soon_total": 12354.27,
   "order_wait_total": 3378.31,
-  "order_list_total_now": 30720.06,
+  "order_list_total_now": 30719.68,
   "not_on_order_list_now": 3286.04,
   "byu_later_saves": [
     3601.0,
@@ -33,8 +33,8 @@
     34.0
   ],
   "later_hardware_if_byu_built": [
-    27842.01,
-    28332.01
+    27861.25,
+    28351.25
   ],
   "by_area": {
     "Lab safety equipment": {
@@ -113,9 +113,9 @@
       "later": 0.0
     },
     "Raw stock for made parts": {
-      "before": 864.55,
-      "now": 803.05,
-      "later": 9.24
+      "before": 883.41,
+      "now": 802.67,
+      "later": 28.48
     },
     "Services": {
       "before": 800.0,
@@ -194,7 +194,7 @@
     },
     {
       "cut": "Raking lights (MON2, MK-21)",
-      "saved_now": 1440.44,
+      "saved_now": 1459.68,
       "risk": 1,
       "categories": [
         "defer"

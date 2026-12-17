@@ -531,7 +531,7 @@ stock-services.csv,10,B0550,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar,
 stock-services.csv,11,B0548,F1,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length",Raw stock for made parts,6.0,6.12,0.0,6.0,6.12,0.0,6.0,6.12,0.0
 stock-services.csv,12,B0547,F1t,fab,shop,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Raw stock for made parts,0.0,0.0,0.0,7.0,6.16,0.0,0.0,0.0,0.0
 stock-services.csv,13,B0541,F1,fab,shop,raw stock,"6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length",Raw stock for made parts,6.0,3.12,0.0,6.0,3.12,0.0,6.0,3.12,0.0
-stock-services.csv,14,B0557,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Raw stock for made parts,0.0,0.0,0.0,0.0,0.0,0.0,4.0,37.72,0.0
+stock-services.csv,14,B0557,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Raw stock for made parts,2.0,18.86,0.0,2.0,18.86,0.0,6.0,56.58,0.0
 stock-services.csv,15,B0556,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Raw stock for made parts,5.0,24.05,0.0,7.0,33.67,0.0,5.0,24.05,0.0
 stock-services.csv,16,B0555,F1,fab,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Raw stock for made parts,3.0,9.24,0.0,3.0,9.24,0.0,3.0,9.24,0.0
 stock-services.csv,17,B0554,F1,fixed,shop,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Raw stock for made parts,8.0,18.88,0.0,8.0,18.88,0.0,8.0,18.88,0.0

@@ -164,8 +164,8 @@ def main() -> None:
           "now orders M6 x 40 (Bolt Depot 22525, 316). Change the callout, and check the platform's thread depth.",
           "- **MK-04's set screw (hole D):** an M3 x 8 in a 9 mm thread stops about 4.5 mm short of the rod. MK-25's "
           "\"thread to the socket, M3 x 12\" is the pattern to copy. Nothing is reordered until the drawing changes.",
-          "- **MK-31, the dump stand,** has no `fab/parts.py` entry or drawing, so its countersink and its M6 x 30's reach "
-          "are unchecked.",
+          "- **MK-31, the dump stand,** now has a `fab/parts.py` entry and a drawing (issue 495): the M6 x 30 flat head "
+          "sits in a Ø14 x 2.5 recess under the plate, so it reaches 5.0 mm into the dump's 6.5 mm deep M6 (flush, 2 mm).",
           "- **B5's plate** is missing the 2 M6 taps under its brackets' legs (the screws are counted).",
           "",
           md(res, ["pid", "part", "dia", "n", "fab_hole", "what_goes_in", "resolution", "bom_line", "note"],

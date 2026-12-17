@@ -87,7 +87,7 @@ Mostly holes that are drilled at assembly and not drawn (the bench top, the cabi
 
 ## Semantic check, fab hole tables against the BOM
 
-245 hole groups and fastener groups checked; 43 didn't match.
+245 hole groups and fastener groups checked; 42 didn't match.
 
 | area | piece | hole | size | n | status | callout | note |
 |---|---|---|---|---|---|---|---|
@@ -107,7 +107,6 @@ Mostly holes that are drilled at assembly and not drawn (the bench top, the cabi
 | enclosure-optics | S5 | - |  |  | fastener with no hole | Door switch D4NS-2CF: 2 x M4 x 35 into the cube's right plate (not drawn) | 2 M4 taps in a P108171 flange, not drawn or tabled |
 | enclosure-optics | S5 | - |  |  | fastener with no hole | Keys D4DS-K1 on their L-brackets: 2 x M4 x 12 a key, 2 a bracket foot (not drawn) | the L-bracket is not in fab/parts.py and the door holes are not drawn; the beam tube's key (2 more screws) is not drawn at all |
 | enclosure-optics | S6 | - |  |  | fastener with no hole | 4 x M3 x 6 button heads through the 67L075 thermostats' TO-220 tabs (not drawn) | no M3 taps for the thermostats in MK-10 or MK-02 (2 on the beam tube, 2 on the window ring) |
-| enclosure-optics | MK-31 | - |  |  | fastener with no hole | The dump's M6 through the stand: 1 x M6 x 30 flat head (not drawn) | MK-31 has no fab/parts.py entry, so no holes are tabled: a c'sink under the plate (it stands on the deck) and the length (2 mm into the dump's 6.5 deep M6) need checking |
 | enclosure-optics | E7 | - |  |  | fastener with no hole | Fan bracket feet to the wall (not drawn) | the bracket's two 18 mm feet (fan.py) have no holes or fasteners; nothing is ordered for them |
 | frame | B5 fiber mast base plate (1/2 in. 6061-T651, 152 x 145) | C | M6 | 2 | fastener with no hole | M6 taps for B5's two 30-4302s' plate legs (parts.csv B5 'cut and tapped'; not drawn in the plate) | the screws are drawn (2 of B5's 4 M6 x 12); add the taps to the plate's drawing |
 | frame | B5 fiber mast base plate (1/2 in. 6061-T651, 152 x 145) | D | M6 | 2 | count differs | M6 taps for L12's two mast-foot 30-4302s, whose plate legs sit on this plate | the model has 2 bracket legs on the plate with neither screw nor tap (they had #10 wood screws before #409); the BOM adds 2 x M6 x 12, and the plate needs 2 more M6 taps (4 in all) |
