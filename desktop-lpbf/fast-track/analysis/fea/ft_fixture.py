@@ -27,7 +27,12 @@ What is modeled (CalculiX, C3D10, modal):
 - the options for decision 9: the base frame's eight 30-2565 knee braces (B10, basebrace), every base and back-post
   joint doubled, every frame joint welded or doweled (joints='rigid': 1e9 N mm/rad and 1e6 N/mm, ten times the
   doubled bracket; 1e10 left SPOOLES a spurious 0 Hz mode), the frame in steel (mat='steel'), and a 3/4 in. aluminum
-  or 1-2 in. steel plate set into the bench top under the machine (mplate, mplate_mat).
+  or 1-2 in. steel plate set into the bench top under the machine (mplate, mplate_mat);
+- decision 9's stand (#494, floor='pedestal'): a welded steel pedestal from the slab up under the bench top, under the
+  machine's footprint (PED): a 1 in. steel plate bonded under the maple (the machine's foot plates and hold-downs bolt
+  through the maple into it), four 3 x 3 x 1/4 in. square tube legs on anchored base plates, and an X of 2 x 2 x 1/4 in.
+  angles in each of its four faces (axial springs, SPRINGA, their mass at their ends); the bench's own legs anchored
+  (B7) as in 'anchor'.
 
 Each mode is classified by how far the focused spot moves relative to the bed: the head (a rigid body) and the box
 (a rigid body) are each followed to the build plate's center, and their difference is the spot's error, as a share
@@ -176,6 +181,20 @@ CASES = {
     "g4b_rigid_bench_steel_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
                                        base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel",
                                        mk09=True),
+    # decision 9's fix, priced and modeled (#494): the machine on a welded steel pedestal (PED) under the bench top, the
+    # bench anchored as drawn. The frame as drawn (T-slot, B10), welded or doweled aluminum, and welded steel, each with
+    # MK-09 at 7.14 kg and at its real 10.37 kg
+    "g4b_pedestal_braces": dict(variant="front_lower_back_g4b", tie="plate", floor="pedestal", braces="stiff", base="mid",
+                                backpost="mid", basebrace="mid"),
+    "g4b_pedestal_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="pedestal", braces="stiff",
+                                     base="mid", backpost="mid", basebrace="mid", mk09=True),
+    "g4b_pedestal_rigidjoints": dict(variant="front_lower_back_g4b", tie="plate", floor="pedestal", braces="stiff",
+                                     base="stiff", backpost="stiff", basebrace="stiff", joints="rigid"),
+    "g4b_pedestal_steel": dict(variant="front_lower_back_g4b", tie="plate", floor="pedestal", braces="stiff", base="stiff",
+                               backpost="stiff", basebrace="stiff", joints="rigid", mat="steel"),
+    "g4b_pedestal_steel_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="pedestal", braces="stiff",
+                                    base="stiff", backpost="stiff", basebrace="stiff", joints="rigid", mat="steel",
+                                    mk09=True),
 }
 
 
@@ -226,8 +245,26 @@ def eq_bar(m, steel, z_top=None, legs_xy=None):
 
 MPLATE_XY = (-375.0, 320.0, -248.0, 205.0)   # under the front-post foot plates and the base frame, 12 mm over each
 
+# Decision 9's stand (#494): a welded steel pedestal under the bench top, under the machine (install/bench-stiffness.md).
+# The plate over MPLATE_XY's footprint, 1 in. A36 under the maple's underside; a 3 x 3 x 1/4 in. A500 square tube leg
+# under each corner, its outer faces PED['leg_in'] in from the plate's edges, on a 1/2 in. base plate with two 1/2 in.
+# Titen HD; an X of 2 x 2 x 1/4 in. A36 angles in each face, each end 60 mm from the leg's end (welded gussets). The legs'
+# feet: ANCHOR_KT and PED['anchor_kr'] (a 6 x 6 x 1/2 in. base plate on two anchors, est.).
+PED = dict(xy=MPLATE_XY, plate_t=25.4, leg=(76.2, 6.35), leg_in=10.0, base_t=12.7, end=60.0,
+           brace_A=605.0, brace_kg_m=4.75, anchor_kr=1.0e7)
 
-def bench_bodies(parts, zb, with_frame=True, mplate=0.0, mplate_mat="al"):
+
+def ped_legs(zb):
+    """The pedestal's four legs (x0, x1, y0, y1, z0, z1, wall, 'z'): from the base plates up to the plate's underside."""
+    x0, x1, y0, y1 = PED["xy"]
+    s, t = PED["leg"]
+    li = PED["leg_in"]
+    zf = zb - FIX.BENCH["height"]
+    z0, z1 = zf + PED["base_t"], zb - FIX.BENCH["top_t"] - PED["plate_t"]
+    return [(xa, xa + s, ya, ya + s, z0, z1, t, "z") for xa in (x0 + li, x1 - li - s) for ya in (y0 + li, y1 - li - s)]
+
+
+def bench_bodies(parts, zb, with_frame=True, mplate=0.0, mplate_mat="al", ped=False):
     """The bench group's bodies (one conformal mesh): the top, the two foot plates, and the frame members."""
     B = FIX.BENCH
     w = B["wood"]
@@ -263,6 +300,17 @@ def bench_bodies(parts, zb, with_frame=True, mplate=0.0, mplate_mat="al"):
                 bodies.append((f"bench {kind} {j}", cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, cq.Vector(x0, y0, z0))))
                 mats.append(mat)
                 eqs.append(dict(kind=kind, bb=[round(v, 1) for v in (x0, x1, y0, y1, z0, z1)], rho_scale=round(mat["rho"] / steel["rho"], 3)))
+    if ped:                                        # decision 9's pedestal (#494): its plate bonded under the top, its legs
+        x0, x1, y0, y1 = PED["xy"]
+        zt = bb[4]
+        bodies.append(("pedestal plate", cq.Solid.makeBox(x1 - x0, y1 - y0, PED["plate_t"], cq.Vector(x0, y0, zt - PED["plate_t"]))))
+        mats.append(dict(steel))
+        for j, lg in enumerate(ped_legs(zb)):
+            bbm, mat, _ = eq_bar(lg, steel)
+            x0_, x1_, y0_, y1_, z0_, z1_ = bbm
+            bodies.append((f"pedestal leg {j}", cq.Solid.makeBox(x1_ - x0_, y1_ - y0_, z1_ - z0_, cq.Vector(x0_, y0_, z0_))))
+            mats.append(mat)
+            eqs.append(dict(kind="pedestal leg", bb=[round(v, 1) for v in bbm], rho_scale=round(mat["rho"] / steel["rho"], 3)))
     return bodies, mats, eqs
 
 
@@ -395,7 +443,7 @@ def geometry(case, zb):
                                  env=("cyl", (p0, p1, 15.0))))
             geo["base_braces"].append([nm, p0.round(1).tolist(), p1.round(1).tolist()])
     bodies, mats, eqs = bench_bodies(parts, zb, with_frame=case["floor"] != "rigid_top", mplate=case.get("mplate", 0.0),
-                                     mplate_mat=case.get("mplate_mat", "al"))
+                                     mplate_mat=case.get("mplate_mat", "al"), ped=case["floor"] == "pedestal")
     geo["G"].append(dict(name="bench", kind="bench", bodies=bodies, mats=mats, env=("mesh", None)))
     geo["bench_eq"] = eqs
     geo["extra"] = [[list(map(float, a)), list(map(float, b))] for a, b in extra]
@@ -709,6 +757,37 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
                 for d in (1, 2, 3):
                     add_spring("FAT", d, ANCHOR_KT, r1)
                     add_spring("FAR", d, ANCHOR_KR, r2)
+        if floor == "pedestal":
+            # decision 9's pedestal (#494): each leg's foot anchored; an X of angles in each face as axial springs
+            legs = ped_legs(zb)
+            Sb = []
+            ends = {}
+            for k, lg in enumerate(legs):
+                x0, x1, y0, y1, z0, z1 = lg[:6]
+                bbm, _, _ = eq_bar(lg, FIX.BENCH["steel"])
+                ex0, ex1, ey0, ey1 = bbm[:4]
+                inl = (q[:, 0] > ex0 - 0.05) & (q[:, 0] < ex1 + 0.05) & (q[:, 1] > ey0 - 0.05) & (q[:, 1] < ey1 + 0.05)
+                sel = ids_g[inl & (q[:, 2] < z0 + 0.05)]
+                r1, r2 = rigid(f"PLEG{k}", sel, ((x0 + x1) / 2, (y0 + y1) / 2, z0))
+                for d in (1, 2, 3):
+                    add_spring("PAT", d, ANCHOR_KT, r1)
+                    add_spring("PAR", d, PED["anchor_kr"], r2)
+                for tag_, zc in (("lo", z0 + PED["end"]), ("hi", z1 - PED["end"])):
+                    sel = ids_g[inl & (np.abs(q[:, 2] - zc) <= 20.0)]
+                    c = ((x0 + x1) / 2, (y0 + y1) / 2, zc)
+                    ends[(k, tag_)] = (rigid(f"PB{k}{tag_}", sel, c)[0], c)
+            # faces: legs 0 (x-, y-), 1 (x-, y+), 2 (x+, y-), 3 (x+, y+): pairs sharing x or y
+            for a, b in ((0, 1), (2, 3), (0, 2), (1, 3)):
+                for lo, hi in ((a, b), (b, a)):
+                    (n1, c1), (n2, c2) = ends[(lo, "lo")], ends[(hi, "hi")]
+                    L = float(np.linalg.norm(np.subtract(c2, c1)))
+                    Sb.append((n1, n2, 200e3 * PED["brace_A"] / L))
+                    for n_ in (n1, n2):
+                        mass_el(n_, PED["brace_kg_m"] * L * 1e-3 / 2)
+            for n1, n2, kax in Sb:
+                es = f"SPB{el}"
+                L_extra.append(f"*ELEMENT, TYPE=SPRINGA, ELSET={es}\n{el},{n1},{n2}\n*SPRING, ELSET={es}\n\n{kax:.6E}\n")
+                el += 1
         if floor == "wall":
             # two ties at the top's back edge, near the ends, along y
             B = FIX.BENCH
@@ -804,7 +883,8 @@ def classify(m, blk, refs, groups):
 def mesh_cache(case, hmax, hbench):
     """The pickled mesh for a case: every input that changes the mesh is in the key."""
     gkey = hashlib.sha1(json.dumps([case["variant"], case["floor"] == "rigid_top", bool(case.get("basebrace")), case.get("mplate", 0.0), FIX.BENCH.get("leg"), FIX.BENCH.get("rail"),
-                                    FIX.BENCH.get("top_t"), FIX.BENCH.get("low"), FIX.FOOT, hmax, hbench],
+                                    FIX.BENCH.get("top_t"), FIX.BENCH.get("low"), FIX.FOOT, hmax, hbench]
+                                   + ([PED] if case["floor"] == "pedestal" else []),
                                    default=str).encode()).hexdigest()[:10]
     return RUN / f"mesh_{case['variant'] or 'g3'}_{gkey}.pkl"
 
@@ -864,6 +944,12 @@ SUMMARY_ROWS = [   # (label, run), top to bottom
     ("anchored, welded aluminum, 1 in. steel plate in the top", "g4b_anchor_rigid_steelplate_h12_25"),
     ("anchored, welded steel, 1 in. steel plate in the top", "g4b_anchor_steel_steelplate_h12_25"),
     ("anchored, welded steel, 2 in. steel plate in the top", "g4b_anchor_steel_steelplate50_h12_25"),
+    ("On decision 9's welded steel pedestal (#494)", None),
+    ("T-slot as drawn (B10)", "g4b_pedestal_braces_h12_25"),
+    ("    the same, MK-09 at 10.37 kg", "g4b_pedestal_braces_mk09_h12_25"),
+    ("welded or doweled aluminum (every joint rigid)", "g4b_pedestal_rigidjoints_h12_25"),
+    ("welded steel (every joint rigid)", "g4b_pedestal_steel_h12_25"),
+    ("    the same, MK-09 at 10.37 kg", "g4b_pedestal_steel_mk09_h12_25"),
 ]
 INK, INK2, GRID, BAND = "#191919", "#666666", "#e6e6e6", "#ececec"
 
@@ -961,6 +1047,11 @@ TABLE_ROWS = [   # (support, frame and fixturing, run) for fixturing.md
     ("Global bench", "anchored, welded aluminum, 1 in. steel plate in the top", "g4b_anchor_rigid_steelplate"),
     ("Global bench", "anchored, welded steel, 1 in. steel plate in the top", "g4b_anchor_steel_steelplate"),
     ("Global bench", "anchored, welded steel, 2 in. steel plate in the top", "g4b_anchor_steel_steelplate50"),
+    ("pedestal (#494)", "T-slot as drawn (B10)", "g4b_pedestal_braces"),
+    ("pedestal (#494)", "the same, MK-09 at 10.37 kg", "g4b_pedestal_braces_mk09"),
+    ("pedestal (#494)", "welded or doweled aluminum", "g4b_pedestal_rigidjoints"),
+    ("pedestal (#494)", "**welded steel**", "g4b_pedestal_steel"),
+    ("pedestal (#494)", "**the same, MK-09 at 10.37 kg**", "g4b_pedestal_steel_mk09"),
 ]
 
 
