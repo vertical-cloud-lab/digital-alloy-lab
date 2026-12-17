@@ -138,7 +138,10 @@ inside the skirt's top edge, so the shield on the bed's side of it is just a 2 m
   against a push-pull force gauge at the cord, stalls at about 10 N. Check that a normal stroke at the commanded
   speed still runs with the brush fitted and a dose on the plate.
 - **Recording it:** keep the value in ftctl's stage settings, which belong to the supervisor run (PR 510), so a
-  controller swap restores it. The value is set on the bench; nothing in the repo fixes it yet.
+  controller swap restores it. The value is set on the bench; nothing in the repo fixes it yet. ftctl already scales
+  a stage's run current for the piston's stall-margin test (`ZaberAxis.set_run_current` in
+  [`../control/ftctl/hw/zaber.py`](../control/ftctl/hw/zaber.py)), so the recoater's limit can use the same call
+  at startup.
 - **Why 10 N:** 2.6 times the 3.9 N a stroke needs (estimate). At 10 N the crash moments fall to a quarter of the
   pitch rating (§1).
 
@@ -175,3 +178,12 @@ inside the skirt's top edge, so the shield on the bed's side of it is just a 2 m
 | R3e | Strip brush, aluminum back, 3/4 in. trim, conductive fill, 8 in. long | 1 (+1 spare) | $10–25 each | estimate |
 | R3f | Aluminum angle 1/2 × 1/2 × 1/16 in., 8 in.; 3 × 3/32 in. blind rivets | 1 | $5–10 | estimate |
 | R3g | Push-pull force gauge, 0–10 N (if the lab has none) | 1 | $30–60 | estimate |
+
+## Sources
+
+- Zaber X-LSM-E series: 25 N continuous thrust, 4 N·m pitch, as recorded from Zaber's datasheet in
+  [`../cad/ft_vendor.py`](../cad/ft_vendor.py); documents at <https://www.zaber.com/products/linear-stages/X-LSM-E/documents>
+- The recoater's geometry: [`../cad/ft_model.py`](../cad/ft_model.py) and [`../fab/parts.py`](../fab/parts.py) (mk28,
+  mk12), as of this branch
+- The vibration motor (QFF-130DHVZ-12290, 11,000 rpm, R9 × 7.2 weight): row M3 of [`../parts.csv`](../parts.csv),
+  and its vendor model in [`../cad/vendor/motion-powder/`](../cad/vendor/motion-powder/)

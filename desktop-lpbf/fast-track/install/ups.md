@@ -240,3 +240,20 @@ These are rows for [`bom-rows.csv`](bom-rows.csv).
   needed (§4).
 - **The 2015 laser's restart behavior** (§7). Check it on arrival.
 - **The real load on battery.** Measure it on day 1 (§2).
+
+## Sources
+
+- Eaton 5PX1500RTG2 datasheet (rating, transfer, outlets, communication ports, weight, operating range), read
+  2026-12-17: <https://assets.tripplite.com/product-pdfs/en/5px1500rtg2.pdf>
+- Eaton 5PX G2 Advanced User Guide, 614-40095-00 (transfer modes, output signals and the relay, settings menus, cold
+  start and auto restart, the battery-mode short-circuit limit, recharge times, battery life), a reseller's copy read
+  2026-12-17: <https://inquirecontent2.ingrammicro.com/User-Manual/1070843311.pdf>
+- Eaton's battery runtime table for the 5PX1500RTG2 (internal batteries), read 2026-12-17:
+  <https://eg.eaton.com/ups-battery-runtime/en-us/5PX1500RTG2>
+- Mean Well SDR-240, HDR-60 and HDR-150 specifications (hold-up time at 115 VAC), read 2026-12-17:
+  <https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF>,
+  <https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF>,
+  <https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF>
+- The price: [`../../electrical-bom.csv`](../../electrical-bom.csv) row E9-12 (CDW, eaton.com list, read 2026-11-22)
+- What the UPS carries and what ftctl does on a cut: PR 510's `config.Ups` and the `POWER_LOST` fault
+  (<https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/510>)
