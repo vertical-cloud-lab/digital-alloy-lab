@@ -88,4 +88,4 @@ NUCOBAM states DN40, PN40 and 27 bar (S1) and an 8 mm wall (S2). The demonstrato
 
 ## Printing it on FT-1
 
-The body is about 250 x 145 x 115 mm, so FT-1 takes it whole only at about 0.1x. The 8 mm pressure wall with the undercut under the rim and the nozzle junction are the features to test at full size: print the slab on T3, or the whole body at ~0.1x as a shape model.
+The body is about 236 x 145 x 115 mm, so FT-1 takes it whole only at about 0.13x (D40). The 8 mm pressure wall with the undercut under the rim and the nozzle junction are the features to test at full size: print the slab on T3, or the whole body at ~0.13x as a shape model.

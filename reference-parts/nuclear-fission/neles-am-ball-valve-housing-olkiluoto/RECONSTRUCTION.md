@@ -80,4 +80,4 @@ Fortum and Valve World state only that the printed housing is 20 x 40 cm (S1, S2
 
 ## Printing it on FT-1
 
-The housing is about 200 x 150 x 160 mm, too big for FT-1 whole (best below 0.1x). The slab through the ball cavity, bore and stem bore at full size is the useful coupon: it holds the thick pressure wall around the cavity and the internal bores that would need support or a self-supporting (teardrop) roof when printed with the flow axis horizontal.
+The housing is about 200 x 150 x 160 mm, too big for FT-1 whole (best about 0.1x, on the D40 plate). The slab through the ball cavity, bore and stem bore at full size is the useful coupon: it holds the thick pressure wall around the cavity and the internal bores that would need support or a self-supporting (teardrop) roof when printed with the flow axis horizontal.

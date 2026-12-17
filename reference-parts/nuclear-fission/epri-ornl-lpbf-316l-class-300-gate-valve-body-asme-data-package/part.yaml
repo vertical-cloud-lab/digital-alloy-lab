@@ -1,7 +1,7 @@
 slug: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package
 part: Class 300 gate valve body (2 in bore), LPBF 316L ASME Section III data-package component
 catalog_id: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package
-generated_utc: '2026-12-17T22:01:08Z'
+generated_utc: '2026-12-17T22:18:04Z'
 fidelity:
   grade: C
   reason: The slides state four dimensions (8 in, 2 in bore, 4 in OD, 1/2 in thick) and the 23.6 lb mass, with photos

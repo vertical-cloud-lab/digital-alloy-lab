@@ -61,4 +61,4 @@ The 2020 slides state the straight pipe tee as 105 mm wide x 210 mm tall (S2 p.2
 
 ## Printing it on FT-1
 
-The tee is 210 mm tall, so FT-1 takes it whole only at about 0.17x. The crotch, where the branch bore breaks into the run, is the feature that matters for a pressure fitting; print it as a full-size 11 mm slab on T3 (axes in the plate plane, so the bores print as open half-channels), or the whole tee at ~0.17x.
+The tee is 210 mm tall, so FT-1 takes it whole only at about 0.18x (T3, laid down). The crotch, where the branch bore breaks into the run, is the feature that matters for a pressure fitting; print it as a full-size 11 mm slab on T3 (axes in the plate plane, so the bores print as open half-channels), or the whole tee at ~0.18x.

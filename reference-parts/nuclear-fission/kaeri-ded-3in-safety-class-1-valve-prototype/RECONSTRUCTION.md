@@ -83,4 +83,4 @@ The paper's abstract states a 3 in valve whose DED body is 300 mm long and weigh
 
 ## Printing it on FT-1
 
-The valve is about 300 x 210 x 300 mm, so FT-1 takes it only as a ~0.05x shape model. The DED-specific features are the thick pressure walls and the internal S-path; a full-size slab through the seat deck shows the deck, port and chamber walls, printed flat on T3.
+The valve is about 300 x 210 x 300 mm, so FT-1 takes it only as a ~0.07x shape model. The DED-specific features are the thick pressure walls and the internal S-path; a full-size slab through the seat deck shows the deck, port and chamber walls, printed flat on T3.

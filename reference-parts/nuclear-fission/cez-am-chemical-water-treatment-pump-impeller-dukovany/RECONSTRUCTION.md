@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-CEZ states the 190 mm diameter, the austenitic stainless steel and "several kilograms" (S1). The researcher scaled the eye wear ring, eye, hub nose, bore, rim thickness and outlet width from CEZ's two oblique gallery photos, correcting the vertical extents for the ~47 deg view. The closed impeller is built with the field's `radial_impeller()` (nf_shapes.py): 6 mm back and front shrouds (half of the 21 mm rim less the 9 mm outlet), six log-spiral blades, a front shroud coned up from the 9 mm outlet to a 20 mm inlet width, and a 17 mm eye wear ring; then a 34 mm hub nose inside the eye and the 17 mm keyed bore. The model weighs about 3.4 kg in 316L, consistent with "several kilograms".
+CEZ states the 190 mm diameter, the austenitic stainless steel and "several kilograms" (S1). The researcher scaled the eye wear ring, eye, hub nose, bore, rim thickness and outlet width from CEZ's two oblique gallery photos, correcting the vertical extents for the ~47 deg view. The closed impeller is built with the field's `radial_impeller()` (nf_shapes.py): 6 mm back and front shrouds (half of the 21 mm rim less the 9 mm outlet), six log-spiral blades, a front shroud coned up from the 9 mm outlet to a 20 mm inlet width, and a 17 mm eye wear ring; then a 34 mm hub nose inside the eye and the 17 mm keyed bore. The model weighs about 3.0 kg in 316L, consistent with "several kilograms".
 
 ## Dimensions
 
@@ -74,4 +74,4 @@ CEZ states the 190 mm diameter, the austenitic stainless steel and "several kilo
 
 ## Printing it on FT-1
 
-At 190 mm across and ~61 mm tall the impeller does not fit FT-1 whole (best about 0.18x on T3, height-limited, which puts the blades near 0.7 mm). Print full-size sections instead: a rim sector on T3 (back shroud down, blade roots up) to check the 4 mm blades and their fillets, or the hub nose with its keyed 17 mm bore on D40. The closed passages of the whole impeller need powder removal through the 9 mm outlets.
+At 190 mm across and ~61 mm tall the impeller does not fit FT-1 whole (best about 0.19x on the D40 plate, which puts the blades near 0.75 mm). Print full-size sections instead: a rim sector on T3 (back shroud down, blade roots up) to check the 4 mm blades and their fillets, or the hub nose with its keyed 17 mm bore on D40. The closed passages of the whole impeller need powder removal through the 9 mm outlets.

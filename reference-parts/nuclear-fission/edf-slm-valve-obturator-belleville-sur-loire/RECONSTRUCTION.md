@@ -54,7 +54,7 @@ EDF's interview (S1) reports the replacement but gives no geometry; EDF R&D says
   - D40 (39.8 mm, 15 mm tall): largest scale 0.405 (up axis z, height 37.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.347 (up axis z, height 37.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole plug at about 0.55x on D40, or a full-size 11 mm slice through the seat cone and stem bore (60 x 37 mm) on T3
+- Full-size section that fits: the whole plug at about 0.4x on D40, or a full-size 11 mm slice through the seat cone and stem bore (60 x 37 mm) on T3
 
 ## Printing it on FT-1
 

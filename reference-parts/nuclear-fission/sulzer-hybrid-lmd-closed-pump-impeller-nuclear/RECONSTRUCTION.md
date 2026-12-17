@@ -69,4 +69,4 @@ No dimension is published (S1). The impeller is drawn with the field's `radial_i
 
 ## Printing it on FT-1
 
-At ~350 mm across the impeller is far beyond FT-1 (best about 0.1x). The rim sector at full size on T3 tests the blade roots and shroud; a powder-bed print is a different route from Sulzer's hybrid DED, so it compares geometry, not process.
+At ~350 mm across the impeller is far beyond FT-1 (best about 0.12x, on T3). The rim sector at full size on T3 tests the blade roots and shroud; a powder-bed print is a different route from Sulzer's hybrid DED, so it compares geometry, not process.

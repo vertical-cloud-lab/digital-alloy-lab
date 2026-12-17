@@ -1,7 +1,7 @@
 slug: nucobam-framatome-lpbf-316l-debris-filter-demonstrator
 part: Fuel-assembly debris filter plate (in-core demonstrator)
 catalog_id: nucobam-framatome-lpbf-316l-debris-filter-demonstrator
-generated_utc: '2026-12-17T22:13:18Z'
+generated_utc: '2026-12-17T22:17:49Z'
 fidelity:
   grade: C
   reason: 'The rib thickness (0.45 +-0.1 mm) and maximum fillet (R0.5) are toleranced callouts on the published

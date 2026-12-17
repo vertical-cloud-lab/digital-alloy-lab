@@ -62,4 +62,4 @@ The only source (S1, from CGN) names the part, the EAM235 alloy (C, Si, Mn, Cr, 
 
 ## Printing it on FT-1
 
-A ~500 mm, ~270 mm deep head is far beyond FT-1 (and was made by wire-arc DED, not LPBF). For a material comparison, print a full-size block of the flange-to-wall corner on T3.
+A ~500 mm, ~240 mm deep head is far beyond FT-1 (and was made by wire-arc DED, not LPBF). For a material comparison, print a full-size block of the flange-to-wall corner on T3.

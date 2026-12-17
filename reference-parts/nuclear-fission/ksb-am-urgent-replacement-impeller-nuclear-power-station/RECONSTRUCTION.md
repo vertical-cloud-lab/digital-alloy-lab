@@ -66,4 +66,4 @@ No geometry is published (S1). The part is drawn as a typical closed single-suct
 
 ## Printing it on FT-1
 
-A 160 mm, ~55 mm tall impeller does not fit FT-1 whole (best about 0.2x, height-limited). As a coupon for this class of part, print a full-size rim sector on T3 (back shroud down, blade roots up), or the whole impeller at the best scale as a shape demonstrator; its closed passages need powder removal through the 10 mm outlets.
+A 160 mm, 51 mm tall impeller does not fit FT-1 whole (best about 0.22x, on the D40 plate). As a coupon for this class of part, print a full-size rim sector on T3 (back shroud down, blade roots up), or the whole impeller at the best scale as a shape demonstrator; its closed passages need powder removal through the 10 mm outlets.

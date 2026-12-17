@@ -72,4 +72,4 @@ No drawing or dimension is published. The researcher scaled Ringhals' photo of t
 
 ## Printing it on FT-1
 
-The support is about 300 x 180 x 350 mm, far beyond FT-1 (best about 0.03x). Print a full-size slice of the arm-to-band junction on T3 to test the thick organic section and its fillet, or the whole support at small scale as a shape model (thin lugs will be lost).
+The support is about 300 x 180 x 350 mm, far beyond FT-1 (best about 0.08x, on the D40 plate). Print a full-size slice of the arm-to-band junction on T3 to test the thick organic section and its fillet, or the whole support at small scale as a shape model (thin lugs will be lost).

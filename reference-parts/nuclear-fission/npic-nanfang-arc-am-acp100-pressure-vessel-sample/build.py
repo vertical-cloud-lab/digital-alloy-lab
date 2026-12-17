@@ -68,7 +68,7 @@ part = Part(
     role='Test piece for the reactor pressure vessel of the ACP100 (Linglong One) small modular reactor, printed to show that a heavy low-alloy steel vessel section can be made by arc-based AM [S1][S2][S3]',
     method='Xinhua reports that NPIC printed the first ACP100 pressure vessel sample using Nanfang Zengcai\'s heavy-metal 3D printing (S1); NPIC\'s review says the small-reactor vessel work used 508-III steel (S3). No geometry is published. The sample is drawn as a 1 m shell ring with a 100 mm wall (the researcher\'s estimates; the full ACP100 vessel is ~3.4 m across, est.), 600 mm tall, with one radial nozzle boss through the wall at mid-height. Treat every number as a placeholder.',
     section_suggestion='a full-size 108 x 47 x 11 mm block across the 100 mm wall, on the T3 plate',
-    print_note='A 1 m, ~2.5 t shell is far beyond FT-1 and was made by wire-arc DED in a low-alloy steel FT-1 does not print. The only meaningful FT-1 print is a full-size block across the wall for comparison with a 316L coupon.',
+    print_note='A 1 m, ~1.4 t shell is far beyond FT-1 and was made by wire-arc DED in a low-alloy steel FT-1 does not print. The only meaningful FT-1 print is a full-size block across the wall for comparison with a 316L coupon.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

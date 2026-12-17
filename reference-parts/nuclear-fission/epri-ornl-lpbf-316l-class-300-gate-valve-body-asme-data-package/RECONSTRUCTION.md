@@ -63,4 +63,4 @@ The EPRI slides give the three data-package components with dimensions "8 in dia
 
 ## Printing it on FT-1
 
-The body is about 203 x 102 x 169 mm, too big for FT-1 (best about 0.1x). The crotch where the 1/2 in neck wall meets the run is the stress-critical feature of a gate valve body; print it as a full-size slab on T3 with the run axis horizontal, or the whole body at ~0.1x as a shape model.
+The body is about 203 x 102 x 169 mm, too big for FT-1 (best about 0.15x, on the D40 plate). The crotch where the 1/2 in neck wall meets the run is the stress-critical feature of a gate valve body; print it as a full-size slab on T3 with the run axis horizontal, or the whole body at ~0.15x as a shape model.

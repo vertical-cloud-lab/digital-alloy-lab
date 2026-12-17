@@ -71,4 +71,4 @@ No drawing or dimension is published. KHNP's photo of the printed wheel on its m
 
 ## Printing it on FT-1
 
-The 250 mm wheel does not fit FT-1 whole: at the best scale (about 0.05x, limited by the 11 mm build height) the 1.5 mm blades fall far below the laser's resolution. Print a full-size arc segment of the blade row instead (front ring down, blades growing up, 11 mm tall on T3): it tests 1.5 mm free-standing curved blades at the real pitch, which is the hard feature of this part.
+The 250 mm wheel does not fit FT-1 whole: at the best scale (about 0.07x, on the D40 plate) the 1.5 mm blades fall far below the laser's resolution. Print a full-size arc segment of the blade row instead (front ring down, blades growing up, 11 mm tall on T3): it tests 1.5 mm free-standing curved blades at the real pitch, which is the hard feature of this part.

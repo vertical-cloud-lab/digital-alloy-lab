@@ -88,4 +88,4 @@ Kinectrics' case study shows the printed manifold beside the conventionally made
 
 ## Printing it on FT-1
 
-At about 100 x 100 x 240 mm the manifold is beyond FT-1 (best about 0.06x). The drilled-gallery junctions are what an AM manifold changes: print the full-size slab through the ports and gallery on T3 (bores lying flat need a teardrop roof or supports), or the D-shaped head (100 x 50 mm) as a coupon.
+At about 100 x 100 x 240 mm the manifold is beyond FT-1 (best about 0.14x, on the D40 plate). The drilled-gallery junctions are what an AM manifold changes: print the full-size slab through the ports and gallery on T3 (bores lying flat need a teardrop roof or supports), or the D-shaped head (100 x 50 mm) as a coupon.

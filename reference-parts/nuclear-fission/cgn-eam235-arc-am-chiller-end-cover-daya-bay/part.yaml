@@ -1,7 +1,7 @@
 slug: cgn-eam235-arc-am-chiller-end-cover-daya-bay
 part: Chiller end cover (head) of the compressed-air production system refrigeration unit
 catalog_id: cgn-eam235-arc-am-chiller-end-cover-daya-bay
-generated_utc: '2026-12-17T22:12:05Z'
+generated_utc: '2026-12-17T22:17:39Z'
 fidelity:
   grade: D
   reason: CGN's report (S1) gives the part type, the EAM235 alloy and the arc-based process, but no size, photo

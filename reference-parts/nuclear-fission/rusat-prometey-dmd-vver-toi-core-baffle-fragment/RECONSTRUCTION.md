@@ -72,4 +72,4 @@ WNN reports a 1 m high baffle fragment printed by RusAT's DMD machine (2.2 m x 1
 
 ## Printing it on FT-1
 
-The fragment is about 1.7 m across and 1 m tall (and was made by powder DED, not LPBF): FT-1 can only make a ~0.01x shape model or a full-size slice of the wall with a cooling channel for material comparison.
+The fragment is about 1.7 m across and 1 m tall (and was made by powder DED, not LPBF): FT-1 can only make a ~0.03x shape model or a full-size slice of the wall with a cooling channel for material comparison.

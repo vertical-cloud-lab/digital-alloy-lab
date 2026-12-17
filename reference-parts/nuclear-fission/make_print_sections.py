@@ -54,6 +54,11 @@ SECTIONS = {
          "the gasket face of the ring flange at full size, 11 mm deep: part of the octagonal ring-joint groove and "
          "one 25.4 mm bolt hole, the features a Section III data package measures after machining"),
     ],
+    "nucobam-framatome-lpbf-316l-debris-filter-demonstrator": [
+        ("whole-patch", "whole", {}, 1.0,
+         "the modeled 11 x 11-cell patch of the debris filter at full size: 0.45 mm ribs (the drawing's callout), "
+         "two lattice layers and a ringed through-hole; the open cells must be cleared of powder"),
+    ],
     "westinghouse-am-thimble-plugging-device-byron-1": [
         ("rodlet-tip-15mm", "box", dict(x0=-44.8, x1=-30.8, y0=68.6, y1=82.6, z0=-180.0, z1=-165.0), 1.0,
          "the last 15 mm of one printed 316L rodlet at full size: the reduced tip and conical point (print it "

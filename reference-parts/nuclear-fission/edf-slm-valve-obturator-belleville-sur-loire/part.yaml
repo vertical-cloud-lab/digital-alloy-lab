@@ -1,7 +1,7 @@
 slug: edf-slm-valve-obturator-belleville-sur-loire
 part: Valve obturator (closure plug/disc) for an auxiliary-circuit valve, printed replacement
 catalog_id: edf-slm-valve-obturator-belleville-sur-loire
-generated_utc: '2026-12-17T22:11:36Z'
+generated_utc: '2026-12-17T22:17:35Z'
 fidelity:
   grade: D
   reason: EDF states only that a rusted valve obturator on an auxiliary circuit at Belleville-sur-Loire was replaced
@@ -138,5 +138,5 @@ files:
   step: edf-slm-valve-obturator-belleville-sur-loire.step
   stl: edf-slm-valve-obturator-belleville-sur-loire.stl
   render: render.png
-section_suggestion: the whole plug at about 0.55x on D40, or a full-size 11 mm slice through the seat cone and stem
+section_suggestion: the whole plug at about 0.4x on D40, or a full-size 11 mm slice through the seat cone and stem
   bore (60 x 37 mm) on T3

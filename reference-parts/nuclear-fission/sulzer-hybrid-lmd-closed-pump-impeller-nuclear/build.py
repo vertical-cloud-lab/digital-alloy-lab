@@ -76,7 +76,7 @@ part = Part(
     role='Closed pump impeller for a nuclear application, made by Sulzer\'s hybrid laser metal deposition and milling route [S1][S2]',
     method='No dimension is published (S1). The impeller is drawn with the field\'s `radial_impeller()` (nf_shapes.py) as a typical closed single-suction impeller: 350 mm across (the researcher\'s estimate; the LASERTEC 65 DED hybrid limits it to ~650 mm, S3), eye 0.42 x D2, outlet width 0.05 x D2, six log-spiral blades at low angles (15-20 deg) so each channel wraps about 210 deg, a coned front shroud, an eye neck and a keyed hub. In Sulzer\'s route the hub, back shroud and blade roots are the machined wrought core and the rest is deposited radially (S2); the model does not split them.',
     section_suggestion='a full-size 11 mm slice of the back shroud with blade roots, as a ~100 x 47 mm rim sector, on the T3 plate',
-    print_note='At ~350 mm across the impeller is far beyond FT-1 (best about 0.1x). The rim sector at full size on T3 tests the blade roots and shroud; a powder-bed print is a different route from Sulzer\'s hybrid DED, so it compares geometry, not process.',
+    print_note='At ~350 mm across the impeller is far beyond FT-1 (best about 0.12x, on T3). The rim sector at full size on T3 tests the blade roots and shroud; a powder-bed print is a different route from Sulzer\'s hybrid DED, so it compares geometry, not process.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

@@ -1,7 +1,7 @@
 slug: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine
 part: Centrifugal pump impeller (working wheel) for the uranium conversion (sublimate) plant
 catalog_id: tvel-rusmelt-am-pump-impeller-siberian-chemical-combine
-generated_utc: '2026-12-17T22:09:54Z'
+generated_utc: '2026-12-17T22:17:32Z'
 fidelity:
   grade: D
   reason: Rosatom publishes no dimension, blade count or photo of the part; it says only that the impeller has a
