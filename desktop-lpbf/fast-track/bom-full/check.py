@@ -1,7 +1,7 @@
 """Check one or more line files: each line's quantity per configuration, its errors, and which of
 the area's model parts no line claims yet. Every run also checks FT-1's hardware against the $35,000 cap
 (issue 544, ../budget-35k/): it fails if the `now` total is over the cap, and reports the `later` total and
-shop time and services apart.
+BYU's own shop time apart (bought services, such as an outside shop's EDM, count as hardware).
 
     python check.py lines/frame.csv [--area frame] [--quiet] [--no-cap]
     python check.py --cap          # the cap check alone
@@ -29,16 +29,21 @@ def cap_check() -> int:
     with open(HERE / "bom-full.csv", newline="") as fh:
         bom = list(csv.DictReader(fh))
     hw = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] != "Services")
-    sv = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] == "Services")
+    # BYU's own shop time is labor, outside the cap; a bought service (an outside shop's EDM) counts as hardware
+    # (Sterling, Dec 17 07:52 UTC).
+    byu = lambda r: (r["vendor"] or "").strip().lower().startswith("byu")
+    sv = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] == "Services" and byu(r))
+    bought = sum(float(r["ext_FT-1"] or 0) for r in bom if r["subassembly"] == "Services" and not byu(r))
     ok = t["now_total"] <= CAP_USD
     print("\nHardware cap (issue 544, budget-35k/):")
-    print(f"  now (first working FT-1, Ø40 bed): ${t['now_hardware']:,.0f} hardware + ${t['now_shipping_known']:,.0f} "
+    print(f"  now (first working FT-1, the Ø40 and T3 beds): ${t['now_hardware']:,.0f} hardware + ${t['now_shipping_known']:,.0f} "
           f"known shipping + ${t['now_sales_tax']:,.0f} tax = ${t['now_total']:,.0f} against ${CAP_USD:,.0f}: "
           f"{'PASS' if ok else 'FAIL'} (headroom ${CAP_USD - t['now_total']:,.0f})")
     print(f"  later (deferred and upgrades): ${t['later_hardware']:,.0f}; full machine ${t['full_machine_hardware']:,.0f}; "
           f"+${t['later_if_owned_items_fail_checks']:,.0f} only if owned items fail their checks")
-    print(f"  shop time and services, outside the cap: ${t['services_order_rows']:,.0f} (order rows)")
-    print(f"  bom-full.csv, all three beds, shop route: ${hw:,.0f} hardware + ${sv:,.0f} shop time and services")
+    print(f"  BYU shop time, outside the cap: ${t['services_order_rows']:,.0f} (order rows)")
+    print(f"  bom-full.csv, all three beds, shop route: ${hw + bought:,.0f} hardware (with ${bought:,.0f} of bought "
+          f"services) + ${sv:,.0f} BYU shop time")
     if not ok:
         print(f"  ERROR the now total ${t['now_total']:,.0f} is over the ${CAP_USD:,.0f} hardware cap")
     return 0 if ok else 1
