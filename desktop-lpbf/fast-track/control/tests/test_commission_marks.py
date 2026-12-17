@@ -122,6 +122,17 @@ def test_calorimetry_numbers():
     assert not c.zero_check([0.41, 0.42, 0.40, 0.49, 0.41])["passed"]
 
 
+def test_series_opposed_pair():
+    # NIST type T: 0.790 mV at 20 C, 1.196 mV at 30 C (Monograph 175 table values)
+    assert abs(c.type_t_uV(20.0) - 790.0) < 1.0 and abs(c.type_t_uV(30.0) - 1196.0) < 1.0
+    zero = 12e-6                                    # the pair's raw offset, laser off
+    for rise in (0.287, 2.875):
+        v = zero + (c.type_t_uV(20.0 + rise) - c.type_t_uV(20.0)) * 1e-6
+        assert abs(c.pair_rise_K(v, zero, water_C=20.0) - rise) < 1e-6
+    v = (c.type_t_uV(22.875) - c.type_t_uV(20.0)) * 1e-6
+    assert abs(c.pair_rise_K(v, 0.0, water_C=22.0) / 2.875 - 1) < 0.005    # 2 K off in the water: under 0.5 %
+
+
 class Calorimeter:
     """The dump's water as a first-order lag on the power delivered: gain x each list's mean power over the time it
     ran (the list starts are recorded by wrapping the scan card's start)."""

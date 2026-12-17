@@ -515,6 +515,30 @@ def zero_check(means_K: Sequence[float], band_K: float = MARKS.zero_band_K) -> d
     return dict(zero_K=z, max_dev_K=dev, n=len(a), passed=dev <= band_K)
 
 
+# NIST ITS-90 type T, 0 to 400 C: E (uV) = sum c_i t^i (source: NIST Monograph 175)
+TYPE_T_UV = (0.0, 3.8748106364e1, 3.3292227880e-2, 2.0618243404e-4, -2.1882256846e-6, 1.0996880928e-8,
+             -3.0815758772e-11, 4.5479135290e-14, -2.7512901673e-17)
+
+
+def type_t_uV(t_C: float) -> float:
+    """[4] The type T thermocouple's EMF in uV at t_C against 0 C (ITS-90 polynomial)."""
+    return sum(c * t_C ** i for i, c in enumerate(TYPE_T_UV))
+
+
+def pair_rise_K(volts_V: float, zero_V: float = 0.0, water_C: float = 20.0) -> float:
+    """[4] The rise (outlet - inlet) in K from the two type T probes wired in series opposition and read as one
+    voltage: the zero (laser off) subtracted, then E(water + rise) - E(water) solved for the rise. water_C is the
+    inlet water's temperature: the Seebeck coefficient moves 0.2 % a kelvin near 20 C, so +-2 K in it is +-0.4 % in
+    the rise."""
+    e = (volts_V - zero_V) * 1e6
+    e0 = type_t_uV(water_C)
+    d = 0.0
+    for _ in range(4):                       # Newton on E(water + d) - E(water) = e
+        s = type_t_uV(water_C + d + 0.5) - type_t_uV(water_C + d - 0.5)
+        d -= (type_t_uV(water_C + d) - e0 - e) / s
+    return d
+
+
 def calorimetric_power(dT_K: float, flow_Lpm: float, duty: float = 1.0, rho: float = RHO_WATER,
                        cp: float = CP_WATER) -> float:
     """[4] Watts from the zeroed rise dT_K at flow_Lpm, divided by the list's duty (laser-on time over list time)."""
