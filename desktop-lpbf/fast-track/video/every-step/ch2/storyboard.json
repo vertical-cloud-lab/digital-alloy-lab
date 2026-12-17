@@ -1,0 +1,5268 @@
+{
+ "chapter": 2,
+ "title": "Making parts",
+ "beats": [
+  {
+   "id": "2.0001",
+   "section": "Making parts",
+   "heading": "Making parts",
+   "say": "Chapter 2. Making the parts. Every piece FT-1 needs is machined here, printed, or cut by a vendor, in the order the winter-break plan makes them.",
+   "visual": {
+    "type": "title",
+    "text": "Making parts",
+    "sub": "Every piece FT-1 needs, in the order the winter-break plan makes them: 43 pieces from S1 to FT-1"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0002",
+   "section": "Making parts",
+   "heading": "What this chapter shows",
+   "say": "FT-1 needs 43 made pieces. Each machined piece gets its stock, its setups, the toolpath from its real program, and the measurement that releases it to assembly. Printed parts and vendor parts appear on the day they are printed or arrive.",
+   "visual": {
+    "type": "list",
+    "title": "FT-1's pieces, by where they are made",
+    "rows": [
+     {
+      "text": "Turned on the ST-25Y mill-turn",
+      "value": "10",
+      "tag": "source"
+     },
+     {
+      "text": "Milled on the DM-1",
+      "value": "5",
+      "tag": "source"
+     },
+     {
+      "text": "Milled on the VF-4 (4th axis)",
+      "value": "1",
+      "tag": "source"
+     },
+     {
+      "text": "Printed on the H2D",
+      "value": "4",
+      "tag": "source"
+     },
+     {
+      "text": "Laser cut by OSH Cut",
+      "value": "9",
+      "tag": "source"
+     },
+     {
+      "text": "Laser cut by SendCutSend",
+      "value": "13",
+      "tag": "source"
+     },
+     {
+      "text": "Bought (a clamp collar)",
+      "value": "1",
+      "tag": "source"
+     },
+     {
+      "text": "of these, waiting on a design decision",
+      "value": "6",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-1T3 and FT-1V pieces: not in this video",
+      "value": "36",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Source",
+     "v": "shop plan, PR 466: shop/out/routes.csv",
+     "tag": "source"
+    },
+    {
+     "k": "Order",
+     "v": "shop/out/break-plan.csv, Dec 17 to Jan 6",
+     "tag": "source"
+    },
+    {
+     "k": "Dates",
+     "v": "planned, not booked",
+     "tag": "estimate"
+    }
+   ],
+   "min_s": 9
+  },
+  {
+   "id": "2.0003",
+   "section": "Making parts",
+   "heading": "The shop's machines",
+   "say": "The machines are the ones issue 455 lists in the ME prototyping lab: a Haas mill-turn, two Haas mills, two routers, a press brake, a plasma table and a CO2 laser. A lab assistant runs or signs off every Haas session.",
+   "visual": {
+    "type": "table",
+    "title": "117 EB and the lab (shop/machines.csv)",
+    "cols": [
+     "Machine",
+     "Size and key spec",
+     "Used here for"
+    ],
+    "rows": [
+     [
+      "Haas ST-25Y mill-turn",
+      "Ø298 × 572 mm cut, 3 in. bar, live tools, Y ±51",
+      "the 21 turned pieces"
+     ],
+     [
+      "Haas DM-1 drill-mill",
+      "508 × 406 × 394 mm, 10,000 rpm, 18+1 tools",
+      "small and medium milled pieces"
+     ],
+     [
+      "Haas VF-4 with a rotary",
+      "1270 × 508 × 635 mm, 8,100 rpm",
+      "large plates, tilted faces, slitting"
+     ],
+     [
+      "ShopSabre PRO 404 router",
+      "1524 × 1270 × 305 mm cut area",
+      "PEEK plates (after FT-1)"
+     ],
+     [
+      "ShopSabre IS-M 408 router",
+      "1270 × 2489 × 305 mm cut area",
+      "spoilboards, fixture plates, templates"
+     ],
+     [
+      "Langmuir Titan 25T brake",
+      "25 t, 838 mm bend length",
+      "fallback: re-bending a changed part"
+     ],
+     [
+      "Plasma table",
+      "make and bed size not given",
+      "fallback: blanks for a changed part"
+     ],
+     [
+      "Epilog CO2 laser",
+      "1016 × 711 mm work area",
+      "engraved IDs, drill templates"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "gap",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "min_s": 10
+  },
+  {
+   "id": "2.0004",
+   "section": "Making parts",
+   "heading": "The printers",
+   "say": "The printers are the lab's H2D, the open-frame Bambu and Prusa printers, and a Form 4 resin printer. Only the H2D has a heated chamber for polycarbonate, so it prints the four parts that go on the machine.",
+   "visual": {
+    "type": "table",
+    "title": "Printers (shop/machines.csv)",
+    "cols": [
+     "Printer",
+     "Build volume",
+     "Used here for"
+    ],
+    "rows": [
+     [
+      "Bambu Lab H2D (the lab's)",
+      "325 × 320 × 325 mm, 65 °C chamber",
+      "the four PC parts on the machine"
+     ],
+     [
+      "Bambu Lab A1, A1 mini (2)",
+      "256³ and 180³ mm",
+      "fit-check copies, mounts"
+     ],
+     [
+      "Prusa MK3S, MK4S",
+      "250 × 210 × 210-220 mm",
+      "fit-check copies"
+     ],
+     [
+      "Prusa XL 5-tool",
+      "360 × 360 × 360 mm",
+      "beam-tube half-shells, deck template"
+     ],
+     [
+      "Formlabs Form 4",
+      "200 × 125 × 210 mm, resin",
+      "cold-flow copies, jigs and gauges"
+     ],
+     [
+      "Bambu Lab H3C",
+      "330 × 320 × 325 mm",
+      "not here yet: a few months"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "min_s": 7
+  },
+  {
+   "id": "2.0005",
+   "section": "Making parts",
+   "heading": "Shop hours to FT-1, by machine",
+   "say": "To FT-1, the plan's shop work is about 104 hours of people and machines. The bench and the CAM take the most; of the machines, the mill-turn is the busiest, so it is booked first.",
+   "visual": {
+    "type": "table",
+    "title": "Recommended mix, S1 to FT-1 (shop/out/summary.json)",
+    "cols": [
+     "Machine or work",
+     "Hours to FT-1",
+     "Every piece"
+    ],
+    "rows": [
+     [
+      "ST-25Y mill-turn",
+      "19.3",
+      "24.6 / 44.0 / 70.3"
+     ],
+     [
+      "DM-1",
+      "12.6",
+      "13.3 / 31.2 / 50.3"
+     ],
+     [
+      "VF-4",
+      "7.5",
+      "13.6 / 23.5 / 32.2"
+     ],
+     [
+      "Bench: deburr, taps, potting, receiving",
+      "30.7",
+      "43.2 / 52.3 / 68.3"
+     ],
+     [
+      "CAM at a desk (allowance)",
+      "34.1",
+      "43.4 / 88.4 / 137.6"
+     ],
+     [
+      "People and machines",
+      "104.3",
+      "138.8 / 240.6 / 360.4"
+     ],
+     [
+      "H2D printing, unattended",
+      "7.7",
+      "4.9 / 7.7 / 10.8"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Basis",
+     "v": "fab model's allowances moved onto the machines (route.py)",
+     "tag": "model"
+    },
+    {
+     "k": "Outside cutting",
+     "v": "$938 low end, 30 pieces",
+     "tag": "source"
+    },
+    {
+     "k": "Timed?",
+     "v": "no piece has been made or timed",
+     "tag": "gap"
+    }
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "2.0006",
+   "section": "Making parts",
+   "heading": "Who does the work, and how",
+   "say": "Three builders do the shop work over the break, with a remote reviewer checking each day's programs and videos. One person runs each machine, a lab assistant runs or signs off every Haas session, and every session is filmed on a neck-mounted camera for review.",
+   "visual": {
+    "type": "list",
+    "title": "Roles in the break plan (shop/break-plan.md)",
+    "rows": [
+     {
+      "text": "Builder A: CAM, prints, bookings; the box on the VF-4",
+      "value": "Dec 17-18, Jan 4-6",
+      "tag": "estimate"
+     },
+     {
+      "text": "Builders B and C: the Haas machines and the bench",
+      "value": "Dec 21 on",
+      "tag": "estimate"
+     },
+     {
+      "text": "Remote reviewer: programs and videos, each shop day",
+      "value": "from Dec 19",
+      "tag": "estimate"
+     },
+     {
+      "text": "117 EB lab assistant: runs or signs off each Haas session"
+     },
+     {
+      "text": "The PI: orders through ME Orders, approvals"
+     },
+     {
+      "text": "One person per machine; each machine at most",
+      "value": "7 h a day",
+      "tag": "source"
+     },
+     {
+      "text": "Every session filmed on the neck-mounted POV camera"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Where",
+     "v": "Haas machines in 117 EB; assembly in CB 154",
+     "tag": "source"
+    },
+    {
+     "k": "Break hours",
+     "v": "117 EB's hours over the break aren't known",
+     "tag": "gap"
+    },
+    {
+     "k": "Not confirmed",
+     "v": "who signs people off over the break",
+     "tag": "gap"
+    }
+   ],
+   "min_s": 8
+  },
+  {
+   "id": "2.0007",
+   "section": "Making parts",
+   "heading": "Not done before the first cut",
+   "say": "Some things are not done before the first cut, and they show up as gaps through this chapter. The mill programs are posted for LinuxCNC, not for the Haas control, and none has been proven out on the machine's graphics. The mill-turn's programs are not written, and no piece has been made, timed or measured.",
+   "visual": {
+    "type": "list",
+    "title": "Open before any metal is cut (fab/review-r3.md, shop/README.md)",
+    "rows": [
+     {
+      "text": "A Haas post: the programs are LinuxCNC posts (M2, no %)",
+      "tag": "gap"
+     },
+     {
+      "text": "A prove-out on the Haas control's graphics",
+      "tag": "gap"
+     },
+     {
+      "text": "Programs for the ST-25Y mill-turn",
+      "value": "none",
+      "tag": "gap"
+     },
+     {
+      "text": "Ramp entries into pockets and profiles (they plunge)",
+      "tag": "gap"
+     },
+     {
+      "text": "Walls deeper than the flutes: MK-15c_C",
+      "value": "28 vs 25.4 mm",
+      "tag": "source"
+     },
+     {
+      "text": "... and MK-11b_A (now cut by a vendor)",
+      "value": "10.0 vs 9.5 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Tool numbers up to T36; the DM-1 holds",
+      "value": "18+1",
+      "tag": "source"
+     },
+     {
+      "text": "Fixtures: sacrificial plates, soft jaws, disc plate",
+      "value": "not drawn",
+      "tag": "gap"
+     },
+     {
+      "text": "Nothing confirmed with the shop yet",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Programs",
+     "v": "138 mill setups, 428 operations, posted",
+     "tag": "source"
+    },
+    {
+     "k": "Checked by",
+     "v": "two G-code checkers and a voxel cut (agent)",
+     "tag": "source"
+    },
+    {
+     "k": "Checked by a machinist",
+     "v": "no",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not done: a Haas post, a prove-out, and every ST-25Y program",
+   "min_s": 10
+  },
+  {
+   "id": "2.0008",
+   "section": "Making parts",
+   "heading": "How to read a toolpath clip",
+   "say": "Each clip is a top view of one setup, drawn from its posted program. The blue is what the tool has cut, dark at the top face and light at the bottom of the stock. Dashed gray lines are rapids, the orange ring is the tool at its real diameter, and the clock is machine time from the program's own feeds, run as a time-lapse.",
+   "visual": {
+    "type": "list",
+    "title": "The clips (gcode_anim.py)",
+    "rows": [
+     {
+      "text": "Top view of one setup; the spindle comes down from above"
+     },
+     {
+      "text": "Gray box: the stock, at its sawn size"
+     },
+     {
+      "text": "Blue: what the tool has cut, dark = shallow, light = deep"
+     },
+     {
+      "text": "Dashed gray: rapid moves"
+     },
+     {
+      "text": "Orange ring: the tool, at its real diameter"
+     },
+     {
+      "text": "Clock: feeds as programmed, rapids at 25.4 m/min",
+      "value": "model",
+      "tag": "model"
+     },
+     {
+      "text": "Amber, bottom right: the time-lapse factor"
+     },
+     {
+      "text": "FALLBACK: a posted mill program the plan doesn't use"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Programs",
+     "v": "fab/gcode/*.ngc (FreeCAD 1.0.2, linuxcnc post)",
+     "tag": "source"
+    },
+    {
+     "k": "Recount check",
+     "v": "within 0.01 min of cam.json, all 32 setups",
+     "tag": "model"
+    },
+    {
+     "k": "Not shown",
+     "v": "tool changes, loading, touch-off"
+    }
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "2.0009",
+   "section": "Thu Dec 17",
+   "heading": "Thursday, December 17",
+   "say": "Thursday, December 17. Nothing is cut yet.",
+   "visual": {
+    "type": "title",
+    "text": "Thursday, December 17",
+    "sub": "Orders go out · the H2D prints the target stand · fit-check prints · CAM for Monday"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0010",
+   "section": "Thu Dec 17",
+   "heading": "The orders go out (chapter 1)",
+   "say": "The orders from chapter 1 go out today: bar and plate for the shop from McMaster, and the flat parts from the two laser-cutting vendors. The plan expects the stock on Monday, the OSH Cut parts on Tuesday, and the SendCutSend parts the Monday after Christmas.",
+   "visual": {
+    "type": "list",
+    "title": "When things arrive, in the plan (shop/break-plan.md)",
+    "rows": [
+     {
+      "text": "Shop stock from McMaster, ordered Dec 17",
+      "value": "Mon Dec 21",
+      "tag": "estimate"
+     },
+     {
+      "text": "OSH Cut parts, will-call in Spanish Fork",
+      "value": "Tue Dec 22",
+      "tag": "estimate"
+     },
+     {
+      "text": "SendCutSend parts",
+      "value": "Mon Dec 28",
+      "tag": "estimate"
+     },
+     {
+      "text": "The purge box (E1): no lead time on its page",
+      "value": "Jan 4",
+      "tag": "gap"
+     },
+     {
+      "text": "Black anodizing of the port blocks: finisher not chosen",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Orders",
+     "v": "the PI, through ME Orders"
+    },
+    {
+     "k": "Booked",
+     "v": "nothing is booked or ordered yet",
+     "tag": "gap"
+    },
+    {
+     "k": "Details",
+     "v": "every order line: the ordering chapter"
+    }
+   ],
+   "min_s": 6
+  },
+  {
+   "id": "2.0011",
+   "section": "Thu Dec 17",
+   "heading": "H2D: the guide-laser target stand",
+   "say": "First on the H2D: the guide-laser target stand, in polycarbonate, about five hours unattended. Before sending, the builder reads both installed nozzle diameters off the printer. This print uses one nozzle, and it must be 0.2 or 0.4 millimeters.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-18a.png",
+    "caption": "drawn as a milled block; printed as a ribbed shell"
+   },
+   "facts": [
+    {
+     "k": "Printer",
+     "v": "H2D, one 0.4 mm nozzle, PC",
+     "tag": "source"
+    },
+    {
+     "k": "Profile",
+     "v": "0.2 mm, 3 walls, 25 % gyroid",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "5.2 h printer, 79.0 g",
+     "tag": "model"
+    },
+    {
+     "k": "Check first",
+     "v": "both nozzle diameters, read off the printer"
+    },
+    {
+     "k": "Session",
+     "v": "Thu Dec 17, 5.2 h (2.3-7.3), builder A",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0012",
+   "section": "Thu Dec 17",
+   "heading": "Fit-check copies on the open printers",
+   "say": "The open printers start plastic copies for fit checks: the window stack, the beam tube's half-shells, and the T3 parts. They let the team check the fits on the box door and the beam's clearance before the lathe and the slitting saw commit to metal.",
+   "visual": {
+    "type": "table",
+    "title": "Fit-check prints (printed/out/slice.csv)",
+    "cols": [
+     "Copy",
+     "Printer",
+     "Hours"
+    ],
+    "rows": [
+     [
+      "Window ring, slide holder base and cover",
+      "A1 or MK4S, PLA",
+      "1.91"
+     ],
+     [
+      "Beam-tube half-shells",
+      "XL",
+      "2.88"
+     ],
+     [
+      "T3 well block and heater plate",
+      "MK4S or A1",
+      "4.33"
+     ],
+     [
+      "T3 nozzle and collector, cold flow",
+      "Form 4, Clear V5",
+      "not sliced"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "gap"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Profile",
+     "v": "0.28 mm, 2 walls, 10 % gyroid, PLA or PETG",
+     "tag": "source"
+    },
+    {
+     "k": "Checks",
+     "v": "O-ring seats, the slide's swap; beam margin 2.1 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Who",
+     "v": "builder A"
+    }
+   ]
+  },
+  {
+   "id": "2.0013",
+   "section": "Thu Dec 17",
+   "heading": "CAM: check Monday's drill-mill programs",
+   "say": "At a desk, Monday's drill-mill programs are checked against their setup sheets and simulated in CAMotics or NC Viewer. They are LinuxCNC posts with tool numbers up to 36, and the DM-1's changer holds 19 tools, so the Haas post still has to be made and the tools renumbered.",
+   "visual": {
+    "type": "list",
+    "title": "Before a program goes to the DM-1 (fab/out/setup-sheets.md)",
+    "rows": [
+     {
+      "text": "Read the setup sheet: holding, stock, G54, tools"
+     },
+     {
+      "text": "Simulate the program in CAMotics or NC Viewer"
+     },
+     {
+      "text": "Post it for the Haas control",
+      "value": "not done",
+      "tag": "gap"
+     },
+     {
+      "text": "Renumber the tools to the DM-1's pockets",
+      "value": "T36 → 18+1",
+      "tag": "gap"
+     },
+     {
+      "text": "Remote reviewer checks Monday's CAM",
+      "value": "Sun Dec 20",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Pieces",
+     "v": "brackets, gussets, collimator adapter"
+    },
+    {
+     "k": "Session",
+     "v": "Thu Dec 17, 5.8 h (2.5-8.3), builder A",
+     "tag": "estimate"
+    },
+    {
+     "k": "Post",
+     "v": "linuxcnc, M2, no %, G54 at the model's origin",
+     "tag": "source"
+    }
+   ],
+   "gap": "No Haas post yet: the programs can't run on the DM-1 as posted"
+  },
+  {
+   "id": "2.0014",
+   "section": "Fri Dec 18",
+   "heading": "Friday, December 18",
+   "say": "Friday, December 18.",
+   "visual": {
+    "type": "title",
+    "text": "Friday, December 18",
+    "sub": "The target stand at the bench · CAM for the window stack · the DM-1 hand-off video"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0015",
+   "section": "Fri Dec 18",
+   "heading": "Target stand: inserts, check, label",
+   "say": "The target stand comes off the plate. Four heat-set inserts go in for the target, and the top is checked flat to a tenth of a millimeter; if it isn't, it is faced on the mill or sanded on glass. Then it is marked guide laser only.",
+   "visual": {
+    "type": "list",
+    "title": "At the bench (printed/README.md §4)",
+    "rows": [
+     {
+      "text": "Remove it from the plate; clean up"
+     },
+     {
+      "text": "4 × M3 heat-set inserts for the target",
+      "tag": "source"
+     },
+     {
+      "text": "M5 counterbores with washers for the deck screws",
+      "tag": "source"
+     },
+     {
+      "text": "Top flat to 0.1 mm, else face it or sand on glass",
+      "value": "0.1 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Mark it 'guide laser only'"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Bench",
+     "v": "Fri Dec 18, 0.4 h (0.2-0.5), builder A",
+     "tag": "estimate"
+    },
+    {
+     "k": "Why 0.1 mm",
+     "v": "a 0.1 mm height error moves a mark 13 µm",
+     "tag": "source"
+    },
+    {
+     "k": "Height",
+     "v": "51.43 ±0.05 is the milled stand's; the print's isn't set",
+     "tag": "gap"
+    },
+    {
+     "k": "With",
+     "v": "surface plate and feeler: not in the tooling list",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0016",
+   "section": "Fri Dec 18",
+   "heading": "The DM-1 hand-off video",
+   "say": "Before the break, builder A records the DM-1's setup and proves out Monday's programs on the control's graphics, on the neck camera, and writes hand-off notes for builders B and C. That prove-out needs the Haas post, which doesn't exist yet.",
+   "visual": {
+    "type": "list",
+    "title": "Hand-off (shop/out/break-days.md)",
+    "rows": [
+     {
+      "text": "Record the DM-1 setup on the POV camera"
+     },
+     {
+      "text": "Prove out the posted programs on the control's graphics",
+      "tag": "gap"
+     },
+     {
+      "text": "Write hand-off notes for builders B and C"
+     },
+     {
+      "text": "CAM for the collimator adapter and the window stack"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "CAM",
+     "v": "Fri Dec 18, 2.6 h (1.4-5.2), builder A",
+     "tag": "estimate"
+    },
+    {
+     "k": "Reviewed",
+     "v": "remote video review on Mon Dec 21",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "The prove-out needs a Haas post first"
+  },
+  {
+   "id": "2.0017",
+   "section": "Fri Dec 18",
+   "heading": "The weekend: remote review",
+   "say": "Over the weekend nobody is in the shop. The remote reviewer checks the order list and Monday's programs, and builder C reads the drawings and setup sheets and simulates the first programs.",
+   "visual": {
+    "type": "list",
+    "title": "Sat Dec 19 and Sun Dec 20 (remote)",
+    "rows": [
+     {
+      "text": "Order list checked against parts.csv and the vendor pages",
+      "value": "Sat",
+      "tag": "estimate"
+     },
+     {
+      "text": "Monday's CAM and the hand-off notes reviewed",
+      "value": "Sun",
+      "tag": "estimate"
+     },
+     {
+      "text": "S1 and S2 drawings and setup sheets read; S1 programs simulated",
+      "value": "Sat-Sun",
+      "tag": "estimate"
+     },
+     {
+      "text": "Questions for 117 EB: sign-off, tooling, stock storage"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Where",
+     "v": "remote; comments on issue 455",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0018",
+   "section": "Mon Dec 21",
+   "heading": "Monday, December 21",
+   "say": "Monday, December 21. The stock arrives and the first metal is cut.",
+   "visual": {
+    "type": "title",
+    "text": "Monday, December 21",
+    "sub": "Stock arrives · DM-1: brackets, gussets, collimator adapter · ST-25Y: window ring and flange"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0019",
+   "section": "Mon Dec 21",
+   "heading": "Stock in, blanks sawn",
+   "say": "The bar and plate from McMaster arrive. Each blank is sawn just before its session; a saw isn't on the machine list, so the shop's own saw has to be confirmed.",
+   "visual": {
+    "type": "table",
+    "title": "This week's stock (fab/out/pieces.json)",
+    "cols": [
+     "Piece",
+     "Stock"
+    ],
+    "rows": [
+     [
+      "Angle brackets (4)",
+      "6061 angle 1-1/2 x 1-1/2 x 3/16 in. sawn 30 long (4 from one 6 in. length)"
+     ],
+     [
+      "Gussets (2)",
+      "5/16 in. 6061 plate (7.94), 63 x 31 each"
+     ],
+     [
+      "Collimator adapter",
+      "6061 bar 3-1/2 x 3-1/2 in. (88.9 square) sawn 40 long"
+     ],
+     [
+      "Window ring, flange",
+      "round 6061 bar slugs (size not chosen)"
+     ],
+     [
+      "Lens collar",
+      "1-3/4 in. 6061 plate (44.45), 140 x 140"
+     ],
+     [
+      "Beam tube",
+      "6061 round tube 3-3/4 x 0.125 in. wall (95.25 x 3.18; ID 88.9)"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "gap",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Arrives",
+     "v": "Mon Dec 21 (ordered Dec 17)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Saw",
+     "v": "not on the machine list: confirm",
+     "tag": "gap"
+    },
+    {
+     "k": "Part numbers",
+     "v": "stock PNs not read for most bars",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0020",
+   "section": "Mon Dec 21",
+   "heading": "Angle brackets: four from one length of angle",
+   "say": "On the DM-1, builder B starts with four angle brackets that tie the head plates to the cross-beams. They come from one six-inch length of aluminum angle, sawn into four 30 millimeter pieces.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 angle 1-1/2 x 1-1/2 x 3/16 in. sawn 30 long (4 from one 6 in. length)",
+     "tag": "source"
+    },
+    {
+     "k": "Qty",
+     "v": "4",
+     "tag": "source"
+    },
+    {
+     "k": "Route",
+     "v": "saw → DM-1 → hand",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "DM-1 1.5 h, bench 0.4 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Mon Dec 21, 6.4 h (2.8-9.2), builder B",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0021",
+   "section": "Mon Dec 21",
+   "heading": "Brackets, setup A: two 5.5 mm holes",
+   "say": "Setup A: four brackets in the vise against a stop, one leg down. A long-series 5.5 millimeter drill pecks two holes through the other leg.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-09c_A.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise, four at a time on a stop"
+    },
+    {
+     "k": "Tools",
+     "v": "T31 5.50 mm drill long",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.02 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner -0.00, -0.00, -38.10",
+     "tag": "source"
+    }
+   ],
+   "gap": "The program cuts one bracket; four in the vise need four work offsets, not posted"
+  },
+  {
+   "id": "2.0022",
+   "section": "Mon Dec 21",
+   "heading": "Brackets, setup B: one 6.6 mm hole",
+   "say": "Setup B turns them over, the drilled leg down, for one 6.6 millimeter hole through the second leg.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-09c_B.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise, four at a time"
+    },
+    {
+     "k": "Tools",
+     "v": "T33 6.60 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.01 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner -0.00, +30.00, -38.10",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0023",
+   "section": "Mon Dec 21",
+   "heading": "Brackets: deburr and release",
+   "say": "At the bench the brackets are deburred and their holes checked. The drawing gives no tight tolerance, so the general one applies: a tenth of a millimeter at this size.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Tolerance",
+     "v": "ISO 2768-m: ±0.1 to 30 mm, ±0.2 to 120 mm",
+     "tag": "source"
+    },
+    {
+     "k": "Edges",
+     "v": "broken 0.2-0.5 × 45°",
+     "tag": "source"
+    },
+    {
+     "k": "With",
+     "v": "calipers: not in the tooling list",
+     "tag": "gap"
+    },
+    {
+     "k": "Bench",
+     "v": "Mon Dec 21, 0.6 h (0.3-0.9), builder B",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0024",
+   "section": "Mon Dec 21",
+   "heading": "Gussets: two trapezoids from 5/16 in. plate",
+   "say": "Next, two small gussets that brace the head plate over the laser's input. They are cut from five-sixteenths inch plate.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09g.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "5/16 in. 6061 plate (7.94), 63 x 31 each",
+     "tag": "source"
+    },
+    {
+     "k": "Qty",
+     "v": "2",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "DM-1 2.3 h, bench 0.3 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "with the brackets, same DM-1 session",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0025",
+   "section": "Mon Dec 21",
+   "heading": "Gussets, setup A: the outline",
+   "say": "Setup A profiles the trapezoid with a half-inch end mill. The blank is screwed to a sacrificial plate, or both gussets come from one blank, held on tabs.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-09g_A.mp4",
+    "t0": 0.0,
+    "t1": 10.93,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "screwed to a sacrificial plate, or both from one blank on tabs"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.56 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +59.00, +104.00, -3.97",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0026",
+   "section": "Mon Dec 21",
+   "heading": "Gussets, setup B: an M5 tap drill in the plate edge",
+   "say": "Setup B stands each gusset on edge in the vise and drills one M5 tap hole into that edge.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-09g_B.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise"
+    },
+    {
+     "k": "Tools",
+     "v": "T28 4.20 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.02 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +3.97, -72.80, -4.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0027",
+   "section": "Mon Dec 21",
+   "heading": "Gussets, setup C: two M5 tap drills in the top edge",
+   "say": "Setup C turns it onto another edge for two more M5 tap holes. All three are tapped by hand at the bench.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-09g_C.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise"
+    },
+    {
+     "k": "Tools",
+     "v": "T28 4.20 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.04 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +59.00, +3.97, -104.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0028",
+   "section": "Mon Dec 21",
+   "heading": "Gussets: tap and release",
+   "say": "At the bench the three M5 holes in each gusset are tapped by hand and deburred. There is no M5 thread gauge in the tooling list, so these taps are checked with a screw.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-09g.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Taps",
+     "v": "3 × M5 each, by hand",
+     "tag": "source"
+    },
+    {
+     "k": "Thread gauge",
+     "v": "M5 go/no-go is an optional line, not bought",
+     "tag": "gap"
+    },
+    {
+     "k": "Tolerance",
+     "v": "ISO 2768-m",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "Mon Dec 21, 0.3 h (0.2-0.5), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0029",
+   "section": "Mon Dec 21",
+   "heading": "Collimator adapter: from 3-1/2 in. square bar",
+   "say": "The third drill-mill piece is the collimator adapter. It holds the laser's collimator upright on the scan head's input plate. It starts as a 40 millimeter slice of three-and-a-half inch square bar.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-22b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 bar 3-1/2 × 3-1/2 in., sawn 40 long",
+     "tag": "source"
+    },
+    {
+     "k": "Route",
+     "v": "saw → DM-1 → hand",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "DM-1 2.6 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Programs",
+     "v": "9.8 min, 3 setups",
+     "tag": "model"
+    }
+   ]
+  },
+  {
+   "id": "2.0030",
+   "section": "Mon Dec 21",
+   "heading": "Measure the collimator before boring",
+   "say": "Before the bore is cut, someone measures the real collimator. Its 27 millimeter diameter comes from photos, so the bore is cut to the measured size plus a tenth. The four tapped holes on the scan head's plate were measured only to half a millimeter, so they are checked too.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-22b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Bore as drawn",
+     "v": "27.10 +0.05/0",
+     "tag": "source"
+    },
+    {
+     "k": "Rule",
+     "v": "measured diameter + 0.10",
+     "tag": "source"
+    },
+    {
+     "k": "Collimator Ø",
+     "v": "27, from photos",
+     "tag": "gap"
+    },
+    {
+     "k": "Plate's taps",
+     "v": "4 × M4 on Ø70, measured ±0.5",
+     "tag": "source"
+    }
+   ],
+   "gap": "The collimator's diameter is from photos: measure it before boring"
+  },
+  {
+   "id": "2.0031",
+   "section": "Mon Dec 21",
+   "heading": "Adapter, setup A: face, flange outline, beam hole",
+   "say": "Setup A holds the bar by its sides, plate face up. It faces the face that seats on the input plate, cuts the flange's outline, and helixes the 18 millimeter beam hole through the 3 millimeter lip.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-22b_A.mp4",
+    "t0": 0.0,
+    "t1": 11.6,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the bar's sides"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "1.1 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +44.45, +44.45, -2.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0032",
+   "section": "Mon Dec 21",
+   "heading": "Adapter, setup B: sleeve, bore and flange holes",
+   "say": "Setup B flips it onto the flange's edges. The half-inch cutter clears round the sleeve and its clamp boss down to the flange, the three-quarter inch cutter helixes the collimator bore 33 millimeters deep, and four M4 clearance holes go through the flange.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-22b_B.mp4",
+    "t0": 0.0,
+    "t1": 15.77,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the flange's edges (8 mm)",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T6 3/4 in. end mill, T29 4.50 mm drill long",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "8.7 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +44.45, +44.45, -38.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0033",
+   "section": "Mon Dec 21",
+   "heading": "Adapter, setup C: the clamp-screw hole",
+   "say": "Setup C lays it on its side for the clamp screw: a tap drill through the boss, and a clearance hole on the near side.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-22b_C.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the flange's x edges, the sleeve level"
+    },
+    {
+     "k": "Tools",
+     "v": "T26 3.30 mm drill, T29 4.50 mm drill long",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.04 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +44.45, +38.00, -44.45",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0034",
+   "section": "Mon Dec 21",
+   "heading": "Adapter: slit the sleeve",
+   "say": "A slitting saw or the bandsaw cuts a 1.5 millimeter slit from the bore out through the boss, 26 millimeters long, stopping 2 millimeters short of the flange, so the screw can clamp the collimator.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-22b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Slit",
+     "v": "1.5 wide × 26 long, 2 mm short of the flange",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "slitting saw or bandsaw"
+    },
+    {
+     "k": "Time",
+     "v": "10 min",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0035",
+   "section": "Mon Dec 21",
+   "heading": "Adapter: bore, face and hole circle",
+   "say": "The adapter is released when the bore measures 27.10 to 27.15 and is square to the plate face within five hundredths, the plate face is flat within two hundredths, and the four holes sit on their 70 millimeter circle.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-22b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Bore",
+     "v": "27.10 +0.05/0, square to the face 0.05",
+     "tag": "source"
+    },
+    {
+     "k": "Plate face",
+     "v": "flat within 0.02",
+     "tag": "source"
+    },
+    {
+     "k": "Holes A",
+     "v": "Ø70.0 ±0.1, on the flange's axes",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "telescoping gauge, micrometer, test indicator (K3, K2, K12)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Shop plan's gate",
+     "v": "none listed: these are the drawing's",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0036",
+   "section": "Mon Dec 21",
+   "heading": "Window ring: turned from round bar",
+   "say": "Meanwhile on the mill-turn, builder C turns the window ring for the box door. The shop plan makes it from round bar instead of plate, so the seat floor, the seat bore and the base face come from one chucking.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-02a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "round 6061 bar slug, in place of a 126 mm plate blank",
+     "tag": "source"
+    },
+    {
+     "k": "Bar size",
+     "v": "not chosen",
+     "tag": "gap"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 1.8 h, bench 1.0 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Mon Dec 21, 3.6 h (1.9-6.6), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0037",
+   "section": "Mon Dec 21",
+   "heading": "Window ring on the ST-25Y",
+   "say": "The lathe faces the base, bores the 100.5 millimeter seat and faces its floor in one chucking, which leaves the circular lay the window's gasket wants. Live tools drill the bolt holes, and the ring flips into soft jaws for the back face.",
+   "visual": {
+    "type": "list",
+    "title": "Window ring: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Saw a slug of round 6061 bar"
+     },
+     {
+      "text": "Face the base; bore the Ø100.5 seat; face the seat floor",
+      "value": "one chucking",
+      "tag": "source"
+     },
+     {
+      "text": "Bolt holes with live tools"
+     },
+     {
+      "text": "Flip into soft jaws; face the back to 7.5 mm",
+      "value": "7.5 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Indicator sweep of the seat, still in the chuck"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Soft jaws",
+     "v": "not made",
+     "tag": "gap"
+    },
+    {
+     "k": "Why turned",
+     "v": "circular lay; seat and bore concentric",
+     "tag": "source"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the window ring"
+  },
+  {
+   "id": "2.0038",
+   "section": "Mon Dec 21",
+   "heading": "Fallback: window ring, setup A",
+   "say": "If the lathe route fails, the drill mill makes the ring from plate with the posted programs. Setup A faces the base, the face that seals on the door.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-02a_A.mp4",
+    "t0": 0.0,
+    "t1": 11.63,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the blank's margins"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "1.1 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +63.00, +63.00, -1.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0039",
+   "section": "Mon Dec 21",
+   "heading": "Fallback: window ring, setup B",
+   "say": "Setup B screws the blank to a sacrificial plate. It faces to 7.5 millimeters, cuts the outline, pockets the window seat, helixes the 90 millimeter aperture and drills the eight M3 holes. A finish pass on the seat follows.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-02a_B.mp4",
+    "t0": 0.0,
+    "t1": 18.2,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "screwed to a sacrificial plate through holes A"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T3 1/4 in. end mill, 1 in. flutes, T27 3.40 mm drill long",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "16.4 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +63.00, +63.00, -8.53",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0040",
+   "section": "Mon Dec 21",
+   "heading": "Window ring: the seat is the gate",
+   "say": "The seat is measured before the ring comes out of the chuck: an indicator sweep for flatness within two hundredths, and the comparator plate for an Ra of 0.8. The seat bore must be 100.5 to 100.6.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-02a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Seat floor",
+     "v": "flat 0.02, swept on the machine (K12)",
+     "tag": "source"
+    },
+    {
+     "k": "Finish",
+     "v": "Ra 0.8 µm against the comparator (K11)",
+     "tag": "source"
+    },
+    {
+     "k": "Seat bore",
+     "v": "100.50 +0.10/0",
+     "tag": "source"
+    },
+    {
+     "k": "Base face",
+     "v": "flat 0.05",
+     "tag": "source"
+    },
+    {
+     "k": "If it fails",
+     "v": "a finish pass on the DM-1; else outside",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0041",
+   "section": "Mon Dec 21",
+   "heading": "Window flange: bore, spigot and recess in one chucking",
+   "say": "Next on the lathe, the window's retaining flange. Its bore, the 91 millimeter spigot that carries the beam tube, and the 0.7 millimeter recess for the window's top gasket are turned in one chucking, so they stay concentric. Live tools drill the countersunk holes.",
+   "visual": {
+    "type": "list",
+    "title": "Flange: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Saw a slug of round 6061 bar"
+     },
+     {
+      "text": "Turn the Ø88 bore and the Ø91 spigot",
+      "value": "one chucking",
+      "tag": "source"
+     },
+     {
+      "text": "Turn the 0.70 recess for the top gasket",
+      "value": "0.70 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Drill and countersink the holes with live tools"
+     },
+     {
+      "text": "Turned, not a bonded stack: the gaskets' squeeze stays 25 %",
+      "value": "25 %",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hours",
+     "v": "ST-25Y 1.8 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Bar size",
+     "v": "not chosen",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the flange"
+  },
+  {
+   "id": "2.0042",
+   "section": "Mon Dec 21",
+   "heading": "Fallback: flange, setup A",
+   "say": "The fallback is the drill mill with the posted programs. Setup A faces the bottom and cuts the 0.7 millimeter recess for the window's top gasket.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-02b_A.mp4",
+    "t0": 0.0,
+    "t1": 13.77,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise (not stated)"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T3 1/4 in. end mill, 1 in. flutes",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "4.1 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +63.00, +63.00, -1.85",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0043",
+   "section": "Mon Dec 21",
+   "heading": "Fallback: flange, setup B",
+   "say": "Setup B screws it down through its own holes, faces the spigot's top, cuts round the 91 millimeter spigot, bores the 88 millimeter hole through, countersinks the holes and cuts the outline.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-02b_B.mp4",
+    "t0": 0.0,
+    "t1": 17.8,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "screwed down through holes A to a sacrificial plate"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T27 3.40 mm drill long, T7 1/2 in. 90 deg spot drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "14.9 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +63.00, +63.00, -10.85",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0044",
+   "section": "Mon Dec 21",
+   "heading": "Flange: recess depth and spigot",
+   "say": "The recess sets how hard the window's gaskets are squeezed, so its depth is the gate: 0.70 to 0.75 millimeters. The spigot must be 90.9 to 91.0, concentric with the bore within five hundredths. A depth micrometer isn't in the tooling list yet.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-02b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Recess",
+     "v": "0.70 +0.05/0: 1.6 mm of FKM squeezed to 1.2",
+     "tag": "source"
+    },
+    {
+     "k": "With",
+     "v": "depth micrometer: not in the tooling list",
+     "tag": "gap"
+    },
+    {
+     "k": "Spigot",
+     "v": "91.00 -0.10/0: micrometer (K2)",
+     "tag": "source"
+    },
+    {
+     "k": "Concentric",
+     "v": "bore and spigot within 0.05",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0045",
+   "section": "Mon Dec 21",
+   "heading": "Monday at the bench",
+   "say": "At the end of the day the drill-mill pieces go to the bench: deburring, hand tapping, and a check of each tapped hole. The POV videos go to the remote reviewer that evening.",
+   "visual": {
+    "type": "list",
+    "title": "Bench, Mon Dec 21 (shop/out/break-days.md)",
+    "rows": [
+     {
+      "text": "Brackets and gussets: deburr, tap M5",
+      "value": "Mon Dec 21, 0.6 h (0.3-0.9), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "Gussets and adapter: deburr, slit",
+      "value": "Mon Dec 21, 0.3 h (0.2-0.5), builder C",
+      "tag": "estimate"
+     },
+     {
+      "text": "CAM for the flange and the beam tube",
+      "value": "Mon Dec 21, 3.0 h (1.5-4.4), builder C",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Review",
+     "v": "POV videos, remote, within a day"
+    }
+   ]
+  },
+  {
+   "id": "2.0046",
+   "section": "Tue Dec 22",
+   "heading": "Tuesday, December 22",
+   "say": "Tuesday, December 22.",
+   "visual": {
+    "type": "title",
+    "text": "Tuesday, December 22",
+    "sub": "VF-4: lens collar and the beam tube's seams · ST-25Y: tube ends · OSH Cut parts arrive"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0047",
+   "section": "Tue Dec 22",
+   "heading": "Lens collar: from 1-3/4 in. plate",
+   "say": "On the VF-4, builder C makes the lens collar. It holds the focusing lens and carries the top of the beam tube. It starts as a 140 millimeter square of inch-and-three-quarter plate.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-10c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "1-3/4 in. 6061 plate (44.45), 140 x 140",
+     "tag": "source"
+    },
+    {
+     "k": "Machine",
+     "v": "VF-4 with its rotary",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "VF-4 2.8 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Tue Dec 22, 4.2 h (2.0-6.2), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0048",
+   "section": "Tue Dec 22",
+   "heading": "Collar, setup A: face, outline, lens bore",
+   "say": "Setup A clamps the blank on parallels with toe clamps, open end up. It faces to 40 millimeters, roughs the outline down 22 millimeters, and the three-quarter inch cutter clears the 121.2 millimeter lens bore.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-10c_A.mp4",
+    "t0": 0.0,
+    "t1": 16.93,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "blank on parallels, toe clamps"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T6 3/4 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "12.1 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +70.00, +70.00, -40.75",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0049",
+   "section": "Tue Dec 22",
+   "heading": "Collar, setup B: the spigot and the tube bore",
+   "say": "Setup B grips it from inside the lens bore with soft jaws, floor up. It finishes the outline, cuts the 87 millimeter spigot that the tube slides over, and helixes the 80 millimeter bore through the floor.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-10c_B.mp4",
+    "t0": 0.0,
+    "t1": 18.5,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "soft jaws in the lens bore (ID clamp)"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "17.5 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +70.00, +70.00, -3.70",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0050",
+   "section": "Tue Dec 22",
+   "heading": "Collar, setup C: the radial holes",
+   "say": "The posted setup C stands the collar on its side in a V-block for two M3 tap holes for the interlock switch and two M4 set-screw holes. The shop plan does these on the rotary instead, in the same clamping; that version isn't programmed.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-10c_C.mp4",
+    "t0": 0.0,
+    "t1": 9.93,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise, V-block"
+    },
+    {
+     "k": "Tools",
+     "v": "T25 2.50 mm drill, T26 3.30 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.08 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +70.00, +3.70, -70.00",
+     "tag": "source"
+    }
+   ],
+   "gap": "The shop plan's 4th-axis version of the radial holes isn't programmed"
+  },
+  {
+   "id": "2.0051",
+   "section": "Tue Dec 22",
+   "heading": "Collar: lens bore and spigot",
+   "say": "The collar is released when the lens bore is 121.2 to 121.5 millimeters and the spigot 86.9 to 87.0. The lens is 119.8, so the bore leaves room round it.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-10c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Lens bore",
+     "v": "121.2 +0.3/0 (lens 119.8)",
+     "tag": "source"
+    },
+    {
+     "k": "Spigot",
+     "v": "87 -0.10/0",
+     "tag": "source"
+    },
+    {
+     "k": "Taps",
+     "v": "2 × M3, 2 × M4",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "telescoping gauge, micrometer, plug gauges (K3, K2, K5, K6)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Shop plan's gate",
+     "v": "none listed: these are the drawing's",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0052",
+   "section": "Tue Dec 22",
+   "heading": "Beam tube: sawn from 3-3/4 in. tube",
+   "say": "The beam tube's center section is bought tube, three and three-quarter inches across with an eighth-inch wall, sawn a little long. Builder B takes it to the mill-turn, then to the VF-4.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-10a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 tube 3-3/4 × 0.125 in. wall (ID 88.9)",
+     "tag": "source"
+    },
+    {
+     "k": "Route",
+     "v": "saw → ST-25Y → VF-4 → hand",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 1.2 h, VF-4 2.1 h, bench 0.4 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Tue Dec 22, 1.2 h (0.6-1.8), builder B",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0053",
+   "section": "Tue Dec 22",
+   "heading": "Tube ends on the ST-25Y",
+   "say": "On the mill-turn the tube is held in full-wrap soft jaws so the thin wall doesn't distort. Both ends are faced to 108.9 millimeters, the lower end gets a 92 millimeter counterbore over the flange's spigot, and a radial live tool drills the eight M3 holes for the toggle clamps.",
+   "visual": {
+    "type": "list",
+    "title": "Beam tube: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Full-wrap soft jaws on the thin wall",
+      "tag": "gap"
+     },
+     {
+      "text": "Face both ends to length",
+      "value": "108.9 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Counterbore the lower end",
+      "value": "Ø92 × 3.5",
+      "tag": "source"
+     },
+     {
+      "text": "8 × M3 toggle-clamp holes, radial live tool",
+      "value": "before slitting",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Jaws",
+     "v": "the ST-25Y's jaws for thin tube: ask the shop",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the tube ends"
+  },
+  {
+   "id": "2.0054",
+   "section": "Tue Dec 22",
+   "heading": "Fallback: the M3 holes in V-blocks",
+   "say": "The posted mill programs drill the same M3 holes with the tube in V-blocks, four by one seam; setup B is the same by the other seam. They are the fallback if the live tools can't reach.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-10a_A.mp4",
+    "t0": 0.0,
+    "t1": 9.87,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "V-blocks"
+    },
+    {
+     "k": "Tools",
+     "v": "T25 2.50 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.07 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +47.62, +108.87, -47.62",
+     "tag": "source"
+    },
+    {
+     "k": "Setup B",
+     "v": "the same, by the other seam"
+    }
+   ]
+  },
+  {
+   "id": "2.0055",
+   "section": "Tue Dec 22",
+   "heading": "Slit both seams on the VF-4's rotary",
+   "say": "Then the tube goes on the VF-4's rotary in a fixture, and a 0.8 millimeter slitting saw splits it along both seams, indexing 180 degrees between them. The two half-shells let the tube come off without moving the head. Neither the fixture nor the program exists yet.",
+   "visual": {
+    "type": "list",
+    "title": "Seams (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Tube in its fixture on the 4th axis",
+      "tag": "gap"
+     },
+     {
+      "text": "0.8 mm slitting saw along the first seam",
+      "value": "0.8 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Index the rotary",
+      "value": "180°",
+      "tag": "source"
+     },
+     {
+      "text": "Slit the second seam; deburr"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "VF-4",
+     "v": "Tue Dec 22, 0.6 h (0.3-0.9), builder B",
+     "tag": "estimate"
+    },
+    {
+     "k": "By hand",
+     "v": "35 min in the fab plan",
+     "tag": "estimate"
+    },
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No slitting program and no fixture for the tube"
+  },
+  {
+   "id": "2.0056",
+   "section": "Tue Dec 22",
+   "heading": "Half-shells: baffle and release",
+   "say": "At the bench, a strip of bare aluminum is bonded inside one half's seams as a light baffle; black tape or foam would burn. The tube is released when it is 108.9 long within two tenths, its ends square within a tenth, and the halves meet within two tenths at the seams.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-10a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Length",
+     "v": "108.9 ±0.2; ends square 0.1",
+     "tag": "source"
+    },
+    {
+     "k": "Seams",
+     "v": "halves match within 0.2",
+     "tag": "source"
+    },
+    {
+     "k": "Counterbore",
+     "v": "Ø92.0 +0.1/0 × 3.5 +0.2/0",
+     "tag": "source"
+    },
+    {
+     "k": "Baffle",
+     "v": "0.5 mm bare aluminum strip (issue 451)",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "calipers for the length: not in the tooling list",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0057",
+   "section": "Tue Dec 22",
+   "heading": "OSH Cut's parts arrive",
+   "say": "Tuesday the OSH Cut parts are picked up at will-call. They come laser cut, with most of their taps and countersinks already done, so what is left is deburring, a few counterbores, and checking the threads.",
+   "visual": {
+    "type": "table",
+    "title": "OSH Cut parts for S1 to FT-1 (pareto/byu-built/make_buy.csv)",
+    "cols": [
+     "Piece",
+     "Name",
+     "Quote"
+    ],
+    "rows": [
+     [
+      "MK-01",
+      "Box deck plate 306 x 245 (X-LSM150B, bot",
+      "$160.11"
+     ],
+     [
+      "MK-02c",
+      "Inner clamp ring Ø120 (box)",
+      "$32.88"
+     ],
+     [
+      "MK-02e",
+      "Cover-slide holder cover Ø120 (box, 26.6",
+      "$43.21"
+     ],
+     [
+      "MK-09a",
+      "Scan-head flange plate (on the head's en",
+      "$110.16"
+     ],
+     [
+      "MK-09d",
+      "Head-plate top flange on both cross-beam",
+      "$97.08"
+     ],
+     [
+      "MK-09f",
+      "Head far-side support plate, between bot",
+      "$74.52"
+     ],
+     [
+      "MK-12",
+      "Stage shield, X-LSM150B (box) (217 long)",
+      "$22.68"
+     ],
+     [
+      "MK-15a",
+      "Piston-stage bracket plate",
+      "$93.80"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Arrives",
+     "v": "Tue Dec 22, will-call",
+     "tag": "estimate"
+    },
+    {
+     "k": "Quotes",
+     "v": "instant quotes, OSH Cut standard",
+     "tag": "source"
+    },
+    {
+     "k": "Receiving",
+     "v": "counted and inspected in the ordering chapter"
+    }
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "2.0058",
+   "section": "Tue Dec 22",
+   "heading": "Deck plate: counterbores for the panel studs",
+   "say": "The deck plate comes cut from three-eighths inch 6061, with its four M5 holes tapped and eight holes countersunk. Only the four counterbores for the panel studs are left. A drill press isn't on the machine list, so a short DM-1 program does them.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-01.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/8 in. (tapped 4 × M5; 8 countersunk)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$160.11, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "1.3 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Left",
+     "v": "4 panel-stud counterbores",
+     "tag": "source"
+    },
+    {
+     "k": "Program",
+     "v": "the short DM-1 one isn't written",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0059",
+   "section": "Tue Dec 22",
+   "heading": "Head flange plate: T-nut slots and taps",
+   "say": "The scan head's flange plate comes cut from half-inch plate, its four M5 holes tapped and ten countersunk, with slots for square nuts where the top flange bolts on. The square nuts go in at the bench.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-09a.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 1/2 in. (tapped 4 × M5; 10 countersunk; with 4 × DIN 557 M5 square nut (top-flange T-nut slots))",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$110.16, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Bought",
+     "v": "4 × DIN 557 M5 square nuts",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0060",
+   "section": "Tue Dec 22",
+   "heading": "Top flange: countersinks only",
+   "say": "The top flange spans both cross-beams. It comes cut from half-inch plate with fourteen countersunk holes, so the bench only deburrs it. The model's power-in slot and the notch for the collimator adapter aren't drawn in this piece yet.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-09d.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 1/2 in. (14 countersunk)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$97.08, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Depth",
+     "v": "83 mm since #364 (quoted at 60)",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not drawn yet: MK-09d's power-in slot and its notch for the adapter"
+  },
+  {
+   "id": "2.0061",
+   "section": "Tue Dec 22",
+   "heading": "Far-side support plate",
+   "say": "The far-side support plate comes cut from three-eighths inch plate, four M5 holes tapped and four countersunk. The bench deburrs it and checks the threads.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-09f.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/8 in. (tapped 4 × M5; 4 countersunk)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$74.52, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Threads",
+     "v": "M5: gauge not bought (K7)",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0062",
+   "section": "Tue Dec 22",
+   "heading": "Tuesday at the bench",
+   "say": "Builder B spends the afternoon on the OSH Cut plates, and the window ring gets its bench work: deburring, and the seat checked once more off the machine.",
+   "visual": {
+    "type": "list",
+    "title": "Bench, Tue Dec 22 (shop/out/break-days.md)",
+    "rows": [
+     {
+      "text": "Deck, head flange, top flange, far-side plate",
+      "value": "Tue Dec 22, 3.6 h (3.6-3.9), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "Window ring: deburr, check",
+      "value": "Tue Dec 22, 0.4 h (0.2-0.9), builder C",
+      "tag": "estimate"
+     },
+     {
+      "text": "CAM for the lens collar",
+      "value": "Tue Dec 22, 2.4 h (1.1-3.4), builder C",
+      "tag": "estimate"
+     },
+     {
+      "text": "CAM for the beam tube",
+      "value": "Tue Dec 22, 1.5 h (0.8-2.2), builder B",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Review",
+     "v": "remote: Monday's videos, Wednesday's programs"
+    }
+   ]
+  },
+  {
+   "id": "2.0063",
+   "section": "Wed Dec 23",
+   "heading": "Wednesday, December 23",
+   "say": "Wednesday, December 23, the last day before Christmas.",
+   "visual": {
+    "type": "title",
+    "text": "Wednesday, December 23",
+    "sub": "ST-25Y: piston rod, port blocks · VF-4: tilted faces · H2D: three small prints · the window stack's bench work"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0064",
+   "section": "Wed Dec 23",
+   "heading": "Piston rod: seamless 304 tube",
+   "say": "On the mill-turn, builder C makes the piston rod. It is half-inch seamless 304 stainless tube, because the rod seal runs on its outside, and a welded seam would leak.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-06a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "seamless 304 tube 1/2 × 0.035 in., cut 89 long",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "84.6 ±0.1",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 3.0 h, bench 0.8 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Wed Dec 23, 2.8 h (1.4-4.0), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0065",
+   "section": "Wed Dec 23",
+   "heading": "Rod on the ST-25Y",
+   "say": "Fed through a collet, it is faced, given a lead-in chamfer for the seal, and parted off. A radial live tool cuts three notches for the heater leads and the set-screw dimple, and the gland zone is polished to an Ra of 0.4 with 320, then 600 grit, while it spins.",
+   "visual": {
+    "type": "list",
+    "title": "Piston rod: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Tube through a collet: face, lead-in chamfer, part off",
+      "value": "0.5 × 15°",
+      "tag": "source"
+     },
+     {
+      "text": "3 lead notches, radial live tool on the Y axis",
+      "value": "7 × 4.5",
+      "tag": "source"
+     },
+     {
+      "text": "Set-screw dimple, the same tool"
+     },
+     {
+      "text": "Polish the gland zone while it turns",
+      "value": "320, then 600 grit",
+      "tag": "source"
+     },
+     {
+      "text": "Pot the lead plug at the bench, overnight",
+      "value": "vacuum epoxy",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Notches at",
+     "v": "180°, 300°, 60° from the dimple",
+     "tag": "source"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the rod"
+  },
+  {
+   "id": "2.0066",
+   "section": "Wed Dec 23",
+   "heading": "Fallback: lead notches on a 5C indexer",
+   "say": "The posted fallback cuts the notches on the mill, with the tube in a 5C collet indexer: a 2 millimeter carbide end mill for stainless at 5000 rpm, ramping down along each notch, indexed three times.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-06a_A.mp4",
+    "t0": 0.0,
+    "t1": 14.7,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "5C collet indexer",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T8 2.0 mm end mill for 304 stainless",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "6.0 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +6.35, +84.61, -6.35",
+     "tag": "source"
+    },
+    {
+     "k": "Runs",
+     "v": "× 3 (indexed)",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0067",
+   "section": "Wed Dec 23",
+   "heading": "Fallback: the set-screw dimple",
+   "say": "Setup B turns the tube to the dimple and drills it for the heater plate's set screw.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-06a_B.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "5C collet indexer",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T25 2.50 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.01 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +6.35, +84.61, -6.35",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0068",
+   "section": "Wed Dec 23",
+   "heading": "Rod: the gland zone's diameter and finish",
+   "say": "The rod is released on two numbers measured in the gland zone: a diameter of 12.62 to 12.73 millimeters, and an Ra of 0.4. Tube is sold to plus or minus 0.13, so every rod is measured.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-06a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "OD, gland zone",
+     "v": "12.62-12.73: micrometer (K2)",
+     "tag": "source"
+    },
+    {
+     "k": "Finish",
+     "v": "Ra 0.4 µm: comparator (K11)",
+     "tag": "source"
+    },
+    {
+     "k": "Seam",
+     "v": "seamless only",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "84.6 ±0.1; ends square 0.05",
+     "tag": "source"
+    },
+    {
+     "k": "Notches",
+     "v": "lined up with the plate's lead grooves",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0069",
+   "section": "Wed Dec 23",
+   "heading": "Port blocks: four windows at four tilts",
+   "say": "Builder B turns the four port blocks: two camera ports and two light ports. Each holds a window and an SM1 lens tube through a box wall, at its own tilt.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-19b.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 round bar 2 in. and 2-1/2 in., 50 long each",
+     "tag": "source"
+    },
+    {
+     "k": "Qty",
+     "v": "2 camera + 2 light",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 2.1 h, VF-4 2.7 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Wed Dec 23, 2.1 h (2.1-2.8), builder B",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0070",
+   "section": "Wed Dec 23",
+   "heading": "Port blocks on the ST-25Y",
+   "say": "On the lathe each block gets its collar, its boss, the bore and the window seat. Then the SM1 thread is single-pointed inside the bore, and the block is parted off.",
+   "visual": {
+    "type": "list",
+    "title": "Port blocks: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Turn the collar and the boss",
+      "value": "Ø50.5 / Ø62",
+      "tag": "source"
+     },
+     {
+      "text": "Drill and bore along the axis",
+      "value": "Ø23 (light Ø22)",
+      "tag": "source"
+     },
+     {
+      "text": "Bore the window seat",
+      "value": "25.6 × 4.1",
+      "tag": "source"
+     },
+     {
+      "text": "Single-point the SM1 thread inside",
+      "value": "1.035-40",
+      "tag": "source"
+     },
+     {
+      "text": "Part off"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the port blocks"
+  },
+  {
+   "id": "2.0071",
+   "section": "Wed Dec 23",
+   "heading": "Port blocks on the VF-4: each at its tilt",
+   "say": "On the VF-4's rotary each block is indexed to its tilt, 33.9, 24.8, 15 or 30 degrees, and the flange plane, its outline, the O-ring groove and four counterbored M3 holes are milled. The rotary replaces a sine plate's gauge blocks.",
+   "visual": {
+    "type": "list",
+    "title": "Flange planes (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Camera port, box door",
+      "value": "33.9°",
+      "tag": "source"
+     },
+     {
+      "text": "Camera port, cube",
+      "value": "24.8°",
+      "tag": "source"
+     },
+     {
+      "text": "Light port, MON2",
+      "value": "15.0°",
+      "tag": "source"
+     },
+     {
+      "text": "Light port, MON3",
+      "value": "30.0°",
+      "tag": "source"
+     },
+     {
+      "text": "Each: flange plane, outline, face groove, 4 × M3",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Tilt tolerance",
+     "v": "±0.25°",
+     "tag": "source"
+    },
+    {
+     "k": "VF-4",
+     "v": "Wed Dec 23, 1.9 h (1.9-2.5), builder B",
+     "tag": "estimate"
+    },
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No program yet for the tilted flange planes"
+  },
+  {
+   "id": "2.0072",
+   "section": "Wed Dec 23",
+   "heading": "Out for black anodizing",
+   "say": "Then all four go out for black anodizing, with the face groove and the window seat masked. No finisher is chosen, so their return date is a gap. The plan says to send them the day they come off the VF-4.",
+   "visual": {
+    "type": "list",
+    "title": "Anodizing (shop/README.md)",
+    "rows": [
+     {
+      "text": "Mask the face groove and the window seat"
+     },
+     {
+      "text": "Black anodize at an outside finisher",
+      "tag": "gap"
+     },
+     {
+      "text": "Back for FT-0's assembly",
+      "value": "needed by Jan 4",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Finisher",
+     "v": "not chosen",
+     "tag": "gap"
+    },
+    {
+     "k": "Lead time",
+     "v": "not known",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open: an anodizer, and when the port blocks come back"
+  },
+  {
+   "id": "2.0073",
+   "section": "Wed Dec 23",
+   "heading": "Port blocks: seat, face, thread, tilt",
+   "say": "They are released when an SM1 lens tube threads in, the seat is flat within two hundredths, the face inside the groove matches the 0.4 comparator specimen, and the tilt is the rotary's index within a quarter degree.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-21a.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Thread",
+     "v": "a Thorlabs SM1 lens tube threads in",
+     "tag": "source"
+    },
+    {
+     "k": "Seat",
+     "v": "flat 0.02, square to the axis 0.05",
+     "tag": "source"
+    },
+    {
+     "k": "Face",
+     "v": "flat 0.02, Ra 0.4 inside the groove (K11)",
+     "tag": "source"
+    },
+    {
+     "k": "Tilt",
+     "v": "±0.25° by the rotary's index",
+     "tag": "source"
+    },
+    {
+     "k": "If it fails",
+     "v": "outside (Xometry), as BYU-built has it",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0074",
+   "section": "Wed Dec 23",
+   "heading": "H2D: lead bracket and camera foot",
+   "say": "Builder C sends three small prints to the H2D. The lead terminal bracket and the camera post's foot print in polycarbonate on a 0.4 millimeter nozzle, and get heat-set inserts afterwards.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-17b.png",
+    "caption": "drawn as bent sheet; printed as a ribbed 3 mm plate"
+   },
+   "facts": [
+    {
+     "k": "Lead bracket",
+     "v": "PC, 0.89 h, 14.0 g; M3 inserts",
+     "tag": "model"
+    },
+    {
+     "k": "Camera foot",
+     "v": "PC, 0.15 h, 3.0 g; M6 insert",
+     "tag": "model"
+    },
+    {
+     "k": "Nozzle",
+     "v": "0.4 mm; read it off the printer first",
+     "tag": "source"
+    },
+    {
+     "k": "Session",
+     "v": "Wed Dec 23, 2.5 h, builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0075",
+   "section": "Wed Dec 23",
+   "heading": "H2D: three Scheimpflug wedges, 0.2 mm nozzle",
+   "say": "The three camera wedges print in black polycarbonate on the 0.2 millimeter nozzle, at 0.1 millimeter layers, with their wedge angles printed in. The C-mount threads are chased with a tap and a die. The angles differ between two files, so they need settling first.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-20c.png",
+    "caption": "drawn as turned wedges; printed with the angle in"
+   },
+   "facts": [
+    {
+     "k": "Profile",
+     "v": "0.1 mm layers, 3 walls, 30 %; 1.47 h for 3",
+     "tag": "model"
+    },
+    {
+     "k": "Nozzle",
+     "v": "0.2 mm: check it is installed",
+     "tag": "source"
+    },
+    {
+     "k": "Angles, fab",
+     "v": "1.42°, 2.87°, 2.48°",
+     "tag": "source"
+    },
+    {
+     "k": "Angles, printed study",
+     "v": "1.7°, 3.4°, 2.3°",
+     "tag": "source"
+    },
+    {
+     "k": "Threads",
+     "v": "1-32 UN C-mount, chased by hand",
+     "tag": "source"
+    }
+   ],
+   "gap": "The wedge angles disagree between fab/parts.py and printed/README.md"
+  },
+  {
+   "id": "2.0076",
+   "section": "Wed Dec 23",
+   "heading": "The window stack and beam tube at the bench",
+   "say": "Builder B finishes S2's metal at the bench: the window ring and flange, the tube's half-shells and the lens collar, plus OSH Cut's clamp ring and slide-holder cover.",
+   "visual": {
+    "type": "list",
+    "title": "Bench, Wed Dec 23 (shop/out/break-days.md)",
+    "rows": [
+     {
+      "text": "Window ring, flange, tube, collar, clamp ring, cover",
+      "value": "Wed Dec 23, 3.0 h (2.3-4.2), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "Deburr; tap; check threads with plug gauges",
+      "value": "K5, K6",
+      "tag": "source"
+     },
+     {
+      "text": "Bond the tube's light baffle"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Review",
+     "v": "the window seat and the slitting videos, remote"
+    }
+   ]
+  },
+  {
+   "id": "2.0077",
+   "section": "Wed Dec 23",
+   "heading": "Inner clamp ring",
+   "say": "The inner clamp ring comes from OSH Cut in quarter-inch plate with its eight M3 and four M4 holes tapped. The bench deburrs it and runs the plug gauges through every thread.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-02c.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 1/4 in. (tapped 8 × M3, 4 × M4)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$32.88, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Threads",
+     "v": "8 × M3, 4 × M4: plug gauges (K5, K6)",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0078",
+   "section": "Wed Dec 23",
+   "heading": "Slide-holder cover: its height isn't settled",
+   "say": "The slide-holder's cover comes from OSH Cut in three-eighths inch plate. Since the box's roof moved to the door's inner face, the model needs it 26.6 millimeters tall, and its program and order are for 10.9. Its screws no longer reach, so it needs a decision before it is used.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-02e.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/8 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$43.21, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Model",
+     "v": "26.6 mm tall",
+     "tag": "source"
+    },
+    {
+     "k": "Programmed",
+     "v": "10.9 mm",
+     "tag": "source"
+    }
+   ],
+   "gap": "Unresolved: MK-02e is 26.6 mm tall in the model, 10.9 as made"
+  },
+  {
+   "id": "2.0079",
+   "section": "Mon Dec 28",
+   "heading": "Monday, December 28",
+   "say": "Monday, December 28, after the Christmas holiday.",
+   "visual": {
+    "type": "title",
+    "text": "Monday, December 28",
+    "sub": "After the Christmas holiday · SendCutSend parts arrive · ST-25Y: heater plate and Macor standoffs"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0080",
+   "section": "Mon Dec 28",
+   "heading": "SendCutSend's parts arrive",
+   "say": "The SendCutSend parts arrive. Like the OSH Cut plates, they come laser cut, so the bench deburrs them, fits any square nuts and inserts, and checks the threads. Several are stacks of thin layers that stand in for a milled block.",
+   "visual": {
+    "type": "table",
+    "title": "SendCutSend parts for S1 to FT-1 (pareto/byu-built/make_buy.csv)",
+    "cols": [
+     "Piece",
+     "Name",
+     "Quote"
+    ],
+    "rows": [
+     [
+      "MK-02d",
+      "Cover-slide holder base Ø120, Ø92 openin",
+      "$33.45"
+     ],
+     [
+      "MK-09e",
+      "Head-plate gusset, full triangle (1)",
+      "$13.87"
+     ],
+     [
+      "MK-11a",
+      "Slot nozzle 45 x 4",
+      "$9.31"
+     ],
+     [
+      "MK-11b",
+      "Exhaust collector",
+      "$7.43"
+     ],
+     [
+      "MK-15b",
+      "Piston-stage riser",
+      "$68.87"
+     ],
+     [
+      "MK-16",
+      "Overflow cup",
+      "$1.23"
+     ],
+     [
+      "MK-18b",
+      "Target plate 80 x 80 x 1/8 in., black an",
+      "$17.70"
+     ],
+     [
+      "MK-22a",
+      "Coaxial branch plate: SM1 bore and 30 mm",
+      "$10.89"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Arrives",
+     "v": "Mon Dec 28",
+     "tag": "estimate"
+    },
+    {
+     "k": "Quotes",
+     "v": "SendCutSend instant quotes",
+     "tag": "source"
+    },
+    {
+     "k": "Receiving",
+     "v": "counted and inspected in the ordering chapter"
+    }
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "2.0081",
+   "section": "Mon Dec 28",
+   "heading": "Head-plate gusset",
+   "say": "The full-size gusset comes in three-eighths inch plate with slots for captive square nuts in place of edge taps. The square nuts go in at the bench.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-09e.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "3 × 6061-T6 3/8 in. (with 4 × DIN 557 M5 square nut (T-nut slots))",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$13.87, 3 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.9 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Bought",
+     "v": "DIN 557 M5 square nuts",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0082",
+   "section": "Mon Dec 28",
+   "heading": "Target plates",
+   "say": "Two 80 millimeter target plates come in eighth-inch aluminum with countersunk holes. One sits on the printed stand at the powder plane. The plan's optional black anodize and engraved cross-hair aren't ordered.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-18b.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "2 × 6061-T6 1/8 in. (4 countersunk)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$17.70, 3 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Qty",
+     "v": "2",
+     "tag": "source"
+    },
+    {
+     "k": "Anodize, engrave",
+     "v": "optional; not ordered",
+     "tag": "gap"
+    }
+   ]
+  },
+  {
+   "id": "2.0083",
+   "section": "Mon Dec 28",
+   "heading": "Coaxial branch plate",
+   "say": "The coaxial branch plate is now a plain plate with countersunk holes; the SM1 thread comes from a bought Thorlabs cage plate that bolts to it, with four cage rods.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-22a.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/16 in. (8 countersunk; with 1 × Thorlabs CP33/M class SM1-threaded 30 mm cage plate (bought), 4 × Thorlabs ER-series Ø6 cage rods, 4-40 tapped end (bought), 4 × 4-40 × 1/4 in. flat-head screw)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$10.89, 3 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Bought",
+     "v": "SM1 cage plate, 4 × Ø6 cage rods, 4-40 screws",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0084",
+   "section": "Mon Dec 28",
+   "heading": "Slide-holder base: two layers",
+   "say": "The cover-slide holder's base comes as two layers: a three-sixteenths inch base and a thin spacer whose cut-out is the slide's pocket. They are bonded at the bench.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-02d.png",
+    "caption": "the 2 laser-cut layers, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/16 in. + 6061-T6 0.063 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$33.45, 3 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.9 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Pocket",
+     "v": "the spacer's through-cut stands in for a 1.2 mm deep pocket",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0085",
+   "section": "Mon Dec 28",
+   "heading": "S1's pieces are complete",
+   "say": "With the SendCutSend parts in, every piece S1 needs is made: the head plates and gussets, the brackets, the collimator adapter, the deck and the target stand. S1's assembly is chapter 3's, once the 80/20 frame lengths arrive.",
+   "visual": {
+    "type": "list",
+    "title": "S1, the optics bench: done Mon Dec 28 (shop/break-plan.md)",
+    "rows": [
+     {
+      "text": "DM-1: brackets, gussets, collimator adapter",
+      "value": "Dec 21",
+      "tag": "estimate"
+     },
+     {
+      "text": "H2D: target stand",
+      "value": "Dec 17-18",
+      "tag": "estimate"
+     },
+     {
+      "text": "OSH Cut: deck, head flange, top flange, far-side plate",
+      "value": "Dec 22",
+      "tag": "estimate"
+     },
+     {
+      "text": "SendCutSend: gusset, target plates, branch plate",
+      "value": "Dec 28",
+      "tag": "estimate"
+     },
+     {
+      "text": "80/20 frame lengths (chapter 1)",
+      "value": "about Jan 4",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Assembly",
+     "v": "chapter 3, from Jan 4",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0086",
+   "section": "Mon Dec 28",
+   "heading": "Heater plate: the bed's hot plate",
+   "say": "Builder C turns the heater plate: the disc that heats the build substrate and rides on the piston rod. It starts as a slug of inch-and-three-quarter bar.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-04.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 round bar 1-3/4 in. (44.45) sawn 30 long",
+     "tag": "source"
+    },
+    {
+     "k": "OD",
+     "v": "39.80 0/-0.025",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 3.4 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Mon Dec 28, 4.9 h (2.9-7.4), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0087",
+   "section": "Mon Dec 28",
+   "heading": "Heater plate on the ST-25Y",
+   "say": "The lathe turns the 39.8 millimeter diameter, the rope-seal groove and the socket for the rod. Live tools on the C and Y axes drill the two heater holes and the thermocouple hole and cut the three lead grooves underneath. A second chucking in soft jaws faces it to 24 millimeters.",
+   "visual": {
+    "type": "list",
+    "title": "Heater plate: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Face, turn the OD",
+      "value": "Ø39.80",
+      "tag": "source"
+     },
+     {
+      "text": "Rope groove",
+      "value": "3 × 3",
+      "tag": "source"
+     },
+     {
+      "text": "Drill and bore the rod socket",
+      "value": "12.95 × 8",
+      "tag": "source"
+     },
+     {
+      "text": "Heater, thermocouple, set-screw holes: C-axis live tools",
+      "value": "2 × Ø6.10",
+      "tag": "source"
+     },
+     {
+      "text": "Three lead grooves: Y-axis live tool",
+      "value": "7 × 3.5",
+      "tag": "source"
+     },
+     {
+      "text": "Second op in soft jaws: face to length",
+      "value": "24.00",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Ordering",
+     "v": "made first in FT-0: it is potted",
+     "tag": "source"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the heater plate"
+  },
+  {
+   "id": "2.0088",
+   "section": "Mon Dec 28",
+   "heading": "Fallback A: heater holes and lead grooves",
+   "say": "The posted fallback holds the turned plate in a 5C collet block. Setup A drills the two heater holes and the thermocouple hole, and mills the three lead grooves into the underside.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-04_A.mp4",
+    "t0": 0.0,
+    "t1": 10.5,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "5C collet block",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T21 2.00 mm drill long, T36 6.10 mm drill, T3 1/4 in. end mill, 1 in. flutes",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.30 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +19.90, +19.90, -0.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0089",
+   "section": "Mon Dec 28",
+   "heading": "Fallback B: three M2 for the substrate",
+   "say": "Setup B, top up in the same block, drills three M2 tap holes for the substrate's screws.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-04_B.mp4",
+    "t0": 0.0,
+    "t1": 9.83,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "5C collet block",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T20 1.60 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.06 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +19.90, +19.90, -24.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0090",
+   "section": "Mon Dec 28",
+   "heading": "Fallback C: the set-screw hole",
+   "say": "Setup C lays the block on its side for the radial M3 set-screw hole that locks the plate to the rod.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-04_C.mp4",
+    "t0": 0.0,
+    "t1": 8.0,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "5C collet block, side",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T25 2.50 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.04 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +19.90, +24.00, -19.90",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0091",
+   "section": "Mon Dec 28",
+   "heading": "Heater plate: diameter, thickness, holes",
+   "say": "Released when the diameter measures 39.775 to 39.800, so it slides in the well's bore with two to two and a half tenths of clearance, the plate is 24 thick within five hundredths, and the heater holes take a 6.10 gauge pin.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-04.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "OD",
+     "v": "39.80 0/-0.025",
+     "tag": "source"
+    },
+    {
+     "k": "Length",
+     "v": "24.00 ±0.05; top flat 0.02, Ra 1.6",
+     "tag": "source"
+    },
+    {
+     "k": "Socket",
+     "v": "12.95 +0.05/0 × 8",
+     "tag": "source"
+    },
+    {
+     "k": "Heater holes",
+     "v": "6.10 +0.05/0",
+     "tag": "source"
+    },
+    {
+     "k": "Fit",
+     "v": "0.200-0.250 diametral clearance in the bore",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "micrometer, telescoping gauge, gauge pins (K2, K3, K4)",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0092",
+   "section": "Mon Dec 28",
+   "heading": "Macor standoffs: ask the shop first",
+   "say": "The same session turns four Macor standoffs that hold the well block off the deck, if the shop allows machinable ceramic on the lathe: its slurry is abrasive. Carbide, slow and wet, each is parted off, faced to 12.70, and drilled through.",
+   "visual": {
+    "type": "list",
+    "title": "Macor standoffs (fab/out/pieces.json)",
+    "rows": [
+     {
+      "text": "Part off at 13.2, slow feed, carbide, wet",
+      "value": "3.0 min each",
+      "tag": "estimate"
+     },
+     {
+      "text": "Face both ends to length",
+      "value": "12.70 ±0.02",
+      "tag": "source"
+     },
+     {
+      "text": "Drill 3.4 through, pecking",
+      "value": "2.5 min each",
+      "tag": "estimate"
+     },
+     {
+      "text": "Or by hand: diamond saw, drill press, lap the ends"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "Macor rod 5/16 in. × 6 in. (parts.csv H4)",
+     "tag": "source"
+    },
+    {
+     "k": "Qty",
+     "v": "4",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 1.5 h, bench 0.4 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Allowed?",
+     "v": "Macor on the ST-25Y: not asked",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Open with the shop: Macor on the ST-25Y"
+  },
+  {
+   "id": "2.0093",
+   "section": "Mon Dec 28",
+   "heading": "Standoffs: four alike",
+   "say": "The four standoffs must be 12.70 long within two hundredths and alike within one hundredth, so the well block sits level. They are measured together with the micrometer.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-03s.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Length",
+     "v": "12.70 ±0.02",
+     "tag": "source"
+    },
+    {
+     "k": "Alike",
+     "v": "within 0.01 of each other",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "micrometer (K2)",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0094",
+   "section": "Mon Dec 28",
+   "heading": "Monday at the bench, and the rod's last step",
+   "say": "Builder B finishes the rod's last step on the lathe, then works through the SendCutSend plates at the bench.",
+   "visual": {
+    "type": "list",
+    "title": "Mon Dec 28 (shop/out/break-days.md)",
+    "rows": [
+     {
+      "text": "ST-25Y: piston rod, last step",
+      "value": "Mon Dec 28, 0.2 h (0.1-0.3), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "Bench: gusset, target plates, branch plate, slide base",
+      "value": "Mon Dec 28, 3.4 h (3.4-3.5), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "CAM: the heater plate",
+      "value": "Mon Dec 28, 3.4 h (1.3-5.0), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "CAM: Macor standoffs, substrate discs",
+      "value": "Mon Dec 28, 2.1 h (1.3-3.0), builder C",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Review",
+     "v": "remote, the next morning"
+    }
+   ]
+  },
+  {
+   "id": "2.0095",
+   "section": "Tue Dec 29",
+   "heading": "Tuesday, December 29",
+   "say": "Tuesday, December 29.",
+   "visual": {
+    "type": "title",
+    "text": "Tuesday, December 29",
+    "sub": "ST-25Y: substrate discs and the rod gland · DM-1: the well block · the plate and rod are potted"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0096",
+   "section": "Tue Dec 29",
+   "heading": "Substrate discs: ten from one bar",
+   "say": "Builder B turns ten substrate discs, the plates each build is printed on. The bar is turned to 39.8 millimeters once; then each disc is faced, chamfered and parted off, and faced to 6.00 in soft jaws.",
+   "visual": {
+    "type": "list",
+    "title": "Discs: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Turn the bar once for ten discs",
+      "value": "Ø39.80 × 70",
+      "tag": "source"
+     },
+     {
+      "text": "Face, chamfer, part off each",
+      "value": "at 6.4",
+      "tag": "source"
+     },
+     {
+      "text": "Second op in soft jaws: face each to thickness",
+      "value": "6.00",
+      "tag": "source"
+     },
+     {
+      "text": "Three countersunk M2 holes per disc",
+      "value": "where? not in the route",
+      "tag": "gap"
+     },
+     {
+      "text": "Glass-bead the top faces",
+      "value": "blast cabinet not listed",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 round bar 1-3/4 in., one 100 mm length makes ten discs",
+     "tag": "source"
+    },
+    {
+     "k": "Qty",
+     "v": "10",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 2.2 h, bench 0.7 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Tue Dec 29, 3.9 h (2.1-6.8), builder B",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "No ST-25Y program; the route omits the M2 holes and has no blast cabinet"
+  },
+  {
+   "id": "2.0097",
+   "section": "Tue Dec 29",
+   "heading": "Fallback: the screw holes, ten at a time",
+   "say": "The posted mill program drills and countersinks each disc's three screw holes, ten discs at a time in a fixture plate with ten pockets. That fixture plate isn't drawn yet.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-05_A.mp4",
+    "t0": 0.0,
+    "t1": 10.03,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "fixture plate (FX-1)",
+     "tag": "source"
+    },
+    {
+     "k": "Tools",
+     "v": "T24 2.40 mm drill, T7 1/2 in. 90 deg spot drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.11 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +19.90, +19.90, -6.00",
+     "tag": "source"
+    }
+   ],
+   "gap": "Not drawn yet: the ten-pocket fixture plate (FX-1)"
+  },
+  {
+   "id": "2.0098",
+   "section": "Tue Dec 29",
+   "heading": "Discs: thickness and the top face",
+   "say": "Each disc is released at 6.00 thick within three hundredths, with its top flat within two hundredths, measured after the glass-bead blast that leaves it evenly matte.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-05.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Thickness",
+     "v": "6.00 ±0.03",
+     "tag": "source"
+    },
+    {
+     "k": "Top face",
+     "v": "flat 0.02, after blasting",
+     "tag": "source"
+    },
+    {
+     "k": "OD",
+     "v": "39.80 0/-0.025",
+     "tag": "source"
+    },
+    {
+     "k": "Blast",
+     "v": "fine beads, about 2-3 bar, Ra about 1.5-3 µm",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "micrometer (K2); flatness: no surface plate listed",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0099",
+   "section": "Tue Dec 29",
+   "heading": "Rod gland: two seals in series",
+   "say": "The rod gland seals the piston rod where it leaves the box floor, with two O-rings in series. It is turned from a slice of three-and-a-half inch bar, because the 60 millimeter square's diagonal is 85.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-07.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "Ø3-1/2 in. 6061 bar slug",
+     "tag": "source"
+    },
+    {
+     "k": "Seals",
+     "v": "2 × AS568-112 on the rod, AS568-031 face seal",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "ST-25Y 2.3 h, bench 1.0 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Session",
+     "v": "Tue Dec 29, 0.6 h (0.3-1.4), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0100",
+   "section": "Tue Dec 29",
+   "heading": "Rod gland on the ST-25Y",
+   "say": "The lathe bores the 12.95 millimeter throat and cuts the two seal grooves with an internal grooving insert, then faces the top for the face seal. Y-axis live tools mill the 60 millimeter square and the bolt holes before it is parted off.",
+   "visual": {
+    "type": "list",
+    "title": "Rod gland: the mill-turn route (shop/out/routes.csv)",
+    "rows": [
+     {
+      "text": "Bore the throat",
+      "value": "12.95 +0.05/0",
+      "tag": "source"
+     },
+     {
+      "text": "Two rod-seal grooves, internal grooving insert",
+      "value": "Ø17.17 × 3.62",
+      "tag": "source"
+     },
+     {
+      "text": "Face the top: circular lay for the face seal",
+      "value": "Ra 0.4",
+      "tag": "source"
+     },
+     {
+      "text": "60 × 60 outline and bolt holes, Y-axis live tools",
+      "tag": "source"
+     },
+     {
+      "text": "Part off"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    },
+    {
+     "k": "Fallback",
+     "v": "the outside quote (JLCCNC)",
+     "tag": "source"
+    }
+   ],
+   "gap": "No ST-25Y program yet for the rod gland"
+  },
+  {
+   "id": "2.0101",
+   "section": "Tue Dec 29",
+   "heading": "Fallback A: face, outline, face groove",
+   "say": "In the posted fallback the throat and grooves go on a manual lathe in a four-jaw chuck, and the mill does the faces. Setup A faces the top, roughs the outline, and cuts the face O-ring groove with a 2 millimeter end mill.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-07_A.mp4",
+    "t0": 0.0,
+    "t1": 14.17,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise (not stated)"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T5 2.0 mm end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "4.9 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +32.00, +32.00, -12.35",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0102",
+   "section": "Tue Dec 29",
+   "heading": "Fallback B: bottom face and counterbores",
+   "say": "Setup B grips the outline A cut, faces to 12 millimeters, finishes the outline, and drills and counterbores the four M5 bolt holes and two M3 holes.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-07_B.mp4",
+    "t0": 0.0,
+    "t1": 15.63,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the outline A cut"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T25 2.50 mm drill, T31 5.50 mm drill long, T4 1/8 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "8.3 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +32.00, +32.00, -0.35",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0103",
+   "section": "Tue Dec 29",
+   "heading": "Rod gland: throat, grooves, face",
+   "say": "The gland is released when the throat is 12.95 to 13.00, the grooves 17.17 to 17.22 across and 3.62 to 3.75 wide, concentric within three hundredths, and the top face matches the 0.4 specimen. Measuring an internal groove takes practice; the first gland is the test.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-07.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Throat",
+     "v": "12.95 +0.05/0",
+     "tag": "source"
+    },
+    {
+     "k": "Grooves",
+     "v": "Ø17.17 +0.05/0 × 3.62 +0.13/0",
+     "tag": "source"
+    },
+    {
+     "k": "With",
+     "v": "telescoping gauge and micrometer (K3, K2)",
+     "tag": "source"
+    },
+    {
+     "k": "Concentric",
+     "v": "grooves to throat within 0.03",
+     "tag": "source"
+    },
+    {
+     "k": "Face",
+     "v": "flat 0.02, Ra 0.4; grooves Ra 0.8 (K11)",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0104",
+   "section": "Tue Dec 29",
+   "heading": "Well block: the build well",
+   "say": "On the DM-1, builder C makes the well block: the 40 millimeter build well, whose top face is the powder plane. It starts as an 84 millimeter length of inch-and-three-quarter by three-and-a-half inch bar.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-03.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 bar 1-3/4 × 3-1/2 in., sawn 84 long",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "DM-1 2.6 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Programs",
+     "v": "11.0 min, 3 setups",
+     "tag": "model"
+    },
+    {
+     "k": "Session",
+     "v": "Tue Dec 29, 2.6 h (1.1-6.3), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0105",
+   "section": "Tue Dec 29",
+   "heading": "Well block, setup A: the top half",
+   "say": "Setup A, top up: face to 40, rough the outline to mid-height, cut the top half of the overflow slot, and helix the top half of the 40 millimeter bore, leaving stock for the boring head.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-03_A.mp4",
+    "t0": 0.0,
+    "t1": 14.4,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise (not stated)"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T3 1/4 in. end mill, 1 in. flutes, T25 2.50 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "5.4 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +42.00, +44.45, -42.25",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0106",
+   "section": "Tue Dec 29",
+   "heading": "Well block, setup B: the bottom half",
+   "say": "Setup B flips it: face to 40.00, finish the outline, cut the slot's other half, rough the bore from below, and drill seven M3 tap holes.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-03_B.mp4",
+    "t0": 0.0,
+    "t1": 14.43,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise (not stated)"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T3 1/4 in. end mill, 1 in. flutes, T25 2.50 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "5.4 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +42.00, +44.45, -2.20",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0107",
+   "section": "Tue Dec 29",
+   "heading": "Well block, setup C: heater and thermocouple holes",
+   "say": "Setup C stands it on its side in the vise. A 6.1 millimeter drill puts four heater holes into the side, and a 2 millimeter drill the thermocouple hole.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-03_C.mp4",
+    "t0": 0.0,
+    "t1": 10.2,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the faced Y faces"
+    },
+    {
+     "k": "Tools",
+     "v": "T21 2.00 mm drill long, T36 6.10 mm drill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.17 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +44.45, +2.20, -42.00",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0108",
+   "section": "Tue Dec 29",
+   "heading": "Well block: finish the bore",
+   "say": "Then the bore is finished with a fine boring head to 40.000 to 40.025 millimeters. The fab model allows ten minutes for it. The bore's top edge stays sharp, under a tenth of a millimeter, because the recoater blade runs across it.",
+   "visual": {
+    "type": "list",
+    "title": "The bore (fab/README.md, critical tolerances)",
+    "rows": [
+     {
+      "text": "Rough by helix from both sides (setups A and B)"
+     },
+     {
+      "text": "Finish with a fine boring head (fab model's allowance)",
+      "value": "10 min",
+      "tag": "model"
+     },
+     {
+      "text": "Diameter, H7",
+      "value": "40.000-40.025",
+      "tag": "source"
+     },
+     {
+      "text": "Cylindricity; square to the top",
+      "value": "0.01; 0.02",
+      "tag": "source"
+     },
+     {
+      "text": "Bore edge at the top: sharp",
+      "value": "0.1 max",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Boring head",
+     "v": "not in the program: set at the machine",
+     "tag": "source"
+    },
+    {
+     "k": "Why",
+     "v": "the plate's 0.1 mm radial clearance",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0109",
+   "section": "Tue Dec 29",
+   "heading": "Well block: the bore gate",
+   "say": "This is the chapter's most important gate. The bore is measured with the dial bore gauge at three depths and must read 40.000 to 40.025 at each. The top face must be flat within two hundredths, and the heater plate must slide through by hand.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-03.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Bore",
+     "v": "40.000-40.025 at 3 depths: dial bore gauge (K1)",
+     "tag": "source"
+    },
+    {
+     "k": "Finish",
+     "v": "Ra 0.8 (K11)",
+     "tag": "source"
+    },
+    {
+     "k": "Top face",
+     "v": "flat 0.02, height 40.00 ±0.02",
+     "tag": "source"
+    },
+    {
+     "k": "Fit",
+     "v": "the heater plate slides through",
+     "tag": "source"
+    },
+    {
+     "k": "If it fails",
+     "v": "outside (Xometry), as BYU-built has it",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0110",
+   "section": "Tue Dec 29",
+   "heading": "The plate and rod are potted overnight",
+   "say": "At the bench, the heater cartridges go into the plate, the plate goes on the rod, and the leads are potted in the rod's lower end with vacuum epoxy, which cures overnight. That is why the rod and the plate were made first. Chapter 3 shows the assembly step by step.",
+   "visual": {
+    "type": "list",
+    "title": "Plate and rod (fab/out/pieces.json, shop/README.md)",
+    "rows": [
+     {
+      "text": "Heater cartridges into the plate",
+      "value": "2 × 6 × 20 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Plate onto the rod; M3 dog-point set screw",
+      "tag": "source"
+     },
+     {
+      "text": "Leads through the rod's notches",
+      "value": "6 leads",
+      "tag": "source"
+     },
+     {
+      "text": "15 mm of vacuum epoxy in the rod's lower end",
+      "value": "15 mm",
+      "tag": "source"
+     },
+     {
+      "text": "Cure overnight"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Bench",
+     "v": "Tue Dec 29, 1.2 h (0.7-1.8), builder C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Potting",
+     "v": "30 min of work",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps",
+     "v": "the assembly chapter"
+    }
+   ]
+  },
+  {
+   "id": "2.0111",
+   "section": "Wed Dec 30",
+   "heading": "Wednesday, December 30",
+   "say": "Wednesday, December 30.",
+   "visual": {
+    "type": "title",
+    "text": "Wednesday, December 30",
+    "sub": "DM-1: the rod-end block starts · SendCutSend's gas parts · FT-0's pieces done"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0112",
+   "section": "Wed Dec 30",
+   "heading": "Rod-end block: started",
+   "say": "Builder C starts the rod-end block on the DM-1. It clamps the piston rod's lower end to the stage and carries the acoustic-emission sensor's flat face. It starts as a 43 millimeter length of inch-and-three-quarter by two-and-three-quarter inch bar.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-15c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Stock",
+     "v": "6061 bar 1-3/4 × 2-3/4 in., sawn 43 long",
+     "tag": "source"
+    },
+    {
+     "k": "Hours",
+     "v": "DM-1 3.5 h, bench 0.2 h",
+     "tag": "estimate"
+    },
+    {
+     "k": "Programs",
+     "v": "19.9 min, 4 setups",
+     "tag": "model"
+    },
+    {
+     "k": "Today",
+     "v": "Wed Dec 30, 0.6 h (0.2-0.9), builder C",
+     "tag": "estimate"
+    },
+    {
+     "k": "Rest",
+     "v": "Mon Jan 4, 2.9 h (1.2-4.3), builder C",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0113",
+   "section": "Wed Dec 30",
+   "heading": "Rod-end block, setup A: face, outline, rod bore",
+   "say": "Setup A, top up: face, rough the outline down 30 millimeters, helix the 12.95 millimeter rod bore, and drill and counterbore four M6 clearance holes.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-15c_A.mp4",
+    "t0": 0.0,
+    "t1": 18.33,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the blank's y faces, on parallels"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill, T3 1/4 in. end mill, 1 in. flutes, T33 6.60 mm drill, T4 1/8 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "16.8 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +34.90, +22.20, -41.50",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0114",
+   "section": "Wed Dec 30",
+   "heading": "Slot nozzle: four laser-cut layers",
+   "say": "The gas nozzle comes as four laser-cut 5052 layers on the same two screws as the milled design. The second layer is the 4 millimeter slot. The feed tube is bonded in with high-temperature epoxy.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-11a.png",
+    "caption": "the 4 laser-cut layers, as ordered: dashed lines are bends (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "5052-H32 0.080 in. + 2 × 5052-H32 0.160 in. + 5052-H32 1/8 in. + 5052-H32 0.100 in.; laser-cut",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$9.31, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "1.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Slot",
+     "v": "4.06 tall × 45 wide (milled: 4.00)",
+     "tag": "source"
+    },
+    {
+     "k": "Bond",
+     "v": "feed tube, high-temperature epoxy",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0115",
+   "section": "Wed Dec 30",
+   "heading": "Exhaust collector: four layers",
+   "say": "The exhaust collector is the same kind of stack. Its second layer, a quarter-inch plate, is the inlet window, and the exhaust tube is bonded into its slot.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-11b.png",
+    "caption": "the 4 laser-cut layers, as ordered: dashed lines are bends (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "5052-H32 0.080 in. + 2 × 5052-H32 1/4 in. + 5052-H32 1/8 in. + 5052-H32 0.090 in.; laser-cut",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$7.43, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "1.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Window",
+     "v": "50 × 6.35 (milled: 50 × 6.00)",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0116",
+   "section": "Wed Dec 30",
+   "heading": "Overflow cup: a bottom and four frames",
+   "say": "The overflow cup is a thin bottom plate and four bonded frames, so its corners are continuous and powder can't leak through a seam.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-16.png",
+    "caption": "the 2 laser-cut layers, as ordered: dashed lines are bends (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "5052-H32 0.063 in. + 4 × 5052-H32 3/16 in.; laser-cut",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$1.23, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "1.5 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Inside",
+     "v": "7.3 × 46.3, 19.1 deep (milled 7.5 × 46.5 × 20.7)",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0117",
+   "section": "Wed Dec 30",
+   "heading": "FT-0's pieces are done",
+   "say": "Builder B spends the day finishing FT-0's pieces at the bench. With them, everything FT-0 needs is made, except the port blocks, which are still at the anodizer.",
+   "visual": {
+    "type": "list",
+    "title": "FT-0, first tracks: done Wed Dec 30 (shop/break-plan.md)",
+    "rows": [
+     {
+      "text": "Bench: standoffs, discs, gland, port blocks, well block, prints",
+      "value": "Wed Dec 30, 7.0 h (6.1-10.4), builder B",
+      "tag": "estimate"
+     },
+     {
+      "text": "Bench: nozzle, collector, cup",
+      "value": "Wed Dec 30, 3.4 h (3.4-3.9), builder C",
+      "tag": "estimate"
+     },
+     {
+      "text": "Bought: the FT-0 rod collar (chapter 1)"
+     },
+     {
+      "text": "Port blocks: at the anodizer",
+      "value": "return not known",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Review",
+     "v": "remote: the potting, the bore gate, the gland"
+    }
+   ]
+  },
+  {
+   "id": "2.0118",
+   "section": "Mon Jan 4",
+   "heading": "Monday, January 4",
+   "say": "Monday, January 4, after the New Year holiday.",
+   "visual": {
+    "type": "title",
+    "text": "Monday, January 4",
+    "sub": "After New Year · the box arrives: its holes on the VF-4 · DM-1: the rod-end block's last setups"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0119",
+   "section": "Mon Jan 4",
+   "heading": "The box's door: window bore and camera port",
+   "say": "The purge box arrives. On the VF-4 builder A takes its door off and clamps it flat, and interpolates the 94 millimeter window bore and the 28 millimeter camera port with a quarter-inch end mill.",
+   "visual": {
+    "type": "list",
+    "title": "Door (shop/README.md; positions from cad/ft_model.py)",
+    "rows": [
+     {
+      "text": "Door off, clamped flat on the table"
+     },
+     {
+      "text": "Window bore",
+      "value": "Ø94",
+      "tag": "source"
+     },
+     {
+      "text": "Camera port",
+      "value": "Ø28",
+      "tag": "source"
+     },
+     {
+      "text": "Holes under 7 mm drilled; the rest interpolated",
+      "value": "1/4 in. end mill",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "VF-4",
+     "v": "Mon Jan 4, 4.0 h (3.0-6.0), builder A",
+     "tag": "estimate"
+    },
+    {
+     "k": "Box arrives",
+     "v": "Jan 4, assumed: no lead time",
+     "tag": "gap"
+    },
+    {
+     "k": "Program",
+     "v": "not written",
+     "tag": "gap"
+    }
+   ],
+   "gap": "No program for the box's holes"
+  },
+  {
+   "id": "2.0120",
+   "section": "Mon Jan 4",
+   "heading": "The box's walls and floor",
+   "say": "Then the body goes on its side for each wall, with a backing block inside: the rod hole and four bolt holes in the floor, the gas feed and exhaust bulkheads, the cable glands, the thermocouple union, the dump glands and two light ports. A hydraulic knockout set is the hand fallback.",
+   "visual": {
+    "type": "table",
+    "title": "Body holes (shop/README.md)",
+    "cols": [
+     "Where",
+     "Holes"
+    ],
+    "rows": [
+     [
+      "Floor",
+      "Ø20 rod hole, 4 × Ø5.5"
+     ],
+     [
+      "Bulkheads",
+      "Ø14.6 feed, 2 × Ø19.5 exhaust"
+     ],
+     [
+      "Cable glands",
+      "2 × Ø16"
+     ],
+     [
+      "Thermocouple union",
+      "13/64 in."
+     ],
+     [
+      "Dump glands",
+      "2 × Ø25.5"
+     ],
+     [
+      "Light ports",
+      "2 × Ø28"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "source",
+     "source",
+     "source",
+     "source"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "body on its side, backing block inside",
+     "tag": "source"
+    },
+    {
+     "k": "Fallback",
+     "v": "hydraulic knockout set",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "deburr; glands fitted in the wiring and gas chapter"
+    }
+   ]
+  },
+  {
+   "id": "2.0121",
+   "section": "Mon Jan 4",
+   "heading": "Rod-end block, setup B: bottom face and outline",
+   "say": "Builder C finishes the rod-end block. Setup B grips the outline that A cut, faces the bottom to 40, and finishes the last 10.5 millimeters of the outline.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-15c_B.mp4",
+    "t0": 0.0,
+    "t1": 10.93,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the outline A cut"
+    },
+    {
+     "k": "Tools",
+     "v": "T2 1/2 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "0.54 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +34.90, +22.20, -1.50",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0122",
+   "section": "Mon Jan 4",
+   "heading": "Rod-end block, setup C: the lead pocket",
+   "say": "Setup C clamps it by the ends for the pocket where the potted leads leave the rod. Its 28 millimeter wall is deeper than the quarter-inch cutter's 25.4 millimeters of flute, so this setup needs a longer-fluted cutter.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-15c_C.mp4",
+    "t0": 0.0,
+    "t1": 11.97,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the x ends"
+    },
+    {
+     "k": "Tools",
+     "v": "T3 1/4 in. end mill, 1 in. flutes",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "1.5 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +34.90, +41.50, -22.20",
+     "tag": "source"
+    },
+    {
+     "k": "Wall",
+     "v": "28 mm against 25.4 mm of flute",
+     "tag": "source"
+    }
+   ],
+   "gap": "Needs a 1/4 in. end mill with 1-1/4 in. flutes: not in the tool library"
+  },
+  {
+   "id": "2.0123",
+   "section": "Mon Jan 4",
+   "heading": "Rod-end block, setup D: clamp screw and sensor tap",
+   "say": "Setup D puts the sensor face up: an M4 clamp-screw hole across the slit with its counterbore, and an M3 tap hole.",
+   "visual": {
+    "type": "clip",
+    "path": "/tmp/es/ch2/MK-15c_D.mp4",
+    "t0": 0.0,
+    "t1": 11.57,
+    "speed": 1.0
+   },
+   "facts": [
+    {
+     "k": "Holding",
+     "v": "vise on the y faces"
+    },
+    {
+     "k": "Tools",
+     "v": "T25 2.50 mm drill, T29 4.50 mm drill long, T4 1/8 in. end mill",
+     "tag": "source"
+    },
+    {
+     "k": "Cycle",
+     "v": "1.1 min",
+     "tag": "model"
+    },
+    {
+     "k": "G54",
+     "v": "stock's top front-left corner +22.20, +1.50, -34.90",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0124",
+   "section": "Mon Jan 4",
+   "heading": "Rod-end block: slit and release",
+   "say": "A slitting saw or the bandsaw cuts a 1.5 millimeter slit from the rod bore to the side, so the screw clamps the rod. The block is released when the rod bore is 12.95 to 13.00 and square to the base within two hundredths, and the sensor face is flat within two hundredths.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/drw-MK-15c.png",
+    "caption": "fab drawing, views only (fab/drawings/)"
+   },
+   "facts": [
+    {
+     "k": "Slit",
+     "v": "1.5 wide, bore to the side",
+     "tag": "source"
+    },
+    {
+     "k": "Rod bore",
+     "v": "12.95 +0.05/0, square to the base 0.02",
+     "tag": "source"
+    },
+    {
+     "k": "Sensor face",
+     "v": "flat 0.02, Ra 1.6",
+     "tag": "source"
+    },
+    {
+     "k": "Measure with",
+     "v": "telescoping gauge (K3), test indicator (K12)",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0125",
+   "section": "Tue Jan 5",
+   "heading": "Tuesday, January 5",
+   "say": "Tuesday, January 5.",
+   "visual": {
+    "type": "title",
+    "text": "Tuesday, January 5",
+    "sub": "FT-1's last bench work: the rod-end block and the stage's plates"
+   },
+   "facts": []
+  },
+  {
+   "id": "2.0126",
+   "section": "Tue Jan 5",
+   "heading": "Stage shield: bent stainless",
+   "say": "The stage shield comes from OSH Cut as bent stainless sheet, with the carriage slot run through the bend. It needs only deburring.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-12.png",
+    "caption": "the flat pattern, as ordered: dashed lines are bends (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "304 #2B 0.036 in. (2 bends)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$22.68, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Material",
+     "v": "304 #2B, 0.036 in., 2 bends",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0127",
+   "section": "Tue Jan 5",
+   "heading": "Piston-stage bracket plate",
+   "say": "The piston stage's bracket plate comes from OSH Cut in three-eighths inch plate with four countersunk holes.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-15a.png",
+    "caption": "the flat pattern, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "OSH Cut",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 3/8 in. (4 countersunk)",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$93.80, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.8 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Holes",
+     "v": "4 countersunk",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0128",
+   "section": "Tue Jan 5",
+   "heading": "Piston-stage riser: a stack",
+   "say": "The riser comes from SendCutSend as two three-eighths inch plates on a thin shim, the lower plate tapped for the stage's M5 and M6 screws.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch2/assets/flat-MK-15b.png",
+    "caption": "the 3 laser-cut layers, as ordered (flat/out/dxf/)"
+   },
+   "facts": [
+    {
+     "k": "Vendor",
+     "v": "SendCutSend",
+     "tag": "source"
+    },
+    {
+     "k": "Material",
+     "v": "6061-T6 0.050 in. + 6061-T6 3/8 in. (tapped 4 × M5, 4 × M6) + 6061-T6 3/8 in.",
+     "tag": "source"
+    },
+    {
+     "k": "Quote",
+     "v": "$68.87, 4 working days",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "1.1 h after the vendor",
+     "tag": "estimate"
+    },
+    {
+     "k": "Taps",
+     "v": "4 × M5, 4 × M6: plug gauge K8 for M6",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0129",
+   "section": "Tue Jan 5",
+   "heading": "FT-1's pieces are done, almost",
+   "say": "With the rod-end block and the stage's plates at the bench, FT-1's pieces are made, except six that wait on design decisions. Chapter 3 builds S1 from January 4 and S2 on January 6.",
+   "visual": {
+    "type": "list",
+    "title": "FT-1, first coupons (shop/break-plan.md)",
+    "rows": [
+     {
+      "text": "Bench: rod-end block, shield, bracket plate, riser",
+      "value": "Tue Jan 5, 2.3 h (2.2-2.4), builder C",
+      "tag": "estimate"
+     },
+     {
+      "text": "Hopper walls, cord clamp, arm, carriage bracket",
+      "value": "waiting",
+      "tag": "gap"
+     },
+     {
+      "text": "Acoustic-emission sensor bridge",
+      "value": "waiting",
+      "tag": "gap"
+     },
+     {
+      "text": "S1 assembly (chapter 3)",
+      "value": "Jan 4-5",
+      "tag": "estimate"
+     },
+     {
+      "text": "S2 box and interlocks (chapters 3, 4)",
+      "value": "Jan 6",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Earliest first tracks",
+     "v": "about Wed Jan 13, if approvals clear",
+     "tag": "estimate"
+    },
+    {
+     "k": "Earliest first coupons",
+     "v": "about Mon Jan 25",
+     "tag": "estimate"
+    }
+   ]
+  },
+  {
+   "id": "2.0130",
+   "section": "Waiting on decisions",
+   "heading": "Six pieces wait on a decision",
+   "say": "Six pieces aren't in the break plan because their design waits on a decision. The hopper's two walls, its cord clamp, arm and carriage bracket wait on the feed-piston study, and the sensor bridge on the monitoring plan. Their vendor routes are ready once the decision is made.",
+   "visual": {
+    "type": "table",
+    "title": "Not scheduled (shop/break-plan.md)",
+    "cols": [
+     "Piece",
+     "Name",
+     "Vendor",
+     "Waits on"
+    ],
+    "rows": [
+     [
+      "MK-08a",
+      "Hopper wall A (with both end w",
+      "SendCutSend",
+      "issue 422"
+     ],
+     [
+      "MK-08b",
+      "Hopper wall B (with rivet flan",
+      "SendCutSend",
+      "issue 422"
+     ],
+     [
+      "MK-08c",
+      "Cord clamp",
+      "SendCutSend",
+      "issue 422"
+     ],
+     [
+      "MK-08d",
+      "Hopper arm, Ø40 (X-LSM150B, 68",
+      "SendCutSend",
+      "issue 422"
+     ],
+     [
+      "MK-08e",
+      "Carriage bracket (L: 6 mm foot",
+      "OSH Cut",
+      "issue 422"
+     ],
+     [
+      "MK-15d",
+      "AE sensor hold-down (MON5): be",
+      "SendCutSend",
+      "MON5"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Hopper",
+     "v": "rivet, RTV, set the 1.5 mm slit with a shim",
+     "tag": "source"
+    },
+    {
+     "k": "Bench",
+     "v": "0.6 h a wall",
+     "tag": "estimate"
+    },
+    {
+     "k": "OSH Cut",
+     "v": "rejected MK-08b's bent flange: SendCutSend",
+     "tag": "source"
+    }
+   ],
+   "gap": "Waiting: the feed-piston decision (issue 422) and the monitoring plan",
+   "min_s": 8
+  },
+  {
+   "id": "2.0131",
+   "section": "At the bench, every day",
+   "heading": "The bench work behind every piece",
+   "say": "Behind every piece is bench work: deburring, tapping, checking each thread with a go/no-go plug gauge, and reaming the dowel holes. There are plug gauges for M3, M4 and M6; the M5 gauge is an optional line that isn't bought.",
+   "visual": {
+    "type": "list",
+    "title": "Every piece (shop/README.md, tooling-bom.csv)",
+    "rows": [
+     {
+      "text": "Deburr; break edges 0.2-0.5 × 45°",
+      "tag": "source"
+     },
+     {
+      "text": "Tap by hand, or rigid-tap on the mill",
+      "value": "90 s / 12 s a hole",
+      "tag": "estimate"
+     },
+     {
+      "text": "Go/no-go plug gauges M3, M4, M6",
+      "value": "K5, K6, K8",
+      "tag": "source"
+     },
+     {
+      "text": "M5 plug gauge",
+      "value": "optional, not bought",
+      "tag": "gap"
+     },
+     {
+      "text": "Ream dowel holes; check with gauge pins",
+      "value": "K4",
+      "tag": "source"
+     },
+     {
+      "text": "Pot rods, rivet and seal hoppers, bond baffles"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Bench to FT-1",
+     "v": "30.7 h",
+     "tag": "model"
+    },
+    {
+     "k": "Roughness tester",
+     "v": "optional in the BOM; comparator first",
+     "tag": "source"
+    }
+   ]
+  },
+  {
+   "id": "2.0132",
+   "section": "After FT-1",
+   "heading": "Not in this video: FT-1T3 and FT-1V",
+   "say": "FT-1T3, the T3 bed, and FT-1V, the cube, add 36 more pieces after FT-1's first coupons. They follow the same routes, including a wire EDM job for the T3 block's bore, and are left out of this video.",
+   "visual": {
+    "type": "table",
+    "title": "After FT-1 (shop/out/queue.md)",
+    "cols": [
+     "State",
+     "Pieces",
+     "Machines"
+    ],
+    "rows": [
+     [
+      "FT-1T3, the T3 bed",
+      "22",
+      "ST-25Y, DM-1, Pro 404, vendors, wire EDM"
+     ],
+     [
+      "FT-1V, the cube",
+      "14",
+      "ST-25Y, VF-4, DM-1, SendCutSend"
+     ],
+     [
+      "MK-31, the dump stand (S2)",
+      "not in fab/parts.py",
+      "legs on the ST-25Y, plate on the DM-1"
+     ]
+    ],
+    "tags": [
+     "source",
+     "source",
+     "gap"
+    ]
+   },
+   "facts": [
+    {
+     "k": "Wire EDM",
+     "v": "$350-1,250, 6-16 working days (no shop asked)",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not designed yet: the dump stand MK-31"
+  },
+  {
+   "id": "2.0133",
+   "section": "After FT-1",
+   "heading": "What is still open",
+   "say": "Before the first session, the open items are the Haas post and a prove-out, the mill-turn's programs, the collimator's real diameter, the cover's height, the wedge angles, the fixtures, an anodizer, and the measuring tools that aren't in the list.",
+   "visual": {
+    "type": "list",
+    "title": "Open, from this chapter",
+    "rows": [
+     {
+      "text": "Haas post and prove-out of the mill programs",
+      "tag": "gap"
+     },
+     {
+      "text": "ST-25Y programs for 11 turned pieces",
+      "tag": "gap"
+     },
+     {
+      "text": "The collimator's Ø27, from photos",
+      "tag": "gap"
+     },
+     {
+      "text": "MK-02e's height: 26.6 vs 10.9 mm",
+      "tag": "gap"
+     },
+     {
+      "text": "Wedge angles: two sets in two files",
+      "tag": "gap"
+     },
+     {
+      "text": "Fixtures: tube fixture, disc plate, soft jaws",
+      "tag": "gap"
+     },
+     {
+      "text": "Anodizer for the port blocks",
+      "tag": "gap"
+     },
+     {
+      "text": "Depth micrometer, calipers, M5 plug gauge",
+      "tag": "gap"
+     },
+     {
+      "text": "Six pieces waiting on decisions",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [
+    {
+     "k": "Where to comment",
+     "v": "a timestamp on this video"
+    }
+   ],
+   "min_s": 10
+  },
+  {
+   "id": "2.0134",
+   "section": "After FT-1",
+   "heading": "Next: chapter 3, assembly",
+   "say": "That is every piece made. Chapter 3 puts them together, starting with S1's frame on January 4.",
+   "visual": {
+    "type": "title",
+    "text": "Next: chapter 3, assembly",
+    "sub": "The pieces go together: S1, S2, FT-0, FT-1, every fastener in order"
+   },
+   "facts": []
+  }
+ ]
+}

@@ -1,0 +1,8252 @@
+{
+ "chapter": 3,
+ "title": "Assembly, step by step",
+ "beats": [
+  {
+   "id": "3.0001",
+   "section": "Chapter 3",
+   "heading": "Assembly, step by step",
+   "say": "Chapter 3 is the mechanical assembly of FT-1, in the order a person would fit the parts. It runs through 4 states, S1, S2, FT-0 and FT-1, and shows every fastener, seal and fitting with its tool and torque.",
+   "visual": {
+    "type": "title",
+    "text": "Assembly, step by step",
+    "sub": "S1 → S2 → FT-0 → FT-1: every fastener, seal and fitting, with its tool and torque"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "3.0002",
+   "section": "Chapter 3",
+   "heading": "What this chapter covers, and what it leaves out",
+   "say": "S1 builds the frame and hangs the optics over the deck. S2 closes a stainless box around the beam. FT-0 puts in the heated cassette for the first single tracks, and FT-1 adds the piston, the recoater and the hopper. Cables, the cabinet's wiring and the gas lines are chapter 4. The bench, its anchors and the fiber mast's base are chapter 5. FT-1T3 and FT-1V are out of scope.",
+   "visual": {
+    "type": "list",
+    "title": "Chapter 3: the mechanical build, S1 to FT-1",
+    "rows": [
+     {
+      "text": "S1 · frame, laser on the bench, optics, deck",
+      "value": "this chapter"
+     },
+     {
+      "text": "S2 · the box around the beam",
+      "value": "this chapter"
+     },
+     {
+      "text": "FT-0 · cassette, rod gland, camera and light ports",
+      "value": "this chapter"
+     },
+     {
+      "text": "FT-1 · piston, recoater, hopper, block heaters",
+      "value": "this chapter"
+     },
+     {
+      "text": "Cables, cabinet wiring, interlock wiring, gas lines",
+      "value": "chapter 4"
+     },
+     {
+      "text": "Bench, floor anchors, fiber mast base, chilled water",
+      "value": "chapter 5"
+     },
+     {
+      "text": "Every check with its pass/fail",
+      "value": "chapter 6"
+     },
+     {
+      "text": "FT-1T3 (three-bar plate) and FT-1V (vacuum cube)",
+      "value": "out of scope"
+     }
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 14
+  },
+  {
+   "id": "3.0003",
+   "section": "Chapter 3",
+   "heading": "Where the order comes from",
+   "say": "The order is the one video version 4 used: steps generated from the CAD model, each with its prerequisites, tool and fasteners, and a render gate that fails if a part goes in before what it rests on or blocks a tool. The gate passed. From S1 to FT-1 there are 822 assembly steps after unpacking.",
+   "visual": {
+    "type": "table",
+    "title": "v4's procedure, S1 to FT-1 (procedure.yaml, generated from cad/ft_model.py)",
+    "cols": [
+     "Stage",
+     "Steps",
+     "Unpacking (chapter 1)",
+     "Assembly steps",
+     "Render gate"
+    ],
+    "rows": [
+     [
+      "S1",
+      "335",
+      "14",
+      "321",
+      "PASS"
+     ],
+     [
+      "S2",
+      "102",
+      "5",
+      "97",
+      "PASS"
+     ],
+     [
+      "FT-0",
+      "285",
+      "11",
+      "274",
+      "PASS"
+     ],
+     [
+      "FT-1",
+      "136",
+      "6",
+      "130",
+      "PASS"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10
+  },
+  {
+   "id": "3.0004",
+   "section": "Chapter 3",
+   "heading": "The tools S1 to FT-1 calls for",
+   "say": "These are all the tools the procedure names from S1 to FT-1. Every screw is driven with a plain hex key or wrench, because no torque is set for any joint yet. A torque wrench only comes in once torques are written down.",
+   "visual": {
+    "type": "list",
+    "title": "Tools named in procedure.yaml, S1 to FT-1",
+    "rows": [
+     {
+      "text": "#2 Phillips driver",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "1.3 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "13 mm wrench",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "2 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "2.5 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "3 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "4 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "5 mm hex key",
+      "value": "",
+      "tag": "source"
+     },
+     {
+      "text": "6 mm hex key",
+      "value": "",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Not set yet: a torque for any FT-1 joint (all are 'snug', an estimate)",
+   "min_s": 12
+  },
+  {
+   "id": "3.0005",
+   "section": "Chapter 3",
+   "heading": "Torque: none given, so every screw is snug",
+   "say": "None of the makers' pages read for the procedure gives a torque for these joints. So every fastener in this chapter is marked snug, which is an estimate. The Swagelok fittings are the exception: 1 and a quarter turns past finger tight, from Swagelok's manual. Those are made up in chapter 4.",
+   "visual": {
+    "type": "list",
+    "title": "Torque in procedure.yaml (PROCEDURE.md)",
+    "rows": [
+     {
+      "text": "Screws, nuts and bolts",
+      "value": "snug: no torque given",
+      "tag": "estimate"
+     },
+     {
+      "text": "Swagelok tube fittings (chapter 4)",
+      "value": "1-1/4 turns past finger tight",
+      "tag": "source"
+     },
+     {
+      "text": "KF clamps (FT-1V, out of scope)",
+      "value": "hand tight",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Gap: torque specs for the frame, box, cassette and stages are not written down",
+   "min_s": 6
+  },
+  {
+   "id": "3.0006",
+   "section": "Chapter 3",
+   "heading": "Which steps the design gives a robot: none",
+   "say": "Which steps does the design give a robot? For FT-1, none. FT-1 drops the robot features on purpose: Python controls every axis now, and robot features come later. The robot-built machine, two arms on mobile bases, is the later full design, and its assembly study was for a different build module.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/cad/img/robotbuild/still-60-summary-45.png",
+    "caption": "The robot-built design (PR 266), not FT-1: where a person is still needed"
+   },
+   "facts": [
+    {
+     "k": "FT-1",
+     "v": "no robot features (fast-track README)",
+     "tag": "source"
+    },
+    {
+     "k": "Robot steps in ch. 3",
+     "v": "0 of the steps shown",
+     "tag": "source"
+    },
+    {
+     "k": "Who",
+     "v": "a person, every step",
+     "tag": "estimate"
+    },
+    {
+     "k": "Robot-built design",
+     "v": "2 × UR12e on MiR250",
+     "tag": "source"
+    }
+   ],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "3.0007",
+   "section": "Chapter 3",
+   "heading": "The hand-operations check never ran on FT-1",
+   "say": "The hand-operations check, which tries every key and driver against the model, ran on the robot-built design's M50 module: 90 steps passed, 2 warned and 34 failed. It has not been run on FT-1. FT-1's only tool-access check is version 4's straight hex key test, shown at its steps in this chapter.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/analysis/out/ops/fail-M50-A2-3.png",
+    "caption": "A failure from the M50 check (robot-built design): base-plate screws under the tray"
+   },
+   "facts": [
+    {
+     "k": "M50 module",
+     "v": "90 pass, 2 warn, 34 fail",
+     "tag": "model"
+    },
+    {
+     "k": "FT-1",
+     "v": "not run",
+     "tag": "gap"
+    },
+    {
+     "k": "FT-1's check",
+     "v": "hex key axis, 120 mm (v4)",
+     "tag": "model"
+    },
+    {
+     "k": "Accepted access items",
+     "v": "19 (2 in S1 to FT-1)",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not run on FT-1: the hand-operations and interference check (analysis/ops)",
+   "min_s": 12
+  },
+  {
+   "id": "3.0008",
+   "section": "Chapter 3",
+   "heading": "How to read the pictures",
+   "say": "Most pictures are clips from video version 4, cut at each step's own time. Its camera was planned for each shot, and whatever stands between the eye and the work is drawn see-through. Version 4 predates some changes, so where the design has moved on, the red banner says so. The panel's colored words say where each number comes from.",
+   "visual": {
+    "type": "list",
+    "title": "Reading the screen",
+    "rows": [
+     {
+      "text": "Clip: v4's render, cut at the step's time",
+      "value": "procedure.yaml order",
+      "tag": "model"
+     },
+     {
+      "text": "See-through parts: in front of the work",
+      "value": "v4 camera rule",
+      "tag": "model"
+     },
+     {
+      "text": "source: a file, datasheet or manual",
+      "value": "green",
+      "tag": "source"
+     },
+     {
+      "text": "model: computed from the CAD or a script",
+      "value": "blue",
+      "tag": "model"
+     },
+     {
+      "text": "estimate: a judgment or allowance",
+      "value": "amber",
+      "tag": "estimate"
+     },
+     {
+      "text": "gap: not known, or not designed yet",
+      "value": "red",
+      "tag": "gap"
+     },
+     {
+      "text": "Red banner: a gap or a change since v4",
+      "value": "",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "3.0009",
+   "section": "S1 · frame, laser, optics",
+   "heading": "S1: frame, laser, optics",
+   "say": "S1 builds the frame from bare extrusion, sets the laser and the computer on the bench, and hangs the scan head over the deck plate. Nothing is energized in S1.",
+   "visual": {
+    "type": "title",
+    "text": "S1: frame, laser, optics",
+    "sub": "The frame from bare extrusion, the laser and PC on the bench, the scan head over the deck"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "3.0010",
+   "section": "S1 · frame, laser, optics",
+   "heading": "S1 at a glance",
+   "say": "S1 is the longest mechanical stage. It drives 95 fasteners and 72 T-nuts, and 7 subassemblies are built on the assembly table before they go onto the machine. The schedule allows 1 day for it.",
+   "visual": {
+    "type": "list",
+    "title": "S1 in v4's procedure.yaml",
+    "rows": [
+     {
+      "text": "Steps in v4's procedure",
+      "value": "335",
+      "tag": "model"
+     },
+     {
+      "text": "Fasteners (screws, nuts, washers)",
+      "value": "95",
+      "tag": "model"
+     },
+     {
+      "text": "T-nuts",
+      "value": "72",
+      "tag": "model"
+     },
+     {
+      "text": "Built on the assembly table first",
+      "value": "7",
+      "tag": "model"
+     },
+     {
+      "text": "Parts taken off from the stage before",
+      "value": "0",
+      "tag": "model"
+     },
+     {
+      "text": "Allowance: 'S1 optics bench assembled'",
+      "value": "1 day (ft_progression.py)",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0011",
+   "section": "S1 · frame, laser, optics",
+   "heading": "S1: the parts we make",
+   "say": "Five of S1's parts are made by us, in chapter 2: the head's support plates and brackets, the photodiode branch's plate, the collimator adapter, the deck plate and the target stand.",
+   "visual": {
+    "type": "table",
+    "title": "Made parts (MK) that go in at S1 (procedure.yaml)",
+    "cols": [
+     "Part",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "MK-09",
+      "10 mm 6061 support plate"
+     ],
+     [
+      "MK-22",
+      "Coaxial photodiode branch"
+     ],
+     [
+      "MK-22b",
+      "Collimator adapter"
+     ],
+     [
+      "MK-01",
+      "6061 deck plate"
+     ],
+     [
+      "MK-18",
+      "Target stand"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "3.0012",
+   "section": "S1 · frame, laser, optics",
+   "heading": "S1: every fastener, and its tool",
+   "say": "Here is every fastener S1 drives, in one table: 167, T-nuts included. Most are M6 button heads on a 4 mm hex key, each into a drop-in T-nut that goes in by hand and turns 90 degrees. The M8 socket heads, on a 6 mm key, are mostly the brace pivots. Lay them out by type before you start.",
+   "visual": {
+    "type": "table",
+    "title": "S1 fasteners shown in this chapter, by type (procedure.yaml)",
+    "cols": [
+     "Fastener",
+     "Count",
+     "Tool",
+     "Steps",
+     "First step"
+    ],
+    "rows": [
+     [
+      "M6 button head",
+      "64",
+      "4 mm hex key",
+      "43",
+      "S1-021"
+     ],
+     [
+      "T-nut 13117",
+      "60",
+      "hand: drop in, turn 90°",
+      "35",
+      "S1-019"
+     ],
+     [
+      "M8 socket head",
+      "20",
+      "6 mm hex key",
+      "20",
+      "S1-127"
+     ],
+     [
+      "T-nut 13129",
+      "8",
+      "hand: drop in, turn 90°",
+      "5",
+      "S1-112"
+     ],
+     [
+      "M5 button head",
+      "5",
+      "3 mm hex key",
+      "1",
+      "S1-333"
+     ],
+     [
+      "T-nut 13049",
+      "4",
+      "hand: drop in, turn 90°",
+      "3",
+      "S1-122"
+     ],
+     [
+      "#10 wood screw",
+      "4",
+      "#2 Phillips driver",
+      "2",
+      "S1-181"
+     ],
+     [
+      "M12 flat head",
+      "2",
+      "8 mm hex key",
+      "2",
+      "S1-035"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12.0
+  },
+  {
+   "id": "3.0013",
+   "section": "S1 · frame, laser, optics",
+   "heading": "S1: the tools to lay out first",
+   "say": "And the tools. Most S1 steps need only hands, and a 4 mm and a 6 mm hex key do almost all the rest. The bench fixings added since issue 409 need a few more: a 13 mm wrench and socket, a 5 mm key, two inch keys for the chocks, and a drill for the bench top.",
+   "visual": {
+    "type": "list",
+    "title": "Tools for S1, by the number of steps that use them",
+    "rows": [
+     {
+      "text": "hand",
+      "value": "144 steps",
+      "tag": "model"
+     },
+     {
+      "text": "4 mm hex key",
+      "value": "44 steps",
+      "tag": "model"
+     },
+     {
+      "text": "hand (drop in",
+      "value": "43 steps",
+      "tag": "model"
+     },
+     {
+      "text": "turn 90°)",
+      "value": "43 steps",
+      "tag": "model"
+     },
+     {
+      "text": "6 mm hex key",
+      "value": "20 steps",
+      "tag": "model"
+     },
+     {
+      "text": "8 mm hex key",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "Since #409: 13 mm wrench and socket, for the M8 hex bolts",
+      "value": "B2, B9",
+      "tag": "estimate"
+     },
+     {
+      "text": "Since #409: 5 mm key; 5/32 and 1/8 in. keys",
+      "value": "B3, B4",
+      "tag": "estimate"
+     },
+     {
+      "text": "Since #409: drill, for the bench-top holes and inserts",
+      "value": "B2 to B9",
+      "tag": "source"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9.9
+  },
+  {
+   "id": "3.0014",
+   "section": "S1 · the frame",
+   "heading": "Four rails on the bench",
+   "say": "The frame starts as bare 30 mm extrusion. Four rails go down on the bench first. Two become the base, and two become the support rails that will carry the box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 6.0,
+    "t1": 14.32,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-015 to S1-018"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "4 × 80/20 30-3030 rail (E4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-015 to S1-018",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0015",
+   "section": "S1 · the frame",
+   "heading": "First corner joint, in full",
+   "say": "Two drop-in T-nuts go into the rail's slot and turn a quarter turn to lock. A corner bracket goes over them, and two M6 button-head screws go in with a 4 mm hex key. They stay snug, not tight, until the base is square.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 14.32,
+    "t1": 25.48,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-019 to S1-021"
+   },
+   "facts": [
+    {
+     "k": "Bracket",
+     "v": "1 × 80/20 30-4302",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 2 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-019 to S1-021",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0016",
+   "section": "S1 · the frame",
+   "heading": "Second base corner",
+   "say": "The second corner is the same joint: two T-nuts, a corner bracket, and two M6 button heads, snug.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 25.48,
+    "t1": 31.24,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-022 to S1-024"
+   },
+   "facts": [
+    {
+     "k": "Bracket",
+     "v": "1 × 80/20 30-4302",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 2 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-022 to S1-024",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0017",
+   "section": "S1 · the frame",
+   "heading": "Third and fourth base corners",
+   "say": "Two more corners close the base rectangle, each with two T-nuts, a bracket and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 31.48,
+    "t1": 42.99,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-025 to S1-030"
+   },
+   "facts": [
+    {
+     "k": "Brackets",
+     "v": "2 × 80/20 30-4302",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-025 to S1-030",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0018",
+   "section": "S1 · the frame",
+   "heading": "First front post on its foot",
+   "say": "The first front post stands on an L-shaped foot. An M12 flat head goes up through the foot into the post's end tap with an 8 mm key, and two M6 button heads hold the foot to the rail.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 42.99,
+    "t1": 62.74,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-031 to S1-035"
+   },
+   "facts": [
+    {
+     "k": "Post",
+     "v": "80/20 45-4545 (E4)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × M6 button head, 2 × T-nut 13117, 1 × M12 flat head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key, hand (drop in, turn 90°), 8 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-031 to S1-035",
+     "tag": "model"
+    }
+   ],
+   "gap": "Superseded since v4: #409 replaced these L feet with 5/8 in. foot plates (B2), shown later"
+  },
+  {
+   "id": "3.0019",
+   "section": "S1 · the frame",
+   "heading": "Square the base",
+   "say": "Now the base is squared. Measure both diagonals with a tape, tap the corners until the two are equal, then tighten the bracket screws. The target is within 1 mm, so the posts stand plumb.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 62.74,
+    "t1": 69.54,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-036"
+   },
+   "facts": [
+    {
+     "k": "Check",
+     "v": "diagonals equal within 1 mm",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "tape measure, square, 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "15 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-036",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0020",
+   "section": "S1 · the frame",
+   "heading": "Second front post",
+   "say": "The second front post goes on the same way: its foot, two button heads, two T-nuts, and the M12 flat head into the end tap.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 69.54,
+    "t1": 78.88,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-037 to S1-041"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × M6 button head, 2 × T-nut 13117, 1 × M12 flat head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key, hand (drop in, turn 90°), 8 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-037 to S1-041",
+     "tag": "model"
+    }
+   ],
+   "gap": "Superseded since v4: #409's foot plates (B2) replace these L feet"
+  },
+  {
+   "id": "3.0021",
+   "section": "S1 · the frame",
+   "heading": "A support rail and its two brackets",
+   "say": "The upper frame goes up one member at a time. This rail gets its T-nuts first, then a corner bracket at each end with two button heads each.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 78.88,
+    "t1": 97.01,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-042 to S1-048"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-042 to S1-048",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0022",
+   "section": "S1 · the frame",
+   "heading": "The next rail and its brackets",
+   "say": "The next rail goes in the same way: T-nuts, then two corner brackets, each with two M6 button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 97.01,
+    "t1": 111.32,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-049 to S1-055"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-049 to S1-055",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0023",
+   "section": "S1 · the frame",
+   "heading": "A cross member and its brackets",
+   "say": "A cross member joins the two sides, again with two T-nuts and two button heads at each bracket.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 111.32,
+    "t1": 129.46,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-056 to S1-062"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-056 to S1-062",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0024",
+   "section": "S1 · the frame",
+   "heading": "The fourth upper member",
+   "say": "The fourth upper member closes the support frame. The support rails end up level with each other, because the box will sit across them.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 129.46,
+    "t1": 143.77,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-063 to S1-069"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-063 to S1-069",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0025",
+   "section": "S1 · the frame",
+   "heading": "Three more brackets on the support rail",
+   "say": "Three more corner brackets go onto the support rail, where the back posts and the last members will meet it, each with two T-nuts and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 143.77,
+    "t1": 161.97,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-070 to S1-078"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "6 × T-nut 13117, 6 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "8 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-070 to S1-078",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0026",
+   "section": "S1 · the frame",
+   "heading": "The last two members",
+   "say": "The last two members go in: one rail with its bracket, and the member the back posts will stand on.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 163.3,
+    "t1": 177.48,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-079 to S1-083"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 2 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-079 to S1-083",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0027",
+   "section": "S1 · the frame",
+   "heading": "The two back posts",
+   "say": "The two back posts are 45 mm extrusion. Three T-nuts go into each post's slots before it stands up, because they can't be dropped in once the brackets are on.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 177.48,
+    "t1": 185.43,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-084 to S1-087"
+   },
+   "facts": [
+    {
+     "k": "Posts",
+     "v": "2 × 80/20 45-4545 (E4)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "6 × T-nut 13117",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-084 to S1-087",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0028",
+   "section": "S1 · the frame",
+   "heading": "Brackets at the back posts",
+   "say": "Two brackets tie each back post to the support rail. Each takes a T-nut and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 185.43,
+    "t1": 204.49,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-088 to S1-095"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-088 to S1-095",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0029",
+   "section": "S1 · the frame",
+   "heading": "Brackets for the cross-beam",
+   "say": "Two brackets go onto the back posts at head height, ready for the cross-beam.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 204.49,
+    "t1": 223.56,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-096 to S1-103"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-096 to S1-103",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0030",
+   "section": "S1 · the frame",
+   "heading": "Brackets for the front cross-beam",
+   "say": "Two more brackets go onto the front posts for the front cross-beam.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 223.56,
+    "t1": 242.54,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-104 to S1-111"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-104 to S1-111",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0031",
+   "section": "S1 · the frame",
+   "heading": "The cross-beam at head height",
+   "say": "Two T-nuts go into the cross-beam, and it goes between the back posts at the height the scan head's flange needs. The head plate will bolt to its face.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 242.54,
+    "t1": 247.53,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-112 to S1-113"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13129",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-112 to S1-113",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0032",
+   "section": "S1 · the frame",
+   "heading": "The cross-beam's last brackets",
+   "say": "Two brackets under the cross-beam hold it at that height, each with a T-nut and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 247.53,
+    "t1": 266.29,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-114 to S1-121"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-114 to S1-121",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0033",
+   "section": "S1 · the frame",
+   "heading": "The front cross-beam",
+   "say": "Two T-nuts for the front knee braces go into the front posts, then the front cross-beam goes in. It sits under the head plate's front end.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 266.29,
+    "t1": 271.28,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-122 to S1-123"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13049",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-122 to S1-123",
+     "tag": "model"
+    }
+   ],
+   "gap": "Naming open (Edison fix 2): 13049 is an end-loading M8 nut; 30-2565 ships with 13025 slide-in nuts"
+  },
+  {
+   "id": "3.0034",
+   "section": "S1 · the frame",
+   "heading": "Brace 1, built on the assembly table",
+   "say": "Each brace is built on the assembly table first. A diagonal gets an 80/20 pivot at each end, held by a socket head into the extrusion's end tap, with a 6 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 271.28,
+    "t1": 288.01,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-124 to S1-131"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "1 diagonal, 2 × 80/20 14014 pivot",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × M8 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "6 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "7 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-124 to S1-131",
+     "tag": "model"
+    }
+   ],
+   "gap": "v4 drives 16 M8 pivot screws; parts.csv E4 has 8 × M8 × 25 plus 8 × M6 SHCS into T-nuts"
+  },
+  {
+   "id": "3.0035",
+   "section": "S1 · the frame",
+   "heading": "Brace 1 onto the machine",
+   "say": "Two T-nuts go into the post, and the brace is carried from the table and set in place between the post and the cross-beam.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 288.01,
+    "t1": 297.86,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-132 to S1-133"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13129",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-132 to S1-133",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0036",
+   "section": "S1 · the frame",
+   "heading": "Brace 2",
+   "say": "Brace 2 is the same: built on the table with its two pivots, then carried over and set against two T-nuts in the other post.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 300.01,
+    "t1": 323.18,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-134 to S1-143"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M8 socket head, 2 × T-nut 13129",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "6 mm hex key, hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "10 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-134 to S1-143",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0037",
+   "section": "S1 · the frame",
+   "heading": "Front knee braces",
+   "say": "Two 45 degree knee braces stiffen the front. Each takes an M8 socket head at the post and one at the front cross-beam, with a 6 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 323.18,
+    "t1": 342.16,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-144 to S1-151"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × 80/20 30-2565 (E4)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13049, 4 × M8 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 6 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-144 to S1-151",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0038",
+   "section": "S1 · the frame",
+   "heading": "Brace 3, a back knee brace",
+   "say": "Brace 3 is a back knee brace. It waits for both cross-beams, a fix from Edison's review, then goes on the same way, with a last pivot screw into the cross-beam.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 346.11,
+    "t1": 371.13,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-152 to S1-161"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M8 socket head, 1 × T-nut 13129",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "6 mm hex key, hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "10 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-152 to S1-161",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0039",
+   "section": "S1 · the frame",
+   "heading": "The front cross-beam's last brackets",
+   "say": "Two more brackets finish the front cross-beam, each with a T-nut and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 375.64,
+    "t1": 389.89,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-162 to S1-169"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-162 to S1-169",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0040",
+   "section": "S1 · the frame",
+   "heading": "Brace 4, the other back knee brace",
+   "say": "Brace 4 completes the frame, built on the table and screwed in like brace 3.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 394.39,
+    "t1": 419.41,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-170 to S1-179"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M8 socket head, 1 × T-nut 13129",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "6 mm hex key, hand (drop in, turn 90°)",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "10 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-170 to S1-179",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0041",
+   "section": "S1 · the frame",
+   "heading": "Not in v4: eight base-frame knee braces (B10)",
+   "say": "Since version 4, issue 409 added eight more 45 degree braces, two at each support post, where the frame was softest. Each takes two M8 × 16 socket heads with washers into slide-in T-nuts. They raise the upper frame's sway on its base from 18 to 32 Hz.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/b10-knee-braces.png",
+    "caption": "Current model (ft_model.py, S1): the B10 knee braces, highlighted"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "8 × 80/20 30-2565 (B10)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "16 × M8 × 16 SHCS, 16 washers, 13025 T-nuts",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "6 mm hex key",
+     "tag": "estimate"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "16 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Sway mode",
+     "v": "18 → 32 Hz (parts.csv B10)",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in v4's render: #409's B10 braces (parts.csv B10; PR 473 counts their screws)"
+  },
+  {
+   "id": "3.0042",
+   "section": "S1 · the frame",
+   "heading": "Level the frame",
+   "say": "With the frame together, a 24 inch level goes on both rails, and the feet are shimmed until the frame is level, so the powder layer will be even. Then the bracket screws are tightened in passes.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 423.92,
+    "t1": 431.32,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-180"
+   },
+   "facts": [
+    {
+     "k": "Check",
+     "v": "level to 0.5 mm/m",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "24 in. level, shims",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "20 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-180",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0043",
+   "section": "S1 · the frame",
+   "heading": "Feet screwed to the bench (v4)",
+   "say": "In version 4, the feet are then screwed to the bench top with four number 10 wood screws. That joint has since been replaced, as the next two pictures show.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch2-720p.mp4",
+    "t0": 431.32,
+    "t1": 439.2,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-181 to S1-182"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × #10 wood screw",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "#2 Phillips driver",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-181 to S1-182",
+     "tag": "model"
+    }
+   ],
+   "gap": "Superseded: #409 replaced the wood screws with through-bolts (B2) and hold-downs (B3)"
+  },
+  {
+   "id": "3.0044",
+   "section": "S1 · the frame",
+   "heading": "Front-post foot plates (B2), since #409",
+   "say": "The front posts now stand on two 5/8 inch aluminum foot plates. Each plate is through-bolted to the bench top with four M8 × 80 hex bolts, with fender washers and nylon-insert nuts underneath. The holes in the maple are drilled on site, through the plate.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/b2-b3-feet.png",
+    "caption": "Current model (ft_model.py, S1): B2 foot plates and B3 hold-downs, highlighted"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × 6061-T651 plate, 150 × 130 (B2)",
+     "tag": "source"
+    },
+    {
+     "k": "Bolts",
+     "v": "8 × M8 × 80 hex, class 8.8; 8 nut sets",
+     "tag": "model"
+    },
+    {
+     "k": "Screws",
+     "v": "10: 2 × M12 × 35 flat head, 8 × M6",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "13 mm wrench and socket, 8 and 4 mm keys",
+     "tag": "estimate"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Drill on site",
+     "v": "8 × 9 mm through the top (as the plate)",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not in v4's render: #409's foot plates (parts.csv B2)"
+  },
+  {
+   "id": "3.0045",
+   "section": "S1 · the frame",
+   "heading": "Base-frame hold-downs (B3), since #409",
+   "say": "The base rails no longer stand loose. Six M6 socket heads go up through the bench top, with fender washers, into T-nuts in the base rails' bottom slots. The full bill of materials flags their length: an M6 × 60 would bottom in the rail's core, so it calls for 55.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/b2-b3-feet.png",
+    "caption": "Current model (ft_model.py, S1): B2 foot plates and B3 hold-downs, highlighted"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "6 × M6 SHCS, fender washers",
+     "tag": "model"
+    },
+    {
+     "k": "Length",
+     "v": "× 60 in the model; × 55 per PR 473",
+     "tag": "gap"
+    },
+    {
+     "k": "T-nuts",
+     "v": "6 × 80/20 13117",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "5 mm hex key",
+     "tag": "estimate"
+    },
+    {
+     "k": "Drill on site",
+     "v": "6 × 6.6 mm through the top",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "9 min",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Size open: M6 × 60 bottoms in the 30-3030's core; PR 473's hole check says × 55"
+  },
+  {
+   "id": "3.0046",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The laser chassis onto the bench",
+   "say": "The laser, a 6U rack chassis, goes onto the bench left of the frame, with its labels facing out. At about 50 kg it is a two-person lift.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 6.0,
+    "t1": 16.9,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-183 to S1-185"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "IPG YLR-400-SM-EOS, 6U chassis (L1)",
+     "tag": "source"
+    },
+    {
+     "k": "Mass",
+     "v": "about 50 kg (parts.csv B4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Who",
+     "v": "2 people",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-183 to S1-185",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0047",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "Laser chocks (B4), since #409",
+   "say": "Since issue 409, six aluminum angle chocks hold the laser in place, 2 mm off its chassis, so it can't slide in an earthquake. Their screws go into threaded inserts set in the maple top.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/b4-chocks.png",
+    "caption": "Current model (ft_model.py, S1): the B4 laser chocks, highlighted"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "6 × 6061 angle chock, 80 long (B4)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "12: 8 × 1/4-20 × 3/4, 4 × #10-24 × 5/8",
+     "tag": "model"
+    },
+    {
+     "k": "Inserts",
+     "v": "12 × E-Z Lok, 1/4-20 and #10-24 (B8)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "5/32 and 1/8 in. keys, insert driver",
+     "tag": "estimate"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "24 min",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not in v4's render: #409's chocks (parts.csv B4, B8)"
+  },
+  {
+   "id": "3.0048",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The PC, and the RTC4 card in its slot",
+   "say": "The PC tower goes on the bench, and the RTC4 scan card goes into its free PCIe slot, with an antistatic strap on.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 10.2,
+    "t1": 19.95,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-184 to S1-186"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "PC (C1), SCANLAB RTC4 PCIe (L5b)",
+     "tag": "source"
+    },
+    {
+     "k": "Check",
+     "v": "card seated, bracket screw in",
+     "tag": "estimate"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-184 to S1-186",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0049",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The cabinet stand, first pieces",
+   "say": "The control cabinet stands on its own T-slot frame on the bench. Its first six pieces go in: the stand's two sides and its 30 mm uprights.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 22.9,
+    "t1": 41.34,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-187 to S1-192"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-187 to S1-192",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in v4: the stand's screws. PR 473 counts 4 × M8 × 25 flat heads and 30 × M6 (B9)"
+  },
+  {
+   "id": "3.0050",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The cabinet stand, last pieces",
+   "say": "The last six pieces of the stand go in: its rails and the cross-bar the cabinet's bottom will bolt to.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 41.34,
+    "t1": 53.83,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-193 to S1-198"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-193 to S1-198",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in v4: the stand's screws and T-nuts (C6b, B9)"
+  },
+  {
+   "id": "3.0051",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "Cabinet stand base plates (B9), since #409",
+   "say": "Issue 409 also stood the cabinet stand on four half-inch plates, because the cabinet's weight sits in front of its uprights. Twelve M8 × 80 bolts go through the bench top, and four M8 flat heads hold the uprights.",
+   "visual": {
+    "type": "image",
+    "path": "desktop-lpbf/fast-track/video/every-step/ch3/assets/b9-cabinet-stand.png",
+    "caption": "Current model (ft_model.py, S1): B9 base plates under the cabinet stand, highlighted"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "4 × 6061-T651 plate, 129 × 90 (B9)",
+     "tag": "source"
+    },
+    {
+     "k": "Bolts",
+     "v": "12 × M8 × 80 hex, class 8.8",
+     "tag": "model"
+    },
+    {
+     "k": "Screws",
+     "v": "34: 4 × M8 × 25 flat head, 30 × M6",
+     "tag": "model"
+    },
+    {
+     "k": "T-nuts",
+     "v": "15 × 80/20 13117",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "13 mm wrench, 5 and 4 mm keys",
+     "tag": "estimate"
+    },
+    {
+     "k": "Open",
+     "v": "15 M6 taps not drawn in the plates",
+     "tag": "gap"
+    }
+   ],
+   "gap": "Not in v4's render; PR 473: 15 of the 30 M6 go into taps the plates' drawings lack"
+  },
+  {
+   "id": "3.0052",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The fiber's bend restrictor",
+   "say": "A gland on the chassis' rear strip will hold the process fiber where it leaves the laser, so it can't be bent too tight.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 59.83,
+    "t1": 62.75,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-200"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "Lapp SKINTOP BS-M 16 gland",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-200",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0053",
+   "section": "S1 · laser and PC on the bench",
+   "heading": "The cabinet onto its stand",
+   "say": "The 24 by 24 inch steel cabinet goes onto its stand: the body with its feet and door, then the back panel's studs, hinges, gasket and latches. Its glands and everything on its back panel are chapter 4.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 115.37,
+    "t1": 147.38,
+    "speed": 1.23,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-213 to S1-219 at 1.23×"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "7 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-213 to S1-219",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in v4: the cabinet-to-stand bolts (C6b's cross-bar, #408). Glands and back panel: chapter 4"
+  },
+  {
+   "id": "3.0054",
+   "section": "S1 · optics",
+   "heading": "The fiber mast and its first brackets",
+   "say": "The process fiber gets its own supports. The 30 mm mast goes up, and its first two corner brackets go on with a T-nut and a button head each. Chapter 5 covers the mast's base plate and its tie to the wall.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 230.87,
+    "t1": 248.86,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-258 to S1-264"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "80/20 30-3030 mast, 2 × 30-4302 (L12)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × T-nut 13117, 2 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-258 to S1-264",
+     "tag": "model"
+    }
+   ],
+   "gap": "Mast base plate (B5) and wall tie: chapter 5"
+  },
+  {
+   "id": "3.0055",
+   "section": "S1 · optics",
+   "heading": "The spare-fiber reel",
+   "say": "A reel for the spare fiber goes on the mast: a ring of 12 inch PVC pipe on an aluminum disc.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 250.62,
+    "t1": 253.97,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-265"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "12 in. PVC ring on a Ø380 5052 disc (L12)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-265",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not drawn: the disc's 4 M6 holes to the mast (PR 473's hole check)"
+  },
+  {
+   "id": "3.0056",
+   "section": "S1 · optics",
+   "heading": "The boom and the drop",
+   "say": "Three more brackets carry the boom out over the frame and the drop down to the head, each with two T-nuts and two button heads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 253.97,
+    "t1": 273.98,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-266 to S1-274"
+   },
+   "facts": [
+    {
+     "k": "Brackets",
+     "v": "3 × 80/20 30-4302 (L12)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "6 × T-nut 13117, 6 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand (drop in, turn 90°), 4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "; snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "8 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-266 to S1-274",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0057",
+   "section": "S1 · optics",
+   "heading": "The head's far-side support",
+   "say": "A support plate goes between both cross-beams on the far side of the scan head, on four angle brackets. Version 4 shows no screws for it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 273.98,
+    "t1": 288.58,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-275 to S1-279"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "support plate, 4 angle brackets (MK-09)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-275 to S1-279",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the screws for MK-09's support plate and brackets"
+  },
+  {
+   "id": "3.0058",
+   "section": "S1 · optics",
+   "heading": "Photodiode branch: standoffs and plate",
+   "say": "The coaxial photodiode branch is built off the back of the head's mirror block: two standoffs, then a plate 17 mm off the block.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 288.58,
+    "t1": 298.95,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-280 to S1-282"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × Ø6 × 17 standoff, plate MK-22a",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-280 to S1-282",
+     "tag": "model"
+    }
+   ],
+   "gap": "Open (PR 473): the plate's 4 M4 counterbores get 2 screws; the block's holes are estimated"
+  },
+  {
+   "id": "3.0059",
+   "section": "S1 · optics",
+   "heading": "Photodiode branch: fold and cage",
+   "say": "A 30 mm cage cube with a turning mirror goes on the plate, then four cage rods and an XY mount.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 298.95,
+    "t1": 307.09,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-283 to S1-284"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "cage cube, 4 × ER2 rod, ST1XY-S (MON4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-283 to S1-284",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: what joins the cube to the plate. The cage floats (check.md)"
+  },
+  {
+   "id": "3.0060",
+   "section": "S1 · optics",
+   "heading": "Photodiode optics and detector",
+   "say": "Into the cage go the lens tube with its 50 mm lens, the short-pass and band-pass filters, and the photodiode detector at the end.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 307.09,
+    "t1": 314.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-285 to S1-286"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "SM1L15, AC254-050-B, FESH1000, FBH700-40, PDA36A2",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-285 to S1-286",
+     "tag": "model"
+    }
+   ],
+   "gap": "Floats in the model (check.md): the optics touch nothing within 1 mm"
+  },
+  {
+   "id": "3.0061",
+   "section": "S1 · optics",
+   "heading": "Collimator adapter and collimator",
+   "say": "The collimator adapter goes onto the scan head's input port, and the fiber's collimator into it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 314.6,
+    "t1": 322.1,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-287 to S1-288"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "adapter MK-22b, the laser's collimator",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-287 to S1-288",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the adapter's screws (PR 473: its 6 holes are empty)"
+  },
+  {
+   "id": "3.0062",
+   "section": "S1 · optics",
+   "heading": "Head-plate top flange",
+   "say": "A top flange goes across both cross-beams. The head plate will hang from it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 322.1,
+    "t1": 325.95,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-289"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "head-plate top flange (MK-09)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-289",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the flange's screws to the cross-beams"
+  },
+  {
+   "id": "3.0063",
+   "section": "S1 · optics",
+   "heading": "Head plate on the table: plate and brackets",
+   "say": "The scan head's flange plate is built on the assembly table: the plate, then six angle brackets that will meet the cross-beams.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 328.1,
+    "t1": 347.45,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-290 to S1-297"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "flange plate, 6 angle brackets (MK-09)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "9 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-290 to S1-297",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: screws for the brackets"
+  },
+  {
+   "id": "3.0064",
+   "section": "S1 · optics",
+   "heading": "Head plate on the table: gussets",
+   "say": "Three gussets stiffen the plate against the brackets.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 347.45,
+    "t1": 351.75,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-298 to S1-300"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "3 gussets (MK-09)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-298 to S1-300",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: screws for the gussets"
+  },
+  {
+   "id": "3.0065",
+   "section": "S1 · optics",
+   "heading": "The input mirror block and its mount",
+   "say": "The scan head's 45 degree input mirror block and its kinematic mount go onto the plate. The mount has two thumbscrews and four spring screws.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 351.75,
+    "t1": 355.15,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-301 to S1-302"
+   },
+   "facts": [
+    {
+     "k": "Mount screws",
+     "v": "13 drawn (PR 473)",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-301 to S1-302",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0066",
+   "section": "S1 · optics",
+   "heading": "The hurrySCAN, its turret and lens cell",
+   "say": "The hurrySCAN scan head goes onto the plate, then its input turret, the input mirror in its block, and the turret's lens cell. Version 4 still fits the bought head as separate pieces.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 355.15,
+    "t1": 361.95,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-303 to S1-306"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "SCANLAB hurrySCAN 25 (L3)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-303 to S1-306",
+     "tag": "model"
+    }
+   ],
+   "gap": "Open (Edison fix 5): turret, mirror block and lens cell drawn from listing photos"
+  },
+  {
+   "id": "3.0067",
+   "section": "S1 · optics",
+   "heading": "Head labels, input plate, sockets, push-ins",
+   "say": "The head's labels, its input plate on its rail, the sockets on the entrance face, and the water and air push-ins complete the table build.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 361.95,
+    "t1": 370.45,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-307 to S1-311"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-307 to S1-311",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0068",
+   "section": "S1 · optics",
+   "heading": "Head plate onto the machine",
+   "say": "The finished head plate is carried from the table and hung from the top flange between the cross-beams, one person lifting and one steadying the head.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 370.45,
+    "t1": 374.57,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-312"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Who",
+     "v": "2 people",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-312",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0069",
+   "section": "S1 · optics",
+   "heading": "The f-theta lens",
+   "say": "The 254 mm f-theta lens threads onto the head's output, then gets its label.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 374.57,
+    "t1": 382.12,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-313 to S1-314"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "LINOS F-Theta-Ronar, f = 254 mm (L4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-313 to S1-314",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0070",
+   "section": "S1 · optics",
+   "heading": "Collimator strain relief",
+   "say": "A boot on the collimator relieves strain on the fiber where it enters the head.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 383.92,
+    "t1": 388.12,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-315"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-315",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0071",
+   "section": "S1 · the deck",
+   "heading": "The deck plate",
+   "say": "The aluminum deck plate goes onto the support rails under the head. In S1 it carries only the guide-laser target. In S2 it moves into the box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 389.92,
+    "t1": 393.67,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-316"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "deck plate, 306 × 245, 10 mm 6061 (MK-01)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-316",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0072",
+   "section": "S1 · the deck",
+   "heading": "Guide-laser target stand, on the table",
+   "say": "On the table, an anodized 80 mm target goes onto its stand.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 395.92,
+    "t1": 402.12,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-317 to S1-319"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "target stand MK-18, 80 × 80 × 3 target",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-317 to S1-319",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0073",
+   "section": "S1 · the deck",
+   "heading": "Target stand onto the deck",
+   "say": "The stand goes on the deck under the lens, so the guide laser has something to mark.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 402.12,
+    "t1": 406.89,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-320"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-320",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0074",
+   "section": "S1 · the deck",
+   "heading": "The process fiber",
+   "say": "The process fiber is laid from the laser along the mast, the boom and the drop to the collimator, never bent tighter than its minimum radius.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 448.07,
+    "t1": 450.17,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-332"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-332",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0075",
+   "section": "S1 · the deck",
+   "heading": "Five loop clamps on the fiber",
+   "say": "Five cushioned loop clamps hold the fiber to its supports, each with an M5 button head and a 3 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 450.17,
+    "t1": 458.54,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-333"
+   },
+   "facts": [
+    {
+     "k": "Clamps",
+     "v": "5 × MS21919 cushioned, 1/4 in. (L12)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "5 × M5 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-333",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0076",
+   "section": "S1 · the deck",
+   "heading": "S1: screws the full BOM adds or corrects",
+   "say": "The full bill of materials checks every hole against a screw. For S1 it finds the bench top undrawn: its holes are drilled on site, through the plates. Two hole patterns on the scan head are estimates, to check when the head arrives. And a few plates have no holes drawn at all.",
+   "visual": {
+    "type": "table",
+    "title": "PR 473's hole check at S1's parts (bom-full/lines/*-holes.csv)",
+    "cols": [
+     "Part",
+     "Full BOM",
+     "Open point"
+    ],
+    "rows": [
+     [
+      "Bench top (B1)",
+      "20 × M8, 6 × M6 holes, 12 inserts",
+      "not drawn: drill on site"
+     ],
+     [
+      "Hold-downs (B3)",
+      "6 × M6 × 55 SHCS",
+      "model: × 60 bottoms in the rail"
+     ],
+     [
+      "Cabinet stand base plates (B9)",
+      "15 × M6 taps",
+      "not on the plates' drawing"
+     ],
+     [
+      "Cabinet table brackets (C6b)",
+      "16 × M6 × 12 into T-nuts",
+      "brackets not drawn (estimate: 8)"
+     ],
+     [
+      "Spare-fiber reel disc (L12)",
+      "4 × M6 into the mast's slot",
+      "holes not drawn in the disc"
+     ],
+     [
+      "Fiber loop clamps (L12)",
+      "5 × M5 × 10 into T-nuts",
+      "T-nuts not drawn"
+     ],
+     [
+      "Head flange plate (MK-09a)",
+      "4 × M6 × 12 into the head",
+      "pattern estimated: check on arrival"
+     ],
+     [
+      "Head far-side plate (MK-09f)",
+      "4 × M5 × 12",
+      "pattern estimated: no holes known"
+     ],
+     [
+      "Photodiode plate (MK-22a)",
+      "4 counterbores, 2 screws",
+      "mirror block's pattern estimated"
+     ],
+     [
+      "Target plate (MK-18b)",
+      "4 × M3 × 8 button heads",
+      "plate has no holes drawn"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 13.0
+  },
+  {
+   "id": "3.0077",
+   "section": "S1 · the deck",
+   "heading": "S1: what the model check found",
+   "say": "Version 4's own model check found 3 parts in S1 that float: they touch nothing within 1 mm. Two are in the photodiode branch and one is the scan head's input mirror. They are soft findings, and the render gate still passes, but on the bench each one must be fixed in place by hand at its step.",
+   "visual": {
+    "type": "list",
+    "title": "v4's checks at S1's steps (out/check.json)",
+    "rows": [
+     {
+      "text": "S1-284 Photodiode branch cage",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "S1-285 Photodiode branch optics",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "S1-305 hurrySCAN input mirror (in the block)",
+      "value": "floats, here",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0078",
+   "section": "S1 · the deck",
+   "heading": "S1: how long it takes",
+   "say": "How long does S1 take? This chapter's allowance for each kind of step adds up to about 4.4 h for one person. The schedule allows 1 day. Squaring and leveling are slow; placing parts is fast.",
+   "visual": {
+    "type": "table",
+    "title": "S1 person-time: this chapter's allowance for each kind of step",
+    "cols": [
+     "Work",
+     "Steps",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Parts placed by hand",
+      "96",
+      "1.6 h"
+     ],
+     [
+      "Parts built up on the table",
+      "47",
+      "65 min"
+     ],
+     [
+      "T-nuts",
+      "43",
+      "18 min"
+     ],
+     [
+      "Screws, nuts, rivets",
+      "68",
+      "48 min"
+     ],
+     [
+      "Square, level and check",
+      "2",
+      "35 min"
+     ],
+     [
+      "All of it, one person",
+      "257",
+      "4.4 h"
+     ],
+     [
+      "Schedule allowance (ft_progression.py)",
+      "",
+      "1 day"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8.4
+  },
+  {
+   "id": "3.0079",
+   "section": "S1 · the deck",
+   "heading": "S1: what chapter 4 picks up",
+   "say": "Chapter 4 picks up 64 of S1's steps: the cabinet's glands and its back panel, the plugs, the mains cord, the scanner and power cables, and the head's water and purge hoses. The water itself is chapter 5.",
+   "visual": {
+    "type": "table",
+    "title": "S1 steps handed to chapter 4 (wiring and gas) or 5 (installation)",
+    "cols": [
+     "v4 section",
+     "Steps",
+     "First",
+     "Last"
+    ],
+    "rows": [
+     [
+      "bench",
+      "1",
+      "S1-199",
+      "S1-199"
+     ],
+     [
+      "cabinet",
+      "50",
+      "S1-201",
+      "S1-257"
+     ],
+     [
+      "electrical",
+      "6",
+      "S1-321",
+      "S1-326"
+     ],
+     [
+      "lines",
+      "6",
+      "S1-327",
+      "S1-334"
+     ],
+     [
+      "check",
+      "1",
+      "S1-335",
+      "S1-335"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0080",
+   "section": "S1 · the deck",
+   "heading": "S1 reached: the hold point",
+   "say": "S1 ends at a hold point. The frame is square, level and plumb under load, every joint has been reached and tightened, and nothing is energized. The guide-laser and scanner checks that follow are in chapter 6.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch3-720p.mp4",
+    "t0": 460.64,
+    "t1": 466.64,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S1-335"
+   },
+   "facts": [
+    {
+     "k": "Now works",
+     "v": "optics hung over the deck; nothing powered",
+     "tag": "source"
+    },
+    {
+     "k": "Next check",
+     "v": "guide laser and scanner (ch. 6)",
+     "tag": "source"
+    },
+    {
+     "k": "Allowance",
+     "v": "2-4 days for those checks",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S1-335",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0081",
+   "section": "S2 · the box around the beam",
+   "heading": "S2: the box around the beam",
+   "say": "S2 closes a stainless steel box around the beam. The beam enters through a window in the lid, inside a beam tube, and lands on a water-cooled dump for the first full-power checks.",
+   "visual": {
+    "type": "title",
+    "text": "S2: the box around the beam",
+    "sub": "A stainless box, a window, a beam tube and a water-cooled dump"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "3.0082",
+   "section": "S2 · the box around the beam",
+   "heading": "S2 at a glance",
+   "say": "S2 has about 100 steps and 30 fasteners. The box is a bought 16 by 12 by 8 inch stainless enclosure. Cutting its window bore, bulkhead holes and glands is chapter 2.",
+   "visual": {
+    "type": "list",
+    "title": "S2 in v4's procedure.yaml",
+    "rows": [
+     {
+      "text": "Steps in v4's procedure",
+      "value": "102",
+      "tag": "model"
+     },
+     {
+      "text": "Fasteners (screws, nuts, washers)",
+      "value": "30",
+      "tag": "model"
+     },
+     {
+      "text": "T-nuts",
+      "value": "0",
+      "tag": "model"
+     },
+     {
+      "text": "Built on the assembly table first",
+      "value": "4",
+      "tag": "model"
+     },
+     {
+      "text": "Parts taken off from the stage before",
+      "value": "2",
+      "tag": "model"
+     },
+     {
+      "text": "Box",
+      "value": "Saginaw SCE-16EL1208SSLP, 304 (E1)",
+      "tag": "source"
+     },
+     {
+      "text": "Allowance: 'box cut and fitted'",
+      "value": "1-2 days (ft_progression.py)",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0083",
+   "section": "S2 · the box around the beam",
+   "heading": "S2: the parts we make",
+   "say": "S2's made parts are the window stack's rings, the split beam tube, the dump's stand and the deck clamp cups.",
+   "visual": {
+    "type": "table",
+    "title": "Made parts (MK) that go in at S2 (procedure.yaml)",
+    "cols": [
+     "Part",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "MK-02",
+      "Cover-slide holder, Ø92 opening"
+     ],
+     [
+      "MK-10",
+      "Split beam tube"
+     ],
+     [
+      "MK-31",
+      "Dump stand"
+     ],
+     [
+      "MK-01",
+      "Deck clamp cups on the front panel studs (2, our turned 6061) [1]"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "3.0084",
+   "section": "S2 · the box around the beam",
+   "heading": "S2: every fastener, and its tool",
+   "say": "S2 drives far fewer fasteners: 30 in all. Three of the types are labeled wrong in version 4: screws typed as washers, latch bezels typed as nuts, and hinge screws with no size. The table shows them as version 4 has them.",
+   "visual": {
+    "type": "table",
+    "title": "S2 fasteners shown in this chapter, by type (procedure.yaml)",
+    "cols": [
+     "Fastener",
+     "Count",
+     "Tool",
+     "Steps",
+     "First step"
+    ],
+    "rows": [
+     [
+      "M6 button head",
+      "8",
+      "4 mm hex key",
+      "2",
+      "S2-009"
+     ],
+     [
+      "washer",
+      "8",
+      "hand",
+      "2",
+      "S2-028"
+     ],
+     [
+      "M8 x 1.25 banjo bolt",
+      "6",
+      "13 mm wrench",
+      "2",
+      "S2-044"
+     ],
+     [
+      "M? socket head",
+      "4",
+      "3 mm hex key",
+      "1",
+      "S2-034"
+     ],
+     [
+      "nut",
+      "2",
+      "wrench",
+      "2",
+      "S2-036"
+     ],
+     [
+      "3/8-16 nut",
+      "2",
+      "9/16 in. socket wrench",
+      "2",
+      "S2-078"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9.0
+  },
+  {
+   "id": "3.0085",
+   "section": "S2 · the box around the beam",
+   "heading": "S2: the tools to lay out first",
+   "say": "For S2, lay out a 4 mm and a 3 mm hex key, a 13 mm wrench for the banjo bolts, and a 9/16 inch socket for the deck clamp nuts. Two steps just say wrench, with no size, and the window-stack screws need a 2 mm key that version 4 leaves out.",
+   "visual": {
+    "type": "list",
+    "title": "Tools for S2, by the number of steps that use them",
+    "rows": [
+     {
+      "text": "hand",
+      "value": "42 steps",
+      "tag": "model"
+     },
+     {
+      "text": "4 mm hex key",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "wrench",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "13 mm wrench",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "9/16 in. socket wrench",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "3 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "2 mm hex key, for the window-stack M3 flat heads",
+      "value": "not in v4",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 7.700000000000001
+  },
+  {
+   "id": "3.0086",
+   "section": "S2 · the box",
+   "heading": "The target stand comes off",
+   "say": "First the guide-laser target and its stand come off the deck. They aren't part of S2.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 46.08,
+    "t1": 48.48,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-001 to S2-002"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-001 to S2-002",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0087",
+   "section": "S2 · the box",
+   "heading": "The cover-slide holder",
+   "say": "A cover-slide holder goes where the window will be. In the model it touches nothing yet.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 48.48,
+    "t1": 50.69,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-008"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "cover-slide holder, Ø92 opening (MK-02)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-008",
+     "tag": "model"
+    }
+   ],
+   "gap": "Floats in the model (check.md): the holder touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0088",
+   "section": "S2 · the box",
+   "heading": "Box mounting screws, first rail",
+   "say": "The box is screwed to the support rails through its back, with M6 button heads on sealing washers. Version 4 drives these screws before the box is in place, which is out of order.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 52.08,
+    "t1": 62.16,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-009"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-009",
+     "tag": "model"
+    }
+   ],
+   "gap": "Order error in v4: these screws come before the box (S2-033); PR 473 counts 4 screws, v4 drives 8"
+  },
+  {
+   "id": "3.0089",
+   "section": "S2 · the box",
+   "heading": "A frame screw off for the key, then the second rail",
+   "say": "One frame screw sits on the hex key's axis, so it comes off, the second rail's box screws go in, and it goes straight back.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 62.16,
+    "t1": 70.54,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-010 to S2-012"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M6 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-010 to S2-012",
+     "tag": "model"
+    }
+   ],
+   "gap": "v4 check: a take-off and refit (S2-010, S2-012) so a straight key reaches"
+  },
+  {
+   "id": "3.0090",
+   "section": "S2 · the box",
+   "heading": "The cover slide",
+   "say": "A 1 mm fused silica cover slide goes into the holder. It is cheap and sacrificial: it takes the spatter instead of the window.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 70.54,
+    "t1": 73.35,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-013"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "cover slide, Ø101.6 × 1 mm (L8b)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-013",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0091",
+   "section": "S2 · the box",
+   "heading": "Panel studs and the water-line glands",
+   "say": "Two collar studs go in for the deck clamps, and two water-line glands go into the box's right wall.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 73.35,
+    "t1": 79.73,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-014 to S2-015"
+   },
+   "facts": [
+    {
+     "k": "Glands",
+     "v": "2 × M25 × 1.5 IP68, 13-18 mm (E8)",
+     "tag": "source"
+    },
+    {
+     "k": "Studs",
+     "v": "2 × 3/8-16 collar studs",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-014 to S2-015",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0092",
+   "section": "S2 · the box",
+   "heading": "Ground stud and latch cams",
+   "say": "A ground stud goes on the hinge wall, and the quarter-turn latch cams go under the flange.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 79.73,
+    "t1": 88.82,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-016 to S2-017"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-016 to S2-017",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0093",
+   "section": "S2 · the box",
+   "heading": "Concealed hinges and their pins",
+   "say": "The two concealed hinges go on, with their L-pins.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 88.82,
+    "t1": 93.92,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-018 to S2-019"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × Saginaw SCE-3918SS hinge",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-018 to S2-019",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0094",
+   "section": "S2 · the box",
+   "heading": "Door ground stud and gasket",
+   "say": "The door gets its own ground stud and its poured-in-place gasket, the seal between lid and box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 93.92,
+    "t1": 99.41,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-020 to S2-021"
+   },
+   "facts": [
+    {
+     "k": "Seal",
+     "v": "poured-in-place door gasket (E1)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-020 to S2-021",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0095",
+   "section": "S2 · the box",
+   "heading": "Inner clamp ring and door label",
+   "say": "The inner clamp ring for the window goes on the lid, and a label goes inside the door.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 99.41,
+    "t1": 104.25,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-022 to S2-023"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-022 to S2-023",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0096",
+   "section": "S2 · the box",
+   "heading": "The window stack: ring and window",
+   "say": "The window stack is built on the table. The window ring goes down, and the 100 mm fused silica window goes into its seat.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 104.25,
+    "t1": 110.8,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-024 to S2-026"
+   },
+   "facts": [
+    {
+     "k": "Window",
+     "v": "Ø100 × 5 fused silica, NIR II coat (L8b)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-024 to S2-026",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0097",
+   "section": "S2 · the box",
+   "heading": "The window stack: flange and 8 screws",
+   "say": "The retaining flange goes over the window, and eight M3 flat heads go in flush. Version 4 types them as washers, put in by hand; they need a 2 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 110.8,
+    "t1": 118.5,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-027 to S2-028"
+   },
+   "facts": [
+    {
+     "k": "Screws",
+     "v": "8 × M3 flat head, flush: × 12 (model), × 20 (PR 473)",
+     "tag": "gap"
+    },
+    {
+     "k": "Fasteners",
+     "v": "7 × washer",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-027 to S2-028",
+     "tag": "model"
+    }
+   ],
+   "gap": "Label error in v4: the 8 M3 flat heads are typed 'washer', tool 'hand'; PR 473 orders × 20"
+  },
+  {
+   "id": "3.0098",
+   "section": "S2 · the box",
+   "heading": "The window stack onto the lid",
+   "say": "The window stack goes onto the lid's window bore.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 118.5,
+    "t1": 122.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-029"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-029",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0099",
+   "section": "S2 · the box",
+   "heading": "The beam tube's center section",
+   "say": "The split beam tube's center section goes on between the lens and the window, so the beam is never in the open. One more screw goes in here, and version 4 types it as a washer too.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 122.6,
+    "t1": 126.8,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-030 to S2-031"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "beam tube center section (MK-10)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "1 × washer",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-030 to S2-031",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0100",
+   "section": "S2 · the box",
+   "heading": "The lens collar",
+   "say": "The beam tube's collar clamps onto the lens.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 126.8,
+    "t1": 130.15,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-032"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "beam-tube lens collar (MK-10)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-032",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0101",
+   "section": "S2 · the box",
+   "heading": "The box onto the rails",
+   "say": "The box body goes onto the support rails, under the head. It is a two-person carry.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 130.15,
+    "t1": 133.06,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-033"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "Saginaw 16 × 12 × 8 in. 304 box (E1)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Who",
+     "v": "2 people",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-033",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0102",
+   "section": "S2 · the box",
+   "heading": "Hinge screws",
+   "say": "The hinges are screwed to the box with four socket heads, whose size the model doesn't give.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 133.06,
+    "t1": 140.44,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-034"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M? socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-034",
+     "tag": "model"
+    }
+   ],
+   "gap": "Size unknown: the hinge screws are 'M?' in the procedure (4 × socket head, 3 mm key)"
+  },
+  {
+   "id": "3.0103",
+   "section": "S2 · the box",
+   "heading": "The lid onto its hinges",
+   "say": "The lid, with its window bore and camera port, goes onto the hinges.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 140.44,
+    "t1": 142.87,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-035"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-035",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0104",
+   "section": "S2 · the box",
+   "heading": "The two quarter-turn latches",
+   "say": "Two quarter-turn latches go at the lid's front corners. Version 4 types their bezels as nuts.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 142.87,
+    "t1": 148.76,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-036 to S2-037"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × nut",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "wrench",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-036 to S2-037",
+     "tag": "model"
+    }
+   ],
+   "gap": "Label error in v4: the latch bezels are typed 'nut' with a 'wrench'"
+  },
+  {
+   "id": "3.0105",
+   "section": "S2 · the dump",
+   "heading": "Thermocouple tees and the flowmeter",
+   "say": "The beam dump's water fittings come first: a thermocouple tee in each line, and a flowmeter, each on its hose barbs.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 148.76,
+    "t1": 154.65,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-038 to S2-039"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "Parker 2203P-4 tees, Gems FT-110",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-038 to S2-039",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0106",
+   "section": "S2 · the dump",
+   "heading": "The step-response detector",
+   "say": "The step-response detector's post goes on the deck, then the detector with its hood.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 154.65,
+    "t1": 160.67,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-040 to S2-041"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "Thorlabs TR75/M post, DET10A2 (L9b)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-040 to S2-041",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0107",
+   "section": "S2 · the dump",
+   "heading": "The beam dump on the table, with its banjos",
+   "say": "On the table, the 1 kW water-cooled dump gets its banjo fittings: M8 banjo bolts on 3 mm spacers, with a 13 mm wrench.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 164.0,
+    "t1": 180.81,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-042 to S2-044"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "1 kW water-cooled beam dump (L9)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × M8 x 1.25 banjo bolt",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "13 mm wrench",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-042 to S2-044",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0108",
+   "section": "S2 · the dump",
+   "heading": "The dump onto its stand, and into the box",
+   "say": "The dump goes onto its stand, and the stand into the box under the window.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 180.81,
+    "t1": 186.58,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-045 to S2-046"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "dump stand (MK-31)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-045 to S2-046",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0109",
+   "section": "S2 · the dump",
+   "heading": "The lid's interlock switch and key",
+   "say": "A safety switch goes on the box for the lid, with its key on an L-bracket on the door. Chapter 4 wires it into the safety relay and proves the chain.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 186.58,
+    "t1": 192.21,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-047 to S2-048"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "Omron D4NS-2CF, D4DS-K1 key (S5)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-047 to S2-048",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0110",
+   "section": "S2 · the dump",
+   "heading": "The beam tube's interlock switch",
+   "say": "A tongue switch goes on the beam tube's collar, so opening the tube breaks the chain too.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 192.21,
+    "t1": 195.14,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-049"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "Omron D4NS-2CF tongue switch (S5)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-049",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0111",
+   "section": "S2 · the dump",
+   "heading": "The dump's water lines and banjo bolts",
+   "say": "The dump's two water lines are laid through the right-wall glands, and their banjo bolts are made up. A straight key can't reach these bolts in place, so they are made up on the bench with the dump on its stand.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 268.31,
+    "t1": 272.9,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-070 to S2-071"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × M8 x 1.25 banjo bolt",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "13 mm wrench",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-070 to S2-071",
+     "tag": "model"
+    }
+   ],
+   "gap": "Access item (v4 check): the banjo bolts' axis runs through the box wall and the stand (Edison fix 13)"
+  },
+  {
+   "id": "3.0112",
+   "section": "S2 · the dump",
+   "heading": "The deck clamp cups",
+   "say": "Two turned clamp cups go over the front panel studs, each held by a 3/8-16 nut with a 9/16 inch socket.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 287.3,
+    "t1": 300.55,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-077 to S2-080"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × clamp cup, turned 6061 (MK-01)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "2 × 3/8-16 nut",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "9/16 in. socket wrench",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-077 to S2-080",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0113",
+   "section": "S2 · the dump",
+   "heading": "The deck plate into the box",
+   "say": "The deck plate moves from the rails into the box, under the clamp cups.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 307.85,
+    "t1": 309.46,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-084"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-084",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0114",
+   "section": "S2 · the dump",
+   "heading": "S2: the seals and fittings",
+   "say": "S2 is where the box becomes a closed volume, so its seals matter. Here they are in order: the mounting screws on sealing washers, the water-line glands, the door gasket, the window stack, and the dump's water fittings. Each one is a leak path, and the leak check at FT-0's hold point, in chapter 6, will find any that is not seated.",
+   "visual": {
+    "type": "list",
+    "title": "Seals and fittings fitted in S2, in order",
+    "rows": [
+     {
+      "text": "Box mounting screws, M6, on sealing washers",
+      "value": "S2-009",
+      "tag": "model"
+     },
+     {
+      "text": "Dump water-line glands, 2 × M25 IP68, right wall",
+      "value": "S2-015",
+      "tag": "model"
+     },
+     {
+      "text": "Poured-in-place door gasket (comes with the box)",
+      "value": "S2-021",
+      "tag": "model"
+     },
+     {
+      "text": "Window stack: Ø100 window, ring, flange, 8 × M3",
+      "value": "S2-024",
+      "tag": "model"
+     },
+     {
+      "text": "Thermocouple tees on the dump's water barbs",
+      "value": "S2-038",
+      "tag": "model"
+     },
+     {
+      "text": "Dump banjo bolts, 4 × M8 × 1.25, 13 mm wrench",
+      "value": "S2-044",
+      "tag": "model"
+     },
+     {
+      "text": "Water-line banjo bolts, 2 more",
+      "value": "S2-071",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8.4
+  },
+  {
+   "id": "3.0115",
+   "section": "S2 · the dump",
+   "heading": "S2: screws the full BOM adds or corrects",
+   "say": "In S2 the full bill of materials and the model disagree most. The window-stack screws are M3 × 20, not 12, because they pass through the door too. The cover-slide holder's screws can't reach at 25 mm. The beam tube's switch is tapped M3 but takes M4. And the dump stand has no drawing at all.",
+   "visual": {
+    "type": "table",
+    "title": "PR 473's hole check at S2's parts (bom-full/lines/*-holes.csv)",
+    "cols": [
+     "Part",
+     "Full BOM",
+     "Open point"
+    ],
+    "rows": [
+     [
+      "Box mounting screws",
+      "4 (v4 drives 8)",
+      "count differs"
+     ],
+     [
+      "Window stack (MK-02a)",
+      "8 × M3 × 20 flat heads",
+      "model names M3 × 12"
+     ],
+     [
+      "Cover-slide holder (MK-02c, e)",
+      "4 × M4 × 35",
+      "callout M4 × 25 can't reach"
+     ],
+     [
+      "Beam-tube seams (MK-10a)",
+      "8 × M3 × 6 button heads",
+      "latch has no part number"
+     ],
+     [
+      "Lens collar (MK-10c)",
+      "2 × M4 × 10 nylon-tip set screws",
+      "part number not chosen"
+     ],
+     [
+      "Beam-tube switch (MK-10c)",
+      "2 × M4 × 35",
+      "tapped M3: should be M4"
+     ],
+     [
+      "Lid switch on the box wall (S5)",
+      "2 × M4 × 40, washers, lock nuts",
+      "wall holes not drawn: drill"
+     ],
+     [
+      "Interlock keys' L-brackets (S5)",
+      "2 × M4 × 12 a key",
+      "bracket and holes not drawn"
+     ],
+     [
+      "Dump stand (MK-31)",
+      "1 × M6 × 30 flat head",
+      "no drawing: countersink, length"
+     ],
+     [
+      "Deck plate at the studs (MK-01)",
+      "4 × 3/8-16 nuts",
+      "table has Ø5.5 holes: studs are 3/8"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 13.0
+  },
+  {
+   "id": "3.0116",
+   "section": "S2 · the dump",
+   "heading": "S2: what the model check found",
+   "say": "At S2, the model check found four things. The box's mounting screws need T-nuts out of the way first. The cover-slide holder floats. And the dump's banjo bolts cannot be reached: the box body and the dump stand both block the wrench's axis.",
+   "visual": {
+    "type": "list",
+    "title": "v4's checks at S2's steps (out/check.json)",
+    "rows": [
+     {
+      "text": "S2-008 Cover-slide holder",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "S2-011 Box mounting screws",
+      "value": "refit, here",
+      "tag": "gap"
+     },
+     {
+      "text": "S2-071 Dump banjos",
+      "value": "no access, here",
+      "tag": "gap"
+     },
+     {
+      "text": "S2-071 Dump banjos",
+      "value": "no access, here",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0117",
+   "section": "S2 · the dump",
+   "heading": "S2: how long it takes",
+   "say": "S2 adds up to about 60 min of hands-on time. The schedule allows 1 to 2 days for the box, cut and fitted. The difference is time these steps do not count, such as fitting by hand and rework.",
+   "visual": {
+    "type": "table",
+    "title": "S2 person-time: this chapter's allowance for each kind of step",
+    "cols": [
+     "Work",
+     "Steps",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Parts placed by hand",
+      "28",
+      "28 min"
+     ],
+     [
+      "Parts built up on the table",
+      "9",
+      "15 min"
+     ],
+     [
+      "Parts taken off",
+      "2",
+      "2 min"
+     ],
+     [
+      "Screws, nuts, rivets",
+      "11",
+      "15 min"
+     ],
+     [
+      "All of it, one person",
+      "51",
+      "60 min"
+     ],
+     [
+      "Schedule allowance (ft_progression.py)",
+      "",
+      "1-2 days"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0118",
+   "section": "S2 · the dump",
+   "heading": "S2: what chapter 4 picks up",
+   "say": "Chapter 4 picks up 46 of S2's steps: the interlock station and the emission lamp, the 24 volt supply, the safety relay, the thermocouples on the beam tube and the window ring, their cables, and the cabinet's relays.",
+   "visual": {
+    "type": "table",
+    "title": "S2 steps handed to chapter 4 (wiring and gas) or 5 (installation)",
+    "cols": [
+     "v4 section",
+     "Steps",
+     "First",
+     "Last"
+    ],
+    "rows": [
+     [
+      "safety",
+      "12",
+      "S2-050",
+      "S2-061"
+     ],
+     [
+      "bench",
+      "1",
+      "S2-062",
+      "S2-062"
+     ],
+     [
+      "monitoring",
+      "2",
+      "S2-063",
+      "S2-064"
+     ],
+     [
+      "electrical",
+      "4",
+      "S2-065",
+      "S2-068"
+     ],
+     [
+      "lines",
+      "6",
+      "S2-069",
+      "S2-076"
+     ],
+     [
+      "cabinet",
+      "20",
+      "S2-081",
+      "S2-101"
+     ],
+     [
+      "check",
+      "1",
+      "S2-102",
+      "S2-102"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0119",
+   "section": "S2 · the dump",
+   "heading": "S2 reached: the hold point",
+   "say": "S2 ends at a hold point: protective earth first, then the interlock chain with the laser's emission inhibited. Once that passes, the full-power checks into the dump follow, in chapter 6.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch4-720p.mp4",
+    "t0": 339.51,
+    "t1": 345.51,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps S2-102"
+   },
+   "facts": [
+    {
+     "k": "Now works",
+     "v": "a closed box round the beam",
+     "tag": "source"
+    },
+    {
+     "k": "Next check",
+     "v": "earth, interlocks, power into the dump (ch. 6)",
+     "tag": "source"
+    },
+    {
+     "k": "Allowance",
+     "v": "1-2 days (ft_progression.py)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "S2-102",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0120",
+   "section": "FT-0 · cassette, first-track hardware",
+   "heading": "FT-0: the cassette and the first-track hardware",
+   "say": "FT-0 replaces the dump with the hardware for the first single tracks: a heated cassette with a 40 mm well, a piston rod held by a collar, a sealed rod gland, and ports for the camera and the lights.",
+   "visual": {
+    "type": "title",
+    "text": "FT-0: the cassette and the first-track hardware",
+    "sub": "The heated Ø40 cassette, the piston rod and its gland, the nozzle, the camera and light ports"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "3.0121",
+   "section": "FT-0 · cassette, first-track hardware",
+   "heading": "FT-0 at a glance",
+   "say": "FT-0 has the most steps of any stage, but most of them are wiring and gas, which chapter 4 shows. The mechanical part is the cassette, the rod and its gland, the box's new glands and the ports.",
+   "visual": {
+    "type": "list",
+    "title": "FT-0 in v4's procedure.yaml",
+    "rows": [
+     {
+      "text": "Steps in v4's procedure",
+      "value": "285",
+      "tag": "model"
+     },
+     {
+      "text": "Fasteners (screws, nuts, washers)",
+      "value": "8",
+      "tag": "model"
+     },
+     {
+      "text": "T-nuts",
+      "value": "0",
+      "tag": "model"
+     },
+     {
+      "text": "Built on the assembly table first",
+      "value": "5",
+      "tag": "model"
+     },
+     {
+      "text": "Parts taken off from the stage before",
+      "value": "9",
+      "tag": "model"
+     },
+     {
+      "text": "Allowance: 'FT-0 assembled in the box'",
+      "value": "1-2 days (ft_progression.py)",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0122",
+   "section": "FT-0 · cassette, first-track hardware",
+   "heading": "FT-0: the parts we make",
+   "say": "FT-0 brings the most made parts: the well block, the heater plate and substrate, the overflow cup, the rod and its collar, the gland plate, the nozzle and collector, and the camera and light ports.",
+   "visual": {
+    "type": "table",
+    "title": "Made parts (MK) that go in at FT-0 (procedure.yaml)",
+    "cols": [
+     "Part",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "MK-03",
+      "6061 well block"
+     ],
+     [
+      "MK-04",
+      "6061 heater plate"
+     ],
+     [
+      "MK-05",
+      "6061 substrate"
+     ],
+     [
+      "MK-16",
+      "Overflow cup"
+     ],
+     [
+      "MK-17",
+      "Rod collar"
+     ],
+     [
+      "MK-06",
+      "Piston rod"
+     ],
+     [
+      "MK-07",
+      "Gland plate with two O-rings"
+     ],
+     [
+      "MK-11",
+      "Slot nozzle"
+     ],
+     [
+      "MK-21",
+      "Light port with a window"
+     ],
+     [
+      "MK-20",
+      "Thorlabs post and swivel clamp"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 11
+  },
+  {
+   "id": "3.0123",
+   "section": "FT-0 · cassette, first-track hardware",
+   "heading": "FT-0: every fastener, and its tool",
+   "say": "FT-0 drives only 4 fasteners in this chapter: the four M5 socket heads that hold the rod gland plate, on a 4 mm key. Almost everything else in FT-0's mechanical steps sits in place, clamps, or threads in by hand.",
+   "visual": {
+    "type": "table",
+    "title": "FT-0 fasteners shown in this chapter, by type (procedure.yaml)",
+    "cols": [
+     "Fastener",
+     "Count",
+     "Tool",
+     "Steps",
+     "First step"
+    ],
+    "rows": [
+     [
+      "M5 socket head",
+      "4",
+      "4 mm hex key",
+      "1",
+      "FT-0-046"
+     ]
+    ],
+    "tags": [
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0124",
+   "section": "FT-0 · cassette, first-track hardware",
+   "heading": "FT-0: the tools to lay out first",
+   "say": "FT-0's tools are few: a 4 mm key for the gland screws, and a 13 mm wrench to take the dump's banjo bolts back out. The rest of FT-0's mechanical steps are done by hand.",
+   "visual": {
+    "type": "list",
+    "title": "Tools for FT-0, by the number of steps that use them",
+    "rows": [
+     {
+      "text": "hand",
+      "value": "64 steps",
+      "tag": "model"
+     },
+     {
+      "text": "13 mm wrench",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "4 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "3.0125",
+   "section": "FT-0 · out with the dump",
+   "heading": "The dump's water lines, banjos and dump come out",
+   "say": "First the dump comes out: its water lines, its banjo fittings, then the dump itself.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 116.66,
+    "t1": 121.4,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-001 to FT-0-003"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-001 to FT-0-003",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0126",
+   "section": "FT-0 · out with the dump",
+   "heading": "The detector, glands, stand and fittings come out",
+   "say": "Then the detector and its post, the right-wall glands, the dump stand, the tees and the flowmeter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 121.4,
+    "t1": 128.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-004 to FT-0-009"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-004 to FT-0-009",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0127",
+   "section": "FT-0 · the cassette",
+   "heading": "Heater and thermocouple leads, ready",
+   "say": "Before the cassette, its leads are prepared: the well block's heater and thermocouple leads on a loop clamp, and the plate heaters' leads in their sleeves.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 128.6,
+    "t1": 134.4,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-021 to FT-0-022"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-021 to FT-0-022",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0128",
+   "section": "FT-0 · the cassette",
+   "heading": "The cassette on the table: four Macor standoffs",
+   "say": "The cassette is built on the table. Four Macor standoffs go down first. They hold the hot well block off the deck, because Macor insulates.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 134.6,
+    "t1": 146.5,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-023 to FT-0-027"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "4 × Macor standoff (H4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-023 to FT-0-027",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0129",
+   "section": "FT-0 · the cassette",
+   "heading": "The well block and its thermocouple",
+   "say": "The well block goes on the standoffs. Its 40 mm bore is the build well, and a thermocouple goes into it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 146.5,
+    "t1": 149.9,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-028 to FT-0-029"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "well block, Ø40.00 bore (MK-03)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-028 to FT-0-029",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the block's screws (PR 473: 11 of its Ø2.5 holes are empty)"
+  },
+  {
+   "id": "3.0130",
+   "section": "FT-0 · the cassette",
+   "heading": "Heater plate, two heaters, thermocouple",
+   "say": "The heater plate is the piston's head. Two 50 W cartridge heaters and a thermocouple go into it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 149.9,
+    "t1": 155.0,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-030 to FT-0-032"
+   },
+   "facts": [
+    {
+     "k": "Heaters",
+     "v": "2 × Ø6 × 20 mm, 24 V, 50 W (H1)",
+     "tag": "source"
+    },
+    {
+     "k": "Part",
+     "v": "heater plate Ø39.8 × 24 (MK-04)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-030 to FT-0-032",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0131",
+   "section": "FT-0 · the cassette",
+   "heading": "The substrate disc",
+   "say": "The substrate disc goes on the heater plate. It is the build plate the powder is melted onto.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 155.0,
+    "t1": 156.7,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-033"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "substrate disc Ø39.8 × 6 (MK-05)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-033",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the substrate's screws and dowels on the Ø40 (PR 473: holes empty)"
+  },
+  {
+   "id": "3.0132",
+   "section": "FT-0 · the cassette",
+   "heading": "The rope wiper and the overflow cup",
+   "say": "A fiberglass rope wiper seals the plate's edge so powder doesn't fall past it, and the overflow cup catches what the blade pushes past the well.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 156.7,
+    "t1": 160.1,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-034 to FT-0-035"
+   },
+   "facts": [
+    {
+     "k": "Seal",
+     "v": "fiberglass rope, 3 mm (H4)",
+     "tag": "source"
+    },
+    {
+     "k": "Part",
+     "v": "overflow cup (MK-16)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-034 to FT-0-035",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0133",
+   "section": "FT-0 · the cassette",
+   "heading": "The cassette onto the deck",
+   "say": "The finished cassette is carried to the box and set on the deck plate, over the rod's hole.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 160.1,
+    "t1": 164.16,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-036"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-036",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0134",
+   "section": "FT-0 · the cassette",
+   "heading": "The spreader bar, parked",
+   "say": "For FT-0 the powder is spread by hand, so a 48 mm ground spreader bar is parked in the box.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 164.16,
+    "t1": 166.31,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-037"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "spreader bar, 48 mm, ground edge (M4)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-037",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0135",
+   "section": "FT-0 · the cassette",
+   "heading": "The block's thermocouple lead",
+   "say": "The well block's thermocouple lead is bent into place along its sheath.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 166.31,
+    "t1": 168.77,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-038"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-038",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0136",
+   "section": "FT-0 · the cassette",
+   "heading": "The rod collar",
+   "say": "The rod collar goes on. It holds the plate at the powder plane until the piston stage arrives in FT-1.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 168.77,
+    "t1": 171.45,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-039"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "rod collar (MK-17)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-039",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0137",
+   "section": "FT-0 · the cassette",
+   "heading": "Lead terminal bracket and block",
+   "say": "The lead terminal bracket goes on, with its pluggable terminal block for the heater and thermocouple leads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 171.45,
+    "t1": 177.06,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-040 to FT-0-041"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "lead terminal bracket (MK-17)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-040 to FT-0-041",
+     "tag": "model"
+    }
+   ],
+   "gap": "Floats in the model (check.md): the bracket touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0138",
+   "section": "FT-0 · the cassette",
+   "heading": "The piston rod and its potted plug",
+   "say": "The piston rod goes up into the heater plate. Its plug, potted in vacuum epoxy, brings the heater wires out through the rod.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 177.06,
+    "t1": 182.02,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-042 to FT-0-043"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "piston rod (MK-06)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-042 to FT-0-043",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0139",
+   "section": "FT-0 · the cassette",
+   "heading": "The rod gland on the table",
+   "say": "The rod gland seals the rod where it leaves the box. On the table its O-rings are seated first, then the plate is screwed up with four M5 socket heads on bonded seals, with a 4 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 182.02,
+    "t1": 195.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-044 to FT-0-047"
+   },
+   "facts": [
+    {
+     "k": "Seals",
+     "v": "2 × AS568-112 rod O-rings, bonded seals",
+     "tag": "source"
+    },
+    {
+     "k": "Part",
+     "v": "rod gland plate (MK-07)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × M5 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "4 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "6 min",
+     "tag": "estimate"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0140",
+   "section": "FT-0 · the cassette",
+   "heading": "The rod gland onto the box floor",
+   "say": "The gland goes onto the box floor around the rod.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 195.6,
+    "t1": 199.66,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-048"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-048",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0141",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "Back to the bench: blanking plugs and a spare gland",
+   "say": "The box comes back to the bench for its FT-0 fittings. The right-wall glands get blanking plugs, and a spare M16 gland goes into the back wall.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 201.6,
+    "t1": 208.77,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-049 to FT-0-051"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × M25 blanking plug (E8), M16 gland (H3)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-049 to FT-0-051",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0142",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The lid back, and the leads' gland",
+   "say": "The lid goes back on, and an M20 gland goes into the back wall for the well block's leads.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 208.77,
+    "t1": 212.61,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-052 to FT-0-053"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "IP68 M20 cable gland (H3)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-052 to FT-0-053",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0143",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The argon feed bulkhead",
+   "say": "The argon feed bulkhead union goes through the left wall. Chapter 4 connects the feed line to it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 212.61,
+    "t1": 215.96,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-054"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "3/8 in. bulkhead union",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-054",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0144",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The slot nozzle, its feed tube and reducer",
+   "say": "The slot nozzle sits at the plate's edge, with its feed tube and reducer to the bulkhead.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 215.96,
+    "t1": 223.94,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-055 to FT-0-057"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "slot nozzle, 45 × 4 mm (MK-11)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-055 to FT-0-057",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the nozzle's screws (PR 473: a Ø6.4 hole is empty)"
+  },
+  {
+   "id": "3.0145",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The exhaust collector",
+   "say": "The exhaust collector sits opposite the nozzle and takes the argon, the fume and the spatter away to the filter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 227.62,
+    "t1": 229.86,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-058"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "exhaust collector (MK-11)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-058",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0146",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "Two light port rings",
+   "say": "Two light ports go into the box for the raking lights, one from the side at 15 degrees and one from the front at 30.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 263.62,
+    "t1": 271.88,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-065 to FT-0-066"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "2 × light port ring (MK-21)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-065 to FT-0-066",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: each port ring's screws (PR 473: 4 × Ø3.4 and 4 × Ø6.0 holes empty)"
+  },
+  {
+   "id": "3.0147",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The side light: LED, window, coupler, filter",
+   "say": "The side port gets its 25 mm window and its short-pass filter, and its LED goes on through a coupler.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 275.62,
+    "t1": 286.98,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-067 to FT-0-070"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "MCWHL7 LED, SM1T2, Ø25.4 window, FESH1000",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-067 to FT-0-070",
+     "tag": "model"
+    }
+   ],
+   "gap": "Floats in the model (check.md): the LED touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0148",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The front light: window, filter, LED, coupler",
+   "say": "The front port gets the same: a window, a short-pass filter, its LED and a coupler.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 286.98,
+    "t1": 298.89,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-071 to FT-0-074"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-071 to FT-0-074",
+     "tag": "model"
+    }
+   ],
+   "gap": "Floats in the model (check.md): the LED touches nothing within 1 mm"
+  },
+  {
+   "id": "3.0149",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The camera post and swivel clamp",
+   "say": "The camera's post, foot and swivel clamp stand by the lid.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 298.89,
+    "t1": 302.88,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-075"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "MK-20a foot, TR50/M, SWC/M, TR30/M",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-075",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0150",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The camera port: ring, window, filter",
+   "say": "The camera port ring, bored 33.9 degrees off vertical, goes into the lid. Its window goes over a cover slide, then its short-pass filter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 302.88,
+    "t1": 313.09,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-076 to FT-0-078"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "camera port ring (MK-19)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-076 to FT-0-078",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the camera port ring's screws (PR 473: its 8 holes are empty)"
+  },
+  {
+   "id": "3.0151",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The camera wedge",
+   "say": "A 2.9 degree wedge goes onto the post, to aim the camera at the plate.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 319.09,
+    "t1": 321.42,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-080"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "layer camera wedge, 2.9° (MK-20c)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-080",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0152",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "The layer camera and its lens",
+   "say": "On the table, the 16 mm lens goes onto the camera. Then the camera goes onto the wedge, looking down through the port at the plate.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 325.09,
+    "t1": 335.25,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-081 to FT-0-084"
+   },
+   "facts": [
+    {
+     "k": "Parts",
+     "v": "Raspberry Pi HQ Camera, 16 mm lens (MON1)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "7 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-081 to FT-0-084",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0153",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0: the seals and fittings",
+   "say": "FT-0 adds the seals around the powder bed: the potted lead plug, the rod gland with its two O-rings, the glands and plugs in the walls, the argon feed bulkhead, and three windows for the lights and the camera. The exhaust bulkheads and the box-air probe's union are chapter 4's.",
+   "visual": {
+    "type": "list",
+    "title": "Seals and fittings fitted in FT-0, in order",
+    "rows": [
+     {
+      "text": "Potted lead plug, vacuum epoxy",
+      "value": "FT-0-043",
+      "tag": "model"
+     },
+     {
+      "text": "Rod gland plate, 2 O-rings, 4 × M5",
+      "value": "FT-0-044",
+      "tag": "model"
+     },
+     {
+      "text": "Blanking plugs in the dump's water-line glands",
+      "value": "FT-0-050",
+      "tag": "model"
+     },
+     {
+      "text": "IP68 cable glands: M16 spare, M20 for the leads",
+      "value": "FT-0-051",
+      "tag": "model"
+     },
+     {
+      "text": "Argon feed bulkhead union, 3/8 in., left wall",
+      "value": "FT-0-054",
+      "tag": "model"
+     },
+     {
+      "text": "Two light port rings with windows",
+      "value": "FT-0-065",
+      "tag": "model"
+     },
+     {
+      "text": "Camera port window over a cover slide",
+      "value": "FT-0-077",
+      "tag": "model"
+     },
+     {
+      "text": "Exhaust bulkheads, box-air probe union",
+      "value": "ch. 4",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9.6
+  },
+  {
+   "id": "3.0154",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0: screws the full BOM adds or corrects",
+   "say": "At FT-0, version 4 drives no screws into the cassette. The full bill of materials gives the well block's standoffs four M3 × 35 screws, and finds the heater plate's set screw too short to reach the rod. The port rings' holes are empty in the model.",
+   "visual": {
+    "type": "table",
+    "title": "PR 473's hole check at FT-0's parts (bom-full/lines/*-holes.csv)",
+    "cols": [
+     "Part",
+     "Full BOM",
+     "Open point"
+    ],
+    "rows": [
+     [
+      "Well-block standoffs (MK-01)",
+      "4 × M3 × 35 up through the Macor",
+      "v4 drives none"
+     ],
+     [
+      "Heater plate set screw (MK-04)",
+      "M3 × 8 dog point",
+      "stops 4.5 mm short of the rod"
+     ],
+     [
+      "Rod gland (MK-07)",
+      "4 × M5 × 25 with bonded seals",
+      "the seals are not in v4"
+     ],
+     [
+      "Camera post (MK-20a)",
+      "M6 × 10 set screw",
+      "nothing drawn joins post and foot"
+     ],
+     [
+      "Camera port ring (MK-19)",
+      "4 × Ø3.4 and 4 × Ø6.0 holes",
+      "empty in the model"
+     ],
+     [
+      "Light port rings (MK-21)",
+      "4 × Ø3.4 and 4 × Ø6.0 each",
+      "empty in the model"
+     ],
+     [
+      "Well block (MK-03)",
+      "11 × Ø2.5 holes",
+      "empty in the model"
+     ],
+     [
+      "Lead terminal bracket (MK-17)",
+      "no screw",
+      "floats: nothing holds it"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 10.4
+  },
+  {
+   "id": "3.0155",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0: what the model check found",
+   "say": "At FT-0, the model check found seven parts that float. Three are in this chapter: the lead terminal bracket and the two raking-light LEDs. The other four are chapter 4's: the Pi node, a gas panel fitting, the argon flowmeter regulator and an exhaust union.",
+   "visual": {
+    "type": "list",
+    "title": "v4's checks at FT-0's steps (out/check.json)",
+    "rows": [
+     {
+      "text": "FT-0-040 FT-0 lead terminal bracket",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-067 Raking light from -x",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-073 Raking light from -y",
+      "value": "floats, here",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-100 Pi node",
+      "value": "floats, ch. 4",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-208 Gas panel",
+      "value": "floats, ch. 4",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-226 Argon supply",
+      "value": "floats, ch. 4",
+      "tag": "gap"
+     },
+     {
+      "text": "FT-0-233 Exhaust line",
+      "value": "floats, ch. 4",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8.4
+  },
+  {
+   "id": "3.0156",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0: how long it takes",
+   "say": "FT-0's mechanical steps add up to about 76 min. The schedule allows 1 to 2 days to assemble FT-0 in the box, and that includes the wiring and gas that chapter 4 shows.",
+   "visual": {
+    "type": "table",
+    "title": "FT-0 person-time: this chapter's allowance for each kind of step",
+    "cols": [
+     "Work",
+     "Steps",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Parts placed by hand",
+      "34",
+      "34 min"
+     ],
+     [
+      "Parts built up on the table",
+      "22",
+      "31 min"
+     ],
+     [
+      "Parts taken off",
+      "9",
+      "9 min"
+     ],
+     [
+      "Screws, nuts, rivets",
+      "1",
+      "2 min"
+     ],
+     [
+      "All of it, one person",
+      "66",
+      "76 min"
+     ],
+     [
+      "Schedule allowance (ft_progression.py)",
+      "",
+      "1-2 days"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0157",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0: what chapter 4 picks up",
+   "say": "Chapter 4 picks up 208 of FT-0's steps, by far the most: the Pi node and its I/O, the gas panel, the argon supply, the exhaust and its filter, the oxygen analyzers, the instruments, and the cables and hoses between them.",
+   "visual": {
+    "type": "table",
+    "title": "FT-0 steps handed to chapter 4 (wiring and gas) or 5 (installation)",
+    "cols": [
+     "v4 section",
+     "Steps",
+     "First",
+     "Last"
+    ],
+    "rows": [
+     [
+      "bench",
+      "1",
+      "FT-0-059",
+      "FT-0-059"
+     ],
+     [
+      "monitoring",
+      "6",
+      "FT-0-060",
+      "FT-0-079"
+     ],
+     [
+      "electrical",
+      "95",
+      "FT-0-085",
+      "FT-0-179"
+     ],
+     [
+      "gas-panel",
+      "42",
+      "FT-0-180",
+      "FT-0-221"
+     ],
+     [
+      "argon",
+      "7",
+      "FT-0-222",
+      "FT-0-228"
+     ],
+     [
+      "exhaust",
+      "18",
+      "FT-0-229",
+      "FT-0-246"
+     ],
+     [
+      "o2",
+      "10",
+      "FT-0-247",
+      "FT-0-256"
+     ],
+     [
+      "lines",
+      "5",
+      "FT-0-257",
+      "FT-0-261"
+     ],
+     [
+      "cabinet",
+      "23",
+      "FT-0-262",
+      "FT-0-284"
+     ],
+     [
+      "check",
+      "1",
+      "FT-0-285",
+      "FT-0-285"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0158",
+   "section": "FT-0 · box fittings and ports",
+   "heading": "FT-0 reached: the hold point",
+   "say": "FT-0 ends at a hold point: a gas leak check, the oxygen monitors calibrated, the heater cutout proven, and a powder-free heat-up. Then come the first single tracks, in chapters 6 and 7.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch5-720p.mp4",
+    "t0": 757.64,
+    "t1": 763.64,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-0-285"
+   },
+   "facts": [
+    {
+     "k": "Now works",
+     "v": "a heated Ø40 well, hand-spread powder",
+     "tag": "source"
+    },
+    {
+     "k": "Next check",
+     "v": "leak, O2, heater cutout (ch. 6)",
+     "tag": "source"
+    },
+    {
+     "k": "Allowance",
+     "v": "1-2 days (ft_progression.py)",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-0-285",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0159",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "heading": "FT-1: the piston, the recoater, the hopper and the heater",
+   "say": "FT-1 is the upgrade that makes layers. A stage under the box lowers the plate, a stage on the deck moves a hopper and blade across it, and four more heaters keep the well block at temperature.",
+   "visual": {
+    "type": "title",
+    "text": "FT-1: the piston, the recoater, the hopper and the heater",
+    "sub": "Two Zaber stages, a riveted hopper with a cord blade, four more heaters"
+   },
+   "facts": [],
+   "gap": ""
+  },
+  {
+   "id": "3.0160",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "heading": "FT-1 at a glance",
+   "say": "FT-1 adds the two stages and the hopper, and takes off what FT-0 used only for hand spreading. The schedule allows 1 to 2 days for the upgrade.",
+   "visual": {
+    "type": "list",
+    "title": "FT-1 in v4's procedure.yaml",
+    "rows": [
+     {
+      "text": "Steps in v4's procedure",
+      "value": "136",
+      "tag": "model"
+     },
+     {
+      "text": "Fasteners (screws, nuts, washers)",
+      "value": "20",
+      "tag": "model"
+     },
+     {
+      "text": "T-nuts",
+      "value": "0",
+      "tag": "model"
+     },
+     {
+      "text": "Built on the assembly table first",
+      "value": "4",
+      "tag": "model"
+     },
+     {
+      "text": "Parts taken off from the stage before",
+      "value": "21",
+      "tag": "model"
+     },
+     {
+      "text": "Allowance: 'FT-0 -> FT-1 upgrade'",
+      "value": "1-2 days (ft_progression.py)",
+      "tag": "estimate"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0161",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "heading": "FT-1: the parts we make",
+   "say": "FT-1's made parts are the piston stage's bracket plate and rod-end block, the hopper and its arm, and the stage shield.",
+   "visual": {
+    "type": "table",
+    "title": "Made parts (MK) that go in at FT-1 (procedure.yaml)",
+    "cols": [
+     "Part",
+     "What it is"
+    ],
+    "rows": [
+     [
+      "MK-15",
+      "Bracket plate and riser"
+     ],
+     [
+      "MK-08",
+      "Bent 304 hopper"
+     ],
+     [
+      "MK-12",
+      "Stage shield"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 7
+  },
+  {
+   "id": "3.0162",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "heading": "FT-1: every fastener, and its tool",
+   "say": "FT-1 drives 18 fasteners, all small. They run from M6 socket heads on a 5 mm key down to M2 button heads on a 1.3 mm key. The four nuts in the table are really the hopper's blind rivets.",
+   "visual": {
+    "type": "table",
+    "title": "FT-1 fasteners shown in this chapter, by type (procedure.yaml)",
+    "cols": [
+     "Fastener",
+     "Count",
+     "Tool",
+     "Steps",
+     "First step"
+    ],
+    "rows": [
+     [
+      "M6 socket head",
+      "4",
+      "5 mm hex key",
+      "1",
+      "FT-1-031"
+     ],
+     [
+      "nut",
+      "4",
+      "wrench",
+      "1",
+      "FT-1-048"
+     ],
+     [
+      "M3 socket head",
+      "4",
+      "2.5 mm hex key",
+      "1",
+      "FT-1-059"
+     ],
+     [
+      "M3 button head",
+      "3",
+      "2 mm hex key",
+      "2",
+      "FT-1-056"
+     ],
+     [
+      "M2 button head",
+      "2",
+      "1.3 mm hex key",
+      "1",
+      "FT-1-051"
+     ],
+     [
+      "M4 socket head",
+      "1",
+      "3 mm hex key",
+      "1",
+      "FT-1-036"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9.0
+  },
+  {
+   "id": "3.0163",
+   "section": "FT-1 · piston, recoater, hopper, heater",
+   "heading": "FT-1: the tools to lay out first",
+   "say": "Lay out five hex keys for FT-1, from 5 mm down to 1.3 mm, and a hand rivet tool for the hopper. Version 4 lists a wrench for the rivets.",
+   "visual": {
+    "type": "list",
+    "title": "Tools for FT-1, by the number of steps that use them",
+    "rows": [
+     {
+      "text": "hand",
+      "value": "47 steps",
+      "tag": "model"
+     },
+     {
+      "text": "wrench",
+      "value": "3 steps",
+      "tag": "model"
+     },
+     {
+      "text": "2 mm hex key",
+      "value": "2 steps",
+      "tag": "model"
+     },
+     {
+      "text": "5 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "3 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "1.3 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "2.5 mm hex key",
+      "value": "1 steps",
+      "tag": "model"
+     },
+     {
+      "text": "Hand rivet tool, for the hopper's 3/32 in. blind rivets",
+      "value": "not in v4",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8.8
+  },
+  {
+   "id": "3.0164",
+   "section": "FT-1 · out with the hand-spreading parts",
+   "heading": "Gas-side parts come off",
+   "say": "The FT-0 parts the upgrade changes come off first: the argon regulator and its hose, the heater supply, and parts of the gas panel. Chapter 4 refits them.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 62.54,
+    "t1": 90.32,
+    "speed": 1.07,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-001 to FT-1-011 at 1.07×"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "11 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-001 to FT-1-011",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0165",
+   "section": "FT-1 · out with the hand-spreading parts",
+   "heading": "Spreader bar, rod collar, lead bracket come off",
+   "say": "Then the spreader bar, the rod collar, the lead terminal bracket and its block come off, because the stage will hold the rod from now on.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 90.32,
+    "t1": 102.32,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-012 to FT-1-021"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "10 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-012 to FT-1-021",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0166",
+   "section": "FT-1 · the piston",
+   "heading": "Piston module on the table: bracket plate",
+   "say": "The piston module is built on the table. Its bracket plate and riser are screwed down with four M6 socket heads, with a 5 mm key. Version 4 says these screws go into the base rails, though the module is on the table.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 108.32,
+    "t1": 122.3,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-029 to FT-1-031"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "bracket plate and riser (MK-15)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × M6 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "5 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-029 to FT-1-031",
+     "tag": "model"
+    }
+   ],
+   "gap": "Order question: a table build whose 4 screws go 'to the base rails'"
+  },
+  {
+   "id": "3.0167",
+   "section": "FT-1 · the piston",
+   "heading": "The vertical stage, its platform and knob",
+   "say": "The Zaber vertical stage goes onto the riser, with its platform and its knob.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 122.3,
+    "t1": 127.4,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-032 to FT-1-034"
+   },
+   "facts": [
+    {
+     "k": "Stage",
+     "v": "Zaber X-VSR20A-E01, 20 mm, 100 N (M2)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-032 to FT-1-034",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the stage's screws to the riser (PR 473: MK-15's holes empty)"
+  },
+  {
+   "id": "3.0168",
+   "section": "FT-1 · the piston",
+   "heading": "The rod-end block and its clamp screw",
+   "say": "The rod-end block goes on the platform. An M4 clamp screw, on a 3 mm key, will grip the piston rod.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 127.4,
+    "t1": 133.5,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-035 to FT-1-036"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "rod-end block (MK-15)",
+     "tag": "source"
+    },
+    {
+     "k": "To the platform",
+     "v": "4 × M6 × 35 (PR 473): 1.6 mm of thread",
+     "tag": "gap"
+    },
+    {
+     "k": "Fasteners",
+     "v": "1 × M4 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    }
+   ],
+   "gap": "Not in the model: the block's 4 screws to the platform; PR 473: M6 × 35 too short, × 40"
+  },
+  {
+   "id": "3.0169",
+   "section": "FT-1 · the piston",
+   "heading": "The acoustic emission sensor",
+   "say": "An acoustic emission sensor goes on the rod-end block under a small hold-down. It hears cracking and pores through the rod.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 133.5,
+    "t1": 136.9,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-037 to FT-1-038"
+   },
+   "facts": [
+    {
+     "k": "Sensor",
+     "v": "MISTRAS R15I-AST (MON5)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-037 to FT-1-038",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0170",
+   "section": "FT-1 · the piston",
+   "heading": "The lead terminal block, on the module",
+   "say": "The lead terminal block moves onto the module, so the heater leads travel with the rod.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 136.9,
+    "t1": 138.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-039"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-039",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0171",
+   "section": "FT-1 · the piston",
+   "heading": "Piston module under the box",
+   "say": "The module goes under the box, and the rod is clamped in the rod-end block.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 141.2,
+    "t1": 145.28,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-040"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-040",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0172",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The recoater stage on the deck",
+   "say": "The recoater stage goes onto the deck plate inside the box, with its knob, connectors and LED.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 151.76,
+    "t1": 156.56,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-043 to FT-1-044"
+   },
+   "facts": [
+    {
+     "k": "Stage",
+     "v": "Zaber X-LSM150B-E03, 152.4 mm (M1d)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-043 to FT-1-044",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the stage's screws to the deck plate"
+  },
+  {
+   "id": "3.0173",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The stage's carriage",
+   "say": "The stage's carriage is its moving block. The hopper's bracket bolts to it.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 156.56,
+    "t1": 159.7,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-045"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-045",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0174",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The hopper: two walls, four rivets",
+   "say": "The hopper is two bent stainless walls, joined by four 3/32 inch blind rivets. Version 4 calls the rivets nuts and gives them a wrench; they need a hand riveter.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 159.7,
+    "t1": 173.32,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-046 to FT-1-048"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "hopper 20 × 46, 0.79 mm 304 (MK-08)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "4 × nut",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "wrench",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-046 to FT-1-048",
+     "tag": "model"
+    }
+   ],
+   "gap": "Label error in v4: the 4 rivets are typed 'nut' with a 'wrench'"
+  },
+  {
+   "id": "3.0175",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The silicone cord blade",
+   "say": "A 3 mm silicone cord, 46 mm long, is the blade.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 173.32,
+    "t1": 175.02,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-049"
+   },
+   "facts": [
+    {
+     "k": "Blade",
+     "v": "silicone cord, 3 mm, 46 long",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-049",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0176",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The cord clamp",
+   "say": "Its clamp holds the cord with two tiny M2 button heads, on a 1.3 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 175.02,
+    "t1": 182.11,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-050 to FT-1-051"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "2 × M2 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "1.3 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-050 to FT-1-051",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0177",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "Vibration motor saddle and ties",
+   "say": "A 4 mm saddle goes on the hopper, with two stainless cable ties for the motor.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 182.11,
+    "t1": 183.81,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-052"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-052",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0178",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The vibration motor and its weight",
+   "say": "The vibration motor goes in its saddle, with its weight on the shaft. It is pulsed to shake one dose out of the hopper's slit.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 183.81,
+    "t1": 187.21,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-053 to FT-1-054"
+   },
+   "facts": [
+    {
+     "k": "Motor",
+     "v": "QFF-130DHVZ-12290, 12 V (M3)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-053 to FT-1-054",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0179",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The carriage bracket and arm",
+   "say": "The carriage bracket and arm join the hopper with three M3 button heads, on a 2 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 187.21,
+    "t1": 195.8,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-055 to FT-1-057"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "carriage bracket and arm (MK-08)",
+     "tag": "source"
+    },
+    {
+     "k": "Fasteners",
+     "v": "3 × M3 button head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "2 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "2 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-055 to FT-1-057",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0180",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The hopper onto the carriage",
+   "say": "The hopper goes onto the stage's carriage, and four M3 socket heads hold its bracket, on a 2.5 mm key.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 195.8,
+    "t1": 207.31,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-058 to FT-1-059"
+   },
+   "facts": [
+    {
+     "k": "Fasteners",
+     "v": "4 × M3 socket head",
+     "tag": "model"
+    },
+    {
+     "k": "Tool",
+     "v": "2.5 mm hex key",
+     "tag": "source"
+    },
+    {
+     "k": "Torque",
+     "v": "snug: none given",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "5 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-058 to FT-1-059",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0181",
+   "section": "FT-1 · recoater and hopper",
+   "heading": "The stage shield",
+   "say": "The stage shield goes over the recoater stage to keep powder out of it. It waits until the hopper and its carriage screws are in, because it covers them.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 207.31,
+    "t1": 210.66,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-060"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "stage shield (MK-12)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-060",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the shield's 3 screws (PR 473: its Ø3.4 holes are empty)"
+  },
+  {
+   "id": "3.0182",
+   "section": "FT-1 · heater and fan",
+   "heading": "Four more heaters in the well block",
+   "say": "Four more 50 W cartridge heaters go into the well block, so the block and the plate can be held at the same temperature.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 213.62,
+    "t1": 216.5,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-062"
+   },
+   "facts": [
+    {
+     "k": "Heaters",
+     "v": "4 × Ø6 × 20 mm, 24 V, 50 W (H1)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "1 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-062",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0183",
+   "section": "FT-1 · heater and fan",
+   "heading": "The box fan, on the table",
+   "say": "On the table, the 120 mm fan goes onto its bent bracket with its finger guard.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 219.85,
+    "t1": 227.45,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-064 to FT-1-066"
+   },
+   "facts": [
+    {
+     "k": "Part",
+     "v": "ebm-papst 4414 F, LZ30-4 guard (E7)",
+     "tag": "source"
+    },
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "4 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-064 to FT-1-066",
+     "tag": "model"
+    }
+   ],
+   "gap": "Not in the model: the fan's and bracket's screws"
+  },
+  {
+   "id": "3.0184",
+   "section": "FT-1 · heater and fan",
+   "heading": "The box fan onto the machine",
+   "say": "The fan mounts behind the box and blows on its back wall while the machine runs.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 227.45,
+    "t1": 231.6,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-067"
+   },
+   "facts": [
+    {
+     "k": "Tool",
+     "v": "hand",
+     "tag": "source"
+    },
+    {
+     "k": "Time",
+     "v": "3 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-067",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0185",
+   "section": "FT-1 · heater and fan",
+   "heading": "FT-1: screws the full BOM adds or corrects",
+   "say": "FT-1 has the most screws the model never draws: under the recoater stage, the shield's foot, the vertical stage and its riser. The rod-end block's M6 × 35 screws would catch only 1.6 mm of thread; an M6 × 40 would give 6.6.",
+   "visual": {
+    "type": "table",
+    "title": "PR 473's hole check at FT-1's parts (bom-full/lines/*-holes.csv)",
+    "cols": [
+     "Part",
+     "Full BOM",
+     "Open point"
+    ],
+    "rows": [
+     [
+      "Recoater stage base (MK-01)",
+      "8 × M3 × 8 SHCS",
+      "model draws none"
+     ],
+     [
+      "Stage shield foot (MK-01)",
+      "3 × M3 × 8 SHCS",
+      "model draws none"
+     ],
+     [
+      "Riser to bracket plate (MK-15a)",
+      "4 × M5 × 12 SHCS",
+      "model draws none"
+     ],
+     [
+      "Vertical stage base (MK-15b)",
+      "4 × M6 × 30 SHCS",
+      "model draws none"
+     ],
+     [
+      "Rod-end block to platform (MK-15c)",
+      "4 × M6 × 35 SHCS",
+      "1.6 mm of thread: M6 × 40"
+     ],
+     [
+      "Acoustic sensor hold-down (MK-15c)",
+      "1 × M3 × 6 SHCS",
+      "model draws none"
+     ],
+     [
+      "Cord clamp (MK-08c)",
+      "2 × M2 × 3 button heads",
+      "× 5 bottomed out (issue 349)"
+     ],
+     [
+      "Hopper walls (MK-08)",
+      "4 × 3/32 in. blind rivets",
+      "v4 types them as nuts"
+     ],
+     [
+      "Box fan bracket feet (E7)",
+      "nothing",
+      "no holes, nothing ordered"
+     ]
+    ],
+    "tags": [
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap",
+     "gap"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 11.700000000000001
+  },
+  {
+   "id": "3.0186",
+   "section": "FT-1 · heater and fan",
+   "heading": "FT-1: what the model check found",
+   "say": "At FT-1, the model check found one float, the argon regulator, which chapter 4 fits. Version 4's only access test is a straight 120 mm hex key along each screw's axis, and it found nothing blocked at FT-1. The fuller hand-operations check has not run on FT-1.",
+   "visual": {
+    "type": "list",
+    "title": "v4's checks at FT-1's steps (out/check.json)",
+    "rows": [
+     {
+      "text": "FT-1-115 Argon supply",
+      "value": "floats, ch. 4",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Not run on FT-1: the hand-operations and interference check",
+   "min_s": 8
+  },
+  {
+   "id": "3.0187",
+   "section": "FT-1 · heater and fan",
+   "heading": "FT-1: how long it takes",
+   "say": "FT-1's steps add up to about 67 min. The schedule allows 1 to 2 days for the upgrade from FT-0.",
+   "visual": {
+    "type": "table",
+    "title": "FT-1 person-time: this chapter's allowance for each kind of step",
+    "cols": [
+     "Work",
+     "Steps",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Parts placed by hand",
+      "5",
+      "5 min"
+     ],
+     [
+      "Parts built up on the table",
+      "23",
+      "32 min"
+     ],
+     [
+      "Parts taken off",
+      "21",
+      "21 min"
+     ],
+     [
+      "Screws, nuts, rivets",
+      "7",
+      "9 min"
+     ],
+     [
+      "All of it, one person",
+      "56",
+      "67 min"
+     ],
+     [
+      "Schedule allowance (ft_progression.py)",
+      "",
+      "1-2 days"
+     ]
+    ],
+    "tags": [
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate",
+     "estimate"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 8
+  },
+  {
+   "id": "3.0188",
+   "section": "FT-1 · heater and fan",
+   "heading": "FT-1: what chapter 4 picks up",
+   "say": "Chapter 4 picks up 74 of FT-1's steps: the stages' power and data cables, the supplies, the closed-loop box, the heater supply and controller, the new flowmeter and regulator, and the argon pigtails.",
+   "visual": {
+    "type": "table",
+    "title": "FT-1 steps handed to chapter 4 (wiring and gas) or 5 (installation)",
+    "cols": [
+     "v4 section",
+     "Steps",
+     "First",
+     "Last"
+    ],
+    "rows": [
+     [
+      "drive",
+      "3",
+      "FT-1-028",
+      "FT-1-042"
+     ],
+     [
+      "recoater",
+      "1",
+      "FT-1-061",
+      "FT-1-061"
+     ],
+     [
+      "cassette",
+      "1",
+      "FT-1-063",
+      "FT-1-063"
+     ],
+     [
+      "bench",
+      "6",
+      "FT-1-068",
+      "FT-1-073"
+     ],
+     [
+      "monitoring",
+      "16",
+      "FT-1-074",
+      "FT-1-089"
+     ],
+     [
+      "electrical",
+      "3",
+      "FT-1-090",
+      "FT-1-092"
+     ],
+     [
+      "gas-panel",
+      "15",
+      "FT-1-093",
+      "FT-1-107"
+     ],
+     [
+      "argon",
+      "9",
+      "FT-1-108",
+      "FT-1-116"
+     ],
+     [
+      "lines",
+      "15",
+      "FT-1-117",
+      "FT-1-131"
+     ],
+     [
+      "cabinet",
+      "4",
+      "FT-1-132",
+      "FT-1-135"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 9
+  },
+  {
+   "id": "3.0189",
+   "section": "FT-1 · heater and fan",
+   "heading": "FT-1 reached: the hold point",
+   "say": "FT-1 ends at a hold point: a powder-free motion check of both stages, then a dry run of the dose and the stroke, with the shield on. The limits, home direction and cable travel are checked in chapter 6.",
+   "visual": {
+    "type": "clip",
+    "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
+    "t0": 426.81,
+    "t1": 432.81,
+    "speed": 1.0,
+    "crop": "v4",
+    "caption": "v4 render, steps FT-1-136"
+   },
+   "facts": [
+    {
+     "k": "Now works",
+     "v": "both stages, hopper and blade, 6 heaters",
+     "tag": "source"
+    },
+    {
+     "k": "Next check",
+     "v": "powder-free motion, dry dose (ch. 6)",
+     "tag": "source"
+    },
+    {
+     "k": "Allowance",
+     "v": "1-2 days re-commission",
+     "tag": "estimate"
+    },
+    {
+     "k": "Time",
+     "v": "30 min",
+     "tag": "estimate"
+    },
+    {
+     "k": "Steps (v4)",
+     "v": "FT-1-136",
+     "tag": "model"
+    }
+   ],
+   "gap": ""
+  },
+  {
+   "id": "3.0190",
+   "section": "Chapter 3 · summary",
+   "heading": "Fasteners: v4's procedure against the full BOM",
+   "say": "Here is where version 4's procedure and the fastener-level bill of materials disagree. Some joints are counted differently, and issue 409's bench fixings are not in version 4 at all.",
+   "visual": {
+    "type": "table",
+    "title": "Counts: v4 procedure.yaml vs PR 473 (fasteners-geometric.csv)",
+    "cols": [
+     "Joint",
+     "v4",
+     "PR 473",
+     "Note"
+    ],
+    "rows": [
+     [
+      "Box mounting screws, M6 × 12",
+      "8",
+      "4",
+      "v4 drives 2 × 4"
+     ],
+     [
+      "Brace pivot screws",
+      "16 × M8",
+      "16 (8 M8, 8 M6)",
+      "v4: all M8"
+     ],
+     [
+      "Window-stack screws, M3 × 12",
+      "8 'washers'",
+      "8 (parts.csv)",
+      "type label"
+     ],
+     [
+      "Hopper rivets, 3/32 in.",
+      "4 'nuts'",
+      "4",
+      "type label"
+     ],
+     [
+      "Base-frame knee brace screws (B10)",
+      "0",
+      "16",
+      "#409"
+     ],
+     [
+      "Foot-plate through-bolts (B2)",
+      "0",
+      "8",
+      "#409"
+     ],
+     [
+      "Base-frame hold-downs (B3)",
+      "0",
+      "6",
+      "#409: × 55"
+     ],
+     [
+      "Laser chock screws (B4)",
+      "0",
+      "12",
+      "#409"
+     ],
+     [
+      "Cabinet stand bolts and screws (B9)",
+      "0",
+      "46",
+      "#409"
+     ]
+    ],
+    "tags": [
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model",
+     "model"
+    ],
+    "full": true
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "3.0191",
+   "section": "Chapter 3 · summary",
+   "heading": "Holes with no fastener (PR 473's hole check)",
+   "say": "The full bill of materials also checked every hole in the model. Of 1090 holes, 275 have a fastener and 600 are empty; 183 of the empty ones are in parts we make. Those are screws the model, and so this chapter, doesn't show yet.",
+   "visual": {
+    "type": "list",
+    "title": "Holes in the FT-1 model (bom-full/out/holes-summary.json)",
+    "rows": [
+     {
+      "text": "Holes found",
+      "value": "1090",
+      "tag": "model"
+     },
+     {
+      "text": "Fastened",
+      "value": "275",
+      "tag": "model"
+     },
+     {
+      "text": "Filled by another part",
+      "value": "215",
+      "tag": "model"
+     },
+     {
+      "text": "Empty",
+      "value": "600",
+      "tag": "model"
+     },
+     {
+      "text": "Empty, in parts we make",
+      "value": "183",
+      "tag": "gap"
+     },
+     {
+      "text": "Fasteners with no hole",
+      "value": "70",
+      "tag": "model"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "Not designed yet: the screws for 183 holes in our own parts",
+   "min_s": 10
+  },
+  {
+   "id": "3.0192",
+   "section": "Chapter 3 · summary",
+   "heading": "Gaps this chapter showed",
+   "say": "To sum up the gaps: no torque is set for any joint; many plates and ports have no screws in the model; a few steps in version 4 are out of order or mislabeled; and version 4 predates issue four oh nine's bench fixings. None of the steps is given to a robot, and the hand-operations check hasn't run on FT-1.",
+   "visual": {
+    "type": "list",
+    "title": "Open items for the build team",
+    "rows": [
+     {
+      "text": "Torques for every joint",
+      "value": "not set",
+      "tag": "gap"
+     },
+     {
+      "text": "Screws for MK-09, 11, 15, 19, 21, 22 and others",
+      "value": "not in model",
+      "tag": "gap"
+     },
+     {
+      "text": "v4: box screws before the box (S2-009/011)",
+      "value": "order",
+      "tag": "gap"
+     },
+     {
+      "text": "v4: washers, nuts for screws and rivets",
+      "value": "labels",
+      "tag": "gap"
+     },
+     {
+      "text": "#409's B2, B3, B4, B9, B10",
+      "value": "not in v4",
+      "tag": "gap"
+     },
+     {
+      "text": "B3 hold-down length, × 60 or × 55",
+      "value": "open",
+      "tag": "gap"
+     },
+     {
+      "text": "Hinge screw size 'M?'",
+      "value": "unknown",
+      "tag": "gap"
+     },
+     {
+      "text": "Hand-ops check on FT-1",
+      "value": "not run",
+      "tag": "gap"
+     }
+    ]
+   },
+   "facts": [],
+   "gap": "",
+   "min_s": 12
+  },
+  {
+   "id": "3.0193",
+   "section": "Chapter 3 · summary",
+   "heading": "Next: chapter 4, wiring and gas",
+   "say": "That is the mechanical build. Chapter 4 goes back through the same 4 states for everything this chapter handed over: the cabinet, the interlocks, the sensors, the gas panel and the gas lines.",
+   "visual": {
+    "type": "title",
+    "text": "Next: chapter 4, wiring and gas",
+    "sub": "The cabinet, the interlocks, the sensors, the gas panel, the gas lines and the purge path"
+   },
+   "facts": [],
+   "gap": ""
+  }
+ ]
+}

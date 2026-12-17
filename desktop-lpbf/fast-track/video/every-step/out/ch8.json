@@ -1,0 +1,908 @@
+{
+ "chapter": 8,
+ "title": "Maintenance and failure recovery",
+ "frames": 33636,
+ "seconds": 1121.2,
+ "beats": [
+  {
+   "id": "8.0001",
+   "heading": "Maintenance and failure recovery",
+   "section": "Chapter 8",
+   "start": 0.0,
+   "dur": 14.8,
+   "frames": 444,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "8.0002",
+   "heading": "Where this chapter's numbers come from",
+   "section": "Chapter 8",
+   "start": 14.8,
+   "dur": 12.4,
+   "frames": 372,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0003",
+   "heading": "FT-1's first year: 59 % available as designed",
+   "section": "Chapter 8",
+   "start": 27.2,
+   "dur": 15.1,
+   "frames": 453,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0004",
+   "heading": "Most of the downtime is waiting for parts",
+   "section": "Chapter 8",
+   "start": 42.3,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0005",
+   "heading": "This plan assumes the study's changes",
+   "section": "Chapter 8",
+   "start": 55.333,
+   "dur": 10.933,
+   "frames": 328,
+   "visual": "list",
+   "gap": "Not adopted yet: the changes are proposals in desktop-lpbf/reliability/causes.csv"
+  },
+  {
+   "id": "8.0006",
+   "heading": "The schedule at a glance",
+   "section": "Scheduled service",
+   "start": 66.267,
+   "dur": 9.433,
+   "frames": 283,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0007",
+   "heading": "Daily: room O₂, cooling, argon, the log",
+   "section": "Scheduled service",
+   "start": 75.7,
+   "dur": 14.667,
+   "frames": 440,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0008",
+   "heading": "Daily: shut down, and prove the chain",
+   "section": "Scheduled service",
+   "start": 90.367,
+   "dur": 12.8,
+   "frames": 384,
+   "visual": "list",
+   "gap": "Open: the chain proof test is daily in control/README.md §2.2, monthly in the maintenance plan"
+  },
+  {
+   "id": "8.0009",
+   "heading": "Before each build: a fresh cover slide",
+   "section": "Every build: before",
+   "start": 103.167,
+   "dur": 11.467,
+   "frames": 344,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0010",
+   "heading": "Before each build: the blade's silicone cord",
+   "section": "Every build: before",
+   "start": 114.633,
+   "dur": 9.1,
+   "frames": 273,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0011",
+   "heading": "Before each build: clear the piston gap",
+   "section": "Every build: before",
+   "start": 123.733,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "clip",
+   "gap": "Not written yet: the stroke-current check in ftctl"
+  },
+  {
+   "id": "8.0012",
+   "heading": "Before each build: dried powder, dose set for the lot",
+   "section": "Every build: before",
+   "start": 135.967,
+   "dur": 10.733,
+   "frames": 322,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0013",
+   "heading": "Before each build: argon and cooling",
+   "section": "Every build: before",
+   "start": 146.7,
+   "dur": 12.9,
+   "frames": 387,
+   "visual": "clip",
+   "gap": "Not in the design yet: pressure transducers on the argon manifold"
+  },
+  {
+   "id": "8.0014",
+   "heading": "Before each build: a bead-blasted plate",
+   "section": "Every build: before",
+   "start": 159.6,
+   "dur": 12.767,
+   "frames": 383,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0015",
+   "heading": "Arming: what the supervisor checks",
+   "section": "Every build: before",
+   "start": 172.367,
+   "dur": 12.467,
+   "frames": 374,
+   "visual": "list",
+   "gap": "Not designed yet: an input per contact, so ftctl can name the open one"
+  },
+  {
+   "id": "8.0016",
+   "heading": "The purge: a pressure-decay check, then O₂",
+   "section": "Every build: before",
+   "start": 184.833,
+   "dur": 14.1,
+   "frames": 423,
+   "visual": "list",
+   "gap": "Not in the design yet: the box-pressure transmitter; open: purge time, 3.1 min (CFD) vs 14.6 min (ftctl)"
+  },
+  {
+   "id": "8.0017",
+   "heading": "During the build: what stops it",
+   "section": "Every build: during and after",
+   "start": 198.933,
+   "dur": 13.4,
+   "frames": 402,
+   "visual": "list",
+   "gap": "Not written yet: the per-stroke current log and the camera check (the Pi's camera code)"
+  },
+  {
+   "id": "8.0018",
+   "heading": "After the build: cool, recover, wipe down",
+   "section": "Every build: during and after",
+   "start": 212.333,
+   "dur": 11.433,
+   "frames": 343,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0019",
+   "heading": "Every stop gets a row in the downtime log",
+   "section": "Every build: during and after",
+   "start": 223.767,
+   "dur": 10.567,
+   "frames": 317,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0020",
+   "heading": "Weekly, or every 10 builds",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 234.333,
+   "dur": 12.867,
+   "frames": 386,
+   "visual": "list",
+   "gap": "Not chosen yet: the HEPA element's rated final pressure drop, which sets the change"
+  },
+  {
+   "id": "8.0021",
+   "heading": "Monthly: laser power into the dump",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 247.2,
+   "dur": 11.9,
+   "frames": 357,
+   "visual": "clip",
+   "gap": "Not set yet: how far the measured power may drift before the laser is suspect"
+  },
+  {
+   "id": "8.0022",
+   "heading": "Monthly: focus ladder and scanner grid",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 259.1,
+   "dur": 13.533,
+   "frames": 406,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0023",
+   "heading": "Monthly: O₂, interlocks, leaks, heater leads",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 272.633,
+   "dur": 13.2,
+   "frames": 396,
+   "visual": "list",
+   "gap": "Not written yet: the monthly checks scripted in ftctl's commissioning module"
+  },
+  {
+   "id": "8.0024",
+   "heading": "Every six months, and at a year",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 285.833,
+   "dur": 10.033,
+   "frames": 301,
+   "visual": "list",
+   "gap": "Not quoted: the certified span gas and the spare analyzer cell"
+  },
+  {
+   "id": "8.0025",
+   "heading": "The filter change: when, and why it matters",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 295.867,
+   "dur": 14.233,
+   "frames": 427,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0026",
+   "heading": "The filter change: what the procedure must settle",
+   "section": "Weekly, monthly, six-monthly",
+   "start": 310.1,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "list",
+   "gap": "Not written yet: the filter procedure, to be agreed with EHS before the first aluminum build"
+  },
+  {
+   "id": "8.0027",
+   "heading": "Spares on the shelf: the optics and the laser",
+   "section": "Spares",
+   "start": 324.4,
+   "dur": 12.067,
+   "frames": 362,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0028",
+   "heading": "Spares: switches, filters, seals, made parts",
+   "section": "Spares",
+   "start": 336.467,
+   "dur": 10.933,
+   "frames": 328,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0029",
+   "heading": "Spares: heat, feed and controls",
+   "section": "Spares",
+   "start": 347.4,
+   "dur": 14.533,
+   "frames": 436,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0030",
+   "heading": "When something fails: hardware first",
+   "section": "When something fails",
+   "start": 361.933,
+   "dur": 14.833,
+   "frames": 445,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0031",
+   "heading": "What the supervisor logs",
+   "section": "When something fails",
+   "start": 376.767,
+   "dur": 11.067,
+   "frames": 332,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0032",
+   "heading": "Today, a fault ends the build",
+   "section": "When something fails",
+   "start": 387.833,
+   "dur": 13.9,
+   "frames": 417,
+   "visual": "list",
+   "gap": "Not written yet: hold and resume in ftctl (today SAFE_STOP → STOPPED, heaters off)"
+  },
+  {
+   "id": "8.0033",
+   "heading": "Resuming a held build",
+   "section": "When something fails",
+   "start": 401.733,
+   "dur": 12.133,
+   "frames": 364,
+   "visual": "list",
+   "gap": "Not written yet: hold and resume in ftctl"
+  },
+  {
+   "id": "8.0034",
+   "heading": "The faults, ranked by days down (1 of 2)",
+   "section": "The faults, ranked",
+   "start": 413.867,
+   "dur": 12.767,
+   "frames": 383,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0035",
+   "heading": "The faults, ranked (2 of 2)",
+   "section": "The faults, ranked",
+   "start": 426.633,
+   "dur": 10.933,
+   "frames": 328,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0036",
+   "heading": "How often each one happens",
+   "section": "The faults, ranked",
+   "start": 437.567,
+   "dur": 13.467,
+   "frames": 404,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0037",
+   "heading": "The study's own chart",
+   "section": "The faults, ranked",
+   "start": 451.033,
+   "dur": 13.033,
+   "frames": 391,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0038",
+   "heading": "1 · First-year design faults",
+   "section": "1 · First-year design faults",
+   "start": 464.067,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0039",
+   "heading": "Design faults: find, fix, restart",
+   "section": "1 · First-year design faults",
+   "start": 477.633,
+   "dur": 11.967,
+   "frames": 359,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0040",
+   "heading": "Lab-built machines get redesigned",
+   "section": "1 · First-year design faults",
+   "start": 489.6,
+   "dur": 11.467,
+   "frames": 344,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0041",
+   "heading": "2 · A sooted cover slide",
+   "section": "2 · Window, cover slide and lens",
+   "start": 501.067,
+   "dur": 15.267,
+   "frames": 458,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0042",
+   "heading": "Window fouling: diagnose and fix",
+   "section": "2 · Window, cover slide and lens",
+   "start": 516.333,
+   "dur": 11.767,
+   "frames": 353,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0043",
+   "heading": "A cracked window or a damaged lens",
+   "section": "2 · Window, cover slide and lens",
+   "start": 528.1,
+   "dur": 12.3,
+   "frames": 369,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0044",
+   "heading": "Window: restart safely",
+   "section": "2 · Window, cover slide and lens",
+   "start": 540.4,
+   "dur": 11.4,
+   "frames": 342,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0045",
+   "heading": "3 · The laser loses power, or stops",
+   "section": "3 · The laser and its fiber",
+   "start": 551.8,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0046",
+   "heading": "The laser: diagnose",
+   "section": "3 · The laser and its fiber",
+   "start": 563.8,
+   "dur": 12.167,
+   "frames": 365,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0047",
+   "heading": "The laser: fix, and what it costs",
+   "section": "3 · The laser and its fiber",
+   "start": 575.967,
+   "dur": 13.733,
+   "frames": 412,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0048",
+   "heading": "Back reflection into the fiber",
+   "section": "3 · The laser and its fiber",
+   "start": 589.7,
+   "dur": 13.133,
+   "frames": 394,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0049",
+   "heading": "After a back-reflection stop",
+   "section": "3 · The laser and its fiber",
+   "start": 602.833,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "list",
+   "gap": "Open with IPG: does this unit have back-reflection protection, and at what power does it trip?"
+  },
+  {
+   "id": "8.0050",
+   "heading": "4 · The scan head and its card",
+   "section": "4 · The scan head and its card",
+   "start": 617.033,
+   "dur": 12.533,
+   "frames": 376,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0051",
+   "heading": "Scan head: diagnose and fix",
+   "section": "4 · The scan head and its card",
+   "start": 629.567,
+   "dur": 12.367,
+   "frames": 371,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0052",
+   "heading": "Scan head: restart",
+   "section": "4 · The scan head and its card",
+   "start": 641.933,
+   "dur": 8.967,
+   "frames": 269,
+   "visual": "list",
+   "gap": "Not written: the Teensy XY2-100 fallback controller named in the design"
+  },
+  {
+   "id": "8.0053",
+   "heading": "5 · Gas: O₂ climbs during a build",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 650.9,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0054",
+   "heading": "Leaks: find them with the pressure decay",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 664.467,
+   "dur": 12.1,
+   "frames": 363,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0055",
+   "heading": "O₂ sensing: two sensors, one check",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 676.567,
+   "dur": 13.533,
+   "frames": 406,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0056",
+   "heading": "Argon runs out, or the regulator fails",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 690.1,
+   "dur": 12.433,
+   "frames": 373,
+   "visual": "clip",
+   "gap": "Not in the design yet: transducers on the manifold and an automatic changeover"
+  },
+  {
+   "id": "8.0057",
+   "heading": "Gas: restart safely",
+   "section": "5 · Gas: leaks, sensors, argon",
+   "start": 702.533,
+   "dur": 12.933,
+   "frames": 388,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0058",
+   "heading": "6 · The PC, the Pi and the software",
+   "section": "6 · The PC, the Pi and the software",
+   "start": 715.467,
+   "dur": 11.933,
+   "frames": 358,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0059",
+   "heading": "Software stops: diagnose and fix",
+   "section": "6 · The PC, the Pi and the software",
+   "start": 727.4,
+   "dur": 12.7,
+   "frames": 381,
+   "visual": "image",
+   "gap": "Not done yet: PC and SD-card images, a read-only root on the Pi, a spare Pi"
+  },
+  {
+   "id": "8.0060",
+   "heading": "Software: restart",
+   "section": "6 · The PC, the Pi and the software",
+   "start": 740.1,
+   "dur": 11.033,
+   "frames": 331,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0061",
+   "heading": "7 · The filter clogs",
+   "section": "7 · The filter",
+   "start": 751.133,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "image",
+   "gap": "Not in the design yet: a pressure-drop gauge across the HEPA"
+  },
+  {
+   "id": "8.0062",
+   "heading": "The filter: fix and restart",
+   "section": "7 · The filter",
+   "start": 761.5,
+   "dur": 10.533,
+   "frames": 316,
+   "visual": "list",
+   "gap": "Not written yet: the filter procedure"
+  },
+  {
+   "id": "8.0063",
+   "heading": "8 · No trained operator free",
+   "section": "8 · People and lockouts",
+   "start": 772.033,
+   "dur": 11.367,
+   "frames": 341,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0064",
+   "heading": "A safety lockout after an incident",
+   "section": "8 · People and lockouts",
+   "start": 783.4,
+   "dur": 13.267,
+   "frames": 398,
+   "visual": "list",
+   "gap": "Not done yet: the dust hazard analysis and the incident plan"
+  },
+  {
+   "id": "8.0065",
+   "heading": "9 · The piston binds",
+   "section": "9 · The piston and its seal",
+   "start": 796.667,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0066",
+   "heading": "The piston: diagnose and fix",
+   "section": "9 · The piston and its seal",
+   "start": 810.967,
+   "dur": 15.2,
+   "frames": 456,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0067",
+   "heading": "The piston: restart",
+   "section": "9 · The piston and its seal",
+   "start": 826.167,
+   "dur": 8.667,
+   "frames": 260,
+   "visual": "list",
+   "gap": "Not written yet: the piston current logged each layer"
+  },
+  {
+   "id": "8.0068",
+   "heading": "10 · The cooling water stops",
+   "section": "10 · Chilled water",
+   "start": 834.833,
+   "dur": 14.167,
+   "frames": 425,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0069",
+   "heading": "Cooling: diagnose and fix",
+   "section": "10 · Chilled water",
+   "start": 849.0,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "image",
+   "gap": "Open with Facilities: chilled-water shutdowns, and outage notices to the operator"
+  },
+  {
+   "id": "8.0070",
+   "heading": "Cooling: restart",
+   "section": "10 · Chilled water",
+   "start": 863.133,
+   "dur": 7.6,
+   "frames": 228,
+   "visual": "list",
+   "gap": "Not written yet: the dew-point check at arming (an SHT45 on the Pi)"
+  },
+  {
+   "id": "8.0071",
+   "heading": "11 · An interlock trips mid-build",
+   "section": "11 · Interlock trips",
+   "start": 870.733,
+   "dur": 13.633,
+   "frames": 409,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0072",
+   "heading": "Interlocks: find the open contact",
+   "section": "11 · Interlock trips",
+   "start": 884.367,
+   "dur": 10.133,
+   "frames": 304,
+   "visual": "image",
+   "gap": "Not designed yet: an input per contact, so ftctl can name the open one"
+  },
+  {
+   "id": "8.0073",
+   "heading": "Interlocks: restart safely",
+   "section": "11 · Interlock trips",
+   "start": 894.5,
+   "dur": 12.2,
+   "frames": 366,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0074",
+   "heading": "12 · Short feeds and bridging",
+   "section": "12 · Powder and the feed",
+   "start": 906.7,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0075",
+   "heading": "The feed: diagnose and fix",
+   "section": "12 · Powder and the feed",
+   "start": 921.0,
+   "dur": 10.133,
+   "frames": 304,
+   "visual": "image",
+   "gap": "Not written yet: the camera capture and the spread check"
+  },
+  {
+   "id": "8.0076",
+   "heading": "Powder handling",
+   "section": "12 · Powder and the feed",
+   "start": 931.133,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0077",
+   "heading": "13 · A heater or thermocouple fails",
+   "section": "13 · Heat",
+   "start": 942.3,
+   "dur": 12.333,
+   "frames": 370,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0078",
+   "heading": "Heat: diagnose, fix, restart",
+   "section": "13 · Heat",
+   "start": 954.633,
+   "dur": 14.567,
+   "frames": 437,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0079",
+   "heading": "14 · Streaks, a crash, a damaged drive",
+   "section": "14 · The recoater and its blade",
+   "start": 969.2,
+   "dur": 14.2,
+   "frames": 426,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0080",
+   "heading": "The recoater: diagnose and fix",
+   "section": "14 · The recoater and its blade",
+   "start": 983.4,
+   "dur": 13.633,
+   "frames": 409,
+   "visual": "image",
+   "gap": "Not designed yet: the breakaway blade mount and the cover over the stage"
+  },
+  {
+   "id": "8.0081",
+   "heading": "The recoater: restart",
+   "section": "14 · The recoater and its blade",
+   "start": 997.033,
+   "dur": 8.833,
+   "frames": 265,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0082",
+   "heading": "15 · The box fan, and the room",
+   "section": "15 · The box fan and the room",
+   "start": 1005.867,
+   "dur": 12.067,
+   "frames": 362,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "8.0083",
+   "heading": "16 · The power goes out mid-build",
+   "section": "16 · Power loss mid-build",
+   "start": 1017.933,
+   "dur": 12.467,
+   "frames": 374,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0084",
+   "heading": "After a power cut",
+   "section": "16 · Power loss mid-build",
+   "start": 1030.4,
+   "dur": 12.733,
+   "frames": 382,
+   "visual": "list",
+   "gap": "Not designed for FT-1 yet: a UPS on the controls, and hold and resume"
+  },
+  {
+   "id": "8.0085",
+   "heading": "What the study could not settle",
+   "section": "What the study could not settle",
+   "start": 1043.133,
+   "dur": 12.933,
+   "frames": 388,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0086",
+   "heading": "How much the estimates matter",
+   "section": "What the study could not settle",
+   "start": 1056.067,
+   "dur": 12.533,
+   "frames": 376,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "8.0087",
+   "heading": "The biggest unknown: first-year design faults",
+   "section": "What the study could not settle",
+   "start": 1068.6,
+   "dur": 15.067,
+   "frames": 452,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "8.0088",
+   "heading": "Pieces this chapter relies on that don't exist yet",
+   "section": "What the study could not settle",
+   "start": 1083.667,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "list",
+   "gap": "Not written or designed yet: the list on the left"
+  },
+  {
+   "id": "8.0089",
+   "heading": "Where the files disagree",
+   "section": "What the study could not settle",
+   "start": 1094.833,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "8.0090",
+   "heading": "How this chapter gets better",
+   "section": "What the study could not settle",
+   "start": 1107.067,
+   "dur": 14.133,
+   "frames": 424,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

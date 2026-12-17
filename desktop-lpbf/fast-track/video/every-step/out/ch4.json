@@ -1,0 +1,1018 @@
+{
+ "chapter": 4,
+ "title": "Wiring and gas",
+ "frames": 47194,
+ "seconds": 1573.133,
+ "beats": [
+  {
+   "id": "4.0001",
+   "heading": "4 · Wiring and gas",
+   "section": "",
+   "start": 0.0,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0002",
+   "heading": "Where this stands",
+   "section": "Before starting",
+   "start": 17.767,
+   "dur": 13.567,
+   "frames": 407,
+   "visual": "list",
+   "gap": "Not reviewed yet: electrician, laser safety officer, EHS"
+  },
+  {
+   "id": "4.0003",
+   "heading": "The order of work",
+   "section": "Before starting",
+   "start": 31.333,
+   "dur": 20.033,
+   "frames": 601,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0004",
+   "heading": "Tools for this chapter",
+   "section": "Before starting",
+   "start": 51.367,
+   "dur": 11.933,
+   "frames": 358,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0005",
+   "heading": "S1 · the cabinet",
+   "section": "S1 · the cabinet",
+   "start": 63.3,
+   "dur": 6.4,
+   "frames": 192,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0006",
+   "heading": "The cabinet's stand",
+   "section": "S1 · the cabinet",
+   "start": 69.7,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "clip",
+   "gap": "Not drawn: the stand's joining hardware (brackets are an estimate)"
+  },
+  {
+   "id": "4.0007",
+   "heading": "Eleven gland holes in the bottom",
+   "section": "S1 · the cabinet",
+   "start": 86.0,
+   "dur": 15.967,
+   "frames": 479,
+   "visual": "image",
+   "gap": "Part numbers not read yet: the gland and locknut articles"
+  },
+  {
+   "id": "4.0008",
+   "heading": "Drill and tap the back panel",
+   "section": "S1 · the cabinet",
+   "start": 101.967,
+   "dur": 15.8,
+   "frames": 474,
+   "visual": "image",
+   "gap": "No hole table for the back panel: positions come from the model"
+  },
+  {
+   "id": "4.0009",
+   "heading": "Four DIN rails, A to D",
+   "section": "S1 · the cabinet",
+   "start": 117.767,
+   "dur": 16.233,
+   "frames": 487,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0010",
+   "heading": "Wiring duct and covers",
+   "section": "S1 · the cabinet",
+   "start": 134.0,
+   "dur": 12.2,
+   "frames": 366,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0011",
+   "heading": "Rail A: breakers and supplies",
+   "section": "S1 · the cabinet",
+   "start": 146.2,
+   "dur": 21.133,
+   "frames": 634,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0012",
+   "heading": "Rail B: the logic rail",
+   "section": "S1 · the cabinet",
+   "start": 167.333,
+   "dur": 17.067,
+   "frames": 512,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0013",
+   "heading": "Rails C and D: heater switching, terminals",
+   "section": "S1 · the cabinet",
+   "start": 184.4,
+   "dur": 21.6,
+   "frames": 648,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0014",
+   "heading": "Cabinet wire, by circuit",
+   "section": "S1 · the cabinet",
+   "start": 206.0,
+   "dur": 20.5,
+   "frames": 615,
+   "visual": "table",
+   "gap": "Not written yet: the cabinet's point-to-point wire list"
+  },
+  {
+   "id": "4.0015",
+   "heading": "Protective earth first",
+   "section": "S1 · the cabinet",
+   "start": 226.5,
+   "dur": 16.9,
+   "frames": 507,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0016",
+   "heading": "Mains cord and the main breaker",
+   "section": "S1 · the cabinet",
+   "start": 243.4,
+   "dur": 17.467,
+   "frames": 524,
+   "visual": "clip",
+   "gap": "Open: a 15 A outlet or a 20 A circuit (chapter 5)"
+  },
+  {
+   "id": "4.0017",
+   "heading": "Before mains power: continuity, polarity, insulation",
+   "section": "S1 · the cabinet",
+   "start": 260.867,
+   "dur": 16.867,
+   "frames": 506,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0018",
+   "heading": "Plus and minus 15 volts for the scan head",
+   "section": "S1 · the cabinet",
+   "start": 277.733,
+   "dur": 20.167,
+   "frames": 605,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0019",
+   "heading": "The head's 9-pin power plug",
+   "section": "S1 · the cabinet",
+   "start": 297.9,
+   "dur": 15.367,
+   "frames": 461,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0020",
+   "heading": "The scan head's digital cable",
+   "section": "S1 · the cabinet",
+   "start": 313.267,
+   "dur": 15.167,
+   "frames": 455,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0021",
+   "heading": "The laser control cable",
+   "section": "S1 · the cabinet",
+   "start": 328.433,
+   "dur": 15.7,
+   "frames": 471,
+   "visual": "image",
+   "gap": "Open on arrival: the 2015 laser's connectors and pins"
+  },
+  {
+   "id": "4.0022",
+   "heading": "PC, scan card and Ethernet",
+   "section": "S1 · the cabinet",
+   "start": 344.133,
+   "dur": 10.467,
+   "frames": 314,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0023",
+   "heading": "The head's hoses",
+   "section": "S1 · the cabinet",
+   "start": 354.6,
+   "dur": 13.767,
+   "frames": 413,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0024",
+   "heading": "S1 check: every cable rung out",
+   "section": "S1 · the cabinet",
+   "start": 368.367,
+   "dur": 14.3,
+   "frames": 429,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0025",
+   "heading": "S2 · the safety chain",
+   "section": "S2 · the safety chain",
+   "start": 382.667,
+   "dur": 5.067,
+   "frames": 152,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0026",
+   "heading": "Two channels, one safety relay",
+   "section": "S2 · the safety chain",
+   "start": 387.733,
+   "dur": 16.833,
+   "frames": 505,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0027",
+   "heading": "The interlock station",
+   "section": "S2 · the safety chain",
+   "start": 404.567,
+   "dur": 12.933,
+   "frames": 388,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0028",
+   "heading": "Station: three things to settle",
+   "section": "S2 · the safety chain",
+   "start": 417.5,
+   "dur": 17.133,
+   "frames": 514,
+   "visual": "list",
+   "gap": "Open: key switch contacts, the START button, the station's mounting"
+  },
+  {
+   "id": "4.0029",
+   "heading": "Station cable: twelve cores",
+   "section": "S2 · the safety chain",
+   "start": 434.633,
+   "dur": 15.633,
+   "frames": 469,
+   "visual": "image",
+   "gap": "Not written yet: the station cable's core-by-core map"
+  },
+  {
+   "id": "4.0030",
+   "heading": "Stack light on the post",
+   "section": "S2 · the safety chain",
+   "start": 450.267,
+   "dur": 16.667,
+   "frames": 500,
+   "visual": "clip",
+   "gap": "No drawing yet: the stack-light plate"
+  },
+  {
+   "id": "4.0031",
+   "heading": "Lid and beam-tube switches",
+   "section": "S2 · the safety chain",
+   "start": 466.933,
+   "dur": 17.4,
+   "frames": 522,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0032",
+   "heading": "Four 75 °C temperature switches",
+   "section": "S2 · the safety chain",
+   "start": 484.333,
+   "dur": 17.3,
+   "frames": 519,
+   "visual": "list",
+   "gap": "Not designed: the switches' mounting; no bench test written"
+  },
+  {
+   "id": "4.0033",
+   "heading": "Thermocouples on the window and tube",
+   "section": "S2 · the safety chain",
+   "start": 501.633,
+   "dur": 15.033,
+   "frames": 451,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0034",
+   "heading": "Safety relay terminals",
+   "section": "S2 · the safety chain",
+   "start": 516.667,
+   "dur": 22.433,
+   "frames": 673,
+   "visual": "table",
+   "gap": "Open on arrival: the laser's interlock pins (2015 unit)"
+  },
+  {
+   "id": "4.0035",
+   "heading": "Interlock cable to the laser",
+   "section": "S2 · the safety chain",
+   "start": 539.1,
+   "dur": 10.767,
+   "frames": 323,
+   "visual": "clip",
+   "gap": "Open on arrival: the laser's INTERLOCK connector"
+  },
+  {
+   "id": "4.0036",
+   "heading": "K3: the scan card's hardware stop",
+   "section": "S2 · the safety chain",
+   "start": 549.867,
+   "dur": 12.933,
+   "frames": 388,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0037",
+   "heading": "K4: room oxygen cuts the argon",
+   "section": "S2 · the safety chain",
+   "start": 562.8,
+   "dur": 18.1,
+   "frames": 543,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0038",
+   "heading": "Laser signals to the Pi and the lamps",
+   "section": "S2 · the safety chain",
+   "start": 580.9,
+   "dur": 16.833,
+   "frames": 505,
+   "visual": "table",
+   "gap": "No cable yet: laser status, remote key, START, serial"
+  },
+  {
+   "id": "4.0039",
+   "heading": "Every interlock: what opens it, what it cuts",
+   "section": "S2 · the safety chain",
+   "start": 597.733,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0040",
+   "heading": "What the contact model already shows",
+   "section": "S2 · the safety chain",
+   "start": 609.733,
+   "dur": 16.367,
+   "frames": 491,
+   "visual": "list",
+   "gap": "Not done: the performance level calculation"
+  },
+  {
+   "id": "4.0041",
+   "heading": "S2 hold point",
+   "section": "S2 · the safety chain",
+   "start": 626.1,
+   "dur": 17.033,
+   "frames": 511,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0042",
+   "heading": "FT-0 · heaters and the I/O node",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 643.133,
+   "dur": 7.267,
+   "frames": 218,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0043",
+   "heading": "The heater circuit",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 650.4,
+   "dur": 16.533,
+   "frames": 496,
+   "visual": "image",
+   "gap": "Open: F1 was sized for FT-0; T3's eight heaters draw 16.7 A"
+  },
+  {
+   "id": "4.0044",
+   "heading": "FT-0's heater supply on its shelf",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 666.933,
+   "dur": 16.367,
+   "frames": 491,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0045",
+   "heading": "K1, K2 and the solid state relays",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 683.3,
+   "dur": 19.767,
+   "frames": 593,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0046",
+   "heading": "On the door: controllers and the limit",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 703.067,
+   "dur": 14.6,
+   "frames": 438,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0047",
+   "heading": "Heater harness and the bed's plug",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 717.667,
+   "dur": 18.133,
+   "frames": 544,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0048",
+   "heading": "One thermocouple short at the T3 plug",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 735.8,
+   "dur": 17.1,
+   "frames": 513,
+   "visual": "list",
+   "gap": "Open: the T3 plate's limit thermocouple"
+  },
+  {
+   "id": "4.0049",
+   "heading": "Well-block leads through the back wall",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 752.9,
+   "dur": 16.7,
+   "frames": 501,
+   "visual": "clip",
+   "gap": "No hole yet: the standoff's screw in the deck plates"
+  },
+  {
+   "id": "4.0050",
+   "heading": "Check heaters and thermocouples",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 769.6,
+   "dur": 14.533,
+   "frames": 436,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0051",
+   "heading": "The Pi node",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 784.133,
+   "dur": 19.267,
+   "frames": 578,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0052",
+   "heading": "Eight Pi outputs",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 803.4,
+   "dur": 16.9,
+   "frames": 507,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0053",
+   "heading": "Ten Pi inputs",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 820.3,
+   "dur": 12.833,
+   "frames": 385,
+   "visual": "table",
+   "gap": "Check: the opto board drawn talks over RS-485; io-list wires each input to a Pi pin"
+  },
+  {
+   "id": "4.0054",
+   "heading": "Thermocouples and current loops",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 833.133,
+   "dur": 12.767,
+   "frames": 383,
+   "visual": "table",
+   "gap": "Not routed: the box-air and stage-body thermocouples"
+  },
+  {
+   "id": "4.0055",
+   "heading": "When the Pi stops",
+   "section": "FT-0 · heaters and the I/O node",
+   "start": 845.9,
+   "dur": 15.267,
+   "frames": 458,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0056",
+   "heading": "FT-0 · gas",
+   "section": "FT-0 · gas",
+   "start": 861.167,
+   "dur": 7.567,
+   "frames": 227,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0057",
+   "heading": "The gas path",
+   "section": "FT-0 · gas",
+   "start": 868.733,
+   "dur": 21.967,
+   "frames": 659,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0058",
+   "heading": "Cylinder stand and restraint",
+   "section": "FT-0 · gas",
+   "start": 890.7,
+   "dur": 16.467,
+   "frames": 494,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0059",
+   "heading": "FT-0: a flowmeter-regulator on one cylinder",
+   "section": "FT-0 · gas",
+   "start": 907.167,
+   "dur": 19.467,
+   "frames": 584,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0060",
+   "heading": "Thread sealant: pipe threads only",
+   "section": "FT-0 · gas",
+   "start": 926.633,
+   "dur": 14.7,
+   "frames": 441,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0061",
+   "heading": "The gas panel",
+   "section": "FT-0 · gas",
+   "start": 941.333,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "clip",
+   "gap": "No drawing yet: the gas panel plate and its brackets"
+  },
+  {
+   "id": "4.0062",
+   "heading": "Four valves on the panel",
+   "section": "FT-0 · gas",
+   "start": 952.333,
+   "dur": 19.567,
+   "frames": 587,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0063",
+   "heading": "Valves, tees and connectors onto the panel",
+   "section": "FT-0 · gas",
+   "start": 971.9,
+   "dur": 22.467,
+   "frames": 674,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0064",
+   "heading": "Tube, and how tight it bends",
+   "section": "FT-0 · gas",
+   "start": 994.367,
+   "dur": 11.7,
+   "frames": 351,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0065",
+   "heading": "Making up a tube fitting",
+   "section": "FT-0 · gas",
+   "start": 1006.067,
+   "dur": 16.7,
+   "frames": 501,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0066",
+   "heading": "Feed line through the left wall",
+   "section": "FT-0 · gas",
+   "start": 1022.767,
+   "dur": 11.033,
+   "frames": 331,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0067",
+   "heading": "Exhaust out of the box",
+   "section": "FT-0 · gas",
+   "start": 1033.8,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0068",
+   "heading": "Bulkhead union 1: start on the bench",
+   "section": "FT-0 · gas",
+   "start": 1044.167,
+   "dur": 17.2,
+   "frames": 516,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0069",
+   "heading": "The exhaust tee before any cable",
+   "section": "FT-0 · gas",
+   "start": 1061.367,
+   "dur": 7.9,
+   "frames": 237,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0070",
+   "heading": "Bulkhead union 2: a crowfoot at 90°",
+   "section": "FT-0 · gas",
+   "start": 1069.267,
+   "dur": 18.767,
+   "frames": 563,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0071",
+   "heading": "Check valve, nipple and HEPA",
+   "section": "FT-0 · gas",
+   "start": 1088.033,
+   "dur": 16.0,
+   "frames": 480,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0072",
+   "heading": "Where the exhaust goes",
+   "section": "FT-0 · gas",
+   "start": 1104.033,
+   "dur": 11.367,
+   "frames": 341,
+   "visual": "image",
+   "gap": "Open with Facilities: the exhaust into building exhaust (chapter 5)"
+  },
+  {
+   "id": "4.0073",
+   "heading": "Box pressure, from the flow model",
+   "section": "FT-0 · gas",
+   "start": 1115.4,
+   "dur": 21.7,
+   "frames": 651,
+   "visual": "table",
+   "gap": "Not chosen: the box relief and the flow-cap orifice"
+  },
+  {
+   "id": "4.0074",
+   "heading": "The trace oxygen sample line",
+   "section": "FT-0 · gas",
+   "start": 1137.1,
+   "dur": 20.3,
+   "frames": 609,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0075",
+   "heading": "Oxygen instruments: power and signal",
+   "section": "FT-0 · gas",
+   "start": 1157.4,
+   "dur": 18.033,
+   "frames": 541,
+   "visual": "table",
+   "gap": "Not in the cable list: the O2 instruments' power and signal"
+  },
+  {
+   "id": "4.0076",
+   "heading": "Valve coils",
+   "section": "FT-0 · gas",
+   "start": 1175.433,
+   "dur": 12.267,
+   "frames": 368,
+   "visual": "image",
+   "gap": "Not in the cable list: the four valve cables"
+  },
+  {
+   "id": "4.0077",
+   "heading": "The purge, by the numbers",
+   "section": "FT-0 · gas",
+   "start": 1187.7,
+   "dur": 17.933,
+   "frames": 538,
+   "visual": "table",
+   "gap": "Not designed: the purge diffuser and the door-top vent"
+  },
+  {
+   "id": "4.0078",
+   "heading": "The purge sequence",
+   "section": "FT-0 · gas",
+   "start": 1205.633,
+   "dur": 19.8,
+   "frames": 594,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0079",
+   "heading": "Leak checks, joint by joint",
+   "section": "FT-0 · gas",
+   "start": 1225.433,
+   "dur": 17.867,
+   "frames": 536,
+   "visual": "list",
+   "gap": "Not written yet: the box pressure-decay test"
+  },
+  {
+   "id": "4.0080",
+   "heading": "FT-0 hold point",
+   "section": "FT-0 · gas",
+   "start": 1243.3,
+   "dur": 15.533,
+   "frames": 466,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0081",
+   "heading": "FT-1 · what changes",
+   "section": "FT-1 · what changes",
+   "start": 1258.833,
+   "dur": 6.833,
+   "frames": 205,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "4.0082",
+   "heading": "Out: FT-0's heater supply and gas inlet",
+   "section": "FT-1 · what changes",
+   "start": 1265.667,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0083",
+   "heading": "In: the 600 watt heater supply",
+   "section": "FT-1 · what changes",
+   "start": 1278.833,
+   "dur": 17.4,
+   "frames": 522,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0084",
+   "heading": "Mains current at FT-1",
+   "section": "FT-1 · what changes",
+   "start": 1296.233,
+   "dur": 17.867,
+   "frames": 536,
+   "visual": "table",
+   "gap": "Open with Facilities: a 15 A outlet or a 20 A circuit (chapter 5)"
+  },
+  {
+   "id": "4.0085",
+   "heading": "Two cylinders on a header",
+   "section": "FT-1 · what changes",
+   "start": 1314.1,
+   "dur": 18.733,
+   "frames": 562,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0086",
+   "heading": "The regulator and its setting",
+   "section": "FT-1 · what changes",
+   "start": 1332.833,
+   "dur": 15.333,
+   "frames": 460,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "4.0087",
+   "heading": "Hose and the flowmeter's inlet",
+   "section": "FT-1 · what changes",
+   "start": 1348.167,
+   "dur": 13.333,
+   "frames": 400,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0088",
+   "heading": "Reading the flowmeter in Provo",
+   "section": "FT-1 · what changes",
+   "start": 1361.5,
+   "dur": 14.933,
+   "frames": 448,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0089",
+   "heading": "Move the main valve ahead of the meter",
+   "section": "FT-1 · what changes",
+   "start": 1376.433,
+   "dur": 16.167,
+   "frames": 485,
+   "visual": "list",
+   "gap": "Open: re-plumb the main valve between the regulator and the flowmeter"
+  },
+  {
+   "id": "4.0090",
+   "heading": "T3: nozzle and collector lines",
+   "section": "FT-1 · what changes",
+   "start": 1392.6,
+   "dur": 15.567,
+   "frames": 467,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0091",
+   "heading": "T3 bed's pigtail onto its plug",
+   "section": "FT-1 · what changes",
+   "start": 1408.167,
+   "dur": 11.467,
+   "frames": 344,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0092",
+   "heading": "Motion and powder wiring",
+   "section": "FT-1 · what changes",
+   "start": 1419.633,
+   "dur": 17.767,
+   "frames": 533,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0093",
+   "heading": "FT-1 hold point",
+   "section": "FT-1 · what changes",
+   "start": 1437.4,
+   "dur": 11.733,
+   "frames": 352,
+   "visual": "clip",
+   "gap": ""
+  },
+  {
+   "id": "4.0094",
+   "heading": "Monitoring: kept for FT-1, and left out",
+   "section": "FT-1 · sensors",
+   "start": 1449.133,
+   "dur": 14.867,
+   "frames": 446,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0095",
+   "heading": "Oscilloscope channels",
+   "section": "FT-1 · sensors",
+   "start": 1464.0,
+   "dur": 12.733,
+   "frames": 382,
+   "visual": "table",
+   "gap": "Not in the cable list: the scope's six signal cables"
+  },
+  {
+   "id": "4.0096",
+   "heading": "Camera and raking lights",
+   "section": "FT-1 · sensors",
+   "start": 1476.733,
+   "dur": 14.767,
+   "frames": 443,
+   "visual": "list",
+   "gap": "Not written yet: the camera capture code"
+  },
+  {
+   "id": "4.0097",
+   "heading": "Signals with no cable yet (1 of 2)",
+   "section": "Before power",
+   "start": 1491.5,
+   "dur": 17.033,
+   "frames": 511,
+   "visual": "table",
+   "gap": "Not in the cable list yet: routes, lengths, glands"
+  },
+  {
+   "id": "4.0098",
+   "heading": "Signals with no cable yet (2 of 2)",
+   "section": "Before power",
+   "start": 1508.533,
+   "dur": 15.4,
+   "frames": 462,
+   "visual": "table",
+   "gap": "Not in the cable list yet: routes, lengths, glands"
+  },
+  {
+   "id": "4.0099",
+   "heading": "The power budget",
+   "section": "Before power",
+   "start": 1523.933,
+   "dur": 15.233,
+   "frames": 457,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "4.0100",
+   "heading": "Before anything is powered",
+   "section": "Before power",
+   "start": 1539.167,
+   "dur": 17.667,
+   "frames": 530,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "4.0101",
+   "heading": "Next: chapter 5",
+   "section": "Next",
+   "start": 1556.833,
+   "dur": 16.3,
+   "frames": 489,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}

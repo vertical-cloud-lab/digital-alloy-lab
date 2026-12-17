@@ -1,0 +1,718 @@
+{
+ "chapter": 5,
+ "title": "Installation in CB 154",
+ "frames": 23720,
+ "seconds": 790.667,
+ "beats": [
+  {
+   "id": "5.0001",
+   "heading": "Installation in CB 154",
+   "section": "Opening",
+   "start": 0.0,
+   "dur": 11.933,
+   "frames": 358,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "5.0002",
+   "heading": "When these steps happen, against the build",
+   "section": "Opening",
+   "start": 11.933,
+   "dur": 11.0,
+   "frames": 330,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0003",
+   "heading": "CB 154: the lab's powder room",
+   "section": "Opening",
+   "start": 22.933,
+   "dur": 12.6,
+   "frames": 378,
+   "visual": "image",
+   "gap": "Not measured: the room's layout. The public floor plan places no equipment"
+  },
+  {
+   "id": "5.0004",
+   "heading": "Four requests go out on day 0",
+   "section": "Before it comes in",
+   "start": 35.533,
+   "dur": 11.7,
+   "frames": 351,
+   "visual": "list",
+   "gap": "Not sent yet: the LSO, EHS and Facilities requests (day0/README.md)"
+  },
+  {
+   "id": "5.0005",
+   "heading": "The LSO's request",
+   "section": "Before it comes in",
+   "start": 47.233,
+   "dur": 11.2,
+   "frames": 336,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0006",
+   "heading": "The hazard numbers the LSO will check",
+   "section": "Before it comes in",
+   "start": 58.433,
+   "dur": 12.533,
+   "frames": 376,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0007",
+   "heading": "EHS and the Fire Marshal",
+   "section": "Before it comes in",
+   "start": 70.967,
+   "dur": 12.967,
+   "frames": 389,
+   "visual": "list",
+   "gap": "Open with EHS: field evaluation, O₂ sensor height, lockout rule, cylinder restraint"
+  },
+  {
+   "id": "5.0008",
+   "heading": "Facilities: the laser's own circuit",
+   "section": "Before it comes in",
+   "start": 83.933,
+   "dur": 14.5,
+   "frames": 435,
+   "visual": "list",
+   "gap": "Open with Facilities: the laser's 208/240 V two-pole circuit (none planned in R4939)"
+  },
+  {
+   "id": "5.0009",
+   "heading": "What the renovation planned in CB 154",
+   "section": "Before it comes in",
+   "start": 98.433,
+   "dur": 14.733,
+   "frames": 442,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0010",
+   "heading": "Three ways to get the laser's circuit",
+   "section": "Before it comes in",
+   "start": 113.167,
+   "dur": 12.7,
+   "frames": 381,
+   "visual": "list",
+   "gap": "Open with Facilities: is 1PA-3,5 unused? 1PA's voltage, spare spaces, the breaker on 3,5"
+  },
+  {
+   "id": "5.0011",
+   "heading": "Chilled water: the questions that decide it",
+   "section": "Before it comes in",
+   "start": 125.867,
+   "dur": 12.367,
+   "frames": 371,
+   "visual": "list",
+   "gap": "Open with Facilities: chilled-water questions 1–7, none answered"
+  },
+  {
+   "id": "5.0012",
+   "heading": "Measure the room before ordering",
+   "section": "Before it comes in",
+   "start": 138.233,
+   "dur": 9.3,
+   "frames": 279,
+   "visual": "list",
+   "gap": "Not measured: wall, slab, grade, doorway, atomizer position (all assumed)"
+  },
+  {
+   "id": "5.0013",
+   "heading": "The gates, and when each must close",
+   "section": "Before it comes in",
+   "start": 147.533,
+   "dur": 12.033,
+   "frames": 361,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0014",
+   "heading": "What comes into the room",
+   "section": "Moving in",
+   "start": 159.567,
+   "dur": 11.467,
+   "frames": 344,
+   "visual": "table",
+   "gap": "Not planned: how the 50 kg laser is lifted onto the 36 in. bench"
+  },
+  {
+   "id": "5.0015",
+   "heading": "Where everything stands",
+   "section": "Moving in",
+   "start": 171.033,
+   "dur": 11.533,
+   "frames": 346,
+   "visual": "image",
+   "gap": "Not measured: the wall's position behind the bench"
+  },
+  {
+   "id": "5.0016",
+   "heading": "The bench: a 72 × 36 in. maple-top bench",
+   "section": "Bench and anchors",
+   "start": 182.567,
+   "dur": 11.567,
+   "frames": 347,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0017",
+   "heading": "Assemble and level the bench",
+   "section": "Bench and anchors",
+   "start": 194.133,
+   "dur": 11.2,
+   "frames": 336,
+   "visual": "list",
+   "gap": "Not in the repo: the bench's assembly sheet and torques, and a level tolerance for its top"
+  },
+  {
+   "id": "5.0018",
+   "heading": "Why the bench must be anchored",
+   "section": "Bench and anchors",
+   "start": 205.333,
+   "dur": 12.833,
+   "frames": 385,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0019",
+   "heading": "B7: four anchor clips into the slab",
+   "section": "Bench and anchors",
+   "start": 218.167,
+   "dur": 9.367,
+   "frames": 281,
+   "visual": "image",
+   "gap": "Open with EHS: confirm the anchoring. Drill size and depth are not in the repo"
+  },
+  {
+   "id": "5.0020",
+   "heading": "B7, step by step",
+   "section": "Bench and anchors",
+   "start": 227.533,
+   "dur": 9.3,
+   "frames": 279,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0021",
+   "heading": "Anchored, the bench passes",
+   "section": "Bench and anchors",
+   "start": 236.833,
+   "dur": 10.6,
+   "frames": 318,
+   "visual": "table",
+   "gap": "Not checked: whether CB 154 is at grade, and the slab's thickness"
+  },
+  {
+   "id": "5.0022",
+   "heading": "B8: threaded inserts in the maple top",
+   "section": "Bench and anchors",
+   "start": 247.433,
+   "dur": 8.9,
+   "frames": 267,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0023",
+   "heading": "The frame's fixings, as the build reaches them",
+   "section": "Held to the bench",
+   "start": 256.333,
+   "dur": 11.633,
+   "frames": 349,
+   "visual": "table",
+   "gap": "Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws"
+  },
+  {
+   "id": "5.0024",
+   "heading": "B2: front-post foot plates",
+   "section": "Held to the bench",
+   "start": 267.967,
+   "dur": 9.8,
+   "frames": 294,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0025",
+   "heading": "B3: the base rails held down",
+   "section": "Held to the bench",
+   "start": 277.767,
+   "dur": 8.533,
+   "frames": 256,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0026",
+   "heading": "B10: knee braces on the support posts",
+   "section": "Held to the bench",
+   "start": 286.3,
+   "dur": 9.733,
+   "frames": 292,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0027",
+   "heading": "B9: plates under the cabinet's stand and table",
+   "section": "Held to the bench",
+   "start": 296.033,
+   "dur": 10.733,
+   "frames": 322,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0028",
+   "heading": "The laser onto the bench",
+   "section": "Held to the bench",
+   "start": 306.767,
+   "dur": 9.533,
+   "frames": 286,
+   "visual": "image",
+   "gap": "Not planned: lifting the 50 kg laser onto the bench"
+  },
+  {
+   "id": "5.0029",
+   "heading": "B4: six chocks around the laser",
+   "section": "Held to the bench",
+   "start": 316.3,
+   "dur": 10.233,
+   "frames": 307,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0030",
+   "heading": "Stiffness on this bench: under 60 Hz",
+   "section": "Held to the bench",
+   "start": 326.533,
+   "dur": 12.233,
+   "frames": 367,
+   "visual": "image",
+   "gap": "Below the 60 Hz minimum on this bench (33.7 Hz). Decision 9's fix isn't priced"
+  },
+  {
+   "id": "5.0031",
+   "heading": "The fiber mast, as first drawn",
+   "section": "Fiber mast",
+   "start": 338.767,
+   "dur": 8.9,
+   "frames": 267,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0032",
+   "heading": "B5: the mast's base plate",
+   "section": "Fiber mast",
+   "start": 347.667,
+   "dur": 8.067,
+   "frames": 242,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0033",
+   "heading": "B5: the wall tie, the drop tie and the reel disc",
+   "section": "Fiber mast",
+   "start": 355.733,
+   "dur": 9.4,
+   "frames": 282,
+   "visual": "list",
+   "gap": "Not known: the enclosure wall's material, so the wall anchors aren't chosen"
+  },
+  {
+   "id": "5.0034",
+   "heading": "The mast's modes, fixed",
+   "section": "Fiber mast",
+   "start": 365.133,
+   "dur": 11.567,
+   "frames": 347,
+   "visual": "image",
+   "gap": "Not done: damping the reel or moving it to the wall (33.6 Hz, in the fans' band)"
+  },
+  {
+   "id": "5.0035",
+   "heading": "B6: the argon stand anchored",
+   "section": "Argon stand",
+   "start": 376.7,
+   "dur": 11.133,
+   "frames": 334,
+   "visual": "table",
+   "gap": "Open with EHS: the stand (B6), wall brackets (S22) or R4939's racks?"
+  },
+  {
+   "id": "5.0036",
+   "heading": "Building chilled water for the laser",
+   "section": "Chilled water",
+   "start": 387.833,
+   "dur": 3.0,
+   "frames": 90,
+   "visual": "title",
+   "gap": ""
+  },
+  {
+   "id": "5.0037",
+   "heading": "Why the laser needs water",
+   "section": "Chilled water",
+   "start": 390.833,
+   "dur": 11.7,
+   "frames": 351,
+   "visual": "list",
+   "gap": "Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1"
+  },
+  {
+   "id": "5.0038",
+   "heading": "Loop or chiller: the decision",
+   "section": "Chilled water",
+   "start": 402.533,
+   "dur": 15.9,
+   "frames": 477,
+   "visual": "table",
+   "gap": "Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0)"
+  },
+  {
+   "id": "5.0039",
+   "heading": "Why not the atomizer's own loop",
+   "section": "Chilled water",
+   "start": 418.433,
+   "dur": 9.9,
+   "frames": 297,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0040",
+   "heading": "The loop, end to end",
+   "section": "Chilled water",
+   "start": 428.333,
+   "dur": 10.733,
+   "frames": 322,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0041",
+   "heading": "Step 1: Facilities' tie-in",
+   "section": "Chilled water",
+   "start": 439.067,
+   "dur": 11.4,
+   "frames": 342,
+   "visual": "image",
+   "gap": "Open with Facilities: who makes the tie-in, the work order, time and cost (question 7)"
+  },
+  {
+   "id": "5.0042",
+   "heading": "Step 2: the line to the skid",
+   "section": "Chilled water",
+   "start": 450.467,
+   "dur": 13.167,
+   "frames": 395,
+   "visual": "image",
+   "gap": "Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen"
+  },
+  {
+   "id": "5.0043",
+   "heading": "Step 3: the skid on its drip tray",
+   "section": "Chilled water",
+   "start": 463.633,
+   "dur": 8.767,
+   "frames": 263,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0044",
+   "heading": "Building side 1: valve, strainer, solenoid",
+   "section": "Chilled water",
+   "start": 472.4,
+   "dur": 11.033,
+   "frames": 331,
+   "visual": "image",
+   "gap": "Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv)"
+  },
+  {
+   "id": "5.0045",
+   "heading": "Building side 2: the flow cap and control valve",
+   "section": "Chilled water",
+   "start": 483.433,
+   "dur": 11.267,
+   "frames": 338,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0046",
+   "heading": "Building side 3: exchanger, rotameter, check valve",
+   "section": "Chilled water",
+   "start": 494.7,
+   "dur": 9.7,
+   "frames": 291,
+   "visual": "image",
+   "gap": "Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter"
+  },
+  {
+   "id": "5.0047",
+   "heading": "Loop side 1: tank, level switch, pump",
+   "section": "Chilled water",
+   "start": 504.4,
+   "dur": 10.167,
+   "frames": 305,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0048",
+   "heading": "Loop side 2: bypass, relief, gauges",
+   "section": "Chilled water",
+   "start": 514.567,
+   "dur": 9.9,
+   "frames": 297,
+   "visual": "image",
+   "gap": "Not checked: the bypass valve's range (it must reach down to 30 psi)"
+  },
+  {
+   "id": "5.0049",
+   "heading": "Loop side 3: filter, sensor, controller",
+   "section": "Chilled water",
+   "start": 524.467,
+   "dur": 15.133,
+   "frames": 454,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0050",
+   "heading": "Loop side 4: the manifold and three branches",
+   "section": "Chilled water",
+   "start": 539.6,
+   "dur": 9.333,
+   "frames": 280,
+   "visual": "table",
+   "gap": "Check: the 1.0 gpm switch acts at 3.8 L/min rising; confirm it opens above 3.5 L/min falling"
+  },
+  {
+   "id": "5.0051",
+   "heading": "The trip string: water faults stop the laser",
+   "section": "Chilled water",
+   "start": 548.933,
+   "dur": 12.4,
+   "frames": 372,
+   "visual": "image",
+   "gap": "Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor"
+  },
+  {
+   "id": "5.0052",
+   "heading": "Leak check: pressure-test the skid",
+   "section": "Chilled water",
+   "start": 561.333,
+   "dur": 10.367,
+   "frames": 311,
+   "visual": "list",
+   "gap": "Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given"
+  },
+  {
+   "id": "5.0053",
+   "heading": "Fill, bleed and flush",
+   "section": "Chilled water",
+   "start": 571.7,
+   "dur": 11.667,
+   "frames": 350,
+   "visual": "image",
+   "gap": "Not designed: a bleed valve at the high points, and a vent on the closed tank"
+  },
+  {
+   "id": "5.0054",
+   "heading": "Flow check: set the three branches",
+   "section": "Chilled water",
+   "start": 583.367,
+   "dur": 12.0,
+   "frames": 360,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0055",
+   "heading": "Temperature check, and the full-load setting",
+   "section": "Chilled water",
+   "start": 595.367,
+   "dur": 10.833,
+   "frames": 325,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0056",
+   "heading": "Staying above the dew point",
+   "section": "Chilled water",
+   "start": 606.2,
+   "dur": 13.467,
+   "frames": 404,
+   "visual": "table",
+   "gap": "Not in ftctl yet: the dew-point arming check (SHT45)"
+  },
+  {
+   "id": "5.0057",
+   "heading": "Run it with the atomizer heating",
+   "section": "Chilled water",
+   "start": 619.667,
+   "dur": 9.767,
+   "frames": 293,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0058",
+   "heading": "If the building water stops",
+   "section": "Chilled water",
+   "start": 629.433,
+   "dur": 9.667,
+   "frames": 290,
+   "visual": "table",
+   "gap": "Open with Facilities: plant shutdowns, notice and winter operation (question 5)"
+  },
+  {
+   "id": "5.0059",
+   "heading": "If Facilities says no: the chiller",
+   "section": "Chilled water",
+   "start": 639.1,
+   "dur": 10.833,
+   "frames": 325,
+   "visual": "list",
+   "gap": "Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A)"
+  },
+  {
+   "id": "5.0060",
+   "heading": "The machine's circuits",
+   "section": "Power",
+   "start": 649.933,
+   "dur": 10.1,
+   "frames": 303,
+   "visual": "table",
+   "gap": "Open with Facilities: which 120 V 20 A circuit feeds B (all six NEMA 5-20s are assigned)"
+  },
+  {
+   "id": "5.0061",
+   "heading": "Circuits A and B at the bench",
+   "section": "Power",
+   "start": 660.033,
+   "dur": 12.5,
+   "frames": 375,
+   "visual": "list",
+   "gap": "Not settled: which CB 154 circuit carries B (all six 20 A circuits are assigned)"
+  },
+  {
+   "id": "5.0062",
+   "heading": "Bonding to ground",
+   "section": "Power",
+   "start": 672.533,
+   "dur": 10.033,
+   "frames": 301,
+   "visual": "list",
+   "gap": "Not identified: the building ground point for the grounding wires"
+  },
+  {
+   "id": "5.0063",
+   "heading": "Lockout",
+   "section": "Power",
+   "start": 682.567,
+   "dur": 9.967,
+   "frames": 299,
+   "visual": "image",
+   "gap": "Open with EHS: is a locked plug enough? One lock per person?"
+  },
+  {
+   "id": "5.0064",
+   "heading": "Outside the strip doors",
+   "section": "Signs and safety kit",
+   "start": 692.533,
+   "dur": 11.5,
+   "frames": 345,
+   "visual": "image",
+   "gap": "Open with the LSO: the sign's wording; a sign on CB 154's own door too?"
+  },
+  {
+   "id": "5.0065",
+   "heading": "Inside, by the doors",
+   "section": "Signs and safety kit",
+   "start": 704.033,
+   "dur": 11.167,
+   "frames": 335,
+   "visual": "image",
+   "gap": ""
+  },
+  {
+   "id": "5.0066",
+   "heading": "On the machine: labels",
+   "section": "Signs and safety kit",
+   "start": 715.2,
+   "dur": 12.067,
+   "frames": 362,
+   "visual": "list",
+   "gap": "Not chosen: the machine's laser labels (S25). Does the LSO supply them?"
+  },
+  {
+   "id": "5.0067",
+   "heading": "The room's oxygen monitor",
+   "section": "Signs and safety kit",
+   "start": 727.267,
+   "dur": 11.433,
+   "frames": 343,
+   "visual": "list",
+   "gap": "Open with EHS: the O₂ sensor's height for argon, its set point, who bump-tests it"
+  },
+  {
+   "id": "5.0068",
+   "heading": "What CB 154 may already have, and the cost",
+   "section": "Signs and safety kit",
+   "start": 738.7,
+   "dur": 15.3,
+   "frames": 459,
+   "visual": "table",
+   "gap": "Open with EHS: what CB 154 already has (S3, S4, S20–S23, S27, S28)"
+  },
+  {
+   "id": "5.0069",
+   "heading": "Ready for chapter 6: the checklist",
+   "section": "Hand-over",
+   "start": 754.0,
+   "dur": 12.333,
+   "frames": 370,
+   "visual": "list",
+   "gap": ""
+  },
+  {
+   "id": "5.0070",
+   "heading": "Still open with Facilities, EHS and the LSO",
+   "section": "Hand-over",
+   "start": 766.333,
+   "dur": 13.5,
+   "frames": 405,
+   "visual": "table",
+   "gap": ""
+  },
+  {
+   "id": "5.0071",
+   "heading": "Chapter 6 picks up from here",
+   "section": "Hand-over",
+   "start": 779.833,
+   "dur": 10.833,
+   "frames": 325,
+   "visual": "title",
+   "gap": ""
+  }
+ ]
+}
