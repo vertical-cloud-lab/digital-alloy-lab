@@ -219,6 +219,22 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
   checked.
 - Glove reach of ~600 mm is an estimate, not an anthropometric study.
 
+## 7. How to re-run
+
+```bash
+PY=/tmp/venv312/bin/python      # cadquery 2.8, trimesh, manifold3d, python-fcl, pyvista
+$PY custom-ded/cad/model.py     # 7 s, 0.75 GB peak: out/stl/*.stl, parts.json, robot_poses.json, cuded1.step
+$PY custom-ded/cad/checks.py    # 2 min 9 s, 0.79 GB peak: out/checks.json, out/checks.md
+$PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
+$PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
+xvfb-run -a $PY custom-ded/cad/render.py   # 6 s: out/render-*.png
+$PY custom-ded/cad/model.py --variant rack     # 2 s: the rack variant, out/variant-rack/
+$PY custom-ded/cad/checks.py --variant rack    # 38 s, 0.78 GB peak: out/variant-rack/checks.md
+xvfb-run -a $PY custom-ded/cad/render.py --variant rack   # out/variant-rack/render-rack.png
+```
+
+Times are on the shared 4-core GitHub runner, 2026-12-16, with `ulimit -v 3500000`.
+
 ## 8. Variant "rack": the laser in a 19-inch rack, 1,992 mm tall
 
 `model.py --variant rack` builds it and `checks.py --variant rack` checks it, writing everything to
@@ -257,19 +273,3 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
   - The frame is still 850 mm deep, so it still fails the 0.8 m module rule. The rack (600 mm wide) passes.
   - The glove ports, stand-off and robot results are the baseline's: the parts above the lower bay moved as one
     rigid body.
-
-## 7. How to re-run
-
-```bash
-PY=/tmp/venv312/bin/python      # cadquery 2.8, trimesh, manifold3d, python-fcl, pyvista
-$PY custom-ded/cad/model.py     # 7 s, 0.75 GB peak: out/stl/*.stl, parts.json, robot_poses.json, cuded1.step
-$PY custom-ded/cad/checks.py    # 2 min 9 s, 0.79 GB peak: out/checks.json, out/checks.md
-$PY custom-ded/cad/checks.py robot fit    # one or more checks again, merged into checks.json
-$PY custom-ded/cad/fidelity.py  # < 1 s: FIDELITY.md
-xvfb-run -a $PY custom-ded/cad/render.py   # 6 s: out/render-*.png
-$PY custom-ded/cad/model.py --variant rack     # 2 s: the rack variant, out/variant-rack/
-$PY custom-ded/cad/checks.py --variant rack    # 38 s, 0.78 GB peak: out/variant-rack/checks.md
-xvfb-run -a $PY custom-ded/cad/render.py --variant rack   # out/variant-rack/render-rack.png
-```
-
-Times are on the shared 4-core GitHub runner, 2026-12-16, with `ulimit -v 3500000`.
