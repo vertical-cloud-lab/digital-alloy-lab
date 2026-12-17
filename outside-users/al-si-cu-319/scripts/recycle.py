@@ -222,7 +222,7 @@ ROUTES = {
 # 0.75 h more; preparing revert depends on the route.
 RUN_H = 1.0 + 0.75
 PREP_MIN_PER_G = {"pellets": 1.5 / 12.0,   # one 12 g pellet a 1.5 min press cycle, die filled by hand
-                  "cups": 15.0 / CUP["powder_g_per_cup"],  # about 15 min of lathe work per cup
+                  "cups": 40.0 / CUP["powder_g_per_cup"],  # about 40 min per cup-and-plug set (issue 250, never timed)
                   "foil": 3.0 / 50.0,       # a 50 g vented packet
                   "solid": 0.0}
 SKULL_MIN_PER_RUN = 10.0  # cut below the dross cap, saw to <20 mm, IPA
