@@ -1,0 +1,8 @@
+rule,configurations_failing
+ARC-1,1558
+ARC-2,190
+GAS-1,10450
+LAS-1,14336
+LAS-2,20992
+ROB-1,4950
+ROB-2,5120
