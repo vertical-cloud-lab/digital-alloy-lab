@@ -5,49 +5,94 @@ These notes answer the installation, power and safety-engineering gaps that the 
 covers. Every number in them is labeled **source**, **model**, **calc** or **estimate**. Nothing here has been built,
 measured, or reviewed by an electrician, BYU's laser safety officer, EHS or Facilities.
 
+## Under the $35,000 cap
+
+FT-1's hardware has a hard $35,000 cap (issue 544's [`../budget-35k/`](../budget-35k/README.md)). This run booked what
+FT-1 can't run without and left the rest for later. The cap check
+([`../bom-full/check.py`](../bom-full/check.py)) still passes. The `now` list comes to about $35,000 ($34,968), $32
+under the cap. It was $254 under before.
+
+**Booked now** (budget-35k `adds.csv` A23–A29 and `decisions.csv`):
+
+| What | Cost | In place of | Where |
+|---|---:|---|---|
+| The chiller's hookup: one FS-150 flow switch (B0338, one of the loop's two), one ball valve as the bypass (B0345, one of ten), fittings ($75, estimate) and the first fill's distilled water | +$231 | nothing: the chiller (A06) was booked, its hookup wasn't | [`chilled-water.md`](chilled-water.md) §0 |
+| F1, an Eaton FAZ-C20-1-NA-L-SP, and its 10 AWG lead ($15, estimate) | +$44 | nothing: F1 was in no BOM row | [`power.md`](power.md) §1 |
+| Q1–Q4 on Eaton's 240 VAC FAZ-NA-L instead of the 480 VAC FAZ-NA, with Q1 at 15 A instead of 20 A | −$53 | B0353–B0355 ($199 → $146) | [`power.md`](power.md) §2 |
+| **Net** | **+$222** | | |
+
+**Waiting** (marked `later` in [`bom-rows.csv`](bom-rows.csv)'s new `phase` column, or not bought at all):
+
+| What | Cost | Until then | Where |
+|---|---:|---|---|
+| The UPS: an Eaton 5PX1500RTG2, its second cord, gland and relay cable | $1,193 | A power cut ends the build, as it does today. A cheaper unit would do (about $240). | [`ups.md`](ups.md#under-the-cap) |
+| The recoater's breakaway flap and strip brush, with spares | $103, or $148 with a force gauge (bom-rows' midpoints) | The stall-force limit is a setting, so it is done now. | [`recoater.md`](recoater.md#under-the-cap) |
+| A second safety relay for the beam tube (PL d) | $143–217 | PL c as drawn, and the daily proof test | [`safety-pl.md`](safety-pl.md) |
+| The building loop's changes: the D-spring bypass, three bleeds and a tank vent; the FS-200 only if the bought FS-150 fails its check | $177, plus $300 for the FS-200 | The chiller, with its own hookup (§0) | [`chilled-water.md`](chilled-water.md) §1–4 |
+| A 25 A F1 with two 13 A zone breakers (the first pass's design) | $87 | The 20 A F1 | [`power.md`](power.md) §1 |
+| A lift cart | about $313 | Borrow one from a BYU shop | [`laser-lift.md`](laser-lift.md#under-the-cap) |
+| The lift's foam, straps and shims | $15–30 | Lab stock | [`laser-lift.md`](laser-lift.md#under-the-cap) |
+
+The bench's stiffness fix and the reel's wall mount went to issue 544's build-modules run (Sterling, 2026-12-17), so
+nothing is booked for them here. Two things could still cost money now:
+
+- **The heater legs** (power.md §1). If the wiring run (PR 506) picks two 10 A zone breakers over 12 AWG legs from
+  PSC stock, that is $58 against the $32 left, so it needs a cut.
+- **The chiller's price.** Cloudray's listing says it is out of stock, and doesn't show freight; the budget assumes
+  $200 (budget-35k).
+
 ## The gaps and their answers
 
 | Gap (video beat) | Answer | Where |
 |---|---|---|
-| F1 was sized for FT-0; T3's eight heaters draw 16.7 A (4.0043) | F1 becomes an Eaton FAZ-C25-1-NA on 10 AWG. After it the bus splits into two 13 A zones (F1a, F1b) on 14 AWG, each through its own pole of K1 and K2. | [`power.md`](power.md) §1 |
-| The mains cord and Q1; a 15 A outlet or a 20 A circuit (4.0016, 4.0084) | Build the cabinet for a 15 A plug: FT-1 draws 14.0 A at its warm-up peak and 10.8 A held (model). Q1 goes from 20 A to 15 A (FAZ-C15-2-NA) to match the 14 AWG cord. Which CB 154 circuit carries B stays with Facilities. | [`power.md`](power.md) §2 |
-| Inrush coordination, earth leakage, available fault current (6.0015) | No breaker should trip on inrush (estimate), but power up one breaker at a time and measure. Leakage is about 2.4 mA on circuit B, or 2.85 mA with the UPS (estimate). The fault current is 2.2 kA at most (estimate) until Facilities gives the panel's data. | [`power.md`](power.md) §3–6 |
-| The ISO 13849-1 performance level of the door, lid and laser interlock chain (4.0040) | PL d against a PLr d for the door/lid, the beam tube and the E-stop; the key reaches PL d against a PLr c. PL e isn't reachable: the laser's own loops are PL d. The 75 °C bimetals reach only PL b. | [`safety-pl.md`](safety-pl.md), [`pl_calc.py`](pl_calc.py) |
-| Stiffness under 60 Hz; decision 9's fix not priced (5.0030) | The fix needs both halves: a welded steel pedestal under the bench top and a welded steel gantry frame. Together they reach 81.9 Hz (model), at about $3,500–7,000 plus 4–8 weeks (estimate). Build as drawn first and tap-test; order the fix only if the spot rings. | [`bench-stiffness.md`](bench-stiffness.md) |
-| The reel at 33.6 Hz, in the fans' band (5.0034) | Move the reel to the wall: the mast's first mode goes to 53.8 Hz, and the reel on the wall to 294 Hz (model). Costs about $20–40. | [`bench-stiffness.md`](bench-stiffness.md) §3 |
+| F1 was sized for FT-0; T3's eight heaters draw 16.7 A (4.0043) | F1 becomes an Eaton FAZ-C20-1-NA-L-SP on 10 AWG (booked). Eaton rates it at 19.6 A at the cabinet's 45 °C, so the 10–15 min warm-up uses 85 % of it; held, the bed takes 3.6 A (model). Each zone runs on 12 AWG from F1's load terminal through its own pole of K1 and K2. bom-full's 16 AWG heater legs need 12 AWG or a 10 A breaker each (PR 506's call). | [`power.md`](power.md) §1 |
+| The mains cord and Q1; a 15 A outlet or a 20 A circuit (4.0016, 4.0084) | Build the cabinet for a 15 A plug: FT-1 draws 14.0 A at its warm-up peak and 10.8 A held (model). Q1 goes from 20 A to 15 A (FAZ-C15-2-NA-L, booked) to match the 14 AWG cord. The chiller needs its own 20 A receptacle (circuit C) now. Which CB 154 circuits carry B and C stays with Facilities. | [`power.md`](power.md) §2 |
+| Inrush coordination, earth leakage, available fault current (6.0015) | No breaker should trip on inrush (estimate), but power up one breaker at a time and measure. Leakage is about 2.4 mA on circuit B, or 2.85 mA with the UPS (estimate). The fault current is 2.2 kA at most (estimate), under the breakers' 10 kA, until Facilities gives the panel's data. | [`power.md`](power.md) §3–6 |
+| The ISO 13849-1 performance level of the door, lid and laser interlock chain (4.0040) | As drawn, the lid, beam-tube and E-stop functions reach PL c and the key PL b, all under their PLr: the lid and the tube open together on every build, which leaves the simplified method no diagnostic coverage. Three changes bring all four to PL d: the tube on its own safety relay ($143–217, not booked), separate cables for the two channels, and a key with direct-opening NC contacts. The PLr may be e, since the lid is open 6–19 % of the day (estimate), and PL e is out of reach while the laser's loops are PL d. The LSO decides. | [`safety-pl.md`](safety-pl.md), [`pl_calc.py`](pl_calc.py) |
+| Stiffness under 60 Hz; decision 9's fix not priced (5.0030) | Handed to issue 544's build-modules run (Sterling, 2026-12-17). The earlier run's model and prices stay as input for it: the welded pedestal and the welded gantry frame together reach 81.9 Hz (model), at about $3,500–7,000 (estimate). | [`bench-stiffness.md`](bench-stiffness.md) |
+| The reel at 33.6 Hz, in the fans' band (5.0034) | Handed to issue 544's run, as above. In the earlier run's model, the reel on the wall reaches 294 Hz and the mast without it 53.8 Hz. | [`bench-stiffness.md`](bench-stiffness.md) §3 |
 | The bench's assembly sheet, torques and level tolerance (5.0017) | The assembly order, a torque for each joint, and a level tolerance for the top: 1 mm/m, the corners within 1.5 mm of one plane, flat within 0.5 mm under the machine (estimate). | [`bench-assembly.md`](bench-assembly.md) |
 | B7's anchors: drill size and depth (5.0019) | Titen HD 3/8 × 3 in.: a 3/8 in. bit, a hole at least 2-3/4 in. deep, 2-1/2 in. embedment, 50 ft-lb at most (Simpson). For EHS to confirm, with the slab. | [`bench-assembly.md`](bench-assembly.md) §3 |
-| Lifting the 50 kg laser onto the 36 in. bench (5.0014, 5.0028) | Use a double-scissor lift cart that rises past 36 in. (about $313, or borrowed), with three people. Don't do a two-person carry: its lifting index is 1.8 (calc). | [`laser-lift.md`](laser-lift.md) |
-| The bypass valve's range (5.0048) | The 10820 as listed reads as Procon's A spring (151–250 psi). Order the D spring (30–59 psi). | [`chilled-water.md`](chilled-water.md) §1 |
-| Does the 1.0 gpm switch open above 3.5 L/min falling? (5.0050) | No: it may open anywhere from 2.6 to 4.35 L/min. With a water-cooled laser, use an adjustable FS-200 set in place at 3.8 L/min, with the branch at 5.5 L/min. | [`chilled-water.md`](chilled-water.md) §2 |
-| A bleed at the high points and a vent on the tank (5.0053) | Three bleeds (the head's return, the laser block's, the HX outlet) and a screened breather on the tank, $70–110 (estimate). | [`chilled-water.md`](chilled-water.md) §3 |
-| The breakaway blade mount and the cover over the stage (8.0080) | A magnet-held cord flap that releases at 6 N, 3.5 times what the dosing vibrator puts on it, and resets itself. A strip brush over the stage shield's slot. A 10 N stall-force limit on the stage. | [`recoater.md`](recoater.md), [`recoater_calc.py`](recoater_calc.py) |
-| A UPS on the controls, and what it holds up (8.0084) | An Eaton 5PX1500RTG2. It holds about 232 W for 41 min (derated) against the 12 min ftctl needs. It carries the PC, the Pi, the 24 V control and Zaber supplies; not the laser, the heaters or the pump. | [`ups.md`](ups.md), [`ups_calc.py`](ups_calc.py) |
+| Lifting the 50 kg laser onto the 36 in. bench (5.0014, 5.0028) | Borrow a double-scissor lift cart that rises past 36 in., and use three people. Buying one (about $313) waits for a later budget. Don't do a two-person carry: its lifting index is 1.8 (calc). | [`laser-lift.md`](laser-lift.md) |
+| The chiller's hookup, now that the budget picks the chiller over the loop (5.0038) | A ball valve bypassing the chiller, set for 2.5 bar on its gauge: without it the pump would put the laser near 3.9 bar, over IPG's 3.5 bar (model). One FS-150 on the laser branch, in series on WATER_OK with the head's switch and the chiller's alarm. The head's 6 mm tube kept to 2 m. An 8-step commissioning. Booked: $231. | [`chilled-water.md`](chilled-water.md) §0, [`chiller_calc.py`](chiller_calc.py) |
+| The bypass valve's range (5.0048) | Later, with the building loop. The 10820 as listed reads as Procon's A spring (151–250 psi). Order the D spring (30–59 psi). | [`chilled-water.md`](chilled-water.md) §1 |
+| Does the 1.0 gpm switch open above 3.5 L/min falling? (5.0050) | No: it may open anywhere from 2.6 to 4.35 L/min. On the chiller, commissioning finds where the bought one opens (§0.3). On the loop, later, use an adjustable FS-200 set in place at 3.8 L/min. | [`chilled-water.md`](chilled-water.md) §0, §2 |
+| A bleed at the high points and a vent on the tank (5.0053) | Later, with the loop: three bleeds and a screened breather on the tank, $70–110 (estimate). On the chiller, the air leaves through its own tank. | [`chilled-water.md`](chilled-water.md) §0, §3 |
+| The breakaway blade mount and the cover over the stage (8.0080) | Now: a 10 N stall-force limit on the stage, a setting. Later: a magnet-held cord flap that releases at 6 N, 3.5 times what the dosing vibrator puts on it, and resets itself; and a strip brush over the stage shield's slot. | [`recoater.md`](recoater.md), [`recoater_calc.py`](recoater_calc.py) |
+| A UPS on the controls, and what it holds up (8.0084) | Later. An Eaton 5PX1500RTG2 holds about 230 W for 41 min (derated) against the 12 min ftctl needs. It carries the PC, the Pi, and the 24 V control and Zaber supplies; not the laser, the heaters or the chiller. | [`ups.md`](ups.md), [`ups_calc.py`](ups_calc.py) |
 
 ## What changed outside this folder
 
-- **Parts.** [`bom-rows.csv`](bom-rows.csv) holds 29 rows in PR 473's `bom-full/lines/` format, for that PR to take
-  in: F1, F1a, F1b, the Q1 swap, the UPS, the loop's changes, the recoater's flap and brush, and the lift. Decision 9's
-  fix is in there too, at zero quantity. The loop's rows are also in
-  [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv): W5 changed, and W22b, W37 and W38 added.
-- **Diagrams.** The ladder's heater rungs and the power single-line
-  ([`../control/diagrams/`](../control/diagrams/)) show F1's zones, circuit B from `power-budget.csv`, and the loads
-  on the UPS.
-- **The modal model.** [`../analysis/fea/ft_fixture.py`](../analysis/fea/ft_fixture.py) and
-  [`ft_mast.py`](../analysis/fea/ft_mast.py) gained the pedestal, the welded frame and the reel-on-the-wall cases.
-  Results are in [`../analysis/out/fea/fixturing.md`](../analysis/out/fea/fixturing.md).
+- **The budget** ([`../budget-35k/`](../budget-35k/README.md)). Seven added lines (A23–A29) and five decisions (B0338
+  and B0345 bought one each now, B0353–B0355 replaced), and the totals in its README, `bom-full/README.md` and the
+  fast-track README. `budget.py --mark` rewrote the phase of those five rows in [`../parts.csv`](../parts.csv) and
+  [`../bom-full/bom-full.csv`](../bom-full/bom-full.csv).
+- **Parts.** [`bom-rows.csv`](bom-rows.csv) holds 32 rows in PR 473's `bom-full/lines/` format, now with `phase` and
+  `phase_note` columns: `now` for the rows booked above, `later`, `option`, `lab stock`, or `issue 544`. The building
+  loop's rows are also in [`../cooling/parts-loop.csv`](../cooling/parts-loop.csv): W5 changed, and W22b, W37 and W38
+  added.
+- **Diagrams.** The ladder's heater rungs and the power single-line ([`../control/diagrams/`](../control/diagrams/))
+  show the 20 A F1 with a contactor pole for each zone, the chiller on circuit C now, and circuit F, the loop's pump
+  and the UPS as later.
+- **The modal model.** The earlier run added the pedestal, the welded frame and the reel-on-the-wall cases to
+  [`../analysis/fea/ft_fixture.py`](../analysis/fea/ft_fixture.py) and [`ft_mast.py`](../analysis/fea/ft_mast.py),
+  with results in [`../analysis/out/fea/fixturing.md`](../analysis/out/fea/fixturing.md). Issue 544's run may keep
+  them or drop them.
 
 ## Still open, and with whom
 
-- **Facilities:** which CB 154 circuit carries B, and whether its receptacle is GFCI-protected; the panel's fault
-  current.
+- **Facilities:** which CB 154 circuits carry B and the chiller's C, and whether their receptacles are GFCI-protected;
+  the panel's fault current.
 - **EHS, and whoever measures CB 154:** the slab (thickness, grade, post-tensioning, what's buried at the anchor
-  points); the wall behind the bench (B5's tie and the reel); where the cooling skid goes.
+  points); the wall behind the bench; where the chiller goes.
+- **The LSO and EHS:** the PLr (d or e); whether the daily proof test is accepted until the second relay is bought;
+  ISO 11553-1, which we haven't read. Time the lid's open hours in the first builds.
 - **IPG, or the laser on arrival:** its PL d and PFHd for the 2015 unit; its mass and crate; its inrush, leakage and
   restart behavior.
 - **An electrician:** a review of the cabinet's power side before first power.
-- **Other runs:** the cabinet's CAD and wire list (the second cord, F1's zones) are PR 506's. The recoater's CAD is the
-  next CAD pass's. ftctl's flow relay and UPS input are PR 510's.
+- **Other runs:** the cabinet's CAD and wire list (the second cord, the zone wiring, the heater legs' gauge) are PR
+  506's. The recoater's CAD is the next CAD pass's. ftctl's UPS input is PR 510's. The bench's stiffness is issue
+  544's.
 
 ## Scripts
 
@@ -57,4 +102,5 @@ measured, or reviewed by an electrician, BYU's laser safety officer, EHS or Faci
 | [`pl_calc.py`](pl_calc.py) | [`out/pl.json`](out/pl.json) |
 | [`ups_calc.py`](ups_calc.py) | [`out/ups.json`](out/ups.json) |
 | [`recoater_calc.py`](recoater_calc.py) | [`out/recoater.json`](out/recoater.json), [`out/recoater-sketch.png`](out/recoater-sketch.png) |
+| [`chiller_calc.py`](chiller_calc.py) | [`out/chiller.json`](out/chiller.json) |
 | `../analysis/fea/ft_fixture.py`, `ft_mast.py` | `../analysis/out/fea/struct-fixture.json`, `struct-mast.json`, `fixturing.md` |
