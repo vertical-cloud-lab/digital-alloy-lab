@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 01:31",
+ "utc": "2026-12-17 02:20",
  "standoff": {
   "rows": [
    {
@@ -2725,7 +2725,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 25.1
+  "seconds": 25.0
  },
  "seconds": 65.9
 }
