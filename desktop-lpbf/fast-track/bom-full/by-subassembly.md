@@ -669,40 +669,40 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Raw stock for made parts
 
-34 lines, $1,249 in FT-1.
+34 lines, $1,257 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
-| F1 | raw stock | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | Speedy Metals | pc-4469 | 11 in | 4 | 5 | $6.71 | CAD | B0564 |
-| B4 | raw stock | 6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm) | Speedy Metals | p-2181 | 1 each | 1 | 1 | $4.19 | estimate | B0539 |
-| B4 C6b | raw stock | 6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer) | Speedy Metals | p-2198 | 1 each | 1 | 1 | $16.65 | estimate | B0542 |
+| F1 | raw stock | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length | Speedy Metals | pc-4469 | 11 in | 4 | 5 | $6.71 | CAD | B0565 |
+| B4 | raw stock | 6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm) | Speedy Metals | p-2181 (12 in.) | 1 each | 1 | 1 | $4.19 | estimate | B0539 |
+| B4 C6b | raw stock | 6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer) | Speedy Metals | p-2198 (24 in.) | 1 each | 1 | 1 | $24.98 | estimate | B0543 |
 | F1 | raw stock | 6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length | Speedy Metals | p-2189 | 6 in | 6 | 6 | $3.12 | CAD | B0541 |
-| F1 | raw stock | 6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length | Speedy Metals | p-4440 | 0 in | 0 | 2 | $0.00 | CAD | B0562 |
-| F1 | raw stock | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length | Speedy Metals | p-4630 | 5 in | 5 | 0 | $22.45 | CAD | B0563 |
+| F1 | raw stock | 6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length | Speedy Metals | p-4440 | 0 in | 0 | 2 | $0.00 | CAD | B0563 |
+| F1 | raw stock | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length | Speedy Metals | p-4630 | 5 in | 5 | 0 | $22.45 | CAD | B0564 |
 | G10 | raw stock | 6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base | Speedy Metals |  | 1 each | 1 | 1 | $75.00 | estimate | B0538 |
 | F1 | raw stock | 6061-T651 aluminum sheet (oversized plate), 1/2 in. thick (0 to +0.027 in.) x 12 x 24 in., hot rolled | McMaster-Carr | 89155K135 | 3 each | 3 | 2 | $446 | CAD | B0535 |
 | F1 | raw stock | 6061-T651 aluminum sheet (oversized plate), 3/4 in. thick x 12 x 24 in., hot rolled | McMaster-Carr | 89155K155 | 0 each | 0 | 1 | $0.00 | CAD | B0536 |
-| G10 | raw stock | 6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet | Speedy Metals | p-2198 | 1 each | 1 | 1 | $16.65 | estimate | B0542 |
-| G10 | raw stock | 6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand | Speedy Metals | p-2186 | 1 each | 1 | 1 | $13.04 | estimate | B0540 |
-| G10 | raw stock | 6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks | Speedy Metals | p-2275 | 1 each | 1 | 1 | $9.84 | estimate | B0545 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length | Speedy Metals | p-2343 | 8 in | 0 | 3 | $26.16 | CAD | B0550 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length | Speedy Metals | p-2320 | 6 in | 6 | 4 | $49.02 | CAD | B0548 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length | Speedy Metals | p-2335 | 6 in | 6 | 6 | $62.88 | CAD | B0549 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length | Speedy Metals | p-2254 | 13 in | 11 | 4 | $21.19 | CAD | B0543 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length | Speedy Metals | p-2366 | 10 in | 4 | 4 | $87.10 | CAD | B0551 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length | Speedy Metals | p-2299 | 6 in | 6 | 6 | $6.12 | CAD | B0547 |
-| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length | Speedy Metals | p-2272 | 22 in | 13 | 12 | $53.90 | CAD | B0544 |
-| F1t | raw stock | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | Speedy Metals | p-2290 | 7 in | 0 | 0 | $6.16 | CAD | B0546 |
-| F1t | raw stock | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | Speedy Metals | p-2445 | 6 in | 0 | 0 | $4.80 | CAD | B0552 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | Speedy Metals | p-2453 | 8 in | 8 | 8 | $18.88 | CAD | B0553 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 3 in | 3 | 3 | $9.24 | CAD | B0554 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | Speedy Metals | p-2467 | 7 in | 5 | 5 | $33.67 | CAD | B0555 |
-| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 0 in | 0 | 4 | $0.00 | CAD | B0556 |
-| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | Speedy Metals | p-2501 | 13 in | 0 | 6 | $36.79 | CAD | B0557 |
-| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | Speedy Metals | p-2505 | 3 in | 3 | 3 | $17.34 | CAD | B0558 |
-| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | Speedy Metals | p-2507 | 2 in | 2 | 2 | $22.70 | CAD | B0559 |
-| B5 | raw stock | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide) | Speedy Metals | p-3947 | 1 each | 1 | 1 | $9.57 | estimate | B0560 |
-| B7 | raw stock | A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide) | Speedy Metals | p-3961 | 1 each | 1 | 1 | $21.60 | estimate | B0561 |
+| G10 | raw stock | 6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet | Speedy Metals | p-2198 (12 in.) | 1 each | 1 | 1 | $16.65 | estimate | B0542 |
+| G10 | raw stock | 6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand | Speedy Metals | p-2186 (24 in.) | 1 each | 1 | 1 | $13.04 | estimate | B0540 |
+| G10 | raw stock | 6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks | Speedy Metals | p-2275 (12 in.) | 1 each | 1 | 1 | $9.84 | estimate | B0546 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length | Speedy Metals | p-2343 | 8 in | 0 | 3 | $26.16 | CAD | B0551 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length | Speedy Metals | p-2320 | 6 in | 6 | 4 | $49.02 | CAD | B0549 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length | Speedy Metals | p-2335 | 6 in | 6 | 6 | $62.88 | CAD | B0550 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length | Speedy Metals | p-2254 | 13 in | 11 | 4 | $21.19 | CAD | B0544 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length | Speedy Metals | p-2366 | 10 in | 4 | 4 | $87.10 | CAD | B0552 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length | Speedy Metals | p-2299 | 6 in | 6 | 6 | $6.12 | CAD | B0548 |
+| F1 | raw stock | 6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length | Speedy Metals | p-2272 | 22 in | 13 | 12 | $53.90 | CAD | B0545 |
+| F1t | raw stock | 6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length | Speedy Metals | p-2290 | 7 in | 0 | 0 | $6.16 | CAD | B0547 |
+| F1t | raw stock | 6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length | Speedy Metals | p-2445 | 6 in | 0 | 0 | $4.80 | CAD | B0553 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length | Speedy Metals | p-2453 | 8 in | 8 | 8 | $18.88 | CAD | B0554 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length | Speedy Metals | p-2464 | 3 in | 3 | 3 | $9.24 | CAD | B0555 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length | Speedy Metals | p-2467 | 7 in | 5 | 5 | $33.67 | CAD | B0556 |
+| F1 | raw stock | 6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length | Speedy Metals | p-2472 | 0 in | 0 | 4 | $0.00 | CAD | B0557 |
+| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length | Speedy Metals | p-2501 | 13 in | 0 | 6 | $36.79 | CAD | B0558 |
+| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length | Speedy Metals | p-2505 | 3 in | 3 | 3 | $17.34 | CAD | B0559 |
+| F1 | raw stock | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length | Speedy Metals | p-2507 | 2 in | 2 | 2 | $22.70 | CAD | B0560 |
+| B5 | raw stock | A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide) | Speedy Metals | p-3947 (12 in.) | 1 each | 1 | 1 | $9.57 | estimate | B0561 |
+| B7 | raw stock | A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide) | Speedy Metals | p-3961 (12 in.) | 1 each | 1 | 1 | $21.60 | estimate | B0562 |
 | none | raw stock | Bambu Lab PC filament, 1.75 mm, 1 kg with spool | Bambu Lab |  | 1 each | 1 | 1 | $39.99 | estimate | B0532 |
 | F1t | raw stock | PEEK sheet, unfilled (virgin), extruded, 2 x 150 x 150 mm | BeePlastic |  | 1 each | 0 | 0 | $50.87 | CAD | B0533 |
 | F1t | raw stock | Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in. | Motion | 11743702 | 1 each | 0 | 0 | $15.40 | CAD | B0537 |
@@ -714,11 +714,11 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
-| F2a | service | BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h | BYU shop |  | 0 job | 1 | 0 | $0.00 | estimate | B0567 |
-| F2b | service | BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h | BYU shop |  | 1 job | 0 | 0 | $8,017 | estimate | B0568 |
-| F2d | service | BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h | BYU shop |  | 1 job | 0 | 0 | $4,362 | estimate | B0569 |
-| F2c | service | BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h | BYU shop |  | 0 job | 0 | 1 | $0.00 | estimate | B0570 |
-| F1e | service | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | (not chosen) |  | 1 job | 0 | 0 | $800 | estimate | B0566 |
+| F2a | service | BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h | BYU shop |  | 0 job | 1 | 0 | $0.00 | estimate | B0568 |
+| F2b | service | BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h | BYU shop |  | 1 job | 0 | 0 | $8,017 | estimate | B0569 |
+| F2d | service | BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h | BYU shop |  | 1 job | 0 | 0 | $4,362 | estimate | B0570 |
+| F2c | service | BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h | BYU shop |  | 0 job | 0 | 1 | $0.00 | estimate | B0571 |
+| F1e | service | Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims | (not chosen) |  | 1 job | 0 | 0 | $800 | estimate | B0567 |
 
 ## Build consumables
 
@@ -726,11 +726,11 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
-| none | consumable | Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot | MSC Industrial Supply | 00270207 | 1 each | 1 | 1 | $48.32 | estimate | B0572 |
-| none | consumable | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | MSC Industrial Supply | 00262352 | 1 each | 1 | 1 | $14.30 | estimate | B0571 |
-| none | consumable | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | MSC Industrial Supply | 92513779 | 1 bottle | 1 | 1 | $11.58 | estimate | B0576 |
-| none | consumable | Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets) | Thorlabs | MC-5 | 1 each | 1 | 1 | $12.48 | estimate | B0577 |
-| none | consumable | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | MSC Industrial Supply | 13606645 | 1 box | 1 | 1 | $25.56 | estimate | B0573 |
-| none | consumable | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | MSC Industrial Supply | 68739192 | 1 roll | 1 | 1 | $137 | estimate | B0575 |
-| none | consumable | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | MSC Industrial Supply | 43243005 | 1 each | 1 | 1 | $21.28 | estimate | B0574 |
+| none | consumable | Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot | MSC Industrial Supply | 00270207 | 1 each | 1 | 1 | $48.32 | estimate | B0573 |
+| none | consumable | Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle | MSC Industrial Supply | 00262352 | 1 each | 1 | 1 | $14.30 | estimate | B0572 |
+| none | consumable | Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves | MSC Industrial Supply | 92513779 | 1 bottle | 1 | 1 | $11.58 | estimate | B0577 |
+| none | consumable | Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets) | Thorlabs | MC-5 | 1 each | 1 | 1 | $12.48 | estimate | B0578 |
+| none | consumable | Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each) | MSC Industrial Supply | 13606645 | 1 box | 1 | 1 | $25.56 | estimate | B0574 |
+| none | consumable | Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil | MSC Industrial Supply | 68739192 | 1 roll | 1 | 1 | $137 | estimate | B0576 |
+| none | consumable | Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle | MSC Industrial Supply | 43243005 | 1 each | 1 | 1 | $21.28 | estimate | B0575 |
 

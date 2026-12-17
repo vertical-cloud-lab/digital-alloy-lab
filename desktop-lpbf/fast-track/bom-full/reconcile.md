@@ -22,7 +22,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | C4 | K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor) | 2.0 | $33.22-$33.22 | $200 | $200 | $167 | 2 | 2 |
 | C5 | Power supplies: Zaber PS14S-48V37 (48 V 3.75 A, one for both stages), a 24 V 10 A DIN control supply and a 24 to 12 V DI | 1.0 | $212-$356 | $252 | $252 | -$32.26 | 3 | 3 |
 | C6 | Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe | 1.0 | $1,000-$1,500 | $2,432 | $2,432 | $1,182 | 47 | 21 |
-| C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $178 | $169 | -$72.25 | 9 | 5 |
+| C6b | Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bo | 1.0 | $0.00-$500 | $182 | $169 | -$68.09 | 9 | 5 |
 | C7 | Thermocouple extensions: a type K miniature in-line socket on each MON6 patch's IM-K-M plug, and type K extension cable  | 1.0 | $45.00-$90.00 | $53.04 | $53.04 | -$14.46 | 2 | 2 |
 | M1c | Recoater stage: 101.6 mm, integrated controller, 104 mm/s, 25 N | 0.0 | - | $0.00 | $0.00 | $0.00 | 1 | 1 |
 | M1d | Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N | 1.0 | $3,004-$3,004 | $3,018 | $3,018 | $14.30 | 2 | 2 |
@@ -73,7 +73,7 @@ Every parts.csv row with a quantity, matched to the BOM lines whose `parts_csv_i
 | B1 | Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted legs adjustable 30 to 42 in. in 2 i | 1.0 | $769-$769 | $769 | $769 | $0.00 | 1 | 1 |
 | B2 | Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tapped), 8 x M8 | 1.0 | $110-$180 | $102 | $102 | -$43.02 | 9 | 9 |
 | B3 | Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washers, into 6 x 80/20 13117 T-nuts in the bas | 1.0 | $15.00-$30.00 | $17.66 | $17.66 | -$4.84 | 3 | 3 |
-| B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x  | 1.0 | $40.00-$80.00 | $15.47 | $2.96 | -$44.53 | 4 | 2 |
+| B4 | Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x  | 1.0 | $40.00-$80.00 | $19.64 | $2.96 | -$40.36 | 4 | 2 |
 | B5 | Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x  | 1.0 | $150-$230 | $217 | $207 | $26.68 | 19 | 16 |
 | B6 | Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base hole | 1.0 | $100-$140 | $99.92 | $99.92 | -$20.08 | 4 | 3 |
 | B7 | Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot) | 1.0 | $90.00-$140 | $65.66 | $44.06 | -$49.34 | 6 | 4 |

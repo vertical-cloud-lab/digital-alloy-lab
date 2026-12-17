@@ -568,51 +568,51 @@ Lab safety equipment,S19,B0529,tool,"Non-sparking dustpan, aluminum bronze, Ampc
 Lab safety equipment,S18,B0527,tool,"Non-sparking scoop, 3 x 8 in., aluminum bronze, Ampco S-43",PartsSource,S-43,each,1.0,1.0,1.0,262.22,262.22,estimate,
 Lab safety equipment,S18,B0528,tool,"Non-sparking stiff spatula, aluminum bronze, Ampco S-91",PartsSource,S-91,each,1.0,1.0,1.0,125.13,125.13,estimate,
 Lab safety equipment,S19,B0530,tool,"Wooden counter brush, 8 in., extra-fine horsehair",Uline,H-2509,each,2.0,2.0,2.0,17.0,34.0,estimate,
-Raw stock for made parts,F1,B0564,raw stock,"304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length",Speedy Metals,pc-4469,in,4.0,11.0,5.0,0.61,6.71,CAD,shop
-Raw stock for made parts,B4,B0539,raw stock,"6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm)",Speedy Metals,p-2181,each,1.0,1.0,1.0,4.19,4.19,estimate,shop
-Raw stock for made parts,B4 C6b,B0542,raw stock,"6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer)",Speedy Metals,p-2198,each,1.0,1.0,1.0,16.65,16.65,estimate,shop
+Raw stock for made parts,F1,B0565,raw stock,"304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut to length",Speedy Metals,pc-4469,in,4.0,11.0,5.0,0.61,6.71,CAD,shop
+Raw stock for made parts,B4,B0539,raw stock,"6061-T6 aluminum equal angle 1 x 1 x 1/8 in., 1 ft length (2 chocks of 80 mm)",Speedy Metals,p-2181 (12 in.),each,1.0,1.0,1.0,4.19,4.19,estimate,shop
+Raw stock for made parts,B4 C6b,B0543,raw stock,"6061-T6 aluminum equal angle 2 x 2 x 1/4 in., 2 ft length (4 chocks of 80 mm and C6b's 30 mm spacer)",Speedy Metals,p-2198 (24 in.),each,1.0,1.0,1.0,24.98,24.98,estimate,shop
 Raw stock for made parts,F1,B0541,raw stock,"6061-T6 aluminum equal angle, extruded, 1-1/2 x 1-1/2 x 3/16 in., cut to length",Speedy Metals,p-2189,in,6.0,6.0,6.0,0.52,3.12,CAD,shop
-Raw stock for made parts,F1,B0562,raw stock,"6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length",Speedy Metals,p-4440,in,0.0,0.0,2.0,0.63,0.0,CAD,shop
-Raw stock for made parts,F1,B0563,raw stock,"6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length",Speedy Metals,p-4630,in,5.0,5.0,0.0,4.49,22.45,CAD,shop
+Raw stock for made parts,F1,B0563,raw stock,"6061-T6 aluminum pipe, 2 in. Sch 40 (2.375 in. OD x 2.067 in. ID), cut to length",Speedy Metals,p-4440,in,0.0,0.0,2.0,0.63,0.0,CAD,shop
+Raw stock for made parts,F1,B0564,raw stock,"6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length",Speedy Metals,p-4630,in,5.0,5.0,0.0,4.49,22.45,CAD,shop
 Raw stock for made parts,G10,B0538,raw stock,"6061-T651 aluminum plate, 1/4 in. x 20 x 20 in.: the gas panel plate (380 x 460), the OX-6 stand's two pieces and the HEPA cradle's base",Speedy Metals,,each,1.0,1.0,1.0,75.0,75.0,estimate,shop
 Raw stock for made parts,F1,B0535,raw stock,"6061-T651 aluminum sheet (oversized plate), 1/2 in. thick (0 to +0.027 in.) x 12 x 24 in., hot rolled",McMaster-Carr,89155K135,each,3.0,3.0,2.0,148.74,446.22,CAD,shop
 Raw stock for made parts,F1,B0536,raw stock,"6061-T651 aluminum sheet (oversized plate), 3/4 in. thick x 12 x 24 in., hot rolled",McMaster-Carr,89155K155,each,0.0,0.0,1.0,211.96,0.0,CAD,shop
-Raw stock for made parts,G10,B0542,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet",Speedy Metals,p-2198,each,1.0,1.0,1.0,16.65,16.65,estimate,shop
-Raw stock for made parts,G10,B0540,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand",Speedy Metals,p-2186,each,1.0,1.0,1.0,13.04,13.04,estimate,shop
-Raw stock for made parts,G10,B0545,raw stock,"6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks",Speedy Metals,p-2275,each,1.0,1.0,1.0,9.84,9.84,estimate,shop
-Raw stock for made parts,F1,B0550,raw stock,"6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length",Speedy Metals,p-2343,in,0.0,8.0,3.0,3.27,26.16,CAD,shop
-Raw stock for made parts,F1,B0548,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length",Speedy Metals,p-2320,in,6.0,6.0,4.0,8.17,49.02,CAD,shop
-Raw stock for made parts,F1,B0549,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length",Speedy Metals,p-2335,in,6.0,6.0,6.0,10.48,62.88,CAD,shop
-Raw stock for made parts,F1,B0543,raw stock,"6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length",Speedy Metals,p-2254,in,11.0,13.0,4.0,1.63,21.19,CAD,shop
-Raw stock for made parts,F1,B0551,raw stock,"6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length",Speedy Metals,p-2366,in,4.0,10.0,4.0,8.71,87.1,CAD,shop
-Raw stock for made parts,F1,B0547,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length",Speedy Metals,p-2299,in,6.0,6.0,6.0,1.02,6.12,CAD,shop
-Raw stock for made parts,F1,B0544,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length",Speedy Metals,p-2272,in,13.0,22.0,12.0,2.45,53.9,CAD,shop
-Raw stock for made parts,F1t,B0546,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Speedy Metals,p-2290,in,0.0,7.0,0.0,0.88,6.16,CAD,shop
-Raw stock for made parts,F1t,B0552,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Speedy Metals,p-2445,in,0.0,6.0,0.0,0.8,4.8,CAD,shop
-Raw stock for made parts,F1,B0553,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Speedy Metals,p-2453,in,8.0,8.0,8.0,2.36,18.88,CAD,shop
-Raw stock for made parts,F1,B0554,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Speedy Metals,p-2464,in,3.0,3.0,3.0,3.08,9.24,CAD,shop
-Raw stock for made parts,F1,B0555,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Speedy Metals,p-2467,in,5.0,7.0,5.0,4.81,33.67,CAD,shop
-Raw stock for made parts,F1,B0556,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Speedy Metals,p-2472,in,0.0,0.0,4.0,9.43,0.0,CAD,shop
-Raw stock for made parts,F1,B0557,raw stock,"6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length",Speedy Metals,p-2501,in,0.0,13.0,6.0,2.83,36.79,CAD,shop
-Raw stock for made parts,F1,B0558,raw stock,"6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length",Speedy Metals,p-2505,in,3.0,3.0,3.0,5.78,17.34,CAD,shop
-Raw stock for made parts,F1,B0559,raw stock,"6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length",Speedy Metals,p-2507,in,2.0,2.0,2.0,11.35,22.7,CAD,shop
-Raw stock for made parts,B5,B0560,raw stock,"A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide)",Speedy Metals,p-3947,each,1.0,1.0,1.0,9.57,9.57,estimate,shop
-Raw stock for made parts,B7,B0561,raw stock,"A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide)",Speedy Metals,p-3961,each,1.0,1.0,1.0,21.6,21.6,estimate,shop
+Raw stock for made parts,G10,B0542,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet",Speedy Metals,p-2198 (12 in.),each,1.0,1.0,1.0,16.65,16.65,estimate,shop
+Raw stock for made parts,G10,B0540,raw stock,"6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell valve stand",Speedy Metals,p-2186 (24 in.),each,1.0,1.0,1.0,13.04,13.04,estimate,shop
+Raw stock for made parts,G10,B0546,raw stock,"6061-T6511 aluminum bar, 1/2 x 1 in., 12 in.: the HEPA cradle's two V blocks",Speedy Metals,p-2275 (12 in.),each,1.0,1.0,1.0,9.84,9.84,estimate,shop
+Raw stock for made parts,F1,B0551,raw stock,"6061-T6511 aluminum flat bar, extruded, 1 x 3 in., cut to length",Speedy Metals,p-2343,in,0.0,8.0,3.0,3.27,26.16,CAD,shop
+Raw stock for made parts,F1,B0549,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-1/4 x 6 in., cut to length",Speedy Metals,p-2320,in,6.0,6.0,4.0,8.17,49.02,CAD,shop
+Raw stock for made parts,F1,B0550,raw stock,"6061-T6511 aluminum flat bar, extruded, 1-3/4 x 5-1/2 in., cut to length",Speedy Metals,p-2335,in,6.0,6.0,6.0,10.48,62.88,CAD,shop
+Raw stock for made parts,F1,B0544,raw stock,"6061-T6511 aluminum flat bar, extruded, 1/4 x 6 in., cut to length",Speedy Metals,p-2254,in,11.0,13.0,4.0,1.63,21.19,CAD,shop
+Raw stock for made parts,F1,B0552,raw stock,"6061-T6511 aluminum flat bar, extruded, 2 x 4 in., cut to length",Speedy Metals,p-2366,in,4.0,10.0,4.0,8.71,87.1,CAD,shop
+Raw stock for made parts,F1,B0548,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/4 x 1-1/4 in., cut to length",Speedy Metals,p-2299,in,6.0,6.0,6.0,1.02,6.12,CAD,shop
+Raw stock for made parts,F1,B0545,raw stock,"6061-T6511 aluminum flat bar, extruded, 3/8 x 6 in., cut to length",Speedy Metals,p-2272,in,13.0,22.0,12.0,2.45,53.9,CAD,shop
+Raw stock for made parts,F1t,B0547,raw stock,"6061-T6511 aluminum flat bar, extruded, 5/8 x 1-1/4 in., cut to length",Speedy Metals,p-2290,in,0.0,7.0,0.0,0.88,6.16,CAD,shop
+Raw stock for made parts,F1t,B0553,raw stock,"6061-T6511 aluminum round bar, extruded, 1 in. diameter, cut to length",Speedy Metals,p-2445,in,0.0,6.0,0.0,0.8,4.8,CAD,shop
+Raw stock for made parts,F1,B0554,raw stock,"6061-T6511 aluminum round bar, extruded, 1-3/4 in. diameter, cut to length",Speedy Metals,p-2453,in,8.0,8.0,8.0,2.36,18.88,CAD,shop
+Raw stock for made parts,F1,B0555,raw stock,"6061-T6511 aluminum round bar, extruded, 2 in. diameter, cut to length",Speedy Metals,p-2464,in,3.0,3.0,3.0,3.08,9.24,CAD,shop
+Raw stock for made parts,F1,B0556,raw stock,"6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length",Speedy Metals,p-2467,in,5.0,7.0,5.0,4.81,33.67,CAD,shop
+Raw stock for made parts,F1,B0557,raw stock,"6061-T6511 aluminum round bar, extruded, 3-1/2 in. diameter, cut to length",Speedy Metals,p-2472,in,0.0,0.0,4.0,9.43,0.0,CAD,shop
+Raw stock for made parts,F1,B0558,raw stock,"6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length",Speedy Metals,p-2501,in,0.0,13.0,6.0,2.83,36.79,CAD,shop
+Raw stock for made parts,F1,B0559,raw stock,"6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length",Speedy Metals,p-2505,in,3.0,3.0,3.0,5.78,17.34,CAD,shop
+Raw stock for made parts,F1,B0560,raw stock,"6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length",Speedy Metals,p-2507,in,2.0,2.0,2.0,11.35,22.7,CAD,shop
+Raw stock for made parts,B5,B0561,raw stock,"A36 hot-rolled steel equal angle 2 x 2 x 1/4 in., 1 ft length (the boom's wall-tie angle, 60 wide)",Speedy Metals,p-3947 (12 in.),each,1.0,1.0,1.0,9.57,9.57,estimate,shop
+Raw stock for made parts,B7,B0562,raw stock,"A36 hot-rolled steel equal angle 3 x 3 x 3/8 in., 1 ft length (4 anchor clips 2-1/2 in. wide)",Speedy Metals,p-3961 (12 in.),each,1.0,1.0,1.0,21.6,21.6,estimate,shop
 Raw stock for made parts,none,B0532,raw stock,"Bambu Lab PC filament, 1.75 mm, 1 kg with spool",Bambu Lab,,each,1.0,1.0,1.0,39.99,39.99,estimate,outside
 Raw stock for made parts,F1t,B0533,raw stock,"PEEK sheet, unfilled (virgin), extruded, 2 x 150 x 150 mm",BeePlastic,,each,0.0,1.0,0.0,50.87,50.87,CAD,shop
 Raw stock for made parts,F1t,B0537,raw stock,"Woven wire cloth, 304 stainless, 100 x 100 mesh, 0.0045 in. (0.114 mm) wire, 12 x 12 in.",Motion,11743702,each,0.0,1.0,0.0,15.4,15.4,CAD,
 Raw stock for made parts,F1t,B0531,raw stock,"Woven wire cloth, T304 stainless, 12 x 12 mesh, 0.023 in. wire, 12 x 12 in. piece (sheared)",Alcobra Metals,"12 Mesh x .023 Wire T304 Stainless Woven, 12 x 12 in.",each,0.0,1.0,0.0,41.9,41.9,CAD,
 Raw stock for made parts,F1,B0534,raw stock,"parts.csv kit row F1: 6061 deck plate, well block, plates, rod tube, seals, fasteners (McMaster, various)",McMaster-Carr,,set,0.0,0.0,0.0,475.0,0.0,estimate,shop
-Raw stock for made parts,F1t,B0565,raw stock,"parts.csv kit row F1t: FT-1T3 stock (T3 block, platen, substrates, Ø25 sleeve and platen, nozzle and collector bodies, hopper sheet, PEEK, wire cloth, dowel pin)",Speedy Metals + BeePlastic + TWP or Motion + Zoro,,set,0.0,0.0,0.0,510.38,0.0,estimate,shop
-Services,F2a,B0567,service,"BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h",BYU shop,,job,1.0,0.0,0.0,6448.65,0.0,estimate,shop
-Services,F2b,B0568,service,"BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h",BYU shop,,job,0.0,1.0,0.0,8017.42,8017.42,estimate,shop
-Services,F2d,B0569,service,"BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h",BYU shop,,job,0.0,1.0,0.0,4361.82,4361.82,estimate,shop
-Services,F2c,B0570,service,"BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h",BYU shop,,job,0.0,0.0,1.0,11104.92,0.0,estimate,shop
-Services,F1e,B0566,service,"Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims",(not chosen),,job,0.0,1.0,0.0,800.0,800.0,estimate,shop
-Build consumables,none,B0572,consumable,"Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot",MSC Industrial Supply,00270207,each,1.0,1.0,1.0,48.32,48.32,estimate,
-Build consumables,none,B0571,consumable,"Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle",MSC Industrial Supply,00262352,each,1.0,1.0,1.0,14.3,14.3,estimate,shop
-Build consumables,none,B0576,consumable,"Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves",MSC Industrial Supply,92513779,bottle,1.0,1.0,1.0,11.58,11.58,estimate,
-Build consumables,none,B0577,consumable,"Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets)",Thorlabs,MC-5,each,1.0,1.0,1.0,12.48,12.48,estimate,
-Build consumables,none,B0573,consumable,"Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each)",MSC Industrial Supply,13606645,box,1.0,1.0,1.0,25.56,25.56,estimate,
-Build consumables,none,B0575,consumable,"Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil",MSC Industrial Supply,68739192,roll,1.0,1.0,1.0,136.86,136.86,estimate,
-Build consumables,none,B0574,consumable,"Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle",MSC Industrial Supply,43243005,each,1.0,1.0,1.0,21.28,21.28,estimate,
+Raw stock for made parts,F1t,B0566,raw stock,"parts.csv kit row F1t: FT-1T3 stock (T3 block, platen, substrates, Ø25 sleeve and platen, nozzle and collector bodies, hopper sheet, PEEK, wire cloth, dowel pin)",Speedy Metals + BeePlastic + TWP or Motion + Zoro,,set,0.0,0.0,0.0,510.38,0.0,estimate,shop
+Services,F2a,B0568,service,"BYU shop time for FT-0 (S1 onward), 66-132 h at $65/h",BYU shop,,job,1.0,0.0,0.0,6448.65,0.0,estimate,shop
+Services,F2b,B0569,service,"BYU shop time for FT-1 with its Ø40 bed (S1 onward), 81-165 h at $65/h",BYU shop,,job,0.0,1.0,0.0,8017.42,8017.42,estimate,shop
+Services,F2d,B0570,service,"BYU shop time for FT-1T3's 22 pieces (T3 bed 17 pieces, Ø25 set 5), 44-90 h at $65/h",BYU shop,,job,0.0,1.0,0.0,4361.82,4361.82,estimate,shop
+Services,F2c,B0571,service,"BYU shop time for FT-1V (S1 onward), 114-228 h at $65/h",BYU shop,,job,0.0,0.0,1.0,11104.92,0.0,estimate,shop
+Services,F1e,B0567,service,"Wire EDM, outside service: the T3 well block's (MK-24) 112.2 x 51.2 mm R5 bore (318 mm of path) and its 5 x 57 mm overflow slot (124 mm) through 40 mm of 6061, rough and two skims",(not chosen),,job,0.0,1.0,0.0,800.0,800.0,estimate,shop
+Build consumables,none,B0573,consumable,"Anti-seize, nickel grade (Loctite LB 771), 8 oz bottle, for stainless threads that run hot",MSC Industrial Supply,00270207,each,1.0,1.0,1.0,48.32,48.32,estimate,
+Build consumables,none,B0572,consumable,"Cutting and tapping fluid for aluminum, Tap Magic Aluminum, 1 pt bottle",MSC Industrial Supply,00262352,each,1.0,1.0,1.0,14.3,14.3,estimate,shop
+Build consumables,none,B0577,consumable,"Isopropyl alcohol 99%, 16 oz bottle (First Aid Only), for the optics, the chamber and the O-ring grooves",MSC Industrial Supply,92513779,bottle,1.0,1.0,1.0,11.58,11.58,estimate,
+Build consumables,none,B0578,consumable,"Lens tissue for the laser window and beam-path optics, Thorlabs MC-5 (25 sheets a booklet, 5 booklets)",Thorlabs,MC-5,each,1.0,1.0,1.0,12.48,12.48,estimate,
+Build consumables,none,B0574,consumable,"Lint-free wipes for the chamber and parts: Kimtech Science Kimwipes delicate task wipers (AmScope listing at MSC, sold each)",MSC Industrial Supply,13606645,box,1.0,1.0,1.0,25.56,25.56,estimate,
+Build consumables,none,B0576,consumable,"Polyimide (Kapton) film tape, 3M 5413, amber, 1 in. x 36 yd, 2.7 mil",MSC Industrial Supply,68739192,roll,1.0,1.0,1.0,136.86,136.86,estimate,
+Build consumables,none,B0575,consumable,"Threadlocker, medium strength (blue, removable), Loctite 243, 10 mL bottle",MSC Industrial Supply,43243005,each,1.0,1.0,1.0,21.28,21.28,estimate,
