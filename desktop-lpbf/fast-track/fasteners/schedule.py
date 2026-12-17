@@ -113,6 +113,18 @@ def floor_step(t):
 
 
 # ---------------------------------------------------------------------------------------------------- classes
+# A nylon-insert lock nut drags on the thread before it seats (its prevailing torque), and the drag adds to what the
+# tool is set to: "The prevailing torque should be added to the target torque" (Hobson's DIN 985 class 8 sheet,
+# DRAG_URL). DRAG_MAX is the most a new nut may drag at its first fitting: ISO 2320:2008, tables 1 and 3 (property
+# classes 04 and 5; read in iTeh's free preview, DRAG_ISO), and Hobson's class 8 sheet gives the same M5 to M8 values.
+# ISO 2320 covers steel nuts; the stainless nuts here are taken to drag no more (estimate). A class with drag= gets a
+# tool that reaches its value plus that much (class_tool).
+DRAG_MAX = {"M3": 0.43, "M4": 0.9, "M5": 1.6, "M6": 3.0, "M8": 6.0}
+DRAG_URL = "https://cdn.hobson.com.au/documents/htd-tightening-torque-din985-class8-231012.pdf"
+DRAG_ISO = "https://cdn.standards.iteh.ai/samples/42184/37976beb29034e989833bb7ab118686d/ISO-2320-2008.pdf"
+DRAG_HOW = ("read the drag with the torque tool on the running nut, before it seats: set it low and raise it a step at "
+            "a time until it turns the nut without clicking or slipping; then set the drag plus the value")
+
 # cid -> what. A class is either computed ("model": thread, head, grade, and the limits that apply) or given
 # ("source"/"estimate": torque and basis). Limits: tap=(material, engagement mm), bearing=(MPa, area mm2, what),
 # cap=(N, why).
@@ -150,7 +162,10 @@ cls("MP-M8-HEX", "M8 x 80 class 8.8 hex bolt (zinc) through a plate and the 1-3/
     thread="M8", head="hex", grade="8.8", mu="zinc", d_w=13.0,
     bearing=(MAPLE, math.pi / 4 * (24.0 ** 2 - 8.4 ** 2), "maple under the 24 mm fender washer"),
     plus="above the nut's running torque (the nylon insert's drag: read it while the nut turns, before it seats)",
-    note="re-torque after two weeks: wood creeps")
+    drag=DRAG_MAX["M8"],
+    note="re-torque after two weeks: wood creeps. TW-1 on the 13 mm socket, because the setting is 3.5 plus the drag, "
+         "up to 9.5 N·m (a new M8 nut may drag 6.0); a drag under TW-1's 2.5 N·m is read with TD-3 on the hex to "
+         "square adapter and the same socket")
 cls("MP-M6-SH-TNUT", "M6 x 55 socket head up through the maple top on a 30 mm fender washer, into a 13117 T-nut in the "
     "base rail's bottom slot (B3)", thread="M6", head="SHCS", grade="A2-70", tap=("steel nut", 4.5),
     bearing=(MAPLE, math.pi / 4 * (30.0 ** 2 - 6.4 ** 2), "maple under the 30 mm fender washer"),
@@ -191,7 +206,7 @@ cls("CE-M3-SH", "M3 x 35 socket head (316) up through the deck and a Macor stand
          "room for the stack's growth at 200 °C and keeps the brittle standoff from point loads"))
 cls("SH-M3-NUT", "M3 x 10 socket head (316) and washer through a port block and the 1.9 mm 304 box wall, with a nylon-"
     "insert lock nut inside", thread="M3", head="SHCS", grade="A4-70", tap=("steel nut", 2.4),
-    plus="above the lock nut's running torque", note="hold the nut with a 5.5 mm wrench")
+    plus="above the lock nut's running torque", drag=DRAG_MAX["M3"], note="hold the nut with a 5.5 mm wrench")
 cls("AL-M4-SH", "M4 socket head into a 6061 tap or a steel standoff (5 mm or more of thread)", thread="M4",
     head="SHCS", grade="A2-70", tap=("6061-T6", 5.0))
 cls("AL-M4-CLAMP", "M4 x 35 socket head across the rod-end block's slit into its hand-tapped M4 (7 mm)",
@@ -245,7 +260,8 @@ cls("SS-M4-NYLON", "M4 nylon-tip set screw onto the lens body (MK-10c/d)", torqu
 cls("SS-M6-CUP", "M6 x 10 cup-point set screw (18-8) joining the camera post's tap to MK-20a's", torque=2.0,
     label="estimate", basis="it holds two tapped parts together end to end; 2 N m with a 3 mm key")
 cls("PL-M4-FAN", "M4 x 35 socket head and nylon-insert nut through the fan's guard, its plastic frame and the bracket",
-    torque=0.5, label="estimate", basis="the fan's plastic frame limits it: snug, then 0.5 N m above the nut's drag")
+    torque=0.5, label="estimate", basis="the fan's plastic frame limits it: 0.5 N m above the nut's drag",
+    plus="above the lock nut's running torque", drag=DRAG_MAX["M4"])
 cls("PL-M2-CORD", "M2 x 3 button head through the hopper's wall into the cord clamp", torque=0.1, label="estimate",
     basis="a 3 mm screw in a thin wall: 0.1 N m with a 1.3 mm key")
 cls("RV-3/32", "3/32 in. 304 blind rivet (hopper)", torque=None, label="source",
@@ -257,13 +273,18 @@ cls("IDEC-RING", "IDEC HW and XW panel units' locking rings (key switch, RESET, 
 cls("IDEC-FB", "IDEC FB3W control box: cover screws", torque=1.3, label="source",
     basis="IDEC FB series: 'Recommended tightening torque: 1.3 +-0.1 N m' (read in a search summary of the sheet; "
     "recheck on the box's own instruction sheet)", url="https://www.farnell.com/datasheets/3430229.pdf")
-cls("OM-D4NS", "Omron D4NS: the body's M4 mounting screws (through the box wall, washers and nuts inside)",
-    torque=0.6, label="source", basis="Omron D4NS datasheet, body mounting screw 0.5 to 0.7 N m (read through a "
-    "secondary copy at alldatasheet.com; recheck on Omron's own PDF, which blocked the runner)",
-    url="https://html.alldatasheet.com/html-pdf/511620/OMRON/D4NS-4EF/1564/10/D4NS-4EF.html")
-cls("OM-D4DS-KEY", "Omron D4DS-K1 key's two M4 screws onto its bracket", torque=2.4, label="source",
-    basis="Omron D4DS manual: operation key mounting screw 2.35 to 2.75 N m (secondary copy; recheck)",
-    url="https://manualshive.com/en/manual/omron/d4ds/744321?page=10")
+D4NS_BASIS = ("Omron D4NS datasheet, body mounting screw 0.5 to 0.7 N m (read through a secondary copy at "
+              "alldatasheet.com; recheck on Omron's own PDF, which blocked the runner)")
+D4NS_URL = "https://html.alldatasheet.com/html-pdf/511620/OMRON/D4NS-4EF/1564/10/D4NS-4EF.html"
+cls("OM-D4NS", "Omron D4NS: the body's M4 mounting screws into tapped holes (the lens collar's)", torque=0.6,
+    label="source", basis=D4NS_BASIS, url=D4NS_URL)
+cls("OM-D4NS-NUT", "Omron D4NS: the body's M4 mounting screws through the box wall, washers and nylon-insert lock nuts "
+    "inside", torque=0.6, label="source", basis=D4NS_BASIS, url=D4NS_URL, plus="above the lock nut's running torque",
+    drag=DRAG_MAX["M4"])
+cls("OM-D4DS-KEY", "Omron D4DS-K1 key's two M4 screws onto its bracket, with nylon-insert lock nuts", torque=2.4,
+    label="source", basis="Omron D4DS manual: operation key mounting screw 2.35 to 2.75 N m (secondary copy; recheck)",
+    url="https://manualshive.com/en/manual/omron/d4ds/744321?page=10", plus="above the lock nut's running torque",
+    drag=DRAG_MAX["M4"])
 cls("SA-LATCH", "Saginaw SCE-DLSBB quarter-turn latch: body through the door's 20.1 mm cutout, its O-ring and seal, "
     "held by its nut inside", torque=None, label="estimate",
     basis="Saginaw's drawing (SCE-DLSBB, read 2026-12-17) gives the cutout, the O-ring and the earth nut, no torque: "
@@ -331,7 +352,7 @@ cls("OP-THORLABS", "Thorlabs' own clamp and set screws (SWC/M swivel clamp, AP25
 
 cls("SH-M4-NUT", "M4 socket head (18-8) and washer through a bracket and the 1.9 mm 304 door or wall, with a "
     "nylon-insert lock nut inside", thread="M4", head="SHCS", grade="A2-70", tap=("steel nut", 3.2),
-    plus="above the lock nut's running torque", note="hold the nut with a 7 mm wrench")
+    plus="above the lock nut's running torque", drag=DRAG_MAX["M4"], note="hold the nut with a 7 mm wrench")
 cls("RN-M4", "M4 x 8 socket head (18-8) and washer into a closed-end stainless M4 blind rivet nut set in the box's "
     "1.9 mm 304 back wall", torque=1.2, label="estimate",
     basis="a rivet nut that spins in the purge box's wall has to be drilled out, so the value is kept low; the closed "
@@ -407,6 +428,22 @@ def tool_for(t):
                 sys.exit("%.2f N·m is below %s's range" % (t, tid))
             return "%s: %s" % (tid, what)
     sys.exit("%.1f N·m is beyond every tool in TOOLS" % t)
+
+
+def class_tool(cid):
+    """The torque tool a class needs. With a nylon-insert nut (drag=) the setting is the value plus the nut's drag,
+    anything up to DRAG_MAX more: the one tool that spans both if there is one, else the tool for the value and the
+    next one for a high drag."""
+    c = C[cid]
+    t, d = c["T"], c.get("drag")
+    if t is None or not d:
+        return tool_for(t)
+    for tid, what, lo, hi, pn in TOOLS:
+        if lo - 1e-9 <= t and t + d <= hi + 1e-9:
+            return "%s: %s" % (tid, what)
+    a, b = tool_for(t), tool_for(t + d)
+    top = [hi for tid, what, lo, hi, pn in TOOLS if a.startswith(tid + ":")][0]
+    return "%s; %s when the drag plus %g N·m is over %g N·m" % (a, b, t, top)
 
 
 # how a joint with no torque value is made up (procedure.yaml's torque field; ch3 reads it)
@@ -784,7 +821,7 @@ J("LENS-COLLAR", "Beam tube (MK-10)", "the lens collar on the f-theta lens", "M4
 J("D4NS-COLLAR", "Safety (S5)", "the lens collar's D4NS switch", "M4 x 35 socket head, 18-8", "-",
   "MK-10c/d's M4 holes", 2, "OM-D4NS", "3 mm hex key", bom="B0099", stage="S2", note="torque only")
 J("LID-SWITCH", "Safety (S5)", "the lid switch (D4NS) through the box wall", "M4 x 40 socket head, 18-8",
-  "M4 washers", "M4 nylon-insert lock nut inside", 2, "OM-D4NS", "3 mm hex key and 7 mm wrench",
+  "M4 washers", "M4 nylon-insert lock nut inside", 2, "OM-D4NS-NUT", "3 mm hex key and 7 mm wrench",
   bom="B0100 B0096 B0106", stage="S2", note="torque only")
 J("KEYS", "Safety (S5)", "the D4DS-K1 keys onto their brackets (the drawn key and the beam tube's)",
   "M4 x 12 socket head, 18-8", "-", "M4 nylon-insert lock nuts", 4, "OM-D4DS-KEY", "3 mm hex key and 7 mm wrench",
@@ -1205,11 +1242,14 @@ def main():
         rows.append(dict(cls=c["cid"], what=c["title"], thread=c.get("thread", ""), head=c.get("head", ""),
                          grade=c.get("grade", ""), mu=c.get("mu_used", ""), preload_kN="" if c["F"] is None else
                          "%.2f" % (c["F"] / 1000), set_by=c.get("gov", ""), model_Nm=c.get("T_model") or "",
-                         torque_Nm="" if c["T"] is None else c["T"], how=HOW.get(c["cid"], c.get("plus", "")),
-                         label=c["label"], tool=tool_for(c["T"]), basis=c.get("basis", ""), url=c.get("url", ""),
+                         torque_Nm="" if c["T"] is None else c["T"],
+                         how=HOW.get(c["cid"], c.get("plus", "")) + ("; " + DRAG_HOW if c.get("drag") else ""),
+                         label=c["label"], drag_max_Nm=c.get("drag", ""), tool=class_tool(c["cid"]),
+                         basis=c.get("basis", ""), url=c.get("url", ""),
                          note=c.get("note", "")))
     write_csv(HERE / "torques.csv", rows, ["cls", "what", "thread", "head", "grade", "mu", "preload_kN", "set_by",
-                                           "model_Nm", "torque_Nm", "how", "label", "tool", "basis", "url", "note"])
+                                           "model_Nm", "torque_Nm", "how", "label", "drag_max_Nm", "tool", "basis", "url",
+                                           "note"])
     # schedule.csv
     rows = []
     for j in JOINTS:
@@ -1217,7 +1257,7 @@ def main():
         rows.append(dict(joint_id=j["jid"], stage=j["stage"], area=j["area"], joint=j["joint"], screw=j["screw"],
                          washer=j["washer"], nut_or_thread=j["nut"], qty_FT1=j["n"], cls=j["cid"],
                          torque=torque_text(j["cid"]), torque_Nm="" if c["T"] is None else c["T"], label=c["label"],
-                         torque_tool=tool_for(c["T"]), drive=j["drive"], bom_lines=" ".join(j["bom"]),
+                         torque_tool=class_tool(j["cid"]), drive=j["drive"], bom_lines=" ".join(j["bom"]),
                          bom_parts="; ".join(part_of(bom.get(b)) for b in j["bom"]),
                          hole_rows=" ".join(map(str, j["holes"])), v4_steps=" ".join(by.get(j["jid"], [])),
                          new_steps_after=" ".join(n["after"] for n in j["new"]), beats=" ".join(j["beats"]),

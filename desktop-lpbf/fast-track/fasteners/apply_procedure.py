@@ -120,7 +120,7 @@ def label(st, note=None, leave=LEAVE):
         if f.get("torque", "") != t:
             note(s["id"], "torque", f.get("torque", ""), t, j["jid"])
             f["torque"] = t
-        tool = S.tool_for(S.C[j["cid"]]["T"])
+        tool = S.class_tool(j["cid"])
         if tool:
             f["torque_tool"] = tool
         for sup, fx in j["fix"]:
@@ -219,7 +219,7 @@ def main(argv=None):
                        prereq=[n["after"]], support=[], what=j["joint"],
                        why=n["why"] or "issue 485: the fastener schedule's joint %s" % j["jid"],
                        stage=anc["stage"], id=sid, drawn=False, joint=j["jid"])
-            tool = S.tool_for(c["T"])
+            tool = S.class_tool(j["cid"])
             if tool:
                 new["fasteners"]["torque_tool"] = tool
             if j["washer"] not in ("", "-"):
