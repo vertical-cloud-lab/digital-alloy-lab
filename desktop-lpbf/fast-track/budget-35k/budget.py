@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""FT-1 under the $35,000 hardware cap (issue 544): what is bought now, what waits.
+
+Inputs (all in the repo):
+  ../bom-full/order-rows.csv   the order rows for one FT-1 as Sterling would place them (PR 466's mix: made pieces
+                               bought outside over the break). Sections A-C are hardware; D is shop time and services.
+  decisions.csv                one row per decision: what waits (later), what the lab already has (lab), what PSC
+                               stock covers (psc), what is trimmed (qty) or substituted (sub)
+  adds.csv                     the lines bought now in place of the ones a decision takes out
+  mcmaster-2026-12-17.csv,     live reads from Sterling's machine on Dec 17 (issue 544 follow-ups), laid over the
+  digikey-2026-12-17.csv       order rows' prices
+
+Outputs:
+  out/plan-rows.csv    every order row and added line: phase (now, later, dropped), source, cost now, cost later
+  out/cuts.csv         one row per decision: dollars saved now, risk, dollars per unit of risk, category, when
+  out/later.csv        what waits, by decision, with when it would be bought
+  out/order-now-cap.csv  each order-list row (shop/out/order-now.csv) with its status under the cap
+  out/summary.json     the totals
+  README.md            the tables between the BEGIN/END markers
+
+  python3 budget.py          write everything
+  python3 budget.py --check  also exit 1 if the now total (hardware, plus tax and shipping where known) is over the cap
+"""
+import csv
+import json
+import re
+import sys
+from collections import OrderedDict, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FT = HERE.parent
+OUT = HERE / "out"
+CAP = 35000.0
+TAX = 0.0745  # Provo sales tax (lean/README.md); BYU's exemption covers ME Orders and POs, not card or eBay buys
+
+ORDER_ROWS = FT / "bom-full" / "order-rows.csv"
+ORDER_NOW = FT / "shop" / "out" / "order-now.csv"
+BOM = FT / "bom-full" / "bom-full.csv"
+DECISIONS = HERE / "decisions.csv"
+ADDS = HERE / "adds.csv"
+MCMASTER = HERE / "mcmaster-2026-12-17.csv"
+DIGIKEY = HERE / "digikey-2026-12-17.csv"
+
+# Vendors whose pages refused the runner and the Pi (bom-full/README.md, "Blocked"). Their prices stand as read
+# earlier and are marked "re-read pending" until a local or API read lands (Sterling's follow-up, Dec 17).
+BLOCKED = ("mcmaster", "digi-key", "digikey", "mouser", "galco", "newark", "phoenix contact", "wolf automation",
+           "albany county")
+
+# Shipping that is known but not in a row's price (order list reads, parts.csv notes).
+SHIPPING = [
+    ("L1", "LTL freight for the laser: the row carries $300 of OCO's $300-600; the other $300 at the high end",
+     300.00, "parts.csv L1: $2,099.99 + LTL freight $300-600"),
+    ("L3", "Scan head delivery: $1,360.00 with delivery against the $1,286.29 listing", 73.71,
+     "parts.csv L3 unit_high"),
+    ("L5b", "RTC4 card shipping", 8.80, "parts.csv L5b: US $400.00 + US $8.80 shipping"),
+    ("G5", "Trace O2 analyzer shipping", 27.65, "parts.csv G5: US $650.00 + US $27.65 shipping"),
+]
+
+MONEY = lambda x: float(x or 0)
+
+
+def usd(x, cents=False):
+    """Prices over $1,000 to the nearest $500 in prose; tables use usd_exact."""
+    if cents:
+        return f"${x:,.2f}"
+    return f"${x:,.0f}"
+
+
+def usd500(x):
+    return f"${round(x / 500.0) * 500:,.0f}"
+
+
+def read(path):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def is_blocked(vendor):
+    v = (vendor or "").lower()
+    return any(b in v for b in BLOCKED)
+
+
+def overlay_prices(rows):
+    """Lay the Dec 17 live reads over the order rows. Returns {bom_id: note}."""
+    notes = {}
+    for m in read(MCMASTER):
+        if not m["price_usd"]:
+            notes[m["bom_id"]] = "McMaster read live Dec 17 05:46-05:48 UTC: sold by length, earlier per-foot price kept"
+            continue
+        notes[m["bom_id"]] = (f"McMaster read live Dec 17 05:46-05:48 UTC: ${float(m['price_usd']):.2f} per "
+                              f"{m['per']} ({m['delivery']})")
+        for r in rows:
+            if r["bom_id"] == m["bom_id"]:
+                r["pack_usd_live"] = float(m["price_usd"])
+                r["ext_live"] = round(MONEY(r["packs"]) * float(m["price_usd"]), 2)
+    for d in read(DIGIKEY):
+        notes[d["bom_id"]] = (f"Digi-Key read live Dec 17 05:55-06:00 UTC: ${float(d['price_usd_qty1']):.2f} at qty 1, "
+                              f"lead {d['lead_time_mfr_std']}" + (f", {d['stock_note']}" if d["stock_note"] else ""))
+        for r in rows:
+            if r["bom_id"] == d["bom_id"]:
+                q = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
+                r["pack_usd_live"] = float(d["price_usd_qty1"])
+                r["ext_live"] = round(max(q, MONEY(r["packs"])) * float(d["price_usd_qty1"]), 2)
+    return notes
+
+
+def load():
+    rows = read(ORDER_ROWS)
+    live = overlay_prices(rows)
+    decisions = read(DECISIONS)
+    adds = read(ADDS)
+    return rows, live, decisions, adds
+
+
+def decide(rows, decisions):
+    by_bom = {d["key"]: d for d in decisions if d["match"] == "bom"}
+    by_id = {d["key"]: d for d in decisions if d["match"] == "id"}
+    by_token = {d["key"]: d for d in decisions if d["match"] == "token"}
+    for r in rows:
+        r["decision"] = None
+        if r["bom_id"] in by_bom:
+            r["decision"] = by_bom[r["bom_id"]]
+        elif r["order_list_id"] in by_id:
+            r["decision"] = by_id[r["order_list_id"]]
+        else:
+            toks = r["parts_csv_id"].split()
+            hits = [by_token[t] for t in toks if t in by_token]
+            # a token decision applies only when every token on the row is covered by one (mixed rows stay)
+            if toks and len(hits) == len(toks):
+                r["decision"] = hits[0]
+
+
+def plan(rows, adds, live):
+    out = []
+    for r in rows:
+        sec = r["section"][:1]
+        base = r.get("ext_live", MONEY(r["ext_usd"]))
+        d = r["decision"]
+        row = OrderedDict(
+            kind="order row", bom_id=r["bom_id"], order_list_id=r["order_list_id"], parts_csv_id=r["parts_csv_id"],
+            section=r["section"], group=r["group"], via=r["via"], subassembly=r["subassembly"],
+            description=r["description"], vendor=r["vendor"], part_number=r["part_number"],
+            qty=r["qty_FT-1"], packs=r["packs"], cost_listed=round(MONEY(r["ext_usd"]), 2), cost_base=round(base, 2),
+            phase="", source="", cost_now=0.0, cost_later=0.0, cost_if_check_fails=0.0,
+            decision=d["key"] if d else "", category=d["category"] if d else "", when=d["when"] if d else "",
+            price_status="")
+        if r["bom_id"] in live:
+            row["price_status"] = live[r["bom_id"]]
+        elif is_blocked(r["vendor"]):
+            row["price_status"] = "re-read pending (vendor blocks the runner; local or API read to come)"
+        if sec == "D":
+            row.update(phase="services", source="shop time and services (labor, outside the cap)", cost_now=0.0)
+            row["cost_services"] = round(base, 2)
+            out.append(row)
+            continue
+        row["cost_services"] = 0.0
+        if d is None:
+            row.update(phase="now", source="buy", cost_now=round(base, 2))
+        elif d["action"] == "later":
+            row.update(phase="later", source="buy later", cost_later=round(base, 2))
+        elif d["action"] == "lab":
+            row.update(phase="now", source="already in the lab", cost_if_check_fails=round(base, 2))
+        elif d["action"] == "psc":
+            row.update(phase="now", source="from PSC stock")
+        elif d["action"] == "drop":
+            row.update(phase="dropped", source="dropped")
+        elif d["action"] == "qty":
+            q_all = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
+            q_now = float(d["new_qty"])
+            unit = base / q_all if q_all else 0.0
+            row.update(phase="now", source=f"buy {q_now:g} of {q_all:g}", cost_now=round(unit * q_now, 2),
+                       cost_later=round(base - unit * q_now, 2))
+        elif d["action"] == "sub":
+            if d["when"].lower().startswith("never"):
+                row.update(phase="dropped", source="replaced (see the added line)")
+            else:
+                row.update(phase="later", source="replaced now; bought later as the upgrade", cost_later=round(base, 2))
+        else:
+            raise SystemExit(f"unknown action {d['action']!r} for {d['key']}")
+        out.append(row)
+    for a in adds:
+        out.append(OrderedDict(
+            kind="added line", bom_id=a["add_id"], order_list_id="", parts_csv_id=a["replaces"], section="added",
+            group="now", via=a["via"], subassembly="", description=a["item"], vendor=a["vendor"],
+            part_number=a["part_number"], qty=a["qty"], packs="", cost_listed=0.0, cost_base=MONEY(a["ext_usd"]),
+            phase="now", source=f"buy (in place of {a['replaces']})", cost_now=MONEY(a["ext_usd"]), cost_later=0.0,
+            cost_if_check_fails=0.0, decision=a["replaces"], category="substitute", when="",
+            price_status=a["price_basis"], cost_services=0.0))
+    return out
+
+
+def taxable(row):
+    v = (row["via"] or "").lower()
+    return ("card" in v) or ("ebay" in v)
+
+
+def totals(prow, adds):
+    hw_before = sum(r["cost_base"] for r in prow if r["kind"] == "order row" and r["phase"] != "services")
+    listed_before = sum(r["cost_listed"] for r in prow if r["kind"] == "order row" and r["phase"] != "services")
+    services = sum(r["cost_services"] for r in prow)
+    now_hw = sum(r["cost_now"] for r in prow)
+    later_hw = sum(r["cost_later"] for r in prow)
+    contingent = sum(r["cost_if_check_fails"] for r in prow)
+    ship = sum(s[2] for s in SHIPPING)
+    add_tax = {a["add_id"]: a["taxable"] == "yes" for a in adds}
+    taxed = 0.0
+    for r in prow:
+        if r["cost_now"] <= 0:
+            continue
+        if r["kind"] == "added line":
+            if add_tax.get(r["bom_id"]):
+                taxed += r["cost_now"]
+        elif taxable(r):
+            taxed += r["cost_now"]
+    tax = round(TAX * taxed, 2)
+    now_total = now_hw + ship + tax
+    tax_all = round(TAX * now_hw, 2)
+    return OrderedDict(
+        cap=CAP,
+        before_hardware_order_rows=round(listed_before, 2),
+        before_hardware_with_dec17_reads=round(hw_before, 2),
+        services_order_rows=round(services, 2),
+        now_hardware=round(now_hw, 2),
+        now_shipping_known=round(ship, 2),
+        now_taxed_purchases=round(taxed, 2),
+        now_sales_tax=tax,
+        now_total=round(now_total, 2),
+        headroom=round(CAP - now_total, 2),
+        now_total_if_tax_on_everything=round(now_hw + ship + tax_all, 2),
+        later_hardware=round(later_hw, 2),
+        later_if_owned_items_fail_checks=round(contingent, 2),
+        full_machine_hardware=round(now_hw + later_hw, 2),
+        passes=bool(now_total <= CAP),
+    )
+
+
+def cuts(prow, decisions, adds):
+    add_cost = defaultdict(float)
+    for a in adds:
+        add_cost[a["replaces"]] += MONEY(a["ext_usd"])
+    res = []
+    for d in decisions:
+        mine = [r for r in prow if r["kind"] == "order row" and r["decision"] == d["key"]]
+        base = sum(r["cost_base"] for r in mine)
+        now = sum(r["cost_now"] for r in mine) + add_cost.get(d["key"], 0.0)
+        saved = base - now
+        risk = int(d["risk"])
+        res.append(OrderedDict(
+            key=d["key"], category=d["category"], action=d["action"], rows=len(mine), cost_before=round(base, 2),
+            cost_now=round(now, 2), saved_now=round(saved, 2), risk=risk, saved_per_risk=round(saved / risk, 2),
+            when=d["when"], gives_up=d["gives_up"], evidence=d["evidence"],
+            items="; ".join(sorted({r["description"][:70] for r in mine}))[:300]))
+    # adds whose key is a token-matched G-line etc. are attributed to the decision named in `replaces`
+    res.sort(key=lambda c: -c["saved_per_risk"])
+    return res
+
+
+def area_table(prow):
+    a = defaultdict(lambda: [0.0, 0.0, 0.0])
+    for r in prow:
+        if r["phase"] == "services":
+            continue
+        sub = r["subassembly"].split(" | ")[0] if r["subassembly"] else "Added lines (substitutes)"
+        if r["kind"] == "order row":
+            a[sub][0] += r["cost_base"]
+        a[sub][1] += r["cost_now"]
+        a[sub][2] += r["cost_later"]
+    return sorted(a.items(), key=lambda kv: -kv[1][0])
+
+
+NOT_FT1 = {
+    "H2": "FT-0's heater supply; FT-1 uses H2b",
+    "H2c": "FT-0's shelf for H2",
+    "M4": "FT-0's spreader bar",
+    "H5": "counted in H2b's rows (the second zone's controller, SSR and heat sink)",
+    "F1e": "the T3 bore's wire EDM: later, with the T3 bed (a service, outside the cap)",
+    "H4b": "the T3 block's extra standoffs: later, with the T3 bed",
+}
+
+
+def order_now_status(prow, adds):
+    """Each row of the order list (shop/out/order-now.csv) with its status under the cap."""
+    on = read(ORDER_NOW)
+    by_id = defaultdict(list)
+    for r in prow:
+        if r["kind"] == "order row" and r["phase"] != "services":
+            by_id[r["order_list_id"]].append(r)
+    adds_by = defaultdict(list)
+    for a in adds:
+        adds_by[a["order_list_id"]].append(a)
+    res = []
+    for o in on:
+        rs = by_id.get(o["id"], [])
+        subs = adds_by.get(o["id"], [])
+        now = sum(r["cost_now"] for r in rs) + sum(MONEY(a["ext_usd"]) for a in subs)
+        later = sum(r["cost_later"] for r in rs)
+        base = sum(r["cost_base"] for r in rs)
+        sources = {r["source"] for r in rs}
+        acts = {r["decision"] and r["category"] for r in rs}
+        main = max(rs, key=lambda r: r["cost_base"]) if rs else None
+        if o["group"] == "dropped" and subs:
+            status = "back in, as the substitute for " + ", ".join(sorted({a["replaces"] for a in subs}))
+        elif o["group"] == "dropped":
+            status = "dropped (Dec 16)"
+        elif not rs and subs:
+            status = "buy now: FT-0's line for the Ø40 bed (in place of " + ", ".join(sorted({a["replaces"] for a in subs})) + ")"
+        elif not rs:
+            status = "not ordered for FT-1: " + NOT_FT1.get(o["id"], "not in FT-1's order rows")
+        elif main["source"].startswith("replaced"):
+            status = ("substitute now: " + "; ".join(sorted({a["item"].split(":")[0][:48] for a in subs})) if subs
+                      else "substitute now (see the added lines)") + (
+                      "; this row later" if main["phase"] == "later" else "; this row dropped")
+        elif all(r["phase"] == "later" for r in rs):
+            status = "later"
+        elif all(r["source"] == "already in the lab" for r in rs):
+            status = "already in the lab"
+        elif main["source"] == "already in the lab":
+            status = "already in the lab (small parts bought)"
+        elif later > 0 or any(r["source"] == "already in the lab" for r in rs):
+            status = "buy now, trimmed" + (" (part in the lab)" if any(r["source"] == "already in the lab" for r in rs) else " (rest later)")
+        elif "from PSC stock" in sources:
+            status = "buy now (bulk wire from PSC stock)"
+        else:
+            status = "buy now"
+        if subs and status.startswith("buy now") and not status.startswith("buy now: FT-0"):
+            status += " + " + "; ".join(sorted({a["item"].split(":")[0][:48] for a in subs}))
+        d = next((r for r in rs if r["decision"]), None)
+        grp = o["group"] if o["group"] != "dropped" else (subs[0]["group"] if subs else "dropped")
+        res.append(OrderedDict(
+            id=o["id"], item=o["item"], group_dec16=o["group"], group_cap=grp, via=o["via"], approve_by=o["approve_by"],
+            price_dec16=o["price_today_usd"], cost_order_rows=round(base, 2), status=status,
+            cost_now=round(now, 2), cost_later=round(later, 2),
+            substitute="; ".join(f"{a['add_id']} {a['item'][:60]} ({usd(MONEY(a['ext_usd']), True)})" for a in subs),
+            when=d["when"] if d else ""))
+    return res
+
+
+def write_csv(path, rows):
+    if not rows:
+        return
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def md_summary(t, prow):
+    lines = [
+        "| | hardware | shop time and services (labor, outside the cap) |",
+        "|---|---:|---:|",
+        f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
+        f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
+        f"| Before, with the Dec 17 McMaster and Digi-Key reads | {usd(t['before_hardware_with_dec17_reads'])} | |",
+        f"| **Now:** bought for the first working FT-1 (Ø40 bed) | **{usd(t['now_hardware'])}** | |",
+        f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
+        f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
+        f"| {usd(t['now_sales_tax'])} | |",
+        f"| **Now, total against the $35,000 cap** | **{usd(t['now_total'])}** | |",
+        f"| Headroom under the cap | {usd(t['headroom'])} | |",
+        f"| Now, if tax were charged on everything | {usd(t['now_total_if_tax_on_everything'])} | |",
+        f"| **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | "
+        f"**{usd(t['later_hardware'])}** | |",
+        f"| Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | "
+        f"{usd(t['later_if_owned_items_fail_checks'])} | |",
+        f"| **Full machine, now + later** | **{usd(t['full_machine_hardware'])}** | |",
+    ]
+    return "\n".join(lines)
+
+
+def group_cuts(cs, decisions):
+    """Decisions grouped by their `cut` label: one line a cut in the README, ranked by dollars saved per unit of risk."""
+    label = {d["key"]: d["cut"] for d in decisions}
+    g = OrderedDict()
+    for c in cs:
+        k = label[c["key"]]
+        e = g.setdefault(k, OrderedDict(cut=k, keys=[], categories=[], saved_now=0.0, cost_before=0.0, cost_now=0.0,
+                                        risk=0, when=[], gives_up=[]))
+        e["keys"].append(c["key"])
+        if c["category"] not in e["categories"]:
+            e["categories"].append(c["category"])
+        e["saved_now"] += c["saved_now"]
+        e["cost_before"] += c["cost_before"]
+        e["cost_now"] += c["cost_now"]
+        e["risk"] = max(e["risk"], c["risk"])
+        if c["when"] and c["when"] not in e["when"]:
+            e["when"].append(c["when"])
+        if c["saved_now"] > 0.5 and c["gives_up"] not in e["gives_up"]:
+            e["gives_up"].append(c["gives_up"])
+    out = [e for e in g.values() if e["saved_now"] > 0.5]
+    for e in out:
+        e["saved_per_risk"] = e["saved_now"] / e["risk"]
+    out.sort(key=lambda e: -e["saved_per_risk"])
+    return out
+
+
+def md_cuts(gc):
+    lines = ["| rank | cut | category | saved now | risk (1-5) | saved per unit of risk | bought later, if at all |",
+             "|---:|---|---|---:|---:|---:|---|"]
+    for k, e in enumerate(gc, 1):
+        when = "; ".join(e["when"]) if e["when"] else ""
+        lines.append(f"| {k} | {e['cut']} | {', '.join(e['categories'])} | {usd(e['saved_now'])} | {e['risk']} | "
+                     f"{usd(e['saved_per_risk'])} | {when} |")
+    tot = sum(e["saved_now"] for e in gc)
+    lines.append(f"| | **all cuts** | | **{usd(tot)}** | | | |")
+    return "\n".join(lines)
+
+
+def md_gives_up(gc):
+    lines = []
+    for k, e in enumerate(gc, 1):
+        lines.append(f"{k}. **{e['cut']}** ({usd(e['saved_now'])}, risk {e['risk']}): " + " ".join(
+            g[0].upper() + g[1:] + ("" if g.endswith(".") else ".") for g in e["gives_up"]))
+    return "\n".join(lines)
+
+
+def md_later(cs):
+    lines = ["| decision | rows | cost later | when |", "|---|---:|---:|---|"]
+    for c in sorted(cs, key=lambda c: -c["cost_before"]):
+        if c["action"] not in ("later", "sub", "qty") or c["cost_before"] <= 0:
+            continue
+        later = c["cost_before"] if c["action"] != "qty" else c["cost_before"] - c["cost_now"]
+        if c["action"] == "sub" and c["when"].lower().startswith("never"):
+            continue
+        lines.append(f"| {c['key']} | {c['rows']} | {usd(later)} | {c['when']} |")
+    return "\n".join(lines)
+
+
+def md_areas(at):
+    lines = ["| sub-assembly | before | now | later |", "|---|---:|---:|---:|"]
+    for k, (b, n, l) in at:
+        lines.append(f"| {k} | {usd(b)} | {usd(n)} | {usd(l)} |")
+    tb = sum(v[0] for _, v in at)
+    tn = sum(v[1] for _, v in at)
+    tl = sum(v[2] for _, v in at)
+    lines.append(f"| **total** | **{usd(tb)}** | **{usd(tn)}** | **{usd(tl)}** |")
+    return "\n".join(lines)
+
+
+def md_psc(prow):
+    lines = ["| row | wire | length in the BOM | pull from PSC (with 20 % extra) |", "|---|---|---:|---:|"]
+    for r in prow:
+        if r["source"] == "from PSC stock":
+            q = MONEY(r["qty"])
+            lines.append(f"| {r['bom_id']} | {r['description'][:80]} | {q:g} m | {q * 1.2:.1f} m |")
+    return "\n".join(lines)
+
+
+def md_order_now(on, adds):
+    g = defaultdict(lambda: [0.0, 0.0, 0])
+    for o in on:
+        g[o["group_dec16"]][0] += o["cost_order_rows"]
+        g[o["group_cap"]][1] += o["cost_now"]
+        g[o["group_dec16"]][2] += 1
+    lines = ["| group | rows | before (order rows) | under the cap, bought now |", "|---|---:|---:|---:|"]
+    for k in ("now", "soon", "wait", "dropped"):
+        if k in g:
+            lines.append(f"| {k} | {g[k][2]} | {usd(g[k][0])} | {usd(g[k][1])} |")
+    tb = sum(v[0] for v in g.values())
+    tn = sum(v[1] for v in g.values())
+    lines.append(f"| **total** | **{sum(v[2] for v in g.values())}** | **{usd(tb)}** | **{usd(tn)}** |")
+    return "\n".join(lines)
+
+
+def md_order_rows(on):
+    order = {"now": 0, "soon": 1, "wait": 2, "dropped": 3}
+    lines = ["| id | item | Dec 16 group | under the cap | now | later | when |",
+             "|---|---|---|---|---:|---:|---|"]
+    for o in sorted(on, key=lambda o: (order.get(o["group_dec16"], 9), o["id"])):
+        item = o["item"].split(":")[0][:60].replace("|", "/")
+        lines.append(f"| {o['id']} | {item} | {o['group_dec16']} | {o['status']} | {usd(o['cost_now'])} | "
+                     f"{usd(o['cost_later'])} | {o['when']} |")
+    return "\n".join(lines)
+
+
+def replace_block(text, name, body):
+    pat = re.compile(rf"(<!-- BEGIN {name} -->\n)(.*?)(<!-- END {name} -->)", re.S)
+    if not pat.search(text):
+        return text
+    return pat.sub(lambda m: m.group(1) + body.rstrip() + "\n" + m.group(3), text)
+
+
+def main(argv):
+    rows, live, decisions, adds = load()
+    decide(rows, decisions)
+    prow = plan(rows, adds, live)
+    t = totals(prow, adds)
+    cs = cuts(prow, decisions, adds)
+    gc = group_cuts(cs, decisions)
+    at = area_table(prow)
+    on = order_now_status(prow, adds)
+    OUT.mkdir(exist_ok=True)
+    write_csv(OUT / "plan-rows.csv", prow)
+    write_csv(OUT / "cuts.csv", cs)
+    write_csv(OUT / "order-now-cap.csv", on)
+    write_csv(OUT / "later.csv", [c for c in cs if c["action"] in ("later", "sub", "qty")])
+    t["by_area"] = {k: {"before": round(v[0], 2), "now": round(v[1], 2), "later": round(v[2], 2)} for k, v in at}
+    t["shipping_known"] = [{"id": s[0], "what": s[1], "usd": s[2], "source": s[3]} for s in SHIPPING]
+    on_groups = defaultdict(float)
+    for o in on:
+        on_groups[o["group_cap"]] += o["cost_now"]
+    for a in adds:
+        if a["order_list_id"] not in {o["id"] for o in on}:
+            on_groups[a["group"]] += MONEY(a["ext_usd"])
+    t["order_list_under_cap_by_group"] = {k: round(v, 2) for k, v in on_groups.items()}
+    t["order_now_total"] = round(on_groups.get("now", 0), 2)
+    t["order_soon_total"] = round(on_groups.get("soon", 0), 2)
+    t["order_wait_total"] = round(on_groups.get("wait", 0), 2)
+    t["order_list_total_now"] = round(sum(on_groups.values()), 2)
+    t["not_on_order_list_now"] = round(t["now_hardware"] - t["order_list_total_now"], 2)
+    t["cuts"] = [{"cut": e["cut"], "saved_now": round(e["saved_now"], 2), "risk": e["risk"],
+                  "categories": e["categories"]} for e in gc]
+    (OUT / "summary.json").write_text(json.dumps(t, indent=2) + "\n")
+    readme = HERE / "README.md"
+    if readme.exists():
+        txt = readme.read_text()
+        txt = replace_block(txt, "summary", md_summary(t, prow))
+        txt = replace_block(txt, "cuts", md_cuts(gc))
+        txt = replace_block(txt, "gives-up", md_gives_up(gc))
+        txt = replace_block(txt, "later", md_later(cs))
+        txt = replace_block(txt, "areas", md_areas(at))
+        txt = replace_block(txt, "psc", md_psc(prow))
+        txt = replace_block(txt, "order-now", md_order_now(on, adds))
+        txt = replace_block(txt, "order-rows", md_order_rows(on))
+        readme.write_text(txt)
+    print(f"now: hardware {usd(t['now_hardware'])} + shipping {usd(t['now_shipping_known'])} + tax "
+          f"{usd(t['now_sales_tax'])} = {usd(t['now_total'])} against {usd(CAP)} "
+          f"({'PASS' if t['passes'] else 'FAIL'}, headroom {usd(t['headroom'])})")
+    print(f"later: {usd(t['later_hardware'])} (+{usd(t['later_if_owned_items_fail_checks'])} if owned items fail); "
+          f"full machine {usd(t['full_machine_hardware'])}; shop time and services apart: {usd(t['services_order_rows'])}")
+    print(f"before: {usd(t['before_hardware_order_rows'])} hardware (order rows)")
+    if "--check" in argv and not t["passes"]:
+        print(f"FAIL: the now total {usd(t['now_total'])} is over the {usd(CAP)} hardware cap", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
