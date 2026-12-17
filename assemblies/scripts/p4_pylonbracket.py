@@ -38,7 +38,7 @@ def build():
     a = lib.Asm(PART_ID, TITLE)
     # axes: X aft, Y outboard, Z up; engine centerline on X
 
-    c = a.comp("nacelle", "Trent XWB nacelle (fan 118 in)", role="context", explode=(0, 0, -1.2), order=0,
+    c = a.comp("nacelle", "Trent XWB nacelle and fan (118 in, 22 blades)", role="context", explode=(0, 0, -1.2), order=0,
                grade="D", note="fan diameter stated; nacelle lines est.")
     nac = lib.lathe("nacelle", [(FAN_R + 0.02, -2.6), (NAC_R - 0.05, -2.75), (NAC_R, -2.2), (NAC_R, 0.6),
                                 (1.45, 2.1), (1.38, 2.1), (FAN_R + 0.03, -2.2), (FAN_R + 0.02, -2.6)], M("paint_white"),
@@ -49,6 +49,15 @@ def build():
             loc=(3.0, 0, 0), seg=48)
     lib.cyl("spinner", 0.45, 0.6, M("paint_white"), r2=0.02, rot=(0, math.radians(-90), 0), loc=(-2.0, 0, 0),
             parent=c.root, seg=48)
+    # the fan: 22 swept titanium blades (Rolls-Royce's stated count), twisted about their span (shape est.)
+    for b in range(22):
+        th = 2 * math.pi * b / 22
+        r_mid = 0.5 * (0.46 + FAN_R - 0.01)
+        bl = lib.box(f"fan_blade{b}", (0.34, 0.018, FAN_R - 0.47), M("ti64"),
+                     loc=(-1.93, r_mid * math.cos(th), r_mid * math.sin(th)), parent=c.root)
+        bl.rotation_mode = "ZYX"
+        bl.rotation_euler = (th - math.pi / 2, 0, math.radians(48))
+    lib.cyl("fan_hub", 0.47, 0.30, M("ti64"), rot=(0, math.radians(90), 0), loc=(-2.08, 0, 0), parent=c.root, seg=48)
 
     c = a.comp("wing", "Wing segment (front spar to trailing edge)", role="occluder", explode=(0, 0, 1.2), order=1,
                grade="D")

@@ -37,7 +37,15 @@ all six primary meshes were in the catalog and built cleanly.
 | ![P5](stills/P5-kickbracket-exploded.jpg) | ![P6](stills/P6-horn-exploded.jpg) |
 
 Each still has an inset of the printed part alone (the parts are 4 to 30 cm across, so in a scene several meters wide
-they are a few pixels) and, bottom right, the last frame of the assembly shot.
+they are a few pixels) and, bottom right, the last frame of the assembly shot. Those last frames, where each
+animation ends with the part highlighted and its occluders ghosted, rendered at full quality:
+
+| | | |
+|---|---|---|
+| ![P1 in place](stills/P1-injector-in-place.jpg) | ![P2 in place](stills/P2-tank-in-place.jpg) | ![P3 in place](stills/P3-fuelnozzle-in-place.jpg) |
+| P1: the injector at the head of the chamber | P2: the tank on the propulsion deck | P3: the tip in its swirler cup |
+| ![P4 in place](stills/P4-pylonbracket-in-place.jpg) | ![P5 in place](stills/P5-kickbracket-in-place.jpg) | ![P6 in place](stills/P6-horn-in-place.jpg) |
+| P4: the bracket on a pylon rib, holding a harness clamp | P5: the bracket on the floor against the left kick panel | P6: the horn on the receiver, facing the reflector |
 
 ## Fidelity
 

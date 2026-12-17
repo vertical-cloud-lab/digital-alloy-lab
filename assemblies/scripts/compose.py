@@ -266,6 +266,12 @@ def draw_chart(img, kind, pid, p):
 
 # ------------------------------------------------------------------------------------------------ stills
 
+def in_place(key):
+    """The anchor in place: the assembly shot's last frame, from the high-quality hero render when there is one."""
+    hero = os.path.join(OUT, key, "hero", "f0120.png")
+    return hero if os.path.exists(hero) else os.path.join(OUT, key, "assembly", "f0120.png")
+
+
 def wrap_px(d, text, ff, maxw):
     lines, cur = [], ""
     for w in text.split():
@@ -333,7 +339,7 @@ def labeled_still(key):
     if os.path.exists(aj):
         cap += " ({} x {} x {} mm)".format(*json.load(open(aj))["dims_mm"])
     inset(base, d, os.path.join(exp, "anchor.png"), (16, H - 36 - ih, iw, ih), cap, ORANGE)
-    inset(base, d, os.path.join(OUT, key, "assembly", "f0120.png"), (W - 16 - iw, H - 36 - ih, iw, ih),
+    inset(base, d, in_place(key), (W - 16 - iw, H - 36 - ih, iw, ih),
           "In place: end of the assembly shot", ORANGE)
     title = f"{m['id']}: {m['name']} ({m['mat']}; grade {m['grade']})"
     d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
@@ -358,7 +364,7 @@ def evidence_panel(key):
     """Our render of the part in place beside the public photos, drawings and test images, each credited."""
     m = META[key]
     tiles = []
-    rend = os.path.join(OUT, key, "assembly", "f0120.png")
+    rend = in_place(key)
     if os.path.exists(rend):
         tiles.append((rend, f"Render, for comparison: the printed part in place at the end of the assembly shot "
                             f"(reconstruction; part grade {m['grade']}, surroundings {m['sys_grade']}).", True))
