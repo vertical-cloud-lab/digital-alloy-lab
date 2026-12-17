@@ -731,6 +731,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 24863 | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their heater plate) | 7 x 1 each | $0.09 | $0.63 |  | B0193 | [link](https://boltdepot.com/Product-Details?product=24863) |
 | 24894 | Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well block | 4 x 1 each | $0.12 | $0.48 |  | B0295 | [link](https://boltdepot.com/Product-Details?product=24894) |
 | 2565 | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | 4 x 1 each | $0.18 | $0.72 |  | B0182 | [link](https://boltdepot.com/Product-Details?product=2565) |
+| 25699 | Socket set screw, M3 x 0.5 x 5 mm, dog point, 18-8 stainless (MK-29c's heater plate onto its rod's dimple) | 3 x 1 each | $0.10 | $0.30 |  | B0194 | [link](https://boltdepot.com/Product-Details?product=25699) |
+| 25701 | Socket set screw, M3 x 0.5 x 10 mm, dog point, 18-8 stainless (the T3 and Ø40 heater plates onto their rods) | 4 x 1 each | $0.14 | $0.56 |  | B0195 | [link](https://boltdepot.com/Product-Details?product=25701) |
 | 2966 | M6 fender washer, 30 mm OD (or a 1/4 x 1-1/4 in. US fender washer), zinc plated steel | 10 x 1 each | $0.17 | $1.70 |  | B0020 | [link](https://boltdepot.com/Product-Details?product=2966) |
 | 2978 | 3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.063 in.) | 22 x 1 each | $0.06 | $1.32 |  | B0021 | [link](https://boltdepot.com/Product-Details?product=2978) |
 | 2998 | 1/2 in. USS flat washer, zinc plated steel | 4 x 1 each | $0.18 | $0.72 |  | B0086 | [link](https://boltdepot.com/Product-Details?product=2998) |
@@ -752,8 +754,8 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 6363 | Socket head cap screw, M2 x 0.4 x 6 mm, 18-8 stainless: MK-27b (PEEK plate) from below into MK-27a's taps | 4 x 1 each | $0.10 | $0.40 |  | B0296 | [link](https://boltdepot.com/Product-Details?product=6363) |
 | 6367 | Socket head cap screw, M2 x 0.4 x 16 mm, 18-8 stainless: MK-27a and MK-27c through their PEEK base plates into the T3 block | 6 x 1 each | $0.19 | $1.14 |  | B0297 | [link](https://boltdepot.com/Product-Details?product=6367) |
 | 6382 | Socket head cap screw, M3 x 0.5 x 16 mm, 18-8 stainless: MK-11b (exhaust collector) to the well block | 4 x 1 each | $0.06 | $0.24 |  | B0298 | [link](https://boltdepot.com/Product-Details?product=6382) |
-| 6392 | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 15 x 1 each | $0.08 | $1.20 |  | B0194 | [link](https://boltdepot.com/Product-Details?product=6392) |
-| 6394 | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | 14 x 1 each | $0.09 | $1.26 |  | B0195 | [link](https://boltdepot.com/Product-Details?product=6394) |
+| 6392 | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 15 x 1 each | $0.08 | $1.20 |  | B0196 | [link](https://boltdepot.com/Product-Details?product=6392) |
+| 6394 | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | 14 x 1 each | $0.09 | $1.26 |  | B0197 | [link](https://boltdepot.com/Product-Details?product=6394) |
 | 6401 | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | 8 x 1 each | $0.18 | $1.44 |  | B0099 | [link](https://boltdepot.com/Product-Details?product=6401) |
 | 6402 | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless | 8 x 1 each | $0.20 | $1.60 |  | B0100 | [link](https://boltdepot.com/Product-Details?product=6402) |
 | 6407 | Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless | 10 x 1 each | $0.12 | $1.20 |  | B0036 | [link](https://boltdepot.com/Product-Details?product=6407) |
@@ -774,8 +776,6 @@ Packs to order for one FT-1 (with its three beds), spares included. The shop rou
 | 7218 | Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless | 14 x 1 each | $0.06 | $0.84 |  | B0082 | [link](https://boltdepot.com/Product-Details?product=7218) |
 | 7219 | Button head socket cap screw M3 x 0.5 x 8 mm, 18-8 stainless | 6 x 1 each | $0.06 | $0.36 |  | B0083 | [link](https://boltdepot.com/Product-Details?product=7219) |
 | 7315 | M6 fender washer, 6 x 18 mm, 18-8 stainless (over the cabinet's 11.1 mm foot holes) | 12 x 1 each | $0.12 | $1.44 |  | B0022 | [link](https://boltdepot.com/Product-Details?product=7315) |
-| 8707 | Socket set screw, M3 x 0.5 x 6 mm, cup point, 18-8 stainless (MK-29c's heater plate onto its rod's dimple) [substitute: Bolt Depot 8707, cup point instead of dog point: Bolt Depot sells M3 18-8 dog points in 3, 4, 5, 8 and 10 mm only] | 3 x 1 each | $0.09 | $0.27 |  | B0196 | [link](https://boltdepot.com/Product-Details?product=8707) |
-| 8710 | Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (the T3 and Ø40 heater plates onto their rods) [substitute: Bolt Depot 8710, Cup point instead of dog point: Bolt Depot sells M3 18-8 dog point only up to 10 mm] | 4 x 1 each | $0.12 | $0.48 |  | B0197 | [link](https://boltdepot.com/Product-Details?product=8710) |
 | 8733 | Set screw, M6 x 1.0 x 10, 18-8 stainless, cup point: joins the post's M6 tap to MK-20a's M6 tap | 3 x 1 each | $0.14 | $0.42 |  | B0489 | [link](https://boltdepot.com/Product-Details?product=8733) |
 
 ## Baker's Gas & Welding (Harris): $149

@@ -120,7 +120,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | S6 | Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tub… | soon | ME Orders | $32.44 | 2 | $32.86 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | ME Orders | $980.00 | 1 | $1,010 |
 | F1e | Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 mm overflow slot t… | wait | quote or PO | $350.00 | 1 | $800.00 |
-| F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.… | wait | ME Orders | $420.75 | 13 | $187.13 |
+| F1t | FT-1T3 stock: 6061 for the T3 block (2 x 4 x 6 in.), platen (1 x 2-1/2 x 12 in.… | wait | ME Orders | $420.75 | 13 | $187.20 |
 | G2b | Second size-300 argon cylinder (rental and fill) and a two-cylinder manifold wi… | wait | ME Orders | $260.00 | 6 | $480.00 |
 | G3b | FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 feed tube and bulkhea… | wait | ME Orders | $1,000 | 12 | $1,370 |
 | G8 | Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 … | wait | ME Orders | $791.00 | 1 | $791.00 |
@@ -322,6 +322,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [24863](https://boltdepot.com/Product-Details?product=24863) | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their … | 5 each | 7 | $0.63 | B0193 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [24894](https://boltdepot.com/Product-Details?product=24894) | Socket head cap screw, M3 x 0.5 x 14 mm, 316 stainless: MK-11a (slot nozzle) to the well … | 2 each | 4 | $0.48 | B0295 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [2565](https://boltdepot.com/Product-Details?product=2565) | Hex nut, 3/8-16, 18-8 stainless (the deck's clamp cups on the box's front panel studs) | 2 each | 4 | $0.72 | B0182 |
+| soon | ME Orders | 2027-01-04 | Bolt Depot | [25701](https://boltdepot.com/Product-Details?product=25701) | Socket set screw, M3 x 0.5 x 10 mm, dog point, 18-8 stainless (the T3 and Ø40 heater plat… | 2 each | 4 | $0.56 | B0195 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [2966](https://boltdepot.com/Product-Details?product=2966) | M6 fender washer, 30 mm OD (or a 1/4 x 1-1/4 in. US fender washer), zinc plated steel | 8 each | 10 | $1.70 | B0020 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [2978](https://boltdepot.com/Product-Details?product=2978) | 3/8 in. SAE flat washer, zinc plated steel (0.406 ID x 0.734 OD x 0.063 in.) | 20 each | 22 | $1.32 | B0021 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [2998](https://boltdepot.com/Product-Details?product=2998) | 1/2 in. USS flat washer, zinc plated steel | 2 each | 4 | $0.72 | B0086 |
@@ -341,8 +342,8 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [5188](https://boltdepot.com/Product-Details?product=5188) | M6 x 1.0 x 12 mm Phillips pan head machine screw, 18-8 stainless (DIN rails into the back… | 22 each | 25 | $5.50 | B0408 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [6232](https://boltdepot.com/Product-Details?product=6232) | M8 x 1.25 x 80 mm hex head bolt, class 8.8 steel, zinc plated (DIN 931, partly threaded) | 24 each | 27 | $18.90 | B0013 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [6382](https://boltdepot.com/Product-Details?product=6382) | Socket head cap screw, M3 x 0.5 x 16 mm, 18-8 stainless: MK-11b (exhaust collector) to th… | 2 each | 4 | $0.24 | B0298 |
-| soon | ME Orders | 2026-12-17 | Bolt Depot | [6392](https://boltdepot.com/Product-Details?product=6392) | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 13 each | 15 | $1.20 | B0194 |
-| soon | ME Orders | 2026-12-17 | Bolt Depot | [6394](https://boltdepot.com/Product-Details?product=6394) | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through t… | 12 each | 14 | $1.26 | B0195 |
+| soon | ME Orders | 2026-12-17 | Bolt Depot | [6392](https://boltdepot.com/Product-Details?product=6392) | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | 13 each | 15 | $1.20 | B0196 |
+| soon | ME Orders | 2026-12-17 | Bolt Depot | [6394](https://boltdepot.com/Product-Details?product=6394) | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through t… | 12 each | 14 | $1.26 | B0197 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [6401](https://boltdepot.com/Product-Details?product=6401) | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | 6 each | 8 | $1.44 | B0099 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [6402](https://boltdepot.com/Product-Details?product=6402) | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless | 6 each | 8 | $1.60 | B0100 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [6407](https://boltdepot.com/Product-Details?product=6407) | Socket cap screw M5 x 0.8 x 10 mm, 18-8 stainless | 8 each | 10 | $1.20 | B0036 |
@@ -362,7 +363,6 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [7218](https://boltdepot.com/Product-Details?product=7218) | Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless | 12 each | 14 | $0.84 | B0082 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [7219](https://boltdepot.com/Product-Details?product=7219) | Button head socket cap screw M3 x 0.5 x 8 mm, 18-8 stainless | 4 each | 6 | $0.36 | B0083 |
 | soon | ME Orders | 2026-12-17 | Bolt Depot | [7315](https://boltdepot.com/Product-Details?product=7315) | M6 fender washer, 6 x 18 mm, 18-8 stainless (over the cabinet's 11.1 mm foot holes) | 10 each | 12 | $1.44 | B0022 |
-| soon | ME Orders | 2027-01-04 | Bolt Depot | [8710](https://boltdepot.com/Product-Details?product=8710) | Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (the T3 and Ø40 heater plates on… | 2 each | 4 | $0.48 | B0197 |
 | soon | ME Orders | 2027-01-04 | Bolt Depot | [8733](https://boltdepot.com/Product-Details?product=8733) | Set screw, M6 x 1.0 x 10, 18-8 stainless, cup point: joins the post's M6 tap to MK-20a's … | 1 each | 3 | $0.42 | B0489 |
 | soon | ME Orders | 2026-12-17 | Brennan Industries | [N2404-04-04-SS](https://brennaninc.com/n2404-04-04-ss/) | Male connector, 1/4 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Bren… | 2 each | 2 | $47.98 | B0242 |
 | soon | ME Orders | 2026-12-17 | Brennan Industries | [N2404-06-04-SS](https://brennaninc.com/n2404-06-04-ss/) | Male connector, 3/8 in. tube x 1/4 NPT male, 316 stainless, two-ferrule compression (Bren… | 7 each | 7 | $197.33 | B0243 |
@@ -480,9 +480,9 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [21678](https://boltdepot.com/Product-Details?product=21678) | Hex nut, nylon, M4 x 0.7: holds the AE thumb screw in MK-15d's 4.5 hole | 1 each | 3 | $0.78 | B0462 |
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [22468](https://boltdepot.com/Product-Details?product=22468) | Socket head cap screw, M3 x 0.5 x 6 mm, 316 stainless (carriage bracket to the X-LSM carr… | 9 each | 11 | $1.10 | B0187 |
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [22817](https://boltdepot.com/Product-Details?product=22817) | Socket button head screw, M3 x 0.5 x 6 mm, 316 stainless (hopper end wall to the arm, fro… | 4 each | 6 | $0.66 | B0235 |
+| wait | ME Orders | 2026-12-17 | Bolt Depot | [25699](https://boltdepot.com/Product-Details?product=25699) | Socket set screw, M3 x 0.5 x 5 mm, dog point, 18-8 stainless (MK-29c's heater plate onto … | 1 each | 3 | $0.30 | B0194 |
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [6363](https://boltdepot.com/Product-Details?product=6363) | Socket head cap screw, M2 x 0.4 x 6 mm, 18-8 stainless: MK-27b (PEEK plate) from below in… | 2 each | 4 | $0.40 | B0296 |
 | wait | ME Orders | 2026-12-17 | Bolt Depot | [6367](https://boltdepot.com/Product-Details?product=6367) | Socket head cap screw, M2 x 0.4 x 16 mm, 18-8 stainless: MK-27a and MK-27c through their … | 4 each | 6 | $1.14 | B0297 |
-| wait | ME Orders | 2026-12-17 | Bolt Depot | [8707](https://boltdepot.com/Product-Details?product=8707) | Socket set screw, M3 x 0.5 x 6 mm, cup point, 18-8 stainless (MK-29c's heater plate onto … | 1 each | 3 | $0.27 | B0196 |
 | wait | ME Orders | 2026-12-17 | Brennan Industries | [N2404-12-12-SS](https://brennaninc.com/n2404-12-12-ss/) | Male connector, 3/4 in. tube x 3/4 NPT male, 316 stainless (Brennan N2404-12-12-SS), into… | 1 each | 1 | $79.36 | B0273 |
 | wait | ME Orders | 2026-12-17 | Brennan Industries | [N2406-08-12-SS](https://brennaninc.com/n2406-08-12-ss/) | Tube-end reducer, 1/2 in. compression x 3/4 in. tube stub, 316 stainless (Brennan N2406-0… | 2 each | 2 | $112.70 | B0274 |
 | wait | ME Orders | 2026-12-17 | Brennan Industries | [N2603-12-12-12-SS](https://brennaninc.com/n2603-12-12-12-ss/) | Union tee, 3/4 in. tube OD, 316 stainless (Brennan N2603-12-12-12-SS) | 1 each | 1 | $271.12 | B0275 |

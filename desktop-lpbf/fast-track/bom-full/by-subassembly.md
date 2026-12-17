@@ -115,8 +115,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-18 | screw | Button head socket cap screw M3 x 0.5 x 8 mm, 18-8 stainless | Bolt Depot | 7219 | 4 each | 4 | 4 | $0.24 | CAD | B0083 |
 | L12 | screw | M5 x 0.8 x 10 mm socket button head cap screw, 18-8 stainless (ISO 7380): the loop clamps | Bolt Depot | 6632 | 5 each | 5 | 5 | $0.60 | CAD | B0081 |
 | MK-10 | screw | Set screw M4 x 0.7 x 10 mm, nylon tip, stainless (lens collar onto the lens body) |  |  | 2 each | 2 | 2 | $2.00 | CAD | B0078 |
-| MK-22b | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 4 each | 4 | 8 | $0.36 | CAD | B0195 |
-| MK-22b | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 1 each | 1 | 1 | $0.09 | CAD | B0195 |
+| MK-22b | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 4 each | 4 | 8 | $0.36 | CAD | B0197 |
+| MK-22b | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 1 each | 1 | 1 | $0.09 | CAD | B0197 |
 | MK-18 | screw | Socket cap screw M5 x 0.8 x 20 mm, 18-8 stainless | Bolt Depot | 6410 | 4 each | 4 | 4 | $0.68 | CAD | B0080 |
 | L12 | t-nut | 80/20 13115 M5 standard drop-in T-nut, 30 series (the loop clamps) | 80/20 Inc. | 13115 | 5 each | 5 | 5 | $6.50 | CAD | B0084 |
 | L7 | tube | Polyurethane tubing, 6 mm OD x 4 mm ID, 20 m coil (the head's cooling water in and out, and its purge air) |  |  | 5.826 m | 5.826 | 5.874 | $7.28 | CAD | B0085 |
@@ -141,7 +141,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | L8b | optic | Chamber window, Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, lambda/10, Edmund #29-606 | Edmund Optics | 29-606 | 1 each | 1 | 0 | $905 | CAD | B0097 |
 | L8b | optic | Cover slide, Ø101.6 x 1.0 mm fused silica, uncoated (Esco P140040) | Esco Optics | P140040 | 2 each | 2 | 0 | $245 | CAD | B0098 |
 | MK-02 | screw | Flat head socket cap screw M3 x 0.5 x 20 mm, 18-8 stainless | Bolt Depot | 7217 | 8 each | 8 | 0 | $0.80 | CAD | B0101 |
-| E7 | screw | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless: the fan bracket's feet into rivet nuts in the box's back wall (PROPOSED) | Bolt Depot | 6392 | 4 each | 0 | 0 | $0.32 | estimate | B0194 |
+| E7 | screw | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless: the fan bracket's feet into rivet nuts in the box's back wall (PROPOSED) | Bolt Depot | 6392 | 4 each | 0 | 0 | $0.32 | estimate | B0196 |
 | E7 | screw | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | Bolt Depot | 6401 | 4 each | 0 | 4 | $0.72 | CAD | B0099 |
 | MK-02 | screw | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless | Bolt Depot | 6402 | 4 each | 4 | 0 | $0.80 | CAD | B0100 |
 | E8 | seal | Blanking plug M25 x 1.5, nylon, IP68, for the dump glands from FT-0 on |  |  | 2 each | 2 | 0 | $4.00 | CAD | B0102 |
@@ -245,8 +245,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | C5 | power supply | Zaber PS14S-48V37 power supply, 48 V 3.75 A, with its 48 V cord and IEC C13 to NEMA 5-15P AC cord (both stages) | Zaber | PS14S-48V37 | 1 each | 0 | 1 | $112 | CAD | B0184 |
 | M4 | raw stock | Ground flat stock for the FT-0 spreader bar, 1/2 x 1-1/4 in., cut to 48 x 12 x 30 with shims | McMaster-Carr |  | 0 each | 1 | 0 | $0.00 | CAD | B0185 |
 | H4 | raw stock | Machinable glass-mica ceramic (Macor) rod, 5/16 in. dia x 6 in., for the well blocks' standoffs (MK-03s, MK-24s: 12.7 long, cut on a diamond saw and drilled) | McMaster-Carr | 8489K75 | 113.6 mm | 56.8 | 56.8 | $51.13 | CAD | B0186 |
-| H3 | screw | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | Bolt Depot | 6394 | 1 each | 1 | 1 | $0.09 | estimate | B0195 |
-| H3 | screw | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | Bolt Depot | 6392 | 1 each | 1 | 1 | $0.08 | CAD | B0194 |
+| H3 | screw | M4 x 0.7 x 12 mm socket head cap screw, 18-8 stainless (the standoff's foot, up through the deck) | Bolt Depot | 6394 | 1 each | 1 | 1 | $0.09 | estimate | B0197 |
+| H3 | screw | M4 x 0.7 x 8 mm socket head cap screw, 18-8 stainless (the clamp onto the standoff) | Bolt Depot | 6392 | 1 each | 1 | 1 | $0.08 | CAD | B0196 |
 | MK-05 | screw | Socket flat head screw, M2 x 0.4 x 8 mm, 90 deg, 316 stainless (substrate discs to their heater plate) | Bolt Depot | 24863 | 5 each | 3 | 3 | $0.45 | CAD | B0193 |
 | H4 | screw | Socket head cap screw, M3 x 0.5 x 35 mm, 316 stainless (up through the deck and a Macor standoff into the well block) | Bolt Depot | 22476 | 8 each | 4 | 4 | $2.32 | CAD | B0188 |
 | MK-17 | screw | Socket head cap screw, M3 x 0.5 x 6 mm, 316 stainless (FT-0 lead terminal bracket MK-17b under the gland) | Bolt Depot | 22468 | 0 each | 2 | 0 | $0.00 | CAD | B0187 |
@@ -258,8 +258,8 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | MK-15 | screw | Socket head screw, M5 x 0.8 x 12 mm, 316 stainless (bracket plate up into the riser) | McMaster-Carr | 92290A228 | 4 each | 0 | 4 | $1.84 | CAD | B0199 |
 | MK-07 | screw | Socket head screw, M5 x 0.8 x 25 mm, 316 stainless (rod gland plate up into the box deck, on bonded seals) | McMaster-Carr | 92290A252 | 4 each | 4 | 0 | $2.42 | estimate | B0200 |
 | MK-15 | screw | Socket head screw, M6 x 1 x 16 mm, 316 stainless (bracket plate to the base rails' T-nuts) | McMaster-Carr | 92290A321 | 4 each | 0 | 4 | $2.45 | CAD | B0201 |
-| MK-25 MK-04 | screw | Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (the T3 and Ø40 heater plates onto their rods) [substitute: Bolt Depot 8710, Cup point instead of dog point: Bolt Depot sells M3 18-8 dog point only up to 10 mm] | Bolt Depot | 8710 | 2 each | 1 | 1 | $0.24 | CAD | B0197 |
-| MK-29 | screw | Socket set screw, M3 x 0.5 x 6 mm, cup point, 18-8 stainless (MK-29c's heater plate onto its rod's dimple) [substitute: Bolt Depot 8707, cup point instead of dog point: Bolt Depot sells M3 18-8 dog points in 3, 4, 5, 8 and 10 mm only] | Bolt Depot | 8707 | 1 each | 0 | 0 | $0.09 | CAD | B0196 |
+| MK-25 MK-04 | screw | Socket set screw, M3 x 0.5 x 10 mm, dog point, 18-8 stainless (the T3 and Ø40 heater plates onto their rods) | Bolt Depot | 25701 | 2 each | 1 | 1 | $0.28 | CAD | B0195 |
+| MK-29 | screw | Socket set screw, M3 x 0.5 x 5 mm, dog point, 18-8 stainless (MK-29c's heater plate onto its rod's dimple) | Bolt Depot | 25699 | 1 each | 0 | 0 | $0.10 | CAD | B0194 |
 | MK-07 | seal | Bonded sealing washer (Dowty), M5, stainless ring with FKM lip (under the gland screws' heads) [substitute: Fastenal 33163, Row wants an M5 Dowty washer with an FKM lip] | Fastenal | 33163 | 4 each | 4 | 4 | $0.88 | CAD | B0202 |
 | H4 | seal | Fiberglass rope, 1/8 in. (3 mm), high temperature, for the plates' 3 x 3 mm wiper grooves | MSC Industrial Supply | 31949993 | 493.586 mm | 116.114 | 116.114 | $0.69 | CAD | B0203 |
 | MK-07 | seal | O-ring AS568-031 (1-3/4 in. ID x 1/16 in.), FKM (Viton) (the gland's face seal) | MSC Industrial Supply | 45289303 | 1 each | 1 | 1 | $0.93 | CAD | B0205 |
@@ -338,7 +338,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | B6 | safety | Snap hook for 3/16 in. chain, zinc plated steel, about 2-1/2 in. [substitute: Fastenal 0500498, 3/16 in. x 2 in. zinc plated spring snap] | Fastenal | 0500498 | 4 each | 2 | 2 | $10.64 | CAD | B0259 |
 | G6 | screw | Button head socket screw, M4 x 0.7 x 10 mm, 18-8 stainless: the OX-6s' 4 x 4 boxes to the panel plate (G-07) and to their stand (G-06) | Bolt Depot | 6623 | 4 each | 4 | 4 | $0.32 | estimate | B0264 |
 | G1b | screw | Screws holding the RMC-104 to the panel's face ('flowmeter screwed to the panel's face', gv_model JOINTS) |  |  | 4 each | 0 | 0 | $1.20 | estimate | B0261 |
-| G10 | screw | Socket head cap screw, M4 x 0.7 x 8 mm, 18-8 stainless: the valve brackets into M4 taps in the panel plate | Bolt Depot | 6392 | 8 each | 10 | 10 | $0.64 | estimate | B0194 |
+| G10 | screw | Socket head cap screw, M4 x 0.7 x 8 mm, 18-8 stainless: the valve brackets into M4 taps in the panel plate | Bolt Depot | 6392 | 8 each | 10 | 10 | $0.64 | estimate | B0196 |
 | G10 | screw | Socket head cap screw, M5 x 0.8 x 12 mm, 18-8 stainless: the panel's feet into the plate's taps, the OX-6 stand's two pieces, and the HEPA cradle's V blocks | Bolt Depot | 6408 | 10 each | 10 | 10 | $1.20 | estimate | B0263 |
 | G10 | screw | Wood screw, #10 x 3/4 in., pan head, 18-8 stainless: the panel's two feet into the maple bench top (B1) [substitute: Bolt Depot 3882, Bolt Depot has no pan head wood screw in 18-8 #10] | Bolt Depot | 3882 | 4 each | 4 | 4 | $1.16 | estimate | B0262 |
 | G3b | seal | SWAK anaerobic pipe-thread sealant with PTFE, 6 cm3 tube (Swagelok MS-PTS-6), for the NPT joints | Swagelok | MS-PTS-6 | 1 each | 1 | 1 | $25.00 | estimate | B0265 |
@@ -558,7 +558,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | S5 | safety | Safety door switch, direct opening, 2NC/1NO, G1/2 conduit, Omron D4NS-2CF | Digi-Key | Z4035-ND | 2 each | 2 | 2 | $194 | CAD | B0436 |
 | S6 | screw | Button head socket cap screw M3 x 0.5 x 6 mm, 18-8 stainless | Bolt Depot | 7218 | 4 each | 4 | 4 | $0.24 | estimate | B0082 |
 | S1 | screw | M6 x 1.0 x 12 mm button head socket cap screw, 18-8 stainless (the stack-light plate into the post's core) | Bolt Depot | 6644 | 1 each | 1 | 1 | $0.13 | estimate | B0015 |
-| S5 | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 6 each | 6 | 6 | $0.54 | CAD | B0195 |
+| S5 | screw | Socket cap screw M4 x 0.7 x 12 mm, 18-8 stainless | Bolt Depot | 6394 | 6 each | 6 | 6 | $0.54 | CAD | B0197 |
 | S5 | screw | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | Bolt Depot | 6401 | 2 each | 2 | 2 | $0.36 | CAD | B0099 |
 | S5 | screw | Socket cap screw M4 x 0.7 x 35 mm, 18-8 stainless | Bolt Depot | 6401 | 0 each | 0 | 2 | $0.00 | CAD | B0099 |
 | S5 | screw | Socket cap screw M4 x 0.7 x 40 mm, 18-8 stainless | Bolt Depot | 6402 | 2 each | 2 | 0 | $0.40 | CAD | B0100 |

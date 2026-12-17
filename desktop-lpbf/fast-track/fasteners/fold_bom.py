@@ -44,11 +44,14 @@ MK29_PART = "Heater plate Ø24.8 x 24 (MK-29)"
 TOOLS_SUB = "Assembly tools"     # added to bom-full/lines.py SUBASSEMBLIES (issue 485)
 TOOL_PRICE = ("estimate: distributor prices seen 2026-12-17 (Wera 7441 GBP 69 ex VAT at Rapid; 7442 about EUR 153 at "
               "Buerklin; Click-Torque A 5 GBP 127-172 ex VAT in the UK, USD 128-258 on eBay US); no US list price read")
+DOG_READ = ("reads.csv boltdepot.com 2026-12-17 (pass 2: Bolt Depot - Metric set screws, Allen, Dog point, "
+            "Stainless steel 18-8 (A-2), 3mm x 0.5mm)")
 WERA = "https://www.wera.de/en-nz/tools/series-7400-kraftform-adjustable-torque-screwdrivers-01-30-nm-with-" \
        "rapidaptor-quick-release-chuck"
 
 # ---------------------------------------------------------------------------------------------------- edits
-# find: the line as it was (every field given must match); set: the fields that change. A line already showing every
+# find: the line as it was (every field given must match; a tuple lists the states it may be in); set: the fields
+# that change. A line already showing every
 # `set` value is already done.
 EDITS = [
     dict(file="frame.csv", joint="B3",
@@ -75,49 +78,59 @@ EDITS = [
                        "same: M4 x 40 over a 2.5 mm spacer or three M4 washers"},
          why="the holder's 4 screws: x 40 over 3 washers (5.4 mm in MK-02c's thread), not x 35 (2.8 mm)"),
     dict(file="bed-recoater.csv", joint="DOG25",
-         find={"part_number": "25700"},
+         find={"part_number": ("25700", "8707")},       # PR 473's line; 8707 was this run's first pass (a cup point)
          set={"parts_csv_id": "MK-29",
-              "description": "Socket set screw, M3 x 0.5 x 6 mm, cup point, 18-8 stainless (MK-29c's heater plate onto "
-                             "its rod's dimple) [substitute: Bolt Depot 8707, cup point instead of dog point: Bolt Depot "
-                             "sells M3 18-8 dog points in 3, 4, 5, 8 and 10 mm only]",
-              "part_number": "8707", "url": BD + "8707", "match": MK29_PART,
-              "count_basis": "one: MK-29c hole D, 5.9 mm of wall to the rod's socket. An x 6 sunk 1 mm reaches 1 mm into "
-                             "the dimple; an x 8 would stand 1.1 mm proud of the Ø24.8 and jam the plate in its bore "
-                             "(fasteners/schedule.csv DOG25, issue 485); the model draws none",
-              "pack_qty": "100", "pack_usd": "5.96", "alt_pack_qty": "1", "alt_pack_usd": "0.09",
-              "price_source": "reads.csv boltdepot.com 2026-12-17 (pass 2: Bolt Depot - Metric set screws, Allen, Cup "
-                              "point, Stainless steel 18-8 (A-2), 3mm x 0.5mm)",
-              "price_read_utc": "2026-12-17T03:25Z",
-              "notes": "issue 485: was M3 x 8 dog point (25700) for MK-04 and MK-29c. MK-04 moves to the M3 x 12 line "
-                       "(its hole D tapped through to the rod's socket first); MK-29c takes this x 6"},
-         why="MK-29c's dog point: x 6, as its 5.9 mm wall allows; MK-04's moves to x 12"),
-    dict(file="bed-recoater.csv", joint="DOG40",
-         find={"part_number": "8710", "match": "Heater plate 112 x 51 x 24 (MK-25)"},
+              "description": "Socket set screw, M3 x 0.5 x 5 mm, dog point, 18-8 stainless (MK-29c's heater plate onto "
+                             "its rod's dimple)",
+              "part_number": "25699", "url": BD + "25699", "match": MK29_PART,
+              "count_basis": "one: MK-29c hole D, 5.9 mm of wall to the rod's socket. With its shoulder on the rod and "
+                             "its dog in the rod's Ø2.5 dimple, an x 5's top sits about 2-3 mm below the Ø24.8; an x 8 "
+                             "would stand proud and jam the plate in its bore, 0.1 mm a side (fasteners/schedule.csv "
+                             "DOG25, issue 485); the model draws none",
+              "pack_qty": "100", "pack_usd": "6.80", "alt_pack_qty": "1", "alt_pack_usd": "0.10",
+              "price_source": DOG_READ, "price_read_utc": "2026-12-17T03:25Z",
+              "notes": "issue 485: was M3 x 8 dog point (25700) for MK-04 and MK-29c, too short for MK-04's and too "
+                       "long for MK-29c's. MK-04 moves to the M3 x 10 line; MK-29c takes this x 5"},
+         why="MK-29c's dog point: x 5, so its top sits below the Ø24.8 (an x 8 stands proud); MK-04's moves to x 10"),
+    dict(file="bed-recoater.csv", joint="DOG40 T3-DOG",
+         find={"part_number": "8710"},
          set={"parts_csv_id": "MK-25 MK-04",
-              "description": "Socket set screw, M3 x 0.5 x 12 mm, dog point, stainless (the T3 and Ø40 heater plates "
-                             "onto their rods) [substitute: Bolt Depot 8710, Cup point instead of dog point: Bolt Depot "
-                             "sells M3 18-8 dog point only up to 10 mm]",
+              "description": "Socket set screw, M3 x 0.5 x 10 mm, dog point, 18-8 stainless (the T3 and Ø40 heater "
+                             "plates onto their rods)",
+              "part_number": "25701", "url": BD + "25701",
               "match": "Heater plate 112 x 51 x 24 (MK-25) || " + MK04_PART,
-              "count_basis": "one a plate: MK-25 hole E and MK-04 hole D (M3 x 12); the model draws none. MK-04 D must be "
-                             "tapped through to the rod's socket first, as MK-25 E is: its 9 mm thread stops short of "
-                             "the rod (fasteners/README.md, issue 485)"},
-         why="MK-04's dog point: no length reaches the rod through its 9 mm thread; once tapped to the socket, an x 12 "
-             "sunk 2.5 mm does, as on MK-25"),
+              "count_basis": "one a plate: MK-25 hole E (10.5 mm of wall to the rod's socket) and MK-04 hole D (13.4 mm, "
+                             "once it is tapped through to the socket); the model draws none. With its shoulder on the "
+                             "rod and its dog in the rod's Ø2.5 dimple, an x 10's top sits about 1.5-2.5 mm below "
+                             "MK-25's side face and 4.5-5.5 mm below MK-04's OD (fasteners/schedule.csv T3-DOG, DOG40, "
+                             "issue 485)",
+              "pack_qty": "100", "pack_usd": "9.28", "alt_pack_qty": "1", "alt_pack_usd": "0.14",
+              "price_source": DOG_READ, "price_read_utc": "2026-12-17T03:25Z",
+              "notes": "issue 485: was an M3 x 12 cup point (8710), standing in for the x 12 dog point Bolt Depot "
+                       "doesn't sell. An x 12 cup point would stand about 0.9 mm proud of MK-25's side face and jam "
+                       "the plate in its 112.20 x 51.20 bore (0.085-0.115 mm a side); Bolt Depot's x 10 dog point sits "
+                       "below it on both plates, with the dog the drawings ask for"},
+         why="MK-25's and MK-04's set screw: a real dog point, x 10; the x 12 cup point stood proud of MK-25's side"),
 ]
 
 # the hole table's two set-screw rows follow the lines above (gaps.py fails on a part number no line orders)
 HOLE_EDITS = [
     dict(find={"fab_hole": "MK-04 D"}, joint="DOG40",
-         set={"bom_line": "Bolt Depot 8710 M3 x 12 set screw, cup point (1), once hole D is tapped to the socket",
+         set={"bom_line": "Bolt Depot 25701 M3 x 10 set screw, dog point (1), once hole D is tapped to the socket",
               "note": "FLAG (reach): the 9 mm thread stops about 4.5 mm short of the rod, so no screw reaches it; tap "
-                      "it through to the socket, as MK-25 E is, then an M3 x 12 sunk 2.5 mm puts 1 mm in the dimple "
-                      "(issue 485, fasteners/schedule.csv DOG40)"},
-         why="MK-04's set screw is the M3 x 12 now"),
+                      "it through to the socket, as MK-25 E is, then an M3 x 10 dog point sits 4.5-5.5 mm below the OD "
+                      "with its dog in the dimple (issue 485, fasteners/schedule.csv DOG40)"},
+         why="MK-04's set screw is the M3 x 10 dog point now"),
     dict(find={"fab_hole": "MK-29c D"}, joint="DOG25",
-         set={"bom_line": "Bolt Depot 8707 M3 x 6 set screw, cup point (1)",
-              "note": "x 6: hole D has 5.9 mm of wall to the socket, and an x 8 would stand proud of the Ø24.8 "
-                      "(issue 485, fasteners/schedule.csv DOG25)"},
-         why="MK-29c's set screw is the M3 x 6 now"),
+         set={"bom_line": "Bolt Depot 25699 M3 x 5 set screw, dog point (1)",
+              "note": "x 5: hole D has 5.9 mm of wall to the socket; its top sits about 2-3 mm below the Ø24.8, and an "
+                      "x 8 would stand proud (issue 485, fasteners/schedule.csv DOG25)"},
+         why="MK-29c's set screw is the M3 x 5 dog point now"),
+    dict(find={"fab_hole": "MK-25 E"}, joint="T3-DOG",
+         set={"bom_line": "Bolt Depot 25701 M3 x 10 set screw, dog point (1)",
+              "note": "x 10, not x 12: hole E has 10.5 mm of wall to the socket, so an x 12 would stand proud of the "
+                      "side face and jam the plate in its 112.20 x 51.20 bore (issue 485, fasteners/schedule.csv T3-DOG)"},
+         why="MK-25's set screw is the M3 x 10 dog point now"),
 ]
 
 # ---------------------------------------------------------------------------------------------------- new lines
@@ -271,6 +284,11 @@ NEW = [
 ]
 
 
+def found(r, find):
+    """True if the row matches `find`; a value given as a tuple lists every state the field may be in."""
+    return all(r.get(k) in (v if isinstance(v, tuple) else (v,)) for k, v in find.items())
+
+
 def read(path):
     with open(path, newline="") as fh:
         raw = fh.read()
@@ -300,7 +318,7 @@ def main(argv=None):
     for e in EDITS:
         head, rows, _ = files[e["file"]]
         done = [i for i, r in enumerate(rows) if all(r.get(k) == v for k, v in e["set"].items())]
-        todo = [i for i, r in enumerate(rows) if all(r.get(k) == v for k, v in e["find"].items())]
+        todo = [i for i, r in enumerate(rows) if found(r, e["find"])]
         if done:
             log.append(dict(file=e["file"], line=done[0] + 2, action="already done", joint=e["joint"], why=e["why"]))
             continue
@@ -325,7 +343,7 @@ def main(argv=None):
                         joint=n["joint"], why=n["why"]))
     hhead, hrows, hraw = read(HOLES)
     for e in HOLE_EDITS:
-        i = next(i for i, r in enumerate(hrows) if all(r.get(k) == v for k, v in e["find"].items()))
+        i = next(i for i, r in enumerate(hrows) if found(r, e["find"]))
         r = hrows[i]
         if all(r.get(k) == v for k, v in e["set"].items()):
             log.append(dict(file=HOLES.name, line=i + 2, action="already done", joint=e["joint"], why=e["why"]))
