@@ -356,6 +356,7 @@ nothing else. When a run uploads an LPBF video, or settles a build or assembly q
 PR 266, issue 260 and the threads stacked on them), post it there before the run ends. Post sparingly:
 at most one top-level message per run, and none for progress notes or research-only threads. Post
 only through `scripts/lpbf_slack.py`, and follow the `lpbf-slack` skill (`.claude/skills/lpbf-slack/`).
+YouTube comments on the LPBF videos are logged in issue 487 (`scripts/yt_feedback.py`, same skill).
 Never print the token.
 
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
