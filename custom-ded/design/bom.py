@@ -141,10 +141,11 @@ R = [
     # ---------------- Return monitor (issue 514: analysis/back-reflection/README.md, "The return monitor") ----------
     ("Return monitor", "Return photodiode: InGaAs PIN, 1 mm, TO-18, about 0.6 A/W "
      "at 1,080 nm, in the head's camera port behind the filters (the coaxial-head CAD child's boss holds it). Now",
-     "Hamamatsu", "G12180-010A", 1, 100.00, "estimate", "", "", "weeks",
-     "price not readable (Digi-Key's API returned 401 and its pages a bot check; estimate). Low: a bare Si FDS1010 "
-     "(Thorlabs, $65.46 read 2026-12-17T09:22Z through the lab Pi's tunnel); high: an amplified Si detector, PDA100A2 "
-     "(Thorlabs, $439.90 read 09:21Z, https://www.thorlabs.com/item/PDA100A2)", 65.46, 439.90),
+     "Hamamatsu", "G12180-010A", 1, 93.22, "listing", "https://www.findchips.com/search/G12180-010A",
+     "2026-12-17T10:50Z", "weeks",
+     "Newark $80.40-93.22, none in stock there (findchips.com's listing; Digi-Key's API was out of its day's quota). "
+     "Low: Newark's low end; high: an amplified Si detector, PDA100A2 (Thorlabs, $439.90 read 09:21Z through the lab "
+     "Pi's tunnel, https://www.thorlabs.com/item/PDA100A2)", 80.40, 439.90),
     ("Return monitor", "Longpass filter, 1,000 nm cut-on, 25 mm: passes 1,080 nm, blocks the process light. Now",
      "Thorlabs", "FELH1000", 1, 169.26, "list", "https://www.thorlabs.com/item/FELH1000", "2026-12-17T09:21Z",
      "available", "read through the lab Pi's tunnel", 169.26, 169.26),
@@ -164,11 +165,15 @@ R = [
      "chain. Now", "", "", 1, 150.00,
      "estimate", "", "", "weeks",
      "parts, a small PCB and a DIN-rail case (estimate; Digi-Key was not readable: its API returned 401 and its "
-     "pages a bot check)", 80.00, 400.00),
-    ("Return monitor", "Bimetal thermostats, normally closed, about 60 C, on the QBH receiver and the nozzle holder, "
-     "in the laser-enable chain. Now", "", "", 2, 15.00, "estimate", "", "", "days",
-     "catch slow heating the photodiode cannot see: on the CL100-class head a pool dish can put 850 W into the nozzle "
-     "holder's bore (analysis/back-reflection); estimate", 20.00, 80.00),
+     "pages a bot check; its API was out of its day's quota on the retry)", 80.00, 400.00),
+    ("Return monitor", "Bimetal thermostats, normally closed (open on rise), about 60 C, TO-220, one M3 screw each, "
+     "on the QBH receiver and the nozzle holder, in the laser-enable chain. Now", "Sensata (Airpax)", "67L060", 2,
+     9.68, "listing", "https://www.findchips.com/search/67L060", "2026-12-17T10:52Z", "days",
+     "Newark $8.29-9.68, 1,112 in stock (findchips.com's listing). They catch slow heating the photodiode cannot "
+     "see: on the CL100-class head a pool dish can put 850 W into the nozzle holder's bore at 10 deg, 700 W at 15 deg "
+     "(analysis/back-reflection). Set point at commissioning, 20-30 K above each part's running temperature (the "
+     "67L series comes in other set points; estimate). High: screw-on disc types with leads (estimate)", 16.58,
+     80.00),
     ("Return monitor", "Monitor cube for a head without a camera port: 45 deg uncoated fused-silica plate between the "
      "collimator and focus modules, with a port for the same detector. Later", "", "", 1, 0.00, "estimate", "", "",
      "weeks", "only if the head bought has no camera port; 0 in the expected total (estimate $300-800)", 0.00,

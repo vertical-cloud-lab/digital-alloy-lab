@@ -15,7 +15,8 @@ scripts here, a sourced value (linked), or marked *estimate*.
   CuNi 90/10 are within 3 % of Cu.
   - A level head over a real pool and bead returns up to 120 W, nearly all onto the holder (core under 1 W).
   - The worst pool shapes are smooth caps centered on the beam, which act as a cat's eye. Through the head's real
-    lenses they send up to 114 W into the core and 740 W into the cladding (§2).
+    lenses they send up to 114 W into the core and 740 W into the cladding (§2). The CAD child's head (Head C) gives
+    the same from its own scan: 119 W and 736 W.
 - **A 10° tilt with the beam pointing along the travel stops it in normal work.** Pushing at 10°, no bead (on a
   plate, on a wall or beside a pad) sends more than 1 W to the fiber end, and a polished plate sends none. Rough cold
   plates still scatter 19-97 W back.
@@ -39,15 +40,17 @@ scripts here, a sourced value (linked), or marked *estimate*.
 - **The monitor.** An InGaAs photodiode goes in the head's camera port, behind a 1,000 nm longpass and a diffuser. It
   reads the return through the camera splitter's small leak at 1,080 nm. It trips when its reading passes **10 % of
   the laser's own output-power signal**.
-  - Every one of the 135 over-limit cases trips, with a 2.75× margin on both sides.
+  - Every one of the 137 over-limit cases trips. The trip sits 2.9× above the highest reading in normal work and
+    2.6× below the lowest hazard.
   - No 10° raster and no start pad reaches the trip.
   - The board cuts the laser's modulation and enable inputs in about 0.15 ms. A relay in the safety chain backs it
     up in about 11 ms (§5).
-  - The same 10 % works for the CAD child's head (Head C), with margins of 6× and 3×.
+  - The same 10 % works for the CAD child's head (Head C), with margins of 6.2× and 3.1×.
   - If a level head is ever used for deposition on Head B, the trip has to go up to 18 %, with only a 1.4× margin.
 - **Inside the CAD child's head, the photodiode has a blind spot.** Its nozzle holder has a 34 mm bore, with the
-  window 133 mm above the tip. A smooth, shallow pool dish 1 mm off the beam at 10° sends 850 W into that bore, and
-  none of it reaches the window. One of the two thermostats (R07) belongs on the nozzle holder (§3, §7).
+  window 133 mm above the tip. In Head C's own pool-cap scan, a smooth, shallow pool dish 1 mm off the beam at 10°
+  sends 850 W into that bore, and none of it reaches the window; at 15°, a dish 1.5 mm off sends 700 W. One of the
+  two thermostats (R07) belongs on the nozzle holder (§3, §7).
 - **Heat.** A clean window warms 15 K from the forward beam alone. A fumed one (0.3 % absorbed a pass, *estimate*)
   warms about 440 K, conduction only.
   - The return at most doubles that, and pushing at 10° adds nothing.
@@ -198,7 +201,22 @@ onto itself.
 
 - At 10° and 15°, the worst caps put no light in the core. But a shallow concave dish (radius 15 mm, 4 mm wide,
   0.13 mm deep) 1 mm off the beam still relays 692 W onto the holder at 10°, and a dish 1.5 mm off gives 509 W at 15°.
-- On Head C, the same 10° dish sends its 850 W into the drawer instead (§3).
+- **Head C**, from its own scan over the same caps (`out/pool_scan_headC.json`). With ideal lenses the worst core is
+  837 W at 0°, 637 W at 3°, 18 W at 6°, 1 W at 10° and 0.2 W at 15°. Rerun through its real lenses
+  (`out/design_headC.md`, W):
+
+  | Tilt | Worst cap for the core | Core | Cladding | Fiber end | Tap (the photodiode's view) |
+  |---:|---|---:|---:|---:|---:|
+  | 0° | radius 19 mm, 2.5 mm wide, centered | 119 | 736 | 863 | 872 |
+  | 3° | dish, radius 19 mm, 4 mm wide, 1 mm off | 81 | 723 | 845 | 854 |
+  | 6° | radius 15 mm, 4 mm wide, 1.5 mm off | 15 | 599 | 741 | 749 |
+  | 10° | dish, radius 10 mm, 4 mm wide, 1.5 mm off | 0 | 32 | 638 | 644 |
+  | 15° | radius 5 mm, 4 mm wide, 1 mm off | 0.5 | 32 | 141 | 143 |
+
+  The 10° cap's 638 W on the holder is the worst fiber-end load at 10°, and the photodiode sees it. The dish that
+  relays 692 W onto Head B's holder at 10° sends 850 W into Head C's nozzle-holder bore instead, where the photodiode
+  can't see it. It is also the worst in Head C's own scan for that bore, and at 15° a dish 1.5 mm off puts 696 W
+  there (§3).
 - These are the cases the trip is for (§5): no realistic bead in the push sector comes near them. They need a pool
   that holds a smooth, steep curvature under the beam (`out/pool_scan.json`; `out/design.md` for the real-lens
   reruns).
@@ -212,7 +230,8 @@ onto itself.
 | 2 layers (86 %) | 132 | 41 | 66 | 31 | 30 |
 
 Powder cuts a level head's return in proportion to how much plate it covers. Tilted, it adds a little diffuse return
-(10-31 W at 10°). NAB and CuNi 90/10 powders are within 5 % of Cu.
+(10-31 W at 10°). NAB and CuNi 90/10 powders are within 5 % of Cu. Head C gives the same at 0° (644, 355 and
+114 W), and 3-10 W from 6° on (`out/summary.md`).
 
 ## 3. Heat in the window, nozzle and head, and where the rest goes
 
@@ -233,11 +252,18 @@ From `run_design.py` ([`out/design.md`](out/design.md)), which reruns the cases 
 - **Head walls (Head B).** The worst is 789 W on the lower tube, from a polished plate at 3°; dragging at 6-10° puts
   280-310 W there. Nothing in the push sector at 10° puts more than 9 W on a wall.
 - **Head C's drawer.** Head C is the CAD child's head: a 34 mm bore in the nozzle holder runs 85 mm up to the
-  window. The worst smooth dish at 10° sends 850 W into it, and 0.1 W reaches the window, so the photodiode can't
-  see it. A thermostat on the nozzle holder catches it in tens of seconds (*estimate*: 850 W into a few hundred
-  grams of metal heats it about 3 K/s). Another option is a 6-8 K rise on the nozzle's 1.5 L/min water outlet. The
-  dish has to hold a smooth 15 mm radius 1 mm off the beam; no realistic bead does that. Of R07's two thermostats,
-  put one on the QBH receiver and one on the nozzle holder.
+  window. In Head C's own pool-cap scan, the worst dish for that bore at 10° (radius 15 mm, 4 mm wide, 1 mm off the
+  beam) sends 850 W into it, and 0.1 W reaches the window, so the photodiode can't see it.
+  - At 15°, a dish 1.5 mm off sends 696 W there. A flat polished plate at 6°, not a working tilt, sends 822 W.
+  - Dragging or moving across the track, beads leave 110-360 W on the walls below the focus lens with the
+    photodiode under its trip. Those directions aren't used.
+  - A thermostat on the nozzle holder catches it in tens of seconds (*estimate*: 850 W into a few hundred grams of
+    metal heats it about 3 K/s). Another option is a 6-8 K rise on the nozzle's 1.5 L/min water outlet.
+  - The dish has to hold a smooth 15 mm radius 1 mm off the beam; no realistic bead does that. Of R07's two
+    thermostats, put one on the QBH receiver and one on the nozzle holder.
+  - `out/monitor_headC.md` lists every case that leaves over 100 W on the head's walls with the photodiode under its
+    trip. On Head B, those come only at 0-6° (caps sending 790-870 W onto the tube below the focus lens), and the
+    design doesn't deposit at those tilts.
 - **Where the rest goes.** In every deposition case, 600-900 W leaves the nozzle region into the chamber. Pushing at
   10°, 873 W leaves toward the travel direction at 22-30° from vertical (5th to 95th percentile).
 
@@ -326,7 +352,7 @@ tap also catches what lands on the head's upper walls.
 signal: Raycus's analog power monitor, 0-8 V for 0-100 % ([R2](sources/laser-makers.md)). The ratio works at any
 power, so it also covers the probe and the ramp (§6).
 
-| Trip at (% of output) | Hazards missed (of 135) | Nuisance trips: 10° push (of 54) | Level head (of 18) | Start pad (of 10) |
+| Trip at (% of output) | Hazards missed (of 137) | Nuisance trips: 10° push (of 54) | Level head (of 18) | Start pad (of 10) |
 |---:|---:|---:|---:|---:|
 | 5 | 0 | 0 | 3 | 0 |
 | 10 | 0 | 0 | 1 | 0 |
@@ -338,9 +364,10 @@ power, so it also covers the probe and the ramp (§6).
 - A hazard is any case over a limit: 250 W on the fiber end or 10 W in the core, among the beads, flat plates, caps
   and powder. The smallest hazard reads 262 W at the tap.
 - Rasters pushing at 6-15° and the grit-blasted pad read at most 35 W, including the floor.
-- **Set the trip at 10 %**, the geometric middle of that gap, which leaves a 2.75× margin on both sides.
+- **Set the trip at 10 %**: the gap's geometric middle is 9.5 %, rounded up. That puts the trip 2.9× above the
+  highest normal reading and 2.6× below the smallest hazard. `out/monitor.md` tabulates every case at 10 %.
 - On Head C (the CAD child's head), the normal work reads at most 16 W (58 W with a level head), and the smallest
-  hazard reads 314 W. So 10 % leaves margins of 6× below and 3× above (`out/monitor_headC.md`).
+  hazard reads 314 W. So 10 % leaves margins of 6.2× and 3.1× (`out/monitor_headC.md`).
 - A level head reads up to 129 W. Allowing level-head deposition moves the middle to 18 %, with a 1.4× margin, too
   thin for a calibration that is good to ±20 %. So the design deposits only tilted, pushing.
 - **Detector-alive check:** while the laser emits, the reading must stay above 0.3 % of output, which is the ghost
@@ -435,7 +462,7 @@ For `custom-ded/cad/coaxial_head.py` on PR 531's branch (read at 96bf6a80). The 
 | Photodiode | **the splitter's side port, 368 mm above the tip, −x face, as drawn.** From the port: ND (only if needed), FELH1000 longpass, DG10-600 diffuser, then the G12180-010A on the axis behind the diffuser | the port sees only the up-going return and the 0.8 % ghost floor (§5) |
 | Seal plate's underside | **Takes about 540 W pushing at 10°**: 117-155 mm from the plate's center (median 148), within ±38° of the push direction (−X). At 15°, 110 W (88-155 mm, ±43°). Make that band a dump: metal, heat-sunk or water-cooled, with a dark, rough finish (black anodize or a ceramic coat), not a mirror. Or work at 15° | `cad_clearance.py` (§3) |
 | Keep-out cone | From the pool: **15-45° from vertical, within ±60° of −X**. All the escaping light falls inside it when pushing at 10-15° (18-38° and ±50°, p1-p99) or moving across within ±45° (24-38°). A bare polished plate sends 811 W in a pencil at 28-33° and ±5°: 217 W/cm² 300 mm away. Anything in the cone below the seal plate must be metal, and the chamber wall the rest reaches needs a dump | `cad_clearance.py` (§3) |
-| Thermostats | one on the QBH receiver, one on the **nozzle holder** (its bore can take 850 W that the photodiode can't see, §3) | R07 |
+| Thermostats | one on the QBH receiver, one on the **nozzle holder** (its bore can take 850 W at 10° and 700 W at 15° that the photodiode can't see, §3) | R07, Sensata 67L060 (TO-220, one M3 screw) |
 | Polymer | the boot and bellows get nothing in any case traced; keep hoses (powder, water, gas) out of the keep-out cone, and route the −X side's hoses up along the head body rather than outward | |
 
 ## 8. BOM rows
@@ -445,21 +472,23 @@ architecture.md §11's table is regenerated from it):
 
 | Line | Item | Expected | Status |
 |---|---|---:|---|
-| R01 | InGaAs photodiode, 1 mm, TO-18 (Hamamatsu G12180-010A) | $100 (*estimate*) | now |
+| R01 | InGaAs photodiode, 1 mm, TO-18 (Hamamatsu G12180-010A) | $93.22 (Newark's listing) | now |
 | R02 | 1,000 nm longpass filter, 25 mm (Thorlabs FELH1000) | $169.26 (list) | now |
 | R03 | ND filter OD 2, 25 mm (Thorlabs NE20B), only if the splitter leaks more than ~2 % | $43.55 (list) | now |
 | R04 | 600-grit ground-glass diffuser, 25 mm (Thorlabs DG10-600) | $18.95 (list) | now |
 | R05 | C-mount to SM1 adapter and SM1 tube (Thorlabs SM1A9 + SM1L10) | $39.37 (list) | now |
 | R06 | Trip board: amplifier, comparator against the laser's own output signal, latch, MOD/EN outputs, relay contact | $150 (*estimate*) | now |
-| R07 | Two NC bimetal thermostats, about 60 °C, on the QBH receiver and the nozzle holder | $30 (*estimate*) | now |
+| R07 | Two NC bimetal thermostats that open at 60 °C, TO-220 (Sensata 67L060), on the QBH receiver and the nozzle holder | $19.36 (Newark's listing, 2 × $9.68) | now |
 | R08 | Monitor cube, for a head without a camera port | $0 in the total ($300-800, *estimate*) | later |
 
-The subsystem comes to $551 expected, $393 low and about $2,000 high (`design/out/bom-totals.md`), inside the $500-1,500
+The subsystem comes to $534 expected, $405 low and about $2,000 high (`design/out/bom-totals.md`), inside the $500-1,500
 that architecture.md §12 set aside.
 
 - Thorlabs prices were read through the lab Pi's tunnel on 2026-12-17 (the runner gets only a script stub).
-- Digi-Key could not be read: its API returned 401 Invalid clientId, and its pages showed a bot check through the
-  tunnel, so I stopped there. R01, R06 and R07 are estimates.
+- R01 and R07 are Newark's prices as listed on findchips.com (read 2026-12-17, 10:50Z). Newark had no G12180-010A
+  in stock; it listed 1,112 of the 67L060.
+- Digi-Key could not be read: its pages showed a bot check through the tunnel, and its API had used up its
+  1,000 calls for the day. R06, the trip board, stays an estimate.
 - The tilt mount and the dump on the seal plate are the CAD child's; a chamber-wall dump is the enclosure's.
 
 ## 9. What carried over from the aluminum LPBF study (issue 451), and what is new
