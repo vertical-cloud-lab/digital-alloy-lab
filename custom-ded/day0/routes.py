@@ -15,7 +15,12 @@ entered in its FACILITY table flows through to the sizing here. The routes:
          or a second one for the DED;
 - (c'3)  a small 480Y/277 V-rated panelboard on the secondary with the atomizer's and the DED's breakers
          key-interlocked;
-- (c'')  a 45 kVA transformer in place of the 30 kVA one, with a panel on its secondary, so both machines run.
+- (c'')  both machines at once on the installed 45 kVA transformer: a panel on its secondary, its fuses and the
+         primary breaker raised to 60 A;
+- (b'')  the 30 A 120/208 V three-phase twist-lock already in the sink backsplash, if its circuit is free, extended in
+         EMT into the containment enclosure (run length from byu-vcl PR 441's positions).
+
+`circuits.py` uses the same cost model for the LPBF's two circuits, so both machines can be asked for in one visit.
 
 NEC references are to NFPA 70, 2023 edition numbering (which edition Utah and BYU enforce is for Facilities to say).
 Table values used: 310.16 (copper, 60 and 75 C columns), 250.122 (equipment grounding conductors), 240.6(A) (standard
@@ -93,6 +98,12 @@ LASER_15KW = next(la for la in PB.LASERS if la["key"] == "L1500w")    # Raycus 1
 RUN_M = dict(low=15.0, expected=25.0, high=40.0)   # estimate: panel 1PA to the DED in the containment enclosure (A5)
 RUN_C_M = dict(low=5.0, expected=8.0, high=12.0)   # estimate: transformer disconnect to a second receptacle (c'2, c'3)
 RUN_PRIMARY_M = dict(low=20, expected=30, high=45)  # estimate: panel 1LH to the transformer, whose place is not known (c'')
+# (b''): the twist-lock is in the sink backsplash, outside the containment enclosure, at x = 7.85 m, y = 1.95 m, 1.1 m
+# up; the enclosure's page-right face is at x = 5.2 m and its roof at 3.2 m (byu-vcl PR 441 inventory.csv, rows
+# twistlock, disc-1lh, rG, jb-roof-*). Up the wall to 3.4 m, over the roof to the DED and down to 1.2 m: about 7 m if the
+# DED stands just inside the page-right face, 9 m in the middle of the enclosure, 13 m at its page-left end (estimate,
+# question A5). Each gets 10 % for bends and slack, as the other runs do.
+RUN_TL_M = dict(low=7.0, expected=9.0, high=13.0)
 SCEN = {s["key"]: s for s in PB.SCEN}
 SCEN["b60"] = dict(key="b60", label="(b'60) new 208 V 60 A two-pole circuit", v=PB.V1PA, breaker=60, kind="1ph")
 V1PA = PB.fact("panel_1pa_volts")
@@ -337,22 +348,34 @@ SOURCES: dict[str, tuple[str, str]] = {
     "lead_panel": ("https://www.techenergyamerica.com/blog/commercial-panelboard-upgrade-arizona",
                    "an Arizona dealer's blog (May 2026): Square D NQ/NF panelboards same week from stock, 3-4 weeks from "
                    "the factory; Eaton PRL-1 5-7 weeks from the factory"),
+    "dk": ("[`digikey-2026-12-17.csv`](../digikey-2026-12-17.csv) (Digi-Key Product Information API v4, "
+           "scripts/vendor_api.py, 09:05-09:10 UTC)",
+           "Bussmann FRS-R-60 $96.49 (one), $73.81 (ten), 8 in stock, FRS-R-40 $109.98; Eaton BR120 $18.00, BR215, "
+           "BR220, BR230 and BR240 $40.25; Square D QOB120 $39.80, QOB220, QOB240 and QOB260 $91.54; Square D DU221RB "
+           "(30 A 2-pole non-fused) $177.00, DU222RB (60 A) $353.00, DU322RB (60 A 3-pole) $443.00; Eaton L2130RW "
+           "(NEMA L21-30R) $70.29, AHIGL2130R $30.80, AHCL2130P (L21-30P plug) $27.35; Eaton 1877A (5-20R) $3.92, "
+           "1876A (6-20R) $4.81. Hubbell's wiring devices and IEC 60309 receptacles aren't on Digi-Key"),
+    "thhn12": ("https://www.elliottelectric.com/P/Item/COP/THHN12STBK500/", "#12 THHN copper: $0.26/ft"),
+    "emt12": ("https://www.elliottelectric.com/P/Item/CON/EMT12/", "1/2 in. EMT: $0.63/ft ($6.26 per 10 ft)"),
     "estimate": ("", "estimate"),
 }
 
 # PRICES: key -> (low $, high $, unit, source keys, note)
 PRICES: dict[str, tuple[float, float, str, str, str]] = {
-    "brk_2p40": (30.34, 274.65, "each", "br240 qob240 qob240h", "2-pole 40 A breaker to match panel 1PA, whose make "
-                 "is not known: Eaton BR240 to Square D QOB240H"),
-    "brk_2p60": (60.0, 300.0, "each", "nedes23 estimate", "2-pole 60 A breaker (NEDES's material $185; range estimate)"),
+    "brk_2p40": (30.34, 274.65, "each", "br240 qob240 qob240h dk", "2-pole 40 A breaker to match panel 1PA, whose make "
+                 "is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"),
+    "brk_2p60": (60.0, 300.0, "each", "nedes23 dk estimate", "2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; "
+                 "NEDES's material $185; the range is an estimate, up to a high-interrupting version)"),
     "thhn8": (0.61, 0.85, "ft", "nedes23 thhn8", "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)"),
     "thhn6": (1.00, 1.45, "ft", "estimate", "#6 THHN copper (estimate: about 1.6x #8)"),
     "thhn10": (0.39, 0.58, "ft", "thhn10 nedes23", "#10 THHN copper (Elliott $0.39; NEDES $0.58)"),
     "emt34": (1.09, 1.86, "ft", "emt34 nedes23", "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)"),
     "fittings": (60.0, 200.0, "lot", "estimate", "boxes, connectors, straps, a pull box"),
-    "disc_2p60": (353.0, 483.76, "each", "du222rb dg222ugb", "60 A 2-pole non-fused safety switch, lockable"),
+    "disc_2p60": (353.0, 483.76, "each", "du222rb dg222ugb dk", "60 A 2-pole non-fused safety switch, lockable "
+                  "(Square D DU222RB $353.00 at se.com and Digi-Key)"),
     "rcpt_50": (64.58, 150.0, "each", "hbl9367 estimate", "NEMA 14-50R or 6-50R and its box (box estimate)"),
-    "rcpt_l2130": (60.0, 150.0, "each", "estimate", "NEMA L21-30R receptacle and box, if the twist-lock is extended"),
+    "rcpt_l2130": (55.0, 150.0, "each", "dk estimate", "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R "
+                   "$30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)"),
     "iec_rcpt": (137.50, 485.0, "each", "me532r6w cd532r6w", "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: "
                  "Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)"),
     "iec_box": (60.0, 220.0, "each", "cd532r6w estimate", "a back box for it (Hubbell BB301W about $99-217 in search "
@@ -366,12 +389,26 @@ PRICES: dict[str, tuple[float, float, str, str, str]] = {
                   "(Square D EDB), 30-60 A"),
     "kirk_kit": (575.06, 1000.89, "each", "kirk", "Kirk-key mounting kit for a breaker"),
     "kirk_lock": (300.0, 700.0, "each", "estimate", "Kirk lock and key (estimate; a search snippet showed $300)"),
-    "fuse_60": (38.0, 70.93, "each", "frsr60", "Bussmann FRS-R-60 (60 A, RK5) fuse"),
+    "fuse_60": (38.0, 96.49, "each", "frsr60 dk", "Bussmann FRS-R-60 (60 A, RK5) fuse: $38-47 in search summaries, "
+                "$70.93 at Elliott, $96.49 for one at Digi-Key ($73.81 each for ten)"),
     "brk_1lh60": (549.50, 1310.79, "each", "ghb3060 hdl36060 fdb3060", "60 A 3-pole 480 V breaker for panel 1LH, whose "
                   "make and frame are not known: Eaton GHB3060 $549.50 to FDB3060 $1,311 (Square D HDL36060 $1,088 "
                   "list)"),
     "disc_100": (900.0, 2500.0, "each", "estimate", "100 A 600 V 3-pole safety switch (fused on the secondary)"),
     "labels": (50.0, 200.0, "lot", "estimate", "labels and an updated panel directory"),
+    # the LPBF's circuits, priced the same way in circuits.py (Facilities' work, outside FT-1's hardware cap)
+    "brk_1p20": (18.0, 39.80, "each", "dk", "1-pole 20 A breaker to match panel 1PA: Eaton BR120 $18.00 to Square D "
+                 "QOB120 $39.80 (Digi-Key)"),
+    "brk_2p20": (40.25, 91.54, "each", "dk", "2-pole 15 or 20 A breaker: Eaton BR215 or BR220 $40.25 to Square D QOB220 "
+                 "$91.54 (Digi-Key)"),
+    "disc_2p30": (177.0, 260.0, "each", "dk estimate", "30 A 2-pole non-fused safety switch, lockable, as the laser's "
+                  "disconnect within reach (Square D DU221RB $177.00 at Digi-Key; high +45 %, estimate)"),
+    "rcpt_520": (15.0, 45.0, "each", "dk estimate", "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 at "
+                 "Digi-Key; an industrial-grade device and the box, estimate)"),
+    "rcpt_620": (15.0, 45.0, "each", "dk estimate", "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 at "
+                 "Digi-Key; an industrial-grade device and the box, estimate)"),
+    "thhn12": (0.26, 0.40, "ft", "thhn12 estimate", "#12 THHN copper (Elliott $0.26; high +50 %, estimate)"),
+    "emt12": (0.63, 1.20, "ft", "emt12 estimate", "1/2 in. EMT (Elliott $0.63/ft; high with fittings, estimate)"),
 }
 
 # LABOR: key -> (low h, high h, per, source keys)
@@ -391,6 +428,9 @@ LABOR: dict[str, tuple[float, float, str, str]] = {
     "fuses": (0.5, 1.0, "set", "estimate"),
     "brk_1lh": (2.0, 4.0, "each", "estimate"),                  # a 480 V panel: lockout and an outage window
     "test": (1.0, 3.0, "job", "estimate"),
+    "emt12": (0.040, 0.055, "ft", "neca nedes23 estimate"),     # 1/2 in.: about 80-85 % of the 3/4 in. hours (estimate)
+    "wire12": (0.006, 0.008, "ft per conductor", "nedes23 estimate"),   # #10 is 0.008 h/LF
+    "brk1p": (0.2, 0.3, "each", "nedes23 estimate"),            # NEDES's 2-pole is 0.288-0.400 h
 }
 RATE = (55.0, 100.0, 150.0)     # $/h billed: Utah public universities' shops (Weber State $50.75, UVU $56); the GSA
                                 # median $100.10 and NEDES's $95-98; UC San Diego's $144.25 and contractors
@@ -410,13 +450,15 @@ def _route_defs(case: str = "expected") -> list[dict]:
     rb = ft(RUN_M[case]) * 1.1
     rc = ft(RUN_C_M[case]) * 1.1
     rp = ft(RUN_PRIMARY_M[case]) * 1.1
+    rt = ft(RUN_TL_M[case]) * 1.1
     return [
         dict(key="b''", scen="b3ph", name="The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free",
-             facility="Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's "
-                      "spot with an L21-30R",
-             material=[("rcpt_l2130", 1), ("emt34", lambda: 0.5 * rc), ("thhn10", lambda: 5 * 0.5 * rc),
-                       ("fittings", 0.5), ("labels", 1)],
-             labor=[("mobilize", 0.5), ("emt34", lambda: 0.5 * rc), ("wire10", lambda: 5 * 0.5 * rc), ("rcpt", 1),
+             facility="Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the "
+                      f"enclosure (about {RUN_TL_M['expected']:.0f} m) to an L21-30R at the DED; blank the sink's "
+                      "receptacle so the circuit serves the DED only",
+             material=[("rcpt_l2130", 1), ("emt34", lambda: rt), ("thhn10", lambda: 5 * rt),
+                       ("fittings", 1), ("labels", 1)],
+             labor=[("mobilize", 0.5), ("emt34", lambda: rt), ("wire10", lambda: 5 * rt), ("rcpt", 1),
                     ("test", 0.5)],
              design_h=(0, 2), permit=(0, 250), lead_wk=(0.5, 3),
              ded="an L21-30P plug and cord; the laser across two phases, the heater across another pair",

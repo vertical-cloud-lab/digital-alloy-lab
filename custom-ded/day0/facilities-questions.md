@@ -63,7 +63,7 @@ From [`../design/out/power-budget.md`](../design/out/power-budget.md):
 | Route | What Facilities would do | JPT-class 1 kW | BOM's Raycus 1 kW | Raycus 1.5 kW (the highest draw) | Largest laser, strict (JPT-class / Raycus-class) |
 |---|---|---|---|---|---|
 | (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; PR 294 has asked for it | no | no | no | none / none (300 W with the heater managed) |
-| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's spot with an L21-30R | yes | no | no | 1,200 W / 900 W |
+| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only | yes | no | no | 1,200 W / 900 W |
 | (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | yes | heater managed | no | 1,050 W / 800 W |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | As (b') with a 60 A breaker and #6 copper | yes | yes | yes | 2,100 W / 1,600 W |
 | (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed | yes | yes | yes | 2,300 W / 1,750 W |

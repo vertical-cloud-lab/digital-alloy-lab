@@ -6,7 +6,7 @@ For [issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/5
 
 | Route | What Facilities would do | Carries, strict (JPT-class / Raycus-class) | Both at once? | Facilities' cost, low-high (expected) | Lead time | What the DED needs | Limits |
 |---|---|---|---|---|---|---|---|
-| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's spot with an L21-30R | 1,200 W / 900 W | yes | $400-2,500 ($1,500) | 0.5-3 weeks | an L21-30P plug and cord; the laser across two phases, the heater across another pair | if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only |
+| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only | 1,200 W / 900 W | yes | $600-3,000 ($1,500) | 0.5-3 weeks | an L21-30P plug and cord; the laser across two phases, the heater across another pair | if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only |
 | (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | 1,050 W / 800 W | yes | $1,500-8,500 ($4,500) | 2-8 weeks | a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6) | JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater managed (31.1 of 32 A) |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | As (b') with a 60 A breaker and #6 copper | 2,100 W / 1,600 W | yes | $1,500-9,000 ($4,500) | 2-8 weeks | a hardwired feed or a 60 A pin-and-sleeve plug; the buck-boost as for (b') | 1.5 kW lasers; needs more of panel 1PA's capacity |
 | (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed | 2,300 W / 1,750 W | no: interlocked | $150-1,000 ($600) | 0.5-2 weeks | an IEC 60309 32 A 3P+N+PE (380-415 V) plug and a five-wire cord; a 231 to 120 V control transformer for the feeders | never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs |
@@ -20,41 +20,41 @@ Cost = (material x (1 + markup) + labor + design + permit) x (1 + contingency), 
 
 | Route | Material | Labor, hours | Labor | Design | Permit | Total, low / expected / high |
 |---|---|---|---|---|---|---|
-| (b'') | $351 | 4.7 | $466 | $136 | $125 | $399 / $1,300 / $2,499 |
+| (b'') | $484 | 6.4 | $642 | $136 | $125 | $590 / $1,678 / $3,248 |
 | (b') | $1,308 | 15.7 | $1,575 | $543 | $125 | $1,559 / $4,308 / $8,491 |
 | (b'60) | $1,469 | 16.4 | $1,643 | $543 | $125 | $1,703 / $4,600 / $9,093 |
 | (c'1) | $125 | 2.5 | $250 | $136 | $0 | $161 / $609 / $1,180 |
 | (c'2) | $2,959 | 11.7 | $1,174 | $1,289 | $125 | $3,389 / $6,889 / $11,114 |
 | (c'3) | $7,331 | 22.5 | $2,252 | $2,578 | $250 | $9,519 / $15,537 / $22,727 |
-| (c'') | $6,369 | 30.6 | $3,057 | $3,324 | $250 | $9,391 / $16,049 / $24,635 |
+| (c'') | $6,408 | 30.6 | $3,057 | $3,324 | $250 | $9,391 / $16,100 / $24,737 |
 
 Line items, at the expected run lengths (the low total takes the low prices at the low runs, the high total the high prices at the high runs):
 
 | Route | Item | Quantity | Low | High | Source |
 |---|---|---|---|---|---|
-| (b'') | NEMA L21-30R receptacle and box, if the twist-lock is extended | 1 each | $60 | $150 | `estimate` |
-| (b'') | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 14.4 ft | $16 | $27 | `emt34 nedes23` |
-| (b'') | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 72.2 ft | $28 | $42 | `thhn10 nedes23` |
-| (b'') | boxes, connectors, straps, a pull box | 0.5 lot | $30 | $100 | `estimate` |
+| (b'') | NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate) | 1 each | $55 | $150 | `dk estimate` |
+| (b'') | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 32.5 ft | $35 | $60 | `emt34 nedes23` |
+| (b'') | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 162.4 ft | $63 | $94 | `thhn10 nedes23` |
+| (b'') | boxes, connectors, straps, a pull box | 1 lot | $60 | $200 | `estimate` |
 | (b'') | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
 | (b'') | design, at $135.68/h | 0-2 h | $0 | $271 | `cub estimate` |
 | (b'') | permit and inspection | 1 | $0 | $250 | `provo estimate` |
-| (b') | 2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 to Square D QOB240H | 1 each | $30 | $275 | `br240 qob240 qob240h` |
+| (b') | 2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H | 1 each | $30 | $275 | `br240 qob240 qob240h dk` |
 | (b') | #8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %) | 270.7 ft | $165 | $230 | `nedes23 thhn8` |
 | (b') | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 90.2 ft | $35 | $52 | `thhn10 nedes23` |
 | (b') | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 90.2 ft | $98 | $168 | `emt34 nedes23` |
 | (b') | boxes, connectors, straps, a pull box | 1 lot | $60 | $200 | `estimate` |
-| (b') | 60 A 2-pole non-fused safety switch, lockable | 1 each | $353 | $484 | `du222rb dg222ugb` |
+| (b') | 60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key) | 1 each | $353 | $484 | `du222rb dg222ugb dk` |
 | (b') | NEMA 14-50R or 6-50R and its box (box estimate) | 1 each | $65 | $150 | `hbl9367 estimate` |
 | (b') | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
 | (b') | design, at $135.68/h | 0-8 h | $0 | $1,085 | `cub estimate` |
 | (b') | permit and inspection | 1 | $0 | $250 | `provo estimate` |
-| (b'60) | 2-pole 60 A breaker (NEDES's material $185; range estimate) | 1 each | $60 | $300 | `nedes23 estimate` |
+| (b'60) | 2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; NEDES's material $185; the range is an estimate, up to a high-interrupting version) | 1 each | $60 | $300 | `nedes23 dk estimate` |
 | (b'60) | #6 THHN copper (estimate: about 1.6x #8) | 270.7 ft | $271 | $392 | `estimate` |
 | (b'60) | #10 THHN copper (Elliott $0.39; NEDES $0.58) | 90.2 ft | $35 | $52 | `thhn10 nedes23` |
 | (b'60) | 3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings) | 90.2 ft | $98 | $168 | `emt34 nedes23` |
 | (b'60) | boxes, connectors, straps, a pull box | 1 lot | $60 | $200 | `estimate` |
-| (b'60) | 60 A 2-pole non-fused safety switch, lockable | 1 each | $353 | $484 | `du222rb dg222ugb` |
+| (b'60) | 60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key) | 1 each | $353 | $484 | `du222rb dg222ugb dk` |
 | (b'60) | NEMA 14-50R or 6-50R and its box (box estimate) | 1 each | $65 | $150 | `hbl9367 estimate` |
 | (b'60) | labels and an updated panel directory | 1 lot | $50 | $200 | `estimate` |
 | (b'60) | design, at $135.68/h | 0-8 h | $0 | $1,085 | `cub estimate` |
@@ -87,7 +87,7 @@ Line items, at the expected run lengths (the low total takes the low prices at t
 | (c'3) | design, at $135.68/h | 8-30 h | $1,085 | $4,070 | `cub estimate` |
 | (c'3) | permit and inspection | 1 | $0 | $500 | `provo estimate` |
 | (c'') | 60 A 3-pole 480 V breaker for panel 1LH, whose make and frame are not known: Eaton GHB3060 $549.50 to FDB3060 $1,311 (Square D HDL36060 $1,088 list) | 1 each | $550 | $1,311 | `ghb3060 hdl36060 fdb3060` |
-| (c'') | Bussmann FRS-R-60 (60 A, RK5) fuse | 3 each | $114 | $213 | `frsr60` |
+| (c'') | Bussmann FRS-R-60 (60 A, RK5) fuse: $38-47 in search summaries, $70.93 at Elliott, $96.49 for one at Digi-Key ($73.81 each for ten) | 3 each | $114 | $289 | `frsr60 dk` |
 | (c'') | 480Y/277 V-rated panel: NF418L1 (aluminum) or NF418L1C (copper) interior, MH32 box, NC32S front | 1 each | $2,086 | $2,747 | `nf418 nf418l1` |
 | (c'') | 3-pole 480Y/277 V bolt-on breaker for the NF panel (Square D EDB), 30-60 A | 2 each | $1,338 | $1,617 | `edb3 edb34040` |
 | (c'') | IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary) | 1 each | $138 | $485 | `me532r6w cd532r6w` |
@@ -106,8 +106,8 @@ Labor hours, at the expected run lengths:
 | Route | Task | Quantity | Low, h | High, h | Source |
 |---|---|---|---|---|---|
 | (b'') | mobilize | 0.5 job | 1.0 | 2.0 | `estimate` |
-| (b'') | emt34 | 14.4 ft | 0.7 | 0.9 | `neca nedes23 ecm` |
-| (b'') | wire10 | 72.2 ft per conductor | 0.6 | 0.6 | `nedes23` |
+| (b'') | emt34 | 32.5 ft | 1.6 | 2.1 | `neca nedes23 ecm` |
+| (b'') | wire10 | 162.4 ft per conductor | 1.3 | 1.3 | `nedes23` |
 | (b'') | rcpt | 1 each | 0.5 | 1.0 | `estimate` |
 | (b'') | test | 0.5 job | 0.5 | 1.5 | `estimate` |
 | (b') | mobilize | 1 job | 2.0 | 4.0 | `estimate` |
@@ -249,6 +249,9 @@ With any of them the DED can't build while the atomizer melts. The campaign twin
 | `nf418l1` | https://www.se.com/us/en/product/NF418L1/ | Square D NF418L1, the aluminum-bus interior: $1,446.00 list; Schneider's NF catalog may pair it with an MH26 box rather than the MH32 (search summary) |
 | `fpcat` | https://federalpacific.com/wp-content/uploads/2026/04/FP-600V-Transformer-Catalog.pdf | Federal Pacific's 600 V catalog lists the T48LH40-45 (45 kVA, 480 delta to 400Y/231 V, 455 lb, wall bracket WMB-4) as a stock unit; no public price |
 | `lead_panel` | https://www.techenergyamerica.com/blog/commercial-panelboard-upgrade-arizona | an Arizona dealer's blog (May 2026): Square D NQ/NF panelboards same week from stock, 3-4 weeks from the factory; Eaton PRL-1 5-7 weeks from the factory |
+| `dk` | [`digikey-2026-12-17.csv`](../digikey-2026-12-17.csv) (Digi-Key Product Information API v4, scripts/vendor_api.py, 09:05-09:10 UTC) | Bussmann FRS-R-60 $96.49 (one), $73.81 (ten), 8 in stock, FRS-R-40 $109.98; Eaton BR120 $18.00, BR215, BR220, BR230 and BR240 $40.25; Square D QOB120 $39.80, QOB220, QOB240 and QOB260 $91.54; Square D DU221RB (30 A 2-pole non-fused) $177.00, DU222RB (60 A) $353.00, DU322RB (60 A 3-pole) $443.00; Eaton L2130RW (NEMA L21-30R) $70.29, AHIGL2130R $30.80, AHCL2130P (L21-30P plug) $27.35; Eaton 1877A (5-20R) $3.92, 1876A (6-20R) $4.81. Hubbell's wiring devices and IEC 60309 receptacles aren't on Digi-Key |
+| `thhn12` | https://www.elliottelectric.com/P/Item/COP/THHN12STBK500/ | #12 THHN copper: $0.26/ft |
+| `emt12` | https://www.elliottelectric.com/P/Item/CON/EMT12/ | 1/2 in. EMT: $0.63/ft ($6.26 per 10 ft) |
 
 Inputs whose source key is `estimate` are the author's estimates. Not found in public data: hours for a 480Y/277 V panelboard, a 3-pole switch or breaker, and a Kirk lock's price; BYU Physical Facilities' rates (pf.byu.edu refused the runner).
 

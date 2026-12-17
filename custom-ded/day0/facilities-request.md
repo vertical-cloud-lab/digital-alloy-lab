@@ -61,7 +61,7 @@ RFL-C1000 does. Written by [`routes.py`](routes.py):
 <!-- routes-table:start -->
 | Route | Carries (strict) | Both machines at once? | Facilities' cost, estimate (expected) | Lead time, estimate |
 |---|---|---|---|---|
-| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | to 1,200 W JPT-class, 900 W Raycus-class | yes | $400-2,500 ($1,500) | 0.5-3 weeks |
+| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | to 1,200 W JPT-class, 900 W Raycus-class | yes | $600-3,000 ($1,500) | 0.5-3 weeks |
 | (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | to 1,050 W JPT-class, 800 W Raycus-class | yes | $1,500-8,500 ($4,500) | 2-8 weeks |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | to 2,100 W JPT-class, 1,600 W Raycus-class | yes | $1,500-9,000 ($4,500) | 2-8 weeks |
 | (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | to 2,300 W JPT-class, 1,750 W Raycus-class | no: interlocked | $150-1,000 ($600) | 0.5-2 weeks |

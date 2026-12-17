@@ -1804,7 +1804,7 @@
   "circuit_1pa35_amps": {
    "value": 20,
    "status": "assumed",
-   "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). PR 294 has asked for it for the LPBF's laser",
+   "source": "two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). The LPBF (PR 294) plans its laser's 208/240 V 15 A two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both machines' circuits",
    "question": "A2"
   },
   "twistlock_amps": {
@@ -1866,6 +1866,12 @@
    "status": "unknown",
    "source": "not on sheet E1.0; no panel appears in the videos",
    "question": "A3"
+  },
+  "circuit_1pa12_free": {
+   "value": null,
+   "status": "unknown",
+   "source": "sheet E1.0 drew 1PA-12 (NEMA 5-20R) for a planned 120 V metal printer (Mastrex MX120), whose maker asked for a 35 A circuit; whether the printer was bought isn't recorded (LPBF cb154-facility.md). Only custom-ded/day0/circuits.py uses it: the LPBF's 120 V circuit B (15.2 A peak) needs a 20 A circuit with nothing else on it",
+   "question": "A9"
   },
   "panel_1lh_spare_amps": {
    "value": null,

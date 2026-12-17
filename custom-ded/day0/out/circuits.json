@@ -1,0 +1,669 @@
+{
+ "read": "2026-12-17",
+ "needs": [
+  {
+   "key": "L-A",
+   "machine": "LPBF",
+   "what": "FT-1's laser, IPG YLR-400-SM-EOS (label: 1/N/PE 200-240 VAC, 10 A)",
+   "volts": 208,
+   "poles": 2,
+   "amps": 10.0,
+   "circuit": "208/240 V two-pole, 15 A (IPG: a breaker of 20 A or less), with a lockable disconnect within reach",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row A; [day0/cb154-facility.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/day0/cb154-facility.md)"
+  },
+  {
+   "key": "L-C",
+   "machine": "LPBF",
+   "what": "FT-1's chiller, TEYU CW-6000DN (110 V 60 Hz, 7.5-17.4 A at 110 V)",
+   "volts": 120,
+   "poles": 1,
+   "amps": 17.4,
+   "circuit": "120 V 20 A, dedicated (or larger, by the chiller's nameplate: 17.4 A is over 80 % of 20 A)",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row C; [budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md) \"Cooling\""
+  },
+  {
+   "key": "L-B",
+   "machine": "LPBF",
+   "what": "the rest of FT-1: PC, scan-head and heater supplies, controls (15.2 A peak)",
+   "volts": 120,
+   "poles": 1,
+   "amps": 15.2,
+   "circuit": "120 V 20 A with nothing else on it",
+   "src": "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B"
+  },
+  {
+   "key": "D-1",
+   "machine": "DED",
+   "what": "CuDED-1: the 1 kW laser and the rest of the machine (routes.py)",
+   "volts": 208,
+   "poles": null,
+   "amps": null,
+   "circuit": "one of routes.py's routes (below)",
+   "src": "[`routes.md`](routes.md); [`../design/out/power-budget.md`](../../design/out/power-budget.md)"
+  },
+  {
+   "key": "D-C",
+   "machine": "DED",
+   "what": "CuDED-1's own chiller, TEYU CWFL-1000BNP, only if Facilities refuses the chilled-water tie-in (220-240 V, 2.3-15.6 A at 60 Hz, 3.25 kW at most)",
+   "volts": 208,
+   "poles": 2,
+   "amps": 15.6,
+   "circuit": "208/240 V two-pole 20 A; a buck-boost on 208 V",
+   "src": "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7, from TEYU's page"
+  }
+ ],
+ "existing": [
+  {
+   "key": "1PA-3,5",
+   "what": "two-pole circuit, 20 A assumed; E1.0 drew it for the atomizer heat exchanger's 230 V 10 A Type F receptacle, which was never installed",
+   "where": "the blank-covered box C3 beside the heat exchanger, inside the enclosure (x 1.05 m, y 0.03 m, 0.32 m up)",
+   "unknown": "whether it was pulled to that box and is live, and its breaker",
+   "q": "A2",
+   "fact": "circuit_1pa35_amps"
+  },
+  {
+   "key": "twist-lock",
+   "what": "Hubbell 30 A twist-lock, plate \"120/208V 3\u00d8 5W\" (NEMA L21-30R); not on E1.0",
+   "where": "the sink backsplash, outside the enclosure (x 7.85 m, y 1.95 m, 1.1 m up)",
+   "unknown": "its panel and breaker, what it was installed for, and whether it is free",
+   "q": "A7",
+   "fact": "twistlock_amps"
+  },
+  {
+   "key": "1PA-12",
+   "what": "NEMA 5-20R on 1PA-12, drawn for a planned 120 V metal printer whose maker asked for 35 A",
+   "where": "not traced in the videos",
+   "unknown": "whether the printer was bought and the circuit is free",
+   "q": "A9",
+   "fact": "circuit_1pa12_free"
+  },
+  {
+   "key": "IEC 60309",
+   "what": "the atomizer's red 400Y/231 V receptacle on the 45 kVA transformer, fused at 40 A",
+   "where": "the enclosure's page-top wall behind the vacuum pump (x 4.0 m)",
+   "unknown": "its listed rating; whether a second machine may share the secondary",
+   "q": "B3, C1",
+   "fact": "xfmr_kva"
+  }
+ ],
+ "plans": [
+  {
+   "plan": "I",
+   "when": "1PA-3,5 is live, and the twist-lock is free",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "1PA-3,5",
+     "lpbf_a_reuse"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b'')",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_reuse",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 1,
+   "together": [
+    1759.3066354986875,
+    4972.2824671916005,
+    10011.910111548556
+   ],
+   "apart": [
+    1949.0566354986872,
+    5777.2824671916005,
+    11621.910111548557
+   ],
+   "lpbf_share": [
+    1232.472317913386,
+    3610.4958412073493,
+    7396.113893700787
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "I",
+   "when": "1PA-3,5 is live, and the twist-lock is free",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "1PA-3,5",
+     "lpbf_a_reuse"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b'')",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_reuse",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_new"
+   ],
+   "spaces": 2,
+   "together": [
+    2259.1714534120733,
+    6513.828102198161,
+    13482.53549737533
+   ],
+   "apart": [
+    2512.171453412073,
+    7635.078102198162,
+    15725.035497375327
+   ],
+   "lpbf_share": [
+    1732.3371358267716,
+    5152.041476213911,
+    10866.739279527557
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "II",
+   "when": "1PA-3,5 is live; the twist-lock is taken",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "1PA-3,5",
+     "lpbf_a_reuse"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b')",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A (b'60) for the BOM's Raycus or a 1.5 kW laser",
+   "keys": [
+    "lpbf_a_reuse",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 3,
+   "together": [
+    2665.1817846456693,
+    7430.159424114173,
+    14910.005570144356
+   ],
+   "apart": [
+    2918.181784645669,
+    8407.659424114172,
+    16865.005570144356
+   ],
+   "lpbf_share": [
+    1232.472317913386,
+    3610.4958412073493,
+    7396.113893700787
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ]
+  },
+  {
+   "plan": "II",
+   "when": "1PA-3,5 is live; the twist-lock is taken",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "1PA-3,5",
+     "lpbf_a_reuse"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b')",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on the atomizer's receptacle instead (c'1: no new space, never both at once), or on 60 A (b'60) for the BOM's Raycus or a 1.5 kW laser",
+   "keys": [
+    "lpbf_a_reuse",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_new"
+   ],
+   "spaces": 4,
+   "together": [
+    3165.0466025590545,
+    8971.705059120733,
+    18380.63095597113
+   ],
+   "apart": [
+    3481.2966025590545,
+    10265.455059120733,
+    20968.13095597113
+   ],
+   "lpbf_share": [
+    1732.3371358267716,
+    5152.041476213911,
+    10866.739279527557
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ]
+  },
+  {
+   "plan": "III",
+   "when": "1PA-3,5 isn't there or is taken; the twist-lock is free",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole",
+     "lpbf_a_new"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b'')",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_new",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 3,
+   "together": [
+    2201.588078412073,
+    6281.455783497376,
+    12966.637139501312
+   ],
+   "apart": [
+    2454.5880784120727,
+    7258.955783497375,
+    14921.637139501312
+   ],
+   "lpbf_share": [
+    1674.7537608267712,
+    4919.6691575131235,
+    10350.840921653542
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "III",
+   "when": "1PA-3,5 isn't there or is taken; the twist-lock is free",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole",
+     "lpbf_a_new"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "the twist-lock, route (b'')",
+     "b''"
+    ]
+   ],
+   "alt": "",
+   "keys": [
+    "lpbf_a_new",
+    "lpbf_c_new",
+    "b''",
+    "lpbf_b_new"
+   ],
+   "spaces": 4,
+   "together": [
+    2701.452896325459,
+    7823.001418503936,
+    16437.262525328082
+   ],
+   "apart": [
+    3017.702896325459,
+    9116.751418503936,
+    19024.762525328082
+   ],
+   "lpbf_share": [
+    2174.6185787401573,
+    6461.214792519685,
+    13821.466307480316
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b''",
+   "ded_cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    30.515476539582302,
+    34.99878748341848,
+    40.718168883207575
+   ],
+   "phases_lpbf": [
+    17.4,
+    25.2,
+    10.0
+   ]
+  },
+  {
+   "plan": "IV",
+   "when": "neither",
+   "b": "1PA-12",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole",
+     "lpbf_a_new"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b')",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000",
+   "keys": [
+    "lpbf_a_new",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_1pa12"
+   ],
+   "spaces": 5,
+   "together": [
+    3107.4632275590548,
+    8739.332740419948,
+    17864.732598097115
+   ],
+   "apart": [
+    3423.7132275590543,
+    9889.332740419946,
+    20164.73259809711
+   ],
+   "lpbf_share": [
+    1674.7537608267712,
+    4919.6691575131235,
+    10350.840921653542
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ]
+  },
+  {
+   "plan": "IV",
+   "when": "neither",
+   "b": "new",
+   "assign": [
+    [
+     "L-A",
+     "new 208 V 20 A two-pole",
+     "lpbf_a_new"
+    ],
+    [
+     "L-C",
+     "new 120 V 20 A",
+     "lpbf_c_new"
+    ],
+    [
+     "D-1",
+     "new 208 V 40 A two-pole, route (b')",
+     "b'"
+    ]
+   ],
+   "alt": "the DED on the atomizer's receptacle instead (c'1), which saves two spaces and about $4,000",
+   "keys": [
+    "lpbf_a_new",
+    "lpbf_c_new",
+    "b'",
+    "lpbf_b_new"
+   ],
+   "spaces": 6,
+   "together": [
+    3607.3280454724404,
+    10280.87837542651,
+    21335.357983923885
+   ],
+   "apart": [
+    3986.82804547244,
+    11747.128375426508,
+    24267.857983923885
+   ],
+   "lpbf_share": [
+    2174.6185787401573,
+    6461.214792519685,
+    13821.466307480316
+   ],
+   "lead": [
+    2,
+    8
+   ],
+   "ded_route": "b'",
+   "ded_cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   },
+   "phases_all": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ],
+   "phases_lpbf": [
+    40.55098684210526,
+    40.55098684210526,
+    32.599999999999994
+   ]
+  }
+ ],
+ "heat": [
+  [
+   "FT-1's chiller (TEYU CW-6000DN)",
+   1900,
+   2500,
+   "[budget-35k/README.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/budget-35k/README.md): \"puts 1.9-2.5 kW into the room\""
+  ],
+  [
+   "the rest of FT-1, typical",
+   558,
+   558,
+   "[control/power-budget.csv](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/06ca8fe4/desktop-lpbf/fast-track/control/power-budget.csv) row B typical"
+  ],
+  [
+   "CuDED-1 on the chilled-water tie-in, a water-cooled 1 kW laser",
+   1455,
+   1575,
+   "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 4 (IPG to Raycus)"
+  ]
+ ],
+ "heat_ded_chiller": [
+  "CuDED-1 with a chiller of its own instead, in place of the line above (adds the 2.5 kW the tie-in would carry off and the chiller's 1.6 kW, estimate)",
+  5255,
+  5375,
+  "[`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7"
+ ]
+}

@@ -13,7 +13,7 @@
    "key": "b''",
    "scen": "b3ph",
    "name": "The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free",
-   "facility": "Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's spot with an L21-30R",
+   "facility": "Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only",
    "design_h": [
     0,
     2
@@ -30,19 +30,19 @@
    "limits": "if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only",
    "cost": {
     "material": [
-     167.4278215223097,
-     351.2992125984252,
-     553.0708661417323
+     241.79790026246718,
+     484.17322834645665,
+     773.3202099737533
     ],
     "hours": [
-     2.812007874015748,
-     4.65748031496063,
-     6.7736220472440944
+     4.2736220472440944,
+     6.416830708661417,
+     9.426181102362206
     ],
     "labor": [
-     154.66043307086613,
-     465.74803149606294,
-     1016.0433070866142
+     235.04921259842519,
+     641.6830708661416,
+     1413.9271653543308
     ],
     "design": [
      0.0,
@@ -55,45 +55,45 @@
      250
     ],
     "total": [
-     399.2827919947506,
-     1299.9854448818894,
-     2499.450023622047
+     590.0843175853017,
+     1678.0366259842517,
+     3248.2962178477687
     ],
     "lines": [
      {
       "item": "rcpt_l2130",
-      "note": "NEMA L21-30R receptacle and box, if the twist-lock is extended",
+      "note": "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)",
       "qty": 1,
       "unit": "each",
-      "low": 60.0,
+      "low": 55.0,
       "high": 150.0,
-      "src": "estimate"
+      "src": "dk estimate"
      },
      {
       "item": "emt34",
       "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
-      "qty": 14.4,
+      "qty": 32.5,
       "unit": "ft",
-      "low": 15.734908136482941,
-      "high": 26.850393700787404,
+      "low": 35.403543307086615,
+      "high": 60.41338582677165,
       "src": "emt34 nedes23"
      },
      {
       "item": "thhn10",
       "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
-      "qty": 72.2,
+      "qty": 162.4,
       "unit": "ft",
-      "low": 28.1496062992126,
-      "high": 41.86351706036745,
+      "low": 63.33661417322835,
+      "high": 94.19291338582676,
       "src": "thhn10 nedes23"
      },
      {
       "item": "fittings",
       "note": "boxes, connectors, straps, a pull box",
-      "qty": 0.5,
+      "qty": 1,
       "unit": "lot",
-      "low": 30.0,
-      "high": 100.0,
+      "low": 60.0,
+      "high": 200.0,
       "src": "estimate"
      },
      {
@@ -117,18 +117,18 @@
      },
      {
       "item": "emt34",
-      "qty": 14.4,
+      "qty": 32.5,
       "per": "ft",
-      "h_low": 0.7217847769028872,
-      "h_high": 0.9383202099737533,
+      "h_low": 1.624015748031496,
+      "h_high": 2.111220472440945,
       "src": "neca nedes23 ecm"
      },
      {
       "item": "wire10",
-      "qty": 72.2,
+      "qty": 162.4,
       "per": "ft per conductor",
-      "h_low": 0.5774278215223098,
-      "h_high": 0.5774278215223098,
+      "h_low": 1.2992125984251968,
+      "h_high": 1.2992125984251968,
       "src": "nedes23"
      },
      {
@@ -212,12 +212,12 @@
     "lines": [
      {
       "item": "brk_2p40",
-      "note": "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 to Square D QOB240H",
+      "note": "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H",
       "qty": 1,
       "unit": "each",
       "low": 30.34,
       "high": 274.65,
-      "src": "br240 qob240 qob240h"
+      "src": "br240 qob240 qob240h dk"
      },
      {
       "item": "thhn8",
@@ -257,12 +257,12 @@
      },
      {
       "item": "disc_2p60",
-      "note": "60 A 2-pole non-fused safety switch, lockable",
+      "note": "60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key)",
       "qty": 1,
       "unit": "each",
       "low": 353.0,
       "high": 483.76,
-      "src": "du222rb dg222ugb"
+      "src": "du222rb dg222ugb dk"
      },
      {
       "item": "rcpt_50",
@@ -413,12 +413,12 @@
     "lines": [
      {
       "item": "brk_2p60",
-      "note": "2-pole 60 A breaker (NEDES's material $185; range estimate)",
+      "note": "2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; NEDES's material $185; the range is an estimate, up to a high-interrupting version)",
       "qty": 1,
       "unit": "each",
       "low": 60.0,
       "high": 300.0,
-      "src": "nedes23 estimate"
+      "src": "nedes23 dk estimate"
      },
      {
       "item": "thhn6",
@@ -458,12 +458,12 @@
      },
      {
       "item": "disc_2p60",
-      "note": "60 A 2-pole non-fused safety switch, lockable",
+      "note": "60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key)",
       "qty": 1,
       "unit": "each",
       "low": 353.0,
       "high": 483.76,
-      "src": "du222rb dg222ugb"
+      "src": "du222rb dg222ugb dk"
      },
      {
       "item": "rcpt_50",
@@ -1111,8 +1111,8 @@
    "cost": {
     "material": [
      4755.689947506562,
-     6369.441089238845,
-     8169.593149606299
+     6407.781089238845,
+     8246.273149606299
     ],
     "hours": [
      19.437511811023622,
@@ -1136,8 +1136,8 @@
     ],
     "total": [
      9391.20657762467,
-     16049.243718471127,
-     24635.102593897635
+     16099.948368471127,
+     24736.511893897634
     ],
     "lines": [
      {
@@ -1151,12 +1151,12 @@
      },
      {
       "item": "fuse_60",
-      "note": "Bussmann FRS-R-60 (60 A, RK5) fuse",
+      "note": "Bussmann FRS-R-60 (60 A, RK5) fuse: $38-47 in search summaries, $70.93 at Elliott, $96.49 for one at Digi-Key ($73.81 each for ten)",
       "qty": 3,
       "unit": "each",
       "low": 114.0,
-      "high": 212.79000000000002,
-      "src": "frsr60"
+      "high": 289.46999999999997,
+      "src": "frsr60 dk"
      },
      {
       "item": "nf_panel",
@@ -1746,6 +1746,18 @@
    "https://www.techenergyamerica.com/blog/commercial-panelboard-upgrade-arizona",
    "an Arizona dealer's blog (May 2026): Square D NQ/NF panelboards same week from stock, 3-4 weeks from the factory; Eaton PRL-1 5-7 weeks from the factory"
   ],
+  "dk": [
+   "[`digikey-2026-12-17.csv`](../digikey-2026-12-17.csv) (Digi-Key Product Information API v4, scripts/vendor_api.py, 09:05-09:10 UTC)",
+   "Bussmann FRS-R-60 $96.49 (one), $73.81 (ten), 8 in stock, FRS-R-40 $109.98; Eaton BR120 $18.00, BR215, BR220, BR230 and BR240 $40.25; Square D QOB120 $39.80, QOB220, QOB240 and QOB260 $91.54; Square D DU221RB (30 A 2-pole non-fused) $177.00, DU222RB (60 A) $353.00, DU322RB (60 A 3-pole) $443.00; Eaton L2130RW (NEMA L21-30R) $70.29, AHIGL2130R $30.80, AHCL2130P (L21-30P plug) $27.35; Eaton 1877A (5-20R) $3.92, 1876A (6-20R) $4.81. Hubbell's wiring devices and IEC 60309 receptacles aren't on Digi-Key"
+  ],
+  "thhn12": [
+   "https://www.elliottelectric.com/P/Item/COP/THHN12STBK500/",
+   "#12 THHN copper: $0.26/ft"
+  ],
+  "emt12": [
+   "https://www.elliottelectric.com/P/Item/CON/EMT12/",
+   "1/2 in. EMT: $0.63/ft ($6.26 per 10 ft)"
+  ],
   "estimate": [
    "",
    "estimate"
@@ -1756,15 +1768,15 @@
    30.34,
    274.65,
    "each",
-   "br240 qob240 qob240h",
-   "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 to Square D QOB240H"
+   "br240 qob240 qob240h dk",
+   "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 ($30.34 Elliott, $40.25 Digi-Key) to Square D QOB240H"
   ],
   "brk_2p60": [
    60.0,
    300.0,
    "each",
-   "nedes23 estimate",
-   "2-pole 60 A breaker (NEDES's material $185; range estimate)"
+   "nedes23 dk estimate",
+   "2-pole 60 A breaker (Square D QOB260 $91.54 at Digi-Key; NEDES's material $185; the range is an estimate, up to a high-interrupting version)"
   ],
   "thhn8": [
    0.61,
@@ -1805,8 +1817,8 @@
    353.0,
    483.76,
    "each",
-   "du222rb dg222ugb",
-   "60 A 2-pole non-fused safety switch, lockable"
+   "du222rb dg222ugb dk",
+   "60 A 2-pole non-fused safety switch, lockable (Square D DU222RB $353.00 at se.com and Digi-Key)"
   ],
   "rcpt_50": [
    64.58,
@@ -1816,11 +1828,11 @@
    "NEMA 14-50R or 6-50R and its box (box estimate)"
   ],
   "rcpt_l2130": [
-   60.0,
+   55.0,
    150.0,
    "each",
-   "estimate",
-   "NEMA L21-30R receptacle and box, if the twist-lock is extended"
+   "dk estimate",
+   "NEMA L21-30R receptacle and box at the DED (Eaton AHIGL2130R $30.80 to L2130RW $70.29 at Digi-Key; the box $25-80, estimate)"
   ],
   "iec_rcpt": [
    137.5,
@@ -1880,10 +1892,10 @@
   ],
   "fuse_60": [
    38.0,
-   70.93,
+   96.49,
    "each",
-   "frsr60",
-   "Bussmann FRS-R-60 (60 A, RK5) fuse"
+   "frsr60 dk",
+   "Bussmann FRS-R-60 (60 A, RK5) fuse: $38-47 in search summaries, $70.93 at Elliott, $96.49 for one at Digi-Key ($73.81 each for ten)"
   ],
   "brk_1lh60": [
    549.5,
@@ -1905,6 +1917,55 @@
    "lot",
    "estimate",
    "labels and an updated panel directory"
+  ],
+  "brk_1p20": [
+   18.0,
+   39.8,
+   "each",
+   "dk",
+   "1-pole 20 A breaker to match panel 1PA: Eaton BR120 $18.00 to Square D QOB120 $39.80 (Digi-Key)"
+  ],
+  "brk_2p20": [
+   40.25,
+   91.54,
+   "each",
+   "dk",
+   "2-pole 15 or 20 A breaker: Eaton BR215 or BR220 $40.25 to Square D QOB220 $91.54 (Digi-Key)"
+  ],
+  "disc_2p30": [
+   177.0,
+   260.0,
+   "each",
+   "dk estimate",
+   "30 A 2-pole non-fused safety switch, lockable, as the laser's disconnect within reach (Square D DU221RB $177.00 at Digi-Key; high +45 %, estimate)"
+  ],
+  "rcpt_520": [
+   15.0,
+   45.0,
+   "each",
+   "dk estimate",
+   "NEMA 5-20R single receptacle, box and cover (Eaton 1877A $3.92 at Digi-Key; an industrial-grade device and the box, estimate)"
+  ],
+  "rcpt_620": [
+   15.0,
+   45.0,
+   "each",
+   "dk estimate",
+   "NEMA 6-20R single receptacle, box and cover (Eaton 1876A $4.81 at Digi-Key; an industrial-grade device and the box, estimate)"
+  ],
+  "thhn12": [
+   0.26,
+   0.4,
+   "ft",
+   "thhn12 estimate",
+   "#12 THHN copper (Elliott $0.26; high +50 %, estimate)"
+  ],
+  "emt12": [
+   0.63,
+   1.2,
+   "ft",
+   "emt12 estimate",
+   "1/2 in. EMT (Elliott $0.63/ft; high with fittings, estimate)"
   ]
  },
  "labor": {
@@ -1997,6 +2058,24 @@
    3.0,
    "job",
    "estimate"
+  ],
+  "emt12": [
+   0.04,
+   0.055,
+   "ft",
+   "neca nedes23 estimate"
+  ],
+  "wire12": [
+   0.006,
+   0.008,
+   "ft per conductor",
+   "nedes23 estimate"
+  ],
+  "brk1p": [
+   0.2,
+   0.3,
+   "each",
+   "nedes23 estimate"
   ]
  }
 }

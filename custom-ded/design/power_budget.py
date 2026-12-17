@@ -122,6 +122,8 @@ LOADS = [
 #   (PHOTO below, public). Where the two differ, the photo wins.
 # When Facilities answers custom-ded/day0/facilities-questions.md, change the value here, set status to "confirmed by
 # Facilities (date)", and rerun: every scenario below is derived from this table.
+# BYU Facilities (a staff member and an electrician) visited CB 154 on the morning of 2026-12-17. What they found is not
+# recorded in this repo yet; their notes are the first thing to enter here (custom-ded/day0/facilities-request.md).
 E10 = "sheet E1.0"
 E10_LONG = ("sheet E1.0 (2026-05-29) of BYU Facilities work order R4939, as summarized in "
             "desktop-lpbf/fast-track/day0/cb154-facility.md on PR 294's branch")
@@ -134,8 +136,10 @@ FACILITY = {
                             "not which panel feeds it", question="A1"),
     "circuit_1pa35_amps": dict(value=20, status="assumed", source="two-pole circuit 1PA-3,5; breaker size not on "
                                + E10 + ". Its Type F receptacle was never installed: the box beside the heat exchanger "
-                               "has a blank cover (" + PH + "). PR 294 has asked for it for the LPBF's laser",
-                               question="A2"),
+                               "has a blank cover (" + PH + "). The LPBF (PR 294) plans its laser's 208/240 V 15 A "
+                               "two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU "
+                               "CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both "
+                               "machines' circuits", question="A2"),
     "twistlock_amps": dict(value=30, status="photo", source="a Hubbell 30 A twist-lock under a plate engraved "
                            "'120/208V 3Ø 5W' in the sink backsplash (" + PH + "); not on " + E10 + "; its panel, "
                            "breaker and use are not known", question="A7"),
@@ -161,6 +165,11 @@ FACILITY = {
                                 "at its maximum)", question="B4"),
     "panel_1pa_spare_spaces": dict(value=None, status="unknown", source="not on " + E10 + "; no panel appears in the "
                                    "videos", question="A3"),
+    "circuit_1pa12_free": dict(value=None, status="unknown", source=E10 + " drew 1PA-12 (NEMA 5-20R) for a planned 120 V "
+                               "metal printer (Mastrex MX120), whose maker asked for a 35 A circuit; whether the printer "
+                               "was bought isn't recorded (LPBF cb154-facility.md). Only custom-ded/day0/circuits.py "
+                               "uses it: the LPBF's 120 V circuit B (15.2 A peak) needs a 20 A circuit with nothing "
+                               "else on it", question="A9"),
     "panel_1lh_spare_amps": dict(value=None, status="unknown", source="panel 1LH's rating, load and spare spaces are "
                                  "not known", question="B1"),
 }
@@ -269,55 +278,101 @@ def phasor_leg_currents(i12, i23, i31):
     return abs(a12 - a31), abs(a23 - a12), abs(a31 - a23)
 
 
-def check(scen, laser, mode):
-    """mode 'strict': every load at its maximum. 'managed': the controller caps the heater at its hold power while the
-    laser is on (warm-up only with the laser off), as an energy-management system (NEC 750.30) would."""
+def _slots(laser, mode, loads=None):
+    """VA of the laser, of the loads on the heater's leg and of the rest. A load with slot='heater' (the heater, or a
+    chiller of the DED's own) shares the heater's leg or phase on the three-phase scenarios."""
     lw = laser["wall"] / 0.95          # VA, power factor 0.95 with PFC (estimate)
-    other = {}
-    for ld in LOADS:
+    other, slot = {}, {}
+    for ld in (LOADS if loads is None else loads):
         w = ld["max_w"]
         if mode == "managed" and ld.get("managed"):
             w = ld["typ_w"] * 1.15     # hold power with 15 % control margin
         other[ld["key"]] = w / ld["pf"]
+        slot[ld["key"]] = ld.get("slot", "heater" if ld["key"] == "heater" else "rest")
+    heat = sum(v for k, v in other.items() if slot[k] == "heater")
+    rest = sum(v for k, v in other.items() if slot[k] == "rest")
+    return lw, heat, rest, other
+
+
+def line_currents(scen, laser, mode, loads=None):
+    """Current in each line conductor (A) of the DED's supply in a scenario: two for a two-pole circuit, three for the
+    three-phase ones. custom-ded/day0/circuits.py adds these to panel 1PA's phases."""
+    lw, heat, rest, _ = _slots(laser, mode, loads)
+    if scen["kind"] == "1ph":
+        i = (lw + heat + rest) / scen["v"]
+        return (i, i)
+    if scen["kind"] == "3ph_ll":
+        return phasor_leg_currents(lw / scen["v"], heat / scen["v"], rest / scen["v"])
+    return (lw / scen["v"], heat / scen["v"], rest / scen["v"])
+
+
+def check(scen, laser, mode, loads=None):
+    """mode 'strict': every load at its maximum. 'managed': the controller caps the heater at its hold power while the
+    laser is on (warm-up only with the laser off), as an energy-management system (NEC 750.30) would. `loads` replaces
+    LOADS (section 7 uses it for a DED with a chiller of its own)."""
+    lw, heat, rest, other = _slots(laser, mode, loads)
     total_va = lw + sum(other.values())
     if scen["kind"] == "1ph":
         cap = scen["v"] * scen["breaker"] * 0.8
         amps = total_va / scen["v"]
         return dict(total_va=total_va, cap_va=cap, worst_a=amps, limit_a=scen["breaker"] * 0.8, fits=total_va <= cap)
     if scen["kind"] == "3ph_ll":
-        i12 = lw / scen["v"]
-        i23 = other["heater"] / scen["v"]
-        i31 = sum(v for k, v in other.items() if k != "heater") / scen["v"]
-        legs = phasor_leg_currents(i12, i23, i31)
+        legs = phasor_leg_currents(lw / scen["v"], heat / scen["v"], rest / scen["v"])
         lim = scen["breaker"] * 0.8
         return dict(total_va=total_va, cap_va=math.sqrt(3) * scen["v"] * lim, worst_a=max(legs), limit_a=lim,
                     fits=max(legs) <= lim)
     # 3ph_ln: single-phase loads line-to-neutral at 231 V
-    ia = lw / scen["v"]
-    ib = other["heater"] / scen["v"]
-    ic = sum(v for k, v in other.items() if k != "heater") / scen["v"]
+    ia, ib, ic = lw / scen["v"], heat / scen["v"], rest / scen["v"]
     lim = scen["per_phase_a"]
     return dict(total_va=total_va, cap_va=3 * scen["v"] * lim, worst_a=max(ia, ib, ic), limit_a=lim,
                 fits=max(ia, ib, ic) <= lim)
 
 
-def largest_laser(scen, mode, wall_per_w=WALL_PER_W):
+def largest_laser(scen, mode, wall_per_w=WALL_PER_W, loads=None):
     """Largest rated laser power (W, to 50 W) whose wall draw (wall_per_w x P) still fits the scenario."""
     best = 0
     for p in range(100, 4001, 50):
         fake = dict(wall=wall_per_w * p)
-        if check(scen, fake, mode)["fits"]:
+        if check(scen, fake, mode, loads)["fits"]:
             best = p
     return best
 
 
-def largest_draw(scen, mode):
+def largest_draw(scen, mode, loads=None):
     """Largest laser wall draw (W, to 50 W) that still fits the scenario with the rest of the machine."""
     best = 0
     for w in range(100, 12001, 50):
-        if check(scen, dict(wall=w), mode)["fits"]:
+        if check(scen, dict(wall=w), mode, loads)["fits"]:
             best = w
     return best
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# 7. If the DED gets a chiller of its own (issue 512, 2026-12-17)
+# --------------------------------------------------------------------------------------------------------------------
+# The DED is designed on building chilled water through a plate exchanger (design/cooling.md: "a chiller on its own
+# circuit: last resort"). The LPBF has since moved to a chiller of its own to stay under FT-1's $35,000 cap, and its
+# chilled-water loop waits for a later budget (PR 294's budget-35k/README.md, "Cooling"), so the DED may be the only
+# machine asking Facilities for the tie-in. If Facilities refuses it, this is the DED's load with TEYU's chiller for a
+# 1 kW fiber laser in place of the loop pump.
+TEYU_CWFL1000 = "https://www.teyuchiller.com/dual-circuit-process-water-chiller-cwfl-1000-for-fiber-laser_fl4.html"
+OWN_CHILLER = dict(key="chiller", label="Chiller of its own: TEYU CWFL-1000BNP (60 Hz), in place of the loop pump",
+                   max_w=3250, typ_w=1600, pf=0.95, slot="heater",
+                   status="max: TEYU's CWFL-1000 page (" + TEYU_CWFL1000 + ", read 2026-12-17): AC 1P 220-240 V, "
+                          "2.3-15.6 A at 60 Hz, max power consumption 3.25 kW (heaters 0.55 + 1 kW), pump 0.48 kW; "
+                          "typical while depositing: compressor and pump with the heaters off, estimate")
+LOADS_OWN_CHILLER = [ld for ld in LOADS if ld["key"] != "pump"] + [OWN_CHILLER]
+TEYU_CWFL1500 = "https://www.teyuchiller.com/process-cooling-chiller-cwfl-1500-for-fiber-laser_fl5.html"
+HEAT_TO_WATER_TYP_W = 2500   # design/cooling.md: "about 2.5 kW while depositing" with a 1 kW water-cooled laser
+
+
+def room_heat_own_chiller(laser):
+    """Heat into the room while depositing if the DED has a chiller of its own: section 4's figure without the loop
+    pump, plus the heat the tie-in would have carried away and the chiller's own typical draw."""
+    loss = laser["wall"] * LASER_TYPICAL_FRACTION - laser["p"] * 0.8
+    to_room = loss if laser["cooling"] == "air" else 0.1 * loss
+    pump_typ = next(ld["typ_w"] for ld in LOADS if ld["key"] == "pump")
+    return to_room + sum(ld["typ_w"] for ld in LOADS) - pump_typ + HEAT_TO_WATER_TYP_W + OWN_CHILLER["typ_w"]
 
 
 def run():
@@ -469,6 +524,65 @@ def run():
     L.append("README.md, decisions.md (2, 3), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and "
              "compare/twin.py still quote the PR 471 numbers; they are outside issue 512's files, so the session "
              "that merges the children should update them.\n")
+    L.append("Later the same day: the LPBF moved to a chiller of its own on a new 120 V 20 A circuit, with its laser on "
+             "1PA-3,5 if that circuit is live (PR 294, budget-35k), and Facilities visited CB 154 that morning. "
+             "custom-ded/day0/circuits.py allocates the room's circuits to both machines; section 7 below is the "
+             "DED's load if it too needs a chiller.\n")
+    # 7. a chiller of the DED's own
+    jpt = next(la for la in LASERS if la["key"] == "L1000w")
+    ray = next(la for la in LASERS if la["key"] == "L1000r")
+    oc_max = sum(ld["max_w"] for ld in LOADS_OWN_CHILLER)
+    oc_typ = sum(ld["typ_w"] for ld in LOADS_OWN_CHILLER)
+    L.append("## 7. If the DED gets a chiller of its own\n")
+    L.append("The DED is designed on building chilled water through a plate exchanger, with a chiller as the last "
+             "resort ([`cooling.md`](../cooling.md) section 1). The LPBF now uses a chiller of its own to stay under "
+             "FT-1's $35,000 hardware cap and has put its chilled-water loop on the later list (PR 294's "
+             "`desktop-lpbf/fast-track/budget-35k/README.md`, \"Cooling\"), so the DED may be the only machine asking "
+             "Facilities for the tie-in. If Facilities refuses it, TEYU's chiller for a 1 kW fiber laser, the "
+             "CWFL-1000BNP (60 Hz), takes the loop pump's place: single-phase 220-240 V, 2.3-15.6 A, 3.25 kW at most "
+             "with its two heaters (0.55 and 1 kW), pump 0.48 kW ([TEYU's page](" + TEYU_CWFL1000 + "), read "
+             "2026-12-17), and 1.6 kW typical while depositing with the heaters off (estimate). Everything but the "
+             f"laser then comes to **{oc_max:,} W** at most ({other_max:,} W on the tie-in), {oc_typ:,} W typical. "
+             "Two ways to wire it:\n")
+    L.append("- **On the DED's own circuit**, with the chiller on the heater's leg or phase:\n")
+    L.append("| Scenario | 1 kW JPT-class, strict / managed | BOM's Raycus 1 kW, strict / managed | Largest laser, strict "
+             "(JPT-class / Raycus-class) | Same on the tie-in |")
+    L.append("|---|---|---|---|---|")
+    for s_ in SCEN:
+        if s_["key"] in ("a230", "c40", "c60", "b30"):
+            continue
+        cells = []
+        for la in (jpt, ray):
+            a = check(s_, la, "strict", LOADS_OWN_CHILLER)
+            b = check(s_, la, "managed", LOADS_OWN_CHILLER)
+            cells.append(f"{'fits' if a['fits'] else 'no'} ({a['worst_a']:.1f}/{a['limit_a']:.1f} A) / "
+                         f"{'fits' if b['fits'] else 'no'} ({b['worst_a']:.1f} A)")
+        lj = largest_laser(s_, "strict", WALL_PER_W, LOADS_OWN_CHILLER)
+        lr = largest_laser(s_, "strict", WALL_PER_W_RAYCUS, LOADS_OWN_CHILLER)
+        f = lambda w: f"{w:,} W" if w else "none"
+        L.append(f"| {s_['label']} | {cells[0]} | {cells[1]} | {f(lj)} / {f(lr)} | "
+                 f"{f(big[s_['key']]['strict'])} / {f(big[s_['key']]['strict_raycus'])} |")
+    L.append("")
+    L.append("- **On a circuit of its own:** a two-pole 20 A circuit (15.6 A at most, so 19.5 A at 125 %; #12 copper; "
+             "25 A for the CWFL-1500 below, by its nameplate's circuit ampacity). "
+             "Its 220-240 V rating is above a 208 V circuit's nominal value, so on panel 1PA it needs a buck-boost "
+             "(as BOM C08 does for the laser) unless a reading shows the voltage holds; the transformer's 231 V "
+             "suits it. The DED's own circuit then loses the loop pump and carries the table in section 2 a little "
+             "more easily.\n")
+    ipg = next(la for la in LASERS if la["key"] == "L1000ipg")
+    rh_lo, rh_hi = room_heat_own_chiller(ipg), room_heat_own_chiller(ray)
+    L.append("**Is the CWFL-1000 big enough?** TEYU sizes it for \"fiber laser system up to 1kW\" and its optics, with "
+             "a 2 L/min optics circuit, and gives no cooling capacity on the page. The DED's design duty is 4.25 kW "
+             "with the powder nozzle and the cooled plate on the loop (cooling.md), so it may need the next size, the "
+             "CWFL-1500BNP: 2.3-16.5 A at 60 Hz, 3.59 kW at most ([TEYU's page](" + TEYU_CWFL1500 + "), read "
+             "2026-12-17). That is 0.34 kW and 0.9 A more than the table above (20.6 A at 125 %, so a 25 A circuit "
+             "on its own).\n")
+    L.append("Either way the room takes the heat the tie-in would have carried off, about "
+             f"{HEAT_TO_WATER_TYP_W / 1000:.1f} kW while depositing (cooling.md), plus the chiller's own "
+             f"{OWN_CHILLER['typ_w'] / 1000:.1f} kW (estimate): with the rest of the machine, **about "
+             f"{rh_lo / 1000:.1f}-{rh_hi / 1000:.1f} kW into the room, against 1.5 kW on the tie-in** (section 4). "
+             "The LPBF's chiller adds 1.9-2.5 kW (PR 294's budget-35k): a question for Facilities' HVAC "
+             "(custom-ded/day0/out/circuits.md section 5, facilities-questions.md F5).\n")
     (OUT / "power-budget.md").write_text("\n".join(L) + "\n")
     (OUT / "power-budget.json").write_text(json.dumps(dict(
         heater=dict(hold_w=HOLD_W, parts=HOLD_PARTS, warmup_min=WARMUP_MIN), largest=big, rows=rows,

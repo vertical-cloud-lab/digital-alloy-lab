@@ -92,7 +92,7 @@ Every scenario above is derived from this table (`FACILITY` in `power_budget.py`
 | Fact | Value | Status | Source | Question |
 |---|---|---|---|---|
 | `panel_1pa_volts` | 208 | assumed | most likely 208Y/120 V (LPBF cb154-facility.md); not on sheet E1.0. A 120/208 V three-phase twist-lock in the room shows a 208Y/120 V system is there (byu-vcl PR 441's read of the PI's videos of 2026-12-16), but not which panel feeds it | A1 |
-| `circuit_1pa35_amps` | 20 | assumed | two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). PR 294 has asked for it for the LPBF's laser | A2 |
+| `circuit_1pa35_amps` | 20 | assumed | two-pole circuit 1PA-3,5; breaker size not on sheet E1.0. Its Type F receptacle was never installed: the box beside the heat exchanger has a blank cover (byu-vcl PR 441's read of the PI's videos of 2026-12-16). The LPBF (PR 294) plans its laser's 208/240 V 15 A two-pole circuit here if it is live, and asks for a new 120 V 20 A circuit for its TEYU CW-6000DN chiller (budget-35k, 2026-12-17); custom-ded/day0/circuits.py allocates both machines' circuits | A2 |
 | `twistlock_amps` | 30 | photo | a Hubbell 30 A twist-lock under a plate engraved '120/208V 3Ø 5W' in the sink backsplash (byu-vcl PR 441's read of the PI's videos of 2026-12-16); not on sheet E1.0; its panel, breaker and use are not known | A7 |
 | `xfmr_kva` | 45 | photo | nameplate: Federal Pacific T48LH40-45, 45 kVA, 480 V delta to 400Y/231 V, 4.30 % impedance, 455 lb (byu-vcl PR 441's read of the PI's videos of 2026-12-16). sheet E1.0 drew 30 kVA | B2 |
 | `xfmr_secondary_volts` | 400 | photo | nameplate: 400Y/231 V; taps from 433 to 504 V on the 480 V side | B2 |
@@ -103,6 +103,7 @@ Every scenario above is derived from this table (`FACILITY` in `power_budget.py`
 | `atomizer_amps` | 32 | maker | atomizer nameplate, 400 V three-phase 32 A (LPBF cb154-facility.md); about 22 kVA | B4 |
 | `atomizer_continuous` | False | assumed | estimate: the induction module draws its 32 A only while melting, part of a run (a run takes about 6 h of a day in custom-ded/compare/'s twin), so not a continuous load under NEC 100 (3 h or more at its maximum) | B4 |
 | `panel_1pa_spare_spaces` | not known | unknown | not on sheet E1.0; no panel appears in the videos | A3 |
+| `circuit_1pa12_free` | not known | unknown | sheet E1.0 drew 1PA-12 (NEMA 5-20R) for a planned 120 V metal printer (Mastrex MX120), whose maker asked for a 35 A circuit; whether the printer was bought isn't recorded (LPBF cb154-facility.md). Only custom-ded/day0/circuits.py uses it: the LPBF's 120 V circuit B (15.2 A peak) needs a 20 A circuit with nothing else on it | A9 |
 | `panel_1lh_spare_amps` | not known | unknown | panel 1LH's rating, load and spare spaces are not known | B1 |
 
 **How the transformer scenarios are limited.** A DED load on the atomizer transformer's secondary must stay within three limits on each phase: the transformer's nameplate current (a continuous rating), the secondary's fuses and the primary's breaker, each less the atomizer's 32 A when it runs. A fuse or breaker must carry the non-continuous load plus 125 % of the continuous one (NEC 210.20(A), 215.3). The transformer is 45 kVA (65.0 A per phase), but the 40 A secondary fuses and the 40 A primary breaker hold it to less than that, so **the fuses set (c) and (c'), and raising them (with the primary breaker) is all that (c'') needs: no new transformer**:
@@ -126,4 +127,28 @@ PR 471's version took sheet E1.0's 30 kVA, applied 80 % to the transformer's spa
 | Lasers | JPT and IPG at 1 kW | adds the BOM's Raycus RFL-C1000 at 4,000 W from its user guide: on (b') it fits only with the heater managed (31.1 of 32 A) | the 1 kW Raycus draws a third more than JPT's 1 kW |
 
 README.md, decisions.md (2, 3), architecture.md (section 9), fast-track/inputs.py (FW-ATOMPANEL) and compare/twin.py still quote the PR 471 numbers; they are outside issue 512's files, so the session that merges the children should update them.
+
+Later the same day: the LPBF moved to a chiller of its own on a new 120 V 20 A circuit, with its laser on 1PA-3,5 if that circuit is live (PR 294, budget-35k), and Facilities visited CB 154 that morning. custom-ded/day0/circuits.py allocates the room's circuits to both machines; section 7 below is the DED's load if it too needs a chiller.
+
+## 7. If the DED gets a chiller of its own
+
+The DED is designed on building chilled water through a plate exchanger, with a chiller as the last resort ([`cooling.md`](../cooling.md) section 1). The LPBF now uses a chiller of its own to stay under FT-1's $35,000 hardware cap and has put its chilled-water loop on the later list (PR 294's `desktop-lpbf/fast-track/budget-35k/README.md`, "Cooling"), so the DED may be the only machine asking Facilities for the tie-in. If Facilities refuses it, TEYU's chiller for a 1 kW fiber laser, the CWFL-1000BNP (60 Hz), takes the loop pump's place: single-phase 220-240 V, 2.3-15.6 A, 3.25 kW at most with its two heaters (0.55 and 1 kW), pump 0.48 kW ([TEYU's page](https://www.teyuchiller.com/dual-circuit-process-water-chiller-cwfl-1000-for-fiber-laser_fl4.html), read 2026-12-17), and 1.6 kW typical while depositing with the heaters off (estimate). Everything but the laser then comes to **5,840 W** at most (2,990 W on the tie-in), 2,635 W typical. Two ways to wire it:
+
+- **On the DED's own circuit**, with the chiller on the heater's leg or phase:
+
+| Scenario | 1 kW JPT-class, strict / managed | BOM's Raycus 1 kW, strict / managed | Largest laser, strict (JPT-class / Raycus-class) | Same on the tie-in |
+|---|---|---|---|---|
+| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | no (44.6/16.0 A) / no (40.1 A) | no (49.7/16.0 A) / no (45.1 A) | none / none | none / none |
+| (b') new 208 V 40 A two-pole circuit | no (44.6/32.0 A) / no (40.1 A) | no (49.7/32.0 A) / no (45.1 A) | 150 W / 100 W | 1,050 W / 800 W |
+| (b'60) new 208 V 60 A two-pole circuit | fits (44.6/48.0 A) / fits (40.1 A) | no (49.7/48.0 A) / fits (45.1 A) | 1,200 W / 900 W | 2,100 W / 1,600 W |
+| (b'') a 208Y/120 V three-phase 30 A circuit: the twist-lock already in the sink backsplash if it is free, or a new one | no (33.9/24.0 A) / no (29.8 A) | no (38.1/24.0 A) / no (34.1 A) | none / none | 1,200 W / 900 W |
+| (c') the 45 kVA transformer as found, DED and atomizer interlocked never to run together | fits (21.3/32.0 A) / fits (17.2 A) | fits (21.3/32.0 A) / fits (18.2 A) | 2,300 W / 1,750 W | 2,300 W / 1,750 W |
+| (c'') both running: a panel on the secondary, its fuses and the primary breaker raised to 60 A | fits (21.3/22.4 A) / fits (17.2 A) | fits (21.3/22.4 A) / fits (18.2 A) | 1,600 W / 1,200 W | 1,600 W / 1,200 W |
+| (c''80) both running at the transformer's full rating: 80 A secondary, 70 A primary | fits (21.3/33.0 A) / fits (17.2 A) | fits (21.3/33.0 A) / fits (18.2 A) | 2,400 W / 1,800 W | 2,400 W / 1,800 W |
+
+- **On a circuit of its own:** a two-pole 20 A circuit (15.6 A at most, so 19.5 A at 125 %; #12 copper; 25 A for the CWFL-1500 below, by its nameplate's circuit ampacity). Its 220-240 V rating is above a 208 V circuit's nominal value, so on panel 1PA it needs a buck-boost (as BOM C08 does for the laser) unless a reading shows the voltage holds; the transformer's 231 V suits it. The DED's own circuit then loses the loop pump and carries the table in section 2 a little more easily.
+
+**Is the CWFL-1000 big enough?** TEYU sizes it for "fiber laser system up to 1kW" and its optics, with a 2 L/min optics circuit, and gives no cooling capacity on the page. The DED's design duty is 4.25 kW with the powder nozzle and the cooled plate on the loop (cooling.md), so it may need the next size, the CWFL-1500BNP: 2.3-16.5 A at 60 Hz, 3.59 kW at most ([TEYU's page](https://www.teyuchiller.com/process-cooling-chiller-cwfl-1500-for-fiber-laser_fl5.html), read 2026-12-17). That is 0.34 kW and 0.9 A more than the table above (20.6 A at 125 %, so a 25 A circuit on its own).
+
+Either way the room takes the heat the tie-in would have carried off, about 2.5 kW while depositing (cooling.md), plus the chiller's own 1.6 kW (estimate): with the rest of the machine, **about 5.3-5.4 kW into the room, against 1.5 kW on the tie-in** (section 4). The LPBF's chiller adds 1.9-2.5 kW (PR 294's budget-35k): a question for Facilities' HVAC (custom-ded/day0/out/circuits.md section 5, facilities-questions.md F5).
 
