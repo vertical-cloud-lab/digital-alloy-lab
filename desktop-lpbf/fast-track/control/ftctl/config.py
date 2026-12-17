@@ -448,9 +448,13 @@ class Ups:
     supply; not the laser, the heater supply or the loop's pump. Its on-battery relay contact is the Pi's ON_BATTERY
     (io-list U-01). control/README.md §14.2 has the load and the runtime."""
     fitted: bool = False
+    signal: str = "nut"                 # "nut": the UPS's USB into the Pi, read by NUT (hw/nut.py; free, and it gives
+    #                                     LOW_BATTERY too); "relay": the Industrial Relay Card-MS's contact into the
+    #                                     input module's input 8 (about $760-1,200, US retailers, search 2026-12-17)
     shutdown_after_s: float = 600.0     # on battery this long: write the state file and end the build so the PC can
-    #                                     shut down cleanly (estimate: well inside the UPS's runtime at the controls'
-    #                                     ~250 W, §14.2)
+    #                                     shut down cleanly (estimate: inside the 5PX1500's runtime at the controls'
+    #                                     load, ~18 min at their 640 W maximum by a model, §14.2); LOW_BATTERY ends it
+    #                                     sooner
 
 
 @dataclass

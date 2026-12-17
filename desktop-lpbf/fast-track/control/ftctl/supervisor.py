@@ -52,6 +52,7 @@ from .field import check_layer as field_check_layer, check_program as field_chec
 from .hw.interfaces import Machine
 from .logger import BuildLog
 from .hw.sht45 import dew_point_C
+from .runlock import RunLock
 from .scanprog import ScanProgram
 from .states import S, StateMachine
 from .stroke import StrokeWatch
@@ -148,6 +149,8 @@ class Supervisor:
         self._plan = None               # the layers of the build, for the state file
         self.state_path = pathlib.Path(log.dir) / f"{log.name}-state.json"
         self.request_path = pathlib.Path(log.dir) / f"{log.name}-request"
+        self.lock_path = pathlib.Path(log.dir) / f"{log.name}.lock"   # held for the run (runlock.py)
+        self._lock = None
         log.attrs["config"] = cfg.to_json()
         log.attrs["program"] = program.source
         # closed loop (README §12): open-loop unless an envelope is signed and a person turns a mode on
@@ -362,6 +365,10 @@ class Supervisor:
         if t - self._t_dew >= 10.0:
             self._t_dew = t
             self._dew(t, s, arming=False)
+        if self.cfg.ups.fitted and s.get("UPS_OK") is False:
+            self._warn("UPS_LINK", "the UPS isn't answering (NUT on the Pi, or the input module for the relay card): "
+                                   "a power cut would go unseen until the controls lose power; the state file still "
+                                   "has the layer to resume from")
         if self.cfg.contacts.monitored and s.get("DI_OK") is False:
             self._warn("DI_LINK", "the RS-485 input module (io-list P-10) isn't answering: its inputs read open, so an "
                                   "open chain can't be named, and WATER_OK reads low")
@@ -1259,6 +1266,10 @@ class Supervisor:
                         and now - self._battery_since >= ups.shutdown_after_s):
                     raise Fault(Code.POWER_LOST, f"on battery for {now - self._battery_since:.0f} s: the build ends "
                                                  "so the PC can shut down cleanly; resume from the state file", now)
+                if ups.fitted and self._battery_since is not None and self.snap.get("LOW_BATTERY"):
+                    raise Fault(Code.POWER_LOST, f"the UPS's battery is low after {now - self._battery_since:.0f} s "
+                                                 "on it: the build ends so the PC can shut down cleanly; resume from "
+                                                 "the state file", now)
                 if now - t0 >= h.timeout_s:
                     raise Fault(Code.HOLD_TIMEOUT, f"held {now - t0:.0f} s on layer {k} ({f.code.value}): past "
                                                    f"{h.timeout_s / 3600:.1f} h the part's properties may change "
@@ -1452,9 +1463,25 @@ class Supervisor:
     def run(self, layers: Optional[Iterable[int]] = None, startup: bool = True, finish: bool = True,
             resume_layer: Optional[int] = None) -> dict:
         """resume_layer (issue 490): a build taken up again from its state file, layers being what was left; the piston
-        goes to that layer's height after homing instead of the build start."""
+        goes to that layer's height after homing instead of the build start. With the state file on, the run holds an
+        OS lock on <name>.lock (runlock.py), so `ftctl resume` can tell this run from a state file a crash or a power
+        cut left behind; a second run of the same build is refused before anything moves."""
+        if self.cfg.hold.state_file:
+            self._lock = RunLock(self.lock_path)
+            if not self._lock.acquire():
+                self._lock = None
+                raise RuntimeError(f"another supervisor holds {self.lock_path}: build '{self.log.name}' is running")
+        try:
+            return self._run(layers, startup, finish, resume_layer)
+        finally:
+            if self._lock is not None:
+                self._lock.release()
+                self._lock = None
+
+    def _run(self, layers, startup, finish, resume_layer) -> dict:
         layers = list(range(self.prog.n_layers) if layers is None else layers)
         t0 = self.clock.now()
+        self._save_state("starting", layers)
         if resume_layer is not None:
             self.log.event("hold", "RESUME_FROM_STATE", f"layers {layers[0]}-{layers[-1]} from the state file; layer "
                                                          f"{resume_layer} is redone from its spread")

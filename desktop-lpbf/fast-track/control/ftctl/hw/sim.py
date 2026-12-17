@@ -95,6 +95,8 @@ class SimWorld:
         self.mains = True                  # fault injection: a power cut (the UPS carries the controls)
         self.monitor_stuck: Dict[str, bool] = {}   # fault injection: a monitor input stuck (a broken wire reads False)
         self.di_ok = True                  # fault injection: the RS-485 input module not answering
+        self.ups_ok = True                 # fault injection: NUT can't read the UPS (its USB lead, the driver)
+        self.ups_low = False               # fault injection: the UPS's battery low (NUT's LB flag)
         self.spread_defect = None          # fault injection: the next spread's frame shows ('bump' | 'bare', n_layers)
         self.auto_resume_s = None          # the simulated operator asks for the resume this long after a hold starts
         self.resume_hooks: List[Callable] = []   # what "resume" calls (tests append Supervisor.request_resume)
@@ -580,8 +582,10 @@ class SimIo(IoNode):
             "KEY_ON": di and w.key_on,
             "K6_RELEASED": di and loop and not k6 and not w.k6_welded,
             "PUMP_ON": di and w.pump_on and w.mains and not w.leak,   # the leak detector drops K7 with K6
-            "ON_BATTERY": di and w.cfg.ups.fitted and not w.mains,
+            "ON_BATTERY": ((di if w.cfg.ups.signal == "relay" else w.ups_ok) and w.cfg.ups.fitted and not w.mains),
             "DI_OK": di,
+            "LOW_BATTERY": w.cfg.ups.fitted and w.cfg.ups.signal == "nut" and w.ups_ok and not w.mains and w.ups_low,
+            "UPS_OK": (di if w.cfg.ups.signal == "relay" else w.ups_ok) if w.cfg.ups.fitted else False,
             "LASER_PS_ACTIVE": w.laser_ps,
             "LASER_EMISSION": w.emission,
             "LASER_READY": not (w.laser_bits & ((1 << 1) | (1 << 3) | (1 << 29))),

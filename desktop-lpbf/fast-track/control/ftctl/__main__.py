@@ -171,10 +171,12 @@ def cmd_simulate(a):
 
 
 def cmd_resume(a):
-    """Issue 490. A build that is held (its state file says 'held'): write 'resume' (or 'stop') to its request file,
-    which the running supervisor reads in its hold. A build that ended mid-way ('ended'): take it up again from the
-    layer it was on, in a new run named <name>-r<N> (here in the simulation; on the machine the same
-    Supervisor.run(layers, resume_layer=k))."""
+    """Issue 490. A build held (its state file says 'held') by a supervisor that is still running: write 'resume' (or
+    'stop') to its request file, which that supervisor reads in its hold. A build whose supervisor is gone ('ended';
+    or 'running', 'held' or 'starting' with nobody holding its <name>.lock: a crash, or a power cut that took the PC
+    down, runlock.py): take it up again from the layer it was on, in a new run named <name>-r<N> (here in the
+    simulation; on the machine the same Supervisor.run(layers, resume_layer=k))."""
+    from .runlock import held_elsewhere
     out = pathlib.Path(a.out)
     sp = out / f"{a.name}-state.json"
     if not sp.exists():
@@ -182,11 +184,18 @@ def cmd_resume(a):
         return 2
     st = json.loads(sp.read_text())
     status = st.get("status")
-    if status == "held":
-        (out / f"{a.name}-request").write_text("stop\n" if a.stop else "resume\n")
-        print(f"asked the supervisor holding layer {st['next_layer']} to {'stop' if a.stop else 'resume'}; it "
-              "purges, heats and homes, then asks for SAFETY RESET and LASER START at the machine")
+    if held_elsewhere(out / f"{a.name}.lock"):
+        if status == "held":
+            (out / f"{a.name}-request").write_text("stop\n" if a.stop else "resume\n")
+            print(f"asked the supervisor holding layer {st['next_layer']} to {'stop' if a.stop else 'resume'}; it "
+                  "purges, heats and homes, then asks for SAFETY RESET and LASER START at the machine")
+        else:
+            print(f"build '{a.name}' is running ({status}): nothing to resume")
         return 0
+    if status in ("running", "held", "starting"):
+        print(f"build '{a.name}' was {status} when its supervisor stopped (a crash, or a power cut that took the PC "
+              "down)" + (": it never reached its first layer" if status == "starting" else ""))
+        status = "ended"
     if status != "ended" or st.get("next_layer") is None:
         print(f"the build's state is '{status}': nothing to resume")
         return 0

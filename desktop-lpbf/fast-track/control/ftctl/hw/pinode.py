@@ -19,7 +19,8 @@ bus (io-list P-10) reads every safety contact's own monitor contact, K6's third 
 the pump contactor's aux (PUMP_ON) and the UPS's on-battery contact (ON_BATTERY); WATER_OK and LID_CLOSED moved there
 from GPIO 2 and 3, which now carry I2C1 for the room's SHT45 (hw/sht45.py, address 0x44). The chilled-water loop's
 SOLO is address 4 (its PV is loop_supply_C). The layer camera (the HQ camera on the CSI port, Picamera2) hands its
-frame to the PC binned and compressed (op 'capture'; RemoteCamera on the PC).
+frame to the PC binned and compressed (op 'capture'; RemoteCamera on the PC). With --ups-nut, ON_BATTERY,
+LOW_BATTERY and UPS_OK come from the UPS's USB through NUT (hw/nut.py) instead of the module's input 8.
 """
 from __future__ import annotations
 
@@ -163,10 +164,13 @@ class PiIoNode(IoNode):
                  volt_reader: Optional[Callable[[int], float]] = None, zones: Optional[Dict[str, HeaterZone]] = None,
                  watchdog_s: float = 5.0, di_reader: Optional[Callable[[], List[bool]]] = None,
                  room_reader: Optional[Callable[[], tuple]] = None, loop_pv: Optional[Callable[[], float]] = None,
-                 camera: Optional[PiCamera] = None):
+                 camera: Optional[PiCamera] = None, ups_reader: Optional[Callable[[], dict]] = None):
         """Issue 490: di_reader (DiModule.read), room_reader (Sht45.read), loop_pv (the loop SOLO's pv) and camera are
-        optional: without them the monitor inputs read open with DI_OK False, and the room and the loop read NaN."""
+        optional: without them the monitor inputs read open with DI_OK False, and the room and the loop read NaN.
+        ups_reader (NutUps.read, hw/nut.py) gives ON_BATTERY, LOW_BATTERY and UPS_OK from the UPS's USB; without it
+        ON_BATTERY is the input module's input 8 (the relay card's contact) and LOW_BATTERY reads False."""
         self.di_reader = di_reader
+        self.ups_reader = ups_reader
         self.room_reader = room_reader
         self.loop_pv = loop_pv
         self.camera = camera
@@ -222,10 +226,23 @@ class PiIoNode(IoNode):
         except Exception:                                # noqa: BLE001 (a lost module is never a good reading)
             return [False] * 8, False
 
+    def _ups(self) -> dict:
+        try:
+            return dict(self.ups_reader())
+        except Exception:                                # noqa: BLE001
+            return dict(ok=False, on_battery=False, low_battery=False)
+
     def get(self, name):
         if name in DI_CHANNELS:
             return self.volt_reader(DI_CHANNELS[name]) > DI_THRESHOLD_V
         if name == "DI_OK":
+            return self._di()[1]
+        if name in ("ON_BATTERY", "LOW_BATTERY", "UPS_OK") and self.ups_reader is not None:
+            u = self._ups()
+            return bool(u.get({"ON_BATTERY": "on_battery", "LOW_BATTERY": "low_battery", "UPS_OK": "ok"}[name]))
+        if name == "LOW_BATTERY":
+            return False
+        if name == "UPS_OK":
             return self._di()[1]
         if name in MODBUS_DI:
             bits, ok = self._di()
@@ -417,6 +434,9 @@ def main(argv=None):
     p.add_argument("--no-sht45", action="store_true", help="no room sensor on I2C1")
     p.add_argument("--no-loop-solo", action="store_true", help="no chilled-water loop SOLO at address 4")
     p.add_argument("--no-camera", action="store_true")
+    p.add_argument("--ups-nut", default=None, metavar="UPS[@HOST[:PORT]]",
+                   help="read the UPS through NUT's upsd (e.g. eaton@127.0.0.1; control/recovery.md §5); without it "
+                        "ON_BATTERY is the input module's input 8")
     a = p.parse_args(argv)
     zones = {"plate": SoloPid(a.rs485, 1, "plate"), "block": SoloPid(a.rs485, 2, "block")}
     di = None if a.no_di else DiModule(a.rs485).read
@@ -426,7 +446,11 @@ def main(argv=None):
         room = Sht45().read
     loop = None if a.no_loop_solo else SoloPid(a.rs485, LOOP_SOLO_ADDRESS, "loop").pv
     cam = None if a.no_camera else PiCamera()
-    node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam)
+    ups = None
+    if a.ups_nut:
+        from .nut import NutUps
+        ups = NutUps.from_spec(a.ups_nut).read
+    node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam, ups_reader=ups)
     srv = serve(node, a.host, a.port)
     try:
         srv.serve_forever()

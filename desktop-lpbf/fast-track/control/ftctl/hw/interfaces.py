@@ -10,7 +10,8 @@ OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", 
 INPUTS = ("SAFETY_OK", "WATER_OK", "LID_CLOSED", "LASER_PS_ACTIVE", "LASER_EMISSION", "LASER_READY", "LIMIT_OK",
           "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK",   # #426: BLOWER and the last two: the
           # recirculating loop (io-list.csv G-10 to G-12); with no loop fitted they read False and nothing reads them
-          "ESTOP_OK", "TUBE_CLOSED", "KEY_ON", "K6_RELEASED", "PUMP_ON", "ON_BATTERY", "DI_OK")
+          "ESTOP_OK", "TUBE_CLOSED", "KEY_ON", "K6_RELEASED", "PUMP_ON", "ON_BATTERY", "DI_OK",
+          "LOW_BATTERY", "UPS_OK")   # issue 490: the UPS's low-battery flag and whether it answers (NUT, hw/nut.py)
 # issue 490: a monitor input per safety contact (the E-stop's fourth block, the beam-tube switch's NO, the key's fourth
 # block; LID_CLOSED was already one), K6's NC (the cooling string's relay: WATER_OK is its third NO), the pump
 # contactor K7's aux contact and the UPS's on-battery contact. All on an 8-channel RS-485 DI module on the Pi
