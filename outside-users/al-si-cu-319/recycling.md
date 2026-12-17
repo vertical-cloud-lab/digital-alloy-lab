@@ -481,8 +481,9 @@ the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the sam
   fine, but pretty good".
 
 **The setup to try first in the restart** (estimate, from the above). If the Mo plate on the reducing booster does
-not atomize steadily, the published alternative is a carbon-fiber plate, as in AMAZEMET's own Al papers, but on the
-1:1 booster, since CF froze on the reducing booster on Oct 8:
+not atomize steadily, the fallback is a carbon-fiber plate, as in AMAZEMET's own Al papers. The trainer's rule pairs CF
+plates with the amplifying 1:1.5 booster and a strong first pour (CF froze on the reducing booster on Oct 8), which
+the trainer says gives the coarsest powder, so on that setup plan on the mid estimate rather than the tuned row:
 
 | Setting | First try | Why |
 |---|---|---|
