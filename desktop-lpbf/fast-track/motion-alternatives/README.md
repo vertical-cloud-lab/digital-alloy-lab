@@ -36,8 +36,9 @@ fit checks for A and B come later today.
   - Pair it with a new X-VSR20A-E01 on the Zaber card order. Both axes are then Zabers on one chain, and the piston,
     gland and brackets stay as drawn. That's about $4,500 plus tax and the import fee, with first coupons still about
     Jan 27.
-  - Zaber's spec pages (read at 04:29 UTC) give it the same body, mounting holes, guide and connectors as the drawn
-    X-LSM150B-E03.
+  - **It fits as drawn.** Zaber's STEP files give it the same 84.8 × 21.0 × 290.0 mm envelope as the drawn
+    X-LSM150B-E03, with the body, carriage, knob, both M8 receptacles and the power terminal in the same places
+    ([`out/h_step_compare.md`](out/h_step_compare.md)). The E03 adds only its encoder, inside the motor end.
   - The catches:
     - it's used;
     - the eBay route and the import fee need someone at BYU;
@@ -45,7 +46,7 @@ fit checks for A and B come later today.
       Hall sensor every few layers and after any fault.
     - Its finer lead pushes up to 55 N peak, so its run current must be set to keep a crash under 20 N.
     - Its 26 mm/s top speed is below the 40 mm/s the powder studies spread at.
-    - Its connector end and knob still need checking against the drawing before it goes in the box.
+    - A used unit of an older revision may differ from today's STEP, so check it against the drawing on arrival.
   - It's the second choice, not the first, because A has no eBay paperwork and no used stage.
 - **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
   date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
@@ -173,6 +174,8 @@ and eBay item pages through the Pi rig. `new-`, `used-` and `sensors-2026-12-17.
       - 55 N peak thrust, against 25 N;
       - non-back-driving;
       - <3 µm repeatability, against <6 µm.
+    - **The STEP files** ([`h_step_compare.py`](h_step_compare.py)): 34 of the X-LSM150A's 35 solids match the
+      E03's in volume and position, so the used stage drops into the drawn deck, blade arm and cordset.
   - **Zabers from one US seller** (page reads): the X-LSM100A at $675 or best offer, the X-LSM200A at $700 and the
     X-LSM050A at $650. The seller has no feedback and takes no returns.
   - **Other used units:**
@@ -409,6 +412,7 @@ The full table, with every number labeled, is in [`sensors.md`](sensors.md).
 | [`options.csv`](options.csv) | the eight options: cost, routes, dates, CAD and box fit, controller and ftctl work, commissioning, risks |
 | [`orders-thursday.csv`](orders-thursday.csv) | the order rows: set A (recommended), set H (used X-LSM150A + Zaber piston) and set B (BYU-built piston) |
 | [`dates.py`](dates.py), [`out/dates.md`](out/dates.md), [`out/dates.csv`](out/dates.csv) | in-hand and first-coupon dates per option |
+| [`h_step_compare.py`](h_step_compare.py), [`out/h_step_compare.md`](out/h_step_compare.md) | option H's fit: the two Zaber STEP files compared solid by solid |
 | [`reads/`](reads/) | the live reads: the first round, round 2 (`round2-2026-12-17.*`) and the Zaber spec pages (`round3-2026-12-17.csv`) |
 | [`loop_sim.py`](loop_sim.py), [`loop_report.py`](loop_report.py) | the loop simulation (about 7 min on 4 cores) and its tables and chart |
 | [`out/loop_sim.md`](out/loop_sim.md), [`out/loop_sim.csv`](out/loop_sim.csv), [`out/loop_sim.png`](out/loop_sim.png) | every simulated case at 30 and 15 µm |
