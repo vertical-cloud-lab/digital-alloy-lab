@@ -198,12 +198,14 @@ R = [
      "about 56 psig at 500 SCFH of air from a 60 psig set point; 200 L/min of argon is 498 SCFH of air there "
      "(custom-ded/cad/out/feeders-gas.md)",
      250.00, 600.00),
-    ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104-SSV", 1, 247.82,
-     "listing", "https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air",
-     "2026-12-09", "15+ weeks (PR 294's read)",
-     "The CAD draws the RMC-104-SSV (Dwyer Bulletin F-43, fig. 2, read 2026-12-17), surface-mounted through the "
-     "panel. Price and lead time as read by PR 294 (quoted in the BOM audit); the valveless RMC-104 is $180.54 at "
-     "the URL (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an inline needle valve. On argon the air scale reads "
+    ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104-SSV", 1, 275.35,
+     "list", "https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-"
+     "mountable/Series-RM/p/RMC-104-SSV", "2026-12-17T08:11Z", "3 weeks, made to order (maker's store)",
+     "Maker's store, read through the lab Pi (the runner gets a 403): $275.35 each, 'Available to Order, Units made "
+     "to Order, Lead Time: 3 weeks'. PR 294 read $247.82 and 15+ weeks at GlobalTestSupply (2026-12-09, quoted in "
+     "the BOM audit), where the valveless RMC-104 is $180.54 (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an "
+     "inline needle valve. The CAD draws the RMC-104-SSV from Dwyer's STEP (2485_RMC), surface-mounted through "
+     "the panel. On argon the air scale reads "
      "16-161 L/min (custom-ded/cad/out/feeders-gas.md): it covers the 100 L/min purge, not 200 L/min. The RMC-105 "
      "(60-600 SCFH air, same body) would read 24-241 L/min", 74.00, 300.00),
     ("Gas", "Mass flow controllers: 3 x 0-10 L/min (carrier, one per feeder), 1 x 0-50 L/min (shield/center gas)",

@@ -303,7 +303,10 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
 - `fidelity.py`: the upgrade notes for `feed` and `gas`, and a hook that lists each subsystem's
   `out/vendor-*.json`.
 - `custom-ded/design/bom.py`: rows H03-H06, G01-G04 and G09, edited in place with no new rows. Running it
-  regenerates `bom.csv`, `out/bom-totals.md` and the cost table in `architecture.md`.
+  regenerates `bom.csv`, `out/bom-totals.md` and the cost table in `architecture.md`. G02 now has the maker's own
+  price and lead time: Dwyer's store lists the RMC-104-SSV at $275.35, made to order in 3 weeks (read through the
+  lab Pi at 08:11 UTC on 2026-12-17; the runner gets a 403). The row had a reseller's $247.82 and 15+ weeks. The
+  expected total rises by $28 and the rounded totals don't change.
 
 ## Open questions and hand-offs
 
