@@ -142,6 +142,8 @@ What to look at while ordering, so the terms above still hold:
 - **A30 (JLCPCB):** leave "Order refunds to your JLC Balance" unticked on the payment screen.
 - **L10 (Cloudray):** don't order until Cloudray answers in writing.
 - **Digi-Key:** look for "Non-Cancellable/Non-Returnable" on each cart line (the API couldn't check it tonight).
+- **S4 (JMAC Supply):** it takes stocked items back for 90 days, but not once opened, so the room O2 monitor stays
+  sealed until it is tested ([T-S4](#t-s4-room-o2-monitor)).
 - **Final sale, or close to it:** TRC (L6, C5, H2b's HRP-600-24) takes no returns from end users, PartsSource (S18)
   none on lines under $250, and Global Industrial (B1) refunds only as store credit. Each gets checked the day it
   lands.
@@ -193,7 +195,7 @@ UTC; a "snippet" is a search engine's copy of the seller's page, not a page read
 | Digi-Key ([terms](https://www.digikey.com/en/terms-and-conditions), [return policy](https://www.digikey.com/en/help-support/returns-and-order-issues/return-policy)) | S1, S5, C4, C3 (part), H2b (part), M2 (part); C5's SDR-240-24, if bought there, is a Marketplace item | "within sixty (60) days of date of invoice"; Marketplace: "within 30 days of the invoice date" ([snippet](https://www.digikey.com/en/help-support/dk-marketplace/marketplace-order-issues)) | "may be subject to a restocking charge" for customer error | "immediately" (no deadline) | "Non-Cancellable/Non-Returnable" items, custom parts | "a credit to your account with DigiKey" possible | page-fetcher read (Digi-Key blocks curl) |
 | [80/20 Inc.](https://8020.net/returns/) | E4, B10, B5 (part), L12 (part), C6 (part), C6b | stock parts "up to 60 days after the date of delivery" | 15 % stock parts, 20 % full-length bars | "cosmetic or shipping concerns within 15 days" | "Products with machining or cuts are not eligible for return" | "original payment method" | everything here is cut to length: check lengths the day they land |
 | [Global Industrial](https://www.globalindustrial.com/returns) (snippet) | B1 workbench ($769, freight), S15, S17 (part) | "within 30 days of receipt" | "15% restocking fee" | "within 5 business days of receipt" | custom and assembled items (summary) | "credit will be issued toward future purchases only" | **B1: inspect the crate at delivery**; the refund is store credit |
-| [Thorlabs](https://media.thorlabs.com/contentassets/dccc49005bd44a67b688dd5fb3acc4e0/thorlabs_terms_and_-agreements.pdf?v=0203022430) | S2 glasses ($652), F1 mounts ($421) | 30 days from purchase, unopened (snippet) | outside 30 days (snippet) | not stated | OEM orders | not stated | opto-mechanics: "Lifetime Warranty"; open S2's box only to fit-check one pair |
+| [Thorlabs](https://media.thorlabs.com/contentassets/dccc49005bd44a67b688dd5fb3acc4e0/thorlabs_terms_and_-agreements.pdf?v=0203022430) | S2 glasses ($652), F1 mounts ($421) | its terms of sale (read 23:21 UTC): "No other Product returns are permitted without Thorlabs' written consent" (other than warranty repair or replacement); a search snippet gives 30 days from purchase, unopened | cancelling needs "the applicable cancellation and/or restocking charge" | not stated | "custom, non-standard, or otherwise modified Products" can't be cancelled | warranty: repair or replace; "Buyer is responsible for shipping cost" to Thorlabs | "Opto-Mechanical Components: Lifetime Warranty"; ask before returning anything; open S2's box only to fit-check one pair |
 | [Uline](https://img.uline.com/is/content/uline/terms_ENUS_pdf) | S21, S22, S26, S19 (part) | "within 30 days of Customer's receipt" | not stated | freight damage on the delivery receipt; carrier inspection "within 10 business days" | custom and made-to-order | not stated | Uline pays the return if it is at fault |
 | [Brennan Industries](https://brennaninc.com/content/pdf/BI-Terms-of-Sale.pdf) | G3b, G7, G9 | "within one (1) year from date of purchase" | "twenty percent (20%)" minimum | "five (5) business days after receipt" | "Non-stock, special order ... custom items" | credit, within a year | count fittings on arrival |
 | [Safety Emporium](https://www.safetyemporium.com/policies/) | S19 Met-L-X ($484) | "within 30 days of receipt" | "up to 25%" on some items | the same 30 days | custom and "consumable" items | "the same method used to transact the original purchase" | a 50 lb pail: don't open it to check |
@@ -207,9 +209,9 @@ UTC; a "snippet" is a search engine's copy of the seller's page, not a page read
 | [DENIOS US](https://www.denios-us.com/terms-conditions) | S17 bonding cable ($107) | "within 30 days from receipt of delivery" | "a 25% restocking fee" plus both ways' shipping | to the carrier | "Damaged items will not be refunded" | not stated | McMaster's reel ($295) returns more easily |
 | [TRC Electronics](https://www.trcelectronics.com/policies/terms-of-service) | H2b's Mean Well HRP-600-24 ($153), L6 ($96), C5 ($140), C2 (part) | "within 60 days of sale" for resellers | "a minimum of 25%" | not stated | **"All orders to end-users are non-cancelable and non-returnable."** | not stated | final sale for the lab: check it powers up on arrival |
 | [CanaKit](https://www.canakit.com/Pages/FAQs.aspx) | C2 Raspberry Pi kit ($110) | "within 15 calendar days of receipt" | 15 % | "within 5 business days" | not stated | not stated | boot it the day it lands |
-| StepperOnline (snippet), Amazon | M2's piston parts (card) | 30 days of receipt; Amazon: holiday buys "can be returned until January 31, 2027" ([Amazon](https://www.aboutamazon.com/news/retail/amazon-holiday-return-policy)) | StepperOnline 10 % | to the carrier | not stated | the card | low value |
+| [StepperOnline](https://www.omc-stepperonline.com/return), Amazon | M2's piston parts (card) | StepperOnline (read 23:22 UTC): "you may return them within 30 days of receipt", authorized returns only, and returns to China "must be sent via FedEx or DHL"; Amazon: holiday buys "can be returned until January 31, 2027" ([Amazon](https://www.aboutamazon.com/news/retail/amazon-holiday-return-policy)) | StepperOnline: "A restocking fee equivalent to 10% of the goods value will be deducted from your refund" | to the carrier | StepperOnline: "customized products unless they are defective" | StepperOnline: "Original shipping, packaging fees, and return shipping costs are non-refundable"; a defective item goes back on "the prepaid return shipping label provided by us"; refunds to "your credit card or original method of payment" | low value |
 | [Speedy Metals](https://www.speedymetals.com/t-returns.aspx), MSC (snippet) | F1, F1t, G10, G3b, M3 stock | none on cut stock: "does not accept returns on cut pieces of metal" | - | - | cut stock (MSC: "final sale") | replacement if "processed incorrectly" | measure lengths on arrival |
-| JMAC Supply | S4 room O2 monitor ($554) | not read (the site refused every route) | - | - | - | - | ask at order; or Kele's Macurco OX-6 (order-now section 3) |
+| [JMAC Supply](https://www.jmac.com/return-policy/) (Macurco OX-6 at $553.50, "+ Free Shipping", "Limited Stock", read through the Pi 23:23 UTC) | S4 room O2 monitor ($554) | "returns for stocked material within 90 days of the date of the original invoice for free", with an RMA first ("RMAs are valid for 14 days") | none for stocked items | "JMAC Supply is not responsible for items lost, damaged or stolen in transit" | **"Any item which has been Opened or Used"**, and "All factory and special ordered materials" | "Credit will not be issued for any original shipping or handling charges" | **opening the box ends the return.** Defects go to Macurco: "Two Year Replacement Warranty", and "Customers must pay the shipping fees for returning the item" ([Macurco's warranty policy](https://macurco.com/return-warranty-policy/)) |
 | local gas supplier | G2 (cylinder rental and first fill) | a rental: the cylinder goes back when empty | - | leaks or a bad valve: refuse the cylinder at delivery | - | - | check the valve and the fill pressure on arrival |
 
 ## eBay's rules that apply to every eBay buy (L3, L4, L5b, G5, M1d, and L1 if bought there)
@@ -347,6 +349,14 @@ nitrogen from any cylinder the lab has (G2's argon is in hand Jan 7) through its
 20.9 ± 0.5 % on the top range with no sensor fault; on inert gas it falls steadily toward the ppm ranges within the
 hour.
 
+### T-S4, room O2 monitor
+
+Thu Jan 7, with T-G5 and G2's argon (Audrey, 30 min). Opening the box ends JMAC's return, so it stays sealed until
+then; after that a fault is a claim on Macurco's two-year warranty. Power the OX-6 from 24 V DC, let it warm up, and
+read room air. Then hold a bag over the sensor and let a little argon in. Pass: air reads 20.9 ± 0.5 %, the reading
+falls, and the alarm relay trips at the set point FT-1 uses (19.5 %, ROOM_O2_LOW in
+[`../control/README.md`](../control/README.md)).
+
 ### T-M1d, Zaber stage
 
 The day it lands if the lab has a 24-48 V DC supply of 1 A or more and a cable to the stage's data port; otherwise
@@ -420,7 +430,7 @@ so he can take the first checks on those days too.
 | Wed Dec 30 | Josh | **T-L1 steps 1-2** (the laser check-in: crate, label, fiber, interlock pins; no power); T-A30 if JLC's boards have landed | moves to Mon Jan 4 or Tue Jan 5 |
 | Mon Jan 4 | Chris, Audrey | T-pieces for Xometry's six pieces; M1d's first look if it has landed; T-A30 steps 1-2 if the boards landed over the break | + the first checks on everything held over the break |
 | Tue Jan 5 | Chris, Josh, Audrey | **T-M1d** (C5's 48 V supply and M1e's cable in); SendCutSend's laser-cut pieces; T-A30 steps 3-4 | + the L3/L5b pair test and T-L1 steps 1-2 |
-| Wed Jan 6 - Fri Jan 8 | all | T-G5 on G2's argon (Thu Jan 7); T-L1 step 3 once a 220 V outlet exists; T-L10 the day the chiller lands | same |
+| Wed Jan 6 - Fri Jan 8 | all | T-G5 and T-S4 on G2's argon (Thu Jan 7); T-L1 step 3 once a 220 V outlet exists; T-L10 the day the chiller lands | same |
 | Tue Jan 12 | Josh | the board's bench gate (issue 549): guide-beam traces from A30 on the head | same |
 | about Wed Jan 13 | Josh, Chris, with the LSO | **T-L1 step 4** (low power into the dump), if the LSO, the circuit, the chiller and L9 are ready | same |
 | Fri Jan 15 | Sterling | **keep or return the RTC4 card** (L5b): if the board passed Jan 12, open the eBay return by Wed Jan 20 and ship it (Josh) | same |
@@ -481,8 +491,12 @@ the package comes late):
   09:45-09:47 reads ([`out/live-reads-2026-12-17-pi-returns.csv`](out/live-reads-2026-12-17-pi-returns.csv) logs both
   passes). Digi-Key's API refused the token request (HTTP 401, the repo's `scripts/vendor_api.py` too), so its
   non-returnable (NCNR) flags weren't checked: look for "Non-Cancellable/Non-Returnable" in the Digi-Key cart.
-- **Not read:** JMAC Supply (every route refused, the Pi too), the Salt Lake Swagelok center's terms (no page), and
-  BYU's card agreement (the page came back empty; a search engine's copy is used).
+- **Read in the resume run, 23:21-23:25 UTC, through the Pi:** JMAC Supply's OX-6 page and return policy, Macurco's
+  warranty policy (its PDF), StepperOnline's return page; and Thorlabs' terms-of-sale PDF directly. These replace
+  the earlier snippets and the unread JMAC line. Global Industrial still refused the Pi (HTTP 403) and MSC timed out,
+  so those two stay search snippets.
+- **Not read:** the Salt Lake Swagelok center's terms (no page), and BYU's card agreement (the page came back empty;
+  a search engine's copy is used).
 - **Estimates:** every return-shipping figure above. The in-hand dates and the people are `order-now.md`'s and
   `break-plan.md`'s, not re-derived.
 - **Terms change.** A seller's page at checkout, and anything it confirms in writing, outrank this page.

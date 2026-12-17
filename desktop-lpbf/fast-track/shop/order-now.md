@@ -114,7 +114,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | E6 | Door hold-down and relief | soon | buy now | $138 | $0 |  |  |
 | E7 | 120 mm box fan | soon | buy now | $79 | $0 |  |  |
 | E8 | Dump water-line glands | soon | buy now | $24 | $0 |  |  |
-| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,092 | $621 | after first coupons | cut stock can't be returned (Speedy Metals, MSC); McMaster: no time limit; Thorlabs 30 days unopened |
+| F1 | 6061 deck plate, well block, plates, rod tube, seals, fasten | soon | buy now, trimmed (rest later) | $1,092 | $621 | after first coupons | cut stock can't be returned (Speedy Metals, MSC); McMaster: no time limit; Thorlabs: returns only with its written consent, opto-mechanics have a lifetime warranty |
 | G1 | Argon regulator / flowmeter (0-70 scfh) | soon | not ordered for FT-1: G1b (the 86 L/min regulator and RMC-104 flowmeter) serves the Ø40 bed too, so FT-0's 27 L/min line isn't bought again for FT-1 (t3.md) | $0 | $0 |  |  |
 | G10 | Gas panel hardware | soon | buy now | $344 | $0 |  | Swagelok 60 days, 25 %; cut stock can't be returned |
 | G10c | FT-1's supply hose and the RMC-104's inlet adapters | soon | buy now | $35 | $0 |  |  |
@@ -144,7 +144,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S15 | Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 211 | soon | buy now | $260 | $0 |  | Global Industrial: 15 %, store credit only |
 | S16 | Nitrile gloves, powder-free, 6 mil, blue (carton) | soon | buy now | $34 | $0 |  |  |
 | S18 | Non-sparking powder tools | soon | buy now | $387 | $0 |  | PartsSource: lines under $250 can't be returned; 5 business days: effectively final sale |
-| S2 | Laser safety glasses, Universal frame (fits over prescriptio | soon | buy now | $652 | $0 |  | Thorlabs: 30 days unopened (snippet): open one pair only |
+| S2 | Laser safety glasses, Universal frame (fits over prescriptio | soon | buy now | $652 | $0 |  | Thorlabs: returns only with its written consent (terms of sale, read 23:21 UTC); open one pair only to fit-check ([more](returns.md)) |
 | S21 | Sealed powder storage | soon | buy now, trimmed (part in the lab) | $156 | $0 | if EHS asks for a cabinet of the machine's own | Uline: 30 days of receipt |
 | S22 | Argon cylinder restraint | soon | buy now | $134 | $0 |  |  |
 | S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |  |
@@ -169,7 +169,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S27 | First aid | wait | later | $0 | $211 | if EHS asks |  |
 | S28 | Eyewash | wait | later | $0 | $250 | if EHS asks |  |
 | S3 | Class D extinguisher | wait | already in the lab | $0 | $0 | never (unless EHS wants a second unit at the bench) |  |
-| S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  | JMAC Supply's terms weren't readable: ask at order |
+| S4 | Room O2-deficiency monitor | wait | buy now | $554 | $0 |  | JMAC: 90 days from invoice for stocked items (RMA first), but "Any item which has been Opened or Used" can't go back; defects go to Macurco's 2-year warranty, shipping to Macurco on us. Open it only to test ([more](returns.md)) |
 | L10 | Recirculating chiller for the water-cooled YLR-400-SM (L1) a | dropped | back in, as the substitute for L10w | $1,199 | $0 |  | **high**: Cloudray offers no 30-day returns at $1,000 or more and may ship from China; 2-year warranty. Get ship date and return terms in writing first ([more](returns.md)) |
 <!-- END budget-35k -->
 
