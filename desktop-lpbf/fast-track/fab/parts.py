@@ -2246,7 +2246,9 @@ def mk15_clamp():
                pos="part z 0 = underside on the X-VSR20A platform; the rod on the z axis")
     pc.solid = box(-32, 32, -20, 20, 0, bh)
     pc.bore("rod bore 12.95", THROAT / 2, 0, 0, bh, z_rod, tool=3)
-    pc.pocket("lead pocket 16 x 28 x 12, open to -y", box(-8, 8, -21, 8, 4, z_rod), (0, 8.0, 10.0), axis="+y", tool=3)
+    # issue 486: 28 mm deep from the -y face, so the 1/4 in. end mill with 1-1/4 in. flutes (T10); T3's 1 in. flutes
+    # left the last 2.6 mm to the shank (every-step video beat 2.0122)
+    pc.pocket("lead pocket 16 x 28 x 12, open to -y", box(-8, 8, -21, 8, 4, z_rod), (0, 8.0, 10.0), axis="+y", tool=10)
     pc.hole("A", "cbore", "M6", [(sx * 25.0, sy * 12.5, bh) for sx in (-1, 1) for sy in (-1, 1)], through=True,
             note="M6 x 35 into the X-VSR20A platform's M6 grid (Zaber STEP)")
     pc.hole("B", "cbore", "M4", [(32.0, 12.0, 30.0)], axis="-x", through=True,
@@ -2269,7 +2271,9 @@ def mk15_clamp():
                    "potted plug's pigtail, 4 x M6 into the stage's platform (read from Zaber's STEP), a flat AE face",
                    "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand",
                    "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer "
-                   "sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)"]
+                   "sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)",
+                   "issue 486: the lead pocket is cut with T10, a 1/4 in. end mill with 1-1/4 in. (31.75) flutes: it is "
+                   "28 mm deep from the -y face, past T3's 1 in. flutes"]
     return pc
 
 
