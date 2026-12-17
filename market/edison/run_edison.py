@@ -225,7 +225,7 @@ def fetch():
 def artifacts():
     """Save every artifact the literature tasks wrote: the tables as markdown, and an index of all files.
 
-    Each task also stores a "pqa:docs" pickle (about 60 MB): PaperQA's index of the papers it read, with their
+    Each task also stores a "pqa:docs" pickle (62-110 MB here): PaperQA's index of the papers it read, with their
     full-text chunks. It is listed in the index but not downloaded or committed: the text belongs to the papers'
     publishers (CLAUDE.md: link the DOI instead), the answers already cite each paper, and a pickle is unsafe to load.
     """
