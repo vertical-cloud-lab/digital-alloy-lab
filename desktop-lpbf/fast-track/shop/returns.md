@@ -10,6 +10,10 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
   it (by [`../budget-35k/budget.py`](../budget-35k/budget.py)).
 - The test dates use `order-now.md`'s in-hand dates (with BYU's ordering lag) and [`break-plan.md`](break-plan.md)'s
   people and days.
+- **Updated 23:15 UTC, after the $35,000 plan's last changes (PR 555):** C1, the Windows PC, is now `later`, and the
+  JLCPCB scan controller board (A30, issue 551) is bought now in its place. So the scan head and RTC4 test needs a
+  borrowed PC (item 4 below), the RTC4 card gets a return-by date, and the board has its own row and test. None of
+  this adds hardware: the cap check still passes at $34,951.
 
 ## Short answer: the risky parts
 
@@ -57,12 +61,21 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
      days still run from the estimate: **the window closes about Jan 27-28.** Have the person who receives over the
      break (Audrey) watch the tracking and pay the fee, or ship it to someone in town. The test is Tue Jan 5, or the
      day it lands.
-4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair.** 30-day returns, buyer pays; the head's window
-   closes Jan 17-21. The pair test needs C1, L6 and L7 (all in by Dec 28) and **SCANLAB's RTC4 software** (driver,
-   RTC4DLL, a correction file), which a used card may not include. Get the package before Dec 29, or the card can't be
-   tested in its window. SCANLAB "only accepts deliveries from its direct customers with a SCANLAB customer ID" (others
-   must ask first; [its return page](https://scanlab.de/en/service/return-repairs)), so a failed used head goes back to
-   the seller, not to SCANLAB.
+4. **L3 + L5b, the scan head and the RTC4 card (eBay), tested as a pair in a borrowed PC.** 30-day returns, buyer
+   pays; the head's window closes Jan 17-22 and the card's Jan 20-28.
+   - **C1 is no longer bought** (PR 555): the Pico 2 scan controller board (A30) is the main path and the card is
+     insurance (issue 549's plan, [PR 556](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/xy2-100-linux-20261217/desktop-lpbf/fast-track/control/xy2-100/README.md):
+     "Test the card once inside its return window, in a borrowed Windows PC (CAEDM's, or any lab tower with a PCIe
+     slot)"). The test also needs L6, L7 and **SCANLAB's RTC4 software** (driver, RTC4DLL, a correction file), which a
+     used card may not include.
+   - **Line up the PC and the software by Wed Dec 23**, before BYU's holidays: a tower with a free full-height PCIe
+     slot and local admin rights. Without them the head can only be tested on the new board, whose first guide-beam
+     traces are 20-40 bench hours away (issue 549), and the head's window may close first.
+   - **The card can go back if the board passes its Jan 12 bench gate:** decide by Fri Jan 15 and open the eBay
+     return by Wed Jan 20, the earliest the window can close. The $340 comes back less $20-35 of return shipping.
+   - SCANLAB "only accepts deliveries from its direct customers with a SCANLAB customer ID" (others must ask first;
+     [its return page](https://scanlab.de/en/service/return-repairs)), so a failed used head goes back to the seller,
+     not to SCANLAB.
 5. **SendCutSend's CNC pieces (MK-09c, MK-09g): report problems "within 10 days of receiving your shipment".** They
    land Dec 22-23, so the deadline falls on Jan 1-2. Josh's bench session with them on Wed Dec 23 is the check: report
    anything that day.
@@ -75,9 +88,10 @@ which pages refused the runner. Prose rounds anything over $1,000 to the nearest
    (L1, L3, L4, L5b, G5, M1d) show eBay's Money Back Guarantee box**, and none sits in a heavy-equipment category
    ([categories](out/live-reads-2026-12-17-pi-returns.csv)). Check that the box is still there at checkout.
 
-Low risk: L4 (the seller pays returns and gives a 30-day warranty), G5, C1 (Reebelo: free 30-day returns with a prepaid
-label and a 12-month warranty), OSH Cut (30 business days to report; its shop is in Spanish Fork), Xometry (180 days to
-report a non-conforming part) and Edmund (30 days from purchase).
+Low risk: L4 (the seller pays returns and gives a 30-day warranty), G5, A30 (JLCPCB's boards can't go back, but three
+months to complain and five boards for the one FT-1 needs), OSH Cut (30 business days to report; its shop is in Spanish
+Fork), Xometry (180 days to report a non-conforming part) and Edmund (30 days from purchase). C1, if it is bought later:
+Reebelo's free 30-day returns with a prepaid label and a 12-month warranty.
 
 ## Messages to send before paying
 
@@ -106,6 +120,13 @@ Ready to paste. Send them from the buying account, so the answers are in writing
 **To SCANLAB (L3, L5b), now:** ask where to download the RTC4 software package for Windows 10/11 64-bit (driver,
 RTC4DLL, demo program and the 1:1 correction file), and whether a used card needs anything from them to run.
 
+**To CAEDM, or a lab with a spare tower (L3, L5b), by Wed Dec 23:**
+
+> Could we borrow a Windows 10 or 11 tower with a free full-height PCIe slot and local admin rights for one day, Tue
+> Dec 29 (or Mon Jan 4)? We need to install a used SCANLAB RTC4 scanner card and its driver to test the card and a scan
+> head inside their 30-day return windows. Windows updates paused for that day, please; we'll remove the card and the
+> driver afterwards.
+
 ## The table: critical parts
 
 "Window" is the seller's own; "closes" uses `order-now.md`'s in-hand dates. "Who pays" is for a remorse return; a part
@@ -117,26 +138,28 @@ terms. Return shipping is our estimate ([how](#return-shipping-estimates)).
 | **L1** laser, IPG YLR-400-SM-EOS, used, $2,099.99 + freight | OCO Industrial, El Paso TX: [own store, M6860](https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860), or [eBay 366864369774](https://www.ebay.com/itm/366864369774) | store: "30-day guarantee from delivery, with an RMA"; "The buyer is responsible for return shipping" ([returns page](https://ocoindustrial.com/returns-privacy/), Pi, 09:00 and 09:44 UTC). eBay: "30 days returns. Seller pays for return shipping." (item page, Pi, 09:45 UTC) | 30 days from delivery; in hand Dec 28 - Jan 5, closes **Jan 27 - Feb 4** | store: buyer; eBay: seller | LTL, 100 lb, 26 x 30 x 16 in, crated: $300-600 | store: 10 % for change of mind; none for OCO's error | the 30 days: "fix the item ..., refund your money, or replace the item" | [T-L1](#t-l1-laser) | unbox Dec 30 (Josh); power-on when 220 V is in; emission about Jan 13 (with the LSO) | **high** |
 | **L10** chiller, TEYU CW-6000DN 110 V, new, $999 + freight | [Cloudray Laser](https://www.cloudraylaser.com/products/cloudray-s-a-cw-6000-industrial-chiller) | "For laser machine product and high-value products(value ≥$1000) , we don't offer 30-return policy"; "Except for quality problems, you will have to pay for your own shipping costs of item returning" ([refund policy](https://www.cloudraylaser.com/policies/refund-policy)) | accessories: 30 days after receipt (its terms of service say 45); not stated for this order | buyer, except quality problems | box 66 x 48 x 92 cm, 43-62 kg: $200-400 to Cloudray's Portland OR dock | 15 % unopened, 20 % opened, on price + tax + freight | 24 months from the order date (Cloudray); 2 years (TEYU) | [T-L10](#t-l10-chiller) | the day it lands | **high** |
 | **M1d** used Zaber X-LSM150A, $999 + $199 + import fee | [eBay 257294464067](https://www.ebay.com/itm/257294464067), a seller in Bnei Brak, Israel | "30 days returns. Buyer pays for return shipping. If you use an eBay shipping label, it will be deducted from your refund amount." (item page, Pi, 09:45 UTC); "Used", "US $999.00or Best Offer", "Last one", "US $199.00 Expedited Shipping", "Import fees due prior to delivery." | 30 days from delivery; eBay's estimate "between Mon, Dec 28 and Tue, Dec 29", so it closes about **Jan 27-28** even if the package waits at the carrier | buyer; seller if not as described | to Israel: USPS $90-125, courier $150-300; the ~$120 import fee is lost | none stated | none: Zaber's is "12 months from the date of shipment" ([terms](https://www.zaber.com/documents/Zaber-General-Terms-and-Conditions-of-Sale.pdf)), to its own buyer | [T-M1d](#t-m1d-zaber-stage) | the day it lands, on a bench supply; else Tue Jan 5 (Chris, Josh) | **high** |
-| **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; "30 days returns. Buyer pays for return shipping." (Pi, 03:16 and 09:47 UTC) | 30 days from delivery; in hand Dec 18-22 (eBay's estimate Dec 19-23), closes **Jan 17-22** | buyer; seller if not as described | UPS Ground, $1,300 declared: $50-80 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b; Tue Jan 5 if 350 EB is closed | medium |
-| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; "30 days returns. Buyer pays for return shipping." (Pi, 03:15 and 09:47 UTC) | 30 days from delivery; in hand Dec 21-29 (eBay's estimate Dec 22-29), closes Jan 20-28 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 | medium (the driver) |
+| **L3** scan head, SCANLAB hurrySCAN 25, used, $1,286.29 + $53.73 | [eBay 358291508540](https://www.ebay.com/itm/358291508540), CDN Systems LLP, Leander TX | "Used", "Removed from a working system"; "30 days returns. Buyer pays for return shipping." (Pi, 03:16 and 09:47 UTC) | 30 days from delivery; in hand Dec 18-22 (eBay's estimate Dec 19-23), closes **Jan 17-22** | buyer; seller if not as described | UPS Ground, $1,300 declared: $50-80 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L5b in a borrowed PC; Tue Jan 5 if 350 EB is closed | medium (a borrowed PC) |
+| **L5b** RTC4 PCIe card, used, $340 | [eBay 366737163447](https://www.ebay.com/itm/366737163447), theGrandHub, Sacramento CA | used; "30 days returns. Buyer pays for return shipping." (Pi, 03:15 and 09:47 UTC) | 30 days from delivery; in hand Dec 21-29 (eBay's estimate Dec 22-29), closes Jan 20-28 | buyer; seller if not as described | $20-35 | none stated | none stated | [T-L3/L5b](#t-l3-and-t-l5b-scan-head-and-rtc4-as-a-pair) | Tue Dec 29 (Josh), with L3 in a borrowed PC; return it by Jan 20 if the board passes its Jan 12 gate | medium (the driver and a borrowed PC) |
 | **G5** trace O2 analyzer, Alpha Omega Series 3000, used, $650 + $27.65 | [eBay 327057111430](https://www.ebay.com/itm/327057111430), SURPLUSASSETHOLDINGSINC, Galion OH | used, "LAST ITEM AVAILABLE" (still listed at 09:47 UTC); "30 days returns. Buyer pays for return shipping." (Pi, 03:17 and 09:47 UTC) | 30 days from delivery; in hand Dec 21-28 (eBay's estimate Dec 21-26), closes Jan 20-27 | buyer; seller if not as described | $30-60 | none stated | none stated; [Process Insights](https://www.process-insights.com/products-3/oxygen-analyzers/rma-for-oxygen-monitors/) evaluates used units for a fee | [T-G5](#t-g5-trace-o2-analyzer) | air: the day it lands (Audrey); argon: Thu Jan 7 | low |
 | **L4** f-theta lens, LINOS 4401-288-000-20, used, $539.99 | [eBay 298724791756](https://www.ebay.com/itm/298724791756), Maverick Industrial Sales, Baroda MI | used, "30-day warranty"; "30 days returns. Seller pays for return shipping." (Pi, 03:17 and 09:47 UTC) | 30 days from delivery; in hand Dec 21-23 (eBay's estimate Dec 19-23), closes Jan 18-22 | seller | $20-40, on the seller's label | none stated | 30 days | [T-L4](#t-l4-lens) | the day it lands (Audrey); on L3's thread Dec 29 | low |
-| **C1** refurbished Dell OptiPlex 7060 Tower, $414.99 | [Reebelo](https://reebelo.com/collections/dell-optiplex-7060-tower) (CNB Computers USA, Houston TX) | "you can return your device for free. Please get in touch with our customer service team within 30 days after the delivery date to receive your prepaid return label." ([policy](https://reebelo.com/policies/warranty-and-refund-policy)) | 30 days from delivery; in hand Dec 21-24, closes Jan 20-23; damage within "4 business days following delivery" | Reebelo (prepaid label) | $0 | none stated | "up to 12-Month Vendor Warranty"; void if "opened for repair or diagnosis by anyone other than the vendor" | boots; both PCIe x16 slots; the RTC4 installs | the day it lands (Audrey); Dec 29 with the RTC4 (Josh) | low |
+| **A30** scan controller board (issue 551), 5 assembled, 4 layers, about $553 delivered (UPS DDP, with JLC's 35 % tariff), in place of C1 | [JLCPCB](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service), Shenzhen | "you need to submit a complaint in our system within three months from the date of receipt"; "if there is indeed some soldering defect, after verification, we will compensate based on the soldering fee we charge"; "The PCBA order cannot be canceled once the PCB production has started."; "if there is some damage to boards or parts in transit, JLC will not take the final responsibility" (assembly terms, read 23:08 UTC) | custom: no returns; a complaint, with photos, within 3 months of receipt (lands about Dec 30 - Jan 5, so about Mar 30 - Apr 5) | n/a: JLC asks for photos ("Circle the location of the problem on the picture of the entire board", [complaints](https://jlcpcb.com/help/article/how-to-make-a-quality-complaint)) | $0 | n/a | none beyond the complaint: "the compensation would not cover the cost of the entire board", and in the absence of a visible fault JLC "shall not be ultimately liable" | [T-A30](#t-a30-scan-controller-board) | the day it lands (Josh, Audrey); the full check is the Jan 12 bench gate | low: 5 boards for the 1 FT-1 needs; a design fault is ours, not JLC's |
+| **C1** refurbished Dell OptiPlex 7060 Tower, $414.99: **later**, only if the board misses its Jan 12 gate | [Reebelo](https://reebelo.com/collections/dell-optiplex-7060-tower) (CNB Computers USA, Houston TX) | "you can return your device for free. Please get in touch with our customer service team within 30 days after the delivery date to receive your prepaid return label." ([policy](https://reebelo.com/policies/warranty-and-refund-policy)) | 30 days from delivery; damage within "4 business days following delivery" | Reebelo (prepaid label) | $0 | none stated | "up to 12-Month Vendor Warranty"; void if "opened for repair or diagnosis by anyone other than the vendor" | [T-C1](#t-c1-pc-only-if-bought-later) | the day it lands, if bought | low |
 | **Xometry** CNC: MK-02a, MK-02b, MK-04, MK-05, MK-07, MK-03 (Q45-2968-7519, about $1,500) and the T3 block MK-24-S (F1e, $256.99) | [Xometry](https://www.xometry.com/service-agreement/), economy ("Least Expensive"), may be made overseas | "Customers may submit a Return Merchandise Authorization (RMA) request for up to 180 days after a part's delivery" ([return policy](https://community.xometry.com/kb/articles/653-xometrys-return-policy)); "YOU MAY NOT CANCEL AN ORDER ONCE IT HAS BEEN PLACED" | custom: no returns; RMA for non-conforming parts within 180 days of delivery | Xometry: "repair or replacement is at Xometry's expense" | Xometry's (not stated) | n/a | "six (6) months from the date of shipment": repair, replace or refund | measure each against its drawing | Mon Jan 4 - Tue Jan 5 (Chris) | medium: a remake from overseas lands after FT-1; 117 EB is the fallback |
 | **SendCutSend** CNC MK-09c, MK-09g ($627.36, card) and laser-cut pieces ($239) | [SendCutSend](https://sendcutsend.com/terms-of-service/) | "if there are problems with your parts, please contact us within 10 days of receiving your shipment." ([terms](https://sendcutsend.com/terms-of-service/)); "If you're not happy with your parts, we'll give you a refund or remake on the spot." ([CNC](https://sendcutsend.com/services/cnc-machining/)) | 10 days from receipt (its [refund policy](https://sendcutsend.com/refund-policy/) says 30); CNC in hand Dec 22-23: **report by Jan 1-2** | "Do not ship your parts back ... unless requested" | usually $0 ("recycle unusable parts") | none stated | remake or refund, case by case | measure against the drawing | Wed Dec 23 (Josh's bench session with MK-09c/g); laser-cut pieces Jan 4-5 | medium (10 days, over the break) |
 | **OSH Cut** laser-cut plates ($674) | [OSH Cut](https://www.oshcut.com/terms-of-service), Spanish Fork UT (will-call) | "notify us in writing of any defects within thirty (30) business days. Failure to do so constitutes acceptance." | 30 business days from receipt; will-call Dec 28, closes about Feb 9 | not stated; drive it back | $0 (about 15 miles) | none stated | "repair, replacement, credit, or refund" | measure against the drawing | the day they're picked up (Audrey) | low |
 | **L8b** chamber window, Edmund #29-606 or #17-561 ($595-905), + cover slide | [Edmund Optics](https://www.edmundoptics.com/return-policy/) | "return a stock product within 30 days of purchase"; "Shipping and handling charges will not be refunded." | 30 days from purchase (placed Fri Dec 18: Jan 17); its [terms](https://www.edmundoptics.com/terms-and-conditions/): "accept or reject ... within thirty (30) days after receipt" | buyer (not stated) | $15-25, insured | "A minimum 25% restocking fee" for returns between 31 and 120 days; its [FAQ](https://www.edmundoptics.com/contact-support/customer-service-frequently-asked-questions/): "Our minimum restocking fee is 25%." | "only products found to be defective are accepted for repair or replacement for a period of one (1) year from invoice date" | [T-L8b](#t-l8b-window) | the day it lands (Audrey) | low |
 | **L9** beam dump, EKSMA 990-0820 ($376, out of stock) | [EKSMA Optics](https://www.eksmaoptics.com/pages/18/terms-conditions), Vilnius | "Standard Products may be returned within 30 (thirty) calendar days from receipt, subject to the Seller's prior written authorisation (RMA)."; damage "no later than ten (10) business days from delivery" | 30 days from receipt; ship date unknown | buyer, "unless the return results from defect" | to Lithuania: $60-150 | "up to twenty percent (20%)" | 12 months from delivery | inspect; flow test on the chiller | the day it lands | medium (no date; import fees are the buyer's) |
 
-Not ordered now, so not in the table: the JLCPCB scan-controller board (issue 551) isn't on the order list yet (its
-JLC price is due later today). When it is: JLCPCB wants photos with the fault circled ("Circle the location of the
-problem on the picture of the entire board",
-[quality complaints](https://jlcpcb.com/help/article/how-to-make-a-quality-complaint)), assembled boards within "three
-months from the date of receipt" ([assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service)),
-and its refunds can go to "JLC Balance" rather than the card
-([refund setting](https://jlcpcb.com/help/article/how-to-set-up-refunds-to-jlc-balance)), so leave that box unticked at
-checkout and ask for the card. Thorlabs is on the list only for S2's glasses
-and F1's mounts ([the rest](#the-rest-of-the-rows-by-seller)).
+About JLCPCB (A30):
+- **Its refunds can go to "JLC Balance" rather than the card**
+  ([refund setting](https://jlcpcb.com/help/article/how-to-set-up-refunds-to-jlc-balance)). The payment screen has an
+  "Order refunds to your JLC Balance" box: leave it unticked. Otherwise, "You can withdraw your refund from JLC Balance
+  to the original payment method within 6 months".
+- **The piston and hopper board** (issue 552, PR 554) isn't on the list under the cap: A30 used the headroom. If it is
+  added to the same JLC order later, the same terms apply.
+- **Transit damage is on us** with JLC's standard packing, so photograph the box before opening it.
+
+Thorlabs is on the list only for S2's glasses and F1's mounts ([the rest](#the-rest-of-the-rows-by-seller)).
 
 ## The rest of the rows, by seller
 
@@ -218,18 +241,19 @@ lane where the listing showed one.
 | L4 lens | the seller pays | $0 to us |
 | L8b window | a small box, insured | $15-25 |
 | L9 dump | small box to Lithuania | $60-150 |
-| C1 PC | Reebelo's prepaid label | $0 |
+| C1 PC (if bought later) | Reebelo's prepaid label | $0 |
+| A30 boards | no returns; JLC asks for photos | $0 |
 | Xometry, SendCutSend, OSH Cut pieces | the shops pay or say to recycle; OSH Cut is a 15-mile drive | about $0 |
 
 ## Paying, and how refunds come back
 
-- **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, C1, SendCutSend's CNC pieces,
+- **Sterling's card (one transaction each, under $3,500):** L1, L3, L4, L5b, G5, M1d, SendCutSend's CNC pieces,
   the piston parts (Amazon, StepperOnline), and L9 if it's bought. Refunds go back to the card: eBay: "For most
   purchases, buyers are refunded to their original payment method"; Reebelo: "to your original form of payment";
   SendCutSend: "applied to your credit card or original method of payment". BYU's card agreement (a search engine's
   copy; the page came back empty through the rig) puts returns on the cardholder and says merchants credit the card, never cash or
   store credit. So when SendCutSend offers a gift-card code or JLCPCB its "JLC Balance", ask for the card instead.
-- **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray and the distributors. A return there is an RMA against BYU's order
+- **ME Orders:** Xometry, OSH Cut, Edmund, Cloudray, JLCPCB (A30) and the distributors. A return there is an RMA against BYU's order
   and a credit to its account, and the office may not process one until Mon Jan 4. Global Industrial's refund is
   "credit ... toward future purchases only". Nothing in the window depends on the office, though: report damage and
   request an RMA from the receiving end (Audrey, with the PO number and photos), and let the office handle the credit.
@@ -269,13 +293,15 @@ Facilities' work (open), so these steps wait for it unless the LSO and the lab a
 
 ### T-L3 and T-L5b, scan head and RTC4 as a pair
 
-Needs the PC (C1), the ±15 V supply (L6), the XY2-100 cable (L7) and SCANLAB's RTC4 software package (driver, RTC4DLL,
-the 1:1 correction file). About 2 h, Tue Dec 29 (Josh).
+Needs a borrowed Windows 10 or 11 tower with a free full-height PCIe slot and local admin rights (C1 is now `later`),
+the ±15 V supply (L6), the XY2-100 cable (L7) and SCANLAB's RTC4 software package (driver, RTC4DLL, the 1:1 correction
+file). About 2.5 h, Tue Dec 29 (Josh); Mon Jan 4 or Tue Jan 5 if 350 EB or the PC isn't available. If no PC can be
+borrowed by Jan 12, test the head on the new board (A30) once it passes T-A30, before Jan 17.
 
 1. **Inspect the head (the day it lands, Audrey, 15 min).** Photograph the label and serial. Look into the input
    aperture and through the output with a flashlight: mirrors present, no burns or chips, no loose parts rattling.
-2. **RTC4 enumerates (Josh, 30 min).** Fit the card in C1, boot, and check Windows' Device Manager lists it (a SCANLAB
-   device). Install the driver; run SCANLAB's demo or a few lines against RTC4DLL that load the program and correction
+2. **RTC4 enumerates (Josh, 30 min).** Fit the card in the borrowed PC, boot, and check Windows' Device Manager lists
+   it (a SCANLAB device). Install the driver; run SCANLAB's demo or a few lines against RTC4DLL that load the program and correction
    files and read the card's version and serial. Pass: card found, driver loads, version and serial read back.
 3. **Test outputs (15 min).** Toggle the laser-control outputs (LASERON, and the laser 1/2 signals) from software and
    see them change on a multimeter or the lab's scope at the laser connector. Pass: each output follows the command.
@@ -283,6 +309,9 @@ the 1:1 correction file). About 2 h, Tue Dec 29 (Josh).
    the field corners. Shine a flashlight or the LSO-approved red pointer into the input aperture and watch the spot
    trace the pattern on a card; listen for grinding. Read the XY2-100 status word (power and temperature OK). Pass:
    both axes move to the commanded positions smoothly, the status is OK, and the head stays quiet and cool.
+5. **Capture the reference (15 min).** With the lab's scope (or a logic analyzer, if one is on hand), record the card's
+   CLOCK, SYNC and CHAN1 at the DB-25 while it jumps between two known positions. These are the frames the new board
+   has to match (issue 549). Then take the card and its driver out of the borrowed PC.
 
 ### T-L4, lens
 
@@ -321,12 +350,32 @@ with calipers, handling it by the edge in gloves. Under a flashlight, look for c
 coating defects in the clear aperture. Pass: the right part, in size, no damage. Leave it in its box until MK-02a's seat
 is ready, so it stays returnable.
 
-### T-C1, PC
+### T-A30, scan controller board
 
-The day it lands (Audrey, 20 min): report shipping damage within Reebelo's 4 business days. Boot it, check Windows
-activates, and note the RAM, the drive's health (SMART) and two full-height PCIe x16 slots. Pass: boots clean, both
-slots present. The RTC4 goes in on Dec 29; fitting a card isn't "opened for repair", but keep the case seals intact
-where there are any.
+The day the boards land, about Dec 30 - Jan 5 (Audrey receives, Josh tests; about 1 h). JLC's three months leave time
+for a complaint, but the Jan 12 bench gate needs a working board, and a soldering fault is easiest to show before
+anyone reworks the board.
+
+1. **Receive (Audrey, 10 min).** Photograph the box before opening it (transit damage is ours), then both sides of
+   each board, and all five together: JLC's complaint form wants the whole board with the fault circled, and every
+   affected board in one picture.
+2. **Inspect (Josh, 20 min).** Under a loupe or the lab's microscope, against the assembly drawing and JLC's 3D
+   production file: no missing or tombstoned parts, no bridges on the fine-pitch isolators and transceivers or the
+   Pico 2's castellations, and the diodes' bands where the drawing puts them.
+3. **Power up (Josh, 20 min).** No USB, nothing on the head or laser connectors. 24 V into J1 from a bench supply
+   limited to 0.25 A: the board should draw about 0.1-0.16 A (2.1-3.8 W from J1 in the board's power model). Read the
+   5V, 3V3 and 3V3_H test points. Pass: within 5 % of 5.0 and 3.3 V, and nothing warm to the touch after 5 min.
+4. **The Pico 2 runs (10 min).** USB in with BOOTSEL held: it mounts as a drive; flash a test build that toggles the
+   status LEDs. Pass: it runs.
+
+Pass on at least two boards (one for FT-1, one for the bench). A board that fails steps 1-3 with a visible fault is a
+complaint to JLC, with the photos; a board that fails with no visible fault is likely the design, and stays ours.
+
+### T-C1, PC (only if bought later)
+
+The day it lands (20 min): report shipping damage within Reebelo's 4 business days. Boot it, check Windows activates,
+and note the RAM, the drive's health (SMART) and two full-height PCIe x16 slots. Pass: boots clean, both slots
+present. Fitting the RTC4 isn't "opened for repair", but keep the case seals intact where there are any.
 
 ### T-pieces, made-to-order pieces (Xometry, SendCutSend, OSH Cut)
 
@@ -345,14 +394,17 @@ so he can take the first checks on those days too.
 
 | day | who | tests | if 350 EB is closed Dec 24 - Jan 1 |
 |---|---|---|---|
-| Mon Dec 21 - Wed Dec 23 | Audrey (receiving), Josh | open every box the day it lands: T-L3 step 1 (head), T-L4 (lens), T-G5 (air), T-C1 (PC), T-L8b (window), T-pieces for SendCutSend's CNC pieces (**Wed Dec 23, Josh's bench session: report by Jan 1-2**) | same |
+| by Wed Dec 23 | Sterling or Josh | **line up a Windows tower to borrow** for the RTC4 (CAEDM or a lab; [message above](#messages-to-send-before-paying)) and download SCANLAB's RTC4 package | same |
+| Mon Dec 21 - Wed Dec 23 | Audrey (receiving), Josh | open every box the day it lands: T-L3 step 1 (head), T-L4 (lens), T-G5 (air), T-L8b (window), T-pieces for SendCutSend's CNC pieces (**Wed Dec 23, Josh's bench session: report by Jan 1-2**) | same |
 | Mon Dec 28 | Audrey | the first checks on whatever landed over Christmas; OSH Cut's will-call pieces (T-pieces) | nothing lands; OSH Cut's pickup still works |
-| Tue Dec 29 | Josh (after the Pi I/O node), Audrey | **T-L3 + T-L5b as a pair** (2 h), L4 on L3's thread | moves to Tue Jan 5 |
-| Wed Dec 30 | Josh | **T-L1 steps 1-2** (the laser check-in: crate, label, fiber, interlock pins; no power) | moves to Mon Jan 4 or Tue Jan 5 |
-| Mon Jan 4 | Chris, Audrey | T-pieces for Xometry's six pieces; M1d's first look if it has landed | + the first checks on everything held over the break |
-| Tue Jan 5 | Chris, Josh, Audrey | **T-M1d** (C5's 48 V supply and M1e's cable in); SendCutSend's laser-cut pieces | + the L3/L5b pair test and T-L1 steps 1-2 |
+| Tue Dec 29 | Josh (after the Pi I/O node), Audrey | **T-L3 + T-L5b as a pair** in the borrowed PC (2.5 h), L4 on L3's thread | moves to Mon Jan 4 or Tue Jan 5 |
+| Wed Dec 30 | Josh | **T-L1 steps 1-2** (the laser check-in: crate, label, fiber, interlock pins; no power); T-A30 if JLC's boards have landed | moves to Mon Jan 4 or Tue Jan 5 |
+| Mon Jan 4 | Chris, Audrey | T-pieces for Xometry's six pieces; M1d's first look if it has landed; T-A30 steps 1-2 if the boards landed over the break | + the first checks on everything held over the break |
+| Tue Jan 5 | Chris, Josh, Audrey | **T-M1d** (C5's 48 V supply and M1e's cable in); SendCutSend's laser-cut pieces; T-A30 steps 3-4 | + the L3/L5b pair test and T-L1 steps 1-2 |
 | Wed Jan 6 - Fri Jan 8 | all | T-G5 on G2's argon (Thu Jan 7); T-L1 step 3 once a 220 V outlet exists; T-L10 the day the chiller lands | same |
+| Tue Jan 12 | Josh | the board's bench gate (issue 549): guide-beam traces from A30 on the head | same |
 | about Wed Jan 13 | Josh, Chris, with the LSO | **T-L1 step 4** (low power into the dump), if the LSO, the circuit, the chiller and L9 are ready | same |
+| Fri Jan 15 | Sterling | **keep or return the RTC4 card** (L5b): if the board passed Jan 12, open the eBay return by Wed Jan 20 and ship it (Josh) | same |
 
 **Last days to ask for a return** (30 days from delivery unless noted; eBay counts from the estimated delivery date if
 the package comes late):
@@ -360,16 +412,16 @@ the package comes late):
 | part | in hand | window closes | test planned | can it be met? |
 |---|---|---|---|---|
 | SendCutSend CNC | Dec 22-23 | Jan 1-2 (10 days) | Wed Dec 23 | yes, if the pieces are measured that day |
-| L3 | Dec 18-22 (eBay: Dec 19-23) | Jan 17-22 | Tue Dec 29 (Tue Jan 5) | yes, 12-23 days spare, if the RTC4 software is in hand |
+| L3 | Dec 18-22 (eBay: Dec 19-23) | Jan 17-22 | Tue Dec 29 (Tue Jan 5) | yes, 12-23 days spare, if the RTC4 software and a borrowed PC are in hand; otherwise on A30 by Jan 17, which is tight |
 | L8b | Dec 23-30 | Jan 17 (30 days from purchase) | the day it lands | yes |
 | L4 | Dec 21-23 (eBay: Dec 19-23) | Jan 18-22 | the day it lands | yes |
-| C1 | Dec 21-24 | Jan 20-23 | the day it lands; Dec 29 | yes |
 | G5 | Dec 21-28 | Jan 20-27 | the day it lands; argon Jan 7 | yes |
-| L5b | Dec 21-29 | Jan 20-28 | Tue Dec 29 (Tue Jan 5) | yes, if the RTC4 software is in hand |
+| L5b | Dec 21-29 | Jan 20-28 | Tue Dec 29 (Tue Jan 5); keep-or-return Jan 15 | yes, if the RTC4 software and a borrowed PC are in hand. A return after the board's Jan 12 gate has to be opened by Jan 20 |
 | L1 | Dec 28 - Jan 5 | Jan 27 - Feb 4 | steps 1-2 Dec 30; power-on with 220 V; emission about Jan 13 | **at risk:** steps 1-3 yes once 220 V exists; emission only if the LSO, the circuit, the chiller and L9 are ready by about Jan 25. Fix: OCO's written extension or a pre-ship video (messages above), or buy through eBay |
 | M1d | Dec 28-29 (eBay's estimate; later if the import fee waits) | about Jan 27-28 (from the estimate, even if the carrier holds it) | Tue Jan 5, or the day it lands | yes, if someone pays the import fee when the carrier asks, and C5's 48 V supply and M1e's cable come by about Jan 20 (or a lab supply does) |
 | L10 | not known | not known | the day it lands | **unknown** until Cloudray answers; don't order without a written ship date and return terms |
 | OSH Cut | Dec 28 | about Feb 9 (30 business days) | the day they're picked up | yes |
+| A30 (JLC boards) | about Dec 30 - Jan 5 | about Mar 30 - Apr 5 (3 months; a complaint, not a return) | the day they land | yes |
 | Xometry | Jan 4-5 | 180 days | Jan 4-5 | yes; a remake can't make FT-1 (Jan 11), so 117 EB is the fallback |
 
 ## Method and caveats
@@ -381,7 +433,8 @@ the package comes late):
   - eBay's Money Back Guarantee and Business Equipment Purchase Protection pages, through the Pi, 08:51-08:52.
   - Cloudray, Reebelo, Edmund, EKSMA, University Wafer, Esco Optics, Zaber, TEYU, IPG, SCANLAB and Process Insights:
     08:49-08:55, page text fetched directly; every quote was checked against the fetched text.
-  - Xometry, SendCutSend, OSH Cut, JLCPCB, 80/20, Speedy Metals: 08:50-08:55, the same way. MSC's pages refused every
+  - Xometry, SendCutSend, OSH Cut, JLCPCB, 80/20, Speedy Metals: 08:50-08:55, the same way. JLCPCB's assembly terms,
+    complaint page and refund setting again at 23:08, for A30. MSC's pages refused every
     route, so its lines are search snippets.
   - The distributors: 08:50-09:01. Digi-Key, McMaster, Uline's FAQ and Amazon were read through a page fetcher (their
     sites refuse plain downloads); Global Industrial, Thorlabs' 30-day rule and StepperOnline are search snippets.
