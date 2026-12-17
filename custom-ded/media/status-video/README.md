@@ -33,8 +33,8 @@ Every number in the video comes from the committed study, and four checks hold i
 3. **Against the captions** ([`captions.py`](captions.py) `check`). Captions show numerals ("$73,500"); each
    numeral form is checked to carry the same values as the words the voice speaks.
 4. **In the finished cut** ([`verify_cut.py`](verify_cut.py)). Whisper hears the uploaded MP4 once, start to end:
-   every scene's numbers are heard inside that scene (109 of 109), and every caption's numbers while that
-   caption is up (68 of 68). Frames from each scene match its own slide, and the clip scenes show the right
+   every scene's numbers are heard inside that scene (110 of 110), and every caption's numbers while that
+   caption is up (67 of 67). Frames from each scene match its own slide, and the clip scenes show the right
    seconds of the animation. Result: [`out/cut_check.json`](out/cut_check.json).
 
 The committed figures shown whole (the melt-pool summary, the campaign twin, the Pareto fronts) carry their own
@@ -98,10 +98,37 @@ As in the desktop LPBF's $35,000 video (`desktop-lpbf/media/35k-options/` on PR 
   #f47230, as in the study's own twin figure. Orange is under 3:1 on white, so every mark in it carries a label in
   ink, and text is never in a series color.
 - The animation is the study's text-free `custom-ded/media/cuded1-assembly-run.mp4` (0–26.5 s, 28–54 s and
-  74–101.5 s), at its own speed, scaled under the title and labeled "Animation, illustrative". Renders are labeled as
+  74.5–100.5 s), at its own speed, scaled under the title and labeled "Animation, illustrative". Renders are labeled as
   renders, and model results as "Model".
-- Narration: Kokoro `af_heart` at speed 1.08, about 170 words a minute (the LPBF video used 1.0; this one is
+- Narration: Kokoro `af_heart` at speed 1.09, about 170 words a minute (the LPBF video used 1.0; this one is
   faster to stay under 8 minutes). Acronyms are spelled out for the voice (`narrate.SAY`): "DED" alone is read
   as "dead". Nothing on screen is read aloud word for word.
-- Each passage has 0.4 s of quiet before it and 0.5 s after. Question cards hold 1.5 s longer than the narration
+- Each passage has 0.4 s of quiet before it and 0.5 s after. Question cards hold 1 s longer than the narration
   so a viewer can pause. Scenes dip to white for 0.25 s.
+
+## Versions, and errata for v1
+
+v1 (https://www.youtube.com/watch?v=cHQ6MMo9KQU, 7:54, uploaded 2026-12-17 05:22 UTC, unlisted) is superseded by
+v2. The upload token can't delete or edit a video, so v1 stays up, unlisted; its record is
+[`out/youtube_v1.json`](out/youtube_v1.json). Before v1 went up, an independent read-only review found eight places
+where the first draft said more or less than the study, all fixed. After the upload, a second independent review
+found no wrong numbers in v1, but the places below where it left out what the study says. Each was checked against
+the study at `920f77c4` and is fixed in v2. Times are v1's.
+
+| v1 | What v1 said | What the study says | Source at `920f77c4` |
+|---|---|---|---|
+| 0:16 | "start the DED's slow steps now, not after the LPBF is running", and nothing on when to build it | start building the DED "when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first" | `compare/README.md`, section 1 |
+| 1:46 | building chilled water is enough "if the supply proves cold enough, with flow to spare" | "near 7 °C with 2–4 L/min to spare (both unconfirmed)" | `README.md` |
+| 2:40 | the baseline's height and mass, and a rack variant under 2 m | the baseline leaves "only a 67 mm fiber bend" with the real laser's connectors (estimate); the rack variant has a 200 mm bend; decision 10 suggests taking it | `cad/README.md`, `decisions.md` |
+| 3:01 | the DED's cost "will likely rise: about six to eight thousand dollars of known items aren't in its bill of materials yet" | the $6,000–8,000 is missing from the audited BOM; the return photodiode is already in the $73,500 | `README.md` |
+| 3:24 | "Published walls used less power, so the model is conservative." | only for IR: "Published IR walls ran at about 44–76 % of the model's liquid-pool power, so the IR numbers are conservative" | `README.md` |
+| 4:22 | the twin's 540 against 33, with no caveat on screen | a blended feed lifts the LPBF to 158 a year; characterization time is an estimate and decides the DED's count | `compare/README.md`, sections 3 and 7 |
+| 5:09 | pulsed MIG "for any copper alloy" | goal 1 is "Any dense Cu-alloy wall (NAB or CuNi wire)"; decision 9 suggests skipping the arc fast track | `README.md`, `decisions.md` |
+| 5:43 | the do-now steps, each "drafted" | pings 1–11 were already open as issues 512–516 and 518–523 (posted 2026-12-17 03:57 UTC) | GitHub |
+| 6:00 | a funded ONR YIP "would argue for starting the DED in parallel" | "in parallel with the LPBF if a third student is funded" | `compare/README.md`, section 5 |
+| 6:49 | Q3 asked the PIs to choose the panel or a new circuit | decision 2 suggests asking Facilities for both in one request (ping 1) first; v2 asks which to fund once both are priced | `decisions.md` |
+| 7:33 | Q7: "Which of the six DED subsystems would you take on?", the six not named | the six CAD children: laser and fiber, head, feeders and gas, motion, enclosure, lower bay | `pings/README.md` |
+
+v2 also speaks "eight hundred and ten" (the voice paused inside "eight hundred ten" at the new speed, and the round
+trip heard "800, 10"), and merges a caption shorter than 0.8 s into the next one.
+

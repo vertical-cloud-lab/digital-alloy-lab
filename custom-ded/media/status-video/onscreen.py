@@ -73,6 +73,8 @@ V = {
     "twin_feeders": (5, F("five feeders", README, "The twin assumes the five feeders that reach the whole box")),
     "twin_hours_both": ((40, 60), F("40 h a week of people for one machine, 60 for both", CMP,
                                     "40 a week for one machine, 60 for both")),
+    "twin_limit": ("same", F("it counts a DED pad and an LPBF coupon the same, though they answer different questions", CMP,
+                             "It counts a DED pad and an LPBF coupon the same, though they answer different questions")),
     "blended": (158, F("a blended feed lifts the LPBF to 158 a year", CMP, "a feed that skips the atomizer does (Bb: 158)")),
     "char_hours": ((1.5, 3.5), F("characterization time 1.5–3.5 h a composition, an estimate that decides the DED's count",
                                  CMP, "**Characterization time** (1.5-3.5 hours a composition) is an estimate and decides "

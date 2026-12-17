@@ -978,6 +978,14 @@
    "note": "found"
   },
   {
+   "where": "screen:twin_limit",
+   "say": "it counts a DED pad and an LPBF coupon the same, though they answer different questions",
+   "src": "custom-ded/compare/README.md",
+   "quote": "It counts a DED pad and an LPBF coupon the same, though they answer different questions",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "screen:blended",
    "say": "a blended feed lifts the LPBF to 158 a year",
    "src": "custom-ded/compare/README.md",

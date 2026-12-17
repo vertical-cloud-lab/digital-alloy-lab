@@ -129,7 +129,7 @@
   "heard": "In the melt pool model, copper nickel and nickel aluminum bronze walls need about 0.4  to 0.7 kilowatts of infrared and pads on a cold plate 1.1 to 1.6.  So 1 kilowatt covers the walls and copper nickel pads on a preheated plate.  Bronze pads are one reason to take 1.5 kilowatts if the circuit allows.  Pure copper walls need about 2 kilowatts cold or half a kilowatt of blue.  Published infrared walls use less power, so these infrared numbers are conservative."
  },
  "safety": {
-  "ratio": 0.97,
+  "ratio": 0.971,
   "numbers": [
    1.0,
    1.0,
@@ -143,7 +143,7 @@
    970.0
   ],
   "numbers_missing": [],
-  "heard": "The beam and its reflection off copper stay above the eye limit for 70 to 118 meters,  so the enclosure must be class one.  Polished copper square to the beam can send 810 to 970 watts back toward a wider fiber  than CUDED1 uses.  So the study asks for a 3 to 6 degree head tilt and a return photodiode, neither designed  in yet.  Nickelfume needs 97 to 99.9% capture."
+  "heard": "The beam and its mirror image off polished copper stay  above the eye limit for 70 to 118 meters,  so the enclosure must be class one.  Polished copper square to the beam can send 810  to 970 watts back toward a wider fiber than CUDED1 uses.  So the study asks for a three to six degree head tilt  and a return photo diode, neither designed in yet.  And nickel fume needs 97 to 99.9% capture."
  },
  "twin": {
   "ratio": 0.946,

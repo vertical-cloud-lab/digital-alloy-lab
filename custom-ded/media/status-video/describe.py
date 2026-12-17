@@ -30,7 +30,8 @@ QMAP = {
            "A yes keeps the order and starts the slow steps now. A no should name what changes the order. The video "
            "gives two triggers that would put the DED first (first-year throughput as the only goal; no usable "
            "aluminum powder from the atomizer, with no blended feed to fall back on) and two that would start it in "
-           "parallel (the ONR Young Investigator proposal funded; the LPBF slipping past its 15-week top). Either "
+           "parallel (the ONR Young Investigator proposal funded, with a third student; the LPBF slipping past its "
+           "15-week top). Either "
            "reopens decision 1, with the twin in `compare/`."),
     "Q2": ("4 (is pure copper a requirement)",
            "Ping 2 (issue 513), the trial (pure copper by TIG); ping 10's heat-source child (issue 522)",
@@ -108,8 +109,8 @@ def main():
     extra += [
         "The do-now steps are already open GitHub issues, so please add to those rather than starting new "
         f"requests: power and Facilities {REPO}/issues/{ISSUES[1]}, the Mines and Utah trial "
-        f"{REPO}/issues/{ISSUES[2]}, back reflection {REPO}/issues/{ISSUES[3]}, and the six CAD children, issues "
-        f"{ISSUES[4]}, {ISSUES[5]} and {ISSUES[6]}–{ISSUES[9]}.",
+        f"{REPO}/issues/{ISSUES[2]}, back reflection {REPO}/issues/{ISSUES[3]}, and the six CAD children "
+        f"{REPO}/issues?q=is%3Aissue+%22CAD+fidelity%22.",
         ""]
     lines[ask:ask] = extra
     for t, n, q in tl["questions"]:

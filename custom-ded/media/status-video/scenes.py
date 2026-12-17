@@ -49,7 +49,7 @@ SCENES = [
              "the ONR proposal is funded, whichever comes first."),
          facts=[F("when the LPBF prints its first bars or the ONR proposal is funded, whichever comes first", CMP,
                   "when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first")],
-         sources=[README, DEC]),
+         sources=[README, DEC, CMP]),
     # ---- Why the LPBF goes first --------------------------------------------------------------------------------
     dict(id="ready", chapter="Why the LPBF goes first", title="The LPBF is ready", visual="weeks",
          narration=(
@@ -172,7 +172,7 @@ SCENES = [
          sources=[README, MELT, "custom-ded/sim/meltpool/figures/min_power_summary.png"]),
     dict(id="safety", chapter="What it prints, and safety", title="Safety shapes the machine", visual="safety",
          narration=(
-             "The beam, and its reflection off copper, stay above the eye limit for seventy to a hundred eighteen meters, so "
+             "The beam, and its mirror image off polished copper, stay above the eye limit for seventy to a hundred eighteen meters, so "
              "the enclosure must be Class one. Polished copper square to the beam can send eight hundred and ten to "
              "nine hundred and seventy watts back toward a wider fiber than CuDED-1 uses. So the study asks for a three to six "
              "degree head tilt and a return photodiode, neither designed in yet. And nickel fume needs ninety-seven to "
@@ -232,7 +232,7 @@ SCENES = [
                   "about $68,000 ($37,500–148,000) | 21.3 weeks"),
                 F("for bronze or copper-nickel", README, "**Any dense Cu-alloy wall** (NAB or CuNi wire)"),
                 F("the same walls at no capital", DEC, "gives the same walls at no capital")],
-         sources=[README, FT, "custom-ded/pareto/README.md", "custom-ded/fast-track/img/cost_vs_weeks_fronts.png"]),
+         sources=[README, FT, DEC, "custom-ded/pareto/README.md", "custom-ded/fast-track/img/cost_vs_weeks_fronts.png"]),
     # ---- What to do now --------------------------------------------------------------------------------------
     dict(id="donow", chapter="What to do now", title="Do now, with no regrets", visual="donow",
          narration=(
@@ -270,7 +270,7 @@ SCENES = [
          facts=[], sources=[DEC, README]),
     dict(id="q3", chapter="Seven questions", title="Q3", visual="qcard",
          q="Once Facilities prices both, which would you fund: a new 40\u00a0A circuit, or the panel on the "
-           "atomizer's transformer, which never runs with the atomizer but has room for 1.5\u00a0kW?",
+           "atomizer's transformer, interlocked so the DED never runs with the atomizer, with room for 1.5\u00a0kW?",
          who="For the PIs",
          narration=("Question three. Once Facilities prices both, which would you fund: a new forty amp circuit, or "
                     "the panel on the atomizer's transformer, interlocked so the two never run together, with room "

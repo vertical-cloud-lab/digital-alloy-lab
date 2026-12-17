@@ -295,300 +295,301 @@ so these infrared numbers
 are conservative.
 
 64
-00:04:00,433 --> 00:04:02,023
-The beam, and its reflection off copper,
+00:04:00,433 --> 00:04:02,783
+The beam, and its mirror
+image off polished copper,
 
 65
-00:04:02,073 --> 00:04:08,693
+00:04:02,833 --> 00:04:09,363
 stay above the eye limit for 70–118 m,
 so the enclosure must be Class 1.
 
 66
-00:04:08,743 --> 00:04:10,823
+00:04:09,413 --> 00:04:11,483
 Polished copper square
 to the beam can send
 
 67
-00:04:10,873 --> 00:04:18,153
+00:04:11,533 --> 00:04:18,853
 810–970 W back toward a wider
 fiber than CuDED-1 uses.
 
 68
-00:04:18,203 --> 00:04:23,083
+00:04:18,903 --> 00:04:23,383
 So the study asks for a 3–6° head
 tilt and a return photodiode,
 
 69
-00:04:23,133 --> 00:04:24,243
+00:04:23,433 --> 00:04:25,613
 neither designed in yet.
 
 70
-00:04:24,293 --> 00:04:29,516
+00:04:25,663 --> 00:04:30,216
 And nickel fume needs 97–99.9 % capture.
 
 71
-00:04:29,967 --> 00:04:32,417
+00:04:30,667 --> 00:04:33,117
 So why build the DED at all?
 
 72
-00:04:32,467 --> 00:04:34,737
+00:04:33,167 --> 00:04:35,437
 It's the far better discovery machine.
 
 73
-00:04:34,787 --> 00:04:38,677
+00:04:35,487 --> 00:04:39,377
 In the campaign twin, with the
 same 40 hours a week of people,
 
 74
-00:04:38,727 --> 00:04:44,417
+00:04:39,427 --> 00:04:45,117
 it screens about 540 compositions
 a year against the LPBF's 33,
 
 75
-00:04:44,467 --> 00:04:48,927
+00:04:45,167 --> 00:04:49,627
 at about $53 of consumables
 each against $769.
 
 76
-00:04:48,977 --> 00:04:53,777
+00:04:49,677 --> 00:04:54,477
 One atomizer run of about a
 kilogram feeds about 15 DED pads,
 
 77
-00:04:53,827 --> 00:04:58,317
+00:04:54,527 --> 00:04:59,017
 while every LPBF composition
 needs its own atomizer lot.
 
 78
-00:04:58,767 --> 00:05:03,167
+00:04:59,467 --> 00:05:03,867
 The twin assumes five feeders, which
 reach the whole composition box.
 
 79
-00:05:03,217 --> 00:05:07,997
+00:05:03,917 --> 00:05:08,697
 CuDED-1 is designed for three:
 the same count of compositions,
 
 80
-00:05:08,047 --> 00:05:11,787
+00:05:08,747 --> 00:05:12,487
 but spread over only 3–5 % of the box.
 
 81
-00:05:11,837 --> 00:05:16,184
+00:05:12,537 --> 00:05:16,884
 Two more cost about $6,500,
 plus a fifth channel.
 
 82
-00:05:16,633 --> 00:05:21,893
+00:05:17,333 --> 00:05:22,593
 The Pareto study's cheapest dense copper
 walls, at a risk score of 0.4 or less:
 
 83
-00:05:21,943 --> 00:05:28,843
+00:05:22,643 --> 00:05:29,543
 for bronze or copper-nickel, pulsed MIG
 in a booth, about $36,000 and 11.5 weeks.
 
 84
-00:05:28,893 --> 00:05:34,843
+00:05:29,593 --> 00:05:35,543
 For pure copper, TIG with cold wire
 in an argon box, about $40,500.
 
 85
-00:05:34,893 --> 00:05:38,713
+00:05:35,593 --> 00:05:39,413
 For powder-fed gradients,
 an 800 W infrared laser,
 
 86
-00:05:38,763 --> 00:05:42,783
+00:05:39,463 --> 00:05:43,483
 about $68,000 and 21.3 weeks.
 
 87
-00:05:42,833 --> 00:05:46,603
+00:05:43,533 --> 00:05:47,303
 Arc wire is cheapest, but it
 can't use the atomizer's powder,
 
 88
-00:05:46,653 --> 00:05:49,733
+00:05:47,353 --> 00:05:50,433
 and the Mines trial gives the
 same walls at no capital,
 
 89
-00:05:49,783 --> 00:05:52,183
+00:05:50,483 --> 00:05:52,883
 so the study would skip the arc machine.
 
 90
-00:05:52,633 --> 00:05:54,913
+00:05:53,333 --> 00:05:55,613
 So, this month, with no regrets:
 
 91
-00:05:54,963 --> 00:05:59,063
+00:05:55,663 --> 00:05:59,763
 ask Facilities for the new circuit and
 the price of the interlocked panel.
 
 92
-00:05:59,113 --> 00:06:02,083
+00:05:59,813 --> 00:06:02,783
 Run a trial at Mines and Utah
 with the lab's bronze powder
 
 93
-00:06:02,133 --> 00:06:05,193
+00:06:02,833 --> 00:06:05,893
 and a bought copper-nickel
 lot, before buying.
 
 94
-00:06:05,243 --> 00:06:09,650
+00:06:05,943 --> 00:06:10,350
 And run the back-reflection study and
 the six CAD reconstruction children.
 
 95
-00:06:10,100 --> 00:06:12,310
+00:06:10,800 --> 00:06:13,010
 What would move the DED to first?
 
 96
-00:06:12,360 --> 00:06:14,860
+00:06:13,060 --> 00:06:15,560
 First-year throughput as the only goal:
 
 97
-00:06:14,910 --> 00:06:17,500
+00:06:15,610 --> 00:06:18,200
 the twin gives 266 compositions
 
 98
-00:06:17,550 --> 00:06:20,760
+00:06:18,250 --> 00:06:21,460
 in the first year from the
 order with the DED first,
 
 99
-00:06:20,810 --> 00:06:24,270
+00:06:21,510 --> 00:06:24,970
 against 183 with the LPBF first.
 
 100
-00:06:24,320 --> 00:06:27,340
+00:06:25,020 --> 00:06:28,040
 Or no usable aluminum
 powder from the atomizer,
 
 101
-00:06:27,390 --> 00:06:29,920
+00:06:28,090 --> 00:06:30,620
 with no blended feed to fall back on.
 
 102
-00:06:29,970 --> 00:06:33,890
+00:06:30,670 --> 00:06:34,590
 A funded ONR Young Investigator
 proposal, with a third student,
 
 103
-00:06:33,940 --> 00:06:37,230
+00:06:34,640 --> 00:06:37,930
 or the LPBF slipping past its 15-week top,
 
 104
-00:06:37,280 --> 00:06:40,917
+00:06:37,980 --> 00:06:41,617
 would argue for starting
 the DED in parallel.
 
 105
-00:06:41,367 --> 00:06:46,147
+00:06:42,067 --> 00:06:46,847
 Question one. LPBF first and
 DED second: do you agree?
 
 106
-00:06:46,197 --> 00:06:47,927
+00:06:46,897 --> 00:06:48,627
 If not, what would change the order?
 
 107
-00:06:49,700 --> 00:06:50,780
+00:06:50,400 --> 00:06:51,480
 Question two.
 
 108
-00:06:50,830 --> 00:06:52,850
+00:06:51,530 --> 00:06:53,550
 Must the first DED print pure copper,
 
 109
-00:06:52,900 --> 00:06:55,780
+00:06:53,600 --> 00:06:56,480
 or are copper-nickel and
 bronze enough to start?
 
 110
-00:06:57,567 --> 00:06:58,767
+00:06:58,267 --> 00:06:59,467
 Question three.
 
 111
-00:06:58,817 --> 00:07:01,847
+00:06:59,517 --> 00:07:02,547
 Once Facilities prices
 both, which would you fund:
 
 112
-00:07:01,897 --> 00:07:05,337
+00:07:02,597 --> 00:07:06,037
 a new 40 A circuit, or the panel
 on the atomizer's transformer,
 
 113
-00:07:05,387 --> 00:07:10,127
+00:07:06,087 --> 00:07:10,827
 interlocked so the two never run
 together, with room for 1.5 kW?
 
 114
-00:07:11,867 --> 00:07:12,947
+00:07:12,567 --> 00:07:13,647
 Question four.
 
 115
-00:07:12,997 --> 00:07:17,367
+00:07:13,697 --> 00:07:18,067
 Leave room for five powder feeders, as
 the study suggests, or stay with three?
 
 116
-00:07:19,133 --> 00:07:20,323
+00:07:19,833 --> 00:07:21,023
 Question five.
 
 117
-00:07:20,373 --> 00:07:23,103
+00:07:21,073 --> 00:07:23,803
 What should the trial at
 Mines and Utah settle first:
 
 118
-00:07:23,153 --> 00:07:26,293
+00:07:23,853 --> 00:07:26,993
 laser power, preheat, feeder
 count, or local shielding?
 
 119
-00:07:28,233 --> 00:07:29,413
+00:07:28,933 --> 00:07:30,113
 Question six.
 
 120
-00:07:29,463 --> 00:07:32,793
+00:07:30,163 --> 00:07:33,493
 Have you seen back reflection
 damage a laser or a head?
 
 121
-00:07:32,843 --> 00:07:36,653
+00:07:33,543 --> 00:07:37,353
 Would a 3–6° tilt and a return
 photodiode have stopped it?
 
 122
-00:07:38,300 --> 00:07:39,450
+00:07:39,000 --> 00:07:40,150
 Question seven.
 
 123
-00:07:39,500 --> 00:07:42,950
+00:07:40,200 --> 00:07:43,650
 Which DED subsystem would
 you own: laser and fiber,
 
 124
-00:07:43,000 --> 00:07:46,860
+00:07:43,700 --> 00:07:47,560
 head, feeders and gas, motion,
 enclosure, or lower bay?
 
 125
-00:07:46,910 --> 00:07:48,500
+00:07:47,610 --> 00:07:49,200
 What would you buy, and what build?
 
 126
-00:07:50,300 --> 00:07:53,560
+00:07:51,000 --> 00:07:54,260
 That's the study as merged in PR 471.
 
 127
-00:07:53,610 --> 00:07:57,070
+00:07:54,310 --> 00:07:57,770
 Please answer in a comment that
 starts with the question's number.
 
 128
-00:07:57,120 --> 00:07:58,150
+00:07:57,820 --> 00:07:58,850
 Thank you.

@@ -155,7 +155,8 @@ def main():
         shown_vals = Counter(heard_values(text))
         missing = sorted((shown_vals - Counter(heard_values(heard))).elements())
         mine, theirs = toks(text), set(toks(heard))
-        cover = sum(w in theirs for w in mine) / len(mine) if mine else 1.0
+        joined = "".join(toks(heard))                   # Whisper may write a compound as one word ("meltpool")
+        cover = sum(w in theirs or w in joined for w in mine) / len(mine) if mine else 1.0
         rows.append(dict(cue=i, start=round(a, 3), end=round(b, 3), text=text, numbers_missing=missing,
                          words_heard=round(cover, 2)))
         if missing:

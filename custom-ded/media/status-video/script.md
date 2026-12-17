@@ -1,6 +1,6 @@
 # Script: Copper DED, the study's answer for the PIs
 
-Issue 524 (ping 12 of the issue 469 study). 24 scenes, 7 questions, 1266 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the lines under it say what is on screen and which committed files its numbers come from (the study as merged on `main`, 920f77c410, PR 471).
+Issue 524 (ping 12 of the issue 469 study). 24 scenes, 7 questions, 1268 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the lines under it say what is on screen and which committed files its numbers come from (the study as merged on `main`, 920f77c410, PR 471).
 
 ## The question and the answer
 
@@ -16,7 +16,7 @@ What if the lab built a custom copper DED instead of the aluminum LPBF? Here's t
 The answer: don't switch; build both. The aluminum LPBF goes first, as decided, and the copper DED second. Start the DED's slow steps now, and start building it when the LPBF prints its first bars or the ONR proposal is funded, whichever comes first.
 
 *On screen:* the answer in three lines.
-*Sources:* `custom-ded/README.md`, `custom-ded/decisions.md`
+*Sources:* `custom-ded/README.md`, `custom-ded/decisions.md`, `custom-ded/compare/README.md`
 
 ## Why the LPBF goes first
 
@@ -82,7 +82,7 @@ In the melt-pool model, copper-nickel and nickel-aluminum bronze walls need abou
 
 **Safety shapes the machine**
 
-The beam, and its reflection off copper, stay above the eye limit for seventy to a hundred eighteen meters, so the enclosure must be Class one. Polished copper square to the beam can send eight hundred and ten to nine hundred and seventy watts back toward a wider fiber than CuDED-1 uses. So the study asks for a three to six degree head tilt and a return photodiode, neither designed in yet. And nickel fume needs ninety-seven to ninety-nine point nine percent capture.
+The beam, and its mirror image off polished copper, stay above the eye limit for seventy to a hundred eighteen meters, so the enclosure must be Class one. Polished copper square to the beam can send eight hundred and ten to nine hundred and seventy watts back toward a wider fiber than CuDED-1 uses. So the study asks for a three to six degree head tilt and a return photodiode, neither designed in yet. And nickel fume needs ninety-seven to ninety-nine point nine percent capture.
 
 *On screen:* three tiles: hazard distance, back-reflected power, nickel-fume capture; the head render beside them.
 *Sources:* `custom-ded/README.md`, `custom-ded/safety/README.md`
@@ -110,7 +110,7 @@ The twin assumes five feeders, which reach the whole composition box. CuDED-1 is
 The Pareto study's cheapest dense copper walls, at a risk score of point four or less: for bronze or copper-nickel, pulsed MIG in a booth, about thirty-six thousand dollars and eleven and a half weeks. For pure copper, TIG with cold wire in an argon box, about forty and a half thousand. For powder-fed gradients, an eight-hundred-watt infrared laser, about sixty-eight thousand dollars and twenty-one point three weeks. Arc wire is cheapest, but it can't use the atomizer's powder, and the Mines trial gives the same walls at no capital, so the study would skip the arc machine.
 
 *On screen:* the committed Pareto fronts `fast-track/img/cost_vs_weeks_fronts.png`, the three picks named.
-*Sources:* `custom-ded/README.md`, `custom-ded/fast-track/README.md`, `custom-ded/pareto/README.md`, `custom-ded/fast-track/img/cost_vs_weeks_fronts.png`
+*Sources:* `custom-ded/README.md`, `custom-ded/fast-track/README.md`, `custom-ded/decisions.md`, `custom-ded/pareto/README.md`, `custom-ded/fast-track/img/cost_vs_weeks_fronts.png`
 
 ## What to do now
 
@@ -144,7 +144,7 @@ Question two. Must the first DED print pure copper, or are copper-nickel and bro
 *On screen:* a numbered question card, with who it is for.
 *Sources:* `custom-ded/decisions.md`, `custom-ded/README.md`
 
-**Q3** — card: “Once Facilities prices both, which would you fund: a new 40 A circuit, or the panel on the atomizer's transformer, which never runs with the atomizer but has room for 1.5 kW?”
+**Q3** — card: “Once Facilities prices both, which would you fund: a new 40 A circuit, or the panel on the atomizer's transformer, interlocked so the DED never runs with the atomizer, with room for 1.5 kW?”
 
 Question three. Once Facilities prices both, which would you fund: a new forty amp circuit, or the panel on the atomizer's transformer, interlocked so the two never run together, with room for one and a half kilowatts?
 

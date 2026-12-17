@@ -380,9 +380,9 @@ def v_twin(s):
     im.paste(big, (ox, TOP - 4))
     one, both = O.val("twin_hours_both")
     y = para(d, (MARGIN, TOP - 4 + big.height + 4), f"People: {one}\u00a0h\u00a0a\u00a0week for one machine, {both} for "
-                                                     f"both. {O.val('twin_feeders')} feeders on the DED. A DED pad counts "
-                                                     "as much as an LPBF coupon. A blended feed lifts the LPBF to "
-                                                     f"{O.val('blended')} a year; characterization hours are estimates.",
+                                                     f"both; {O.val('twin_feeders')} DED feeders. It counts a DED pad and "
+                                                     "an LPBF coupon the same, though they answer different questions. A "
+                                                     f"blended feed lifts the LPBF to {O.val('blended')} a year.",
              W - 2 * MARGIN, fill=INK2, lead=1.2)
     assert y <= H - 8, y
     return im
@@ -504,6 +504,7 @@ def v_qcard(s):
     d.text((MARGIN, 330), n, font=font(220, "bold"), fill=BLUE, anchor="ls")
     text(d, (MARGIN + 330, 300), s["who"], weight="semibold", fill=INK2, anchor="ls")
     lines = wrap(s["q"], 80, W - 2 * MARGIN, "semibold")
+    assert len(lines) <= 5, (n, len(lines))
     for i, line in enumerate(lines):
         TEXT_LOG.append(80)
         d.text((MARGIN, 480 + i * 104), line, font=font(80, "semibold"), fill=INK, anchor="ls")
@@ -513,7 +514,7 @@ def v_qcard(s):
 
 SHORT = {"q1": "LPBF first, DED second: do you agree?",
          "q2": "Must the first DED print pure copper?",
-         "q3": "Fund a new 40\u00a0A circuit, or the atomizer's panel (1.5\u00a0kW)?",
+         "q3": "Fund a new 40\u00a0A circuit, or the atomizer's panel (room for 1.5\u00a0kW)?",
          "q4": "Room for five feeders, as suggested, or three?",
          "q5": "What should the Mines and Utah trial settle first?",
          "q6": "Seen copper back reflection hurt a laser or a head?",

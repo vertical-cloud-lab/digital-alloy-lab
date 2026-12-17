@@ -202,6 +202,7 @@ def words_to_values(text: str) -> list[float]:
 
 def heard_values(text: str) -> list[float]:
     t = re.sub(r"\bClass I\b", "Class 1", text)
+    t = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", t)          # Whisper sometimes writes "point four" as ".4"
     t = re.sub(r"(\d+)(?:,000)? and a half thousand", lambda m: str(int(m.group(1)) * 1000 + 500), t)
     t = re.sub(r"(\d+) and a half\b", lambda m: m.group(1) + ".5", t)
     t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
