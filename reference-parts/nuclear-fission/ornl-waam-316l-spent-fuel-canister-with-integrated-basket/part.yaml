@@ -1,0 +1,141 @@
+slug: ornl-waam-316l-spent-fuel-canister-with-integrated-basket
+part: Scaled spent-fuel canister with integrated basket (WAAM 316L test unit)
+catalog_id: ornl-waam-316l-spent-fuel-canister-with-integrated-basket
+generated_utc: '2026-12-17T22:23:12Z'
+fidelity:
+  grade: C
+  reason: Length (36 in) and diameter (17.25 in) are stated (S1) and the mass (837 lb) too (S2); the basket layout
+    is read from the photo of the print (S1 Fig. 11), and one wall thickness for shell, basket and bottom is solved
+    from the stated mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED)
+material: 316L
+sources:
+  S1:
+    title: Recent Radioactive Material Package Testing Experiences at Oak Ridge National Laboratory (PATRAM 2022
+      proceedings, held June 11-15, 2023)
+    org: Oak Ridge National Laboratory
+    date: 2023-06
+    url: https://www.osti.gov/servlets/purl/1986211
+    license: US-gov public domain
+    used_for: 'Sec. on AM canister: 316L WAAM canister 36 in long x 17.25 in diameter with integrated basket; Fig.
+      10 test unit design; Fig. 11 WAAM print; Fig. 13 post-test damage; NCT 1.2 m drop, HAC 9 m drop, HAC 1 m puncture;
+      HandyScan 3D scans'
+  S2:
+    title: Four ways 3D-printing innovations are fueling the future of nuclear energy
+    org: Oak Ridge National Laboratory (news feature)
+    date: '2025-07-23'
+    url: https://www.ornl.gov/news/four-ways-3d-printing-innovations-are-fueling-future-nuclear-energy/
+    license: US-gov public domain
+    used_for: 837-pound stainless steel canister printed on the MedUSA metal AM platform at the MDF; drop and puncture
+      tested
+  S3:
+    title: Additive manufacturing and regulatory testing of canisters for spent nuclear fuel management (ORNL publication
+      record)
+    org: Oak Ridge National Laboratory
+    date: '2023'
+    url: https://www.ornl.gov/publication/additive-manufacturing-and-regulatory-testing-canisters-spent-nuclear-fuel-management
+    license: copyrighted, cited only
+    used_for: canister designs printed by WAAM with 316L welding wire; one design subjected to penetration, free
+      drop and puncture tests per 10 CFR 71.71 and 71.73 (abstract)
+dimensions:
+  overall_length:
+    value: 914.4
+    unit: mm
+    source: S1 (stated 36 in)
+    uncertainty: +-5 (as-printed WAAM surface)
+    note: overall length
+  outer_diameter:
+    value: 438.2
+    unit: mm
+    source: S1 (stated 17.25 in)
+    uncertainty: +-5
+    note: outer diameter
+  mass:
+    value: 380
+    unit: kg
+    source: S2 (stated 837 lb)
+    uncertainty: +-5
+    note: mass
+  shell_wall_thickness:
+    value: 15
+    unit: mm
+    source: 'est.: 380 kg total split between shell, basket and ends; a 438 mm x 914 mm shell at 12 mm is ~120 kg,
+      leaving the rest for basket and ends; check S1 Fig. 10; refined: S1 Fig. 11 shows basket walls about as thick
+      as the shell, and one 15 mm thickness for shell, basket walls and bottom brings the model to the stated 380
+      kg (S2) within 2 %'
+    uncertainty: +-3
+    note: shell wall thickness
+  basket_cells_across:
+    value: 4
+    unit: count
+    source: 'S1 Fig. 11 (photo of the WAAM print from above): three walls each way inside the shell, a 4 x 4 grid
+      clipped by the circle; the design rendering of S1 Fig. 10 shows a finer grid'
+    uncertainty: +-0
+    note: basket cells across the diameter
+  bottom_t:
+    value: 15
+    unit: mm
+    source: 'est.: closed bottom, same thickness as the walls (the lid is not described in S1)'
+    uncertainty: +-5
+    note: bottom thickness
+plausible_features:
+- closed 15 mm bottom (the print may instead have stood on a separate base plate)
+- one uniform 15 mm thickness for shell and basket walls, solved from the 380 kg mass
+- 'smooth surfaces: the WAAM bead texture is not modeled'
+pins_down:
+- 36 in (914 mm) long, 17.25 in (438 mm) diameter (S1, stated)
+- 837 lb (380 kg) (S2, stated); the model lands within 1.5 %
+- integrated square-cell basket printed with the shell in one piece (S1 sec. on AM canisters, Fig. 10-11)
+- 316L welding wire, WAAM at the ORNL MDF (S1, S3)
+still_guessed:
+- wall and bottom thicknesses (+-3 mm)
+- lid and closure (not described)
+- whether the basket count of the print (4 x 4) or the finer grid of the design rendering (S1 Fig. 10) was intended
+  for a full-size canister
+model:
+  bbox_mm:
+  - 437.928
+  - 438.064
+  - 914.4
+  volume_mm3: 48458303.3
+  valid_solid: true
+  mass_g_in_original_material: 385243.5
+  mass_g_in_AlSi10Mg: 129383.7
+  stl_triangles: 680
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0251
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 438.06
+      - 914.4
+      height_mm: 437.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0343
+      up_axis: x
+      footprint_dia_mm: 1013.92
+      height_mm: 437.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0205
+      up_axis: y
+      footprint_dia_mm: 1013.86
+      height_mm: 438.06
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0343
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0343x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-waam-316l-spent-fuel-canister-with-integrated-basket.step
+  stl: ornl-waam-316l-spent-fuel-canister-with-integrated-basket.stl
+  render: render.png
+section_suggestion: a full-size 36 mm patch of shell and a basket-wall tee, 15 mm tall, on the D40 plate

@@ -1,7 +1,7 @@
 slug: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup
 part: Expanded elbow pipe (expander and 90-degree elbow in one piece, flanged), 0.4-scale LPBF 316H mock-up
 catalog_id: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup
-generated_utc: '2026-12-17T22:21:14Z'
+generated_utc: '2026-12-17T22:21:35Z'
 fidelity:
   grade: B
   reason: PNNL-38301 tabulates every flange OD, bore, overall length and flange thickness at full and 0.4 scale
@@ -212,5 +212,5 @@ files:
   step: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup.step
   stl: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup.stl
   render: render.png
-section_suggestion: a full-size ring of the small-end flange and pipe (101.6 mm) does not fit; print the whole elbow
-  at about 0.2x on T3, or a 36 mm patch of the cone wall at full size on D40
+section_suggestion: the whole elbow at about 0.09x on D40 (cone wall 0.35 mm), or a full-size 15 mm tall arc segment
+  of the cone or small-leg wall on D40

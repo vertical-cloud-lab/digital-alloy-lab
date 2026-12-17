@@ -68,8 +68,8 @@ Built from S1 Table 2 at 0.4 scale. From Fig. 5, L1 is taken to the outer edge o
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0923 (up axis y, height 162.5 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0628 (up axis x, height 238.8 mm)
 - Fine features: smallest wall 0.352 mm at 0.0923 scale: near FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: a full-size ring of the small-end flange and pipe (101.6 mm) does not fit; print the whole elbow at about 0.2x on T3, or a 36 mm patch of the cone wall at full size on D40
+- Full-size section that fits: the whole elbow at about 0.09x on D40 (cone wall 0.35 mm), or a full-size 15 mm tall arc segment of the cone or small-leg wall on D40
 
 ## Printing it on FT-1
 
-The 0.4-scale elbow (239 x 163 x 269 mm) is itself a scale model and is far larger than FT-1. A further 0.2x reduction makes the 3.8 mm cone wall about 0.8 mm, still printable; print it with the large flange down so the cone is self-supporting, and support only the bend. Alternatively print a 15 mm tall ring cut from the small leg (74 mm OD) on T3 to check the wall and bore.
+The 0.4-scale elbow (239 x 163 x 269 mm) is itself a scale model and is far larger than FT-1: whole, it fits only at about 0.09x on D40, where the 3.81 mm cone wall becomes 0.35 mm, near FT-1's resolution. A full-size 15 mm tall arc segment of the cone or small-leg wall on D40 checks the real 3.8-6.4 mm wall instead. A whole-part print needs the tall block supports under the bend that PNNL used (S1 Fig. 36).

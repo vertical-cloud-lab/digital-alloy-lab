@@ -5,7 +5,7 @@ Nuclear-fission copy (issue 576) of vertical-cloud-lab/aerospace-am-reference-pa
 at the end; systems are the fission ones; `status_class` adds an "in service" class (installed or loaded in a
 reactor or plant), which the aerospace copy would have called "production"; `material_class` knows 316H, Alloy
 617, Alloy 800H, Grade 91/92 and ODS steels; `flight_history` is labeled "In-reactor / service history" in
-catalog.md (the CSV column keeps its aerospace name).
+catalog.md (the CSV column keeps its aerospace name); catalog.md adds a count by national regulator.
 
     python build_catalog.py
 
@@ -246,7 +246,17 @@ def main():
         md.append(f"\n**By {title}:** " + ", ".join(f"{k} {v}" for k, v in c.most_common()) + "\n")
     md.append(f"\n## Counts ({len(out_rows)} parts)\n")
     counts("system_category", "system")
-    reg = Counter(re.split(r"[;,(]", o["regulator"])[0].strip() for o, _, _ in out_rows)
+    def regulator_class(text):
+        t = text or ""
+        for pat, lab in ((r"US NRC", "US NRC"), (r"US DOE", "US DOE"), (r"STUK", "Finland STUK"),
+                         (r"\bSSM\b", "Sweden SSM"), (r"ENSI", "Switzerland ENSI"), (r"SNSA|Sloven", "Slovenia SNSA"),
+                         (r"SUJB", "Czech SUJB"), (r"NSSC|KINS", "Korea NSSC"), (r"NNSA", "China NNSA"),
+                         (r"Rostekhnadzor", "Russia Rostekhnadzor"), (r"CNSC", "Canada CNSC"), (r"\bASN", "France ASN"),
+                         (r"SNRIU", "Ukraine SNRIU")):
+            if re.search(pat, t):
+                return lab
+        return "none or not stated (prototypes, demonstrators)"
+    reg = Counter(regulator_class(o["regulator"]) for o, _, _ in out_rows)
     md.append("\n**By regulator:** " + ", ".join(f"{k} {v}" for k, v in reg.most_common()) + "\n")
     counts("process_class", "process")
     counts("material_class", "material")

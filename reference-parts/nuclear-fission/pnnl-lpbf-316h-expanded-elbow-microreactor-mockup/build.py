@@ -95,11 +95,11 @@ part = Part(
     min_hole=61.0,
     section_axis='y',
     section_at=0.0,
-    view=(1, -1, 0.8),
+    view=(1, -1.4, 0.55),
     role='Single flanged piece that carries flow from a larger pipe to a smaller one through a 90-degree bend, replacing a separate reducer and elbow in microreactor piping [S1]',
     method='Built from S1 Table 2 at 0.4 scale. From Fig. 5, L1 is taken to the outer edge of the small flange and L2 from the top of the large flange, which places the small-end axis at L1 - OD2/2 and the large-end axis at L2 - OD1/2. The expander is a revolved frustum from the large flange to the start of the bend (bore 121.9 to 61.0 mm, wall 3.81 to 6.35 mm); the 90-degree bend is a swept annulus whose radius closes the two legs; a straight leg runs down to the small flange.',
-    section_suggestion='a full-size ring of the small-end flange and pipe (101.6 mm) does not fit; print the whole elbow at about 0.2x on T3, or a 36 mm patch of the cone wall at full size on D40',
-    print_note='The 0.4-scale elbow (239 x 163 x 269 mm) is itself a scale model and is far larger than FT-1. A further 0.2x reduction makes the 3.8 mm cone wall about 0.8 mm, still printable; print it with the large flange down so the cone is self-supporting, and support only the bend. Alternatively print a 15 mm tall ring cut from the small leg (74 mm OD) on T3 to check the wall and bore.',
+    section_suggestion='the whole elbow at about 0.09x on D40 (cone wall 0.35 mm), or a full-size 15 mm tall arc segment of the cone or small-leg wall on D40',
+    print_note='The 0.4-scale elbow (239 x 163 x 269 mm) is itself a scale model and is far larger than FT-1: whole, it fits only at about 0.09x on D40, where the 3.81 mm cone wall becomes 0.35 mm, near FT-1\'s resolution. A full-size 15 mm tall arc segment of the cone or small-leg wall on D40 checks the real 3.8-6.4 mm wall instead. A whole-part print needs the tall block supports under the bend that PNNL used (S1 Fig. 36).',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

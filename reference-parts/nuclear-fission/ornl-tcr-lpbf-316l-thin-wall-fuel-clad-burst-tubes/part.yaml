@@ -1,0 +1,125 @@
+slug: ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes
+part: Thin-walled cladding burst-test tube (LPBF 316L, TCR program; 9.525 mm OD x 0.254 mm wall x 150 mm, thinnest
+  of five variants)
+catalog_id: ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes
+generated_utc: '2026-12-17T22:27:11Z'
+fidelity:
+  grade: B
+  reason: The tube is fully set by three stated numbers. S1 Table 6 gives the OD and wall thickness of every tube,
+    and S1 Sec. 3.5.4 says all tubes were ~150 mm long. A plain tube has no other features. Only the length carries
+    a tilde (~150 mm, +-5 mm assumed).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Concept Laser M2)
+material: 316L
+sources:
+  S1:
+    title: Handbook of Advanced Manufactured Material Properties from TCR Structure Builds at ORNL - FY 2019 (ORNL/TM-2019/1328,
+      milestone M3CT-19OR06090121)
+    org: Oak Ridge National Laboratory, Transformational Challenge Reactor (TCR) program
+    date: '2019-09-20'
+    url: https://doi.org/10.2172/1817605
+    license: US-gov public domain
+    used_for: Table 1 builds (thin-walled tube builds 20190502, 20190507, 20190508 on a Concept Laser M2, no post-processing);
+      Table 2 powder composition; Fig. 3b photo of build 20190502 with the tube array standing on the plate; Sec.
+      3.5.4 burst test method (~150 mm tubes, zirconia rods, LOCA furnace module, 5 C/s to 1,200 C); Table 6 OD
+      and wall of all 20 tubes; Fig. 22 CT of the pause defect; Fig. 23 LOCA profile of sample 8L12; Fig. 24 burst
+      temperature vs hoop stress; Fig. 25 post-burst photos
+dimensions:
+  tube_length:
+    value: 150.0
+    unit: mm
+    source: S1 Sec. 3.5.4 (stated 'All tubes were ~150 mm long')
+    uncertainty: +-5
+    note: tube length
+  tube_od:
+    value: 9.525
+    unit: mm
+    source: S1 Table 6 (stated; samples 2L15, 2L25, 8L15, 8L25)
+    uncertainty: +-0.05
+    note: tube OD (modeled, thinnest variant)
+  wall_thickness:
+    value: 0.254
+    unit: mm
+    source: S1 Table 6 (stated)
+    uncertainty: +-0.03
+    note: wall thickness (modeled, thinnest variant)
+  tube_od_large:
+    value: 12.7
+    unit: mm
+    source: S1 Table 6 (stated)
+    uncertainty: +-0.05
+    note: tube OD (large variant)
+  wall_thick:
+    value: 0.508
+    unit: mm
+    source: S1 Table 6 (stated)
+    uncertainty: +-0.03
+    note: wall thickness (thick variant)
+  wall_middle:
+    value: 0.381
+    unit: mm
+    source: S1 Table 6 (stated)
+    uncertainty: +-0.03
+    note: wall thickness (middle variant)
+  number_of_tubes_tested:
+    value: 20
+    unit: count
+    source: S1 Table 6 (stated)
+    uncertainty: '0'
+    note: number of tubes tested
+plausible_features: []
+pins_down:
+- OD 9.525 mm and wall 0.254 mm of the modeled variant, and the other four OD/wall combinations (S1 Table 6)
+- length ~150 mm (S1 Sec. 3.5.4)
+- plain tube built standing on the plate and cut off it (S1 Fig. 3b, Sec. 3.5.4)
+still_guessed:
+- exact length of each tube (stated as ~150 mm)
+- as-built surface roughness and the local wall thinning at the pause defect of build 20190502 (not modeled)
+model:
+  bbox_mm:
+  - 9.519
+  - 9.522
+  - 150.0
+  volume_mm3: 1109.7
+  valid_solid: true
+  mass_g_in_original_material: 8.8
+  mass_g_in_AlSi10Mg: 3.0
+  stl_triangles: 504
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7503
+      up_axis: y
+      turn_deg: 111.0
+      footprint_mm:
+      - 143.45
+      - 62.64
+      height_mm: 9.52
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2382
+      up_axis: y
+      footprint_dia_mm: 150.3
+      height_mm: 9.52
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1384
+      up_axis: y
+      footprint_dia_mm: 150.3
+      height_mm: 9.52
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7503
+  fine_features:
+  - 'smallest wall 0.254 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.191 mm at 0.75 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.75x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes.step
+  stl: ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes.stl
+  render: render.png
+section_suggestion: full-size 15 mm tall rings of the five OD/wall variants (9.525 and 12.7 mm OD, 0.254-0.508 mm
+  walls) standing on the D40 plate

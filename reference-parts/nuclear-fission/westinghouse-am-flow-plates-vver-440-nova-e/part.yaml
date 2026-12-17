@@ -1,0 +1,208 @@
+slug: westinghouse-am-flow-plates-vver-440-nova-e
+part: Top flow plate of the VVER-440 fuel assembly, LPBF 316L (Westinghouse, NOVA E fuel; serial production)
+catalog_id: westinghouse-am-flow-plates-vver-440-nova-e
+generated_utc: '2026-12-17T22:21:59Z'
+fidelity:
+  grade: D
+  reason: 'Only assembly-level data are stated (126 rods, S2; 12.2 mm triangular pitch and 9.1 mm rods, S5). The
+    plate itself is drawn from a photo without a scale object (S1): concentric hexagonal ribs over the rod rings,
+    six spokes and six corner pins. All plate sizes are estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; process not stated); Westinghouse prints 316L on an EOS M 290 (S4); solution heat treated (S2)
+material: 316L
+sources:
+  S1:
+    title: Westinghouse Produces 1,000th Additive Manufacturing Component for VVER-440 Fuel
+    org: Westinghouse Electric Company
+    date: '2024-03-20'
+    url: https://info.westinghousenuclear.com/news/westinghouse-produces-1000-additive-manufacturing-component-for-vver-440-fuel
+    license: copyrighted, cited only
+    used_for: 1,000th AM fuel flow plate; serial production; photo of hexagonal flow plate
+  S2:
+    title: A New VVER-440 Fuel Design for Energy Security in the European Union and Ukraine (WNE 2025 innovation
+      award entry)
+    org: Westinghouse Electric Sweden AB
+    date: '2025'
+    url: https://www.world-nuclear-exhibition.com/content/dam/sitebuilder/ref/wne/wne-2025/innovation-awards/pdf%20westinghouse.pdf.coredownload.604555296.pdf
+    license: copyrighted, cited only
+    used_for: NOVA E-5 data (3.2 m, 214 kg, 126 rods, 8 grids); section 'Additively Manufactured Top- and Bottom
+      Flow Plates'; >1,500 made; Figures 3 and 5
+  S3:
+    title: TopFuel 2018 paper A0205 (Loviisa VVER-440 fuel)
+    org: European Nuclear Society TopFuel 2018
+    date: '2018'
+    url: https://old.euronuclear.org/events/topfuel/topfuel2018/fullpapers/TopFuel2018-A0205-fullpaper.pdf
+    license: copyrighted, cited only
+    used_for: 'NOT OPENED (server refused); search summary: GEN-II VVER-440 assembly 126 rods, rod pitch 12.3 mm'
+  S4:
+    title: Additive Manufacturing at Westinghouse (2023 NRC Workshop on AMTs for Nuclear Applications), ADAMS ML23324A243
+    org: Westinghouse Electric Company / US NRC
+    date: 2023-10
+    url: https://www.nrc.gov/docs/ML2332/ML23324A243.pdf
+    license: copyrighted, cited only
+    used_for: EOS M 290 (250 x 250 x 325 mm build volume; 718, 316L, 304, 17-4PH, MS-1); TPD installed Byron 1 March
+      2020, outage 25 inspection, removal expected after Cycle 27; StrongHold AM thresholds; VVER-440 AM top flow
+      plate; AM PWR bottom nozzle (Spire) tests
+  S5:
+    title: EP 2428964 A1, Working cassette for a nuclear reactor (VVER-440 type, background section)
+    org: Novosibirsk Chemical Concentrates Plant, Mashinostroitelny Zavod and TVEL (applicants)
+    date: '2012-03-14'
+    url: https://patents.google.com/patent/EP2428964A1/en
+    license: copyrighted, cited only
+    used_for: 'background: standard VVER-440 cassette of 126 rods, 9.1 mm OD, triangular step 12.2 mm, eleven honeycomb
+      spacers; an embodiment uses a 145.5 mm turn-key (across-flats) size'
+dimensions:
+  fuel_rod_count:
+    value: 126
+    unit: count
+    source: S2 (stated)
+    uncertainty: +-0
+    note: 'fuel rod count: 6 rings around the central tube (6+12+18+24+30+36 = 126)'
+  fuel_assembly_length:
+    value: 3200
+    unit: mm
+    source: S2 (3.2 m, stated)
+    uncertainty: +-50
+    note: fuel assembly length (context)
+  rod_pitch_triangular:
+    value: 12.2
+    unit: mm
+    source: S5 (12.2 mm step, stated for the standard VVER-440 cassette)
+    uncertainty: +-0.1
+    note: rod pitch (triangular); sets the rib spacing
+  plate_across_flats:
+    value: 141
+    unit: mm
+    source: 'est.: fits inside a casing of ~144-145.5 mm across flats (145.5 mm per a patent embodiment [S5]) minus
+      wall'
+    uncertainty: +-4
+    note: plate across flats
+  fuel_rod_od:
+    value: 9.1
+    unit: mm
+    source: S5 (stated)
+    uncertainty: +-0.05
+    note: 'fuel rod OD (context: the ribs pass over the rod ends)'
+  n_ribs:
+    value: 6
+    unit: count
+    source: 'est.: photo (S1) shows 5-6 concentric hexagonal ribs; one rib over each of the 6 rod rings'
+    uncertainty: +-1
+    note: concentric hexagonal ribs
+  rib_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: photo (S1), ribs narrow compared with the 10.6 mm spacing between rod rings'
+    uncertainty: +-1
+    note: rib width
+  rib_h:
+    value: 12.0
+    unit: mm
+    source: 'est.: photo (S1), ribs about 4x as tall as they are wide'
+    uncertainty: +-5
+    note: rib and spoke height
+  rim_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: photo (S1), outer frame a little wider than the ribs'
+    uncertainty: +-1.5
+    note: outer rim width
+  rim_h:
+    value: 16.0
+    unit: mm
+    source: 'est.: photo (S1), outer frame taller than the ribs'
+    uncertainty: +-6
+    note: outer rim height
+  spoke_w:
+    value: 4.0
+    unit: mm
+    source: 'est.: photo (S1), six radial spokes a little wider than the ribs'
+    uncertainty: +-1.5
+    note: spoke width
+  hub_od:
+    value: 18.0
+    unit: mm
+    source: 'est.: central boss around the central tube (tube size not in the opened sources)'
+    uncertainty: +-4
+    note: hub outer diameter
+  hub_bore:
+    value: 11.0
+    unit: mm
+    source: 'est.: central tube bore (not in the opened sources)'
+    uncertainty: +-2
+    note: hub bore
+  pin_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: photo (S1), pins at the six corners; S4 says the printed plate replaces 7 pieces and the welding
+      of pins'
+    uncertainty: +-2
+    note: corner pin diameter
+  pin_h:
+    value: 18.0
+    unit: mm
+    source: 'est.: photo (S1)'
+    uncertainty: +-8
+    note: corner pin height above the rim
+plausible_features:
+- one hexagonal rib over each of the six rod rings (the ribs retain the rods, S4), 3 mm wide and 12 mm tall
+- outer rim, hub and corner pins sized from the photo by eye
+- no notches, holes or chamfers beyond the pin tips
+pins_down:
+- VVER-440 hexagonal assembly with 126 rods in six rings around a central tube on a 12.2 mm triangular pitch (S2,
+  S5)
+- printed in 316L; one printed plate replaces 7 pieces and eliminates the welding of pins; retains the fuel rods
+  in accident scenarios (S4)
+- concentric hexagonal ribs tied by six radial spokes with pins at the corners (photo, S1)
+- serial production since 2023 (Rivne 2 region), over 1,500 flow plates made (S1, S2, S4)
+still_guessed:
+- across flats (+-4 mm), rib and rim heights (+-5 mm)
+- rib, spoke and rim widths (+-1.5 mm)
+- pin size and the hub and central-tube bore
+model:
+  bbox_mm:
+  - 164.194
+  - 142.998
+  - 34.0
+  volume_mm3: 104039.7
+  valid_solid: true
+  mass_g_in_original_material: 827.1
+  mass_g_in_AlSi10Mg: 277.8
+  stl_triangles: 4378
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3235
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 164.19
+      - 143.0
+      height_mm: 34.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.218
+      up_axis: z
+      footprint_dia_mm: 164.19
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1267
+      up_axis: z
+      footprint_dia_mm: 164.19
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3235
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.324x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: westinghouse-am-flow-plates-vver-440-nova-e.step
+  stl: westinghouse-am-flow-plates-vver-440-nova-e.stl
+  render: render.png
+section_suggestion: a full-size 60-degree sector from the hub to one corner pin (about 82 x 47 x 34 mm), cut to
+  11 mm tall for T3; or the corner with its pin and two rib ends on D40
