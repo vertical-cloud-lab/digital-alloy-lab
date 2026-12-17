@@ -10,14 +10,6 @@
    "note": "found"
   },
   {
-   "where": "intro",
-   "say": "Seven questions",
-   "src": null,
-   "quote": "the seven question cards (checked by check())",
-   "ok": true,
-   "note": "structural"
-  },
-  {
    "where": "ready",
    "say": "two ninety-four",
    "src": "custom-ded/README.md",
@@ -34,16 +26,8 @@
    "note": "found"
   },
   {
-   "where": "ready",
-   "say": "seventy-five and a half thousand dollars",
-   "src": "custom-ded/README.md",
-   "quote": "It costs about $75,500 all-in",
-   "ok": true,
-   "note": "found"
-  },
-  {
    "where": "notready",
-   "say": "about twenty-one weeks out with one student",
+   "say": "about twenty-one to twenty-two weeks out with one student",
    "src": "custom-ded/README.md",
    "quote": "about 21–22 weeks out with one student at 20 hours a week",
    "ok": true,
@@ -51,7 +35,7 @@
   },
   {
    "where": "notready",
-   "say": "fifteen with two",
+   "say": "about fifteen with two",
    "src": "custom-ded/README.md",
    "quote": "or about 15 weeks with two",
    "ok": true,
@@ -131,7 +115,7 @@
   },
   {
    "where": "clipA",
-   "say": "four hundred degrees",
+   "say": "four hundred degrees Celsius",
    "src": "custom-ded/README.md",
    "quote": "| Substrate | 400 °C heater |",
    "ok": true,
@@ -163,7 +147,7 @@
   },
   {
    "where": "clipB",
-   "say": "A third",
+   "say": "a third",
    "src": "custom-ded/README.md",
    "quote": "CuDED-1 is designed for three (the CAD draws two)",
    "ok": true,
@@ -275,14 +259,6 @@
   },
   {
    "where": "cad",
-   "say": "nineteen-inch rack",
-   "src": "custom-ded/README.md",
-   "quote": "in a 24U, 19-inch rack beside the machine",
-   "ok": true,
-   "note": "found"
-  },
-  {
-   "where": "cad",
    "say": "one thousand nine hundred ninety-two millimeters",
    "src": "custom-ded/README.md",
    "quote": "the machine is 1,992 mm tall",
@@ -299,15 +275,7 @@
   },
   {
    "where": "cost",
-   "say": "seventy-five and a half thousand dollars",
-   "src": "custom-ded/README.md",
-   "quote": "on the same all-in basis as the LPBF's $75,500",
-   "ok": true,
-   "note": "found"
-  },
-  {
-   "where": "cost",
-   "say": "seventy-three and a half thousand expected",
+   "say": "seventy-three and a half thousand dollars",
    "src": "custom-ded/README.md",
    "quote": "about **$73,500 expected on the same all-in basis",
    "ok": true,
@@ -315,25 +283,17 @@
   },
   {
    "where": "cost",
-   "say": "fifty-four and a half thousand",
+   "say": "seventy-five and a half thousand all-in",
    "src": "custom-ded/README.md",
-   "quote": "The audited BOM alone is about **$25,000 low / $54,500 expected",
+   "quote": "It costs about $75,500 all-in",
    "ok": true,
    "note": "found"
   },
   {
    "where": "cost",
-   "say": "six to eight thousand dollars",
+   "say": "six to eight thousand",
    "src": "custom-ded/README.md",
    "quote": "Together they come to about $6,000–8,000",
-   "ok": true,
-   "note": "found"
-  },
-  {
-   "where": "meltpool",
-   "say": "one kilowatt of infrared covers walls",
-   "src": "custom-ded/README.md",
-   "quote": "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate",
    "ok": true,
    "note": "found"
   },
@@ -347,15 +307,23 @@
   },
   {
    "where": "meltpool",
-   "say": "one point five kilowatts cold",
+   "say": "one point one to one point six",
    "src": "custom-ded/README.md",
-   "quote": "NAB pads need about 1.1 kW at 400 °C and 1.5 kW cold",
+   "quote": "Pads on a cold plate need 1.1–1.6 kW",
    "ok": true,
    "note": "found"
   },
   {
    "where": "meltpool",
-   "say": "one and a half kilowatts if the circuit allows",
+   "say": "one kilowatt covers the walls",
+   "src": "custom-ded/README.md",
+   "quote": "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "meltpool",
+   "say": "one and a half kilowatts, if the circuit allows",
    "src": "custom-ded/README.md",
    "quote": "take 1.5 kW if the circuit allows",
    "ok": true,
@@ -363,7 +331,7 @@
   },
   {
    "where": "meltpool",
-   "say": "two kilowatts of infrared",
+   "say": "two kilowatts cold",
    "src": "custom-ded/README.md",
    "quote": "Pure-Cu walls need about 2 kW of IR at room temperature",
    "ok": true,
@@ -483,6 +451,14 @@
   },
   {
    "where": "feeders",
+   "say": "the same count of compositions",
+   "src": "custom-ded/compare/README.md",
+   "quote": "The count of compositions is the same; their spread is not.",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
    "say": "three to five percent",
    "src": "custom-ded/README.md",
    "quote": "which reach 3–5 % of it",
@@ -494,6 +470,22 @@
    "say": "Two more cost about six and a half thousand dollars",
    "src": "custom-ded/README.md",
    "quote": "Two more disc feeders cost about $6,500",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "feeders",
+   "say": "a fifth channel",
+   "src": "custom-ded/README.md",
+   "quote": "plus a fifth splitter",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "point four or less",
+   "src": "custom-ded/fast-track/README.md",
+   "quote": "expected density of at least 99 % and risk at most 0.4",
    "ok": true,
    "note": "found"
   },
@@ -555,9 +547,33 @@
   },
   {
    "where": "movers",
-   "say": "slipping past fifteen weeks",
+   "say": "no blended feed to fall back on",
+   "src": "custom-ded/README.md",
+   "quote": "with no blended feed to fall back on",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "movers",
+   "say": "starting the DED in parallel",
+   "src": "custom-ded/compare/README.md",
+   "quote": "the case for starting the DED in parallel grows",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "movers",
+   "say": "fifteen-week top",
    "src": "custom-ded/README.md",
    "quote": "slipping past its 15-week top",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q3",
+   "say": "one and a half kilowatt laser",
+   "src": "custom-ded/decisions.md",
+   "quote": "(c') also lets the laser be 1.5 kW",
    "ok": true,
    "note": "found"
   },
@@ -570,26 +586,34 @@
    "note": "found"
   },
   {
-   "where": "q3",
-   "say": "one-kilowatt laser, or one and a half",
+   "where": "q4",
+   "say": "room for five",
    "src": "custom-ded/decisions.md",
-   "quote": "**Laser power: 1 kW or 1.5 kW**",
+   "quote": "Leave room for five",
    "ok": true,
    "note": "found"
   },
   {
    "where": "q4",
-   "say": "Three powder feeders as designed",
+   "say": "stay with three",
    "src": "custom-ded/README.md",
    "quote": "CuDED-1 is designed for three",
    "ok": true,
    "note": "found"
   },
   {
-   "where": "q4",
-   "say": "room for five",
-   "src": "custom-ded/decisions.md",
-   "quote": "Leave room for five",
+   "where": "q6",
+   "say": "three to six degree tilt",
+   "src": "custom-ded/README.md",
+   "quote": "the safety study asks for a 3–6° head tilt and a return photodiode",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q7",
+   "say": "six DED subsystems",
+   "src": "custom-ded/pings/README.md",
+   "quote": "Six sessions are doing this in parallel, one subsystem",
    "ok": true,
    "note": "found"
   },
@@ -635,9 +659,41 @@
   },
   {
    "where": "screen:ded_weeks_2",
-   "say": "15.0 weeks with two students",
+   "say": "15.0 weeks (8.9–28.0) with two students",
+   "src": "custom-ded/fast-track/README.md",
+   "quote": "With two students (40 h/week): first wall in 15.0 weeks (8.9-28.0).",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ded_weeks_cuded1",
+   "say": "CuDED-1 22.3 weeks (14.7–39.5)",
    "src": "custom-ded/compare/README.md",
-   "quote": "15.0 with two students",
+   "quote": "CuDED-1 22.3 (14.7-39.5)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ded_weeks_readme",
+   "say": "21–22 weeks with one student at 20 h a week",
+   "src": "custom-ded/README.md",
+   "quote": "about 21–22 weeks out with one student at 20 hours a week",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:student_hours",
+   "say": "one student at 20 h a week",
+   "src": "custom-ded/README.md",
+   "quote": "with one student at 20 hours a week",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:ded_two_approx",
+   "say": "about 15 with two",
+   "src": "custom-ded/README.md",
+   "quote": "or about 15 weeks with two",
    "ok": true,
    "note": "found"
   },
@@ -714,6 +770,22 @@
    "note": "found"
   },
   {
+   "where": "screen:rack_footprint",
+   "say": "2,460 × 871 mm with the rack",
+   "src": "custom-ded/README.md",
+   "quote": "The footprint with the rack is 2,460 × 871 mm",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:rack_cost",
+   "say": "the rack adds about $1,500–2,000 (estimates)",
+   "src": "custom-ded/README.md",
+   "quote": "the rack adds about $1,500–2,000 (estimates;",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "screen:cost_lpbf",
    "say": "LPBF all-in $60,500 / $75,500 / $92,000",
    "src": "custom-ded/compare/README.md",
@@ -770,6 +842,14 @@
    "note": "found"
   },
   {
+   "where": "screen:fiber_core",
+   "say": "computed for a 400 µm core; CuDED-1's 50 µm fiber not yet run",
+   "src": "custom-ded/README.md",
+   "quote": "(computed for a 400 µm core; CuDED-1's 50 µm fiber is not yet run)",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "screen:tilt",
    "say": "3–6° head tilt",
    "src": "custom-ded/README.md",
@@ -798,6 +878,14 @@
    "say": "five feeders",
    "src": "custom-ded/README.md",
    "quote": "The twin assumes the five feeders that reach the whole box",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:twin_hours_both",
+   "say": "40 h a week of people for one machine, 60 for both",
+   "src": "custom-ded/compare/README.md",
+   "quote": "40 a week for one machine, 60 for both",
    "ok": true,
    "note": "found"
   },
@@ -858,10 +946,34 @@
    "note": "found"
   },
   {
+   "where": "screen:pick_rule",
+   "say": "cheapest with expected density of at least 99 % and risk at most 0.4",
+   "src": "custom-ded/fast-track/README.md",
+   "quote": "The pick is the cheapest configuration with expected density of at least 99 % and risk at most 0.4.",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "screen:year1",
    "say": "266 against 183 in the first year from the order",
    "src": "custom-ded/README.md",
    "quote": "the twin gives 266 compositions in the first year from the order with the DED first, against 183 with the LPBF first",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:year1_ded_first",
+   "say": "DED first: 266 (169–364)",
+   "src": "custom-ded/compare/README.md",
+   "quote": "First year from the order: DED, then LPBF | 266 (169-364)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:year1_lpbf_first",
+   "say": "LPBF first: 183 (91–275)",
+   "src": "custom-ded/compare/README.md",
+   "quote": "First year from the order: LPBF, then DED | 183 (91-275)",
    "ok": true,
    "note": "found"
   },
@@ -886,6 +998,22 @@
    "say": "1 kW or 1.5 kW",
    "src": "custom-ded/decisions.md",
    "quote": "**Laser power: 1 kW or 1.5 kW**",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:panel_15",
+   "say": "the interlocked panel lets the laser be 1.5 kW",
+   "src": "custom-ded/decisions.md",
+   "quote": "(c') also lets the laser be 1.5 kW",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:six_subsystems",
+   "say": "six CAD subsystems, pings 4–9",
+   "src": "custom-ded/pings/README.md",
+   "quote": "Wave B (CAD fidelity):** pings 4–9, six reconstruction children",
    "ok": true,
    "note": "found"
   }

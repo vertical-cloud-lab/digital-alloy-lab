@@ -3,9 +3,9 @@
  "speed": 1.08,
  "passages": {
   "intro": {
-   "wav": "/tmp/cuv/narr/intro_6b96ef2e978b.wav",
-   "seconds": 18.709,
-   "words": 50
+   "wav": "/tmp/cuv/narr/intro_cab666902814.wav",
+   "seconds": 15.36,
+   "words": 40
   },
   "answer": {
    "wav": "/tmp/cuv/narr/answer_79d304aeef95.wav",
@@ -13,48 +13,48 @@
    "words": 33
   },
   "ready": {
-   "wav": "/tmp/cuv/narr/ready_d7bf7b3334ae.wav",
-   "seconds": 24.789,
-   "words": 71
+   "wav": "/tmp/cuv/narr/ready_645383bb78cf.wav",
+   "seconds": 22.869,
+   "words": 62
   },
   "notready": {
-   "wav": "/tmp/cuv/narr/notready_a1cf86dc4eb9.wav",
-   "seconds": 22.869,
-   "words": 61
+   "wav": "/tmp/cuv/narr/notready_336a93deac6e.wav",
+   "seconds": 23.616,
+   "words": 64
   },
   "clipA": {
-   "wav": "/tmp/cuv/narr/clipA_190a89d60723.wav",
-   "seconds": 25.707,
-   "words": 77
+   "wav": "/tmp/cuv/narr/clipA_8290faaa425a.wav",
+   "seconds": 25.408,
+   "words": 74
   },
   "clipB": {
-   "wav": "/tmp/cuv/narr/clipB_a1bf7e5f0f61.wav",
-   "seconds": 22.08,
-   "words": 67
+   "wav": "/tmp/cuv/narr/clipB_a783e8bfbb20.wav",
+   "seconds": 24.405,
+   "words": 75
   },
   "clipC": {
-   "wav": "/tmp/cuv/narr/clipC_b22459393f7c.wav",
-   "seconds": 27.962,
-   "words": 84
+   "wav": "/tmp/cuv/narr/clipC_56551cbe1d7f.wav",
+   "seconds": 23.893,
+   "words": 77
   },
   "cad": {
-   "wav": "/tmp/cuv/narr/cad_c3cb1a2d9bdd.wav",
-   "seconds": 21.227,
-   "words": 59
+   "wav": "/tmp/cuv/narr/cad_ed39a4841521.wav",
+   "seconds": 20.48,
+   "words": 58
   },
   "cost": {
-   "wav": "/tmp/cuv/narr/cost_7222627c2102.wav",
-   "seconds": 21.909,
-   "words": 60
+   "wav": "/tmp/cuv/narr/cost_813931cebea2.wav",
+   "seconds": 21.845,
+   "words": 62
   },
   "meltpool": {
-   "wav": "/tmp/cuv/narr/meltpool_a86758828acd.wav",
-   "seconds": 24.043,
-   "words": 71
+   "wav": "/tmp/cuv/narr/meltpool_a1ade217a02f.wav",
+   "seconds": 28.133,
+   "words": 84
   },
   "safety": {
-   "wav": "/tmp/cuv/narr/safety_c892ee3faef3.wav",
-   "seconds": 25.152,
+   "wav": "/tmp/cuv/narr/safety_553265c5b452.wav",
+   "seconds": 28.005,
    "words": 81
   },
   "twin": {
@@ -63,24 +63,24 @@
    "words": 71
   },
   "feeders": {
-   "wav": "/tmp/cuv/narr/feeders_14e2a2270e09.wav",
-   "seconds": 12.565,
-   "words": 34
+   "wav": "/tmp/cuv/narr/feeders_fc42ac28fc35.wav",
+   "seconds": 17.067,
+   "words": 46
   },
   "pareto": {
-   "wav": "/tmp/cuv/narr/pareto_da58d50c43b1.wav",
-   "seconds": 31.951,
-   "words": 84
+   "wav": "/tmp/cuv/narr/pareto_fecaec21acca.wav",
+   "seconds": 33.317,
+   "words": 91
   },
   "donow": {
-   "wav": "/tmp/cuv/narr/donow_0f6056d6bf5b.wav",
-   "seconds": 18.155,
-   "words": 54
+   "wav": "/tmp/cuv/narr/donow_de7b49db1a4a.wav",
+   "seconds": 16.683,
+   "words": 49
   },
   "movers": {
-   "wav": "/tmp/cuv/narr/movers_1ee3ac73c7c6.wav",
-   "seconds": 22.933,
-   "words": 61
+   "wav": "/tmp/cuv/narr/movers_b2d98f68a273.wav",
+   "seconds": 29.925,
+   "words": 78
   },
   "q1": {
    "wav": "/tmp/cuv/narr/q1_201c55446c11.wav",
@@ -93,34 +93,34 @@
    "words": 17
   },
   "q3": {
-   "wav": "/tmp/cuv/narr/q3_486ad0119573.wav",
-   "seconds": 8.192,
-   "words": 25
+   "wav": "/tmp/cuv/narr/q3_5ec7ea660753.wav",
+   "seconds": 9.835,
+   "words": 30
   },
   "q4": {
-   "wav": "/tmp/cuv/narr/q4_39c02bc533d1.wav",
-   "seconds": 6.699,
-   "words": 20
+   "wav": "/tmp/cuv/narr/q4_44ab6a0138c0.wav",
+   "seconds": 6.357,
+   "words": 19
   },
   "q5": {
-   "wav": "/tmp/cuv/narr/q5_760232bd08f9.wav",
-   "seconds": 7.36,
-   "words": 24
-  },
-  "q6": {
-   "wav": "/tmp/cuv/narr/q6_44c8e167b87a.wav",
-   "seconds": 7.147,
+   "wav": "/tmp/cuv/narr/q5_6a2fc9d32404.wav",
+   "seconds": 7.765,
    "words": 23
   },
+  "q6": {
+   "wav": "/tmp/cuv/narr/q6_c46249a79007.wav",
+   "seconds": 10.027,
+   "words": 33
+  },
   "q7": {
-   "wav": "/tmp/cuv/narr/q7_9286fd59f497.wav",
-   "seconds": 4.885,
-   "words": 16
+   "wav": "/tmp/cuv/narr/q7_71a80b638161.wav",
+   "seconds": 7.488,
+   "words": 22
   },
   "close": {
-   "wav": "/tmp/cuv/narr/close_e9a5883b31ad.wav",
-   "seconds": 11.499,
-   "words": 32
+   "wav": "/tmp/cuv/narr/close_b7daab125b4f.wav",
+   "seconds": 9.899,
+   "words": 29
   }
  }
 }

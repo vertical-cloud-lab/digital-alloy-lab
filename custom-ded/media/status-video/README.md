@@ -44,9 +44,12 @@ numbers, as committed.
 | [`slides.py`](slides.py) | one 1920 x 1080 picture a scene: charts, the committed figures, CAD renders, question cards |
 | [`compose.py`](compose.py) | cuts the video with ffmpeg (stills, and clips of the animation under a title band), normalizes the sound to −16 LUFS, writes `chapters.txt` and `out/timeline.json` |
 | [`captions.py`](captions.py) | writes `captions.en.srt`, timed by Whisper's word times and the narration's pauses |
-| [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits) |
+| [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
+| [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
+| [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness, and a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up |
+| [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
-| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size) |
+| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload) |
 
 The video, the narration audio and the slides stay out of git: they are written to `/tmp/cuv/`.
 
@@ -64,11 +67,17 @@ python3 scenes.py                              # script.md, and the scene checks
 /tmp/venv312/bin/python narrate.py check       # Whisper round trip, about 2 min
 /tmp/venv312/bin/python slides.py              # pictures, about 30 s
 /tmp/venv312/bin/python compose.py             # /tmp/cuv/cuded-status.mp4, about 3.5 min
+/tmp/venv312/bin/python captions.py check      # caption numerals carry the spoken values
 /tmp/venv312/bin/python captions.py            # captions.en.srt, about 1.5 min
+/tmp/venv312/bin/python verify_cut.py          # the final MP4 end to end, about 2 min
 python3 describe.py                            # description.md, after pushing (links pinned to HEAD)
 pip install -r ../../../youtube/requirements.txt
 python ../../../youtube/yt_service.py upload /tmp/cuv/cuded-status.mp4 --title "$(cat title.txt)" \
     --description "$(cat description.md)" --privacy unlisted
+/tmp/venv312/bin/python publish.py record <video-id>     # out/youtube.json
+/tmp/venv312/bin/python publish.py captions <video-id>   # refused by the upload-only token (see publish.py)
+/tmp/venv312/bin/python publish.py thumbnail <video-id>  # the title card
+python3 describe.py                            # again, so questions.md links each question to its time
 ```
 
 ## Look and sound
@@ -80,10 +89,11 @@ As in the desktop LPBF's $35,000 video (`desktop-lpbf/media/35k-options/` on PR 
   worst color-vision-deficiency ΔE 12.6, normal-vision floor 23.0). The DED is blue #257de0 and the LPBF orange
   #f47230, as in the study's own twin figure. Orange is under 3:1 on white, so every mark in it carries a label in
   ink, and text is never in a series color.
-- The animation is the study's text-free `custom-ded/media/cuded1-assembly-run.mp4` (0–28 s, 28–52.5 s and
-  74–105 s), at its own speed, scaled under the title and labeled "Animation, illustrative". Renders are labeled as
+- The animation is the study's text-free `custom-ded/media/cuded1-assembly-run.mp4` (0–26.5 s, 28–54 s and
+  74–101.5 s), at its own speed, scaled under the title and labeled "Animation, illustrative". Renders are labeled as
   renders, and model results as "Model".
 - Narration: Kokoro `af_heart` at speed 1.08, about 170 words a minute (the LPBF video used 1.0; this one is
   faster to stay under 8 minutes). Acronyms are spelled out for the voice (`narrate.SAY`): "DED" alone is read
   as "dead". Nothing on screen is read aloud word for word.
-- Question cards hold 2 s longer than the narration so a viewer can pause. Scenes dip to white for 0.25 s.
+- Each passage has 0.4 s of quiet before it and 0.5 s after. Question cards hold 1.5 s longer than the narration
+  so a viewer can pause. Scenes dip to white for 0.25 s.

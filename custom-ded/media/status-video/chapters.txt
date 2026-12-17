@@ -1,8 +1,8 @@
 0:00 The question and the answer
-0:35 Why the LPBF goes first
-1:25 CuDED-1, the leading design
-3:34 What it prints, and safety
-4:24 Why the DED comes second, not never
-5:07 The fast track
-5:37 What to do now
-6:20 Seven questions
+0:31 Why the LPBF goes first
+1:20 CuDED-1, the leading design
+3:24 What it prints, and safety
+4:22 Why the DED comes second, not never
+5:09 The fast track
+5:43 What to do now
+6:31 Seven questions

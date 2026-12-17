@@ -2,11 +2,10 @@
  "intro": {
   "ratio": 1.0,
   "numbers": [
-   1.0,
-   7.0
+   1.0
   ],
   "numbers_missing": [],
-  "heard": "What if the lab built a custom copper DED instead of the aluminum LPBF?  Here's the answer from a one-day design study.  Nothing has been bought, built or quoted, and the Laser Safety Officer, EHS and  facilities haven't reviewed it.  Seven questions for students and PIs come at the end."
+  "heard": "What if the lab built a custom copper DED instead of the aluminum LPBF?  Here's the answer from a one-day design study.  Nothing has been bought, built or quoted, and the Laser Safety Officer, EHS and  facilities haven't reviewed it."
  },
  "answer": {
   "ratio": 0.985,
@@ -15,23 +14,23 @@
   "heard": "The answer, don't switch.  Build both machines.  The aluminum LPBF goes first, as already decided,  and the copper DED second.  And start the DED slow steps now,  not after the LPBF is running."
  },
  "ready": {
-  "ratio": 0.977,
+  "ratio": 0.975,
   "numbers": [
    6.7,
-   294.0,
-   75500.0
+   294.0
   ],
   "numbers_missing": [],
-  "heard": "The LPBF goes first because it's ready.  PR294's pick prints its first subsized tensile bars  about 6.7 working weeks after the order  for about $75,000 and a half thousand dollars all in.  It runs on an existing outlet,  if facilities confirms it's free,  and EHS has approved the aluminum work.  And the lab has no working LPBF today  while it already uses copper DED at Utah and mines."
+  "heard": "The LPBF goes first because it's ready.  PR294's pick prints its first subsized tensile bars  about 6.7 working weeks after the order.  It runs on an existing outlet,  if facilities confirms it's free,  and EHS has approved the aluminum work.  And the lab has no working LPBF today  while it already uses copper DED at Utah and Mines."
  },
  "notready": {
-  "ratio": 0.976,
+  "ratio": 0.977,
   "numbers": [
    1.0,
    1.0,
    2.0,
    15.0,
    21.0,
+   22.0,
    34.0,
    40.0,
    52.0,
@@ -40,10 +39,10 @@
    208.0
   ],
   "numbers_missing": [],
-  "heard": "The DED isn't ready.  Its first dense wall is about 21 weeks out with one student,  or 15 with two.  34 of its 75 bill of materials lines are still estimates,  and 52 of its 82 machine parts are envelopes in the CAD.  And its 1 kilowatt laser needs a new 208 volt, 40 amp circuit,  or an interlocked panel on the atomizer's transformer."
+  "heard": "The DED isn't ready.  Its first dense wall is about 21 to 22 weeks out  with one student or about 15 with two.  34 of its 75 bill of materials lines are still estimates,  and 52 of its 82 machine parts are envelopes in the CAD.  And its 1 kilowatt laser needs a new 208 volt, 40 amp circuit,  or an interlocked panel on the atomizer's transformer."
  },
  "clipA": {
-  "ratio": 1.0,
+  "ratio": 0.977,
   "numbers": [
    0.38,
    1.0,
@@ -56,10 +55,10 @@
    1080.0
   ],
   "numbers_missing": [],
-  "heard": "This is the leading design, CUDED1, assembled from its CAD.  A 1 kilowatt fiber laser at 1080 nanometers  feeds a coaxial powder head with four jets.  The head moves up and down on the roof  of a steel box of 0.38 cubic meters,  which is both the Class I laser enclosure  and the argon chamber.  Under it, a 300 by 300 millimeter ball screw  table carries the plate on a heater that reaches 400 degrees."
+  "heard": "This is the leading design, CUDED1.  A 1-kilowatt fiber laser at 1080 nanometers  feeds a coaxial powder head with four jets.  The head moves up and down on the roof of a steel box  of 0.38 cubic meters, which is both the Class I laser  enclosure and the argon chamber.  Under it, a 300 by 300 millimeter ball screw table  carries the plate on a heater that  reaches 400 degrees Celsius."
  },
  "clipB": {
-  "ratio": 0.955,
+  "ratio": 0.96,
   "numbers": [
    0.5,
    2.0,
@@ -67,10 +66,10 @@
    13.0
   ],
   "numbers_missing": [],
-  "heard": "The laser, the controls, and the cooling go in the lower bay.  There's no chiller.  Building chilled water runs through a braised plate heat  exchanger, and a typical build takes about two  liters a minute, about 13% of the atomizers flow.  Two disc feeders sit on a shelf at the side.  A third lab-built feeder that weighs its hopper  for the atomizer's half kilogram lots isn't drawn yet."
+  "heard": "The lower bay holds the laser, the controls, and the cooling.  There's no chiller.  Building chilled water runs through a braised plate heat  exchanger if the supply proves cold enough with flow to spare.  A typical build takes about two liters a minute,  about 13% of the atomizers flow.  Two disc feeders sit on a shelf at the side.  A third lab-built feeder that weighs its hopper  for the atomizer's half kilogram lots isn't drawn yet."
  },
  "clipC": {
-  "ratio": 0.981,
+  "ratio": 0.993,
   "numbers": [
    2.0,
    4.0,
@@ -84,34 +83,33 @@
    100.0
   ],
   "numbers_missing": [],
-  "heard": "With the door shut, the run starts.  The chamber is flow purged with argon  at 100 liters a minute, which takes 25 to 40 minutes  to reach 100 parts per million of oxygen.  The head comes down to its 12 millimeter standoff,  and the four powder jets meet two millimeters  below the surface.  The run is illustrative, not a simulation.  It grows the cads 60 by 10 by 40 millimeter test wall  with the first layers slowed down  and the rest as a time lapse."
+  "heard": "The chamber is flow purged with argon at 100 liters a minute, which takes 25 to 40 minutes  to reach 100 parts per million of oxygen.  The head comes down to its 12 millimeter standoff, and the four powder jets meet 2 millimeters  below the surface.  The run is illustrative, not a simulation.  It grows the CAD 60 by 10 by 40 millimeter test wall, with the first layers slowed down  and the rest as a time lapse."
  },
  "cad": {
-  "ratio": 1.0,
+  "ratio": 0.968,
   "numbers": [
    2.0,
    2.1,
    7.0,
-   19.0,
    82.0,
    625.0,
    1992
   ],
   "numbers_missing": [],
-  "heard": "In the CAD, 82 machine parts show no clashes in seven build states.  The baseline stands 2.1 meters tall over the 2 meter target and weighs about 625 kilograms,  an estimate.  A variant with the laser and controls in a 19-inch rack beside it is 1,992 millimeters tall,  also with no clashes."
+  "heard": "In the CAD, 82 machine parts show no clashes in seven build states.  The baseline stands 2.1 meters tall over the 2 meter target and weighs about 625 kilograms,  an estimate.  A variant with the laser and controls and Iraq beside it is 1992 millimeters tall, also  with no clashes."
  },
  "cost": {
-  "ratio": 0.891,
+  "ratio": 0.947,
   "numbers": [
    1.0,
+   2.0,
    6000.0,
    8000.0,
-   54500.0,
    73500.0,
    75500.0
   ],
   "numbers_missing": [],
-  "heard": "On the LPBFs all in basis of $75,500, CUDED1 is about $73,500 expected.  Its audited bill of materials alone is about $54,500.  Not yet in the bill, the return photo diode, a tilt mount, the rack and freight and duty  about $6,000 to $8,000 more by estimate."
+  "heard": "In the fast-tracks model, CUDED1 costs about $73,500,  close to the LPBF 75,500 all-in,  though the two totals aren't built the same way.  The DED's range is far wider, and it will likely rise.  About six to $8,000 of known items  aren't in its bill of materials yet by estimate."
  },
  "meltpool": {
   "ratio": 1.0,
@@ -121,16 +119,18 @@
    0.7,
    1.0,
    1.0,
+   1.1,
    1.5,
-   1.5,
+   1.6,
    2.0
   ],
   "numbers_missing": [],
-  "heard": "In the melt pool model, one kilowatt of infrared  covers walls of copper nickel and nickel aluminum bronze,  which need about 0.4 to 0.7 kilowatts,  and copper nickel pads on a preheated plate.  Bronze pads need about 1.5 kilowatts cold,  one reason to take one and a half kilowatts  if the circuit allows.  Pure copper walls at room temperature  need about two kilowatts of infrared  or half a kilowatt of blue."
+  "heard": "In the melt pool model, copper nickel and bronze walls need about 0.4 to 0.7 kilowatts of infrared  and pads on a cold plate, 1.1 to 1.6.  So one kilowatt covers the walls and copper nickel pads on a preheated plate.  Bronze pads are one reason to take one and a half kilowatts if the circuit allows.  Pure copper walls need about two kilowatts cold or half a kilowatt of blue.  Published walls used less power, so the model is conservative."
  },
  "safety": {
-  "ratio": 0.971,
+  "ratio": 0.993,
   "numbers": [
+   1.0,
    1.0,
    3.0,
    6.0,
@@ -142,7 +142,7 @@
    970.0
   ],
   "numbers_missing": [],
-  "heard": "Safety shapes the machine.  The beam and its mirror off copper stay above the eye limit  for 70 to 118 meters, so the enclosure must be class one.  Polished copper square to the beam  can send 810 to 970 watts back toward the fiber.  So the study asks for a three to six degree head tilt  and a return photo diode, neither designed in yet.  And nickel fume needs 97 to 99.9% capture."
+  "heard": "The beam and its mirror-off copper stay above the eye limit  for 70 to 118 meters, so the enclosure must be class one.  Polished copper square to the beam  can send 810 to 970 watts back toward a wider fiber  than CUDED1 uses.  So the study asks for a three to six degree head tilt  and a return photodiode, neither designed in yet.  And nickel fume needs 97 to 99.9% capture."
  },
  "twin": {
   "ratio": 0.946,
@@ -159,7 +159,7 @@
   "heard": "So why build the DED at all?  It's the far better discovery machine.  In the campaign TWIN,  with the same 40 hours a week of people,  it screens about 540 compositions a year  against the LPBFs 33,  at about $53 of consumables each against 769.  One atomizer run of about a kilogram feeds  about 15 DED pads,  while every LPBF composition needs its own atomizer lot."
  },
  "feeders": {
-  "ratio": 0.968,
+  "ratio": 0.951,
   "numbers": [
    1.0,
    2.0,
@@ -170,11 +170,12 @@
    6500.0
   ],
   "numbers_missing": [],
-  "heard": "That count assumes five feeters, which reach the whole composition box.  CUDED1 is designed for three, which reach three to five percent of it.  Two more cost about six and a half thousand dollars."
+  "heard": "The twin assumes five feeters, which reach the whole composition box.  CUDED1 is designed for three.  The same count of compositions, but spread over only 3% to 5% of the box.  Two more cost about $6,500 plus a fifth channel."
  },
  "pareto": {
-  "ratio": 0.966,
+  "ratio": 0.968,
   "numbers": [
+   0.4,
    11.5,
    21.3,
    800.0,
@@ -183,15 +184,15 @@
    68000.0
   ],
   "numbers_missing": [],
-  "heard": "The Pareto studies cheapest dense copper walls.  For any copper alloy, pulsed MIG in a welding booth,  about $36,000 and 11 and a half weeks.  For pure copper, TIG with cold wire in an argon box,  about 40 and a half thousand.  For powder fed gradients, an 800 watt infrared laser,  about $68,000 and 21.3 weeks.  Arc wire is the cheapest dense route,  but it can't use the atomizer's powder.  That's why the Discovery Machine is the laser powder design."
+  "heard": "The Pareto studies cheapest dense copper walls  at a risk score of 0.4 or less.  For any copper alloy, pulsed MIG in a booth,  about $36,000 and 11 and a half weeks.  For pure copper, TIG with cold wire in an argon box,  about 40 and a half thousand.  For powder fed gradients, an 800 watt infrared laser,  about $68,000 and 21.3 weeks.  Arc wire is the cheapest dense route,  but it can't use the atomizer's powder.  So the discovery machine is the laser powder design."
  },
  "donow": {
-  "ratio": 0.969,
+  "ratio": 0.989,
   "numbers": [
    6.0
   ],
   "numbers_missing": [],
-  "heard": "So this month, with no regrets, ask facilities for the new circuit and the price of the interlocked  panel.  Run a trial at Mines and Utah with the Labs Bronze Powder and a bought copper nickel lot  before buying, and run the back reflection study and the six CAD reconstruction children.  Each is a drafted ping."
+  "heard": "So this month, with no regrets, ask facilities for the new circuit and the price of the interlocked  panel.  Run a trial at Mines in Utah with the lab's bronze powder and a bought copper nickel lot  before buying, and run the back reflection study and the six CAD reconstruction children."
  },
  "movers": {
   "ratio": 1.0,
@@ -201,7 +202,7 @@
    266.0
   ],
   "numbers_missing": [],
-  "heard": "What would move the DED to first?  The ONR Young Investigator Proposal being funded.  The atomizer failing to make usable aluminum powder.  First year throughput being the only goal.  The twin gives 266 compositions in the first year  from the order with the DED first,  against 183 with the LPBF first,  or the LPBF slipping past 15 weeks."
+  "heard": "What would move the DED to first?  First year throughput as the only goal.  The twin gives 266 compositions in the first year  from the order with the DED first against 183  with the LPBF first,  or no usable aluminum powder from the atomizer  with no blended feed to fall back on.  A funded ONR young investigator proposal  or the LPBF slipping past its 15-week top  would argue for starting the DED in parallel instead."
  },
  "q1": {
   "ratio": 1.0,
@@ -220,15 +221,14 @@
   "heard": "Question 2, must the first DED Print Pure Copper or our copper nickel and bronze enough  to start?"
  },
  "q3": {
-  "ratio": 0.95,
+  "ratio": 1.0,
   "numbers": [
-   1.0,
    1.5,
    3.0,
    40.0
   ],
   "numbers_missing": [],
-  "heard": "Question 3. For power, a new 40 amp circuit, or a panel on the atomizer's transformer,  and a 1kW laser, or 1.5."
+  "heard": "Question three for the PIs.  For power, the interlocked panel on the atomizer's transformer,  with room for a 1.5 kilowatt laser or a new 40 amp circuit."
  },
  "q4": {
   "ratio": 1.0,
@@ -238,7 +238,7 @@
    5.0
   ],
   "numbers_missing": [],
-  "heard": "Question four for students.  Three powder feeders as designed or room for five,  which would you buy and which build?"
+  "heard": "Question 4 for the PIs.  Leave room for 5 powder feeders, as the study suggests, or stay with 3."
  },
  "q5": {
   "ratio": 1.0,
@@ -246,30 +246,33 @@
    5.0
   ],
   "numbers_missing": [],
-  "heard": "Question 5.  What should the trial at mines and Utah measure first?  The power for a dense wall, the preheat, or the powder catch?"
+  "heard": "Question 5. What should the trial at mines and Utah settle first? The laser power, the  preheat, the feeder count, or local shielding?"
  },
  "q6": {
-  "ratio": 1.0,
+  "ratio": 0.947,
   "numbers": [
+   3.0,
+   6.0,
    6.0
   ],
   "numbers_missing": [],
-  "heard": "Question 6 for anyone who has run copper.  Have you seen back reflection damage a fiber laser or a head?  What stopped it?"
+  "heard": "Question 6 for anyone who has run copper.  Have you seen back reflection damage a laser or a head?  Would a 3 to 6 degree tilt and a return photo diode have stopped it?"
  },
  "q7": {
-  "ratio": 0.968,
+  "ratio": 1.0,
   "numbers": [
+   6.0,
    7.0
   ],
   "numbers_missing": [],
-  "heard": "Question 7 for students.  Which part of the DED would you want to build an own?"
+  "heard": "Question seven for students.  Which of the six DED subsystems would you take on?  Which parts would you buy and which build?"
  },
  "close": {
-  "ratio": 0.951,
+  "ratio": 1.0,
   "numbers": [
    471.0
   ],
   "numbers_missing": [],
-  "heard": "That's the study as merged in PR 471.  The designs, models, and sources  are linked in the description.  Please answer in a comment  that starts with the questions number.  Thank you."
+  "heard": "That's the study as merged in PR 471.  Its sources are linked in the description.  Please answer in a comment that starts  with the question's number.  Thank you."
  }
 }

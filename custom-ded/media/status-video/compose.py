@@ -36,7 +36,7 @@ SLIDES = SCR / "slides"
 MP4 = SCR / "cuded-status.mp4"
 ANIM = ROOT / "custom-ded" / "media" / "cuded1-assembly-run.mp4"
 SR, FPS = 24000, 30
-LEAD, TAIL, QHOLD = 0.5, 0.6, 2.0
+LEAD, TAIL, QHOLD = 0.4, 0.5, 1.5            # s of silence before and after each passage; extra hold on a question card
 FADE = 0.25                                  # a short dip to white between scenes
 
 

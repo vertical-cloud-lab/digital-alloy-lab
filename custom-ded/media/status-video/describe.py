@@ -21,6 +21,38 @@ import scenes as S  # noqa: E402
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 TITLE = "Copper DED or aluminum LPBF first? The study's answer, for the PIs (preliminary cut)"
 
+# Where each answer goes: the row of custom-ded/decisions.md it settles and the drafted ping in
+# custom-ded/pings/README.md it feeds (both as merged in PR 471), so an answer can become the next ping.
+QMAP = {
+    "Q1": ("1 (which machine first)",
+           "Wave A, pings 1–3, as drafted",
+           "A yes keeps the order and starts the slow steps now. A no should name what changes the order; the video "
+           "gives four triggers (the ONR Young Investigator proposal funded, no usable aluminum powder from the "
+           "atomizer, first-year throughput as the only goal, the LPBF slipping past 15 weeks), and decision 1 is "
+           "reopened with the twin in `compare/`."),
+    "Q2": ("4 (is pure copper a requirement)",
+           "Ping 2, the trial (pure copper by TIG); ping 10's heat-source child",
+           "No keeps 1 kW of IR, as the study suggests. Yes needs about 2 kW of IR on the panel on the atomizer's "
+           "transformer, blue at about 0.5 kW, or TIG with cold wire in an argon box (decision 4, and "
+           "`sim/meltpool/`), which changes the BOM and the circuit question (Q3)."),
+    "Q3": ("2 (power) and 3 (1 or 1.5 kW)",
+           "Ping 1, the CB 154 power check; then ping 4, the laser and fiber CAD child",
+           "Picks the circuit Facilities is asked for and the laser the BOM carries."),
+    "Q4": ("5 (feeders: how many, bought or built)",
+           "Ping 6, the feeders and gas CAD child; ping 10's feeder child",
+           "Sets how much of the Cu-Ni-Al-Fe-Mn box the first machine reaches, and whether the lab-built "
+           "weighing feeder is designed now."),
+    "Q5": ("8 (trial at Mines and Utah before buying)",
+           "Ping 2, the process trial",
+           "Orders what the trial measures, before the requests go to the two labs."),
+    "Q6": ("none directly; the safety study's head tilt and return photodiode",
+           "Ping 3, back reflection for CuDED-1",
+           "Real cases of damage, and what stopped them, set what the ray trace checks first."),
+    "Q7": ("none; it assigns people",
+           "Pings 4–9, the six CAD children (one subsystem each), and ping 11, the build plan",
+           "Names a student owner for a subsystem, who then takes that child's follow-ups."),
+}
+
 
 def stamp(t):
     t = int(t)
@@ -79,10 +111,41 @@ def main():
     text = "\n".join(lines)
     assert "<" not in text and ">" not in text, "YouTube refuses angle brackets"
     assert len(text) < 4800, len(text)          # room for the "Requested in" line yt_service.py appends
-    (HERE / "description.md").write_text(text + "\n")
-    (HERE / "title.txt").write_text(TITLE + "\n")
-    print(text)
-    print(f"\n{len(text)} characters; study links pinned to {S.STUDY[:12]}, this folder to {sha[:12]}")
+    if (HERE / "out" / "youtube.json").exists():
+        print("out/youtube.json exists: the video is up, so description.md stays as uploaded")
+    else:
+        (HERE / "description.md").write_text(text + "\n")
+        (HERE / "title.txt").write_text(TITLE + "\n")
+        print(text)
+        print(f"\n{len(text)} characters; study links pinned to {S.STUDY[:12]}, this folder to {sha[:12]}")
+    write_questions(tl, study)
+
+
+def write_questions(tl, study):
+    """questions.md: each question with its time in the cut, who it is for, and where an answer goes."""
+    yt = HERE / "out" / "youtube.json"
+    vid = json.loads(yt.read_text()).get("video_id") if yt.exists() else None
+    who = {s["title"]: s.get("who", "") for s in S.SCENES if s["visual"] == "qcard"}
+    md = ["# The video's seven questions, and where each answer goes", "",
+          "The video ends with seven numbered questions. Answers come back as comments that start with the "
+          "question's number (on YouTube, or on [issue 524](" + REPO + "/issues/524)). Each row says which open "
+          f"decision in [`custom-ded/decisions.md`]({study('custom-ded/decisions.md')}) the answer settles and "
+          f"which drafted ping in [`custom-ded/pings/README.md`]({study('custom-ded/pings/README.md')}) it feeds, "
+          "both as merged in PR 471. Written by `describe.py` from the cut's timeline.", ""]
+    md += ["| Q | At | For | Question (as on the card) | Decision | Ping it feeds | What an answer changes |",
+           "|---|---|---|---|---|---|---|"]
+    for t, n, q in tl["questions"]:
+        at = stamp(t)
+        if vid:
+            at = f"[{at}](https://www.youtube.com/watch?v={vid}&t={int(t)}s)"
+        dec, ping, change = QMAP[n]
+        md.append(f"| {n} | {at} | {who[n].removeprefix('For ')} | {q.replace(chr(0xa0), ' ')} | {dec} | {ping} "
+                  f"| {change} |")
+    assert set(QMAP) == {n for _, n, _ in tl["questions"]}
+    md += ["", "To turn answers into pings: copy each answer under its question here, with a link to the comment, "
+           "then edit the drafted ping it feeds so the child starts from the answer."]
+    (HERE / "questions.md").write_text("\n".join(md) + "\n")
+    print(f"wrote questions.md ({'with' if vid else 'without'} video links)")
 
 
 if __name__ == "__main__":

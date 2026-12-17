@@ -39,9 +39,8 @@ SCENES = [
          narration=(
              "What if the lab built a custom copper DED instead of the aluminum LPBF? Here's the answer from a "
              "one-day design study. Nothing has been bought, built or quoted, and the Laser Safety Officer, EHS and "
-             "Facilities haven't reviewed it. Seven questions for students and PIs come at the end."),
-         facts=[F("one-day design study", README, "**Status: a one-day design study.**"),
-                F("Seven questions", None, "the seven question cards (checked by check())")],
+             "Facilities haven't reviewed it."),
+         facts=[F("one-day design study", README, "**Status: a one-day design study.**")],
          sources=[README]),
     dict(id="answer", chapter="The question and the answer", title="The answer", visual="answer",
          narration=(
@@ -53,23 +52,21 @@ SCENES = [
     dict(id="ready", chapter="Why the LPBF goes first", title="The LPBF is ready", visual="weeks",
          narration=(
              "The LPBF goes first because it's ready. PR two ninety-four's pick prints its first sub-size tensile "
-             "bars about six point seven working weeks after the order, for about seventy-five and a half thousand "
-             "dollars all-in. It runs on an existing outlet, if Facilities confirms it's free, and EHS has approved "
+             "bars about six point seven working weeks after the order. It runs on an existing outlet, if Facilities confirms it's free, and EHS has approved "
              "the aluminum work. And the lab has no working LPBF today, while it already uses copper DED at Utah "
              "and Mines."),
          facts=[F("two ninety-four", README, "PR 294's pick prints its first sub-size tensile bars"),
-                F("six point seven working weeks", README, "about 6.7 working weeks after the order"),
-                F("seventy-five and a half thousand dollars", README, "It costs about $75,500 all-in")],
+                F("six point seven working weeks", README, "about 6.7 working weeks after the order")],
          sources=[README, CMP]),
     dict(id="notready", chapter="Why the LPBF goes first", title="The DED is not ready", visual="notready",
          narration=(
-             "The DED isn't ready. Its first dense wall is about twenty-one weeks out with one student, or fifteen "
-             "with two. Thirty-four of its seventy-five bill-of-materials lines are still estimates, and fifty-two "
-             "of its eighty-two machine parts are envelopes in the CAD. And its one-kilowatt laser needs a new "
-             "two-oh-eight volt, forty amp circuit, or an interlocked panel on the atomizer's transformer."),
-         facts=[F("about twenty-one weeks out with one student", README,
+             "The DED isn't ready. Its first dense wall is about twenty-one to twenty-two weeks out with one student, "
+             "or about fifteen with two. Thirty-four of its seventy-five bill-of-materials lines are still estimates, "
+             "and fifty-two of its eighty-two machine parts are envelopes in the CAD. And its one-kilowatt laser needs "
+             "a new two-oh-eight volt, forty amp circuit, or an interlocked panel on the atomizer's transformer."),
+         facts=[F("about twenty-one to twenty-two weeks out with one student", README,
                   "about 21–22 weeks out with one student at 20 hours a week"),
-                F("fifteen with two", README, "or about 15 weeks with two"),
+                F("about fifteen with two", README, "or about 15 weeks with two"),
                 F("Thirty-four of its seventy-five", README, "34 of its 75 BOM lines are still estimates"),
                 F("fifty-two of its eighty-two", README, "52 of the 82 machine parts in its"),
                 F("one-kilowatt laser", README, "Its 1 kW laser needs a new 208 V 40 A two-pole circuit"),
@@ -77,41 +74,42 @@ SCENES = [
          sources=[README, "custom-ded/design/out/power-budget.md"]),
     # ---- CuDED-1 --------------------------------------------------------------------------------------------------
     dict(id="clipA", chapter="CuDED-1, the leading design", title="CuDED-1, assembled from its CAD",
-         visual="clip", clip=(0.0, 28.0),
+         visual="clip", clip=(0.0, 26.5),
          narration=(
-             "This is the leading design, CuDED-1, assembled from its CAD. A one-kilowatt fiber laser at ten eighty "
-             "nanometers feeds a coaxial powder head with four jets. The head moves up and down on the roof of a "
-             "steel box of point three eight cubic meters, which is both the Class one laser enclosure and the argon "
-             "chamber. Under it, a three-hundred by three-hundred millimeter ball-screw table carries the plate, on "
-             "a heater that reaches four hundred degrees."),
+             "This is the leading design, CuDED-1. A one-kilowatt fiber laser at ten eighty nanometers feeds a coaxial "
+             "powder head with four jets. The head moves up and down on the roof of a steel box of point three eight "
+             "cubic meters, which is both the Class one laser enclosure and the argon chamber. Under it, a "
+             "three-hundred by three-hundred millimeter ball-screw table carries the plate, on a heater that reaches "
+             "four hundred degrees Celsius."),
          facts=[F("one-kilowatt fiber laser at ten eighty nanometers", README, "A 1 kW, 1,080 nm fiber laser"),
                 F("four jets", README, "on a coaxial 4-jet powder head"),
                 F("point three eight cubic meters", README, "0.38 m³ steel Class 1 enclosure that is also the argon chamber"),
                 F("Class one", README, "Class 1 enclosure"),
                 F("three-hundred by three-hundred millimeter", README, "over a 300 × 300 mm ball-screw table"),
-                F("four hundred degrees", README, "| Substrate | 400 °C heater |")],
+                F("four hundred degrees Celsius", README, "| Substrate | 400 °C heater |")],
          sources=[README, MEDIA, "custom-ded/design/architecture.md"]),
     dict(id="clipB", chapter="CuDED-1, the leading design", title="Lower bay, feeders and fiber",
-         visual="clip", clip=(28.0, 52.5),
+         visual="clip", clip=(28.0, 54.0),
          narration=(
-             "The laser, the controls and the cooling go in the lower bay. There's no chiller: building chilled "
-             "water runs through a brazed-plate heat exchanger, and a typical build takes about two liters a minute, "
-             "about thirteen percent of the atomizer's flow. Two disc feeders sit on a shelf at the side. A third, "
-             "lab-built feeder that weighs its hopper, for the atomizer's half-kilogram lots, isn't drawn yet."),
+             "The lower bay holds the laser, the controls and the cooling. There's no chiller: building chilled water "
+             "runs through a brazed-plate heat exchanger, if the supply proves cold enough, with flow to spare. A "
+             "typical build takes about two liters a minute, about thirteen percent of the atomizer's flow. Two disc "
+             "feeders sit on a shelf at the side; a third, lab-built feeder that weighs its hopper, for the "
+             "atomizer's half-kilogram lots, isn't drawn yet."),
          facts=[F("two liters a minute", README, "A typical build takes 2.0 L/min, about 13 % of the atomizer's flow"),
                 F("thirteen percent", README, "about 13 % of the atomizer's flow"),
                 F("Two disc feeders", README, "Two disc feeders plus a lab-built feeder that weighs its hopper"),
-                F("A third", README, "CuDED-1 is designed for three (the CAD draws two)"),
+                F("a third", README, "CuDED-1 is designed for three (the CAD draws two)"),
                 F("half-kilogram lots", README, "for the atomizer's 0.5 kg lots")],
          sources=[README, MEDIA, "custom-ded/design/architecture.md"]),
     dict(id="clipC", chapter="CuDED-1, the leading design", title="Purge, laser on, and a test wall",
-         visual="clip", clip=(74.0, 105.0),
+         visual="clip", clip=(74.0, 101.5),
          narration=(
-             "With the door shut, the run starts. The chamber is flow-purged with argon at a hundred liters a "
-             "minute, which takes twenty-five to forty minutes to reach a hundred parts per million of oxygen. The "
-             "head comes down to its twelve-millimeter standoff, and the four powder jets meet two millimeters below "
-             "the surface. The run is illustrative, not a simulation. It grows the CAD's sixty by ten by forty "
-             "millimeter test wall, with the first layers slowed down and the rest as a time-lapse."),
+             "The chamber is flow-purged with argon at a hundred liters a minute, which takes twenty-five to forty "
+             "minutes to reach a hundred parts per million of oxygen. The head comes down to its twelve-millimeter "
+             "standoff, and the four powder jets meet two millimeters below the surface. The run is illustrative, not "
+             "a simulation: it grows the CAD's sixty by ten by forty millimeter test wall, with the first layers "
+             "slowed down and the rest as a time-lapse."),
          facts=[F("a hundred liters a minute", README, "Flow purge at 100 L/min"),
                 F("twenty-five to forty minutes", README, "25–40 min to NAB's 100 ppm in practice"),
                 F("a hundred parts per million", README, "to NAB's 100 ppm in practice"),
@@ -125,52 +123,52 @@ SCENES = [
          narration=(
              "In the CAD, eighty-two machine parts show no clashes in seven build states. The baseline stands two "
              "point one meters tall, over the two-meter target, and weighs about six hundred twenty-five kilograms, "
-             "an estimate. A variant with the laser and controls in a nineteen-inch rack beside it is one thousand "
+             "an estimate. A variant with the laser and controls in a rack beside it is one thousand "
              "nine hundred ninety-two millimeters tall, also with no clashes."),
          facts=[F("eighty-two machine parts", README, "82 machine parts plus a 19-part robot scene, with 0 clashes in 7 build states"),
                 F("no clashes in seven build states", README, "with 0 clashes in 7 build states"),
                 F("two point one meters tall", README, "1.3 × 0.9 m floor, 2.1 m tall"),
                 F("two-meter target", README, "is 2,142 mm tall (over the 2.0 m target)"),
                 F("six hundred twenty-five kilograms", README, "weighs about 625 kg (estimate)"),
-                F("nineteen-inch rack", README, "in a 24U, 19-inch rack beside the machine"),
                 F("one thousand nine hundred ninety-two millimeters", README, "the machine is 1,992 mm tall"),
                 F("also with no clashes", README, "It has 0 clashes and a 200 mm fiber bend")],
          sources=[README, "custom-ded/cad/README.md"]),
     dict(id="cost", chapter="CuDED-1, the leading design", title="What it costs", visual="cost",
          narration=(
-             "On the LPBF's all-in basis of seventy-five and a half thousand dollars, CuDED-1 is about seventy-three "
-             "and a half thousand expected. Its audited bill of materials alone is about fifty-four and a half "
-             "thousand. Not yet in the bill: the return photodiode, a tilt mount, the rack, and freight and duty, about "
-             "six to eight thousand dollars more, by estimate."),
-         facts=[F("seventy-five and a half thousand dollars", README, "on the same all-in basis as the LPBF's $75,500"),
-                F("seventy-three and a half thousand expected", README, "about **$73,500 expected on the same all-in basis"),
-                F("fifty-four and a half thousand", README, "The audited BOM alone is about **$25,000 low / $54,500 expected"),
-                F("six to eight thousand dollars", README, "Together they come to about $6,000–8,000")],
-         sources=[README, CMP, "custom-ded/design/audit/README.md"]),
+             "In the fast track's model, CuDED-1 costs about seventy-three and a half thousand dollars, close to the "
+             "LPBF's seventy-five and a half thousand all-in, though the two totals aren't built the same way. The "
+             "DED's range is far wider, and it will likely rise: about six to eight thousand dollars of known items "
+             "aren't in its bill of materials yet, by estimate."),
+         facts=[F("seventy-three and a half thousand dollars", README,
+                  "about **$73,500 expected on the same all-in basis"),
+                F("seventy-five and a half thousand all-in", README, "It costs about $75,500 all-in"),
+                F("six to eight thousand", README, "Together they come to about $6,000–8,000")],
+         sources=[README, CMP, FT, "custom-ded/design/audit/README.md",
+                  "desktop-lpbf/pareto/README.md (PR 294's branch: the LPBF's all-in counts labor)"]),
     # ---- What it prints, and safety -------------------------------------------------------------------------------
     dict(id="meltpool", chapter="What it prints, and safety", title="What 1 kW of IR prints (melt-pool model)",
          visual="meltpool",
          narration=(
-             "In the melt-pool model, one kilowatt of infrared covers walls of copper-nickel and nickel-aluminum "
-             "bronze, which need about point four to point seven kilowatts, and copper-nickel pads on a preheated "
-             "plate. Bronze pads need about one point five kilowatts cold, one reason to take one and a half "
-             "kilowatts if the circuit allows. Pure copper walls at room temperature need about two kilowatts of "
-             "infrared, or half a kilowatt of blue."),
-         facts=[F("one kilowatt of infrared covers walls", README,
+             "In the melt-pool model, copper-nickel and bronze walls need about point four to point seven kilowatts "
+             "of infrared, and pads on a cold plate one point one to one point six. So one kilowatt covers the walls, "
+             "and copper-nickel pads on a preheated plate. Bronze pads are one reason to take one and a half "
+             "kilowatts, if the circuit allows. Pure copper walls need about two kilowatts cold, or half a kilowatt "
+             "of blue. Published walls used less power, so the model is conservative."),
+         facts=[F("point four to point seven kilowatts", README, "NAB walls need about 0.4–0.7 kW of IR"),
+                F("one point one to one point six", README, "Pads on a cold plate need 1.1–1.6 kW"),
+                F("one kilowatt covers the walls", README,
                   "So 1 kW covers naval-alloy walls, and CuNi pads on a 200–400 °C plate"),
-                F("point four to point seven kilowatts", README, "NAB walls need about 0.4–0.7 kW of IR"),
-                F("one point five kilowatts cold", README, "NAB pads need about 1.1 kW at 400 °C and 1.5 kW cold"),
-                F("one and a half kilowatts if the circuit allows", README, "take 1.5 kW if the circuit allows"),
-                F("two kilowatts of infrared", README, "Pure-Cu walls need about 2 kW of IR at room temperature"),
+                F("one and a half kilowatts, if the circuit allows", README, "take 1.5 kW if the circuit allows"),
+                F("two kilowatts cold", README, "Pure-Cu walls need about 2 kW of IR at room temperature"),
                 F("half a kilowatt of blue", README, "or about 0.5 kW of blue")],
          sources=[README, MELT, "custom-ded/sim/meltpool/figures/min_power_summary.png"]),
     dict(id="safety", chapter="What it prints, and safety", title="Safety shapes the machine", visual="safety",
          narration=(
-             "Safety shapes the machine. The beam and its mirror off copper stay above the eye limit for seventy to "
-             "a hundred eighteen meters, so the enclosure must be Class one. Polished copper square to the beam can "
-             "send eight hundred ten to nine hundred seventy watts back toward the fiber, so the study asks for a "
-             "three to six degree head tilt and a return photodiode, neither designed in yet. And nickel fume needs "
-             "ninety-seven to ninety-nine point nine percent capture."),
+             "The beam and its mirror off copper stay above the eye limit for seventy to a hundred eighteen meters, so "
+             "the enclosure must be Class one. Polished copper square to the beam can send eight hundred ten to nine "
+             "hundred seventy watts back toward a wider fiber than CuDED-1 uses. So the study asks for a three to six "
+             "degree head tilt and a return photodiode, neither designed in yet. And nickel fume needs ninety-seven to "
+             "ninety-nine point nine percent capture."),
          facts=[F("seventy to a hundred eighteen meters", README, "stay above the eye limit for 70–118 m"),
                 F("Class one", README, "so the enclosure must be Class 1"),
                 F("eight hundred ten to nine hundred seventy watts", README, "can return 810–970 W toward the fiber"),
@@ -197,24 +195,28 @@ SCENES = [
     dict(id="feeders", chapter="Why the DED comes second, not never", title="Five feeders reach the whole box",
          visual="feeders",
          narration=(
-             "That count assumes five feeders, which reach the whole composition box. CuDED-1 is designed for "
-             "three, which reach three to five percent of it. Two more cost about six and a half thousand dollars."),
+             "The twin assumes five feeders, which reach the whole composition box. CuDED-1 is designed for three: "
+             "the same count of compositions, but spread over only three to five percent of the box. Two more cost "
+             "about six and a half thousand dollars, plus a fifth channel."),
          facts=[F("five feeders", README, "The twin assumes the five feeders that reach the whole box"),
                 F("designed for three", README, "CuDED-1 is designed for three (the CAD draws two)"),
+                F("the same count of compositions", CMP, "The count of compositions is the same; their spread is not."),
                 F("three to five percent", README, "which reach 3–5 % of it"),
-                F("Two more cost about six and a half thousand dollars", README, "Two more disc feeders cost about $6,500")],
+                F("Two more cost about six and a half thousand dollars", README, "Two more disc feeders cost about $6,500"),
+                F("a fifth channel", README, "plus a fifth splitter")],
          sources=[README, DEC, "custom-ded/lab-fit/alloy-discovery.md"]),
     # ---- The fast track --------------------------------------------------------------------------------------
-    dict(id="pareto", chapter="The fast track", title="The cheapest dense copper wall (Pareto study)",
+    dict(id="pareto", chapter="The fast track", title="Cheapest dense wall at risk ≤ 0.4 (Pareto study)",
          visual="pareto",
          narration=(
-             "The Pareto study's cheapest dense copper walls: for any copper alloy, pulsed MIG in a welding booth, "
-             "about thirty-six thousand dollars and eleven and a half weeks. For pure copper, TIG with cold wire in "
-             "an argon box, about forty and a half thousand. For powder-fed gradients, an eight-hundred-watt "
-             "infrared laser, about sixty-eight thousand dollars and twenty-one point three weeks. Arc wire is the "
-             "cheapest dense route, but it can't use the atomizer's powder. That's why the discovery machine is "
-             "the laser powder design."),
-         facts=[F("thirty-six thousand dollars and eleven and a half weeks", README,
+             "The Pareto study's cheapest dense copper walls, at a risk score of point four or less: for any copper "
+             "alloy, pulsed MIG in a booth, about thirty-six thousand dollars and eleven and a half weeks. For pure "
+             "copper, TIG with cold wire in an argon box, about forty and a half thousand. For powder-fed gradients, "
+             "an eight-hundred-watt infrared laser, about sixty-eight thousand dollars and twenty-one point three "
+             "weeks. Arc wire is the cheapest dense route, but it can't use the atomizer's powder, so the discovery "
+             "machine is the laser powder design."),
+         facts=[F("point four or less", FT, "expected density of at least 99 % and risk at most 0.4"),
+                F("thirty-six thousand dollars and eleven and a half weeks", README,
                   "about $36,000 ($15,500–80,500), of which the machine is $23,000 | 11.5 weeks"),
                 F("forty and a half thousand", README, "about $40,500 ($17,500–88,500) | 15.6 weeks"),
                 F("eight-hundred-watt infrared laser", README, "800 W air-cooled IR laser (price an estimate)"),
@@ -225,21 +227,24 @@ SCENES = [
     dict(id="donow", chapter="What to do now", title="Do now, with no regrets", visual="donow",
          narration=(
              "So, this month, with no regrets: ask Facilities for the new circuit and the price of the interlocked "
-             "panel. Run a trial at Mines and Utah with the lab's bronze powder and a bought copper-nickel lot, "
-             "before buying. And run the back-reflection study and the six CAD reconstruction children. Each is a "
-             "drafted ping."),
+             "panel. Run a trial at Mines and Utah with the lab's bronze powder and a bought copper-nickel lot, before "
+             "buying. And run the back-reflection study and the six CAD reconstruction children."),
          facts=[F("the six CAD reconstruction children", README,
                   "do the back-reflection study and the six CAD reconstruction children")],
          sources=[README, PINGS]),
-    dict(id="movers", chapter="What to do now", title="What would move the DED to first", visual="movers",
+    dict(id="movers", chapter="What to do now", title="What would put the DED first, or in parallel",
+         visual="movers",
          narration=(
-             "What would move the DED to first? The ONR Young Investigator proposal being funded. The atomizer "
-             "failing to make usable aluminum powder. First-year throughput being the only goal: the twin gives two "
-             "hundred sixty-six compositions in the first year from the order with the DED first, against a hundred "
-             "eighty-three with the LPBF first. Or the LPBF slipping past fifteen weeks."),
+             "What would move the DED to first? First-year throughput as the only goal: the twin gives two hundred "
+             "sixty-six compositions in the first year from the order with the DED first, against a hundred "
+             "eighty-three with the LPBF first. Or no usable aluminum powder from the atomizer, with no blended feed "
+             "to fall back on. A funded ONR Young Investigator proposal, or the LPBF slipping past its fifteen-week "
+             "top, would argue for starting the DED in parallel instead."),
          facts=[F("two hundred sixty-six", README, "the twin gives 266 compositions in the first year from the order"),
                 F("a hundred eighty-three", README, "against 183 with the LPBF first"),
-                F("slipping past fifteen weeks", README, "slipping past its 15-week top")],
+                F("no blended feed to fall back on", README, "with no blended feed to fall back on"),
+                F("starting the DED in parallel", CMP, "the case for starting the DED in parallel grows"),
+                F("fifteen-week top", README, "slipping past its 15-week top")],
          sources=[README, CMP]),
     # ---- Seven questions ---------------------------------------------------------------------------------------
     dict(id="q1", chapter="Seven questions", title="Q1", visual="qcard",
@@ -253,39 +258,46 @@ SCENES = [
                     "start?"),
          facts=[], sources=[DEC]),
     dict(id="q3", chapter="Seven questions", title="Q3", visual="qcard",
-         q="A new 40\u00a0A circuit, or a panel on the atomizer's transformer? A 1\u00a0kW laser, or 1.5\u00a0kW?",
-         who="For the PIs and Facilities",
-         narration=("Question three. For power, a new forty amp circuit, or a panel on the atomizer's transformer? "
-                    "And a one-kilowatt laser, or one and a half?"),
-         facts=[F("forty amp", README, "a new 208 V 40 A two-pole circuit"),
-                F("one-kilowatt laser, or one and a half", DEC, "**Laser power: 1 kW or 1.5 kW**")],
+         q="The interlocked panel on the atomizer's transformer, with room for a 1.5\u00a0kW laser, or a new "
+           "40\u00a0A circuit?",
+         who="For the PIs",
+         narration=("Question three, for the PIs. For power, the interlocked panel on the atomizer's transformer, "
+                    "with room for a one and a half kilowatt laser, or a new forty amp circuit?"),
+         facts=[F("one and a half kilowatt laser", DEC, "(c') also lets the laser be 1.5 kW"),
+                F("forty amp", README, "a new 208 V 40 A two-pole circuit")],
          sources=[DEC, "custom-ded/design/out/power-budget.md"]),
     dict(id="q4", chapter="Seven questions", title="Q4", visual="qcard",
-         q="Three feeders as designed, or room for five? Which would you buy, and which build?", who="For students",
-         narration=("Question four, for students. Three powder feeders as designed, or room for five? Which would "
-                    "you buy, and which build?"),
-         facts=[F("Three powder feeders as designed", README, "CuDED-1 is designed for three"),
-                F("room for five", DEC, "Leave room for five")],
+         q="Leave room for five powder feeders, as the study suggests, or stay with three?", who="For the PIs",
+         narration=("Question four, for the PIs. Leave room for five powder feeders, as the study suggests, or stay "
+                    "with three?"),
+         facts=[F("room for five", DEC, "Leave room for five"),
+                F("stay with three", README, "CuDED-1 is designed for three")],
          sources=[DEC]),
     dict(id="q5", chapter="Seven questions", title="Q5", visual="qcard",
-         q="What should the Mines and Utah trial measure first?", who="For everyone",
-         narration=("Question five. What should the trial at Mines and Utah measure first: the power for a dense "
-                    "wall, the preheat, or the powder catch?"),
+         q="What should the Mines and Utah trial settle first: laser power, preheat, feeder count or shielding?",
+         who="For everyone",
+         narration=("Question five. What should the trial at Mines and Utah settle first: the laser power, the "
+                    "preheat, the feeder count, or local shielding?"),
          facts=[], sources=[PINGS]),
     dict(id="q6", chapter="Seven questions", title="Q6", visual="qcard",
-         q="Seen back reflection off copper damage a fiber laser or a head? What stopped it?",
+         q="Seen back reflection off copper damage a laser or a head? Would a 3\u20136\u00b0 tilt and a return photodiode "
+           "have stopped it?",
          who="For anyone who has run copper",
-         narration=("Question six, for anyone who has run copper. Have you seen back reflection damage a fiber "
-                    "laser or a head? What stopped it?"),
-         facts=[], sources=["custom-ded/safety/README.md"]),
+         narration=("Question six, for anyone who has run copper. Have you seen back reflection damage a laser or a "
+                    "head? Would a three to six degree tilt and a return photodiode have stopped it?"),
+         facts=[F("three to six degree tilt", README, "the safety study asks for a 3\u20136\u00b0 head tilt and a return photodiode")],
+         sources=["custom-ded/safety/README.md"]),
     dict(id="q7", chapter="Seven questions", title="Q7", visual="qcard",
-         q="Which part of the DED would you want to build and own?", who="For students",
-         narration="Question seven, for students. Which part of the DED would you want to build and own?",
-         facts=[], sources=[PINGS]),
+         q="Which of the six DED subsystems would you take on? Which parts would you buy, and which build?",
+         who="For students",
+         narration=("Question seven, for students. Which of the six DED subsystems would you take on? Which parts "
+                    "would you buy, and which build?"),
+         facts=[F("six DED subsystems", PINGS, "Six sessions are doing this in parallel, one subsystem")],
+         sources=[PINGS, DEC]),
     dict(id="close", chapter="Seven questions", title="Seven questions", visual="close",
          narration=(
-             "That's the study as merged in PR four seventy-one. The designs, models and sources are linked in the "
-             "description. Please answer in a comment that starts with the question's number. Thank you."),
+             "That's the study as merged in PR four seventy-one; its sources are linked in the description. Please "
+             "answer in a comment that starts with the question's number. Thank you."),
          facts=[F("four seventy-one", PINGS, "PR 471")],
          sources=[]),
 ]
@@ -297,7 +309,7 @@ NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine
 # number words that aren't data: question numbers, ordinal order words and pronoun uses, each as a phrase
 NOT_DATA = ["Question one", "Question two", "Question three", "Question four", "Question five", "Question six",
             "Question seven", "goes first", "DED first", "LPBF first", "copper DED second", "the DED second", "DED second",
-            "first sub-size", "first dense", "first year", "First-year", "first layers", "to first", "That one",
+            "first sub-size", "first dense", "the two totals", "settle first", "first year", "First-year", "first layers", "to first", "That one",
             "one reason", "the first walls", "first DED", "measure first", "the question's number", "CuDED-1"]
 
 

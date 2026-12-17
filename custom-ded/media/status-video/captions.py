@@ -3,8 +3,8 @@ from the narration itself, as in the desktop LPBF's $35,000 video (captions.py o
 
 faster-whisper (base.en) gives each passage's word timestamps; the script's words are matched to the heard words
 (difflib), and a cue starts at its first word's time, snapped to the pause before it where there is one. Cues show
-the written text, not the voice's spellings ("DED", not "D E D"), and numbers as numerals ("$75,500", not
-"seventy-five and a half thousand dollars"): SHOW maps each spoken number phrase to its caption form, and `check`
+the written text, not the voice's spellings ("DED", not "D E D"), and numbers as numerals ("$73,500", not
+"seventy-three and a half thousand dollars"): SHOW maps each spoken number phrase to its caption form, and `check`
 confirms both forms carry the same values (narrate.words_to_values against narrate.heard_values), so a caption can't
 show a number the voice didn't say. A mapped phrase is never split across two cues.
 
@@ -37,8 +37,7 @@ NB = "⁠"                       # joins a protected phrase's words while cues a
 SHOW = {
     "PR two ninety-four's": "PR 294's",
     "six point seven working weeks": "6.7 working weeks",
-    "seventy-five and a half thousand dollars": "$75,500",
-    "about twenty-one weeks": "about 21 weeks",
+    "twenty-one to twenty-two weeks": "21–22 weeks",
     "fifteen with two": "15 with two",
     "Thirty-four of its seventy-five": "34 of its 75",
     "fifty-two of its eighty-two": "52 of its 82",
@@ -48,7 +47,7 @@ SHOW = {
     "point three eight cubic meters": "0.38 m³",
     "Class one": "Class 1",
     "three-hundred by three-hundred millimeter": "300 × 300 mm",
-    "four hundred degrees": "400 °C",
+    "four hundred degrees Celsius": "400 °C",
     "two liters a minute": "2 liters a minute",
     "thirteen percent": "13 %",
     "half-kilogram lots": "0.5 kg lots",
@@ -62,20 +61,20 @@ SHOW = {
     "two point one meters tall": "2.1 m tall",
     "two-meter target": "2 m target",
     "six hundred twenty-five kilograms": "625 kg",
-    "nineteen-inch rack": "19-inch rack",
     "one thousand nine hundred ninety-two millimeters": "1,992 mm",
-    "seventy-three and a half thousand": "$73,500",
-    "fifty-four and a half thousand": "$54,500",
+    "seventy-three and a half thousand dollars": "$73,500",
+    "seventy-five and a half thousand all-in": "$75,500 all-in",
     "six to eight thousand dollars": "$6,000–8,000",
-    "one kilowatt of infrared": "1 kW of infrared",
     "point four to point seven kilowatts": "0.4–0.7 kW",
-    "one point five kilowatts cold": "1.5 kW cold",
+    "one point one to one point six": "1.1–1.6 kW",
+    "one kilowatt covers": "1 kW covers",
     "one and a half kilowatts": "1.5 kW",
-    "two kilowatts of infrared": "2 kW of infrared",
+    "two kilowatts cold": "2 kW cold",
     "half a kilowatt of blue": "0.5 kW of blue",
     "seventy to a hundred eighteen meters": "70–118 m",
     "eight hundred ten to nine hundred seventy watts": "810–970 W",
     "three to six degree head tilt": "3–6° head tilt",
+    "three to six degree tilt": "3–6° tilt",
     "ninety-seven to ninety-nine point nine percent": "97–99.9 %",
     "forty hours a week": "40 hours a week",
     "five hundred forty compositions": "540 compositions",
@@ -90,9 +89,10 @@ SHOW = {
     "sixty-eight thousand dollars and twenty-one point three weeks": "$68,000 and 21.3 weeks",
     "two hundred sixty-six compositions": "266 compositions",
     "a hundred eighty-three": "183",
-    "fifteen weeks": "15 weeks",
+    "fifteen-week top": "15-week top",
+    "point four or less": "0.4 or less",
     "forty amp": "40 A",
-    "one-kilowatt laser, or one and a half": "1 kW laser, or 1.5 kW",
+    "one and a half kilowatt laser": "1.5 kW laser",
     "PR four seventy-one": "PR 471",
 }
 
