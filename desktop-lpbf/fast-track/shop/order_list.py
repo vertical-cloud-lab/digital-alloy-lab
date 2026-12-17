@@ -715,7 +715,7 @@ def card_section(rows):
     md.append("| **101 CTB's stock and tooling** (only if TJ opens it on Mon Dec 21) | MK-06a's 304 tube, MK-10a's 6061 "
               "tube, and the tools [break-plan.md](break-plan.md#101-ctb-on-mon-dec-21-if-the-favor-session-happens) "
               "lists | the tubes are under $100 at McMaster | placed Friday: McMaster delivers Mon Dec 21 at the "
-              "earliest, after a 7:30 am start | McMaster's 'Delivers tomorrow': in hand Fri Dec 18 | The session "
+              "earliest, after a 7:30 am start | in hand Fri Dec 18, if each tube's page says 'Delivers tomorrow' (neither was read) | The session "
               "can only happen with the card. Without it, skip the session: it moves no date |")
     for c in card_rows(rows):
         if c["already"]:
