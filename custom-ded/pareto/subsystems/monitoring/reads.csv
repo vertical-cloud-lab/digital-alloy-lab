@@ -50,3 +50,8 @@ utc,url,method,what,result
 2026-12-17 04:27 UTC,https://arxiv.org/pdf/1808.10205,websearch,"search: coaxial cladding head CCD port (results: papers and patents; Donadello et al., coaxial laser triangulation for LMD height, arXiv 1808.10205)",ok (no head listing)
 2026-12-17 04:36 UTC,https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=918,pi-browser,Thorlabs old shortpass family URL,page not found (moved)
 2026-12-17 04:36 UTC,https://www.thorlabs.com/hard-coated-edgepass-filters,pi-browser,"Thorlabs hard-coated edgepass filters: FESH0900 transmits 550-880 nm, rejects 920-1500 nm at OD > 5",ok: $169.26 (FESH0900 spec read)
+2026-12-17 04:41 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=WG91050-E3,pi-browser,"Thorlabs WG91050-E3 germanium window, 25 mm, AR 7-12 um","ok: $725.00, available today"
+2026-12-17 04:41 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=WG11050,pi-browser,"Thorlabs WG11050 N-BK7 window, 25 mm, 5 mm thick","ok: $97.23, available today"
+2026-12-17 04:42 UTC,https://www.cloudraylaser.com/products.json?limit=250&page=1,curl,Cloudray Shopify catalog: WSX fused-silica protective window D25.4 x 4 mm,"ok: $3.00 each (pack of 1), in stock; HC JGS1 25.4 x 4 mm $6.00"
+2026-12-17 04:43 UTC,https://www.laserlands.net/products.json?limit=250,curl,Laserland 405 nm line laser modules,blocked (HTTP 403)
+2026-12-17 04:43 UTC,https://www.adafruit.com/api/products,curl,"Adafruit product 1057, line laser diode, 5 mW 650 nm red",ok: $8.95
