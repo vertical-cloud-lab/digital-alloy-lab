@@ -72,9 +72,10 @@ def main():
     md += [f"| {esc(k)} | {v} | {esc(tools[k])} |" for k, v in ft.most_common()]
     if any(s.get("joint") for s in steps):
         md += ["", "Torques: from FT-1's fastener schedule ([`../../fasteners/`](../../fasteners/README.md), issue 485): "
-               "each step's torque is labeled model (VDI 2230), source (the maker's value) or estimate, with the torque "
-               "tool in `procedure.yaml` (`torque_tool`); the Swagelok fittings are 1-1/4 turns past finger-tight "
-               "(Swagelok's tube fitter's manual) and the KF clamps hand-tight.", ""]
+               "each step's torque is labeled model (VDI 2230), source (the maker's value) or estimate, and ends with "
+               "the torque tool that sets it (TD-1 to TD-4: Wera torque screwdrivers, 0.1 to 6 N·m; TW-1 and TW-2: "
+               "click wrenches, 2.5 to 100 N·m; `fasteners.torque_tool` in `procedure.yaml`); the Swagelok fittings are 1-1/4 "
+               "turns past finger-tight (Swagelok's tube fitter's manual) and the KF clamps hand-tight.", ""]
     else:
         md += ["", "Torques: none of the makers' pages read for this list gives a torque for these joints, so every "
                "fastener is marked \"snug (no torque given: estimate)\"; the Swagelok fittings are 1-1/4 turns past "
@@ -97,6 +98,8 @@ def main():
         for s in [x for x in steps if x["stage"] == s_]:
             f = s.get("fasteners") or {}
             fs = f"{f.get('count', '')} x {f.get('type', '')}; {f.get('torque', '')}" if f else ""
+            if f.get("torque_tool"):
+                fs += f"; {f['torque_tool'].split(':')[0]}"
             sup = "; ".join(re.sub(r"\s*\(.*$", "", x)[:40] for x in s.get("support", [])[:3])
             src = s.get("source", "") or f.get("source", "")
             url = s.get("url", "")
