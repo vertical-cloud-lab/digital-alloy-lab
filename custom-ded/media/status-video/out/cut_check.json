@@ -11,6 +11,110 @@
   "lufs": -16.0,
   "true_peak_dbfs": -1.4
  },
+ "pictures": {
+  "intro": {
+   "slide_diff": 0.93,
+   "nearest_other": 37.61
+  },
+  "answer": {
+   "slide_diff": 1.03,
+   "nearest_other": 17.68
+  },
+  "ready": {
+   "slide_diff": 1.07,
+   "nearest_other": 14.52
+  },
+  "notready": {
+   "slide_diff": 1.34,
+   "nearest_other": 18.99
+  },
+  "clipA": {
+   "slide_diff": 2.81,
+   "nearest_other": 9.75,
+   "clip_diff": 1.36,
+   "clip_diff_3s_later": 9.68
+  },
+  "clipB": {
+   "slide_diff": 2.67,
+   "nearest_other": 8.73,
+   "clip_diff": 1.35,
+   "clip_diff_3s_later": 14.19
+  },
+  "clipC": {
+   "slide_diff": 2.72,
+   "nearest_other": 8.72,
+   "clip_diff": 1.44,
+   "clip_diff_3s_later": 5.91
+  },
+  "cad": {
+   "slide_diff": 1.1,
+   "nearest_other": 36.23
+  },
+  "cost": {
+   "slide_diff": 1.21,
+   "nearest_other": 14.6
+  },
+  "meltpool": {
+   "slide_diff": 1.41,
+   "nearest_other": 34.4
+  },
+  "safety": {
+   "slide_diff": 1.38,
+   "nearest_other": 25.12
+  },
+  "twin": {
+   "slide_diff": 1.3,
+   "nearest_other": 16.6
+  },
+  "feeders": {
+   "slide_diff": 0.79,
+   "nearest_other": 17.13
+  },
+  "pareto": {
+   "slide_diff": 1.68,
+   "nearest_other": 20.38
+  },
+  "donow": {
+   "slide_diff": 1.32,
+   "nearest_other": 15.3
+  },
+  "movers": {
+   "slide_diff": 1.62,
+   "nearest_other": 18.97
+  },
+  "q1": {
+   "slide_diff": 0.77,
+   "nearest_other": 8.58
+  },
+  "q2": {
+   "slide_diff": 0.78,
+   "nearest_other": 8.59
+  },
+  "q3": {
+   "slide_diff": 0.98,
+   "nearest_other": 10.15
+  },
+  "q4": {
+   "slide_diff": 0.81,
+   "nearest_other": 9.22
+  },
+  "q5": {
+   "slide_diff": 0.98,
+   "nearest_other": 10.34
+  },
+  "q6": {
+   "slide_diff": 1.18,
+   "nearest_other": 12.37
+  },
+  "q7": {
+   "slide_diff": 0.98,
+   "nearest_other": 10.34
+  },
+  "close": {
+   "slide_diff": 1.57,
+   "nearest_other": 15.41
+  }
+ },
  "scenes": {
   "intro": {
    "start": 0.0,

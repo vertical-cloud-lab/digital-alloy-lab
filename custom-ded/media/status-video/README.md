@@ -19,7 +19,7 @@ or YouTube Studio.
 
 ## How the numbers are checked
 
-Every number in the video comes from the committed study, and three checks hold it there:
+Every number in the video comes from the committed study, and four checks hold it there:
 
 1. **Against the study** ([`factcheck.py`](factcheck.py)). Each spoken number is a *fact* in
    [`scenes.py`](scenes.py): the words as spoken, the study file, and the exact text in that file. Each number a
@@ -28,10 +28,14 @@ Every number in the video comes from the committed study, and three checks hold 
    speaks a number that no fact covers. Result: [`out/factcheck.json`](out/factcheck.json).
 2. **Against the voice** ([`narrate.py`](narrate.py) `check`). faster-whisper transcribes each passage back. Two
    scores come back: the word match after both sides are put in one form, and every number in the passage as a value
-   (so "$75,500" and "seventy-five and a half thousand dollars" agree), with any number the voice swallowed or said
+   (so "$73,500" and "seventy-three and a half thousand dollars" agree), with any number the voice swallowed or said
    wrong. Result: [`out/narration_check.json`](out/narration_check.json).
-3. **Against the captions** ([`captions.py`](captions.py) `check`). Captions show numerals ("$75,500"); each
+3. **Against the captions** ([`captions.py`](captions.py) `check`). Captions show numerals ("$73,500"); each
    numeral form is checked to carry the same values as the words the voice speaks.
+4. **In the finished cut** ([`verify_cut.py`](verify_cut.py)). Whisper hears the uploaded MP4 once, start to end:
+   every scene's numbers are heard inside that scene (109 of 109), and every caption's numbers while that
+   caption is up (68 of 68). Frames from each scene match its own slide, and the clip scenes show the right
+   seconds of the animation. Result: [`out/cut_check.json`](out/cut_check.json).
 
 The committed figures shown whole (the melt-pool summary, the campaign twin, the Pareto fronts) carry their own
 numbers, as committed.
@@ -50,7 +54,7 @@ numbers, as committed.
 | [`captions.py`](captions.py) | writes `captions.en.srt`, timed by Whisper's word times and the narration's pauses |
 | [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
 | [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
-| [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness, and a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up |
+| [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
 | [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
 | `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload) |

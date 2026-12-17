@@ -10,7 +10,10 @@ and checks what the cut and the captions could still get wrong:
 3. every number a scene speaks is heard inside that scene's time in the cut, so each passage sits in its scene,
    whole;
 4. every number a caption shows is heard while that caption is up (0.5 s of slack each side), and most of the
-   caption's words are heard then too, so the captions are in sync with the voice.
+   caption's words are heard then too, so the captions are in sync with the voice;
+5. every scene shows its own picture: frames at 10, 50 and 90 % of each scene match that scene's slide (outside the
+   animation's box, for the clip scenes) far better than any other slide, and inside the box the animation is at the
+   right moment of the source file (frames at 20, 50 and 80 % of each clip against the source at that time).
 """
 from __future__ import annotations
 
@@ -24,7 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import scenes as S  # noqa: E402
-from compose import SCR, measure  # noqa: E402
+from compose import ANIM, CLIP_BOX, SCR, measure  # noqa: E402
 from narrate import heard_values, spoken, words_to_values  # noqa: E402
 
 OUT = HERE / "out"
@@ -60,6 +63,53 @@ def hear(path: Path):
     return [(w.start, w.end, w.word) for s in segs for w in s.words]
 
 
+def gray(path: Path, t: float, size, crop=None):
+    """One frame of a video at t seconds, gray, as floats; crop is (x, y, w, h) in the source's pixels."""
+    import numpy as np
+    vf = (f"crop={crop[2]}:{crop[3]}:{crop[0]}:{crop[1]}," if crop else "") + f"scale={size[0]}:{size[1]}"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(path), "-frames:v", "1", "-vf", vf,
+                          "-f", "rawvideo", "-pix_fmt", "gray", "pipe:"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(size[1], size[0]).astype(float)
+
+
+def pictures(tl, fails):
+    """Check 5: each scene shows its own slide, and each clip the right moment of the animation."""
+    import numpy as np
+    from PIL import Image
+    size = (480, 270)                                     # a quarter of 1080p is plenty to tell slides apart
+    slides = {r["id"]: np.asarray(Image.open(r["slide"]).convert("L").resize(size, Image.BILINEAR), float)
+              for r in tl}
+    x, y, w, h = CLIP_BOX
+    box = np.ones(size[::-1], bool)
+    box[y // 4 - 1:(y + h) // 4 + 1, x // 4 - 1:(x + w) // 4 + 1] = False
+    rows = {}
+    for r in tl:
+        mask = box if r.get("clip") else np.ones(size[::-1], bool)
+        own, other = [], []
+        for frac in (0.1, 0.5, 0.9):
+            f = gray(MP4, r["start"] + r["seconds"] * frac, size)
+            d = {k: float(np.abs(f - v)[mask].mean()) for k, v in slides.items()}
+            own.append(d[r["id"]])
+            other.append(min(v for k, v in d.items() if k != r["id"]))
+        row = dict(slide_diff=round(max(own), 2), nearest_other=round(min(other), 2))
+        if max(own) > 4 or min(other) - max(own) < 4:
+            fails.append(f"scene {r['id']}: its frames don't clearly show its slide ({row})")
+        if r.get("clip"):
+            a, b = r["clip"]
+            csize = (w // 4, h // 4)
+            diffs, shifted = [], []
+            for frac in (0.2, 0.5, 0.8):
+                dt = (b - a) * frac
+                f = gray(MP4, r["start"] + dt, csize, crop=CLIP_BOX)
+                diffs.append(float(np.abs(f - gray(ANIM, a + dt, csize)).mean()))
+                shifted.append(float(np.abs(f - gray(ANIM, a + dt + 3.0, csize)).mean()))
+            row.update(clip_diff=round(max(diffs), 2), clip_diff_3s_later=round(min(shifted), 2))
+            if max(diffs) > 8:
+                fails.append(f"scene {r['id']}: the animation in its box isn't {a}-{b} s of the source ({row})")
+        rows[r["id"]] = row
+    return rows
+
+
 def heard_in(words, a, b):
     """The heard text of the words that overlap [a, b]."""
     return "".join(w for s, e, w in words if e > a and s < b).strip()
@@ -83,8 +133,10 @@ def main():
     if abs(lufs + 16) > 0.5 or tp > -1.0:
         fails.append(f"loudness {lufs} LUFS, true peak {tp} dBFS")
 
+    tl_rows = json.loads((OUT / "timeline.json").read_text())["scenes"]
+    pics = pictures(tl_rows, fails)
     words = hear(MP4)
-    tl = {s["id"]: s for s in json.loads((OUT / "timeline.json").read_text())["scenes"]}
+    tl = {s["id"]: s for s in tl_rows}
     scenes = {}
     for s in S.SCENES:
         r = tl[s["id"]]
@@ -114,7 +166,7 @@ def main():
         fails.append(f"captions {low}: fewer than half their words heard while up")
 
     covers = sorted(r["words_heard"] for r in rows)
-    res = dict(file=filecheck, loudness=dict(lufs=lufs, true_peak_dbfs=tp),
+    res = dict(file=filecheck, loudness=dict(lufs=lufs, true_peak_dbfs=tp), pictures=pics,
                scenes=scenes, captions=dict(cues=len(cues), words_heard_median=covers[len(covers) // 2],
                                             words_heard_min=covers[0], rows=rows),
                words_heard_total=len(words), fails=fails, ok=not fails)
@@ -128,6 +180,11 @@ def main():
     print(f"scene numbers heard in place: {n_num - n_miss}/{n_num}; captions with numbers heard while up: "
           f"{n_cap}/{n_capnum}; caption words heard while up: median {res['captions']['words_heard_median']}, "
           f"min {res['captions']['words_heard_min']}")
+    worst = max(v["slide_diff"] for v in pics.values())
+    gap = min(v["nearest_other"] - v["slide_diff"] for v in pics.values())
+    clips = [v["clip_diff"] for v in pics.values() if "clip_diff" in v]
+    print(f"pictures: every scene's frames match its slide (worst mean difference {worst:.1f} of 255, the nearest "
+          f"other slide at least {gap:.1f} further); clips match the source at their times (worst {max(clips):.1f})")
     for f in fails:
         print("FAIL", f)
     print("ok" if not fails else f"{len(fails)} failures")
