@@ -74,7 +74,7 @@ part = Part(
     role='Water head of the chiller in the refrigeration unit that dries the plant\'s compressed air at Daya Bay; reported as the first engineering use of metal AM in China\'s nuclear power sector [S1]',
     method='The only source (S1, from CGN) names the part, the EAM235 alloy (C, Si, Mn, Cr, Ni, Mo, Cu) and the arc-based "electric melting" AM process. The cover is drawn as a typical two-pass water head in the researcher\'s estimated 500 mm envelope with a 12 mm wall: a bolted flange ring, a cylindrical water box with a flat end, a pass-partition rib across it and two DN100 nozzles, one on each side of the rib. The section plane is set just off the rib so the box interior shows.',
     section_suggestion='a full-size 108 x 47 x 11 mm piece of the flange-to-box corner (12 mm wall and 25 mm flange), on the T3 plate',
-    print_note='A ~500 mm, ~270 mm deep head is far beyond FT-1 (and was made by wire-arc DED, not LPBF). For a material comparison, print a full-size block of the flange-to-wall corner on T3.',
+    print_note='A ~500 mm, ~240 mm deep head is far beyond FT-1 (and was made by wire-arc DED, not LPBF). For a material comparison, print a full-size block of the flange-to-wall corner on T3.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

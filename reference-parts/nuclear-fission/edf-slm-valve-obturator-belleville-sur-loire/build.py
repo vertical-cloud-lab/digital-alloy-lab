@@ -68,7 +68,7 @@ part = Part(
     view=(1, -1, 0.8),
     role='Closure element of an auxiliary-circuit valve, printed to replace a rusted original at Belleville-sur-Loire [S1]',
     method='EDF\'s interview (S1) reports the replacement but gives no geometry; EDF R&D says its fleet AM work targets valve spare parts (S2). The obturator is drawn as a typical globe-valve plug of the researcher\'s estimated 60 mm diameter: a revolved profile with a 45 deg conical seating face, a 22 mm body and a 30 mm stem boss with a tapped stem bore and a cross pin hole. Treat every number as a placeholder for the class of part.',
-    section_suggestion='the whole plug at about 0.55x on D40, or a full-size 11 mm slice through the seat cone and stem bore (60 x 37 mm) on T3',
+    section_suggestion='the whole plug at about 0.4x on D40, or a full-size 11 mm slice through the seat cone and stem bore (60 x 37 mm) on T3',
     print_note='A 60 mm plug is just too wide for the D40 plate and too tall for T3 at full size; the seat cone and stem bore can be printed as a full-size axial slice on T3, which is the useful check (seat-face surface and the tapped bore).',
 )
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+ "slug": "ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole part at full size, laid on its side: thin-walled 316L housing and end caps; compare wall thickness and bore roundness with the drawing values in part.yaml",
+ "extent_mm": [
+  64.0,
+  11.0,
+  11.0
+ ],
+ "volume_mm3": 1891.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.16 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.)",
+  "smallest channel/hole 0.5 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

@@ -23,6 +23,42 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
+    "ornl-lpbf-316h-hfir-rabbit-irradiation-capsule": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole part at full size, laid on its side: the 11 mm thin-walled 316H housing (the top of the "
+         "horizontal bore is an unsupported overhang) and the perforated end cap, which also lets the powder out"),
+    ],
+    "ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule": [
+        ("whole-part", "whole", {}, 1.0,
+         "the whole part at full size, laid on its side: thin-walled 316L housing and end caps; compare wall "
+         "thickness and bore roundness with the drawing values in part.yaml"),
+    ],
+    "westinghouse-am-bottom-nozzle-ambn-farley": [
+        ("filter-strip-8x3-cells", "box", dict(x0=-56.69, x1=44.09, y0=-18.9, y1=18.9, z0=59.0, z1=70.0), 1.0,
+         "an 8 x 3-cell strip of the top filter at full size, its top 11 mm: the 12.6 mm cell walls, the 1 mm "
+         "debris-mesh struts spanning the open cells 4 mm below the top face (horizontal bridges), and the "
+         "instrument-tube boss with two guide-thimble bosses and their screw holes"),
+    ],
+    "siemens-am-fire-pump-impeller-krsko": [
+        ("whole-part-0.36x", "whole", {}, 0.36,
+         "the whole closed impeller at 0.36x (39 mm across, 11 mm tall): six log-spiral blades between the back "
+         "and front shrouds, with closed passages that must be cleared of powder through the eye and the rim"),
+    ],
+    "ornl-lpbf-316h-inl-atr-molten-salt-corrosion-liner-capsule": [
+        ("axial-slab-108mm", "box", dict(x0=4.5, x1=112.5, y0=-10.8, y1=10.8, z0=-5.5, z1=5.5), 1.0,
+         "an 11 mm slab through the axis of the capsule at full size, 108 of its 117 mm: the cut opens the "
+         "internal cavities, so it shows how the liner and housing walls build lying down"),
+    ],
+    "epri-westinghouse-lpbf-316l-ring-flange-end-connection-asme-data-package": [
+        ("flange-face-coupon", "box", dict(x0=40.0, x1=108.0, y0=8.0, y1=55.0, z0=0.0, z1=11.0), 1.0,
+         "the gasket face of the ring flange at full size, 11 mm deep: part of the octagonal ring-joint groove and "
+         "one 25.4 mm bolt hole, the features a Section III data package measures after machining"),
+    ],
+    "westinghouse-am-thimble-plugging-device-byron-1": [
+        ("rodlet-tip-15mm", "box", dict(x0=-44.8, x1=-30.8, y0=68.6, y1=82.6, z0=-180.0, z1=-165.0), 1.0,
+         "the last 15 mm of one printed 316L rodlet at full size: the reduced tip and conical point (print it "
+         "point-up)"),
+    ],
 }
 
 

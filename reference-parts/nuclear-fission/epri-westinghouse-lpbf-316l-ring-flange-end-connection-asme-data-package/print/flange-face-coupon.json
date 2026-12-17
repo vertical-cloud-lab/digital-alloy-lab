@@ -1,0 +1,30 @@
+{
+ "slug": "epri-westinghouse-lpbf-316l-ring-flange-end-connection-asme-data-package",
+ "piece": "flange-face-coupon",
+ "scale": 1.0,
+ "tests": "the gasket face of the ring flange at full size, 11 mm deep: part of the octagonal ring-joint groove and one 25.4 mm bolt hole, the features a Section III data package measures after machining",
+ "extent_mm": [
+  67.7,
+  47.0,
+  11.0
+ ],
+ "volume_mm3": 25333.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 40.0,
+  "x1": 108.0,
+  "y0": 8.0,
+  "y1": 55.0,
+  "z0": 0.0,
+  "z1": 11.0
+ }
+}

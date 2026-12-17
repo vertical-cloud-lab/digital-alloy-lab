@@ -1,0 +1,203 @@
+slug: sulzer-hybrid-lmd-closed-pump-impeller-nuclear
+part: Closed pump impeller made by hybrid laser metal deposition and 5-axis milling, for a nuclear application
+catalog_id: sulzer-hybrid-lmd-closed-pump-impeller-nuclear
+generated_utc: '2026-12-17T22:13:56Z'
+fidelity:
+  grade: D
+  reason: Sulzer states only that it made a pump impeller for a nuclear application by its hybrid route and shows
+    a photo without scale (S1); the route is described in S2 and the machine envelope in S3. The model is a typical
+    closed impeller sized to the researcher's 350 mm estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'hybrid DED: laser metal deposition on a machined wrought core, alternating with 5-axis milling'
+material: metal (alloy not stated; 316L density used)
+sources:
+  S1:
+    title: Transforming industry with additive manufacturing
+    org: Sulzer Ltd
+    date: n.d. (page accessed 2026-12-17)
+    url: https://www.sulzer.com/en/shared/stories/transforming-industry-with-additive-manufacturing
+    license: copyrighted, cited only
+    used_for: statement that Sulzer has deployed AM to create a pump impeller for the nuclear industry; photo captioned
+      'Complex impeller geometry created using Sulzer's hybrid manufacturing process for nuclear application'; hybrid
+      = LMD combined with machining
+  S2:
+    title: The next generation of impeller manufacturing (Annual Report 2017)
+    org: Sulzer Ltd
+    date: '2017'
+    url: https://report.sulzer.com/ar17/en/the-next-generation-of-impeller-manufacturing
+    license: copyrighted, cited only
+    used_for: 'hybrid closed-impeller route: wrought billet, impeller core machined to final geometry, rest built
+      up radially by LMD and milled; figure of the three stages; LMD deposition rate 5-15x SLM; casting route 25-35
+      days'
+  S3:
+    title: 'Customer story: Sulzer Management Ltd (LASERTEC 65 DED hybrid)'
+    org: DMG MORI
+    date: '2022-01-24'
+    url: https://en.dmgmori.com/news-and-media/customer-stories/sulzer-management-ltd
+    license: copyrighted, cited only
+    used_for: 'machine used for Sulzer''s hybrid impellers: LASERTEC 65 DED hybrid, travels 735 x 650 x 560 mm;
+      build rate about 1 kg/h depending on material; lead time cut from at least 25 weeks to under one week; channels
+      wrapping up to 360 degrees'
+dimensions:
+  impeller_outer_diameter:
+    value: 350
+    unit: mm
+    source: 'est.: typical mid-size process/plant pump impeller; must fit within the 650 mm Y travel of the LASERTEC
+      65 DED hybrid (S3)'
+    uncertainty: +-150
+    note: impeller outer diameter
+  maximum_diameter_that_fits_the_machine:
+    value: 650
+    unit: mm
+    source: S3 (travels 735 x 650 x 560 mm, stated; upper bound)
+    uncertainty: upper bound
+    note: maximum diameter that fits the machine
+  blade_count:
+    value: 6
+    unit: count
+    source: 'est.: common closed centrifugal impeller blade count (5-7)'
+    uncertainty: +-1
+    note: blade count
+  eye_d:
+    value: 147.0
+    unit: mm
+    source: 'est.: eye ~0.42 x D2, typical of a closed single-suction impeller'
+    uncertainty: +-40
+    note: eye (inlet) diameter
+  b2:
+    value: 18.0
+    unit: mm
+    source: 'est.: outlet width ~0.05 x D2'
+    uncertainty: +-8
+    note: outlet width
+  b1:
+    value: 30.0
+    unit: mm
+    source: 'est.: inlet width ~1.7 x b2'
+    uncertainty: +-10
+    note: blade height at the inlet
+  shroud_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: typical shroud thickness at this size'
+    uncertainty: +-3
+    note: back and front shroud thickness
+  blade_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: typical blade thickness at this size'
+    uncertainty: +-2
+    note: blade thickness
+  beta1:
+    value: 15.0
+    unit: deg
+    source: 'est.: low blade angles give the long-wrap channels Sulzer cites for hybrid impellers (S3)'
+    uncertainty: +-5
+    note: blade inlet angle
+  beta2:
+    value: 20.0
+    unit: deg
+    source: 'est.: typical outlet blade angle'
+    uncertainty: +-5
+    note: blade outlet angle
+  hub_d:
+    value: 80.0
+    unit: mm
+    source: 'est.: hub boss around a 50 mm bore'
+    uncertainty: +-15
+    note: hub boss diameter
+  hub_len:
+    value: 25.0
+    unit: mm
+    source: 'est.: hub boss length behind the back shroud'
+    uncertainty: +-10
+    note: hub boss length
+  bore_d:
+    value: 50.0
+    unit: mm
+    source: 'est.: typical shaft of a ~350 mm impeller'
+    uncertainty: +-12
+    note: shaft bore
+  neck_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: eye neck (wear-ring land) height'
+    uncertainty: +-8
+    note: eye neck height above the front shroud
+  neck_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: eye neck wall'
+    uncertainty: +-3
+    note: eye neck wall thickness
+  keyway_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: DIN 6885 key for a 44-50 mm shaft'
+    uncertainty: +-3
+    note: keyway width
+  keyway_d:
+    value: 3.8
+    unit: mm
+    source: 'est.: DIN 6885 hub keyway depth for a 14 x 9 key'
+    uncertainty: +-0.5
+    note: keyway depth into the hub
+plausible_features:
+- 'the whole geometry: a 350 mm closed impeller with six long-wrap backward-curved blades (2D-curved here), coned
+  front shroud, eye neck and keyed hub'
+pins_down:
+- a closed pump impeller for a nuclear application made by Sulzer's hybrid route (S1)
+- 'hybrid route: wrought core machined to final shape, outer blades and front shroud built up radially by LMD and
+  milled (S2)'
+- made on a LASERTEC 65 DED hybrid (travels 735 x 650 x 560 mm), so under ~650 mm across (S3)
+still_guessed:
+- size (350 mm +-150), blade count and shape
+- alloy
+- pump, plant and installation
+model:
+  bbox_mm:
+  - 350.0
+  - 349.891
+  - 91.0
+  volume_mm3: 1643287.2
+  valid_solid: true
+  mass_g_in_original_material: 13064.1
+  mass_g_in_AlSi10Mg: 4387.6
+  stl_triangles: 4950
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1209
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 350.0
+      - 349.89
+      height_mm: 91.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1023
+      up_axis: z
+      footprint_dia_mm: 350.0
+      height_mm: 91.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0594
+      up_axis: z
+      footprint_dia_mm: 350.0
+      height_mm: 91.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1209
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.121x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: sulzer-hybrid-lmd-closed-pump-impeller-nuclear.step
+  stl: sulzer-hybrid-lmd-closed-pump-impeller-nuclear.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice of the back shroud with blade roots, as a ~100 x 47 mm rim sector, on
+  the T3 plate

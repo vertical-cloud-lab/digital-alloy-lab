@@ -1,0 +1,199 @@
+slug: rusat-prometey-dmd-vver-toi-core-baffle-fragment
+part: Core baffle (vygorodka) of the reactor internals, 1 m high fragment made by laser DMD
+catalog_id: rusat-prometey-dmd-vver-toi-core-baffle-fragment
+generated_utc: '2026-12-17T22:16:08Z'
+fidelity:
+  grade: D
+  reason: 'The fragment''s 1 m height and the printer''s 2.2 m x 1 m envelope are stated (S1) and the alloy class
+    is known (S2), but no drawing or photo of the fragment is published. The model is a 60 deg sector of a VVER-type
+    baffle: a thick ring whose inner contour follows the outer assemblies of a 163-assembly hexagonal core (VVER-1000
+    lattice, est. for VVER-TOI), with vertical cooling channels.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser DED (direct metal deposition, powder)
+material: 08Kh18N10T-type 18Cr-10Ni-Ti stainless steel (7.90 g/cm3 used)
+sources:
+  S1:
+    title: New 3D printer will benefit nuclear industry, says Rosatom
+    org: World Nuclear News
+    date: '2023-05-23'
+    url: https://world-nuclear-news.org/articles/3d-printer-can-print-large-sized-parts-of-reactors
+    license: copyrighted, cited only
+    used_for: RusAT DMD printer, 2.2 m x 1 m envelope, 8 t, two robots, 1 m high baffle fragment; photo (RusAT)
+  S2:
+    title: Creating an element of the reactor vessel internals of the VVER by directed metal deposition (DMD) methods
+    org: 'NRC Kurchatov Institute - CRISM Prometey, Materials Today: Proceedings 38, 1946-1951'
+    date: '2020-10-31'
+    url: https://doi.org/10.1016/j.matpr.2020.09.090
+    license: copyrighted, cited only
+    used_for: VVER-TOI baffle chosen for direct laser growth; 18Cr-10Ni-Ti powder; properties studied (abstract)
+  S3:
+    title: V Rosatome vpervye na 3D-printere napechatana detal' dlya yadernogo ob'ekta (press release, Russian)
+    org: Rosatom Fuel Division (TVEL), via Atommedia
+    date: '2024-11-06'
+    url: https://atommedia.online/wp-content/uploads/2024/11/koleso-6-11-10.00.docx
+    license: copyrighted, cited only
+    used_for: VVER-TOI internals baffle among 10 reference parts of different safety classes
+  S4:
+    title: Rosatom 3D-prints first part for use in a nuclear facility
+    org: World Nuclear News
+    date: '2024-11-06'
+    url: https://world-nuclear-news.org/articles/rosatom-3d-prints-first-part-for-use-in-a-nuclear-facility
+    license: copyrighted, cited only
+    used_for: reference parts list (anti-debris filter, VVER-TOI baffle)
+  S5:
+    title: Modelling of residual stresses, radiation swelling and stressed state of in-service WWER-1000 reactor
+      baffle
+    org: E.O. Paton Electric Welding Institute (NASU), The Paton Welding Journal 2016 No. 4
+    date: '2016'
+    url: https://doi.org/10.15407/tpwj2016.04.03
+    license: copyrighted, cited only
+    used_for: Fig. 1 drawing of the WWER-1000 (V-338) baffle central ring section with weld locations; rings welded
+      from forged segments by electroslag welding; metal thickness at the welds 76-79 mm; weld length 814 mm
+dimensions:
+  fragment_height:
+    value: 1000
+    unit: mm
+    source: S1 (stated 1-metre-high)
+    uncertainty: +-50
+    note: fragment height
+  max_fragment_envelope_diameter:
+    value: 2200
+    unit: mm
+    source: S1 (printer limit, stated)
+    uncertainty: upper bound
+    note: max fragment envelope diameter
+  baffle_outer_diameter:
+    value: 3450
+    unit: mm
+    source: 'est.: fits inside a VVER-1000/1200 core barrel of ~3.5 m inner diameter'
+    uncertainty: +-150
+    note: baffle outer diameter (full ring)
+  cooling_channel_diameter:
+    value: 20
+    unit: mm
+    source: 'est.: vertical coolant channels through the baffle wall'
+    uncertainty: +-10
+    note: cooling channel diameter
+  ring_wall_thickness_at_segment_welds:
+    value: 77.5
+    unit: mm
+    source: S5 (stated 76-79 mm; conventional WWER-1000 baffle, VVER-TOI assumed similar)
+    uncertainty: +-1.5
+    note: ring wall thickness at segment welds (WWER-1000 V-338 baffle)
+  ring_height:
+    value: 814
+    unit: mm
+    source: S5 (stated weld length 814 mm, read as the ring height, est. meaning)
+    uncertainty: +-20
+    note: ring height (weld length of a segment joint, WWER-1000)
+  baffle_radial_wall_thickness_away_from_w:
+    value: 200
+    unit: mm
+    source: 'est.: stepped inner contour; thickest at the polygon corners'
+    uncertainty: +-80
+    note: baffle radial wall thickness away from welds (max)
+  fa_pitch:
+    value: 236.0
+    unit: mm
+    source: 'researcher shape notes: VVER-1000-type core lattice pitch 236 mm (est. for VVER-TOI)'
+    uncertainty: +-2
+    note: fuel assembly lattice pitch
+  fa_flats:
+    value: 234.0
+    unit: mm
+    source: 'est.: VVER-1000 fuel assembly width across flats (recalled)'
+    uncertainty: +-2
+    note: fuel assembly width across flats
+  fa_gap:
+    value: 2.0
+    unit: mm
+    source: 'est.: radial clearance between the outer assemblies and the baffle'
+    uncertainty: +-1.5
+    note: assembly-to-baffle gap
+  core_rings:
+    value: 7
+    unit: count
+    source: 'est.: 163-assembly VVER core = hexagonal rings 0-7 less the six ring-7 corners'
+    uncertainty: exact for VVER-1000/1200
+    note: hexagonal rings of assemblies
+  sector_angle:
+    value: 60.0
+    unit: deg
+    source: 'est.: one 60 deg sector (the core''s hexagonal symmetry), chord 1.73 m, inside the printer''s 2.2 m
+      envelope (S1)'
+    uncertainty: +-20
+    note: fragment sector angle
+  channel_ligament:
+    value: 10.0
+    unit: mm
+    source: 'est.: minimum metal between a cooling channel and any surface'
+    uncertainty: +-5
+    note: cooling-channel ligament
+  channel_spacing:
+    value: 1.5
+    unit: deg
+    source: 'est.: angular pitch of candidate channel positions on each row'
+    uncertainty: +-0.5
+    note: cooling-channel angular pitch
+plausible_features:
+- 60 deg sector centered on a corner of the core outline
+- 3.45 m outer diameter
+- cooling channels (20 mm) placed wherever a 10 mm ligament fits, on rows 40 mm apart in radius
+- VVER-1000 lattice (pitch 236 mm, 234 mm across flats) used for VVER-TOI
+pins_down:
+- 1 m high fragment of a reactor-internals baffle printed by DMD (S1); VVER-TOI baffle chosen for direct laser growth
+  (S2)
+- 18Cr-10Ni-Ti austenitic stainless powder (S2)
+- printer envelope 2.2 m diameter x 1 m height (S1)
+- 'conventional WWER-1000 baffle: rings of forged segments, 76-79 mm thick at the welds, 814 mm long welds (S5)'
+still_guessed:
+- which part of the ring was printed and its angular extent
+- outer diameter and inner contour of the VVER-TOI baffle
+- cooling-channel layout
+model:
+  bbox_mm:
+  - 424.046
+  - 1725.0
+  - 1000.0
+  volume_mm3: 211070591.0
+  valid_solid: true
+  mass_g_in_original_material: 1667457.7
+  mass_g_in_AlSi10Mg: 563558.5
+  stl_triangles: 28268
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0259
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1725.0
+      - 1000.0
+      height_mm: 424.05
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.018
+      up_axis: x
+      footprint_dia_mm: 1993.9
+      height_mm: 424.05
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0121
+      up_axis: z
+      footprint_dia_mm: 1725.0
+      height_mm: 1000.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0259
+  fine_features:
+  - 'smallest channel/hole 0.518 mm at 0.0259 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0259x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: rusat-prometey-dmd-vver-toi-core-baffle-fragment.step
+  stl: rusat-prometey-dmd-vver-toi-core-baffle-fragment.stl
+  render: render.png
+section_suggestion: a full-size 108 x 47 x 11 mm slice across the thinnest wall with a cooling channel, on the T3
+  plate
