@@ -30,7 +30,7 @@ import scenes as S  # noqa: E402
 
 OUT = HERE / "out"
 SCR = Path(os.environ.get("CUV_SCRATCH", "/tmp/cuv")) / "narr"
-VOICE, SPEED, SR = "af_heart", 1.08, 24000
+VOICE, SPEED, SR = "af_heart", 1.09, 24000
 KOKORO = ("/tmp/kokoro/kokoro-v1.0.onnx", "/tmp/kokoro/voices-v1.0.bin")
 PEAK, RMS_TARGET = 0.89, 0.075
 

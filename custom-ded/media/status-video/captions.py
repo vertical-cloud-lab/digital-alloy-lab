@@ -31,6 +31,7 @@ from narrate import heard_values, spoken, words_to_values  # noqa: E402
 
 OUT = HERE / "out"
 MAXLINE, MAXCUE = 42, 84            # two lines of at most 42 characters
+MINCUE = 0.8                        # s; a shorter cue is merged into the next one in its scene
 NB = "⁠"                       # joins a protected phrase's words while cues are cut
 
 # spoken number phrase -> caption form (longest match first)
@@ -60,8 +61,9 @@ SHOW = {
     "eighty-two machine parts": "82 machine parts",
     "two point one meters tall": "2.1 m tall",
     "two-meter target": "2 m target",
-    "six hundred twenty-five kilograms": "625 kg",
     "one thousand nine hundred ninety-two millimeters": "1,992 mm",
+    "sixty-seven millimeters": "67 mm",
+    "two-hundred-millimeter bend": "200 mm bend",
     "seventy-three and a half thousand dollars": "$73,500",
     "seventy-five and a half thousand all-in": "$75,500 all-in",
     "six to eight thousand dollars": "$6,000–8,000",
@@ -72,7 +74,7 @@ SHOW = {
     "two kilowatts cold": "2 kW cold",
     "half a kilowatt of blue": "0.5 kW of blue",
     "seventy to a hundred eighteen meters": "70–118 m",
-    "eight hundred ten to nine hundred seventy watts": "810–970 W",
+    "eight hundred and ten to nine hundred and seventy watts": "810–970 W",
     "three to six degree head tilt": "3–6° head tilt",
     "three to six degree tilt": "3–6° tilt",
     "ninety-seven to ninety-nine point nine percent": "97–99.9 %",
@@ -92,7 +94,6 @@ SHOW = {
     "fifteen-week top": "15-week top",
     "point four or less": "0.4 or less",
     "forty amp": "40 A",
-    "one and a half kilowatt laser": "1.5 kW laser",
     "PR four seventy-one": "PR 471",
 }
 
@@ -266,13 +267,19 @@ def main():
                 a = min(near, key=lambda o: abs(o - a)) - 0.05
             snapped.append((a, b))
         spans = snapped
+        mine = []
         for i, (c, (a, b)) in enumerate(zip(parts, spans)):
             nxt = spans[i + 1][0] if i + 1 < len(spans) else (t_end - t0)
             b = max(b + 0.4, a + 1.0)                          # linger a little,
             if nxt - b < 1.0:                                  # bridge a short gap to the next cue,
                 b = nxt - 0.05
             b = min(b, nxt - 0.05)                             # and never run into it
-            cues.append((t0 + a, t0 + b, wrap(shown(c))))
+            if mine and mine[-1][1] - mine[-1][0] < MINCUE and wrap(shown(mine[-1][2] + " " + c)):
+                pa, _, pc = mine.pop()                         # a cue too short to read joins the next one
+                mine.append((pa, t0 + b, pc + " " + c))
+            else:
+                mine.append((t0 + a, t0 + b, c))
+        cues += [(a, b, wrap(shown(c))) for a, b, c in mine]
         print(f"  {s['id']:10} {len(parts):2d} cues, {len(words):3d} words heard", flush=True)
     for (a0, b0, _), (a1, _, _) in zip(cues, cues[1:]):
         assert b0 <= a1 + 1e-6 and a0 < b0, (a0, b0, a1)

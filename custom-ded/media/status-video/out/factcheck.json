@@ -10,6 +10,14 @@
    "note": "found"
   },
   {
+   "where": "answer",
+   "say": "when the LPBF prints its first bars or the ONR proposal is funded, whichever comes first",
+   "src": "custom-ded/compare/README.md",
+   "quote": "when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "ready",
    "say": "two ninety-four",
    "src": "custom-ded/README.md",
@@ -118,6 +126,14 @@
    "say": "four hundred degrees Celsius",
    "src": "custom-ded/README.md",
    "quote": "| Substrate | 400 °C heater |",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "clipB",
+   "say": "neither confirmed yet",
+   "src": "custom-ded/README.md",
+   "quote": "if the supply is near 7 °C with 2–4 L/min to spare (both unconfirmed)",
    "ok": true,
    "note": "found"
   },
@@ -251,9 +267,17 @@
   },
   {
    "where": "cad",
-   "say": "six hundred twenty-five kilograms",
-   "src": "custom-ded/README.md",
-   "quote": "weighs about 625 kg (estimate)",
+   "say": "sixty-seven millimeters",
+   "src": "custom-ded/cad/README.md",
+   "quote": "leaves only a 67 mm fiber bend",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "cad",
+   "say": "by estimate",
+   "src": "custom-ded/cad/README.md",
+   "quote": "rear water, power and signal connectors (estimate)",
    "ok": true,
    "note": "found"
   },
@@ -267,7 +291,7 @@
   },
   {
    "where": "cad",
-   "say": "also with no clashes",
+   "say": "two-hundred-millimeter bend and no clashes",
    "src": "custom-ded/README.md",
    "quote": "It has 0 clashes and a 200 mm fiber bend",
    "ok": true,
@@ -346,6 +370,14 @@
    "note": "found"
   },
   {
+   "where": "meltpool",
+   "say": "Published infrared walls used less power",
+   "src": "custom-ded/README.md",
+   "quote": "Published IR walls ran at about 44–76 % of the model's liquid-pool power, so the IR numbers are conservative",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "safety",
    "say": "seventy to a hundred eighteen meters",
    "src": "custom-ded/README.md",
@@ -363,7 +395,7 @@
   },
   {
    "where": "safety",
-   "say": "eight hundred ten to nine hundred seventy watts",
+   "say": "eight hundred and ten to nine hundred and seventy watts",
    "src": "custom-ded/README.md",
    "quote": "can return 810–970 W toward the fiber",
    "ok": true,
@@ -522,6 +554,22 @@
    "note": "found"
   },
   {
+   "where": "pareto",
+   "say": "for bronze or copper-nickel",
+   "src": "custom-ded/README.md",
+   "quote": "**Any dense Cu-alloy wall** (NAB or CuNi wire)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "pareto",
+   "say": "the same walls at no capital",
+   "src": "custom-ded/decisions.md",
+   "quote": "gives the same walls at no capital",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "donow",
    "say": "the six CAD reconstruction children",
    "src": "custom-ded/README.md",
@@ -570,10 +618,10 @@
    "note": "found"
   },
   {
-   "where": "q3",
-   "say": "one and a half kilowatt laser",
-   "src": "custom-ded/decisions.md",
-   "quote": "(c') also lets the laser be 1.5 kW",
+   "where": "movers",
+   "say": "with a third student",
+   "src": "custom-ded/compare/README.md",
+   "quote": "in parallel with the LPBF if a third student is funded",
    "ok": true,
    "note": "found"
   },
@@ -582,6 +630,22 @@
    "say": "forty amp",
    "src": "custom-ded/README.md",
    "quote": "a new 208 V 40 A two-pole circuit",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q3",
+   "say": "the two never run together",
+   "src": "custom-ded/README.md",
+   "quote": "interlocked so the two never run together",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q3",
+   "say": "one and a half kilowatts?",
+   "src": "custom-ded/decisions.md",
+   "quote": "(c') also lets the laser be 1.5 kW",
    "ok": true,
    "note": "found"
   },
@@ -611,9 +675,17 @@
   },
   {
    "where": "q7",
-   "say": "six DED subsystems",
+   "say": "laser and fiber",
    "src": "custom-ded/pings/README.md",
-   "quote": "Six sessions are doing this in parallel, one subsystem",
+   "quote": "| 4 | The laser and the fiber |",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "q7",
+   "say": "lower bay",
+   "src": "custom-ded/pings/README.md",
+   "quote": "| 9 | Lower bay: cooling, power and safety |",
    "ok": true,
    "note": "found"
   },
@@ -770,6 +842,22 @@
    "note": "found"
   },
   {
+   "where": "screen:bend_rack",
+   "say": "rack variant: a 200 mm fiber bend",
+   "src": "custom-ded/README.md",
+   "quote": "It has 0 clashes and a 200 mm fiber bend",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:bend_base",
+   "say": "baseline: a 67 mm fiber bend with the real laser's connectors (estimate)",
+   "src": "custom-ded/cad/README.md",
+   "quote": "connectors (estimate) leaves only a 67 mm fiber bend",
+   "ok": true,
+   "note": "found"
+  },
+  {
    "where": "screen:rack_footprint",
    "say": "2,460 × 871 mm with the rack",
    "src": "custom-ded/README.md",
@@ -886,6 +974,22 @@
    "say": "40 h a week of people for one machine, 60 for both",
    "src": "custom-ded/compare/README.md",
    "quote": "40 a week for one machine, 60 for both",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:blended",
+   "say": "a blended feed lifts the LPBF to 158 a year",
+   "src": "custom-ded/compare/README.md",
+   "quote": "a feed that skips the atomizer does (Bb: 158)",
+   "ok": true,
+   "note": "found"
+  },
+  {
+   "where": "screen:char_hours",
+   "say": "characterization time 1.5–3.5 h a composition, an estimate that decides the DED's count",
+   "src": "custom-ded/compare/README.md",
+   "quote": "**Characterization time** (1.5-3.5 hours a composition) is an estimate and decides the DED's count.",
    "ok": true,
    "note": "found"
   },

@@ -179,19 +179,24 @@ def v_title_card(s):
 def v_answer(s):
     im, d = canvas(s["title"])
     TEXT_LOG.append(96)
-    d.text((MARGIN, 250), "Don't switch. Build both.", font=font(96, "bold"), fill=INK, anchor="la")
+    d.text((MARGIN, 205), "Don't switch. Build both.", font=font(96, "bold"), fill=INK, anchor="la")
     rows = [(LPBF, "1", "Aluminum LPBF first, as decided"), (DED, "2", "Copper DED second")]
-    y = 430
+    y = 345
     for col, n, label in rows:
-        d.rounded_rectangle((MARGIN, y, MARGIN + 14, y + 92), radius=4, fill=col)
-        TEXT_LOG.append(72)
-        d.text((MARGIN + 50, y + 46), n, font=font(72, "bold"), fill=INK, anchor="lm")
-        d.text((MARGIN + 120, y + 46), label, font=font(72, "semibold"), fill=INK, anchor="lm")
-        y += 140
-    y += 40
+        d.rounded_rectangle((MARGIN, y, MARGIN + 14, y + 80), radius=4, fill=col)
+        TEXT_LOG.append(68)
+        d.text((MARGIN + 50, y + 40), n, font=font(68, "bold"), fill=INK, anchor="lm")
+        d.text((MARGIN + 115, y + 40), label, font=font(68, "semibold"), fill=INK, anchor="lm")
+        y += 106
+    y += 34
     text(d, (MARGIN, y), "Start the DED's slow steps now:", weight="semibold")
-    para(d, (MARGIN, y + 70), "the new circuit, a trial at Mines and Utah, the back-reflection study and the CAD "
-                              "children.", W - 2 * MARGIN, fill=INK2)
+    y = para(d, (MARGIN, y + 66), "the new circuit, a trial at Mines and Utah, the back-reflection study and the CAD "
+                                  "children.", W - 2 * MARGIN, fill=INK2)
+    y += 34
+    text(d, (MARGIN, y), "Start building it", weight="semibold")
+    y = para(d, (MARGIN, y + 66), "when the LPBF prints its first bars or the ONR YIP is funded, whichever comes first.",
+             W - 2 * MARGIN, fill=INK2)
+    assert y <= H - 40, y
     return im
 
 
@@ -272,24 +277,27 @@ def v_clip(s):
 
 def v_cad(s):
     im, d = canvas(s["title"], tag="Renders")
-    left = fit(trim(asset("custom-ded/cad/out/render-machine.png")), 820, 590)
-    right = fit(trim(asset("custom-ded/cad/out/variant-rack/render-rack.png")), 820, 590)
+    left = fit(trim(asset("custom-ded/cad/out/render-machine.png")), 820, 560)
+    right = fit(trim(asset("custom-ded/cad/out/variant-rack/render-rack.png")), 820, 560)
     cx = [MARGIN + 410, W - MARGIN - 410]
     for img, c in zip([left, right], cx):
-        im.paste(img, (c - img.width // 2, TOP + 10 + (590 - img.height) // 2))
-    y = TOP + 620
+        im.paste(img, (c - img.width // 2, TOP + 10 + (560 - img.height) // 2))
+    y = TOP + 590
     fw, fd = O.val("rack_footprint")
     c0, c1 = O.val("rack_cost")
     lines = [[("Baseline", "semibold", INK), (f"{O.val('height_base'):,} mm tall, about {O.val('mass')} kg", "regular", INK2),
-              ("(estimate)", "regular", INK2)],
+              (f"fiber bend about {O.val('bend_base')} mm with the", "regular", INK2),
+              ("real laser's connectors (estimates)", "regular", INK2)],
              [("Laser and controls in a 19-inch rack", "semibold", INK),
-              (f"{O.val('height_rack'):,} mm tall, {O.val('rack_clash')} clashes", "regular", INK2),
+              (f"{O.val('height_rack'):,} mm tall, {O.val('rack_clash')} clashes, {O.val('bend_rack')} mm bend",
+               "regular", INK2),
               (f"{fw:,} × {fd} mm of floor with the rack", "regular", INK2),
               (f"adds about {money(c0)}–{money(c1)[1:]} (estimates)", "regular", INK2)]]
     for c, col in zip(cx, lines):
         for i, (s_, wgt, fill) in enumerate(col):
             assert font(BODY_PX, wgt).getlength(s_) <= 2 * min(c - MARGIN + 40, W - MARGIN - c + 40), s_
             text(d, (c, y + i * 62), s_, weight=wgt, fill=fill, anchor="ma")
+    assert y + 4 * 62 <= H - 20, y
     return im
 
 
@@ -367,13 +375,16 @@ def v_safety(s):
 def v_twin(s):
     im, d = canvas(s["title"], tag="Model")
     fig_img = asset("custom-ded/compare/img/twin.png")
-    big = fit(fig_img, W, H - TOP - 136)
+    big = fit(fig_img, W, H - TOP - 196)
     ox = (W - big.width) // 2
     im.paste(big, (ox, TOP - 4))
     one, both = O.val("twin_hours_both")
-    para(d, (MARGIN, TOP - 4 + big.height + 4), f"People: {one}\u00a0h\u00a0a\u00a0week for one machine, {both} for both. "
-                                                 f"{O.val('twin_feeders')} feeders on the DED. The twin counts a DED "
-                                                 "pad and an LPBF coupon the same.", W - 2 * MARGIN, fill=INK2, lead=1.2)
+    y = para(d, (MARGIN, TOP - 4 + big.height + 4), f"People: {one}\u00a0h\u00a0a\u00a0week for one machine, {both} for "
+                                                     f"both. {O.val('twin_feeders')} feeders on the DED. A DED pad counts "
+                                                     "as much as an LPBF coupon. A blended feed lifts the LPBF to "
+                                                     f"{O.val('blended')} a year; characterization hours are estimates.",
+             W - 2 * MARGIN, fill=INK2, lead=1.2)
+    assert y <= H - 8, y
     return im
 
 
@@ -439,7 +450,7 @@ def v_donow(s):
         y2 = para(d, (MARGIN + 50, y), t, W - 2 * MARGIN - 50 - 300)
         text(d, (W - MARGIN, y), p, weight="semibold", fill=INK2, anchor="ra")
         y = max(y2, y + 62) + 44
-    text(d, (MARGIN, H - 110), "Each one is drafted in custom-ded/pings/README.md.", fill=INK2)
+    text(d, (MARGIN, H - 110), "Each one is already an open GitHub issue: links in the description.", fill=INK2)
     return im
 
 
@@ -447,7 +458,8 @@ def v_movers(s):
     im, d = canvas(s["title"])
     groups = [("Would put the DED first:", ["First-year throughput is the only goal",
                                              "No usable aluminum powder, and no blended feed"]),
-              ("Would start it in parallel:", ["The ONR Young Investigator proposal is funded",
+              ("Would start it in parallel:", ["The ONR Young Investigator proposal is funded, with a third "
+                                                "student",
                                                 f"The LPBF slips past its {O.val('slip')}-week top"])]
     y = TOP + 20
     colw = 1010
@@ -501,11 +513,11 @@ def v_qcard(s):
 
 SHORT = {"q1": "LPBF first, DED second: do you agree?",
          "q2": "Must the first DED print pure copper?",
-         "q3": "The atomizer's panel (room for 1.5\u00a0kW), or a new 40\u00a0A circuit?",
+         "q3": "Fund a new 40\u00a0A circuit, or the atomizer's panel (1.5\u00a0kW)?",
          "q4": "Room for five feeders, as suggested, or three?",
          "q5": "What should the Mines and Utah trial settle first?",
          "q6": "Seen copper back reflection hurt a laser or a head?",
-         "q7": "Which subsystem would you take on? Buy or build?"}
+         "q7": "Which DED subsystem would you own? Buy or build?"}
 
 
 def v_close(s):

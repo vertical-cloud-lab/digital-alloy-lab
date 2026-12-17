@@ -19,7 +19,8 @@ sys.path.insert(0, str(HERE))
 import scenes as S  # noqa: E402
 
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
-TITLE = "Copper DED or aluminum LPBF first? The study's answer, for the PIs (preliminary cut)"
+TITLE = "Copper DED or aluminum LPBF first? The study's answer, for the PIs (preliminary cut, v2)"
+ISSUES = {1: 512, 2: 513, 3: 514, 4: 515, 5: 516, 6: 518, 7: 519, 8: 520, 9: 521, 10: 522, 11: 523}  # pings, posted 2026-12-17
 
 # Where each answer goes: the row of custom-ded/decisions.md it settles and the drafted ping in
 # custom-ded/pings/README.md it feeds (both as merged in PR 471), so an answer can become the next ping.
@@ -32,26 +33,30 @@ QMAP = {
            "parallel (the ONR Young Investigator proposal funded; the LPBF slipping past its 15-week top). Either "
            "reopens decision 1, with the twin in `compare/`."),
     "Q2": ("4 (is pure copper a requirement)",
-           "Ping 2, the trial (pure copper by TIG); ping 10's heat-source child",
+           "Ping 2 (issue 513), the trial (pure copper by TIG); ping 10's heat-source child (issue 522)",
            "No keeps 1 kW of IR, as the study suggests. Yes needs about 2 kW of IR on the panel on the atomizer's "
            "transformer, blue at about 0.5 kW, or TIG with cold wire in an argon box (decision 4, and "
            "`sim/meltpool/`), which changes the BOM and the circuit question (Q3)."),
     "Q3": ("2 (power) and 3 (1 or 1.5 kW)",
-           "Ping 1, the CB 154 power check; then ping 4, the laser and fiber CAD child",
-           "Picks the circuit Facilities is asked for and the laser the BOM carries."),
+           "Ping 1 (issue 512), the CB 154 power check, which asks Facilities about both; then ping 4 (issue 515), "
+           "the laser and fiber CAD child",
+           "Picks which route to fund once ping 1 has both prices, and so the laser the BOM carries. The panel "
+           "never runs with the atomizer, which costs about 4 % of the pair's output in the twin (`compare/`, "
+           "section 3), and lets the laser be 1.5 kW."),
     "Q4": ("5 (feeders: how many, bought or built)",
-           "Ping 6, the feeders and gas CAD child; ping 10's feeder child",
-           "Sets how much of the Cu-Ni-Al-Fe-Mn box the first machine reaches, and whether the lab-built "
-           "weighing feeder is designed now."),
+           "Ping 6 (issue 518), the feeders and gas CAD child; ping 10's feeder child (issue 522)",
+           "Sets how much of the Cu-Ni-Al-Fe-Mn box the first machine reaches: three feeders reach 3–5 % of it, "
+           "five all of it (decision 5)."),
     "Q5": ("8 (trial at Mines and Utah before buying)",
-           "Ping 2, the process trial",
+           "Ping 2 (issue 513), the process trial",
            "Orders what the trial measures, before the requests go to the two labs."),
     "Q6": ("none directly; the safety study's head tilt and return photodiode",
-           "Ping 3, back reflection for CuDED-1",
+           "Ping 3 (issue 514), back reflection for CuDED-1",
            "Real cases of damage, and what stopped them, set what the ray trace checks first."),
     "Q7": ("none; it assigns people",
-           "Pings 4–9, the six CAD children (one subsystem each), and ping 11, the build plan",
-           "Names a student owner for a subsystem, who then takes that child's follow-ups."),
+           "Pings 4–9 (issues 515, 516 and 518–521), the six CAD children, one subsystem each, named as on "
+           "the card; ping 11 (issue 523), the build plan",
+           "Names a student owner for a subsystem, who then follows that child's issue."),
 }
 
 
@@ -79,7 +84,7 @@ def main():
         "slow steps now. It covers the leading DED design (CuDED-1), its cost, what 1 kW of IR prints, safety, why "
         "the DED is the better discovery machine, the fast track, and what would move the DED to first.",
         "",
-        "This is a preliminary cut. It reflects the study as merged in PR 471 (issue 469), a one-day design study: "
+        "This is a preliminary cut, v2. It reflects the study as merged in PR 471 (issue 469), a one-day design study: "
         "nothing has been bought, built or quoted by a person, and BYU's Laser Safety Officer, EHS and Facilities "
         "have not reviewed it. Design work that started after PR 471 (CAD reconstructions, subsystem Pareto "
         "studies) is not in it. Prices over $1,000 are rounded to the nearest $500; the ones marked as estimates "
@@ -87,6 +92,21 @@ def main():
         "",
         "We'd like your answers to seven questions. Please reply in a comment that starts with the question's "
         "number, for example \"Q3: ...\".",
+        "",
+    ]
+    v1 = HERE / "out" / "youtube_v1.json"
+    if v1.exists():
+        lines[3:3] = [
+            f"v2 replaces v1 ({json.loads(v1.read_text())['url']}), uploaded the same day. An independent check of v1 "
+            "found no wrong numbers, but places where it left out what the study says: when to start building the "
+            "DED, the third student that running both machines at once needs, and the baseline's tight fiber bend. "
+            "v2 adds them, and makes questions 3 and 7 answerable.",
+            ""]
+    lines += [
+        "The do-now steps are already open GitHub issues, so please add to those rather than starting new "
+        f"requests: power and Facilities {REPO}/issues/{ISSUES[1]}, the Mines and Utah trial "
+        f"{REPO}/issues/{ISSUES[2]}, back reflection {REPO}/issues/{ISSUES[3]}, and the six CAD children, issues "
+        f"{ISSUES[4]}, {ISSUES[5]} and {ISSUES[6]}–{ISSUES[9]}.",
         "",
     ]
     for t, n, q in tl["questions"]:
@@ -143,11 +163,12 @@ def write_questions(tl, study):
         md.append(f"| {n} | {at} | {who[n].removeprefix('For ')} | {q.replace(chr(0xa0), ' ')} | {dec} | {ping} "
                   f"| {change} |")
     assert set(QMAP) == {n for _, n, _ in tl["questions"]}
-    md += ["", "Not asked in the video, so they stand as the study recommends unless someone objects: decision 6 "
-           "(atmosphere: the flow-purged Class 1 chamber), 7 (motion: the XY table), 9 (skip the arc fast track: the "
-           "trial at Mines gives the same walls at no capital), 10 (take the rack variant; measure the doors) and 11 "
-           "(ask EHS to extend the approval to nickel-bearing copper powders). The video shows the fast track and the "
-           "rack variant but asks about neither.",
+    md += ["", "Not asked in the video, and still open for Sterling (decisions.md: \"Nothing has been decided.\"), "
+           "with the study's suggestions: decision 6 (atmosphere: the flow-purged Class 1 chamber, unless pure copper "
+           "becomes a requirement, so it follows Q2), 7 (motion: the XY table), 9 (skip the arc fast track: the trial "
+           "at Mines gives the same walls at no capital), 10 (take the rack variant, and measure the doors) and 11 "
+           "(ask EHS to extend the approval to nickel-bearing copper powders). The video gives the suggestions for 9 "
+           "and 10 but doesn't ask about them.",
            "", "To turn answers into pings: copy each answer under its question here, with a link to the comment, "
            "then edit the drafted ping it feeds so the child starts from the answer."]
     (HERE / "questions.md").write_text("\n".join(md) + "\n")

@@ -4,12 +4,12 @@
   "height": 1080,
   "fps": "30/1",
   "audio": true,
-  "seconds": 474.1,
-  "bytes": 31399708
+  "seconds": 478.2,
+  "bytes": 31748069
  },
  "loudness": {
   "lufs": -16.0,
-  "true_peak_dbfs": -1.4
+  "true_peak_dbfs": -1.5
  },
  "pictures": {
   "intro": {
@@ -17,12 +17,12 @@
    "nearest_other": 37.61
   },
   "answer": {
-   "slide_diff": 1.03,
-   "nearest_other": 17.68
+   "slide_diff": 1.3,
+   "nearest_other": 17.53
   },
   "ready": {
-   "slide_diff": 1.07,
-   "nearest_other": 14.52
+   "slide_diff": 1.04,
+   "nearest_other": 14.42
   },
   "notready": {
    "slide_diff": 1.34,
@@ -41,18 +41,18 @@
    "clip_diff_3s_later": 14.19
   },
   "clipC": {
-   "slide_diff": 2.72,
+   "slide_diff": 2.69,
    "nearest_other": 8.72,
-   "clip_diff": 1.44,
-   "clip_diff_3s_later": 5.91
+   "clip_diff": 4.74,
+   "clip_diff_3s_later": 5.65
   },
   "cad": {
-   "slide_diff": 1.1,
-   "nearest_other": 36.23
+   "slide_diff": 1.3,
+   "nearest_other": 34.04
   },
   "cost": {
    "slide_diff": 1.21,
-   "nearest_other": 14.6
+   "nearest_other": 14.5
   },
   "meltpool": {
    "slide_diff": 1.41,
@@ -63,206 +63,206 @@
    "nearest_other": 25.12
   },
   "twin": {
-   "slide_diff": 1.3,
-   "nearest_other": 16.6
+   "slide_diff": 1.35,
+   "nearest_other": 16.53
   },
   "feeders": {
    "slide_diff": 0.79,
-   "nearest_other": 17.13
+   "nearest_other": 17.05
   },
   "pareto": {
    "slide_diff": 1.68,
    "nearest_other": 20.38
   },
   "donow": {
-   "slide_diff": 1.32,
-   "nearest_other": 15.3
+   "slide_diff": 1.34,
+   "nearest_other": 15.11
   },
   "movers": {
-   "slide_diff": 1.62,
-   "nearest_other": 18.97
+   "slide_diff": 1.69,
+   "nearest_other": 19.31
   },
   "q1": {
    "slide_diff": 0.77,
-   "nearest_other": 8.58
+   "nearest_other": 9.4
   },
   "q2": {
-   "slide_diff": 0.78,
-   "nearest_other": 8.59
+   "slide_diff": 1.08,
+   "nearest_other": 12.02
   },
   "q3": {
-   "slide_diff": 0.98,
-   "nearest_other": 10.15
+   "slide_diff": 1.54,
+   "nearest_other": 16.29
   },
   "q4": {
    "slide_diff": 0.81,
-   "nearest_other": 9.22
+   "nearest_other": 9.41
   },
   "q5": {
-   "slide_diff": 0.98,
-   "nearest_other": 10.34
+   "slide_diff": 1.02,
+   "nearest_other": 11.04
   },
   "q6": {
    "slide_diff": 1.18,
-   "nearest_other": 12.37
+   "nearest_other": 12.85
   },
   "q7": {
-   "slide_diff": 0.98,
-   "nearest_other": 10.34
+   "slide_diff": 1.37,
+   "nearest_other": 15.16
   },
   "close": {
-   "slide_diff": 1.57,
-   "nearest_other": 15.41
+   "slide_diff": 1.58,
+   "nearest_other": 15.24
   }
  },
  "scenes": {
   "intro": {
    "start": 0.0,
-   "end": 16.267,
+   "end": 16.233,
    "numbers": 1,
    "missing": []
   },
   "answer": {
-   "start": 16.267,
-   "end": 31.867,
+   "start": 16.233,
+   "end": 35.4,
    "numbers": 0,
    "missing": []
   },
   "ready": {
-   "start": 31.867,
-   "end": 55.634,
+   "start": 35.4,
+   "end": 59.033,
    "numbers": 2,
    "missing": []
   },
   "notready": {
-   "start": 55.633,
-   "end": 80.133,
+   "start": 59.033,
+   "end": 83.5,
    "numbers": 12,
    "missing": []
   },
   "clipA": {
-   "start": 80.133,
-   "end": 106.633,
+   "start": 83.5,
+   "end": 110.0,
    "numbers": 9,
    "missing": []
   },
   "clipB": {
-   "start": 106.633,
-   "end": 132.633,
+   "start": 110.0,
+   "end": 136.067,
    "numbers": 4,
    "missing": []
   },
   "clipC": {
-   "start": 132.633,
-   "end": 160.133,
+   "start": 136.067,
+   "end": 162.067,
    "numbers": 10,
    "missing": []
   },
   "cad": {
-   "start": 160.133,
-   "end": 181.5,
-   "numbers": 6,
+   "start": 162.067,
+   "end": 186.867,
+   "numbers": 7,
    "missing": []
   },
   "cost": {
-   "start": 181.5,
-   "end": 204.233,
+   "start": 186.867,
+   "end": 208.967,
    "numbers": 6,
    "missing": []
   },
   "meltpool": {
-   "start": 204.233,
-   "end": 233.266,
+   "start": 208.967,
+   "end": 240.034,
    "numbers": 9,
    "missing": []
   },
   "safety": {
-   "start": 233.267,
-   "end": 262.167,
+   "start": 240.033,
+   "end": 269.566,
    "numbers": 10,
    "missing": []
   },
   "twin": {
-   "start": 262.167,
-   "end": 291.067,
+   "start": 269.567,
+   "end": 298.367,
    "numbers": 7,
    "missing": []
   },
   "feeders": {
-   "start": 291.067,
-   "end": 309.034,
+   "start": 298.367,
+   "end": 316.234,
    "numbers": 7,
    "missing": []
   },
   "pareto": {
-   "start": 309.033,
-   "end": 343.233,
+   "start": 316.233,
+   "end": 352.233,
    "numbers": 7,
    "missing": []
   },
   "donow": {
-   "start": 343.233,
-   "end": 360.8,
+   "start": 352.233,
+   "end": 369.7,
    "numbers": 1,
    "missing": []
   },
   "movers": {
-   "start": 360.8,
-   "end": 391.633,
+   "start": 369.7,
+   "end": 400.967,
    "numbers": 3,
    "missing": []
   },
   "q1": {
-   "start": 391.633,
-   "end": 401.433,
+   "start": 400.967,
+   "end": 409.3,
    "numbers": 1,
    "missing": []
   },
   "q2": {
-   "start": 401.433,
-   "end": 409.8,
+   "start": 409.3,
+   "end": 417.167,
    "numbers": 1,
    "missing": []
   },
   "q3": {
-   "start": 409.8,
-   "end": 422.033,
-   "numbers": 3,
+   "start": 417.167,
+   "end": 431.467,
+   "numbers": 4,
    "missing": []
   },
   "q4": {
-   "start": 422.033,
-   "end": 430.8,
+   "start": 431.467,
+   "end": 438.734,
    "numbers": 3,
    "missing": []
   },
   "q5": {
-   "start": 430.8,
-   "end": 440.967,
+   "start": 438.733,
+   "end": 447.833,
    "numbers": 1,
    "missing": []
   },
   "q6": {
-   "start": 440.967,
-   "end": 453.4,
+   "start": 447.833,
+   "end": 457.9,
    "numbers": 3,
    "missing": []
   },
   "q7": {
-   "start": 453.4,
-   "end": 463.3,
-   "numbers": 2,
+   "start": 457.9,
+   "end": 469.9,
+   "numbers": 1,
    "missing": []
   },
   "close": {
-   "start": 463.3,
-   "end": 474.1,
+   "start": 469.9,
+   "end": 478.2,
    "numbers": 1,
    "missing": []
   }
  },
  "captions": {
-  "cues": 121,
+  "cues": 128,
   "words_heard_median": 1.0,
   "words_heard_min": 0.67,
   "rows": [
@@ -277,966 +277,1022 @@
    {
     "cue": 2,
     "start": 5.96,
-    "end": 8.79,
+    "end": 8.76,
     "text": "Here's the answer from a one-day design study.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 3,
-    "start": 8.84,
-    "end": 11.3,
+    "start": 8.81,
+    "end": 11.28,
     "text": "Nothing has been bought, built or quoted,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 4,
-    "start": 11.35,
-    "end": 16.217,
+    "start": 11.33,
+    "end": 16.183,
     "text": "and the Laser Safety Officer, EHS and Facilities haven't reviewed it.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 5,
-    "start": 16.667,
-    "end": 18.467,
-    "text": "The answer: don't switch.",
+    "start": 16.633,
+    "end": 19.363,
+    "text": "The answer: don't switch; build both.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 6,
-    "start": 18.517,
-    "end": 19.997,
-    "text": "Build both machines.",
+    "start": 19.413,
+    "end": 25.243,
+    "text": "The aluminum LPBF goes first, as decided, and the copper DED second.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 7,
-    "start": 20.047,
-    "end": 26.457,
-    "text": "The aluminum LPBF goes first, as already decided, and the copper DED second.",
+    "start": 25.293,
+    "end": 27.323,
+    "text": "Start the DED's slow steps now,",
     "numbers_missing": [],
-    "words_heard": 0.9
+    "words_heard": 1.0
    },
    {
     "cue": 8,
-    "start": 26.507,
-    "end": 31.817,
-    "text": "And start the DED's slow steps now, not after the LPBF is running.",
+    "start": 27.373,
+    "end": 30.823,
+    "text": "and start building it when the LPBF prints its first bars",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 9,
-    "start": 32.267,
-    "end": 34.887,
-    "text": "The LPBF goes first because it's ready.",
+    "start": 30.873,
+    "end": 35.35,
+    "text": "or the ONR proposal is funded, whichever comes first.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 10,
-    "start": 35.907,
-    "end": 38.417,
+    "start": 35.8,
+    "end": 38.42,
+    "text": "The LPBF goes first because it's ready.",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 11,
+    "start": 39.44,
+    "end": 41.95,
     "text": "PR 294's pick prints its first sub-size tensile",
     "numbers_missing": [],
     "words_heard": 0.71
    },
    {
-    "cue": 11,
-    "start": 38.467,
-    "end": 41.957,
+    "cue": 12,
+    "start": 42.0,
+    "end": 45.47,
     "text": "bars about 6.7 working weeks after the order.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 12,
-    "start": 42.007,
-    "end": 45.937,
+    "cue": 13,
+    "start": 45.52,
+    "end": 49.44,
     "text": "It runs on an existing outlet, if Facilities confirms it's free,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 13,
-    "start": 45.987,
-    "end": 48.837,
+    "cue": 14,
+    "start": 49.49,
+    "end": 52.3,
     "text": "and EHS has approved the aluminum work.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 14,
-    "start": 48.887,
-    "end": 51.847,
+    "cue": 15,
+    "start": 52.35,
+    "end": 54.79,
     "text": "And the lab has no working LPBF today,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 15,
-    "start": 51.897,
-    "end": 55.584,
+    "cue": 16,
+    "start": 54.84,
+    "end": 58.983,
     "text": "while it already uses copper DED at Utah and Mines.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 16,
-    "start": 56.033,
-    "end": 57.813,
+    "cue": 17,
+    "start": 59.433,
+    "end": 61.213,
     "text": "The DED isn't ready.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 17,
-    "start": 57.863,
-    "end": 61.423,
+    "cue": 18,
+    "start": 61.263,
+    "end": 65.363,
     "text": "Its first dense wall is about 21–22 weeks out with one student,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 18,
-    "start": 61.473,
-    "end": 64.023,
+    "cue": 19,
+    "start": 65.413,
+    "end": 67.373,
     "text": "or about 15 with two.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 19,
-    "start": 64.073,
-    "end": 68.513,
+    "cue": 20,
+    "start": 67.423,
+    "end": 71.863,
     "text": "34 of its 75 bill-of-materials lines are still estimates,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 20,
-    "start": 68.563,
-    "end": 72.303,
+    "cue": 21,
+    "start": 71.913,
+    "end": 75.663,
     "text": "and 52 of its 82 machine parts are envelopes in the CAD.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 21,
-    "start": 72.353,
-    "end": 76.733,
+    "cue": 22,
+    "start": 75.713,
+    "end": 80.083,
     "text": "And its 1 kW laser needs a new 208 V, 40 A circuit,",
     "numbers_missing": [],
     "words_heard": 0.67
    },
    {
-    "cue": 22,
-    "start": 76.783,
-    "end": 80.083,
+    "cue": 23,
+    "start": 80.133,
+    "end": 83.45,
     "text": "or an interlocked panel on the atomizer's transformer.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 23,
-    "start": 80.533,
-    "end": 84.083,
+    "cue": 24,
+    "start": 83.9,
+    "end": 87.4,
     "text": "This is the leading design, CuDED-1.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 24,
-    "start": 84.133,
-    "end": 89.753,
+    "cue": 25,
+    "start": 87.45,
+    "end": 93.02,
     "text": "A 1 kW fiber laser at 1,080 nm feeds a coaxial powder head with four jets.",
     "numbers_missing": [],
-    "words_heard": 0.7
+    "words_heard": 0.8
    },
    {
-    "cue": 25,
-    "start": 89.803,
-    "end": 94.313,
+    "cue": 26,
+    "start": 93.07,
+    "end": 97.55,
     "text": "The head moves up and down on the roof of a steel box of 0.38 m³,",
     "numbers_missing": [],
     "words_heard": 0.88
    },
    {
-    "cue": 26,
-    "start": 94.363,
-    "end": 98.293,
+    "cue": 27,
+    "start": 97.6,
+    "end": 101.53,
     "text": "which is both the Class 1 laser enclosure and the argon chamber.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 27,
-    "start": 98.343,
-    "end": 102.683,
+    "cue": 28,
+    "start": 101.58,
+    "end": 105.87,
     "text": "Under it, a 300 × 300 mm ball-screw table carries the plate,",
     "numbers_missing": [],
     "words_heard": 0.86
    },
    {
-    "cue": 28,
-    "start": 102.733,
-    "end": 106.583,
+    "cue": 29,
+    "start": 105.92,
+    "end": 109.95,
     "text": "on a heater that reaches 400 °C.",
     "numbers_missing": [],
     "words_heard": 0.75
    },
    {
-    "cue": 29,
-    "start": 107.033,
-    "end": 110.413,
+    "cue": 30,
+    "start": 110.4,
+    "end": 113.77,
     "text": "The lower bay holds the laser, the controls and the cooling.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 30,
-    "start": 110.463,
-    "end": 111.603,
+    "cue": 31,
+    "start": 113.82,
+    "end": 114.97,
     "text": "There's no chiller:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 31,
-    "start": 111.653,
-    "end": 114.483,
+    "cue": 32,
+    "start": 115.02,
+    "end": 117.79,
     "text": "building chilled water runs through a brazed-plate heat exchanger,",
     "numbers_missing": [],
     "words_heard": 0.89
    },
    {
-    "cue": 32,
-    "start": 114.533,
-    "end": 118.163,
-    "text": "if the supply proves cold enough, with flow to spare.",
+    "cue": 33,
+    "start": 117.84,
+    "end": 122.52,
+    "text": "if the supply proves cold enough and has flow to spare, neither confirmed yet.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 33,
-    "start": 118.213,
-    "end": 123.153,
-    "text": "A typical build takes about 2 liters a minute, about 13 % of the atomizer's flow.",
-    "numbers_missing": [],
-    "words_heard": 0.89
-   },
-   {
     "cue": 34,
-    "start": 123.203,
-    "end": 125.593,
-    "text": "Two disc feeders sit on a shelf at the side;",
+    "start": 122.57,
+    "end": 127.42,
+    "text": "A typical build takes about 2 liters a minute, about 13 % of the atomizer's flow.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 35,
-    "start": 125.643,
-    "end": 128.313,
-    "text": "a third, lab-built feeder that weighs its hopper,",
+    "start": 127.47,
+    "end": 129.81,
+    "text": "Two disc feeders sit on a shelf at the side;",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 36,
-    "start": 128.363,
-    "end": 132.583,
+    "start": 129.86,
+    "end": 132.21,
+    "text": "a third, lab-built feeder that weighs its hopper,",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 37,
+    "start": 132.26,
+    "end": 136.017,
     "text": "for the atomizer's 0.5 kg lots, isn't drawn yet.",
     "numbers_missing": [],
     "words_heard": 0.86
    },
    {
-    "cue": 37,
-    "start": 133.033,
-    "end": 136.223,
+    "cue": 38,
+    "start": 136.467,
+    "end": 139.647,
     "text": "The chamber is flow-purged with argon at 100 liters a minute,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 38,
-    "start": 136.273,
-    "end": 140.623,
+    "cue": 39,
+    "start": 139.697,
+    "end": 144.037,
     "text": "which takes 25–40 minutes to reach 100 ppm of oxygen.",
     "numbers_missing": [],
     "words_heard": 0.83
    },
    {
-    "cue": 39,
-    "start": 140.673,
-    "end": 143.343,
+    "cue": 40,
+    "start": 144.087,
+    "end": 146.747,
     "text": "The head comes down to its 12 mm standoff,",
     "numbers_missing": [],
     "words_heard": 0.8
    },
    {
-    "cue": 40,
-    "start": 143.393,
-    "end": 146.723,
+    "cue": 41,
+    "start": 146.797,
+    "end": 150.127,
     "text": "and the four powder jets meet 2 mm below the surface.",
     "numbers_missing": [],
     "words_heard": 0.86
    },
    {
-    "cue": 41,
-    "start": 146.773,
-    "end": 149.703,
+    "cue": 42,
+    "start": 150.177,
+    "end": 153.087,
     "text": "The run is illustrative, not a simulation:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 42,
-    "start": 149.753,
-    "end": 153.523,
+    "cue": 43,
+    "start": 153.137,
+    "end": 156.887,
     "text": "it grows the CAD's 60 × 10 × 40 mm test wall,",
     "numbers_missing": [],
     "words_heard": 0.8
    },
    {
-    "cue": 43,
-    "start": 153.573,
-    "end": 156.953,
+    "cue": 44,
+    "start": 156.937,
+    "end": 160.327,
     "text": "with the first layers slowed down and the rest as a time-lapse.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 44,
-    "start": 160.533,
-    "end": 165.033,
+    "cue": 45,
+    "start": 162.467,
+    "end": 166.687,
     "text": "In the CAD, 82 machine parts show no clashes in seven build states.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 45,
-    "start": 165.083,
-    "end": 169.043,
-    "text": "The baseline stands 2.1 m tall, over the 2 m target,",
-    "numbers_missing": [],
-    "words_heard": 0.71
-   },
-   {
     "cue": 46,
-    "start": 169.093,
-    "end": 173.483,
-    "text": "and weighs about 625 kg, an estimate.",
+    "start": 166.737,
+    "end": 170.847,
+    "text": "But the baseline stands 2.1 m tall, over the 2 m target,",
     "numbers_missing": [],
     "words_heard": 0.75
    },
    {
     "cue": 47,
-    "start": 173.533,
-    "end": 176.783,
-    "text": "A variant with the laser and controls in a rack beside it is",
-    "numbers_missing": [],
-    "words_heard": 1.0
-   },
-   {
-    "cue": 48,
-    "start": 176.833,
-    "end": 181.45,
-    "text": "1,992 mm tall, also with no clashes.",
+    "start": 170.897,
+    "end": 173.157,
+    "text": "and with the real laser's connectors its fiber bend",
     "numbers_missing": [],
     "words_heard": 0.8
    },
    {
+    "cue": 48,
+    "start": 173.207,
+    "end": 177.047,
+    "text": "shrinks to about 67 mm, by estimate.",
+    "numbers_missing": [],
+    "words_heard": 0.75
+   },
+   {
     "cue": 49,
-    "start": 181.9,
-    "end": 187.19,
+    "start": 177.097,
+    "end": 181.167,
+    "text": "A variant that moves the laser and controls into a rack fixes both:",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 50,
+    "start": 181.217,
+    "end": 186.817,
+    "text": "1,992 mm tall, with a 200 mm bend and no clashes.",
+    "numbers_missing": [],
+    "words_heard": 0.67
+   },
+   {
+    "cue": 51,
+    "start": 187.267,
+    "end": 192.797,
     "text": "In the fast track's model, CuDED-1 costs about $73,500,",
     "numbers_missing": [],
     "words_heard": 0.83
    },
    {
-    "cue": 50,
-    "start": 187.24,
-    "end": 194.12,
+    "cue": 52,
+    "start": 192.847,
+    "end": 199.817,
     "text": "close to the LPBF's $75,500 all-in, though the two totals aren't built the same way.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
-    "cue": 51,
-    "start": 194.17,
-    "end": 198.27,
-    "text": "The DED's range is far wider, and it will likely rise:",
-    "numbers_missing": [],
-    "words_heard": 1.0
-   },
-   {
-    "cue": 52,
-    "start": 198.32,
-    "end": 204.183,
-    "text": "about $6,000–8,000 of known items aren't in its bill of materials yet, by estimate.",
-    "numbers_missing": [],
-    "words_heard": 1.0
-   },
-   {
     "cue": 53,
-    "start": 204.633,
-    "end": 205.943,
-    "text": "In the melt-pool model,",
+    "start": 199.867,
+    "end": 202.417,
+    "text": "The DED's range is far wider,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 54,
-    "start": 205.993,
-    "end": 211.113,
-    "text": "copper-nickel and bronze walls need about 0.4–0.7 kW of infrared,",
+    "start": 202.467,
+    "end": 204.817,
+    "text": "and its audited bill of materials still leaves out about",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 55,
+    "start": 204.867,
+    "end": 208.917,
+    "text": "$6,000–8,000 of known items, by estimate.",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 56,
+    "start": 209.367,
+    "end": 210.677,
+    "text": "In the melt-pool model, copper-nickel",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 57,
+    "start": 210.727,
+    "end": 216.077,
+    "text": "and nickel-aluminum bronze walls need about 0.4–0.7 kW of infrared,",
     "numbers_missing": [],
     "words_heard": 0.88
    },
    {
-    "cue": 55,
-    "start": 211.163,
-    "end": 215.123,
+    "cue": 58,
+    "start": 216.127,
+    "end": 220.457,
     "text": "and pads on a cold plate 1.1–1.6 kW.",
     "numbers_missing": [],
     "words_heard": 0.75
    },
    {
-    "cue": 56,
-    "start": 215.173,
-    "end": 219.663,
+    "cue": 59,
+    "start": 220.507,
+    "end": 224.977,
     "text": "So 1 kW covers the walls, and copper-nickel pads on a preheated plate.",
     "numbers_missing": [],
     "words_heard": 0.89
    },
    {
-    "cue": 57,
-    "start": 219.713,
-    "end": 224.583,
+    "cue": 60,
+    "start": 225.027,
+    "end": 229.947,
     "text": "Bronze pads are one reason to take 1.5 kW, if the circuit allows.",
     "numbers_missing": [],
     "words_heard": 0.9
    },
    {
-    "cue": 58,
-    "start": 224.633,
-    "end": 228.483,
+    "cue": 61,
+    "start": 229.997,
+    "end": 233.897,
     "text": "Pure copper walls need about 2 kW cold, or 0.5 kW of blue.",
     "numbers_missing": [],
     "words_heard": 0.78
    },
    {
-    "cue": 59,
-    "start": 228.533,
-    "end": 233.216,
-    "text": "Published walls used less power, so the model is conservative.",
-    "numbers_missing": [],
-    "words_heard": 1.0
-   },
-   {
-    "cue": 60,
-    "start": 233.667,
-    "end": 238.947,
-    "text": "The beam and its mirror off copper stay above the eye limit for 70–118 m,",
-    "numbers_missing": [],
-    "words_heard": 0.89
-   },
-   {
-    "cue": 61,
-    "start": 238.997,
-    "end": 241.357,
-    "text": "so the enclosure must be Class 1.",
-    "numbers_missing": [],
-    "words_heard": 1.0
-   },
-   {
     "cue": 62,
-    "start": 241.407,
-    "end": 243.227,
-    "text": "Polished copper square to the beam can send",
+    "start": 233.947,
+    "end": 237.037,
+    "text": "Published infrared walls used less power,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 63,
-    "start": 243.277,
-    "end": 250.727,
-    "text": "810–970 W back toward a wider fiber than CuDED-1 uses.",
-    "numbers_missing": [],
-    "words_heard": 0.88
-   },
-   {
-    "cue": 64,
-    "start": 250.777,
-    "end": 255.657,
-    "text": "So the study asks for a 3–6° head tilt and a return photodiode,",
-    "numbers_missing": [],
-    "words_heard": 0.86
-   },
-   {
-    "cue": 65,
-    "start": 255.707,
-    "end": 257.477,
-    "text": "neither designed in yet.",
+    "start": 237.087,
+    "end": 239.984,
+    "text": "so these infrared numbers are conservative.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
+    "cue": 64,
+    "start": 240.433,
+    "end": 242.023,
+    "text": "The beam, and its reflection off copper,",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 65,
+    "start": 242.073,
+    "end": 248.693,
+    "text": "stay above the eye limit for 70–118 m, so the enclosure must be Class 1.",
+    "numbers_missing": [],
+    "words_heard": 0.9
+   },
+   {
     "cue": 66,
-    "start": 257.527,
-    "end": 262.117,
-    "text": "And nickel fume needs 97–99.9 % capture.",
+    "start": 248.743,
+    "end": 250.823,
+    "text": "Polished copper square to the beam can send",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 67,
-    "start": 262.567,
-    "end": 265.067,
-    "text": "So why build the DED at all?",
+    "start": 250.873,
+    "end": 258.153,
+    "text": "810–970 W back toward a wider fiber than CuDED-1 uses.",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.88
    },
    {
     "cue": 68,
-    "start": 265.117,
-    "end": 267.387,
-    "text": "It's the far better discovery machine.",
+    "start": 258.203,
+    "end": 263.083,
+    "text": "So the study asks for a 3–6° head tilt and a return photodiode,",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.86
    },
    {
     "cue": 69,
-    "start": 267.437,
-    "end": 271.327,
-    "text": "In the campaign twin, with the same 40 hours a week of people,",
+    "start": 263.133,
+    "end": 264.243,
+    "text": "neither designed in yet.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 70,
-    "start": 271.377,
-    "end": 277.067,
-    "text": "it screens about 540 compositions a year against the LPBF's 33,",
+    "start": 264.293,
+    "end": 269.516,
+    "text": "And nickel fume needs 97–99.9 % capture.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 71,
-    "start": 277.117,
-    "end": 281.617,
-    "text": "at about $53 of consumables each against $769.",
+    "start": 269.967,
+    "end": 272.417,
+    "text": "So why build the DED at all?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 72,
-    "start": 281.667,
-    "end": 286.487,
-    "text": "One atomizer run of about a kilogram feeds about 15 DED pads,",
+    "start": 272.467,
+    "end": 274.737,
+    "text": "It's the far better discovery machine.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 73,
-    "start": 286.537,
-    "end": 291.017,
-    "text": "while every LPBF composition needs its own atomizer lot.",
+    "start": 274.787,
+    "end": 278.677,
+    "text": "In the campaign twin, with the same 40 hours a week of people,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 74,
-    "start": 291.467,
-    "end": 295.547,
-    "text": "The twin assumes five feeders, which reach the whole composition box.",
+    "start": 278.727,
+    "end": 284.417,
+    "text": "it screens about 540 compositions a year against the LPBF's 33,",
     "numbers_missing": [],
-    "words_heard": 0.78
+    "words_heard": 1.0
    },
    {
     "cue": 75,
-    "start": 296.987,
-    "end": 300.757,
-    "text": "CuDED-1 is designed for three: the same count of compositions,",
+    "start": 284.467,
+    "end": 288.927,
+    "text": "at about $53 of consumables each against $769.",
     "numbers_missing": [],
-    "words_heard": 0.83
+    "words_heard": 1.0
    },
    {
     "cue": 76,
-    "start": 300.807,
-    "end": 304.567,
-    "text": "but spread over only 3–5 % of the box.",
+    "start": 288.977,
+    "end": 293.777,
+    "text": "One atomizer run of about a kilogram feeds about 15 DED pads,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 77,
-    "start": 304.617,
-    "end": 308.984,
-    "text": "Two more cost about $6,500, plus a fifth channel.",
+    "start": 293.827,
+    "end": 298.317,
+    "text": "while every LPBF composition needs its own atomizer lot.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 78,
-    "start": 309.433,
-    "end": 314.693,
-    "text": "The Pareto study's cheapest dense copper walls, at a risk score of 0.4 or less:",
+    "start": 298.767,
+    "end": 303.167,
+    "text": "The twin assumes five feeders, which reach the whole composition box.",
     "numbers_missing": [],
-    "words_heard": 0.89
+    "words_heard": 0.78
    },
    {
     "cue": 79,
-    "start": 314.743,
-    "end": 321.223,
-    "text": "for any copper alloy, pulsed MIG in a booth, about $36,000 and 11.5 weeks.",
+    "start": 303.217,
+    "end": 307.997,
+    "text": "CuDED-1 is designed for three: the same count of compositions,",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.83
    },
    {
     "cue": 80,
-    "start": 321.273,
-    "end": 327.213,
-    "text": "For pure copper, TIG with cold wire in an argon box, about $40,500.",
+    "start": 308.047,
+    "end": 311.787,
+    "text": "but spread over only 3–5 % of the box.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 81,
-    "start": 327.263,
-    "end": 331.143,
-    "text": "For powder-fed gradients, an 800 W infrared laser,",
-    "numbers_missing": [],
-    "words_heard": 0.83
-   },
-   {
-    "cue": 82,
-    "start": 331.193,
-    "end": 335.293,
-    "text": "about $68,000 and 21.3 weeks.",
+    "start": 311.837,
+    "end": 316.184,
+    "text": "Two more cost about $6,500, plus a fifth channel.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
+    "cue": 82,
+    "start": 316.633,
+    "end": 321.893,
+    "text": "The Pareto study's cheapest dense copper walls, at a risk score of 0.4 or less:",
+    "numbers_missing": [],
+    "words_heard": 0.89
+   },
+   {
     "cue": 83,
-    "start": 335.343,
-    "end": 339.833,
-    "text": "Arc wire is the cheapest dense route, but it can't use the atomizer's powder,",
+    "start": 321.943,
+    "end": 328.843,
+    "text": "for bronze or copper-nickel, pulsed MIG in a booth, about $36,000 and 11.5 weeks.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 84,
-    "start": 339.883,
-    "end": 343.183,
-    "text": "so the discovery machine is the laser powder design.",
+    "start": 328.893,
+    "end": 334.843,
+    "text": "For pure copper, TIG with cold wire in an argon box, about $40,500.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 85,
-    "start": 343.633,
-    "end": 345.913,
-    "text": "So, this month, with no regrets:",
+    "start": 334.893,
+    "end": 338.713,
+    "text": "For powder-fed gradients, an 800 W infrared laser,",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.83
    },
    {
     "cue": 86,
-    "start": 345.963,
-    "end": 350.093,
-    "text": "ask Facilities for the new circuit and the price of the interlocked panel.",
+    "start": 338.763,
+    "end": 342.783,
+    "text": "about $68,000 and 21.3 weeks.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 87,
-    "start": 350.143,
-    "end": 353.163,
-    "text": "Run a trial at Mines and Utah with the lab's bronze powder",
-    "numbers_missing": [],
-    "words_heard": 0.86
-   },
-   {
-    "cue": 88,
-    "start": 353.213,
-    "end": 356.293,
-    "text": "and a bought copper-nickel lot, before buying.",
+    "start": 342.833,
+    "end": 346.603,
+    "text": "Arc wire is cheapest, but it can't use the atomizer's powder,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
+    "cue": 88,
+    "start": 346.653,
+    "end": 349.733,
+    "text": "and the Mines trial gives the same walls at no capital,",
+    "numbers_missing": [],
+    "words_heard": 0.86
+   },
+   {
     "cue": 89,
-    "start": 356.343,
-    "end": 360.75,
-    "text": "And run the back-reflection study and the six CAD reconstruction children.",
+    "start": 349.783,
+    "end": 352.183,
+    "text": "so the study would skip the arc machine.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 90,
-    "start": 361.2,
-    "end": 363.41,
-    "text": "What would move the DED to first?",
+    "start": 352.633,
+    "end": 354.913,
+    "text": "So, this month, with no regrets:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 91,
-    "start": 363.46,
-    "end": 365.99,
-    "text": "First-year throughput as the only goal:",
+    "start": 354.963,
+    "end": 359.063,
+    "text": "ask Facilities for the new circuit and the price of the interlocked panel.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 92,
-    "start": 366.04,
-    "end": 368.29,
-    "text": "the twin gives 266 compositions",
+    "start": 359.113,
+    "end": 362.083,
+    "text": "Run a trial at Mines and Utah with the lab's bronze powder",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.86
    },
    {
     "cue": 93,
-    "start": 368.34,
-    "end": 371.37,
-    "text": "in the first year from the order with the DED first,",
+    "start": 362.133,
+    "end": 365.193,
+    "text": "and a bought copper-nickel lot, before buying.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 94,
-    "start": 371.42,
-    "end": 375.46,
-    "text": "against 183 with the LPBF first.",
+    "start": 365.243,
+    "end": 369.65,
+    "text": "And run the back-reflection study and the six CAD reconstruction children.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 95,
-    "start": 375.51,
-    "end": 378.52,
-    "text": "Or no usable aluminum powder from the atomizer,",
+    "start": 370.1,
+    "end": 372.31,
+    "text": "What would move the DED to first?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 96,
-    "start": 378.57,
-    "end": 381.11,
-    "text": "with no blended feed to fall back on.",
+    "start": 372.36,
+    "end": 374.86,
+    "text": "First-year throughput as the only goal:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 97,
-    "start": 381.16,
-    "end": 387.43,
-    "text": "A funded ONR Young Investigator proposal, or the LPBF slipping past its 15-week top,",
+    "start": 374.91,
+    "end": 377.5,
+    "text": "the twin gives 266 compositions",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 98,
-    "start": 387.48,
-    "end": 391.583,
-    "text": "would argue for starting the DED in parallel instead.",
+    "start": 377.55,
+    "end": 380.76,
+    "text": "in the first year from the order with the DED first,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 99,
-    "start": 392.033,
-    "end": 394.053,
-    "text": "Question one, for the PIs.",
+    "start": 380.81,
+    "end": 384.27,
+    "text": "against 183 with the LPBF first.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 100,
-    "start": 394.103,
-    "end": 397.783,
-    "text": "LPBF first and DED second: do you agree?",
+    "start": 384.32,
+    "end": 387.34,
+    "text": "Or no usable aluminum powder from the atomizer,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 101,
-    "start": 397.833,
-    "end": 399.553,
-    "text": "If not, what would change the order?",
+    "start": 387.39,
+    "end": 389.92,
+    "text": "with no blended feed to fall back on.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 102,
-    "start": 401.833,
-    "end": 402.913,
-    "text": "Question two.",
+    "start": 389.97,
+    "end": 393.89,
+    "text": "A funded ONR Young Investigator proposal, with a third student,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 103,
-    "start": 402.963,
-    "end": 404.983,
-    "text": "Must the first DED print pure copper,",
+    "start": 393.94,
+    "end": 397.23,
+    "text": "or the LPBF slipping past its 15-week top,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 104,
-    "start": 405.033,
-    "end": 407.913,
-    "text": "or are copper-nickel and bronze enough to start?",
+    "start": 397.28,
+    "end": 400.917,
+    "text": "would argue for starting the DED in parallel.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 105,
-    "start": 410.2,
-    "end": 412.38,
-    "text": "Question three, for the PIs.",
+    "start": 401.367,
+    "end": 406.147,
+    "text": "Question one. LPBF first and DED second: do you agree?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 106,
-    "start": 412.43,
-    "end": 416.15,
-    "text": "For power, the interlocked panel on the atomizer's transformer,",
+    "start": 406.197,
+    "end": 407.927,
+    "text": "If not, what would change the order?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 107,
-    "start": 416.2,
-    "end": 420.2,
-    "text": "with room for a 1.5 kW laser, or a new 40 A circuit?",
+    "start": 409.7,
+    "end": 410.78,
+    "text": "Question two.",
     "numbers_missing": [],
-    "words_heard": 0.8
+    "words_heard": 1.0
    },
    {
     "cue": 108,
-    "start": 422.433,
-    "end": 424.413,
-    "text": "Question four, for the PIs.",
+    "start": 410.83,
+    "end": 412.85,
+    "text": "Must the first DED print pure copper,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 109,
-    "start": 424.463,
-    "end": 428.953,
-    "text": "Leave room for five powder feeders, as the study suggests, or stay with three?",
+    "start": 412.9,
+    "end": 415.78,
+    "text": "or are copper-nickel and bronze enough to start?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 110,
-    "start": 431.2,
-    "end": 432.46,
-    "text": "Question five.",
+    "start": 417.567,
+    "end": 418.767,
+    "text": "Question three.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 111,
-    "start": 432.51,
-    "end": 435.36,
-    "text": "What should the trial at Mines and Utah settle first:",
+    "start": 418.817,
+    "end": 421.847,
+    "text": "Once Facilities prices both, which would you fund:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 112,
-    "start": 435.41,
-    "end": 438.92,
-    "text": "the laser power, the preheat, the feeder count, or local shielding?",
+    "start": 421.897,
+    "end": 425.337,
+    "text": "a new 40 A circuit, or the panel on the atomizer's transformer,",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 113,
-    "start": 441.367,
-    "end": 444.347,
-    "text": "Question six, for anyone who has run copper.",
+    "start": 425.387,
+    "end": 430.127,
+    "text": "interlocked so the two never run together, with room for 1.5 kW?",
     "numbers_missing": [],
-    "words_heard": 1.0
+    "words_heard": 0.88
    },
    {
     "cue": 114,
-    "start": 444.397,
-    "end": 447.747,
-    "text": "Have you seen back reflection damage a laser or a head?",
+    "start": 431.867,
+    "end": 432.947,
+    "text": "Question four.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 115,
-    "start": 447.797,
-    "end": 451.627,
-    "text": "Would a 3–6° tilt and a return photodiode have stopped it?",
+    "start": 432.997,
+    "end": 437.367,
+    "text": "Leave room for five powder feeders, as the study suggests, or stay with three?",
     "numbers_missing": [],
-    "words_heard": 0.83
+    "words_heard": 1.0
    },
    {
     "cue": 116,
-    "start": 453.8,
-    "end": 455.74,
-    "text": "Question seven, for students.",
+    "start": 439.133,
+    "end": 440.323,
+    "text": "Question five.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 117,
-    "start": 455.79,
-    "end": 459.14,
-    "text": "Which of the six DED subsystems would you take on?",
+    "start": 440.373,
+    "end": 443.103,
+    "text": "What should the trial at Mines and Utah settle first:",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 118,
-    "start": 459.19,
-    "end": 461.4,
-    "text": "Which parts would you buy, and which build?",
+    "start": 443.153,
+    "end": 446.293,
+    "text": "laser power, preheat, feeder count, or local shielding?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 119,
-    "start": 463.7,
-    "end": 469.38,
-    "text": "That's the study as merged in PR 471; its sources are linked in the description.",
+    "start": 448.233,
+    "end": 449.413,
+    "text": "Question six.",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 120,
-    "start": 469.43,
-    "end": 473.02,
-    "text": "Please answer in a comment that starts with the question's number.",
+    "start": 449.463,
+    "end": 452.793,
+    "text": "Have you seen back reflection damage a laser or a head?",
     "numbers_missing": [],
     "words_heard": 1.0
    },
    {
     "cue": 121,
-    "start": 473.07,
-    "end": 474.05,
+    "start": 452.843,
+    "end": 456.653,
+    "text": "Would a 3–6° tilt and a return photodiode have stopped it?",
+    "numbers_missing": [],
+    "words_heard": 0.83
+   },
+   {
+    "cue": 122,
+    "start": 458.3,
+    "end": 459.45,
+    "text": "Question seven.",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 123,
+    "start": 459.5,
+    "end": 462.95,
+    "text": "Which DED subsystem would you own: laser and fiber,",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 124,
+    "start": 463.0,
+    "end": 466.86,
+    "text": "head, feeders and gas, motion, enclosure, or lower bay?",
+    "numbers_missing": [],
+    "words_heard": 0.86
+   },
+   {
+    "cue": 125,
+    "start": 466.91,
+    "end": 468.5,
+    "text": "What would you buy, and what build?",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 126,
+    "start": 470.3,
+    "end": 473.56,
+    "text": "That's the study as merged in PR 471.",
+    "numbers_missing": [],
+    "words_heard": 1.0
+   },
+   {
+    "cue": 127,
+    "start": 473.61,
+    "end": 477.07,
+    "text": "Please answer in a comment that starts with the question's number.",
+    "numbers_missing": [],
+    "words_heard": 0.86
+   },
+   {
+    "cue": 128,
+    "start": 477.12,
+    "end": 478.15,
     "text": "Thank you.",
     "numbers_missing": [],
     "words_heard": 1.0
    }
   ]
  },
- "words_heard_total": 1212,
+ "words_heard_total": 1246,
  "fails": [],
  "ok": true
 }

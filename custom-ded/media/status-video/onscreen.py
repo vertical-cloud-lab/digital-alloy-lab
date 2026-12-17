@@ -43,6 +43,9 @@ V = {
     "height_rack": (1992, F("1,992 mm tall", README, "the machine is 1,992 mm tall")),
     "clashes": (0, F("0 clashes in 7 build states", README, "with 0 clashes in 7 build states")),
     "rack_clash": (0, F("rack variant: 0 clashes, 200 mm fiber bend", README, "It has 0 clashes and a 200 mm fiber bend")),
+    "bend_rack": (200, F("rack variant: a 200 mm fiber bend", README, "It has 0 clashes and a 200 mm fiber bend")),
+    "bend_base": (67, F("baseline: a 67 mm fiber bend with the real laser's connectors (estimate)", "custom-ded/cad/README.md",
+                        "connectors (estimate) leaves only a 67 mm fiber bend")),
     "rack_footprint": ((2460, 871), F("2,460 × 871 mm with the rack", README,
                                       "The footprint with the rack is 2,460 × 871 mm")),
     "rack_cost": ((1500, 2000), F("the rack adds about $1,500–2,000 (estimates)", README,
@@ -70,6 +73,10 @@ V = {
     "twin_feeders": (5, F("five feeders", README, "The twin assumes the five feeders that reach the whole box")),
     "twin_hours_both": ((40, 60), F("40 h a week of people for one machine, 60 for both", CMP,
                                     "40 a week for one machine, 60 for both")),
+    "blended": (158, F("a blended feed lifts the LPBF to 158 a year", CMP, "a feed that skips the atomizer does (Bb: 158)")),
+    "char_hours": ((1.5, 3.5), F("characterization time 1.5–3.5 h a composition, an estimate that decides the DED's count",
+                                 CMP, "**Characterization time** (1.5-3.5 hours a composition) is an estimate and decides "
+                                      "the DED's count.")),
     # feeders (decisions.md, decision 5)
     "reach": (((3, 5), 40, 100), F("3 feeders 3–5 %, best 4 40 %, 5 100 %", DEC,
                                    "Three feeders reach 3–5 % of the Cu-Ni-Al-Fe-Mn box, the best four 40 %, five 100 %")),
