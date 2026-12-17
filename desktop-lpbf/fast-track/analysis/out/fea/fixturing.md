@@ -103,8 +103,9 @@ $500 lower at the top).
 **Since 2026-12-13** (PR 294) the safety kit is trimmed for a sealed Class 1 machine (no service barrier, three pairs
 of eyewear, the lit sign and the dispenser as options;
 [`../../../day0/safety-equipment.md`](../../../day0/safety-equipment.md)). With these lines and the trimmed kit,
-`out/costs.csv` gives FT-0 $35,000–57,500, FT-1 $48,500–78,000 and FT-1V $54,500–82,000
-([`../../../README.md`](../../../README.md) §3.8).
+`out/costs.csv` gave FT-0 $35,000–57,500, FT-1 $48,500–78,000 and FT-1V $54,500–82,000; since 2026-12-17, with
+the building-water loop L10w counted in place of the chiller L10 (issue 493), $37,500–60,500, $51,000–81,000 and
+$57,000–85,000 ([`../../../README.md`](../../../README.md) §3.8).
 
 **Clash check** ([`cad/ft_fixture_check.py`](../../../cad/ft_fixture_check.py) →
 [`cad/out/fixture-clashes.json`](../../../cad/out/fixture-clashes.json)). Every fixturing part, plus the mast's ties

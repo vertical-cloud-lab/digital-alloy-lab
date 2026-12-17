@@ -1,0 +1,23 @@
+{
+ "empty_made_part_holes": 183,
+ "by_resolution": {
+  "drawn in the same part": 4,
+  "counted, not drawn": 94,
+  "no screw: another part fills it": 11,
+  "unused on FT-1": 2,
+  "screw changed in this pass": 8,
+  "screw added in this pass": 4,
+  "flag: design open": 4,
+  "no screw: gas holes": 56
+ },
+ "ch3_banners": 51,
+ "ch3_by_status": {
+  "flagged": 7,
+  "not a BOM item": 10,
+  "matches the BOM": 31,
+  "changed in this pass": 2,
+  "resolved in this pass": 1
+ },
+ "screw_rows_FT-1": 59,
+ "screws_FT-1": 493
+}

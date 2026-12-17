@@ -223,6 +223,8 @@ SWAP = {
 # every other line FT-0 or FT-1 buys, with the reason it is left out
 DROP = {
     "L10": "replaced by L10p1",
+    "L10w": "the building-water loop that replaced L10 in parts.csv (#493): the lean FT-1 keeps the cheapest chiller, "
+            "L10p1, in its place",
     "H2": "replaced by H2b",
     "M2": "the Zaber X-VSR20A piston stage: replaced by Thorlabs' KMTS50E/M bundle (one O-ring in the gland)",
     "C5": "split: the PS14S 48 V supply goes on the Zaber order, the 24 V supply is Mean Well's at Mouser",

@@ -492,8 +492,8 @@ beat(S3, "B8: threaded inserts in the maple top",
 # --- holding the machine to the bench ----------------------------------------------------------------------
 S4 = "Held to the bench"
 beat(S4, "The frame's fixings, as the build reaches them",
-     (("These fixings go in during chapter 3. One to catch: version 4's procedure still screws the front "
-     'posts down with wood screws. Issue 409 replaced those with thick plates.')),
+     (("These fixings go in during chapter 3. Issue 409 put the front posts on thick plates, bolted through "
+     "the bench, where version 4 had L feet on wood screws.")),
      tbl("Issue 409's fixings (parts.csv B2–B10)", ["Line", "What", "Cost"],
          [["B2", "front-post foot plates", part_cost("B2")],
           ["B3", "base-frame hold-downs", part_cost("B3")],
@@ -504,7 +504,7 @@ beat(S4, "The frame's fixings, as the build reaches them",
           ["B10", "base-frame knee braces", part_cost("B10", 2)],
           ["B1–B10", "all, a machine", "$1,707–2,162"]],
          ["estimate", "estimate", "estimate", "estimate", "estimate", "estimate", "source", "source"]),
-     gap="Conflict: v4's procedure (S1-031, S1-181) still has round 3's L feet on #10 wood screws", min_s=9)
+     min_s=9)
 
 beat(S4, "B2: front-post foot plates",
      (('Each front post stands on a five-eighths inch aluminum plate, bolted through the top. A flat-head '
@@ -701,21 +701,20 @@ beat(S7, "Why the laser needs water",
          L("Loop sized for", "2.5 kW at 11.5 L/min", "model")]),
      [F("Laser", "YLR-400-SM-EOS (L1), 6U", "source"),
       F("Cooling", "water: no fans or vents", "source"),
-      F("cooling.py's FT-1", "the air-cooled 300 W laser", "source")],
-     "Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1")
+      F("cooling.py sizes", "FT-0 to FT-1V, all on L1", "model")])
 
 beat(S7, "Loop or chiller: the decision",
      (('A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller '
-     'costs about $2,000 to $4,500 and needs one. The parts list still counts the chiller.')),
+     'costs about $2,000 to $4,500 and needs one. The parts list counts the loop; the chiller is the fallback.')),
      tbl("cooling/README.md §3.1 (with the Facilities work each needs)", ["", "Building loop", "Chiller (CW-6000DN)"],
          [["Cost", "$4,000–5,500", "$2,000–4,500"],
           ["New circuit", "none", "120 V, 20 A, dedicated"],
           ["Heat into the room", "0.3 kW", "1.9–2.5 kW"],
           ["Lead time", "days, plus Facilities' tie-in", "days, plus the circuit"],
           ["If the building water stops", "safe stop in 1.6–2.9 min", "no effect"],
-          ["In parts.csv for FT-1", "L10w, quantity 0", "L10, $1,000–2,500"]],
+          ["In parts.csv for FT-1", f"L10w, {part_cost('L10w')}", "L10, at 0 since Dec 16"]],
          ["estimate", "source", "model", "estimate", "model", "source"]),
-     gap="Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0)", min_s=9)
+     gap="Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback", min_s=9)
 
 beat(S7, "Why not the atomizer's own loop",
      (("Why not share the atomizer's loop? It runs only with the atomizer, a leak on our side would trip it,"
@@ -779,9 +778,8 @@ beat(S7, "Building side 1: valve, strainer, solenoid",
       F("Strainer", "Watts LF777SI, 3/4 in., 20 mesh", "source"),
       F("Solenoid", "Burkert 6213, 1/2 in., NC, 24 V DC", "source"),
       F("Solenoid lead time", "made to order: weeks", "source"),
-      F("In-stock fallback", "ASCO 8210G002, if the tap gives 0.35–0.5 bar", "source"),
-      F("Sealant", "PTFE tape", "source")],
-     "Conflict: the ASCO fallback needs 0.35 bar (README) or 0.5 bar (parts-loop.csv)")
+      F("In-stock fallback", "ASCO 8210G002, if the tap gives ≥ 0.5 bar", "model"),
+      F("Sealant", "PTFE tape", "source")])
 
 beat(S7, "Building side 2: the flow cap and control valve",
      ('Next, a globe valve set once to cap our draw at 8 L/min, so the atomizer keeps its share. Then the '
@@ -799,11 +797,10 @@ beat(S7, "Building side 3: exchanger, rotameter, check valve",
      img(f"{A}/loop-b3.png"),
      [F("Exchanger", "Duda B3-12A, 40 plates, 0.48 m²", "source"),
       F("Ports; rating", "3/4 in. NPT; 10 bar", "source"),
-      F("Plates", "304 (parts-loop.csv) or 316 (README)?", "gap"),
+      F("Plates", "304 stainless, copper brazed", "source"),
       F("Rotameter", "Dwyer VFB, 0.6–5 gpm", "source"),
       F("Check valve", "3/4 in. brass spring check", "estimate"),
-      F("Back-flush", "2 ball valves around the exchanger", "source")],
-     "Conflict: the plates are 304 stainless in parts-loop.csv, 316 in the README and the Facilities letter")
+      F("Back-flush", "2 ball valves around the exchanger", "source")])
 
 beat(S7, "Loop side 1: tank, level switch, pump",
      ('On the loop side, a 5 gallon tank with a low-level float switch feeds a rotary-vane pump, which '
@@ -868,19 +865,20 @@ beat(S7, "The trip string: water faults stop the laser",
      "Not in ftctl or io-list.csv yet: this relay (K5 is the door sign's there), the pump's contactor")
 
 beat(S7, "Leak check: pressure-test the skid",
-     (('Pressure-test the skid with water at 5 bar for 30 minutes, the laser and head off the loop. But 5 '
-     'bar is above the relief setting, and no pass figure is given.')),
+     (('Pressure-test the skid with water in two parts, 30 minutes each. The building side goes to 5 bar. '
+     'The loop side, with the laser and head valved off, goes to 2.8 bar, so the relief stays shut. It passes '
+     'if the gauge holds and every joint stays dry.')),
      lst("Pressure test (cooling/README.md §2.7, step 1)", [
          L("Facilities tests its side of the tie-in", "their method", "gap"),
-         L("Laser and head off the loop; ends capped"),
-         L("Skid: water at 5 bar", "30 min", "source"),
+         L("Building side: water at 5 bar", "30 min", "source"),
+         L("Its lowest rating: the rotameter", "6.9 bar", "source"),
+         L("Loop side: laser and head valved off", "2.8 bar, 30 min", "source"),
          L("Relief opens at", f"{SEC['relief_set_bar']} bar", "estimate"),
          L("Laser's limit; head's limit", "3.5; 4 bar", "source"),
-         L("Exchanger's rating", "10 bar", "source"),
-         L("Pass: no leak, no gauge drop", "not stated", "gap")]),
+         L("Pass: no fall on the gauge, every joint dry", "each 30 min", "source")]),
      [F("Tool", "hand test pump and gauge", "estimate"),
-      F("Time", "30 min hold, 1 h in all", "estimate")],
-     "Not resolved: the 5 bar test is above the relief's 3.1 bar; no pass criterion given", min_s=8)
+      F("Time", "2 × 30 min holds, 1.5 h in all", "estimate")],
+     "Open with Facilities: their test of the tie-in, and whether they set ours (question 8)", min_s=8)
 
 beat(S7, "Fill, bleed and flush",
      (('Fill with distilled water and inhibitor through the filter, about 16.6 liters, and run on the bypass'
@@ -957,34 +955,34 @@ beat(S7, "If the building water stops",
 
 beat(S7, "If Facilities says no: the chiller",
      ((("If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power "
-     'budget still sizes that circuit for a smaller chiller, too weak here.'))),
+     "budget lists it as circuit C. A smaller chiller wouldn't keep up."))),
      lst("The fallback (cooling/README.md §3)", [
          L("TEYU CW-6000DN: cooling", "3.14 kW", "source"),
          L("Its draw at 110 V", "7.5–17.4 A", "source"),
          L("Circuit C: a dedicated 120 V circuit", "20 A", "source"),
          L("Price (eBay snippets)", "$1,700–2,333", "source"),
          L("Heat into the room", "1.9–2.5 kW", "model"),
-         L("power-budget.csv's circuit C: CW-5200 class", "6.7 A", "source"),
-         L("CW-5200 for this laser: too weak", "1.43 < 1.8 kW", "model")]),
+         L("A CW-5200 for this laser: too weak", "1.43 < 1.8 kW", "model")]),
      [F("With the circuit", "$2,000–4,500", "estimate"),
-      F("Lead time", "days, plus the circuit", "estimate")],
-     "Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A)")
+      F("Lead time", "days, plus the circuit", "estimate"),
+      F("power-budget.csv, circuit C", f"{power_total('C')['max_A_at_supply']} A", "source")])
 
 # --- power ---------------------------------------------------------------------------------------------------
 S8 = "Power"
-A_, B_, C_, D_ = (power_total(c) for c in "ABCD")
+A_, B_, C_, D_, F_ = (power_total(c) for c in "ABCDF")
 beat(S8, "The machine's circuits",
-     (("Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, and D only for "
-     "the lit sign. The loop's pump takes an ordinary outlet.")),
+     (("Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, if Facilities "
+     "refuses the loop, and D only for the lit sign. The loop's pump takes an ordinary outlet.")),
      tbl("control/power-budget.csv", ["Circuit", "Feeds", "Typical", "Max"],
          [["A: 208/240 V, 2-pole, 15 A", "the laser", f"{float(A_['typical_W']):,.0f} W", f"{A_['max_A_at_supply']} A"],
           ["B: 120 V, 20 A", "PC, head, heaters, 24 V, stages, Pi", f"{float(B_['typical_W']):,.0f} W",
            f"{B_['max_A_at_supply']} A"],
-          ["C: 120 V, 15–20 A", "a chiller, if used", f"{float(C_['typical_W']):,.0f} W",
+          ["C: 120 V, 20 A, dedicated", "the chiller, if the loop is refused", f"{float(C_['typical_W']):,.0f} W",
            f"{C_['max_A_at_supply']} A"],
           ["D: any 120 V outlet by the doors", "the lit sign, if the LSO wants it", f"{float(D_['typical_W']):,.0f} W",
            f"{D_['max_A_at_supply']} A"],
-          ["An outlet, not B", "the loop's pump (W3)", "250–400 W", "5.0 A"]],
+          ["F: an outlet, not B", "the loop's pump (W3)", f"{float(F_['typical_W']):,.0f} W",
+           f"{F_['max_A_at_supply']} A"]],
          ["estimate", "estimate", "estimate", "source", "source"]),
      [F("Circuit A", "dedicated, lockable disconnect", "source"),
       F("Circuit B, in CB 154", "which circuit: not settled", "gap"),
@@ -1144,7 +1142,7 @@ beat(S10, "Still open with Facilities, EHS and the LSO",
           ["LSO", "Class 1 in operation; sign wording; labels"],
           ["On site", "wall, slab, grade, doorway, atomizer position"],
           ["The design", "dew-point check; cooling relay; pump contactor; bleed"],
-          ["The design", "the 5 bar test vs the relief; laser lift plan"]],
+          ["The design", "laser lift plan"]],
          ["gap"] * 10), min_s=11)
 
 beat(S10, "Chapter 6 picks up from here",

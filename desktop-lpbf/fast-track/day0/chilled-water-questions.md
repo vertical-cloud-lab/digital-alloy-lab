@@ -18,7 +18,7 @@ it. Questions 8–12 shape the details.
   elastomeric foam unless you require copper. The skid sits on a 24 × 36 in. drip tray with a leak sensor.
 - On the skid, building water passes a strainer and a **normally closed 24 V solenoid valve**. The valve shuts when
   the machine is off or the leak sensor trips. Next come a globe valve set once to **cap the draw at 8 L/min**, a
-  modulating control valve, the heat exchanger (316 stainless plates, copper braze), a rotameter and a check valve on
+  modulating control valve, the heat exchanger (304 stainless plates, copper braze), a rotameter and a check valve on
   the return.
 - **Typical draw: about 3 L/min at full load** (2.5 kW at a 7 °C supply), returning at about 20–23 °C. That is about
   1.4 L/min over a normal build, and none when the machine is off.
@@ -44,9 +44,12 @@ it. Questions 8–12 shape the details.
    may the lab run the line from your valves? Is it a revision to R4939 or a new work order? How long would approval
    and the work take, and what would it cost?
 8. **Materials and codes.** Is PEX acceptable on a chilled-water branch, or must it be copper? Do you require a
-   backflow preventer or a particular check valve? What insulation do you require? Do you pressure-test our side?
+   backflow preventer or a particular check valve? What insulation do you require? Do you pressure-test our side,
+   or set the test we should run? We planned 5 bar for 30 min on the skid's building side, passing with no fall on
+   the gauge and no wet joint.
 9. **Water treatment.** What is in the building loop (glycol, an inhibitor)? Are there limits on what it may touch?
-   Ours: 316 stainless and copper braze in the heat exchanger, lead-free brass valves, PEX or copper line.
+   Ours: 304 stainless and copper braze in the heat exchanger, lead-free brass valves, PEX or copper line. If you
+   require 316, the same maker's 316 units are nickel-brazed.
 10. **Metering.** Is chilled water metered or charged back to the lab?
 11. **The room, if we buy a chiller instead.** Can CB 154's HVAC take 2–2.5 kW more heat, around the clock during
     builds? What temperature and humidity is the room designed for? The atomizer's maker asks for 70 % RH or less,
@@ -79,7 +82,7 @@ it. Questions 8–12 shape the details.
 > 7. who would make the tie-in and run the line about 9 m to the bench, whether it's a revision to R4939 or a new
 >    work order, how long it would take and what it would cost;
 > 8. whether PEX is acceptable or it must be copper, and any backflow, insulation or pressure-test requirements;
-> 9. what treatment is in the loop and any material limits (ours: 316 stainless, copper braze, lead-free brass);
+> 9. what treatment is in the loop and any material limits (ours: 304 stainless, copper braze, lead-free brass);
 > 10. whether chilled water is metered or charged back.
 >
 > If the branch isn't possible, we'd instead need a dedicated 120 V 20 A circuit for a chiller, and to know

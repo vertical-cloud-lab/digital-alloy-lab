@@ -2,6 +2,8 @@
 
 Physics (lumped, parameters in ftctl.config with their sources):
 - gas: well-mixed box of mixing_factor x box_volume_L; argon, vent air and leak air flow in, the mixture flows out;
+  the start-up purge (#493) runs once-through at purge_flow_Lpm through G9's low diffuser, a box of
+  purge_mixing_factor x box_volume_L (fitted to the purge CFD), until the box first gets under o2_start_ppm;
   the leak is sized so the O2 floor at the build flow is Gas.floor_ppm; the analyzer is a first-order lag (T90);
 - heat: plate and well block, each with its heaters (on only while K1 and K2 are closed), losses to the box air,
   and the argon gap between them; laser heat = absorptivity x the layer's energy, spread over the list time; box air
@@ -42,6 +44,10 @@ class SimWorld:
         self.room_o2_pct = 20.9
         self.argon_used_L = 0.0
         self.trace_cell_air_s = 0.0
+        # #493: a box full of air is purged through G9's low diffuser (nozzle off, the top vent open) until it first
+        # gets under o2_start_ppm; then the vent is closed and the nozzle's cross-flow takes over. A vent of air
+        # after a build sets it again for the next purge
+        self.diffuser_purge = True
         # #426, the recirculating loop (Gas.loop): the blower runs only while its relay is on AND K4 and the box
         # pressure switch (BOX_P_OK, closed above +2 mbar) are closed: both sit in the relay's coil (io-list G-10, G-12)
         self.blower_running = False
@@ -178,10 +184,13 @@ class SimWorld:
         box_p_ok = g.loop and not self.hose_off           # a box open to the room can't hold +2 mbar
         self.blower_running = (g.loop and bool(io.get("BLOWER")) and room_ok and box_p_ok   # K4 and BOX_P_OK in its
                                and not self.blower_failed)                                  # relay's coil
+        purge = False
         if g.loop:     # loop: ARGON is the purge and the boost (the flowmeter at the purge flow), ARGON_LOW the bleed
             q_ar = (g.purge_flow_Lpm if io.get("ARGON") else 0.0) + (g.bleed_Lpm if io.get("ARGON_LOW") else 0.0)
-        else:
-            q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
+        else:          # #493: the start-up purge goes through G9's low diffuser at the purge flow, then the nozzle
+            purge = bool(io.get("ARGON")) and self.diffuser_purge
+            q_main = g.purge_flow_Lpm if purge else g.build_flow_Lpm
+            q_ar = (q_main if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
         q_ar = q_ar if room_ok else 0.0
         q_air = (self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
                  + (g.loop_flow_Lpm if self.blower_running and self.suction_open else 0.0))
@@ -189,8 +198,12 @@ class SimWorld:
         self.argon_used_L += q_ar * dt / 60.0
         if q > 0:
             css = (q_ar * g.argon_o2_ppm + q_air * g.air_o2_ppm) / q
-            k = q / 60.0 / (g.mixing_factor * g.box_volume_L)
+            k = q / 60.0 / ((g.purge_mixing_factor if purge else g.mixing_factor) * g.box_volume_L)
             self.o2 = css + (self.o2 - css) * math.exp(-k * dt)
+        if purge and self.o2 < g.o2_start_ppm:
+            self.diffuser_purge = False        # #493: purged: the vent is closed and the nozzle takes the argon
+        if io.get("VENT"):
+            self.diffuser_purge = True         # air back in: the next purge starts at the diffuser again
         # #426: in the loop the sample is taken from the blower's outlet and returned to its inlet, so it flows only
         # while the blower runs; stopped, the cell holds the last gas it saw
         if io.get("TRACE_SAMPLE") and not self.trace_valve_stuck and (self.blower_running or not g.loop):
@@ -207,7 +220,7 @@ class SimWorld:
         q_h = q + q_dry
         if q_h > 0:
             css = (q_ar * g.argon_h2o_ppm + q_air * g.air_h2o_ppm + g.h2o_src_mL_min * 1e3 + q_dry * g.dryer_out_ppm) / q_h
-            k = q_h / 60.0 / (g.mixing_factor * g.box_volume_L)
+            k = q_h / 60.0 / ((g.purge_mixing_factor if purge else g.mixing_factor) * g.box_volume_L)
             self.h2o = css + (self.h2o - css) * math.exp(-k * dt)
 
     def _heat(self, t0, t1, dt):

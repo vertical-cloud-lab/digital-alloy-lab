@@ -35,7 +35,7 @@ the usual feed on commercial machines (section 2), but on FT-1:
    $4,500–5,500 and the T3 about $6,000–8,500 (section 6).
 4. **It doesn't save powder or help the robot.** At dose factor 2 the chamber holds about what the hopper holds: 174 g
    against 164 g for the tensile bars, and 35 g against about 42 g on the Ø40. Neither can be filled from a bottle
-   through the 21° door. A lance from a bench-mounted arm reaches the hopper with at least 4 mm to spare and misses
+   with the door at 21° (section 5; not re-run at the 25° it swings free to, issue 493). A lance from a bench-mounted arm reaches the hopper with at least 4 mm to spare and misses
    over the chamber by 4 mm on the way out. A chamber cartridge can't be swapped through the door (section 5.2).
 5. **Its real advantage is a dose set by volume.** A step lifts the same volume whatever the lot. The hopper's dose
    depends on how the powder flows: each lot's pulse is set on the bench before its first build, and 316L runs free
@@ -445,7 +445,8 @@ after the return.
 [`mujoco/robot_access.py`](mujoco/robot_access.py) writes [`out/mujoco/robot_access.md`](out/mujoco/robot_access.md)
 and ten views. It places a UR10e with a Robotiq 2F-85 (mujoco_menagerie `370c439`, as in `analysis/robot/`) against
 FT-1 as drawn in `cad/ft_model.py`, with each solid as a convex hull. Two placements were tried, a MiR250 at the bench
-front and an arm bolted to the bench, with the door at its built 21° or with the lid off. The jobs are a bottle
+front and an arm bolted to the bench, with the door at 21° (`P["door_open_deg"]`, labeled "as built" in the tables;
+it swings free to 25°, issue 493, and the study wasn't re-run there) or with the lid off. The jobs are a bottle
 poured into the T3 hopper or the chamber, a 260 mm fill lance, and lifting out a chamber cartridge. The tables give
 clearances in mm; negative means a collision.
 
@@ -457,7 +458,7 @@ clearances in mm; negative means a collision.
 | 260 mm lance over the dose chamber | +8.6, no IK on the way out | +6.0 at the pose, −4.0 on the way out (box's front wall) | the same |
 | Lift a chamber cartridge out | −9.0 | −9.1 | +10.4 at the pose, −24 on the way out |
 
-- **Neither feed can take a bottle through the 21° door.** The wrist hits the door's window bore or the box's front
+- **Neither feed can take a bottle through the door at 21°.** The wrist hits the door's window bore or the box's front
   wall.
 - **A lance from a bench-mounted arm reaches the hopper** with 4 mm to spare at the pose and 9 mm on the way out.
   Over the chamber it comes within 4 mm of working.
@@ -546,7 +547,7 @@ same stage and protocol ftctl already drives (M2), stands 45 mm out to −x and 
 | **Control** | pulse, brake, start the stroke 0.24 s later | a third axis on the daisy chain; an interlock (no step until the cord is parked; section 5.1); a bleed tied to the step rate | Hopper |
 | **Fit in FT-1** | in place | Ø40 fits. T3: 85 mm deep, through the box floor; its drive doesn't fit under the box | Hopper on the T3 |
 | **Layer time** | T3 5.68 s, Ø40 3.42 s | T3 6.04 s, Ø40 3.51 s; a build at most +2.2 min | Neither |
-| **Robot automation** (UR10e, through the 21° door) | a lance from a bench-mounted arm: +4 mm at the pose, +9 mm on the way out | a lance: +6 mm at the pose, −4 mm on the way out; a cartridge swap fails | Hopper, slightly. Neither takes a bottle |
+| **Robot automation** (UR10e, door at 21°) | a lance from a bench-mounted arm: +4 mm at the pose, +9 mm on the way out | a lance: +6 mm at the pose, −4 mm on the way out; a cartridge swap fails | Hopper, slightly. Neither takes a bottle |
 | **Alloy changeover and cleaning** | the hopper lifts off the carriage; the slit and walls are washed | a 36 mm deep pocket with R2 corners, the rope seal replaced, powder under the head and in the gland, the plenum blown out | Hopper |
 | **Risks** | dose scatter with lot and humidity; free-flowing alloys need the shutter; the slit can bridge | seal leakage and fiber shedding (Freemelt and Boeing patents); seal drag at 200 °C unknown; the bleed may fluidize the fines; force and stick-slip pushing a tall column (Ovarlez et al. 2001) | Hopper: fewer, and already handled in #413 |
 
@@ -585,7 +586,7 @@ on the runner for two layers and not started, as asked.
 - **DEM, one chamber or two** (section 3.4), and the bed piston's own powder (section 3.5).
 - **Video** of the dose and the spread, chamber over hopper ([mp4](out/dem/dose_spread_pair.mp4), the GIF at the top).
 - **Fit and layer time:** where a chamber fits along the X-LSM150B's stroke, its depth and dose for each build, and the layer time against today's (section 4, [`layout_time.py`](layout_time.py)).
-- **MuJoCo:** the recoat sequence on ftctl's own moves (feed up, cord across, bed down), and the UR10e refilling or swapping a chamber through the 21° door (sections 4 and 5).
+- **MuJoCo:** the recoat sequence on ftctl's own moves (feed up, cord across, bed down), and the UR10e refilling or swapping a chamber through the door at 21° (sections 4 and 5).
 - **CadQuery:** chamber, piston, rope seal, drive and argon bleed for the Ø40 and the T3, and a BOM with prices checked on 2026-12-16 (section 6, [`out/cad/`](out/cad/README.md)).
 - **Head to head and a recommendation** (section 7).
 - **A ready-to-run ORC job** for 20 layers over a melting part (section 8, [`cluster/`](cluster/README.md)), smoke-tested for two layers on the runner and not started, as asked.

@@ -185,15 +185,21 @@ def single_line():
         ax.text(22.8, yy + 0.42, p, fontsize=7.5, va="center")
         arrow(ax, (5.5, 9.6), (7.0, yy + 0.42), RED, "", lw=1.0)
     ax.text(22.8, 13.45, "typical / max", fontsize=7.5, color=GREY)
-    box(ax, 0.3, 2.6, 5.2, 2.4, "Circuit C (only if the laser\nis water-cooled)\n120 V, 15-20 A", fc="#fde0dd", fs=8)
-    box(ax, 7.0, 3.1, 9.5, 1.4, "chiller ~1.4 kW cooling (TEYU CW-5200 class):\n0.57-0.79 kW, up to 6.7 A at 110 V",
-        fc="#fff5eb", fs=8)
-    arrow(ax, (5.5, 3.8), (7.0, 3.8), RED, "", lw=1.6)
+    # #493: the building-water loop L10w is counted, so its pump takes a receptacle (F); the chiller (C) is the fallback
+    box(ax, 0.3, 3.5, 5.2, 1.9, "Circuit C (only if Facilities\nrefuses the building-water loop)\n120 V, 20 A, dedicated",
+        fc="#fde0dd", fs=8)
+    box(ax, 7.0, 3.85, 9.5, 1.2, "chiller TEYU CW-6000DN, 3.14 kW cooling (L10, at 0):\n~0.8 kW typical (estimate), "
+        "up to 17.4 A at 110 V", fc="#fff5eb", fs=8)
+    arrow(ax, (5.5, 4.45), (7.0, 4.45), RED, "", lw=1.6)
+    box(ax, 0.3, 1.3, 5.2, 1.9, "Circuit F\nany 120 V receptacle with\n5 A to spare, not B", fc="#fde0dd", fs=8)
+    box(ax, 7.0, 1.65, 9.5, 1.2, "building-water loop's pump (L10w; Procon 803, 1/4 hp):\n~325 W typical (estimate), "
+        "5.0 A at 115 V", fc="#fff5eb", fs=8)
+    arrow(ax, (5.5, 2.25), (7.0, 2.25), RED, "", lw=1.6)
     box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
         "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
         "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
-    ax.text(0.3, 1.2, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
-            "C if water-cooled; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
+    ax.text(0.3, 0.1, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
+            "F (5 A, not B); C only if Facilities refuses the loop; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
             "inrush coordination (LRS-350-24 cold start 60 A; the laser's inrush is not published), earth leakage, "
             "available fault current.", fontsize=7.5, color=GREY, va="bottom")
     return fig

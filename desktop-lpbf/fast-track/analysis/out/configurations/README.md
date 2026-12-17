@@ -93,9 +93,9 @@ sheet speeds are good to about 2 % on the Ø40 bed and 5 % on the three-bar bed;
 | Machine | What it builds | Cost with the planned laser | Weeks to first tracks | Weeks to first coupons | Weeks to first bars | Shop hours, expected | O₂ expected, ppm | Argon, L/min | Argon a build, m³ | Build time, h |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `FT-0` | single tracks and one-layer pads on a Ø40 mm plate, spread by hand | $29,000 to $46,500 | 2.6 to 7.1 | – | – | 138 | 100-1000 | 27 | – | – |
-| `FT-1-d40` | Ø30 mm × 15 mm (density cubes) | $37,500 to $57,000 | 3.4 to 9.3 | 4.4 to 11.3 | – | 172 | 100-1000 | 27 | 2.83-3.88 | 0.8-1.6 |
+| `FT-1-d40` | Ø30 mm × 15 mm (density cubes) | $37,500 to $57,000 | 3.4 to 9.3 | 4.4 to 11.3 | – | 172 | 100-1000 | 27 | 2.11-3.16 | 0.8-1.6 |
 | `FT-1T3` | 112 × 51 mm plate: three tensile-bar blanks, 11 mm tall | $42,500 to $67,500 | 3.4 to 9.3 | 4.4 to 11.3 | 4.8 to 12.3 | 262 | 100-1000 | 86 | 14.9-15.3 | 4.1-6.2 |
-| `FT-1V` | Ø30 mm × 15 mm, in a vacuum cube | $49,000 to $71,500 | 4.4 to 12.2 | 5.4 to 14.2 | – | 235 | under 100 | 27 | 2.83-3.88 | 0.8-1.6 |
+| `FT-1V` | Ø30 mm × 15 mm, in a vacuum cube | $49,000 to $71,500 | 4.4 to 12.2 | 5.4 to 14.2 | – | 235 | under 100 | 27 | 2.11-3.16 | 0.8-1.6 |
 | `PR266` | Ø25 to Ø75 mm × 40 mm, Ø50 × 110 mm, and three bars | $123,500 to $196,000 | – | 8.0 to 14.0 | – | 359 | under 100, ideally about 10 | 240 | recirculated; about 42 m3 only if run once-through | about 2.9 (three bars) |
 
 **Thermal, gas, structure, powder and power**
