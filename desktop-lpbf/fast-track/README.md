@@ -10,10 +10,11 @@ person, or reviewed by BYU's Laser Safety Officer (LSO) or EHS.
 in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
-for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,746, $254 under; [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
-Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
-later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
+for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $35,000 of hardware with tax and
+shipping where known ($34,987 with the build powder, $13 under; [`budget-35k/t3.md`](budget-35k/t3.md), issue 495).
+That needs the T3 block from Xometry with its bore, and the Nilfisk vacuum to pass. The second cylinder and its header
+wait for EHS, so a T3 build changes cylinders partway until then. About $32,000 more waits for a later budget: the
+monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
 BYU's own shop time (about $9,500) is labor and sits outside the cap; bought services count. The cut plan is in
 [`budget-35k/`](budget-35k/README.md), each row of `parts.csv` and `bom-full/bom-full.csv` carries a `phase` column
 (`now`, `later`), and `bom-full/check.py` fails if the `now` total passes $35,000. The cost ranges further down are
