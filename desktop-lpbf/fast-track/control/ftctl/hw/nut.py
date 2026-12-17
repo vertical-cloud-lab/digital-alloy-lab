@@ -1,7 +1,7 @@
 """The UPS on the controls, read over NUT (Network UPS Tools), for the Pi node (issue 490).
 
 The Eaton 5PX G2 drawn for PR 266 (electrical-bom.csv E9-12) has a USB port that is a USB HID power device. NUT's
-`usbhid-ups` driver reads it on the Pi, and `upsd` serves it on 127.0.0.1:3493 (setup in control/recovery.md §5).
+`usbhid-ups` driver reads it on the Pi, and `upsd` serves it on 127.0.0.1:3493 (setup in control/recovery.md §7.1).
 That tells the supervisor the mains are off for nothing. The alternative, Eaton's Industrial Relay Card-MS in the
 UPS's slot with a dry contact into the input module (io-list U-01), costs about $760-1,200 (US retailers in a search
 snapshot, 2026-12-17) and has no low-battery input left on the module.

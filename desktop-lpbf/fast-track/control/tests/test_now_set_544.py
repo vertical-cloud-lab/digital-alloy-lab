@@ -279,3 +279,22 @@ def test_no_room_sensor_on_the_now_set_is_a_warning(rig):
     s = r.run(2)
     assert s["result"] == "complete" and "DEW_POINT_UNCHECKED" in s["warnings"]
 
+
+def test_pi_node_without_the_input_module_reads_water_and_lid_on_gpio():
+    pytest.importorskip("gpiozero")
+    from gpiozero.pins.mock import MockFactory
+    from ftctl.hw.pinode import PiIoNode, main
+    f = MockFactory()
+    node = PiIoNode(pin_factory=f, tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0, legacy_inputs=True)
+    try:
+        f.pin(2).drive_low()                          # the opto board pulls the pin low with 24 V present
+        f.pin(3).drive_high()
+        assert node.get("WATER_OK") is True and node.get("LID_CLOSED") is False
+        assert node.get("DI_OK") is False and node.get("ESTOP_OK") is False   # no module: nothing to name contacts
+    finally:
+        node.close()
+    with pytest.raises(ValueError, match="SHT45"):
+        PiIoNode(pin_factory=MockFactory(), tc_reader=lambda ch: 25.0, volt_reader=lambda ch: 1.0,
+                 room_reader=lambda: (21.0, 40.0), legacy_inputs=True)
+    with pytest.raises(SystemExit):                   # --no-di without --no-sht45 is refused before any hardware
+        main(["--no-di"])

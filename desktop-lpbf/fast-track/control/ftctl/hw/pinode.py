@@ -48,6 +48,9 @@ IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 16, "LASER_
 # P-10), with the new monitor inputs: its inputs 1-8, Modbus discrete inputs 0-7 (function 2), address 3
 MODBUS_DI = {"ESTOP_OK": 0, "LID_CLOSED": 1, "TUBE_CLOSED": 2, "KEY_ON": 3, "WATER_OK": 4, "K6_RELEASED": 5,
              "PUMP_ON": 6, "ON_BATTERY": 7}
+# issue 544: under the $35,000 cap the input module (P-10) and the SHT45 are later lines, so WATER_OK and LID_CLOSED
+# stay on GPIO 2 and 3, as before issue 490 (pinode --no-di; control/README.md §15)
+LEGACY_IN_PINS = {"WATER_OK": 2, "LID_CLOSED": 3}
 DI_ADDRESS = 3
 LOOP_SOLO_ADDRESS = 4
 _BUS = threading.Lock()     # the SOLOs and the input module share one RS-485 port
@@ -164,11 +167,18 @@ class PiIoNode(IoNode):
                  volt_reader: Optional[Callable[[int], float]] = None, zones: Optional[Dict[str, HeaterZone]] = None,
                  watchdog_s: float = 5.0, di_reader: Optional[Callable[[], List[bool]]] = None,
                  room_reader: Optional[Callable[[], tuple]] = None, loop_pv: Optional[Callable[[], float]] = None,
-                 camera: Optional[PiCamera] = None, ups_reader: Optional[Callable[[], dict]] = None):
+                 camera: Optional[PiCamera] = None, ups_reader: Optional[Callable[[], dict]] = None,
+                 legacy_inputs: bool = False):
         """Issue 490: di_reader (DiModule.read), room_reader (Sht45.read), loop_pv (the loop SOLO's pv) and camera are
         optional: without them the monitor inputs read open with DI_OK False, and the room and the loop read NaN.
         ups_reader (NutUps.read, hw/nut.py) gives ON_BATTERY, LOW_BATTERY and UPS_OK from the UPS's USB; without it
-        ON_BATTERY is the input module's input 8 (the relay card's contact) and LOW_BATTERY reads False."""
+        ON_BATTERY is the input module's input 8 (the relay card's contact) and LOW_BATTERY reads False.
+        legacy_inputs (issue 544, no input module): WATER_OK and LID_CLOSED on GPIO 2 and 3 again; the SHT45 can't be
+        on I2C1 then."""
+        if legacy_inputs and room_reader is not None:
+            raise ValueError("GPIO 2 and 3 carry WATER_OK and LID_CLOSED without the input module: the SHT45's I2C1 "
+                             "needs the module (io-list P-10) first")
+        self.legacy = legacy_inputs
         self.di_reader = di_reader
         self.ups_reader = ups_reader
         self.room_reader = room_reader
@@ -177,7 +187,8 @@ class PiIoNode(IoNode):
         from gpiozero import DigitalInputDevice, OutputDevice
         kw = {"pin_factory": pin_factory} if pin_factory is not None else {}
         self.outs = {n: OutputDevice(p, active_high=True, initial_value=False, **kw) for n, p in OUT_PINS.items()}
-        self.ins = {n: DigitalInputDevice(p, pull_up=True, **kw) for n, p in IN_PINS.items()}
+        pins = dict(IN_PINS, **(LEGACY_IN_PINS if legacy_inputs else {}))
+        self.ins = {n: DigitalInputDevice(p, pull_up=True, **kw) for n, p in pins.items()}
         self.tc_reader = tc_reader or self._mcc134()
         self.volt_reader = volt_reader or self._mcc128()
         self.zones = zones or {}
@@ -244,6 +255,8 @@ class PiIoNode(IoNode):
             return False
         if name == "UPS_OK":
             return self._di()[1]
+        if self.legacy and name in LEGACY_IN_PINS:
+            return bool(self.ins[name].value)
         if name in MODBUS_DI:
             bits, ok = self._di()
             return ok and bits[MODBUS_DI[name]]
@@ -430,14 +443,18 @@ def main(argv=None):
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=5055)
     p.add_argument("--rs485", default="/dev/ttyUSB0")
-    p.add_argument("--no-di", action="store_true", help="no RS-485 input module (io-list P-10)")
+    p.add_argument("--no-di", action="store_true", help="no RS-485 input module (io-list P-10): WATER_OK and LID_CLOSED "
+                                                        "on GPIO 2 and 3 (under the $35,000 cap; needs --no-sht45)")
     p.add_argument("--no-sht45", action="store_true", help="no room sensor on I2C1")
     p.add_argument("--no-loop-solo", action="store_true", help="no chilled-water loop SOLO at address 4")
     p.add_argument("--no-camera", action="store_true")
     p.add_argument("--ups-nut", default=None, metavar="UPS[@HOST[:PORT]]",
-                   help="read the UPS through NUT's upsd (e.g. eaton@127.0.0.1; control/recovery.md §5); without it "
+                   help="read the UPS through NUT's upsd (e.g. eaton@127.0.0.1; control/recovery.md §7.1); without it "
                         "ON_BATTERY is the input module's input 8")
     a = p.parse_args(argv)
+    if a.no_di and not a.no_sht45:
+        p.error("without the input module GPIO 2 and 3 carry WATER_OK and LID_CLOSED, not the SHT45's I2C1: "
+                "add --no-sht45")
     zones = {"plate": SoloPid(a.rs485, 1, "plate"), "block": SoloPid(a.rs485, 2, "block")}
     di = None if a.no_di else DiModule(a.rs485).read
     room = None
@@ -450,7 +467,8 @@ def main(argv=None):
     if a.ups_nut:
         from .nut import NutUps
         ups = NutUps.from_spec(a.ups_nut).read
-    node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam, ups_reader=ups)
+    node = PiIoNode(zones=zones, di_reader=di, room_reader=room, loop_pv=loop, camera=cam, ups_reader=ups,
+                    legacy_inputs=a.no_di)
     srv = serve(node, a.host, a.port)
     try:
         srv.serve_forever()
