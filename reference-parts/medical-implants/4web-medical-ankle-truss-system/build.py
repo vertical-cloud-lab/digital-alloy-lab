@@ -57,7 +57,7 @@ part = Part(
     still_guessed=["all dimensions, the cell type and the block size"],
     min_wall=1.8, min_hole=3.0, section_axis="y",
     method="A 3 x 3 x 2 grid of cylindrical struts with side-face diagonals, fused, with a central channel bored for the nail.",
-    print_note="About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.45 scale or the lower cell layer (12 mm) as a section.",
+    print_note="About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.55 scale or the lower cell layer (12 mm) as a section.",
     section_suggestion="The lower cell layer (12 mm tall) printed flat, scaled to fit.",
     role="A spacer in salvage ankle fusion: it fills the void between the tibia and the calcaneus around the fusion nail, holds bone graft in its open cells and carries load while the bones fuse.",
     view=(1, -1.3, 0.9),

@@ -67,3 +67,21 @@ Kidney outline extruded as a plate with a locking rim, a tapered keel with wings
 ## Printing it on FT-1
 
 The tray (74 x 49 mm plus the keel) does not fit FT-1 flat; print the lattice coupon at full size and the tray at 50 % if wanted.
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K123486 (2013-05-03)
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **voronoi** (Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it (S3))
+- Sourced pore um: 458 (S3 stated (Tritanium averages))
+- Sourced porosity pct: 64 (S3 stated)
+- Sourced porous layer mm: 1.212 (S3 stated (cone brochure averages; est. for the baseplate))
+- Modeled: cell 1.91 x 1.91 x 1.91 mm, strut 0.33 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 64.0 %, pore size 460 um (mean local thickness), largest sphere 805 um, mean void intercept 774 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 2.2] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.33 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.46 mm full size: near FT-1's resolution (< 0.8 mm, est.)

@@ -41,7 +41,7 @@ body = w.loft(combine=True)
 shelf = cq.Workplane("XY").box(24, 12, 7).edges().fillet(2.5).translate((46, 14, 10))
 body = body.union(shelf)
 # flatten the sole
-body = body.cut(cq.Workplane("XY").box(200, 100, 30, centered=(True, True, False)).translate((0, 0, -26)))
+body = body.cut(cq.Workplane("XY").box(200, 100, 30, centered=(True, True, False)).translate((0, 0, -39)))
 bb = body.val().BoundingBox()
 s = body.val().transformGeometry(cq.Matrix([[D["L"] / bb.xlen, 0, 0, 0], [0, D["W"] / bb.ylen, 0, 0], [0, 0, D["H"] / bb.zlen, 0]]))
 shape = cq.Workplane("XY").add(s)

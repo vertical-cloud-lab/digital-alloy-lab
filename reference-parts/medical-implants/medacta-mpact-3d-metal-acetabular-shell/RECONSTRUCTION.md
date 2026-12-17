@@ -65,3 +65,22 @@ Hemispherical shell from the stated 58 mm OD and 6.424 mm wall (S3) with 17 radi
 ## Printing it on FT-1
 
 The shell does not fit FT-1 at full size. Print the polar cap as a full-size section (`print/pole-cap-36mm.stl`) and the lattice coupon (`print/lattice-coupon.stl`) at full scale.
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K171966 (2018-03-27); K202568 (2021-12-20)
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **octet** (S3 describes a regular pyramidal/tetrahedral framework with roughly rectangular pores; octet is the closest truss cell (est.))
+- Sourced pore um: 1004 (S3 Table 1)
+- Sourced strut um: 648 (S3 Table 1)
+- Sourced porosity pct: 76.4 (S3 Table 1)
+- Sourced porous layer mm: 1.468 (S3 Table 2)
+- Modeled: cell 2.64 x 2.64 x 2.64 mm, strut 0.382 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 79.3 %, pore size 1000 um (mean local thickness), largest sphere 1447 um, mean void intercept 1378 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [10.0, 10.0, 6.35] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.382 mm full size: near FT-1's resolution (< 0.4 mm, est.)

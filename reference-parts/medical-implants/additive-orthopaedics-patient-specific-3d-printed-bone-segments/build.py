@@ -43,8 +43,8 @@ part = Part(
     still_guessed=["everything: shape, size, material, structure"],
     min_wall=2.0, min_hole=5.0, section_axis="y",
     method="Lofted tube with flared ends, a medullary bore and fenestrations cut through the shaft in four directions.",
-    print_note="Fits FT-1 at full size lying down (35 mm long, 21 mm wide).",
-    section_suggestion="The whole piece, on its side (about 21 mm across).",
+    print_note="35 mm tall and 21 mm across: too tall for FT-1 standing and too thick lying down; print at 0.5 scale, or a 10 mm slice of the shaft.",
+    section_suggestion="A 10 mm long ring slice of the shaft, flat.",
     role="Replaces a missing segment of bone, matched to the patient's CT, so the limb keeps its length; ends are fixed with screws or plates and bone grows through the fenestrations.",
     view=(1, -1.3, 0.9),
 )

@@ -142,3 +142,71 @@ files:
   stl: medacta-mpact-3d-metal-acetabular-shell.stl
   render: render.png
 section_suggestion: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K171966 (2018-03-27); K202568 (2021-12-20)
+  site: hip
+  status: production; FDA cleared 2018-03 [S1] and 2021-12 [S2]
+lattice:
+  cell_type: octet
+  why_this_cell: S3 describes a regular pyramidal/tetrahedral framework with roughly rectangular pores; octet is
+    the closest truss cell (est.)
+  sourced:
+    pore_um:
+      value: 1004
+      source: S3 Table 1
+    strut_um:
+      value: 648
+      source: S3 Table 1
+    porosity_pct:
+      value: 76.4
+      source: S3 Table 1
+    porous_layer_mm:
+      value: 1.468
+      source: S3 Table 2
+  model:
+    cell_type: octet
+    cell_mm:
+    - 2.6443
+    - 2.6443
+    - 2.6443
+    strut_dia_mm: 0.3817
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 79.3
+      pore_mean_local_thickness_um: 1000.0
+      pore_max_sphere_um: 1447.0
+      pore_mean_intercept_um: 1378.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 21.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: medacta-mpact-3d-metal-acetabular-shell
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the octet lattice at full scale (2.64 mm cell, 0.382 mm struts) on a 4.88 mm solid base
+    extent_mm:
+    - 10.0
+    - 10.0
+    - 6.35
+    volume_mm3: 407.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.382 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 10.0
+      height: 6.35
+      base: 4.88

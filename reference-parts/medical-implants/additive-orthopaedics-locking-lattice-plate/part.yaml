@@ -1,0 +1,118 @@
+slug: additive-orthopaedics-locking-lattice-plate
+part: Additive Orthopaedics Locking Lattice plate (55 mm, six locking holes, AM Ti-6Al-4V ELI)
+catalog_id: additive-orthopaedics-locking-lattice-plate
+generated_utc: '2026-12-17T22:22:29Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K170214 Locking Lattice Plate
+    org: FDA
+    date: '2017-04-13'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170214.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V ELI plates and screws, additive'
+  S2:
+    title: 510(k) summary K183011 Patient Specific 3D Locking Lattice Plates
+    org: FDA
+    date: '2019-01-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183011.pdf
+    license: US-gov public record
+    used_for: patient-specific plates 30-80 mm
+dimensions:
+  L:
+    value: 55.0
+    unit: mm
+    source: S2 midpoint of the stated 30-80 mm range (est.)
+    uncertainty: +-25
+  W:
+    value: 12.0
+    unit: mm
+    source: 'est.: plate width'
+    uncertainty: +-2
+  t:
+    value: 2.5
+    unit: mm
+    source: 'est.: plate thickness'
+    uncertainty: +-0.5
+  n_holes:
+    value: 6
+    unit: count
+    source: 'est.: locking holes'
+    uncertainty: +-2
+  hole_d:
+    value: 3.4
+    unit: mm
+    source: 'est.: locking hole for about 3.5 mm screws'
+    uncertainty: +-0.5
+  web_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: lattice web window width'
+    uncertainty: +-1
+plausible_features:
+- width and thickness
+- six holes
+- web windows as the lattice
+- flat plate (no contour)
+pins_down:
+- Ti-6Al-4V ELI, additively manufactured, patient-specific plates 30-80 mm (S1, S2)
+still_guessed:
+- width, thickness, hole count and diameter, the lattice pattern
+model:
+  bbox_mm:
+  - 55.0
+  - 12.0
+  - 2.5
+  volume_mm3: 1392.6
+  valid_solid: true
+  mass_g_in_original_material: 6.2
+  mass_g_in_AlSi10Mg: 3.7
+  stl_triangles: 3184
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.9918
+      up_axis: z
+      turn_deg: 14.0
+      footprint_mm:
+      - 54.22
+      - 22.9
+      height_mm: 2.5
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6503
+      up_axis: z
+      footprint_dia_mm: 55.06
+      height_mm: 2.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3778
+      up_axis: z
+      footprint_dia_mm: 55.06
+      height_mm: 2.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: additive-orthopaedics-locking-lattice-plate.step
+  stl: additive-orthopaedics-locking-lattice-plate.stl
+  render: render.png
+section_suggestion: The whole plate, flat.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K170214 (2017-04-13); K183011 (2019-01-10)
+  site: foot-ankle
+  status: production; FDA cleared 2017-04-13 and 2019-01-10 [S1][S2]

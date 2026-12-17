@@ -68,3 +68,20 @@ Rounded rectangle extruded, cut by the lordotic wedge across the AP depth; centr
 ## Printing it on FT-1
 
 Fits FT-1 at full size; print the whole cage and the lattice coupon.
+
+## Regulatory route
+
+- Regulator: FDA 510(k) K171496 (2017-09)
+
+## Lattice (representative unit cell)
+
+The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
+
+![lattice](lattice.png)
+
+- Cell type: **voronoi** (Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it)
+- Sourced pore um: 450 (S1 sell sheet: 400-500 um (midpoint))
+- Sourced porosity pct: 60 (S1 sell sheet: 55-65 % (midpoint))
+- Modeled: cell 2.01 x 2.01 x 2.01 mm, strut 0.373 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
+- Computed on the model: porosity 60.0 %, pore size 451 um (mean local thickness), largest sphere 827 um, mean void intercept 771 um
+- FT-1 coupon [`print/lattice-coupon.stl`](print/lattice-coupon.stl) (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.373 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.451 mm full size: near FT-1's resolution (< 0.8 mm, est.)

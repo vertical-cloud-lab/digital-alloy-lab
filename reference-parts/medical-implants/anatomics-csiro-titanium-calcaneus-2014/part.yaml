@@ -1,0 +1,101 @@
+slug: anatomics-csiro-titanium-calcaneus-2014
+part: Anatomics / CSIRO titanium calcaneus, 2014 (generic adult heel-bone envelope, EBM Ti-6Al-4V)
+catalog_id: anatomics-csiro-titanium-calcaneus-2014
+generated_utc: '2026-12-17T22:24:05Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (Arcam A1)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Manufacturing a human heel in titanium via 3D printing
+    org: Med J Aust (Barnes)
+    date: '2015-02-16'
+    url: https://www.mja.com.au/journal/2015/202/3/manufacturing-human-heel-titanium-3d-printing
+    license: copyrighted, cited only
+    used_for: 'case report: Ti-6Al-4V powder, EBM on an Arcam A1, custom calcaneus'
+  S2:
+    title: 3D heel in world first surgery
+    org: CSIRO
+    date: 2014-10
+    url: https://www.csiro.au/en/news/all/news/2014/october/3d-heel-in-world-first-surgery
+    license: copyrighted, cited only
+    used_for: supporting
+dimensions:
+  L:
+    value: 80.0
+    unit: mm
+    source: 'est.: adult calcaneus length 70-85 mm (anatomy; not in the sources)'
+    uncertainty: +-8
+  W:
+    value: 40.0
+    unit: mm
+    source: 'est.: width at the tuberosity about 40 mm'
+    uncertainty: +-6
+  H:
+    value: 50.0
+    unit: mm
+    source: 'est.: height at the posterior facet 45-55 mm'
+    uncertainty: +-6
+plausible_features:
+- entire shape
+- sustentaculum shelf
+- flat sole
+pins_down:
+- Ti-6Al-4V powder, electron beam melting on an Arcam A1 (S1)
+still_guessed:
+- all dimensions and the shape; the porous regions and suture holes are not modeled
+model:
+  bbox_mm:
+  - 80.0
+  - 39.817
+  - 49.985
+  volume_mm3: 77795.0
+  valid_solid: true
+  mass_g_in_original_material: 344.6
+  mass_g_in_AlSi10Mg: 207.7
+  stl_triangles: 2790
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2763
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 80.0
+      - 49.98
+      height_mm: 39.82
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3767
+      up_axis: y
+      footprint_dia_mm: 89.01
+      height_mm: 39.82
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2466
+      up_axis: z
+      footprint_dia_mm: 84.36
+      height_mm: 49.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3767
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.377x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: anatomics-csiro-titanium-calcaneus-2014.step
+  stl: anatomics-csiro-titanium-calcaneus-2014.stl
+  render: render.png
+section_suggestion: A 10 mm thick horizontal slab of the lower body, printed flat.
+field:
+  field: medical-implants
+  regulator: custom-made device (Australia)
+  site: foot-ankle
+  status: in service; implanted 2014-07, announced 2014-10 [S2]

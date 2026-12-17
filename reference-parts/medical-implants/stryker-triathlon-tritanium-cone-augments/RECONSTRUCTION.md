@@ -1,0 +1,61 @@
+# Stryker Triathlon Tritanium tibial cone, medium (symmetric, estimated envelope): reconstruction
+
+A metaphyseal cone fills a bone defect under the tibial or femoral component in revision knee surgery: bone grows into its porous outside and cement holds the baseplate keel inside the central cavity.
+
+Catalog row `stryker-triathlon-tritanium-cone-augments` in [`../catalog.md`](../catalog.md). Process AMagine laser powder bed fusion (Tritanium), material CP Ti. **Fidelity D**: the maker publishes no cone dimensions; only the porous layer is stated, so the envelope is a typical class shape
+
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`stryker-triathlon-tritanium-cone-augments.step`](stryker-triathlon-tritanium-cone-augments.step), [`stryker-triathlon-tritanium-cone-augments.stl`](stryker-triathlon-tritanium-cone-augments.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+
+![render](render.png)
+
+## Sources
+
+| Id | Source | License | Used for |
+|---|---|---|---|
+| S1 | [510(k) summary K143393, Triathlon Tritanium Cone Augments](https://www.accessdata.fda.gov/cdrh_docs/pdf14/K143393.pdf) (US FDA (510(k) summary), 2015-01-13) | US-gov public record | CP Ti F1800 test |
+| S2 | [510(k) summary K190991, Triathlon Tritanium Central Femoral Cone Augment and Femoral Distal Augment](https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190991.pdf) (US FDA (510(k) summary), 2019-08-15) | US-gov public record | femoral cone clearance |
+| S3 | [Triathlon Tritanium Cone Augments design rationale brochure (TRITS-PG-6)](https://stryker.com/content/dam/stryker/joint-replacement/training-and-education/2023-jr-fellows-summit/resources/TRITS-PG-6_Rev-1_21969.pdf) (Stryker, 2019) | copyrighted, cited only | pore 458 um, porous thickness 1.212 mm, porosity 64 %, family names |
+
+No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
+
+## Method
+
+Elliptical frustum shell (medlib.frustum_shell), wide end up (proximal).
+
+## Dimensions
+
+| Dimension | Value | Source | Uncertainty |
+|---|---|---|---|
+| `a_top` | 38 mm | est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not published | +-6 |
+| `b_top` | 33 mm | est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not published | +-6 |
+| `a_bot` | 22 mm | est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not published | +-6 |
+| `b_bot` | 19 mm | est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not published | +-6 |
+| `height` | 30 mm | est.: typical medium tibial metaphyseal cone (about 76 x 66 mm proximal, 30 mm tall); dimensions not published | +-6 |
+| `wall` | 5 mm | est.: dense wall plus porous layer; typical cone wall | +-1.5 |
+
+## What the evidence pins down
+
+- porous layer 1.212 mm, pore 458 um, porosity 64 % (S3)
+
+## Still guessed
+
+- every envelope dimension
+- dense core thickness
+- **Plausible, not from evidence:** elliptical frustum
+- **Plausible, not from evidence:** 30 mm height
+- **Plausible, not from evidence:** 5 mm wall
+- **Plausible, not from evidence:** no lobes (the T2B asymmetric version has them)
+
+## Model and FT-1
+
+- Bounding box 76.0 × 66.0 × 30.0 mm, volume 24.2 cm³ (109.4 g in CP Ti by handbook density; 64.7 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.471x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.367 (up axis z, height 30.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.471 (up axis z, height 30.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.274 (up axis z, height 30.0 mm)
+- Fine features: smallest wall 0.188 mm at 0.471 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.4 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.188 mm at 0.471 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Full-size section that fits: a 36 x 30 mm window of the wall fits D40 at full size
+
+## Printing it on FT-1
+
+The cone (76 x 66 mm at the top) exceeds FT-1; print at 50 % or the lattice coupon at full size.

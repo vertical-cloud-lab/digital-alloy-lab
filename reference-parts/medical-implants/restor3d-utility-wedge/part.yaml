@@ -1,0 +1,111 @@
+slug: restor3d-utility-wedge
+part: restor3d Utility Wedge (mid-size, AM Ti-6Al-4V)
+catalog_id: restor3d-utility-wedge
+generated_utc: '2026-12-17T22:22:24Z'
+fidelity:
+  grade: D
+  reason: the sources give no dimensions; the envelope is a typical size for this kind of implant and the shape
+    a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K201314 restor3d Utility Wedge
+    org: FDA
+    date: '2022-05-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K201314.pdf
+    license: US-gov public record
+    used_for: '510(k) summary: Ti-6Al-4V, varied footprints and heights'
+dimensions:
+  L:
+    value: 18.0
+    unit: mm
+    source: 'est.: length along the taper'
+    uncertainty: +-4
+  W:
+    value: 16.0
+    unit: mm
+    source: 'est.: width'
+    uncertainty: +-4
+  t_small:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin edge'
+    uncertainty: +-1
+  t_big:
+    value: 8.0
+    unit: mm
+    source: 'est.: thick edge'
+    uncertainty: +-3
+  win_l:
+    value: 7.0
+    unit: mm
+    source: 'est.: window length'
+    uncertainty: +-2
+  win_w:
+    value: 6.0
+    unit: mm
+    source: 'est.: window width'
+    uncertainty: +-2
+plausible_features:
+- window
+- all dimensions
+- porous body drawn solid
+pins_down:
+- Ti-6Al-4V, varied footprints and heights (S1)
+still_guessed:
+- all dimensions
+model:
+  bbox_mm:
+  - 18.0
+  - 16.0
+  - 7.75
+  volume_mm3: 1353.0
+  valid_solid: true
+  mass_g_in_original_material: 6.0
+  mass_g_in_AlSi10Mg: 3.6
+  stl_triangles: 576
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.4194
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 18.0
+      - 16.0
+      height_mm: 7.75
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5954
+      up_axis: z
+      footprint_dia_mm: 22.44
+      height_mm: 7.75
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9375
+      up_axis: y
+      footprint_dia_mm: 18.97
+      height_mm: 16.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: restor3d-utility-wedge.step
+  stl: restor3d-utility-wedge.stl
+  render: render.png
+section_suggestion: The whole wedge, on its side.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K201314
+  site: foot-ankle
+  status: production; FDA cleared [S1]

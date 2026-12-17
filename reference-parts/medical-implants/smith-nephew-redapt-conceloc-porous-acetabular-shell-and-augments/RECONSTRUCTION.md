@@ -1,0 +1,62 @@
+# Smith+Nephew REDAPT CONCELOC porous acetabular shell, 56 mm (additive Ti-6Al-4V, K181366): reconstruction
+
+The cementless acetabular component of a total hip: it is pressed into the reamed acetabulum, held by bone ingrowth into its porous surface and optional screws, and carries the liner that the femoral head articulates in.
+
+Catalog row `smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments` in [`../catalog.md`](../catalog.md). Process powder bed fusion (AM; process not named), material Ti-6Al-4V. **Fidelity D**: no dimensions are published; typical 56 mm multi-hole shell, lattice numbers are marketing values
+
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.step`](smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.step), [`smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.stl`](smith-nephew-redapt-conceloc-porous-acetabular-shell-and-augments.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
+
+![render](render.png)
+
+## Sources
+
+| Id | Source | License | Used for |
+|---|---|---|---|
+| S1 | [510(k) summary K181366, REDAPT Porous Acetabular Shells](https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181366.pdf) (US FDA (510(k) summary), 2018-09-24) | US-gov public record | Ti-6Al-4V additive shell |
+| S2 | [510(k) summary K171073, REDAPT Augments](https://www.accessdata.fda.gov/cdrh_docs/pdf17/K171073.pdf) (US FDA (510(k) summary), 2017-11-21) | US-gov public record | augments (not modeled) |
+| S3 | [LEGION CONCELOC product page](https://www.smith-nephew.com/en/health-care-professionals/products/orthopaedics/legion-conceloc) (Smith & Nephew, 2025) | copyrighted, cited only | CONCELOC fully randomized structure, pore 228-633 um, porosity about 80 % |
+
+No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
+
+## Method
+
+Typical hemispherical shell, 56 mm OD and 4.5 mm wall (estimates); the wall is porous throughout so the coupon is fully porous.
+
+## Dimensions
+
+| Dimension | Value | Source | Uncertainty |
+|---|---|---|---|
+| `od` | 56 mm | est.: typical mid size; REDAPT shell sizes are not in S1 as numbers read here | +-8 |
+| `wall` | 4.5 mm | est.: fully porous wall, thicker than a 1.5 mm layer on a solid shell is not expected | +-1.2 |
+| `n_holes` | 8 count | est.: multi-hole shell | +-4 |
+| `hole_d` | 6.9 mm | est.: clearance for 6.5 mm bone screws | +-0.3 |
+| `apex_hole_d` | 6 mm | est.: apical hole for the introducer, typical of the cup family | +-1.5 |
+| `rim_band` | 5 mm | est.: liner taper seat at the rim | +-2 |
+| `rim_taper` | 9 deg | est.: liner taper half-angle | +-3 |
+| `n_scallops` | 0 count | est.: none modeled | +-4 |
+
+## What the evidence pins down
+
+- fully porous Ti-6Al-4V shell (S1)
+- pore range and 80 % porosity (S3)
+
+## Still guessed
+
+- every dimension
+- hole layout
+- **Plausible, not from evidence:** 56 mm OD, 4.5 mm fully porous wall, eight holes
+- **Plausible, not from evidence:** liner taper band
+
+## Model and FT-1
+
+- Bounding box 56.0 × 56.0 × 27.8 mm, volume 17.0 cm³ (75.5 g in Ti-6Al-4V by handbook density; 45.5 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.539x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.395 (up axis z, height 27.84 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.539 (up axis z, height 27.84 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.371 (up axis z, height 27.84 mm)
+- Fine features: smallest wall 0.3 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest wall 0.162 mm at 0.539 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.43 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.232 mm at 0.539 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Full-size section that fits: the polar cap inside a 35.8 mm circle, 15 mm tall, fits D40 at full size
+
+## Printing it on FT-1
+
+The shell does not fit FT-1 at full size. Print the polar cap as a full-size section (`print/pole-cap-36mm.stl`) and the lattice coupon (`print/lattice-coupon.stl`) at full scale.

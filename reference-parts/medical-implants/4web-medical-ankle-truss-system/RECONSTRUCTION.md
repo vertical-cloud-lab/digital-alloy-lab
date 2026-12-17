@@ -53,7 +53,7 @@ A 3 x 3 x 2 grid of cylindrical struts with side-face diagonals, fused, with a c
 
 ## Printing it on FT-1
 
-About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.45 scale or the lower cell layer (12 mm) as a section.
+About 36 x 36 x 24 mm: too tall for FT-1 at full size; print at 0.55 scale or the lower cell layer (12 mm) as a section.
 
 ## Regulatory route
 
