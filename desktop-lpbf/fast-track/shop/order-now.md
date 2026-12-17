@@ -735,7 +735,9 @@ office places Friday is in hand Mon Dec 21 - Tue Dec 22 (Mon Jan 4 if 350 EB is 
 happens, MK-06a's 304 tube and MK-10a's 6061 tube must be in hand on Fri Dec 18, and only McMaster on Sterling's card on
 Thursday can get them there. Neither tube's delivery date was read, so check that the page says "Delivers tomorrow"
 before paying. The pieces now bought outside (section 5b) and those printed on the lab's H2D need no stock. Every
-McMaster page that was read on Dec 16 said "Delivers tomorrow".
+McMaster page that was read on Dec 16 said "Delivers tomorrow". Under the cap, the camera's and the lights' port blocks
+(MK-19b, MK-21a) are made later, with the camera and the lights (`../lean/README.md`), so p-2464 waits and p-2467 is
+cut 3 in. long now, for MK-29a's sleeve ([`../budget-35k/decisions.csv`](../budget-35k/decisions.csv)).
 
 | stock | part number | pieces | first needed | read today |
 |---|---|---|---|---|
