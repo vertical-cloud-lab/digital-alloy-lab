@@ -39,7 +39,7 @@ Where the pass marks live:
 | 14 | Rung 1 | [Bare-plate widths, and sectioning](#14-rung-1-the-bare-plate-tracks-numeric-acceptance-and-sectioning-60065-60070) (6.0065, 6.0070) | lines where programmed (±0.3 mm); STA bit 3 clear; widths monotone; one absorptivity fits all melted lines, RMS log error ≤ 0.25, A within 0.05–0.6 | Eagar–Tsai on 6061 (model); the model's 10–17 % on published tracks (source) | `rung1_fit`, `table_model` |
 | 15 | Pads | [Single-layer pads](#15-single-layer-pads-60071) (6.0071) | six 5 × 5 mm pads at the cube set and its neighbors; continuous over ≥ 95 % of the area, no balling, bonded; section with Tang ≤ 0.6 | Tang 2017 criterion and the cube set (source, model); 95 % (estimate) | `pad_layer`, `pad_verdict`, `tang_value` |
 | 16 | FT-1 | [A balance for the dose calibration](#16-ft-1-the-balance-for-the-dose-calibration-60074) (6.0074) | needed: 1 mg would do for the dose; 0.1 mg for the coupons' density, so buy or borrow one 0.1 mg balance with a density kit | dose 0.1 g; coupon uncertainty table (model) | — |
-| 17 | Rung 4 | [Coupons' acceptance](#17-rung-4-the-coupons-acceptance-60082) (6.0082) | Archimedes (ASTM B311) ≥ 98.5 % of 2.67 g/cm³ on each cube; then a polished section of the nominal cube ≤ 1.5 % area porosity above the first 0.3 mm, no cracks | Bosio 2019's < 1.5 % (source); B311 (source) | `coupon_density`, `coupon_verdict` |
+| 17 | Rung 4 | [Coupons' acceptance](#17-rung-4-the-coupons-acceptance-60082) (6.0082) | judged on the nominal cubes (A, d, e): Archimedes (ASTM B311) ≥ 98.5 % of 2.67 g/cm³ on each; then a polished section of cube A ≤ 1.5 % area porosity above the first 0.3 mm, no cracks; the variants B and C scored, not judged | Bosio 2019's < 1.5 % (source); B311 (source) | `coupon_density`, `coupon_verdict` |
 
 The checks that are not this folder's are listed [at the end](#not-settled-here).
 
@@ -554,6 +554,9 @@ The CN708 reads its own type K probe and opens K2 at 240 °C, latching. ftctl st
 (`Thermal.soft_limit_C`). Proving it at 240 °C would push the plate past its 225 °C soft limit. Prove it at a lowered
 setpoint instead, then restore it.
 
+DwyerOmega lists the CN708 as discontinued, and its successor, the TSF-4040, displays only °F (parts.csv H2's note).
+On that unit the values below are 212 °F to test, a pass band of 203–221 °F, and 464 °F to restore.
+
 **Procedure** (no powder, box closed and purged as for the first heat):
 
 1. **Record the CN708's settings.** Photograph its menu values: setpoint, the latch, the sensor type.
@@ -742,8 +745,10 @@ of `fast_track.py`.
 ## 17. Rung 4: the coupons' acceptance (6.0082)
 
 The first build is three 10 × 10 mm cubes and two 5 × 5 mm cubes, 15 mm tall (process README; §3.11 asks for at least
-2–5 mm). The cubes are nominal, a 0.12 mm hatch, and 1.0 m/s. The reference is Bosio et al. (2019,
-doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosity.
+2–5 mm). The three 10 mm cubes bracket the starting set: A is the nominal set (255 W, 1.25 m/s, 0.10 mm hatch), B a
+0.12 mm hatch, and C 1.0 m/s. The two 5 mm cubes, d and e, repeat the nominal set (source: the build file's parts,
+`process/out/build_first_coupons_15mm.npz`). The reference is Bosio et al. (2019, doi:10.1016/j.matdes.2019.107949):
+cubes of this size reached under 1.5 % porosity.
 
 **Method.**
 
@@ -754,7 +759,7 @@ doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosi
    - Weigh each cube three times and average.
    - The as-built surface is rough and traps air: wet it, look for bubbles on the basket. If readings scatter more than
      0.1 %, coat the cube (a thin lacquer, weighed) or rely on the section.
-2. **A polished section of the nominal cube, and of whichever cube scores lowest.** Cut along the build direction
+2. **A polished section of cube A, and of whichever nominal cube scores lowest.** Cut along the build direction
    (XZ), mid-cube, and prepare it as in check 14, without etching.
    - Image the whole face at 50–100×, stitched.
    - Measure porosity by thresholding in ImageJ, above the first 0.3 mm (the first 10 layers aren't representative:
@@ -765,11 +770,14 @@ doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosi
 
 | Measure | Pass | Basis |
 |---|---|---|
-| Archimedes density, each cube | ≥ **98.5 %** of 2.67 g/cm³, i.e. ≥ 2.630 g/cm³ | Bosio's < 1.5 % porosity (source); AlSi10Mg at 2,670 kg/m³ (source: Tang's inputs in `process/meltpool.py`) |
+| Archimedes density, each nominal cube (A, d, e) | ≥ **98.5 %** of 2.67 g/cm³, i.e. ≥ 2.630 g/cm³ | Bosio's < 1.5 % porosity (source); AlSi10Mg at 2,670 kg/m³ (source: Tang's inputs in `process/meltpool.py`) |
 | Section porosity, above 0.3 mm | ≤ **1.5 %** of the area | the same reference |
 | Cracks | none | the alloy shouldn't crack (AlSi10Mg); the crack-prone alloys come later |
 | Build | completed to height, no recoater crash or ftctl abort | FT-1's own exit (fast-track README) |
 
+- **The rung is judged on the nominal cubes.** B and C are scored on the same marks and recorded: they place the
+  window, and a variant that fails doesn't fail the rung. If the nominal cubes fail and B or C passes, the next build
+  runs that set on all five cubes and is judged on it.
 - The reference density is uncertain by about ±0.01 g/cm³ (±0.4 %, estimate: published AlSi10Mg values range
   2.66–2.68). That is why the section decides when the two disagree.
 - A helium pycnometer reading on the powder lot would pin the reference better. Use one if BYU has one free.
@@ -781,8 +789,9 @@ doi:10.1016/j.matdes.2019.107949): cubes of this size reached under 1.5 % porosi
 - O₂ high or wandering: the vacuum cube (FT-1V) is the next step, per FT-1's exit.
 
 **ftctl.** `coupon_density(m_air_g, m_water_g, water_C)` returns the density. It takes the water's density at its
-temperature (Tanaka et al. 2001) and corrects for the air's buoyancy. `coupon_verdict(densities, section_porosity)`
-applies the table.
+temperature (Tanaka et al. 2001) and corrects for the air's buoyancy. `coupon_verdict(densities, section_porosity,
+sets=FIRST_BUILD_SETS)` applies the table to the nominal cubes, scores the variants, and names the set for the next
+build if the nominal fails.
 
 ---
 
