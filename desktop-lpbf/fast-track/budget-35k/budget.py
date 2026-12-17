@@ -85,6 +85,12 @@ def read(path):
         return list(csv.DictReader(fh))
 
 
+def is_byu_shop(r):
+    """BYU's own shop time is labor, outside the cap. Every other service is a purchase and counts (Sterling, Dec 17
+    07:52 UTC: 'Count outside EDM against the cap; only BYU's own shop time is excluded')."""
+    return (r["vendor"] or "").strip().lower().startswith("byu") or r["description"].lower().startswith("byu shop time")
+
+
 def is_blocked(vendor):
     v = (vendor or "").lower()
     return any(b in v for b in BLOCKED)
@@ -172,8 +178,8 @@ def plan(rows, adds, live):
             row["price_status"] = live[r["bom_id"]]
         elif is_blocked(r["vendor"]):
             row["price_status"] = "re-read pending (vendor blocks the runner; local or API read to come)"
-        if sec == "D":
-            row.update(phase="services", source="shop time and services (labor, outside the cap)", cost_now=0.0)
+        if sec == "D" and is_byu_shop(r):
+            row.update(phase="services", source="BYU shop time (labor, outside the cap)", cost_now=0.0)
             row["cost_services"] = round(base, 2)
             out.append(row)
             continue
@@ -196,6 +202,12 @@ def plan(rows, adds, live):
             unit = base / q_all if q_all else 0.0
             row.update(phase="now", source=f"buy {q_now:g} of {q_all:g}", cost_now=round(unit * q_now, 2),
                        cost_later=round(base - unit * q_now, 2))
+        elif d["action"] == "trim":
+            q_all = MONEY(r["qty_FT-1"]) + MONEY(r["spares"])
+            q_now = float(d["new_qty"])
+            unit = base / q_all if q_all else 0.0
+            row.update(phase="now", source=f"buy {q_now:g} of {q_all:g} (the rest isn't needed)",
+                       cost_now=round(unit * q_now, 2))
         elif d["action"] == "sub":
             if d["when"].lower().startswith("never"):
                 row.update(phase="dropped", source="replaced (see the added line)")
@@ -300,8 +312,17 @@ NOT_FT1 = {
     "H2c": "FT-0's shelf for H2",
     "M4": "FT-0's spreader bar",
     "H5": "counted in H2b's rows (the second zone's controller, SSR and heat sink)",
-    "F1e": "the T3 bore's wire EDM: later, with the T3 bed (a service, outside the cap)",
-    "H4b": "the T3 block's extra standoffs: later, with the T3 bed",
+    "H4b": "covered by H4's rod: one 5/16 x 6 in. Macor rod makes both blocks' standoffs (bom-full B0181)",
+    "G1": "G1b (the 86 L/min regulator and RMC-104 flowmeter) serves the Ø40 bed too, so FT-0's 27 L/min line isn't "
+          "bought again for FT-1 (t3.md)",
+    "G10d": "G10c (the RMC-104's hose and CGA 022 adapter) replaces it (t3.md)",
+}
+
+# Order-list groups under the cap that differ from Dec 16's (t3.md, the T3 bed in the now build):
+GROUP_CAP = {
+    "G3b": "now",    # FT-1's gas line: the argon main valve G-01 and the exhaust path, needed for FT-0's purge (Jan 12)
+    "F1t": "soon",   # the T3 bed's stock and hardware, for BYU's January shop time
+    "F1e": "soon",   # Xometry's T3 block (A22), bore included: order by Fri Dec 18, or on the card by Jan 4
 }
 
 
@@ -330,7 +351,7 @@ def order_now_status(prow, adds):
         elif o["group"] == "dropped":
             status = "dropped (Dec 16)"
         elif not rs and subs:
-            status = "buy now: FT-0's line for the Ø40 bed (in place of " + ", ".join(sorted({a["replaces"] for a in subs})) + ")"
+            status = "buy now: added line (in place of " + ", ".join(sorted({a["replaces"] for a in subs})) + ")"
         elif not rs:
             status = "not ordered for FT-1: " + NOT_FT1.get(o["id"], "not in FT-1's order rows")
         elif main["source"].startswith("replaced"):
@@ -349,10 +370,11 @@ def order_now_status(prow, adds):
             status = "buy now (bulk wire from PSC stock)"
         else:
             status = "buy now"
-        if subs and status.startswith("buy now") and not status.startswith("buy now: FT-0"):
+        if subs and status.startswith("buy now") and not status.startswith("buy now: added line"):
             status += " + " + "; ".join(sorted({a["item"].split(":")[0][:48] for a in subs}))
         d = next((r for r in rs if r["decision"]), None)
         grp = o["group"] if o["group"] != "dropped" else (subs[0]["group"] if subs else "dropped")
+        grp = GROUP_CAP.get(o["id"], grp)
         res.append(OrderedDict(
             id=o["id"], item=o["item"], group_dec16=o["group"], group_cap=grp, via=o["via"], approve_by=o["approve_by"],
             price_dec16=o["price_today_usd"], cost_order_rows=round(base, 2), status=status,
@@ -417,7 +439,7 @@ def md_summary(t, prow):
         f"| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | "
         f"{usd(t['before_hardware_order_rows'])} | {usd(t['services_order_rows'])} |",
         f"| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | {usd(t['before_hardware_with_dec17_reads'])} | |",
-        f"| **Now:** bought for the first working FT-1 (Ø40 bed) | **{usd(t['now_hardware'])}** | |",
+        f"| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **{usd(t['now_hardware'])}** | |",
         f"| + shipping known but not in the prices | {usd(t['now_shipping_known'])} | |",
         f"| + Utah sales tax, 7.45 %, on card and eBay buys ({usd(t['now_taxed_purchases'])}; ME Orders and POs are exempt) "
         f"| {usd(t['now_sales_tax'])} | |",
@@ -584,11 +606,25 @@ a little from the single prices in the sections below. Prose rounds to the neare
   - **Still order now:** the five used one-offs (L1, L3, L4, L5b, G5). Their backups (section 1a, about $5,500) are
     not under the cap.
   - **Don't order now; these wait** (the table says until when): {later_now} from "now"; {later_soon} from
-    "soon". Most are the in-situ monitoring; G1b and G10c wait with the T3 bed.
+    "soon". Most are the in-situ monitoring.
   - **Already in the lab, don't order:** {lab}. Each has a check first (the Nilfisk's nameplate and Nilfisk's
     written OK for AlSi10Mg; the Amerex B570 on the wall within 75 ft; the operators' fit tests). In {part_lab}, buy
     only what the lab doesn't have (S21: the steel cans, not the cabinet).
-  - **Substituted:** {subs}: see the table. G1 and G10d (FT-0's 27 L/min line) replace G1b and G10c for the Ø40 bed.
+  - **Substituted:** {subs}: see the table.
+  - **The T3 bed (three sub-size E8 bars) is in the now build, with the Ø40 bed** ([`../budget-35k/t3.md`](../budget-35k/t3.md),
+    Sterling's question of 07:52 UTC). It adds about $1,500 to the now list:
+    - **Order now:** G1b and G10c (the 86 L/min regulator, the RMC-104 flowmeter and its hose) in place of FT-0's G1
+      and G10d. They serve both beds, for about $25 more. And G3b, the box's gas line, moves up from "wait": its argon
+      main valve (G-01), feed and exhaust bulkheads, tee, reducers and check valve are FT-0's purge path on Jan 12,
+      not only the T3 bed's.
+    - **Order soon:** F1t (the T3 pieces' stock and hardware, for BYU's January shop time) and F1e, which is now
+      Xometry's whole MK-24-S block with the bore (A22, $256.99 on quote Q23-3973-3309 of Dec 12; re-quote before
+      ordering) in place of an outside shop's wire EDM ($800). Order it through ME Orders by Fri Dec 18, or on the
+      card by Jan 4. The T3 hopper set (MK-28, $58.64) joins the outside pieces.
+    - **Wait:** G2b (the two-cylinder header) and G2's second cylinder, until the College industrial hygienist clears
+      a second cylinder on a manifold (issue 190, Oct 8: at most two cylinders in the booth, not manifolded), and until the
+      Nilfisk check passes. If either fails, the T3 lines move to later and the now build is the Ø40 bed alone
+      (variant (c) in t3.md, about $33,500).
   - **Bulk hookup wire** in C6 and H2b comes from PSC stock (the pull list is in the budget README).
   - **Interlock parts:** the Omron G9SE-201 safety relay stays on the Digi-Key order: Digi-Key's API shows 215 in
     stock (Sterling's follow-up, ~06:30 UTC; the 17 weeks is the maker's lead). Master Electronics /
@@ -698,7 +734,7 @@ def mark_bom_full(prow, adds, path=BOM):
         elif r["bom_id"] in added:
             a = added[r["bom_id"]]
             r["phase"], r["phase_when"] = "now", ""
-            r["phase_note"] = f"bought for FT-1's Ø40 bed in place of {a['replaces']} (budget-35k/adds.csv {a['add_id']})"
+            r["phase_note"] = f"bought for FT-1 in place of {a['replaces']} (budget-35k/adds.csv {a['add_id']})"
             r["price_status"] = "re-read pending (vendor blocks the runner)" if is_blocked(r["vendor"]) else ""
         else:
             r["phase"], r["phase_when"] = "not for FT-1", ""
@@ -728,7 +764,7 @@ def mark_parts_csv(on, adds, path=FT / "parts.csv", prow=()):
         if o is None or o["status"].startswith("not ordered for FT-1"):
             if r["id"] in add_ids:
                 r["phase"], r["phase_when"] = "now", ""
-                r["phase_note"] = "bought for FT-1's Ø40 bed in place of " + ", ".join(
+                r["phase_note"] = "bought for FT-1 in place of " + ", ".join(
                     sorted({a["replaces"] for a in add_ids[r["id"]]}))
             elif o is None and r["id"] in off_list:
                 r["phase"], r["phase_when"] = "now", ""
