@@ -1,0 +1,122 @@
+{
+ "head": "B",
+ "n_rays": 100000,
+ "rows": [
+  {
+   "variant": "baseline (nozzle R 0.90, pool R 0.90, bore 7.5, stand-off 15)",
+   "overrides": {},
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 647.4,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 35.2,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 24.5,
+    "bead, dragging at 10\u00b0": 452.7
+   }
+  },
+  {
+   "variant": "nozzle R 0.97 (clean copper)",
+   "overrides": {
+    "R_noz": 0.97
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 697.7,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 37.2,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 26.4,
+    "bead, dragging at 10\u00b0": 463.4
+   }
+  },
+  {
+   "variant": "nozzle R 0.80 (spattered)",
+   "overrides": {
+    "R_noz": 0.8
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 575.4,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 32.4,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 21.8,
+    "bead, dragging at 10\u00b0": 437.5
+   }
+  },
+  {
+   "variant": "pool R 0.85 (the melt-pool model's base)",
+   "overrides": {},
+   "pool": "liquid",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 647.4,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 33.8,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 23.1,
+    "bead, dragging at 10\u00b0": 427.6
+   }
+  },
+  {
+   "variant": "bore 6 mm at the tip",
+   "overrides": {
+    "tip_bore": 6.0
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 280.6,
+    "flat polished Cu, 10\u00b0": 0.1,
+    "bead, level head": 13.3,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 14.0,
+    "bead, dragging at 10\u00b0": 368.7
+   }
+  },
+  {
+   "variant": "bore 9 mm at the tip",
+   "overrides": {
+    "tip_bore": 9.0
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 740.4,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 57.4,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 21.6,
+    "bead, dragging at 10\u00b0": 502.9
+   }
+  },
+  {
+   "variant": "stand-off 12 mm",
+   "overrides": {
+    "standoff": 12.0
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 794.8,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 71.5,
+    "bead, pushing at 10\u00b0": 0.3,
+    "bead, across at 10\u00b0": 25.8,
+    "bead, dragging at 10\u00b0": 472.8
+   }
+  },
+  {
+   "variant": "stand-off 18 mm",
+   "overrides": {
+    "standoff": 18.0
+   },
+   "pool": "liquid_hi",
+   "fiber_end_W": {
+    "flat polished Cu, 6\u00b0": 349.6,
+    "flat polished Cu, 10\u00b0": 0.0,
+    "bead, level head": 21.7,
+    "bead, pushing at 10\u00b0": 0.0,
+    "bead, across at 10\u00b0": 18.0,
+    "bead, dragging at 10\u00b0": 427.5
+   }
+  }
+ ]
+}
