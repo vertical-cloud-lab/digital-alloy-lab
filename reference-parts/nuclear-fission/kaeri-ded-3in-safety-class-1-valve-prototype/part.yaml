@@ -1,0 +1,265 @@
+slug: kaeri-ded-3in-safety-class-1-valve-prototype
+part: 3-inch nuclear safety class 1 valve (body, bonnet and cage) made by laser DED, prototype
+catalog_id: kaeri-ded-3in-safety-class-1-valve-prototype
+generated_utc: '2026-12-17T22:05:12Z'
+fidelity:
+  grade: D
+  reason: Two numbers are stated (body length 300 mm, body mass 30 kg) plus the nominal 3 in size and the three
+    printed parts (body, bonnet, cage) (S1, S2). The paper's photos were not readable here, so the layout is a typical
+    cage-guided globe valve sized to those numbers.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: laser DED (powder, five-axis) plus CNC machining
+material: austenitic Cr-Ni stainless steel (grade not stated; 316L density used)
+sources:
+  S1:
+    title: Additive manufacture of 3 inch nuclear safety class 1 valve by laser directed energy deposition (J. Nucl.
+      Mater. 547, 152812)
+    org: Korea Atomic Energy Research Institute and Seoul National University, Journal of Nuclear Materials
+    date: '2021-01-22'
+    url: https://doi.org/10.1016/j.jnucmat.2021.152812
+    license: copyrighted, cited only
+    used_for: 'abstract: 30 kg body, 300 mm length, internal flow path, L-DED five-axis plus CNC, tests; photos
+      of the valve and printed parts (open access; full text blocked to the fetcher); Crossref lists the version
+      of record as CC BY-NC-ND 4.0'
+  S2:
+    title: Korean researchers 3D print highly resistant large format nuclear safety valve
+    org: 3D Printing Industry
+    date: '2021-01-28'
+    url: https://3dprintingindustry.com/news/korean-researchers-3d-print-highly-resistant-large-format-nuclear-safety-valve-183362/
+    license: copyrighted, cited only
+    used_for: three printed parts (body, bonnet, cage), 300 mm and 30 kg, HIP at 1100 C, photo captions
+  S3:
+    title: A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for Nuclear Reactors
+    org: Nuclear Power Institute of China, Crystals 12(7) 918
+    date: '2022-06-28'
+    url: https://doi.org/10.3390/cryst12070918
+    license: CC BY 4.0
+    used_for: fatigue limit ~202.6 MPa at 10^7 cycles for the KAERI L-DED valve material
+  S4:
+    title: NRC Activities in Advanced Manufacturing Technologies (LWRS Spring Meeting)
+    org: US NRC Office of Nuclear Reactor Regulation
+    date: '2025-04-29'
+    url: https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf
+    license: US-gov public domain
+    used_for: 'slide 6: ''L-DED fabrication of a 3" class 1 valve - Korea'' listed among international developments,
+      with a photo of the valve'
+dimensions:
+  valve_body_length:
+    value: 300
+    unit: mm
+    source: S1 abstract (stated)
+    uncertainty: +-5
+    note: valve body length
+  valve_body_mass:
+    value: 30
+    unit: kg
+    source: S1 abstract (stated)
+    uncertainty: +-1
+    note: valve body mass
+  nominal_pipe_size:
+    value: 76.2
+    unit: mm
+    source: S1 (stated 3 inch)
+    uncertainty: nominal
+    note: nominal pipe size
+  flow_bore_diameter:
+    value: 66
+    unit: mm
+    source: 'est.: NPS 3 schedule 160 bore ~66.6 mm for a class 1 primary line'
+    uncertainty: +-10
+    note: flow bore diameter
+  body_height:
+    value: 200
+    unit: mm
+    source: 'est.: typical NPS 3 globe valve body proportions and 30 kg mass'
+    uncertainty: +-50
+    note: body height (to bonnet flange)
+  end_od:
+    value: 88.9
+    unit: mm
+    source: 'est.: NPS 3 pipe OD at butt-weld ends (end type not stated)'
+    uncertainty: +-10
+    note: end hub outer diameter
+  globe_d:
+    value: 200.0
+    unit: mm
+    source: 'est.: spherical center body that encloses the chambers with ~15 mm walls; with the neck and flange
+      it gives a ~30 kg body'
+    uncertainty: +-30
+    note: center (globe) body diameter
+  neck_od:
+    value: 150.0
+    unit: mm
+    source: 'est.: neck between the globe and the body flange'
+    uncertainty: +-20
+    note: body neck outer diameter
+  flange_od:
+    value: 210.0
+    unit: mm
+    source: 'est.: body-bonnet flange'
+    uncertainty: +-25
+    note: body and bonnet flange diameter
+  flange_t:
+    value: 30.0
+    unit: mm
+    source: 'est.: body flange thickness'
+    uncertainty: +-8
+    note: body flange thickness
+  upper_bore:
+    value: 100.0
+    unit: mm
+    source: 'est.: trim bore that takes the cage, about 1.5 x the flow bore'
+    uncertainty: +-15
+    note: upper chamber (cage) bore
+  seat_port:
+    value: 60.0
+    unit: mm
+    source: 'est.: seat port about 0.9 x the flow bore'
+    uncertainty: +-8
+    note: seat port diameter
+  deck_t:
+    value: 20.0
+    unit: mm
+    source: 'est.: seat deck (bridge) thickness'
+    uncertainty: +-6
+    note: seat deck thickness
+  lower_chamber_d:
+    value: 100.0
+    unit: mm
+    source: 'est.: inlet chamber under the seat deck'
+    uncertainty: +-20
+    note: lower (inlet) chamber diameter
+  lower_chamber_depth:
+    value: 45.0
+    unit: mm
+    source: 'est.: inlet chamber depth below the deck'
+    uncertainty: +-15
+    note: lower chamber depth
+  cage_id:
+    value: 76.0
+    unit: mm
+    source: 'est.: cage bore that guides the plug, a little above the seat port'
+    uncertainty: +-8
+    note: cage inner diameter
+  cage_window_w:
+    value: 28.0
+    unit: mm
+    source: 'est.: four flow windows in the cage'
+    uncertainty: +-8
+    note: cage window width
+  cage_window_h:
+    value: 30.0
+    unit: mm
+    source: 'est.: window height, level with the outlet gallery'
+    uncertainty: +-10
+    note: cage window height
+  bonnet_t:
+    value: 35.0
+    unit: mm
+    source: 'est.: bonnet plate thickness'
+    uncertainty: +-10
+    note: bonnet thickness
+  spigot_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: bonnet spigot that enters the body bore and clamps the cage'
+    uncertainty: +-8
+    note: bonnet spigot height
+  stem_boss_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: stem/packing boss on the bonnet'
+    uncertainty: +-15
+    note: stem boss diameter
+  stem_boss_h:
+    value: 60.0
+    unit: mm
+    source: 'est.: stem boss height'
+    uncertainty: +-20
+    note: stem boss height
+  stem_bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: stem and packing bore'
+    uncertainty: +-8
+    note: stem bore
+  bolt_n:
+    value: 8
+    unit: count
+    source: 'est.: body-bonnet studs'
+    uncertainty: +-4
+    note: body-bonnet bolt count
+  bolt_hole:
+    value: 22.0
+    unit: mm
+    source: 'est.: clearance for M20 studs'
+    uncertainty: +-4
+    note: body-bonnet bolt hole
+  bolt_pcd:
+    value: 175.0
+    unit: mm
+    source: 'est.: bolt circle between the upper bore and the flange rim'
+    uncertainty: +-15
+    note: body-bonnet bolt circle
+plausible_features:
+- 'cage-guided globe layout: S-shaped path from the inlet bore down under a seat deck, up through the seat port
+  and cage, and out at the top of the outlet'
+- spherical 200 mm center body, 210 mm body-bonnet flange with eight M20 studs, 100 mm cage bore, 60 mm seat port
+- bonnet and cage modeled in place and fused to the body at their contact faces (they are separate printed parts)
+- butt-weld NPS 3 ends (end type not stated)
+pins_down:
+- 3 in nominal size, nuclear safety class 1 (S1)
+- body 300 mm long and 30 kg (S1 abstract)
+- 'three printed parts: body, bonnet and cage, so a cage-guided globe-type valve (S2)'
+- laser DED with five-axis motion, then CNC machining and HIP at 1100 C (S1, S2)
+still_guessed:
+- every internal dimension and the wall thicknesses
+- end connections, bonnet joint and bolting
+- stainless grade
+model:
+  bbox_mm:
+  - 300.0
+  - 209.935
+  - 295.0
+  volume_mm3: 5404347.8
+  valid_solid: true
+  mass_g_in_original_material: 42964.6
+  mass_g_in_AlSi10Mg: 14429.6
+  stl_triangles: 6971
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0524
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 295.0
+      height_mm: 209.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0715
+      up_axis: y
+      footprint_dia_mm: 335.67
+      height_mm: 209.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.062
+      up_axis: y
+      footprint_dia_mm: 335.67
+      height_mm: 209.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0715
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0715x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kaeri-ded-3in-safety-class-1-valve-prototype.step
+  stl: kaeri-ded-3in-safety-class-1-valve-prototype.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the seat deck and seat port, trimmed to 108 x 47 mm, on the T3 plate;
+  or the cage alone at 0.4x on D40

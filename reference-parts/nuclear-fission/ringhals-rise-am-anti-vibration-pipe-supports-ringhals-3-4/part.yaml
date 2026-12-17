@@ -1,0 +1,204 @@
+slug: ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4
+part: 3D-printed anti-vibration pipe supports
+catalog_id: ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4
+generated_utc: '2026-12-17T21:57:55Z'
+fidelity:
+  grade: D
+  reason: No dimension is published. Ringhals' photo of the installed support (S1) fixes the layout (two tapered
+    arms from bolted bands on a horizontal run pipe, merging into a clamp on the vertical branch above a hand-wheel
+    valve); its size rests on an assumed ~280 mm hand wheel, so every length is +-25-30 %.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'LPBF (PBF-LB; est.: the AM route Ringhals qualified, S1)'
+material: 316L
+sources:
+  S1:
+    title: Expanding nuclear power layer by layer
+    org: RISE Research Institutes of Sweden
+    date: '2024'
+    url: https://www.ri.se/en/expanding-nuclear-power-layer-by-layer
+    license: copyrighted, cited only
+    used_for: supports printed at RISE installed in Ringhals 3 and 4 spring-summer 2024; PBF-LB and 316L qualification;
+      photos credited to Ringhals
+  S2:
+    title: 3D-Druck haelt schwedische Kernkraftwerke in Schuss
+    org: 3Dnatives
+    date: '2025-05-19'
+    url: https://www.3dnatives.com/de/3d-druck-haelt-schwedische-kernkraftwerke-in-schuss-190520251/
+    license: copyrighted, cited only
+    used_for: 'photo caption: 3D-printed pipe holders before installation at Ringhals 3; low-pressure parts only'
+  S3:
+    title: 3D-printade delar ska saekra framtiden foer Ringhals
+    org: SVT Nyheter Halland
+    date: '2025-05-23'
+    url: https://www.svt.se/nyheter/lokalt/halland/3d-printade-delar-ska-sakra-framtiden-for-ringhals
+    license: copyrighted, cited only
+    used_for: metal parts printed with RISE; own spare-part production; video of printer
+  S4:
+    title: 3D-printed components secure the future of nuclear power
+    org: Vattenfall
+    date: '2025'
+    url: https://group.vattenfall.com/press-and-media/newsroom/2025/3d-printed-components-secure-the-future-of-nuclear-power/
+    license: copyrighted, cited only
+    used_for: photo of printed pipe supports before installation at Ringhals 3; AM parts in all three Swedish plants
+      (page returned 403 to direct fetch; content via search summary)
+  S5:
+    title: 3-D Printing Nuclear Reactors
+    org: The Breakthrough Institute (Breakthrough Journal No. 20)
+    date: '2024'
+    url: https://thebreakthrough.org/journal/no-20-spring-2024/3-d-printing-nuclear-reactors
+    license: copyrighted, cited only
+    used_for: attributes Ringhals anti-vibration supports to Framatome (conflicts with S1)
+dimensions:
+  run_pipe_outer_diameter:
+    value: 114
+    unit: mm
+    source: 'est.: S1 installed photo, run pipe ~160 px vs hand wheel ~435 px, assuming a ~280 mm hand wheel (typical
+      for a small globe valve); nearest size NPS 4'
+    uncertainty: +-25
+    note: run pipe outer diameter
+  branch_pipe_outer_diameter:
+    value: 60
+    unit: mm
+    source: 'est.: S1 installed photo, branch ~80 px with the same scale; nearest size NPS 2'
+    uncertainty: +-15
+    note: branch pipe outer diameter
+  support_height:
+    value: 350
+    unit: mm
+    source: 'est.: S1 installed photo, ~545 px with the same scale'
+    uncertainty: +-100
+    note: support height (run-pipe clamps to branch clamp)
+  arm_count:
+    value: 2
+    unit: count
+    source: S1 photos (two curved arms per support)
+    uncertainty: exact
+    note: arm count
+  support_width:
+    value: 300
+    unit: mm
+    source: 'est.: S1 installed photo, ~460 px with the same scale'
+    uncertainty: +-90
+    note: support width across the two run-pipe clamps
+  band_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: radial thickness of the bolted clamp bands (S1 installed photo shows bands thinner than the arms)'
+    uncertainty: +-4
+    note: clamp band radial thickness
+  band_w:
+    value: 40.0
+    unit: mm
+    source: 'est.: axial width of each clamp band, about the arm thickness'
+    uncertainty: +-15
+    note: clamp band width
+  arm_d_top:
+    value: 40.0
+    unit: mm
+    source: 'est.: researcher shape notes, arms about 25-40 mm thick, thickest at the run-pipe bands'
+    uncertainty: +-10
+    note: arm diameter at the run-pipe band
+  arm_d_bot:
+    value: 28.0
+    unit: mm
+    source: 'est.: arms taper toward the branch clamp (S1 photo)'
+    uncertainty: +-8
+    note: arm diameter at the branch clamp
+  branch_clamp_h:
+    value: 40.0
+    unit: mm
+    source: 'est.: height of the split clamp around the branch, about the arm thickness'
+    uncertainty: +-15
+    note: branch clamp height
+  lug_len:
+    value: 24.0
+    unit: mm
+    source: 'est.: bolted lug projecting from each clamp (hex nuts visible in S1)'
+    uncertainty: +-8
+    note: bolt lug projection
+  lug_h:
+    value: 30.0
+    unit: mm
+    source: 'est.: bolt lug height'
+    uncertainty: +-10
+    note: bolt lug height
+  bolt_hole_run:
+    value: 14.0
+    unit: mm
+    source: 'est.: clearance hole for M12 clamp bolts'
+    uncertainty: +-3
+    note: bolt hole, run-pipe bands
+  bolt_hole_branch:
+    value: 11.0
+    unit: mm
+    source: 'est.: clearance hole for M10 clamp bolts'
+    uncertainty: +-3
+    note: bolt hole, branch clamp
+  arm_drop:
+    value: 0.55
+    unit: fraction of the height
+    source: 'est.: S1 photo, the arms run nearly straight down for about half the height before turning inward'
+    uncertainty: +-0.15
+    note: 'Bezier control point: straight-down part of the arm'
+plausible_features:
+- arm sections (40 tapering to 28 mm round) and their Bezier paths
+- clamp bands 10 mm thick and 40 mm wide with bolted lugs (M12 and M10 clearance holes)
+- the split of each band into two halves is not modeled (bands and lugs drawn as one piece)
+pins_down:
+- two arms per support, from two bands on the run pipe (one each side of the branch) to one clamp on the branch
+  (S1 photos)
+- run pipe ~NPS 4 and branch ~NPS 2, support ~350 mm tall and ~300 mm wide (scaled from S1 with an assumed hand-wheel
+  size)
+- installed in Ringhals 3 and 4 in 2024, printed by RISE (S1)
+still_guessed:
+- absolute scale (from an assumed hand-wheel diameter)
+- arm cross-sections and paths (topology-optimized in reality)
+- clamp and lug details
+- alloy and process (316L by PBF-LB is the route Ringhals qualified, S1; not stated for the supports)
+model:
+  bbox_mm:
+  - 300.0
+  - 178.0
+  - 349.917
+  volume_mm3: 977951.0
+  valid_solid: true
+  mass_g_in_original_material: 7774.7
+  mass_g_in_AlSi10Mg: 2611.1
+  stl_triangles: 12830
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0618
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 349.92
+      height_mm: 178.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0843
+      up_axis: y
+      footprint_dia_mm: 417.38
+      height_mm: 178.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.05
+      up_axis: x
+      footprint_dia_mm: 360.93
+      height_mm: 300.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0843
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0843x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4.step
+  stl: ringhals-rise-am-anti-vibration-pipe-supports-ringhals-3-4.stl
+  render: render.png
+section_suggestion: an 11 mm-thick slice through one arm where it joins a run-pipe band (about 100 x 47 mm), on
+  the T3 plate

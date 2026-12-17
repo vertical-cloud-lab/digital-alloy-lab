@@ -1,0 +1,134 @@
+# Qualifying metal AM parts for nuclear fission: regulators, code cases and irradiation data
+
+Part of the nuclear-fission reference parts (issue 576). This page summarizes the routes by which a printed metal
+part gets into a reactor or a nuclear plant, where the ASME code work stands, what the NRC has published, and the
+irradiation data on printed 316L, 316H, Alloy 718, Grade 91/92 and ODS steels. Each part's own route is in the
+`regulator` column of [`catalog.md`](catalog.md). Status is as read on 2026-12-17 from the public sources linked
+below. Where we could not confirm a fact (for example an approval date), we say so rather than guess.
+
+## 1. How printed parts have actually entered reactors so far
+
+Every printed metal part in an operating reactor that we found went in **without an AM code case**. They were
+non-pressure-boundary parts, either reviewed under the plant's change process (in the US, 10 CFR 50.59) or loaded
+as lead test assemblies and harvested for inspection:
+
+| Part | Plant | Route | Source |
+|---|---|---|---|
+| Thimble plugging device, LPBF 316L rodlets on a wrought 304 base plate (Westinghouse) | Byron Unit 1, March 2020 | 10 CFR 50.59; removed fall 2024 after about 1.8 dpa (est.) for post-irradiation examination | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf) |
+| Four LPBF stainless channel fasteners on ATRIUM 10XM fuel (Framatome, printed by ORNL) | Browns Ferry Unit 2, April 2021 | 10 CFR 50.59; one harvested each cycle from 2023 to 2027 | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [NRC slides, April 2025](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 8 |
+| Others (Krško impeller 2017, Gösgen fuel parts 2019, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, Farley bottom nozzles 2024, Saeul 1 impeller 2025) | see [`catalog.md`](catalog.md) | the national regulator's change or lead-test process (each row's `regulator`) | each row's sources |
+
+The NRC's own summary (April 2025): "A couple of components have been introduced into US plants using the 50.59
+process", and the barriers it names are code and standards development, limited environmental data (corrosion,
+irradiation) and reliable NDE ([slides](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 6).
+
+## 2. NRC: routes and guidance
+
+**Routes** (NRC slides, April 2025, slide 7): rulemaking; a license amendment; **10 CFR 50.59** (changes, tests and
+experiments, the route used so far); and **10 CFR 50.55a**, by which the NRC endorses ASME code editions and code
+cases (Regulatory Guide 1.84 for design and fabrication code cases) or approves an alternative under 50.55a(z). A
+pressure-retaining Class 1, 2 or 3 printed part would need an endorsed code case or a 50.55a(z) alternative. In
+2020 the NRC revised its guidance to say that the requirements and processes "do not differ based on the
+manufacturing technique used" (NRC, 2020 summary).
+
+**The Advanced Manufacturing Technologies (AMT) Action Plan.** Draft January 2019 (ADAMS ML19029B355);
+Revision 1 June 2020 (ML19333B980), run from June 2020 to September 2022. Its reports, all public in ADAMS and
+listed on the [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html):
+
+| Process | Technical letter report / assessment | Draft guidelines document |
+|---|---|---|
+| Laser powder bed fusion (LPBF) | ML20351A292 | ML21074A040 |
+| Laser directed energy deposition (L-DED) | ML21301A077 | ML22143A951 |
+| Cold spray | ML21263A105 | ML22143A952 |
+| Electron beam welding | ML22143A927 (NDE of EBW mockups: ML24327A005) | not issued |
+| Powder metallurgy and hot isostatic pressing (PM-HIP) | ML22164A437 | not issued |
+
+Generic documents: draft AMT review guidelines (ML21074A037); implementing AMT through 10 CFR 50.59
+(ML21155A043); assessment of regulatory guidance (ML20233A693); NDE gap analysis (ML20349A012); modeling gap
+analyses for microstructure (ML20269A301) and performance (ML20350B550). Workshops: December 2020 (summary
+ML20357B071, research information letters ML21113A081 and ML21113A082) and October 24-26, 2023 (summary
+ML23341A120, RILs ML24254A269 and ML24254A268). Wire-arc DED is the next process to be assessed (April 2025
+slides, slide 15).
+
+**ADVANCE Act Section 401.** The NRC's report on advanced manufacturing and construction was delivered in January
+2025 ([ML24292A171](https://www.nrc.gov/docs/ML2429/ML24292A171.pdf)). Its proposed actions include guidance on
+new materials that do not yet have codes and standards (DD3, Q2 FY2025 to Q4 FY2026), on accelerated material
+qualification (DD4, to Q1 FY2028) and on examining novel materials (DD5, to Q1 FY2028)
+([slides](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 14). We found no
+AM-specific regulatory guide or NUREG in force as of this writing.
+
+## 3. ASME Boiler and Pressure Vessel Code
+
+**Section III, Division 1 (light-water reactors).**
+- **PM-HIP 316L, Code Case N-834** (Class 1, Subsection NB): PM-HIP 316L components may use the wrought design
+  method when the case's fabrication requirements are met; it rests on ASTM A988 for UNS S31603. PM-HIP is not
+  additive manufacturing, but it is the first powder route codified for nuclear service and the model for the AM
+  cases. The Edison answer below gives its approval as about 2016 and its endorsement without conditions in NRC
+  Regulatory Guide 1.84, Rev. 38; we did not see the case itself. The **2021 Edition** then brought about 30 PM-HIP
+  grades into Section II through SA-988, SA-989 and SB-834 (with Section II, Part D, Mandatory Appendix 5 as the
+  route for qualifying a new product form) and, through record 21-2331, general PM-HIP requirements into Section
+  III, Division 1, starting with 316L (Edison answer, citing DOE and lab reports). The non-nuclear PM-HIP cases
+  2840 (Section VIII), 2916, 2930 and 2931 (Section I) do not cover Section III.
+- **LPBF 316L:** an industry and lab team presented a draft Section III code case at the NRC's December 2020
+  workshop, based on ASTM F3184-16, with design stress intensity and allowable stress tables, submitted to the
+  Materials, Fabrication and Examination subcommittee for August 2020 Code Week ([NRC ML20344A011](https://ww2.nrc.gov/docs/ML2034/ML20344A011.pdf)).
+  By 2023 Section III had balloted LPBF and DED 316L code cases for review and comment. As of April 2025 the NRC
+  described the Section III Working Group on Advanced Manufacturing as still "preparing Arc DED and LPBF code
+  cases" and a new Section III appendix for AM materials ([slides](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 9). We did not
+  find an approved Section III LPBF code case.
+- **Wire-arc DED:** Section IX Code Case 3020 (procedure qualification for gas metal arc AM) is approved; an Arc
+  DED data package and code case template came from ASME's special committee on AM for pressure-retaining
+  equipment. A Section III, Division 1 wire-DED action (record 22-1598) was still in development in 2023: QW-600
+  style procedure qualification, one qualification build per weld-metal specification, testing after the final
+  heat treatment; electron-beam provisions were dropped from the draft (Edison answer).
+
+**Section III, Division 5 (high-temperature reactors).** A Division 5 task group on AM for high-temperature
+applications is developing code actions; the first application is **LPBF 316H** (NRC slides, 2025). A draft
+code case for LPBF 316H in Division 5, Classes A and SM, was reported in September 2026: solution-annealed 316H,
+below 649 C (1200 F) and 100,000 h, treated as 316 weld metal, no welding, repair or threaded fasteners, with a
+three-stage process, component and build qualification; submission waits on FY2027 testing (Edison answer, citing
+the ANL draft code case report). DOE's
+Advanced Materials and Manufacturing Technologies (AMMT) program wrote the qualification plan
+([ANL-AMMT-009, OSTI 1997134](https://www.osti.gov/biblio/1997134), 2023) and reported progress
+([OSTI 2440434](https://www.osti.gov/biblio/2440434), 2024); Argonne submitted a first draft code case for LPBF
+in high-temperature reactor components (2025 news coverage). PM-HIP was still not an approved manufacturing method
+in Division 5 in a 2025 INL report ([INL/RPT-25-87929](https://gain.inl.gov/content/uploads/4/2025/10/2025-Document-INL-RPT-25-87929.pdf)).
+
+**ASME PTB-13-2021**, *Criteria for Pressure Retaining Metallic Components Using Additive Manufacturing* (May 31,
+2021): criteria for laser and electron-beam powder bed fusion of austenitic stainless steels and nonferrous alloys,
+to be used with an existing construction code and as the reference for AM code-case proposals
+([ASME](https://www.asme.org/codes-standards/find-codes-standards/criteria-for-pressure-retaining-metallic-components-using-additive-manufacturing)).
+ASME's stated goal was AM requirements in its construction codes with the 2025 editions, preceded by code cases.
+
+## 4. Irradiation data on printed alloys
+
+| Alloy | Process | Irradiation | Result | Source |
+|---|---|---|---|---|
+| 316L (TCR program) | LPBF; as-built, stress-relieved, solution-annealed; wrought reference | HFIR, 0.2 and 2 dpa at 300 and 600 C targets (measured 260, 390, 610, 690 C); capsules to 8 and 10 dpa also irradiated | Unirradiated: AM stronger than wrought at similar ductility; lowest uniform elongation about 15 % (as-built, tested at 300 C). Irradiated: hardening and softening; as-built necked right after yield when tested at 300 C after 2 dpa at 390 C; strength changes smaller in the stronger as-built and stress-relieved conditions; ductilization after irradiation above 600 C; no embrittlement in the conditions tested | [ORNL/TM-2021/2121](https://info.ornl.gov/sites/publications/Files/Pub162427.pdf) (US-gov); J. Nucl. Mater. 548 (2021) 152849, [doi:10.1016/j.jnucmat.2021.152849](https://doi.org/10.1016/j.jnucmat.2021.152849) |
+| 316L (TCR program, higher dose) | LPBF | HFIR to 10 dpa | Retained relatively high strength and ductility to the highest dose; no embrittlement to 10 dpa at 300 C; irradiation increased the scatter of tensile data, LPBF scatter lower than wrought | [OSTI 1974316](https://www.osti.gov/biblio/1974316) (FY23); [OSTI 3030492](https://www.osti.gov/biblio/3030492) |
+| 316L, a real part | LPBF (Westinghouse thimble plugging device) | Byron 1 PWR, March 2020 to fall 2024, about 1.8 dpa (est.) | First AM part with a significant commercial PWR dose; post-irradiation examination planned | [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf) |
+| 316H | LPBF | low dose (HFIR) | Wrought 316H lost much of its fracture toughness on irradiation but stayed tougher than every LPBF 316H condition tested | [OSTI 2586918](https://www.osti.gov/biblio/2586918) |
+| 316H | LPBF; stress-relieved, as-built, solution-annealed and cold-worked | dual ions (5 MeV Ni plus 325 keV He) at 600 C to 10 dpa, up to 2,500 appm He | Wrought 316H swelled less than every LPBF condition at 10 dpa | Edison answer (ANL/ORNL 2026 report it cites) |
+| Alloy 718 | LPBF, several heat treatments | HFIR, 2 dpa at 300 and 600 C (four capsules inserted FY2021) | Tensile tests of the low-dose capsules reported FY2022 | [OSTI 1963154](https://www.osti.gov/biblio/1963154) |
+| Alloy 718 | LPBF | ATR, about 1 dpa at 280-300 C (NSUF) | Tensile, fracture toughness (0.91-1.05 dpa) and crack growth, compared with wrought 718 at about 1 dpa | [NSUF 2024 annual program review, talk 07 (irradiation testing of LWR AM materials)](https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review) |
+| Grade 91 | wire-arc AM, as-printed and heat-treated | neutron | As-printed was stronger before irradiation and hardened more than the heat-treated material; build-orientation anisotropy persisted after irradiation | [ORNL publication record](https://impact.ornl.gov/en/publications/neutron-irradiated-mechanical-properties-of-wire-arc-additively-m/) |
+| Grade 91 | three AM process variants with integrated thermal processing | dual ions to 200 dpa at 460 C (Michigan Ion Beam Laboratory; NSUF 23-4743) | Swelling test in progress; no result found | [NSUF 23-4743](https://nsuf.inl.gov/Home/Project/4743) |
+| ODS steels | AM ODS 316L and 316H (INL, ion irradiation) | ions | Loops, voids, precipitates and hardening studied; we found no irradiation data on a printed ferritic ODS steel | search notes; see Edison answer below |
+
+## 5. What this means for the lab
+
+- Printed parts reach reactors today as **non-pressure-boundary hardware** (fuel-assembly end fittings, debris
+  filters, plugs, fasteners, pump impellers) through a plant's change process and lead test programs. That is where
+  a new alloy or a faster qualification can land first, before any ASME code case exists.
+- A **pressure-retaining** printed part in the US needs an ASME Section III code case (LPBF and arc DED 316L in
+  preparation; LPBF 316H for Division 5 drafted) and NRC endorsement through RG 1.84, or a 50.55a(z) alternative.
+- The **data gaps** the NRC names are environmental: irradiation, corrosion (including IASCC in LWR water and
+  corrosion in salt and sodium) and NDE of printed parts. Printed 316L has HFIR tensile data to 10 dpa; printed
+  316H, 718 and Grade 91 have low-dose data; printed ODS has essentially none.
+
+## Edison searches behind this page
+
+[`edison/qualification-irradiation/`](edison/qualification-irradiation/) holds the Edison literature search on
+these questions (query, [answer](edison/qualification-irradiation/answer.md), references, full trajectory). Facts
+marked "Edison answer" above come from it and the reports it cites, and were not checked against the original
+documents in this run. Where it and the sources above differ, both are given.

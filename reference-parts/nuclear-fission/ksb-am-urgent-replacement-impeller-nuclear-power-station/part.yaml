@@ -1,0 +1,189 @@
+slug: ksb-am-urgent-replacement-impeller-nuclear-power-station
+part: Urgently needed replacement pump impeller printed from a digital-warehouse model
+catalog_id: ksb-am-urgent-replacement-impeller-nuclear-power-station
+generated_utc: '2026-12-17T21:56:54Z'
+fidelity:
+  grade: D
+  reason: KSB publishes no size, type, blade count or photo for this impeller (S1 says only that it was made within
+    48 hours for a nuclear power station from a stored model). The model is a typical closed single-suction impeller
+    of a power-plant auxiliary pump, sized so that it would print overnight (S3, which may be a different case).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM, process not stated (LPBF assumed)
+material: stainless steel (grade not stated; 316L density used)
+sources:
+  S1:
+    title: 'Looking into a 3D printer (Stream of Stories: additive manufacturing)'
+    org: KSB
+    date: '2024-09-18'
+    url: https://www.ksb.com/en-global/stream-of-stories/technology/additive-manufacturing
+    license: copyrighted, cited only
+    used_for: impeller for a nuclear power station within 48 hours, digital warehouse
+  S2:
+    title: KSB (fonmag industry insight)
+    org: Formnext / Mesago
+    date: '2026-06-26'
+    url: https://formnext.mesago.com/frankfurt/en/industry-insights/fonmag/fonmag_articles_new/ksb.html
+    license: copyrighted, cited only
+    used_for: Pegnitz AM, PED 2019, DNV AMC3, NAAREA SMR test pump parts
+  S3:
+    title: 'Reverse engineering: better than the original'
+    org: KSB magazine
+    date: '2025-07-24'
+    url: https://www.ksb.com/cs-cz/magazine/reverse-engineering-better-than-the-original
+    license: copyrighted, cited only
+    used_for: 316L auxiliary pump impeller, printed overnight, 48 h, power plant overhaul (nuclear not stated)
+dimensions:
+  impeller_od:
+    value: 160.0
+    unit: mm
+    source: 'est.: S3 tells of a power-plant auxiliary-pump impeller printed overnight at Pegnitz (possibly a different
+      case); a ~160 mm closed impeller prints in about that time'
+    uncertainty: +-60
+    note: impeller outer diameter (D2)
+  eye_d:
+    value: 68.0
+    unit: mm
+    source: 'est.: eye ~0.42 x D2, typical of a low-specific-speed closed impeller'
+    uncertainty: +-15
+    note: eye (inlet) diameter
+  b2:
+    value: 10.0
+    unit: mm
+    source: 'est.: outlet width ~0.06 x D2'
+    uncertainty: +-4
+    note: outlet width
+  b1:
+    value: 16.0
+    unit: mm
+    source: 'est.: inlet width ~1.6 x b2'
+    uncertainty: +-5
+    note: blade height at the inlet
+  shroud_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: typical shroud thickness at this size'
+    uncertainty: +-1.5
+    note: back and front shroud thickness
+  n_blades:
+    value: 6
+    unit: count
+    source: 'est.: typical closed centrifugal impeller'
+    uncertainty: +-2
+    note: blade count
+  blade_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: typical blade thickness at this size'
+    uncertainty: +-1
+    note: blade thickness
+  beta1:
+    value: 20.0
+    unit: deg
+    source: 'est.: typical inlet blade angle to the tangent'
+    uncertainty: +-5
+    note: blade inlet angle
+  beta2:
+    value: 25.0
+    unit: deg
+    source: 'est.: typical outlet blade angle to the tangent'
+    uncertainty: +-5
+    note: blade outlet angle
+  hub_d:
+    value: 40.0
+    unit: mm
+    source: 'est.: hub boss around a 25 mm bore'
+    uncertainty: +-8
+    note: hub boss diameter
+  hub_len:
+    value: 15.0
+    unit: mm
+    source: 'est.: hub boss length behind the back shroud'
+    uncertainty: +-6
+    note: hub boss length
+  bore_d:
+    value: 25.0
+    unit: mm
+    source: 'est.: typical small pump shaft'
+    uncertainty: +-8
+    note: shaft bore
+  neck_h:
+    value: 12.0
+    unit: mm
+    source: 'est.: eye neck (wear-ring land) height'
+    uncertainty: +-5
+    note: eye neck height above the front shroud
+  neck_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: eye neck wall'
+    uncertainty: +-2
+    note: eye neck wall thickness
+  keyway_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: DIN 6885 key for a 22-30 mm shaft'
+    uncertainty: +-2
+    note: keyway width
+  keyway_d:
+    value: 3.3
+    unit: mm
+    source: 'est.: DIN 6885 hub keyway depth for an 8 x 7 key'
+    uncertainty: +-0.5
+    note: keyway depth into the hub
+plausible_features:
+- 'the whole geometry: a 160 mm closed impeller with six backward-curved blades, coned front shroud, eye neck and
+  keyed hub'
+pins_down:
+- a pump impeller for a nuclear power station, printed from a digital-warehouse model and delivered within 48 hours
+  (S1)
+still_guessed:
+- type (closed, semi-open or open), size, blade count and shape
+- alloy (a related KSB story names 316L, S3)
+- pump and plant
+model:
+  bbox_mm:
+  - 159.901
+  - 159.95
+  - 51.0
+  volume_mm3: 183914.3
+  valid_solid: true
+  mass_g_in_original_material: 1462.1
+  mass_g_in_AlSi10Mg: 491.1
+  stl_triangles: 4930
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2157
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 159.9
+      - 159.95
+      height_mm: 51.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2237
+      up_axis: z
+      footprint_dia_mm: 160.0
+      height_mm: 51.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.13
+      up_axis: z
+      footprint_dia_mm: 160.0
+      height_mm: 51.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2237
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.224x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ksb-am-urgent-replacement-impeller-nuclear-power-station.step
+  stl: ksb-am-urgent-replacement-impeller-nuclear-power-station.stl
+  render: render.png
+section_suggestion: an 11 mm slice of the back shroud with blade roots, as a ~100 x 47 mm rim sector on T3, or the
+  40 mm hub with its keyed bore on D40 at 0.9x

@@ -1,0 +1,281 @@
+slug: ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule
+part: 'HFIR pressure-limiting irradiation capsule (rabbit): LPBF 316L housing, short perforated cap and an end cap
+  with a printed 160 um rupture wall (PLS)'
+catalog_id: ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule
+generated_utc: '2026-12-17T22:00:47Z'
+fidelity:
+  grade: B
+  reason: The PLS envelope (9 mm tall, 10 mm across), the 160 um rupture wall, its 6.30 mm OD and 8.17 mm length
+    are stated (S4 abstract, Table 1), and the capsule is ~11 mm x ~63.5 mm (S4 Fig. 3a). The shield, foot, top
+    disc and internal support fins are scaled from the XCT sections (S4 Fig. 6) against the stated wall OD, so those
+    details are grade C.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S4:
+    title: Additively Manufactured Pressure Limiting Irradiation Capsule for the High Flux Isotope Reactor (ORNL/TM-2025/4179)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program
+    date: 2025-09
+    url: https://www.osti.gov/biblio/3002136 (full text https://www.osti.gov/servlets/purl/3002136)
+    license: US-gov public domain
+    used_for: Fig. 3 PLS schematic and wall variants; Table 1 PLS wall dimensions; Fig. 4 dilation of 40 capsules;
+      Fig. 5 48 full-length capsules; Fig. 8 burst pressures; Fig. 9 20 component sets on one plate; Fig. 10 EB-welded
+      caps; Fig. 12 prototypic capsule components
+  S1:
+    title: Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (ORNL/SPR-2025/3953)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program
+    date: 2025-07
+    url: https://www.osti.gov/biblio/2588255 (full text https://www.osti.gov/servlets/purl/2588255)
+    license: US-gov public domain
+    used_for: Fig. 1 schematic of a standard HFIR rabbit; Fig. 2 24 housings and 22 end caps after removal, counterbores;
+      Fig. 3 assembled capsules and weld cross section; Fig. 4 capsule R2-13 after ~1 dpa; Appendix A irradiation
+      fabrication file (bore, holder OD, gas gap, facility, fluence, component masses)
+  S7:
+    title: Design and Demonstration of an Additively Manufactured Integrated Pressure Limiting Structure (Nuclear
+      Technology)
+    org: Oak Ridge National Laboratory (American Nuclear Society journal)
+    date: '2025'
+    url: https://www.ornl.gov/publication/design-and-demonstration-additively-manufactured-integrated-pressure-limiting-structure
+      (journal page https://wx1.ans.org/pubs/journals/nt/a_60490)
+    license: copyrighted, cited only
+    used_for: 'peer-reviewed account of the 316L LPBF pressure limiting structure: rupture at about 5,270 psi monolithic
+      and 4,764 psi welded, below housing yield'
+dimensions:
+  pls_overall_height:
+    value: 9
+    unit: mm
+    source: 'S4 abstract (stated: 9 mm tall)'
+    uncertainty: +-0.5
+    note: PLS overall height (base to top disc)
+  pls_overall_diameter:
+    value: 10
+    unit: mm
+    source: 'S4 abstract (stated: 10 mm diameter); fits the 10.00 mm housing counterbore of S1'
+    uncertainty: +-0.1
+    note: PLS overall diameter (shield OD)
+  rupture_wall_thickness:
+    value: 0.16
+    unit: mm
+    source: S4 Table 1 (stated 160 um for all variants)
+    uncertainty: +-0.02
+    note: rupture wall thickness
+  tall_cylindrical_rupture_wall_od:
+    value: 6.3
+    unit: mm
+    source: S4 Table 1 and Eq. (1) text (stated 6.30 mm)
+    uncertainty: +-0.05
+    note: tall cylindrical rupture wall OD
+  tall_cylindrical_rupture_wall_length:
+    value: 8.17
+    unit: mm
+    source: S4 Table 1 (stated)
+    uncertainty: +-0.05
+    note: tall cylindrical rupture wall length, modeled as free wall plus top disc (see method)
+  medium_cylindrical_rupture_wall_length:
+    value: 5.49
+    unit: mm
+    source: S4 Table 1 (stated)
+    uncertainty: +-0.05
+    note: medium variant (recorded, not modeled)
+  conical_wall_max_od:
+    value: 8.72
+    unit: mm
+    source: S4 Table 1 (stated); S4 says it was limited by the shield inner diameter
+    uncertainty: +-0.05
+    note: conical variant max OD (recorded; bounds the shield ID)
+  shield_id:
+    value: 8.95
+    unit: mm
+    source: 'est.: just above the 8.72 mm conical-wall OD that S4 says the shield ID limited; S4 Fig. 6 XCT shows
+      a ~0.5 mm shield'
+    uncertainty: +-0.15
+    note: shield inner diameter
+  shield_drop:
+    value: 0.5
+    unit: mm
+    source: S4 Fig. 6 XCT section, scaled against the 6.30 mm wall OD (top disc stands ~0.5 mm above the shield
+      rim); S4 Fig. 10 photo
+    uncertainty: +-0.2
+    note: top disc protrusion above the shield rim
+  base_ring_t:
+    value: 0.83
+    unit: mm
+    source: 'S4: 9 mm overall height minus the 8.17 mm wall length (Table 1); S4 Fig. 6 XCT shows a 0.9-1.4 mm foot'
+    uncertainty: +-0.3
+    note: base ring (foot) thickness under the rupture wall
+  base_hole_d:
+    value: 5.4
+    unit: mm
+    source: S4 Fig. 6 XCT section, scaled against the 6.30 mm wall OD (foot inner edge ~0.45 mm inside the wall)
+    uncertainty: +-0.3
+    note: base ring bore (gas reaches the inside of the rupture wall)
+  top_disc_t:
+    value: 1.1
+    unit: mm
+    source: S4 Fig. 6 XCT section, scaled against the 6.30 mm wall OD
+    uncertainty: +-0.2
+    note: top disc thickness
+  top_disc_d:
+    value: 6.5
+    unit: mm
+    source: S4 Fig. 6 XCT (disc slightly wider than the wall) and Fig. 10 photo, scaled
+    uncertainty: +-0.2
+    note: top disc diameter
+  fin_count:
+    value: 8
+    unit: count
+    source: S4 Fig. 12 photo (star of internal supports seen through the base bore), counted approximately
+    uncertainty: +-2
+    note: internal support fins
+  fin_t:
+    value: 0.3
+    unit: mm
+    source: 'est.: thin printed supports; S4 Fig. 12 shows thin webs'
+    uncertainty: +-0.1
+    note: support fin thickness
+  fin_r_in:
+    value: 0.9
+    unit: mm
+    source: 'S4 Fig. 6 XCT (5,372 psi panel: ~1.8 mm gap between the two sectioned supports), scaled'
+    uncertainty: +-0.3
+    note: fin inner radius
+  fin_r_out:
+    value: 2.0
+    unit: mm
+    source: S4 Fig. 6 XCT (sectioned supports ~1.1 mm wide), scaled
+    uncertainty: +-0.3
+    note: fin outer radius below the flare
+  fin_flare_h:
+    value: 1.5
+    unit: mm
+    source: S4 Fig. 6 XCT (supports flare to the disc edge over ~1.5 mm), scaled
+    uncertainty: +-0.5
+    note: height of the flare under the disc
+  fin_gap:
+    value: 1.0
+    unit: mm
+    source: S4 Fig. 6 XCT (supports end ~1 mm above the foot), scaled
+    uncertainty: +-0.4
+    note: gap between the fin bottoms and the base ring
+  housing_od:
+    value: 11.0
+    unit: mm
+    source: S4 Fig. 3a ('~11 mm'); S1 Sec. 2 ('around 11 mm')
+    uncertainty: +-0.2
+    note: housing OD
+  housing_bore_id:
+    value: 9.52
+    unit: mm
+    source: S1 App. A (stated 9.520 mm for the standard AM rabbit; same housing concept, est.)
+    uncertainty: +-0.05
+    note: housing bore
+  counterbore_id:
+    value: 10.0
+    unit: mm
+    source: S1 Sec. 2 (stated 10.00 mm); S4 says the housing ends were counterbored to the cap ODs
+    uncertainty: +-0.01
+    note: housing end counterbores
+  housing_length:
+    value: 63.5
+    unit: mm
+    source: S4 Fig. 3a schematic of the PLS rabbit ('~63.5 mm')
+    uncertainty: +-3
+    note: housing length (caps flush at the ends; the PLS top disc stands proud)
+  short_cap_length:
+    value: 3.49
+    unit: mm
+    source: S1 Fig. 3b SEM of the standard cap, scaled from its 2 mm scale bar (S4 Fig. 12 shows the same short
+      perforated cap)
+    uncertainty: +-0.2
+    note: short perforated cap length
+  short_cap_base_t:
+    value: 1.95
+    unit: mm
+    source: S1 Fig. 3b SEM, scaled
+    uncertainty: +-0.15
+    note: short cap base under its groove
+  short_cap_lip_w:
+    value: 0.49
+    unit: mm
+    source: S1 Fig. 3b SEM, scaled
+    uncertainty: +-0.1
+    note: short cap rim width
+  short_cap_boss_d:
+    value: 6.3
+    unit: mm
+    source: S1 Fig. 3a-b, scaled; S4 Fig. 12 left
+    uncertainty: +-0.4
+    note: short cap boss diameter
+  backfill_hole_d:
+    value: 0.5
+    unit: mm
+    source: 'est.: pin-size hole in S4 Fig. 12 (left) and S1 Fig. 3a'
+    uncertainty: +-0.2
+    note: backfill perforation (later sealed by a tungsten arc weld)
+plausible_features:
+- eight radial support fins inside the rupture wall, 0.3 mm thick, hanging from the top disc (S4 Fig. 6 and 12 show
+  the supports; count and thickness estimated)
+- the 0.5 mm backfill hole in the short cap
+pins_down:
+- PLS 9 mm tall x 10 mm diameter (S4 abstract)
+- rupture wall 160 um thick, 6.30 mm OD, 8.17 mm long for the tall cylindrical variant qualified for HFIR (S4 Table
+  1)
+- shield around the wall, foot ring under it and a top disc closing it (S4 Fig. 6 XCT, labeled)
+- capsule ~11 mm OD, ~63.5 mm long (S4 Fig. 3a)
+- counterbored housing ends, the PLS cap seated in one end and a short perforated cap in the other, electron-beam
+  welded (S4 Fig. 10, 12)
+still_guessed:
+- the shield inner diameter (8.95 mm; bounded below by the 8.72 mm conical-wall OD)
+- how the 8.17 mm wall length is measured (taken here as free wall plus top disc, so the cap is 9 mm overall)
+- the housing bore (9.520 mm from the standard AM rabbit, S1)
+- weld beads (caps modeled fused flush)
+model:
+  bbox_mm:
+  - 64.0
+  - 10.997
+  - 10.993
+  volume_mm3: 1891.2
+  valid_solid: true
+  mass_g_in_original_material: 15.0
+  mass_g_in_AlSi10Mg: 5.0
+  stl_triangles: 2676
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0006
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 64.0
+      - 11.0
+      height_mm: 10.99
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5539
+      up_axis: y
+      footprint_dia_mm: 64.63
+      height_mm: 11.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3218
+      up_axis: y
+      footprint_dia_mm: 64.63
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - 'smallest wall 0.16 mm full size: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule.step
+  stl: ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule.stl
+  render: render.png
+section_suggestion: the PLS end cap alone, full size (10 mm across, 9 mm tall), upright on the D25 plate; its 160
+  um wall is below FT-1's resolution, so thicken it to ~0.4 mm for a fit test

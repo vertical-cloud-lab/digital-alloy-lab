@@ -1,0 +1,163 @@
+slug: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package
+part: Class 300 gate valve body (2 in bore), LPBF 316L ASME Section III data-package component
+catalog_id: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package
+generated_utc: '2026-12-17T22:01:08Z'
+fidelity:
+  grade: C
+  reason: The slides state four dimensions (8 in, 2 in bore, 4 in OD, 1/2 in thick) and the 23.6 lb mass, with photos
+    of the part (S1 p.15, p.17; S2 p.22), but no drawing. Reading "8 in dia" as the run length and the size of the
+    bonnet neck rest on a mass check.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316L
+sources:
+  S1:
+    title: 'Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (Advanced Manufacturing
+      for Nuclear: Applications, Techniques, Needs, and Challenges; AMM Annual Program Review)'
+    org: EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy
+    date: '2019'
+    url: https://www.energy.gov/sites/prod/files/2019/02/f59/ne-amm-gandy-icme-in-situ-monitoring.pdf
+    license: copyrighted, cited only
+    used_for: PDF p.8 Rolls-Royce 2 in 316L tee sections (~67 h build); p.14 data-package scope (EOS, Renishaw,
+      SLM machines; 5 parameter sets; 5 powder heats; components >8 in dia, ~0.5 in thick; argon and nitrogen);
+      p.15 photos and stated dims of the three components; p.16 Westinghouse ring flange build and specimen layout;
+      p.17 ORNL gate valve body build (6.6 days, 23.6 lb)
+  S2:
+    title: ASME Data Package and Code Case Development, 316L Laser Powder Bed Fusion (DOE AMM Technical Review Meeting
+      FY-20, December 2-3, 2020)
+    org: EPRI (US DOE award DE-NE0008521), slides hosted by US DOE Office of Nuclear Energy
+    date: '2020-12-02'
+    url: https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-marc-albert-030221.pdf
+    license: copyrighted, cited only
+    used_for: PDF p.21 machines (EOS M280, EOS M290, Renishaw 250), 4 vendors, HIP+SA and SA-only conditions; p.22
+      photos with dims in inches and mm; p.23 data package contents; p.24 draft code case contents, record 20-254;
+      p.30 heat treatments per build; p.38 fatigue data from the Rolls-Royce build; p.45-46 summary, code case submitted
+      August 2020, EPRI report 3002018273
+  S3:
+    title: NRC Perspective on AMT in US Nuclear Industry (LWRS meeting slides, 17_AMT-NRC)
+    org: US NRC, hosted by INL Light Water Reactor Sustainability program
+    date: 2025-04
+    url: https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf
+    license: US-gov public domain
+    used_for: 'p.6: only ''a couple of components'' introduced into US plants via 10 CFR 50.59; p.9: ASME special
+      committee 316L LPBF data package and code case template, ASME PTB-13, Section III working group preparing
+      LPBF and arc-DED code cases'
+  S4:
+    title: Qualification of Laser Powder Bed Fusion-AM for Nuclear Pressure Retaining Applications (DOE-EPRI technical
+      report)
+    org: EPRI
+    date: '2020'
+    url: https://www.epri.com/research/products/000000003002018273
+    license: copyrighted, cited only
+    used_for: full data package report cited by S2 p.46 (not read here; may hold component drawings)
+dimensions:
+  bore:
+    value: 50.8
+    unit: mm
+    source: S1 p.15 (2 in); S2 p.22 (51 mm)
+    uncertainty: +-1
+    note: bore
+  body_run_od:
+    value: 101.6
+    unit: mm
+    source: S1 p.15 (4 in OD); S2 p.22 (102 mm)
+    uncertainty: +-1
+    note: body run OD
+  stated_thickness:
+    value: 12.7
+    unit: mm
+    source: S1 p.15 (1/2 in T); S2 p.22 (13 mm)
+    uncertainty: +-1; which wall it refers to is not stated
+    note: stated thickness
+  mass:
+    value: 10.7
+    unit: kg
+    source: S1 p.17 (23.6 lb, stated)
+    uncertainty: +-0.1
+    note: mass
+  bonnet_neck_od:
+    value: 76
+    unit: mm
+    source: 'est.: 4 in run with 1/2 in-wall neck of ~3 in OD typical of NPS 2 forged gate valves'
+    uncertainty: +-15
+    note: bonnet neck OD
+  run_length:
+    value: 203.2
+    unit: mm
+    source: S1 p.15 (stated 8 in); S2 p.22 (203 mm)
+    uncertainty: +-2 (stated nominal)
+    note: 'stated ''8 in dia'', read as the end-to-end length of the run: a 4 in OD x 2 in bore run 8 in long weighs
+      ~9.9 kg in 316L, which with the neck matches the stated 10.7 kg'
+  neck_top_z:
+    value: 118.0
+    unit: mm
+    source: 'est.: set so the model weighs the stated 10.7 kg (S1 p.17) with the 76 mm neck and 1/2 in wall; the
+      researcher''s first estimate (75 mm, typical NPS 2 forged gate valve proportions) gave 9.8 kg'
+    uncertainty: +-25
+    note: bonnet neck top above the run axis
+  gate_pocket_depth:
+    value: 5.0
+    unit: mm
+    source: 'est.: the bonnet bore continues through the run bore into a shallow pocket below it, where the gate
+      seats (typical of forged gate valves)'
+    uncertainty: +-5
+    note: gate pocket depth below the bore
+plausible_features:
+- bonnet neck 76 mm across with the stated 1/2 in wall, rising to 118 mm above the run axis (height set by the mass)
+- the bonnet bore carried through the run into a 5 mm gate pocket
+- plain run ends (end preparation not stated)
+pins_down:
+- 2 in (50.8 mm) bore, 4 in (101.6 mm) run OD, 1/2 in (12.7 mm) wall, 8 in (203.2 mm) stated size (S1 p.15, S2 p.22)
+- 10.7 kg (23.6 lb) as built, 6.6-day ORNL build (S1 p.17)
+- LPBF 316L to ASTM F3184 (S1, S2)
+still_guessed:
+- what "8 in dia" measures (read here as the run length)
+- neck diameter and height (sized so the mass is ~10.7 kg)
+- internal gate cavity and end preparations
+model:
+  bbox_mm:
+  - 203.2
+  - 101.537
+  - 168.784
+  volume_mm3: 1346380.8
+  valid_solid: true
+  mass_g_in_original_material: 10703.7
+  mass_g_in_AlSi10Mg: 3594.8
+  stl_triangles: 1540
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1083
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 203.2
+      - 168.78
+      height_mm: 101.54
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1477
+      up_axis: y
+      footprint_dia_mm: 234.07
+      height_mm: 101.54
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0889
+      up_axis: z
+      footprint_dia_mm: 227.16
+      height_mm: 168.78
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1477
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.148x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package.step
+  stl: epri-ornl-lpbf-316l-class-300-gate-valve-body-asme-data-package.stl
+  render: render.png
+section_suggestion: an 11 mm slab through the neck-to-run junction (bore, neck wall and crotch), trimmed to about
+  108 x 47 mm, on the T3 plate
