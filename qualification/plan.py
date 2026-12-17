@@ -246,6 +246,7 @@ def overview(summary):
         ax.set_xlabel(label, fontsize=8.5, color=INK2)
         if logx:
             ax.set_xscale("log")
+            ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: money(v)))
         style_axis(ax)
         ax.tick_params(axis="both", labelsize=8, colors=INK2, length=0)
     axes[0].set_yticks(range(len(parts)))

@@ -756,6 +756,7 @@ def check():
         assert r["level"] in {"material", "process", "part"}
         assert r["byu_or_outside"] in {"BYU", "outside", "BYU+outside"}
         assert r["cost_low_usd"] <= r["cost_high_usd"] and r["days_low"] <= r["days_high"], r["row_id"]
+        assert r["estimate_method"].lower().startswith(("estimate", "published")), f"{r['row_id']}: label the estimate"
 
 
 if __name__ == "__main__":
