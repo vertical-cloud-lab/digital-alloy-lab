@@ -1,0 +1,36 @@
+utc,url,method,what,result
+2026-12-17 04:14 UTC,https://apps.des.wa.gov/contracting/Airgas_Price.xlsx,curl,"Washington State Airgas contract price list (argon 300 cf, 180 L liquid, UHP, rent, delivery)",ok
+2026-12-17 04:15 UTC,https://www.cleatech.com/product/trace-oxygen-monitor-0-1000ppm/,curl,Cleatech trace O2 monitor 0-1000 ppm (zirconia),no response (000)
+2026-12-17 04:15 UTC,https://www.pureairemonitoring.com/product-category/trace-oxygen-analyzers/,curl,PureAire trace O2 analyzers and KF25 monitor,ok
+2026-12-17 04:15 UTC,https://www.instrumart.com/categories/6204,curl,"Instrumart oxygen analyzer category (AII, AOI, Ntron, Michell, Panametrics starting prices)",ok
+2026-12-17 04:15 UTC,https://www.mtixtl.com/collections/glovebox,curl,MTI glovebox collection (all RFQ on the page),ok; RFQ
+2026-12-17 04:15 UTC,https://www.labx.com/item/2-2023-vti-universal-1800-750-900-4-port-inert-atmosphere/scp-258026-5999069,curl,LabX used VTI pair,202 empty (script page)
+2026-12-17 04:16 UTC,https://www.mtixtl.com/products/rmp-ld.js,curl,"MTI EQ-RMP-1 recirculating purifier, store JSON","ok; price in JSON, page RFQ"
+2026-12-17 04:16 UTC,https://www.mtixtl.com/products/vgb6.js,curl,"MTI VGB-6-LD glovebox with purifier, store JSON","ok; price in JSON, page RFQ"
+2026-12-17 04:16 UTC,https://www.mtixtl.com/products/glove-box-with-hinged-front-window-without-purification-system-vgb-7.js,curl,"MTI VGB-7 purge glovebox, store JSON","ok; price in JSON, page RFQ"
+2026-12-17 04:16 UTC,https://www.alibaba.com/trade/search?SearchText=glove+box+gas+purification+system+argon,pi-browser,Alibaba search: gloveboxes with gas purification (Chinese makers),ok
+2026-12-17 04:17 UTC,https://www.alibaba.com/trade/search?SearchText=gas+purifier+for+glove+box+oxygen+removal+regeneration,pi-browser,"Alibaba search: bolt-on recirculating purifiers, Cu catalyst, gloveboxes",ok
+2026-12-17 04:18 UTC,websearch: nickel aluminum bronze laser DED shielding gas oxygen oxide porosity open atmosphere,websearch,literature: NAB laser DED and O2,"ok (300M steel: 5,300 vs 280 ppm)"
+2026-12-17 04:18 UTC,https://apps.dtic.mil/sti/trecms/pdf/AD1147115.pdf,webfetch,NSWC NAB AM and weldability report,blocked (403)
+2026-12-17 04:18 UTC,websearch: WAAM nickel aluminum bronze oxide inclusions shielding gas porosity density,websearch,literature: NAB WAAM shielding,ok
+2026-12-17 04:18 UTC,https://pmc.ncbi.nlm.nih.gov/articles/PMC5509263,webfetch,"Ding et al. 2016 NAB WAAM (GMAW, Ar torch gas, fully dense)",ok
+2026-12-17 04:18 UTC,websearch: laser DED aluminum bronze / NAB powder argon chamber oxygen ppm,websearch,literature: NAB laser DED O2,ok (LPBF NAB < 50 ppm)
+2026-12-17 04:19 UTC,websearch: laser cladding NAB coaxial argon shielding pores oxide inclusions,websearch,literature: NAB laser cladding shielding,ok
+2026-12-17 04:19 UTC,https://link.springer.com/article/10.1186/s10033-022-00807-z,webfetch,CJME 2022 NAB laser cladding on 17-4PH,redirect to sign-in cookie (not read)
+2026-12-17 04:19 UTC,https://link.springer.com/content/pdf/10.1186/s10033-022-00807-z.pdf,curl,CJME 2022 NAB laser cladding PDF,blocked (HTML page instead of PDF)
+2026-12-17 04:19 UTC,https://meltio3d.com/wp-content/uploads/2026/09/Meltio_Marine_Bronze_ErCuNiAl_datasheet_v9_25-09-2026.pdf,webfetch,Meltio NAB datasheet (atmosphere of the profiles),no text (compressed PDF); survey's 2026-12-16 read used
+2026-12-17 04:20 UTC,https://www.cambridge.org/core/journals/aeronautical-journal/article/abs/effect-of-oxygen-shielding-on-the-tensile-and-fatigue-performance-of-300m-repaired-through-laserdirected-energy-deposition/52F02CE7488DD2E1C92C227EA74EAEBC,webfetch,Barr et al. 2023 300M L-DED local vs chamber shielding (abstract),ok
+2026-12-17 04:21 UTC,https://www.physics.utah.edu/rooms-buildings/materials-supplies/gas-cylinder-order-form/,curl,"University of Utah physics stockroom Airgas cylinder prices (AR 200 industrial, UHP)",ok
+2026-12-17 04:21 UTC,https://store.cyberweld.com/products/victor-gt350-two-stage-inert-gas-regulator-cga-580-0781-4263.js,curl,Victor GT350 CGA 580 regulator (Shopify JSON),ok
+2026-12-17 04:21 UTC,https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air,curl,Dwyer RMC-104 purge rotameter,ok
+2026-12-17 04:21 UTC,https://www.cleatech.com/product/stainless-steel-glovebox-two-port-30inch/,curl,Cleatech 2800-2-B stainless glovebox,no response (000)
+2026-12-17 04:21 UTC,https://www.cleatech.com/product/stainless-steel-glovebox-two-port-30inch/,webfetch,Cleatech 2800-2-B stainless purge glovebox and options,ok
+2026-12-17 04:22 UTC,https://www.alibaba.com/trade/search?SearchText=regenerative+inert+gas+purifier+glove+box+H2O+O2+1ppm,pi-browser,Alibaba search for the regenerative purifier listing (HTML),bot-check (CAPTCHA); Alibaba not retried this session
+2026-12-17 04:22 UTC,https://www.pureairemonitoring.com/oxygen-analyzer-0-1000ppm/,webfetch,"PureAire trace O2 analyzer 0-1000 ppm, zirconia, KF25, relays, in stock",ok
+2026-12-17 04:22 UTC,https://www.instrumart.com/products/46334/aii-gpr-1500-gb-gpr-2500-gb-oxygen-monitors,webfetch,"AII GPR-1500 GB glovebox trace O2 monitor (KF-40, 4-6 weeks)",ok
+2026-12-17 04:23 UTC,https://www.inertcorp.com/gas-purification-systems/,webfetch,"Inert Argon-1/-2/-10/-20 recirculating purifiers (retrofit, AM chambers)",ok; quote only
+2026-12-17 04:26 UTC,https://www.instrumart.com/products/49026/rki-instruments-ox-600-oxygen-transmitter,webfetch,"RKI OX-600 room O2 monitor (20, relays not stated)",ok
+2026-12-17 04:26 UTC,https://www.physics.utah.edu/rooms-buildings/materials-supplies/gas-cylinder-order-form/,curl,same page: nitrogen 5 % H2 forming gas size 200,ok
+2026-12-17 04:26 UTC,websearch: flexible welding enclosure argon purge tent price,websearch,"argon tent prices (HFT, CK Worldwide)",no price (quote only)
+2026-12-17 04:29 UTC,https://store.alicat.com/products/basis.js,curl,Alicat BASIS mass flow controller prices (Shopify JSON),ok
+2026-12-17 04:38 UTC,https://www.pureairemonitoring.com/oxygen-analyzer-0-1000ppm/,webfetch,"PureAire 99097 re-read: diffusion sensor in the chamber through a KF fitting, no sample pump; 4-20 mA, 2 relays; 99097 $5,260, 99119 $5,395; In stock",ok
