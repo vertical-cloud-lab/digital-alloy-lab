@@ -12,10 +12,10 @@
   "duration_s": 478.9
  },
  "channel_check": {
-  "checked_utc": "2026-12-17T06:19:44Z",
+  "checked_utc": "2026-12-17T06:26:24Z",
   "privacyStatus": "unlisted",
-  "uploadStatus": "uploaded",
-  "duration": "P0D"
+  "uploadStatus": "processed",
+  "duration": "PT7M59S"
  },
  "captions": {
   "ok": false,
