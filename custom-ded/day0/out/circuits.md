@@ -25,7 +25,7 @@ From byu-vcl PR 441's inventory of the room as built ([`inventory.csv`](https://
 | 1PA-12 | NEMA 5-20R on 1PA-12, drawn for a planned 120 V metal printer whose maker asked for 35 A | not traced in the videos | whether the printer was bought and the circuit is free | A9 |
 | IEC 60309 | the atomizer's red 400Y/231 V receptacle on the 45 kVA transformer, fused at 40 A | the enclosure's page-top wall behind the vacuum pump (x 4.0 m) | its listed rating; whether a second machine may share the secondary | B3, C1 |
 
-**Who gets what:** FT-1's laser wants a breaker of 20 A or less (IPG), which 1PA-3,5's assumed 20 A matches and the twist-lock's 30 A doesn't, while the DED is the only machine that can use a 30 A three-phase circuit. So 1PA-3,5 goes to FT-1's laser and the twist-lock to the DED. FT-1's chiller needs a new circuit in every case: E1.0's six 120 V 20 A circuits are all assigned.
+**Who gets what:** FT-1's laser wants a breaker of 20 A or less (IPG), which 1PA-3,5's assumed 20 A matches and the twist-lock's 30 A doesn't, while the DED is the only machine that can use a 30 A three-phase circuit. So 1PA-3,5 goes to FT-1's laser and the twist-lock to the DED. FT-1's chiller needs a new circuit in every case: E1.0's seven 120 V 20 A circuits (1PA-4, -10, -12, -14, -16, -18 and -20) are all assigned, and 1PA-12, if it is free, goes to the rest of FT-1.
 
 ## 3. The four allocations
 

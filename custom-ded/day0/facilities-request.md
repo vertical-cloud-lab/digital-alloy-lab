@@ -15,7 +15,7 @@ plan both in one work order and one visit. FT-1's part is Facilities' work, outs
 R4939 did). Facilities' [Electrical Shop](https://pf.byu.edu/electrical) does the work. Its pages refuse the runner
 (HTTP 403), so this route comes from a search engine's copy, read 2026-12-17.
 
-**Send with it:** the chilled-water questions the LPBF drafted (`desktop-lpbf/fast-track/day0/chilled-water-questions.md`
+**Send with it:** the one-line diagram, [`out/one-line.png`](out/one-line.png), which shows what is there and what each plan adds; and the chilled-water questions the LPBF drafted (`desktop-lpbf/fast-track/day0/chilled-water-questions.md`
 on PR 294's branch), with the DED's numbers (2.0 L/min typical, 3.8 L/min and 4.25 kW design). FT-1 has since moved to
 a chiller of its own and put its chilled-water loop on the later list, so for now the tie-in is the DED's request
 alone.

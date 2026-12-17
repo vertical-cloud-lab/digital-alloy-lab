@@ -298,7 +298,7 @@ def write_md(rows: list[dict]) -> str:
     L += ["", "**Who gets what:** FT-1's laser wants a breaker of 20 A or less (IPG), which 1PA-3,5's assumed 20 A "
           "matches and the twist-lock's 30 A doesn't, while the DED is the only machine that can use a 30 A "
           "three-phase circuit. So 1PA-3,5 goes to FT-1's laser and the twist-lock to the DED. FT-1's chiller needs a "
-          "new circuit in every case: E1.0's six 120 V 20 A circuits are all assigned.", ""]
+          "new circuit in every case: E1.0's seven 120 V 20 A circuits (1PA-4, -10, -12, -14, -16, -18 and -20) are all assigned, and 1PA-12, if it is free, goes to the rest of FT-1.", ""]
     L += ["## 3. The four allocations", "",
           "Two answers decide which applies: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free "
           "(A7). Each row is priced twice, with the rest of FT-1 on 1PA-12 (if free, A9) and on a new circuit. "

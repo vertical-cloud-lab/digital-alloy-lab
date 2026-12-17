@@ -53,6 +53,7 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 |---|---|
 | [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
 | [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
+| [`one_line.py`](one_line.py) → [`out/one-line.png`](out/one-line.png) ([svg](out/one-line.svg)) | One-line diagram of CB 154: what PR 441 saw and E1.0 draws, and the circuits each plan adds for FT-1 and the DED |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
@@ -70,6 +71,7 @@ python custom-ded/day0/routes.py           # < 1 s: sizing, cost and lead time o
 python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, four plans; fills the request's
                                            #        allocation table
 python custom-ded/day0/lso_numbers.py      # < 1 s: the LSO's hazard numbers
+python custom-ded/day0/one_line.py         # < 1 s: out/one-line.svg (PNG: headless Chrome, see its docstring)
 ```
 
 ## Open items for the rest of the study
