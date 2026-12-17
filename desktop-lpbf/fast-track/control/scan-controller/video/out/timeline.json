@@ -1,0 +1,269 @@
+{
+ "seconds": 557.8,
+ "lead": 0.4,
+ "tail": 0.6,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "What the board does",
+   "title": "FT-1's scan controller board",
+   "start": 0.0,
+   "seconds": 25.5,
+   "source": "/tmp/scv/slides/intro.png"
+  },
+  {
+   "id": "role",
+   "chapter": "What the board does",
+   "title": "Where it sits in FT-1",
+   "start": 25.5,
+   "seconds": 30.067,
+   "source": "/tmp/scv/slides/role.png"
+  },
+  {
+   "id": "domains",
+   "chapter": "Four isolated islands",
+   "title": "Four islands that share no copper",
+   "start": 55.567,
+   "seconds": 32.467,
+   "source": "/tmp/scv/slides/domains.png"
+  },
+  {
+   "id": "failsafe",
+   "chapter": "Four isolated islands",
+   "title": "A lit LED is the permission",
+   "start": 88.033,
+   "seconds": 21.6,
+   "source": "/tmp/scv/slides/failsafe.png"
+  },
+  {
+   "id": "edge",
+   "chapter": "The layout, part by part",
+   "title": "Every cable comes in on one edge",
+   "start": 109.633,
+   "seconds": 23.967,
+   "source": "/tmp/scv/slides/edge.png"
+  },
+  {
+   "id": "barrier",
+   "chapter": "The layout, part by part",
+   "title": "Gaps on every layer",
+   "start": 133.6,
+   "seconds": 13.767,
+   "source": "/tmp/scv/slides/barrier.png"
+  },
+  {
+   "id": "head",
+   "chapter": "The layout, part by part",
+   "title": "Head: isolated RS-422 to the DB-25",
+   "start": 147.367,
+   "seconds": 35.433,
+   "source": "/tmp/scv/slides/head.png"
+  },
+  {
+   "id": "laser",
+   "chapter": "The layout, part by part",
+   "title": "Laser: 0-10 V, and a gate that needs two yeses",
+   "start": 182.8,
+   "seconds": 30.333,
+   "source": "/tmp/scv/slides/laser.png"
+  },
+  {
+   "id": "field",
+   "chapter": "The layout, part by part",
+   "title": "Field: four status inputs, read only",
+   "start": 213.133,
+   "seconds": 16.1,
+   "source": "/tmp/scv/slides/field.png"
+  },
+  {
+   "id": "logic",
+   "chapter": "The layout, part by part",
+   "title": "Logic: the Pico 2 and the watchdog",
+   "start": 229.233,
+   "seconds": 21.4,
+   "source": "/tmp/scv/slides/logic.png"
+  },
+  {
+   "id": "power",
+   "chapter": "The layout, part by part",
+   "title": "24 V in: fuse, diode, clamp, 100 V buck",
+   "start": 250.633,
+   "seconds": 21.133,
+   "source": "/tmp/scv/slides/power.png"
+  },
+  {
+   "id": "tps",
+   "chapter": "The layout, part by part",
+   "title": "Test points and LEDs on everything",
+   "start": 271.767,
+   "seconds": 15.367,
+   "source": "/tmp/scv/slides/tps.png"
+  },
+  {
+   "id": "eye",
+   "chapter": "What the simulations show",
+   "title": "RS-422 over 5 m: the eye stays open",
+   "start": 287.133,
+   "seconds": 21.533,
+   "source": "/tmp/scv/slides/eye.png"
+  },
+  {
+   "id": "aout",
+   "chapter": "What the simulations show",
+   "title": "0-10 V settles well inside the laser's 100 \u00b5s",
+   "start": 308.667,
+   "seconds": 13.133,
+   "source": "/tmp/scv/slides/aout.png"
+  },
+  {
+   "id": "reset",
+   "chapter": "What the simulations show",
+   "title": "On a reset or power loss, the output goes to 0",
+   "start": 321.8,
+   "seconds": 17.2,
+   "source": "/tmp/scv/slides/reset.png"
+  },
+  {
+   "id": "watchdog",
+   "chapter": "What the simulations show",
+   "title": "Lost stream to gate off: TODO ms, worst case",
+   "start": 339.0,
+   "seconds": 14.3,
+   "source": "/tmp/scv/slides/watchdog.png"
+  },
+  {
+   "id": "surge",
+   "chapter": "What the simulations show",
+   "title": "The 24 V input rides through a 58 V surge",
+   "start": 353.3,
+   "seconds": 15.633,
+   "source": "/tmp/scv/slides/surge.png"
+  },
+  {
+   "id": "iso",
+   "chapter": "What the simulations show",
+   "title": "The isolated supplies hold, empty or loaded",
+   "start": 368.933,
+   "seconds": 13.8,
+   "source": "/tmp/scv/slides/iso.png"
+  },
+  {
+   "id": "si",
+   "chapter": "What the simulations show",
+   "title": "On the board: short traces, small crosstalk",
+   "start": 382.733,
+   "seconds": 16.6,
+   "source": "/tmp/scv/slides/si.png"
+  },
+  {
+   "id": "thermal",
+   "chapter": "What the simulations show",
+   "title": "In 44 \u00b0C cabinet air, every part stays in rating",
+   "start": 399.333,
+   "seconds": 15.3,
+   "source": "/tmp/scv/slides/thermal.png"
+  },
+  {
+   "id": "enc_options",
+   "chapter": "The enclosure",
+   "title": "Three enclosures, compared",
+   "start": 414.633,
+   "seconds": 20.267,
+   "source": "/tmp/scv/slides/enc_options.png"
+  },
+  {
+   "id": "enc_se",
+   "chapter": "The enclosure",
+   "title": "Conductive filament barely shields",
+   "start": 434.9,
+   "seconds": 17.933,
+   "source": "/tmp/scv/slides/enc_se.png"
+  },
+  {
+   "id": "enc_build",
+   "chapter": "The enclosure",
+   "title": "TODO: the chosen box, assembled",
+   "start": 452.833,
+   "seconds": 17.333,
+   "source": "/tmp/scv/slides/enc_build.png"
+  },
+  {
+   "id": "enc_cab",
+   "chapter": "The enclosure",
+   "title": "In FT-1's cabinet",
+   "start": 470.167,
+   "seconds": 6.6,
+   "source": "/tmp/scv/slides/enc_cab.png"
+  },
+  {
+   "id": "emi_map",
+   "chapter": "Interference in the cabinet",
+   "title": "Which neighbors couple in",
+   "start": 476.767,
+   "seconds": 16.333,
+   "source": "/tmp/scv/slides/emi_map.png"
+  },
+  {
+   "id": "emi_cable",
+   "chapter": "Interference in the cabinet",
+   "title": "Noise on the scan head cable",
+   "start": 493.1,
+   "seconds": 14.833,
+   "source": "/tmp/scv/slides/emi_cable.png"
+  },
+  {
+   "id": "emi_reco",
+   "chapter": "Interference in the cabinet",
+   "title": "Where to put it, and how to wire it",
+   "start": 507.933,
+   "seconds": 13.567,
+   "source": "/tmp/scv/slides/emi_reco.png"
+  },
+  {
+   "id": "cost",
+   "chapter": "Cost and next steps",
+   "title": "5 assembled boards: TODO from JLC",
+   "start": 521.5,
+   "seconds": 13.533,
+   "source": "/tmp/scv/slides/cost.png"
+  },
+  {
+   "id": "next",
+   "chapter": "Cost and next steps",
+   "title": "Next: firmware, then the bench",
+   "start": 535.033,
+   "seconds": 22.767,
+   "source": "/tmp/scv/slides/next.png"
+  }
+ ],
+ "chapters": [
+  [
+   0.0,
+   "What the board does"
+  ],
+  [
+   55.567,
+   "Four isolated islands"
+  ],
+  [
+   109.633,
+   "The layout, part by part"
+  ],
+  [
+   287.133,
+   "What the simulations show"
+  ],
+  [
+   414.633,
+   "The enclosure"
+  ],
+  [
+   476.767,
+   "Interference in the cabinet"
+  ],
+  [
+   521.5,
+   "Cost and next steps"
+  ]
+ ]
+}

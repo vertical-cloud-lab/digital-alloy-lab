@@ -1,0 +1,2059 @@
+{
+ "what": "Shielding effectiveness of the scan controller's enclosure options (issue 551). All SE values are model results (dB, larger is better); inputs are labeled by basis.",
+ "models": {
+  "H": "Kaden closed spherical shell of the volume-equivalent radius (wall) + Bethe small-hole leakage 30 mm inside each opening (model)",
+  "E": "Schelkunoff plane sheet, electric near-field wave impedance at r = 0.10 m + lambda/2L aperture leakage (model)",
+  "plane": "Schelkunoff plane sheet, 377 ohm + lambda/2L aperture leakage (model)"
+ },
+ "materials": {
+  "al_diecast": {
+   "label": "Die-cast aluminum (Hammond 1590), 2.0 mm",
+   "sigma": 14000000.0,
+   "mu_r": 1.0,
+   "t": 0.002,
+   "sigma_range": [
+    12000000.0,
+    16000000.0
+   ],
+   "basis": "t: Hammond 1590 data sheet, wall ~0.08 in. (2 mm), 2.25-2.5 mm on some drawings (data sheet); sigma: 21-27 % IACS for A380/ADC12-type die-casting alloys (published range; Hammond names no grade), 25 % used (estimate)"
+  },
+  "steel_din": {
+   "label": "Steel DIN-rail enclosure, 1.0 mm cold-rolled",
+   "sigma": 6000000.0,
+   "mu_r": 200.0,
+   "t": 0.001,
+   "mu_range": [
+    100.0,
+    300.0
+   ],
+   "basis": "sigma ~10 % IACS and mu_r 100-300 at low field for cold-rolled low-carbon steel (published ranges); 200 used (estimate); mu_r falls at MHz (ignored: conservative for absorption only)"
+  },
+  "can_tinplate": {
+   "label": "Tin-plated steel shield can, 0.25 mm",
+   "sigma": 6000000.0,
+   "mu_r": 200.0,
+   "t": 0.00025,
+   "basis": "tin-plated cold-rolled steel cans 0.2-0.3 mm (vendor catalogs, e.g. board-level shield cans); steel values as above (estimate)"
+  },
+  "pla_protopasta": {
+   "label": "Conductive PLA (Proto-pasta), 3 mm print",
+   "sigma": 3.3333333333333335,
+   "mu_r": 1.0,
+   "t": 0.003,
+   "rho_ohm_cm": 30.0,
+   "basis": "Proto-pasta: 15 ohm cm molded, 30 ohm cm printed along layers, 115 ohm cm across layers (vendor data, MatterHackers/Adafruit listings); 30 ohm cm used"
+  },
+  "pla_graphene": {
+   "label": "Graphene PLA (Black Magic 3D), 3 mm print",
+   "sigma": 166.66666666666666,
+   "mu_r": 1.0,
+   "t": 0.003,
+   "rho_ohm_cm": 0.6,
+   "basis": "0.6 ohm cm (company figure in press coverage; launch sheet 1 ohm cm); printed parts are usually worse than the filament (published studies)"
+  },
+  "electrifi": {
+   "label": "Electrifi (copper-polyester), 3 mm print",
+   "sigma": 16666.666666666668,
+   "mu_r": 1.0,
+   "t": 0.003,
+   "rho_ohm_cm": 0.006,
+   "rho_range_ohm_cm": [
+    0.001,
+    0.1
+   ],
+   "basis": "0.006 ohm cm (retailer spec sheet); 0.001-0.1 ohm cm (Multi3D's own copy via Filament2Print), depending on print settings"
+  },
+  "petg_esd": {
+   "label": "ESD-safe PETG (3DXSTAT), 3 mm print",
+   "sigma": 3.3333333333333333e-06,
+   "mu_r": 1.0,
+   "t": 0.003,
+   "surface_ohm_sq": [
+    10000000.0,
+    1000000000.0
+   ],
+   "basis": "3DXTech: 1e7-1e9 ohm surface resistance (vendor); 1e8 used. Static-dissipative, not a shield"
+  }
+ },
+ "options": {
+  "metal_al": {
+   "label": "1a. Die-cast aluminum box (Hammond 1590), lid gasketed, grounded",
+   "wall": "al_diecast",
+   "a_eq_m": 0.069,
+   "note": "volume-equivalent radius of a ~188 x 120 x 60 mm box (model)",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam with a conductive gasket (contact every ~10 mm)",
+     "L_mm": 10.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 3.571428571428572e-05,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.4,
+      "with_openings_dB": 0.2
+     },
+     "E": {
+      "wall_dB": 272.5,
+      "with_openings_dB": 146.7
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 132.6
+     },
+     "skin_depth_mm": 17.3652
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.5
+     },
+     "E": {
+      "wall_dB": 262.9,
+      "with_openings_dB": 137.2
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 129.7
+     },
+     "skin_depth_mm": 10.0258
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 14.5,
+      "with_openings_dB": 13.4
+     },
+     "E": {
+      "wall_dB": 248.0,
+      "with_openings_dB": 122.3
+     },
+     "plane": {
+      "wall_dB": 134.5,
+      "with_openings_dB": 120.4
+     },
+     "skin_depth_mm": 4.2536
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 43.2,
+      "with_openings_dB": 29.8
+     },
+     "E": {
+      "wall_dB": 224.8,
+      "with_openings_dB": 96.3
+     },
+     "plane": {
+      "wall_dB": 137.3,
+      "with_openings_dB": 96.2
+     },
+     "skin_depth_mm": 0.9511
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 62.8,
+      "with_openings_dB": 31.6
+     },
+     "E": {
+      "wall_dB": 224.1,
+      "with_openings_dB": 86.0
+     },
+     "plane": {
+      "wall_dB": 146.8,
+      "with_openings_dB": 86.0
+     },
+     "skin_depth_mm": 0.5276
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 72.6,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 226.4,
+      "with_openings_dB": 82.3
+     },
+     "plane": {
+      "wall_dB": 152.8,
+      "with_openings_dB": 82.3
+     },
+     "skin_depth_mm": 0.4254
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 83.5,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 230.3,
+      "with_openings_dB": 78.8
+     },
+     "plane": {
+      "wall_dB": 160.2,
+      "with_openings_dB": 78.8
+     },
+     "skin_depth_mm": 0.3473
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 227.3,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 56.3
+     },
+     "plane": {
+      "wall_dB": 281.6,
+      "with_openings_dB": 56.3
+     },
+     "skin_depth_mm": 0.0951
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.7
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 46.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 46.7
+     },
+     "skin_depth_mm": 0.0549
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.6
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.3
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.3
+     },
+     "skin_depth_mm": 0.0425
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.2
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.8
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.8
+     },
+     "skin_depth_mm": 0.0246
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 29.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 22.3
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 22.3
+     },
+     "skin_depth_mm": 0.0135
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 26.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 12.8
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 12.8
+     },
+     "skin_depth_mm": 0.0078
+    }
+   }
+  },
+  "metal_al_nogasket": {
+   "label": "1a'. Same box, lid on its 4 screws only",
+   "wall": "al_diecast",
+   "a_eq_m": 0.069,
+   "note": "the lid's long sides act as 170 mm slots above ~100 MHz",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam, 4 corner screws, no gasket (slot between screws)",
+     "L_mm": 170.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 3.571428571428572e-05,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.4,
+      "with_openings_dB": 0.2
+     },
+     "E": {
+      "wall_dB": 272.5,
+      "with_openings_dB": 139.2
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 130.5
+     },
+     "skin_depth_mm": 17.3652
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.5
+     },
+     "E": {
+      "wall_dB": 262.9,
+      "with_openings_dB": 129.6
+     },
+     "plane": {
+      "wall_dB": 134.4,
+      "with_openings_dB": 125.7
+     },
+     "skin_depth_mm": 10.0258
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 14.5,
+      "with_openings_dB": 13.4
+     },
+     "E": {
+      "wall_dB": 248.0,
+      "with_openings_dB": 114.7
+     },
+     "plane": {
+      "wall_dB": 134.5,
+      "with_openings_dB": 113.9
+     },
+     "skin_depth_mm": 4.2536
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 43.2,
+      "with_openings_dB": 29.8
+     },
+     "E": {
+      "wall_dB": 224.8,
+      "with_openings_dB": 88.7
+     },
+     "plane": {
+      "wall_dB": 137.3,
+      "with_openings_dB": 88.7
+     },
+     "skin_depth_mm": 0.9511
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 62.8,
+      "with_openings_dB": 31.6
+     },
+     "E": {
+      "wall_dB": 224.1,
+      "with_openings_dB": 78.5
+     },
+     "plane": {
+      "wall_dB": 146.8,
+      "with_openings_dB": 78.5
+     },
+     "skin_depth_mm": 0.5276
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 72.6,
+      "with_openings_dB": 31.7
+     },
+     "E": {
+      "wall_dB": 226.4,
+      "with_openings_dB": 74.7
+     },
+     "plane": {
+      "wall_dB": 152.8,
+      "with_openings_dB": 74.7
+     },
+     "skin_depth_mm": 0.4254
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 83.5,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 230.3,
+      "with_openings_dB": 71.2
+     },
+     "plane": {
+      "wall_dB": 160.2,
+      "with_openings_dB": 71.2
+     },
+     "skin_depth_mm": 0.3473
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 227.3,
+      "with_openings_dB": 31.1
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 48.7
+     },
+     "plane": {
+      "wall_dB": 281.6,
+      "with_openings_dB": 48.7
+     },
+     "skin_depth_mm": 0.0951
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 29.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 39.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 39.2
+     },
+     "skin_depth_mm": 0.0549
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 28.7
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 34.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 34.7
+     },
+     "skin_depth_mm": 0.0425
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 24.5
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 25.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 25.2
+     },
+     "skin_depth_mm": 0.0246
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 17.1
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 14.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 14.7
+     },
+     "skin_depth_mm": 0.0135
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 8.7
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 5.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 5.2
+     },
+     "skin_depth_mm": 0.0078
+    }
+   }
+  },
+  "metal_steel": {
+   "label": "1b. Steel DIN-rail enclosure, 1 mm, grounded",
+   "wall": "steel_din",
+   "a_eq_m": 0.069,
+   "note": "same size assumed (model)",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam with a conductive gasket (contact every ~10 mm)",
+     "L_mm": 10.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 0.00016666666666666666,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 9.4,
+      "with_openings_dB": 8.7
+     },
+     "E": {
+      "wall_dB": 259.1,
+      "with_openings_dB": 146.7
+     },
+     "plane": {
+      "wall_dB": 121.1,
+      "with_openings_dB": 120.6
+     },
+     "skin_depth_mm": 1.8757
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 9.9,
+      "with_openings_dB": 9.2
+     },
+     "E": {
+      "wall_dB": 249.7,
+      "with_openings_dB": 137.2
+     },
+     "plane": {
+      "wall_dB": 121.2,
+      "with_openings_dB": 119.9
+     },
+     "skin_depth_mm": 1.0829
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 17.5,
+      "with_openings_dB": 16.0
+     },
+     "E": {
+      "wall_dB": 237.8,
+      "with_openings_dB": 122.3
+     },
+     "plane": {
+      "wall_dB": 124.2,
+      "with_openings_dB": 117.2
+     },
+     "skin_depth_mm": 0.4594
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 86.3,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 264.4,
+      "with_openings_dB": 96.3
+     },
+     "plane": {
+      "wall_dB": 176.8,
+      "with_openings_dB": 96.3
+     },
+     "skin_depth_mm": 0.1027
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 157.6,
+      "with_openings_dB": 31.9
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 86.0
+     },
+     "plane": {
+      "wall_dB": 239.6,
+      "with_openings_dB": 86.0
+     },
+     "skin_depth_mm": 0.057
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 195.7,
+      "with_openings_dB": 31.9
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 82.3
+     },
+     "plane": {
+      "wall_dB": 274.3,
+      "with_openings_dB": 82.3
+     },
+     "skin_depth_mm": 0.0459
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 239.7,
+      "with_openings_dB": 31.9
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 78.8
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 78.8
+     },
+     "skin_depth_mm": 0.0375
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 56.3
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 56.3
+     },
+     "skin_depth_mm": 0.0103
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.7
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 46.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 46.7
+     },
+     "skin_depth_mm": 0.0059
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.6
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.3
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.3
+     },
+     "skin_depth_mm": 0.0046
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 31.2
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.8
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 32.8
+     },
+     "skin_depth_mm": 0.0027
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 29.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 22.3
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 22.3
+     },
+     "skin_depth_mm": 0.0015
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 26.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 12.8
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 12.8
+     },
+     "skin_depth_mm": 0.0008
+    }
+   }
+  },
+  "plastic_can": {
+   "label": "2. Plastic DIN housing + tin-plated steel can over the board",
+   "wall": "can_tinplate",
+   "a_eq_m": 0.043,
+   "note": "the can's 6th wall is the board's ground plane, cut by the 3.5 mm isolation gaps; connectors and cables sit outside the can, unshielded",
+   "openings": [
+    {
+     "name": "isolation-barrier gap in the ground plane under the can's edge",
+     "L_mm": 60.0,
+     "D_mm": 10.0,
+     "count": 3
+    },
+    {
+     "name": "can fence: solder tabs every ~15 mm",
+     "L_mm": 15.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 0.0006666666666666666,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 4.9,
+      "with_openings_dB": 4.9
+     },
+     "E": {
+      "wall_dB": 247.0,
+      "with_openings_dB": 142.2
+     },
+     "plane": {
+      "wall_dB": 109.0,
+      "with_openings_dB": 108.8
+     },
+     "skin_depth_mm": 1.8757
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 5.0,
+      "with_openings_dB": 4.9
+     },
+     "E": {
+      "wall_dB": 237.5,
+      "with_openings_dB": 132.6
+     },
+     "plane": {
+      "wall_dB": 109.0,
+      "with_openings_dB": 108.5
+     },
+     "skin_depth_mm": 1.0829
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 5.2,
+      "with_openings_dB": 5.1
+     },
+     "E": {
+      "wall_dB": 222.6,
+      "with_openings_dB": 117.7
+     },
+     "plane": {
+      "wall_dB": 109.0,
+      "with_openings_dB": 106.3
+     },
+     "skin_depth_mm": 0.4594
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 20.9,
+      "with_openings_dB": 20.6
+     },
+     "E": {
+      "wall_dB": 200.9,
+      "with_openings_dB": 91.7
+     },
+     "plane": {
+      "wall_dB": 113.4,
+      "with_openings_dB": 91.0
+     },
+     "skin_depth_mm": 0.1027
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 40.5,
+      "with_openings_dB": 38.1
+     },
+     "E": {
+      "wall_dB": 202.6,
+      "with_openings_dB": 81.5
+     },
+     "plane": {
+      "wall_dB": 125.3,
+      "with_openings_dB": 81.4
+     },
+     "skin_depth_mm": 0.057
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 50.9,
+      "with_openings_dB": 44.7
+     },
+     "E": {
+      "wall_dB": 206.1,
+      "with_openings_dB": 77.7
+     },
+     "plane": {
+      "wall_dB": 132.5,
+      "with_openings_dB": 77.7
+     },
+     "skin_depth_mm": 0.0459
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 62.7,
+      "with_openings_dB": 48.7
+     },
+     "E": {
+      "wall_dB": 211.5,
+      "with_openings_dB": 74.2
+     },
+     "plane": {
+      "wall_dB": 141.4,
+      "with_openings_dB": 74.2
+     },
+     "skin_depth_mm": 0.0375
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 225.9,
+      "with_openings_dB": 50.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 51.7
+     },
+     "plane": {
+      "wall_dB": 283.6,
+      "with_openings_dB": 51.7
+     },
+     "skin_depth_mm": 0.0103
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 49.0
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 42.2
+     },
+     "skin_depth_mm": 0.0059
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 48.1
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 37.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 37.7
+     },
+     "skin_depth_mm": 0.0046
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 44.5
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 28.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 28.2
+     },
+     "skin_depth_mm": 0.0027
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 37.8
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 17.7
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 17.7
+     },
+     "skin_depth_mm": 0.0015
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 8.2
+     },
+     "E": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 8.2
+     },
+     "plane": {
+      "wall_dB": 300.0,
+      "with_openings_dB": 8.2
+     },
+     "skin_depth_mm": 0.0008
+    }
+   }
+  },
+  "print_protopasta": {
+   "label": "3a. Conductive PLA print (Proto-pasta), 3 mm",
+   "wall": "pla_protopasta",
+   "a_eq_m": 0.069,
+   "note": "",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam, 4 corner screws, no gasket (slot between screws)",
+     "L_mm": 170.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 100.0,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 143.5,
+      "with_openings_dB": 135.0
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 35588.1272
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 134.0,
+      "with_openings_dB": 125.5
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 20546.8148
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 119.1,
+      "with_openings_dB": 110.6
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 8717.2752
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 93.1,
+      "with_openings_dB": 84.6
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 1949.242
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 82.8,
+      "with_openings_dB": 74.4
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 1081.2449
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 79.1,
+      "with_openings_dB": 70.6
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 871.7275
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 75.6,
+      "with_openings_dB": 67.1
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.2
+     },
+     "skin_depth_mm": 711.7625
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 53.1,
+      "with_openings_dB": 44.6
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 9.1
+     },
+     "skin_depth_mm": 194.9242
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 43.6,
+      "with_openings_dB": 35.1
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 8.9
+     },
+     "skin_depth_mm": 112.5395
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 39.2,
+      "with_openings_dB": 30.6
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 8.8
+     },
+     "skin_depth_mm": 87.1728
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 29.8,
+      "with_openings_dB": 21.2
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 7.9
+     },
+     "skin_depth_mm": 50.3292
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 0.2,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 20.0,
+      "with_openings_dB": 10.9
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 5.5
+     },
+     "skin_depth_mm": 27.5664
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 1.2,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 12.0,
+      "with_openings_dB": 1.9
+     },
+     "plane": {
+      "wall_dB": 9.2,
+      "with_openings_dB": 0.9
+     },
+     "skin_depth_mm": 15.9155
+    }
+   }
+  },
+  "print_graphene": {
+   "label": "3b. Graphene PLA print, 3 mm",
+   "wall": "pla_graphene",
+   "a_eq_m": 0.069,
+   "note": "",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam, 4 corner screws, no gasket (slot between screws)",
+     "L_mm": 170.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 2.0,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 177.5,
+      "with_openings_dB": 139.1
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.6
+     },
+     "skin_depth_mm": 5032.9212
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 167.9,
+      "with_openings_dB": 129.5
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.6
+     },
+     "skin_depth_mm": 2905.7584
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 153.1,
+      "with_openings_dB": 114.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.6
+     },
+     "skin_depth_mm": 1232.8089
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 127.0,
+      "with_openings_dB": 88.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.5
+     },
+     "skin_depth_mm": 275.6644
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 116.8,
+      "with_openings_dB": 78.4
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.5
+     },
+     "skin_depth_mm": 152.9111
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 113.1,
+      "with_openings_dB": 74.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.4
+     },
+     "skin_depth_mm": 123.2809
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 109.5,
+      "with_openings_dB": 71.1
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 39.3
+     },
+     "skin_depth_mm": 100.6584
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 0.2,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 87.0,
+      "with_openings_dB": 48.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 37.0
+     },
+     "skin_depth_mm": 27.5664
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 1.2,
+      "with_openings_dB": 0.9
+     },
+     "E": {
+      "wall_dB": 77.5,
+      "with_openings_dB": 39.1
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 33.3
+     },
+     "skin_depth_mm": 15.9155
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.4
+     },
+     "E": {
+      "wall_dB": 73.1,
+      "with_openings_dB": 34.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 30.8
+     },
+     "skin_depth_mm": 12.3281
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 9.6,
+      "with_openings_dB": 8.2
+     },
+     "E": {
+      "wall_dB": 63.5,
+      "with_openings_dB": 25.1
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 23.7
+     },
+     "skin_depth_mm": 7.1176
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 19.6,
+      "with_openings_dB": 12.3
+     },
+     "E": {
+      "wall_dB": 53.1,
+      "with_openings_dB": 14.6
+     },
+     "plane": {
+      "wall_dB": 39.6,
+      "with_openings_dB": 14.2
+     },
+     "skin_depth_mm": 3.8985
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 29.6,
+      "with_openings_dB": 8.0
+     },
+     "E": {
+      "wall_dB": 44.2,
+      "with_openings_dB": 5.1
+     },
+     "plane": {
+      "wall_dB": 40.2,
+      "with_openings_dB": 5.0
+     },
+     "skin_depth_mm": 2.2508
+    }
+   }
+  },
+  "print_electrifi": {
+   "label": "3c. Electrifi print, 3 mm",
+   "wall": "electrifi",
+   "a_eq_m": 0.069,
+   "note": "",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam, 4 corner screws, no gasket (slot between screws)",
+     "L_mm": 170.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 0.019999999999999997,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 217.5,
+      "with_openings_dB": 139.2
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 79.5
+     },
+     "skin_depth_mm": 503.2921
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 207.9,
+      "with_openings_dB": 129.6
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 79.5
+     },
+     "skin_depth_mm": 290.5758
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 193.1,
+      "with_openings_dB": 114.7
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 79.3
+     },
+     "skin_depth_mm": 123.2809
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": 0.2,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 167.0,
+      "with_openings_dB": 88.7
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 76.9
+     },
+     "skin_depth_mm": 27.5664
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 1.4,
+      "with_openings_dB": 1.1
+     },
+     "E": {
+      "wall_dB": 156.8,
+      "with_openings_dB": 78.5
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 72.9
+     },
+     "skin_depth_mm": 15.2911
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 2.8,
+      "with_openings_dB": 2.5
+     },
+     "E": {
+      "wall_dB": 153.1,
+      "with_openings_dB": 74.7
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 70.8
+     },
+     "skin_depth_mm": 12.3281
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 4.8,
+      "with_openings_dB": 4.4
+     },
+     "E": {
+      "wall_dB": 149.5,
+      "with_openings_dB": 71.2
+     },
+     "plane": {
+      "wall_dB": 79.5,
+      "with_openings_dB": 68.4
+     },
+     "skin_depth_mm": 10.0658
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": 25.8,
+      "with_openings_dB": 22.1
+     },
+     "E": {
+      "wall_dB": 127.3,
+      "with_openings_dB": 48.7
+     },
+     "plane": {
+      "wall_dB": 79.7,
+      "with_openings_dB": 48.5
+     },
+     "skin_depth_mm": 2.7566
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 37.0,
+      "with_openings_dB": 26.7
+     },
+     "E": {
+      "wall_dB": 119.5,
+      "with_openings_dB": 39.2
+     },
+     "plane": {
+      "wall_dB": 81.5,
+      "with_openings_dB": 39.1
+     },
+     "skin_depth_mm": 1.5915
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 43.8,
+      "with_openings_dB": 27.3
+     },
+     "E": {
+      "wall_dB": 117.4,
+      "with_openings_dB": 34.7
+     },
+     "plane": {
+      "wall_dB": 83.9,
+      "with_openings_dB": 34.7
+     },
+     "skin_depth_mm": 1.2328
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 63.9,
+      "with_openings_dB": 24.4
+     },
+     "E": {
+      "wall_dB": 118.6,
+      "with_openings_dB": 25.2
+     },
+     "plane": {
+      "wall_dB": 94.6,
+      "with_openings_dB": 25.2
+     },
+     "skin_depth_mm": 0.7118
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 99.3,
+      "with_openings_dB": 17.1
+     },
+     "E": {
+      "wall_dB": 133.1,
+      "with_openings_dB": 14.7
+     },
+     "plane": {
+      "wall_dB": 119.6,
+      "with_openings_dB": 14.7
+     },
+     "skin_depth_mm": 0.3898
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 153.0,
+      "with_openings_dB": 8.7
+     },
+     "E": {
+      "wall_dB": 167.8,
+      "with_openings_dB": 5.2
+     },
+     "plane": {
+      "wall_dB": 163.7,
+      "with_openings_dB": 5.2
+     },
+     "skin_depth_mm": 0.2251
+    }
+   }
+  },
+  "print_esd_petg": {
+   "label": "3d. ESD-safe PETG print, 3 mm",
+   "wall": "petg_esd",
+   "a_eq_m": 0.069,
+   "note": "",
+   "openings": [
+    {
+     "name": "DB-25 shell, flange held at its two jack screws",
+     "L_mm": 39.0,
+     "D_mm": 24.0,
+     "count": 1
+    },
+    {
+     "name": "laser I/O terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "status-input terminal block cutout",
+     "L_mm": 22.0,
+     "D_mm": 17.0,
+     "count": 1
+    },
+    {
+     "name": "24 V terminal block cutout",
+     "L_mm": 13.0,
+     "D_mm": 13.0,
+     "count": 1
+    },
+    {
+     "name": "micro-USB cutout",
+     "L_mm": 9.0,
+     "D_mm": 5.0,
+     "count": 1
+    },
+    {
+     "name": "lid seam, 4 corner screws, no gasket (slot between screws)",
+     "L_mm": 170.0,
+     "D_mm": 0.0,
+     "count": 1
+    }
+   ],
+   "surface_resistance_ohm_sq": 100000000.0,
+   "se": {
+    "60 Hz (mains)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 24.1,
+      "with_openings_dB": 24.1
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 35588127.1709
+    },
+    "180 Hz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 15.6,
+      "with_openings_dB": 15.6
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 20546814.802
+    },
+    "1 kHz": {
+     "H": {
+      "wall_dB": -0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 5.6,
+      "with_openings_dB": 5.6
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 8717275.247
+    },
+    "20 kHz (PWM, SSR edges)": {
+     "H": {
+      "wall_dB": -0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.4,
+      "with_openings_dB": 0.4
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 1949242.0031
+    },
+    "65 kHz (SMPS)": {
+     "H": {
+      "wall_dB": -0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.1,
+      "with_openings_dB": 0.1
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 1081244.9216
+    },
+    "100 kHz (SMPS)": {
+     "H": {
+      "wall_dB": -0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.1,
+      "with_openings_dB": 0.1
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 871727.5247
+    },
+    "150 kHz (SMPS)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.1,
+      "with_openings_dB": 0.1
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 711762.5434
+    },
+    "2 MHz (XY2-100 clock)": {
+     "H": {
+      "wall_dB": -0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 194924.2003
+    },
+    "6 MHz (3rd harmonic)": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 112539.5395
+    },
+    "10 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 87172.7525
+    },
+    "30 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 50329.2121
+    },
+    "100 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 27566.4448
+    },
+    "300 MHz": {
+     "H": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "E": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "plane": {
+      "wall_dB": 0.0,
+      "with_openings_dB": 0.0
+     },
+     "skin_depth_mm": 15915.4943
+    }
+   }
+  }
+ },
+ "frequencies_Hz": {
+  "60 Hz (mains)": 60.0,
+  "180 Hz (3rd harmonic)": 180.0,
+  "1 kHz": 1000.0,
+  "20 kHz (PWM, SSR edges)": 20000.0,
+  "65 kHz (SMPS)": 65000.0,
+  "100 kHz (SMPS)": 100000.0,
+  "150 kHz (SMPS)": 150000.0,
+  "2 MHz (XY2-100 clock)": 2000000.0,
+  "6 MHz (3rd harmonic)": 6000000.0,
+  "10 MHz": 10000000.0,
+  "30 MHz": 30000000.0,
+  "100 MHz": 100000000.0,
+  "300 MHz": 300000000.0
+ },
+ "filament_numbers": {
+  "pla_protopasta": {
+   "label": "Conductive PLA (Proto-pasta), 3 mm print",
+   "sigma_S_per_m": 3.3333333333333335,
+   "surface_resistance_ohm_sq": 100.0,
+   "skin_depth_mm_at_100kHz": 871.728,
+   "skin_depth_mm_at_100MHz": 27.5664,
+   "plane_wave_wall_SE_dB_at_100MHz": 9.2,
+   "magnetic_wall_SE_dB_at_100kHz": 0.0,
+   "magnetic_wall_SE_dB_at_60Hz": 0.0
+  },
+  "pla_graphene": {
+   "label": "Graphene PLA (Black Magic 3D), 3 mm print",
+   "sigma_S_per_m": 166.66666666666666,
+   "surface_resistance_ohm_sq": 2.0,
+   "skin_depth_mm_at_100kHz": 123.281,
+   "skin_depth_mm_at_100MHz": 3.8985,
+   "plane_wave_wall_SE_dB_at_100MHz": 39.6,
+   "magnetic_wall_SE_dB_at_100kHz": 0.0,
+   "magnetic_wall_SE_dB_at_60Hz": 0.0
+  },
+  "electrifi": {
+   "label": "Electrifi (copper-polyester), 3 mm print",
+   "sigma_S_per_m": 16666.666666666668,
+   "surface_resistance_ohm_sq": 0.019999999999999997,
+   "skin_depth_mm_at_100kHz": 12.328,
+   "skin_depth_mm_at_100MHz": 0.3898,
+   "plane_wave_wall_SE_dB_at_100MHz": 119.6,
+   "magnetic_wall_SE_dB_at_100kHz": 2.8,
+   "magnetic_wall_SE_dB_at_60Hz": 0.0
+  },
+  "petg_esd": {
+   "label": "ESD-safe PETG (3DXSTAT), 3 mm print",
+   "sigma_S_per_m": 3.3333333333333333e-06,
+   "surface_resistance_ohm_sq": 100000000.0,
+   "skin_depth_mm_at_100kHz": 871727.525,
+   "skin_depth_mm_at_100MHz": 27566.4448,
+   "plane_wave_wall_SE_dB_at_100MHz": 0.0,
+   "magnetic_wall_SE_dB_at_100kHz": -0.0,
+   "magnetic_wall_SE_dB_at_60Hz": 0.0
+  },
+  "al_diecast": {
+   "label": "Die-cast aluminum (Hammond 1590), 2.0 mm",
+   "sigma_S_per_m": 14000000.0,
+   "surface_resistance_ohm_sq": 3.571428571428572e-05,
+   "skin_depth_mm_at_100kHz": 0.425,
+   "skin_depth_mm_at_100MHz": 0.0135,
+   "plane_wave_wall_SE_dB_at_100MHz": 300.0,
+   "magnetic_wall_SE_dB_at_100kHz": 72.6,
+   "magnetic_wall_SE_dB_at_60Hz": 0.41
+  }
+ }
+}

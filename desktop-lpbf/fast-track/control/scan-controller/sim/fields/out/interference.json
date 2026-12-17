@@ -1,0 +1,1664 @@
+{
+ "positions": {
+  "P1": {
+   "label": "P1: in the cabinet, rail B's free right end (beside the Pi node)",
+   "center_mm": [
+    530.0,
+    270.0,
+    445.0
+   ],
+   "xy2_len_m": 2.57,
+   "laser_len_m": 1.88,
+   "B": [
+    {
+     "source": "mains_cabinet",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 5.24967,
+     "dBdt_T_per_s": 0.001979,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cabinet",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 2.62483,
+     "dBdt_T_per_s": 0.002969,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.0205,
+     "dBdt_T_per_s": 8e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00571,
+     "dBdt_T_per_s": 6e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 3.61888,
+     "dBdt_T_per_s": 0.036189,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.01083,
+     "dBdt_T_per_s": 0.006808,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_harness",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.00262,
+     "dBdt_T_per_s": 2.6e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_harness",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 1e-05,
+     "dBdt_T_per_s": 5e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "pm15",
+     "comp": "galvo current steps (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.00514,
+     "dBdt_T_per_s": 5.1e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "zaber48",
+     "comp": "chopper ripple",
+     "f_Hz": 30000.0,
+     "B_peak_uT": 1e-05,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_mains",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00039,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_mains",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00011,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00035,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 4e-05,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hrp600",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.04436,
+     "dBdt_T_per_s": 0.027871,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "sdr240",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.02638,
+     "dBdt_T_per_s": 0.016575,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr150_p",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.06676,
+     "dBdt_T_per_s": 0.029363,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr150_m",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.16681,
+     "dBdt_T_per_s": 0.073369,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr60",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.08612,
+     "dBdt_T_per_s": 0.037878,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "contactors",
+     "comp": "coil turn-off (~5 ms)",
+     "f_Hz": 30.0,
+     "B_peak_uT": 0.05477,
+     "dBdt_T_per_s": 1.1e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_psu",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 7e-05,
+     "dBdt_T_per_s": 4.4e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_psu",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00113,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00125,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "head_galvos",
+     "comp": "galvo steps",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.0006,
+     "dBdt_T_per_s": 6e-06,
+     "through_cabinet_wall": true
+    }
+   ],
+   "board": {
+    "rs422_board": {
+     "label": "RS-422 pair on the board (driver to DB-25)",
+     "A_mm2": 18.0,
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+     "V_open": 4.2e-06,
+     "V_al": 2.21e-07,
+     "V_steel": 1.52e-07,
+     "V_print": 3.61e-06,
+     "margin_dB_open": 93.6,
+     "margin_dB_al": 119.1,
+     "worst_source": "hdr150_m (switching)"
+    },
+    "analog_board": {
+     "label": "0-10 V output (op-amp to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power (1-10 V = 10-100 %)",
+     "V_open": 9.33e-06,
+     "V_al": 4.9e-07,
+     "V_steel": 3.38e-07,
+     "V_print": 8.02e-06,
+     "margin_dB_open": 80.6,
+     "margin_dB_al": 106.2,
+     "worst_source": "hdr150_m (switching)"
+    },
+    "gate_board": {
+     "label": "Gate output (UCC27517 to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 2.5,
+     "thr_basis": "the laser's gate input threshold, ~2.5 V (estimate; 5-24 V CMOS input)",
+     "V_open": 9.33e-06,
+     "V_al": 4.9e-07,
+     "V_steel": 3.38e-07,
+     "V_print": 8.02e-06,
+     "margin_dB_open": 108.6,
+     "margin_dB_al": 134.1,
+     "worst_source": "hdr150_m (switching)"
+    },
+    "wd_rc": {
+     "label": "Watchdog RC timing node (74LVC1G123)",
+     "A_mm2": 5.0,
+     "thr_V": 0.033,
+     "thr_basis": "1 % of the 0.5 ms timeout: ~33 mV on the 3.3 V timing ramp (estimate)",
+     "V_open": 1.17e-06,
+     "V_al": 6.13e-08,
+     "V_steel": 4.23e-08,
+     "V_print": 1e-06,
+     "margin_dB_open": 89.0,
+     "margin_dB_al": 114.6,
+     "worst_source": "hdr150_m (switching)"
+    },
+    "heartbeat": {
+     "label": "Heartbeat line (Pico to 74LVC1G123 B input)",
+     "A_mm2": 15.0,
+     "thr_V": 0.4,
+     "thr_basis": "Schmitt-input hysteresis ~0.4 V at 3.3 V (data sheet, typical)",
+     "V_open": 3.5e-06,
+     "V_al": 1.84e-07,
+     "V_steel": 1.27e-07,
+     "V_print": 3.01e-06,
+     "margin_dB_open": 101.2,
+     "margin_dB_al": 126.7,
+     "worst_source": "hdr150_m (switching)"
+    }
+   },
+   "cables": {
+    "xy2_dm": {
+     "label": "XY2-100 cable, one pair (differential, at the head)",
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV",
+     "V_unshielded": 3.49e-05,
+     "V_shielded_360": 2.68e-05,
+     "margin_dB_unshielded": 75.2,
+     "margin_dB_shielded": 77.4,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 1.06e-05,
+      "mains_cabinet / 180 Hz (rectifier harmonics)": 9.62e-06,
+      "mains_cabinet / 60 Hz": 6.43e-06,
+      "heater_dc_cabinet / SSR edges (~100 us)": 2.78e-06,
+      "heater_harness / SSR edges (~100 us)": 2.1e-06
+     }
+    },
+    "xy2_cm": {
+     "label": "XY2-100 cable, common mode (cable over the frame, 30 mm)",
+     "thr_V": 7.0,
+     "thr_basis": "RS-422 common-mode range -7 to +12 V (TIA/EIA-422)",
+     "V_unshielded": 0.00872,
+     "V_shielded_360": 0.00671,
+     "margin_dB_unshielded": 58.1,
+     "margin_dB_shielded": 60.4,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 0.00266,
+      "mains_cabinet / 180 Hz (rectifier harmonics)": 0.0024,
+      "mains_cabinet / 60 Hz": 0.00161,
+      "heater_dc_cabinet / SSR edges (~100 us)": 0.000695,
+      "heater_harness / SSR edges (~100 us)": 0.000526
+     }
+    },
+    "laser_analog_dm": {
+     "label": "Laser cable, AOUT/AGND pair",
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power",
+     "V_unshielded": 0.000301,
+     "V_shielded_360": 0.000248,
+     "margin_dB_unshielded": 50.4,
+     "margin_dB_shielded": 52.1,
+     "worst_source": "mains_cabinet (180 Hz (rectifier harmonics))",
+     "by_source": {
+      "mains_cabinet / 180 Hz (rectifier harmonics)": 0.000118,
+      "mains_cabinet / 60 Hz": 7.84e-05,
+      "heater_dc_cabinet / SSR edges (~100 us)": 3.37e-05,
+      "mains_cord / 180 Hz (rectifier harmonics)": 1.47e-05,
+      "laser_psu / switching": 1.08e-05
+     }
+    }
+   },
+   "B_summary_uT": {
+    "mains_60_180Hz": 7.959,
+    "edges_1_20kHz": 3.627,
+    "switching_20kHz_up": 0.4014
+   }
+  },
+  "P2": {
+   "label": "P2: in the cabinet, back panel low right (by the mains terminals, rail D)",
+   "center_mm": [
+    530.0,
+    250.0,
+    160.0
+   ],
+   "xy2_len_m": 2.26,
+   "laser_len_m": 1.53,
+   "B": [
+    {
+     "source": "mains_cabinet",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 4.3175,
+     "dBdt_T_per_s": 0.001628,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cabinet",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 2.15875,
+     "dBdt_T_per_s": 0.002441,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.89046,
+     "dBdt_T_per_s": 0.000336,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.24796,
+     "dBdt_T_per_s": 0.00028,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 23.81346,
+     "dBdt_T_per_s": 0.238135,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.0713,
+     "dBdt_T_per_s": 0.044798,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_harness",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.10016,
+     "dBdt_T_per_s": 0.001002,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_harness",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.0003,
+     "dBdt_T_per_s": 0.000187,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "pm15",
+     "comp": "galvo current steps (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.02544,
+     "dBdt_T_per_s": 0.000254,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "zaber48",
+     "comp": "chopper ripple",
+     "f_Hz": 30000.0,
+     "B_peak_uT": 1e-05,
+     "dBdt_T_per_s": 2e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_mains",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.0005,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_mains",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00014,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00063,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 7e-05,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hrp600",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.16284,
+     "dBdt_T_per_s": 0.102313,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "sdr240",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00417,
+     "dBdt_T_per_s": 0.00262,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr150_p",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.00505,
+     "dBdt_T_per_s": 0.002223,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr150_m",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.00554,
+     "dBdt_T_per_s": 0.002435,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hdr60",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.00276,
+     "dBdt_T_per_s": 0.001214,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "contactors",
+     "comp": "coil turn-off (~5 ms)",
+     "f_Hz": 30.0,
+     "B_peak_uT": 0.06668,
+     "dBdt_T_per_s": 1.3e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_psu",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 9e-05,
+     "dBdt_T_per_s": 5.8e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_psu",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00149,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "chiller",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00206,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "head_galvos",
+     "comp": "galvo steps",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.00043,
+     "dBdt_T_per_s": 4e-06,
+     "through_cabinet_wall": true
+    }
+   ],
+   "board": {
+    "rs422_board": {
+     "label": "RS-422 pair on the board (driver to DB-25)",
+     "A_mm2": 18.0,
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+     "V_open": 7.2e-06,
+     "V_al": 5.08e-07,
+     "V_steel": 3.15e-07,
+     "V_print": 6.51e-06,
+     "margin_dB_open": 88.9,
+     "margin_dB_al": 111.9,
+     "worst_source": "heater_dc_cabinet (SSR edges (~100 us))"
+    },
+    "analog_board": {
+     "label": "0-10 V output (op-amp to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power (1-10 V = 10-100 %)",
+     "V_open": 1.6e-05,
+     "V_al": 1.13e-06,
+     "V_steel": 6.99e-07,
+     "V_print": 1.45e-05,
+     "margin_dB_open": 75.9,
+     "margin_dB_al": 98.9,
+     "worst_source": "heater_dc_cabinet (SSR edges (~100 us))"
+    },
+    "gate_board": {
+     "label": "Gate output (UCC27517 to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 2.5,
+     "thr_basis": "the laser's gate input threshold, ~2.5 V (estimate; 5-24 V CMOS input)",
+     "V_open": 1.6e-05,
+     "V_al": 1.13e-06,
+     "V_steel": 6.99e-07,
+     "V_print": 1.45e-05,
+     "margin_dB_open": 103.9,
+     "margin_dB_al": 126.9,
+     "worst_source": "heater_dc_cabinet (SSR edges (~100 us))"
+    },
+    "wd_rc": {
+     "label": "Watchdog RC timing node (74LVC1G123)",
+     "A_mm2": 5.0,
+     "thr_V": 0.033,
+     "thr_basis": "1 % of the 0.5 ms timeout: ~33 mV on the 3.3 V timing ramp (estimate)",
+     "V_open": 2e-06,
+     "V_al": 1.41e-07,
+     "V_steel": 8.74e-08,
+     "V_print": 1.81e-06,
+     "margin_dB_open": 84.4,
+     "margin_dB_al": 107.4,
+     "worst_source": "heater_dc_cabinet (SSR edges (~100 us))"
+    },
+    "heartbeat": {
+     "label": "Heartbeat line (Pico to 74LVC1G123 B input)",
+     "A_mm2": 15.0,
+     "thr_V": 0.4,
+     "thr_basis": "Schmitt-input hysteresis ~0.4 V at 3.3 V (data sheet, typical)",
+     "V_open": 6e-06,
+     "V_al": 4.24e-07,
+     "V_steel": 2.62e-07,
+     "V_print": 5.43e-06,
+     "margin_dB_open": 96.5,
+     "margin_dB_al": 119.5,
+     "worst_source": "heater_dc_cabinet (SSR edges (~100 us))"
+    }
+   },
+   "cables": {
+    "xy2_dm": {
+     "label": "XY2-100 cable, one pair (differential, at the head)",
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV",
+     "V_unshielded": 1.69e-05,
+     "V_shielded_360": 1.04e-05,
+     "margin_dB_unshielded": 81.4,
+     "margin_dB_shielded": 85.6,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 1.06e-05,
+      "heater_dc_cabinet / SSR edges (~100 us)": 2.12e-06,
+      "heater_harness / SSR edges (~100 us)": 2.08e-06,
+      "hrp600 / switching": 4.68e-07,
+      "heater_dc_cabinet / HRP-600 output ripple": 3.98e-07
+     }
+    },
+    "xy2_cm": {
+     "label": "XY2-100 cable, common mode (cable over the frame, 30 mm)",
+     "thr_V": 7.0,
+     "thr_basis": "RS-422 common-mode range -7 to +12 V (TIA/EIA-422)",
+     "V_unshielded": 0.00423,
+     "V_shielded_360": 0.00261,
+     "margin_dB_unshielded": 64.4,
+     "margin_dB_shielded": 68.6,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 0.00266,
+      "heater_dc_cabinet / SSR edges (~100 us)": 0.00053,
+      "heater_harness / SSR edges (~100 us)": 0.00052,
+      "hrp600 / switching": 0.000117,
+      "heater_dc_cabinet / HRP-600 output ripple": 9.96e-05
+     }
+    },
+    "laser_analog_dm": {
+     "label": "Laser cable, AOUT/AGND pair",
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power",
+     "V_unshielded": 5.31e-05,
+     "V_shielded_360": 3.26e-05,
+     "margin_dB_unshielded": 65.5,
+     "margin_dB_shielded": 69.7,
+     "worst_source": "mains_cord (180 Hz (rectifier harmonics))",
+     "by_source": {
+      "mains_cord / 180 Hz (rectifier harmonics)": 1.49e-05,
+      "laser_psu / switching": 1.08e-05,
+      "mains_cord / 60 Hz": 9.91e-06,
+      "heater_harness / SSR edges (~100 us)": 5.24e-06,
+      "heater_dc_cabinet / SSR edges (~100 us)": 4.45e-06
+     }
+    }
+   },
+   "B_summary_uT": {
+    "mains_60_180Hz": 7.686,
+    "edges_1_20kHz": 23.939,
+    "switching_20kHz_up": 0.2521
+   }
+  },
+  "P3": {
+   "label": "P3: on the bench where the PC tower stood (under the cabinet, outside it)",
+   "center_mm": [
+    547.0,
+    150.0,
+    -230.0
+   ],
+   "xy2_len_m": 2.44,
+   "laser_len_m": 1.37,
+   "B": [
+    {
+     "source": "mains_cabinet",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.02764,
+     "dBdt_T_per_s": 1e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cabinet",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.0077,
+     "dBdt_T_per_s": 9e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.1187,
+     "dBdt_T_per_s": 4.5e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.05935,
+     "dBdt_T_per_s": 6.7e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.00801,
+     "dBdt_T_per_s": 8e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 2e-05,
+     "dBdt_T_per_s": 1.5e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_harness",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.89553,
+     "dBdt_T_per_s": 0.008955,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_harness",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00268,
+     "dBdt_T_per_s": 0.001685,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "pm15",
+     "comp": "galvo current steps (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.02083,
+     "dBdt_T_per_s": 0.000208,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "zaber48",
+     "comp": "chopper ripple",
+     "f_Hz": 30000.0,
+     "B_peak_uT": 0.00013,
+     "dBdt_T_per_s": 2.5e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_mains",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00101,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_mains",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00051,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.0065,
+     "dBdt_T_per_s": 2e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.0013,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hrp600",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00077,
+     "dBdt_T_per_s": 0.000481,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "sdr240",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 4e-05,
+     "dBdt_T_per_s": 2.8e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr150_p",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 4e-05,
+     "dBdt_T_per_s": 2e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr150_m",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 4e-05,
+     "dBdt_T_per_s": 2e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr60",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 2e-05,
+     "dBdt_T_per_s": 1e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "contactors",
+     "comp": "coil turn-off (~5 ms)",
+     "f_Hz": 30.0,
+     "B_peak_uT": 0.00705,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_psu",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00164,
+     "dBdt_T_per_s": 0.00103,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_psu",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00328,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.01071,
+     "dBdt_T_per_s": 4e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "head_galvos",
+     "comp": "galvo steps",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.0022,
+     "dBdt_T_per_s": 2.2e-05,
+     "through_cabinet_wall": false
+    }
+   ],
+   "board": {
+    "rs422_board": {
+     "label": "RS-422 pair on the board (driver to DB-25)",
+     "A_mm2": 18.0,
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+     "V_open": 2.29e-07,
+     "V_al": 1.78e-08,
+     "V_steel": 1.07e-08,
+     "V_print": 2.14e-07,
+     "margin_dB_open": 118.8,
+     "margin_dB_al": 141.0,
+     "worst_source": "heater_harness (SSR edges (~100 us))"
+    },
+    "analog_board": {
+     "label": "0-10 V output (op-amp to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power (1-10 V = 10-100 %)",
+     "V_open": 5.09e-07,
+     "V_al": 3.96e-08,
+     "V_steel": 2.37e-08,
+     "V_print": 4.76e-07,
+     "margin_dB_open": 105.9,
+     "margin_dB_al": 128.0,
+     "worst_source": "heater_harness (SSR edges (~100 us))"
+    },
+    "gate_board": {
+     "label": "Gate output (UCC27517 to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 2.5,
+     "thr_basis": "the laser's gate input threshold, ~2.5 V (estimate; 5-24 V CMOS input)",
+     "V_open": 5.09e-07,
+     "V_al": 3.96e-08,
+     "V_steel": 2.37e-08,
+     "V_print": 4.76e-07,
+     "margin_dB_open": 133.8,
+     "margin_dB_al": 156.0,
+     "worst_source": "heater_harness (SSR edges (~100 us))"
+    },
+    "wd_rc": {
+     "label": "Watchdog RC timing node (74LVC1G123)",
+     "A_mm2": 5.0,
+     "thr_V": 0.033,
+     "thr_basis": "1 % of the 0.5 ms timeout: ~33 mV on the 3.3 V timing ramp (estimate)",
+     "V_open": 6.36e-08,
+     "V_al": 4.95e-09,
+     "V_steel": 2.97e-09,
+     "V_print": 5.95e-08,
+     "margin_dB_open": 114.3,
+     "margin_dB_al": 136.5,
+     "worst_source": "heater_harness (SSR edges (~100 us))"
+    },
+    "heartbeat": {
+     "label": "Heartbeat line (Pico to 74LVC1G123 B input)",
+     "A_mm2": 15.0,
+     "thr_V": 0.4,
+     "thr_basis": "Schmitt-input hysteresis ~0.4 V at 3.3 V (data sheet, typical)",
+     "V_open": 1.91e-07,
+     "V_al": 1.49e-08,
+     "V_steel": 8.9e-09,
+     "V_print": 1.79e-07,
+     "margin_dB_open": 126.4,
+     "margin_dB_al": 148.6,
+     "worst_source": "heater_harness (SSR edges (~100 us))"
+    }
+   },
+   "cables": {
+    "xy2_dm": {
+     "label": "XY2-100 cable, one pair (differential, at the head)",
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV",
+     "V_unshielded": 1.39e-05,
+     "V_shielded_360": 8.85e-06,
+     "margin_dB_unshielded": 83.2,
+     "margin_dB_shielded": 87.1,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 1.06e-05,
+      "heater_harness / SSR edges (~100 us)": 2.08e-06,
+      "heater_harness / HRP-600 output ripple": 3.92e-07,
+      "laser_psu / switching": 3.91e-07,
+      "hrp600 / switching": 9.45e-08
+     }
+    },
+    "xy2_cm": {
+     "label": "XY2-100 cable, common mode (cable over the frame, 30 mm)",
+     "thr_V": 7.0,
+     "thr_basis": "RS-422 common-mode range -7 to +12 V (TIA/EIA-422)",
+     "V_unshielded": 0.00347,
+     "V_shielded_360": 0.00221,
+     "margin_dB_unshielded": 66.1,
+     "margin_dB_shielded": 70.0,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 0.00266,
+      "heater_harness / SSR edges (~100 us)": 0.00052,
+      "heater_harness / HRP-600 output ripple": 9.79e-05,
+      "laser_psu / switching": 9.78e-05,
+      "hrp600 / switching": 2.36e-05
+     }
+    },
+    "laser_analog_dm": {
+     "label": "Laser cable, AOUT/AGND pair",
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power",
+     "V_unshielded": 1.72e-05,
+     "V_shielded_360": 3.61e-06,
+     "margin_dB_unshielded": 75.3,
+     "margin_dB_shielded": 88.9,
+     "worst_source": "laser_psu (switching)",
+     "by_source": {
+      "laser_psu / switching": 1.07e-05,
+      "heater_harness / SSR edges (~100 us)": 3.79e-06,
+      "zaber48 / chopper ripple": 7.29e-07,
+      "heater_harness / HRP-600 output ripple": 7.13e-07,
+      "hrp600 / switching": 3.36e-07
+     }
+    }
+   },
+   "B_summary_uT": {
+    "mains_60_180Hz": 0.244,
+    "edges_1_20kHz": 0.927,
+    "switching_20kHz_up": 0.0054
+   }
+  },
+  "P4": {
+   "label": "P4: on the gantry's back cross-beam, by the scan head (shortest DB-25)",
+   "center_mm": [
+    -60.0,
+    235.0,
+    470.0
+   ],
+   "xy2_len_m": 0.43,
+   "laser_len_m": 0.87,
+   "B": [
+    {
+     "source": "mains_cabinet",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.09075,
+     "dBdt_T_per_s": 3.4e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cabinet",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.02527,
+     "dBdt_T_per_s": 2.9e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "mains_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00674,
+     "dBdt_T_per_s": 3e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "mains_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00337,
+     "dBdt_T_per_s": 4e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.01192,
+     "dBdt_T_per_s": 0.000119,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_dc_cabinet",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 4e-05,
+     "dBdt_T_per_s": 2.2e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "heater_harness",
+     "comp": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.0299,
+     "dBdt_T_per_s": 0.000299,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "heater_harness",
+     "comp": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 9e-05,
+     "dBdt_T_per_s": 5.6e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "pm15",
+     "comp": "galvo current steps (~100 us)",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.13405,
+     "dBdt_T_per_s": 0.001341,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "zaber48",
+     "comp": "chopper ripple",
+     "f_Hz": 30000.0,
+     "B_peak_uT": 0.00033,
+     "dBdt_T_per_s": 6.1e-05,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_mains",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00226,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_mains",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00113,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00089,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller_cord",
+     "comp": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "B_peak_uT": 0.00018,
+     "dBdt_T_per_s": 0.0,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "hrp600",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00034,
+     "dBdt_T_per_s": 0.000211,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "sdr240",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00014,
+     "dBdt_T_per_s": 8.9e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr150_p",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.00019,
+     "dBdt_T_per_s": 8.5e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr150_m",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.0002,
+     "dBdt_T_per_s": 9e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "hdr60",
+     "comp": "switching",
+     "f_Hz": 70000.0,
+     "B_peak_uT": 0.0001,
+     "dBdt_T_per_s": 4.5e-05,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "contactors",
+     "comp": "coil turn-off (~5 ms)",
+     "f_Hz": 30.0,
+     "B_peak_uT": 0.00566,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": true
+    },
+    {
+     "source": "laser_psu",
+     "comp": "switching",
+     "f_Hz": 100000.0,
+     "B_peak_uT": 0.00494,
+     "dBdt_T_per_s": 0.003104,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "laser_psu",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00988,
+     "dBdt_T_per_s": 4e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "chiller",
+     "comp": "60 Hz",
+     "f_Hz": 60.0,
+     "B_peak_uT": 0.00254,
+     "dBdt_T_per_s": 1e-06,
+     "through_cabinet_wall": false
+    },
+    {
+     "source": "head_galvos",
+     "comp": "galvo steps",
+     "f_Hz": 3200.0,
+     "B_peak_uT": 0.10026,
+     "dBdt_T_per_s": 0.001003,
+     "through_cabinet_wall": false
+    }
+   ],
+   "board": {
+    "rs422_board": {
+     "label": "RS-422 pair on the board (driver to DB-25)",
+     "A_mm2": 18.0,
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+     "V_open": 1.19e-07,
+     "V_al": 7.18e-09,
+     "V_steel": 4.69e-09,
+     "V_print": 1.03e-07,
+     "margin_dB_open": 124.5,
+     "margin_dB_al": 148.9,
+     "worst_source": "laser_psu (switching)"
+    },
+    "analog_board": {
+     "label": "0-10 V output (op-amp to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power (1-10 V = 10-100 %)",
+     "V_open": 2.64e-07,
+     "V_al": 1.6e-08,
+     "V_steel": 1.04e-08,
+     "V_print": 2.28e-07,
+     "margin_dB_open": 111.6,
+     "margin_dB_al": 135.9,
+     "worst_source": "laser_psu (switching)"
+    },
+    "gate_board": {
+     "label": "Gate output (UCC27517 to J3)",
+     "A_mm2": 40.0,
+     "thr_V": 2.5,
+     "thr_basis": "the laser's gate input threshold, ~2.5 V (estimate; 5-24 V CMOS input)",
+     "V_open": 2.64e-07,
+     "V_al": 1.6e-08,
+     "V_steel": 1.04e-08,
+     "V_print": 2.28e-07,
+     "margin_dB_open": 139.5,
+     "margin_dB_al": 163.9,
+     "worst_source": "laser_psu (switching)"
+    },
+    "wd_rc": {
+     "label": "Watchdog RC timing node (74LVC1G123)",
+     "A_mm2": 5.0,
+     "thr_V": 0.033,
+     "thr_basis": "1 % of the 0.5 ms timeout: ~33 mV on the 3.3 V timing ramp (estimate)",
+     "V_open": 3.3e-08,
+     "V_al": 1.99e-09,
+     "V_steel": 1.3e-09,
+     "V_print": 2.85e-08,
+     "margin_dB_open": 120.0,
+     "margin_dB_al": 144.4,
+     "worst_source": "laser_psu (switching)"
+    },
+    "heartbeat": {
+     "label": "Heartbeat line (Pico to 74LVC1G123 B input)",
+     "A_mm2": 15.0,
+     "thr_V": 0.4,
+     "thr_basis": "Schmitt-input hysteresis ~0.4 V at 3.3 V (data sheet, typical)",
+     "V_open": 9.9e-08,
+     "V_al": 5.98e-09,
+     "V_steel": 3.9e-09,
+     "V_print": 8.56e-08,
+     "margin_dB_open": 132.1,
+     "margin_dB_al": 156.5,
+     "worst_source": "laser_psu (switching)"
+    }
+   },
+   "cables": {
+    "xy2_dm": {
+     "label": "XY2-100 cable, one pair (differential, at the head)",
+     "thr_V": 0.2,
+     "thr_basis": "RS-422 receiver threshold +-200 mV",
+     "V_unshielded": 3.57e-07,
+     "V_shielded_360": 1.44e-07,
+     "margin_dB_unshielded": 115.0,
+     "margin_dB_shielded": 122.8,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 1.66e-07,
+      "laser_psu / switching": 1.38e-07,
+      "head_galvos / galvo steps": 2.63e-08,
+      "heater_harness / SSR edges (~100 us)": 7.25e-09,
+      "hrp600 / switching": 4.58e-09
+     }
+    },
+    "xy2_cm": {
+     "label": "XY2-100 cable, common mode (cable over the frame, 30 mm)",
+     "thr_V": 7.0,
+     "thr_basis": "RS-422 common-mode range -7 to +12 V (TIA/EIA-422)",
+     "V_unshielded": 8.93e-05,
+     "V_shielded_360": 3.6e-05,
+     "margin_dB_unshielded": 97.9,
+     "margin_dB_shielded": 105.8,
+     "worst_source": "pm15 (galvo current steps (~100 us))",
+     "by_source": {
+      "pm15 / galvo current steps (~100 us)": 4.16e-05,
+      "laser_psu / switching": 3.46e-05,
+      "head_galvos / galvo steps": 6.57e-06,
+      "heater_harness / SSR edges (~100 us)": 1.81e-06,
+      "hrp600 / switching": 1.15e-06
+     }
+    },
+    "laser_analog_dm": {
+     "label": "Laser cable, AOUT/AGND pair",
+     "thr_V": 0.1,
+     "thr_basis": "0.1 V = 1 % of laser power",
+     "V_unshielded": 1.6e-05,
+     "V_shielded_360": 1.04e-06,
+     "margin_dB_unshielded": 75.9,
+     "margin_dB_shielded": 99.7,
+     "worst_source": "laser_psu (switching)",
+     "by_source": {
+      "laser_psu / switching": 1.45e-05,
+      "zaber48 / chopper ripple": 5.19e-07,
+      "heater_harness / SSR edges (~100 us)": 3.43e-07,
+      "pm15 / galvo current steps (~100 us)": 2.08e-07,
+      "head_galvos / galvo steps": 1.47e-07
+     }
+    }
+   },
+   "B_summary_uT": {
+    "mains_60_180Hz": 0.149,
+    "edges_1_20kHz": 0.276,
+    "switching_20kHz_up": 0.0064
+   }
+  }
+ },
+ "sources": [
+  {
+   "key": "mains_cabinet",
+   "label": "Cabinet mains wiring, gland up the ducts to Q1 (inside)",
+   "kind": "pair",
+   "basis": "15.2 A peak load on circuit B (control README section 3); 3rd harmonic 50 % (estimate: the HDR-150s have no PFC); internal route estimated (not drawn in the CAD)",
+   "comps": [
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 21.496046148071045,
+     "peak_rate": 8103.818479200859
+    },
+    {
+     "label": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "peak": 10.748023074035522,
+     "peak_rate": 12155.72771880129
+    }
+   ],
+   "s_mm": 10.0,
+   "route_m": 1.26
+  },
+  {
+   "key": "mains_cord",
+   "label": "Cabinet mains cord, gland to the outlet (outside)",
+   "kind": "pair",
+   "basis": "as above; SJOOW 14 AWG cord, conductors ~4 mm apart (estimate)",
+   "comps": [
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 21.496046148071045,
+     "peak_rate": 8103.818479200859
+    },
+    {
+     "label": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "peak": 10.748023074035522,
+     "peak_rate": 12155.72771880129
+    }
+   ],
+   "s_mm": 4.0,
+   "route_m": 0.7
+  },
+  {
+   "key": "heater_dc_cabinet",
+   "label": "Heater 24 V DC loop in the cabinet (HRP-600-24, K1/K2, SSRs)",
+   "kind": "pair",
+   "basis": "16.7 A, the T3 bed's 8 cartridges at 24 V (control README); SSR switching time ~100 us and ripple 0.1 A p-p (estimates)",
+   "comps": [
+    {
+     "label": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "peak": 16.7,
+     "peak_rate": 166999.99999999997
+    },
+    {
+     "label": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "peak": 0.05,
+     "peak_rate": 31415.926535897932
+    }
+   ],
+   "s_mm": 15.0,
+   "route_m": 0.89
+  },
+  {
+   "key": "heater_harness",
+   "label": "Heater harness to the bed (2 runs, sleeved pairs)",
+   "kind": "pair",
+   "basis": "16.7 A split over the two runs (estimate); pairs not twisted, 5 mm apart in the sleeve (estimate)",
+   "comps": [
+    {
+     "label": "SSR edges (~100 us)",
+     "f_Hz": 3200.0,
+     "peak": 8.35,
+     "peak_rate": 83499.99999999999
+    },
+    {
+     "label": "HRP-600 output ripple",
+     "f_Hz": 100000.0,
+     "peak": 0.025,
+     "peak_rate": 15707.963267948966
+    }
+   ],
+   "s_mm": 5.0,
+   "route_m": 2.08
+  },
+  {
+   "key": "pm15",
+   "label": "+-15 V cable to the scan head (galvo current)",
+   "kind": "pair",
+   "basis": "+-(15 + 1.5) V at up to 6 A peak (hurrySCAN 20/30 data sheet, ft_electrical.py); 100 us rise (estimate)",
+   "comps": [
+    {
+     "label": "galvo current steps (~100 us)",
+     "f_Hz": 3200.0,
+     "peak": 6.0,
+     "peak_rate": 60000.0
+    }
+   ],
+   "s_mm": 2.5,
+   "route_m": 1.93
+  },
+  {
+   "key": "zaber48",
+   "label": "Zaber 48 V cord (stepper chopping ripple)",
+   "kind": "pair",
+   "basis": "PS14S-48V37; 1 A p-p ripple at ~30 kHz on the supply cord (estimate; the drives are inside the stages)",
+   "comps": [
+    {
+     "label": "chopper ripple",
+     "f_Hz": 30000.0,
+     "peak": 0.5,
+     "peak_rate": 94247.7796076938
+    }
+   ],
+   "s_mm": 3.0,
+   "route_m": 1.23
+  },
+  {
+   "key": "laser_mains",
+   "label": "Laser mains cord (240 V, 10 A label)",
+   "kind": "pair",
+   "basis": "IPG label 200-240 V 10 A (control README); cord route estimated",
+   "comps": [
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 14.142135623730951,
+     "peak_rate": 5331.459525790039
+    },
+    {
+     "label": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "peak": 7.0710678118654755,
+     "peak_rate": 7997.189288685059
+    }
+   ],
+   "s_mm": 4.0,
+   "route_m": 0.26
+  },
+  {
+   "key": "chiller_cord",
+   "label": "Chiller mains cord (17.4 A max)",
+   "kind": "pair",
+   "basis": "TEYU CW-6000DN on circuit C, 17.4 A max (control README); position assumed (the CAD has no chiller; its hoses end in front of the bench's right end)",
+   "comps": [
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 24.607315985291855,
+     "peak_rate": 9276.739574874668
+    },
+    {
+     "label": "180 Hz (rectifier harmonics)",
+     "f_Hz": 180.0,
+     "peak": 4.9214631970583715,
+     "peak_rate": 5566.043744924802
+    }
+   ],
+   "s_mm": 4.0,
+   "route_m": 0.58
+  },
+  {
+   "key": "hrp600",
+   "label": "HRP-600-24 heater supply (stray field)",
+   "kind": "dipole",
+   "basis": "dipole sized for ~1 uT at 0.1 m at 100 kHz (estimate)",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 100000.0,
+     "peak": 0.005,
+     "peak_rate": 3141.592653589793
+    }
+   ],
+   "center_mm": [
+    520.0,
+    9.1,
+    216.7
+   ]
+  },
+  {
+   "key": "sdr240",
+   "label": "SDR-240-24 control supply",
+   "kind": "dipole",
+   "basis": "estimate",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 100000.0,
+     "peak": 0.002,
+     "peak_rate": 1256.637061435917
+    }
+   ],
+   "center_mm": [
+    544.8,
+    0.9,
+    606.6
+   ]
+  },
+  {
+   "key": "hdr150_p",
+   "label": "HDR-150-15 (+15 V)",
+   "kind": "dipole",
+   "basis": "estimate",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 70000.0,
+     "peak": 0.002,
+     "peak_rate": 879.645943005142
+    }
+   ],
+   "center_mm": [
+    509.4,
+    85.9,
+    606.0
+   ]
+  },
+  {
+   "key": "hdr150_m",
+   "label": "HDR-150-15 (-15 V)",
+   "kind": "dipole",
+   "basis": "estimate",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 70000.0,
+     "peak": 0.002,
+     "peak_rate": 879.645943005142
+    }
+   ],
+   "center_mm": [
+    509.4,
+    191.9,
+    606.0
+   ]
+  },
+  {
+   "key": "hdr60",
+   "label": "HDR-60-5 (Pi supply)",
+   "kind": "dipole",
+   "basis": "estimate",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 70000.0,
+     "peak": 0.001,
+     "peak_rate": 439.822971502571
+    }
+   ],
+   "center_mm": [
+    509.7,
+    271.6,
+    605.8
+   ]
+  },
+  {
+   "key": "contactors",
+   "label": "K1/K2 contactor coils (switching)",
+   "kind": "dipole",
+   "basis": "leakage moment 0.01 A m^2 (estimate)",
+   "comps": [
+    {
+     "label": "coil turn-off (~5 ms)",
+     "f_Hz": 30.0,
+     "peak": 0.01,
+     "peak_rate": 2.0
+    }
+   ],
+   "center_mm": [
+    519.3,
+    -100.7,
+    299.1
+   ]
+  },
+  {
+   "key": "laser_psu",
+   "label": "Laser's internal supply (outside its chassis)",
+   "kind": "dipole",
+   "basis": "~1.4 kW in a steel 6U chassis; 0.01-0.02 A m^2 outside it (estimate)",
+   "comps": [
+    {
+     "label": "switching",
+     "f_Hz": 100000.0,
+     "peak": 0.01,
+     "peak_rate": 6283.185307179586
+    },
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 0.02,
+     "peak_rate": 7.5398223686155035
+    }
+   ],
+   "center_mm": [
+    -613.7,
+    175.5,
+    -139.6
+   ]
+  },
+  {
+   "key": "chiller",
+   "label": "Chiller compressor and fan (assumed position)",
+   "kind": "dipole",
+   "basis": "0.05 A m^2 (estimate); position assumed",
+   "comps": [
+    {
+     "label": "60 Hz",
+     "f_Hz": 60.0,
+     "peak": 0.05,
+     "peak_rate": 18.84955592153876
+    }
+   ],
+   "center_mm": [
+    300.0,
+    -650.0,
+    -880.0
+   ]
+  },
+  {
+   "key": "head_galvos",
+   "label": "Scan head's galvo motors and drivers",
+   "kind": "dipole",
+   "basis": "estimate",
+   "comps": [
+    {
+     "label": "galvo steps",
+     "f_Hz": 3200.0,
+     "peak": 0.005,
+     "peak_rate": 50.0
+    }
+   ],
+   "center_mm": [
+    46.3,
+    -39.9,
+    439.0
+   ]
+  }
+ ],
+ "notes": []
+}

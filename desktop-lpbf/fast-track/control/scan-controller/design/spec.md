@@ -54,29 +54,35 @@ off, per issue 549). GPIO map:
 | GP6 | XY2_Z (CHAN3) | out | not used by the hurrySCAN 25 |
 | GP7 | XY2_STATUS | in | from the head |
 | GP8 | GATE_REQ | out | PIO-timed laser on/off; 100 k pull-down |
-| GP9 | WD_HEARTBEAT | out | toggled by the streaming path every 50 µs; 100 k pull-down |
+| GP9 | WD_HB (firmware heartbeat) | out | toggled every 1 ms by the firmware's main loop; 100 k pull-down |
 | GP10, GP11, GP13 | DAC SCLK, MOSI, /SYNC (SPI1) | out | through the LASER isolator |
 | GP12 | LASER_PG | in | LASER domain powered (isolator reverse channel) |
-| GP14 | WD_OK readback | in | |
+| GP14 | ARM readback | in | |
 | GP15 | AUX1 (layer marker) | out | J7 |
 | GP16-19 | SPI0 to the W5500 header (MISO, CS, SCK, MOSI) | | J6, optional |
 | GP20, GP21 | W5500 INT, RST | | J6 |
 | GP22, GP26, GP27, GP28 | IN1-IN4 (status inputs, active low) | in | EL357N collectors, 10 k pull-ups |
 
-## 3. Watchdog and gate (LOGIC side)
+## 3. Watchdogs and gate (LOGIC side)
 
-- **U10, 74LVC1G123** (Nexperia C77273), retriggerable monostable at 3.3 V: A = GND, B = WD_HEARTBEAT (rising
-  edges every 100 µs), CLR = power-on RC (10 k, 100 nF). R = 49.9 kΩ 1 %, C = 10 nF C0G 5 % → **tw ≈ 0.50 ms**
-  (K ≈ 1.0). Q = **WD_OK**.
-- **U11, 74LVC1G08** (C7666): GATE_DRV = GATE_REQ AND WD_OK. Drives the gate opto's LED (U20) through 150 Ω (~10 mA),
-  the red GATE LED, and AUX2 (LASERON copy) through 47 Ω.
-- **WD_OK** also drives the ARM opto's LED (U21) through 150 Ω, the yellow ARMED LED, and GP14.
+Two hardware one-shots, as issue 549's controller design has them (its README §4.1): one watches the XY2-100 frames
+themselves, the other the firmware.
+
+- **U10, 74LVC1G123** (Nexperia C77273) at 3.3 V, the **frame watchdog**: A = GND, B = XY_SYNC (one rising edge per
+  20-bit frame, every 10 µs), CLR = power-on RC. R = 30.1 kΩ 1 %, C = 1.0 nF C0G 5 % → **tw ≈ 30 µs** (3 frames).
+  Q = **SYNC_OK**. If the PIO underruns and stalls, SYNC stops and the gate drops within ~30 µs.
+- **U12, 74LVC1G123**, the **firmware watchdog**: B = WD_HB (the firmware toggles it every 1 ms: a rising edge every
+  2 ms), R = 49.9 kΩ 1 %, C = 100 nF X7R 10 % → **tw ≈ 5 ms**. Q = **HB_OK**.
+- **U11, 74LVC1G08**: ARM = SYNC_OK AND HB_OK. **U13, 74LVC1G08**: GATE_DRV = GATE_REQ AND ARM.
+- GATE_DRV drives the gate opto's LED (U20) through 150 Ω (~10 mA), the red GATE LED, and AUX2 (LASERON copy) through
+  47 Ω. ARM drives the arm opto's LED (U21) through 150 Ω, the yellow ARMED LED, and GP14 (readback).
 - **Fail-safe rule:** an opto LED that is **on** is the permission. With the logic side unpowered, in reset, hung, or
-  with the stream stopped, both LEDs go dark, the gate output goes low and the analog output is clamped to 0 V.
-- The RP2350's own watchdog (firmware, ~50 ms) resets the chip on a hang; its GPIOs then float to the pull-downs.
+  with the frames stopped, both LEDs go dark, the gate output goes low and the analog output is clamped to 0 V.
+- The RP2350's own watchdog (firmware, ~100 ms) resets the chip on a hang; its GPIOs then float to the pull-downs.
 
-**Worst-case lost-stream → gate-low time (to be simulated):** heartbeat period 100 µs + tw (0.50 ms, ±10 % for R, C and
-K) + U11 + 6N137 (≤ 75 ns) + UCC27517 (~13 ns) ≈ **0.6 ms**, then the laser's own 20 µs.
+**Worst-case lost-stream → gate-low time (to be simulated):** up to one frame (10 µs) since the last SYNC edge + tw
+(30 µs, with the R, C and K tolerances) + U11/U13 + 6N137 (≤ 75 ns) + UCC27517 (~13 ns) ≈ **35-45 µs**, then the
+laser's own 20 µs. A firmware hang with the frames still running drops the gate within the 5 ms heartbeat window.
 
 ## 4. LASER domain (isolated)
 
@@ -97,7 +103,7 @@ K) + U11 + 6N137 (≤ 75 ns) + UCC27517 (~13 ns) ≈ **0.6 ms**, then the laser'
 | Q2 | 2N7002 | ARM = NOT /ARM, 10 k pull-up to `+5V_L` | |
 | U27 | UCC27517DBVR (C99395) | 12 V gate driver: OUT = IN+ AND NOT IN− | IN+ = ARM, IN− = U20 out (/GATE) |
 | R13, D11 | 100 Ω, SMAJ15A (C113958) | | gate output protection; 10 k pull-down |
-| J3 | KF2EDGR-3.81-5P (C441185) | GATE+, GATE−(GND_L), AOUT, AGND(GND_L), SHIELD (to chassis via the box) | to the laser |
+| J3 | KF2EDGR-3.81-4P | GATE+, GATE− (GND_L), AOUT, AGND (GND_L) | to the laser's BNC MODULATION INPUT and DA-15 ANALOG CONTROL (issue 549) through a short harness; the cable's shield is bonded at the box's EMC gland, not on the board |
 
 The laser's inputs (issue 549 / `../../README.md` §5): gate "5-24 V CMOS, 6 mA sink, 20 µs, ≤ 50 kHz"; analog
 "1-10 V = 10-100 %, 1 mA (≈ 10 kΩ), 100 µs". The gate output is 12 V through 100 Ω (≥ 11 V at 6 mA).
@@ -135,16 +141,20 @@ IN1-IN4, 0V_F. Suggested signals: SAFETY_OK (the G9SE's auxiliary output), LID_C
 - **LEDs:** PWR (+5V), HEAD (+3V3_H), LASER (+5V_L), ARMED (WD_OK), GATE (GATE_DRV), GATE_L (laser-side output), IN1-IN4.
 - **Test points** (1.5 mm pads, labeled): 24V, 5V, 3V3, GND; CLK, SYNC, X, Y, HB, WD_OK, GATE_REQ, GATE_DRV; 3V3_H,
   GND_H; 12V_L, 5V_L, DAC, AOUT, GATE_OUT, GND_L.
-- **Chassis:** mounting hole MH1 next to the DB-25, bonded to its shell; GND_H and GND_L each to chassis through
-  1 MΩ ∥ 4.7 nF (1 kV) (bleed static, give HF noise a path); GND to chassis through 0 Ω (fit) or 1 MΩ ∥ 10 nF (option).
+- **Chassis:** the DB-25's shell and board locks and all four mounting holes are `CHASSIS` (the box, through metal
+  standoffs). GND_H to chassis through 1 MΩ ∥ 4.7 nF (1 kV) next to the DB-25 (bleeds static, gives HF common-mode
+  current a short path). GND to chassis through 0 Ω at the 24 V entry (fitted; a 1 MΩ ∥ 10 nF option). GND_L has no
+  chassis tie on the board: the laser's cable shield bonds at the gland.
 
 ## 8. Board
 
 - **4 layers**, JLC04161H-7628 (1.6 mm): L1 signal + pours, L2 ground planes (one per domain), L3 power pours,
   L4 signal + pours. 1 oz outer, 0.5 oz inner.
-- **Outline 170 × 100 mm**, 4 × M3 holes 4 mm in from each corner.
-- **One connector edge** (the bottom, y = 100 mm in KiCad), left to right: DB-25 (HEAD), J3 (LASER), J4 (FIELD), J1
-  (24 V), the Pico 2's USB. Every cable enters on one side, so cable currents don't cross the board.
+- **Outline 166 × 100 mm**, sized for a Hammond 1590D (inside 178.9 × 111.6 mm at the floor): a 5.5 mm half-round
+  notch at the middle of the connector edge clears the box's middle screw boss; 4 × M3 holes (see `board_spec.json`).
+- **One field connector edge** (the bottom, y = 100 mm in KiCad), left to right: DB-25 (HEAD), the boss notch (the
+  HEAD-LASER barrier runs through it), J3 (LASER), J4 (FIELD), J1 (24 V). The field cables all enter on one side, so
+  their currents don't cross the board. The Pico 2's USB (to the Pi, LOGIC ground only) leaves by the right-hand edge.
 - **Isolation gaps** ≥ 3.5 mm on every layer between domains (functional isolation, SELV everywhere; the modules
   and isolators set the rating: 1.5 kVDC modules, 5 kVrms isolators).
 

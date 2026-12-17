@@ -1,0 +1,387 @@
+"""FT-1 scan controller board (issue 551): the parts, their pins' nets, and where each block goes.
+
+One source for the schematic (gen_sch.py), the board (gen_pcb.py) and the BOM/CPL (export.py). The circuit is the one in
+../design/spec.md. Symbols and footprints are KiCad 9's stock libraries, except the few in ./lib (custom).
+
+Board frame: KiCad mm, origin at the board's top-left corner, +x right, +y down; the field connector edge is y = 100.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+BOARD_W, BOARD_H = 166.0, 100.0
+NOTCH = dict(cx=83.0, cy=100.2, r=5.5)          # the Hammond 1590D's front-middle screw boss
+HOLES = [(5.0, 5.0), (5.0, 93.0), (161.0, 93.0), (106.0, 5.0)]   # M3, plated, CHASSIS
+
+# isolation barriers (keep-out bands, all layers): name -> (x0, y0, x1, y1)
+BAR_H = 50.0          # horizontal barrier between LOGIC (above) and HEAD / LASER / FIELD (below)
+BAR_HW = 1.75         # half-width of every barrier band (3.5 mm gaps)
+BAR_X = dict(B1=83.0, B2=114.75, B3=142.25)    # vertical barriers: HEAD|LASER, LASER|FIELD, FIELD|LOGIC
+
+DOMAINS = {
+    # name: (ground net, region polygons as rectangles (x0, y0, x1, y1))
+    "LOGIC": ("GND", [(0.0, 0.0, BOARD_W, BAR_H - BAR_HW), (BAR_X["B3"] + BAR_HW, BAR_H - BAR_HW, BOARD_W, BOARD_H)]),
+    "HEAD": ("GND_H", [(0.0, BAR_H + BAR_HW, BAR_X["B1"] - BAR_HW, BOARD_H)]),
+    "LASER": ("GND_L", [(BAR_X["B1"] + BAR_HW, BAR_H + BAR_HW, BAR_X["B2"] - BAR_HW, BOARD_H)]),
+    "FIELD": ("0V_F", [(BAR_X["B2"] + BAR_HW, BAR_H + BAR_HW, BAR_X["B3"] - BAR_HW, BOARD_H)]),
+}
+
+# placement regions for the auto-packer (x0, y0, x1, y1): block -> region
+REGIONS = {
+    "ENTRY": (145.0, 52.0, 165.0, 89.0),
+    "BUCK": (120.0, 29.0, 165.0, 47.5),
+    "MCU": (100.0, 2.0, 166.0, 28.0),
+    "WD": (40.0, 2.0, 100.0, 30.0),
+    "ETH": (2.0, 9.0, 40.0, 30.0),
+    "LOGIC_ISO": (2.0, 31.0, 120.0, 47.5),
+    "HEAD": (2.0, 52.5, 80.5, 84.0),
+    "LASER": (85.5, 52.5, 112.5, 87.0),
+    "FIELD": (117.0, 52.5, 140.0, 86.0),
+}
+
+
+@dataclass
+class Part:
+    ref: str
+    value: str
+    symbol: str                      # "Lib:Name" (KiCad stock) or "scan_controller:Name" (./lib)
+    footprint: str                   # "Lib:Name"
+    pins: dict                       # pin number (str) -> net name
+    domain: str
+    block: str
+    lcsc: str = ""                   # JLC/LCSC part number ("" = resolve from the value, or not assembled)
+    mpn: str = ""
+    dnp: bool = False
+    pos: tuple | None = None         # (x, y, rot) explicit, else auto-placed in its block's region
+    side: str = "F"
+    note: str = ""
+    fields: dict = field(default_factory=dict)
+
+
+PARTS: list[Part] = []
+
+
+def add(*a, **k):
+    p = Part(*a, **k)
+    PARTS.append(p)
+    return p
+
+
+def R(ref, value, n1, n2, domain, block, size="0603", **k):
+    fp = {"0603": "Resistor_SMD:R_0603_1608Metric", "0805": "Resistor_SMD:R_0805_2012Metric",
+          "1206": "Resistor_SMD:R_1206_3216Metric"}[size]
+    return add(ref, value, "Device:R", fp, {"1": n1, "2": n2}, domain, block, **k)
+
+
+def C(ref, value, n1, n2, domain, block, size="0603", **k):
+    fp = {"0603": "Capacitor_SMD:C_0603_1608Metric", "0805": "Capacitor_SMD:C_0805_2012Metric",
+          "1206": "Capacitor_SMD:C_1206_3216Metric", "1210": "Capacitor_SMD:C_1210_3225Metric"}[size]
+    return add(ref, value, "Device:C", fp, {"1": n1, "2": n2}, domain, block, **k)
+
+
+def LED(ref, color, anode, cathode, domain, block, **k):
+    lc = {"green": "C12624", "red": "C2286", "yellow": "C72038"}[color]
+    return add(ref, f"LED {color}", "Device:LED", "LED_SMD:LED_0603_1608Metric", {"2": anode, "1": cathode}, domain,
+               block, lcsc=lc, **k)
+
+
+def TP(ref, net, domain, block, label, **k):
+    return add(ref, label, "Connector:TestPoint", "TestPoint:TestPoint_Pad_D1.5mm", {"1": net}, domain, block,
+               note="test point, no part", **k)
+
+
+# ================================================================================================
+# LOGIC: 24 V entry, buck, Pico 2, watchdogs, LEDs, headers
+# ================================================================================================
+add("J1", "24 V in", "Connector_Generic:Conn_01x02",
+    "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+    {"1": "+24V_IN", "2": "GND"}, "LOGIC", "ENTRY", lcsc="C441204", mpn="KF2EDGR-5.08-2P", pos=(154.3, 95.0, 0))
+add("F1", "1A 63V fast", "Device:Fuse", "Fuse:Fuse_1206_3216Metric", {"1": "+24V_IN", "2": "+24V_F"}, "LOGIC",
+    "ENTRY", lcsc="C151135", mpn="0466001.NRHF")
+add("D1", "SS210", "Diode:SS210", "Diode_SMD:D_SMA", {"2": "+24V_F", "1": "+24V"}, "LOGIC", "ENTRY", lcsc="C14996",
+    note="reverse polarity")
+add("D2", "SMBJ58A", "Device:D_TVS", "Diode_SMD:D_SMB", {"1": "GND", "2": "+24V"}, "LOGIC", "ENTRY",
+    lcsc="C135085", mpn="SMBJ58A-13-F", note="unidirectional TVS: cathode (pin 2 here) to +24V")
+add("C1", "33uF 100V", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_10x10", {"1": "+24V", "2": "GND"}, "LOGIC",
+    "ENTRY", lcsc="C45162", mpn="RVT2A330M1010")
+C("C2", "2.2uF 100V", "+24V", "GND", "LOGIC", "ENTRY", size="1210", lcsc="C55151")
+C("C3", "2.2uF 100V", "+24V", "GND", "LOGIC", "BUCK", size="1210", lcsc="C55151")
+add("U1", "LM5164DDAR", "Regulator_Switching:LM5164DDA",
+    "Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm_ThermalVias",
+    {"1": "GND", "2": "+24V", "3": "BUCK_EN", "4": "BUCK_RON", "5": "BUCK_FB", "6": "", "7": "BUCK_BST",
+     "8": "BUCK_SW", "9": "GND"}, "LOGIC", "BUCK", lcsc="C477928")
+add("L1", "33uH", "Device:L", "Inductor_SMD:L_Sunlord_SWPA6045S", {"1": "BUCK_SW", "2": "+5V"}, "LOGIC", "BUCK",
+    lcsc="C83451", mpn="SWPA6045S330MT")
+C("C6", "2.2nF", "BUCK_BST", "BUCK_SW", "LOGIC", "BUCK")
+R("R1", "31.6k 1%", "+5V", "BUCK_FB", "LOGIC", "BUCK")
+R("R2", "10k 1%", "BUCK_FB", "GND", "LOGIC", "BUCK")
+R("R3", "100k 1%", "+24V", "BUCK_RON", "LOGIC", "BUCK", note="RON: sets the COT switching frequency")
+R("R4", "100k 1%", "+24V", "BUCK_EN", "LOGIC", "BUCK")
+R("R5", "13.7k 1%", "BUCK_EN", "GND", "LOGIC", "BUCK")
+R("R6", "100k", "BUCK_SW", "BUCK_RR", "LOGIC", "BUCK", note="type-3 ripple injection (Rr)")
+C("C7", "3.3nF", "BUCK_RR", "+5V", "LOGIC", "BUCK", note="type-3 ripple injection (Cr)")
+C("C8", "100nF", "BUCK_RR", "BUCK_FB", "LOGIC", "BUCK", note="type-3 ripple injection (Cac)")
+C("C4", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
+C("C5", "22uF", "+5V", "GND", "LOGIC", "BUCK", size="1206")
+R("R7", "2.2k", "+5V", "LED_PWR", "LOGIC", "BUCK")
+LED("D4", "green", "LED_PWR", "GND", "LOGIC", "BUCK", note="PWR")
+R("R37", "0R", "GND", "CHASSIS", "LOGIC", "ENTRY", size="0805", note="GND to chassis at the 24 V entry (or 1M)")
+C("C51", "10nF 100V", "GND", "CHASSIS", "LOGIC", "ENTRY", size="0805", dnp=True, note="option with R37 = 1M")
+TP("TP1", "+24V", "LOGIC", "ENTRY", "24V")
+TP("TP2", "+5V", "LOGIC", "BUCK", "5V")
+TP("TP3", "GND", "LOGIC", "BUCK", "GND")
+
+add("D3", "B5819W", "Device:D_Schottky", "Diode_SMD:D_SOD-123", {"2": "+5V", "1": "VSYS"}, "LOGIC", "MCU",
+    lcsc="C8598")
+C("C10", "10uF", "VSYS", "GND", "LOGIC", "MCU", size="0805")
+pico = {"1": "UART_TX", "2": "UART_RX", "3": "GND", "4": "XY_CLK", "5": "XY_SYNC", "6": "XY_X", "7": "XY_Y",
+        "8": "GND", "9": "XY_Z", "10": "XY_STATUS", "11": "GATE_REQ", "12": "WD_HB", "13": "GND", "14": "DAC_SCLK",
+        "15": "DAC_MOSI", "16": "LASER_PG", "17": "DAC_CS", "18": "GND", "19": "ARM", "20": "AUX1_RAW",
+        "21": "ETH_MISO", "22": "ETH_CS", "23": "GND", "24": "ETH_SCK", "25": "ETH_MOSI", "26": "ETH_INT",
+        "27": "ETH_RST", "28": "GND", "29": "IN1", "30": "", "31": "IN2", "32": "IN3", "33": "GND", "34": "IN4",
+        "35": "", "36": "+3V3", "37": "", "38": "GND", "39": "VSYS", "40": ""}
+add("A1", "Raspberry Pi Pico 2", "MCU_Module:RaspberryPi_Pico", "Module:RaspberryPi_Pico_SMD", pico, "LOGIC", "MCU",
+    lcsc="C41407547", mpn="SC1631 (Pico 2)", pos=(139.2, 15.5, "usb+x"),
+    note="Pico 2 W fits the same footprint; Wi-Fi unused (issue 549)")
+R("R8", "100k", "GATE_REQ", "GND", "LOGIC", "WD", note="gate request pull-down")
+R("R9", "100k", "WD_HB", "GND", "LOGIC", "WD", note="heartbeat pull-down")
+add("J8", "UART", "Connector_Generic:Conn_01x03", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+    {"1": "UART_TX", "2": "UART_RX", "3": "GND"}, "LOGIC", "MCU", dnp=True, note="debug header, not fitted")
+
+# watchdogs and gate logic (3.3 V, from the Pico's 3V3)
+R("R11", "10k", "+3V3", "WD_CLR", "LOGIC", "WD")
+C("C15", "100nF", "WD_CLR", "GND", "LOGIC", "WD", note="power-on clear of both one-shots")
+add("U10", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    {"1": "GND", "2": "XY_SYNC", "3": "WD_CLR", "4": "GND", "5": "SYNC_OK", "6": "WDS_C", "7": "WDS_RC",
+     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="frame watchdog, tw ~30 us")
+R("R10", "30.1k 1%", "+3V3", "WDS_RC", "LOGIC", "WD")
+C("C14", "1nF C0G", "WDS_C", "WDS_RC", "LOGIC", "WD")
+C("C16", "100nF", "+3V3", "GND", "LOGIC", "WD")
+add("U12", "74LVC1G123", "74xGxx:74LVC1G123", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    {"1": "GND", "2": "WD_HB", "3": "WD_CLR", "4": "GND", "5": "HB_OK", "6": "WDH_C", "7": "WDH_RC",
+     "8": "+3V3"}, "LOGIC", "WD", lcsc="C77273", mpn="74LVC1G123DC,125", note="firmware watchdog, tw ~5 ms")
+R("R38", "49.9k 1%", "+3V3", "WDH_RC", "LOGIC", "WD")
+C("C52", "100nF X7R", "WDH_C", "WDH_RC", "LOGIC", "WD")
+C("C53", "100nF", "+3V3", "GND", "LOGIC", "WD")
+add("U11", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
+    {"1": "SYNC_OK", "2": "HB_OK", "3": "GND", "4": "ARM", "5": "+3V3"}, "LOGIC", "WD", lcsc="C7666",
+    note="ARM = SYNC_OK AND HB_OK")
+C("C17", "100nF", "+3V3", "GND", "LOGIC", "WD")
+add("U13", "74LVC1G08", "74xGxx:74LVC1G08", "Package_TO_SOT_SMD:SOT-23-5",
+    {"1": "GATE_REQ", "2": "ARM", "3": "GND", "4": "GATE_DRV", "5": "+3V3"}, "LOGIC", "WD", lcsc="C7666",
+    note="GATE_DRV = GATE_REQ AND ARM")
+C("C54", "100nF", "+3V3", "GND", "LOGIC", "WD")
+R("R12", "150R", "GATE_DRV", "OPTO_G_A", "LOGIC", "LOGIC_ISO", note="gate opto LED, ~10 mA")
+R("R13", "150R", "ARM", "OPTO_A_A", "LOGIC", "LOGIC_ISO", note="arm opto LED, ~10 mA")
+R("R14", "1k", "ARM", "LED_ARM", "LOGIC", "WD")
+LED("D6", "yellow", "LED_ARM", "GND", "LOGIC", "WD", note="ARMED")
+R("R15", "1k", "GATE_DRV", "LED_GATE", "LOGIC", "WD")
+LED("D5", "red", "LED_GATE", "GND", "LOGIC", "WD", note="GATE")
+R("R16", "47R", "AUX1_RAW", "AUX1", "LOGIC", "WD")
+R("R17", "47R", "GATE_DRV", "AUX2", "LOGIC", "WD")
+add("J7", "AUX", "Connector_Generic:Conn_01x04", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    {"1": "AUX1", "2": "AUX2", "3": "GND", "4": "GND"}, "LOGIC", "WD", dnp=True,
+    note="layer marker and LASERON copy for the recorder; not fitted")
+for i, (n, lab) in enumerate([("XY_CLK", "CLK"), ("XY_SYNC", "SYNC"), ("XY_X", "X"), ("XY_Y", "Y"), ("WD_HB", "HB"),
+                              ("ARM", "ARM"), ("GATE_REQ", "GREQ"), ("GATE_DRV", "GDRV"), ("+3V3", "3V3")]):
+    TP(f"TP{10 + i}", n, "LOGIC", "WD", lab)
+
+# optional Ethernet (W5500 module header) and its 3.3 V
+add("U2", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+    {"3": "+5V", "2": "+3V3_AUX", "1": "GND"}, "LOGIC", "ETH", lcsc="C6186", dnp=True,
+    note="only with the W5500 module")
+C("C12", "10uF", "+5V", "GND", "LOGIC", "ETH", size="0805", dnp=True)
+C("C13", "22uF", "+3V3_AUX", "GND", "LOGIC", "ETH", size="1206", dnp=True)
+add("J6", "W5500 module", "Connector_Generic:Conn_02x05_Odd_Even",
+    "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
+    {"1": "+3V3_AUX", "2": "GND", "3": "ETH_SCK", "4": "ETH_MOSI", "5": "ETH_MISO", "6": "ETH_CS", "7": "ETH_INT",
+     "8": "ETH_RST", "9": "+5V", "10": "GND"}, "LOGIC", "ETH", dnp=True, note="optional W5500 Ethernet module")
+
+# status inputs: pull-ups on the logic side of the EL357Ns
+for i in range(1, 5):
+    R(f"R5{i}", "10k", "+3V3", f"IN{i}", "LOGIC", "LOGIC_ISO")
+
+# ================================================================================================
+# HEAD: isolated RS-422 to the hurrySCAN 25 (XY2-100)
+# ================================================================================================
+add("PS1", "B0505S-1WR3", "scan_controller:B05xxS-1WR3", "scan_controller:SIP-4_B05xxS-1WR3",
+    {"1": "GND", "2": "+5V", "3": "GND_H", "4": "+5V_H"}, "HEAD", "LOGIC_ISO", lcsc="C512048",
+    note="5 V -> 5 V isolated, 1 W, 1.5 kVDC", pos=(68.0, BAR_H, "pins_down"))
+C("C18", "10uF", "+5V", "GND", "LOGIC", "LOGIC_ISO", size="0805")
+C("C19", "10uF", "+5V_H", "GND_H", "HEAD", "HEAD", size="0805")
+R("R18", "1k", "+5V_H", "GND_H", "HEAD", "HEAD", note="minimum load for the unregulated module")
+add("U30", "AMS1117-3.3", "Regulator_Linear:AMS1117-3.3", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+    {"3": "+5V_H", "2": "+3V3_H", "1": "GND_H"}, "HEAD", "HEAD", lcsc="C6186")
+C("C20", "22uF", "+3V3_H", "GND_H", "HEAD", "HEAD", size="1206")
+R("R19", "1k", "+3V3_H", "LED_HEAD", "HEAD", "HEAD")
+LED("D7", "green", "LED_HEAD", "GND_H", "HEAD", "HEAD", note="HEAD")
+add("U31", "CA-IS3741HW", "Isolator:ADuM1400xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+    {"1": "+3V3", "2": "GND", "3": "XY_CLK", "4": "XY_SYNC", "5": "XY_X", "6": "XY_Y", "7": "", "8": "GND",
+     "9": "GND_H", "10": "+3V3_H", "11": "H_Y", "12": "H_X", "13": "H_SYNC", "14": "H_CLK", "15": "GND_H",
+     "16": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428890", pos=(20.0, BAR_H, "side1_up"),
+    note="pin-compatible with ADuM1400 / ISO7740")
+C("C22", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
+C("C23", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
+add("U32", "CA-IS3721HS", "Isolator:ISO7721D", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    {"1": "+3V3", "2": "XY_STATUS", "3": "XY_Z", "4": "GND", "5": "GND_H", "6": "H_Z", "7": "H_STATUS",
+     "8": "+3V3_H"}, "HEAD", "LOGIC_ISO", lcsc="C428884", pos=(42.0, BAR_H, "side1_up"),
+    note="pin-compatible with ISO7721")
+C("C24", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
+C("C25", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
+for k, (sig, pn) in enumerate([("CLK", "CLK"), ("SYNC", "SYNC"), ("X", "X"), ("Y", "Y"), ("Z", "Z")]):
+    add(f"U3{3 + k}", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+        {"1": "", "2": "+3V3_H", "3": "+3V3_H", "4": f"H_{sig}", "5": "GND_H", "6": f"{pn}_P", "7": f"{pn}_N",
+         "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note=f"RS-422 driver, {sig}")
+    C(f"C2{6 + k}", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
+add("U38", "SP3485EN", "Interface_UART:SP3485EN", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    {"1": "H_STATUS", "2": "GND_H", "3": "GND_H", "4": "GND_H", "5": "GND_H", "6": "ST_P", "7": "ST_N",
+     "8": "+3V3_H"}, "HEAD", "HEAD", lcsc="C8963", note="RS-422 receiver, STATUS")
+C("C31", "100nF", "+3V3_H", "GND_H", "HEAD", "HEAD")
+R("R20", "120R", "ST_P", "ST_N", "HEAD", "HEAD", note="STATUS termination")
+R("R21", "4.7k", "+3V3_H", "ST_P", "HEAD", "HEAD", note="fail-safe bias")
+R("R22", "4.7k", "ST_N", "GND_H", "HEAD", "HEAD", note="fail-safe bias")
+for k, pn in enumerate(["CLK", "SYNC", "X", "Y", "Z", "ST"]):
+    add(f"D2{k}", "SM712", "Diode:SM712_SOT23", "Package_TO_SOT_SMD:SOT-23",
+        {"1": f"{pn}_N", "2": f"{pn}_P", "3": "GND_H"}, "HEAD", "HEAD", lcsc="C32677", mpn="PSM712-LF-T7",
+        note="-7/+12 V TVS on the pair")
+db = {"0": "CHASSIS", "1": "CLK_N", "14": "CLK_P", "2": "SYNC_N", "15": "SYNC_P", "3": "X_N", "16": "X_P",
+      "4": "Y_N", "17": "Y_P", "5": "Z_N", "18": "Z_P", "6": "ST_N", "19": "ST_P"}
+for n in list(range(7, 14)) + list(range(20, 26)):
+    db[str(n)] = ""
+add("J2", "DB-25 female (XY2-100)", "Connector:DB25_Socket_MountingHoles",
+    "Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+    db, "HEAD", "HEAD", lcsc="C77838", mpn="DS1037-25FNAKT74-0CC", pos=(37.0, 100.0, "edge"))
+R("R23", "1M", "GND_H", "CHASSIS", "HEAD", "HEAD", size="0805", note="GND_H bleed to chassis")
+C("C32", "4.7nF 1kV", "GND_H", "CHASSIS", "HEAD", "HEAD", size="1206", lcsc="C9192")
+TP("TP30", "+3V3_H", "HEAD", "HEAD", "3V3H")
+TP("TP31", "GND_H", "HEAD", "HEAD", "GNDH")
+
+# ================================================================================================
+# LASER: isolated 0-10 V power set point and the laser gate
+# ================================================================================================
+add("PS2", "B0512S-1WR3", "scan_controller:B05xxS-1WR3", "scan_controller:SIP-4_B05xxS-1WR3",
+    {"1": "GND", "2": "+5V", "3": "GND_L", "4": "+12V_L"}, "LASER", "LOGIC_ISO", lcsc="C7465188",
+    note="5 V -> 12 V isolated, 1 W, 1.5 kVDC", pos=(110.0, BAR_H, "pins_down"))
+C("C33", "10uF", "+5V", "GND", "LOGIC", "LOGIC_ISO", size="0805")
+C("C34", "10uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
+add("U22", "78L05", "Regulator_Linear:L78L05_SOT89", "Package_TO_SOT_SMD:SOT-89-3",
+    {"3": "+12V_L", "2": "GND_L", "1": "+5V_L"}, "LASER", "LASER", lcsc="C347258")
+C("C35", "1uF", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
+C("C36", "10uF", "+5V_L", "GND_L", "LASER", "LASER", size="0805")
+R("R24", "2.2k", "+5V_L", "LED_LASER", "LASER", "LASER")
+LED("D8", "green", "LED_LASER", "GND_L", "LASER", "LASER", note="LASER")
+add("U23", "CA-IS3742LW", "Isolator:ADuM1401xRW", "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+    {"1": "+3V3", "2": "GND", "3": "DAC_SCLK", "4": "DAC_MOSI", "5": "DAC_CS", "6": "LASER_PG", "7": "+3V3",
+     "8": "GND", "9": "GND_L", "10": "+5V_L", "11": "+5V_L", "12": "L_CS", "13": "L_MOSI", "14": "L_SCLK",
+     "15": "GND_L", "16": "+5V_L"}, "LASER", "LOGIC_ISO", lcsc="C4944981", pos=(92.0, BAR_H, "side1_up"),
+    note="pin-compatible with ADuM1401; VID tied high: LASER_PG reads 1 when the laser side is powered")
+C("C37", "100nF", "+3V3", "GND", "LOGIC", "LOGIC_ISO")
+C("C38", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
+add("U24", "DAC8551IADGKR", "Analog_DAC:DAC8551IxDGK", "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+    {"1": "+5V_L", "2": "VREF_2V5", "3": "DAC_OUT", "4": "DAC_OUT", "5": "L_CS", "6": "L_SCLK", "7": "L_MOSI",
+     "8": "GND_L"}, "LASER", "LASER", lcsc="C524800", note="16-bit, powers up at zero scale")
+C("C39", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
+C("C40", "1uF", "+5V_L", "GND_L", "LASER", "LASER", size="0805")
+add("U25", "REF3025", "Reference_Voltage:REF3025", "Package_TO_SOT_SMD:SOT-23",
+    {"1": "+5V_L", "2": "VREF_2V5", "3": "GND_L"}, "LASER", "LASER", lcsc="C11334", mpn="REF3025AIDBZR")
+C("C41", "1uF", "VREF_2V5", "GND_L", "LASER", "LASER", size="0805")
+C("C42", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
+R("R26", "1.00k 0.1%", "DAC_OUT", "OPA_IN", "LASER", "LASER")
+C("C43", "1nF C0G", "OPA_IN", "GND_L", "LASER", "LASER")
+add("Q1", "2N7002", "Transistor_FET:2N7002", "Package_TO_SOT_SMD:SOT-23", {"1": "NARM", "2": "GND_L", "3": "OPA_IN"},
+    "LASER", "LASER", lcsc="C8545", note="analog clamp: on unless armed")
+add("U26", "OPA197IDR", "Amplifier_Operational:OPA197xD", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    {"1": "", "2": "OPA_FB", "3": "OPA_IN", "4": "GND_L", "5": "", "6": "OPA_OUT", "7": "+12V_L", "8": ""},
+    "LASER", "LASER", lcsc="C79274")
+R("R27", "30.1k 0.1%", "OPA_OUT", "OPA_FB", "LASER", "LASER")
+R("R28", "10.0k 0.1%", "OPA_FB", "GND_L", "LASER", "LASER")
+C("C44", "22pF C0G", "OPA_OUT", "OPA_FB", "LASER", "LASER")
+C("C45", "100nF", "+12V_L", "GND_L", "LASER", "LASER")
+C("C46", "1uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
+R("R29", "49.9R", "OPA_OUT", "AOUT", "LASER", "LASER")
+add("D10", "SMAJ12A", "Device:D_TVS", "Diode_SMD:D_SMA", {"1": "GND_L", "2": "AOUT"}, "LASER", "LASER",
+    lcsc="C113957")
+R("R30", "100k", "AOUT", "GND_L", "LASER", "LASER")
+add("U20", "6N137S", "Isolator:6N137", "Package_DIP:SMDIP-8_W9.53mm",
+    {"1": "", "2": "OPTO_G_A", "3": "GND", "4": "", "5": "GND_L", "6": "NGATE", "7": "+5V_L", "8": "+5V_L"},
+    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(100.5, BAR_H, "side1_up"), note="gate opto")
+R("R31", "1k", "+5V_L", "NGATE", "LASER", "LASER")
+C("C47", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
+add("U21", "6N137S", "Isolator:6N137", "Package_DIP:SMDIP-8_W9.53mm",
+    {"1": "", "2": "OPTO_A_A", "3": "GND", "4": "", "5": "GND_L", "6": "NARM", "7": "+5V_L", "8": "+5V_L"},
+    "LASER", "LOGIC_ISO", lcsc="C16496", mpn="6N137S(TA)", pos=(77.0, BAR_H, "side1_up"), note="arm opto")
+R("R32", "1k", "+5V_L", "NARM", "LASER", "LASER")
+C("C48", "100nF", "+5V_L", "GND_L", "LASER", "LASER")
+add("Q2", "2N7002", "Transistor_FET:2N7002", "Package_TO_SOT_SMD:SOT-23", {"1": "NARM", "2": "GND_L", "3": "ARM_L"},
+    "LASER", "LASER", lcsc="C8545", note="ARM_L = NOT /ARM")
+R("R33", "10k", "+5V_L", "ARM_L", "LASER", "LASER")
+add("U27", "UCC27517DBVR", "scan_controller:UCC27517", "Package_TO_SOT_SMD:SOT-23-5",
+    {"1": "+12V_L", "2": "GND_L", "3": "ARM_L", "4": "NGATE", "5": "GATE_DRV_L"}, "LASER", "LASER", lcsc="C99395",
+    note="gate driver: OUT = IN+ AND NOT IN-")
+C("C49", "1uF 25V", "+12V_L", "GND_L", "LASER", "LASER", size="0805")
+C("C50", "100nF", "+12V_L", "GND_L", "LASER", "LASER")
+R("R34", "100R", "GATE_DRV_L", "GATE_OUT", "LASER", "LASER")
+add("D11", "SMAJ15A", "Device:D_TVS", "Diode_SMD:D_SMA", {"1": "GND_L", "2": "GATE_OUT"}, "LASER", "LASER",
+    lcsc="C113958")
+R("R35", "10k", "GATE_OUT", "GND_L", "LASER", "LASER")
+R("R36", "4.7k", "GATE_DRV_L", "LED_GATE_L", "LASER", "LASER")
+LED("D9", "red", "LED_GATE_L", "GND_L", "LASER", "LASER", note="GATE OUT")
+add("J3", "Laser", "Connector_Generic:Conn_01x04",
+    "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+    {"1": "GATE_OUT", "2": "GND_L", "3": "AOUT", "4": "GND_L"}, "LASER", "LASER", lcsc="C441184",
+    mpn="KF2EDGR-3.81-4P", pos=(99.0, 95.0, 0))
+for i, (n, lab) in enumerate([("+12V_L", "12VL"), ("+5V_L", "5VL"), ("DAC_OUT", "DAC"), ("AOUT", "AOUT"),
+                              ("GATE_OUT", "GATE"), ("GND_L", "GNDL")]):
+    TP(f"TP{40 + i}", n, "LASER", "LASER", lab)
+
+# ================================================================================================
+# FIELD: four read-only 24 V status inputs (never in the safety chain)
+# ================================================================================================
+add("J4", "Status in", "Connector_Generic:Conn_01x05",
+    "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+    {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F"}, "FIELD", "FIELD", lcsc="C441185",
+    mpn="KF2EDGR-3.81-5P", pos=(128.5, 95.0, 0))
+xs = [119.5, 125.0, 130.5, 136.0]
+for i in range(1, 5):
+    R(f"R4{i}", "4.7k", f"FIN{i}", f"FA{i}", "FIELD", "FIELD", size="1206")
+    LED(f"D4{i}", "green", f"FA{i}", f"FL{i}", "FIELD", "FIELD", note=f"IN{i}")
+    add(f"D5{i}", "1N4148W", "Diode:1N4148W", "Diode_SMD:D_SOD-123", {"1": f"FA{i}", "2": "0V_F"}, "FIELD",
+        "FIELD", lcsc="C81598", note="reverse protection")
+    add(f"U4{i}", "EL357N(A)", "Isolator:LTV-357T", "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+        {"1": f"FL{i}", "2": "0V_F", "3": "GND", "4": f"IN{i}"}, "FIELD", "LOGIC_ISO", lcsc="C359074",
+        mpn="EL357N(A)(TA)-VG", pos=(xs[i - 1], BAR_H, "led_down"))
+
+# mounting holes (chassis)
+for i, (x, y) in enumerate(HOLES, start=1):
+    add(f"MH{i}", "M3", "Mechanical:MountingHole_Pad", "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+        {"1": "CHASSIS"}, "CHASSIS", "MECH", note="M3, to the box through a metal standoff", pos=(x, y, 0))
+
+# net classes
+POWER_NETS = {"+24V_IN", "+24V_F", "+24V", "+5V", "VSYS", "+3V3", "+3V3_AUX", "+5V_H", "+3V3_H", "+12V_L", "+5V_L",
+              "BUCK_SW", "GND", "GND_H", "GND_L", "0V_F", "CHASSIS"}
+PAIRS = [("CLK_P", "CLK_N"), ("SYNC_P", "SYNC_N"), ("X_P", "X_N"), ("Y_P", "Y_N"), ("Z_P", "Z_N"), ("ST_P", "ST_N")]
+
+
+def nets():
+    out = {}
+    for p in PARTS:
+        for pin, n in p.pins.items():
+            if n:
+                out.setdefault(n, []).append((p.ref, pin))
+    return out
+
+
+def domain_of_net():
+    dom = {}
+    for p in PARTS:
+        for pin, n in p.pins.items():
+            if n:
+                dom.setdefault(n, set()).add(p.domain)
+    return dom
+
+
+if __name__ == "__main__":
+    N = nets()
+    print(len(PARTS), "parts,", len(N), "nets")
+    single = [n for n, v in N.items() if len(v) < 2]
+    print("single-pin nets:", single)
