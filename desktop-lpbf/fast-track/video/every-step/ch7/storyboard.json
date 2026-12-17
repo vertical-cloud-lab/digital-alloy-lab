@@ -30,8 +30,8 @@
    },
    "facts": [
     {
-     "k": "Program",
-     "v": "build_first_coupons_15mm.npz",
+     "k": "build_first_coupons_15mm.npz",
+     "v": "the program",
      "tag": "source"
     },
     {
@@ -146,7 +146,7 @@
    "id": "7.0004",
    "section": "Chapter 7",
    "heading": "The day at a glance",
-   "say": "Here is the whole day. Under an hour of hands-on work before the start. Then the machine's own run: 23 minutes to purge and heat, about 4.4 hours of layers, and an hour to cool and vent. Then about an hour to get the parts and the powder out. Close to 8 hours in all.",
+   "say": "Here is the whole day: an hour or more of hands-on work before the start. Then the machine's own run: 23 minutes to purge and heat, about 4.4 hours of layers, and 66 minutes to cool and vent. Then another hour or so to get the parts and the powder out. About 8 hours in all.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/timeline.png",
@@ -160,7 +160,7 @@
    "id": "7.0005",
    "section": "Chapter 7",
    "heading": "What other chapters cover",
-   "say": "Chapter six set up everything this build relies on: the dose method, the hot piston test and the first coupons. Chapter eight has the checks before and after each build in more depth, and what to do when something fails. Here, they appear as steps of one build.",
+   "say": "Chapter six set up what this build relies on: the dose method, the hot piston test and the first coupons. Chapter eight covers the checks around each build in depth, and what to do when something fails.",
    "visual": {
     "type": "list",
     "title": "Where else to look",
@@ -499,7 +499,7 @@
    "id": "7.0012",
    "section": "Powder into the hopper",
    "heading": "How much powder this build takes",
-   "say": "One 30 micron layer on the 40 mm plate is 50 milligrams. The dose is set to two layers' worth a stroke, so 500 layers take about 50 grams; the design's own sizing says about 45. At a bulk density of 1.4 grams per cubic centimeter, that is a little over 30 cubic centimeters.",
+   "say": "One 30 micron layer on the 40 mm plate is 50 milligrams. Each stroke doses two layers' worth, so 500 layers take about 50 grams; the design's sizing says 45. At 1.4 grams per cubic centimeter, that is over 30 cubic centimeters.",
    "visual": {
     "type": "list",
     "title": "Powder for 500 layers on the Ø40",
@@ -837,7 +837,7 @@
    "id": "7.0019",
    "section": "The dose for this lot",
    "heading": "A new lot: calibrate the dose",
-   "say": "A lot's first build starts on the bench. The plate sits level with the well top, so everything a stroke lets out lands in the overflow cup. Six pulse lengths, three strokes each, and the cup is weighed after every stroke. Chapter six shows the method; here it is one more step.",
+   "say": "A lot's first build on a bed starts with a calibration on the machine. The plate sits level with the well top, so everything a stroke lets out lands in the overflow cup. Six pulse lengths, three strokes each, and the cup is weighed after every stroke.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/video/every-step/ch6/assets/dose.png",
@@ -881,7 +881,7 @@
    "id": "7.0020",
    "section": "The dose for this lot",
    "heading": "Weighing each dose",
-   "say": "The routine reads the cup's gain after each stroke: from a balance under the cup, or the cup emptied onto one. The powder study asks for a scale that reads 0.01 grams. There is none in the parts list, and whether the cup is emptied in air, with the lid open, isn't written.",
+   "say": "The routine reads the cup's gain after each stroke, from a balance under the cup or the cup emptied onto one. The powder study asks for a scale reading 0.01 grams. The parts list has none, and how the cup is emptied, in air or under argon, isn't written.",
    "visual": {
     "type": "list",
     "title": "The weighing",
@@ -915,8 +915,8 @@
    },
    "facts": [
     {
-     "k": "Routine",
-     "v": "commission.dose_calibration"
+     "k": "Routine, commission.py",
+     "v": "dose_calibration"
     },
     {
      "k": "Sets",
@@ -929,7 +929,7 @@
    "id": "7.0021",
    "section": "The dose for this lot",
    "heading": "Pick the pulse; check the lot doesn't run free",
-   "say": "The pulse for 0.1 grams is read between the two pulses that bracket it. By the DEM, the base lot needs about 0.11 seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free through the slit, and the backup shutter must go on. The person types the pulse into ftctl's settings.",
+   "say": "The pulse for 0.1 grams is read between the two that bracket it; by the DEM, the base lot needs about 0.11 seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free through the slit, and the backup shutter goes on. The person types the pulse into ftctl.",
    "visual": {
     "type": "list",
     "title": "Reading the result",
@@ -989,9 +989,9 @@
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
     "t0": 441.9,
-    "t1": 449.4,
+    "t1": 455.9,
     "crop": "v4",
-    "caption": "The parked dose: pulse, brake, choke (v4)"
+    "caption": "One dose-and-spread cycle (v4's FT-1 close-up)"
    },
    "facts": [
     {
@@ -1009,8 +1009,8 @@
      "v": "recalibrate"
     },
     {
-     "k": "Routine",
-     "v": "commission.dose_spread_test"
+     "k": "Routine, commission.py",
+     "v": "dose_spread_test"
     }
    ],
    "gap": ""
@@ -1421,7 +1421,7 @@
    "id": "7.0033",
    "section": "Start: the recipe and the purge",
    "heading": "How long a real purge takes",
-   "say": "The files disagree on the purge. The CFD, with a diffuser low on one wall, gets under 1000 ppm in about three minutes. ftctl's simulation takes about fifteen, and the study's estimate is 13 to 31. The first real purge settles it. If oxygen stalls above about 500 ppm, look at the gasket first.",
+   "say": "The files disagree on the purge. The CFD, with a diffuser low on one wall, gets under 1000 ppm in about three minutes; ftctl's simulation takes fifteen, the study's estimate 13 to 31. The first real purge settles it. If it stalls above 500 ppm, swap the gasket first.",
    "visual": {
     "type": "list",
     "title": "Purge to 1000 ppm",
@@ -1429,6 +1429,11 @@
      {
       "text": "CFD on CAD v2, low diffuser, vent in the door",
       "value": "3.1 min",
+      "tag": "model"
+     },
+     {
+      "text": "CFD, slot nozzle alone (no diffuser)",
+      "value": "33–50 min",
       "tag": "model"
      },
      {
@@ -1790,7 +1795,7 @@
    "id": "7.0042",
    "section": "One layer",
    "heading": "The dose, with the hopper parked",
-   "say": "With the hopper at the left park, the vibrator runs for 0.11 seconds and is braked: its relay shorts the motor, which stops in nine hundredths of a second. The stage waits 0.24 seconds more while the heap under the slit chokes it. ftctl checks the vibrator is off before the hopper moves.",
+   "say": "At the left park, the vibrator runs 0.11 seconds and is braked: its relay shorts the motor, which stops in nine hundredths of a second. The stage waits 0.24 seconds more while the heap chokes the slit. ftctl checks the vibrator is off before the hopper moves.",
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
@@ -2195,7 +2200,7 @@
    "id": "7.0052",
    "section": "Five hundred layers",
    "heading": "What a person watches",
-   "say": "A person watches the frames for streaks, bumps and bare patches; the oxygen trend; the window ring's temperature, where a sooting cover slide shows first; and the argon cylinders' gauges, by eye. Whether someone must stay with a running build, and for how long it may run alone, isn't written.",
+   "say": "A person watches the frames for streaks, bumps and bare patches; the oxygen trend; the window ring's temperature, where a sooting cover slide shows first; and the argon gauges, by eye. Whether someone must stay with a running build isn't written.",
    "visual": {
     "type": "list",
     "title": "Watched by a person, every few layers",
@@ -2244,7 +2249,7 @@
    "id": "7.0053",
    "section": "Five hundred layers",
    "heading": "Argon while it builds",
-   "say": "While it recoats and scans, argon crosses the plate at 27 liters a minute and carries the fume to the filter. In dwells it drops to 5. This build uses about 3.5 cubic meters, so one cylinder covers it; a cylinder change mid-build would be a hold that ftctl can't resume yet.",
+   "say": "During recoat and scan, argon crosses the plate at 27 liters a minute and carries the fume to the filter; in dwells it drops to 5. This build uses about 3.5 cubic meters, so one cylinder covers it. A cylinder change mid-build would be a hold that ftctl can't resume yet.",
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png",
@@ -2265,6 +2270,11 @@
      "k": "This build",
      "v": "3.5 m³",
      "tag": "model"
+    },
+    {
+     "k": "Size-300 cylinder",
+     "v": "2–4 such builds",
+     "tag": "source"
     },
     {
      "k": "Filter",
@@ -3291,13 +3301,18 @@
    "id": "7.0079",
    "section": "The robot",
    "heading": "Could an arm reach FT-1's hopper?",
-   "say": "PR 474's study put an arm against FT-1 as drawn. With the lid at 21 degrees, a powder bottle can't get through, but a 260 mm fill lance reaches the hopper with 4 mm to spare. Its own note: FT-1 has no robot features yet, so a larger door would change all of this.",
+   "say": "PR 474's study put an arm against FT-1 as drawn, at the three-bar plate's hopper. With the lid at 21 degrees, a powder bottle collides, but a 260 mm fill lance reaches the hopper with 4 mm to spare, and gets back out only with the arm bolted to the bench. Its note: FT-1 has no robot features yet, so a larger door would change all of this.",
    "visual": {
     "type": "image",
-    "path": "/tmp/es/ch7/robot_access_hopper_refill_lance_door21.png",
-    "caption": "UR10e with a fill lance at FT-1's hopper (PR 474, MuJoCo)"
+    "path": "desktop-lpbf/fast-track/video/every-step/ch7/assets/robot-reach-lance.png",
+    "caption": "PR 474, MuJoCo: a UR10e on a MiR250, 260 mm lance at the T3 hopper, lid at 21°"
    },
    "facts": [
+    {
+     "k": "Hopper tested",
+     "v": "the T3's, 30 × 57 mm",
+     "tag": "source"
+    },
     {
      "k": "Bottle, lid at 21°",
      "v": "collides",
@@ -3306,6 +3321,11 @@
     {
      "k": "Fill lance",
      "v": "+4.0 mm; +9.1 mm out",
+     "tag": "model"
+    },
+    {
+     "k": "Way out",
+     "v": "only with the arm on the bench",
      "tag": "model"
     },
     {
@@ -3320,13 +3340,13 @@
    "id": "7.0080",
    "section": "The robot",
    "heading": "The feed, in MuJoCo: motors only",
-   "say": "The same study timed the feed in MuJoCo. It's motors only: the recoater, the piston and, in a variant, a dose piston. The 40 mm bed's hopper recoats in about three and a half seconds. The dose-chamber variant shown here was not adopted: FT-1 keeps the vibrated hopper.",
+   "say": "The same study timed the feed in MuJoCo, motors only: about three and a half seconds a recoat on the 40 mm bed. The clip shows a dose-chamber variant on the T3 that was not adopted; FT-1 keeps the vibrated hopper.",
    "visual": {
     "type": "clip",
-    "path": "/tmp/es/ch7/feed_piston_t3.mp4",
+    "path": "/tmp/es/ch7/feed_piston_t3_x2.mp4",
     "t0": 0.0,
-    "t1": 14.0,
-    "caption": "PR 474's dose-chamber variant on the T3 (not adopted)"
+    "t1": 12.55,
+    "caption": "PR 474's dose-chamber variant on the T3, played twice (not adopted)"
    },
    "facts": [
     {

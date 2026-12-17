@@ -307,12 +307,19 @@ def chart_timeline():
     segs = [("purge", t["purge_s"]), ("heat", t["heat_s"]), ("arm", t["home_s"] + 6.0),
             ("500 layers", t["build_s"]), ("cool", t["cooldown_s"]), ("vent", t["vent_s"])]
     x = m0
+    above = []
     for name, s in segs:
         w = s / 3600
         ax.barh(1, w, left=x, height=0.5, color=C_MACHINE, edgecolor=BG, lw=2)
-        if w > 0.25:
+        if w > 0.6:
             ax.text(x + w / 2, 1, name, ha="center", va="center", fontsize=20, color=BG, weight="bold")
+        elif name != "arm":
+            above.append((x + w / 2, f"{name}\n{s / 60:.0f} min"))
         x += w
+    ax.text(m0, 0.62, f"purge {t['purge_s'] / 60:.0f} min,\nheat {t['heat_s'] / 60:.0f} min", ha="left", va="top",
+            fontsize=16, color=FG)
+    xv, lv = above[-1]
+    ax.text(xv, 0.62, lv, ha="center", va="top", fontsize=16, color=FG)
     m1 = x
     after_h = (AFTER[0] + AFTER[1]) / 2 / 60
     ax.barh(2, prep_h, left=0, height=0.5, color=C_PERSON, edgecolor=BG, lw=2)
@@ -326,7 +333,7 @@ def chart_timeline():
             bbox=dict(boxstyle="round,pad=0.2", fc=BG, ec="none"))
     ax.barh(2, after_h, left=m1, height=0.5, color=C_PERSON, edgecolor=BG, lw=2)
     ax.text(m1 + after_h / 2, 2, "unload", ha="center", va="center", fontsize=20, color=BG, weight="bold")
-    ax.text(0.1, 0, "no robot in FT-1's design", va="center", fontsize=20, color=DIM, style="italic")
+    ax.text(0.1, -0.05, "no robot in FT-1's design", va="center", fontsize=20, color=DIM, style="italic")
     ax.set_yticks([0, 1, 2])
     ax.set_yticklabels(["Robot", "ftctl\n(the machine)", "Person"], fontsize=21)
     end = m1 + after_h
@@ -345,8 +352,8 @@ def chart_timeline():
     f.legend(handles=hs, loc="upper left", ncol=2, frameon=False, fontsize=19, bbox_to_anchor=(0.12, 0.97))
     f.text(0.98, 0.93, f"start to safe-to-open {t['total_s'] / 3600:.1f} h; the day ≈ {end:.1f} h",
            fontsize=19, color=FG, ha="right")
-    foot(f, "ftctl simulate --state FT-1 --bed d40 --height 15 (well block at the set point; 20 K below: about 1.6 h of "
-            "layers, control README §7). People's times: maintenance-plan.md and this chapter's estimates (README).")
+    foot(f, "Machine: ftctl simulate --bed d40 --height 15, block at the set point (20 K below: ~1.6 h of layers). "
+            "People: maintenance-plan.md and ch7 estimates.")
     save(plt, f, "timeline.png")
     return end
 
@@ -365,14 +372,17 @@ def chart_layer_time():
         x = 0
         for v, c, name in parts:
             ax.barh(y, v, left=x, height=0.6, color=c, edgecolor=BG, lw=2)
-            if name and v > 2.5:
-                ax.text(x + v / 2, y, f"{name}\n{v:.1f} s", ha="center", va="center", fontsize=17, color=BG,
+            if name and v > 8:
+                ax.text(x + v / 2, y, f"{name} {v:.1f} s", ha="center", va="center", fontsize=19, color=BG,
                         weight="bold")
+            elif name:
+                ax.text(x + v / 2, y + 0.36, f"{name}\n{v:.1f} s", ha="center", va="bottom", fontsize=17, color=FG)
             x += v
         ax.text(x + 0.6, y, f"{x:.1f} s", va="center", fontsize=21, color=FG)
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=19)
     ax.set_xlim(0, 38)
+    ax.set_ylim(-0.5, len(rows) - 0.1)
     ax.tick_params(axis="x", labelsize=18)
     ax.set_xlabel("Seconds a layer", fontsize=19)
     for s_ in ("top", "right", "left"):
@@ -380,9 +390,9 @@ def chart_layer_time():
     ax.grid(axis="x", color=GRID, lw=1)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
-    f.text(0.36, 0.92, "Where one layer's time goes", fontsize=24, color=FG, weight="bold")
-    foot(f, "Top: ftctl's simulated build (sim-15mm-d40.json). Others: process/out/build_times_v2.csv (thermal FE, "
-            "+10 K band) and process/README.md §R3.3")
+    f.text(0.36, 0.92, "One layer of the 15 mm build, Ø40 bed", fontsize=24, color=FG, weight="bold")
+    foot(f, "Top: ftctl's simulated build (sim-15mm-d40.json). Others: process/out/build_times_v2.csv\n"
+            "(thermal FE, +10 K band) and process/README.md §R3.3", y=0.015)
     save(plt, f, "layer-time.png")
 
 
@@ -412,29 +422,28 @@ def chart_layers():
         for x0, y0, x1, y1 in s[kd == 1]:
             ax.plot([x0, x1], [y0, y1], color=FG, lw=1.4)
         for p in meta["parts"]:
-            lab = f"{p['name']}"
-            ax.text(p["cx"], p["cy"] + p["sy"] / 2 + 1.3, lab, ha="center", va="bottom", fontsize=20, color=FG,
-                    weight="bold")
+            ax.text(p["cx"], p["cy"], p["name"], ha="center", va="center", fontsize=22, color=FG, weight="bold",
+                    bbox=dict(boxstyle="round,pad=0.25", fc=BG, ec="none", alpha=0.9))
         ax.set_xlim(-21, 21)
         ax.set_ylim(-21, 21)
         ax.set_aspect("equal")
         ax.axis("off")
         ax.set_title(f"Layer {k + 1} of {len(ptr) - 1}", fontsize=23, color=FG, pad=8)
-    f.text(0.5, 0.93, f"A {NOM['note'].split()[0]}: {NOM['hatch']} mm hatch · B wide: {WIDE['hatch']} mm · "
-                      f"C slow: {SLOW['v_hatch'] / 1000:g} m/s · d, e nominal",
+    f.text(0.5, 0.93, f"A starting set: {NOM['hatch']} mm hatch · B wide: {WIDE['hatch']} mm · "
+                      f"C slow: {SLOW['v_hatch'] / 1000:g} m/s · d, e: starting set",
            ha="center", fontsize=19, color=FG)
-    foot(f, "process/out/build_first_coupons_15mm.npz: every 6th hatch line drawn (0.1 mm apart), contours in white; "
-            "dashed: the Ø30 build area; the hatch turns 67° a layer")
+    foot(f, "process/out/build_first_coupons_15mm.npz: every 6th hatch line drawn (they are 0.1 mm apart),\n"
+            "contours in white; dashed: the Ø30 build area; the hatch turns 67° a layer", y=0.015)
     save(plt, f, "layers.png")
 
 
-def media_474():
+def media_474(slot):
     """PR 474's MuJoCo sequence (the dose-chamber variant on the T3) as an MP4, and one reach-test still, in /tmp."""
     TMP.mkdir(parents=True, exist_ok=True)
     base = "desktop-lpbf/fast-track/feed-piston/out/mujoco/"
     out = {}
-    for name in ("sequence_t3_piston.gif", "robot_access_hopper_refill_lance_door21.png", "sequence_timeline.png"):
-        dst = TMP / name
+    for name in ("sequence_t3_piston.gif", "robot_access_hopper_refill_lance_door21.png"):
+        dst = ASSETS / "robot-reach-lance.png" if name.endswith(".png") else TMP / name
         if not dst.exists():
             data = subprocess.run(["git", "show", f"{BRANCH_474}:{base}{name}"], cwd=ROOT, capture_output=True)
             if data.returncode != 0:
@@ -442,11 +451,19 @@ def media_474():
             dst.write_bytes(data.stdout)
         out[name] = dst
     gif = TMP / "sequence_t3_piston.gif"
-    mp4 = TMP / "feed_piston_t3.mp4"
+    mp4 = TMP / "feed_piston_t3_x2.mp4"                        # the 6.3 s GIF played twice, at real time
     if gif.exists() and not mp4.exists():
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(gif), "-movflags", "faststart", "-pix_fmt", "yuv420p",
-                        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", str(mp4)], check=True)
+        with slot("ch7 GIF to MP4"):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "1", "-i", str(gif), "-movflags",
+                            "faststart", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", str(mp4)],
+                           check=True)
     return mp4 if mp4.exists() else None
+
+
+def clip_len(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
 
 
 def charts():
@@ -559,7 +576,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          {"type": "clip", "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
           "t0": round(v6_end + 0.1, 2), "t1": round(cue(6, "The hopper goes back"), 2), "crop": "v4",
           "caption": "The program, as v4's FT-1 close-up draws it"},
-         [F("Program", "build_first_coupons_15mm.npz", "source"), F("Coupons", "3 × 10 mm, 2 × 5 mm", "source"),
+         [F("build_first_coupons_15mm.npz", "the program", "source"), F("Coupons", "3 × 10 mm, 2 × 5 mm", "source"),
           F("Height", f"15 mm, {n_layers} layers", "source"), F("Layer", f"{LAYER_MM * 1000:.0f} µm", "source"),
           F("Plate", "Ø39.8 mm, the Ø40 bed", "source"), F("Alloy", "AlSi10Mg", "source")], min_s=6)
     beat("Who does what",
@@ -579,14 +596,15 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("Machine", "ftctl, from purge to safe to open"), F("Hands", "a trained person"),
           F("Robot", "none: 'robot features later'", "source"), F("Source", "fast-track README")], min_s=9)
     beat("The day at a glance",
-         f"Here is the whole day. Under an hour of hands-on work before the start. Then the machine's own run: "
-         f"{ready_m:.0f} minutes to purge and heat, about {build_h:.1f} hours of layers, and an hour to cool and "
-         f"vent. Then about an hour to get the parts and the powder out. Close to {day_h:.0f} hours in all.",
+         f"Here is the whole day: an hour or more of hands-on work before the start. Then the machine's own run: "
+         f"{ready_m:.0f} minutes to purge and heat, about {build_h:.1f} hours of layers, and {cool_m + vent_m:.0f} "
+         f"minutes to cool and vent. Then another hour or so to get the parts and the powder out. About "
+         f"{day_h:.0f} hours in all.",
          img("timeline.png", full=True), min_s=10)
     beat("What other chapters cover",
-         "Chapter six set up everything this build relies on: the dose method, the hot piston test and the first "
-         "coupons. Chapter eight has the checks before and after each build in more depth, and what to do when "
-         "something fails. Here, they appear as steps of one build.",
+         "Chapter six set up what this build relies on: the dose method, the hot piston test and the first "
+         "coupons. Chapter eight covers the checks around each build in depth, and what to do when something "
+         "fails.",
          lst("Where else to look",
              [("Commissioning, the dose method, rung 4's first coupons", "chapter 6"),
               ("Per-build checks in depth, faults and recovery", "chapter 8"),
@@ -668,9 +686,9 @@ def build_beats(day_h: float, fp_clip: Path | None):
     # ---------------------------------------------------------------------------------------------- powder
     sec("Powder into the hopper")
     beat("How much powder this build takes",
-         f"One 30 micron layer on the 40 mm plate is 50 milligrams. The dose is set to two layers' worth a stroke, so "
-         f"{n_layers} layers take about {need_g:.0f} grams; the design's own sizing says about {FT_POWDER_G}. At a "
-         f"bulk density of 1.4 grams per cubic centimeter, that is a little over 30 cubic centimeters.",
+         f"One 30 micron layer on the 40 mm plate is 50 milligrams. Each stroke doses two layers' worth, so "
+         f"{n_layers} layers take about {need_g:.0f} grams; the design's sizing says {FT_POWDER_G}. At 1.4 grams "
+         f"per cubic centimeter, that is over 30 cubic centimeters.",
          lst("Powder for 500 layers on the Ø40",
              [("One 30 µm layer, AlSi10Mg", f"{LAYER_G:.3f} g", "model"),
               ("Dose a stroke: two layers' worth", f"{TARGET_G:.3f} g", "source"),
@@ -747,30 +765,30 @@ def build_beats(day_h: float, fp_clip: Path | None):
     # ---------------------------------------------------------------------------------------------- dose
     sec("The dose for this lot")
     beat("A new lot: calibrate the dose",
-         "A lot's first build starts on the bench. The plate sits level with the well top, so everything a stroke "
-         "lets out lands in the overflow cup. Six pulse lengths, three strokes each, and the cup is weighed after "
-         "every stroke. Chapter six shows the method; here it is one more step.",
+         "A lot's first build on a bed starts with a calibration on the machine. The plate sits level with the "
+         "well top, so everything a stroke lets out lands in the overflow cup. Six pulse lengths, three strokes "
+         "each, and the cup is weighed after every stroke.",
          rimg("desktop-lpbf/fast-track/video/every-step/ch6/assets/dose.png", caption="The calibration's doses "
               "(chapter 6)"),
          [F("Pulses", "0, 0.03, 0.06, 0.11, 0.16, 0.25 s", "source"), F("Strokes", "6 × 3 = 18", "source"),
           F("One layer, Ø40", f"{LAYER_G:.3f} g", "model"), F("Target", f"{TARGET_G:.3f} g", "source"),
           F("When", "each lot's first build, per bed", "source"), F("Time", f"{DOSECAL[0]}–{DOSECAL[1]} min", "estimate")])
     beat("Weighing each dose",
-         "The routine reads the cup's gain after each stroke: from a balance under the cup, or the cup emptied onto "
-         "one. The powder study asks for a scale that reads 0.01 grams. There is none in the parts list, and "
-         "whether the cup is emptied in air, with the lid open, isn't written.",
+         "The routine reads the cup's gain after each stroke, from a balance under the cup or the cup emptied onto "
+         "one. The powder study asks for a scale reading 0.01 grams. The parts list has none, and how the cup is "
+         "emptied, in air or under argon, isn't written.",
          lst("The weighing",
              [("What is weighed", "the cup's gain a stroke", "source"),
               ("Resolution asked for", "0.01 g", "source"),
               ("On a 0.1 g dose, that is", "10 %", "model"),
               ("Balance in parts.csv", "none", "gap"),
               ("Cup emptied in air or under argon", "not written", "gap")]),
-         [F("Routine", "commission.dose_calibration"), F("Sets", "nothing by itself")],
+         [F("Routine, commission.py", "dose_calibration"), F("Sets", "nothing by itself")],
          gap="Not in parts.csv: the balance; not written: whether the calibration runs with the lid open")
     beat("Pick the pulse; check the lot doesn't run free",
-         f"The pulse for 0.1 grams is read between the two pulses that bracket it. By the DEM, the base lot needs "
-         f"about {DOSE_D40:g} seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free "
-         f"through the slit, and the backup shutter must go on. The person types the pulse into ftctl's settings.",
+         f"The pulse for 0.1 grams is read between the two that bracket it; by the DEM, the base lot needs about "
+         f"{DOSE_D40:g} seconds. If strokes with no pulse let out more than 25 milligrams, the lot runs free through "
+         f"the slit, and the backup shutter goes on. The person types the pulse into ftctl.",
          img("dose-pick.png") if (ASSETS / "dose-pick.png").exists() else
          lst("Reading the result",
              [("Pulse for the target, interpolated", f"DEM: ~{DOSE_D40:g} s", "model"),
@@ -783,9 +801,9 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "Then 20 full cycles with the new pulse: dose, spread, lower the plate one layer, and weigh what reaches the "
          "cup. The spread of those weights must be under 15 percent. The powder from all of this is sieved like any "
          "recovered powder.",
-         closeup(6, "With the new one and a half", "Then the stroke", "The parked dose: pulse, brake, choke (v4)"),
+         closeup(6, "With the new one and a half", "Then the laser", "One dose-and-spread cycle (v4's FT-1 close-up)"),
          [F("Cycles", "20", "source"), F("Pass if", "CV < 15 %", "source"), F("Fail", "recalibrate"),
-          F("Routine", "commission.dose_spread_test")])
+          F("Routine, commission.py", "dose_spread_test")])
 
     # ---------------------------------------------------------------------------------------------- plate
     sec("The plate")
@@ -879,10 +897,11 @@ def build_beats(day_h: float, fp_clip: Path | None):
           F("Timeout", "60 min", "source")])
     beat("How long a real purge takes",
          "The files disagree on the purge. The CFD, with a diffuser low on one wall, gets under 1000 ppm in about "
-         "three minutes. ftctl's simulation takes about fifteen, and the study's estimate is 13 to 31. The first "
-         "real purge settles it. If oxygen stalls above about 500 ppm, look at the gasket first.",
+         "three minutes; ftctl's simulation takes fifteen, the study's estimate 13 to 31. The first real purge "
+         "settles it. If it stalls above 500 ppm, swap the gasket first.",
          lst("Purge to 1000 ppm",
              [("CFD on CAD v2, low diffuser, vent in the door", "3.1 min", "model"),
+              ("CFD, slot nozzle alone (no diffuser)", "33–50 min", "model"),
               ("ftctl's simulation", f"{purge_m:.1f} min", "model"),
               ("Study: perfect mixing × 2–5", "13–31 min", "model"),
               ("Stalls above", "~500 ppm: gasket, then FT-1V", "estimate")]),
@@ -964,9 +983,9 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("Step", f"{LAYER_MM * 1000:.0f} µm", "source"), F("Settle", f"{SETTLE_S:g} s", "source"),
           F("Stage", "X-VSR20A, 100 N", "source")])
     beat("The dose, with the hopper parked",
-         f"With the hopper at the left park, the vibrator runs for {DOSE_D40:g} seconds and is braked: its relay "
-         f"shorts the motor, which stops in nine hundredths of a second. The stage waits {CHOKE_D40:g} seconds more "
-         f"while the heap under the slit chokes it. ftctl checks the vibrator is off before the hopper moves.",
+         f"At the left park, the vibrator runs {DOSE_D40:g} seconds and is braked: its relay shorts the motor, "
+         f"which stops in nine hundredths of a second. The stage waits {CHOKE_D40:g} seconds more while the heap "
+         f"chokes the slit. ftctl checks the vibrator is off before the hopper moves.",
          closeup(6, "With the new one and a half", "Then the stroke", "The parked dose (v4's FT-1 close-up)"),
          [F("Pulse", f"{DOSE_D40:g} s", "model"), F("Brake", "0.09 s, not 0.46 s coasting", "model"),
           F("Choke", f"{CHOKE_D40:g} s", "model"), F("Check", "vibrator off before it leaves")])
@@ -1054,8 +1073,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("The machine", "waits; nothing to do"), F("A person", "looks for the cause")])
     beat("What a person watches",
          "A person watches the frames for streaks, bumps and bare patches; the oxygen trend; the window ring's "
-         "temperature, where a sooting cover slide shows first; and the argon cylinders' gauges, by eye. Whether "
-         "someone must stay with a running build, and for how long it may run alone, isn't written.",
+         "temperature, where a sooting cover slide shows first; and the argon gauges, by eye. Whether someone must "
+         "stay with a running build isn't written.",
          lst("Watched by a person, every few layers",
              [("Camera frames: streaks, bumps, bare patches", "", ""),
               ("O₂ trend, both sensors", "", ""),
@@ -1066,13 +1085,14 @@ def build_beats(day_h: float, fp_clip: Path | None):
          [F("Attendance", "not written", "gap"), F("Running alone", "not written", "gap")],
          gap="Not written: whether a build may run unattended, or overnight")
     beat("Argon while it builds",
-         f"While it recoats and scans, argon crosses the plate at {BUILD_LPM:g} liters a minute and carries the fume "
-         f"to the filter. In dwells it drops to {IDLE_LPM:g}. This build uses about {argon_m3:.1f} cubic meters, so "
-         f"one cylinder covers it; a cylinder change mid-build would be a hold that ftctl can't resume yet.",
+         f"During recoat and scan, argon crosses the plate at {BUILD_LPM:g} liters a minute and carries the fume to "
+         f"the filter; in dwells it drops to {IDLE_LPM:g}. This build uses about {argon_m3:.1f} cubic meters, so one "
+         f"cylinder covers it. A cylinder change mid-build would be a hold that ftctl can't resume yet.",
          rimg("desktop-lpbf/fast-track/img/cad-ft-1-bed-d40.png", caption="The nozzle and the collector across the "
               "Ø40 bed (CAD)"),
          [F("Cross-flow", f"{BUILD_LPM:g} L/min", BUILD_LPM_T), F("In dwells", f"{IDLE_LPM:g} L/min", IDLE_LPM_T),
-          F("This build", f"{argon_m3:.1f} m³", "model"), F("Filter", "HEPA, a fire hazard", "source")])
+          F("This build", f"{argon_m3:.1f} m³", "model"), F("Size-300 cylinder", "2–4 such builds", "source"),
+          F("Filter", "HEPA, a fire hazard", "source")])
     beat("The data each layer leaves",
          "Every layer leaves a record on one time base: ftctl's log, the scan card's own trace of the laser and the "
          "mirrors every 10 microseconds, the two camera frames, and the digitizer's photodiode and acoustic "
@@ -1309,23 +1329,27 @@ def build_beats(day_h: float, fp_clip: Path | None):
               ["Guard door open", "8.2 s"]], ["model"] * 7),
          [F("Arm", "UR12e, 2F-85, D405, MiR250", "source"), F("Machine", "PR 266's, not FT-1", "source"),
           F("Times", "fixed speeds", "estimate")], min_s=8)
-    access = TMP / "robot_access_hopper_refill_lance_door21.png"
+    access = ASSETS / "robot-reach-lance.png"
     beat("Could an arm reach FT-1's hopper?",
-         "PR 474's study put an arm against FT-1 as drawn. With the lid at 21 degrees, a powder bottle can't get "
-         "through, but a 260 mm fill lance reaches the hopper with 4 mm to spare. Its own note: FT-1 has no robot "
-         "features yet, so a larger door would change all of this.",
-         rimg(str(access), caption="UR10e with a fill lance at FT-1's hopper (PR 474, MuJoCo)") if access.exists() else
+         "PR 474's study put an arm against FT-1 as drawn, at the three-bar plate's hopper. With the lid at 21 "
+         "degrees, a powder bottle collides, but a 260 mm fill lance reaches the hopper with 4 mm to spare, and gets "
+         "back out only with the arm bolted to the bench. Its note: FT-1 has no robot features yet, so a larger door "
+         "would change all of this.",
+         img("robot-reach-lance.png", caption="PR 474, MuJoCo: a UR10e on a MiR250, 260 mm lance at the T3 hopper, "
+             "lid at 21°")
+         if access.exists() else
          lst("PR 474's reach test", [("Bottle through the 21° lid", "no", "model"),
                                      ("260 mm lance, arm on the bench", "+4.0 mm", "model")]),
-         [F("Bottle, lid at 21°", "collides", "model"), F("Fill lance", "+4.0 mm; +9.1 mm out", "model"),
+         [F("Hopper tested", "the T3's, 30 × 57 mm", "source"), F("Bottle, lid at 21°", "collides", "model"),
+          F("Fill lance", "+4.0 mm; +9.1 mm out", "model"), F("Way out", "only with the arm on the bench", "model"),
           F("Status", "PR 474, not merged", "source")],
          gap="Not in FT-1's design: any robot step; PR 474's study is not merged")
     beat("The feed, in MuJoCo: motors only",
-         "The same study timed the feed in MuJoCo. It's motors only: the recoater, the piston and, in a variant, a "
-         "dose piston. The 40 mm bed's hopper recoats in about three and a half seconds. The dose-chamber variant "
-         "shown here was not adopted: FT-1 keeps the vibrated hopper.",
-         ({"type": "clip", "path": str(fp_clip), "t0": 0.0, "t1": 14.0, "caption": "PR 474's dose-chamber variant on "
-           "the T3 (not adopted)"} if fp_clip else
+         "The same study timed the feed in MuJoCo, motors only: about three and a half seconds a recoat on the 40 mm "
+         "bed. The clip shows a dose-chamber variant on the T3 that was not adopted; FT-1 keeps the vibrated "
+         "hopper.",
+         ({"type": "clip", "path": str(fp_clip), "t0": 0.0, "t1": round(clip_len(fp_clip) - 0.05, 2),
+           "caption": "PR 474's dose-chamber variant on the T3, played twice (not adopted)"} if fp_clip else
           lst("PR 474's sequence", [("Ø40, hopper: recoat a layer", "3.42 s", "model")])),
          [F("Ø40 hopper: recoat", "3.42 s", "model"), F("T3 hopper: recoat", "5.68 s", "model"),
           F("Dose chamber", "not adopted", "source"), F("Who", "motors; no person, no robot")])
@@ -1385,7 +1409,7 @@ def main():
         SIM = json.load(open(SIM_JSON))
     fp_clip = None
     try:
-        fp_clip = media_474()
+        fp_clip = media_474(heavy_slot)
     except (subprocess.CalledProcessError, FileNotFoundError) as e:
         print(f"PR 474's media not made: {e}", file=sys.stderr)
     day_h = 0.0
