@@ -8,119 +8,135 @@ what each answer changes. The routes, their sizing and their cost are in [`out/r
 
 ## What is known about CB 154's power
 
-From the LPBF's summary of sheet E1.0 (2026-05-29) of Facilities work order **R4939**, "Add new containment lab"
-(`desktop-lpbf/fast-track/day0/cb154-facility.md` on PR 294's branch; the drawing itself is in a private lab repo):
+Two sources, neither of them Facilities:
+- **The drawing:** sheet E1.0 (2026-05-29) of Facilities work order **R4939**, "Add new containment lab", as the LPBF
+  summarized it (`desktop-lpbf/fast-track/day0/cb154-facility.md` on PR 294's branch; the drawing itself is in a
+  private lab repo).
+- **The room as built:** seven short videos the PI filmed on 2026-12-16, read frame by frame in byu-vcl PR 441
+  ([`docs/lab-tour/electrical/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/README.md),
+  public, with the frames). Where the two differ, the videos win.
 
-| Equipment | Supply | Circuit on sheet E1.0 |
+| Equipment | Sheet E1.0 | As built (videos, 2026-12-16) |
 |---|---|---|
-| Atomizer (Amazemet rePowder, induction) | 400 V three-phase, 32 A; IEC 60309 32 A 3P+N+PE receptacle | 480 V panel → 40 A breaker → 60 A disconnect → **30 kVA transformer, 480 V to 400Y/231 V** (above the door) → 60 A disconnect **fused at 40 A** |
-| Atomizer's heat exchanger | 230 V single-phase, 10 A; Type F receptacle | **1PA-3,5**, a two-pole circuit; breaker size not on the sheet |
-| Planned 120 V metal printer | 120 V, NEMA 5-20 | 1PA-12 (its maker asked for a 35 A dedicated circuit) |
-| Particle sizer, tensile tester, glovebox, explosion-proof vacuum, dehumidifier | 120 V, NEMA 5-20 in NEMA 12 dust-proof housings | 1PA-14, -10, -16, -4, -18 |
-| Counter | 120 V GFCI | 1PA-20 |
+| Atomizer's transformer | **30 kVA**, 480 V to 400Y/231 V, above the door | **45 kVA**: nameplate Federal Pacific T48LH40-45, 480 V delta to 400Y/231 V, 4.30 % impedance, 455 lb, taps 433–504 V. On the floor by the sealed door 154-1 |
+| Its feeder | a 480 V panel "1LA", 40 A three-pole breaker, 60 A disconnect | disconnect Square D VHU362 (60 A, 600 V, not fused), hand-labeled **"1LH-2,4,6 Feeds X-former"**: panel 1LH. The panel and breaker aren't shown |
+| Its secondary | 60 A disconnect fused at 40 A | Square D VH362 (60 A, 600 V), "from x former to equipment", three Bussmann FRS-R-40 (40 A, Class RK5). Both disconnects hang on the enclosure's face by door 154-2 |
+| Atomizer (Amazemet rePowder, induction): 400 V three-phase, 32 A | IEC 60309 32 A 3P+N+PE receptacle | a red IEC 60309 receptacle (the 380–415 V color) on the enclosure wall, fed from the VH362. Its rating isn't legible |
+| Atomizer's heat exchanger: 230 V single-phase, 10 A | **1PA-3,5**, a two-pole circuit to a Type F receptacle | **no Type F receptacle.** The heat exchanger plugs into the atomizer's own outlet (32 A plug); the box beside it has a blank cover, "not being used" |
+| 120 V receptacles | NEMA 5-20 on 1PA-4, -10, -12, -14, -16, -18; GFCI on 1PA-20 | as drawn, as far as the videos show; circuit numbers aren't marked |
+| (not on E1.0) | | **a Hubbell 30 A twist-lock under a plate engraved "120/208V 3Ø 5W"** in the sink backsplash. Its panel and circuit aren't shown |
 
-Not on the sheet, and so not known: panel 1PA's voltage (most likely 208Y/120 V), its rating and load; the breaker on
-1PA-3,5; the 480 V panel's name, rating and load; whether the transformer bought was the 30 kVA drawn or the 45 kVA
-the atomizer's maker recommended for a later plasma upgrade (400 V, 63 A, 24.5 kW).
+Not known from either source: panel 1PA's voltage (most likely 208Y/120 V), rating, load and spare spaces; the breaker
+on 1PA-3,5 and whether it runs to the blank box; panel 1LH's rating, load and spare capacity; the size of the conductors
+on both sides of the transformer; and what the twist-lock is for.
 
-Two claims already rest on these unknowns:
+Three things follow:
 - **PR 294 (the aluminum LPBF) asks for 1PA-3,5** for its 400 W laser (a 208/240 V 15 A two-pole circuit; LPBF day-0
-  README §3). So the DED can't count on it, and needs one of the routes below whatever the answers are.
-- **The atomizer's maker said twice that the heat exchanger plugs into the induction module**, so the Type F
-  receptacle on 1PA-3,5 may be unused (LPBF `cb154-facility.md`).
+  README §3). So the DED can't count on it.
+- **The transformer is already 45 kVA**, so running the DED and the atomizer together needs no new transformer: only
+  larger fuses and a larger primary breaker, if the conductors allow, and a small panel to split the secondary (route
+  (c'') below).
+- **A 120/208 V three-phase 30 A receptacle already exists.** If its circuit is free, a JPT- or IPG-class 1 kW laser
+  fits it with every load at its maximum (route (b'')).
 
 ## What CuDED-1 needs
 
 From [`../design/out/power-budget.md`](../design/out/power-budget.md):
 
-- **The laser:** a 1 kW water-cooled fiber laser draws 2.5–3.0 kW from the wall at most, by the makers' sheets (JPT
-  3.0 kW; IPG about 2.5 kW, an estimate). A 1.5 kW laser, which costs about the same (decision 3), draws 4.0–5.4 kW.
+- **The laser:** a 1 kW water-cooled fiber laser draws 2.5–4.0 kW from the wall at most, by the makers' documents: JPT
+  3.0 kW, IPG about 2.5 kW (an estimate), and the BOM's Raycus RFL-C1000 **4.0 kW** (its user guide, Table 5). A
+  1.5 kW laser, which costs about the same (decision 3), draws 4.0–5.5 kW.
 - **Everything else:** 3.0 kW at most (a 1.5 kW plate heater, motion, two powder feeders, controls, the cooling pump and
-  a HEPA extractor), about 1.3 kW while depositing.
+  a HEPA extractor), about 1.3 kW while depositing. The two powder feeders are 120 V devices.
+- **In all:** about 6.4 kVA at most with a JPT-class laser (30.6 A at 208 V single-phase), 7.4 kVA with the Raycus.
 - **A continuous load.** A build day runs four hours or more, so every circuit is loaded to 80 % of its breaker
   (NEC 210.19(A) and 210.20(A)).
-- **Voltage:** 200–240 V single-phase for the laser. A Raycus laser asks for 230 V ±10 %, so 208 V sits at the bottom of
-  its range: on a 208 V circuit it needs a small buck-boost transformer (BOM line C08). The atomizer transformer's
-  231 V line-to-neutral suits every maker.
+- **Voltage:** 200–240 V single-phase for the laser. The Raycus RFL-C1000 and JPT ask for 220 V ±10 % (198–242 V), IPG
+  for 200–240 V. 208 V is inside all three at its nominal value, but ANSI C84.1 allows as little as 187 V at the
+  equipment on a 208Y/120 V system, so a 208 V route may need the 208 to 230 V buck-boost (BOM line C08). The
+  transformer's 231 V line-to-neutral suits every maker.
 
-**What fits where** (strict means every load at its maximum; the rows are recomputed in
-[`../design/out/power-budget.md`](../design/out/power-budget.md) §2 from the facts on sheet E1.0, including the
-transformer secondary's 40 A fuses):
+**What fits where** (strict means every load at its maximum; written by [`routes.py`](routes.py) from
+[`../design/power_budget.py`](../design/power_budget.py), so it follows the facts above):
 
-| Route | What Facilities would do | 1 kW laser? | Largest laser |
-|---|---|---|---|
-| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; it is PR 294's | no | 300 W, heater managed |
-| **(b') a new 208 V 40 A two-pole circuit** | a 2-pole 40 A breaker in 1PA (or another 208 V panel), #8 copper in conduit to a lockable disconnect at the machine | **yes, with every load at its maximum** | about 1 kW strict, 1.35 kW heater managed |
-| **(c') 400Y/231 V from the atomizer's 30 kVA transformer, the atomizer and the DED interlocked never to run together** | one of three: (1) one receptacle, two plugs; (2) a double-throw switch and a second receptacle; (3) a small 480Y/277 V-rated panel with key-interlocked breakers | **yes** | about 2.3 kW with the existing 40 A fuses |
-| **(c'') a 45 kVA transformer and a panel on its secondary, both machines running** | a new transformer, a 70 A primary breaker and larger feeders, then a panel as in (c') | **yes** | about 2.4 kW |
+<!-- fits-table:start -->
+| Route | What Facilities would do | JPT-class 1 kW | BOM's Raycus 1 kW | Raycus 1.5 kW (the highest draw) | Largest laser, strict (JPT-class / Raycus-class) |
+|---|---|---|---|---|---|
+| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; PR 294 has asked for it | no | no | no | none / none (300 W with the heater managed) |
+| (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's spot with an L21-30R | yes | no | no | 1,200 W / 900 W |
+| (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | yes | heater managed | no | 1,050 W / 800 W |
+| (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | As (b') with a 60 A breaker and #6 copper | yes | yes | yes | 2,100 W / 1,600 W |
+| (c'1) One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle | Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed | yes | yes | yes | 2,300 W / 1,750 W |
+| (c'2) A double-throw safety switch after the VH362, and a second receptacle | A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, and an IEC 60309 receptacle for the DED about 8 m away | yes | yes | yes | 2,300 W / 1,750 W |
+| (c'3) A panel on the secondary with key-interlocked breakers | A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine, a Kirk-key interlock on each, and a receptacle for the DED | yes | yes | yes | 2,300 W / 1,750 W |
+| (c'') Both at once on the 45 kVA: a panel on the secondary, 60 A fuses, a 60 A primary breaker | Breaker 1LH-2,4,6 raised from 40 to 60 A and the VH362's fuses from 40 to 60 A (with #6 conductors where the present ones are smaller); a 480Y/277 V-rated panel after the VH362 with a 40 A 3-pole breaker for the atomizer and a 30 A 3-pole breaker for the DED | yes | yes | no | 1,600 W / 1,200 W |
+| (c) the 45 kVA as found, both running | nothing | no | no | no | none (the 40 A fuses leave 6.4 A) |
+<!-- fits-table:end -->
 
 ## The questions (citing work order R4939)
 
 Each answer has a place in the model: the key in [`../design/power_budget.py`](../design/power_budget.py)'s
-`FACILITY` table to change, after which `python custom-ded/design/power_budget.py` reruns every scenario.
+`FACILITY` table to change, after which `python custom-ded/design/power_budget.py` and
+`python custom-ded/day0/routes.py` rerun every scenario and route.
 
-### A. Panel 1PA and circuit 1PA-3,5
-
-| # | Question | Why it matters | Model key |
-|---|---|---|---|
-| A1 | What is panel 1PA's system voltage (208Y/120 V three-phase, four-wire?), its bus and main rating, and what feeds it? | Every 208 V scenario assumes 208Y/120 V. A 240 V panel would let a Raycus laser skip the buck-boost | `panel_1pa_volts` |
-| A2 | Circuit 1PA-3,5: the breaker's rating and poles, the conductor size, whether the Type F receptacle was installed, and whether anything is plugged into it now. Its measured or calculated load? | The study's scenario (a) assumes 20 A. PR 294 has asked for this circuit for the LPBF's laser | `circuit_1pa35_amps` |
-| A3 | How many spare spaces does 1PA have (a two-pole breaker needs two adjacent ones), and what is its calculated load against its rating? | Route (b') needs a 2-pole 40 A breaker; with the LPBF's 15 A two-pole circuit and a 20 A chiller circuit also asked for, 1PA may run short | `panel_1pa_spare_spaces`, `panel_1pa_spare_amps` |
-| A4 | If 1PA can't take another 40 A two-pole load, which is the nearest 208Y/120 V panel that can? | Sets the length of the run, and so its cost | (cost in `routes.py`) |
-| A5 | The route and length from the panel to the DED's place in the containment enclosure. We estimate 15–30 m | The conductor size (voltage drop under 3 %) and the labor | `run_length_m` in `routes.py` |
-
-### B. The 480 V panel and the atomizer's transformer
+### A. Panel 1PA, circuit 1PA-3,5 and the twist-lock
 
 | # | Question | Why it matters | Model key |
 |---|---|---|---|
-| B1 | Which 480 V panel feeds the atomizer's 40 A breaker? Its rating, its calculated or measured load, and its spare spaces and capacity | Route (c'') needs the transformer's primary breaker raised from 40 A to 70 A (a 45 kVA transformer draws 54 A at 480 V; NEC 450.3(B) allows 125 %) | `panel_480_spare_amps` |
-| B2 | The transformer's nameplate: kVA, primary and secondary voltages, impedance, make and model. Sheet E1.0 draws **30 kVA**; the atomizer's maker recommended **45 kVA**. Which was installed? | If it is already 45 kVA, route (c'') is only a panel | `xfmr_kva` |
-| B3 | The secondary: the conductor size from the transformer to the 60 A fused disconnect, the fuse size (40 A on the sheet), where the neutral is bonded, and whether anything else is on the secondary | The 40 A fuses, not the transformer, set what the secondary can give: the atomizer's 32 A leaves only 6 A per phase for a continuous load. Raising them to 60 A, if the conductors allow, gives about 11 A | `xfmr_secondary_ocpd_amps` |
-| B4 | The atomizer's measured draw while melting, if anyone has logged it, and how long a run lasts | The study uses the nameplate 32 A (about 22 kVA) and treats a run as under three hours | `atomizer_amps`, `atomizer_continuous` |
+| A1 | What is panel 1PA's system voltage (208Y/120 V three-phase, four-wire?), its bus and main rating, and what feeds it? | Every 208 V route assumes 208Y/120 V | `panel_1pa_volts` |
+| A2 | Circuit 1PA-3,5: the breaker's rating and poles, the conductor size, and where it ends (the blank-covered box beside the atomizer's heat exchanger?). Is anything on it? | The study's route (a) assumes 20 A. PR 294 has asked for this circuit for the LPBF's laser | `circuit_1pa35_amps` |
+| A3 | How many spare spaces does 1PA have (a two-pole breaker needs two adjacent ones), and what is its calculated load against its rating? | Route (b') needs a 2-pole 40 A breaker; with the LPBF's 15 A two-pole circuit and possibly a 20 A chiller circuit also asked for, 1PA may run short | `panel_1pa_spare_spaces` |
+| A4 | If 1PA can't take another 40 A two-pole load, which is the nearest 208Y/120 V panel that can? | Sets the length of the run, and so its cost | `RUN_M` in `routes.py` |
+| A5 | The route and length from the panel to the DED's place in the containment enclosure. We estimate 15–40 m, 25 m expected | The conductor size (voltage drop under 3 %) and the labor | `RUN_M` in `routes.py` |
+| A6 | Could the new circuit carry a neutral as well (120/208 V: two hots, neutral and ground, on a NEMA 14-50R or hardwired)? And what voltage does 1PA hold under load (a reading at the panel)? | The DED's two powder feeders are 120 V devices (Powder Motion Labs X3W, 120 VAC 1 A each); a neutral saves a control transformer. ANSI C84.1 allows 187 V at the equipment on a 208 V system, below every laser's floor (198–207 V), so a reading decides whether the 208 to 230 V buck-boost (BOM C08) is needed | `UTIL_208_RANGE_A` in `routes.py` |
+| A7 | **The 30 A twist-lock in the sink backsplash ("120/208V 3Ø 5W"):** which panel and breaker feed it, is the circuit dedicated, what was it installed for, and is it free? Could the DED use it, extended in conduit to the DED's spot if needed? | If it is free, a JPT- or IPG-class 1 kW laser fits it today with every load at its maximum (route (b'')), at almost no cost. The Raycus RFL-C1000 doesn't (25.3 of 24 A on its worst line) | `twistlock_amps` |
 
-### C. A receptacle, switch or panel on the 400Y/231 V secondary (routes c' and c'')
+### B. Panel 1LH and the atomizer's transformer
+
+| # | Question | Why it matters | Model key |
+|---|---|---|---|
+| B1 | Panel 1LH (the label on the transformer's feeder disconnect; E1.0 says 1LA): its rating, its calculated or measured load, and its spare capacity. The size of breaker 1LH-2,4,6 (40 A on E1.0) and of the conductors from it to the VHU362 disconnect and on to the transformer. Could that breaker be raised to 60 A? | Route (c'') needs the primary breaker at 60 A (a 45 kVA transformer draws 54.1 A at 480 V; with secondary protection, NEC 450.3(B) allows up to 250 % on the primary). Today's 40 A breaker holds the secondary to about 48 A in all | `xfmr_primary_breaker_amps`, `panel_1lh_spare_amps` |
+| B2 | The transformer's tap setting, and the secondary's voltage at no load and with the atomizer running | The laser's input range; the nameplate shows taps from 433 to 504 V | `xfmr_secondary_volts` |
+| B3 | The secondary: the conductor size from the transformer to the VH362 and on to the atomizer's receptacle, where the neutral is bonded, whether anything else is on the secondary, and the listed rating of the atomizer's IEC 60309 receptacle ("32 A" devices are usually listed at 30 A in the US, and a single receptacle on an individual branch circuit must be rated at least the circuit's rating, NEC 210.21(B)(1)). Could the VH362's fuses go to 60 A? | The 40 A fuses, not the transformer, set what the secondary gives: with the atomizer running they leave 6.4 A for a continuous load. Routes (c'1) and (c'2) keep them; route (c'') needs 60 A | `xfmr_secondary_ocpd_amps` |
+| B4 | The atomizer's measured draw while melting, if anyone has logged it, and for how long it draws it | The study uses the nameplate 32 A (about 22 kVA) and treats it as non-continuous: a run takes about 6 h of a day in the campaign twin (`../compare/README.md` §3), but the induction module melts for only part of it. Under NEC 100, a load is continuous if its maximum current lasts 3 h or more. It changes only route (c'') | `atomizer_amps`, `atomizer_continuous` |
+
+### C. A receptacle, switch or panel on the 400Y/231 V secondary (routes c'1–c'3 and c'')
 
 | # | Question | Why it matters |
 |---|---|---|
-| C1 | May a second machine be fed from the transformer's secondary, and which "never both at once" arrangement do you prefer? (1) **one receptacle, two plugs**: the DED gets the same IEC 60309 32 A 3P+N+PE plug as the atomizer and uses the existing receptacle; (2) **a double-throw (transfer) safety switch** after the existing fused disconnect, feeding either the atomizer's receptacle or a second one; (3) **a 480Y/277 V-rated panelboard** with the atomizer's and the DED's breakers key-interlocked | (1) costs almost nothing but needs the DED within a cord's reach of the receptacle and a person swapping plugs; (2) and (3) leave both plugged in |
-| C2 | Where could a switch or panel go, given the transformer is above the door, with the working space NEC 110.26 requires in front of it? | The enclosure and room are small |
-| C3 | For a 231 V or 400 V receptacle for the DED: IEC 60309 (230 V blue or 400 V red), or hardwired? How will the 400Y/231 V system be identified apart from the building's 208Y/120 V (NEC 210.5(C)), and kept from being interchangeable with it (NEC 406.4(F))? | A 230 V laser can't be allowed to plug into the wrong system |
+| C1 | May a second machine be fed from the transformer's secondary, and which arrangement do you prefer? **Never both at once:** (1) **one receptacle, two plugs**: the DED gets the same IEC 60309 plug as the atomizer and uses the existing receptacle; (2) **a double-throw (transfer) safety switch** after the VH362, feeding either the atomizer's receptacle or a second one; (3) **a 480Y/277 V-rated panelboard** with the atomizer's and the DED's breakers key-interlocked. **Both at once:** (4) a panelboard on the secondary with a breaker for each machine, the VH362's fuses raised to 60 A and the primary breaker to 60 A | (1) costs almost nothing but needs the DED within a cord's reach of the receptacle and a person swapping plugs; (2) and (3) leave both plugged in; (4) lets both run |
+| C2 | Where could a switch or panel go? Both disconnects are on the enclosure's face by door 154-2 and the transformer is on the floor by door 154-1; what working space (NEC 110.26) is there? | The enclosure and room are small |
+| C3 | For the DED's receptacle on the secondary: IEC 60309 (380–415 V, red), or hardwired? How will the 400Y/231 V system be identified apart from the building's 208Y/120 V (NEC 210.5(C)), and kept from being interchangeable with it (NEC 406.4(F))? | A 230 V laser can't be allowed to plug into the wrong system |
 | C4 | Where are the lockout points (OSHA 1910.147), and will the interlock be labeled? | Both machines are serviced by students |
+| C5 | The atomizer's maker recommended 45 kVA for a later plasma upgrade (400 V, 63 A, 24.5 kW). Is that upgrade planned? | The plasma unit would use the whole transformer, so with it the DED could only run interlocked against the atomizer, or on a 208 V route |
 
-### D. A 45 kVA transformer (route c'')
-
-| # | Question | Why it matters |
-|---|---|---|
-| D1 | Is a 45 kVA transformer planned for the atomizer's plasma upgrade? The plasma unit draws 63 A at 400 V, about 44 kVA, so even on 45 kVA the DED and the plasma atomizer could not run together | Decides whether (c'') is worth it, or (c') is the same thing sooner |
-| D2 | What would the swap take on the 480 V side: a 70 A primary breaker, primary conductors, a 65 A secondary (80 A protection), and the mounting above the door? | Cost |
-| D3 | The lead time for a 45 kVA, 480 V delta to 400Y/231 V unit. That secondary is not a standard US rating | Schedule |
-
-### E. The containment enclosure
+### D. The containment enclosure
 
 | # | Question | Why it matters |
 |---|---|---|
-| E1 | Is the containment enclosure an unclassified location, or a Class II (combustible dust) location under NEC 500 and 502? Its 120 V receptacles are in NEMA 12 housings | Sets what the DED's disconnect, receptacle and electrical cabinet must be |
-| E2 | Can the DED's circuit enter the enclosure where the receptacle circuits do? | The route |
+| D1 | Is the containment enclosure an unclassified location, or a Class II (combustible dust) location under NEC 500 and 502? Its 120 V receptacles are in NEMA 12 housings | Sets what the DED's disconnect, receptacle and electrical cabinet must be |
+| D2 | Can the DED's circuit enter the enclosure where the receptacle circuits do? | The route |
 
-### F. Cost, lead time and process
+### E. Cost, lead time and process
 
 | # | Question |
 |---|---|
-| F1 | For each route ((b'), each version of (c'), and (c'')): your cost estimate and lead time, including design, permit and inspection. Is it a revision to R4939 or a new work order? |
-| F2 | Who designs it (Facilities' engineer or a consultant), who installs it, and who inspects it? |
-| F3 | The account it is charged to, and any minimum charge for a work order |
+| E1 | For each route ((b''), (b'), each version of (c'), and (c'')): your cost estimate and lead time, including design, permit and inspection. Is it a revision to R4939 or a new work order? |
+| E2 | Who designs it (Facilities' engineer or a consultant), who installs it, and who inspects it? |
+| E3 | The account it is charged to, your labor rate, and any minimum charge for a work order |
 
-### G. The other Facilities items for the DED (asked in the same request)
+### F. The other Facilities items for the DED (asked in the same request)
 
 | # | Question | The DED's number |
 |---|---|---|
-| G1 | The clear width and height of CB 154's door or doors (door open to 90°, stops in place) and of the containment enclosure's strip-door opening | The welded frame is 850 mm deep (871 mm overall) and 1,992–2,142 mm tall ([`cb154-doors.md`](cb154-doors.md)) |
-| G2 | The floor's rated load where the DED would stand | About 625 kg on four feet (estimate, `../cad/`), 687 kg with the rack variant |
-| G3 | The LPBF's chilled-water questions (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers and both machines on the same branch | 2.0 L/min typical, 3.8 L/min design, 4.25 kW design heat, returning at about 23 °C ([`../design/cooling.md`](../design/cooling.md)) |
-| G4 | A duct from the DED's HEPA outlet to the building exhaust | Argon purge at up to 100 L/min, then 25 L/min while depositing, plus the extractor ([`../design/architecture.md`](../design/architecture.md) §6) |
-| G5 | Can CB 154's HVAC take the DED's heat? | About 1.5 kW into the room while depositing with a water-cooled laser, 2.9–3.3 kW with an air-cooled one (`../design/out/power-budget.md` §4) |
+| F1 | The clear width and height of CB 154's entrance door (door open to 90°, stops in place) and of the containment enclosure's strip-door opening | The welded frame is 850 mm deep (871 mm overall) and 1,600 mm tall without its hood; what is recorded is in [`cb154-doors.md`](cb154-doors.md) |
+| F2 | The floor's rated load where the DED would stand | About 625 kg on four feet (estimate, `../cad/`), 687 kg with the rack variant |
+| F3 | The LPBF's chilled-water questions (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers and both machines on the same branch | 2.0 L/min typical, 3.8 L/min design, 4.25 kW design heat, returning at about 23 °C ([`../design/cooling.md`](../design/cooling.md)) |
+| F4 | A duct from the DED's HEPA outlet to the building exhaust | Argon purge at up to 100 L/min, then 25 L/min while depositing, plus the extractor ([`../design/architecture.md`](../design/architecture.md) §6) |
+| F5 | Can CB 154's HVAC take the DED's heat? | About 1.5 kW into the room while depositing with a water-cooled laser, 2.9–3.3 kW with an air-cooled one (`../design/out/power-budget.md` §4) |
 
 ## What to measure on site before ordering
 
-The receptacle the atomizer uses (and its cord reach), the wall space by the transformer, the run from panel 1PA to
-the DED's spot, the doors (G1), and where the DED, its rack and the LPBF stand.
+Panel 1PA's directory and 1PA-3,5; which breaker feeds the twist-lock; the conductors at the two disconnects; the
+receptacle the atomizer uses (its rating and cord reach); the wall space by the disconnects; the run from panel 1PA to
+the DED's spot; the entrance door and the strip doors (F1); and where the DED, its rack and the LPBF stand.

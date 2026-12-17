@@ -1,0 +1,8 @@
+route,name,scenario,largest_laser_strict_w,largest_raycus_class_strict_w,fits_jpt_1kw,fits_raycus_1kw_strict,fits_raycus_1kw_managed,fits_1p5kw,cost_low_usd,cost_expected_usd,cost_high_usd,labor_h_expected,lead_wk_low,lead_wk_high,price_type
+b'',"The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free",b3ph,1200,900,True,False,False,False,399,1300,2499,4.7,0.5,3,estimate
+b',A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA,b40,1050,800,True,False,True,False,1559,4308,8491,15.7,2,8,estimate
+b'60,A new 208 V 60 A two-pole circuit (for a 1.5 kW laser),b60,2100,1600,True,True,True,True,1703,4600,9093,16.4,2,8,estimate
+c'1,"One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle",c40i,2300,1750,True,True,True,True,161,609,1180,2.5,0.5,2,estimate
+c'2,"A double-throw safety switch after the VH362, and a second receptacle",c40i,2300,1750,True,True,True,True,3389,6889,11114,11.7,3,10,estimate
+c'3,A panel on the secondary with key-interlocked breakers,c40i,2300,1750,True,True,True,True,9519,15537,22727,22.5,4,12,estimate
+c'',"Both at once on the 45 kVA: a panel on the secondary, 60 A fuses, a 60 A primary breaker",c60p60,1600,1200,True,True,True,False,9391,16049,24635,30.6,4,12,estimate

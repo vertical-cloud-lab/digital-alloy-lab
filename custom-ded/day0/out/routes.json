@@ -1,0 +1,1975 @@
+{
+ "read": "2026-12-17",
+ "rate": [
+  55.0,
+  100.0,
+  150.0
+ ],
+ "eng_rate": 135.68,
+ "markup": 0.15,
+ "contingency": 0.15,
+ "routes": [
+  {
+   "key": "b''",
+   "scen": "b3ph",
+   "name": "The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free",
+   "facility": "Confirm the circuit is free and dedicated, label it, and if needed extend it in EMT to the DED's spot with an L21-30R",
+   "design_h": [
+    0,
+    2
+   ],
+   "permit": [
+    0,
+    250
+   ],
+   "lead_wk": [
+    0.5,
+    3
+   ],
+   "ded": "an L21-30P plug and cord; the laser across two phases, the heater across another pair",
+   "limits": "if the circuit is free; not the Raycus RFL-C1000 (25.3 of 24 A on its worst line); JPT or IPG class 1 kW only",
+   "cost": {
+    "material": [
+     167.4278215223097,
+     351.2992125984252,
+     553.0708661417323
+    ],
+    "hours": [
+     2.812007874015748,
+     4.65748031496063,
+     6.7736220472440944
+    ],
+    "labor": [
+     154.66043307086613,
+     465.74803149606294,
+     1016.0433070866142
+    ],
+    "design": [
+     0.0,
+     135.68,
+     271.36
+    ],
+    "permit": [
+     0,
+     125.0,
+     250
+    ],
+    "total": [
+     399.2827919947506,
+     1299.9854448818894,
+     2499.450023622047
+    ],
+    "lines": [
+     {
+      "item": "rcpt_l2130",
+      "note": "NEMA L21-30R receptacle and box, if the twist-lock is extended",
+      "qty": 1,
+      "unit": "each",
+      "low": 60.0,
+      "high": 150.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 14.4,
+      "unit": "ft",
+      "low": 15.734908136482941,
+      "high": 26.850393700787404,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 72.2,
+      "unit": "ft",
+      "low": 28.1496062992126,
+      "high": 41.86351706036745,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 0.5,
+      "unit": "lot",
+      "low": 30.0,
+      "high": 100.0,
+      "src": "estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 0.5,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 2.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 14.4,
+      "per": "ft",
+      "h_low": 0.7217847769028872,
+      "h_high": 0.9383202099737533,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire10",
+      "qty": 72.2,
+      "per": "ft per conductor",
+      "h_low": 0.5774278215223098,
+      "h_high": 0.5774278215223098,
+      "src": "nedes23"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 0.5,
+      "per": "job",
+      "h_low": 0.5,
+      "h_high": 1.5,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 1200,
+    "managed": 1200,
+    "strict_raycus": 900,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": false,
+    "fits_15kw": false
+   }
+  },
+  {
+   "key": "b'",
+   "scen": "b40",
+   "name": "A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA",
+   "facility": "A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED",
+   "design_h": [
+    0,
+    8
+   ],
+   "permit": [
+    0,
+    250
+   ],
+   "lead_wk": [
+    2,
+    8
+   ],
+   "ded": "a 14-50P cord; a 208 to 230 V buck-boost (BOM C08) unless the panel holds its voltage (A6)",
+   "limits": "JPT or IPG class 1 kW with every load at its maximum; the Raycus RFL-C1000 only with the heater managed (31.1 of 32 A)",
+   "cost": {
+    "material": [
+     737.1030708661417,
+     1307.5908530183729,
+     2028.7512073490814
+    ],
+    "hours": [
+     9.239377952755905,
+     15.749971128608925,
+     24.768766404199475
+    ],
+    "labor": [
+     508.1657874015748,
+     1574.9971128608925,
+     3715.314960629921
+    ],
+    "design": [
+     0.0,
+     542.72,
+     1085.44
+    ],
+    "permit": [
+     0,
+     125.0,
+     250
+    ],
+    "total": [
+     1559.2094667322833,
+     4308.413582906824,
+     8491.391676443569
+    ],
+    "lines": [
+     {
+      "item": "brk_2p40",
+      "note": "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 to Square D QOB240H",
+      "qty": 1,
+      "unit": "each",
+      "low": 30.34,
+      "high": 274.65,
+      "src": "br240 qob240 qob240h"
+     },
+     {
+      "item": "thhn8",
+      "note": "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)",
+      "qty": 270.7,
+      "unit": "ft",
+      "low": 165.10826771653544,
+      "high": 230.0688976377953,
+      "src": "nedes23 thhn8"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 35.18700787401575,
+      "high": 52.32939632545932,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 98.34317585301838,
+      "high": 167.81496062992127,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1,
+      "unit": "lot",
+      "low": 60.0,
+      "high": 200.0,
+      "src": "estimate"
+     },
+     {
+      "item": "disc_2p60",
+      "note": "60 A 2-pole non-fused safety switch, lockable",
+      "qty": 1,
+      "unit": "each",
+      "low": 353.0,
+      "high": 483.76,
+      "src": "du222rb dg222ugb"
+     },
+     {
+      "item": "rcpt_50",
+      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "qty": 1,
+      "unit": "each",
+      "low": 64.58,
+      "high": 150.0,
+      "src": "hbl9367 estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1,
+      "per": "job",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 90.2,
+      "per": "ft",
+      "h_low": 4.511154855643045,
+      "h_high": 5.864501312335959,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire8",
+      "qty": 270.7,
+      "per": "ft per conductor",
+      "h_low": 2.436023622047244,
+      "h_high": 2.706692913385827,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "wire10",
+      "qty": 90.2,
+      "per": "ft per conductor",
+      "h_low": 0.7217847769028872,
+      "h_high": 0.7217847769028872,
+      "src": "nedes23"
+     },
+     {
+      "item": "brk2p",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.288,
+      "h_high": 0.4,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "disc",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.85,
+      "h_high": 1.5,
+      "src": "nedes23 estimate"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 3.0,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 1050,
+    "managed": 1350,
+    "strict_raycus": 800,
+    "fits_1kw": true,
+    "fits_raycus": false,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   }
+  },
+  {
+   "key": "b'60",
+   "scen": "b60",
+   "name": "A new 208 V 60 A two-pole circuit (for a 1.5 kW laser)",
+   "facility": "As (b') with a 60 A breaker and #6 copper",
+   "design_h": [
+    0,
+    8
+   ],
+   "permit": [
+    0,
+    250
+   ],
+   "lead_wk": [
+    2,
+    8
+   ],
+   "ded": "a hardwired feed or a 60 A pin-and-sleeve plug; the buck-boost as for (b')",
+   "limits": "1.5 kW lasers; needs more of panel 1PA's capacity",
+   "cost": {
+    "material": [
+     830.0996850393701,
+     1469.077152230971,
+     2313.943727034121
+    ],
+    "hours": [
+     9.564181102362205,
+     16.426644356955382,
+     26.06797900262467
+    ],
+    "labor": [
+     526.0299606299213,
+     1642.6644356955383,
+     3910.1968503937005
+    ],
+    "design": [
+     0.0,
+     542.72,
+     1085.44
+    ],
+    "permit": [
+     0,
+     125.0,
+     250
+    ],
+    "total": [
+     1702.7412881889761,
+     4599.796634875328,
+     9092.672956955379
+    ],
+    "lines": [
+     {
+      "item": "brk_2p60",
+      "note": "2-pole 60 A breaker (NEDES's material $185; range estimate)",
+      "qty": 1,
+      "unit": "each",
+      "low": 60.0,
+      "high": 300.0,
+      "src": "nedes23 estimate"
+     },
+     {
+      "item": "thhn6",
+      "note": "#6 THHN copper (estimate: about 1.6x #8)",
+      "qty": 270.7,
+      "unit": "ft",
+      "low": 270.6692913385827,
+      "high": 392.4704724409449,
+      "src": "estimate"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 35.18700787401575,
+      "high": 52.32939632545932,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 90.2,
+      "unit": "ft",
+      "low": 98.34317585301838,
+      "high": 167.81496062992127,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1,
+      "unit": "lot",
+      "low": 60.0,
+      "high": 200.0,
+      "src": "estimate"
+     },
+     {
+      "item": "disc_2p60",
+      "note": "60 A 2-pole non-fused safety switch, lockable",
+      "qty": 1,
+      "unit": "each",
+      "low": 353.0,
+      "high": 483.76,
+      "src": "du222rb dg222ugb"
+     },
+     {
+      "item": "rcpt_50",
+      "note": "NEMA 14-50R or 6-50R and its box (box estimate)",
+      "qty": 1,
+      "unit": "each",
+      "low": 64.58,
+      "high": 150.0,
+      "src": "hbl9367 estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1,
+      "per": "job",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 90.2,
+      "per": "ft",
+      "h_low": 4.511154855643045,
+      "h_high": 5.864501312335959,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire6",
+      "qty": 270.7,
+      "per": "ft per conductor",
+      "h_low": 2.9773622047244093,
+      "h_high": 3.518700787401575,
+      "src": "estimate"
+     },
+     {
+      "item": "wire10",
+      "qty": 90.2,
+      "per": "ft per conductor",
+      "h_low": 0.7217847769028872,
+      "h_high": 0.7217847769028872,
+      "src": "nedes23"
+     },
+     {
+      "item": "brk2p",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.288,
+      "h_high": 0.4,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "disc",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.85,
+      "h_high": 1.5,
+      "src": "nedes23 estimate"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 3.0,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 2100,
+    "managed": 2400,
+    "strict_raycus": 1600,
+    "fits_1kw": true,
+    "fits_raycus": true,
+    "fits_raycus_managed": true,
+    "fits_15kw": true
+   }
+  },
+  {
+   "key": "c'1",
+   "scen": "c40i",
+   "name": "One receptacle, two plugs: the DED shares the atomizer's IEC 60309 receptacle",
+   "facility": "Confirm the receptacle's rating and that it may serve either machine; label it; nothing installed",
+   "design_h": [
+    0,
+    2
+   ],
+   "permit": [
+    0,
+    0
+   ],
+   "lead_wk": [
+    0.5,
+    2
+   ],
+   "ded": "an IEC 60309 32 A 3P+N+PE (380-415 V) plug and a five-wire cord; a 231 to 120 V control transformer for the feeders",
+   "limits": "never both at once; the DED within a cord's reach of the receptacle; a person swaps the plugs",
+   "cost": {
+    "material": [
+     50.0,
+     125.0,
+     200.0
+    ],
+    "hours": [
+     1.5,
+     2.5,
+     3.5
+    ],
+    "labor": [
+     82.5,
+     250.0,
+     525.0
+    ],
+    "design": [
+     0.0,
+     135.68,
+     271.36
+    ],
+    "permit": [
+     0,
+     0.0,
+     0
+    ],
+    "total": [
+     161.0,
+     608.8445,
+     1180.314
+    ],
+    "lines": [
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 0.5,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 2.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 0.5,
+      "per": "job",
+      "h_low": 0.5,
+      "h_high": 1.5,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 2300,
+    "managed": 2300,
+    "strict_raycus": 1750,
+    "fits_1kw": true,
+    "fits_raycus": true,
+    "fits_raycus_managed": true,
+    "fits_15kw": true
+   }
+  },
+  {
+   "key": "c'2",
+   "scen": "c40i",
+   "name": "A double-throw safety switch after the VH362, and a second receptacle",
+   "facility": "A 60 A 600 V three-pole double-throw switch fed from the VH362, the atomizer's feed re-terminated, and an IEC 60309 receptacle for the DED about 8 m away",
+   "design_h": [
+    4,
+    15
+   ],
+   "permit": [
+    0,
+    250
+   ],
+   "lead_wk": [
+    3,
+    10
+   ],
+   "ded": "the same plug and cord as (c'1)",
+   "limits": "never both at once; both stay plugged in",
+   "cost": {
+    "material": [
+     1746.234908136483,
+     2958.7323884514435,
+     4213.093385826772
+    ],
+    "hours": [
+     7.196194225721785,
+     11.738188976377954,
+     16.893700787401574
+    ],
+    "labor": [
+     395.79068241469815,
+     1173.8188976377953,
+     2534.055118110236
+    ],
+    "design": [
+     542.72,
+     1288.96,
+     2035.2
+    ],
+    "permit": [
+     0,
+     125.0,
+     250
+    ],
+    "total": [
+     3388.682950787401,
+     6888.869316010498,
+     11113.959388582676
+    ],
+    "lines": [
+     {
+      "item": "dt_switch",
+      "note": "60 A 600 V 3-pole double-throw non-fused switch: Square D DTU362 $1,254 list to Eaton DT362UGK $2,540",
+      "qty": 1,
+      "unit": "each",
+      "low": 1254.0,
+      "high": 2540.46,
+      "src": "dtu362 dt362ugk"
+     },
+     {
+      "item": "dt_neutral",
+      "note": "a solid neutral kit for it (Square D SN0310 to Eaton DT100NK)",
+      "qty": 1,
+      "unit": "each",
+      "low": 114.0,
+      "high": 314.72,
+      "src": "sn0310"
+     },
+     {
+      "item": "iec_rcpt",
+      "note": "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)",
+      "qty": 1,
+      "unit": "each",
+      "low": 137.5,
+      "high": 485.0,
+      "src": "me532r6w cd532r6w"
+     },
+     {
+      "item": "iec_box",
+      "note": "a back box for it (Hubbell BB301W about $99-217 in search summaries)",
+      "qty": 1,
+      "unit": "each",
+      "low": 60.0,
+      "high": 220.0,
+      "src": "cd532r6w estimate"
+     },
+     {
+      "item": "thhn8",
+      "note": "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)",
+      "qty": 115.5,
+      "unit": "ft",
+      "low": 70.44619422572178,
+      "high": 98.16272965879266,
+      "src": "nedes23 thhn8"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 28.9,
+      "unit": "ft",
+      "low": 11.25984251968504,
+      "high": 16.745406824146983,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 28.9,
+      "unit": "ft",
+      "low": 31.469816272965883,
+      "high": 53.70078740157481,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1,
+      "unit": "lot",
+      "low": 60.0,
+      "high": 200.0,
+      "src": "estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1,
+      "per": "job",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "dt_switch",
+      "qty": 1,
+      "per": "each",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 28.9,
+      "per": "ft",
+      "h_low": 1.4435695538057745,
+      "h_high": 1.8766404199475066,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire8",
+      "qty": 115.5,
+      "per": "ft per conductor",
+      "h_low": 1.0393700787401574,
+      "h_high": 1.1548556430446195,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "wire10",
+      "qty": 28.9,
+      "per": "ft per conductor",
+      "h_low": 0.2309711286089239,
+      "h_high": 0.2309711286089239,
+      "src": "nedes23"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 3.0,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 2300,
+    "managed": 2300,
+    "strict_raycus": 1750,
+    "fits_1kw": true,
+    "fits_raycus": true,
+    "fits_raycus_managed": true,
+    "fits_15kw": true
+   }
+  },
+  {
+   "key": "c'3",
+   "scen": "c40i",
+   "name": "A panel on the secondary with key-interlocked breakers",
+   "facility": "A 480Y/277 V-rated panel fed from the VH362, a 3-pole breaker for each machine, a Kirk-key interlock on each, and a receptacle for the DED",
+   "design_h": [
+    8,
+    30
+   ],
+   "permit": [
+    0,
+    500
+   ],
+   "lead_wk": [
+    4,
+    12
+   ],
+   "ded": "the same plug and cord as (c'1), or hardwired",
+   "limits": "never both at once; room for later loads on the secondary",
+   "cost": {
+    "material": [
+     5562.944908136483,
+     7330.517388451444,
+     9139.953385826771
+    ],
+    "hours": [
+     14.454194225721784,
+     22.524688976377956,
+     31.208700787401575
+    ],
+    "labor": [
+     794.9806824146981,
+     2252.4688976377956,
+     4681.305118110236
+    ],
+    "design": [
+     1085.44,
+     2577.92,
+     4070.4
+    ],
+    "permit": [
+     0,
+     250.0,
+     500
+    ],
+    "total": [
+     9519.478425787402,
+     15537.0564785105,
+     22727.049238582673
+    ],
+    "lines": [
+     {
+      "item": "nf_panel",
+      "note": "480Y/277 V-rated panel: NF418L1 (aluminum) or NF418L1C (copper) interior, MH32 box, NC32S front",
+      "qty": 1,
+      "unit": "each",
+      "low": 2086.0,
+      "high": 2747.0,
+      "src": "nf418 nf418l1"
+     },
+     {
+      "item": "brk_3p480",
+      "note": "3-pole 480Y/277 V bolt-on breaker for the NF panel (Square D EDB), 30-60 A",
+      "qty": 2,
+      "unit": "each",
+      "low": 1338.0,
+      "high": 1617.48,
+      "src": "edb3 edb34040"
+     },
+     {
+      "item": "kirk_kit",
+      "note": "Kirk-key mounting kit for a breaker",
+      "qty": 2,
+      "unit": "each",
+      "low": 1150.12,
+      "high": 2001.78,
+      "src": "kirk"
+     },
+     {
+      "item": "kirk_lock",
+      "note": "Kirk lock and key (estimate; a search snippet showed $300)",
+      "qty": 2,
+      "unit": "each",
+      "low": 600.0,
+      "high": 1400.0,
+      "src": "estimate"
+     },
+     {
+      "item": "iec_rcpt",
+      "note": "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)",
+      "qty": 1,
+      "unit": "each",
+      "low": 137.5,
+      "high": 485.0,
+      "src": "me532r6w cd532r6w"
+     },
+     {
+      "item": "iec_box",
+      "note": "a back box for it (Hubbell BB301W about $99-217 in search summaries)",
+      "qty": 1,
+      "unit": "each",
+      "low": 60.0,
+      "high": 220.0,
+      "src": "cd532r6w estimate"
+     },
+     {
+      "item": "thhn8",
+      "note": "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)",
+      "qty": 127.5,
+      "unit": "ft",
+      "low": 77.76619422572179,
+      "high": 108.36272965879265,
+      "src": "nedes23 thhn8"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 28.9,
+      "unit": "ft",
+      "low": 11.25984251968504,
+      "high": 16.745406824146983,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 31.9,
+      "unit": "ft",
+      "low": 34.73981627296588,
+      "high": 59.280787401574806,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1,
+      "unit": "lot",
+      "low": 60.0,
+      "high": 200.0,
+      "src": "estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1,
+      "per": "job",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "panel",
+      "qty": 1,
+      "per": "each",
+      "h_low": 6.0,
+      "h_high": 12.0,
+      "src": "estimate"
+     },
+     {
+      "item": "brk3p",
+      "qty": 2,
+      "per": "each",
+      "h_low": 1.0,
+      "h_high": 2.0,
+      "src": "estimate"
+     },
+     {
+      "item": "kirk",
+      "qty": 2,
+      "per": "each",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 31.9,
+      "per": "ft",
+      "h_low": 1.5935695538057744,
+      "h_high": 2.0716404199475065,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire8",
+      "qty": 127.5,
+      "per": "ft per conductor",
+      "h_low": 1.1473700787401575,
+      "h_high": 1.2748556430446194,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "wire10",
+      "qty": 28.9,
+      "per": "ft per conductor",
+      "h_low": 0.2309711286089239,
+      "h_high": 0.2309711286089239,
+      "src": "nedes23"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1,
+      "per": "job",
+      "h_low": 1.0,
+      "h_high": 3.0,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 2300,
+    "managed": 2300,
+    "strict_raycus": 1750,
+    "fits_1kw": true,
+    "fits_raycus": true,
+    "fits_raycus_managed": true,
+    "fits_15kw": true
+   }
+  },
+  {
+   "key": "c''",
+   "scen": "c60p60",
+   "name": "Both at once on the 45 kVA: a panel on the secondary, 60 A fuses, a 60 A primary breaker",
+   "facility": "Breaker 1LH-2,4,6 raised from 40 to 60 A and the VH362's fuses from 40 to 60 A (with #6 conductors where the present ones are smaller); a 480Y/277 V-rated panel after the VH362 with a 40 A 3-pole breaker for the atomizer and a 30 A 3-pole breaker for the DED",
+   "design_h": [
+    12,
+    37
+   ],
+   "permit": [
+    0,
+    500
+   ],
+   "lead_wk": [
+    4,
+    12
+   ],
+   "ded": "the same plug and cord as (c'1), or hardwired",
+   "limits": "both at once: a JPT-class laser to 1,600 W, the Raycus RFL-C1000 at 1 kW; assumes the primary conductors must be re-pulled (the high case)",
+   "cost": {
+    "material": [
+     4755.689947506562,
+     6369.441089238845,
+     8169.593149606299
+    ],
+    "hours": [
+     19.437511811023622,
+     30.568468503937005,
+     43.3775748031496
+    ],
+    "labor": [
+     1069.0631496062992,
+     3056.8468503937006,
+     6506.63622047244
+    ],
+    "design": [
+     1628.16,
+     3324.1600000000003,
+     5020.16
+    ],
+    "permit": [
+     0,
+     250.0,
+     500
+    ],
+    "total": [
+     9391.20657762467,
+     16049.243718471127,
+     24635.102593897635
+    ],
+    "lines": [
+     {
+      "item": "brk_1lh60",
+      "note": "60 A 3-pole 480 V breaker for panel 1LH, whose make and frame are not known: Eaton GHB3060 $549.50 to FDB3060 $1,311 (Square D HDL36060 $1,088 list)",
+      "qty": 1,
+      "unit": "each",
+      "low": 549.5,
+      "high": 1310.79,
+      "src": "ghb3060 hdl36060 fdb3060"
+     },
+     {
+      "item": "fuse_60",
+      "note": "Bussmann FRS-R-60 (60 A, RK5) fuse",
+      "qty": 3,
+      "unit": "each",
+      "low": 114.0,
+      "high": 212.79000000000002,
+      "src": "frsr60"
+     },
+     {
+      "item": "nf_panel",
+      "note": "480Y/277 V-rated panel: NF418L1 (aluminum) or NF418L1C (copper) interior, MH32 box, NC32S front",
+      "qty": 1,
+      "unit": "each",
+      "low": 2086.0,
+      "high": 2747.0,
+      "src": "nf418 nf418l1"
+     },
+     {
+      "item": "brk_3p480",
+      "note": "3-pole 480Y/277 V bolt-on breaker for the NF panel (Square D EDB), 30-60 A",
+      "qty": 2,
+      "unit": "each",
+      "low": 1338.0,
+      "high": 1617.48,
+      "src": "edb3 edb34040"
+     },
+     {
+      "item": "iec_rcpt",
+      "note": "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)",
+      "qty": 1,
+      "unit": "each",
+      "low": 137.5,
+      "high": 485.0,
+      "src": "me532r6w cd532r6w"
+     },
+     {
+      "item": "iec_box",
+      "note": "a back box for it (Hubbell BB301W about $99-217 in search summaries)",
+      "qty": 1,
+      "unit": "each",
+      "low": 60.0,
+      "high": 220.0,
+      "src": "cd532r6w estimate"
+     },
+     {
+      "item": "thhn6",
+      "note": "#6 THHN copper (estimate: about 1.6x #8)",
+      "qty": 336.8,
+      "unit": "ft",
+      "low": 336.8031496062992,
+      "high": 488.36456692913384,
+      "src": "estimate"
+     },
+     {
+      "item": "thhn10",
+      "note": "#10 THHN copper (Elliott $0.39; NEDES $0.58)",
+      "qty": 137.1,
+      "unit": "ft",
+      "low": 53.48425196850394,
+      "high": 79.54068241469815,
+      "src": "thhn10 nedes23"
+     },
+     {
+      "item": "thhn8",
+      "note": "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)",
+      "qty": 115.5,
+      "unit": "ft",
+      "low": 70.44619422572178,
+      "high": 98.16272965879266,
+      "src": "nedes23 thhn8"
+     },
+     {
+      "item": "emt34",
+      "note": "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)",
+      "qty": 31.9,
+      "unit": "ft",
+      "low": 34.73981627296588,
+      "high": 59.280787401574806,
+      "src": "emt34 nedes23"
+     },
+     {
+      "item": "fittings",
+      "note": "boxes, connectors, straps, a pull box",
+      "qty": 1.5,
+      "unit": "lot",
+      "low": 90.0,
+      "high": 300.0,
+      "src": "estimate"
+     },
+     {
+      "item": "labels",
+      "note": "labels and an updated panel directory",
+      "qty": 1,
+      "unit": "lot",
+      "low": 50.0,
+      "high": 200.0,
+      "src": "estimate"
+     }
+    ],
+    "labor_lines": [
+     {
+      "item": "mobilize",
+      "qty": 1.5,
+      "per": "job",
+      "h_low": 3.0,
+      "h_high": 6.0,
+      "src": "estimate"
+     },
+     {
+      "item": "brk_1lh",
+      "qty": 1,
+      "per": "each",
+      "h_low": 2.0,
+      "h_high": 4.0,
+      "src": "estimate"
+     },
+     {
+      "item": "wire6",
+      "qty": 336.8,
+      "per": "ft per conductor",
+      "h_low": 3.704834645669291,
+      "h_high": 4.3784409448818895,
+      "src": "estimate"
+     },
+     {
+      "item": "wire10",
+      "qty": 137.1,
+      "per": "ft per conductor",
+      "h_low": 1.0971128608923884,
+      "h_high": 1.0971128608923884,
+      "src": "nedes23"
+     },
+     {
+      "item": "fuses",
+      "qty": 1,
+      "per": "set",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "panel",
+      "qty": 1,
+      "per": "each",
+      "h_low": 6.0,
+      "h_high": 12.0,
+      "src": "estimate"
+     },
+     {
+      "item": "brk3p",
+      "qty": 2,
+      "per": "each",
+      "h_low": 1.0,
+      "h_high": 2.0,
+      "src": "estimate"
+     },
+     {
+      "item": "emt34",
+      "qty": 31.9,
+      "per": "ft",
+      "h_low": 1.5935695538057744,
+      "h_high": 2.0716404199475065,
+      "src": "neca nedes23 ecm"
+     },
+     {
+      "item": "wire8",
+      "qty": 115.5,
+      "per": "ft per conductor",
+      "h_low": 1.0393700787401574,
+      "h_high": 1.1548556430446195,
+      "src": "nedes23b nedes23"
+     },
+     {
+      "item": "rcpt",
+      "qty": 1,
+      "per": "each",
+      "h_low": 0.5,
+      "h_high": 1.0,
+      "src": "estimate"
+     },
+     {
+      "item": "test",
+      "qty": 1.5,
+      "per": "job",
+      "h_low": 1.5,
+      "h_high": 4.5,
+      "src": "estimate"
+     }
+    ]
+   },
+   "cap": {
+    "strict": 1600,
+    "managed": 1600,
+    "strict_raycus": 1200,
+    "fits_1kw": true,
+    "fits_raycus": true,
+    "fits_raycus_managed": true,
+    "fits_15kw": false
+   }
+  }
+ ],
+ "sizing": [
+  {
+   "route": "b'",
+   "case": "1 kW, run 15 m (low)",
+   "load_a": 30.550986842105264,
+   "ocpd_a": 40,
+   "conductor": "#8 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 1.1247287516636648,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+  },
+  {
+   "route": "b'",
+   "case": "1 kW, run 25 m (expected)",
+   "load_a": 30.550986842105264,
+   "ocpd_a": 40,
+   "conductor": "#8 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 1.8745479194394412,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+  },
+  {
+   "route": "b'",
+   "case": "1 kW, run 40 m (high)",
+   "load_a": 30.550986842105264,
+   "ocpd_a": 40,
+   "conductor": "#8 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 2.9992766711031065,
+   "note": "1 kW JPT-class laser and every other load at its maximum: 30.6 A at 208 V; the breaker must be at least 125 % of it, 38.2 A"
+  },
+  {
+   "route": "b'60",
+   "case": "1.5 kW Raycus, run 25 m",
+   "load_a": 42.69673582995952,
+   "ocpd_a": 60,
+   "conductor": "#6 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 1.6533617009664379,
+   "note": "42.7 A x 1.25 = 53.4 A: a 1.5 kW laser needs a 60 A two-pole circuit (it does not fit b')"
+  },
+  {
+   "route": "c'1-c'3",
+   "case": "1 kW on the 400Y/231 V secondary",
+   "load_a": 13.67053998632946,
+   "ocpd_a": 40,
+   "conductor": "#8 Cu (3 phases, neutral, ground)",
+   "egc": "#10 Cu",
+   "vd_pct": 0.241689791261645,
+   "note": "worst phase 13.7 A (the laser's) against 32.0 A continuous on the existing 40 A fuses; conductors sized for the fuses, 8 m (estimate)"
+  },
+  {
+   "route": "c'1-c'3",
+   "case": "1.5 kW on the 400Y/231 V secondary",
+   "load_a": 24.60697197539303,
+   "ocpd_a": 40,
+   "conductor": "#8 Cu (as above)",
+   "egc": "#10 Cu",
+   "vd_pct": 0.43504162427096105,
+   "note": "worst phase 24.6 A against 32.0 A: a 1.5 kW laser fits too"
+  },
+  {
+   "route": "c''",
+   "case": "45 kVA primary at 60 A, 480 V",
+   "load_a": 54.12658773652742,
+   "ocpd_a": 60,
+   "conductor": "#4 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 0.5920890748031497,
+   "note": "full-load current 54.1 A; with secondary protection NEC 450.3(B) allows the primary breaker up to 250 % (135 A); 60 A suits the 60 A VHU362 disconnect. Breaker now 40 A; conductors must carry 60 A; run 30 m (estimate)"
+  },
+  {
+   "route": "c''",
+   "case": "45 kVA secondary fused at 60 A, 400Y/231 V",
+   "load_a": 64.9519052838329,
+   "ocpd_a": 60,
+   "conductor": "#4 Cu",
+   "egc": "#10 Cu",
+   "vd_pct": 0.1421013779527559,
+   "note": "full-load current 65.0 A; secondary protection up to 125 % (81 A); 60 A fuses (FRS-R-60) fit the 60 A VH362; conductors must carry 60 A; 5 m (estimate). The loads: atomizer 32 A plus the DED's worst phase"
+  }
+ ],
+ "voltage": [
+  {
+   "laser": "IPG YLR (1 kW)",
+   "supply": "208 V circuit (C84.1 Range A at the equipment)",
+   "v_min": 187.0,
+   "v_max": 218.0,
+   "laser_range": "200-240 V",
+   "verdict": "below the laser's floor if the 208 V circuit falls under 200 V",
+   "source": "IPG YLR-series data sheet: 200-240 VAC (power_budget.py IPG_YLR)"
+  },
+  {
+   "laser": "IPG YLR (1 kW)",
+   "supply": "208 V circuit with a 10 % boost (buck-boost, BOM C08)",
+   "v_min": 205.7,
+   "v_max": 239.8,
+   "laser_range": "200-240 V",
+   "verdict": "inside over the whole range",
+   "source": "IPG YLR-series data sheet: 200-240 VAC (power_budget.py IPG_YLR)"
+  },
+  {
+   "laser": "IPG YLR (1 kW)",
+   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
+   "v_min": 219.4,
+   "v_max": 242.6,
+   "laser_range": "200-240 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 240 V",
+   "source": "IPG YLR-series data sheet: 200-240 VAC (power_budget.py IPG_YLR)"
+  },
+  {
+   "laser": "JPT YDFLC (1 kW)",
+   "supply": "208 V circuit (C84.1 Range A at the equipment)",
+   "v_min": 187.0,
+   "v_max": 218.0,
+   "laser_range": "198-242 V",
+   "verdict": "below the laser's floor if the 208 V circuit falls under 198 V",
+   "source": "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"
+  },
+  {
+   "laser": "JPT YDFLC (1 kW)",
+   "supply": "208 V circuit with a 10 % boost (buck-boost, BOM C08)",
+   "v_min": 205.7,
+   "v_max": 239.8,
+   "laser_range": "198-242 V",
+   "verdict": "inside over the whole range",
+   "source": "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"
+  },
+  {
+   "laser": "JPT YDFLC (1 kW)",
+   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
+   "v_min": 219.4,
+   "v_max": 242.6,
+   "laser_range": "198-242 V",
+   "verdict": "above the laser's ceiling if the 231 V secondary rises over 242 V",
+   "source": "JPT: 220 VAC; +/-10 % assumed (power_budget.py)"
+  },
+  {
+   "laser": "Raycus RFL-C (1 kW)",
+   "supply": "208 V circuit (C84.1 Range A at the equipment)",
+   "v_min": 187.0,
+   "v_max": 218.0,
+   "laser_range": "207-253 V",
+   "verdict": "below the laser's floor if the 208 V circuit falls under 207 V",
+   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+  },
+  {
+   "laser": "Raycus RFL-C (1 kW)",
+   "supply": "208 V circuit with a 10 % boost (buck-boost, BOM C08)",
+   "v_min": 205.7,
+   "v_max": 239.8,
+   "laser_range": "207-253 V",
+   "verdict": "below the laser's floor if the 208 V circuit falls under 188 V",
+   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+  },
+  {
+   "laser": "Raycus RFL-C (1 kW)",
+   "supply": "231 V from the atomizer's transformer (480 V service +/-5 %, no load, nominal tap)",
+   "v_min": 219.4,
+   "v_max": 242.6,
+   "laser_range": "207-253 V",
+   "verdict": "inside over the whole range",
+   "source": "Raycus RFL-C user guide section 2.6: 230 VAC +/-10 % (power_budget.py)"
+  }
+ ],
+ "interlocks": [
+  {
+   "key": "c'1",
+   "name": "One receptacle, two plugs",
+   "how": "The DED gets the same IEC 60309 32 A 3P+N+PE (380-415 V, red, 6 h) plug as the atomizer and uses the existing receptacle. Only one machine can be plugged in.",
+   "lockout": "Unplug, and lock the plug (cord-and-plug equipment under the user's exclusive control, OSHA 1910.147(a)(2)(iii)(A))",
+   "facility": "Confirm the receptacle may serve either machine and that its rating suits the 40 A fuses; label it",
+   "limits": "The DED must stand within a cord's reach of the receptacle; a person swaps 32 A plugs, switched off first"
+  },
+  {
+   "key": "c'2",
+   "name": "A double-throw safety switch",
+   "how": "A 60 A, 600 V, three-pole, double-throw (manual transfer) switch after the existing fused disconnect, feeding either the atomizer's receptacle or a new one for the DED. It can't connect both.",
+   "lockout": "Padlock the switch in OFF, or in the other machine's position",
+   "facility": "Mount the switch, re-terminate the atomizer's feed, run conduit and a receptacle for the DED",
+   "limits": "Both stay plugged in; the switch needs NEC 110.26 working space near the transformer"
+  },
+  {
+   "key": "c'3",
+   "name": "A panel with key-interlocked breakers",
+   "how": "A small 480Y/277 V-rated panelboard on the secondary (a 120/240 V loadcenter can't take 400 V), with a three-pole breaker for the atomizer and one for the DED; a trapped-key interlock lets only one close",
+   "lockout": "Lock either breaker open; the key stays trapped in the closed one",
+   "facility": "A panel, breakers, two key interlocks, feeders to both machines, labels",
+   "limits": "The most work and the longest lead time; room for later loads on the secondary"
+  },
+  {
+   "key": "c'4",
+   "name": "Interlocked contactors (not recommended)",
+   "how": "Two contactors with a mechanical interlock, chosen by a selector switch, in a listed control panel",
+   "lockout": "Needs its own disconnect for lockout",
+   "facility": "A UL 508A control panel, designed and built",
+   "limits": "More parts and a control circuit to fail; no simpler than c'2"
+  }
+ ],
+ "sources": {
+  "nedes23": [
+   "https://nedesestimating.com/storage/2023/12/electricla_stimate_bild_bear.pdf",
+   "a commercial estimating service's sample (Dec 2023): 3/4 in. EMT 0.062 h/LF, #8 THHN 0.010 h/LF, #10 0.008 h/LF, a 2-pole breaker 0.400 h, a 2-pole 30 A disconnect 0.850 h, at $98.06/h; material #8 $0.61/LF, #10 $0.58/LF, EMT $1.86/LF, a 2-pole 60 A breaker $185.14; markups 15 % OH&P, 3 % insurance, 5 % contingency"
+  ],
+  "nedes23b": [
+   "https://nedesestimating.com/storage/2023/12/technical_college.pdf",
+   "the same service (Oct 2023): 3/4 in. EMT 0.056 h/LF, #8 0.009 h/LF, a 2-pole breaker in a panel 0.288 h, at $95.00/h"
+  ],
+  "neca": [
+   "https://championfiberglass.com/neca-labor-rates/",
+   "NECA Manual of Labor Units 2025-2026 as a vendor reproduces it: 3/4 in. EMT 5.0 h per 100 ft"
+  ],
+  "ecm": [
+   "https://www.ecmweb.com/",
+   "EC&M 'Essential Estimating Tips' (Dec 2023): labor factors of 5 % for occupied premises and 7 % lost time"
+  ],
+  "gsa": [
+   "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=Electrician",
+   "GSA CALC ceiling rates for 578 electrician labor categories: median $100.10/h, middle half $78.41-128.14/h"
+  ],
+  "weber": [
+   "https://apps.weber.edu/wsuimages/facilities/FY2027%20Labor%20Rates.pdf",
+   "Weber State University facilities, FY2027: trades and design services $50.75/h"
+  ],
+  "uvu": [
+   "https://www.uvu.edu/facilities/maintenance/docs/uvu-labor_rates.pdf",
+   "Utah Valley University facilities labor rates 2023-24: electrical $56/h (from a search snippet; the PDF now returns 404)"
+  ],
+  "cub": [
+   "https://www.colorado.edu/fm/media/2587",
+   "CU Boulder Facilities Management FY2027 charge rates: electrical $110.38/h, engineer professional $135.68/h"
+  ],
+  "ucsd": [
+   "https://facilityservices.ucsd.edu/operations/rates.html",
+   "UC San Diego Facilities: electrician $144.25/h"
+  ],
+  "bls": [
+   "https://www.bls.gov/regions/mountain-plains/news-release/2026/occupationalemploymentandwages_provo_20260813.htm",
+   "BLS OEWS May 2025: electricians in Provo-Orem earn a mean $30.35/h (a wage, not a billed rate)"
+  ],
+  "provo": [
+   "https://www.utah.gov/pmn/files/1357219.pdf",
+   "Provo City consolidated fee schedule in a 2025-12-02 council packet (pp. 42-44): commercial electrical $175, electrical inspection $75, plan review 65 % of the building permit fee"
+  ],
+  "qob240": [
+   "https://www.se.com/us/en/product/QOB240/",
+   "Square D QOB240 2-pole 40 A bolt-on: $91.54 list"
+  ],
+  "br240": [
+   "https://elliottelectric.com/P/Item/ETN/BR240",
+   "Eaton BR240 2-pole 40 A: $30.34"
+  ],
+  "qob240h": [
+   "https://www.crescentelectric.com/product/193763/qob240h-miniature-circuit-breaker-40-amp-2-pole-120240v",
+   "Square D QOB240H: $274.65"
+  ],
+  "thhn8": [
+   "https://www.elliottelectric.com/P/Item/COP/THHN8RDPCS/",
+   "#8 THHN copper: $0.73/ft"
+  ],
+  "thhn10": [
+   "https://www.elliottelectric.com/P/Item/COP/THHN10STGN500/",
+   "#10 THHN copper: $0.39/ft"
+  ],
+  "emt34": [
+   "https://www.elliottelectric.com/P/Item/CON/EMT34/",
+   "3/4 in. EMT: $10.90 per 10 ft"
+  ],
+  "du222rb": [
+   "https://www.se.com/us/en/product/DU222RB/",
+   "Square D DU222RB 60 A 240 V 2-pole non-fused: $353.00 list"
+  ],
+  "dg222ugb": [
+   "https://www.crescentelectric.com/product/8362/eaton-general-duty-non-fusible-safety-switch-single-throw-60-a-nema-1-indoor-painted-steel-two-pole-two-wire-240-v",
+   "Eaton DG222UGB 60 A 2-pole non-fused, NEMA 1: $483.76"
+  ],
+  "hbl9367": [
+   "https://www.crescentelectric.com/product/8149/straight-blade-devices-receptacles-rtp-industrial-grade-2-pole-3-wire-grounding-50a-250v-6-50r-black-single-pack",
+   "Hubbell HBL9367 NEMA 6-50R: $64.58"
+  ],
+  "nf418": [
+   "https://www.se.com/us/en/product/NF418L1C/",
+   "Square D NF418L1C panel interior, 125 A main lugs, 18 spaces, 480Y/277 V (600Y/347 V max): $1,838.00 list ($2,006.49 at Crescent); box MH32 $113.00 list ($140.60 Crescent); front NC32S $527.00 list"
+  ],
+  "edb3": [
+   "https://www.se.com/us/en/product/EDB34020/",
+   "Square D EDB34020 3-pole 480Y/277 V breaker: $669.00 list ($808.74 at Crescent); the 40 A size taken at the same price (estimate)"
+  ],
+  "kirk": [
+   "https://www.crescentelectric.com/product/885619/eaton-molded-case-circuit-breaker-accessory-key-interlock-kit-kirk-key-interlock-kit-lg-frame-frame-j-k-series-g",
+   "Eaton KYKLG Kirk-key mounting kit $575.06; KYK6 $840.60; MBRLCKK $1,000.89 (Crescent, out of stock); the lock itself is bought separately from the lock's maker"
+  ],
+  "hdl": [
+   "https://www.se.com/us/en/product/HDL36070/",
+   "Square D HDL36070, 70 A 3-pole 600 V breaker: $1,328.00 list (HDA36070 $1,361.00)"
+  ],
+  "homewyse": [
+   "https://www.homewyse.com/services/cost_to_install_appliance_circuit.html",
+   "an appliance circuit (one breaker, up to 40 ft of cable, two boxes): $741-910 national average, May 2026 (residential)"
+  ],
+  "lead_dist": [
+   "https://eepower.com/tech-insights/transformer-supply-chain-woes-persist-as-energy-demand-grows/",
+   "distribution transformers averaged 30 weeks in Q2 2025; small dry-type units ship from stock (elscotransformers.com, Jan 2026: stock in 24-48 h, custom 10-12 weeks)"
+  ],
+  "stock": [
+   "https://www.crescentelectric.com/",
+   "in stock on the day read: NF418L1C, EDB34020, DU222RB (Crescent); BAB2040, GHB2040 (Elliott). Out of stock: the Kirk-key kits (Crescent)"
+  ],
+  "byuvcl": [
+   "https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/README.md",
+   "CB 154 as built (videos of 2026-12-16): the 45 kVA transformer, its two 60 A disconnects, the 40 A fuses and the twist-lock"
+  ],
+  "dtu362": [
+   "https://www.se.com/us/en/product/DTU362/",
+   "Square D DTU362, 60 A 600 V 3-pole double-throw non-fused, Type 1: $1,254.00 list, 'normally stocked' ($1,455.54 at Crescent, out of stock)"
+  ],
+  "dt362ugk": [
+   "https://elliottelectric.com/P/Item/CHD/DT362UGK",
+   "Eaton DT362UGK, the same in heavy duty: $2,540.46 (Elliott, built to order); $2,074.11 on sale at RSP Supply, Salt Lake City, 'usually ships same day or next day' (rspsupply.com)"
+  ],
+  "sn0310": [
+   "https://www.se.com/us/en/product/SN0310/",
+   "Square D SN0310 solid neutral to 100 A: $114.00 list (Eaton's DT100NK is $314.72 at Crescent); check it fits the DTU362"
+  ],
+  "me532r6w": [
+   "https://lockingpowercords.com/product/532r6w-outtlet",
+   "Mennekes ME532R6W, IEC 60309 32 A 3P+N+PE 220-380/240-415 V receptacle, red, UL listed: $137.50"
+  ],
+  "cd532r6w": [
+   "https://www.mrosupply.com/electrical/2848840_cd532r6w_cooper-wiring/",
+   "Cooper CD532R6W, the same type: $169.77; Hubbell's HBL530R6W is $338-485 in search summaries (Zoro, RS with a 16-week lead time), and its BB301W back box about $99-217"
+  ],
+  "hbl530p6w": [
+   "https://www.mrosupply.com/electrical/5018352_hbl530p6w_hubbell-wiring/",
+   "Hubbell HBL530P6W, the matching 30/32 A 3P+N+PE plug: $394.67 (the DED side, not Facilities')"
+  ],
+  "frsr60": [
+   "https://www.elliottelectric.com/P/Item/BUS/FRSR60/",
+   "Bussmann FRS-R-60, 60 A 600 V RK5 time-delay fuse: $70.93 each, 2,896 in stock (FRS-R-40 the same price); $38-47 elsewhere in search summaries"
+  ],
+  "edb34040": [
+   "https://www.crescentelectric.com/product/169671/mini-circuit-breaker-e-frame-40a-3-pole-480y277-vac-25-ka-max-bolt-on",
+   "Square D EDB34040, 40 A 3-pole 480Y/277 V: $808.74 at Crescent, in stock ($669.00 list, as are the 30 and 60 A sizes)"
+  ],
+  "ghb3060": [
+   "https://www.elliottelectric.com/P/Item/ETN/GHB3060/",
+   "Eaton GHB3060, 60 A 3-pole 277/480 V bolt-on: $549.50, 1,442 in stock"
+  ],
+  "hdl36060": [
+   "https://www.se.com/us/en/product/HDL36060/",
+   "Square D HDL36060, 60 A 3-pole 600 V: $1,088.00 list, stocked"
+  ],
+  "fdb3060": [
+   "https://www.elliottelectric.com/P/Item/ETN/FDB3060/",
+   "Eaton FDB3060, 60 A 3-pole 600 V: $1,310.79, built to order"
+  ],
+  "nf418l1": [
+   "https://www.se.com/us/en/product/NF418L1/",
+   "Square D NF418L1, the aluminum-bus interior: $1,446.00 list; Schneider's NF catalog may pair it with an MH26 box rather than the MH32 (search summary)"
+  ],
+  "fpcat": [
+   "https://federalpacific.com/wp-content/uploads/2026/04/FP-600V-Transformer-Catalog.pdf",
+   "Federal Pacific's 600 V catalog lists the T48LH40-45 (45 kVA, 480 delta to 400Y/231 V, 455 lb, wall bracket WMB-4) as a stock unit; no public price"
+  ],
+  "lead_panel": [
+   "https://www.techenergyamerica.com/blog/commercial-panelboard-upgrade-arizona",
+   "an Arizona dealer's blog (May 2026): Square D NQ/NF panelboards same week from stock, 3-4 weeks from the factory; Eaton PRL-1 5-7 weeks from the factory"
+  ],
+  "estimate": [
+   "",
+   "estimate"
+  ]
+ },
+ "prices": {
+  "brk_2p40": [
+   30.34,
+   274.65,
+   "each",
+   "br240 qob240 qob240h",
+   "2-pole 40 A breaker to match panel 1PA, whose make is not known: Eaton BR240 to Square D QOB240H"
+  ],
+  "brk_2p60": [
+   60.0,
+   300.0,
+   "each",
+   "nedes23 estimate",
+   "2-pole 60 A breaker (NEDES's material $185; range estimate)"
+  ],
+  "thhn8": [
+   0.61,
+   0.85,
+   "ft",
+   "nedes23 thhn8",
+   "#8 THHN copper (NEDES $0.61; Elliott $0.73; high +15 %)"
+  ],
+  "thhn6": [
+   1.0,
+   1.45,
+   "ft",
+   "estimate",
+   "#6 THHN copper (estimate: about 1.6x #8)"
+  ],
+  "thhn10": [
+   0.39,
+   0.58,
+   "ft",
+   "thhn10 nedes23",
+   "#10 THHN copper (Elliott $0.39; NEDES $0.58)"
+  ],
+  "emt34": [
+   1.09,
+   1.86,
+   "ft",
+   "emt34 nedes23",
+   "3/4 in. EMT (Elliott $1.09/ft; NEDES $1.86/LF with fittings)"
+  ],
+  "fittings": [
+   60.0,
+   200.0,
+   "lot",
+   "estimate",
+   "boxes, connectors, straps, a pull box"
+  ],
+  "disc_2p60": [
+   353.0,
+   483.76,
+   "each",
+   "du222rb dg222ugb",
+   "60 A 2-pole non-fused safety switch, lockable"
+  ],
+  "rcpt_50": [
+   64.58,
+   150.0,
+   "each",
+   "hbl9367 estimate",
+   "NEMA 14-50R or 6-50R and its box (box estimate)"
+  ],
+  "rcpt_l2130": [
+   60.0,
+   150.0,
+   "each",
+   "estimate",
+   "NEMA L21-30R receptacle and box, if the twist-lock is extended"
+  ],
+  "iec_rcpt": [
+   137.5,
+   485.0,
+   "each",
+   "me532r6w cd532r6w",
+   "IEC 60309 32 A 3P+N+PE 380-415 V receptacle, red: Mennekes ME532R6W $137.50 to Hubbell HBL530R6W about $485 (search summary)"
+  ],
+  "iec_box": [
+   60.0,
+   220.0,
+   "each",
+   "cd532r6w estimate",
+   "a back box for it (Hubbell BB301W about $99-217 in search summaries)"
+  ],
+  "dt_switch": [
+   1254.0,
+   2540.46,
+   "each",
+   "dtu362 dt362ugk",
+   "60 A 600 V 3-pole double-throw non-fused switch: Square D DTU362 $1,254 list to Eaton DT362UGK $2,540"
+  ],
+  "dt_neutral": [
+   114.0,
+   314.72,
+   "each",
+   "sn0310",
+   "a solid neutral kit for it (Square D SN0310 to Eaton DT100NK)"
+  ],
+  "nf_panel": [
+   2086.0,
+   2747.0,
+   "each",
+   "nf418 nf418l1",
+   "480Y/277 V-rated panel: NF418L1 (aluminum) or NF418L1C (copper) interior, MH32 box, NC32S front"
+  ],
+  "brk_3p480": [
+   669.0,
+   808.74,
+   "each",
+   "edb3 edb34040",
+   "3-pole 480Y/277 V bolt-on breaker for the NF panel (Square D EDB), 30-60 A"
+  ],
+  "kirk_kit": [
+   575.06,
+   1000.89,
+   "each",
+   "kirk",
+   "Kirk-key mounting kit for a breaker"
+  ],
+  "kirk_lock": [
+   300.0,
+   700.0,
+   "each",
+   "estimate",
+   "Kirk lock and key (estimate; a search snippet showed $300)"
+  ],
+  "fuse_60": [
+   38.0,
+   70.93,
+   "each",
+   "frsr60",
+   "Bussmann FRS-R-60 (60 A, RK5) fuse"
+  ],
+  "brk_1lh60": [
+   549.5,
+   1310.79,
+   "each",
+   "ghb3060 hdl36060 fdb3060",
+   "60 A 3-pole 480 V breaker for panel 1LH, whose make and frame are not known: Eaton GHB3060 $549.50 to FDB3060 $1,311 (Square D HDL36060 $1,088 list)"
+  ],
+  "disc_100": [
+   900.0,
+   2500.0,
+   "each",
+   "estimate",
+   "100 A 600 V 3-pole safety switch (fused on the secondary)"
+  ],
+  "labels": [
+   50.0,
+   200.0,
+   "lot",
+   "estimate",
+   "labels and an updated panel directory"
+  ]
+ },
+ "labor": {
+  "mobilize": [
+   2.0,
+   4.0,
+   "job",
+   "estimate"
+  ],
+  "emt34": [
+   0.05,
+   0.065,
+   "ft",
+   "neca nedes23 ecm"
+  ],
+  "wire8": [
+   0.009,
+   0.01,
+   "ft per conductor",
+   "nedes23b nedes23"
+  ],
+  "wire6": [
+   0.011,
+   0.013,
+   "ft per conductor",
+   "estimate"
+  ],
+  "wire10": [
+   0.008,
+   0.008,
+   "ft per conductor",
+   "nedes23"
+  ],
+  "brk2p": [
+   0.288,
+   0.4,
+   "each",
+   "nedes23b nedes23"
+  ],
+  "disc": [
+   0.85,
+   1.5,
+   "each",
+   "nedes23 estimate"
+  ],
+  "rcpt": [
+   0.5,
+   1.0,
+   "each",
+   "estimate"
+  ],
+  "dt_switch": [
+   2.0,
+   4.0,
+   "each",
+   "estimate"
+  ],
+  "panel": [
+   6.0,
+   12.0,
+   "each",
+   "estimate"
+  ],
+  "brk3p": [
+   0.5,
+   1.0,
+   "each",
+   "estimate"
+  ],
+  "kirk": [
+   1.0,
+   2.0,
+   "each",
+   "estimate"
+  ],
+  "fuses": [
+   0.5,
+   1.0,
+   "set",
+   "estimate"
+  ],
+  "brk_1lh": [
+   2.0,
+   4.0,
+   "each",
+   "estimate"
+  ],
+  "test": [
+   1.0,
+   3.0,
+   "job",
+   "estimate"
+  ]
+ }
+}
