@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 05:31",
+ "utc": "2026-12-17 06:36",
  "standoff": {
   "rows": [
    {
@@ -1809,7 +1809,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 6.8
+  "seconds": 5.6
  },
  "robot": {
   "targets": 98,
@@ -2452,7 +2452,7 @@
    }
   },
   "ik_fk_roundtrip_bad_of_500": 0,
-  "seconds": 32.8,
+  "seconds": 31.7,
   "q_nominal_center_deg": [
    -157.9,
    -116.5,
@@ -2982,7 +2982,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 69.2
+  "seconds": 57.9
  },
- "seconds": 112.3
+ "seconds": 98.4
 }

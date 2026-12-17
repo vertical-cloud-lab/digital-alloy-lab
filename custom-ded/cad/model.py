@@ -1,8 +1,8 @@
 """CuDED-1 (provisional) parametric CadQuery model, issue 469.
 
 A 1 kW IR fiber laser, coaxial powder head, 300 x 300 mm XY table carrying a 400 C substrate heater, 200 mm Z
-stage on the chamber roof with the head passing through a fabric bellows, two powder feeders on a side shelf,
-an argon flow-purged Class 1 steel chamber, and a lower bay holding the laser, electrical cabinet, cooling skid
+stage on the chamber roof with the head passing through a fabric bellows, two disc feeders and a weighing feeder
+on the floor at the right side (issue 518), an argon flow-purged Class 1 steel chamber, and a lower bay holding the laser, electrical cabinet, cooling skid
 and HEPA housing. A second scene holds the robot variant: a UR12e on a MiR250 next to a fixed table.
 
 Layout and bought-part outlines follow the design worker's `custom-ded/design/parts-for-cad.md` (v1, 2026-12-16

@@ -27,6 +27,8 @@ The numbers below come from `custom-ded/cad/out/feeders-gas.md`, which `feeders_
   The purge rotameter (RMC-104) tops out at 161 L/min of argon, which covers the 100 L/min purge but not 200 L/min;
   the RMC-105, in the same body, would.
 - **Checks:** `checks.py` finds 0 clashes in all 8 build states of the baseline and all 7 of the rack variant.
+- **Merging:** a local trial merge with the other five CAD branches built and passed `checks.py` in both variants,
+  with no clash in this subsystem. The main hose follows the head branch's new gland on its own (open question 10).
 - **Grades** (60 parts in this subsystem): A 2, B 23, C 1, D 6, M 28. The six D parts are the two bought feeders,
   three parts each. They are drawn as a class proxy (Raycham RC-PGF-S, 35 x 45 x 100 cm) because the NTO listing
   showed a captcha from the runner and through the lab Pi. If the real unit is bigger, a pair of Guosheng-size
@@ -258,13 +260,15 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    checks. If the unit is taller than 1.25 m, it must start at X 1135 or more.
 3. **Heel in the feedstock study:** `custom-ded/lab-fit/feedstock_use.py` uses HEEL_G = 30 g. That is within the
    bought-feeder range above. The weighing feeder's heel is 0.05 g, so lots run on it waste almost nothing.
-4. **O2 analyzer (BOM G05, no owner here):** it is still a box outside the right side panel at Z 1250-1400. A real
-   analyzer should keep at least 69 mm from the weighing feeder's hose, or the hose moves.
+4. **O2 analyzer (BOM G05, the enclosure branch's):** PR 529 takes it over (`enclosure_parts.exhaust_parts`) but
+   still draws main's box outside the right side panel at Z 1250-1400. A real analyzer should keep at least 69 mm
+   from the weighing feeder's hose, or the hose moves.
 5. **Animation and docs that still show the old shelf:** media/anim.py's name patterns (the animation was not
-   re-rendered), `model.py`'s docstring line 4 ("two powder feeders on a side shelf"), `cad/README.md`'s
-   footprint, state 5 and powder-path paragraphs, `render.py`'s name lists, and `media/README.md`'s shot table.
-   `checks.py` still has nine designed-contact rows for the old shelf and its "Feeder 1/2 outlet hose" parts.
-   They match nothing now. I left them so that the rows next to them, which other children edit, merge cleanly.
+   re-rendered), `cad/README.md`'s footprint, mass, state 5 and powder-path paragraphs, `render.py`'s name lists,
+   and `media/README.md`'s shot table. `cad/README.md`'s totals (mass, footprint, grades) change with every
+   branch, so they are left for whoever merges the six. This branch removed the nine designed-contact rows in
+   `checks.py` for the old shelf and its "Feeder 1/2 outlet hose" parts, which matched nothing, and fixed
+   `model.py`'s docstring. A test merge showed that neither edit adds a conflict with the other five branches.
 6. **BOM, for the integrator:** `bom.py`'s totals text counts only 2026-12-16 reads as live, so this run's
    2026-12-17 reads count as "reused". `architecture.md`'s sentence after the cost table still says the two disc
    feeders are $5,000 (estimate). They are now a listing read (line H03). The price audit in

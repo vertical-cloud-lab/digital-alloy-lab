@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-17 05:31",
+ "utc": "2026-12-17 06:38",
  "clash": {
   "pairs_intersected": 458,
   "summary": [
@@ -1097,7 +1097,7 @@
    }
   },
   "mesh_second_opinion_overrides": 0,
-  "seconds": 7.1
+  "seconds": 5.7
  },
  "motion": {
   "head_vs_static": [
@@ -1619,7 +1619,7 @@
    }
   ],
   "door_swing_radius_mm": 800,
-  "seconds": 77.4
+  "seconds": 65.5
  },
  "bend": {
   "fiber": [
@@ -1997,5 +1997,5 @@
   },
   "mass_total_kg": 750.6
  },
- "seconds": 88.2
+ "seconds": 74.7
 }
