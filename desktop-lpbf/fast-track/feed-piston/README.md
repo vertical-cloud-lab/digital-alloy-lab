@@ -78,7 +78,7 @@ fact seen only in a search engine's summary because the page blocked the runner;
 | Feed | Machines (with a source) |
 |---|---|
 | **Rising dose chamber beside the bed** | EOS M 270 "dispenser": "the build platform drops down by the thickness of one layer, the powder dispenser bin rises by a set amount, and the recoating blade moves" ([NIST TN 1801](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf)); EOS M 280 ([OSTI 3387954](https://www.osti.gov/servlets/purl/3387954)); Concept Laser Mlab, "the build chamber with dose chamber" ([TCT](https://www.tctmagazine.com/xs-lasercusing-for-new-users/)); AconityONE, "a dosing factor of 1.8 which means the supply platform moves upward by 54 µm each layer" ([doi 10.1016/j.addma.2021.102116](https://doi.org/10.1016/j.addma.2021.102116)); Aconity's patent ([US 11,331,849 B2](https://patents.google.com/patent/US11331849B2/en)); Renishaw's reduced build volume insert, with a dosing piston larger in section than the build ([US 11,541,459 B2](https://patents.google.com/patent/US11541459B2/en)); Xact Metal's patent, "pushed by the recoater bulb 239 from the feed cylinder 107" ([US 10,758,979 B2](https://patents.google.com/patent/US10758979B2/en)), probably its smallest machine, the XM200C/G with a 127 mm cube build (taken here as the XMini; no machine document confirms the feed); NIST's AMMT, a 150 × 150 × 180 mm feed bed ([SFF 2015](https://utw10945.utweb.utexas.edu/sites/default/files/2015/2015-42-Vlasea.pdf)); RPI's research machine ([SFF 2019](https://utw10945.utweb.utexas.edu/sites/default/files/2019/002%20An%20Open-Architecture%20Multi-Laser%20Research%20Platform.pdf)); OpenSLS, polymer ([PLOS ONE](https://pmc.ncbi.nlm.nih.gov/articles/PMC4739701)). Search summaries only: TRUMPF TruPrint 1000–5000 supply cylinders, 3D Systems ProX DMP 100–300 "feeding piston", Farsoon FS121M, Sharebot MetalONE, AconityMICRO, and the AconityMIDI, where "the powder for each layer comes from a supply cylinder that moves vertically" and a powder feeder allows builds "from minimal powder quantities (e.g., 20 cm3)" ([Metal AM](https://www.metal-am.com/articles/using-the-six-sigma-method-to-optimise-metal-powder-spreading-in-pbf-lb/), [AMAZEMET](https://www.amazemet.com/aconity-midi-lpbf-system-in-amazemets-rd-facility)). EOS's M 300-4 offers both: "Bottom-up dosing to become independent of materials particle size distribution" or "automated, top dosing" ([3dprinting.com](https://3dprinting.com/news/eos-unveils-m-300-4-dmls-printer-with-specs/)). |
-| **From above (top hopper, silo or doser)** | Renishaw AM250/AM400, "External powder hopper allows additional material to be added mid-process" ([TWI](https://www.twi-global.com/pdfs/equipment-factsheets/1502-Renishaw-SLM.pdf)), and the RenAM 500 dosing silo ([manual](https://manualslib.com/manual/2522367/Renishaw-Renam-500q.html?page=100)); AddUp FormUp 350 ([AddUp](https://addupsolutions.com/3d-printed-parts-inside-addup-machines/)); Eplus3D EP-M400S, which moved to a top hopper ([3D ADEPT](https://3dadept.com/eplus3d-launches-a-customizable-metal-3d-printing-machine-with-enhanced-options/)); Xact Metal XM300G, "hopper dosing mechanism" ([3DPI](https://3dprintingindustry.com/news/xact-metal-launches-xm200g-%C2%B5hd-printer-introduces-new-powders-and-confirms-xm300g-progress-246484/)); Matsuura LUMEX, a 12 L to 29 L hopper ([Matsuura](https://www.matsuura.co.jp/english/main/wp-content/uploads/2022/10/20221025_LUMEX-Avance-25_Upgrade_PressRelease.pdf)); the open-source DTU OpenAM-PBF (a rotary "Dispenser drum", [GitHub](https://github.com/DTU-OpenAM/OpenAM-PBF)) and TUM reAM250 ([GitHub](https://github.com/DavidWenzler/reAM250)). |
+| **From above (top hopper, silo or doser)** | Renishaw AM250/AM400, "External powder hopper allows additional material to be added mid-process" ([TWI](https://www.twi-global.com/pdfs/equipment-factsheets/1502-Renishaw-SLM.pdf)), and the RenAM 500 dosing silo ([manual](https://manualslib.com/manual/2522367/Renishaw-Renam-500q.html?page=100)); AddUp FormUp 350 ([AddUp](https://addupsolutions.com/3d-printed-parts-inside-addup-machines/)); Eplus3D EP-M400S, which moved to a top hopper ([3D ADEPT](https://3dadept.com/eplus3d-launches-a-customizable-metal-3d-printing-machine-with-enhanced-options/)); Xact Metal XM300G, "hopper dosing mechanism" ([3DPI](https://3dprintingindustry.com/news/xact-metal-launches-xm200g-%C2%B5hd-printer-introduces-new-powders-and-confirms-xm300g-progress-246484/)); Matsuura LUMEX, a 12 L to 29 L hopper ([Matsuura](https://www.matsuura.co.jp/english/main/wp-content/uploads/2022/10/20221025_LUMEX-Avance-25_Upgrade_PressRelease.pdf)); the open-source DTU OpenAM-PBF (a rotary "Dispenser drum", [GitHub](https://github.com/DTU-OpenAM/OpenAM-PBF)) and TUM reAM250, whose top doser refills a reservoir on the recoater carrier ([GitHub](https://github.com/DavidWenzler/reAM250)). |
 | **Hopper riding on the recoater, as FT-1** | SLM Solutions' patent, a storage on the applicator for each direction ([US 10,046,520 B2](https://patents.google.com/patent/US10046520B2/en)); Sodick's, "the recoater head 3 includes a material storage box 32" ([US 2017/0014905 A1](https://patents.google.com/patent/US20170014905A1/en)); TUM reAM250's carrier reservoir; PSI's miniSLM, "the powder reservoir is translated across the build plate" ([PSI](https://www.psi.ch/de/smam/operando-xray-diffraction-and-imaging)); the LLNL/SSRL auger reservoir ([OSTI 1880936](https://www.osti.gov/servlets/purl/1880936)); UCL's ISOPR, "a vibration assisted gravity-fed powder hopper" ([UCL](https://discovery.ucl.ac.uk/id/eprint/10099081/1/J0008_2020.%20Chen_Applied_Mat_Today_as_accepted%20200330.pdf)); Velo3D's dispenser ahead of its blade ([Velo3D](https://www.velo3d.com/sapphire)). |
 | **Cartridge or exchangeable module** | One Click Metal MPRINT (five supply cartridges) and its LAB module ([brochure](https://www.cadmicro.com/wp-content/uploads/OneClickMetal_Brochure_2024.pdf)); DMG MORI's rePLUG ([DMG MORI](https://us.dmgmori.com/products/machines/additive-manufacturing/powder-bed/lasertec-12-slm)); Concept Laser's M LINE dose module ([Colibrium](https://www.colibriumadditive.com/printers/l-pbf-printers/m-line)). |
 
@@ -229,6 +229,7 @@ from section 3.1's columns.
 | d_tapped | 3 | 120 | 0.0882 | 0.0952 | 0.255 | 1.08 | 0.0240 | 0.0051 | -29.0, 31.2 |
 | pl_df1 | 1 | 60 | 0.0767 | 0.0979 | 0.262 | 1.28 | 0.0328 | 0.0152 | -22.1, 34.7 |
 | pl_df2 | 1 | 120 | 0.1528 | 0.1832 | 0.491 | 1.20 | 0.0510 | 0.0145 | -29.2, 38.6 |
+| pl_df2_r2 | 1 | 120 | 0.1495 | 0.1799 | 0.482 | 1.20 | 0.0522 | 0.0105 | -31.1, 34.6 |
 | pl_df2_two | 1 | 120 | 0.1528 | 0.1801 | 0.483 | 1.18 | 0.0459 | 0.0154 | -24.1, 36.7 |
 | pt_df2 | 1 | 120 | 0.1540 | 0.1885 | 0.505 | 1.22 | 0.0520 | 0.0157 | -24.2, 37.4 |
 | pt_df2_r2 | 1 | 120 | 0.1480 | 0.1500 | 0.402 | 1.01 | 0.0226 | 0.0156 | -21.2, 33.8 |
@@ -251,6 +252,7 @@ is PR 425's `pile_local`, the shape PR 355 gave the hopper's heap.
 | h_df2 | hopper | loose | 2 | 120 | 0.403 | pile | 0.157 | 8.8 | 32% | 26% | 18.9 | 0.42 | 0.96 | 2.79 | 0.42 | 15 |
 | pl_df1 | piston | loose | 1 | 60 | 0.262 | 1.28 | 0.116 | 6.5 | 24% | 40% | 15.6 | 0.65 | 1.01 | 3.00 | 0.41 | 27 |
 | pl_df2 | piston | loose | 2 | 120 | 0.491 | 1.20 | 0.159 | 9.2 | 33% | 25% | 19.8 | 0.37 | 0.45 | 2.77 | 0.42 | 46 |
+| pl_df2_r2 | piston | loose | 2 | 120 | 0.482 | 1.20 | 0.189 | 11.1 | 38% | 21% | 21.6 | 0.41 | 0.44 | 2.18 | 0.42 | 31 |
 | pl_df2_two | piston | loose | 2 | 120 | 0.483 | 1.18 | 0.185 | 10.2 | 37% | 22% | 20.3 | 0.45 | 0.58 | 2.41 | 0.40 | 59 |
 | pt_df2 | piston | tapped | 2 | 120 | 0.505 | 1.22 | 0.188 | 10.3 | 37% | 20% | 20.1 | 0.43 | 0.46 | 2.37 | 0.42 | 35 |
 | pt_df2_r2 | piston | tapped | 2 | 120 | 0.402 | 1.01 | 0.135 | 7.0 | 26% | 36% | 15.6 | 0.59 | 0.22 | 3.42 | 0.41 | 31 |
@@ -261,7 +263,7 @@ Across runs (mean, and the range in brackets):
 
 | Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) |
 |---|---|---:|---:|---:|---:|---:|
-| chamber, loose fill, DF 2 | pl_df2, pl_df2_two | 0.172 (0.159–0.185) | 35 (33–37) % | 23 (22–25) % | 9.7 (9.2–10.2) | 0.487 (0.483–0.491) |
+| chamber, loose fill, DF 2 | pl_df2, pl_df2_r2, pl_df2_two | 0.178 (0.159–0.189) | 36 (33–38) % | 23 (21–25) % | 10.2 (9.2–11.1) | 0.485 (0.482–0.491) |
 | chamber, tapped fill, DF 2 | pt_df2, pt_df2_r2 | 0.161 (0.135–0.188) | 32 (26–37) % | 28 (20–36) % | 8.7 (7.0–10.3) | 0.454 (0.402–0.505) |
 | hopper, DF 2 | h_df2 | 0.157 | 32 % | 26 % | 8.8 | 0.403 |
 
@@ -273,11 +275,14 @@ Within-run spread (mean ± standard error over six 0.5 mm pieces of the zone):
 | h_df2 | 0.157 ± 0.010 | 32% ± 2% | 26% ± 3% | 8.8 ± 0.7 |
 | pl_df1 | 0.116 ± 0.014 | 24% ± 3% | 40% ± 5% | 6.5 ± 0.9 |
 | pl_df2 | 0.159 ± 0.006 | 33% ± 1% | 25% ± 2% | 9.2 ± 0.4 |
+| pl_df2_r2 | 0.189 ± 0.018 | 38% ± 3% | 22% ± 3% | 11.1 ± 1.1 |
 | pl_df2_two | 0.185 ± 0.017 | 37% ± 4% | 22% ± 4% | 10.2 ± 1.3 |
 | pt_df2 | 0.188 ± 0.016 | 37% ± 2% | 20% ± 3% | 10.3 ± 0.7 |
 | pt_df2_r2 | 0.135 ± 0.024 | 26% ± 5% | 36% ± 8% | 7.0 ± 1.3 |
 
-![The layer along the plate, chamber against hopper](out/dem/dose_spread_profiles.png)
+![The first layer along the plate: each condition's mean over its runs, with the range across runs shaded](out/dem/dose_spread_profiles.png)
+
+*The first layer along the plate (0.5 mm running mean): each condition's mean over its runs, with the range across runs shaded, at dose factor 2 (left) and 1 (right). The gray band is the measured zone.*
 
 - **The same layer either way.** At DF 2 the chamber delivers 22 % more solid than the hopper's pile, 0.491 against
   0.403 mg per mm of width. Even so, the packing, coverage, holes and roughness come out within a few percent, and the
@@ -530,8 +535,28 @@ on the runner for two layers and not started, as asked.
 
 **Done:**
 
-- Work in progress; see the tracking comment on issue 422.
+- **Precedents:** three manual search passes over commercial, research and open-source machines, their design details (chamber size, dose factor, seals, refilling) and the literature on packing and uniformity (section 2, [`precedents/`](precedents/)).
+- **DEM, chamber fill:** loose, tapped and vibrated, and the packing against depth under the piston's push in the T3 and Ø40 chambers (section 3.1).
+- **DEM, the dose:** a fresh chamber's dose at dose factor 1 and 2, three doses in a row from a loose and a tapped chamber, and how much the cord picks up over what the step raised (section 3.2).
+- **DEM, the spread layer:** chamber against hopper on the same strip and floor at dose factor 1 and 2, loose and tapped fills, second runs of the loose chamber, the tapped chamber and the hopper, and FT-1's 4 mm land (section 3.3).
+- **DEM, one chamber or two** (section 3.4), and the bed piston's own powder (section 3.5).
+- **Video** of the dose and the spread, chamber over hopper ([mp4](out/dem/dose_spread_pair.mp4), the GIF at the top).
+- **Fit and layer time:** where a chamber fits along the X-LSM150B's stroke, its depth and dose for each build, and the layer time against today's (section 4, [`layout_time.py`](layout_time.py)).
+- **MuJoCo:** the recoat sequence on ftctl's own moves (feed up, cord across, bed down), and the UR10e refilling or swapping a chamber through the 21° door (sections 4 and 5).
+- **CadQuery:** chamber, piston, rope seal, drive and argon bleed for the Ø40 and the T3, and a BOM with prices checked on 2026-12-16 (section 6, [`out/cad/`](out/cad/README.md)).
+- **Head to head and a recommendation** (section 7).
+- **A ready-to-run ORC job** for 20 layers over a melting part (section 8, [`cluster/`](cluster/README.md)), smoke-tested for two layers on the runner and not started, as asked.
+- **One line in FT-1's README** under "Still open", pointing here.
 
 **Not done:**
 
-- Work in progress.
+- **Edison:** all three queries returned 402 ("Insufficient ACU Balance"), so the precedents come from manual searches. The queries are in [`edison/`](edison/), ready to run.
+- **The Pi tunnel for blocked pages:** `CLAUDE.md` allows the tunneled browser only for Onshape and Xometry, so it wasn't used. Facts seen only in a search engine's summary are marked "search summary" and treated as unconfirmed.
+- **The steady state:** the runner ran single first layers. Twenty layers over a melting part is the cluster job, not started.
+- **More runs per condition:** two or three each. With one first layer varying by about ±0.03 in packing between runs, a smaller difference between feeds or fills can't be resolved.
+- **The vibrated chamber's dose** (pv_df2): dropped to make room for the second runs and FT-1's land. Its fill reaches the same packing as the tapped one (0.539).
+- **The T3 chamber's drive:** no layout fits under the box, and the T3 CAD is coarse. FT-1V (the 12 in. cube) wasn't looked at.
+- **The seal and the bleed:** the rope's drag at 200 °C, leakage past it, and whether the bleed fluidizes the fines are estimates, not tests.
+- **Robot paths:** the way out tries six fixed routes in MuJoCo with the tool's orientation held; no motion planner (section 5.2).
+- **Some prices:** McMaster-Carr's pages came back empty, so the rod tube, PTFE bushing and packing are estimates. Swagelok needs a login, so S-LOK equivalents are priced instead ([`out/cad/`](out/cad/README.md)).
+- **A variant beside FT-1:** not drafted, because the chamber doesn't clearly win.

@@ -36,6 +36,8 @@ Two more geometries:
           or another hopper pile, and another rough floor: run-to-run noise.
   land4   (case pl_df2_l4) the plate strip with FT-1's 4 mm land between the chamber and the plate instead of 0.5 mm:
           does the chamber's thin start on the plate go away when the heap has as far to travel as the hopper's?
+  pile    (case h_df2_x12) the hopper's pile at 1.2 times the nominal dose, what a fresh chamber delivers: is the
+          gap between the two feeds' first layers the feed or the dose?
 
     python dose_spread.py run --case pl_df2        # one case (~0.5-1 h on one core)
     python dose_spread.py queue pl_df2 h_df2 ...   # cases one after another
@@ -106,6 +108,8 @@ CASES = {
     "pl_df2_r2": dict(feed="piston", fill="loose", df=2.0, geom="plate", rep=2),
     "pt_df2_r2": dict(feed="piston", fill="tapped", df=2.0, geom="plate", rep=2),
     "h_df2_r2": dict(feed="hopper", fill="loose", df=2.0, geom="plate", rep=2),
+    # the hopper's pile at what a fresh chamber delivers (1.2 times the nominal): is the gap feed or dose?
+    "h_df2_x12": dict(feed="hopper", fill="loose", df=2.0, geom="plate", pile=1.2),
 }
 
 
@@ -321,7 +325,7 @@ def run_case(name):
     if hopper:
         # the piston's nominal dose at this fill's packing, as a loose pile in front of the cord
         pc, rc_, info = chamber_grains(c["fill"], g["x_c0"], g["x_c1"], g["d_ch"])
-        solid = info["packing_core"] * delta * (g["x_c1"] - g["x_c0"])
+        solid = info["packing_core"] * delta * (g["x_c1"] - g["x_c0"]) * c.get("pile", 1.0)
         rep = c.get("rep", 1)                                   # a replicate: another pile and other bumps
         p, dia, pinfo = hopper_pile(solid, x_start, seeds=(SEEDS[0] + 100 * (rep - 1), SEEDS[1] + 100 * (rep - 1)))
         rows += [(0, T_PILE, di, *pi) for pi, di in zip(p, dia)]
@@ -604,39 +608,48 @@ def post():
 
 
 def figures(rows):
+    """The layer along the plate: each condition's mean over its runs, with the range across runs shaded."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    # the feed's color (chamber blue, hopper orange, as in every figure here); dose factor 1 dashed
-    cols = {"pl_df2": "#257de0", "pt_df2": "#00b894", "pv_df2": "#f2a600", "h_df2": "#f47230", "pl_df1": "#257de0",
-            "h_df1": "#f47230", "pl_df2_two": "#ee7fac", "pl_df2_l4": "#257de0", "pl_df2_r2": "#257de0",
-            "pt_df2_r2": "#00b894", "h_df2_r2": "#f47230"}
-    dash = {"pl_df1": (0, (4, 2)), "h_df1": (0, (4, 2)), "pl_df2_l4": (0, (1, 1.5))}   # land 4 mm dotted
-    labels = {"pl_df2": "piston, loose fill, DF 2", "pt_df2": "piston, tapped fill, DF 2",
-              "pv_df2": "piston, vibrated fill, DF 2", "h_df2": "hopper pile, same solid as DF 2",
-              "pl_df1": "piston, loose fill, DF 1", "h_df1": "hopper pile, same solid as DF 1",
-              "pl_df2_two": "piston, loose, DF 2, second chamber downstream",
-              "pl_df2_l4": "piston, loose fill, DF 2, 4 mm land (FT-1's concept)",
-              "pl_df2_r2": "piston, loose fill, DF 2, second run", "pt_df2_r2": "piston, tapped fill, DF 2, second run",
-              "h_df2_r2": "hopper pile, DF 2, second run"}
-    fig, ax = plt.subplots(figsize=(10, 4.2))
-    for name, r in rows.items():
-        if "layer" not in r:
-            continue
-        x0 = GEOM[r["geom"]]["x_p0"] * 1e3
-        ax.step(np.array(r["layer"]["profile_x_mm"]) - x0, r["layer"]["profile_um"], where="mid",
-                color=cols.get(name, "#000"), lw=2, ls=dash.get(name, "-"), label=labels.get(name, name))
+    # the feed's color as in every figure here: chamber blue, tapped chamber aqua, hopper orange
+    df2 = [("chamber, loose fill", ("pl_df2", "pl_df2_r2", "pl_df2_two"), "#257de0", "-"),
+           ("chamber, tapped fill", ("pt_df2", "pt_df2_r2"), "#00b894", "-"),
+           ("hopper pile, the chamber's nominal dose", ("h_df2", "h_df2_r2"), "#f47230", "-"),
+           ("hopper pile, 1.2 times (what a fresh chamber delivers)", ("h_df2_x12",), "#f47230", (0, (4, 2))),
+           ("chamber, loose fill, FT-1's 4 mm land", ("pl_df2_l4",), "#257de0", (0, (1, 1.5)))]
+    df1 = [("chamber, loose fill", ("pl_df1",), "#257de0", "-"),
+           ("hopper pile, the chamber's nominal dose", ("h_df1",), "#f47230", "-")]
     g = GEOM["plate"]
+    xg = np.arange(0.05, (g["x_p1"] - g["x_p0"]) * 1e3, 0.1)      # the 0.1 mm bins, from where the cord enters
+    k = np.ones(5) / 5                                              # a 0.5 mm running mean, the zone's pieces
+
+    def prof(r):
+        x = np.array(r["layer"]["profile_x_mm"]) - GEOM[r["geom"]]["x_p0"] * 1e3
+        y = np.interp(xg, x, r["layer"]["profile_um"])
+        return np.convolve(np.pad(y, 2, mode="edge"), k, mode="valid")
+
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True, gridspec_kw=dict(width_ratios=[1.5, 1]))
     z0, z1 = zone(g)
-    ax.axvspan((z0 - g["x_p0"]) * 1e3, (z1 - g["x_p0"]) * 1e3, color="#f3f3f3", zorder=0)
-    ax.set_xlabel("distance along the plate from where the cord enters (mm); the plate is %.1f mm long"
-                  % ((g["x_p1"] - g["x_p0"]) * 1e3))
-    ax.set_ylabel("solid laid (µm)")
-    ax.set_title("The layer on the plate, 40 µm gap, 3 mm cord at 40 mm/s (PR 355's DEM). Gray: the measured zone.",
-                 fontsize=9, loc="left")
-    ax.legend(frameon=False, fontsize=8)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(True, axis="y", color="#e7e7e7", lw=0.6)
+    for ax, groups, title in ((axs[0], df2, "Dose factor 2"), (axs[1], df1, "Dose factor 1")):
+        for lab, names, col, ls in groups:
+            P = np.array([prof(rows[n]) for n in names if n in rows and "layer" in rows[n]])
+            if not len(P):
+                continue
+            ax.plot(xg, P.mean(0), color=col, lw=2, ls=ls,
+                    label=lab + (f", mean of {len(P)} runs" if len(P) > 1 else ""))
+            if len(P) > 1:
+                ax.fill_between(xg, P.min(0), P.max(0), color=col, alpha=0.15, lw=0)
+        ax.axvspan((z0 - g["x_p0"]) * 1e3, (z1 - g["x_p0"]) * 1e3, color="#f3f3f3", zorder=0)
+        ax.set_title(title, fontsize=10, loc="left")
+        ax.set_xlabel("along the plate from where the cord enters (mm)")
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(True, axis="y", color="#e7e7e7", lw=0.6)
+        ax.set_ylim(bottom=0)
+    axs[0].set_ylabel("solid laid (µm), 0.5 mm running mean")
+    fig.suptitle("The first layer on the plate, 40 µm gap, 3 mm cord at 40 mm/s (PR 355's DEM). Shaded: the range "
+                 "across runs. Gray: the measured zone.", fontsize=9, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(OUT / "dose_spread_profiles.png", dpi=130)
     plt.close(fig)
