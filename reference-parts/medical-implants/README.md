@@ -1,0 +1,113 @@
+# Medical implants and patient-specific devices: metal AM reference parts
+
+Issue [579](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/579), one of seven fields split from issue
+[569](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569). It follows the method of
+[vertical-cloud-lab/aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts)
+(commit [`561a5fa`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts/tree/561a5fa56a93718f6a9e7147e54f46e1080f60ee)):
+a catalog of real, named metal additively manufactured implants (cleared, approved, implanted under a custom-device
+route, or in a clinical trial), with what each one does in the body, what it has to withstand, how it was cleared,
+and a graded CadQuery reconstruction that the lab can print test versions of on FT-1.
+
+Sibling fields: [574](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/574) maritime and Navy,
+[575](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/575) defense, land and munitions,
+[576](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/576) nuclear fission,
+[577](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/577) fusion,
+[578](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/578) power generation and other energy,
+[580](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/580) medical instruments, dental and other devices
+(surgical instruments, dental and veterinary devices are covered there, not here).
+
+<!-- status:begin -->
+**Status (2026-12-17, catalog draft):** 87 cataloged products. Reconstructions are being added in batches.
+<!-- status:end -->
+
+## Layout
+
+| Path | What |
+|---|---|
+| [`catalog.md`](catalog.md), `catalog.csv` | one row per product: maker, anatomical site, role in the body, process, machine, material, post-processing, sizes, the porous structure, requirements, regulatory record, clinical history, status, sources, FT-1 fit |
+| `catalog_source.jsonl` | the catalog's source data, one JSON object per product; `build_catalog.py` writes both catalog files from it and from each part's `part.yaml` |
+| `gallery.md` | every render, grouped by anatomical site, with its grade, FT-1 fit and linked sources (`build_gallery.py`) |
+| `PRINT_FIRST.md` | the parts to print first on FT-1, with the reasons and links to the cut pieces and lattice coupons |
+| `ANCHORS.md` | three candidate anchor parts for the market, letter-of-intent and twin-campaign wave |
+| `context/` | the field's context view: a hip joint with its printed cup in place, bone ghosted |
+| `<slug>/` | one folder per product: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit, the lattice), `RECONSTRUCTION.md`, `render.png` (isometric view and half section, with a scale bar) and, where the product is porous, `lattice.png` |
+| `<slug>/lattice/`, `<slug>/print/` | the representative unit cell and the FT-1 pieces (lattice coupon, full-size sections); their STEP and STL files are in the release zip |
+| `_lib/refpart.py`, `_lib/runbuild.py` | copied unchanged from the aerospace repository (`_lib/` at `561a5fa`) |
+| `_lib/medlib.py` | this field's additions: implant envelopes (acetabular shell, interbody cage, tibial baseplate, cone, SI implant, wedge, plates) and the lattice solver |
+| `build_catalog.py`, `build_gallery.py`, `make_print_sections.py`, `rank_print_candidates.py` | copied from the aerospace repository at `561a5fa`, with the changes listed in each file's docstring |
+| `_research/` | how the rows were checked: `merge_rows.py`, `check_fda.py` (every FDA number looked up in openFDA or FDA's HDE database: `fda_check.json`), and `recon_hints.jsonl` (the dimensions and lattice values each search pass found, with sources) |
+| `edison/` | the Edison literature searches behind the catalog (queries, answers, references, full trajectories) |
+
+STEP and STL files are not in git (see `.gitignore`); they are in one zip on the draft release
+`reference-parts-medical-implants` of this repository.
+
+## Catalog columns
+
+The CSV keeps the aerospace catalog's columns in the same order, so the seven fields merge with it later, and adds
+two at the end: `field` (always `medical-implants`) and `regulator` (the route and number: `FDA 510(k) K162733
+(2017-03)`, `FDA HDE H200001`, `CE`, `NMPA`, or a custom-made device route). Aerospace column names are kept even where
+the medical meaning differs; `catalog.md` labels them for this field:
+
+| Column | Holds here |
+|---|---|
+| `system_category` | anatomical site: hip, knee, shoulder, spine, sacroiliac, foot-ankle, cmf, cranial, thorax, pelvis-oncology, limb-salvage |
+| `flight_history` | clinical or in-service history: patients, follow-up, fusion rates, survivorship, registry data |
+| `certification` | the regulatory record in words (route, number, decision date, predicate, notified body) |
+| `req_temperature` | body temperature and sterilization |
+| `fluids` | the body environment (blood, synovial fluid, bone marrow) and corrosion notes |
+| `test_history` | bench and animal tests (ASTM F2077, F2267, F1717, F2346, ISO 7206 and others) |
+
+Every FDA number in the catalog was looked up in openFDA (510(k)) or FDA's HDE database by `_research/check_fda.py`;
+the applicant, device name and decision date it found are in `_research/fda_check.json`.
+
+## How sure each reconstruction is
+
+Grades follow the aerospace repository's rules (FT-1's `FIDELITY.md`):
+
+| Grade | Geometry comes from |
+|---|---|
+| A | the maker's CAD |
+| B | a dimensioned drawing, a table of dimensions, or dimensions stated in the text |
+| C | photos or figures, scaled from a known dimension |
+| D | the stated envelope (or a typical part of its class) and a plausible shape |
+
+Every dimension in a `part.yaml` names its source (`S2 table 3`, or `est.` with the reasoning) and its uncertainty.
+Medical device makers rarely publish drawings, so most grades come from size tables in FDA summaries, technique guides
+and micro-CT papers.
+
+**Lattices.** The outer envelope is reconstructed; the porous structure is represented by one parametric unit cell
+(`medlib.Lattice`) whose cell size and strut diameter are solved so that its computed porosity and pore size match the
+sourced values. Pore size is computed as the mean local thickness of the void (the sphere-fitting measure micro-CT
+software reports as trabecular separation); the largest inscribed sphere and the mean void intercept (the idea behind
+ASTM F1854) are reported too, because makers measure pore size in different ways. The cell type (dodecahedral,
+diamond, hexagonal, octet, or a stochastic Voronoi foam) follows the maker's description where there is one, and is
+labeled as an estimate where there is not. Each porous product gets a full-scale FT-1 lattice coupon
+(`print/lattice-coupon.stl`) on a thin solid base: struts of 0.2-0.5 mm and pores of 0.3-0.8 mm sit right at FT-1's
+76 um spot, which is what makes them good test pieces.
+
+## FT-1 fit
+
+`ft1_fit()` in `_lib/refpart.py` (unchanged) tries every face down and every 1 degree turn on each of FT-1's beds,
+keeping a 2 mm margin: the T3 plate (112 x 51 mm, 11 mm tall builds), the D40 plate (15 mm builds) and the D25 sleeve.
+It records the largest scale that fits and flags walls under 0.40 mm and holes under 0.80 mm as near FT-1's
+resolution (our estimates, not FT-1 measurements).
+
+## Rebuilding
+
+Python 3.12 with CadQuery 2.8, VTK 9, numpy, scipy, trimesh, scikit-image, PyYAML, Pillow and matplotlib, and a
+virtual display for the renders (`Xvfb :97 -screen 0 1280x1024x24 &`).
+
+```bash
+python _lib/runbuild.py <slug>        # one part (or several): at most three at once, each capped at 3 GB
+python build_catalog.py               # catalog.csv and catalog.md
+python build_gallery.py               # gallery.md
+python make_print_sections.py <slug>  # that part's full-size print/ sections
+python rank_print_candidates.py       # print-first ranking
+```
+
+## Sources, images and privacy
+
+Only public information is used: FDA 510(k) summaries and HDE records, makers' product pages and technique guides,
+peer-reviewed papers (linked by DOI), patents, and press. Nothing behind a login or captcha. Medical images are cited
+by link and figure number only, from published, de-identified sources; none is committed. The renders are our own
+work. No names of company staff appear; papers are cited by their authors as published.
