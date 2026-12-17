@@ -76,7 +76,9 @@ def join_order(ids: set, ol: dict, state: dict | None = None) -> dict:
     if not hits:
         return {"group": "not on the order list", "via": "", "approve_by": "", "need_by": "", "in_hand": "",
                 "order_id": "", "all_ids": ""}
-    o = min(hits, key=lambda r: (GROUPS.index(r["group"]) if r["group"] in GROUPS else 9, r["approve_by"] or "9"))
+    # the id breaks ties, so the row picked doesn't depend on set order (which changes from run to run)
+    o = min(hits, key=lambda r: (GROUPS.index(r["group"]) if r["group"] in GROUPS else 9, r["approve_by"] or "9",
+                                 r["need_by"] or "9", r["id"]))
     return {"group": o["group"], "via": o["via"], "approve_by": o["approve_by"], "need_by": o["need_by"],
             "in_hand": o["in_hand_high"], "order_id": o["id"], "all_ids": " ".join(sorted(h["id"] for h in hits))}
 

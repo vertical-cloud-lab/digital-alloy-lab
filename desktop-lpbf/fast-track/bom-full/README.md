@@ -72,13 +72,13 @@ Every estimated line says how it was counted in `count_basis`. Of the 183 empty 
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 881 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 890 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
+| automationdirect.com | 190 | 156 |
 | boltdepot.com | 185 | 185 |
-| automationdirect.com | 182 | 150 |
-| mscdirect.com | 138 | 138 |
+| mscdirect.com | 139 | 139 |
 | speedymetals.com | 84 | 45 |
 | fastenal.com | 70 | 70 |
 | digikey.com | 29 | 13 |
