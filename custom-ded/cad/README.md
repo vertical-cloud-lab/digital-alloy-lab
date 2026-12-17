@@ -70,6 +70,10 @@ LSO or EHS. Every number has a source link, comes from the model in this folder,
   < 0.8 m module rule**; a 36 in. door's clear opening is typically about 32-34 in. (813-864 mm, estimate), so
   the frame passes only a door whose clear width is measured at 34 in. or more. The hood (660 x 610 mm) and the
   feeder shelf (320 x 830 mm) pass easily.
+- **A variant meets the 2.0 m height** ([section 8](#8-variant-rack-the-laser-in-a-19-inch-rack-1992-mm-tall)).
+  The laser, controls, transformer and spare fiber go into a 19-inch rack beside the machine, which lets the lower
+  bay be 150 mm shorter. The machine is then **1,992 mm** tall, with 0 clashes and a 200 mm minimum fiber bend. Its
+  footprint with the rack is 2,460 x 871 mm, and it weighs about 687 kg (estimate).
 - **Mass about 625 kg** (estimate): frame 177 kg, enclosure 127, lower bay 106, feeders and shelf 72,
   laser 57, motion 45, head 29, bed 13. Bought parts use the design notes' masses; made parts are volume x
   density.
@@ -203,11 +207,11 @@ fiber route), `out/render-robot.png` (UR12e on the MiR250 at the plate center). 
   module family, via the notes); the 1 kW box itself may differ.
 - **Height 2,142 mm:** a straight head with the QBH on top needs the fiber to rise above the connector before it
   bends. At the top of the stroke the connector is at Z 1834, so even a 200 mm loop with a 50 mm strain relief
-  tops out near Z 2,084 plus the hood. Options (not modeled): lower the chamber floor about 140 mm (a ~660 mm lower
-  bay), use a 90-degree beam-bender head (roughly 300 mm less), or run with the hood at ~2.15 m and take it off
-  to move the machine.
+  tops out near Z 2,084 plus the hood. Options: lower the chamber floor about 140 mm (a ~660 mm lower bay; the rack
+  variant in section 8 does this with 150 mm and is 1,992 mm tall), use a 90-degree beam-bender head (roughly
+  300 mm less, not modeled), or run with the hood at ~2.15 m and take it off to move the machine.
 - **The laser placement does not work as modeled** (no room for rear connectors); a separate 19 in. laser rack
-  beside the machine, or a frame about 1,130 mm wide, is needed for a 200 mm fiber bend.
+  beside the machine (section 8), or a frame about 1,130 mm wide, is needed for a 200 mm fiber bend.
 - **850 mm frame depth vs. the door:** CB 154's doors are not recorded; measure the clear opening.
 - The XY cross table built from two 710 mm modules leaves the upper module cantilevered 295 mm on each side of the
   lower carriage; its stiffness and the bed's thermal growth were not checked.

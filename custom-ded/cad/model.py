@@ -1299,8 +1299,7 @@ def export(outdir=OUT):
                            f"{RACK['x0']:.0f}..{RACK['x1']:.0f}; lower bay {RACK_DZ:.0f} mm shorter, so everything "
                            f"above it is {RACK_DZ:.0f} mm lower than in the baseline")
         meta["states"][6] = "lower bay and laser rack"
-        meta.pop("robot_poses"); meta.pop("robot_frames")
-        meta["home_pose"]["note"] = meta["home_pose"]["note"].replace("tip 12 mm", "tip 12 mm")
+        meta.pop("robot_poses"); meta.pop("robot_frames"); meta["states"].pop(8)
     (outdir / "parts.json").write_text(json.dumps(meta, indent=1))
     if VARIANT is None:
         (outdir / "robot_poses.json").write_text(json.dumps(robot_poses(), indent=0))

@@ -9,8 +9,7 @@
   "4": "head (Z stage, bellows)",
   "5": "feeders and hoses",
   "6": "lower bay and laser rack",
-  "7": "enclosure panels and door",
-  "8": "robot variant (separate scene)"
+  "7": "enclosure panels and door"
  },
  "motion_groups": {
   "static": "fixed",
