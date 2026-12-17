@@ -47,7 +47,14 @@ fit checks for A and B come later today.
     - Its finer lead pushes up to 55 N peak, so its run current must be set to keep a crash under 20 N.
     - Its 26 mm/s top speed is below the 40 mm/s the powder studies spread at.
     - A used unit of an older revision may differ from today's STEP, so check it against the drawing on arrival.
-  - It's the second choice, not the first, because A has no eBay paperwork and no used stage.
+  - **How to choose between A and H on Thursday:**
+    - **H**, if BYU Purchasing says the card or ME Orders can pay this eBay seller and the import fee. It's about
+      $1,000 cheaper. The piston stays as drawn: 100 N, so it can lift the T3 bed later, with no new pieces and no
+      new driver code. The recoater needs only ftctl settings: re-homing, the current cap and the speed.
+    - **A**, if that answer isn't quick. Both of A's orders go out on the card Thursday from catalog vendors, with
+      new parts.
+    - If H's used stage fails its bench test, the X-LSM150B-E03 has to go through a requisition, not a second Zaber
+      card order, and first coupons slip to February.
 - **First coupons: about Tue Jan 26 - Wed Jan 27, against about Thu Feb 4 for the requisition.** The requisition's
   date is Tue Feb 9 at the high end of the lead, and Tue Feb 16 if it takes 3 weeks to reach Zaber.
 - **It costs less, too:** about $5,500 for both stages and the bridge's pieces, against about $6,000 for the two
