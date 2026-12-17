@@ -1,0 +1,871 @@
+"""FT-1's wiring tables (issue 488): the cabinet's point-to-point wire list, its terminal strips, every multicore
+cable's core map, the field cables with their routes, lengths and glands, and the cabinet's hole tables.
+
+    python wiring/make_wiring.py          # writes wiring/out/*.csv and wiring/out/tables.md (no CadQuery needed)
+    python wiring/positions.py            # (first, with CadQuery) refreshes out/positions.json from the FT-1 model
+
+Sources and labels. Every number in the outputs carries one of: "model" (read from the FT-1 model through
+out/positions.json), "source" (a maker's document, cited in the row or in README.md), or "estimate".
+
+Conventions (README.md section 1):
+- wire numbers name the node: every conductor on one node carries the same number, with a suffix for each piece;
+- device designations follow ft_electrical's names (Q1-Q4, K1-K4, SSR1-2) and add G1-G6 for the supplies, A1 for the
+  G9SE, A2 for the Pi node, A3-A5 for the door's controllers, KA1-KA8 for the Pi's output relays, U1-U8 for the MOS
+  modules, U10.1-U10.10 for the opto inputs, U11 for the USB-RS485 adapter, F1 for the heater fuse, X1-X5 for the
+  terminal strips, J1-J3 for the small junction boxes outside the cabinet;
+- the cabinet frame is ft_electrical's: cab(u, v, w) -> world (437 + w, -180 + u, 140 + v); u runs from the hinge
+  side, v up from the bottom, w out from the back.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+OUT = HERE / "out"
+POS = json.loads((OUT / "positions.json").read_text())
+
+CAB = POS["cab"]
+PX0, PY0, PW, PH = CAB["panel"]
+
+
+def to_cab(x, y, z):
+    """World (mm) -> cabinet frame (u, v, w)."""
+    return (y - CAB["Y0"], z - CAB["Z"], x - CAB["X"])
+
+
+def to_world(u, v, w):
+    return (CAB["X"] + w, CAB["Y0"] + u, CAB["Z"] + v)
+
+
+def bbox(prefix, index=None, count=None):
+    """The union of the model parts whose name starts with prefix (world bbox); with index/count, that slot of a row
+    of identical modules split evenly along the rail (world y)."""
+    bs = [p["bb"] for p in POS["parts"] if p["name"].startswith(prefix)]
+    if not bs:
+        raise KeyError(prefix)
+    b = [min(x[0] for x in bs), min(x[1] for x in bs), min(x[2] for x in bs),
+         max(x[3] for x in bs), max(x[4] for x in bs), max(x[5] for x in bs)]
+    if index is not None:
+        w = (b[4] - b[1]) / count
+        b[1], b[4] = b[1] + index * w, b[1] + (index + 1) * w
+    return b
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# 1. Devices in the cabinet: where their terminals are (panel u, v of the top and bottom terminal rows)
+# ------------------------------------------------------------------------------------------------------------------
+MODEL_DEV = {    # designation -> (model name prefix, index, count, what)
+    "Q1": ("Q1 main breaker", None, None, "Eaton FAZ-C20-2-NA, 2-pole C20 (main)"),
+    "Q2": ("Q2 breaker", None, None, "Eaton FAZ-C6-1-NA, C6 (the two HDR-150-15)"),
+    "Q3": ("Q3 breaker", None, None, "Eaton FAZ-C6-1-NA, C6 (SDR-240-24 and HDR-60-5)"),
+    "Q4": ("Q4 breaker", None, None, "Eaton FAZ-C10-1-NA, C10 (HRP-600-24)"),
+    "G1": ("SDR-240-24, 24 V control supply", None, None, "Mean Well SDR-240-24, 24 V 10 A control supply"),
+    "G2": ("HDR-150-15, the head's +15 V rail", None, None, "Mean Well HDR-150-15, the head's +15 V rail"),
+    "G3": ("HDR-150-15, the head's -15 V rail", None, None, "Mean Well HDR-150-15, the head's -15 V rail"),
+    "G4": ("HDR-60-5, 5 V for the Pi node", None, None, "Mean Well HDR-60-5, 5 V for the Pi"),
+    "G5": ("HRP-600-24 heater supply", None, None, "Mean Well HRP-600-24, 24 V 27 A heater supply (side mount)"),
+    "G6": ("DDR-30G-12", None, None, "Mean Well DDR-30G-12, 24 -> 12 V for the vibration motor"),
+    "A1": ("Safety relay box: Omron G9SE-201", None, None, "Omron G9SE-201 safety relay"),
+    "K3": ("K3, K4: PLC-RSC-24DC/21 relays", 0, 2, "Phoenix PLC-RSC-24DC/21 (2966171), 1 CO: RTC /STOP"),
+    "K4": ("K3, K4: PLC-RSC-24DC/21 relays", 1, 2, "Phoenix PLC-RSC-24DC/21 (2966171), 1 CO: argon permit"),
+    "A2": ("Pi node: Raspberry Pi 5, MCC 134, MCC 128", None, None, "Raspberry Pi 5 + MCC 128 + MCC 134"),
+    "U11": ("USB-RS485 adapter", None, None, "Waveshare USB TO RS485 (the SOLOs' bus)"),
+    "K1": ("K1 heater contactor", None, None, "WEG CWBS12-33-30C03, heater bus enable"),
+    "K2": ("K2 heater contactor", None, None, "WEG CWBS12-33-30C03, heater limit (CN708)"),
+    "SSR1": ("SSR zone 1: Crydom D1D20 on heat sink", None, None, "Crydom D1D20, plate heaters"),
+    "SSR2": ("SSR zone 2: Crydom D1D20 on heat sink", None, None, "Crydom D1D20, block heaters"),
+    "X1": ("Mains terminals, UT 4", None, None, "mains terminals: 8 x DN-T12-A (L, N) + 4 x DN-G10 (PE)"),
+    "X2": ("DC distribution", None, None, "DC distribution: 16 x DN-T12-A"),
+    "X3": ("Field terminals, DN-T12-A", None, None, "field terminals (power, valves, instruments): 48 x DN-T12-A"),
+    "A3": ("SOLO SL4848-VR-D, zone 1 (plate) (door)", None, None, "AutomationDirect SOLO SL4848-VR-D, plate"),
+    "A4": ("SOLO SL4848-VR-D, zone 2 (block) (door)", None, None, "AutomationDirect SOLO SL4848-VR-D, block"),
+    "A5": ("CN708 limit controller (K2, latching) (door)", None, None, "DwyerOmega CN708 limit controller"),
+}
+for _i in range(8):
+    MODEL_DEV[f"KA{_i + 1}"] = ("Pi output relays (8 x PLC-RSC-24DC/21)", _i, 8, "Phoenix PLC-RSC-24DC/21, 1 CO")
+    MODEL_DEV[f"U{_i + 1}"] = ("Pi output interface: 8 x Weidm", _i, 8, "Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)")
+for _i in range(10):     # the ten opto inputs take the drawn 16-ch board's 70 mm on rail B (section 4 of README.md)
+    MODEL_DEV[f"U10.{_i + 1}"] = ("16-channel opto input board", _i, 10, "opto input, 24 V PNP in, NPN out")
+
+DOOR = {"A3", "A4", "A5"}
+SIDE_TOP = {"A", "B"}        # which duct a device's top / bottom terminals open into, by rail
+
+
+def dev_box(d):
+    if d in NEW_DEV:
+        return NEW_DEV[d]
+    pre, i, n, _ = MODEL_DEV[d]
+    b = bbox(pre, i, n)
+    u0, v0, w0 = to_cab(b[0], b[1], b[2])
+    u1, v1, w1 = to_cab(b[3], b[4], b[5])
+    if d == "X3" and "F1" in NEW_DEV:             # X3 moves +u to make room for F1 (README.md 4.2)
+        dx = NEW_DEV["F1"]["u1"] + 1.0 - u0
+        u0, u1 = u0 + dx, u1 + dx
+    if d == "U11" and "X5" in NEW_DEV:            # the USB-RS485 adapter moves 20 mm +u (README.md 4.3)
+        u0, u1 = u0 + 20.0, u1 + 20.0
+    return dict(u0=u0, u1=u1, v0=v0, v1=v1, door=d in DOOR)
+
+
+# devices this design adds (not in the model yet): panel boxes in the cabinet frame (estimates, README.md section 4)
+RB = POS["rails"]["B"]
+_rs485 = dev_box("U11") if False else None
+NEW_DEV = {}
+
+
+def _add_new():
+    b = bbox("USB-RS485 adapter")
+    u_end = to_cab(0, b[4], 0)[0]                  # the adapter's +u end
+    shift = 20.0                                   # the adapter moves 20 mm +u for the ribbon's plug (README 4.3)
+    u = u_end + shift + 1.0
+    NEW_DEV["X5"] = dict(u0=u, u1=u + X5_W, v0=RB["v"] - 45.0, v1=RB["v"] + 45.0, door=False)
+    u += X5_W + 1.0
+    n4 = math.ceil(len(X4) / 2)
+    NEW_DEV["X4"] = dict(u0=u, u1=u + n4 * X4_PITCH, v0=RB["v"] - 30.0, v1=RB["v"] + 30.0, door=False)
+    NEW_DEV["X4"]["n"] = n4
+    u += n4 * X4_PITCH + 1.0
+    NEW_DEV["_railB_end"] = dict(u0=u, u1=u + 9.0, v0=0, v1=0, door=False)
+    # F1 goes on rail C between SSR2 and X3 (X3 moves 18 mm +u into rail C's free end; README 4.2)
+    s2 = bbox("SSR zone 2: Crydom D1D20 on heat sink")
+    uf = to_cab(0, s2[4], 0)[0] + 1.0
+    NEW_DEV["F1"] = dict(u0=uf, u1=uf + 17.5, v0=158.0 - 40.0, v1=158.0 + 40.0, door=False)
+
+
+X5_W = 52.0      # the IDC40 DIN breakout's width along the rail (estimate until README 4.3's part is read)
+X4_PITCH = 5.2   # double-level feed-through terminals, 5.2 mm a position (estimate: the class's usual width)
+
+# ------------------------------------------------------------------------------------------------------------------
+# 2. Terminal strips
+# ------------------------------------------------------------------------------------------------------------------
+# X1: mains, rail D (12 positions as drawn; PE every third). One L, N, PE group per breaker.
+X1 = [
+    ("1", "L in", "mains cord L (black) -> Q1:1"),
+    ("2", "N in", "mains cord N (white) -> Q1:3"),
+    ("3", "PE", "mains cord PE (green) -> PE (DN-G10 on the rail) -> panel PE stud"),
+    ("4", "L2 (Q2)", "Q2:2 -> G2:L, G3:L"),
+    ("5", "N", "Q1:4 -> N bus -> G2:N, G3:N"),
+    ("6", "PE", "PE: G1:FG, the panel's PE stud"),
+    ("7", "L3 (Q3)", "Q3:2 -> G1:L, G4:L"),
+    ("8", "N", "N bus -> G1:N, G4:N"),
+    ("9", "PE", "PE: 0 V bond from X2:8 (earthed control circuit)"),
+    ("10", "L4 (Q4)", "Q4:2 -> G5:L"),
+    ("11", "N", "N bus -> G5:N"),
+    ("12", "PE", "PE: G5:FG; shield bar"),
+]
+# X2: DC distribution, rail D (16 as drawn)
+X2 = [
+    ("1", "+24 V", "G1:+V in; bridged 1-4"), ("2", "+24 V", "G6:Vin+, A1 (G9SE) A1"), ("3", "+24 V", "-> X3, X4 feeds"),
+    ("4", "+24 V", "-> door (A3-A5), K-coil commons"),
+    ("5", "0 V", "G1:-V in; bridged 5-8"), ("6", "0 V", "G6:Vin-, A1 A2"), ("7", "0 V", "-> X3, X4 returns"),
+    ("8", "0 V", "-> X1:9 PE bond; door"),
+    ("9", "+15 V", "G2:+V; bridged 9-10"), ("10", "+15 V", "pm15 cable core 1 (head POWER IN 4, 5, 9)"),
+    ("11", "0 V head", "G2:-V and G3:+V (midpoint); bridged 11-12"), ("12", "0 V head", "pm15 core 2 (pins 3, 7, 8)"),
+    ("13", "-15 V", "G3:-V; bridged 13-14"), ("14", "-15 V", "pm15 core 3 (pins 1, 2, 6)"),
+    ("15", "+5 V", "G4:+V (MOS modules' 5 V side, LED trigger)"), ("16", "0 V Pi", "G4:-V (Pi GND)"),
+]
+# X3: field terminals, rail C (48 x DN-T12-A as drawn); field cores on the bottom, internal wires on top
+X3 = [
+    ("1", "HP+", "plate heater + (harness core 1), bridged 1-4; feed SSR1:2 (12 AWG)"),
+    ("2", "HP+", "plate heater + (core 3)"), ("3", "HP+", "plate heater + (core 5)"), ("4", "HP+", "plate heater + (core 7)"),
+    ("5", "HP-", "plate heater - (core 2), bridged 5-8; return to G5:-V (12 AWG)"),
+    ("6", "HP-", "plate heater - (core 4)"), ("7", "HP-", "plate heater - (core 6)"), ("8", "HP-", "plate heater - (core 8)"),
+    ("9", "HB+", "block heater + (block cable core 1), bridged 9-12; feed SSR2:2 (12 AWG)"),
+    ("10", "HB+", "block heater + (core 3)"), ("11", "HB+", "block heater + (core 5)"), ("12", "HB+", "block heater + (core 7)"),
+    ("13", "HB-", "block heater - (core 2), bridged 13-16; return to G5:-V (12 AWG)"),
+    ("14", "HB-", "block heater - (core 4)"), ("15", "HB-", "block heater - (core 6)"), ("16", "HB-", "block heater - (core 8)"),
+    ("17", "WAT", "water flow switch core 2 -> U10.7 WATER_OK"),
+    ("18", "+24V-S", "+24 V for the door sign's interlock contact (door-sign core 3; option #412) <- X2:3"),
+    ("19", "V1+", "G-01 argon main valve + <- KA1:14"), ("20", "V2+", "G-02 argon low-flow valve + <- KA2:14"),
+    ("21", "V3+", "G-03 vent valve + <- KA3:14"), ("22", "V4+", "G-04 trace-cell valve + <- KA4:14"),
+    ("23", "VIB+", "vibration motor (M3) <- KA5:11 (COM)"), ("24", "LED+", "LED drivers' trigger <- KA7:14 (+5 V)"),
+    ("25", "0V", "G-01 -; bridged 25-30; one wire to X2:7"), ("26", "0V", "G-02 -"), ("27", "0V", "G-03 -"),
+    ("28", "0V", "G-04 -"), ("29", "0V", "fan -"), ("30", "0V", "spare 0 V"),
+    ("31", "VIB-", "vibration motor return -> G6:Vout- (and KA5:12, the brake)"),
+    ("32", "LED-", "LED drivers' trigger return -> X2:16 (Pi GND)"),
+    ("33", "+24V", "fan +; bridged 33-38; one wire from X2:3"), ("34", "+24V", "room OX-6 (G-07) +"),
+    ("35", "+24V", "exhaust OX-6 (G-06) +"), ("36", "+24V", "AO3000 (G-05) 29 (+)"),
+    ("37", "+24V", "room OX-6 alarm relay COM"), ("38", "+24V", "spare +24 V"),
+    ("39", "0V-AI", "room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)"),
+    ("40", "0V-AI", "exhaust OX-6 -"), ("41", "0V-AI", "AO3000 30 (-) and 13 (mA -)"),
+    ("42", "AI-O2R", "room OX-6 4-20 mA -> MCC 128 CH2 (250 ohm shunt to AGND at the MCC 128)"),
+    ("43", "AI-O2E", "exhaust OX-6 4-20 mA -> MCC 128 CH1 (250 ohm shunt)"),
+    ("44", "AI-AO", "AO3000 12 (mA +) -> MCC 128 CH0 (250 ohm shunt)"),
+    ("45", "O2R-K", "room OX-6 alarm relay contact (closed = O2 OK) -> K4:A1"),
+    ("46", "K5+", "A1 X1 -> door-sign core 1 (K5 coil, option #412)"),
+    ("47", "K5-", "door-sign core 2 (K5 coil return) -> 0 V"),
+    ("48", "SIGN", "door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> U10.10"),
+]
+# X4: new, rail B: double-level feed-through terminals for the safety chain and the laser's signals.
+X4 = [
+    ("1", "CH1a", "A1 T11 -> station core 1"), ("2", "CH1b", "station core 2 + lid core 1"),
+    ("3", "CH1c", "lid core 2 + J1 trunk core 1"), ("4", "CH1d", "J1 trunk core 2 -> A1 T12"),
+    ("5", "CH2a", "A1 T21 -> station core 3"), ("6", "CH2b", "station core 4 + lid core 3"),
+    ("7", "CH2c", "lid core 4 + J1 trunk core 3"), ("8", "CH2d", "J1 trunk core 4 -> A1 T22"),
+    ("9", "NC3a", "+24 V -> station core 5 (E-stop NC3)"), ("10", "NC3b", "station core 6 -> KA6:11 (HEAT_EN)"),
+    ("11", "RSTa", "A1 T31 -> station core 9 (RESET)"), ("12", "RSTb", "station core 10 -> A1 T32"),
+    ("13", "KEYa", "station core 7 + laser core 5 (remote key)"), ("14", "KEYb", "station core 8 + laser core 6"),
+    ("15", "STa", "station core 11 + laser core 7 (remote START)"), ("16", "STb", "station core 12 + laser core 8"),
+    ("17", "RDY", "laser core 1 (Error/Ready) -> U10.4 LASER_READY"),
+    ("18", "ARM1", "laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; jumper to 19"),
+    ("19", "ARM2", "stack amber core"),
+    ("20", "EMI1", "laser core 3 (emission ON) -> U10.3 LASER_EMISSION; jumper to 21"),
+    ("21", "EMI2", "stack red core + station core 13 (EMISSION lamp +)"),
+    ("22", "LCOM1", "laser core 4 (common) -> X2:7 (0 V); jumper to 23"),
+    ("23", "LCOM2", "station core 14 (lamp -) + stack common core"),
+    ("24", "GRN", "KA8:14 (BEACON) -> stack green core"),
+    ("25", "MON+", "+24 V (X2:3) -> lid core 5 + J1 trunk core 5; jumper to 26"),
+    ("26", "MON+", "station core 15 (reserved: the monitor contacts' common)"),
+    ("27", "LID", "lid core 6 (NO 33-34) -> U10.8 LID_CLOSED"),
+    ("28", "BTMON", "J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input"),
+    ("29", "ESMON", "station core 16 (E-stop NO block): reserved for the supervisor run"),
+    ("30", "KYMON", "station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"),
+]
+
+# ------------------------------------------------------------------------------------------------------------------
+# 3. The wire list. (node, from, to, size, color, function). Sizes: 14 AWG mains, 12 AWG heater bus, 18 AWG 24 V
+#    control, 22 AWG Pi logic (README.md section 1.2). Colors: NFPA 79 / UL 508A practice for US panels.
+# ------------------------------------------------------------------------------------------------------------------
+AC_L, AC_N, PE, DCP, DC0, EXT, LOG = ("black", "white", "green/yellow", "blue", "white/blue", "orange", "violet")
+W = []
+
+
+def w(node, a, b, size, color, func, note=""):
+    W.append(dict(node=str(node), a=a, b=b, size=size, color=color, func=func, note=note))
+
+
+# --- 100: mains (EN 60204-1 / NFPA 79: 14 AWG MTW, 15 A branch)
+w(100, "X1:1", "Q1:1", "14 AWG", AC_L, "L in, to the main breaker")
+w(101, "X1:2", "Q1:3", "14 AWG", AC_N, "N in, to the main breaker")
+w(102, "Q1:2", "Q2:1", "14 AWG", AC_L, "L after Q1, to the branch breakers")
+w(102, "Q2:1", "Q3:1", "14 AWG", AC_L, "L link (twin ferrule at Q2:1)")
+w(102, "Q3:1", "Q4:1", "14 AWG", AC_L, "L link (twin ferrule at Q3:1)")
+w(103, "Q1:4", "X1:5", "14 AWG", AC_N, "N after Q1, to the N terminals")
+w(103, "X1:5", "X1:8", "14 AWG", AC_N, "N link")
+w(103, "X1:8", "X1:11", "14 AWG", AC_N, "N link")
+w(104, "Q2:2", "X1:4", "14 AWG", AC_L, "L2: the head's supplies")
+w(104, "X1:4", "G2:L", "14 AWG", AC_L, "+15 V supply's L (twin ferrule at X1:4)")
+w(104, "X1:4", "G3:L", "14 AWG", AC_L, "-15 V supply's L")
+w(103, "X1:5", "G2:N", "14 AWG", AC_N, "+15 V supply's N (twin ferrule at X1:5)")
+w(103, "X1:5", "G3:N", "14 AWG", AC_N, "-15 V supply's N")
+w(105, "Q3:2", "X1:7", "14 AWG", AC_L, "L3: control supplies")
+w(105, "X1:7", "G1:L", "14 AWG", AC_L, "24 V control supply's L (twin ferrule at X1:7)")
+w(105, "X1:7", "G4:L", "14 AWG", AC_L, "Pi 5 V supply's L")
+w(103, "X1:8", "G1:N", "14 AWG", AC_N, "24 V control supply's N (twin ferrule at X1:8)")
+w(103, "X1:8", "G4:N", "14 AWG", AC_N, "Pi 5 V supply's N")
+w(106, "Q4:2", "X1:10", "14 AWG", AC_L, "L4: heater supply")
+w(106, "X1:10", "G5:L", "14 AWG", AC_L, "heater supply's L")
+w(103, "X1:11", "G5:N", "14 AWG", AC_N, "heater supply's N")
+# --- PE (4.0015's bonds; the HDR supplies are Class II: no FG terminal, README.md 2.1)
+w("PE", "X1:3", "panel PE stud", "14 AWG", PE, "PE: the cord's earth to the back panel's stud (ring lug)")
+w("PE", "X1:6", "G1:FG", "14 AWG", PE, "PE: 24 V control supply")
+w("PE", "X1:12", "G5:FG", "14 AWG", PE, "PE: heater supply")
+w("PE", "panel PE stud", "door PE stud", "14 AWG", PE, "bond: door (braid or G/Y with ring lugs)")
+w("PE", "panel PE stud", "body PE stud", "14 AWG", PE, "bond: cabinet body")
+w("PE", "X1:12", "shield bar", "14 AWG", PE, "PE: the field cables' shield bar (README.md 3.4)")
+# --- 200: 24 V control power
+w(200, "G1:+V", "X2:1", "14 AWG", DCP, "+24 V from the control supply (sized for its 10 A)")
+w(201, "G1:-V", "X2:5", "14 AWG", DC0, "0 V from the control supply")
+w(201, "X2:8", "X1:9", "18 AWG", PE, "0 V bonded to PE at one point (earthed control circuit, EN 60204-1 9.4.3)")
+w(200, "X2:2", "A1:A1", "18 AWG", DCP, "G9SE supply +")
+w(201, "X2:6", "A1:A2", "18 AWG", DC0, "G9SE supply 0 V")
+w(200, "A1:A1", "A1:T33", "18 AWG", DCP, "T33 to +24 V: manual-reset mode (G9SE data sheet p. 11)")
+w(200, "X2:2", "G6:Vin+", "18 AWG", DCP, "12 V converter in +")
+w(201, "X2:6", "G6:Vin-", "18 AWG", DC0, "12 V converter in -")
+w(200, "X2:3", "X3:33", "18 AWG", DCP, "+24 V to the field group (X3 33-38)")
+w(201, "X2:7", "X3:25", "18 AWG", DC0, "0 V to the field group (X3 25-30)")
+w(201, "X2:7", "X4:22", "18 AWG", DC0, "0 V to the laser common (X4 22-23)")
+w(200, "X2:3", "X4:25", "18 AWG", DCP, "+24 V to the monitor contacts (X4 25-26)")
+w(200, "X2:3", "X4:9", "18 AWG", DCP, "+24 V to the E-stop's NC3 (K1's coil circuit)")
+w(200, "X2:4", "K4:11", "18 AWG", DCP, "+24 V to K4's contact (argon permit)")
+w(200, "K4:11", "KA3:11", "18 AWG", DCP, "+24 V link to the VENT relay's COM")
+w(200, "KA3:11", "KA4:11", "18 AWG", DCP, "+24 V link to the TRACE_SAMPLE relay's COM")
+w(200, "KA4:11", "KA8:11", "18 AWG", DCP, "+24 V link to the BEACON relay's COM")
+w(200, "X2:4", "K1:13", "18 AWG", DCP, "+24 V to K1's aux NO (K1_ON)")
+w(200, "K1:13", "K2:13", "18 AWG", DCP, "+24 V link to K2's aux NO (LIMIT_OK)")
+w(200, "X2:4", "U1:+24V", "18 AWG", DCP, "+24 V to the MOS modules' output side (bridged U1-U8)")
+w(201, "X2:8", "U1:0V", "18 AWG", DC0, "0 V to the MOS modules' output side (bridged U1-U8)")
+w(201, "X2:8", "KA1:A2", "18 AWG", DC0, "0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)")
+w(201, "X2:8", "K1:A2", "18 AWG", DC0, "0 V to K1's coil")
+w(201, "K1:A2", "K2:A2", "18 AWG", DC0, "0 V link to K2's coil")
+w(201, "X2:7", "U10.1:IN-", "18 AWG", DC0, "0 V to the opto inputs' input common (bridged U10.1-U10.10)")
+# --- 210: the door's controllers (through the hinge loop)
+w(200, "X2:4", "A3:12", "18 AWG", DCP, "SOLO plate: power + (door loop)")
+w(201, "X2:8", "A3:11", "18 AWG", DC0, "SOLO plate: power 0 V (door loop)")
+w(200, "A3:12", "A4:12", "18 AWG", DCP, "SOLO block: power + (on the door)")
+w(201, "A3:11", "A4:11", "18 AWG", DC0, "SOLO block: power 0 V (on the door)")
+w(200, "A4:12", "A5:7", "18 AWG", DCP, "CN708: power (24 VAC/VDC, no polarity)")
+w(201, "A4:11", "A5:8", "18 AWG", DC0, "CN708: power")
+w(200, "X2:4", "A5:10", "18 AWG", DCP, "CN708 relay COM (door loop)")
+w(212, "A5:11", "K2:A1", "18 AWG", DCP, "CN708 relay NO -> K2 coil (c3 = No: energized while OK, drops in alarm or "
+  "on power loss; manual M4628 p. 2)")
+w(213, "A3:2", "SSR1:3", "18 AWG", "red", "SOLO plate OUT1 + (voltage pulse, 14 V) -> SSR1 control + (door loop)")
+w(214, "A3:1", "SSR1:4", "18 AWG", "black", "SOLO plate OUT1 - -> SSR1 control -")
+w(215, "A4:2", "SSR2:3", "18 AWG", "red", "SOLO block OUT1 + -> SSR2 control +")
+w(216, "A4:1", "SSR2:4", "18 AWG", "black", "SOLO block OUT1 - -> SSR2 control -")
+w(217, "U11:A+", "A3:10", "Belden 3105A pair", "pair", "RS-485 DATA+ to the SOLO plate (address 1)")
+w(218, "U11:B-", "A3:9", "Belden 3105A pair", "pair", "RS-485 DATA- to the SOLO plate")
+w(217, "A3:10", "A4:10", "Belden 3105A pair", "pair", "RS-485 DATA+ on to the SOLO block (address 2)")
+w(218, "A3:9", "A4:9", "Belden 3105A pair", "pair", "RS-485 DATA-; 120 ohm across A4 9-10 (the bus's far end)")
+w(219, "U11:GND", "X2:8", "Belden 3105A drain", "drain", "RS-485 reference: the adapter's GND to 0 V; the shield's "
+  "drain at this end only")
+w("TC-P", "harness TC-P +", "A3:4", "type K, harness pair 1", "yellow/red", "plate TC (PID) straight to the SOLO "
+  "plate: no copper terminal in the loop")
+w("TC-L", "harness TC-L +", "A5:1", "type K, harness pair 2", "yellow/red", "plate TC (limit) straight to the CN708")
+w("TC-B", "block cable TC +", "A4:4", "type K, block cable pair", "yellow/red", "block TC straight to the SOLO block")
+# --- 300: safety (G9SE). The chain's series links between cables are made in X4 (two cores a terminal).
+w(301, "A1:T11", "X4:1", "18 AWG", DCP, "safety input 1 source: out to the station")
+w(304, "X4:4", "A1:T12", "18 AWG", DCP, "safety input 1 return, from J1 (beam tube, temperature switches)")
+w(305, "A1:T21", "X4:5", "18 AWG", DCP, "safety input 2 source")
+w(308, "X4:8", "A1:T22", "18 AWG", DCP, "safety input 2 return")
+w(311, "A1:T31", "X4:11", "18 AWG", DCP, "reset/feedback: out to the RESET button")
+w(312, "X4:12", "A1:T32", "18 AWG", DCP, "reset: back from the RESET button (no contactor feedback on the laser path)")
+w(310, "X4:10", "KA6:11", "18 AWG", DCP, "E-stop NC3 -> HEAT_EN relay COM")
+w(320, "KA6:14", "K1:A1", "18 AWG", DCP, "HEAT_EN relay NO -> K1 coil")
+w(330, "A1:X1", "K3:A1", "18 AWG", DCP, "G9SE aux output (PNP) -> K3 coil")
+w(330, "K3:A1", "U10.1:IN+", "18 AWG", DCP, "-> opto SAFETY_OK")
+w(330, "U10.1:IN+", "X3:46", "18 AWG", DCP, "-> door-sign relay K5 (option #412)")
+w(200, "X2:3", "X3:18", "18 AWG", DCP, "+24 V for the door sign's interlock contact (option #412)")
+w(201, "X3:47", "X3:25", "18 AWG", DC0, "K5 coil return to the 0 V field group (option #412)")
+w(201, "X2:8", "K3:A2", "18 AWG", DC0, "K3 coil 0 V (bridged with KA1-KA8 A2)")
+w(331, "K3:11", "k3stop core 1", "Belden 8723 pair 1", "pair", "K3 COM -> RTC4 LASER pin 9 (/STOP)")
+w(332, "K3:12", "k3stop core 2", "Belden 8723 pair 1", "pair", "K3 NC -> RTC4 LASER pin 5 (GND): closed when the chain "
+  "is open, so the card stops its list (hw/rtc4.py)")
+w(341, "A1:13", "interlock core 1", "interlock cable", "cable", "safety output 1 -> laser interlock channel 1 (pins open "
+  "on arrival)")
+w(342, "A1:14", "interlock core 2", "interlock cable", "cable", "safety output 1 return")
+w(343, "A1:23", "interlock core 3", "interlock cable", "cable", "safety output 2 -> laser interlock channel 2")
+w(344, "A1:24", "interlock core 4", "interlock cable", "cable", "safety output 2 return")
+w(201, "X2:8", "K4:A2", "18 AWG", DC0, "K4 coil 0 V")
+w(345, "X3:45", "K4:A1", "18 AWG", DCP, "room OX-6 alarm relay (closed = O2 OK) -> K4 coil")
+w(200, "X2:3", "X3:37", "18 AWG", DCP, "+24 V to the room OX-6 alarm relay's COM (X3:37 is in the bridged 33-38 group)",
+  "covered by the bridge; listed so the relay's feed is explicit")
+w(230, "K4:14", "KA1:11", "18 AWG", DCP, "argon permit (K4 NO) -> ARGON relay COM")
+w(230, "KA1:11", "KA2:11", "18 AWG", DCP, "argon permit -> ARGON_LOW relay COM")
+w(230, "KA2:11", "U10.6:IN+", "18 AWG", DCP, "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: "
+  "K4 is drawn with one CO)")
+# --- 400: heater power (12 AWG; the T3 bed's 16.7 A; F1's size belongs to the installation and power run)
+w(400, "G5:+V", "F1:1", "12 AWG", "red", "heater supply + -> F1")
+w(401, "F1:2", "K1:1", "12 AWG", "red", "F1 -> K1 pole 1 (line)")
+w(402, "K1:2", "K2:1", "12 AWG", "red", "K1 pole 1 (load) -> K2 pole 1 (line)")
+w(403, "K2:2", "SSR1:1", "12 AWG", "red", "heater bus -> SSR1 output + (twin ferrule at K2:2)")
+w(403, "K2:2", "SSR2:1", "12 AWG", "red", "heater bus -> SSR2 output +")
+w(404, "SSR1:2", "X3:1", "12 AWG", "red", "SSR1 output -> plate heaters + (X3 1-4 bridged)")
+w(405, "SSR2:2", "X3:9", "12 AWG", "red", "SSR2 output -> block heaters + (X3 9-12 bridged)")
+w(406, "X3:5", "G5:-V", "12 AWG", "black", "plate heaters - (X3 5-8 bridged) -> heater supply -")
+w(406, "X3:13", "G5:-V", "12 AWG", "black", "block heaters - (X3 13-16 bridged) -> heater supply - (twin ferrule)")
+w(406, "G5:-V", "X2:7", "18 AWG", DC0, "heater supply - to the control 0 V: one reference (the SOLO's voltage-pulse "
+  "outputs drive the SSRs' inputs, which are isolated; the bond keeps the heater bus from floating)")
+# --- 500: the Pi's outputs: GPIO (X5) -> MOS module -> relay coil -> field
+OUTS = [(1, 17, "ARGON"), (2, 27, "ARGON_LOW"), (3, 22, "VENT"), (4, 23, "TRACE_SAMPLE"), (5, 24, "VIBRATOR"),
+        (6, 25, "HEAT_EN"), (7, 4, "LEDS"), (8, 18, "BEACON")]
+PIN_OF = {2: 3, 3: 5, 4: 7, 14: 8, 15: 10, 17: 11, 18: 12, 27: 13, 22: 15, 23: 16, 24: 18, 25: 22, 7: 26, 5: 29,
+          6: 31, 19: 35, 16: 36, 20: 38, 21: 40}
+for k, g, nm in OUTS:
+    w(500 + k, f"X5:{PIN_OF[g]}", f"U{k}:IN+", "22 AWG", LOG, f"GPIO {g} ({nm}) -> MOS module {k} input")
+    w(510 + k, f"U{k}:OUT", f"KA{k}:A1", "18 AWG", DCP, f"MOS module {k} output -> relay KA{k} coil ({nm})")
+w("GND", "X5:6", "U1:IN-", "22 AWG", "black", "Pi GND -> MOS modules' input common (bridged U1-U8)")
+w(206, "X2:15", "U1:5V", "22 AWG", "red", "+5 V to the MOS modules' 5 V side (bridged; Weidmüller 8937920000, 9 mA "
+  "each)", "terminal names to check on the module (README.md 2.3)")
+w(521, "KA1:14", "X3:19", "18 AWG", DCP, "ARGON -> G-01")
+w(522, "KA2:14", "X3:20", "18 AWG", DCP, "ARGON_LOW -> G-02")
+w(523, "KA3:14", "X3:21", "18 AWG", DCP, "VENT -> G-03")
+w(524, "KA4:14", "X3:22", "18 AWG", DCP, "TRACE_SAMPLE -> G-04")
+w(525, "KA5:11", "X3:23", "18 AWG", DCP, "VIBRATOR COM -> motor (released: COM-NC shorts it, the brake)")
+w(526, "G6:Vout+", "KA5:14", "18 AWG", "red", "+12 V on the VIBRATOR relay's NO")
+w(527, "G6:Vout-", "KA5:12", "18 AWG", "black", "12 V return on the relay's NC (the brake, io-list G-09)")
+w(527, "G6:Vout-", "X3:31", "18 AWG", "black", "12 V return -> motor's other lead (twin ferrule at G6)")
+w(528, "X2:15", "KA7:11", "22 AWG", "red", "+5 V on the LEDS relay's COM (the LEDD1B trigger is TTL; README.md 3.6)")
+w(529, "KA7:14", "X3:24", "22 AWG", "red", "LEDS -> the drivers' trigger")
+w(206, "X2:16", "X3:32", "22 AWG", "black", "trigger return (Pi GND)")
+w(530, "KA8:14", "X4:24", "18 AWG", DCP, "BEACON -> stack green (SAFE TO OPEN)")
+# --- 600: inputs: field / panel -> opto -> GPIO (X5)
+INS = [(1, 14, "SAFETY_OK", "A1:X1 (wired above)"), (2, 15, "LASER_PS_ACTIVE", "X4:18"), (3, 16, "LASER_EMISSION", "X4:20"),
+       (4, 19, "LASER_READY", "X4:17"), (5, 20, "LIMIT_OK", "K2:14"), (6, 21, "ROOM_O2_OK", "argon permit (wired above)"),
+       (7, 2, "WATER_OK", "X3:17"), (8, 3, "LID_CLOSED", "X4:27"), (9, 7, "K1_ON", "K1:14"), (10, 5, "SIGN_LIT", "X3:48")]
+for k, g, nm, src in INS:
+    if not src.endswith("(wired above)"):
+        w(600 + k, src, f"U10.{k}:IN+", "18 AWG", EXT if src.startswith("X4:1") or src.startswith("X4:20") else DCP,
+          f"{nm} -> opto {k} input +", "orange: the laser's own 24 V, live with the cabinet off" if src in
+          ("X4:17", "X4:18", "X4:20") else "")
+    w(620 + k, f"U10.{k}:OUT", f"X5:{PIN_OF[g]}", "22 AWG", LOG, f"opto {k} output (NPN) -> GPIO {g} {nm} (pulled low "
+      "when the input is on; ftctl reads it active-low, pull_up=True)")
+w("GND", "X5:9", "U10.1:OUT-", "22 AWG", "black", "Pi GND -> the opto outputs' emitters (bridged U10.1-U10.10)")
+# --- 700: analog and thermocouples (MCC 128, MCC 134)
+w(701, "X3:44", "A2:MCC128 CH0", "22 AWG twisted with 709", "white", "AO3000 4-20 mA -> 1-5 V on a 250 ohm 0.1 % shunt "
+  "(CH0-AGND)")
+w(702, "X3:43", "A2:MCC128 CH1", "22 AWG twisted with 709", "white", "exhaust OX-6 4-20 mA (shunt CH1-AGND)")
+w(703, "X3:42", "A2:MCC128 CH2", "22 AWG twisted with 709", "white", "room OX-6 4-20 mA (shunt CH2-AGND)")
+w(709, "X3:39", "A2:MCC128 AGND", "22 AWG", "black", "the instruments' 0 V to AGND: the shunts' reference (one wire)")
+w("TC2", "box-air TC extension", "A2:MCC134 CH2", "type K extension", "green", "box air (MON6 probe) -> MCC 134 ch2 "
+  "(gland tc_ch2)")
+w("TC3", "stage-body TC extension", "A2:MCC134 CH3", "type K extension", "green", "stage body -> MCC 134 ch3 (gland "
+  "tc_ch3)")
+# --- 900: +-15 V and 5 V
+w(900, "G2:+V", "X2:9", "14 AWG", "red", "+15 V")
+w(901, "G2:-V", "X2:11", "14 AWG", "black", "+15 V supply's - = the midpoint (0 V head)")
+w(901, "G3:+V", "X2:11", "14 AWG", "black", "-15 V supply's + = the midpoint (twin ferrule at X2:11)")
+w(902, "G3:-V", "X2:13", "14 AWG", "violet", "-15 V")
+w(205, "G4:+V", "A2:USB-C +", "16 AWG", "red", "Pi 5 V through a USB-C power pigtail (5 A; README.md 3.7)")
+w(206, "G4:-V", "A2:USB-C -", "16 AWG", "black", "Pi 0 V")
+w(205, "G4:+V", "X2:15", "18 AWG", "red", "+5 V to X2:15 (twin ferrule at G4:+V)")
+w(206, "G4:-V", "X2:16", "18 AWG", "black", "Pi GND to X2:16 (twin ferrule at G4:-V)")
+w(206, "X2:16", "A2:MCC128 AGND", "18 AWG", "black", "Pi GND = AGND: tied to the instruments' 0 V through 709 and "
+  "to the control 0 V at X2", "the single 0 V / PE bond is X2:8 -> X1:9")
+# --- reserved for the supervisor run (an input per safety contact; README.md 2.4)
+for i, (term, what) in enumerate((("X4:28", "beam-tube switch NO 33-34 (BEAM_TUBE_IN)"),
+                                  ("X4:29", "E-stop NO block (ESTOP_OK)"), ("X4:30", "key switch NO4 (KEY_ON)"),
+                                  ("(none)", "spare: lid switch is already on LID_CLOSED"),
+                                  ("(none)", "spare"), ("(none)", "spare"))):
+    w(810 + i, term, "(input chosen by the supervisor run)", "18 AWG", DCP, f"reserved: {what}",
+      "no GPIO is left: an RS-485 input module on the SOLOs' bus (address 3) is the likely home (README.md 2.4)")
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# 4. Lengths of the panel wires: along the ducts (Manhattan), 75 mm a drop, 100 mm slack (estimate)
+# ------------------------------------------------------------------------------------------------------------------
+DUCT_V = dict(top=POS["ducts"]["top"]["v"], ab=POS["ducts"]["ab"]["v"], bc=POS["ducts"]["bc"]["v"], cd=105.0)
+VD_U = POS["ducts"]["vertical"]["u"]
+LOOP = 250.0      # the door's hinge loop (estimate: spiral wrap across the hinge with the door at 110 degrees)
+
+
+# which face of a device each terminal is on (top / bottom), from the makers' drawings where read (README.md 2):
+# breakers: line on top; supplies on rail A: AC in below, DC out on top (estimate); the G9SE: A1-X1 rows on top,
+# 13/14 and 23/24 at the bottom (Omron G9SE data sheet p. 12); PLC-RSC bases: coil (A1, A2) below, contact (11, 12,
+# 14) on top (estimate); MOS modules: 5 V input side on top, 24 V output side below (estimate); opto inputs: field
+# side below, GPIO side on top; X4: field side on top, internal below; X3: field side below, internal on top.
+def side(dev, t):
+    t0 = t.split()[0] if t else ""
+    if dev.startswith("Q"):
+        return "top" if t0 in ("1", "3") else "bottom"
+    if dev in ("G1", "G2", "G3", "G4"):
+        return "bottom" if t0 in ("L", "N", "FG") else "top"
+    if dev == "A1":
+        return "bottom" if t0 in ("13", "14", "23", "24") else "top"
+    if dev.startswith("KA") or dev in ("K3", "K4"):
+        return "bottom" if t0 in ("A1", "A2") else "top"
+    if dev.startswith("U10."):
+        return "bottom" if t0.startswith("IN") else "top"
+    if dev.startswith("U") and dev != "U11":
+        return "top" if t0.startswith("IN") or t0 == "5V" else "bottom"
+    if dev == "X4":
+        return "top"            # the field side; internal wires use the lower face (see panel_len)
+    if dev == "X3":
+        return "top"            # internal side (field cores come in below)
+    if dev in ("K1", "K2"):
+        return "bottom" if t0 == "2" else "top"
+    if dev == "F1":
+        return "bottom" if t0 == "1" else "top"
+    return "top"
+
+
+DUCT_OF = dict(A=dict(top="top", bottom="ab"), B=dict(top="ab", bottom="bc"), C=dict(top="bc", bottom="cd"),
+               D=dict(top="cd", bottom="cd"))
+
+
+def anchor(term, field=False):
+    """A terminal reference -> (u, v, duct, door)."""
+    dev, _, t = term.partition(":")
+    if dev == "panel PE stud":
+        return (PX0 + 20.0, PY0 + 20.0, "cd", False)
+    if dev in ("body PE stud", "shield bar"):
+        return (CAB_W - 20.0, 30.0, "cd", False)
+    if dev == "door PE stud":
+        return (20.0, 300.0, "hinge", False)
+    if dev not in MODEL_DEV and dev not in NEW_DEV:
+        return None
+    b = dev_box(dev)
+    uc = (b["u0"] + b["u1"]) / 2
+    if dev in ("X1", "X2", "X3", "X4") and t.split()[0].isdigit():
+        n = dict(X1=12, X2=16, X3=48, X4=NEW_DEV.get("X4", {}).get("n", 18))[dev]
+        k = int(t.split()[0]) - 1
+        if dev == "X4":
+            k //= 2
+        uc = b["u0"] + (k + 0.5) * (b["u1"] - b["u0"]) / n
+    if b["door"]:
+        return (uc, (b["v0"] + b["v1"]) / 2, "door", True)
+    vc = (b["v0"] + b["v1"]) / 2
+    rail = "A" if vc > 430 else "B" if vc > 240 else "C" if vc > 110 else "D"
+    sd = side(dev, t)
+    if dev == "X4":
+        sd = "top" if field else "bottom"
+    if dev == "X3":
+        sd = "bottom" if field else "top"
+    return (uc, b["v1"] if sd == "top" else b["v0"], DUCT_OF[rail][sd], False)
+
+
+LEFT_U = PX0 + 4.0       # wires may also cross between the A-B and B-C ducts (and up to the top duct) at the panel's
+                         # left edge, beside the rails' end clamps (estimate)
+
+
+def duct_path(ua, da, ub, db):
+    """Length along the ducts between (ua on duct da) and (ub on duct db)."""
+    if da == db:
+        return abs(ua - ub)
+    right = (VD_U - ua) + (VD_U - ub) + abs(DUCT_V[da] - DUCT_V[db])
+    if "cd" in (da, db):
+        return right
+    left = (ua - LEFT_U) + (ub - LEFT_U) + abs(DUCT_V[da] - DUCT_V[db])
+    return min(right, left)
+
+
+def panel_len(a, b):
+    pa, pb = anchor(a), anchor(b)
+    if pa is None or pb is None:
+        return None
+    if a.startswith("door PE") or b.startswith("door PE"):
+        return 400.0                     # a braid across the hinge (estimate)
+    (ua, va, da, door_a), (ub, vb, db, door_b) = pa, pb
+    if door_a and door_b:
+        return round(abs(ua - ub) + abs(va - vb) + 150.0, -1)
+    if door_a or door_b:                 # along the door to the hinge, the loop, then the A-B duct from its left end
+        (ud, vd, _, _), (uo, vo, do, _) = (pa, pb) if door_a else (pb, pa)
+        L = ud + LOOP + abs(vd - DUCT_V["ab"]) + abs(DUCT_V[do] - vo) + duct_path(PX0, "ab", uo, do)
+        return round(L + 150.0, -1)
+    L = abs(DUCT_V[da] - va) + abs(DUCT_V[db] - vb) + duct_path(ua, da, ub, db)
+    return round(L + 150.0 + 100.0, -1)
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# 5. Field cables: route (world way points, Manhattan), the run inside the cabinet, need, stock, gland
+# ------------------------------------------------------------------------------------------------------------------
+def poly(pts):
+    return sum(math.dist(p, q) for p, q in zip(pts, pts[1:]))
+
+
+def gl_world(g):
+    gd = GLANDS[g]
+    if gd["face"] == "bottom":
+        return to_world(gd["u"], -25.0, gd["w"])           # the gland's outer end, 25 below the bottom (est.)
+    return to_world(CAB_W + 25.0, gd["v"], gd["w"])        # right face (+y)
+
+
+CAB_W = 609.6      # the cabinet's width along u (24 in.)
+GLANDS = {k: dict(v) for k, v in POS["glands"].items()}
+for g in GLANDS.values():
+    g.setdefault("status", "drawn")
+# new glands (this design): the right side face (+y), 2-4 rows, inside they open into the vertical duct's foot
+NEW_GLANDS = [
+    ("laser_status", "right", 45.0, 45.0, "M20"), ("j1_trunk", "right", 45.0, 85.0, "M20"),
+    ("o2_room", "right", 45.0, 125.0, "M20"), ("lid", "right", 45.0, 165.0, "M16"),
+    ("ao3000", "right", 90.0, 45.0, "M16"), ("o2_exh", "right", 90.0, 80.0, "M16"),
+    ("water", "right", 90.0, 115.0, "M16"), ("valve_g01", "right", 90.0, 150.0, "M16"),
+    ("valve_g02", "right", 135.0, 45.0, "M16"), ("valve_g03", "right", 135.0, 80.0, "M16"),
+    ("valve_g04", "right", 135.0, 115.0, "M16"), ("vibrator", "right", 135.0, 150.0, "M16"),
+    ("led_trig", "right", 180.0, 45.0, "M16"), ("k3_stop", "right", 180.0, 80.0, "M16"),
+    ("tc_ch2", "right", 180.0, 115.0, "M16"), ("tc_ch3", "right", 180.0, 150.0, "M16"),
+    ("door_sign", "right", 225.0, 45.0, "M16"), ("camera", "bottom", None, None, "M32"),
+]
+for name, face, v, wv, th in NEW_GLANDS:
+    if face == "bottom":
+        GLANDS[name] = dict(face="bottom", u=575.0, w=100.0, thread=th, status="new")
+    else:
+        GLANDS[name] = dict(face="right", v=v, w=wv, thread=th, status="new")
+
+# (key, name, cable part, OD mm, shielded, gland, cabinet end (terminal ref for the inside run), far end, way points
+#  from the far end to the gland (world), stock lengths, status, notes)
+LZ = -272.6 + 112.6            # the laser's control sockets' height (ft_electrical lz)
+BENCH = -272.6
+FIELD = []
+
+
+def fc(key, name, cable, od, shield, gland, inside_to, far, way, stock, status="new", notes="", fixed=False,
+       inside=None):
+    FIELD.append(dict(key=key, name=name, cable=cable, od=od, shield=shield, gland=gland, inside_to=inside_to,
+                      far=far, way=way, stock=stock, status=status, notes=notes, fixed=fixed, inside=inside))
+
+
+def g_(name):
+    return gl_world(name)
+
+
+def via_right_face(far_pts, gname, y_out=470.0):
+    """Way points that bring a cable from a bench-level run up behind the cabinet's right face into gland gname."""
+    gx, gy, gz = g_(gname)
+    return far_pts + [(gx, y_out, far_pts[-1][2]), (gx, y_out, gz), (gx, gy, gz)]
+
+
+STOCK_M = (1000, 2000, 3000, 5000, 7500, 10000)
+# the drawn cables' stock lengths (ft_electrical.CABLE)
+DRAWN_STOCK = dict(xy2=(2000, 3000, 5000), pm15=(3000, 5000), laser=(2000, 3000, 5000), interlock=(3000, 5000),
+                   station=(2000, 3000), stack=(2000, 3000), heater=(3000, 5000), fan=(2000, 3000), eth=(2000, 3000),
+                   mains_pc=(1800, 3000), mains_cab=(3000,), hose=(3000, 5000), zaber48=(1800,), zaber_ac=(1800,),
+                   tc_ext=(5000, 10000))
+# the drawn cables (ft_electrical): their routes are the model's; here they get the run inside the cabinet
+DRAWN = {c["name"]: c for c in POS["cables"]}
+
+
+def drawn(key_name, gland, inside_to, notes=""):
+    c = next(v for k, v in DRAWN.items() if k.startswith(key_name))
+    FIELD.append(dict(key=c["key"], name=c["name"], cable="(as drawn)", od=None, shield=None, gland=gland,
+                      inside_to=inside_to, far=None, way=None, stock=None, status="drawn", notes=notes,
+                      fixed=c["fixed"], route=c["route_mm"], extra=c["extra_mm"], drawn_need=c["need_mm"],
+                      drawn_stock=c["stock_mm"]))
+
+
+def build_field():
+    drawn("Interlock-station cable", "station", "X4:1",
+          "now LAPP OELFLEX CLASSIC 110 18G0.5 (1119018, 10.5 mm), not 12 x 0.5: 14 cores used, 3 reserved (README 3.1)")
+    drawn("Stack-light cable", "stack", "X4:21")
+    drawn("Laser interlock cable", "interlock", "A1:13", "lands on the G9SE's 13-14, 23-24 directly; the laser end is "
+          "open until the 2015 laser arrives")
+    drawn("Heater and thermocouple harness", "heater", "X3:1", "its two type K pairs run on to the door (SOLO plate, "
+          "CN708): add the door loop to their length")
+    drawn("Well-block heater and TC cable", "block", "X3:9", "its type K pair runs on to the SOLO block on the door")
+    drawn("Fan cable", "fan", "X3:29")
+    drawn("+-15 V cable", "pm15", "X2:10")
+    drawn("Ethernet, the PC to the Pi node", "eth", "A2:ETH", "a patch cord: only the slack counts")
+    drawn("Mains cord into the cabinet", "mains", "X1:1")
+    for ch, nm in (("ch0", "window ring"), ("ch1", "beam tube")):
+        drawn(f"Type K extension cable, {nm}", f"tc_{ch}", "A2:MCC134", "inside run already in the model's need")
+    # --- the new cables
+    ls = (-350.0, 300.0, LZ)                        # the laser's control socket (position est.; pins open on arrival)
+    fc("laser_status", "Laser status and remote cable: Error/Ready, PS active, emission ON, common; remote key; remote "
+       "START", "LAPP OELFLEX CLASSIC 110 CY 12G0.5 (1135012)", 11.3, True, "laser_status", "X4:17",
+       "laser control socket (connector and pins open until the 2015 laser arrives)",
+       [ls, (-200.0, 300.0, LZ), (-200.0, 300.0, 25.0), (30.0, 300.0, 25.0), (120.0, 300.0, -60.0),
+        (430.0, 300.0, -60.0), (430.0, 470.0, -60.0)], STOCK_M,
+       notes="beside the interlock cable as far as x 430, then behind the cabinet to its right face")
+    fc("j1_trunk", "Gantry safety trunk: J1 (beam-tube switch, four temperature switches) to the cabinet",
+       "LAPP OELFLEX CLASSIC 110 12G0.5 (1119012)", 8.9, False, "j1_trunk", "X4:3",
+       "J1 junction box on the gantry beside the beam-tube switch (position est.)",
+       [(140.0, -30.0, 300.0), (240.0, -30.0, 300.0), (240.0, 212.0, 300.0), (260.0, 212.0, 300.0),
+        (260.0, 212.0, 50.0), (260.0, 470.0, 50.0)], STOCK_M,
+       notes="down the back-right post with the +-15 V cable")
+    lid = bbox("Lid interlock: Omron D4NS-2CF")
+    fc("lid", "Lid switch cable: D4NS NC1, NC2 to the chain, NO to LID_CLOSED",
+       "LAPP OELFLEX CLASSIC 110 7G0.5 (1119007)", 6.7, False, "lid", "X4:2", "lid switch D4NS, conduit entry (model)",
+       [((lid[0] + lid[3]) / 2, (lid[1] + lid[4]) / 2, lid[2]), (200.0, -122.0, lid[2]), (200.0, -122.0, -235.0),
+        (350.0, -122.0, -235.0), (350.0, 230.0, -235.0), (350.0, 230.0, -75.0), (350.0, 470.0, -75.0)], STOCK_M,
+       notes="with the heater harness along the bench front and up behind the PC")
+    g01 = bbox("Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): din plug")
+    o2r = bbox("Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4")
+    gp_run = [(-380.0, -300.0, -200.0), (-380.0, -300.0, -260.0), (430.0, -300.0, -260.0), (430.0, 470.0, -260.0)]
+    fc("valve_g01", "Valve cable G-01 (argon main, DIN plug)", "LAPP OELFLEX CLASSIC 110 3G0.75 (1119103)", 5.7, False,
+       "valve_g01", "X3:19", "G-01's DIN 43650-A plug (model)",
+       [(g01[3], (g01[1] + g01[4]) / 2, (g01[2] + g01[5]) / 2), (-380.0, -220.0, 160.0), (-380.0, -300.0, 160.0)]
+       + gp_run, STOCK_M, notes="down the gas panel's right edge, along the bench's front under the base frame, "
+       "back past the PC to the cabinet (shared with G-02, G-03 and the room OX-6)")
+    j2 = (-470.0, -305.0, -100.0)                   # J2 on the gas panel's back face (position est.)
+    for k, (nm, ref) in enumerate((("G-02 (argon low flow)", "Gas panel: argon low-flow valve G-02"),
+                                   ("G-03 (vent)", "Gas panel: vent valve G-03"))):
+        fc(f"valve_g0{k + 2}", f"Valve cable {nm}: from J2 on the gas panel", "LAPP OELFLEX CLASSIC 110 3G0.75 "
+           "(1119103)", 5.7, False, f"valve_g0{k + 2}", f"X3:{20 + k}", "J2 junction box on the gas panel (the "
+           "coil's 18 in. leads come to it in liquid-tight conduit)", [j2, (-380.0, -305.0, -100.0)] + gp_run, STOCK_M)
+    g04 = bbox("Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): conduit hub")
+    fc("valve_g04", "Valve cable G-04 (trace-cell isolation): from J3 at the valve", "LAPP OELFLEX CLASSIC 110 3G0.75 "
+       "(1119103)", 5.7, False, "valve_g04", "X3:22", "J3 junction box on G-04's conduit hub (model hub)",
+       [((g04[0] + g04[3]) / 2, g04[4], (g04[2] + g04[5]) / 2), (-205.0, 470.0, -175.0), (430.0, 470.0, -175.0)],
+       STOCK_M, notes="along the bench's back behind the analyzer and the exhaust line")
+    fc("o2_room", "Room O2 monitor G-07 (OX-6): 24 V, 4-20 mA, alarm relay", "LAPP OELFLEX CLASSIC 110 CY 7G0.5 "
+       "(1135007)", 8.9, True, "o2_room", "X3:42", "OX-6's 4 x 4 box on the gas panel's face (model)",
+       [((o2r[0] + o2r[3]) / 2, o2r[4], o2r[2]), (-380.0, -300.0, o2r[2])] + gp_run, STOCK_M)
+    o2e = bbox("Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4")
+    fc("o2_exh", "Exhaust O2 transmitter G-06 (OX-6): 24 V, 4-20 mA", "LAPP OELFLEX CLASSIC 110 CY 4G0.5 (1135004)",
+       7.9, True, "o2_exh", "X3:43", "OX-6's 4 x 4 box on its stand by the HEPA (model)",
+       [((o2e[0] + o2e[3]) / 2, o2e[4], o2e[5]), ((o2e[0] + o2e[3]) / 2, 400.0, o2e[5]), (430.0, 400.0, o2e[5]),
+        (430.0, 470.0, o2e[5])], STOCK_M)
+    ao = bbox("Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): cord grips")
+    fc("ao3000", "Trace O2 analyzer G-05 (AO3000): 24 V (29, 30), 4-20 mA (12, 13)", "LAPP OELFLEX CLASSIC 110 CY "
+       "5G0.5 (1135005)", 8.4, True, "ao3000", "X3:44", "AO3000's rear cord grips (model)",
+       [((ao[0] + ao[3]) / 2, ao[4], (ao[2] + ao[5]) / 2), ((ao[0] + ao[3]) / 2, 470.0, (ao[2] + ao[5]) / 2),
+        (430.0, 470.0, (ao[2] + ao[5]) / 2)], STOCK_M)
+    fc("water", "Head cooling-water flow switch (H-03), in the return hose", "LAPP OELFLEX CLASSIC 110 3G0.5 "
+       "(1119003)", 5.1, False, "water", "X3:17", "flow switch in the return hose at the bench's front right (est.)",
+       [(290.0, -300.0, -150.0), (350.0, -300.0, -150.0), (350.0, 230.0, -150.0), (350.0, 230.0, -75.0),
+        (350.0, 470.0, -75.0)], STOCK_M, notes="the flow switch itself is not chosen (io-list H-03)")
+    vb = bbox("Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)")
+    fc("vibrator", "Vibration motor (M3) cable, on from the box's back-wall gland", "Kabeltronik PURtronic Highflex "
+       "2 x 0.14 mm2 (as drawn inside the box)", 4.0, False, "vibrator", "X3:23", "box back wall's spare M16 gland "
+       "(model: the drawn cable ends here)",
+       [((vb[0] + 10.0), vb[4], 30.0), ((vb[0] + 10.0), 290.5, -10.0), (130.0, 290.5, -10.0), (240.0, 290.5, 35.0),
+        (240.0, 470.0, 35.0)], STOCK_M, notes="one length from the motor: order the drawn rolling-loop part plus this "
+       "run; 0.75 A over 2 x ~2.5 m of 0.14 mm2 drops ~0.5 V (estimate)")
+    led = bbox("LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3")
+    fc("led_trig", "LED drivers' trigger (LEDS relay, +5 V TTL) to the two LEDD1B MOD IN jacks",
+       "LAPP OELFLEX CLASSIC 110 CY 2X0.75 (1135802)", 7.4, True, "led_trig", "X3:24",
+       "a BNC tee at the drivers, then two RG58 jumpers to MOD IN (model: drivers on the bench front)",
+       [((led[0] + led[3]) / 2, led[4], led[5]), (350.0, led[4], led[5]), (350.0, 230.0, -150.0),
+        (350.0, 470.0, -150.0)], STOCK_M)
+    pc_rtc = (583.0, 330.0, BENCH + 31.0)            # A6: the RTC breakout box behind the PC (position est.)
+    fc("k3_stop", "K3 to the RTC4's /STOP: one shielded pair to the RTC breakout box (A6)", "Belden 8723 (2 pairs "
+       "22 AWG, foil)", 4.1, True, "k3_stop", "K3:11", "A6, the RTC breakout box behind the PC (est.)",
+       [pc_rtc, (583.0, 470.0, pc_rtc[2])], STOCK_M)
+    bx = bbox("Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)")
+    fc("tc_ch2", "Type K extension, box-air probe to the MCC 134 ch2", "Labfacility XS-752-D (as C7)", 4.0, False,
+       "tc_ch2", "A2:MCC134", "box-air probe's cold end behind the back wall (model) + IM-K-F socket",
+       [((bx[0] + bx[3]) / 2, bx[4], bx[5]), (240.0, bx[4], 35.0), (240.0, 470.0, 35.0)], (5000, 10000))
+    zs = bbox("Zaber X-VSR20A knob, M8 receptacles, terminal block, LED")
+    fc("tc_ch3", "Type K extension, stage-body patch to the MCC 134 ch3 (patch not drawn: position est.)",
+       "Labfacility XS-752-D (as C7)", 4.0, False, "tc_ch3", "A2:MCC134", "a patch TC on the vertical stage (est.)",
+       [((zs[0] + zs[3]) / 2, zs[4], zs[5]), (240.0, 290.5, -150.0), (240.0, 470.0, -150.0)], (5000, 10000))
+    fc("door_sign", "Door-sign cable (option #412): K5 coil from G9SE X1, SIGN_LIT back", "LAPP OELFLEX CLASSIC 110 "
+       "4G0.5 (1119004)", 5.7, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
+       "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
+       "ordering")
+    cam = bbox("Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)")
+    fc("camera", "Layer camera link: CSI-2 over HDMI (an extension pair at each end)", "HDMI cable, 2 m class, CL2 "
+       "(est.)", 7.0, True, "camera", "A2:CAM0", "the HQ camera on its post (model)",
+       [((cam[0] + cam[3]) / 2, cam[4], cam[5]), (-128.0, 212.0, cam[5]), (260.0, 212.0, cam[5]),
+        (260.0, 212.0, 50.0), (537.0, 212.0, 50.0)], (2000, 3000, 5000),
+       notes="a ribbon would need ~2.5 m: too long for CSI-2 on FPC; the HDMI plug passes the M32 gland's body before "
+       "its seal goes on (README 3.7)")
+
+
+def inside_len(gland, term):
+    """Gland -> terminal along the cabinet's ducts (mm, Manhattan)."""
+    gd = GLANDS[gland]
+    pa = anchor(term, field=True) if term.split(":")[0] in MODEL_DEV or term.split(":")[0] in NEW_DEV else None
+    if pa is None:
+        pa = (300.0, 330.0, "ab", False)            # the Pi's terminals (MCC 134/128, Ethernet)
+    ut, vt, dt, _ = pa
+    if gd["face"] == "bottom":
+        ug, vg = gd["u"], 0.0
+        L = abs(VD_U - ug) + 40.0
+    else:
+        ug, vg = CAB_W, gd["v"]
+        L = (CAB_W - VD_U)
+    L += abs(DUCT_V[dt] - vg) + abs(VD_U - ut) + abs(DUCT_V[dt] - vt)
+    return round(L)
+
+
+def field_rows():
+    rows = []
+    for c in FIELD:
+        g = c["gland"]
+        if c["status"] == "drawn":
+            route = c["route"]
+            extra_model = c["extra"]
+            ins = 0 if extra_model else inside_len(g, c["inside_to"])
+            ins_cnt = 0 if c["fixed"] else ins
+            need = round((route + extra_model + ins_cnt) * 1.05 + (0 if c["fixed"] else 300))
+            st = next((s for s in DRAWN_STOCK[c["key"]] if s >= need), None)
+            rows.append(dict(key=c["key"], cable=c["name"], part=c["cable"], od_mm="", gland=g,
+                             thread=GLANDS[g]["thread"], gland_status=GLANDS[g]["status"], far_end="(as drawn)",
+                             route_mm=route, inside_mm=ins, need_mm=need, stock_mm=st,
+                             drawn_need_mm=c["drawn_need"], drawn_stock_mm=c["drawn_stock"],
+                             change=("stock " + str(c["drawn_stock"]) + " -> " + str(st)) if st != c["drawn_stock"]
+                             else "", basis="route: model; inside run: model (ducts); rule as ft_electrical",
+                             status="drawn", notes=c["notes"]))
+            continue
+        if c["way"] is None:
+            route = None
+        else:
+            pts = list(c["way"]) + [g_(g)]
+            route = round(poly(pts))
+        ins = inside_len(g, c["inside_to"])
+        need = None if route is None else round((route + ins) * 1.05 + 300)
+        st = None if need is None else next((s for s in c["stock"] if s >= need), None)
+        rows.append(dict(key=c["key"], cable=c["name"], part=c["cable"], od_mm=c["od"], gland=g,
+                         thread=GLANDS[g]["thread"], gland_status=GLANDS[g]["status"], far_end=c["far"],
+                         route_mm=route, inside_mm=ins, need_mm=need, stock_mm=st, drawn_need_mm="",
+                         drawn_stock_mm="", change="new", basis="route: model way points + estimate; rule as "
+                         "ft_electrical (x 1.05 + 300)", status=c["status"], notes=c["notes"]))
+    return rows
+
+
+# off-cabinet cables (no gland): the scope's six signals, the laser's serial line, the photodiode's supply
+OFFCAB = []
+
+
+def oc(key, name, part, a, b, way, stock, notes="", status="new", fixed=False):
+    route = round(poly([a] + list(way) + [b])) if way is not None else None
+    need = None if route is None else round(route * 1.05 + (0 if fixed else 0))
+    st = None if need is None else next((s for s in stock if s >= need), None)
+    OFFCAB.append(dict(key=key, cable=name, part=part, route_mm=route, need_mm=need, stock_mm=st, status=status,
+                       notes=notes))
+
+
+def build_offcab():
+    sc = bbox("Digitizer: PicoScope 4824A (MON8)")
+    xs = lambda ch: sc[0] + 20.0 + "ABCDEFGH".index(ch) * 21.0          # noqa: E731  BNCs across the front (est.)
+    ys, zs = sc[1] - 15.0, sc[2] + 19.0                                  # in front of the scope's front face
+    pd = bbox("Photodiode branch detector: Thorlabs PDA36A2")
+    oc("scope_A", "Scope A: photodiode PDA36A2 BNC -> PicoScope ch A", "RG58 C/U, BNC male both ends (3 m class)",
+       ((pd[0] + pd[3]) / 2, pd[4], (pd[2] + pd[5]) / 2), (xs("A"), ys, zs),
+       [(-275.0, 212.0, 560.0), (260.0, 212.0, 560.0), (260.0, 212.0, -250.0), (430.0, 212.0, -250.0),
+        (430.0, ys, -250.0)], (1000, 2000, 3000, 5000), notes="over the gantry and down the back-right post with "
+       "the head's cables, round the scope's side to its front")
+    ae = bbox("AE cable to the decoupler, RG58C/U (MON5)")
+    oc("scope_B", "Scope B: AE decoupler output -> PicoScope ch B", "RG58 C/U, BNC male both ends (0.5 m class)",
+       (420.0, -150.0, BENCH + 20.0), (xs("B"), ys, zs), [(420.0, ys, BENCH + 20.0)], (500, 1000, 2000),
+       notes="the decoupler sits on the bench by the scope; the drawn RG58 from the sensor reaches it (its route: "
+       f"from z {ae[2]:.0f} at x {ae[0]:.0f} down to the bench and on to x 420, about "
+       f"{abs(ae[2] - BENCH) + abs(420 - ae[0]) + 100:.0f} mm, est.)")
+    rtc = (583.0, 330.0, BENCH + 15.0)
+    oc("scope_C", "Scope C: LASERON copy, A6 breakout -> PicoScope ch C", "RG58 C/U, BNC male both ends (1 m class)",
+       rtc, (xs("C"), ys, zs), [(430.0, 330.0, BENCH + 15.0), (430.0, ys, BENCH + 15.0)], (1000, 2000, 3000))
+    oc("scope_D", "Scope D: layer marker (RTC4 EXTENSION 1 bit 0), A6 -> PicoScope ch D", "RG58 C/U, BNC male both "
+       "ends (1 m class)", rtc, (xs("D"), ys, zs), [(430.0, 330.0, BENCH + 15.0), (430.0, ys, BENCH + 15.0)],
+       (1000, 2000, 3000), notes="EXTENSION 1 is the RTC4's 16-bit digital port: a ribbon from it into A6")
+    oc("scope_E", "Scope E: laser power monitor (pins 13/14) -> PicoScope ch E", "RG58 C/U, BNC male both ends "
+       "(3 m class) + a BNC-to-wire adapter at the laser's connector", (-350.0, 300.0, LZ), (xs("E"), ys, zs),
+       [(-200.0, 300.0, LZ), (-200.0, 300.0, BENCH + 15.0), (430.0, 300.0, BENCH + 15.0), (430.0, ys, BENCH + 15.0)],
+       (1000, 2000, 3000, 5000), notes="laser end open until the 2015 laser arrives")
+    oc("scope_F", "Scope F: BUSY OUT (RTC5 only; the RTC4 has none) -> PicoScope ch F", "RG58 C/U, BNC male both ends "
+       "(1 m class)", rtc, (xs("F"), ys, zs), [(430.0, 330.0, BENCH + 15.0), (430.0, ys, BENCH + 15.0)],
+       (1000, 2000, 3000), status="RTC5 only", notes="not fitted with the RTC4 (hw/rtc4.py: no BUSY OUT)")
+    oc("laser_serial", "Laser RS-232: PC USB -> FTDI USB-RS232 adapter (DB9 M) -> straight DB9 M-F extension -> "
+       "laser RS-232 (57,600 8N1)", "USB-RS232 adapter, FTDI chip, 1.8 m + DB9 M-F straight extension, 2 m class",
+       (560.0, 270.0, -150.0), (-350.0, 300.0, LZ), [(430.0, 300.0, -150.0), (-200.0, 300.0, -150.0)],
+       (1800, 3600), notes="laser end: the standard YLR puts Tx/Rx/common on pins 5/6/7 of its control connector; "
+       "the EOS unit's port is open until it arrives")
+    oc("pd_supply", "Photodiode +-12 V: Thorlabs LDS12B's own cord to the PDA36A2", "LDS12B (supplied cord; length "
+       "to check on arrival)", ((pd[0] + pd[3]) / 2, pd[1], pd[5]), (-330.0, -300.0, BENCH + 30.0),
+       [(-330.0, (pd[1] + pd[4]) / 2, pd[5]), (-330.0, -300.0, pd[5])], (1800,), fixed=True,
+       notes="down the gantry's left front post to the supply on the bench; check the cord's length")
+    oc("ae_supply", "AE decoupler's 28 V supply (Vallen DCPL2 class: 28-30 VDC, 70 mA)", "wall adapter, 28 V (not "
+       "chosen)", (420.0, -150.0, BENCH + 20.0), (420.0, -300.0, BENCH), [], (1800,), status="not chosen",
+       notes="io-list P-08: no supply is listed for the decoupler")
+
+
+FERRULE = {"14 AWG": "2.5 mm2", "12 AWG": "4 mm2", "16 AWG": "1.5 mm2", "18 AWG": "1.0 mm2", "22 AWG": "0.34 mm2"}
+
+
+def write_csv(path, rows, fields=None):
+    fields = fields or list(rows[0].keys())
+    with open(path, "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        wr.writeheader()
+        for r in rows:
+            wr.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in fields})
+
+
+def main():
+    _add_new()
+    build_field()
+    build_offcab()
+    # wire list with lengths and wire numbers
+    seq = {}
+    rows = []
+    for r in W:
+        seq[r["node"]] = seq.get(r["node"], 0) + 1
+        L = panel_len(r["a"], r["b"])
+        rows.append(dict(wire=f"{r['node']}-{seq[r['node']]}", node=r["node"], from_=r["a"], to=r["b"],
+                         size=r["size"], color=r["color"],
+                         ferrule=FERRULE.get(r["size"].split(" twisted")[0], ""),
+                         length_mm=L if L else "", function=r["func"], note=r["note"]))
+    for r in rows:
+        r["from"] = r.pop("from_")
+    write_csv(OUT / "wire-list.csv", rows, ["wire", "node", "from", "to", "size", "color", "ferrule", "length_mm",
+                                            "function", "note"])
+    terms = [dict(strip="X1", pos=p, label=l, use=u) for p, l, u in X1] + \
+            [dict(strip="X2", pos=p, label=l, use=u) for p, l, u in X2] + \
+            [dict(strip="X3", pos=p, label=l, use=u) for p, l, u in X3] + \
+            [dict(strip="X4", pos=p, label=l, use=u, level=("upper" if int(p) % 2 else "lower")) for p, l, u in X4]
+    write_csv(OUT / "terminals.csv", terms, ["strip", "pos", "level", "label", "use"])
+    fr = field_rows()
+    write_csv(OUT / "field-cables.csv", fr)
+    write_csv(OUT / "off-cabinet-cables.csv", OFFCAB)
+    return rows, terms, fr
+
+
+if __name__ == "__main__":
+    rows, terms, fr = main()
+    print(len(rows), "wires;", len(terms), "terminals;", len(fr), "field cables;", len(OFFCAB), "off-cabinet")
+    for r in fr:
+        print(f"{r['key']:13s} {str(r['route_mm']):>5s} +{str(r['inside_mm']):>4s} -> need {str(r['need_mm']):>5s} "
+              f"stock {str(r['stock_mm']):>5s} {r['change']}")
+    for r in OFFCAB:
+        print(f"{r['key']:13s} {str(r['route_mm']):>5s} need {str(r['need_mm']):>5s} stock {str(r['stock_mm'])}")

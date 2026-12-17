@@ -1,0 +1,107 @@
+strip,pos,level,label,use
+X1,1,,L in,mains cord L (black) -> Q1:1
+X1,2,,N in,mains cord N (white) -> Q1:3
+X1,3,,PE,mains cord PE (green) -> PE (DN-G10 on the rail) -> panel PE stud
+X1,4,,L2 (Q2),"Q2:2 -> G2:L, G3:L"
+X1,5,,N,"Q1:4 -> N bus -> G2:N, G3:N"
+X1,6,,PE,"PE: G1:FG, the panel's PE stud"
+X1,7,,L3 (Q3),"Q3:2 -> G1:L, G4:L"
+X1,8,,N,"N bus -> G1:N, G4:N"
+X1,9,,PE,PE: 0 V bond from X2:8 (earthed control circuit)
+X1,10,,L4 (Q4),Q4:2 -> G5:L
+X1,11,,N,N bus -> G5:N
+X1,12,,PE,PE: G5:FG; shield bar
+X2,1,,+24 V,G1:+V in; bridged 1-4
+X2,2,,+24 V,"G6:Vin+, A1 (G9SE) A1"
+X2,3,,+24 V,"-> X3, X4 feeds"
+X2,4,,+24 V,"-> door (A3-A5), K-coil commons"
+X2,5,,0 V,G1:-V in; bridged 5-8
+X2,6,,0 V,"G6:Vin-, A1 A2"
+X2,7,,0 V,"-> X3, X4 returns"
+X2,8,,0 V,-> X1:9 PE bond; door
+X2,9,,+15 V,G2:+V; bridged 9-10
+X2,10,,+15 V,"pm15 cable core 1 (head POWER IN 4, 5, 9)"
+X2,11,,0 V head,G2:-V and G3:+V (midpoint); bridged 11-12
+X2,12,,0 V head,"pm15 core 2 (pins 3, 7, 8)"
+X2,13,,-15 V,G3:-V; bridged 13-14
+X2,14,,-15 V,"pm15 core 3 (pins 1, 2, 6)"
+X2,15,,+5 V,"G4:+V (MOS modules' 5 V side, LED trigger)"
+X2,16,,0 V Pi,G4:-V (Pi GND)
+X3,1,,HP+,"plate heater + (harness core 1), bridged 1-4; feed SSR1:2 (12 AWG)"
+X3,2,,HP+,plate heater + (core 3)
+X3,3,,HP+,plate heater + (core 5)
+X3,4,,HP+,plate heater + (core 7)
+X3,5,,HP-,"plate heater - (core 2), bridged 5-8; return to G5:-V (12 AWG)"
+X3,6,,HP-,plate heater - (core 4)
+X3,7,,HP-,plate heater - (core 6)
+X3,8,,HP-,plate heater - (core 8)
+X3,9,,HB+,"block heater + (block cable core 1), bridged 9-12; feed SSR2:2 (12 AWG)"
+X3,10,,HB+,block heater + (core 3)
+X3,11,,HB+,block heater + (core 5)
+X3,12,,HB+,block heater + (core 7)
+X3,13,,HB-,"block heater - (core 2), bridged 13-16; return to G5:-V (12 AWG)"
+X3,14,,HB-,block heater - (core 4)
+X3,15,,HB-,block heater - (core 6)
+X3,16,,HB-,block heater - (core 8)
+X3,17,,WAT,water flow switch core 2 -> U10.7 WATER_OK
+X3,18,,+24V-S,+24 V for the door sign's interlock contact (door-sign core 3; option #412) <- X2:3
+X3,19,,V1+,G-01 argon main valve + <- KA1:14
+X3,20,,V2+,G-02 argon low-flow valve + <- KA2:14
+X3,21,,V3+,G-03 vent valve + <- KA3:14
+X3,22,,V4+,G-04 trace-cell valve + <- KA4:14
+X3,23,,VIB+,vibration motor (M3) <- KA5:11 (COM)
+X3,24,,LED+,LED drivers' trigger <- KA7:14 (+5 V)
+X3,25,,0V,G-01 -; bridged 25-30; one wire to X2:7
+X3,26,,0V,G-02 -
+X3,27,,0V,G-03 -
+X3,28,,0V,G-04 -
+X3,29,,0V,fan -
+X3,30,,0V,spare 0 V
+X3,31,,VIB-,"vibration motor return -> G6:Vout- (and KA5:12, the brake)"
+X3,32,,LED-,LED drivers' trigger return -> X2:16 (Pi GND)
+X3,33,,+24V,fan +; bridged 33-38; one wire from X2:3
+X3,34,,+24V,room OX-6 (G-07) +
+X3,35,,+24V,exhaust OX-6 (G-06) +
+X3,36,,+24V,AO3000 (G-05) 29 (+)
+X3,37,,+24V,room OX-6 alarm relay COM
+X3,38,,+24V,spare +24 V
+X3,39,,0V-AI,room OX-6 -; bridged 39-41; one wire to the MCC 128's AGND (the analog reference)
+X3,40,,0V-AI,exhaust OX-6 -
+X3,41,,0V-AI,AO3000 30 (-) and 13 (mA -)
+X3,42,,AI-O2R,room OX-6 4-20 mA -> MCC 128 CH2 (250 ohm shunt to AGND at the MCC 128)
+X3,43,,AI-O2E,exhaust OX-6 4-20 mA -> MCC 128 CH1 (250 ohm shunt)
+X3,44,,AI-AO,AO3000 12 (mA +) -> MCC 128 CH0 (250 ohm shunt)
+X3,45,,O2R-K,room OX-6 alarm relay contact (closed = O2 OK) -> K4:A1
+X3,46,,K5+,"A1 X1 -> door-sign core 1 (K5 coil, option #412)"
+X3,47,,K5-,door-sign core 2 (K5 coil return) -> 0 V
+X3,48,,SIGN,"door-sign core 4 (the sign's interlock NO: SIGN_LIT, option #412) -> U10.10"
+X4,1,upper,CH1a,A1 T11 -> station core 1
+X4,2,lower,CH1b,station core 2 + lid core 1
+X4,3,upper,CH1c,lid core 2 + J1 trunk core 1
+X4,4,lower,CH1d,J1 trunk core 2 -> A1 T12
+X4,5,upper,CH2a,A1 T21 -> station core 3
+X4,6,lower,CH2b,station core 4 + lid core 3
+X4,7,upper,CH2c,lid core 4 + J1 trunk core 3
+X4,8,lower,CH2d,J1 trunk core 4 -> A1 T22
+X4,9,upper,NC3a,+24 V -> station core 5 (E-stop NC3)
+X4,10,lower,NC3b,station core 6 -> KA6:11 (HEAT_EN)
+X4,11,upper,RSTa,A1 T31 -> station core 9 (RESET)
+X4,12,lower,RSTb,station core 10 -> A1 T32
+X4,13,upper,KEYa,station core 7 + laser core 5 (remote key)
+X4,14,lower,KEYb,station core 8 + laser core 6
+X4,15,upper,STa,station core 11 + laser core 7 (remote START)
+X4,16,lower,STb,station core 12 + laser core 8
+X4,17,upper,RDY,laser core 1 (Error/Ready) -> U10.4 LASER_READY
+X4,18,lower,ARM1,laser core 2 (PS active) -> U10.2 LASER_PS_ACTIVE; jumper to 19
+X4,19,upper,ARM2,stack amber core
+X4,20,lower,EMI1,laser core 3 (emission ON) -> U10.3 LASER_EMISSION; jumper to 21
+X4,21,upper,EMI2,stack red core + station core 13 (EMISSION lamp +)
+X4,22,lower,LCOM1,laser core 4 (common) -> X2:7 (0 V); jumper to 23
+X4,23,upper,LCOM2,station core 14 (lamp -) + stack common core
+X4,24,lower,GRN,KA8:14 (BEACON) -> stack green core
+X4,25,upper,MON+,+24 V (X2:3) -> lid core 5 + J1 trunk core 5; jumper to 26
+X4,26,lower,MON+,station core 15 (reserved: the monitor contacts' common)
+X4,27,upper,LID,lid core 6 (NO 33-34) -> U10.8 LID_CLOSED
+X4,28,lower,BTMON,J1 trunk core 6 (beam-tube switch NO): reserved for the supervisor run's per-contact input
+X4,29,upper,ESMON,station core 16 (E-stop NO block): reserved for the supervisor run
+X4,30,lower,KYMON,"station core 17 (key switch's 4th contact, NO): reserved for the supervisor run"
