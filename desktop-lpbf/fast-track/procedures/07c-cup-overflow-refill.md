@@ -35,9 +35,10 @@ and beats 7.0019-7.0022). Nothing inside the box can weigh, so this draft settle
   dose cold is not known (*gap*, for the commissioning run); the overflow weighed after each real build (§3 step 4)
   is the hot check.
 - **The whole cup:** the cup goes back between strokes without being emptied, and each stroke's dose is the
-  difference of two readings. Nothing is poured, so less powder is handled in the open. The Ø40's cup holds roughly
-  12 cm³ (*model*, beat 7.0013), well over the 18 calibration strokes' 2-4 g (*estimate*: about 0.1-0.2 g a stroke, around beat 7.0019's 0.100 g
-  target).
+  difference of two readings. Nothing is poured, so less powder is handled in the open. The Ø40's cup itself holds
+  about 7.1 cm³ inside (7 × 47 × 21.7 mm; the 12 cm³ of beat 7.0013 is the slot above it), and a new lot's calibration
+  puts about 3.4 g, roughly 2.4 cm³, into it: 1.4 g for the 18 strokes and 2.0 g for the 20 cycles (*model*: PR 511's
+  `process/out/powder_budget.md`, in progress). So one cup takes the whole calibration.
 - **The balance** reads 0.001 g (a 0.050 g layer and a 0.100 g dose, *model* beat 7.0019, need milligrams; GAPS.md
   6.0074 asks for the same). It isn't in parts.csv: [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv).
 
@@ -82,7 +83,8 @@ overflow. A build that needs either is not started; it is shortened or split.**
 1. **Hold and resume in `ftctl`.** Today every stop ends the build (beat 8.0032); hold and resume are the
    supervisor-features run's.
 2. **The hopper run's decision** on the Ø40's capacity (about 42 g in the hopper, about 25 g of excess against a
-   12 cm³ overflow, *model*, beat 7.0013): a bigger hopper, a written mid-build refill, or a shorter first build.
+   12 cm³ overflow, *model*, beat 7.0013; PR 511, in progress, revises these to about 27.5 g usable, 18 g of excess and
+   19.5 cm³ of slot and cup): a bigger hopper, a written mid-build refill, or a shorter first build.
 3. **For the T3, a way to get the cup out** (§1).
 
 Why not open it hot: the lid opens only after the plate is under 60 °C and the box has vented slowly to 19.5 % O₂,
@@ -104,6 +106,9 @@ of build and start of build again:
 | Heat to 200 °C and hold, home hot, and look at the last camera frame | ftctl, person | 9 min (*model*: 8.8 min, beat 7.0034) |
 | Resume at the marked layer, recoating once first if the frame shows a short layer | ftctl | - |
 | **About 1.7 h a stop** | | *model* sum, plus the person's time |
+
+PR 509 (still open) puts the purge through the low diffuser at about 3 min (*model*: the purge CFD), which would make a
+stop about 1.5 h.
 
 And: the build has been cooled to room temperature mid-way, so **mark it as held**, record the layer and the pause,
 and keep it out of fatigue tests unless the mark is machined away (*source*: maintenance plan, "If the build is held").

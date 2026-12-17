@@ -3,7 +3,8 @@
 > **DRAFT for review with EHS and the laser safety officer (LSO). Not approved.** Version 0.1, 2026-12-17 (issue 491).
 > Closes the every-step video's gaps at 2:45:06 (beat 7.0025: "Not written: the disc's screw torque, fitting order
 > and flatness check") and 2:56:30 (beat 7.0069: "Not written: the reuse limit for a disc").
-> **The torque value is the fasteners run's** (issue 476's follow-up 4); this draft leaves it as a gap and says where
+> **The torque value is the fasteners run's** (issue 476's follow-up 4; issue 485, PR 498, in progress on 2026-12-17,
+> lists "the substrate disc's screws" among the joints it will torque); this draft leaves it as a gap and says where
 > it goes. Reviewers: the fasteners run (torque, tool), the shop (reconditioning), the commissioning run (§3's limit).
 
 Labels: *source* (a file or page, named), *model* (a calculation in the repo), *estimate* (a judgment, to be checked).

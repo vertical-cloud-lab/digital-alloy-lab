@@ -57,8 +57,8 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
    clear.
 3. The chiller or cooling loop is on, at its setpoint and flowing before the laser is switched on.
 4. Count the full argon cylinders against the day's builds (a Ø40 build: 1.6–3.0 m³ while building plus 0.3–0.9 m³
-   for the purge, *model* README §3.4; a T3 build about 15 std m³, *model* README §3.4). Order more before the last
-   spare is on the manifold.
+   for the purge, *model* README §3.4; a T3 build about 15 std m³, *model* README §3.4; PR 509, still open, puts the
+   purge through the low diffuser at 0.06–0.13 m³). Order more before the last spare is on the manifold.
 5. Read the HEPA's pressure drop and the last build's log; act on anything flagged. (*Gap:* FT-1 has no gauge on the
    HEPA yet, beat 8.0061; until it has one, log "not read".)
 6. **The chain's proof test, with the laser off:** `ftctl`'s `chain_proof_test` asks you to open the E-stop, the key,

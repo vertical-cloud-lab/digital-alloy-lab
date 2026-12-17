@@ -60,6 +60,8 @@ The machine's own logs stay where they are: `ftctl`'s build log, and the downtim
 PR 473 (the fastener-level BOM, `bom-full/`) is still open, so its files aren't edited here. The tools and consumables
 the drafts need that neither parts.csv nor PR 473's lines have are rows in PR 473's line format, for it to take in:
 [`bom-rows-for-pr473.csv`](bom-rows-for-pr473.csv). Each row's `area` column says which `lines/` file it belongs in.
+The remaining-gaps run (issue 495, PR 517, in progress) plans its own picks for the balance, the sieve and the vacuum
+oven: where both exist, its part numbers win, and these rows only say what the procedures need from them.
 
 ## 4. Findings for other threads
 
@@ -69,22 +71,24 @@ Found while drafting; not changed here, because each belongs to another run.
    under the 80 mm block's overflow slot with 1 mm of headroom, and its deck pocket runs from x = 20 to 62 mm, so it
    slides out past the block's edge and lifts. The T3 cup (MK-30, 7.4 × 58 mm inside) sits under the T3 block's slot
    (x = 58–63 mm, block to x = 68) with 1 mm of headroom in a pocket only 11 × 62 mm: it can't come out without lifting
-   the T3 block. For the hopper and CAD threads ([P-07c](07c-cup-overflow-refill.md) §1).
+   the T3 block. For the hopper thread (issue 492, PR 511) and the CAD ([P-07c](07c-cup-overflow-refill.md) §1).
 2. **`ftctl` can't cool and vent after a safe stop.** Its safe stop ends in STOPPED with the argon flowing and the heaters
-   off; COOLDOWN and VENT run only at the end of a good build. P-06a §7 vents by hand until a command exists.
+   off; COOLDOWN and VENT run only at the end of a good build. P-06a §7 vents by hand until a command exists. For the
+   supervisor thread (issue 490, PR 510), as are items 3 to 5.
 3. **`ftctl`'s dose calibration runs from READY** (after the purge and the heat). P-07c calibrates cold, in air, with the
    lid open, so it needs the routines to run from IDLE, pausing for each reading.
-4. **Hold and resume** (beats 8.0032, 8.0033) are what P-07c's mid-build refill and P-07i's longer builds wait on.
+4. **Hold and resume** (beats 8.0032, 8.0033) are what P-07c's mid-build refill and P-07i's longer builds wait on
+   (PR 510 is adding them).
 5. **The build start is one number** (`Motion.piston_build_start_mm`, 15.5 mm, an estimate). A reconditioned disc is
    thinner, so P-07d asks for a per-disc setting.
 6. **The HEPA housing needs isolation valves** to be changed safely after an aluminum build: two 1/2 in. stainless ball
    valves with unions, where the housing now hangs on a hex nipple under the check valve (G3b, G4). For the gas and
-   filtration thread, with the element, its change point and the pressure-drop gauge (8.0020, 8.0061)
+   filtration thread (issue 495, PR 517), with the element, its change point and the pressure-drop gauge (8.0020, 8.0061)
    ([P-08a](08a-hepa-change.md) §3).
 7. **Nothing reaches a person outside CB 154** when a build stops, and nothing detects smoke over the machine. P-07i
-   keeps every build attended until both exist.
+   keeps every build attended until both exist; whether the room's own detection covers it is EHS's (EHS-A2).
 8. **The chain's proof test: daily.** `control/ftctl/commission.py` says daily, the maintenance plan monthly (beat
-   8.0008). The SOP takes daily, with the monthly switch test kept as well.
+   8.0008). The SOP takes daily, as PR 509 (issue 493, still open) settles it.
 9. **The operator's screen and commands aren't written.** The SOP names `ftctl`'s states and prompts, not buttons.
 
 ## 5. What these drafts don't settle

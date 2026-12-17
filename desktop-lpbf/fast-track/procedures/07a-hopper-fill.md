@@ -9,10 +9,13 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 
 ## 1. What this procedure assumes, and what it doesn't settle
 
-- **The powder per build and the hopper's capacity are the hopper run's** (issue 476's follow-up 10). The numbers
-  below are the every-step video's: the Ø40 hopper holds about 30 cm³, about 42 g (*model*, beat 7.0013), and a
+- **The powder per build and the hopper's capacity are the hopper run's** (issue 476's follow-up 10; issue 492, PR 511,
+  in progress on 2026-12-17). The numbers below are the every-step video's: the Ø40 hopper holds about 30 cm³, about 42 g
+  (*model*, beat 7.0013), and a
   15 mm build takes 45-50 g (*model*, beat 7.0012). If a build needs more than one hopper load, **don't start it**
   until the hopper run settles the method (a bigger hopper, a shorter build, or a planned stop, [P-07c](07c-cup-overflow-refill.md) §4).
+  PR 511's first model (in progress) puts the drawn hopper lower still, about 27.5 g usable, so a 5 mm build is one
+  fill and a 15 mm build (50 g dosed) is not (*model*, PR 511's `process/out/powder_budget.md`).
   The T3's hopper (30 × 57 × 95 mm, about 125 cm³) holds its smallest build load of 164 g without a refill
   (*source*: README §3.3).
 - **The drying time is the hopper run's too** (2 h or overnight). The setting in the repo is Edison's: under vacuum,
