@@ -56,12 +56,13 @@ numbers, as committed.
 | [`describe.py`](describe.py) | writes `description.md` and `title.txt` (questions with timestamps, chapters, sources pinned to commits), and `questions.md` |
 | [`questions.md`](questions.md) | Q1–Q7 as asked, each with the decision it settles, the ping it feeds and a link to its time in the video |
 | [`transcript.md`](transcript.md) | the narration as the captions show it, one paragraph per scene, each linked to its time in the video (written by `describe.py`) |
+| [`answers.py`](answers.py) | collects the answers: reads the comments on issue 524 and PR 527 (and on both uploads when `YOUTUBE_API_KEY` is set), sorts each under its question by its number or by the question on screen at its timestamp, and drafts a comment for each ping issue the question feeds. Writes `/tmp/cuv/answers.md`; posts nothing. `--selftest` checks the sorting offline |
 | [`contact-sheet.jpg`](contact-sheet.jpg), [`sheet.py`](sheet.py) | one frame from the middle of each scene of the uploaded cut, with its time and title, to see the whole video at a glance |
 | [`verify_cut.py`](verify_cut.py) | checks the final MP4 end to end: format and length, loudness; a Whisper pass over the whole cut that hears every scene's numbers inside its scene and every caption's numbers while it is up; and frames that show each scene's own slide, with the animation at the right moment in the clip scenes. Result: `out/cut_check.json` |
 | [`publish.py`](publish.py) | after the upload: records the video id and file hash (`out/youtube.json`), tries the caption upload and sets the thumbnail |
 | [`captions.en.srt`](captions.en.srt), [`chapters.txt`](chapters.txt), [`description.md`](description.md) | the captions, chapters and description as uploaded |
 | [`cuded-status-v2.mp4`](cuded-status-v2.mp4) | the cut as uploaded (v2), 1920 x 1080, 30 fps, 7:59, -16 LUFS |
-| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload; v1's is `youtube_v1.json`), `check_all.md` (`custom-ded/check_all.py` on this branch) |
+| `out/` | `factcheck.json`, `narration.json` (each passage's length), `narration_check.json` (the round trip), `timeline.json` (scene times, loudness, file size), `cut_check.json` (the end-to-end check), `youtube.json` (the upload; v1's is `youtube_v1.json`, and its timeline `timeline_v1.json`, for timestamps on v1), `check_all.md` (`custom-ded/check_all.py` on this branch) |
 
 The uploaded cut is committed as `cuded-status-v2.mp4` (32 MB, under the 50 MB limit; its sha256 is in `out/youtube.json`). The narration audio, the slides and working copies of the video stay out of git: they are written to `/tmp/cuv/`.
 
@@ -91,6 +92,7 @@ python ../../../youtube/yt_service.py upload /tmp/cuv/cuded-status.mp4 --title "
 /tmp/venv312/bin/python publish.py thumbnail <video-id>  # the title card
 python3 describe.py                            # again, so questions.md links each question to its time
 /tmp/venv312/bin/python sheet.py               # contact-sheet.jpg, from the committed cut
+GH_TOKEN=$DEFAULT_WORKFLOW_TOKEN python3 answers.py   # later: the answers so far, sorted, with drafts for the ping issues
 ```
 
 ## Look and sound
