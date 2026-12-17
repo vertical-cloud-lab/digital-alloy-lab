@@ -2558,29 +2558,29 @@
    "state": "FT-0",
    "method": "flow purge at 20 L/min",
    "target_ppm": 1000,
-   "minutes": "6.4 ideal, 13-32 expected",
-   "argon_L": "257-643"
+   "minutes": "3.1 expected (purge CFD), 6.4 well mixed",
+   "argon_L": "62-129"
   },
   {
    "state": "FT-0",
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
-   "minutes": "9.2 ideal, 18-46 expected",
-   "argon_L": "368-921"
+   "minutes": "5.0 expected (purge CFD), 9.2 well mixed",
+   "argon_L": "99-184"
   },
   {
    "state": "FT-1",
    "method": "flow purge at 20 L/min",
    "target_ppm": 1000,
-   "minutes": "6.3 ideal, 13-31 expected",
-   "argon_L": "252-630"
+   "minutes": "3.0 expected (purge CFD), 6.3 well mixed",
+   "argon_L": "61-126"
   },
   {
    "state": "FT-1",
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
-   "minutes": "9.0 ideal, 18-45 expected",
-   "argon_L": "360-901"
+   "minutes": "4.9 expected (purge CFD), 9.0 well mixed",
+   "argon_L": "97-180"
   },
   {
    "state": "FT-1V",

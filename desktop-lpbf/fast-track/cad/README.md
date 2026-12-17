@@ -628,8 +628,9 @@ clashes nor as designed contacts (no shared volume).
   vibration motor on the hopper's arm; round 2's 102.7 mm predates moving the motor up onto the arm). The window is 152.0 mm above the bed in the box (a 2.99 mm beam, 5.7 kW/cm² at 400 W) and
   251.8 mm in the cube (4.95 mm, 2.1 kW/cm²); the cover slide is 130 mm above the bed in both. M2 substrate screws fit
   (head edge at r = 19.0 mm on the 19.9 mm disc); M2.5 and M3 don't.
-- **Gas:** FT-0 24.2 L, FT-1 24.0 L, FT-1V 22.6 L of gas. A 20 L/min flow purge of the box reaches 1000 ppm in
-  6.4 min ideally (13-32 min expected, 257-642 L of argon); two pump-and-fill cycles to 1 mbar take the cube below
+- **Gas:** FT-0 24.2 L, FT-1 24.0 L, FT-1V 22.6 L of gas. A 20 L/min flow purge of the box through G9's low diffuser
+  reaches 1000 ppm in about 3.1 min (the purge CFD scaled to this volume, model; 6.4 min well mixed is the slow end;
+  62-129 L of argon; issue 493 replaced the older 13-32 min); two pump-and-fill cycles to 1 mbar take the cube below
   100 ppm on paper in about 7 min with 45 L (pump speed 1 L/s through the KF-25 hose is an estimate).
 - **Sight lines:** with the hopper parked at the right, where it waits while the laser runs, the camera sees all of the
   plate in FT-0, FT-1 and FT-1V, the -x light reaches all of it and the -y light 91-93 %. Parked at the left, the
