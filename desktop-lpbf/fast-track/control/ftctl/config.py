@@ -343,6 +343,137 @@ def scan_field(state: str, bed: Optional[str] = None) -> ScanField:
         raise KeyError(f"no scan field for {state} with bed {bed!r}; known: {sorted(FIELDS, key=str)}") from None
 
 
+# ---------------------------------------------------------------- issue 490: supervisor features (every-step video)
+@dataclass
+class Cooling:
+    """The chilled-water loop as the supervisor sees it (cooling/README.md §2.4-2.5; io-list W-01 to W-04). The loop's
+    trip string (flow switches 1 and 2, the tank's low-level switch, the loop SOLO's two alarms, the leak detector's
+    first contact) holds K6, a force-guided relay whose two NO contacts sit in both G9SE channels: any break opens the
+    laser's loops in hardware. K6's third NO is the Pi's WATER_OK and its NC is K6_RELEASED, so the Pi can tell a
+    welded or miswired K6 (the two disagree). K7, the pump's contactor, is sealed in by a START button and dropped by
+    STOP or the leak detector's second contact; its aux contact is PUMP_ON. cooling/README.md calls the string relay
+    K5; K5 is the door sign's relay in io-list.csv (S-16), so it is K6 here."""
+    water_loop: bool = True             # FT-1's laser (parts.csv L1) is water-cooled, and so is the head's aperture
+    supply_C: float = 22.0              # the loop's set point (cooling/README.md §2.4)
+    low_trip_C: float = 20.5            # the loop SOLO's alarm 1, fail-safe, in K6's string (cooling/README.md §2.5)
+    high_trip_C: float = 25.5           # alarm 2, likewise
+    dew_margin_K: float = 2.0           # refuse to arm with the room's dew point within this of the supply
+    #                                     (cooling/README.md §2.4: "ftctl refuses to arm when the dew point is within
+    #                                     2 K of the loop's supply"; IPG: water "always above dew point")
+    dew_stop_K: float = 0.0             # armed, DEW_POINT once the dew point reaches the supply (a warning before)
+    room_sensor: bool = True            # the SHT45 on the Pi's I2C (parts-loop.csv W29; io-list W-03)
+    supply_from_solo: bool = True       # the loop SOLO's PV over Modbus (io-list W-04); without it the check takes
+    #                                     the low trip, the coldest the supply can run without opening K6
+
+
+@dataclass
+class Contacts:
+    """An input per safety contact (issue 490), so a trip names the open one. Each device's own auxiliary contact,
+    never a tap on the chain: a tap wire shorted to 24 V would bridge every contact upstream of it. The four 75 C
+    temperature switches have no auxiliary contact; their parts' thermocouples (window ring, beam tube) name them."""
+    monitored: bool = True              # the monitor inputs are wired (io-list S-18 to S-21, W-01, W-02)
+    ts_near_K: float = 10.0             # a temperature switch is named when its part's thermocouple reads within this
+    #                                     of Thermal.stray_switch_C (estimate: the switch and the thermocouple sit a
+    #                                     few mm apart on the same part)
+
+
+@dataclass
+class Stroke:
+    """Per-stroke load check from the stages' encoders (issue 490; reliability causes P1 and R2). The Zaber
+    controllers can't read their motor current (Zaber ASCII protocol manual: "No firmware 7.xx controllers support
+    reading the current draw"), but both stages have encoders (X-VSR20A-E01: 500 CPR; X-LSM150B-E03: 200 CPR,
+    zaber.com), and encoder.pos.error = pos - encoder.pos is the stepper's load angle: under a load F it lags by
+    asin(F / F_pullout) of a quarter electrical cycle, one full step at pull-out. load = sin(err / full_step * 90 deg)
+    is that fraction (ftctl/stroke.py). Fines in the piston's 0.1 mm gap show as a rise over the build; a blade hitting
+    a curled part as one recoater stroke over warn_load."""
+    enabled: bool = True
+    warn_load: float = 0.5              # a warning above half the pull-out force (estimate)
+    stop_load: float = 0.85             # STROKE_LOAD above this: the stall (FS) is near (estimate)
+    stop_on_warn: Tuple[str, ...] = ("recoater",)   # these axes stop at warn_load: the blade's drag doesn't creep up,
+    #                                                 so a stroke at half the stage's force has hit something
+    rise_load: float = 0.2              # a warning when the median of the last baseline_strokes strokes is this much
+    #                                     over the build's first ones (the piston's drag creeping up: vacuum the gap)
+    baseline_strokes: int = 5
+    check_current: float = 0.5          # the start-up's margin stroke: the piston's up-stroke to the build start at
+    #                                     this fraction of its run current must not stall (drag under ~50 N of 100 N)
+
+
+@dataclass
+class SpreadCheck:
+    """The layer camera's frame of each fresh spread, checked for bumps and bare patches (spread.py; issue 490).
+    The frame reaches the check binned to px_mm. center_px is where the machine's origin (the bed's center) falls
+    in it; set both at commissioning from a frame of the bare plate. The bed's outline is the scan field's area."""
+    enabled: bool = True
+    px_mm: float = 0.1                  # mm a pixel after binning (the HQ camera with the 16 mm lens sees about
+    #                                     0.015 mm a pixel on the Ø40: binned by ~6; estimate until a frame is taken)
+    center_px: Optional[Tuple[float, float]] = None   # (row, col) of the bed's center; None: the frame's center
+    edge_mm: float = 1.0                # the bed's outer ring left out (the well's edge, the wiper's shadow)
+    bump_sigma: float = 6.0             # a bump: the flat-fielded frame off its median by this many robust sigmas
+    bare_texture: float = 0.45          # a bare patch: local texture under this x the powder's (smooth metal) ...
+    bare_shift: float = 0.18            # ... or the brightness off the powder's by this fraction
+    bump_max_mm2: float = 0.3           # pass marks (estimates: set them from the first builds' frames)
+    bare_max_mm2: float = 1.5
+    respreads: int = 1                  # bare patches: re-spread this many times before holding (bumps never: the
+    #                                     blade would hit them)
+
+
+@dataclass
+class Hold:
+    """Hold and resume (issue 490; reliability/maintenance-plan.md "If the build is held"). After a fault in Hold.codes
+    during the layer loop the build is held, not ended: the list stopped, EMOFF, the stages stopped, the argon on
+    (the idle flow), the heaters on while the box O2 is under heat_max_ppm. A person clears the fault, looks at the
+    last camera frame and asks for the resume; the supervisor purges back under o2_start_ppm, heats, re-homes both
+    stages hot, asks for SAFETY RESET and LASER START by hand, and redoes the interrupted layer from its spread (the
+    plate at that layer's height; the part of a layer already scanned is scanned again). The layer and the pause go
+    in the log and the summary: keep held builds out of fatigue tests unless the mark is machined away.
+    Off by default until the first builds and the LSO's and EHS's review: then every fault ends the build, as before."""
+    enabled: bool = False
+    codes: Tuple[str, ...] = ("INTERLOCK_OPEN", "COOLING_FAULT", "DEW_POINT", "LASER_FAULT", "SCANNER_FAULT",
+                              "RTC_ERROR", "O2_HIGH", "O2_TIMEOUT", "IO_LINK_LOST", "INTERNAL_ERROR", "POWER_LOST",
+                              "STROKE_LOAD", "SPREAD_CHECK", "OPERATOR_HOLD", "GAS_FLOW_LOST")
+    timeout_s: float = 36_000.0         # 10 h: AlSi10Mg paused 1-10 h kept its properties, 16 h did not (Moser et al.
+    #                                     2024, reliability/maintenance-plan.md); then HOLD_TIMEOUT ends the build
+    heat_max_ppm: float = 10_000.0      # heaters stay on in a hold only under 1 % O2 (Gas.heat_below_ppm's rule)
+    max_per_layer: int = 2              # a third hold on the same layer ends the build
+    state_file: bool = True             # <name>-state.json after every layer: `python -m ftctl resume` from it
+    link_wait_s: float = 300.0          # the Pi lost in a hold: wait this long for it (its service restarts) before
+    #                                     ending the build (estimate)
+    poll_s: float = 1.0                 # the hold's poll period
+
+
+@dataclass
+class Ups:
+    """A UPS on the controls (issue 490; reliability F1; the Eaton 5PX1500RTG2 drawn for PR 266). It carries the PC,
+    the Pi, the 24 V control supply (G9SE, relays, valves, both O2 instruments, the SOLOs) and the stages' 48 V
+    supply; not the laser, the heater supply or the loop's pump. Its on-battery relay contact is the Pi's ON_BATTERY
+    (io-list U-01). control/README.md §14.2 has the load and the runtime."""
+    fitted: bool = False
+    shutdown_after_s: float = 600.0     # on battery this long: write the state file and end the build so the PC can
+    #                                     shut down cleanly (estimate: well inside the UPS's runtime at the controls'
+    #                                     ~250 W, §14.2)
+
+
+@dataclass
+class Recorder:
+    """The PicoScope 4824A's acquisition of each layer (hw/picoscope.py; io-list P-07 to P-09, R-02, R-03, R-05).
+    Channels: A photodiode, B acoustic emission, C LASERON, D the layer marker, E the laser's power monitor, F BUSY.
+    Streams from pre_s before the list starts to post_s after it ends, into <name>-scope.h5, one group a layer."""
+    fitted: bool = True
+    sample_us: float = 1.0              # 1 MS/s a channel (AE runs to 400 kHz; 6 channels x 1 MS/s inside the 4824A's
+    #                                     20 MS/s shared streaming, io-list P-09)
+    pre_s: float = 0.05
+    post_s: float = 0.05
+    channels: Tuple[Tuple[str, str, str, float], ...] = (
+        ("A", "photodiode", "DC", 10.0),        # PDA36A2: 0-10 V into Hi-Z (io-list P-07)
+        ("B", "acoustic_emission", "AC", 2.0),  # R15I-AST through the DCPL2 (P-08): +/-2 V (estimate)
+        ("C", "laseron", "DC", 5.0),            # TTL (R-03)
+        ("D", "layer_marker", "DC", 5.0),       # TTL (R-02)
+        ("E", "power_monitor", "DC", 5.0),      # 0-5 V (L-06)
+        ("F", "busy", "DC", 5.0),               # TTL (R-05)
+    )
+    max_layer_s: float = 60.0           # the buffers hold a list this long
+
+
 @dataclass
 class Config:
     gas: Gas = field(default_factory=Gas)
@@ -369,6 +500,14 @@ class Config:
     door_sign: bool = False
     scan_field: ScanField = field(default_factory=lambda: scan_field("FT-1", "d40"))   # ScanField; for_bed, for_state
     backref: BackReflection = field(default_factory=BackReflection)   # issue 451: keep-out, no parked beam, direction
+    # issue 490: the every-step video's supervisor features
+    cooling: Cooling = field(default_factory=Cooling)
+    contacts: Contacts = field(default_factory=Contacts)
+    stroke: Stroke = field(default_factory=Stroke)
+    spread: SpreadCheck = field(default_factory=SpreadCheck)
+    hold: Hold = field(default_factory=Hold)
+    ups: Ups = field(default_factory=Ups)
+    recorder: Recorder = field(default_factory=Recorder)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)

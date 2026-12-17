@@ -9,4 +9,7 @@ pytest
 # Raspberry Pi 5 I/O node (ftctl.hw.pinode)
 gpiozero          # with the lgpio pin factory on a Pi 5 (tested here with gpiozero's MockFactory)
 minimalmodbus     # SOLO PID controllers over RS-485
+smbus2            # issue 490: the room's SHT45 on I2C1 (ftctl.hw.sht45; tested with 0.6.1)
+# picamera2       # issue 490: the layer camera (ftctl.hw.pinode.PiCamera): apt install python3-picamera2 on the Pi
+# picosdk         # issue 490: the PicoScope 4824A on the PC (ftctl.hw.picoscope), with Pico's PicoSDK drivers
 # daqhats         # MCC 134 / MCC 128 HATs: install on the Pi from github.com/mccdaq/daqhats

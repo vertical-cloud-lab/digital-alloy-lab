@@ -8,11 +8,21 @@ from typing import Dict, Optional, Set
 # Names of the Pi I/O node's channels (see io-list.csv for the wiring)
 OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER")
 INPUTS = ("SAFETY_OK", "WATER_OK", "LID_CLOSED", "LASER_PS_ACTIVE", "LASER_EMISSION", "LASER_READY", "LIMIT_OK",
-          "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK")   # #426: BLOWER and the last two: the
+          "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK",   # #426: BLOWER and the last two: the
           # recirculating loop (io-list.csv G-10 to G-12); with no loop fitted they read False and nothing reads them
+          "ESTOP_OK", "TUBE_CLOSED", "KEY_ON", "K6_RELEASED", "PUMP_ON", "ON_BATTERY", "DI_OK")
+# issue 490: a monitor input per safety contact (the E-stop's fourth block, the beam-tube switch's NO, the key's fourth
+# block; LID_CLOSED was already one), K6's NC (the cooling string's relay: WATER_OK is its third NO), the pump
+# contactor K7's aux contact and the UPS's on-battery contact. All on an 8-channel RS-485 DI module on the Pi
+# (io-list P-10), with WATER_OK and LID_CLOSED moved there so GPIO 2 and 3 are free for the SHT45's I2C. DI_OK is
+# False while that module isn't answering (its inputs then read open: never a good reading).
+MONITOR_INPUTS = ("ESTOP_OK", "LID_CLOSED", "TUBE_CLOSED", "KEY_ON", "WATER_OK", "K6_RELEASED", "PUMP_ON",
+                  "ON_BATTERY")
 TEMPS = ("window", "beam_tube", "box_air", "stage")
-ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C")   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
+ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C",   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
                                                            # without it
+          "room_C", "room_rh_pct", "loop_supply_C")      # issue 490: the SHT45 (room air) and the chilled-water loop
+          # SOLO's PV (its supply after the heat exchanger); NaN when not fitted or not answering
 
 
 class ScanCard(ABC):
@@ -106,6 +116,14 @@ class Axis(ABC):
     def flags(self) -> Set[str]:
         """Zaber warning flags (two letters each; F* are faults)."""
 
+    full_step_um: float = float("nan")      # the motor's full step at the carriage (issue 490: the stroke check)
+    count_um: float = float("nan")          # one encoder count at the carriage
+
+    def following_error_um(self) -> Optional[float]:
+        """The encoder's following error (Zaber encoder.pos.error = pos - encoder.pos) in um, or None if the axis has
+        no encoder. Its size is the stepper's load angle: Config.stroke."""
+        return None
+
 
 class HeaterZone(ABC):
     """One stand-alone PID controller with its SSR (or its simulation)."""
@@ -154,7 +172,28 @@ class IoNode(ABC):
 
 class Camera(ABC):
     @abstractmethod
-    def capture(self, tag: str, layer: int) -> Optional[str]: ...
+    def capture(self, tag: str, layer: int) -> Optional[str]:
+        """Take a frame; return where it was saved (or None). A camera that can also hand the frame over returns a
+        dict(path=..., image=2-D numpy array binned to Config.spread.px_mm): the spread check reads it (issue 490)."""
+
+
+class Recorder(ABC):
+    """The fast recorder (PicoScope 4824A, hw/picoscope.py; issue 490): one acquisition a layer, on its own clock,
+    tied to the supervisor's by the layer marker on channel D."""
+
+    def open(self, path: str) -> None:
+        """Where the layers go (the supervisor passes <log dir>/<name>-scope.h5 when it connects)."""
+
+    @abstractmethod
+    def arm(self, layer: int, t: float) -> None:
+        """Start streaming before the layer's list starts (t: the supervisor's clock)."""
+
+    @abstractmethod
+    def stop(self, layer: int, t: float) -> Optional[dict]:
+        """Stop after the list ends; store the layer. Returns a short summary (samples, channels, file) or None."""
+
+    def close(self) -> None:
+        pass
 
 
 @dataclass
@@ -168,3 +207,4 @@ class Machine:
     io: IoNode
     camera: Optional[Camera] = None
     world: object = None        # the simulation, when there is one
+    recorder: Optional[Recorder] = None     # issue 490: the PicoScope (None: not fitted)
