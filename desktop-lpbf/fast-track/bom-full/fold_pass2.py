@@ -43,7 +43,7 @@ OVERRIDES: dict[str, dict | str] = {
              "long); the estimate stays until a 150 mm sheet is found",
     "B0144": "skip: AutomationDirect sells this sleeving only in 164 and 325 ft coils ($212-246) for 2.6 m; "
              "the estimate stays, buy a short length elsewhere",
-    # third batch (Fastenal and AutomationDirect, 04:30-05:15Z), read by the retry run: Fastenal sells these by the
+    # third batch (Fastenal and AutomationDirect, 04:30-04:57Z): Fastenal sells these by the
     # package, so the package is the pack and its per-piece price is not a second way to buy
     "B0042": {"pack_qty": "200", "pack_usd": "51.20", "alt_pack_qty": "", "alt_pack_usd": "",
               "why": "Fastenal sells it only by the package of 200 ($51.20)"},
