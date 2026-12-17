@@ -78,23 +78,23 @@ mesh_z = 1.4
 saddles = [("R", tt("R canine") - 0.0, tt("R first molar")), ("L", tt("L first premolar"), tt("L second molar"))]
 for side, ta, tb in saddles:
     s = 1 if side == "L" else -1
-    t0, t1 = (ta + 0.05 * s, tb) if side == "L" else (tb, ta - 0.05)
+    t0, t1 = (ta - 0.04, tb) if side == "L" else (tb, ta + 0.04)
     mp = D.arch_points(W, DP, n=12, t0=t0, t1=t1, p=P)
     mesh = D.mesh_strip(mp, mesh_z, v("mesh_w"), v("mesh_bar"), v("mesh_t"), v("mesh_pitch"))
     fw = fw.union(mesh)
     # minor connector: from the strap end across the lingual side to the grid
     end = bar_pts[-1] if side == "L" else bar_pts[0]
     near = mp[0] if side == "L" else mp[-1]
-    link = D.tapered_arm([(end[0], end[1]), inward(*near, 3.5)], 2.0, v("minor_w"), v("minor_w"))
+    link = D.tapered_arm([(end[0], end[1]), inward(*near, 3.25)], 2.0, v("minor_w"), v("minor_w"))
     fw = fw.union(link)
 
 # reciprocal arm: a lingual plate on 16-17, joined to the right grid
 tR1, tR2 = tt("R first molar"), tt("R second molar")
-rp = D.arch_points(W, DP, n=14, t0=tR2 - 0.01, t1=tR1 + 0.04, inset=4.6, p=P)
+rp = D.arch_points(W, DP, n=14, t0=tR2 - 0.01, t1=tR1 + 0.10, inset=4.6, p=P)
 rh, rt = v("recip_h"), v("recip_t")
 recip = D.sweep_profile_along(rp, [(0, 0), (rt, 0), (rt, rh), (0, rh)], 1.6)
 fw = fw.union(recip)
-link2 = D.tapered_arm([rp[-1], inward(*rp[-1], -2.5)], 2.0, v("minor_w"), v("minor_w"))
+link2 = D.tapered_arm([rp[-1], inward(*rp[-1], -2.0)], 2.0, v("minor_w"), v("minor_w"))
 fw = fw.union(link2)
 
 vol = fw.val().Volume()

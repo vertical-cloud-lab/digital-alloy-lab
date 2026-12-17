@@ -1,8 +1,8 @@
 # Gallery: CAD reconstructions of real metal-AM medical instruments, dental and other devices
 
-30 reconstructions of the 89 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
+31 reconstructions of the 89 parts in [`catalog.md`](catalog.md) (issue 580). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 10, C 4, D 16.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 10, C 4, D 17.
 
 **FT-1:** 15 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -117,7 +117,7 @@ Sources: [S1](https://doi.org/10.1186/s12903-023-03700-w) Accuracy of fit for co
 
 ## orthodontic
 
-5 parts.
+6 parts.
 
 ### SLM CoCr band-and-loop space maintainer on a maxillary first permanent molar (Song et al. 2026)
 
@@ -158,6 +158,16 @@ Sources: [S1](https://doi.org/10.1016/j.ajodo.2018.07.013) CAD-CAM design and 3-
 Regulator: US: custom orthodontic appliance made on prescription; orthodontic appliance and accessories, 21 CFR 872.5410: 'Class I (general controls)', exempt from premarket notification subject to 872.9 (read at law.cornell.edu); 
 
 Sources: [S1](https://doi.org/10.3389/fdmed.2025.1639784) Full-Digital Manni Telescopic Herbst: structural innovation and digital manufacturing (Fro · [S2](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
+
+### Laser-melted CoCr removable Herbst sleep appliance (Great Lakes Dental Technologies): upper and lower thin metal overlays with buccal pivot bosses
+
+[<img src="great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/render.png" width="640" alt="render of great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance">](great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/RECONSTRUCTION.md)
+
+**Grade D** · laser melting / 'laser sintering' of CoCr (both terms used)  · CoCr · 67 × 35 × 22 mm · FT-1: 0.54x on D40 · status: commercial lab product, described 2020 [S1] · [`great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/`](great-lakes-dental-laser-melted-cocr-herbst-sleep-appliance/RECONSTRUCTION.md)
+
+Regulator: US: intraoral device for snoring/obstructive sleep apnea, 21 CFR 872.5570, Class II with special controls (search snippet of the CFR); custom lab fabrication on prescription
+
+Sources: [S1](https://dentalsleeppractice.com/laser-sintering-new-life-into-your-sleep-appliances/) Laser Sintering New Life into Your Sleep Appliances (Dental Sleep Practice) · [S2](https://doi.org/10.1016/C2012-0-01325-2) Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed. (tooth-measurement tables)
 
 ### MC1 Direct Metal Printed RPE (Motor City Lab Works): laser-sintered CoCr bonded palatal expander with partial-coverage islands (Coleman 2021)
 

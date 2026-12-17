@@ -43,7 +43,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 ## What the evidence pins down
 
 - a hollow handle with a honeycomb interior in 17-4PH, made by binder jetting (S1)
-- the mass is about 40 % under a solid handle's (S1): this model's mass is about 45-55 % under solid (see part.yaml)
+- the mass is about 40 % under a solid handle's (S1): this model is about a third under a solid handle of the same outline (about 4.6 cm3 against 6.8 cm3, est.), so its cells are a little heavy
 
 ## Still guessed
 

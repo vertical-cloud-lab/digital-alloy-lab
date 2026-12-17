@@ -1,7 +1,7 @@
 slug: max-power-hartmann-pliers-honeycomb-handle
 part: Hollow honeycomb handle for Hartmann pliers (ENT grasping forceps), binder-jet 17-4PH
 catalog_id: max-power-hartmann-pliers-honeycomb-handle
-generated_utc: '2026-12-17T22:36:37Z'
+generated_utc: '2026-12-17T22:37:21Z'
 fidelity:
   grade: D
   reason: 'Only the claims in S1''s snippets are known: a 17-4PH binder-jet handle with a honeycomb interior and
@@ -85,7 +85,8 @@ plausible_features:
 - no box-joint, screw hole or serrations on the arm
 pins_down:
 - a hollow handle with a honeycomb interior in 17-4PH, made by binder jetting (S1)
-- 'the mass is about 40 % under a solid handle''s (S1): this model''s mass is about 45-55 % under solid (see part.yaml)'
+- 'the mass is about 40 % under a solid handle''s (S1): this model is about a third under a solid handle of the
+  same outline (about 4.6 cm3 against 6.8 cm3, est.), so its cells are a little heavy'
 still_guessed:
 - all dimensions
 - how the handle joins the jaw half
