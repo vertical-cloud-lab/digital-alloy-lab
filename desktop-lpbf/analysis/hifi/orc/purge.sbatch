@@ -13,7 +13,7 @@
 # after the processor folders were deleted on the shared filesystem). Restartable: with a mesh in the processor
 # folders it resumes from the latest written time (startFrom latestTime); every write is kept (purgeWrite 0).
 set -o pipefail
-source ${DAL503_R:-$HOME/dal_hpc/runs/503-49981034681}/repo/desktop-lpbf/analysis/hifi/orc/common.sh
+source ${DAL503_R:-$HOME/nobackup/autodelete/dal_hpc/runs/503-49981034681}/repo/desktop-lpbf/analysis/hifi/orc/common.sh
 CASE=$1; NP=$2
 cd $R/cases/purge/$CASE || exit 2
 lock env_lock.txt

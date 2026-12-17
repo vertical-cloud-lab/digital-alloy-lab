@@ -1,9 +1,10 @@
 #!/bin/bash
 # Shared setup for the issue 503 ORC jobs. Sourced by the job scripts; prints nothing beyond ~.
-#   R     this session's run folder (cases, logs, the repo worktree); DAL503_R overrides it
+#   R     this session's run folder (cases, logs, the repo clone); DAL503_R overrides it. It is on ~/nobackup/autodelete
+#         because ~ reached its 2,000,000-file quota (df -i), which is what killed the first session's purge jobs
 #   APPS  the installs built by the first session (OpenFOAM v2506 image, laserbeamFoam, Kokkos/Cabana/Finch/ExaCA),
 #         left where they are and used read-only
-R=${DAL503_R:-$HOME/dal_hpc/runs/503-49981034681}
+R=${DAL503_R:-$HOME/nobackup/autodelete/dal_hpc/runs/503-49981034681}  # home hit its 2M-file limit on 2026-12-17
 APPS=${DAL503_APPS:-$HOME/dal_hpc/runs/503-49969237999/apps}
 SRC=${DAL503_SRC:-$HOME/dal_hpc/runs/503-49969237999/src}
 SIF=$APPS/of2506dev.sif
