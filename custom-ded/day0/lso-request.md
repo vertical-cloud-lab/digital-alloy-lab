@@ -127,6 +127,8 @@ ISO 13849-1 (control-system performance levels) are paywalled.
 | R13 | **Non-beam hazards** (with EHS): nickel fume (laser-generated air contaminants), argon, the supply (120/208 V from the sink's twist-lock or a new circuit, or 400Y/231 V if Facilities allows the atomizer's transformer; [`facilities-request.md`](facilities-request.md)), fire, the 400 °C plate | sealed chamber with HEPA exhaust to the building exhaust; room O₂ monitor; a lockable disconnect at the DED and lockout; nothing combustible inside; Class D extinguisher | `../safety/README.md` §2–§4 |
 | R14 | **The laser as bought.** An OEM module imported new from China. Its user guide shows its own key switch, emission indicator, interlock input and labels. Its documents may not list a US certification: ask the seller for the module's FDA (CDRH) accession number and certification label, or its labeling as a component; if the lab is the importer, 21 CFR 1005 applies | the lab provides the key, remote interlock, emission indicator and manual reset in the chain; buy only with the accession number or component labeling in hand | 21 CFR 1040.10(a) and (f); 21 CFR 1005 |
 | R15 | **Back reflection.** Copper can return up to 0.97 of the beam into the head; a return photodiode would stop the laser on an abnormal return | 3–6° head tilt, rough start surface, power ramp, return photodiode (ping 3 designs these) | `../safety/README.md` §1.6 |
+| R16 | **Process light at the window or camera.** The melt pool and its plume glow white-hot and give off visible and UV light; OSHA's Technical Manual asks for UV from "laser welding plasmas" to be shielded. A window rated only for 1,080 nm may pass this light | a camera, or a window that also carries a welding-shade filter; no direct view of the pool | [OSHA Technical Manual, Section III, Chapter 6](https://www.osha.gov/otm/section-3-health-hazards/chapter-6), II.C |
+| R17 | **Unattended builds.** The study plans build days of about four hours of deposition ([`../design/out/gas-budget.md`](../design/out/gas-budget.md) §3). May a build run with nobody in the room, and on what conditions? For a machine "intended for unattended and/or unsupervised operation", IEC 60825-4 sets the guard's maintenance inspection interval at no less than 8 h (R2) | attended for now: an operator in the room or watching the camera, until the LSO sets conditions (for example remote video, the thermal switches and the O₂ monitor in the chain, a fire detector, a time limit) | IEC 60825-4:2022 4.3.1 ([preview](https://cdn.standards.iteh.ai/samples/22956/8708e03156404cdbaa4802f6628708f9/IEC-60825-4-2022.pdf)) |
 
 ## 3. What to ask
 
@@ -158,6 +160,9 @@ ISO 13849-1 (control-system performance levels) are paywalled.
 15. **With the LPBF:** if both machines are built, may they share one SOP structure, one sign and the eyewear?
 16. **Standards.** Which edition of Z136.1 (2014 or 2022) does the program follow, and does RMS apply IEC 60825-4 and
     ISO 11553-1 to a lab-built machine?
+17. **Process light (R16).** Must a window also filter the melt pool's visible and UV light, or does RMS want a camera
+    only?
+18. **Unattended builds (R17).** May a build run with nobody in the room, and on what conditions?
 
 ## 4. A message to send
 
@@ -186,4 +191,5 @@ ISO 13849-1 (control-system performance levels) are paywalled.
 > 9. which eyewear you require: this laser is 1,080 ± 5 nm, and the powder-bed machine's (OD 7+) is rated only to
 >    1,080 nm;
 > 10. the training, signs and labels you require, and whether you need the laser module's FDA accession number
->     before we buy it.
+>     before we buy it;
+> 11. whether a window must also filter the melt pool's visible and UV light, and whether a build may run unattended.
