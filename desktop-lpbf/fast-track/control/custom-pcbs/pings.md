@@ -17,8 +17,8 @@ issue 551's scan controller.**
 
 **Start from issue 552's draft** in `desktop-lpbf/fast-track/control/custom-pcbs/` (PR 554, branch
 `claude/custom-pcbs-survey-20261217`):
-- the README's "The piston and hopper board": what it does, isolation, safe states, pin map and the open design
-  checks;
+- the README's "The piston and hopper board": what it does, isolation, safe states, pin map, the review fixes (an
+  independent check against the datasheets, all seven folded in) and the open design checks;
 - `phb_netlist.py`: every part, pin and net, with a check that no net crosses the isolation barrier, and the sheets
   it draws in `img/`;
 - `phb_parts.py` (the parts, read live from Digi-Key and JLCPCB), `cap_check.py` and `out/budget-adds.csv` (the
@@ -56,8 +56,10 @@ isolated input, as issue 490's monitor does.
 1. **ngspice:**
    - the SSI link to the AS5311 over 2 m of shielded cable (5 V CMOS, 33 Ω series): edges, ringing and timing margin
      at 250 kHz and 1 MHz;
-   - the AM26C31 into the CL42T's opto inputs (the input's LED and resistor from its manual, or a typical one) over
-     0.5-2 m, at the top step rate;
+   - the SN74ACT126 into the CL42T's 5 V opto inputs (the input's LED and resistor from its manual, or a typical one)
+     over 0.5-2 m, at the top step rate: the input current must stay within 7-16 mA;
+   - the isolated 5 V: the URB2405S-6WR3 and C27 through a 24 V hot plug, and the Pico on USB alone with the 24 V
+     off (what the 1 kΩ resistors and the input clamps let into the 5 V rail);
    - the DRV8876's pulse and brake with a motor model (12 V, 0.45 A running, its start current), the current trip
      (IPROPI) and F3's PTC;
    - each ACS724, divider, RC filter and ADC: bandwidth, noise, and the smallest load change it can see over one
