@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import defaultdict
 
 import lines as L
@@ -447,7 +448,22 @@ def done_lists(summ, st, os_, gs, rec) -> list[str]:
     subs = sum("[substitute:" in r.get("description", "")
                for f in sorted((HERE / "lines").glob("*.csv")) if not f.name.endswith("-holes.csv")
                for r in csv.DictReader(open(f, newline="")))
+    skipped = sum("Pass 2 (2026-12-17): " in r.get("notes", "")
+                  for f in sorted((HERE / "lines").glob("*.csv")) if not f.name.endswith("-holes.csv")
+                  for r in csv.DictReader(open(f, newline="")))
     nob = [r["parts_csv_id"] for r in rec if r["status"] == "not in BOM"]
+    # packs ten or more times the need (with spares), each over $20: where the order can be trimmed
+    bom = rd(HERE / "bom-full.csv")
+    big = []
+    for r in bom:
+        q, sp, pq, pk, ext = (fnum(r[k]) for k in ("qty_FT-1", "spares_FT-1", "pack_qty", "packs_FT-1", "ext_FT-1"))
+        if q > 0 and pq > 0 and pk * pq >= 10 * (q + sp) and ext >= 20:
+            big.append(r)
+    big_usd = sum(fnum(r["ext_FT-1"]) for r in big)
+    wire = [r for r in big if r["part_number"].startswith("MTW")]
+    wire_m = sum(fnum(r["qty_FT-1"]) for r in wire)
+    fast = [r for r in big if r["vendor"] == "Fastenal"]
+    bo = [r for r in bom if fnum(r["qty_FT-1"]) > 0 and "backorder" in (r["notes"] + r["price_source"]).lower()]
     out = [
         "## Done",
         "",
@@ -474,9 +490,13 @@ def done_lists(summ, st, os_, gs, rec) -> list[str]:
         f"- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): "
         f"{p2c.get('exact', 0)} exact parts and {p2c.get('substitute', 0)} substitutes found for the "
         f"{len(p2)} rows that still lacked a part number or link, folded into {folded} lines ({subs} marked "
-        "`[substitute: ...]` in their description).",
+        f"`[substitute: ...]` in their description). {skipped} finds were not taken (a wrong size, rating or range, or "
+        "a pack far past the need), and their lines keep the estimate with the reason in `notes`.",
         "- **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the "
-        "laser from the building's water: the cooling loop's 34 bought lines replace the chiller.",
+        "laser from the building's water: the cooling loop's 34 bought lines replace the chiller. Merged again after "
+        "the feed-piston study (PR 474) landed; nothing in it feeds the BOM.",
+        "- **Repeatable:** every output comes out the same on every run (`orders.py` used to break ties between "
+        "order-list rows in set order, which changes from run to run).",
         "",
         "## Not done",
         "",
@@ -494,7 +514,18 @@ def done_lists(summ, st, os_, gs, rec) -> list[str]:
         "3/8-16.",
         "- **Substitutes to confirm before ordering:** a cup-point set screw for MK-25's dog point, 20 AWG ferrules on the "
         "22 AWG signal wires, Bimed glands for Hummel's, and AutomationDirect's control cables (conductor counts include "
-        "the ground).",
+        "the ground). From the last batch: inch-size bonded washers (1/4 in. and #10) for the M6 and M5 seals, an M4 x 10 "
+        "dowel for the T3 plate's 4 x 8 (shorten it 2 mm), an M2 x 4 button head for the cord clamp's x 3, GC Valves "
+        "solenoids for ASCO's 8262G022 (check Cv and the analyzer valve's seat leakage), commercial loop clamps for the "
+        "AS21919 ones, and a Cat6a overall-foil cable for the S/FTP one. Each says what differs in its description.",
+        f"- **Packs much bigger than the need:** {len(big)} rows buy ten times what FT-1 uses or more, "
+        f"{usd(big_usd, False)} in all. The largest are {len(wire)} AutomationDirect MTW spools (500 ft, the shortest "
+        f"it sells) for {wire_m:.0f} m of cabinet wire ({usd(sum(fnum(r['ext_FT-1']) for r in wire), False)}), "
+        f"{len(fast)} Fastenal packages of 10 to 200 for 1 to 6 pieces, a $128 bag of 100 stainless ties for 2, and a "
+        "12-bottle case of alcohol for 1. Check the lab's stock or buy these short elsewhere before ordering.",
+        "- **Backordered when read:** " + "; ".join(f"{re.split(r',| [(]', r['description'])[0].strip()}: "
+                                                   f"{r['vendor']} {r['part_number']}" for r in bo)
+        + ". Check them against the order list's need-by dates before ordering.",
         "- **Not drawn, so estimated:** the cooling loop, the safety items, consumables, and the screws counted from the "
         "hole tables. Each line's `count_basis` says how.",
         "- **Order list gaps:** the build consumables (anti-seize, wipes, thread locker, Kapton tape, alcohol, lens tissue, "
