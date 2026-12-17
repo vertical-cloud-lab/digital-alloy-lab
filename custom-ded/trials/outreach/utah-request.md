@@ -26,7 +26,7 @@ February 2027.
 
 We would take every specimen back to BYU for sectioning and testing, and share the results with you.
 
-**What we would like to run** (about 5 machine hours per alloy; full matrix attached):
+**What we would like to run** (about 5.5 machine hours per alloy; full matrix attached):
 
 - single tracks over 150–500 W at 5, 10 and 15 mm/s and two layer heights;
 - a few tracks on tilted plates;

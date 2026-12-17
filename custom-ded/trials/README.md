@@ -27,8 +27,16 @@ full.
        for a heated plate (question M4).
    - **The one-bead walls are within reach on both machines,** and they test PR 471's claim that CuNi and NAB walls
      need only about 0.4–0.7 kW of IR. On the X2 the NAB wall band is 340–588 W at 10 mm/s (model).
+   - **The odds before the trial,** spread evenly over the published band (model; the even spread is an assumption,
+     section 11a):
+     - 1 kW makes walls in every case, 400 °C pads in 48–80 % of the band, and cold pads in 0–24 %.
+     - 1.5 kW makes 400 °C pads in every case, and cold pads in 64–100 %.
+     - So the trial mostly decides between "1 kW with a heater" and "1.5 kW". The X2's cold-plate tracks will
+       probably not fuse at 1 kW (44–76 %, section 11b), and that result alone rules out cold pads at 1 kW.
+   - **A five-track fine ladder** at 20 W steps (10 W on the MX), run once the coarse tracks have been read, pins the
+     threshold to about ±1 % in absorptance, against about ±5 % from the coarse ladder (section 11b).
 2. **What each site runs.**
-   - **Mines X2, about 2 days** (12.4 machine hours base, 2.9 more for options; estimate):
+   - **Mines X2, about 2 days** (12.8 machine hours base, 2.9 more for options; estimate):
      - single tracks, tilted tracks, one-bead walls, a 60 × 10 × 30 mm wall and density cubes in NAB and CuNi;
      - a nine-step two-feeder gradient from Cu-30Ni to Cu;
      - a feeder run-down test.
@@ -39,7 +47,7 @@ full.
      [`../routes/README.md`](../routes/README.md)), plus a wall under local shielding only and a wall on a preheated
      Cu plate. It runs at Mines if the cobot's TPS/i has TIG and a cold-wire feeder (question M8), and at BYU
      otherwise.
-   - **Utah MX-Lab, about 1.5 days** (10.6 h): the same blocks as the X2 at the MX's scale, with a reduced
+   - **Utah MX-Lab, 2 days** (11.0 h): the same blocks as the X2 at the MX's scale, with a reduced
      30 × 5 × 10 mm wall. The full 60 × 10 × 30 mm wall takes about 12 h per alloy at the MX's 1.5 cm³/h
      ([datasheet](https://dipaul.ru/upload/iblock/c19/74xw2oocyxtfsb060f664hnz00l0ya8i.pdf)), so it is an
      overnight option.
@@ -139,13 +147,14 @@ U numbers are the questions in [`outreach/mines-request.md`](outreach/mines-requ
 
 ## The test matrix
 
-[`matrix.csv`](matrix.csv) has 342 specimens, one row each: settings, the model's threshold and band, the model's
+[`matrix.csv`](matrix.csv) has 362 specimens, one row each: settings, the model's threshold and band, the model's
 call ("below the band", "in the published-IR band", "fused at base coupling"), the powder or wire, the time, what
 to measure, and which CuDED-1 decision it feeds.
 
 | Site and machine | Block | Per alloy (NAB and CuNi) | Settings |
 |---|---|---|---|
 | Mines X2 | single tracks, cold plate | 36 | 500–1,000 W in 100 W steps × 5, 10, 15 mm/s × 0.4 and 0.7 mm layers, 30 mm long, on a same-alloy plate |
+| | fine ladder, set on the day | 5 | five tracks at 20 W steps across the bracket the coarse tracks show, 10 mm/s, 0.4 mm layers |
 | | single tracks, tilted | 6 | the top three powers at 10 mm/s on 3° and 6° wedges (back reflection, decision map) |
 | | one-bead walls | 4 | 0.40, 0.55, 0.75, 1.0 × the model's wall power (NAB 300–750 W), 20 layers, 30 mm long |
 | | 60 × 10 × 30 mm wall | 1 | 1.3 × the measured plate threshold, at most 1 kW, 10 mm/s, 5 g/min |
@@ -162,13 +171,16 @@ to measure, and which CuDED-1 decision it feeds.
 | | wall W2, local shielding only | 1 | same settings: the chamber question for pure Cu |
 | | wall W3, tent, Cu base at 300 °C | 1 | 60 × 10 × 30 mm: no Fe dilution, so the full height counts |
 | Utah MX-Lab | single tracks, cold plate | 48 | 150–500 W in 50 W steps × 5, 10, 15 mm/s × 0.12 and 0.20 mm layers, 20 mm long |
-| | tilted, one-bead walls, wall, cubes | 6, 4, 1, 3 | as the X2, scaled: 40-layer walls; a 30 × 5 × 10 mm wall; 8 mm cubes |
+| | fine ladder, tilted, one-bead walls, wall, cubes | 5, 6, 4, 1, 3 | as the X2, scaled: 10 W fine steps; 40-layer walls; a 30 × 5 × 10 mm wall; 8 mm cubes |
 | | *option:* 400 °C plate tracks; the full 60 × 10 × 30 mm wall | 24; 1 | if Utah has a heater (U5); if an overnight run is allowed (U6) |
 
 **Notes on the design:**
 
 - **Walls start from arc runs.** Arc walls are built 100 mm long and the middle 60 mm is cut out, so that the arc
   start and stop don't count.
+- **The fine ladder is set on the day.** Read the coarse tracks under a stereo microscope, then run five tracks across
+  the bracket where fusion starts. If nothing fused at the machine's maximum, run them on the 400 °C plate if there
+  is one. The matrix lists placeholder powers at the band's center for the powder and time budget.
 - **The wall's power is set on the day.** It is 1.3 × the plate threshold measured that morning, because the model's
   absorptance is the unknown.
 - **The cold-plate call is the conservative case.** The model's call for walls and cubes uses cold-plate physics,
@@ -178,6 +190,22 @@ to measure, and which CuDED-1 decision it feeds.
   still informative. The intermediate alloys come from a Cu-Ni blend model in `plan.py` (Nordheim residual
   resistivity fitted to C70600 and C71500; estimate).
 - **The feeder run-down** answers decision 5's request to "measure each feeder's heel against the 0.5 kg lots".
+
+## Substrates and fixtures
+
+[`substrates.csv`](substrates.csv) lists each plate, its size and what goes on it. All layouts are estimates,
+with tracks at a pitch of 3–4 bead widths.
+
+| Material | Thickness | Pieces, base / with options | Mass (kg) |
+|---|---|---|---|
+| NAB plate (C63000, or the nearest stocked Al bronze) | 12 mm (X2), 10 mm (MX) | 10 / 13 | 3.5 / 4.6 |
+| CuNi 90/10 plate (C70600) | 12 mm (X2), 10 mm (MX) | 11 / 15 | 4.8 / 6.5 |
+| Mild steel plate (A36) | 12 mm | 6 | 11.0 |
+| Cu plate (C10100) | 12 mm | 1 | 0.8 |
+| Aluminum wedge stock for the 3° and 6° wedges | 15–25 mm | 4 | 0.6 |
+
+Same-alloy plates keep Fe out of the tracks' dilution measurement. The arc walls go on mild steel, as Williams et
+al. 2019 did, and are measured above the diluted zone.
 
 ## Measurements
 
@@ -288,6 +316,11 @@ cd custom-ded/trials
 python plan.py          # writes matrix.csv, powder_budget.csv, lots.csv, feedstock_totals.csv and out/
 python check_trials.py  # checks the plan's own numbers
 ```
+
+Outputs: [`matrix.csv`](matrix.csv), [`powder_budget.csv`](powder_budget.csv), [`lots.csv`](lots.csv),
+[`feedstock_totals.csv`](feedstock_totals.csv) and [`substrates.csv`](substrates.csv); and in `out/`,
+`model_thresholds.csv`, `decision_thresholds.csv`, `block_times.csv` and `plan_summary.md`.
+`check_trials.py` re-runs `plan.py`, so it also fails if a committed output is stale.
 
 `plan.py` imports `analytic.py` and `materials.py` from [`../sim/meltpool/`](../sim/meltpool/) without changing
 them. It needs numpy and scipy and takes about 10 s.

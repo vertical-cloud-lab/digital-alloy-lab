@@ -1,12 +1,14 @@
 site,machine,feedstock,block,plan,n,beam_min,machine_min
 Mines,X2,NAB,single tracks,base,36,2.9,46
 Mines,X2,NAB,"single tracks, 400 C plate",option,18,1.5,35
+Mines,X2,NAB,"single tracks, fine ladder",base,5,0.3,11
 Mines,X2,NAB,"single tracks, tilted",base,6,0.4,28
 Mines,X2,NAB,one-bead walls,base,4,6,53
 Mines,X2,NAB,wall,base,1,55,93
 Mines,X2,NAB,density cubes,base,4,21,70
 Mines,X2,CuNi,single tracks,base,36,2.9,46
 Mines,X2,CuNi,"single tracks, 400 C plate",option,18,1.5,35
+Mines,X2,CuNi,"single tracks, fine ladder",base,5,0.3,11
 Mines,X2,CuNi,"single tracks, tilted",base,6,0.4,28
 Mines,X2,CuNi,one-bead walls,base,4,6,53
 Mines,X2,CuNi,wall,base,1,64,104
@@ -14,6 +16,7 @@ Mines,X2,CuNi,"wall, local shielding",option,1,64,104
 Mines,X2,CuNi,density cubes,base,4,25,75
 Utah,MX,NAB,single tracks,base,48,2.9,38
 Utah,MX,NAB,"single tracks, 400 C plate",option,24,1.5,26
+Utah,MX,NAB,"single tracks, fine ladder",base,5,0.2,11
 Utah,MX,NAB,"single tracks, tilted",base,6,0.3,18
 Utah,MX,NAB,one-bead walls,base,4,8,65
 Utah,MX,NAB,wall,base,1,50,84
@@ -21,6 +24,7 @@ Utah,MX,NAB,"wall, full size (optional)",option,1,600,737
 Utah,MX,NAB,density cubes,base,3,54,114
 Utah,MX,CuNi,single tracks,base,48,2.9,38
 Utah,MX,CuNi,"single tracks, 400 C plate",option,24,1.5,26
+Utah,MX,CuNi,"single tracks, fine ladder",base,5,0.2,11
 Utah,MX,CuNi,"single tracks, tilted",base,6,0.3,18
 Utah,MX,CuNi,one-bead walls,base,4,8,65
 Utah,MX,CuNi,wall,base,1,50,84

@@ -50,6 +50,7 @@ X2_FILL_G = 2000.0  # g of each powder to fill an X2 hopper (ONR YIP Facilities 
 RUNIN_MM = 5.0  # mm of run-in and run-out per track (estimate)
 POSITION_S = 10.0  # s to move to the next track (estimate)
 PLATE_CHANGE_MIN = {"X2": 25.0, "MX": 15.0}  # min to swap a plate and purge (estimate; X2 chamber to < 100 ppm)
+FINE_STEP_W = {"X2": 20.0, "MX": 10.0}  # fine-ladder step (estimate: about 2 % of the threshold)
 DWELL_S_PER_LAYER = 15.0  # s of interlayer dwell for small laser walls and cubes (estimate)
 
 # Deposit densities (g/cm3), as in ../lab-fit/feedstock_use.csv: NAB C95800 7.64 (Concast); CuNi 8.94 (Aviva);
@@ -235,6 +236,28 @@ def laser_blocks(mkey, fkey, thr_rows):
                         feeds_decision="laser power; preheat" if T0 == 400 else "laser power (absorptance)",
                         basis="ladder spans the published-IR band where the machine reaches it; feed set to hold "
                               "the layer height across speeds")
+    # --- fine ladder, set on the day: five tracks across the bracket the coarse ladder found (mid speed, low layer)
+    th = thresholds(akey, sigma, w, h_lo, 25, v_mid)
+    fstep = FINE_STEP_W[mkey]
+    center = min(m["P_max"] - 2 * fstep, max(m["P_min"] + 2 * fstep,
+                 round_to(0.5 * (th["P_band_lo_plate"] + th["P_band_hi_plate"]), fstep)))
+    for k in (-2, -1, 0, 1, 2):
+        P = center + k * fstep
+        t_s = (m["track_mm"] + 2 * RUNIN_MM) / v_mid
+        fed = f_lo * t_s / 60.0
+        add(test_id=f"{tid}-TF", site=site, machine=mkey, block="single tracks, fine ladder", feedstock=fkey,
+            specimen="single track on a same-alloy plate",
+            power_W=f"{P:.0f} (placeholder: the coarse threshold {k:+d} x {fstep:.0f} W, set on the day)",
+            speed_mm_s=v_mid, feed_g_min=f"{f_lo:.2f}", preheat_C=25, atmosphere="machine chamber",
+            layer_h_mm=f"{h_lo * 1e3:.2f}", geometry_mm=f"{m['track_mm']:.0f} long",
+            model_P_fusion_W=f"{th['P_fusion_plate']:.0f}",
+            model_band_W=f"{th['P_band_lo_plate']:.0f}-{th['P_band_hi_plate']:.0f}",
+            model_call=call(P, th, "plate"), length_mm=m["track_mm"], deposit_g=f"{CE_NOMINAL * fed:.2f}",
+            fed_g_ce50=f"{fed:.2f}", beam_min=f"{t_s / 60:.3f}", machine_min=f"{(t_s + POSITION_S) / 60:.3f}",
+            plan="base", measure=MEAS["track"],
+            feeds_decision="laser power (absorptance to a few percent; which side of the 1 kW cutoff)",
+            basis="run after reading the coarse tracks under a stereo microscope. If nothing fused at the "
+                  "machine's maximum, run it on the 400 C plate if there is one, else skip it")
     # --- head tilt: 3 and 6 degrees (head axis if the machine has one, else wedge plates machined at BYU)
     h = h_lo
     th = thresholds(akey, sigma, w, h, 25, v_mid)
@@ -673,7 +696,9 @@ def block_times():
             a["feeds"].add(f[0])
     out = []
     for (site, mach, fk, block, plan), a in agg.items():
-        if mach in ("X2", "MX"):
+        if mach in ("X2", "MX") and block == "single tracks, fine ladder":
+            over = 10.0  # the coarse-track plate goes back in at the same feed setting (estimate)
+        elif mach in ("X2", "MX"):
             over = PLATE_CHANGE_MIN[mach] + PURGE_MIN * len(a["feeds"])
         else:
             over = 20.0 + (30.0 if mach == "TIG" and "tent" in block + str(a) else 0.0)
@@ -715,6 +740,51 @@ def decision_thresholds():
     return rows
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Substrates and fixtures (layouts and sizes are estimates; tracks at 3-4 bead widths of pitch)
+# ---------------------------------------------------------------------------------------------------------------
+PLATE_RHO = {"NAB plate (C63000, or the nearest stocked Al bronze)": 7.58, "CuNi 90/10 plate (C70600)": 8.94,
+             "mild steel plate (A36)": 7.85, "Cu plate (C10100)": 8.94, "aluminum (6061) wedge stock": 2.70}
+SUBSTRATES = [
+    # site, machine, material, thickness mm, (L, W) mm, count, purpose, plan
+    ("Mines", "X2", "NAB plate (C63000, or the nearest stocked Al bronze)", 12, (100, 100), 1, "NAB tracks and fine ladder: two rows of 40 mm tracks at 4 mm pitch", "base"),
+    ("Mines", "X2", "NAB plate (C63000, or the nearest stocked Al bronze)", 12, (100, 50), 3, "NAB one-bead walls; the 60 x 10 x 30 mm wall; four cubes", "base"),
+    ("Mines", "X2", "NAB plate (C63000, or the nearest stocked Al bronze)", 12, (50, 50), 2, "NAB tilted tracks, on the 3 and 6 degree wedges", "base"),
+    ("Mines", "X2", "NAB plate (C63000, or the nearest stocked Al bronze)", 12, (100, 50), 1, "NAB tracks on the 400 C heater", "option"),
+    ("Mines", "X2", "CuNi 90/10 plate (C70600)", 12, (100, 100), 1, "CuNi tracks and fine ladder", "base"),
+    ("Mines", "X2", "CuNi 90/10 plate (C70600)", 12, (100, 50), 4, "CuNi one-bead walls; wall; cubes; the Cu-Ni gradient", "base"),
+    ("Mines", "X2", "CuNi 90/10 plate (C70600)", 12, (50, 50), 2, "CuNi tilted tracks", "base"),
+    ("Mines", "X2", "CuNi 90/10 plate (C70600)", 12, (100, 50), 2, "CuNi tracks on the 400 C heater; the local-shielding wall", "option"),
+    ("Utah", "MX", "NAB plate (C63000, or the nearest stocked Al bronze)", 10, (75, 75), 1, "NAB tracks and fine ladder: two rows of 30 mm tracks at 2 mm pitch", "base"),
+    ("Utah", "MX", "NAB plate (C63000, or the nearest stocked Al bronze)", 10, (75, 50), 1, "NAB one-bead walls, the reduced wall and three cubes", "base"),
+    ("Utah", "MX", "NAB plate (C63000, or the nearest stocked Al bronze)", 10, (30, 30), 2, "NAB tilted tracks", "base"),
+    ("Utah", "MX", "NAB plate (C63000, or the nearest stocked Al bronze)", 10, (100, 50), 1, "the full 60 x 10 x 30 mm NAB wall", "option"),
+    ("Utah", "MX", "NAB plate (C63000, or the nearest stocked Al bronze)", 10, (50, 50), 1, "NAB tracks on a 400 C heater", "option"),
+    ("Utah", "MX", "CuNi 90/10 plate (C70600)", 10, (75, 75), 1, "CuNi tracks and fine ladder", "base"),
+    ("Utah", "MX", "CuNi 90/10 plate (C70600)", 10, (75, 50), 1, "CuNi one-bead walls, the reduced wall and three cubes", "base"),
+    ("Utah", "MX", "CuNi 90/10 plate (C70600)", 10, (30, 30), 2, "CuNi tilted tracks", "base"),
+    ("Utah", "MX", "CuNi 90/10 plate (C70600)", 10, (100, 50), 1, "the full CuNi wall", "option"),
+    ("Utah", "MX", "CuNi 90/10 plate (C70600)", 10, (50, 50), 1, "CuNi tracks on a 400 C heater", "option"),
+    ("Mines", "CMT", "mild steel plate (A36)", 12, (300, 150), 1, "eleven ERCuNiAl beads, 100 mm long at 25 mm pitch", "base"),
+    ("Mines", "CMT", "mild steel plate (A36)", 12, (200, 100), 2, "the two ERCuNiAl walls", "base"),
+    ("Mines or BYU", "TIG", "mild steel plate (A36)", 12, (210, 50), 3, "Cu beads; walls W1 and W2 (Williams 2019 used 210 x 50 x 12 mm mild steel)", "base"),
+    ("Mines or BYU", "TIG", "Cu plate (C10100)", 12, (150, 50), 1, "wall W3 on Cu, preheated to 300 C", "base"),
+    ("BYU", "fixtures", "aluminum (6061) wedge stock", 25, (60, 60), 2, "3 and 6 degree wedges for the X2's 50 mm coupons", "base"),
+    ("BYU", "fixtures", "aluminum (6061) wedge stock", 15, (40, 40), 2, "3 and 6 degree wedges for the MX's 30 mm coupons", "base"),
+]
+
+
+def substrates():
+    out = []
+    for site, mach, mat, t, (a, b), n, purpose, plan in SUBSTRATES:
+        area = a * b * n / 1e6
+        out.append(OrderedDict(site=site, machine=mach, material=mat, thickness_mm=t, size_mm=f"{a} x {b}", count=n,
+                               purpose=purpose, plan=plan, area_m2=round(area, 4),
+                               mass_kg=round(area * t / 1000 * PLATE_RHO[mat] * 1000, 2),
+                               basis="estimate (layout in plan.py)"))
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     thr_rows = []
@@ -749,6 +819,8 @@ def main():
     write_csv(os.path.join(HERE, "feedstock_totals.csv"), totals)
     times = block_times()
     write_csv(os.path.join(OUT, "block_times.csv"), times)
+    subs = substrates()
+    write_csv(os.path.join(HERE, "substrates.csv"), subs)
     summary(thr_rows, b, site_rows, totals, times, grad, dec)
     print(f"{len(ROWS)} matrix rows, {len(b)} budget blocks; NAB on hand in 45-150 um {stock['NAB']:.0f} g (model)")
 
@@ -857,6 +929,50 @@ def summary(thr_rows, b, site_rows, totals, times, grad, dec):
         L.append(f"| {r['alloy']} | {r['v_mm_s']:g} | {r['case']} | {r['laser']} | {r['cuded1_fusion_base_W']} | "
                  f"{r['eta_needed']:.2f} | {r['published_band_eta']} | {r['eta_vs_band']} | "
                  f"{r['x2_threshold_at_or_below_W']} | {r['mx_threshold_at_or_below_W']} |")
+    # resolution: prior odds over the published band (uniform in P*/P_base on 0.44-0.76, an assumption), and whether
+    # each machine can see the threshold
+    def frac_le(x):  # P(r <= x) for r uniform on BAND
+        return min(1.0, max(0.0, (x - BAND[0]) / (BAND[1] - BAND[0])))
+    L += ["", "## 11a. Prior odds of each laser outcome (model; uniform over the published band, an assumption)", "",
+          "| Alloy | v (mm/s) | Case | P(1 kW suffices) | P(1.5 kW suffices) |", "|---|---|---|---|---|"]
+    seen = set()
+    for r in dec:
+        k = (r["alloy"], r["v_mm_s"], r["case"])
+        if k in seen:
+            continue
+        seen.add(k)
+        pr = {}
+        for laser in DELIVERED_W:
+            eta = next(d["eta_needed"] for d in dec if (d["alloy"], d["v_mm_s"], d["case"], d["laser"]) == (*k, laser))
+            A0 = ALLOYS[r["alloy"]].A["IR1070"][1][1]
+            pr[laser] = frac_le(A0 / eta)
+        L.append(f"| {k[0]} | {k[1]:g} | {k[2]} | {pr['1 kW']:.0%} | {pr['1.5 kW']:.0%} |")
+    L += ["", "## 11b. Can each machine see the threshold? (model; same prior)", "",
+          "| Machine | Alloy | v (mm/s) | Case | P(threshold above the machine's maximum) | eta resolution, coarse ladder | "
+          "fine ladder |", "|---|---|---|---|---|---|---|"]
+    for mkey, m in MACHINES.items():
+        step = m["ladder"][1] - m["ladder"][0]
+        for akey in ("NAB", "CuNi90"):
+            for v in (5.0, 10.0):
+                for geo, T0 in (("plate", 25), ("plate", 400), ("wall", 25)):
+                    th = thresholds(akey, m["spot"] / 4, m["w"], m["h_levels"][0], T0, v)
+                    Pb = th[f"P_fusion_{geo}"]
+                    p_cens = 1.0 - frac_le(m["P_max"] / Pb)
+                    Pc = min(m["P_max"], 0.5 * (BAND[0] + BAND[1]) * Pb)
+                    cstep = step if geo == "plate" else 0.15 * Pb  # one-bead walls: 0.40/0.55/0.75/1.0 x base
+                    L.append(f"| {mkey} | {akey} | {v:g} | {geo}, {T0} C | {p_cens:.0%} | +-{0.5 * cstep / Pc:.0%} | "
+                             f"{'+-' + format(0.5 * FINE_STEP_W[mkey] / Pc, '.0%') if geo == 'plate' and T0 == 25 else 'n/a'} |")
+    tot = OrderedDict()
+    for r in substrates():
+        k = (r["material"], r["thickness_mm"])
+        a = tot.setdefault(k, {"base": [0, 0.0], "option": [0, 0.0]})
+        a[r["plan"]][0] += r["count"]
+        a[r["plan"]][1] += r["mass_kg"]
+    L += ["", "## 12. Substrate and fixture stock (estimate; pieces and kg, base / with options)", "",
+          "| Material | Thickness (mm) | Pieces | kg |", "|---|---|---|---|"]
+    for (mat, t), a in tot.items():
+        L.append(f"| {mat} | {t} | {a['base'][0]} / {a['base'][0] + a['option'][0]} | "
+                 f"{a['base'][1]:.1f} / {a['base'][1] + a['option'][1]:.1f} |")
     with open(os.path.join(OUT, "plan_summary.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 

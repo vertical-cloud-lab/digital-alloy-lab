@@ -27,7 +27,7 @@ ask about outside academic use in February 2027.
 
 We would take every specimen back to BYU for sectioning and testing.
 
-**What we would like to run** (about 12 machine hours on the X2 and about 3 on the cobot; full matrix attached):
+**What we would like to run** (about 13 machine hours on the X2 and about 3 on the cobot; full matrix attached):
 
 1. **X2, NAB and CuNi:**
    - single tracks over a power ladder of 500–1,000 W at 5, 10 and 15 mm/s;
