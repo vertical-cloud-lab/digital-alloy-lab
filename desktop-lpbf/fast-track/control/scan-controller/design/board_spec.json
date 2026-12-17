@@ -1,0 +1,22 @@
+{
+  "_note": "Preliminary board geometry for the enclosure CAD and the field/thermal models (issue 551). Board frame: KiCad, mm, origin at the board's top-left corner, +x right, +y DOWN (toward the connector edge), +z up out of the top copper. The PCB generator overwrites this file with the final placement; read it again before final exports.",
+  "board": {"w": 170.0, "h": 100.0, "t": 1.6, "layers": 4, "stackup": "JLC04161H-7628"},
+  "mounting_holes": [{"x": 4.0, "y": 4.0, "d": 3.2, "chassis": false}, {"x": 166.0, "y": 4.0, "d": 3.2, "chassis": false},
+                     {"x": 4.0, "y": 96.0, "d": 3.2, "chassis": true, "note": "MH1, next to the DB-25, bonded to its shell"},
+                     {"x": 166.0, "y": 96.0, "d": 3.2, "chassis": false}],
+  "connector_edge": "y = 100 (bottom); every connector's mating face is at or just past this edge",
+  "connectors": [
+    {"ref": "J2", "what": "DB-25 female, right angle (CONNFLY DS1037-25FNAKT74-0CC)", "x0": 3.5, "x1": 56.5, "center_x": 30.0, "domain": "HEAD",
+     "flange_w": 53.0, "flange_h": 12.5, "shell_w": 38.96, "shell_h": 10.8, "mating_face_y": 100.0, "height_above_board": 12.5,
+     "panel_cutout": "D-sub 25 shell cutout 39.5 x 11.5 mm with 2 x Ø3.2 holes at 47.04 mm centers (4-40 jack screws)"},
+    {"ref": "J3", "what": "5-pin 3.81 mm pluggable header, right angle (KF2EDGR-3.81-5P) + plug", "x0": 70.0, "x1": 89.5, "domain": "LASER", "height_above_board": 10.0, "plug_protrudes_mm": 15.0},
+    {"ref": "J4", "what": "5-pin 3.81 mm pluggable header, right angle (KF2EDGR-3.81-5P) + plug", "x0": 99.0, "x1": 118.5, "domain": "FIELD", "height_above_board": 10.0, "plug_protrudes_mm": 15.0},
+    {"ref": "J1", "what": "2-pin 5.08 mm pluggable header, right angle (KF2EDGR-5.08-2P) + plug, 24 V in", "x0": 127.0, "x1": 137.5, "domain": "LOGIC", "height_above_board": 11.0, "plug_protrudes_mm": 16.0},
+    {"ref": "U3", "what": "Raspberry Pi Pico 2 micro-USB (module soldered flat, USB end at the edge)", "x0": 152.0, "x1": 160.0, "domain": "LOGIC", "height_above_board": 4.2, "note": "micro-USB receptacle centre at x ~156, z ~2.6 above the board"},
+    {"ref": "J6", "what": "optional W5500 module header 2x5, inside", "domain": "LOGIC"}
+  ],
+  "tallest_parts": [{"ref": "C1", "what": "33 uF 100 V electrolytic, 10 x 10 mm", "height": 10.5},
+                    {"ref": "PS1/PS2", "what": "B05xxS SIP-4 modules, 11.6 x 6 x 10.2 mm", "height": 10.2}],
+  "keepouts": {"top_clearance_min_mm": 15.0, "bottom_clearance_min_mm": 3.0},
+  "power_W": {"typical": 1.5, "max": 2.2}
+}
