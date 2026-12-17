@@ -200,7 +200,7 @@ What each cut gives up:
 26. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
 27. **Spare trace O2 cell (G5c)** ($572, risk 2): No spare cell in hand: a failed cell stops builds for the days a new one takes.
 28. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
-29. **Span gas and its regulator (G5b)** ($531, risk 2): No span check at first. On arrival, inside eBay's 30-day return window, a zero on the UHP argon and a short air bump show the cell responds; return G5 if it doesn't.
+29. **Span gas and its regulator (G5b)** ($531, risk 2): No span check at first. On arrival, inside eBay's 30-day return window: the reading on UHP argon falls to a few ppm, and it follows the box's first purge down once the box is under 10,000 ppm (never open the cell to air: the manual says air shortens its life). Return G5 if it doesn't.
 30. **Box pressure transmitter (G6b)** ($255, risk 1): The box pressure isn't logged: PR 506's Magnehelic 2010 shows it on the gas panel.
 31. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
 32. **63 µm sieve (P5): the lab's** ($187, risk 1): Nothing: the lab already sieves at 250 and 63 µm.

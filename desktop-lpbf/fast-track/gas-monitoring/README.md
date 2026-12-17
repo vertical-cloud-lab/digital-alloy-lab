@@ -22,10 +22,32 @@ The rows other files take in:
 | where | what |
 |---|---|
 | [`../parts.csv`](../parts.csv) | G2c (changeover), G2d (cylinder transducers), G4b (HEPA gauge), G5b (span gas), G5c (spare cell), G6b (box-pressure transmitter), C3b (second analog board) |
-| [`../control/make_tables.py`](../control/make_tables.py) → [`../control/io-list.csv`](../control/io-list.csv) | G-14 to G-17: the four 4-20 mA inputs (the box and HEPA transmitters on the MCC 128's free ch 6 and 7, the cylinder transducers on a second MCC 128) |
-| [`../supply/bom-lines.csv`](../supply/bom-lines.csv) | the same parts as lines in the schema of PR 473's `bom-full/lines/*.csv`, with the powder, tools and stock lines of [`../supply/`](../supply/README.md) (PR 473 is still open, so they wait there for it to take in) |
+| [`../control/make_tables.py`](../control/make_tables.py) → [`../control/io-list.csv`](../control/io-list.csv) | G-14 to G-17: the four 4-20 mA inputs (the box and HEPA transmitters on the MCC 128's free ch 6 and 7, the cylinder transducers on an MCC 118, C3b) |
+| [`../bom-full/lines/`](../bom-full/lines/) `gas-water.csv`, `electrical.csv` | the same parts as BOM lines, in the sub-assembly "Gas monitoring and changeover" (B0579-B0589), with their `later` rows in [`../budget-35k/decisions.csv`](../budget-35k/decisions.csv). They supersede [`../supply/bom-lines.csv`](../supply/bom-lines.csv), written while PR 473 was open |
 | §2.6 below | what the supervisor does with each signal, for the supervisor run (`ftctl` is not changed here) |
 | §3.3 below | the HEPA change point, for the written-procedures run's HEPA change procedure |
+
+## Under the $35,000 cap (Dec 17)
+
+FT-1 has a hard $35,000 hardware cap, labor excluded (issue 544, [`../budget-35k/`](../budget-35k/README.md)). The gas
+monitoring bought now stays the trace O₂ analyzer (G5) and the room O₂ monitor (S4). Everything this README adds waits
+in `later`, with what stands in for it until then:
+
+| id | when it is bought (`decisions.csv`) | until then |
+|---|---|---|
+| G2c | with G2b, and only if EHS allows two FT-1 cylinders on a manifold | no changeover: FT-1 has one cylinder |
+| G2d, C3b | after first coupons | the operator reads the 25GX regulator's inlet gauge before each build and checks it covers the build's argon |
+| G6b | after first coupons | PR 506's Magnehelic 2010 box gauge shows the box pressure on the gas panel |
+| G4b | after first coupons | the HEPA's rise is read on the same box gauge, at the build's set flow (§3.3) |
+| G5b | before G5's first scheduled span check, 2-3 months after it arrives | the arrival check of §4.1, inside eBay's 30-day return window |
+| G5c | when the span checks show a weak cell | no spare cell: a dead cell stops builds for the days a new one takes |
+
+- **One FT-1 cylinder.** FT-1's argon cylinder will be a third cylinder in CB 154, beside the atomizer's two, pending
+  EHS (Sterling's comment of Dec 17, 08:37 UTC). G2b's two-cylinder header and the second cylinder are `later` too: they
+  are the build powder's matching cut. Until EHS allows a second cylinder, a T3 build (about 1.6 cylinders) changes
+  cylinders at about 60 % of the build ([`../budget-35k/t3.md`](../budget-35k/t3.md#ehss-cylinder-rule)'s fallback),
+  and the changeover (§2.1) waits with them.
+- **C3b is now an MCC 118** (§2.4): $102.00 against the MCC 128's $199.00.
 
 ## 1. Summary
 
@@ -36,11 +58,12 @@ The rows other files take in:
 | G6b | box-pressure transmitter, ±15 in. w.c., LCD | Dwyer MSX-W24-IN-LCD | $250-490 (estimate from the MSX-W12's $254.80, source) | G-16 |
 | G4b | HEPA pressure-drop transmitter, 0-5 in. w.c., LCD | Dwyer MSX-W12-IN-LCD | $254.80, 26 in stock (source) | G-17 |
 | G4 | HEPA element (unchanged) and housing, plus two spare elements | McMaster 9179K14 in 5169K72 | $48.73 an element (source) | - |
-| C3b | a second MCC 128, for the cylinder transducers (FT-1) | Digilent MCC 128 (6069-410-001) | $199.00, in stock (source, order list's Dec 17 read) | 8 inputs, 2 used |
+| C3b | an MCC 118, for the cylinder transducers (FT-1) | Digilent MCC 118 (6069-410-000) | $102.00; DigiKey 805, Mouser 477 in stock (source: read through the lab Pi rig, Dec 12) | 8 inputs, 2 used |
 | G5b | span gas, 500 ppm O₂ in N₂, 105 L, ±2 %, with a stainless fixed-flow regulator | GASCO 105ES-159-500 + GASCO 70-SS-0.5 | $120.99 (source: a listing, not opened) + $409.95 (source) | - |
 | G5c | spare cell for the Alpha Omega Series 3000 | Alpha Omega 3SEN | $572.00, 1 in stock (source) | - |
 
-All together about $4,500 for FT-1 (estimate: the sum of the rows, with the spare elements and the fittings not read).
+All together about $4,000 for FT-1 (estimate: the sum of the rows, with the spare elements and the fittings not read),
+all of it `later` under the cap (above).
 Of that, the changeover is about $2,000 and replaces G2b's manual header (about $500 of it, PR 473's lines); it is
 needed only with two cylinders, that is for the T3 bed (§2.1).
 
@@ -52,6 +75,9 @@ needed only with two cylinders, that is for the T3 bed (§2.1).
 T3 bed needs two cylinders on one line. G2b's manual header (Harris 9103310) can feed both cylinders together. But then
 both empty at the same time, and changing either one stops the gas. A changeover feeds from one side. When that side
 runs down, the other side takes over without a gap in the flow, and the empty cylinder can be swapped mid-build.
+
+**Under the cap it waits** (above): FT-1 has one cylinder until EHS allows a second, so G2c is bought with G2b, if at
+all.
 
 **What** (source: Harris, *Gas Distribution Systems* catalog, pp. 32-33): the SG 900 BR is a semi-automatic switchover
 in chrome-plated brass barstock. It comes with:
@@ -173,20 +199,22 @@ through DwyerOmega, whose page blocked the runner. If the W24 has a long lead, t
   blocked exhaust (model: 0.23 s from +10 to +22 mbar). The transmitter shows the purge and lasing pressures, logs
   them with each build, and warns (§2.6).
 
-### 2.4 The inputs: the MCC 128's last two channels, and a second MCC 128 (C3b)
+### 2.4 The inputs: the MCC 128's last two channels, and an MCC 118 (C3b)
 
 The MCC 128 (C3) has two inputs free in every configuration, ch 6 and ch 7: ch 0-2 carry the three O₂ signals, and
 the loop option claims ch 3-5 (source: `../control/io-list.csv`). The Pi has no GPIO left (source: io-list G-11).
 
 - **The box-pressure and HEPA transmitters take ch 6 and ch 7.** FT-0, FT-1 and FT-1V all have the box and the HEPA,
   so each gets both signals with no new board.
-- **The two cylinder transducers go on a second MCC 128** (C3b, FT-1 only):
-  - Digilent MCC 128, SKU 6069-410-001, $199.00, in stock (source: the order list's Dec 17 read,
-    `../shop/out/live-reads-2026-12-17.csv`);
+- **The two cylinder transducers go on an MCC 118** (C3b, FT-1 only; `later`, with G2d):
+  - Digilent MCC 118, SKU 6069-410-000, $102.00; DigiKey 805 and Mouser 477 in stock (source:
+    `../../pareto/controls/reads.csv`, read through the lab Pi rig on 2026-12-12T07:23Z);
+  - ±10 V only, 12-bit: 1-5 V across the 250 Ω shunt spans about 820 counts, about 3.7 psi a count on the 0-3,000
+    psig transducers (model: 4 V / (20 V / 4,096)), plenty for a cylinder gauge;
   - it stacks on the first boards with its own address jumper (source: MCC's DAQ HAT documentation, which allows up
     to eight boards on one Pi; not re-read today);
-  - it leaves six inputs free for whatever comes next. The MCC 118 (12-bit, about $100) would do for these slow
-    signals, but a second MCC 128 keeps one board type and one driver call in the supervisor (estimate).
+  - it leaves six inputs free. A second MCC 128 ($199.00) would keep one board type; MCC's `daqhats` library drives
+    both, so the supervisor's calls differ by the board's class (estimate).
 - **Power:** the four loops add at most 4 × 22 mA = 88 mA at 24 V, about 2.1 W (source: each datasheet's maximum),
   on the cabinet's 24 V control supply. The wiring run can fold that into `power-budget.csv`'s 24 V CTRL line.
 
@@ -196,8 +224,8 @@ Added to `../control/make_tables.py`'s `IO` list after G-13 and written into `io
 
 | id | device | signal | level | to |
 |---|---|---|---|---|
-| G-14 | SPTD25-20-3000H on cylinder A (G2d) | cylinder A pressure, psig | 4-20 mA = 0-3,000 psig | 250 Ω → MCC 128 #2 (C3b) ch 0 |
-| G-15 | SPTD25-20-3000H on cylinder B (G2d; with G2c) | cylinder B pressure, psig | 4-20 mA = 0-3,000 psig | 250 Ω → MCC 128 #2 (C3b) ch 1 |
+| G-14 | SPTD25-20-3000H on cylinder A (G2d) | cylinder A pressure, psig | 4-20 mA = 0-3,000 psig | 250 Ω → MCC 118 (C3b) ch 0 |
+| G-15 | SPTD25-20-3000H on cylinder B (G2d; with G2c) | cylinder B pressure, psig | 4-20 mA = 0-3,000 psig | 250 Ω → MCC 118 (C3b) ch 1 |
 | G-16 | Dwyer MSX-W24-IN-LCD (G6b) | box pressure, mbar gauge | 4-20 mA = −15 to +15 in. w.c. | 250 Ω → MCC 128 ch 6 |
 | G-17 | Dwyer MSX-W12-IN-LCD (G4b) | HEPA housing drop, mbar | 4-20 mA = 0-5 in. w.c. (set on the unit) | 250 Ω → MCC 128 ch 7 |
 
@@ -286,6 +314,16 @@ commissioning and at each element change. Log both, as Solberg asks.
   20 mbar (source: parts.csv E6), so the table takes R from 18.5 to 19.5.
 - **Recompute it at commissioning:** change at a rise of R − 2 − p₀, with the relief's real set point and the
   measured p₀, rounded down to the next 0.5 mbar.
+- **Until G4b (`later`), read it on the box gauge.** The element's drop is the only exhaust term that grows with use
+  (1. above), so the box's own rise at the build's set flow is the element's rise. On PR 506's Magnehelic 2010 (0-10
+  in. w.c.):
+  - log p₀, the box's reading while lasing with a new element, at commissioning and at each change;
+  - warn, and order a spare element, at p₀ plus the warn column (on the Ø40 at 27 L/min: 8.5 + 5.5 = 14.0 mbar,
+    5.6 in. w.c., model);
+  - change at p₀ plus the change column (8.5 + 7.5 = 16.0 mbar, 6.4 in. w.c., model), and never let the box pass
+    R − 2 while lasing (16.5 mbar, 6.6 in. w.c., at R = 18.5).
+  - The T3 bed with the CB75 changes at a 1.5 mbar rise (0.6 in. w.c.): small on a 10 in. dial, so read it with care,
+    or fit G4b before the T3 builds (estimate).
 - **Compare readings at the same flow only.** The element's drop scales about linearly with flow and the ports' with
   its square (model). Take the reading at the build's set flow, and the rise against the new element's reading at
   that same flow.
@@ -311,6 +349,20 @@ Manual*, Rev 4.0619, §6):
 - 0.5 L/min, then a step to 1 L/min to check that the reading doesn't change (a change means a leak);
 - a check every 2-3 months if the lab has no protocol of its own. That is more often than the reliability plan's six
   months, and the manual's figure is the one to use.
+
+**Until G5b (`later`): the arrival check.** G5 is a used unit with eBay's 30-day returns, so check on arrival that its
+cell responds, without opening it to air. The manual says air (209,000 ppm), or anything above the analyzer's highest
+range, "must be avoided to help preserve the longevity of the sensor", and asks for the isolation valves to be closed
+whenever the analyzer is off line (source: the manual, Rev 4.0619: its notes on the sensor, the optional Sensor
+Auto-Isolation and intermittent use).
+
+1. **On UHP argon:** flow G2's argon through the sample line at 0.5 L/min. The reading should fall to a few ppm
+   (estimate: UHP argon is 99.999 %); the manual allows about an hour for a sensor that has seen air to settle.
+2. **At the first purge:** keep the sample isolation valve (G-04) closed until the box is below 10,000 ppm by the
+   purge's volume changes (model: the purge time `ftctl` uses), then open it. The reading should come down with the
+   box.
+3. If either fails, return G5 inside the 30 days. Neither check gives the reading's accuracy: that is G5b's job, at the
+   first scheduled span check.
 
 **Why 500 ppm.** FT-1 starts a build below 1,000 ppm and trips at 1,500 ppm (source: `../control/README.md`). The
 analyzer's widest range is 0-10,000 ppm (source: io-list G-05), so it is a three-range unit, most likely the
@@ -359,8 +411,9 @@ the 0-100 range; add a 50 ppm cylinder then (GASCO's numbering suggests 105ES-15
 
 - **G1b:** with G2c, the Harris 25GX serves only the single-cylinder configuration (§2.1). Keep it: it is the
   regulator FT-1 uses before the T3 parts and the fallback, and it is cheap.
-- **G2b:** with G2c, its manual header, pigtails and outlet adapter drop out, and its price falls to the second
-  cylinder's $110-300 (changed in parts.csv). The order list waits on both for the T3 bed.
+- **G2b:** with G2c, its manual header, pigtails and outlet adapter would drop out, leaving the second cylinder's
+  $110-300. parts.csv's G2b keeps the fast-track's text (the Dec 17 merge kept it), and under the cap G2b and the
+  second cylinder are `later` (above).
 - **G4:** unchanged. The two spare elements are in G4b's row, with the gauge.
 - **The maintenance plan** (`../../reliability/maintenance-plan.md`) estimated these items: transducers, pre-build gas
   check and changeover $1,000-2,500; HEPA gauge $175-400; box transmitter $100-250; span gas $150-300; trace cell
@@ -389,3 +442,5 @@ the 0-100 range; add a 50 ppm cylinder then (GASCO's numbering suggests 105ES-15
 | 2026-12-17 | search result: GASCO 105ES-159-500 at Zoro, $120.99 | (not opened) |
 | 2026-12-17T04:02Z | Darley: GASCO 70-SS-0.5, $409.95, "Typically ships in 2 weeks" | [shop.darley.com](https://shop.darley.com/product/gasco-70-series-stainless-steel-calibration-gas-regulator-fixed-05-lpm-c10-70ss05/01t2E00000QZeXEQA1) |
 | 2026-12-17 (order list) | Digilent MCC 128, $199.00, in stock | [`../shop/out/live-reads-2026-12-17.csv`](../shop/out/live-reads-2026-12-17.csv) |
+| 2026-12-12T07:23Z | Digilent MCC 118 (6069-410-000), $102.00; DigiKey 805, Mouser 477, Newark 5 | [`../../pareto/controls/reads.csv`](../../pareto/controls/reads.csv) (through the lab Pi rig) |
+| 2026-12-17T08:36Z | Sterling: a $35,000 hardware cap; FT-1's cylinder a third in CB 154, pending EHS | [issue 495](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/495) |
