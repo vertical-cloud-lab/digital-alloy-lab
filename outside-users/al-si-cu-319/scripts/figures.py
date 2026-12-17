@@ -347,7 +347,7 @@ def fig_oxygen_passes() -> None:
     passes = [c for c in o.columns if c.startswith("pass_")]
     n = np.arange(1, len(passes) + 1)
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.95), sharey=True)
-    top = 1600
+    top = 1800
     # A: every stream at 100 % of the charge, central case
     a = axes[0]
     streams = ["63-250 um oversize", ">250 um shot", "dry chips", "skull (dross cap cut off)", "<15 um fines"]
@@ -361,7 +361,7 @@ def fig_oxygen_passes() -> None:
     # B: oversize by oxygen case
     b = axes[1]
     cases = [("optimistic", "optimistic"), ("central", "central"), ("conservative", "all oxide carried"),
-             ("pessimistic", "O₂ 240 ppm leak, 4 nm film, undried")]
+             ("pessimistic", "O₂ 240 ppm leak, 5 nm film, undried")]
     for j, (cs, lab) in enumerate(cases):
         r = o[(o.case == cs) & (o.stream == "63-250 um oversize") & (o.share_of_charge == 1.0)].iloc[0]
         ys = np.array([r[c] for c in passes], dtype=float)
@@ -385,8 +385,9 @@ def fig_oxygen_passes() -> None:
     for v, lab in ((500, "500 ppm"), (1000, "1,000 ppm")):
         b.text(1.01, v, lab, transform=b.get_yaxis_transform(), fontsize=6.4, color=INK2, va="center", ha="left")
     axes[0].set_ylabel("O in the 15–63 µm powder (ppm)")
-    fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide. No lot's oxygen has been "
-             "measured. Dotted: reference levels.", fontsize=6.0, color=INK2, va="bottom")
+    fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide; no lot's O measured. "
+             "Dotted: 500 ppm, virgin AlSi10Mg; 1,000 ppm, SAE AMS7018 limit (20–63 µm).", fontsize=6.2, color=INK2,
+             va="bottom")
     fig.subplots_adjust(left=0.09, right=0.91, top=0.86, bottom=0.33, wspace=0.08)
     fig.savefig(FIG / "fig8_oxygen_per_pass.png")
     plt.close(fig)

@@ -2,12 +2,14 @@
 
 For [issue 480](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/480). An outside academic group plans
 to send about 5 kg of a 319-type casting alloy (about 6–7 wt % Si, 3–4 wt % Cu) as 1-inch round bar, due in
-mid-February 2027, and wants about 3 kg of 15–63 µm powder. This folder answers four questions:
+mid-February 2027, and wants about 3 kg of 15–63 µm powder. This folder answers five questions:
 
 1. Does the bar fit the crucible?
 2. How much goes in per run, and how many runs does 5 kg take?
 3. What share of the bar would come out at 15–63 µm?
 4. Is the atomizer expected to run by mid-February?
+5. How much of the off-size powder and machining chips can go back through the atomizer, and what does each pass do
+   to oxygen?
 
 Nothing here needed hardware, and nobody was contacted. Every number says whether it is a **measurement**, a
 **calculation** from measurements, a **literature** value or an **estimate**. The group is not named, and costs,
@@ -15,18 +17,20 @@ agreements and correspondence are kept out of this repo.
 
 ## Data package to share
 
-[`al-si-cu-319-data-package.pdf`](al-si-cu-319-data-package.pdf) (5 pages) is the version to send the group. It
+[`al-si-cu-319-data-package.pdf`](al-si-cu-319-data-package.pdf) (6 pages) is the version to send the group. It
 names no one and holds no prices or correspondence. Each number is labeled as a measurement, calculation, literature
 value or estimate, as in this README.
 
 1. The machine, two frames from the lab's run videos, and the runs so far.
 2. SEM images of the bronze lot and two Al lots, and particle roundness.
 3. Size distributions of the bronze lot and the seven Al lots that were counted, and the bronze sieve result.
-4. The 15–63 µm estimate for a 319-type alloy, and what moves the distribution finer.
-5. Rod fit, charge per run and runs, what the lab needs from the group, and timing.
+4. The 15–63 µm estimate for a 319-type alloy, one pass against re-charging the off-size, and what moves the
+   distribution finer.
+5. Re-charging the off-size: routes, the loop yield, and oxygen per pass.
+6. Rod fit, charge per run and runs, what the lab needs from the group, and timing.
 
 Page images: [1](figures/pages/page-1.png), [2](figures/pages/page-2.png), [3](figures/pages/page-3.png),
-[4](figures/pages/page-4.png), [5](figures/pages/page-5.png).
+[4](figures/pages/page-4.png), [5](figures/pages/page-5.png), [6](figures/pages/page-6.png).
 
 ## Answers
 
@@ -140,10 +144,10 @@ stops it. All estimates, central oxygen case, 300 g per run:
 <!-- BEGIN yield_side -->
 | Estimate | 15–63 µm per pass | From 5 kg of bar: one pass | From 5 kg: loop, foil packets (lab can do now) | From 5 kg: loop, pressed pellets (needs a press) | Bar for 3 kg: one pass / foil / pellets | O in the 15–63 µm powder: one pass / pellet loop |
 |---|---|---|---|---|---|---|
-| Low | **5 %** | 0.24 kg, 17 runs | 0.71 kg, 60 runs | **1.02 kg**, 79 runs | 61 / 20.9 / 14.6 kg | 286 / 345 ppm |
-| Mid | **10 %** | 0.49 kg, 17 runs | 1.08 kg, 48 runs | **1.63 kg**, 64 runs | 30 / 13.8 / 9.2 kg | 274 / 342 ppm |
-| Tuned setup | **20 %** | 0.98 kg, 17 runs | 1.83 kg, 40 runs | **2.45 kg**, 48 runs | 15 / 8.2 / 6.1 kg | 275 / 330 ppm |
-| High | **30 %** | 1.47 kg, 17 runs | 2.62 kg, 35 runs | **3.06 kg**, 38 runs | 10 / 5.7 / 4.9 kg | 279 / 314 ppm |
+| Low | **5 %** | 0.24 kg, 17 runs | 0.71 kg, 60 runs | **1.02 kg**, 79 runs | 61 / 20.9 / 14.6 kg | 367 / 439 ppm |
+| Mid | **10 %** | 0.49 kg, 17 runs | 1.08 kg, 48 runs | **1.63 kg**, 64 runs | 30 / 13.8 / 9.2 kg | 355 / 441 ppm |
+| Tuned setup | **20 %** | 0.98 kg, 17 runs | 1.83 kg, 40 runs | **2.45 kg**, 48 runs | 15 / 8.2 / 6.1 kg | 356 / 425 ppm |
+| High | **30 %** | 1.47 kg, 17 runs | 2.62 kg, 35 runs | **3.06 kg**, 38 runs | 10 / 5.7 / 4.9 kg | 359 / 404 ppm |
 <!-- END yield_side -->
 
 The kg columns allow 2 % of the bar for saw cuts. O is the mean oxygen of the 15–63 µm powder, weighted by mass
@@ -289,15 +293,69 @@ every cut weighed, and send the group the measured yield before their bar arrive
 
 ### 5. Re-atomizing the off-size, and oxygen per pass
 
-*In progress (Dec 17): the full write-up is [`recycling.md`](recycling.md), and this summary will follow it.*
+The full write-up is [`recycling.md`](recycling.md): what the lab has tried, the routes, oxygen and hydrogen, the loop
+model, the setup audit and the tuned-setup row, a test plan on the lab's own 4047, and the literature. The model is
+[`scripts/recycle.py`](scripts/recycle.py). In short:
+
+- **What the lab has tried.** One powder-in-a-cup re-melt (Oct 2), not weighed; no re-melt or powder has ever had its
+  oxygen measured. The SOP already says "Unatomized metal is feedstock, not waste".
+- **What can go back:** everything but the fines. That is the skull cut below its dross cap, the shot above 250 µm,
+  the 63–250 µm oversize, a failed run's metal, and dry machining chips (including a cup's bored-out chips).
+- **How.** The crucible is filled before pump-down and has no feed port, so revert goes in with the bar, on top of the
+  slugs. At 7 kHz loose powder barely couples to the field (skin depth 1–3 mm against 15–250 µm particles), so the
+  oversize has to be packed (calculation):
+
+  | Route | Share of its metal back in a later pour (estimate) | Lab can do it now? |
+  |---|---|---|
+  | Skull and shot | 0.92 and 0.85 | Yes |
+  | Oversize in thin Al-foil packets | 0.60 | Yes |
+  | Oversize pressed into pellets, chips into pucks | 0.80 and 0.85 (chip briquettes without flux: 83–94 %, literature) | Needs a press and die |
+  | Oversize in cups bored from the bar, chips charged again | 0.70 and 0.75 | Yes, but adds little (section 3) |
+  | Loose powder into a melt that is already liquid | – | No |
+
+- **Oxygen per pass** (simulation; no lot measured). A re-melt carries the oxide film of what is charged: about
+  1,350 ppm O on fines below 15 µm, 150 ppm on the oversize, 55 ppm on shot and 45 ppm on chips, for the 4–5 nm film
+  measured on atomized Al powder. Pickup in flight follows the chamber's O₂ during the pour. With the chamber near
+  50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop about 440 ppm on average (worst run
+  about 550). For comparison, virgin AlSi10Mg is about 500 ppm, and SAE AMS7018 allows 1,000 ppm for 20–63 µm AlSi10Mg.
+
+<!-- BEGIN o_short -->
+| Stream charged again (central case) | Share of each charge | O in the 15–63 µm powder, melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 ppm | Under 1,000 ppm |
+|---|---|---|---|---|
+| 63–250 µm oversize | 100 % | 355 / 438 / 480 / 517 | 2 | >5 |
+| 63–250 µm oversize | 50 % | 355 / 397 / 407 / 410 | >5 | >5 |
+| >250 µm shot | 100 % | 355 / 392 / 410 / 427 | >5 | >5 |
+| Skull, dross cap cut off | 100 % | 355 / 365 / 370 / 374 | >5 | >5 |
+| Dry chips | 100 % | 355 / 382 / 382 / 382 | >5 | >5 |
+| <15 µm fines | 100 % | 355 / 1039 / 1380 / 1680 | 0 | 0 |
+| <15 µm fines | 50 % | 355 / 697 / 782 / 810 | 0 | >5 |
+<!-- END o_short -->
+
+- **Pass limits** (central case): skull, shot and chips more than five re-melts under 500 ppm; the oversize two as
+  the whole charge and more than five at half a charge; **fines never** (one re-melt puts the in-range powder over
+  1,000 ppm). If the chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, even
+  fresh bar gives about 860 ppm: **the chamber's O₂ during the pour matters more than the number of passes.**
+- **Countermeasures:** O₂ under 50 ppm during the pour, logged at 1 Hz; revert dried (under vacuum if possible) and
+  at most half of a charge while bar remains; the skull's dross cap cut off; no salt flux (it adds Na, which modifies
+  the Al-Si eutectic, and attacks the crucible). In-crucible degassing and filters don't fit this furnace.
+- **Before the group's bar arrives**, run the lab's own 4047 through three passes (five runs) and measure O, N and H by
+  inert gas fusion on each sieve cut, 27 analyses at an outside lab, about 4 lab days ([`recycling.md` §6](recycling.md#6-test-plan-the-labs-own-4047-before-the-bar-arrives)).
+- **Edison** refused all seven queries with HTTP 402 (twice); the literature came from a manual search, cited in
+  [`recycling.md` §7](recycling.md#7-literature-and-edison).
 
 ## Files
 
-- `scripts/analysis.py`: every number above. It reads `feedstock-mechanisms/data/particles_all_lots.csv` and writes
-  `data/`.
+- `scripts/analysis.py`: every number in sections 1–4. It reads `feedstock-mechanisms/data/particles_all_lots.csv`
+  and writes `data/`.
 - `data/rod_fit.csv`, `data/charges_run_so_far.csv`, `data/psd_15_63_by_lot.csv`, `data/lang_d50.csv`,
   `data/yield_scenarios.csv`, `data/summary.json`.
-- `scripts/figures.py`: the six figures in `figures/`, from `data/`, the particle table and the SEM images. The SEM
+- `scripts/recycle.py`: the recycle-loop model and the oxygen-per-pass model (section 5, `recycling.md`). It writes
+  `data/recycle_loop.csv`, `data/oxygen_per_pass.csv`, `data/recycle_sensitivity.csv` and
+  `data/recycle_summary.json`, and fills the tables between `<!-- BEGIN … -->` markers in this README and in
+  `recycling.md`.
+- `recycling.md`: the re-atomization write-up.
+- `edison/run_edison.py`: the Edison queries, and `edison/_refused_*.json`, the two 402 refusals.
+- `scripts/figures.py`: the eight figures in `figures/`, from `data/`, the particle table and the SEM images. The SEM
   images are read with `git show` from commit `9ae2c34` on PR 288's branch
   (`preliminary-data/sem-eds-atomized-powders/`), which isn't on `main`; if it's missing, run
   `git fetch origin pull/288/head` first.
@@ -309,5 +367,5 @@ To rebuild:
 
 ```bash
 pip install pandas numpy matplotlib pillow reportlab pymupdf
-python scripts/analysis.py && python scripts/figures.py && python scripts/build_pdf.py
+python scripts/analysis.py && python scripts/recycle.py && python scripts/figures.py && python scripts/build_pdf.py
 ```

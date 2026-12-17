@@ -52,8 +52,10 @@ RHO_M = 2.76              # g/cm3, 319-type alloy (analysis.py, calculation)
 # ------------------------------------------------------------------------------------------------
 RHO_OX = 3.95             # g/cm3, Al2O3, as feedstock-mechanisms/scripts/droplet_model.py uses
 WO_OX = 0.4707            # mass fraction of O in Al2O3
-FILM_NM = {"thin": 2.0, "central": 3.0, "thick": 4.0}  # native film on Al powder after air exposure
-                          # (literature range 2-4 nm, feedstock-mechanisms §C and its Edison oxide reviews)
+FILM_NM = {"thin": 3.0, "central": 4.0, "thick": 5.0}  # native film on Al powder after air exposure:
+                          # 4 nm on virgin gas-atomized AlSi10Mg (Raza 2021, doi:10.1016/j.matdes.2020.109358),
+                          # 5 nm on atomized Al5Mn2.5Cr (Olefjord 1988, doi:10.1002/sia.740120707), independent of
+                          # size from 5 to 50 um (Nylund 1993 thesis) (measured, literature)
 
 # Sauter (surface-weighted) diameters of each size class, from the SEM particle table (calculation): the
 # NAB Oct 27 lot scaled by Lang's ratio to Al, and the Al lots. Film oxygen per gram goes as 1/d32.
@@ -251,7 +253,7 @@ class Params:
     phi: float = 0.5          # share of charged oxide that reaches the powder (estimate; 0.25-1.0)
     o2_ppm: float = 50.0      # chamber O2 during the pour (AMAZEMET's trainer: best 40-50 ppm)
     flight_bound: bool = False
-    o_cap_ppm: float = 1000.0  # 15-63 um powder (see README: no formal spec; 500 typical virgin, ~1,230 degraded)
+    o_cap_ppm: float = 1000.0  # 15-63 um powder: SAE AMS7018 class A (AlSi10Mg, 20-63 um) allows 0.10 wt % O
     max_runs: int = 400
 
 
@@ -576,6 +578,14 @@ def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dic
                         f"{g['pessimistic'].pass_1_ppm} / {g['pessimistic'].pass_2_ppm} | "
                         f"{g['pessimistic'].remelts_under_1000} |")
     out["o_passes"] = "\n".join(rows)
+    rows = ["| Stream charged again (central case) | Share of each charge | O in the 15–63 µm powder, melts 1 / 2 / 3 / 6 (ppm) | "
+            "Re-melts under 500 ppm | Under 1,000 ppm |", "|---|---|---|---|---|"]
+    for st, share in (("63-250 um oversize", 1.0), ("63-250 um oversize", 0.5), (">250 um shot", 1.0),
+                      ("skull (dross cap cut off)", 1.0), ("dry chips", 1.0), ("<15 um fines", 1.0), ("<15 um fines", 0.5)):
+        r = opt[(opt.case == "central") & (opt.stream == st) & (opt.share_of_charge == share)].iloc[0]
+        rows.append(f"| {short[st]} | {100 * share:.0f} % | {r.pass_1_ppm} / {r.pass_2_ppm} / {r.pass_3_ppm} / {r.pass_6_ppm} | "
+                    f"{r.remelts_under_500} | {r.remelts_under_1000} |")
+    out["o_short"] = "\n".join(rows)
     rows = ["| Estimate | Change from the central case | 15–63 µm from 5 kg | Runs | O, average / worst run (ppm) | "
             "Bar for 3 kg | Runs for 3 kg |", "|---|---|---|---|---|---|---|"]
     for _, r in sens.iterrows():

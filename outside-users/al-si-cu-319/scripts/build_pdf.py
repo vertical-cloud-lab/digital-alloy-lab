@@ -140,7 +140,8 @@ def build() -> None:
           f"{lp('high', 'pellets_bar_kg_for_3kg'):.0f}–{lp('low', 'pellets_bar_kg_for_3kg'):.0f} kg of bar with re-charging, "
           f"{sc['high']['bar_kg_for_3kg']:.0f}–{sc['low']['bar_kg_for_3kg']:.0f} kg without (estimates).<br/>"
           f"<b>4. Oxygen.</b> Modeled at about {lp('mid', 'one_pass_o_ppm'):.0f} ppm in one pass and {lp('mid', 'pellets_o_ppm'):.0f} ppm "
-          f"with re-charging if the chamber stays near 50 ppm O₂ (virgin AlSi10Mg: about 500 ppm). Not yet measured (page 5).<br/>"
+          f"with re-charging if the chamber stays near 50 ppm O₂ (virgin AlSi10Mg: about 500 ppm; the AlSi10Mg powder spec "
+          f"SAE AMS7018 allows 1,000 ppm for 20–63 µm). Not yet measured (page 5).<br/>"
           f"<b>5. Timing.</b> The atomizer should run by mid-February if its collection cup, damaged on Nov 13, "
           f"is repaired or a lab-built one is made in January (late February with AMAZEMET's replacement).", "key"),
         P("The machine", "h"),
@@ -332,7 +333,7 @@ def build() -> None:
             ["Loose powder into the liquid melt", "–", "No: the chamber has no feed port"],
         ], [2.6 * inch, 2.4 * inch, W - 5.0 * inch]),
         Spacer(1, 4),
-        img("fig7_recycle_loop.png", W * 0.74),
+        img("fig7_recycle_loop.png", W * 0.70),
         P("15–63 µm powder from 5 kg of bar: one pass, and re-charging by each route, 300 g per run (estimates). "
           f"The mid estimate goes from {lp('mid', 'one_pass_kg_from_5kg'):.2f} kg in {lp('mid', 'one_pass_runs'):.0f} runs to "
           f"{lp('mid', 'pellets_kg_from_5kg'):.2f} kg in {lp('mid', 'pellets_runs'):.0f} runs with pellets.", "cap"),
@@ -340,17 +341,19 @@ def build() -> None:
         *bullets([
             f"<b>Each re-melt carries the oxide film of what is charged:</b> about {ox['oversize_63_250']} ppm O on the "
             f"oversize, {ox['shot_gt250']} ppm on shot, {R['chip_film_ppm']} ppm on chips, and {ox['fines_lt15']:,} ppm on fines "
-            f"below 15 µm (calculation for a 3 nm film; virgin gas-atomized AlSi10Mg has about 4 nm and about 500 ppm, "
-            f"Raza et al. 2021, literature). How much of it reaches the new powder is the main unknown; we assume half.",
+            f"below 15 µm (calculation for the 4 nm film measured on virgin gas-atomized AlSi10Mg, which carries about 500 ppm, "
+            f"Raza et al. 2021). How much of it reaches the new powder is the main unknown; we assume half.",
             f"<b>Pickup in flight follows the chamber's O₂ during the pour:</b> about {fl['50']['inventory']} ppm at 50 ppm "
             f"O₂, and {fl['240']['inventory']}–{fl['240']['bound']} ppm at the 240 ppm we read in one bronze pour.",
-            f"<b>Result:</b> at 50 ppm O₂, the oversize, shot, leftovers and chips can go round more than five times with the "
-            f"15–63 µm powder under 500 ppm. Fines would push it to {int(opp('central', '<15 um fines', 1.0, 'pass_2_ppm')):,} ppm "
+            f"<b>Result:</b> at 50 ppm O₂, shot, leftovers and chips can go round more than five times with the 15–63 µm "
+            f"powder under 500 ppm, and the oversize {opp('central', '63-250 um oversize', 1.0, 'remelts_under_500')} times as a "
+            f"whole charge or more than five as half of one. Fines would push it to "
+            f"{int(opp('central', '<15 um fines', 1.0, 'pass_2_ppm')):,} ppm "
             f"on their first re-melt, so they never go back. If all the oxide is carried, the oversize as a whole charge "
-            f"passes 500 ppm on its second re-melt; at 240 ppm O₂ with a leak, even fresh bar gives about "
-            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm.",
+            f"reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first re-melt; at 240 ppm "
+            f"O₂ with a leak, even fresh bar gives about {int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm.",
         ]),
-        img("fig8_oxygen_per_pass.png", W * 0.64),
+        img("fig8_oxygen_per_pass.png", W * 0.60),
         P("<b>What we will do:</b> hold the chamber under 50 ppm O₂ during the pour and log it every second, dry all "
           "revert, charge at most half revert while bar remains, and never re-charge fines or the oxide cap. Before your "
           "bar arrives, our own 4047 alloy goes through two passes (atomize, sieve, re-charge, atomize again) with O, N "
