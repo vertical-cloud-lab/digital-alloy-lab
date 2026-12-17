@@ -36,7 +36,7 @@ sub-division error (scales), and the drift of its mount.
 Every number in STAGES and SENSORS is labeled published (with its source), model, or estimate. Results:
 out/loop_sim.csv (every stage x sensor x layer case x seed) and out/loop_sim.md (the summary table).
 
-Run: python loop_sim.py            (about 20 s)
+Run: python loop_sim.py            (about 5 min; then python loop_report.py for the table and chart)
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 
 BUILD_MM = 20.0          # the question: layer-to-layer error over a 20 mm build
-SEEDS = 40               # Monte Carlo seeds per case
+SEEDS = 30               # Monte Carlo seeds per case
 
 
 @dataclass
@@ -69,6 +69,8 @@ class Stage:
     k_n_per_um: float              # axial stiffness at the platform
     mim_um: float                  # minimum incremental motion (smallest move that reliably happens)
     p_lost: float                  # chance per open-loop move of losing 1-4 full steps
+    enc_um: float = 0.0            # motor-encoder count at the platform (closed-loop stepper or servo)
+    servo_sd_um: float = 0.0       # a servo's own scatter per move, 1 sigma (0 for steppers)
     sources: str = ""
 
     @property
@@ -130,45 +132,86 @@ STAGES = [
           steps_rev=200, grade_um_300=50.0, wobble_pp_um=12.0, pitch_rand_um=2.0, ms_frac=0.05, backlash_um=25.0,
           k_n_per_um=10.0, mim_um=0.5, p_lost=2e-3,
           sources="as ball_geared, with a 40 N extension spring pulling the platform down (load case adds it)"),
+    Stage("t8_preload", "T8 lead screw, anti-backlash nut, 40 N spring preload", lead_um=4000.0, gear=1.0,
+          steps_rev=200, grade_um_300=150.0, wobble_pp_um=25.0, pitch_rand_um=4.0, ms_frac=0.05, backlash_um=8.0,
+          k_n_per_um=3.0, mim_um=1.5, p_lost=3e-3, sources="as t8_antibacklash, with the 40 N spring"),
+    Stage("thorlabs_mts50", "Thorlabs MTS50/M-Z8 + KDC101 (DC servo)", lead_um=1000.0, gear=67.49, steps_rev=200,
+          grade_um_300=60.0, wobble_pp_um=2.0, pitch_rand_um=0.5, ms_frac=0.0, backlash_um=6.0, k_n_per_um=5.0,
+          mim_um=0.8, p_lost=0.0, enc_um=0.029, servo_sd_um=0.3,
+          sources="published (Thorlabs page, read 2026-12-17 03:18 UTC): 67.49:1 gear head, Hall encoder 29 nm, "
+                  "min incremental movement 0.8 um, backlash < 6 um, bidirectional repeatability 15 um, 44 N "
+                  "vertical. model: Z8-type 1 mm lead screw. estimate: lead error, wobble, stiffness, scatter "
+                  "0.3 um a move (from the 0.8 um minimum move)"),
+    Stage("thorlabs_counter", "Thorlabs MTS50/M-Z8 + an 8 N counter-spring lifting the rod-end block",
+          lead_um=1000.0, gear=67.49, steps_rev=200, grade_um_300=60.0, wobble_pp_um=2.0, pitch_rand_um=0.5,
+          ms_frac=0.0, backlash_um=6.0, k_n_per_um=5.0, mim_um=0.8, p_lost=0.0, enc_um=0.029, servo_sd_um=0.3,
+          sources="as thorlabs_mts50, with a spring lifting the rod-end block by 8 N so the seal's drag always "
+                  "wins and the nut pulls on one flank (estimate: spring force)"),
 ]
+SERVO = {"thorlabs_mts50", "thorlabs_counter"}   # the motor runs its own loop: no microsteps, no lost steps
 
 # Loads on the piston (up positive: S = W - f is the stage's force on the platform while it steps down)
 LOADS = [
     Load("d40_two15", "Ø40, FT-1's two O-rings at 15 %", weight_n=4.2, f_mean_n=16.0, f_sd_n=4.0,
          sources="model: 4.2 N lifted (struct.md v2); friction 8-25 N running (struct.md 4d, estimate); "
                  "scatter 4 N (estimate)"),
+    Load("d40_one15", "Ø40, one O-ring in the drawn 15 % groove", weight_n=4.2, f_mean_n=8.0, f_sd_n=2.0,
+         sources="estimate: half of two O-rings' 8-25 N running drag at 15 % (struct.md 4d); 4.2 N lifted"),
     Load("d40_one10", "Ø40, one O-ring at 10 %", weight_n=4.2, f_mean_n=4.4, f_sd_n=1.5,
          sources="model: O-ring contact 22.2 N at 10 % (oring_fe.py); running friction 0.2 x 22.2 = 4.4 N "
                  "(estimate, 0.1-0.3); 4.2 N lifted"),
     Load("t3_one10", "T3, one O-ring at 10 %", weight_n=22.0, f_mean_n=4.4, f_sd_n=1.5,
          sources="model: 22.0 N of T3 stack (pareto/byu-built/checks.md); friction as d40_one10"),
 ]
-PRELOAD_N = 40.0     # ball_geared_preload: a spring pulling the platform down adds to W
+PRELOAD_N = {"ball_geared_preload": 40.0, "t8_preload": 40.0,   # springs pulling the platform down add to W
+             "thorlabs_counter": -8.0}                            # a spring lifting it takes from W
 
 # Sensors (published numbers from the sensors research where read; see sensors.csv and the README's section 3)
 SENSORS = [
     Sensor("open", "none (open loop)", "open"),
-    Sensor("encoder", "motor encoder (closed-loop stepper)", "encoder", res_um=1.0,
-           sources="1000-line encoder: 4000 counts a turn, 1 um at a 4 mm lead (stage_notes.md)"),
-    Sensor("dro_5um", "DRO glass scale, 5 um", "sensor", res_um=5.0, noise_um=0.0, subdiv_um=1.0, period_um=20.0,
-           drift_um_per_k=0.5, sources="estimate until sensors.csv: 5 um TTL scale (20 um pitch, x4 edges)"),
-    Sensor("dro_1um", "DRO glass scale, 1 um", "sensor", res_um=1.0, noise_um=0.0, subdiv_um=0.5, period_um=20.0,
-           drift_um_per_k=0.5, sources="estimate until sensors.csv: 1 um TTL scale"),
-    Sensor("indicator_1um", "digital indicator 1 um, SPC data port", "sensor", res_um=1.0, noise_um=0.2,
-           drift_um_per_k=0.7, sources="estimate until sensors.csv: 0.001 mm indicator; steel stem 11.5e-6/K x 60 mm"),
-    Sensor("indicator_05um", "digital indicator 0.5 um, SPC data port", "sensor", res_um=0.5, noise_um=0.15,
-           drift_um_per_k=0.7, sources="estimate until sensors.csv"),
-    Sensor("magnetic_as5311", "magnetic encoder AS5311, 0.488 um", "sensor", res_um=0.488, noise_um=0.3,
-           subdiv_um=2.0, period_um=2000.0, drift_um_per_k=0.5,
-           sources="published: 0.488 um resolution, 2 mm pole pair (stage_notes.md); estimate: noise, "
-                   "sub-division error"),
-    Sensor("camera_x1", "Pi HQ camera, 1x macro, differential fiducials", "sensor", res_um=0.0, noise_um=0.08,
-           n_avg=8, subdiv_um=0.1, period_um=1550.0, drift_um_per_k=0.3,
-           sources="model: 1.55 um pixel at 1x; 1/20 pixel a frame (estimate); 8 frames; pixel-locking bias "
-                   "0.1 um (estimate); differential (a fixed mark in the same field) leaves 0.3 um/K (estimate)"),
-    Sensor("camera_x025", "Pi HQ camera, 0.25x (whole 20 mm in view)", "sensor", res_um=0.0, noise_um=0.31,
-           n_avg=8, subdiv_um=0.3, period_um=6200.0, drift_um_per_k=0.3,
-           sources="model: 6.2 um a pixel at 0.25x, 1/20 pixel a frame (estimate), 8 frames"),
+    Sensor("encoder", "motor encoder only (closed-loop stepper or servo)", "encoder",
+           sources="closed-loop stepper: 1000-line encoder, 4000 counts a turn (stage_notes.md); Thorlabs: 29 nm"),
+    Sensor("dro_5um", "glass DRO scale, 5 um (Sino KA300 or VEVOR)", "sensor", res_um=5.0, subdiv_um=1.0,
+           period_um=20.0, drift_um_per_k=0.5,
+           sources="published: 5 um count, 20 um grating (Sino KA manual). estimate: 1 um sub-division error, "
+                   "0.5 um/K mount drift"),
+    Sensor("dro_1um", "glass DRO scale, 1 um (Sino KA300/KA500)", "sensor", res_um=1.0, noise_um=0.1,
+           subdiv_um=0.5, period_um=20.0, drift_um_per_k=0.5,
+           sources="published: 1 um count, 20 um grating. estimate: 0.5 um interpolation error (no cheap maker "
+                   "publishes it), 0.1 um noise"),
+    Sensor("dro_1um_poor", "glass DRO scale, 1 um, poor interpolation", "sensor", res_um=1.0, noise_um=0.1,
+           subdiv_um=1.5, period_um=20.0, drift_um_per_k=0.5,
+           sources="as dro_1um with a 1.5 um interpolation error (estimate: the case a bench check must rule out)"),
+    Sensor("indicator_igaging", "digital indicator, iGaging 0.00005 in., data port", "sensor", res_um=1.27,
+           noise_um=0.8, drift_um_per_k=0.7,
+           sources="published: 0.00005 in. (1.27 um) count; 4-5 um accuracy claimed. estimate: 0.8 um noise"),
+    Sensor("indicator_1um", "digital indicator 1 um, Mitutoyo ID-S/ID-C with SPC", "sensor", res_um=1.0,
+           noise_um=0.5, drift_um_per_k=0.7,
+           sources="published: 1 um count; repeatability (MPE_r) 2 um. model: noise = MPE_r / 4. estimate: "
+                   "0.7 um/K (60 mm steel stem and mount)"),
+    Sensor("indicator_01um", "digital indicator 0.1 um, Sylvac S_Dial WORK Nano", "sensor", res_um=0.1,
+           noise_um=0.15, drift_um_per_k=0.7,
+           sources="published: 0.1 um count, 0.3 um repeatability, 1.2 um max error. model: noise = half the "
+                   "repeatability"),
+    Sensor("length_gauge", "TTL length gauge, Heidenhain SPECTO ST 3078", "sensor", res_um=0.5, noise_um=0.2,
+           subdiv_um=0.2, period_um=2.0, drift_um_per_k=0.3,
+           sources="published: 2 um signal period (0.5 um counts with x4), +-0.2 um a period, 0.7 um "
+                   "repeatability. model: noise 0.2 um. estimate: drift"),
+    Sensor("lvdt", "LVDT probe + amplifier, Mahr Millimar P2004", "sensor", res_um=0.01, noise_um=0.05,
+           drift_um_per_k=0.15,
+           sources="published: 0.1 um repeatability, 0.15 um/K. model: noise = half the repeatability"),
+    Sensor("magnetic_as5311", "magnetic encoder AS5311 on a 2 mm pole strip", "sensor", res_um=0.488,
+           noise_um=0.3, subdiv_um=2.0, period_um=2000.0, drift_um_per_k=0.5,
+           sources="published: 0.488 um counts, 2 mm pole pair (stage_notes.md). estimate: noise, 2 um "
+                   "sub-division error within a pole"),
+    Sensor("camera_x1", "Pi HQ camera (IMX477) at 1X, grating + fixed reference grating", "sensor",
+           noise_um=0.15, n_avg=8, subdiv_um=0.05, period_um=10.0, drift_um_per_k=0.3,
+           sources="published: 1.55 um pixels, 10 fps at full resolution. model: 1.55 um a pixel at 1X; "
+                   "estimate: 1/10 pixel a frame (0.15 um), 8 frames (0.8 s), 0.05 um periodic error on a "
+                   "100 lp/mm grating, 0.3 um/K differential drift"),
+    Sensor("camera_x025", "Pi HQ camera at 0.25X (all 20 mm in view)", "sensor", noise_um=0.6, n_avg=8,
+           subdiv_um=0.2, period_um=40.0, drift_um_per_k=0.3,
+           sources="model: 6.2 um a pixel at 0.25X; estimate: 1/10 pixel a frame, 8 frames, 25 lp/mm grating"),
 ]
 
 TOL_UM = {30.0: 0.5, 15.0: 0.5}     # creep-in stops when |reading - target| <= this (+ the sensor's resolution/2)
@@ -239,9 +282,9 @@ class World:
         return z
 
 
-def run_case(st: Stage, ld: Load, se: Sensor, t_um: float, seed: int):
+def run_case(st: Stage, ld: Load, se: Sensor, t_um: float, seed: int, trace=False):
     rng = np.random.default_rng(seed)
-    pre = PRELOAD_N if st.key.endswith("_preload") else 0.0
+    pre = PRELOAD_N.get(st.key, 0.0)
     w = World(st, ld, rng, pre)
     n = int(BUILD_MM * 1000 / t_um)
     fs = st.full_step_um
@@ -251,9 +294,16 @@ def run_case(st: Stage, ld: Load, se: Sensor, t_um: float, seed: int):
     x_cmd = 0.0          # the nut's commanded travel (what the controller believes, open loop)
     lost = 0.0           # travel lost to missed steps (open loop: the controller doesn't know)
     S = w.settle()
-    enc_um = st.lead_um / (st.gear * (2000.0 if st.key == "zaber_vsr20a" else 4000.0))   # encoder count at the plate
-    motor_open = se.mode in ("open", "sensor")      # the sensor mode's motor runs open loop inside the outer loop
-    z[0] = w.true_z(0.0, S, 0.0) + (w.motor_err(0.0) if motor_open else 0.0)
+    servo = st.key in SERVO
+    enc_um = st.enc_um or st.lead_um / (st.gear * (2000.0 if st.key == "zaber_vsr20a" else 4000.0))
+
+    def inner(x):
+        """The inner loop's error at the platform: a servo's scatter, or a stepper's microstep error."""
+        if servo:
+            return float(rng.normal(0, st.servo_sd_um)) + float(rng.uniform(-enc_um / 2, enc_um / 2))
+        return w.motor_err(x)
+
+    z[0] = w.true_z(0.0, S, 0.0) + (inner(0.0) if se.mode != "encoder" else 0.0)
     z0 = z[0]
 
     def read(ztrue, t_s):
@@ -270,21 +320,26 @@ def run_case(st: Stage, ld: Load, se: Sensor, t_um: float, seed: int):
         target = k * t_um
         if se.mode == "open":
             x_cmd = target
-            if rng.random() < st.p_lost:
+            if not servo and rng.random() < st.p_lost:
                 lost += rng.integers(1, 5) * fs
             S = w.settle()
-            z[k] = w.true_z(x_cmd - lost, S, t_s) + w.motor_err(x_cmd - lost)
+            z[k] = w.true_z(x_cmd - lost, S, t_s) + inner(x_cmd - lost)
             continue
         if se.mode == "encoder":
             x_cmd = target
             S = w.settle()
-            z[k] = w.true_z(x_cmd, S, t_s) + rng.uniform(-enc_um / 2, enc_um / 2)
+            z[k] = w.true_z(x_cmd, S, t_s) + rng.uniform(-enc_um / 2, enc_um / 2) + (
+                float(rng.normal(0, st.servo_sd_um)) if servo else 0.0)
             continue
-        # sensor: creep in from above, never move up
+        # sensor: read where the plate is now, move down by the reading's shortfall less an undershoot, then
+        # creep in from above, never moving up
         goal = z0 + target                       # the reading we want (sensor zero taken at layer 0)
-        x_cmd = max(x_cmd, target - UNDERSHOOT_UM)
-        S = w.settle()
-        zt = w.true_z(x_cmd, S, t_s) + w.motor_err(x_cmd)
+        S = w.settle()                           # this layer's seal drag (and where the nut sits in its gap)
+        zt = w.true_z(x_cmd, S, t_s) + inner(x_cmd)
+        first = (goal - read(zt, t_s)) - UNDERSHOOT_UM
+        if first > 0:
+            x_cmd += first
+            zt = w.true_z(x_cmd, S, t_s) + inner(x_cmd)
         tol = TOL_UM[t_um] + se.res_um / 2
         for _ in range(40):
             r = read(zt, t_s)
@@ -297,30 +352,37 @@ def run_case(st: Stage, ld: Load, se: Sensor, t_um: float, seed: int):
             else:
                 step *= 1 + rng.normal(0, 0.1)
             x_cmd += max(step, 0.0)
-            zt = w.true_z(x_cmd, S, t_s) + w.motor_err(x_cmd)
+            zt = w.true_z(x_cmd, S, t_s) + inner(x_cmd)
         z[k] = zt
     th = np.diff(z)                              # layer thicknesses (positive: down)
     e = th - t_um
+    if trace:
+        return e
     return dict(rms=float(np.sqrt(np.mean(e ** 2))), p99=float(np.percentile(np.abs(e), 99)),
                 max=float(np.max(np.abs(e))), cum=float((z[-1] - z0) - n * t_um), n=n)
 
 
+def one_case(args):
+    """All seeds of one stage x load x sensor x layer case, summarized (run in a worker process)."""
+    t_um, sk, lk, ek = args
+    st = next(x for x in STAGES if x.key == sk)
+    ld = next(x for x in LOADS if x.key == lk)
+    se = next(x for x in SENSORS if x.key == ek)
+    res = [run_case(st, ld, se, t_um, seed) for seed in range(SEEDS)]
+    agg = {k: float(np.mean([r[k] for r in res])) for k in ("rms", "p99", "max")}
+    cum = [abs(r["cum"]) for r in res]
+    return dict(layer_um=t_um, stage=sk, load=lk, sensor=ek, rms_um=round(agg["rms"], 2),
+                p99_um=round(agg["p99"], 2), max_um=round(agg["max"], 2), cum_mean_um=round(float(np.mean(cum)), 1),
+                cum_max_um=round(float(np.max(cum)), 1), layers=res[0]["n"], seeds=SEEDS)
+
+
 def main():
+    from multiprocessing import Pool
     OUT.mkdir(exist_ok=True)
-    rows = []
-    for t_um in (30.0, 15.0):
-        for st in STAGES:
-            for ld in LOADS:
-                for se in SENSORS:
-                    if st.key == "zaber_vsr20a" and se.key not in ("encoder", "open"):
-                        continue
-                    res = [run_case(st, ld, se, t_um, seed) for seed in range(SEEDS)]
-                    agg = {k: float(np.mean([r[k] for r in res])) for k in ("rms", "p99", "max")}
-                    cum = [abs(r["cum"]) for r in res]
-                    rows.append(dict(layer_um=t_um, stage=st.key, load=ld.key, sensor=se.key,
-                                     rms_um=round(agg["rms"], 2), p99_um=round(agg["p99"], 2),
-                                     max_um=round(agg["max"], 2), cum_mean_um=round(float(np.mean(cum)), 1),
-                                     cum_max_um=round(float(np.max(cum)), 1), layers=res[0]["n"], seeds=SEEDS))
+    cases = [(t_um, st.key, ld.key, se.key) for t_um in (30.0, 15.0) for st in STAGES for ld in LOADS for se in SENSORS
+             if not (st.key == "zaber_vsr20a" and se.key not in ("encoder", "open"))]
+    with Pool() as pool:
+        rows = pool.map(one_case, cases, chunksize=4)
     with open(OUT / "loop_sim.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]))
         wr.writeheader()
