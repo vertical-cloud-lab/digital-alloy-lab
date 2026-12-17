@@ -68,7 +68,8 @@ def As(th):
 
 # head bearing diameter d_w (SHCS d_k ISO 4762, button d_k ISO 7380-1, flat head d_k ISO 10642, hex nut/bolt s), and
 # the clearance hole D_h (ISO 273 medium). Inch sizes: ASME B18.3 heads, the usual clearance.
-HEAD = {"SHCS": {"M2": 3.8, "M3": 5.5, "M4": 7.0, "M5": 8.5, "M6": 10.0, "M8": 13.0, "M12": 18.0, "#10-32": 7.9},
+HEAD = {"SHCS": {"M2": 3.8, "M3": 5.5, "M4": 7.0, "M5": 8.5, "M6": 10.0, "M8": 13.0, "M12": 18.0, "#10-32": 7.9,
+                 "1/4-20": 9.5},
         "BH": {"M2": 3.5, "M3": 5.7, "M4": 7.6, "M5": 9.5, "M6": 10.5, "M8": 14.0, "#10-24": 9.5, "#10-32": 9.5,
                "1/4-20": 11.1},
         "FH": {"M2": 4.4, "M3": 6.72, "M4": 8.96, "M5": 11.2, "M6": 13.44, "M8": 17.92, "M12": 26.88},
@@ -371,14 +372,16 @@ def tool_for(t):
     if t is None:
         return ""
     if t <= 0.6:
-        return "TS-1: torque screwdriver 0.1-0.6 N m"
+        return "TS-1: torque screwdriver 0.1-0.6 N·m"
     if t <= 2.0:
-        return "TS-2: torque screwdriver 0.4-2.0 N m"
+        return "TS-2: torque screwdriver 0.4-2.0 N·m"
     if t <= 6.0:
-        return "TS-3: torque screwdriver 1-6 N m"
+        return "TS-3: torque screwdriver 1-6 N·m"
     if t <= 25.0:
-        return "TW-1: 1/4 in. drive torque wrench 2-25 N m"
-    return "TW-2: 3/8 in. drive torque wrench 10-60 N m (TW-3, 20-100 N m, for the anchors)"
+        return "TW-1: 1/4 in. drive torque wrench 2-25 N·m"
+    if t <= 60.0:
+        return "TW-2: 3/8 in. drive torque wrench 10-60 N·m"
+    return "TW-3: 1/2 in. drive torque wrench 20-100 N·m"
 
 
 # how a joint with no torque value is made up (procedure.yaml's torque field; ch3 reads it)
@@ -471,8 +474,9 @@ J("E4-PIVOT-M6", "Scan-head frame (E4)", "14014 pivots to the 45 posts and the b
   "M6 x 18 socket head (80/20 11-6518) on the posts (6); 80/20 75-3595 (M6 x 16 with its T-nut) on the back beam (2)",
   "-", "13129 in the posts; the 75-3595's 13117 in the beam", 8, "TS-M6-SH", "5 mm hex key", bom="B0032 B0034",
   beats=["3.0034"], proc=[(r"^Brace pivot screws", None, r"!Gantry braces")],
-  fix=[(UPR, dict(type="M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut", tool="5 mm hex key")),
-       (None, dict(type="M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)", tool="5 mm hex key"))])
+  fix=[(r"Gantry cross-beam", dict(type="M6 x 16 socket head with its 13117 T-nut (80/20 75-3595)",
+                                   tool="5 mm hex key")),
+       (None, dict(type="M6 x 18 socket head (ISO 4762), 80/20 11-6518, into a 13129 T-nut", tool="5 mm hex key"))])
 J("E4-KNEE-M8", "Scan-head frame (E4)", "the 30-2565 front knee braces to the posts and the cross-beam",
   "M8 x 16 socket head (30-2565 kit)", "the kit's 8.4 mm washer", "13049 / 13025 above", 4, "TS-M8-SLIDE",
   "6 mm hex key", bom="B0002", proc=[(r"^Front knee brace screws", None, None)])
@@ -695,7 +699,7 @@ J("BOX-MOUNT", "Box on the support rails (E1)", "the box's back to the two suppo
        "4 in all, 2 a rail")
 J("WINDOW", "Window stack (MK-02)", "flange, ring, window, gaskets and the door into the inner clamp ring",
   "M3 x 20 flat head, 18-8 (ISO 10642)", "-", "MK-02c's M3 taps (3.8 mm of thread)", 8, "AL-M3-FH-SEAL",
-  "2 mm hex key", bom="B0098", beats=["3.0097"], stage="S2", proc=[(r"^Window-stack screws", None, None)],
+  "2 mm hex key", bom="B0098", beats=["3.0097"], stage="S2", proc=[(r"^Window-stack screws", r"washer", None)],
   fix=[(None, dict(type="M3 x 20 flat head (ISO 10642), 18-8", tool="2 mm hex key"))],
   note="label fix: v4 typed these 8 flat heads 'washer', tool 'hand' (units4 read their thin bounding boxes as "
        "washers), and its device name says x 12 where the stack needs x 20 (PR 473). Tighten in a crisscross, "
@@ -716,8 +720,8 @@ J("LATCH", "Box door latches (E1)", "2 x Saginaw SCE-DLSBB quarter-turn latches 
                    source="https://cdn.automationdirect.com/static/drawings/2d/saginaw/SCE-DLSBB.pdf"))],
   note="label fix: v4 typed the latch bezels 'nut' with a 'wrench' (the device name has 'nut' in it)")
 J("HOLDER", "Cover-slide holder (MK-02d, MK-02e)", "the holder hung under the inner clamp ring (MK-02c)",
-  "M4 socket head, 316: x 40 over three DIN 125 washers at MK-02e's 26.6 mm (5.4 mm of thread), or x 35 if MK-02e "
-  "loses 2.2 mm", "DIN 125 M4 (as spacers, see the screw)", "MK-02c's 4 M4 taps (6 mm deep)", 4, "AL-M4-SH",
+  "M4 x 40 socket head, 316, over 3 DIN 125 washers (length open: MK-02e's height)",
+  "3 x DIN 125 M4 under each head, as spacers", "MK-02c's 4 M4 taps (6 mm deep)", 4, "AL-M4-SH",
   "3 mm hex key", bom="B0097", beats=["3.0087"], stage="S2",
   new=[N("S2-008", 4, "The holder to MK-02c: 4 x M4 socket heads up into its taps at R 55.5")],
   note="FLAG for the shop-programs run (it owns MK-02e's height): base 5.6 + cover 26.6 = 32.2 under the head, and "
@@ -904,7 +908,8 @@ J("T3-DOG", "T3 heater plate (MK-25)", "the plate on its rod", "M3 x 12 dog-poin
   "MK-25's M3 tap (E)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0182", holes=[38], stage="FT-1T3")
 J("T3-SUB", "T3 substrate (MK-25, MK-26)", "the substrate onto the T3 heater plate",
   "M3 x 25 socket head, 316, partly threaded", "-", "MK-26's M3 taps (A)", 4, "AL-M3-SH-HOT", "2.5 mm hex key",
-  bom="B0193", stage="FT-1T3")
+  bom="B0193", stage="FT-1T3", proc=[(r"^Substrate screws, M3 x 25", None, None)],
+  fix=[(None, dict(type="M3 x 25 socket head (ISO 4762), 316, partly threaded"))])
 J("T3-CARRIAGE", "T3 recoater (MK-28)", "the T3 carriage bracket to the X-LSM carriage", "M3 x 6 socket head, 316",
   "-", "the carriage's M3 threads", 4, "ZB-M3-SH", "2.5 mm hex key", bom="B0183", stage="FT-1T3")
 J("GAS-HOLES", "T3 nozzle and collector (MK-27)", "baffle, distributor and feed holes", "-", "-", "gas", 0,
@@ -923,6 +928,64 @@ J("G-FEET", "Gas panel (G10)", "the panel's two feet into the maple", "#10 x 3/4
 J("H3-STANDOFF", "Well-block leads (H3)", "the lead clamp's standoff up from the deck", "M4 x 12 socket head, 18-8",
   "-", "an M4 x 35 female-female standoff", 1, "AL-M4-SH", "3 mm hex key", bom="B0192 B0203", stage="FT-0",
   note="torque only")
+
+# ---- FT-1V (the vacuum cube): torque only, so no v4 step is left at 'snug'
+cls("IV-1/4-SH", "1/4-20 x 5/16 in. socket head (18-8, the cube's hardware kit P108176) into the cube frame's 6061 "
+    "tap", thread="1/4-20", head="SHCS", grade="A2-70", tap=("6061-T6", 6.0),
+    cap=(4000.0, "the cube's plates seal on O-rings and seat metal to metal; 4 kN a screw (estimate) keeps them "
+         "seated without loading the frame's threads to their limit"))
+cls("AL-10-32-SH", "#10-32 x 3/4 in. socket head (18-8) and washer through a KF25 bulkhead U-clamp into the plate's "
+    "#10-32 tap (7.4 mm)", thread="#10-32", head="SHCS", grade="A2-70", tap=("6061-T6", 7.4))
+cls("KF-CLAMP", "KF25 wing-nut clamp", torque=None, label="estimate",
+    basis="KF joints seal on the centering ring's O-ring at low force: the wing nut by hand")
+HOW["KF-CLAMP"] = "the wing nut by hand (estimate)"
+for c in ("IV-1/4-SH", "AL-10-32-SH", "KF-CLAMP"):
+    calc(C[c])
+J("V-WINDOW", "FT-1V cube window (MK-02h)", "the cube's window stack into MK-13", "M5 x 25 flat head, 18-8 (fab "
+  "MK-02h A; v4 says 6 x M4 x 12)", "-", "MK-13's M5 taps (7 mm)", 8, "AL-M5-FH", "3 mm hex key", bom="B0130",
+  stage="FT-1V", proc=[(r"^Window-stack screws", r"M4 flat", None)],
+  note="FT-1V only; v4's 6 x M4 x 12 and fab's 8 x M5 x 25 disagree: not settled here")
+J("V-PLATES", "FT-1V cube (E5)", "the cube's plates and the door's hinges to its frame",
+  "1/4-20 x 5/16 in. socket head, 18-8 (Ideal Vacuum P108176)", "-", "the cube frame's 1/4-20 taps", 0, "IV-1/4-SH",
+  "3/16 in. hex key", stage="FT-1V", proc=[(r"^Cube plate screws", None, None), (r"^Door hinge screws", None, None)])
+J("V-DECK", "FT-1V cube (MK-14)", "the deck into the cube's bottom plate", "M6 x 16 socket head, 18-8", "-",
+  "MK-14's blind M6 taps (10 deep)", 4, "AL-M6-SH", "5 mm hex key", bom="B0129", stage="FT-1V",
+  proc=[(r"^Deck screws into the bottom plate", None, None)])
+J("V-KF", "FT-1V pump line (E3)", "the bellows on the pump", "-", "-", "KF25 wing-nut clamp", 1, "KF-CLAMP", "hand",
+  bom="B0104", stage="FT-1V", proc=[(r"^FT-1V bellows on the pump", None, None)],
+  fix=[(None, dict(type="KF25 wing-nut clamp", tool="hand"))])
+J("V-UCLAMP", "FT-1V cube (E5)", "KF25 bulkhead U-clamps on the bored plates", "#10-32 x 3/4 in. socket head, 18-8",
+  "#10 flat washer, 18-8", "the plates' #10-32 taps", 0, "AL-10-32-SH", "5/32 in. hex key", bom="B0103 B0127 B0138",
+  stage="FT-1V", proc=[(r"^KF-25 bulkhead U-clamps", None, None)])
+
+# full sizes in place of v4's generic types (the video shows the type)
+EXTRA_FIX = {
+    "E4-KNEE-M8": "M8 x 16 socket head (ISO 4762), 30-2565 kit, with its 8.4 mm washer",
+    "E4-LFOOT-M12": "M12 x 35 flat head (ISO 10642), 18-8",
+    "E4-LFOOT-M6": "M6 x 16 button head (ISO 7380), 18-8, into a 13129 T-nut",
+    "L12-BRK": "M6 x 12 button head (ISO 7380), 18-8",
+    "L12-LOOP": "M5 x 10 button head (ISO 7380), 18-8, into a 13115 T-nut",
+    "GLAND": "M5 x 25 socket head (ISO 4762), 316, on a bonded seal",
+    "GAS-HOSE": "hose nut (5/8-18 or 9/16-18, as the step names)",
+    "GAS-TEE": "Brennan N2406 tube nut, 1/2 in.",
+    "MK15A": "M6 x 16 socket head (ISO 4762), 316, into a McMaster 5278N47 T-nut",
+    "ROD-CLAMP": "M4 x 35 socket head (ISO 4762), 316",
+    "CORD": "M2 x 3 button head (ISO 7380), 18-8",
+    "ARM": "M3 x 6 button head (2) and M3 x 10 socket head (1), 316",
+    "CARRIAGE": "M3 x 6 socket head (ISO 4762), 316",
+    "BANJO": "M8 x 1.25 x 20 banjo bolt (Stafford) with its sealing washers",
+    "STUD": "3/8-16 hex nut, 18-8",
+    "V-PLATES": "1/4-20 x 5/16 in. socket head, 18-8",
+    "V-UCLAMP": "#10-32 x 3/4 in. socket head, 18-8, on a #10 washer",
+}
+for _j in JOINTS:
+    if _j["jid"] in EXTRA_FIX:
+        _t = EXTRA_FIX[_j["jid"]]
+        if _j["fix"]:
+            for _sup, _fx in _j["fix"]:
+                _fx.setdefault("type", _t)
+        else:
+            _j["fix"] = [(None, dict(type=_t))]
 
 # ---------------------------------------------------------------------------------------------------- ch3's banners
 # the answer the next cut shows under each of chapter 3's 51 gap banners (GAPS.md section 3)
@@ -1051,6 +1114,8 @@ def joint_steps(st):
         if not s.get("fasteners"):
             continue
         hit = [j["jid"] for j in JOINTS for spec in j["proc"] if matches(spec, s)]
+        if s.get("joint") and not hit:
+            hit = [s["joint"]]
         for jid in hit:
             by[jid].append(s["id"])
         if not hit and s["stage"] in STAGES:
