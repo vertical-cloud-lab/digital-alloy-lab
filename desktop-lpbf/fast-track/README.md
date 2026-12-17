@@ -1275,9 +1275,11 @@ and its basis (source, model or estimate). `ftctl`'s `commission.py` scores them
   - six single-layer pads pick the coupons' hatch;
   - the nominal coupons ≥ 98.5 % dense by Archimedes and ≤ 1.5 % porous in section (the variant cubes are scored,
     not judged).
-- **A 0.1 mg balance** with a density kit serves both the dose calibration and the coupons. Borrow one first; bought,
-  the pair costs about $4,500 (source: TEquipment and Rice Lake, 2026-12-17). Its rows are in
-  [`commissioning/bom-rows.csv`](commissioning/bom-rows.csv) for PR 473's BOM, and not yet in parts.csv.
+- **Balances:** the dose calibration needs 1 mg, which PR 517's parts.csv row P4 (Ohaus Scout STX223) gives. The
+  coupons' Archimedes density needs 0.1 mg (ASTM B311 for specimens under 10 g): borrow an analytical balance with a
+  density kit first. Bought, the pair costs about $4,500 (source: TEquipment and Rice Lake, 2026-12-17). Its rows are
+  in [`commissioning/bom-rows.csv`](commissioning/bom-rows.csv) for PR 473's BOM, proposed as parts.csv row P7, and
+  not yet in parts.csv.
 
 ## 4. What carries over to PR 266's machine
 
