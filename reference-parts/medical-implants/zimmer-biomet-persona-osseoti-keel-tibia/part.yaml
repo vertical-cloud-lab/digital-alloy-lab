@@ -1,0 +1,188 @@
+slug: zimmer-biomet-persona-osseoti-keel-tibia
+part: Zimmer Biomet Persona OsseoTi keeled tibial baseplate (estimated size 5 envelope)
+catalog_id: zimmer-biomet-persona-osseoti-keel-tibia
+generated_utc: '2026-12-17T22:26:08Z'
+fidelity:
+  grade: D
+  reason: no dimensions are published; the footprint is a class estimate and the keel is plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (OsseoTi)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K221479, Persona OsseoTi tibial baseplates
+    org: US FDA (510(k) summary)
+    date: '2022-10-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221479.pdf
+    license: US-gov public record
+    used_for: OsseoTi non-cemented stemmed baseplate
+  S2:
+    title: 510(k) summary K240299, Persona OsseoTi 3-Peg Patella
+    org: US FDA (510(k) summary)
+    date: '2024-04-26'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240299.pdf
+    license: US-gov public record
+    used_for: OsseoTi three-peg patella
+  S3:
+    title: OsseoTi Porous Metal Technology
+    org: Zimmer Biomet
+    date: '2024'
+    url: https://www.zimmerbiomet.com/medical-professionals/common/our-science/osseoti-porous-metal.html
+    license: copyrighted, cited only
+    used_for: pore 475 um, porosity 70 %
+dimensions:
+  ML:
+    value: 72.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray (about 72 x 47 mm); no size published for this product'
+    uncertainty: +-5
+  AP:
+    value: 47.0
+    unit: mm
+    source: 'est.: typical mid-size tibial tray (about 72 x 47 mm); no size published for this product'
+    uncertainty: +-5
+  t_plate:
+    value: 3.0
+    unit: mm
+    source: 'est.: tray plate thickness; trays are 2-4 mm at the plate'
+    uncertainty: +-1
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: insert locking rim height'
+    uncertainty: +-1
+  keel_d:
+    value: 18.0
+    unit: mm
+    source: 'est.: keel root diameter; typical for a stemmed tray'
+    uncertainty: +-3
+  keel_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-5
+  wing_span:
+    value: 28.0
+    unit: mm
+    source: 'est.: keel wing (fin) span'
+    uncertainty: +-6
+plausible_features:
+- keel and wings
+- plate thickness
+- rim
+pins_down:
+- pore 475 um, porosity 70 % (S3)
+still_guessed:
+- every envelope dimension
+- which surfaces are porous
+model:
+  bbox_mm:
+  - 72.0
+  - 46.548
+  - 46.0
+  volume_mm3: 15915.5
+  valid_solid: true
+  mass_g_in_original_material: 70.5
+  mass_g_in_AlSi10Mg: 42.5
+  stl_triangles: 1350
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2391
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 72.0
+      - 46.55
+      height_mm: 46.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3261
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 46.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2889
+      up_axis: z
+      footprint_dia_mm: 72.0
+      height_mm: 46.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3261
+  fine_features:
+  - 'smallest wall 0.13 mm at 0.326 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.13 mm at 0.326 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.326x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: zimmer-biomet-persona-osseoti-keel-tibia.step
+  stl: zimmer-biomet-persona-osseoti-keel-tibia.stl
+  render: render.png
+section_suggestion: a 36 x 30 mm window around the keel root fits D40 at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K221479 (2022-10-17); K240299 (2024-04-26)
+  site: knee
+  status: production; FDA cleared 2022-10 (tibia) and 2024-04 (patella) [S1][S2]
+lattice:
+  cell_type: voronoi
+  why_this_cell: OsseoTi is a stochastic structure built from CT-derived trabecular geometry (S3); a Voronoi foam
+    stands in
+  sourced:
+    pore_um:
+      value: 475
+      source: S3 stated (average pore)
+    porosity_pct:
+      value: 70
+      source: S3 stated (animal-study footnote)
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 1.8476
+    - 1.8476
+    - 1.8476
+    strut_dia_mm: 0.2826
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 70.1
+      pore_mean_local_thickness_um: 476.0
+      pore_max_sphere_um: 840.0
+      pore_mean_intercept_um: 809.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 29.8
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: zimmer-biomet-persona-osseoti-keel-tibia
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (1.85 mm cell, 0.283 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 87.5
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.283 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.476 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8

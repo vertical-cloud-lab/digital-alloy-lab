@@ -158,3 +158,65 @@ files:
   stl: stryker-tritanium-tl-curved-cage.stl
   render: render.png
 section_suggestion: Full part fits FT-1; print whole.
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K173476 (2018-01)
+  site: spine
+  status: production; FDA cleared 2018-01 [S2]
+lattice:
+  cell_type: voronoi
+  why_this_cell: Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it
+  sourced:
+    pore_um:
+      value: 450
+      source: 'S1 sell sheet: 400-500 um (midpoint)'
+    porosity_pct:
+      value: 60
+      source: 'S1 sell sheet: 55-65 % (midpoint)'
+  model:
+    cell_type: voronoi
+    cell_mm:
+    - 2.0102
+    - 2.0102
+    - 2.0102
+    strut_dia_mm: 0.3728
+    how: cell size from the sourced pore size, strut diameter from the sourced porosity
+    computed:
+      porosity_pct: 60.0
+      pore_mean_local_thickness_um: 451.0
+      pore_max_sphere_um: 827.0
+      pore_mean_intercept_um: 771.0
+    matched_pore_metric: pore_mean_local_thickness
+    cell_solid_volume_fraction_pct: 39.7
+  files:
+    cell_step: null
+    cell_stl: lattice/cell.stl
+    coupon_stl: print/lattice-coupon.stl
+    render: lattice.png
+  coupon:
+    slug: stryker-tritanium-tl-curved-cage
+    piece: lattice-coupon
+    scale: 1.0
+    tests: the voronoi lattice at full scale (2.01 mm cell, 0.373 mm struts) on a 0.8 mm solid base
+    extent_mm:
+    - 8.0
+    - 8.0
+    - 4.0
+    volume_mm3: 102.6
+    watertight: true
+    ft1_verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm
+      tall)
+    ft1_best_bed: D40 (39.8 mm, 15 mm tall)
+    fits_full_size_on:
+    - T3 (112 x 51 mm, 11 mm tall)
+    - D40 (39.8 mm, 15 mm tall)
+    - D25 (24.8 mm, 15 mm tall)
+    fine_features:
+    - 'smallest wall 0.373 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+    - 'smallest channel/hole 0.451 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+    cut:
+      kind: lattice coupon
+      shape: cylinder
+      dia: 8.0
+      height: 4.0
+      base: 0.8
