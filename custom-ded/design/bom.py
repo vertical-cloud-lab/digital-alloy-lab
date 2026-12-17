@@ -48,21 +48,37 @@ R = [
      "Laser Mechanisms FiberWELD with coaxial nozzle), quote only: estimate $30,000", 2500.00, 30000.00),
     ("Head and powder", "Spare copper nozzle tips", "head maker", "to suit H01", 3, 150.00, "estimate", "", "",
      "with the head", "", 300.00, 1500.00),
-    ("Head and powder", "Disc powder feeder, single hopper (0.5-1 L), Ar carrier, 0-10 V speed input",
-     "Chinese maker (Alibaba / Made-in-China)", "", 2, 2500.00, "estimate", "", "", "3-6 weeks (estimate)",
-     "Not read (pages blocked); estimate from recalled listings. Low: two lab-built stepper disc feeders "
-     "(line H05, $500 each). High: Powder Motion Labs X3E (200/500 mL hopper, 0.01-15 g/min, 24 VDC; "
-     "powdermotionlabs.com, quote only): estimate $12,000 each", 1000.00, 24000.00),
-    ("Head and powder", "Powder splitter (1 to 4) and Y mixer before the nozzle", "head maker", "", 1, 200.00,
-     "estimate", "", "", "with the head", "", 100.00, 400.00),
-    ("Head and powder", "Lab-built small-lot feeder (development unit for the 0.5 kg atomizer lots): 5 kg load cell, "
-     "NAU7802 amplifier, NEMA 17, driver, machined disc, 150 mL hopper, sealed housing",
-     "SparkFun / Adafruit / Pololu + BYU shop", "TAL220B + 4538 + 2267", 1, 450.00, "estimate",
-     "https://www.sparkfun.com/load-cell-5kg-straight-bar-tal220b.html", T + "21:22Z", "1-2 weeks",
-     "Bought parts read live: load cell $15.50 (SparkFun), NAU7802 $5.95 (Adafruit 4538), NEMA 17 $35.12 "
-     "(Pololu 2267, out of stock); the rest (driver, stock, seals, fittings) is an estimate", 300.00, 800.00),
-    ("Head and powder", "Antistatic powder hose, 6 mm, 20 m, with push-in fittings and bulkheads", "", "", 1, 120.00,
-     "estimate", "", "", "days", "", 80.00, 250.00),
+    ("Head and powder", "Disc powder feeder, single hopper, Ar carrier, touch screen and PLC (0-10 V speed input: ask)",
+     "Shenzhen YC-Mech (Alibaba)", "NTO powder feeder (touch screen, PLC)", 2, 3250.00, "listing",
+     "https://www.alibaba.com/trade/search?SearchText=laser+cladding+powder+feeder", "2026-12-16T23:25Z",
+     "'Delivery by Feb 28' (listing)",
+     "Price read by the BOM audit through the lab Pi (audit/audit-2026-12-16.csv). Hopper size, heel and outline are "
+     "not stated, and the listing was behind Alibaba's captcha from the runner and the Pi on 2026-12-17, so the CAD "
+     "draws a class proxy (Raycham RC-PGF-S: 35 x 45 x 100 cm, 3 L hopper) standing on the floor at the machine's "
+     "right side (issue 518). Low: two lab-built stepper disc feeders (line H05, $500 each). High: Powder Motion "
+     "Labs X3E (200/500 mL hopper, 0.01-15 g/min, 24 VDC; powdermotionlabs.com, quote only): estimate $12,000 each",
+     1000.00, 24000.00),
+    ("Head and powder", "Powder splitter (1 to 4) at the head and a 5-into-1 Y mixer on the top rail",
+     "Suzhou Nistar (Made-in-China) + BYU shop", "ZR-PF1-4 + Y mixer (custom-ded/cad/feeders_gas.py)", 1, 310.00,
+     "estimate", "https://www.made-in-china.com/showroom/886aef4cb417e822/product-detailWYIpGrUMXFkZ/"
+     "China-1-to-4-Powder-Splitter-for-Laser-Cladding-Head-Machine.html", "2026-12-17T04:28Z", "days to weeks",
+     "Splitter: Nistar ZR-PF1-4, US$190, MOQ 1 (listing read 2026-12-17T04:28Z; photo only, so the CAD keeps the "
+     "head's ring). Y mixer: machined aluminum with six 6 mm compression fittings and two plugs, $120 (estimate); "
+     "five inlets, two spare (issue 518)", 150.00, 500.00),
+    ("Head and powder", "Lab-built weighing feeder (development unit for the 0.5 kg atomizer lots): the whole module "
+     "on a 5 kg load cell, NAU7802 amplifier, NEMA 17, Tic T500 driver, grooved stainless disc, 176 mL 316L hopper, "
+     "sealed housing, steel stand", "SparkFun / Adafruit / Pololu + BYU shop", "TAL220B + 4538 + 2267 + 3134", 1,
+     600.00, "estimate", "https://www.pololu.com/product/3134", "2026-12-17T04:12Z", "1-2 weeks",
+     "Bought parts read live 2026-12-17: load cell $15.50 (SparkFun SEN-14729, 04:07Z), NAU7802 $5.95 (Adafruit "
+     "4538, 04:11Z), NEMA 17 $35.12 (Pololu 2267, 'backorders allowed', 04:11Z), Tic T500 $34.95 (Pololu 3134, "
+     "04:12Z). The rest is an estimate: disc and hopper stock, 150 mm aluminum housing and lid, PTFE pickup, two "
+     "compression fittings, pad, base, ABS box and a welded stand (design in custom-ded/cad/feeders_gas.py)",
+     400.00, 1000.00),
+    ("Head and powder", "Antistatic powder hose 6 x 4 mm, 20 m roll (compression fittings in powder lines, not push-in)",
+     "SMC", "TAU0604B-20", 1, 120.00, "estimate", "https://static.smc.eu/pdf/Tubing.pdf", "", "days",
+     "Part from SMC's tubing catalog (conductive PU, 15 mm minimum bend radius, a kink limit; read 2026-12-17); "
+     "price not read. The model's powder lines are 0.6-0.9 m each with no bend under R 110 (custom-ded/cad/out/"
+     "feeders-gas.md)", 80.00, 250.00),
     # ---------------- Motion ----------------
     ("Motion", "Ball-screw linear module, 300 mm stroke, 1610 screw, enclosed (X and Y of the cross table)",
      "Chinese maker (FUYU FSL120 class)", "", 2, 350.00, "estimate", "https://www.fuyumotion.com/", "",
@@ -173,18 +189,33 @@ R = [
     ("Heater", "Heater plate 200 x 200 x 25 mm steel, insulation board, water-cooled base plate (material)", "", "",
      1, 280.00, "estimate", "", "", "days", "", 180.00, 500.00),
     # ---------------- Gas ----------------
-    ("Gas", "Two-stage argon regulator, CGA 580, high flow (purge up to 200 L/min)", "Harris / Victor class", "", 1,
-     350.00, "estimate", "https://store.cyberweld.com/collections/gas-regulators", "", "days", "Cyberweld 429",
+    ("Gas", "Two-stage argon regulator, CGA 580, high flow (purge up to 200 L/min)", "Cyberweld (Victor)",
+     "Victor GT350-60-580 (0781-4264)", 1, 474.10, "listing",
+     "https://store.cyberweld.com/products/victor-gt350-two-stage-inert-gas-regulator-cga-580-0781-4263",
+     "2026-12-17T04:15Z", "days (no lead time shown)",
+     "2-60 psig delivery, dual 2 in. gauges, 172.5 x 134.9 x 172.7 mm, 1.70 kg (Victor catalog 2023); the BOM audit "
+     "read the same price at 2026-12-16T22:55Z. Flow at the 200 L/min purge is not stated: check Victor's flow curve",
      250.00, 600.00),
-    ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104 class", 1, 150.00,
-     "estimate", "", "", "days", "", 74.00, 300.00),
-    ("Gas", "Mass flow controllers: 2 x 0-10 L/min (carrier), 1 x 0-30 L/min (shield/center gas)", "Chinese thermal MFC",
-     "", 3, 450.00, "estimate", "", "", "2-3 weeks", "Low: Dakota 6A0111BV-AB rotameters, $74 list each "
-     "(dakotainstruments.com, read 21:29Z). High: Alicat MCR class, $2,425 'regular price' read by PR 294 "
-     "(parts.csv G1c, 2026-12-11)", 222.00, 7275.00),
-    ("Gas", "Solenoid valves, 24 VDC, NC (main argon, purge, carrier, shield)", "ASCO 8262 class", "", 4, 159.00,
-     "listing", "", "2026-11-27", "days", "$159 a valve read by PR 294 (parts.csv G7). Low: generic $30 each", 120.00,
-     700.00),
+    ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104-SSV", 1, 247.82,
+     "listing", "https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air",
+     "2026-12-09", "15+ weeks (PR 294's read)",
+     "The CAD draws the RMC-104-SSV (Dwyer Bulletin F-43, fig. 2, read 2026-12-17), surface-mounted through the "
+     "panel. Price and lead time as read by PR 294 (quoted in the BOM audit); the valveless RMC-104 is $180.54 at "
+     "the URL (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an inline needle valve", 74.00, 300.00),
+    ("Gas", "Mass flow controllers: 3 x 0-10 L/min (carrier, one per feeder), 1 x 0-50 L/min (shield/center gas)",
+     "Alicat", "BASIS 2 BC-010L-N2V25A-00LV05 x 3 + BC-050L-N2V25A-00FV18", 4, 419.00, "list",
+     "https://store.alicat.com/products/basis", "2026-12-17T04:07Z", "available (store)",
+     "Maker's store: $405 (10 SLPM) and $461 (50 SLPM), read 2026-12-17T04:07-04:08Z (the BOM audit read the same "
+     "at 2026-12-16T22:59Z). Three carriers because the weighing feeder (H05) is a third powder line. Not included: "
+     "BC-EVALKIT, $100 (JST GH to DB9, USB/RS-232 cable, 24 V supply). Low: Dakota 6A0111BV-AB rotameters, $74 "
+     "list each (dakotainstruments.com, read 2026-12-16T21:29Z). High: Alicat MC with power supply and USB cable, "
+     "about $2,000 each (audit read)", 296.00, 7724.00),
+    ("Gas", "Solenoid valves, 24 VDC, NC (main argon, purge, carrier, shield)", "ASCO (Emerson)", "8262H022 24/DC",
+     4, 103.00, "list", "https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd",
+     "2026-12-17T04:12Z", "'ASCO Express same-day shipping' (page)",
+     "Emerson's page for 8262H022DC24/DCD shows $103.00, not labeled a list price; the JKH-prefixed SKU shows $199.00 "
+     "(read 2026-12-17T04:12-04:13Z). PR 294 read $159 a valve (parts.csv G7, 2026-11-27). Low: generic $30 each",
+     120.00, 800.00),
     ("Gas", "Chamber O2 analyzer, ppm range in argon", "Chinese maker", "", 1, 1200.00, "estimate", "", "",
      "2-4 weeks", "Low: used Alpha Omega Series 3000, $650 + $27.65 (eBay, read by PR 294 2026-12-11). High: "
      "Cambridge Sensotec Rapidox 2100 (quote only): estimate $4,000", 677.65, 4000.00),
@@ -195,8 +226,11 @@ R = [
      "read by PR 294 (parts.csv G4); McMaster blocked this run's tunnel read (bot check)", 156.57, 300.00),
     ("Gas", "Two-cylinder argon manifold with pigtails", "", "", 1, 600.00, "estimate", "", "", "days", "", 400.00,
      1500.00),
-    ("Gas", "Gas tubing and fittings (6 mm PU/PTFE carrier lines, 3/8 in. purge line, push-in fittings)", "", "", 1,
-     250.00, "estimate", "", "", "days", "", 150.00, 400.00),
+    ("Gas", "Gas tubing and fittings (6 mm PU carrier and shield lines, 3/8 in. purge line, 6 bulkhead unions, NPT "
+     "adapters for the MFCs, valves and rotameter)", "SMC + others", "TU0604 + KQ2E06-00 x 6 + adapters", 1,
+     250.00, "estimate", "https://content2.smcetech.com/pdf/KQ2.pdf", "", "days",
+     "Parts from SMC's catalogs (read 2026-12-17); prices not read. SMC's web catalog flags the KQ2E06-00 suffix as "
+     "discontinued (5/2012): confirm the current suffix when ordering", 150.00, 400.00),
     # ---------------- Cooling (building chilled water; parts from the LPBF's #411 loop) ----------------
     ("Cooling", "Brazed-plate heat exchanger, B3-12A, 60 plates, 3/4 in. NPT", "Duda Energy", "B3-12A 60 plate", 1,
      150.00, "estimate", "https://www.dudadiesel.com/choose_item.php?id=HX1240", "2026-12-12", "days",
