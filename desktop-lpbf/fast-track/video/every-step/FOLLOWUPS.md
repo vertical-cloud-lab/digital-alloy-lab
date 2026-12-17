@@ -54,13 +54,19 @@ which only Sterling can start):
 **8. Supervisor features** (on PR 294):
 
 ```text
-@claude Add to ftctl what chapters 5 and 8 of the every-step video show as missing: hold and resume, the per-stroke piston current check and its log, the dew-point check at arming (SHT45), the chilled-water flow relay, and an input per safety contact so a fault names the open one. Settle where the repo disagrees: the chain proof test's interval (daily in control/README.md, monthly in the maintenance plan) and the purge time (3.1 min from CFD, 14.6 min in ftctl).
+@claude Add to ftctl what chapters 5, 7 and 8 of the every-step video show as missing: hold and resume, the per-stroke piston current check and its log, the camera-frame check of each spread layer, PicoScope acquisition, the dew-point check at arming (SHT45), the chilled-water flow relay, and an input per safety contact so a fault names the open one. Settle where the repo disagrees: the chain proof test's interval (daily in control/README.md, monthly in the maintenance plan), the purge time (3.1 min from CFD, 14.6 min in ftctl, 13-31 min in the purge study), and the fault codes (22 in control/README.md, 26 in faults.py).
 ```
 
 **9. Written procedures** (on PR 294):
 
 ```text
-@claude Draft the written procedures the every-step video shows as missing, for review with EHS and the laser safety officer before the first aluminum build: receiving and inspection (chapter 1), the operating SOP, the service procedure and the training records (chapter 6), and the HEPA filter change, the dust hazard analysis and the incident plan (chapter 8).
+@claude Draft the written procedures the every-step video shows as missing, for review with EHS and the laser safety officer before the first aluminum build: receiving and inspection (chapter 1); the operating SOP, the service procedure and the training records (chapter 6); filling the hopper, a spill response, emptying the calibration cup and the overflow, depowdering, a powder reuse limit, taking the coupons off the disc, their acceptance test, a disc reuse limit, passivation and disposal, and an attendance rule for long builds (chapter 7); and the HEPA filter change, the dust hazard analysis and the incident plan (chapter 8).
+```
+
+**10. The Ø40 hopper's capacity** (on PR 294; chapter 7):
+
+```text
+@claude Chapter 7 of the every-step video finds that FT-1's Ø40 hopper holds about 42 g, against the 45-50 g the first-coupon build needs, with about 25 g of excess going to a 12 cm³ overflow slot. Settle it: a larger hopper, a written mid-build refill, or a shorter first build, and make the README, readme_parts/powder.md and the process files agree on the powder per build (45 g or 50 g) and the drying time (2 h or overnight).
 ```
 
 ## For a person, not a run
