@@ -875,12 +875,30 @@
   },
   {
    "thrust_at": "motor end",
+   "t_mm": 12.7,
+   "width_mm": 60.0,
+   "load_height_mm": 71.5,
+   "offset_mm": 60.4,
+   "um_per_N": 0.368,
+   "N_per_um": 2.71
+  },
+  {
+   "thrust_at": "motor end",
    "t_mm": 15.0,
    "width_mm": 60.0,
    "load_height_mm": 71.5,
    "offset_mm": 61.5,
    "um_per_N": 0.232,
    "N_per_um": 4.31
+  },
+  {
+   "thrust_at": "motor end",
+   "t_mm": 19.05,
+   "width_mm": 60.0,
+   "load_height_mm": 71.5,
+   "offset_mm": 63.5,
+   "um_per_N": 0.121,
+   "N_per_um": 8.27
   },
   {
    "thrust_at": "motor end",
@@ -902,12 +920,30 @@
   },
   {
    "thrust_at": "front end",
+   "t_mm": 12.7,
+   "width_mm": 60.0,
+   "load_height_mm": 161.5,
+   "offset_mm": 60.4,
+   "um_per_N": 0.832,
+   "N_per_um": 1.2
+  },
+  {
+   "thrust_at": "front end",
    "t_mm": 15.0,
    "width_mm": 60.0,
    "load_height_mm": 161.5,
    "offset_mm": 61.5,
    "um_per_N": 0.525,
    "N_per_um": 1.91
+  },
+  {
+   "thrust_at": "front end",
+   "t_mm": 19.05,
+   "width_mm": 60.0,
+   "load_height_mm": 161.5,
+   "offset_mm": 63.5,
+   "um_per_N": 0.273,
+   "N_per_um": 3.66
   },
   {
    "thrust_at": "front end",

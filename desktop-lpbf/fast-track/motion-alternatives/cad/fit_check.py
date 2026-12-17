@@ -18,7 +18,8 @@ What it does:
      gland plate.
   5. Moments on the MTS50's carriage: from the axial load on the offset rod, and from a side push at the powder plane
      (a recoater crash). The recoater force that keeps them under 0.7 N·m.
-  6. The tower's vertical compliance at the rod (beam estimate) for 10, 15 and 20 mm plates.
+  6. The tower's vertical compliance at the rod (beam estimate) for 10, 12.7 (1/2 in.), 15, 19.05 (3/4 in.) and 20 mm
+     plates.
   7. The bridge pieces: the model's rough shapes, and drawn versions with hole patterns (STEP; DXF outlines).
   8. The KDC101 controller's spot within the stage's 0.5 m cable, clash-checked.
   9. B: the stack heights (under the rod and beside it), and B's box model clash-checked beside the rod.
@@ -219,7 +220,7 @@ def moments(parts):
                 recoater_cap_N_for_0p7Nm=round(CAP_NM / (arm_side_z / 1000), 2))
 
 
-def tower_compliance(parts, t_list=(10.0, 15.0, 20.0)):
+def tower_compliance(parts, t_list=(10.0, 12.7, 15.0, 19.05, 20.0)):
     """Vertical give at the rod from the tower plate's bending: a cantilever from the bracket plate, loaded by the
     offset rod's axial force where the stage's lead screw takes its thrust (one end or the other; the STEP doesn't
     say which). An estimate: the stage's own guide, the bolted joints and the bracket plate add to it."""
@@ -543,7 +544,12 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--bed-only" in sys.argv:           # add the bed checks to an existing fit_check.json (main() runs them too)
+    if "--tower-only" in sys.argv:         # redo the tower's compliance in an existing fit_check.json (main() runs it too)
+        _res = json.loads((HERE / "fit_check.json").read_text())
+        _res["tower_compliance"] = tower_compliance(load(POSES["bottom"]))
+        (HERE / "fit_check.json").write_text(json.dumps(_res, indent=1, default=str))
+        print(json.dumps(_res["tower_compliance"], indent=1))
+    elif "--bed-only" in sys.argv:           # add the bed checks to an existing fit_check.json (main() runs them too)
         _res = json.loads((HERE / "fit_check.json").read_text())
         _res["bed_checks"] = {k: bed_checks(load(POSES[k]), POSES[k]) for k in ("bottom", "top")}
         (HERE / "fit_check.json").write_text(json.dumps(_res, indent=1, default=str))

@@ -77,11 +77,32 @@ thicknesses. The two plates also have DXF outlines for a water jet or laser.
 
 - The tower is a cantilever from the bracket plate, loaded by the rod's offset axial force (a beam formula, with no
   allowance for the bolted joints).
-- **At 20 mm thick it gives 0.11-0.24 µm per N at the rod (4-9 N/µm).** The ±2 N scatter in the seal's drag then
-  moves the bed by 0.5 µm at most.
-- **At 10 mm, the model's thickness, it would give 0.7-1.6 µm per N:** up to about 3 µm for the same scatter, a
-  tenth of a layer. Hence 20 mm.
+| Tower thickness | Give at the rod (µm per N) | Bed movement for the seal's ±2 N scatter (µm) |
+|---|---:|---:|
+| 10 mm (the model's) | 0.72-1.63 | up to 3.3 |
+| 12.7 mm (1/2 in.) | 0.37-0.83 | up to 1.7 |
+| 19.05 mm (3/4 in.) | 0.12-0.27 | up to 0.55 |
+| **20 mm (as drawn)** | **0.11-0.24** | **up to 0.5** |
+
 - The range covers the thrust taken at either end of the stage's lead screw; the STEP doesn't say which.
+- **Make it from 3/4 in. plate if the 20 mm isn't stocked.** That's within 15 % of the drawn stiffness.
+- **1/2 in. would do for first coupons, but no thinner.** It's the thickest 6061 that SendCutSend's laser pages
+  list (one of its pages also lists 0.750 in.), and its 1.7 µm is about 6 % of a 30 µm layer. The model's 10 mm
+  would give up to 3.3 µm, a tenth of a layer.
+
+### Making the pieces
+
+- **The bracket plate is a sheet part.** Cut it like MK-15a, which `shop/order-now.md` sends to OSH Cut ($93.80,
+  2-4 days).
+- **The tower is a thick plate with counterbores and tapped end holes, so it's machined.** Use 3/4 in. bar or plate,
+  through SendCutSend's or Xometry's CNC service or the BYU shop. Otherwise cut it at 1/2 in. and accept the give in
+  the table above.
+- **The L-arm is an L with tapped holes and countersinks.** Machine it from solid, or make it as two flat plates
+  (0.313 in. and 0.375 in.) joined with two M4 screws and a dowel.
+- **Dates.** `dates.py` has the pieces ordered Mon Dec 21 and in hand Dec 29 - Jan 5.
+  - Machined parts may take a week longer than cut ones (estimate).
+  - A's date is set by first tracks on Thu Jan 14, not by the piston. So the pieces have slack to about Jan 14
+    before they move first coupons.
 
 ### Moments on the stage's carriage (model geometry, estimated loads)
 

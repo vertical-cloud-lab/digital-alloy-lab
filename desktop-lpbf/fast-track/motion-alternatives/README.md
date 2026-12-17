@@ -102,8 +102,12 @@
 
 - **The bridge's three pieces:** an L-arm, a 20 mm tower plate and a second bracket plate with the stage's slot. They
   are now drawn with holes, as STEP files with DXF outlines of the plates ([`cad/bridge/`](cad/bridge/)), and clash-free
-  on the Ø40 bed ([`cad/fit_check.md`](cad/fit_check.md)). They get cut about Mon Dec 21. Check the stage's threads on
-  Thorlabs' drawing first.
+  on the Ø40 bed ([`cad/fit_check.md`](cad/fit_check.md)). They get ordered about Mon Dec 21.
+  - Check the stage's threads on Thorlabs' drawing first.
+  - The bracket plate is cut like MK-15a.
+  - The tower and the L-arm are machined: the tower from 3/4 in. plate, or cut at 1/2 in. if it has to be laser-cut,
+    which still does for first coupons.
+  - They have slack to about Jan 14, because first tracks set A's date.
 - **The junction box JB1, through ME Orders:** it puts 48 V on the recoater cordset's pins, since the X-VSR20A used to
   carry the recoater's power and data.
 - **The counter-spring** (about 8 N, about $10-20), with the bridge pieces. Hook it on the L-arm close to the stage
