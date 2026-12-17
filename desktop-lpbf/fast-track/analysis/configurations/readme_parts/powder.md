@@ -16,13 +16,21 @@ with every diameter × 0.8 and × 1.25), and one more for 316L with no pulse at 
 - **Re-cut to the three-bar hopper's 1.5 mm slit and dosed parked, the Ø40 bed's hopper doses AlSi10Mg about
   right** (issue 413). Its old 3.0 mm slot kept running after the brake: 6.0 g a stroke, 90 times a 40 µm layer, so a
   full hopper lasted 7 strokes and the overflow filled in 3 layers (PR 355). At the re-cut slit the heap under it
-  chokes it after the brake for all three AlSi10Mg lots, and the stroke drags out a little more («AL_SURGE» of a
-  layer) before it chokes again. They dose «AL_LAYERS» layers' worth a stroke at 30 µm («AL_G» g), so a full hopper
-  lasts «AL_STROKES» strokes, a 250–333-layer build needs «AL_REFILLS», and the overflow slot fills in
-  «AL_OVERFLOW» layers. The three-bar hopper's slit, braked 0.15 s after the vibrator starts with the hopper moving,
+  chokes it after the brake for all three AlSi10Mg lots. For the base and fine lots the stroke drags out a little more
+  (0.07 and 0.22 of a layer) before it chokes again, and they dose 2.0 and 2.2 layers' worth a stroke at 30 µm (0.101
+  and 0.110 g). The coarse lot was still running when its run ended; carried at the run's last rate over the rest of
+  the stroke, an upper estimate, it doses 7.9 layers' worth (0.40 g). At the base lot's dose a full hopper lasts about
+  550 strokes, so a 250–500-layer build needs no refill: issue 492 ran MK-08's walls up to 60 mm, and filled to 5 mm
+  under the rim it holds ~59 g (as drawn before, ~31 g lasted about 270 strokes, `process/out/powder_budget.md`). A
+  15 mm first-coupon build sends about 18 g to the overflow, whose slot and cup hold 25 g. The three-bar hopper's slit, braked 0.15 s after the vibrator starts with the hopper moving,
   drops 0.60 g a stroke, 2.0 times a 40 µm layer, and a full hopper lasts 292 strokes.
 - **The three-bar build nearly empties its hopper.** It needs 164 g of AlSi10Mg, 94 % of the hopper's 175 g, and 367
   layers at 30 µm against 292 strokes a full hopper. One refill, or a larger hopper, is part of that build.
+- **Powder per build on the Ø40 (issue 492):** a 15 mm build doses 50 g and a 10 mm build 33 g, at the 2 layers' worth
+  a stroke (0.100 g) that the bench calibration sets each lot's pulse to (`commission.dose_calibration`). The 45 g
+  quoted earlier was `fast_track.py`'s 1.8× dose factor, which the control doesn't use. Each lot is dried 2 h at
+  ~200 °C under vacuum, in a cycle started the evening before (the cool-down under vacuum takes the night), and
+  weighed out in the glovebox (fast-track README §3.3).
 - **The spread layer is thin and patchy in the model:** packing 0.22 and 44 % coverage for a 40 µm gap with the cord
   held still, and worse (0.12, 26 %) if the vibrator shakes the cord all stroke. The first few layers build up to a
   full layer; this is the DEM's single-layer result, not a steady state.

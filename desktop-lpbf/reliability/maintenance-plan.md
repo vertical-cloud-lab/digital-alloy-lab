@@ -27,7 +27,7 @@ FT-1's builds take hours, so a day may hold several. These checks are once a day
 | Fit a clean cover slide under the window. The lid is open anyway, and the flow purge takes 3-5 min. Clean the old slide with isopropanol and lens tissue, look at it against a light, and scrap it if it is pitted or has burned-in spots | O1, O2 | 5 min |
 | Look at the blade's silicone cord along its length; cut a new one from stock at any nick | R1, R2 | 2 min |
 | Vacuum the gap around the plate, then run the piston through its full stroke and read the stage's current (*ftctl*) | P1 | 5 min |
-| Powder: a dried lot, sealed until now, with its time in air logged; dose calibrated for this lot (`commission.dose_calibration`) | H1, H2 | 5 min (the drying is overnight, ahead of time) |
+| Powder: a dried lot, sealed until now, with its time in air logged; dose calibrated for this lot (`commission.dose_calibration`) | H1, H2 | 5 min (the drying runs overnight, ahead of time: 2 h at ~200 °C under vacuum in a cycle started the evening before, fast-track README §3.3, #492) |
 | Argon: the manifold's pressure transducers show the build's argon plus 30 %, with a full cylinder standing by (*ftctl*) | G5 | 1 min |
 | Cooling: flow and supply temperature in range (*ftctl*) | C1 | 1 min |
 | The plate is bead-blasted (matte, with no mirror image of a lamp), never polished, as-machined or ground; first layers go on powder ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4-5.5) | L2 | 1 min |

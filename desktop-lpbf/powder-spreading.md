@@ -98,7 +98,8 @@ has Bo > 10 at rms 3 nm (Bo > 3.5 even at rms 10 nm), so these powders are cohes
 **Moisture.** A full water meniscus between two D50 spheres pulls 4 µN (Bo ~6600). One meniscus on a 50 nm asperity
 pulls 23 nN (Bo ~38), about the same again as all the dry vdW. In argon at a −40 °C dew point (RH 0.4 % at 25 °C) the
 Kelvin radius is 0.09 nm, so no bridges form. At 30–50 % RH in lab air it is 0.4–0.75 nm, and asperity menisci form.
-So filling and sieving in the glovebox and drying the powder (vacuum, ~200 °C, 2 h, as in the Edison answer) belong
+So filling and sieving in the glovebox and drying the powder (vacuum, ~200 °C, 2 h, as in the Edison answer; FT-1
+runs it as an overnight cycle with the cool-down under vacuum, fast-track README §3.3) belong
 to spreading, not only to hydrogen porosity (P15).
 
 **What fits under the blade.** On a part with Rz 10 µm, the share of the powder mass too coarse to pass is 95 % at a

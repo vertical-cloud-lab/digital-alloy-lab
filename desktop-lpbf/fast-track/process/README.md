@@ -21,6 +21,9 @@ sections after it are round 2's, on the round-1 (v1) geometry, and are labelled 
 | [`optics_v2.py`](optics_v2.py) → [`out/optics_v2.json`](out/optics_v2.json) | round 3: the optics re-checked on CAD v2, reading the geometry from `cad/ft_model.py` (clearance of every part, scan angles, back-reflection chain and ray cast, irradiance, thermal lens, ghosts, sight lines) |
 | [`rtc4_list.py`](rtc4_list.py) → [`out/rtc4_layer1.txt`](out/rtc4_layer1.txt), [`out/rtc4_rung1_bare_plate.txt`](out/rtc4_rung1_bare_plate.txt), [`out/rtc4_rung2_single_tracks.txt`](out/rtc4_rung2_single_tracks.txt), [`out/rtc4.json`](out/rtc4.json) | round 3: the rungs 1–3 and the first layer as RTC4 lists, in the order `control/ftctl/hw/rtc4.py` loads them |
 | [`build_time_v2.py`](build_time_v2.py) → [`out/build_times_v2.csv`](out/build_times_v2.csv), [`out/build_time_v2.json`](out/build_time_v2.json) | round 3: build times on CAD v2 (X-LSM100B between v2's parks) with the thermal FEA's dwell |
+| [`powder_budget.py`](powder_budget.py) → [`out/powder_budget.md`](out/powder_budget.md), [`out/powder_budget.json`](out/powder_budget.json) | issue 492: powder per build on the Ø40, the hopper's and the overflow's capacity, by rim height ([§R3.5](#r35-powder-for-the-first-build-and-drying-the-lot-issue-492-2026-12-17)) |
+| [`hopper_modes.py`](hopper_modes.py) → [`out/hopper_modes.md`](out/hopper_modes.md), [`out/hopper_modes.json`](out/hopper_modes.json) | issue 492: MK-08's modes and parked pulse with 35 and 60 mm walls (MuJoCo, `analysis/powder/deposit/motor_mujoco.py`) |
+| [`hopper_rim_checks.py`](hopper_rim_checks.py) → [`out/hopper_rim_checks.md`](out/hopper_rim_checks.md), [`out/hopper_rim/`](out/hopper_rim/) | issue 492: the taller hopper against the CAD: clashes over the travel, the beam, the camera's and lights' sight lines |
 | [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png), [`out/build_t3_three_bars_11mm.npz`](out/build_t3_three_bars_11mm.npz) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
 
 ```bash
@@ -323,6 +326,37 @@ Build time (h), absorptivity 0.3 / 0.45 / 0.6, spreading at 40 mm/s, 1000 mm/s²
     header. `set_delay_mode` is a control command (harmless where it is called). `save_and_restart_timer` /
     `get_time` and `set_trigger` exist on the RTC4, so `list_time()` and `trace()` could return data.
   - The hopper parks: v2's are −31.1 / 35.5.
+
+### R3.5 Powder for the first build, and drying the lot (issue 492, 2026-12-17)
+
+Chapter 7 of the every-step video found the Ø40 hopper (~30 cm³, ~42 g) short of the 45–50 g the 15 mm build
+needs, and ~25 g of excess against a 12 cm³ overflow slot. [`powder_budget.py`](powder_budget.py) →
+[`out/powder_budget.md`](out/powder_budget.md) redoes each number from the CAD, the control and issue 413's DEM; the
+taller hopper's vibration is [`hopper_modes.py`](hopper_modes.py) → [`out/hopper_modes.md`](out/hopper_modes.md),
+and its clearances [`hopper_rim_checks.py`](hopper_rim_checks.py) → [`out/hopper_rim_checks.md`](out/hopper_rim_checks.md).
+All model.
+
+- **Powder per build: 50 g dosed for the 15 mm build** (500 layers), 33 g for 10 mm. That is 0.100 g a stroke, the 2
+  layers' worth (0.050 g a 30 µm layer on the Ø39.8 plate at 0.5 packing) that `commission.dose_calibration` sets
+  each lot's pulse to. The 45 g was `fast_track.py`'s 1.8× factor, which no control code doses; it now uses 2.0.
+  Of the 50 g, the five coupons keep 14 g as metal, the bed keeps 18 g loose (they melt to full density, so a layer
+  takes twice the powder over them) and 18 g goes to the overflow, not 25.
+- **The hopper as drawn didn't last it:** ~30 cm³ is MK-08's outside. Inside it holds 25.9 cm³ (36 g to the brim);
+  filled to 5 mm under the rim, less the ~3 g left on the V's lips, it doses about 275 strokes.
+- **So MK-08's walls run up to 60 mm** (were 35; the arm, the bracket, the motor and the slit stay): ~59 g filled to
+  5 mm under the rim, 561 strokes at 0.100 g, 527 when a new lot's calibration (~3.4 g in 38 strokes) comes out of
+  the same fill, 510 with the dose 10 % high. A 15 mm build runs on one fill, with no stop.
+- **The overflow lasts it:** the slot (12.3 cm³) and the cup under it (7.1 cm³), less 5 mm at the top, take 25 g; the
+  build sends 18 g (72 %), or 23 g with the dose 10 % high. Empty the cup before each build, because a calibration
+  leaves 3.4 g in it. It fills before the build ends only if the bed packs below about 0.3.
+- **Why not a mid-build refill or a shorter build:** a refill means holding the build, opening the purged box over a
+  200 °C bed and purging again, and ftctl can't hold and resume yet; a shorter first build (at most 8 mm on the old
+  hopper, 7 mm for a new lot's first build) leaves the 15 mm program and every later build still short. Taller walls
+  cost about 25 mm more sheet.
+- **Drying: 2 h at ~200 °C under vacuum, in a cycle started the evening before.** The 2 h hold is the conditioning step
+  Edison's spreading review gives for AM aluminum powders ([`../../powder-spreading.md`](../../powder-spreading.md));
+  overnight is the cycle with its heat-up and cool-down under vacuum, so the lot never meets room air hot, and it is
+  sealed in the glovebox in the morning. The maintenance plan's "overnight" and chapter 7's "2 h" are this one cycle.
 
 ## FT-1T3 (2026-12-09): the 100 mm window stack and three tensile bars
 

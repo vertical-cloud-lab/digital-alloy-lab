@@ -122,7 +122,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
 - **The Ø40 hopper doses AlSi10Mg (#413, 2026-12-12)** ([§3.3](#33-the-powder-bed)). Its 3.0 mm slot kept pouring
   after the vibrator stopped, about 6 g a stroke, so a full hopper lasted 7 strokes (PR 355's DEM). MK-08 is re-cut to
   the T3's 1.5 mm slit with its lips 1.0 mm up, and the Ø40 and Ø25 beds dose with the hopper parked. In the DEM,
-  three AlSi10Mg lots dose «AL_LAYERS» layers' worth a stroke at 30 µm, and a full hopper lasts «AL_STROKES» strokes.
+  the base and fine AlSi10Mg lots dose 2.0 and 2.2 layers' worth a stroke at 30 µm (the coarse lot hadn't choked when
+  its run ended), and a full hopper, with #492's 60 mm walls, lasts 510–560 strokes: a whole 15 mm build.
   **316L runs free through the slit,** about «NP_LAYERS» layers' worth a stroke with no pulse at all, so a 316L build
   on the Ø40 needs the drawn backup shutter (parts.csv M3s, well under $500) or a narrower slit.
 
@@ -255,7 +256,7 @@ under the Ø50.8 window.
 | **Heaters** | 4 × 50 W in the plate, 4 × 50 W in the block from both end faces; a 600 W 24 V supply (Mean Well HRP-600-24, H2b) | 2 + 4, LRS-350-24 |
 | **Rod** | stays on the Ø40's center (PR 339 §10.6), 8.5 mm in front of the plate's center | |
 | **Recoater** | Zaber X-LSM150B-E03 (152.4 mm; 140.5 mm used, parks at x −64 and 76.5) on a 306 × 245 mm deck on the box's four studs | X-LSM100B on a 245 mm deck |
-| **Hopper** | 30 × 57 mm, ~125 cm³ for the 164 g smallest load, 57 mm cord blade | ~30 cm³, 46 mm blade |
+| **Hopper** | 30 × 57 mm, ~125 cm³ for the 164 g smallest load, 57 mm cord blade | ~46 cm³ inside its 60 mm walls (~59 g, a 15 mm build on one fill: #492), 46 mm blade |
 | **Gas** | 120 × 4 mm slot nozzle: a plenum fed at its center, 30 Ø1.5 distributor holes, a Ø4 deflector pin in the plenum on the feed's axis, and three 100 mesh 304 screens across the slot channel (the CFD's fix, MK-27e/f); 125 × 6 mm collector with a baffle, a rear manifold and two end ports. Both are 6061 on 2 mm PEEK base plates (the insulating spacers the thermal FE asks for). ½ in. branches to a tee, ¾ in. main to a new bulkhead; the feed tube and the exhaust move with the nozzle and collector; **86 L/min** | 45 × 4 mm slot, one hose, ~27 L/min |
 | **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.0 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.86 mm; the head is set for 1.89) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
 | **Camera** | 8 mm lens (MON1b): 160 × 120 mm field, 39.5 µm/px, 1.7° Scheimpflug wedge | 16 mm lens |
@@ -777,7 +778,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   - rigid tungsten-carbide knife and cylindrical spreaders jammed, so it settled on a 3 mm silicone cord;
   - it made > 99 % dense 5 mm cubes (~125 layers) in ~1.5 h each, set by its 10 mm/s recoater.
 
-  The Ø40's hopper holds ~30 cm³ and feeds through a 1.5 mm slit, pulsed by a small vibration motor with the hopper
+  The Ø40's hopper holds ~46 cm³ inside its 60 mm walls, about 59 g, so one fill doses a 15 mm build (#492, below).
+  It feeds through a 1.5 mm slit, pulsed by a small vibration motor with the hopper
   parked (#413, below); FT-1T3's is 30 × 57 × 95 mm
   (~125 cm³, a 57 mm blade), enough for its smallest build load of 164 g without a refill (PR 339 §10.2). Start with the silicone cord; keep an
   HSS blade as the alternative. PETRA III's synchrotron rig used the same idea, a gravity funnel with an elastomer lip
@@ -810,9 +812,17 @@ parts.csv M3s, not in the first order) or a narrower slit. Neither is simulated,
 well is open: closing, it leaves the slit's throat to empty, about 0.27 g of 316L (1.8 layers' worth). Each lot's pulse
 is set on the bench before its first build (`commission.dose_calibration`, §3.11 rung 4).
 
-**Powder:** a 10 mm build on Ø40 mm takes about 30 g of AlSi10Mg at a 1.8× dose, and a 15 mm build about 45 g
-(`fast_track.py`, using `budgets.py`'s factors). A 10 mm build is 333 layers. Scanning and spreading take 0.6 h
-([`process/`](process/README.md)); the dwell the plate needs to shed the laser's heat brings it to 0.8–1.8 h with the
+**Powder (#492, 2026-12-17):** a 15 mm build on the Ø40 doses 50 g of AlSi10Mg and a 10 mm build 33 g: 0.100 g a
+stroke, the 2 layers' worth that ftctl calibrates each lot's pulse to (`commission.dose_calibration`). The 45 g quoted
+before was `fast_track.py`'s 1.8× dose factor (`budgets.py`'s steady-state spreading factor), which no control code
+doses. The DEM's first layers are thin even at 2× (packing 0.15–0.21, [`feed-piston/`](feed-piston/README.md) §3.3),
+so the dose stays at 2× until the bench shows the layer. MK-08's walls now run up to 60 mm (were 35, where its arm
+still ends), so filled to 5 mm under the rim it holds about 59 g: one fill doses the whole 15 mm build plus the ~3 g
+left in its V, or 527 strokes when a new lot's calibration comes out of the same fill. As drawn it held about 31 g, 275
+strokes (its "~30 cm³" was the outside). Of the 50 g, the five coupons keep 14 g as metal, the bed 18 g loose, and the
+overflow 18 g of the 25 g its slot and cup hold, so it lasts the build; empty the cup before each build
+([`process/out/powder_budget.md`](process/out/powder_budget.md), all model). A 10 mm build is 333 layers. Scanning and
+spreading take 0.6 h ([`process/`](process/README.md)); the dwell the plate needs to shed the laser's heat brings it to 0.8–1.8 h with the
 well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`control/out/dwell-study-fe.csv`](control/out/dwell-study-fe.csv)).
 
 ### 3.4 Gas: flow purge and a once-through cross-flow
@@ -885,8 +895,14 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
   aluminum build in it. The once-through exhaust collects the same condensate, so these apply today too
   ([`analysis/argon/`](analysis/argon/README.md) §3.6).
 - **Water matters more than O₂ for Al** ([`vacuum-and-purge.md`](../vacuum-and-purge.md)): dry the powder in a vacuum
-  oven and load it dry. Heating the plate drives water off the powder into the gas, which the once-through flow carries
-  away. With the loop and no dryer, only the 2 L/min bleed carries it: 32–117 ppm of water at the bed (a −42 to −53 °C
+  oven and load it dry. **Drying (#492): 2 h at ~200 °C under vacuum, in a cycle started the evening before.** The 2 h
+  hold is the conditioning step Edison's spreading review gives for AM aluminum powders
+  ([`powder-spreading.md`](../powder-spreading.md)). Vacuum rather than an air oven: in Lubkowitz et al. 2024 furnace
+  drying removed the least water and can grow the oxide, and vacuum-dried powder built denser parts (via
+  [Edison](../edison/followup-sealing-o2/answer.md) §5). Overnight is the whole cycle: the heat-up, the hold, and the
+  cool-down under vacuum, so the powder never meets room air hot; it is sealed in the glovebox in the morning. If the
+  first coupons show hydrogen pores, the same slot fits the 16 h hold at 200 °C that the same Edison answer reports.
+  Heating the plate drives water off the powder into the gas, which the once-through flow carries away. With the loop and no dryer, only the 2 L/min bleed carries it: 32–117 ppm of water at the bed (a −42 to −53 °C
   frost point), against 4–5 ppm once-through and the ≤5 ppm Al LPBF has been run at. So the loop takes a 3A
   molecular-sieve column on its whole flow, which holds 2–3 ppm, and a dew-point transmitter to show it.
 
