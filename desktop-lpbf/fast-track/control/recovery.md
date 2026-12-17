@@ -115,3 +115,47 @@ replacement HAT does, and with the overlay on that write is lost at the next boo
    from the PC with Teensy Loader, or swap in the spare Teensy.
 5. After any of these, before the next build: the start-up homes both stages, and on the used X-LSM150A it reads the
    drift first.
+
+## 7. Setting up the Pi's services
+
+Do these with the overlay off (§3), then turn it on and make a new image (§2).
+
+### 7.1 NUT, for a UPS on the controls (a `later` line under the cap; README §14.2)
+
+With the UPS's USB cable in one of the Pi's USB-A ports:
+
+```bash
+sudo apt install nut
+echo 'MODE=standalone' | sudo tee /etc/nut/nut.conf
+sudo tee -a /etc/nut/ups.conf <<'CONF'
+[eaton]
+    driver = usbhid-ups
+    port = auto
+    desc = "FT-1 controls"
+CONF
+echo 'LISTEN 127.0.0.1 3493' | sudo tee /etc/nut/upsd.conf
+sudo systemctl restart nut-driver-enumerator nut-server
+upsc eaton@127.0.0.1 ups.status          # OL on mains; pull the UPS's plug: OB, and LB near the end
+```
+
+Then start the Pi node with `--ups-nut eaton@127.0.0.1` (`hw/nut.py` reads `ups.status` through `upsd`). NUT's
+`usbhid-ups` covers Eaton's USB models and has a device report for the 5PX; check the G2 with `upsc` when it arrives.
+`upsmon` isn't needed: the supervisor decides when a build ends on battery (`Ups.shutdown_after_s`).
+
+### 7.2 The input module's address (io-list P-10, a `later` line under the cap)
+
+The Waveshare Modbus RTU IO 8CH ships as address 1, which is the plate SOLO's. Set it to 3 with it alone on the
+RS-485 bus (unplug the SOLOs' pair from the adapter), at its default 9600 baud 8N1; its address register is 0x4000,
+written with function 06 (Waveshare's wiki, read 2026-12-17):
+
+```python
+import minimalmodbus
+m = minimalmodbus.Instrument("/dev/ttyUSB0", 1)       # its default address
+m.serial.baudrate = 9600
+m.write_register(0x4000, 3, functioncode=6)
+m = minimalmodbus.Instrument("/dev/ttyUSB0", 3)       # check it answers at 3: its eight inputs
+print(m.read_bits(0, 8, functioncode=2))
+```
+
+Plug the SOLOs back in and start the Pi node without `--no-di`. With no module (under the cap), start it with
+`--no-di --no-sht45`: WATER_OK and LID_CLOSED are then on GPIO 2 and 3, as before issue 490.
