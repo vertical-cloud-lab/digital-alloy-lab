@@ -139,13 +139,13 @@ Together these add about $2,000 to the audited BOM's Motion subtotal (exact valu
 - Done: live reads of the leading options and of every fast-track M- row except `M-UR12E` (the lab's arm);
   `options.csv` (12 options); `motion_model.py`; `front.py` with `out/front.csv` and `out/front.png`; `pick.json`; `table_model.py` (feeds `front.py`).
 - Not done (checkpoint 2 and extensions):
-  - re-read TRC's LRS-350-48 (429 today; `WebFetch` it again);
-  - an igus drylin price (its pages returned 404);
+  - a live price for the 48 V 350 W supply (TRC answered 429, DigiKey has no listing of that exact part; the BOM's M04 stands);
+  - an igus drylin price (its search page shows none and its product pages returned 404);
   - the Z brake and the homing and limit wiring.
 
 ## Reads
 
-56 reads: 22 through the lab Pi's browser, 28 with plain WebFetch, 3 with curl and 3 web searches. Blocked or empty:
+59 reads: 23 through the lab Pi's browser, 30 with plain WebFetch, 3 with curl and 3 web searches. Blocked or empty:
 
 - AliExpress product pages render no data through the Pi, so only search-page prices are used.
 - DirectIndustry, Machinio and TRC refused the runner (403, 403, 429).
