@@ -40,8 +40,8 @@ Also cut and ready: the [ORNL / CFS WAAM half ring](ornl-cfs-waam-vacuum-vessel-
 (an 11 mm slab of the 7.5 mm wall at full size, 55 x 47 x 11 mm; the original was wire-arc deposited, so this checks
 the traced section rather than the process), the [Freemelt tile stand-in](freemelt-ebpbf-tungsten-components-jt60sa/print/whole-part.png)
 (25 x 25 x 6 mm, whole; flatness and edges only, since the 33,000 JT-60SA parts' shapes aren't published) and the
-[DiMES sample half disk](diii-d-dimes-lpbf-tungsten-samples/print/half-disk-11mm.png) (47.8 x 23.9 x 11 mm, boss
-trimmed by 1 mm; a fit check until the real sample geometry is known).
+[DiMES tungsten samples](diii-d-dimes-lpbf-tungsten-samples/print/whole-part.png) (two 6 mm top hats, flush and 10-degree
+angled, whole; small-feature accuracy only).
 
 ## Why these ten
 
@@ -82,8 +82,8 @@ trimmed by 1 mm; a fit check until the real sample geometry is known).
 [`rank_print_candidates.py`](rank_print_candidates.py) scores every reconstruction on geometry grade, test or
 qualification status, FT-1 fit (whole part, scale or section), features near FT-1's limits and alloy;
 [`make_print_sections.py`](make_print_sections.py) holds the cuts. The ten above are the top of that ranking with two
-changes: the Freemelt tile and the DiMES sample are cut but listed below the table, because their shapes are
-placeholders for geometry that isn't published, and the EPOS frame, the JT-60SA heat sink and the wishbone come
+changes: the Freemelt tile and the DiMES samples are cut but listed below the table, because the Freemelt shape is a
+placeholder and the 6 mm DiMES buttons test little beyond small-feature accuracy, and the EPOS frame, the JT-60SA heat sink and the wishbone come
 ahead of the STEP cassette section and the DTT grid. The STEP section is 1.1 m long and would test nothing at
 FT-1 scale, and every DTT grid dimension is estimated. The other parts are too large to say much at FT-1 scale (the
 ITER first-wall beam, the W7-X heat sink, the ORNL support leg, the Type One plate) or have no shape published

@@ -1,8 +1,10 @@
 """Context view: printed parts in place in a sector of DIII-D's lower divertor (schematic).
 
-The printed tungsten tile pair (DIII-D Tile Testing Campaign, 2026) sits in a row of conventional tiles, and a printed
-sample sits flush in the DiMES port. The conventional tiles and the floor are ghosted. Radii, tile pitch and the DiMES
-position are schematic (est.), not DIII-D drawings; the two printed parts are this folder's reconstructions.
+The printed tungsten tile pair (DIII-D Tile Testing Campaign, 2026) sits in a row of conventional tiles, and the DiMES
+port holds a seven-button sample holder with 6 mm printed samples (LPBF W, LPBF W-10Ta and EB-PBF W were all exposed this
+way). The conventional tiles and the floor are ghosted. Radii, tile pitch, the DiMES position and the 48 mm head are
+schematic (est.), not DIII-D drawings; the tile pair is this folder's reconstruction and the buttons follow the 6 mm
+top-hat samples (arXiv 2607.23400).
 
     python context/build_context.py        (CadQuery env, DISPLAY with GLX, e.g. Xvfb :97; after both parts are built)
 writes context/context.png
@@ -28,6 +30,7 @@ TILE_T = 20.0
 R_ROW = 1320.0                        # radius of the row holding the printed pair (est.)
 PHI_ROW = 4.0                         # its toroidal position, deg
 R_DIMES, PHI_DIMES = 1485.0, -5.0     # DiMES port (est.)
+HEAD_D, BTN_D, BTN_R = 48.0, 6.0, 14.0  # DiMES head (est., samples up to 50 mm), 6 mm samples, button circle (est.)
 
 
 def place(shape, r, phi_deg, z=0.0, spin=0.0):
@@ -61,14 +64,19 @@ def main():
             ghosts.append(place(t, r, phi))
         r += PITCH_R
     tiles = place(centered(ROOT / TILES / f"{TILES}.step"), R_ROW, PHI_ROW, z=0.0)
-    dimes = place(centered(ROOT / DIMES / f"{DIMES}.step").translate(cq.Vector(0, 0, 6.0)), R_DIMES, PHI_DIMES, z=0.0)
+    head = cq.Workplane("XY").circle(HEAD_D / 2).extrude(-TILE_T).val()
+    btn_xy = [(0.0, 0.0)] + [(BTN_R * math.cos(math.radians(60 * k)), BTN_R * math.sin(math.radians(60 * k))) for k in range(6)]
+    btns = [cq.Workplane("XY").circle(BTN_D / 2).extrude(0.4).translate((x, y, 0)).val() for x, y in btn_xy]  # 0.4 mm proud to show
+    holder = place(head, R_DIMES, PHI_DIMES)
+    dimes = place(cq.Compound.makeCompound(btns), R_DIMES, PHI_DIMES)
     tmp = Path(tempfile.mkdtemp())
-    groups = {"floor": [floor.val()], "ghost": ghosts, "tiles": [tiles], "dimes": [dimes]}
+    groups = {"floor": [floor.val()], "ghost": ghosts, "tiles": [tiles], "holder": [holder], "dimes": [dimes]}
     files = {}
     for name, shapes in groups.items():
         comp = cq.Compound.makeCompound(shapes)
         f = tmp / f"{name}.stl"
-        cq.exporters.export(cq.Workplane().add(comp), str(f), tolerance=0.5, angularTolerance=0.2)
+        cq.exporters.export(cq.Workplane().add(comp), str(f), tolerance=0.05 if name in ("holder", "dimes") else 0.5,
+                            angularTolerance=0.2)
         files[name] = f
     render(files, HERE / "context.png", tiles_c=(R_ROW, PHI_ROW), dimes_c=(R_DIMES, PHI_DIMES))
 
@@ -102,6 +110,7 @@ def render(files, out, tiles_c, dimes_c, size=(1500, 950)):
     ren.AddActor(actor(files["floor"], (0.75, 0.77, 0.80), 0.12))
     ren.AddActor(actor(files["ghost"], (0.55, 0.58, 0.62), 0.16))
     ren.AddActor(actor(files["tiles"], (0.20, 0.33, 0.55), 1.0))
+    ren.AddActor(actor(files["holder"], (0.62, 0.64, 0.67), 1.0))
     ren.AddActor(actor(files["dimes"], (0.85, 0.50, 0.15), 1.0))
     kit = vtkLightKit(); kit.SetKeyLightIntensity(0.85); kit.AddLightsToRenderer(ren)
     win = vtkRenderWindow(); win.SetOffScreenRendering(1); win.SetSize(*size); win.SetAlphaBitPlanes(1); win.SetMultiSamples(0)
@@ -115,7 +124,16 @@ def render(files, out, tiles_c, dimes_c, size=(1500, 950)):
     win.Render()
     w2i = vtkWindowToImageFilter(); w2i.SetInput(win); w2i.ReadFrontBufferOff(); w2i.Update()
     img = w2i.GetOutput(); W, H, _ = img.GetDimensions()
-    arr = vtk_to_numpy(img.GetPointData().GetScalars()).reshape(H, W, -1)[::-1, :, :3]
+    arr = vtk_to_numpy(img.GetPointData().GetScalars()).reshape(H, W, -1)[::-1, :, :3].copy()
+    # zoomed view of the DiMES head for an inset, then the main camera back for the annotations
+    dc = np.array([dimes_c[0] * math.cos(math.radians(dimes_c[1])), dimes_c[0] * math.sin(math.radians(dimes_c[1])), -2.0])
+    cam.SetFocalPoint(*dc); cam.SetPosition(*(dc + 4000 * d)); cam.SetParallelScale(34)
+    ren.ResetCameraClippingRange(); win.Render()
+    w2z = vtkWindowToImageFilter(); w2z.SetInput(win); w2z.ReadFrontBufferOff(); w2z.Update()
+    zimg = w2z.GetOutput()
+    zarr = vtk_to_numpy(zimg.GetPointData().GetScalars()).reshape(H, W, -1)[::-1, :, :3].copy()
+    cam.SetFocalPoint(*c); cam.SetPosition(*(c + 4000 * d)); cam.SetParallelScale(480)
+    ren.ResetCameraClippingRange(); win.Render()
 
     def to_px(r, phi, z):
         co = vtkCoordinate(); co.SetCoordinateSystemToWorld()
@@ -133,8 +151,17 @@ def render(files, out, tiles_c, dimes_c, size=(1500, 950)):
     kw = dict(fontsize=13, arrowprops=dict(arrowstyle="-", color="0.2", lw=1.0), color="0.1")
     ax.annotate("printed tungsten tile pair (EB-PBF, JEOL)\nDIII-D Tile Testing Campaign, 2026\nreconstruction grade D",
                 xy=(tx, ty), xytext=(tx + 330, ty - 210), **kw)
-    ax.annotate("LPBF tungsten sample in the DiMES port\n(also the printed W lithium CPS)\nreconstruction grade D",
+    ax.annotate("DiMES port: seven-button holder with 6 mm printed\nsamples (LPBF W, LPBF W-10Ta, EB-PBF W; grade D);\nthe printed W lithium CPS was exposed here too",
                 xy=(dx, dy), xytext=(dx + 160, dy + 170), **kw)
+    zx0, zy0 = int(W * 0.28), int(H * 0.22)   # crop the zoomed render around its center
+    crop = zarr[zy0:H - zy0, zx0:W - zx0]
+    ins = fig.add_axes([0.02, 0.10, 0.24, 0.30]); ins.imshow(crop); ins.set_xticks([]); ins.set_yticks([])
+    for sp in ins.spines.values():
+        sp.set_color("0.3")
+    ins.set_title("DiMES head, zoomed (48 mm, est.)", fontsize=11, color="0.1")
+    zpx = crop.shape[0] / (2 * 34 * (1 - 2 * 0.22))
+    ins.plot([12, 12 + 10 * zpx], [crop.shape[0] - 14] * 2, color="0.1", lw=2.5)
+    ins.text(12, crop.shape[0] - 22, "10 mm", fontsize=9, color="0.1")
     ax.text(30, 40, "Printed parts in a sector of DIII-D's lower divertor (schematic)", fontsize=17, color="0.1")
     ax.text(30, 75, "conventional tiles and floor ghosted; radii, tile pitch and DiMES position are estimates",
             fontsize=12, color="0.35")

@@ -73,9 +73,8 @@ SECTIONS = {
          "isn't published"),
     ],
     "diii-d-dimes-lpbf-tungsten-samples": [
-        ("half-disk-11mm", "box", dict(x0=-25, x1=25, y0=0, y1=25, z0=-5.0, z1=6.5), 1.0,
-         "half the stand-in sample head at full size, its boss trimmed by 1 mm so it is 11 mm tall; a fit check until "
-         "the real sample geometry is known"),
+        ("whole-part", "whole", {}, 1.0,
+         "both 6 mm top-hat samples (flush and 10-degree angled) at full size: small-feature accuracy only"),
     ],
     "jt60sa-lpbf-cucrzr-flat-tile-heat-sink": [
         ("roof-and-fins-11mm", "box", dict(x0=-50, x1=50, y0=-23.5, y1=23.5, z0=19.0, z1=30.5), 1.0,

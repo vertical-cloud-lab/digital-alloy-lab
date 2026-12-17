@@ -53,7 +53,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "IN939": 8.15, "Stellite 6": 8.44,
     # fusion additions (handbook values, mass estimates only)
     "Eurofer97": 7.75, "F82H": 7.87, "P92": 7.85, "P91": 7.76, "316LMn": 7.95, "Nitronic 50": 7.88, "Cu": 8.94,
-    "W-Cu (lattice, ~50 % W)": 14.1, "V-4Cr-4Ti": 6.05, "WNiFe": 18.0,
+    "W-Cu (lattice, ~50 % W)": 14.1, "V-4Cr-4Ti": 6.05, "WNiFe": 18.0, "W-10Ta": 18.42,
 }
 
 
