@@ -1533,6 +1533,56 @@ def cmd_encode(args):
            "-preset", "slow", "-crf", crf, "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     log(f"  {out}: {out.stat().st_size / 1e6:.1f} MB")
+    poster_and_contact(out)
+
+
+def poster_and_contact(out):
+    """poster.png (1280 x 720, under 400 KB) and contact.jpg (12 frames, under 600 KB), decoded from the MP4 itself
+    at frames chosen from the plan."""
+    from PIL import Image
+    tl, run, swing, gr = load_plan(WORK / "plan.json")
+    by = {st["label"]: st for st in tl.steps}
+
+    def mid(lab):
+        return (by[lab]["f0"] + by[lab]["f_end"]) // 2
+    lapse = next(p for p in run["passes"] if p["ntrack"] == 1)
+    orbit = [sg for sg in tl.cam_segs if sg.get("kind") == "orbit"][-1]
+    poster_f = F(lapse["t0"] + 4.0)
+    contact = [mid("frame"), mid("table"), mid("head"), mid("laser"), mid("feeders"), mid("fiber"), mid("back skin"),
+               mid("door"), F(sum(run["argon_rise"]) / 2), F(run["passes"][0]["t0"] + 3.0), poster_f,
+               (orbit["f0"] + orbit["f1"]) // 2]
+    ims = frames_from_mp4(out, set(contact) | {poster_f})
+    po = HERE / "poster.png"
+    im = ims[poster_f].resize((1280, 720), Image.LANCZOS)
+    im.save(po, optimize=True)
+    if po.stat().st_size > 400_000:
+        im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(po, optimize=True)
+    tw, th, g, cols = 480, 270, 4, 4
+    rows = (len(contact) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * tw + (cols + 1) * g, rows * th + (rows + 1) * g), "white")
+    for i, k in enumerate(contact):
+        sheet.paste(ims[k].resize((tw, th), Image.LANCZOS), (g + (i % cols) * (tw + g), g + (i // cols) * (th + g)))
+    co = HERE / "contact.jpg"
+    for q in (85, 78, 70, 60):
+        sheet.save(co, quality=q, optimize=True)
+        if co.stat().st_size < 600_000:
+            break
+    log(f"  poster.png: frame {poster_f} ({poster_f / FPS:.1f} s), {po.stat().st_size / 1e3:.0f} KB; contact.jpg: frames "
+        f"{', '.join(str(k) for k in contact)}, {co.stat().st_size / 1e3:.0f} KB")
+
+
+def frames_from_mp4(path, nums):
+    """{frame number: PIL image} for the given frames of an MP4 (ffmpeg's select filter)."""
+    import tempfile
+    from PIL import Image
+    nums = sorted(nums)
+    with tempfile.TemporaryDirectory() as d:
+        sel = "+".join(f"eq(n\\,{n})" for n in nums)
+        subprocess.run([ffmpeg(), "-v", "error", "-i", str(path), "-vf", f"select='{sel}'", "-fps_mode", "passthrough",
+                        str(Path(d) / "f%03d.png")], check=True)
+        files = sorted(Path(d).glob("f*.png"))
+        assert len(files) == len(nums), (len(files), len(nums))
+        return {k: Image.open(f).convert("RGB") for k, f in zip(nums, files)}
 
 
 COMMANDS = dict(plan=cmd_plan, stills=cmd_stills, render=cmd_render, encode=cmd_encode)
