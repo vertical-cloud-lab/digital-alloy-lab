@@ -1118,16 +1118,36 @@ def coupon_density(m_air_g: float, m_water_g: float, water_C: float = 22.0, rho_
     return m_air_g * (rho_w - rho_air_g_cm3) / (m_air_g - m_water_g) + rho_air_g_cm3
 
 
+# The first build's cubes and their parameter sets (process/out/build_first_coupons_15mm.npz meta): the three 10 mm
+# cubes bracket the starting set, the two 5 mm cubes repeat it.
+FIRST_BUILD_SETS = {"A": "nominal", "B": "wide", "C": "slow", "d": "nominal", "e": "nominal"}
+
+
 def coupon_verdict(densities_g_cm3: Dict[str, float], section_porosity: Optional[Dict[str, float]] = None,
-                   cracks: bool = False, completed: bool = True, marks: Marks = MARKS) -> dict:
+                   cracks: bool = False, completed: bool = True, sets: Optional[Dict[str, str]] = None,
+                   judged: str = "nominal", marks: Marks = MARKS) -> dict:
     """[17] Each cube at rel_density_min of rho_ref or more by Archimedes; each sectioned cube at
     section_porosity_max or less above the first 0.3 mm; no cracks; the build completed. The section decides when it
-    and the Archimedes figure disagree (the reference density is uncertain by about 0.4 %)."""
+    and the Archimedes figure disagree (the reference density is uncertain by about 0.4 %).
+
+    sets maps each cube to its parameter set (FIRST_BUILD_SETS for the first build). The rung is judged on the cubes of
+    the `judged` set; the others are scored for the record and don't fail it. If the judged set fails and another set's
+    cubes all pass, next_set names it: the next build runs it on every cube and is judged on it. With sets None,
+    every cube is judged."""
     rel = {k: v / marks.rho_ref_g_cm3 for k, v in densities_g_cm3.items()}
     arch_ok = {k: r >= marks.rel_density_min for k, r in rel.items()}
     sec = section_porosity or {}
     sec_ok = {k: p <= marks.section_porosity_max for k, p in sec.items()}
-    decided = {k: sec_ok.get(k, arch_ok[k]) for k in rel}
-    passed = bool(rel) and all(decided.values()) and all(sec_ok.values()) and not cracks and completed
+    decided = {k: sec_ok.get(k, arch_ok.get(k, True)) for k in set(rel) | set(sec)}
+    of = (lambda k: sets.get(k, "?")) if sets else (lambda k: judged)
+    by_set: Dict[str, bool] = {}
+    for k, ok in decided.items():
+        by_set[of(k)] = by_set.get(of(k), True) and ok
+    judged_ok = by_set.get(judged)
+    passed = bool(judged_ok) and not cracks and completed
+    next_set = None
+    if not passed and not cracks and completed:
+        better = [n for n, ok in sorted(by_set.items()) if ok and n != judged]
+        next_set = better[0] if better else None
     return dict(relative_density={k: round(r, 4) for k, r in rel.items()}, archimedes_ok=arch_ok, section_ok=sec_ok,
-                cracks=cracks, completed=completed, passed=passed)
+                set_ok=by_set, judged=judged, next_set=next_set, cracks=cracks, completed=completed, passed=passed)

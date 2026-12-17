@@ -353,3 +353,10 @@ def test_coupon_density_and_verdict():
     assert c.coupon_verdict({"A": 2.625}, {"A": 0.012})["passed"]
     assert not c.coupon_verdict({"A": 2.65}, {"A": 0.02})["passed"]
     assert not c.coupon_verdict({"A": 2.65}, cracks=True)["passed"]
+    # the first build: judged on the nominal cubes (A, d, e); the variants are scored, not judged
+    first = {"A": 2.645, "B": 2.60, "C": 2.651, "d": 2.64, "e": 2.636}
+    v = c.coupon_verdict(first, {"A": 0.008}, sets=c.FIRST_BUILD_SETS)
+    assert v["passed"] and v["set_ok"] == {"nominal": True, "wide": False, "slow": True} and v["next_set"] is None
+    w = c.coupon_verdict(dict(first, A=2.62), sets=c.FIRST_BUILD_SETS)
+    assert not w["passed"] and w["next_set"] == "slow"
+    assert not c.coupon_verdict(dict(first, A=2.62, C=2.60), sets=c.FIRST_BUILD_SETS)["next_set"]
