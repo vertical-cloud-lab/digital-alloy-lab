@@ -3,6 +3,7 @@
     python run_edison.py submit   # create the tasks, write _task_ids.json
     python run_edison.py wait     # block until every task finishes (run in the foreground only)
     python run_edison.py fetch    # save each answer as markdown, plus metadata and the full trajectory as JSON
+    python run_edison.py artifacts  # save the tables each task wrote (artifacts/), and an index of every file
 
 The API key is read from EDISON_PLATFORM_API_KEY and never printed. E-mail addresses and phone
 numbers are scrubbed from everything saved (scripts/edison_redact.py, issue 458).
@@ -221,9 +222,48 @@ def fetch():
         print(key, meta["status"], len(answer), "chars", flush=True)
 
 
+def artifacts():
+    """Save every artifact the literature tasks wrote: the tables as markdown, and an index of all files.
+
+    Each task also stores a "pqa:docs" pickle (about 60 MB): PaperQA's index of the papers it read, with their
+    full-text chunks. It is listed in the index but not downloaded or committed: the text belongs to the papers'
+    publishers (CLAUDE.md: link the DOI instead), the answers already cite each paper, and a pickle is unsafe to load.
+    """
+    import re
+    c = client()
+    ids = json.loads(IDS_FILE.read_text())["tasks"]
+    out_dir = HERE / "artifacts"
+    out_dir.mkdir(exist_ok=True)
+    index = {}
+    for key, task_id in ids.items():
+        index[key] = []
+        for it in c.list_files(trajectory_id=task_id).get("data", []):
+            ds = it["data_storage"]
+            md = ds.get("metadata") or {}
+            entry = {"id": ds["id"], "name": ds["name"], "created_at": ds.get("created_at"),
+                     "artifact_type": md.get("artifact_type"), "size": md.get("size")}
+            if ds["name"].startswith("pqa:docs"):
+                entry["saved_as"] = None
+                entry["not_saved_because"] = "PaperQA document index (pickle of third-party full text); cited papers are listed in the answer"
+                index[key].append(entry)
+                continue
+            got = c.fetch_data_from_storage(data_storage_id=ds["id"])
+            content = getattr(got, "content", got)
+            if isinstance(content, bytes):
+                content = content.decode("utf-8", errors="replace")
+            caption = ds.get("description") or md.get("artifact_caption") or ""
+            slug = re.sub(r"[^a-z0-9]+", "_", ds["name"].lower()).strip("_")
+            path = out_dir / f"{key}__{slug}.md"
+            path.write_text(scrub(f"# {ds['name']}\n\nEdison task `{task_id}` ({key}).\n\n{caption}\n\n{content}\n"))
+            entry["saved_as"] = f"artifacts/{path.name}"
+            index[key].append(entry)
+            print(key, "saved", path.name, flush=True)
+    (out_dir / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "submit":
         submit(sys.argv[2:] or None)
     else:
-        {"wait": wait, "fetch": fetch}[cmd]()
+        {"wait": wait, "fetch": fetch, "artifacts": artifacts}[cmd]()
