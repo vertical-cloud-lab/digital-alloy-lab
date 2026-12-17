@@ -26,6 +26,12 @@ cost. It has no records or knowledge gradients by group either: the
 spend table's "not continued" counts it only where it is exact (no later step in the next
 group), and the knowledge-gradient table leaves it out.
 
+The same goes for the 23 tasks of the long (a) array (16444610) that died when ORC's home reached
+its file quota on 2026-12-17 (``results_pkgfn/died_16444610.json``): every write failed, so their
+logs stop at the last step they completed, without /usr/bin/time's report. They are read from
+their logs up to that step. Once their reruns (16494002, tag ``_long2``, fetched into
+``results_pkgfn/rerun/``) have written their results, each replaces its seed's log.
+
 Run from the repo root::
 
     python -m benchmarks.partial_kgfn.orc.pkgfn_analyze
@@ -50,6 +56,8 @@ HERE = Path(__file__).resolve().parent
 RES = HERE / "results_pkgfn"
 PK = RES / "pk_lpbf"
 C_EIFN = HERE / "results_followup" / "c_lpbf" / "eifn" / "q1"
+DIED = RES / "died_16444610.json"  # the long (a) tasks that died at ORC's home file quota
+RERUN = RES / "rerun" / "pk_lpbf"  # their reruns (16494002), when fetched
 FIG = HERE / "figures"
 FULL = {"file": 1051.0, "atom20": 871.0}
 N_INIT, EVALS = 16, 24
@@ -72,11 +80,19 @@ STEP = re.compile(r"lpbf pkgfn seed (\d+) step (\d+): (\w+) \(kg/cost ([^)]*)\),
 LOG_ZERO = 5e-5  # a regret logged as 0.0000 is below this
 
 
-def from_log(path: Path, atomization: float) -> dict | None:
+def died_seeds() -> set[int]:
+    """Seeds of the long (a) array whose tasks died at the home file quota (their logs have no
+    /usr/bin/time report, but the tasks ended)."""
+    return {t["seed"] for t in json.loads(DIED.read_text())["tasks"]} if DIED.exists() else set()
+
+
+def from_log(path: Path, atomization: float, ended: bool = False) -> dict | None:
     """A run killed before its JSON, rebuilt from its log's step lines (None if the task has not
-    ended: /usr/bin/time's report closes the log of every task that ended)."""
+    ended: /usr/bin/time's report closes the log of every task that ended, except those that died
+    at the file quota, which ``ended`` marks)."""
     text = path.read_text()
-    if "Maximum resident set size" not in text:
+    report = "Maximum resident set size" in text
+    if not report and not ended:
         return None
     costs = dict(zip(GROUPS, [1.0, atomization + 100, 100.0, 100.0, 50.0, 200.0, 300.0]))
     hist = []
@@ -92,17 +108,35 @@ def from_log(path: Path, atomization: float) -> dict | None:
     return {"history": hist, "from_log": True, "truncated": True, "records": None,
             "full_cost": sum(costs.values()), "n_eval": n_eval,
             "spend": [n * costs[g] for n, g in zip(n_eval, GROUPS)],
-            "killed": "terminated by signal 9" in text, "max_rss_kb": int(rss.group(1)) if rss else None}
+            "killed": "terminated by signal 9" in text, "died_at_quota": not report,
+            "max_rss_kb": int(rss.group(1)) if rss else None}
 
 
-def load_pkgfn(name: str, tag: str, atomization: float = 200.0) -> dict[int, dict]:
+def load_pkgfn(name: str, tag: str, atomization: float = 200.0, ended: set[int] | None = None,
+               root: Path = PK) -> dict[int, dict]:
     """pKGFN's JSONs, plus, for seeds with none, the runs rebuilt from their ended logs."""
-    out = load(PK / "pkgfn" / "q1", name)
-    for f in sorted((PK / "logs" / "pkgfn").glob(f"pending_q1_{tag}_seed*.log")):
+    out = load(root / "pkgfn" / "q1", name)
+    for f in sorted((root / "logs" / "pkgfn").glob(f"pending_q1_{tag}_seed*.log")):
         seed = int(f.stem.rsplit("_seed", 1)[1])
-        if seed not in out and (r := from_log(f, atomization)) is not None:
+        if seed not in out and (r := from_log(f, atomization, seed in (ended or ()))) is not None:
             out[seed] = r
     return out
+
+
+RERUN_CHECK: dict = {}
+
+
+def merge_reruns(long_: dict) -> dict:
+    """Each finished rerun of a seed that died at the quota replaces that seed's log-read run
+    (``RERUN_CHECK`` records whether the reruns repeat the died logs step for step)."""
+    rr = load(RERUN / "pkgfn" / "q1", "pending_long2") if RERUN.exists() else {}
+    died = {s: r for s, r in long_.items() if r.get("died_at_quota")}
+    if rr:
+        RERUN_CHECK.update(overlap(died, rr))
+    for s, r in rr.items():
+        if s in died:
+            long_[s] = r | {"rerun": True}
+    return long_
 
 
 def steps_of(r: dict) -> list[dict]:
@@ -135,7 +169,7 @@ def arms() -> dict[str, dict[int, dict]]:
         "pkgfn": load_pkgfn("pending", "saas"),
         "pkgfn_d": load_pkgfn("pending_point", "point"),
         "pkgfn_atom20": load_pkgfn("pending_atom20", "saas_atom20", 20.0),
-        "pkgfn_long": load_pkgfn("pending_long", "saas_long"),
+        "pkgfn_long": merge_reruns(load_pkgfn("pending_long", "saas_long", ended=died_seeds())),
         "pkgfn_d_long": load_pkgfn("pending_point_long", "point_long"),
         "eifn_sab": load(PK / "eifn" / "q1", "pending_sab_s025"),
         "eifn_c": load(C_EIFN, "pending"),
@@ -145,7 +179,7 @@ def arms() -> dict[str, dict[int, dict]]:
     return A_
 
 
-LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20",
+LABELS = {"pkgfn": "pKGFN (a)", "pkgfn_d": "pKGFN (d)", "pkgfn_atom20": "pKGFN (a), atomization 20, 3 h 10 min",
           "pkgfn_long": "pKGFN (a), 48 h cap", "pkgfn_d_long": "pKGFN (d), 9 h cap",
           "eifn_sab": "EIFN, sample_around_best", "eifn_c": "EIFN, C's runs (default starts)"}
 
@@ -305,11 +339,16 @@ def tables(A_: dict, summary: dict) -> list[str]:
     logs = {arm: sum(bool(r.get("from_log")) for r in runs.values()) for arm, runs in A_.items()}
     if any(logs.values()):
         killed = {arm: sum(bool(r.get("killed")) for r in runs.values()) for arm, runs in A_.items()}
-        summary["from_log"], summary["killed"] = logs, killed
+        quota = {arm: sum(bool(r.get("died_at_quota")) for r in runs.values()) for arm, runs in A_.items()}
+        summary["from_log"], summary["killed"], summary["died_at_quota"] = logs, killed, quota
+        if RERUN_CHECK:
+            summary["reruns_match_died_logs"] = RERUN_CHECK
         chk = "; ".join(f"{LABELS[a]} {c[0]} of {c[1]}" for a, c in STEP0_CHECK.items() if c[1])
         summary["step0_equals_eifn"] = STEP0_CHECK
-        L += ["Runs killed for memory before writing their results are read from their logs (regrets to four "
-              "decimals): " + "; ".join(f"{LABELS[a]} {n} of {len(A_[a])} ({killed[a]} killed)" for a, n in logs.items() if n)
+        why = lambda a: ", ".join(x for x in (f"{killed[a]} killed for memory" if killed[a] else "",
+                                              f"{quota[a]} died at ORC's home file quota" if quota[a] else "") if x)
+        L += ["Runs that ended before writing their results are read from their logs (regrets to four "
+              "decimals): " + "; ".join(f"{LABELS[a]} {n} of {len(A_[a])} ({why(a)})" for a, n in logs.items() if n)
               + ". Each such run stops at its last logged step, like a run the time cap stopped. The logs do not "
               "give step 0, the recommendation from the initial fit: option (a)'s is EIFN's (the same fit, rule and "
               f"refinement; identical on every run with a results file: {chk}), so those runs take EIFN's, and the "
@@ -487,8 +526,15 @@ def figures(A_: dict) -> None:
     axes[0].set_ylabel("log10 regret (mean over seeds, 95% interval)")
     axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
     fig.suptitle("LPBF network: pKGFN against EIFN at equal cost (issue 464)", fontsize=11, color="#333333")
+    died = [r for r in A_.get(a_arm, {}).values() if r.get("died_at_quota")]
+    if died:
+        reach = [r["history"][-1]["cost"] / own_full(r) - N_INIT for r in died]
+        why = (f"pKGFN (a): {len(died)} runs died at ORC's file quota after {min(reach):.1f} to "
+               f"{max(reach):.1f} full evaluations; atomization 20: the 3 h 10 min cap")
+    else:
+        why = "the 3 h 10 min cap, or killed for memory"
     fig.text(0.5, 0.905, "48 seeds per arm; a curve stops where fewer than 90% of its runs reached that cost "
-             "(the 3 h 10 min cap, or killed for memory)", ha="center", fontsize=8, color="#555555")
+             f"({why})", ha="center", fontsize=8, color="#555555")
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "pkgfn_lpbf_regret.png", dpi=150)
