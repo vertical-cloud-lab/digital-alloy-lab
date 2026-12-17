@@ -153,6 +153,18 @@ Scan with ideal lenses over cap radius (5 to 150 mm, both signs, and flat), pool
 | 10° | 1.1 W (Rc -10, 4 mm, offset 1.5, focus +19) | 650 W (Rc -19, 4 mm, offset 1.5, focus +19) | Rc -5, 2.5 mm, offset 1, focus +19: 0.4 / 22 / 202; Rc 5, 2.5 mm, offset -1, focus -19: 0.1 / 7 / 125; Rc -10, 4 mm, offset 1.5, focus +19: 0.0 / 45 / 363; Rc 10, 4 mm, offset -1.5, focus -19: 0.7 / 38 / 257 |
 | 15° | 0.2 W (Rc 5, 4 mm, offset -1, focus -19) | 295 W (Rc -5, 4 mm, offset 1, focus +19) | Rc 5, 2.5 mm, offset -1, focus +19: 0.1 / 5 / 79; Rc -5, 2.5 mm, offset 1, focus -19: 0.0 / 2 / 127; Rc -5, 4 mm, offset 1.5, focus +19: 0.2 / 10 / 283; Rc 5, 4 mm, offset -1, focus -19: 0.1 / 7 / 149 |
 
+### Smooth pool caps (convex domes and concave dishes), head C (the CAD child's head (Edinburgh OE CL100, 2 inch))
+
+Scan with ideal lenses over cap radius (5 to 150 mm, both signs, and flat), pool width (2.5 and 4 mm), and the pool center's offset from the beam (±2.5 mm; the table keeps offsets within 1.5 mm); Cu liquid at R 0.90; W at 1 kW. Largest core and largest fiber end per tilt, with the cap that gives it.
+
+| Tilt | Largest core (cap) | Largest fiber end (cap) | Real lenses, same caps: core / cladding / holder |
+|---:|---|---|---|
+| 0° | 837.3 W (Rc 19, 2.5 mm, offset 0, focus -19) | 885 W (Rc -150, 2.5 mm, offset 1, focus -19) | Rc -19, 2.5 mm, offset 0, focus +19: 82.7 / 723 / 59; Rc 19, 2.5 mm, offset 0, focus -19: 120.0 / 735 / 8; Rc -19, 4 mm, offset 0, focus +19: 85.2 / 719 / 55; Rc 19, 4 mm, offset 0, focus -19: 116.9 / 739 / 7 |
+| 3° | 637.4 W (Rc -19, 4 mm, offset 1, focus +19) | 863 W (Rc -26, 4 mm, offset 0.5, focus +19) | Rc -19, 2.5 mm, offset 1, focus +19: 63.9 / 548 / 23; Rc 19, 2.5 mm, offset -1, focus -19: 67.4 / 485 / 4; Rc -19, 4 mm, offset 1, focus +19: 82.1 / 723 / 40; Rc 19, 4 mm, offset -1, focus -19: 111.7 / 744 / 7 |
+| 6° | 18.4 W (Rc 15, 4 mm, offset -1.5, focus -19) | 762 W (Rc -17, 4 mm, offset 1.5, focus +19) | Rc -10, 2.5 mm, offset 1, focus +19: 13.0 / 223 / 336; Rc 10, 2.5 mm, offset -1, focus -19: 7.3 / 131 / 286; Rc -15, 4 mm, offset 1.5, focus +19: 4.5 / 606 / 154; Rc 15, 4 mm, offset -1.5, focus -19: 14.8 / 598 / 128 |
+| 10° | 1.1 W (Rc -10, 4 mm, offset 1.5, focus +19) | 554 W (Rc -10, 4 mm, offset 1.5, focus +19) | Rc -5, 2.5 mm, offset 1, focus +19: 0.5 / 21 / 295; Rc 5, 2.5 mm, offset -1, focus -19: 0.8 / 37 / 111; Rc -10, 4 mm, offset 1.5, focus +19: 0.0 / 32 / 605; Rc 10, 4 mm, offset -1.5, focus -19: 1.7 / 104 / 345 |
+| 15° | 0.2 W (Rc 5, 4 mm, offset -1, focus -19) | 193 W (Rc 5, 4 mm, offset -1, focus -19) | Rc 5, 2.5 mm, offset -1, focus +19: 0.1 / 5 / 93; Rc -5, 2.5 mm, offset 1, focus -19: 0.2 / 10 / 36; Rc -5, 4 mm, offset 1.5, focus +19: 0.2 / 9 / 215; Rc 5, 4 mm, offset -1, focus -19: 0.5 / 33 / 107 |
+
 ### Powder-covered plates, head B (sourced head (BC104-class, D30 biconvex))
 
 Spheres of 45-150 µm dropped on the plate (polished particles), 3 random beds each; fiber end, W at 1 kW: mean (largest).
