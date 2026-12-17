@@ -1250,6 +1250,33 @@ specimens or robot-ready operation. Each rung below can start as soon as the one
    86 L/min line commissioned and its gas sheet checked over the plate, then 11 mm bars
    ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)).
 
+**Pass marks for each step (#489, [`commissioning/`](commissioning/README.md)).** The every-step video's chapter 6
+showed 18 commissioning steps with no mark or method. Each now has its procedure, its pass mark, what a failure means,
+and its basis (source, model or estimate). `ftctl`'s `commission.py` scores them, with the thresholds in
+`commission.Marks`. In short:
+
+- **S1:** the guide-laser field within ±2 % in scale and ±0.5 mm of its fit; the lens axis within 2 mm of (0, −30).
+- **S2:**
+  - every protective-earth bond ≤ 0.1 Ω;
+  - each 75 °C thermostat opens the chain before 80 °C;
+  - the calorimeter's zero steady within ±0.03 K, and 100 % delivers ≥ 360 W;
+  - the power ladder: 10–100 % in 10 % steps, then 75, 50 and 25 %, each held ≥ max(120 s, 5τ + 60 s);
+  - the gate's 10–90 % ≤ 20 µs and the analog input's ≤ 100 µs;
+  - the burned grid within ±50 µm after correction;
+  - drift over 0.5 mm fails a build.
+- **FT-0:**
+  - the trace O₂ cell's t90 ≤ 30 s at 0.5–1.0 L/min;
+  - the Ø40's cross-flow at 1.75–3.25 m/s 3 mm up, with a 10 min blow test;
+  - thermocouples within ASTM E230 at 0 °C and at the local 95.3 °C boil;
+  - the cutout proven at a lowered 100 °C setpoint;
+  - a cover slide retired at 2 % loss.
+- **Rungs 1–4:**
+  - one absorptivity fits rung 1's widths (RMS log error ≤ 0.25);
+  - six single-layer pads pick the coupons' hatch;
+  - coupons ≥ 98.5 % dense by Archimedes and ≤ 1.5 % porous in section.
+- **A 0.1 mg balance** with a density kit serves both the dose calibration and the coupons. Borrow one first. Its rows
+  are in [`commissioning/bom-rows.csv`](commissioning/bom-rows.csv) for PR 473's BOM.
+
 ## 4. What carries over to PR 266's machine
 
 | FT-1 part | In PR 266's machine |
