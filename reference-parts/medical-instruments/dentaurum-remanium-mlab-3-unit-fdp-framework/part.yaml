@@ -1,0 +1,236 @@
+slug: dentaurum-remanium-mlab-3-unit-fdp-framework
+part: SLM CoCrW three-unit posterior bridge framework, maxillary first premolar to first molar (Dentaurum remanium
+  star, Concept Laser Mlab; in-vitro fit study)
+catalog_id: dentaurum-remanium-mlab-3-unit-fdp-framework
+generated_utc: '2026-12-17T22:01:20Z'
+fidelity:
+  grade: B
+  reason: 'the framework design is stated in S1''s Methods: 0.5 mm copings, a 70 um cement space sparing the 0.5
+    mm marginal band, 7 mm2 connectors, and chamfer preparations of the first premolar and first molar with 1-1.5
+    mm axial and 1.5-2 mm occlusal reduction and about 6 deg convergence. The tooth sizes are not in S1: the dies
+    are those reductions applied to mean crown sizes from a standard dental-anatomy table (S2), so the overall size
+    is good to about +-1 mm. Estimated: the connector''s height-to-width ratio and height, the pontic core''s cut-back
+    and form, the 1 mm cusp relief and the rounding of the dies. S1 built this group from the same design as its
+    DMLS group.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: SLM (LPBF)
+material: CoCrW
+sources:
+  S1:
+    title: Comparison of the overall fit of three-unit posterior fixed dental prostheses fabricated with laser sintering
+      and conventional casting methods (Clin Oral Investig 29(3):153)
+    org: Pekkan G, Degirmenci K, Tuna SH, Hekimoglu C, Saridag S
+    date: '2025-02-24'
+    url: https://doi.org/10.1007/s00784-025-06221-8
+    license: CC BY 4.0 (cited only; no figure reproduced)
+    used_for: 'Methods: maxillary master model (PA12, EOS Formiga P 110) with the right first premolar and first
+      molar prepared (1.5-2 mm occlusal, 1-1.5 mm axial reduction, chamfer, about 6 deg convergence); copings 0.5
+      mm; 70 um cement space on the whole inner surface except the 0.5 mm marginal band; connectors 7 mm2; the SLM
+      group followed ''the same design procedure as in the DMLS group'' and was built on a ConceptLaser Mlab. Fig.
+      1 master model, Fig. 2 the frameworks of all five groups'
+  S2:
+    title: Wheeler's Dental Anatomy, Physiology and Occlusion, 10th ed., tooth-measurement tables (mean crown sizes
+      of the permanent maxillary teeth)
+    org: Nelson SJ (Elsevier)
+    date: '2015'
+    url: https://shop.elsevier.com/books/wheelers-dental-anatomy-physiology-and-occlusion/nelson/978-0-323-26323-2
+    license: copyrighted, cited only
+    used_for: mean crown mesiodistal and buccolingual widths and cervico-occlusal heights of the maxillary first
+      and second premolar and first molar (also in _lib/dental.py MAX_TEETH)
+  S3:
+    title: 'GUDID device record: remanium (Dentaurum)'
+    org: US NLM AccessGUDID
+    date: ''
+    url: https://accessgudid.nlm.nih.gov/devices/J011102403890
+    license: US-gov public domain
+    used_for: the remanium alloy line is a listed US dental device (search snippet); remanium star is Dentaurum's
+      Co-Cr-W crown and bridge alloy (S1)
+dimensions:
+  pm1_md:
+    value: 7.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  pm1_bl:
+    value: 9.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  pm1_h:
+    value: 8.5
+    unit: mm
+    source: 'S2 table (mean): maxillary first premolar crown height (cervical line to buccal cusp)'
+    uncertainty: +-0.7 mm
+  pm2_md:
+    value: 7.0
+    unit: mm
+    source: 'S2 table (mean): maxillary second premolar (the pontic) crown, mesiodistal'
+    uncertainty: +-0.7 mm
+  pm2_bl:
+    value: 9.0
+    unit: mm
+    source: 'S2 table (mean): maxillary second premolar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  pm2_h:
+    value: 8.5
+    unit: mm
+    source: 'S2 table (mean): maxillary second premolar crown height'
+    uncertainty: +-0.7 mm
+  m1_md:
+    value: 10.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first molar crown, mesiodistal'
+    uncertainty: +-0.5 mm
+  m1_bl:
+    value: 11.0
+    unit: mm
+    source: 'S2 table (mean): maxillary first molar crown, buccolingual'
+    uncertainty: +-0.5 mm
+  m1_h:
+    value: 7.5
+    unit: mm
+    source: 'S2 table (mean): maxillary first molar crown height'
+    uncertainty: +-0.7 mm
+  axial_red:
+    value: 1.25
+    unit: mm
+    source: S1 Methods (stated range 1-1.5 mm axial reduction; midpoint)
+    uncertainty: +-0.25 mm
+  occlusal_red:
+    value: 1.75
+    unit: mm
+    source: S1 Methods (stated range 1.5-2 mm occlusal reduction; midpoint)
+    uncertainty: +-0.25 mm
+  convergence_total_deg:
+    value: 6.0
+    unit: deg
+    source: 'S1 Methods (stated): approximately 6 deg convergence'
+    uncertainty: +-2 deg
+  cusp_relief:
+    value: 1.0
+    unit: mm
+    source: 'est.: the die is drawn flat-topped; its top sits 1 mm below the reduced cusp tips, half a premolar
+      or molar cusp height, so it stands for an occlusal surface that follows the cusps (S1 Fig. 1 shows the premolar
+      die taller than the molar die)'
+    uncertainty: +-0.5 mm
+  die_top_round:
+    value: 1.0
+    unit: mm
+    source: 'est.: rounded occlusal line angles of the prepared dies (not stated)'
+    uncertainty: +-0.5 mm
+  wall:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): copings 0.5 mm thick'
+    uncertainty: +-0.02 mm
+  cement_gap:
+    value: 0.07
+    unit: mm
+    source: 'S1 Methods (stated): 70 um cement space on the inner surface'
+    uncertainty: +-0.01 mm
+  gap_starts_above:
+    value: 0.5
+    unit: mm
+    source: 'S1 Methods (stated): the cement space spares the 0.5 mm marginal band'
+    uncertainty: +-0.1 mm
+  connector_area:
+    value: 7.0
+    unit: mm2
+    source: 'S1 Methods (stated): connector areas set to 7 mm2'
+    uncertainty: exact
+  connector_h_over_w:
+    value: 1.2
+    unit: ratio
+    source: 'est.: posterior connectors are drawn a little taller (occluso-gingival) than wide (buccolingual); S1
+      states only the area'
+    uncertainty: +-0.3
+  connector_z:
+    value: 3.2
+    unit: mm
+    source: 'est.: connector center 3.2 mm above the margin plane, in the middle third of the abutments, clear of
+      the gingival embrasure'
+    uncertainty: +-0.8 mm
+  pontic_cutback:
+    value: 1.5
+    unit: mm
+    source: 'est.: the pontic is a reduced core that leaves about 1.5 mm for veneering porcelain on each side and
+      on top (S1 Fig. 2 shows a pontic smaller than both copings)'
+    uncertainty: +-0.5 mm
+  pontic_md:
+    value: 5.6
+    unit: mm
+    source: 'est.: pontic core length between the copings (S2''s 7 mm tooth width less the contact areas taken by
+      the connectors)'
+    uncertainty: +-0.7 mm
+  pontic_lift:
+    value: 0.5
+    unit: mm
+    source: 'est.: the pontic core''s lowest point 0.5 mm above the abutment margin plane, leaving room for ridge-lap
+      porcelain'
+    uncertainty: +-0.5 mm
+plausible_features:
+- the dies drawn as flat-topped elliptical frustums (real preparations follow the cusps)
+- the pontic core drawn as a smooth ovoid with a small flat occlusal table (no cusps)
+- elliptical connectors 1.2 times taller than wide, centered 3.2 mm above the margin plane
+- the three units on a straight line (the posterior arch curves slightly) with the margins in one plane
+- a flat 0.57 mm margin ring on the finish-line plane rather than a metal edge following the chamfer
+pins_down:
+- copings 0.5 mm thick over a 70 um cement space that starts 0.5 mm above the margin (S1)
+- '7 mm2 connectors between two abutment copings and a pontic: a premolar-pontic-molar framework (S1)'
+- 'the preparations: chamfer, about 6 deg convergence, 1-1.5 mm axial and 1.5-2 mm occlusal reduction (S1)'
+- 'the build: Concept Laser Mlab with Dentaurum remanium star (S1)'
+still_guessed:
+- the actual die sizes of S1's PA12 master model (the paper gives none), so the overall length (about 22.6 mm) is
+  good to +-1.5 mm
+- the connector's shape, height and position (only the 7 mm2 area is stated)
+- the Mlab's layer thickness and parameters (S1 gives none for this group)
+- the pontic core's size and form
+- the build orientation and supports (not stated)
+model:
+  bbox_mm:
+  - 22.64
+  - 9.659
+  - 6.377
+  volume_mm3: 293.4
+  valid_solid: true
+  mass_g_in_original_material: 2.5
+  mass_g_in_AlSi10Mg: 0.8
+  stl_triangles: 47380
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.7249
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 22.64
+      - 9.66
+      height_mm: 6.38
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5812
+      up_axis: z
+      footprint_dia_mm: 22.64
+      height_mm: 6.38
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9187
+      up_axis: z
+      footprint_dia_mm: 22.64
+      height_mm: 6.38
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: dentaurum-remanium-mlab-3-unit-fdp-framework.step
+  stl: dentaurum-remanium-mlab-3-unit-fdp-framework.stl
+  render: render.png
+section_suggestion: 'the whole framework at full size: about 22.6 x 9.6 x 6.3 mm, on the D25 sleeve, D40 or T3 plate'

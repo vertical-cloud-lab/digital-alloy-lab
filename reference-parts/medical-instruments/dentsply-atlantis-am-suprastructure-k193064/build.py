@@ -162,7 +162,7 @@ part = Part(
     section_suggestion="one anterior cylinder with 10 mm of bar either side (about 22 x 6 x 6 mm), or the whole "
                        "framework at full size on the T3 plate",
     print_note="""
-At about 51 x 33 x 7 mm the whole framework fits FT-1's T3 plate at full size, lying on its platform face (the bar's
+At about 49 x 32 x 6 mm the whole framework fits FT-1's T3 plate at full size, lying on its platform face (the bar's
 flat underside and the cylinder bases down), well within 11 mm of height. It is too wide for the D40 plate at full
 size. Printed flat, the screw-head seats are the only downward overhangs (flat ledges inside the channels); dental
 labs tilt full-arch frameworks and support them under the cylinders. The thinnest wall is the cylinder around the

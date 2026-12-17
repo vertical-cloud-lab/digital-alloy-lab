@@ -2,15 +2,15 @@ slug: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant
 part: Laser-melted CoCr hybrid hyrax on two palatal mini-implants and the first molars (Graf, Vasudavan and Wilmes
   2018; Remanium Star, Concept Laser)
 catalog_id: graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant
-generated_utc: '2026-12-17T21:59:47Z'
+generated_utc: '2026-12-17T22:00:40Z'
 fidelity:
-  grade: C
-  reason: 'the elements'' own sizes are stated in S1: 1.2 mm wires, a 0.7 mm circumferential molar ring with a 0.05
-    mm bonding space, 2 x 9 mm mini-implants, a 12 mm screw, and a 6 x 3 x 2 cm envelope per appliance. The layout
-    is not: ring positions come from mean tooth sizes on an arch scaled to the stated 60 mm width, and the implant
-    positions, screw position and body, ring height, neck-ring size (from another printed appliance, S2) and the
-    arms'' paths are estimated. Between B and D; graded C because the overall size is fixed by the stated envelope
-    rather than by a figure.'
+  grade: D
+  reason: 'the elements'' sizes are stated in S1 (1.2 mm wires, a 0.7 mm circumferential molar ring 0.05 mm off
+    the tooth, 2 x 9 mm mini-implants, a 12 mm screw) and so is the 6 x 3 x 2 cm envelope per appliance, but not
+    the layout: the ring positions come from mean tooth sizes on an arch scaled to the stated 60 mm width, and the
+    implant and screw positions, the screw body, the ring height, the neck-ring size (taken from another printed
+    appliance, S2) and the arms'' paths are estimated. Most numbers are estimates, so D, with stated cross-sections.
+    Fig. 3B (a low-resolution close-up) was viewed but has no scale.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (laser melting)
@@ -175,7 +175,9 @@ still_guessed:
 - the patient's arch (mean tooth sizes on a 54 x 38 mm arch) and the palatal vault height
 - where exactly the mini-implants sit and how far the neck rings stand above the mucosa
 - the screw body's size and height above the occlusal plane
-- whether the envelope's 2 cm height includes the support sticks; the model is about 17 mm tall
+- whether the envelope's 2 cm height includes the support sticks; the model is 13.3 mm tall
+- 'the real ring and arm outlines: S1 fig. 3B shows them following the tooth and palate contours with irregular,
+  organic edges, where the model uses plain ellipses and straight wires'
 model:
   bbox_mm:
   - 61.183

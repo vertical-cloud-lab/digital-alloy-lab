@@ -2,7 +2,7 @@
 
 A tooth- and bone-borne rapid palatal expander: turning the welded-in screw pushes the two halves apart, one half anchored on a paramedian palatal mini-implant and a first molar each side, so the force goes to the bone as well as the teeth. S1 printed the whole frame (rings, arms, implant connections) in one laser-melting job from an intraoral scan with scan bodies on the implants, with no impression or model.
 
-Catalog row `graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant` in [`../catalog.md`](../catalog.md). Process LPBF (laser melting), material CoCr. **Fidelity C**: the elements' own sizes are stated in S1: 1.2 mm wires, a 0.7 mm circumferential molar ring with a 0.05 mm bonding space, 2 x 9 mm mini-implants, a 12 mm screw, and a 6 x 3 x 2 cm envelope per appliance. The layout is not: ring positions come from mean tooth sizes on an arch scaled to the stated 60 mm width, and the implant positions, screw position and body, ring height, neck-ring size (from another printed appliance, S2) and the arms' paths are estimated. Between B and D; graded C because the overall size is fixed by the stated envelope rather than by a figure.
+Catalog row `graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant` in [`../catalog.md`](../catalog.md). Process LPBF (laser melting), material CoCr. **Fidelity D**: the elements' sizes are stated in S1 (1.2 mm wires, a 0.7 mm circumferential molar ring 0.05 mm off the tooth, 2 x 9 mm mini-implants, a 12 mm screw) and so is the 6 x 3 x 2 cm envelope per appliance, but not the layout: the ring positions come from mean tooth sizes on an arch scaled to the stated 60 mm width, and the implant and screw positions, the screw body, the ring height, the neck-ring size (taken from another printed appliance, S2) and the arms' paths are estimated. Most numbers are estimates, so D, with stated cross-sections. Fig. 3B (a low-resolution close-up) was viewed but has no scale.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.step`](graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.step), [`graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.stl`](graf-vasudavan-wilmes-cocr-hybrid-hyrax-mini-implant.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -68,7 +68,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 - the patient's arch (mean tooth sizes on a 54 x 38 mm arch) and the palatal vault height
 - where exactly the mini-implants sit and how far the neck rings stand above the mucosa
 - the screw body's size and height above the occlusal plane
-- whether the envelope's 2 cm height includes the support sticks; the model is about 17 mm tall
+- whether the envelope's 2 cm height includes the support sticks; the model is 13.3 mm tall
+- the real ring and arm outlines: S1 fig. 3B shows them following the tooth and palate contours with irregular, organic edges, where the model uses plain ellipses and straight wires
 - **Plausible, not from evidence:** the screw body as a plain 11 x 8 x 3.6 mm block (a bought Forestadent part, welded in; drawn only to join the halves and show its size)
 - **Plausible, not from evidence:** the paths of the four 1.2 mm arms (screw to rings, screw to implant necks)
 - **Plausible, not from evidence:** the implant-neck rings as plain 2.2/3.6 mm rings, 1.8 mm tall
@@ -86,9 +87,9 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-The whole frame is about 60 x 30 mm in plan and 17 mm tall, so it does not fit FT-1 at full size (the T3 plate is
+The whole frame is about 61 x 31 mm in plan and 13 mm tall, so it does not fit FT-1 at full size (the T3 plate is
 only 11 mm tall and the D40 plate 36 mm across). Print one side's molar ring with its two palatal extension arms and
 the start of the back arm at full size (about 14 x 18 x 5 mm, ring axis vertical) on the D40 plate, or the frame at
-about 0.6 scale on T3 for a shape check. The 0.7 mm ring wall and 1.2 mm wires are well above FT-1's limits; the
-wires are long thin overhangs and need supports as S1's support sticks show. CoCr is the real alloy; 316L or 17-4PH
+about 0.8 scale on T3 (lying flat, 11 mm tall) for a shape check. The 0.7 mm ring wall and 1.2 mm wires are well above FT-1's limits; the
+wires are long thin overhangs and need supports: S1 fig. 3A shows four frames on one plate in a forest of support sticks. CoCr is the real alloy; 316L or 17-4PH
 are FT-1's stand-ins.

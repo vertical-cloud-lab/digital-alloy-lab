@@ -28,7 +28,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 2. Each coping is the die grown by S1's 70 um cement space (none in the 0.5 mm band at the margin) inside and by
    S1's 0.5 mm wall outside.
 3. The teeth sit side by side along a straight line by their S2 widths (centers at 0, 7.0 and 15.5 mm). The pontic
-   is a reduced second premolar (dental.pontic, about 6 x 6.5 x 5.5 mm, ovate underside) and the connectors are
+   is a reduced second premolar (an ovoid core 5.6 x 6.0 x 5.0 mm, the S2 tooth less a 1.5 mm porcelain cut-back,
+   with a rounded underside 0.5 mm above the margin plane) and the connectors are
    elliptical rods of S1's 7 mm2 (2.7 mm wide, 3.3 mm tall) at 3.2 mm above the margin plane.
 4. The copings, connectors and pontic are united and the two dies (with their cement space) cut out.
 
@@ -41,6 +42,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `pm1_h` | 8.5 mm | S2 table (mean): maxillary first premolar crown height (cervical line to buccal cusp) | +-0.7 mm |
 | `pm2_md` | 7 mm | S2 table (mean): maxillary second premolar (the pontic) crown, mesiodistal | +-0.7 mm |
 | `pm2_bl` | 9 mm | S2 table (mean): maxillary second premolar crown, buccolingual | +-0.5 mm |
+| `pm2_h` | 8.5 mm | S2 table (mean): maxillary second premolar crown height | +-0.7 mm |
 | `m1_md` | 10 mm | S2 table (mean): maxillary first molar crown, mesiodistal | +-0.5 mm |
 | `m1_bl` | 11 mm | S2 table (mean): maxillary first molar crown, buccolingual | +-0.5 mm |
 | `m1_h` | 7.5 mm | S2 table (mean): maxillary first molar crown height | +-0.7 mm |
@@ -56,7 +58,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `connector_h_over_w` | 1.2 ratio | est.: posterior connectors are drawn a little taller (occluso-gingival) than wide (buccolingual); S1 states only the area | +-0.3 |
 | `connector_z` | 3.2 mm | est.: connector center 3.2 mm above the margin plane, in the middle third of the abutments, clear of the gingival embrasure | +-0.8 mm |
 | `pontic_cutback` | 1.5 mm | est.: the pontic is a reduced core that leaves about 1.5 mm for veneering porcelain on each side and on top (S1 Fig. 2 shows a pontic smaller than both copings) | +-0.5 mm |
-| `pontic_md` | 5.6 mm | est.: pontic core length between the copings (S2 7 mm tooth width less the contact areas taken by the connectors); its height of contour is 8 % wider (dental.pontic) | +-0.7 mm |
+| `pontic_md` | 5.6 mm | est.: pontic core length between the copings (S2's 7 mm tooth width less the contact areas taken by the connectors) | +-0.7 mm |
 | `pontic_lift` | 0.5 mm | est.: the pontic core's lowest point 0.5 mm above the abutment margin plane, leaving room for ridge-lap porcelain | +-0.5 mm |
 
 ## What the evidence pins down
@@ -73,14 +75,14 @@ No third-party image that is not public domain or openly licensed is committed; 
 - the pontic core's size and form
 - the build orientation and supports (not stated)
 - **Plausible, not from evidence:** the dies drawn as flat-topped elliptical frustums (real preparations follow the cusps)
-- **Plausible, not from evidence:** the pontic core's reduced anatomic form with an ovate underside
+- **Plausible, not from evidence:** the pontic core drawn as a smooth ovoid with a small flat occlusal table (no cusps)
 - **Plausible, not from evidence:** elliptical connectors 1.2 times taller than wide, centered 3.2 mm above the margin plane
 - **Plausible, not from evidence:** the three units on a straight line (the posterior arch curves slightly) with the margins in one plane
 - **Plausible, not from evidence:** a flat 0.57 mm margin ring on the finish-line plane rather than a metal edge following the chamfer
 
 ## Model and FT-1
 
-- Bounding box 22.6 × 9.7 × 6.4 mm, volume 0.3 cm³ (2.3 g in CoCr by handbook density; 0.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 22.6 × 9.7 × 6.4 mm, volume 0.3 cm³ (2.4 g in CoCr by handbook density; 0.8 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 1.72 (up axis z, height 6.38 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 1.58 (up axis z, height 6.38 mm)

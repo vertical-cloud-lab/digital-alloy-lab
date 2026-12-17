@@ -2,7 +2,7 @@ slug: eos-sp2-dmls-3-unit-fdp-framework
 part: DMLS CoCr three-unit posterior bridge framework, maxillary first premolar to first molar (EOS CobaltChrome
   SP2, EOS M 270; in-vitro fit study)
 catalog_id: eos-sp2-dmls-3-unit-fdp-framework
-generated_utc: '2026-12-17T21:59:31Z'
+generated_utc: '2026-12-17T22:00:17Z'
 fidelity:
   grade: B
   reason: 'the framework design is stated in S1''s Methods: 0.5 mm copings, a 70 um cement space sparing the 0.5
@@ -69,6 +69,11 @@ dimensions:
     unit: mm
     source: 'S2 table (mean): maxillary second premolar crown, buccolingual'
     uncertainty: +-0.5 mm
+  pm2_h:
+    value: 8.5
+    unit: mm
+    source: 'S2 table (mean): maxillary second premolar crown height'
+    uncertainty: +-0.7 mm
   m1_md:
     value: 10.0
     unit: mm
@@ -152,8 +157,8 @@ dimensions:
   pontic_md:
     value: 5.6
     unit: mm
-    source: 'est.: pontic core length between the copings (S2 7 mm tooth width less the contact areas taken by the
-      connectors); its height of contour is 8 % wider (dental.pontic)'
+    source: 'est.: pontic core length between the copings (S2''s 7 mm tooth width less the contact areas taken by
+      the connectors)'
     uncertainty: +-0.7 mm
   pontic_lift:
     value: 0.5
@@ -163,7 +168,7 @@ dimensions:
     uncertainty: +-0.5 mm
 plausible_features:
 - the dies drawn as flat-topped elliptical frustums (real preparations follow the cusps)
-- the pontic core's reduced anatomic form with an ovate underside
+- the pontic core drawn as a smooth ovoid with a small flat occlusal table (no cusps)
 - elliptical connectors 1.2 times taller than wide, centered 3.2 mm above the margin plane
 - the three units on a straight line (the posterior arch curves slightly) with the margins in one plane
 - a flat 0.57 mm margin ring on the finish-line plane rather than a metal edge following the chamfer
@@ -183,11 +188,11 @@ model:
   - 22.64
   - 9.659
   - 6.377
-  volume_mm3: 281.9
+  volume_mm3: 293.4
   valid_solid: true
-  mass_g_in_original_material: 2.3
+  mass_g_in_original_material: 2.4
   mass_g_in_AlSi10Mg: 0.8
-  stl_triangles: 57584
+  stl_triangles: 47380
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -200,7 +205,7 @@ ft1:
       height_mm: 6.38
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.5813
+      scale: 1.5812
       up_axis: z
       footprint_dia_mm: 22.64
       height_mm: 6.38

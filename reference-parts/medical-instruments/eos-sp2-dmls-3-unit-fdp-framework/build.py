@@ -43,6 +43,7 @@ d = {
                  "+-0.7 mm"),
     "pm2_md": Dim(7.0, "S2 table (mean): maxillary second premolar (the pontic) crown, mesiodistal", "+-0.7 mm"),
     "pm2_bl": Dim(9.0, "S2 table (mean): maxillary second premolar crown, buccolingual", "+-0.5 mm"),
+    "pm2_h": Dim(8.5, "S2 table (mean): maxillary second premolar crown height", "+-0.7 mm"),
     "m1_md": Dim(10.0, "S2 table (mean): maxillary first molar crown, mesiodistal", "+-0.5 mm"),
     "m1_bl": Dim(11.0, "S2 table (mean): maxillary first molar crown, buccolingual", "+-0.5 mm"),
     "m1_h": Dim(7.5, "S2 table (mean): maxillary first molar crown height", "+-0.7 mm"),
@@ -66,9 +67,8 @@ d = {
     "pontic_cutback": Dim(1.5, "est.: the pontic is a reduced core that leaves about 1.5 mm for veneering porcelain "
                                "on each side and on top (S1 Fig. 2 shows a pontic smaller than both copings)",
                           "+-0.5 mm"),
-    "pontic_md": Dim(5.6, "est.: pontic core length between the copings (S2 7 mm tooth width less the contact "
-                          "areas taken by the connectors); its height of contour is 8 % wider (dental.pontic)",
-                     "+-0.7 mm"),
+    "pontic_md": Dim(5.6, "est.: pontic core length between the copings (S2's 7 mm tooth width less the contact "
+                          "areas taken by the connectors)", "+-0.7 mm"),
     "pontic_lift": Dim(0.5, "est.: the pontic core's lowest point 0.5 mm above the abutment margin plane, leaving "
                             "room for ridge-lap porcelain", "+-0.5 mm"),
 }
@@ -100,10 +100,14 @@ x16 = x15 + v("pm2_md") / 2 + v("m1_md") / 2
 out14, in14, die14 = abutment(v("pm1_md"), v("pm1_bl"), v("pm1_h"), x14)
 out16, in16, die16 = abutment(v("m1_md"), v("m1_bl"), v("m1_h"), x16)
 
-# pontic core: a reduced second premolar (S2 size less the cut-back), ovate underside
-pon_bl = v("pm2_bl") - 2 * v("pontic_cutback")
-pon_h = v("pm1_h") - 2 * v("pontic_cutback") - v("pontic_lift")
-pontic = dental.pontic(v("pontic_md"), pon_bl, pon_h, ridge_lap=v("pontic_lift"), cusps=2).translate((x15, 0, 0))
+# pontic core: a reduced second premolar (S2 size less the cut-back), an ovoid with a rounded (ovate) underside
+# and a small occlusal table, lofted through ellipses (fractions of height, length and width)
+pon_md, pon_bl = v("pontic_md"), v("pm2_bl") - 2 * v("pontic_cutback")
+pon_h = v("pm2_h") - 2 * v("pontic_cutback") - v("pontic_lift")
+z0 = v("pontic_lift")
+pontic = dental._ellipse_loft([(z0 + f * pon_h, a * pon_md, b * pon_bl) for f, a, b in
+                               ((0.0, 0.45, 0.45), (0.12, 0.82, 0.82), (0.45, 1.0, 1.0), (0.82, 0.92, 0.9),
+                                (1.0, 0.62, 0.58))]).translate((x15, 0, 0))
 
 # connectors: elliptical rods with the stated 7 mm2 section, axis to axis (the dies are cut out afterwards)
 area = v("connector_area")
@@ -133,7 +137,7 @@ part = Part(
                  "the rounding of the dies.",
     sources=S, dims=d,
     plausible=["the dies drawn as flat-topped elliptical frustums (real preparations follow the cusps)",
-               "the pontic core's reduced anatomic form with an ovate underside",
+               "the pontic core drawn as a smooth ovoid with a small flat occlusal table (no cusps)",
                "elliptical connectors 1.2 times taller than wide, centered 3.2 mm above the margin plane",
                "the three units on a straight line (the posterior arch curves slightly) with the margins in one "
                "plane",
@@ -160,7 +164,8 @@ part = Part(
 2. Each coping is the die grown by S1's 70 um cement space (none in the 0.5 mm band at the margin) inside and by
    S1's 0.5 mm wall outside.
 3. The teeth sit side by side along a straight line by their S2 widths (centers at 0, 7.0 and 15.5 mm). The pontic
-   is a reduced second premolar (dental.pontic, about 6 x 6.5 x 5.5 mm, ovate underside) and the connectors are
+   is a reduced second premolar (an ovoid core 5.6 x 6.0 x 5.0 mm, the S2 tooth less a 1.5 mm porcelain cut-back,
+   with a rounded underside 0.5 mm above the margin plane) and the connectors are
    elliptical rods of S1's 7 mm2 (2.7 mm wide, 3.3 mm tall) at 3.2 mm above the margin plane.
 4. The copings, connectors and pontic are united and the two dies (with their cement space) cut out.
 """,
