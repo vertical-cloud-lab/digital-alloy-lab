@@ -72,7 +72,8 @@ The share links themselves are not repeated here. No file was written on the Pi.
 
 *A. Cluster spectra of the four lots (colored) against DTSA-II's simulation of Al at 15 and 5 keV (gray). The
 measured continuum ends at 5.04–5.09 keV. B. The Mg, Al and Si region, scaled to the Al Kα peak, against nominal 4047
-and 6063 simulated at 5 keV.*
+and 6063 simulated at 5 keV. The simulated background is about half the measured one, so compare each peak's height
+above its own background.*
 
 **Duane-Hunt limit** (`scripts/edx_analysis.py`).
 

@@ -242,15 +242,15 @@ def fig_spectra(spectra, df):
         c = sim5[f"{alloy}_nominal"].to_numpy()
         m = (e5 > 1000) & (e5 < 2100)
         alpk = c[(e5 > 1450) & (e5 < 1530)].max()
-        ax.semilogy(e5[m] / 1000, c[m] / alpk + 0.006, color="k", lw=1.1, ls=ls,
-                    label=f"nominal {alloy}, simulated at 5 keV")
+        ax.semilogy(e5[m] / 1000, c[m] / alpk, color="k", lw=1.1, ls=ls,
+                    label=f"simulated {alloy}, 5 keV")
     for x, t in ((1.254, "Mg Kα"), (1.487, "Al Kα"), (1.740, "Si Kα")):
         ax.text(x, 1.35, t, ha="center", fontsize=7.5)
-    ax.set_ylim(4e-3, 2)
+    ax.set_ylim(2e-3, 2)
     ax.set_xlabel("photon energy (keV)")
     ax.set_ylabel("counts / Al Kα peak")
     ax.set_title("B. No lot has 4047's Si peak", fontsize=10, loc="left")
-    ax.legend(fontsize=6.8, loc="center left", bbox_to_anchor=(0.0, 0.66), frameon=False)
+    ax.legend(fontsize=6.8, loc="center left", bbox_to_anchor=(0.0, 0.70), frameon=False)
     fig.tight_layout()
     fig.savefig(FIG / "edx_spectra.png", dpi=150)
     plt.close(fig)
