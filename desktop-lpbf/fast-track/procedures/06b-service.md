@@ -43,44 +43,27 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
 1. **Two people** for any task that needs a lockout (§4): a second person in the room for the whole job
    ([P-07i](07i-attendance.md) §2.D, *estimate*; lone work is question EHS-A1).
 2. **The machine is in SAFE TO OPEN or cold:** the plate and block under 60 °C (*estimate*, `config.py`
-   `open_plate_C`), the box at air (percent-range O₂ ≥ 19.5 %, parts.csv G6). If a build stopped on a fault, vent it as
-   in [P-06a](06a-operating-sop.md) §7 first.
+   `open_plate_C`), and the box at air. FT-1's `now` set has no percent-range O₂ reading on the exhaust (G6 waits for
+   a later budget, `budget-35k/README.md`), so the budget plan opens the lid after a timed air purge, with the room O₂
+   monitor (S4) still guarding the people. (*Gap*: `ftctl`'s vent still waits for G6's 19.5 % before SAFE TO OPEN; a
+   timed vent isn't written yet, [README](README.md) §4 finding 10.) If a build stopped on a fault, vent it as in
+   [P-06a](06a-operating-sop.md) §7 first.
 3. **Depowder and clean the box** before the work ([P-07e](07e-depowder.md)), so the work isn't done in powder: the hopper
    empty or capped, the overflow and cup emptied ([P-07c](07c-cup-overflow-refill.md)), the box wiped damp. The PPE
    for open powder until that is done ([P-07a](07a-hopper-fill.md) §2).
 4. **Key off and out,** in the pocket of the person doing the work.
-5. **Lock out what the task touches** (§4), tag it with your name and the date.
+5. **Lock out what the task touches** ([P-06f](06f-lockout-tagout.md) §4 and §5), with your own lock and a tag.
 6. **Post the NOTICE sign** at the strip doors.
 7. **Write the job in the service log** ([`forms/service-log.csv`](forms/service-log.csv)): the task, the lockout
    points, who.
 
 ## 4. Lockout: what to isolate, by task
 
-The energies on FT-1 (after PR 266's list in `safety.md` §8, cut down to FT-1):
-
-| Energy | How it is isolated | Source |
-|---|---|---|
-| The laser's 208/240 V supply | its lockable disconnect, put in by Physical Facilities (beat 6.0010), locked and tagged | README §3.10; parts.csv S26 |
-| The laser's internal stored energy | wait the discharge time in IPG's manual after the disconnect opens | *gap*: from the manual |
-| The 120 V controls (PC, Pi, scanner supply, stage controllers, chiller) | unplug each; a plug lockout (S26) on each plug | parts.csv S26; whether the cord-and-plug exception covers this is question EHS-V1 |
-| The 24 V heater supply | unplugged with the controls; the CN708 limit latched | `config.py` |
-| Argon | closed at the cylinder and at the panel; the panel and box vented to the room through the exhaust | README §3.4 |
-| Chilled water | the chiller off, and its valves closed if the loop is opened | maintenance plan |
-| Heat | the plate and block under 60 °C, or the heat-resistant gloves (S24) | *estimate* |
-| The stages | their controllers unplugged with the controls | control README |
-
-| Task (examples) | Lock out | Who (training level, [P-06c](06c-training-records.md)) |
-|---|---|---|
-| Clean the window's top face, the door gasket, the rod's O-ring gland | key out only | B |
-| Change the window, the window ring, or the camera port's window | the laser's disconnect; argon closed | C |
-| Take off the beam tube, the collimator or the scan head; route the fiber | the laser's disconnect; the 120 V controls | C, and tell the LSO before (§6) |
-| Work on the chain: a tongue switch, the G9SE-201, the stray-beam thermostats, the E-stop, the key switch | the laser's disconnect; the 120 V controls | C, and the LSO told before (question LSO-V3) |
-| Heaters, thermocouples, the limit controller | the 120 V controls and the 24 V supply; cold | C |
-| The stages, the recoater, the piston, the vibrator | the 120 V controls | C |
-| The gas panel, the solenoid valves, the O₂ analyzers | argon closed at the cylinders; the panel vented | C |
-| The chiller loop | the chiller off; the laser's disconnect | C |
-| The 208/240 V circuit or its disconnect | not us: Physical Facilities (question EHS-V2) | Facilities |
-| The HEPA element | its own procedure, [P-08a](08a-hepa-change.md) | D |
+Lockout is its own procedure now, [P-06f](06f-lockout-tagout.md), written for the LSO's request of 2026-12-16 (lockout
+wherever maintenance has a shock hazard). Its §3 lists FT-1's energies (the laser's 200–240 V circuit, the cabinet's,
+the PC's, the stages' and the chiller's 120 V plugs, the argon, heat, gravity and the chilled water) with each one's
+isolation point, stored energy and check; its §4 gives the lockout points and the training level for each task; its §5
+gives the steps, including the meter test before any work inside the control cabinet.
 
 ## 5. After any service: before the next build
 

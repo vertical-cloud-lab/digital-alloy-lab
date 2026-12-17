@@ -21,7 +21,10 @@ draft says what it assumes until the answer comes.
 | [P-01](01-receiving.md) | Receiving and inspection: every box, the used laser chain, measuring on arrival, cylinders and powder | 1.0101 (0:19:53) | EHS for hazardous receipts (EHS-R1 to R3); the ordering run for the receiving address and storage plan (1.0119) |
 | [P-06a](06a-operating-sop.md) | **Operating SOP**, with the posted emergency section | 6.0011 (2:14:14), the SOP; settles 8.0008 as a daily proof test | the LSO and EHS (LSO-O1 to O5, EHS-O1 to O3); BYU's SOP template |
 | [P-06b](06b-service.md) | **Service procedure**: box open, guide laser only; lockout by task; checks after service | 6.0011, the service procedure | the LSO (LSO-V1 to V3), EHS (EHS-V1, V2); IPG's manual for the discharge time |
-| [P-06c](06c-training-records.md) | **Training and training records**: levels A to D, checklists, refreshers | 6.0011, the training records; 8.0063 | the LSO's laser course and list format (LSO-O3, LSO-T1); EHS (EHS-T1 to T3) |
+| [P-06c](06c-training-records.md) | **Training and training records**: levels A to D and L (alignment), checklists, refreshers | 6.0011, the training records; 8.0063; the LSO's e-mail (alignment training and its records) | the LSO's laser course and list format (LSO-O3, LSO-T1, LSO-L1); EHS (EHS-T1 to T3) |
+| [P-06d](06d-alignment.md) | **Alignment**: the beam path, the scan field, the focus and the power; the guide laser only with the box open; tasks A1 to A16 with their pass marks; the alignment log | the LSO's e-mail of 2026-12-16 (written alignment procedures) | the LSO (LSO-L1 to L3); IPG's manual (the guide laser); PR 508's pass marks |
+| [P-06e](06e-emission-light-signs.md) | **The emission light, the laser signs and the labels**: what lights when, the daily check, every sign and label with its wording and place | the LSO's e-mail (an emission light and signage) | the LSO (LSO-S1 to S4); EHS for the room's door (EHS-I4) |
+| [P-06f](06f-lockout-tagout.md) | **Lockout/tagout**: FT-1's energies (E1 to E12), the lockout points by task, the steps, the meter test, group and shift lockout, the yearly inspection | the LSO's e-mail (lockout where maintenance has a shock hazard); replaces P-06b §4's table | EHS (EHS-V1, V2, EHS-L1 to L4) |
 | [P-07a](07a-hopper-fill.md) | Drying, weighing out and **filling the hopper** (in the box, by default; the glovebox route and what it needs) | 7.0016 (2:42:40); 7.0011 and 7.0014 in part | EHS on PPE (EHS-P1 to P4); the hopper run for the capacity and drying setting |
 | [P-07b](07b-spill-response.md) | **Spill response**, built on PR 266's fire steps | 7.0017 (2:42:56) | EHS on spill size and waste (EHS-S1 to S3) |
 | [P-07c](07c-cup-overflow-refill.md) | **The calibration cup and the overflow**; refilling and emptying during a build | 7.0020 (2:43:44), 7.0071 (2:56:56), 7.0013's "not written" rows | `ftctl`: calibration from IDLE, and hold and resume; the CAD: the T3 cup (§4 below) |
@@ -36,7 +39,13 @@ draft says what it assumes until the answer comes.
 | [P-08c](08c-incident-plan.md) | **Incident plan**, and the written emergency plan NFPA 660 asks for at 5 lb | 8.0064 (3:13:14), with P-08b | EHS (EHS-I1 to I4), the LSO (LSO-I1) |
 
 **What gets posted** in the wall holder by the strip doors (parts.csv S11): P-06a with its emergency section, P-06b,
-the authorized-user list from P-06c, and a one-page copy of P-07b §1 and §2.
+P-06d, P-06f's energy table (§3) on one page, the authorized-user list from P-06c, and a one-page copy of P-07b §1 and
+§2 ([P-06e](06e-emission-light-signs.md) §4 #11).
+
+**The LSO's e-mail of 2026-12-16** asked for four things, and each has a draft: written alignment procedures (P-06d),
+alignment training and its records (P-06c's level L, `forms/alignment-log.csv`), an emission light and signage
+(P-06e), and lockout wherever maintenance has a shock hazard (P-06f). P-06b, the service procedure, is the written
+maintenance procedure the LSO's office also asked for (`budget-35k/README.md`, "Kept").
 
 ## 2. The forms
 
@@ -49,8 +58,9 @@ public repo** (P-06c §4).
 | [`forms/powder-log.csv`](forms/powder-log.csv) | P-01, P-07a, P-07b, P-07e, P-07f, P-07h, P-08a: every movement of powder, and the room's running total |
 | [`forms/disc-log.csv`](forms/disc-log.csv) | P-07d |
 | [`forms/attendance-log.csv`](forms/attendance-log.csv) | P-06a, P-07i |
-| [`forms/service-log.csv`](forms/service-log.csv) | P-06b, P-08a, P-08b §8 |
-| [`forms/training-record.csv`](forms/training-record.csv) | P-06c |
+| [`forms/service-log.csv`](forms/service-log.csv) | P-06b, P-06e §4 (labels), P-06f (lockouts, the yearly inspection), P-08a, P-08b §8 |
+| [`forms/training-record.csv`](forms/training-record.csv) | P-06c (levels A to D and L) |
+| [`forms/alignment-log.csv`](forms/alignment-log.csv) | P-06d: every alignment task done, with its result |
 
 The machine's own logs stay where they are: `ftctl`'s build log, and the downtime log
 (`desktop-lpbf/reliability/downtime-log.csv`).
@@ -98,6 +108,18 @@ Found while drafting; not changed here, because each belongs to another run.
 8. **The chain's proof test: daily.** `control/ftctl/commission.py` says daily, the maintenance plan monthly (beat
    8.0008). The SOP takes daily, as PR 509 (issue 493, still open) settles it.
 9. **The operator's screen and commands aren't written.** The SOP names `ftctl`'s states and prompts, not buttons.
+10. **`ftctl` needs the exhaust's percent-O₂ reading that the $35,000 plan defers** (G6, `budget-35k/README.md` cut 20:
+    "the lid opens after a timed air purge"). `ftctl` reads it (`o2_pct`) in three places: the vent waits for 19.5 %
+    before SAFE TO OPEN (`supervisor.py`), a lost signal faults (O2_HIGH), and the trace cell (G5) is opened to the
+    exhaust only once the percent sensor reads under 1.5 %, so the cell never sees air. Without G6, `ftctl` needs a
+    timed vent and another way to keep the trace cell out of air. For the supervisor thread (issue 490, PR 510) and the
+    budget thread (issue 544). P-06b §3 marks it as a gap.
+11. **The stack light's green tier has two names:** READY in `cad/ft_electrical.py`, SAFE TO OPEN in
+    `control/io-list.csv` and `ftctl` (BEACON at SAFE_TO_OPEN). [P-06e](06e-emission-light-signs.md) uses SAFE TO
+    OPEN. For the CAD and wiring thread.
+12. **`ftctl` doesn't check the emission indicator's own signal.** `arm()` waits for the laser's status bit after EMON,
+    not for LASER_EMISSION, the opto input on the output that lights the red lamp; waiting for both would catch a
+    broken indicator wire before the first layer ([P-06e](06e-emission-light-signs.md) §7). For the supervisor thread.
 
 ## 5. What these drafts don't settle
 

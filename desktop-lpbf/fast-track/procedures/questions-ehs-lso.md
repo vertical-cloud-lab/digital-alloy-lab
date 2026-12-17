@@ -7,6 +7,11 @@
 **The four the request named** are EHS-P1 (respirator), EHS-P2 (flame-resistant coat), EHS-P3 (grounding the person) and
 EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 
+**The LSO's e-mail of 2026-12-16** asked for written alignment procedures, alignment training and its records, an
+emission light and signage, and lockout wherever maintenance has a shock hazard. The drafts that answer it are
+[P-06d](06d-alignment.md), [P-06c](06c-training-records.md)'s level L, [P-06e](06e-emission-light-signs.md) and
+[P-06f](06f-lockout-tagout.md); what they leave for the LSO and EHS is LSO-L1 to L3, LSO-S1 to S4 and EHS-L1 to L4.
+
 ## For EHS (BYU Risk Management and Safety)
 
 ### Powder handling and PPE
@@ -50,8 +55,12 @@ EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 | EHS-A1 | **Lone work:** may one trained person run FT-1 alone in CB 154 (outside powder handling)? | [P-07i](07i-attendance.md) §2.D, P-06b §3 | someone knows the operator is there | – |
 | EHS-A2 | **Detection:** does CB 154 have a smoke or heat detector that covers the machine, and does it reach someone after hours? | P-07i §2.C | not known; no overnight builds | – |
 | EHS-A3 | **Overnight:** under what conditions, if any, would EHS accept an unattended or overnight build? | P-07i §2.C | not allowed until EHS and the LSO agree in writing | – |
-| EHS-V1 | **Lockout:** is unplugging and locking the plug enough under the cord-and-plug exception for FT-1's 120 V equipment? Does each person need their own lock? Is BYU's lockout training needed for level C? | [P-06b](06b-service.md) §4, P-06c §2 | plug lockouts; one lock a person | EHS 7 |
-| EHS-V2 | **Electrical:** may the lab open FT-1's electrical enclosures at all, or only Physical Facilities' electricians? | P-06b §4 | the 208/240 V circuit is Facilities' only | – |
+| EHS-V1 | **Lockout:** is unplugging and locking the plug enough under the cord-and-plug exception for FT-1's 120 V equipment? Does each person need their own lock? Is BYU's lockout training needed for level C? And would you send BYU's lockout program and its forms, so [P-06f](06f-lockout-tagout.md) can move into them? | [P-06f](06f-lockout-tagout.md), P-06c §2 | plug lockouts; one lock a person | EHS 7 |
+| EHS-V2 | **Electrical:** may the lab open FT-1's electrical enclosures at all, or only Physical Facilities' electricians? | [P-06f](06f-lockout-tagout.md) §4 | the 208/240 V circuit is Facilities' only | – |
+| EHS-L1 | **Personal locks:** does BYU's lockout program issue each authorized person a lock, keyed differently? The kit (S26) has three keyed-alike padlocks, so one key opens all three | P-06f §6 | one person uses the kit's three at a time; anyone else locks on with their own BYU lock | EHS 7 |
+| EHS-L2 | **The meter test and energized work:** who is a qualified person for testing absence of voltage on FT-1's 120 V cabinet and 240 V laser circuit, with what meter and PPE? And whom do we call if a fault can only be found live? | P-06f §2, §5 step 7 | a qualified person, a CAT III meter, live-dead-live; no live work by the lab | – |
+| EHS-L3 | **The argon cylinder:** is a tag on the closed cylinder valve enough during gas-panel work, or do you want a valve lockout? | P-06f §3 (E8) | a tag | – |
+| EHS-L4 | **An absent person's lock:** what is BYU's procedure for removing it? | P-06f §6 | the person in charge of FT-1 asks you first | – |
 
 ### Training
 
@@ -105,6 +114,18 @@ EHS-P5 (whether the room's vacuum is listed for Class II Group E).
 | LSO-T1 | **The authorized-user list:** what format, and do you sign each addition? | P-06c §4 | name, level, next due date | LSO 7 |
 | LSO-A1 | **Attendance:** do you agree with the attendance rule, and would you ever accept an unattended or overnight build once the machine is accepted as Class 1? | P-07i | not allowed until EHS and you agree in writing | – |
 | LSO-I1 | **Laser incidents:** which clinic sees laser eye injuries, and what do you need in the report? | P-08c §5 | the nearest eye doctor, the same hour | – |
+
+### Alignment, the emission light and the signs (your e-mail of 2026-12-16)
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| LSO-L1 | **Alignment training:** is level L's checklist enough, which of BYU's laser courses does it need, and do you sign each person onto the list for alignment? Who may train others? | [P-06c](06c-training-records.md) §2, §3; [P-06d](06d-alignment.md) §3, §8 | the checklist as drafted; your standard course; you sign | LSO 7 |
+| LSO-L2 | **Being there:** do you want to be present for S2's first emission, the first focus ladder, the first burned grid and the Class 1 check, or told before? And as the second person in the room? | P-06d §2 rule 6, §3, §5 step 5 | told before each; present for the Class 1 check | LSO 1, 3 |
+| LSO-L3 | **Open alignment:** P-06d allows the guide laser alone with the box open, and nothing else. Is that the rule you want, and is the alignment log's content what you need to see? | P-06d §2, §7 | yes | LSO 2, 8 |
+| LSO-S1 | **The NOTICE sign:** is the wording on S10 right, and should it be up all the time, or only for first light, service and open alignment, as drafted? | [P-06e](06e-emission-light-signs.md) §4 #1 | posted only for those, stored in the holder otherwise | LSO 5 |
+| LSO-S2 | **The emission light:** is the stack light's red tier with the EMISSION ON lamp the emission light you asked for? Will you check at S2 that both can be seen through LG1 and from the strip doors? | P-06e §2 | yes; checked at S2 with you | LSO 5 |
+| LSO-S3 | **Labels:** which parts of the enclosure need the "when open" and the "when open and interlock defeated" labels, and do you want a Class 1 label with the embedded laser's data on the machine? Do you supply the labels? | P-06e §4 #2 to #5 | the list in P-06e §4; S25's labels | LSO 5 |
+| LSO-S4 | **A lit sign at the entry:** do you want one that lights while the laser can emit (S7 and S8, about $500)? It isn't in the `now` set: under the $35,000 cap it would need a matching cut | P-06e §5 | no | LSO 5 |
 
 ## Not for EHS or the LSO (other threads)
 

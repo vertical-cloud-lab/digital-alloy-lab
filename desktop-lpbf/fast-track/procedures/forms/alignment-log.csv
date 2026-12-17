@@ -1,0 +1,2 @@
+date,task_id,stage,why,laser,power_W,box,target,eyewear_worn,notice_sign_posted,aligned_by,second_person,lso_present_or_told,result,pass,deviations,service_job_id,notes
+2026-12-17,(example) A9,S2,commissioning,main,50,closed,MK-18b at the powder plane,yes (LG1),yes,(initials),(initials),told,"narrowest line at plate height +0.2 mm; no STA bit 3",pass,none,,"P-06d 4 and 5. Example row: delete when the first real row is added. Filled logs stay with the lab (P-06c 4)"
