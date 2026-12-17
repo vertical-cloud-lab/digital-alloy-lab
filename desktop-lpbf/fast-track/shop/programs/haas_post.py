@@ -48,6 +48,24 @@ MACHINES = {
     "VF-4": dict(rpm=8100, travel=(1270.0, 508.0, 635.0)),
 }
 SAFE_START = "G00 G17 G21 G40 G49 G80 G90 G94"
+CORE = set(range(1, 11))     # the library's mills and spot drill keep their numbers (T1-T10)
+POCKETS = 18                 # the DM-1's 18+1 side-mount changer; the VF-4's 20-pocket carousel takes them too
+
+
+def pocket_map(tools_used):
+    """library T -> Haas tool number. The VF-4's carousel (umbrella) changer ignores the pocket tool table, so a tool
+    number is its pocket (Haas mill NGC manual), and the DM-1 holds 18: T1-T10 keep their numbers, and each program's
+    drills (library T20-T40) take 11-18 in the order it first calls them."""
+    mp, nxt = {}, 11
+    for t in tools_used:
+        if t in CORE:
+            mp[t] = t
+        elif t not in mp:
+            if nxt > POCKETS:
+                raise RuntimeError("more than %d drills in one program" % (POCKETS - 10))
+            mp[t] = nxt
+            nxt += 1
+    return mp
 LINK_FEED = 5000.0          # mm/min for an XY link below the stock's top (as cam.py's g0_links_to_g1)
 WORD = re.compile(r"([A-Z])([-+]?\d*\.?\d+)")
 
@@ -64,16 +82,17 @@ def fnum(v, nd=4):
 
 
 def onum(setup):
-    """O number from the setup's name: MK-09c_A -> O09031 (09 = MK-09, 3 = piece letter c, 1 = setup A).
-    No letter -> 0; setups A.. -> 1..; the new programs here take 6-9 in the last digit (see rotary.py and
-    brackets4.py)."""
+    """O number from the setup's name, O1PPLS: PP = the MK number, L = the piece letter (a 1 .. i 9, j 0; none 0),
+    S = the setup (A 1 ..). MK-09c_A -> O10931. The leading 1 keeps every mill post out of O09xxx, which Haas's mill
+    manual says to avoid; the ST-25Y programs are O2...., the VF-4 rotary ones O3...., the box and fixtures O4....
+    The four-bracket programs (brackets4.py) take setups 6 and 7: O10936, O10937."""
     m = re.match(r"MK-(\d\d)([a-z]?)_([A-Z])(\w*)$", setup)
     if not m:
         raise ValueError(setup)
     n, let, su, extra = m.groups()
-    li = (ord(let) - ord("a") + 1) if let else 0
+    li = ((ord(let) - ord("a") + 1) % 10) if let else 0
     si = ord(su) - ord("A") + 1
-    return "O%02d%02d%d" % (int(n), li, si) if li < 10 else "O%02d%d%d" % (int(n), li, si)
+    return "O1%02d%d%d" % (int(n), li, si)
 
 
 def clean_comment(s):
@@ -262,7 +281,9 @@ def post(setup, cam_setup=None, spec=None, z_top=None, header_extra=()):
             t = int(next(v for k, v in b["words"] if k == "T"))
             if t not in tools_used:
                 tools_used.append(t)
-    hdr += ["TOOLS:"] + [tool_line(t) for t in tools_used]
+    pm = pocket_map(tools_used)
+    hdr += ["TOOLS [HAAS NUMBER = POCKET; LIBRARY NUMBER FROM FAB/TOOLS.PY]:"] + [
+        "T%d = LIBRARY %s" % (pm[t], tool_line(t)) for t in tools_used]
     for h in hdr:
         out += wrap_comment(h)
     out.append(SAFE_START)
@@ -314,7 +335,7 @@ def post(setup, cam_setup=None, spec=None, z_top=None, header_extra=()):
             nblk += 1
             stats["tool_changes"] += 1
             out.append("N%d (%s)" % (nblk, clean_comment(tool_line(t))[:70]))
-            out.append("T%d M06" % t)
+            out.append("T%d M06" % pm[t])
             pending = dict(t=t, s=s)
             pos = [None, None, None]
             continue
@@ -381,7 +402,7 @@ def post(setup, cam_setup=None, spec=None, z_top=None, header_extra=()):
                         break
                 if z_first is None:
                     raise RuntimeError("%s: tool T%d's first move has no Z" % (setup, pending["t"]))
-            out.append("G43 H%d Z%s" % (pending["t"], fnum(z_first)))
+            out.append("G43 H%d Z%s" % (pm[pending["t"]], fnum(z_first)))
             pos[2] = z_first
             pending = None
             if motion == 0 and not cycle:
@@ -445,7 +466,7 @@ def post(setup, cam_setup=None, spec=None, z_top=None, header_extra=()):
         # anything else is unexpected in these posts
         raise RuntimeError("%s: unhandled block %r" % (setup, b["raw"]))
     out += (["M09"] if coolant else []) + ["M05", "G53 G49 Z0.", "G53 Y0.", "M30", "%"]
-    return "\n".join(out) + "\n", stats, tools_used
+    return "\n".join(out) + "\n", stats, [(t, pm[t]) for t in tools_used]
 
 
 def compare(src_text, haas_text, tol=5e-4):
@@ -559,7 +580,8 @@ def main(argv):
                 split_rapids=sum(r["split_rapids"] for r in rows), low_links=sum(r["low_links"] for r in rows),
                 tool_changes=sum(r["tool_changes"] for r in rows), max_s=max(r["max_s"] for r in rows),
                 max_f=max(r["max_f"] for r in rows), feed_moves=sum(r["feed_moves"] for r in rows),
-                tools=sorted({t for r in rows for t in r["tools"]}),
+                tools=sorted({t for r in rows for t, _ in r["tools"]}),
+                max_pocket=max(p for r in rows for _, p in r["tools"]),
                 min_src=round(sum(r["min_src"] for r in rows), 1), min_haas=round(sum(r["min_haas"] for r in rows), 1))
     if not argv:
         (OUT / "haas-post.json").write_text(json.dumps(dict(summary=summ, programs=rows), indent=1) + "\n")
@@ -586,14 +608,18 @@ def write_md(summ, rows):
          "| XY rapids below the stock's top made G01 F%d | %d |" % (LINK_FEED, summ["low_links"]),
          "| highest spindle speed | %d rpm (DM-1 10,000; VF-4 8,100) |" % summ["max_s"],
          "| highest feed | %.0f mm/min |" % summ["max_f"],
-         "| tools used | %s |" % ", ".join("T%d" % t for t in summ["tools"]),
+         "| library tools used | %s |" % ", ".join("T%d" % t for t in summ["tools"]),
+         "| highest Haas tool number (pocket) | %d (DM-1 holds 18, VF-4 20) |" % summ["max_pocket"],
          "| run time, all programs (feeds as programmed, rapids 25.4 m/min, no tool changes) | %.1f min as posted by "
          "FreeCAD, %.1f min in Haas form |" % (summ["min_src"], summ["min_haas"]), "",
-         "| Program | Setup | Tools | Cutting moves | Rapids split | Low links made G01 | Check | Run (min) |",
+         "Tools are given as Haas number = library number (`fab/tools.py`): T1-T10 keep theirs, and each program's "
+         "drills take 11-18, because the VF-4's carousel changer reads a tool number as its pocket and the DM-1 has 18 "
+         "(Haas's mill manual; the makers' pages for the changers).", "",
+         "| Program | Setup | Tools (Haas = library) | Cutting moves | Rapids split | Low links made G01 | Check | Run (min) |",
          "|---|---|---|---:|---:|---:|---|---:|"]
     for r in rows:
         L.append("| [`%s`](../%s) | %s | %s | %d | %d | %d | %s | %.2f |" % (
-            r["onum"], r["file"], r["setup"], " ".join("T%d" % t for t in r["tools"]), r["feed_moves"],
+            r["onum"], r["file"], r["setup"], " ".join("T%d=%d" % (p, t) for t, p in r["tools"]), r["feed_moves"],
             r["split_rapids"], r["low_links"], "pass" if r["ok"] and not r["rapid_problems"] else "**fail**: " + r["check"],
             r["min_haas"]))
     (OUT / "haas-post.md").write_text("\n".join(L) + "\n")
