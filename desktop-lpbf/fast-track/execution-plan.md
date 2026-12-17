@@ -324,7 +324,7 @@ Pieces of S1, S2, FT-0 and FT-1 (the Ø40 coupons) and of FT-1T3, from [`fab/out
 | MK-17b | FT-0 | 1 | Lead terminal bracket, 5052-H32 0.080 in., bent | S | 0.080 is a standard 5052 gauge |
 | MK-19 | FT-0 | 3 | Port rings (camera and two light ports) | **B** | face flatness 0.02 at Ra 0.4 inside the groove; seat flatness 0.02 |
 | MK-20a | FT-0 | 1 | Camera post foot (turned) | A | |
-| MK-20c | FT-0 | 3 | Scheimpflug wedges 1.7°, 3.4°, 2.3°, black anodize | A | three different parts, so three files; Type II black is standard |
+| MK-20c | FT-0 | 3 | Scheimpflug wedges 1.42°, 2.87°, 2.48° (±0.2°, settled in issue 486), black anodize | A | three different parts, so three files; Type II black is standard |
 | MK-08a | FT-1 | 1 | Hopper wall A, 304, 0.030-0.031 in., bent | S | 0.030 is a standard gauge; slot set by shims after riveting in-house |
 | MK-08b | FT-1 | 1 | Hopper wall B, rivet flanges | S | as MK-08a |
 | MK-08c | FT-1 | 1 | Cord clamp | A | M2 taps |

@@ -51,7 +51,7 @@ MK-18a,Guide-laser target stand,S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.67,3.
 MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",S1,2,already sheet,sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside,sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside,0,0,0,0,0.85,0.85,0.9,0.85,0.85,0.9,0.0
 MK-19,"Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",FT-0,3,"machined, simplified",CNC mill,CNC mill (simplified); blank or layers from OSH Cut,2,0,2,0,2.78,4.67,6.25,2.78,4.67,6.23,0.0
 MK-20a,Camera post foot (bonded to the door or the top plate),FT-0,1,flat,lathe,flat: OSH Cut,0,2,0,0,1.69,1.57,2.61,0.75,0.75,0.75,0.82
-MK-20c,"Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",FT-0,3,stays machined,lathe + sine vise,lathe + sine vise,0,2,0,2,3.53,3.41,5.32,3.53,3.41,5.32,0.0
+MK-20c,"Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube)",FT-0,3,stays machined,lathe + sine vise,lathe + sine vise,0,2,0,2,3.53,3.41,5.32,3.53,3.41,5.32,0.0
 MK-21c,Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates),FT-1V,2,not in this study,tilted setup on the mill,tilted setup on the mill,0,0,0,0,3.38,3.38,4.55,3.38,3.38,4.55,0.0
 MK-22a,Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face,S1,1,flat,CNC mill,flat: OSH Cut,2,0,0,0,1.73,3.69,5.23,0.75,0.75,0.75,2.94
 MK-22b,"Collimator clamp block, hung under the front cross-beam",S1,1,stays machined,CNC mill + saw slit,CNC mill + saw slit (simplest version),4,0,1,0,2.7,6.61,9.76,1.93,2.79,3.85,3.82

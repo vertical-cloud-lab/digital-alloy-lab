@@ -2575,6 +2575,19 @@ def mk20_parts():
                    "FT-1T3: three wedges: %.2f deg (8 mm lens on the T3 plate, FT-1), %.2f deg (16 mm lens in the box: "
                    "FT-0 and the Ø40 and Ø25 swaps) and %.2f deg (cube, 25 mm). One batch in FT-0: the lathe work is "
                    "shared, so the T3 wedge is made with the others" % (ct, cb, cc)]
+    # issue 486 (settled): these three angles are the ones to make, printed or turned. printed/ and flat/ had kept
+    # 1.67, 3.39 and 2.34 from before the 7f43d8c9 merge (PR 364's integration) moved the cameras. The tolerance: an
+    # angle off by d tips the sensor's edge (3.1 mm off axis on a 1.55 um-pixel, IMX477-class sensor) 3.1 tan(d) out of
+    # the plane of focus: 11 um at 0.2 deg, inside the +-12 um depth of focus at f/4 with a one-pixel blur (estimate).
+    # The lens's real entrance pupil (camera_geometry's pupil_s, 33-38 mm, against the 25 mm the angle assumes) moves
+    # the angles 0.05-0.17 deg, also inside it
+    wd.tol += ["wedge angle +-0.2 deg (%.2f, %.2f and %.2f): 0.2 deg puts the sensor's edge 11 um out of focus, inside "
+               "the +-12 um depth of focus (estimate)" % (ct, cb, cc)]
+    wd.notes += ["the solid drawn is the box's wedge (%.2f deg); the T3 (%.2f) and cube (%.2f) wedges differ only in the "
+                 "face's angle: mark each wedge with its angle" % (cb, ct, cc)]
+    wd.changes += ["issue 486 (settled): make the three wedges at camera_geometry's %.2f, %.2f and %.2f deg, +-0.2; "
+                   "printed/README.md and flat/flat_a.py had kept 1.67, 3.39 and 2.34 from before the 7f43d8c9 merge "
+                   "and now quote these" % (ct, cb, cc)]
     wd.finish = "black anodise (outside service), or black-out paint"
     return [foot, wd]
 
