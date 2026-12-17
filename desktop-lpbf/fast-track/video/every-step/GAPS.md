@@ -192,8 +192,7 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:03:49 | 5.0033 | B5: the wall tie, the drop tie and the reel disc | Not known: the enclosure wall's material, so the wall anchors aren't chosen |
 | 2:03:58 | 5.0034 | The mast's modes, fixed | Not done: damping the reel or moving it to the wall (33.6 Hz, in the fans' band) |
 | 2:04:10 | 5.0035 | B6: the argon stand anchored | Open with EHS: the stand (B6), wall brackets (S22) or R4939's racks? |
-| 2:04:24 | 5.0037 | Why the laser needs water | Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1 |
-| 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0) |
+| 2:04:35 | 5.0038 | Loop or chiller: the decision | Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback |
 | 2:05:12 | 5.0041 | Step 1: Facilities' tie-in | Open with Facilities: who makes the tie-in, the work order, time and cost (question 7) |
 | 2:05:23 | 5.0042 | Step 2: the line to the skid | Open with Facilities: PEX or copper, backflow, insulation (question 8). PEX fittings not chosen |
 | 2:06:27 | 5.0048 | Loop side 2: bypass, relief, gauges | Not checked: the bypass valve's range (it must reach down to 30 psi) |
@@ -203,7 +202,6 @@ Each row is a red GAP banner in the video: a step that is not designed yet, a va
 | 2:07:25 | 5.0053 | Fill, bleed and flush | Not designed: a bleed valve at the high points, and a vent on the closed tank |
 | 2:07:59 | 5.0056 | Staying above the dew point | Not in ftctl yet: the dew-point arming check (SHT45) |
 | 2:08:22 | 5.0058 | If the building water stops | Open with Facilities: plant shutdowns, notice and winter operation (question 5) |
-| 2:08:32 | 5.0059 | If Facilities says no: the chiller | Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A) |
 | 2:08:43 | 5.0060 | The machine's circuits | Open with Facilities: which 120 V 20 A circuit feeds B (all six NEMA 5-20s are assigned) |
 | 2:08:53 | 5.0061 | Circuits A and B at the bench | Not settled: which CB 154 circuit carries B (all six 20 A circuits are assigned) |
 | 2:09:05 | 5.0062 | Bonding to ground | Not identified: the building ground point for the grounding wires |

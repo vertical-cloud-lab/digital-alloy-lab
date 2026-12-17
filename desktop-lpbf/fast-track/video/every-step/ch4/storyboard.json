@@ -4556,7 +4556,7 @@
    "id": "4.0099",
    "section": "Before power",
    "heading": "The power budget",
-   "say": "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about 560 watts typical on 120 volts. The scan head's chiller needs its own circuit too.",
+   "say": "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about 560 watts typical on 120 volts. A chiller would need its own circuit too, if Facilities refuses the building water.",
    "visual": {
     "type": "table",
     "title": "Power budget (control/power-budget.csv)",
@@ -4626,10 +4626,10 @@
      ],
      [
       "C",
-      "Recirculating chiller ~1.4 kW cool",
-      "570 W",
-      "790 W",
-      "6.7 A"
+      "Recirculating chiller TEYU CW-6000",
+      "825 W",
+      "1914 W",
+      "17.4 A"
      ],
      [
       "D",

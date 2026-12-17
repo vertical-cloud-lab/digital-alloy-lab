@@ -1275,7 +1275,8 @@ for r in pb:
     pb_tags.append("estimate")
 beat(S, "The power budget",
      "Here's the power budget. The laser has its own 208 to 240 volt circuit. The cabinet and the PC draw about "
-     "560 watts typical on 120 volts. The scan head's chiller needs its own circuit too.",
+     "560 watts typical on 120 volts. A chiller would need its own circuit too, if Facilities refuses the "
+     "building water.",
      table("Power budget (control/power-budget.csv)", ["Circuit", "Load", "Typical", "Max", "Amps"],
            pb_rows[:10], pb_tags[:10], full=True), min_s=10, src=(PB,))
 

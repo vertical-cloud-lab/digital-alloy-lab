@@ -701,21 +701,20 @@ beat(S7, "Why the laser needs water",
          L("Loop sized for", "2.5 kW at 11.5 L/min", "model")]),
      [F("Laser", "YLR-400-SM-EOS (L1), 6U", "source"),
       F("Cooling", "water: no fans or vents", "source"),
-      F("cooling.py's FT-1", "the air-cooled 300 W laser", "source")],
-     "Conflict: cooling.py sizes FT-1 for the air-cooled 300 W laser; parts.csv's FT-1 has the water-cooled L1")
+      F("cooling.py sizes", "FT-0 to FT-1V, all on L1", "model")])
 
 beat(S7, "Loop or chiller: the decision",
      (('A loop on building chilled water costs about $4,000 to $5,500 and needs no new circuit. A chiller '
-     'costs about $2,000 to $4,500 and needs one. The parts list still counts the chiller.')),
+     'costs about $2,000 to $4,500 and needs one. The parts list counts the loop; the chiller is the fallback.')),
      tbl("cooling/README.md §3.1 (with the Facilities work each needs)", ["", "Building loop", "Chiller (CW-6000DN)"],
          [["Cost", "$4,000–5,500", "$2,000–4,500"],
           ["New circuit", "none", "120 V, 20 A, dedicated"],
           ["Heat into the room", "0.3 kW", "1.9–2.5 kW"],
           ["Lead time", "days, plus Facilities' tie-in", "days, plus the circuit"],
           ["If the building water stops", "safe stop in 1.6–2.9 min", "no effect"],
-          ["In parts.csv for FT-1", "L10w, quantity 0", "L10, $1,000–2,500"]],
+          ["In parts.csv for FT-1", f"L10w, {part_cost('L10w')}", "L10, at 0 since Dec 16"]],
          ["estimate", "source", "model", "estimate", "model", "source"]),
-     gap="Open with Facilities: the loop or the chiller (parts.csv counts L10; the loop L10w is at 0)", min_s=9)
+     gap="Open with Facilities: the loop's tie-in (questions 1–7); the chiller is the fallback", min_s=9)
 
 beat(S7, "Why not the atomizer's own loop",
      (("Why not share the atomizer's loop? It runs only with the atomizer, a leak on our side would trip it,"
@@ -956,34 +955,34 @@ beat(S7, "If the building water stops",
 
 beat(S7, "If Facilities says no: the chiller",
      ((("If the loop isn't possible, a 3 kW chiller goes on the floor, on its own 20 A circuit. The power "
-     'budget still sizes that circuit for a smaller chiller, too weak here.'))),
+     "budget lists it as circuit C. A smaller chiller wouldn't keep up."))),
      lst("The fallback (cooling/README.md §3)", [
          L("TEYU CW-6000DN: cooling", "3.14 kW", "source"),
          L("Its draw at 110 V", "7.5–17.4 A", "source"),
          L("Circuit C: a dedicated 120 V circuit", "20 A", "source"),
          L("Price (eBay snippets)", "$1,700–2,333", "source"),
          L("Heat into the room", "1.9–2.5 kW", "model"),
-         L("power-budget.csv's circuit C: CW-5200 class", "6.7 A", "source"),
-         L("CW-5200 for this laser: too weak", "1.43 < 1.8 kW", "model")]),
+         L("A CW-5200 for this laser: too weak", "1.43 < 1.8 kW", "model")]),
      [F("With the circuit", "$2,000–4,500", "estimate"),
-      F("Lead time", "days, plus the circuit", "estimate")],
-     "Conflict: power-budget.csv sizes circuit C for a CW-5200 (6.7 A); cooling/ needs a CW-6000DN (17.4 A)")
+      F("Lead time", "days, plus the circuit", "estimate"),
+      F("power-budget.csv, circuit C", f"{power_total('C')['max_A_at_supply']} A", "source")])
 
 # --- power ---------------------------------------------------------------------------------------------------
 S8 = "Power"
-A_, B_, C_, D_ = (power_total(c) for c in "ABCD")
+A_, B_, C_, D_, F_ = (power_total(c) for c in "ABCDF")
 beat(S8, "The machine's circuits",
-     (("Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, and D only for "
-     "the lit sign. The loop's pump takes an ordinary outlet.")),
+     (("Circuit A is the laser's own; B is the rest of the machine; C is only for a chiller, if Facilities "
+     "refuses the loop, and D only for the lit sign. The loop's pump takes an ordinary outlet.")),
      tbl("control/power-budget.csv", ["Circuit", "Feeds", "Typical", "Max"],
          [["A: 208/240 V, 2-pole, 15 A", "the laser", f"{float(A_['typical_W']):,.0f} W", f"{A_['max_A_at_supply']} A"],
           ["B: 120 V, 20 A", "PC, head, heaters, 24 V, stages, Pi", f"{float(B_['typical_W']):,.0f} W",
            f"{B_['max_A_at_supply']} A"],
-          ["C: 120 V, 15–20 A", "a chiller, if used", f"{float(C_['typical_W']):,.0f} W",
+          ["C: 120 V, 20 A, dedicated", "the chiller, if the loop is refused", f"{float(C_['typical_W']):,.0f} W",
            f"{C_['max_A_at_supply']} A"],
           ["D: any 120 V outlet by the doors", "the lit sign, if the LSO wants it", f"{float(D_['typical_W']):,.0f} W",
            f"{D_['max_A_at_supply']} A"],
-          ["An outlet, not B", "the loop's pump (W3)", "250–400 W", "5.0 A"]],
+          ["F: an outlet, not B", "the loop's pump (W3)", f"{float(F_['typical_W']):,.0f} W",
+           f"{F_['max_A_at_supply']} A"]],
          ["estimate", "estimate", "estimate", "source", "source"]),
      [F("Circuit A", "dedicated, lockable disconnect", "source"),
       F("Circuit B, in CB 154", "which circuit: not settled", "gap"),
