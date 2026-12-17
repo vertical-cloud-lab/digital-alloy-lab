@@ -11,7 +11,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 
 **Budget (2026-12-17, issue 544): $35,000 of hardware now, labor excluded.** The first working FT-1, with the Ø40 bed
 for first coupons and the T3 bed for three sub-size E8 bars after them, buys about $34,500 of hardware with tax and
-shipping where known ($34,968, $32 under, with the chiller's hookup and F1 booked by issue 494's run;
+shipping where known ($34,979, $21 under, with the chiller's hookup and F1 booked by issue 494's run;
 [`budget-35k/t3.md`](budget-35k/t3.md)). That needs the T3 block from
 Xometry with its bore, and the Nilfisk vacuum and EHS's OK on a second cylinder to pass. About $24,500 more waits for a
 later budget: the monitoring, the chilled-water loop, the Zaber upgrades and the safety items EHS hasn't asked for.
