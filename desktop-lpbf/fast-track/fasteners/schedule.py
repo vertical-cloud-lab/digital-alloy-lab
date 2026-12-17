@@ -792,12 +792,14 @@ J("NOZ-TUBE", "Slot nozzle (MK-11a)", "the 1/4 in. feed tube's socket", "-", "-"
 J("MK11B", "Exhaust collector (MK-11b)", "the collector to the well block", "M3 x 16 socket head, 18-8", "-",
   "MK-03's M3 taps (E)", 2, "AL-M3-SH-HOT", "2.5 mm hex key", bom="B0293", stage="FT-0",
   new=[N("FT-0-058", 2, "Exhaust collector (MK-11b) to the block: 2 x M3 x 16")])
-J("DOG40", "Ø40 cassette (MK-04)", "the heater plate on the piston rod", "M3 x 12 dog-point set screw, 18-8 "
-  "(PR 473 lists x 8: too short)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1, "SS-M3-DOG",
-  "1.5 mm hex key", bom="B0189", holes=[3, 5], stage="FT-0",
+J("DOG40", "Ø40 cassette (MK-04)", "the heater plate on the piston rod", "M3 x 12 dog-point set screw, 18-8, its "
+  "top 2.5 mm below the OD (once MK-04 D is tapped to the socket)", "-", "MK-04's M3 tap (D) into MK-06's dimple", 1,
+  "SS-M3-DOG", "1.5 mm hex key", bom="B0189", holes=[3, 5], stage="FT-0",
   new=[N("FT-0-030", 1, "Heater plate on the rod: the M3 x 12 dog-point set screw into the rod's dimple")],
-  note="FLAG (PR 473): MK-04's 9 mm thread stops about 4.5 mm short of the rod, so an M3 x 8 can't reach; x 12 as "
-       "on MK-25 (E)")
+  note="FLAG for MK-04's drawing (fab/parts.py, hole D): its M3 thread is 9 deep and a dog point is 1.5 mm at most, "
+       "so no set screw reaches the rod's dimple, 13.5 mm in from the OD (PR 473 found the x 8 short). Tap it to the "
+       "socket, as MK-25 E and MK-29c D are (drill 14.4 deep, into the socket): then an x 12 sits 2.5 mm below the OD "
+       "with 1 mm of dog in the dimple. An x 16 would stand 1.5 mm proud and jam the plate in its 40.0 bore")
 J("SUB40", "Ø40 cassette (MK-05)", "the substrate disc onto the heater plate", "M2 x 8 flat head, 316 (ISO 10642)",
   "-", "MK-04's M2 taps (C)", 3, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0188", holes=[2, 4], beats=["3.0131"],
   stage="FT-0", new=[N("FT-0-033", 3, "Substrate disc onto the plate: 3 x M2 x 8 flat heads, cold; don't re-torque hot")],
@@ -905,9 +907,11 @@ J("SLEEVE25", "Ø25 bed (MK-29a)", "the Ø25 sleeve's flange up into the well bl
   stage="FT-1", note="Ø25 bed only")
 J("SUB25", "Ø25 bed (MK-29b)", "the Ø25 substrate disc onto its heater plate", "M2 x 8 flat head, 316", "-",
   "MK-29c's M2 taps (C)", 2, "AL-M2-FH-HOT", "1.3 mm hex key", bom="B0188", holes=[43, 46], stage="FT-1")
-J("DOG25", "Ø25 bed (MK-29c)", "the Ø25 heater plate on its rod", "M3 x 12 dog-point set screw, 18-8", "-",
-  "MK-29c's M3 tap (D)", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0189", holes=[44], stage="FT-1",
-  note="MK-29c's D is 'as MK-04', so the same x 12 (see DOG40)")
+J("DOG25", "Ø25 bed (MK-29c)", "the Ø25 heater plate on its rod", "M3 x 6 dog-point set screw, 18-8, its top 1 mm "
+  "below the OD", "-", "MK-29c's M3 tap (D), threaded to the socket", 1, "SS-M3-DOG", "1.5 mm hex key", bom="B0189",
+  holes=[44], stage="FT-1",
+  note="MK-29c's wall is 5.9 mm from the OD to the socket: an x 6 with its top 1 mm below the OD puts 1 mm of dog in "
+       "the rod's dimple. PR 473's x 8 would stand about 1 mm proud and jam the Ø24.8 plate in its Ø25 bore")
 
 # ---- FT-1T3 (the 112 x 51 bed), the gas panel, the beam path's clamp and stand: torque only
 J("T3-NOZ", "T3 nozzle and collector (MK-27)", "the PEEK plates (MK-27b, MK-27d) and the nozzle and collector",
@@ -1149,11 +1153,11 @@ BOM_CHANGES = [
      "B3's 6 hold-downs take the 30 mm washer (B0412's part), not this 18 mm one: on maple (6 MPa allowed) the 18 mm "
      "washer carries 1.3 kN, the 30 mm one 4 kN (torques.csv MP-M6-SH-TNUT)"),
     ("B0412", 6, 6, 6, "", "B3", "the 6 washers from B0021; B3's screw length also needs one 1.6 mm or thicker"),
-    ("B0189", 0, 0, 0, "Socket set screw, M3 x 0.5 x 12 mm, dog point, 18-8 stainless (heater plate onto the piston "
-     "rod's dimple)", "DOG40 DOG25",
-     "x 8 can't reach the rod: MK-04's 9 mm thread stops about 4.5 mm short of it (PR 473's own flag); x 12 as on "
-     "MK-25 (B0192). Same for MK-29c (D). The part number changes: Bolt Depot's M3 x 12 dog point, not read (B0192 "
-     "lists 8710, a cup point, as its substitute)"),
+    ("B0189", 0, -1, 0, "Socket set screw, M3 x 0.5 x 12 mm, dog point, 18-8 stainless (MK-04's heater plate onto "
+     "the piston rod's dimple)", "DOG40",
+     "MK-04 (D): no length reaches the rod through its 9 mm thread; once the hole is tapped to the socket (drawing "
+     "flag), an x 12 sunk 2.5 mm does, as on MK-25 (B0192). MK-29c moves to its own x 6 line (bom-rows.csv). The part "
+     "number changes: Bolt Depot's M3 x 12 dog point, not read (B0192 lists 8710, a cup point, as its substitute)"),
     ("B0097", -4, -4, 0, "", "HOLDER",
      "the holder's 4 screws: x 35 leaves 2.8 mm in MK-02c's 6 mm taps (base 5.6 + cover 26.6 = 32.2 under the head); "
      "they become M4 x 40 (B0438) over 3 DIN 125 washers each"),
@@ -1229,6 +1233,13 @@ BOM_ADD = [
          vendor="", part_number="", url="", count_from="fixed", **{"qty_FT-0": 1, "qty_FT-1": 1, "qty_FT-1V": 1},
          unit="set", count_source="estimate", count_basis="4 holes, 6 mm deep, in the stainless ER rods' cut ends",
          pack_qty=1, pack_usd="12.00", price_source="estimate", joint="MK22-RODS", notes="skip if the shop has them"),
+    dict(lines_file="bed-recoater", area="bed-recoater", subassembly="Bed and piston drive", category="screw",
+         description="Socket set screw, M3 x 0.5 x 6 mm, dog point, 18-8 stainless (MK-29c's heater plate onto its "
+                     "rod's dimple)", vendor="Bolt Depot", part_number="", url="", count_from="fixed",
+         **{"qty_FT-0": 0, "qty_FT-1": 1, "qty_FT-1V": 0}, unit="each", count_source="estimate",
+         count_basis="one: MK-29c hole D, 5.9 mm of wall to the socket; top 1 mm below the OD, 1 mm of dog in the "
+                     "dimple", pack_qty=1, pack_usd="0.15", price_source="estimate", spares=1, joint="DOG25",
+         notes="replaces MK-29c's share of B0189 (x 8 would stand proud of the OD in the Ø25 bore)"),
     dict(lines_file="enclosure-optics", area="enclosure-optics", subassembly="Box enclosure", parts_csv_id="E7",
          category="nut", description="Blind rivet nut, closed end, M4 x 0.7, 18-8 stainless, flat head, grip "
          "covering 1.9 mm (PROPOSED: the fan bracket's feet to the box's back wall)", vendor="", part_number="",
