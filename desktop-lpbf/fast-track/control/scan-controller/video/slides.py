@@ -364,8 +364,8 @@ BLOCKS = {
     "HEAD": dict(win=(-44, 28, 80, 108), focus=(0, 43, 72.5, 104.5), dom="HEAD", calls=[
         ("U31 U32", "2 isolators", (-3, 49), "right"),
         ("U30", "3.3 V regulator", (-3, 61), "right"),
-        ("U33 U34 U35 U36 U37 U38", "6 × SP3485", (-3, 72), "right"),
-        ("D20 D21 D22 D23 D24 D25", "surge diodes", (-3, 83), "right"),
+        ("U33 U34 U35 U36 U38", "5 × SP3485", (-3, 72), "right"),
+        ("D20 D21 D22 D23 D25", "surge diodes", (-3, 83), "right"),
         ("J2", "DB-25 to the head", (-3, 95), "right"),
         ("PS1", "isolated 5 V module", (52, 35), "center"),
     ]),
