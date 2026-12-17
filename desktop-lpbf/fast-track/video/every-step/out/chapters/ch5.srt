@@ -1,0 +1,962 @@
+1
+00:00:00,350 --> 00:00:03,628
+Chapter 5: installation in CB 154.
+
+2
+00:00:03,848 --> 00:00:06,281
+It connects FT-1 to the room and the
+building.
+
+3
+00:00:06,501 --> 00:00:11,424
+Anything still open with Facilities, the
+LSO or EHS shows as a gap.
+
+4
+00:00:12,283 --> 00:00:17,168
+FT-1 is built on this bench, in this room,
+so these steps weave through chapter 3's
+
+5
+00:00:17,168 --> 00:00:17,522
+build.
+
+6
+00:00:17,742 --> 00:00:22,069
+The bench is anchored first; power and
+water come before the laser first emits.
+
+7
+00:00:23,283 --> 00:00:29,996
+CB 154 is the lab's powder room, with a
+2026 enclosure and the gas atomizer
+
+8
+00:00:29,996 --> 00:00:30,622
+inside.
+
+9
+00:00:30,842 --> 00:00:35,015
+The floor plan places no equipment, so
+every position here is assumed.
+
+10
+00:00:35,883 --> 00:00:42,038
+Four requests go out on day 0, from a BYU
+account: to the LSO, to EHS and the Fire
+
+11
+00:00:42,038 --> 00:00:45,191
+Marshal, to Facilities, and to Purchasing.
+
+12
+00:00:45,411 --> 00:00:46,716
+None has been sent yet.
+
+13
+00:00:47,583 --> 00:00:51,733
+The LSO gets the laser data, the
+interlocks and the hazard numbers.
+
+14
+00:00:51,953 --> 00:00:56,882
+We ask whether the closed machine counts
+as Class 1, with open-box service on the
+
+15
+00:00:56,882 --> 00:00:57,916
+guide laser only.
+
+16
+00:00:58,783 --> 00:01:04,458
+The bare beam is hazardous out to about 10
+km, and through the lens to over 100 m.
+
+17
+00:01:04,678 --> 00:01:10,121
+So it stays enclosed from fiber to plate,
+and eyewear needs optical density 5.3 or
+
+18
+00:01:10,121 --> 00:01:10,452
+more.
+
+19
+00:01:11,317 --> 00:01:17,202
+EHS has approved the lab's aluminum work;
+we ask them to confirm it covers FT-1's
+
+20
+00:01:17,202 --> 00:01:17,711
+powder.
+
+21
+00:01:17,931 --> 00:01:22,706
+We also ask about the oxygen monitor, the
+cylinders, lockout, and a field
+
+22
+00:01:22,706 --> 00:01:23,425
+evaluation.
+
+23
+00:01:24,283 --> 00:01:30,321
+Facilities gets the circuit request: a
+dedicated 208 or 240 V, 15 A two-pole
+
+24
+00:01:30,321 --> 00:01:34,214
+circuit at the bench, with a lockable
+disconnect.
+
+25
+00:01:34,434 --> 00:01:37,910
+The electrician matches the receptacle to
+the laser's cord.
+
+26
+00:01:38,783 --> 00:01:44,899
+The renovation planned the atomizer's 400
+V supply and seven 120 V circuits.
+
+27
+00:01:45,119 --> 00:01:51,301
+Nothing at 208 or 240 V for a laser, and
+all six 20 A instrument circuits are
+
+28
+00:01:51,301 --> 00:01:52,666
+already assigned.
+
+29
+00:01:53,517 --> 00:01:58,472
+Three ways: reuse the atomizer heat
+exchanger's two-pole circuit, which may be
+
+30
+00:01:58,472 --> 00:02:03,428
+unused; add a new one from the same panel;
+or a small panel off the atomizer's
+
+31
+00:02:03,428 --> 00:02:05,334
+transformer, Facilities' call.
+
+32
+00:02:06,217 --> 00:02:08,161
+The chilled-water questions go with it.
+
+33
+00:02:08,381 --> 00:02:12,667
+The first seven decide between a
+building-water loop and a chiller: spare
+
+34
+00:02:12,667 --> 00:02:17,070
+flow, supply temperature, pressure,
+shutdowns, the tap point, and who makes
+
+35
+00:02:17,070 --> 00:02:17,715
+the tie-in.
+
+36
+00:02:18,583 --> 00:02:23,128
+Then measure the room, because the design
+assumes it: the wall behind the bench, the
+
+37
+00:02:23,128 --> 00:02:27,023
+slab, whether it's at grade, the doorway,
+and where the atomizer stands.
+
+38
+00:02:27,883 --> 00:02:33,242
+In the mock schedule, the LSO and circuit
+A close by week 2, so the laser is checked
+
+39
+00:02:33,242 --> 00:02:35,283
+inside its 30-day return window.
+
+40
+00:02:35,503 --> 00:02:39,066
+Argon needs EHS by week 3, powder by week
+4.
+
+41
+00:02:39,917 --> 00:02:43,384
+Loaded, the bench carries about 282 kg.
+
+42
+00:02:43,604 --> 00:02:49,567
+The heaviest single piece is the laser,
+about 50 kg, which arrives by freight in a
+
+43
+00:02:49,567 --> 00:02:50,512
+100 lb crate.
+
+44
+00:02:51,383 --> 00:02:56,817
+In plan: the bench 146 mm off the wall,
+the laser at the left, the machine in the
+
+45
+00:02:56,817 --> 00:03:02,050
+middle, the cabinet and PC at the right,
+and the cooling skid below the laser.
+
+46
+00:03:02,917 --> 00:03:08,440
+The bench is a 72 by 36 inch production
+bench: a maple top on bolted steel legs,
+
+47
+00:03:08,440 --> 00:03:11,340
+with leveling glides and anchoring listed.
+
+48
+00:03:11,560 --> 00:03:13,607
+The legs are set at 36 inches.
+
+49
+00:03:14,483 --> 00:03:18,342
+Assemble it by the maker's sheet, which
+the repository doesn't have yet.
+
+50
+00:03:18,562 --> 00:03:21,388
+The gas lines are drawn to the 36 inch
+height.
+
+51
+00:03:21,608 --> 00:03:24,812
+Then level the top on its four glides,
+along and across.
+
+52
+00:03:25,683 --> 00:03:28,227
+Provo is in seismic design category D.
+
+53
+00:03:28,447 --> 00:03:34,189
+At about 622 pounds, the loaded bench is
+over the code's 400 pound exemption, and
+
+54
+00:03:34,189 --> 00:03:37,662
+unanchored it overturns in the design
+earthquake.
+
+55
+00:03:38,517 --> 00:03:42,201
+Four steel angle clips sit under the
+bench, one inside each leg.
+
+56
+00:03:42,421 --> 00:03:46,554
+A bolt goes through the leg and the clip,
+and an anchor goes through the clip into
+
+57
+00:03:46,554 --> 00:03:47,008
+the slab.
+
+58
+00:03:47,883 --> 00:03:52,378
+With the bench level in place: clip to the
+leg, mark, drill the leg and the slab, set
+
+59
+00:03:52,378 --> 00:03:53,699
+the anchor, bolt the leg.
+
+60
+00:03:53,919 --> 00:03:56,330
+The maker's drilling and torque figures
+are a gap.
+
+61
+00:03:57,183 --> 00:03:59,809
+Anchored, the margin is about 3 at ground
+level.
+
+62
+00:04:00,029 --> 00:04:06,422
+If the room were at roof level it would
+fall to 1.04, so check that CB 154 is at
+
+63
+00:04:06,422 --> 00:04:06,901
+grade.
+
+64
+00:04:07,783 --> 00:04:12,597
+Brass threaded inserts go into the maple
+where the laser's chocks will screw down,
+
+65
+00:04:12,597 --> 00:04:15,825
+rated with the maker's lower, mahogany
+pull-out figure.
+
+66
+00:04:16,683 --> 00:04:18,772
+These fixings go in during chapter 3.
+
+67
+00:04:18,992 --> 00:04:23,637
+One to catch: version 4's procedure still
+screws the front posts down with wood
+
+68
+00:04:23,637 --> 00:04:24,048
+screws.
+
+69
+00:04:24,268 --> 00:04:27,447
+Issue 409 replaced those with thick
+plates.
+
+70
+00:04:28,317 --> 00:04:32,807
+Each front post stands on a five-eighths
+inch aluminum plate, bolted through the
+
+71
+00:04:32,807 --> 00:04:33,031
+top.
+
+72
+00:04:33,251 --> 00:04:37,254
+A flat-head screw pulls the post down, and
+two brackets tie its sides.
+
+73
+00:04:38,117 --> 00:04:42,990
+Six M6 screws come up through the top into
+T-nuts in the base rails, three a rail.
+
+74
+00:04:43,210 --> 00:04:45,788
+Before this, the base frame stood loose on
+the bench.
+
+75
+00:04:46,650 --> 00:04:49,288
+Two knee braces go on each short support
+post.
+
+76
+00:04:49,508 --> 00:04:54,220
+They stiffen the frame's sway from 18 to
+32 Hz, but not the mode where the head
+
+77
+00:04:54,220 --> 00:04:55,533
+moves against the bed.
+
+78
+00:04:56,383 --> 00:05:00,764
+Four half-inch plates carry the cabinet's
+stand and table, bolted through the top.
+
+79
+00:05:00,984 --> 00:05:05,824
+Fit them and build the table before the
+cabinet goes on: unbolted, a push would
+
+80
+00:05:05,824 --> 00:05:06,253
+tip it.
+
+81
+00:05:07,117 --> 00:05:11,071
+The laser goes at the left end, its back
+to the wall, where its lines leave.
+
+82
+00:05:11,291 --> 00:05:15,774
+At about 50 kg it's a two-person lift, and
+there's no lifting plan yet.
+
+83
+00:05:16,650 --> 00:05:21,486
+Six angle chocks surround the chassis, 2
+mm off it, screwed into the inserts.
+
+84
+00:05:21,706 --> 00:05:25,467
+They don't clamp it, so it lifts straight
+out, but they stop it sliding in an
+
+85
+00:05:25,467 --> 00:05:26,004
+earthquake.
+
+86
+00:05:26,883 --> 00:05:32,139
+One result fails: on this bench, the
+head-against-bed mode is about 34 Hz,
+
+87
+00:05:32,139 --> 00:05:33,843
+against a 60 Hz minimum.
+
+88
+00:05:34,063 --> 00:05:38,236
+We build as drawn for the first coupons,
+and tap-test it in chapter 6.
+
+89
+00:05:39,117 --> 00:05:43,016
+The mast carries the fiber up and over to
+the head, with the spare on a reel.
+
+90
+00:05:43,236 --> 00:05:47,162
+As first drawn it stood on two wood
+screws, and swayed at about 2 Hz.
+
+91
+00:05:48,017 --> 00:05:52,551
+Now it stands on a half-inch plate bolted
+through the top, with a flat head pulling
+
+92
+00:05:52,551 --> 00:05:55,227
+the mast down and two more brackets on its
+sides.
+
+93
+00:05:56,083 --> 00:06:00,578
+A strut channel on the wall and a steel
+angle tie back the boom's end; two screws
+
+94
+00:06:00,578 --> 00:06:01,522
+stop it twisting.
+
+95
+00:06:01,742 --> 00:06:04,626
+A drop tie and a thicker reel disc close
+the frame.
+
+96
+00:06:05,483 --> 00:06:10,485
+With all four changes, the first mode
+rises from about 2 Hz to about 34.
+
+97
+00:06:10,705 --> 00:06:15,103
+It's the reel flapping, in the fans' band,
+which matters little: the mast carries
+
+98
+00:06:15,103 --> 00:06:16,189
+fiber, not the beam.
+
+99
+00:06:17,050 --> 00:06:19,791
+The argon stand stood loose and tipped
+under a push.
+
+100
+00:06:20,011 --> 00:06:24,144
+Four anchors, set three and a quarter
+inches deep, now hold it, and chains
+
+101
+00:06:24,144 --> 00:06:25,429
+restrain each cylinder.
+
+102
+00:06:25,649 --> 00:06:27,309
+Chapter 4 connects the gas.
+
+103
+00:06:28,183 --> 00:06:29,157
+Next, the water.
+
+104
+00:06:31,183 --> 00:06:33,660
+FT-1's listed laser is water-cooled.
+
+105
+00:06:33,880 --> 00:06:39,576
+It sheds up to one and a half kilowatts
+into water at 21 to 25 °C, and the scan
+
+106
+00:06:39,576 --> 00:06:42,027
+head and beam dump need water too.
+
+107
+00:06:42,883 --> 00:06:49,517
+A loop on building chilled water costs
+about $4,000 to $5,500 and needs no new
+
+108
+00:06:49,517 --> 00:06:50,198
+circuit.
+
+109
+00:06:50,418 --> 00:06:55,753
+A chiller costs about $2,000 to $4,500 and
+needs one.
+
+110
+00:06:55,973 --> 00:06:57,901
+The parts list still counts the chiller.
+
+111
+00:06:58,783 --> 00:07:00,474
+Why not share the atomizer's loop?
+
+112
+00:07:00,694 --> 00:07:04,939
+It runs only with the atomizer, a leak on
+our side would trip it, and it's the
+
+113
+00:07:04,939 --> 00:07:05,756
+maker's system.
+
+114
+00:07:05,976 --> 00:07:07,807
+So FT-1 gets its own tee.
+
+115
+00:07:08,683 --> 00:07:12,531
+Building water passes a strainer, valves
+and a plate heat exchanger.
+
+116
+00:07:12,751 --> 00:07:17,358
+On the other side, a pump drives distilled
+water through the exchanger to the laser,
+
+117
+00:07:17,358 --> 00:07:18,564
+the head and the dump.
+
+118
+00:07:19,417 --> 00:07:24,618
+Facilities makes the tie-in: a tee with
+two ball valves on each line, upstream of
+
+119
+00:07:24,618 --> 00:07:29,755
+the atomizer's own valves, so closing
+those after a run leaves the laser's water
+
+120
+00:07:29,755 --> 00:07:29,947
+on.
+
+121
+00:07:30,817 --> 00:07:34,926
+About 9 meters of three-quarter inch line
+runs each way to the skid.
+
+122
+00:07:35,146 --> 00:07:42,299
+The water can be 5.5 °C, so 13 mm of foam
+keeps the surface dry up to 70 percent
+
+123
+00:07:42,299 --> 00:07:43,103
+humidity.
+
+124
+00:07:43,983 --> 00:07:48,118
+The skid stands on a drip tray on the
+floor under the laser, off the bench, so
+
+125
+00:07:48,118 --> 00:07:49,974
+the pump doesn't shake the machine.
+
+126
+00:07:50,194 --> 00:07:51,888
+A leak probe lies in the tray.
+
+127
+00:07:52,750 --> 00:07:57,168
+In fitting order: a ball valve, a
+strainer, then a normally closed solenoid
+
+128
+00:07:57,168 --> 00:08:00,643
+that shuts whenever the loop stops or the
+leak probe trips.
+
+129
+00:08:00,863 --> 00:08:02,927
+Every thread gets PTFE tape.
+
+130
+00:08:03,783 --> 00:08:09,507
+Next, a globe valve set once to cap our
+draw at 8 L/min, so the atomizer keeps its
+
+131
+00:08:09,507 --> 00:08:09,925
+share.
+
+132
+00:08:10,145 --> 00:08:14,187
+Then the control valve, which holds the
+loop at 22 °C.
+
+133
+00:08:15,050 --> 00:08:19,663
+Then the plate heat exchanger, a rotameter
+for the building flow, and a check valve
+
+134
+00:08:19,663 --> 00:08:20,441
+on the return.
+
+135
+00:08:20,661 --> 00:08:22,549
+Two ball valves allow back-flushing.
+
+136
+00:08:22,769 --> 00:08:23,889
+Wrap it all in foam.
+
+137
+00:08:24,750 --> 00:08:30,313
+On the loop side, a 5 gallon tank with a
+low-level float switch feeds a rotary-vane
+
+138
+00:08:30,313 --> 00:08:34,067
+pump, which makes about 12 L/min at a
+little over 2 bar.
+
+139
+00:08:34,917 --> 00:08:39,916
+A bypass valve returns the surplus to the
+tank and sets the pressure, and a relief
+
+140
+00:08:39,916 --> 00:08:43,941
+valve at 3.1 bar keeps it under the
+laser's and the head's limits.
+
+141
+00:08:44,817 --> 00:08:51,770
+Then a 5 micron filter, covered against
+algae, the exchanger, and a platinum
+
+142
+00:08:51,770 --> 00:08:59,089
+sensor feeding the controller: 22 °C, with
+fail-safe alarms at 20.5 and 25.5 °C.
+
+143
+00:08:59,950 --> 00:09:01,898
+The manifold feeds three branches.
+
+144
+00:09:02,118 --> 00:09:06,383
+The laser's and the head's each have a
+flow switch and a rotameter; the dump's
+
+145
+00:09:06,383 --> 00:09:08,406
+has a needle valve and its own meter.
+
+146
+00:09:09,283 --> 00:09:14,276
+The flow switches, the level switch, both
+alarms and the leak probe hold one relay
+
+147
+00:09:14,276 --> 00:09:14,885
+in series.
+
+148
+00:09:15,105 --> 00:09:17,769
+Any break opens both laser interlock
+loops.
+
+149
+00:09:17,989 --> 00:09:20,823
+Chapter 4 wires it; chapter 6 tests it.
+
+150
+00:09:21,683 --> 00:09:26,664
+Pressure-test the skid with water at 5 bar
+for 30 minutes, the laser and head off the
+
+151
+00:09:26,664 --> 00:09:26,957
+loop.
+
+152
+00:09:27,177 --> 00:09:31,172
+But 5 bar is above the relief setting, and
+no pass figure is given.
+
+153
+00:09:32,050 --> 00:09:37,335
+Fill with distilled water and inhibitor
+through the filter, about 16.6 liters, and
+
+154
+00:09:37,335 --> 00:09:39,333
+run on the bypass to purge air.
+
+155
+00:09:39,553 --> 00:09:42,859
+Flush, change the cartridge, then connect
+the laser and the head.
+
+156
+00:09:43,717 --> 00:09:49,796
+Set the needle valves for 4.5 L/min to the
+laser, 5 to the head and 2 to the dump,
+
+157
+00:09:49,796 --> 00:09:54,838
+then the bypass for 2 bar at the laser's
+inlet, inside IPG's window.
+
+158
+00:09:55,717 --> 00:09:59,512
+Check it holds 22 °C on today's load, the
+scan head.
+
+159
+00:09:59,732 --> 00:10:04,402
+The full-load setting needs the laser
+firing into the dump, so chapter 6 sets
+
+160
+00:10:04,402 --> 00:10:05,676
+the globe valve then.
+
+161
+00:10:06,550 --> 00:10:08,758
+The water must stay above the room's dew
+point.
+
+162
+00:10:08,978 --> 00:10:15,289
+At 22 °C there's margin up to 24 °C and 70
+percent humidity.
+
+163
+00:10:15,509 --> 00:10:19,148
+Beyond that, a humidity check should block
+arming, but it isn't written.
+
+164
+00:10:20,017 --> 00:10:22,092
+Then run it while the atomizer heats.
+
+165
+00:10:22,312 --> 00:10:24,559
+We take about a fifth of its flow at full
+load.
+
+166
+00:10:24,779 --> 00:10:28,918
+If the atomizer's coolant runs warmer than
+without us, tell Facilities.
+
+167
+00:10:29,783 --> 00:10:34,058
+If the building water stops, the high
+alarm stops the laser within two to three
+
+168
+00:10:34,058 --> 00:10:34,491
+minutes.
+
+169
+00:10:34,711 --> 00:10:38,568
+That's safe, but the build is lost, so
+builds avoid the plant's shutdowns.
+
+170
+00:10:39,450 --> 00:10:44,520
+If the loop isn't possible, a 3 kW chiller
+goes on the floor, on its own 20 A
+
+171
+00:10:44,520 --> 00:10:45,047
+circuit.
+
+172
+00:10:45,267 --> 00:10:49,430
+The power budget still sizes that circuit
+for a smaller chiller, too weak here.
+
+173
+00:10:50,283 --> 00:10:54,858
+Circuit A is the laser's own; B is the
+rest of the machine; C is only for a
+
+174
+00:10:54,858 --> 00:10:57,114
+chiller, and D only for the lit sign.
+
+175
+00:10:57,334 --> 00:10:59,533
+The loop's pump takes an ordinary outlet.
+
+176
+00:11:00,383 --> 00:11:06,079
+Once circuit A is in, check it reads 200
+to 240 V and the disconnect locks.
+
+177
+00:11:06,299 --> 00:11:09,604
+Circuit B feeds a fused strip, peaking
+near 15 A.
+
+178
+00:11:09,824 --> 00:11:12,021
+The emergency stop doesn't cut mains.
+
+179
+00:11:12,883 --> 00:11:17,910
+For the aluminum powder, the box, stages
+and frame are bonded to building ground,
+
+180
+00:11:17,910 --> 00:11:19,710
+at a tenth of an ohm or less.
+
+181
+00:11:19,930 --> 00:11:22,052
+The ground point hasn't been found yet.
+
+182
+00:11:22,917 --> 00:11:26,821
+The lockout kit has padlocks, hasps, tags
+and two plug lockouts.
+
+183
+00:11:27,041 --> 00:11:31,732
+Whether a locked plug is enough, and
+whether each person needs a lock, is EHS's
+
+184
+00:11:31,732 --> 00:11:32,029
+call.
+
+185
+00:11:32,883 --> 00:11:37,722
+Outside the strip doors: the NOTICE sign,
+the posted procedures and user list, and
+
+186
+00:11:37,722 --> 00:11:38,430
+the eyewash.
+
+187
+00:11:38,650 --> 00:11:43,526
+The LSO may want other wording, or a sign
+on CB 154's door.
+
+188
+00:11:44,383 --> 00:11:48,998
+Inside: three pairs of eyewear, the Class
+D extinguisher, first aid, the lockout
+
+189
+00:11:48,998 --> 00:11:51,420
+kit, the spill kit and the powder cabinet.
+
+190
+00:11:51,640 --> 00:11:54,695
+The eyewear covers first light, before the
+Class 1 check.
+
+191
+00:11:55,550 --> 00:12:00,950
+On the machine: a Class 4 danger label,
+warning labels on the lid and the beam
+
+192
+00:12:00,950 --> 00:12:06,766
+tube, and hot-surface labels by the 200 °C
+plate, with heat-resistant gloves nearby.
+
+193
+00:12:07,617 --> 00:12:11,969
+The room's oxygen monitor goes near the
+bench, at a height EHS picks.
+
+194
+00:12:12,189 --> 00:12:15,024
+Its relay shuts the argon, and the machine
+stops.
+
+195
+00:12:15,244 --> 00:12:18,185
+A kit bump-tests it with 17 percent
+oxygen.
+
+196
+00:12:19,050 --> 00:12:23,423
+The records show a vacuum and cylinder
+racks in the room, but not their ratings.
+
+197
+00:12:23,643 --> 00:12:31,724
+The trimmed kit costs about $7,500 to
+$11,500, or about $4,000 if the room has
+
+198
+00:12:31,724 --> 00:12:33,486
+the shared items.
+
+199
+00:12:34,350 --> 00:12:39,102
+Before chapter 6 powers up: bench
+anchored; machine, laser and mast held;
+
+200
+00:12:39,102 --> 00:12:43,723
+cylinders restrained; water at
+temperature; circuits live and lockable;
+
+201
+00:12:43,723 --> 00:12:45,806
+everything bonded; kit in place.
+
+202
+00:12:46,683 --> 00:12:51,576
+Still open: the circuits and the chilled
+water with Facilities; anchoring,
+
+203
+00:12:51,576 --> 00:12:56,998
+cylinders, lockout and the oxygen monitor
+with EHS; Class 1, signs and labels with
+
+204
+00:12:56,998 --> 00:12:59,313
+the LSO; and the site measurements.
+
+205
+00:13:00,183 --> 00:13:04,799
+Chapter 6 picks up from here: first
+power-on, the interlock proof with each
+
+206
+00:13:04,799 --> 00:13:09,292
+cooling contact, the tap test, the
+full-load water setting, and the LSO's
+
+207
+00:13:09,292 --> 00:13:10,154
+Class 1 check.
+
