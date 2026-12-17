@@ -1056,6 +1056,15 @@ the supervisor doesn't read SIGN_LIT.
 **Ordering.** Every safety line goes on a card now, and nothing in the kit needs a requisition. The schedule allows
 2–5 working days for the safety parts (was 3–10), and no milestone moves (`out/summary.md`).
 
+### 3.7b Written procedures (issue 491, 2026-12-17: drafts for EHS and the LSO)
+
+[`procedures/`](procedures/README.md) holds the procedures the every-step video showed as missing, each marked as a
+draft for review with EHS and the laser safety officer before the first aluminum build: receiving (P-01); the
+operating SOP, the service procedure and training records (P-06a to P-06c); the powder steps from filling the hopper to
+passivating fines, the disc's fitting and reuse limit, and an attendance rule (P-07a to P-07i); the HEPA change, the
+dust hazard analysis input and the incident plan (P-08a to P-08c). The questions only EHS or the LSO can answer are in
+[`procedures/questions-ehs-lso.md`](procedures/questions-ehs-lso.md).
+
 ### 3.8 Parts and cost
 
 From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit), each line rounded to
