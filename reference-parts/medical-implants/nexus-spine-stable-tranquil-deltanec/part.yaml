@@ -1,0 +1,161 @@
+slug: nexus-spine-stable-tranquil-deltanec
+part: Stable-C cervical cage, 6 deg; footprint and height not stated; modeled 15 x 13 mm, 7 mm tall, 6 deg (3D-printed
+  Ti-6Al-4V ELI)
+catalog_id: nexus-spine-stable-tranquil-deltanec
+generated_utc: '2026-12-17T23:46:00Z'
+fidelity:
+  grade: D
+  reason: no size is stated in the sources read; a typical envelope for this kind of implant
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K181621: Stable-C Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2018-10-19'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181621.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K233375: Tranquil-L Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2024-03-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233375.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K241467: Stable-C Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2024-07-17'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241467.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K243934: Stable-L Lumbar Interbody System'
+    org: US FDA (applicant Nexus Spine, LLC)
+    date: '2025-04-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K243934.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K261279: DeltaNEC Interbody System'
+    org: US FDA (applicant Nexus Spine)
+    date: '2026-06-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261279.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Nexus%20Spine%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22Nexus Spine%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 15
+    unit: mm
+    source: 'est.: a typical cervical footprint'
+    uncertainty: +-20 %
+  W:
+    value: 13
+    unit: mm
+    source: 'est.: a typical cervical footprint'
+    uncertainty: +-20 %
+  lordosis:
+    value: 6
+    unit: deg
+    source: S1 (stated 0, 6, 12 deg)
+    uncertainty: exact
+  H:
+    value: 7
+    unit: mm
+    source: 'est.: a typical cervical height'
+    uncertainty: +-20 %
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- lordosis 6 (S1 (stated 0, 6, 12 deg))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- L
+- W
+- H
+model:
+  bbox_mm:
+  - 15.0
+  - 13.0
+  - 7.0
+  volume_mm3: 902.5
+  valid_solid: true
+  mass_g_in_original_material: 4.0
+  mass_g_in_AlSi10Mg: 2.4
+  stl_triangles: 848
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.5714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 15.0
+      - 13.0
+      height_mm: 7.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.0197
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 7.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1735
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 7.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: nexus-spine-stable-tranquil-deltanec.step
+  stl: nexus-spine-stable-tranquil-deltanec.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K181621 (2018-10); K231763 (2023-08); K232530 (2023-09); K231486 (2023-10) and 5 more
+  site: spine
+  status: production; FDA cleared 2018-10 [S1], latest listed clearance 2026-06 [S5]

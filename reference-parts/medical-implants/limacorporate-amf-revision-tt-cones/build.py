@@ -38,7 +38,7 @@ part = Part(
     still_guessed=['every dimension', 'the porous layer'],
     min_wall=0.5, min_hole=0.5, section_axis='y',
     method='Elliptical frustum shell (medlib.frustum_shell), wide end up.',
-    print_note="The whole cone (52 x 38 mm at the top, 30 mm tall) is taller than FT-1's 11-15 mm build height in every orientation, and wider than D40; print it at 0.5x on D40, or the half-ring-11mm piece (half of the cone's bottom 11 mm) at full size on T3.",
+    print_note="{fit} The cone is taller than FT-1's 11-15 mm build height in every orientation; print the half-ring-11mm piece (half of the cone's bottom 11 mm: the porous wall on its dense inner skin) at full size on T3.",
     section_suggestion='a 36 x 30 mm window of the wall fits D40 at full size',
     role='Fills a bone defect in revision knee surgery: bone grows into its porous surface and the revision stem passes through the bore.',
     view=(1, -1.3, 0.9),

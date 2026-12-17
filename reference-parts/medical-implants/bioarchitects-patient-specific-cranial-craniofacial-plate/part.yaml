@@ -1,7 +1,7 @@
 slug: bioarchitects-patient-specific-cranial-craniofacial-plate
 part: BioArchitects-type cranial plate, 80 x 60 x 2 mm, skull curvature (representative)
 catalog_id: bioarchitects-patient-specific-cranial-craniofacial-plate
-generated_utc: '2026-12-17T22:36:45Z'
+generated_utc: '2026-12-17T23:48:46Z'
 fidelity:
   grade: D
   reason: the plate is patient specific and no dimension is published; a typical envelope is drawn
@@ -98,7 +98,7 @@ files:
   step: bioarchitects-patient-specific-cranial-craniofacial-plate.step
   stl: bioarchitects-patient-specific-cranial-craniofacial-plate.stl
   render: render.png
-section_suggestion: a 48 x 60 mm strip across the middle fits T3 at full size
+section_suggestion: a 47 x 60 mm strip across the middle fits T3 at full size
 field:
   field: medical-implants
   regulator: FDA 510(k) K151692 (2015-11-20)

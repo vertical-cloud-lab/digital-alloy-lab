@@ -1,0 +1,161 @@
+slug: zsfab-cervical-lumbar-zsalign
+part: 'ZSFab Cervical Interbody System: Cervical 16Dx18Wx10Hx0°_R; modeled 18 x 16 mm, 10 mm tall, 0 deg (3D-printed
+  Ti-6Al-4V ELI)'
+catalog_id: zsfab-cervical-lumbar-zsalign
+generated_utc: '2026-12-17T23:48:26Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K202488: ZSFab Cervical Interbody System'
+    org: US FDA (applicant Zsfab, Inc.)
+    date: '2021-01-07'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202488.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K252610: ZSFab Lumbar Interbody System'
+    org: US FDA (applicant Zsfab, Inc.)
+    date: '2025-11-25'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252610.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K260549: ZSFab Cervical Interbody System and ZSFab Lumbar Interbody System'
+    org: US FDA (applicant Zsfab, Inc.)
+    date: '2026-04-24'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260549.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K261451: ZSAlign Cervical Interbody System'
+    org: US FDA (applicant ZSFab, Inc.)
+    date: '2026-07-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261451.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K263113: ZSAlign Cervical Interbody System'
+    org: US FDA (applicant ZSFab, Inc.)
+    date: '2026-10-02'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K263113.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Zsfab%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=company_name:%22ZSFab%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 18
+    unit: mm
+    source: S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R' (stated)
+    uncertainty: exact
+  W:
+    value: 16
+    unit: mm
+    source: S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R' (stated)
+    uncertainty: exact
+  lordosis:
+    value: 0
+    unit: deg
+    source: S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R' (stated)
+    uncertainty: exact
+  H:
+    value: 10
+    unit: mm
+    source: S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R' (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 18 (S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R'...)
+- W 16 (S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R'...)
+- lordosis 0 (S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R'...)
+- H 10 (S7 GUDID device_sizes of 'ZSFab Cervical Interbody System | Cervical 16Dx18Wx10Hx0°_R'...)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 18.0
+  - 16.0
+  - 10.0
+  volume_mm3: 2141.1
+  valid_solid: true
+  mass_g_in_original_material: 9.5
+  mass_g_in_AlSi10Mg: 5.7
+  stl_triangles: 912
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 18.0
+      - 16.0
+      height_mm: 10.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.5
+      up_axis: z
+      footprint_dia_mm: 21.46
+      height_mm: 10.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.9694
+      up_axis: z
+      footprint_dia_mm: 21.46
+      height_mm: 10.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: zsfab-cervical-lumbar-zsalign.step
+  stl: zsfab-cervical-lumbar-zsalign.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K202488 (2021-01); K221858 (2022-10); K232150 (2023-08); K242734 (2024-11) and 4 more
+  site: spine
+  status: production; FDA cleared 2021-01 [S1], latest listed clearance 2026-10 [S5]

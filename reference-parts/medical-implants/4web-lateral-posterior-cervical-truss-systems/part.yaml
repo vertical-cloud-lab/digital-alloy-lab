@@ -1,7 +1,7 @@
 slug: 4web-lateral-posterior-cervical-truss-systems
 part: 4WEB lateral truss cage, 18 x 40 mm, 12 mm (est.), 6 deg (AM Ti-6Al-4V)
 catalog_id: 4web-lateral-posterior-cervical-truss-systems
-generated_utc: '2026-12-17T22:42:51Z'
+generated_utc: '2026-12-17T23:52:38Z'
 fidelity:
   grade: D
   reason: only an 18 x 40 mm lateral footprint is named (secondary press summary); heights, lordosis and the truss
@@ -46,6 +46,14 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K171351%22
     license: US-gov public record
     used_for: decision date and applicant
+  S6:
+    title: GUDID record LSTS-MD1814-50-SP (4WEB Medical lateral truss cage)
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22LSTS-MD1814-50-SP%22
+    license: US-gov public record
+    used_for: confirms sterile metallic interbody cage records; no description or size is given, so no dimension
+      is taken
 dimensions:
   L:
     value: 40.0
@@ -108,6 +116,7 @@ still_guessed:
 - heights
 - lordosis
 - strut diameter and layout
+- footprint (GUDID gives no sizes, S6)
 model:
   bbox_mm:
   - 40.0
@@ -152,8 +161,8 @@ files:
   step: 4web-lateral-posterior-cervical-truss-systems.step
   stl: 4web-lateral-posterior-cervical-truss-systems.stl
   render: render.png
-section_suggestion: Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section
-  at full size.
+section_suggestion: 'lower-11mm: the lower 10.9 mm of the cage at full size (40 x 18 x 10.8 mm) on a T3 plate; or
+  a 20 mm half-length (20 x 18 x 12.3 mm) on a D40 plate.'
 field:
   field: medical-implants
   regulator: FDA 510(k) K171351 (2017-09); K172392 (2017-11); K173159 (2018-01)

@@ -83,7 +83,7 @@ part = Part(
     still_guessed=['flange geometry', 'cup wall', 'hole positions'],
     min_wall=1.0, min_hole=1.0, section_axis='y',
     method='Hemispherical cup with three flat flanges (iliac, ischial, pubic) that run outward from the rim and slope back from the opening plane by an estimated 25 degrees, as if lying on the bone around the acetabulum, each with screw holes; all flange numbers are estimates for a generic case.',
-    print_note="The implant (70 x 101 mm across the flanges, 26 mm deep) does not fit FT-1 at full size: the cup alone is 26 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`) or the whole part at 0.42x on T3.",
+    print_note="{fit} The cup alone is 26 mm deep, taller than FT-1's 11-15 mm build height in every orientation. Print the cup's polar cap as a full-size section (`print/pole-cap-36mm.stl`).",
     section_suggestion="the cup's polar cap inside a 35.8 mm circle fits D40 at full size",
     role='A patient-matched cup with flanges that bridge a large pelvic defect: the cup replaces the acetabulum and the iliac, ischial and pubic flanges are screwed to the remaining pelvic bone, carrying a liner for the femoral head.',
     view=(1, -1, 1.1),

@@ -1,7 +1,7 @@
 slug: restor3d-itotal-identity-cr-3dp-porous-knee
 part: restor3d iTotal Identity CR 3DP porous knee, tibial tray, typical 70 x 46 mm (AM Ti-6Al-4V, K243768)
 catalog_id: restor3d-itotal-identity-cr-3dp-porous-knee
-generated_utc: '2026-12-17T22:41:48Z'
+generated_utc: '2026-12-17T23:49:11Z'
 fidelity:
   grade: D
   reason: the tray is patient specific and S1 states no dimensions; this is a typical mid-size tray of its class
@@ -91,10 +91,10 @@ model:
   - 70.0
   - 45.122
   - 35.0
-  volume_mm3: 14027.8
+  volume_mm3: 14099.2
   valid_solid: true
-  mass_g_in_original_material: 62.1
-  mass_g_in_AlSi10Mg: 37.5
+  mass_g_in_original_material: 62.5
+  mass_g_in_AlSi10Mg: 37.6
   stl_triangles: 1210
 ft1:
   beds:

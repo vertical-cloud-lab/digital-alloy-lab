@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Union of ellipsoids for the posterior tuberosity, the body, the plantar surface, the anterior process, the convex posterior facet and the sustentaculum tali; sphere cuts for the concave cuboid face and the seat of the talar head, a cylinder cut for the sulcus calcanei; then scaled to 80 x 42 x 44 mm.
+A smooth loft of six elliptical sections from the tuberosity to the anterior process (the tallest one carries the convex posterior facet), closed by ellipsoid caps at the heel and the front; an ellipsoid for the sustentaculum tali; sphere cuts for the concave cuboid face and the seat of the talar head (anterior and middle facets), with the sulcus calcanei as the low ground between seat and facet; then scaled to 80 x 42 x 44 mm.
 
 ## Dimensions
 
@@ -28,8 +28,8 @@ Union of ellipsoids for the posterior tuberosity, the body, the plantar surface,
 | `L` | 80 mm | est.: adult calcaneus length 70-85 mm in published adult anatomy (not in the sources; patient specific) | +-8 |
 | `W` | 42 mm | est.: width across the sustentaculum tali, about 38-45 mm in adults | +-5 |
 | `H` | 44 mm | est.: height from the plantar tuberosity to the top of the posterior facet, about 40-48 mm | +-5 |
-| `tub_h` | 36 mm | est.: height of the posterior tuberosity (raw model, before scaling) | +-5 |
-| `sust_out` | 10 mm | est.: medial overhang of the sustentaculum tali beyond the body (raw model) | +-3 |
+| `tub_h` | 30 mm | est.: height of the posterior tuberosity in the raw model, before scaling to H; its top sits below the posterior facet | +-5 |
+| `sust_out` | 10 mm | est.: medial overhang of the sustentaculum tali beyond the body (raw model; adult shelf about 10-12 mm) | +-3 |
 | `boehler` | 30 deg | est.: Boehler's angle of the upper outline (normal adult range 20-40 deg) | +-8 |
 | `cuboid_r` | 30 mm | est.: radius of the concave cuboid face | +-10 |
 
@@ -44,17 +44,17 @@ Union of ellipsoids for the posterior tuberosity, the body, the plantar surface,
 
 ## Model and FT-1
 
-- Bounding box 80.0 × 42.0 × 43.9 mm, volume 56.3 cm³ (249.4 g in Ti-6Al-4V by handbook density; 150.3 g in AlSi10Mg), valid solid: False.
-- **FT-1:** does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.262 (up axis y, height 41.99 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.357 (up axis y, height 41.99 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.247 (up axis z, height 43.93 mm)
+- Bounding box 80.0 × 41.9 × 44.0 mm, volume 56.2 cm³ (249.2 g in Ti-6Al-4V by handbook density; 150.2 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.358x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.263 (up axis y, height 41.87 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.358 (up axis y, height 41.87 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.257 (up axis z, height 44.0 mm)
 - Fine features: none flagged
 - Full-size section that fits: An 11 mm thick horizontal slab of the lower body (heel to front), printed flat.
 
 ## Printing it on FT-1
 
-PLACEHOLDER
+About 80 x 42 x 44 mm, too tall for FT-1 at full size in every orientation (its smallest extent, 42 mm, is far over the 11 and 15 mm build heights). Print the whole bone at 0.35x on D40, or the lower 11 mm slab (heel to front) at full size flat on T3 (print/lower-slab-11mm.stl).
 
 ## Regulatory route
 

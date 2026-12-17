@@ -41,8 +41,8 @@ part = Part(
     still_guessed=['outline', 'thickness', 'curvature', 'hole positions'],
     min_wall=2.0, min_hole=2.0, section_axis='y',
     method='Elliptical outline wrapped on a skull-radius sphere shell (medlib.curved_plate) with perimeter holes.',
-    print_note='80 x 60 mm exceeds T3 (112 x 51) in width; print at 80 % on T3, or a 48 mm wide strip cut from the middle at full size.',
-    section_suggestion='a 48 x 60 mm strip across the middle fits T3 at full size',
+    print_note='{fit} Or print the middle-strip-47mm piece (a 47 mm wide strip across the middle of the plate) at full size on T3.',
+    section_suggestion='a 47 x 60 mm strip across the middle fits T3 at full size',
     role="Closes a hole in the skull after a craniectomy or injury: it is fitted to the patient's CT, and screws hold it to the surrounding skull.",
     view=(1, -1.3, 1.0),
 )

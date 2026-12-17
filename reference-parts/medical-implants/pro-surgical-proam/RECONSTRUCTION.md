@@ -1,8 +1,8 @@
-# ProAM ALIF System and ProAM ACDF System, 38 x 27 mm, 12 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI): reconstruction
+# ProAM fixated ALIF 3-hole 38 x 27 x 12 mm, 6 deg; modeled 38 x 27 mm, 12 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI): reconstruction
 
 Placed from the front of the abdomen into a lumbar disc space (anterior lumbar interbody fusion) to restore disc height and lordosis and hold bone graft until the vertebrae fuse. Its integrated screws fix it to the vertebrae without a separate plate.
 
-Catalog row `pro-surgical-proam` in [`../catalog.md`](../catalog.md). Process Additive manufacturing implied: material is ASTM F3001/F2924, the specifications for powder bed fusion Ti-6Al-4V, material Ti-6Al-4V ELI. **Fidelity B**: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible
+Catalog row `pro-surgical-proam` in [`../catalog.md`](../catalog.md). Process powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards), material Ti-6Al-4V ELI. **Fidelity B**: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `pro-surgical-proam.step`, `pro-surgical-proam.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 

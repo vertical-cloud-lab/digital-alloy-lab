@@ -25,7 +25,7 @@ D = {k: float(v.value) for k, v in d.items()}
 body, h_low = medlib.cage_from_dims("alif", D["L"], D["W"], D["H"], D["lordosis"],
                                      tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"])
 part = Part(
-    slug=SLUG, name="aprevo personalized interbody fusion devices (ALIF, LLIF, TLIF,...: typical anterior lumbar interbody cage, 36 x 27 mm, 12 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI)",
+    slug=SLUG, name="No catalog sizes: each device is made for one patient level; modeled 36 x 27 mm, 12 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI)",
     catalog_id=SLUG, material="Ti-6Al-4V ELI", process="Additive manufacturing (powder bed fusion type not stated)",
     grade="D", grade_reason="no size is stated in the sources read; a typical envelope for this kind of implant",
     sources=S, dims=d,

@@ -1,4 +1,4 @@
-# aprevo personalized interbody fusion devices (ALIF, LLIF, TLIF,...: typical anterior lumbar interbody cage, 36 x 27 mm, 12 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI): reconstruction
+# No catalog sizes: each device is made for one patient level; modeled 36 x 27 mm, 12 mm tall, 8 deg (3D-printed Ti-6Al-4V ELI): reconstruction
 
 Placed from the front of the abdomen into a lumbar disc space (anterior lumbar interbody fusion) to restore disc height and lordosis and hold bone graft until the vertebrae fuse.
 
@@ -19,6 +19,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S5 | [510(k) summary K262102: aprevo® posterior and transforaminal lumbar interbody system](https://www.accessdata.fda.gov/cdrh_docs/pdf26/K262102.pdf) (US FDA (applicant Carlsmed, Inc.), 2026-11-30) | US-gov public record | device description, material and manufacturing method, performance tests, predicates |
 | S6 | [openFDA 510(k) database records](https://api.fda.gov/device/510k.json?search=applicant:%22Carlsmed%22) (US FDA (openFDA), 2026-12-17) | US-gov public record | K-numbers, decision dates, product codes |
 | S7 | [GUDID records (openFDA UDI API)](https://api.fda.gov/device/udi.json?search=brand_name:%22aprevo%22) (US FDA / NLM AccessGUDID, 2026-12-17) | US-gov public record | catalog sizes in device descriptions |
+| S8 | [aprevo HCP brochure (MKT-056)](https://carlsmed.com/wp-content/uploads/2025/01/MKT-056-aprevo-HCP-Brochure.pdf) (Carlsmed, 2025-01) | copyrighted, cited only | personalized interbody with 3D correction built into each device; porous titanium surface lattice |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

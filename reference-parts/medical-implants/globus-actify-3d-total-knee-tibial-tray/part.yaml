@@ -1,0 +1,160 @@
+slug: globus-actify-3d-total-knee-tibial-tray
+part: Globus ACTIFY 3D tibial tray, mid size (about 70 x 46 mm, printed Ti-6Al-4V ELI; estimated envelope)
+catalog_id: globus-actify-3d-total-knee-tibial-tray
+generated_utc: '2026-12-17T23:53:25Z'
+fidelity:
+  grade: D
+  reason: no dimensions or lattice numbers are published (S1, S2); the envelope is a typical mid-size tray and the
+    keel a plausible one
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: powder bed fusion per ASTM F3001 (AM; process not named)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: 510(k) summary K240669, ACTIFY 3D Total Knee System, ACTIFY Total Knee System
+    org: US FDA (510(k) summary)
+    date: '2024-06-20'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240669.pdf
+    license: US-gov public record
+    used_for: AM tray and patella base in Ti-6Al-4V ELI per ASTM F3001; cementless use; tests; no dimensions
+  S2:
+    title: ACTIFY 3D Total Knee System
+    org: Globus Medical
+    date: '2026'
+    url: https://www.globusmedical.com/products/actify-3d-total-knee-system/
+    license: copyrighted, cited only
+    used_for: 'product renders: a lattice-backed tray with a keel (shape only, no dimensions)'
+  S3:
+    title: 510(k) summary K262251, ACTIFY Total Knee System, ACTIFY 3D Total Knee System (ACTIFY MC Tibial Insert)
+    org: US FDA (510(k) summary)
+    date: '2026-07-31'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K262251.pdf
+    license: US-gov public record
+    used_for: the system and its inserts (context only)
+dimensions:
+  ML:
+    value: 70.0
+    unit: mm
+    source: 'est.: mediolateral width of a mid-size cementless tray (adult trays run about 60-82 mm); no size table
+      is published'
+    uncertainty: +-6
+  AP:
+    value: 46.0
+    unit: mm
+    source: 'est.: anteroposterior depth, about 0.66 of ML for an average tibia'
+    uncertainty: +-5
+  t_plate:
+    value: 4.0
+    unit: mm
+    source: 'est.: plate thickness including the porous underside, typical of printed cementless trays'
+    uncertainty: +-1
+  porous_layer:
+    value: 1.0
+    unit: mm
+    source: 'est.: lattice depth on the underside (recorded only; drawn solid)'
+    uncertainty: +-0.5
+  rim_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: peripheral rim that locks the UHMWPE insert'
+    uncertainty: +-1
+  rim_w:
+    value: 1.5
+    unit: mm
+    source: 'est.: rim wall'
+    uncertainty: +-0.5
+  notch_w:
+    value: 14.0
+    unit: mm
+    source: 'est.: posterior notch for the PCL'
+    uncertainty: +-4
+  notch_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: notch depth'
+    uncertainty: +-3
+  keel_d:
+    value: 14.0
+    unit: mm
+    source: 'est.: keel (stem boss) diameter at the plate'
+    uncertainty: +-3
+  keel_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: keel length below the plate'
+    uncertainty: +-8
+  wing_span:
+    value: 34.0
+    unit: mm
+    source: 'est.: span of the two keel wings at the plate'
+    uncertainty: +-8
+  wing_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: wing thickness'
+    uncertainty: +-1
+plausible_features:
+- symmetric outline about 70 x 46 mm with a PCL notch
+- 4 mm plate and 3 mm locking rim
+- central keel with two wings
+- the porous underside is drawn solid (no lattice numbers are published)
+pins_down:
+- printed Ti-6Al-4V ELI per ASTM F3001 (S1)
+- cementless tray with a lattice underside (S1, S2)
+still_guessed:
+- every dimension (no size table is public)
+- keel or peg layout
+- the lattice and its depth
+- the patella base (not modeled)
+model:
+  bbox_mm:
+  - 70.0
+  - 45.17
+  - 37.0
+  volume_mm3: 14335.7
+  valid_solid: true
+  mass_g_in_original_material: 63.5
+  mass_g_in_AlSi10Mg: 38.3
+  stl_triangles: 1324
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2973
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 70.0
+      - 45.17
+      height_mm: 37.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4054
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 37.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2971
+      up_axis: z
+      footprint_dia_mm: 70.0
+      height_mm: 37.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4054
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.405x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: globus-actify-3d-total-knee-tibial-tray.step
+  stl: globus-actify-3d-total-knee-tibial-tray.stl
+  render: render.png
+section_suggestion: the tray cut 4 mm below the plate (plate, rim and keel root, about 70 x 46 x 11 mm) fits T3
+  at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K240669 (2024-06-20); K262251 (2026-07-31)
+  site: knee
+  status: production; FDA cleared 2024-06 [S1]

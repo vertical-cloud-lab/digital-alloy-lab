@@ -40,7 +40,7 @@ part = Part(
     still_guessed=['every envelope dimension', 'which surfaces are porous'],
     min_wall=0.4, min_hole=0.4, section_axis='y',
     method='Kidney outline plate with rim, tapered keel and wings (medlib.tibial_baseplate).',
-    print_note='Does not fit FT-1 at full size; print the lattice coupon at full size and the tray at 50 %.',
+    print_note='{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3, and the lattice coupon at full size.',
     section_suggestion='a 36 x 30 mm window around the keel root fits D40 at full size',
     role='The cementless stemmed tibial tray of a total knee: bone grows into its porous underside and keel, and it holds the insert.',
     view=(1, -1.3, -0.8),

@@ -60,7 +60,7 @@ Bullet outline extruded to a constant height; a window and teeth are cut.
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size lying flat on a T3 or D40 plate (25 x 12 x 8 mm), but every dimension is a guess.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole implant lying flat; every dimension is a guess.
 
 ## Regulatory route
 

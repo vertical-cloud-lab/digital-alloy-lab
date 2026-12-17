@@ -1,0 +1,155 @@
+slug: orthofix-construx-mini-ti-and-pillar-sa-ti
+part: CONSTRUX Mini Ti 15 x 12 mm footprint, 8 mm tall, 5 deg lordotic; modeled 15 x 13 mm, 8 mm tall, 5 deg (3D-printed
+  titanium alloy (grade not stated))
+catalog_id: orthofix-construx-mini-ti-and-pillar-sa-ti
+generated_utc: '2026-12-17T23:53:11Z'
+fidelity:
+  grade: C
+  reason: part of the envelope is stated (L, lordosis, H); the rest is typical
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: titanium alloy (grade not stated)
+sources:
+  S1:
+    title: '510(k) summary K203342: CONSTRUX Mini Ti Spacer System'
+    org: US FDA (applicant Orthofix, Inc.)
+    date: '2021-03-18'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K203342.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K240749: PILLAR SA Ti Spacer System (82-XXX)'
+    org: US FDA (applicant Orthofix, Inc.)
+    date: '2024-05-28'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240749.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Orthofix%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S4:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22CONSTRUX%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+  S5:
+    title: Orthofix Announces FDA Clearance and Initial Patient Implant of the Company's First 3D Printed Titanium
+      Cervical Spacer System with Nanovate Technology
+    org: Orthofix Medical Inc. (press release)
+    date: 2021-04
+    url: https://s21.q4cdn.com/785927921/files/doc_news/2021/04/1/Orthofix-Announces-FDA-Clearance-and-Initial-Patient-Implant-of-the-Companys-First-3D-Printed-Titanium-Cervical-Spacer-System-with-Na-JD87V.pdf
+    license: copyrighted, cited only
+    used_for: 3D printed porous titanium, endplate pores and porosity, functional gradient
+  S6:
+    title: CONSTRUX Mini Ti Spacer System product brochure (CO-2114)
+    org: Orthofix
+    date: 2021-04
+    url: https://corp.orthofix.com/international/wp-content/uploads/sites/2/2021/04/CO-2114-CONSTRUX-Mini-Ti-Product-Brochure-DFNL-1.pdf
+    license: copyrighted, cited only
+    used_for: four footprints, heights and lordosis options, gyroid endplates
+dimensions:
+  L:
+    value: 15
+    unit: mm
+    source: S6 (footprints 12x12, 15x12, 15x15, 17x15 mm; stated)
+    uncertainty: exact
+  W:
+    value: 13
+    unit: mm
+    source: 'est.: the typical cervical depth-to-width ratio (13/15) applied to the stated 15 mm'
+    uncertainty: +-20 %
+  lordosis:
+    value: 5
+    unit: deg
+    source: S6 (parallel, 5, 10, 15 deg stated)
+    uncertainty: exact
+  H:
+    value: 8
+    unit: mm
+    source: S6 (stated 5-12 mm for parallel and 5 deg; 6-12 mm for 10 and 15 deg; 8 chosen)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 15 (S6 (footprints 12x12, 15x12, 15x15, 17x15 mm; stated))
+- lordosis 5 (S6 (parallel, 5, 10, 15 deg stated))
+- H 8 (S6 (stated 5-12 mm for parallel and 5 deg; 6-12 mm for 10 and 15 deg; 8 chosen))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- W
+model:
+  bbox_mm:
+  - 15.0
+  - 13.0
+  - 8.0
+  volume_mm3: 1071.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 2.9
+  stl_triangles: 848
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.375
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 15.0
+      - 13.0
+      height_mm: 8.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.875
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 8.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.1735
+      up_axis: z
+      footprint_dia_mm: 17.73
+      height_mm: 8.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: orthofix-construx-mini-ti-and-pillar-sa-ti.step
+  stl: orthofix-construx-mini-ti-and-pillar-sa-ti.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K203342 (2021-03); K240749 (2024-05)
+  site: spine
+  status: production; FDA cleared 2021-03 [S1], latest listed clearance 2024-05 [S2]

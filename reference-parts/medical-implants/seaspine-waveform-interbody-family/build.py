@@ -64,7 +64,7 @@ part = Part(
     min_wall=0.5, min_hole=1.0, section_axis="x",
     method="Banana outline extruded and cut by a wedge sloping across the width (convex side taller); two graft "
            "windows along the arc midline and teeth stepping along the length.",
-    print_note="Fits FT-1 at full size (9 mm tall lying flat): print the whole cage lying flat on T3.",
+    print_note='{fit} Print the whole cage lying flat.',
     role="Placed through one side of the spine into the disc space (transforaminal lumbar interbody fusion), it "
          "restores height and holds graft while the vertebrae fuse.",
     view=(1, -1.3, 0.9),

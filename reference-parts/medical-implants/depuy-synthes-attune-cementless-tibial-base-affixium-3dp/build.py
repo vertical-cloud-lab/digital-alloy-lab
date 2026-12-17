@@ -39,7 +39,7 @@ part = Part(
     still_guessed=['every dimension', 'pore structure (a controlled distribution, not published)'],
     min_wall=0.5, min_hole=0.4, section_axis='y',
     method='Kidney outline plate with rim, short keel and four pegs (medlib.tibial_baseplate).',
-    print_note='Does not fit FT-1 at full size; print at 50 %.',
+    print_note='{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3.',
     section_suggestion='a 36 x 30 mm window of the plate with a peg fits D40 at full size',
     role='The cementless tibial base of a total knee: printed porous pegs and keel let bone grow in without cement, and the insert snaps onto its top.',
     view=(1, -1.3, -0.8),

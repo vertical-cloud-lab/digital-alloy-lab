@@ -1,10 +1,11 @@
 slug: alphatec-identiti-porous-ti
-part: Alphatec IdentiTi LIF cage, 18 x 45 mm, 10 mm, 15 deg (additive CP Ti)
+part: Alphatec IdentiTi LIF porous Ti spacer 100-10184515-S, 10 x 18 x 45 mm, 15 deg (additive CP Ti)
 catalog_id: alphatec-identiti-porous-ti
-generated_utc: '2026-12-17T22:22:58Z'
+generated_utc: '2026-12-17T23:47:56Z'
 fidelity:
-  grade: C
-  reason: size from a GUDID example string (S2) whose order is inferred; shape and windows plausible
+  grade: B
+  reason: length, width, height and lordosis are one GUDID record's stated sizes (S4, structured fields); the window,
+    corner radius and teeth are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (layer-wise additive porous Ti; process not named)
@@ -16,14 +17,14 @@ sources:
     date: '2019-03-01'
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K183705.pdf
     license: US-gov public record
-    used_for: 510(k) summary
+    used_for: material (CP Ti per ASTM F67) and the layer-wise porous build
   S2:
     title: GUDID device descriptions, IdentiTi (openFDA UDI API)
     org: US FDA / NLM
     date: 2026-12
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22IdentiTi%22&limit=100
     license: US-gov public record
-    used_for: sizes
+    used_for: the IdentiTi size list (brand search)
   S3:
     title: openFDA 510(k) database record for K183705 (decision date, applicant, product code)
     org: US FDA
@@ -31,26 +32,34 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K183705%22
     license: US-gov public record
     used_for: decision date and applicant
+  S4:
+    title: 'GUDID record 100-10184515-S: IDENTITi LIF POROUS Ti SPACER, 10 x 18 x 45 mm, 15° (structured sizes:
+      height 10 mm, width 18 mm, length 45 mm, angle 15°)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22100-10184515-S%22
+    license: US-gov public record
+    used_for: length, width, height and lordosis of the modeled size
 dimensions:
   L:
     value: 45.0
     unit: mm
-    source: S2 GUDID LIF example (stated; order height x width x length inferred)
-    uncertainty: +-1
+    source: S4 GUDID 100-10184515-S (stated length)
+    uncertainty: exact
   W:
     value: 18.0
     unit: mm
-    source: S2 GUDID LIF example (stated)
-    uncertainty: +-1
+    source: S4 GUDID 100-10184515-S (stated width)
+    uncertainty: exact
   H:
     value: 10.0
     unit: mm
-    source: S2 GUDID LIF example (stated); taken as the tall side, est.
-    uncertainty: +-1
+    source: S4 GUDID 100-10184515-S (stated height); taken as the tall (anterior) side, est.
+    uncertainty: exact
   lordosis:
     value: 15.0
     unit: deg
-    source: S2 GUDID LIF example (stated)
+    source: S4 GUDID 100-10184515-S (stated angle)
     uncertainty: exact
   window_l:
     value: 22.5
@@ -77,9 +86,9 @@ plausible_features:
 - central window
 - teeth
 pins_down:
-- 10 x 18 x 45 mm, 15 deg LIF example (S2)
+- 10 x 18 x 45 mm, 15 deg (S4, GUDID 100-10184515-S)
 still_guessed:
-- number order
+- whether 10 mm is the anterior or the posterior height
 - window
 - corner radius
 - porous structure
@@ -87,33 +96,33 @@ model:
   bbox_mm:
   - 45.0
   - 18.0
-  - 9.759
-  volume_mm3: 4145.8
+  - 10.0
+  volume_mm3: 4108.8
   valid_solid: true
-  mass_g_in_original_material: 18.7
-  mass_g_in_AlSi10Mg: 11.1
-  stl_triangles: 1772
+  mass_g_in_original_material: 18.5
+  mass_g_in_AlSi10Mg: 11.0
+  stl_triangles: 928
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1272
+      scale: 1.1
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 45.0
       - 18.0
-      height_mm: 9.76
+      height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7818
+      scale: 0.7816
       up_axis: y
-      footprint_dia_mm: 45.79
+      footprint_dia_mm: 45.8
       height_mm: 18.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4542
+      scale: 0.4541
       up_axis: y
-      footprint_dia_mm: 45.79
+      footprint_dia_mm: 45.8
       height_mm: 18.0
       fits_full_size: false
   margin_mm: 2.0

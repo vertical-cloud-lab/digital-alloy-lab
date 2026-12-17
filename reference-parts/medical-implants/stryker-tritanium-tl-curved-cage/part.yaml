@@ -1,11 +1,11 @@
 slug: stryker-tritanium-tl-curved-cage
 part: Stryker Tritanium TL curved cage, 10 x 31 mm, 10 mm, 6 deg (AM Ti-6Al-4V)
 catalog_id: stryker-tritanium-tl-curved-cage
-generated_utc: '2026-12-17T22:46:56Z'
+generated_utc: '2026-12-17T23:45:52Z'
 fidelity:
   grade: B
-  reason: the 10 x 31 mm footprint, 10 mm height and 6 deg are stated table values (S1); the arc radius, windows
-    and teeth are plausible.
+  reason: the 10 x 31 mm footprint, 10 mm height and 6 deg are stated table values (S1); the arc radius, window
+    sizes and teeth are plausible.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (Stryker's laser rapid manufacturing)
@@ -17,7 +17,8 @@ sources:
     date: '2018'
     url: https://www.stryker.com/content/dam/stryker/spine/products/tritaniumtl/resources/Tritanium%20TL%20Sell%20Sheet.pdf
     license: copyrighted, cited only
-    used_for: size table (31 x 10 mm, 8-14 mm, 6 deg), porosity and pore table
+    used_for: size table (31 x 10 mm, 8-14 mm, 6 deg), porosity and pore table; images show the lateral windows
+      and the inserter attachment
   S2:
     title: Tritanium TL Curved Posterior Lumbar Cage 510(k) summary
     org: US FDA
@@ -67,7 +68,7 @@ dimensions:
   H:
     value: 10.0
     unit: mm
-    source: S1 table (stated 8-14 mm at 6 deg); taken as the leading height (est.)
+    source: S1 table (stated 8-14 mm at 6 deg); taken as the anterior (convex-side, tallest) height (est.)
     uncertainty: exact
   lordosis:
     value: 6.0
@@ -89,6 +90,26 @@ dimensions:
     unit: mm
     source: est.
     uncertainty: +-0.8
+  side_win_l:
+    value: 6.0
+    unit: mm
+    source: 'est.: lateral windows through the curved walls (shown in S1; size not stated)'
+    uncertainty: +-2
+  side_win_h:
+    value: 4.0
+    unit: mm
+    source: 'est.: lateral window height, leaving solid bands under the teeth'
+    uncertainty: +-1
+  inserter_d:
+    value: 4.0
+    unit: mm
+    source: 'est.: threaded inserter hole at the trailing end (S1 shows the attachment; thread not modeled)'
+    uncertainty: +-0.5
+  inserter_depth:
+    value: 5.0
+    unit: mm
+    source: 'est.: hole depth from the end of the cage'
+    uncertainty: +-1.5
   tooth_pitch:
     value: 1.6
     unit: mm
@@ -101,48 +122,51 @@ dimensions:
     uncertainty: +-0.2
 plausible_features:
 - arc radius
-- two windows with a central column
+- two graft windows with a central column
+- lateral window and inserter hole sizes
 - teeth
-- porous body drawn solid in the envelope; no inserter hole (it sits on the curved heel)
+- porous body drawn solid in the envelope
 pins_down:
 - 31 x 10 mm, 10 mm, 6 deg (S1)
 - pore and porosity (S1)
+- lateral windows and a threaded inserter attachment at the trailing end (S1 images)
 still_guessed:
 - arc radius
 - window sizes
-- which end is taller
+- which side the stated height is measured on
+- inserter thread
 model:
   bbox_mm:
   - 30.985
   - 12.498
-  - 9.901
-  volume_mm3: 1924.0
+  - 9.999
+  volume_mm3: 1767.9
   valid_solid: true
-  mass_g_in_original_material: 8.5
-  mass_g_in_AlSi10Mg: 5.1
-  stl_triangles: 2496
+  mass_g_in_original_material: 7.8
+  mass_g_in_AlSi10Mg: 4.7
+  stl_triangles: 3160
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1111
+      scale: 1.1001
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 30.98
       - 12.5
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.1554
       up_axis: z
       footprint_dia_mm: 30.98
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 0.6713
       up_axis: z
       footprint_dia_mm: 30.98
-      height_mm: 9.9
+      height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

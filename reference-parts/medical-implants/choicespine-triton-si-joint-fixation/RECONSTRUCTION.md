@@ -1,8 +1,8 @@
-# Triton Sacroiliac Joint Fixation System, 12 x 50 mm (3D-printed Ti-6Al-4V ELI): reconstruction
+# Triton screw 12 x 50 mm; modeled 12 x 50 mm (3D-printed Ti-6Al-4V ELI): reconstruction
 
 Placed across the sacroiliac joint from the side of the pelvis to fix the joint while it fuses, with bone growing into its porous surface and fenestrations.
 
-Catalog row `choicespine-triton-si-joint-fixation` in [`../catalog.md`](../catalog.md). Process Additive manufacturing implied: material is ASTM F3001/F2924, the specifications for powder bed fusion Ti-6Al-4V, material Ti-6Al-4V ELI. **Fidelity B**: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible
+Catalog row `choicespine-triton-si-joint-fixation` in [`../catalog.md`](../catalog.md). Process powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards), material Ti-6Al-4V ELI. **Fidelity B**: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth and holes are plausible
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `choicespine-triton-si-joint-fixation.step`, `choicespine-triton-si-joint-fixation.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
 

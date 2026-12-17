@@ -1,0 +1,161 @@
+slug: spineart-tryptik-ti-scarlet-ac-ti-al-t
+part: 'TRYPTIK ® TI: TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE LARGE; modeled 17 x 14 mm, 6 mm tall, 6 deg (3D-printed
+  Ti-6Al-4V ELI)'
+catalog_id: spineart-tryptik-ti-scarlet-ac-ti-al-t
+generated_utc: '2026-12-17T23:47:37Z'
+fidelity:
+  grade: C
+  reason: part of the envelope is stated (L, W, H); the rest is typical
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: '510(k) summary K181818: Scarlet AL-T'
+    org: US FDA (applicant Spineart)
+    date: '2018-10-09'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf18/K181818.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: '510(k) summary K192993: SCARLET AL-T'
+    org: US FDA (applicant Spineart)
+    date: '2020-01-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192993.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K200312: Tryptik Ti'
+    org: US FDA (applicant Spineart)
+    date: '2020-04-06'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf20/K200312.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: '510(k) summary K230583: Tryptik Ti'
+    org: US FDA (applicant Spineart SA)
+    date: '2023-03-22'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230583.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S5:
+    title: '510(k) summary K240699: SCARLET® AC-Ti'
+    org: US FDA (applicant Spineart SA)
+    date: '2024-05-10'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240699.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S6:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Spineart%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S7:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22TRYPTIK%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 17
+    unit: mm
+    source: S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE LARGE' (stated)
+    uncertainty: exact
+  W:
+    value: 14
+    unit: mm
+    source: S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE LARGE' (stated)
+    uncertainty: exact
+  lordosis:
+    value: 6
+    unit: deg
+    source: 'est.: a typical cervical lordosis'
+    uncertainty: +-4
+  H:
+    value: 6
+    unit: mm
+    source: S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE LARGE' (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 17 (S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE...)
+- W 14 (S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE...)
+- H 6 (S7 GUDID device_sizes of 'TRYPTIK ® TI | TI-LIFE ANTERIOR ANATOMIC CERVICAL CAGE...)
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+- lordosis
+model:
+  bbox_mm:
+  - 17.0
+  - 14.0
+  - 6.0
+  volume_mm3: 904.5
+  valid_solid: true
+  mass_g_in_original_material: 4.0
+  mass_g_in_AlSi10Mg: 2.4
+  stl_triangles: 852
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 17.0
+      - 14.0
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.8118
+      up_axis: z
+      footprint_dia_mm: 19.76
+      height_mm: 6.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.0714
+      up_axis: y
+      footprint_dia_mm: 17.92
+      height_mm: 14.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: spineart-tryptik-ti-scarlet-ac-ti-al-t.step
+  stl: spineart-tryptik-ti-scarlet-ac-ti-al-t.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K181818 (2018-10); K192993 (2020-01); K200312 (2020-04); K230583 (2023-03) and 1 more
+  site: spine
+  status: production; FDA cleared 2018-10 [S1], latest listed clearance 2024-05 [S5]

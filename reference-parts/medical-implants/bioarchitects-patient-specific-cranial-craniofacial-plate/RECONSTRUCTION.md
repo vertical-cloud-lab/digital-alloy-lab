@@ -52,20 +52,12 @@ Elliptical outline wrapped on a skull-radius sphere shell (medlib.curved_plate) 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.448 (up axis z, height 12.27 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.26 (up axis z, height 12.27 mm)
 - Fine features: none flagged
-- Full-size section that fits: a 48 x 60 mm strip across the middle fits T3 at full size
+- Full-size section that fits: a 47 x 60 mm strip across the middle fits T3 at full size
 
 ## Printing it on FT-1
 
-80 x 60 mm exceeds T3 (112 x 51) in width; print at 80 % on T3, or a 48 mm wide strip cut from the middle at full size.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.78x, on T3 (112 x 51 mm, 11 mm tall). Or print the middle-strip-47mm piece (a 47 mm wide strip across the middle of the plate) at full size on T3.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K151692 (2015-11-20)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/middle-strip-47mm.stl` ([preview](print/middle-strip-47mm.png)) | 47 x 60 x 9.2 | T3 | a 47 mm strip across the middle of the curved cranial plate at full size (9 mm of dome rise) |

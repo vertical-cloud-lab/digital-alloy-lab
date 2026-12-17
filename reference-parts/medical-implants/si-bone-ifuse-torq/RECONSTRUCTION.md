@@ -67,7 +67,7 @@ A sawtooth profile revolved about the axis gives ring teeth, a tip taper and a r
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size on a T3 plate only, lying down: it is 10 mm across, under T3's 11 mm build height, and 45 mm long. It cannot stand on a D40 or D25 plate (45 mm against their 15 mm build height), and lying down it is longer than those plates are across. Print the whole implant lying on its side on a T3 plate.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Lay it on its side on a T3 plate and print the whole implant. Standing up it is 45 mm tall, far more than the 15 mm a D40 or D25 plate allows, and lying down it is longer than those plates are across.
 
 ## Regulatory route
 

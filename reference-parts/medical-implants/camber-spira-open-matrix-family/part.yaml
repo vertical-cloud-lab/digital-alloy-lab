@@ -1,11 +1,11 @@
 slug: camber-spira-open-matrix-family
-part: Camber SPIRA-C Open Matrix cervical cage, 15 x 18 mm, 9 mm, 7 deg (AM Ti-6Al-4V)
+part: Camber SPIRA-C Open Matrix cervical cage SPC-1518-0709, 15 x 18 mm, 9 mm, 7 deg (AM Ti-6Al-4V)
 catalog_id: camber-spira-open-matrix-family
-generated_utc: '2026-12-17T22:30:28Z'
+generated_utc: '2026-12-17T23:49:54Z'
 fidelity:
-  grade: C
-  reason: footprint, height and lordosis are the GUDID string (S2), order inferred; the spiral-arch frame is an
-    envelope with a window
+  grade: B
+  reason: width, depth, height and lordosis are one GUDID record's stated sizes (S5, structured fields); the arched
+    openings that suggest the open matrix, the window and the teeth are estimates
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (additive manufacturing; process not named)
@@ -17,21 +17,21 @@ sources:
     date: '2024-07-12'
     url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K234077.pdf
     license: US-gov public record
-    used_for: 510(k) summary
+    used_for: AM Ti-6Al-4V per ASTM F3001
   S2:
     title: GUDID device descriptions, SPIRA (openFDA UDI API)
     org: US FDA / NLM
     date: 2026-12
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22SPIRA%22&limit=100
     license: US-gov public record
-    used_for: sizes
+    used_for: the SPIRA size list (brand search)
   S3:
     title: SPIRA technologies (porosity and surface claims)
     org: Camber Spine
     date: '2017'
     url: https://camberspine.squarespace.com/technologies
     license: copyrighted, cited only
-    used_for: up to about 80 percent porosity; roughened surface pore about 500 um
+    used_for: open matrix with arched supports; about 500 um pores and 80 % porosity (maker claims)
   S4:
     title: openFDA 510(k) database record for K234077 (decision date, applicant, product code)
     org: US FDA
@@ -39,26 +39,34 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K234077%22
     license: US-gov public record
     used_for: decision date and applicant
+  S5:
+    title: 'GUDID record SPC-1518-0709: SPIRA-C Open Matrix Cervical Interbody, 15mm x 18mm, 7° Lordotic, 9mm (structured
+      sizes: depth 15 mm, width 18 mm, height 9 mm, angle 7°)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%22SPC-1518-0709%22
+    license: US-gov public record
+    used_for: width, depth, height and lordosis of the modeled size
 dimensions:
   L:
     value: 18.0
     unit: mm
-    source: S2 GUDID string (stated 15 x 18; which is width and which depth is inferred)
-    uncertainty: +-1
+    source: S5 GUDID SPC-1518-0709 (stated width)
+    uncertainty: exact
   W:
     value: 15.0
     unit: mm
-    source: S2 GUDID string (stated)
-    uncertainty: +-1
+    source: S5 GUDID SPC-1518-0709 (stated depth)
+    uncertainty: exact
   H:
     value: 9.0
     unit: mm
-    source: S2 GUDID string (stated height); taken as the tall (anterior) side, est.
-    uncertainty: +-1
+    source: S5 GUDID SPC-1518-0709 (stated height); taken as the tall (anterior) side, est.
+    uncertainty: exact
   lordosis:
     value: 7.0
     unit: deg
-    source: S2 GUDID string (stated)
+    source: S5 GUDID SPC-1518-0709 (stated angle)
     uncertainty: exact
   window_l:
     value: 9.0
@@ -80,48 +88,76 @@ dimensions:
     unit: mm
     source: est.
     uncertainty: +-0.2
+  arch_h:
+    value: 3.6
+    unit: mm
+    source: 'est.: height of the arched side openings, leaving about 1.5-2.5 mm rails top and bottom; S3 describes
+      an open matrix with arched supports but gives no sizes'
+    uncertainty: +-1
+  arch_ap:
+    value: 6.0
+    unit: mm
+    source: 'est.: length of each of the two arched openings in the anterior and posterior walls'
+    uncertainty: +-1.5
+  arch_ap_c:
+    value: 4.3
+    unit: mm
+    source: 'est.: their centers, either side of the midline'
+    uncertainty: +-1
+  arch_lat:
+    value: 5.0
+    unit: mm
+    source: 'est.: length of each of the two arched openings in each lateral wall'
+    uncertainty: +-1.5
+  arch_lat_c:
+    value: 3.5
+    unit: mm
+    source: 'est.: their centers, either side of the midline'
+    uncertainty: +-1
 plausible_features:
 - rounded rectangle
-- one large graft window in place of the spiral-arch openings
+- central graft window
+- two arched openings through each side wall, suggesting the open arch matrix
 - teeth
 pins_down:
-- 15 x 18 x 9 mm, 7 deg (S2)
+- 15 x 18 mm, 9 mm, 7 deg (S5, GUDID SPC-1518-0709)
 - pore about 500 um and 80 % porosity are maker claims (S3)
 still_guessed:
-- the spiral-arch structure
+- the real spiral-arch structure (drawn as arched side openings)
 - window
+- whether 9 mm is the anterior height
 - whether 80 % applies to the whole body
 model:
   bbox_mm:
   - 18.0
   - 15.0
-  - 8.892
-  volume_mm3: 1476.5
+  - 9.0
+  volume_mm3: 887.5
   valid_solid: true
-  mass_g_in_original_material: 6.5
-  mass_g_in_AlSi10Mg: 3.9
-  stl_triangles: 1624
+  mass_g_in_original_material: 3.9
+  mass_g_in_AlSi10Mg: 2.4
+  stl_triangles: 3428
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.2371
+      scale: 1.2222
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 18.0
       - 15.0
-      height_mm: 8.89
+      height_mm: 9.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 1.687
+      scale: 1.6667
       up_axis: z
       footprint_dia_mm: 21.0
-      height_mm: 8.89
+      height_mm: 9.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 1.0
       up_axis: y
-      footprint_dia_mm: 19.94
+      footprint_dia_mm: 19.96
       height_mm: 15.0
       fits_full_size: true
   margin_mm: 2.0

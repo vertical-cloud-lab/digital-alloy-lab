@@ -104,9 +104,7 @@ part = Part(
     still_guessed=['heights', 'lordosis', 'strut diameter and layout', 'footprint (GUDID gives no sizes, S6)'],
     min_wall=0.8, min_hole=3.0, section_axis='x',
     method='Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footprint.',
-    print_note='40 x 18 x 12.3 mm: 1.3 mm too tall for T3 (11 mm build height) at full size, and at 41.5 mm across too wide '
-               'for a D40 plate. Print at 0.89x on T3, or the full-size piece lower-11mm (the lower 10.9 mm of the cage, '
-               '40 x 18 mm, on a T3 plate). Strut diameter 1.1 mm.',
+    print_note="{fit} Lying flat it is 12.3 mm tall, 1.3 mm over T3's 11 mm build height, and it is wider across than a D40 plate takes. Print the full-size piece lower-11mm (the lower part of the cage, on a T3 plate), or the whole cage at the scale above.",
     section_suggestion='lower-11mm: the lower 10.9 mm of the cage at full size (40 x 18 x 10.8 mm) on a T3 plate; or a 20 mm '
                        'half-length (20 x 18 x 12.3 mm) on a D40 plate.',
     role='Lateral (and, in smaller sizes, posterior and cervical) truss interbody cage that spans the disc space and carries load while bone grows through the open truss.', view=(1, -1.3, 0.9),

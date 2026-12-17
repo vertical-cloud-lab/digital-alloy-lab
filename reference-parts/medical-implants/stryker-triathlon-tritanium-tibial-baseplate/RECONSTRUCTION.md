@@ -4,7 +4,7 @@ The cementless tibial component of a total knee: it sits on the cut proximal tib
 
 Catalog row `stryker-triathlon-tritanium-tibial-baseplate` in [`../catalog.md`](../catalog.md). Process AMagine laser powder bed fusion (Tritanium), material CP Ti. **Fidelity C**: the footprint comes from a size table (S2) for the same outline, but the table is the all-poly tibia, not the Tritanium baseplate itself, and the keel and pegs are scaled from nothing published; the envelope is a figure-grade estimate
 
-Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), `stryker-triathlon-tritanium-tibial-baseplate.step`, `stryker-triathlon-tritanium-tibial-baseplate.stl`, [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment. STEP and STL files are in the zip on the draft release `reference-parts-medical-implants`, not in git.
+Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`stryker-triathlon-tritanium-tibial-baseplate.step`](stryker-triathlon-tritanium-tibial-baseplate.step), [`stryker-triathlon-tritanium-tibial-baseplate.stl`](stryker-triathlon-tritanium-tibial-baseplate.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
 ![render](render.png)
 
@@ -56,7 +56,7 @@ Kidney outline extruded as a plate with a locking rim, a tapered keel with wings
 
 ## Model and FT-1
 
-- Bounding box 74.0 × 48.5 × 44.0 mm, volume 16.3 cm³ (73.5 g in CP Ti by handbook density; 43.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 74.0 × 48.5 × 44.0 mm, volume 16.4 cm³ (73.8 g in CP Ti by handbook density; 43.7 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.341x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.25 (up axis z, height 44.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.341 (up axis z, height 44.0 mm)
@@ -66,30 +66,4 @@ Kidney outline extruded as a plate with a locking rim, a tapered keel with wings
 
 ## Printing it on FT-1
 
-The tray (74 x 49 mm plus the keel) does not fit FT-1 flat; print the lattice coupon at full size and the tray at 50 % if wanted.
-
-## Regulatory route
-
-- Regulator: FDA 510(k) K123486 (2013-05-03)
-
-## Lattice (representative unit cell)
-
-The outer envelope above is the reconstruction; the porous structure is represented by one parametric unit cell, solved so its computed porosity and pore size match the sourced values (method in `../_lib/medlib.py`). It is a stand-in with the right numbers, not a copy of the maker's lattice.
-
-![lattice](lattice.png)
-
-- Cell type: **voronoi** (Tritanium is a randomized (stochastic) structure; a periodic Voronoi foam stands in for it (S3))
-- Sourced pore um: 458 (S3 stated (Tritanium averages))
-- Sourced porosity pct: 64 (S3 stated)
-- Sourced porous layer mm: 1.212 (S3 stated (cone brochure averages; est. for the baseplate))
-- Modeled: cell 1.91 x 1.91 x 1.91 mm, strut 0.33 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
-- Computed on the model: porosity 64.0 %, pore size 460 um (mean local thickness), largest sphere 805 um, mean void intercept 774 um
-- FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 2.2] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.33 mm full size: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.46 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/tray-and-keel-root-11mm.stl` ([preview](print/tray-and-keel-root-11mm.png)) | 74 x 46.8 x 10.9 | T3 | the whole tray at full size with the root 7.9 mm of its keel and pegs (cut flat there): the plate, its porous underside and the junction where the keel meets the plate; the 48.5 mm depth is trimmed to 46.8 mm |
+{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3, and the lattice coupon at full size.

@@ -44,7 +44,7 @@ part = Part(
     still_guessed=['every envelope dimension (GUDID gives size letters only)', 'dense core thickness'],
     min_wall=0.4, min_hole=0.4, section_axis='y',
     method='Elliptical frustum shell (medlib.frustum_shell), wide end up (proximal).',
-    print_note="The whole cone (50 x 38 mm at the top, 30 mm tall) is taller than FT-1's 11-15 mm build height in every orientation, and wider than D40; print it at 0.5x on D40, or the half-ring-11mm piece (half of the cone's bottom 11 mm) at full size on T3, or the lattice coupon at full size.",
+    print_note="{fit} The cone is taller than FT-1's 11-15 mm build height in every orientation; print the half-ring-11mm piece (half of the cone's bottom 11 mm: the porous wall on its dense inner skin) at full size on T3, and the lattice coupon at full size.",
     section_suggestion='a 36 x 30 mm window of the wall fits D40 at full size',
     role='A metaphyseal cone fills a bone defect under the tibial or femoral component in revision knee surgery: bone grows into its porous outside and cement holds the baseplate keel inside the central cavity.',
     view=(1, -1.3, 0.9),

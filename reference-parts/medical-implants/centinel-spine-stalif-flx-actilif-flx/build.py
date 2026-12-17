@@ -1,7 +1,12 @@
-"""Centinel Spine STALIF L FLX anterior integrated interbody (laser-sintered porous Ti-6Al-4V; FDA 510(k) K173347).
-Reconstruction for issue 579 (grade D): a typical anterior lumbar interbody (ALIF) size; sizes are not tabulated in the summary (S1).
-No pore size or porosity is published in the sources read, so no lattice section is built; the porous body is
-drawn solid in the envelope.
+"""Centinel Spine STALIF M FLX anterior lumbar integrated interbody (laser-sintered porous Ti-6Al-4V; FDA 510(k) K173347).
+The catalog row covers the whole FLX platform (S1: STALIF C FLX, M FLX, L FLX, Lateral-Oblique FLX and ACTILIF FLX).
+This reconstruction is the STALIF M FLX, the anterior lumbar (ALIF) cage with integrated screw fixation. STALIF L FLX
+is the lateral lumbar device (its GUDID sizes run 45-60 mm long, 18 or 22 mm AP) and is not modeled here.
+Reconstruction for issue 579 (grade B): one listed size, GUDID record SMF331312-21 (S4: STALIF M FLX 33 x 13 x 12
+Degrees, 21 AP): 33 mm wide, 13 mm tall, 12 deg lordosis and 21 mm AP. The D-shaped outline, the three integrated
+screw holes (two caudal, one cranial), their 5.5 mm bore and 40 deg tilt, the graft window and the teeth are estimates.
+The porous lattice is described only qualitatively (S1: complex randomized lattice), so no lattice section is built;
+the porous body is drawn solid in the envelope.
 Run with the CadQuery env: python build.py (or python ../_lib/runbuild.py .)
 """
 import math
@@ -12,16 +17,26 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "_lib"))
 from refpart import Dim, Part  # noqa: E402
 import medlib  # noqa: E402
+import refpart  # noqa: E402
 
 SLUG = HERE.name
-S = medlib.sources_from_catalog(SLUG)
+S = medlib.sources_from_catalog(SLUG, used_for={
+    "S1": "the FLX family (C, M, L, Lateral-Oblique FLX and ACTILIF FLX), laser-sintered porous Ti-6Al-4V, integrated fixation",
+}, extra=(
+    refpart.Source("S4", "GUDID record SMF331312-21: STALIF M FLX 33 x 13 x 12 Degrees, 21 AP", "US FDA (GUDID, via openFDA)",
+                   "2026-12", "https://api.fda.gov/device/udi.json?search=version_or_model_number:%22SMF331312-21%22",
+                   "US-gov public record", "width, height, lordosis and AP depth of the modeled size"),))
 d = {
-    "L": Dim(32.0, "est.: typical ALIF width; none stated (S1)", "+-6"),
-    "W": Dim(25.0, "est.: typical ALIF depth; none stated (S1)", "+-4"),
-    "H": Dim(14.0, "est.: typical ALIF height; none stated (S1)", "+-4"),
-    "lordosis": Dim(10.0, "est.: typical lordosis; none stated (S1)", "+-6", unit="deg"),
-    "window_l": Dim(round(32.0 * 0.5, 1), "est.: central graft window, about 50 % of the length", "+-3"),
-    "window_w": Dim(round(25.0 * 0.5, 1), "est.: about 50 % of the width", "+-1"),
+    "L": Dim(33.0, "S4 GUDID SMF331312-21 (stated 33 mm; the mediolateral width, the first number of every M FLX size)", "exact"),
+    "W": Dim(21.0, "S4 GUDID SMF331312-21 (stated 21 AP)", "exact"),
+    "H": Dim(13.0, "S4 GUDID SMF331312-21 (stated 13 mm); taken as the anterior (tall) height, est.", "exact"),
+    "lordosis": Dim(12.0, "S4 GUDID SMF331312-21 (stated 12 degrees)", "exact", unit="deg"),
+    "window_l": Dim(15.0, "est.: central graft window behind the screw-bearing anterior wall", "+-3"),
+    "window_w": Dim(9.0, "est.", "+-2"),
+    "window_y": Dim(-1.5, "est.: window center, behind the anterior wall that carries the screws", "+-1.5"),
+    "screw_d": Dim(5.5, "est.: bore for a lumbar integrated screw (screw sizes not read)", "+-0.8"),
+    "screw_x": Dim(8.5, "est.: the two caudal screws either side of the midline; the cranial one on it", "+-2"),
+    "screw_tilt": Dim(40.0, "est.: screw tilt from the horizontal, toward the endplates", "+-8", unit="deg"),
     "tooth_pitch": Dim(1.5, "est.: endplate teeth", "+-0.4"),
     "tooth_depth": Dim(0.6, "est.", "+-0.2"),
 }
@@ -29,21 +44,31 @@ D = {k: float(v.value) for k, v in d.items()}
 span = D["W"]
 h_low = D["H"] - span * math.tan(math.radians(D["lordosis"]))
 cage = medlib.interbody_cage(
-    "d-shape", D["L"], D["W"], h_low, D["H"], lord_axis="y", 
-    windows=[(0.0, 0.0, D["window_l"], D["window_w"], 1.5)],
+    "d-shape", D["L"], D["W"], h_low, D["H"], lord_axis="y",
+    windows=[(0.0, D["window_y"], D["window_l"], D["window_w"], 2.0)],
     tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"])
+# integrated screw holes: they enter the convex anterior face (+y), run back through the anterior wall and leave
+# through an endplate; two caudal (down) at +-screw_x and one cranial (up) on the midline
+t = math.radians(D["screw_tilt"])
+for x, up in ((-D["screw_x"], -1), (D["screw_x"], -1), (0.0, 1)):
+    p0 = (x, D["W"] / 2 + 3.0 + 3.0 * math.cos(t), -up * (1.0 + 3.0 * math.sin(t)))
+    p1 = (x, p0[1] - 30.0 * math.cos(t), p0[2] + up * 30.0 * math.sin(t))
+    cage = cage.cut(medlib.wp(medlib.cyl_between(p0, p1, D["screw_d"] / 2)))
 part = Part(
-    slug=SLUG, name="Centinel Spine STALIF L FLX ALIF cage, typical size (laser-sintered Ti-6Al-4V)",
-    catalog_id=SLUG, material="Ti-6Al-4V", process="LPBF (laser sintered; S1)", grade="D",
-    grade_reason="no dimension stated; a typical ALIF envelope",
+    slug=SLUG, name="Centinel Spine STALIF M FLX anterior lumbar integrated cage SMF331312-21, 33 x 21 mm, 13 mm, 12 deg (laser-sintered Ti-6Al-4V)",
+    catalog_id=SLUG, material="Ti-6Al-4V", process="LPBF (laser sintered; S1)", grade="B",
+    grade_reason="width, AP depth, height and lordosis are one GUDID record's stated size (S4); the outline, screw holes, window and teeth are estimates",
     sources=S, dims=d,
-    plausible=["d-shape outline", "central graft window", "teeth"],
-    pins_down=["family type, material and process only (S1)"],
-    still_guessed=["all dimensions", "the integrated plate and screws are omitted"],
+    plausible=["D-shaped outline (flat posterior edge, convex anterior face)", "three integrated screw holes through the anterior wall, two caudal and one cranial",
+               "central graft window", "teeth"],
+    pins_down=["33 mm wide, 21 mm AP, 13 mm, 12 deg (S4, GUDID SMF331312-21)", "laser-sintered porous Ti-6Al-4V with integrated fixation (S1)"],
+    still_guessed=["outline", "number, size and angle of the screw holes", "whether 13 mm is the anterior height",
+                   "window", "the randomized porous lattice (drawn solid)"],
     min_wall=0.5, min_hole=1.0, section_axis="x",
-    method="D-shape outline extruded, wedge across the depth, with a graft window and teeth.",
-    print_note="Fits FT-1 on a T3 plate at reduced scale if needed; envelope only.",
-    role="Placed from the front of the abdomen into the disc space (ALIF), with integrated screws that fix it to the adjacent vertebrae without a separate plate.",
-    view=(1, -1.3, 0.9),
+    method="D-shaped outline extruded and cut by a lordotic wedge across the AP depth, with a graft window and teeth "
+           "(medlib.interbody_cage); three 5.5 mm screw bores cut through the anterior wall at 40 deg toward the endplates.",
+    print_note="{fit} Print the whole cage lying on one endplate.",
+    role="Placed from the front of the abdomen into a lower lumbar disc space (ALIF); screws through its anterior wall fix it to the vertebrae above and below, so no separate anterior plate is needed.",
+    view=(1, 1.3, 0.9),
 )
 medlib.finish_implant(part, cage, HERE, lattice=None, field_meta=medlib.field_meta(SLUG))

@@ -1,7 +1,7 @@
 slug: kls-martin-ips-implants-mandibular-reconstruction
 part: KLS Martin IPS mandibular reconstruction plate, 100 x 8 x 2.5 mm, 120 deg in-plane arc
 catalog_id: kls-martin-ips-implants-mandibular-reconstruction
-generated_utc: '2026-12-17T22:25:11Z'
+generated_utc: '2026-12-17T23:48:39Z'
 fidelity:
   grade: B
   reason: the main envelope ranges (thickness, width, length, pitch, curvature) are stated in the 510(k) comparison
@@ -46,13 +46,19 @@ dimensions:
     source: S1 stated range 90-180 deg in plane
     uncertainty: range
   hole_d:
-    value: 2.0
+    value: 2.4
     unit: mm
-    source: S1 stated screw diameter 2.0-3.2 mm; the smallest used as the hole
-    uncertainty: range
+    source: 'est.: clearance hole for the 2.0 mm screws at the low end of S1 (screws 2.0-3.2 mm)'
+    uncertainty: +-0.3
+  end_metal:
+    value: 3.0
+    unit: mm
+    source: 'est.: least metal between an end hole and the plate end'
+    uncertainty: min
 plausible_features:
 - a plain constant-curvature arc
-- round ends with no lobes
+- half-round ends with no lobes
+- hole size (2.4 mm clearance for 2.0 mm screws, est.) and count
 - no countersinks or threads
 - flat (no out-of-plane bend)
 pins_down:
@@ -62,35 +68,35 @@ still_guessed:
 - hole positions and any thinning between holes
 model:
   bbox_mm:
-  - 89.628
-  - 29.873
+  - 86.405
+  - 28.492
   - 2.5
-  volume_mm3: 1897.3
+  volume_mm3: 1829.1
   valid_solid: true
-  mass_g_in_original_material: 8.6
-  mass_g_in_AlSi10Mg: 5.1
-  stl_triangles: 3716
+  mass_g_in_original_material: 8.2
+  mass_g_in_AlSi10Mg: 4.9
+  stl_triangles: 3644
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.2295
+      scale: 1.271
       up_axis: z
-      turn_deg: 12.0
+      turn_deg: 11.0
       footprint_mm:
-      - 87.67
-      - 38.23
+      - 84.97
+      - 36.48
       height_mm: 2.5
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3994
+      scale: 0.4143
       up_axis: z
-      footprint_dia_mm: 89.63
+      footprint_dia_mm: 86.41
       height_mm: 2.5
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2321
+      scale: 0.2407
       up_axis: z
-      footprint_dia_mm: 89.63
+      footprint_dia_mm: 86.41
       height_mm: 2.5
       fits_full_size: false
   margin_mm: 2.0

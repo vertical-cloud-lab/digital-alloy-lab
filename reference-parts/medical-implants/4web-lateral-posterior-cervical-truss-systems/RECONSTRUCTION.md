@@ -17,6 +17,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S3 | [Cervical Spine Truss System 510(k) summary](https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173159.pdf) (US FDA, 2018-01-08) | US-gov public record | 510(k) summary |
 | S4 | [Bone Mineralization and Spinal Fusion Evaluation of a Truss-based Interbody Fusion Device](https://doi.org/10.1097/brs.0000000000004256) (Kiapour A et al., Spine, 2022) | copyrighted, cited only | strut diameters of the truss study |
 | S5 | [openFDA 510(k) database record for K171351 (decision date, applicant, product code)](https://api.fda.gov/device/510k.json?search=k_number:%22K171351%22) (US FDA, 2026-12) | US-gov public record | decision date and applicant |
+| S6 | [GUDID record LSTS-MD1814-50-SP (4WEB Medical lateral truss cage)](https://api.fda.gov/device/udi.json?search=version_or_model_number:%22LSTS-MD1814-50-SP%22) (US FDA (GUDID, via openFDA), 2026-12) | US-gov public record | confirms sterile metallic interbody cage records; no description or size is given, so no dimension is taken |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -49,6 +50,7 @@ Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footpr
 - heights
 - lordosis
 - strut diameter and layout
+- footprint (GUDID gives no sizes, S6)
 - **Plausible, not from evidence:** whole truss layout (taken from the ASTS reconstruction)
 - **Plausible, not from evidence:** height and lordosis
 - **Plausible, not from evidence:** endplate rims
@@ -61,20 +63,12 @@ Same open-truss construction as the ASTS reconstruction at the 18 x 40 mm footpr
   - D40 (39.8 mm, 15 mm tall): largest scale 0.862 (up axis z, height 12.28 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.501 (up axis z, height 12.28 mm)
 - Fine features: none flagged
-- Full-size section that fits: Print at 0.89x on T3 (12.3 mm tall at full size, T3 takes 11 mm), or a 20 mm half-length section at full size.
+- Full-size section that fits: lower-11mm: the lower 10.9 mm of the cage at full size (40 x 18 x 10.8 mm) on a T3 plate; or a 20 mm half-length (20 x 18 x 12.3 mm) on a D40 plate.
 
 ## Printing it on FT-1
 
-40 x 18 x 12.3 mm: 0.3 mm too tall for T3 at full size; print at 0.89x or as a half-length section. Strut diameter 1.1 mm.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.89x, on T3 (112 x 51 mm, 11 mm tall). Lying flat it is 12.3 mm tall, 1.3 mm over T3's 11 mm build height, and it is wider across than a D40 plate takes. Print the full-size piece lower-11mm (the lower part of the cage, on a T3 plate), or the whole cage at the scale above.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K171351 (2017-09); K172392 (2017-11); K173159 (2018-01)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/lower-11mm.stl` ([preview](print/lower-11mm.png)) | 40 x 18 x 10.8 | T3 | the lower 10.9 mm of the truss cage at full size |

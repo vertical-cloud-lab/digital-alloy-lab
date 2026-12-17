@@ -1,7 +1,7 @@
 slug: spinal-elements-lucent-3d
 part: Spinal Elements Lucent 3D lumbar cage, 10 x 32 mm, 10 mm, 5 deg typical size (AM Ti-6Al-4V ELI, K203254)
 catalog_id: spinal-elements-lucent-3d
-generated_utc: '2026-12-17T22:40:53Z'
+generated_utc: '2026-12-17T23:50:09Z'
 fidelity:
   grade: D
   reason: S1 gives only the shape ('generally box-shaped with various holes'); the size is a Lucent-family GUDID
@@ -105,34 +105,34 @@ model:
   bbox_mm:
   - 32.0
   - 10.0
-  - 9.918
-  volume_mm3: 1693.3
+  - 10.0
+  volume_mm3: 1688.0
   valid_solid: true
   mass_g_in_original_material: 7.5
   mass_g_in_AlSi10Mg: 4.5
-  stl_triangles: 3516
+  stl_triangles: 2540
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.1091
-      up_axis: z
+      scale: 1.1
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 32.0
       - 10.0
-      height_mm: 9.92
+      height_mm: 10.0
       fits_full_size: true
     D40 (39.8 mm, 15 mm tall):
       scale: 1.097
       up_axis: z
       footprint_dia_mm: 32.64
-      height_mm: 9.92
+      height_mm: 10.0
       fits_full_size: true
     D25 (24.8 mm, 15 mm tall):
       scale: 0.6373
       up_axis: z
       footprint_dia_mm: 32.64
-      height_mm: 9.92
+      height_mm: 10.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on:

@@ -52,7 +52,7 @@ part = Part(
     min_wall=0.5, min_hole=1.0, section_axis="y",
     method="Bullet outline extruded to the stated height (0 deg, so no wedge slope); window, teeth and inserter "
            "hole cut from it.",
-    print_note="Fits FT-1 at full size lying on its side (9 mm tall): print the whole spacer on T3 or D40.",
+    print_note="{fit} Lay it on its side (lying flat it is 12 mm tall, over T3's 11 mm) and print the whole spacer.",
     role="A posterior lumbar interbody spacer that restores disc height and holds bone graft while the vertebrae "
          "fuse; pedicle screws carry most of the load.",
     view=(1, -1.3, 0.9),

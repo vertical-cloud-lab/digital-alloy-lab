@@ -39,8 +39,8 @@ part = Part(
     still_guessed=['every envelope dimension', 'the Morse taper bore profile'],
     min_wall=0.4, min_hole=0.4, section_axis='y',
     method='Elliptical frustum shell (medlib.frustum_shell), wide end up.',
-    print_note='Fits FT-1 at full size (38 x 32 mm, 32 mm tall).',
-    section_suggestion='the whole sleeve fits FT-1',
+    print_note='{fit} Print the ring-slice-11mm piece (the sleeve\'s bottom 11 mm ring at full size, with the porous outer wall and the stem bore) on T3 or D40, and the lattice coupon at full size.',
+    section_suggestion='an 11 mm ring sliced from the bottom of the sleeve fits T3 and D40 at full size',
     role="A sleeve fills the metaphysis in revision knee surgery: the tibial tray's stem sits in its taper and bone grows into its porous outside.",
     view=(1, -1.3, 0.9),
 )

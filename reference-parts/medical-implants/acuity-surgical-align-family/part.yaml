@@ -1,8 +1,8 @@
 slug: acuity-surgical-align-family
-part: Align Lumbar and Align Cervical Interbody Fusion Systems, A-Link Z, Ventris, Tera and..., 40 x 22 mm, 13 mm
-  tall, 7 deg (3D-printed Ti-6Al-4V ELI)
+part: 'Align: Align Ti Lateral Interbody 22x40x13 7°; modeled 40 x 22 mm, 13 mm tall, 7 deg (3D-printed Ti-6Al-4V
+  ELI)'
 catalog_id: acuity-surgical-align-family
-generated_utc: '2026-12-17T23:40:42Z'
+generated_utc: '2026-12-17T23:50:38Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth

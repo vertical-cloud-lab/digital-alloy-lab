@@ -1,0 +1,112 @@
+slug: orthofundamentals-trellis-si
+part: 'Trellis SI Joint Fusion System: 11mm x 60mm Fully Threaded Trellis SI Joint...; modeled 11 x 60 mm (3D-printed
+  Ti-6Al-4V ELI)'
+catalog_id: orthofundamentals-trellis-si
+generated_utc: '2026-12-17T23:46:33Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM (electron beam melting)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K212962: TRELLIS\x99 SI Joint Fusion System"
+    org: US FDA (applicant Orthofundamentals, LLC)
+    date: '2022-04-11'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212962.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Orthofundamentals%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S3:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22TRELLIS%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  major_d:
+    value: 11
+    unit: mm
+    source: S3 GUDID device_sizes of 'Trellis SI Joint Fusion System | 11mm x 60mm Fully Threaded Trellis SI Joint
+      Fusion Screw' (stated)
+    uncertainty: exact
+  length:
+    value: 60
+    unit: mm
+    source: S3 GUDID device_sizes of 'Trellis SI Joint Fusion System | 11mm x 60mm Fully Threaded Trellis SI Joint
+      Fusion Screw' (stated)
+    uncertainty: exact
+plausible_features:
+- ring teeth in place of a helical thread
+- tip taper
+- cannula
+- hex drive
+- cross fenestrations
+- the porous region is drawn solid in the envelope
+pins_down:
+- major_d 11 (S3 GUDID device_sizes of 'Trellis SI Joint Fusion System | 11mm x 60mm Fully Threaded...)
+- length 60 (S3 GUDID device_sizes of 'Trellis SI Joint Fusion System | 11mm x 60mm Fully Threaded...)
+still_guessed:
+- thread pitch and depth
+- tip, drive and fenestrations
+- porous region
+model:
+  bbox_mm:
+  - 11.0
+  - 11.0
+  - 60.0
+  volume_mm3: 3349.1
+  valid_solid: true
+  mass_g_in_original_material: 14.8
+  mass_g_in_AlSi10Mg: 8.9
+  stl_triangles: 14590
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0
+      up_axis: x
+      turn_deg: 46.0
+      footprint_mm:
+      - 48.27
+      - 46.98
+      height_mm: 11.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5917
+      up_axis: y
+      footprint_dia_mm: 60.51
+      height_mm: 11.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3438
+      up_axis: y
+      footprint_dia_mm: 60.51
+      height_mm: 11.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: orthofundamentals-trellis-si.step
+  stl: orthofundamentals-trellis-si.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212962 (2022-04)
+  site: sacroiliac
+  status: production; FDA cleared 2022-04 [S1]

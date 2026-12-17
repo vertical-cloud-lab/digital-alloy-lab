@@ -53,9 +53,7 @@ part = Part(
                    "window layout", "corner radius", "teeth", "porous structure"],
     min_wall=0.5, min_hole=1.0, section_axis="x",
     method="Rounded rectangle extruded and cut by a wedge across the width (lateral lordosis); a graft window and teeth cut from it.",
-    print_note="Does not fit FT-1 whole at full size: its thinnest extent is the 18 mm width, so it stands at least "
-               "18 mm tall in any orientation, over T3's 11 mm and D40's 15 mm. Print print/lower-half-11mm.stl (the "
-               "lower half at full size, on T3), or the whole cage at 0.70x on D40.",
+    print_note="{fit} Its thinnest extent, the 18 mm width, is more than T3's 11 mm and D40's 15 mm build heights, so it is taller than both allow in any orientation. Print the full-size piece lower-half-11mm (the lower half, on T3), or the whole cage at the scale above.",
     role="Placed from the side of the patient (lateral lumbar interbody fusion) into the disc space, it spans the vertebral ring, restores height and holds bone graft; supplemental fixation is usually added.",
     view=(1, -1.3, 0.9),
 )

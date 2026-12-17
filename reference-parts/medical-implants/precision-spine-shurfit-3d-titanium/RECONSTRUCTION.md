@@ -65,7 +65,7 @@ Banana outline extruded and cut by a wedge sloping across the width (convex side
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size only on a D40 plate, lying on its convex side (12 mm tall, about 31 mm across). It does not fit T3: 15 mm tall lying flat and 12 mm tall on its side, against T3's 11 mm.
+The whole part fits FT-1 at full size on D40 (39.8 mm, 15 mm tall). Lay it on its convex side on the D40 plate and print it whole. It is taller than T3 allows in every orientation (15 mm lying flat and 12 mm on its side, against T3's 11 mm).
 
 ## Regulatory route
 

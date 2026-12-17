@@ -67,10 +67,7 @@ part = Part(
     min_wall=0.8, min_hole=3.0, section_axis="x",
     method="A sawtooth profile revolved about the axis gives ring teeth, a tip taper and a rounded trailing end; a "
            "cannula, hex recess and alternating cross fenestrations are cut.",
-    print_note="Fits FT-1 at full size on a T3 plate only, lying down: it is 10 mm across, under T3's 11 mm build "
-               "height, and 45 mm long. It cannot stand on a D40 or D25 plate (45 mm against their 15 mm build "
-               "height), and lying down it is longer than those plates are across. Print the whole implant lying "
-               "on its side on a T3 plate.",
+    print_note='{fit} Lay it on its side on a T3 plate and print the whole implant. Standing up it is 45 mm tall, far more than the 15 mm a D40 or D25 plate allows, and lying down it is longer than those plates are across.',
     role="Threaded through the ilium and across the sacroiliac joint into the sacrum over a guidewire, it fixes and fuses "
          "the joint (or fixes a pelvic fracture) while bone grows into its porous surface and fenestrations.",
     view=(1, -1.3, 0.8),

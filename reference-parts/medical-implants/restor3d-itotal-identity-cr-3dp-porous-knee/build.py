@@ -54,9 +54,7 @@ part = Part(
     min_wall=1.5, min_hole=None, section_axis="x",
     method="Kidney outline with a posterior notch extruded 4 mm, a 3 mm locking rim on top and a tapered keel with "
            "wings below (medlib.tibial_baseplate).",
-    print_note="The tray does not fit FT-1 at full size (the keel makes it 35 mm tall). Print the plate with the "
-               "root of its keel, cut flat below the plate, as an 11 mm tall full-size piece on T3 (70 x 46 mm "
-               "footprint).",
+    print_note='{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3.',
     section_suggestion="the whole plate with the first 4 mm of the keel, 11 mm tall, fits T3 at full size",
     role="The tibial half of a total knee: fixed cementlessly to the resected top of the tibia by bone ingrowth into "
          "its porous underside and its keel, it holds the polyethylene insert that the CoCrMo femoral component "

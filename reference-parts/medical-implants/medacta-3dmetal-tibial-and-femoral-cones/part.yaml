@@ -1,7 +1,7 @@
 slug: medacta-3dmetal-tibial-and-femoral-cones
 part: Medacta 3DMetal tibial cone, size M, 25 mm high (estimated footprint)
 catalog_id: medacta-3dmetal-tibial-and-femoral-cones
-generated_utc: '2026-12-17T23:33:06Z'
+generated_utc: '2026-12-17T23:49:16Z'
 fidelity:
   grade: C
   reason: the height is stated (S1) but no footprint is; a stated height alone gives a partial envelope, so the

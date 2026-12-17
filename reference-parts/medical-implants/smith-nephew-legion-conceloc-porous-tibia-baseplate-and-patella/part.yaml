@@ -1,7 +1,7 @@
 slug: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella
 part: Smith+Nephew LEGION CONCELOC porous tibial baseplate (estimated envelope, 4 fins and 2 lugs)
 catalog_id: smith-nephew-legion-conceloc-porous-tibia-baseplate-and-patella
-generated_utc: '2026-12-17T22:27:41Z'
+generated_utc: '2026-12-17T23:49:43Z'
 fidelity:
   grade: D
   reason: only fin and lug counts are stated (S1); the footprint and fin sizes are plausible
@@ -55,11 +55,27 @@ dimensions:
     unit: mm
     source: 'est.: keel length below the plate'
     uncertainty: +-5
-  wing_span:
-    value: 34.0
+  post_fin:
+    value: 17.0
     unit: mm
-    source: 'est.: keel wing (fin) span'
-    uncertainty: +-6
+    source: 'est.: reach of each of the two large posterior fins from the stem axis (S1 states two posterior and
+      two anterior fins)'
+    uncertainty: +-5
+  ant_fin:
+    value: 10.0
+    unit: mm
+    source: 'est.: reach of each of the two small anterior fins from the stem axis'
+    uncertainty: +-4
+  fin_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: fin thickness'
+    uncertainty: +-0.5
+  fin_depth:
+    value: 16.5
+    unit: mm
+    source: 'est.: fins run down the upper 55 % of the stem'
+    uncertainty: +-5
   peg_d:
     value: 8.0
     unit: mm
@@ -73,7 +89,8 @@ dimensions:
 plausible_features:
 - central stem as a cone
 - two lugs as pegs
-- 'fin shape: one wing plate stands in for four fins'
+- 'four fins as thin tapered plates: two large posterior-medial and posterior-lateral, two small anterior (S1 gives
+  the count and sides; their size and angles are estimates)'
 pins_down:
 - 4 fins and 2 lugs (S1)
 - porosity 80 %, pore 228-633 um (S2)
@@ -85,11 +102,11 @@ model:
   - 72.0
   - 46.548
   - 36.0
-  volume_mm3: 13040.2
+  volume_mm3: 13063.0
   valid_solid: true
-  mass_g_in_original_material: 57.8
-  mass_g_in_AlSi10Mg: 34.8
-  stl_triangles: 2612
+  mass_g_in_original_material: 57.9
+  mass_g_in_AlSi10Mg: 34.9
+  stl_triangles: 2674
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

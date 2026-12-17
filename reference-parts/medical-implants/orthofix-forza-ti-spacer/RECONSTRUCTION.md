@@ -67,7 +67,7 @@ Bullet outline extruded to the stated height (0 deg, so no wedge slope); window,
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size lying on its side (9 mm tall): print the whole spacer on T3 or D40.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Lay it on its side (lying flat it is 12 mm tall, over T3's 11 mm) and print the whole spacer.
 
 ## Regulatory route
 

@@ -65,9 +65,8 @@ part = Part(
     min_wall=0.5, min_hole=1.0, section_axis="x",
     method="Banana outline extruded and cut by a wedge sloping across the width (convex side taller); two graft "
            "windows along the arc midline and teeth stepping along the length.",
-    print_note="Fits FT-1 at full size only on a D40 plate, lying on its convex side (12 mm tall, about 31 mm "
-               "across). It does not fit T3: 15 mm tall lying flat and 12 mm tall on its side, against T3's 11 mm.",
-    section_suggestion="Full part fits D40 lying on its side; print it whole there.",
+    print_note="{fit} Lay it on its convex side on the D40 plate and print it whole. It is taller than T3 allows in every orientation (15 mm lying flat and 12 mm on its side, against T3's 11 mm).",
+    section_suggestion='Full part fits D40 lying on its side; print it whole there.',
     role="Placed through one side of the spine into the disc space (transforaminal lumbar interbody fusion) to "
          "restore height and hold graft while the vertebrae fuse.",
     view=(1, -1.3, 0.9),

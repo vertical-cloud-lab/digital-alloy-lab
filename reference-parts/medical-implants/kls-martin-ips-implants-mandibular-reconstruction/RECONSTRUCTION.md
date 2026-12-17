@@ -18,7 +18,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Annular sector (polyline outline) extruded to thickness with 2 mm holes at 8 mm pitch along the arc.
+Curved bar (polyline outline: an annular sector closed by half-round ends) extruded to thickness, with 2.4 mm clearance holes at the stated 8 mm pitch along the centerline; as many holes as leave at least 3 mm of metal between the end holes and the ends (twelve on a 100 mm plate).
 
 ## Dimensions
 
@@ -29,7 +29,8 @@ Annular sector (polyline outline) extruded to thickness with 2 mm holes at 8 mm 
 | `thick` | 2.5 mm | S1 stated range 1.0-3.0 mm | range |
 | `pitch` | 8 mm | S1 stated (hole pitch 8 mm or greater) | min |
 | `arc` | 120 deg | S1 stated range 90-180 deg in plane | range |
-| `hole_d` | 2 mm | S1 stated screw diameter 2.0-3.2 mm; the smallest used as the hole | range |
+| `hole_d` | 2.4 mm | est.: clearance hole for the 2.0 mm screws at the low end of S1 (screws 2.0-3.2 mm) | +-0.3 |
+| `end_metal` | 3 mm | est.: least metal between an end hole and the plate end | min |
 
 ## What the evidence pins down
 
@@ -40,32 +41,25 @@ Annular sector (polyline outline) extruded to thickness with 2 mm holes at 8 mm 
 - real patient shape (the plate follows the patient's jaw)
 - hole positions and any thinning between holes
 - **Plausible, not from evidence:** a plain constant-curvature arc
-- **Plausible, not from evidence:** round ends with no lobes
+- **Plausible, not from evidence:** half-round ends with no lobes
+- **Plausible, not from evidence:** hole size (2.4 mm clearance for 2.0 mm screws, est.) and count
 - **Plausible, not from evidence:** no countersinks or threads
 - **Plausible, not from evidence:** flat (no out-of-plane bend)
 
 ## Model and FT-1
 
-- Bounding box 89.6 × 29.9 × 2.5 mm, volume 1.9 cm³ (8.6 g in CP Ti by handbook density; 5.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 86.4 × 28.5 × 2.5 mm, volume 1.8 cm³ (8.2 g in CP Ti by handbook density; 4.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.23 (up axis z, height 2.5 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.399 (up axis z, height 2.5 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.232 (up axis z, height 2.5 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.27 (up axis z, height 2.5 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.414 (up axis z, height 2.5 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.241 (up axis z, height 2.5 mm)
 - Fine features: none flagged
 - Full-size section that fits: the whole plate fits FT-1
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (100 x 33 mm footprint, flat on the plate).
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall). Lay it flat on the plate face.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K163579 (2017-11-21)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/whole-part.stl` ([preview](print/whole-part.png)) | 89.6 x 29.9 x 2.5 | T3 | the whole plate at full size, flat: 2.5 mm bar, screw holes and the curved outline |

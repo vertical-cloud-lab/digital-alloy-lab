@@ -266,6 +266,78 @@ SECTIONS = {
         ("chin-slab-11mm", "box", dict(x0=-54.0, x1=54.0, y0=-78.0, y1=-31.0, z0=-0.1, z1=10.9), 1.0,
          "the chin and front of the jaw at full size, the lower 10.9 mm of the body, flat on its lower border"),
     ],
+    "carlsmed-aprevo-personalized-interbody": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "corelink-foundation-3d-f3d-interbody": [
+        ("lower-slab-11mm", "box", dict(x0=-18.0, x1=18.0, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "corelink-f3d-corpectomy": [
+        ("end-15mm", "box", dict(x0=-8.5, x1=8.5, y0=-7.0, y1=7.0, z0=-23.1, z1=-8.1), 1.0,
+         'the lower 14.9 mm of the corpectomy cage at full size: its end teeth, open core and side windows'),
+    ],
+    "degen-medical-solar-and-psi": [
+        ("lower-slab-11mm", "box", dict(x0=-17.5, x1=17.5, y0=-13.5, y1=13.5, z0=-8.1, z1=2.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "innovasis-txti-axti-titanium-ibf": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "mirus-3d-printed-interbody-family": [
+        ("lower-slab-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-15.5, y1=15.5, z0=-7.1, z1=3.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "pro-surgical-proam": [
+        ("lower-slab-11mm", "box", dict(x0=-19.5, x1=19.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "choicespine-triton-si-joint-fixation": [
+        ("tip-end-15mm", "box", dict(x0=-6.5, x1=6.5, y0=-6.5, y1=6.5, z0=-0.1, z1=14.9), 1.0,
+         'the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula'),
+    ],
+    "nexxt-spine-trelloss": [
+        ("lower-slab-11mm", "box", dict(x0=-23.0, x1=23.0, y0=-11.5, y1=11.5, z0=-7.1, z1=3.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "cutting-edge-spine-t-fix-3dsi": [
+        ("tip-end-15mm", "box", dict(x0=-6.25, x1=6.25, y0=-6.25, y1=6.25, z0=-0.1, z1=14.9), 1.0,
+         'the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula'),
+    ],
+    "acuity-surgical-align-family": [
+        ("lower-slab-11mm", "box", dict(x0=-20.5, x1=20.5, y0=-11.5, y1=11.5, z0=-6.6, z1=4.4), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "xenix-medical-si-fixation-and-solace": [
+        ("tip-end-15mm", "box", dict(x0=-6.5, x1=6.5, y0=-6.5, y1=6.5, z0=-0.1, z1=14.9), 1.0,
+         'the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula'),
+    ],
+    "medtronic-titan-endoskeleton-am": [
+        ("lower-slab-11mm", "box", dict(x0=-28.0, x1=28.0, y0=-13.5, y1=13.5, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "paradigm-spine-fortilink-tiplus": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-10.6, z1=0.4), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "promethean-dynamis-si": [
+        ("tip-end-15mm", "box", dict(x0=-6.75, x1=6.75, y0=-6.75, y1=6.75, z0=-0.1, z1=14.9), 1.0,
+         'the leading 14.9 mm of the screw at full size, printed standing on its cut face: the tapered tip, the ring teeth and the cannula'),
+    ],
+    "renovis-kyocera-s-series-cages": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "shanghai-iatrical-interbody-lumbar": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
+    "shanghai-sanyou-am-lumbar-cages": [
+        ("lower-slab-11mm", "box", dict(x0=-18.5, x1=18.5, y0=-14.0, y1=14.0, z0=-6.1, z1=4.9), 1.0,
+         'the lower 10.9 mm of the part at full size, cut flat: its lower endplate teeth, graft window and walls'),
+    ],
 }
 
 

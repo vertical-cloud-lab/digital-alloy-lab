@@ -63,7 +63,7 @@ Banana outline extruded and cut by a wedge sloping across the width (convex side
 
 ## Printing it on FT-1
 
-Fits FT-1 at full size (10 mm tall lying flat): print the whole cage lying flat on T3.
+The whole part fits FT-1 at full size on T3 (112 x 51 mm, 11 mm tall) and D40 (39.8 mm, 15 mm tall). Print the whole cage lying flat.
 
 ## Regulatory route
 

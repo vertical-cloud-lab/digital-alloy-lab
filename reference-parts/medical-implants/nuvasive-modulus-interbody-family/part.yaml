@@ -1,11 +1,12 @@
 slug: nuvasive-modulus-interbody-family
-part: NuVasive Modulus ALIF, 28 x 34 mm, about 8 mm mean height, 10 deg (AM Ti-6Al-4V ELI)
+part: NuVasive Modulus ALIF, 34 x 28 mm, 8 mm posterior height, 10 deg (AM Ti-6Al-4V ELI, GUDID 1921022P2)
 catalog_id: nuvasive-modulus-interbody-family
-generated_utc: '2026-12-17T22:45:36Z'
+generated_utc: '2026-12-17T23:49:48Z'
 fidelity:
-  grade: C
-  reason: only a GUDID description gives 8 x 34 x 28 mm and 10 deg (AP and lateral order uncertain); the shape and
-    the porous regions are typical for the class.
+  grade: B
+  reason: width, depth, height and lordosis are one listed implant's stated size (GUDID 1921022P2, S6); which end
+    the 8 mm height is measured at is inferred (posterior), and the shape and porous regions are typical for the
+    class.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: powder bed fusion (AM; solid and porous structures built together)
@@ -38,7 +39,7 @@ sources:
     date: 2026-12
     url: https://api.fda.gov/device/udi.json?search=brand_name:%22Modulus%22&limit=100
     license: US-gov public record
-    used_for: 'GUDID description: 8 mm, 34 x 28 mm, 10 deg'
+    used_for: 'GUDID brand search: the number order (height x width x length) and the 6 mm, 30 deg size'
   S5:
     title: openFDA 510(k) database record for K172123 (decision date, applicant, product code)
     org: US FDA
@@ -46,26 +47,35 @@ sources:
     url: https://api.fda.gov/device/510k.json?search=k_number:%22K172123%22
     license: US-gov public record
     used_for: decision date and applicant
+  S6:
+    title: 'GUDID record 1921022P2: Modulus ALIF, 8x34x28mm 10° (sterile; K193593)'
+    org: US FDA (GUDID, via openFDA)
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=version_or_model_number:%221921022P2%22
+    license: US-gov public record
+    used_for: width 34 mm, depth 28 mm, height 8 mm and 10 deg lordosis of the modeled size
 dimensions:
   L:
     value: 34.0
     unit: mm
-    source: S4 GUDID (stated; AP/lateral order uncertain)
-    uncertainty: +-6
+    source: 'S6 GUDID 1921022P2 (stated: 34, the medial-lateral width; Modulus strings read height x width x length,
+      as the TLIF-A strings in S4 step 7-14 mm, then 9/11/14 mm, then 30/34/40 mm)'
+    uncertainty: exact
   W:
     value: 28.0
     unit: mm
-    source: S4 GUDID (stated)
-    uncertainty: +-6
+    source: 'S6 GUDID 1921022P2 (stated: 28, the anterior-posterior depth)'
+    uncertainty: exact
   H:
-    value: 10.4
+    value: 8.0
     unit: mm
-    source: 'est.: the stated 8 mm taken as the mean height (anterior 10.4 mm at 10 deg over 28 mm)'
-    uncertainty: +-2
+    source: 'S6 GUDID 1921022P2 (stated: 8 mm); taken as the posterior height, est.: S4 lists 6 mm at 30 deg over
+      the same 28 mm depth (1921037P2), impossible as an anterior or mean height'
+    uncertainty: exact
   lordosis:
     value: 10.0
     unit: deg
-    source: S4 GUDID (stated)
+    source: 'S6 GUDID 1921022P2 (stated: 10 deg)'
     uncertainty: exact
   win_l:
     value: 22.0
@@ -87,6 +97,16 @@ dimensions:
     unit: mm
     source: est.
     uncertainty: +-0.2
+  inserter_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: threaded inserter hole in the anterior face'
+    uncertainty: +-1
+  inserter_depth:
+    value: 5.0
+    unit: mm
+    source: 'est.: blind hole in the 5.5 mm anterior wall, stopping short of the cavity'
+    uncertainty: +-1.5
 plausible_features:
 - D-shaped outline
 - central cavity
@@ -94,58 +114,60 @@ plausible_features:
 - inserter hole
 - porous surfaces drawn solid; pore size and porosity are not published
 pins_down:
-- 28 x 34 mm and 10 deg (S4); 8 mm (S4, which dimension it is is uncertain)
+- 34 x 28 mm footprint, 8 mm height and 10 deg (S6, GUDID 1921022P2)
+- number order height x width x length (S4 strings)
 still_guessed:
-- which of 8 mm is anterior or mean
-- AP vs lateral order
+- 8 mm as the posterior height (inferred from the 6 mm, 30 deg size)
+- outline shape
 - cavity
+- teeth
 - porous layers
 model:
   bbox_mm:
   - 34.0
   - 28.0
-  - 10.235
-  volume_mm3: 3312.8
+  - 12.937
+  volume_mm3: 4432.0
   valid_solid: true
-  mass_g_in_original_material: 14.7
-  mass_g_in_AlSi10Mg: 8.8
-  stl_triangles: 1696
+  mass_g_in_original_material: 19.6
+  mass_g_in_AlSi10Mg: 11.8
+  stl_triangles: 1264
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.0747
+      scale: 0.8503
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 34.0
       - 28.0
-      height_mm: 10.24
-      fits_full_size: true
+      height_mm: 12.94
+      fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.9342
       up_axis: z
       footprint_dia_mm: 38.32
-      height_mm: 10.24
+      height_mm: 12.94
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.5428
       up_axis: z
       footprint_dia_mm: 38.32
-      height_mm: 10.24
+      height_mm: 12.94
       fits_full_size: false
   margin_mm: 2.0
-  fits_full_size_on:
-  - T3 (112 x 51 mm, 11 mm tall)
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 1.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.9342
   fine_features:
   - 'smallest channel/hole 0.4 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+  - 'smallest channel/hole 0.374 mm at 0.934 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.934x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: nuvasive-modulus-interbody-family.step
   stl: nuvasive-modulus-interbody-family.stl
   render: render.png
-section_suggestion: Full part fits FT-1; print whole.
+section_suggestion: A full-size slice of the lower 10.8 mm (posterior wall, cavity and teeth) fits T3.
 field:
   field: medical-implants
   regulator: FDA 510(k) K172123 (2017-10); K172341 (2017-10); K210271 (2021-03)

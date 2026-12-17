@@ -1,4 +1,4 @@
-# Align Lumbar and Align Cervical Interbody Fusion Systems, A-Link Z, Ventris, Tera and..., 40 x 22 mm, 13 mm tall, 7 deg (3D-printed Ti-6Al-4V ELI): reconstruction
+# Align: Align Ti Lateral Interbody 22x40x13 7°; modeled 40 x 22 mm, 13 mm tall, 7 deg (3D-printed Ti-6Al-4V ELI): reconstruction
 
 Placed from the side, through the psoas (lateral lumbar interbody fusion), to restore disc height and hold bone graft; its long footprint rests on the strong outer rim of the endplates.
 

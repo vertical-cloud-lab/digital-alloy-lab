@@ -53,7 +53,7 @@ Kidney outline with a posterior notch extruded 4 mm, a 3 mm locking rim on top a
 
 ## Model and FT-1
 
-- Bounding box 70.0 × 45.1 × 35.0 mm, volume 14.0 cm³ (62.1 g in Ti-6Al-4V by handbook density; 37.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 70.0 × 45.1 × 35.0 mm, volume 14.1 cm³ (62.5 g in Ti-6Al-4V by handbook density; 37.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.429x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.314 (up axis z, height 35.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.429 (up axis z, height 35.0 mm)
@@ -63,16 +63,8 @@ Kidney outline with a posterior notch extruded 4 mm, a 3 mm locking rim on top a
 
 ## Printing it on FT-1
 
-The tray does not fit FT-1 at full size (the keel makes it 35 mm tall). Print the plate with the root of its keel, cut flat below the plate, as an 11 mm tall full-size piece on T3 (70 x 46 mm footprint).
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.42x, on D40 (39.8 mm, 15 mm tall). Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K243768 (2025-05-19)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/tray-and-keel-root-11mm.stl` ([preview](print/tray-and-keel-root-11mm.png)) | 70 x 45.1 x 10.9 | T3 | the whole tray at full size with the root 7.9 mm of its keel and pegs (cut flat there): the plate, its porous underside and the junction where the keel meets the plate |

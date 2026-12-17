@@ -57,11 +57,11 @@ Rounded box extruded and cut by the lordotic wedge (medlib.interbody_cage), then
 
 ## Model and FT-1
 
-- Bounding box 32.0 × 10.0 × 9.9 mm, volume 1.7 cm³ (7.5 g in Ti-6Al-4V ELI by handbook density; 4.5 g in AlSi10Mg), valid solid: True.
+- Bounding box 32.0 × 10.0 × 10.0 mm, volume 1.7 cm³ (7.5 g in Ti-6Al-4V ELI by handbook density; 4.5 g in AlSi10Mg), valid solid: True.
 - **FT-1:** fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.11 (up axis z, height 9.92 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 1.1 (up axis z, height 9.92 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.637 (up axis z, height 9.92 mm)
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 1.1 (up axis y, height 10.0 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 1.1 (up axis z, height 10.0 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.637 (up axis z, height 10.0 mm)
 - Fine features: none flagged
 
 ## Printing it on FT-1

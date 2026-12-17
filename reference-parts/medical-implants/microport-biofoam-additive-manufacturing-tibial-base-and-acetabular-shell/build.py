@@ -39,7 +39,7 @@ part = Part(
     still_guessed=['every dimension', 'material (not read)'],
     min_wall=0.5, min_hole=0.5, section_axis='y',
     method='Kidney outline plate with keel and pegs (medlib.tibial_baseplate).',
-    print_note='Does not fit FT-1 at full size; print at 50 %.',
+    print_note='{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3.',
     section_suggestion='a 36 x 30 mm window of the plate fits D40 at full size',
     role='The tibial base of a total knee with a porous foam surface for cementless fixation, holding the polyethylene insert.',
     view=(1, -1.3, -0.8),

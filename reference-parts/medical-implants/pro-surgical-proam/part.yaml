@@ -1,15 +1,15 @@
 slug: pro-surgical-proam
-part: ProAM ALIF System and ProAM ACDF System, 38 x 27 mm, 12 mm tall, 6 deg (3D-printed Ti-6Al-4V ELI)
+part: ProAM fixated ALIF 3-hole 38 x 27 x 12 mm, 6 deg; modeled 38 x 27 mm, 12 mm tall, 6 deg (3D-printed Ti-6Al-4V
+  ELI)
 catalog_id: pro-surgical-proam
-generated_utc: '2026-12-17T23:40:25Z'
+generated_utc: '2026-12-17T23:50:19Z'
 fidelity:
   grade: B
   reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
     and holes are plausible
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: 'Additive manufacturing implied: material is ASTM F3001/F2924, the specifications for powder bed fusion
-  Ti-6Al-4V'
+process: 'powder bed fusion (inferred: the material is specified to ASTM F3001/F2924, the PBF Ti-6Al-4V standards)'
 material: Ti-6Al-4V ELI
 sources:
   S1:

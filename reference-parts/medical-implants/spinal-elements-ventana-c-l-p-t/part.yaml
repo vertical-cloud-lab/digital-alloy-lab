@@ -1,0 +1,148 @@
+slug: spinal-elements-ventana-c-l-p-t
+part: Ventana C cervical interbody 14 x 11 x 6 mm, 7 deg; modeled 14 x 11 mm, 6 mm tall, 7 deg (3D-printed Ti-6Al-4V
+  ELI)
+catalog_id: spinal-elements-ventana-c-l-p-t
+generated_utc: '2026-12-17T23:45:17Z'
+fidelity:
+  grade: B
+  reason: the modeled size's envelope is stated in a public record (GUDID or the 510(k) summary); windows, teeth
+    and holes are plausible
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (powder bed fusion type not stated)
+material: Ti-6Al-4V ELI
+sources:
+  S1:
+    title: "510(k) summary K222833: Ventana\x99 C Spinal System"
+    org: US FDA (applicant Spinal Elements, Inc.)
+    date: '2023-05-19'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf22/K222833.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S2:
+    title: "510(k) summary K231252: Ventana\x99 L Spinal System"
+    org: US FDA (applicant Spinal Elements, Inc.)
+    date: '2023-06-30'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231252.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S3:
+    title: '510(k) summary K260506: Ventana® P/T Lumbar Interbody System'
+    org: US FDA (applicant Spinal Elements, Inc.)
+    date: '2026-05-15'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260506.pdf
+    license: US-gov public record
+    used_for: device description, material and manufacturing method, performance tests, predicates
+  S4:
+    title: openFDA 510(k) database records
+    org: US FDA (openFDA)
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/510k.json?search=applicant:%22Spinal%20Elements%22
+    license: US-gov public record
+    used_for: K-numbers, decision dates, product codes
+  S5:
+    title: GUDID records (openFDA UDI API)
+    org: US FDA / NLM AccessGUDID
+    date: '2026-12-17'
+    url: https://api.fda.gov/device/udi.json?search=brand_name:%22Ventana%22
+    license: US-gov public record
+    used_for: catalog sizes in device descriptions
+dimensions:
+  L:
+    value: 14
+    unit: mm
+    source: S5 GUDID '14MM X 11MM X 6MM 7 deg VENTANA C' (stated)
+    uncertainty: exact
+  W:
+    value: 11
+    unit: mm
+    source: S5 (stated)
+    uncertainty: exact
+  lordosis:
+    value: 7
+    unit: deg
+    source: S5 (stated)
+    uncertainty: exact
+  H:
+    value: 6
+    unit: mm
+    source: S5 (stated)
+    uncertainty: exact
+  tooth_pitch:
+    value: 1.2
+    unit: mm
+    source: 'est.: endplate teeth'
+    uncertainty: +-0.4
+  tooth_depth:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.2
+plausible_features:
+- outline
+- graft window
+- endplate teeth
+- inserter hole
+- the porous lattice is drawn solid in the envelope
+pins_down:
+- L 14 (S5 GUDID '14MM X 11MM X 6MM 7 deg VENTANA C' (stated))
+- W 11 (S5 (stated))
+- lordosis 7 (S5 (stated))
+- H 6 (S5 (stated))
+still_guessed:
+- window sizes and positions
+- tooth form
+- inserter thread
+- porous lattice
+model:
+  bbox_mm:
+  - 14.0
+  - 11.0
+  - 6.0
+  volume_mm3: 594.7
+  valid_solid: true
+  mass_g_in_original_material: 2.6
+  mass_g_in_AlSi10Mg: 1.6
+  stl_triangles: 812
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.8333
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 14.0
+      - 11.0
+      height_mm: 6.0
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 2.2306
+      up_axis: z
+      footprint_dia_mm: 16.05
+      height_mm: 6.0
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.3636
+      up_axis: y
+      footprint_dia_mm: 15.11
+      height_mm: 11.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: spinal-elements-ventana-c-l-p-t.step
+  stl: spinal-elements-ventana-c-l-p-t.stl
+  render: render.png
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K222833 (2023-05); K231252 (2023-06); K260506 (2026-05)
+  site: spine
+  status: production; FDA cleared 2023-05 [S1], latest listed clearance 2026-05 [S3]

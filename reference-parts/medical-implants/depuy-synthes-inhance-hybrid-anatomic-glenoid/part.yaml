@@ -1,0 +1,149 @@
+slug: depuy-synthes-inhance-hybrid-anatomic-glenoid
+part: DePuy Synthes INHANCE Hybrid Anatomic Glenoid, printed porous central post of the Medium (26.5 mm) glenoid
+  (AM Ti-6Al-4V, K212933; polyethylene not modeled)
+catalog_id: depuy-synthes-inhance-hybrid-anatomic-glenoid
+generated_utc: '2026-12-17T23:52:45Z'
+fidelity:
+  grade: D
+  reason: the glenoid sizes are stated (S1, S2) but nothing about the printed post is; its size and shape are estimates
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: additive manufacturing (S1; process not named)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 510(k) summary K212933, INHANCE Hybrid Anatomic Glenoid Implants
+    org: US FDA (510(k) summary)
+    date: '2022-06-08'
+    url: https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212933.pdf
+    license: US-gov public record
+    used_for: the additively manufactured Ti-6Al-4V central fixation post, the polyethylene compression molded onto
+      it, the five glenoid sizes (Medium 26.5 mm), the post disassembly test
+  S2:
+    title: GUDID records for INHANCE (openFDA UDI API)
+    org: US FDA / NLM GUDID
+    date: 2026-12
+    url: https://api.fda.gov/device/udi.json?search=brand_name:"INHANCE"
+    license: US-gov public record
+    used_for: 'GUDID 5100-26-522: Hybrid Uniti Glenoid Medium, 26.5 mm, cemented'
+dimensions:
+  glenoid_d:
+    value: 26.5
+    unit: mm
+    source: 'S1 and S2 (stated: Medium glenoid diameter); sets the scale of the post only'
+    uncertainty: exact
+  post_d:
+    value: 9.0
+    unit: mm
+    source: 'est.: central post diameter, about a third of the glenoid''s'
+    uncertainty: +-2
+  post_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: post length proud of the polyethylene''s back face'
+    uncertainty: +-3
+  tip_r:
+    value: 2.5
+    unit: mm
+    source: 'est.: rounded tip'
+    uncertainty: +-1
+  flute_n:
+    value: 4
+    unit: count
+    source: 'est.: shallow anti-rotation flutes'
+    uncertainty: +-2
+  flute_w:
+    value: 1.6
+    unit: mm
+    source: 'est.: flute width'
+    uncertainty: +-0.5
+  flute_depth:
+    value: 0.8
+    unit: mm
+    source: 'est.: flute depth'
+    uncertainty: +-0.3
+  neck_d:
+    value: 6.0
+    unit: mm
+    source: 'est.: neck inside the polyethylene, under the head flange (the undercut the molding locks on; S1 reports
+      a post disassembly test)'
+    uncertainty: +-1.5
+  neck_len:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  head_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: head flange molded into the polyethylene'
+    uncertainty: +-2
+  head_t:
+    value: 1.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+plausible_features:
+- a 9 mm post standing 12 mm proud, rounded tip, four shallow flutes
+- a 12 mm head flange and 6 mm neck inside the polyethylene
+- the porous structure is drawn solid
+pins_down:
+- one additively manufactured Ti-6Al-4V central fixation post per glenoid (S1)
+- polyethylene compression molded onto it (S1)
+- Medium glenoid 26.5 mm (S1, S2)
+still_guessed:
+- every dimension of the post
+- the porous structure (S1 only says it matches K202716 and K203108)
+- how the post locks into the polyethylene
+model:
+  bbox_mm:
+  - 11.993
+  - 11.996
+  - 16.3
+  volume_mm3: 958.9
+  valid_solid: true
+  mass_g_in_original_material: 4.2
+  mass_g_in_AlSi10Mg: 2.6
+  stl_triangles: 2570
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9172
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 12.0
+      - 16.3
+      height_mm: 11.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.2508
+      up_axis: x
+      footprint_dia_mm: 18.56
+      height_mm: 11.99
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 1.121
+      up_axis: y
+      footprint_dia_mm: 18.56
+      height_mm: 12.0
+      fits_full_size: true
+  margin_mm: 2.0
+  fits_full_size_on:
+  - D40 (39.8 mm, 15 mm tall)
+  - D25 (24.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)
+files:
+  step: depuy-synthes-inhance-hybrid-anatomic-glenoid.step
+  stl: depuy-synthes-inhance-hybrid-anatomic-glenoid.stl
+  render: render.png
+section_suggestion: the whole post is small enough to print at full size
+field:
+  field: medical-implants
+  regulator: FDA 510(k) K212933 (2022-06-08)
+  site: shoulder
+  status: production; FDA cleared 2022-06 [S1]

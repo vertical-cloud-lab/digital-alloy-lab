@@ -1,7 +1,7 @@
 slug: anatomics-csiro-titanium-calcaneus-2014
 part: Anatomics / CSIRO titanium calcaneus, 2014 (generic adult heel-bone shape, EBM Ti-6Al-4V)
 catalog_id: anatomics-csiro-titanium-calcaneus-2014
-generated_utc: '2026-12-17T23:42:36Z'
+generated_utc: '2026-12-17T23:47:30Z'
 fidelity:
   grade: D
   reason: the sources give no dimensions (patient specific); the envelope is a typical adult calcaneus and the shape
@@ -42,14 +42,16 @@ dimensions:
     source: 'est.: height from the plantar tuberosity to the top of the posterior facet, about 40-48 mm'
     uncertainty: +-5
   tub_h:
-    value: 36.0
+    value: 30.0
     unit: mm
-    source: 'est.: height of the posterior tuberosity (raw model, before scaling)'
+    source: 'est.: height of the posterior tuberosity in the raw model, before scaling to H; its top sits below
+      the posterior facet'
     uncertainty: +-5
   sust_out:
     value: 10.0
     unit: mm
-    source: 'est.: medial overhang of the sustentaculum tali beyond the body (raw model)'
+    source: 'est.: medial overhang of the sustentaculum tali beyond the body (raw model; adult shelf about 10-12
+      mm)'
     uncertainty: +-3
   boehler:
     value: 30.0
@@ -71,43 +73,43 @@ still_guessed:
 model:
   bbox_mm:
   - 80.0
-  - 41.99
-  - 43.931
-  volume_mm3: 56304.3
-  valid_solid: false
-  mass_g_in_original_material: 249.4
-  mass_g_in_AlSi10Mg: 150.3
-  stl_triangles: 3226
+  - 41.873
+  - 44.0
+  volume_mm3: 56248.5
+  valid_solid: true
+  mass_g_in_original_material: 249.2
+  mass_g_in_AlSi10Mg: 150.2
+  stl_triangles: 4196
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.262
+      scale: 0.2627
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
       - 80.0
-      - 43.93
-      height_mm: 41.99
+      - 44.0
+      height_mm: 41.87
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3572
+      scale: 0.3582
       up_axis: y
-      footprint_dia_mm: 87.5
-      height_mm: 41.99
+      footprint_dia_mm: 82.44
+      height_mm: 41.87
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2466
+      scale: 0.2574
       up_axis: z
-      footprint_dia_mm: 84.35
-      height_mm: 43.93
+      footprint_dia_mm: 80.8
+      height_mm: 44.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.3572
+  best_scale: 0.3582
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.358x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: anatomics-csiro-titanium-calcaneus-2014.step
   stl: anatomics-csiro-titanium-calcaneus-2014.stl

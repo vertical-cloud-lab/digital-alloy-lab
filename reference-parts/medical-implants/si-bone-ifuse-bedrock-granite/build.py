@@ -78,10 +78,7 @@ part = Part(
                    "head and post sizes", "pore structure", "whether only the sleeve is printed (S1 does not say)"],
     min_wall=1.0, min_hole=2.0, section_axis="x",
     method="A sawtooth profile revolved about the axis gives the threaded sleeve; a post, a cylindrical head and a rod slot are added; a thin cannula runs through the sleeve.",
-    print_note="At 57 mm overall it is short enough for T3's 112 mm length, but lying down the 11.5 mm tulip head is "
-               "taller than T3's 11 mm build height, and standing up it is far taller than the 15 mm of a D40 or D25 "
-               "plate. Print it at 0.95x lying on a T3 plate, or the full-size piece end-15mm (the first 15 mm of the "
-               "threaded sleeve, 9.5 mm across, standing on a D40 plate).",
+    print_note="{fit} At 57 mm overall it is short enough for T3's 112 mm length, but lying down the 11.5 mm tulip head is taller than T3's 11 mm build height, and standing up it is far taller than the 15 mm a D40 or D25 plate allows. Print it at the scale above lying on a T3 plate, or the full-size piece end-15mm (the tip of the threaded sleeve, standing on a D40 plate).",
     section_suggestion="end-15mm: the first 15 mm of the threaded sleeve at full size (9.5 x 9.5 x 14.8 mm), standing on "
                        "a D40 plate; the 11.5 mm head is taller than T3 allows lying down.",
     role="Placed from the sacrum through the SI joint into the ilium (sacral-alar-iliac trajectory), it anchors a spinal fusion rod construct to the pelvis and fuses the SI joint through its porous sleeve.",

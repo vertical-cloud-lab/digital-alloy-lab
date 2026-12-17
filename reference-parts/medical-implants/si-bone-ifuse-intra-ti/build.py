@@ -47,8 +47,7 @@ part = Part(
     still_guessed=["all dimensions", "shape", "pore structure"],
     min_wall=1.0, min_hole=2.0, section_axis="y",
     method="Bullet outline extruded to a constant height; a window and teeth are cut.",
-    print_note="Fits FT-1 at full size lying flat on a T3 or D40 plate (25 x 12 x 8 mm), but every dimension is a "
-               "guess.",
+    print_note='{fit} Print the whole implant lying flat; every dimension is a guess.',
     role="Placed inside the sacroiliac joint space (between the sacrum and ilium) rather than across it, it holds the joint and lets bone grow through it to fuse it.",
     view=(1, -1.3, 0.9),
 )

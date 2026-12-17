@@ -49,7 +49,7 @@ Kidney outline plate with rim, short keel and four pegs (medlib.tibial_baseplate
 
 ## Model and FT-1
 
-- Bounding box 70.0 × 45.6 × 31.0 mm, volume 12.4 cm³ (54.9 g in Ti-6Al-4V by handbook density; 33.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 70.0 × 45.6 × 31.0 mm, volume 12.4 cm³ (55.1 g in Ti-6Al-4V by handbook density; 33.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.484x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.355 (up axis z, height 31.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.484 (up axis z, height 31.0 mm)
@@ -59,16 +59,8 @@ Kidney outline plate with rim, short keel and four pegs (medlib.tibial_baseplate
 
 ## Printing it on FT-1
 
-Does not fit FT-1 at full size; print at 50 %.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.48x, on D40 (39.8 mm, 15 mm tall). Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3.
 
 ## Regulatory route
 
 - Regulator: FDA 510(k) K202194 (2020-11-25); K213781 (2022-01-18); K240678 (2024-06-18)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/tray-and-keel-root-11mm.stl` ([preview](print/tray-and-keel-root-11mm.png)) | 70 x 45.6 x 10.9 | T3 | the whole tray at full size with the root 7.9 mm of its keel and pegs (cut flat there): the plate, its porous underside and the junction where the keel meets the plate |

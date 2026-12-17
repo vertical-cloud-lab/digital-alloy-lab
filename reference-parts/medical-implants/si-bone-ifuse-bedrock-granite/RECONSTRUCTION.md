@@ -68,7 +68,7 @@ A sawtooth profile revolved about the axis gives the threaded sleeve; a post, a 
 
 ## Printing it on FT-1
 
-At 57 mm overall it is short enough for T3's 112 mm length, but lying down the 11.5 mm tulip head is taller than T3's 11 mm build height, and standing up it is far taller than the 15 mm of a D40 or D25 plate. Print it at 0.95x lying on a T3 plate, or the full-size piece end-15mm (the first 15 mm of the threaded sleeve, 9.5 mm across, standing on a D40 plate).
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.95x, on T3 (112 x 51 mm, 11 mm tall). At 57 mm overall it is short enough for T3's 112 mm length, but lying down the 11.5 mm tulip head is taller than T3's 11 mm build height, and standing up it is far taller than the 15 mm a D40 or D25 plate allows. Print it at the scale above lying on a T3 plate, or the full-size piece end-15mm (the tip of the threaded sleeve, standing on a D40 plate).
 
 ## Regulatory route
 

@@ -42,7 +42,7 @@ part = Part(
     still_guessed=['keel geometry', 'peg shape and spacing', 'the solid versus porous split on the underside'],
     min_wall=0.4, min_hole=0.4, section_axis='y',
     method='Kidney outline extruded as a plate with a locking rim, a tapered keel with wings and four tapered pegs from medlib.tibial_baseplate.',
-    print_note='The tray (74 x 49 mm plus the keel) does not fit FT-1 flat; print the lattice coupon at full size and the tray at 50 % if wanted.',
+    print_note='{fit} Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3, and the lattice coupon at full size.',
     section_suggestion='a 36 x 30 mm window of the plate with one peg fits D40 at full size',
     role='The cementless tibial component of a total knee: it sits on the cut proximal tibia, bone grows into its porous underside, keel and pegs, and it locks the polyethylene insert that the femoral component rides on.',
     view=(1, -1.3, -0.8),

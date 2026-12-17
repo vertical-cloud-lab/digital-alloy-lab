@@ -62,7 +62,7 @@ part = Part(
     min_wall=0.5, min_hole=1.0, section_axis="y",
     method="Bullet outline with a lordotic wedge along the length, window, teeth and inserter hole; lattice as a "
            "separate coupon.",
-    print_note="Fits FT-1 at full size (8 mm tall lying flat): print the whole cage and the lattice coupon.",
+    print_note='{fit} Print the whole cage lying flat, and the lattice coupon.',
     role="Placed in the disc space from behind (posterior lumbar interbody fusion), usually in pairs, to restore "
          "height and hold graft while the vertebrae fuse.",
     view=(1, -1.3, 0.9),

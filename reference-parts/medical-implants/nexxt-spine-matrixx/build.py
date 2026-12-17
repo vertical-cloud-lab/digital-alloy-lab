@@ -55,10 +55,7 @@ part = Part(
     still_guessed=["porosity (est. 65 %)", "cell type", "frame thickness", "window size", "teeth"],
     min_wall=0.5, min_hole=1.0, section_axis="x",
     method="Rounded rectangle with a large vertical cavity and teeth; the lattice section is a coupon.",
-    print_note="Does not fit FT-1 whole at full size: lying flat it is 12 mm tall, 1 mm over T3's 11 mm (on its side "
-               "it is 22 mm tall), and at 60 mm long it is too long for D40 or D25. Print print/lower-11mm.stl (the "
-               "lower 10.9 mm of the cage at full size, on T3) and the lattice coupon, or the whole cage at 0.91x on "
-               "T3.",
+    print_note="{fit} Lying flat it is 12 mm tall, 1 mm over T3's 11 mm build height (on its side it is 22 mm tall), and at 60 mm long it is longer than D40 or D25 are across. Print the full-size piece lower-11mm (the lower part of the cage, on T3) and the lattice coupon, or the whole cage at the scale above.",
     role="Placed from the side (lateral lumbar interbody fusion) into the disc space, it restores height and holds bone graft inside its lattice and cavity.",
     view=(1, -1.3, 0.9),
 )

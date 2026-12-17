@@ -19,7 +19,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Method
 
-Kidney outline plate, tapered central stem with a wing plate and two lug pegs (medlib.tibial_baseplate).
+Kidney outline plate, tapered central stem and two lug pegs (medlib.tibial_baseplate), plus four fins drawn in plain CadQuery: two large posterior fins at 30 deg behind the medial-lateral line and two small anterior fins at 45 deg in front of it.
 
 ## Dimensions
 
@@ -31,7 +31,10 @@ Kidney outline plate, tapered central stem with a wing plate and two lug pegs (m
 | `rim_h` | 3 mm | est.: insert locking rim height | +-1 |
 | `keel_d` | 14 mm | est.: keel root diameter; typical for a stemmed tray | +-3 |
 | `keel_len` | 30 mm | est.: keel length below the plate | +-5 |
-| `wing_span` | 34 mm | est.: keel wing (fin) span | +-6 |
+| `post_fin` | 17 mm | est.: reach of each of the two large posterior fins from the stem axis (S1 states two posterior and two anterior fins) | +-5 |
+| `ant_fin` | 10 mm | est.: reach of each of the two small anterior fins from the stem axis | +-4 |
+| `fin_t` | 2 mm | est.: fin thickness | +-0.5 |
+| `fin_depth` | 16.5 mm | est.: fins run down the upper 55 % of the stem | +-5 |
 | `peg_d` | 8 mm | est.: peg root diameter | +-1.5 |
 | `peg_len` | 12 mm | est.: peg length | +-4 |
 
@@ -46,11 +49,11 @@ Kidney outline plate, tapered central stem with a wing plate and two lug pegs (m
 - fin positions
 - **Plausible, not from evidence:** central stem as a cone
 - **Plausible, not from evidence:** two lugs as pegs
-- **Plausible, not from evidence:** fin shape: one wing plate stands in for four fins
+- **Plausible, not from evidence:** four fins as thin tapered plates: two large posterior-medial and posterior-lateral, two small anterior (S1 gives the count and sides; their size and angles are estimates)
 
 ## Model and FT-1
 
-- Bounding box 72.0 × 46.5 × 36.0 mm, volume 13.0 cm³ (57.8 g in Ti-6Al-4V by handbook density; 34.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 72.0 × 46.5 × 36.0 mm, volume 13.1 cm³ (57.9 g in Ti-6Al-4V by handbook density; 34.9 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.417x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.306 (up axis z, height 36.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.417 (up axis z, height 36.0 mm)
@@ -60,7 +63,7 @@ Kidney outline plate, tapered central stem with a wing plate and two lug pegs (m
 
 ## Printing it on FT-1
 
-Does not fit FT-1 at full size; print the lattice coupon at full size and the tray at 50 %.
+The whole part does not fit FT-1 at full size; the largest scale that fits is 0.41x, on D40 (39.8 mm, 15 mm tall). Print the tray-and-keel-root-11mm piece (the whole tray at full size with the root of its keel and pegs, cut flat) on T3, and the lattice coupon at full size.
 
 ## Regulatory route
 
@@ -78,11 +81,3 @@ The outer envelope above is the reconstruction; the porous structure is represen
 - Modeled: cell 1.5 x 1.5 x 1.5 mm, strut 0.179 mm (cell size from the sourced pore size, strut diameter from the sourced porosity)
 - Computed on the model: porosity 79.9 %, pore size 429 um (mean local thickness), largest sphere 736 um, mean void intercept 747 um
 - FT-1 coupon `print/lattice-coupon.stl` (in the release zip): [8.0, 8.0, 4.0] mm, fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall); smallest wall 0.179 mm full size: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.429 mm full size: near FT-1's resolution (< 0.8 mm, est.)
-
-## FT-1 pieces cut from this model
-
-Cut by [`../make_print_sections.py`](../make_print_sections.py); the STL and STEP files are in the release zip, and each piece's `.json` beside its preview records the fit.
-
-| Piece | Size (mm) | Bed | What it tests |
-|---|---|---|---|
-| `print/tray-and-keel-root-11mm.stl` ([preview](print/tray-and-keel-root-11mm.png)) | 72 x 46.5 x 10.9 | T3 | the whole tray at full size with the root 7.9 mm of its keel and pegs (cut flat there): the plate, its porous underside and the junction where the keel meets the plate |

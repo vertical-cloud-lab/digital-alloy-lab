@@ -37,6 +37,8 @@ d = {
     'win_w': Dim(14.0, 'est.', '+-3'),
     'tooth_pitch': Dim(1.6, 'est.: endplate teeth', '+-0.4'),
     'tooth_depth': Dim(0.6, 'est.', '+-0.2'),
+    'inserter_d': Dim(5.0, 'est.: threaded inserter hole in the anterior face', '+-1'),
+    'inserter_depth': Dim(5.0, 'est.: blind hole in the 5.5 mm anterior wall, stopping short of the cavity', '+-1.5'),
 }
 D = {k: float(v.value) for k, v in d.items()}
 h_post = D["H"]                                                     # posterior (flat edge, -y)
@@ -45,7 +47,10 @@ cage = medlib.interbody_cage(
     'd-shape', D["L"], D["W"], h_post, h_ant, lord_axis='y',
     windows=[(0, 1.5, D["win_l"], D["win_w"], 4.0)],
     side_windows=[],
-    tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"], inserter_d=5.0, inserter_side="+y")
+    tooth_pitch=D["tooth_pitch"], tooth_depth=D["tooth_depth"], inserter_d=0.0)
+# the inserter hole is cut here: medlib's "+y" inserter tool sits outside the part (y 14-22 mm on a 28 mm deep cage)
+cage = cage.cut(cq.Workplane("XZ").circle(D["inserter_d"] / 2).extrude(D["inserter_depth"] + 0.5)
+                .translate((0, D["W"] / 2 + 0.5, 0)))
 lat = None
 part = Part(
     slug=SLUG, name='NuVasive Modulus ALIF, 34 x 28 mm, 8 mm posterior height, 10 deg (AM Ti-6Al-4V ELI, GUDID 1921022P2)',
@@ -62,9 +67,7 @@ part = Part(
     min_wall=1.0, min_hole=0.4, section_axis='x',
     method='D-shaped outline cut by a lordotic wedge from the stated 8 mm at the back to 12.9 mm at the front, '
            'central cavity, teeth and inserter hole.',
-    print_note='Does not fit FT-1 whole at full size: lying flat it is 12.9 mm tall at the front, over T3\'s 11 mm, '
-               'and about 38 mm across, over the 35.8 mm D40 takes inside its margin; on its side it is 28 mm tall. '
-               'Print the whole cage at 0.92x on D40, or a full-size lower slice on T3.',
+    print_note="{fit} Lying flat it is taller at the front than T3's 11 mm build height. A full-size slice of the lower part (posterior wall, cavity and teeth) fits T3.",
     section_suggestion='A full-size slice of the lower 10.8 mm (posterior wall, cavity and teeth) fits T3.',
     role='Anterior lumbar interbody spacer placed through the abdomen to hold disc height and graft until the vertebrae fuse.', view=(1, -1.3, 0.9),
 )
