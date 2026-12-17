@@ -6,6 +6,13 @@ send is [`facilities-request.md`](facilities-request.md); this page holds every 
 what each answer changes. The routes, their sizing and their cost are in [`out/routes.md`](out/routes.md) (written by
 [`routes.py`](routes.py)); the loads are in [`../design/out/power-budget.md`](../design/out/power-budget.md).
 
+**Both machines, one visit.** The aluminum LPBF (FT-1, PR 294) needs circuits in the same room. Its laser takes
+1PA-3,5 if that circuit is live, and since its $35,000 cut plan of 2026-12-17 it also needs a new 120 V 20 A circuit
+for a chiller. BYU Facilities (a staff member and an electrician) visited CB 154 on the morning of 2026-12-17; what they
+found isn't recorded here yet. So the request covers both machines, and Facilities' notes from the visit come first
+(question V1). [`out/circuits.md`](out/circuits.md) (written by [`circuits.py`](circuits.py)) gives who gets which
+circuit for each answer.
+
 ## What is known about CB 154's power
 
 Two sources, neither of them Facilities:
@@ -31,8 +38,10 @@ on 1PA-3,5 and whether it runs to the blank box; panel 1LH's rating, load and sp
 on both sides of the transformer; and what the twist-lock is for.
 
 Three things follow:
-- **PR 294 (the aluminum LPBF) asks for 1PA-3,5** for its 400 W laser (a 208/240 V 15 A two-pole circuit; LPBF day-0
-  README §3). So the DED can't count on it.
+- **The aluminum LPBF (FT-1, PR 294) plans its 400 W laser on 1PA-3,5** (a 208/240 V 15 A two-pole circuit; IPG wants
+  a breaker of 20 A or less, which the twist-lock's 30 A isn't), **and a new 120 V 20 A circuit for its chiller.** So
+  the DED can't count on 1PA-3,5, the twist-lock goes to the DED, and both machines are best asked for together
+  ([`out/circuits.md`](out/circuits.md)).
 - **The transformer is already 45 kVA**, so running the DED and the atomizer together needs no new transformer: only
   larger fuses and a larger primary breaker, if the conductors allow, and a small panel to split the secondary (route
   (c'') below).
@@ -51,6 +60,10 @@ From [`../design/out/power-budget.md`](../design/out/power-budget.md):
 - **In all:** about 6.4 kVA at most with a JPT-class laser (30.6 A at 208 V single-phase), 7.4 kVA with the Raycus.
 - **A continuous load.** A build day runs four hours or more, so every circuit is loaded to 80 % of its breaker
   (NEC 210.19(A) and 210.20(A)).
+- **Cooling:** building chilled water through a plate exchanger ([`../design/cooling.md`](../design/cooling.md)). If
+  Facilities refuses the tie-in, a chiller of its own (TEYU CWFL-1000BNP: 3.25 kW and 15.6 A at most, 220–240 V)
+  needs its own two-pole 20 A circuit, or a 60 A circuit for the whole DED on a 208 V route
+  ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
 - **Voltage:** 200–240 V single-phase for the laser. The Raycus RFL-C1000 and JPT ask for 220 V ±10 % (198–242 V), IPG
   for 200–240 V. 208 V is inside all three at its nominal value, but ANSI C84.1 allows as little as 187 V at the
   equipment on a 208Y/120 V system, so a 208 V route may need the 208 to 230 V buck-boost (BOM line C08). The
@@ -62,7 +75,7 @@ From [`../design/out/power-budget.md`](../design/out/power-budget.md):
 <!-- fits-table:start -->
 | Route | What Facilities would do | JPT-class 1 kW | BOM's Raycus 1 kW | Raycus 1.5 kW (the highest draw) | Largest laser, strict (JPT-class / Raycus-class) |
 |---|---|---|---|---|---|
-| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; PR 294 has asked for it | no | no | no | none / none (300 W with the heater managed) |
+| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; FT-1's laser is planned on it (`circuits.py`) | no | no | no | none / none (300 W with the heater managed) |
 | (b'') The existing 120/208 V three-phase 30 A twist-lock, if its circuit is free | Confirm the circuit is free and dedicated, label it, and extend it in EMT from the sink into the enclosure (about 9 m) to an L21-30R at the DED; blank the sink's receptacle so the circuit serves the DED only | yes | no | no | 1,200 W / 900 W |
 | (b') A new 208 V 40 A two-pole circuit (with a neutral) from panel 1PA | A 2-pole 40 A breaker in 1PA, #8 copper (two hots and a neutral) and a #10 ground in 3/4 in. EMT, about 25 m, to a lockable 60 A disconnect and a 50 A receptacle at the DED | yes | heater managed | no | 1,050 W / 800 W |
 | (b'60) A new 208 V 60 A two-pole circuit (for a 1.5 kW laser) | As (b') with a 60 A breaker and #6 copper | yes | yes | yes | 2,100 W / 1,600 W |
@@ -79,17 +92,25 @@ Each answer has a place in the model: the key in [`../design/power_budget.py`](.
 `FACILITY` table to change, after which `python custom-ded/design/power_budget.py` and
 `python custom-ded/day0/routes.py` rerun every scenario and route.
 
+### V. The visit of 2026-12-17
+
+| # | Question | Why it matters | Model key |
+|---|---|---|---|
+| V1 | What did you find on December 17? Panel 1PA's directory, spare spaces, rating and present load; 1PA-3,5's breaker and where it ends; the twist-lock's panel and breaker; anything about the transformer's feeder | Answers A1–A3, A7 and A9 at once, and picks one of the four plans in [`out/circuits.md`](out/circuits.md) | several |
+
 ### A. Panel 1PA, circuit 1PA-3,5 and the twist-lock
 
 | # | Question | Why it matters | Model key |
 |---|---|---|---|
 | A1 | What is panel 1PA's system voltage (208Y/120 V three-phase, four-wire?), its bus and main rating, and what feeds it? | Every 208 V route assumes 208Y/120 V | `panel_1pa_volts` |
-| A2 | Circuit 1PA-3,5: the breaker's rating and poles, the conductor size, and where it ends (the blank-covered box beside the atomizer's heat exchanger?). Is anything on it? | The study's route (a) assumes 20 A. PR 294 has asked for this circuit for the LPBF's laser | `circuit_1pa35_amps` |
-| A3 | How many spare spaces does 1PA have (a two-pole breaker needs two adjacent ones), and what is its calculated load against its rating? | Route (b') needs a 2-pole 40 A breaker; with the LPBF's 15 A two-pole circuit and possibly a 20 A chiller circuit also asked for, 1PA may run short | `panel_1pa_spare_spaces` |
+| A2 | Circuit 1PA-3,5: the breaker's rating and poles, the conductor size, and where it ends (the blank-covered box beside the atomizer's heat exchanger?). Is anything on it? | The study's route (a) assumes 20 A. If it is live, it suits FT-1's laser exactly (a breaker of 20 A or less), which leaves the twist-lock for the DED ([`out/circuits.md`](out/circuits.md) plans I and II) | `circuit_1pa35_amps` |
+| A3 | How many spare spaces does 1PA have (a two-pole breaker needs two adjacent ones), and what is its calculated load against its rating? | Both machines need 1 to 6 new spaces, depending on A2, A7 and A9, and add up to about 41 A on 1PA's busiest phase ([`out/circuits.md`](out/circuits.md) §3–4) | `panel_1pa_spare_spaces` |
 | A4 | If 1PA can't take another 40 A two-pole load, which is the nearest 208Y/120 V panel that can? | Sets the length of the run, and so its cost | `RUN_M` in `routes.py` |
 | A5 | The route and length from the panel to the DED's place in the containment enclosure. We estimate 15–40 m, 25 m expected | The conductor size (voltage drop under 3 %) and the labor | `RUN_M` in `routes.py` |
 | A6 | Could the new circuit carry a neutral as well (120/208 V: two hots, neutral and ground, on a NEMA 14-50R or hardwired)? And what voltage does 1PA hold under load (a reading at the panel)? | The DED's two powder feeders are 120 V devices (Powder Motion Labs X3W, 120 VAC 1 A each); a neutral saves a control transformer. ANSI C84.1 allows 187 V at the equipment on a 208 V system, below every laser's floor (198–207 V), so a reading decides whether the 208 to 230 V buck-boost (BOM C08) is needed | `UTIL_208_RANGE_A` in `routes.py` |
 | A7 | **The 30 A twist-lock in the sink backsplash ("120/208V 3Ø 5W"):** which panel and breaker feed it, is the circuit dedicated, what was it installed for, and is it free? Could the DED use it, extended in conduit to the DED's spot if needed? | If it is free, a JPT- or IPG-class 1 kW laser fits it today with every load at its maximum (route (b'')), at almost no cost. The Raycus RFL-C1000 doesn't (25.3 of 24 A on its worst line) | `twistlock_amps` |
+| A8 | **FT-1's chiller** (TEYU CW-6000DN, 110 V, 7.5–17.4 A): a new dedicated 120 V circuit from 1PA, sized from its nameplate (20 A, or 25–30 A with #10 copper if its minimum circuit ampacity is over 20 A; NEC 440.4(B), 440.32) | E1.0's six 120 V 20 A circuits are all assigned, and FT-1 moved from the chilled-water loop to a chiller of its own on Dec 17 (PR 294's `budget-35k/README.md`) | `NEEDS` (L-C) in `circuits.py` |
+| A9 | Is 1PA-12 free? E1.0 drew it (NEMA 5-20R) for a planned 120 V metal printer whose maker asked for 35 A. If the printer isn't there, may the rest of FT-1 (15.2 A at most) use it? | Saves one new circuit, about $1,500 ([`out/circuits.md`](out/circuits.md) §3) | `circuit_1pa12_free` |
 
 ### B. Panel 1LH and the atomizer's transformer
 
@@ -131,12 +152,13 @@ Each answer has a place in the model: the key in [`../design/power_budget.py`](.
 |---|---|---|
 | F1 | The clear width and height of CB 154's entrance door (door open to 90°, stops in place) and of the containment enclosure's strip-door opening | The welded frame is 850 mm deep (871 mm overall) and 1,600 mm tall without its hood; what is recorded is in [`cb154-doors.md`](cb154-doors.md) |
 | F2 | The floor's rated load where the DED would stand | About 625 kg on four feet (estimate, `../cad/`), 687 kg with the rack variant |
-| F3 | The LPBF's chilled-water questions (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers and both machines on the same branch | 2.0 L/min typical, 3.8 L/min design, 4.25 kW design heat, returning at about 23 °C ([`../design/cooling.md`](../design/cooling.md)) |
+| F3 | The chilled-water tie-in for the DED: the LPBF's chilled-water questions (`desktop-lpbf/fast-track/day0/chilled-water-questions.md` on PR 294's branch), with the DED's numbers. FT-1 has moved to a chiller of its own and put its loop on the later list, so for now only the DED asks. If the tie-in is refused, the DED's own chiller needs a circuit (A8's kind, two-pole 20 A; [`../design/out/power-budget.md`](../design/out/power-budget.md) §7) | 2.0 L/min typical, 3.8 L/min design, 4.25 kW design heat, returning at about 23 °C ([`../design/cooling.md`](../design/cooling.md)) |
 | F4 | A duct from the DED's HEPA outlet to the building exhaust | Argon purge at up to 100 L/min, then 25 L/min while depositing, plus the extractor ([`../design/architecture.md`](../design/architecture.md) §6) |
-| F5 | Can CB 154's HVAC take the DED's heat? | About 1.5 kW into the room while depositing with a water-cooled laser, 2.9–3.3 kW with an air-cooled one (`../design/out/power-budget.md` §4) |
+| F5 | Can CB 154's HVAC take both machines' heat? | While both run: 3.9–4.6 kW with the DED on the tie-in (FT-1's chiller puts 1.9–2.5 kW into the room), 7.7–8.4 kW if the DED has a chiller too ([`out/circuits.md`](out/circuits.md) §5). The DED alone: about 1.5 kW with a water-cooled laser on the tie-in, 2.9–3.3 kW with an air-cooled one (`../design/out/power-budget.md` §4) |
 
 ## What to measure on site before ordering
 
 Panel 1PA's directory and 1PA-3,5; which breaker feeds the twist-lock; the conductors at the two disconnects; the
 receptacle the atomizer uses (its rating and cord reach); the wall space by the disconnects; the run from panel 1PA to
-the DED's spot; the entrance door and the strip doors (F1); and where the DED, its rack and the LPBF stand.
+the DED's spot; the entrance door and the strip doors (F1); where the DED, its rack and the LPBF stand; and FT-1's
+chiller nameplate (its minimum circuit ampacity, A8).

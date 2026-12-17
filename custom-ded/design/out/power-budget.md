@@ -27,7 +27,7 @@ Heater model (this file, inputs are estimates): hold at 400 C takes **485 W** (r
 
 | Scenario | Limit | Laser wall draw that fits, strict / managed | Largest laser that fits, strict | Largest, managed | Largest, managed, IPG-class efficiency | Largest, strict, Raycus-class | Note |
 |---|---|---|---|---|---|---|---|
-| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | 0.10 / 1.00 kW | none | 300 W | 400 W | none | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V. PR 294 has asked for this circuit |
+| (a) one existing two-pole 20 A circuit at 208 V (1PA-3,5 if free) | 16 A at 208 V | 0.10 / 1.00 kW | none | 300 W | 400 W | none | panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A assumed); no neutral at a two-pole outlet, so every load must take 208 V. FT-1's laser (PR 294) is planned on this circuit if it is live |
 | (a') the same circuit if it were 230-240 V | 16 A at 230 V | 0.45 / 1.35 kW | 150 W | 450 W | 500 W | 100 W | only if the panel is 240 V; checks the voltage sensitivity |
 | (b) new 208 V 30 A two-pole circuit | 24 A at 208 V | 1.70 / 2.60 kW | 550 W | 850 W | 1,000 W | 400 W | needs breaker space and capacity in panel 1PA (Facilities question A3) |
 | (b') new 208 V 40 A two-pole circuit | 32 A at 208 V | 3.25 / 4.15 kW | 1,050 W | 1,350 W | 1,650 W | 800 W | #8 Cu, 2-pole 40 A breaker, lockable disconnect (custom-ded/day0/out/routes.md) |

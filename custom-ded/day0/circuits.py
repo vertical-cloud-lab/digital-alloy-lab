@@ -68,6 +68,16 @@ NEEDS = [
 ]
 NEED = {n["key"]: n for n in NEEDS}
 
+
+def kva_at_most() -> dict:
+    """Each machine's apparent power with every load at its maximum (kVA): FT-1 from its three circuits (the
+    chiller at 120 V, conservatively), the DED from power_budget.py with a 1 kW JPT-class or the BOM's Raycus."""
+    ft1 = (NEED["L-A"]["amps"] * 208 + NEED["L-C"]["amps"] * 120 + NEED["L-B"]["amps"] * 120) / 1000
+    b40 = next(s for s in PB.SCEN if s["key"] == "b40")
+    ded = {k: PB.check(b40, next(la for la in PB.LASERS if la["key"] == k), "strict")["total_va"] / 1000
+           for k in ("L1000w", "L1000r")}
+    return dict(ft1=ft1, ded_jpt=ded["L1000w"], ded_raycus=ded["L1000r"])
+
 # ----------------------------------------------------------------------------------------------------------------
 # 2. What CB 154 has (byu-vcl PR 441's inventory, sheet E1.0 as the LPBF summarized it)
 # ----------------------------------------------------------------------------------------------------------------
@@ -273,6 +283,12 @@ def write_md(rows: list[dict]) -> str:
     L += ["## 1. What each machine needs", "", "| Key | Machine | What | Circuit | Source |", "|---|---|---|---|---|"]
     for n in NEEDS:
         L.append(f"| {n['key']} | {n['machine']} | {n['what']} | {n['circuit']} | {n['src']} |")
+    k = kva_at_most()
+    L += ["", f"At most, with every load at its maximum: **FT-1 about {k['ft1']:.1f} kVA** (its three circuits, the "
+          f"chiller at 120 V) and **CuDED-1 {k['ded_jpt']:.1f} kVA** with a 1 kW JPT-class laser, "
+          f"{k['ded_raycus']:.1f} kVA with the BOM's Raycus RFL-C1000 (`power_budget.py`), on the chilled-water "
+          "tie-in. Both together: "
+          f"{k['ft1'] + k['ded_jpt']:.1f}-{k['ft1'] + k['ded_raycus']:.1f} kVA."]
     L += ["", "## 2. What CB 154 has that could serve them", "",
           f"From byu-vcl PR 441's inventory of the room as built ([`inventory.csv`]({INV}), positions in plan meters "
           "from the Facilities plan's page-left and page-top walls) and sheet E1.0 as the LPBF summarized it.", "",
@@ -388,17 +404,17 @@ def request_table(rows: list[dict]) -> str:
 
 def replace_block(path: Path, name: str, body: str) -> None:
     text = path.read_text()
-    pat = re.compile(rf"(<!-- {name}:start -->\n).*?(\n<!-- {name}:end -->)", re.S)
+    pat = re.compile(rf"(<!-- {name}:start -->)\n.*?(<!-- {name}:end -->)", re.S)
     if not pat.search(text):
         raise SystemExit(f"{path.name}: no {name} markers")
-    path.write_text(pat.sub(lambda m: m.group(1) + body + m.group(2), text))
+    path.write_text(pat.sub(lambda m: m.group(1) + "\n" + body + "\n" + m.group(2), text))
 
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     rows = plan_rows()
     (OUT / "circuits.md").write_text(write_md(rows))
-    js = dict(read=READ, needs=NEEDS, existing=EXISTING,
+    js = dict(read=READ, needs=NEEDS, existing=EXISTING, kva_at_most=kva_at_most(),
               plans=[{k: v for k, v in r.items()} for r in rows], heat=HEAT, heat_ded_chiller=HEAT_DED_CHILLER)
     (OUT / "circuits.json").write_text(json.dumps(js, indent=1, default=str))
     if "<!-- allocation-table:start -->" in REQUEST.read_text():

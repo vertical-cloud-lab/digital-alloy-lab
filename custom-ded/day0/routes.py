@@ -611,7 +611,7 @@ def fits_table(routes: list[dict]) -> list[str]:
     L = ["| Route | What Facilities would do | JPT-class 1 kW | BOM's Raycus 1 kW | Raycus 1.5 kW (the highest draw) | Largest laser, strict "
          "(JPT-class / Raycus-class) |", "|---|---|---|---|---|---|"]
     a = capacity("a208")
-    L.append(f"| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; PR 294 has asked for it | no | no | no | "
+    L.append(f"| (a) 1PA-3,5 as it is, if 20 A at 208 V | nothing; FT-1's laser is planned on it (`circuits.py`) | no | no | no | "
              f"{a['strict'] or 'none'} / {a['strict_raycus'] or 'none'} (300 W with the heater managed) |")
     for r in routes:
         c = r["cap"]

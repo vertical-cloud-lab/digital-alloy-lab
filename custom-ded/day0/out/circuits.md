@@ -12,6 +12,8 @@ For [issue 512](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/5
 | D-1 | DED | CuDED-1: the 1 kW laser and the rest of the machine (routes.py) | one of routes.py's routes (below) | [`routes.md`](routes.md); [`../design/out/power-budget.md`](../../design/out/power-budget.md) |
 | D-C | DED | CuDED-1's own chiller, TEYU CWFL-1000BNP, only if Facilities refuses the chilled-water tie-in (220-240 V, 2.3-15.6 A at 60 Hz, 3.25 kW at most) | 208/240 V two-pole 20 A; a buck-boost on 208 V | [`../design/out/power-budget.md`](../../design/out/power-budget.md) section 7, from TEYU's page |
 
+At most, with every load at its maximum: **FT-1 about 6.0 kVA** (its three circuits, the chiller at 120 V) and **CuDED-1 6.4 kVA** with a 1 kW JPT-class laser, 7.4 kVA with the BOM's Raycus RFL-C1000 (`power_budget.py`), on the chilled-water tie-in. Both together: 12.3-13.4 kVA.
+
 ## 2. What CB 154 has that could serve them
 
 From byu-vcl PR 441's inventory of the room as built ([`inventory.csv`](https://github.com/vertical-cloud-lab/byu-vcl/blob/32cb492/docs/lab-tour/electrical/inventory.csv), positions in plan meters from the Facilities plan's page-left and page-top walls) and sheet E1.0 as the LPBF summarized it.

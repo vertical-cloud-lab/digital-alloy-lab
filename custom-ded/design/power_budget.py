@@ -235,8 +235,8 @@ SCEN = [
     dict(key="a208", label=f"(a) one existing two-pole {fact('circuit_1pa35_amps')} A circuit at {V1PA} V "
                            "(1PA-3,5 if free)", v=V1PA, breaker=fact("circuit_1pa35_amps"),
          kind="1ph", note="panel 1PA is most likely 208Y/120 V; 1PA-3,5 breaker size is not on sheet E1.0 (20 A "
-                          "assumed); no neutral at a two-pole outlet, so every load must take 208 V. PR 294 has "
-                          "asked for this circuit"),
+                          "assumed); no neutral at a two-pole outlet, so every load must take 208 V. FT-1's laser "
+                          "(PR 294) is planned on this circuit if it is live"),
     dict(key="a230", label="(a') the same circuit if it were 230-240 V", v=230, breaker=fact("circuit_1pa35_amps"),
          kind="1ph", note="only if the panel is 240 V; checks the voltage sensitivity"),
     dict(key="b30", label=f"(b) new {V1PA} V 30 A two-pole circuit", v=V1PA, breaker=30, kind="1ph",

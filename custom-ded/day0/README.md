@@ -10,42 +10,55 @@ is labeled an estimate. Prices over $1,000 are rounded to the nearest $500 in pr
 
 ## The answer
 
-**No circuit in CB 154 carries CuDED-1 today, but two cheap ones may be a question away.** Every cost below is an
-estimate from public contractor, wage and distributor data ([`out/routes.md`](out/routes.md)), not a quote.
+**Two circuits already in CB 154 may serve both machines, and one Facilities visit can settle them.** The aluminum
+LPBF (FT-1, PR 294) needs circuits in the same room, and BYU Facilities (a staff member and an electrician) visited on
+the morning of 2026-12-17, so the request now covers both machines and starts with what the visit found. Every cost
+below is an estimate from public contractor, wage and distributor data ([`out/routes.md`](out/routes.md),
+[`out/circuits.md`](out/circuits.md)), not a quote.
 
-- **What's there:** 1PA-3,5, the only two-pole circuit on sheet E1.0, is spoken for by the aluminum LPBF (PR 294), and
-  at its likely 20 A it would carry a 300 W laser at most. The atomizer's transformer is **45 kVA by its nameplate**
-  (E1.0 drew 30 kVA), but its secondary's 40 A fuses leave only 6.4 A for the DED while the atomizer runs.
-- **Ask first about the 30 A three-phase twist-lock in the sink backsplash** (route b''). It isn't on E1.0. If its
-  circuit is free, it carries a 1 kW laser drawing up to about 3.2 kW from the wall (JPT, IPG or MAX class) with
-  every load at its maximum, for about $1,500 ($400–2,500) and a few weeks. It doesn't carry the BOM's Raycus
-  RFL-C1000, which draws 4.0 kW.
-- **If a new circuit is needed, ask for 60 A rather than 40 A** (route b'60 against b'). Both come to about $4,500
-  expected, since only the wire and the breaker differ. The 60 A circuit carries the RFL-C1000 and a 1.5 kW laser
-  with every load at its maximum. The 40 A one carries the RFL-C1000 only with the heater managed. Either depends on
-  panel 1PA having the room (question A3).
-- **The cheapest route that carries everything** is to share the atomizer's receptacle, never at the same time
-  (route c'1). It costs about $600 for Facilities, plus the DED's IEC 60309 plug (about $400) and a small control
-  transformer. It carries up to 2,300 W (JPT class) or 1,750 W (Raycus class). The cost: the DED can't build while the
-  atomizer melts, which the campaign twin puts at up to three days a week. A double-throw switch (c'2, about $7,000)
-  or key-interlocked breakers (c'3, about $15,500) keep both machines plugged in.
-- **Both at once on the 45 kVA transformer** (route c'') needs no new transformer, only 60 A fuses, a 60 A primary
-  breaker and a small panel. It comes to about $16,000 ($9,500–24,500) and 4–12 weeks, and carries up to 1,600 W
-  (JPT class) or 1,200 W (Raycus class).
+- **What's there:** the PI's videos of 2026-12-16 (byu-vcl PR 441) show the atomizer's transformer at **45 kVA by
+  its nameplate** (E1.0 drew 30 kVA), fed from panel 1LH. They show a blank cover on the box where E1.0 puts 1PA-3,5's
+  receptacle, and a 30 A 120/208 V three-phase twist-lock at the sink that isn't on E1.0. The transformer's 40 A
+  secondary fuses leave only 6.4 A for the DED while the atomizer runs.
+- **Who gets what** ([`out/circuits.md`](out/circuits.md)):
+  - FT-1's laser goes on 1PA-3,5 if that circuit is live. IPG wants a breaker of 20 A or less, which 1PA-3,5's assumed
+    20 A meets and the twist-lock's 30 A doesn't.
+  - The twist-lock goes to the DED, the only machine that can use a 30 A three-phase circuit.
+  - FT-1's chiller gets a new 120 V 20 A circuit in every case.
+
+  Two answers pick one of four plans: whether 1PA-3,5 is live (question A2) and whether the twist-lock is free (A7).
+  Both machines together cost **about $5,000 with one new breaker space if both answers are yes, up to about $8,500
+  and five spaces if both are no**, in one visit. FT-1's share is about $3,500–5,000, or up to $6,500 if 1PA-12 isn't free.
+- **The DED on the twist-lock** (route b'') carries a 1 kW laser that draws up to about 3.2 kW from the wall (JPT, IPG
+  or MAX class) with every load at its maximum. It costs about $1,500 ($600–3,000) and takes a few weeks, including a
+  run of about 9 m into the enclosure. It doesn't carry the BOM's Raycus RFL-C1000, which draws 4.0 kW.
+- **If the twist-lock is taken,** the DED needs one of these:
+  - a new 208 V circuit at 40 or 60 A (b' or b'60), about $4,500 either way. The 60 A one carries the RFL-C1000 and a
+    1.5 kW laser.
+  - a share of the atomizer's receptacle, never running at the same time (c'1), about $600 plus the DED's plug.
+  - both machines at once on the 45 kVA transformer (c''), about $16,000 ($9,500–24,500) and 4–12 weeks.
+- **Cooling now bears on power.** FT-1 has moved to a chiller of its own, so the chilled-water tie-in is the DED's
+  request alone. If Facilities refuses it, TEYU's CWFL-1000BNP (3.25 kW and 15.6 A at most, 220–240 V) needs a
+  two-pole 20 A circuit of its own (about $2,500), or a 60 A circuit for the whole DED. The room would then take
+  5.3–5.4 kW from the DED instead of 1.5 kW ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
+- **FT-1's $35,000 hardware cap:** nothing here adds FT-1 hardware. Its circuits are Facilities' work, outside the cap
+  (PR 294's `budget-35k/README.md`), and the request asks Facilities to price FT-1's part separately.
 
 The one-page message to Facilities is [`facilities-request.md`](facilities-request.md). Its answers go into
-`power_budget.py`'s `FACILITY` table, and two reruns update every number here.
+`power_budget.py`'s `FACILITY` table, and rerunning the three scripts below updates every number here.
 
 ## What is here
 
 | File | What it is |
 |---|---|
-| [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities: the message to send |
+| [`facilities-request.md`](facilities-request.md) | The one-page request to BYU Facilities, for both machines, following up the Dec 17 visit: the message to send |
+| [`circuits.py`](circuits.py) → [`out/circuits.md`](out/circuits.md) | Who gets which circuit, FT-1 or the DED, in four plans set by the answers to A2 and A7: new spaces in panel 1PA, load per phase, one-visit cost and FT-1's share, heat into the room |
 | [`facilities-questions.md`](facilities-questions.md) | Every question for Facilities, why it matters, and which fact in the power budget it settles |
 | [`routes.py`](routes.py) → [`out/routes.md`](out/routes.md) | The routes to a circuit: NEC sizing, the voltage at the laser, cost and lead time from public contractor data (estimates) |
 | [`lso-request.md`](lso-request.md) | What BYU's Laser Safety Officer must review for a Class 1 enclosure around a 1 kW Class 4 laser, and the request |
 | [`lso_numbers.py`](lso_numbers.py) → [`lso-numbers.md`](lso-numbers.md) | CuDED-1's hazard numbers at 1 and 1.5 kW, 1,080 nm |
 | [`cb154-doors.md`](cb154-doors.md) | What is recorded about CB 154's doors, and what the 850 mm frame needs |
+| [`digikey-2026-12-17.csv`](digikey-2026-12-17.csv) | Digi-Key API reads (fuses, breakers, switches, receptacles) behind `routes.py`'s prices |
 | [`../design/power_budget.py`](../design/power_budget.py) | The power budget, now with every CB 154 fact and its status in one table (`FACILITY`) |
 
 ## How to re-run
@@ -54,12 +67,23 @@ The one-page message to Facilities is [`facilities-request.md`](facilities-reque
 python custom-ded/design/power_budget.py   # < 1 s: the scenarios, from the FACILITY table
 python custom-ded/day0/routes.py           # < 1 s: sizing, cost and lead time of each route; fills the tables
                                            #        in facilities-questions.md and facilities-request.md
+python custom-ded/day0/circuits.py         # < 1 s: both machines' circuits, four plans; fills the request's
+                                           #        allocation table
 python custom-ded/day0/lso_numbers.py      # < 1 s: the LSO's hazard numbers
 ```
 
 ## Open items for the rest of the study
 
 Found here, but in files this ping doesn't own:
+
+- **The Digi-Key secrets start with a byte-order mark.** `DIGIKEY_CLIENT_ID` and `DIGIKEY_CLIENT_SECRET` each begin
+  with U+FEFF, so `scripts/vendor_api.py` gets "Invalid clientId" (HTTP 401). With the mark stripped (a wrapper in
+  `/tmp`, not committed) the reads work. Re-saving both secrets without it fixes the script for every run.
+- **FT-1's chiller nameplate (PR 294):** TEYU gives the CW-6000DN 7.5–17.4 A at 110 V. If its minimum circuit ampacity
+  is over 20 A, its circuit is 25–30 A, not the 20 A in the LPBF's plan (question A8).
+- **The DED's cooling (`../design/cooling.md`):** with FT-1 off the tie-in, the DED's chilled-water request stands
+  alone. Its "last resort" chiller is now sized: a CWFL-1000BNP (or a CWFL-1500BNP for the 4.25 kW design duty) and its
+  circuit ([`../design/out/power-budget.md`](../design/out/power-budget.md) §7).
 
 - **PR 471's 30 kVA numbers are still quoted** in `../README.md`, `../decisions.md` (decisions 2 and 3),
   `../design/architecture.md` §9, `../fast-track/inputs.py` (FW-ATOMPANEL), `../pareto/options.csv` and

@@ -86,6 +86,11 @@
    "fact": "xfmr_kva"
   }
  ],
+ "kva_at_most": {
+  "ft1": 5.992,
+  "ded_jpt": 6.354605263157895,
+  "ded_raycus": 7.407236842105263
+ },
  "plans": [
   {
    "plan": "I",
