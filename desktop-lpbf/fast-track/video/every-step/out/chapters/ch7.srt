@@ -1,0 +1,1583 @@
+1
+00:00:00,350 --> 00:00:02,035
+Chapter seven: operation.
+
+2
+00:00:02,255 --> 00:00:06,363
+One full build on FT-1, from loading the
+powder to putting it away.
+
+3
+00:00:06,583 --> 00:00:11,366
+Every step a person takes is on screen, in
+order, with its tools, settings, checks
+
+4
+00:00:11,366 --> 00:00:11,891
+and time.
+
+5
+00:00:12,111 --> 00:00:15,662
+Where a step isn't designed or written
+yet, a red banner says so.
+
+6
+00:00:16,517 --> 00:00:21,117
+The build is the first-coupon program:
+five cubes on the 40 mm plate.
+
+7
+00:00:21,337 --> 00:00:27,166
+Three 10 mm cubes try the starting set, a
+wider hatch and a slower speed; two 5 mm
+
+8
+00:00:27,166 --> 00:00:29,085
+cubes use the starting set.
+
+9
+00:00:29,305 --> 00:00:35,463
+500 layers of 30 microns make them 15 mm
+tall, in AlSi10Mg.
+
+10
+00:00:36,317 --> 00:00:40,252
+A trained person does every step that
+touches powder, plates or parts.
+
+11
+00:00:40,472 --> 00:00:45,548
+The supervisor, ftctl, runs the machine
+from the purge to safe-to-open, but a
+
+12
+00:00:45,548 --> 00:00:47,592
+person must be there to arm it.
+
+13
+00:00:47,812 --> 00:00:52,454
+FT-1 has no robot: its design leaves robot
+features for later.
+
+14
+00:00:53,317 --> 00:00:57,364
+Here is the whole day: an hour or more of
+hands-on work before the start.
+
+15
+00:00:57,584 --> 00:01:03,639
+Then the machine's own run: 23 minutes to
+purge and heat, about 4.4 hours of layers,
+
+16
+00:01:03,639 --> 00:01:05,946
+and 66 minutes to cool and vent.
+
+17
+00:01:06,166 --> 00:01:09,580
+Then another hour or so to get the parts
+and the powder out.
+
+18
+00:01:09,800 --> 00:01:11,104
+About 8 hours in all.
+
+19
+00:01:11,983 --> 00:01:16,996
+Chapter six set up what this build relies
+on: the dose method, the hot piston test
+
+20
+00:01:16,996 --> 00:01:18,341
+and the first coupons.
+
+21
+00:01:18,561 --> 00:01:22,694
+Chapter eight covers the checks around
+each build in depth, and what to do when
+
+22
+00:01:22,694 --> 00:01:23,531
+something fails.
+
+23
+00:01:24,383 --> 00:01:27,091
+For aluminum, water matters more than
+oxygen.
+
+24
+00:01:27,311 --> 00:01:32,360
+So the lot to be used is dried in a vacuum
+oven ahead of time, the night before, and
+
+25
+00:01:32,360 --> 00:01:33,021
+loaded dry.
+
+26
+00:01:33,241 --> 00:01:39,317
+The drying in the repo is Edison's: under
+vacuum, about 200 °C, for two hours.
+
+27
+00:01:40,183 --> 00:01:46,681
+FT-1's powder is held to a specification:
+20 to 63 microns, few fines, little
+
+28
+00:01:46,681 --> 00:01:47,272
+oxygen.
+
+29
+00:01:47,492 --> 00:01:52,006
+Every lot gets flow and density measured,
+and its record logs its time in air.
+
+30
+00:01:52,226 --> 00:01:55,989
+FT-1's first lots set the specification's
+provisional numbers.
+
+31
+00:01:56,850 --> 00:01:58,847
+Check the argon before the day starts.
+
+32
+00:01:59,067 --> 00:02:04,400
+In ftctl's simulation this build uses
+about 3.5 cubic meters.
+
+33
+00:02:04,620 --> 00:02:09,101
+The plan wants the build's argon plus 30
+percent on the manifold, and a full
+
+34
+00:02:09,101 --> 00:02:10,339
+cylinder standing by.
+
+35
+00:02:10,559 --> 00:02:12,722
+Each cylinder is strapped to the wall
+twice.
+
+36
+00:02:13,583 --> 00:02:19,142
+Once a day, before anything else: the room
+oxygen monitor reads about 20.9 percent
+
+37
+00:02:19,142 --> 00:02:20,837
+and passes its self-test.
+
+38
+00:02:21,057 --> 00:02:23,486
+The cooling runs before the laser is
+switched on.
+
+39
+00:02:23,706 --> 00:02:25,434
+Count the full argon cylinders.
+
+40
+00:02:25,654 --> 00:02:28,616
+Read the filter's pressure drop and
+yesterday's log.
+
+41
+00:02:29,483 --> 00:02:35,183
+Switch on the control cabinet, the PC and
+the Pi. ftctl connects to the scan card,
+
+42
+00:02:35,183 --> 00:02:38,102
+the laser and the Pi's inputs and outputs.
+
+43
+00:02:38,322 --> 00:02:42,947
+The Pi reads the slow signals twenty times
+a second, and the key stays off for now.
+
+44
+00:02:43,817 --> 00:02:48,669
+Before the powder comes out: a
+flame-resistant lab coat, nitrile gloves,
+
+45
+00:02:48,669 --> 00:02:52,915
+and a half-face respirator with P100
+filters, after a fit test.
+
+46
+00:02:53,135 --> 00:02:57,140
+The parts list says goggles go with the
+respirator, but has no goggles.
+
+47
+00:02:57,360 --> 00:03:02,184
+Nitrile insulates the hand, so the can and
+the scoop are bonded with cables instead.
+
+48
+00:03:03,050 --> 00:03:07,466
+One 30 micron layer on the 40 mm plate is
+50 milligrams.
+
+49
+00:03:07,686 --> 00:03:13,331
+Each stroke doses two layers' worth, so
+500 layers take about 50 grams; the
+
+50
+00:03:13,331 --> 00:03:15,137
+design's sizing says 45.
+
+51
+00:03:15,357 --> 00:03:20,306
+At 1.4 grams per cubic centimeter, that is
+over 30 cubic centimeters.
+
+52
+00:03:21,183 --> 00:03:26,688
+The 40 mm hopper holds about 30 cubic
+centimeters, about 42 grams: a little less
+
+53
+00:03:26,688 --> 00:03:28,202
+than this build needs.
+
+54
+00:03:28,422 --> 00:03:33,225
+And about 25 grams of excess goes to the
+overflow, more than its 12 cubic
+
+55
+00:03:33,225 --> 00:03:34,673
+centimeter slot holds.
+
+56
+00:03:34,893 --> 00:03:38,439
+Neither a refill nor emptying the overflow
+mid-build is written.
+
+57
+00:03:39,317 --> 00:03:41,561
+The lot's can opens only in the glovebox.
+
+58
+00:03:41,781 --> 00:03:46,019
+Bond the can to the frame, scoop the
+build's powder into a closed transfer can
+
+59
+00:03:46,019 --> 00:03:47,975
+with the bronze scoop, and weigh it.
+
+60
+00:03:48,195 --> 00:03:50,467
+Close the lot's can before taking anything
+out.
+
+61
+00:03:51,350 --> 00:03:53,739
+The lid can't open with the beam tube in
+place.
+
+62
+00:03:53,959 --> 00:03:57,848
+Slide the tube's two half-shells out
+sideways, which opens the beam-tube
+
+63
+00:03:57,848 --> 00:03:58,226
+switch.
+
+64
+00:03:58,446 --> 00:04:00,281
+Undo the two quarter-turn latches.
+
+65
+00:04:00,501 --> 00:04:05,455
+The lid swings up only 21 degrees, so the
+front gap is about 10 centimeters high.
+
+66
+00:04:06,317 --> 00:04:09,359
+The hopper rides on the recoater carriage
+inside the box.
+
+67
+00:04:09,579 --> 00:04:13,925
+How it gets filled isn't written: through
+the 21 degree lid, or taken off its
+
+68
+00:04:13,925 --> 00:04:15,336
+carriage to the glovebox.
+
+69
+00:04:15,556 --> 00:04:19,880
+Either way, it holds about 30 cubic
+centimeters, and feeds through a one and a
+
+70
+00:04:19,880 --> 00:04:21,044
+half millimeter slit.
+
+71
+00:04:21,917 --> 00:04:26,126
+From the moment the transfer can opens,
+the powder is in air: note the time.
+
+72
+00:04:26,346 --> 00:04:31,405
+A spill is swept with the bronze dustpan
+and horsehair brushes into a steel pail,
+
+73
+00:04:31,405 --> 00:04:36,651
+never blown with compressed air, and never
+washed: water on aluminum fines gives off
+
+74
+00:04:36,651 --> 00:04:37,213
+hydrogen.
+
+75
+00:04:38,083 --> 00:04:41,713
+Close the lot's can in the glovebox and
+put it back in the steel cabinet.
+
+76
+00:04:41,933 --> 00:04:46,961
+The cabinet in the kit is rated for
+flammable liquids, so EHS picks the final
+
+77
+00:04:46,961 --> 00:04:47,222
+one.
+
+78
+00:04:47,442 --> 00:04:52,595
+Anyone storing 5 pounds of powder or more
+notifies the local emergency response
+
+79
+00:04:52,595 --> 00:04:54,682
+agency and keeps a written plan.
+
+80
+00:04:55,550 --> 00:04:59,447
+A lot's first build on a bed starts with a
+calibration on the machine.
+
+81
+00:04:59,667 --> 00:05:04,348
+The plate sits level with the well top, so
+everything a stroke lets out lands in the
+
+82
+00:05:04,348 --> 00:05:05,073
+overflow cup.
+
+83
+00:05:05,293 --> 00:05:09,729
+Six pulse lengths, three strokes each, and
+the cup is weighed after every stroke.
+
+84
+00:05:10,583 --> 00:05:15,155
+The routine reads the cup's gain after
+each stroke, from a balance under the cup
+
+85
+00:05:15,155 --> 00:05:16,755
+or the cup emptied onto one.
+
+86
+00:05:16,975 --> 00:05:21,065
+The powder study asks for a scale reading
+0.01 grams.
+
+87
+00:05:21,285 --> 00:05:25,784
+The parts list has none, and how the cup
+is emptied, in air or under argon, isn't
+
+88
+00:05:25,784 --> 00:05:26,228
+written.
+
+89
+00:05:27,083 --> 00:05:33,355
+The pulse for 0.1 grams is read between
+the two that bracket it; by the DEM, the
+
+90
+00:05:33,355 --> 00:05:36,021
+base lot needs about 0.11 seconds.
+
+91
+00:05:36,241 --> 00:05:41,083
+If strokes with no pulse let out more than
+25 milligrams, the lot runs free through
+
+92
+00:05:41,083 --> 00:05:43,475
+the slit, and the backup shutter goes on.
+
+93
+00:05:43,695 --> 00:05:46,205
+The person types the pulse into ftctl.
+
+94
+00:05:47,083 --> 00:05:51,727
+Then 20 full cycles with the new pulse:
+dose, spread, lower the plate one layer,
+
+95
+00:05:51,727 --> 00:05:53,526
+and weigh what reaches the cup.
+
+96
+00:05:53,746 --> 00:05:56,534
+The spread of those weights must be under
+15 percent.
+
+97
+00:05:56,754 --> 00:06:00,245
+The powder from all of this is sieved like
+any recovered powder.
+
+98
+00:06:01,383 --> 00:06:08,728
+The part is built on a substrate disc:
+6061, 39.8 mm across and 6 mm thick.
+
+99
+00:06:08,948 --> 00:06:14,366
+Three countersunk M2 screws hold it to the
+heater plate, outside the 30 mm build
+
+100
+00:06:14,366 --> 00:06:14,705
+area.
+
+101
+00:06:14,925 --> 00:06:18,575
+The disc comes out with the coupons, so
+the design says make several.
+
+102
+00:06:19,450 --> 00:06:23,113
+The disc's top is glass-bead blasted until
+it is evenly matte.
+
+103
+00:06:23,333 --> 00:06:27,849
+A polished or freshly machined face sends
+far more laser light back toward the
+
+104
+00:06:27,849 --> 00:06:28,196
+fiber.
+
+105
+00:06:28,416 --> 00:06:31,403
+Check it before it goes in: no mirror
+image of a lamp.
+
+106
+00:06:32,283 --> 00:06:36,046
+Raise the piston so the heater plate's
+face is reachable through the lid.
+
+107
+00:06:36,266 --> 00:06:39,474
+Set the disc on it, and drive the three
+screws down evenly.
+
+108
+00:06:39,694 --> 00:06:43,961
+Neither a torque nor this order is
+written; nor is a check that the disc sits
+
+109
+00:06:43,961 --> 00:06:44,238
+flat.
+
+110
+00:06:45,117 --> 00:06:49,911
+A fiberglass rope round the plate keeps
+powder out of the 0.1 mm gap.
+
+111
+00:06:50,131 --> 00:06:55,271
+Vacuum the gap with the dust-rated vacuum,
+then run the piston through a full stroke
+
+112
+00:06:55,271 --> 00:06:57,107
+while ftctl reads its current.
+
+113
+00:06:57,327 --> 00:06:59,439
+A rising current means fines in the gap.
+
+114
+00:07:00,317 --> 00:07:05,194
+Fit a clean cover slide under the window:
+clean the old one with isopropanol and
+
+115
+00:07:05,194 --> 00:07:09,522
+lens tissue, hold it to a light, and scrap
+it if it's pitted or burned.
+
+116
+00:07:09,742 --> 00:07:13,144
+Look along the blade's silicone cord, and
+cut a new one at any nick.
+
+117
+00:07:14,017 --> 00:07:16,726
+Check the overflow cup is empty from the
+last build.
+
+118
+00:07:16,946 --> 00:07:21,656
+Wipe any powder off the gasket: it would
+hold the lid open a hair and let air in.
+
+119
+00:07:21,876 --> 00:07:26,320
+Lower the lid, close both latches, and
+slide the beam tube's half-shells back.
+
+120
+00:07:27,183 --> 00:07:29,324
+Load the program into ftctl.
+
+121
+00:07:29,544 --> 00:07:34,283
+Before anything moves, heats or flows, it
+checks every vector against the scan field
+
+122
+00:07:34,283 --> 00:07:37,160
+and the bed, and against the
+back-reflection rules.
+
+123
+00:07:37,380 --> 00:07:44,268
+It turns the hatch toward the lens axis:
+134,354 vectors in this program.
+
+124
+00:07:44,488 --> 00:07:46,241
+A recipe that fails stops here.
+
+125
+00:07:47,117 --> 00:07:49,980
+One setting changes the build's length
+more than any other.
+
+126
+00:07:50,200 --> 00:07:54,566
+With the well block at the set point, the
+plate sheds the laser's heat slowly, and
+
+127
+00:07:54,566 --> 00:07:56,856
+this build takes over four hours of
+layers.
+
+128
+00:07:57,076 --> 00:08:00,105
+With the block 20 K below, about one and a
+half.
+
+129
+00:08:00,325 --> 00:08:02,209
+Which is routine isn't decided.
+
+130
+00:08:03,083 --> 00:08:07,807
+Bring the box up to plus 10 millibar,
+close the vent, and watch the pressure for
+
+131
+00:08:07,807 --> 00:08:08,456
+60 seconds.
+
+132
+00:08:08,676 --> 00:08:12,131
+A fast decay means a leak, most likely at
+the lid's gasket.
+
+133
+00:08:12,351 --> 00:08:15,487
+The box-pressure gauge this needs isn't in
+the design yet.
+
+134
+00:08:16,350 --> 00:08:18,338
+Argon flows at 20 liters a minute.
+
+135
+00:08:18,558 --> 00:08:24,297
+In the simulation, the trace oxygen cell's
+valve opens once the box is under 1.5
+
+136
+00:08:24,297 --> 00:08:25,875
+percent, at 7 minutes.
+
+137
+00:08:26,095 --> 00:08:27,855
+The heaters start under 1 percent.
+
+138
+00:08:28,075 --> 00:08:34,692
+The purge ends under 1000 ppm, after the
+cell has sampled for 90 seconds: 14.6
+
+139
+00:08:34,692 --> 00:08:35,371
+minutes.
+
+140
+00:08:36,250 --> 00:08:37,997
+The files disagree on the purge.
+
+141
+00:08:38,217 --> 00:08:44,457
+The CFD, with a diffuser low on one wall,
+gets under 1000 ppm in about three
+
+142
+00:08:44,457 --> 00:08:50,452
+minutes; ftctl's simulation takes fifteen,
+the study's estimate 13 to 31.
+
+143
+00:08:50,672 --> 00:08:52,352
+The first real purge settles it.
+
+144
+00:08:52,572 --> 00:08:56,657
+If it stalls above 500 ppm, swap the
+gasket first.
+
+145
+00:08:57,517 --> 00:09:01,540
+The plate and the well block heat together
+to 200 °C.
+
+146
+00:09:01,760 --> 00:09:04,764
+They are ready when both hold within 3
+degrees for a minute.
+
+147
+00:09:04,984 --> 00:09:10,133
+In the simulation that takes 8.8 minutes
+after the purge, so the machine is ready
+
+148
+00:09:10,133 --> 00:09:11,849
+23 minutes after the start.
+
+149
+00:09:12,717 --> 00:09:19,321
+The heater controllers run on their own,
+so a PC crash can't overheat the plate.
+
+150
+00:09:19,321 --> 00:09:22,210
+ftctl stops the build above 225 °C.
+
+151
+00:09:22,430 --> 00:09:28,495
+Separately, a limit controller on its own
+thermocouple opens the heater contactor at
+
+152
+00:09:28,495 --> 00:09:31,961
+240 °C, and stays open until a person
+resets it.
+
+153
+00:09:32,817 --> 00:09:36,846
+Both stages home hot, so the piston's zero
+is at working temperature.
+
+154
+00:09:37,066 --> 00:09:41,749
+The plate goes to the build start, its top
+level with the well top, and the hopper to
+
+155
+00:09:41,749 --> 00:09:42,521
+its left park.
+
+156
+00:09:42,741 --> 00:09:44,955
+In the simulation, about 5 seconds.
+
+157
+00:09:45,817 --> 00:09:49,932
+About 23 minutes after the start, ftctl
+asks for a person.
+
+158
+00:09:50,152 --> 00:09:52,922
+Close the lid, turn the key on, press
+SAFETY RESET.
+
+159
+00:09:53,142 --> 00:09:58,555
+Then press LASER START. ftctl reads the
+laser's status word, refuses on a standing
+
+160
+00:09:58,555 --> 00:10:02,318
+back-reflection alarm, and sends the
+emission-on command.
+
+161
+00:10:02,538 --> 00:10:03,945
+The emission lamp lights.
+
+162
+00:10:04,817 --> 00:10:09,573
+The closed box is a Class 1 enclosure, so
+nobody in the room needs laser eyewear
+
+163
+00:10:09,573 --> 00:10:10,465
+during a build.
+
+164
+00:10:10,685 --> 00:10:14,809
+The eyewear was for first light, before
+the safety officer's Class 1 check.
+
+165
+00:10:15,029 --> 00:10:18,177
+There is no viewing window: a camera looks
+in through the lid.
+
+166
+00:10:19,050 --> 00:10:23,096
+Every layer runs the same nine steps, with
+no one touching the machine.
+
+167
+00:10:23,316 --> 00:10:28,446
+In the simulation a layer takes about 31
+seconds, and most of it is waiting for the
+
+168
+00:10:28,446 --> 00:10:29,311
+plate to cool.
+
+169
+00:10:30,183 --> 00:10:35,120
+The hopper-blade returns over the scanned
+layer at 104 millimeters a second with the
+
+170
+00:10:35,120 --> 00:10:36,942
+vibrator off, to its left park.
+
+171
+00:10:37,162 --> 00:10:40,763
+The silicone cord is soft, so it rides
+over any raised edge.
+
+172
+00:10:41,617 --> 00:10:46,615
+The piston lowers the plate one layer, 30
+microns, and waits a tenth of a second to
+
+173
+00:10:46,615 --> 00:10:47,036
+settle.
+
+174
+00:10:47,256 --> 00:10:52,566
+It started level with the well top; after
+500 layers it is 15 mm down.
+
+175
+00:10:53,417 --> 00:10:58,820
+At the left park, the vibrator runs 0.11
+seconds and is braked: its relay shorts
+
+176
+00:10:58,820 --> 00:11:02,467
+the motor, which stops in nine hundredths
+of a second.
+
+177
+00:11:02,687 --> 00:11:08,526
+The stage waits 0.24 seconds more while
+the heap chokes the slit. ftctl checks the
+
+178
+00:11:08,526 --> 00:11:11,374
+vibrator is off before the hopper moves.
+
+179
+00:11:12,250 --> 00:11:16,941
+Then the stroke, with the vibrator off, at
+40 millimeters a second to the right park.
+
+180
+00:11:17,161 --> 00:11:21,489
+The cord lays about a tenth of a gram,
+twice what the layer needs, so the far
+
+181
+00:11:21,489 --> 00:11:22,444
+edge isn't short.
+
+182
+00:11:22,664 --> 00:11:24,624
+The rest falls into the overflow cup.
+
+183
+00:11:25,483 --> 00:11:29,695
+The layer camera takes a frame of the
+fresh powder under two raking lights, and
+
+184
+00:11:29,695 --> 00:11:30,922
+another after the scan.
+
+185
+00:11:31,142 --> 00:11:35,421
+The plan wants each frame checked for
+bumps and bare patches, which would mean a
+
+186
+00:11:35,421 --> 00:11:36,438
+short feed or curl.
+
+187
+00:11:36,658 --> 00:11:37,935
+That check isn't written.
+
+188
+00:11:38,817 --> 00:11:42,770
+Just before loading, the layer's list is
+checked against the field once more.
+
+189
+00:11:42,990 --> 00:11:49,808
+Then the scan card runs it: the hatch at
+255 watts and 1.25 meters a second, a
+
+190
+00:11:49,808 --> 00:11:51,643
+contour at 150 watts.
+
+191
+00:11:51,863 --> 00:11:58,064
+Layer one is 803 commands and 3.3 seconds,
+about 746 joules.
+
+192
+00:11:58,917 --> 00:12:00,824
+Coupon A uses the starting set.
+
+193
+00:12:01,044 --> 00:12:06,267
+B widens the hatch to 0.12 mm; C slows to
+1 meter a second.
+
+194
+00:12:06,487 --> 00:12:08,484
+The two small ones use the starting set.
+
+195
+00:12:08,704 --> 00:12:13,650
+The hatch turns 67 degrees each layer,
+skipping 30 degrees either side of the gas
+
+196
+00:12:13,650 --> 00:12:13,955
+flow.
+
+197
+00:12:14,817 --> 00:12:20,049
+While the list runs, ftctl keeps polling:
+the box oxygen, the laser's status word
+
+198
+00:12:20,049 --> 00:12:25,088
+five times a second for a back-reflection
+alarm, and the scan head's power and
+
+199
+00:12:25,088 --> 00:12:25,864
+temperature.
+
+200
+00:12:26,084 --> 00:12:32,057
+Oxygen over 1500 ppm, or any alarm, stops
+the layer at once.
+
+201
+00:12:32,917 --> 00:12:36,517
+After the scan: a camera frame, and the
+layer goes into the log.
+
+202
+00:12:36,737 --> 00:12:41,595
+Then the plate must come back under 205 °C
+before the next layer.
+
+203
+00:12:41,815 --> 00:12:46,572
+In the simulation that dwell is about 24
+seconds a layer, with the argon turned
+
+204
+00:12:46,572 --> 00:12:48,740
+down to 5 liters a minute meanwhile.
+
+205
+00:12:49,617 --> 00:12:54,546
+So a layer is about 4 seconds of scanning,
+3 of recoating and 24 of waiting.
+
+206
+00:12:54,766 --> 00:13:00,257
+The thermal model puts the wait lower, and
+running the block 20 K cooler cuts a layer
+
+207
+00:13:00,257 --> 00:13:01,550
+to about 13 seconds.
+
+208
+00:13:01,770 --> 00:13:04,180
+With no dwell at all it would be 6.5.
+
+209
+00:13:05,050 --> 00:13:10,319
+500 layers take 4 h 21 min in the
+simulation, with the block at the set
+
+210
+00:13:10,319 --> 00:13:10,764
+point.
+
+211
+00:13:10,984 --> 00:13:13,907
+The laser is on for only 33 minutes of
+that.
+
+212
+00:13:14,127 --> 00:13:19,523
+The thermal model's range for the same
+build is 2.2 to 4.4 hours, depending on
+
+213
+00:13:19,523 --> 00:13:21,807
+how much light the plate absorbs.
+
+214
+00:13:22,683 --> 00:13:26,625
+Before each layer, ftctl checks the oxygen
+and the box air.
+
+215
+00:13:26,845 --> 00:13:33,971
+Oxygen at 1000 ppm or more, or box air at
+45 °C, puts the build on hold.
+
+216
+00:13:34,191 --> 00:13:38,748
+If the oxygen isn't back under the limit
+in 10 minutes, the hold becomes a fault
+
+217
+00:13:38,748 --> 00:13:39,887
+and the build stops.
+
+218
+00:13:40,750 --> 00:13:45,824
+A person watches the frames for streaks,
+bumps and bare patches; the oxygen trend;
+
+219
+00:13:45,824 --> 00:13:50,711
+the window ring's temperature, where a
+sooting cover slide shows first; and the
+
+220
+00:13:50,711 --> 00:13:52,011
+argon gauges, by eye.
+
+221
+00:13:52,231 --> 00:13:54,972
+Whether someone must stay with a running
+build isn't written.
+
+222
+00:13:55,850 --> 00:14:01,254
+During recoat and scan, argon crosses the
+plate at 27 liters a minute and carries
+
+223
+00:14:01,254 --> 00:14:04,457
+the fume to the filter; in dwells it drops
+to 5.
+
+224
+00:14:04,677 --> 00:14:09,390
+This build uses about 3.5 cubic meters, so
+one cylinder covers it.
+
+225
+00:14:09,610 --> 00:14:14,234
+A cylinder change mid-build would be a
+hold that ftctl can't resume yet.
+
+226
+00:14:15,117 --> 00:14:20,298
+Every layer leaves a record on one time
+base: ftctl's log, the scan card's own
+
+227
+00:14:20,298 --> 00:14:25,612
+trace of the laser and the mirrors every
+10 microseconds, the two camera frames,
+
+228
+00:14:25,612 --> 00:14:29,133
+and the digitizer's photodiode and
+acoustic channels.
+
+229
+00:14:29,353 --> 00:14:31,865
+The digitizer's acquisition code isn't
+written.
+
+230
+00:14:32,717 --> 00:14:37,765
+Any fault ends in the same safe stop: the
+list stops, emission off, the stages stop
+
+231
+00:14:37,765 --> 00:14:42,631
+where they are, the vibrator and heaters
+off, and the argon keeps flowing unless
+
+232
+00:14:42,631 --> 00:14:44,151
+the room's oxygen is low.
+
+233
+00:14:44,371 --> 00:14:45,961
+Today a fault ends the build.
+
+234
+00:14:46,181 --> 00:14:48,647
+Chapter eight covers the faults and the
+recovery.
+
+235
+00:14:49,517 --> 00:14:55,972
+Layer 500 scans with the plate 0.5 mm
+above its lowest point, and ftctl logs:
+
+236
+00:14:55,972 --> 00:14:57,565
+all layers scanned.
+
+237
+00:14:57,785 --> 00:14:59,483
+It sends emission off at once.
+
+238
+00:15:00,350 --> 00:15:05,952
+With the laser off, the heaters go off and
+the argon drops to 5 liters a minute,
+
+239
+00:15:05,952 --> 00:15:11,905
+holding the box above the room's pressure.
+ftctl waits for the plate to fall under 60
+
+240
+00:15:11,905 --> 00:15:14,216
+°C: 47 minutes in the simulation.
+
+241
+00:15:15,083 --> 00:15:19,498
+Then the argon stops, the trace cell is
+closed off, and air comes in through the
+
+242
+00:15:19,498 --> 00:15:21,761
+inlet filter at about 10 liters a minute.
+
+243
+00:15:21,981 --> 00:15:25,496
+Coming in slowly, it oxidizes fresh
+condensate gently.
+
+244
+00:15:25,716 --> 00:15:31,037
+The lid stays shut until the percent
+sensor reads at least 19.5 percent: 19
+
+245
+00:15:31,037 --> 00:15:32,882
+minutes in the simulation.
+
+246
+00:15:33,750 --> 00:15:39,702
+Safe to open: 5 h 50 min after the start,
+with the plate at 42 °C.
+
+247
+00:15:39,922 --> 00:15:43,735
+The simulated build used 3.5 cubic meters
+of argon.
+
+248
+00:15:43,955 --> 00:15:47,885
+Opening the lid opens the interlock chain,
+so the laser can't emit.
+
+249
+00:15:48,750 --> 00:15:53,996
+Back in the powder PPE before the lid
+opens: coat, nitrile gloves, goggles, and
+
+250
+00:15:53,996 --> 00:15:54,992
+the respirator.
+
+251
+00:15:55,212 --> 00:15:59,388
+The design asks for a respirator whenever
+the lid opens after a build.
+
+252
+00:15:59,608 --> 00:16:02,705
+The plate is warm, so the heat-resistant
+gloves come too.
+
+253
+00:16:03,583 --> 00:16:07,614
+Slide out the beam tube's half-shells,
+undo the latches and raise the lid.
+
+254
+00:16:07,834 --> 00:16:12,458
+Look before touching anything: the
+coupons, soot on the cover slide, how full
+
+255
+00:16:12,458 --> 00:16:14,981
+the overflow is, and powder on the gasket.
+
+256
+00:16:15,201 --> 00:16:16,866
+Photograph it for the build log.
+
+257
+00:16:17,717 --> 00:16:21,186
+Lift out the overflow cup and tip it into
+a bonded steel can.
+
+258
+00:16:21,406 --> 00:16:23,078
+Scoop what is left in the hopper.
+
+259
+00:16:23,298 --> 00:16:28,199
+Brush the deck with the horsehair brushes,
+and use only a vacuum listed for aluminum
+
+260
+00:16:28,199 --> 00:16:29,774
+dust, never compressed air.
+
+261
+00:16:29,994 --> 00:16:34,943
+If the room's vacuum isn't listed, a
+listed one costs about $3,000.
+
+262
+00:16:35,817 --> 00:16:41,003
+Raise the piston to the top of its travel:
+the 20 mm stroke leaves room to lift the
+
+263
+00:16:41,003 --> 00:16:42,128
+plate for removal.
+
+264
+00:16:42,348 --> 00:16:45,271
+Loose powder comes up with it and is
+brushed into the can.
+
+265
+00:16:45,491 --> 00:16:49,030
+Undo the three screws, and the disc lifts
+out with the coupons on it.
+
+266
+00:16:49,883 --> 00:16:52,093
+The coupons carry powder in every corner.
+
+267
+00:16:52,313 --> 00:16:56,001
+Brush it off over a can, in the glovebox
+or with the respirator on.
+
+268
+00:16:56,221 --> 00:16:59,034
+Don't vacuum fresh condensate, and don't
+blow it off.
+
+269
+00:16:59,254 --> 00:17:02,223
+Where this happens and how is not written
+for FT-1.
+
+270
+00:17:03,083 --> 00:17:06,914
+Sieve the recovered powder in the
+glovebox, or with the respirator on.
+
+271
+00:17:07,134 --> 00:17:10,698
+The overflow is richer in coarse
+particles, so it is sieved too.
+
+272
+00:17:10,918 --> 00:17:15,919
+Powder that has been through a hot build
+is its own lot: test its oxygen, size and
+
+273
+00:17:15,919 --> 00:17:17,444
+flow before it is reused.
+
+274
+00:17:18,317 --> 00:17:20,685
+Wipe the inside of the box with damp
+wipes.
+
+275
+00:17:20,905 --> 00:17:24,591
+The fines and the wipes go into a labeled,
+closed metal container.
+
+276
+00:17:24,811 --> 00:17:28,726
+Damp, not flooded: water on aluminum fines
+gives off hydrogen.
+
+277
+00:17:29,583 --> 00:17:35,026
+Label the disc with the build and the lot,
+and each coupon by its place: A, B and C,
+
+278
+00:17:35,026 --> 00:17:35,868
+then d and e.
+
+279
+00:17:36,088 --> 00:17:41,256
+How the coupons come off the disc isn't
+chosen: the repo names sawing or EDM only
+
+280
+00:17:41,256 --> 00:17:43,107
+for another machine's plates.
+
+281
+00:17:43,983 --> 00:17:48,719
+These coupons are the build's result, but
+how they pass isn't written: no density
+
+282
+00:17:48,719 --> 00:17:49,888
+method and no limit.
+
+283
+00:17:50,108 --> 00:17:55,568
+Chapter six shows the reference, under 1.5
+percent porosity in a published study.
+
+284
+00:17:56,450 --> 00:18:01,361
+Once the coupons are off, the used disc is
+skimmed flat on the lathe or mill, blasted
+
+285
+00:18:01,361 --> 00:18:04,770
+again, and the media is cleaned off before
+it meets powder.
+
+286
+00:18:04,990 --> 00:18:08,203
+How many skims a 6 mm disc can take isn't
+written.
+
+287
+00:18:09,083 --> 00:18:13,712
+The next build starts again at the plate:
+a fresh blasted disc, a clean slide, the
+
+288
+00:18:13,712 --> 00:18:14,502
+cord, the gap.
+
+289
+00:18:14,722 --> 00:18:20,741
+Unloading and preparing again take about
+1.8 to 2.8 hours of hands-on work between
+
+290
+00:18:20,741 --> 00:18:21,549
+two builds.
+
+291
+00:18:22,417 --> 00:18:25,434
+On the three-bar plate, the same day
+differs in places.
+
+292
+00:18:25,654 --> 00:18:30,622
+More powder, more than three times the
+gas, and the plate and its rod come out
+
+293
+00:18:30,622 --> 00:18:34,699
+together, lifted 104 mm, after the
+cover-slide holder comes off.
+
+294
+00:18:34,919 --> 00:18:38,618
+Its overflow wants emptying twice
+mid-build, and nothing says how.
+
+295
+00:18:39,483 --> 00:18:43,799
+The T3 keeps the moving pulse: the
+vibrator starts at the left park, the
+
+296
+00:18:43,799 --> 00:18:47,755
+stage follows, and it is braked at fifteen
+hundredths of a second.
+
+297
+00:18:47,975 --> 00:18:51,741
+Three hundred sixty-six layers make the
+eleven millimeter bars.
+
+298
+00:18:53,783 --> 00:18:58,432
+The sieved powder goes into a clean steel
+can, labeled with its lot, the builds it
+
+299
+00:18:58,432 --> 00:19:00,586
+has been through, and its time in air.
+
+300
+00:19:00,806 --> 00:19:04,817
+It is a new lot now, kept apart, and dried
+again before it is used.
+
+301
+00:19:05,683 --> 00:19:10,987
+Fines, sieve oversize, sweepings and wipes
+stay under argon in small, labeled, bonded
+
+302
+00:19:10,987 --> 00:19:13,295
+containers until they are passivated.
+
+303
+00:19:13,515 --> 00:19:15,620
+Passivation takes hours to overnight.
+
+304
+00:19:15,840 --> 00:19:20,657
+The method, and who takes the waste, is
+chosen with EHS and the waste contractor.
+
+305
+00:19:21,517 --> 00:19:25,932
+The exhaust filter holds the build's
+condensate, and it can ignite on contact
+
+306
+00:19:25,932 --> 00:19:26,448
+with air.
+
+307
+00:19:26,668 --> 00:19:28,893
+After every build log its pressure drop.
+
+308
+00:19:29,113 --> 00:19:32,708
+Changing it is a written procedure of its
+own, in chapter eight.
+
+309
+00:19:33,583 --> 00:19:38,081
+At the end of the day: the laser off and
+keyed off, the argon closed at the
+
+310
+00:19:38,081 --> 00:19:41,919
+cylinders, powder and waste in closed,
+labeled metal containers.
+
+311
+00:19:42,139 --> 00:19:46,458
+Log anything unusual in the build log, and
+any stop in the downtime log.
+
+312
+00:19:47,317 --> 00:19:50,756
+In FT-1's design, no robot takes part in a
+build.
+
+313
+00:19:50,976 --> 00:19:55,769
+The fast track dropped robot features for
+the first print: every axis is under
+
+314
+00:19:55,769 --> 00:19:58,842
+Python control now, and robot features
+come later.
+
+315
+00:19:59,062 --> 00:20:02,089
+So every hands-on step in this chapter is
+a person's.
+
+316
+00:20:02,950 --> 00:20:09,215
+PR 266's low-profile machine does have a
+robot design: an arm with a two-finger
+
+317
+00:20:09,215 --> 00:20:12,228
+gripper and a camera on a mobile base.
+
+318
+00:20:12,448 --> 00:20:15,797
+Its simulated jobs take 8 to 31 seconds
+each.
+
+319
+00:20:16,017 --> 00:20:17,912
+None of these exist on FT-1.
+
+320
+00:20:18,783 --> 00:20:25,497
+PR 474's study put an arm against FT-1 as
+drawn, at the three-bar plate's hopper.
+
+321
+00:20:25,717 --> 00:20:31,228
+With the lid at 21 degrees, a powder
+bottle collides, but a 260 mm fill lance
+
+322
+00:20:31,228 --> 00:20:37,241
+reaches the hopper with 4 mm to spare, and
+gets back out only with the arm bolted to
+
+323
+00:20:37,241 --> 00:20:37,957
+the bench.
+
+324
+00:20:38,177 --> 00:20:43,650
+Its note: FT-1 has no robot features yet,
+so a larger door would change all of this.
+
+325
+00:20:44,517 --> 00:20:49,981
+The same study timed the feed in MuJoCo,
+motors only: about three and a half
+
+326
+00:20:49,981 --> 00:20:52,426
+seconds a recoat on the 40 mm bed.
+
+327
+00:20:52,646 --> 00:20:58,129
+The clip shows a dose-chamber variant on
+the T3 that was not adopted; FT-1 keeps
+
+328
+00:20:58,129 --> 00:20:59,499
+the vibrated hopper.
+
+329
+00:21:00,350 --> 00:21:07,581
+Added up: 55 to 84 minutes of preparation,
+5 h 50 min of machine time, and 51 to 85
+
+330
+00:21:07,581 --> 00:21:09,149
+minutes to unload.
+
+331
+00:21:09,369 --> 00:21:11,539
+A new lot adds the dose calibration.
+
+332
+00:21:11,759 --> 00:21:15,617
+Removing the coupons and reconditioning
+the disc have no time yet.
+
+333
+00:21:16,483 --> 00:21:18,343
+These are the gaps this chapter found.
+
+334
+00:21:18,563 --> 00:21:22,970
+Most are procedures nobody has written
+yet, and a few are tools missing from the
+
+335
+00:21:22,970 --> 00:21:23,576
+parts list.
+
+336
+00:21:23,796 --> 00:21:25,436
+Each one is a place to comment.
+
+337
+00:21:26,483 --> 00:21:30,147
+That's one full build, from the powder lot
+to the powder back in its can.
+
+338
+00:21:30,367 --> 00:21:34,845
+Chapter eight picks up with maintenance:
+the scheduled service, and how to recover
+
+339
+00:21:34,845 --> 00:21:36,101
+from each likely fault.
+

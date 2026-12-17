@@ -1,0 +1,1340 @@
+1
+00:00:00,350 --> 00:00:03,054
+Chapter eight: maintenance and failure
+recovery.
+
+2
+00:00:03,274 --> 00:00:05,859
+First the scheduled service, task by task.
+
+3
+00:00:06,079 --> 00:00:10,579
+Then the likely faults, ranked by the
+downtime they cost, and for each: the
+
+4
+00:00:10,579 --> 00:00:14,299
+symptom, the diagnosis, the fix, the cost,
+and a safe restart.
+
+5
+00:00:15,150 --> 00:00:19,789
+Every number here comes from the
+reliability study for issue 448.
+
+6
+00:00:20,009 --> 00:00:24,371
+Nobody publishes how often these machines
+are down, so most of its rates are
+
+7
+00:00:24,371 --> 00:00:26,667
+estimates, and they are tagged that way.
+
+8
+00:00:27,550 --> 00:00:34,492
+As designed, FT-1 would be available about
+59 % of its first year: 103 working days
+
+9
+00:00:34,492 --> 00:00:34,910
+down.
+
+10
+00:00:35,130 --> 00:00:37,966
+With the study's changes, about 84 %.
+
+11
+00:00:38,186 --> 00:00:41,792
+A commercial machine in a university lab:
+69 %.
+
+12
+00:00:42,650 --> 00:00:48,738
+Of those 103 days, 66 are spent waiting
+for parts: the used laser, scan head, card
+
+13
+00:00:48,738 --> 00:00:50,520
+and lens have no spares.
+
+14
+00:00:50,740 --> 00:00:54,808
+Spares on the shelf alone lift FT-1 to 74
+%.
+
+15
+00:00:55,683 --> 00:00:58,371
+The service plan here assumes the study's
+changes.
+
+16
+00:00:58,591 --> 00:01:01,365
+They are proposals, not yet in the design
+files.
+
+17
+00:01:01,585 --> 00:01:05,735
+Where a step depends on one that isn't
+written or bought, a red banner says so.
+
+18
+00:01:06,617 --> 00:01:11,275
+The whole schedule: about 15 minutes a
+day, half an hour before each build, up to
+
+19
+00:01:11,275 --> 00:01:15,185
+an hour after it, under an hour a week,
+and about two hours a month.
+
+20
+00:01:16,050 --> 00:01:21,078
+Once a day it runs: the room oxygen
+monitor reads about 20.9 % and self-tests,
+
+21
+00:01:21,078 --> 00:01:26,428
+the cooling flows before the laser comes
+on, the argon covers the day's builds, and
+
+22
+00:01:26,428 --> 00:01:29,845
+someone reads the filter's pressure drop
+and the log.
+
+23
+00:01:30,717 --> 00:01:35,773
+At the end of the day: laser keyed off,
+argon closed, powder in closed metal cans.
+
+24
+00:01:35,993 --> 00:01:40,651
+The control design also asks for a daily
+proof test of the interlock chain; the
+
+25
+00:01:40,651 --> 00:01:42,656
+maintenance plan tests it monthly.
+
+26
+00:01:43,517 --> 00:01:48,085
+Before every build, fit a clean cover
+slide under the window; the lid is open
+
+27
+00:01:48,085 --> 00:01:48,500
+anyway.
+
+28
+00:01:48,720 --> 00:01:53,548
+Clean the old one with isopropanol, hold
+it to a light, and scrap it if it's pitted
+
+29
+00:01:53,548 --> 00:01:54,129
+or burned.
+
+30
+00:01:54,983 --> 00:01:56,758
+Look along the blade's silicone cord.
+
+31
+00:01:56,978 --> 00:02:01,129
+At any nick, cut a new one from stock: a
+nick streaks every layer after it.
+
+32
+00:02:04,083 --> 00:02:08,606
+Vacuum the gap around the plate, then run
+the piston through a full stroke while the
+
+33
+00:02:08,606 --> 00:02:10,167
+supervisor reads its current.
+
+34
+00:02:10,387 --> 00:02:14,225
+Rising current means fines in the 0.1 mm
+gap.
+
+35
+00:02:16,317 --> 00:02:20,920
+Load powder from a dried lot, sealed until
+now, and log its time in air: for
+
+36
+00:02:20,920 --> 00:02:23,403
+aluminum, water matters more than oxygen.
+
+37
+00:02:23,623 --> 00:02:26,170
+The hopper's dose is calibrated for each
+lot.
+
+38
+00:02:27,050 --> 00:02:32,084
+The argon on the manifold must cover the
+build plus 30 %, with a full cylinder
+
+39
+00:02:32,084 --> 00:02:32,858
+standing by.
+
+40
+00:02:33,078 --> 00:02:36,231
+A build of three test bars uses two or
+three cylinders.
+
+41
+00:02:36,451 --> 00:02:37,870
+Then check the cooling flow.
+
+42
+00:02:39,950 --> 00:02:43,961
+The plate must be bead-blasted: matte,
+with no mirror image of a lamp.
+
+43
+00:02:44,181 --> 00:02:50,050
+It sends about 0.04 W back toward the
+fiber; an as-machined plate, up to 2.
+
+44
+00:02:50,270 --> 00:02:51,847
+The first layers go on powder.
+
+45
+00:02:52,717 --> 00:02:57,184
+At arming, the supervisor checks the
+safety relay and the laser's status, and
+
+46
+00:02:57,184 --> 00:02:59,330
+won't arm on a back-reflection alarm.
+
+47
+00:02:59,550 --> 00:03:04,307
+The plan wants it to name an open contact,
+but only the lid has its own input.
+
+48
+00:03:05,183 --> 00:03:10,638
+Close the vent at +10 mbar and watch the
+pressure for 60 seconds; a fast decay
+
+49
+00:03:10,638 --> 00:03:13,226
+means a leak, likely the door gasket.
+
+50
+00:03:13,446 --> 00:03:18,413
+Then purge to under 1000 ppm, with both
+oxygen sensors agreeing.
+
+51
+00:03:19,283 --> 00:03:24,515
+While it builds, the supervisor stops on
+high oxygen, a hot window ring or box air,
+
+52
+00:03:24,515 --> 00:03:26,470
+a stage fault, or lost cooling.
+
+53
+00:03:26,690 --> 00:03:30,854
+The plan adds trends: the window per
+layer, recoater current, and a camera
+
+54
+00:03:30,854 --> 00:03:31,810
+frame per spread.
+
+55
+00:03:32,683 --> 00:03:36,252
+After the build, the plate cools under
+argon before air comes in.
+
+56
+00:03:36,472 --> 00:03:40,862
+Sieve the powder in the glovebox or with a
+respirator, never blow it off with
+
+57
+00:03:40,862 --> 00:03:43,256
+compressed air, and wipe the box down wet.
+
+58
+00:03:44,117 --> 00:03:48,830
+Every stop that takes FT-1 out of service
+gets a row in the downtime log.
+
+59
+00:03:49,050 --> 00:03:53,260
+The columns are what the model needs, so
+after a year the log replaces the
+
+60
+00:03:53,260 --> 00:03:53,829
+estimates.
+
+61
+00:03:54,683 --> 00:03:59,550
+Weekly, or every ten builds: inspect the
+window's top face, the door gasket, the
+
+62
+00:03:59,550 --> 00:04:02,288
+rod gland, the fiber's route and the
+coolant.
+
+63
+00:04:02,508 --> 00:04:06,690
+Zero the analyzer, plot the filter's
+pressure drop, and count the spares.
+
+64
+00:04:07,550 --> 00:04:11,555
+Monthly, fire the laser into the
+water-cooled dump at three settings and
+
+65
+00:04:11,555 --> 00:04:12,724
+compare with the log.
+
+66
+00:04:12,944 --> 00:04:18,593
+Lasers fade quietly: one Swiss center's
+gave 150 W while showing 200.
+
+67
+00:04:19,450 --> 00:04:24,351
+Then a focus ladder and a scanner grid on
+a bead-blasted plate, level or leaning
+
+68
+00:04:24,351 --> 00:04:25,821
+away from the lens axis.
+
+69
+00:04:26,041 --> 00:04:32,127
+Never toward it: a polished plate tilted
+10° can return over 200 W into the fiber.
+
+70
+00:04:32,983 --> 00:04:38,072
+Also monthly: bump-test the room oxygen
+monitor, test every interlock with the
+
+71
+00:04:38,072 --> 00:04:43,292
+guide laser only, hold the closed box at
++10 mbar for ten minutes, and check the
+
+72
+00:04:43,292 --> 00:04:45,314
+heater leads and thermocouples.
+
+73
+00:04:46,183 --> 00:04:50,667
+Every six months, span-check the trace
+analyzer against a certified gas, and
+
+74
+00:04:50,667 --> 00:04:51,847
+service the cooling.
+
+75
+00:04:52,067 --> 00:04:55,362
+At a year, the downtime log replaces the
+model's estimates.
+
+76
+00:04:56,217 --> 00:04:59,570
+The filter is changed by its pressure
+drop, not the calendar.
+
+77
+00:04:59,790 --> 00:05:04,671
+It holds aluminum condensate that can
+ignite in air, and filter changes are when
+
+78
+00:05:04,671 --> 00:05:05,831
+these fires happen.
+
+79
+00:05:06,051 --> 00:05:09,576
+In Shanghai in 2023, one killed two
+people.
+
+80
+00:05:10,450 --> 00:05:11,877
+The procedure isn't written.
+
+81
+00:05:12,097 --> 00:05:17,241
+With EHS it must settle: two people in
+protective gear and no ignition sources;
+
+82
+00:05:17,241 --> 00:05:22,254
+bagging the element out under argon;
+passivating it and venting any hydrogen;
+
+83
+00:05:22,254 --> 00:05:23,882
+and grounding everything.
+
+84
+00:05:24,750 --> 00:05:29,932
+The spares start with the optics: twenty
+cover slides, a window, a lens, a second
+
+85
+00:05:29,932 --> 00:05:35,049
+scan head and card, and a second used
+laser, worth buying once the first set has
+
+86
+00:05:35,049 --> 00:05:35,945
+proven itself.
+
+87
+00:05:36,817 --> 00:05:41,729
+Then an interlock switch and a safety
+relay, filter elements, a fan, an analyzer
+
+88
+00:05:41,729 --> 00:05:46,886
+cell, seals, cord stock, and a spare plate
+and well block made with the first batch.
+
+89
+00:05:47,750 --> 00:05:52,600
+Last, heaters, thermocouples, a hopper, a
+sieve screen, a spare Pi and a drive for
+
+90
+00:05:52,600 --> 00:05:53,487
+the disk image.
+
+91
+00:05:53,707 --> 00:06:00,964
+In all, 6,000 to 12,000 dollars; 3,000 to
+5,500 without the second laser, head and
+
+92
+00:06:00,964 --> 00:06:01,406
+card.
+
+93
+00:06:02,283 --> 00:06:07,145
+When something fails, the hard-wired chain
+acts first: the safety relay cuts the
+
+94
+00:06:07,145 --> 00:06:11,946
+laser, the limit controller cuts the
+heaters, the room monitor shuts the argon.
+
+95
+00:06:12,166 --> 00:06:16,254
+Then the supervisor stops the scan and the
+stages and records the fault.
+
+96
+00:06:17,117 --> 00:06:20,097
+Events are written line by line, so they
+survive a crash.
+
+97
+00:06:20,317 --> 00:06:25,232
+At the end, one file holds the samples, a
+row per layer marked complete or not, the
+
+98
+00:06:25,232 --> 00:06:27,305
+fault codes, and the layer markers.
+
+99
+00:06:28,183 --> 00:06:30,898
+As the code stands, every fault ends the
+build.
+
+100
+00:06:31,118 --> 00:06:36,154
+The study proposes hold and resume: keep
+the argon flowing and the plate hot, clear
+
+101
+00:06:36,154 --> 00:06:37,610
+the fault, and carry on.
+
+102
+00:06:37,830 --> 00:06:41,215
+Aluminum alloy paused for 24 hours kept
+its strength.
+
+103
+00:06:42,083 --> 00:06:46,821
+Once it's written, a resume goes: clear
+the fault, check the last camera frame,
+
+104
+00:06:46,821 --> 00:06:50,059
+re-home, recoat once if the layer looks
+short, and go.
+
+105
+00:06:50,279 --> 00:06:53,351
+Log the layer, and keep held builds out of
+fatigue tests.
+
+106
+00:06:54,217 --> 00:06:59,258
+FT-1's causes of downtime, ranked by
+working days down as designed; the white
+
+107
+00:06:59,258 --> 00:07:01,681
+tick shows each one with the changes.
+
+108
+00:07:01,901 --> 00:07:06,122
+Design faults lead, then the window,
+operators, the laser and the scan head.
+
+109
+00:07:06,983 --> 00:07:11,413
+Further down: the piston, cooling,
+interlocks, powder, heat, the recoater and
+
+110
+00:07:11,413 --> 00:07:11,758
+power.
+
+111
+00:07:11,978 --> 00:07:16,770
+Small alone; together, many small faults
+and the waiting after each keep a machine
+
+112
+00:07:16,770 --> 00:07:17,062
+down.
+
+113
+00:07:17,917 --> 00:07:23,147
+Counted by events, the most frequent stops
+are the cover slide, software, planned
+
+114
+00:07:23,147 --> 00:07:28,183
+checks, the blade and short feeds: about
+86 unplanned stops in the first year,
+
+115
+00:07:28,183 --> 00:07:30,507
+against 36 for a commercial machine.
+
+116
+00:07:31,383 --> 00:07:32,705
+The study's own chart.
+
+117
+00:07:32,925 --> 00:07:38,045
+On the commercial machine, 63 of 77 days
+are waiting for a visit or parts.
+
+118
+00:07:38,265 --> 00:07:43,556
+FT-1 never waits for a maker's engineer,
+but as designed it waits longer for parts.
+
+119
+00:07:44,417 --> 00:07:49,619
+The largest single cause is an unbuilt
+design meeting reality: parts that don't
+
+120
+00:07:49,619 --> 00:07:52,779
+fit or wear too fast, wiring and software
+fixes.
+
+121
+00:07:52,999 --> 00:07:57,130
+The model expects 3 to 10 in year one,
+about 15 working days.
+
+122
+00:07:57,983 --> 00:08:02,250
+There's no fault code for these: a part
+binds, cracks, leaks or wears.
+
+123
+00:08:02,470 --> 00:08:05,075
+Keep spares of the made parts and shop
+time booked.
+
+124
+00:08:05,295 --> 00:08:09,068
+After a fix, rerun that part's
+commissioning check from chapter six.
+
+125
+00:08:09,950 --> 00:08:14,512
+Other lab-built machines show the pattern:
+NIST's mirror lost its coating, and
+
+126
+00:08:14,512 --> 00:08:16,676
+Heriot-Watt's rigid spreaders jammed.
+
+127
+00:08:16,896 --> 00:08:20,547
+None says how long it was down, so this
+stays the least certain input.
+
+128
+00:08:21,417 --> 00:08:27,371
+Soot on the cover slide absorbs a little
+of the beam and makes a thermal lens,
+
+129
+00:08:27,371 --> 00:08:29,966
+moving FT-1's focus 1.2 to 2.3 mm.
+
+130
+00:08:30,186 --> 00:08:35,811
+The window ring runs warm: a warning at 55
+°C, a stop at 65.
+
+131
+00:08:36,683 --> 00:08:40,149
+Trend the ring's temperature per layer,
+and hold the slide to a light.
+
+132
+00:08:40,369 --> 00:08:43,509
+After a warning, burn a focus ladder
+before the next build.
+
+133
+00:08:43,729 --> 00:08:47,585
+The fix is a fresh slide, in minutes;
+burned-in spots never clean off.
+
+134
+00:08:48,450 --> 00:08:52,886
+A sooted slide under a parked beam can
+crack, and spatter can fuse to glass.
+
+135
+00:08:53,106 --> 00:08:57,622
+As designed there's no spare window or
+lens, so damage means days to weeks of
+
+136
+00:08:57,622 --> 00:08:58,091
+waiting.
+
+137
+00:09:00,750 --> 00:09:05,961
+To restart: seat the glass, check that the
+ring's thermocouple still touches, close
+
+138
+00:09:05,961 --> 00:09:10,920
+and purge with the decay check, then burn
+a 50 W focus ladder on a bead-blasted
+
+139
+00:09:10,920 --> 00:09:11,297
+plate.
+
+140
+00:09:12,150 --> 00:09:16,370
+The laser is a used 400 W fiber laser of
+unknown hours.
+
+141
+00:09:16,590 --> 00:09:20,818
+A slow fade trips nothing; it shows as
+worse surfaces and porosity.
+
+142
+00:09:21,038 --> 00:09:23,291
+A hard failure shows as a laser fault.
+
+143
+00:09:24,150 --> 00:09:27,748
+The supervisor logs the laser's status
+word and error code.
+
+144
+00:09:27,968 --> 00:09:32,332
+Read its hours over the serial port, then
+measure the power into the dump at three
+
+145
+00:09:32,332 --> 00:09:32,811
+settings.
+
+146
+00:09:33,031 --> 00:09:35,457
+Low power with clean optics means the
+source.
+
+147
+00:09:36,317 --> 00:09:37,790
+There's no repair in the lab.
+
+148
+00:09:38,010 --> 00:09:43,098
+As designed, a replacement takes 10 to 60
+working days to find, ship and test.
+
+149
+00:09:43,318 --> 00:09:46,228
+With a tested second laser on the shelf,
+it's a swap.
+
+150
+00:09:46,448 --> 00:09:49,178
+The backup listing was about 4,000
+dollars.
+
+151
+00:09:50,050 --> 00:09:53,319
+Light reflected back up the fiber can burn
+the collimator.
+
+152
+00:09:53,539 --> 00:09:57,708
+The head sits 30 mm off center, so a level
+plate's reflection misses.
+
+153
+00:09:57,928 --> 00:10:02,323
+The supervisor polls the laser's
+back-reflection bit five times a second.
+
+154
+00:10:03,183 --> 00:10:07,773
+After a back-reflection stop, inspect the
+plate and the layer before anything else,
+
+155
+00:10:07,773 --> 00:10:09,652
+then the fiber and the collimator.
+
+156
+00:10:09,873 --> 00:10:11,617
+Restart with 50 W lines.
+
+157
+00:10:11,837 --> 00:10:16,528
+Whether this laser has back-reflection
+protection is still a question for IPG.
+
+158
+00:10:17,383 --> 00:10:22,397
+The scan head is a used 2003 unit, driven
+by a used card in the PC.
+
+159
+00:10:22,617 --> 00:10:27,889
+Galvos drift as they warm; hard failures
+are a galvo, its board, the supplies, the
+
+160
+00:10:27,889 --> 00:10:29,046
+card or the cable.
+
+161
+00:10:29,917 --> 00:10:34,006
+Read the head's status through the card,
+check its 15 V supplies on a
+
+162
+00:10:34,006 --> 00:10:37,266
+current-limited bench supply, then try the
+spare cable.
+
+163
+00:10:37,486 --> 00:10:41,431
+As designed, a failed head waits 5 to 30
+days for a used one.
+
+164
+00:10:42,283 --> 00:10:46,966
+After a swap, load the correction file,
+check the guide laser on the target, burn
+
+165
+00:10:46,966 --> 00:10:50,378
+a grid on a witness plate, and correct it
+before any build.
+
+166
+00:10:51,250 --> 00:10:55,901
+Rising oxygen means a leak, a sensor
+reading wrong, or argon running out.
+
+167
+00:10:56,121 --> 00:11:01,702
+Over 1500 ppm while scanning, the
+supervisor aborts the layer and stops,
+
+168
+00:11:01,702 --> 00:11:03,950
+with the argon still flowing.
+
+169
+00:11:04,817 --> 00:11:08,120
+The box runs slightly above the room, so
+gaps leak outward.
+
+170
+00:11:08,340 --> 00:11:12,997
+Watch the pressure decay, swap the door
+gasket first, then check the rod gland and
+
+171
+00:11:12,997 --> 00:11:13,736
+the fittings.
+
+172
+00:11:13,956 --> 00:11:16,034
+The door lifts above 22 mbar.
+
+173
+00:11:16,917 --> 00:11:20,943
+The used trace analyzer's cell is of
+unknown age, and cells drift.
+
+174
+00:11:21,163 --> 00:11:25,602
+Compare it with the percent sensor during
+the purge, and zero it on dry argon.
+
+175
+00:11:25,822 --> 00:11:28,374
+A cell that never rises isn't seeing the
+box.
+
+176
+00:11:30,450 --> 00:11:34,867
+There's no level alarm: the first sign is
+low flow and rising oxygen.
+
+177
+00:11:35,087 --> 00:11:38,923
+Swap to the standing cylinder and check
+the regulator's outlet pressure.
+
+178
+00:11:39,143 --> 00:11:42,023
+With no full cylinder on hand, it's one to
+three days.
+
+179
+00:11:42,883 --> 00:11:48,331
+To restart after a gas fault: close the
+lid, run the decay check, and purge to
+
+180
+00:11:48,331 --> 00:11:51,264
+under 1000 ppm with both sensors agreeing.
+
+181
+00:11:51,484 --> 00:11:54,935
+After a room alarm, nobody goes in until
+it reads normal.
+
+182
+00:11:55,817 --> 00:12:00,865
+The supervisor is new code on a Windows
+PC, with a Raspberry Pi and the scan card.
+
+183
+00:12:01,085 --> 00:12:06,611
+A crash, a lost link or a worn SD card
+stops the build: 10 to 40 times in year
+
+184
+00:12:06,611 --> 00:12:06,895
+one.
+
+185
+00:12:07,750 --> 00:12:10,456
+Start from the event log, which survives a
+crash.
+
+186
+00:12:10,676 --> 00:12:15,814
+A lost Pi link is two seconds without a
+reply: check power, cable and SD card.
+
+187
+00:12:16,034 --> 00:12:19,568
+Restore the last good image instead of
+debugging on the machine.
+
+188
+00:12:20,450 --> 00:12:24,069
+After a software stop, the heaters are off
+and the argon still on.
+
+189
+00:12:24,289 --> 00:12:28,172
+Restart the supervisor and let it home
+hot; today the build is lost.
+
+190
+00:12:28,392 --> 00:12:30,632
+Keep the PC off the campus network.
+
+191
+00:12:31,483 --> 00:12:36,110
+As the filter loads, the flow over the bed
+falls, the plume lingers, and porosity
+
+192
+00:12:36,110 --> 00:12:36,453
+rises.
+
+193
+00:12:36,673 --> 00:12:40,974
+As designed nothing reads the pressure
+drop, so the first sign may be the parts.
+
+194
+00:12:41,850 --> 00:12:45,445
+Change the element by the procedure, with
+the box idle and cool.
+
+195
+00:12:45,665 --> 00:12:50,336
+Restart with a purge and the decay check,
+and log the new element's pressure drop to
+
+196
+00:12:50,336 --> 00:12:51,504
+plan the next change.
+
+197
+00:12:52,383 --> 00:12:56,857
+When the one or two people who know the
+machine are away, it waits: about 7 days
+
+198
+00:12:56,857 --> 00:12:57,528
+in year one.
+
+199
+00:12:57,748 --> 00:13:02,223
+The fix costs no cash: train three
+operators and build checklists into the
+
+200
+00:13:02,223 --> 00:13:02,888
+supervisor.
+
+201
+00:13:03,750 --> 00:13:08,910
+A fire, an oxygen alarm or a laser
+incident shuts the machine for weeks or
+
+202
+00:13:08,910 --> 00:13:11,002
+months while EHS investigates.
+
+203
+00:13:11,222 --> 00:13:16,148
+A dust hazard analysis and an incident
+plan come before the first aluminum build.
+
+204
+00:13:17,017 --> 00:13:22,092
+The plate rides in a heated well with a
+0.1 mm gap and a rope wiper.
+
+205
+00:13:22,312 --> 00:13:27,772
+Fines get past the wiper until the stage
+stalls, and a worn gland also lets oxygen
+
+206
+00:13:27,772 --> 00:13:27,972
+in.
+
+207
+00:13:31,317 --> 00:13:35,829
+Check the stage current's trend, then cool
+the bed, vacuum the gap, and check the
+
+208
+00:13:35,829 --> 00:13:37,500
+wiper and the gland's O-rings.
+
+209
+00:13:37,720 --> 00:13:43,491
+Repeat the hot piston test: ten strokes at
+200 °C, then strokes at less and less
+
+210
+00:13:43,491 --> 00:13:45,655
+motor current until it stalls.
+
+211
+00:13:46,517 --> 00:13:50,949
+Home the piston hot, so its zero is at
+working temperature, and check the plate
+
+212
+00:13:50,949 --> 00:13:52,351
+sits level with the well.
+
+213
+00:13:52,571 --> 00:13:54,331
+A stall usually scraps the build.
+
+214
+00:13:55,183 --> 00:13:57,381
+The laser and the scan head are
+water-cooled.
+
+215
+00:13:57,601 --> 00:14:03,866
+If the building's chilled water stops, the
+loop warms 2.2 °C a minute and the laser
+
+216
+00:14:03,866 --> 00:14:08,471
+stops within 1.6 to 2.9 minutes: safe, but
+the build is lost.
+
+217
+00:14:09,350 --> 00:14:13,953
+The supervisor sees one input for the
+whole string, so check each contact by
+
+218
+00:14:13,953 --> 00:14:18,678
+hand: the flow switches, tank level, the
+controller's alarms, the leak sensor.
+
+219
+00:14:18,898 --> 00:14:22,608
+Then call Facilities, top up, clean the
+strainer or swap the pump.
+
+220
+00:14:23,483 --> 00:14:26,743
+Restart with the loop at 22 °C and
+flowing.
+
+221
+00:14:26,963 --> 00:14:30,213
+The design's dew-point check at arming
+isn't in the code yet.
+
+222
+00:14:31,083 --> 00:14:35,764
+Any open contact, the E-stop, the lid, the
+beam tube, the key or a temperature
+
+223
+00:14:35,764 --> 00:14:39,425
+switch, cuts the laser in hardware, and
+the supervisor stops.
+
+224
+00:14:39,645 --> 00:14:43,859
+With new wiring and a sprung lid, expect 3
+to 15 trips in year one.
+
+225
+00:14:44,717 --> 00:14:49,159
+Only the lid has its own input, so check
+the rest by hand with the laser off.
+
+226
+00:14:49,379 --> 00:14:53,646
+An opened temperature switch means
+something got hot: look for a stray beam
+
+227
+00:14:53,646 --> 00:14:53,987
+first.
+
+228
+00:14:54,850 --> 00:14:58,885
+Close the contact, reset the safety relay,
+and start the laser's supply.
+
+229
+00:14:59,105 --> 00:15:03,749
+Then run the proof test: open each device
+alone and check that the chain opens.
+
+230
+00:15:03,969 --> 00:15:06,167
+It's the only way to find a stuck contact.
+
+231
+00:15:07,050 --> 00:15:09,829
+The hopper feeds through a 1.5 mm slit.
+
+232
+00:15:10,049 --> 00:15:14,463
+Too little powder leaves bare patches; a
+damp lot bridges and stops feeding.
+
+233
+00:15:14,683 --> 00:15:19,217
+Expect 5 to 25 short feeds in year one,
+half of them losing the build.
+
+234
+00:15:21,350 --> 00:15:25,989
+Look for bare patches in the camera frame,
+weigh a few doses against the lot's
+
+235
+00:15:25,989 --> 00:15:30,627
+calibration, re-dry a damp lot, and fit
+the backup shutter if a lot runs free.
+
+236
+00:15:31,483 --> 00:15:34,714
+Sieves blind and tear, and damp powder
+brings hydrogen.
+
+237
+00:15:34,934 --> 00:15:39,602
+Keep two or three dried, sealed lots
+ready, log the humidity, and handle powder
+
+238
+00:15:39,602 --> 00:15:41,788
+in the glovebox or with a respirator.
+
+239
+00:15:42,650 --> 00:15:47,444
+The heaters run at 200 °C, and their leads
+run down a moving rod.
+
+240
+00:15:47,664 --> 00:15:52,528
+A broken thermocouple reads open and the
+heaters drop; a dead heater shows as a
+
+241
+00:15:52,528 --> 00:15:54,128
+plate that never gets hot.
+
+242
+00:15:54,983 --> 00:15:59,506
+Check each cartridge and thermocouple for
+continuity, power off, and swap from
+
+243
+00:15:59,506 --> 00:15:59,854
+stock.
+
+244
+00:16:00,074 --> 00:16:06,178
+If the 240 °C limit tripped, it latches:
+find out why before resetting it.
+
+245
+00:16:06,398 --> 00:16:08,685
+Then heat and hold 200 for a minute.
+
+246
+00:16:09,550 --> 00:16:11,560
+A nicked cord streaks every later layer.
+
+247
+00:16:11,780 --> 00:16:14,635
+A part that curls up gets hit by the
+blade: a crash.
+
+248
+00:16:14,855 --> 00:16:18,844
+A hard strike can bend the carriage or jam
+the stage inside the box.
+
+249
+00:16:23,750 --> 00:16:28,606
+Streaks show in the camera frame; swap the
+cord with a 1.3 mm hex key.
+
+250
+00:16:28,826 --> 00:16:32,215
+After a crash, find the curled part and
+check the clamp and arm.
+
+251
+00:16:32,435 --> 00:16:36,530
+A new stage ships in one to five days, for
+about 3,000 dollars.
+
+252
+00:16:37,383 --> 00:16:41,428
+Re-home, run a dry stroke, and spread one
+layer while watching the camera.
+
+253
+00:16:41,648 --> 00:16:45,342
+A crash usually scraps the build: what
+curled once will curl again.
+
+254
+00:16:46,217 --> 00:16:52,858
+The box fan keeps the stages under 50 °C;
+without it, the supervisor holds at 45 and
+
+255
+00:16:52,858 --> 00:16:53,807
+stops at 50.
+
+256
+00:16:54,027 --> 00:16:55,599
+A spare swaps in under an hour.
+
+257
+00:16:55,819 --> 00:16:57,357
+Log the room's humidity too.
+
+258
+00:16:58,283 --> 00:17:03,503
+On a power cut, everything fails safe: the
+argon valves close, the heaters drop, the
+
+259
+00:17:03,503 --> 00:17:04,621
+laser loses power.
+
+260
+00:17:04,841 --> 00:17:09,890
+With no UPS and no resume, the build is
+lost, but builds are hours, not days.
+
+261
+00:17:10,750 --> 00:17:15,533
+When power returns, nothing restarts on
+its own: the safety relay and the laser
+
+262
+00:17:15,533 --> 00:17:16,926
+need resetting by hand.
+
+263
+00:17:17,146 --> 00:17:19,861
+Check the room oxygen monitor, then purge
+again.
+
+264
+00:17:20,081 --> 00:17:22,617
+The change is a UPS on the controls.
+
+265
+00:17:23,483 --> 00:17:27,682
+What the study could not settle: nobody
+publishes measured downtime for these
+
+266
+00:17:27,682 --> 00:17:28,173
+machines.
+
+267
+00:17:28,393 --> 00:17:32,983
+Every rate here is an estimate or a vendor
+figure, so the order of the top ten is
+
+268
+00:17:32,983 --> 00:17:33,550
+uncertain.
+
+269
+00:17:33,770 --> 00:17:35,560
+That waiting dominates is not.
+
+270
+00:17:36,417 --> 00:17:38,339
+The answers move most with the rates.
+
+271
+00:17:38,559 --> 00:17:44,294
+Halve or double every rate, and FT-1 with
+the changes lands between 73 and 92 %,
+
+272
+00:17:44,294 --> 00:17:48,094
+still above a commercial machine in a
+university lab.
+
+273
+00:17:48,950 --> 00:17:52,747
+The least certain input is the largest:
+first-year design faults.
+
+274
+00:17:52,967 --> 00:17:58,015
+Halved or doubled, FT-1 with the changes
+comes to 87 or 80 %.
+
+275
+00:17:58,235 --> 00:18:03,163
+If they fall in year two as in development
+programs: 86 to 87 %.
+
+276
+00:18:04,017 --> 00:18:08,996
+Several pieces don't exist yet: hold and
+resume, the filter procedure, the gauges,
+
+277
+00:18:08,996 --> 00:18:12,032
+the camera check, and the scripted monthly
+checks.
+
+278
+00:18:12,252 --> 00:18:14,303
+And several prices were never quoted.
+
+279
+00:18:15,183 --> 00:18:19,994
+A few files disagree: the interlock proof
+test is daily in one and monthly in
+
+280
+00:18:19,994 --> 00:18:25,180
+another; the purge takes three minutes or
+nearly fifteen; and the causes file keeps
+
+281
+00:18:25,180 --> 00:18:26,554
+an older plate figure.
+
+282
+00:18:27,417 --> 00:18:29,051
+The fix is the downtime log.
+
+283
+00:18:29,271 --> 00:18:34,342
+Log every stop; after a year the counts
+replace the estimates, and this chapter
+
+284
+00:18:34,342 --> 00:18:36,781
+can be redrawn from FT-1's own record.
+
+285
+00:18:37,001 --> 00:18:40,668
+That ends the walk-through, from the first
+order to routine maintenance.
+
