@@ -310,7 +310,7 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   |---|---|---|
   | Skull and shot | 0.92 and 0.85 | Yes |
   | Oversize in thin Al-foil packets | 0.60 | Yes |
-  | Oversize pressed into pellets, chips into pucks | 0.80 and 0.85 (chip briquettes without flux: 83–94 %, literature) | Needs a press and die |
+  | Oversize pressed into pellets, chips into pucks | 0.80 and 0.85 (chip briquettes without flux: 83–94 %, literature) | Needs a press and a die under 20 mm (one may be borrowable on campus) |
   | Oversize in cups bored from the bar, chips charged again | 0.70 and 0.75 | Yes, but adds little (section 3) |
   | Loose powder into a melt that is already liquid | – | No |
 

@@ -17,6 +17,14 @@ and what each pass does to the oxygen in the powder.
 
 - **No re-melt of the lab's own metal has had its oxygen measured.** No lab powder has had its oxygen measured either.
   All the lab's O₂ numbers are chamber readings.
+- **May 11, a warning about pressed powder** ([byu-vcl issue 104](https://github.com/vertical-cloud-lab/byu-vcl/issues/104), still open): "if we tried to
+  compress powder inside a aluminum crucible, and then melt it in the atomizer, it could eject molten metal." The
+  issue proposes a vacuum hydraulic press. The hazard is gas or water sealed inside a compact (our reading), so every
+  packed route below is vented or kept porous.
+- **Sep 17, the install call with AMAZEMET** ([byu-vcl meeting notes](https://github.com/vertical-cloud-lab/byu-vcl/blob/9ac13e445b7df3362d846a32f825ee86f3ff0be9/docs/meetings/2026-09-17-repowder-install/transcript.md)). The plan was a bored Al rod packed with
+  powder under a press-fit plug. The meeting summary records AMAZEMET's engineer as saying it was "fine as long as it
+  isn't pure loose powder in the crucible". If the powder didn't fully melt, the fallbacks were to compact it harder
+  (a hydraulic or vacuum press, possibly heated) or to arc-melt a master alloy first at the University of Utah.
 - **Sep 30, training (lot `nzyjn0`).** Commercial AlSi10Mg powder was packed in a 6063 cup. An Edison reading in
   [PR 179](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/179#issuecomment-6590015569) is that the
   powder core did not melt into the charge.
@@ -107,7 +115,7 @@ estimates, bracketed by the literature where there is any):
 |---|---|---|---|---|---|---|
 | **Skull and shot above 250 µm** (also a failed run's metal) | Saw the skull below its dross cap into pieces under 20 mm, wipe with IPA, dry; sieve out the >250 µm shot and charge it on the slugs | Band saw, 250 µm sieve, IPA, oven; about 10 min a run | Skull 0.92, shot 0.85 (estimates: solid metal with little surface) | Low. Shot carries about 54 ppm of film O (calculation, d₃₂ 300 µm, 4 nm film); the skull's sawn faces add about 30 ppm (estimate). The dross cap holds most of the melt's oxide and never goes back | Low once dry | **Yes** |
 | **Oversize in cups bored from bar, chips charged again** | As on Oct 2: thin cup (0.060 in wall) with a press-fit plug and a #60 vent, oversize tapped in, cups plug-up on the slugs. The bored-out chips, machined dry, go in loose or pressed | Lathe; about 40 min per cup and plug (issue 250's estimate, never timed). A cup uses 65 g of bar and carries 15.9 g of powder (calculation) | Oversize 0.70, chips 0.75 (estimates) | Oversize film about 147 ppm, chips about 45 ppm (calculations, §3). The air inside the cup leaves through the vent during pump-down | Low if machined dry and the powder is dried (80 °C, at least 10 h, SOP) | **Yes** (done Oct 2). But the cups run out when the bar does, so they carry little of the oversize |
-| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g; dried before charging. CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry | **No**: no press or die was found in the lab's records (not checked at BYU) |
+| **Powder pressed into pellets** (uniaxial; CIP) | Oversize pressed dry, with no die lubricant, into 16 mm pellets of about 12 g, kept below about 90 % dense so the pores stay open and vent (estimate); dried before charging. Unlubricated Al powder tends to stick in a die, so a foil liner may be needed (estimate). CIP would press bigger slugs in a rubber bag | Hydraulic press (about 10–20 t) and a hardened 16 mm die; about 1.5 min a pellet. CIP needs a CIP unit | Oversize 0.80 (estimate; chip briquettes without flux recovered 83–94 % in induction, below; no data for spherical powder) | The particles keep their own film (about 147 ppm), but a pellet has far less open surface while it heats than loose powder | A lubricant (stearates, waxes) would add H and C, so press dry. Water or gas sealed in a dense compact can throw melt (byu-vcl issue 104) | **Not yet**: the lab's records show no press or die, and byu-vcl issue 104's vacuum press is still a proposal. BYU Geology's XRF lab presses powder into pucks ([byu-vcl issue 130](https://github.com/vertical-cloud-lab/byu-vcl/issues/130#issuecomment-4985679614)), so a press may be borrowable; the die must be under 20 mm across |
 | **Powder sealed in thin Al foil or a thin can** | 40–50 g of oversize in degreased 1xxx foil, folded and pricked to vent, or in a crimped thin-wall tube of the same alloy's offcut; on top of the slugs | Foil, IPA, oven; about 3 min a packet | 0.60 (estimate; the packet's powder melts in only where the pool wets it) | Film about 147 ppm, plus the foil's own oxide (small: foil is about 1–2 % of a packet's mass) | Low if dried; a crimped can traps air and any moisture | **Yes** |
 | **Loose powder into a melt that's already liquid** | Not possible here: no feed port, and the bell stays shut under argon from pump-down to pour | – | – | Loose powder floats as dross on Al (below) | – | **No** |
 | **Chips pressed into pucks** | Dry chips from cups or bar ends pressed into 16 mm pucks | Same press; about 1.5 min a puck | 0.85 (estimate; briquettes without flux: 83–94 %, below) | About 45 ppm of film O (calculation, chip 150 µm thick, 5 nm film) | Cutting fluid would add H and C: machine dry | Needs the press; loose dry chips (0.75) can go in now |
@@ -164,8 +172,8 @@ estimates, bracketed by the literature where there is any):
   briquettes under the melt with a tube. Here the pellets sit on the slugs and are swallowed as the pool forms.
 
 **Ranking for this campaign.** The skull and shot go back on every run (no equipment, low O). For the oversize, foil
-packets are what the lab can do now. Pressed pellets give more (0.80 against 0.60 in the model) if a press and die are
-found. Cups add almost nothing for this bar (README §3). The fines below 15 µm never go back (§3).
+packets are what the lab can do now. Pressed pellets give more (0.80 against 0.60 in the model) if a press and a die
+under 20 mm are found, on campus or bought. Cups add almost nothing for this bar (README §3). The fines below 15 µm never go back (§3).
 
 ## 3. Oxygen (and hydrogen) per pass
 
@@ -334,7 +342,7 @@ it.
 | **Dry the revert**, under vacuum if possible | Vacuum drying removed adsorbed water; an argon oven at 80–200 °C for 1 h barely did, and grew the oxide (Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086), measured). Humid storage adds water that vacuum drying takes back off (Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896)) | The SOP dries at 80 °C for at least 10 h; use a vacuum oven if one is free, and store revert sealed with desiccant |
 | **Dilute with fresh bar** | Half chips gave a bifilm index of 95 mm against 221.5 mm for all chips (Yuksel 2016); halves the carried oxide in the model | **Yes**: at most half revert per charge while bar remains |
 | **Cut the skull below its dross cap**; never charge dross | The cap holds the melt's surface oxide (estimate) | **Yes** |
-| **Bottom pour** | Leaves the floating skin in the crucible | Built in |
+| **Bottom pour** (in place of a skim) | Leaves the floating skin in the crucible, which is what skimming would do; the melt can't be skimmed under the sealed bell | Built in |
 | **Short hold** | Holding alone did not clean the melt (Gyarmati 2022) | Keep the trainer's 2 min hold; no long holds |
 | **Ultrasonic degassing in the crucible** | Degassed 0.2 kg in about 1 min in a graphite crucible at 700 °C (Meek 2006, [doi:10.2172/886703](https://doi.org/10.2172/886703), measured) | **No**: the sonotrode sits under the stream, not in the melt |
 | **Argon lance or rotary degasser** | Kilogram-scale tools; a lance made dross of 0.46 % of a 5 kg melt in 10 min (Meek 2006) | No: the 225 cm³ crucible is sealed under the bell |
