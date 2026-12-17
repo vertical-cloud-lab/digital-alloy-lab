@@ -7,11 +7,12 @@ applies the audit (see "How to apply").
 
 ## Answer first
 
-- **19 of the 54 estimate lines now carry a live price** (54 → 35 estimates): 14 in round 1 (22:55-23:33 UTC) and 5 in
-  round 2 (23:59-00:24 UTC: argon P01, cabinet C06, mini PC C03, 316L powder P03, heat exchanger W01). Three lines that
-  already had a read were refreshed (S06 to an exact size, S07, G07). Seven lines got only a related price or a near miss
-  (E02, M01, M02, P02, G08, P07, H02) and 6 stayed blocked (S08, E01, C08, S04, C04, G06). 35 of the 75 lines now have a
-  price read on 2026-12-16/17. The facility lines (F01-F03) and the duty allowance (L02) stay estimates by design.
+- **20 of the 54 estimate lines now carry a live price** (54 → 34 estimates): 14 in round 1 (22:55-23:33 UTC) and 6 in
+  round 2 (23:59-00:26 UTC: argon P01, cabinet C06, mini PC C03, 316L powder P03, heat exchanger W01, frame tube E01).
+  Three lines that already had a read were refreshed (S06 to an exact size, S07, G07). Seven lines got only a related
+  price or a near miss (E02, M01, M02, P02, G08, P07, H02) and 5 stayed blocked (S08, C08, S04, C04, G06). 36 of the
+  75 lines now have a price read on 2026-12-16/17. The facility lines (F01-F03) and the duty allowance (L02) stay
+  estimates by design.
 - **Totals if applied** (machine with the first month, plus 10 % contingency, rounded to the nearest $500; exact
   sums in [`totals-audited.md`](totals-audited.md)):
 
@@ -19,13 +20,13 @@ applies the audit (see "How to apply").
   |---|---|---|---|
   | Before | $26,000 | $53,000 | $171,500 |
   | After round 1 | $25,500 | $55,500 | $171,500 |
-  | After round 2 | $25,000 | $54,000 | $171,500 |
+  | After round 2 | $25,000 | $54,500 | $171,500 |
   | After round 2, with facility work | $27,000 | $59,500 | $184,500 |
 
   The expected total ends about $1,000 above the BOM's. Round 1 added about $2,000: the ppm O2 analyzer, the feeders
   and the heaters cost more than estimated, and the head, power meter, MFCs, window and steppers cost less. Round 2
-  took back about $1,000, nearly all of it argon; the cabinet, mini PC and heat exchanger came in a little dearer and
-  the 316L powder cheaper.
+  took back about $1,000, nearly all of it argon; the cabinet, mini PC, heat exchanger and frame tube came in dearer
+  and the 316L powder cheaper.
 - **Biggest surprises:**
   1. **The ppm O2 analyzer is the big miss.** A trace analyzer with a listed price costs about $3,500 (JK-210T,
      Alibaba, add-to-cart) to $5,500 (PureAire 0-1000 ppm, maker's store), not the BOM estimate of about $1,000. Meters at
@@ -52,21 +53,22 @@ applies the audit (see "How to apply").
      sells the B3-12A only up to 40 plates ($108.96), so W01 moves to a 40-plate B3-23A ($206.97, about 25 % more
      working area: re-run `cooling.py`); no CuNi 90/10, CuNi 70/30 or NAB powder has a public price, but Made-in-China
      lists Monel 400 powder at US$65.50-68.20 per kg, near the BOM's $80 per kg for CuNi, and spherical 316L at
-     US$20-25 per kg against the estimated $40.
+     US$20-25 per kg against the estimated $40; McMaster's 1-1/2 in. square tube with a 0.12 in. wall is $76.04 per 12
+     ft, so the 30 m frame is $684.36 before freight (estimate $500).
   8. Smaller ones from round 1: McMaster has no 250 W cartridge heater 6 in. long at 240 V (3-1/2 in. at $56.60 each,
      about four times the generic estimate); the Victor two-stage CGA 580 regulator is $474.10; Thorlabs' thermal
      sensors stop at 200 W, while Edmund Optics lists Coherent's water-cooled PM3K+ (3 kW) at about $3,500 before a
      meter, which supports the power meter's $5,000 high case.
 - **What stayed blocked:** Kele showed a Cloudflare check through the lab Pi, and so did Made-in-China in round 1 (its
-  search loaded with a plain fetch in round 2); Amazon showed a notice that access by an unauthorized AI agent violates
-  its Conditions of Use, so no Amazon result is used and Amazon was not opened again; Alibaba answered a third round of
-  searches (nozzle tips, splitter, powder hose: H02, H04, H06) with a CAPTCHA and in round 2 returned an empty page;
-  Metals Depot loads prices by script after a length is picked; Ophir shows no prices; the ball-screw modules (M01,
-  M02) got no read that meets the 25 kg load (AliExpress's search shows FUYU-class modules from $185.19 and $449.26
-  without stroke or screw, and the product page rendered no data); eBay was not tried (it returned 403 through the Pi
-  earlier). In round 2 Grainger and Zoro answered 403 (buck-boost transformer, C08), RobotShop showed a Cloudflare
-  check (S04, C04, G06), and Adafruit's search loads its results by script. Outside laser cutting (E04, needs an
-  upload) and the facility lines were not tried.
+  search loaded with a plain fetch in round 2); Amazon showed a notice that access by an unauthorized AI agent
+  violates its Conditions of Use, so no Amazon result is used and Amazon was not opened again; Alibaba answered a
+  third round of searches (nozzle tips, splitter, powder hose: H02, H04, H06) with a CAPTCHA and in round 2 returned
+  an empty page; Metals Depot loads prices by script after a length is picked (E01 was read at McMaster instead);
+  Ophir shows no prices; the ball-screw modules (M01, M02) got no read that meets the 25 kg load (AliExpress's search
+  shows FUYU-class modules from $185.19 and $449.26 without stroke or screw, and the product page rendered no data);
+  eBay was not tried (it returned 403 through the Pi earlier). In round 2 Grainger and Zoro answered 403 (buck-boost
+  transformer, C08), RobotShop showed a Cloudflare check (S04, C04, G06), and Adafruit's search loads its results by
+  script. Outside laser cutting (E04, needs an upload) and the facility lines were not tried.
 
 ## Changed lines
 
@@ -96,9 +98,10 @@ Exact prices as read; the full notes, URLs and stock text are in [`audit-2026-12
 | C03 | Mini PC for LinuxCNC | 250 estimate | 299.99 list | GMKtec NucBox G3 (N100), 8 GB + 256 GB, available | gmktec.com, plain (Shopify `.js`), 00:16 (Dec 17) |
 | W01 | Brazed-plate heat exchanger | 150 estimate | 206.97 list | Duda B3-23A, 40 plates, 0.92 m2, in stock (the B3-12A stops at 40 plates); low: 30 plates, $156.89 | Duda, plain, 23:59 |
 | P03 | 316L powder, 5 kg | 200 estimate | 125 listing | spherical 316L for 3D printing, US$20-25 per kg, 1 kg min. (SaiShu); size cut to confirm; low $100 | Made-in-China, plain, 00:16 (Dec 17) |
+| E01 | Frame tube, about 30 m | 500 estimate | 684.36 listing | McMaster 6527K374, 1-1/2 x 1-1/2 x 0.12 in. wall, A513, $76.04 per 12 ft, 9 lengths; freight not included | McMaster, headed, 00:26 (Dec 17) |
 
 **Rule for picking the expected price:** the cheapest live-read part that meets the line's spec. Where the only live
-read is dearer than the old estimate (T01, G05, H03, G01, C06, C03, W01), it becomes the expected and the old low
+read is dearer than the old estimate (T01, G05, H03, G01, C06, C03, W01, E01), it becomes the expected and the old low
 stays unless a cheaper read replaced it (G05's $350 meter, W01's 30-plate B3-23A). Alibaba and Made-in-China prices
 are sellers' asking prices for one piece or the minimum order (FOB), not quotes; where a listing gives a range, the
 upper end is used. P01's argon price is a public state-contract price, not BYU's. No price includes freight or duty
@@ -116,9 +119,9 @@ product and search pages only: no sign-in, no form other than a site's search (p
 check got one screenshot (kept in `/tmp`) and no retry. Web search was not available, so every page came from a known
 URL or a site's own search.
 
-Round 2: 38 page loads, 23:59 UTC on 2026-12-16 to 00:24 UTC on 2026-12-17 (96 in all): 29 plain fetches (Washington
+Round 2: 39 page loads, 23:59 UTC on 2026-12-16 to 00:26 UTC on 2026-12-17 (97 in all): 29 plain fetches (Washington
 State's Airgas price list, Duda, the Shopify stores of Baker's Gas, Cyberweld, Beelink and GMKtec, Made-in-China, ATO,
-AutomationDirect (redirected), Zoro, RobotShop, Adafruit), 4 in the headed Chrome (McMaster-Carr, Grainger), and 5
+AutomationDirect (redirected), Zoro, RobotShop, Adafruit), 5 in the headed Chrome (McMaster-Carr, Grainger), and 5
 through the Pi (AutomationDirect, which redirects a plain fetch; AliExpress; Alibaba). The rig ran on its own display
 and ports again and was stopped in a Bash call of its own; the headed Chrome was stopped by PID.
 
@@ -164,9 +167,10 @@ changed.
   contract price used here is a floor.
 - **Heat exchanger (W01):** re-run `cooling.py` with the B3-23A plate (0.023 m2 a plate) before buying.
 - **316L powder (P03):** confirm the 45-150 um cut and the atomizing route with the seller.
-- **Re-read when the sites allow:** Kele (S08), a 25 kg-rated 300 mm module (M01) and a 200 mm Z (M02), square tube
-  and sheet (E01-E03, including the 11 ga share of E02), the buck-boost transformer (C08), the Procon stainless pump
-  and the 828 motor (W02), and on Alibaba the nozzle tips, splitter and powder hose (H02, H04, H06).
+- **Re-read when the sites allow:** Kele (S08), a 25 kg-rated 300 mm module (M01) and a 200 mm Z (M02), sheet and
+  plate (E02, E03, including the 11 ga share of E02), freight for 12 ft tube lengths or a steel yard's price (E01),
+  the buck-boost transformer (C08), the Procon stainless pump and the 828 motor (W02), and on Alibaba the nozzle tips,
+  splitter and powder hose (H02, H04, H06).
 
 ## Files
 
