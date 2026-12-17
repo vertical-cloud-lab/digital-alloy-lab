@@ -72,6 +72,32 @@ python $V/publish.py collect && python $V/publish.py describe && python $V/make_
 Some clips need scratch files that the chapter scripts regenerate (chapter 2's G-code animations:
 `ch2/gcode_anim.py`; chapter 1's PR 473 extract). The MP4s are not committed; the video is on YouTube.
 
+## Each chapter on its own (issue 496)
+
+Chapters 1-8 also go up as their own unlisted videos, so a reviewer can open just the chapter they review. Each is
+the chapter MP4 that `es.py render` writes, re-rendered from the storyboards as committed at
+[`4582bad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/4582bad38f8d4946c6c43651b4e2181570aef328/desktop-lpbf/fast-track/video/every-step)
+(after PR 477), and `publish.py check-chapters` confirms that its beats start and end on the same frames as in the
+full video. A time in a chapter's video plus the chapter's start in the full video (the table above) is the time in
+[`out/every-step-beats.csv`](out/every-step-beats.csv); `out/chN.json` has the same beats timed from the chapter's
+own start. Each description lists the chapter's sections as YouTube chapters and links the full video at the
+chapter's start.
+
+```bash
+V=desktop-lpbf/fast-track/video/every-step
+python $V/ch2/gcode_anim.py --all             # chapter 2's G-code clips, to /tmp/es/ch2/
+# chapter 7's PR 474 clip: ch7/build_storyboard.py's media_474() (sequence_t3_piston.gif played twice)
+python $V/es.py tts 1 2 3 4 5 6 7 8 && python $V/es.py render 1 2 3 4 5 6 7 8   # /tmp/es/out/chN.mp4
+python $V/publish.py check-chapters           # same timing as the full video's chapters?
+python $V/publish.py describe-chapters        # out/youtube_chapters.json: titles and descriptions
+python $V/publish.py upload-chapter 1         # unlisted, via youtube/yt_service.py; recorded in out/youtube_upload.json
+python $V/publish.py collect-chapters && python $V/publish.py readme
+```
+
+Each upload costs 1,600 units of the lab's shared YouTube API quota (10,000 a day, reset at 08:00 UTC), so at most
+five chapters go up a day. Captions aren't on YouTube for the chapter videos yet (the upload token can't add them):
+`out/chapters/chN.srt` has each chapter's captions, timed to its own video, for a run with the full-control token.
+
 ## Folders
 
 | Path | What |
