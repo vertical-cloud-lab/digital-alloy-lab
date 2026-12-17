@@ -129,6 +129,23 @@ RTC4DLL, demo program and the 1:1 correction file), and whether a used card need
 > head inside their 30-day return windows. Windows updates paused for that day, please; we'll remove the card and the
 > driver afterwards.
 
+## At checkout
+
+What to look at while ordering, so the terms above still hold:
+
+- **Every eBay buy (L1, L3, L4, L5b, G5, M1d):** the item page still shows its returns line and the eBay Money Back
+  Guarantee box, and its category isn't a heavy-equipment one. Then send the 45-day message above. eBay refused the
+  lab's network from 23:13 UTC, so none of these was re-read after 09:47.
+- **L1:** buy on eBay, where the seller pays the return; ship freight to the ELLB dock. Send OCO the message first.
+- **M1d:** the import fee is collected by the carrier before delivery, so whoever receives over the break needs the
+  tracking number and a way to pay it.
+- **A30 (JLCPCB):** leave "Order refunds to your JLC Balance" unticked on the payment screen.
+- **L10 (Cloudray):** don't order until Cloudray answers in writing.
+- **Digi-Key:** look for "Non-Cancellable/Non-Returnable" on each cart line (the API couldn't check it tonight).
+- **Final sale, or close to it:** TRC (L6, C5, H2b's HRP-600-24) takes no returns from end users, PartsSource (S18)
+  none on lines under $250, and Global Industrial (B1) refunds only as store credit. Each gets checked the day it
+  lands.
+
 ## The table: critical parts
 
 "Window" is the seller's own; "closes" uses `order-now.md`'s in-hand dates. "Who pays" is for a remorse return; a part
