@@ -614,3 +614,8 @@ are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude` run 
 secrets, Pis and seat pool. Same design as byu-vcl; see the header of `.github/workflows/claude-super.yml`.
 In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
 file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
+
+## Vendor price APIs (`DIGIKEY_CLIENT_ID` / `DIGIKEY_CLIENT_SECRET`, `MOUSER_API_KEY`)
+
+Read Digi-Key and Mouser rows through their official APIs, not their web pages: `scripts/vendor_api.py digikey <part> ...` and `scripts/vendor_api.py mouser <part> ...` print price breaks, stock and lead time as JSON. Digi-Key uses OAuth client credentials (`https://api.digikey.com/v1/oauth2/token`, then Product Information v4); Mouser takes the key as a query parameter. Read-only: never create carts or orders. Never print the secrets.
+
