@@ -15,12 +15,13 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   (Γ 1 mJ/m²; coarse grain l = 6, within 8 % of l = 4). The line is even: no gaps, a CV of 4 % per 4 mm of travel,
   the same a quarter full as half full (+5 %), and it starts 8 mm before the plate. ftctl runs the vibrator for the
   whole stroke, so that is **~7.7 g a stroke for a 0.31 g layer (25×)**. The overflow cup and slot fill in about 4
-  layers, and the hopper is empty after about 23. The Ø40's lips sit 2 mm up, so it drags out a sheet twice as
+  layers, and the hopper is empty after about 23. At real particle size (DEME on a GPU, section 7) the sheet packs
+  denser and the slit lays about 30 % more, ~10 g a stroke, so both come about a quarter sooner. The Ø40's lips sit 2 mm up, so it drags out a sheet twice as
   thick: ~6.5 g a stroke for a 0.07 g layer (~100×), and its 3 mm slot doesn't arch when the motor stops.
 - **With the motor off, the base lot arches across the slit and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
-  sits in between. That holds for the base lot (Γ 1) in the DEM, and bench check 1 tests it. A free-flowing lot (Γ 0.5) holds for ~0.2 s and then leaks
-  as fast as with the motor on, so a lot like that needs a shutter under the slit (~$20–40).
+  sits in between. That holds for the base lot (Γ 1) in the DEM, at real particle size as well as coarse-grained, and bench check 1 tests it. A free-flowing lot (Γ 0.5) holds for ~0.2 s coarse-grained, and not
+  at all at real size, then flows nearly as fast as with the motor on, so a lot like that needs a shutter under the slit (~$20–40).
 - **So dose by time: pulse the vibrator and brake it.** Braked 0.15 s after switching on, the slit lays 10.8 mg/mm
   over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
@@ -31,7 +32,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   that no longer matters, because the motor is off before the cord reaches the plate.
 - **The spread, not the dose, limits the layer.** At real particle size the still cord at a 40 µm gap packs 0.22 in
   the gap and covers 44 % of the floor, with 11 % in holes wider than D50, as #260 found, and
-  30 or 50 µm gaps lay about the same. Shaken at 12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse
+  30 or 50 µm gaps lay about the same. A second code (DEME) agrees within 6 points of coverage, and lays the same
+  layer all along 112 mm of cord. Shaken at 12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse
   helps the layer as well as the dose. The full machine's HSS blade lays as much as the still cord, but patchier
   (23 % in holes).
 - **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
@@ -49,7 +51,7 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 | [`hopper_dem.py`](analysis/powder/deposit/hopper_dem.py) | the hopper's deposit: a 1 mm slice of the hopper, slit, cord and clamp in the hopper's frame, with the bed sliding under it at the stage's speed, so a whole stroke fits in a 37 mm box. The walls move as MuJoCo says, through LAMMPS Python variables read every step. The slice is periodic along the slit, and the hopper is topped up so its level holds. |
 | [`spread_dem.py`](analysis/powder/deposit/spread_dem.py) | the spread at real particle size: a 0.4 mm-wide strip, periodic across the blade, where the cord (still or shaking as MuJoCo says), PR 266's HSS wide-nose blade or a brush pushes a pile over a rough last layer (fixed 30 µm bumps on 35 % of the floor) |
 | [`budget.py`](analysis/powder/deposit/budget.py) | grams per stroke, dose factor, the overflow cup's fill and the hopper's life, from the hopper DEM's discharge rate |
-| [`gpu/`](analysis/powder/deposit/gpu/README.md) | the hopper slice and the spread at real particle size in Chrono DEM-Engine, with Slurm jobs for one L40S on BYU's ORC (section 7; not yet run on a GPU) |
+| [`gpu/`](analysis/powder/deposit/gpu/README.md) | the hopper slice and the spread at real particle size in Chrono DEM-Engine, with Slurm jobs for one GPU on BYU's ORC (section 7; run on ORC's P100s on 12 December 2026) |
 | [`out/powder/deposit/`](analysis/out/powder/deposit/) | results: one JSON per run, the tables (`hopper_table.md`, `spread_table.md`, `calibration_table.md`, `budget_table.md`), figures and animations |
 
 **Coarse-graining.** The hopper slice can't hold real particles on this runner, so it uses particles l times larger
@@ -259,7 +261,8 @@ it all; section 5 does the layer at real size.*
   the slit holds for ~0.2 s, creeping at ~1.5 mg/mm/s once the stage gets going, and then gives way: the bed drags
   powder out from under the lips faster and faster, 36–40 mg/mm/s by 0.4 s, the rate the motor gives the base lot.
   Kept up for a stroke, that is ~7.5 g, as much as the motor running all stroke. So the motor is a valve only for a
-  lot cohesive enough to arch across the 1.5 mm slit; for a free-flowing one the slit as drawn doesn't shut.
+  lot cohesive enough to arch across the 1.5 mm slit; for a free-flowing one the slit as drawn doesn't shut. At real
+  particle size (section 7) it doesn't even hold the 0.2 s: it flows at 38 mg/mm/s from 0.1 s on.
 - **Raised 8 mm, so that nothing bridges from the slit to the bed, the shaken slit pours 146 mg/mm/s** (12 V). That
   is what Beverloo's correlation gives a free-flowing powder through a 1.5 mm slot (1.0 ρ_b √g (B − 1.5 d)^1.5:
   175 mg/mm/s at this grain size, ~240 at real size), 3.7× the drag-out at the 1 mm gap. Once shaken, the slit can
@@ -406,23 +409,82 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 
 | Check | Result |
 |---|---|
-| Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 0.98 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 8 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core) |
+| Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 0.98 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 8 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core). At real size (DEME, below) the sheet's top is the same, 0.95 mm, but it packs denser (~0.5 against 0.40–0.43) and the rate is 52 mg/mm/s: coarse grains under-read the dose by about 30 %, more than the l = 6 to l = 4 step suggested |
 | Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
-| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. Bench check 1 settles it |
-| Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts |
+| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. DEME at real size says it doesn't: the base lot arches after 0.68 mg/mm and holds for the rest of the 0.2 s run, while the free-flowing lot doesn't hold at all (below). Bench check 1 settles it |
+| Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts. DEME at real size finds more of a difference: 10.9 against 13.1 µm of solid, 42 against 45 % covered, 14 against 12 % in holes. So 1 MPa may overstate the solid laid by up to ~20 %, while coverage and holes move by 2–3 points |
 | Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
 | The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
-| Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not streaks across the 51 mm plate or the pile's history over 112 mm |
+| Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not the pile's history over 112 mm. DEME's run of the still cord over 112 mm of width lays the strip's numbers all along it (below), so the powder makes no streaks of its own; streaks from the cord's sag, its shake along the slit or an uneven dose along the slit aren't modeled |
 | Run length | the hopper runs cover 9–29 mm of the 140 mm stroke (0.4–0.8 s) |
 | MuJoCo | the arm as three rigid segments on hinge springs, tip compliance within 3 % of beam theory; damping ζ 3 % assumed (ζ 1 % and 10 % change the cord's swing mid slit by +11 % and −16 %); the motor from its datasheet with a DC motor model |
 
-**GPU.** [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md) has the hopper slice and the
-spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2, pip-installable with CUDA 12), with the same
-contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model, and
-Slurm jobs for one L40S on BYU's ORC in byu-vcl's `hpc/byu_rc` pattern. Its README estimates 1.6–4.8 GPU-hours for a
-0.4 s, 1 mm hopper slice at real size (~10⁶ particles) and 0.7–2.1 h for a stroke across the plate. They are checked on
-a CPU (install, import, the force model against LAMMPS's closed form) and have not run on a GPU. A whole 3.6 s
-stroke at l = 2 is among the jobs; it is the run that would settle what the pile against the cord does.
+**Real size on a GPU (12 December 2026).** [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md)
+runs the hopper slice and the spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2), with the same
+contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model. The runs
+used ORC's P100s, because the L40S partition was full. Its README has the fixes DEME 3.2 needed, the measured speed
+(3.8–5.4e7 particle-steps/s on a P100) and how to resume. In all, these runs and their tests took about 23 GPU-hours.
+
+- **The hopper at real size.** DEME ran slices 0.25 mm wide (about 7 D50) between frictionless mirror planes, with
+  2.1e5 spheres and no refill (item 5 of the GPU README), so the head falls from ~7.6 mm by under 1 mm over the run.
+  Each 0.2–0.3 s slice took 1.6–2.1 h on a P100, 3 h at twice the width
+  ([figure](analysis/out/powder/deposit/hopper_deme_vs_lammps.png)):
+  - **Motor off, base lot (Γ 1): the slit arches at real size too.** 0.68 mg/mm leaves in the first 0.02 s after
+    the plug is pulled, then nothing for the remaining 0.18 s of the run. At l = 6, 1.8 mg/mm leaves and then nothing
+    for 0.4 s. So the arch isn't an artifact of coarse grains; at real size it forms sooner, with less spilled.
+  - **Motor off, free-flowing lot (Γ 0.5): at real size the slit doesn't hold at all.** Both codes spill the same
+    2.4 mg/mm in the first 0.05 s. At l = 6 the slit then holds for ~0.2 s before it leaks. At real size it only
+    slows (0.8 mg/mm in the next 0.05 s), then flows steadily at 38 mg/mm/s, 10.8 mg/mm by 0.3 s. That is the rate
+    LAMMPS's leak reaches (40), and three quarters of the base lot's rate with the motor on. Section 4's conclusion
+    stands, more firmly: a lot like this needs remedy 6's shutter.
+  - **Motor on, 12 V: the sheet packs denser, and the slit lays about 30 % more.** 14.1 mg/mm leaves in 0.3 s,
+    against 11.1 at l = 6 and 11.5 at l = 4. Once flowing, the rate is 52 mg/mm/s against 40–41 in the same window
+    (0.2–0.3 s). The sheet's top sits at the same height (0.95 mm against 0.91–0.92), so the difference is its
+    packing: about 0.5 at real size against 0.40–0.43 coarse-grained, where the 1 mm gap holds only 4–6 coarse
+    grains. If that rate holds over the stroke, the motor running throughout lays ~10 g a stroke, ~33 layers
+    (section 6 has 7.7 g, 25×). The conclusion stands, with a bigger margin.
+  - **The slice is wide enough.** Twice as wide (0.5 mm, 4.2e5 spheres), the 12 V run lays 8.90 mg/mm by 0.2 s
+    against 8.85, within 1–4 % all along, with the sheet's top 5 % lower (0.90 mm against 0.95). So the mirror
+    planes 0.25 mm apart don't set the rate.
+  - **Braked at 0.15 s: the slit still shuts.** By 0.3 s it has laid 10.6 mg/mm (LAMMPS: 9.8 by then, and 10.8 in
+    all), and it is still flowing at 25 mg/mm/s, 0.15 s after the brake, as the vibration rings down. The run ends
+    there, so the final dose isn't known. If the ring-down tails off as LAMMPS's does, the pulse lays roughly
+    12 mg/mm, ~10 % more than the coarse estimate.
+  - **Not covered:** the cord. In 0.3 s the bed carries the sheet 9 mm, short of the cord 17 mm behind the slit.
+    Nor a whole stroke, which needs refill.
+- **The spread holds in a second code.** LAMMPS ran the strips at real size already, so DEME on the same 0.4 mm
+  strips is a check of code, not of grain size. The two codes agree to within 6 points of coverage and 5 of holes
+  wider than D50 ([figure](analysis/out/powder/deposit/spread_deme_vs_lammps.png)):
+
+  | Case | DEME: packing in the gap, solid laid, coverage, holes > D50 | LAMMPS |
+  |---|---|---|
+  | cord, 30 µm | 0.21, 10.8 µm, 38 %, 19 % | 0.22, 11.2 µm, 42 %, 14 % |
+  | cord, 40 µm | 0.22, 13.1 µm, 45 %, 12 % | 0.22, 12.1 µm, 44 %, 11 % |
+  | cord, 50 µm | 0.23, 14.3 µm, 51 %, 8 % | 0.22, 12.2 µm, 46 %, 9 % |
+  | cord, 40 µm, 5 MPa ¹ | 0.21, 10.9 µm, 42 %, 14 % | 0.22, 12.0 µm, 44 %, 13 % |
+  | HSS blade, 40 µm | 0.12, 9.7 µm, 32 %, 26 % | 0.16, 11.3 µm, 38 %, 23 % |
+
+  ¹ DEME's from the end of the stroke, without the 4 ms tail (see the last bullet).
+
+  In both codes the still cord lays a thin, patchy layer, and PR 266's blade lays less than the cord, less evenly.
+  In DEME the blade is worse still: 26 % in holes against the cord's 12 %, and a CV of 0.61 per 0.1 mm against 0.32.
+  DEME finds more gap dependence than LAMMPS (10.8 to 14.3 µm of solid from 30 to 50 µm, against 11.2 to 12.2), so
+  the 30 µm gap is the patchiest in both codes. A wider gap still lays a thinner layer for its height: 0.72, 0.66
+  and 0.57 of a half-packed layer. The thickness maps of the 40 µm cord look alike
+  ([DEME](analysis/out/powder/deposit/spread_deme_cord_g40.png),
+  [LAMMPS](analysis/out/powder/deposit/spread_cord_g40.png)); DEME's has a few more clumps above the gap. The blade's
+  map: [DEME](analysis/out/powder/deposit/spread_deme_hss_g40.png).
+- **No streaks along 112 mm of cord.** DEME ran the still cord at 40 µm over 112 mm of width, as 8 strips of 14 mm
+  (3.6 M particles, 3.9 GPU-h). It lays 12.95 µm of solid, covers 46 % and leaves 12 % in holes, as the 0.4 mm
+  strip does. From strip to strip the solid varies by 1.2 %, and the coverage per mm of width stays within 41–50 %
+  ([figure](analysis/out/powder/deposit/spread_deme_plate.png)). The width is twice the 51 mm the cord spans on
+  FT-1T3 (the run took the plate's long side), over the strip's 3.6 mm of travel.
+- **Not run at real size in DEME:**
+  - the cord shaken at 12 V. Coming down to 11 µm over the bed, the cord crushes the spheres under it. LAMMPS's run
+    ends about 100 spheres (0.8 %) short of the still cord's, lost from the box; DEME stops on a non-finite force.
+  - the 4 ms tail after the stroke. The pile jams against the end wall, so the 112 mm run and the 5 MPa strip are
+    measured at the end of the stroke. The 112 mm run, measured there, matches the 0.4 mm strip measured after the
+    tail to within 1.2 % in solid laid and 1 point in coverage, so the tail changes little.
 
 ## 8. Remedies and costs
 
@@ -451,7 +513,7 @@ is a fixed ~0.32 g, about one layer, set by how long the arm rings down. A short
 before the brake: the fit gives ~1.7× at 0.10 s. A plate well filled with parts needs up to ~0.6 g a layer (section 6), so for a full plate brake at ~0.25 s (~0.85 g by the fit). The slit arches within 12–18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
 the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
 arches with the motor off. The DEM's free-flowing lot (Γ 0.5) doesn't: it holds ~0.2 s and then leaks at
-36–40 mg/mm/s (section 4). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends. So does the Ø40 with any lot: braked at 0.15 s, its 3.0 mm slot keeps leaking at 78 mg/mm/s (section 4).
+36–40 mg/mm/s (section 4), and at real size it doesn't hold at all (38 mg/mm/s, section 7). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends. So does the Ø40 with any lot: braked at 0.15 s, its 3.0 mm slot keeps leaking at 78 mg/mm/s (section 4).
 
 **Wiring the brake.** Put the motor between the relay's common contact and 0 V, with +12 V on the normally-open
 contact and 0 V on the normally-closed one. Energized, the motor runs. Released, the NC contact shorts it, and its
@@ -528,15 +590,25 @@ lammps`: the 20251210 build has the GRANULAR and PYTHON packages) and `pip insta
 pillow`; results land in `analysis/out/powder/deposit/`. A 0.4 s hopper run at l = 6 takes ~12 min on one core (the
 Ø40 ~32), and a spreading stroke ~30 min (~65 at 5 MPa).
 
-- **Any run on a GPU.** The DEME scripts and ORC jobs in [`gpu/`](analysis/powder/deposit/gpu/README.md) are written
-  and checked on a CPU only. On an ORC login node: `bash gpu/orc/submit_all.sh smoke`, then `hopper` and `spread`.
+- **Refill in DEME.** Spheres added mid-run (`AddClumps` + `Update`) run away within a few ms of the first refill
+  ([`gpu/README.md`](analysis/powder/deposit/gpu/README.md), item 5), so the real-size hopper runs go without it and
+  last 0.2–0.3 s. Finding the cause unlocks longer real-size runs and the whole stroke at l = 2. To reproduce:
+  `DEME_DEBUG_FAST=1 python gpu/hopper_deme.py run --case "t3_12V__W=1e-4"` on a P100 (the runaway shows by
+  t = 0.05 s).
 - **A whole stroke.** The coarse runs stop after 9–29 mm of the 140 mm stroke, so whether the pile against the cord
-  keeps growing all stroke or chokes the slit is open. GPU: the `t3_12V__t_end=3.6__l=2` job. CPU (~2 h):
+  keeps growing all stroke or chokes the slit is open. GPU: `t3_12V__t_end=3.6__l=2`, once refill works. CPU (~2 h):
   `python hopper_dem.py run --case "t3_12V__l=8__t_end=3.6__z_top=0.007"`.
+- **The cord shaken at 12 V at real size in DEME.** The kinematic cord crushes spheres at its 11 µm low point and DEME
+  aborts (section 7). It needs a cord that gives (a compliant mount, or a floor on the cord's travel), or a run that
+  drops crushed spheres as LAMMPS does.
+- **A wider real-size hopper slice.** The runs are 0.25 mm wide (0.5 mm as a check). A 1 mm slice (~8e5 spheres)
+  would take about 7–8 h on a P100 for 0.3 s: `CASE=t3_12V__t_end=0.3 EXTRA=--no-refill sbatch -p m9g --gpus=1
+  --time=10:00:00 gpu/orc/hopper.sbatch` from `~/dal_hpc` (see the README for the environment).
 - **Along the slit.** Every hopper run is mid slit; the ends shake differently (section 3):
   `python hopper_dem.py run --case "t3_12V__l=6__t_end=0.4__z_top=0.007__pos=far"`, and `pos=near`.
-- **The pulse at real size and its scatter.** One coarse run per setting so far. GPU: `t3_12V__t_off=0.3__t_end=0.6`.
-  The scatter from stroke to stroke needs the bench (check 3).
+- **The pulse's scatter, and the 0.3 s brake at real size.** One run per setting so far (the 0.15 s brake ran at real
+  size, section 7). GPU: `t3_12V__W=0.00025__t_off=0.3__t_end=0.6` with `EXTRA=--no-refill`. The scatter from stroke
+  to stroke needs the bench (check 3).
 - **A 6 V pulse** (a weaker shake might ring down with a smaller tail): queued but not started before the cut-off:
   `python hopper_dem.py run --case "t3_6V__l=6__t_end=0.6__z_top=0.007__t_off=0.25"`.
 - **A free-flowing lot under lower lips, or behind a shutter.** Whether lips 0.5 mm up stop the Γ 0.5 leak:
