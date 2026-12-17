@@ -1,0 +1,115 @@
+# Questions only EHS or the laser safety officer can answer
+
+> **For the review of the FT-1 procedure drafts** (issue 491). The drafts don't answer these; each says what it assumes
+> until the answer comes. Send them with the drafts, in one message per office. Several restate day 0's questions
+> (`day0/safety-equipment.md` §5) in the procedures' terms: the last column says which, so nobody answers twice.
+
+**The four the request named** are EHS-P1 (respirator), EHS-P2 (flame-resistant coat), EHS-P3 (grounding the person) and
+EHS-P5 (whether the room's vacuum is listed for Class II Group E).
+
+## For EHS (BYU Risk Management and Safety)
+
+### Powder handling and PPE
+
+| ID | Question | Where it matters | Meanwhile the drafts assume | Day 0 |
+|---|---|---|---|---|
+| EHS-P1 | **Respirator:** is a respirator required, or voluntary, for opening FT-1 after a build, filling the hopper, depowdering, sieving and the HEPA change with 20–63 µm aluminum powder? Does that need a workplace assessment? Is a P100 half mask (parts.csv S13, S14) enough, or a full facepiece? | [P-07a](07a-hopper-fill.md) §2, [P-07e](07e-depowder.md), [P-08a](08a-hepa-change.md) §4, [P-06c](06c-training-records.md) | worn for every open-powder step, inside BYU's respirator program (medical clearance, training, fit test, yearly) | EHS 2 |
+| EHS-P2 | **Flame-resistant coat:** is one required for powder work (parts.csv S15, Nomex IIIA)? | P-07a §2, P-08a §4 | worn for all open powder | EHS 2 |
+| EHS-P3 | **Grounding the person:** is personnel grounding required for powder transfers (a wrist strap or heel grounder, S17's note)? | P-07a, [P-08b](08b-dust-hazard-analysis.md) §5 | not required; bonded cans and tools only | EHS 2 |
+| EHS-P4 | **Second person:** must a second person be in the room while powder is open (the hopper fill, depowdering)? | P-07a §2 | recommended, not required | – |
+| EHS-P5 | **The room's vacuum:** is CB 154's air-powered explosion-proof vacuum listed for Class II, Division 1, Group E (aluminum)? We'll read its nameplate if you'd rather. If not, is McMaster 5572N116 the one you want? | [P-07b](07b-spill-response.md), [P-07e](07e-depowder.md), [P-06a](06a-operating-sop.md) §4.2 | no vacuuming of powder until one is confirmed; damp wipes only | EHS 1 |
+| EHS-P6 | **How much powder:** the most aluminum powder (with fines and waste) FT-1's area and CB 154 may hold, counted with the atomizer's | [P-07f](07f-powder-reuse.md) §4, P-08b §4 | one build's powder plus the recovered lot at the machine; the rest in the cabinet | EHS 3 |
+
+### Receiving
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-R1 | Where do argon cylinders and sealed aluminum powder go on the day they arrive, before the room is ready? | [P-01](01-receiving.md) §6 | they wait for your review, strapped and sealed | EHS 1 (partly) |
+| EHS-R2 | Which powder storage do you want: the steel cabinet we found (rated for flammable liquids, S21) or another? | P-01 §6.2 | S21 | EHS 4 |
+| EHS-R3 | Where does the lab's SDS file live, and does it need anything for the Class D agent, the argon and the bump-test gas? | P-01 §6.1, §6.3 | a binder by the strip doors | – |
+
+### Spills and waste
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-S1 | **Spill size:** up to what size may a trained user clean up a powder spill alone? | P-07b §2 | about 200 g (*estimate*), on a hard, dry surface | – |
+| EHS-S2 | **Spill kit:** is the kit in parts.csv S19 (Class D agent, bronze dustpan, horsehair brushes, bags) what you want by the machine? | P-07b §7 | S19 | – |
+| EHS-S3 | **Swept powder:** does swept or spilled powder go as hazardous waste, or may it be passivated with the fines first? | P-07b §3, [P-07h](07h-fines-waste.md) | waste, passivated in oil first | – |
+| EHS-W1 | **Passivation:** do you accept mineral oil for fines, sieve oversize and the HEPA element (NFPA 660 22.15 names oil or water)? | P-07h §3, P-08a | oil, in steel cans, in the glovebox | – |
+| EHS-W2 | **Where waste waits:** where do closed cans of passivated fines wait for pickup? | P-07h §4 | apart from the powder cabinet, away from water | – |
+| EHS-W3 | **Who takes it:** which contractor, how is a pickup asked for, and what label do they want? | P-07h §4 | BYU's unwanted-lab-material process | – |
+| EHS-W4 | **Oil or water:** if the contractor wants water, how is the hydrogen to be vented and assessed? | P-07h §3 step 6, P-08a §3 | not used | – |
+
+### Running: the SOP, attendance and service
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-O1 | **O₂ alarm:** who resets the room O₂ monitor's alarm and clears re-entry? Who bump-tests it, and how often? | P-06a §9.2 | the person in charge, after O₂ reads 20.5 % or more | EHS 5 |
+| EHS-O2 | **First aid:** is the posted first-aid text right (burns, powder in the eyes), and what must be posted in CB 154? | P-06a §9 | as drafted | EHS 6 |
+| EHS-O3 | **Changes:** does EHS re-approve the SOP after each change, or only at the yearly review? | P-06a §11 | yearly, and after any change or incident | – |
+| EHS-A1 | **Lone work:** may one trained person run FT-1 alone in CB 154 (outside powder handling)? | [P-07i](07i-attendance.md) §2.D | someone knows the operator is there | – |
+| EHS-A2 | **Detection:** does CB 154 have a smoke or heat detector that covers the machine, and does it reach someone after hours? | P-07i §2.C | not known; no overnight builds | – |
+| EHS-A3 | **Overnight:** under what conditions, if any, would EHS accept an unattended or overnight build? | P-07i §2.C | not allowed until EHS and the LSO agree in writing | – |
+| EHS-V1 | **Lockout:** is unplugging and locking the plug enough under the cord-and-plug exception for FT-1's 120 V equipment? Does each person need their own lock? Is BYU's lockout training needed for level C? | [P-06b](06b-service.md) §4, P-06c §2 | plug lockouts; one lock a person | EHS 7 |
+| EHS-V2 | **Electrical:** may the lab open FT-1's electrical enclosures at all, or only Physical Facilities' electricians? | P-06b §4 | the 208/240 V circuit is Facilities' only | – |
+
+### Training
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-T1 | **Class D extinguisher:** who trains users on it, and must every operator be trained, or only some? | P-06c §2, P-07b §1 | every level B user | – |
+| EHS-T2 | **HEPA change:** does EHS want to sign off the people who change the HEPA, or watch the first change? | P-06c §2, P-08a §4 | EHS told before the first change | – |
+| EHS-T3 | **Records:** where should training records be kept, and for how long? | P-06c §4 | by the lab, off the public repo | – |
+
+### The HEPA change
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-H1 | Do you want to be there for the first HEPA change after an aluminum build? | P-08a §4 | EHS told in advance | – |
+| EHS-H2 | If the housing doesn't fit the glovebox, is a static-dissipative glove bag flushed with argon acceptable? | P-08a §7 | yes, pending your answer | – |
+| EHS-H3 | Until the isolation valves are fitted, may the element be changed after an aluminum build by any other route? | P-08a §7 | no | – |
+| EHS-H4 | Do you prefer controlled oxidation or water to mineral oil for the element? | P-08a §3 | oil | – |
+
+### The dust hazard analysis
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-D1 | Will EHS do the DHA, or name a consultant? Should samples of our virgin, used, oversize and filter powder be tested (KSt, MIE, MEC)? | P-08b §2, §10 | published values for AlSi10Mg | EHS 3 |
+| EHS-D2 | Which edition of NFPA 660 (or 484 and 652) does BYU's fire marshal enforce? | P-08b §1 | NFPA 660 (2025) | – |
+| EHS-D3 | Is the inside of FT-1's box, the open box, or the area around the glovebox a classified location (NEC Articles 500–503)? What does that ask of the motors and heaters inside? | P-08b §5 | not classified; the box is inert while anything is powered and hot | – |
+| EHS-D4 | FT-1's HEPA is a dry media filter on an argon exhaust that collects aluminum condensate (KSt likely over 150). Does it need the authority's acceptance, a settling trap ahead of it, or a liquid stage? | P-08b §6, P-08a | as designed, with P-08a's change | – |
+| EHS-D5 | FT-1 starts a layer below 1000 ppm O₂ and aborts above 1500 ppm. Is that enough under NFPA 69, or do you want the powder's limiting oxygen concentration in argon measured or cited? | P-08b §7 | the limits in `ftctl` | – |
+| EHS-D6 | How often should the bonds be checked (each shift, monthly), and are the 10 Ω and 1 MΩ targets right? | P-08b §8 | monthly, logged | – |
+
+### The incident plan
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| EHS-I1 | Who notifies the local emergency response agency at 5 lb (NFPA 660 22.10.1.1), and does the fire department want a walk-through? | [P-08c](08c-incident-plan.md) §2 | EHS sends it | – |
+| EHS-I2 | How do students report incidents and near misses: the Incident Reporting System directly, or through their supervisor? | P-08c §1 | through the supervisor | – |
+| EHS-I3 | Who signs the restart after an incident? | P-08c §4 | EHS (and the LSO for a laser incident) | – |
+| EHS-I4 | What signs do EHS and the fire marshal want on CB 154's door (combustible metal, no water; argon; laser)? | P-08c §2 | "combustible metal powder: no water" | – (laser signs: LSO 5) |
+
+## For the LSO (Lab, Laser and Radiation Safety)
+
+| ID | Question | Where it matters | Meanwhile | Day 0 |
+|---|---|---|---|---|
+| LSO-O1 | **The key:** where is the key switch's key kept between builds, and who may hold it? | P-06a §2 | with the person responsible during a build; otherwise where you say | – |
+| LSO-O2 | **Stops to report:** which faults do you want to hear about (an interlock opening with nobody at the lid, a stray-beam trip, back reflection), and do you want to see the machine before it re-arms? | P-06a §7 | those three, before re-arming | – |
+| LSO-O3 | **Laser training:** which of BYU's laser courses do operators of a Class 1 machine with an embedded Class 4 laser need? And those who service it with the box open (guide laser only)? | P-06a §2, P-06c §2 | your standard course for both | LSO 7 |
+| LSO-O4 | **The SOP:** must it be in your template, and who signs it? | P-06a §11 | this format until the template arrives | LSO 7 |
+| LSO-V1 | **Repeating the Class 1 check:** which changes need it repeated (the window, its ring, the camera port, a box panel, the beam tube, the head)? Which need a new registration? | P-06b §6 | tell you after any of them; you decide | LSO 1 |
+| LSO-V2 | **The guide laser:** is service with the box open on the guide laser alone fine with the NOTICE sign and no eyewear (its class from IPG's manual)? | P-06b §2 | yes, no staring into apertures | LSO 2, 5 |
+| LSO-V3 | **The chain:** who may work on the interlock chain, and do you want to witness its re-test after a change? | P-06b §4, §5 | level C, with you told before | LSO 6 |
+| LSO-T1 | **The authorized-user list:** what format, and do you sign each addition? | P-06c §4 | name, level, next due date | LSO 7 |
+| LSO-A1 | **Attendance:** do you agree with the attendance rule, and would you ever accept an unattended or overnight build once the machine is accepted as Class 1? | P-07i | not allowed until EHS and you agree in writing | – |
+| LSO-I1 | **Laser incidents:** which clinic sees laser eye injuries, and what do you need in the report? | P-08c §5 | the nearest eye doctor, the same hour | – |
+
+## Not for EHS or the LSO (other threads)
+
+These came up while drafting; they belong to other runs, so the drafts leave them as gaps:
+- the disc's screw torque and the tool (the fasteners run; [P-07d](07d-substrate-disc.md));
+- the hopper's capacity and the powder per build (the hopper run; P-07a, P-07c);
+- the HEPA element, its final pressure drop and the gauge (the gas and filtration run; P-08a);
+- the coupons' acceptance limit (the commissioning run; [P-07g](07g-coupon-removal.md));
+- the receiving address and storage plan (the ordering run; P-01).

@@ -16,7 +16,7 @@ The published NFPA texts need an account and weren't read. What follows is from 
 [`powder-spec.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-260-20261113-2332/desktop-lpbf/powder-spec.md)
 §6 (the committee's public second-draft text), `desktop-lpbf/safety.md` §7.3, and secondary summaries of NFPA 652
 read on 2026-12-17. Section numbers are as those sources give them; EHS should check them against the edition BYU's
-fire marshal enforces.
+fire marshal enforces (question EHS-D2).
 
 - **NFPA 660 (2025)** replaced NFPA 61, 484, 652, 654, 655 and 664; it took effect on 2024-12-06. The DHA is its
   Chapter 7; metals are Chapter 22; additive manufacturing is 22.15 (*source*: `powder-spec.md` §6).

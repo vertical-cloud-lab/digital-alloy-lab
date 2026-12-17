@@ -113,7 +113,7 @@ Labels: *source* (a file or page, named), *model* (a calculation in the repo), *
    the plate and block are under 60 °C (COOLDOWN, *estimate*), then argon off and air in slowly through the inlet
    filter until the percent-range sensor reads at least 19.5 % O₂ (VENT; NIST AMMT's rule, *source*), then SAFE TO
    OPEN and the beacon. For the first coupon build that is about 47 min of cooling and 19 min of venting (*model*,
-   beat 7.0059).
+   beats 7.0057 and 7.0058).
 2. **Don't open before SAFE TO OPEN.** If you must (a person or a fire, never for the build), see §9.
 3. **Key off and out** once the build is done.
 4. **Open the lid with the PPE for open powder** (respirator, goggles, FR coat, nitrile gloves, [P-07a](07a-hopper-fill.md)
