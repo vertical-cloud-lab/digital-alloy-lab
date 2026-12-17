@@ -69,26 +69,14 @@ JOINTS = [
     ("Low toe clamps", "Substrate 150", "clamp toe on the substrate edge"),
     ("Type-K thermocouple", "Heater plate", "probe in its hole"),
     ("Test wall", "Substrate 150", "the build on its substrate"),
-    ("Water-cooled 4-jet nozzle", "Protective window cartridge", "stacked head modules"),
     ("Protective window cartridge", "Focusing module", "stacked head modules"),
-    ("Focusing module", "Collimator", "stacked head modules"),
     ("Collimator", "QBH receiver", "stacked head modules"),
     ("QBH receiver", "QBH connector", "connector in its receiver"),
-    ("Powder inlet barbs", "Water-cooled 4-jet nozzle", "barbs screwed into the head"),
-    ("Powder inlet barbs", "Focusing module", "barbs screwed into the head"),
-    ("Powder hoses, ring to jets", "Powder inlet barbs", "hose on its barb"),
     ("Powder hoses, ring to jets", "Powder distributor ring", "hose on the ring's outlet"),
     ("Powder hose, plate gland to ring", "Powder distributor ring", "hose on the ring's inlet"),
     ("Powder hose, plate gland to ring", "Plate gland", "hose through its gland"),
     ("Powder hose, plate gland to ring", "Bellows top flange", "hose through the plate's gland hole"),
-    ("Powder hose, plate gland to ring", "Head clamp block", "hose passes the block's relief"),
     ("Plate gland", "Bellows top flange", "gland in the plate"),
-    ("Plate gland", "Head clamp block", "gland inside the block's relief"),
-    ("Bellows top flange", "Collimator", "plate clamps the head"),
-    ("Head clamp block", "Bellows top flange", "block bolted on the plate"),
-    ("Head clamp block", "Collimator", "block clamps the head"),
-    ("Head clamp block", "QBH receiver", "block around the receiver"),
-    ("Z arm", "Head clamp block", "arm bolted to the block"),
     ("Z arm", "Z carriage plate", "arm bolted to the carriage"),
     ("Z carriage plate", "Z ballscrew module", "carriage on its module"),
     ("Z ballscrew module", "Z column plate", "module bolted to the column"),
@@ -102,7 +90,6 @@ JOINTS = [
     ("Fabric bellows", "Bellows top flange", "bellows on the clamp plate"),
     ("Main powder hose", "Plate gland elbow", "hose on the gland's elbow"),
     ("Plate gland elbow", "Plate gland", "elbow on the gland"),
-    ("Plate gland elbow", "Head clamp block", "elbow inside the block's relief"),
     ("Plate gland elbow", "Powder hose, plate gland to ring", "hose continues through the gland"),
     ("Main powder hose", "Y mixer", "hose on the mixer outlet"),
     ("Main powder hose", "Hood over Z tower", "hose passes the hood's brush slot"),
@@ -188,6 +175,7 @@ JOINTS = [
     ("Substrate (robot table)", "Heater plate (robot table)", "stacked"),
     ("Test wall (robot table)", "Substrate (robot table)", "the build on its substrate"),
 ]
+JOINTS += M.CH.JOINTS   # the coaxial head's designed contacts (coaxial_head.py, issue 516)
 
 
 def joint_of(a, b):
