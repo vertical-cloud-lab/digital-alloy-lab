@@ -133,7 +133,7 @@ P2_COMMON = dict(
 
 PART_ROWS = [
     # ------------------------------------------------------------------ P1
-    dict(P1_COMMON, scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P1_COMMON, counted_short="main injectors, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="SpaceX, Rocket Lab, Blue Origin, L3Harris Aerojet Rocketdyne (for NASA and ULA), Relativity, Firefly, Ursa Major, NASA test programs",
          unit_counted="main injectors built a year (one per engine), Western launch industry, any route; 40-70% printed today (est.)",
          units_low=500, units_mid=900, units_high=1300,
@@ -194,7 +194,7 @@ PART_ROWS = [
          sources="nasa2013_1p2k;launcher_inhouse",
          method="est.: 10-15% of the family is printed outside the OEM (startups, NASA, primes' overflow): 0.12 x 900 = 108"),
     # ------------------------------------------------------------------ P2
-    dict(P2_COMMON, scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P2_COMMON, counted_short="small spacecraft tanks, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="ESPA-class bus makers and operators, defense space programs, orbital transfer vehicle makers, NASA science smallsats",
          unit_counted="liquid-propellant tanks for spacecraft up to 1,200 kg, a year (Starlink-type electric propulsion excluded)",
          units_low=75, units_mid=225, units_high=600,
@@ -376,7 +376,7 @@ P4_COMMON = dict(
 
 PART_ROWS += [
     # ------------------------------------------------------------------ P3
-    dict(P3_COMMON, scope="exact part", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P3_COMMON, counted_short="the exact part", scope="exact part", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="CFM International (GE and Safran) for new engines; CFM-licensed engine shops; airlines and lessors indirectly",
          unit_counted="LEAP fuel nozzle tips made a year (new engines plus spares and work in progress); all printed",
          units_low=27000, units_mid=42000, units_high=58000,
@@ -414,7 +414,7 @@ PART_ROWS += [
          sources="ge_auburn2014;ge_30000",
          method="GE prints every LEAP tip in-house"),
     # ------------------------------------------------------------------ P4
-    dict(P4_COMMON, scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P4_COMMON, counted_short="printed Ti brackets on A350 and 787", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="Airbus (A350), Boeing (787) and their aerostructure suppliers",
          unit_counted="printed titanium brackets and fittings installed a year on the A350 and 787 (documented part types only)",
          units_low=290, units_mid=530, units_high=1400,
@@ -590,7 +590,7 @@ P6_COMMON = dict(
 
 PART_ROWS += [
     # ------------------------------------------------------------------ P5
-    dict(P5_COMMON, scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P5_COMMON, counted_short="printed military aircraft spares", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="Air Force air logistics complexes (Ogden, Oklahoma City, Warner Robins), Navy fleet readiness centers, Army depots, DLA, and the OEMs that support the fleets",
          unit_counted="printed metal spare parts a year for US military aircraft (est.)",
          units_low=1300, units_mid=5000, units_high=20000,
@@ -641,7 +641,7 @@ PART_ROWS += [
          sources="dla_bumpers2024",
          method="est.: 40% of the family bought from outside printers (low end: the one DLA award)"),
     # ------------------------------------------------------------------ P6
-    dict(P6_COMMON, scope="market family", customer_type="all (total)", role="total", counts_in_total="",
+    dict(P6_COMMON, counted_short="satellite feed horns, any route", scope="market family", customer_type="all (total)", role="total", counts_in_total="",
          example_buyers="GEO and smallsat makers, satellite operators through their primes, agencies and university missions",
          unit_counted="feed horns built a year for satellites, any route (Starlink-type phased arrays excluded)",
          units_low=1200, units_mid=2400, units_high=4900,

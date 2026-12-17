@@ -40,7 +40,7 @@ THREAD3 = {
 THREAD3_REF = "thread 3 qualification/summary.csv @0799ca6e"
 
 COLUMNS = [
-    "part_id", "part_short", "part", "market_family", "scope", "customer_type", "role", "counts_in_total",
+    "part_id", "part_short", "counted_short", "part", "market_family", "scope", "customer_type", "role", "counts_in_total",
     "example_buyers", "material", "incumbent_supplier_process", "unit_counted",
     "units_low", "units_mid", "units_high",
     "price_am_usd_low", "price_am_usd_mid", "price_am_usd_high",
@@ -182,7 +182,7 @@ def update_readme(rows):
              "|---|---|---|---|---|---|---|---|---|"]
     for r in totals:
         lines.append(" | ".join([
-            f"| `{r['part_id']}` {r['part_short']}",
+            f"| `{r['part_id']}` {r['part_short']}<br>*counts {r.get('counted_short') or r['part_short']}*",
             rng(r, "units", num),
             rng(r, "price_am_usd", money),
             rng(r, "price_conv_usd", money),

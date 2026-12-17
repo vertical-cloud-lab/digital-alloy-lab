@@ -1,0 +1,120 @@
+"""Edison ANALYSIS task on market/part_volumes.csv (issue 570): check the arithmetic and rank the parts.
+
+    python run_analysis.py submit   # upload the CSVs, create the task, write _analysis_task_id.json
+    python run_analysis.py wait     # block until it finishes (run in the foreground only)
+    python run_analysis.py fetch    # save the answer, metadata, trajectory and any output files
+
+The API key is read from EDISON_PLATFORM_API_KEY and never printed. E-mail addresses and phone
+numbers are scrubbed from everything saved (scripts/edison_redact.py).
+"""
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+from edison_client import EdisonClient, JobNames, TaskRequest
+
+HERE = Path(__file__).resolve().parent
+MARKET = HERE.parent
+IDS_FILE = HERE / "_analysis_task_id.json"
+OUT_DIR = HERE / "analysis"
+TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
+sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
+from edison_redact import scrub  # noqa: E402
+
+QUERY = """\
+The attached part_volumes.csv is a draft market table for six metal additive manufacturing (AM)
+anchor parts (P1-injector ... P6-horn), one row per part and customer type, plus one row per part
+whose customer_type is "all (total)". sources.csv lists the source keys. Each row's "method" column
+states how its numbers were set; "est." marks estimates.
+
+Please do the following with code, and report results as tables:
+1. Recompute every derived column on the total rows from the typed-in columns and report any
+   mismatch: annual_spend_usd_{low,mid,high} = units x price_am_usd at the same level;
+   am_savings_vs_conv_usd_per_yr_mid = units_mid x (price_conv_usd_mid - price_am_usd_mid);
+   value_per_month_earlier_usd_mid = benefit_usd_per_yr_mid / 12; faster_qual_value_usd_mid =
+   0.40 x t_mid x benefit/12 + 0.20 x c_mid, where t_mid and c_mid are the geometric means of
+   qual_time_months_{low,high} and qual_cost_usd_{low,high}.
+2. Check that, for each part, the units of segment rows with counts_in_total = 1 sum to the total
+   row's units at each level (low, mid, high); list the differences.
+3. Read each total row's "method" and "benefit_method" text and check that the arithmetic written
+   there reproduces the number in the corresponding column (e.g. "0.15 x $45.0M = $6.75M/yr").
+   List every case where the text and the column disagree.
+4. Uncertainty: treat units, printed price and benefit as independent triangular distributions
+   (low, mid, high; for benefit use 0.5x mid, mid, 2x mid) and run a Monte Carlo (10,000 draws) of
+   annual spend and of faster_qual_value for each part. Report the 10th, 50th and 90th percentiles
+   and the probability that each part ranks first by faster_qual_value. Plot both as a figure.
+5. Say which inputs drive each part's faster_qual_value most (a simple one-at-a-time sensitivity,
+   low vs high), and which single assumption, if wrong, would most change the ranking of the parts.
+Keep the answer factual and short; do not invent new market data.
+"""
+
+
+def client():
+    return EdisonClient(api_key=os.environ["EDISON_PLATFORM_API_KEY"])
+
+
+def submit():
+    c = client()
+    file_ids = []
+    for name in ("part_volumes.csv", "sources.csv"):
+        for attempt in range(8):
+            try:
+                file_ids.append(c.upload_file(str(MARKET / name)))
+                print("uploaded", name, flush=True)
+                break
+            except Exception as e:
+                print("upload", name, "failed:", type(e).__name__, flush=True)
+                time.sleep(45)
+    for attempt in range(12):
+        try:
+            task_id = str(c.create_task(task_data=TaskRequest(name=JobNames.ANALYSIS, query=QUERY), files=file_ids))
+            break
+        except Exception as e:
+            print("submit attempt", attempt + 1, "failed:", type(e).__name__, flush=True)
+            time.sleep(60)
+    else:
+        raise SystemExit("could not submit")
+    IDS_FILE.write_text(json.dumps({"submitted_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                    "task_id": task_id, "uploaded": ["part_volumes.csv", "sources.csv"]}, indent=2) + "\n")
+    print("submitted analysis task", flush=True)
+
+
+def wait(max_minutes=float(os.environ.get("EDISON_WAIT_MINUTES", "40")), poll=120):
+    c = client()
+    task_id = json.loads(IDS_FILE.read_text())["task_id"]
+    t0 = time.time()
+    while True:
+        status = str(c.get_task(task_id=task_id).status)
+        print(time.strftime("%H:%M:%S"), status, flush=True)
+        if status in TERMINAL or time.time() - t0 > max_minutes * 60:
+            return status
+        time.sleep(poll)
+
+
+def fetch():
+    c = client()
+    task_id = json.loads(IDS_FILE.read_text())["task_id"]
+    OUT_DIR.mkdir(exist_ok=True)
+    task = c.get_task(task_id=task_id)
+    data = task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task)
+    answer = scrub(data.get("formatted_answer") or data.get("answer") or "")
+    meta = scrub({k: data.get(k) for k in ("task_id", "status", "job_name", "created_at", "query",
+                                            "has_successful_answer", "total_cost", "total_queries")})
+    (OUT_DIR / "analysis.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (OUT_DIR / "analysis.md").write_text(f"# Edison analysis of part_volumes.csv\n\nTask `{task_id}`, status {meta.get('status')}.\n\n{answer}\n")
+    verbose = scrub(c.get_task(task_id=task_id, verbose=True).model_dump(mode="json"))
+    (OUT_DIR / "analysis_trajectory.json").write_text(json.dumps(verbose, indent=1, default=str) + "\n")
+    try:
+        files = c.list_files(trajectory_id=task_id)
+        (OUT_DIR / "files_index.json").write_text(json.dumps(scrub(files), indent=1, default=str) + "\n")
+        print("files index saved", flush=True)
+    except Exception as e:
+        print("list_files failed:", type(e).__name__, str(e)[:200], flush=True)
+    print("fetched", meta.get("status"), len(answer), "chars", flush=True)
+
+
+if __name__ == "__main__":
+    {"submit": submit, "wait": wait, "fetch": fetch}[sys.argv[1]]()

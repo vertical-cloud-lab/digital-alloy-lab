@@ -35,12 +35,12 @@ Rebuild with `python market/build_part_volumes.py && python market/plot_summary.
 <!-- summary:start -->
 | Part | Units/yr (low / **mid** / high) | Printed price per part | Conventional price | Lead time, printed vs conventional | Annual spend, mid | Qualification difficulty (1-5) | Yearly benefit of a qualified new alloy or process, mid | Value of a 40% faster qualification, mid |
 |---|---|---|---|---|---|---|---|---|
-| `P1-injector` LOX injector | 500 / **900** / 1,300 | $20.0K / **$50.0K** / $150.0K | $40.0K / **$100.0K** / $300.0K | 3-12 wk vs 26-78 wk | $45.00M | 4 | $6.75M/yr | $3.19M |
-| `P2-tank` Ti propellant tank | 75 / **225** / 600 | $30.0K / **$40.0K** / $80.0K | $100.0K / **$200.0K** / $500.0K | 8-13 wk vs 35-104 wk | $9.00M | 3 | $5.15M/yr | $1.89M |
-| `P3-fuelnozzle` LEAP fuel nozzle tip | 27,000 / **42,000** / 58,000 | $1.0K / **$2.0K** / $3.0K | $1.4K / **$2.9K** / $4.3K | 2-6 wk vs 26-78 wk | $84.00M | 5 | $8.29M/yr | $7.27M |
-| `P4-pylonbracket` A350 pylon bracket | 290 / **530** / 1,400 | $800 / **$1.9K** / $3.2K | $400 / **$1.8K** / $3.0K | 2-8 wk vs 8-39 wk | $1.03M | 4 | $3.08M/yr | $996.2K |
-| `P5-kickbracket` F-22 kick bracket | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5.0K | $500 / **$3.0K** / $10.0K | 0.4-3 wk vs 17-104 wk | $7.50M | 2 | $3.28M/yr | $4.10M |
-| `P6-horn` mm-wave feed horn (Al) | 1,200 / **2,400** / 4,900 | $1.0K / **$4.0K** / $10.0K | $1.5K / **$6.0K** / $20.0K | 2-9 wk vs 4-48 wk | $9.60M | 2 | $864.0K/yr | $162.0K |
+| `P1-injector` LOX injector<br>*counts main injectors, any route* | 500 / **900** / 1,300 | $20.0K / **$50.0K** / $150.0K | $40.0K / **$100.0K** / $300.0K | 3-12 wk vs 26-78 wk | $45.00M | 4 | $6.75M/yr | $3.19M |
+| `P2-tank` Ti propellant tank<br>*counts small spacecraft tanks, any route* | 75 / **225** / 600 | $30.0K / **$40.0K** / $80.0K | $100.0K / **$200.0K** / $500.0K | 8-13 wk vs 35-104 wk | $9.00M | 3 | $5.15M/yr | $1.89M |
+| `P3-fuelnozzle` LEAP fuel nozzle tip<br>*counts the exact part* | 27,000 / **42,000** / 58,000 | $1.0K / **$2.0K** / $3.0K | $1.4K / **$2.9K** / $4.3K | 2-6 wk vs 26-78 wk | $84.00M | 5 | $8.29M/yr | $7.27M |
+| `P4-pylonbracket` A350 pylon bracket<br>*counts printed Ti brackets on A350 and 787* | 290 / **530** / 1,400 | $800 / **$1.9K** / $3.2K | $400 / **$1.8K** / $3.0K | 2-8 wk vs 8-39 wk | $1.03M | 4 | $3.08M/yr | $996.2K |
+| `P5-kickbracket` F-22 kick bracket<br>*counts printed military aircraft spares* | 1,300 / **5,000** / 20,000 | $300 / **$1.5K** / $5.0K | $500 / **$3.0K** / $10.0K | 0.4-3 wk vs 17-104 wk | $7.50M | 2 | $3.28M/yr | $4.10M |
+| `P6-horn` mm-wave feed horn (Al)<br>*counts satellite feed horns, any route* | 1,200 / **2,400** / 4,900 | $1.0K / **$4.0K** / $10.0K | $1.5K / **$6.0K** / $20.0K | 2-9 wk vs 4-48 wk | $9.60M | 2 | $864.0K/yr | $162.0K |
 <!-- summary:end -->
 
 ![Units, price and annual spend per anchor part](figures/part_market_summary.png)

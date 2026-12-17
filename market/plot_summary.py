@@ -41,13 +41,13 @@ def fmt_units(v, _pos=None):
 def fmt_usd(v, _pos=None):
     for div, suf in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
         if v >= div:
-            return f"${v / div:g}{suf}"
-    return f"${v:g}"
+            return f"${v / div:.3g}{suf}"
+    return f"${v:.3g}"
 
 
 def main():
     rows = [r for r in csv.DictReader((HERE / "part_volumes.csv").open()) if r["customer_type"] == "all (total)"]
-    labels = [f"{r['part_id']}\n{r['part_short']}" for r in rows]
+    labels = [f"{r['part_id']} {r['part_short']}\ncounts {r.get('counted_short') or r['part_short']}" for r in rows]
     n = len(rows)
     ys = list(range(n))[::-1]
 
