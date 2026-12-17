@@ -11,7 +11,7 @@
   },
   "C stock for pieces made here": {
    "rows": 30,
-   "usd": 1322.05
+   "usd": 1024.57
   },
   "D shop time and services": {
    "rows": 2,
@@ -25,7 +25,7 @@
   },
   "soon": {
    "rows": 252,
-   "usd": 19124.54
+   "usd": 18827.06
   },
   "wait": {
    "rows": 100,
@@ -44,7 +44,7 @@
    "usd": 9460.97
   }
  },
- "total_usd": 71888.49,
+ "total_usd": 71591.01,
  "made_pieces_FT-1": 63,
  "made_here": 25,
  "bought_outside": 38,
@@ -501,7 +501,7 @@
    "order_list_usd": 475.0,
    "estimate": "",
    "bom_rows": 57,
-   "bom_usd": 2043.95
+   "bom_usd": 1746.47
   },
   {
    "id": "G1",

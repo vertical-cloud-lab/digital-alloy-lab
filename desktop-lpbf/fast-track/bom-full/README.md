@@ -1,6 +1,6 @@
 # FT-1's full bill of materials, down to the screw
 
-**FT-1, with all three of its beds: 446 unique orderable parts, 1,943 pieces (2,236 with spares) and 61 parts bought by length. They cost $72,000 if the lab makes the made parts (the shop route, as parts.csv prices it), or $65,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.** PR 466's shop plan mixes the two piece by piece (25 made pieces made here, 38 bought outside): **$72,000** as [`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in.
+**FT-1, with all three of its beds: 446 unique orderable parts, 1,943 pieces (2,236 with spares) and 61 parts bought by length. They cost $72,000 if the lab makes the made parts (the shop route, as parts.csv prices it), or $65,500 if they are ordered finished (the outside route). parts.csv gives $48,500-$78,000 for FT-1.** PR 466's shop plan mixes the two piece by piece (25 made pieces made here, 38 bought outside): **$71,500** as [`order-rows.md`](order-rows.md) lists it, grouped by when each order goes in.
 
 | | FT-1 | FT-0 | FT-1V |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | services and charges (shop time, outside EDM, 80/20 cuts and taps) | 7 | 5 | 5 |
 | **cost, shop route** | **$72,100** | $55,778 | $78,816 |
 | cost, outside route | $65,502 | $52,211 | $73,200 |
-| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,888 | | |
+| cost, the shop plan's mix ([`order-rows.md`](order-rows.md)) | $71,591 | | |
 | parts.csv, low-high | $48,305-$77,851 | $34,814-$57,538 | $54,630-$82,069 |
 
 On the outside route FT-1 has 469 unique parts and 1,984 pieces: the raw stock and shop time drop out, and the made parts come in as ordered pieces. Costs include spares (10 %, at least 2, on small hardware) and whole packs, but not tax or shipping. Prices over $1,000 are rounded to the nearest $500 in prose; the tables give exact sums.
@@ -72,14 +72,14 @@ Every estimated line says how it was counted in `count_basis`. Of the 183 empty 
 
 ## Part numbers and prices
 
-Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 569 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
+Part numbers and prices come from the repo first (parts.csv and its notes, `cad/fasteners.py`, `mcmaster-parts.csv`, `electrical-bom.csv`, the audit and live-read files, each with its read date), then from 579 vendor pages read through the lab Pi's browser on 2026-12-16 and 2026-12-17 (`vendor_read.py`, logged in [`reads.csv`](reads.csv)):
 
 | site | pages read | with a price |
 |---|---|---|
 | boltdepot.com | 174 | 174 |
 | automationdirect.com | 126 | 98 |
 | mscdirect.com | 83 | 83 |
-| speedymetals.com | 50 | 31 |
+| speedymetals.com | 60 | 37 |
 | digikey.com | 29 | 13 |
 | 8020.net | 17 | 15 |
 | thorlabs.com | 11 | 10 |
@@ -155,14 +155,14 @@ Largest differences against parts.csv's midpoint (FT-1, shop route):
 |---|---|---|
 | A bought parts | 404 | $57,315 |
 | B made pieces bought outside | 41 | $2,990 |
-| C stock for pieces made here | 30 | $1,322 |
+| C stock for pieces made here | 30 | $1,025 |
 | D shop time and services | 2 | $10,261 |
-| **total** | **477** | **$71,888** |
+| **total** | **477** | **$71,591** |
 
 | order list group | rows | cost |
 |---|---|---|
 | now | 116 | $25,539 |
-| soon | 252 | $19,125 |
+| soon | 252 | $18,827 |
 | wait | 100 | $17,326 |
 | not on the order list | 8 | $438 |
 | shop time (not an order) | 1 | $9,461 |
@@ -181,7 +181,7 @@ Shop time follows the plan's hours (112.4 h for the pieces made here, 33.1 h of 
 - **The order rows:** [`order-rows.md`](order-rows.md), 477 rows following PR 466's shop plan and order list, checked against the order list's 100 rows.
 - **The every-step video's gaps (PR 477, chapter 3):** all 183 empty holes resolved one by one, and its 51 gaps answered ([`gaps.md`](gaps.md)). 4 screws were lengthened (MK-15c's M6 x 40) and 2 added with standoffs (MK-22a); the snug joints get a table of all 493 screws by thread size.
 - **An independent recount** of 94 sampled rows agreed on 87; the rest were fixed or explained ([`out/recount.md`](out/recount.md)).
-- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 24 exact parts and 15 substitutes found for the 152 rows that still lacked a part number or link, folded into 37 lines (14 marked `[substitute: ...]` in their description).
+- **A second pass on vendor pages** through the lab Pi (read-only, logged in [`reads.csv`](reads.csv)): 26 exact parts and 16 substitutes found for the 152 rows that still lacked a part number or link, folded into 37 lines (14 marked `[substitute: ...]` in their description).
 - **The base merged in** (shop plan, order list, every-step video), with the order list's choice to cool the laser from the building's water: the cooling loop's 34 bought lines replace the chiller.
 
 ## Not done

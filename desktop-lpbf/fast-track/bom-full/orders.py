@@ -42,6 +42,11 @@ RATE = 65.0
 GROUPS = ["now", "soon", "wait", "dropped", "not on the order list", "shop time (not an order)"]
 MK = re.compile(r"MK-\d+[a-z]?")
 STOCK_CATS = {"raw stock"}
+# stock lines counted as a nest of several pieces (not per piece), where the plan buys most of the pieces outside
+PLAN_QTY = {
+    ("McMaster-Carr", "89155K135"): (1, "1 sheet, not the BOM's 3: of the pieces nested on these sheets only MK-27a, the "
+                                        "T3 nozzle body (141 x 38), is made here; the rest are bought outside"),
+}
 
 
 def money(x: float) -> str:
@@ -245,6 +250,16 @@ def main() -> None:
                 add("B made pieces bought outside", m, note="the shop plan makes it here; the BOM buys it, so it is kept")
 
     for m in merged(C):
+        k = (m["vendor"], m["part_number"])
+        if k in PLAN_QTY:
+            qty, why = PLAN_QTY[k]
+            ids = set().union(*(mk_ids(r) for r in m["lines"]))
+            if not ids & here - {"MK-01c"} or len(ids & here) > 1:
+                notes.append(f"check PLAN_QTY for {k}: the pieces made here changed ({sorted(ids & here)})")
+            b = BF.buy(qty, m["lines"][0])
+            m.update(qty=qty, packs=b["packs"], ext=b["ext"] or 0.0)
+            add("C stock for pieces made here", m, note=why)
+            continue
         add("C stock for pieces made here", m)
 
     # D: shop time from the plan, and the outside services for pieces made here
