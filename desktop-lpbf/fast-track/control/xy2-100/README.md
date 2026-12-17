@@ -417,17 +417,20 @@ The cap check **passes**.
 What changed:
 
 **`../../parts.csv`**
-- **New row L5p:** this controller, `now`: $147.61 for the controller with a spare of every chip, or $186.56 with the
-  bench tools.
+- **New row L5p:** the bench kit, `now`: three bare Pico 2 boards, a debug probe and a logic analyzer, $56.95.
+  The controller itself is issue 551's JLC-assembled board (budget A30, $552.69 for 5, and its box A31, $97.93).
+  The perfboard build this row first carried ($147.61 with a spare of every chip, $186.56 with the bench tools) was
+  dropped at the Dec 17 23:20 UTC merge: the board carries the same circuit, and the two together put `now` $84 over
+  the cap.
 - **L5b:** the RTC4 card stays `now`, at $340 with free FedEx Ground. That is the Dec 17 03:15 UTC read through the
   lab Pi, in `shop/out/live-reads-2026-12-17-pi.csv`, down from $400 + $8.80. Its notes now call it the fallback.
 - **C1:** the Windows PC is now `later`, "only if the XY2-100 controller misses its Jan 12 bench gate."
 
 **`../../bom-full/`**
-- **Lines:** `lines/electrical.csv` has 25 fixed lines for the controller, one per `bom.csv` row, under a new
-  subassembly, "XY2-100 scan controller."
+- **Lines:** `lines/electrical.csv` has 3 fixed lines for the bench kit (`bom.csv` routes `bench` and `tools`), under
+  a new subassembly, "XY2-100 scan controller."
 - **Ids:** that subassembly comes last in `lines.py`, so every earlier row keeps its `bom_id`. The new rows are
-  B0579-B0603.
+  B0579-B0581.
 - **The RTC4's line:** $340.
 
 **`../../budget-35k/`**

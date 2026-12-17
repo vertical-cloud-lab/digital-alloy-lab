@@ -595,7 +595,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   Order soon: about {usd500(t['order_soon_total'])} (was about {usd500(was['soon'])}). Wait: about
   {usd500(t['order_wait_total'])} (was about {usd500(was['wait'])}).
 - **Also bought now, outside these rows:** about {usd500(t['not_on_order_list_now'])} of made pieces bought outside
-  (sections 5 and 5b), build consumables, and the XY2-100 controller's parts and bench tools (issue 549).
+  (sections 5 and 5b), build consumables, the scan controller boards and their box (issue 551), and the XY2-100 bench kit (issue 549).
 - **All of it: {usd(t['now_hardware'])} of hardware, {usd(t['now_total'])} with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, {usd(t['later_hardware'])}, waits for a later budget.
 - **Thursday morning changes** (section 0):

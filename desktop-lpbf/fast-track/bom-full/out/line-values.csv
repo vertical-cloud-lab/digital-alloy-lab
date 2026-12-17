@@ -155,31 +155,9 @@ electrical.csv,159,B0386,C6,fixed,,label,"Wire marker sleeves or self-laminating
 electrical.csv,160,B0364,C6,fixed,,consumable,"Heat-shrink tubing assortment, polyolefin 2:1 [substitute: Fastenal 58663, Single-size colored kit]",Control cabinet and wiring,1.0,11.25,11.25,1.0,11.25,11.25,1.0,11.25,11.25
 electrical.csv,161,B0411,C6,fixed,,tie,"Cable ties, 8 in., UV-black nylon, 100/pk (the cables along the bench and the stand)",Control cabinet and wiring,100.0,31.0,31.0,100.0,31.0,31.0,100.0,31.0,31.0
 electrical.csv,162,B0363,C6,fixed,,consumable,"Spiral wrap, 1/2 in., black, 10 ft (the door devices' wires across the hinge) [substitute: AutomationDirect P-4 (Iboco SPIRALITE), Natural color]",Control cabinet and wiring,1.0,45.0,45.0,1.0,45.0,45.0,1.0,45.0,45.0
-electrical.csv,163,B0581,L5p,fixed,,controller,"Raspberry Pi Pico 2 H (RP2350, headers fitted): the controller, plus two spares",XY2-100 scan controller,1.0,18.0,18.0,1.0,18.0,18.0,1.0,18.0,18.0
-electrical.csv,164,B0591,L5p,fixed,,other,"Digital isolator, 5 forward + 1 reverse, SOIC-16 wide: CLOCK, SYNC, X, Y to the head side; STATUS back",XY2-100 scan controller,1.0,8.5,8.5,1.0,8.5,8.5,1.0,8.5,8.5
-electrical.csv,165,B0590,L5p,fixed,,other,"Digital isolator, 4 forward, SOIC-16 wide: GATE_N, DAC clock, select and data to the laser side",XY2-100 scan controller,1.0,7.12,7.12,1.0,7.12,7.12,1.0,7.12,7.12
-electrical.csv,166,B0583,L5p,fixed,,other,"SOIC-16 to DIP adapters, 3-pack (the two isolators, one spare)",XY2-100 scan controller,1.0,3.95,3.95,1.0,3.95,3.95,1.0,3.95,3.95
-electrical.csv,167,B0587,L5p,fixed,,other,"RS-422 quad line driver, 5 V CMOS, DIP-16 (head side): CLOCK, SYNC, CHAN1, CHAN2",XY2-100 scan controller,1.0,4.46,4.46,1.0,4.46,4.46,1.0,4.46,4.46
-electrical.csv,168,B0588,L5p,fixed,,other,"RS-422 quad line receiver, DIP-16 (head side): the head's STATUS",XY2-100 scan controller,1.0,5.54,5.54,1.0,5.54,5.54,1.0,5.54,5.54
-electrical.csv,169,B0598,L5p,fixed,,power supply,"Isolated DC-DC 5 V to 5 V, 1 W, SIP: powers the head side",XY2-100 scan controller,1.0,10.86,10.86,1.0,10.86,10.86,1.0,10.86,10.86
-electrical.csv,170,B0597,L5p,fixed,,power supply,"Isolated DC-DC 24 V to +/-15 V, 1 W, SIP: powers the laser side",XY2-100 scan controller,1.0,11.52,11.52,1.0,11.52,11.52,1.0,11.52,11.52
-electrical.csv,171,B0600,L5p,fixed,,power supply,"5 V regulator, TO-92 (laser side, from +15 V): isolator side 2, DAC, inverter",XY2-100 scan controller,1.0,0.62,0.62,1.0,0.62,0.62,1.0,0.62,0.62
-electrical.csv,172,B0585,L5p,fixed,,other,"12-bit SPI DAC, DIP-8 (laser side): the power command",XY2-100 scan controller,1.0,5.62,5.62,1.0,5.62,5.62,1.0,5.62,5.62
-electrical.csv,173,B0592,L5p,fixed,,other,"4.096 V shunt reference, TO-92: the DAC's reference",XY2-100 scan controller,1.0,1.6,1.6,1.0,1.6,1.6,1.0,1.6,1.6
-electrical.csv,174,B0593,L5p,fixed,,other,"Dual op-amp on +/-15 V, DIP-8: 0-4.096 V to 0-10 V (gain 2.44)",XY2-100 scan controller,1.0,1.62,1.62,1.0,1.62,1.62,1.0,1.62,1.62
-electrical.csv,175,B0589,L5p,fixed,,other,"Dual retriggerable one-shot, DIP-16 (Pico side): the gate watchdog (SYNC 30 us, heartbeat 5 ms)",XY2-100 scan controller,1.0,1.98,1.98,1.0,1.98,1.98,1.0,1.98,1.98
-electrical.csv,176,B0595,L5p,fixed,,other,"Triple 3-input NAND, DIP-14 (Pico side): GATE_N = NOT(request AND frames alive AND heartbeat alive)",XY2-100 scan controller,1.0,1.78,1.78,1.0,1.78,1.78,1.0,1.78,1.78
-electrical.csv,177,B0594,L5p,fixed,,other,"Hex Schmitt inverter, DIP-14 (laser side): GATE = NOT GATE_N, and drives the BNC",XY2-100 scan controller,1.0,1.56,1.56,1.0,1.56,1.56,1.0,1.56,1.56
-electrical.csv,178,B0586,L5p,fixed,,other,"Optocoupler, DIP-4: SAFETY_OK, AUX and 24 V present (read only, never in the chain)",XY2-100 scan controller,1.0,1.32,1.32,1.0,1.32,1.32,1.0,1.32,1.32
-electrical.csv,179,B0599,L5p,fixed,,power supply,"24 V to 5 V switching regulator, SIP-3: runs the Pico side from the cabinet's 24 V when USB is off",XY2-100 scan controller,1.0,7.52,7.52,1.0,7.52,7.52,1.0,7.52,7.52
-electrical.csv,180,B0579,L5p,fixed,,connector,"DB-25 female, solder cup: the head's XY2-100 cable (L7) plugs in as at the RTC4",XY2-100 scan controller,1.0,2.86,2.86,1.0,2.86,2.86,1.0,2.86,2.86
-electrical.csv,181,B0580,L5p,fixed,,connector,"BNC jack, right-angle PCB: the gate to the laser's MODULATION INPUT, and one spare output",XY2-100 scan controller,1.0,5.24,5.24,1.0,5.24,5.24,1.0,5.24,5.24
-electrical.csv,182,B0601,L5p,fixed,,terminal,"Terminal block, 2 positions, 5.08 mm: 24 V in, SAFETY_OK, the analog out",XY2-100 scan controller,1.0,1.74,1.74,1.0,1.74,1.74,1.0,1.74,1.74
-electrical.csv,183,B0584,L5p,fixed,,other,"DIN-rail perfboard, 156 x 87 mm",XY2-100 scan controller,1.0,18.4,18.4,1.0,18.4,18.4,1.0,18.4,18.4
-electrical.csv,184,B0582,L5p,fixed,,enclosure,DIN-rail housing for the perfboard,XY2-100 scan controller,1.0,10.8,10.8,1.0,10.8,10.8,1.0,10.8,10.8
-electrical.csv,185,B0596,L5p,fixed,,other,"IC sockets, headers, resistors, capacitors, Schottky and TVS on the 24 V input, polyfuse, wire (estimate)",XY2-100 scan controller,1.0,15.0,15.0,1.0,15.0,15.0,1.0,15.0,15.0
-electrical.csv,186,B0602,L5p,fixed,,tool,Raspberry Pi Debug Probe (SWD and UART),XY2-100 scan controller,1.0,12.0,12.0,1.0,12.0,12.0,1.0,12.0,12.0
-electrical.csv,187,B0603,L5p,fixed,,tool,"USB logic analyzer, 24 MHz, 8 channels (sigrok/PulseView's XY2-100 decoder)",XY2-100 scan controller,1.0,26.95,26.95,1.0,26.95,26.95,1.0,26.95,26.95
+electrical.csv,163,B0579,L5p,fixed,,controller,"Raspberry Pi Pico 2 H (RP2350, headers fitted): bare boards for firmware bring-up before the JLC boards arrive, one plus two spares",XY2-100 scan controller,1.0,18.0,18.0,1.0,18.0,18.0,1.0,18.0,18.0
+electrical.csv,164,B0580,L5p,fixed,,tool,Raspberry Pi Debug Probe (SWD and UART),XY2-100 scan controller,1.0,12.0,12.0,1.0,12.0,12.0,1.0,12.0,12.0
+electrical.csv,165,B0581,L5p,fixed,,tool,"USB logic analyzer, 24 MHz, 8 channels (sigrok/PulseView's XY2-100 decoder)",XY2-100 scan controller,1.0,26.95,26.95,1.0,26.95,26.95,1.0,26.95,26.95
 enclosure-optics.csv,2,B0073,L1,model,,major,"400 W single-mode CW fiber laser, 1070 nm, IPG YLR-400-SM-EOS, 6U water-cooled 19 in. chassis, used, with its process fiber and IPG collimator",Laser and beam path,1.0,2399.99,2399.99,1.0,2399.99,2399.99,1.0,2399.99,2399.99
 enclosure-optics.csv,4,B0072,L3,model,,major,"2-axis scan head SCANLAB hurrySCAN 25, 25 mm aperture, 1064 nm, used, with its input stack (focusing turret, 45 deg mirror block)",Laser and beam path,1.0,1286.29,1286.29,1.0,1286.29,1286.29,1.0,1286.29,1286.29
 enclosure-optics.csv,6,B0071,L4,model,,major,"f-theta lens LINOS F-Theta-Ronar f = 254 mm, 1064 nm, M85 x 1, used (30-day warranty)",Laser and beam path,1.0,539.99,539.99,1.0,539.99,539.99,1.0,539.99,539.99

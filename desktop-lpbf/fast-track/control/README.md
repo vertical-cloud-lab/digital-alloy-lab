@@ -15,6 +15,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`tests/`](tests/) | 99 pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
+| [`scan-controller/`](scan-controller/) | the Pico 2 scan controller board that replaces the RTC4 and its PC (issue 551): KiCad, JLC files and prices, simulations, enclosure, video |
 
 ```bash
 cd desktop-lpbf/fast-track/control

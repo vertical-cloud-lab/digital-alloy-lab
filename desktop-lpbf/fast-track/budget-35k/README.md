@@ -13,43 +13,51 @@ the tables give each sum to the dollar.
 
 ## The answer
 
-- **Now: about $34,500 of hardware ($34,434), with tax and shipping where known.** That leaves $566 under the cap.
+- **Now: about $35,000 of hardware ($34,955), with tax and shipping where known.** That leaves $45 under the cap.
   It buys a working FT-1 with two beds: the Ø40 bed for first tracks and first coupons, then the T3 bed for three
   sub-size ASTM E8 tensile bars a build ([`t3.md`](t3.md), Sterling's question of 07:52 UTC). With them come:
   - the used laser, scan head, lens and scan card;
   - the sealed Class 1 box and its interlocks, eyewear, the room O₂ monitor and the beam dump;
   - the 86 L/min gas line;
   - the control cabinet;
-  - a used Zaber recoater and a BYU-built screw piston.
+  - a used Zaber recoater and a BYU-built screw piston;
+  - the scan controller board and its enclosure (issue 551), in place of a Windows PC.
+- **Scan path without Windows (issues 549 and 551, [`../control/xy2-100/`](../control/xy2-100/README.md) and
+  [`../control/scan-controller/`](../control/scan-controller/README.md)):**
+  - **Board (A30):** 5 boards assembled by JLCPCB, $552.69 delivered: $387.50 for the boards, the parts and the
+    assembly, $29.57 of UPS shipping and JLC's 35 % tariff. It is an estimate built from live reads: JLC's checkout
+    total needs a sign-in. The board is the PCB form of issue 549's Pico 2 XY2-100 controller.
+  - **Enclosure (A31):** a Hammond 1590D die-cast aluminum box with a hood, EMC glands and a ground stud: $97.93
+    ($77.44 quoted, $20.49 estimated). BYU cuts its openings and bends the hood (labor).
+  - **Bench kit (L5p, issue 549):** three bare Pico 2 boards, a debug probe and a logic analyzer, $56.95 plus about
+    $20 of shipping, to bring the firmware up before the boards arrive. Issue 549's perfboard build of the same
+    circuit ($186.56) is dropped: the assembled board replaces it, and the two together put `now` $84 over the cap.
+  - **RTC4 card (L5b):** stays on the now list as the returnable fallback, at $340 with free shipping since Dec 17
+    (it was $400 + $8.80).
+  - **Windows PC (C1):** moves to later. The refurbished OptiPlex ($415) or CAEDM's PC ($0) is bought only if the
+    controller misses its Jan 12 bench gate.
+  - **Effect:** now rises by $209, from $34,746, and later by $415. If headroom is needed, 2 assembled boards and 3
+    bare ones in place of 5 assembled save about $140 (estimate). [`t3.md`](t3.md)'s tables were computed before
+    these rows; each of its `now` totals is $209 higher with them.
 - **Two corrections to PR 547's plan** ([`t3.md`](t3.md#the-answer)):
   - FT-1's gas line was missing from `now`. G3b's argon main valve, bulkheads, tee and check valve serve either bed:
     about $1,000 ($1,130).
   - An outside shop's wire EDM is a purchase, not shop time ($800). Xometry's T3 block, bore included ($257),
     replaces it.
 
-  The Ø40-only plan, corrected, is about $33,000 ($32,978 with issue 549's scan path; [`t3.md`](t3.md)'s tables were
-  computed before it, and each of its `now` totals is $313 lower with it).
-- **Scan path without Windows (issue 549, [`../control/xy2-100/`](../control/xy2-100/README.md)):**
-  - **Controller:** a Raspberry Pi Pico 2 driving the scan head over XY2-100 from the Pi 5, isolated from the head and
-    the laser. It costs $187 with spare chips and its bench tools, as one Digi-Key order plus a logic analyzer. It is
-    on the now list (`parts.csv` L5p, `bom-full` B0579-B0603).
-  - **RTC4 card:** stays on the now list as the returnable fallback, at $340 with free shipping since Dec 17 (it was
-    $400 + $8.80).
-  - **Windows PC (C1):** moves to later. The refurbished OptiPlex ($415) or CAEDM's PC ($0) is bought only if the
-    controller misses its Jan 12 bench gate.
-  - **Effect:** now falls by $313, from $34,746, and later rises by $415.
-- **Later: about $25,000 more**, for about $58,500 of hardware in the eventual machine. That's:
+  The Ø40-only plan, corrected, is about $33,500 ($33,502 with the scan controller board and the bench kit).
+- **Later: about $25,000 more** ($24,946), for about $59,000 of hardware in the eventual machine. That's:
   - the monitoring and the chilled-water loop;
   - the two new Zaber stages and a glovebox;
   - the safety items EHS hasn't asked for yet.
 
   About $5,000 more is needed only if an owned item fails its check (the vacuum above all).
-  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $2,500
-    over ($2,624, with issue 549's scan path). Moving the T3 bed's lines back to `later` saves about $1,500, which
-    still leaves about $1,000 over ($1,168).
-    [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest (issue
-    549's controller, one of them there, is now in the plan):
+  - **That one breaks the cap:** if the Nilfisk fails, buying the vacuum ($3,190) puts the now total about $3,000
+    over ($3,147). Moving the T3 bed's lines back to `later` saves about $1,500, which still leaves about $1,500 over
+    ($1,692).
+    [`t3.md`](t3.md#the-nilfisk-check-decides-more-than-the-t3-bed)'s offsets would have to cover the rest:
     - an existing bench;
+    - 2 assembled scan controller boards in place of 5 (about $140);
     - a BYU-built cabinet enclosure;
     - the tax exemption.
 
@@ -80,18 +88,18 @@ the tables give each sum to the dollar.
 <!-- BEGIN summary -->
 | | hardware | shop time and services (labor, outside the cap) |
 |---|---:|---:|
-| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,181 | $9,461 |
-| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,339 | |
-| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,477** | |
+| **Before:** the order rows as they stood (`bom-full/order-rows.csv`, PR 466's mix) | $62,051 | $9,461 |
+| Before, with the Dec 17 reads (McMaster, Digi-Key, in-stock distributors) | $62,209 | |
+| **Now:** bought for the first working FT-1 (the Ø40 and T3 beds) | **$33,998** | |
 | + shipping known but not in the prices | $421 | |
 | + Utah sales tax, 7.45 %, on card and eBay buys ($7,186; ME Orders and POs are exempt) | $535 | |
-| **Now, total against the $35,000 cap** | **$34,434** | |
-| Headroom under the cap | $566 | |
-| Now, if tax were charged on everything | $36,392 | |
+| **Now, total against the $35,000 cap** | **$34,955** | |
+| Headroom under the cap | $45 | |
+| Now, if tax were charged on everything | $36,952 | |
 | **Later:** deferred and upgrade rows (with when each is bought, [below](#later-what-waits-and-when)) | **$24,946** | |
 | Later, only if an owned item fails its check (the Nilfisk vacuum, the Class D, the respirators, the powder cabinet) | $4,906 | |
 | Later, if the glovebox, the cylinder stand and the lights are BYU-built ([below](#byu-built-options); estimates) | $20,855-21,345 | |
-| **Full machine, now + later** | **$58,423** | |
+| **Full machine, now + later** | **$58,944** | |
 <!-- END summary -->
 
 The order list has its own re-mark in [`../shop/order-now.md`](../shop/order-now.md#under-the-35000-cap-issue-544):
@@ -127,17 +135,17 @@ in the BOM, marked with its phase.
 | 10 | Bulk hookup wire (C6, H2b): PSC stock | from PSC stock | $893 | 1 | $893 |  |
 | 11 | Layer camera and its port windows (MON1, MK-19, MK-20) | defer | $1,570 | 2 | $785 | after first coupons |
 | 12 | Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay | substitute | $1,686 | 3 | $562 | upgrade (encoder, 104 mm/s) |
-| 13 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $1,010 | 2 | $505 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
-| 14 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
-| 15 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
-| 16 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
-| 17 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
-| 18 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
-| 19 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
-| 20 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
-| 21 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
+| 13 | Eyewash and first-aid kits (S28, S27) | defer | $461 | 1 | $461 | if EHS asks |
+| 14 | Trace analyzer sample pump (G8) | defer | $791 | 2 | $396 | at commissioning, only if the box can't push the trace analyzer's sample |
+| 15 | O2 monitor bump-test kit (S23) | defer | $670 | 2 | $335 | before the room O2 monitor's first scheduled bump test (within the first month) |
+| 16 | Powder cabinet (S21): the atomizer's storage | already in the lab | $665 | 2 | $332 | if EHS asks for a cabinet of the machine's own |
+| 17 | Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included | substitute | $595 | 2 | $298 | never, if Xometry's re-quote holds with the bore; otherwise BYU's own wire EDM (PF Manufacturing Shop, CTB 108, or the MFGEN lab, CTB 101), then an outside shop's quote |
+| 18 | Extra thermocouples (MON6, C7) | defer | $289 | 1 | $289 | after first coupons |
+| 19 | Exhaust percent-O2 transmitter (G6) | defer | $569 | 2 | $285 | after first coupons |
+| 20 | Cylinder stand (G10b): S22's wall bracket and two wall rails | substitute | $440 | 2 | $220 | if EHS wants the two cylinders on a stand rather than in S22's wall brackets |
+| 21 | Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549) | defer | $359 | 2 | $180 | only if the XY2-100 controller misses its Jan 12 bench gate: the refurbished OptiPlex 7060 (Reebelo, $414.99, read Dec 17 06:14 UTC) or CAEDM's PC at $0 with local admin and paused updates |
 | 22 | Respirators and P100 filters (S13, S14): the lab's | already in the lab | $131 | 1 | $131 | if an LPBF operator isn't one of the two fit-tested on the lab's masks; with S13 |
-| | **all cuts** | | **$28,862** | | | |
+| | **all cuts** | | **$28,212** | | | |
 <!-- END cuts -->
 
 What each cut gives up:
@@ -155,15 +163,15 @@ What each cut gives up:
 10. **Bulk hookup wire (C6, H2b): PSC stock** ($893, risk 1): Nothing: 12 AWG MTW black. Nothing: 12 AWG MTW red. Nothing: 14 AWG MTW green/yellow. Nothing: 14 AWG MTW black. Nothing: 14 AWG MTW white. Nothing: 16 AWG MTW black from the PSC's spools. Nothing: 16 AWG MTW red. Nothing: 18 AWG MTW white/blue. Nothing: 18 AWG MTW blue. Nothing: 22 AWG hook-up wire in several colors.
 11. **Layer camera and its port windows (MON1, MK-19, MK-20)** ($1,570, risk 2): The camera and light port windows and seals (the port places stay clear). No layer camera: spreading is judged by eye through the door after each test layer, not logged. The T3 plate's 8 mm lens and its 30 mm post (MON1's 16 mm lens is the Ø40's).
 12. **Zaber X-LSM150B recoater (M1d): the used X-LSM150A on eBay** ($1,686, risk 3): A used Zaber X-LSM150A from eBay (issue 483's option H): no encoder (re-home on its Hall sensor every few layers), 26 mm/s top speed against the 40 mm/s the powder studies spread at, last unit, 30-day returns.
-13. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($1,010, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
-14. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
-15. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
-16. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
-17. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
-18. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
-19. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
-20. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
-21. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
+13. **Eyewash and first-aid kits (S28, S27)** ($461, risk 1): No self-contained eyewash at the bench (AlSi10Mg isn't a corrosive; the building's plumbed eyewash applies). The building's first-aid kits serve the room.
+14. **Trace analyzer sample pump (G8)** ($791, risk 2): If the box's 5-10 mbar can't push the sample, the analyzer reads late until the pump is bought (1-5 days).
+15. **O2 monitor bump-test kit (S23)** ($670, risk 2): The OX-6 runs on its factory calibration until the first test; borrow EHS's test gas if it has one.
+16. **Powder cabinet (S21): the atomizer's storage** ($665, risk 2): The 1 kg bottle stays sealed in the atomizer's powder storage in CB 154; the steel cans (B0500) are still bought for spent powder.
+17. **Outside wire EDM of the T3 bore (F1e): Xometry's block, bore included** ($595, risk 2): Xometry makes the whole T3 block (MK-24-S), bore and overflow slot included: BYU drills its four heater holes and the thermocouple hole (35 min) and doesn't mill it (7.3 h); the Dec 12 instant quote must hold when re-quoted with the bore's wire-EDM callouts. The 6 in. of 2 x 4 in. bar for MK-24, which Xometry machines from its own stock.
+18. **Extra thermocouples (MON6, C7)** ($289, risk 1): No extra box-air and plate-surface thermocouples (C3 still reads the bed's own). Extension cable and sockets for MON6.
+19. **Exhaust percent-O2 transmitter (G6)** ($569, risk 2): No percent-range O2 reading on the exhaust; the lid opens after a timed air purge, and the room O2 monitor (S4) still guards people.
+20. **Cylinder stand (G10b): S22's wall bracket and two wall rails** ($440, risk 2): The two cylinders stand in S22's two-cylinder wall brackets, and the gas panel plate and the Harris header's wall bracket go on two wall rails, not on Justrite's stand.
+21. **Windows PC for the RTC4 (C1): none now; the Pico 2 XY2-100 controller drives the head from the Pi (issue 549)** ($359, risk 2): No Windows PC on hand to run the RTC4 card; borrow one for the card's one-day check inside its 30-day return window.
 22. **Respirators and P100 filters (S13, S14): the lab's** ($131, risk 1): Nothing if the operators are fit-tested on the lab's full-face P3 respirators. Nothing: the spare P3 filter set.
 <!-- END gives-up -->
 
@@ -313,9 +321,9 @@ the respirators and filters ($131) and the powder cabinet ($665).
 | Raw stock for made parts | $865 | $812 | $0 |
 | Services | $800 | $0 | $0 |
 | Build consumables | $398 | $398 | $0 |
-| XY2-100 scan controller | $187 | $187 | $0 |
-| Added lines (substitutes) | $0 | $3,330 | $0 |
-| **total** | **$62,339** | **$33,477** | **$24,946** |
+| XY2-100 scan controller | $57 | $57 | $0 |
+| Added lines (substitutes) | $0 | $3,981 | $0 |
+| **total** | **$62,209** | **$33,998** | **$24,946** |
 <!-- END areas -->
 
 ## From PSC stock: the wire to pull

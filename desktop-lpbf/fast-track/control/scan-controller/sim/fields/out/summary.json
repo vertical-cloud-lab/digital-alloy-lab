@@ -1,0 +1,692 @@
+{
+ "what": "Interference and shielding for the FT-1 scan controller (issue 551): headline numbers. Labels: simulated = a solver's output (Biot-Savart sums, 2D FD and FEM solves, FDTD); model = a formula or lumped circuit; estimate; data sheet; published.",
+ "recommendation": {
+  "position": "P3: flat on the bench where the PC tower stood, connector side to the back",
+  "center_world_mm": [
+   547.0,
+   154.0,
+   -244.6
+  ],
+  "ranking": [
+   "P3",
+   "P1",
+   "P4",
+   "P2"
+  ],
+  "routing": [
+   "XY2-100: shielded twisted-pair DB-25 cable (6 pairs + overall braid), metal backshells clamping the braid 360 degrees at both ends; no pigtails (see capacitance2d.json for the transient numbers)",
+   "keep the XY2-100 and laser cables >= 100 mm from mains cords, the heater harness and the cabinet's mains/heater ducts over any run longer than 0.3 m; >= 50 mm from the Zaber 48 V cord; where they must cross, cross at 90 degrees",
+   "the XY2-100 cable may share the gantry run with the +-15 V head cable (the CAD keeps them 16-20 mm apart): the head's own galvo current gives the largest pickup on it and is still ~83 dB under the RS-422 threshold at P3 (simulated)",
+   "laser cable: AOUT/AGND and GATE+/GATE- each as a twisted pair inside an overall shield, the shield bonded at the box's EMC gland and at the laser's connector shell",
+   "24 V, USB and the PE strap from the cabinet to the box run together (same gland, tied every 150 mm) so the ground loop they form encloses almost no area",
+   "never route the XY2-100 or laser cable inside the cabinet's mains/heater ducts",
+   "at P3 the CAD's PC-era XY2-100 route passes 52 mm (axis to axis) from the cabinet's mains cord for ~0.1 m, 15 mm from the well-block heater cable (H2) and 56-100 mm from the stack-light cable for ~1 m (neighbors.json): move the first two stretches to >= 100 mm or cross at 90 degrees; with the braid bonded 360 degrees even a 2 kV EFT on that cord gives ~24 mV of common mode at the head (model)",
+   "K1's 24 V coil runs through the E-stop's contact in the station cable, 94 mm from the box at P3: an unsuppressed DC coil broken there is the fastest transient near the box; fit a TVS or varistor across K1 and K2's coils (not a plain diode, which slows their release) unless the contactors have one built in"
+  ],
+  "grounding": [
+   "the box (die-cast Al) is chassis: bond its M5 ground stud to the cabinet's PE stud with 4 mm2 green/yellow wire, <= 0.5 m at P3 (the enclosure CAD's stud)",
+   "the DB-25 shell and board locks go to the box wall (metal standoffs; flange screwed to the wall, paint-free contact); the XY2-100 braid bonds 360 degrees in the backshell at the box and at the head",
+   "GND_H to chassis through 1 MOhm || 4.7 nF beside the DB-25 (spec.md): keep it; it is what holds the HEAD domain's common mode during a fast transient",
+   "GND (LOGIC) meets chassis at one point, at the 24 V entry (0 ohm, spec.md); the 24 V return is also bonded to PE in the cabinet, so keep the 24 V pair and the PE strap together",
+   "GND_L has no chassis tie on the board; the laser cable's shield bonds at the box's EMC gland and at the laser; GND_L is referenced at the laser end"
+  ]
+ },
+ "board_nets_P3": {
+  "rs422_board": {
+   "label": "RS-422 pair on the board (driver to DB-25)",
+   "threshold_V": 0.2,
+   "threshold_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+   "loop_mm2_routed_board": 7.69,
+   "magnetic_simulated": {
+    "no_box_V": 3.86e-07,
+    "in_1590D_V": 1.65e-08,
+    "margin_no_box_dB": 114.3,
+    "margin_in_1590D_dB": 141.7,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 3.91e-06,
+    "margin_no_box_dB": 94.2,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.000151,
+    "in_1590D_V": 1.38e-05,
+    "margin_no_box_dB": 62.4,
+    "margin_in_1590D_dB": 83.2,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 3.1
+   },
+   "worst_margin_dB": {
+    "no_box": 62.4,
+    "in_1590D": 83.2
+   }
+  },
+  "analog_board": {
+   "label": "0-10 V output (op-amp to J3)",
+   "threshold_V": 0.1,
+   "threshold_basis": "0.1 V = 1 % of the 0-10 V command (the laser reads 1-10 V as 10-100 %, spec.md)",
+   "loop_mm2_routed_board": 46.16,
+   "magnetic_simulated": {
+    "no_box_V": 2.32e-06,
+    "in_1590D_V": 9.89e-08,
+    "margin_no_box_dB": 92.7,
+    "margin_in_1590D_dB": 120.1,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 2.35e-05,
+    "margin_no_box_dB": 72.6,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.0278,
+    "in_1590D_V": 0.00254,
+    "margin_no_box_dB": 11.1,
+    "margin_in_1590D_dB": 31.9,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 15.3
+   },
+   "worst_margin_dB": {
+    "no_box": 11.1,
+    "in_1590D": 31.9
+   }
+  },
+  "gate_board": {
+   "label": "Gate, laser side (6N137 out NGATE, UCC27517 out, GATE_OUT to J3)",
+   "threshold_V": 1.0,
+   "threshold_basis": "the UCC27517's input thresholds (1.0-2.4 V, data sheet) against the 6N137's 0.4 V low level; the laser's own gate input is 5-24 V CMOS (spec.md); 1.0 V used (estimate)",
+   "loop_mm2_routed_board": 17.32,
+   "magnetic_simulated": {
+    "no_box_V": 8.7e-07,
+    "in_1590D_V": 3.71e-08,
+    "margin_no_box_dB": 121.2,
+    "margin_in_1590D_dB": 148.6,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 8.81e-06,
+    "margin_no_box_dB": 101.1,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.00989,
+    "in_1590D_V": 0.000904,
+    "margin_no_box_dB": 40.1,
+    "margin_in_1590D_dB": 60.9,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 14.1
+   },
+   "worst_margin_dB": {
+    "no_box": 40.1,
+    "in_1590D": 60.9
+   }
+  },
+  "gate_logic": {
+   "label": "Gate, logic side (GATE_REQ, GATE_DRV, GATE_FINAL)",
+   "threshold_V": 0.4,
+   "threshold_basis": "LVC logic at 3.3 V: 0.8 V input-low limit less a 0.4 V output-low level (data sheet; estimate)",
+   "loop_mm2_routed_board": 34.56,
+   "magnetic_simulated": {
+    "no_box_V": 1.74e-06,
+    "in_1590D_V": 7.41e-08,
+    "margin_no_box_dB": 107.3,
+    "margin_in_1590D_dB": 134.6,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 1.76e-05,
+    "margin_no_box_dB": 87.1,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.00507,
+    "in_1590D_V": 0.000464,
+    "margin_no_box_dB": 37.9,
+    "margin_in_1590D_dB": 58.7,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 40.9
+   },
+   "worst_margin_dB": {
+    "no_box": 37.9,
+    "in_1590D": 58.7
+   }
+  },
+  "clock": {
+   "label": "XY2-100 clock, single-ended legs (XY_CLK Pico to U31, H_CLK U31 to U33)",
+   "threshold_V": 0.4,
+   "threshold_basis": "as the logic-side gate: 0.4 V (data sheet; estimate)",
+   "loop_mm2_routed_board": 42.74,
+   "magnetic_simulated": {
+    "no_box_V": 2.15e-06,
+    "in_1590D_V": 9.16e-08,
+    "margin_no_box_dB": 105.4,
+    "margin_in_1590D_dB": 132.8,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 2.17e-05,
+    "margin_no_box_dB": 85.3,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.000303,
+    "in_1590D_V": 2.77e-05,
+    "margin_no_box_dB": 62.4,
+    "margin_in_1590D_dB": 83.2,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 2.4
+   },
+   "worst_margin_dB": {
+    "no_box": 62.4,
+    "in_1590D": 83.2
+   }
+  },
+  "wd_rc": {
+   "label": "Watchdog RC timing nodes (74LVC1G123: U10 frame, U12 firmware)",
+   "threshold_V": 0.013,
+   "threshold_basis": "a 1 % shift of the trip time: ~13 mV on the RC ramp (tw 30 us and 5 ms, spec.md section 3; estimate)",
+   "loop_mm2_routed_board": 2.26,
+   "magnetic_simulated": {
+    "no_box_V": 1.14e-07,
+    "in_1590D_V": 4.84e-09,
+    "margin_no_box_dB": 101.2,
+    "margin_in_1590D_dB": 128.6,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 1.15e-06,
+    "margin_no_box_dB": 81.1,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 7.85e-05,
+    "in_1590D_V": 7.18e-06,
+    "margin_no_box_dB": 44.4,
+    "margin_in_1590D_dB": 65.2,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 6.3
+   },
+   "worst_margin_dB": {
+    "no_box": 44.4,
+    "in_1590D": 65.2
+   }
+  },
+  "heartbeat": {
+   "label": "Heartbeat line WD_HB (Pico to U12's B input)",
+   "threshold_V": 0.4,
+   "threshold_basis": "Schmitt-input hysteresis, ~0.4 V at 3.3 V (estimate)",
+   "loop_mm2_routed_board": 21.15,
+   "magnetic_simulated": {
+    "no_box_V": 1.06e-06,
+    "in_1590D_V": 4.53e-08,
+    "margin_no_box_dB": 111.5,
+    "margin_in_1590D_dB": 138.9,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 1.08e-05,
+    "margin_no_box_dB": 91.4,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.00734,
+    "in_1590D_V": 0.000671,
+    "margin_no_box_dB": 34.7,
+    "margin_in_1590D_dB": 55.5,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 59.2
+   },
+   "worst_margin_dB": {
+    "no_box": 34.7,
+    "in_1590D": 55.5
+   }
+  },
+  "permit_rc": {
+   "label": "Permit one-shot RC nodes (U51 host 250 ms, U52 dwell 100 ms)",
+   "threshold_V": 0.013,
+   "threshold_basis": "as the watchdog nodes: ~13 mV, a 1 % shift of the trip time (estimate)",
+   "loop_mm2_routed_board": 10.0,
+   "magnetic_simulated": {
+    "no_box_V": 5.02e-07,
+    "in_1590D_V": 2.14e-08,
+    "margin_no_box_dB": 88.3,
+    "margin_in_1590D_dB": 115.7,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 5.09e-06,
+    "margin_no_box_dB": 68.2,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 2.52e-07,
+    "in_1590D_V": 2.31e-08,
+    "margin_no_box_dB": 94.3,
+    "margin_in_1590D_dB": 115.0,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 20.4
+   },
+   "worst_margin_dB": {
+    "no_box": 88.3,
+    "in_1590D": 115.0
+   }
+  },
+  "dwell_filter": {
+   "label": "Dwell-fault filter node FAULT_F (R62 1 k, C63 1 nF)",
+   "threshold_V": 1.0,
+   "threshold_basis": "the 74LVC1G14's lowest positive-going threshold, ~1 V at 3.3 V (data sheet; estimate); a false fault only clears the permit latch (fail-safe)",
+   "loop_mm2_routed_board": 3.53,
+   "magnetic_simulated": {
+    "no_box_V": 1.77e-07,
+    "in_1590D_V": 7.56e-09,
+    "margin_no_box_dB": 135.0,
+    "margin_in_1590D_dB": 162.4,
+    "worst_source": "heater_harness (SSR edges (~100 us))"
+   },
+   "magnetic_worst_position": {
+    "position": "P1",
+    "no_box_V": 1.8e-06,
+    "margin_no_box_dB": 114.9,
+    "worst_source": "hdr150_m (switching)"
+   },
+   "electric_model": {
+    "no_box_V": 0.000122,
+    "in_1590D_V": 1.12e-05,
+    "margin_no_box_dB": 78.3,
+    "margin_in_1590D_dB": 99.0,
+    "worst_source": "mains_cab",
+    "exposed_copper_mm2": 9.9
+   },
+   "worst_margin_dB": {
+    "no_box": 78.3,
+    "in_1590D": 99.0
+   }
+  }
+ },
+ "db25_xy2_cable_P3": {
+  "length_m_model": 2.42,
+  "differential": {
+   "threshold_V": 0.2,
+   "threshold_basis": "RS-422 receiver threshold +-200 mV (TIA/EIA-422)",
+   "magnetic_simulated": {
+    "unshielded_V": 2.05e-05,
+    "braid_360_V": 1.03e-05,
+    "margin_unshielded_dB": 79.8,
+    "margin_braid_360_dB": 85.7,
+    "worst_source": "pm15 (galvo current steps (~100 us))"
+   },
+   "electric_model": {
+    "unshielded_V": 0.000915,
+    "unshielded_local_bound_V": 2.74,
+    "braid_360_V": 0.000486,
+    "margin_unshielded_dB": 46.8,
+    "margin_unshielded_local_bound_dB": -22.7,
+    "margin_braid_360_dB": 52.3,
+    "worst_source": "mains_cab"
+   }
+  },
+  "common_mode": {
+   "threshold_V": 7.0,
+   "threshold_basis": "common-mode range -7..+12 V (TIA/EIA-422, SP3485 class)",
+   "magnetic_simulated": {
+    "unshielded_V": 0.00512,
+    "braid_360_V": 0.00258,
+    "margin_unshielded_dB": 62.7,
+    "margin_braid_360_dB": 68.7,
+    "worst_source": "pm15 (galvo current steps (~100 us))"
+   },
+   "electric_model": {
+    "unshielded_held_by_4n7_V": 0.0457,
+    "unshielded_local_bound_V": 137.0,
+    "braid_pigtail_50mm_V": 0.491,
+    "braid_360_V": 0.0243,
+    "margin_unshielded_held_dB": 43.7,
+    "margin_unshielded_local_bound_dB": -25.8,
+    "margin_braid_pigtail_dB": 23.1,
+    "margin_braid_360_dB": 49.2,
+    "worst_source": "mains_cab",
+    "note": "the cabinet mains cord's 2 kV / 5 ns EFT test level (estimate) along the CAD's route, 45 mm away at the closest; the unshielded case lies between the two bounds"
+   }
+  }
+ },
+ "laser_cable_P3": {
+  "length_m_model": 1.35,
+  "analog_pair": {
+   "threshold_V": 0.1,
+   "threshold_basis": "0.1 V = 1 % of the 0-10 V command",
+   "magnetic_simulated": {
+    "unshielded_V": 2.85e-05,
+    "shield_360_V": 6.13e-06,
+    "margin_unshielded_dB": 70.9,
+    "margin_shield_360_dB": 84.3,
+    "worst_source": "laser_psu (switching)"
+   }
+  },
+  "note": "the laser's inputs respond in 20 us (gate) and 100 us (analog) (spec.md); nanosecond spikes on this cable don't reach them",
+  "electric_model_worst": {
+   "source": "interlock",
+   "Vcm_unshielded_local_bound_V": 6.1,
+   "Vcm_shield_360_V": 5.99e-05,
+   "Vdm_seen_by_the_gate_input_V": 2.72e-06
+  }
+ },
+ "field_at_box_uT_simulated": {
+  "P1": {
+   "mains_60_180Hz": 31.101,
+   "edges_1_20kHz": 7.851,
+   "switching_20kHz_up": 0.8715
+  },
+  "P2": {
+   "mains_60_180Hz": 7.686,
+   "edges_1_20kHz": 24.04,
+   "switching_20kHz_up": 0.2556
+  },
+  "P3": {
+   "mains_60_180Hz": 0.239,
+   "edges_1_20kHz": 1.832,
+   "switching_20kHz_up": 0.0348
+  },
+  "P4": {
+   "mains_60_180Hz": 0.152,
+   "edges_1_20kHz": 0.338,
+   "switching_20kHz_up": 0.0088
+  }
+ },
+ "enclosure_shielding_dB_model": {
+  "metal_al": {
+   "label": "1a. Hammond 1590D die-cast Al + Al hood, EMC glands, conductive lid gasket (option)",
+   "60 Hz": {
+    "H": 0.2,
+    "E": 148.3,
+    "plane": 132.8
+   },
+   "2 MHz": {
+    "H": 34.4,
+    "E": 57.9,
+    "plane": 57.9
+   },
+   "100 MHz": {
+    "H": 23.9,
+    "E": 23.9,
+    "plane": 23.9
+   }
+  },
+  "metal_al_nogasket": {
+   "label": "1a'. Hammond 1590D + hood as built, lid on its 6 screws",
+   "60 Hz": {
+    "H": 0.2,
+    "E": 142.1,
+    "plane": 131.4
+   },
+   "2 MHz": {
+    "H": 33.8,
+    "E": 51.7,
+    "plane": 51.7
+   },
+   "100 MHz": {
+    "H": 17.7,
+    "E": 17.7,
+    "plane": 17.7
+   }
+  },
+  "metal_steel": {
+   "label": "1b. Steel DIN-rail enclosure, 1 mm, grounded",
+   "60 Hz": {
+    "H": 8.9,
+    "E": 148.3,
+    "plane": 120.7
+   },
+   "2 MHz": {
+    "H": 34.4,
+    "E": 57.9,
+    "plane": 57.9
+   },
+   "100 MHz": {
+    "H": 23.9,
+    "E": 23.9,
+    "plane": 23.9
+   }
+  },
+  "plastic_can": {
+   "label": "2. Plastic DIN housing + tin-plated steel can over the board",
+   "60 Hz": {
+    "H": 4.9,
+    "E": 142.2,
+    "plane": 108.8
+   },
+   "2 MHz": {
+    "H": 50.0,
+    "E": 51.7,
+    "plane": 51.7
+   },
+   "100 MHz": {
+    "H": 17.7,
+    "E": 17.7,
+    "plane": 17.7
+   }
+  },
+  "print_protopasta": {
+   "label": "3a. Conductive PLA print (Proto-pasta), 3 mm",
+   "60 Hz": {
+    "H": 0.0,
+    "E": 136.8,
+    "plane": 9.2
+   },
+   "2 MHz": {
+    "H": 0.0,
+    "E": 46.3,
+    "plane": 9.1
+   },
+   "100 MHz": {
+    "H": 0.0,
+    "E": 12.7,
+    "plane": 6.4
+   }
+  },
+  "print_graphene": {
+   "label": "3b. Graphene PLA print, 3 mm",
+   "60 Hz": {
+    "H": 0.0,
+    "E": 142.0,
+    "plane": 39.6
+   },
+   "2 MHz": {
+    "H": 0.0,
+    "E": 51.5,
+    "plane": 37.6
+   },
+   "100 MHz": {
+    "H": 12.6,
+    "E": 17.5,
+    "plane": 17.0
+   }
+  },
+  "print_electrifi": {
+   "label": "3c. Electrifi print, 3 mm",
+   "60 Hz": {
+    "H": 0.0,
+    "E": 142.1,
+    "plane": 79.5
+   },
+   "2 MHz": {
+    "H": 22.9,
+    "E": 51.7,
+    "plane": 51.3
+   },
+   "100 MHz": {
+    "H": 17.7,
+    "E": 17.7,
+    "plane": 17.7
+   }
+  },
+  "print_esd_petg": {
+   "label": "3d. ESD-safe PETG print, 3 mm",
+   "60 Hz": {
+    "H": 0.0,
+    "E": 24.1,
+    "plane": 0.0
+   },
+   "2 MHz": {
+    "H": 0.0,
+    "E": 0.0,
+    "plane": 0.0
+   },
+   "100 MHz": {
+    "H": 0.0,
+    "E": 0.0,
+    "plane": 0.0
+   }
+  }
+ },
+ "enclosure_note": "metal_al_nogasket is the box as built (Hammond 1590D, Al hood, EMC glands, lid on its 6 screws); metal_al adds the optional conductive lid gasket. H: magnetic near field; E: electric near field at 0.1 m; plane: plane wave. Openings included (worst case, amplitude sum).",
+ "conductive_filament": {
+  "pla_protopasta": {
+   "label": "Conductive PLA (Proto-pasta), 3 mm print",
+   "resistivity_ohm_cm_published": 30.0,
+   "basis": "Proto-pasta: 15 ohm cm molded, 30 ohm cm printed along layers, 115 ohm cm across layers (vendor data, MatterHackers/Adafruit listings); 30 ohm cm used",
+   "sheet_resistance_ohm_sq": 100.0,
+   "wall_alone_model": {
+    "plane_wave_100MHz_dB": 9.2,
+    "magnetic_100kHz_dB": 0.0,
+    "magnetic_60Hz_dB": 0.0
+   },
+   "printed_box_with_openings_model": {
+    "label": "3a. Conductive PLA print (Proto-pasta), 3 mm",
+    "60 Hz": {
+     "H": 0.0,
+     "E": 136.8,
+     "plane": 9.2
+    },
+    "2 MHz": {
+     "H": 0.0,
+     "E": 46.3,
+     "plane": 9.1
+    },
+    "100 MHz": {
+     "H": 0.0,
+     "E": 12.7,
+     "plane": 6.4
+    }
+   }
+  },
+  "pla_graphene": {
+   "label": "Graphene PLA (Black Magic 3D), 3 mm print",
+   "resistivity_ohm_cm_published": 0.6,
+   "basis": "0.6 ohm cm (company figure in press coverage; launch sheet 1 ohm cm); printed parts are usually worse than the filament (published studies)",
+   "sheet_resistance_ohm_sq": 2.0,
+   "wall_alone_model": {
+    "plane_wave_100MHz_dB": 39.6,
+    "magnetic_100kHz_dB": 0.0,
+    "magnetic_60Hz_dB": 0.0
+   },
+   "printed_box_with_openings_model": {
+    "label": "3b. Graphene PLA print, 3 mm",
+    "60 Hz": {
+     "H": 0.0,
+     "E": 142.0,
+     "plane": 39.6
+    },
+    "2 MHz": {
+     "H": 0.0,
+     "E": 51.5,
+     "plane": 37.6
+    },
+    "100 MHz": {
+     "H": 12.6,
+     "E": 17.5,
+     "plane": 17.0
+    }
+   }
+  },
+  "electrifi": {
+   "label": "Electrifi (copper-polyester), 3 mm print",
+   "resistivity_ohm_cm_published": 0.006,
+   "basis": "0.006 ohm cm (retailer spec sheet); 0.001-0.1 ohm cm (Multi3D's own copy via Filament2Print), depending on print settings",
+   "sheet_resistance_ohm_sq": 0.02,
+   "wall_alone_model": {
+    "plane_wave_100MHz_dB": 119.6,
+    "magnetic_100kHz_dB": 2.8,
+    "magnetic_60Hz_dB": 0.0
+   },
+   "printed_box_with_openings_model": {
+    "label": "3c. Electrifi print, 3 mm",
+    "60 Hz": {
+     "H": 0.0,
+     "E": 142.1,
+     "plane": 79.5
+    },
+    "2 MHz": {
+     "H": 22.9,
+     "E": 51.7,
+     "plane": 51.3
+    },
+    "100 MHz": {
+     "H": 17.7,
+     "E": 17.7,
+     "plane": 17.7
+    }
+   }
+  },
+  "petg_esd": {
+   "label": "ESD-safe PETG (3DXSTAT), 3 mm print",
+   "resistivity_ohm_cm_published": 30000000.0,
+   "basis": "3DXTech: 1e7-1e9 ohm surface resistance (vendor); 1e8 used. Static-dissipative, not a shield",
+   "sheet_resistance_ohm_sq": 100000000.0,
+   "wall_alone_model": {
+    "plane_wave_100MHz_dB": 0.0,
+    "magnetic_100kHz_dB": -0.0,
+    "magnetic_60Hz_dB": 0.0
+   },
+   "printed_box_with_openings_model": {
+    "label": "3d. ESD-safe PETG print, 3 mm",
+    "60 Hz": {
+     "H": 0.0,
+     "E": 24.1,
+     "plane": 0.0
+    },
+    "2 MHz": {
+     "H": 0.0,
+     "E": 0.0,
+     "plane": 0.0
+    },
+    "100 MHz": {
+     "H": 0.0,
+     "E": 0.0,
+     "plane": 0.0
+    }
+   }
+  },
+  "al_diecast": {
+   "label": "Die-cast aluminum (Hammond 1590), 2.0 mm",
+   "resistivity_ohm_cm_published": 7.14e-06,
+   "basis": "t: Hammond 1590 data sheet, wall ~0.08 in. (2 mm), 2.25-2.5 mm on some drawings (data sheet); sigma: 21-27 % IACS for A380/ADC12-type die-casting alloys (published range; Hammond names no grade), 25 % used (estimate)",
+   "sheet_resistance_ohm_sq": 3.57e-05,
+   "wall_alone_model": {
+    "plane_wave_100MHz_dB": 300.0,
+    "magnetic_100kHz_dB": 72.6,
+    "magnetic_60Hz_dB": 0.41
+   }
+  }
+ },
+ "solver_checks": {
+  "getdp_2d_magnetodynamic": {
+   "ring_vs_kaden_cylinder": "9 cases (Al, steel, Electrifi; 60 Hz-2 MHz): FEM within 0.37 dB of the formula (simulated)",
+   "box_section_vs_equal_area_cylinder": "1590D long section, Al: -1.9 to +9.9 dB vs the formula, depending on the field's direction (simulated): the equal-area model overstates the box by up to ~2 dB for a field along its length and understates it by up to ~10 dB for a field across it",
+   "file": "out/getdp_check.json"
+  },
+  "meep_1d_fdtd_plane_wave": {
+   "pla_protopasta": "FDTD within 0.19 dB of the sheet formula, 100 MHz-1 GHz (simulated)",
+   "pla_graphene": "FDTD within 0.71 dB of the sheet formula, 100 MHz-1 GHz (simulated)",
+   "file": "out/meep_check.json"
+  }
+ }
+}

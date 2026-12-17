@@ -9,12 +9,12 @@ budget. The plan and its reasons are in [`../budget-35k/README.md`](../budget-35
 order rows ([`../bom-full/order-rows.csv`](../bom-full/order-rows.csv)), so they include packs and spares and can differ
 a little from the single prices in the sections below. Prose rounds to the nearest $500.
 
-- **New order-now total: about $15,000** (the Dec 16 list said about $21,500).
+- **New order-now total: about $15,500** (the Dec 16 list said about $21,500).
   Order soon: about $12,500 (was about $17,500). Wait: about
   $2,500 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
-  (sections 5 and 5b), build consumables, and the XY2-100 controller's parts and bench tools (issue 549).
-- **All of it: $33,477 of hardware, $34,434 with known shipping and the tax on card and
+  (sections 5 and 5b), build consumables, the scan controller boards and their box (issue 551), and the XY2-100 bench kit (issue 549).
+- **All of it: $33,998 of hardware, $34,955 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $24,946, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
