@@ -35,6 +35,9 @@ The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected
   [`video/`](video/); its link goes here when it is up.
 - **Budget:** the board ($555) and the enclosure ($98) are on `budget-35k`'s now list. The Windows PC moves to later,
   as in issue 549's plan. Now is **$34,953 against the $35,000 cap, $47 of headroom** (`budget.py --check` passes).
+  Issue 552's piston and hopper board (PR 554) is priced against the same headroom without this board ($148-217 net,
+  its estimate), so with both merged, now would be about $35,100-35,170. Ordering 2 assembled scan controller
+  boards instead of 5 saves about $140 (estimate) and brings the pair to about $34,960-35,030. Sterling decides.
 
 Nothing here has been built or measured. Every number is labeled: **simulated** (a solver's output), **model** (a
 formula or lumped circuit), **measured** (read off the routed board), **estimate**, **data sheet**, **published**,
