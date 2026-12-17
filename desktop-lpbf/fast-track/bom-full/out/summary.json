@@ -3,77 +3,77 @@
  "lines": 743,
  "totals": {
   "FT-0": {
-   "shop": 55691.75,
-   "outside": 52109.65,
+   "shop": 55711.75,
+   "outside": 52129.65,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1": {
-   "shop": 72040.25,
-   "outside": 65427.17,
+   "shop": 72060.25,
+   "outside": 65447.17,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   },
   "FT-1V": {
-   "shop": 78726.09,
-   "outside": 73095.31,
+   "shop": 78746.09,
+   "outside": 73115.31,
    "unpriced_rows": 0,
    "unpriced_rows_outside": 0
   }
  },
  "parts_csv": {
   "FT-0": {
-   "low": 34814.4,
-   "high": 57538.31
+   "low": 37334.4,
+   "high": 60558.31
   },
   "FT-1": {
-   "low": 48304.52,
-   "high": 77851.28
+   "low": 50824.52,
+   "high": 80871.28
   },
   "FT-1V": {
-   "low": 54630.15,
-   "high": 82068.52
+   "low": 57150.15,
+   "high": 85088.52
   }
  },
  "spare_rule": "small hardware (screws, nuts, washers, T-nuts, inserts, pins, standoffs, rivets, seals, terminals, ferrules, ties, anchors): 10 % of the quantity, at least 2; nothing on anything else",
  "FT-0": {
   "unique_parts": 384,
-  "pieces": 1788,
-  "pieces_with_spares": 2039,
+  "pieces": 1789,
+  "pieces_with_spares": 2040,
   "length_rows": 53,
   "services": 5,
   "outside": {
    "unique_parts": 389,
-   "pieces": 1807,
-   "pieces_with_spares": 2058,
+   "pieces": 1808,
+   "pieces_with_spares": 2059,
    "length_rows": 39,
    "services": 4
   }
  },
  "FT-1": {
   "unique_parts": 446,
-  "pieces": 1943,
-  "pieces_with_spares": 2236,
+  "pieces": 1944,
+  "pieces_with_spares": 2237,
   "length_rows": 61,
   "services": 7,
   "outside": {
    "unique_parts": 469,
-   "pieces": 1984,
-   "pieces_with_spares": 2277,
+   "pieces": 1985,
+   "pieces_with_spares": 2278,
    "length_rows": 43,
    "services": 4
   }
  },
  "FT-1V": {
   "unique_parts": 436,
-  "pieces": 1930,
-  "pieces_with_spares": 2219,
+  "pieces": 1931,
+  "pieces_with_spares": 2220,
   "length_rows": 60,
   "services": 5,
   "outside": {
    "unique_parts": 447,
-   "pieces": 1959,
-   "pieces_with_spares": 2248,
+   "pieces": 1960,
+   "pieces_with_spares": 2249,
    "length_rows": 43,
    "services": 4
   }

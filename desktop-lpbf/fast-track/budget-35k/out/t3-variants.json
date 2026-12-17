@@ -4,8 +4,8 @@
     "with_options": [
       "xometry_block"
     ],
-    "now_total": 34746.27,
-    "headroom": 253.73
+    "now_total": 34766.27,
+    "headroom": 233.73
   },
   "options": {
     "xometry_block": {
@@ -14,8 +14,8 @@
       "variants": "ab",
       "risk": 2,
       "totals": {
-        "a": 33785.93,
-        "b": 34746.27
+        "a": 33805.93,
+        "b": 34766.27
       }
     },
     "byu_edm": {
@@ -24,8 +24,8 @@
       "variants": "ab",
       "risk": 2,
       "totals": {
-        "a": 33581.2,
-        "b": 34541.54
+        "a": 33601.2,
+        "b": 34561.54
       }
     },
     "t3_early": {
@@ -34,7 +34,7 @@
       "variants": "a",
       "risk": 3,
       "totals": {
-        "a": 34075.32
+        "a": 34095.32
       }
     },
     "bench": {
@@ -43,9 +43,9 @@
       "variants": "abc",
       "risk": 3,
       "totals": {
-        "a": 33612.2,
-        "b": 34572.54,
-        "c": 32521.57
+        "a": 33632.2,
+        "b": 34592.54,
+        "c": 32541.57
       }
     },
     "xy2": {
@@ -54,9 +54,9 @@
       "variants": "abc",
       "risk": 3,
       "totals": {
-        "a": 33731.2,
-        "b": 34691.54,
-        "c": 32640.57
+        "a": 33751.2,
+        "b": 34711.54,
+        "c": 32660.57
       }
     },
     "cabinet": {
@@ -65,9 +65,9 @@
       "variants": "abc",
       "risk": 2,
       "totals": {
-        "a": 34209.2,
-        "b": 35169.54,
-        "c": 33118.57
+        "a": 34229.2,
+        "b": 35189.54,
+        "c": 33138.57
       }
     },
     "tax": {
@@ -76,15 +76,15 @@
       "variants": "abc",
       "risk": 2,
       "totals": {
-        "a": 33810.43,
-        "b": 34770.77,
-        "c": 32719.8
+        "a": 33830.43,
+        "b": 34790.77,
+        "c": 32739.8
       }
     }
   },
   "merged_plan": {
-    "now_total": 32160.77,
-    "headroom": 2839.23,
+    "now_total": 32180.77,
+    "headroom": 2819.23,
     "later_hardware": 27283.3
   },
   "g3b_shared": [
@@ -255,13 +255,13 @@
   ],
   "variants": {
     "a": {
-      "now_hardware": 33400.27,
+      "now_hardware": 33420.27,
       "shipping": 410.16,
       "tax": 570.77,
-      "now_total": 34381.2,
-      "headroom": 618.8,
+      "now_total": 34401.2,
+      "headroom": 598.8,
       "later_hardware": 24536.04,
-      "full_machine": 57936.31,
+      "full_machine": 57956.31,
       "lines": [
         {
           "variants": "abc",
@@ -362,13 +362,13 @@
       ]
     },
     "b": {
-      "now_hardware": 34360.61,
+      "now_hardware": 34380.61,
       "shipping": 410.16,
       "tax": 570.77,
-      "now_total": 35341.54,
-      "headroom": -341.54,
+      "now_total": 35361.54,
+      "headroom": -361.54,
       "later_hardware": 24531.24,
-      "full_machine": 58891.85,
+      "full_machine": 58911.85,
       "lines": [
         {
           "variants": "abc",
@@ -469,13 +469,13 @@
       ]
     },
     "c": {
-      "now_hardware": 32309.64,
+      "now_hardware": 32329.64,
       "shipping": 410.16,
       "tax": 570.77,
-      "now_total": 33290.57,
-      "headroom": 1709.43,
+      "now_total": 33310.57,
+      "headroom": 1689.43,
       "later_hardware": 26953.5,
-      "full_machine": 59263.14,
+      "full_machine": 59283.14,
       "lines": [
         {
           "variants": "abc",

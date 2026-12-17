@@ -630,7 +630,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 
 ## Lab safety equipment
 
-32 lines, $12,354 in FT-1.
+32 lines, $12,374 in FT-1.
 
 | parts.csv | category | item | vendor | part number | FT-1 | FT-0 | FT-1V | value FT-1 | count | BOM row |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -653,7 +653,7 @@ Each line as its area wrote it, before identical parts are merged across sub-ass
 | S14 | ppe | P100 particulate filters, 3M 2091, pack of 2 | Uline | S-17120 | 3 each | 3 | 3 | $45.00 | estimate | B0514 |
 | S19 | safety | Class D extinguishing agent, Ansul Met-L-X, 50 lb pail | Safety Emporium | 09450 | 1 each | 1 | 1 | $484 | estimate | B0519 |
 | S3 | safety | Class D fire extinguisher, 30 lb sodium chloride | McMaster-Carr | 6435T23 | 1 each | 1 | 1 | $920 | estimate | B0518 |
-| S26 | safety | Electrical plug cover lockout, small: the laser's and the machine's 120 V plugs | Uline | H-3435 | 2 each | 2 | 2 | $40.00 | estimate | B0522 |
+| S26 | safety | Electrical plug cover lockout, small: the cabinet's, the stages' supply's and the chiller's 120 V plugs | Uline | H-3435 | 3 each | 3 | 3 | $60.00 | estimate | B0522 |
 | S27 | safety | First aid kit, ANSI Z308.1 Class B, metal case (50 person) | Uline | H-6470 | 1 each | 1 | 1 | $155 | estimate | B0524 |
 | S22 | safety | Gas cylinder wall bracket, 2-cylinder capacity, with straps | Uline | H-10677 | 2 each | 2 | 2 | $134 | estimate | B0520 |
 | S17 | safety | Justrite 08496 coiled antistatic grounding wire, 10 ft, hand clamp and 1/4 in. terminal | Global Industrial | 08496 | 2 each | 2 | 2 | $115 | estimate | B0517 |

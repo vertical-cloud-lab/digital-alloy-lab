@@ -4,7 +4,7 @@
 
 | section | rows | cost |
 |---|---:|---:|
-| A bought parts | 404 | $57,257 |
+| A bought parts | 404 | $57,277 |
 | B made pieces bought outside | 41 | $2,990 |
 | C stock for pieces made here | 30 | $1,007 |
 | D shop time and services | 2 | $10,261 |
@@ -14,7 +14,7 @@ By the order list's groups (`../shop/out/order-now.md`; a BOM row takes the grou
 | group | rows | cost |
 |---|---:|---:|
 | now | 116 | $25,519 |
-| soon | 252 | $18,773 |
+| soon | 252 | $18,793 |
 | wait | 100 | $17,341 |
 | not on the order list | 8 | $421.75 |
 | shop time (not an order) | 1 | $9,461 |
@@ -115,7 +115,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | S23 | O2 monitor bump-test kit: 17.0 % O2 cylinder, regulator and test hood (for S4) | soon | ME Orders | $670.00 | 1 | $670.00 |
 | S24 | Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SUR… | soon | ME Orders | $56.03 | 2 | $56.03 |
 | S25 | Laser warning labels for the machine: Class 4 DANGER label and 'when open' labe… | soon | ME Orders | $40.00 | 1 | $40.00 |
-| S26 | Lockout/tagout: electrical kit (3 keyed-alike padlocks, hasps, 12 tags, breaker… | soon | ME Orders | $215.00 | 2 | $255.00 |
+| S26 | Lockout/tagout: electrical kit (3 keyed-alike padlocks, hasps, 12 tags, breaker… | soon | ME Orders | $215.00 | 2 | $275.00 |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, o… | soon | ME Orders | $221.68 | 8 | $239.68 |
 | S6 | Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tub… | soon | ME Orders | $32.44 | 2 | $32.86 |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | ME Orders | $980.00 | 1 | $1,010 |
@@ -442,7 +442,7 @@ Each of the order list's 100 rows, with the BOM rows that now fill it. The order
 | soon | ME Orders | 2026-12-17 | Uline | [H-10677](https://www.uline.com/Product/Detail/H-10677/Gas-Cylinder-Storage/Gas-Cylinder-Wall-Bracket-2-Cylinder-Capacity) | Gas cylinder wall bracket, 2-cylinder capacity, with straps | 2 each | 2 | $134.00 | B0520 |
 | soon | ME Orders | 2026-12-17 | Uline | [H-2569M](https://www.uline.com/Product/Detail/H-2569M) | Flammable storage cabinet, countertop, manual door, 4 gal, double-wall steel, 17 x 17 x 2… | 1 each | 1 | $665.00 | B0501 |
 | soon | ME Orders | 2026-12-17 | Uline | [H-3402](https://www.uline.com/Product/Detail/H-3402/Lockout-Tagout/Lockout-Tagout-Kit-Electrical) | Lockout/tagout kit, electrical: 3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts | 1 each | 1 | $215.00 | B0521 |
-| soon | ME Orders | 2026-12-17 | Uline | [H-3435](https://www.uline.com/Product/Detail/H-3435) | Electrical plug cover lockout, small: the laser's and the machine's 120 V plugs | 2 each | 2 | $40.00 | B0522 |
+| soon | ME Orders | 2026-12-17 | Uline | [H-3435](https://www.uline.com/Product/Detail/H-3435) | Electrical plug cover lockout, small: the cabinet's, the stages' supply's and the chiller… | 3 each | 3 | $60.00 | B0522 |
 | soon | ME Orders | 2026-12-17 | Uline | [H-9542](https://www.uline.com/Product/Detail/H-9542/Reusable-Respirators/3M-6502QL-Half-Face-Respirator-Medium) | Half-facepiece respirator, 3M 6502QL, medium (size at the fit test) | 2 each | 2 | $86.00 | B0512 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-13387L](https://www.uline.com/Product/Detail/S-13387L/Heat-Resistant-Gloves/Showa-8814-Charguard-Gloves-Large) | Heat-resistant gloves, Showa 8814 Charguard, to 500 F, large (pair) | 2 pair | 2 | $36.00 | B0513 |
 | soon | ME Orders | 2026-12-17 | Uline | [S-17120](https://www.uline.com/Product/Detail/S-17120/Reusable-Respirators/3M-2091-Particulate-Filter-P100) | P100 particulate filters, 3M 2091, pack of 2 | 3 each | 3 | $45.00 | B0514 |

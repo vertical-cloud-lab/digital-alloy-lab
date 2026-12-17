@@ -14,7 +14,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
   $3,000 (was about $16,000).
 - **Also bought now, outside these rows:** about $3,500 of made pieces bought outside
   (sections 5 and 5b) and build consumables.
-- **All of it: $33,765 of hardware, $34,746 with known shipping and the tax on card and
+- **All of it: $33,785 of hardware, $34,766 with known shipping and the tax on card and
   eBay buys, against $35,000.** The rest of FT-1's hardware, $24,531, waits for a later budget.
 - **Thursday morning changes** (section 0):
   - **Don't send the Zaber requisition.** The recoater is the used X-LSM150A on eBay (257294464067, $999 + $199
@@ -60,10 +60,10 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | group | rows | before (order rows) | under the cap, bought now |
 |---|---:|---:|---:|
 | now | 23 | $22,766 | $14,987 |
-| soon | 59 | $18,925 | $12,564 |
+| soon | 59 | $18,945 | $12,584 |
 | wait | 17 | $17,225 | $2,928 |
 | dropped | 1 | $0 | $0 |
-| **total** | **100** | **$58,916** | **$30,479** |
+| **total** | **100** | **$58,936** | **$30,499** |
 
 | id | item | Dec 16 group | under the cap | now | later | when |
 |---|---|---|---|---:|---:|---|
@@ -146,7 +146,7 @@ a little from the single prices in the sections below. Prose rounds to the neare
 | S23 | O2 monitor bump-test kit | soon | later | $0 | $670 | before the room O2 monitor's first scheduled bump test (within the first month) |
 | S24 | Heat | soon | buy now | $56 | $0 |  |
 | S25 | Laser warning labels for the machine | soon | buy now | $40 | $0 |  |
-| S26 | Lockout/tagout | soon | buy now | $255 | $0 |  |
+| S26 | Lockout/tagout | soon | buy now | $275 | $0 |  |
 | S5 | Direct-opening tongue switches, 2NC/1NO, with operation keys | soon | buy now | $242 | $0 |  |
 | S6 | Bimetal NC temperature switches, ~75 C (4) | soon | buy now | $33 | $0 |  |
 | C1 | PC with a free PCIe slot (Windows) for the RTC4 | wait | substitute now: Refurbished tower PC with two full-height PCIe x; this row dropped | $415 | $0 | never (the refurbished tower stays) |

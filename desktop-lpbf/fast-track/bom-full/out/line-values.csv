@@ -494,7 +494,7 @@ monitoring-safety.csv,86,B0513,S24,fixed,,ppe,"Heat-resistant gloves, Showa 8814
 monitoring-safety.csv,87,B0506,S24,fixed,,label,"WARNING HOT SURFACE labels, pack of 5 (SafetySign.com J6100-DF)",Lab safety equipment,1.0,20.03,20.03,1.0,20.03,20.03,1.0,20.03,20.03
 monitoring-safety.csv,88,B0504,S25,fixed,,label,Laser warning labels for the machine: Class 4 DANGER and 'when open' labels (ANSI Z535.4),Lab safety equipment,1.0,40.0,40.0,1.0,40.0,40.0,1.0,40.0,40.0
 monitoring-safety.csv,89,B0521,S26,fixed,,safety,"Lockout/tagout kit, electrical: 3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts",Lab safety equipment,1.0,215.0,215.0,1.0,215.0,215.0,1.0,215.0,215.0
-monitoring-safety.csv,90,B0522,S26,fixed,,safety,"Electrical plug cover lockout, small: the laser's and the machine's 120 V plugs",Lab safety equipment,2.0,40.0,40.0,2.0,40.0,40.0,2.0,40.0,40.0
+monitoring-safety.csv,90,B0522,S26,fixed,,safety,"Electrical plug cover lockout, small: the cabinet's, the stages' supply's and the chiller's 120 V plugs",Lab safety equipment,3.0,60.0,60.0,3.0,60.0,60.0,3.0,60.0,60.0
 monitoring-safety.csv,91,B0524,S27,fixed,,safety,"First aid kit, ANSI Z308.1 Class B, metal case (50 person)",Lab safety equipment,1.0,155.0,155.0,1.0,155.0,155.0,1.0,155.0,155.0
 monitoring-safety.csv,92,B0523,S27,fixed,,safety,"Uline burn kit, single use",Lab safety equipment,1.0,56.0,56.0,1.0,56.0,56.0,1.0,56.0,56.0
 monitoring-safety.csv,93,B0525,S28,fixed,,safety,"Self-contained gravity eyewash station, 15 min, ANSI Z358.1 (Uline Slim Flow)",Lab safety equipment,1.0,250.0,250.0,1.0,250.0,250.0,1.0,250.0,250.0
