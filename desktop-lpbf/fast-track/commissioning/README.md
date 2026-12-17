@@ -16,7 +16,8 @@ Where the pass marks live:
   [`../control/tests/test_commission_marks.py`](../control/tests/test_commission_marks.py).
 - **The fast-track README:** its commissioning list (§3.11) points here.
 - **BOM:** [`bom-rows.csv`](bom-rows.csv) holds the balance and its density kit as rows in PR 473's `bom-full/lines/`
-  format, for PR 473 to take in. It hadn't merged when this was written.
+  format, for PR 473 to take in. It hadn't merged when this was written. [`parts-row.csv`](parts-row.csv) is the same
+  pair as one proposed parts.csv row (P2), not yet added (check 16 says why).
 
 ## Summary
 
@@ -705,13 +706,18 @@ for two layers on the Ø40 (model: `layer_mass_g`, 0.050 g a layer). The 20-cycl
   draft shield, and a density kit (a bridge and basket over the pan). The overflow cup (MK-16, 6061, estimated
   15–20 g) fits on the pan with room to spare. Weigh the powder on a metal or anti-static pan, and keep the balance
   out of the box's draft.
-- **Price** (source: listings read through search on 2026-12-17): an Ohaus Pioneer PX124 (120 g × 0.1 mg, internal
-  calibration) was listed at about $2,500–3,500 new, and its density kit at about $1,000. A bridge and basket made in
-  house does the same job for about $50 (estimate).
+- **Price** (source, read 2026-12-17): the Ohaus Pioneer PX124 AM (120 g × 0.1 mg, internal calibration, catalog
+  30429838) sells for about $3,000 at TEquipment (list about $3,500; in stock). Rice Lake lists the PX's density kit
+  (its part 191877) at about $1,500. A bridge and basket made in house does the kit's job for about $50 (estimate).
 - **Borrow first.** Chemistry and materials labs at BYU have analytical balances. The BOM row's low end is $0 on that
   assumption.
 
-The BOM rows are in [`bom-rows.csv`](bom-rows.csv): FT-0 0, FT-1 1, FT-1V 1.
+The BOM rows are in [`bom-rows.csv`](bom-rows.csv), in the columns of PR 473's `bom-full/lines/` (area
+monitoring-safety, sub-assembly Monitoring): the balance and the kit, each FT-0 0, FT-1 1, FT-1V 1, priced as read.
+[`parts-row.csv`](parts-row.csv) gives the pair as one parts.csv row, P2 in Powder handling, $0 to about $4,500, with
+the low end for a borrowed balance as P1 does for the glovebox. It is not in parts.csv yet: parts.csv feeds the
+fast-track README's totals and the order lists, which other threads are editing now, so it goes in with the next run
+of `fast_track.py`.
 
 ## 17. Rung 4: the coupons' acceptance (6.0082)
 
