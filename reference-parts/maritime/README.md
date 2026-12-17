@@ -49,6 +49,70 @@ stated envelope (or a typical part of its class) and a plausible shape. FT-1's b
   or reconstructed (see *Screened out* below).
 - Weapons: parts are cataloged, but only support and sustainment parts are reconstructed.
 
+## Context: who approves a printed part at sea
+
+**US Navy.** NAVSEA (its engineering directorate) approves metal AM parts for ships through a
+risk-tiered route: low-criticality parts can be approved at the waterfront or aboard, higher-risk parts need NAVSEA
+headquarters review, and some parts are judged unsuitable for AM
+([NSWC Philadelphia, 2020](https://www.navsea.navy.mil/Media/News/Article-View/Article/2366654/nswc-philadelphia-division-supports-additive-manufacturing-in-the-fleet/);
+[NAVSEA 05T guidance letter, 2018](https://ammo.ncms.org/wp-content/uploads/024-4870-Ser-05T-2018-024-20180817.pdf)).
+Technical publications set the process requirements (for laser powder bed fusion, S9074-A2-GIB-010/AM-PBF; a DED
+publication was drafted by NSWC Carderock in 2021,
+[NSRP briefing](https://www.nsrp.org/wp-content/uploads/2021/06/Carderock_DED-Tech-Pub-Development_Hovanec.pdf)), and
+material selection follows T9074-AX-GIB-010/100. NAVSEA approved its first metal AM shipboard component in 2017
+([NAVSEA](https://www.navsea.navy.mil/Media/News/Article/1659370/navsea-approves-first-metal-additively-manufactured-component-for-shipboard-use/));
+that part is in a carrier's steam system and is left out here (see *Screened out*). For submarines, the Submarine
+Industrial Base program office issued Project Peculiar Document (PPD) 802-8436658 on 11 August 2026, a repeatable
+pathway to substitute printed metal for cast and wrought parts across submarine design, construction, overhaul and
+repair; Level I and SUBSAFE parts stay under the Navy's quality rules with added tracking and NDE. The same release
+says printed metal parts already operate aboard USS Washington (SSN 787) and USS Nevada (SSBN 733), and ties the push
+to the "1+2" goal (one Columbia-class and two Virginia-class submarines a year)
+([navy.mil, 21 Aug 2026](https://www.navy.mil/Press-Office/Press-Releases/display-pressreleases/Article/4580193/navy-removes-bureaucratic-barriers-to-accelerate-3d-printing-and-accelerate-sub/)).
+Production for the submarine base is concentrated at the Navy's Additive Manufacturing Center of Excellence in
+Danville, Virginia (wire-arc DED and powder bed fusion), with shipyards (Newport News, Electric Boat, the four public
+yards) and suppliers.
+
+**Class societies** certify printed parts for commercial ships and offshore units: ABS (Guidance Notes on Additive
+Manufacturing, 2018, now *Requirements for Additive Manufacturing*,
+[ABS](https://ww2.eagle.org/content/eagle/en/innovation-and-technology/technology-advancements/additive-manufacturing.html)),
+DNV ([DNV-ST-B203](https://www.dnv.com/energy/standards-guidelines/dnv-st-b203-additive-manufacturing-of-metallic-parts/),
+first issued 2019, latest edition 2025-11), Lloyd's Register
+([Guidance Notes for the manufacture, testing and certification of AM metallic parts](https://www.lr.org/en/knowledge/lloyds-register-rules/guidance-notes/guidance-notes-for-the-manufacture-testing-and-certification-of-additive-manufactured-metallic-parts/)),
+and Bureau Veritas, which certified the first printed propellers (the WAAMpeller in 2017 and the *Andromède* propeller in 2021). In the catalog, `regulator` names
+NAVSEA, the class society, or "none stated".
+
+## Context view
+
+![Printed parts in a generic shipboard pump room](context/pump-room-context.png)
+
+[`context/build.py`](context/build.py) places five reconstructions at full scale in a generic pump room: the CVN 80
+valve manifold, the Woodside Okha seawater lift pump inducer (in a ghosted inline pump), the Marotta MV286A
+chilled-water valve body, the Seawolf flushing-water PRV body and the SSN 802 deck drain (set in the deck plating).
+The pump, motor, valve bonnets and handwheels, piping, deck and supports are ghosted generic shapes drawn for the
+picture, not taken from any source, and the layout is illustrative: the parts come from a carrier, a destroyer, two
+submarines and an FPSO.
+
+## Screened out
+
+| Part | Why it is not in the catalog | Source |
+|---|---|---|
+| Steam-system drain strainer orifice, USS *Harry S. Truman* (CVN 75), NAVSEA's first approved metal AM shipboard part (2017) | in a nuclear carrier's propulsion steam plant (naval nuclear propulsion) | [NAVSEA](https://www.navsea.navy.mil/Media/News/Article/1659370/navsea-approves-first-metal-additively-manufactured-component-for-shipboard-use/), [HII](https://hii.com/news/first-transformational-3d-printed-part-delivered) |
+| Qualified submarine pump impeller component (Bechtel Plant Machinery, Curtiss-Wright, Sintavia) | naval nuclear propulsion | [3DPrint.com](https://3dprint.com/315024/bechtel-and-sintavia-3d-print-impeller-for-nuclear-sub-with-curtiss-wright/) |
+| Large printed propulsion parts made by Lincoln Electric for Bechtel Plant Machinery | naval nuclear propulsion | [Maritime Executive](https://maritime-executive.com/article/u-s-navy-scales-up-additive-manufacturing-for-critical-sub-parts) |
+| Printed pressure-boundary strainer for submarine propulsion plants | naval nuclear propulsion (an NRC briefing; not read) | [NRC ML20344A012](https://www.nrc.gov/docs/ML2034/ML20344A012.pdf) |
+| Parts printed for HMS *Anson* and pump-jet blades reported in China | system or part not identified well enough to rule out propulsion or to reconstruct | — |
+| Polymer and composite parts (scupper plugs, a nylon handwheel, a carbon-fiber lifting tool, a polymer rudder, Markforged parts) | not metal | the research notes in the catalog rows |
+| Downhole oil and gas tools | belong to the energy thread (issue 578) | — |
+
+## Search coverage
+
+The web search budget for this run ran out about 30 minutes in. After that, parts were added from pages already
+found, from the Edison literature searches in [`edison/`](edison/) and by fetching known pages directly. Areas a
+follow-up should search: Military Sealift Command, NUWC Keyport and the other warfare centers, the Bath, Ingalls and
+Austal yards, the Royal Navy, Royal Australian Navy and Japan Maritime Self-Defense Force, ClassNK and Korean
+Register approvals, and the 2023 Surface Navy Association slides that reportedly show a printed deck drain on USS
+*Laboon* and an approved bilge strainer for an attack submarine (the copy found was unreadable).
+
 ## Rebuilding
 
 Python 3.12 with CadQuery 2.8, VTK 9, numpy, scipy, trimesh, PyYAML, matplotlib and Pillow, and a virtual display
