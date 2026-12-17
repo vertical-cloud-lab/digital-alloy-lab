@@ -197,12 +197,12 @@ would measure the real yield before the rest of the bar is ordered.
 weighing, plus preparing the revert):
 
 <!-- BEGIN loop_3kg -->
-| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets |
-|---|---|---|---|---|
-| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** |
-| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** |
-| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** |
-| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** |
+| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | O in the 3 kg: one pass / foil / pellets (ppm) |
+|---|---|---|---|---|---|
+| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** | 367 / 423 / 438 |
+| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** | 355 / 419 / 441 |
+| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** | 356 / 408 / 425 |
+| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** | 359 / 395 / 404 |
 <!-- END loop_3kg -->
 
 #### What shifts the distribution finer, and what the lab can change

@@ -98,7 +98,7 @@ start, in pieces under 20 mm across, and should sit on top of at least half a ch
 into liquid metal.
 
 **How induction couples to loose and pressed powder (calculation).** The skin depth is δ = √(ρ / (π f μ₀)). At the
-furnace's 7 kHz it is 0.98 mm for pure Al and 1.52 mm for a 319-type alloy at room temperature (about 27 % IACS),
+furnace's 7 kHz (10 kW; AMAZEMET's furnace manual, as summarized in `atomizer-charge/repowder-reference/`) it is 0.98 mm for pure Al and 1.52 mm for a 319-type alloy at room temperature (about 27 % IACS),
 2.2 mm near 500 °C, 3.2 mm in the liquid, and 21 mm in the graphite crucible. A load couples well when its diameter
 is several skin depths (D/δ above about 3–4; textbook rule, estimate). A 19 mm slug has D/δ of 6–12 and heats
 directly. A particle of 15–250 µm has d/δ of 0.007–0.14 and absorbs almost nothing, because the oxide skin on every
@@ -401,12 +401,12 @@ E2792) with the O (§6).
 **Bar, runs and hands-on hours for 3 kg in range** (estimates):
 
 <!-- BEGIN loop_3kg -->
-| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets |
-|---|---|---|---|---|
-| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** |
-| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** |
-| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** |
-| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** |
+| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | O in the 3 kg: one pass / foil / pellets (ppm) |
+|---|---|---|---|---|---|
+| Low | 61 kg, 200 runs, 350 h | 40.0 kg, 207 runs, 397 h | 20.9 kg, 249 runs, 508 h | **14.6 kg, 229 runs, 504 h** | 367 / 423 / 438 |
+| Mid | 30 kg, 100 runs, 175 h | 27.5 kg, 101 runs, 193 h | 13.8 kg, 132 runs, 275 h | **9.2 kg, 117 runs, 271 h** | 355 / 419 / 441 |
+| Tuned setup | 15 kg, 50 runs, 88 h | 14.3 kg, 51 runs, 98 h | 8.2 kg, 65 runs, 135 h | **6.1 kg, 58 runs, 132 h** | 356 / 408 / 425 |
+| High | 10 kg, 34 runs, 60 h | 8.3 kg, 34 runs, 65 h | 5.7 kg, 40 runs, 81 h | **4.9 kg, 38 runs, 81 h** | 359 / 395 / 404 |
 <!-- END loop_3kg -->
 
 **Oxygen in the 15–63 µm powder, ppm** (simulated, central case):

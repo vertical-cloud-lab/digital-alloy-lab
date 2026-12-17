@@ -542,14 +542,16 @@ def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dic
                     f"{cell('solid')} | {cell('cups')} | {cell('foil')} | **{r.pellets_kg_from_5kg:.2f} kg**, "
                     f"{r.pellets_runs:.0f} runs |")
     out["loop_5kg"] = "\n".join(rows)
-    rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets |",
-            "|---|---|---|---|---|"]
+    rows = ["| Estimate | One pass | Skull and shot re-charged | + oversize in foil packets | + oversize pressed into pellets | "
+            "O in the 3 kg: one pass / foil / pellets (ppm) |",
+            "|---|---|---|---|---|---|"]
     for e in ORDER:
         r = t.loc[e]
         cell = lambda k: (f"{r[k + '_bar_kg_for_3kg']:.1f} kg, {r[k + '_runs_for_3kg']:.0f} runs, "  # noqa: E731
                           f"{r[k + '_hands_on_h_for_3kg']:.0f} h")
         rows.append(f"| {NAMES[e]} | {r.one_pass_bar_kg_for_3kg:.0f} kg, {r.one_pass_runs_for_3kg:.0f} runs, "
-                    f"{r.one_pass_hands_on_h_for_3kg:.0f} h | {cell('solid')} | {cell('foil')} | **{cell('pellets')}** |")
+                    f"{r.one_pass_hands_on_h_for_3kg:.0f} h | {cell('solid')} | {cell('foil')} | **{cell('pellets')}** | "
+                    f"{r.one_pass_o_ppm:.0f} / {r.foil_o_ppm_for_3kg:.0f} / {r.pellets_o_ppm_for_3kg:.0f} |")
     out["loop_3kg"] = "\n".join(rows)
     rows = ["| Estimate | One pass | Loop with pellets: average | Loop with pellets: worst run | Mean melts per gram |",
             "|---|---|---|---|---|"]
