@@ -10,7 +10,7 @@ the worst a smooth pool can do; run_bead.py then asks which caps a real DED pool
 
 Cap: spherical, base width 2.5 mm (estimate: CuDED-1's 1.5 mm spot with a pool a little wider), liquid Cu at the
 melt-pool model's low absorptance (R 0.90, the worst case; other alloys scale with their R, within a few %), on a
-polished Cu plate. Ideal lenses (the worst case for re-imaging; plano-convex lenses are run at the worst points).
+polished Cu plate. Ideal lenses (the worst case for re-imaging; the head's real lenses are run at the worst points).
 
     python run_pool_scan.py            # about 10 min on two processes
     python run_pool_scan.py --quick    # coarse check, about 1 min
@@ -85,7 +85,7 @@ def main():
                 jobs.append(("ideal", dz, tilt, math.inf, 0.0, wp, N, seed))     # flat pool
     with ProcessPoolExecutor(max_workers=2) as ex:
         rows = list(ex.map(one, jobs, chunksize=8))
-    # worst points re-run with plano-convex lenses and more rays
+    # worst points re-run with the head's real lenses and more rays
     worst = {}
     for r in rows:
         k = (r["w"], r["defocus"], r["tilt"])

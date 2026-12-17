@@ -11,7 +11,7 @@ at every hit. Cases (every coverage is an estimate of what a few hundred ms of b
 
 Particles: Cu, NAB and CuNi 90/10 at the polished-solid reflectance (gas-atomized powder is bright; the worst case).
 Plate under them: the same alloy, polished (worst) or oxidized. Head tilts 0, 3, 6, 10 and 15 degrees, focus 19 mm
-above the surface, plano-convex lenses. Each case is the mean over 3 powder realizations (and its spread), since one
+above the surface, the head's real lenses. Each case is the mean over 3 powder realizations (and its spread), since one
 frozen layer can line a particle up with the beam (the LPBF study's sampling lesson). The coherent-backscatter peak
 (a wave effect, up to 2x on the multiply-scattered share within a few mrad of the reversed beam) is not in the trace;
 the README applies it as a factor on the core.

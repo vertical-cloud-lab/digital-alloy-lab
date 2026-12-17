@@ -152,11 +152,12 @@ class Cap(Work):
     """A melt pool as a spherical cap of base width w on a flat plate. Rc > 0: convex dome; Rc < 0: concave dish;
     Rc = inf: a flat pool (the plate's level, pool material inside r < w/2)."""
 
-    def __init__(self, Rc, w, mat_pool, mat_sub, sub_sigma=0.0, x0=0.0, y0=0.0, **kw):
+    def __init__(self, Rc, w, mat_pool, mat_sub, sub_sigma=0.0, x0=0.0, y0=0.0, pool_sigma=0.0, **kw):
         super().__init__(**kw)
         self.Rc, self.w = Rc, w
         self.mats = [mat_pool, mat_sub]
         self.sub_sigma = sub_sigma
+        self.pool_sigma = pool_sigma       # ripple on the pool: RMS facet slope, rad (run_ripple.py); 0 = smooth
         self.x0, self.y0 = x0, y0          # pool center offset from the beam axis, in the plate frame
         a = w / 2
         if math.isfinite(Rc):
@@ -200,7 +201,7 @@ class Cap(Work):
             nn = norm(v) if self.Rc > 0 else norm(-v)
             nrm[inpool] = nn
         mid = np.where(inpool, 0, 1)
-        sig = np.where(inpool, 0.0, self.sub_sigma)
+        sig = np.where(inpool, self.pool_sigma, self.sub_sigma)
         return nrm, mid, sig, np.zeros(n)
 
 
@@ -282,12 +283,14 @@ class Bead(HeightField):
     """
 
     def __init__(self, w=2.0, h=0.5, xf=0.9, Lr=2.0, Lp=3.0, mode="plate", hatch=1.2, mat_pool=None,
-                 mat_solid=None, mat_sub=None, sub_sigma=0.0, **kw):
+                 mat_solid=None, mat_sub=None, sub_sigma=0.0, pool_sigma=0.0, solid_sigma=0.0, **kw):
         super().__init__(**kw)
         self.wb, self.h, self.xf, self.Lr, self.Lp = w, h, xf, Lr, Lp
         self.mode, self.hatch = mode, hatch
         self.mats = [mat_pool, mat_solid, mat_sub if mat_sub is not None else mat_solid]
         self.sub_sigma = sub_sigma
+        # ripple: RMS facet slope (rad) on the liquid pool and on the solid bead behind it (run_ripple.py); 0 = smooth
+        self.pool_sigma, self.solid_sigma = pool_sigma, solid_sigma
         self.zmax = h + 1e-6
         self.zmin = -h - 0.01 if mode == "wall" else 0.0
         # bound on |grad S| for the safe-step march: on a wall the new layer's parabola sits on the old one's, so the
@@ -349,5 +352,5 @@ class Bead(HeightField):
         mid = np.where(in_pool, 0, np.where(on_new | (self.mode != "plate"), 1, 2))
         if self.mode == "pad":
             mid = np.where(in_pool, 0, 1)
-        sig = np.where(mid == 2, self.sub_sigma, 0.0)
+        sig = np.where(mid == 2, self.sub_sigma, np.where(mid == 0, self.pool_sigma, self.solid_sigma))
         return nrm, mid, sig, np.zeros(n)

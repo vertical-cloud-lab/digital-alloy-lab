@@ -231,7 +231,10 @@ onto itself.
 
 Powder cuts a level head's return in proportion to how much plate it covers. Tilted, it adds a little diffuse return
 (10-31 W at 10°). NAB and CuNi 90/10 powders are within 5 % of Cu. Head C gives the same at 0° (644, 355 and
-114 W), and 3-10 W from 6° on (`out/summary.md`).
+114 W), and 3-10 W from 6° on (`out/summary.md`). The trace is geometric, so it leaves out powder's coherent
+backscatter peak, a wave effect of up to 2× on the multiply scattered light within a few mrad of the reversed beam
+(`powder.py`). Doubling the core figure covers it: at most 3.7 W for 2 layers with a level head, and under 0.1 W at
+10°.
 
 ## 3. Heat in the window, nozzle and head, and where the rest goes
 
@@ -448,6 +451,11 @@ The start is when the head sees bare metal: no pool yet, so the full mirror retu
 
   On the pad, the pool forms 13 ms into the ramp. If the fast path ever failed, the ramp would hold the power low
   while the relay backup acts (11 ms, at about 20 % power).
+- **No dwell.** Start the traverse with the probe, and have the controller refuse a dwell with the laser on. A pool
+  parked under the beam is free to take the smooth, centered cap shapes of §2, the cat's eye; the LPBF study found its
+  parked keyhole returned 150 W, and its controller now refuses slow marks. At the 3-20 mm/s that the melt-pool model
+  covers (`../../sim/meltpool/`), the spot moves 0.04-0.26 mm in the 13 ms the pad takes to melt, so moving doesn't
+  delay the start.
 
 ## 7. Numbers for the coaxial-head CAD (PR 531)
 
@@ -493,12 +501,22 @@ that architecture.md §12 set aside.
 
 ## 9. What carried over from the aluminum LPBF study (issue 451), and what is new
 
+**The tracer.** The LPBF's `sim/beamline.py` (on PR 294's branch) traces that machine's galvo mirrors, f-theta lens
+and window stack, and scores the core by overlap with the mode of a single-mode fiber (IPG's laser, M² 1.1). CuDED-1
+has a collimator, a focus lens, a window and a nozzle, and a 50 µm multimode fiber, which takes any ray that lands
+inside its core within its NA. So its code doesn't carry over, and `head.py` is a new tracer built the same way: a
+3D Monte Carlo trace with Fresnel reflection at every face, every returning ray binned where it ends, the fiber end
+split into core, cladding and holder, and the powder bed dropped particle by particle after Boley et al. 2015, as
+in the LPBF's `powder.py`. `check.py` holds it to closed forms (§1).
+
 Carried over, and confirmed here:
 
 - **The front of the pool, not its top, decides the return, and the scan direction relative to the tilt can cancel
   the tilt.** Here it is the biggest single effect: at 10°, pushing gives at most 1 W, dragging up to 550 W.
 - **A pool parked under the beam is a cat's eye.** A dome or dish centered near the focus sends most of the light
-  straight back (§2).
+  straight back (§2). CuDED-1 has no keyhole to make one: its 1 kW is far below copper's keyhole threshold, about
+  8 kW at 10 mm/s with a 1 mm spot (`../../sim/meltpool/`, King's criterion). But the rule is the same: no dwell
+  with the laser on (§6).
 - **A small tilt fails gently, the wrong sign fails badly.** On a flat plate, 3° and 6° are worse than 0° for the
   head's walls, and 6° is worse than 0° for the holder.
 - **Count the cladding and the holder, not only the core.** Except in a cat's eye, the core never takes more than a

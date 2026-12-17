@@ -14,9 +14,9 @@ CuDED-1's 1.5 mm spot and 0.5 mm layers; custom-ded/sim/meltpool's IR source use
 
 Scan directions: 12, every 30 degrees, measured from the axis the head tilts about (0: the head leans across the
 track; 90 and 270: it leans along the track, pushing or dragging). Tilts 0, 3, 6, 10, 15 degrees; focus 19 mm above
-(+) or below (-) the surface; plano-convex lenses (the real lens type). Pool: liquid Cu at the melt-pool model's low
-absorptance (R 0.90, the worst case); the bead behind the pool is hot solid Cu, the plate oxidized Cu. NAB and CuNi
-90/10 pools are re-run at the worst points of each mode and tilt.
+(+) or below (-) the surface; the head's real lenses (biconvex on Heads B and C, plano-convex on A). Pool: liquid Cu
+at the melt-pool model's low absorptance (R 0.90, the worst case); the bead behind the pool is hot solid Cu, the plate
+oxidized Cu. NAB and CuNi 90/10 pools are re-run at the worst points of each mode and tilt.
 
     python run_bead.py            # about 15-25 min on two processes
     python run_bead.py --quick    # coarse check
