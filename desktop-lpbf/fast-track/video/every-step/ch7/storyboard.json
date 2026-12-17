@@ -671,7 +671,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "The lid open, the half-shells out (CAD)"
+    "caption": "Lid open, half-shells out (an older CAD render at 24°; now 21°)"
    },
    "facts": [
     {
@@ -1036,7 +1036,7 @@
     },
     {
      "k": "Screws",
-     "v": "3 × M2 countersunk at r 17.1",
+     "v": "3 × M2 countersunk, r 17.1 mm",
      "tag": "source"
     },
     {
@@ -1204,7 +1204,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
-    "caption": "FT-1 closed (CAD)"
+    "caption": "FT-1 closed (CAD, drawn with the T3 plate)"
    },
    "facts": [
     {
@@ -1770,7 +1770,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-section-ft-1.png",
-    "caption": "Section through the rod (CAD)"
+    "caption": "Section through the rod (CAD, drawn with the T3 plate)"
    },
    "facts": [
     {
@@ -2045,9 +2045,9 @@
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
     "t0": 479.6,
-    "t1": 493.6,
+    "t1": 484.6,
     "crop": "v4",
-    "caption": "Layer after layer (v4's FT-1 close-up)"
+    "caption": "The first layers (v4's FT-1 close-up)"
    },
    "facts": [
     {
@@ -2119,10 +2119,10 @@
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
-    "t0": 479.6,
-    "t1": 493.6,
+    "t0": 484.1,
+    "t1": 491.6,
     "crop": "v4",
-    "caption": "The coupons growing (v4's FT-1 close-up)"
+    "caption": "The coupons growing, layer 41 to 471 (v4's FT-1 close-up)"
    },
    "facts": [
     {
@@ -2386,10 +2386,10 @@
    "visual": {
     "type": "clip",
     "path": "desktop-lpbf/fast-track/video/v4/out/chapters/ch6-720p.mp4",
-    "t0": 479.6,
-    "t1": 493.6,
+    "t0": 491.1,
+    "t1": 496.24,
     "crop": "v4",
-    "caption": "The last contours (v4's FT-1 close-up)"
+    "caption": "The last layers and contours (v4's FT-1 close-up)"
    },
    "facts": [
     {
@@ -2572,7 +2572,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-door-open-ft-1.png",
-    "caption": "The lid open (CAD)"
+    "caption": "The lid open (an older CAD render at 24°; now 21°)"
    },
    "facts": [
     {
@@ -2649,7 +2649,7 @@
     "t0": 160.1,
     "t1": 164.16,
     "crop": "v4",
-    "caption": "The Ø40 cassette (v4)"
+    "caption": "The Ø40 cassette going in; it comes out the same way (v4)"
    },
    "facts": [
     {
@@ -2781,7 +2781,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-section-ft-1.png",
-    "caption": "Inside the box (CAD section)"
+    "caption": "Inside the box (CAD section, drawn with the T3 plate)"
    },
    "facts": [
     {
@@ -3127,7 +3127,7 @@
    "visual": {
     "type": "image",
     "path": "desktop-lpbf/fast-track/img/cad-ft-1.png",
-    "caption": "FT-1 (CAD)"
+    "caption": "FT-1 (CAD, drawn with the T3 plate)"
    },
    "facts": [
     {
@@ -3515,8 +3515,8 @@
    "say": "That's one full build, from the powder lot to the powder back in its can. Chapter eight picks up with maintenance: the scheduled service, and how to recover from each likely fault.",
    "visual": {
     "type": "title",
-    "text": "Next · Chapter 8",
-    "sub": "Maintenance and failure recovery"
+    "text": "Next: 8 · Maintenance and failure recovery",
+    "sub": "Scheduled service, the likely faults, and how to recover from each"
    },
    "facts": [],
    "gap": ""

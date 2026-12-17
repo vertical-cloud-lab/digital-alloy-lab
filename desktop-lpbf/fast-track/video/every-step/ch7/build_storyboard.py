@@ -213,9 +213,11 @@ def cue(ch: int, start: str) -> float:
 V4_LEN = {"6": 496.34, "7": 318.63}   # ffprobe of v4/out/chapters/ch6-720p.mp4 and ch7-720p.mp4
 
 
-def closeup(ch: int, a: str, b: str | None, caption: str, max_s: float = 14.0, speed: float = 1.0):
-    """A stretch of v4's close-up after chapter ch's assembly: from the cue starting `a` to the cue starting `b`."""
-    t0 = cue(ch, a)
+def closeup(ch: int, a: str, b: str | None, caption: str, max_s: float = 14.0, speed: float = 1.0,
+            skip: float = 0.0):
+    """A stretch of v4's close-up after chapter ch's assembly: from the cue starting `a` (plus skip seconds) to the
+    cue starting `b` (or the chapter's end)."""
+    t0 = cue(ch, a) + skip
     t1 = cue(ch, b) if b else V4_LEN[str(ch)] - 0.1
     t1 = min(t1, t0 + max_s)
     v = {"type": "clip", "path": f"desktop-lpbf/fast-track/video/v4/out/chapters/ch{ch}-720p.mp4",
@@ -727,7 +729,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "The lid can't open with the beam tube in place. Slide the tube's two half-shells out sideways, which opens "
          "the beam-tube switch. Undo the two quarter-turn latches. The lid swings up only 21 degrees, so the front "
          "gap is about 10 centimeters high.",
-         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="The lid open, the half-shells out (CAD)"),
+         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="Lid open, half-shells out (an older CAD render at 24°; now 21°)"),
          [F("Half-shells slide", "−x 54 mm, +x 60 mm", "model"), F("Latches", "2, quarter-turn", "source"),
           F("Lid opens", "21° (25° camera unclipped)", "model"), F("Front edge", "105.9 mm up", "model"),
           F("Time", "2–4 min", "estimate"), F("CAD README", "'tight for plate changes'", "source")])
@@ -812,7 +814,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "hold it to the heater plate, outside the 30 mm build area. The disc comes out with the coupons, so the "
          "design says make several.",
          v4(5, "Substrate disc Ø39.8 x 6", caption="The substrate disc onto the heater plate (v4)", lead=0.5),
-         [F("Disc", "Ø39.8 × 6 mm, 6061", "source"), F("Screws", "3 × M2 countersunk at r 17.1", "source"),
+         [F("Disc", "Ø39.8 × 6 mm, 6061", "source"), F("Screws", "3 × M2 countersunk, r 17.1 mm", "source"),
           F("Build area", "Ø30 mm", "source"), F("Stock", "several discs", "source")])
     beat("Bead-blasted, never shiny",
          "The disc's top is glass-bead blasted until it is evenly matte. A polished or freshly machined face sends "
@@ -849,7 +851,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("Empty cup, clean gasket, lid down",
          "Check the overflow cup is empty from the last build. Wipe any powder off the gasket: it would hold the lid "
          "open a hair and let air in. Lower the lid, close both latches, and slide the beam tube's half-shells back.",
-         rimg("desktop-lpbf/fast-track/img/cad-ft-1.png", caption="FT-1 closed (CAD)"),
+         rimg("desktop-lpbf/fast-track/img/cad-ft-1.png", caption="FT-1 closed (CAD, drawn with the T3 plate)"),
          [F("Overflow cup", "empty"), F("Gasket", "poured-in-place, clean"), F("Latches", "2", "source"),
           F("Beam tube", "half-shells back in"), F("Time", "3–5 min", "estimate")])
 
@@ -979,7 +981,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("The plate steps down 30 µm",
          f"The piston lowers the plate one layer, {LAYER_MM * 1000:.0f} microns, and waits a tenth of a second to "
          f"settle. It started level with the well top; after {n_layers} layers it is 15 mm down.",
-         rimg("desktop-lpbf/fast-track/img/cad-section-ft-1.png", caption="Section through the rod (CAD)"),
+         rimg("desktop-lpbf/fast-track/img/cad-section-ft-1.png", caption="Section through the rod (CAD, drawn with the T3 plate)"),
          [F("Step", f"{LAYER_MM * 1000:.0f} µm", "source"), F("Settle", f"{SETTLE_S:g} s", "source"),
           F("Stage", "X-VSR20A, 100 N", "source")])
     beat("The dose, with the hopper parked",
@@ -1039,7 +1041,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          f"After the scan: a camera frame, and the layer goes into the log. Then the plate must come back under "
          f"{SET_C + DWELL_K:.0f} °C before the next layer. In the simulation that dwell is about {dwell_s:.0f} "
          f"seconds a layer, with the argon turned down to {IDLE_LPM:g} liters a minute meanwhile.",
-         closeup(6, "Five hundred layers", None, "Layer after layer (v4's FT-1 close-up)"),
+         closeup(6, "Five hundred layers", None, "The first layers (v4's FT-1 close-up)", max_s=5.0),
          [F("Next layer below", f"{SET_C + DWELL_K:.0f} °C", DWELL_K_T), F("Dwell, simulated", f"{dwell_s:.1f} s", "model"),
           F("Argon in a dwell", f"{IDLE_LPM:g} L/min", IDLE_LPM_T), F("Plate peak", f"{SIM['sim']['plate_max_C']:.0f} °C", "model")])
     beat("Where one layer's time goes",
@@ -1057,7 +1059,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
          f"{n_layers} layers take {h_m(t['build_s'])} in the simulation, with the block at the set point. The "
          f"laser is on for only {laser_min:.0f} minutes of that. The FE's range for the same build is "
          f"{BT_SET[0]:.1f} to {BT_SET[2]:.1f} hours, depending on how much light the plate absorbs.",
-         closeup(6, "Five hundred layers", None, "The coupons growing (v4's FT-1 close-up)"),
+         closeup(6, "Five hundred layers", None, "The coupons growing, layer 41 to 471 (v4's FT-1 close-up)",
+                 max_s=7.5, skip=4.5),
          [F("Layers, simulated", h_m(t["build_s"]), "model"), F("Laser on", f"{laser_min:.0f} min", "model"),
           F("FE range", f"{BT_SET[0]:.1f}–{BT_SET[2]:.1f} h", "model"), F("No dwell", f"{BT_NODWELL:.1f} h", "model"),
           F("Energy", f"{SIM['energy_J']['total'] / 1000:.0f} kJ", "model")])
@@ -1119,7 +1122,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("The last layer",
          f"Layer {n_layers} scans with the plate 0.5 mm above its lowest point, and ftctl logs: all layers scanned. "
          f"It sends emission off at once.",
-         closeup(6, "Five hundred layers", None, "The last contours (v4's FT-1 close-up)", max_s=14),
+         closeup(6, "Five hundred layers", None, "The last layers and contours (v4's FT-1 close-up)", max_s=14,
+                 skip=11.5),
          [F("Last layer", "z = 0.5 mm", "model"), F("First layer", "z = 15.47 mm", "model"),
           F("Travel", f"{TRAVEL_MM:g} mm", "source"), F("Then", "EMOFF")])
 
@@ -1165,7 +1169,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "Slide out the beam tube's half-shells, undo the latches and raise the lid. Look before touching anything: "
          "the coupons, soot on the cover slide, how full the overflow is, and powder on the gasket. Photograph it "
          "for the build log.",
-         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="The lid open (CAD)"),
+         rimg("desktop-lpbf/fast-track/img/cad-door-open-ft-1.png", caption="The lid open (an older CAD render at 24°; now 21°)"),
          [F("Lid", "21°", "model"), F("Look at", "coupons, slide, overflow, gasket"), F("Time", "2–5 min", "estimate")])
     beat("Recover the loose powder",
          f"Lift out the overflow cup and tip it into a bonded steel can. Scoop what is left in the hopper. Brush "
@@ -1184,7 +1188,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "Raise the piston to the top of its travel: the 20 mm stroke leaves room to lift the plate for removal. "
          "Loose powder comes up with it and is brushed into the can. Undo the three screws, and the disc lifts out "
          "with the coupons on it.",
-         v4(5, "Ø40 cassette: well block, heaters, plate: onto the machine", caption="The Ø40 cassette (v4)"),
+         v4(5, "Ø40 cassette: well block, heaters, plate: onto the machine", caption="The Ø40 cassette going in; it comes out the same way (v4)"),
          [F("Piston", f"up, {TRAVEL_MM:g} mm travel", "source"), F("Screws", "3 × M2", "source"),
           F("Time", "5–10 min", "estimate"), F("Into", "a closed tray to depowder")])
     beat("Depowder the coupons",
@@ -1216,7 +1220,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("Wipe the box down wet",
          "Wipe the inside of the box with damp wipes. The fines and the wipes go into a labeled, closed metal "
          "container. Damp, not flooded: water on aluminum fines gives off hydrogen.",
-         rimg("desktop-lpbf/fast-track/img/cad-section-ft-1.png", caption="Inside the box (CAD section)"),
+         rimg("desktop-lpbf/fast-track/img/cad-section-ft-1.png", caption="Inside the box (CAD section, drawn with the T3 plate)"),
          [F("Time", f"{T_WIPE[0]} min", "estimate"), F("Waste", "labeled, closed metal can"),
           F("Never", "compressed air")])
 
@@ -1297,7 +1301,7 @@ def build_beats(day_h: float, fp_clip: Path | None):
          "The exhaust filter holds the build's condensate, and it can ignite on contact with air. After every build "
          "log its pressure drop. Changing it is a written procedure of its own, in chapter eight.",
          v4(6, "Argon supply: pigtail 1 ends", caption="The gas lines (v4)") if False else
-         rimg("desktop-lpbf/fast-track/img/cad-ft-1.png", caption="FT-1 (CAD)"),
+         rimg("desktop-lpbf/fast-track/img/cad-ft-1.png", caption="FT-1 (CAD, drawn with the T3 plate)"),
          [F("Log", "HEPA pressure drop", "source"), F("Change", "in chapter eight"), F("Hazard", "fire on air", "source")])
     beat("End of the day",
          "At the end of the day: the laser off and keyed off, the argon closed at the cylinders, powder and waste in "
@@ -1388,7 +1392,8 @@ def build_beats(day_h: float, fp_clip: Path | None):
     beat("Next: maintenance",
          "That's one full build, from the powder lot to the powder back in its can. Chapter eight picks up with "
          "maintenance: the scheduled service, and how to recover from each likely fault.",
-         title("Next · Chapter 8", "Maintenance and failure recovery"))
+         title("Next: 8 · Maintenance and failure recovery",
+               "Scheduled service, the likely faults, and how to recover from each"))
 
 
 def main():
