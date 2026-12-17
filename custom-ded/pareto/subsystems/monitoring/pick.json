@@ -1,0 +1,49 @@
+{
+  "subsystem": "monitoring",
+  "fast_track_assumption": {
+    "rows": [],
+    "cost_expected": 0,
+    "lead_weeks_expected": 0,
+    "summary": "No monitoring or height-control line: CuDED-1 runs open loop with a fixed layer step. A viewing camera (safety controls-cost.csv LZ-03, $250-1,500, estimate) and a return photodiode (LZ-08, $500-1,500, estimate) sit inside S-LASER ($11,000); the BOM carries C09, a $200 USB side camera with ND/bandpass filter (estimate, $100-1,500)."
+  },
+  "verdict": "partly confirmed",
+  "verdict_why": "Open loop is enough for the alloy-library pads (0 of 4,000 model walls of 5 layers lose the standoff) and, with a free self-stabilizing setup (step 10 % below a calibration wall's layer height, wall top 0.5 mm above the powder focus), for most 40-layer walls (3 % fail). The fast track's plain open loop (step from a calibration wall, standoff at the powder focus) loses the standoff in 46 % of 40-layer and 59 % of 80-layer model walls, and a hand check means opening the purged chamber. The BOM's own C09 camera, moved onto the Z carriage with a 900 nm shortpass that blocks 1,080 nm at OD > 5, holds the standoff within 0.95 mm (95th percentile) over 80 layers with no failures; filtered, it costs about $385 live instead of C09's $200 estimate.",
+  "pick": {
+    "rows": ["Q-CAMAUTO"],
+    "cost_low": 259.25,
+    "cost_expected": 385.51,
+    "cost_high": 761.02,
+    "lead_weeks_expected": 2,
+    "why": "Cheapest option that holds the standoff over an 80-layer wall in the drift model (95th percentile 0.95 mm from the powder focus, no failures in 4,000 draws, 97 % of the at-focus capture). It is the BOM's C09 camera put on the Z carriage with live-priced filters (Arducam OV9281 $59.99, Thorlabs FESH0900 $169.26 with OD > 5 at 920-1,500 nm, NE20A-A $96.26), inside the Class 1 box, with 40-60 h of LinuxCNC integration (estimate). Run it in manual mode (Q-CAMMAN, an M0 pause every 10 layers) on the first walls."
+  },
+  "runner_up": {
+    "rows": ["Q-TOUCH"],
+    "cost_expected": 679.0,
+    "why": "A touch probe at the wall end every 5 layers holds 0.69 mm (95th percentile) with no failures and does not depend on copper's optics; it costs more with the Tormach probe ($649.00 live), slows each wall by about 4 min (estimate), and must live with powder and a 480-690 C wall top."
+  },
+  "delta_vs_fast_track_expected_usd": 385.51,
+  "replaces_fast_track_rows": {},
+  "adds_rows": ["Q-CAMAUTO"],
+  "bom_changes": [
+    {
+      "line": "C09",
+      "action": "replace",
+      "subsystem": "Controls",
+      "change": "The process camera moves onto the Z carriage and becomes the standoff sensor: Arducam OV9281 global-shutter USB camera, Thorlabs FESH0900 900 nm shortpass (OD > 5 at 920-1,500 nm), NE20A-A ND 2.0, 850 nm LED backlight, printed bracket and cover glass",
+      "old": "Process camera (side view of the melt pool), USB, with ND/bandpass filter: $200.00 expected ($100.00-1,500.00), estimate",
+      "new": "$385.51 expected ($259.25-761.02): camera $59.99 (Newegg via lab Pi), FESH0900 $169.26, NE20A-A $96.26 (Thorlabs via lab Pi), LED and bracket $60 (estimate)",
+      "source": "custom-ded/pareto/subsystems/monitoring/options.csv Q-CAMAUTO; reads.csv 2026-12-17",
+      "new_ext_low_usd": 259.25,
+      "new_ext_price_usd": 385.51,
+      "new_ext_high_usd": 761.02
+    }
+  ],
+  "open_questions": [
+    "Sterling: will the first campaign build 40-80 layer walls, or mostly pads of a few layers? Pads need no height control in the model; walls need at least the self-stabilizing setup and a camera check.",
+    "Head seller: does the chosen Chinese coaxial head have a camera (CCD) port, and what glass and dichroic are in its path? Only the coaxial options (Q-COAX, Clamir) need it.",
+    "LSO: is a camera inside the Class 1 box on the head, behind a filter with OD > 5 at 1,080 nm, acceptable in place of looking through the window during builds? Would a Class 2 or 3R line laser inside the box (Q-DIYLINE, Q-LINESCAN) need listing in the SOP?",
+    "Mines and Utah trial (decision 8): log the layer height against layer number for NAB walls on the X2 and the MX-Lab, and whether their closed loops corrected Z. That gives the at-focus layer height and its drift, the drift model's two largest unknowns.",
+    "Controls study: a USB 3 port and CPU time on the N100 PC for 100 fps image processing, a userspace HAL component, and LinuxCNC external offsets on Z (or a between-layer M66 read) for the correction.",
+    "CAD children: a camera bracket on the Z carriage that sees the nozzle tip and the wall top at 30-60 degrees from horizontal over a 20-40 mm field, out of the spatter cone."
+  ]
+}

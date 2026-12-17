@@ -1,0 +1,52 @@
+utc,url,method,what,result
+2026-12-17 04:18 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=FESH0900,curl,Thorlabs FESH0900 shortpass filter,no price (script-rendered page)
+2026-12-17 04:18 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=FBH650-40,curl,Thorlabs FBH650-40 bandpass filter,no price (script-rendered page)
+2026-12-17 04:18 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=PDA36A2,curl,Thorlabs PDA36A2 amplified photodiode,no price (script-rendered page)
+2026-12-17 04:19 UTC,https://www.baslerweb.com/en-us/shop/a2a1920-160umbas/,webfetch,Basler ace 2 a2A1920-160umBAS camera,blocked (HTTP 406)
+2026-12-17 04:19 UTC,https://www.instrumart.com/products/38386/optris-ctlaser-2mh-infrared-thermometer,webfetch,Optris CTlaser 2MH (guessed product id),wrong product (id guess)
+2026-12-17 04:19 UTC,https://www.topdon.us/products/tc001.js,curl,"TOPDON TC001 USB thermal camera, 256x192, 25 Hz, -20 to 550 C","ok: $289.00, available"
+2026-12-17 04:19 UTC,https://store.groupgets.com/products/flir-lepton-3-5.js,curl,"FLIR Lepton 3.5 LWIR module, 160x120, 8.7 Hz, low gain -10 to 400 C","ok: $172.00, available"
+2026-12-17 04:19 UTC,https://groupgets.com/products/purethermal-3-flir-lepton-smart-i-o-module.js,curl,PureThermal 3 carrier board,404 (wrong handle)
+2026-12-17 04:19 UTC,https://www.teledynevisionsolutions.com/products/blackfly-s-usb3/?model=BFS-U3-16S2M-CS,webfetch,"Teledyne FLIR Blackfly S BFS-U3-16S2M-CS, 1.6 MP mono global shutter, 226 fps, USB3","ok: $371.00, lead 4 weeks or less"
+2026-12-17 04:19 UTC,https://www.instrumart.com/search?q=optris+ctlaser,webfetch,Instrumart search for Optris CTlaser,no price (search results not rendered)
+2026-12-17 04:19 UTC,https://www.edmundoptics.com/f/basler-ace-2-cameras/39947/,webfetch,Edmund Optics Basler ace 2 family page,blocked (HTTP 403)
+2026-12-17 04:19 UTC,https://www.globaltestsupply.com/product/optris-ctratio-1m-ratio-pyrometer-optctrf1mlcfvfc3,websearch,"search: Optris CTratio 1M price (snippet: Global Test Supply $2,875, 5-6 weeks; CTratio 2M $3,950)",ok (search snippet)
+2026-12-17 04:19 UTC,https://optris.com/wp-content/uploads/2026/02/OPT-PL-E2026-02-A.pdf,webfetch,"Optris price list Rev. E2026-02-A (EUR, net, ex works Berlin): CTlaser, CTratio, CSvision, Xi, PI, accessories",ok: text extracted (47 pages)
+2026-12-17 04:19 UTC,https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml,curl,ECB euro reference rate,ok: 1 EUR = 1.0704 USD (2026-12-16)
+2026-12-17 04:20 UTC,https://www.globaltestsupply.com/category/optris-ctratio-series/sort:name/direction:asc,webfetch,"Global Test Supply, Optris CTratio series (12 products)","ok: CTratio 1M $2,875.00 (5-6 weeks; one 9-10); CTratio 2M $3,950.00 (5-6 weeks)"
+2026-12-17 04:20 UTC,https://www.globaltestsupply.com/search?q=optris+ctlaser+2mh,webfetch,Global Test Supply search for CTlaser 2MH,no results (search not rendered)
+2026-12-17 04:20 UTC,https://www.globaltestsupply.com/category/optris-ctlaser-series,webfetch,Global Test Supply CTlaser category (guessed URL),404
+2026-12-17 04:20 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=FESH0900,pi-browser,"Thorlabs FESH0900 shortpass filter, 900 nm cut-off, 25 mm","ok: $169.26, available today"
+2026-12-17 04:21 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=PDA36A2,pi-browser,"Thorlabs PDA36A2 Si amplified photodiode, 350-1100 nm",ok: $400.01 (lead time shown)
+2026-12-17 04:22 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=FBH405-10,pi-browser,"Thorlabs FBH405-10 bandpass, 405 nm, 10 nm FWHM","ok: $193.82, in stock overseas"
+2026-12-17 04:22 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=MVL25M23,pi-browser,Thorlabs MVL25M23 25 mm f/1.4 C-mount lens,"ok: $249.14, available today"
+2026-12-17 04:23 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=NE20A-A,pi-browser,Thorlabs NE20A-A ND 2.0 absorptive filter,"ok: $96.26, available today"
+2026-12-17 04:23 UTC,https://www.baslerweb.com/en-us/shop/a2a1920-160umbas/,pi-browser,"Basler ace 2 a2A1920-160umBAS, 2.3 MP mono global shutter, 160 fps, USB3","ok: net list price $359.00, standard approx. 19 weeks"
+2026-12-17 04:24 UTC,https://www.nit.es/clamir/,webfetch,Clamir (New Infrared Technologies) closed-loop cladding monitor,blocked (TLS certificate error)
+2026-12-17 04:24 UTC,https://www.insstek.com/,webfetch,"InssTek home page (DMT, MX-Lab)",no closed-loop wording on the page
+2026-12-17 04:24 UTC,https://www.nit.es/clamir/,pi-browser,Clamir via NIT (old URL),no content (domain parked)
+2026-12-17 04:25 UTC,https://www.clamir.com/,curl,"Clamir home: on-axis 1,000 fps uncooled MWIR camera, closed-loop laser power (0-10 V) on melt-pool width",ok: no price (quote only)
+2026-12-17 04:26 UTC,https://www.clamir.com/specifications/,curl,"Clamir specifications: 64x64 PbSe, 1-5 um, 1,000 fps, C-mount on the head's optical port, needs optics passing >1.1 um; steel, stainless, Stellite, Inconel, aluminum listed",ok: no price
+2026-12-17 04:26 UTC,https://www.clamir.com/frequently-asked-questions/,curl,"Clamir FAQ: width control, not absolute temperature; tested with Trumpf, Laserline, Precitec, Coherent optics",ok: no price
+2026-12-17 04:24 UTC,https://www.stratonics.com/,webfetch,Stratonics ThermaViz (dual-wavelength imaging pyrometer),ok: no specs or price (contact)
+2026-12-17 04:24 UTC,https://www.promotec.de/en/,webfetch,Promotec process monitoring,site error (HTTP 500)
+2026-12-17 04:25 UTC,https://www.promotec.de/,curl,Promotec home,"site error (HTTP 500, WordPress critical error)"
+2026-12-17 04:25 UTC,https://www.dm3dtech.com/,webfetch,DM3D home (closed loop),blocked (TLS certificate mismatch on www)
+2026-12-17 04:26 UTC,https://dm3dtech.com/additive-manufacturing-metal-3d-printing-technology/,curl,"DM3D DMD technology: 'Closed loop feedback controller', 'Proprietary vision system'; copper among materials","ok: no price (machines only, quote)"
+2026-12-17 04:25 UTC,https://optomec.com/,webfetch,Optomec LENS (melt-pool control),no content (page truncated)
+2026-12-17 04:26 UTC,https://optomec.com/3d-printed-metals/lens-printers/,curl,Optomec LENS printers page,no response (connection failed)
+2026-12-17 04:26 UTC,https://www.micro-epsilon.com/2d-3d-measurement/laser-profile-scanners/scancontrol-25x0-29x0/?sLang=en,websearch,"search: Micro-Epsilon scanCONTROL price (results: maker and trade pages, no USD price)",no price (quote only)
+2026-12-17 04:26 UTC,https://www.alibaba.com/trade/search?SearchText=3d+laser+line+profile+scanner+blue+laser,pi-browser,Alibaba search: 3D laser line profile scanners,bot-check (CAPTCHA); not retried
+2026-12-17 04:26 UTC,http://store.mesanet.com/index.php?route=product/search&search=7i87,curl,Mesa 7I87 isolated 8-channel +-10 V analog input card (smart serial),ok: US$99.00
+2026-12-17 04:26 UTC,https://www.newegg.com/p/3C6-005Y-00866,webfetch,Newegg: Arducam 100 fps mono global shutter USB camera (OV9281),blocked (HTTP 403)
+2026-12-17 04:26 UTC,https://www.newegg.com/p/3C6-005Y-00866,pi-browser,"Newegg: Arducam 100 fps mono global shutter USB camera, OV9281, M12 lens","ok: $59.99, free shipping from China (4 new offers from $59.99; others $68.88-142.77)"
+2026-12-17 04:26 UTC,https://www.newegg.com/p/3C6-005Y-00866,websearch,search: Arducam OV9281 USB global shutter camera price (Newegg $63.99-119.89 in snippets; Core Electronics AUD 82.50),ok (snippets)
+2026-12-17 04:27 UTC,https://drewtronics.net/products.json?limit=250,curl,Drewtronics store (touch probes),no response
+2026-12-17 04:27 UTC,https://www.wildhorseinnovations.com/products.json?limit=250,curl,Wildhorse Innovations store (touch probes),no response
+2026-12-17 04:27 UTC,https://openbuildspartstore.com/products.json?limit=250,curl,OpenBuilds part store,"301, no product list"
+2026-12-17 04:28 UTC,https://tormach.com/passive-probe-kit.html,webfetch,Tormach passive probe kit (guessed URL),404
+2026-12-17 04:28 UTC,https://tormach.com/passive-probe-probe-only-50355.html,websearch,search: Tormach passive probe price (results list item 50355; tip 51127 $64.95),ok (snippets)
+2026-12-17 04:28 UTC,https://tormach.com/passive-probe-probe-only-50355.html,webfetch,"Tormach Passive Probe with 5-pin DIN connector, item 50355","ok: $649.00, in stock"
+2026-12-17 04:27 UTC,https://arxiv.org/pdf/1808.10205,websearch,"search: coaxial cladding head CCD port (results: papers and patents; Donadello et al., coaxial laser triangulation for LMD height, arXiv 1808.10205)",ok (no head listing)
+2026-12-17 04:36 UTC,https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=918,pi-browser,Thorlabs old shortpass family URL,page not found (moved)
+2026-12-17 04:36 UTC,https://www.thorlabs.com/hard-coated-edgepass-filters,pi-browser,"Thorlabs hard-coated edgepass filters: FESH0900 transmits 550-880 nm, rejects 920-1500 nm at OD > 5",ok: $169.26 (FESH0900 spec read)
