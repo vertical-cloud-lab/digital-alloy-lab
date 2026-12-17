@@ -358,9 +358,9 @@ the 0-100 range; add a 50 ppm cylinder then (GASCO's numbering suggests 105ES-15
 
 - **G1b:** with G2c, the Harris 25GX serves only the single-cylinder configuration (§2.1). Keep it: it is the
   regulator FT-1 uses before the T3 parts and the fallback, and it is cheap.
-- **G2b:** with G2c, its manual header, pigtails and outlet adapter drop out. Its second cylinder stays. The order list
-  waits on both for the T3 bed.
-- **G4:** unchanged; the spares are in G4's FT-1 quantity note, not a new row.
+- **G2b:** with G2c, its manual header, pigtails and outlet adapter drop out, and its price falls to the second
+  cylinder's $110-300 (changed in parts.csv). The order list waits on both for the T3 bed.
+- **G4:** unchanged. The two spare elements are in G4b's row, with the gauge.
 - **The maintenance plan** (`../../reliability/maintenance-plan.md`) estimated these items: transducers, pre-build gas
   check and changeover $1,000-2,500; HEPA gauge $175-400; box transmitter $100-250; span gas $150-300; trace cell
   $300-600. Read against those:
