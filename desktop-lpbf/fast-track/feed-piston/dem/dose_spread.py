@@ -115,6 +115,7 @@ CASES = {
     "pt_df2_r3": dict(feed="piston", fill="tapped", df=2.0, geom="plate", rep=3),
     "h_df2_r3": dict(feed="hopper", fill="loose", df=2.0, geom="plate", rep=3),
     "h_df2_x12_r2": dict(feed="hopper", fill="loose", df=2.0, geom="plate", pile=1.2, rep=2),
+    "pl_df2_l4_r2": dict(feed="piston", fill="loose", df=2.0, geom="land4", rep=2),
 }
 REP_CUT = {1: 0.0, 2: 0.2e-3, 3: 0.1e-3}                      # a replicate's slice of the fill: this much deeper
 
@@ -567,7 +568,9 @@ def post():
     groups = {"chamber, loose fill, DF 2": ("pl_df2", "pl_df2_r2", "pl_df2_two"),
               "chamber, tapped fill, DF 2": ("pt_df2", "pt_df2_r2", "pt_df2_r3"),
               "hopper, DF 2": ("h_df2", "h_df2_r2", "h_df2_r3"),
-              "hopper, pile 1.2 times, DF 2": ("h_df2_x12", "h_df2_x12_r2")}
+              "hopper, pile 1.2 times, DF 2": ("h_df2_x12", "h_df2_x12_r2"),
+              "chamber, vibrated fill, DF 2": ("pv_df2",),
+              "chamber, loose fill, FT-1's 4 mm land, DF 2": ("pl_df2_l4", "pl_df2_l4_r2")}
     L_ += ["", "Across runs (mean, and the range in brackets):", "",
            "| Condition | Runs | Layer packing | Coverage | Holes > D50 | Solid laid (um) | Dose delivered (mg/mm) | "
            "Solid laid per dose (um per mg/mm) |",
@@ -625,10 +628,11 @@ def figures(rows):
     # the feed's color as in every figure here: chamber blue, tapped chamber aqua, hopper orange
     df2 = [("chamber, loose fill", ("pl_df2", "pl_df2_r2", "pl_df2_two"), "#257de0", "-"),
            ("chamber, tapped fill", ("pt_df2", "pt_df2_r2", "pt_df2_r3"), "#00b894", "-"),
+           ("chamber, vibrated fill", ("pv_df2",), "#00b894", (0, (5, 1.5, 1, 1.5))),   # pre-compacted: tapped's hue
            ("hopper pile, the chamber's nominal dose", ("h_df2", "h_df2_r2", "h_df2_r3"), "#f47230", "-"),
            ("hopper pile, 1.2 times (what a fresh chamber delivers)", ("h_df2_x12", "h_df2_x12_r2"), "#f47230",
             (0, (4, 2))),
-           ("chamber, loose fill, FT-1's 4 mm land", ("pl_df2_l4",), "#257de0", (0, (1, 1.5)))]
+           ("chamber, loose fill, FT-1's 4 mm land", ("pl_df2_l4", "pl_df2_l4_r2"), "#257de0", (0, (1, 1.5)))]
     df1 = [("chamber, loose fill", ("pl_df1",), "#257de0", "-"),
            ("hopper pile, the chamber's nominal dose", ("h_df1",), "#f47230", "-")]
     g = GEOM["plate"]
