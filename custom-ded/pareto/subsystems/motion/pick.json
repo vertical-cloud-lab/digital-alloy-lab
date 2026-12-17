@@ -1,0 +1,53 @@
+{
+ "subsystem": "motion",
+ "fast_track_assumption": {
+  "rows": ["M-LINKIT"],
+  "cost_expected": 2500,
+  "lead_weeks_expected": 3,
+  "summary": "Ballscrew XYZ linear-module kit (300 mm, closed-loop steppers) + controller, $1,500/$2,500/$5,000, 2/3/5 weeks, 60 build hours, payload 10 kg, all estimate; precision stages (M-PRECSTAGE, Zaber/Newport, $9,408/$11,819/$26,500) as the fast alternative; M-CNCCONV and M-UR12E on no front."
+ },
+ "verdict": "partly confirmed",
+ "verdict_why": "The layout (XY ball-screw table under a fixed head, Z on the roof), the FSL120-class modules and the closed-loop steppers hold: FUYU's own FSL120 listing rates 100 kg horizontal and 50 kg vertical against the table's 29 kg and the head's 15 kg, and the three drives cost $233.17 live. The cost and lead do not: the FSL120 lists at $766 a module (the BOM estimated $350 and $300), so the kit is $3,951 expected with duty and freight, and ocean freight alone is 17-24 days (6 weeks expected). The precision-stage alternative keeps its price but fails CuDED-1's gates: built-in controllers (no step/dir for LinuxCNC), a 30 N m moment rating under the head's 44 N m, and the X-LSM's 25 kg and 55 N.",
+ "pick": {
+  "rows": ["M-LINKIT"],
+  "cost_low": 3566.27,
+  "cost_expected": 3950.78,
+  "cost_high": 5833.46,
+  "lead_weeks_expected": 6,
+  "why": "Cheapest option on the motion front with risk <= 0.40 and nozzle error <= 150 um: the maker's listing with published ratings, a fully enclosed body against powder, and the module the CAD already models. Re-read under the fast track's id, so it drops into a scratch copy of the fast track as is."
+ },
+ "runner_up": {
+  "rows": ["M-VELMEX"],
+  "cost_expected": 6028.28,
+  "why": "Velmex BiSlide stages driven by the same closed-loop steppers: lowest nozzle error (77 um: 4 um repeatability, 13 um backlash, 10,272 N m per degree), 136 kg / 45 kg / 56.5 N m, -18 to 82 C, US-made, about 3 weeks; price is an estimate (RFQ only)."
+ },
+ "delta_vs_fast_track_expected_usd": 1450.78,
+ "replaces_fast_track_rows": {"M-LINKIT": "M-LINKIT"},
+ "adds_rows": [],
+ "bom_changes": [
+  {"line": "M01", "action": "replace", "subsystem": "Motion",
+   "change": "price the two XY modules at FUYU's own FSL120 listing (300 mm stroke, enclosed, 100 kg horizontal)",
+   "old": "2 x $350.00 = $700.00 (ext low $400.00, high $9,000.00), estimate",
+   "new": "2 x $766.00 = $1,532.00 (ext low $529.38: 2 x HGR20 heavy-duty table with dust cover $264.69; high $1,826.38: 2 x AliExpress FSL120 $913.19), listing",
+   "new_ext_low_usd": 529.38, "new_ext_price_usd": 1532.00, "new_ext_high_usd": 1826.38,
+   "source": "https://www.alibaba.com/product-detail/_60770139692.html ($766 for 1-99 pieces, read 2026-12-17 04:29 UTC); https://www.aliexpress.us/w/wholesale-HGR20-SFU1610-ball-screw-linear-module-300mm.html ($264.69, 04:18 UTC); https://www.aliexpress.us/w/wholesale-FSL120-ball-screw-linear-module.html ($913.19, 04:16 UTC)"},
+  {"line": "M02", "action": "replace", "subsystem": "Motion",
+   "change": "price the 200 mm Z at the same FSL120 listing (50 kg vertical; the listing's price covers 50-1500 mm)",
+   "old": "$300.00 (ext low $200.00, high $2,500.00), estimate",
+   "new": "$766.00 (ext low $357.77: AliExpress HGR20 Z module; high $913.19: AliExpress FSL120), listing",
+   "new_ext_low_usd": 357.77, "new_ext_price_usd": 766.00, "new_ext_high_usd": 913.19,
+   "source": "https://www.alibaba.com/product-detail/_60770139692.html ($766, read 2026-12-17 04:29 UTC); https://www.aliexpress.us/w/wholesale-HGR20-SFU1610-ball-screw-linear-module-300mm.html ($357.77, 04:18 UTC)"},
+  {"line": "new-M-LINKIT", "action": "add", "subsystem": "Motion",
+   "change": "import duty (25 %, estimate, as the BOM's L02 allowance) and freight for the three Chinese modules",
+   "old": "none",
+   "new": "$874.50 = 25 % of $2,298.00 + $300 freight (low $263.79 = 25 % of the low modules + $42 ocean minimum; high $1,284.89 = 25 % of $2,739.57 + $600), estimate",
+   "new_ext_low_usd": 263.79, "new_ext_price_usd": 874.50, "new_ext_high_usd": 1284.89,
+   "source": "https://www.alibaba.com/product-detail/_60770139692.html (ocean freight from $0.84/kg with a 50 kg minimum, 17-24 days, read 2026-12-17 04:29 UTC); duty rate and freight above the minimum are estimates"}
+ ],
+ "open_questions": [
+  "Sterling: order the FUYU modules early (ocean freight 17-24 days plus production; Chinese New Year 2027-02-06), or ask Velmex for a quote (US-made, about 3 weeks, lowest error)?",
+  "Controls study: the Mesa 7I96S was out of stock at 04:14 UTC on 2026-12-17; the three drives' alarm outputs need three more inputs (on the 7I84U).",
+  "CAD children (motion, bed and heater): the BOM's T03 lists a water-cooled base plate under the heater but the CAD draws none; is there one (it sets the table's thermal growth and puts water hoses on the moving table)?",
+  "CAD children: FUYU's folded-motor FSL120-X drawing is still unread; the CAD's 12 kg per module is an estimate against the listing's 7.3 kg."
+ ]
+}

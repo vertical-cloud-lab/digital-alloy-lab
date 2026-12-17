@@ -1,0 +1,57 @@
+utc,url,method,what,result
+2026-12-17 04:14 UTC,https://www.zaber.com/products/linear-stages/X-LRQ-E,webfetch,"Zaber X-LRQ-E family: X-LRQ300 $4,077, X-LRQ150 $3,515, lead 1-5 days, 100 kg load, built-in controller",ok
+2026-12-17 04:14 UTC,https://www.zaber.com/products/linear-stages/X-LRQ-E/specs?part=X-LRQ300HL-E01,webfetch,"X-LRQ300HL-E01 specs: 55 um accuracy, <5 um repeatability, <25 um backlash, 110 mm/s, 1000 N centered, 30 N m moments, 0-50 C",ok
+2026-12-17 04:14 UTC,https://www.velmex.com/Products/BiSlide/BiSlide-Price-List.html,webfetch,Velmex BiSlide price list (old URL),no price
+2026-12-17 04:14 UTC,https://www.velmex.com/Products/BiSlide/Motorized-BiSlide.html,webfetch,Velmex motorized BiSlide (old URL),no price
+2026-12-17 04:14 UTC,https://teknic.com/products/clearpath-brushless-dc-servo-motors/clearpath-sd/,webfetch,"Teknic ClearPath-SD: SDSK from $199, SDHP from $294, NEMA 23 brake from $245",ok
+2026-12-17 04:14 UTC,https://store.mesanet.com/index.php?route=product/product&path=83_85&product_id=374,webfetch,"Mesa 7I96S $149, out of stock, 5 step/dir, 11 in, 6 out, isolated analog out",ok
+2026-12-17 04:14 UTC,https://www.dmm-tech.com/Dyn4_servo_main.html,webfetch,DMM DYN4 servo page,404
+2026-12-17 04:14 UTC,https://www.omc-stepperonline.com/index.php?route=product/search&search=CL57T,pi-browser,"StepperOnline CL57T: 1-CL57T-S30A-V41 kit $64.34, CL57T-V41 driver $36.39, in stock",ok
+2026-12-17 04:15 UTC,https://velmex.com/products/motorized-bislide-linear-stages,webfetch,Velmex motorized BiSlide family page,no price
+2026-12-17 04:15 UTC,https://www.dmm-tech.com/,webfetch,DMM home page (DYN4 not listed),no price
+2026-12-17 04:15 UTC,https://www.omc-stepperonline.com/search/closed%20loop%20brake%20nema%2023,pi-browser,"StepperOnline brake motors: 23HS30-5004D-E1000-B280 $68.10 (2.0 N m, 2.8 N m brake), in stock",ok
+2026-12-17 04:15 UTC,https://www.omc-stepperonline.com/search/ball%20screw%20linear%20stage,pi-browser,StepperOnline linear stages: no 300 mm module rated for the table load,no match
+2026-12-17 04:15 UTC,https://www.omc-stepperonline.com/search/servo%20motor%20kit%20400w,pi-browser,"StepperOnline AC servo kits: A6-RS400H2A1-M17 $98.43, A6-RS400H2B1-M17 (brake) $121.56, T6 $192.56",ok
+2026-12-17 04:15 UTC,https://www.thorlabs.com/newgrouppage9.cfm?objectgroup_id=7652,webfetch,Thorlabs LTS stages (script-rendered),no data
+2026-12-17 04:15 UTC,https://www.newport.com/p/ILS250CC,webfetch,"Newport ILS250CC $7,215, 3 weeks, 250 mm, 250 N centered, DC servo; IMS300CC $9,042, 8 weeks",ok
+2026-12-17 04:16 UTC,https://www.omc-stepperonline.com/search/linear%20module%20300mm,pi-browser,StepperOnline linear module 300 mm,no match
+2026-12-17 04:16 UTC,https://www.omc-stepperonline.com/search/LKN,pi-browser,"StepperOnline LKN60 KK module (30/10 kg) 60 mm stroke only, out of stock; 510 mm discontinued",no match
+2026-12-17 04:16 UTC,https://www.thorlabs.com/thorproduct.cfm?partnumber=LTS300C,webfetch,Thorlabs LTS300C (script-rendered),no data
+2026-12-17 04:16 UTC,https://openbuildspartstore.com/products/c-beam-linear-actuator-bundle.js,webfetch,OpenBuilds part store,redirect to openbuilds.com
+2026-12-17 04:16 UTC,https://www.aliexpress.us/w/wholesale-FSL120-ball-screw-linear-module.html,pi-browser,"AliExpress FSL120 search: 'For FSL120 ... 100kg ... 1500mm' $908.49-913.19; HGR20 module 100-850 mm from $165.16",ok
+2026-12-17 04:17 UTC,https://www.alibaba.com/trade/search?SearchText=FUYU+FSL120+ball+screw+linear+module+300mm,pi-browser,Alibaba search FUYU FSL120 (mixed results),ok
+2026-12-17 04:17 UTC,https://www.fuyumotion.com/,webfetch,FUYU home page,no price
+2026-12-17 04:18 UTC,https://www.aliexpress.us/w/wholesale-HGR20-SFU1610-ball-screw-linear-module-300mm.html,pi-browser,"AliExpress HGR20 tables: 300 mm HGR20/SFU1605 $157.53; 250 kg heavy duty with dust cover $264.69; Z-axis HGR20 module $357.77; MHTNC $392.12",ok
+2026-12-17 04:19 UTC,https://www.aliexpress.us/item/2255800131338172.html,pi-browser,AliExpress 300 mm HGR20 product page,empty page
+2026-12-17 04:19 UTC,https://www.aliexpress.us/item/3256805926434808.html,pi-browser,AliExpress enclosed module product page,empty page
+2026-12-17 04:20 UTC,https://www.aliexpress.us/item/2255800131338172.html,pi-browser,same page as HTML (no SKU price data),empty page
+2026-12-17 04:20 UTC,https://www.alibaba.com/trade/search?SearchText=Chengdu+Fuyu+FSL120+linear+module,pi-browser,Alibaba search for FUYU's FSL120 (links collected),ok
+2026-12-17 04:20 UTC,https://www.fuyumotion.com/ball-screw-linear-guide/,webfetch,FUYU ball-screw category,no price
+2026-12-17 04:20 UTC,https://www.fuyumotion.com/heavy-duty-series/,webfetch,FUYU heavy-duty series list,no price
+2026-12-17 04:20 UTC,https://www.hiwin.us/product-category/linear-motion/single-axis-robots/,webfetch,HIWIN US single-axis robots,redirect then 404
+2026-12-17 04:21 UTC,https://www.fuyumotion.com/heavy-duty-compact-ball-screw-linear-axis-robot-arm-product/,webfetch,"FUYU FSL120 page: 50-1500 mm, 0.01 mm, 200 mm/s, 100 kg, G1610/G2020, fully enclosed",ok (no price)
+2026-12-17 04:21 UTC,https://www.directindustry.com/prod/fuyu-technology/product-197091-1987387.html,webfetch,DirectIndustry FSL120E40010C7,blocked (403)
+2026-12-17 04:21 UTC,https://www.directindustry.com/prod/fuyu-technology/product-197091-1987387.html,pi-browser,"DirectIndustry FSL120E40010C7: 0.02 mm, 500 mm/s, 100 kg; price on request",quote only
+2026-12-17 04:22 UTC,https://directindustry.com/prod/fuyu-technology/product-197091-1986787.html,pi-browser,DirectIndustry FSL120XY-S cross table: price on request,quote only
+2026-12-17 04:23 UTC,https://www.alibaba.com/product-detail/KNK-KTH-Width-40-120mm-Dust_1601935446701.html,pi-browser,"KNK KTH dust-proof module $89.99-459.99; KNK KD fully sealed 70-120 kg $199.99-689.99; ocean freight from $0.84/kg (50 kg min), 17-24 days",ok
+2026-12-17 04:24 UTC,https://www.alibaba.com/product-detail/Width-120mm-Embedded-Rail-TBI-Ball_1601142437077.html,pi-browser,"TBI JTG12 120 mm module (C7, 16 or 20 mm screw) $169.10-349.80, shipping $4.25-24.25, guaranteed delivery Jan 23-Feb 21",ok
+2026-12-17 04:25 UTC,https://www.alibaba.com/product-detail/100-Original-Taiwan-HIWIN-Modul-Sliding_1601261225239.html,pi-browser,"'Original HIWIN KK' listing $119 (1-99), widths 30-130 mm unspecified, shipping $112.99-132.99",ok (not credible as a KK86/KK100 price)
+2026-12-17 04:25 UTC,https://www.alibaba.com/product-detail/High-Precision-KK-Series-Ball-Screw_1601730097547.html,pi-browser,'KK series' listing at $2.61 (placeholder price),bait price
+2026-12-17 04:25 UTC,https://www.zaber.com/products/linear-stages/X-LSM-E,webfetch,"Zaber X-LSM200 $3,136, 25 kg max load, 55 N thrust, 1-5 days",ok
+2026-12-17 04:25 UTC,https://tormach.com/440m,webfetch,"Tormach 440M from $8,963; travel 254 x 159 x 254 mm; table 68 kg",ok
+2026-12-17 04:25 UTC,https://www.trcelectronics.com/View/Mean-Well/LRS-350-48.shtml,webfetch,Mean Well LRS-350-48 (re-read of the audit's $36.11),blocked (429)
+2026-12-17 04:26 UTC,https://www.machinio.com/cat/haas-mini-mill,webfetch,used Haas Mini Mill listings,blocked (403)
+2026-12-17 04:26 UTC,websearch: HIWIN KK8610 300mm single axis robot price USD,websearch,KK8610 prices,no new price
+2026-12-17 04:26 UTC,https://proax.ca/en/product/2131016/hiwkk8610c340a2fecs0,webfetch,HIWIN KK8610C-340A2-FECS0 at Proax,no price (Price N/A)
+2026-12-17 04:26 UTC,https://nextdayautomation.com/products/used-hiwin-kk8610c-340-linear-motion-ball-screw-single-axis-robot-t-225mm-lead-10mm.js,curl,"used HIWIN KK8610C-340 (225 mm travel) $400.00, 1 available",ok
+2026-12-17 04:26 UTC,https://openbuildspartstore.com/,curl,OpenBuilds part store,301 to openbuilds.com (no DNS)
+2026-12-17 04:26 UTC,https://ooznest.co.uk/search/suggest.json,curl,Ooznest/Bulkman3D Shopify search JSON,not Shopify
+2026-12-17 04:27 UTC,https://ooznest.co.uk/?s=c-beam+linear+actuator&post_type=product,webfetch,"Ooznest C-Beam screw-drive actuators: 344 mm travel GBP 125.10-128.76",ok
+2026-12-17 04:27 UTC,https://us.misumi-ec.com/vona2/result/?Keyword=single%20axis%20actuator%20ball%20screw%20300mm,pi-browser,"MISUMI single-axis actuators: 34 products, cover option, ship 0-43 days; prices not rendered",no price
+2026-12-17 04:27 UTC,https://www.aliexpress.us/w/wholesale-ball-screw-bellows-dust-cover.html,pi-browser,"AliExpress screw covers: spiral steel covers $13.65-41.19, round bellows $10.16",ok
+2026-12-17 04:27 UTC,https://www.igus.com/product/drylin-shtp,webfetch,igus drylin SHT,404
+2026-12-17 04:28 UTC,https://www.zaber.com/products/linear-stages/X-LRQ-E,webfetch,"Zaber X-LRQ-E: built-in controller, daisy-chained; no step/dir input stated",ok
+2026-12-17 04:28 UTC,https://velmex.com/product/bislide-motorized-lead-screw,webfetch,"Velmex BiSlide MN10: 136 kg horizontal, 45 kg vertical, 56.5 N m cantilever, 0.076 mm straight line, 4 um repeatability, 0.013 mm backlash (E01), -18 to 82 C, way covers; price by RFQ",quote only
+2026-12-17 04:29 UTC,websearch: alibaba.com Chengdu Fuyu Technology FSL120 ball screw linear module product-detail,websearch,FUYU's own FSL120 listing,found
+2026-12-17 04:29 UTC,https://www.alibaba.com/product-detail/_60770139692.html,pi-browser,"FUYU FSL120 (Chengdu Fuyu Technology): $766 (1-99), $525 (100+); 100 kg horizontal, 50 kg vertical, 0.01 mm, 2050 N thrust, 7.3 kg; ocean freight from $0.84/kg (50 kg min), 17-24 days",ok
+2026-12-17 04:21 UTC,websearch: FUYU FSL120 ball screw linear module 300mm stroke price,websearch,FSL120 price,no price
