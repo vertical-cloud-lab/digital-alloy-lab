@@ -1,7 +1,7 @@
 slug: ornl-tcr-sprint-lpbf-in718-top-manifold
 part: TCR sprint prototype core top manifold (LPBF Alloy 718)
 catalog_id: ornl-tcr-sprint-lpbf-in718-top-manifold
-generated_utc: '2026-12-17T22:16:09Z'
+generated_utc: '2026-12-17T22:30:35Z'
 fidelity:
   grade: D
   reason: No dimension is published. The layout (bolted flange, body with open hexagonal cells around the deck,
@@ -187,6 +187,36 @@ dimensions:
     source: 'est.: S2 Fig. 17, central collection pocket on the underside'
     uncertainty: +-15
     note: central outlet plenum diameter
+  bolt_inset:
+    value: 10
+    unit: mm
+    source: 'est.: bolt circle 10 mm inside the flange edge'
+    uncertainty: +-4
+    note: flange bolt circle inset
+  deck_chamfer:
+    value: 4
+    unit: mm
+    source: 'est.: S1 Fig. 16, eased deck edge'
+    uncertainty: +-3
+    note: deck edge chamfer
+  nozzle_chamfer:
+    value: 2
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: nozzle end chamfer
+  ring_z:
+    value: 40
+    unit: mm
+    source: 'est.: S2 Fig. 17, channel sections at about mid-height of the body'
+    uncertainty: +-15
+    note: height of the distribution ring center above the underside
+  plenum_wall_h:
+    value: 12
+    unit: mm
+    source: 'est.: straight wall of the underside plenum below its conical roof'
+    uncertainty: +-6
+    note: plenum straight wall height
 plausible_features:
 - internal distribution ring with a 45-degree pointed roof, fed by the inlet port and feeding twelve 8 mm down holes
 - central underside plenum with a 45-degree conical roof and a 45-degree outlet leg up into the nozzle
@@ -249,5 +279,5 @@ files:
   step: ornl-tcr-sprint-lpbf-in718-top-manifold.step
   stl: ornl-tcr-sprint-lpbf-in718-top-manifold.stl
   render: render.png
-section_suggestion: a full-size 36 mm patch of the honeycomb deck with one cell row and the ring channel roof (D40
-  plate, 15 mm tall)
+section_suggestion: a full-size 35 mm patch of the honeycomb deck (a few 16 mm cells, 15 mm deep) on D40, or a 15
+  mm slice across the pointed-roof ring channel on T3

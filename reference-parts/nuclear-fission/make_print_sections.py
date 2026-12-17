@@ -59,6 +59,16 @@ SECTIONS = {
          "the modeled 11 x 11-cell patch of the debris filter at full size: 0.45 mm ribs (the drawing's callout), "
          "two lattice layers and a ringed through-hole; the open cells must be cleared of powder"),
     ],
+    "ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes": [
+        ("ring-15mm", "cyl", dict(r=6.0, z0=0.0, z1=15.0), 1.0,
+         "a 15 mm length of the thinnest burst tube at full size: 9.525 mm OD with a 0.254 mm wall, below FT-1's "
+         "0.4 mm near-limit line; the report's other walls (0.381, 0.508 mm) bracket the limit"),
+    ],
+    "lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block": [
+        ("seven-hole-slice-0.8x", "box", dict(x0=-34.0, x1=34.0, y0=-30.0, y1=30.0, z0=0.0, z1=13.75), 0.8,
+         "a slice across the hex block at 0.8x (53 x 46 x 11 mm): the central heat-pipe hole and six heater holes "
+         "with the thin webs between them, the feature that warped in LANL's larger printed sections"),
+    ],
     "westinghouse-am-thimble-plugging-device-byron-1": [
         ("rodlet-tip-15mm", "box", dict(x0=-44.8, x1=-30.8, y0=68.6, y1=82.6, z0=-180.0, z1=-165.0), 1.0,
          "the last 15 mm of one printed 316L rodlet at full size: the reduced tip and conical point (print it "

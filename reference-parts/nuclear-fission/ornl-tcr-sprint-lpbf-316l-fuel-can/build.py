@@ -51,6 +51,13 @@ d.update({
     'tab_w': Dim(6.0, 'est.: S1 Fig. 12a', '+-2', note='spring tab width'),
     'tab_slit': Dim(0.8, 'est.: slit cut through the outer wall around each tab', '+-0.3', note='spring tab slit width'),
     'tab_rows': Dim(6, 'est.: S1 Fig. 12a shows rows of tabs along the whole can', '+-2', unit='count', note='spring tab rows per face'),
+
+    'web_end_margin': Dim(1.5, 'est.: webs stop short of the corners by the gap plus this margin', '+-1', note='zigzag web end margin'),
+    'cap_rim': Dim(0.8, 'est.: solid rim between the lattice holes and the inner wall', '+-0.4', note='cap rim width'),
+    'cup_taper': Dim(2.5, 'est.: S1 Fig. 12a, the cup narrows toward the cap', '+-1', note='cup radius reduction from top to bottom'),
+    'cup_wall': Dim(1.2, 'est.', '+-0.4', note='cup lip wall'),
+    'cup_bore': Dim(4.0, 'est.: S1 Fig. 12a, a small hole in the bottom of each cup', '+-2', note='cup bottom bore'),
+    'cup_floor': Dim(1.5, 'est.', '+-0.5', note='cup floor thickness'),
 })
 v = lambda k: float(d[k].value)
 
@@ -112,7 +119,7 @@ for i in range(len(P)):
     el = math.hypot(bx - ax, by - ay)
     ux, uy = (bx - ax) / el, (by - ay) / el
     nx, ny = -uy, ux
-    m0 = g + 1.5
+    m0 = g + v('web_end_margin')
     k = int((el - 2 * m0) // g)
     if k < 1:
         continue
@@ -135,7 +142,7 @@ body = body.union(cq.Workplane("XY").polyline(Pin).close().extrude(v('floor_t'))
 # lattice cap in the top of the cavity
 Pc = offset(P, to + g + ti)
 cap = cq.Workplane("XY").workplane(offset=L - v('cap_t')).polyline(Pc).close().extrude(v('cap_t'))
-Pm = offset(P, to + g + ti + 0.8)
+Pm = offset(P, to + g + ti + v('cap_rim'))
 pitch, hole = v('cap_cell'), v('cap_cell') - v('cap_bar')
 holes = []
 nmax = int(R // pitch) + 2
@@ -151,8 +158,8 @@ cap = cap.cut(cq.Workplane("XY").workplane(offset=L - v('cap_t') - 1).pushPoints
               .extrude(v('cap_t') + 2))
 body = body.union(cap)
 # conical cup on the cap
-ro, rb, h = v('cup_od') / 2, v('cup_od') / 2 - 2.5, v('cup_h')
-cup = (cq.Workplane("XZ").polyline([(rb, 0), (ro, h), (ro - 1.2, h), (2.0, 1.5), (2.0, 0)]).close()
+ro, rb, h = v('cup_od') / 2, v('cup_od') / 2 - v('cup_taper'), v('cup_h')
+cup = (cq.Workplane("XZ").polyline([(rb, 0), (ro, h), (ro - v('cup_wall'), h), (v('cup_bore') / 2, v('cup_floor')), (v('cup_bore') / 2, 0)]).close()
        .revolve(360, (0, 0, 0), (0, 1, 0)).translate((0, 0, L)))
 body = body.union(cup)
 # spring tabs: U-shaped slits through the outer wall on the three flat arm ends
@@ -197,8 +204,8 @@ part = Part(
     view=(1, -1, 2.0),
     role='One of 24 placeholder fuel housings of the TCR sprint core: double-walled can that holds the fuel, with coolant passages between the walls, external spring tabs that center it during loading and a printed cap welded on after fuel insertion [S1]',
     method='Wye can of the sprint core (S1 Fig. 12, S2 Fig. 18), not the earlier simple hex cans of S1 Fig. 11a. The outline is a hexagon whose three alternate sides carry V notches. The 2D section (outer wall, coolant gap with zigzag webs, inner wall) is one CadQuery sketch extruded to the can length. A floor closes the fuel cavity, a square-grid lattice cap and a conical cup sit at the top, and U-shaped slits cut spring tabs into the three flat arm ends. Size is scaled from S1 Fig. 12a against the 245 mm M2 plate (S3); the length is set below the M2 build height.',
-    section_suggestion='a 12 mm tall slice of the can (double wall, webs and one row of spring tabs) fits full size on the D40 plate, or the lattice cap end on T3',
-    print_note='The 250 mm can is far taller than any FT-1 bed. Print a 12-15 mm slice of the full-size cross section upright on the D40 plate (44 mm across corners needs the T3 plate if the slice keeps the arms whole): it tests the 1 mm double wall, the 0.8 mm zigzag webs and the spring-tab slits, which are the features that matter for the real part. The coolant gap is open at both ends, so it clears of powder.',
+    section_suggestion='a 10 mm tall slice of the full-size cross section (double wall, zigzag webs, one row of spring-tab slits) on the T3 plate (44 x 38 mm footprint)',
+    print_note='The 250 mm can is far taller than any FT-1 bed. Print a 10 mm slice of the full-size cross section upright on the T3 plate (the 44 x 38 mm wye is too wide for the D40 plate): it tests the 1 mm double wall, the 0.8 mm zigzag webs and the spring-tab slits, which are the features that matter for the real part. The coolant gap is open at both ends, so it clears of powder.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

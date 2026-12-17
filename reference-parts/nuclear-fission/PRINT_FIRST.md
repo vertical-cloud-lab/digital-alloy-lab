@@ -25,13 +25,15 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 | # | Part | Grade | Status | Piece (full size unless noted) | Bed | What it tests |
 |---|---|---|---|---|---|---|
 | 1 | [ORNL LPBF 316H HFIR irradiation capsule ("rabbit")](ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/RECONSTRUCTION.md) | B | irradiated in HFIR to about 1 and 2 dpa and removed intact (2024-2025) | [whole part, 64 x 11 x 11 mm](ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/print/whole-part.png) | T3 | the whole in-reactor part: an 11 mm thin-walled housing built lying down (the top of the bore is an overhang) and a perforated end cap |
-| 2 | [ORNL LPBF 316L pressure-limiting rabbit capsule](ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule/RECONSTRUCTION.md) | B | accepted for HFIR insertion (2025) | [whole part, 64 x 11 x 11 mm](ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule/print/whole-part.png) | T3 | the same housing in 316L with a printed rupture-wall end cap: wall thickness against the drawing values |
+| 2 | [ORNL LPBF 316L pressure-limiting rabbit capsule](ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule/RECONSTRUCTION.md) | B | accepted for HFIR insertion (2025) | [whole part, 64 x 11 x 11 mm](ornl-lpbf-316l-hfir-pressure-limiting-rabbit-capsule/print/whole-part.png) | T3 | the same housing in 316L with a printed rupture-wall end cap; the 0.16 mm rupture wall is below FT-1's resolution, so it shows where FT-1 stops |
 | 3 | [Westinghouse AM debris-filtering bottom nozzle (AMBN)](westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md) | C | lead use assemblies in Farley and a second US plant since 2024; examined in fall 2025 and reinserted | [filter strip, 8 x 3 cells, 101 x 38 x 11 mm](westinghouse-am-bottom-nozzle-ambn-farley/print/filter-strip-8x3-cells.png) | T3 | 12.6 mm cells, 1 mm debris-mesh struts bridging the open cells, and three thimble and instrument bosses with screw holes |
 | 4 | [NUCOBAM / Framatome LPBF 316L debris filter](nucobam-framatome-lpbf-316l-debris-filter-demonstrator/RECONSTRUCTION.md) | C | demonstrator printed and checked; its material was irradiated in BR2 | [11 x 11-cell patch, 44 x 44 x 10 mm](nucobam-framatome-lpbf-316l-debris-filter-demonstrator/print/whole-patch.png) | T3 | 0.45 mm ribs (the drawing's callout, just above the near-limit line) in two lattice layers, and clearing powder from about 120 open cells |
 | 5 | [Krško fire-pump impeller (Siemens)](siemens-am-fire-pump-impeller-krsko/RECONSTRUCTION.md) | C | in service at Krško since January 2017, the first printed part in a commercial nuclear plant | [whole part at 0.36x, 39 x 39 x 11 mm](siemens-am-fire-pump-impeller-krsko/print/whole-part-0.36x.png) | T3 | a closed impeller at reduced scale: six blades between two shrouds, and closed passages to clear |
 | 6 | [ORNL LPBF 316H molten-salt corrosion liner capsule (for ATR)](ornl-lpbf-316h-inl-atr-molten-salt-corrosion-liner-capsule/RECONSTRUCTION.md) | C | five liners delivered to INL for machining and ATR testing (FY26) | [axial slab, 108 x 20 x 11 mm](ornl-lpbf-316h-inl-atr-molten-salt-corrosion-liner-capsule/print/axial-slab-108mm.png) | T3 | the liner and housing walls built lying down, opened by the cut |
 | 7 | [EPRI / Westinghouse LPBF 316L ring flange (ASME data package)](epri-westinghouse-lpbf-316l-ring-flange-end-connection-asme-data-package/RECONSTRUCTION.md) | C | built and sectioned for EPRI's ASME Section III data package (2020) | [gasket-face coupon, 68 x 47 x 11 mm](epri-westinghouse-lpbf-316l-ring-flange-end-connection-asme-data-package/print/flange-face-coupon.png) | T3 | an octagonal ring-joint groove and a 25.4 mm bolt hole, as a code data package would measure them |
 | 8 | [Westinghouse thimble-plugging device, printed rodlets](westinghouse-am-thimble-plugging-device-byron-1/RECONSTRUCTION.md) | C | in Byron 1 from March 2020 to fall 2024 (three cycles); now in post-irradiation examination | [rodlet tip, 8.5 x 8.5 x 15 mm](westinghouse-am-thimble-plugging-device-byron-1/print/rodlet-tip-15mm.png) | D40 or T3 | the reduced tip and conical point of a printed 316L rodlet, built point-up |
+| 9 | [ORNL TCR LPBF 316L thin-wall burst tubes](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/RECONSTRUCTION.md) | B | 20 tubes burst-tested to 1,200 °C (2019) | [15 mm ring, 9.5 mm OD](ornl-tcr-lpbf-316l-thin-wall-fuel-clad-burst-tubes/print/ring-15mm.png) | D40 or D25 | a 0.254 mm wall standing 15 mm tall, near FT-1's limit; the report's 0.381 and 0.508 mm walls are the next prints |
+| 10 | [LANL/ORNL LPBF 316L seven-hole microreactor block](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/RECONSTRUCTION.md) | C | heated with a sodium heat pipe at INL's SPHERE (24 h, to 675 °C, 2022) | [cross-section slice at 0.8x, 53 x 46 x 11 mm](lanl-ornl-lpbf-316l-microreactor-seven-hole-monolith-block/print/seven-hole-slice-0.8x.png) | T3 | seven holes with thin webs between them, a heat-pipe core feature that warped in larger printed sections |
 
 ## Why these
 
@@ -57,6 +59,13 @@ channel under 0.8 mm is near the limit and one under 0.4 mm is below it.
 8. **Thimble-plugging device rodlet.** The first printed fuel-assembly part in a US reactor. Only the rodlets were
    printed (onto a wrought 304 plate), so the piece is a rodlet tip. It is the smallest and simplest piece here, a
    quick first 316L print.
+9. **TCR burst tubes.** ORNL burst-tested twenty printed 316L cladding tubes with walls of 0.254, 0.381 and
+   0.508 mm, and the walls are stated (grade B). A 15 mm ring of the thinnest is a direct test of how thin a wall
+   FT-1 can stand up, against a published reference.
+10. **Microreactor block.** A printed 316L monolith with a central heat-pipe hole and six heater holes, tested
+   with a sodium heat pipe. The slice tests the thin webs between holes. LANL's larger printed sections (37 heat
+   pipes, about 1.5 mm webs) warped out of tolerance, according to LANL report LA-UR-23-23350 as summarized in the
+   [Edison advanced-reactors answer](edison/advanced-reactors/answer.md); we could not open the report itself.
 
 ## Not printable yet, and why
 

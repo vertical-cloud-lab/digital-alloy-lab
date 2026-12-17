@@ -47,6 +47,12 @@ d.update({
     'rib_t': Dim(3, 'est.: S1 Fig. 14b-d, thin radial webs between the seats', '+-1', note='rib thickness'),
     'coolant_hole_d': Dim(3, 'est.: S1 Fig. 14b-d, rows of small holes in the floor of each cell', '+-1', note='coolant hole diameter'),
     'drain_d': Dim(6, 'est.: S1 Fig. 14b shows a radial channel; drawn as a powder-removal port into the plenum (plugged in service, est.)', '+-3', note='radial port diameter'),
+
+    'base_corner_r': Dim(22, 'est.: S1 Fig. 13b and S2 Fig. 18, rounded corners of the square base', '+-8', note='square base corner radius'),
+    'corner_hole_inset': Dim(14, 'est.: S1 Fig. 13b', '+-5', note='corner hole center inset from each edge'),
+    'plenum_floor': Dim(6, 'est.: bottom wall under the plenum', '+-3', note='plenum floor height above the base'),
+    'plenum_side_wall': Dim(4, 'est.: extra wall between the plenum and the rim', '+-2', note='plenum side wall beyond the rim thickness'),
+    'seat_hole_floor': Dim(2, 'est.: seat holes are blind, stopping above the pocket floor', '+-1', note='seat hole stop above the pocket floor'),
 })
 v = lambda k: float(d[k].value)
 
@@ -54,14 +60,14 @@ v = lambda k: float(d[k].value)
 D = v('manifold_outer_diameter')
 H = v('height')
 sq, bt = v('square_base'), v('base_t')
-base = cq.Workplane("XY").rect(sq, sq).extrude(bt).edges("|Z").fillet(22)
-hp = sq / 2 - 14
+base = cq.Workplane("XY").rect(sq, sq).extrude(bt).edges("|Z").fillet(v('base_corner_r'))
+hp = sq / 2 - v('corner_hole_inset')
 base = base.cut(cq.Workplane("XY").workplane(offset=-1).pushPoints([(sx * hp, sy * hp) for sx in (-1, 1) for sy in (-1, 1)])
                 .circle(v('corner_hole_d') / 2).extrude(bt + 2))
 body = base.union(cq.Workplane("XY").circle(D / 2).extrude(H))
 # internal plenum with support pins (stands in for the lattice of S2 Fig. 17)
-z_pl = 6.0
-Rpl = D / 2 - v('rim_wall') - 4
+z_pl = v('plenum_floor')
+Rpl = D / 2 - v('rim_wall') - v('plenum_side_wall')
 plenum = cq.Workplane("XY").workplane(offset=z_pl).circle(Rpl).extrude(v('plenum_h'))
 p = v('pin_pitch')
 n = int(Rpl // p) + 1
@@ -77,7 +83,7 @@ centers = [(0.0, 0.0)] + [(v('hex_ring_r') * math.cos(math.radians(30 + 60 * k))
                           for k in range(6)]
 seats = cq.Workplane("XY").workplane(offset=z_pk - 0.01).pushPoints(centers).polygon(6, v('hex_ac')).extrude(v('pocket_depth') + 0.01)
 body = body.union(seats)
-body = body.cut(cq.Workplane("XY").workplane(offset=z_pk + 2).pushPoints(centers).circle(v('hex_hole_d') / 2).extrude(v('pocket_depth')))
+body = body.cut(cq.Workplane("XY").workplane(offset=z_pk + v('seat_hole_floor')).pushPoints(centers).circle(v('hex_hole_d') / 2).extrude(v('pocket_depth')))
 # radial ribs: six between neighboring outer seats (to the rim) and six from the center seat to each outer seat
 ribs = None
 Rin = D / 2 - v('rim_wall') + 0.5
@@ -128,8 +134,8 @@ part = Part(
     view=(1, -1, 1.0),
     role='Lower structure of the TCR sprint core: seats the 24 fuel cans and seven moderator blocks and turns the helium coolant around between the down-flow and up-flow channels [S1][S2]',
     method='Round cup on a square base (S1 Fig. 13b; S2 Fig. 16, 18). A can-seat pocket inside the rim holds seven hexagonal seats (one central, six on a ring, S1 Fig. 14) joined by radial ribs; cells between them carry small coolant holes into a closed plenum below, where the coolant turns (S2 Fig. 17). The lattice that S2 Fig. 17 draws in the plenum is represented by a grid of support pins. Size from S1 Fig. 14b-d against the 245 mm M2 plate (S3).',
-    section_suggestion='a 36 mm core around the central hexagonal seat (seat, ribs, floor holes and the plenum with its pins) on the D40 plate, 15 mm tall cut from the plenum floor up',
-    print_note='At 220 mm across it is twice FT-1\'s largest plate; the whole part prints only at about 0.2x, where the 3 mm holes and ribs fall to 0.6 mm. Print a full-size 36 mm core instead: the hexagonal seat, ribs, floor holes and a pin-supported patch of plenum roof, which is the overhang that decides whether the plenum prints without internal supports.',
+    section_suggestion='a 35 mm core cut around the central seat (seat, rib roots, floor holes and a pin-supported patch of the plenum), 15 mm tall from the plenum floor up, on the D40 plate',
+    print_note='At 220 mm across it is twice FT-1\'s largest plate; the whole part prints only at about 0.2x, where the 3 mm holes and ribs fall to 0.6 mm. Print a full-size 35 mm core instead: the hexagonal seat, ribs, floor holes and a pin-supported patch of plenum roof, which is the overhang that decides whether the plenum prints without internal supports.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

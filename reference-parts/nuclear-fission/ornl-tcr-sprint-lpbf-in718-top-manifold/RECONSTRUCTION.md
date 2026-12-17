@@ -49,6 +49,11 @@ Flange and body proportions from the core section of S2 Fig. 17, scaled to a bas
 | `feed_n` | 12 count | est.: down-flow feed holes from the ring to the core (S2 Fig. 17) — feed holes | +-6 |
 | `feed_d` | 8 mm | est. — feed hole diameter | +-3 |
 | `plenum_d` | 80 mm | est.: S2 Fig. 17, central collection pocket on the underside — central outlet plenum diameter | +-15 |
+| `bolt_inset` | 10 mm | est.: bolt circle 10 mm inside the flange edge — flange bolt circle inset | +-4 |
+| `deck_chamfer` | 4 mm | est.: S1 Fig. 16, eased deck edge — deck edge chamfer | +-3 |
+| `nozzle_chamfer` | 2 mm | est. — nozzle end chamfer | +-1 |
+| `ring_z` | 40 mm | est.: S2 Fig. 17, channel sections at about mid-height of the body — height of the distribution ring center above the underside | +-15 |
+| `plenum_wall_h` | 12 mm | est.: straight wall of the underside plenum below its conical roof — plenum straight wall height | +-6 |
 
 ## What the evidence pins down
 
@@ -76,8 +81,8 @@ Flange and body proportions from the core section of S2 Fig. 17, scaled to a bas
   - D40 (39.8 mm, 15 mm tall): largest scale 0.092 (up axis z, height 163.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0743 (up axis z, height 163.0 mm)
 - Fine features: smallest wall 0.184 mm at 0.092 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.736 mm at 0.092 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: a full-size 36 mm patch of the honeycomb deck with one cell row and the ring channel roof (D40 plate, 15 mm tall)
+- Full-size section that fits: a full-size 35 mm patch of the honeycomb deck (a few 16 mm cells, 15 mm deep) on D40, or a 15 mm slice across the pointed-roof ring channel on T3
 
 ## Printing it on FT-1
 
-The 280 mm manifold prints only at about 0.17x on FT-1, which would close the 2 mm honeycomb walls to 0.35 mm. Better: a full-size 36 mm patch on the D40 plate holding a few honeycomb cells and a slice of the 45-degree pointed-roof channel; this checks the self-supporting roof that the design depends on.
+The 280 mm manifold prints only at about 0.17x on FT-1, which would close the 2 mm honeycomb walls to 0.35 mm. Better: a full-size 35 mm patch of honeycomb cells on the D40 plate, and an 11 mm slice across the 45-degree pointed-roof ring channel on T3; the second checks the self-supporting roof that the design depends on.

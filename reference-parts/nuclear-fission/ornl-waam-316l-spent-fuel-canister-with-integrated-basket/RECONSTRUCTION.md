@@ -57,8 +57,8 @@ Cylinder of the stated length and diameter with a closed bottom and an open top.
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0343 (up axis x, height 437.93 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0205 (up axis y, height 438.06 mm)
 - Fine features: none flagged
-- Full-size section that fits: a full-size 36 mm patch of shell and a basket-wall tee, 15 mm tall, on the D40 plate
+- Full-size section that fits: a full-size 35 mm patch where a basket wall meets the shell (a tee of two 15 mm walls), 15 mm tall, on the D40 plate
 
 ## Printing it on FT-1
 
-The 438 x 914 mm canister is a WAAM part far beyond FT-1; even 0.1x makes the walls 1.5 mm. The useful FT-1 print is a full-size patch: a 36 mm piece where a basket wall meets the shell (a tee of two 15 mm walls), printed 15 mm tall on D40, to compare LPBF and WAAM microstructure at the same wall size.
+The 438 x 914 mm canister is a WAAM part far beyond FT-1; even 0.1x makes the walls 1.5 mm. The useful FT-1 print is a full-size patch: a 35 mm piece where a basket wall meets the shell (a tee of two 15 mm walls), printed 15 mm tall on D40, to compare LPBF and WAAM microstructure at the same wall size.

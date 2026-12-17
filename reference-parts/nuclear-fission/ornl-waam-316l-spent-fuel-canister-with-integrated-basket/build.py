@@ -72,8 +72,8 @@ part = Part(
     view=(1, -1, 1.4),
     role='Confinement canister with a built-in fuel basket, printed in one piece so it has no long seam or girth welds whose residual stresses drive chloride-induced stress corrosion cracking; drop- and puncture-tested as a transport test unit [S1]',
     method='Cylinder of the stated length and diameter with a closed bottom and an open top. The basket is the 4 x 4 grid seen in the photo of the print (S1 Fig. 11): three walls each way, clipped to the shell bore and fused to it. One thickness (15 mm) for shell, basket walls and bottom brings the volume to 48.5 x 10^6 mm3, about 385 kg at 7.95 g/cm3, against the stated 380 kg.',
-    section_suggestion='a full-size 36 mm patch of shell and a basket-wall tee, 15 mm tall, on the D40 plate',
-    print_note='The 438 x 914 mm canister is a WAAM part far beyond FT-1; even 0.1x makes the walls 1.5 mm. The useful FT-1 print is a full-size patch: a 36 mm piece where a basket wall meets the shell (a tee of two 15 mm walls), printed 15 mm tall on D40, to compare LPBF and WAAM microstructure at the same wall size.',
+    section_suggestion='a full-size 35 mm patch where a basket wall meets the shell (a tee of two 15 mm walls), 15 mm tall, on the D40 plate',
+    print_note='The 438 x 914 mm canister is a WAAM part far beyond FT-1; even 0.1x makes the walls 1.5 mm. The useful FT-1 print is a full-size patch: a 35 mm piece where a basket wall meets the shell (a tee of two 15 mm walls), printed 15 mm tall on D40, to compare LPBF and WAAM microstructure at the same wall size.',
 )
 if __name__ == "__main__":
     finish(part, SHAPE, HERE, tol=0.05, angtol=0.2)

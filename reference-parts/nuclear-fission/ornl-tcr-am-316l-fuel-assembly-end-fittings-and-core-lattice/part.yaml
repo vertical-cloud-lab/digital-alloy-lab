@@ -1,7 +1,7 @@
 slug: ornl-tcr-am-316l-fuel-assembly-end-fittings-and-core-lattice
 part: 'TCR fuel assembly end fittings: printed bottom taper cap and top retainer with handling pintle (316L)'
 catalog_id: ornl-tcr-am-316l-fuel-assembly-end-fittings-and-core-lattice
-generated_utc: '2026-12-17T22:18:15Z'
+generated_utc: '2026-12-17T22:30:41Z'
 fidelity:
   grade: D
   reason: The fuel element the caps serve is dimensioned in the text (79 mm tip to tip, 33.75 mm bore, 102 mm tall;
@@ -194,6 +194,78 @@ dimensions:
     source: 'est.: stand-in build plate that joins the two printed pieces into one solid (not part of the design)'
     uncertainty: ''
     note: stand-in plate thickness
+  shell_overlap:
+    value: 2.0
+    unit: mm
+    source: 'est.: the taper shell meets the seat plate just outside the scallop roots'
+    uncertainty: +-1
+    note: taper top radius beyond the scallop roots
+  window_bottom:
+    value: 6
+    unit: mm
+    source: 'est.: S7 Fig. 2, solid ring at the tip below the windows'
+    uncertainty: +-3
+    note: window start above the tip
+  window_top_margin:
+    value: 8
+    unit: mm
+    source: 'est.: solid band under the seat plate above the windows'
+    uncertainty: +-3
+    note: solid band below the seat
+  tip_bore_wall:
+    value: 3
+    unit: mm
+    source: 'est.: wall left inside the tip ring around the central drain'
+    uncertainty: +-1
+    note: tip ring inner wall
+  kin_pin_r:
+    value: 35
+    unit: mm
+    source: 'est.: kinematic bumps near the lobe tips'
+    uncertainty: +-3
+    note: kinematic bump radius
+  kin_pin_h:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: kinematic bump height
+  retainer_lip_t:
+    value: 3
+    unit: mm
+    source: 'est.: S7 Fig. 2 photo'
+    uncertainty: +-1
+    note: retainer lip thickness
+  spoke_w:
+    value: 5
+    unit: mm
+    source: 'est.: S7 Fig. 2 photo, cross of spokes inside the retainer ring'
+    uncertainty: +-2
+    note: retainer spoke width
+  spoke_h:
+    value: 6
+    unit: mm
+    source: est.
+    uncertainty: +-2
+    note: retainer spoke height
+  pintle_gap:
+    value: 12
+    unit: mm
+    source: 'est.: S7 Fig. 2 photo, opening of the bent strap'
+    uncertainty: +-4
+    note: pintle inner opening
+  piece_gap:
+    value: 12
+    unit: mm
+    source: 'est.: spacing of the two pieces on the stand-in plate (layout only)'
+    uncertainty: ''
+    note: gap between the pieces
+  plate_margin:
+    value: 4
+    unit: mm
+    source: 'est.: stand-in plate margin (layout only)'
+    uncertainty: ''
+    note: stand-in plate margin
 plausible_features:
 - six-window conical taper with a 3 mm shell and fingers that continue the lobes
 - six 7 mm coolant openings under the lobes and three kinematic bumps on the seat
@@ -255,5 +327,5 @@ files:
   step: ornl-tcr-am-316l-fuel-assembly-end-fittings-and-core-lattice.step
   stl: ornl-tcr-am-316l-fuel-assembly-end-fittings-and-core-lattice.stl
   render: render.png
-section_suggestion: the bottom taper cap alone (79 mm) at 0.45x on D40, or its full-size seat plate and hub (a 36
-  mm core) on D40
+section_suggestion: the bottom taper cap alone at about 0.3x on D40 (79 mm across, 50 mm tall), or a full-size 35
+  mm core of its seat plate and hub, 15 mm tall, on D40

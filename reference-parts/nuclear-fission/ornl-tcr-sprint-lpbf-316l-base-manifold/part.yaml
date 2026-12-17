@@ -1,7 +1,7 @@
 slug: ornl-tcr-sprint-lpbf-316l-base-manifold
 part: TCR sprint prototype core base manifold (LPBF 316L, core axis vertical)
 catalog_id: ornl-tcr-sprint-lpbf-316l-base-manifold
-generated_utc: '2026-12-17T22:14:07Z'
+generated_utc: '2026-12-17T22:30:29Z'
 fidelity:
   grade: D
   reason: No dimension is published. The layout (round body on a square base, seven hexagonal moderator seats, radial
@@ -170,6 +170,36 @@ dimensions:
       service, est.)'
     uncertainty: +-3
     note: radial port diameter
+  base_corner_r:
+    value: 22
+    unit: mm
+    source: 'est.: S1 Fig. 13b and S2 Fig. 18, rounded corners of the square base'
+    uncertainty: +-8
+    note: square base corner radius
+  corner_hole_inset:
+    value: 14
+    unit: mm
+    source: 'est.: S1 Fig. 13b'
+    uncertainty: +-5
+    note: corner hole center inset from each edge
+  plenum_floor:
+    value: 6
+    unit: mm
+    source: 'est.: bottom wall under the plenum'
+    uncertainty: +-3
+    note: plenum floor height above the base
+  plenum_side_wall:
+    value: 4
+    unit: mm
+    source: 'est.: extra wall between the plenum and the rim'
+    uncertainty: +-2
+    note: plenum side wall beyond the rim thickness
+  seat_hole_floor:
+    value: 2
+    unit: mm
+    source: 'est.: seat holes are blind, stopping above the pocket floor'
+    uncertainty: +-1
+    note: seat hole stop above the pocket floor
 plausible_features:
 - internal flow-reversal plenum 16 mm tall with a grid of 5 mm support pins standing in for the lattice drawn in
   S2 Fig. 17
@@ -232,5 +262,5 @@ files:
   step: ornl-tcr-sprint-lpbf-316l-base-manifold.step
   stl: ornl-tcr-sprint-lpbf-316l-base-manifold.stl
   render: render.png
-section_suggestion: a 36 mm core around the central hexagonal seat (seat, ribs, floor holes and the plenum with
-  its pins) on the D40 plate, 15 mm tall cut from the plenum floor up
+section_suggestion: a 35 mm core cut around the central seat (seat, rib roots, floor holes and a pin-supported patch
+  of the plenum), 15 mm tall from the plenum floor up, on the D40 plate

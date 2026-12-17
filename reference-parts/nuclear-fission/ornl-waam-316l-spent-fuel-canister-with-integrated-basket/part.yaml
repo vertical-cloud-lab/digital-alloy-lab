@@ -1,7 +1,7 @@
 slug: ornl-waam-316l-spent-fuel-canister-with-integrated-basket
 part: Scaled spent-fuel canister with integrated basket (WAAM 316L test unit)
 catalog_id: ornl-waam-316l-spent-fuel-canister-with-integrated-basket
-generated_utc: '2026-12-17T22:23:12Z'
+generated_utc: '2026-12-17T22:29:18Z'
 fidelity:
   grade: C
   reason: Length (36 in) and diameter (17.25 in) are stated (S1) and the mass (837 lb) too (S2); the basket layout
@@ -138,4 +138,5 @@ files:
   step: ornl-waam-316l-spent-fuel-canister-with-integrated-basket.step
   stl: ornl-waam-316l-spent-fuel-canister-with-integrated-basket.stl
   render: render.png
-section_suggestion: a full-size 36 mm patch of shell and a basket-wall tee, 15 mm tall, on the D40 plate
+section_suggestion: a full-size 35 mm patch where a basket wall meets the shell (a tee of two 15 mm walls), 15 mm
+  tall, on the D40 plate

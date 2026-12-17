@@ -75,7 +75,7 @@ part = Part(
     view=(1, -1, 0.8),
     role='Closed impeller of the pump that circulates molten salt through the heat-source and heat-exchanger loop of Kairos Power\'s scaled prototype [S2]',
     method='Built with the field\'s shared `radial_impeller()` (nf_shapes.py): back shroud and hub, six log-spiral blades, a front shroud coned from the inlet width to the outlet width, a wear-ring neck and a keyed bore. All proportions are typical values for a moderate-specific-speed closed impeller scaled to the estimated diameter; nothing is taken from the photo.',
-    section_suggestion='the whole impeller at about 0.18x on D40, or a full-size 36 mm core (hub, keyed bore, eye neck and blade roots) on D40',
+    section_suggestion='the whole impeller at about 0.18x on D40, or a full-size 35 mm core of the hub around the keyed bore, 15 mm tall, on D40',
     print_note='At 200 mm it prints only at about 0.18x on FT-1, where the 4 mm blades and shrouds become 0.7 mm, still above FT-1\'s wall limit. The closed passages need powder removal through the outlet slots; an open variant (back shroud and blades only) is easier to clear.',
 )
 if __name__ == "__main__":

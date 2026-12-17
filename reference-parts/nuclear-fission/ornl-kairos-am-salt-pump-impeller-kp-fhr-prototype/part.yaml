@@ -1,7 +1,7 @@
 slug: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype
 part: Closed salt pump impeller for Kairos Power's scaled prototype loop (printed at ORNL)
 catalog_id: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype
-generated_utc: '2026-12-17T22:19:26Z'
+generated_utc: '2026-12-17T22:29:14Z'
 fidelity:
   grade: D
   reason: No size, alloy or vane count is public; the one photo (S1, credit Kairos Power) has no scale object and
@@ -194,5 +194,5 @@ files:
   step: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.step
   stl: ornl-kairos-am-salt-pump-impeller-kp-fhr-prototype.stl
   render: render.png
-section_suggestion: the whole impeller at about 0.18x on D40, or a full-size 36 mm core (hub, keyed bore, eye neck
-  and blade roots) on D40
+section_suggestion: the whole impeller at about 0.18x on D40, or a full-size 35 mm core of the hub around the keyed
+  bore, 15 mm tall, on D40

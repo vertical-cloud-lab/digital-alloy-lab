@@ -51,6 +51,18 @@ Seat outline is the stated fuel element envelope (S6): a 79 mm cog with six lobe
 | `pintle_h` | 28 mm | est.: S7 Fig. 2 photo — pintle height above the retainer | +-8 |
 | `pintle_t` | 3 mm | est. — pintle strap thickness | +-1 |
 | `plate_t` | 2 mm | est.: stand-in build plate that joins the two printed pieces into one solid (not part of the design) — stand-in plate thickness |  |
+| `shell_overlap` | 2 mm | est.: the taper shell meets the seat plate just outside the scallop roots — taper top radius beyond the scallop roots | +-1 |
+| `window_bottom` | 6 mm | est.: S7 Fig. 2, solid ring at the tip below the windows — window start above the tip | +-3 |
+| `window_top_margin` | 8 mm | est.: solid band under the seat plate above the windows — solid band below the seat | +-3 |
+| `tip_bore_wall` | 3 mm | est.: wall left inside the tip ring around the central drain — tip ring inner wall | +-1 |
+| `kin_pin_r` | 35 mm | est.: kinematic bumps near the lobe tips — kinematic bump radius | +-3 |
+| `kin_pin_h` | 2.5 mm | est. — kinematic bump height | +-1 |
+| `retainer_lip_t` | 3 mm | est.: S7 Fig. 2 photo — retainer lip thickness | +-1 |
+| `spoke_w` | 5 mm | est.: S7 Fig. 2 photo, cross of spokes inside the retainer ring — retainer spoke width | +-2 |
+| `spoke_h` | 6 mm | est. — retainer spoke height | +-2 |
+| `pintle_gap` | 12 mm | est.: S7 Fig. 2 photo, opening of the bent strap — pintle inner opening | +-4 |
+| `piece_gap` | 12 mm | est.: spacing of the two pieces on the stand-in plate (layout only) — gap between the pieces |  |
+| `plate_margin` | 4 mm | est.: stand-in plate margin (layout only) — stand-in plate margin |  |
 
 ## What the evidence pins down
 
@@ -78,8 +90,8 @@ Seat outline is the stated fuel element envelope (S6): a 79 mm cog with six lobe
   - D40 (39.8 mm, 15 mm tall): largest scale 0.218 (up axis z, height 52.49 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.144 (up axis y, height 87.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the bottom taper cap alone (79 mm) at 0.45x on D40, or its full-size seat plate and hub (a 36 mm core) on D40
+- Full-size section that fits: the bottom taper cap alone at about 0.3x on D40 (79 mm across, 50 mm tall), or a full-size 35 mm core of its seat plate and hub, 15 mm tall, on D40
 
 ## Printing it on FT-1
 
-Neither piece fits FT-1 whole at full size except the top retainer (40 mm lip, 43 mm tall needs about 0.35x height). Print the top retainer and pintle at about 0.35x on D40, or the bottom taper at 0.45x; the windows and fingers of the taper are self-supporting when printed tip down, as drawn.
+Neither piece fits FT-1 whole at full size. Print the top retainer and pintle at about 0.35x on D40 (40 mm lip, 43 mm tall), or the bottom taper at about 0.3x; the windows and fingers of the taper are self-supporting when printed tip down, as drawn.

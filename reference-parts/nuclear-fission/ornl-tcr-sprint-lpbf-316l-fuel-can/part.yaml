@@ -1,7 +1,7 @@
 slug: ornl-tcr-sprint-lpbf-316l-fuel-can
 part: TCR sprint prototype fuel can (wye cross section, double wall, lattice cap)
 catalog_id: ornl-tcr-sprint-lpbf-316l-fuel-can
-generated_utc: '2026-12-17T22:12:52Z'
+generated_utc: '2026-12-17T22:30:23Z'
 fidelity:
   grade: D
   reason: No dimension of the cans is published. The cross section is scaled from S1 Fig. 12a against the stated
@@ -177,6 +177,42 @@ dimensions:
     source: 'est.: S1 Fig. 12a shows rows of tabs along the whole can'
     uncertainty: +-2
     note: spring tab rows per face
+  web_end_margin:
+    value: 1.5
+    unit: mm
+    source: 'est.: webs stop short of the corners by the gap plus this margin'
+    uncertainty: +-1
+    note: zigzag web end margin
+  cap_rim:
+    value: 0.8
+    unit: mm
+    source: 'est.: solid rim between the lattice holes and the inner wall'
+    uncertainty: +-0.4
+    note: cap rim width
+  cup_taper:
+    value: 2.5
+    unit: mm
+    source: 'est.: S1 Fig. 12a, the cup narrows toward the cap'
+    uncertainty: +-1
+    note: cup radius reduction from top to bottom
+  cup_wall:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+    note: cup lip wall
+  cup_bore:
+    value: 4.0
+    unit: mm
+    source: 'est.: S1 Fig. 12a, a small hole in the bottom of each cup'
+    uncertainty: +-2
+    note: cup bottom bore
+  cup_floor:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+    note: cup floor thickness
 plausible_features:
 - zigzag webs between the double walls, 0.8 mm thick at a 3 mm pitch
 - closed 3 mm floor under the fuel cavity with the coolant gap open at both ends
@@ -238,5 +274,5 @@ files:
   step: ornl-tcr-sprint-lpbf-316l-fuel-can.step
   stl: ornl-tcr-sprint-lpbf-316l-fuel-can.stl
   render: render.png
-section_suggestion: a 12 mm tall slice of the can (double wall, webs and one row of spring tabs) fits full size
-  on the D40 plate, or the lattice cap end on T3
+section_suggestion: a 10 mm tall slice of the full-size cross section (double wall, zigzag webs, one row of spring-tab
+  slits) on the T3 plate (44 x 38 mm footprint)

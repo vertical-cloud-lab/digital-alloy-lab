@@ -46,6 +46,12 @@ Wye can of the sprint core (S1 Fig. 12, S2 Fig. 18), not the earlier simple hex 
 | `tab_w` | 6 mm | est.: S1 Fig. 12a — spring tab width | +-2 |
 | `tab_slit` | 0.8 mm | est.: slit cut through the outer wall around each tab — spring tab slit width | +-0.3 |
 | `tab_rows` | 6 count | est.: S1 Fig. 12a shows rows of tabs along the whole can — spring tab rows per face | +-2 |
+| `web_end_margin` | 1.5 mm | est.: webs stop short of the corners by the gap plus this margin — zigzag web end margin | +-1 |
+| `cap_rim` | 0.8 mm | est.: solid rim between the lattice holes and the inner wall — cap rim width | +-0.4 |
+| `cup_taper` | 2.5 mm | est.: S1 Fig. 12a, the cup narrows toward the cap — cup radius reduction from top to bottom | +-1 |
+| `cup_wall` | 1.2 mm | est. — cup lip wall | +-0.4 |
+| `cup_bore` | 4 mm | est.: S1 Fig. 12a, a small hole in the bottom of each cup — cup bottom bore | +-2 |
+| `cup_floor` | 1.5 mm | est. — cup floor thickness | +-0.5 |
 
 ## What the evidence pins down
 
@@ -74,8 +80,8 @@ Wye can of the sprint core (S1 Fig. 12, S2 Fig. 18), not the earlier simple hex 
   - D40 (39.8 mm, 15 mm tall): largest scale 0.138 (up axis x, height 44.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0804 (up axis x, height 44.0 mm)
 - Fine features: smallest wall 0.231 mm at 0.289 scale: near FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.231 mm at 0.289 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: a 12 mm tall slice of the can (double wall, webs and one row of spring tabs) fits full size on the D40 plate, or the lattice cap end on T3
+- Full-size section that fits: a 10 mm tall slice of the full-size cross section (double wall, zigzag webs, one row of spring-tab slits) on the T3 plate (44 x 38 mm footprint)
 
 ## Printing it on FT-1
 
-The 250 mm can is far taller than any FT-1 bed. Print a 12-15 mm slice of the full-size cross section upright on the D40 plate (44 mm across corners needs the T3 plate if the slice keeps the arms whole): it tests the 1 mm double wall, the 0.8 mm zigzag webs and the spring-tab slits, which are the features that matter for the real part. The coolant gap is open at both ends, so it clears of powder.
+The 250 mm can is far taller than any FT-1 bed. Print a 10 mm slice of the full-size cross section upright on the T3 plate (the 44 x 38 mm wye is too wide for the D40 plate): it tests the 1 mm double wall, the 0.8 mm zigzag webs and the spring-tab slits, which are the features that matter for the real part. The coolant gap is open at both ends, so it clears of powder.

@@ -66,7 +66,7 @@ Built with the field's shared `radial_impeller()` (nf_shapes.py): back shroud an
   - D40 (39.8 mm, 15 mm tall): largest scale 0.179 (up axis z, height 66.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.104 (up axis z, height 66.0 mm)
 - Fine features: none flagged
-- Full-size section that fits: the whole impeller at about 0.18x on D40, or a full-size 36 mm core (hub, keyed bore, eye neck and blade roots) on D40
+- Full-size section that fits: the whole impeller at about 0.18x on D40, or a full-size 35 mm core of the hub around the keyed bore, 15 mm tall, on D40
 
 ## Printing it on FT-1
 

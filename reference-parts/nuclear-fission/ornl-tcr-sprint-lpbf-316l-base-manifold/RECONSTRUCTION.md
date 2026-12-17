@@ -45,6 +45,11 @@ Round cup on a square base (S1 Fig. 13b; S2 Fig. 16, 18). A can-seat pocket insi
 | `rib_t` | 3 mm | est.: S1 Fig. 14b-d, thin radial webs between the seats — rib thickness | +-1 |
 | `coolant_hole_d` | 3 mm | est.: S1 Fig. 14b-d, rows of small holes in the floor of each cell — coolant hole diameter | +-1 |
 | `drain_d` | 6 mm | est.: S1 Fig. 14b shows a radial channel; drawn as a powder-removal port into the plenum (plugged in service, est.) — radial port diameter | +-3 |
+| `base_corner_r` | 22 mm | est.: S1 Fig. 13b and S2 Fig. 18, rounded corners of the square base — square base corner radius | +-8 |
+| `corner_hole_inset` | 14 mm | est.: S1 Fig. 13b — corner hole center inset from each edge | +-5 |
+| `plenum_floor` | 6 mm | est.: bottom wall under the plenum — plenum floor height above the base | +-3 |
+| `plenum_side_wall` | 4 mm | est.: extra wall between the plenum and the rim — plenum side wall beyond the rim thickness | +-2 |
+| `seat_hole_floor` | 2 mm | est.: seat holes are blind, stopping above the pocket floor — seat hole stop above the pocket floor | +-1 |
 
 ## What the evidence pins down
 
@@ -72,8 +77,8 @@ Round cup on a square base (S1 Fig. 13b; S2 Fig. 16, 18). A can-seat pocket insi
   - D40 (39.8 mm, 15 mm tall): largest scale 0.116 (up axis z, height 42.0 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0671 (up axis z, height 42.0 mm)
 - Fine features: smallest channel/hole 0.608 mm at 0.203 scale: near FT-1's resolution (< 0.8 mm, est.)
-- Full-size section that fits: a 36 mm core around the central hexagonal seat (seat, ribs, floor holes and the plenum with its pins) on the D40 plate, 15 mm tall cut from the plenum floor up
+- Full-size section that fits: a 35 mm core cut around the central seat (seat, rib roots, floor holes and a pin-supported patch of the plenum), 15 mm tall from the plenum floor up, on the D40 plate
 
 ## Printing it on FT-1
 
-At 220 mm across it is twice FT-1's largest plate; the whole part prints only at about 0.2x, where the 3 mm holes and ribs fall to 0.6 mm. Print a full-size 36 mm core instead: the hexagonal seat, ribs, floor holes and a pin-supported patch of plenum roof, which is the overhang that decides whether the plenum prints without internal supports.
+At 220 mm across it is twice FT-1's largest plate; the whole part prints only at about 0.2x, where the 3 mm holes and ribs fall to 0.6 mm. Print a full-size 35 mm core instead: the hexagonal seat, ribs, floor holes and a pin-supported patch of plenum roof, which is the overhang that decides whether the plenum prints without internal supports.

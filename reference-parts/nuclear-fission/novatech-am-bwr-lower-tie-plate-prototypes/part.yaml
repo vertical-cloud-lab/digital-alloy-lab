@@ -1,0 +1,249 @@
+slug: novatech-am-bwr-lower-tie-plate-prototypes
+part: Monolithic AM BWR lower tie plate (nose piece, tie plate with debris filter, channel seal), Concept A on the
+  GE14 10x10 basis (NovaTech)
+catalog_id: novatech-am-bwr-lower-tie-plate-prototypes
+generated_utc: '2026-12-17T22:29:05Z'
+fidelity:
+  grade: D
+  reason: No dimension is public. The concept features (single-hump tortuous path, teardrop bypass holes, flat cantilever
+    seal springs; GE14 10x10 basis) are stated in the concept table (S2); the envelope is a typical BWR lower tie
+    plate inside a ~134.5 mm channel (S3), and every size is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (process not stated; LPBF likely, est.) [S2]
+material: Alloy 718 (Concept E also printed in stainless steel)
+sources:
+  S1:
+    title: Additive Manufacturing of BWR Lower Tie Plates (AMM Technical Review Meeting webinar, Dec 17-18, 2019)
+    org: NovaTech / US DOE Office of Nuclear Energy
+    date: '2020-04-23'
+    url: https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturing-bwr-042320.pdf
+    license: US-gov public domain
+    used_for: objectives, GE14 basis, concepts A-C, CFD, debris capture
+  S2:
+    title: Additive Manufacturing of BWR Lower Tie Plates (AMM Technical Review Meeting, Dec 2-3, 2020)
+    org: NovaTech / US DOE Office of Nuclear Energy
+    date: '2021-03-02'
+    url: https://www.energy.gov/sites/default/files/2021/03/f83/ne-amm-lauren-perhala-gramlich-030221.pdf
+    license: US-gov public domain
+    used_for: six printed, concept table A-E, flow loops, debris test table, TRL 4
+  S3:
+    title: US 5,519,746 A, Large BWR fuel channel design (background)
+    org: General Electric Co.
+    date: '1996-05-21'
+    url: https://patents.google.com/patent/US5519746A/en
+    license: US patent (public domain drawings)
+    used_for: 'background: typical BWR fuel assembly (channel) size 5.518 x 5.518 in square by 166.9 in long'
+dimensions:
+  rod_lattice_ge14:
+    value: 10
+    unit: rods per side
+    source: S1 (10x10, stated)
+    uncertainty: +-0
+    note: rod lattice (GE14 basis, Concept A)
+  lower_tie_plate_width:
+    value: 132
+    unit: mm
+    source: 'est.: fits inside a BWR channel (~134.5 mm inner width, est. from [S3])'
+    uncertainty: +-4
+    note: lower tie plate width
+  overall_height_incl_nose_piece:
+    value: 200
+    unit: mm
+    source: 'est.: typical BWR lower tie plate with nose piece'
+    uncertainty: +-60
+    note: overall height incl. nose piece
+  debris_ball_diameter_fully_captured:
+    value: 3
+    unit: mm
+    source: 'S2: 3-5 mm balls captured 10/10'
+    uncertainty: +-0
+    note: debris ball diameter fully captured (E1); the drawn filter holes must be smaller
+  typical_bwr_assembly_channel_outer_width:
+    value: 140.16
+    unit: mm
+    source: S3 (5.518 in, stated as typical for BWR assemblies; not specific to this plant's fuel)
+    uncertainty: +-1
+    note: typical BWR assembly / channel outer width
+  channel_inner_width:
+    value: 134.5
+    unit: mm
+    source: 'est.: 140.16 mm outer [S3] minus two walls of ~2.5-3 mm'
+    uncertainty: +-2
+    note: channel inner width (est.)
+  rod_pitch:
+    value: 12.95
+    unit: mm
+    source: 'est.: 10 rods inside the ~134.5 mm channel less edge gaps (not from an opened source)'
+    uncertainty: +-0.3
+    note: rod pitch
+  nose_od:
+    value: 90.0
+    unit: mm
+    source: 'est.: plausible nose piece seated in the fuel support (not in any source)'
+    uncertainty: +-15
+    note: nose piece outer diameter
+  nose_h:
+    value: 45.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+    note: nose piece height
+  transition_h:
+    value: 80.0
+    unit: mm
+    source: 'est.: round-to-square transition (S1, S2 slides show a tapered body; sizes not stated)'
+    uncertainty: +-25
+    note: transition height
+  grid_t:
+    value: 15.0
+    unit: mm
+    source: 'est.: grid plate with the rod seats'
+    uncertainty: +-5
+    note: grid plate thickness
+  wall:
+    value: 3.5
+    unit: mm
+    source: 'est.: printed body wall'
+    uncertainty: +-1.5
+    note: body wall thickness
+  seat_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: lower end plug shank seat'
+    uncertainty: +-1.5
+    note: rod seat hole
+  flow_hole:
+    value: 6.0
+    unit: mm
+    source: 'est.: flow holes at the nodes between rods'
+    uncertainty: +-1.5
+    note: grid flow hole
+  water_rod_d:
+    value: 25.0
+    unit: mm
+    source: 'est.: GE14 has two large water rods, each in a 2 x 2 rod space (general knowledge; not from an opened
+      source)'
+    uncertainty: +-3
+    note: water rod seat diameter
+  hump_h:
+    value: 22.0
+    unit: mm
+    source: 'est.: S2 lists Concept A as a single-hump tortuous path; hump height not stated'
+    uncertainty: +-10
+    note: filter hump rise
+  hump_t:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: filter plate thickness
+  filter_hole:
+    value: 2.6
+    unit: mm
+    source: 'est.: below the 3 mm balls that Concept E1 captured 10/10 (S2)'
+    uncertainty: +-0.5
+    note: filter hole diameter
+  filter_pitch:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: filter hole pitch
+  tear_r:
+    value: 4.0
+    unit: mm
+    source: 'est.: teardrop bypass hole (Concept A, S2), round end radius'
+    uncertainty: +-2
+    note: bypass hole round-end radius
+  tear_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: teardrop length'
+    uncertainty: +-4
+    note: bypass hole length
+  seal_w:
+    value: 90.0
+    unit: mm
+    source: 'est.: flat cantilever channel-seal spring (Concept A, S2) across most of each face'
+    uncertainty: +-20
+    note: seal spring width
+  seal_h:
+    value: 26.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: seal spring free length
+  seal_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: thin printed spring'
+    uncertainty: +-0.4
+    note: seal spring thickness
+  seal_gap:
+    value: 1.5
+    unit: mm
+    source: 'est.: spring stands off the wall so it bears on the channel (132 + 2 x 2.7 = 137.4 mm > 134.5 mm channel)'
+    uncertainty: +-0.5
+    note: spring stand-off
+plausible_features:
+- single hump drawn as a perforated circular arch (2.6 mm holes on a 5 mm grid) across the filter box
+- nose, transition and box proportions; the 10 x 10 grid plate with two diagonal water-rod seats and node flow holes
+- two teardrop bypass holes per face and one flat cantilever seal spring per face
+pins_down:
+- 'a monolithic printed lower tie plate: nose piece, tie plate with debris filter and channel seal in one part (S1,
+  S2)'
+- 'Concept A: GE14 10x10 basis, single-hump tortuous path, teardrop bypass hole, flat cantilever seal (S2)'
+- six prototypes printed; Concept E in one Inconel 718 and one stainless steel unit; 3-5 mm balls captured 10/10
+  (S2)
+still_guessed:
+- 'every size: width (+-4 mm), height (+-60 mm), nose and transition'
+- filter hole size and hump shape
+- seal spring size and stand-off
+model:
+  bbox_mm:
+  - 137.4
+  - 137.4
+  - 200.0
+  volume_mm3: 474178.9
+  valid_solid: true
+  mass_g_in_original_material: 3883.5
+  mass_g_in_AlSi10Mg: 1266.1
+  stl_triangles: 227984
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0801
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 137.4
+      - 200.0
+      height_mm: 137.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1092
+      up_axis: x
+      footprint_dia_mm: 229.45
+      height_mm: 137.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0907
+      up_axis: x
+      footprint_dia_mm: 229.45
+      height_mm: 137.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1092
+  fine_features:
+  - 'smallest wall 0.131 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.284 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: novatech-am-bwr-lower-tie-plate-prototypes.step
+  stl: novatech-am-bwr-lower-tie-plate-prototypes.stl
+  render: render.png
+section_suggestion: a full-size corner of the grid plate and box with one seal spring and part of the hump (about
+  45 x 40 x 15 mm) on D40
