@@ -1,20 +1,26 @@
-"""Our own XY2-100 controller (a Raspberry Pi Pico 2, issue 549) as a ScanCard: the RTC4's interface, from Linux.
+"""Our own XY2-100 controller (a Raspberry Pi Pico 2 on issue 551's board, issue 549) as a ScanCard: the RTC4's
+interface, from Linux.
 
-The controller speaks XY2-100 to the hurrySCAN 25 on the same DB-25 pins as the RTC4 (xy2-100/README.md §1) and
-talks to the Pi over USB CDC (or TCP port 5100 through a W5500) with the packets in xy2-100/PROTOCOL.md. The model is
-the RTC4's: the host loads a whole layer as a list of 12-byte records, the controller checks its CRC-32, then runs
-it from its own memory on a 10 us frame clock. Nothing is streamed while the laser is on.
+The controller speaks XY2-100 to the hurrySCAN 25 on the same DB-25 pins as the RTC4 (xy2-100/README.md §1). It talks
+to the Pi over USB CDC (or TCP port 5100 through a W5500) with the packets in xy2-100/PROTOCOL.md (protocol v2). The
+model is the RTC4's: the host loads a whole layer as a list of 12-byte records; the controller checks its CRC-32 and
+its contents against a limits block in flash, then runs it from its own memory on a 10 us frame clock. Nothing is
+streamed while the laser is on.
 
 What this file has:
 - the packet layer (COBS framing, CRC-32 per packet and per list), shared with the fake device;
+- the limits block (Limits, default_limits) and check_list: the LIST_END checks of PROTOCOL.md §3.2 in Python, the
+  reference the firmware's xy2_check_list() is tested against (xy2-100/firmware/test/);
+- render: a list run frame by frame (position, gate per 0.5 us cell, power, marker), the reference for the firmware's
+  executor; run_records sums it up (time, gate windows, counts) for the supervisor's predictions;
 - XY2-100 frame encoding, for checking the controller's output against a logic-analyzer capture;
 - Xy2Scan: the ScanCard. It turns a layer into records by the RTC4's rules (same 16-bit field and K as rtc4.py,
-  12-bit power, laser delays in 0.5 us, scanner delays in 10 us ticks, the variable jump delay as JUMP + WAIT), plus
-  optional sky-writing (MOVE_ABS run-in and run-out) and a field-correction table (xy2-100/calibration.md);
-- run_records: the list rules of PROTOCOL.md §3 in Python, which predicts a list's time and gate-on time and draws
-  its trace;
-- FakeXy2Device: the firmware's behavior behind a serial-port-like object (two lists, CRC checks, ARM/STOP, the host
-  watchdog, SAFETY_OK, fault injection), so the driver and the supervisor can be tested with no hardware.
+  16-bit power for the board's DAC8551, laser delays in 0.5 us, scanner delays in 10 us ticks, the variable jump delay
+  as JUMP + WAIT), plus optional sky-writing (MOVE_ABS run-in and run-out), per-vector power ramps (MARK_RAMP) and a
+  field-correction table (xy2-100/calibration.md);
+- FakeXy2Device: the firmware's behavior behind a serial-port-like object (two lists, the checks, the limits block and
+  its SERVICE jumper, ARM/STOP, the host watchdog, SAFETY_OK, the gate permit, REPORT, fault injection), so the driver
+  and the supervisor can be tested with no hardware.
 """
 from __future__ import annotations
 
@@ -28,51 +34,73 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from ..config import Config
+from ..config import FIELDS, Config
 from ..scanprog import layer_time, polylines
 from .interfaces import ScanCard
 from .rtc5 import Rtc5Scan
 
-# ---------------------------------------------------------------------------------------------------- protocol v1
-PROTO = 1
+# ---------------------------------------------------------------------------------------------------- protocol v2
+PROTO = 2
 TICK = 10e-6                      # one XY2-100 frame
+CELLS = 20                        # 0.5 us cells a frame
 FIELD_MAX16 = 32767
 MAX_PAYLOAD = 1024
 REC = struct.Struct("<BBHii")     # op, flags, rsv, a, b: 12 bytes
 HDR = struct.Struct("<BHH")       # type, seq, len
-STATUS_FMT = struct.Struct("<IHBIIIhhIHH")
-PONG_FMT = struct.Struct("<HIII")
-CONFIG_FMT = struct.Struct("<HBBBBIBB")
+STATUS_FMT = struct.Struct("<IHBIIIhhIHHIB")
+PONG_FMT = struct.Struct("<HIIIIIB")
+CONFIG_FMT = struct.Struct("<BHBBBBIBB")                    # 13 bytes; v1's 11 or 12 get NAK BAD_ARG
+NAK_FMT = struct.Struct("<HHI")
+REPORT_FMT = struct.Struct("<BIBBHIIIIHHBII")
+LIMITS_SIZE = 128
 
 PING, CONFIG = 0x01, 0x02
 LIST_BEGIN, LIST_DATA, LIST_END, EXECUTE, STOP, GOTO = 0x10, 0x11, 0x12, 0x13, 0x14, 0x15
 ARM, DISARM, RESET_FAULT, STATUS = 0x16, 0x17, 0x18, 0x19
 CORR_BEGIN, CORR_DATA, CORR_END = 0x1A, 0x1B, 0x1C
-R_ACK, R_NAK, R_PONG, R_STATUS = 0x80, 0x81, 0x82, 0x83
+LIMITS_READ, LIMITS_WRITE, REPORT = 0x1D, 0x1E, 0x1F
+R_ACK, R_NAK, R_PONG, R_STATUS, R_LIMITS, R_REPORT = 0x80, 0x81, 0x82, 0x83, 0x84, 0x85
 COMMANDS = {PING, CONFIG, LIST_BEGIN, LIST_DATA, LIST_END, EXECUTE, STOP, GOTO, ARM, DISARM, RESET_FAULT, STATUS,
-            CORR_BEGIN, CORR_DATA, CORR_END}
+            CORR_BEGIN, CORR_DATA, CORR_END, LIMITS_READ, LIMITS_WRITE, REPORT}
 
 NAK_NAMES = {1: "BAD_ARG", 2: "LIST_CRC", 3: "LIST_INVALID", 4: "NOT_ARMED", 5: "BUSY", 6: "INTERLOCK", 7: "FAULT",
-             8: "CORR_CRC", 9: "TOO_LONG"}
-BAD_ARG, LIST_CRC, LIST_INVALID, NOT_ARMED, BUSY, INTERLOCK, FAULT, CORR_CRC, TOO_LONG = range(1, 10)
+             8: "CORR_CRC", 9: "TOO_LONG", 10: "LIMIT", 11: "ARMED", 12: "SERVICE", 13: "PERMIT", 14: "HEAD",
+             15: "LIMITS", 16: "HW"}
+(BAD_ARG, LIST_CRC, LIST_INVALID, NOT_ARMED, BUSY, INTERLOCK, FAULT, CORR_CRC, TOO_LONG, LIMIT, ARMED, SERVICE,
+ PERMIT, HEAD, LIMITS, HW) = range(1, 17)
+
+# LIMIT rules (PROTOCOL.md §3.2)
+RULE_NAMES = {1: "OP", 2: "NO_END", 3: "BOX", 4: "NO_SPEED", 5: "SPEED_FLOOR", 6: "MARK_SHORT", 7: "RUN_SLOW",
+              8: "POWER", 9: "ON_DELAY", 10: "OFF_DELAY", 11: "POLY_DELAY", 12: "MARK_DELAY", 13: "GATE_LONG",
+              14: "CORR", 15: "BED", 16: "ARG"}
+(R_OP, R_NO_END, R_BOX, R_NO_SPEED, R_SPEED_FLOOR, R_MARK_SHORT, R_RUN_SLOW, R_POWER, R_ON_DELAY, R_OFF_DELAY,
+ R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG) = range(1, 17)
 
 FAULT_NAMES = {0: "none", 1: "HOST_TIMEOUT", 2: "INTERLOCK", 3: "UNDERRUN", 4: "WATCHDOG_RESET", 5: "HEAD_STATUS",
-               6: "LIST_ERROR", 7: "STOPPED"}
-F_HOST_TIMEOUT, F_INTERLOCK, F_UNDERRUN, F_WATCHDOG_RESET, F_HEAD_STATUS, F_LIST_ERROR, F_STOPPED = range(1, 8)
+               6: "LIST_ERROR", 7: "STOPPED", 8: "PERMIT", 9: "HW"}
+F_HOST_TIMEOUT, F_INTERLOCK, F_UNDERRUN, F_WATCHDOG_RESET, F_HEAD_STATUS, F_LIST_ERROR, F_STOPPED, F_PERMIT, F_HW = \
+    range(1, 10)
 
 # STATUS flags
-FL_BUSY, FL_ARMED, FL_LIST1, FL_LIST2, FL_FAULT, FL_SAFETY_OK, FL_GATE_EN, FL_CORR, FL_HEAD_OK = (1 << i for i in range(9))
-# A 20-bit STATUS frame of all ones or all zeros is a stuck line, never "head OK": the RS-422 receiver's fail-safe and
-# the board's isolator (default high) both read high with the head unplugged or unpowered (PROTOCOL.md §2.1).
+(FL_BUSY, FL_ARMED, FL_LIST1, FL_LIST2, FL_FAULT, FL_SAFETY_OK, FL_GATE_EN, FL_CORR, FL_HEAD_OK, FL_PERMIT, FL_HOST_OK,
+ FL_O2_OK, FL_VALVE_OPEN, FL_SERVICE, FL_LASER_PG, FL_HW_ARM, FL_LIMITS_VALID) = (1 << i for i in range(17))
+# permit_drop bits: what was missing when the permit latch opened
+PD_O2, PD_VALVE, PD_HOST, PD_LATCH = 1, 2, 4, 8
+# A 20-bit STATUS frame of all ones or all zeros is a stuck line, never "head OK": the RS-422 receiver's fail-safe bias
+# and the HEAD isolator (default high) both read high with the head unplugged or unpowered (PROTOCOL.md §2.1).
 STUCK = (0x00000, 0xFFFFF)
 
 # list ops
-JUMP_ABS, MARK_ABS, MOVE_ABS, JUMP_SPEED, MARK_SPEED, SCANNER_DELAYS, LASER_DELAYS, POWER, DIGITAL_OUT, WAIT, NOP, END = \
-    range(1, 13)
+(JUMP_ABS, MARK_ABS, MOVE_ABS, JUMP_SPEED, MARK_SPEED, SCANNER_DELAYS, LASER_DELAYS, POWER, DIGITAL_OUT, WAIT, NOP, END,
+ MARK_RAMP) = range(1, 14)
 OP_NAMES = {1: "JUMP_ABS", 2: "MARK_ABS", 3: "MOVE_ABS", 4: "JUMP_SPEED", 5: "MARK_SPEED", 6: "SCANNER_DELAYS",
-            7: "LASER_DELAYS", 8: "POWER", 9: "DIGITAL_OUT", 10: "WAIT", 11: "NOP", 12: "END"}
-MAX_RECORDS = 16384               # per list: 192 KiB of the RP2350's 520 KiB; firmware/README.md
+            7: "LASER_DELAYS", 8: "POWER", 9: "DIGITAL_OUT", 10: "WAIT", 11: "NOP", 12: "END", 13: "MARK_RAMP"}
+MARKS = (MARK_ABS, MARK_RAMP)
+MOVES = (JUMP_ABS, MARK_ABS, MOVE_ABS, MARK_RAMP)
+MAX_RECORDS = 16384               # per list: 192 KiB of the RP2350's 520 KiB (firmware/core/xy2_core.h)
 RECS_PER_PACKET = (MAX_PAYLOAD - 5) // REC.size       # 84
+ON_DELAY_FLOOR = -2500            # the firmware's lookahead (XY2_PEND frames) bounds a negative laser delay: -1.25 ms
+DAC_MAX = 65535                   # DAC8551, 16 bits
 
 
 class Xy2Error(RuntimeError):
@@ -80,9 +108,10 @@ class Xy2Error(RuntimeError):
 
 
 class Nak(Xy2Error):
-    def __init__(self, code: int, where: str):
-        self.code = code
-        super().__init__(f"{where}: NAK {NAK_NAMES.get(code, code)}")
+    def __init__(self, code: int, where: str, rule: int = 0, index: int = 0):
+        self.code, self.rule, self.index = code, rule, index
+        extra = f" ({RULE_NAMES.get(rule, rule)} at {index})" if code == LIMIT else ""
+        super().__init__(f"{where}: NAK {NAK_NAMES.get(code, code)}{extra}")
 
 
 def cobs_encode(data: bytes) -> bytes:
@@ -148,11 +177,41 @@ def rec(op: int, a: int = 0, b: int = 0, flags: int = 0) -> bytes:
     return REC.pack(op, flags, 0, int(a), int(b))
 
 
+def rec_ramp(x: int, y: int, p0: int, p1: int) -> bytes:
+    """MARK_RAMP: a = x | y << 16 (two i16), b = p0 | p1 << 16 (two u16 DAC codes)."""
+    a = (int(x) & 0xFFFF) | ((int(y) & 0xFFFF) << 16)
+    b = (int(p0) & 0xFFFF) | ((int(p1) & 0xFFFF) << 16)
+    return REC.pack(MARK_RAMP, 0, 0, _s32(a), _s32(b))
+
+
+def _s32(v: int) -> int:
+    v &= 0xFFFFFFFF
+    return v - (1 << 32) if v >> 31 else v
+
+
+def _s16(v: int) -> int:
+    v &= 0xFFFF
+    return v - 0x10000 if v >> 15 else v
+
+
 def q16(bits_per_tick: float) -> int:
     v = int(round(bits_per_tick * 65536))
     if not 0 < v < 2 ** 31:
         raise Xy2Error(f"speed {bits_per_tick:.4g} bits/tick is out of range")
     return v
+
+
+def rhu_div(a: int, n: int) -> int:
+    """round(a / n), halves up (toward +inf), n > 0: the firmware's integer interpolation (PROTOCOL.md §3)."""
+    return (2 * a + n) // (2 * n)
+
+
+def move_ticks(L2: int, v_q16: int) -> int:
+    """Ticks for a move of squared length L2 bits^2 at v_q16 bits/tick (Q16.16): ceil(L / v - 1e-9) in IEEE double,
+    as the firmware computes it."""
+    if L2 <= 0:
+        return 0
+    return int(math.ceil(math.sqrt(float(L2)) / (v_q16 / 65536.0) - 1e-9))
 
 
 # ---------------------------------------------------------------------------------------------------- XY2-100 frames
@@ -184,9 +243,16 @@ def xy2_unframe(bits: Sequence[int], parity_data_only: bool = False) -> int:
     return w
 
 
+def pack_cells(xw: int, yw: int, gate_cells: int, parity_data_only: bool = False) -> List[int]:
+    """One frame as the PIO's 20 cell bytes: bit 0 SYNC, 1 X, 2 Y, 3 Z (0), 4 unused (GP7 is an input), 5 GATE."""
+    fx, fy = xy2_frame(xw, parity_data_only), xy2_frame(yw, parity_data_only)
+    return [(1 if c < 19 else 0) | fx[c] << 1 | fy[c] << 2 | ((gate_cells >> c) & 1) << 5 for c in range(CELLS)]
+
+
 # ---------------------------------------------------------------------------------------------------- correction table
 class CorrectionTable:
-    """65 x 65 (dx, dy) bits on a 1024-bit grid, index j*n + i (i along X), bilinear in between (PROTOCOL.md §3.1)."""
+    """n x n (dx, dy) bits, `step_bits` apart (65 x 65 at 1024 for the 16-bit field), index j*n + i (i along X),
+    bilinear in integers between grid points (PROTOCOL.md §3.1), as the firmware applies it to every frame."""
 
     def __init__(self, dx: np.ndarray, dy: np.ndarray, step_bits: int = 1024):
         self.dx = np.clip(np.rint(np.asarray(dx, float)), -32768, 32767).astype(np.int16)
@@ -195,8 +261,9 @@ class CorrectionTable:
         self.step = int(step_bits)
         if self.dx.shape != (self.n, self.n) or self.dy.shape != self.dx.shape:
             raise ValueError("the table must be square, dx and dy alike")
-        if (self.n - 1) * self.step != 65536:
-            raise ValueError("the grid must span the 16-bit field")
+        if (self.n - 1) * self.step != 65536 or self.step & (self.step - 1) or self.n > 65:
+            raise ValueError("the grid must span the 16-bit field in a power-of-two step, at most 65 points a side")
+        self.shift = self.step.bit_length() - 1
 
     @classmethod
     def zero(cls, n: int = 65, step_bits: int = 1024):
@@ -208,23 +275,150 @@ class CorrectionTable:
         pairs[:, 1] = self.dy.ravel()
         return pairs.tobytes()
 
+    def max_abs(self) -> Tuple[int, int]:
+        """The largest |entry| and its grid point index (the one CORR_END's LIMIT would name)."""
+        m = np.maximum(np.abs(self.dx.astype(np.int32)), np.abs(self.dy.astype(np.int32))).ravel()
+        k = int(np.argmax(m))
+        return int(m[k]), k
+
     def apply(self, x, y):
-        """Corrected positions (bits, int, clamped), for scalars or arrays."""
-        x = np.asarray(x, float)
-        y = np.asarray(y, float)
-        fx = (x + 32768.0) / self.step
-        fy = (y + 32768.0) / self.step
-        i = np.clip(np.floor(fx).astype(int), 0, self.n - 2)
-        j = np.clip(np.floor(fy).astype(int), 0, self.n - 2)
-        tx, ty = fx - i, fy - j
+        """Corrected positions (bits, int, clamped), for scalars or arrays: integer bilinear, d = floor((sum T w w +
+        step^2 / 2) / step^2), as the firmware."""
+        x = np.rint(np.asarray(x, float)).astype(np.int64)
+        y = np.rint(np.asarray(y, float)).astype(np.int64)
+        ux, uy = x + 32768, y + 32768
+        i = np.clip(ux >> self.shift, 0, self.n - 2)
+        j = np.clip(uy >> self.shift, 0, self.n - 2)
+        tx, ty = ux - (i << self.shift), uy - (j << self.shift)
+        s = self.step
+        half = 1 << (2 * self.shift - 1)
 
         def lerp(T):
-            T = T.astype(float)
-            return (T[j, i] * (1 - tx) * (1 - ty) + T[j, i + 1] * tx * (1 - ty) + T[j + 1, i] * (1 - tx) * ty
-                    + T[j + 1, i + 1] * tx * ty)
-        xc = np.clip(np.rint(x + lerp(self.dx)), -32768, 32767).astype(int)
-        yc = np.clip(np.rint(y + lerp(self.dy)), -32768, 32767).astype(int)
-        return xc, yc
+            T = T.astype(np.int64)
+            acc = (T[j, i] * (s - tx) * (s - ty) + T[j, i + 1] * tx * (s - ty) + T[j + 1, i] * (s - tx) * ty
+                   + T[j + 1, i + 1] * tx * ty)
+            return (acc + half) >> (2 * self.shift)
+        xc = np.clip(x + lerp(self.dx), -32768, 32767)
+        yc = np.clip(y + lerp(self.dy), -32768, 32767)
+        return xc.astype(int), yc.astype(int)
+
+
+# ---------------------------------------------------------------------------------------------------- limits block
+_LIM_HEAD = struct.Struct("<IHHIHHIhhHHHHIB3x")            # 40 bytes
+_LIM_BED = struct.Struct("<hhhhI8s")                       # 20 bytes
+LIMITS_MAGIC = 0x4D4C5958                                  # "XYLM"
+
+
+class Limits:
+    """The 128-byte limits block (PROTOCOL.md §2.2). Units are the controller's: DAC codes, bits, Q16.16 bits/tick,
+    0.5 us and 10 us ticks. `beds` is a list of dicts: x_min, x_max, y_min, y_max (field bits), gate_on_max (ticks),
+    name."""
+
+    def __init__(self, power_max: int, mark_len_min: int, speed_floor: int, on_delay_min: int, off_minus_on_max: int,
+                 poly_delay_max: int, mark_delay_max: int, corr_max: int, beds: Sequence[dict],
+                 status_mask_min: int = 0, writes: int = 0):
+        self.power_max = int(power_max)
+        self.mark_len_min = int(mark_len_min)
+        self.speed_floor = int(speed_floor)
+        self.on_delay_min = int(on_delay_min)
+        self.off_minus_on_max = int(off_minus_on_max)
+        self.poly_delay_max = int(poly_delay_max)
+        self.mark_delay_max = int(mark_delay_max)
+        self.corr_max = int(corr_max)
+        self.beds = [dict(b) for b in beds]
+        self.status_mask_min = int(status_mask_min)
+        self.writes = int(writes)
+
+    def pack(self) -> bytes:
+        head = _LIM_HEAD.pack(LIMITS_MAGIC, 1, LIMITS_SIZE, self.writes, self.power_max, self.mark_len_min,
+                              self.speed_floor, self.on_delay_min, self.off_minus_on_max, self.poly_delay_max,
+                              self.mark_delay_max, self.corr_max, 0, self.status_mask_min, len(self.beds))
+        beds = b"".join(_LIM_BED.pack(b["x_min"], b["x_max"], b["y_min"], b["y_max"], b["gate_on_max"],
+                                      b.get("name", "").encode("ascii")[:8]) for b in self.beds)
+        beds += bytes(_LIM_BED.size * (4 - len(self.beds)))
+        body = head + beds + bytes(4)
+        return body + struct.pack("<I", zlib.crc32(body))
+
+    @property
+    def hash(self) -> int:
+        return struct.unpack_from("<I", self.pack(), 124)[0]
+
+    @classmethod
+    def unpack(cls, raw: bytes) -> "Limits":
+        """ValueError unless the block is well formed (PROTOCOL.md §2.2), exactly as the firmware decides."""
+        if len(raw) != LIMITS_SIZE:
+            raise ValueError("size")
+        (magic, ver, size, writes, pmax, lmin, floor, ondm, offm, polym, markm, corrm, _r, smask,
+         nb) = _LIM_HEAD.unpack_from(raw)
+        if magic != LIMITS_MAGIC or ver != 1 or size != LIMITS_SIZE:
+            raise ValueError("magic, version or size")
+        if struct.unpack_from("<I", raw, 124)[0] != zlib.crc32(raw[:124]):
+            raise ValueError("CRC")
+        if not 1 <= nb <= 4:
+            raise ValueError("n_beds")
+        beds = []
+        for i in range(nb):
+            x0, x1, y0, y1, gmax, name = _LIM_BED.unpack_from(raw, 40 + _LIM_BED.size * i)
+            if not (x0 < x1 and y0 < y1 and gmax > 0):
+                raise ValueError(f"bed {i}")
+            beds.append(dict(x_min=x0, x_max=x1, y_min=y0, y_max=y1, gate_on_max=gmax,
+                             name=name.rstrip(b"\x00").decode("ascii", "replace")))
+        if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm:
+            raise ValueError("a limit out of range")
+        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes)
+
+    def as_dict(self) -> dict:
+        return dict(power_max=self.power_max, mark_len_min=self.mark_len_min, speed_floor=self.speed_floor,
+                    on_delay_min=self.on_delay_min, off_minus_on_max=self.off_minus_on_max,
+                    poly_delay_max=self.poly_delay_max, mark_delay_max=self.mark_delay_max, corr_max=self.corr_max,
+                    status_mask_min=self.status_mask_min, writes=self.writes, beds=self.beds, hash=self.hash)
+
+
+def _field_box(cfg: Config, area, margin_mm: float, K16: float) -> dict:
+    """A bed's area (ScanField.area, machine frame mm) -> its box in field bits, through the head's offsets, swap and
+    signs (Rtc5Scan._xy), grown by margin_mm."""
+    if area[0] == "circle":
+        r = area[1] / 2 + margin_mm
+        xs, ys = (-r, r), (-r, r)
+    else:
+        xs, ys = (area[1] - margin_mm, area[2] + margin_mm), (area[3] - margin_mm, area[4] + margin_mm)
+    probe = Rtc5Scan.__new__(Rtc5Scan)
+    probe.cfg = cfg
+    pts = [probe._xy((x, y)) for x in xs for y in ys]
+    bx = [int(math.floor(p[0] * K16)) for p in pts] + [int(math.ceil(p[0] * K16)) for p in pts]
+    by = [int(math.floor(p[1] * K16)) for p in pts] + [int(math.ceil(p[1] * K16)) for p in pts]
+    clip = lambda v: max(-32768, min(32767, v))                # noqa: E731
+    return dict(x_min=clip(min(bx)), x_max=clip(max(bx)), y_min=clip(min(by)), y_max=clip(max(by)))
+
+
+def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0) -> Limits:
+    """The built-in defaults (estimates until the bench sets them; the firmware's limits_default.h is generated from
+    this). From issue 550's numbers (custom-control/firmware-requirements.md):
+    - power ceiling 300 W (below 400 W until IPG says whether this laser has back-reflection protection), as a DAC code
+      through Config.laser.analog_V and a nominal 10 V full scale;
+    - speed floor 100 mm/s, in bits per tick at the configured K;
+    - laser-on delay not negative; laser-off minus laser-on at most 500 us and the polygon delay at most 500 us,
+      about twice the committed programs' 250 us and 250 us; the mark delay at most 1.1 ms, twice their 550 us
+      (FW-14);
+    - correction entries at most 1024 bits (2.8 mm; the simulated calibration needs under 50);
+    - beds 0-3: the Ø40, the T3 plate, the Ø25 (each with a 2 mm margin for sky-writing run-in and run-out) and S2's
+      Ø62.1 calibration field, with their longest gate-on time: 100 ms for the round beds and S2 (no good program
+      holds the gate past 50.2 ms), 400 ms for the T3 bars (their contours run 293 ms; the board's dwell timer is
+      430 ms with JP2)."""
+    cfg = cfg or Config()
+    K16 = cfg.scan.K() / 16.0
+    pmax = int(math.floor(cfg.laser.analog_V(300.0) / dac_full_V * DAC_MAX))
+    floor = int(round(100.0 * K16 * TICK * 65536))
+    beds = []
+    for name, area, margin, gmax in (("d40", FIELDS[("FT-1", "d40")].area, 2.0, 10000),
+                                     ("t3", FIELDS[("FT-1", "t3")].area, 2.0, 40000),
+                                     ("d25", FIELDS[("FT-1", "d25")].area, 2.0, 10000),
+                                     ("s2cal", ("circle", FIELDS[("S2", None)].d_mm), 0.0, 10000)):
+        b = _field_box(cfg, area, margin, K16)
+        b.update(gate_on_max=gmax, name=name)
+        beds.append(b)
+    return Limits(power_max=pmax, mark_len_min=1, speed_floor=floor, on_delay_min=0, off_minus_on_max=1000,
+                  poly_delay_max=50, mark_delay_max=110, corr_max=1024, beds=beds)
 
 
 # ---------------------------------------------------------------------------------------------------- list rules
@@ -233,103 +427,234 @@ def iter_records(blob: bytes) -> Iterable[Tuple[int, int, int, int]]:
         yield op, flags, a, b
 
 
-def run_records(blob: bytes, start=(0, 0), corr: Optional[CorrectionTable] = None, want_trace: bool = False) -> dict:
-    """Run a list by PROTOCOL.md §3's rules on a 10 us clock, as the firmware does. Returns its time in ticks, the
-    gate's on-intervals (us from EXECUTE), counts, the end position and, with want_trace, the per-frame trace."""
-    jump_v = mark_v = 0.0
+class _Fail(Exception):
+    def __init__(self, rule: int, index: int):
+        self.rule, self.index = rule, index
+
+
+def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Limits] = None, bed: int = 0) -> dict:
+    """One pass over a list by PROTOCOL.md §3's rules: the timeline (segments, gate windows in 0.5 us cells, power and
+    marker events) and, with `lim`, the LIST_END checks of §3.2 in their order (raises _Fail at the first one).
+    Without `lim` (the driver's own predictions) only a move with no speed is an error."""
+    B = lim.beds[bed] if lim is not None else None
+    jump_v = mark_v = 0
     jump_delay = mark_delay = poly_delay = 0
     on_d = off_d = 0
     t = 0
-    pos = (int(start[0]), int(start[1]))
-    segs = []                      # (t0, n, p0, p1, kind)
-    gates = []                     # (on_us, off_us)
-    power, marker = [(0, 0)], [(0, 0)]
+    px, py = int(start[0]), int(start[1])
+    segs = []                      # (t0, n, (x0, y0), (x1, y1), kind)
+    wins = []                      # (on_h, off_h) in 0.5 us cells from EXECUTE
+    pev = []                       # ("P", t, code) or ("R", t0, n, p0, p1)
+    marker = [(0, 0)]
     n_mark = n_jump = n_move = 0
-    run_t0 = None
-    recs = list(iter_records(blob))
+    in_run, run_t0, travel = False, 0, 0.0
+    nrec = len(recs)
 
-    def move(p1, v, kind):
-        nonlocal t, pos
-        L = math.hypot(p1[0] - pos[0], p1[1] - pos[1])
-        if L > 0 and v <= 0:
-            raise Xy2Error(f"{kind} with no speed set")
-        n = int(math.ceil(L / v - 1e-9)) if L > 0 else 0
-        if n:
-            segs.append((t, n, pos, p1, kind))
-        t += n
-        pos = p1
+    def fail(rule, k):
+        raise _Fail(rule, k)
 
-    def hold(n, kind="hold"):
+    def hold(n, kind):
         nonlocal t
         if n > 0:
-            segs.append((t, n, pos, pos, kind))
+            segs.append((t, n, (px, py), (px, py), kind))
             t += n
 
     for k, (op, _fl, a, b) in enumerate(recs):
-        nxt = recs[k + 1][0] if k + 1 < len(recs) else None
-        if op == JUMP_ABS:
-            move((a, b), jump_v, "jump")
-            n_jump += 1
-            hold(jump_delay, "jump_delay")
-        elif op == MARK_ABS:
-            if run_t0 is None:
-                run_t0 = t
-            move((a, b), mark_v, "mark")
-            n_mark += 1
-            if nxt == MARK_ABS:
-                hold(poly_delay, "polygon_delay")
+        if op not in OP_NAMES:
+            if lim is not None:
+                fail(R_OP, k)
+            raise Xy2Error(f"record {k}: unknown op {op}")
+        if op == END and k != nrec - 1 and lim is not None:
+            fail(R_NO_END, k)
+        if op in MOVES:
+            if op == MARK_RAMP:
+                x, y = _s16(a), _s16(a >> 16)
+                p0, p1 = b & 0xFFFF, (b >> 16) & 0xFFFF
             else:
-                on_us, off_us = run_t0 * 10.0 + on_d * 0.5, t * 10.0 + off_d * 0.5
-                if off_us > on_us:
-                    gates.append((on_us, off_us))
-                run_t0 = None
-                hold(mark_delay, "mark_delay")
-        elif op == MOVE_ABS:
-            move((a, b), mark_v, "move")
-            n_move += 1
+                x, y = a, b
+            if B is not None and not (B["x_min"] <= x <= B["x_max"] and B["y_min"] <= y <= B["y_max"]):
+                fail(R_BOX, k)
+            v = jump_v if op == JUMP_ABS else mark_v
+            dx, dy = x - px, y - py
+            L2 = dx * dx + dy * dy
+            if L2 > 0 and v <= 0:
+                if lim is not None:
+                    fail(R_NO_SPEED, k)
+                raise Xy2Error(f"record {k}: {OP_NAMES[op]} with no speed set")
+            is_mark = op in MARKS
+            if lim is not None and is_mark and L2 < lim.mark_len_min ** 2:
+                fail(R_MARK_SHORT, k)
+            if lim is not None and op == MARK_RAMP and max(p0, p1) > lim.power_max:
+                fail(R_POWER, k)
+            n = move_ticks(L2, v)
+            if n > 2 ** 31:
+                if lim is not None:
+                    fail(R_ARG, k)
+                raise Xy2Error(f"record {k}: a move of {n} ticks")
+            if is_mark and not in_run:
+                in_run, run_t0, travel = True, t, 0.0
+            if n:
+                segs.append((t, n, (px, py), (x, y), {JUMP_ABS: "jump", MOVE_ABS: "move"}.get(op, "mark")))
+            if op == MARK_RAMP:
+                pev.append(("R", t, n, p0, p1))
+            t += n
+            px, py = x, y
+            if op == JUMP_ABS:
+                n_jump += 1
+                hold(jump_delay, "jump_delay")
+            elif op == MOVE_ABS:
+                n_move += 1
+            else:
+                n_mark += 1
+                travel += math.sqrt(float(L2))
+                if k + 1 < nrec and recs[k + 1][0] in MARKS:
+                    hold(poly_delay, "polygon_delay")
+                else:
+                    on_h, off_h = 20 * run_t0 + on_d, 20 * t + off_d
+                    if off_h > on_h:
+                        wins.append((on_h, off_h))
+                        if lim is not None:
+                            if travel * 20.0 * 65536.0 < float(lim.speed_floor) * float(off_h - on_h):
+                                fail(R_RUN_SLOW, k)
+                            if off_h - on_h > 20 * B["gate_on_max"]:
+                                fail(R_GATE_LONG, k)
+                    in_run = False
+                    hold(mark_delay, "mark_delay")
         elif op == JUMP_SPEED:
-            jump_v = a / 65536.0
+            if lim is not None and a <= 0:
+                fail(R_NO_SPEED, k)
+            jump_v = a
         elif op == MARK_SPEED:
-            mark_v = a / 65536.0
+            if lim is not None and a < lim.speed_floor:
+                fail(R_SPEED_FLOOR, k)
+            mark_v = a
         elif op == SCANNER_DELAYS:
-            jump_delay, mark_delay, poly_delay = a, b & 0xFFFF, (b >> 16) & 0xFFFF
+            md, pd = b & 0xFFFF, (b >> 16) & 0xFFFF
+            if lim is not None:
+                if pd > lim.poly_delay_max:
+                    fail(R_POLY_DELAY, k)
+                if md > lim.mark_delay_max:
+                    fail(R_MARK_DELAY, k)
+                if a < 0:
+                    fail(R_ARG, k)
+            jump_delay, mark_delay, poly_delay = max(a, 0), md, pd
         elif op == LASER_DELAYS:
+            if lim is not None:
+                if a < lim.on_delay_min or b < lim.on_delay_min:
+                    fail(R_ON_DELAY, k)
+                if b - a > lim.off_minus_on_max:
+                    fail(R_OFF_DELAY, k)
             on_d, off_d = a, b
         elif op == POWER:
-            power.append((t, a))
+            if lim is not None:
+                if a > lim.power_max:
+                    fail(R_POWER, k)
+                if a < 0:
+                    fail(R_ARG, k)
+            pev.append(("P", t, min(max(a, 0), DAC_MAX)))
         elif op == DIGITAL_OUT:
+            if lim is not None and a & ~1:
+                fail(R_ARG, k)
             marker.append((t, a & 1))
         elif op == WAIT:
+            if lim is not None and a < 0:
+                fail(R_ARG, k)
             hold(a, "wait")
-        elif op == NOP:
-            pass
         elif op == END:
             break
+    if lim is not None and (nrec == 0 or recs[-1][0] != END):
+        fail(R_NO_END, max(nrec - 1, 0))
+    return dict(ticks=t, segs=segs, wins=wins, pev=pev, marker=marker, end=(px, py), n_mark=n_mark, n_jump=n_jump,
+                n_move=n_move)
+
+
+def check_list(blob: bytes, lim: Limits, bed: int = 0) -> Optional[Tuple[int, int]]:
+    """The LIST_END checks (PROTOCOL.md §3.2): None if the list passes, else (rule, record index). The firmware's
+    xy2_check_list must give the same answer for every list (xy2-100/firmware/test/)."""
+    if not 0 <= bed < len(lim.beds):
+        return (R_BED, bed)
+    try:
+        _walk(list(iter_records(blob)), (0, 0), lim, bed)
+    except _Fail as f:
+        return (f.rule, f.index)
+    return None
+
+
+def _gate_cells(wins, ticks: int) -> np.ndarray:
+    """Per frame, the 20-bit mask of 0.5 us cells with the gate on (windows ORed, nothing outside the list)."""
+    g = np.zeros(ticks, np.uint32)
+    full = np.uint32((1 << CELLS) - 1)
+    for on_h, off_h in wins:
+        lo, hi = max(on_h, 0), min(off_h, CELLS * ticks)
+        if hi <= lo:
+            continue
+        k0, k1 = lo // CELLS, (hi - 1) // CELLS
+        for k in (k0, k1) if k1 > k0 else (k0,):
+            a, b = max(lo, CELLS * k), min(hi, CELLS * k + CELLS)
+            g[k] |= np.uint32(((1 << (b - a)) - 1) << (a - CELLS * k))
+        if k1 - k0 > 1:
+            g[k0 + 1:k1] = full
+    return g
+
+
+def render(blob: bytes, start=(0, 0)) -> dict:
+    """The list frame by frame, as the firmware's executor sends it: x, y (commanded, before correction), the gate's
+    20-bit cell mask, the power code and the marker for each 10 us frame."""
+    w = _walk(list(iter_records(blob)), start)
+    T = w["ticks"]
+    x = np.full(T, int(start[0]), np.int64)
+    y = np.full(T, int(start[1]), np.int64)
+    for t0, n, p0, p1, _kind in w["segs"]:
+        j = np.arange(1, n + 1, dtype=np.int64)
+        x[t0:t0 + n] = p0[0] + (2 * (p1[0] - p0[0]) * j + n) // (2 * n)
+        y[t0:t0 + n] = p0[1] + (2 * (p1[1] - p0[1]) * j + n) // (2 * n)
+    pw = np.zeros(T, np.int64)
+    for e in w["pev"]:
+        if e[0] == "P":
+            pw[e[1]:] = e[2]
         else:
-            raise Xy2Error(f"record {k}: unknown op {op}")
-    out = dict(ticks=t, t_list=t * TICK, gates_us=gates, t_laser_on=sum(b - a for a, b in gates) * 1e-6,
-               n_mark=n_mark, n_jump=n_jump, n_move=n_move, end=pos, power=power, marker=marker, segments=segs)
+            _, t0, n, p0, p1 = e
+            j = np.arange(1, n + 1, dtype=np.int64)
+            pw[t0:t0 + n] = p0 + (2 * (p1 - p0) * j + n) // (2 * n)
+            pw[t0 + n:] = p1
+    mk = np.zeros(T, np.int64)
+    for t0, bit in w["marker"]:
+        mk[t0:] = bit
+    return dict(ticks=T, x=x, y=y, gate=_gate_cells(w["wins"], T), power=pw, marker=mk, end=w["end"], walk=w)
+
+
+def report_of(fr: dict, frames: int) -> dict:
+    """REPORT's frame counts (PROTOCOL.md §4.1) for the first `frames` frames of a rendered list."""
+    g = fr["gate"][:frames]
+    bits = np.unpackbits(g.astype("<u4").view(np.uint8).reshape(-1, 4), axis=1, bitorder="little")[:, :CELLS]
+    flat = bits.ravel()
+    longest = run = 0
+    if flat.any():
+        d = np.diff(np.r_[0, flat.astype(np.int8), 0])
+        starts, ends = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
+        longest = int((ends - starts).max())
+        run = int(flat.sum())
+    return dict(ticks=int(frames), gate_frames=int(np.count_nonzero(g)), gate_cells=run, gate_longest=longest,
+                power_max=int(fr["power"][:frames].max()) if frames else 0)
+
+
+def run_records(blob: bytes, start=(0, 0), corr: Optional[CorrectionTable] = None, want_trace: bool = False) -> dict:
+    """Run a list by PROTOCOL.md §3's rules on a 10 us clock, as the firmware does. Returns its time in ticks, the
+    gate's on-intervals (us from EXECUTE, inside the list), counts, the end position and, with want_trace, the
+    per-frame trace (from render)."""
+    w = _walk(list(iter_records(blob)), start)
+    T = w["ticks"]
+    gates = [(max(a, 0) * 0.5, min(b, CELLS * T) * 0.5) for a, b in w["wins"] if min(b, CELLS * T) > max(a, 0)]
+    power = [(0, 0)] + [(e[1], e[2]) if e[0] == "P" else (e[1], e[4]) for e in w["pev"]]
+    out = dict(ticks=T, t_list=T * TICK, gates_us=gates, t_laser_on=sum(b - a for a, b in gates) * 1e-6,
+               n_mark=w["n_mark"], n_jump=w["n_jump"], n_move=w["n_move"], end=w["end"], power=power,
+               marker=w["marker"], segments=w["segs"])
     if want_trace:
-        x = np.empty(t, float)
-        y = np.empty(t, float)
-        for t0, n, p0, p1, _kind in segs:
-            f = np.arange(1, n + 1) / n
-            x[t0:t0 + n] = p0[0] + (p1[0] - p0[0]) * f
-            y[t0:t0 + n] = p0[1] + (p1[1] - p0[1]) * f
-        x, y = np.rint(x).astype(int), np.rint(y).astype(int)
-        gate = np.zeros(t, bool)
-        mid = (np.arange(t) + 0.5) * 10.0                    # frame k spans [10k, 10k + 10) us
-        for a_us, b_us in gates:
-            gate |= (mid >= a_us) & (mid < b_us)
-        pw = np.zeros(t, int)
-        for t0, code in power:
-            pw[t0:] = code
-        mk = np.zeros(t, int)
-        for t0, bit in marker:
-            mk[t0:] = bit
-        xc, yc = corr.apply(x, y) if corr is not None else (x, y)
-        out["trace"] = dict(t_s=np.arange(1, t + 1) * TICK, x_bits=x, y_bits=y, xc_bits=np.asarray(xc),
-                            yc_bits=np.asarray(yc), gate=gate, power=pw, marker=mk)
+        fr = render(blob, start)
+        xc, yc = corr.apply(fr["x"], fr["y"]) if corr is not None else (fr["x"], fr["y"])
+        out["trace"] = dict(t_s=np.arange(1, T + 1) * TICK, x_bits=fr["x"].astype(int), y_bits=fr["y"].astype(int),
+                            xc_bits=np.asarray(xc), yc_bits=np.asarray(yc), gate=fr["gate"] != 0,
+                            gate_cells=fr["gate"], power=fr["power"].astype(int), marker=fr["marker"].astype(int))
     return out
 
 
@@ -378,9 +703,11 @@ class Xy2Scan(ScanCard):
     """The Pico 2 controller behind the RTC4's interface (hw/interfaces.ScanCard).
 
     Units match rtc4.py: 16-bit field bits with K16 = K / 16, so a layer gives the same coordinates on either path.
-    Power is 12-bit (0.1 W steps at 400 W against the RTC4's 0.4 W), the laser delays 0.5 us, the scanner delays
-    10 us ticks. The host applies the lens-axis offsets and the head's swap and signs (Scan config), as for the RTC;
-    the correction table is in the field frame after them.
+    Power is the board's 16-bit DAC8551 code (dac_full_V is its full scale: about 9.970 V simulated, 10 V nominal,
+    calibrated on the bench), the laser delays 0.5 us, the scanner delays 10 us ticks. The host applies the lens-axis
+    offsets and the head's swap and signs (Scan config), as for the RTC; the correction table is in the field frame
+    after them. The controller checks every list against its limits block when it's loaded (PROTOCOL.md §3.2), and
+    this driver checks it first with the same rules, so a refusal names the record before anything is sent.
     """
 
     _xy = Rtc5Scan._xy                    # machine frame (mm) -> field frame (mm): the same offsets, swap and signs
@@ -389,9 +716,10 @@ class Xy2Scan(ScanCard):
 
     def __init__(self, cfg: Config, timing: dict, link=None, port: str = "/dev/ttyACM0", *,
                  host_timeout_ms: int = 250, offset_binary: bool = True, parity_data_only: bool = False,
-                 status_mask: int = 0, gate_active_high: bool = True, status_bits: Optional[Dict[str, int]] = None,
-                 skywriting: Optional[dict] = None, correction: Optional[CorrectionTable] = None,
-                 heartbeat_hz: float = 20.0, reply_timeout_s: float = 0.25, retries: int = 3):
+                 status_mask: int = 0, bed=0, dac_full_V: float = 10.0,
+                 status_bits: Optional[Dict[str, int]] = None, skywriting: Optional[dict] = None,
+                 correction: Optional[CorrectionTable] = None, heartbeat_hz: float = 20.0,
+                 reply_timeout_s: float = 0.25, retries: int = 3):
         self.cfg = cfg
         self.timing = timing
         self.link = link
@@ -401,7 +729,8 @@ class Xy2Scan(ScanCard):
         self.offset_binary = offset_binary
         self.parity_data_only = parity_data_only
         self.status_mask = int(status_mask)
-        self.gate_active_high = gate_active_high
+        self.bed = bed                    # the limits block's bed: an index, or its name ("d40", "s2cal"), resolved at open()
+        self.dac_full_V = float(dac_full_V)
         # SCANLAB's head-status word on the RTC4 (manual p. 82; rtc5.py reads the same low byte): bit 3 PosAck X,
         # 4 PosAck Y, 6 TempOK, 7 PowerOK. The raw XY2-100 STATUS frame's order is settled on the bench (PROTOCOL §6).
         self.status_bits = dict(pos_x=3, pos_y=4, temp=6, power=7) if status_bits is None else dict(status_bits)
@@ -416,8 +745,11 @@ class Xy2Scan(ScanCard):
         self.lock = threading.RLock()
         self.st = None                    # the last STATUS, as a dict
         self.pong = None
+        self.limits: Optional[Limits] = None
+        self.limits_state = None
         self.last_records = b""
         self.last_run = None              # run_records of the last list loaded (the prediction)
+        self.last_report = None
         self.retried = 0
         self._hb_stop = threading.Event()
         self._hb = None
@@ -464,8 +796,8 @@ class Xy2Scan(ScanCard):
     def _req(self, ptype: int, payload: bytes = b"", where: str = "") -> bytes:
         rtype, rp = self._send(ptype, payload)
         if rtype == R_NAK:
-            (code,) = struct.unpack_from("<H", rp)
-            raise Nak(code, where or f"0x{ptype:02x}")
+            code, rule, index = NAK_FMT.unpack_from(rp + bytes(max(0, NAK_FMT.size - len(rp))))
+            raise Nak(code, where or f"0x{ptype:02x}", rule, index)
         return rp
 
     # ------------------------------------------------------------------ conversions
@@ -477,29 +809,68 @@ class Xy2Scan(ScanCard):
         return bx, by
 
     def da(self, P_W: float) -> int:
+        """Watts -> the DAC8551's 16-bit code, through the laser's 0-10 V calibration and the DAC's full scale."""
         V = self.cfg.laser.analog_V(P_W)
-        return int(min(max(round(V / 10.0 * 4095), 0), 4095))
+        return int(min(max(round(V / self.dac_full_V * DAC_MAX), 0), DAC_MAX))
 
     def speed(self, v_mm_s: float) -> int:
         return q16(v_mm_s * self.K * TICK)
 
+    def park(self) -> Tuple[int, int]:
+        """Where each list leaves the beam: the middle of the active bed's box (field bits), or the field center
+        before the limits are known."""
+        if self.limits is None or not 0 <= self.bed < len(self.limits.beds):
+            return (0, 0)
+        b = self.limits.beds[self.bed]
+        return ((b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2)
+
     # ------------------------------------------------------------------ controller commands
     def ping(self) -> dict:
         rp = self._req(PING, where="PING")
-        proto, fw, build, up = PONG_FMT.unpack_from(rp)
-        self.pong = dict(proto=proto, fw_version=fw, build_id=build, uptime_ms=up)
+        proto = struct.unpack_from("<H", rp)[0]
+        if proto != PROTO:
+            raise Xy2Error(f"controller speaks protocol {proto}, this driver {PROTO}")
+        proto, fw, build, up, lhash, lwrites, lstate = PONG_FMT.unpack_from(rp)
+        self.pong = dict(proto=proto, fw_version=fw, build_id=build, uptime_ms=up, limits_hash=lhash,
+                         limits_writes=lwrites, limits_state=lstate)
+        self.limits_state = lstate
         return self.pong
 
     def configure(self) -> None:
-        self._req(CONFIG, CONFIG_FMT.pack(self.host_timeout_ms, int(self.offset_binary), 0, 0, 0, self.status_mask,
-                                          int(self.gate_active_high), int(self.parity_data_only)), "CONFIG")
+        self._req(CONFIG, CONFIG_FMT.pack(PROTO, self.host_timeout_ms, int(self.offset_binary), 0, 0, 0,
+                                          self.status_mask, int(self.parity_data_only), self.bed), "CONFIG")
 
     def status(self) -> dict:
         rp = self._req(STATUS, where="STATUS")
         f = STATUS_FMT.unpack_from(rp)
-        keys = ("flags", "fault", "list", "pos", "ticks", "head_status", "x", "y", "frames", "rx_errors", "underruns")
+        keys = ("flags", "fault", "list", "pos", "ticks", "head_status", "x", "y", "frames", "rx_errors", "underruns",
+                "limits_hash", "permit_drop")
         self.st = dict(zip(keys, f))
         return self.st
+
+    def report(self) -> dict:
+        """What the last list did (PROTOCOL.md §4.1), for the build file (FW-12)."""
+        rp = self._req(REPORT, where="REPORT")
+        keys = ("list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames", "gate_cells", "gate_longest",
+                "power_max", "underruns", "permit_drop", "records", "limits_hash")
+        self.last_report = dict(zip(keys, REPORT_FMT.unpack_from(rp)))
+        return self.last_report
+
+    def read_limits(self) -> Limits:
+        rp = self._req(LIMITS_READ, where="LIMITS_READ")
+        self.limits = Limits.unpack(rp[:LIMITS_SIZE])
+        return self.limits
+
+    def write_limits(self, lim: Limits) -> Limits:
+        """Service only (the board's SERVICE jumper fitted, disarmed): replace the limits block. The count of writes
+        goes up by one, as the controller requires; returns the block read back."""
+        cur = self.read_limits()
+        new = Limits(**{k: v for k, v in lim.as_dict().items() if k not in ("hash", "writes")}, writes=cur.writes + 1)
+        self._req(LIMITS_WRITE, new.pack(), "LIMITS_WRITE")
+        got = self.read_limits()
+        if got.hash != new.hash:
+            raise Xy2Error("the limits read back differ from the block written")
+        return got
 
     def arm(self) -> None:
         self._req(ARM, where="ARM")
@@ -569,7 +940,9 @@ class Xy2Scan(ScanCard):
             raise Xy2Error(f"sky-writing run-in or run-out at {q} bits leaves the field")
         return q
 
-    def build_records(self, layer) -> Tuple[bytes, dict]:
+    def build_records(self, layer, ramps: Optional[dict] = None) -> Tuple[bytes, dict]:
+        """The layer as records. `ramps` (optional): {segment index: (P0_W, P1_W)} turns that segment's mark into a
+        MARK_RAMP (one record per ramped vector)."""
         tm, K = self.timing, self.K
         sky = self.sky
         R = [rec(DIGITAL_OUT, 1)]                                  # layer marker up
@@ -583,8 +956,10 @@ class Xy2Scan(ScanCard):
         R.append(rec(LASER_DELAYS, on, off))
         R.append(rec(JUMP_SPEED, self.speed(tm["v_jump"])))
         cur_P = cur_v = None
-        pos = (0, 0)                                               # each list ends at the field center
+        park = self.park()
+        pos = park                                                 # each list starts and ends at the park point
         n_mark = 0
+        seg_i = 0
         for start, run in polylines(layer):
             s = self.bits(start)
             pts = [self.bits(p1) for p1, *_ in run]
@@ -607,15 +982,21 @@ class Xy2Scan(ScanCard):
             if sky:
                 R.append(rec(MOVE_ABS, *s))
             for p in pts:
-                R.append(rec(MARK_ABS, *p))
+                if ramps and seg_i in ramps:
+                    p0w, p1w = ramps[seg_i]
+                    R.append(rec_ramp(p[0], p[1], self.da(p0w), self.da(p1w)))
+                    cur_P = p1w
+                else:
+                    R.append(rec(MARK_ABS, *p))
                 n_mark += 1
+                seg_i += 1
             pos = pts[-1]
             if sky:
                 prev = pts[-2] if len(pts) > 1 else s
                 pos = self._ext(pts[-1], self._unit(prev, pts[-1]), v * K * sky.get("run_out_s", 200e-6))
                 R.append(rec(MOVE_ABS, *pos))
         R.append(rec(POWER, 0))
-        R.append(rec(JUMP_ABS, 0, 0))
+        R.append(rec(JUMP_ABS, *park))
         R.append(rec(WAIT, self.ticks10(tm["jump_delay"])))
         R.append(rec(DIGITAL_OUT, 0))                              # layer marker down
         R.append(rec(END))
@@ -625,25 +1006,49 @@ class Xy2Scan(ScanCard):
     def open(self) -> None:
         if self.link is None:
             self.link = SerialLink(self.port)
-        p = self.ping()
-        if p["proto"] != PROTO:
-            raise Xy2Error(f"controller speaks protocol {p['proto']}, this driver {PROTO}")
+        self.ping()
+        self.read_limits()
+        names = [b["name"] for b in self.limits.beds]
+        if isinstance(self.bed, str):
+            if self.bed not in names:
+                raise Xy2Error(f"the controller's limits block has no bed {self.bed!r} (it has {names})")
+            self.bed = names.index(self.bed)
+        st = self.status()
+        if st["flags"] & FL_ARMED or st["flags"] & FL_BUSY:
+            self.stop()                                            # CONFIG is refused while armed or busy
         self.configure()
         st = self.status()
         self.boot_fault = st["fault"]                              # e.g. WATCHDOG_RESET from before: logged, cleared
         if st["flags"] & FL_FAULT:
-            self.reset_fault()
+            try:
+                self.reset_fault()
+            except Nak:
+                pass                                               # its cause remains: ARM will say so
         if self.correction is not None:
             self.load_correction(self.correction)
+        # Park the beam (gate off) where every list starts and ends, so the first list's jump is the one predicted.
+        # The field center is outside the beds' boxes (the lens axis is offset from the bed), so it isn't a place the
+        # controller will go.
+        self._req(GOTO, struct.pack("<hh", *self.park()), "GOTO")
         self.status()
+
+    def check(self, blob: bytes) -> Optional[Tuple[int, int]]:
+        """The controller's LIST_END checks, run here first against the limits it reported (None: passes)."""
+        if self.limits is None:
+            return None
+        return check_list(blob, self.limits, self.bed)
 
     def load_layer(self, layer, laser_cfg=None) -> dict:
         blob, info = self.build_records(layer)
+        bad = self.check(blob)
+        if bad is not None:
+            raise Xy2Error(f"the layer breaks the controller's limits: {RULE_NAMES[bad[0]]} at record {bad[1]} "
+                           f"({OP_NAMES.get(REC.unpack_from(blob, REC.size * bad[1])[0], '?')})")
         lst = 2 if self.list_no == 1 else 1                        # the list not running: load while the other runs
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
-        self.last_run = run_records(blob, corr=self.correction)
+        self.last_run = run_records(blob, start=self.park(), corr=self.correction)
         lt = layer_time(layer, self.timing)
         lt.update(info)
         lt["t_list_xy2"] = self.last_run["ticks"] * TICK
@@ -699,42 +1104,71 @@ class Xy2Scan(ScanCard):
 class FakeXy2Device:
     """The controller's firmware in Python, behind a serial-port-like object (write, read, close).
 
-    It decodes COBS packets, drops damaged ones (rx_errors), keeps two lists and the correction table, refuses what
-    the firmware refuses (PROTOCOL.md NAK codes) and runs a list with run_records. Time comes from `clock` (seconds;
-    time.monotonic by default, or a test's own), or, with ticks_per_status, advances a fixed number of frames per
-    STATUS request so tests are deterministic. The host watchdog trips when a packet arrives later than
-    host_timeout_ms after the previous one while armed or busy, which is when the firmware's own timer would have.
+    It decodes COBS packets, drops damaged ones (rx_errors), keeps two lists, the correction table and the limits
+    block ("flash"), refuses what the firmware refuses (PROTOCOL.md NAK codes and §3.2's rules) and runs a list with
+    render. The board's inputs are attributes (safety_ok, permit, host_ok, o2_ok, valve_open, service, laser_pg,
+    hw_arm, head_raw); set them with set_inputs() so a drop while armed acts as the firmware's poll would. Time comes
+    from `clock` (seconds; time.monotonic by default, or a test's own), or, with ticks_per_status, advances a fixed
+    number of frames per STATUS request so tests are deterministic. The host watchdog trips when a packet arrives
+    later than host_timeout_ms after the previous one while armed or busy, which is when the firmware's timer would.
+    `flash`: the limits block's bytes (default: default_limits()); None or invalid = a new board (defaults, no ARM).
     """
 
-    def __init__(self, clock=time.monotonic, ticks_per_status: Optional[int] = None, max_records: int = MAX_RECORDS):
+    def __init__(self, clock=time.monotonic, ticks_per_status: Optional[int] = None, max_records: int = MAX_RECORDS,
+                 flash: Optional[bytes] = b"default"):
         self.clock = clock
         self.ticks_per_status = ticks_per_status
         self.max_records = max_records
         self.rx = bytearray()
         self.tx = bytearray()
         self.cfg = dict(host_timeout_ms=250, offset_binary=1, swap_xy=0, flip_x=0, flip_y=0, status_mask=0,
-                        gate_active_high=1, parity_data_only=0)
+                        parity_data_only=0, bed=0)
+        self.flash = default_limits().pack() if flash == b"default" else flash
+        self._load_limits()
         self.lists: Dict[int, Optional[bytes]] = {1: None, 2: None}
+        self.list_crc = {1: 0, 2: 0}
+        self.list_bed = {1: 0, 2: 0}
         self.building: Dict[int, dict] = {}
         self.corr: Optional[CorrectionTable] = None
         self.corr_enabled = False
         self.corr_build = None
         self.armed = False
         self.fault = 0
+        # the board's inputs (all OK, jumper out)
         self.safety_ok = True
+        self.permit = True
+        self.host_ok = True
+        self.o2_ok = True
+        self.valve_open = True
+        self.service = False
+        self.laser_pg = True
+        self.hw_arm = True
         self.head_raw = 0xD8                                       # PosAck X/Y, TempOK, PowerOK in the low byte
+        self.permit_drop = 0
         self.pos = (0, 0)
         self.frames = 0
         self.rx_errors = 0
         self.underruns = 0
         self.last_rx = None
-        self.run = None                                            # dict(list, result, t0, elapsed)
+        self.run = None                                            # dict(list, result, frames, t0, elapsed, ...)
         self.done_ticks = 0
+        self.rep = dict(list=0, list_crc=0, bed=0, end=0, fault=0, ticks=0, gate_frames=0, gate_cells=0,
+                        gate_longest=0, power_max=0, underruns=0, permit_drop=0, records=0, limits_hash=0)
         self.corrupt_next = 0                                      # fault injection: damage the next n packets
         self.drop_replies = 0                                      # fault injection: execute, but don't answer
         self.log: List[Tuple[int, int]] = []
         self.executed: List[dict] = []
         self.boot = clock()
+
+    def _load_limits(self) -> None:
+        try:
+            self.lim = Limits.unpack(self.flash) if self.flash is not None else None
+        except ValueError:
+            self.lim = None
+        self.lim_valid = self.lim is not None
+        if self.lim is None:
+            self.lim = default_limits()                            # the built-in defaults: checks run, ARM refused
+        self.lim_raw = self.lim.pack()
 
     # serial-port side
     def write(self, data: bytes) -> None:
@@ -766,21 +1200,50 @@ class FakeXy2Device:
     # test hooks
     def set_safety(self, ok: bool) -> None:
         """The G9SE's X1 through the opto input: low stops a list within a frame and latches INTERLOCK."""
-        self.safety_ok = ok
-        if not ok:
-            self._advance()
-            if self.run is not None or self.armed:
-                self._abort(F_INTERLOCK)
+        self.set_inputs(safety_ok=ok)
+
+    def set_inputs(self, **kw) -> None:
+        """Change board inputs (safety_ok, permit, host_ok, o2_ok, valve_open, service, laser_pg, hw_arm,
+        head_raw) and act on them as the firmware's 1 ms poll would."""
+        for k, v in kw.items():
+            if not hasattr(self, k):
+                raise AttributeError(k)
+            setattr(self, k, v)
+        self._advance()
+        self._poll()
+
+    def _poll(self) -> None:
+        if self.run is None and not self.armed:
+            return
+        if not self.safety_ok:
+            self._abort(F_INTERLOCK)
+        elif not self.permit:
+            self.permit_drop = ((0 if self.o2_ok else PD_O2) | (0 if self.valve_open else PD_VALVE)
+                                | (0 if self.host_ok else PD_HOST))
+            if not self.permit_drop:
+                self.permit_drop = PD_LATCH
+            self._abort(F_PERMIT)
+        elif not (self.hw_arm and self.laser_pg):
+            self._abort(F_HW)
+        elif not self._head_ok():
+            self._abort(F_HEAD_STATUS)
 
     # internals
+    def _mask(self) -> int:
+        return self.cfg["status_mask"] | self.lim.status_mask_min
+
+    def _head_ok(self) -> bool:
+        m = self._mask()
+        return m == 0 or ((self.head_raw & m) == m and self.head_raw not in STUCK)
+
     def _reply(self, seq: int, rtype: int, payload: bytes = b"") -> None:
         if self.drop_replies > 0:
             self.drop_replies -= 1
             return
         self.tx += make_packet(rtype, seq, payload)
 
-    def _nak(self, seq: int, code: int) -> None:
-        self._reply(seq, R_NAK, struct.pack("<H", code))
+    def _nak(self, seq: int, code: int, rule: int = 0, index: int = 0) -> None:
+        self._reply(seq, R_NAK, NAK_FMT.pack(code, rule, index))
 
     def _advance(self, ticks: Optional[int] = None) -> None:
         """Move the running list forward to now (or by `ticks`); finish it when its time is up."""
@@ -791,19 +1254,26 @@ class FakeXy2Device:
             r["elapsed"] += ticks
         elif self.ticks_per_status is None:
             r["elapsed"] = int(round((self.clock() - r["t0"]) / TICK))
-        total = r["result"]["ticks"]
+        total = r["fr"]["ticks"]
         if r["elapsed"] >= total:
-            self.frames += total
-            self.done_ticks = total
-            self.pos = r["result"]["end"]
-            self.run = None
+            self._finish(total, 1, 0)
+
+    def _finish(self, frames: int, end: int, fault: int) -> None:
+        r = self.run
+        frames = min(frames, r["fr"]["ticks"])
+        self.frames += frames
+        self.done_ticks = frames
+        if frames:
+            self.pos = (int(r["fr"]["x"][frames - 1]), int(r["fr"]["y"][frames - 1]))
+        self.rep = dict(list=r["list"], list_crc=r["crc"], bed=r["bed"], end=end, fault=fault,
+                        **report_of(r["fr"], frames), underruns=0, permit_drop=self.permit_drop if fault == F_PERMIT
+                        else 0, records=r["nrec"] if end == 1 else 0, limits_hash=self.lim.hash)
+        self.run = None
 
     def _abort(self, fault: int) -> None:
         """Gate off and power 0 within a frame, marker low, both lists invalid, hold position; latch the fault."""
         if self.run is not None:
-            self.done_ticks = min(self.run["elapsed"], self.run["result"]["ticks"])
-            self.frames += self.done_ticks
-            self.run = None
+            self._finish(self.run["elapsed"], 2 if fault == F_STOPPED else 3, fault)
         self.lists = {1: None, 2: None}
         self.building = {}
         self.armed = False
@@ -823,13 +1293,17 @@ class FakeXy2Device:
             f |= FL_FAULT
         if self.safety_ok:
             f |= FL_SAFETY_OK
-        if self.armed and self.safety_ok and not self.fault:
+        if self.armed and self.safety_ok and not self.fault and self.permit and self.hw_arm:
             f |= FL_GATE_EN
         if self.corr_enabled:
             f |= FL_CORR
-        m = self.cfg["status_mask"]
-        if m == 0 or ((self.head_raw & m) == m and self.head_raw not in STUCK):
+        if self._head_ok():
             f |= FL_HEAD_OK
+        for ok, bit in ((self.permit, FL_PERMIT), (self.host_ok, FL_HOST_OK), (self.o2_ok, FL_O2_OK),
+                        (self.valve_open, FL_VALVE_OPEN), (self.service, FL_SERVICE), (self.laser_pg, FL_LASER_PG),
+                        (self.hw_arm, FL_HW_ARM), (self.lim_valid, FL_LIMITS_VALID)):
+            if ok:
+                f |= bit
         return f
 
     def _frame(self, frame: bytes) -> None:
@@ -861,25 +1335,41 @@ class FakeXy2Device:
     def _handle(self, t: int, seq: int, p: bytes) -> None:
         ack = lambda: self._reply(seq, R_ACK)                     # noqa: E731
         busy = self.run is not None
+        locked = self.armed or busy                                # FW-15: nothing that moves the beam changes now
         if t == PING:
-            self._reply(seq, R_PONG, PONG_FMT.pack(PROTO, 0x00010000, 0xF7C0DE, int((self.clock() - self.boot) * 1000)))
+            self._reply(seq, R_PONG, PONG_FMT.pack(PROTO, 0x00020000, 0xF7C0DE, int((self.clock() - self.boot) * 1000),
+                                                   self.lim.hash, self.lim.writes, 0 if self.lim_valid else 1))
         elif t == CONFIG:
-            if len(p) not in (11, 12):
+            if len(p) != CONFIG_FMT.size:
                 return self._nak(seq, BAD_ARG)
-            v = CONFIG_FMT.unpack(p if len(p) == 12 else p + b"\x00")
-            # as the firmware: flags are 0 or 1, the mask fits the 20-bit frame, and the gate is active high (the
-            # polarity belongs on the board after the hardware AND, PROTOCOL.md §2.1)
-            if not 50 <= v[0] <= 2000 or max(v[1], v[2], v[3], v[4], v[7]) > 1 or v[5] >> 20 or v[6] != 1:
+            v = CONFIG_FMT.unpack(p)
+            if locked:
+                return self._nak(seq, ARMED)
+            if v[0] != PROTO or not 50 <= v[1] <= 2000 or max(v[2], v[3], v[4], v[5], v[7]) > 1 or v[6] >> 20:
                 return self._nak(seq, BAD_ARG)
-            self.cfg = dict(zip(("host_timeout_ms", "offset_binary", "swap_xy", "flip_x", "flip_y", "status_mask",
-                                 "gate_active_high", "parity_data_only"), v))
+            if v[8] >= len(self.lim.beds):
+                return self._nak(seq, LIMIT, R_BED, v[8])
+            self.cfg = dict(zip(("proto", "host_timeout_ms", "offset_binary", "swap_xy", "flip_x", "flip_y",
+                                 "status_mask", "parity_data_only", "bed"), v))
+            self.lists = {1: None, 2: None}                        # checked against the old settings
             ack()
         elif t == STATUS:
             run = self.run
             x, y = self.pos
             self._reply(seq, R_STATUS, STATUS_FMT.pack(
                 self._flags(), self.fault, run["list"] if run else 0, 0, run["elapsed"] if run else self.done_ticks,
-                self.head_raw, x, y, self.frames & 0xFFFFFFFF, self.rx_errors & 0xFFFF, self.underruns))
+                self.head_raw, x, y, self.frames & 0xFFFFFFFF, self.rx_errors & 0xFFFF, self.underruns,
+                self.lim.hash, self.permit_drop))
+        elif t == REPORT:
+            r = dict(self.rep)
+            if self.run is not None:
+                rr = self.run
+                r = dict(list=rr["list"], list_crc=rr["crc"], bed=rr["bed"], end=0, fault=0,
+                         **report_of(rr["fr"], min(rr["elapsed"], rr["fr"]["ticks"])), underruns=0, permit_drop=0,
+                         records=0, limits_hash=self.lim.hash)
+            self._reply(seq, R_REPORT, REPORT_FMT.pack(*(r[k] for k in (
+                "list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames", "gate_cells", "gate_longest",
+                "power_max", "underruns", "permit_drop", "records", "limits_hash"))))
         elif t == LIST_BEGIN:
             lst, n = struct.unpack("<BI", p)
             if lst not in (1, 2):
@@ -908,7 +1398,12 @@ class FakeXy2Device:
                 return ack()                                       # a resend after a lost ACK
             if b is None or n != b["n"] or b["got"] != n or zlib.crc32(bytes(b["data"])) != crc:
                 return self._nak(seq, LIST_CRC)
+            bad = check_list(bytes(b["data"]), self.lim, self.cfg["bed"])
+            if bad is not None:
+                return self._nak(seq, LIMIT, *bad)
             self.lists[lst] = bytes(b["data"])
+            self.list_crc[lst] = crc
+            self.list_bed[lst] = self.cfg["bed"]
             ack()
         elif t == EXECUTE:
             (lst,) = struct.unpack("<B", p)
@@ -918,15 +1413,17 @@ class FakeXy2Device:
                 return self._nak(seq, BUSY)
             if not self.armed:
                 return self._nak(seq, NOT_ARMED)
+            if not self.safety_ok:
+                return self._nak(seq, INTERLOCK)
+            if not self.permit:
+                return self._nak(seq, PERMIT)
             if lst not in (1, 2) or self.lists[lst] is None:
                 return self._nak(seq, LIST_INVALID)
-            try:
-                res = run_records(self.lists[lst], start=self.pos)
-            except Xy2Error:
-                self._abort(F_LIST_ERROR)
-                return self._nak(seq, LIST_INVALID)
-            self.run = dict(list=lst, result=res, t0=self.clock(), elapsed=0)
-            self.executed.append(dict(list=lst, blob=self.lists[lst], start=self.pos, result=res))
+            fr = render(self.lists[lst], start=self.pos)
+            self.run = dict(list=lst, fr=fr, t0=self.clock(), elapsed=0, crc=self.list_crc[lst],
+                            bed=self.list_bed[lst], nrec=len(self.lists[lst]) // REC.size)
+            self.permit_drop = 0
+            self.executed.append(dict(list=lst, blob=self.lists[lst], start=self.pos, result=fr))
             ack()
         elif t == STOP:
             self._advance()
@@ -935,13 +1432,25 @@ class FakeXy2Device:
         elif t == GOTO:
             if busy:
                 return self._nak(seq, BUSY)
-            self.pos = struct.unpack("<hh", p)
+            x, y = struct.unpack("<hh", p)
+            B = self.lim.beds[self.cfg["bed"]]
+            if not (B["x_min"] <= x <= B["x_max"] and B["y_min"] <= y <= B["y_max"]):
+                return self._nak(seq, LIMIT, R_BOX, 0)
+            self.pos = (x, y)
             ack()
         elif t == ARM:
             if not self.safety_ok:
                 return self._nak(seq, INTERLOCK)
             if self.fault:
                 return self._nak(seq, FAULT)
+            if not self.permit:
+                return self._nak(seq, PERMIT)
+            if not self._head_ok():
+                return self._nak(seq, HEAD)
+            if not self.lim_valid:
+                return self._nak(seq, LIMITS)
+            if not (self.hw_arm and self.laser_pg):
+                return self._nak(seq, HW)
             self.armed = True
             ack()
         elif t == DISARM:
@@ -950,16 +1459,22 @@ class FakeXy2Device:
         elif t == RESET_FAULT:
             if self.fault == F_INTERLOCK and not self.safety_ok:
                 return self._nak(seq, INTERLOCK)
+            if self.fault == F_PERMIT and not self.permit:
+                return self._nak(seq, PERMIT)
             self.fault = 0
             ack()
         elif t == CORR_BEGIN:
+            if locked:
+                return self._nak(seq, ARMED)
             n, step = struct.unpack("<HH", p)
-            if (n - 1) * step != 65536:
+            if (n - 1) * step != 65536 or step & (step - 1) or n > 65:
                 return self._nak(seq, BAD_ARG)
             self.corr_build = dict(n=n, step=step, data=bytearray(4 * n * n))
             self.corr_enabled = False
             ack()
         elif t == CORR_DATA:
+            if locked:
+                return self._nak(seq, ARMED)
             (first,) = struct.unpack_from("<I", p)
             cb, data = self.corr_build, p[4:]
             if cb is None or len(data) % 4 or 4 * first + len(data) > len(cb["data"]):
@@ -967,6 +1482,8 @@ class FakeXy2Device:
             cb["data"][4 * first:4 * first + len(data)] = data
             ack()
         elif t == CORR_END:
+            if locked:
+                return self._nak(seq, ARMED)
             crc, enable = struct.unpack("<IB", p)
             cb, self.corr_build = self.corr_build, None
             if cb is None and self.corr is not None and zlib.crc32(self.corr.blob()) == crc:
@@ -976,6 +1493,28 @@ class FakeXy2Device:
                 return self._nak(seq, CORR_CRC)
             pairs = np.frombuffer(bytes(cb["data"]), dtype="<i2").reshape(-1, 2)
             n = cb["n"]
-            self.corr = CorrectionTable(pairs[:, 0].reshape(n, n), pairs[:, 1].reshape(n, n), cb["step"])
+            tab = CorrectionTable(pairs[:, 0].reshape(n, n), pairs[:, 1].reshape(n, n), cb["step"])
+            m, k = tab.max_abs()
+            if m > self.lim.corr_max:
+                return self._nak(seq, LIMIT, R_CORR, k)
+            self.corr = tab
             self.corr_enabled = bool(enable)
+            ack()
+        elif t == LIMITS_READ:
+            self._reply(seq, R_LIMITS, self.lim_raw)
+        elif t == LIMITS_WRITE:
+            if not self.service:
+                return self._nak(seq, SERVICE)
+            if locked:
+                return self._nak(seq, ARMED)
+            try:
+                new = Limits.unpack(p)
+            except ValueError:
+                return self._nak(seq, BAD_ARG)
+            stored = Limits.unpack(self.flash).writes if self.lim_valid else 0
+            if new.writes != stored + 1:
+                return self._nak(seq, BAD_ARG)
+            self.flash = bytes(p)
+            self._load_limits()
+            self.lists = {1: None, 2: None}
             ack()

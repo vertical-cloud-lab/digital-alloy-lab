@@ -82,15 +82,19 @@ def test_packet_crc_and_length_checks():
 # ---------------------------------------------------------------------------------------------------- the ScanCard
 def test_open_ping_and_config(program):
     card, dev, _ = make(program, host_timeout_ms=300, parity_data_only=True, status_mask=0xD8)
-    assert card.pong["proto"] == 1
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0
+    assert card.pong["limits_hash"] == card.limits.hash == xy2.default_limits().hash
     assert dev.cfg["host_timeout_ms"] == 300 and dev.cfg["parity_data_only"] == 1 and dev.cfg["status_mask"] == 0xD8
     assert abs(card.K - Config().scan.K() / 16) < 1e-9       # the RTC4's 16-bit field: same bits on either path
     hs = card.head_status()
     assert hs == dict(pos_x=True, pos_y=True, temp=True, power=True)
     dev.head_raw = 0x58                                      # PowerOK (bit 7) low
     assert not card.head_status()["power"]
-    with pytest.raises(xy2.Nak):                             # the gate's polarity is not the firmware's to flip
-        card._req(xy2.CONFIG, xy2.CONFIG_FMT.pack(250, 1, 0, 0, 0, 0, 0, 0))
+    for v1 in (struct.pack("<HBBBBBI", 250, 1, 1, 0, 0, 0, 0), struct.pack("<HBBBBBIB", 250, 1, 1, 0, 0, 0, 0, 0)):
+        with pytest.raises(xy2.Nak) as e:                    # v1's CONFIG, with its gate-polarity field: refused
+            card._req(xy2.CONFIG, v1)
+        assert e.value.code == xy2.BAD_ARG
+    assert "gate_active_high" not in dev.cfg                 # the polarity is the board's parts (FW-15)
     for stuck in (0xFFFFF, 0):                               # head unplugged or unpowered: a stuck STATUS line
         dev.head_raw = stuck
         assert not any(card.head_status().values())
@@ -115,15 +119,16 @@ def test_layer_list_matches_rtc4_units(program):
     marks4 = [a for n, a in d4.calls if n == "mark_abs"]
     marks = [(a, b) for op, _f, a, b in recs if op == MARK_ABS]
     assert marks == marks4
-    # 12-bit power (0.1 W steps at 400 W), laser delays in 0.5 us, scanner delays in 10 us ticks
+    # 16-bit power (the board's DAC8551), laser delays in 0.5 us, scanner delays in 10 us ticks
     tm = program.timing()
-    assert card.da(250.0) == 2559 and card.da(150.0) == 1536 and card.da(0.0) == 0
+    assert card.da(250.0) == round(cfg.laser.analog_V(250.0) / 10.0 * 65535) and card.da(0.0) == 0
+    assert card.da(400.0) == 65535 and card.da(250.0) > card.da(150.0)
     (on, off), = [(a, b) for op, _f, a, b in recs if op == xy2.LASER_DELAYS]
     assert (on, off) == (round(tm["laser_on_delay"] / 0.5e-6), round(tm["laser_off_delay"] / 0.5e-6))
     (sd,) = [b for op, _f, a, b in recs if op == xy2.SCANNER_DELAYS]
     assert sd & 0xFFFF == round(tm["mark_delay"] / 10e-6) and sd >> 16 == round(tm["polygon_delay"] / 10e-6)
     powers = [a for op, _f, a, b in recs if op == xy2.POWER]
-    assert powers[-1] == 0 and all(0 <= p <= 4095 for p in powers)
+    assert powers[-1] == 0 and all(0 <= p <= card.limits.power_max for p in powers)
     assert all(abs(a) <= 32767 and abs(b) <= 32767 for op, _f, a, b in recs if op in (xy2.JUMP_ABS, MARK_ABS))
 
 
@@ -150,9 +155,10 @@ def test_execute_runs_and_reports_time(program):
     assert card.busy()
     run_to_end(card)
     assert card.list_time() == pytest.approx(card.last_run["t_list"])
-    assert dev.pos == (0, 0)                                 # parked at the field center, as the RTC4 list
+    assert dev.pos == card.park()                            # parked in the middle of the bed's box
     tr = card.trace()
-    assert tr["marker"][0] == 1 and dev.executed[-1]["result"]["marker"][-1][1] == 0   # down as the list ends
+    fr = dev.executed[-1]["result"]
+    assert tr["marker"][0] == 1 and fr["walk"]["marker"][-1] == (fr["ticks"], 0)   # down as the list ends
     assert tr["gate"].any() and not tr["gate"][-1]
     on_s = tr["gate"].sum() * xy2.TICK
     assert on_s == pytest.approx(card.last_run["t_laser_on"], abs=len(card.last_run["gates_us"]) * xy2.TICK)
@@ -390,10 +396,17 @@ def test_run_records_rules():
 
 def test_goto_and_field_limits(program):
     card, dev, cfg = make(program)
-    card.goto((0.0, cfg.scan.y_offset_mm))                   # the lens axis
-    assert dev.pos == (0, 0)
+    assert dev.pos == card.park()                            # open() parks the beam where every list starts
+    b = card.limits.beds[card.bed]
+    with pytest.raises(xy2.Nak) as e:
+        card.goto((0.0, cfg.scan.y_offset_mm))               # the lens axis: inside the field, outside the bed's box
+    assert (e.value.code, e.value.rule) == (xy2.LIMIT, xy2.R_BOX)
+    card._req(xy2.GOTO, struct.pack("<hh", b["x_max"], b["y_min"]))   # the box's corner: inside
+    assert dev.pos == (b["x_max"], b["y_min"])
+    with pytest.raises(xy2.Nak):
+        card._req(xy2.GOTO, struct.pack("<hh", b["x_max"] + 1, b["y_min"]))   # one bit outside (FW-7)
     with pytest.raises(Xy2Error):
-        card.goto((200.0, 0.0))                              # outside the 16-bit field
+        card.goto((200.0, 0.0))                              # outside the 16-bit field: refused before it is sent
 
 
 def test_supervisor_api_shape(program):
@@ -406,3 +419,274 @@ def test_supervisor_api_shape(program):
     assert card.last_error() == 0 and set(card.head_status()) == {"pos_x", "pos_y", "temp", "power"}
     card.close()
     assert not dev.armed
+
+
+# ---------------------------------------------------------------------------------------------------- protocol v2
+# Issue 550's firmware requirements (custom-control/firmware-requirements.md): each rule of PROTOCOL.md §3.2 refuses a
+# list at LIST_END, naming the rule and the record, and the list stays invalid. The firmware's xy2_check_list is held
+# to the same answers (xy2-100/firmware/test/).
+def _base(lim, extra=(), speed_mm_s=800.0, K16=None):
+    """A small valid list inside bed 0's box: speeds, delays, power, one run of two marks, END."""
+    K16 = K16 or Config().scan.K() / 16
+    b = lim.beds[0]
+    cx, cy = (b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2
+    R = xy2.rec
+    v = xy2.q16(speed_mm_s * K16 * xy2.TICK)
+    head = [R(xy2.JUMP_SPEED, xy2.q16(2000 * K16 * xy2.TICK)), R(xy2.MARK_SPEED, v),
+            R(xy2.SCANNER_DELAYS, 5, 10 | (5 << 16)), R(xy2.LASER_DELAYS, 100, 200), R(xy2.POWER, 1000),
+            R(xy2.JUMP_ABS, cx, cy), R(MARK_ABS, cx + 2000, cy), R(MARK_ABS, cx + 2000, cy + 2000)]
+    return head + list(extra), (cx, cy)
+
+
+def _blob(recs):
+    return b"".join(recs) + xy2.rec(xy2.END)
+
+
+@pytest.fixture()
+def lim():
+    return xy2.default_limits()
+
+
+def test_check_list_passes_the_base_list(lim):
+    recs, _ = _base(lim)
+    assert xy2.check_list(_blob(recs), lim) is None
+
+
+@pytest.mark.parametrize("case", [
+    "op", "end_early", "no_end", "box", "no_speed", "speed_floor", "zero_mark", "short_mark", "run_slow", "power",
+    "ramp_power", "on_delay", "off_delay", "poly_delay", "mark_delay", "gate_long", "neg_wait", "marker_bits"])
+def test_check_list_refuses(lim, case):
+    """FW-5, FW-6, FW-7, FW-14 and the record checks: refused at LIST_END with the rule and the record's index,
+    never clamped. The cases are issue 550's bench tests where it names one."""
+    K16 = Config().scan.K() / 16
+    R = xy2.rec
+    recs, (cx, cy) = _base(lim)
+    b = lim.beds[0]
+    n0 = len(recs)
+    if case == "op":
+        recs.append(R(99)); want = (xy2.R_OP, n0)
+    elif case == "end_early":
+        recs.insert(3, R(xy2.END)); want = (xy2.R_NO_END, 3)
+    elif case == "no_end":
+        blob = b"".join(recs)
+        assert xy2.check_list(blob, lim) == (xy2.R_NO_END, n0 - 1)
+        return
+    elif case == "box":
+        recs.append(R(xy2.JUMP_ABS, b["x_max"] + 1, cy)); want = (xy2.R_BOX, n0)        # one bit outside (FW-7)
+    elif case == "no_speed":
+        recs = [r for r in recs if xy2.REC.unpack(r)[0] != xy2.MARK_SPEED]; want = (xy2.R_NO_SPEED, 5)
+    elif case == "speed_floor":
+        recs[1] = R(xy2.MARK_SPEED, xy2.q16(1.0 * K16 * xy2.TICK)); want = (xy2.R_SPEED_FLOOR, 1)   # 1 mm/s
+    elif case == "zero_mark":
+        recs.append(R(MARK_ABS, cx + 2000, cy + 2000)); want = (xy2.R_MARK_SHORT, n0)   # zero length
+    elif case == "short_mark":
+        L = xy2.Limits.unpack(lim.pack())                    # a 20-bit floor on mark length
+        L.mark_len_min = 20
+        recs.append(R(MARK_ABS, cx + 2000, cy + 2019))       # 19 bits
+        assert xy2.check_list(_blob(recs), L) == (xy2.R_MARK_SHORT, n0)
+        return
+    elif case == "run_slow":
+        # a 20 um mark at 800 mm/s with the RTC-style delays (on 250 us, off 500 us): 270 us lit for 20 um
+        recs[3] = R(xy2.LASER_DELAYS, 500, 1000)
+        recs += [R(xy2.JUMP_ABS, cx, cy + 3000), R(MARK_ABS, cx + round(0.020 * K16), cy + 3000)]
+        want = (xy2.R_RUN_SLOW, n0 + 1)
+    elif case == "power":
+        recs[4] = R(xy2.POWER, 65535); want = (xy2.R_POWER, 4)                       # 100 % against 300 W (FW-6)
+    elif case == "ramp_power":
+        recs.append(xy2.rec_ramp(cx, cy + 2000, 1000, lim.power_max + 1)); want = (xy2.R_POWER, n0)
+    elif case == "on_delay":
+        recs[3] = R(xy2.LASER_DELAYS, -2, 200); want = (xy2.R_ON_DELAY, 3)
+    elif case == "off_delay":
+        recs[3] = R(xy2.LASER_DELAYS, 0, 20000); want = (xy2.R_OFF_DELAY, 3)           # a 10 ms laser-off delay
+    elif case == "poly_delay":
+        recs[2] = R(xy2.SCANNER_DELAYS, 5, 10 | (10000 << 16)); want = (xy2.R_POLY_DELAY, 2)   # 100 ms
+    elif case == "mark_delay":
+        recs[2] = R(xy2.SCANNER_DELAYS, 5, (lim.mark_delay_max + 1) | (5 << 16)); want = (xy2.R_MARK_DELAY, 2)
+    elif case == "gate_long":
+        # a long run of marks, each fast enough, whose gate stays on past the bed's 100 ms
+        pts = [(cx - 2000, cy), (cx + 2000, cy)] * 80
+        recs += [R(MARK_ABS, *p) for p in pts]
+        L2 = xy2.Limits.unpack(lim.pack())
+        L2.speed_floor = 1
+        blob = _blob(recs)
+        rule = xy2.check_list(blob, L2)
+        assert rule is not None and rule[0] == xy2.R_GATE_LONG and rule[1] == len(recs) - 1
+        return
+    elif case == "neg_wait":
+        recs.append(R(xy2.WAIT, -1)); want = (xy2.R_ARG, n0)
+    elif case == "marker_bits":
+        recs.append(R(xy2.DIGITAL_OUT, 2)); want = (xy2.R_ARG, n0)
+    blob = _blob(recs)
+    assert xy2.check_list(blob, lim) == want
+    # the fake controller refuses it the same way at LIST_END, and the list stays invalid
+    dev = FakeXy2Device()
+    seq = 0
+    def req(t, p=b""):
+        nonlocal seq
+        seq += 1
+        dev.write(make_packet(t, seq, p))
+        rt, rs, rp = parse_packet(dev.read(4096)[:-1])
+        return rt, rp
+    n = len(blob) // 12
+    assert req(xy2.LIST_BEGIN, struct.pack("<BI", 1, n))[0] == xy2.R_ACK
+    assert req(xy2.LIST_DATA, struct.pack("<BI", 1, 0) + blob)[0] == xy2.R_ACK
+    rt, rp = req(xy2.LIST_END, struct.pack("<BII", 1, n, zlib.crc32(blob)))
+    assert rt == xy2.R_NAK and xy2.NAK_FMT.unpack(rp) == (xy2.LIMIT, *want)
+    assert dev.lists[1] is None
+
+
+def test_nothing_that_moves_the_beam_changes_while_armed(program):
+    """FW-15: CONFIG, the correction table and the limits are refused while armed or busy."""
+    card, dev, cfg = make(program)
+    card.arm()
+    with pytest.raises(xy2.Nak) as e:
+        card.configure()
+    assert e.value.code == xy2.ARMED
+    for t, p in ((xy2.CORR_BEGIN, struct.pack("<HH", 65, 1024)), (xy2.CORR_DATA, struct.pack("<I", 0) + bytes(8)),
+                 (xy2.CORR_END, struct.pack("<IB", 0, 1))):
+        with pytest.raises(xy2.Nak) as e:
+            card._req(t, p)
+        assert e.value.code == xy2.ARMED
+    dev.service = True                                       # even with the jumper fitted
+    with pytest.raises(xy2.Nak) as e:
+        card._req(xy2.LIMITS_WRITE, card.limits.pack())
+    assert e.value.code == xy2.ARMED
+    card.disarm()
+    card.configure()                                         # disarmed and idle: accepted
+
+
+def test_limits_block_needs_the_service_jumper(program):
+    """FW-8 and FW-13: the host reads the limits and their hash; only the SERVICE jumper (disarmed) lets it write
+    them, with the count of writes going up by one; a new board with no block refuses ARM."""
+    card, dev, cfg = make(program)
+    lim = card.read_limits()
+    assert card.status()["limits_hash"] == lim.hash == card.ping()["limits_hash"]
+    new = xy2.Limits.unpack(lim.pack())
+    new.power_max = lim.power_max // 2
+    with pytest.raises(xy2.Nak) as e:
+        card.write_limits(new)                               # no jumper
+    assert e.value.code == xy2.SERVICE
+    dev.service = True
+    card.load_layer(program.layer(0), cfg.laser)
+    got = card.write_limits(new)
+    assert got.power_max == lim.power_max // 2 and got.writes == lim.writes + 1
+    assert card.ping()["limits_hash"] == got.hash != lim.hash
+    assert dev.lists == {1: None, 2: None}                   # lists checked against the old block are dropped
+    with pytest.raises(xy2.Nak) as e:                        # a stale count of writes (a replayed block)
+        card._req(xy2.LIMITS_WRITE, new.pack())
+    assert e.value.code == xy2.BAD_ARG
+    bad = bytearray(got.pack())
+    bad[12] ^= 1                                             # power_max changed, CRC not
+    with pytest.raises(xy2.Nak) as e:
+        card._req(xy2.LIMITS_WRITE, bytes(bad))
+    assert e.value.code == xy2.BAD_ARG
+    # a new board: no valid block in flash; it runs the built-in defaults, says so, and refuses ARM
+    card2, dev2, _ = make(program, dev=FakeXy2Device(ticks_per_status=2000, flash=None))
+    assert card2.pong["limits_state"] == 1 and not card2.status()["flags"] & xy2.FL_LIMITS_VALID
+    with pytest.raises(xy2.Nak) as e:
+        card2.arm()
+    assert e.value.code == xy2.LIMITS
+
+
+def test_head_status_floor_in_the_limits(program):
+    """FW-9: status_mask_min in the limits block is ORed into CONFIG's mask, so a host mask of 0 can't turn the check
+    off; a failing head refuses ARM and stops a running list."""
+    card, dev, cfg = make(program)
+    dev.service = True
+    new = xy2.Limits.unpack(card.read_limits().pack())
+    new.status_mask_min = 0x80                               # PowerOK, set on the bench
+    card.write_limits(new)
+    dev.service = False
+    card.configure()                                         # status_mask 0 from the host
+    dev.head_raw = 0x58                                      # PowerOK low
+    with pytest.raises(xy2.Nak) as e:
+        card.arm()
+    assert e.value.code == xy2.HEAD
+    dev.head_raw = 0xD8
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    dev.set_inputs(head_raw=0x58)
+    assert card.status()["fault"] == xy2.F_HEAD_STATUS
+
+
+@pytest.mark.parametrize("drop, bits", [(dict(o2_ok=False), xy2.PD_O2), (dict(valve_open=False), xy2.PD_VALVE),
+                                        (dict(host_ok=False), xy2.PD_HOST), (dict(), xy2.PD_LATCH)])
+def test_gate_permit_drop(program, drop, bits):
+    """The board's gate permit (spec.md §3a): GP0 is the latch, which the RP2350 can only read. When it opens while a
+    list runs, the firmware stops the list and latches PERMIT with what was missing; ARM, EXECUTE and RESET_FAULT are
+    refused while it stays open."""
+    card, dev, cfg = make(program)
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    assert card.busy()
+    dev.set_inputs(permit=False, **drop)
+    st = card.status()
+    assert st["fault"] == xy2.F_PERMIT and not st["flags"] & FL_BUSY and st["permit_drop"] == bits
+    assert not st["flags"] & xy2.FL_PERMIT and not st["flags"] & xy2.FL_GATE_EN
+    rep = card.report()
+    assert rep["end"] == 3 and rep["fault"] == xy2.F_PERMIT and rep["permit_drop"] == bits
+    with pytest.raises(xy2.Nak) as e:
+        card.reset_fault()
+    assert e.value.code == xy2.PERMIT
+    with pytest.raises(xy2.Nak) as e:
+        card.arm()
+    assert e.value.code in (xy2.PERMIT, xy2.INTERLOCK, xy2.FAULT)
+    dev.set_inputs(permit=True, o2_ok=True, valve_open=True, host_ok=True)    # a person pressed RESET on the board
+    card.reset_fault()
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    assert card.busy()
+
+
+def test_hardware_chain_down(program):
+    """GP14 (SYNC_OK AND HB_OK) or GP12 (the laser side's power) low: ARM refused (HW); while running, fault HW."""
+    card, dev, cfg = make(program)
+    dev.hw_arm = False
+    with pytest.raises(xy2.Nak) as e:
+        card.arm()
+    assert e.value.code == xy2.HW
+    dev.hw_arm = True
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    dev.set_inputs(laser_pg=False)
+    assert card.status()["fault"] == xy2.F_HW
+
+
+def test_mark_ramp_one_record_a_vector(program):
+    """MARK_RAMP: a mark whose power goes from p0 to p1 along it, a step each frame, in one record; it stays at p1."""
+    lim = xy2.default_limits()
+    recs, (cx, cy) = _base(lim)
+    recs.append(xy2.rec_ramp(cx, cy + 3000 + 2000, 2000, 8000))       # 3000 bits at 800 mm/s
+    blob = _blob(recs)
+    assert xy2.check_list(blob, lim) is None
+    fr = xy2.render(blob)
+    w = fr["walk"]
+    t0, n, *_ = [s for s in w["segs"] if s[4] == "mark"][-1]
+    p = fr["power"][t0:t0 + n]
+    assert p[0] == 2000 + xy2.rhu_div(6000, n) and p[-1] == 8000 and np.all(np.diff(p) >= 0)
+    assert fr["power"][t0 - 1] == 1000 and np.all(fr["power"][t0 + n:] == 8000)
+    # the ScanCard writes one per ramped vector
+    card, dev, cfg = make(program)
+    lay = program.layer(0)
+    blob2, info = card.build_records(lay, ramps={0: (100.0, 200.0), 1: (200.0, 100.0)})
+    ops = [r[0] for r in iter_records(blob2)]
+    assert ops.count(xy2.MARK_RAMP) == 2 and info["n_mark_list"] == len(lay)
+
+
+def test_report_says_what_ran(program):
+    """FW-12: REPORT after a list: frames, gate frames and cells, the longest gate-on stretch, the highest power code,
+    the list's CRC and the limits hash it ran under, all matching the plan."""
+    card, dev, cfg = make(program)
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    run_to_end(card)
+    rep = card.report()
+    fr = xy2.render(card.last_records, start=card.park())
+    want = xy2.report_of(fr, fr["ticks"])
+    assert rep["end"] == 1 and rep["fault"] == 0 and rep["list"] == card.list_no
+    assert rep["list_crc"] == zlib.crc32(card.last_records) and rep["limits_hash"] == card.limits.hash
+    assert rep["records"] == len(card.last_records) // 12
+    for k in ("ticks", "gate_frames", "gate_cells", "gate_longest", "power_max"):
+        assert rep[k] == want[k], k
+    assert rep["ticks"] == card.last_run["ticks"]
+    assert rep["gate_cells"] * 0.5e-6 == pytest.approx(card.last_run["t_laser_on"], abs=1e-9)

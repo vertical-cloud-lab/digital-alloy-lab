@@ -19,8 +19,10 @@ def test_grid_layer_burns_through_the_controller(program):
     lay = fc.grid_layer(g)
     assert len(lay) == 2 * len(g) + 2                       # two strokes a cross, and the L
     dev = FakeXy2Device(ticks_per_status=5000)
-    card = Xy2Scan(cfg, program.timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    # the grid is burned on S2's calibration plate: its bed in the limits block, so the grid's points pass the box
+    card = Xy2Scan(cfg, program.timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02, bed="s2cal")
     card.open()
+    assert card.bed == 3 and dev.cfg["bed"] == 3
     lt = card.load_layer(lay, cfg.laser)
     recs = list(iter_records(dev.lists[card.list_no]))
     assert sum(1 for r in recs if r[0] == MARK_ABS) == len(lay)
