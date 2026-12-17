@@ -2,7 +2,8 @@
 
 For [issue 495](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/495), which closes gaps the every-step
 video ([`../video/every-step/GAPS.md`](../video/every-step/GAPS.md)) found in chapters 7 and 8: beats 7.0008, 7.0031,
-8.0013, 8.0016, 8.0020, 8.0024, 8.0056 and 8.0061. It picks:
+8.0013, 8.0016, 8.0020, 8.0024, 8.0056 and 8.0061. The powder, tools, stock and ordering gaps of the same issue are in
+[`../supply/README.md`](../supply/README.md), whose §0 maps every gap to its file. It picks:
 
 - the cylinder pressure transducers and an automatic cylinder changeover for the argon manifold;
 - the box-pressure transmitter;
@@ -22,7 +23,7 @@ The rows other files take in:
 |---|---|
 | [`../parts.csv`](../parts.csv) | G2c (changeover), G2d (cylinder transducers), G4b (HEPA gauge), G5b (span gas), G5c (spare cell), G6b (box-pressure transmitter), C3b (second analog board) |
 | [`../control/make_tables.py`](../control/make_tables.py) → [`../control/io-list.csv`](../control/io-list.csv) | G-14 to G-17: the four 4-20 mA inputs (the box and HEPA transmitters on the MCC 128's free ch 6 and 7, the cylinder transducers on a second MCC 128) |
-| [`bom-lines.csv`](bom-lines.csv) | the same parts as lines in the schema of PR 473's `bom-full/lines/*.csv` (PR 473 is still open, so they wait here for it to take in) |
+| [`../supply/bom-lines.csv`](../supply/bom-lines.csv) | the same parts as lines in the schema of PR 473's `bom-full/lines/*.csv`, with the powder, tools and stock lines of [`../supply/`](../supply/README.md) (PR 473 is still open, so they wait there for it to take in) |
 | §2.6 below | what the supervisor does with each signal, for the supervisor run (`ftctl` is not changed here) |
 | §3.3 below | the HEPA change point, for the written-procedures run's HEPA change procedure |
 
