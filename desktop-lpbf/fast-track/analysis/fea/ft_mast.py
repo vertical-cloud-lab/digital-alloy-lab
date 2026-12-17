@@ -82,6 +82,13 @@ CASES = {
                            screws=(-120, -50, 50, 120)),
     "plate_frame_disc": dict(base="plate", brace=None, droptie=True, disc_t=6.35, screws=(-150, -60, 60, 150)),
     "drawn_tie": dict(base="drawn", brace=None, tie=True),
+    # the reel settled (#494): off the mast and onto the wall. The mast as drawn after #409 without the reel, and the
+    # reel on its own on the wall: the 1/4 in. disc held at four points on a 200 mm square (two Unistrut P1000 channels,
+    # 1/4-20 spring nuts), each a patch on springs to a rigid wall (the wall's own stiffness is unknown: its material
+    # isn't known yet)
+    "fixed409_noreel": dict(base="plate", brace=None, tie="boom_end", droptie=True, disc_t=6.35, reel=False),
+    "reel_wall": dict(base="fixed", brace=None, disc_t=6.35, wall_only=True,
+                      wall_screws=((-100.0, -100.0), (-100.0, 100.0), (100.0, -100.0), (100.0, 100.0))),
 }
 TIE_K = 2.0e3                       # N/mm in each of s and n: two struts from the mast's top to the wall (est.)
 
@@ -99,9 +106,10 @@ def geometry(case=None):
     def member(name, bb, axis):
         G.append(dict(name=name, kind="member", bodies=[(name, S.tube_box(*bb, eq["t"], axis) if axis != "y"
                                                           else _tube_y(bb, eq["t"]))], mats=[al], env=("box", bb)))
-    member("mast", (sm - 15, sm + 15, nm - 15, nm + 15, ZB, zt), "z")
-    member("boom", (sd - 15, F["s_boom_end"], nm - 15, nm + 15, zt, zt + 30), "x")
-    member("drop", (sd - 15, sd + 15, nm - 15, nm + 15, F["z_drop"], zt), "z")
+    if not (case and case.get("wall_only")):
+        member("mast", (sm - 15, sm + 15, nm - 15, nm + 15, ZB, zt), "z")
+        member("boom", (sd - 15, F["s_boom_end"], nm - 15, nm + 15, zt, zt + 30), "x")
+        member("drop", (sd - 15, sd + 15, nm - 15, nm + 15, F["z_drop"], zt), "z")
     r = F["reel"]
     dd, dt = r["disc"]
     if case and case.get("disc_t"):
@@ -113,8 +121,9 @@ def geometry(case=None):
         cq.Solid.makeCylinder(r["od"] / 2 - r["wall"], r["L"] + 2, cq.Vector(sm, n0 + dt - 1, zc), cq.Vector(0, 1, 0)))
     ring_kg = ring.Volume() * PVC["rho"] * 1e-9
     pvc = dict(PVC, rho=PVC["rho"] * (ring_kg + FIBER_KG) / ring_kg)      # the spare fiber's mass in the ring
-    G.append(dict(name="reel", kind="reel", bodies=[("disc", disc), ("ring", ring)], mats=[AL5052, pvc],
-                  env=("box", (sm - dd / 2, sm + dd / 2, n0, n0 + dt + r["L"], zc - dd / 2, zc + dd / 2))))
+    if not (case and case.get("reel") is False):
+        G.append(dict(name="reel", kind="reel", bodies=[("disc", disc), ("ring", ring)], mats=[AL5052, pvc],
+                      env=("box", (sm - dd / 2, sm + dd / 2, n0, n0 + dt + r["L"], zc - dd / 2, zc + dd / 2))))
     if case and case.get("droptie"):
         zt_ = F["z_drop"] + 15.0                          # the tie's center, 15 over the drop's foot
         member("drop tie", (sd + 15, sm - 15, nm - 15, nm + 15, zt_ - 15, zt_ + 15), "x")
@@ -205,12 +214,22 @@ def run(name, hmax=4.0, hdisc=5.0):
         return ids[pred(q)]
     tol = 0.05
     zt, zc, n0, sm, nm, sd = info["zt"], info["zc"], info["n0"], info["sm"], info["nm"], info["sd"]
-    gm, gb, gd, gr = ix["mast"], ix["boom"], ix["drop"], ix["reel"]
+    gm, gb, gd, gr = ix.get("mast"), ix.get("boom"), ix.get("drop"), ix.get("reel")
+    wall_only = bool(case.get("wall_only"))
+    if wall_only:                                          # the reel alone on the wall (#494): each screw to ground
+        for k, (ds, dz) in enumerate(case["wall_screws"]):
+            A = sel(gr, lambda q, ds=ds, dz=dz: (np.abs(q[:, 1] - n0) < tol)
+                    & (np.hypot(q[:, 0] - (sm + ds), q[:, 2] - (zc + dz)) <= 9.0))
+            r1, r2 = rigid(f"JW{k}", A, (sm + ds, n0, zc + dz))
+            for d in (1, 2, 3):
+                springs.append((KT_MID, r1, None, d))
+                springs.append((KR_MID, r2, None, d))
     # mast top / boom bottom: two brackets (stiffened); drop top / boom: one bracket
-    pair("JMB", sel(gm, lambda q: np.abs(q[:, 2] - zt) < tol),
-         sel(gb, lambda q: (np.abs(q[:, 2] - zt) < tol) & (np.abs(q[:, 0] - sm) <= 15 + tol)), (sm, nm, zt), KR_STIFF, KT_STIFF)
-    pair("JDB", sel(gd, lambda q: np.abs(q[:, 2] - zt) < tol),
-         sel(gb, lambda q: (np.abs(q[:, 2] - zt) < tol) & (np.abs(q[:, 0] - sd) <= 15 + tol)), (sd, nm, zt), KR_MID, KT_MID)
+    if not wall_only:
+        pair("JMB", sel(gm, lambda q: np.abs(q[:, 2] - zt) < tol),
+             sel(gb, lambda q: (np.abs(q[:, 2] - zt) < tol) & (np.abs(q[:, 0] - sm) <= 15 + tol)), (sm, nm, zt), KR_STIFF, KT_STIFF)
+        pair("JDB", sel(gd, lambda q: np.abs(q[:, 2] - zt) < tol),
+             sel(gb, lambda q: (np.abs(q[:, 2] - zt) < tol) & (np.abs(q[:, 0] - sd) <= 15 + tol)), (sd, nm, zt), KR_MID, KT_MID)
     # the reel's two M6 screws: disc nodes on its back face within 9 mm (the washer), mast nodes on its +n face within 9
     if "drop tie" in ix:                                   # its ends: one bracket each, on the drop's and the mast's faces
         gt = ix["drop tie"]
@@ -219,7 +238,7 @@ def run(name, hmax=4.0, hdisc=5.0):
             A = sel(gt, lambda q, xf=xf: np.abs(q[:, 0] - xf) < tol)
             B = sel(gx, lambda q, xf=xf: (np.abs(q[:, 0] - xf) < tol) & (q[:, 2] >= bt[4] - tol) & (q[:, 2] <= bt[5] + tol))
             pair(nm_, A, B, (xf, nm, (bt[4] + bt[5]) / 2), KR_MID, KT_MID)
-    for k, dz in enumerate(case.get("screws", (-60.0, 60.0))):
+    for k, dz in enumerate(case.get("screws", (-60.0, 60.0)) if gr is not None and not wall_only else ()):
         A = sel(gr, lambda q, dz=dz: (np.abs(q[:, 1] - n0) < tol) & (np.hypot(q[:, 0] - sm, q[:, 2] - (zc + dz)) <= 9.0))
         B = sel(gm, lambda q, dz=dz: (np.abs(q[:, 1] - (nm + 15)) < tol) & (np.hypot(q[:, 0] - sm, q[:, 2] - (zc + dz)) <= 9.0))
         pair(f"JR{k}", A, B, (sm, nm + 15, zc + dz), KR_MID, KT_MID)
@@ -257,9 +276,11 @@ def run(name, hmax=4.0, hdisc=5.0):
         for d in (1, 2):
             springs.append((TIE_K, r1, None, d))
     # the mast's foot
-    foot = sel(gm, lambda q: np.abs(q[:, 2] - ZB) < tol)
+    foot = sel(gm, lambda q: np.abs(q[:, 2] - ZB) < tol) if not wall_only else []
     kr, kt = BASES[case["base"]]
-    if kr is None:
+    if wall_only:
+        pass
+    elif kr is None:
         L_extra.append(S.nset("FOOT", foot))
         L_bc.append("FOOT,1,3\n")
     else:
@@ -307,15 +328,18 @@ def run(name, hmax=4.0, hdisc=5.0):
         j = int(np.argmax(mag))
         share = {g["name"]: float(mag[m["ngroup"] == gi].max() / (mag.max() + 1e-30)) for gi, g in enumerate(G)}
         # the reel's rigid tilt against the mast's sway at the reel's center
-        rn = m["ngroup"] == gr
-        um = U[m["ngroup"] == gm]
-        xm = X[m["ngroup"] == gm]
-        at = np.argmin(np.abs(xm[:, 2] - zc) + 100 * (np.abs(xm[:, 0] - sm) > 15.5))
         d = U[j] / (np.linalg.norm(U[j]) + 1e-30)
+        if gm is not None:
+            um = U[m["ngroup"] == gm]
+            xm = X[m["ngroup"] == gm]
+            at = np.argmin(np.abs(xm[:, 2] - zc) + 100 * (np.abs(xm[:, 0] - sm) > 15.5))
+            mast_at_reel = float(np.linalg.norm(um[at]) / (mag.max() + 1e-30))
+        else:
+            mast_at_reel = 0.0
+        reel_max = float(mag[m["ngroup"] == gr].max() / (mag.max() + 1e-30)) if gr is not None else 0.0
         modes.append(dict(f_hz=fr[k] if k < len(fr) else None, max_in=G[int(m["ngroup"][j])]["name"],
                           max_at=X[j].round(0).tolist(), dir_sn_z=d.round(2).tolist(), share=share,
-                          mast_at_reel=float(np.linalg.norm(um[at]) / (mag.max() + 1e-30)),
-                          reel_max=float(mag[rn].max() / (mag.max() + 1e-30))))
+                          mast_at_reel=mast_at_reel, reel_max=reel_max))
         print(f"  mode {k + 1}: {modes[-1]['f_hz']:.1f} Hz, max in {modes[-1]['max_in']} at {modes[-1]['max_at']}, "
               f"dir (s, n, z) {modes[-1]['dir_sn_z']}, mast at the reel {modes[-1]['mast_at_reel']:.2f}", flush=True)
         np.save(RUN / f"{job}_U{k + 1}.npy", U.astype(np.float32))
@@ -347,6 +371,8 @@ LABELS = {   # case -> what it is, for the table
     "plate_frame_disc": "plate, drop tie, 1/4 in. disc, no wall tie",
     "fixed409": "**as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc**",
     "fixed409_noyaw": "the same, the tie without yaw (one M6)",
+    "fixed409_noreel": "**the reel moved to the wall (#494): the mast as drawn after #409 without it**",
+    "reel_wall": "**the reel on its own on the wall (#494): the 1/4 in. disc on four 1/4-20 at a 200 mm square, the wall rigid**",
 }
 
 
