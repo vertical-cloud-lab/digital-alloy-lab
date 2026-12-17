@@ -8,15 +8,16 @@ below. Where we could not confirm a fact (for example an approval date), we say 
 
 ## 1. How printed parts have actually entered reactors so far
 
-Every printed metal part in an operating reactor that we found went in **without an AM code case**. They were
-non-pressure-boundary parts, either reviewed under the plant's change process (in the US, 10 CFR 50.59) or loaded
-as lead test assemblies and harvested for inspection:
+Every printed metal part we found in an operating reactor or plant went in **without an AM code case**. Nearly all
+were non-pressure-boundary parts. The exception is Neles's 3D-printed valve housing, a pressure-retaining body
+field-tested at Olkiluoto from 2021 in a service the sources do not name. The parts were either reviewed under the
+plant's change process (in the US, 10 CFR 50.59) or loaded as lead test assemblies and harvested for inspection:
 
 | Part | Plant | Route | Source |
 |---|---|---|---|
 | Thimble plugging device, LPBF 316L rodlets on a wrought 304 base plate (Westinghouse) | Byron Unit 1, March 2020 | 10 CFR 50.59; removed fall 2024 after about 1.8 dpa (est.) for post-irradiation examination | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [INL NEUP 2025 abstract](https://neup.inl.gov/content/uploads/14/2026/03/2025-CFA-Project-Abstract-25-34084-1.pdf) |
 | Four LPBF stainless channel fasteners on ATRIUM 10XM fuel (Framatome, printed by ORNL) | Browns Ferry Unit 2, April 2021 | 10 CFR 50.59; one harvested each cycle from 2023 to 2027 | [NRC AMT page](https://www.nrc.gov/reactors/power/amts.html); [NRC slides, April 2025](https://lwrs.inl.gov/content/uploads/11/2025/04/17_AMT-NRC.pdf), slide 8 |
-| Others (Krško impeller 2017, Gösgen fuel parts 2019, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, Farley bottom nozzles 2024, Saeul 1 impeller 2025) | see [`catalog.md`](catalog.md) | the national regulator's change or lead-test process (each row's `regulator`) | each row's sources |
+| Others (Krško impeller 2017, Gösgen fuel test rods 2019, Neles valve housing at Olkiluoto 2021, Olkiluoto 2 and Oskarshamn 3 debris filters 2022, Forsmark 3 tie plate grids 2022, VVER-440 flow plates in serial production from 2023, Farley bottom nozzles 2024, Ringhals 4 anti-debris filters 2024, Saeul 1 impeller 2025, and spares at Dukovany, Ringhals 3 and 4, Belleville-sur-Loire and Daya Bay) | see [`catalog.md`](catalog.md) | the national regulator's change or lead-test process (each row's `regulator`) | each row's sources |
 
 The NRC's own summary (April 2025): "A couple of components have been introduced into US plants using the 50.59
 process", and the barriers it names are code and standards development, limited environmental data (corrosion,
@@ -113,7 +114,8 @@ ASME's stated goal was AM requirements in its construction codes with the 2025 e
 | Alloy 718 | LPBF | ATR, about 1 dpa at 280-300 C (NSUF) | Tensile, fracture toughness (0.91-1.05 dpa) and crack growth, compared with wrought 718 at about 1 dpa | [NSUF 2024 annual program review, talk 07 (irradiation testing of LWR AM materials)](https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review) |
 | Grade 91 | wire-arc AM, as-printed and heat-treated | neutron | As-printed was stronger before irradiation and hardened more than the heat-treated material; build-orientation anisotropy persisted after irradiation | [ORNL publication record](https://impact.ornl.gov/en/publications/neutron-irradiated-mechanical-properties-of-wire-arc-additively-m/) |
 | Grade 91 | three AM process variants with integrated thermal processing | dual ions to 200 dpa at 460 C (Michigan Ion Beam Laboratory; NSUF 23-4743) | Swelling test in progress; no result found | [NSUF 23-4743](https://nsuf.inl.gov/Home/Project/4743) |
-| ODS steels | AM ODS 316L and 316H (INL, ion irradiation) | ions | Loops, voids, precipitates and hardening studied; we found no irradiation data on a printed ferritic ODS steel | search notes; see Edison answer below |
+| ODS steels | AM ODS 316L and 316H (INL, ion irradiation) | ions | Loops, voids, precipitates and hardening studied | search notes; see Edison answer below |
+| ODS 14YWT (ferritic) | cold spray (freestanding cladding tube), as-sprayed and heat-treated, with conventional ODS for reference | 3.7 MeV Fe ions to a peak of 110 dpa at 500 C (Wisconsin Ion Beam Laboratory), characterized at INL under an NSUF rapid-turnaround experiment | Results not given in the source we opened; we found no neutron irradiation data on a printed ferritic ODS steel | [DOE AMM newsletter, Sept. 2020](https://www.energy.gov/sites/default/files/2021/02/f82/ne-amm-newletter-sep-2020.pdf), pp. 8-10; catalog row [`uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype`](uw-madison-cold-spray-14ywt-ods-steel-fuel-cladding-tube-prototype/RECONSTRUCTION.md) |
 
 ## 5. What this means for the lab
 
@@ -124,7 +126,7 @@ ASME's stated goal was AM requirements in its construction codes with the 2025 e
   preparation; LPBF 316H for Division 5 drafted) and NRC endorsement through RG 1.84, or a 50.55a(z) alternative.
 - The **data gaps** the NRC names are environmental: irradiation, corrosion (including IASCC in LWR water and
   corrosion in salt and sodium) and NDE of printed parts. Printed 316L has HFIR tensile data to 10 dpa; printed
-  316H, 718 and Grade 91 have low-dose data; printed ODS has essentially none.
+  316H, 718 and Grade 91 have low-dose data; printed ODS steels have only ion-irradiation data.
 
 ## Edison searches behind this page
 

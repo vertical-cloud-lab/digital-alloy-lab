@@ -2,6 +2,8 @@
 
 ![Fuel assembly context](fuel_assembly_context.png)
 
+![The two ends of the assembly turning](fuel_assembly_turntable.gif)
+
 This shows where the field's two best-documented in-reactor printed parts sit:
 
 - **Lower end:** the Westinghouse AM debris-filtering bottom nozzle (AMBN, Alloy 718), in blue. It is
@@ -10,8 +12,9 @@ This shows where the field's two best-documented in-reactor printed parts sit:
   adapter plate with its 24 rodlets down in the guide thimbles. It is
   [`westinghouse-am-thimble-plugging-device-byron-1`](../westinghouse-am-thimble-plugging-device-byron-1/), grade C.
 
-The fuel rods, guide thimbles, spacer grids and top nozzle are ghosted. The left panel is a to-scale elevation of the
-whole assembly (about 4 m), with the two windows marked.
+The fuel rods, guide thimbles, spacer grids and top nozzle are ghosted. In the still, the left panel is a to-scale
+elevation of the whole assembly (about 4 m), with the two windows marked. The animation (`fuel_assembly_turntable.gif`,
+24 frames, 2.6 MB) turns the same two windows once about the assembly axis.
 
 ## Dimensions
 
@@ -35,5 +38,6 @@ and their grades apply here.
 Build the two parts first, because their STL files are git-ignored. Then, from this folder:
 
 ```bash
-DISPLAY=:97 python build_context.py
+DISPLAY=:97 python build_context.py          # the still
+DISPLAY=:97 python build_context.py --gif    # the turntable animation
 ```

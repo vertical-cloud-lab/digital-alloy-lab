@@ -8,7 +8,10 @@ one of seven fields under issue [569](https://github.com/vertical-cloud-lab/digi
 tools are those of [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts).
 
 <!-- status:begin -->
-**Status (2026-12-17, catalog draft):** 49 cataloged parts; reconstructions in progress. Counts by system,
+**Status (2026-12-17):** 64 cataloged parts, all reconstructed (grade B 7, C 18, D 39). Of the 64, 13 are in
+service, 2 are in serial production, 19 have been tested and 30 are in development. FT-1 print pieces are cut for 11
+parts ([`PRINT_FIRST.md`](PRINT_FIRST.md)), three candidate anchor parts are in [`ANCHORS.md`](ANCHORS.md), the
+context view is a still and a turntable GIF, and five Edison literature searches are in `edison/`. Counts by system,
 process, material, status and regulator are at the top of [`catalog.md`](catalog.md).
 <!-- status:end -->
 
@@ -28,7 +31,7 @@ top nozzle are ghosted.*
 | [`qualification.md`](qualification.md) | how printed parts get into reactors: NRC routes and guidance, ASME Section III code cases (PM-HIP, LPBF, wire DED, Division 5), and irradiation data on AM 316L, 316H, 718, Grade 91 and ODS steels |
 | [`PRINT_FIRST.md`](PRINT_FIRST.md) | the parts to print first on FT-1, with the reasons and links to the cut pieces |
 | [`ANCHORS.md`](ANCHORS.md) | three candidate anchor parts for the market, letter-of-intent and twin-campaign wave |
-| `context/` | the field's context view: a 17x17 PWR fuel assembly with its printed parts, the rest ghosted |
+| `context/` | the field's context view: a 17x17 PWR fuel assembly with its printed parts, the rest ghosted (a still and a turntable GIF) |
 | `<slug>/` | one folder per part: `build.py` (parametric CadQuery), `part.yaml` (every dimension with its source and uncertainty, model extents, FT-1 fit), `RECONSTRUCTION.md` (what is known, what was assumed, grade) and `render.png` (isometric view and half section, with a scale bar) |
 | `<slug>/print/` | where present: FT-1-sized pieces cut from the reconstruction (`.png` preview and `.json`; their `.step`/`.stl` are in the release zip) |
 | `nf_common.py`, `nf_shapes.py` | field helpers: the 17x17 lattice and extra alloy densities; parametric builders for impellers, perforated plates and flanged elbows |
@@ -91,6 +94,9 @@ python rank_print_candidates.py                      # print-first ranking
 
 - **In:** every documented, real metal AM part for fission that is in service, qualified, in qualification
   testing or built as a prototype, in any process and material; PM-HIP appears once, for context, labeled "not AM".
+  Two rows are labeled as less than that: Framatome's graded debris filter is a patent-only design (US 12,412,673),
+  kept next to Framatome's printed filters because none of those is shown in any source; and no source shows the
+  parts Framatome put into Gösgen, so that row's reconstruction is a representative test-rod sample segment.
 - **Out:** naval nuclear propulsion entirely, and marine propulsion reactors (the RITM-200 printed impeller and
   terminal box, certified by the maritime register, were left out); fusion (issue 577) and non-nuclear energy
   (issue 578); anything marked CUI, export-controlled or distribution-limited (one set of utility slides marked
@@ -102,8 +108,9 @@ python rank_print_candidates.py                      # print-first ranking
 Every number in the catalog carries a source tag (`[S1]`) pointing at the row's own source list, or is marked
 `(est.)`. Only public information was used. NRC ADAMS documents that refuse automated clients were read through a
 normal browser on the lab's network. No third-party image is committed: photos are cited by link and figure, and
-the renders are our own work. Publisher papers are linked by DOI, not copied. No individual is named; sources are
-cited by title, organization and date.
+the renders are our own work. Publisher papers are linked by DOI, not copied. The catalog names no individuals:
+sources are cited by title, organization and date. Some source URLs (conference-paper and slide file names) and the
+Edison reference lists carry authors' names as published.
 
 ## Sibling fields (issue 569)
 
