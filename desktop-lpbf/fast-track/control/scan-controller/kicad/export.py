@@ -142,13 +142,14 @@ def renders():
         ("bottom", dict(side="bottom", quality="high")),
         ("front-edge", dict(side="front", zoom="1.6", quality="high")),
     ]
-    # per-block close-ups: pan to the block's center (board-center-relative, cm in the pivot convention; mm pan)
+    # per-block close-ups: pan to the block's center. kicad-cli 9.0.8's --pan moves the board, not the camera, and one
+    # unit is about 12.4 mm on this board (found by test renders, 2026-12-17): x is negated, y is not
     blocks = {"head": (36.0, 72.0, 2.2), "laser": (94.0, 72.0, 3.0), "field": (128.5, 70.0, 3.6),
               "logic": (75.0, 22.0, 1.9), "power": (150.0, 55.0, 2.6), "barrier": (70.0, 50.0, 2.4),
               "permit": (94.2, 37.7, 2.6)}
     for name, (bx, by, z) in blocks.items():
         jobs.append((f"block-{name}", dict(side="top", zoom=str(z), quality="high",
-                                           pan=f"{(bx - D.BOARD_W / 2) / 10:.2f},{(by - D.BOARD_H / 2) / 10:.2f},0")))
+                                           pan=f"{-(bx - D.BOARD_W / 2) / 12.4:.2f},{(by - D.BOARD_H / 2) / 12.4:.2f},0")))
     only = set(sys.argv[2:]) if len(sys.argv) > 2 and sys.argv[1] == "renders" else None
     for name, o in jobs:
         if only and name not in only:

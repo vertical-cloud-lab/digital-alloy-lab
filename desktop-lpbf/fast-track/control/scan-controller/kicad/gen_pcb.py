@@ -649,7 +649,7 @@ def silkscreen(board, occ, fps):
         occ.mark(box)
         text(board, s, float(cx), float(cy), size, bold=bold)
 
-    label("FT-1 SCAN CONTROLLER   rev A (draft)", (50.0, 3.2), 1.5, bold=True, dom="LOGIC")
+    label("FT-1 SCAN CONTROLLER   rev A", (50.0, 3.2), 1.5, bold=True, dom="LOGIC")
     label("issue 551   BYU Vertical Cloud Lab   2026-12", (50.0, 6.2), 1.0, dom="LOGIC")
     label("LOGIC", (12.0, 46.0), 1.3, bold=True, dom="LOGIC")
     label("HEAD (isolated)", (13.0, 54.5), 1.2, bold=True, dom="HEAD")

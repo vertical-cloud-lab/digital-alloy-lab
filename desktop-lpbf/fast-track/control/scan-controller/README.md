@@ -6,10 +6,11 @@
 - gates the laser through an optocoupler, behind two hardware watchdogs and a gate-permit section;
 - sets the laser's power with an isolated 0-10 V output.
 
-The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected nets and 0 ERC messages.
-An independent pinout review against the data sheets found five faults that would have stopped the board working: three
-isolators with the wrong channel directions, three surge diodes the wrong way round, and the buck's on-time resistor
-tied to 24 V. All five are fixed on the board ([below](#found-by-the-pinout-review-fixed-on-this-board)).
+The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected nets, 0 schematic-parity issues
+and 0 ERC messages. An independent pinout review against the data sheets found five faults that would have stopped
+the board working: three isolators with the wrong channel directions, three surge diodes the wrong way round, and the
+buck's on-time resistor tied to 24 V. All five are fixed on the board
+([below](#found-by-the-pinout-review-fixed-on-this-board)).
 
 - **Cost.**
   - 5 bare boards from JLCPCB: **$40.70** (quoted live, 2026-12-17).
@@ -171,7 +172,8 @@ sheet before the fix, and each fix is on the routed board: DRC 0 errors, 0 uncon
 
 Smaller items from the same review are on the board now too:
 - The STATUS receiver's fail-safe bias is 680 Ω instead of 4.7 kΩ. With the cable unplugged that gives 268 mV, past
-  the receiver's 200 mV threshold; 4.7 kΩ gave 42 mV.
+  the receiver's 200 mV threshold; 4.7 kΩ gave 42 mV. Issue 549's protocol counts on STATUS reading all ones with
+  the head unplugged, and now it does.
 - The Z driver (U37) and its surge diode (D24) are not fitted. SCANLAB marks DB-25 pins 5 and 18 do-not-connect on a
   head without the z-out option (issue 549's pin table). The footprints stay for a head that has it.
 - The changes took the assembled price down $2 (quoted live).
@@ -180,7 +182,8 @@ Left for the bench or rev A1 ([`design/spec.md`](design/spec.md) §7): U50 in th
 non-Schmitt inputs; the two AMS1117s have only ceramic output capacitors; the green LEDs on 3.3 V will be dim. The
 review also corrected the spec: the buck starts at 12.4 V, not about 10 V, and PS1 is rated 1 kVDC, not 1.5. No
 simulation result changes: the decks already had the surge diodes the right way round, the isolators as buffers with
-their data-sheet delays, and the buck as a power load.
+their data-sheet delays, and the buck as a power load. The signal-integrity and thermal runs weren't repeated: the
+changes are a few millimeters of power and ground copper and three parts turned in place.
 
 ## Found by the simulations: fixes for this board and for rev A1
 
