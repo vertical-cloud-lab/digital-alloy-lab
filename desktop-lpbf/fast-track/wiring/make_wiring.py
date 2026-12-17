@@ -730,7 +730,7 @@ def build_field():
        "Labfacility XS-752-D (as C7)", 4.0, False, "tc_ch3", "A2:MCC134", "a patch TC on the vertical stage (est.)",
        [((zs[0] + zs[3]) / 2, zs[4], zs[5]), (240.0, 290.5, -150.0), (240.0, 470.0, -150.0)], (5000, 10000))
     fc("door_sign", "Door-sign cable (option #412): K5 coil from G9SE X1, SIGN_LIT back", "LAPP OELFLEX CLASSIC 110 "
-       "4G0.5 (1119004)", 5.7, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
+       "5G0.5 (1119005)", 6.4, False, "door_sign", "X3:48", "the door-sign box by the strip doors (room layout: "
        "measure)", None, (5000, 7500, 10000), status="option", notes="length set by the room: measure before "
        "ordering")
     cam = bbox("Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)")

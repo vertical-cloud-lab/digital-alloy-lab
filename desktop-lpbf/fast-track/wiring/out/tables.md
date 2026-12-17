@@ -435,7 +435,7 @@ Need = (route + the run inside the cabinet) x 1.05 + 300 (two 150 mm ends), ft_e
 | k3_stop | Belden 8723 (2 pairs 22 AWG, foil) | 4.1 | k3_stop | M16 | new | 706 | 771 | 1851 | 2000 | new |
 | tc_ch2 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch2 | M16 | new | 789 | 562 | 1719 | 5000 | new |
 | tc_ch3 | Labfacility XS-752-D (as C7) | 4.0 | tc_ch3 | M16 | new | 1110 | 562 | 2056 | 5000 | new |
-| door_sign | LAPP OELFLEX CLASSIC 110 4G0.5 (1119004) | 5.7 | door_sign | M16 | new |  | 260 |  |  | new |
+| door_sign | LAPP OELFLEX CLASSIC 110 5G0.5 (1119005) | 6.4 | door_sign | M16 | new |  | 260 |  |  | new |
 | camera | HDMI cable, 2 m class, CL2 (est.) | 7.0 | camera | M32 | new | 1302 | 747 | 2451 | 3000 | new |
 
 Off-cabinet cables (no gland):
