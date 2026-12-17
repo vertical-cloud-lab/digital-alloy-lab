@@ -259,6 +259,8 @@ def main():
                   "speed_m_s": round(FL.line_speed(FG.CARRIER_L_MIN, FG.LAY["hose_od"] - 2.0), 2),
                   "re": round(FL.reynolds(FG.CARRIER_L_MIN, FG.LAY["hose_od"] - 2.0))}
 
+    res["plumbing"] = FL.panel_plumbing(FG.CARRIER_L_MIN)
+
     (OUT / "feeders-gas.json").write_text(json.dumps(res, indent=1, default=str))
     (OUT / "vendor-feeders-gas.json").write_text(json.dumps([list(v) for v in FG.VENDOR_FG], indent=1))
     (OUT / "feeders-gas.md").write_text(render(res))
@@ -406,6 +408,25 @@ def render(r):
           f"{pn['plug_room_row1_mm']} mm (shelf 1, under shelf 2) and {pn['plug_room_row2_mm']} mm (shelf 2, under "
           f"the bulkhead row), against about {pn['plug_room_needed_mm']:.0f} mm for a plug and its cable bend "
           f"(estimate). Shelf 2 has {pn['free_on_shelf2_mm']:.0f} mm free for two more MFCs.", ""]
+
+    # panel plumbing
+    pl = r["plumbing"]
+    L += ["## Gas panel plumbing (sized, not drawn)", "",
+          f"Argon at the regulator's {pl['set_bar_g']} bar gauge set point (60 psig, estimate), 20 C. Speed is the "
+          "mean speed at line pressure; pressure drop is per meter of straight smooth tube (Darcy, Blasius when "
+          "turbulent). Argon properties from NIST (`feeders_gas_flow.SRC_FLOW`).", "",
+          "| Case | Tube | Min. bend R (mm) | Speed (m/s) | Re | Drop (bar/m) |", "|---|---|---|---|---|---|"]
+    L += [f"| {x['case']} | {x['tube']} | {x['bend_r_mm']:.0f} | {x['speed_m_s']} | {x['re']:,} | "
+          f"{x['dp_bar_per_m']} |" for x in pl["rows"]]
+    rm = pl["rmc_argon_l_min"]
+    L += ["", f"- Each ASCO 8262H022 (Cv 0.52) drops {pl['valve_dp_bar']} bar ({pl['valve_dp_psi']} psi) at "
+          f"{pl['q_max']:.0f} L/min of argon from {pl['valve_p1_bar_abs']} bar abs (Swagelok's gas equation); the "
+          "main and purge valves are in series.",
+          f"- {pl['q_max']:.0f} L/min of argon is {pl['air_equiv_scfh']} SCFH of air on a regulator chart (argon's "
+          f"specific gravity {pl['g_ar']}). The GT350's 60 psig curve droops about {pl['droop_psi']:.0f} psi there "
+          "(Victor's chart, read by eye).",
+          f"- The purge rotameter's air scale reads {pl['rmc_factor']} of itself on argon: RMC-104 "
+          f"{rm['RMC-104'][0]}-{rm['RMC-104'][1]} L/min, RMC-105 {rm['RMC-105'][0]}-{rm['RMC-105'][1]} L/min.", ""]
 
     # footprint and O2
     fp = r["footprint"]

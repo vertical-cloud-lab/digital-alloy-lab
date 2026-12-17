@@ -33,7 +33,7 @@ Each cell is the expected powder, with the low and high powder cases in brackets
 
 ## Powder lines
 
-Antistatic polyurethane 6 x 4 mm (SMC TAU0604). Carrier argon 5 L/min per line (estimate) gives 6.63 m/s in the 4 mm bore (Re 1,940); transit uses a particle slip of 0.8 (estimate). Design rule: no bend under R 100 mm (estimate; SMC's 15 mm is a kink limit, not a powder-flow limit). On `main` before this PR the main hose's tightest bend was 159 mm and the feeders sat on a shelf outside the frame.
+Antistatic polyurethane 6 x 4 mm (SMC TAU0604). Carrier argon 5 L/min per line (estimate) gives 6.63 m/s in the 4 mm bore (Re 1,976); transit uses a particle slip of 0.8 (estimate). Design rule: no bend under R 100 mm (estimate; SMC's 15 mm is a kink limit, not a powder-flow limit). On `main` before this PR the main hose's tightest bend was 159 mm and the feeders sat on a shelf outside the frame.
 
 **Baseline**
 
@@ -99,6 +99,23 @@ Carrier line 3 passes under the weighing feeder's powder hose, which arcs over t
 ## Gas panel
 
 On the back face, 40 mm standoffs off the lower-bay back skin. Room over each MFC's connector: 67.2 mm (shelf 1, under shelf 2) and 78.8 mm (shelf 2, under the bulkhead row), against about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs.
+
+## Gas panel plumbing (sized, not drawn)
+
+Argon at the regulator's 4.14 bar gauge set point (60 psig, estimate), 20 C. Speed is the mean speed at line pressure; pressure drop is per meter of straight smooth tube (Darcy, Blasius when turbulent). Argon properties from NIST (`feeders_gas_flow.SRC_FLOW`).
+
+| Case | Tube | Min. bend R (mm) | Speed (m/s) | Re | Drop (bar/m) |
+|---|---|---|---|---|---|
+| main and purge path, 100 L/min purge | 6 x 4 mm (SMC TU0604) | 15 | 26.0 | 39,522 | 0.161 |
+| main and purge path, 100 L/min purge | 10 x 6.5 mm (SMC TU1065) | 27 | 9.9 | 24,321 | 0.016 |
+| main and purge path, 200 L/min purge | 6 x 4 mm (SMC TU0604) | 15 | 52.0 | 79,044 | 0.54 |
+| main and purge path, 200 L/min purge | 10 x 6.5 mm (SMC TU1065) | 27 | 19.7 | 48,642 | 0.054 |
+| carrier branch, 3 x 5 L/min | 6 x 4 mm (SMC TU0604) | 15 | 3.9 | 5,928 | 0.006 |
+| shield branch, 50 L/min | 6 x 4 mm (SMC TU0604) | 15 | 13.0 | 19,761 | 0.048 |
+
+- Each ASCO 8262H022 (Cv 0.52) drops 0.274 bar (4.0 psi) at 200 L/min of argon from 4.87 bar abs (Swagelok's gas equation); the main and purge valves are in series.
+- 200 L/min of argon is 498 SCFH of air on a regulator chart (argon's specific gravity 1.38). The GT350's 60 psig curve droops about 4 psi there (Victor's chart, read by eye).
+- The purge rotameter's air scale reads 0.851 of itself on argon: RMC-104 16.1-160.7 L/min, RMC-105 24.1-241.0 L/min.
 
 ## Footprint
 

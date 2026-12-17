@@ -11,14 +11,14 @@
 | Safety | 11 | 2,156 | 4,644 | 8,759 |
 | Enclosure (made) | 10 | 2,600 | 5,700 | 13,650 |
 | Heater | 3 | 362 | 480 | 1,280 |
-| Gas | 9 | 2,124 | 5,215 | 16,424 |
+| Gas | 9 | 2,174 | 5,265 | 16,524 |
 | Cooling | 7 | 3,210 | 3,917 | 5,250 |
 | First month | 8 | 3,000 | 4,600 | 8,230 |
 | Facility (apart) | 3 | 2,000 | 5,250 | 13,000 |
-| **Machine, first month included** | | **24,036** | **50,455** | **156,762** |
-| Contingency 10 % of the machine | | 2,404 | 5,046 | 15,676 |
-| **Machine with contingency** | | **26,440** | **55,501** | **172,438** |
-| **With facility work** | | **28,440** | **60,751** | **185,438** |
+| **Machine, first month included** | | **24,086** | **50,505** | **156,862** |
+| Contingency 10 % of the machine | | 2,409 | 5,051 | 15,686 |
+| **Machine with contingency** | | **26,495** | **55,556** | **172,548** |
+| **With facility work** | | **28,495** | **60,806** | **185,548** |
 
 Rounded to the nearest $500: machine with contingency **$26,500 / $55,500 / $172,500** (low / expected / high); with facility work $28,500 / $61,000 / $185,500. Labor (BYU shop and students) is not costed.
 

@@ -113,6 +113,28 @@ VENDOR_FG = [
      "DSE-0122_Twin150-LC_EN.pdf?download=true",
      {"DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"},
      "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."),
+    ("Alicat BASIS 2 operation manual rev 4", "https://documents.alicat.com/manuals/DOC-MANUAL-BASIS2.pdf",
+     {"DOC-MANUAL-BASIS2.pdf": "0f6b51bd13b98c2b4387b55a4c58aa19780db43371dbbb2d59123837e0b53c2e"},
+     "Read 2026-12-17. P. 5: the flow body must be mounted horizontally, flow arrow parallel to the ground (why the "
+     "MFCs sit on shelves); p. 6: 3/8 in. NPT ports on the 5-20 SLPM units."),
+    ("Dwyer Rate-Master spec sheet", "https://assets.omega.com/spec/RM-Series_spec.pdf",
+     {"RM-Series_spec.pdf": "960bcd66c8713a41416733c189e15f4d97c3c114efc595d2624b66b7547ddbf8"},
+     "Read 2026-12-17. RMC range chart (104: 40-400, 105: 60-600 SCFH air) and 1/2 in. female NPT connections."),
+    ("NIST Chemistry WebBook, argon isotherm at 20 C, 1.01-6.01 bar (tab-separated data)",
+     "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoTherm&Digits=5&PLow=1.01325&"
+     "PHigh=6.01325&PInc=0.5&T=20&RefState=DEF&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fmol&WUnit=m%2Fs&"
+     "VisUnit=uPa*s&STUnit=N%2Fm",
+     {"ar20.txt": "3756e5ff03031744cd3b4ac6cc84d40cb5053c9b07a434286c4a0d7baad53506"},
+     "Read 2026-12-17 06:03Z. Density and viscosity for feeders_gas_flow (line speed, Reynolds, plumbing)."),
+    ("Swagelok Valve Sizing Technical Bulletin MS-06-84 rev 4",
+     "https://www.swagelok.com/downloads/webcatalogs/EN/MS-06-84.pdf",
+     {"MS-06-84.pdf": "78dd9398c3eb025f8fc3c7bcf11b91789c76b993599c054a53ffa864994919ae"},
+     "Read 2026-12-17. Gas flow equation and N2 = 6950 (std L/min, bar, K) for the valve pressure drop."),
+    ("ESAB G-series regulator manual 0056-3764 rev AB (G350, not the GT350)",
+     "https://ldgsesabwe.blob.core.windows.net/instructionmanuals/BrandsVictor/0056-3764_AB.pdf",
+     {"0056-3764_AB.pdf": "ee02ed145f7760a056bfe3cedc31292b4b18aa30cb06a4ea888e38793d0a08ec"},
+     "Read 2026-12-17 05:38Z. Fig. 7-2, the single-stage G350's basic dimensions: the nearest drawing found for "
+     "the GT350, used only to check the outlet angle (45 deg). No GT350 drawing or CAD was found without a login."),
 ]
 
 COLF = {"feeder": "#3f9e5a", "feeder_dark": "#2b6e3f", "hopper": "#c9d6df", "steel": "#9aa3ab", "al": "#b8c0c8",
@@ -520,7 +542,7 @@ def gt350():
     body = body.fuse(_cyl((45, 0, 30.0), (1, 0, 0), 9.0, d["inlet"][1] - 45))    # inlet stem to the CGA 580 nipple
     body = body.fuse(_cyl((d["inlet"][0], 0, 30.0), (1, 0, 0), 16.0, 14.0))      # CGA 580 nut (1-1/8 in. hex)
     ox, oy = d["outlet"]
-    body = body.fuse(_cyl((-30, -20, 30.0), (ox + 30, oy + 20, 0), 8.0, 25.0))   # outlet, 40 deg below horizontal
+    body = body.fuse(_cyl((-30, -20, 30.0), (ox + 30, oy + 20, 0), 8.0, 25.0))   # outlet, 48 deg below horizontal (photo)
     return body
 
 

@@ -629,6 +629,78 @@
   "carrier_l_min": 5.0,
   "id_mm": 4.0,
   "speed_m_s": 6.63,
-  "re": 1940
+  "re": 1976
+ },
+ "plumbing": {
+  "rows": [
+   {
+    "case": "main and purge path, 100 L/min purge",
+    "tube": "6 x 4 mm (SMC TU0604)",
+    "bend_r_mm": 15.0,
+    "speed_m_s": 26.0,
+    "re": 39522,
+    "dp_bar_per_m": 0.161
+   },
+   {
+    "case": "main and purge path, 100 L/min purge",
+    "tube": "10 x 6.5 mm (SMC TU1065)",
+    "bend_r_mm": 27.0,
+    "speed_m_s": 9.9,
+    "re": 24321,
+    "dp_bar_per_m": 0.016
+   },
+   {
+    "case": "main and purge path, 200 L/min purge",
+    "tube": "6 x 4 mm (SMC TU0604)",
+    "bend_r_mm": 15.0,
+    "speed_m_s": 52.0,
+    "re": 79044,
+    "dp_bar_per_m": 0.54
+   },
+   {
+    "case": "main and purge path, 200 L/min purge",
+    "tube": "10 x 6.5 mm (SMC TU1065)",
+    "bend_r_mm": 27.0,
+    "speed_m_s": 19.7,
+    "re": 48642,
+    "dp_bar_per_m": 0.054
+   },
+   {
+    "case": "carrier branch, 3 x 5 L/min",
+    "tube": "6 x 4 mm (SMC TU0604)",
+    "bend_r_mm": 15.0,
+    "speed_m_s": 3.9,
+    "re": 5928,
+    "dp_bar_per_m": 0.006
+   },
+   {
+    "case": "shield branch, 50 L/min",
+    "tube": "6 x 4 mm (SMC TU0604)",
+    "bend_r_mm": 15.0,
+    "speed_m_s": 13.0,
+    "re": 19761,
+    "dp_bar_per_m": 0.048
+   }
+  ],
+  "set_bar_g": 4.14,
+  "valve_dp_bar": 0.274,
+  "valve_dp_psi": 4.0,
+  "valve_p1_bar_abs": 4.87,
+  "q_max": 200.0,
+  "air_equiv_scfh": 498,
+  "droop_psi": 4.0,
+  "chart_scfh_air": 500.0,
+  "g_ar": 1.38,
+  "rmc_argon_l_min": {
+   "RMC-104": [
+    16.1,
+    160.7
+   ],
+   "RMC-105": [
+    24.1,
+    241.0
+   ]
+  },
+  "rmc_factor": 0.851
  }
 }

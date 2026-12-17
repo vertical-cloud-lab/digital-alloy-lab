@@ -46,6 +46,27 @@ SRC_FLOW = {
     "metco_twin": "Oerlikon Metco Twin 150-LC data sheet DSE-0122.2 (2022), https://www.metcojoiningcladding.com/"
                   "ecoma/files/DSE-0122_Twin150-LC_EN.pdf: disc grooves 2 x 0.3 to 16 x 3.2 mm; for <= 5 g/min a "
                   "3.5 x 0.3 mm groove; suction and spreader heights -0.2 to +1.5 mm over the disc; 0.2-10 rpm",
+    "nist_ar": "NIST Chemistry WebBook, argon isotherm at 20 C, 1.01-6.01 bar, https://webbook.nist.gov/cgi/fluid.cgi?"
+               "ID=C7440371&Type=IsoTherm&T=20&PLow=1.01325&PHigh=6.01325&PInc=0.5&TUnit=C&PUnit=bar&DUnit=kg%2Fm3"
+               "&VisUnit=uPa*s, read 2026-12-17: 1.6618 kg/m3 and 22.307 uPa s at 1.0132 bar",
+    "swagelok_cv": "Swagelok Valve Sizing Technical Bulletin MS-06-84 rev 4, https://www.swagelok.com/downloads/"
+                   "webcatalogs/EN/MS-06-84.pdf, read 2026-12-17: low pressure drop gas flow q = N2 Cv p1 "
+                   "(1 - 2 dp / 3 p1) sqrt(dp / (p1 Gg T1)), N2 = 6950 for std L/min, bar abs and K",
+    "asco_cv": "ASCO Series 8262/8263 catalog p. 32, row 8262H022 (construction ref 4): 1/4 NPT, 5/32 in. orifice, "
+               "Cv 0.52, https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-"
+               "Submittal-Sheet.pdf, read 2026-12-17",
+    "gt350_flow": "ESAB/Victor Gas Equipment catalog 2023 p. 2-38, GT350 two-stage flow chart (Cv 0.149), "
+                  "https://cdn.shopify.com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf,"
+                  " read by eye 2026-12-17: the 60 psig curve holds about 56 psig at 500 SCFH of air",
+    "dwyer_rmc": "Dwyer Rate-Master spec sheet, RMC range chart (104: 40-400 SCFH air, 105: 60-600 SCFH air) and "
+                 "process connection 1/2 in. female NPT, https://assets.omega.com/spec/RM-Series_spec.pdf; manual: "
+                 "inlet at the bottom rear, outlet at the top rear, piping at least 1/2 in. IPS, "
+                 "https://assets.omega.com/manuals/RM-Series_manual.pdf; both read 2026-12-17",
+    "smc_fittings": "SMC KQ2 catalog pp. 2.1-13, 2.1-14, 2.1-22 and 2.1-27 (KQ2H, KQ2L, KQ2T, KQ2E and KQ2LE), "
+                    "https://content2.smcetech.com/pdf/KQ2.pdf; SMC Series TU min. bend radius 15 mm (TU0604) and "
+                    "27 mm (TU1065), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17",
+    "gas_budget": "custom-ded/design/out/gas-budget.md: one purge to 100 ppm at 100 L/min, purges at 100-200 L/min, "
+                  "deposition at 25 L/min",
 }
 
 # Powder properties: (low, expected, high) with the source key or "estimate".
@@ -138,7 +159,7 @@ def heel_range(hopper):
 
 
 # ------------------------------------------------------------------------------------------------ powder lines
-AR = {"rho_kg_m3": 1.66, "mu_pa_s": 2.27e-5}   # argon at 20 C, 1 atm (handbook values)
+AR = {"rho_kg_m3": 1.6618, "mu_pa_s": 2.2307e-5}   # argon at 20 C, 1 atm (SRC_FLOW["nist_ar"])
 
 
 def line_speed(q_l_min, id_mm):
@@ -159,6 +180,96 @@ def transit_s(length_mm, q_l_min, id_mm, slip=0.8):
 
 def holdup_g(feed_g_min, transit):
     return feed_g_min / 60.0 * transit
+
+
+# ------------------------------------------------------------------------------------------------ gas panel plumbing
+# Argon density at 20 C by absolute pressure (bar), from the NIST isotherm (SRC_FLOW["nist_ar"]).
+AR_NIST = ((1.0132, 1.6618), (2.0132, 3.3041), (3.0132, 4.9487), (4.0133, 6.5954), (5.0133, 8.2444),
+           (6.0133, 9.8955))
+AIR_RHO = 101325.0 * 0.028965 / (8.314462 * 293.15)   # dry air at 20 C, 1 atm, ideal gas: 1.204 kg/m3 (model)
+G_AR = AR["rho_kg_m3"] / AIR_RHO                       # argon's specific gravity to air, 1.380
+SCFH_L_MIN = 28.316847 / 60.0                          # 1 standard ft3/h in L/min (definition)
+PANEL_FLOW = {
+    "set_psig": 60.0,             # GT350-60-580 at the top of its 2-60 psig range (estimate of the set point)
+    "droop_psi": 4.0,             # at 500 SCFH of air from a 60 psig set point (SRC_FLOW["gt350_flow"], by eye)
+    "chart_scfh_air": 500.0,
+    "cv_valve": 0.52,             # ASCO 8262H022 (SRC_FLOW["asco_cv"])
+    "purge_l_min": (100.0, 200.0),   # SRC_FLOW["gas_budget"]
+    "shield_l_min": 50.0,         # full scale of the shield MFC (BC-050L)
+    "rmc_scfh_air": {"RMC-104": (40.0, 400.0), "RMC-105": (60.0, 600.0)},   # SRC_FLOW["dwyer_rmc"]
+    "tubes": {"6 x 4 mm (SMC TU0604)": (4.0, 15.0), "10 x 6.5 mm (SMC TU1065)": (6.5, 27.0)},  # ID, min bend R
+}
+
+
+def ar_rho(p_bar_abs):
+    """Argon density at 20 C (kg/m3), linear between the NIST points."""
+    ps = [a for a, _ in AR_NIST]
+    rs = [b for _, b in AR_NIST]
+    if p_bar_abs <= ps[0]:
+        return rs[0] * p_bar_abs / ps[0]
+    for (p0, r0), (p1, r1) in zip(AR_NIST, AR_NIST[1:]):
+        if p_bar_abs <= p1:
+            return r0 + (r1 - r0) * (p_bar_abs - p0) / (p1 - p0)
+    return rs[-1] * p_bar_abs / ps[-1]
+
+
+def tube_flow(q_std_l_min, id_mm, p_bar_g):
+    """Argon in a smooth tube at line pressure p (bar gauge): mean speed (m/s), Reynolds number and pressure drop per
+    meter (bar/m). Darcy friction factor 64/Re when laminar, Blasius 0.316 Re^-0.25 when turbulent (Re < 1e5)."""
+    rho = ar_rho(p_bar_g + 1.01325)
+    v = line_speed(q_std_l_min * AR["rho_kg_m3"] / rho, id_mm)       # actual volume flow at line pressure
+    re = rho * v * id_mm / 1000.0 / AR["mu_pa_s"]
+    f = 64.0 / re if re < 2300.0 else 0.316 * re ** -0.25
+    return {"v_m_s": v, "re": re, "dp_bar_m": f / (id_mm / 1000.0) * rho * v * v / 2.0 / 1e5}
+
+
+def valve_dp_bar(q_std_l_min, cv, p1_bar_abs, t_k=293.15):
+    """Pressure drop (bar) across a valve of flow coefficient Cv passing argon, from Swagelok's low pressure drop gas
+    equation (SRC_FLOW["swagelok_cv"]), solved for dp by bisection. None if the flow would be choked."""
+    def q(dp):
+        return 6950.0 * cv * p1_bar_abs * (1.0 - 2.0 * dp / (3.0 * p1_bar_abs)) * math.sqrt(
+            dp / (p1_bar_abs * G_AR * t_k))
+    lo, hi = 0.0, p1_bar_abs / 2.0
+    if q(hi) < q_std_l_min:
+        return None
+    for _ in range(60):
+        mid = (lo + hi) / 2.0
+        lo, hi = (mid, hi) if q(mid) < q_std_l_min else (lo, mid)
+    return (lo + hi) / 2.0
+
+
+def rotameter_argon_l_min(scfh_air):
+    """An air-scaled variable-area meter read on argon: the float balances rho v^2, so the same float height passes
+    sqrt(rho_air / rho_Ar) = 0.85 of the scale's air flow (model; Dwyer's manual gives only the pressure and
+    temperature correction)."""
+    return scfh_air * SCFH_L_MIN * math.sqrt(AIR_RHO / AR["rho_kg_m3"])
+
+
+def panel_plumbing(carrier_l_min):
+    """Sizing of the gas panel's tubing, valves, regulator and rotameter for the purge and process flows."""
+    pf = PANEL_FLOW
+    p_g = pf["set_psig"] / 14.5038
+    rows = []
+    for label, q in ([(f"main and purge path, {q:.0f} L/min purge", q) for q in pf["purge_l_min"]]
+                     + [(f"carrier branch, 3 x {carrier_l_min:.0f} L/min", 3 * carrier_l_min),
+                        (f"shield branch, {pf['shield_l_min']:.0f} L/min", pf["shield_l_min"])]):
+        for tube, (idm, rb) in pf["tubes"].items():
+            if "carrier" in label or "shield" in label:
+                if "10 x" in tube:
+                    continue
+            r = tube_flow(q, idm, p_g)
+            rows.append({"case": label, "tube": tube, "bend_r_mm": rb, "speed_m_s": round(r["v_m_s"], 1),
+                         "re": round(r["re"]), "dp_bar_per_m": round(r["dp_bar_m"], 3)})
+    q_max = max(pf["purge_l_min"])
+    p1 = p_g - pf["droop_psi"] / 14.5038 + 1.01325
+    dv = valve_dp_bar(q_max, pf["cv_valve"], p1)
+    air_eq = q_max / SCFH_L_MIN * math.sqrt(G_AR)            # argon flow as the air flow a regulator chart shows
+    rmc = {k: [round(rotameter_argon_l_min(a), 1) for a in v] for k, v in pf["rmc_scfh_air"].items()}
+    return {"rows": rows, "set_bar_g": round(p_g, 2), "valve_dp_bar": None if dv is None else round(dv, 3),
+            "valve_dp_psi": None if dv is None else round(dv * 14.5038, 1), "valve_p1_bar_abs": round(p1, 2),
+            "q_max": q_max, "air_equiv_scfh": round(air_eq), "droop_psi": pf["droop_psi"],
+            "chart_scfh_air": pf["chart_scfh_air"], "g_ar": round(G_AR, 3), "rmc_argon_l_min": rmc,
+            "rmc_factor": round(math.sqrt(AIR_RHO / AR["rho_kg_m3"]), 3)}
 
 
 if __name__ == "__main__":

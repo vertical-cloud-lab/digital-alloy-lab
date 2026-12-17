@@ -194,14 +194,18 @@ R = [
      "https://store.cyberweld.com/products/victor-gt350-two-stage-inert-gas-regulator-cga-580-0781-4263",
      "2026-12-17T04:15Z", "days (no lead time shown)",
      "2-60 psig delivery, dual 2 in. gauges, 172.5 x 134.9 x 172.7 mm, 1.70 kg (Victor catalog 2023); the BOM audit "
-     "read the same price at 2026-12-16T22:55Z. Flow at the 200 L/min purge is not stated: check Victor's flow curve",
+     "read the same price at 2026-12-16T22:55Z. Flow: Victor's GT350 chart (same catalog p. 2-38, Cv 0.149) holds "
+     "about 56 psig at 500 SCFH of air from a 60 psig set point; 200 L/min of argon is 498 SCFH of air there "
+     "(custom-ded/cad/out/feeders-gas.md)",
      250.00, 600.00),
     ("Gas", "Purge rotameter, 40-400 SCFH air scale, with needle valve", "Dwyer", "RMC-104-SSV", 1, 247.82,
      "listing", "https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scfh-air",
      "2026-12-09", "15+ weeks (PR 294's read)",
      "The CAD draws the RMC-104-SSV (Dwyer Bulletin F-43, fig. 2, read 2026-12-17), surface-mounted through the "
      "panel. Price and lead time as read by PR 294 (quoted in the BOM audit); the valveless RMC-104 is $180.54 at "
-     "the URL (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an inline needle valve", 74.00, 300.00),
+     "the URL (audit, 2026-12-16T22:57Z, '1 to 2 Weeks') plus an inline needle valve. On argon the air scale reads "
+     "16-161 L/min (custom-ded/cad/out/feeders-gas.md): it covers the 100 L/min purge, not 200 L/min. The RMC-105 "
+     "(60-600 SCFH air, same body) would read 24-241 L/min", 74.00, 300.00),
     ("Gas", "Mass flow controllers: 3 x 0-10 L/min (carrier, one per feeder), 1 x 0-50 L/min (shield/center gas)",
      "Alicat", "BASIS 2 BC-010L-N2V25A-00LV05 x 3 + BC-050L-N2V25A-00FV18", 4, 419.00, "list",
      "https://store.alicat.com/products/basis", "2026-12-17T04:07Z", "available (store)",
@@ -226,11 +230,13 @@ R = [
      "read by PR 294 (parts.csv G4); McMaster blocked this run's tunnel read (bot check)", 156.57, 300.00),
     ("Gas", "Two-cylinder argon manifold with pigtails", "", "", 1, 600.00, "estimate", "", "", "days", "", 400.00,
      1500.00),
-    ("Gas", "Gas tubing and fittings (6 mm PU carrier and shield lines, 3/8 in. purge line, 6 bulkhead unions, NPT "
-     "adapters for the MFCs, valves and rotameter)", "SMC + others", "TU0604 + KQ2E06-00 x 6 + adapters", 1,
-     250.00, "estimate", "https://content2.smcetech.com/pdf/KQ2.pdf", "", "days",
-     "Parts from SMC's catalogs (read 2026-12-17); prices not read. SMC's web catalog flags the KQ2E06-00 suffix as "
-     "discontinued (5/2012): confirm the current suffix when ordering", 150.00, 400.00),
+    ("Gas", "Gas tubing and fittings (10 x 6.5 mm PU main and purge path, 6 x 4 mm PU carrier and shield lines, "
+     "bulkhead unions, push-in elbows and adapters for the MFCs, valves, regulator and rotameter)", "SMC + others",
+     "TU1065 + TU0604 + KQ2E06-00 x 6 + KQ2LE10-00 + KQ2L, KQ2H and KQ2T fittings", 1, 300.00, "estimate",
+     "https://content2.smcetech.com/pdf/KQ2.pdf", "", "days",
+     "Parts from SMC's catalogs (read 2026-12-17); prices not read. Sized in custom-ded/cad/feeders-gas/README.md "
+     "(panel plumbing): 10 mm because a 4 mm bore runs 52 m/s at the 200 L/min purge. SMC's web catalog flags the "
+     "KQ2E06-00 suffix as discontinued (5/2012): confirm the current suffix when ordering", 200.00, 500.00),
     # ---------------- Cooling (building chilled water; parts from the LPBF's #411 loop) ----------------
     ("Cooling", "Brazed-plate heat exchanger, B3-12A, 60 plates, 3/4 in. NPT", "Duda Energy", "B3-12A 60 plate", 1,
      150.00, "estimate", "https://www.dudadiesel.com/choose_item.php?id=HX1240", "2026-12-12", "days",

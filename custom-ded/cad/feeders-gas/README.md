@@ -78,6 +78,14 @@ listed there with their URL and sha256. They are not committed.
 | Bought disc feeders (2 x cabinet, disc housing and hopper, outlet fitting) | D | class proxy: Raycham RC-PGF-S maker's page and scaled photo |
 | Weighing feeder made parts, stand, mixer and its bracket, clamp, panel plate, shelves, brackets, standoffs | M | designed here (`feeders_gas.py`) |
 
+The GT350 stays C. No dimensioned drawing or maker's CAD of it was found without a login (searched 2026-12-17):
+ESAB's manual library and esab.com, Victor's old site in the Wayback Machine, Josef Gases' spec sheets, Airgas and
+Grainger had none, and Zoro, GrabCAD and TraceParts blocked the runner or need a login. The nearest drawing is the
+single-stage G350's, figure 7-2 of ESAB's G-series manual
+[0056-3764](https://ldgsesabwe.blob.core.windows.net/instructionmanuals/BrandsVictor/0056-3764_AB.pdf). It is a
+different regulator, but it shows the family's outlet 45 deg below horizontal; the photo-scaled GT350 outlet is at
+48 deg.
+
 ## Design notes
 
 ### Weighing feeder (the whole module on the cell)
@@ -133,7 +141,7 @@ listed there with their URL and sha256. They are not committed.
 - **Powder lines:** antistatic 6 x 4 mm polyurethane (SMC TAU0604, conductive, 15 mm kink radius), with
   compression fittings and no push-in fittings: a thermal-spray maker advises against quick-connect fittings on
   powder lines ([Thermach](https://www.thermach.com/post/technical-tip-why-quick-connect-fittings-don-t-belong-on-powder-feeders)).
-- **Lines:** at 5 L/min of argon (estimate), the gas speed in the 4 mm bore is 6.63 m/s (Re 1,940), and transit
+- **Lines:** at 5 L/min of argon (estimate), the gas speed in the 4 mm bore is 6.63 m/s (Re 1,976), and transit
   takes 0.11-0.17 s per line (slip 0.8, estimate). Lengths: feeders to the mixer 0.80-0.93 m, mixer to the head 0.58-0.61 m.
 - **The 159 mm bend:** the old main hose bent hardest where it left the mixer for the head. It now rises from the
   mixer to a clamp on the top rail through a fixed R 110 bend. From the clamp, the S-span to the plate gland's elbow
@@ -147,14 +155,47 @@ A 600 x 520 x 3 mm aluminum plate carries the regulator on a bracket, four valve
 rotameter through the plate (Dwyer's surface-mount holes), two MFC shelves and six bulkhead unions along the top
 edge. The outlets are carriers 2, 1 and 3, shield, chamber purge and a spare (that order lets the three carrier
 lines leave without crossing). The room over each MFC's connector is 67 mm (shelf 1) and 79 mm (shelf 2), against
-about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs.
+about 20 mm for a plug and its cable bend (estimate). Shelf 2 has 335 mm free for two more MFCs. The MFCs sit base
+down on shelves because the BASIS 2 manual says the flow body must be mounted horizontally, with the flow arrow
+parallel to the ground (Operation Manual rev 4, p. 5); the spec sheet adds that it is calibrated that way (p. 1).
 
 **Carrier lines.** Three 6 x 4 mm PU lines (SMC TU0604, R 15 minimum) run from the bulkhead unions' backs through the
 40 mm gap behind the panel, down the machine's back-right corner outside the frame, and along the right side at Z 150.
 They end at a carrier-gas inlet on each cabinet's back face (its position is an estimate: the NTO's is not published)
 and at the weighing feeder's clip post, where the line continues as the feeder's gas loop. Line 3 passes under the
 weighing feeder's powder hose, which arcs over the gas port, with 14 mm (baseline) and 11 mm (rack) to spare. The
-panel's internal tubing (regulator, valves, MFCs, rotameter) is not drawn.
+panel's internal tubing (regulator, valves, MFCs, rotameter) is not drawn; it is sized below.
+
+**Panel plumbing (sized, not drawn).** The numbers are in [`out/feeders-gas.md`](../out/feeders-gas.md) ("Gas panel
+plumbing"), from `feeders_gas_flow.panel_plumbing()`, with argon's density and viscosity from the
+[NIST WebBook](https://webbook.nist.gov/cgi/fluid.cgi?ID=C7440371&Type=IsoTherm&T=20&PLow=1.01325&PHigh=6.01325&PInc=0.5&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&VisUnit=uPa*s).
+
+- **Tube sizes.** The main and purge path (regulator, main valve, purge valve, rotameter) should be 10 x 6.5 mm
+  (SMC TU1065, 27 mm minimum bend radius), and the carrier and shield branches 6 x 4 mm. At the gas budget's
+  200 L/min purge and a 60 psig set point (estimate), a 4 mm bore runs 52 m/s and loses 0.54 bar per meter; a
+  6.5 mm bore runs 20 m/s and loses 0.054 bar per meter. Dwyer also asks for piping at least the rotameter's
+  1/2 in. port size ([RM manual](https://assets.omega.com/manuals/RM-Series_manual.pdf)). The BOM already listed a
+  3/8 in. purge line; G09 now says 10 mm for the whole main path.
+- **Valves and regulator are big enough.** Each ASCO 8262H022 has a 5/32 in. orifice and Cv 0.52 (catalog p. 32) and
+  drops 0.27 bar at 200 L/min of argon ([Swagelok MS-06-84](https://www.swagelok.com/downloads/webcatalogs/EN/MS-06-84.pdf)
+  gas equation); two are in series. 200 L/min of argon is 498 SCFH of air on a regulator chart, where the GT350's
+  60 psig curve droops about 4 psi (Victor catalog p. 2-38, read by eye). This answers the question BOM G01 left open.
+- **The rotameter tops out at 161 L/min of argon.** The RMC-104's 40-400 SCFH air scale reads 0.85 of itself on argon
+  (the float balances rho v^2; a model), so 16-161 L/min. That covers the gas budget's 100 L/min purge but not
+  200 L/min. The RMC-105 (60-600 SCFH air, same body, so the CAD would not change) reads 24-241 L/min. Open
+  question 9.
+- **Fittings that fit.** On the MFCs' 3/8 NPT ports, push-in male elbows (SMC KQ2L06-03S size: tube axis 22.6 mm
+  from the port face, 12.8 mm body) take 58 mm between neighboring MFCs, and the shelves leave 61 mm; straight
+  adapters would leave no room to turn the tube. The rotameter's 1/2 NPT ports are on its back, behind the plate
+  (bottom rear in, top rear out). A 10 mm male elbow there (KQ2L10-04S size) reaches 37 mm behind the port face,
+  inside the 43 mm that the plate and its 40 mm standoffs leave. A straight fitting plus a 27 mm bend would need
+  about 59 mm. For the same reason the purge line should cross the plate through a bulkhead elbow (KQ2LE10-00), with
+  the elbow behind. The chamber line then leaves from the rotameter's top-rear outlet, and the top-row union drawn
+  for the chamber purge becomes a second spare.
+- **Why it isn't drawn yet.** The 10 mm line's 27 mm bend radius does not fit the current layout. The regulator's
+  outlet points down-left 62 mm above the plate's bottom edge, too low for the line to turn under the bracket and
+  back up to a valve. A 10 mm outlet elbow on a valve laid flat would also hit the valve's own conduit hub (by
+  0.25 mm). Drawing it means raising the regulator about 50 mm, with the shelves above it (open question 8).
 
 ## Checks
 
@@ -225,3 +266,8 @@ xvfb-run -a python custom-ded/cad/feeders-gas/render_fg.py custom-ded/cad/out af
    feeders by analog needs 6. The Alicats' RS-232 would need none.
 8. **Not modeled:** the argon cylinder and its two-cylinder manifold (BOM G08), the panel's internal tubing, and
    the shield and purge lines from the panel into the chamber (they end at the head's and the chamber's ports).
+   To draw the tubing, raise `GP["reg"]` by about 50 mm and `GP["shelves_v"]` with it, lay the main and purge
+   valves flat on the 10 mm path along the bottom, and route as "Panel plumbing" says. Then add the fittings'
+   contacts to `JOINTS_FG` and re-run the checks.
+9. **Purge rotameter range (BOM G02):** the RMC-104 reads 16-161 L/min of argon. If purges at 200 L/min are wanted,
+   order the RMC-105-SSV (24-241 L/min, same body) instead. The low end then rises from 16 to 24 L/min.
