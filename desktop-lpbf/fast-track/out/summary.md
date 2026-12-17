@@ -4,16 +4,16 @@ Box 16 x 12 x 8 in: 25.2 L, gas volume ~23.5 L; purge at 20 L/min.
 
 | target_ppm | volume_changes | ideal_min | real_min_low | real_min_high | argon_L_low | argon_L_high |
 |---|---|---|---|---|---|---|
-| 1000 | 5.34 | 6.3 | 12.5 | 31.3 | 251 | 627 |
-| 500 | 6.04 | 7.1 | 14.2 | 35.4 | 283 | 708 |
-| 100 | 7.64 | 9.0 | 17.9 | 44.9 | 359 | 897 |
+| 1000 | 5.34 | 6.3 | 3.1 | 6.3 | 62 | 125 |
+| 500 | 6.04 | 7.1 | 3.6 | 7.1 | 73 | 142 |
+| 100 | 7.64 | 9.0 | 4.9 | 9.0 | 98 | 179 |
 
 Build time, argon and powder:
 
 | build_mm | layers | scan_s_per_layer | hours_low | hours_high | nozzle_L_min | argon_m3_low | argon_m3_high | builds_per_cylinder | argon_usd | powder_g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 28-117 | 30 |
-| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 38-162 | 45 |
+| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.11 | 3.16 | 3.0-4.5 | 21-96 | 30 |
+| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.08 | 4.66 | 2.0-3.1 | 31-141 | 45 |
 
 Heat budget at 200 °C (well block + plate on Macor standoffs):
 
@@ -75,7 +75,7 @@ FT-1T3's argon a build (PR 339 §10.2, re-derived; 'box' = volume at the box's p
 | lasing | 16.92 | 14.28 | 80% of 4.1 h at 86 L/min |
 | between scans | 0.10 | 0.08 | 20% of 4.1 h at 2 L/min |
 | build (PR 339's 'about 17 m3') | 17.02 | 14.36 | the two above |
-| purge to 100 ppm | 0.36-0.90 | 0.30-0.76 | purge(): 7.64 volume changes x 23.5 L x 2-5 (mixing) |
+| purge to 100 ppm | 0.36-0.90 | 0.30-0.76 | 7.64 volume changes x 23.5 L x 2-5: the T3 bed has no purge CFD, so it keeps the pre-CFD allowance (the Ø40's CFD: 0.10-0.18) |
 | cool-down | 0.24 | 0.20 | 0.8 h at 5 L/min |
 | a build, start to safe-to-open | 17.62-18.16 | 14.86-15.32 | the sum |
 

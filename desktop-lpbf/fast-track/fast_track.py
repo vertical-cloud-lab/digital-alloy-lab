@@ -36,8 +36,13 @@ INTERNALS_L = 1.7                                                   # deck, well
 GAS_L = BOX_L - INTERNALS_L
 BOX_AREA_M2 = 2 * (BOX_IN[0] * BOX_IN[1] + BOX_IN[0] * BOX_IN[2] + BOX_IN[1] * BOX_IN[2]) * IN**2
 
-# Purging: perfect mixing gives C = C0 exp(-V_purged / V). Real boxes with dead zones and porous powder take
-# longer; the factor below is a placeholder until the O2 log of the first purge (estimate).
+# Purging: perfect mixing gives C = C0 exp(-V_purged / V). Through G9's diffuser low on one wall, with the nozzle off
+# and the vent at the top open, argon fills the box from the floor up and beats perfect mixing: the purge CFD reaches
+# 1000 ppm in 3.1 min and 100 ppm in about 4.9 min (box average), against 6.4 / 9.1 min well mixed (R3.3 on CAD v2,
+# analysis/out/cfd/results.md; model, isothermal and leak-free). That is the expected time; well mixed is the slow
+# end, if the plate's heat or a leak stirs the box. 500 ppm is interpolated on log O2. #493: this replaces the 2-5x
+# penalty on perfect mixing that came before the CFD, which is kept only for the T3 bed's argon (no purge CFD of its own).
+PURGE_CFD_MIN = {1000: 3.1, 100: 4.9}
 MIXING_PENALTY = (2.0, 5.0)
 PURGE_LPM = 20.0                       # argon during the purge: the purge CFD's flow (analysis/out/cfd/results.md). On FT-1 the
                                        # meter no longer limits it: G1b (Dwyer RMC-104) reads about 18-185 L/min in the box; FT-0's
@@ -101,16 +106,31 @@ BEAMS_MM = (5.0, 7.5)                     # IPG's standard collimated beam diame
 P_LASER_W = 400.0
 
 
+def purge_cfd_min(target_ppm):
+    """The purge CFD's time to target_ppm through G9's low diffuser (min), interpolated on log O2 between its points."""
+    (c1, t1), (c2, t2) = sorted(PURGE_CFD_MIN.items(), reverse=True)
+    return t1 + (t2 - t1) * math.log(c1 / target_ppm) / math.log(c1 / c2)
+
+
 def purge():
+    """The purge of the Ø40 box at PURGE_LPM: real_min_low and argon_L_low are the CFD's (expected), real_min_high and
+    argon_L_high perfect mixing's (the slow end)."""
     rows = []
     vol_changes = {t: math.log(AIR_O2_PPM / t) for t in TARGETS_PPM}
     for t, n in vol_changes.items():
         ideal_min = n * GAS_L / PURGE_LPM
+        cfd_min = purge_cfd_min(t)
         rows.append(dict(target_ppm=t, volume_changes=round(n, 2), ideal_min=round(ideal_min, 1),
-                         real_min_low=round(ideal_min * MIXING_PENALTY[0], 1),
-                         real_min_high=round(ideal_min * MIXING_PENALTY[1], 1),
-                         argon_L_low=round(n * GAS_L * MIXING_PENALTY[0]), argon_L_high=round(n * GAS_L * MIXING_PENALTY[1])))
+                         real_min_low=round(cfd_min, 1), real_min_high=round(ideal_min, 1),
+                         argon_L_low=round(cfd_min * PURGE_LPM), argon_L_high=round(n * GAS_L)))
     return rows
+
+
+def purge_allowance_t3():
+    """Argon for the T3 bed's purge to 100 ppm (L, low and high): the T3 bed has no purge CFD of its own, so it keeps
+    the 2-5x penalty on perfect mixing that came before the Ø40's CFD (a margin until its first purge's O2 log)."""
+    n = math.log(AIR_O2_PPM / TARGETS_PPM[-1])
+    return n, n * GAS_L * MIXING_PENALTY[0], n * GAS_L * MIXING_PENALTY[1]
 
 
 def build_time_and_gas():
@@ -554,8 +574,8 @@ def argon_t3():
     t = T3_BUILD_H * 60                                               # min
     lasing = t * T3_LASING * T3_LPM / 1000
     between = t * (1 - T3_LASING) * T3_DWELL_LPM / 1000
-    p = purge()[-1]
-    purge_m3 = (p["argon_L_low"] / 1000, p["argon_L_high"] / 1000)
+    n100, lo, hi = purge_allowance_t3()
+    purge_m3 = (round(lo) / 1000, round(hi) / 1000)
     cool = COOL_H * 60 * COOL_LPM / 1000
     std = t3_std_factor()
     rows = []
@@ -568,8 +588,9 @@ def argon_t3():
     add("lasing", lasing, lasing, f"{T3_LASING:.0%} of {T3_BUILD_H} h at {T3_LPM:g} L/min")
     add("between scans", between, between, f"{1 - T3_LASING:.0%} of {T3_BUILD_H} h at {T3_DWELL_LPM:g} L/min")
     add("build (PR 339's 'about 17 m3')", lasing + between, lasing + between, "the two above")
-    add("purge to 100 ppm", *purge_m3, f"purge(): {p['volume_changes']} volume changes x {GAS_L:.1f} L x {MIXING_PENALTY[0]:g}-"
-        f"{MIXING_PENALTY[1]:g} (mixing)")
+    add("purge to 100 ppm", *purge_m3, f"{n100:.2f} volume changes x {GAS_L:.1f} L x {MIXING_PENALTY[0]:g}-"
+        f"{MIXING_PENALTY[1]:g}: the T3 bed has no purge CFD, so it keeps the pre-CFD allowance (the Ø40's CFD: "
+        f"{purge()[-1]['argon_L_low'] / 1000:.2f}-{purge()[-1]['argon_L_high'] / 1000:.2f})")
     add("cool-down", cool, cool, f"{COOL_H:g} h at {COOL_LPM:g} L/min")
     tot = [lasing + between + pg + cool for pg in purge_m3]
     add("a build, start to safe-to-open", *tot, "the sum")

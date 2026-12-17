@@ -440,8 +440,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   the X-LSM150B, so it keeps the Ø40 bed, the X-LSM100B and the Ø50.8 window.
 - **2, purge-only O₂:** FT-1T3 runs 86 L/min through a longer nozzle and a two-port collector, so the purge and
   cross-flow numbers in §3.4 are the Ø40's. While lasing, the box's 23.6 L turns over every 16 s (every 52 s at the
-  Ø40's 27 L/min). A purge at 86 L/min would reach 100 ppm in about 4–10 min by §3.4's mixing model (18–45 min at
-  20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
+  Ø40's 27 L/min). Through G9's low diffuser at 20 L/min, the Ø40 box's purge CFD reaches 100 ppm in about 4.9 min
+  (§3.4), as fast as the pre-CFD mixing estimate's 4–10 min at 86 L/min; the T3 bed's purge has no CFD of its own.
+  Whether a purge alone is enough is still for FT-0's O₂ log to answer.
 - **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
   goes out for wire EDM (6–16 working days, estimated, not quoted).
 - **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens and a shorter post (MON1b, $170–256); the 16 mm
@@ -823,17 +824,25 @@ far blank, at about 2.5 m/s, is the weak spot) and the bed shear is at most 0.15
 ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)); at PR 397's 110 L/min it is 20–24 std m³, so a third
 waits by the manifold. The purge table and the CFD below are the Ø40's.
 
-| O₂ target | Volume changes (perfect mixing) | Ideal time at 20 L/min | Expected (2–5× for dead space and porous powder) | Argon |
+| O₂ target | Volume changes (perfect mixing) | Expected at 20 L/min through G9's low diffuser (purge CFD) | Perfect mixing at 20 L/min (the slow end) | Argon |
 |---|---:|---:|---:|---:|
-| 1000 ppm | 5.3 | 6.3 min | 13–31 min | 0.25–0.63 m³ |
-| 500 ppm | 6.0 | 7.1 min | 14–35 min | 0.28–0.71 m³ |
-| 100 ppm | 7.6 | 9.0 min | 18–45 min | 0.36–0.90 m³ |
+| 1000 ppm | 5.3 | 3.1 min | 6.3 min | 0.06–0.13 m³ |
+| 500 ppm | 6.0 | 3.6 min (interpolated) | 7.1 min | 0.07–0.14 m³ |
+| 100 ppm | 7.6 | ≈ 4.9 min | 9.0 min | 0.10–0.18 m³ |
+
+*Issue 493 settled the purge time on the CFD below (model): through the diffuser low on one wall, with the nozzle
+off and the vent at the top open (`parts.csv` G9), argon fills the box from the floor up, faster than perfect
+mixing. Perfect mixing is the slow end, if the plate's heat or a leak stirs the box. Before the CFD this table
+expected 2–5× perfect mixing (13–31 min to 1000 ppm) for dead space and porous powder; the CFD's leak and powder
+budget (R3.4) puts the hopper's powder at 1.6 ppm after 5 min. `ftctl`'s simulated purge now follows the CFD
+(3.6 min to 1000 ppm, with the trace cell's 90 s of sampling; [`control/`](control/README.md) §1.1). The first
+purge's O₂ log measures it. The T3 bed has no purge CFD, so its argon budget keeps the older allowance.*
 
 - **Round 2's CFD of the purge** ([`analysis/out/cfd/results.md`](analysis/out/cfd/results.md), OpenFOAM, 23.2 L of
   gas meshed, 20 L/min, isothermal and leak-free):
   - **as drawn, purging through the slot nozzle alone is slow:** 33–50 min to 1000 ppm and 47–71 min to 100 ppm (no
-    buoyancy, two meshes), past the 13–31 / 18–45 min above, because the jet runs straight into the collector. An
-    analyzer on the collector's exhaust then reads about 4× under the box;
+    buoyancy, two meshes), past even perfect mixing's 6.3 / 9.0 min, because the jet runs straight into the collector.
+    An analyzer on the collector's exhaust then reads about 4× under the box;
   - **a diffuser low on one wall and a vent under the lid on the opposite wall** let the denser argon fill the box from
     the floor and push the air out: **2.6 min to 1000 ppm and about 5.0 min to 100 ppm** (box average, with buoyancy),
     against 6.2 / 8.9 min for perfect mixing. A high diffuser mixes instead (about 4.7 / 6.8 min); a high diffuser with
@@ -870,7 +879,8 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
   building exhaust. **Treat the filter as a fire hazard** (PR 266 §3.7): condensate can ignite on contact with air.
 - **Argon use** (round 2, `ftctl`'s simulated builds at the FE conductance): with the cross-flow dropped to a 5 L/min
   hold during dwells, a 15 mm build uses about 1.6–3.0 m³ while building (1.8 m³ with the block 20 K cooler, A 0.45),
-  plus 0.3–0.9 m³ for the purge, so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
+  plus about 0.4 m³ at the build flow while the plate heats and 0.06–0.18 m³ for the purge (the table above; issue
+  493), so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
   three times that ([`control/`](control/README.md) §7).
 - **The recirculating loop (issue 426, [`analysis/argon/`](analysis/argon/README.md)) is the fix once builds are
   routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA, a cooler and a molecular-sieve
