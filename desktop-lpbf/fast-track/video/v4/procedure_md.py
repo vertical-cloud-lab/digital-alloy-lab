@@ -70,9 +70,15 @@ def main():
             tools[f["type"]] = f["tool"]
     md += ["", "## Fasteners by type", "", "| Type | Count | Tool |", "|---|---|---|"]
     md += [f"| {esc(k)} | {v} | {esc(tools[k])} |" for k, v in ft.most_common()]
-    md += ["", "Torques: none of the makers' pages read for this list gives a torque for these joints, so every "
-           "fastener is marked \"snug (no torque given: estimate)\"; the Swagelok fittings are 1-1/4 turns past "
-           "finger-tight (Swagelok's tube fitter's manual) and the KF clamps hand-tight.", ""]
+    if any(s.get("joint") for s in steps):
+        md += ["", "Torques: from FT-1's fastener schedule ([`../../fasteners/`](../../fasteners/README.md), issue 485): "
+               "each step's torque is labeled model (VDI 2230), source (the maker's value) or estimate, with the torque "
+               "tool in `procedure.yaml` (`torque_tool`); the Swagelok fittings are 1-1/4 turns past finger-tight "
+               "(Swagelok's tube fitter's manual) and the KF clamps hand-tight.", ""]
+    else:
+        md += ["", "Torques: none of the makers' pages read for this list gives a torque for these joints, so every "
+               "fastener is marked \"snug (no torque given: estimate)\"; the Swagelok fittings are 1-1/4 turns past "
+               "finger-tight (Swagelok's tube fitter's manual) and the KF clamps hand-tight.", ""]
     md += ["## Fastener counts against parts.csv", "", "| Row | Item | parts.csv | Model | Match |", "|---|---|---|---|---|"]
     md += [f"| {b['row']} | {esc(b['item'])} | {b['parts_csv'] if b['parts_csv'] is not None else 'not stated'} | "
            f"{b['model']} | {b['match'] if b['match'] is not None else '-'} |" for b in chk.get("bom", [])]
