@@ -155,8 +155,9 @@ def splits() -> dict[str, Split]:
                            "250 um (4047 SEM, measurement); the rest stays in the crucible or pours unatomized"),
         "mid": Split("mid", y=round(y_mid, 4), o=round(lt250_al - y_mid - f_mid, 4), s=round(s_mid, 4), f=f_mid,
                      k=round(k_mid, 4), L=L_mid,
-                     basis="NAB Oct 27 by sieve (91.2 % of the charge below 250 um, measurement), sizes scaled by "
-                           "Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated"),
+                     basis="NAB Oct 27 by sieve (91.2 % of the charge below 250 um: sieve weights of Oct 27 and 28, split "
+                           "between the runs by the lab's estimate), sizes scaled by Lang's ratio to Al (calculation); "
+                           "shot, skull and loss split of the other 8.8 % estimated"),
         "high": Split("high", y=sc["high"]["yield_15_63_pct_of_bar_charged"] / 100, o=0.42, s=0.03, f=0.02, k=0.18,
                       L=0.05,
                       basis="Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below "
@@ -167,8 +168,8 @@ def splits() -> dict[str, Split]:
                          f=0.005, k=round(1 - TUNED_POWDER_SHARE - 0.05, 4), L=0.05,
                          basis="Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized "
                                "(estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread "
-                               "with its count median at Lang's 59 um puts 24 % of the powder in range (calculation); "
-                               "0.90 x 0.24 = 22 %, rounded to 20 %")
+                               "with its count median at Lang's 59 um puts 23.5 % of the powder in range (calculation); "
+                               "0.90 x 23.5 % = 21.2 %, rounded to 20 %")
     # normalize rounding so each sums to 1 exactly (put the residue in L)
     for k_, sp in out.items():
         tot = sp.y + sp.o + sp.s + sp.f + sp.k + sp.L
@@ -193,7 +194,7 @@ class Route:
 
 
 # Thin cup (0.060 in wall) as in analysis.py: 65 g of bar per cup, 26.8 g (in 6063) of cup and plug, 15.9 g
-# powder. In the 319 bar: 27.4 g of metal charged, 37.6 g of chips (calculation, analysis.cup_route()).
+# powder. In the 319 bar: 27.4 g of metal charged, 37.3 g of chips (calculation, analysis.cup_route()).
 CUP = S["cup_route"]["thin (.060 in wall)"]
 CUP_POWDER_SHARE = CUP["powder_g_per_cup"] / (CUP["powder_g_per_cup"] + CUP["metal_g_per_cup"])
 
@@ -206,7 +207,7 @@ ROUTES = {
                   eta={"k": 0.92, "s": 0.85, "o": 0.70, "c": 0.75}, max_share=CUP_POWDER_SHARE,
                   bar_per_g=CUP["bar_g_per_cup"] / CUP["metal_g_per_cup"],
                   now="yes: lathe (done Oct 2)",
-                  notes="Each cup carries 15.9 g of powder and turns 37.6 g of bar into chips"),
+                  notes="Each cup carries 15.9 g of powder and turns 37.3 g of bar into chips"),
     "foil": Route("foil", "Oversize sealed in vented Al-foil packets, shot and chips loose", ("k", "s", "o", "c"),
                   eta={"k": 0.92, "s": 0.85, "o": 0.60, "c": 0.75}, max_share=0.5,
                   now="yes: degreased 1xxx foil, oven",
@@ -576,7 +577,7 @@ def md_tables(loop: pd.DataFrame, opt: pd.DataFrame, sens: pd.DataFrame, sp: dic
              "skull (dross cap cut off)": "Skull, dross cap cut off", "dry chips": "Dry chips",
              "<15 um fines": "<15 µm fines"}
     rows = ["| Stream re-charged | Share of each charge | Central: melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 / 1,000 | "
-            "All oxide carried: melts 1 / 2 / 3 / 6 | Re-melts under 500 / 1,000 | O₂ 240 ppm leak: melts 1 / 2 | "
+            "All oxide carried: melts 1 / 2 / 3 / 6 | Re-melts under 500 / 1,000 | Pessimistic: melts 1 / 2 | "
             "Re-melts under 1,000 |", "|---|---|---|---|---|---|---|---|"]
     for st in short:
         for share in (1.0, 0.5):
@@ -665,6 +666,9 @@ def main() -> None:
         "params_central": {k: getattr(base, k) for k in ("film_nm", "phi", "o2_ppm", "flight_bound", "o_cap_ppm")},
         "film_ppm_by_class_central": {k: round(film_ppm(v, FILM_NM["central"])) for k, v in D32_UM.items()},
         "chip_film_ppm": round(chip_film_ppm()),
+        "o2_240_leak_only_oversize": {  # central case except the chamber: 240 ppm O2 held up by a leak
+            f"share_{share}": [round(v) for v in o_after_passes("o", replace(base, o2_ppm=240.0, flight_bound=True), 6,
+                                                                share)] for share in (1.0, 0.5)},
         "inflight_ppm_at_o2": {str(o2): {"inventory": round(inflight_ppm(o2, CHARGE_G * 0.9)),
                                          "bound": round(inflight_ppm(o2, CHARGE_G * 0.9, True))}
                                for o2 in (20, 50, 100, 240, 352)},

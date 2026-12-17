@@ -13,6 +13,24 @@
     "shot_gt250": 54
   },
   "chip_film_ppm": 45,
+  "o2_240_leak_only_oversize": {
+    "share_1.0": [
+      765,
+      1054,
+      1199,
+      1271,
+      1307,
+      1325
+    ],
+    "share_0.5": [
+      765,
+      910,
+      946,
+      955,
+      957,
+      958
+    ]
+  },
   "inflight_ppm_at_o2": {
     "20": {
       "inventory": 9,
@@ -54,7 +72,7 @@
       "f": 0.003,
       "k": 0.028,
       "L": 0.03,
-      "basis": "NAB Oct 27 by sieve (91.2 % of the charge below 250 um, measurement), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated"
+      "basis": "NAB Oct 27 by sieve (91.2 % of the charge below 250 um: sieve weights of Oct 27 and 28, split between the runs by the lab's estimate), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated"
     },
     "high": {
       "name": "high",
@@ -74,7 +92,7 @@
       "f": 0.005,
       "k": 0.05,
       "L": 0.05,
-      "basis": "Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread with its count median at Lang's 59 um puts 24 % of the powder in range (calculation); 0.90 x 0.24 = 22 %, rounded to 20 %"
+      "basis": "Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread with its count median at Lang's 59 um puts 23.5 % of the powder in range (calculation); 0.90 x 23.5 % = 21.2 %, rounded to 20 %"
     }
   },
   "routes": {
@@ -98,7 +116,7 @@
       },
       "max_share": 0.36720554272517325,
       "now": "yes: lathe (done Oct 2)",
-      "notes": "Each cup carries 15.9 g of powder and turns 37.6 g of bar into chips"
+      "notes": "Each cup carries 15.9 g of powder and turns 37.3 g of bar into chips"
     },
     "foil": {
       "name": "Oversize sealed in vented Al-foil packets, shot and chips loose",

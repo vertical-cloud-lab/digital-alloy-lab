@@ -391,23 +391,23 @@ def scenarios(lots: pd.DataFrame, sieve: dict) -> tuple[pd.DataFrame, float, dic
          "though its field-to-field spread covers the sieve value. "
          "No Al run has been weighed, and the logs say most made little powder. 5 % assumes the restart fixes get "
          "most of the charge through the plate; without them it would be 1-4 %."),
-        ("mid", round(mid, 2),
+        ("mid", round(mid, 3),  # 10.1 %, as recycle.py uses; shown rounded to 10 %
          f"The lab's best weighed run, NAB on Oct 27: {sieve['oct27_lt63_pct_of_charge_est']:.0f} % of the charge below 63 um "
          f"by sieve. At 40 kHz an Al-Si-Cu melt makes droplets {ratio:.2f}x larger than NAB (Lang), which keeps "
          f"{100*keep:.0f} % of that: {100*mid:.0f} % of the bar."),
         ("tuned", round(tuned, 2),
          f"The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate "
          f"height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with "
-         f"the count median at Lang's 59 um, puts {100*t_share:.0f} % of the powder in 15-63 um (calculation; the 6063 "
+         f"the count median at Lang's 59 um, puts {100*t_share:.1f} % of the powder in 15-63 um (calculation; the 6063 "
          f"and abc57t spreads give {100*tuned_lots['4yghtr']['in_range']:.0f} and "
          f"{100*tuned_lots['abc57t']['in_range']:.0f} %). Times {100*TUNED_POWDER_SHARE:.0f} % of the charge atomized "
-         f"(the trainer's best reduced-booster run; NAB Oct 27): {100*TUNED_POWDER_SHARE*t_share:.0f} %, rounded."),
+         f"(the trainer's best reduced-booster run; NAB Oct 27): {100*TUNED_POWDER_SHARE*t_share:.1f} %, rounded to 20 %."),
         ("high", 0.30,
          "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 "
          "65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those "
          "sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER "
-         "turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published AMAZEMET Al powders "
-         "scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) "
+         "turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published Al powders from AMAZEMET "
+         "machines scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) "
          "(calculation, published_al_scaled_to_40khz)."),
     ]
     rows = []

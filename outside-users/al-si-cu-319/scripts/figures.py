@@ -346,7 +346,7 @@ def fig_oxygen_passes() -> None:
     o = pd.read_csv(HERE.parent / "data" / "oxygen_per_pass.csv")
     passes = [c for c in o.columns if c.startswith("pass_")]
     n = np.arange(1, len(passes) + 1)
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.95), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 3.25), sharey=True)
     top = 1800
     # A: every stream at 100 % of the charge, central case
     a = axes[0]
@@ -356,12 +356,13 @@ def fig_oxygen_passes() -> None:
         r = o[(o.case == "central") & (o.stream == st) & (o.share_of_charge == 1.0)].iloc[0]
         a.plot(n, [r[c] for c in passes], color=STREAM_C[i], lw=1.6, marker="o", ms=3.2, label=lab)
     a.set_title("A. Each stream re-charged as the whole charge\n(central case)", fontsize=8, loc="left")
-    a.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=3,
+    a.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.18), ncol=3,
              handlelength=1.4, columnspacing=0.9)
     # B: oversize by oxygen case
     b = axes[1]
-    cases = [("optimistic", "optimistic"), ("central", "central"), ("conservative", "all oxide carried"),
-             ("pessimistic", "O₂ 240 ppm leak, 5 nm film, undried")]
+    cases = [("optimistic", "optimistic: 3 nm film, φ 0.25, O₂ 20 ppm"), ("central", "central: 4 nm, φ 0.5, O₂ 50 ppm"),
+             ("conservative", "all oxide carried: φ 1"),
+             ("pessimistic", "pessimistic: 5 nm, φ 1, O₂ 240 ppm with a leak, undried")]
     for j, (cs, lab) in enumerate(cases):
         r = o[(o.case == cs) & (o.stream == "63-250 um oversize") & (o.share_of_charge == 1.0)].iloc[0]
         ys = np.array([r[c] for c in passes], dtype=float)
@@ -372,8 +373,8 @@ def fig_oxygen_passes() -> None:
             b.text(k + 0.12, ys[k - 1], f"melt {k + 1}: {ys[k]:,.0f} ppm,\noff scale", fontsize=6.2, color=INK,
                    va="center", ha="left")
     b.set_title("B. 63–250 µm oversize as the whole charge,\nby oxygen case", fontsize=8, loc="left")
-    b.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=2,
-             handlelength=1.4, columnspacing=0.9)
+    b.legend(frameon=False, fontsize=6.4, loc="upper left", bbox_to_anchor=(-0.02, -0.18), ncol=1,
+             handlelength=1.4, labelspacing=0.25)
     for ax in axes:
         ax.set_xticks(n)
         ax.set_xlabel("melt (1 = fresh bar)", fontsize=7.5)
@@ -385,10 +386,10 @@ def fig_oxygen_passes() -> None:
     for v, lab in ((500, "500 ppm"), (1000, "1,000 ppm")):
         b.text(1.01, v, lab, transform=b.get_yaxis_transform(), fontsize=6.4, color=INK2, va="center", ha="left")
     axes[0].set_ylabel("O in the 15–63 µm powder (ppm)")
-    fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide; no lot's O measured. "
-             "Dotted: 500 ppm, virgin AlSi10Mg; 1,000 ppm, SAE AMS7018 limit (20–63 µm).", fontsize=6.2, color=INK2,
-             va="bottom")
-    fig.subplots_adjust(left=0.09, right=0.91, top=0.86, bottom=0.33, wspace=0.08)
+    fig.text(0.01, 0.005, "SIMULATION (scripts/recycle.py): film + in-flight + carried oxide; no lot's O measured.\n"
+             "Dotted: 500 ppm, virgin AlSi10Mg; 1,000 ppm, SAE AMS7018 limit (20–63 µm). φ: share of the charged "
+             "oxide that reaches the powder.", fontsize=6.2, color=INK2, va="bottom", linespacing=1.3)
+    fig.subplots_adjust(left=0.09, right=0.91, top=0.87, bottom=0.37, wspace=0.08)
     fig.savefig(FIG / "fig8_oxygen_per_pass.png")
     plt.close(fig)
 

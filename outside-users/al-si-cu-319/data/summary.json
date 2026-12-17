@@ -308,7 +308,7 @@
       "estimate": "mid",
       "yield_15_63_pct_of_bar_charged": 10.0,
       "in_range_kg_from_5kg": 0.49,
-      "bar_kg_for_3kg": 31.0,
+      "bar_kg_for_3kg": 30.0,
       "reasoning": "The lab's best weighed run, NAB on Oct 27: 17 % of the charge below 63 um by sieve. At 40 kHz an Al-Si-Cu melt makes droplets 1.23x larger than NAB (Lang), which keeps 60 % of that: 10 % of the bar."
     },
     {
@@ -316,14 +316,14 @@
       "yield_15_63_pct_of_bar_charged": 20.0,
       "in_range_kg_from_5kg": 0.98,
       "bar_kg_for_3kg": 15.0,
-      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with the count median at Lang's 59 um, puts 24 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21 %, rounded."
+      "reasoning": "The recommended fine-Al setup, not yet run cleanly here: 1.5:1 reducing booster, Mo plate, slow pour, plate height set by the gauge. Oct 22 (4047), on that booster and a small Mo plate, is the closest Al run and the only counted lot from it; its size spread, with the count median at Lang's 59 um, puts 23.5 % of the powder in 15-63 um (calculation; the 6063 and abc57t spreads give 13 and 29 %). Times 90 % of the charge atomized (the trainer's best reduced-booster run; NAB Oct 27): 21.2 %, rounded to 20 %."
     },
     {
       "estimate": "high",
       "yield_15_63_pct_of_bar_charged": 30.0,
       "in_range_kg_from_5kg": 1.47,
       "bar_kg_for_3kg": 10.0,
-      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published AMAZEMET Al powders scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) (calculation, published_al_scaled_to_40khz)."
+      "reasoning": "Literature, not yet done here: a tuned ultrasonic process for Al alloys. Al-10Cu on a rePOWDER had d50 65 um and D10 36 um (Ukabhai 2025), so a little under half of it below 63 um (47 % by interpolation); those sizes were measured on polished cross-sections, which read low, so 40 % is used. CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Mueller 2023). 0.40 x 0.77 = 0.31. Published Al powders from AMAZEMET machines scaled to 40 kHz bracket it: 14-21 % of the charge (Singh 2026) to 49-65 % (Priyadarshi 2024) (calculation, published_al_scaled_to_40khz)."
     }
   ],
   "mid_estimate_working": {

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build the data package PDF for the 319-type Al-Si-Cu powder request (issue 480).
 
-    python analysis.py && python figures.py && python build_pdf.py
+    python analysis.py && python recycle.py && python figures.py && python build_pdf.py
 
 Writes ../al-si-cu-319-data-package.pdf and a PNG of every page in ../figures/pages/.
-Numbers come from ../data/summary.json (analysis.py), so the PDF and the README agree.
+Numbers come from ../data/summary.json (analysis.py) and ../data/recycle_*.{json,csv} (recycle.py), so the PDF and
+the README agree.
 """
 from __future__ import annotations
 
@@ -140,7 +141,8 @@ def build() -> None:
           f"{lp('high', 'pellets_bar_kg_for_3kg'):.0f}–{lp('low', 'pellets_bar_kg_for_3kg'):.0f} kg of bar with re-charging, "
           f"{sc['high']['bar_kg_for_3kg']:.0f}–{sc['low']['bar_kg_for_3kg']:.0f} kg without (estimates).<br/>"
           f"<b>4. Oxygen.</b> Modeled at about {lp('mid', 'one_pass_o_ppm'):.0f} ppm in one pass and {lp('mid', 'pellets_o_ppm'):.0f} ppm "
-          f"with re-charging if the chamber stays near 50 ppm O₂ (virgin AlSi10Mg: about 500 ppm; the AlSi10Mg powder spec "
+          f"on average with re-charging (worst run {lp('mid', 'pellets_max_run_o_ppm'):.0f} ppm) if the chamber stays near 50 ppm O₂ "
+          f"(virgin AlSi10Mg: about 500 ppm; the AlSi10Mg powder spec "
           f"SAE AMS7018 allows 1,000 ppm for 20–63 µm). Not yet measured (page 5).<br/>"
           f"<b>5. Timing.</b> The atomizer should run by mid-February if its collection cup, damaged on Nov 13, "
           f"is repaired or a lab-built one is made in January (late February with AMAZEMET's replacement).", "key"),
@@ -262,9 +264,9 @@ def build() -> None:
                 f"in-range mass (calculation).",
                 f"<b>Tuned setup, {sc['tuned']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> no Al run has yet used the setup AMAZEMET's "
                 f"trainer recommends for fine Al (reducing booster under a large Mo plate, slow pour). Our closest run's size "
-                f"spread, scaled to Lang's median, puts 24 % of the powder in range; with 90 % of the charge atomized, about "
-                f"20 % (calculation plus estimate). AMAZEMET's published Al runs, scaled to 40 kHz, give 14–21 % (Singh et al. "
-                f"2026) to 49–65 % (Priyadarshi et al. 2024).",
+                f"spread, scaled to Lang's median, puts 23.5 % of the powder in range; with 90 % of the charge atomized, about "
+                f"20 % (calculation plus estimate). Published Al runs on AMAZEMET machines, scaled to 40 kHz, give 14–21 % "
+                f"(Singh et al. 2026) to 49–65 % (Priyadarshi et al. 2024).",
                 f"<b>High, {sc['high']['yield_15_63_pct_of_bar_charged']:.0f} %:</b> a tuned process, as published. Al-10Cu on a "
                 f"rePOWDER had d50 65 µm (Ukabhai et al. 2025), so a little under half of it was below 63 µm (we use "
                 f"40 %, as those sizes are from polished cross-sections, which read low), and a rePOWDER turned 77 % of a "
@@ -333,7 +335,7 @@ def build() -> None:
             ["Loose powder into the liquid melt", "–", "No: the chamber has no feed port"],
         ], [2.6 * inch, 2.4 * inch, W - 5.0 * inch]),
         Spacer(1, 4),
-        img("fig7_recycle_loop.png", W * 0.70),
+        img("fig7_recycle_loop.png", W * 0.64),
         P("15–63 µm powder from 5 kg of bar: one pass, and re-charging by each route, 300 g per run (estimates). "
           f"The mid estimate goes from {lp('mid', 'one_pass_kg_from_5kg'):.2f} kg in {lp('mid', 'one_pass_runs'):.0f} runs to "
           f"{lp('mid', 'pellets_kg_from_5kg'):.2f} kg in {lp('mid', 'pellets_runs'):.0f} runs with pellets.", "cap"),
@@ -341,8 +343,8 @@ def build() -> None:
         *bullets([
             f"<b>Each re-melt carries the oxide film of what is charged:</b> about {ox['oversize_63_250']} ppm O on the "
             f"oversize, {ox['shot_gt250']} ppm on shot, {R['chip_film_ppm']} ppm on chips, and {ox['fines_lt15']:,} ppm on fines "
-            f"below 15 µm (calculation for the 4 nm film measured on virgin gas-atomized AlSi10Mg, which carries about 500 ppm, "
-            f"Raza et al. 2021). How much of it reaches the new powder is the main unknown; we assume half.",
+            f"below 15 µm (calculation, 4 nm film as measured on virgin AlSi10Mg powder, Raza et al. 2021). How much of it "
+            f"reaches the new powder is the main unknown; we assume half.",
             f"<b>Pickup in flight follows the chamber's O₂ during the pour:</b> about {fl['50']['inventory']} ppm at 50 ppm "
             f"O₂, and {fl['240']['inventory']}–{fl['240']['bound']} ppm at the 240 ppm we read in one bronze pour.",
             f"<b>Result:</b> at 50 ppm O₂, shot, leftovers and chips can go round more than five times with the 15–63 µm "
@@ -350,13 +352,15 @@ def build() -> None:
             f"whole charge or more than five as half of one. Fines would push it to "
             f"{int(opp('central', '<15 um fines', 1.0, 'pass_2_ppm')):,} ppm "
             f"on their first re-melt, so they never go back. If all the oxide is carried, the oversize as a whole charge "
-            f"reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first re-melt; at 240 ppm "
-            f"O₂ with a leak, even fresh bar gives about {int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm.",
+            f"reaches {int(opp('conservative', '63-250 um oversize', 1.0, 'pass_2_ppm'))} ppm on its first re-melt. At 240 ppm "
+            f"O₂ with a leak, fresh bar alone gives about {R['o2_240_leak_only_oversize']['share_1.0'][0]:,} ppm, and "
+            f"{int(opp('pessimistic', '63-250 um oversize', 1.0, 'pass_1_ppm')):,} ppm with a 5 nm film, all oxide carried "
+            f"and undried revert.",
         ]),
-        img("fig8_oxygen_per_pass.png", W * 0.60),
+        img("fig8_oxygen_per_pass.png", W * 0.56),
         P("<b>What we will do:</b> hold the chamber under 50 ppm O₂ during the pour and log it every second, dry all "
           "revert, charge at most half revert while bar remains, and never re-charge fines or the oxide cap. Before your "
-          "bar arrives, our own 4047 alloy goes through two passes (atomize, sieve, re-charge, atomize again) with O, N "
+          "bar arrives, our own 4047 alloy goes through three passes in five runs (atomize, sieve, re-charge the off-size, atomize again) with O, N "
           "and H measured by inert gas fusion on each sieve cut of each pass. That measures the tuned setup's yield and "
           "the oxygen each pass adds.", "key"),
         PageBreak(),
@@ -418,7 +422,8 @@ def build() -> None:
           "Wisutmethangoon et al. 2011, doi:10.1016/j.powtec.2011.02.016; Jedynak et al. 2024, "
           "doi:10.21741/9781644903131-17; Raza et al. 2021, doi:10.1016/j.matdes.2020.109358; Priyadarshi et al. 2024, "
           "doi:10.1016/j.addma.2024.104033; Singh et al. 2026, doi:10.1007/978-3-032-13832-3_51; Puga et al. 2009, "
-          "doi:10.1016/j.jmatprotec.2009.03.007.", "cap"),
+          "doi:10.1016/j.jmatprotec.2009.03.007; Mikita et al. 2026, doi:10.3390/app16126219; SAE AMS7018, "
+          "doi:10.4271/AMS7018.", "cap"),
     ]
 
     doc = SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.65 * inch, rightMargin=0.65 * inch,

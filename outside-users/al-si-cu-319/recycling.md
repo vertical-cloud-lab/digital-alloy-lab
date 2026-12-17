@@ -41,7 +41,8 @@ and what each pass does to the oxygen in the powder.
   in advance, and called for oxygen by inert gas fusion after every pass.
 - **Alternatives to machined cups** ([issue 250](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250#issuecomment-6778615370),
   Nov 10; Claude's answer, not a decision). Machining is the real cost of a cup: about 40 min per cup-and-plug set
-  (an estimate, never timed), with about 35 % of each blank lost to chips. It listed foil packets, 6063 tube and
+  (an estimate, never timed), with about 35 % of each blank lost to chips (this folder's `cup_route()`, counting kerf
+  and facing, gives 44 % for the cup as made and 58 % for the thin cup). It listed foil packets, 6063 tube and
   thin-wall cups as easier containers, and noted that the lab "can remelt off-size fractions and leftovers,
   re-atomize our own powder".
 - **The first NAB size distribution** ([issue 225](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225))
@@ -184,8 +185,8 @@ chamber O₂ readings, particle sizes from SEM, and the literature. The test pla
 
 The lab's chamber log shows why the pour matters most: of four runs read during the pour, two rose 7–10 times from
 the pre-pour reading (6063: 19 → 140 ppm; NAB: 24 → 240 ppm), and Nov 13 read 1,000 ppm 15 min before the pour and
-352 ppm during it (measured; `feedstock-mechanisms/` C). At 240 ppm the in-flight term alone is 103–432 ppm, more
-than the 15–63 µm powder's own film.
+352 ppm during it (measured; `feedstock-mechanisms/` C). At 240 ppm the in-flight term alone is 103–432 ppm, and
+its upper bound is more than the 15–63 µm powder's own film (323 ppm).
 
 ### 3.2 Does the oxide survive the re-melt? (bifilms)
 
@@ -195,7 +196,7 @@ than the 15–63 µm powder's own film.
   they are close to neutral buoyancy and "remain in suspension for hours or days" (Campbell 2021,
   [doi:10.3390/ma14051297](https://doi.org/10.3390/ma14051297)).
 - They don't heal within a melt cycle: in pure Al at 750 °C the two halves start to bond after about 5 h
-  ([doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y), measured).
+  (Najafzadeh Bakhtiarani 2011, [doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y), measured).
 - Holding alone did not clean a 3 kg Al-7Si-0.5Cu-0.4Mg melt (Gyarmati 2022,
   [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679), measured). A 10 min hold made the casting scatter
   worse and only a 20 min hold made it better (Raiszadeh 2011,
@@ -223,26 +224,36 @@ than the 15–63 µm powder's own film.
 
 - **The specification: SAE AMS7018** (AlSi10Mg powder for additive manufacturing,
   [doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018)) allows at most **0.10 wt % O (1,000 ppm) for class A,
-  20–63 µm**, and 0.15 % (1,500 ppm) for class B, 15–53 µm (specification, from its published scope). AMS7020 (F357),
-  AMS7033 (A20X) and AMS7074 follow the same pattern. The closest spec to 319, AMS7063 (Al-12Si-4Cu-0.4Mg), has no
-  public O value yet. ASTM F3318 and ISO/ASTM 52907 give test methods, not O limits. NASA's MSFC-SPEC-3717 limits reuse
-  of readily oxidizing powders to 500 machine hours, 30 days or 10 builds. No standard sets a moisture or H limit.
+  20–63 µm**, and 0.15 % (1,500 ppm) for class B, 15–53 µm (specification, from its published scope). AMS7020 (F357,
+  [doi:10.4271/AMS7020](https://doi.org/10.4271/AMS7020)), AMS7033 (A20X,
+  [doi:10.4271/AMS7033](https://doi.org/10.4271/AMS7033)) and AMS7074
+  ([doi:10.4271/AMS7074](https://doi.org/10.4271/AMS7074)) follow the same pattern. The closest spec to 319, AMS7063
+  (HPA1, Al-12Si-4Cu-0.4Mg), is listed as work in progress with no public O value
+  ([America Makes / NIAR report AFRL-2025-1254](https://www.wichita.edu/industry_and_defense/NIAR/Documents/Operational_Qualification_Guidance_Document_AFRL-2025-1254.pdf)).
+  ASTM F3318's public abstract lists no O limit ([doi:10.1520/F3318-18](https://doi.org/10.1520/F3318-18)), and
+  ISO/ASTM 52907 lists test methods rather than limits. NASA's
+  [MSFC-SPEC-3717](https://www.nasa.gov/wp-content/uploads/2015/04/msfcspec3717baseline.pdf) recommends, as a starting
+  point, reuse limits of 500 machine hours, 30 days or 10 builds for readily oxidizing powders such as aluminum. No
+  standard sets a moisture or H limit.
 - **Re-atomized powder is held to the virgin limit.** SAE AMS7031 (reuse of used powder) says reprocessed powder "is
   intended to be conforming in physical and chemical attributes as defined by the originating virgin powder
   specification" (specification, from its published scope,
   [online.standard.no](https://online.standard.no/nb/sae-ams7031-2)). Its scope covers solid-state processing only, so
   re-melted and re-atomized powder probably counts as new powder (our reading; the full text was not checked). Either
   way it has to meet the same 1,000 ppm, so the cap applies to every pass.
-- **Supplier datasheets** (specification): Carpenter AlSi10Mg 0.10 % O nominal; Höganäs AlSi10Mg 0.02 % typical;
-  Nikon SLM Scalmalloy 0.05 % maximum; Valimet Scalmalloy under 0.10 % O and under 0.05 % H
+- **Supplier datasheets** (specification): Carpenter AlSi10Mg 0.10 % O nominal
+  ([archived datasheet](http://web.archive.org/web/20240710203422/http://www.carpenteradditive.com/hubfs/Resources/Data%20Sheets/PowderRange_AlSi10Mg_DataSheet.pdf));
+  Höganäs AlSi10Mg 0.02 % typical ([datasheet](https://www.hoganas.com/globalassets/downloads/libary/additive-manufacturing_foram-alsi10mg-20-63-ga_3313hog.pdf));
+  Nikon SLM Scalmalloy 0.05 % maximum ([datasheet](https://nikon-slm-solutions.com/wp-content/uploads/2024/07/mds5143.pdf));
+  Valimet Scalmalloy under 0.10 % O and under 0.05 % H
   ([valimet.com](https://valimet.com/am-series-data/)). The one moisture number found is Equispheres' Scalmalloy, under
   60 ppm ([datasheet](https://equispheres.com/wp-content/uploads/equispheres-material-data-sheet-almgsczr-scalmalloy.pdf)).
 - **Measured fresh powder.** Virgin gas-atomized AlSi10Mg: about 500 ppm (Raza 2021). Two commercial AlSi10Mg lots:
   270 and 950 ppm ([Bauer 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/029-Bauer.pdf)). Gas-atomized
   EN AC-46000 (AlSi9Cu3, a 319-type alloy), 20–63 µm: 360 ppm O from scrap and 490 ppm from ingot, with about 5 ppm H
-  (Gobber 2025). Al alloy gas-atomized at Ames Laboratory with Alcoa, in a chamber evacuated and backfilled with
-  high-purity argon: 800 ppm in the powder under 45 µm (measured,
-  [doi:10.2172/1415042](https://doi.org/10.2172/1415042)). The model's one-pass 355 ppm sits in that range.
+  (Gobber 2025). Al alloy gas-atomized at Ames Laboratory with Alcoa: 800 ppm in the powder under 45 µm (measured,
+  [doi:10.2172/1415042](https://doi.org/10.2172/1415042)), but that run added Ar+O₂ to the chamber on purpose to
+  passivate the powder, so it isn't a clean-argon case. The model's one-pass 355 ppm sits in the range of the others.
 - **What more O does in LPBF parts** (measured):
   - Reused AlSi10Mg going from 0.05 to 0.12 wt % O (and H from 80 to 130 ppm) came with porosity rising from under 1 %
     to about 3 %, UTS from 335 to 285 MPa and yield strength from 222 to 191 MPa (Fiegl 2021). H and satellites changed
@@ -259,12 +270,13 @@ than the 15–63 µm powder's own film.
 
 The model (`o_after_passes()` in `scripts/recycle.py`) charges one stream again and again, either as the whole charge
 or as half of it with fresh bar, and reports the O of the 15–63 µm powder each melt makes. Melt 1 is fresh bar.
-Three cases bracket the unknowns: **central** (4 nm film, φ 0.5, 50 ppm O₂ at the pour, revert dried), **all oxide
-carried** (φ 1.0), and **pessimistic** (5 nm film, φ 1.0, 240 ppm O₂ with a leak feeding it, revert as stored).
+Three cases bracket the unknowns in the table: **central** (4 nm film, φ 0.5, 50 ppm O₂ at the pour, revert dried),
+**all oxide carried** (φ 1.0), and **pessimistic** (5 nm film, φ 1.0, 240 ppm O₂ with a leak feeding it, revert as
+stored). Figure 8 adds an **optimistic** case (3 nm film, φ 0.25, 20 ppm O₂).
 Re-melts counted are those after the first melt while the in-range powder stays under the limit (simulated):
 
 <!-- BEGIN o_passes -->
-| Stream re-charged | Share of each charge | Central: melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 / 1,000 | All oxide carried: melts 1 / 2 / 3 / 6 | Re-melts under 500 / 1,000 | O₂ 240 ppm leak: melts 1 / 2 | Re-melts under 1,000 |
+| Stream re-charged | Share of each charge | Central: melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 / 1,000 | All oxide carried: melts 1 / 2 / 3 / 6 | Re-melts under 500 / 1,000 | Pessimistic: melts 1 / 2 | Re-melts under 1,000 |
 |---|---|---|---|---|---|---|---|
 | 63–250 µm oversize | 100 % | 355 / 438 / 480 / 517 | 2 / >5 | 365 / 542 / 719 / 1251 | 0 / 3 | 856 / 1561 | 0 |
 | 63–250 µm oversize | 50 % | 355 / 397 / 407 / 410 | >5 / >5 | 365 / 453 / 498 / 537 | 2 / >5 | 856 / 1208 | 0 |
@@ -289,8 +301,11 @@ Re-melts counted are those after the first melt while the in-range powder stays 
 - **Oversize 63–250 µm: keep it to half a charge.** In the central case it allows two re-melts under 500 ppm as the
   whole charge (it levels off near 520 ppm) and more than five at half a charge (near 410 ppm). If all its oxide is
   carried, the first re-melt as the whole charge is already 542 ppm, with three under 1,000 ppm; at half a charge,
-  two stay under 500. With 240 ppm O₂ at the pour, even the first melt makes 856 ppm, and no re-melt of the oversize
-  stays under 1,000 ppm.
+  two stay under 500. With 240 ppm O₂ at the pour and a leak holding it there, the first melt makes about 765 ppm
+  from that alone; the oversize as the whole charge then passes 1,000 ppm on its first re-melt (1,054 ppm), and at
+  half a charge it levels off near 960 ppm (`o2_240_leak_only_oversize` in `data/recycle_summary.json`). In the
+  pessimistic case (5 nm film, all oxide carried, undried revert as well) the first melt makes 856 ppm and no re-melt
+  of the oversize stays under 1,000 ppm.
 - **Fines below 15 µm: never.** One re-melt as the whole charge puts the in-range powder at 1,039 ppm in the central
   case, and even at half a charge it is 697 ppm.
 
@@ -345,8 +360,8 @@ E2792) with the O (§6).
 | Estimate | y: 15–63 µm | o: 63–250 µm | s: >250 µm shot | f: <15 µm | k: skull | L: lost | Basis |
 |---|---|---|---|---|---|---|---|
 | Low | 5.0 % | 52.0 % | 3.0 % | 0.0 % | 35.0 % | 5.0 % | Al runs as run so far, with the restart fixes: about 60 % of the charge atomized (estimate), 8 % of that powder in range (SEM of the 4047 and 6063 lots, measurement), 5 % of it above 250 µm (4047 SEM, measurement); the rest stays in the crucible or pours unatomized |
-| Mid | 10.1 % | 76.1 % | 7.7 % | 0.3 % | 2.8 % | 3.0 % | NAB Oct 27 by sieve (91.2 % of the charge below 250 µm, measurement), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated |
-| Tuned setup | 20.0 % | 67.5 % | 2.0 % | 0.5 % | 5.0 % | 5.0 % | Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread with its count median at Lang's 59 µm puts 24 % of the powder in range (calculation); 0.90 x 0.24 = 22 %, rounded to 20 % |
+| Mid | 10.1 % | 76.1 % | 7.7 % | 0.3 % | 2.8 % | 3.0 % | NAB Oct 27 by sieve (91.2 % of the charge below 250 µm: sieve weights of Oct 27 and 28, split between the runs by the lab's estimate), sizes scaled by Lang's ratio to Al (calculation); shot, skull and loss split of the other 8.8 % estimated |
+| Tuned setup | 20.0 % | 67.5 % | 2.0 % | 0.5 % | 5.0 % | 5.0 % | Recommended fine-Al setup (1.5:1 reducing booster, Mo plate, slow pour): 90 % atomized (estimate from the trainer's best run and NAB Oct 27); the Oct 22 4047 lot's size spread with its count median at Lang's 59 µm puts 23.5 % of the powder in range (calculation); 0.90 x 23.5 % = 21.2 %, rounded to 20 % |
 | High | 30.0 % | 42.0 % | 3.0 % | 2.0 % | 18.0 % | 5.0 % | Published rePOWDER results: 77 % of the charge to powder (Müller 2023), 40 % of it below 63 µm (Ukabhai 2025) (literature); the 23 % not atomized split into skull and loss (estimate) |
 <!-- END splits -->
 
@@ -408,7 +423,7 @@ E2792) with the O (§6).
 - **Re-charging only the skull and shot adds little** (0.49 → 0.54 kg at mid), because most of the off-size is
   powder. Getting the oversize back is what matters, and its fraction back is the most uncertain input: 0.6 or 0.9
   instead of 0.8 moves the mid result from 1.63 kg to 1.08 or 2.18 kg (below).
-- **Oxygen limits the loop only at the stricter cap.** In the central case the loop's 15–63 µm powder averages 441 ppm
+- **In the central case, oxygen limits the loop only at the stricter cap.** The loop's 15–63 µm powder averages 441 ppm
   at mid (355 ppm in one pass), and its worst run reaches 554 ppm: under the 1,000 ppm of AMS7018 class A, but above
   the 500 ppm of virgin powder. A 500 ppm cap would bind and cut the mid result from 1.63 to 1.19 kg (45 runs). If all
   the charged oxide is carried (φ = 1), the worst run reaches 964 ppm and the mid result falls to 1.19 kg. If the
@@ -457,14 +472,14 @@ the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the sam
 | Oct 8 (`kj0461`) | Al, three rods | CF | 1.5:1 | 92–100 % | Melt froze on the plate tip | **Setup**: the trainer says CF plates don't work on the 1.5:1 booster |
 | Oct 21 | 4047, 169 g | small Mo | 1.5:1 | 100 % | Very little powder | **Setup**: plate placed by eye, slow corrections |
 | Oct 22 (`c3k0n5`) | 4047, 169 g | small Mo | 1.5:1 | 90→100 % | "A lot better", still below target | **Partly**: plate "still a little low", charge below the SOP's 250–300 g. The closest Al run to the recommended setup |
-| Oct 27 (`k7m2q9`) | NAB, 1,080 g | W-coated CF, new | 1:1.5 | 90 % | 91 % of the charge below 250 µm (measured) | **Representative** (for bronze) |
+| Oct 27 (`k7m2q9`) | NAB, 1,080 g | W-coated CF, new | 1:1.5 | 90 % | 91 % of the charge below 250 µm (sieve weights, split between Oct 27 and 28 by estimate) | **Representative** (for bronze) |
 | Oct 28 | NAB, 858 g | W-coated CF, reused | 1:1.5 | 90→100 % | About 3 % usable | **Setup**: coat worn through on reuse |
 | Nov 5 (`n05oun`) | NAB, 952 g | W-coated CF, new | 1:1.5 | 90 % | Good at first, then the generator tripped and the nozzle froze | **Equipment** |
 | Nov 10 (`834try`) | NAB, 816 g | W-coated CF, new | 1:1.5 | 90 % | About 75 % (operator's estimate), unstable | Mostly representative |
 | Nov 13 | NAB, 816 g | W-coated CF, reused and flipped | 1:1.5 | 90 % | Shot, not powder; the collection cup was damaged | **Setup**: reused plate, no cone shields, O₂ read 1,000 then 352 ppm |
 
-- **No aluminum run is representative.** All five Al runs were limited by setup. None was weighed, and all were
-  169–180 g, below the SOP's 250–300 g. The Al lots' 2–12 % in range by SEM (README §3) measures these setups, not the
+- **No aluminum run is representative.** All five Al runs were limited by setup. None of their powder was weighed,
+  and the three logged charges were 169–180 g, below the SOP's 250–300 g. The Al lots' 2–12 % in range by SEM (README §3) measures these setups, not the
   machine.
 - **The one representative run is bronze, and it used the coarsest setup.** Oct 27 used the amplifying 1:1.5 booster,
   which the trainer says gives the coarsest powder, on a W-coated carbon-fiber plate. The README's mid estimate
@@ -481,7 +496,8 @@ the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the sam
   1:1 is in between.
 - **Plate.** Mo is the "gold standard" for Al. Wider or longer Mo plates suit Al at low amplitude.
 - **Amplitude.** Start near 90 %, keep it at 80–100 %, and lower it once the stream atomizes steadily. Lower gives
-  finer powder. Every lab run was at 90–100 %, and none went lower.
+  finer powder. Every Al run since training was set to 90–100 % (Oct 6's 50 % was not set on purpose); only the
+  training runs went down to 80 %.
 - **Nozzle.** 0.5 mm is standard. Al-Si-Mg "works at 0.5 but is more reliable at 0.7".
 - **Temperature.** Drop to 780–800 °C at the first slump, with a metal plate, and hold 2 min. The lab ran at
   810–840 °C.
@@ -492,7 +508,8 @@ the stack's gain: 1:1.5 amplifies the amplitude at the plate, and 1.5:1 (the sam
   fine, but pretty good".
 
 **The setup to try first in the restart** (estimate, from the above). If the Mo plate on the reducing booster does
-not atomize steadily, the fallback is a carbon-fiber plate, as in AMAZEMET's own Al papers. The trainer's rule pairs CF
+not atomize steadily, the fallback is a carbon-fiber plate, as in the published Al runs on AMAZEMET machines
+(Priyadarshi 2024, Singh 2026). The trainer's rule pairs CF
 plates with the amplifying 1:1.5 booster and a strong first pour (CF froze on the reducing booster on Oct 8), which
 the trainer says gives the coarsest powder, so on that setup plan on the mid estimate rather than the tuned row:
 
@@ -518,16 +535,18 @@ labeled.
    closest Al run to the recommended setup: the 1.5:1 booster under a Mo plate. Its count median was 77.7 µm, against
    59 µm from Lang's relation for this alloy at 40 kHz (README §3). The plate sat "a little low" and the charge was
    small, so the lot is taken to have the right *shape* of distribution but to be too coarse. Scaling every size by
-   59 / 77.7 = 0.765 puts the count median at Lang's value, and then **23.5 %** of the powder's mass falls in
+   59.4 / 77.7 = 0.765 puts the count median at Lang's value, and then **23.5 %** of the powder's mass falls in
    15–63 µm, 0.004 % below 15 µm and none above 250 µm (`lot_scaled_to_lang()` in `scripts/analysis.py`). The same
    scaling gives 12.9 % for the Oct 6 6063 lot (`4yghtr`, scale 0.984) and 29.3 % for `abc57t` (scale 0.861).
 2. **Share of the charge atomized (estimate).** The trainer called the best reduced-booster run about 90 %
-   conversion to powder, and Oct 27 put 91 % of a bronze charge below 250 µm (measured). 90 % is used.
+   conversion to powder, and Oct 27 put 91 % of a bronze charge below 250 µm (calculation from the pooled Oct 27
+   and 28 sieve weights, split between the runs by the lab's estimate). 90 % is used.
 
 0.90 × 23.5 % = 21.2 % of the charge, rounded to **20 %** (estimate). That is twice the mid estimate and two-thirds of
 the high one. The scaled 6063 and `abc57t` shapes give 12 % and 26 % on the same basis.
 
-**Against AMAZEMET's published Al runs** (calculation on literature values; `published_al_at_40khz()` in
+**Against published Al runs on AMAZEMET machines** (Priyadarshi 2024, with AMAZEMET co-authors, and Singh 2026, a
+Johns Hopkins group; calculation on literature values; `published_al_at_40khz()` in
 `scripts/analysis.py` fits a log-normal through each published volume Dv10/50/90 and scales it by Lang's relation to a
 319-type melt at 40 kHz):
 
@@ -565,8 +584,8 @@ Each answer then changes the order quantity for the outside group's bar. This pl
 the pellet route is chosen. All times and counts are estimates.
 
 **Material.** The inventory lists four 8-inch 4047 rods. The diameter isn't recorded: as 3/4-inch rod that is
-about 0.6 kg. The plan below uses about 1.2 kg of fresh 4047 (four 300 g charges), so order about 1.5 kg of 3/4-inch
-4047 rod with the January restart.
+about 0.6 kg. The plan below charges 750 g of fresh 4047 (R1, R2 and half of R4); with two spare 300 g charges for a
+failed run, order about 1.5 kg of 3/4-inch 4047 rod with the January restart.
 
 **Runs** (setup as in §5; weigh every input and output to 0.1 g; sieve every run at 45, 63, 106, 150 and 250 µm):
 
@@ -632,7 +651,7 @@ precedents for re-atomizing off-size powder, and ultrasonic Al setups.
 
 **Manual search instead.** Four searches, run as sub-agents: OpenAlex and Crossref, publishers' open pages, theses,
 standards' published scopes, and AMAZEMET's web pages. Every DOI below resolves and matches its title, first author
-and year in Crossref. ScienceDirect and Wiley showed bot checks; those papers were read from their abstracts or open
+and year in Crossref (in DataCite for Tang's thesis). ScienceDirect and Wiley showed bot checks; those papers were read from their abstracts or open
 copies, and the checks were not clicked. Sources marked "abstract" were not read in full.
 
 | Topic | Source | What it gives | Label |
@@ -653,7 +672,7 @@ copies, and the checks were not clicked. Sources marked "abstract" were not read
 | | Meluch 2010 thesis, [etheses.bham.ac.uk/709](https://etheses.bham.ac.uk/709/) | Al premix powder about 92 % dense at 200 MPa | Measured |
 | | Montes 2019, [doi:10.5772/intechopen.76159](https://doi.org/10.5772/intechopen.76159) | Powder compacts conduct only above tap density; oxide films add resistivity until pressing shears them | Review |
 | Oxide films and bifilms | Campbell 2006, [doi:10.1179/174328406x74248](https://doi.org/10.1179/174328406x74248); Campbell 2021, [doi:10.3390/ma14051297](https://doi.org/10.3390/ma14051297) | Bifilms nanometers thick, near neutral buoyancy, suspended for hours or days | Review |
-| | Raiszadeh 2011, [doi:10.1007/s11663-010-9439-4](https://doi.org/10.1007/s11663-010-9439-4); [doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y) | Holding 10 min worse, 20 min better; bifilm halves bond only after about 5 h at 750 °C | Measured |
+| | Raiszadeh 2011, [doi:10.1007/s11663-010-9439-4](https://doi.org/10.1007/s11663-010-9439-4); Najafzadeh Bakhtiarani 2011, [doi:10.1007/s11663-011-9480-y](https://doi.org/10.1007/s11663-011-9480-y) | Holding 10 min worse, 20 min better; bifilm halves bond only after about 5 h at 750 °C | Measured |
 | | Gyarmati 2022, [doi:10.3390/ma15217679](https://doi.org/10.3390/ma15217679) | Holding alone did not clean a 3 kg melt; Ti-aided sedimentation did | Measured |
 | | Yuksel 2016, [doi:10.1515/afe-2016-0069](https://doi.org/10.1515/afe-2016-0069) | Bifilm index 5.8 / 95 / 221.5 mm at 0 / 50 / 100 % chips | Measured |
 | | Raza 2021, [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358); Olefjord 1988, [doi:10.1002/sia.740120707](https://doi.org/10.1002/sia.740120707); Nylund 1993 thesis | Native film 4–5 nm, independent of size from 5 to 50 µm; virgin AlSi10Mg about 500 ppm O | Measured |
@@ -661,13 +680,13 @@ copies, and the checks were not clicked. Sources marked "abstract" were not read
 | Limits | SAE AMS7018, [doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018) | 0.10 % O for 20–63 µm AlSi10Mg (class A), 0.15 % for 15–53 µm (class B) | Specification |
 | | Baroutaji 2023, [doi:10.3390/ma16010430](https://doi.org/10.3390/ma16010430) | LPBF chamber O₂ 100 vs 1,000 ppm: little effect on AlSi10Mg | Measured |
 | | [Bauer 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/029-Bauer.pdf) | Two commercial AlSi10Mg powders at 270 and 950 ppm O | Measured |
-| | Ames Laboratory and Alcoa 2017, [doi:10.2172/1415042](https://doi.org/10.2172/1415042) | Gas-atomized Al alloy, chamber evacuated and backfilled with argon: 800 ppm O under 45 µm | Measured |
+| | Ames Laboratory and Alcoa 2017, [doi:10.2172/1415042](https://doi.org/10.2172/1415042) | Gas-atomized Al alloy with Ar+O₂ added to passivate the powder: 800 ppm O under 45 µm | Measured |
 | | SAE AMS7031 ([published scope](https://online.standard.no/nb/sae-ams7031-2)) | Reprocessed powder is to conform to the virgin powder's spec; scope is solid-state processing | Specification |
 | | Aluminum Association, [Pink Sheets 2025](https://www.aluminum.org/sites/default/files/2025-10/Pink%20Sheets%202025.pdf) | Na modifier range from 0.003 %, the level a salt flux reaches | Specification |
 | Hydrogen and drying | Talbot 1988, [doi:10.1179/mst.1988.4.1.1](https://doi.org/10.1179/mst.1988.4.1.1) | H solubility in liquid Al: 0.8–1.4 ppm at 700–800 °C | Assessed data |
 | | Lubkowitz 2024, [doi:10.1016/j.procir.2024.08.086](https://doi.org/10.1016/j.procir.2024.08.086); Riener 2021, [doi:10.1016/j.addma.2021.101896](https://doi.org/10.1016/j.addma.2021.101896) | Vacuum drying works; argon-oven drying barely does | Measured |
 | Countermeasures | Meek 2006, [doi:10.2172/886703](https://doi.org/10.2172/886703); Damoah 2010, [doi:10.1007/s11663-010-9367-3](https://doi.org/10.1007/s11663-010-9367-3); Huang 2021, [doi:10.3390/met11101591](https://doi.org/10.3390/met11101591); Milani 2023, [doi:10.3390/met13050832](https://doi.org/10.3390/met13050832); Bao 2026, [doi:10.1007/s11837-026-08782-9](https://doi.org/10.1007/s11837-026-08782-9) | Ultrasonic and lance degassing; foam filters; Na from flux; fluoride attack; Zn loss under vacuum | Measured, review |
-| Ultrasonic Al powder | Priyadarshi 2024, [doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033); Singh 2026, [doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51) | AMAZEMET induction, 60 kHz, CF/CFC plates: Dv and yields used in §5 | Measured |
+| Ultrasonic Al powder | Priyadarshi 2024, [doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033); Singh 2026, [doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51) | AMAZEMET induction atomizers, 60 kHz, CF/CFC plates (Priyadarshi with AMAZEMET co-authors; Singh at Johns Hopkins): Dv and yields used in §5 | Measured |
 | | Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17); Ukabhai 2025, [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001) | 40 kHz rePOWDER results; Ukabhai's sizes are from polished cross-sections | Measured |
 
 **Gaps.** Nobody has published oxygen or hydrogen per re-melt pass for Al powder, shot or chips in any atomizer or

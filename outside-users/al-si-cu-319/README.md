@@ -167,10 +167,11 @@ and shot alone gives (below).*
   ([`recycling.md` §5](recycling.md#5-setup-audit-which-runs-show-what-the-machine-can-do)). The Oct 22 4047 lot's
   measured size spread, scaled so its count median sits at Lang's 59 µm, puts 23.5 % of the powder in 15–63 µm
   (calculation). With 90 % of the charge atomized (estimate), that is 21 %, rounded to **20 %**. The 6063 and abc57t
-  spreads, scaled the same way, give 13 % and 29 %. AMAZEMET's own published Al runs, scaled from 60 to 40 kHz the
-  same way, give 14–21 % of the charge in range for Singh 2026's Al-13Si and pure Al
-  ([doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51)) and 49–65 % for Priyadarshi
-  2024's slow-poured pure Al ([doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033))
+  spreads, scaled the same way, give 13 % and 29 %. Published Al runs on AMAZEMET induction atomizers at 60 kHz,
+  scaled to 40 kHz the same way, give 14–21 % of the charge in range for Singh 2026's Al-13Si and pure Al (a Johns
+  Hopkins group; [doi:10.1007/978-3-032-13832-3_51](https://doi.org/10.1007/978-3-032-13832-3_51)) and 49–65 % for
+  Priyadarshi 2024's slow-poured pure Al (with AMAZEMET co-authors;
+  [doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033))
   (calculation: log-normal through the published Dv10/50/90, `published_al_at_40khz()` in `scripts/analysis.py`).
   So 20 % is the cautious end of what the machine has done elsewhere.
 - **High.**
@@ -182,7 +183,7 @@ and shot alone gives (below).*
   - CuAl9.5Fe on a rePOWDER turned 77 % of its charge into powder (Müller 2023,
     [doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036)).
   - 40 % below 63 µm × 77 % of the charge to powder = 31 %, rounded to 30 %. The lab has not reached either yet.
-  - The published AMAZEMET Al runs above bracket it (14–21 % to 49–65 % at 40 kHz). AMAZEMET's web page gives
+  - The published Al runs on AMAZEMET machines above bracket it (14–21 % to 49–65 % at 40 kHz). AMAZEMET's web page gives
     d50 45–60 µm at 40 kHz and "up to 80%" of the powder usable (vendor,
     [rePOWDER page](https://www.amazemet.com/repowder/)).
 
@@ -208,11 +209,11 @@ weighing, plus preparing the revert):
 
 | Lever | What it does (literature, unless marked) | On the lab's machine |
 |---|---|---|
-| **Frequency** | The count-median droplet scales as f^(-2/3) (Lang 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)). For this alloy: about 94 µm at 20 kHz, **59 µm at 40 kHz** and 45 µm at 60 kHz (calculation). AMAZEMET's product specifications give d50 80–100 µm at 20 kHz, finer at 40 kHz and finer again at 60 kHz, which is induction-only. On an induction rePOWDER, AlSi9Mg–SiC came out at about 170 µm at 40 kHz and 120 µm at 60 kHz (Jedynak 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17)) | **Fixed at 40 kHz.** The lab has a single-frequency 40 kHz generator and transducer. 60 kHz would mean buying a new transducer, generator and plates: not by February |
+| **Frequency** | The count-median droplet scales as f^(-2/3) (Lang 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)). For this alloy: about 94 µm at 20 kHz, **59 µm at 40 kHz** and 45 µm at 60 kHz (calculation). AMAZEMET's product specifications give d50 80–100 µm at 20 kHz, finer at 40 kHz and finer again at 60 kHz, which is induction-only. On an induction rePOWDER, AlSi9Mg–SiC powders averaged 88.2–120 µm (Jedynak 2024 abstract, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17)); an Edison summary of the full text gives about 170 µm at 40 kHz against 120 µm at 60 kHz, which doesn't match the abstract and wasn't checked against the paper | **Fixed at 40 kHz.** The lab has a single-frequency 40 kHz generator and transducer. 60 kHz would mean buying a new transducer, generator and plates: not by February |
 | **Melt flow rate** (nozzle bore, pour pressure) | Less melt per second keeps the film on the plate thin, so it breaks into smaller drops. Too much flow floods the plate and drips. In molten SAC305 at 20 kHz, more feed raised the median from 118 to 143 µm (Wisutmethangoon 2011, [doi:10.1016/j.powtec.2011.02.016](https://doi.org/10.1016/j.powtec.2011.02.016)) | **The main lever.** Graphite nozzles: 0.5 mm standard, 0.7 mm for Al-Si-Mg, which clogs less. The graining pressure was 0.17–0.23 bar, with turbo at 1.5 bar. The Oct 2 Al run poured too fast, so "most of it did not get atomized" (training notes). Use the smallest bore that pours without clogging and the lowest pressure that keeps the stream on the plate |
 | **Amplitude** | Too little and the melt freezes on the plate (Oct 8). More than enough makes the drops *coarser* and the spread wider: raising SAC305 from 60 to 90 % took the median from 100 to 116 µm (Wisutmethangoon 2011) | Slider 50–100 %, plus a choice of booster (1:1, 1.5:1 reducing, 1:1.5 amplifying). Use the lowest amplitude that keeps the whole stream atomizing: about 90 % on a Mo plate with the reducing booster |
 | **Superheat** | Hotter melt is a little less viscous and less likely to freeze on the plate or in the nozzle. SAC305 270 → 350 °C: median 143 → 130 µm (Wisutmethangoon 2011). More superheat also means more oxide | The setpoint is 800–840 °C on the wall thermocouple, against a liquidus of about 600–607 °C for 319.0 ([MakeItFrom](https://www.makeitfrom.com/material-properties/319.0-F-Cast-Aluminum), [Total Materia](https://www.totalmateria.com/en-us/material/3250896)). A small lever: mainly against clogging, since 319 freezes over 60–100 K |
-| **Where the stream lands** | The plate's amplitude varies along its length, and a stream that misses the plate or lands on a frozen lump doesn't atomize (lab runs Oct 6, 8 and 21) | A gauge now sets the plate height the same way every run (issue 159). Check where the stream lands before heating (SOP) |
+| **Where the stream lands** | The plate's amplitude varies along its length, and a stream that misses the plate or lands on a frozen lump doesn't atomize (lab runs Oct 6, 8 and 21) | A gauge now sets the plate height the same way every run ([issue 164](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/164)). Check where the stream lands before heating (SOP) |
 | **Charging the off-size again** | Puts the skull, shot, >63 µm powder and machining chips back into later runs (section 5) | Raises the 15–63 µm output per kg of bar about 3× (mid: 0.49 → 1.63 kg from 5 kg), at the cost of more runs. The fines below 15 µm never go back (oxygen) |
 | **Sieving** | Sets the cut, not the yield | The lab has 45, 63, 106, 150 and 250 µm sieves, and nothing finer. The lab's powders put under 0.1 % of their counted mass under 15 µm (counted from about 7–11 µm up), so a 63 µm pass is in effect 15–63 µm. A 15 or 20 µm sieve, or air classification, is needed only if the group wants the fines removed and certified. The 63 µm sieve was used for bronze; Al needs its own (SOP) |
 
@@ -229,7 +230,7 @@ distribution down by about a quarter (Lang: 45 against 59 µm), but the mid esti
 **How it was done.** On Oct 2 the lab charged a cup turned from 3/4-inch 6063 bar:
 - **The cup:** 2.75 in long and bored 1/2 in to 2.25 in deep (training SOP; `atomizer-charge/composition_spread.py`).
 - **The fill:** 4047 powder tapped in on the lab's powder doser. The training notes say about 8 g; a full cup holds
-  8.8 g, 18.6 % of the cup's mass (calculation in `composition_spread.py`). That this cup was the Oct 2 charge comes
+  8.8 g, 18.6 % of the filled cup's mass (calculation in `composition_spread.py`). That this cup was the Oct 2 charge comes
   from the run log ("Al 4047 powder packed in an Al 6063 cup").
 - **The plug:** press-fit, turned from the offcut, with a #60 vent drilled through. The vent lets air trapped under the
   plug leave during pump-down rather than through the powder.
@@ -239,7 +240,7 @@ distribution down by about a quarter (Lang: 45 against 59 µm), but the mid esti
 and the plate too far away. Whether all the powder melted into the charge was never measured.
 
 **For this alloy, cups neither lose nor add much.** The cups would be turned from the group's own 3/4-inch bar, so
-the composition doesn't change. Boring a thin cup turns 37.6 g of bar into chips for every 15.9 g of oversize it
+the composition doesn't change. Boring a thin cup turns 37.3 g of bar into chips for every 15.9 g of oversize it
 carries (calculation, `cup_route()` in `scripts/analysis.py`):
 
 | Cup | Wall | Bar used per cup | Metal charged | Chips | Oversize powder carried |
@@ -317,7 +318,9 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
   1,350 ppm O on fines below 15 µm, 150 ppm on the oversize, 55 ppm on shot and 45 ppm on chips, for the 4–5 nm film
   measured on atomized Al powder. Pickup in flight follows the chamber's O₂ during the pour. With the chamber near
   50 ppm O₂, one pass gives 15–63 µm powder at about 355 ppm, and the pellet loop about 440 ppm on average (worst run
-  about 550). For comparison, virgin AlSi10Mg is about 500 ppm, and SAE AMS7018 allows 1,000 ppm for 20–63 µm AlSi10Mg.
+  about 550). For comparison, virgin gas-atomized AlSi10Mg is about 500 ppm (Raza 2021,
+  [doi:10.1016/j.matdes.2020.109358](https://doi.org/10.1016/j.matdes.2020.109358), measured), and SAE AMS7018
+  allows 1,000 ppm for 20–63 µm AlSi10Mg ([doi:10.4271/AMS7018](https://doi.org/10.4271/AMS7018), specification).
 
 <!-- BEGIN o_short -->
 | Stream charged again (central case) | Share of each charge | O in the 15–63 µm powder, melts 1 / 2 / 3 / 6 (ppm) | Re-melts under 500 ppm | Under 1,000 ppm |
@@ -332,9 +335,11 @@ model, the setup audit and the tuned-setup row, a test plan on the lab's own 404
 <!-- END o_short -->
 
 - **Pass limits** (central case): skull, shot and chips more than five re-melts under 500 ppm; the oversize two as
-  the whole charge and more than five at half a charge; **fines never** (one re-melt puts the in-range powder over
-  1,000 ppm). If the chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, even
-  fresh bar gives about 860 ppm: **the chamber's O₂ during the pour matters more than the number of passes.**
+  the whole charge and more than five at half a charge; **fines never**: one re-melt puts the in-range powder at
+  1,039 ppm as the whole charge, and at 697 ppm even as half of it, well over virgin powder's 500 ppm. If the
+  chamber O₂ during the pour stays near the 240 ppm read on Oct 27 with a leak feeding it, fresh bar alone gives about
+  765 ppm, and about 860 ppm if the film is 5 nm, all its oxide is carried and the revert is undried: **the
+  chamber's O₂ during the pour matters more than the number of passes.**
 - **Countermeasures:** O₂ under 50 ppm during the pour, logged at 1 Hz; revert dried (under vacuum if possible) and
   at most half of a charge while bar remains; the skull's dross cap cut off; no salt flux (it adds Na, which modifies
   the Al-Si eutectic, and attacks the crucible). In-crucible degassing and filters don't fit this furnace.
