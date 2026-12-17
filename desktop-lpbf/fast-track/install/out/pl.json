@@ -1,0 +1,221 @@
+{
+ "method": "ISO 13849-1:2015 simplified method (Tables 7 and 11, Annexes C, E, F); ISO/TR 24119 for the series chain",
+ "assumptions": {
+  "year_days": 250,
+  "mission_y": 20,
+  "cap_y": 100,
+  "series_devices": 6,
+  "frequently_used": 0,
+  "dc": 0.6,
+  "dc_band": "low"
+ },
+ "devices": [
+  {
+   "device": "lid",
+   "part": "Omron D4NS-2CF + D4DS-K1 (2 NC direct opening, 1 NO)",
+   "b10d": 2000000.0,
+   "b10d_basis": "standard: Table C.1, position switch with a separate actuator (20,000,000 without one); Omron's own B10d for the D4NS not found",
+   "nop": 1250,
+   "ops_basis": "estimate: opened to load and unload four times a build day, plus the proof test",
+   "mttfd_y": 16000.0,
+   "mttfd_capped_y": 100,
+   "band": "high",
+   "t10d_y": 1600.0,
+   "replace": false
+  },
+  {
+   "device": "beam tube",
+   "part": "Omron D4NS-2CF + D4DS-K1",
+   "b10d": 2000000.0,
+   "b10d_basis": "as the lid",
+   "nop": 262,
+   "ops_basis": "estimate: the proof test, plus a dozen services a year",
+   "mttfd_y": 76335.87786259541,
+   "mttfd_capped_y": 100,
+   "band": "high",
+   "t10d_y": 7633.587786259542,
+   "replace": false
+  },
+  {
+   "device": "E-stop",
+   "part": "IDEC XW1E-BV403M-R (3 NC direct opening)",
+   "b10d": 100000.0,
+   "b10d_basis": "standard: Table C.1, emergency stop device; IDEC's own B10d not found",
+   "nop": 300,
+   "ops_basis": "estimate: the proof test, plus 50 real stops a year",
+   "mttfd_y": 3333.3333333333335,
+   "mttfd_capped_y": 100,
+   "band": "high",
+   "t10d_y": 333.3333333333333,
+   "replace": false
+  },
+  {
+   "device": "key",
+   "part": "key switch, 3 NO (io-list S-11; part to choose)",
+   "b10d": 100000.0,
+   "b10d_basis": "estimate: no Table C.1 row for key switches; taken as the E-stop's",
+   "nop": 750,
+   "ops_basis": "estimate: on and off once a build day, plus the proof test",
+   "mttfd_y": 1333.3333333333333,
+   "mttfd_capped_y": 100,
+   "band": "high",
+   "t10d_y": 133.33333333333334,
+   "replace": false
+  }
+ ],
+ "relay": {
+  "part": "Omron G9SE-201",
+  "pl": "e",
+  "cat": 4,
+  "basis": "source: Omron's instruction sheet (EN ISO 13849-1:2015 PL e, Category 4; IEC/EN 62061 SIL 3); its PFHd is not on the sheet"
+ },
+ "laser": {
+  "part": "IPG YLR-400-SM-EOS interlock loops (24-pin 1-4 and 2-3)",
+  "pl": "d",
+  "cat": 3,
+  "basis": "source: IPG's YLR guide, pp. 43-44, as recorded in control/io-list.csv L-02 (ISO 13849-1 Category 3, PL d); its PFHd is not in the repo (asked as CTL-OUT-IPG)"
+ },
+ "functions": [
+  {
+   "sf": "SF1 lid (the box's door) opened",
+   "device": "lid",
+   "plr": "d",
+   "plr_note": "PLr: S2 F1 P2 (the repo's risk-graph estimate)",
+   "input_cat": 3,
+   "dcavg": "low",
+   "mttfd_band": "high",
+   "pl_input": "d",
+   "pl_relay": "e",
+   "pl_laser": "d",
+   "pl": "d",
+   "pl_low": "d",
+   "n_low": 2,
+   "meets": true
+  },
+  {
+   "sf": "SF2 beam tube opened",
+   "device": "beam tube",
+   "plr": "d",
+   "plr_note": "as SF1",
+   "input_cat": 3,
+   "dcavg": "low",
+   "mttfd_band": "high",
+   "pl_input": "d",
+   "pl_relay": "e",
+   "pl_laser": "d",
+   "pl": "d",
+   "pl_low": "d",
+   "n_low": 2,
+   "meets": true
+  },
+  {
+   "sf": "SF3 E-stop pressed",
+   "device": "E-stop",
+   "plr": "d",
+   "plr_note": "estimate: as SF1 (ISO 13850 leaves it to the risk assessment)",
+   "input_cat": 3,
+   "dcavg": "low",
+   "mttfd_band": "high",
+   "pl_input": "d",
+   "pl_relay": "e",
+   "pl_laser": "d",
+   "pl": "d",
+   "pl_low": "d",
+   "n_low": 2,
+   "meets": true
+  },
+  {
+   "sf": "SF4 key turned off",
+   "device": "key",
+   "plr": "c",
+   "plr_note": "estimate: key control (21 CFR 1040.10(f)(4)); the lid and tube functions guard access, so S2 F1 P1",
+   "input_cat": 3,
+   "dcavg": "low",
+   "mttfd_band": "high",
+   "pl_input": "d",
+   "pl_relay": "e",
+   "pl_laser": "d",
+   "pl": "d",
+   "pl_low": "d",
+   "n_low": 2,
+   "meets": true
+  },
+  {
+   "sf": "SF5 bimetal opens (stray beam heats the tube or the window ring)",
+   "device": "bimetals",
+   "plr": "not assigned",
+   "plr_note": "a backstop behind the enclosure, the beam catch and ftctl's 60-65 C thermocouple trips; the LSO decides whether it is a safety function",
+   "input_cat": "B (two channels, but DC none)",
+   "dcavg": "none",
+   "mttfd_band": "high (estimate)",
+   "pl_input": "b",
+   "pl_relay": "e",
+   "pl_laser": "d",
+   "pl": "b",
+   "pl_low": "b",
+   "n_low": 1,
+   "meets": null
+  }
+ ],
+ "ccf": {
+  "items": [
+   {
+    "item": "1 Separation of the channels' signal paths",
+    "points": 15,
+    "claimed": false,
+    "why": "not claimed as drawn: both channels share the devices' cables. Claimable if each channel runs in its own cable, or the cores are sheathed apart, from each device to the G9SE"
+   },
+   {
+    "item": "2 Diversity (different technologies in the two channels)",
+    "points": 20,
+    "claimed": false,
+    "why": "no: the two channels are alike"
+   },
+   {
+    "item": "3.1 Protection against overvoltage, overcurrent, overtemperature",
+    "points": 15,
+    "claimed": true,
+    "why": "the 24 V control supply is fused (Q3) and PELV; contacts run far below rating (24 V, 5 mA)"
+   },
+   {
+    "item": "3.2 Well-tried components",
+    "points": 5,
+    "claimed": true,
+    "why": "direct-opening switches (IEC 60947-5-1 Annex K), a certified safety relay"
+   },
+   {
+    "item": "4 FMEA or similar to avoid common-cause failures in design",
+    "points": 5,
+    "claimed": true,
+    "why": "control/README.md \u00a72.2: the contact-level check of every single fault, and this note"
+   },
+   {
+    "item": "5 Designers trained in common-cause failures",
+    "points": 5,
+    "claimed": true,
+    "why": "claimable only if whoever signs the chain off has had that training (ask EHS who validates it)"
+   },
+   {
+    "item": "6.1 Contamination and EMC per the relevant standards",
+    "points": 25,
+    "claimed": true,
+    "why": "passive switches, the G9SE tested to its EMC standards, wiring in metal cabinets and conduit"
+   },
+   {
+    "item": "6.2 Other environment: temperature, shock, vibration, humidity",
+    "points": 10,
+    "claimed": true,
+    "why": "IP67 switches indoors, within their ratings"
+   }
+  ],
+  "total": 65,
+  "with_separation": 80,
+  "needed": 65
+ },
+ "response_ms": {
+  "relay": 15,
+  "laser": 500,
+  "laser_one_channel_failed": 1000,
+  "basis": "source: control/README.md \u00a72.1 (Omron, IPG guide)"
+ }
+}
