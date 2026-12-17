@@ -1,0 +1,149 @@
+slug: equinor-norne-fpso-thruster-installation-flange
+part: Equinor Norne FPSO thruster installation flange, about 3 m and 3 t (printed in Larvik, steel and Inconel)
+catalog_id: equinor-norne-fpso-thruster-installation-flange
+generated_utc: '2026-12-17T22:25:55Z'
+fidelity:
+  grade: D
+  reason: the diameter (about 3 m) and mass (about 3 t) are stated (S1); the section, bolt pattern and neck are
+    plausible, with the flange thickness solved from the mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: large-scale arc DED (process not stated; S3 mentions a converted concrete printer), machined
+material: HSLA steel
+sources:
+  S1:
+    title: 3D printing and metal additive manufacturing (AM)
+    org: Equinor
+    date: n.d. (read 2026-12)
+    url: https://www.equinor.com/energy/3d-printing
+    license: copyrighted, cited only
+    used_for: flange used when installing a thruster on the Norne ship; about 3 m diameter and 3 t; printed in Larvik;
+      steel and Inconel; lead time 40 -> 10 weeks; Equinor, Welmax, DNV and Kongsberg Maritime
+  S2:
+    title: 3D-printing (Norwegian version)
+    org: Equinor
+    date: n.d. (read 2026-12)
+    url: https://www.equinor.com/no/energi/3d-printing
+    license: copyrighted, cited only
+    used_for: 'same figures in Norwegian: a flange used when installing a side thruster (''sidepropell'')'
+  S3:
+    title: Printet tre tonn stor reservedel ferdig på ti uker
+    org: Teknisk Ukeblad (tu.no)
+    date: '2023-02-22'
+    url: https://www.tu.no/artikler/printet-tre-tonn-stor-reservedel-ferdig-pa-ti-uker/526709
+    license: copyrighted, cited only
+    used_for: 'teaser: a converted concrete printer saved Equinor 30 weeks on a new mounting flange (''monteringsflens'')
+      for a thruster on Norne; photo (credit Kongsberg Maritime) not retrievable from the runner'
+dimensions:
+  od:
+    value: 3000.0
+    unit: mm
+    source: 'S1 (stated: approximately three meters in diameter)'
+    uncertainty: +-150 mm
+  mass:
+    value: 3000.0
+    unit: kg
+    source: 'S1 (stated: weighing three tonnes)'
+    uncertainty: +-10 %
+    note: the flange thickness is solved so the steel solid weighs this
+  id:
+    value: 2500.0
+    unit: mm
+    source: 'est.: thruster tunnel/can opening inside the bolt ring'
+    uncertainty: +-200 mm
+  bc:
+    value: 2780.0
+    unit: mm
+    source: 'est.: bolt circle midway in the flange land'
+    uncertainty: +-100 mm
+  n_bolts:
+    value: 48
+    unit: bolts
+    source: 'est.: about 180 mm bolt pitch for a heavy foundation flange'
+    uncertainty: +-16
+  hole_d:
+    value: 42.0
+    unit: mm
+    source: 'est.: M39 clearance holes'
+    uncertainty: +-8 mm
+  neck_od:
+    value: 2600.0
+    unit: mm
+    source: 'est.: spigot/neck that locates in the hull or thruster seat'
+    uncertainty: +-150 mm
+  neck_wall:
+    value: 50.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  neck_len:
+    value: 300.0
+    unit: mm
+    source: est.
+    uncertainty: +-150 mm
+  t:
+    value: 125.2
+    unit: mm
+    source: 'S1 mass: flange thickness solved so the solid weighs 3 t with the estimated neck'
+    uncertainty: +-30 %
+    note: filled in at build time
+plausible_features:
+- flat ring flange with a short cylindrical neck (spigot)
+- 48 M39 bolt holes on a 2,780 mm circle
+- 'Inconel drawn nowhere: it is probably a corrosion-resistant overlay on the sealing faces (not stated)'
+pins_down:
+- about 3 m in diameter and 3 t, steel and Inconel, printed in Larvik in 10 weeks instead of a 40-week conventional
+  lead time (S1, S2)
+- mounting flange for a side thruster on the Norne FPSO, changed together with the thruster (S1, S3)
+still_guessed:
+- cross-section, inner diameter and neck
+- bolt count and size
+- where the Inconel is
+model:
+  bbox_mm:
+  - 2998.135
+  - 2999.068
+  - 425.2
+  volume_mm3: 382252552.2
+  valid_solid: true
+  mass_g_in_original_material: 3000682.5
+  mass_g_in_AlSi10Mg: 1020614.3
+  stl_triangles: 13044
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0157
+      up_axis: z
+      turn_deg: 50.0
+      footprint_mm:
+      - 2999.07
+      - 2998.14
+      height_mm: 425.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0119
+      up_axis: z
+      footprint_dia_mm: 3000.0
+      height_mm: 425.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0069
+      up_axis: z
+      footprint_dia_mm: 3000.0
+      height_mm: 425.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0157
+  fine_features:
+  - 'smallest channel/hole 0.659 mm at 0.0157 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: equinor-norne-fpso-thruster-installation-flange.step
+  stl: equinor-norne-fpso-thruster-installation-flange.stl
+  render: render.png
+notes: S3's teaser says a converted concrete printer was used (body text paywalled); Welmax as the printing partner
+  is inferred from S1's list of collaborators.
+section_suggestion: a full-size 11 mm slice across the flange land with two bolt holes (about 108 x 47 mm) fits
+  T3; the whole ring only at 0.015x

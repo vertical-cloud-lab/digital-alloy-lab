@@ -64,7 +64,7 @@ entry = cq.Vector(-Rb + 10.0, 0, ze)
 leg = cq.Solid.makeCylinder(ro, (entry - bend).Length, bend, (entry - bend).normalized())
 in_stub = cq.Workplane("YZ").workplane(offset=xi + sl).center(0, zi).circle(ro).extrude(8.0)
 in_sp = cq.Workplane("YZ").workplane(offset=xi).center(0, zi).circle(rs).extrude(sl)
-knee = cq.Workplane("XY").add(cq.Solid.makeSphere(ro, bend))
+knee = cq.Workplane("XY").sphere(ro).translate((bend.x, bend.y, bend.z))
 body = (body.union(out_stub).union(out_sp).union(in_stub).union(in_sp).union(cq.Workplane("XY").add(leg)).union(knee))
 # inside: bonnet bore, outlet chamber, seat partition with orifice, inlet chamber, bottom-cover recess
 zp, tp = v("partition_z"), v("partition_t")
@@ -80,7 +80,7 @@ cuts.append(cq.Workplane("YZ").workplane(offset=0).center(0, zo).circle(rb).extr
 cuts.append(cq.Workplane("YZ").workplane(offset=xi - 1).center(0, zi).circle(rb).extrude(sl + 9.0))
 deep = entry + (entry - bend).normalized() * 12.0
 cuts.append(cq.Workplane("XY").add(cq.Solid.makeCylinder(rb, (deep - bend).Length, bend, (deep - bend).normalized())))
-cuts.append(cq.Workplane("XY").add(cq.Solid.makeSphere(rb, bend)))
+cuts.append(cq.Workplane("XY").sphere(rb).translate((bend.x, bend.y, bend.z)))
 for c in cuts:
     body = body.cut(c)
 # cap-screw holes: six in the bottom flange, four in the top block for the bonnet

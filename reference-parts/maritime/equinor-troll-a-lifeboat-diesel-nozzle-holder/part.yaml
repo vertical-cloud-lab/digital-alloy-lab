@@ -1,0 +1,177 @@
+slug: equinor-troll-a-lifeboat-diesel-nozzle-holder
+part: Diesel nozzle holder (injector body) in IN718 for a Troll A lifeboat engine, delivered by drone (Equinor,
+  2020)
+catalog_id: equinor-troll-a-lifeboat-diesel-nozzle-holder
+generated_utc: '2026-12-17T22:23:13Z'
+fidelity:
+  grade: D
+  reason: no dimension or photo of the part is published (S1, S2); this is a typical flange-mounted nozzle holder
+    of a small marine diesel, every dimension estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated; likely LPBF), then finish-machined (est.)
+material: IN718
+sources:
+  S1:
+    title: Equinor completes world's first logistics operation with a drone to an offshore installation
+    org: Equinor
+    date: '2020-08-28'
+    url: https://equinor.com/news/archive/20200828-drone-transport-troll
+    license: copyrighted, cited only
+    used_for: '''a diesel nozzle holder - a critical component in the lifeboats on Troll A''; no longer manufactured;
+      printed replica in Inconel 718; flown about 80 km by a Schiebel Camcopter S-100'
+  S2:
+    title: Equinor brings critical 3D printed part to offshore location with a drone
+    org: 3Dnatives
+    date: '2020-09-08'
+    url: https://www.3dnatives.com/en/equinor-brings-critical-3d-printed-part-to-offshore-location-with-a-drone-080920204/
+    license: copyrighted, cited only
+    used_for: IN718 replica, metal AM; no part photo
+dimensions:
+  L:
+    value: 100.0
+    unit: mm
+    source: 'est.: overall length of a small marine diesel''s nozzle holder body (cap nut and nozzle nut not drawn)'
+    uncertainty: +-20 mm
+  d_low:
+    value: 17.0
+    unit: mm
+    source: 'est.: lower body diameter for a 17 mm nozzle-nut size, common on small diesels'
+    uncertainty: +-4 mm
+  L_low:
+    value: 45.0
+    unit: mm
+    source: 'est.: lower body from the nozzle face to the shoulder'
+    uncertainty: +-10 mm
+  d_up:
+    value: 24.0
+    unit: mm
+    source: 'est.: upper body around the spring chamber'
+    uncertainty: +-4 mm
+  fl_len:
+    value: 52.0
+    unit: mm
+    source: 'est.: integral clamping flange, two bolts'
+    uncertainty: +-8 mm
+  fl_w:
+    value: 24.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  fl_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  fl_z:
+    value: 58.0
+    unit: mm
+    source: 'est.: flange height above the nozzle face'
+    uncertainty: +-10 mm
+  bolt_c:
+    value: 38.0
+    unit: mm
+    source: 'est.: flange bolt centers'
+    uncertainty: +-5 mm
+  bolt_d:
+    value: 8.5
+    unit: mm
+    source: 'est.: clearance for M8'
+    uncertainty: +-1 mm
+  spring_d:
+    value: 11.0
+    unit: mm
+    source: 'est.: spring chamber bore'
+    uncertainty: +-2 mm
+  spring_depth:
+    value: 58.0
+    unit: mm
+    source: 'est.: spring chamber depth from the top'
+    uncertainty: +-10 mm
+  spindle_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: pressure spindle bore through the lower body'
+    uncertainty: +-1 mm
+  feed_d:
+    value: 2.0
+    unit: mm
+    source: 'est.: drilled high-pressure feed passage'
+    uncertainty: +-0.5 mm
+  feed_off:
+    value: 5.5
+    unit: mm
+    source: 'est.: feed passage offset from the axis'
+    uncertainty: +-1 mm
+  inlet_d:
+    value: 16.0
+    unit: mm
+    source: 'est.: inlet boss for an M12 x 1.5 high-pressure pipe union'
+    uncertainty: +-3 mm
+  inlet_bore:
+    value: 10.4
+    unit: mm
+    source: 'standard: M12 x 1.5 tap drill (thread not drawn)'
+    uncertainty: +-0.3 mm
+  leak_d:
+    value: 3.0
+    unit: mm
+    source: 'est.: leak-off port'
+    uncertainty: +-1 mm
+plausible_features:
+- flange-mounted holder with an integral two-bolt flange (many small diesels use a separate clamp or a screw-in
+  holder)
+- M12 x 1.5 inlet boss at 60 deg, drilled feed passage, spring chamber and spindle bore, leak-off port
+- cap nut, adjusting screw, spring, spindle, nozzle and nozzle nut (separate parts) not drawn
+pins_down:
+- a diesel nozzle holder from the lifeboat engines on Troll A, obsolete and hard to obtain, printed as a replica
+  in IN718 and flown about 80 km by drone in August 2020 (S1)
+still_guessed:
+- every dimension and the mounting style
+- which engine (the lifeboat engine maker is not named)
+model:
+  bbox_mm:
+  - 52.0
+  - 24.0
+  - 101.928
+  volume_mm3: 34743.5
+  valid_solid: true
+  mass_g_in_original_material: 284.5
+  mass_g_in_AlSi10Mg: 92.8
+  stl_triangles: 4602
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4583
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 52.0
+      - 101.93
+      height_mm: 24.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3422
+      up_axis: y
+      footprint_dia_mm: 104.61
+      height_mm: 24.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2027
+      up_axis: x
+      footprint_dia_mm: 102.64
+      height_mm: 52.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4583
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.458x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: equinor-troll-a-lifeboat-diesel-nozzle-holder.step
+  stl: equinor-troll-a-lifeboat-diesel-nozzle-holder.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice across the lower body (17 mm across, with the 5 mm spindle bore and
+  the 2 mm feed passage) fits D40; the flange (52 x 24 x 10 mm) fits T3 whole

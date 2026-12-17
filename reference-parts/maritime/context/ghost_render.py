@@ -1,5 +1,5 @@
 """Render a context scene: printed parts solid, the surrounding system ghosted (semi-transparent), orthographic,
-with a legend and a scale bar. Used by context/build_context.py (issue 574)."""
+with a legend and a scale bar. Used by context/build.py (issue 574)."""
 from __future__ import annotations
 
 import math
