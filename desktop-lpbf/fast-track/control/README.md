@@ -7,7 +7,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 
 | File | What it is |
 |---|---|
-| [`io-list.csv`](io-list.csv) | 76 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
+| [`io-list.csv`](io-list.csv) | 86 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
 | [`power-budget.csv`](power-budget.csv) | every load with its supply, typical and maximum power, and the circuit totals |
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
@@ -90,7 +90,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 |---|---|
 | `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
 | `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
-| `states.py` | the 18 states and the only transitions allowed between them |
+| `states.py` | the 19 states (HELD added for issue 490, §14.1) and the only transitions allowed between them |
 | `faults.py` | the 22 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
@@ -195,7 +195,7 @@ bought.
   the layer marker and the laser's power monitor. The marker's rising edge ties each recording to a layer, and the
   LASERON edges tie it to each vector of the card's own trace.
 - **Slow signals** are read from the Pi at 20 Hz and stamped on the PC when they arrive.
-- The supervisor's acquisition code for the PicoScope is not written; the wiring and the sync scheme are.
+- The supervisor's acquisition code for the PicoScope is written (`hw/picoscope.py`, §14.5) but has not run on a scope.
 
 **Edison's "position-synchronous output" is not what the RTC5 offers.** The RTC5's *output synchronization* (manual
 p. 149) locks the galvo motion to the pulses of a free-running *pulsed* laser on DIGITAL IN1 (50 kHz-6.4 MHz), which a
@@ -444,8 +444,8 @@ available fault current.
 
 | Owner | Rows | What |
 |---|---:|---|
-| SAFETY | 23 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5, the loop's box pressure switch (option) |
-| PI | 24 | 8 relays (9 with the loop), 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128, 4 with the loop), camera, LEDs, the lit door sign, the loop's blower, flow switch and dew-point transmitter (option, §1.6) |
+| SAFETY | 26 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5, the loop's box pressure switch (option), the cooling loop's K6 and K7 and the head's flow switch in K6's string (§14.7) |
+| PI | 31 | 8 relays (9 with the loop), 8 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128, 4 with the loop), camera, LEDs, the lit door sign, the loop's blower, flow switch and dew-point transmitter (option, §1.6); the RS-485 input module and the contacts it reads, the SHT45, the loop SOLO, the UPS (§14) |
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
@@ -458,8 +458,10 @@ available fault current.
   (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18, and with the loop (§1.6) BLOWER 6, the last free pin;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
+  ROOM_O2_OK 21, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
   door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now);
+- I2C1 on GPIO 2 and 3 for the room's SHT45 (issue 490). WATER_OK (K6's third NO) and LID_CLOSED moved off those pins
+  to the RS-485 input module at address 3, with the other contact monitors (§14.8);
 - with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4;
   and the dew-point transmitter's 4-20 mA on ch 5.
 
@@ -642,8 +644,8 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
 
 - Nothing ran against real hardware or the SCANLAB DLLs. The backends are tested against stand-ins: a fake DLL, a fake
   serial port, a fake Zaber axis, gpiozero's mock pins and fake HAT readers.
-- The PicoScope acquisition code, an operator UI (prompts are console messages), and the camera capture code on the
-  Pi (`picamera2`) are not written.
+- An operator UI is not written (prompts are console messages). The PicoScope acquisition and the camera capture on
+  the Pi (`picamera2`) are written and tested against stand-ins (§14), not on hardware.
 - No Performance Level calculation (no B10d or MTTFd values collected), no electrician's review, no LSO or EHS review,
   no inrush, earth-leakage or fault-current calculation.
 - The thermal and gas models are lumped. Their parameters are in `config.py` with sources, and most are estimates; the
@@ -819,3 +821,285 @@ there).
 - which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);
 - the `RNC` floor (the mock gives 12 %). The driver reads it on `open()` and refuses setpoints below it, so copy it
   into the preset's `min_setpoint_pct` (`tests/test_ylr_ac.py` shows how).
+
+## 14. Hold and resume, stroke load, spread check, recorder, dew point, cooling relays, contact inputs (issue 490, 2026-12-17)
+
+Chapters 5, 7 and 8 of the every-step video ([YouTube](https://youtu.be/fHOmK-BAYaE);
+[`../video/every-step/GAPS.md`](../video/every-step/GAPS.md), rows 5.0051, 5.0056, 7.0026, 7.0044, 7.0054, 8.0011-8.0084)
+list what `ftctl` didn't do yet. This section is what issue 490 added. Everything runs in simulation or against stand-ins:
+a fake ps4000a driver, a fake `upsd`, gpiozero's mock pins and fake Modbus and I2C devices. Nothing has run on the
+machine. On this branch the suite has 252 tests, 79 of them new (`tests/test_hold.py`, `test_features_490.py`,
+`test_units_490.py`, `test_monthly.py`, `test_ups_resume.py`). Six fault codes are added at the end of `faults.py`:
+DEW_POINT, STROKE_LOAD, SPREAD_CHECK, POWER_LOST, HOLD_TIMEOUT and OPERATOR_HOLD.
+
+| Module | What it does |
+|---|---|
+| `supervisor.py` (changed) | hold and resume; the stroke, spread, dew-point, contact and UPS checks; the state file and the run lock |
+| [`stroke.py`](ftctl/stroke.py) | each stroke's load from the stage's following error (§14.3) |
+| [`spread.py`](ftctl/spread.py) | bumps and bare patches in the layer camera's frame of each fresh spread, numpy only (§14.4) |
+| [`contacts.py`](ftctl/contacts.py) | which contact is open, from the monitor inputs; what stopped the cooling (§14.7, §14.8) |
+| [`runlock.py`](ftctl/runlock.py) | an OS lock held for the life of a run, so `resume` can tell a live supervisor from a dead one (§14.1) |
+| [`hw/sht45.py`](ftctl/hw/sht45.py) | the room's SHT45 on the Pi's I2C1: temperature, humidity and dew point (§14.6) |
+| [`hw/picoscope.py`](ftctl/hw/picoscope.py) | the PicoScope 4824A, streamed for each layer into `<name>-scope.h5` (§14.5) |
+| [`hw/nut.py`](ftctl/hw/nut.py) | the UPS over NUT, from its USB port on the Pi (§14.2) |
+| `hw/pinode.py`, `hw/zaber.py`, `hw/sim.py` (changed) | the RS-485 input module, the SHT45, the loop SOLO, the camera capture and the UPS on the Pi; the stages' following error; all of it simulated |
+| `commission.py` (new section at the end) | the monthly checks (§14.9) |
+
+```bash
+python -m ftctl simulate --layers 8 --hold --resume-after 300 --fault lid_open@layer3     # held 300 s, resumed
+python -m ftctl simulate --layers 8 --hold --ups --resume-after 300 --fault power_cut@layer3
+python -m ftctl simulate --layers 8 --fault piston_jam@layer3      # STROKE_LOAD (also piston_drag, blade_hit)
+python -m ftctl simulate --layers 8 --fault spread_bump@layer3     # SPREAD_CHECK (also spread_bare)
+python -m ftctl simulate --layers 4 --fault humid@0                # DEW_POINT: arming refused
+python -m ftctl simulate --layers 8 --fault tube_off@layer3        # INTERLOCK_OPEN, naming the beam tube
+python -m ftctl simulate --layers 4 --recorder                     # a stand-in recorder: <name>-scope.h5
+python -m ftctl resume --out <log dir> --name <build>              # §14.1
+```
+
+### 14.1 Hold and resume
+
+Until now every fault went SAFE_STOP → STOPPED: beam off, heaters off, the build over. With `Config.hold.enabled`, a
+fault in `Hold.codes` during the layer loop holds the build instead. Holds are **off by default** until the first
+builds, and until the LSO and EHS have reviewed them. Until then, every fault ends the build as before.
+
+- **Holdable:** INTERLOCK_OPEN, COOLING_FAULT, DEW_POINT, LASER_FAULT, SCANNER_FAULT, RTC_ERROR, O2_HIGH, O2_TIMEOUT,
+  IO_LINK_LOST, INTERNAL_ERROR, POWER_LOST, STROKE_LOAD, SPREAD_CHECK, OPERATOR_HOLD and GAS_FLOW_LOST. Every other
+  code still ends the build: room O₂, overtemperature, stray beam, back reflection, a stage fault (a stalled stage
+  should be looked at before it moves again), and the recipe checks.
+- **The hold:**
+  - the list stops, EMOFF;
+  - the stages and the vibrator stop;
+  - the argon drops to the idle flow (with the loop fitted, the loop goes to rest);
+  - the heaters stay on while the box is under 1 % O₂ (the rule for starting them);
+  - the partial layer is logged with `held = 1`;
+  - the state goes to HELD and `<name>-state.json` says `held`, with the layer to redo;
+  - the operator is prompted.
+
+  HELD is not the existing HOLD state. HOLD is the preflight wait inside a layer (O₂ or box air too high). HELD is
+  the build stopped and waiting for a person.
+- **A person** clears the cause, looks at the last frame, and runs `python -m ftctl resume --name <build>`, which
+  writes `resume` to `<name>-request`. A stop in the hold ends the build.
+- **The resume:** purge back under the start O₂, heat, re-home both stages hot, and move the piston to that layer's
+  height (never above it, because a part is on the plate). Then SAFETY RESET, LASER START and, if K7 dropped, the
+  pump's START, all by hand. Then the interrupted layer is redone from its spread. Any part of it already scanned is
+  scanned again. The new row has `redo = 1`, and the summary lists each hold's code, layer, length and resume time.
+- **Limits:**
+  - 10 h in one hold (HOLD_TIMEOUT): AlSi10Mg paused 1-10 h kept its tensile properties, 16 h did not (Moser et al.
+    2024, in [`../../reliability/maintenance-plan.md`](../../reliability/maintenance-plan.md));
+  - a third hold on the same layer;
+  - the Pi silent for 5 min in a hold (estimate);
+  - any fault during the hold itself.
+
+  Each of these ends the build. Keep held builds out of fatigue tests unless the mark at that layer is machined away
+  (the maintenance plan's rule).
+- **In simulation** (model): a lid opened on layer 3 and held for 300 s was resumed in 12 s, because the box was still
+  inert and hot, and all 8 layers were finished. After a 300 s power cut on the UPS, the resume took 275 s, because
+  the heaters had been off.
+- **A supervisor that died** (a crash, or a power cut that took the PC down):
+  - The state file is rewritten at the start (`starting`), after every layer (`running`), in a hold (`held`), and at
+    a safe stop mid-build (`ended`) or the end (`done`).
+  - Each run also holds an OS lock on `<name>.lock` (`fcntl.flock` on Linux, `msvcrt.locking` on the Windows PC), and
+    the kernel drops the lock when the process dies.
+  - `resume` therefore sends the request file only to a supervisor that is still running. A `running`, `held` or
+    `starting` file with nobody holding the lock is taken up like an `ended` one: a new run, `<name>-r1`, starting at
+    the layer that was in progress (`Supervisor.run(layers, resume_layer=k)`).
+  - A second run of a build that is still running is refused before anything moves.
+  - Keep the log directory on the PC's own disk: a lock on a network share may not hold.
+
+### 14.2 What hold and resume needs from a UPS
+
+Chapter 8 (8.0084) asks for a UPS on the controls. Hold and resume needs five things from it.
+
+1. **The right loads on it.** The UPS should carry:
+   - the PC and its monitor;
+   - the Pi;
+   - the 24 V control supply: the G9SE, the K1-K7 coils, the valves, both box O₂ instruments, the room O₂ monitor, the
+     SOLOs and the CN708;
+   - the stages' 48 V supply.
+
+   Leave off the laser (circuit A), the heater supply, the scan head's ±15 V, the chiller, the loop's pump and the
+   lit door sign. From the power budget's rows, that is about 300 W typical and 640 W at most (estimate: the rows'
+   own estimates).
+   **The argon valves and the room O₂ monitor must be on the same backed-up supply.** In a cut the argon keeps
+   flowing from the cylinder through the 24 V valves, and K4, held by the room monitor's relay, is what closes it if
+   the room's O₂ falls. A building-wide cut may stop the room's ventilation too.
+2. **A runtime long enough to end cleanly.** The Eaton 5PX1500RTG2 drawn for PR 266's machine
+   ([`../../electrical-bom.csv`](../../electrical-bom.csv) E9-12; about $1,000 at CDW on 2026-11-22) is rated for
+   5 min at full load (1,440 W) and 15 min at half load (Eaton's and Tripp Lite's listings, read 2026-12-17; Eaton
+   says ±15 %). A power law through those two points gives about 18 min at 640 W and about 60 min at 300 W (model;
+   the light-load end is the least certain). `Ups.shutdown_after_s` is 600 s (estimate). After that long on battery,
+   or at once when the UPS reports low battery, the hold ends the build with the state file `ended`, and the PC can
+   shut down cleanly.
+3. **A signal that the mains are off.** By default this comes from the UPS's USB port into the Pi, read by NUT, for
+   nothing:
+   - `apt install nut`, then `usbhid-ups` and `upsd` ([`recovery.md`](recovery.md) §5);
+   - start the Pi node with `--ups-nut eaton@127.0.0.1`;
+   - it gives ON_BATTERY, LOW_BATTERY and UPS_OK.
+
+   NUT's `usbhid-ups` covers Eaton's USB models and has a device report for the 5PX. Check the G2 with `upsc eaton`
+   when it arrives. The alternative is Eaton's Industrial Relay Card-MS in the UPS's slot, with its K2 contact into
+   the input module's input 8. It costs about $760-1,200 (US retailers, search 2026-12-17) and gives no low-battery
+   input (`Config.ups.signal = "relay"`). A UPS that stops answering is a warning (UPS_LINK), not a hold.
+4. **What the supervisor does on battery.**
+   - POWER_LOST holds the build (with holds off, it ends it). The laser and the heater supply are already dark, and
+     the plate cools.
+   - When the mains come back (MAINS_BACK), the hold turns the heaters on again while O₂ < 1 %, and waits for a
+     person.
+   - `--ups` in `simulate` models it, with `power_cut@...` as the fault.
+5. **Nothing restarts on its own.** That stays as it is: the G9SE needs SAFETY RESET, the laser LASER START, and the
+   loop's pump START (K7 is sealed in). The resume asks for each.
+
+**Without a UPS**, the PC dies with the build:
+- the argon valves close (they are normally closed), so the box sits sealed while air leaks in at its leak rate;
+- the plate cools;
+- the state file still says `running`, so `resume` takes the build up from the layer that was in progress.
+
+How long the cut lasted is up to a person to judge, from the state file's UTC time: the 10 h limit isn't counted with
+no process running. The 5PX is line-interactive. It switches to battery in a few ms, which the PC's and the 24 V
+supply's hold-up times should cover (estimate: check both data sheets).
+
+### 14.3 Stroke load, per stroke and per layer (causes P1, R2)
+
+Firmware 7 Zaber controllers can't read their motor current ("No firmware 7.xx controllers support reading the current
+draw", Zaber's ASCII protocol manual). Both stages have encoders, though, and `encoder.pos.error` (pos − encoder.pos)
+is the stepper's load angle. Under a load F the rotor lags by asin(F / F_pullout) of a quarter electrical cycle,
+which is one full step at pull-out, so load = sin(error / full step × 90°) (`stroke.py`).
+
+- **Full steps:**
+  - the piston's X-VSR20A-E01: 6.096 µm, with 0.61 µm encoder counts;
+  - the recoater's X-LSM150B-E03: 12.192 µm, with 3.048 µm counts.
+
+  Both are Zaber's default 64 microsteps (`hw/zaber.py`).
+- **The checks:**
+  - a warning at 50 % of pull-out, and STROKE_LOAD at 85 % (estimates);
+  - the recoater stops at 50 %, because a blade at half the stage's force has hit something (a curled edge, a part
+    standing proud);
+  - a warning when the piston's median over its last 5 strokes is 0.2 over its first 5 (fines in the 0.1 mm gap:
+    vacuum it);
+  - the start-up's up-stroke to the build start runs at 50 % current and must not stall, which means a drag under
+    about 50 of the stage's 100 N.
+- **The log:** each layer's row has `piston_err_um`, `piston_load`, `spread_err_um`, `spread_load`, `return_err_um` and
+  `return_load`, and the summary has each axis's median, maximum and baseline.
+- **In simulation** (model): a 70 N drag on the piston gives 4 warnings at 71 % over 8 layers, a 95 N jam stops it
+  at 95 %, and a 12 N blade hit stops the recoater at 71 %.
+- **To check on the machine:** one recoater count reads 38 %, two read 71 % and three read 92 %. The recoater's stop
+  is therefore two counts. Set `warn_load` and `stop_load` from the first 100 empty strokes at the build speed, and if
+  those read two counts, lean on the stall flag (FS) instead.
+
+### 14.4 The camera frame of each spread (cause R2, short feeds)
+
+- **The capture:** the HQ camera on the Pi (Picamera2, RGB). The frame is binned 6× on the Pi, sent to the PC
+  compressed (op `capture`), and saved as `frames/<layer>-<tag>.npy`.
+- **The check** (`spread.check`):
+  1. take the bed (the scan field's outline less 1 mm) and flatten the lighting with a robust quadratic fit;
+  2. **bare patches:** local texture under 0.45 × the powder's, which is smooth metal showing;
+  3. **bumps:** the 3 × 3-smoothed frame off its median by 6 robust sigmas, away from the bare patches.
+
+  The pass marks are 0.3 mm² of bumps and 1.5 mm² bare (estimates: set them from the first builds' frames, with
+  `px_mm` and `center_px` from a frame of the bare plate).
+- **Bumps** raise SPREAD_CHECK at once: no re-spread, because the blade would hit them. **Bare** gets one re-spread,
+  then SPREAD_CHECK. The row has `spread_bump_mm2`, `spread_bare_mm2` and `respreads`.
+- **On synthetic frames** of the Ø40, Ø25 and T3 beds (model): clean frames read 0 and 0, a bump reads about
+  2.1 mm², a bare patch about 3.9 mm², and a frame takes 17-100 ms on the runner. No real frame has been checked.
+
+### 14.5 PicoScope acquisition
+
+- **The driver:** `hw/picoscope.py` drives the 4824A through picosdk's `ps4000a`: OpenUnit, SetChannel, SetDataBuffer,
+  RunStreaming, then GetStreamingLatestValues in a thread, then Stop.
+- **What it records:** each layer's list from 50 ms before it to 50 ms after, at 1 MS/s on six channels. A is the
+  photodiode, B the AE sensor, C LASERON, D the layer marker, E the laser's power monitor and F BUSY. That is inside
+  the 4824A's 20 MS/s of shared streaming (io-list P-09).
+- **The file:** `<name>-scope.h5`, with one group a layer (`layer_00005`, plus `_redo1` for a redone layer). Each group
+  holds 16-bit counts with LZF and the attributes `t0` (the supervisor's clock), `dt` and `volts_per_count`.
+- **Size:** about 40 MB a layer before compression for a 3.2 s list, so about 20 GB for 500 layers (model). Give the
+  PC a data disk.
+- **Tested** against a fake `ps4000a` that checks the calls, their order and the units. `--recorder` in `simulate`
+  writes a 1 kHz stand-in.
+
+### 14.6 Dew point at arming (SHT45)
+
+- **The sensor:** an SHT45 (Adafruit 5665, `parts-loop.csv` W29) on the Pi's I2C1 (GPIO 2 and 3, address 0x44), read
+  with smbus2. It takes a high-repeatability measurement (0xFD), checks the CRC-8, and reads NaN after two failed
+  reads, so a lost sensor never reads as dry. The dew point is the Magnus formula with Sonntag's constants
+  (17.62, 243.12 °C).
+- **The supply** is the loop SOLO's PV (Modbus address 4). Without it, the check takes the low trip, 20.5 °C: the
+  coldest the supply can be while K6 holds.
+- **The checks:** arming is refused (DEW_POINT) when the dew point is within 2 K of the loop's supply
+  ([`../cooling/README.md`](../cooling/README.md) §2.4) or the sensor reads nothing. While armed, it's a warning
+  inside the margin and DEW_POINT once the dew point reaches the supply.
+- **In simulation:** at 22 °C and 95 % RH (dew point 21.2 °C) with the supply at 20.6 °C, arming is refused, with the
+  numbers in the message.
+
+### 14.7 The cooling loop's relays: K6 and K7
+
+`io-list.csv` already uses K5 for the door sign's relay (S-16), so the cooling string's relay is **K6** here (W-01).
+It is the force-guided Omron G7SA-3A1B (3 NO + 1 NC) that [`../cooling/README.md`](../cooling/README.md) §2.5 calls K5.
+
+- **K6's coil** is held through flow switch 1 (laser branch), flow switch 2 (head), the tank's low-level switch, the
+  loop SOLO's two alarms and the leak detector's first contact.
+- **NO1 and NO2** sit in the G9SE's two channels, so a cooling trip opens the laser's loops in hardware.
+- **NO3 is WATER_OK and the NC is K6_RELEASED.** The two disagree only with a welded contact, a broken wire or no relay
+  in the socket, which is COOLING_FAULT and refuses arming.
+  This differs from §2.5's "K5's NC contact goes to the Pi's WATER_OK input", which reads high when the loop has
+  *failed*. Here WATER_OK reads high when the loop is good, as it always has in `ftctl`.
+- **K7**, the pump's contactor (W-02), is sealed in by START and dropped by STOP, by the leak detector's second contact
+  or by a power cut. Its aux contact is PUMP_ON. Arming with the pump off asks for START.
+- **COOLING_FAULT names the cause**, checked in this order:
+  1. the input module not answering;
+  2. K6 disagreeing with itself;
+  3. the pump off;
+  4. the supply outside 20.5-25.5 °C (the SOLO's alarms);
+  5. otherwise, a flow switch, the tank's level or the leak detector.
+
+### 14.8 An input per safety contact
+
+The chain is one series string, so SAFETY_OK going low said only that *some* contact opened. Now each device's own
+spare contact goes to an 8-input RS-485 module on the SOLOs' bus (Waveshare Modbus RTU IO 8CH, address 3; io-list
+P-10). It reads:
+- the E-stop's fourth block (NC);
+- the lid switch's NO (moved from GPIO 3);
+- the beam-tube switch's NO (it becomes a D4NS-2CF, the lid's part);
+- the key's fourth block;
+- K6 (WATER_OK and K6_RELEASED) and K7 (PUMP_ON);
+- the UPS's relay card, if it is fitted.
+
+The rows are S-18 to S-21, W-01, W-02 and U-01.
+
+- **Never a tap on the chain.** A tap wire shorted to 24 V would bridge every contact upstream of it.
+- **The temperature switches:** the four 75 °C switches have no spare contact, so their parts' thermocouples name
+  them once they read within 10 K of 75 °C.
+- **INTERLOCK_OPEN names the open device**, for example "safety relay open: the beam tube is off". When the chain is
+  open but every monitor reads closed and both parts are cool, the message lists what is left: a temperature switch
+  that failed open, a channel mismatch latched in the G9SE (open the lid, close it, SAFETY RESET), or the wiring.
+- **GPIO 2 and 3** carry I2C1 for the SHT45 now, so WATER_OK and LID_CLOSED moved to the module, and the opto board
+  (P-04) has 8 channels in use.
+- **A module that doesn't answer** reads DI_OK False with every input open, which is never a good reading. That gives
+  the DI_LINK warning, and COOLING_FAULT if armed.
+- **Setup:** the module ships as address 1, which is the plate SOLO's. Set it to 3 alone on the bus first
+  ([`recovery.md`](recovery.md) §6).
+
+### 14.9 The monthly checks (`commission.monthly_checks`)
+
+The maintenance plan's monthly list (cause X3), scripted. Each check is a function that takes the instrument as a
+callback, and `monthly_checks` writes `monthly-<date>.json` with a ready `downtime-log.csv` row:
+
+| Check | How | Pass (estimate unless noted) |
+|---|---|---|
+| Laser power | 100, 200 and 350 W into the calorimetric dump (parts.csv L9), 30 s each | within 10 % of the set point and 5 % of last month's reading |
+| Focus ladder and scanner grid | the first-light ladder (§8); the grid is read off the witness plate | by eye, as in §8 |
+| Room O₂ monitor | bump test with its kit (parts.csv S23): its relay and its 4-20 mA both go low | within 120 s |
+| Interlocks | each device alone (E-stop, key, lid, beam tube, water), laser disarmed: the chain opens, the device's own monitor input names it, and RESET closes the chain again | all |
+| Leak | +10 mbar, closed, 10 min, read every 10 s | decay ≤ 5 mbar, and ≤ 1.5 × the first month's |
+| Thermocouples | each against a reference thermometer | IEC 60584-1 class 2 (± the larger of 2.5 °C and 0.75 % of t, a standard) plus 0.5 °C for the reference |
+
+### 14.10 Not done
+
+- **Nothing ran on the machine.** That covers the input module, the SHT45, NUT on the 5PX G2, the PicoScope's
+  driver, the Pi camera and the stages' following error.
+- **Pass marks are estimates:** the spread check's, the stroke loads, and the monthly checks' tolerances. Set them from
+  the first builds.
+- **Not in `parts.csv` yet:** the UPS (it is in PR 266's machine, `bom.csv` D2). The new I/O parts are rows for PR 473's
+  `bom-full/` to take in ([`bom-rows-490.csv`](bom-rows-490.csv)).
+- **No operator UI:** prompts are console messages and log events.
+- **Recovery:** imaging the PC and the Pi's SD card, a read-only root on the Pi and a spare Pi are in
+  [`recovery.md`](recovery.md).
