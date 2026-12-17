@@ -19,12 +19,12 @@ For issue 560's assumptions audit. This brief is all the design information the 
   threshold at which your answer would change the decision named in the question.
 - Use US spelling. The repository is public: write no personal details or secrets, and never print environment
   variables.
-- Finish by 11:30 UTC at the latest (check `date -u`). Your final reply: a summary of your numbers in 250 words or less.
+- Finish by 01:30 UTC on Dec 18 at the latest (check `date -u`). Your final reply: a summary of your numbers in 250 words or less.
 
 ## The design (facts only)
 
-- The build piston is built in-house: an SFU1204 rolled ball screw (12 mm, 4 mm lead, accuracy class not specified)
-  turned by a closed-loop NEMA 17 stepper (200 full steps a turn, an encoder that resolves about 1 µm at the nut, and
+- The build piston is built in-house: an SFU1204 rolled ball screw (12 mm, 4 mm lead; the kit is listed as C7, which is the seller's claim, not checked)
+  turned by a closed-loop NEMA 17 stepper (52 N·cm holding torque, 200 full steps a turn, a 1000-line encoder that resolves about 1 µm at the nut, and
   an alarm on a lost step), coupled directly. The nut carries the platen on a rod; the carriage runs on two MGN12H
   blocks on miniature rails (rail accuracy class not specified, possibly unclassed).
 - The load: the platen, plate and powder of the bed for three bars (112 × 51 mm plate), plus the breakout and drag of
