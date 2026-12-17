@@ -293,6 +293,10 @@ functions
         {{
             mid {{ type cuttingPlane; planeType pointAndNormal; pointAndNormalDict {{ point (0 0 {zc:.6e}); normal (0 0 1); }} interpolate false; }}
             xsec {{ type cuttingPlane; planeType pointAndNormal; pointAndNormalDict {{ point ({cut_x:.6e} 0 0); normal (1 0 0); }} interpolate false; }}
+            // two more cross-sections, 0.2 mm after the start and 0.2 mm before the end (added at run time to the first
+            // matrix, at t ~ 75 us, before the beam reached x = 0.35 mm in any case)
+            xsec1 {{ type cuttingPlane; planeType pointAndNormal; pointAndNormalDict {{ point ({a.x0 + 0.2e-3:.6e} 0 0); normal (1 0 0); }} interpolate false; }}
+            xsec2 {{ type cuttingPlane; planeType pointAndNormal; pointAndNormalDict {{ point ({a.x1 - 0.2e-3:.6e} 0 0); normal (1 0 0); }} interpolate false; }}
         }}
     }}
 }}
