@@ -2,7 +2,9 @@
 # Write and submit the issue 503 purge matrix (run on an ORC login node from anywhere). Job IDs go to $R/jobs_purge.txt.
 #   strict: Courant <= 0.9, 2 PIMPLE outer correctors (the full-fidelity reference; days of wall time; m12 caps a job at
 #           3 days, so a case that needs longer is resubmitted with ONLY=<name> and resumes from its latest write)
-#   co25:   Courant <= 2.5, 3 outer correctors (an answer within hours; checked against the strict runs where they overlap)
+#   co25:   Courant <= 2.5, 3 outer correctors (checked against the strict runs where they overlap)
+#   co5:    Courant <= 5, 3 outer correctors, 128 cores on the L1 mesh: the answer within one session (measured: strict L1
+#           ~39 h and co25 L1 ~20 h of wall time for 10 min of purge on 64 cores)
 # Names: <bed>-<mesh>-<vent><L/min>[-co25]; vent LD = door-top vent (the design since PR 509), LH = high wall vent (R3.3).
 set -u
 source ${DAL503_R:-$HOME/nobackup/autodelete/dal_hpc/runs/503-49981034681}/repo/desktop-lpbf/analysis/hifi/orc/common.sh
@@ -18,7 +20,10 @@ t3-L2-LD20                t3   L2  vent_door  20  0.9   2      128 250G  3-00:00
 d40-L1-LD20-co25          d40  L1  vent_door  20  2.5   3      64  128G  3-00:00:00
 d40-L2-LD20-co25          d40  L2  vent_door  20  2.5   3      128 250G  3-00:00:00
 d40-L1-LH20-co25          d40  L1  vent_high  20  2.5   3      64  128G  3-00:00:00
-t3-L1-LD20-co25           t3   L1  vent_door  20  2.5   3      64  128G  3-00:00:00"
+t3-L1-LD20-co25           t3   L1  vent_door  20  2.5   3      64  128G  3-00:00:00
+d40-L1-LD20-co5           d40  L1  vent_door  20  5     3      128 250G  3-00:00:00
+d40-L1-LH20-co5           d40  L1  vent_high  20  5     3      128 250G  3-00:00:00
+t3-L1-LD20-co5            t3   L1  vent_door  20  5     3      128 250G  3-00:00:00"
 echo "$CASES" | while read name geom res vent lpm co nout np mem tl; do
   [ -z "$name" ] && continue
   [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $name "* ]] && continue

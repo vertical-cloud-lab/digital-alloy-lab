@@ -1,0 +1,10 @@
+{
+   "function": "power",
+   "coefficients": {
+      "A": 5.894871782944844e-08,
+      "B": 3.4277933888625305,
+      "C": 0
+   },
+   "freezing_range": 13.0,
+   "_source": "issue 503 hifi/microstructure/irf.py: multicomponent LGK/KGT tip model fitted over 1e-3-2 m/s (model)"
+}
